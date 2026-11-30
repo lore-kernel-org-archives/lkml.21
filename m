@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.146
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018119;
-	b=Cxw/M54UTfxo4pGJAhJn084mnddg8B6N24atwoXumw2meK4VhKARlV+EAKeh8Hd5zzYw
-	 4e5fP5T0gTxyP9rni+EuNcyFnNZqV6VzuQ0/7vz9NWnluCH48gwhMUCeviFGdpSOhRNJH
-	 mr9FyirlGRR1Su4gqT2HwXH1oRw2JCyd5IDd4EifZ2oJMa3OBX9XglkbuIvf4+ql1oa4S
-	 o+TqqAYwfNZPXvo3zgPDlFT0r/90ZqBZJjiYXxlkpdyXneQ1lqcP7todekbBH9kUJwH4I
-	 84cfCMfQn4glbLoYgksd2A0j8xz0OBojJ8Nfx8oBX/lfkhZWFeFGhHNy5aSZyw5uZnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018119;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sTBoVbZMgLWt/3S2YSrDdJVUGAdbKnQN/dgWTAmgA3A=;
-	b=rg57HXFU6ZTD9gqF49kIwWo4bv8ZFasKKi01eQR4hUwGOeWahiK6fSpWouj5T7zauKX/
-	 L3I2/pprRlnT46zkKm6KyCmvT5x8Ft3vTv6w/WcwGY3wm/mHMtj8LHJlg+Wc18ok2emGP
-	 Zy9Nku9BUkv2zeEPjZ5Jurlwq5WwtIAEhb0C0KfZtXTCgoHeUFpcJAAvAuc854Ok6cxWQ
-	 xdFJ/uU4Dtu1VsIKtXRLTzYt+FcVrkG395uDfgjAaFOorhn7HgDbTN3qVGuDngmsaBTKh
-	 IqHyhkzqO++IGZdUQO/L3O3CtAl9mgvAnT734wlGREJ/wion1uOclcd8zuZbEpPZVgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="J7Ev/9uw";
-	arc=none smtp.remote-ip=115.124.28.146
-Received: from out28-146.mail.aliyun.com (out28-146.mail.aliyun.com [115.124.28.146])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796018163;
+	b=HVYneE0Tu0Fd98Y1vTP6e4d280or/UAdZCtzcIJxSsw4VHkICBG/v0bcht6u/jihh1+y
+	 E8YmBoPpUVXRvezvZeR9BrGPsjyrKZEfqKzZ8gnEpleVPZV3dkxlagWVU1JX8qvDt/IAI
+	 MTG0sKKlJj92OvaP3tmNoi6f8P5G2QQ+oW2gFhYcxxaqh60hhmQa+/IXt1XYU0yiApBej
+	 dM5IpvEotUPeX0FVp2ayNwlU8E6jwIRVq447fnxympSr/G6RMgkG9kRzsR4sQOUnsOIqe
+	 NoMtG9wxE2qRbP3cqHAvdm45FC8yVUOXGr50sf7O5TWGK+Y+1ot2dCzS/VDkMWvJhWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018163;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=R9ig1m1cixkZu4FBiJaqrLX7/liYl998fnE6OsNdR9c=;
+	b=0vYoFvm9523BXqW3Wh0Dd5Cqqa15gHptwPMFBkCG5MxAR5b6vEFE62K/e0U2XAfBTsRK
+	 82joFqJ/GSFbgSGUBV2NvSBZTzEAdH7aTbEw7Ag8uj4Q34oX6aXH2KY/Jn+qpOuuVgn+L
+	 wPlunnrY0uW9vdnwJrZzDulbEvevqjPOKkOAcmg5VZ/vy93zfy0omyE49EiKDYmjqtyTS
+	 rtvYdBZHCmkL8sNELe0ddZbP45uGlwQC89OomSa6oNByeZAsFe6A4UTDO56GbYQ263iaF
+	 udTH3e5hgAFk6sr/XjTMz2LjjphadbctKsX3hqsFY1xzoe0CCigKAAAqrw565lB2FGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=H5FhPsRA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA73606A329;
-	Mon, 30 Nov 2026 05:55:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA73606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31E7606A31C;
+	Mon, 30 Nov 2026 05:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31E7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=J7Ev/9uw
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796018106; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=sTBoVbZMgLWt/3S2YSrDdJVUGAdbKnQN/dgWTAmgA3A=;
-	b=J7Ev/9uwF+t4e3me6qRz/1DOlfB2tUGSDpX1Jhz/jZJSKcZA1h+1at7NknMjc3GD599lwb93u9rV2DAKsvBCCe4iRp+HV9g0uHQ+ahi7/F6zp9UNK6o7EuNjmNPtwRt+Hs9spmD2tLK8WrGrEnaNowHmAPPkXNYLWhRIQklvnfQ=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0746295|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0570072-0.00498009-0.938013;FP=15969278309726510218|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kD3liiD_1796018105;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kD3liiD_1796018105 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 13:55:05 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: trondmy@gmail.com
-Cc: anna@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	liuwb@xiaopeng.com
-Subject: Re: [PATCH] NFSv4: fix bitmap length check in decode_bitmap()
-Date: Mon, 30 Nov 2026 13:55:05 +0800
-Message-ID: <20261130055505.834766-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <413396f84dc887a43ccd3a752cd78ad58b7c1670.camel@gmail.com>
-References: <413396f84dc887a43ccd3a752cd78ad58b7c1670.camel@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=H5FhPsRA
+ARC-Seal: i=1; a=rsa-sha256; t=1796018150; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dDZy3CXDhvHePm+jZ0wKNqch/e0Jervsy1shEl7Jja51c2xj92sA5YJxmm0Lzi5I7UVdN02kRrzkMOZkLiZmvwgmiE74u3JbDf8fK8RV2/poUD2u22Gkbl/S503FTVBSSK8b57JuBxzSP1pdLHPwJRQkAw/F/Bnrz3EKYaJ/etw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796018150; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=R9ig1m1cixkZu4FBiJaqrLX7/liYl998fnE6OsNdR9c=; 
+	b=arVoECXDh8Pvm4Wc4P881rYPApUj+1haM3hbBTXcX6fmteaFkuFHGZ3bAS2r16T8b7ArTpDKMimtvRv0KrKH8JFFbQxzQdyzMVqv5Hi2/C3B1DOpxEqV8PWyk7Wq2h5NfYj1BgoZZxcdqXiomHkbCsRXyY+AOW0mrSFVIP2cuNo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=H5FhPsRAaNVt7un8QoQdaPx1/c3ORFd7zj/nNBwxd6/IvWs3C0gt+QikIseC6pM1nGE8z0q/PN9vQ0W5EXH4anQkz9m0+EGnvp7EpOcrEGAaaHHBLXcbq4zxMB8vItUPP25nB6Dz/GFJMIvpDIoU5XWFe3Wky46KWi1GBYz3orQ=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=R9ig1m1cixkZu4FBiJaqrLX7/liYl998fnE6OsNdR9c=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796018146762863.5917491847794;
+	Sun, 29 Nov 2026 21:55:46 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] crypto: adiantum - Use the ChaCha library
+Date: Sun, 29 Nov 2026 21:55:36 -0800
+Message-ID: <20261130055539.8278-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,54 +67,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Sun, 29 Nov 2026 17:04:46 -0500, Trond Myklebust wrote:
-> The wrap is real, but bitmap4 is a variable length array, and a
-> well-formed bitmap with four or more words, for instance one with
-> trailing zero words, is legal.  The current code accepts such a bitmap
-> in CB_GETATTR and CB_RECALL_ANY, and ignores the words past bitmap[2].
->
-> > +	if (unlikely(attrlen > 3))
-> > +		return htonl(NFS4ERR_BADXDR);
->
-> Doesn't this make both of those callbacks fail with NFS4ERR_BADXDR for
-> such a bitmap?
+This series makes adiantum call the ChaCha library directly
+instead of going through a crypto_skcipher child.
 
-Yes.  attrlen > 3 rejects every bitmap with four or more words, legal or
-not, so both CB_GETATTR and CB_RECALL_ANY would fail with NFS4ERR_BADXDR
-where the current code accepts the bitmap and ignores the words past
-bitmap[2].  The bound I picked was the size of the local array, not the
-length bitmap4 allows, and I did not test a long bitmap before sending.
+This came out of a conversation on another patch:
+https://lore.kernel.org/all/20261127184407.GB1974@quark/
 
-> Could the length be bounded without rejecting long bitmaps instead?
-> xdr_stream_decode_uint32_array() checks the count against
-> SIZE_MAX / sizeof(__be32) before it calls xdr_inline_decode(), and
-> returns
-> -EMSGSIZE for an array longer than the destination.  decode_bitmap4()
-> in
-> fs/nfs/nfs4xdr.c already treats that -EMSGSIZE as success.
+I used an LLM for research, the first draft, review and tests.
+I did the final code changes and reviews myself.
 
-It can.  I rebuilt the decode_bitmap() from Anna's v2 2/3 [1] in a
-user-space replica and compared it with the current code and with this
-patch:
+Laveesh Bansal (3):
+  crypto: testmgr - Add Adiantum vectors with a partial last ChaCha
+    block
+  crypto: adiantum - Derive the subkeys with the ChaCha library
+  crypto: adiantum - Use the ChaCha library for the stream cipher
 
-  - attrlen = 0x40000000, message ending after the length word: the
-    current code reads past the end of the buffer, this patch returns
-    NFS4ERR_BADXDR, and 2/3 returns NFS4ERR_RESOURCE.  The length is
-    computed as size_t, so there is no shift to wrap.
+ crypto/Kconfig    |   3 +-
+ crypto/adiantum.c | 229 ++++++++---------
+ crypto/testmgr.h  | 644 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 758 insertions(+), 118 deletions(-)
 
-  - attrlen = 4 with four words present: the current code and 2/3
-    decode the first three words and skip the rest, this patch returns
-    NFS4ERR_BADXDR.
+I based this series on commit Id 9fb9278d13dca
+from master branch of this tree:
+https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git
 
-So 2/3 fixes the wrap and keeps the behaviour for long bitmaps, and
-nothing is left in this patch that 2/3 does not cover.  I should have
-checked the list before sending it.
+This series applies on top of the following:
+  - setkey: https://lore.kernel.org/all/20261125013553.94480-1-ebiggers@kernel.org/
+  - aeslib: https://lore.kernel.org/all/20261125032407.126634-1-ebiggers@kernel.org/
 
-I'm withdrawing this patch.  Thanks for the review, and sorry for the
-noise.
-
-[1] https://lore.kernel.org/linux-nfs/20261020163749.262930-3-anna@kernel.org/
-
+base-commit: 9fb9278d13dca54ce7ecd3254c7df8839e59f03d
+prerequisite-patch-id: 5268ec1436ad909487f950765a39a0cc6eac0c6a
+prerequisite-patch-id: 0edefdce5d51065803ab84e3492634dcb9e0e53e
 -- 
 2.43.0
+
