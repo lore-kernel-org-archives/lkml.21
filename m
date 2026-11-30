@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997981;
-	b=z5Xl7X/svBrqWfgdl9CUyLn2sZYoEZvjLcpAav83TvNB5R9xxCqAOTK8s7OJmTh0HyVW
-	 ak8jM3bc3WKg6Q6arIIOriP43fRrkKpA7Z2jf1RokUqr+Vz222lHm3ytyYMCrRqLshWU9
-	 vQtn/81dZCAPOmOmxPnii/dBcoHR4EzB9tFBrL7nzH4FfAPvvCg+kIOS2BEuu8MC34J9H
-	 rvfJEAGRS5wG2eDgpgiSNJu6LBCdVI0O+dlfK/6j4+FFJCvCmtAqqX21ezOqIy3HK49V6
-	 UvIe2Z4yXi2ESPOmBdp1jgJyGv3gZvfJ64S8aZjxO+5OmEL/BLZoE+nZ98FqXHuSu0w==
+	t=1795998044;
+	b=MH5+8Y+Cj6qGnjj9/B1LRXouZOmiZSlh2A+NcvYN0V3yIGcKJkc+QX0WkeOUVDCwZ9HJ
+	 78FgNDbHILExx0xSdBiFwkMLFCu7HJr/0Rc0aiub0U6OXS/a53HzXoeu0hEsLQ/o/yHTI
+	 0U7K9PGDPBLnVtn48aLzDpkPOFRyWYTe6rhTplO/drjtyp9uAwN3ZipsuK0hIu1HbCivf
+	 rsjH2SKsuJ6BuRyCgTRZFJUm/GlovR8/j6NDilMjcarzbo47cv/2j3kFlhYBQbE0RlOGr
+	 70mzm0AfweUvRMkMgnOmN0OHGF08vMAMKZLmES2TCDV9kRtfSYJLL10EJToAQbHY8Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997981;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7CGCnfLbLc3PJbYesLfa6ioroDTk6j24bG8gIGwnftI=;
-	b=OaMYpwEsNAScZX4I8BdHScT54MHiQfSXTNuwMM+T0UhZJhaBljpZ8VpZ/OFA/91SKx6A
-	 GrTSOCfnU4VntuNU1fB58Xgjt+FKPkCoP5UZ2Czq5iHsxwTX9bbyxkD+TSqIs+mrYeBGP
-	 FdfRlvvg4GNRTiKskuDiD5dnUD4Ik1bGEQv8667lrVNLwnoi+ci3PGDtZMMiVv4/hSN/b
-	 AV2nOeldrYuSRam4C4Ke5rkPXe1raePNQ6ktSoxlFP5KL8Xby//Z1PGSUy1y9gKG9Nznw
-	 +x11v9qrfd7KNU9+xWI1xyBVdkPfUCGAqN2Y2hSXZF6B/eQ6O+4byQZwoX+AI5UtZDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998044;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gVfEy7rWVIB3V0N1gTo69WNZS89I1BktryH8RlLJ2fY=;
+	b=nf0qqOebA+nO0G0MslGbVh8a2F+635q2XqVnNgI/HXOg4jlHsInZi65wRCljEbGtqkJk
+	 UVjA7XQKMMWloZ27MHYLOI705wnctYIfwJdTTwbrNfAfca3Zm5CHRDhHqac92xwDZ+ph/
+	 mSxcEdA/tttWQFYea7b5TWlK1rDjoWD6UD4YqsGXh9CTJEKzhItnG9BsAoFZ4w+9mwwy+
+	 IuHme6GpqUBiF4EDaja3gQv3Ff3ray+ityhLn/TSN04y1kZhImpXaPnNWW8O7hCn+VTgy
+	 beWXuixfTamQw3FCeKGhxs+VY6KkTRZZfg/8s7ukl+ofoTj25lvlRIngSNP5/l1tirg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jtocdfq0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BgByBxgQ;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBEA2606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C50606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:20:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C50606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jtocdfq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 388231F0089A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:19:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997980;
-	bh=7CGCnfLbLc3PJbYesLfa6ioroDTk6j24bG8gIGwnftI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jtocdfq0rUSr7BVPMCO9AZtR0Mf+FtKpFXDcwH5tzRCAL3JV7FXsmdHO+PrvmjwVX
-	 0d5G/aTiSfT199o/wkKMFZJ4DXkhFdcxqcA8QGjM6+Fizfnog6VcebgMP8H2NsNGLo
-	 Xe/DWEcW3ZXew01yKWeOIN7ENaxBhO6uFhcmf/isQv+27AQcCxD6qOaeswUYUzzd+6
-	 N9qZ3gwTl4GpF9Fqs9fxDWZSR97+3xiYtEwYWPpnj6GH62LdwoeY+9dFL5F8B0gbrD
-	 5nlcKT7fx5fjmUq2DnDX7uYVObyAhYqCRW73nBZbfgoA+vbkP/Q1f88Xn5lG9WoGwg
-	 y4Ry60Srf5VoA==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3adf9b1f5aeso92204131fa.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:19:40 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHrrcbTntm/p35Uq8AFW4qTdc4rHOIceaksNph+fr4fQRkU/neaIqD0V0M55TTp1Wx+r5MV4Ssk0NEBiZM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VS9/e/AMY4QOYZtEWrZjZgPF5bC2NuPd1Ke7cIvjXA5fVsXzc
-	J0hJ0RNBKq1wWCRiO0F1ZXnWLDhBWgANrTctBQRkRS9Xo2YSx8Ovv0GEHHbSva8c6FM3Y+6SM5J
-	bZV/ZV92MB3n2WaRF7oeYijb01rpZBoA=
-X-Received: by 2002:a05:6512:3f03:b0:5c1:4b7a:958a with SMTP id
- 2adb3069b0e04-5c1bc838c7emr7825425e87.7.1795997979003; Sun, 29 Nov 2026
- 16:19:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BgByBxgQ
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0464dd6b6so59234145ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:20:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795998044; x=1796602844; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gVfEy7rWVIB3V0N1gTo69WNZS89I1BktryH8RlLJ2fY=;
+        b=BgByBxgQIsGz1eYLW8NLTK1HHG62Y67l0/c4ex+vIQHoWYVvtnrxfw9BIKxzakJd/q
+         JvKTXWVwEi9U9UEoL0c23FHu6yV0Q41EQj2YN3WpMTUvA8VKS6xP1BA0NhlSzqqgrEku
+         idTFOz2k9k+cnEoSK2RmWjWknCgUP9qupcEanbJ0YZbR5ZZqNTf1/epFOm0CF3jOnvLt
+         ABf1miB8jo+sVl68M8wRjNlWv0DxvX5S3WtEjrh8rNwLDCGyA+BfWrdbroNUpXzEV7Z9
+         5Rq+Ba/NNfb8imakS7p6PUhu3UKkvSyTymiMzsVQ/dvdeCAjK2RYO66Z3okM+/oohsPL
+         eBxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795998044; x=1796602844;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gVfEy7rWVIB3V0N1gTo69WNZS89I1BktryH8RlLJ2fY=;
+        b=NZmQiAeB5JdgOJoJCYZi0EG0SbYW4UW7I3hg3vyPiHuOB3cQ8X2aqEFYx8suhJ2vVu
+         faSDF9o6vamPUJjwZ49l3GP1jvcsCTNK2KcktEcL+X6N/7V4yRlC6Xsh3BV0XRKfplS5
+         AAZeerTfFXxl95wG5ruKTxfzbpeewMRuz+eIa7q1EoXaAuq3Uc2cHhOJT55ystxFyPiA
+         5Xde7FVVSvapTcTOjQpdYIQgTjzeDLVcuVuYZYUY/E+WFtNbV9h1LTZ57XR2lNba8bk/
+         sScxZREmJ8SLhTczz91/i6CDpNMXcJbzQYBPFtl1YjUz0bHVrAGM4hsVid5VZEgkha5p
+         1lZA==
+X-Forwarded-Encrypted: i=1; AL+hErEQcAz65LlH8Id6A4riL8aU1MzFJsoOF/f9LBD3FmLWJJuyesbmyG2YjCRPgmG5cMkZpbdiIpT9eqLPaVI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3vhJb1Mz50WYYzYs7banYhqQLbstPxNvENLNITr+YG4oQcJUa
+	FyspP/XIRR5wOdA75LamkFa3Ig5KiaGQWbw2z2h7ykVsuaRdGJ81I06l
+X-Gm-Gg: AZFdTZcxCv9pXZAGBOMwy6z1YAkNgcPZiMJxsZB9THYNEPINMLhZOzqilz5OlwQkXbw
+	sEHjO/Y4CUcm5hp3VlIkYfRpImYBj5gOFLl2KOjWovSBizapFRqadF4EvoroQLhIpKtenlyZE0T
+	sFdgJrw3mnGdqCQ0xDNVO2+BzP8zTc0TBFSxoWPCGOtVUNMnHmE6jT++0MHmNl7LK+ocH6A6ZLE
+	MBGEPmXzee0kWq9XUteqhgdKidWgN7CoS08XtiOZ6Owxp5WcyTE2DXO5qMaPCgodecfznhB9Ogw
+	Td1GW5s3Pbpd+U1L8jlWczBJwQ5vNQ7F8oei349N70a+KJu9mAMiKrVcxRqapkYONF/Ff2i6Fmp
+	3vMFZ5wf2aE5drLGUI6VQFDec5m1IMnf/ha6Ek5t3r4jKwpaTcBWNXzquq+5zBCWr0AIjmROzOl
+	IqKkK5HRptbMtibjUw6mKWjFM1MJl1Cm33QMsTIIAZzlubv3iL/rPeBa1nnzu10o6GdN4BiFfcz
+	haljdcDhT+gJi78feMWfHlrsYBMcQcIanCA+1wW/JyBpFkW8YrFrd8eevayW/yUABe/zXyUILOg
+	C6bKtsDD3fWp754Yd0SOlx13h+Siq8M8RnPMTDLWcAvQT55GkHwAHXKd/ySGbtk+Fx0/i4ECBRO
+	2X5AK/cvFWHksn0pesfq6C87WMG7X0sVR2uAR4ZMAokr+nKHTvUhvP+Ydc4JRAMS+e2TVOPz99V
+	GoO3T3o4HwuY2zbGQ=
+X-Received: by 2002:a17:90b:2f8c:b0:3ac:b867:81df with SMTP id 98e67ed59e1d1-3b41c959e23mr29906097a91.39.1795998043640;
+        Sun, 29 Nov 2026 16:20:43 -0800 (PST)
+Received: from localhost.localdomain (ec2-16-76-95-95.ap-northeast-1.compute.amazonaws.com. [16.76.95.95])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d96bd3sm52527173a91.12.2026.11.29.16.20.40
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 16:20:43 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>
+Cc: Ian Kent <raven@themaw.net>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] xfs: don't drop inode32 on a remount without inode32 or inode64
+Date: Sun, 29 Nov 2026 16:19:17 -0800
+Message-Id: <20261130001917.56901-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,42 +99,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118070259.2557570-1-dean@sellers.id.au>
-In-Reply-To: <20261118070259.2557570-1-dean@sellers.id.au>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 01:19:26 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=0A8GBo99rpb8XFJ9M7tgJ8Znkfq9gsfsrh-vihjKdeg@mail.gmail.com>
-X-Gm-Features: Aa3M54ogygIcJcYNssaUuAxr6Jz0G9HGgA83zhDQQdvKbTLFXcsCQuccQ2apTP0
-Message-ID: <CAD++jL=0A8GBo99rpb8XFJ9M7tgJ8Znkfq9gsfsrh-vihjKdeg@mail.gmail.com>
-Subject: Re: [PATCH 0/2] pinctrl: sx150x: OSCIO fix and block register transfers
-To: Dean Sellers <dean@sellers.id.au>
-Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 18, 2026 at 8:03=E2=80=AFAM Dean Sellers <dean@sellers.id.au> w=
-rote:
+xfs_fs_reconfigure() compares the mounted state with the options of
+the remount, and those start out as inode64.  So a remount that names
+neither inode32 nor inode64 switches an inode32 mount to inode64, and
+new inodes get numbers above 32 bits:
 
-> Two changes to the SX150x driver, from bring-up of an SX1509Q-based
-> board.
->
-> Patch 1 stops sx150x_gpio_oscio_set() from writing the whole of
-> RegClock. That write set the fOSC source in RegClock[6:5] to 00, which
-> the datasheet documents as disabling the LED driver, keypad engine and
-> debouncer.
->
-> Patch 2 moves 16- and 32-bit registers in one i2c block transfer on the
-> 789 models, relying on the register auto-increment that RegMisc[1]
-> enables by default. This halves the number of transfers on the
-> interrupt path.
->
-> Testing: these were developed and tested on an SX1509Q on a 5.15-based
-> kernel. I no longer have access to that hardware, so the versions here,
-> rebased onto pinctrl devel, are compile-tested only (x86_64
-> allmodconfig, W=3D1). Any testing on SX1508/SX1509 hardware would be
-> welcome.
+  # mount -o inode32 /dev/vda /mnt
+  # mount -o remount,noatime /dev/vda /mnt
+  # grep /mnt /proc/mounts
+  /dev/vda /mnt xfs rw,noatime,inode64,logbufs=8,logbsize=32k,noquota 0 0
 
-Patches applied because no comments and look good!
+mount(8) hides this when it is given the mount point only, because it
+then passes the current options again.  Before the conversion to the
+mount API the setting changed only when one of the two options was
+given.
 
-Yours,
-Linus Walleij
+Start the options of a remount from the setting in use.
+
+Fixes: 73e5fff98b64 ("xfs: switch to use the new mount-api")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+Tested in QEMU on a 4 TB filesystem with mount(2) and with fspick()/fsconfig(). fstests -g quick plus 178 tests that remount give the same results with and without the patch (XFS_DEBUG, xfsprogs 6.1.0).
+Found and written with the help of an AI coding assistant.
+
+ fs/xfs/xfs_super.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+index 2f6999b6947e..bdab50bce3c9 100644
+--- a/fs/xfs/xfs_super.c
++++ b/fs/xfs/xfs_super.c
+@@ -2319,6 +2319,11 @@ xfs_init_fs_context(
+ 	mp->m_allocsize_log = 16; /* 64k */
+ 	mp->m_read_bounce = XFS_READ_BOUNCE_LAZY;
+ 
++	/* A remount without inode32 or inode64 keeps what is in use. */
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
++	    xfs_has_small_inums(XFS_M(fc->root->d_sb)))
++		mp->m_features |= XFS_FEAT_SMALL_INUMS;
++
+ 	xfs_hooks_init(&mp->m_dir_update_hooks);
+ 
+ 	fc->s_fs_info = mp;
+
+base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+-- 
+2.39.3 (Apple Git-146)
+
