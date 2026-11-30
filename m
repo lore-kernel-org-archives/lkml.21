@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017370;
-	b=dKKx2IDO+OxLuQ2tRovpl3fhvmiZP5O/XpNVVguIrNnhgu+JhvrMAXX6Gak2yYbudAjr
-	 /xrcVzEsQhEJSwlC7zOfyoDU0wV0/4SeHGrC4JYk9+Gtxcd9ZIEpAmdWUdQLiscXDuQir
-	 BXVqOL9eBK2BEHuDixMj4rw7krWwk69e3f0i5/ajsBL36Oe/nnW1Woa/gDcZYEBTcIelx
-	 60VeHJMlJcJce81Kat7GcL++QB1vePD3vm4qmJmPLldnst5cSPyuJvOW+WAfptSmxsXt2
-	 mh3PSHOzgW99eNY6ovC9v7PQoaimCFQ6itWWaHf1TI6fLezTumPQOkMePWbfMrI+Tjw==
+	t=1796017372;
+	b=ZvHx/dr/ywVqZ0xH7c7cwvSFPbCqcEYC9Q922PdP9LJnbnG0MjbohmQp9+M5j4Gah2iA
+	 D3F/BJDl2bEceVIHHzZ6nzHtcD3MlRnb9JU5cT7TaHUDYfUqVrfKpk48y2kHXDUWtP1ft
+	 wxf98MItGkTP8nvGx6AcCFaNnPfM79KbVyUh0SwXE+jZzhinUgfBjtdTw3xQIvA6MvIf8
+	 hy+xcZVh7MXr0kMs8Ui0LsYorfJIYG3kvFlJyOdi6bKGUFGE8kqcgawZXIVup3dKq53D4
+	 DucPJ5ftq5k+rH7sWZEGjPpPLDUqR1nplJiyoFRwAlgMZmS0hngAbJw/XGSWSug9FRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017372;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VDSGzzgwW7YchRW+C2iFlFN6HVSOYh6HzdRaCNUh5V4=;
-	b=qMtX4/Y1Dev/BZ6tjJLzc3JEikYvkhokDT78XhkpSlrKctrn2kN0drN2N36GQ37UqF9x
-	 vE6Uo0Pha2/xoSCYgAusa8J/u3y6wsPBP3F523ZFXk4Mne1fjdQhB0kbKQ1f6hpyXni8E
-	 Oj4fNsZqdW2Qbga1/8+OLPE9aVYENpkM35LOjhYKtVVFPm4lhBVOxz7nDp7e5mGNQSD1k
-	 e1KgzHdZ16pkilsRqoCICgr8Aeg7dykeoIS5jinbJgj0KVgxEChfCCpVjiwG3IsYbSFL9
-	 +tJ0gt+bt7e1YA3qDBAQJrTkJo34gV/sVVlL/fSG9t1xpHpCjfLRJfEghwOCCvGvO7g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RjSuaQtbCjYXvVI9VQub7/KjudjuXpXK4KPMMsOzAWw=;
+	b=CCEy6SbiRROBd9ebkg4ewdtS/5RQ0AcYuaAhK5yT0Ek5o5Y8xMuYOv22UVCHZniLkd5W
+	 08+AG8bLuU4IcIJLmWsRawrh6wgi3FJEx6pwWSdH7nSMSwfbF1LFw5tcDQPfBiLHFKEg/
+	 Hl/R0jmiM88FWEiPpiOcAInXEgGAAuGFFhuh8y3fgo2D/UiBWMCHCmR8q6jdL1sodkKdq
+	 p4vviDwTbzNuULRb+OatgK2+zpL9eKE1DK06HFiAbyccC4U8SS0nGs6lbssDdeDPKG8Bq
+	 UyLr1MeVYWXRi8/JpBxeQvKqz85Z2G4jbgEE62heDDtJ8EmSFKqJiR8/8kyjZK9yY2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhTzZbWM;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMUEruvP;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8182A606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:42:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8182A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF46C606A331
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF46C606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhTzZbWM
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b413997581so6980757a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:42:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMUEruvP
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so3194887a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:42:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017370; x=1796622170; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VDSGzzgwW7YchRW+C2iFlFN6HVSOYh6HzdRaCNUh5V4=;
-        b=GhTzZbWMd8JJ+sYJAOKEmHq143WCWs2atRK7YG45z4/RiBuAOkTx97toVzYplFO+fm
-         FimwoXnMrolSsMyyMQTaob2u0fnik2Rib940UcMjGgtUDe4RtX9Z01MoUBoLvUNdBRFG
-         vw8V+GfJLOoAk8U5tF71+SL6wQKUDGYqUDWBr/ZzKL4ttXjon9EtUS3o5+uwchFJ4xXZ
-         J3Wuhh2Qp6IQ+lcwVhqi6AKlRnXEmLQGyCOAqgqQ0Dq9jgxW1V6oEYXvjyR+xD2EaU3M
-         6vFB2L8wZcg+/S1QRenCjroq5WNVnQL6fg8iBS1lHhut3zds7pa/+bAG/YgXAX2bKKHz
-         jFLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017370; x=1796622170;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796017371; x=1796622171; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VDSGzzgwW7YchRW+C2iFlFN6HVSOYh6HzdRaCNUh5V4=;
-        b=GKdlDIXIs4wMzJsVyTodGQxMfXVwmBRy8/26OIg8tEE3DEsvcJDTHhH1fqFSh+fusv
-         iXPPFqv9qImctjMvep82gUXpNwXWW7S00v89ytaXxjXShPWBUT1k1GHobbV5tDgUmz2D
-         SCxCHzGinIEQJyPPPOoZdRjPqHcp/vOECAUhAyYl5/Axrd41l0iw05Cjd95hS0WsHrUE
-         rDhQDGnmpVZFHtAgdpYWnH8KHkMwf1vX7FPgzIy/RkVfxisLV8KhXewVWUnpkf0CwkIy
-         O0OlpialBnELTCm8pM6FyBWuMU3vxlNoMCyIBTdrWGhKBYn3AHwQGNk971fZFOT2FeTs
-         qM9w==
-X-Forwarded-Encrypted: i=1; AL+hErGyHNDRjADNynIboBwg5Bp3LKgg1+M4+Dyd1wjEE6xwyy+5sbR/U11eS0UQL9gn52qhFKmmXUKG9OIwWjQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97KRtz0JMrO17hhhjKM1ILUJwL+tcCMUqG76gyiwZlFdBrgrVy
-	dk8aQAjFbnYTg68p4dLr0BsQpXphRMUrVWDrULyhPU+zIAs5q5TYgSSU
-X-Gm-Gg: AZFdTZf+YvEhZAt/vCL+hvUW0U3mW+V9W+ExcPlgQV2VZefYLtq1IuodxNdOoWrI3Ny
-	d5dXZARjfwd0xFQRyUAafUmn9jwEE4bgL9LF0QboQN953JuBS2vxfcOsHyagPOZu69QNEmhFSkB
-	cDy0892M0AMvgfk9vxzrp/InbLKixek/DMiXCS/zPmCLTsAoG1CdAQDc3UGwAgwO59s265gbDFn
-	no6OwZ/3+snZva73K7dyHNHqF/vrws/mFLXsJu4YCCTLvgtmXkKZWdKEO9uOhr/r3ubyIiO7WxT
-	MiIMAl/qK9uImlyIxRPkQ+PSmkWwMrV24KRXXLeO2F3xISPilLuhWuoVn0hJqmO1qMPok0lNCkW
-	anSJFYnQWV0Z+4DsxmYJOWTpd1iptzhc4CmqbHXP/hsyK3l2lTBofFHTvOJziq//VR+Wm74pugD
-	dPHt3FXuCatuenGIx/UwkSiLRBHZUk9kAD2lDo9HPyrI6UqVm5e/uhtFSEbVYvq62mBGIm0xjPZ
-	wuYRnFss5fpVPK1ZV2SoyKKGSL2ioy6okECpzvRIO97hLSajhIpEB1nL7Lr3tNqelVJ/Ceaq7B4
-	lT47RZOqGp6gHeFrgMMP9HKDC1MU2byys5pFn9hIVGf8ZAJDHOAR2JMFSl2JqaJ6KmDA2oXVWD4
-	SL9PWrsaslyF9jaFO
-X-Received: by 2002:a17:90b:5303:b0:3b4:41a8:7850 with SMTP id 98e67ed59e1d1-3b441a87c7bmr28016989a91.6.1796017369732;
-        Sun, 29 Nov 2026 21:42:49 -0800 (PST)
+        bh=RjSuaQtbCjYXvVI9VQub7/KjudjuXpXK4KPMMsOzAWw=;
+        b=vMUEruvPL+I5a4QYQZCpEZoVwNGLloEwnEiMhL8D8rdKy9kR4G1N9CXJ7Ce2nhEMxN
+         TFR3uh1/cApXUW35yDB9rhUIfgzpr1jRnlEYxfg4th/VrwSan2ehLmkp25rduUq53lkW
+         /lq7qN1d0u1InchAKe/X45NUGQtZfU9H6T2V4KtxbQli0P+LxWAh4bZ/IX/DNoEmHbff
+         U5Uj+aHbFSVafcFZ3jXQHjPXJLc2bOywGJxI2ghFM/ATD3iGgWiAQ/RpdHaJoJ/DfGxK
+         Pub+tpdF4ommQUXfez1Aa+aGB5W5BNaN0hv9oBnyUzlqWkzdrF4orQ9wZkCBTmXwCKQO
+         bs7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796017371; x=1796622171;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RjSuaQtbCjYXvVI9VQub7/KjudjuXpXK4KPMMsOzAWw=;
+        b=n09QmB57eK6b69kvBconZcC0yIMK6G69OI+9/mZK1C7bQocIiQBjVk6zH2dA1/LiFa
+         dT6ROSP/fKolX69+BvAzryPU3FhsTqAXMJH1qN/uWxHPddOcOKcbD2sf4gsCVG6x2caL
+         cOXx2t1ftrV/riQhY7rUJaYpAdrBfjSUWE609jS/nGLj1eJChWW8G/ZjPiuGnIoPXM/N
+         xssKqUvhKuX659FJTMV7TV3ZxynYOVAuq72RYicvVLo8C5Coa1o2GFN7rqxv4G4ToVXM
+         kRObnAKBhQofLOl3RzGWLMkb83GnCLSG5zNzeo+DNuU0hRMNO3+lA+4uXF7H2T2h2pWy
+         55AA==
+X-Forwarded-Encrypted: i=1; AL+hErHmUxIO07f3PQ2JTGlG4K9nd5UJDA20N8ECIub3SJA8C791eEwagVe+0TZzcfTG9Va6lnH2JhzY8N2pMrg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+38X/3ageDByXw4EiEgYIqVpr1ISC7HRoNVM6cLim8DnGyOovh
+	up3XXgPvt0vo0HKQES1R1T3fmkK1CArv0avoe1+NdsDtwKjvS7j1hvBv
+X-Gm-Gg: AZFdTZeWgl0uQtqX4bfGSBqMiCr2lZHe63yT5Qk/aGXSHYbt/INxGr6tfKf8gpnqo7u
+	xDhsPdFWi8d8hSPNivtgtH25qWeCAaYE1Bxhkyf6bVV9o0Www2WLN/O35d9NAh1EnbPzb/MqL0d
+	Tll6/hr0EAP/Ay3Ox/M5M4yOYYnIoOMfT1coerMRlz5o/oYcSw0Y/aL+3OVCrIEk0C6T0jNx1K8
+	236LCY46dUYLaazdI+sFhLOlYWKKFGu3Ma2NCtDJBUuMJ5lSENadULCw09UEFyTnZfsRpZNCkiW
+	A+II/6PO0K5M9Q2Koc1cwpnH+NkpE6XFmrK4Vlo+DtaL2DNsxNDYticM54B9FfFl3oOMRb7B+iG
+	7WtxeRNepVOThdbm8kBU+7INh8K3lsPGWZrBIAjqnVu6mu4LnLd8YQakwYYtw5RF+6IuhW/Jo6L
+	4PFXyJWqPPhK50E18soQEBKzw5KJRmKBodr/LwZonMTaSxNL4dzby/W9VO+4SDxTanDT7eKGOji
+	w0vFuStnBgXY/PFQizkTaCeZZgt+iZNnAo5qiKokUpwJE95GXSo+/Lq/x+teWKw+PzX1iJFq5GF
+	OcdqZ8yMiEjcyN2VOFmYpsgT2rREfPQQGsM5RQHIDDZLKtddEnU3Q0NCw8VVkKcLXwpIN4Svvst
+	00eSaBo26oiVgfM72
+X-Received: by 2002:a17:90b:5109:b0:3ac:97bc:4c98 with SMTP id 98e67ed59e1d1-3b41c9bc501mr30397110a91.64.1796017371029;
+        Sun, 29 Nov 2026 21:42:51 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm57059306a91.8.2026.11.29.21.42.48
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm57059306a91.8.2026.11.29.21.42.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:42:49 -0800 (PST)
+        Sun, 29 Nov 2026 21:42:50 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: linux-input@vger.kernel.org
 Cc: Lee Jones <lee@kernel.org>,
 	Vojtech Pavlik <vojtech@ucw.cz>,
 	Guanglei Zhu <zhugl3@xiaopeng.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/8] Input: adi - bounds checking fixes and driver cleanups
-Date: Sun, 29 Nov 2026 21:42:37 -0800
-Message-ID: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
+	linux-kernel@vger.kernel.org,
+	sashiko-bot@kernel.org
+Subject: [PATCH 1/8] Input: adi - fix out-of-bounds write in adi_read_packet()
+Date: Sun, 29 Nov 2026 21:42:38 -0800
+Message-ID: <20261130054245.2215181-2-dmitry.torokhov@gmail.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+In-Reply-To: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
+References: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,34 +103,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes packet bounds checking and ID packet validation in the
-Logitech ADI joystick driver, followed by a few follow-up cleanups.
+adi_read_packet() initializes the per-stream packet counter to -1 and
+pre-increments it before storing each sample into the fixed-size data
+buffer, while checking the upper bound against the full buffer length.
+When the buffer already holds 256 samples, another strobe passes the
+check and writes one byte past the end of the buffer into adjacent
+fields of struct adi_port, and leaves the counter out of bounds for
+subsequent packet reads.
 
-The first three patches fix the off-by-one packet buffer write in
-adi_read_packet(), bound the two-stream merge in adi_move_bits(), and
-consolidate the parallel model tables into a descriptor array so
-adi_id_decode() can reject underflowing or out-of-range axis, pad, and
-button counts. The remaining patches switch to explicit fixed-width types
-and const tables, simplify device name formatting by dropping the
-temporary buffer and dynamic format string, convert remaining warnings to
-dev_warn(), adopt BIT() and GENMASK() for bitmasks and bit checks, and
-clean up coding style across the driver.
+Bound the packet counter to one less than the buffer size so writes stay
+within the data buffer.
 
-Thanks.
+Reported-by: sashiko-bot@kernel.org
+Closes: https://sashiko.dev/#/bug/linux-951334ec-a996-4dc4-a03b-d7e6f716e5de
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+---
+ drivers/input/joystick/adi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Dmitry Torokhov (8):
-  Input: adi - fix out-of-bounds write in adi_read_packet()
-  Input: adi - bound two-stream packet merge in adi_move_bits()
-  Input: adi - validate ID packet axis and button counts
-  Input: adi - use explicit fixed-width types and const tables
-  Input: adi - simplify device name formatting
-  Input: adi - use dev_warn() in adi_id_decode()
-  Input: adi - use BIT() and GENMASK() for bitmasks and bit checks
-  Input: adi - clean up formatting
-
- drivers/input/joystick/adi.c | 301 +++++++++++++++++++++++++----------
- 1 file changed, 214 insertions(+), 87 deletions(-)
-
+diff --git a/drivers/input/joystick/adi.c b/drivers/input/joystick/adi.c
+index 0b60c8067faf..43c2e60fcb1c 100644
+--- a/drivers/input/joystick/adi.c
++++ b/drivers/input/joystick/adi.c
+@@ -141,7 +141,8 @@ static void adi_read_packet(struct adi_port *port)
+ 		for (i = 0; i < 2; i++, w >>= 2, x >>= 2) {
+ 			t[i]--;
+ 			if ((w & 0x30) && s[i]) {
+-				if ((w & 0x30) < 0x30 && adi[i].ret < ADI_MAX_LENGTH && t[i] > 0) {
++				if ((w & 0x30) < 0x30 &&
++				    adi[i].ret < ADI_MAX_LENGTH - 1 && t[i] > 0) {
+ 					adi[i].data[++adi[i].ret] = w;
+ 					t[i] = gameport_time(gameport, ADI_MAX_STROBE);
+ 				} else t[i] = 0;
 -- 
 2.56.1.839.g22a8290db9-goog
 
