@@ -1,55 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008922;
-	b=RxPqYagShE0yuyVcZUV18kAsqGy1QFPFXz185sEJqDysCLDD2Q+JY1x6Dg/qItcIvGna
-	 qeemSkNaj12RA9qWPtmJIonAi5GJ+BN156LzqdQm5hOjwK+HKyPrS0cB7iN/opzH24oqY
-	 adSWUi9232OqNShnBVJNzlnD81lEdvM+6BwiMn1UpuGI7KWY9pHMZaX3XRfUvpOJAQWP4
-	 G8yxM9WUEOHqzdq23UnDs5Wb1WxO7WPVTwndH46+6AIz19qDFog6a6wxF0Rz6blPki69x
-	 BazJrY/VtWj3D4tq3ttocUXgG3Hee2ScJxe7EssxWGJXxAT6kipURc+3qTTCRsK2eJA==
+	t=1796008958;
+	b=fRq4rQkXg1p3b1avoWZPAvZ4u1yRWzoeWDJ/fqKwoDOMhpgNoF8iv1QWEUdJWXcvRTUh
+	 /DW9VSocHn7MFHmkqzmCDIg+r8m9ev2nBnwUivceKm6BTDhmD74gg05v4/7LSAmxpMAvc
+	 b+jArkh2oeBqGnajcPdp0LhBk+Rq8RAbgV4YmM2iGa+/+nnZ74SK1SsKj8KPW8cms21Xy
+	 u/QXkc2HTsLq/ZhqKjrXYx3AcWSl3MFBR1IlO/53whbY1Qiv9GhRTQfWOhQxqS2aXUpOG
+	 Riue+Oq+xVW3jlOyiRMghuwdfeMKqbXwTCGo1fZpJnF2eEf9GJbBlNX4K2fUVD8fNgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008922;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uRTQqAQU4FM0gTXf+B34cTDGtvNIvl5h2oE2kxZOxyw=;
-	b=YWkH0Ym3ZkZl2OXZJlcxFPWt/94aeBdNLiYU6D/6p5m1FX4JFU2mHsEHuLwSOxvmK2GD
-	 d2nrde2XUZjYY8sAJHZAPAN42ClGjvsruajR0pckgXnQFkj+YPUP0FaO5LBHBCrJvtxVv
-	 lPcV2g+TXEvzMT88DFYq5Rb8eUHtgytdgAIFgI1nd9nfXPcguYhVEmg+fCzk2t5rThGO4
-	 iJG6ujkpdyt59Q3qZB2H6TgUxN2VH+KWh5V6F+sRVfkEPT1IWqQtrhzjwk2/y08/WXv1e
-	 /FXTSwayXf1hLUorME/mLPrEpvyWYXsQyF8GujGB+9XBE6PpfJ8PAZMNVoeCT/VqDdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008958;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+	b=DnJ52bfpr5PUE20Ia4LOl39rkiMQ2jq8ARX8sQ5zVALtm3TbyWpg09RrIVa4OiEYzSjr
+	 LDbnnBONxbHSETlOPdmWkEITveh4Em2yf3XZaTYI3gTlEnh8HaapcK/aUjOcaZqUec4yV
+	 ZT7WqMYvsWa68myQMHVgS3inUu5wFpihxbc7EIa/BWyfy4sjfrk84gBArwfc8eUsA1QKA
+	 OpBW38XRpNzaXKs0kEtoQJYliVJfg45gA5W0GYEV65Qpv6joIp7NGLTJUrFJ4Z+pPo2YJ
+	 xeJAvsbfZKf45gfD7sQMigD0hIKBQbXRSUHWoO9UOwIP8Qt1fqaa4lSUtXeI4Uduqlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnaaL+mn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3792606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A257606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A257606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnaaL+mn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7321F0089F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:22:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796008922;
-	bh=uRTQqAQU4FM0gTXf+B34cTDGtvNIvl5h2oE2kxZOxyw=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=XnaaL+mnb0oANdhvm0nytVcl9b6+eDtZ5vgEbXA1cVLfyqoZwg49A8N65nd7VUDB/
-	 2A7Yjn2zcD1yGRSRZbwrdS0sHYqWwjzaZayTHwCfHRXKS7benIj2gIyclsX7xeftEy
-	 oamxf7wccsPRDolwtXxfSnoZmcSNmkNcFQWxO3PUujXE3es+x/CAkk9iG1ckjrWjvJ
-	 5dLcnezo9LHwuDnNaVJq79Lcdz+bLbZg0FIMASt9Osp/QT2MqT7d87BbVVUmF0+9Mo
-	 11CIpMuvW7I0ShQe+0IGnVFHcEDOCnuG95s2hzUi1WUmq2y0J6YDjWKlL9krNEFEpL
-	 abplwXZaMldOw==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ada7d53082so111307741fa.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:22:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF7xPTKp0YJrybpyz5Un/y1tTnl/gF/tC93E+WzncSTR2bpIfoZUyDt+liym918i4U+RdbdDGG6SAXbGdg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88K8YOfKem5H1zNofa48bhiYNNEavI6Wb4y7evkua2ioB2irw+
-	E9TIgvZntTOmQ/2CbMr1DrfyRFkelJfFnQjMEivVSLSFjM+RYwGK/W8Uf7wbV/nG9swIu3SHv4m
-	jtgxPt2Vu55yadFXNQ5xU6wmQOh/1pmo=
-X-Received: by 2002:a2e:a590:0:b0:3ac:43b3:d926 with SMTP id
- 38308e7fff4ca-3ae7facf693mr82192171fa.8.1796008920725; Sun, 29 Nov 2026
- 19:22:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so48394865e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:22:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796008957; x=1796613757; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+        b=jrKttf7x7cV9JNzjDfywxC/Rxt+m+NNhjdiX212Q/Col9lgWHqnjZftI/BG45OeT42
+         5gZpip5kpTiDaxFwLSo4spHDdCIKd6vFqHjTw4Ggg10+3GQGfJkPk63zBjgfjMvTZoA5
+         tsYGoldVCvE1PrWCX5vzDHVorvXPJc/7C7L994PExWlG/5CuLyshfG4CPnXa0YaD3PN2
+         UhaJFfZ81dfe1PRmd4SsWRomrbnX68ucaZsdFRFmaSqZ2Q3p+cj//6ZSUoxlbZm5rDKv
+         r1qQnRzBcFEhI2YdoO6sOqHJ2CxwKu5sRlBqfvLtVX5YEwUaDxQ8xMjogFJNYUMVoips
+         YpuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796008957; x=1796613757;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+        b=ILkVPwxwudZakmW7TI1d9ImkzbOoCC69pbC6s3k9ufKh7VNwNs9G7QcpNB/KwDPGZa
+         XXbnXNHF8xDcDghFrj0bpEH2w6tdMaNacUPxas7Z0qLpB2ZpPe6XnyMt3PyzCLXB0k3V
+         tKwEpyE7VQm4yE+8lTM1Xham3bnzJ7m8vr00ASOHL+ykN9MwitGZS2e4ggJzf3BmB5MO
+         yPGF/1gm2rbw9kcsVpoz6/1m/O+YNwHuKB6i4xLmchZIBU6rAWtgexBoSP7caPcG0uLs
+         fUsYTRfoQlNM+mk3SkDh74vj3C5goa/xLzf25QBL5xUdoa++YwZfnNAdF3UBRMmMIAh4
+         MPFw==
+X-Forwarded-Encrypted: i=1; AL+hErHnnvrnHJn1ClcGI2r+2v14xh7bjWJA64vNp606pqarVfpHgdhRWrnrUc9P0e19RU5+bathhUCJWwZltxs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Qs2Jq1scHfO0JjhS7Lff/TU7JGhEyzCUgZhRrGoaY+/EEG5+d
+	UkKjGA2/11cdv1cGa98Qa/Jtx9KHA3pnVehznnSiotBHDAS7iW+iRr5R
+X-Gm-Gg: AZFdTZcuo3Z/Mx59lQ2hkAutGwbgE1qoVDjZF8AvHB2tur78vShRBNgtKocVyDh1TFF
+	SRErigNr4jeTeJXlhzfgugv9aln6Z/48wbfv8mpSxVnVKwwQQzO5ol7IedA5cz8JbsnN2+9DPWn
+	iMScOqZwXK+2+TjKOsD6izTCjt680NuKshYUg4auKSHkB39bfj177LzOBITj8TCws16spgaekOA
+	szDlOFnmIFAkk2yqQfnydMD1Qepc7Bmh+YPCFhBn1f7jim04y4RjMxrfXRsKigpdWQG2IKjCgAh
+	blwUIjY3otUQaHlDdMeauGUpBzx8prSBC3BCYPF4uzuDPhDA3t1d9tL62XGm9UMPuM4ZZ0+Gy01
+	2O/hQVn1sX8YYZ27jAHDufYalq1XEIacKd4+5Er8fHhZhPt3yIXz1PHLHD88P0DiVcoHH6dh89D
+	gn/rIH4gIEu3wcvozGbEaOM/h9lEeWWhPclhPyL5ZPDSpxgJsUNhByQLROPFBkcKgss450znObO
+	DNqSkbm+Q6YGF/KpXBkTTA/D9UtqOREwRtVOyapoCVbV8wLMmd/srrFn1c6Atf4yAg5zmioQIX6
+	XfDlHrgjxu0eZKGesvthDMhjsQ==
+X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr712482085e9.5.1796008956584;
+        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
+Received: from localhost ([212.73.77.104])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884911e3sm1102537545e9.6.2026.11.29.19.22.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
+From: Askar Safin <safinaskar@gmail.com>
+To: jarkko@kernel.org
+Cc: aleksa@amutable.com,
+	alex@amutable.com,
+	alexei.starovoitov@gmail.com,
+	arnd@arndb.de,
+	bpf@vger.kernel.org,
+	brauner@kernel.org,
+	containers@lists.linux.dev,
+	corbet@lwn.net,
+	dhowells@redhat.com,
+	ebiggers@kernel.org,
+	giuseppe@scrivano.org,
+	hughd@google.com,
+	jack@suse.cz,
+	jlayton@kernel.org,
+	josef@toxicpanda.com,
+	kees@kernel.org,
+	kpsingh@kernel.org,
+	lennart@poettering.net,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	luto@amacapital.net,
+	neal@gompa.dev,
+	oleg@redhat.com,
+	paul@paul-moore.com,
+	ptikhomirov@virtuozzo.com,
+	safinaskar@gmail.com,
+	sergeh@kernel.org,
+	skhan@linuxfoundation.org,
+	viro@zeniv.linux.org.uk,
+	zygmunt.krynicki@canonical.com
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Date: Mon, 30 Nov 2026 06:22:22 +0300
+Message-ID: <20261130032222.3688140-1-safinaskar@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <awqkft-e6Tbj7dbJ@kernel.org>
+References: <awqkft-e6Tbj7dbJ@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,116 +131,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130020253.3574516-1-alastair@d-silva.org>
-In-Reply-To: <20261130020253.3574516-1-alastair@d-silva.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Mon, 30 Nov 2026 11:21:48 +0800
-X-Gmail-Original-Message-ID: <CAGb2v65DktjDoB8=nJCvRE-JaZRgVubU0DU=Erp7Te46OQ_wcQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ptf6CnI7qw2T-aC3vsZ1sA_SGDK5Bc8ylFj2uvdyXCCVvL22XZctBp-xs
-Message-ID: <CAGb2v65DktjDoB8=nJCvRE-JaZRgVubU0DU=Erp7Te46OQ_wcQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] crypto: sun55i-ce: Add Allwinner A733 CE v5 TRNG support
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, 
-	Olivia Mackall <olivia@selenic.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-crypto@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 10:03=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
-.org> wrote:
->
-> This series adds True Random Number Generator (TRNG) support for the
-> Allwinner Crypto Engine v5 on A523 and A733 SoCs. It also enables the
-> device on all supported A733 boards.
->
-> This series is rebased on linux-next (next-20261125) and builds on the
-> following unmerged prerequisite series:
-> - [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
->   https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
-> - [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the fir=
-st one that has IRQs
->   https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
-> - [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
->   https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
-> - [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
->   https://lore.kernel.org/r/20260910-axp318-regulator-v8-0-e906a61a7f3d@b=
-aylibre.com
-> - [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
->   https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa=
-@gmail.com
-> - [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 suppo=
-rt
->   https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
-> - [PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro suppor=
-t
->   https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
->
-> Tested on Xunlong OrangePi 4 Pro (/dev/hwrng).
->
-> Changes in v2:
-> - Move the driver from drivers/char/hw_random/ to
->   drivers/crypto/allwinner/sun55i-ce/ (Andre Przywara).
-> - Rebase onto next-20261125 + A733 SoC DTSI v6 (&hosc, 4-cell GIC
->   interrupts) and OrangePi 4 Pro v2.
-> - Enable Crypto Engine on Radxa Cubie A7A, Cubie A7S, and Cubie A7Z in
->   addition to OrangePi 4 Pro.
-> - Add base-commit and prerequisite-patch-id footer and lore URLs.
-> - Link to v1: https://lore.kernel.org/r/20261125210532.695823-1-alastair@=
-d-silva.org
->
-> Alastair D'Silva (4):
->   dt-bindings: crypto: Add Allwinner A523/A733 Crypto Engine
->   crypto: sun55i-ce - Add Allwinner CE v5 TRNG driver
->   arm64: dts: allwinner: sun60i-a733: Add Crypto Engine node
->   arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
->
->  .../crypto/allwinner,sun55i-a523-crypto.yaml  |  68 ++++
+Jarkko Sakkinen <jarkko@kernel.org>:
+> We all have things that I like but let's talk about facts instead.
 
-This binding does not exist in linux-next. You are missing at least one
-dependency.
+Let me clarify: I don't mean that we necessary need to have
+embyotic state. I meant that we should not have time window, when
+we execute code of container manager and in the same time we are
+already inside container. This can be achieved by different ways, such
+as embryotic state or (somehow) by atomic fork+exec.
 
->  MAINTAINERS                                   |   7 +
->  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |   4 +
->  .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |   4 +
->  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |   4 +
->  .../allwinner/sun60i-a733-orangepi-4-pro.dts  |   4 +
->  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  12 +
->  drivers/crypto/allwinner/Kconfig              |  13 +
->  drivers/crypto/allwinner/Makefile             |   1 +
->  drivers/crypto/allwinner/sun55i-ce/Makefile   |   2 +
->  .../allwinner/sun55i-ce/sun55i-ce-trng.c      | 377 ++++++++++++++++++
->  11 files changed, 496 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/crypto/allwinner,su=
-n55i-a523-crypto.yaml
->  create mode 100644 drivers/crypto/allwinner/sun55i-ce/Makefile
->  create mode 100644 drivers/crypto/allwinner/sun55i-ce/sun55i-ce-trng.c
+Every time I say I like embryotic state I really mean that I want
+any kind of mechanism, which prevents that window.
+
+When I first learned about fork+exec in UNIX, I thought that this is
+very ugly design. Later I learned that this is needed to adjust
+state before exec, for example, opening and closing descriptors, etc.
+
+So I started to believe that fork+exec is clever design.
+
+But then I have read "A fork() in the road"
+( https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf )
+(disclaimer: this article comes from Microsoft)
+and I changed my opinion.
+
+Now I again believe that fork+exec is bad design. This is UNIX legacy.
+
+Proper design should be what authors of this article proposing. Here is
+text from that article:
+
+> While a spawnlike API is preferred for most instances of starting a new
+> program, for full generality it requires a flag, parameter, or
+> helper function controlling every possible aspect of process
+> state. It is infeasible for a single OS API to give complete
+> control over the initial state of a new process. In Unix today,
+> the only fallback for advanced use-cases remains code executed after fork, but clean-slate designs [e.g., 40, 43] have
+> demonstrated an alternative model where system calls that
+> modify per-process state are not constrained to merely the
+> current process, but rather can manipulate any process to
+> which the caller has access. This yields the flexibility and
+> orthogonality of the fork/exec model, without most of its
+> drawbacks: a new process starts as an empty address space,
+> and an advanced user may manipulate it in a piecemeal fashion, populating its address-space and kernel context prior to
+> execution, without needing to clone the parent nor run code
+> in the context of the child. ExOS [43] implemented fork in
+> user-mode atop such a primitive. Retrofitting cross-process
+> APIs into Unix seems at first glance challenging, but may
+> also be productive for future research.
+
+I totally agree with this. And this is exactly what Bacik proposes.
+
+Note: I don't mean that I agree with Bacik's design fully.
+I just want to point out that I agree with his embryo design.
+I also have a lot of objections to his patchset, you can see my answers to
+his patchset.
+
+Bacik wrote in cover letter (about existing containers):
+> and a task can be half way between two sets of
+> namespaces at any given moment, which is where a depressing number of
+> our bugs come from.
+
+He meant here set of namespaces of container manager and set of namespaces
+of container itself.
+
+And I agree. We should not have that half-state. And this is why
+we should have embryotic state.
+
+There already were a lot of attempts to finally fix fork+exec. Namely:
+- https://lwn.net/Articles/908268/ (Introducing io_uring_spawn)
+- https://lore.kernel.org/all/20241209234316.4132786-1-krisman@suse.de/
+- https://lore.kernel.org/all/20260528095235.2491226-1-me@linux.beauty/
+- https://lore.kernel.org/all/cover.1784204592.git.me@linux.beauty/
+
+> CVE-2019-5736 was also not a sibling process racing the pre-execve
+> window: it happened inside execve() itself via binfmt_script resolving
+> container-controlled #!/proc/self/exe.
+
+Okay, my mistake here.
+
+> CLONE_INTO_USERLAND rejects CLONE_VM, CLONE_FILES, CLONE_FS, and
+> CLONE_SIGHAND, keeps exec_state->user_ns in the caller's outer user
+> namespace, and resets exec_state->dumpable to suid_dumpable (0) when
+> installing userland->user_ns. Until execve(), ptrace_may_access() checks
+> CAP_SYS_PTRACE against the outer user_ns, so processes inside the
+> userland cannot ptrace the child or access /proc/<pid>/{exe,mem,fd}.
+
+All this sounds like kludges, instead of proper design, i. e. embryos.
+
+> I mean just saying but wwanting an embryonic task state in Linux is
+> backwards architecturally for any possible topic.
+
+We should break free from UNIX legacy.
+
+Please, read this: https://prog21.dadgum.com/74.html .
+Especially this part:
+
+> Enough time has passed since the silly days of crazed Linux advocacy
+> that I'm comfortable pointing out the three reasons Unix makes sense:
 >
-> base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
-> prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
-> prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
-> prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
-> prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
-> prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
-> prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
-> prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
-> prerequisite-patch-id: 079d60101e1b9e5425458060314bde3e9cc2fe4c
-> prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
-> prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
-> prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
-> prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
-> prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
-> prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
-> prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
-> prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
-> prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
-> prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
-> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
-> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
-> --
-> 2.53.0
+> 1. It works.
+> 2. It's reliable.
+> 3. It stays constant.
 >
+> But don't--do not--ever, make the mistake of those benefits being a reason
+> to use Unix as a basis for your technical or design aesthetic. <...>
+> Use Unix-like systems because of the three benefits above, and
+> simultaneously realize that it's a crusty old system from a bygone era.
+> If you put it up on a pedestal as a thing of beauty, you lose all hope
+> of breaking away from a sadly outdated programmer aesthetic.
+
+Next.
+
+> The build phase on struct userland (USERLAND_INIT, before any task
+> exists) lets clone3(CLONE_INTO_USERLAND) stay an atomic copy_process()
+> step and execve() stay as it is.
+>
+> It fully lives in the *pre-existing syscall paths*".
+
+Did you actually read Bacik's patchset? Know your enemy! :)
+
+His changes to clone and exec codepaths are susprisiongly small, too.
+"copy_process" stays. Changes to "copy_process" are minimal.
+
+In his patchset we first do full-blown kernel_clone. The most
+significant change is that new process has no (userspace) MM.
+But it has kernel stack and can execute kernel code.
+New task immediately starts executing kernel code (just as kernel
+threads usually do). Then it calls kernel_execve and executes userspace
+binary. Everything is very similar to user-mode-helpers.
+
+So effectively (in Bacik's patchset) we keep usual fork and exec code paths. We just do not
+execute parent userspace code between fork and exec.
+
+Also, "It fully lives in the *pre-existing syscall paths*" is not
+necessary something good. We should not be afraid of making big changes.
+
+Also, I just asked Claude about your fork and exec implementation,
+and it found a bug in your exec design:
+
+> One exception: if the process has no read permission on the binary,
+> would_dump() [during execve] moves bprm->user_ns up through parent namespaces
+> until it reaches one that is privileged over the file.
+> In that case exec_state->user_ns after exec can still be an outer namespace,
+> and dumpable stays at suid_dumpable.
+
+-- 
+Askar Safin
