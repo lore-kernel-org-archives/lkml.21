@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053269;
-	b=4IzMcZIgujg30m3z1OJnY6pia9k6wQJfMJNYAxxyKXvJTa7RZC47Ee4rbOoRts1xnmED
-	 KjK/5IvO54qWArUNjbcHgx4Z/OdZmjrGfklohxWI1/LupTkH85VVdpyngCj0MzjMBk1lN
-	 Ymw7Ar9GquHm/X0Cffto3XnoNRF4sWF0VI3F4JwAZkclX5h5dZiPLTHvYgsXyunbWuGmu
-	 4WZ7Ek5swDtFM4fz7wrBcWoIziXY+FSvX/Dun4HeypJ2Vjn/dpnjbvQDUNkaGvcSKsUEy
-	 TBY7e+uAcEB2O0vXLF2pMiKddwsJ7zTkvT/CShDUm68iXeDnDyzUAXHM2bpaHKleU8w==
+	t=1796053263;
+	b=WJHGVcvwqdF1L8xhMdQQWAdM2AwxcSu61/vQNX65hWrHdS2MFugcVxq5tBfdaM7yy4yQ
+	 SDqP/yVXN6widjBKYSddGZKEorO8jEpb4c+5mXW0bOHGAjd+n8c7AEezYPP6QgRgPg28K
+	 NPJZQ19srPxQ/eTwn1J2WY0vjDT0ruEbDp4py6A8e1E9T/jC6m447hmGG7tLBKnz62n6l
+	 65HxnmeqbTv3827QmvsLq2Uo3NoyaycUtZgB/Y83KxeSXwhlpinMQWYQyzK2kZAjnExWm
+	 xUCvyBjFJSo74nmY6IpD9KfxM/eUbbVh28lyAxTaHXpueM2NOiMxGeIfxVkBpzHeunA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053269;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Cf9I+bXIT8PItKgZ7QmlUXjj9Jph8Zu1cuLKh5EN3/U=;
-	b=kFnnISvKdIi1dSUloLgXhRydwpwKi+Z0XVKXIsYl0fLg4qSOiN944u8UbBddNqdBtghp
-	 2zWWnAUEDnLIn04O3IFnhIns7fB/eRetkIgg8SGx3fLdAEUrtqj+3TWiDETa9CwDI7lqe
-	 TcpQXA0MYGJGYb2lGsx1p0GOqx/RK8I+rpIbEQnWQSwTreXNRJL30vnFcaSSEaT7H1R8N
-	 rWrfk/daq1WZvdYMdQbxsIqRN3Gmp167lDpV0AxuF6JoRSCW+QJkd0cNV3ZTQywYFUJ9J
-	 lWW3t1ecdzYUZ31UOfnIxTLigtK3E/dRsW+JXB7dCGEmUq8ezPkmkJCLdvchYDZFieA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053263;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Ri4GWoNYeQ0vMkc+iOcRLmuu94DIZAFFMxmUf3DBX8k=;
+	b=C2on9qtPMr9z7+0pG8zi4UkO7XTzo1ourbzdi91COxG8ocGpeaFktULjVM8fUd7nBLR2
+	 mdxpQWC7I7xGfQemazUbWDhymcaQ6XcQkUQEO5CkDoYrrT0YYPBh+MDni4lM1nuDI1sWU
+	 Jc4ASgDuCPvupzyMWrHhCrVMPgRT5bxgO21DZGmaDuHv2GsPfAfeoHt41SbJNmqWNvG8k
+	 3Dj/3RW3gNna7kPrmL9LCYQxRo2TVDpmBOFQ00MSjOamvZ2YzfQhUNiINkBkgDLaqiuec
+	 U5Q/qaYa2ehFF83a9uSxGkdNLk6vPm8jcQ4szPdqk0Y2yGkyACvTqtCfxklkL27SVgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvx0XRw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20C2606A32A;
-	Mon, 30 Nov 2026 15:41:09 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VqLg+oj5;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7D98606A325;
+	Mon, 30 Nov 2026 15:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7D98606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvx0XRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DF81F0092F;
-	Mon, 30 Nov 2026 15:41:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053269;
-	bh=Cf9I+bXIT8PItKgZ7QmlUXjj9Jph8Zu1cuLKh5EN3/U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NJvx0XRwpvUa19ofXSb8Mjnz9qgFlO6GpnC3yvXz0D2Qq9CpuByMzibKnO2pPmSfY
-	 8/gFPKZAuIW/RQaeqi3mmeECxuVE0OsDRW2vc/2i46B7+tfkWDX0YAHz+gAn/8YkeJ
-	 ZmHUMYNmC91rJwNrfP6k07O118v0XzwcUV78Ka34M2WKELrb7Bec+AskhphnGJn77a
-	 lPJfcPGFqjhiF5lrLp3sp+ZJmhHBDTF83R70G+03WJAHZK8pJ2XFKk04oWhbL+NYTG
-	 d14RehpoDJEA7jTw4tE8VfKqAbmxBOfnefS4LLnaptaNU19276h6jCGzBDHgeGGDVm
-	 49vuEG2KSlLiQ==
-Message-ID: <b970dd2d-3706-4365-9c84-c9474686a34a@kernel.org>
-Date: Mon, 30 Nov 2026 16:41:06 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VqLg+oj5
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2AB121595;
+	Mon, 30 Nov 2026 07:40:58 -0800 (PST)
+Received: from [10.57.35.136] (unknown [10.57.35.136])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CC3313F86F;
+	Mon, 30 Nov 2026 07:40:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796053261; bh=MUlhsBvW0FvccsONe3yo5FxFxsIucCLTsQFGpgzlnWk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VqLg+oj5jm07un5qv49B8ME2kPJehkuHsmxHXhv4XurqOaRWQlU/PWzaxAEDh2tZb
+	 KyxEOrYaRteW7Bd6M16xLnIBoxJH9JwiZtgZ6LK+c/kihEARTBN1O32tHorB4sCTAI
+	 ZmT/PIDhFdfEiHQ2J3fSVOs1z1ytDPG4IwE8oWSc=
+Message-ID: <1570aaaa-87e4-4673-9cda-b2781c3b8d31@arm.com>
+Date: Mon, 30 Nov 2026 15:40:55 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,93 +54,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] media: uvcvideo: Introduce scattered field for
- uvc_control_mapping
-To: Ricardo Ribalda <ribalda@chromium.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Guennadi Liakhovetski <guennadi.liakhovetski@intel.com>
-Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261002-uvc-status-11-v2-0-a98a135df0eb@chromium.org>
- <20261002-uvc-status-11-v2-1-a98a135df0eb@chromium.org>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261002-uvc-status-11-v2-1-a98a135df0eb@chromium.org>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v5 01/11] KVM: arm64: guest_memfd: Drop mmap requirement
+ for memslots
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>, Ackerley Tng <ackerleytng@google.com>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-2-steven.price@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261130142534.219108-2-steven.price@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Steven
 
-On 2-Oct-26 13:21, Ricardo Ribalda wrote:
-> Most of the mappings are contiguous, but the one for
-> V4L2_CID_ZOOM_CONTINUOUS is not. Instead it uses bytes 0 and 2 but
-> not 1.
+On 30/11/2026 14:25, Steven Price wrote:
+> Arm64 rejects guest_memfd-backed memslots unless generic KVM marks
+> them KVM_MEMSLOT_GMEM_ONLY. Without in-place conversion, that flag is
+> set for mmap-capable guest_memfd files, reflecting the original arm64
+> requirement for userspace-mappable backing.
 > 
-> To force reading the byte 1 every time we set the control we used a
-> fake size of 0, but that was far from nice.
+> Realm VMs also need to bind private-only guest_memfd files, which do
+> not support mmap. Their fault path obtains PFNs directly from
+
+We don't want to support private-only guest-memfd for Realms. When we
+enable inplace conversion support, all guest-memfd slots become
+implicitly GMEM_ONLY, implying if a VMM creates a guest-memfd slot
+with a userspace address for shared pages, KVM ignores it and
+VMM would be shooting on its foot.
+
+This is true for all architectures with in-place conversion and in
+our case CCA is simply turning the switch on. So, please drop this
+patch.
+
+Cheers
+Suzuki
+
+
+> guest_memfd through kvm_gmem_get_pfn(), without a userspace mapping.
+> Remove the memslot restriction so these files can be used by Realms.
+> Userspace remains responsible for supplying backing for shared IPAs.
 > 
-> Instead make a new field for this kind of controls.
+> Suggested-by: Ackerley Tng <ackerleytng@google.com>
+> Fixes: 32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed memory")
+> Signed-off-by: Steven Price <steven.price@arm.com>
 > 
-> Cc: stable@vger.kernel.org
-> Fixes: e5225c820c05 ("media: uvcvideo: Send a control event when a Control Change interrupt arrives")
-> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
-
-Thanks, patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
 > ---
->  drivers/media/usb/uvc/uvc_ctrl.c | 6 ++++--
->  drivers/media/usb/uvc/uvcvideo.h | 6 ++++++
->  2 files changed, 10 insertions(+), 2 deletions(-)
+> Changes since v4:
+> - Remove the arm64 memslot check that requires mmap-capable guest_memfd;
+>    Realms can use private-only guest_memfd backing.
+> ---
+>   arch/arm64/kvm/mmu.c | 7 -------
+>   1 file changed, 7 deletions(-)
 > 
-> diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
-> index d2f722bc3459..6224ecf28ec6 100644
-> --- a/drivers/media/usb/uvc/uvc_ctrl.c
-> +++ b/drivers/media/usb/uvc/uvc_ctrl.c
-> @@ -998,7 +998,9 @@ static const struct uvc_control_mapping uvc_ctrl_mappings[] = {
->  		.id		= V4L2_CID_ZOOM_CONTINUOUS,
->  		.entity		= UVC_GUID_UVC_CAMERA,
->  		.selector	= UVC_CT_ZOOM_RELATIVE_CONTROL,
-> -		.size		= 0,
-> +		.size		= 24,
-> +		/* Byte 1 (bDigitalZoom) is not part of the mapping. */
-> +		.scattered	= true,
->  		.offset		= 0,
->  		.v4l2_type	= V4L2_CTRL_TYPE_INTEGER,
->  		.data_type	= UVC_CTRL_DATA_TYPE_SIGNED,
-> @@ -2815,7 +2817,7 @@ int uvc_ctrl_set(struct uvc_fh *handle, struct v4l2_ext_control *xctrl)
->  	 * needs to be loaded from the device to perform the read-modify-write
->  	 * operation.
->  	 */
-> -	if ((ctrl->info.size * 8) != mapping->size) {
-> +	if ((ctrl->info.size * 8) != mapping->size || mapping->scattered) {
->  		ret = __uvc_ctrl_load_cur(chain, ctrl);
->  		if (ret < 0)
->  			return ret;
-> diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
-> index af8cef94ffff..69ee3d0c971d 100644
-> --- a/drivers/media/usb/uvc/uvcvideo.h
-> +++ b/drivers/media/usb/uvc/uvcvideo.h
-> @@ -126,6 +126,12 @@ struct uvc_control_mapping {
->  	 */
->  	u8 size;
->  
-> +	/*
-> +	 * True if the mapping does not cover all bits between offset and
-> +	 * offset + size.
-> +	 */
-> +	bool scattered;
-> +
->  	u8 offset;
->  	enum v4l2_ctrl_type v4l2_type;
->  	u32 data_type;
-> 
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db7..40e6159f4aed 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -2838,13 +2838,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+>   	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
+>   		return -EFAULT;
+>   
+> -	/*
+> -	 * Only support guest_memfd backed memslots with mappable memory, since
+> -	 * there aren't any CoCo VMs that support only private memory on arm64.
+> -	 */
+> -	if (kvm_slot_has_gmem(new) && !kvm_memslot_is_gmem_only(new))
+> -		return -EINVAL;
+> -
+>   	/* guest_memfd is incompatible with MTE. */
+>   	if (kvm_slot_has_gmem(new) && kvm_has_mte(kvm))
+>   		return -EINVAL;
 
