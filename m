@@ -1,98 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074877;
-	b=g2goShayrgk7CJDjsckcOLvvVUJjK+/iI5TBrT9qNP546TWycctVfyQrFlspG2oVJZh4
-	 0itO+7IteGZLz2FQDrVJm+7mB4bRRd9UtTPoS4KukEClQBoDzj/FKj8iPP1/GVpOOY4Va
-	 17lkBMXF+vfObOZjjJDqneuFme/J65juhLec4nZIktGFnZZtkoCUfgpvp2DEWSpYg8AuW
-	 9wE8zCeVpWzJZ2uwnpNf084l+5C5QzoVd3+/V4OLZzHHpmh4YvEOsV9SJVtzn39ZutdvV
-	 AQPqrxOi4iKIcedt9wxAU4d1lg0fo3LsQnhDmYAhvyvW6CyVuMLqJdEfZ4OTlA4qspQ==
+	t=1796074994;
+	b=zl4aK1R6qlbKj7Tw2vkKmSaF2J/Aotn0sGoVQFScZw51kACj57WKITCvc5dYzDSuDOhk
+	 beTYr0hIFl8iNYTfmfgmuovpHSrSMPHCUXl8QWBnMFMXo7+Sc2AUOpuSW59ARi2eqBn4J
+	 jy6XZJfk6ItY0zBMTTT5Sa/bQrfI90AF3cJXel5iIHod/xl8HYINrPqljX3Xgj7GntNda
+	 zoL1XxqFB1bHt10UbAjNQd4n0FbW/IUaQiUwwmh03KjWfclzix3F3qH5OR0ZIvsABVfMn
+	 E8PgK5pzBlnADLuHlWqy1WEI/+AzMJYcCBENENBs5QsigyarqCbOVrDEoeUkrSnNADQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074877;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xR0uGzAUYeHXizmB5gz7bk72g3HspvuhaneBRWP5Mw0=;
-	b=rSPos/zOTgWWw49FiOd2kTxjIFIjq3D0g1iME0VP3LpqUxEq/0/2BAA/nRzvm1JJsI+N
-	 7rX+Ee6fvb7rXIUHYgA9xguaHMyww+OND8X/6n0wbi1gT0tRvPOjuP6vjqJojHaTLxWA+
-	 KQ53FOOIkZGa+DA0HCQ80P/cMOOFnUFjgNoqalIT7gb5UqCtdb8tNDHDUdZ+OuNKiaWzN
-	 NTzF+8DSu5O6ekUHLe8uwLx9ARmycPlzS78IXKS3rWgJ4y5gmgpEc+J5a57KkX6S+GvI1
-	 WQIhu3f2QYt/kAem80kkamaGAXEB+SoJbhI7v/Ib22LB1X6abO673C1pboiZR+wwylQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074994;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TeRMmcIcRd9QAEUQD57ydBLbgWupuu9rJKFnY9tg6eU=;
+	b=QUnH9n4QYfpnTwuNSbNRy/UfZxGJZZbiGLIMyBtbpIRRPPw9KmH7iRzcJTThxEZy55Nr
+	 +EjyHbZDg+srZ74ls+BOgFWJcaC15COCy9nfNGhf3P9t0tFWn9HXux/lV63zyEKrMvuFp
+	 k179RcJJ1fChSYpwihAcDx31GLfgYKTHZA1xHI/fuEdy7RSDhbzCywgem5Q7F1cRDirKv
+	 6fEbudUOneslGBKavDXR0tvHTkiyt3b4a5CQpid91h4DYRmQ+JOUyHP9PdHTQty1rNtZM
+	 fj+bJHwlP7L3bBc5cxwZqq3eXFn1yUgGPtwoObU+R1nz7I4PrVj6kJLmiBVuz6N+e6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4PRQ9Ak;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr58Et41;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B12D606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B12D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3575606A31A;
+	Mon, 30 Nov 2026 21:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4PRQ9Ak
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so86176645e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:41:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796074875; x=1796679675; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xR0uGzAUYeHXizmB5gz7bk72g3HspvuhaneBRWP5Mw0=;
-        b=w4PRQ9AkrILXSJrceM+sl6s4ZUKQarRAqKltz7lzsv2OMG0vniyXNt632Qx+Bw47r8
-         N8O8br5TwN+Cpg9pjVDn3a8BR7p3o6eWMo7KKX6qhQ/Z9TwPySZ8s6wpNKi0G3vBBLWc
-         I7Eo9dNb2YZ3ktMxxdodPqfc/80CWL4eUtDFDgLdqOd7YUHIC/EuM/sReq1GM2EJm0Ms
-         37PvrJ5noIynVz87t7N2BD0kK6FJpPX8QrdASXOtM1cI0SHGE6mTNuLaUUUjnYH4Be1Z
-         sM25ZCMtDi7y2y7/r3ido4av5JQJpG7qtCcdRTyjWgqlqBsPW6tHLBoz6xngGGoyDOwK
-         Odag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074875; x=1796679675;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xR0uGzAUYeHXizmB5gz7bk72g3HspvuhaneBRWP5Mw0=;
-        b=RcbwFNBPiQwzeY5jSf0XRNtaa8Dy4wQyg6fTc/dk0sKFjnp76m3kd6zCM/A2tv+F66
-         fwFxIKVvwEahjtyb8ZIrsXRPotolhdU0WKLe4zJvQu/tY1jBRAeGTmcg9FTm2aTC3ZWy
-         hNmIakCpQ5HcW7sTJpnpNyO8pCOCVtOhap9U+qMmAhtbxpP+zri0QwGeiC1QFZTirQR+
-         FQwrB0FsK64hR2Rm7MZbZVVQAGqqrmMc0JWsMr7NSR3wLPY/Xw7x//K303QYTgn0yrxs
-         9QS2Cr1jl6qvI24r96QacuKwep/Yp1k++MkZvUgabfRHbODxBCTRdSqgorN6EMCg1qkn
-         bDSg==
-X-Forwarded-Encrypted: i=1; AL+hErFiX1nTDPkUMiTBYUiwPe1BK6FAMy2B3YL/gCUmEkyRmM+NHfoc+xo4OUWw/kGdjB+ibxR6Rxp8GmtxmBU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eiINKyRUROpZJWomjrY0S+iX5sNCeD6rLYb6nlT/+j+idSBMT
-	qGrwwyGo+uwTfP6LmcWFucVA0/Zq1HROdy7/+aqZk/LlM1ywuBVv2XML
-X-Gm-Gg: AZFdTZcQQ937MCphLA0RLWUf25xS3ggrYfWnqJlDXzAhVq3Ka+fL38Zp1XF2xdlfM7a
-	Mr5t2JAjs4vC+Ay2ZsnMwwPFlMvSYxHlAQ63nYYmlwW9A4UwBvo78YuI0K4CYFwjBy8oXA24UOA
-	ukbEnwpvd8nIsbtOdBvQ+na2kO+QX9cSWSc9lr84D3fpyLCW1T6fbAsf3+xhWdt9/w4HJmVX8wn
-	uP6xREnCCN7eOJCPisMGhIx4/PF0XPZxJa+7ZYFTPRzw/jNcLI7vDHi0qJ4HAgaGisS9AbjY7Rq
-	elh/1kAVqm0hNRNaciz1Qc41DY2z7JooYkn7/4EQuKN33X1xJlfwo3QStFlCsukDDJ567ptyxYZ
-	T3kMpfhGqBXusUKaCaMS+c+1WKmZJvkbVoKTbbJFNnFbE9BN6fq1zEWK6dzuWn7gvV4Xi8JxIDe
-	vsVFw80sdVPUYy55MYZxciztBlwJ405H/3d/Ej1SLJRLm9dBnMSa+6oboAmLrlQFHXzxzAzuqIk
-	qdGJSN+QnWhnbmeTCoLg5PsnoBgshY3ECW3/wkigWizXo0n7sEHgmLO2MFA215NjT4uRNW7LFYh
-	2gohKwkkn+fNm3IoWNTgEL9TNya1eg8aAuz9ei3a12j7v2L5CMvGWWbj+gC0v04l
-X-Received: by 2002:a05:600c:674b:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bb8880f267mr644027945e9.7.1796074874751;
-        Mon, 30 Nov 2026 13:41:14 -0800 (PST)
-Received: from raviolimobile.tail5f26fd.ts.net ([80.176.161.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849e598sm969008075e9.8.2026.11.30.13.41.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:41:14 -0800 (PST)
-From: Fernando Rimoli <fernandorimoli11@gmail.com>
-To: Benjamin Mugnier <benjamin.mugnier@foss.st.com>,
-	Sylvain Petinot <sylvain.petinot@foss.st.com>
-Cc: Fernando Rimoli <fernandorimoli11@gmail.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hans@jjverkuil.nl>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] media: i2c: vd55g1: Two control fixes
-Date: Mon, 30 Nov 2026 21:41:09 +0000
-Message-ID: <20261130214110.1371891-1-fernandorimoli11@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261105004907.150545-1-fernandorimoli11@gmail.com>
-References: <20261105004907.150545-1-fernandorimoli11@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr58Et41
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4891F00897;
+	Mon, 30 Nov 2026 21:43:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796074993;
+	bh=TeRMmcIcRd9QAEUQD57ydBLbgWupuu9rJKFnY9tg6eU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hr58Et41kTUUi9b1D1pMm1AjLWtHJobCAOPIkTT3KGx3cMmn45wSVlTYKu2zBdv99
+	 n50Rzm+iGxpK7OFv1Vw1aBBRADvdNKxVGGvkYClJHDF8EjZjIZ0C/T1puqkxqgN2xT
+	 mDe6S3qNFKNMGmKnIV4EJrsD0/3oN/zb3pLlzZw3YjjJyaZfbEoDZMlcEM2kZCwESv
+	 b1ecKtTzMRypuiQ0vEVndR91UhO8FowwyFUYA8ltLS0iAcmudzRhoE7eIYsXVgdJcO
+	 4oD3VvZQszCkWeeHMZhhyKwhtqeK7+uUbin4e8jCrbZCZHDGE22UwOy/gcnaGQglkq
+	 ld9KbThyF73kQ==
+Date: Mon, 30 Nov 2026 13:43:12 -0800
+From: Wei Liu <wei.liu@kernel.org>
+To: "Pratik R. Sampat" <prsampat@amd.com>, kameroncarr@linux.microsoft.com,
+	decui@microsoft.com, ltykernel@gmail.com
+Cc: x86@kernel.org, kvm@vger.kernel.org, linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, dave.hansen@linux.intel.com, haiyangz@microsoft.com,
+	wei.liu@kernel.org, seanjc@google.com, pbonzini@redhat.com,
+	thomas.lendacky@amd.com, kim.phillips@amd.com, nikunj@amd.com,
+	michael.roth@amd.com, ashish.kalra@amd.com
+Subject: Re: [Patch v5 3/3] x86/hyperv: Add guest support for Enhanced SMT
+ Protection
+Message-ID: <20261130214312.GD5355@liuwe-devbox-debian-v2.local>
+References: <cover.1794935627.git.prsampat@amd.com>
+ <c03379e62765c3408889baef5f582abc8bc19916.1794935627.git.prsampat@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,18 +63,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c03379e62765c3408889baef5f582abc8bc19916.1794935627.git.prsampat@amd.com>
 
-Hi Benjamin, Sylvain,
+Dexuan, Tianyu and Kameron please take a look.
 
-Gentle ping on this series. Both patches still apply to
-media-committers next.
-
-1/2 is unchanged from v2, where Sakari found marking the controls
-inactive reasonable:
-https://lore.kernel.org/all/aum9ooVly1Oq3phM@kekkonen.localdomain/
-
-2/2 fixes the subdev state running without the lock it asserts, which
-goes back to the driver's addition, so it carries Fixes and Cc stable.
-
-Fernando
+On Tue, Nov 17, 2026 at 05:57:00PM +0000, Pratik R. Sampat wrote:
+> Add corresponding hyperv support for Enhanced SMT protection. A fully
+> enlightened SEV-SNP guest on Hyper-V builds the VMSA itself when
+> bringing up an AP, so populate both fields there, before the page is
+> turned into a VMSA and while it is still writable.
+> 
+> Similar to KVM, fully set the sibling mask so that all threads of the
+> same guest trust each other.
+> 
+> Signed-off-by: Pratik R. Sampat <prsampat@amd.com>
+> ---
+> v4..v5:
+> * Remove comment about vCPU sibling mask configuration - Boris
+> 
+> v3..v4: No change
+> ---
+>  arch/x86/hyperv/ivm.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
+> index 2ce4dfe53472..bd57cac18181 100644
+> --- a/arch/x86/hyperv/ivm.c
+> +++ b/arch/x86/hyperv/ivm.c
+> @@ -347,6 +347,11 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
+>  	vmsa->vmpl = 0;
+>  	vmsa->sev_features = sev_status >> 2;
+>  
+> +	if (sev_status & MSR_AMD64_SNP_ESMT_PROT) {
+> +		vmsa->vcpu_id = apic_id;
+> +		vmsa->vcpu_sibling_mask = U32_MAX;
+> +	}
+> +
+>  	ret = snp_set_vmsa(vmsa, true);
+>  	if (ret) {
+>  		pr_err("RMPADJUST(%llx) failed: %llx\n", (u64)vmsa, ret);
+> -- 
+> 2.43.0
+> 
+> 
