@@ -1,105 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068586;
-	b=jLjFI4fdPjfERegWyVTA77fNEv+bhRKu9z+kP3FywnYUlYQ9l0ZVvOo0MvabIG6v9LA/
-	 hBWRDw1ZUgajr/1CwHSYpEwwsodiJySEus/+NDNSZH28yEXfyW9kh7WThT7WKPyNZ+G8M
-	 rZI0Quc+9bTpgvk5PLsYWRu3KB4JhkrulG2IDAsFMHkUQns5V2XprxU+rTkKALHQR0e3F
-	 crAkzlCrQ/g+JkgiINn2sjdquEjXyYyY+0xduj8toXA+40BFcByY3mwF95etCmHAkkm4i
-	 gYUWNsJ21L5ra1i44woFR0nsUrjM3hiZi/6VWXbsem3u0iPGa3G7geCCEfgh1q8D+/g==
+	t=1796068614;
+	b=yVAM0gZ3DBvqq4l7aKe0lH2LiFndC5vMkDQxiZX0atc5FINYM3WmQJ49BBJr3DoI3GXh
+	 kxUTQhO+r8G0uJ4sdPEn9ZG9sxOQ7IO35z8huy5j6lDuDl5mdlkv1m6lE5RpUxV0DnUVj
+	 GpFNvpu23Cz3S8lNomrh1p1ZhbOJO0TB0SH725yPpSZUQLPo5bSHPsSsJDHgbriKkjVUD
+	 0jtPGWW5Xg1tKQTKywesIN1qEEjW1IDmi0nzcNF4DIJW2F+QlV4mcBhYMap5VdbZKGoW/
+	 H4+jx+fpQa01Q9fXx4O0o6wDKFiOyCTW4wJvwqfLZX6YIUXswm6I7N2arag7dERl+1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068586;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=HaniF7ZmpuaRNAFl50BqX4suRB+PTmvwc1JFmcginTI=;
-	b=OULkVlT2Uxp6HslGjwL/r0L4vu4pm4xWXlehgmY+NOjNkem3wlm/070iQRD/iMdEKEk+
-	 ug/Yy62Le7dCc53QjnHwIHNZAgMjyfTIBrn1ZMMjaDUw1+iD13GVWNl6b1dLEMSYmzEfS
-	 ozVWpJLIBDocrZ8L4JSiUOrZQrEOR5PHkgflA8Z2MO0cahLpOd0cJYzopBKA/9w2HF4UO
-	 +qbfA5QQos/Sfbzu8zCSQ5M+bgMV+kOLYRXztTcY7qCjKC1BUCVJtUvQocGFQrPhyAeTU
-	 aFwa1GtIiB39Zh9hfG53iA8I2Gzc82k0xeOwdtzVFMaAjzCdhkMpotVzjABIE2/k51w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068614;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=E52L4MCiMEpFkX8iJ7ukYx1hqDE8ivJt9PGxVVPejE0=;
+	b=YQmkBMV57t1LpFMW5SfsdzUWG/uVMlwsM0NwgwxYeRq1hQO6wmGeEGnynP90K5oTY87L
+	 eXkm9rBjZDEuq/AgWd1c73Y35AKAVr+m8jnOWtPhdH7OlqiWnp1Z/j+0sXuivBmigxdk4
+	 iNBvVKxNYmxbOgkb8LLkXqeo/VXiYm66HXCdnKuyExDqsEFESlBYWEduwzkoH68hmB4CY
+	 ksFEdCH7Z0Y8VoNPdJUcu8OBeCyIZOwr0W2VxgXdKok4rcW9eaai7sEEraK8+VGnXMMbm
+	 OCKcM2ylm25TyJSMEK/vJIIAn14BAxMeepkX2AiT36CnWRFPFuxfsXw5SoQzzLwLWPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY5uY4nP;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=g4kxeC5X;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318A0606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318A0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1841F606A320;
+	Mon, 30 Nov 2026 19:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1841F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KY5uY4nP
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385d8a00598so18856195eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:56:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796068585; x=1796673385; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HaniF7ZmpuaRNAFl50BqX4suRB+PTmvwc1JFmcginTI=;
-        b=KY5uY4nP59Yx8J3LOb0L/zAbWiKa65xl1HGbcCNc8JXRc/MxGwlZhibuaLp53NOv3X
-         fsfnVyA8wrXdeHZyo5dX316xM5V7N9O6HPhgakModmxJSUVByjbxdyQSZDBMGu03NDrm
-         fRf0AtaQ6Rc5GhUm2w+bEfS0D4yYFi9SGN3xQD1rh/R37680/OvCZORbVBos/2kYOZu9
-         7GCpfrDSx7/phKpHdkCf6UToxdboYVDtYFKJOVzCTsr1K2e/ivKLIQqVe7aIW18P3nV6
-         VRe652tNgs6X8OpSRMuWMsOUdR0swd+Enh37m2rIUI+tK61bgS8YBKpRz2h3R0lvEw7w
-         tcZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796068585; x=1796673385;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HaniF7ZmpuaRNAFl50BqX4suRB+PTmvwc1JFmcginTI=;
-        b=Atj7QGXOdTKfsUWjhJl2ZaI/RT5CxWIL0eqKrd7JintDZ0I/bzfqF3tjxvvL98JcNG
-         j4cVgYSOclUWkS2dSE2OusUzGrBh0EFnfsuczBXdks8a8PylD718d3/RqgRE5qM2HfTA
-         aRssbZbTO2gAQffmSMwFfQb7KFl3vKKJMq3w/c9rlZKCCp1C5rkiCX9NOL29ycL+7vwT
-         dP5ZxuKHK8MTZOWgsAMKDuiJNqbZ1ZEriegkV5Yn2kxjfFnyLMgZX2pJrf+aIi9m4yvQ
-         sYqXE5UrI31IyTPOFfA4vuCPyXbZwzc/rJDs0hjhUtsrKX279DosRdirZCTD5BCeb1y9
-         D8mA==
-X-Forwarded-Encrypted: i=1; AL+hErGLLDEnFLpFVpe426Dpa7SzdP5UTWFBRpH/nwGm70WLQ3Em3K/Q55c5md9iQFsCGu84PeD6qlZqSiGxaXk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9b+P8wHhOib2IRGVMAwOfJPNBgc0Adwh10OgZ3BO64WPs0t2V7
-	Szp25QNp/QsrSoL7QnSmMiKIESEi0H7HcQs+XH6cGhOq0VQZUfJpBeH2
-X-Gm-Gg: AZFdTZfU4GdszBZbkEPj9YiLNNw3L+zXm430peTbI0H8gzKnOUwojdGR5lQgc7H33K9
-	1wPqTKsKMEEaXhDaXtqc4miyAUTTt7GWDtYSPZQzgKg+XW/cOEFVeIgMNjebMh+JvlcOAgapQ+q
-	OYAndtRgRdAyDyqtMD6Hb13n+sUSXVBe7oLslQofJ8WnRLepX9DMnp8fo8gwoZyxF4nzGua8b1F
-	Lk8ehGCZa855X2L13GkFD0hZlpeamo4ZnZz+MGDdOzfio7hE37SoWViyt2cDVaB1vgBNlBmeHrb
-	yb6VV4RqQTbc1FdFgx71Ne92upyploAivhVFkLsc9QyFO2Oubd4BklTtoH0lGUalY9uGjJqGXPS
-	5uQK26m8+VXHrajAr0iNw6tZ7SRILQFr1A4QXKYhhiBZaZZem97vQw9W9lNn5Qbn1a+N3hQ2FJB
-	OYmRAWkzM1C0Uxh589sDjS8VHeEbXKpdUET+4S09mzjY5JALaeR3U4t1n+TJUrhsGczzxR7WRCN
-	qUdIriIfMSm78HwBbQuZ3DSCkWUTcd1BlO9oeA/gjzN80p/4vvF+xsZH6I8mQfuXtFynQB6WnTi
-	p+hrgMj7sRLxq9F1DR5CJavsKdWqaRHVdJCnH5iAKDhaP6+MCN9OjQjG2Fh7fQI90ZtZnwlSf+/
-	tbYO//oSzBVUE/nKvDzTv9bU84OM=
-X-Received: by 2002:a05:7301:4718:b0:369:1401:c5c2 with SMTP id 5a478bee46e88-3857025806bmr35319805eec.26.1796068585072;
-        Mon, 30 Nov 2026 11:56:25 -0800 (PST)
-Received: from smalls.localdomain (ip-198-145-71-161.az.bambroadband.net. [198.145.71.161])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm62800371eec.17.2026.11.30.11.56.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:56:24 -0800 (PST)
-From: Hunter Laux <hunterlaux@gmail.com>
-To: Paul Cercueil <paul@crapouillou.net>
-Cc: "H. Nikolaus Schaller" <hns@goldelico.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Paul Burton <paulburton@kernel.org>, Pengpeng Hou <pengpeng@iscas.ac.cn>,
- Takashi Iwai <tiwai@suse.de>, Janusz Krzysztofik <jmkrzyszt@gmail.com>,
- David Heidelberg <david@ixit.cz>, Paul Boddie <paul@boddie.org.uk>,
- "Maciej W. Rozycki" <macro@orcam.me.uk>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Danilo Krummrich <dakr@kernel.org>,
- Vinod Koul <vkoul@kernel.org>, linux-mips@vger.kernel.org,
- linux-kernel@vger.kernel.org, letux-kernel@openphoenux.org
-Subject: Re: [PATCH v3 8/8] MIPS: Ingenic: Expand Kconfig by MACH_JZ4730
-Date: Mon, 30 Nov 2026 12:56:24 -0700
-Message-ID: <179606858453.2075982.13438930379264622106@gmail.com>
-In-Reply-To: <a8706b933ed64eee14bcceaccda292a7e2ddf0a2.camel@crapouillou.net>
-References: <cover.1795886445.git.hns@goldelico.com>
- <fb77b09fe64aab86a81aa139e3dfe30d955cc07f.1795886445.git.hns@goldelico.com>
- <a8706b933ed64eee14bcceaccda292a7e2ddf0a2.camel@crapouillou.net>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=g4kxeC5X
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdZXx1zy9z8vFt;
+	Mon, 30 Nov 2026 20:56:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796068609;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=E52L4MCiMEpFkX8iJ7ukYx1hqDE8ivJt9PGxVVPejE0=;
+	b=g4kxeC5Xgen9kZoNwzy4jAE71jcpWLqd4MIgkaoKGYGLiZH4REghynCrQIZ7Ujw3UmzFYA
+	2OGjr5BJopVaPRHliF0qnaq7xJf0lc+yVUKOGIDTqV/iv3AYW8oUxx0F+8Y1TOeD2wl1xr
+	GuJ8TxWtB/0euJdxElOGCszjWEPq6PorCkwFFjWDVfPU9UX8W0iHlCXSCS/6E+d8N/D+Ho
+	7a00AptVSI/E1Z4nxqlmNBCP+TOmtSjpO4j2Zoz+SJgwsSpaQ2p/sO/etHqCX+7g8seIWf
+	MeEqsK+aEatH09cFXAKDpDT/P0rz39SHae9UsRX3I9gG8gQ41UJ9K9RINP4DxQ==
+From: Manuel Ebner <manuelebnerli@mailbox.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	Anubhav Shelat <ashelat@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracefs: fix kernel-doc
+Date: Mon, 30 Nov 2026 20:56:26 +0100
+Message-ID: <20261130195627.1893730-1-manuelebnerli@mailbox.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,21 +71,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 22edc9297c0d0c9edf3
+X-MBO-RS-META: obzswqto8g56gystqfgft3jp64798rfm
 
-Hi Paul, Nikolaus,
+Update function name, fixing:
+  ./scripts/kernel-doc --none fs/tracefs/event_inode.c
+  Warning: fs/tracefs/event_inode.c:667 expecting prototype for eventfs_root_lookup(). Prototype was for __eventfs_root_lookup() instead
 
-> I guess you'll have to do benchmarks. I think _CACHE_CACHABLE_WA
-> should always be better.
+Fixes: 42ecc8eec338 ("tracefs: Add read-only eventfs filesystem at /sys/kernel/events")
+CC: Anubhav Shelat <ashelat@redhat.com>
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+---
+ fs/tracefs/event_inode.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Store throughput to a 64 KiB vmap, MB/s:
+diff --git a/fs/tracefs/event_inode.c b/fs/tracefs/event_inode.c
+index e57c962ca4..8c7f94420e 100644
+--- a/fs/tracefs/event_inode.c
++++ b/fs/tracefs/event_inode.c
+@@ -651,7 +651,7 @@ lookup_file_dentry(struct dentry *dentry,
+ }
+ 
+ /**
+- * eventfs_root_lookup - lookup routine to create file/dir
++ * __eventfs_root_lookup - lookup routine to create file/dir
+  * @dir: in which a lookup is being done
+  * @dentry: file/dir dentry
+  * @flags: Just passed to simple_lookup()
+-- 
+2.56.0
 
-                                   X1600   X2600
-  CCA 1 _CACHE_CACHABLE_WA          1245    1598
-  CCA 7 _CACHE_UNCACHED_ACCELERATED 1245     102
-  CCA 2 _CACHE_UNCACHED               93     102
-
-Of these, _CACHE_CACHABLE_WA provides the best performance for both
-cores.
-
-BR,
-Hunter
