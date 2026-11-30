@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045160;
-	b=bt9JYYmQnjRDmW4NiNfIIUfFMvIqetwKSsi8mtcTDZ8xBeHXGyXqe113RhvjiGkEreWn
-	 yRArDpI8kekkPVgIe/01zmoueyq9PRH01HciBJZe8OFpJelyqgJSFSycLVh1mtbYzd+5w
-	 WDlVwNXqQLJNyXPk3bMV9ppnwd1oCl5DTFohF94hglBL6342L3TmIjtmYNkdWgh21uxSK
-	 x4I4Lb8CRT/FXLCdPBEWpeQG0Un30aDlLzgKSZ8iGUVndGlvAOg5k6Mq7XycxfwyfDZ0a
-	 wkbkOm/qr35DTR5EQ4WlrTaAEOZ/UEqC1/fQgGmXQfUGUxXdobyQ4AWpAFcBlYzJ91w==
+	t=1796045165;
+	b=JwoRIci22tFzr67Bp9hMWwuMfeVKgJcieWdQBxgjELkMmq/SJXt4npBKrP/5/MfjpYbQ
+	 g/3FkBbtvvs0rh/8lTPX6ljDnmNhhqU3HZH0guXX2HDARw69iCa9jQml8lddMz9cCFl3t
+	 CzBUHWSLeLk4ko6+OGoqFYYwDG9tBJfm+UGnUFhHBUHi8FLxNcDv05t6bO0/oIgNQtejc
+	 nwHAIUw8WI2qi1OSn8hQggPerdQeu+w+Rzw8RLY47xn5x9cMZ3khEYuA3kGG/AUq5atk6
+	 chAxj0FMpKz5QwaaXfY/uXOTl+jkft9LmkGeJn0CbLNSVFUiAmFvLx0nthO4vA/ryLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045160;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qexnKxdXsa6//YuWoeN2PgftPlyMXMCv3PIK4BHsWY8=;
-	b=ATavPEBqUP1yNAskr6Hni/thvmUDHaLJBBvbxSuCpfJLwM2uAPluFGKdVql0Wc2mk7IR
-	 rCpgcVg15yLprRbeDaiV95G17gMkb9HvaGssMeVE05+w7f4b3oLBKaOaoN2KD1OaLq3Uz
-	 bwf4AEnPSrp/x1WcpRzJCMmXIiMrKDcSwv8LCGnWcXm2qlY2bgpxXTQoABfdE+EYs6FnL
-	 fA3e8uR+r/1LEzX1oVvyeY0eonngvwaaixKUv4rx3c5Wm/aE35dfU+odaYtpxQ2UCL4Ch
-	 bJfOyeN5oseh/PjHZ2hxoUL4WR6ytVsFl3m5t4gqbhJABeQrHcGetqHibTELc5uBycQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045165;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=e6pMyyYxiHb/R/M0xl3sHp2CIuK6/Om5dCm5USqlbmo=;
+	b=J7xH8Wx1a6IgO4fM/AD8heP5Pk6WfG8H+9Lkch1mkVDFVCw3MTiF3DSvjB91469ha53b
+	 oLgHkmtwXh6FMndPxbax3Opm9qESlZ4355Zk8NEokjsKnGvRQrBsdelcsH+8h18ua/tre
+	 7oqUhU1IfzL3aZoTrCiynNfj2pHbVuZWcoPOaasBDrnf4ZO4rw9Spw9obKgU5lsjq0YnA
+	 PdwU0+mVRq0fuNgegNMA9HMqELLxgK8PQwSF5EIc3v8ypbVWMAhFpxKB/XKvWKEuOICP0
+	 uYuhbIRIJPozrjLL1o+4jAOSp2JN8Gw2J1oS534fO/3Va0QhCtDI2YZx24cCOFywh9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FyKEbI8p;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=pJKj3EZM;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A28606A327;
-	Mon, 30 Nov 2026 13:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20A28606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BE6606A320;
+	Mon, 30 Nov 2026 13:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39BE6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FyKEbI8p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=qe
-	xnKxdXsa6//YuWoeN2PgftPlyMXMCv3PIK4BHsWY8=; b=FyKEbI8pRsxVRTjaAn
-	Yu4DsgcG9ZVqPGy/WWIjSBb9BjjnkpPIBGDMzujt/bfKTLYdiqnhMBzjfZTPb9sA
-	pDqPp/IrW++E0Rtu8EdWnUN9W1GIHd8JI1BQ/x8XPu8VXn9t7humpgAH5AZOlhJ2
-	YEVDlRvieiOPBTWtNpNTs10g8=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3_xtNeQ1rfgBsLQ--.56114S2;
-	Mon, 30 Nov 2026 21:25:34 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: broonie@kernel.org
-Cc: chris.packham@alliedtelesis.co.nz,
-	linux-spi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] spi: realtek-snand: select the MMIO regmap backend
-Date: Mon, 30 Nov 2026 21:25:31 +0800
-Message-ID: <20261130132531.83759-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=pJKj3EZM
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 806704B0;
+	Mon, 30 Nov 2026 14:23:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796045006;
+	bh=W7pf3OBkc6q0KPuSWMd6NlK2hjdyV5RC48aD7mRpIJA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=pJKj3EZMrDTX1o92aHApZQjBQ8IQpL9lyzjjsGkFmvbuybKv6rYLeb1s1haNEx++R
+	 sZYcFcyhkVprp38euS3sMPqEB+qLg836UxgjHjBrVg7aLQSStSrKPVTTlKczdqFsTU
+	 7D7tev6+WMsmGNyRYxdYwZOCDoVv1z8j8tkc7jLA=
+Date: Mon, 30 Nov 2026 22:25:58 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Ricardo Ribalda <ribalda@chromium.org>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] media: uvcvideo: Sort all the uvc_ids quirks
+Message-ID: <20261130132558.GB91231@killaraus.ideasonboard.com>
+References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
+ <20261002-uvc-sorted-v1-3-65f52e4d7e16@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,46 +62,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_xtNeQ1rfgBsLQ--.56114S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKF4rAF4DZw47uFWrXr18Krg_yoW8JryrpF
-	WSgay8AFn2qayFya17Zay8GFy5ua9aqrW5A3Z7tw4q9FyruFyfua4qqFWfX34UArs7Xry5
-	tr90g3Z3t3WUAwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRRbyPUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7g6PWGsNeU4JzQAA3i
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261002-uvc-sorted-v1-3-65f52e4d7e16@chromium.org>
 
-spi-realtek-rtl-snand.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but SPI_REALTEK_SNAND does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+On Fri, Oct 02, 2026 at 03:29:07PM +0000, Ricardo Ribalda wrote:
+> We seemed to have some devices out of order. Fix them.
+> 
+> Also, add a couple of auto comments to help the CI identify what parts
+> needs to be sorted.
+> 
+> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+> ---
+>  drivers/media/usb/uvc/uvc_driver.c | 35 +++++++++++++++++++----------------
+>  1 file changed, 19 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> index 049566a4e5f7..45267a59003a 100644
+> --- a/drivers/media/usb/uvc/uvc_driver.c
+> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> @@ -2550,6 +2550,7 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
+>   * Sort these by vendor/product ID.
+>   */
+>  static const struct usb_device_id uvc_ids[] = {
+> +	/* keep-sorted start block=yes */
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+I'm really not a fan of this, but I won't oppose it either.
 
-The issue was found by our static-analysis tool and manually reviewed.
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 
-Fixes: 42d20a6a61b8 ("spi: spi-mem: Add Realtek SPI-NAND controller")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+>  	/* HP Webcam HD 2300 */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+> @@ -2582,6 +2583,22 @@ static const struct usb_device_id uvc_ids[] = {
+>  	/* Logitech, Webcam B910 */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
+> +	/* Logitech HD Pro Webcam C920 */
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
+> +					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
+> +	/* Logitech HD Pro Webcam C925e */
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+> +	/* Logitech HD Pro Webcam C922 */
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+> +	/* Logitech Rally Bar Huddle */
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+> +	/* Logitech Rally Bar */
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
+> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+>  	/* Logitech Quickcam Fusion */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
+>  					1, 0) },
+> @@ -2600,22 +2617,6 @@ static const struct usb_device_id uvc_ids[] = {
+>  	/* Logitech Quickcam OEM Cisco VT Camera II */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
+>  					1, 0) },
+> -	/* Logitech HD Pro Webcam C920 */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
+> -					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
+> -	/* Logitech HD Pro Webcam C925e */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+> -	/* Logitech HD Pro Webcam C922 */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+> -	/* Logitech Rally Bar Huddle */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+> -	/* Logitech Rally Bar */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+>  	/* Logitech Rally Bar Mini */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+> @@ -2810,6 +2811,8 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
+>  					UVC_PC_PROTOCOL_UNDEFINED),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+> +	/* keep-sorted end */
+> +
+>  	/* Generic USB Video Class */
+>  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
+>  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15) },
 
- drivers/spi/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+-- 
+Regards,
 
-diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
-index 49088e5..bc923f5 100644
---- a/drivers/spi/Kconfig
-+++ b/drivers/spi/Kconfig
-@@ -936,7 +936,7 @@ config SPI_PXA2XX_PCI
- config SPI_REALTEK_SNAND
- 	tristate "Realtek SPI-NAND Flash Controller"
- 	depends on MACH_REALTEK_RTL || COMPILE_TEST
--	select REGMAP
-+	select REGMAP_MMIO
- 	help
- 	  This enables support for the SPI-NAND Flash controller on
- 	  Realtek SoCs.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+Laurent Pinchart
