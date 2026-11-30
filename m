@@ -1,72 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060156;
-	b=UYnaXx52aBa4nTjdu/CblgpYpZ65ONevBGgv3Xn/JQHnR4d1yId59TQ6lgINwtrszbMD
-	 DPq1ca/2OBwjXU2NDDVmXLtJnNtf2jGnQ8o0ovm6U8q1sQ8Qcw7N0pz6jpNfBnHAg2AR7
-	 QaGTuNznVwAALIuuQvn9kMPH0Qfgu8y3/Pa1Am15rzPcexNCEEhiN2rQC/eh7qiyKBuPq
-	 jgmTv9uCvK4t3ldvTn44hvnErnzKC31bfE7A9fyEidwquLhFpL8iGJwNUmKMm7Rz4R5Zq
-	 ITQ1WgkWIqaEqDWBakCOvcMGkf6BDCb7AnpPtloECBGO8r7cEF4Bo/4bLKAJFXOO3vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=gy69I8XruNBF75S4IX37QfuSW38hPAHM24F6E/5o+a4=;
-	b=rK2NRYFJDkoRrziexb6oyDwOepEvoObC0Un+gWbaKFKiGqLCf/pznV5Wn8f7DtlpZnWI
-	 +v2TxDN1Wsy0y3yf+OIq8J8fKiAvZF2gx2OA+uWygFEoBIEdPcxzc8H4uA6DDcFnBS5sy
-	 m2jZvW3B3StqwyQ7xyCECRI+lwS1fdFYpvjJj73VZkGSKLtHa8v0Pi0rxCLd+G3QV/kPk
-	 oZsmu8uRy2b9S55oSLb4FPovS4eGH3EA6fENH/tA0yhMGn8T7jtGeUqpbF+lkxpxPtw05
-	 G15UcUveTX5JyGlWwziQjxjos7Yfp7tcqhoBfimvOSka22lN9abUUnP9zW+ddZpwCZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OoptgTTv;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796060251;
+	b=UIAdpUunnORNeDZTjb3eCkLQqvi9mw68L4jvEavVL+JNnibggbrArBzIQ7YIVXCyA/Gm
+	 fL+TdSaOaH4oORjwe/tBNCnfzFDyIcd5EWq3V3ZvSgjqns7yWVp8kzHf7FwohhD/l7LbT
+	 uZ/OzK6dKwhjLmzyCvLbxaBy8co11vbYS8qA+WQ4zoVBNAkxlnrIN2t03gr8ilp2IBmhE
+	 0vIueP/7ZRbV8g54/BE/Li4p88aC1lm7v+OwfnQL2+Nb1kj0PZRePWW63TnCfc6bcR4MH
+	 681LQ8EG0d8vL2JFEcksroYTFLdGjLfVqydx/7vWGB0Vdte7eSD2v7/N8dyiDufYUmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060251;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:From:Date:Subject:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=RqhlKKhRdSQr2TTaCPZcCj/5BPxuMolGa+8HI1YgqVQ=;
+	b=YqNMAms0qfxABz5uN14uCpIYK1ExECLWbFxkzsMiDHYTYZ89FY2XTRfH4hpBRd780t9u
+	 7aP3MMKshiyDMjCDSx1dormq49gch/rv3ZXFjFCVHEegMt8IZWEYIqgM3aZdzFV/D0Fhh
+	 I487OlpL5QNEOo6siukouIv038ibVjwOidnz9wFiKiFWnSC9NvUe/VkfxQyTxFu6dLM2W
+	 KgbT7BOEp70nvaqwT2RHakcePIOhQjKGqL7UYlowLBuem9gqmM6GMrMWf0L4oRAI9YOvW
+	 P/zZfrC5fZlVASAlKH7X76ymv8Iqi+5GjD3TeaXMC7LnMh/ncOBNTkH44zeYfhinX1A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=nKZN3+vr;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MYWbN4nk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D0A606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7D0A606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF66606A320;
+	Mon, 30 Nov 2026 17:37:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF66606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OoptgTTv
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so22711675e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:35:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796060154; x=1796664954; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gy69I8XruNBF75S4IX37QfuSW38hPAHM24F6E/5o+a4=;
-        b=OoptgTTvpp+uj2MKhpXM/o9+W8VF0vRcUswir+XrMPWciKsxroztN80VXoB54HIkMj
-         T41P0NL/Irz5IW+1wAt/Ro2/P3AmwzSmNUFoHgdp6b8YcWiaO8tuJ89VCM9HcnhjTXOe
-         7e1UZTXu4bFfMyaGLdnJteeLr82a1OysoM+MarDIFczMzDJcJRvmMqO4MscG7cMRZmMm
-         cis5v/H61UbF4L6KIefXm0Onmo8cSKTUKtaJCJyq3mPGvoAIq7DNRow8HA4i7cT9v+c6
-         oou0bn6JfmJD+wmuiNr5nFV+QhEs8TpvKmzG+eGI8i7GIzpdJZ9JTXVkSwXoWQAWAeyl
-         8OnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060154; x=1796664954;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gy69I8XruNBF75S4IX37QfuSW38hPAHM24F6E/5o+a4=;
-        b=i3pgVa4bZbhGa0kQTL6fJTEupq8SQh1GsbKzLSkWfQj0Vs+vI37o7COJggu/7vuISq
-         DWEfI03XN7rP8/fflIw2O/VJjQwd6n5Y7WXjTbpWQc22BidVRxPC4kRR+tCNw4mP95df
-         RdZipWad9J1Kfq007y20UjoVQaH5BXGoNySF1kh5WTLA1O35yz5mx0kA/08S1/p2BeQ3
-         XEs2dzTUk2oLR4SiAKzHeIfdaL1USBns3ZBW5th9zP8zyLkAcNqrFI4IHd95sVSWIUhS
-         Sbz3LaO3EIVo4lVm60wmJQnpojcK2FEhCzpt9EuXCbPRCPRoTQde18r0Hj9rmhehpj0V
-         /d7g==
-X-Forwarded-Encrypted: i=1; AL+hErEVa8UnuWIkuYel0XBoPwRb7n/XDwOPG95CbTEh6z/nnKo8+vI1dW7RhOsIp9s654g9gNXAtqgJc/oPUG0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1Wmax+5xOzGFJ0gCZDzsjqiQKsr/SWJFBg1wTLFm42/YDjOkI
-	FC/p2pFmasg/Z1y8eN3R2i4r4pgb8JEfE2mU2fBy52mocK5QrpcDUGdWuFUiNH+6rSxh5038VVx
-	W2AIixH1+ZjxE6g==
-X-Received: from wmg12.prod.google.com ([2002:a05:600c:22cc:b0:4a1:8e4a:36d3])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1d03:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bb888130cfmr778957955e9.18.1796060153719;
- Mon, 30 Nov 2026 09:35:53 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:35:53 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=nKZN3+vr;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MYWbN4nk
+Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFkbPk1969601;
+	Mon, 30 Nov 2026 12:37:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=RqhlKKhRdSQr2TTaCPZcCj/5BPxuMolGa+8HI1YgqVQ=; b=nKZN3+v
+	rQfzAN1WVEk99xIsclERv2fMQblYtT3WUP19pcVYhdITIlsJTddbzKZlAP2U3y0U
+	+SR9Axrb6Qq/aMjloGgmX6SsEDXw0Z3CHCRbUJnELwYpBkRetvFZ7IOkkpsBLogN
+	mjslz57HmgKDSlPQBAYd1Dl3QzIp+KK1cCRCKcmrYuUEMiMROfYinu0r8unLsDCg
+	ShyodAcg+3YCilIzYK//qZCcyV3l9TjaRbyS4LKJBiTJGFAEqpz+NztzTgkCijqW
+	SSHr6e6Tq494oj0BeMHHIxRRjI0OfPYVmo8fmJWDK+vc+tYfVnBU5Z1h09l5Rsuz
+	ngVAfKwPtlclcxg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=RqhlK
+	KhRdSQr2TTaCPZcCj/5BPxuMolGa+8HI1YgqVQ=; b=MYWbN4nkCLACIgZTao1qP
+	qodZXBLb0ehzkPVMtrlEefpQMt5zD/MMbk4eB2EUSotexXhq9jYXJhVlVPPNte/o
+	QG67O+HxWT+60n5p16gy+mfHz1/ETxjauT8phcfYb/+gA5x+TXf5xzarkB9wSDeN
+	06RvyFCev/fCZxr4sB4IUTewSn3yWaSAGu45az+ayLcNjLPJfi0XULB9xv1lg9XT
+	HlhQZayo/EXgfhZVMBDkkTtjW0WdME6AhMPSmntwkz9lLP5Ax+MDZp3fgiXTl9Nd
+	4qwt0xUu1rrnHfbk7TpQ86copInMjy4xhSLUmzpUrbXU/uD2LlqwP/Zx9lP74v22
+	g==
+Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11012058.outbound.protection.outlook.com [40.107.209.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4j7vr72hxy-2
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 12:37:15 -0500 (EST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ifnVIdDwk02Mfzbd3gZ9jOGt95HLJuf9OgNk8Gf+h0TfTPd047Ig9+DQwP7uojhCyHfsewgIx+nyeSGPSPoKvgD1LNWNSeFdf1t5YWghM03gYZnVCLRioNfJLrayeAoVwHWRZHOlS0MiiHXLk0O2dXP8K2HcKmOk3EUUYgZ/bRoyVl6KWAGQr+FCzGh068C3I4kbF0uesnM3AQdt1A8LL/bokAWUjen18YJs1Qq3Cq1VYzZR2aSAE+71JXJUG9HgBljLNbjsqcAC88d+1Pqts51szg2+bKmGTvrOhtwdt9TDgkla96f0+bltLP5hg/4+X5jt4Dez39uXyVg/WqV8XQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RqhlKKhRdSQr2TTaCPZcCj/5BPxuMolGa+8HI1YgqVQ=;
+ b=ZYjjgkR8MwZ/7d1PSgNo00DKrGo8xwjN4wzIPAopEPEbsasJOOz8xCx4hOsID8saas0S0cj1tYB35348p3LmkldI/YleQsUV5cUreMGVGBinabNozwUq4qQ8r0sjxr8HklMQwooQyXQsOLu7rgjcNv0E32ycflJW7hi9iDGC5G46D/BGQZppXoE+3CIt/O5LAgVK4K1TP8MGsIjPJtNDIWirRT9HkX8Iq5bX7SfYlU1mNc2EpAgyzbOAOr6+GSO/BXpbW+VHyPHAfTtldgUozhsJY0MsAAVrprwgO4xSQEhPqAnMOB/tnA0QeZ/X0HRRLcTjqAEULmKkAmRK+AD5XA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
+ dkim=pass header.d=analog.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=analog.com;
+Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
+ by BN9PR03MB6138.namprd03.prod.outlook.com (2603:10b6:408:11b::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 17:37:13 +0000
+Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
+ ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
+ ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 17:37:13 +0000
+From: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>
+Date: Mon, 30 Nov 2026 17:36:59 +0000
+Subject: [PATCH 01/16] iio: frequency: ad9523: fix out of bounds access of
+ vco_out_map
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261130-iio-ad9523-fw-v1-1-9aee15b7a7a2@analog.com>
+References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
+In-Reply-To: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
+To: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org
+Cc: Jonathan Cameron <jic23@kernel.org>,
+        Michael Hennerich <Michael.Hennerich@analog.com>,
+        David Lechner <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        linux@analog.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060224; l=1475;
+ i=nuno.sa@analog.com; s=20231116; h=from:subject:message-id;
+ bh=MvIs9w3yvi/+yBJiDqqZLF9RGm/zAa4pVVusytvEQGY=;
+ b=QY285nYR6DmkgMreWEQfJX7rIO0fUcReJom5YnctmtoyIjMgDJH8rIwTr4tc3y1YQVnnfRKgv
+ qC9ShWU0vVIDdqIn6mHu7NnSdVWcy9Uwkci+8CAwLOYjErdXRYyacwq
+X-Developer-Key: i=nuno.sa@analog.com; a=ed25519;
+ pk=3NQwYA013OUYZsmDFBf8rmyyr5iQlxV/9H4/Df83o1E=
+X-ClientProxiedBy: MR1P264CA0127.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:501:51::13) To SJ0PR03MB5469.namprd03.prod.outlook.com
+ (2603:10b6:a03:28a::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,138 +138,139 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130173531.340393-1-jpiecuch@google.com>
-Subject: [PATCH v2 sched_ext/for-7.4-fixes] sched_ext: Clarify
- ops.sub_caps_updated() context and intended use
-From: Kuba Piecuch <jpiecuch@google.com>
-To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>
-Cc: Kuba Piecuch <jpiecuch@google.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|BN9PR03MB6138:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8d4c770f-388f-4f48-5ebf-08df4f08917a
+X-LD-Processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+ HoJfOzd8QqEoKnBBaqbdwXZ8H32u46a/bYphJ63/88VxnKKqcpW9EwIFW0g42iYdfUVqy3MaMcSe/r+ANFSPwPJvz3mLAS2VzqMVyBONF0QFLcLFB80eN1qXYClLlVTL1XK3ieHPvS0SOUErlQNhobOf/9mhurbYkIkS2Xfcj8FXImw8MfnR33vtZgYoSQtj4JmfYHfD8ZQ1DTr7JeEt3XR+Q4KI8Sjwdo+vvPLB92AHiqWWrkGpnopIgI6R9FvpGlkg97r67nMEzfoqc8Oh/KFj81hfcVVv9hl9/wLVwnQ5Pehv4W5VeliMSVkIf14lM7FR8cHPIVoZD83HvuVYzVddsoAbl5NsMcpFNN3fobGz1sHuarZXpGrUYGa7Iql8HNgRnHDszm4mKpYh7MastFfUCKAksSfIzMp74RHwNYhmgMiXDodM10J8Bs85sSK2ValbmhPJ7SvRDNWmZjMW8+yHSpsHuA62q4hNe6ATNpxtG7fxJYDv0RhfX3OLn7mJMKe/83qaDH0s+4WTC3GP8B87BldM7u2dihfrBECogN2sKT1ldNeHbU+LpshZBeWu3INXhowWiex/FmnU5kWsRa5xK79ChGgs2ugMDQIDWjhdiH5G8CxvaEjQwhD2cchq9hP5FPoxyDJgYFut3OO2Kw2Vpsx2TuWGmgeCTJfoz7A=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?WDJtK2ZQbjkxMnVVTzFHaWJ2NVQ1RWQvUTFJdkJhNGdVcnRnY0UzNVZiVmty?=
+ =?utf-8?B?ME5YcURxUTc1Qk1td3NBVlRnd25GN0QyMWhGRkI0cWtDcmo0alRRbVVpbzd5?=
+ =?utf-8?B?dTAzbkNnQXdPWnhTbTM1N2hKMzhsVTcwOVEzd3htN1RwVUFvQU92dWd1Lzd0?=
+ =?utf-8?B?S2ZJdDhzak5pTGQxemwvUE9CdGF2WnE3LzdEaHkwK08xNWJYSWlzZ0wwdmxI?=
+ =?utf-8?B?N0h5M2xFZmNNei9uRm5aSnhZa1IveWpxd1poQXM5WTNKM0VISGh3UC9sTE9N?=
+ =?utf-8?B?YUZSQXJ3NlBiWTUwUUtxbmRYaGNrUWc5VDV2dUd2WXZwVmpiWTZqMDgrU3NU?=
+ =?utf-8?B?NjVvcS9melRlNURxZ0F0bzU3NzFWUHJDbEZKY3lyUFZIdndZYzVGQVhodzR4?=
+ =?utf-8?B?Q0VNWjcwbXdEd3A0d0RSN2VHMHd5N0hhaHozOEpIMjQ5Q0R4dk00azJ6Ykdu?=
+ =?utf-8?B?S201L3hBdUtQV1Jid0J1WWZmKzErdERDNjNJdGx0aXdOZTA5WDBEbnBELytq?=
+ =?utf-8?B?Y0NaQmJSeWdHbkJBYVJlNzlhc1FISmpKaXk0Z1ZOZFpVK0JwYWNiNFJucVcy?=
+ =?utf-8?B?SnAyaENiLythZE15cXpNSSszQk9mY3BMUDdadFZpdXlMYnBydWRqazJvWmVw?=
+ =?utf-8?B?VklnWlpLNDZCVndyZ1ZGVktWS0NmOEN4U2ZCWWg3eW8zMmFpeFZzVGU4bzBw?=
+ =?utf-8?B?aWJqbTFiaDlacFdVRThhRkJ1eXlFMjdNUzIwKzhEeDBKa3R1MUVZRktaaDQy?=
+ =?utf-8?B?N01RR2c5bExxVU9QR3F1bkNCZ0pYYk96OS9HZnZmZkU0YjVmMjBaNXlaVXRp?=
+ =?utf-8?B?T3d6YmMzSEJDdUdYNXEyTXNyYlg3ZDAvNjdiS3lpN3d5S1R2UWVUY2t2bi9J?=
+ =?utf-8?B?dHNOazhNb0dzMU9Fd1hzbGQ2bHdyRVJHOFJSM3FUcTU1bklmblZvR0FWS05J?=
+ =?utf-8?B?SFZsQThYVDd6bEhEaDRkQURlMWZmbGlmbUtSYVpxN1lXdjUzek1abmNCL1dT?=
+ =?utf-8?B?TFRia3ltZ1VtamhlbGJBOUo2QUF2OWp1ODZicTFHbFV1VERXTWV4bStTUlQ3?=
+ =?utf-8?B?NW9zOFRtSko5dWdBOUlkTGFpU0hSV3ZkTlJzNW1hWndFa2lJUzc0djlQWE5p?=
+ =?utf-8?B?dlUyeDIvdi9TZGpwRi9NQVZBVVhXbFFGbkVQbkh2U0pKemhNaVByM01OMUtC?=
+ =?utf-8?B?RjNhcUd4WW1TVGNJUWtyRFM2ZFFESWhvWHVvMEdESXZ2dG1pTnd3NEJVaUI2?=
+ =?utf-8?B?TzFtZXJwMDhnTWNjcDlHQ2g1NkRvMkpSeVdyY1FLeitqbEhoM2M1Q3lUb0JM?=
+ =?utf-8?B?a2xra2w4UlRrMGE5dEtLVGZxWWtXWnVJc0NSUXcwYzlLUm80OVkvdE5aSlFC?=
+ =?utf-8?B?M3hSK1RxK25FWTFQZDFuZmpsQjVZeVpFQlh3U3Q2Zit1MUZkT3laZ0x0bzBi?=
+ =?utf-8?B?ejJXUEN5SkpVVVMvd0hacW5vRVpJL2NOaTR5bUJ5cmgyV3VxM2tLSVJWTDZt?=
+ =?utf-8?B?ODZ3WUFDQmFRZjhzR2RNSC9yY3AxdGpvbU5lVUhJNkYwbDRRM0ZaVVpMN2xT?=
+ =?utf-8?B?ekFBRklSb2F1SFVjeGhnU1hBMncxTGJoeUcxRm1mVGpCMnQ4Rmx2QkpheGJS?=
+ =?utf-8?B?SFdmbW9sdjk0Y0R3UkpmaXNmZkZCbk5YakJDcHgxY3NOZ1BYdHJoQy9LcTNQ?=
+ =?utf-8?B?c2NIME84YSsxN1c1NUkxY2VFczZOSFVzYkdsWXh0MVlkNE9LbGMrUGQ3TWtF?=
+ =?utf-8?B?SWZUcmFSN0VQZmtHbWxucmNPMEE0NzQ2eE5uN2g1Y1FBQVc4cGdXWkFkZ2NJ?=
+ =?utf-8?B?WldKdWNRbUFuTGFCRS8vS1FPSGlxbGJjQWJRbWNKcEd6VnNhTFhydjl5NjFz?=
+ =?utf-8?B?cDFJZGc1cWh3R1hqaFpzclUyUkdnZ1E3NWl4d3VpS0psQVFzVnpCUE4zTUNo?=
+ =?utf-8?B?T1pLSDQyMlRxWERrd0NZQTY5cFV5cStmNWZEakNlaDVFbVAwcFk5ODMyQ2ZX?=
+ =?utf-8?B?dlR3akE0UmNiV0RqenpndXo2b0M2NHRKNmFTMStLaGFjdUVrVWZlVXJnQ1Zr?=
+ =?utf-8?B?emt6SWRpdWdKRi9iNmNPS0ZkN2JDak5ESEtSVWNxeWxVcjh2dEdpSzJNbVRQ?=
+ =?utf-8?B?eldXWFMwWW4wYmE1VWxDVUVNMnNZclRtNHRKWUtGcUxFRE1VRXowKy96eEta?=
+ =?utf-8?B?clNBckhiNElxNittOFNKV3lQNTZEQ2F6L20rUUNlWHR6ek9zemVsQVljUWY3?=
+ =?utf-8?B?eVdrNUMzalAwbVFjbytYM29ab0tyK2hSTjJHd1R6SmYzbEo5UEtEa0JiVXlJ?=
+ =?utf-8?B?REloa01FRXRHMnlXT3o3RmVqU1BOVG9ZeExiM1p5QWdJRkc3ZFVUQT09?=
+X-Exchange-RoutingPolicyChecked:
+	e8LZJP8hJMYNqO8PQjEp68G3sFLiQuApAgVhIlj5Ll/ENzg/DyDxV5C2M/ihO0T99v1xAmGO1P1iSo3Xn9NgzeLuT1jdG0eroHyKB92SIUeV5bpLVmIVJtVeWvNRzMVvcTmTLZ769LCGW+2gcxtmE3v/S22cKCjLCKNZ8+29j7IZoCniGq0C958CEhgPa7Xo4eHjKViv6J03p9iw2xRlH1s2JrlVLnTYc8L6jcRarvC8twfUDH3u3V8lU5ciyrk1OMhw91shTXG3py8hMJfKpK8ABrH//kebBiy4X9mEucUnGiksHF5RnKJVAIfbVeOQknOmKLU9TN2uFbFztcAFTw==
+X-OriginatorOrg: analog.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d4c770f-388f-4f48-5ebf-08df4f08917a
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:37:13.0225
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: s4pG9UDecuBNdSsxAQ6834tDnGMsIc0mSAQIyzzXsPQ5pA00a3AkGg4p2RjLMCyGXd+gvVUaQYLPaXJAJs1h0w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN9PR03MB6138
+X-Proofpoint-GUID: IskViFLrBN9z_PtTeKaBYjMrUqqE73RI
+X-Authority-Analysis: v=2.4 cv=GvbXaU1C c=1 sm=1 tr=0 ts=6b0db44b cx=c_pps
+ a=dnat/ZFdcaejr8kp+uhwWQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22
+ a=gAnH3GRIAAAA:8 a=hj92J6HDU3dAOZyMiNwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA3MCBTYWx0ZWRfX84J/xK/j6ciW
+ RNkBX5ukMlnYjzHGmpb1DhqGbRXcr4klY6iEN0fPtCm3yK9xlR4TcTPVUhaYwb9sxCGhg2qxLW0
+ xlHd4iD8BmWIVd5sSPb4rVKbM6Gf0kAQk5TIx3dB6bJIvkcpvwUgtiz0sO4r+IOfSXwAubKczlO
+ MJfmCRbt59YKZ3dRbmsKo2JC9isBLTUXyMkbg1zX5+77o9HDH6oxKZ0UYkm6Gmne3Jm+4Ps7z2D
+ C5SbMoVzvWN2QDo+D0wuJ3KGI92JLo8jVIHhii9pn5+9tQ0seqaPQKH33AA0xk9QKhwf+tBLFNL
+ hKaU8N9fvls/Vk7KWPCDGbIYVR15gMs2eUCN0M2oajEXrGcuCtVsCKQZfjNjiUC1v7WpQSnb9bR
+ eb4PQHvU0vmZY355vAgOb7MgYFUUWMjQlqwwMKXzIgHhjP1jFrVi9D4mATIWEMeOwHVxo1mYR6q
+ /L27WqDr6R1l9Y3RzNg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA3MCBTYWx0ZWRfX0DL2m3b0HBQN
+ zUHOxf2BkWFHCfgYEh+7QECdp0SBtdJNua1sXbcaTaZh71ticF2z4bqFAoa1jDjf4llDqR4lEeX
+ 9CPq0/xW64N0drZU9GqMFsLWyjTwiJa6/539CeUU6OkLd0LJjCZO
+X-Proofpoint-ORIG-GUID: IskViFLrBN9z_PtTeKaBYjMrUqqE73RI
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ spamscore=0 suspectscore=0 lowpriorityscore=0 malwarescore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300070
 
-The doc comment on ops.sub_caps_updated() states that the callback is
-"delivered asynchronously after the change is recorded", which can be
-misread as running in a separate unlocked context.
+vco_out_map[] only has room for the first 10 channels, which are the
+ones that can select their clock source. However, the frequency read
+and write paths index it with any channel number, so accessing the
+frequency of channels 10 to 13 reads past the end of the array.
 
-In reality, scx_bpf_sub_grant() and scx_bpf_sub_revoke() deliver
-ops.sub_caps_updated() synchronously before returning, after releasing the
-shard locks. When called from an SCX op, ops.sub_caps_updated() inherits
-whatever locking context the parent or ancestor holds (such as an rq
-lock). If a delivery for the shard is already in flight, a racing update
-folds into its buffer and is delivered by the in-flight caller from its own
-context; updates made before the child's ops are ready are delivered
-unlocked by scx_sub_seed_caps(). As discussed on the list, synchronous
-delivery is intentional to keep competing updates ordered;
-ops.sub_caps_updated() is only for tracking held caps and propagating
-grants/revokes to children, whereas acting on caps (such as calling
-scx_bpf_cidperf_set()) belongs in ops.sub_ecaps_updated(), which runs with
-the cid's rq lock held once the change is in effect.
+Size the array for all channels. The extra entries are never written
+and stay at 0 (AD9523_VCO1), which is the only clock source channels 10
+to 13 can use.
 
-Clarify the execution context and intended scope in the doc comments on
-@sub_caps_updated, struct scx_caps_updated, scx_bpf_sub_grant(), and
-scx_bpf_sub_revoke().
-
-Link: https://lore.kernel.org/all/8e4043f995e96c0d4642287bc5009000@kernel.org/
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Fixes: cd1678f96329 ("iio: frequency: New driver for AD9523 SPI Low Jitter Clock Generator")
+Signed-off-by: Nuno Sá <nuno.sa@analog.com>
 ---
-This patch was written with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
+ drivers/iio/frequency/ad9523.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Changes in v2:
-- Document concurrent in-flight coalescing delivering from the in-flight
-  caller's context, ancestor callers on scx_bpf_sub_revoke(), and
-  scx_sub_seed_caps() handling any pre-ready grant or revoke (Tejun Heo).
-
-v1: https://lore.kernel.org/all/20261130125422.3895514-1-jpiecuch@google.com/
-
- kernel/sched/ext/internal.h | 31 ++++++++++++++++++++++---------
- kernel/sched/ext/sub.c      | 12 ++++++++++++
- 2 files changed, 34 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index c77f62cd7bc9..0024b6712484 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -902,13 +902,22 @@ struct sched_ext_ops {
- 	 * all changes since the last delivery. Direction (set vs cleared) isn't
- 	 * encoded. Query current state with scx_bpf_sub_caps().
- 	 *
--	 * Delivered asynchronously after the change is recorded, and may run
--	 * before it takes effect on any given cpu. Use it to track which caps
--	 * the sub-sched holds and propagate to its own children, not to decide
--	 * if a task can run on a cpu now. sub_ecaps_updated() reports that per
--	 * cpu, once it is in effect.
--	 *
--	 * May call scx_bpf_sub_grant() / scx_bpf_sub_revoke() on children.
-+	 * Delivered synchronously from the parent's scx_bpf_sub_grant() or an
-+	 * ancestor's scx_bpf_sub_revoke() after the shard lock is released. It
-+	 * inherits whatever locking context that caller holds (e.g. an rq
-+	 * lock, or unlocked from an unlocked caller), and may run before the
-+	 * change takes effect on any given cpu. If a delivery for the shard is
-+	 * already in flight, concurrent updates fold into its buffer and the
-+	 * in-flight caller delivers them from its own context, possibly after
-+	 * the racing kfunc returns. Any update before the child's ops are ready
-+	 * is delivered unlocked by scx_sub_seed_caps().
-+	 *
-+	 * Use this only to track held caps and propagate grants and revokes to
-+	 * children via scx_bpf_sub_grant() / scx_bpf_sub_revoke(). Do not act
-+	 * on caps here (e.g. deciding if a task can run on a cpu or calling
-+	 * rq-lock-sensitive kfuncs such as scx_bpf_cidperf_set()). Acting on
-+	 * caps belongs in ops.sub_ecaps_updated(), which runs with the cid's
-+	 * rq lock held once the change is in effect on the cpu.
- 	 */
- 	void (*sub_caps_updated)(const struct scx_cmask *cmask, u64 caps);
+diff --git a/drivers/iio/frequency/ad9523.c b/drivers/iio/frequency/ad9523.c
+index 1e393f40a8c8..b0016317a7ea 100644
+--- a/drivers/iio/frequency/ad9523.c
++++ b/drivers/iio/frequency/ad9523.c
+@@ -237,7 +237,6 @@
+ #define AD9523_EEPROM_CTRL2_REG2EEPROM			(1 << 0)
  
-@@ -1664,8 +1673,12 @@ enum scx_cap_flags {
-  * delivery is in flight per shard. Further changes fold into the same buffer
-  * and ship as the next callback, so a shard's callbacks fire in order.
-  *
-- * (3) leads to deferred delivery. Events accumulate during grant/revoke and are
-- * delivered after the shard lock is released.
-+ * (3) leads to delivering outside the shard lock. Events accumulate under the
-+ * shard lock and are delivered synchronously after it is released, before
-+ * grant/revoke returns. If a delivery for the shard is already in flight, a
-+ * racing grant/revoke only folds into the buffer and returns. The in-flight
-+ * caller then delivers it from its own context, possibly after the racing call
-+ * returns.
-  */
- struct scx_caps_updated {
- 	raw_spinlock_t		lock;
-diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
-index 7c069a289766..a581ce7aa9cc 100644
---- a/kernel/sched/ext/sub.c
-+++ b/kernel/sched/ext/sub.c
-@@ -2862,6 +2862,12 @@ static s32 sub_cap_preamble(u64 cgroup_id, u64 caps, const struct bpf_prog_aux *
-  * All-or-nothing keeps the caller-visible result binary per cid, so the denied
-  * mask is one mask to interpret rather than a per-cap matrix.
-  *
-+ * Resulting ops.sub_caps_updated() callbacks run synchronously after the shard
-+ * locks are released, inheriting the caller's locking context. If a delivery
-+ * for the shard is already in flight, the update folds into it and is
-+ * delivered by that caller instead. Updates made before the child's ops are
-+ * ready are delivered unlocked by scx_sub_seed_caps().
-+ *
-  * Return 0 on full success, -EPERM if any cid was refused, -ENODEV if the child
-  * is gone or being disabled, or a negative errno on other failures.
-  */
-@@ -2995,6 +3001,12 @@ __bpf_kfunc s32 scx_bpf_sub_grant(u64 cgroup_id, u64 caps,
-  * Clear @caps bits on @cmask__arena from the child named by @cgroup_id and all
-  * its descendants. The origin parent's pshard lock is held across the subtree
-  * walk so a concurrent grant from the origin parent observes the revoked state.
-+ *
-+ * Resulting ops.sub_caps_updated() callbacks run synchronously after the shard
-+ * locks are released, inheriting the caller's locking context. If a delivery
-+ * for a descendant's shard is already in flight, the update folds into it and
-+ * is delivered by that caller instead. Updates made before a descendant's ops
-+ * are ready are delivered unlocked by scx_sub_seed_caps().
-  */
- __bpf_kfunc void scx_bpf_sub_revoke(u64 cgroup_id, u64 caps,
- 				    const struct scx_cmask *cmask__arena,
+ #define AD9523_NUM_CHAN					14
+-#define AD9523_NUM_CHAN_ALT_CLK_SRC			10
+ 
+ /* Helpers to avoid excess line breaks */
+ #define AD_IFE(_pde, _a, _b) ((pdata->_pde) ? _a : _b)
+@@ -274,7 +273,7 @@ struct ad9523_state {
+ 	unsigned long		vcxo_freq;
+ 	unsigned long		vco_freq;
+ 	unsigned long		vco_out_freq[AD9523_NUM_CLK_SRC];
+-	unsigned char		vco_out_map[AD9523_NUM_CHAN_ALT_CLK_SRC];
++	unsigned char		vco_out_map[AD9523_NUM_CHAN];
+ 
+ 	/*
+ 	 * Lock for accessing device registers. Some operations require
 
-base-commit: 2f6b5acb51e3a49a32f5b8cc066a871031837d4b
 -- 
-2.56.1.839.g22a8290db9-goog
+2.56.0
 
