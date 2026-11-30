@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796021811;
-	b=qyd1sWABOJAIZ3Nw6XtaLvm/KOYTJ0yeXVg3bMaixSiEdOlWuvoFia6IL6tbwXtxvatg
-	 +/3+LwpYehsFkl38sxG2+5rXEq5E7WfoQVDltylnuxzPu9cJ01DeyeB9KG4qreHlJyW37
-	 PzNx/wGtHt7PJx19n8kwcDSuEi6sjSfU24QfHV13ekJv1RAZZFQMgRkCbMqEnZUdpR2s3
-	 5rpPo1C/vh/DzSzQY6Jmjn8NoXl8g6DfsxfY2O6uLq16cZLmgqDLczjePfEKWznUITWrV
-	 v10MvpnnMds0DqxjKLAT4OC2gOhI/GbO9VHGygaLl8w5XjTAVIvX6aEXddK7VWn23JA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796021811;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=S+KtcM9OSbC2sUsf2CQfK8shoDZIqWgsViIDWeqvJaI=;
-	b=ObISDA0h96uUCIYdYPJEotZk2CeweeU4oRAw13fMrXf9WGSaQ2Xn7FCZyfH93MYTvezu
-	 UIg4VqJdlEm2QZnGH93IZmL2/KR0iP9AzUCSoipZMjHRQChlZOSen6P+uP8G+oeCSyguz
-	 9249lEbim6fc9Crkl6PC5MGFGnleA4nOz2TLuKC/0DD1UITDgvytTUCNfOD28RheTtRYs
-	 ENfy/PTiGa4OuKbUbLwS0AyN1lXeeVdY6UllXRu0nguuqHa/Cfp5ey69TuqrztuR9SeGs
-	 I4UdsiHleohUrmjy+vnO2RDBVuAtNSSHkEM9Ira6JBLKdBQmVJXhJzek3oQGFZcRTBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Bb/lZkWI";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796021816;
+	b=5ni7M8fRZ1BufnOJnhh8KxUHpn2YbYdQvIG78Kai8hOvBuBp7wSLVw28Fu+BmfHHRtTj
+	 k8b26Y1RZ0uliRRCuGFXFP/uihpESTelMQ1+888paq92Nzq8UsYIvjajGl6bvretNHBCk
+	 QNcRiuzdfcsK4sJY9oCv6LjwcZhxUEU1ZUfGiSUauHgfhwHyU04sA8thZvwbZRT6K8FQN
+	 GeIvVyKIeoMbrVzgM/jaI5mRgpRhRGY8yW+A9TPVv2P8Tn1vU8e46MINJLVu89ce3aeHB
+	 kCUD6xBbBbb8kWBSfhCySfPVh9AzWVZ1Acq6ZqWpNPTaNte7gB0iHgaVSvf+B+rB6Mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZKDzT2VGW/6wMfCFye2BqT0W1v7iiUGk3Q0UHW1aM1A=;
+	b=12QiW+Kj155dYP2TfJoVdTEAP5E5vCR/EKQCHjiMEfimgirY1YT8xipXyPYCVOcfVH3y
+	 +CwZ0yx/bq26h/tdlJkfAA9PoARtjvpfaIOob+ywWHnX9axE9nS1RQAJXXawseo38NdPg
+	 bkNyEgPG59FBM9MV9SpxppoxUx8i9/ky1xXnWvJrGKmkT2hzlZRb/9PmH1whzHDr7Znvb
+	 WNI6ce6u37OBuv/4X1stwe/A/5KgxF8PGdLSZOM2QtVjkhTTDTXOxB5uVehIAYqSaqvXg
+	 Cr26IKvJZEt0PLrOozF5Q87d7xJQUSsHtEOSpbN0TSz6+g/xjtgf6cTFFQEb6gYLY8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KkFNkCX9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D327B606A31C;
-	Mon, 30 Nov 2026 06:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D327B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E60C8606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E60C8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb/lZkWI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=S+
-	KtcM9OSbC2sUsf2CQfK8shoDZIqWgsViIDWeqvJaI=; b=Bb/lZkWI5qYIa6i+z3
-	25ntcqnj/yB6x+5mKQFoMTC01NtXFHMmdnOIYIGFMHTaNHq0JuAt/+eyW/ThQgp5
-	4LrwcpaPPNiRx9IZc3TuzUJwCMM7Hv9YU02dNuercyWtwTV3AwyqVXZiCh7jjR8D
-	YxIEJMOUtjeWaVEwkVHJGur1E=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3d9YUHg1rEpKeMA--.55966S2;
-	Mon, 30 Nov 2026 14:56:21 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: linkinjeon@kernel.org
-Cc: Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	exfat@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] exfat: skip FAT walk for out-of-range readdir offsets
-Date: Mon, 30 Nov 2026 06:56:20 +0000
-Message-Id: <20261130065620.2178115-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KkFNkCX9
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-843b6f8e2c7so9386983a34.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:56:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796021815; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dgbhcqX/BwALsgSw+SWg+PQcSEJTIQ6Lo8trirzh3zXlq4iBGXrT7VXCslL8LdYNJB
+         fEtDPw4UqDm0Hkk7WEBLwTyaUBt8FYxdJgCP1RkAzFeRveFWe2S7+O/vWhEKclcKYssm
+         s9b0vww0FIuLqILmzVhtlASp/qUvUZK7aWGGE4QB6af7V6exCeQE/SddaZl3dw6lKmkU
+         DKNVXWRdfQI4QRBAMF/XWrrljfMbxQDieZGBuScBIv2h6IDvqKfCpapDB4bWRfaninhg
+         3yIYwwg6Ghd2X43oq9xdHZ816dIOFmZa7U6HKzhRNZBculzhq+sWC41HwhYZOV+xFsfz
+         2Ceg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZKDzT2VGW/6wMfCFye2BqT0W1v7iiUGk3Q0UHW1aM1A=;
+        fh=wO2fR2+k47ziq8/qGMenqtqk+rke9AIu3CmIaQ3EoM4=;
+        b=jtXpq8xMJxf0FYQOl+p+O0GoP513AulNtL00COK/Fu8MxrXSVaROI+VVTbrhFSLDrO
+         P7791X9OTJ8223fdOZD8Cjb31YilUKhijB3MrrHHuE15mcbI5J25houtY0pbduepi3wx
+         ndpMH8fGUPb/1teNCDLuT8Ad5ofPYldTh8dlGdRDiO3xiQu7rZA70KnwTOrhhuHo/mrn
+         c9skZMxxe87zCnsYSsvwVPaU/PbNWzQXTG7Xl6+J4TGSkM4FDT2IWeZEoh6I0r29Wn04
+         qyz/A5pxKBQyWX3hORHvqUAJDkdZTWJRaDToGvIo2EcwiQVQZF4Gljgx8roSwTEUescY
+         2wAA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796021815; x=1796626615; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZKDzT2VGW/6wMfCFye2BqT0W1v7iiUGk3Q0UHW1aM1A=;
+        b=KkFNkCX96twdjLosvGZt74slRQ6jlvsKzFbagsyUH6L1AdOcPaPIP3osUZ/nDLZNlm
+         kkIwcmi2+7WcMpQCLFBeMQ/J0FK/0LuJidW7bO/QFzBBM7LcC8J2jQtZAlDZW4O23EQg
+         B/teDRrqWOAV1ceinTFKvvDG7IHzpK/COOzilBU0sa2stxCoY4GphKZW/eILuqGySAb0
+         +o6DrN1nHlmbeknpcCdVlXDLG5XPku3o0c7Y2V8C/38+kQtutr/K7Z6Zaj8z+ysbD3T3
+         UaBHo+KmW3ODpZhgN4mt/XKXDun/oziMkWEBShgesZUHTg1WsY3qzTKAIkj/6Ktvjrxj
+         ioug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796021815; x=1796626615;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZKDzT2VGW/6wMfCFye2BqT0W1v7iiUGk3Q0UHW1aM1A=;
+        b=2o0o1vmTQlHlnrXvLS1lwC+iDkb85mUVKivM/oO/6j3Xrmps7eQmJbzQq/xQVjlHkB
+         86T3Tb5qLUHlShrUk45tuho5GJWNzlaALrY8VDI5rT+jzESYXqvJjsCQzlaNc0VdZyga
+         4KSI/aoNz6/6G9Rq7TUJSK/17RStPgp9lB33PckGFlJfD0Yn/2F97SlBDs1AGGWhaA1/
+         JcAdOTEihYAh4t+GUhmyf/Cy/g38N9+hbmFFFAeIYVNq9zbmn1NuLx9HcyRTzgdPFHBc
+         XtbdgYOz4s1opGe47nXxEfEVLY8coXdS2XtxKrMulBcwwoaFSy8ptAA8dG9+8m9bc8hS
+         3DnQ==
+X-Forwarded-Encrypted: i=1; AL+hErELevG3KC3koJl3L9eEs9NW5gg2c4+h4qSCsJ4nmLsFXfkr312ZX3yR7OAlADI61PWgRAQozHtxqPmT50A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FmzWuA6v/b+Jr2L5RCX9PH8HiJDDlWxh14iRd/sbgiqWAdjSf
+	A9ogr14AGHEuznCEk0KFyvO7piPIcoYO7WU5dp2AbdgziKxYUL3/INeg7FIUblIKoHJMR3GiDB7
+	3lzo5js+x9971EEy5QSYQM/yJcRLxIE4CKeFrDghyag==
+X-Gm-Gg: AZFdTZfzVca1Qmpd04Fg05kLOhbBF+HHHpX7ZiIP9sKkwPDrh15Mt14usYYa2lwe6Pb
+	Yv2Z6+Jaw+vaw7aTJqGU/UO1/Fny7PKFfVk1Is7Abpk55QtDOgcXh9sdBrfWpeYKjM/zqQ7iuFT
+	Su2zZaQS4FPAvbBfENMWK8seT9JF5tAoI9bUmTcDzHB0lpfdPhOcgRj6d4MbP7Mu+ESrYwyUbqP
+	YDi3D/GuYr9rMYZCq8XiypyuwJze9qeWYZQdDt48ebQ7U7VGfnboab6BjJOlPau2Xvey/7YENIu
+	oWeXeAxLqdRcdc3agd/BGgQE034FcSW9O+0jNmBmgrPmjbXGwFJJfzWtafSMSWAtWFZvI7sWSy8
+	RTHMYvCgSiboMhzerP5xfkeMHYOgTzMgqYjShOOkv9kE=
+X-Received: by 2002:a05:6830:2b11:b0:862:a48e:24e1 with SMTP id
+ 46e09a7af769-863159e0b2emr31696005a34.17.1796021814725; Sun, 29 Nov 2026
+ 22:56:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,138 +104,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3d9YUHg1rEpKeMA--.55966S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JryrCF4Dur1xZF17Xry3CFg_yoWxArWxpF
-	Z0gw13twn0qa1rtwn29FyUX3Wa93sYkayjkryUWw17ZrZIg3ZrZw1Ikw4YvFsrJw1kWrW2
-	vFy0vF1UXan8uFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UKzuZUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RaquGsNHhb9nAAA36
+References: <20261130022929.71748-1-cuiyunhui@bytedance.com> <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
+In-Reply-To: <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 30 Nov 2026 14:56:43 +0800
+X-Gm-Features: Aa3M54obQp_U2UsdgYDIe_2iEx-tI5qYZVCcRNBwfWVIIYS16lsNHrBr34E85OI
+Message-ID: <CAEEQ3wkhVy1Zo5pW_JMi7tC+CJ0dzwe+v_DscZNVToyybE+rRA@mail.gmail.com>
+Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
+ for logical control IDs
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: tony.luck@intel.com, reinette.chatre@intel.com, ben.horgan@arm.com, 
+	Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com, 
+	fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
+	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
+	shuah@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, x86@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+Hi Jinjie,
 
-`exfat_readdir()` advances the FAT chain to the requested position before
-checking `max_dentries`.  With 512-byte clusters, a seek to
-`0x1fffffffe0` becomes dentry `0xffffffff` and a cluster offset of
-`0x0fffffff` (268,435,455).  If the child directory's FAT entry points
-to itself, every lookup succeeds and the initial `exfat_chain_advance()`
-performs the full walk while `s_lock` is held.
+On Mon, Nov 30, 2026 at 2:15=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
+ wrote:
+>
+>
+>
+> =E5=9C=A8 2026/11/30 10:29, Yunhui Cui =E5=86=99=E9=81=93:
+> > Some resource controllers can accept a wider request-ID namespace than
+> > the number of configuration entries they provide. Arm MPAM PARTID
+> > narrowing is one example: requests carry a PARTID, while an MSC maps it
+> > to a smaller internal PARTID table. A future RISC-V CBQRI backend is
+>
+> We have been working on narrow partid  for a long time. Could you please
+> drop the patches related to MPAM narrow partid?
+>
+> Link:
+> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.co=
+m/
 
-This is a very large but finite walk, not an infinite loop.  In two
-vulnerable QEMU TCG runs, the maximum-offset call timed out after 30
-seconds.  At a smaller seek, a concurrent create on the same mount was
-blocked for about 10.6 seconds.  The acyclic image and offset-zero
-controls returned promptly.  With this patch, the same maximum-offset
-call returns in 0 ms, the offset-zero case still returns 48 bytes, and
-the concurrent create completes in 8 ms.
+Thanks for pointing me to the v10 series.
 
-This requires a privileged mount of a crafted exFAT image; after the
-mount, the trigger is an ordinary seek and `getdents64()`.  It causes a
-local availability problem and does not demonstrate memory corruption,
-information disclosure, or privilege escalation.
+This RFC focuses on the generic resctrl logical-control-ID framework.
+It is not intended to modify or extend MPAM's Narrow-PARTID
+functionality itself.
 
-This is distinct from CVE-2024-57940, which stops a cycle in the normal
-directory scan after an unused entry is reached.  This trigger occurs
-before that scan, during the initial seek-to-cluster advance.  It is also
-distinct from CVE-2025-38692, whose cycle checks cover other directory
-chain scans.  The relevant change here is commit
-8534eb11ac056 ("exfat: fix reading a directory whose FAT chain is longer
-than its size"), which makes `exfat_chain_advance()` follow the FAT past
-the recorded directory size.
+The idea is for generic resctrl to provide a common lifecycle, with
+each architecture backend integrating according to its hardware model:
+x86 retains its direct-index behavior, MPAM implements the
+mapped-controller interfaces, and a future RISC-V CBQRI backend can
+use the same framework.
 
-Tested source revision:
-HEAD commit:    7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-source version: Linux 7.4.0-rc4
-compiler:       gcc 11.4.0, GNU ld 2.38
-QEMU:           6.2.0, x86-64 TCG
-
-Vulnerable cyclic-image output:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/b782f7cfce5adccf6fb27e8f77af681ae9a56bdf/vulnerable-cycle-console.txt
-Acyclic control output:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/c2be5849d1d01d8b89e8bff5d4cccd60caf448cf/vulnerable-acyclic-control-console.txt
-Offset-zero control output:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/499bed78177b3fb513c75fec7af5a61f77f3d7fd/vulnerable-offset-control-console.txt
-Patched cyclic-image output:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/91bdaf1ea250fef11a6deb8d3096345165073a8d/fixed-cycle-console.txt
-Patched lock-check output:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/cfe770f5a903913cfd36e1cb081a6dd7e73bb98a/fixed-lock-cycle-console.txt
-Kernel config:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/82d5e04b73bb0fa00b43ffe100024197cfc46394/kernel-config.txt
-Reproducer:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/7225d608a822e98e4ad9649d7a0565765517ffdf/poc.c
-Image builder:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/9d1ebddf4ce0d134e35964e31c1e4f6d1e295bf0/make_image.py
-Init program:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/e225e0f9f673792dcf1f0551da9c93964b21abb4/init.c
-Initramfs builder:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/1c12184547861bf626757218d0a14a89c0ead7e7/build_initramfs.sh
-QEMU runner:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/b5d490fc9b16b90011826cc4d69fefcc28793c1d/run_qemu.sh
-Patch file:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/7391b06618e00360b66129d5dc905e411591f002/fix.patch
-Related-cycle checks:
-https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/dab890b4c94021f8c6a7ea3321801d040720dd5e/duplicate-analysis.md
-
-The Gist includes patched acyclic, offset-zero, and lock controls.  To
-reproduce, run:
-
-    work=$(mktemp -d /tmp/exfat-seek.XXXXXX)
-    cd "$work"
-    gist_id=d4b02e7959f89c86725e379c1abb6a96
-    gist_revision=289ecee4fb5d9acfccb1e705fa517d1c78744f5c
-    gist_base=https://gist.githubusercontent.com/shaos26
-    gist=$gist_base/$gist_id/raw/$gist_revision
-    for file in kernel-config.txt poc.c init.c make_image.py \
-        build_initramfs.sh run_qemu.sh fix.patch; do
-        curl -fL "$gist/$file" -o "$file"
-    done
-    git clone \
-        https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-    cd linux
-    git checkout 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-    mkdir build
-    cp ../kernel-config.txt build/.config
-    make O=build olddefconfig
-    make O=build -j"$(nproc)" bzImage
-    cd ..
-    sh ./build_initramfs.sh "$PWD/repro"
-    sh ./run_qemu.sh linux/build/arch/x86/boot/bzImage \
-        repro/initramfs.cpio.gz cycle cycle.log
-    sh ./run_qemu.sh linux/build/arch/x86/boot/bzImage \
-        repro/initramfs.cpio.gz acyclic acyclic.log
-
-To verify the patch, run `git apply --check ../fix.patch` and
-`git apply ../fix.patch` from the Linux source directory, rebuild, then
-rerun with `cycle`, `offset0`, and `lock-cycle`.  The run scripts capture
-the QEMU console in the specified log file.
-
-Return before walking the FAT when the requested position exceeds the
-maximum dentry count:
-
-Fixes: 8534eb11ac05 ("exfat: fix reading a directory whose FAT chain is longer than its size")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
- fs/exfat/dir.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
-index 46514b13bebda..bdbbcd1465fb5 100644
---- a/fs/exfat/dir.c
-+++ b/fs/exfat/dir.c
-@@ -90,6 +90,10 @@ static int exfat_readdir(struct inode *inode, loff_t *cpos, struct exfat_dir_ent
- 	max_dentries = (unsigned int)min_t(u64, MAX_EXFAT_DENTRIES,
- 			exfat_cluster_to_dentries(sbi, sbi->num_clusters));
- 
-+	/* Don't walk the FAT beyond the maximum dentry count. */
-+	if (dentry >= max_dentries)
-+		goto out;
-+
- 	clu_offset = exfat_dentries_to_cluster(sbi, dentry);
- 	exfat_chain_dup(&clu, &dir);
--- 
-2.34.1
+The current series is based on next-20261127, which does not include
+the v10 patches, so the MPAM backend changes are implemented against
+the current code. In a subsequent revision, even if v10 has not been
+merged, I can use it as the base for the MPAM part and rebase this
+series on top of it.
 
 Thanks,
-Shawn
+Yunhui
 
+>
+>
+> > expected to need a similar mapping from request RCIDs to controller-loc=
+al
+> > entries. Resctrl currently uses one ID both to identify a control group
+> > and to select its hardware entry, so the smallest table limits the numb=
+er
+> > of groups exposed to user space.
+> >
+> > The framework uses a logical control ID in generic resctrl while each
+> > architecture selects a hardware entry according to its own model:
+> >
+> >                          generic resctrl
+> >                         logical control ID
+> >                                 |
+> >              +------------------+------------------+
+> >              |                  |                  |
+> >             x86             arm64 MPAM       RISC-V CBQRI
+> >         direct index        MSC mapping     mapping (proposed)
+> >              |                  |                  |
+> >        hardware entry     internal PARTID    controller entry
+> >
+> > Without controller-local request-ID mapping, the same request ID direct=
+ly
+> > indexes every controller. If g1 configures only A and g2 only B, g1
+> > cannot select its private entry in A and B's root entry while g2 makes
+> > the opposite selection. Each group therefore consumes an entry in both
+> > controllers. Controller-local mapping makes these selections independen=
+t,
+> > so A needs entries only for the root group and g1 while B needs only th=
+e
+> > root group and g2.
+> >
+> > This series gives control groups logical IDs. A new group initially
+> > selects the root policy and consumes no private entry on a narrowing
+> > controller. Its first explicit policy write allocates and programs an
+> > entry only on the affected controllers, then publishes the
+> > request-to-internal ID mapping. Controllers that have not been configur=
+ed
+> > continue to follow the root policy. A same-value write still creates a
+> > private policy, so a later root update does not change it.
+> >
+> > Entry reservation is completed before a multi-controller policy update
+> > and mapping changes are published only after the entries are programmed=
+.
+> > Group removal maps requests back to the root entry before an internal
+> > entry or logical ID can be reused. CDP keeps separate data and code roo=
+t
+> > entries so the default policies remain distinct.
+> >
+> > Identity-mapped architectures retain their current behavior, and I/O
+> > allocation continues to address a hardware entry directly. The generic
+> > framework supports both direct-index and mapped controllers. The RISC-V
+> > backend itself is outside this series.
+> >
+> > Base: next-20261127
+> >
+> > Yunhui Cui (13):
+> >   resctrl: Introduce interfaces for logical control IDs
+> >   resctrl: Add prepare, commit and abort hooks for control updates
+> >   resctrl: Add a release hook before logical control ID reuse
+> >   arm_mpam: Record PARTID narrowing capacity per MSC
+> >   arm_mpam: Select PARTID narrowing per component
+> >   arm_mpam: Add an internal PARTID allocator
+> >   arm_mpam: Add request-to-internal PARTID mapping
+> >   arm_mpam: Apply PARTID narrowing to resctrl control groups
+> >   arm_mpam: Separate request and internal PARTID limits
+> >   arm_mpam: Map CDP data and code defaults separately
+> >   arm_mpam: Add kunit tests for PARTID narrowing
+> >   selftests/resctrl: Add a test for control ID allocation and reuse
+> >   docs/resctrl: Document logical control IDs and hardware entries
+> >
+> >  Documentation/filesystems/resctrl.rst         |  88 ++
+> >  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
+> >  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
+> >  drivers/resctrl/mpam_internal.h               |  25 +-
+> >  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
+> >  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
+> >  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
+> >  fs/resctrl/ctrlmondata.c                      |  28 +-
+> >  fs/resctrl/rdtgroup.c                         |  18 +-
+> >  include/linux/resctrl.h                       |  17 +-
+> >  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
+> >  tools/testing/selftests/resctrl/resctrl.h     |   1 +
+> >  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
+> >  13 files changed, 2470 insertions(+), 62 deletions(-)
+> >  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
+> >
+>
