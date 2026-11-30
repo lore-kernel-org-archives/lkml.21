@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058623;
-	b=jIMtLeIosUJ5e6uxdFV8yEtOQ+Smf8eLyWKsB/zptqlWePYCaiUNhHqYpHvwly9LCOg5
-	 NzZTzqeb8mV/h5ipP/cElb91kYOvOK8QdlP9+bTg+/e3gPG5zomMgGUx5QV/kTvZc040I
-	 436DbyCDog6F+3MYPlYNuBUx1z0/q9TSaw3WOuwAQCqv8noj5myEcWpaGPnnZfGx+pBtT
-	 TnOxfX1HUJrKUJX8QKDsT1ifxgXj5Bpf4m+AN5YsmfQe7DqYHudt+i2snR+ftMjxl+hN6
-	 Fsf3Idqrz3tlzuWAZ1Yg9UMERhAdRhne0Q8xiL4l8/YJBc27dPttV3Wszm6L4bmH9sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058623;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z9ljZj57dKAhY+i7oqd/TyfFuLV5Irwzsb4Zp433lHc=;
-	b=sQoaabKZbsspaYPFmmsUGMBho5pELKmZs3BiLDgigb+pcPge/OW2rBOO3k4C8zrvx7Lv
-	 oE1FGvqO3gzRjsbBgjUe4BR8xti+p/vYTNc+Vy5yzSOYqrRM/GhND3TwAZL4AYnoYMLwi
-	 5FMRFp3iBt6irdE6XwneQNmDiaUpuuauxRy+dZo7WqWTOlpy1wKX/veZkaBDpV1mrc/6r
-	 UWi4Ulkgw7V4MVy948qqrs39LPN0vak0IqHzRBW/F7ZXAnKlgpc4dvBGaDSuFKfy28UJZ
-	 yrBokDsPUJYaq7vAN208jnr+XIxSXdoQmng7JpTYPaV20hYaefIIP2HXfSnS5y+XNlw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VgfnwebZ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86563606A325;
-	Mon, 30 Nov 2026 17:10:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86563606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796058629;
+	b=OepPlOtjO2qVbr+4Dqh14npnZFqfO01MOzGcAbuIoejI5ccAIGtE8/KtrjnyovEc1U3+
+	 TV+ZcCVEASHJm+bekb8PZfqD9Td0f1XFmVCASP+2B5i0RcvF53U3minhrmuxW5u1TOc4H
+	 m02KBUN3/kvxKxZcCpJiRQC4CA1rkCVJ45E3Pd8U5mP+HrrIZiDLVJYKd3Cp7+bdZDjVQ
+	 otyAmamQjzewNF/jZWpGETEboDEWWw62x0PiUS1t8d03oTQRFvniImKhJVsP2i+XlDlve
+	 088jD/9PfIWoHKZlicdc+Tbr2dbdZV89WRUhEucSku/3LxPPcQKD4q6Y8lZFPC8XJhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058629;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=vAffCLgT8csX4SMCfdM/b4PWBs+MWn4rUx+d5MvxQ1s=;
+	b=cvKhNtT6fBXoIW8B5OhK7BYovPdrYAP/RCpFKhzYEjqkuZH6Xypjv/gouC45/6+K2nWu
+	 Ypj8wNSFytN/J51tgxTbTuj6+deeHAxICK9756YGlxSIye/FN7222phJnPjh8gNrZvVeF
+	 MxCQuFoXVcByk7qCW1I0wcDuvFaI7bSWS25mvNOssAr/Io4MGrvEv6giYocZ7ekgCIybO
+	 ui+xILOkyQm90hABkNhTatieoBQBZw3B3Z8TM/UguRRUJndIKaX8yzTAF6VqClLMCDPmi
+	 RXwcpm2H7IuCMAiStm4GdsEK8veGv2hiCqNo4Y9tbfWh+Nbuohuazg9NFp36oH15F8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nuBqW8cN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF6E606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF6E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VgfnwebZ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 045321A32;
-	Mon, 30 Nov 2026 09:10:19 -0800 (PST)
-Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4B0EE3F86F;
-	Mon, 30 Nov 2026 09:10:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796058621; bh=v+wTm6ZUNalZK7gqhzsQLHsfZeeSE6PqJdjlr8irWLQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VgfnwebZ/QABj4CyCoR9Y4KzAcXNJAum9Xh01omTLf9jxx0vJdtVD18RvjtBCRYbW
-	 9Zt1CYgFzmTuUSe0BA/tu5PEwZcq2a6eB6GXAkiFJqGeOyxVRFVlAYhN69ODz6pMVI
-	 nk+YVN+xpRLViUNsaAKYPjCWlmJrS1GmZLk5KS+4=
-From: Pierre Gondois <pierre.gondois@arm.com>
-To: linux-kernel@vger.kernel.org
-Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
-	James Morse <james.morse@arm.com>,
-	Mark Brown <broonie@kernel.org>,
-	Pierre Gondois <pierre.gondois@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Terry Bowman <terry.bowman@amd.com>,
-	Morduan Zang <zhangdandan@uniontech.com>,
-	Breno Leitao <leitao@debian.org>,
-	linux-acpi@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	acpica-devel@lists.linux.dev
-Subject: [PATCH v5 13/13] ACPI: extlog: Add Memory Error Section 2 trace event
-Date: Mon, 30 Nov 2026 18:03:22 +0100
-Message-ID: <20261130170438.323355-14-pierre.gondois@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
-References: <20261130170438.323355-1-pierre.gondois@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nuBqW8cN
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4395d31228so1855789066b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:10:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796058627; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OBca1ah8QIh4gaoIUBZtPQzl9YTJUxkKhLowoN9n6GnFU0ypSxtq0LtngnvIewhlwh
+         FaLv/TytnxAKxWLfGNZluRqu4/k3lF74aPOgjaBLBCFktKxkbGs198dJE981m6sTqJ6d
+         y+ORPTxGwivxBLe/7l2SlDapBzGLaN/RD51chWZk9gO4IIkzRne5lXptporRdlYi9Qpl
+         q353R0ahTMVoRe+525RFdBos6s8+bMD5fUZUpzpR2oFg727+Av/y044Wxa1ffeiAyKOa
+         XfLUTJA4mckJMG/CS7jp4fbwgP/0xkm0Xnoy8VgBFOPoVCNgxXQWY+qBgFqHwyQhlh2X
+         P5fA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=vAffCLgT8csX4SMCfdM/b4PWBs+MWn4rUx+d5MvxQ1s=;
+        fh=kQTp2grPaR2RY7q9tSkSeCI0c/OoE9T3o9SI2kvnNhA=;
+        b=dpQXmztwc793/EfgowUXR+2T5t4b898FOHSyf17P1epTJHiOQILUS3rYv8ccjH8lai
+         4xqbRCTmnrdntxyuCPpfggoBVyFtFiWNncWvNogem9Nyj1Egb1QYLK1Yinca/hz56ZLP
+         SSNoPgfA8Haw1lqWCxjGoskQkjImjWtczM9hqsvrYfxCQCbVsvwYQJQSfQx+l+J/Ezdi
+         ddPPrRU8s7zJM0K/DTvWCO7cGFBFamAExiWplvpCMyJ65EKS3tvrnxGdgZm3L/7tTEO3
+         6WGtc2gkRif4AYcKniT9AbVVFieov4VWzjHbBby6SYJsCz9jl55MggJB8l+uniNOIhWF
+         DvKg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796058627; x=1796663427; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vAffCLgT8csX4SMCfdM/b4PWBs+MWn4rUx+d5MvxQ1s=;
+        b=nuBqW8cNRRlBK8HqCW0IzbbSTboyVR6aN5KtKGwBSkyiisTRGw1zndoZlHTYOp3KBE
+         11eG1P3qU8jfZU8PJ5gL1GyIO6USUlwwqDHRWyr6/0tMP5gSfrPLuWTcbSuTsCIa/1XH
+         6VfPufkLtqvRbn9bFSpDWX4seMENUh0Cai3rHTD4uvxljc+gMfUkV7/fV4vT4/r5Eq7F
+         PaDNk2jPaKcnGT9Rwi4Gffw40Mn2JkYnAHLJyag2yaSjVXUS7s9Ri++b6eoMsSNNkajG
+         l44re7NuIhctym93LOCG52CiSqOInMOEFw5LuSPiknOnboN7x5V+oVzaoam6Bs6SKvtQ
+         Oo6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796058627; x=1796663427;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vAffCLgT8csX4SMCfdM/b4PWBs+MWn4rUx+d5MvxQ1s=;
+        b=i9dFplybAjZUkKrp1bRfZvUMs/XxYA+aGnAVx072K2WKF9ofFWFs3Fx1aofu89/Beg
+         e/t7MnYy1cs/5q49RldAk+lC9hyW9Krb80TB0mO61xVS3dYOpTLslFbhE3dvp3NAUAPx
+         8HWh/hCpJfJ+MznKcm9QoGJpEpVh1CiNF6XEqohcEI1mn5Xr/DhF38As3LkIaUatkR3k
+         IdrpER1mECD5WThsFQPSC0nbn1ZuRW6hzWjDeJB6dStHN5RZjSXNsOjwcgrHT//1yaOs
+         g1fC9EVCq4jxnI0ajI2dDxeEChZo3WzE2/ZELPoUS5JgBYa0qaORLcG9ZeRlp36/MCqo
+         bMOw==
+X-Forwarded-Encrypted: i=1; AL+hErHSWeUN+/Iqk4xu9Usa24bQVvDkqGlHaM3yRzvcMMIuk2vKZJWhbQY/cecygIVI5AaT5NPv9EDUJQ2XWdM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AIUOCqzkomHVrn0NKdW8CfizLQrQsy1X/EZte4vCOVeO7VjUS
+	xyghxZcjk6JI2Mc64c408saa8TzkIlciPMej9UK4wW0Ttrofw++B8luETLz+ysi4apig7hXw/JZ
+	RJUq8xuc3Cgzh7fvTIjXBjO5qcy9jYEg=
+X-Gm-Gg: AZFdTZctR8Ql7QrIomzyFbWKXp5w2+01Sb7D4fCqppXGvHu0giL9mi18K56xY7M1b+N
+	qyLvgEzpZVIoHNcf68ecdnMFvdrtVImmSquQK0XLtSf9o7amEmuAFQpsXfSRCO0J1r/XtjyJK4g
+	ot342CyhBgWK8w2xd7gHoMDBEmx3t0KNd+qxABbxUFlYNa2IJGS4Bh/VALntCZ8jC3ur3wIwmTU
+	zbxJKEzita3Hepa/3NxX22VcOYSf7cLgzHHId/RKAa53QFZN08UJYVrundF+o/PkB9jM8++NQkX
+	Ii/F0aYGi9eoHBZjI0vtJpf/dPa0DR7143Jsl18pt9XgrtCsDiR1Fwg1j6bVFIF7rzTDh+mQXAH
+	t2X1kgfGLy5VIcBjNDY6ezG9IPf5Cv8YU1FRd87hhsUbYYv5o7QnmvVtaZAXNqwjVnY4huyU2
+X-Received: by 2002:a17:906:9555:b0:c50:52b5:e17 with SMTP id
+ a640c23a62f3a-c513a5e1d53mr2339090366b.13.1796058626784; Mon, 30 Nov 2026
+ 09:10:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,162 +103,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261016141208.2641974-1-e.velu@criteo.com> <atJXYHJa4jkUWJmP@kbusch-mbp>
+ <CAL2Jzuz1qFwLSA=iivp5qLCTL6-4rvKmvFzJbOQzjPu6j_7Y2A@mail.gmail.com>
+ <atJeazM_rJ0uj3vt@kbusch-mbp> <CAL2Jzux8v6zCxfcdd=MY5n0zQMVSa-_8Lki9z-fz7bFShNf7vw@mail.gmail.com>
+ <atJk_2FmzjUZYO_Z@kbusch-mbp> <f665dc3e-fc5c-4352-8e41-a46b7ae97946@criteo.com>
+ <CAL2JzuwuZp0gg1D7wSn7cdgpnhotnuLP6YpPd-SrdVyqhkeiJw@mail.gmail.com>
+ <atqZmctbU0siYmVX@kbusch-mbp> <7fec6534-9e57-4041-8699-72c5950c7e2a@criteo.com>
+ <auId5RuBhMFGirJ1@kbusch-mbp>
+In-Reply-To: <auId5RuBhMFGirJ1@kbusch-mbp>
+From: Erwan Velu <erwanaliasr1@gmail.com>
+Date: Mon, 30 Nov 2026 18:10:14 +0100
+X-Gm-Features: Aa3M54pIf5DqfLV1YTMHGCmwZWrjIleOVQteLiYEgN5ZWYw_z28NHGQloXa1u1M
+Message-ID: <CAL2JzuzOWqTmNbvk_0NLNPBrTHVN51tXeZX=ktPKLbBbyPrgLg@mail.gmail.com>
+Subject: Re: [PATCH] nvme: honor the volatile write cache enable state
+To: Keith Busch <kbusch@kernel.org>
+Cc: Erwan Velu <e.velu@criteo.com>, linux-nvme@lists.infradead.org, axboe@kernel.dk, 
+	hch@lst.de, sagi@grimberg.me, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add a separate handling for Memory Error Section 2 trace events.
-The fields of the record are individually printed so userspace
-can discover the layout more dynamically if a new field is added.
+[...]
+> There's just a gap with the multipath head: if you start up with WCE
+> cleared, then turn it on, the head isn't updated to indicate flush
+> limits. Let's get that fixed, then I'll queue this up.
+Hi Keith,
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
----
- drivers/acpi/acpi_extlog.c |   6 +++
- drivers/ras/ras.c          |   1 +
- include/ras/ras_event.h    | 102 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 109 insertions(+)
+Back to this, I'll work on a v2.
 
-diff --git a/drivers/acpi/acpi_extlog.c b/drivers/acpi/acpi_extlog.c
-index bf5f7b1a9aea..5565177be328 100644
---- a/drivers/acpi/acpi_extlog.c
-+++ b/drivers/acpi/acpi_extlog.c
-@@ -231,6 +231,12 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
- 			if (gdata->error_data_length >= sizeof(*mem))
- 				trace_extlog_mem_event(mem, err_seq, fru_id, fru_text,
- 						       (u8)gdata->error_severity);
-+		} else if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM2)) {
-+			struct cper_sec_mem_err2 *mem = acpi_hest_get_payload(gdata);
-+
-+			if (gdata->error_data_length >= sizeof(*mem))
-+				trace_extlog_mem2_event(mem, err_seq, fru_id, fru_text,
-+							(u8)gdata->error_severity);
- 		} else if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR)) {
- 			struct cxl_cper_sec_prot_err *prot_err =
- 				acpi_hest_get_payload(gdata);
-diff --git a/drivers/ras/ras.c b/drivers/ras/ras.c
-index 03df3db62334..c6b14202a5e9 100644
---- a/drivers/ras/ras.c
-+++ b/drivers/ras/ras.c
-@@ -111,6 +111,7 @@ subsys_initcall(ras_init);
- 
- #if defined(CONFIG_ACPI_EXTLOG) || defined(CONFIG_ACPI_EXTLOG_MODULE)
- EXPORT_TRACEPOINT_SYMBOL_GPL(extlog_mem_event);
-+EXPORT_TRACEPOINT_SYMBOL_GPL(extlog_mem2_event);
- #endif
- EXPORT_TRACEPOINT_SYMBOL_GPL(mc_event);
- EXPORT_TRACEPOINT_SYMBOL_GPL(non_standard_event);
-diff --git a/include/ras/ras_event.h b/include/ras/ras_event.h
-index fdb785fa4613..ce759ee1cf4c 100644
---- a/include/ras/ras_event.h
-+++ b/include/ras/ras_event.h
-@@ -74,6 +74,108 @@ TRACE_EVENT(extlog_mem_event,
- 		  &__entry->fru_id,
- 		  __get_str(fru_text))
- );
-+
-+/*
-+ * Memory Error Section 2 exposes each field separately so userspace can
-+ * discover its layout. Validation bits use the UEFI Section 2 assignments.
-+ */
-+TRACE_EVENT(extlog_mem2_event,
-+	TP_PROTO(const struct cper_sec_mem_err2 *mem,
-+		 u32 err_seq,
-+		 const guid_t *fru_id,
-+		 const char *fru_text,
-+		 u8 sev),
-+
-+	TP_ARGS(mem, err_seq, fru_id, fru_text, sev),
-+
-+	TP_STRUCT__entry(
-+		__field(u32, err_seq)
-+		__field(u8, sev)
-+		__field_struct(guid_t, fru_id)
-+		__string_len(fru_text, fru_text, strnlen(fru_text, 20))
-+		__field(u64, validation_bits)
-+		__field(u64, error_status)
-+		__field(u64, physical_addr)
-+		__field(u64, physical_addr_mask)
-+		__field(u16, node)
-+		__field(u16, card)
-+		__field(u16, module)
-+		__field(u16, bank)
-+		__field(u32, device)
-+		__field(u32, row)
-+		__field(u32, column)
-+		__field(u32, rank)
-+		__field(u32, bit_pos)
-+		__field(u8, chip_id)
-+		__field(u8, error_type)
-+		__field(u8, status)
-+		__field(u64, requestor_id)
-+		__field(u64, responder_id)
-+		__field(u64, target_id)
-+		__field(u32, mem_array_handle)
-+		__field(u32, mem_dev_handle)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->err_seq = err_seq;
-+		__entry->sev = sev;
-+		__entry->fru_id = *fru_id;
-+		__assign_str(fru_text);
-+		__entry->validation_bits = mem->validation_bits;
-+		__entry->error_status = mem->error_status;
-+		__entry->physical_addr = mem->physical_addr;
-+		__entry->physical_addr_mask = mem->physical_addr_mask;
-+		__entry->node = mem->node;
-+		__entry->card = mem->card;
-+		__entry->module = mem->module;
-+		__entry->bank = mem->bank;
-+		__entry->device = mem->device;
-+		__entry->row = mem->row;
-+		__entry->column = mem->column;
-+		__entry->rank = mem->rank;
-+		__entry->bit_pos = mem->bit_pos;
-+		__entry->chip_id = mem->chip_id;
-+		__entry->error_type = mem->error_type;
-+		__entry->status = mem->status;
-+		__entry->requestor_id = mem->requestor_id;
-+		__entry->responder_id = mem->responder_id;
-+		__entry->target_id = mem->target_id;
-+		__entry->mem_array_handle = mem->mem_array_handle;
-+		__entry->mem_dev_handle = mem->mem_dev_handle;
-+	),
-+
-+	TP_printk("{%u} %s error: validation_bits: 0x%llx "
-+		  "error_status: 0x%llx physical_addr: 0x%llx "
-+		  "physical_addr_mask: 0x%llx node: %u card: %u "
-+		  "module: %u bank: %u device: %u row: %u column: %u "
-+		  "rank: %u bit_pos: %u chip_id: %u error_type: %u "
-+		  "status: 0x%x requestor_id: 0x%llx responder_id: 0x%llx "
-+		  "target_id: 0x%llx mem_array_handle: 0x%x "
-+		  "mem_dev_handle: 0x%x FRU: %pUl %.20s",
-+		  __entry->err_seq, cper_severity_str(__entry->sev),
-+		  __entry->validation_bits,
-+		  __entry->error_status,
-+		  __entry->physical_addr,
-+		  __entry->physical_addr_mask,
-+		  __entry->node,
-+		  __entry->card,
-+		  __entry->module,
-+		  __entry->bank,
-+		  __entry->device,
-+		  __entry->row,
-+		  __entry->column,
-+		  __entry->rank,
-+		  __entry->bit_pos,
-+		  __entry->chip_id,
-+		  __entry->error_type,
-+		  __entry->status,
-+		  __entry->requestor_id,
-+		  __entry->responder_id,
-+		  __entry->target_id,
-+		  __entry->mem_array_handle,
-+		  __entry->mem_dev_handle,
-+		  &__entry->fru_id, __get_str(fru_text))
-+);
- #endif
- 
- /*
--- 
-2.43.0
+Before I do, I want to be sure I fix the right gap. With a single
+controller, my understanding is that the head does pick up the change:
+the Set Features triggers a rescan that we wait for, nvme_update_ns_info()
+commits BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA on the path, then stacks it
+on the head with queue_limits_stack_bdev(), and blk_stack_limits()
+inherits both flags through BLK_FEAT_INHERIT_MASK.
 
+The gap I can see is with several controllers in the subsystem: the
+Set Features only refreshes the controller it was sent to. The other
+controllers keep WCE cleared, so their paths stay write-through. The head
+is write-back, but a flush or FUA write routed through one of those
+paths has REQ_PREFLUSH/REQ_FUA stripped by submit_bio_noacct(), so it
+never reaches the device.
+
+There is also the opposite direction: since stacking only ORs the
+inherited features, once the head is write-back it stays write-back
+after WCE is cleared. It is harmless for data integrity, but the head
+keeps reporting a write-back cache.
+
+Is the multi-controller case what you had in mind? If so, for v2 I plan
+to refresh the WCE state and rescan every controller of the subsystem
+after a successful Set Features, waiting for the rescans when the cache
+gets enabled. Should I also recompute the head write cache features from
+all the paths, so that clearing WCE is reflected on the head as well?
+
+I'd like to be sure I understand your point before going further.
+Erwan,
