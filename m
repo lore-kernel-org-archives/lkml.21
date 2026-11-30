@@ -1,42 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029724;
-	b=3S2UdIA+iLW4cWmEQ3XKiXDMVC+ZZYQG1mLwEZfes1/G8w73zowzxXJYpYoGTkjx5Lx1
-	 2TunX0s2q0BoU3gCxtKC6kV/ytzB5nwVbfe4lJO9PB1072X7NKlFXS+/RM9pFAvShN9kW
-	 hKaLL7YWcszaYdYvXDVHuty36yypz+mz5wcs4AfapzUmR0CFAPMUF93wSWhHcK2hm0AQt
-	 xR2D+MqXtLJo1S5shpPRKd2oF+o17TDU4ht7F3s7bgvxDXqskgyyMPIK7triqVdmrBNDO
-	 +nsjF5hVNzJ+/zQoCbVFaxXxhfrZnLxuXGOMUQtxwCztTJOcRLYayFAGYYhiz8HU62Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029724;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=edMeb4FtbvJLTUNONJG5c3EJJt1KuGHatBjFSckuR7w=;
-	b=L4Yv5tw+00Skf2lRQX2SooYdQXqLqmz8TxPgw3g2qYuY8Bahxe8nEW7QPIA2UA0Z6/NR
-	 1r1gCVeiUI1oa+UdNHnu70uJ7hWdCgQIUAMkAJW1z02uC4VSle5vEke6eNA/ZRIXpjzaP
-	 2MA0Ez0rnjNz29L7eHY64WJoNcjI/fmuTO4iRymLYIrro9L02n/3qQCIOdiiY0vJ354sV
-	 ypKdvMalAsUiPf/O0rAEkMc1R7kaggA/vOAhZXQj30i4GWL82IRDB2kyLsWazmG9+kWJz
-	 LIdt5ohf4akgck0lNyOcKDn59O2rGUjVWw0KXxNmB2oWYo7y1aubvqoOhizQH2IZXcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796029749;
+	b=eOJQ1ryEeLDZDbZcsScKq5XzJtCN7JzW+AsHPpknzssz0miUv0EHsddwwTSmnhu7XbUJ
+	 46gtm84Kkm8plrmhY7PkixjO2mTKAQOOGeTjpXmEI64bxhpanUifsFJCinXpNSaSxZ4Gr
+	 1JIFTHCLWNxOBGfJkM/htQvZ0kvMWvepJultQYo/Cs7H2fcPfEXYviLeS0PsDCfeL9fzg
+	 P81nsvJGWGizHk4NABPk5btLtts0VwwtlXqInb4oGzsJvCKpDkVLtqgQFugfUGMzSZf/8
+	 ym0K/upIDrVzu5ALjZyjpLHV+/IYzfZnby3gkZcEBHkwpSNtmF82Epqm94yuq0JDGHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029749;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iQq/S4JrbdG10bwaSdDfxqleka9mzsRBAjzgSe2/Azk=;
+	b=c6ypTjVTs3I5R1qG2TrEMsRwf8XBV3phtx8FSBjuAVaYw9hJzz+4cg0Cz+XfX1YXe35u
+	 TwP25ooiG7SXODb5FybKhIJGgm2yvHI/493fK5SUHpBObhwyaWbHoR+N/G/F7rkQA/u5y
+	 bCnwwQqWlmBQ4KYn/J6V3A38Fmp+znZqMwGb1jjpnU2KUWQ6iMF6SHkTgkYZWMj3dAF8v
+	 xnGFncYcdgvd9bebP+oMkSJOTIq3695rf233fXWC58aIzEPKQf4sAD7wLYEiH8HJMtA24
+	 XsPYfzf9RNE5qCIbV51dpSMjut4UW7xOAViec20691sAJnyZRurCV4DNQTVzJs6kwHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FBLXJPiS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F147A606A32A;
-	Mon, 30 Nov 2026 09:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F147A606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-03 (Coremail) with SMTP id rQCowAAnMZL+PA1r5QcaAg--.2969S4;
-	Mon, 30 Nov 2026 17:08:18 +0800 (CST)
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Mon, 30 Nov 2026 17:07:48 +0800
-Subject: [PATCH v5 2/2] phy: add a driver for T-Head TH1520 USB PHY
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20834606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20834606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FBLXJPiS
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386bd881d39so2837080eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:09:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796029748; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LfHN01Zoe7ryASKVYUjgZUfvgSIOAoryljSc1aWhZL+JOhQpSiBUv5UH3RtVukLidu
+         2kHBeQqa0CIlB0kgLSo0HRprf9OrlRzTLIagtZrT2CgscElWVNmA2E/GoQsoPDrGDo/J
+         P78Rf8YCNMzhW/gzoBWIRstj1kVaQTI4cN+P+NI/nqrDANKGxBSFVbkaE3ZDVlPBKwR9
+         PytinPBMQFbbN3vrla5W1XTpi/SdjMAdaBKncvXWNqm5ePWZwFYP69gykuFBSX7cMakN
+         fbnBafd/NB1LD6Fco5J4/g9cda893LbvDBjyu5Auj4YpN0mFyDYQrrw3K1udvBNHPRtf
+         yfhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=iQq/S4JrbdG10bwaSdDfxqleka9mzsRBAjzgSe2/Azk=;
+        fh=OHBKVjGFs3SUh0iLauPA7ZH9oa7tszpsviCSyRx4gu4=;
+        b=qo707j43Z2iSy2+zTQIzwOC71MDrDKa39yLn3lWa5fUAnwMaFISyAfBS4DJ+IF8RKZ
+         cyqDyakZn6p+CLINNz+VOQpgNjX+59CgyMsSP8EAEernxXginbUKd6K1VewXUCuX4iGU
+         bnmnoEx9JkhJPQQL4yBngyzUjZlBdyI5UumMTPjwoPCx7WycmGR4FOipzVmrpd2WbVtf
+         mKYw9Zhf/0EaL4PyNNZ2Rog6iLqkYarZ9ZDbN0mgm3jjlzrR4C1MHNuQR/C8TaqQ5iQl
+         kmksiP9fkSYLcRW9q2YsNVwpkpxJ77cU3GkyZyebzMhRSV2qivw5aT6q37U/JueIOxYl
+         j5+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796029748; x=1796634548; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iQq/S4JrbdG10bwaSdDfxqleka9mzsRBAjzgSe2/Azk=;
+        b=FBLXJPiSpR13sdfUUhw781syorKkUIouZWwbDDtADffTh80EZRuTZzfAGaD1qR7ElZ
+         JneUpfT1MqhrreKHcuSmpoSF72K+ECcxT0s69lRHXa7rOdGIbOghDoO/1g+maRzZGBH2
+         j7cUCGQKsoFimfK6RtObl1zBh6BMy1PsqH/sXbORDtekPIYROsaThBER3cOoBf9qNVlV
+         cIQA7QtloWVtFNJArwgRfzfCV0ocxO3wFsO7BYm/0MrEXWdx5i/B+wbKRYV2qRhGvbKF
+         +7CHFpVdiHs4m+c6Yzfw/gTMAvx036QhW6kVYCFAfR8+MqpWcLPO+/R8YFQhfTNOZ4FU
+         a7Qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796029748; x=1796634548;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iQq/S4JrbdG10bwaSdDfxqleka9mzsRBAjzgSe2/Azk=;
+        b=q7QIydB5OrGVNhQYd8gcAq1xxLmTUYtPoswMjG1mJpzz5TV0LzHk7x7wbHxS2vhcgX
+         AGtq3dOd2+lu+Ispev7gRznFB5N8oO6UOn4iZu8Q8ZUTg4KQV/OeAB5ICWXUYaKdNiPb
+         QI7Qmx6+Tq2qAFu8sNn8P0JnJA055FrjwRY8vjQId6rT0WbMPTQCBpXReztnetfSdgDd
+         75SMDg6vjwMRVUKXv/F7mJVmEyWWlkzWBRK6JG1eL8S0eDqJLQOJUEvjWmDjbfwbS5XI
+         xYWkbhjavZf8PO3QeVopE7WUhocWe3LO757VZEIvYokOd5+oLd7hegOwlgrCKks+MpRQ
+         7AzQ==
+X-Forwarded-Encrypted: i=1; AL+hErGeCcvbZDCsZOlpaVyl+BJvm42yAHWHu2wHDtk1kSTBl8gha0itMk4feouTGOSyJZIm12pAz5x5SX7G6pY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tM+zlJ2jvNsCjfCnp7NJP5Sx4EwZSjH0jPx/5Rg/WIzUMIk5j
+	cVC4wgPmHkbPp15J4mnMOUvxPlhp7Xo0fEtT4bF8XFJvpXgyaGyWXl40kewAB+Ncx1Xc2pQThbq
+	4uc/PRgAv4sTeniYum5HanhqG/KpunbY=
+X-Gm-Gg: AZFdTZdc2KcqFeN4djumC5LatzQSPNr6V2QVrfppYZ8qGVzWTkKmF9zuPtANJZ2etxa
+	4vEg+lMUaTNjC/doZc6xs+pkDFFnPhxvSEfrDNITNkF4C93XIzr+2WrunxaaOl21s8qKIFr0XLR
+	V88u498fXtUJGOcivELaUOaZpLgPbwCyYYy/kA/3Mo8GCZf/K7iBwCkjRm32NH/tUAWazroaZSF
+	mtc0IlTanlKvf9gybA0EMeX++XTN59Ziiq8ED9uZ3miNq78UjSdCutFqDZ4YbdTSzZrbOTo4Y/Y
+	ScIhL2fLan+3MSRwg2DTHNI7TBV2Ob9WapSub8nUzw8Kdb7RGRmSxOCjeGYCWaNeemwjsoFW5lK
+	RnRG4kDSwMZjoXnNdIUvk0DEV+HKMSaowD5v4Hfbo/WMPlpFargkp+3QhWCaGdmbzaa2jz6ujhz
+	p+68d1yPllb3fzCTB1eEfQj9DUw/zIwg==
+X-Received: by 2002:a05:693c:42c5:b0:386:bc42:b5bd with SMTP id
+ 5a478bee46e88-386bc42b660mr19899121eec.25.1796029748264; Mon, 30 Nov 2026
+ 01:09:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,293 +105,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
-References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
-In-Reply-To: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>, 
- Drew Fustini <dfustini@tenstorrent.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>, Drew Fustini <fustini@kernel.org>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.15.0
-X-CM-TRANSID:rQCowAAnMZL+PA1r5QcaAg--.2969S4
-X-Coremail-Antispam: 1UD129KBjvJXoW3GrykCw4kJFW8KFWxWFW5trb_yoW3Xr17pa
-	nxCFWFyr1ktFsIgw4fJr1UCFWSqay2ya4aqry7G3WfZa43JryruayDGFW5Zryvvrs7urWf
-	tr95GFy2kF1UG37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmY14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJw
-	A2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1l
-	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
-	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
-	jcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0x
-	kIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjfUOdgAUUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+References: <20261115085826.89641-1-clamor95@gmail.com> <20261115085826.89641-5-clamor95@gmail.com>
+ <20261126114728.GG38590@joneslee-macbookpro.roam.internal>
+ <CAPVz0n138PXP88++q4QXiao-7=nzade=e_jAdfKK0_xsEyPtFg@mail.gmail.com>
+ <20261126124719.GJ38590@joneslee-macbookpro.roam.internal>
+ <CAPVz0n1xgOqusgO23pXzZdaq0A-j0NyX2PvYPyzrzrqUfYM+3Q@mail.gmail.com> <CAPVz0n3UgNrS1vJnPhbaEFN1rPMyM1eBHHhVt8X+Vq_Lvc8p1w@mail.gmail.com>
+In-Reply-To: <CAPVz0n3UgNrS1vJnPhbaEFN1rPMyM1eBHHhVt8X+Vq_Lvc8p1w@mail.gmail.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Mon, 30 Nov 2026 11:08:57 +0200
+X-Gm-Features: Aa3M54ri_oTcTvMJgqNsgzXMUc8eDl52AcCyXeZ0AoQXKhgf0CzxsWZ5nTaRJo8
+Message-ID: <CAPVz0n2Rj2EKpKtFcf7o3LbSQfsUJjgNFjFCPvVYLqE3P+tsMg@mail.gmail.com>
+Subject: Re: [PATCH v7 4/4] mfd: aat2870: Add support for VIN and IN-LDO power supplies
+To: Lee Jones <lee@kernel.org>
+Cc: Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>, linux-leds@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+	dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The USB PHY on T-Head TH1520 SoC is a Synopsys USB 3.0 FemtoPHY, with
-some PHY parameters exported as another system controller along with it.
+=D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 17:0=
+0 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> =D1=87=D1=82, 26 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 14=
+:50 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
+> >
+> > =D1=87=D1=82, 26 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
+14:47 Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+> > >
+> > > On Thu, 26 Nov 2026, Svyatoslav Ryhel wrote:
+> > >
+> > > > =D1=87=D1=82, 26 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=
+=BE 13:47 Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+> > > > >
+> > > > > On Sun, 15 Nov 2026, Svyatoslav Ryhel wrote:
+> > > > >
+> > > > > > The AAT2870 supports a dedicated main power supply input alongs=
+ide parent
+> > > > > > power supply for its internal regulators.
+> > > > > >
+> > > > > > Add support for retrieving and managing these supply regulators
+> > > > > > (vin-supply and in-ldo-supply) using the regulator framework to=
+ ensure
+> > > > > > proper power supply dependencies and power-up sequencing.
+> > > > > >
+> > > > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > > > > ---
+> > > > > >  drivers/mfd/aat2870-core.c            | 5 +++++
+> > > > > >  drivers/regulator/aat2870-regulator.c | 1 +
+> > > > >
+> > > > > Is this a build dep?
+> > > > >
+>
+> On the second look, it is a build dependency. Since prev patch
+> removing platform data changes regulator macro as well. It cannot be
+> applied independently.
 
-A few PHY parameters have unusable defaults. Add a driver that programs
-them before releasing the PHY from reset in addition to
-clock/reset/regulator management.
-
-Reviewed-by: Drew Fustini <fustini@kernel.org>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
----
- drivers/phy/Kconfig                |   1 +
- drivers/phy/Makefile               |   1 +
- drivers/phy/thead/Kconfig          |  12 +++
- drivers/phy/thead/Makefile         |   2 +
- drivers/phy/thead/phy-th1520-usb.c | 176 +++++++++++++++++++++++++++++++++++++
- 5 files changed, 192 insertions(+)
-
-diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
-index 105fbe408aa25..55c058e2d96ea 100644
---- a/drivers/phy/Kconfig
-+++ b/drivers/phy/Kconfig
-@@ -201,6 +201,7 @@ source "drivers/phy/st/Kconfig"
- source "drivers/phy/starfive/Kconfig"
- source "drivers/phy/sunplus/Kconfig"
- source "drivers/phy/tegra/Kconfig"
-+source "drivers/phy/thead/Kconfig"
- source "drivers/phy/ti/Kconfig"
- source "drivers/phy/xilinx/Kconfig"
- 
-diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
-index c6dd02003bbe9..8bf431454dcea 100644
---- a/drivers/phy/Makefile
-+++ b/drivers/phy/Makefile
-@@ -53,5 +53,6 @@ obj-$(CONFIG_GENERIC_PHY)		+= allwinner/	\
- 					   starfive/	\
- 					   sunplus/	\
- 					   tegra/	\
-+					   thead/	\
- 					   ti/		\
- 					   xilinx/
-diff --git a/drivers/phy/thead/Kconfig b/drivers/phy/thead/Kconfig
-new file mode 100644
-index 0000000000000..ba0ceac54c1b0
---- /dev/null
-+++ b/drivers/phy/thead/Kconfig
-@@ -0,0 +1,12 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config PHY_TH1520_USB
-+	tristate "USB PHY driver for T-Head TH1520 SoC"
-+	depends on ARCH_THEAD || COMPILE_TEST
-+	depends on COMMON_CLK
-+	depends on HAS_IOMEM
-+	depends on OF
-+	depends on RESET_CONTROLLER
-+	select GENERIC_PHY
-+	select REGMAP_MMIO
-+	help
-+	  Enable support for the USB PHY on the T-Head TH1520 SoC.
-diff --git a/drivers/phy/thead/Makefile b/drivers/phy/thead/Makefile
-new file mode 100644
-index 0000000000000..5b459bc7004bd
---- /dev/null
-+++ b/drivers/phy/thead/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_PHY_TH1520_USB) += phy-th1520-usb.o
-diff --git a/drivers/phy/thead/phy-th1520-usb.c b/drivers/phy/thead/phy-th1520-usb.c
-new file mode 100644
-index 0000000000000..01140c361450a
---- /dev/null
-+++ b/drivers/phy/thead/phy-th1520-usb.c
-@@ -0,0 +1,176 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Institute of Software, Chinese Academy of Sciences (ISCAS)
-+ *
-+ * Authors:
-+ * Icenowy Zheng <zhengxingda@iscas.ac.cn>
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/reset.h>
-+
-+#define USB_SYSCON_OFFSET		0xf000
-+
-+/* All the below registers are in the USB syscon region */
-+#define USB_SSP_EN			0x34
-+#define USB_SSP_EN_REF_SSP_EN		BIT(0)
-+
-+#define USB_SYS				0x3c
-+#define USB_SYS_COMMONONN		BIT(0)
-+
-+/* The last register according to the manual */
-+#define USB_TEST_REG3			0x5c
-+
-+struct th1520_usb_phy {
-+	struct phy *phy;
-+	struct regmap *regmap;
-+	struct clk *ref_clk;
-+	struct reset_control *phy_reset;
-+};
-+
-+static int th1520_usb_phy_init(struct phy *phy)
-+{
-+	struct th1520_usb_phy *th1520_phy = phy_get_drvdata(phy);
-+	int ret;
-+
-+	ret = clk_prepare_enable(th1520_phy->ref_clk);
-+	if (ret)
-+		return ret;
-+
-+	ret = reset_control_assert(th1520_phy->phy_reset);
-+	if (ret)
-+		goto err_disable_clk;
-+
-+	/*
-+	 * Do some initial PHY setup:
-+	 * - Set COMMONONN to allow the PHY to automatically power down.
-+	 * - Set REF_SSP_EN to enable feeding reference clock to SuperSpeed PHY
-+	 *   clock PLL.
-+	 */
-+	regmap_set_bits(th1520_phy->regmap, USB_SYS, USB_SYS_COMMONONN);
-+	regmap_set_bits(th1520_phy->regmap, USB_SSP_EN, USB_SSP_EN_REF_SSP_EN);
-+
-+	ret = reset_control_deassert(th1520_phy->phy_reset);
-+	if (ret)
-+		goto err_disable_clk;
-+
-+	fsleep(10);
-+
-+	return 0;
-+
-+err_disable_clk:
-+	clk_disable_unprepare(th1520_phy->ref_clk);
-+	return ret;
-+}
-+
-+static int th1520_usb_phy_exit(struct phy *phy)
-+{
-+	struct th1520_usb_phy *th1520_phy = phy_get_drvdata(phy);
-+
-+	reset_control_assert(th1520_phy->phy_reset);
-+	clk_disable_unprepare(th1520_phy->ref_clk);
-+
-+	return 0;
-+}
-+
-+static const struct phy_ops th1520_usb_phy_ops = {
-+	.init		= th1520_usb_phy_init,
-+	.exit		= th1520_usb_phy_exit,
-+	.owner		= THIS_MODULE,
-+};
-+
-+static const struct regmap_config phy_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = USB_TEST_REG3,
-+};
-+
-+static int th1520_usb_phy_probe(struct platform_device *pdev)
-+{
-+	struct phy_provider *phy_provider;
-+	struct device *dev = &pdev->dev;
-+	struct th1520_usb_phy *th1520_phy;
-+	struct reset_control *bus_reset;
-+	struct clk *bus_clk;
-+	void __iomem *base;
-+	int ret;
-+
-+	th1520_phy = devm_kzalloc(dev, sizeof(*th1520_phy), GFP_KERNEL);
-+	if (!th1520_phy)
-+		return -ENOMEM;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	th1520_phy->ref_clk = devm_clk_get(dev, "ref");
-+	if (IS_ERR(th1520_phy->ref_clk))
-+		return PTR_ERR(th1520_phy->ref_clk);
-+
-+	/* Enable the bus clock and leave it that way */
-+	bus_clk = devm_clk_get_enabled(dev, "bus");
-+	if (IS_ERR(bus_clk))
-+		return PTR_ERR(bus_clk);
-+
-+	/* De-assert the bus reset and leave it that way */
-+	bus_reset = devm_reset_control_get_exclusive_deasserted(dev, "bus");
-+	if (IS_ERR(bus_reset))
-+		return PTR_ERR(bus_reset);
-+
-+	th1520_phy->phy_reset = devm_reset_control_get_exclusive(dev, "phy");
-+	if (IS_ERR(th1520_phy->phy_reset))
-+		return PTR_ERR(th1520_phy->phy_reset);
-+
-+	/*
-+	 * Schematics of several boards (Lichee Module 4A/Milk-V Meles) describe
-+	 * this power rail as always-on.
-+	 */
-+	ret = devm_regulator_get_enable(dev, "avdd33-usb3");
-+	if (ret)
-+		return ret;
-+
-+	th1520_phy->regmap = devm_regmap_init_mmio(dev,
-+						   base + USB_SYSCON_OFFSET,
-+						   &phy_regmap_config);
-+	if (IS_ERR(th1520_phy->regmap))
-+		return dev_err_probe(dev, PTR_ERR(th1520_phy->regmap),
-+				     "Failed to init regmap\n");
-+
-+	th1520_phy->phy = devm_phy_create(dev, dev->of_node, &th1520_usb_phy_ops);
-+	if (IS_ERR(th1520_phy->phy))
-+		return dev_err_probe(dev, PTR_ERR(th1520_phy->phy),
-+				     "Failed to create PHY\n");
-+
-+	phy_set_drvdata(th1520_phy->phy, th1520_phy);
-+
-+	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-+
-+	return PTR_ERR_OR_ZERO(phy_provider);
-+}
-+
-+static const struct of_device_id th1520_usb_phy_of_table[] = {
-+	{ .compatible = "thead,th1520-usb-phy" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, th1520_usb_phy_of_table);
-+
-+static struct platform_driver th1520_usb_phy_driver = {
-+	.driver = {
-+		.name = "th1520-usb-phy",
-+		.of_match_table = th1520_usb_phy_of_table,
-+	},
-+	.probe = th1520_usb_phy_probe,
-+};
-+
-+module_platform_driver(th1520_usb_phy_driver);
-+
-+MODULE_DESCRIPTION("T-Head TH1520 USB PHY driver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.0
-
+This driver additionally needs depends on GPIOLIB_LEGACY to be dropped
+on conversion. Let me know if you are ok with all current changes and
+I will push update removing GPIOLIB_LEGACY.
