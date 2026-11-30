@@ -1,96 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006520;
-	b=A/6mTUKh2SR5AsG47hK0Zs3/C9xRnh+gyCScJW3bufBKiXoRVBstJwVefUkpXbP+EKk/
-	 ZsEIC5pgDhgLpbKU4AqCxh/IUtFnnTSZLEeSx2vKPjtzlEF4D7D9KglNadNtsUkgkphnL
-	 WO4VNR+PmCwoA9u7CU4Fq3YlU9ET1GjtswP7+YLFcuqlthq1YhEvJsOzyc6k3FSMsOdD9
-	 KA82CrkpxRhOCnVq9D3iefdu4ZMiMmTpZks9kx/TICqHNYBDRkKRAAA/yRnskoa2YnfBc
-	 4E0MNGo9WEIMo4lanhj5MgMFroL+fvOaVjnsTA8BHLgVJMhOZEXxMVyceTrtDA/yt4Q==
+	t=1796006525;
+	b=TOiVPhM8/HDLYdhaDgDb5IkfJmIE9jKwzHw9mklrli/94ZFdyaJpG0LFtke03j7Yf0SV
+	 INByUJ3QPRPte2O4BFWphrSnCY/e3+jSVnghNViQTa2TeoqMkupHnj1uvnfkz6v9TuqT4
+	 XV6tdUONv/kIM6tTI3mMVYEfd1x3kx29OgWqtE2uVM7sHoiPjtdAcdGgz/7l9EmLhoyVK
+	 UvmsrMz7ZQaE5VD2u9nAFzqZIHVhGfW+ui3aiqBVaaRJHR+0Cmsbbc+5lY6MlzcswgRc1
+	 E2dgJSJZ239ZybPjx/4E1C3Zy6BwUleqtz6hXV3IyhpD54DGidzYp+d3zPiFe0C+xDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006520;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mtkvFmluClLBIHLTlkpBYN4cVLS3C8SM4LCpD/gdPKY=;
-	b=Fenl8Yj4TMK4mJpPuxKxLMUYzGpyfACu2GJzsF3oCwkfS/lYJfMftkUXrjj2IF5YTgLk
-	 LMjJDfVCvjrINAXoJSrojEBwyJUTnU3amxKtFG/IDu0zAcHFBPo2uEukaxf/ng3BHPJaV
-	 3KnF9SlV1F/GIE3VAZygXvlGr5Fo/VY1kSVYHJHk4grbvshrnCHg7ePz79joPDiVWm7Gv
-	 p1A0yIjEu535IPh926SD7SAkqghnpqOqSoz5rkLUNaIggzOvnXzwnliF5OM/pMzYdgxng
-	 EeWWEg26JTWPJLPa4dlKrcclkGgzxYmMqQB4Mb7Ahf/B4evukjBQOnOW/iiGWiF9E8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006525;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Sau6lH6iCzVK97Ty1zKzpprjf8/1cnxu4vysvwkNyU0=;
+	b=HWuDX/lc/0rolyA8ZwklAVzT/OybX3hvnIfzPsZKgIhvs//1RKsrOA14IxMLkBqntp5K
+	 f+Gd1E98T2TV+0kNP7tW42zfLv4STtDFEs7et487CUWqKZ+/rzvTkiRh5Kw2n5E2LQiGc
+	 JSuCX1UiziTip1RtJBHzC9YX2pFLwVVvCBMOTY+VUHLYAl9C9LiIQz63aB+TpEA25LH+v
+	 FTQFjZT7cC1XH1mhbEedW6ZnVukrWzKx3AmdTcIjSnUMbFm1G5BeFuLCcpKlwHWa1hoxQ
+	 psvmVWzarwSYypHKf3uAmEzxxUddraYbkvsnwjc7Qn46veyCXyPXJr9oJjNS3FAbMYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=synopsys.com;
-	spf=pass smtp.mailfrom=synopsys.com;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=LXJh68WD;
-	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=kAceE3sJ;
-	arc=none smtp.remote-ip=148.163.158.9
-Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=HLTKRyAQ;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19718606A33A;
-	Mon, 30 Nov 2026 02:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19718606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F0A606A681;
+	Mon, 30 Nov 2026 02:42:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4F0A606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=LXJh68WD;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=kAceE3sJ
-Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
-	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0iWo02461170;
-	Sun, 29 Nov 2026 18:41:50 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pfptdkimsnps; bh=mtkvFmlu
-	ClLBIHLTlkpBYN4cVLS3C8SM4LCpD/gdPKY=; b=LXJh68WDgxM59lV9v1OA/ONl
-	DB2ccAhxUpfnycBEv5oU4YkfzzlBGkYHM/67VvTRhy7Ut2mD8SpA3z3MAQbyY29i
-	/0MlKjFIfdpv0RQReI/bvQ47lHFyKzmldVyejhoIMt6xHyR7EfA/hp0EN9IgEHDX
-	mwPKWr3xSZre1KRjNj3zmnO3CVGQn+fi/2IFmXoyWS+5CtimW1PlOGTtEHyuvd8J
-	86aEB4gwe3AIYHHVtMFv3u3ceG1yK6AoH6suDpzU5/iARmlhNVvQV/SVIXKKfYIM
-	NBro2pIelB6scB4CnTKqxekPnui0TfCqFoJ18AvZxCLLs4VA3elhv4buALg0OQ==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
-	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4j7xfkum03-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 18:41:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1796006508; bh=mtkvFmluClLBIHLTlkpBYN4cVLS3C8SM4LCpD/gdPKY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kAceE3sJZhl073I7VpSnh+3+QWtRS1beXmc3zbTWxCUpVKRaedBYfPOUMS9U2rwa2
-	 UR5OSAfY4OFtTMYmnttpbFnIHU9XK5M9OcAHt5ju9cYDgGcU4Vfmj4IgurthcKntWc
-	 KOifdnsdRElntO+R4MJ8O6ZAPvmEoDlkQoO3e1wwHEOI1/jZI0paKRZOCzI9r3yWRp
-	 X2EM+GGMjF9joE3pglE+FZutdhTETPmNuY3MWptjLT6NMJP/Q43H8biPOUUylCfj8D
-	 IA4nxuZmiUWo7MykdrQ/TuT1AWlusi7tCQ0g5B4stNjpJTDBW1Mk1zkmT+2f+y6qHF
-	 xEku4siW1R3wA==
-Received: from mailhost.synopsys.com (eudc-mailhost1.synopsys.com [10.213.161.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 9CAD540408;
-	Mon, 30 Nov 2026 02:41:48 +0000 (UTC)
-Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.11.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	by mailhost.synopsys.com (Postfix) with ESMTPSA id 55570C05A3;
-	Mon, 30 Nov 2026 02:41:44 +0000 (UTC)
-X-SNPS-Relay: synopsys.com
-From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-        Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org,
-        Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
-        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Subject: Re: [PATCH 2/6] spi: dw-g2: Add Synopsys DWC SSI v2.02a driver
-Date: Mon, 30 Nov 2026 08:11:31 +0530
-Message-Id: <20261130024131.4228-1-prakriti@synopsys.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <179511909433.116416.9010484552833951379.b4-review@b4>
-References: <20261119100513.433044-1-prakriti@synopsys.com> <20261119100513.433044-3-prakriti@synopsys.com> <179511909433.116416.9010484552833951379.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=HLTKRyAQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=Sau6lH6iCzVK97Ty1zKzpprjf8/1cnxu4vysvwkNyU0=; b=HLTKRy
+	AQx5wNFnUwHUcfLA36ZOQ2/Euv5aizroDOVyf93BOHOgbtjqUZuxianLppSdtj/aYOm5C7yDl9Iz3
+	pfsn23Nx8s5IsnrKDTPxYM5BYEeIb5lT+l7NxFGs3i4p1Adj5ovB2Tn/E77hP2dCTZ1eLxxb0A4P7
+	abvpO+KgGXjIZ7PouEdnrEKNBQHnVLDuBs1G3qPVm6e1HZvqdWBygMO81shNmyO3xOjUgoucWTR//
+	2YsMZeKDV8+HxV2cV2/mHSbb/QTISQN4+Qg83hOJyciJAD6kA2OsN7rtAreIJkW+MmZvkujP1jWEe
+	v1WQ3hunXHIPHLG//4TS10dpq5mg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xXrJn-000000015th-0vY5;
+	Mon, 30 Nov 2026 02:40:39 +0000
+Message-ID: <ae9a0f9000a729df9fb82544cd606002ca6ede60.camel@surriel.com>
+Subject: Re: Virtual Swap Sync
+From: Rik van Riel <riel@surriel.com>
+To: Kairui Song <ryncsn@gmail.com>, Nhat Pham <nphamcs@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Johannes Weiner	
+ <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, Baoquan He	
+ <baoquan.he@linux.dev>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin	
+ <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
+ Song	 <muchun.song@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>,
+ Barry Song	 <baohua@kernel.org>, YoungJun Park <youngjun.park@lge.com>,
+ Chengming Zhou	 <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)"
+ <ljs@kernel.org>,  "Liam R. Howlett"	 <liam@infradead.org>, "Vlastimil
+ Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
+ =?UTF-8?Q?Baghdasaryan=EF=BF=BC?= <surenb@google.com>, Qi Zheng	
+ <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
+ Xie	 <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, Wenchao Hao	
+ <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins	
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo	
+ <tj@kernel.org>, Michal =?ISO-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>, Shuah
+ Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, Meta
+ kernel team	 <kernel-team@meta.com>, Linux Memory Management List
+ <linux-mm@kvack.org>,  Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>, "open list:CONTROL GROUP - MEMORY RESOURCE
+ CONTROLLER (MEMCG)"	 <cgroups@vger.kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, Wei Xu
+ <weixugc@google.com>, Yosry Ahmed <yosry@kernel.org>
+Date: Sun, 29 Nov 2026 21:40:38 -0500
+In-Reply-To: <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
+References: 
+	<CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
+	 <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
+	 <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,99 +117,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfX8tkhrxGClOT/
- X0MNzQUvBy1D9KtxPsEtNFjAB5BOHGEwArS3zRESjOvZBusgERQt20SQkWjdaZTSoeIjYA1mziF
- clo96Q11urpxkIA6SsaRgG25NrHJ0fXYEdLNF0DZ9FdbhuSRwFL0qI1Cusyzj23BgLv2UjqckGa
- M2CYRumBuoId79IMYz1GT1LvKIXpo2GYgjRYiRt/vLst5TdYCjwyl4TdZ0h1yhcYY355NJxTsx4
- Xd819eWTPS3y+hORzbBRqJ86qg3/TbKI4QeNs9t/E43B046i8adH1LffbX8hFytqvclknVvvFT7
- Cwb66CsoktPPnVIJCiK6W1A2h2fhvTuTn24yj7x1Zhwmz1SFEkpgs9R4q1gNMjM5GDVlM3V4HAF
- NkRvqUYnWCQfVDOVBHtQIKIps3ErlnTJ9M7fs4Vy1xwPt8CWEa/tkcsakfeNKvzw5EHcVsldmft
- g1VtoETpbTuAKAs2/Mw==
-X-Proofpoint-GUID: ibAwA_PSe1_K_Uky8n1hvW-1ayWXaQgw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfXy4wQv+VSjdzw
- q9eAdRJWJS72FUdy+Qroh1MFj5OtzhwXSokXXHEn5pRjSPjwbM5CIStSVSKWcptf1ajPE81BCB2
- wDKIO9wE7h+Fo2IKCdfsumaE9H2GT8w=
-X-Proofpoint-ORIG-GUID: ibAwA_PSe1_K_Uky8n1hvW-1ayWXaQgw
-X-Authority-Analysis: v=2.4 cv=GtvXaU1C c=1 sm=1 tr=0 ts=6b0ce26e cx=c_pps
- a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
- a=zJRp6_cAMcgA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22 a=2juUsw1pjTksBKidpG8A:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 adultscore=0 priorityscore=1501
- suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015 spamscore=0
- malwarescore=0 lowpriorityscore=0 bulkscore=0 classifier=typeunknown
- authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2611040001 definitions=main-2611300010
 
-Hi Mark,
+On Mon, 2026-11-30 at 00:40 +0800, Kairui Song wrote:
+>=20
+> For this part, it's a bit tricky, it's the logical / virtual part,
+> basically like memsw but without cgroups. We need one host-global
+> size
+> for the logical footprint, enforced by the OOM killer,=20
 
-Thanks for the review on the base driver. v2 addresses these points;
-notes inline below.
+Wait, how is a host size limit ...
 
-> F: drivers/spi/spi-dw-g2-*.[ch]
-> There's drivers/spi/spi-dw-g2.h too.
+> In one of our use cases, we give the workload a fixed logical
+> footprint, e.g. on a 2G VM with 2G zram, so memset(region, 0xff, 4G)
+> will work, memset(region, 0xff, 4G + 2M) will OOM (NOTE, it's not
+>=20
 
-MAINTAINERS now uses F: drivers/spi/spi-dw-g2*.
+... supposed to solve a use case of multiple
+lightweight VMs, that should each have their
+own limit?
 
-> drop debugfs / consider regmap
+I don't really understand how those two fit
+together.
 
-Dropped debugfs entirely (no register dump / regset). XIP runtime knobs
-(continuous, prefetch, mode) are sysfs-only.
+I'm all for making your use case work, but it
+feels like this policy should be a different=C2=A0
+layer of the system than the swap subsystem.
 
-> dev_warn_once()
+What am I missing?
 
-Done for speed clamping in dw_spi_g2_setup().
-
-> timeouts should be scaled by transfer length / bus speed
-
-FIFO loops use one deadline per transfer from dw_spi_g2_xfer_timeout_us()
-(BAUDR for the active CS plus slack), not a per-byte 1s reset.
-
-> half duplex vs transfer_one()
-
-Regular SPI uses IRQ-driven full-duplex transfer_one() (TMOD=TR). spi-mem
-paths still poll the FIFO with IMR masked so CS timing stays atomic on
-exec_op().
-
-> open coding spi_mem_exec_op()
-
-Same constraint as spi-dw-core: native CS drops when the TX FIFO empties, so
-we cannot use the generic split-transfer fallback. Each op is one FIFO
-stream with SER set after prefill; the rationale is in the driver.
-
-> drop dev_info() in init
-
-Removed from core init and probe paths.
-
-> transfer_one / local_irq_disable
-
-transfer_one() and set_cs() are registered. No local_irq_disable() on the
-transfer path.
-
-> only clear interrupts you handled
-
-The IRQ handler acknowledges only the FIFO error bits it handles via
-selective ICR writes.
-
-> mandatory IRQ / named lines
-
-The binding requires interrupts. Probe requests rxf/txe/txaf/wsf by name
-when present, else interrupt index 0. dw_spi_g2_irq() services TXEI/RXFI
-for transfer_one and FIFO errors.
-
-> validate num-cs
-
-Validated to 1..4 when the property is present.
-
-> devm vs remove() ordering
-
-Probe uses devm throughout (devm_spi_alloc_host, devm reset,
-devm_spi_register_controller); remove() is gone. CS for non-mem SPI goes
-through set_cs() at message scope.
-
-Thanks,
-Prakriti
+--=20
+All Rights Reversed.
