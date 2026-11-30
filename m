@@ -1,104 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064864;
-	b=0mnrx254Xrb8FzbyfBarLoj33T8dar7BskvnL/g+lsWsdkqOhmqnMCDiwcSu76vHtxU/
-	 Ecq9DXXcn7pv9sjWMdmmJFAGP/IqQ5KoT0b5nTyuLqSGvy9gVPq9Y5nB4mFvtX7gsWvw7
-	 4rdMmyuQZOmNowCdGS3e4UxjFU5NhkDdf18qPS/tfoprZPfrCogKsV/Y2tg+IiFceyGQw
-	 FA+zVyi7bfDZom23vRHHx4Idoprx/Tz4FcJDNjvf2BDn8/T4ZVoDzAaPLed/CQSt1U8OZ
-	 OO3QZVC2x9zm3TUOjM3w4u+s4CYaJ/xWKEsgeg+JHMaDq50sFKhZ6noVl0uy/a+VTTQ==
+	t=1796064921;
+	b=UKsEuxQ5qEfpXFpfq25tMZ5jKQKWc6PrHcvcEH7jWyEbwDKwnABG7rvzhtd/VMvUyuzy
+	 wOD+SKABwLeriyaJIYWXPr0jPmHc4QIHe6RdYVHLBrYOodf26lZNmrsF7cET7L4KoSpy3
+	 l8zxi6dX4JTETPfpgeTcn7PezZYwEhAs6X1g2qjiYYfqfPZ23YhWViaVjNDJ4srzb8UzX
+	 DHlBNv7HGSWd+9cRHkVC91YMRZOY5Vnlb7wkqzvc1klwfU2xSCzSphYFPLN8B9WO3KU/o
+	 gQ5HjOXfdmd3hm8OnI1+kNi3/HyAXikp/hp2uNEE0NQ+Rfkp5zuDU2qBydqUsFxTuBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=S+rvVhyuKPq7dRYAcEjitWJ13CyqOZSPfYg31Brtivk=;
-	b=QYpRmcpkuv7/1fWZc3CTjA7Z/8dma3Xt8iorykP4vrUrxv8X9qO/2qAxxICWaEQMfhfj
-	 p3LOa6wdsgbFZhcVlvbypLkUyW6UOX654hVerO9Rsc5DbP9k7sXWh1dUNl+2ojlC6V8dm
-	 54uSSbn6fOIbh4Wf8yhpvluoeCqMnLKDhJQJ3+bCBgPyofebdibGdQXX46mwaieqWkup+
-	 3/e1lU6Mmk56MwUQRk8xpFrlXYXgqCoSnQ11ZC4swTm0FKahmNo6NugeTQU1sBAIdsEV+
-	 CxKqoWx+dXoPV+0eWO+yFryR2tuB9jLkj+K0bogcTUUlZvq6//p2uh5p+FGEUjF0a7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064921;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=G0Dx124Od/JIPV8WJauAVYZA+N00gESO0lj8THPeVxA=;
+	b=cLKayUHIv7WMDb7m82zQnxIrL3R5L59y8n6Bfn0oViyg+lEZZVKi4S5UGlaVc/cEK3a3
+	 ANOyice9h3Bcb5V/GcwYzV7WkJIdOKqZ3P9+7ieNCLkCpOzVYvOWn002u1nipcusEpiFW
+	 EiPuojAbs0+bUnQWLhtKK2zDm9w8kSGq+tuqK6VViiwXcgVfbOHG5r5L/AT3Ce48DeRqF
+	 7+JJOD7E/uYOf7DxSG4AgpzDTuJOIcL1EbOsvlzztTr2qMQdPVyqzlnoA0sDyZyTv5noR
+	 yv0ptCoG9yc5mEKwduvk96Ye5+xD3lYnW/Z3owkoUdqmisSYwa/9QG7i8V+L+nhIDMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ezvJgRGV;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmVFh4ft;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8D4606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8D4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B74E606A31C;
+	Mon, 30 Nov 2026 18:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ezvJgRGV
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dee593f18so10383644f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:54:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796064863; x=1796669663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S+rvVhyuKPq7dRYAcEjitWJ13CyqOZSPfYg31Brtivk=;
-        b=ezvJgRGVhUTDpxQpvOt1PhuFCP1OyRMIGyIWjC6BAJZPfkHZ9/TmBJhhJMRNrRadL9
-         QM8LT2INqJVYI3T09+70UolRWKnQfKSFM5JGPR1pF8wMYCEyE2zEMGcbfNkF3vBG704J
-         JlxEzxfugSOLlpv8hH6uLPaF9Kshz2BJWvSXpNbLO4VEAe6XYAoPwDDnHlyP9rMHwPK0
-         ibc8s5493QE0VTiX8sL/NHYQDUYF1fyYI7qPd+p9z8g2TGRwK+z0gz2sXIUjr+5aXsoQ
-         9fqUNCYEzbkHVL0YjHahToYNSoSYFMx/9Uiuu/aYI+TphXl8tIyDrZkP3ICkqIqCBuUx
-         KKmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064863; x=1796669663;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S+rvVhyuKPq7dRYAcEjitWJ13CyqOZSPfYg31Brtivk=;
-        b=gAuY82zrzkvEN91lxnzX9/DxPmZmGiuC67e+HHjdgXxIUDEGyNUJgqBjWw+OklPoTf
-         1n15IF5V27FrcM/XOLmzx8AwCuNm39+UG7cZGsHV+pP5Pe1llCIEpPkHif90rpmk/NdG
-         oejccanhkBgNHs46u5SZJfxSPZc9Kw3DtLi0sBB+V5HHE/UhLQRx9pa2HMnMASQcrGHA
-         qbw2ovx6FMPIqDXce0ZiicVm5SCiCGxST6iL4AzH72oPMXCkPBip2OjODO7FMXrj3KxY
-         EO9OyI2+ZbpqHG7KcWd/P2Fi0bWfqytqfn3JuhiKDAVpHN7IOkgzqCttbQxgS6T6Zgln
-         5+AQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXzEDIOfK/GLqGHCX3uQFXhV3Bis7uJR70tgraRHt5v4LzKL1IB9RuyV1YnKUgCMzOIM9cu0w8v1ibhKQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8eruhNQcOE1ygKnJYnwnsjutCSIUqq14LRrXhj5CWI8XncGXTz
-	2BWlR6b6e0hxFNEaF4K3ZFGCHM7+w/SFxwxUsYSQnL4KZu8ZEAAmV8go
-X-Gm-Gg: AZFdTZdiTWMD1hCGFDxazpZoMRHjjPM3eJjo4QngDmxemmjB3axTimgM94s97dQKJKA
-	kM0O16JyHjJzWfFBQxyFErY8YA/u3caNSWSIJyq1Tn/BhKTt3DnTl32qsVBXs5cLdaDLcZOTiRt
-	ELLInfhmCFKj8h/K4Xjvno55YNbhWpzb5/fT3/GgGRz9Vvn/Es+YoWv5YWpT11Wl1HBiylhKSkF
-	c9nNdLEHgo0mFwOvNFC3gFHgt/OQv8ig9byYCX3EhpCs6oaYfaUM7968ymiPirVtj5vSRY+snde
-	ICpmb4d/sTGZAR7G/hWe01AGgO4MgkYdhLteR56Cc0aiQe1xjzd/RFmIhMf+dv6PCdz0Hkx2pmP
-	E8wfamV+DGnq9IxZuhVe3bMWBBjL11KcbrtZCiipu9ipde0XaO2laTjh6jNCCV0r4IpNmm5bHif
-	xdStAp3M6dLr0skHC6WiXlSVMEo50CUD1MQ+MBC1WzwPlYfTnC0l2Za6kPlZy75u8f/DiKoAzBe
-	cW9TgKJOVejZeKIFzHDYypkzkJb4otS9uF43n9cV74iHmpeNKErQvbtPKSWftlHRPqPCs0dUhWn
-	EpVh6MVPSMPCfWAYe1wGAUTrIzMMeNMLi8DyTzowiozWNmdttax2QUA4HpdYQ2igSqcdo0WwOIS
-	TC8uqH4RK/ay3856uMYduIsHOcIFOjJADu0UGEoiiGVB4LGsWLOdwuZbI9GK4UpPUR4WEXPo=
-X-Received: by 2002:a05:6000:4617:b0:48b:9d2:1a6a with SMTP id ffacd0b85a97d-4abab5ea335mr68489629f8f.1.1796064862657;
-        Mon, 30 Nov 2026 10:54:22 -0800 (PST)
-Received: from fedora-portable.home (2a01cb0082e4ed0003fef01df0cf8b0e.ipv6.abo.wanadoo.fr. [2a01:cb00:82e4:ed00:3fe:f01d:f0cf:8b0e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b8e564e39asm30254567f8f.57.2026.11.30.10.54.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:54:21 -0800 (PST)
-From: Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
-X-Google-Original-From: Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Mario Limonciello <mario.limonciello@amd.com>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
-Subject: Re: [PATCH v9] x86/amd_node: Continue initialization even if SMN reservation fails
-Date: Mon, 30 Nov 2026 19:53:48 +0100
-Message-ID: <20261130185419.101774-1-ilan.bonneauzamon@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130183410.GBaw3BopZC5xce-C0j@fat_crate.local>
-References: <20261130183410.GBaw3BopZC5xce-C0j@fat_crate.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmVFh4ft
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7222B1F0089B;
+	Mon, 30 Nov 2026 18:55:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796064920;
+	bh=G0Dx124Od/JIPV8WJauAVYZA+N00gESO0lj8THPeVxA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DmVFh4ft2SVSzE13k322jgiUwX8Ddhh2mJ7XDcl6SQlhMc4cV6IHZSbuhLX6WjQFg
+	 VQBzBNybC+Yyjaa+i151hFi1hOuP+/0T6bY7uPwsnnFPlE1X0ewxULrXJPSdTmHvRH
+	 ClO0R07Hfi1RVTSv7/aCrcJOTHITdtcBra/HWUSV5QHKnm4slKUShJ1kQ3yEPh1RsT
+	 48z6Oxd7ICUfEIBo9i9TfDqIiv95lmnc63+xpKtn90NW/KkU6sXDNC6O3syigBXceJ
+	 RhB5ebif/O12xqPeZdxWsdEwidInBshpkpTJTHTTuZZCgA1B/oTLz2dnvrADrbS/gk
+	 jC5vi6uZY9a4g==
+Message-ID: <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
+Date: Mon, 30 Nov 2026 19:55:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,17 +51,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] powerpc: Implement 128-bit cmpxchg fallback
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, SJ Park <sj@kernel.org>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, Usama Arif <usama.arif@linux.dev>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+ <20261125174035.1412724-3-nysal@linux.ibm.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261125174035.1412724-3-nysal@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Boris,
 
-That was poor phrasing on my part—there is no homegrown workaround or
-out-of-tree setup involved here. My point was simply that if one root's
-config space cannot be reserved exclusively, failing the entire init
-skips setting up protection on the remaining roots, whereas failing
-with -EEXIST when all roots fail avoids reporting success with zero
-protection.
 
-Thanks,
-Ilan
+Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
+> Compilers that lack support for the PTI mode attribute (such as Clang
+> and older GCC versions) cannot dynamically allocate consecutive even/odd
+> register pairs for inline assembly operands. Implement a fallback path
+> for 128-bit cmpxchg using hard register constraints:
+>    - r14/r15: pair for lqarx target (old value read from memory)
+>    - r16/r17: pair for stqcx. source (new value to store)
+> 
+> With this fallback in place, remove the compiler dependency for
+> selecting HAVE_CMPXCHG_DOUBLE and HAVE_ALIGNED_STRUCT_PAGE on
+> supported CPUs.
+> 
+> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+> ---
+>   arch/powerpc/Kconfig               |  4 +--
+>   arch/powerpc/include/asm/cmpxchg.h | 42 +++++++++++++++++++++++++++++-
+>   2 files changed, 43 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+> index 79cda056dfc4..0b9071b16b21 100644
+> --- a/arch/powerpc/Kconfig
+> +++ b/arch/powerpc/Kconfig
+> @@ -217,7 +217,7 @@ config PPC
+>   	select GENERIC_PCI_IOMAP		if PCI
+>   	select GENERIC_SMP_IDLE_THREAD
+>   	select HAS_IOPORT			if PCI
+> -	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+> +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN
+>   	select HAVE_ARCH_AUDITSYSCALL
+>   	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+>   	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+> @@ -238,7 +238,7 @@ config PPC
+>   	select HAVE_ARCH_SECCOMP_FILTER
+>   	select HAVE_ARCH_TRACEHOOK
+>   	select HAVE_ASM_MODVERSIONS
+> -	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN
+>   	select HAVE_CONTEXT_TRACKING_USER
+>   	select HAVE_C_RECORDMCOUNT
+>   	select HAVE_DEBUG_KMEMLEAK
+> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
+> index b3164c3c0b81..efd7261a4a53 100644
+> --- a/arch/powerpc/include/asm/cmpxchg.h
+> +++ b/arch/powerpc/include/asm/cmpxchg.h
+> @@ -619,13 +619,20 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
+>   #endif
+>   
+>   #ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> +#ifdef CONFIG_CC_HAS_PTI_MODE_VAR_ATTR
+> +#define __PPC_PTI_MODE __mode(PTI)
+> +#else
+> +#define __PPC_PTI_MODE
+> +#endif
+> +
+>   union __u128_halves {
+> -	u128 full __mode(PTI);
+> +	u128 full __PPC_PTI_MODE;
+>   	struct {
+>   		u64 low, high;
+>   	};
+>   };
+>   
+> +#ifdef CONFIG_CC_HAS_PTI_MODE_VAR_ATTR
+>   #define __CMPXCHG128(name, entry_mb, exit_mb)			\
+>   static __always_inline u128					\
+>   __cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> @@ -656,6 +663,39 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+>   								\
+>   	return r.full;						\
+>   }
+> +#else
+> +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
+> +static __always_inline u128					\
+> +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> +{								\
+> +	union __u128_halves tmp, r, o = { .full = (old) },	\
+> +				    n = { .full = (new) };	\
+> +								\
+> +	__asm__ __volatile__ (					\
+> +	entry_mb						\
+> +"1:     lqarx   14,0,%[ptr]\n"					\
+> +"       xor     %[tl],15,%[ol]\n"				\
+> +"       xor     %[th],14,%[oh]\n"				\
+> +"       or.     %[th],%[th],%[tl]\n"				\
+> +"       bne-    2f\n"						\
+> +"       mr      17,%[nl]\n"					\
+> +"       mr      16,%[nh]\n"					\
+> +"       stqcx.  16,0,%[ptr]\n"					\
+> +"       bne-    1b\n"						\
+> +	exit_mb							\
+> +"2:     mr      %[rh],14\n"					\
+> +"       mr      %[rl],15\n"					\
+> +	: [rl] "=&r" (r.low), [rh] "=&r" (r.high),		\
+> +	  [tl] "=&r" (tmp.low), [th] "=&r" (tmp.high),		\
+> +	  "+m" (*p)						\
+> +	: [ptr] "r" (p),					\
+> +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> +	  [nl] "r" (n.low), [nh] "r" (n.high)			\
+> +	: "r14", "r15", "r16", "r17", "cc", "memory");		\
+
+Would probably be better to declare some local variable as asm("r14") 
+and asm("r15") instead of using clobber, something like:
+
+   register u64 pair_hi asm("r14");
+   register u64 pair_lo asm("r15");
+
+Also, why using non-volatile registers, forcing GCC to save them and 
+restore them ? Why not use r10/r11 instead which are volatile ?
+
+And do we really need r16/r17 at all ? Can't we reuse the same pair as 
+lqarx ?
+
+> +								\
+> +	return r.full;						\
+> +}
+> +#endif
+>   
+>   __CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+>   __CMPXCHG128(_local, ,)
+
