@@ -1,57 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044036;
-	b=Mn5Fu0lMoMomdbUfZaZuv0r+TvIivjiKJlJPCfLSFE+BuhGymnXDljyfmDoS22wkTxzZ
-	 RWxrpUjsryX6FUcivyyQ2h8X9GP0d7Lu0XkWV3sL1eeY4npcPqlwQwTx1+CWb05GtQ/IJ
-	 aRB1GLFz3wPF8K7wFv/rT4cFhAUfCX6r7qE2xEHGJ0H8EqbB0mVZ17dS84vCYPDbedk2W
-	 7ePiaTZTjLssBtYdCx7zDXH/dQtMbIqePBdmb/ZNHZs3gNRUMTxHlkl2RmFEn7SVMSt3b
-	 nxlPC8+Q22wp+tS9DpB6Jpe3CX9jyDOvmLGYTlEbZzxrfN78+FT3v0OZsYBYLfR8F7w==
+	t=1796044050;
+	b=eYzFAFm6NyEoe6Hl73BzO3m6RVB5AnH9G/t3ctIqbmBv32nXggEWVDGROswOylIdPg5A
+	 Lx+3gRzVb5aSMRJBbUHAmAHVkVie0vPUxwrmvlw5ustO++M9mPK8wK4tY3CpvswF6cJGF
+	 tgDNq68wq32Uc8KocSRlmoQuX4ARQ+yHnpqcfzCcFBRs4PyMq4qu6c7zMwOIJ+0cMz5b5
+	 fqYa3pJvaxWWtlNcWkHcsn+hOrW8vLC6MpfCkUMazmP9jUFuoRMm7A5OfHlYxPvUIP+ii
+	 FUSbjR7K4OoxlA3mgim0pH3UlC1qQV27R2YSZ4/K6jWjQq9u6KDIur9hsulK53bfiEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044036;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/j5VqcdnmKSYVfhbFeEKYs+xZhQ8j1suErSjT6ioBrE=;
-	b=LUIiNSH0mPOmktpgdEYes7Pfa4MYxNgki3g3jbL6GxtfzrNHsFb6n2XaYOFOPqmSM51v
-	 1MJtT4LLDLOJry4dmy1XMYN2QK/qWgtItDve8t4LvuFWaOCj+pQjZczWtv5fbXuyfjjR8
-	 hpcdeltX93R+cJog3w31BZO+370QO+3hCljRdEvrWwrhZnEZ7Q0NjuJ86mhZ+OORu63BN
-	 UupGoAETJflVhYoc0O1zAXw86XD66LOOgeqA6Cz2jMA7uolzsG2qC59coWRjn6xj7kUE9
-	 sENIskoDU/Zf3Wga9+uCjeLAgvO1DEmqGrc8r4+gUt5K4N6OGC7QcCLHpHbFXsL98QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044050;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EbW33sA797LECJ4IA0le6oBNrm6YuNQe8cN7ELcvRng=;
+	b=04ZLzSigWOZHxvqW3o9AvYxgduOyPZvwdhWf/ZNgwpJ2YkULndv3z9Hzsr3uxPL+1BE9
+	 Nk1Pdxc5NAYUG1us9ls+3ZULg3o9ftmYVjskD6+wEUGZ5WNM3s7Z3uviHmqBG8VRPoM5/
+	 7KDG0nszVD7Q8FOvJYExH19RES7QqFbHZjcwt3qkHD2cH7EktXkSS3N15qoqNNTpjDGCs
+	 rz20eUAfxQHQ8bUT/BMK6iXNPhA1c2unkU7+flekj9LpIEHsXkkwffUxpDqTuPsbNFZwd
+	 cFj6TwUGL1XnWictc8dUBUBOMQqY82992VeGEHBPgKLWXl4qV/uc+Zxmnn8Fc/kajgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gKxrAIG4;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErvaqKOg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346E3606A329;
-	Mon, 30 Nov 2026 13:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346E3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F31606A31C;
+	Mon, 30 Nov 2026 13:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gKxrAIG4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/j
-	5VqcdnmKSYVfhbFeEKYs+xZhQ8j1suErSjT6ioBrE=; b=gKxrAIG4XOmjLOcYBp
-	xfu0GcXqeAgV4gSXISpfLT/YVuevKxUFPSid4jpg1uojzWT7hYcUhcM1Z0dN+tW6
-	DgbGK1w5v9omzsPVE47usYdmesihxoETIZrm9Q2LXoeSmP3IlB1Dp25DfS56297E
-	swne1ix3AMJRrpSV4R8rP7+qg=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3Dy3ydA1rK6RpMA--.51402S2;
-	Mon, 30 Nov 2026 21:06:58 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: djakov@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] interconnect: qcom: select REGMAP_MMIO for RPM and RPMh
-Date: Mon, 30 Nov 2026 21:06:56 +0800
-Message-ID: <20261130130656.79415-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErvaqKOg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD321F000C1;
+	Mon, 30 Nov 2026 13:07:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796044049;
+	bh=EbW33sA797LECJ4IA0le6oBNrm6YuNQe8cN7ELcvRng=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ErvaqKOgwi6JId3/gfkhcWY9g6fl1HOW2rsTrS15R7QPkHTuimiK1WP0EdK5PqrNC
+	 nFJ+tytjWUvBoTLJrPJy874L0D78g+lMH8vInRZBaiKMXngzue3gHodmU83iFfiCZD
+	 GHoiPVLQWeKszsxBJBRBWd3evgMx6u77cOMY4NYl0koWx2a2s2Fzn26TaQRgqqvHHv
+	 qZ2cdhbIDYzH6hP25Pc4bMuXWWRF1chh5OlGmshil3IYiVKPVwXjc4Tb4ogxHxfQkS
+	 k2fDfbKxr4s3LXKaouuSSl9QaCceDjL5C3uWx/HHW5OH/VyG4/uJfA4EL2bbJwZww+
+	 IKfAB0Wagg55A==
+Message-ID: <1594c089-dfb1-416a-8650-b4d1171b8551@kernel.org>
+Date: Mon, 30 Nov 2026 14:07:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,52 +51,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Dy3ydA1rK6RpMA--.51402S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CFW5Jr4rury5Ww13ur1Utrb_yoW8XFWkp3
-	y3KayfCr18Jay5KrsxCa4ruF95Cws7WrW7Cr4qg34v9Fy5AryF9r4Dtws7Ga45Gr4kGrW7
-	Z34jgay3tFyrGw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hJ3QGsNdPJQfAAA3H
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] media: uvcvideo: Convert one quirk to a per_device
+ check
+To: Ricardo Ribalda <ribalda@chromium.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
+ <20261002-uvc-sorted-v1-2-65f52e4d7e16@chromium.org>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261002-uvc-sorted-v1-2-65f52e4d7e16@chromium.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The RPM and RPMh interconnect implementations create MMIO regmaps
-for their register resources. INTERCONNECT_QCOM_SMD_RPM and
-INTERCONNECT_QCOM_RPMH do not select the MMIO regmap backend,
-leaving unresolved initialization calls when it is not enabled
-elsewhere.
+Hi,
 
-Select REGMAP_MMIO from both implementation symbols. This ties the
-dependency to the objects making the calls rather than enabling it
-unconditionally from the top-level Qualcomm interconnect option.
+On 2-Oct-26 17:29, Ricardo Ribalda wrote:
+> It is the only quirk that does not use USB_DEVICE_AND_INTERFACE_INFO...,
+> convert it to a usb_match_one_id in uvc_status.
+> 
+> We could probably just use normal USB_DEVICE_AND_INTERFACE_INFO and
+> ignore the bcdDevice version, because the code already checks that
+> interval needs to be > 16, and I would expect that the newer versions
+> have fixed that.
+> 
+> Since I do not have access to the hardware this is the most conservative
+> approach.
+> 
+> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 
-The issue was found by our static-analysis tool and manually reviewed.
+Thanks, patch looks good to me:
 
-Fixes: 2b6c7d645118 ("interconnect: sdm660: merge common code into icc-rpm")
-Fixes: 0a7be6b35da8 ("interconnect: qcom: icc-rpmh: Add QoS configuration support")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
- drivers/interconnect/qcom/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
+Regards,
 
-diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
-index 7f3a977..634ab92 100644
---- a/drivers/interconnect/qcom/Kconfig
-+++ b/drivers/interconnect/qcom/Kconfig
-@@ -250,6 +250,7 @@ config INTERCONNECT_QCOM_RPMH_POSSIBLE
- 
- config INTERCONNECT_QCOM_RPMH
- 	tristate
-+	select REGMAP_MMIO
- 
- config INTERCONNECT_QCOM_SA8775P
- 	tristate "Qualcomm SA8775P interconnect driver"
-@@ -527,3 +528,4 @@ config INTERCONNECT_QCOM_X1E80100
- 
- config INTERCONNECT_QCOM_SMD_RPM
- 	tristate
-+	select REGMAP_MMIO
+Hans
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
+
+
+> ---
+>  drivers/media/usb/uvc/uvc_driver.c | 11 -----------
+>  drivers/media/usb/uvc/uvc_status.c |  7 ++++++-
+>  2 files changed, 6 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> index b789bc55e02b..049566a4e5f7 100644
+> --- a/drivers/media/usb/uvc/uvc_driver.c
+> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> @@ -2740,17 +2740,6 @@ static const struct usb_device_id uvc_ids[] = {
+>  	/* The Imaging Source USB CCD cameras */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
+>  					1, 0) },
+> -	/* Bodelin ProScopeHR */
+> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+> -				| USB_DEVICE_ID_MATCH_DEV_HI
+> -				| USB_DEVICE_ID_MATCH_INT_INFO,
+> -	  .idVendor		= 0x19ab,
+> -	  .idProduct		= 0x1000,
+> -	  .bcdDevice_hi		= 0x0126,
+> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
+> -	  .bInterfaceSubClass	= 1,
+> -	  .bInterfaceProtocol	= 0,
+> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
+>  	/* MSI StarCam 370i */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+> diff --git a/drivers/media/usb/uvc/uvc_status.c b/drivers/media/usb/uvc/uvc_status.c
+> index 97c939206302..6f8eaecad3dc 100644
+> --- a/drivers/media/usb/uvc/uvc_status.c
+> +++ b/drivers/media/usb/uvc/uvc_status.c
+> @@ -254,6 +254,10 @@ static void uvc_status_complete(struct urb *urb)
+>  
+>  int uvc_status_init(struct uvc_device *dev)
+>  {
+> +	/* Bodelin ProScopeHR */
+> +	static const struct usb_device_id bodelin_proscope = {
+> +		USB_DEVICE_VER(0x19ab, 0x1000, 0, 0x0126)
+> +	};
+>  	struct usb_host_endpoint *ep = dev->int_ep;
+>  	unsigned int pipe;
+>  	int interval;
+> @@ -282,7 +286,8 @@ int uvc_status_init(struct uvc_device *dev)
+>  	 */
+>  	interval = ep->desc.bInterval;
+>  	if (interval > 16 && dev->udev->speed == USB_SPEED_HIGH &&
+> -	    (dev->quirks & UVC_QUIRK_STATUS_INTERVAL))
+> +	    ((dev->quirks & UVC_QUIRK_STATUS_INTERVAL) ||
+> +	      usb_match_one_id(dev->intf, &bodelin_proscope)))
+>  		interval = fls(interval) - 1;
+>  
+>  	usb_fill_int_urb(dev->int_urb, dev->udev, pipe,
+> 
 
