@@ -1,104 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009063;
-	b=GFN9hlnCnZb+E4NJMFFuV2rvFCzhvDomP/5tMYmdQOcPZZJhVHhi4Q3mQY5Dn0dqkdq0
-	 yVMadOMyBKM9r6XHpJWne9/UCHfdj5i967e4MZs15X/0Ny/qi8zXIv0AUQJzZjo4crEUZ
-	 dfgeQIQqsw6BgXo6uu9tekWYhwnty3m6YfP7+I1nIodZ8G63sB46Uze5WH+c1CWNZMV7A
-	 3QRt5udRDhe1jumxp3qtHFo+K7RSkUUs/TdiujEGKQJRysgKIMP+4hRLPGCF0x8q3CPoA
-	 S5rk2Z92z3YUrNewVeyeS6aQBh0zDo+iAgjmLXWSPpwSqGgbNomplHbaIRGYsJ5Kljg==
+	t=1796009106;
+	b=Hu6wDokBTqgjJvgczo1NL5VvHIABfQhHj9PicZCktIMAFuD5vds2ij7s7q8+793C7AfY
+	 sIM4FPg+HXKerVagcJR5JwBwukPZYxyiZTxfcnC3S+FZxTKhslOFQFQy0i4JHOg6f/89c
+	 h+gb7+TpdNwniOsMQqljo03yFclHg4dmRwLEXBgSK79dwzp8H+urqQqngVOstrjTieSqy
+	 oYseg2fluZ2Xmd3qhb0lSmZXIuuHTNb/noWs8utyFnBvO6Y/3bcdZO42riPR6M9YxoA1F
+	 JvmwhktLJWIP0KVdXiQvlEHzfkccy5L85WrhsDnsgdpPOuRkDi/e6Yu0O46kUN+QI8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009063;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KjOU7YARtrXAbkjxgoW/D83MupO/fBHcHqOARUheMbc=;
-	b=u+VxUom+2g3SBKjv+MDkIL88y1fSw3DZFgUZYqXQ/9rRONSoEmTeOz22kqCYfamexnuf
-	 sv2GmLCwpqCeHZ8p3rTxMwSfwosK7NcVCoB7pvSapmKWxr3agvfqOsZsgaxGlyrHZhYbz
-	 Djo+yxx3Xwc2QYke98YFnkzdfPWoA9l5JasUUP23JhDY+Fcl5GDokS2XFrJDsqAauDClv
-	 NZb/KYI4zKDFK/jSP5dEUEl9ax+PRJdFJ9gEZfFCvKnhjJiZH/BDTy3Gu1QzWXeKTqe8m
-	 0AEm8n1qK7+bw4vrBZ5Ak1Yp1CM96aDa4M8f9SF5+9NvnVaWSozrdpt0E74FInNcrHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009106;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=wPoPA4Bpy5d0DPwwF3HOuRhN03E6Oh9tKfTGD9jKYzU=;
+	b=Ui1c+bDwG1SjLQUT8TiPClg6ZbtWmXWuMysE6VCLF8F4bgRq1lNL2ZQz8O1HYOQeGzGo
+	 kABbkIc2408gCv7VGpU9r5ix4cPXThRO9ea2y1UpS77vnlN4AtnxDf3Mhc0IjgIL+uiUr
+	 UVm80s+I3tscaY7f16CwlFoQU/BEFhV2bLhCYg5Pa8oMmdPXlcmDV53Nidl3wrtMUQQP+
+	 PuUt+D1dPHCD1qHQaLHMCUqOXymDsejR6sctVUkBLRxveSaz7O0+v6BoGizPSiEMqHYAW
+	 kdHzis4ykfRQwVVTg3CDNBIVW2/k5mSjKggEuYEAukClyx776b3KdHsP7fiEVCME/aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iJ0KXfti;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aRKEy9os;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E24B606A338
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:24:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E24B606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA9F606A325;
+	Mon, 30 Nov 2026 03:25:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA9F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iJ0KXfti
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so416480a91.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:24:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796009062; x=1796613862; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KjOU7YARtrXAbkjxgoW/D83MupO/fBHcHqOARUheMbc=;
-        b=iJ0KXftiaWJbiNxhrObk97PgqtEN6JUmK9R+iG4OJ1yB5B9fFIEbz703KfzGbIF890
-         ZRH+AAiNFqZtNqasiZbReXNo7uJt5ehWZOlUEzQ843e2mvV9tPJ3pl97MAU5794ixPUH
-         bWuhL6eAAqPvee5fWjQ+d4ta7HODV7325eazKDux8EgogrO9Q1o4HsQhqbX6S30Ed+Lr
-         t3q6aYu1jqTQJ3wgUbMnuTj58YRZpVasA+GtqIOOUTMbd5ym3mpDl4B7ZKjYMYn2rgIH
-         /4PE3wrMwobIbuolJyBQm+NDgBRP4CIujknFTi+CU/ptS8nrJwcIv/BTjCeaD2ubVF45
-         99vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009062; x=1796613862;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KjOU7YARtrXAbkjxgoW/D83MupO/fBHcHqOARUheMbc=;
-        b=wVP1iRHI4+/+aQPMwWY8G7hqRilZddvxbqO1wd4XxjSKVoPMiKO8k948AZ0eHBZJRQ
-         /6dqhQAJXLgCZgPAQLrUwjTkUeVm6QmQLoSkskedSS80Lf7Kcn17hvJVDDwaWdRGpqq5
-         AUoXHBPA9mlzN5Iy1fqgkMvTzFII1XRCC2LxMJ0mWPAkz5QMYKyWGmamU5G7lFlzj5ap
-         ud6mpHS6f/QXe3p4bv6BJM4s+yzBDwEFkng4hEcm3y5BNjtusJ1yl7zfLIhmO0yPR3j9
-         DPIAk4utwDpPNgXR7+jZpU2Imvx7fKrtoY9i7lTXY/O+oQxl1u/n36HsmLdH0QSpxHZy
-         dDiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHtYU+YObhboiSJdRgEWIzUk2k3w+mbQZ0pti4uFw7L2ePP1urtToL00WXERYJyYmf8WnbDqWXovFheZMg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9lD2aGBEGfSMt00Uif3pB218to4iiUnxMRHWLefGLcF8VVDku
-	ZTchd2O/SXSvckSxrxyUQ6TeRRF8uXUrCNOlvc2RILiCtrrM02tcDe+Z
-X-Gm-Gg: AZFdTZez0WlNTA7FEamqkaNMlSkuGeBbB/Qdq8zRehpL8R3OpndhCqJjVSvLFwXY3Qn
-	iUC2eRd5EAamZNtOeiP7qxR4W7v6YzFPLygdAsEKPNZIKe9IJZwzaEY6A04dba6B+F8n1CpaSMH
-	hIPxNlXHz36i9OkXkMbjtIc9p4QOe+WNNPQ4769pccBYu8Gxc9UHrIft8DBLzz/jfS1EN1DyWi4
-	zlNxJxVNaZrIiQDDH+mmVgxnVEG8ufIXq+Bf4h9f3QjyIMpdFb5ZCykQywWY5e2qIcHfmZQUgAR
-	wUnzLG3G43n7Jn43CBZBjGBZNA1hFsxjvhRYMhdkQTCkIfPad5nuGTnyBebb4HycqWzlUu7B0z+
-	i/4qonL59BG1NL9eysVYIy03rwnkEA3fX0vVVzYkCj+LbZcObg+WqLCvSsgvjuh2roaPK9/EKsg
-	bKxQqe3b8iNyp94N1MMnJ04ApD6tLTgzvRMUHx7yp3ApbzFKRwawek1JbGk/mvtsbV5fiLwAnwe
-	WyduQT2P7/gtCaEfc7/sgqIa3GP82zJ9NxP3GhAbXMsVhqUc+CNz+D2M9lClVqM+rhU48TTXk0r
-	kwxIZbnwRLIFD0k66d++7VWyl26Wm7kpcNU4BTMHKPHKRWbTqsh20Qy5ku0l38YTBJ/DJ1D+B4i
-	6FeRy+AoR2Bo=
-X-Received: by 2002:a17:90b:4ccb:b0:3a0:7261:d58e with SMTP id 98e67ed59e1d1-3b41c8dc8aemr31953218a91.22.1796009061898;
-        Sun, 29 Nov 2026 19:24:21 -0800 (PST)
-Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm53207150a91.7.2026.11.29.19.24.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:24:21 -0800 (PST)
-From: Zi-Yu Chen <zychennvt@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Zi-Yu Chen <zychennvt@gmail.com>
-Subject: [PATCH RESEND v12 3/3] arm64: dts: nuvoton: Add I2C nodes for MA35D1 SoC
-Date: Mon, 30 Nov 2026 11:23:46 +0800
-Message-Id: <20261130032346.1720769-4-zychennvt@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aRKEy9os
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=wPoPA4Bpy5d0DPwwF3HOuRhN03E6Oh9tKfTGD9jKYzU=;
+	b=aRKEy9osJQcjJshB+b89OHKe7AsfG8QccxebrzvT76FZHd5mdqRKzAVDUcuKikHndlJTGgcC3
+	4jo0Q+B3TwBa34bbGIPeb8/5VCwtG6WonfHsO/s5MSn1WdABdQZHHhnAchKwlS1u1xZd0+uBJxy
+	D+jwLogvIcxTxM8OiPPBRuE=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jd8Wg2bhhznTVW;
+	Mon, 30 Nov 2026 11:24:15 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 9BAD940563;
+	Mon, 30 Nov 2026 11:25:01 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 11:25:00 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <tglx@kernel.org>, <mingo@redhat.com>,
+	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<fenghuay@nvidia.com>, <tan.shaopeng@fujitsu.com>, <quic_jiles@quicinc.com>,
+	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH 02/12] fs/resctrl: Extract the software controller's step decision
+Date: Mon, 30 Nov 2026 11:24:37 +0800
+Message-ID: <20261130032447.3400694-3-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130032346.1720769-1-zychennvt@gmail.com>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
+In-Reply-To: <20261130032447.3400694-1-ruanjinjie@huawei.com>
+References: <20261130032447.3400694-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,139 +77,94 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Add I2C controller nodes to the MA35D1 SoC dtsi file.
-Also, enable the I2C2 interface on the MA35D1 SOM board and
-configure its pinctrl to allow communication with the onboard
-NAU8822 audio codec
+Move the condition that picks the next control value out of
+update_mba_bw() and into a helper of its own, so that the next patch
+can correct the estimate the condition uses without touching the rest
+of the function.
 
-Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
+No functional change.
+
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- .../boot/dts/nuvoton/ma35d1-som-256m.dts      | 20 ++++++
- arch/arm64/boot/dts/nuvoton/ma35d1.dtsi       | 72 +++++++++++++++++++
- 2 files changed, 92 insertions(+)
+ fs/resctrl/monitor.c | 53 +++++++++++++++++++++++++++-----------------
+ 1 file changed, 33 insertions(+), 20 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-index a029b660e8dc..488567f830a6 100644
---- a/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts
-@@ -57,6 +57,18 @@ &clk {
- 			   "integer";
- };
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index d4dfcab0943c..ee8e9095f674 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -661,6 +661,37 @@ static struct rdt_ctrl_domain *get_sc_ctrl_domain_from_cpu(int cpu,
+ 	return NULL;
+ }
  
-+&i2c2 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_i2c2>;
++/*
++ * Pick the control value for the next interval: step down while the
++ * measured bandwidth is above the target, and step up when the target is
++ * above the bandwidth the next step up is expected to yield.
++ *
++ * Always increase throttling if current bandwidth is above the target set
++ * by user. But avoid thrashing up and down on every poll by checking
++ * whether a decrease in throttling is likely to push the group back over
++ * target. E.g. if currently throttling to 30% of bandwidth on a system
++ * with 10% granularity steps, check whether moving to 40% would go past
++ * the limit by multiplying current bandwidth by "(30 + 10) / 30".
++ *
++ * Return: true when the control value changes, false otherwise.
++ */
++static bool mba_sc_next_ctrl_val(struct rdt_resource *r_mba, u32 cur_msr_val,
++				 u32 cur_bw, u32 user_bw, u32 *new_msr_val)
++{
++	if (cur_msr_val > r_mba->membw.min_bw && user_bw < cur_bw) {
++		*new_msr_val = cur_msr_val - r_mba->membw.bw_gran;
++		return true;
++	}
 +
-+	nau8822: audio-codec@1a {
-+		compatible = "nuvoton,nau8822";
-+		reg = <0x1a>;
-+		nuvoton,spk-btl;
-+	};
-+};
++	if (cur_msr_val < MAX_MBA_BW &&
++	    user_bw > (cur_bw * (cur_msr_val + r_mba->membw.min_bw) / cur_msr_val)) {
++		*new_msr_val = cur_msr_val + r_mba->membw.bw_gran;
++		return true;
++	}
 +
- &pinctrl {
- 	uart-grp {
- 		pinctrl_uart0: uart0-pins {
-@@ -100,6 +112,14 @@ pinctrl_uart16: uart16-pins {
- 			power-source = <1>;
- 		};
- 	};
++	return false;
++}
 +
-+	i2c-grp {
-+		pinctrl_i2c2: i2c2-pins {
-+			nuvoton,pins = <1 8 4>,
-+				       <1 9 4>;
-+			bias-disable;
-+		};
-+	};
- };
+ /*
+  * Feedback loop for MBA software controller (mba_sc)
+  *
+@@ -737,27 +768,9 @@ static void update_mba_bw(struct rdtgroup *rgrp, struct rdt_l3_mon_domain *dom_m
+ 		cur_bw += cmbm_data->prev_bw;
+ 	}
  
- &uart0 {
-diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-index 7228ad4735b5..28488889f564 100644
---- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-+++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
-@@ -372,6 +372,78 @@ uart15: serial@407f0000 {
- 			status = "disabled";
- 		};
+-	/*
+-	 * Scale up/down the bandwidth linearly for the ctrl group.  The
+-	 * bandwidth step is the bandwidth granularity specified by the
+-	 * hardware.
+-	 * Always increase throttling if current bandwidth is above the
+-	 * target set by user.
+-	 * But avoid thrashing up and down on every poll by checking
+-	 * whether a decrease in throttling is likely to push the group
+-	 * back over target. E.g. if currently throttling to 30% of bandwidth
+-	 * on a system with 10% granularity steps, check whether moving to
+-	 * 40% would go past the limit by multiplying current bandwidth by
+-	 * "(30 + 10) / 30".
+-	 */
+-	if (cur_msr_val > r_mba->membw.min_bw && user_bw < cur_bw) {
+-		new_msr_val = cur_msr_val - r_mba->membw.bw_gran;
+-	} else if (cur_msr_val < MAX_MBA_BW &&
+-		   (user_bw > (cur_bw * (cur_msr_val + r_mba->membw.min_bw) / cur_msr_val))) {
+-		new_msr_val = cur_msr_val + r_mba->membw.bw_gran;
+-	} else {
++	if (!mba_sc_next_ctrl_val(r_mba, cur_msr_val, cur_bw, user_bw,
++				  &new_msr_val))
+ 		return;
+-	}
  
-+		i2c0: i2c@40800000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40800000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C0_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C0>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c1: i2c@40810000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40810000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C1_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C1>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c2: i2c@40820000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40820000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C2_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C2>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c3: i2c@40830000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40830000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C3_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C3>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c4: i2c@40840000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40840000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C4_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C4>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
-+		i2c5: i2c@40850000 {
-+			compatible = "nuvoton,ma35d1-i2c";
-+			reg = <0x0 0x40850000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 124 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clk I2C5_GATE>;
-+			clock-frequency = <100000>;
-+			resets = <&sys MA35D1_RESET_I2C5>;
-+			status = "disabled";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+		};
-+
- 		uart16: serial@40880000 {
- 			compatible = "nuvoton,ma35d1-uart";
- 			reg = <0x0 0x40880000 0x0 0x100>;
+ 	resctrl_arch_update_one(r_mba, dom_mba, closid, CDP_NONE, new_msr_val);
+ }
 -- 
 2.34.1
 
