@@ -1,83 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029534;
-	b=J6ajmbls18vepQa4DRPHftZLD1ujvnULgohXMGZypPJ8DthQwQ0wxFV/WbrAU814QSVP
-	 uOUatjAqtYwdVhOFAqzSiAvSKax5pS2Xol5P5XAZ6FuN82QYHn+yxyaIv2qgBCnQlMk2d
-	 MnrSZ44Y5MmPUiavzzivlde4TiPI/2DBZl0snQkJVsHLLH+UztLlpkQh++S0gUDHazNWc
-	 4bHmrhzneazbzMiqAAz96RXEPa0qIUcBJoH3amP9q0y7KG42VGL2Zj9dSxTjjFIhq9+tC
-	 jT5qsNkiBiYbaRZCvgwSsmVNvKuPgdHuYf48B4SGodS/iHWheul1O5mJLG1pnijMJRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029534;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
-	b=LcLyCjWcIqFkOVKIU5dhZDWAds6lOUghw568TlG2sqrMCaDh0jJfNJKGfF2COTdVTRFR
-	 790kPQ9kpfEpXV2Ir30xflAZHlPu2L9+FBjeYEeGA1MTOqk9D3cXiEZ8rKzxAXsjKusaR
-	 itOCBS3csOb5Ey8reS0On7YBniadn6lM052NB5jODC+ZA+iZWwh8VqqDWCyjt0/o9MsMO
-	 EcoRdsEi/JrCZIaY/USdas6Zq7uE6tfYBbWMUG+SvSHhbABDWc6HuFil9ZEZYL9uOAB4S
-	 7TMAjOxzrDTxnCYAh6aAnRwZf2+MXodPSWji5EO5Wtzj+OwhfMtwA5rRcuGXpql5Jmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796029567;
+	b=ErmR8fhigmVMeVbZm6tJbU80gmCpiP98m6A5Lukfu9mkSKm+ay0pCCJ4FjJzh062fHXK
+	 /tMsbaYp8WKj0R5QCbFKVjXrudT9ublW8BlUx1+Aj/n4zLOgf/sYSauD8JmG/dAorTRON
+	 SKubgAk0Vw+E32x/njhvnD168sRP3YLMWMNzpl6nZcolfGY+Ft5Iznd48nrPdmln8zBMt
+	 Rc7dt1V6uAIfu95Wc+I4Da4IzFqAm5xOtDc6zeataLYw0Oi+KlNOzq2OUnD9VCq8iHSOR
+	 5aOoFzNJmr5jlqGzfq03icmEM/8ZfZv0XH05D7kV+XCDW1irZOJfrZD8ZaESjvlK7Tw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029567;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
+	b=AhF3ZHvTndKsFe0Zr+s/BTIC3wcmocGlz8T3G54HGic9f7PS4BhbvL7CRhFE1J/CJelD
+	 t5su8AQNbfb9DhJrLZwRz7i8ARCbljoN4Lhcq0JeutAL/A/GWO2qPE60iJtckLj29s+5Y
+	 F7zSIHUluEQMHGnJtFm+v/E5w1mTM9qszEsrIFr+zZNMlgTWVSb/v951yb1H9g3ENXhYR
+	 zPzwSDPEXKYOX2Qv7VNoKgTr2RGIWNDlPz71La5U9dDDi+T9hpVxId3jtI8l3OvNApFNx
+	 +fH5A9Ptlto5ApAu/srxamVZqhzodvxc2sKNjKRITgXi9dsDPNHPxP9zTc0+nKW9pCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HP6f3srY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767B3606A31C;
-	Mon, 30 Nov 2026 09:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767B3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00CC0606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:06:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00CC0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HP6f3srY
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso8165e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:06:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796029565; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eJE2XBv45pUnbiEKEktPIN9BQIHVrQqXREK1oxVClrQnc+JgdaJ3iKTh5OM9VBY0cC
+         BVtI+e5e+6pjg2auq5D1GeSaMjjEeyhlNhEUEjXYXKDFjyqXlAatIPOzuu0HOwa9KHiC
+         rrrdnKAtkkTe+hZ/CkJo7011mRciX+XeDqx5nNMtFxbHzGHnLQqPMPn7UcW5j7MSs82m
+         FvTLg5hsFZ57HpPuA7lb9yPMMLXbAIgEKJzJx7c/wDHQb2aj5u15vzjqQ9Jpgwu8hQsB
+         bsPeFS6yNZGnGYcpRCBX696EyIRnYDpAmuCk3JyRC+8oO9BOCK7qbVGrfxzq7zV8/CUy
+         IvoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
+        fh=Zc0rKrarQ/rwZDDy/VHKCSnUBQlTPTEWQtCrW0XPmzg=;
+        b=hlcLUizsfYPd4m2ocJuv/S1+X5hJG0YVAb8yVIeDeCFTRvmz2xvixuGsMKHNReNjGO
+         ri2IRqgZlv4V6pWk/bPGb+Al5zCG2vd3u1K4JvhXQSRpkpP4EfwCPyA93WtztZsFoCQh
+         nZfpTOJxHfstZNchaZ8J8WZuZh8id59jehixmcw9mIjkNw70gmq31QOUQvpMV6ydIL//
+         TBzEfXaCKDGmg6H1HM3/hepaAafS8eZ4aJz0O0DE+LyS1YJNiVICODdLxZLvbwKSYUuD
+         fy42g5Uz43zlNd/LHyOX2m+RctKwGvhNLL8NrBu7U4Qk1ar0RWspbEAfs7Ptv1CoS432
+         BtQQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796029534; x=1827565534;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
-  b=D65MgCRlJKrVlkWafXaXQdxvaBEnfNzWgc16Q63lzjoq3hNBMYIh2llk
-   ac4nxCgYvhm9ktM0ihxfnvDbACdWKdstG4Icbm/YcLBoJsJGWYyf9QKTF
-   ISjwz1tUxU7RY/91lkpHBZ27Ph4e3Ti0ABTvoXtja29EQ+1KEV9INttyu
-   FA43yvIhTDehy7RaZosdNP3DiuPssISarcD2j1YIX2HUtU5tQLjZsmVDY
-   KRXHueP5no0Alc02pgVjF0NtBvuO3nyfRjoSF3QYwVjw4j7ArlMLKfgOm
-   Di2TMSazsS4AKT6RRYazHFYJqNib5l8Z5vcCWHujv3MsS9+N+yldUgex+
-   Q==;
-X-CSE-ConnectionGUID: TukKxLTJQA2kdtDpVZpvUQ==
-X-CSE-MsgGUID: qddk7G3/RzS37GvhiOkG+Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4839492"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4839492"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:33 -0800
-X-CSE-ConnectionGUID: 3RG7P5OlTraiFQ8OSgn16w==
-X-CSE-MsgGUID: 2q33vE3nSjGK5XBXNb8IPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13205778"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:31 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 7952111FBCC;
-	Mon, 30 Nov 2026 11:05:38 +0200 (EET)
-Date: Mon, 30 Nov 2026 11:05:38 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] usb: misc: usbio: validate endpoint maxpacket sizes
- in usbio_probe()
-Message-ID: <aw08Yowm9UFW7jNf@kekkonen.localdomain>
-References: <20261125222828.1452483-1-elkin@google.com>
- <20261125222828.1452483-3-elkin@google.com>
+        d=google.com; s=20260707; t=1796029565; x=1796634365; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
+        b=HP6f3srY2I4HBemFxtrV9jOIYjI2AWLas+brLvV+/4sAG4H9DI0BTjYUVSezqHKt6/
+         1xONQv50N8/VoB+0CYFAumQT442zbq/3ljUaqKOq4AV8lRwSmgY86owOuYyw1JJ6ARhl
+         svHN+TxfSyey26kc6X+Gm0Yiiy09Iod7Lbz18J/40IClxh8RnrtTV+SD2n+wNdhWHDZv
+         Sp/B8AdAWVXKJhyvPr7fmkBTfNikTgZ2EKT9AGt3f15JwNiNxohFIvlXHQ+0qN1g7/xR
+         Bx+1FSNqrtQ1NWgv1nFXCkteZZ3DMArbAyVeJPVL5iXoEIvK7Q2V2Awkjpfh7rT1eAJV
+         wdGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796029565; x=1796634365;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
+        b=XUgtKvCl3tyGQmWXfuTSgtS4sXxySWcFZb6C01MrmZ7CNRoE6YGsYRMDPUAFVX/SH6
+         6z17Be4w/EoEm01Ny9szzE7NLh3XQ2pwj8IJ02XXh5gHuY3PupZkrzKiZVzZJQE5Tq6t
+         CvFOvFJFvxXrmaLTrpX4U3cNlW/gW48tWRaKnFzemZSsRCmycdKvAWZHvxHPobKHJGdV
+         6Ozi9ggINZC8zSJMPGL54XohyJyLQwZfldsgsfHmq4XJcleYl9znCBNcG3bSXcNG9fWK
+         PEL9P0dwADaUTMmU5L/1j9GzDQSaYhbFDDdR88/V4j6zRaPHb/qwm9QA6Fgc6Y8X26I6
+         zsvA==
+X-Forwarded-Encrypted: i=1; AL+hErEX/o+ANjgAR0uFr0vpraF2wZsvi4b0R10tD0fsbqP2UZMpoeBkU52ukox42ptWT5nUQor7hJdoIOpneHE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QMwL+2poAwOghzKuxf8lLOf8bGmXUIdJFnnn/pRerz9BGpPys
+	134X2V4HbOnlUvasG8RTRU35MDrU7Kgy2y6vgdTL8SjL0x+t7fmXqZqqM3Oz5BM2z7ABPLr9jVw
+	YvGsjoJSoXgYK9QC2h/Ehs4u69kYbiNM/Tc2aNsrz
+X-Gm-Gg: AZFdTZcgpokZHpfgQESGQdo3Wn8XrsgtodevwDbJ4vUxmZpjUOkRQHiaNyAXPEcrfMd
+	djtig3F9wBMn3Bf9ZG4UqT26DaGeXNPReIDVxmO+shFyubhdxOZe0Fj6V/YYOyoaKHCiA6KkbG9
+	w4jVfA6ptoNogtrvoQSeMIEwhTaOV0ZwRJZgh0CFWWB5OjxjcBEzOARLRewLlIhekFRQtfojQ9n
+	vkW5sG40qfOvDzv13Y0OBAtkgzlB2AnXxrhd2451vvt476aSW9RVstTE3xz0MXOAwNu7ovzUhJS
+	HeXlPpG8w3YMshfF1uhbQEhbxhO/PijMhvWkerHfgth16LGN3V6CcINMNQpGEHLEWsLFSClX9uz
+	dj/i8I5t/QWuudt9Nl5V7MZN6b+dr2dxgfXeWIBxMnXsHpUtfuzh/VXUCmgbSDxA2R5BOfN2L4n
+	VZO7A7ESGoJ5xOFuQ9EygjM7FOSQ==
+X-Received: by 2002:a05:6512:3ca7:b0:5bf:f060:c0f3 with SMTP id
+ 2adb3069b0e04-5c21a26fab2mr922211e87.12.1796029564703; Mon, 30 Nov 2026
+ 01:06:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,68 +104,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125222828.1452483-3-elkin@google.com>
+References: <20261123104233.95710-1-steven.price@arm.com> <20261123104233.95710-9-steven.price@arm.com>
+In-Reply-To: <20261123104233.95710-9-steven.price@arm.com>
+From: Fuad Tabba <tabba@google.com>
+Date: Mon, 30 Nov 2026 09:05:00 +0000
+X-Gm-Features: Aa3M54qUB40ZHe_xbI62ZChc_Uagnw9CCD0nyRdW-bTVp1qSTG-2TNI8cKgQNfU
+Message-ID: <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
+Subject: Re: [PATCH v4 08/11] KVM: Allow architectures to reject memslot
+ changes before invalidation
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
+	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Elkin,
+Hi Suzuki,
 
-On Wed, Nov 25, 2026 at 10:28:28PM +0000, Elkin Cruz wrote:
-> usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
-> USB descriptor maxpacket sizes without verifying that each buffer can
-> hold its packet header. A malformed USB descriptor with a smaller
-> maxpacket size causes unsigned underflow in length checks and buffer
-> overflows in usbio_ctrl_msg() and usbio_bulk_msg().
-> 
-> Reject devices whose control or bulk endpoint maxpacket sizes are
-> smaller than sizeof(struct usbio_ctrl_packet) or
-> sizeof(struct usbio_bulk_packet), respectively.
+On Mon, 23 Nov 2026 10:42:28 +0000, Steven Price <steven.price@arm.com> wrote:
+> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+>
+> The next patch needs to reject changes to a realm guest_memfd memslot
+> before invalidation. KVM currently invalidates the slot and calls
+[...]
+> Move arm64's existing pVM checks into the new hook as part of early
+> validation. pVM invalidation uses no_stage2_unmap_range(), so the realm
+> case motivates this hook. Keep resource preparation after invalidation,
 
-I'd use another error code to signal this, e.g. -EIO or -ENXIO. -ENODEV
-really says there's no device, and in this case the device is there (but
-happens to be behaving somehow badly).
+With the Realm memslot restrictions in patch 9 being dropped in the
+next version, is this hook still needed? pVM invalidation doesn't
+touch stage-2, so the pVM checks could stay in
+kvm_arch_prepare_memory_region().
 
-> 
-> Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
->  drivers/usb/misc/usbio.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-> index 6142a32c18a9..c9f22b600333 100644
-> --- a/drivers/usb/misc/usbio.c
-> +++ b/drivers/usb/misc/usbio.c
-> @@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  
->  	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
->  	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
-> +	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
-> +		return -ENODEV;
->  	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
->  	if (!usbio->ctrlbuf)
->  		return -ENOMEM;
-> @@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  		usbio->txbuf_len = 63;
->  	else
->  		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
-> +	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
-> +		return -ENODEV;
->  
->  	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
->  	if (!usbio->txbuf)
-> @@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  		usbio->rxbuf_len = 63;
->  	else
->  		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
-> +	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
-> +		return -ENODEV;
->  
->  	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
->  	if (!usbio->rxbuf)
-
--- 
-Regards,
-
-Sakari Ailus
+Cheers,
+/fuad
