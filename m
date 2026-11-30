@@ -1,47 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112905;
-	b=dqzp+XHeSQiVXR3eVAWgmBSDpEPCcEV5mEyvw3mLpDUqt2Mwqk7RsWW/vlJG9NJIYGN7
-	 4Gok9scmB4ne/Wm4hWWo7XytlVYQmSWJTxSj6siG5gw9r+G2Purc347DFur+/wDdINiO2
-	 1bbaYr2BxQWoH32DMzpMwc2qUNtEqMF+eHcpKx8Ogl6X8c/Z7vD8cWqb9XgF57s6QFqQA
-	 NFnf1dUhD37rWAqhgFNX+46f2nH/hlhJmMkzKRkwpSTL60WrgsDGwIXrtterMmrq0QndR
-	 818FfvICOjrJ0R3dqviViYYb8P6N61WvQyoQruhx0VzvEKPK9A3Bwq1Hxjs42UPKaiQ==
+	t=1796112922;
+	b=ynvi7Tbj0lub0fNyVCwK7FQsgSKZ+WFZ7ktwDxIOy+T+4lezJi971tzmLhWPBPrUUVuv
+	 cYgt0ZOzqoF3qEVoFNZNf9FUg3ro9v+h/Kj893+qbHs3rJR2pisyLpcbKoXcpRyyBFBlY
+	 1hvEd1i6Fnmiz1DJHFNQ0uvW+mg00yQpxoF3C+bbPsecoVLB97lCKwy4ayVpc76pHH87C
+	 4FLZK7yaVBIKtILX2pKGdPck4Uc7ZRGNZ5W6Z86nGacPzhzogkwyjU2BUsZRqBgFfKJmB
+	 1m8E+0mKyroEyqt8sqf/3FR++5UXj2oyky792eNZQMlMb4rqbW5JEwhf6McBVFRJm5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112905;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K3MJDkrfpJVG4TLJ+i5YsRJkNbYgSnm6CMfrxts6xLY=;
-	b=yb5PiCQMAsnVGPsQqQL/I04HTtEfoHcX/1m/bI0/JnH0Ome9lZVKTWwJ70g/YgB1E7+U
-	 T5OFOrTjkG/DA+yzYtunhOxzEMG6soCKublGzKh0vnCj7mSPku7rL9E3fh1U5dPEah//A
-	 I10ATFDAeh1/yWHTDXDlScSLbvia07goDRdUuiB1HLRB2qlM3Jlacx+V5xij5yuo+aVwP
-	 sEiTfPylQvqkbWqihUzJaRpw8uJ7DYaYdwkdApuDT9rRrAOELB/JrPY5z7JjiE1925I8W
-	 SA9dlPDKsiTFGjKJZwzNJ/OVHURTd13YWUWjpebNSykfSjBMgZVT1IL/DVSQhdk3L5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112922;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
+	b=qf+7wKuMquF++jCcUdONynm3QNIhwseGXWAOiKhElScmXWfV7qwzndchLbGNr6lEo3vm
+	 qRadhezTaWVH/o4d0XCWrliFxsX69mZSRtcaedVVYHYoX2Cj8MGfxCBFzYVMAP0XwMoZw
+	 T4bpogIpYYYT2hUj1O1Scda5rhq9o41yU+G5dwlpUrKnMWMjK684sOs1TmbxdLB6lht+D
+	 fNpY2IIo+fZHx7F4RpxOEx6FGvnaLUQGNb01wMsIeC53RSNeUKRp4aOKHs/EAWpT7lKn1
+	 HdndNHOyI1ZaUrcWV2MVo2I0oY03024pv+aI4YGhbXDgFKBx6YFvfRIWsw8IklU4HRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz1DjiRu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="16Y/DVAI";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="16Y/DVAI";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF368606A320;
-	Tue,  1 Dec 2026 08:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D687606A325;
+	Tue,  1 Dec 2026 08:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D687606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz1DjiRu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210541F00893;
-	Tue,  1 Dec 2026 08:15:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796112904;
-	bh=K3MJDkrfpJVG4TLJ+i5YsRJkNbYgSnm6CMfrxts6xLY=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=Yz1DjiRu/RmtONoNlUmU6Ow9xC3F6/h/g7REJDtngNIH3u1JgkBKgtSb3trxlmXrx
-	 87vXVM32qYpQTjuY+mQ6j3adS8fMeKP5cdYmSOmBBlDRi48Juz6srvfp7m4FH0OAZn
-	 ODnQudhPSZ33NChPTJaPx6Mz+tCNEbk2JCzLXoGdoJR2MxCR7D4ivTPvo312MG2iNN
-	 eHqAHrbRa3eU7qNwO9VisSLtfxImbB14H9oOWMa1vDXdTTpG5v3HMgizVAsuWHAoPf
-	 a2icxf3OOTafjWLMoVKqQoe8YK8Z8urnqSChZa6Tlt3q1Ago8PxcNeUfs8JpGwOIIH
-	 Ffqy5aFCs1P6Q==
-Message-ID: <11c9935a-044a-4ac4-85ee-592d6aca3c81@kernel.org>
-Date: Tue, 1 Dec 2026 16:15:01 +0800
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=16Y/DVAI;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=16Y/DVAI;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 0CD011FB56;
+	Tue,  1 Dec 2026 08:15:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796112919; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
+	b=16Y/DVAIVAoa+UUvrLbqu1Omd9rt1ew6ZFCQsYXarHqvYV8YnPBNIhbQIuKfCfvKOu+3k2
+	KXIOq+pDv03rt1+TNsn09iIOp00kHF+Xo3EMq95tBn9MJVDAVBPzdj1WgmyTxi4kk7CTPS
+	uBGdVGsvOR3ozBrkIDqWwxbqs/mpMHE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796112919;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
+	b=73BIEfOKcT8RmKCJW/dvbny/ZCO/gjUP3d9FPdiKy/n2BB7tENgGOTyCJt2/MVP8Vz8KOd
+	pW7zLi5O8SmUHPDg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796112919; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
+	b=16Y/DVAIVAoa+UUvrLbqu1Omd9rt1ew6ZFCQsYXarHqvYV8YnPBNIhbQIuKfCfvKOu+3k2
+	KXIOq+pDv03rt1+TNsn09iIOp00kHF+Xo3EMq95tBn9MJVDAVBPzdj1WgmyTxi4kk7CTPS
+	uBGdVGsvOR3ozBrkIDqWwxbqs/mpMHE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796112919;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
+	b=73BIEfOKcT8RmKCJW/dvbny/ZCO/gjUP3d9FPdiKy/n2BB7tENgGOTyCJt2/MVP8Vz8KOd
+	pW7zLi5O8SmUHPDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5BE8013505;
+	Tue,  1 Dec 2026 08:15:18 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 3J47BhaCDmtxRAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 08:15:18 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id DD818513AE; Mon, 30 Nov 2026 17:22:23 +0100 (CET)
+Date: Mon, 30 Nov 2026 17:22:23 +0100
+From: Jan Kara <jack@suse.cz>
+To: Forest Huang <foresthuang3@gmail.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] fs: report metadata writeback errors on later fsync
+Message-ID: <uzqbwui2isvgk5z46nsxa2hwwqtabd4xp44jq5d4jzhmqdg2xa@7egaft6h4e7q>
+References: <CA+_=DuRN7a5WjfXn68wqSp7fmjboaXPs+ozo45-jCDrs9fi1wQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,71 +110,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Taerang Kim <kth5965@gmail.com>,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH] f2fs: fix to reject inline_data inode which has blocks
-To: Hengyu Liang <hengyul@cs.unc.edu>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20261122153636.2731348-1-hengyul@cs.unc.edu>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261122153636.2731348-1-hengyul@cs.unc.edu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CA+_=DuRN7a5WjfXn68wqSp7fmjboaXPs+ozo45-jCDrs9fi1wQ@mail.gmail.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	RCPT_COUNT_FIVE(0.00)[6];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -12.80
 
-On 11/22/26 23:36, Hengyu Liang wrote:
-> Commit c240c87bcd44 ("f2fs: fix to do sanity check on blocks for
-> inline_data inode") made f2fs_sanity_check_inline_data() return false,
-> i.e. "sane", as soon as an inline_data inode has blocks or node ids.
+On Mon 30-11-26 15:59:13, Forest Huang wrote:
+> Hello,
 > 
-> However, the function returns true for a corrupted inode, and that
-> commit meant to detect exactly this state. The early return also skips
-> the older checks that reject inline_data on a directory and on a
-> compressed, encrypted or verity file. As of now, such an inode on a
-> corrupted image is loaded, and setting this one bit in i_inline of an
-> inode is enough for the following:
-> 
-> - unlink() of a small compressed file that owns one data block hits
->   BUG_ON() in clear_inode(). With panic_on_oops=1 the machine panics.
->   Otherwise the task is killed, and the file system can no longer be
->   unmounted (EBUSY).
-> - unlink() of a larger compressed file succeeds, but the orphan inode
->   cannot be evicted, and the next mount fails with EIO until fsck.f2fs
->   repairs the image.
-> - A directory lists only 70 of its 300 entries, yet rmdir removes it
->   once those 70 are deleted, and fsck.f2fs then finds the other 230
->   inodes unreachable.
-> 
-> The issue can be reproduced with:
-> 
->     mkfs.f2fs -q -f -O extra_attr,compression /dev/vda
->     mount -t f2fs -o compress_algorithm=lz4 /dev/vda /mnt
->     touch /mnt/f; chattr +c /mnt/f; echo hello > /mnt/f; sync
->     ino=$(ls -i /mnt/f | awk '{print $1}'); umount /mnt
->     blk=$(dump.f2fs -d 1 -i $ino /dev/vda |
->           sed -n 's/.*nat_entry.block_addr *\[0x\(.*\)\]/\1/p')
->     # i_inline 0x21 -> 0x23 (F2FS_INLINE_DATA)
->     printf '\043' | dd of=/dev/vda bs=1 seek=$((0x$blk * 4096 + 3)) \
->         conv=notrunc
->     mount -t f2fs /dev/vda /mnt; rm /mnt/f
-> 
-> Before that commit, the result is:
-> 
->     rm: can't stat '/mnt/f': Structure needs cleaning
-> 
-> After it, the result is:
-> 
->     kernel BUG at fs/inode.c:776!
-> 
-> With this patch, the result is the same as before that commit.
-> 
-> This patch will make the check return true for an inline_data inode
-> which has blocks, as the message of that commit describes.
-> 
-> Fixes: c240c87bcd44 ("f2fs: fix to do sanity check on blocks for inline_data inode")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Reviewed-by: Chao Yu <chao@kernel.org>
+> __writeback_single_inode() clears I_METADATA_WRITEBACK before calling
+> ->sync_inode_metadata(), and does not restore it when the callback
+> fails.  The inode's I_DIRTY bits were already cleared in the same
+> writeback pass.  For ext2, the failed inode-table buffer has also lost
+> its dirty bit before the write is submitted.  A later fsync() on an
+> independently opened file descriptor therefore sees no dirty state, no
+> I_METADATA_WRITEBACK and no file-mapping error, and returns success
+> even though the metadata change (fchmod) was never persisted.  A
+> subsequent clean unmount and remount shows the old mode.
 
-Thanks,
+Please no debugging details in the changelog. It should be concise
+description of the change, intentions, and real world impact. For a change
+like this, one paragraph should be enough.
+
+> The PoC uses QEMU's blkdebug driver to fail the first write_aio to the
+> inode-table sector of an ext2 or no-journal ext4 image.  It compares
+> the first and second fsync on the same fd, an fsync on an independent
+> pre-opened fd, syncfs, and the on-disk mode after dropping the block
+> device cache and remounting.  The no-fault control persists the mode.
+> This is a durability correctness bug, not memory corruption or
+> privilege escalation.
+> 
+> Restore I_METADATA_WRITEBACK when the callback fails and record the
+> error in the file mapping with mapping_set_error().  The restored flag
+> makes later data-integrity fsyncs retry and re-report the failure; the
+> mapping error makes it visible to independent file descriptors through
+> file_check_and_advance_wb_err() and to syncfs() through the superblock
+> error.  This does not make the failed metadata write succeed; it turns
+> a false success into a reported EIO.
+
+No, we don't want to restore I_METADATA_WRITEBACK. If the buffer write
+failed, it failed, we lost the (meta)data and we don't want to retry. 
+But I agree we probably want to advance the error counter so that all open
+fds for the inode will report the error.
+
+Also whitespace seems to be damaged in your email. Please fix your mailer
+so that the patch applies. Thanks!
+
+								Honza
+
+> 
+> 
+> HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+> git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+> source version: Linux 7.4.0-rc4
+> compiler:       gcc 11.4.0, GNU ld 2.38
+> QEMU:           6.2.0, x86-64 TCG
+> 
+> Console output:
+> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/console-output.txt
+> Kernel config:
+> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/kernel-config.txt
+> PoC source (save as poc_init.c):
+> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/poc.c
+> Fault harness (save as run.sh):
+> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/run.sh
+> Fixed-kernel console:
+> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/fixed-console-output.txt
+> 
+> Build the test kernel from the commit above with the attached config:
+> 
+>     mkdir -p build
+>     cp kernel-config.txt build/.config
+>     make O=build olddefconfig
+>     make O=build -j"$(nproc)" bzImage
+> 
+> The harness creates the ext2 and no-journal ext4 images, computes the
+> inode-table sector with mke2fs and debugfs, and runs QEMU with a
+> blkdebug write_aio fault on that sector.  Put the files in the layout
+> the harness expects and run it:
+> 
+>     mkdir -p repro poc artifacts
+>     cp run.sh repro/run.sh
+>     cp poc.c poc/poc_init.c
+>     CODE_REPAIR_SOURCE="$PWD/build" \
+>     CODE_REPAIR_ARTIFACT_DIR="$PWD/artifacts" \
+>         sh repro/run.sh
+> 
+> The harness needs qemu-system-x86_64, mke2fs and debugfs.  It runs
+> meta, meta_b, meta4, meta4_b, the no-fault controls, and a data-error
+> control.
+> 
+> On the unmodified ext2 image the first fsync returned EIO, the second
+> fsync and an independent fd's fsync returned 0, syncfs returned EIO,
+> and the remounted mode was 0644.
+> 
+> With this patch the second fsync,
+> the independent fd's fsync and syncfs all return EIO; the remounted
+> mode remains 0644 because the failed write was not retried
+> successfully, but the failure is no longer reported as success.  The
+> no-fault ext2/ext4 controls persist 0601, and the data-error control
+> still reports EIO on the independent fd.
+> 
+> 
+> Fixes: c474bc56b6d1 ("fs: Provide way for filesystem to wait for
+> metadata writeback")
+> Signed-off-by: ForestHYS <foresthuang3@gmail.com>
+> ---
+> 
+> Validation: scripts/checkpatch.pl --no-tree --strict reports no errors
+> or warnings, and git apply --check succeeds.  The patched kernel was
+> built and booted; the metadata fault cases report EIO on all later
+> fsync/syncfs paths, and the no-fault and data-error controls pass.
+> 
+> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+> index 15260cf2a..6e62c955a 100644
+> --- a/fs/fs-writeback.c
+> +++ b/fs/fs-writeback.c
+> @@ -1886,6 +1886,10 @@ __writeback_single_inode(struct inode *inode,
+> struct writeback_control *wbc)
+>   inode_state_clear(inode, I_METADATA_WRITEBACK);
+>   spin_unlock(&inode->i_lock);
+>   err = inode->i_sb->s_op->sync_inode_metadata(inode, wbc);
+> + if (err) {
+> + set_inode_metadata_writeback(inode);
+> + mapping_set_error(mapping, err);
+> + }
+>   if (ret == 0)
+>   ret = err;
+>   }
+> 
+> Thanks,
+> 
+> Forest Huang
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
