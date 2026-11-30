@@ -1,68 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059497;
-	b=c5Zi1e6io0ow9q5iyGSg3bp5AxJD6F231WNYnISNjhMJPfXv9ynPoLfP6l7CjMOVgQGy
-	 dTN4/GhTygTiOYL730NVAttux6N/BwkE4LXCsydgfHu4sWIVWh8PyLHNOlr/v5UQJgqRI
-	 OaoiV8KRGGRKL4GlEGSq3i+KsQHmsPWG9zzngNoAUjOsjC7IOd+AjEWYdKz6y3BeVft+N
-	 rrP0kpR6lYEUqLBnFLD76oiFmUzgiTN1h2/O6hjvbmySOjJ6xL4bfPaYXj+tQg1mbqTVv
-	 IuoUf/MtgSj6TtvD1m173gtvUqToNEq254WrNkO1lJptmFQ3+VFgbGJIvsb+Jbw5W1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059497;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DTe6k7zeXZ8YCE/QzOC5p7sjiASwVcTqQPeB67B+DRM=;
-	b=BsECyxrV4MOJFYW/KfpwUbOURDL7bl9hYExcD2FCnkd+lKZvTy7l4elGVcJLZO/m1E9f
-	 4MW1mtwshkjF/5rSl5+ghmzNP70V0MIbhsAB1iQiCsnuxq4cekA65rf7una/+Wg3A0ogm
-	 GxDd3tlE0YPTZ2uATX6QDRmZoga8mWouLlAuQ+h30VbRg6M9+cM00EfgyqWdPrEF39rbm
-	 hkjJT+Trwvvtpksnz7fOKfhZ9pLJJFhy28puTuDkqipiWEYclPvtfBeeJawqSkxP1vY2X
-	 dcBw+6qxF3VgCSnKUpK1/FOG1YzmoSHCdBGK4S/Q7VEY5dt5cfIG4WtQAXlnWku9DfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExgOCiBh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796059614;
+	b=4uHAHxStp3l3PtgUQQtXOplBf07YHZrcTbsL1um8RqNxTRkaqW7C9h7RZEr6ui5qMmsI
+	 yQ6gLLv/xlDmqaPKJEPMrQrMJpN/YsGC6hFtB61sZXifqI2FN8F8SUozrpTq2DFVoU5sJ
+	 ixFdtZ+1tVNNee5hs7wme5j64mwsvtuP+nmW+rSTYNCQ0wAABRpdg7u1J8jdvyjXdCiRM
+	 ACdyFt+mOG0jQ78dp+HmmyicLOkOwqGMMPVdawUT03X1a+RSeB3+OR7U525I39PLvCFmj
+	 eeE/IVNrEk5HemjcRhEIkIgz6Cj0Qr4jYvYXTev0Lv1efK9WbcsvjEqPrhCsocp1g/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059614;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
+	b=Stv0eaeNRf0aJrqoodzpI0rDZNxd4q/uLCcaPyj0tWudLrmmXycDAgW7wBJ003zlzEdu
+	 RF/isEftYlN38j0bcwqmVo3PG3Jaep6XIm/rjMD9s+XhRycPkUW12tq5O8qLZNsBX9jyM
+	 roGtfG8o6fDBFpSU2g8FnlXMGafTUVNMXQcPykJjdAg+XKTt8J+9aDXfGdUwe3neTcdlN
+	 sNsTcAhdX3nuTTmRh55XCZNDzv9DCYMCH/ujz8o6aB9rtRxTxOw/52OOyoOToEg5gG6v3
+	 RLXZg4a0MSWCEl0l3Fuf1Wx8Ha14vjU689bBLBWXrh05mLGMwxGBIHwx8pHAE/vUQBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bl4ivkcz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.19
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011019.outbound.protection.outlook.com [52.101.52.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ADE606A681;
-	Mon, 30 Nov 2026 17:24:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6556606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6556606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExgOCiBh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31D61F00896;
-	Mon, 30 Nov 2026 17:24:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059497;
-	bh=DTe6k7zeXZ8YCE/QzOC5p7sjiASwVcTqQPeB67B+DRM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ExgOCiBhgDAyyFTu4Wu3H4o1Z6txgMdXj9SjzacuAft7mPJWcCCe8PKXUcJc0STp/
-	 HZ5LStkLk7q8BGyj8yS5c1fsdTmyoLlDgjzYhSrjcbuNVbFJxeRPWawAU8IE4be6y0
-	 99r0QJWOuDFMLMzY7stVFKI+0xiqCaNrZ3eoXDIXfo2/9usYVfkCypnoqmQTz0/MCL
-	 C0ngALQKJkMdzmCHLUesIIA6HDwsZwkio36nZUKk3HN+n8aHcEq75kVwCVIIUNz2L8
-	 yfm56FtubkNrj5cd7IQ2bWOkxB301tv3b5E6UQQsv+KsT7o0w2HHZu2dM6YJTHmDBR
-	 AbRlhs/27zo6Q==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH v3 10/13] clk: berlin: add Synaptics SL2610 clocks and PLLs
-Date: Tue,  1 Dec 2026 01:03:43 +0800
-Message-ID: <20261130170352.12853-11-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130170352.12853-1-jszhang@kernel.org>
-References: <20261130170352.12853-1-jszhang@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bl4ivkcz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Zm+CozuqD58lkNChqzCbB19wifzSUe9vPyGKMXSCLTn9tkRxEoMXWYFHtiNROGzp3heA/fIWoZP/+wPfKs8Zo156rYxIv7UOWCxhvexvMoVNv7etkfc20Eg+QB1yP0pEFKCyFArmtKLZmpdA+TEFIms9axfirKarwuYj4nV0/MzXku8NDFoqrSuJRYTf6AMrPlZx5an0RYOpkp574aqM1cihkUFD6Wqd81X5djrIJmfYKQffR7sBfyAEw/zBcmcWJ2L0YvyYZDqV6NJtz5ubAB+V/916VYDaEhuYK7pWU75zPcILCfCFpY0d2/GKdOgBYLMhhve7Zb6JYr9dmw/d6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
+ b=UShQwvWAUMylGybS2ytHT9xFQW1p8n4vMJu+WwK/ZML0LocC8o7Me78seXRKtqL9ik6ZFOwH7PR2BO7R2BKF5U9RAKb51ZWi6gcJ/K30K/vfN6Pxu0Me9hLuufHkTKhzP61fg91r7ZhHAlFulHpVnJBspOt3nnkro+gU4aJI8/7C3M0TrCMc+Bvh9JBE2HCCtbGYh7FroRCBky4ucgReuBpQPYp1iPxPuzeNEoLgtnQnwF6gizE/cI3VdJzmtEyF9XX5DoWLedwJ1o0zYUMOiTlket+z+5EROtsLwDijZuaHAOyC2LWb28jtILRb0QvxRx86P0EnqfFzTP2C14/z+A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux-foundation.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
+ b=bl4ivkczy2ti524RUW2vc/8bB+XaoB2Ha+HFzG5Y5GQIo4iKeQq8QYNwb6xt7oQYxRyfnZcnCV4LjO0Vf3r048/T1tuhrclRoLnKkZg67/0x1SE7zZj4JT0h68Z+luyi/2joi92S3ocwvfOmSWgE4cI69EpiqhjI/VQ9XXsIY6Q=
+Received: from DS7PR03CA0268.namprd03.prod.outlook.com (2603:10b6:5:3b3::33)
+ by SN7PR12MB7131.namprd12.prod.outlook.com (2603:10b6:806:2a3::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Mon, 30 Nov
+ 2026 17:26:47 +0000
+Received: from DS8PEPF000000DD.namprd05.prod.outlook.com
+ (2603:10b6:5:3b3:cafe::42) by DS7PR03CA0268.outlook.office365.com
+ (2603:10b6:5:3b3::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 17:26:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ DS8PEPF000000DD.mail.protection.outlook.com (10.167.23.198) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 17:26:47 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 11:26:46 -0600
+Received: from pankaj-M75q.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 11:26:46 -0600
+From: Pankaj Gupta <pankaj.gupta@amd.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
+	<vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
+CC: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>, "Farrah
+ Chen" <farrah.chen@intel.com>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, Pankaj Gupta
+	<pankaj.gupta@amd.com>
+Subject: [PATCH 0/2] mm/page_alloc: fix lazy memory acceptance before watermarks are set
+Date: Mon, 30 Nov 2026 11:26:39 -0600
+Message-ID: <20261130172641.237214-1-pankaj.gupta@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,608 +112,65 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000DD:EE_|SN7PR12MB7131:EE_
+X-MS-Office365-Filtering-Correlation-Id: 02f28484-44a8-431e-6dec-08df4f071c94
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|10067099003|261022075727099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|18002099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	+i3VQvn1OOK4BXqIkjy50qKgPU+MYq7jekrEMOfwWhp3bIUmYRvIO9AACh+mbCfr0qegakuQxnf93ZJYsUHxVOYZiU1BuNd8Z+T1vWffkNFBAk59bJrZlqOvKE+zyz/Ygfhaa62bS+73Nn4kZL2jS9C433O2giiCRk/PaNLhnV0pYFilOdbpPnaFyETB77npNQGzQUNxG/hqFDnSk7W5YyOSLz+dujfYSo/BOme64FhWmR/elEft7PYSyBCdELIfL5LP7WGHvfHcSj1t8tNFA68IPCYreLZGt3NIwDsEFkMKqsuci41B8IstNW3LsotOFYHFDlt+2EztkCadxohWtg6LQGEQeTaVz7Cyf2d0TQXCSM4/VM6XK6yfU0Sub7lbSBw/W/ENcjCUVJ+X+TYwHOgZHAim0qfTlMOhBStDwffYvn9IoNkYo6VP5Y5pDmjfYDsbA3RcZm3VMfTtosVug/7WbgSD5jd6+zldllV2TwszVH+fIAtwUJseR87itPVK/JNKZwpo498uh4Jz1Mlz7OC76NNse3qKGULz96vRVMEMpcdVCgj1g63EF1wcnyrwH4gyyz6750Ho4ztB4ZbfP0L7ZgdKBYs1H6WgjIxv8wKpeaOAUjhHL2jm1qoy2UPCxmRnttlSP8ZNkviVEZknEnrsnXs5aiHwkUxnudecGmaPX1ru7VJng/7bhxyOusjmLetbdIXZWdpJITom8zR6+w==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(10067099003)(261022075727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(18002099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	4prKufupPwqHRqFLT95nY3l0QJ8dSnLK9vcdBohln0rR29aHdHC2tJO0uGS45sflePlf1yOTGnCXmrJLvwbj63xIxCKtqfz8/NwGVxjkeeQOTjTMCLw/DM9mx9hlkv2PWAu8ZLvVIdTlKXMJhg5TqQv5HJnGa7QWT718y1JI0b+C3om7kVvakKiyZyAM8bRZPNft3doDIF0GU2uqJCwEwEanke8U2WjYuJudiEcOdJ/wcH+q3yG1I30tcZObDJbRVfweqJAxn4+PFHBL6txDPWtvBGAGXlWtFyfhW6W3qpHhw/Py0E2xDxm/SO2bmZgFAUrCv2N3LclocGsoy/DYM19lcXEg8HkeQWICSdjdgQbNJ2aOq5nLrjGmJeXdJGTEwsG3GE4QQ4llQwImIvX5AXdst8QP1O91KA2I55X/Sb7wXS8QS9Ym74F4xpSiwika
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:26:47.2001
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02f28484-44a8-431e-6dec-08df4f071c94
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS8PEPF000000DD.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7131
 
-Support the SL2610 SoC, CPU, AVIO and MCU clocks. Register the PLL
-outputs and the divider, gate and fixed-factor clocks used by the CPU
-and peripherals.
+Lazy memory acceptance should accept memory only when it is needed.
+Since commit 800f1059c99e ("mm/page_alloc: fix memory accept before
+watermarks gets initialized"), one MAX_PAGE_ORDER page is accepted on
+every page allocation until the zone watermarks are set. On a 19 GiB
+SEV-SNP guest this accepts about ~14 GiB during boot and hence reduce the
+boot time.
 
-Match MFD platform devices and register clock providers on their parent
-system controller nodes.
+Patch 1 renames cond_accept_memory() to accept_memory_to_wmark().
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/clk/berlin/Kconfig      |  27 +++
- drivers/clk/berlin/Makefile     |   2 +
- drivers/clk/berlin/clk-sl2610.c | 360 ++++++++++++++++++++++++++++++++
- drivers/clk/berlin/sl2610-pll.c | 145 +++++++++++++
- drivers/clk/berlin/sl2610-pll.h |  14 ++
- 5 files changed, 548 insertions(+)
- create mode 100644 drivers/clk/berlin/clk-sl2610.c
- create mode 100644 drivers/clk/berlin/sl2610-pll.c
- create mode 100644 drivers/clk/berlin/sl2610-pll.h
+Patch 2 accepts memory before the watermarks are set only when an
+allocation cannot be satisfied.
 
-diff --git a/drivers/clk/berlin/Kconfig b/drivers/clk/berlin/Kconfig
-index 8f71d4c7a478..b1a9fbb4cf75 100644
---- a/drivers/clk/berlin/Kconfig
-+++ b/drivers/clk/berlin/Kconfig
-@@ -5,3 +5,30 @@ config SL_COMMON_CLK
- 
- config SL_SYSMGR_CLK
- 	bool
-+
-+config SL2610_PLL
-+	tristate "Synaptics SL2610 PLL Driver"
-+	depends on ARCH_BERLIN || COMPILE_TEST
-+	default n
-+	help
-+	  Support the integer and fractional PLL outputs used by the SoC,
-+	  CPU and audio clock controllers on Synaptics SL2610 SoCs.
-+
-+	  To compile this driver as a module, choose M here. The module will
-+	  be called sl2610-pll.
-+
-+config SL2610_CLK
-+	tristate "Synaptics SL2610 Clock Driver"
-+	depends on ARCH_BERLIN || COMPILE_TEST
-+	depends on MFD_SL2610_SYSCON
-+	depends on OF && HAS_IOMEM
-+	select SL2610_PLL
-+	select SL_COMMON_CLK
-+	select SL_SYSMGR_CLK
-+	help
-+	  This driver provides support for clock controller on Synaptics SL2610
-+	  SoC. The clock controller generates and supplies clocks to various
-+	  peripherals within the SoC.
-+
-+	  To compile this driver as a module, choose M here. The module will
-+	  be called clk-sl2610.
-diff --git a/drivers/clk/berlin/Makefile b/drivers/clk/berlin/Makefile
-index 5dbd0fd264ad..ec87dbed7dd4 100644
---- a/drivers/clk/berlin/Makefile
-+++ b/drivers/clk/berlin/Makefile
-@@ -5,3 +5,5 @@ obj-$(CONFIG_MACH_BERLIN_BG2CD)	+= bg2.o
- obj-$(CONFIG_MACH_BERLIN_BG2Q)	+= bg2q.o
- obj-$(CONFIG_SL_COMMON_CLK)	+= sl-clk.o
- obj-$(CONFIG_SL_SYSMGR_CLK)	+= sl-sysmgr-clk.o
-+obj-$(CONFIG_SL2610_PLL)	+= sl2610-pll.o
-+obj-$(CONFIG_SL2610_CLK)	+= clk-sl2610.o
-diff --git a/drivers/clk/berlin/clk-sl2610.c b/drivers/clk/berlin/clk-sl2610.c
-new file mode 100644
-index 000000000000..b51d3523028d
---- /dev/null
-+++ b/drivers/clk/berlin/clk-sl2610.c
-@@ -0,0 +1,360 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/clk-provider.h>
-+#include <linux/platform_device.h>
-+#include <linux/of_address.h>
-+#include <linux/module.h>
-+
-+#include <dt-bindings/clock/syna,sl2610.h>
-+
-+#include "sl2610-pll.h"
-+#include "sl-clk.h"
-+#include "sl-sysmgr-clk.h"
-+
-+#define REG_CLKENABLE		0x0420
-+
-+#define CLK_GATE_CTRL0		0x0600
-+
-+#define SYSPLL0_OFFSET		0x0200
-+#define SYSPLL1_OFFSET		0x0220
-+#define CPUPLL_OFFSET		0x2000
-+#define APLL0_OFFSET		0x0008
-+#define APLL1_OFFSET		0x0030
-+
-+static DEFINE_SPINLOCK(gate_lock);
-+static DEFINE_SPINLOCK(lock);
-+
-+enum {
-+	SYSPLL0_OUT, SYSPLL0_OUTF,
-+	SYSPLL1_OUT, SYSPLL1_OUTF,
-+	CPUPLL_OUT, CPUPLL_OUTF,
-+	APLL0_OUT, APLL0_OUTF,
-+	APLL1_OUT, APLL1_OUTF,
-+};
-+
-+static const char * const clk_names[] = {
-+	[SYSPLL0_OUT]		= "syspll0_out",
-+	[SYSPLL0_OUTF]		= "syspll0_outf",
-+	[SYSPLL1_OUT]		= "syspll1_out",
-+	[SYSPLL1_OUTF]		= "syspll1_outf",
-+	[CPUPLL_OUT]		= "cpupll_out",
-+	[CPUPLL_OUTF]		= "cpupll_outf",
-+	[APLL0_OUT]		= "apll0_out",
-+	[APLL0_OUTF]		= "apll0_outf",
-+	[APLL1_OUT]		= "apll1_out",
-+	[APLL1_OUTF]		= "apll1_outf",
-+};
-+
-+static const struct sl_gateclk_desc sl2610_gates[] = {
-+	{ "usb0coreclk",	"perifsysclk",	CLK_USB0CORE,		0 },
-+	{ "sdiosysclk",		"perifsysclk",	CLK_SDIOSYS,		1 },
-+	{ "emmcsysclk",		"perifsysclk",	CLK_EMMCSYS,		2 },
-+	{ "gpuaxiclk",		"hpcclk",	CLK_GPUAXI,		3 },
-+	{ "gethrgmiisysclk",	"perifsysclk",	CLK_GETHRGMIISYS,	4 },
-+	{ "sdio1sysclk",	"perifsysclk",	CLK_SDIO1SYS,		5 },
-+	{ "usb1coreclk",	"perifsysclk",	CLK_USB1CORE,		6 },
-+	{ "gethrgmii1sysclk",	"perifsysclk",	CLK_GETHRGMII1SYS,	7 },
-+	{ "usb0phyrefclk",	"perifsysclk",	CLK_USB0PHYREF,		8 },
-+	{ "usb1phyrefclk",	"perifsysclk",	CLK_USB1PHYREF,		9 },
-+	{ "apbuart0clk",	"apbcoreclk",	CLK_APBUART0,		10 },
-+	{ "apbuart1clk",	"apbcoreclk",	CLK_APBUART1,		11 },
-+	{ "apbuart2clk",	"apbcoreclk",	CLK_APBUART2,		12 },
-+	{ "apbuart3lck",	"apbcoreclk",	CLK_APBUART3,		13 },
-+	{ "apbi2c0clk",		"apbcoreclk",	CLK_APBI2C0,		14 },
-+	{ "apbi2c1lck",		"apbcoreclk",	CLK_APBI2C1,		15 },
-+	{ "apbspi0clk",		"apbcoreclk",	CLK_APBSPI0,		16 },
-+	{ "apbspi1clk",		"apbcoreclk",	CLK_APBSPI1,		17 },
-+	{ "apbspi2clk",		"apbcoreclk",	CLK_APBSPI2,		18 },
-+	{ "apbspi3clk",		"apbcoreclk",	CLK_APBSPI3,		19 },
-+	{ "apbgpioclk",		"apbcoreclk",	CLK_APBGPIO,		20 },
-+	{ "apbtimersclk",	"apbcoreclk",	CLK_APBTIMERS,		21 },
-+	{ "apbsyscntclk",	"apbcoreclk",	CLK_APBSYSCNT,		22 },
-+	{ "apbwdtclk",		"apbcoreclk",	CLK_APBWDT,		23 },
-+	{ "apbdmaclk",		"apbcoreclk",	CLK_APBDMA,		24 },
-+};
-+
-+static const struct sl_clk_desc sl2610_descs[] = {
-+	{ "cpufastrefclk",	CLK_CPUFASTREF,		0x440, CLK_IS_CRITICAL },
-+	{ "memfastrefclk",	CLK_MEMFASTREF,		0x444, CLK_IS_CRITICAL },
-+	{ "cfgclk",		CLK_CFG,		0x448, CLK_IS_CRITICAL },
-+	{ "sysclk",		CLK_SYS,		0x44c, CLK_IS_CRITICAL },
-+	{ "perifsysclk",	CLK_PERIFSYS,		0x450, CLK_IS_CRITICAL },
-+	{ "apbcoreclk",		CLK_APBCORE,		0x454, CLK_IS_CRITICAL },
-+	{ "apbserclk",		CLK_APBSER,		0x458, CLK_IS_CRITICAL },
-+	{ "atbclk",		CLK_ATB,		0x45c },
-+	{ "hpcclk",		CLK_HPC,		0x460, CLK_IS_CRITICAL },
-+	{ "emmcclk",		CLK_EMMC,		0x464 },
-+	{ "sd0clk",		CLK_SD0,		0x468 },
-+	{ "sd1clk",		CLK_SD1,		0x46c },
-+	{ "gethrgmiiclk",	CLK_GETHRGMII,		0x470 },
-+	{ "gethrgmii1clk",	CLK_GETHRGMII1,		0x474 },
-+	{ "ge0_ptp_refclk",	CLK_GE0_PTP_REF,	0x478 },
-+	{ "ge1_ptp_refclk",	CLK_GE1_PTP_REF,	0x47c },
-+	{ "usb2testclk",	CLK_USB2TEST,		0x480 },
-+	{ "usb2test480mg0clk",	CLK_USB2TEST480MG0,	0x484 },
-+	{ "usb2test480mg1clk",	CLK_USB2TEST480MG1,	0x488 },
-+	{ "usb2test480mg2clk",	CLK_USB2TEST480MG2,	0x48c },
-+	{ "usb2test100mg0clk",	CLK_USB2TEST100MG0,	0x490 },
-+	{ "usb2test100mg1clk",	CLK_USB2TEST100MG1,	0x494 },
-+	{ "usb2test100mg2clk",	CLK_USB2TEST100MG2,	0x498 },
-+	{ "usb2test100mg3clk",	CLK_USB2TEST100MG3,	0x49c },
-+	{ "periftest125mg0clk",	CLK_PERIFTEST125MG0,	0x4a0 },
-+	{ "periftest200mg0clk",	CLK_PERIFTEST200MG0,	0x4a4 },
-+	{ "periftest200mg1clk",	CLK_PERIFTEST200MG1,	0x4a8 },
-+	{ "gpuclk",		CLK_GPU,		0x4ac },
-+	{ "npuclk",		CLK_NPU,		0x4b0 },
-+	{ "aviosysclk",		CLK_AVIOSYS,		0x4b4, CLK_IS_CRITICAL },
-+	{ "aiosysclk",		CLK_AIOSYS,		0x4b8, CLK_IS_CRITICAL },
-+	{ "avio_lcdc2scanclk",	CLK_AVIO_LCDC2SCAN,	0x4bc },
-+	{ "avio_ipiclk",	CLK_AVIO_IPI,		0x4c0 },
-+	{ "avio_pclk",		CLK_AVIO_P,		0x4c4 },
-+	{ "avio_dphyrxtxescclk", CLK_AVIO_DPHYRXTXESC,	0x4c8 },
-+	{ "aviofpllclk",	CLK_AVIOFPLL,		0x4cc },
-+	{ "avio_rx_scanbyteclk", CLK_AVIO_RX_SCANBYTE,	0x4d0 },
-+	{ "avio_rx_scantestclk", CLK_AVIO_RX_SCANTEST,	0x4d4 },
-+};
-+
-+static const char * const default_parent_names[] = {
-+	"syspll0_out",
-+	"apll0_out",
-+	"syspll0_outf",
-+	"apll0_outf",
-+	"syspll1_out",
-+	"syspll1_outf",
-+};
-+
-+static const char * const ge_ptp_refclk_parent_names[] = {
-+	"osc",
-+	"apll0_outf",
-+	"syspll1_out",
-+	"syspll0_out",
-+	"clk_mcu_axi",
-+};
-+
-+static int sl2610_soc_clk_setup(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device_node *parent_np = dev->parent->of_node;
-+	struct clk_hw_onecell_data *clk_data;
-+	const char * const *parent_names;
-+	int num_parents;
-+	void __iomem *base;
-+	struct clk_hw **hws;
-+	int n, ret;
-+	u32 id;
-+
-+	base = devm_of_iomap(dev, parent_np, 0, NULL);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, SL2610_CLK_MAX), GFP_KERNEL);
-+	if (!clk_data)
-+		return -ENOMEM;
-+	clk_data->num = SL2610_CLK_MAX;
-+	hws = clk_data->hws;
-+
-+	/* sysplls */
-+	ret = sl2610_pll_register(dev, base + SYSPLL0_OFFSET,
-+				  clk_names[SYSPLL0_OUT], clk_names[SYSPLL0_OUTF]);
-+	if (ret)
-+		return ret;
-+	ret = sl2610_pll_register(dev, base + SYSPLL1_OFFSET,
-+				  clk_names[SYSPLL1_OUT], clk_names[SYSPLL1_OUTF]);
-+	if (ret)
-+		return ret;
-+
-+	/* normal clocks */
-+	for (n = 0; n < ARRAY_SIZE(sl2610_descs); n++) {
-+		const struct sl_clk_desc *cd = &sl2610_descs[n];
-+
-+		id = cd->id;
-+		if (id == CLK_GE0_PTP_REF || id == CLK_GE1_PTP_REF) {
-+			parent_names = ge_ptp_refclk_parent_names;
-+			num_parents = ARRAY_SIZE(ge_ptp_refclk_parent_names);
-+		} else {
-+			parent_names = default_parent_names;
-+			num_parents = ARRAY_SIZE(default_parent_names);
-+		}
-+		hws[id] = sl_clk_register(dev, base + cd->offset, cd->name,
-+					  parent_names, num_parents, cd->flags, &lock);
-+		if (IS_ERR(hws[id]))
-+			return PTR_ERR(hws[id]);
-+	}
-+
-+	/* gate clocks */
-+	for (n = 0; n < ARRAY_SIZE(sl2610_gates); n++) {
-+		const struct sl_gateclk_desc *gd = &sl2610_gates[n];
-+
-+		id = gd->id;
-+		hws[id] = devm_clk_hw_register_gate(dev, gd->name, gd->parent_name,
-+						    gd->flags, base + REG_CLKENABLE,
-+						    gd->bit_idx, 0, &gate_lock);
-+		if (IS_ERR(hws[id]))
-+			return PTR_ERR(hws[id]);
-+	}
-+
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
-+}
-+
-+static int sl2610_cpu_clk_setup(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device_node *parent_np = dev->parent->of_node;
-+	struct clk_hw_onecell_data *clk_data;
-+	struct clk_hw **hws;
-+	void __iomem *base;
-+	int ret;
-+
-+	base = devm_of_iomap(dev, parent_np, 0, NULL);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, SL2610_CPU_CLK_MAX), GFP_KERNEL);
-+	if (!clk_data)
-+		return -ENOMEM;
-+	clk_data->num = SL2610_CPU_CLK_MAX;
-+	hws = clk_data->hws;
-+
-+	/* cpupll */
-+	ret = sl2610_pll_register(dev, base + CPUPLL_OFFSET,
-+				  clk_names[CPUPLL_OUT], clk_names[CPUPLL_OUTF]);
-+	if (ret)
-+		return ret;
-+
-+	/* TODO: support cpupll bypass */
-+	hws[CLK_CPU0] =
-+		devm_clk_hw_register_fixed_factor(dev, "cpu0", clk_names[CPUPLL_OUTF], 0, 1, 1);
-+	if (IS_ERR(hws[CLK_CPU0]))
-+		return PTR_ERR(hws[CLK_CPU0]);
-+	hws[CLK_CPU1] =
-+		devm_clk_hw_register_fixed_factor(dev, "cpu1", clk_names[CPUPLL_OUTF], 0, 1, 1);
-+	if (IS_ERR(hws[CLK_CPU1]))
-+		return PTR_ERR(hws[CLK_CPU1]);
-+	hws[CLK_DSU] =
-+		devm_clk_hw_register_fixed_factor(dev, "dsu", clk_names[CPUPLL_OUT], 0, 1, 1);
-+	if (IS_ERR(hws[CLK_DSU]))
-+		return PTR_ERR(hws[CLK_DSU]);
-+
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
-+}
-+
-+static int sl2610_aio_clk_setup(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device_node *parent_np = dev->parent->of_node;
-+	void __iomem *base;
-+	int ret;
-+
-+	base = devm_of_iomap(dev, parent_np, 0, NULL);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	/* aplls */
-+	ret = sl2610_pll_register(dev, base + APLL0_OFFSET,
-+				  clk_names[APLL0_OUT], clk_names[APLL0_OUTF]);
-+	if (ret)
-+		return ret;
-+	ret = sl2610_pll_register(dev, base + APLL1_OFFSET,
-+				  clk_names[APLL1_OUT], clk_names[APLL1_OUTF]);
-+	if (ret)
-+		return ret;
-+
-+	/* TODO aio clks */
-+
-+	return 0;
-+}
-+
-+static const struct sl_sysmgr_fixedclk_desc sl2610_sysmgr_fixeds[] = {
-+	{ "clk_mcu_ref",	CLK_MCU_REF,	25000000 },
-+	{ "clk_mcu_pll",	CLK_MCU_PLL,	400000000 },
-+	{ "clk_mcu_io_pll",	CLK_MCU_IO_PLL,	300000000 },
-+	{ "clk_mcu_apb",	CLK_MCU_APB,	100000000 },
-+	{ "clk_mcu_axi",	CLK_MCU_AXI,	200000000 },
-+};
-+
-+static const struct sl_sysmgr_gateclk_desc sl2610_sysmgr_gates[] = {
-+	{ "clk_cfg_uart0",	"clk_mcu_apb",	CLK_CFG_UART0,	0 },
-+	{ "clk_ser_uart0",	"clk_mcu_ref",	CLK_SER_UART0,	1 },
-+	{ "clk_cfg_uart1",	"clk_mcu_apb",	CLK_CFG_UART1,	2 },
-+	{ "clk_cfg_uart2",	"clk_mcu_apb",	CLK_CFG_UART2,	3 },
-+	{ "clk_cfg_uart3",	"clk_mcu_apb",	CLK_CFG_UART3,	4 },
-+	{ "clk_cfg_gpio",	"clk_mcu_apb",	CLK_CFG_GPIO,	5 },
-+	{ "clk_cfg_i2cm0",	"clk_mcu_apb",	CLK_CFG_I2CM0,	6 },
-+	{ "clk_cfg_i2cm1",	"clk_mcu_apb",	CLK_CFG_I2CM1,	7 },
-+	{ "clk_cfg_spim",	"clk_mcu_apb",	CLK_CFG_SPIM,	8 },
-+	{ "clk_cfg_spis",	"clk_mcu_apb",	CLK_CFG_SPIS,	9 },
-+	{ "clk_cfg_i3c",	"clk_mcu_apb",	CLK_CFG_I3C,	10 },
-+	{ "clk_cfg_xspi",	"clk_mcu_apb",	CLK_CFG_XSPI,	11 },
-+	{ "clk_axi_xspi",	"clk_mcu_axi",	CLK_AXI_XSPI,	12 },
-+	{ "clk_cfg_pvt",	"clk_mcu_apb",	CLK_CFG_PVT,	13 },
-+	{ "clk_cfg_adc",	"clk_mcu_apb",	CLK_CFG_ADC,	14 },
-+	{ "clk_cfg_pwm",	"clk_mcu_apb",	CLK_CFG_PWM,	15 },
-+	{ "clk_bus_can0",	"clk_mcu_axi",	CLK_BUS_CAN0,	16 },
-+	{ "clk_bus_can1",	"clk_mcu_axi",	CLK_BUS_CAN1,	17 },
-+	{ "clk_cfg_pdm",	"clk_mcu_apb",	CLK_CFG_PDM,	18 },
-+};
-+
-+static const struct sl_sysmgr_clk_desc sl2610_sysmgr_clks[] = {
-+	{ "clk_ser_uart1",	"clk_mcu_pll",	CLK_SER_UART1,	0x604,	4 },
-+	{ "clk_ser_uart2",	"clk_mcu_pll",	CLK_SER_UART2,	0x608,	4 },
-+	{ "clk_ser_uart3",	"clk_mcu_pll",	CLK_SER_UART3,	0x60c,	4 },
-+	{ "clk_deb_gpio",	"clk_mcu_pll",	CLK_DEB_GPIO,	0x610,	4 },
-+	{ "clk_ser_i2cm0",	"clk_mcu_pll",	CLK_SER_I2CM0,	0x614,	4 },
-+	{ "clk_ser_i2cm1",	"clk_mcu_pll",	CLK_SER_I2CM1,	0x618,	4 },
-+	{ "clk_ser_spim",	"clk_mcu_pll",	CLK_SER_SPIM,	0x61c,	4 },
-+	{ "clk_ser_spis",	"clk_mcu_pll",	CLK_SER_SPIS,	0x620,	4 },
-+	{ "clk_ser_i3c",	"clk_mcu_pll",	CLK_SER_I3C,	0x624,	4 },
-+	{ "clk_ser_xspi",	"clk_mcu_io_pll", CLK_SER_XSPI,	0x628,	4 },
-+	{ "clk_hs_pvt",		"clk_mcu_pll",	CLK_HS_PVT,	0x62c,	4 },
-+	{ "clk_core_adc",	"clk_mcu_pll",	CLK_CORE_ADC,	0x630,	8 },
-+	{ "clk_ser_pwm",	"clk_mcu_pll",	CLK_SER_PWM,	0x634,	4 },
-+	{ "clk_ser_can0",	"clk_mcu_pll",	CLK_SER_CAN0,	0x638,	4 },
-+	{ "clk_ser_can1",	"clk_mcu_pll",	CLK_SER_CAN1,	0x63c,	4 },
-+	{ "clk_ser_pdm",	"clk_mcu_pll",	CLK_SER_PDM,	0x640,	8 },
-+	{ "clk_ref_calib",	"clk_mcu_pll",	CLK_REF_CALIB,	0x644,	8 },
-+};
-+
-+static int sl2610_sysmgr_clk_setup(struct platform_device *pdev)
-+{
-+	return sl_sysmgr_clk_setup(pdev, sl2610_sysmgr_fixeds, ARRAY_SIZE(sl2610_sysmgr_fixeds),
-+				   sl2610_sysmgr_gates, ARRAY_SIZE(sl2610_sysmgr_gates),
-+				   CLK_GATE_CTRL0,
-+				   sl2610_sysmgr_clks, ARRAY_SIZE(sl2610_sysmgr_clks));
-+}
-+
-+static const struct platform_device_id sl2610_clks_ids[] = {
-+	{ "sl2610-soc-clk", (kernel_ulong_t)sl2610_soc_clk_setup },
-+	{ "sl2610-cpu-clk", (kernel_ulong_t)sl2610_cpu_clk_setup },
-+	{ "sl2610-avio-clk", (kernel_ulong_t)sl2610_aio_clk_setup },
-+	{ "sl2610-mcu-clk", (kernel_ulong_t)sl2610_sysmgr_clk_setup },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, sl2610_clks_ids);
-+
-+static int sl2610_clks_probe(struct platform_device *pdev)
-+{
-+	int (*clk_setup)(struct platform_device *pdev);
-+
-+	clk_setup = (void *)platform_get_device_id(pdev)->driver_data;
-+
-+	return clk_setup(pdev);
-+}
-+
-+static struct platform_driver sl2610_clks_driver = {
-+	.probe = sl2610_clks_probe,
-+	.id_table = sl2610_clks_ids,
-+	.driver = {
-+		.name = "sl2610-clk",
-+	},
-+};
-+module_platform_driver(sl2610_clks_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics SL2610 clock driver");
-diff --git a/drivers/clk/berlin/sl2610-pll.c b/drivers/clk/berlin/sl2610-pll.c
-new file mode 100644
-index 000000000000..62c5d2d19c36
---- /dev/null
-+++ b/drivers/clk/berlin/sl2610-pll.c
-@@ -0,0 +1,145 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2019-2021 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/clk-provider.h>
-+#include <linux/clk.h>
-+#include <linux/container_of.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/math64.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_clk.h>
-+#include <linux/platform_device.h>
-+#include <linux/slab.h>
-+
-+#include "sl2610-pll.h"
-+
-+#define FRAC_BITS		24
-+
-+#define CTRLC			0x08
-+#define DIVR_MASK		GENMASK(8, 0)
-+#define CTRLD			0x0c
-+#define DIVF_MASK		GENMASK(8, 0)
-+#define CTRLE			0x10
-+#define DIVFF_MASK		GENMASK(23, 0)
-+#define CTRLF			0x14
-+#define DIVQ_MASK		GENMASK(4, 0)
-+#define CTRLG			0x18
-+#define DIVQF_MASK		GENMASK(2, 0)
-+
-+#define SL2610_APLL
-+struct sl2610_pll {
-+	void __iomem *ctrl;
-+	struct clk_hw pllout;
-+	struct clk_hw plloutf;
-+};
-+
-+#define to_pllout(_hw) container_of(_hw, struct sl2610_pll, pllout)
-+#define to_plloutf(_hw) container_of(_hw, struct sl2610_pll, plloutf)
-+
-+static unsigned long sl2610_pll_recalc_rate(struct sl2610_pll *pll,
-+					    unsigned long parent_rate, bool fractional_output)
-+{
-+	u32 dm, dn, frac, dp;
-+	u64 rate;
-+
-+	dm = (readl_relaxed(pll->ctrl + CTRLC) & DIVR_MASK) + 1;
-+	dn = (readl_relaxed(pll->ctrl + CTRLD) & DIVF_MASK) + 1;
-+	frac = readl_relaxed(pll->ctrl + CTRLE) & DIVFF_MASK;
-+
-+	if (fractional_output)
-+		dp = (readl_relaxed(pll->ctrl + CTRLG) & DIVQF_MASK) + 1;
-+	else
-+		dp = ((readl_relaxed(pll->ctrl + CTRLF) & DIVQ_MASK) + 1) * 2;
-+
-+	rate = (u64)parent_rate * dn;
-+	rate += ((u64)parent_rate * frac + BIT_ULL(FRAC_BITS - 1)) >> FRAC_BITS;
-+	rate = DIV_ROUND_CLOSEST_ULL(rate * 4, dm * dp);
-+
-+	return rate;
-+}
-+
-+static unsigned long sl2610_pllout_recalc_rate(struct clk_hw *hw,
-+					       unsigned long parent_rate)
-+{
-+	return sl2610_pll_recalc_rate(to_pllout(hw), parent_rate, false);
-+}
-+
-+static unsigned long sl2610_plloutf_recalc_rate(struct clk_hw *hw,
-+						unsigned long parent_rate)
-+{
-+	return sl2610_pll_recalc_rate(to_plloutf(hw), parent_rate, true);
-+}
-+
-+static const struct clk_ops sl2610_pllout_ops = {
-+	.recalc_rate = sl2610_pllout_recalc_rate,
-+};
-+
-+static const struct clk_ops sl2610_plloutf_ops = {
-+	.recalc_rate = sl2610_plloutf_recalc_rate,
-+};
-+
-+static void sl2610_pll_put_clk(void *data)
-+{
-+	clk_put(data);
-+}
-+
-+int sl2610_pll_register(struct device *dev, void __iomem *ctrl,
-+			const char *out, const char *outf)
-+{
-+	struct device_node *np = dev->parent->of_node;
-+	struct clk_parent_data parent = {};
-+	struct clk_init_data init = {};
-+	struct sl2610_pll *pll;
-+	struct clk *input;
-+	int ret;
-+
-+	if (!dev || !ctrl || !out || !outf)
-+		return -EINVAL;
-+
-+	input = of_clk_get(np, 0);
-+	if (IS_ERR(input))
-+		return dev_err_probe(dev, PTR_ERR(input),
-+				     "failed to get PLL reference clock\n");
-+	parent.hw = __clk_get_hw(input);
-+	ret = devm_add_action_or_reset(dev, sl2610_pll_put_clk, input);
-+	if (ret)
-+		return ret;
-+
-+	pll = devm_kzalloc(dev, sizeof(*pll), GFP_KERNEL);
-+	if (!pll)
-+		return -ENOMEM;
-+	pll->ctrl = ctrl;
-+
-+	init.name = out;
-+	init.ops = &sl2610_pllout_ops;
-+	init.parent_data = &parent;
-+	init.num_parents = 1;
-+	init.flags = CLK_GET_RATE_NOCACHE;
-+	pll->pllout.init = &init;
-+
-+	ret = devm_clk_hw_register(dev, &pll->pllout);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to register pllout\n");
-+
-+	init.name = outf;
-+	init.ops = &sl2610_plloutf_ops;
-+	pll->plloutf.init = &init;
-+
-+	ret = devm_clk_hw_register(dev, &pll->plloutf);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to register plloutf\n");
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(sl2610_pll_register);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Synaptics SL2610 PLL clock driver");
-diff --git a/drivers/clk/berlin/sl2610-pll.h b/drivers/clk/berlin/sl2610-pll.h
-new file mode 100644
-index 000000000000..b61a93b28610
---- /dev/null
-+++ b/drivers/clk/berlin/sl2610-pll.h
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef __SL2610_PLL_H
-+#define __SL2610_PLL_H
-+
-+#include <linux/io.h>
-+
-+struct clk_hw_onecell_data;
-+struct device;
-+struct device_node;
-+
-+int sl2610_pll_register(struct device *dev, void __iomem *ctrl,
-+			const char *out, const char *outf);
-+
-+#endif /* __SL2610_PLL_H */
+SEV-SNP guest with 19 GiB of memory, memory left unaccepted after boot,
+before and after this change:
+
+             before      after
+  4 vCPUs    3.1 GiB     14.7 GiB
+ 64 vCPUs    2.8 GiB     13.9 GiB
+
+This also reduces the boot time of the guest.
+
+Pankaj Gupta (2):
+  mm/page_alloc: rename cond_accept_memory() to accept_memory_to_wmark()
+  mm/page_alloc: do not accept memory proactively before watermarks are
+    set
+
+ mm/page_alloc.c | 59 +++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 42 insertions(+), 17 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.55.0
+2.34.1
 
