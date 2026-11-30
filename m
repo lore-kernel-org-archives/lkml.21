@@ -1,61 +1,149 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055254;
-	b=XYerTnHzdzTxVm9klCpNhAiJs2qGHFkaC9QjuPlREgVNoQGvNnM7Xj24FqYbwLfhRCni
-	 3RT+O22+74AbhyUQX/N/1zCspFDyr4CShk8l7DqLetYwZsRPnlFoVyBcMyvt3GNcKeonZ
-	 UZTZchvAMT04f+jLoIgf+DIqHNfei6y5OmTZk1h24nCpmVzl6I88aVuWyvhYAyR5DX5tx
-	 Axo7uATzb+1/pcjsPuyFgzBcdTjP2/aGE7OdmdZVFIXv+Ulic51luUBdGavNgiIu5yITK
-	 3bdBKHuOTfE8IA6YgNY0PMvAQbnkQUfEzn4bK9sA0+rLkp3br6EJ1J5jL2/v11PgX8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055254;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sH+boAF0N3rRlhqNd7SzQ2r1LAyh5ICwI52uPjTjuAA=;
-	b=W5YD9eKZ63D9FdfsFtyOdVSflVsL+zWymhwQOovxIcasVOjCibFwDJ8LOzQBei05yKAi
-	 7A/FTnuXAPS48rhOTWNLtYZb+IgSJXCF+A2AednGZhM5ZVt16+T0nUePhlrKxxucAs4gv
-	 yoovBj12vtlIWD2fLmdP1n2yWKAqEomx5opxx7fba/ybu/iUsA+7DlQAmhAGU9t6rrtH7
-	 J9hqof5fsfHIxNPSLaWzKKMXpNY56kQfkGf3hF2GeSUGMN+FZht7vMLd9I/SnCBDk/1Km
-	 qWYklwc0eZ2ghtuZThVv9tQ7SCrctQbGESDgnm0Ygeh7q2MzK3aNFxJTWlFFNLSTncA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQeFXX6J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.29
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796055280;
+	b=SSj9DupjhKpAori0oT2kswivT/8KaxdPGNOeK7Q332zV/aTvIHR9MQzRGaMk/KFh0udI
+	 EZBRy1TrKtUegQ/jg02n8aouyDxSeNwB7CpAKu5EANiAUVzenFUIpSTP/EmUiNk/gq61E
+	 r06h2z+m8sge+LvG6yPyX4iQbI0CA7nkvy+TYKzrWnyYKuxHn7hmKlyltMD0rYRWLsSVu
+	 EsVU9fvop7vA97a9OPZnDshPkR3mJs5kmP2+T82GwpdAI3hOuq+DvS7XmkpU17VwuO4qB
+	 Gr2GwZ59QwGY980VA4w7AQPUvbjlnyNaYs3Djg89EBBnwdHTevrA+nffghX+7n5ud5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055280;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MtpA0ctc3fH7gWYT2ECFzrHF9szeCW4W3ysvgi1Q+i4=;
+	b=MFpoRhvDzD9kJ8K2kE3sXr6ruo4t3yWY8gd1wuEcW4MzqaBYxBGd9mLe5yO2MTNUQhf3
+	 kNXWvO3VGhcPXRjYyN/Mx7KmBZUJi3dDc3+B7mKFrlFycZytZ0y7GqrJOiUXQRMPTeHut
+	 s0LzOH22LdypNqmaRxX0ST0KWruJ3AaNEuzTZf/+qWoZ2UrInbNwgm2ufdPkOX51vM7wJ
+	 0s//Yn0aWUTtTsw6V5T0O2aURaCps3dp+h9FmmMF3kY4oiFrxQESA9Kpc1EtPy7nTLXFU
+	 WOeEu2P2/V2XZeMEnOrMy1NQP2KbcLTbHFEP5z5FB1k6lv2gCPKqpKRIKKMrziYvEIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=cEFHaTnC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.29
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azolkn19011029.outbound.protection.outlook.com [52.103.12.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DCE606A31C;
-	Mon, 30 Nov 2026 16:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DA3606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:14:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48DA3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQeFXX6J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C0C1F00896;
-	Mon, 30 Nov 2026 16:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055253;
-	bh=sH+boAF0N3rRlhqNd7SzQ2r1LAyh5ICwI52uPjTjuAA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gQeFXX6JqlWub+Z7oijbeldSa1LHe0MBvt/4YL5f9rz0dvam4N6Nm5wTdL2Vbco+y
-	 lEY8Vu+CrQFuksiOXjlb9ViI8eb90AIE4B3G6ThyPo6XZYtY3ku3dj7bLDBac6QDgu
-	 H+MsOO8E4ZbBSvpT7KoQZ3Dx0MNsjLG75DAzU6WP+R54CTS3vMEgXl2SxySA0A0Hqp
-	 jMD4cdjl1uT2hojPrNiVT4oLZFLBQiz+U4A8wIAoUksuCU+XtnyC6HMGNA4v6caRGI
-	 8OGt1Yoa42SpD8wxbWaokmkIhwaQXgs6ODyiz/V6PjsPWYKd6FXuZa8XPVgM03c/hn
-	 LzrEY4U3u6m9w==
-Subject: Re: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie
- request sockets
-From: netdev-bot+sashiko@kernel.org
-To: bestswngs@gmail.com
-Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- xmei5@asu.edu, co+685321905e91e206@bugs.sh
-Date: Mon, 30 Nov 2026 16:14:12 +0000
-Message-ID: <179605525205.3146.8322072085993490126@kernel.org>
-In-Reply-To: <20261129161228.4185092-2-bestswngs@gmail.com>
-References: <20261129161228.4185092-2-bestswngs@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=cEFHaTnC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=X0wkIAoRlZFngWVq05nsfEj/i+sLy7Ke08eGGz+ZEBv+1agZWG298ystaSu78Z8moMy1zcuFR0eYXLbfdRzlkpyN8O67tkbjo6VdqIlpXPyewyD3OQchKkbJ4nJXK4sJDPsazdpNsr/hqYt0ns3v9qJ5Te2aiDEjqR76e2PRbCl9ZhYxsjfpGabfUTfbX+SumMiqyG8TSdaukm9N1ZzWA/fQiFp4ARDU56TAHKAU/tN+/OuynjpNImx6x66avHb5adHfmhsMZ6tKeL1yRXiIUmVoOX+R+5xLmtLWRDoqp4VRFiVTQBX8dlJcxLp/o0NpQzlEva0houcc6QRnRQWI1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=MtpA0ctc3fH7gWYT2ECFzrHF9szeCW4W3ysvgi1Q+i4=;
+ b=UNwf8moBXYzKaD15H6B+xn5s1m12supikDXg2WS1dYvsJzQo8psStDv/NVBEXcErpuZKnB5cVOrUQuLGwu9CaEZgfPIOxU5ReomtGdtVPUUD0SX1NWdkptgIRfVKn7AbYi1dwW5CC/aE1rHsAc6CmfD8qrSMmakKyvS03Iku2pgnjZgySRNPsuGJXqFsnX1lm+qVbCBgE2goe9bcMYOdP12ZKPWN8EaVUeifa7tiBmpVULmPY/1Rda0g30oIAFnbhIu343svUTQtRibXdnZfEcBtK77+1AA6j+kua6s+N8PdM4mSRLSazoZ8SSRhb32mtSU6oaEZkzMXJsatst6MfQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MtpA0ctc3fH7gWYT2ECFzrHF9szeCW4W3ysvgi1Q+i4=;
+ b=cEFHaTnCgMQ0DvngM389ST7LjHXp3eTLlNNguR2TwSek2kolv/QFa9XMctI0OCRowOvRHLeIUSXkHtRRVsJ9u+iSU1zyUXVzvp03O3XI9rD4SzAZD5VnMg4qorR0C19gacpFHPfRFKt2zBvz2d/YHHYQpCLyZi6aoiWzEAxsv9xfOZio2LVdbvakvt+0SuHgz20DewlVP+zTs6ZpjuseR4qreysgFwBZYXMgSRNZMTpSpmAG3LzOA3N4Du0LAjNuoA0hcHsiN38P3psSPsa7eImkgy4qTnmx4qXUKzw43FKIxWGIJrprpyoDN7qPCcBZMQLCK3xt99M1b7IQ+DGnGQ==
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
+ by DS7PR05MB7495.namprd05.prod.outlook.com (2603:10b6:5:2d1::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 16:14:38 +0000
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 16:14:37 +0000
+From: Yingjie Wang <x-professor@outlook.com>
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski
+	<bmarzins@redhat.com>
+CC: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Damien Le Moal
+	<dlemoal@kernel.org>, Hannes Reinecke <hare@suse.de>, Dan Carpenter
+	<error27@gmail.com>, Yingjie Wang <x-professor@outlook.com>
+Subject: [PATCH 0/3] dm zoned: fix metadata recovery and a tertiary superblock
+ crash
+Thread-Topic: [PATCH 0/3] dm zoned: fix metadata recovery and a tertiary
+ superblock crash
+Thread-Index: AQHdgOXlsLd/tK6hsUGKY0daMWwyDA==
+Date: Mon, 30 Nov 2026 16:14:37 +0000
+Message-ID: <20261130161425.3535695-1-x-professor@outlook.com>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|DS7PR05MB7495:EE_
+x-ms-office365-filtering-correlation-id: d2630141-589b-4088-d526-08df4efd07d5
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24121999003|22091999003|12121999013|15080799012|24021099003|25010399006|19110799012|8062599012|8022599003|38102599003|8060799015|31061999003|3412199025|440099028|102099032|12091999003|3071699003|26121999007|30101999006|1710799026;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?4S8fzP/GyzWhF+Z3Qsq/60TDtOf3EPrLKXdA6TswhHvxjxNmVHa4slLOEH?=
+ =?iso-8859-1?Q?mh4FDNv3l/O5Zz0NVTx+IuUDkPYUE5ffvUPXnbdEIAm1KtxvwHNS5Pi7Wq?=
+ =?iso-8859-1?Q?jlyAO5ygA3QtEg7D4K5N3P/wXFq4k86zyF0jFx1fZKOP78yCp3pAa7Filq?=
+ =?iso-8859-1?Q?UP/RC8C4nfqcEc0xPtr3RPKYthV07rZ9xtlEFOLImK+Q4E1HzERGcu3RLF?=
+ =?iso-8859-1?Q?6EVQgi8drVuiWqAKlQvviLHzo5lG6ia3LF80psj9rLQqWxxosmPP3Jreo5?=
+ =?iso-8859-1?Q?GXvbkNVb0XW+hqpwPc480DpiHQmj622PjHTaC+Xzxl7zIN5zXWLv4JKKFh?=
+ =?iso-8859-1?Q?jkH+myG89a4EH6PZ/ML0CGqxWxfLjllSnCV1Fr8sUIYK/B9oV9ywrqE2sn?=
+ =?iso-8859-1?Q?K/asA7F/83JKWcbqj2/elMawXoEUxqYNa8l5olLUxEz31dxJpfLeWsO7j+?=
+ =?iso-8859-1?Q?ja1WesSuy6Vp/wDuCQyODx4pdptUnFuPfGs9t9GEu16t9tXfH/Ad3dqq2e?=
+ =?iso-8859-1?Q?xn4mx0k/6hxIzFYT0hTwkJ3XV+UZeE3L7UFAaAdoH3INdDsSW1bhmMOUqy?=
+ =?iso-8859-1?Q?gwVtXtg/SgebxzXuPC7k0Hi6lOjRapsQOLq1AJb5awbOP56kfl76DGNA5A?=
+ =?iso-8859-1?Q?1TjKKlWWqc3EI4H0CNXH0Lwy3sq3TWNpOtdE18zHIaB15Ev+oBP2wF/4lO?=
+ =?iso-8859-1?Q?vhm3FNnW+FLq9kvYUHrH1ad8GQhU+fiSXuElOIQczklhyotiMHs8KfDSpY?=
+ =?iso-8859-1?Q?IK4bEm8pVY57JKSq5VjwJhXDzI6NUt9mtPn5pAcno3jKk8OZR+bH2whj/w?=
+ =?iso-8859-1?Q?jB2bSlk9mp+Jacv5GmUz4Yx49DyqH8Hb5bc3TN/B+JZsNCI93ia6Rk08g7?=
+ =?iso-8859-1?Q?sAhw76zF190qAnh9xqcFaJ4rplgc9YrlFtm1pJUSnJkF88KVbe4Ezx+IZW?=
+ =?iso-8859-1?Q?J/+7Qs6USgSZuSYmlce5/c50Zl+bCad2ag9FnX7ZTFaAuF2wp2/NsENUxi?=
+ =?iso-8859-1?Q?kAP2gKNRrvUZZ6cvS6vKXEtP58bO8jQfqf370Gn6RkU6LTfvfHFuuZlbKT?=
+ =?iso-8859-1?Q?JX8RvNd+UQQNXs7jJqsoYD6S7mHPB09vy243CS0Qfq1EKJqoSoSA2qMvGa?=
+ =?iso-8859-1?Q?cu9w15E9L4JcEPBCLIUPRMaITpmAD+/XmTc77czqh0xQpB5NnatQieJA0i?=
+ =?iso-8859-1?Q?4uhzD15QFRDWM1LFSzw7mpR8uahsqGMoszQZv8DukarJWtn0EJ1z09uy?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?Aj85nZMvwb1e0aUBYd8duBkf8QGrCjWUS8LoduKl5DylBBL0u/YifORpZv?=
+ =?iso-8859-1?Q?ToK0pfa3S1LBBaNuMcnJBh8Yk+mxDSYbCqbdA3O5enuQJ4sueYFIZPAfO/?=
+ =?iso-8859-1?Q?J0reDxktHTsYQ5QypMGuLKPUvYO+JcADsO2ZSLvi9HJaHOiiXeZjudsUx1?=
+ =?iso-8859-1?Q?XCWW7/BiCgfakLkaV4HXp+pCMMq6jePdqf8zLTF+epoxZcI+Tb8f/DR04Z?=
+ =?iso-8859-1?Q?KsTK0MQ6GXFpS10cGzfNaAU4Kj9gi7DLem3Y04PxuGD/I2GWlvWgXEUYAZ?=
+ =?iso-8859-1?Q?LxOtyvH2nF3kTWBB9sqC/y/cDBs/sf48zW69xCVqgmqobvI6mYTdnI9UTQ?=
+ =?iso-8859-1?Q?XGUK6rwWMSM9jInVWFMFLaqB9Hvzjw0zNeowDqYrpLHI8LFiAEYnoD6Ogi?=
+ =?iso-8859-1?Q?sv1uJz2wsydhE3CTuJgY4gvjL8f38XY5BqWwgodT1HmXS9ZVpn5uQM9Z74?=
+ =?iso-8859-1?Q?lgB5BG6H57fYGFDiKGVdpCXFWvzpjj9UWRulOVD/RC7NP0elfwnIe+fxqy?=
+ =?iso-8859-1?Q?puJ9FDtJxRsCCsClP3MgybbF8fwzYrfufJztl75vWeDqow+7EAhYjA/9qw?=
+ =?iso-8859-1?Q?aHYIa33aIjzHqcIGhYwfllwNg5SLFUQmQf1t6wtvBaOrNZZSQ7a09QiUNC?=
+ =?iso-8859-1?Q?tYjQrTlieVdKWVGXN91FCAcQGm3SQ8oXMf+DjjIEmXpKicYLQj/SjXO6ot?=
+ =?iso-8859-1?Q?Z8uce+4Fg6pdxeDrAujXmcDkVdolsr/4dzAvkicASbovZUtgy836bVhDBs?=
+ =?iso-8859-1?Q?3fQBcO6vfb88b3tN2m08qWj3j6d2mOrcderWilQaQwAXeWFLDiLyj+XgbM?=
+ =?iso-8859-1?Q?kkpGnoPqf28E4t5vg3mldBPd4Zst+2QuG4Fq57piWITheVAPocxVRIHayw?=
+ =?iso-8859-1?Q?KmDpF7VoSDkRb0mef2idqpgTJGaTITeex1huzGfU1zO5XM6UI2dQLuYVQI?=
+ =?iso-8859-1?Q?IP/+ykSrc4v93lPktHYIKjEh3ji4DqfYrTlzlFMIm07jr4vyaufBzGI3aU?=
+ =?iso-8859-1?Q?HxI+08n9sDapk4r2wF1pDRuKlmPddihACK1pzTFmQV8GIFOdx1j0tM70Ms?=
+ =?iso-8859-1?Q?LpTN/iPknQMw5ivDImj6l43+Gy5CaTccKAw643cXoS1GR+EhFWypbE39af?=
+ =?iso-8859-1?Q?HHSnqrQzrsx0JW38FMmC4eREAvdGVhH0H10nnCOj4SspGKXhMRbkGlygt/?=
+ =?iso-8859-1?Q?y99ZWtw7KvBy2RTP9qVtuRI9tQlKqGsDt/QiH8jpwLCU44Z2FVzpri+ASu?=
+ =?iso-8859-1?Q?6XpggUioVMOWhsKzQ6F5jyZbzKc2CMWt2FwUwtIuWPioaHDTxM6HKrI7Fh?=
+ =?iso-8859-1?Q?oMtOVAlOMuOmk/oPq0AUpZVOD1QQ+AZWL5R/lDwhzxZsNfmacCFA5RER4k?=
+ =?iso-8859-1?Q?KTbFpWr3/SMEmWJDfs5fJbuYu7mQG0B11+yQLpX2YI9CkNT5cRWhYYm5xx?=
+ =?iso-8859-1?Q?Qmg32P5TXdZ+D2Nu?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,132 +153,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: d2630141-589b-4088-d526-08df4efd07d5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 16:14:37.4733
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR05MB7495
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In net/netfilter/nf_queue.c, __nf_queue() now returns
-  -ENOTCONN for every prefetched TCP_NEW_SYN_RECV socket with refcnt 0,…
-- [Medium] The commit message says only that nf_queue() 'drops the skb',
-  and argues this beats skb_orphan() because skb_orphan() would cause a…
-
---
-
-netfilter: nf_queue: do not queue BPF syncookie request sockets
-
-This patch makes __nf_queue() reject skbs that carry a prefetched,
-unrefcounted TCP_NEW_SYN_RECV request socket, the kind created by
-bpf_sk_assign_tcp_reqsk(). It returns -ENOTCONN so that nf_queue() drops
-the skb. The goal is to stop the skb from outliving the ingress RCU
-section while req->rsk_listener is not pinned.
-
-> diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
-> index bd603e3a99a59..54d902169065e 100644
-> --- a/net/netfilter/nf_queue.c
-> +++ b/net/netfilter/nf_queue.c
-> @@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
->  	if (skb_sk_is_prefetched(skb)) {
->  		struct sock *sk = skb->sk;
->  
-> +		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
-> +		    !refcount_read(&sk->sk_refcnt))
-> +			return -ENOTCONN;
-> +
-
-[Severity: Medium]
-Does this early return also drop packets that nfnetlink_queue would have
-passed through in the same RCU section?
-
-The check runs before qh->outfn(), so nfnetlink_queue never sees these
-skbs. Two configurations look affected.
-
-The first is --queue-bypass with no daemon bound to the queue.
-nfqnl_enqueue_packet() used to return -ESRCH here:
-
-net/netfilter/nfnetlink_queue.c:nfqnl_enqueue_packet() {
-    ...
-	queue = instance_lookup(q, queuenum);
-	if (!queue)
-		return -ESRCH;
-    ...
-}
-
-nf_queue() treats only that case as a bypass:
-
-net/netfilter/nf_queue.c:nf_queue() {
-    ...
-	if (ret < 0) {
-		if (ret == -ESRCH &&
-		    (verdict & NF_VERDICT_FLAG_QUEUE_BYPASS))
-			return 1;
-		kfree_skb(skb);
-	}
-    ...
-}
-
-The second is NFQA_CFG_F_FAIL_OPEN when the queue is full or the unicast
-fails. In that case __nfqnl_enqueue_packet() reinjects synchronously:
-
-	if (failopen)
-		nfqnl_reinject(entry, NF_ACCEPT);
-
-In both cases the skb stayed inside the current RCU read-side section, so
-the stale req->rsk_listener could not be hit.
-
-With this patch __nf_queue() returns -ENOTCONN, which nf_queue() does not
-treat as a bypass, so it calls kfree_skb(). Will BPF SYN cookie ACKs then
-be silently dropped in exactly the setups that are configured to fail
-open?
-
-[Severity: Medium]
-Does the commit message describe how wide the effect of this check is?
-It says:
-
-  Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
-  __nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
-  nf_queue() drops the skb.
-
-bpf_sk_assign_tcp_reqsk() allocates a new unrefcounted request socket on
-every call:
-
-net/core/filter.c:bpf_sk_assign_tcp_reqsk() {
-    ...
-	req = inet_reqsk_alloc(ops, sk, false);
-    ...
-	req->rsk_listener = sk;
-	req->syncookie = 1;
-    ...
-	skb->sk = req_to_sk(req);
-	skb->destructor = sock_pfree;
-    ...
-}
-
-As a result, every cookie ACK the BPF program validates (including
-retransmissions) matches the new check. If an NFQUEUE verdict applies on
-the ingress path, the packet is dropped, so the client sees an
-established connection that the server never accepts.
-
-Before this patch the combination failed only when the listener closed
-while a packet was queued. After it, bpf_sk_assign_tcp_reqsk() and
-NFQUEUE look like they cannot work together at all.
-
-Could the commit message state this? The other approach, pinning
-req->rsk_listener on struct nf_queue_entry the way the existing
-refcount_inc_not_zero()/sock_edemux handling pins prefetched sockets,
-appears only below the cut line. Would that approach be preferable here,
-since it keeps this combination working?
-
->  		if (!sk_is_refcounted(sk)) {
->  			if (!refcount_inc_not_zero(&sk->sk_refcnt))
->  				return -ENOTCONN;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129161228.4185092-2-bestswngs%40gmail.com
+Patch 1 fixes an invalid free when the tertiary superblock of a zoned=0A=
+device cannot be read.  Dan Carpenter reported it as a double free after=0A=
+an allocation failure.  A read error also triggers it and results in a=0A=
+NULL pointer dereference.=0A=
+=0A=
+Patches 2 and 3 fix the recovery from the secondary superblock.  With=0A=
+some volumes formatted with dmzadm, for example on a 14 TB drive with=0A=
+256 MiB zones, loading the table fails with -EIO if the primary=0A=
+superblock is corrupted, although the secondary one is valid.  Patch 3=0A=
+fixes the search for it.  Patch 2 is needed first, because the recovery=0A=
+writes to the metadata zones before they are checked.=0A=
+=0A=
+Tested with KASAN on null_blk devices, including fault injection and the=0A=
+recovery of volumes formatted with dmzadm.  All of these problems were=0A=
+reproduced without the series and are gone with it.=0A=
+=0A=
+Yingjie Wang (3):=0A=
+  dm zoned: fix invalid free when reading a tertiary superblock fails=0A=
+  dm zoned: check the metadata zones before recovering a metadata set=0A=
+  dm zoned: fix the search for the secondary superblock=0A=
+=0A=
+ drivers/md/dm-zoned-metadata.c | 49 +++++++++++++++++++---------------=0A=
+ 1 file changed, 28 insertions(+), 21 deletions(-)=0A=
+=0A=
+=0A=
+base-commit: 5feb56b402e9827d599b4076da9ad71c374b9ef5=0A=
