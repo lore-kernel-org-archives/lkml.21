@@ -1,84 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796067862;
-	b=wNYF91AMd56uyg6zv79ujRNpYKA5CTt8MS5j79x4SMEn2JPiaDJUzsuGVSxbKhDdNhYV
-	 YCsu+5Gs+0q8N9vAv3JQDjp9fTD2XOL55vQpZVHdj3Nw4Fw4EiexGxa1K9W5jp+NlS8oH
-	 e7nvRuKN5bUYh8whs/0+L5D963gJG0hYXepkJ48D471yjlBkYa7jnC+Ot2CZ5Pmk8ERCQ
-	 K6dV6++IsN9KTfbBAawVKBYiJPSiB0Qr9Lx0UA5/MBKUQtiN715k0Xb8jL+MivlVccHUo
-	 6N+SkwN50AI9zyuV7AxnAMiojPatrgxwenKNsihMBp9cwC1QKCfPEcHQsPyhAjscGvw==
+	t=1796067881;
+	b=4Osv1I3Gp1nALKjEw3mIltpoDWeIx1tDrGxxTwB5riHvnKQtJ2dy6vIjN8+T/dgkggiQ
+	 5R8BU36tuJTudQXOM7lZM6VM1C5iXsuhdSQYjwC6AnOJcyHxEsVfvA25mlmeJX8EUKp/x
+	 ImPz3DxALDw9OtCaSLWeDN3vA/VbLOVvKBotusGhMIDc2L96RDYlvEW1CgAksn9FfGz37
+	 FL8sS5H0skS5MKgLljlbAXl+ulUj/zghyMAqttF5eDTUVpxU6ISgnDH36SPZWaZURZ/Mj
+	 KUYtGcTC6KSi11YFu1tJziLC2xtA3yLRKKVoR6e7eOrhsIXFWdwkfDu+KXXLG4ty3Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer;
-	bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-	b=weoxz4w6nSFQoQWzQipQRlcMErqAuHXdSe1aJcBTgBYg+Xk7Vsa5PCKMZKernegBL+wI
-	 Tm31HZF125TlXkYt9i45CP/cPGtSFa16hkezYJ3QgJe3iDOWNGXHDI49eHTR6rzE0+53v
-	 HMOdLkcOGyCzJSq+SBP8VF6XNUaQkTVuHgUtz3QzAW7DGYYcLir6dy7R9fEyZWKfylSaA
-	 LvMusBCij/BeLh5lkRzgwMvGsACt+d8n3SEeWhLnW1HnK1ogKbyBPKb0/MYlcZH68Ejvl
-	 XcodXSJOkKfmahTkmeU/k/qj9rKWLmYQjaoEwT88IstJM6Hkuu1n74k+bq1Akjsehxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067881;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=gYopIIvaiZdh2LSkDzSVCw4h5KfG++S8HHokZhHbMWo=;
+	b=n0iTKrDOtDwzoiAYjEsk9i+lvx2DWivsmR3UPYTK+A7bsh86VHhzUgesM+tunDhQkxXB
+	 FDJjdJDsam76CtGPfwSLt8AmxGTXMzQVKc2jgeSffxuNwQuhu3wGcBzYadBlLZZoESf6t
+	 B0/nj4BiUjbXqqO+0sFbucHKusqKtydMKdVbzZ9fK0IR9cH12lRn6CDCVXw2I+BC5/Ov4
+	 UOidH42pFWHzMaU8NWOm6I26vfCluoX/DXM60y2WqFZ7YtKZAcwk8PRjcBPdBtmyn/1H3
+	 Qve5vSnB/Pa+IwZx9lx9aKFgAbd8YnB7Tw9hE4ORU0kIxNu3oSUzkrX5GVgCY+Z4yDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=koU4ndb4;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxLcA8vz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F75606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F75606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812A7606A320;
+	Mon, 30 Nov 2026 19:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=koU4ndb4
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92123971d1bso81386726d6.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:44:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796067861; x=1796672661; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-        b=koU4ndb4k+B8k88hd9HhWnGJYV60APqA7+gZIFPfVbTmjnrxB9RPqcPizKeLYD/vtq
-         QiuGajt48M2TGr6ExdcZtKrS6kipWoAfY10GsYhlhcKw08bLaqEaVT0wljhJmivcJlvs
-         vuKJE37tmOxwWp99n4Ikv7zMieBHIuppNRmi6VW32OkV3EikCPd2t9IaTBZ87Dnpm+v8
-         h3kxc4nsmF9j2Yaf/MklA/BdgK6kETnN71eBWFNqefqdzvDUedk+ybmDzDPMBPA7pjUY
-         2FHpnwPcsiWaPn/5fhyk0LFEMxNFb1RHsHkO3AEk971jr9E0//1hxC+MnIgL07W8L4GV
-         NhFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796067861; x=1796672661;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LjtUeufZ+OOYgMivXJ2jZf8z82Ifhlrm+/jjbseXwbI=;
-        b=mH45I8eM5NyGUTPx+nA0WQYRCZYDLlWKR7xUddZOrwyBa0XxrJMsFWtNx/p+sMNJrI
-         qDTznU7mVFCmGZaAvN6n7D5URbZNswjWR+2C68e2b9yEiIwlK4LKLznyGdQQ7g+s0RmI
-         qN8D5LD0y96hDyz1hV9SNiHsTfrkEYBGAw+yb3Z5kbCkS/jUndt8+01IhRCZ+PfPbmqM
-         3ekZuZW6y8tJpKdS/T2J9TkZgXSCxEEjLzVN4qXseAIOWCCnPXRtomFVNyhukpCOYzzg
-         uSGHPHctMFMYi02sQ3oVmrYTS7Z8+/dRPwr8S/JqhUit1WwZVZGXTsXYPGt/f0c7jukf
-         5i8A==
-X-Gm-Message-State: APuU4Z/hVy9jk28AvK9aFT1oiqhmHIAUDpybBD0ZJEbWNn2aYNfB6w5a
-	zYEgMyG9qqNjRe5N4y+UIZu01pldturbsSXRNF5Ba4uyLgNTpaUXY2p1trk9KID+lQ8=
-X-Gm-Gg: AZFdTZflAhUKOO2tSV9Uwb2IaKJrbwsxK33dYhtS2veXFXvhyTX89rxAYhDKvAJxp/m
-	vaWbSxIPTrzfyTDK739juLyQ1yKTAjPD25cw14t3VX2e0sh5Yd0Q+RuLwe93qLQxifJh63sqQTb
-	tTIIoGKSuWzDWRH+IqVwMEQm16AeU0tLRXLggP7VECeex/zS5nbDWcb57B3SmpuMT87TtnY3LGz
-	xShWDBBp3UBnbEx1+EQACJ89LmZWxXGhVgdb8BIzojrFDjJT8nx0R4D5o12XYyD5pcMfG5XID9r
-	Pg15asFU9uDaSNutbMFTjiXaVfVRaRRDQIUcIl6ZYFTd64ZbfMMdwJszfMcuDTSoFUK5cRVtDbE
-	QG3ggkdxKsUcsXvcjsTFE8JuUZ4vboi/jRCZZ2zqSJmRD1UG4y/bVQObOU+hA5LP7JMvCmBaUF1
-	sgfUyzZ5Rn4eLO0SGL6eymxE5PKtR4TuNtH2SwCIPTyWTAVJeCXWt09Mo/RANYWQ+loZhEtxsqa
-	5ZeoUAcNKEuxEmxkYT2jjPLSyMXd/lGMP1xuCgVhkUAowNpsY8oSmND5luor/Z1pa3I93vpBi7o
-	aswtU5r4MBpKnB3/oAA77StiZcZAstun2Z1DAf6miGwtHNYF9IN9hn+k5wZkz2PvTsUxqPbMgVk
-	HhOjaRrFy20kAa1LBF5x034F7yxqd
-X-Received: by 2002:a05:6214:5904:b0:921:a41c:8c5c with SMTP id 6a1803df08f44-921a41ca2eamr146460876d6.38.1796067861223;
-        Mon, 30 Nov 2026 11:44:21 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b50besm300319356d6.9.2026.11.30.11.44.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:44:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxLcA8vz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0033D1F00897;
+	Mon, 30 Nov 2026 19:44:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796067881;
+	bh=gYopIIvaiZdh2LSkDzSVCw4h5KfG++S8HHokZhHbMWo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nxLcA8vzdbwK8ku81LBQtFzG/24OQN63GTESdaW952GwK2fHpUyVv5JkLEsjnt89G
+	 KywS7Wha4MBeg+7vDS8ACeVTmyZiDaNtOum6tDuw2QUS8xNGln5/T1b31abVcciGFW
+	 PsyQ5y6nkVz2+/jAlVLEnP+PPo/dD1F2jXmXajI+djCt9WqlmUKKYAyYAxWs1Z1QPC
+	 0iFzYfXrH9ah0Yk2dkv3LyVpZHg7/2twGBEoDYSb1XvYlIQIPW3JDH15XDb7Az+F0S
+	 vY+tnZU4i+P0Oegq/KMDbWv88Hp3vUv3WeVxx3vaip0RgUYOFZ6HfnM0Mid1StjZ0s
+	 YqZY+1Q610HDw==
+Date: Mon, 30 Nov 2026 19:44:37 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the pmdomain tree
+Message-ID: <f1e66350-b2dd-4b6e-9133-5f397086a56c@sirena.org.uk>
+References: <awg6ABOt_8dO_WHU@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,68 +56,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
- beyond nr_node_ids
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <20261127230128.111933-4-ynorov@nvidia.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-4-ynorov@nvidia.com>
-Date: Mon, 30 Nov 2026 14:44:17 -0500
-Message-Id: <179606785774.412063.4544398580306436192.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="RRa78HRpRdy5MGC3"
+Content-Disposition: inline
+In-Reply-To: <awg6ABOt_8dO_WHU@sirena.org.uk>
+X-Cookie: The Moral Majority is neither.
 
-On 2026-11-27 18:01 -0500, Yury Norov wrote:
-> The runtime nodemask conversion limits source iteration and weight
-> calculations in do_migrate_pages() to the runtime node range. Reject
-> userspace source masks containing node IDs at or above nr_node_ids
-> instead of silently ignoring those bits during migration selection.
->
 
-So previously a migrate_pages() call with:
-   nr_node_ids = 2
-   possible_nodes = {0,1}
-   source_nodes = {0,65}
-   dest_nodes = {1}
+--RRa78HRpRdy5MGC3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Would have successfully migrated memory from node0 to node1, and
-this change now returns -EINVAL.
+On Thu, Nov 26, 2026 at 01:54:08PM +0000, Mark Brown wrote:
+> Commits
+>=20
+>   070c5d79917e5 ("pmdomain: core: Remove unused generic_pm_domain_data.da=
+ta")
+>   050f9c1b2717f ("pmdomain: ti: omap_prm: Remove dummy generic_pm_domain_=
+data handling")
+>   38bf1aeea3bbb ("pmdomain: ti: omap_prm: Use pm_clk_no_clocks()")
+>=20
+> are missing a Signed-off-by from their committers
 
-> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
-> -EINVAL if any source bit lies outside the runtime range. Keep the
-> existing destination permission checks and the do_migrate_pages() API.
+This issue is still present today.
 
-Can we just strip those nodes from 'old' instead?  That would keep
-userspace behavior the same.
+--RRa78HRpRdy5MGC3
+Content-Type: application/pgp-signature; name="signature.asc"
 
--- 
-~Gregory
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsN0iQACgkQJNaLcl1U
+h9CrlAf9GIp0S9k6DQJ9bPMLM3WkKY6uMt0Q3Nisje+yG4+xTTr71kSD+6ZXyVPn
+RgD1lQetkwg9aBm/lCc46LxsKycxd28SZjqb+2W/87y9Cc/HBU7ivqKvMMiCaQ6B
+C7OfIHOEdw4xDY8+ZSdByzvhst3mqp8UV4g2Rvha9VOU/RiLlExVultVJbFatKl+
+5Ybx8z0OOVZ8AZNhMGh6N164k9HIFB8E9aqrX0HZUrR0tL0BCZB/+UbCKDtPEF6d
+6PPizA10NEg9GUevgNaG2Iee8bX6yi623oBXo7pE5SbONuf9FD1maU/HQ5d+528g
+Xozc2iDu3KBaaAoy21HeLI8sqgkMBg==
+=vQwH
+-----END PGP SIGNATURE-----
+
+--RRa78HRpRdy5MGC3--
