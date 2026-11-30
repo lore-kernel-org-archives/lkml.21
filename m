@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052944;
-	b=o1k6JyNAGxC8Oy4+E+fKMXNCvTzuR+uQoGSyrNJCbEHYcdQ1nx60x4qfTS9avFXVpC87
-	 dhhr7JEfeYijE5YnAF4YtTzLNcP1K/xes1TqqLDRceoc7NT4FIU3PIp0CYIT0Eh+DlaiZ
-	 LAt0sXQe5X819K8M/h4GQQQGwo+UiSrRKV7UFk46oqc7JYLc4XTUa+pSz8vjSOovmLpGT
-	 pvJ9Qu1kAKHr7sefLbUVfNhr3ic1CUIqEy8UkVp7T6t3xAEh84GupQWzcnHMG7PCV4c47
-	 m+F4ArRn4nGxPoms/cZlFaaU/w0ihnbqXD9rN4YS1ddnY0rEY69khDkSRYH5q4tAJZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052944;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wQ6JG85yB81gwH07UuqmTgsVrROL+7eCyuIu8kNOAcc=;
-	b=m/5TepZnRCWHsYPcsjvH71ekdDzQiPxgLRr4NjzAKnU7V0hyoi3TX1MNsnCF4AvQ+LnQ
-	 SiT7NgoXSY4zfMjAQNI8fHxGtS4Tq9RqsTUJXbkf2G4fRIoviCpKUMPcs/0ha1WvKT/ED
-	 Qx4H8RS+tOyiFyryGGNw8Tx4j9qGso8sOvMm+jxU/pzR+QAJ1+cP9hWXUNW2b4tXiIT1H
-	 9pbeaO0nVSgLFxzFiS8YdDz847l/Qm1yrnn9OlO4uIwONXhH2/j17MjACpuYTTYZ+gXqU
-	 2BXP/eYZqEdpjLKrga0apMY7hvPbw16CYHcPxnLjeJiOYDjwIeJCZNFvb8afqNHPBfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfoDHn81;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052947;
+	b=x+qqLpW77vsK3Ki/UWKtOhlqmB6DMDZFo/wcqjPtxTpRQspHw3kgaforSTjlLN+vRqjN
+	 hZNYL/XPrNo9WDIyuSLCJC1kcdtS2ZWvb/azDVeYsTYKHgvyeQiYi+P6XH7Yi1FSzlT94
+	 3JIMGyxOsFrort9ROrJNMPeVqVjH3rLk7BsHYuDMi4QSr+xAv6Eda6HaO++H5ElLZcpHv
+	 mrQOTXpvz40bgorYj7rMlIdbkWEmPiFQj2BNQSh+nhRW4W0aOhjyycgXtceqYO8dRrMmZ
+	 TeYcPFpV7CFojM/PDm8YiiIrK8W10qbeLzWuobD4oJvqDF5bndzotIFmO2sl6LxLpZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052947;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VURZKuZNb/HVsUJQwJxWiJBlI9uVogr+iQdc4aGer/E=;
+	b=gpukiTclO3QgpbE6M9pWN5HDuSudM5DIUA5CAKxaHdqEdt6ytplIngPR76Dmxq9euVDA
+	 S/7+dKunhIFUJhvevhbFCsjveu93MufDImaRMMlf4vPjOgMsCU6S4zAwmeB0IGghKg/hJ
+	 R8oohNhaK/7Trh71RZw56BmfNUg6FmwhPY+GP551uxndKmtbjivRr0AkegknYACvSUlED
+	 c9Q2EbXZxquXpqZ88wZYlsUgphbWQTwXWn60JudOeRHzl5RJnu5uFubGYYBE+iIZs0frt
+	 4bYQm79uOFJYgeAcItZnjjvZjCgmzpiyR5LJ6ka2fS9bTEhWVBtD/yz6lbRM4Z4PxPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPoI+FJI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A6C606A31C;
-	Mon, 30 Nov 2026 15:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DB3606A32C;
+	Mon, 30 Nov 2026 15:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfoDHn81
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6B21F0089F;
-	Mon, 30 Nov 2026 15:35:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RPoI+FJI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796052947;
+	b=JThC74ihfnZ4Tu5PkDOQDAoQhok4REPEouxwrS8yzDbjdk/PCbgOnSTigHMlF3zRWwdW
+	 z78WRLkKRi012QksbzKVbjFIPZwD2XpbeGjJVjC9zjfCtf8m4f9bJNcbmmZlUnd07qLxt
+	 2+c20W9yWW/QJ50/xj/g2EimWE72swR3wcIqfXxgFN8LfJ8sCxO4yct+4eReyD2ZX/OtD
+	 n94SvNjFr4TNWLdff0pr/ZGLu1ukK2cNcQMP2PyKKE9U4BhdJIGEGVm5vrpZyAnVJoDW0
+	 ErSdIMdJbAiGb6OLept5ppP5U/5CaR1lRQM0PdXSEToLbdK6CjZS7DkQrrzPwlWmIqQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796052947;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VURZKuZNb/HVsUJQwJxWiJBlI9uVogr+iQdc4aGer/E=;
+	b=wepEcLpCW9qKQe6vwQifwdXzONGTmg5Yy3RKnuCHEhBvfdmOVa1Ocfi3+HyGAGdxVcoX
+	 HQR3v73je5E/+64gMdTQ3/1Fe9jP6FopcU/Ke2dVLu0z7RIVJYG90fPa43x7QJ4Dfy4LX
+	 H22LVy756eAEhlk9Wp8X4fJsZFmkEKSwlkBPiFivV9hdVtzo53TfoEzexiT0s2Li/jPsw
+	 ZatVL8gr79+eAgjg5aGSZKUvp/GGSmAAjV1LbDipINvfnUAqr874PxmjXGHYx0Paj7Ghy
+	 1O8GePzebzaqmHpWcSA6ptXFz3Ht6F5En3JShxJXpUAqr7ZMtig8WnCr1vpKMyNb6rg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 810B21F00896;
+	Mon, 30 Nov 2026 15:35:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052944;
-	bh=wQ6JG85yB81gwH07UuqmTgsVrROL+7eCyuIu8kNOAcc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HfoDHn81CvYJcnKVOWlXo9AWhO5rBQ6nOrOzjNpNGXWzwckXmI0pts1wLCo/wkFex
-	 qpJNuiCXMi4Oewzk6iWWc6ijLf1wKfBpXfppx2chQR2ceMf37lNxYUomNIoeYthKjw
-	 jIjW4HAlfpT1fgC7snMjRVpA9o4jfYu3aB3x7+GlypmYkttXF9KA6AU+FVBnGAjxoJ
-	 Ju0MOhLl+vwStLjHwQnmjToGXFYvsjfSk9bkPe8N/h6U44sJI0OTlXjfDjr2krSw2w
-	 FxKz2RuD708m3JMcL6h2t0C6CIhyQoqlOKReHZ/Wx1I6pwtSNAz3VU1HjXgqNjiHH5
-	 ryDftgfC2b5YA==
-Message-ID: <6c029802-08ca-4858-b0e1-63e40c6c75fc@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:34 +0100
+	s=k20260515; t=1796052947;
+	bh=VURZKuZNb/HVsUJQwJxWiJBlI9uVogr+iQdc4aGer/E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RPoI+FJIF/1fDVFTi1+wfzv9ESldz0Epfz9MGQFACp+gHYrXLKMUAGbdLrto3pH+B
+	 Zcgsy4lsv5CuFHLiAWSGgUghVMyv1ZkUuTYB/IZKy6bmjTlXsFgahVa63cQ9RWYeZI
+	 1jdzy/THDWiy7UKx8vWbNYsfg2FNF3RJnmsnwIIBMHyIVtrltDLVg6XOw14AAsxxAq
+	 oMxNdOxpQ4rDf897lytX8tpx443w7NylM0RMYK8dxOLHGJTdTx0KJie71dfauUn+10
+	 mojtaxU1EaGUiklZo6ymxj45YxRuB9D3hBRwwhglbokIXeMtpT9X9r0+uyyhGxCIHB
+	 dNwf522Za1dWQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0BA834E92A;
+	Mon, 30 Nov 2026 15:35:36 +0000 (UTC)
+From: Sarath Ganapathiraju via B4 Relay <devnull+sarath.ganapathiraju.oss.qualcomm.com@kernel.org>
+Date: Mon, 30 Nov 2026 21:04:59 +0530
+Subject: [PATCH v15 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,206 +82,318 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/4] net: skbuff: limit pagecache folio refcount
-To: willemb@google.com, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Stanislav Fomichev <sdf.kernel@gmail.com>,
- Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
- Kiryl Shutsemau <kas@kernel.org>, Song Liu <songliubraving@fb.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Rik van Riel <riel@surriel.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Pedro Falcato <pfalcato@suse.de>, Chuck Lever <cel@kernel.org>,
- Jeff Layton <jlayton@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- stable@vger.kernel.org
-References: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
- <willemb.135c84bda1f65@google.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <willemb.135c84bda1f65@google.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-master-v15-2-274a1526c9d8@oss.qualcomm.com>
+References: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com>
+In-Reply-To: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com>
+To: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
+ bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, 
+ srinivas.kandagatla@oss.qualcomm.com, sarath.ganapathiraju@oss.qualcomm.com
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ prasad.kumpatla@oss.qualcomm.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796052934; l=8465;
+ i=sarath.ganapathiraju@oss.qualcomm.com; s=default;
+ h=from:subject:message-id;
+ bh=fh3E5IFriN7qmAc3aXRATQ+min0TioKTeUKgOb5fpKs=;
+ b=Mbk0KKoqpX4hjHXHmR7xVXvkGHmuB6egZSc1H5xb9YBVkDaYtv2/VUGaDJQydeiUYCIgNEsfE
+ UfdQQ6g1dzTBpnzL6/iRipGe2X3jCWXJbIt+59GdtXzVm+wnVDqujHG
+X-Developer-Key: i=sarath.ganapathiraju@oss.qualcomm.com; a=ed25519;
+ pk=4p2FWGXM+F2sir13Lu5stw5aKX5trUymK/ttESvgxQg=
+X-Endpoint-Received: by B4 Relay for
+ sarath.ganapathiraju@oss.qualcomm.com/default with auth_id=870
+X-Original-From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+Reply-To: sarath.ganapathiraju@oss.qualcomm.com
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 15:42, willemb@google.com wrote:
-> David Hildenbrand (Arm) wrote:
->> Hi,
-> 
->> This is v2 of the remaining folio refcount overflow fixes that should go
->> through the net tree, ideally soon. They address the known cases where
->> networking can still overflow the folio refcount by taking unbounded
->> references.
-> 
->> The series is based on Linus' tree, which includes the MM prerequisite
->> c6c9a4c1c9a16 ("mm: limit pagecache folio refcount when splicing into
->> pipes") that adds the refcount limit checks to try_get_page().
-> 
->> More details in [1], but in essence:
-> 
->> There are ways to overflow the folio refcount and cause trouble either
->> by letting it go negative or letting it go all the way back to 0.
-> 
->> This is particularly easy with large pagecache folios, where page table
->> mappings can "easily" create many references. The MM changes limit
->> references from page tables, GUP and pipes, and leave some headroom for
->> races, other bounded refcount users etc.
-> 
->> However, skbs can easily multiply folio references, so any such skb path
->> that can take unbounded folio references must also obey the new limits: we
->> must use try_get_page() to obtain an additional folio reference and handle
->> failures accordingly.
-> 
->> Patch #1 introduces skb_frag_try_ref() and skb_frags_try_ref() and uses
->> them when copying skb frag references. Patch #2 covers rearranging
->> frags. Patches #3 and #4 cover splicing pages into skbs and splicing data
->> from sockets into pipes.
-> 
->> We use existing failure paths where possible. Socket splicing returns
->> the bytes already spliced, or -EFAULT if no data could be spliced because
->> try_get_page() failed.
-> 
->> Net paths that take folio references that I don't touch because the
->> references are either bounded or the paths are not relevant in practice:
-> 
->>   - skb_split(): each reference needs a new socket-charged skb.
->>   - IP-TFS reassembly: each reference needs a new inner skb.
->>   - io_uring zerocopy send: each piece is charged >= 4 KiB of TCP memory.
->>   - kTLS software splicing: only transfers references from the pipe.
->>   - kTLS device offload: pushing the record fails in skb_append_pagefrags()
->>     (patch #3), so a socket can exceed the limit by about one record.
->>   - AF_XDP zerocopy TX, nfsd splice reads, sockmap / sk_msg, espintcp:
->>     bounded, or require privileges / special setups.
->>   - Other driver-specific paths: not looked into for now, as I can neither
->>     test them nor see if they actually trigger unbounded references.
->>   - page_pool and net_iov frags: not pagecache pages.
-> 
->> The original refcount overflow problem was reported by Anthropic; we
->> knew that it was possible in theory, but didn't expect to have easy ways
->> to trigger it. After fixing the splice issue, I used AI to identify
->> other unbounded folio refcount users, and it flagged various skb-related
->> paths. I made it actually reproduce unbounded references. These patches
->> address the paths that were actually reproduced.
-> 
->> I ran tests before and after applying the changes, using a kernel with
->> reduced folio refcount limits. These tests focused on exercising the new
->> error paths and checking that the refcount limits were respected.
-> 
->> These tests covered AF_PACKET, nft dup, NFQUEUE, software GSO
->> segmentation, TCP receive coalescing with dropped ACKs, and socket
->> splicing.
-> 
->> I also ran the following networking selftests successfully:
-> 
->>   - net:tls
->>   - net:udp_splice_checksum
->>   - net:udpgso.sh
->>   - net:msg_zerocopy.sh
-> 
->> If there are any further tests I can run, please let me know; help with
->> testing would be appreciated as well, as I only have access to limited
->> hardware and have limited net experience in general.
-> 
->> [1]  
->> https://lore.kernel.org/linux-mm/20261112-refcount_overflow_stable-v4-0-ad3deef0bd23@kernel.org/
-> 
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
->> Changes in v2:
->> - "net: skbuff: limit folio refcount when copying skb frag references"
->>    - Fix skb_zerocopy() kernel-doc indentation
->> - "net: skbuff: limit folio refcount when splicing pages into skbs"
->>    - Mention nfsd connection teardown in the description
->> - "net: skbuff: limit folio refcount when splicing from sockets"
->>    - Propagate the error through an "err" pointer
->>    - Document the skb_splice_bits() return value
->>    - Update the description accordingly
->>    - Drop Pedro's Ack
->> - Extend the cover letter
->> - The GVE issue sashiko reported has already been fixed in commit
->>    3946899dbeac ("gve: fix RX page refcount overflow from INT_MAX
->>    pagecnt_bias").
->> - Link to v1:  
->> https://patch.msgid.link/20261118-skb_refcount_overflow-v1-0-5551b4954c3f@kernel.org
-> 
->> ---
->> David Hildenbrand (Arm) (4):
->>        net: skbuff: limit folio refcount when copying skb frag references
->>        net: skbuff: limit folio refcount when rearranging skb frags
->>        net: skbuff: limit folio refcount when splicing pages into skbs
->>        net: skbuff: limit folio refcount when splicing from sockets
-> 
->>   include/linux/skbuff_ref.h |  53 ++++++++++++++++++++
->>   net/core/skbuff.c          | 117  
->> +++++++++++++++++++++++++++++----------------
->>   net/ipv4/tcp_output.c      |   8 ++--
->>   3 files changed, 134 insertions(+), 44 deletions(-)
->> ---
->> base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
->> change-id: 20261117-skb_refcount_overflow-75a0034e469e
-> 
->> Best regards,
->> --
->> David Hildenbrand (Arm) <david@kernel.org>
-> 
-> For the series:
-> 
-> Reviewed-by: Willem de Bruijn <willemb@google.com>
-> 
-> Thanks, David. Btw, definitely no expectation that all sashiko low
-> severity comments get a response, let alone are addressed.
-> 
-> The series has a merge conflict. Just figuring out how to best
-> handle that, but an LGTM in the meantime.
+From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
 
-Thanks William! Just let me know if any action from my side is required (rebase
-against a specific branch, resend, etc ..).
+The HeartBeat Pulse, also known as RateGen Pulse, synchronizes the
+start of DMAs and Codec Interfaces for the audio usecases and can
+serve as a periodic wakeup source for the DSP.
+
+Add the LPASS VA CSR driver that models the rate generator as a clock
+provider so consumers can enable and disable it through the common
+clock framework.
+
+Attach the DT vote clocks to runtime PM and program the rate generator
+counter and delay registers from runtime resume after the votes are
+enabled. This restores the state if the LPASS register context is lost
+across runtime suspend.
+
+Rely on the clock core provider runtime PM handling around clock
+prepare and unprepare to keep the votes active for regmap gate
+accesses. Use the same runtime suspend and resume callbacks for
+system sleep so the vote clocks are enabled before restoring the
+rate generator after suspend. Track the heartbeat gate state in the
+clock callbacks and restore LPASS_RATE_GEN_CTRL on resume when the
+clock was enabled before the LPASS register context was lost.
+
+Signed-off-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
+---
+ drivers/clk/qcom/Kconfig        |  15 +++
+ drivers/clk/qcom/Makefile       |   1 +
+ drivers/clk/qcom/lpass-va-csr.c | 210 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 226 insertions(+)
+
+diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+index e6c58e8b1849..f4f4b48e1e5d 100644
+--- a/drivers/clk/qcom/Kconfig
++++ b/drivers/clk/qcom/Kconfig
+@@ -2159,6 +2159,21 @@ config CLK_GFM_LPASS_SM8250
+ 	  Support for the Glitch Free Mux (GFM) Low power audio
+           subsystem (LPASS) clocks found on SM8250 SoCs.
+ 
++config QCOM_CLK_LPASS_HEARTBEAT_PULSE
++	tristate "Qualcomm LPASS VA CSR heartbeat pulse clock provider"
++	depends on COMMON_CLK
++	depends on ARM64 || COMPILE_TEST
++	depends on PM_CLK
++	select REGMAP_MMIO
++	default m if ARCH_QCOM
++	help
++	  Qualcomm LPASS VA CSR block contains the rate generator hardware
++	  that produces the HeartBeat Pulse (also known as RateGen Pulse).
++	  This driver models the rate generator as a clock provider so
++	  that consumers can enable or disable it via the common clock
++	  framework, and it can be used to synchronize the start of DMAs
++	  and Codec Interfaces or as a periodic wakeup source for the DSP.
++
+ config SM_VIDEOCC_8450
+ 	tristate "SM8450 Video Clock Controller"
+ 	depends on ARM64 || COMPILE_TEST
+diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
+index f84d7343a3a4..89cdc43a6b03 100644
+--- a/drivers/clk/qcom/Makefile
++++ b/drivers/clk/qcom/Makefile
+@@ -112,6 +112,7 @@ obj-$(CONFIG_QCOM_A7PLL) += a7-pll.o
+ obj-$(CONFIG_QCOM_CLK_APCS_MSM8916) += apcs-msm8916.o
+ obj-$(CONFIG_QCOM_CLK_APCC_MSM8996) += apcs-msm8996.o clk-cpu-8996.o clk-cbf-8996.o
+ obj-$(CONFIG_QCOM_CLK_APCS_SDX55) += apcs-sdx55.o
++obj-$(CONFIG_QCOM_CLK_LPASS_HEARTBEAT_PULSE) += lpass-va-csr.o
+ obj-$(CONFIG_QCOM_CLK_RPM) += clk-rpm.o
+ obj-$(CONFIG_QCOM_CLK_RPMH) += clk-rpmh.o
+ obj-$(CONFIG_QCOM_CLK_SMD_RPM) += clk-smd-rpm.o
+diff --git a/drivers/clk/qcom/lpass-va-csr.c b/drivers/clk/qcom/lpass-va-csr.c
+new file mode 100644
+index 000000000000..b4257e8d74e4
+--- /dev/null
++++ b/drivers/clk/qcom/lpass-va-csr.c
+@@ -0,0 +1,210 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/device.h>
++#include <linux/module.h>
++#include <linux/of_clk.h>
++#include <linux/pm_clock.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++
++#include "clk-regmap.h"
++
++#define LPASS_RATE_GEN_CTRL		0xd000
++#define LPASS_RATE_GEN_COUNTER_0	0xd004
++#define LPASS_RATE_GEN_DELAY		0xd010
++
++#define LPASS_RATE_GEN_MAX_REG		LPASS_RATE_GEN_DELAY
++
++#define LPASS_RG_CTRL_EN		BIT(0)
++
++struct lpass_va_csr_data {
++	u32 counter_0;
++	u32 delay;
++};
++
++static const struct lpass_va_csr_data hawi_csr_data = {
++	.counter_0 = 0x960,
++	.delay = 0x16,
++};
++
++static const struct regmap_config lpass_rate_gen_regmap_config = {
++	.name = "lpass_rate_gen",
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = LPASS_RATE_GEN_MAX_REG,
++};
++
++struct lpass_va_csr {
++	const struct lpass_va_csr_data *data;
++	struct clk_regmap hb;
++	bool hb_enabled;
++};
++
++static int lpass_va_csr_hb_enable(struct clk_hw *hw)
++{
++	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
++					       struct lpass_va_csr, hb);
++	int ret;
++
++	ret = clk_enable_regmap(hw);
++	if (ret)
++		return ret;
++
++	csr->hb_enabled = true;
++
++	return 0;
++}
++
++static void lpass_va_csr_hb_disable(struct clk_hw *hw)
++{
++	struct lpass_va_csr *csr = container_of(to_clk_regmap(hw),
++					       struct lpass_va_csr, hb);
++
++	clk_disable_regmap(hw);
++	csr->hb_enabled = false;
++}
++
++static const struct clk_ops lpass_va_csr_hb_ops = {
++	.enable = lpass_va_csr_hb_enable,
++	.disable = lpass_va_csr_hb_disable,
++	.is_enabled = clk_is_enabled_regmap,
++};
++
++static int lpass_va_csr_runtime_resume(struct device *dev)
++{
++	struct lpass_va_csr *csr = dev_get_drvdata(dev);
++	const struct lpass_va_csr_data *data = csr->data;
++	int ret;
++
++	ret = pm_clk_resume(dev);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_COUNTER_0,
++			   data->counter_0);
++	if (ret)
++		goto err_pm_clk_suspend;
++
++	ret = regmap_write(csr->hb.regmap, LPASS_RATE_GEN_DELAY, data->delay);
++	if (ret)
++		goto err_pm_clk_suspend;
++
++	if (csr->hb_enabled) {
++		ret = regmap_update_bits(csr->hb.regmap, LPASS_RATE_GEN_CTRL,
++					 LPASS_RG_CTRL_EN, LPASS_RG_CTRL_EN);
++		if (ret)
++			goto err_pm_clk_suspend;
++	}
++
++	return 0;
++
++err_pm_clk_suspend:
++	pm_clk_suspend(dev);
++	return ret;
++}
++
++static int lpass_va_csr_runtime_suspend(struct device *dev)
++{
++	return pm_clk_suspend(dev);
++}
++
++static int lpass_va_csr_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	const struct lpass_va_csr_data *data = of_device_get_match_data(dev);
++	struct lpass_va_csr *csr;
++	struct clk_init_data init = {
++		.name = "lpass_heartbeat_pulse",
++		.ops = &lpass_va_csr_hb_ops,
++	};
++	struct regmap *regmap;
++	void __iomem *base;
++	int ret;
++
++	csr = devm_kzalloc(dev, sizeof(*csr), GFP_KERNEL);
++	if (!csr)
++		return -ENOMEM;
++
++	if (!data)
++		return dev_err_probe(dev, -EINVAL, "missing match data\n");
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	regmap = devm_regmap_init_mmio(dev, base,
++				       &lpass_rate_gen_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap),
++				     "failed to init regmap\n");
++
++	csr->data = data;
++	csr->hb.regmap = regmap;
++	csr->hb.enable_reg = LPASS_RATE_GEN_CTRL;
++	csr->hb.enable_mask = LPASS_RG_CTRL_EN;
++	csr->hb.hw.init = &init;
++
++	platform_set_drvdata(pdev, csr);
++
++	ret = devm_pm_clk_create(dev);
++	if (ret)
++		return ret;
++
++	ret = of_pm_clk_add_clks(dev);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to get vote clocks\n");
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable PM runtime\n");
++
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret)
++		return ret;
++
++	ret = devm_clk_register_regmap(dev, &csr->hb);
++	if (ret) {
++		pm_runtime_put_sync(dev);
++		return ret;
++	}
++
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &csr->hb.hw);
++	if (ret) {
++		pm_runtime_put_sync(dev);
++		return ret;
++	}
++
++	pm_runtime_put_sync(dev);
++
++	return 0;
++}
++
++static const struct of_device_id lpass_va_csr_dt_match[] = {
++	{ .compatible = "qcom,hawi-lpass-va-csr", .data = &hawi_csr_data },
++	{}
++};
++MODULE_DEVICE_TABLE(of, lpass_va_csr_dt_match);
++
++static DEFINE_RUNTIME_DEV_PM_OPS(lpass_va_csr_pm_ops,
++				 lpass_va_csr_runtime_suspend,
++				 lpass_va_csr_runtime_resume, NULL);
++
++static struct platform_driver lpass_va_csr_driver = {
++	.driver = {
++		.name = "qcom-lpass-va-csr",
++		.of_match_table = lpass_va_csr_dt_match,
++		.pm = pm_ptr(&lpass_va_csr_pm_ops),
++	},
++	.probe = lpass_va_csr_probe,
++};
++
++module_platform_driver(lpass_va_csr_driver);
++
++MODULE_DESCRIPTION("Qualcomm LPASS VA CSR heartbeat pulse clock provider");
++MODULE_LICENSE("GPL");
 
 -- 
-Cheers,
+2.34.1
 
-David
+
