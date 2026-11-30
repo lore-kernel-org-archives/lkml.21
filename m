@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051203;
-	b=DkF0RpZxI9EkL03qaj1xUr5mxAijM3S+1zrgiEDT6/v35bAjzJiMHV0hrhSGZ95PfrgJ
-	 bJ/cmQtQnUzYHKAHDLZEuokiDZrlnJ42b9Ju0OocHSPDz5OUOG0Bu1d8t37Ca32U7/OFS
-	 mtCWO4I/xITsqsdqUAoZMh3YPftm3Ri0iNnkPy0V3bijVXlQBRjnM5xDjlLD39qH0GxoG
-	 PgoZnEWf4rGn9CjT77OIADgpNqZZms4u5FJIntlAmOh/UB6T9zPRbZyYItNrJHo1M+HKM
-	 YFf4ubTnJaDCfkDqhDBZQ4rF2DHmTSc7pjXlxwWGbsBhsfUrM+0WB8p/aWT2hgeM1YQ==
+	t=1796051211;
+	b=Sl6LuNBcpMfjicyh1H77FJELabLF4LgwfAwn2ojPsaKPFk2lcEbXr9aEHREYTvSwLCuA
+	 C/FkdTDY5Hyalq3DBjROyvSFzDoXEpt0ZSjsnx0spNsRMu+K3Wt3Rqna7DP0Bch3/L3/M
+	 TdFqQIhLlpT42awIr9J0yL2xK1wOACKNlyuAiOzk8FgtzrB0D9GQand1RH6ri9eCO+u1q
+	 lc8Z818LKxq9O6y+cNLsV/reOZT52GroDwKOQROtcL6rDNMTIyvFcSfiK8937oc02X5Y7
+	 MEZd4VggS4iqcKIS/EYe1E1JKX29MypSk0A6PTJVm3tY7OcC/lQbi9QFxGgF724gOcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051211;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=6cWBTQZ0IV9TGzzssjlympqWN6Me7kbinau4tazxJM0=;
-	b=ypxefFanfka2lXb4uIDlF2HQA3C5zdl3xfbYrF7fwwmiF+hzcwsSBxT8DaSI6mMejyKS
-	 3sVjqAFlAKoT8Qiiw6pjUiE6kpbHl6Vm6+sH2RvICrL8uhjog/4EFFsSHyOyWcTx1RwWO
-	 e2s0doRROoK7LjoNdAD3JXgFbwQ48bAeFOoAdARUNU4j9BMam3477xSwirxaRlw85sxDD
-	 2iNFdOciz9g0KR09KbPA3XMuc+XSPRTrs/A6StB9ttA9cf6V+1T6rOwRsReXwSKu+Ms/9
-	 ch5ByGqYQVEHiwprJr9EDOhZOBQyPyoOcVkd6qarhK11BbxNQyFLjOdowGmQSjWvhFg==
+	bh=OxJAYvHQ76IhU7ZmUgNUELCkYH8GLvq5sUxgozwPuLo=;
+	b=PccvW5XQMncGEcmOOdRDnxoZapnSv0KRL89/9CSZnshwlVschqw7lqnnZlQcMpBBdysd
+	 w2ZkGPrxbzv38sOVSZOksp3cvtyxL+QNk2+AwwGxjRACUJil0MhgyzdvgNP+TbR486WTi
+	 oaxBl2oPjlNjJUwjfJYiolNf527x42k0aXg8MBqg+n8ojcJtA/juHYPWdaq3Iga4jA7DT
+	 894wMnAXumkiEnLMyMbGRKPoB8LRECfU0uT2FF+5x5qJ7vrTpGwsAJjWJ13o7wa0/IB52
+	 ZM9cRkt7eWThh5dKKEYWcDaxPUMaDv5YKK4pISLv/pnvt5ToDUbiOidmNIeGEzDOoZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9bqr8UU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaMCcVn8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB80606A31C;
-	Mon, 30 Nov 2026 15:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319CB606A32D;
+	Mon, 30 Nov 2026 15:06:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9bqr8UU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B425E1F00896;
-	Mon, 30 Nov 2026 15:06:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaMCcVn8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26E71F00896;
+	Mon, 30 Nov 2026 15:06:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051203;
-	bh=6cWBTQZ0IV9TGzzssjlympqWN6Me7kbinau4tazxJM0=;
-	h=From:To:Cc:Subject:Date;
-	b=e9bqr8UU9pHS0LD9lwXqvH2hyMCxdyiXy6a2ta9cEeyK3qCO0W+PyKziwPKXlLrZi
-	 SAMy39M8A6jXW50onKccJFhZkcBgTGcUxc4MJiwnNbAf26KTYU1B4D2a/taI0faEXi
-	 GyUDoIuaTBnZppp+vuh7YN0SsYOj2IWuWc0BbtNEQCtTSUmegpedyFmE/5ecfUkvJh
-	 Kt7d2GUXcW36Jzgbt6aI+CRNsiijm6areCQt9UfTYr5ah8shF3x4/Gr/YiJXnzns1u
-	 rtqyEzvmXYga0OFx5zMGJiWGVB2WKh9ZOeQ3uwmHo64QJFL5ORUlpGVJiDaR3lCOYi
-	 lr1rtTXb8LEog==
+	s=k20260515; t=1796051210;
+	bh=OxJAYvHQ76IhU7ZmUgNUELCkYH8GLvq5sUxgozwPuLo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SaMCcVn8nm+j56CaV7TDk8D6TJzZ5Bs9ykkuKn3WHmcJUr2e/44IS78vFJfHLuniv
+	 3tm4ecXlCa9MiGGoxEO1rnHVW5b/sE4yU39wuBEeyNUVzJQ1v4nXyytS5CAGOsrJrV
+	 NZaw7Xzdp6wS0GRd35pKddgARX8PipNRoTbl0mENuElA1eH8Z2EOsCRFt5DIZdMo45
+	 EVnybJ+aRE/gq/uJHPy7yNzcCWOsiEQql3ffGhKIkXiBZuMM3YhXnZjU8g+Z9iVnch
+	 al0IdrZsgmCcCslQYOACw17HbyTHAExj6bEtwsdjDqYw/0TfhzutV3Rwd31uIpaMQ5
+	 Zrjd6KOEi9W5w==
 From: Leon Romanovsky <leon@kernel.org>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -49,10 +49,12 @@ To: Jason Gunthorpe <jgg@ziepe.ca>,
 Cc: linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH rdma-next 0/5] RDMA: Document maintainer workflow and bug-fix policies
-Date: Mon, 30 Nov 2026 17:06:30 +0200
-Message-ID: <20261130-b4-rdma-maintainer-profile-split-v1-0-73818fc6eeb9@nvidia.com>
+Subject: [PATCH rdma-next 2/5] RDMA: Document requirements for stable fixes
+Date: Mon, 30 Nov 2026 17:06:32 +0200
+Message-ID: <20261130-b4-rdma-maintainer-profile-split-v1-2-73818fc6eeb9@nvidia.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130-b4-rdma-maintainer-profile-split-v1-0-73818fc6eeb9@nvidia.com>
+References: <20261130-b4-rdma-maintainer-profile-split-v1-0-73818fc6eeb9@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,37 +65,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261130-b4-rdma-maintainer-profile-split-63d83e817e39
 X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
 
-RDMA contributors need a single reference for the branch workflow and
-subsystem policies on stable fixes and software RDMA devices.
+From: Leon Romanovsky <leonro@nvidia.com>
 
-Add a maintainer profile describing the development branches, stable
-fix requirements, and SIW and RXE reporting policy. Document the -rc4
-cutoff for current-release fixes and require Fixes tags on every bug fix.
-Require full kernel panic output in commit messages that claim a panic.
+RDMA stable requests need evidence of a reproduced bug affecting the
+UAPI or other user-visible behavior. Inspection alone does not establish
+that a suspected problem can be triggered.
+
+Document the reproduction and reporting requirements for stable fixes,
+and exclude cleanups and speculative changes from stable requests.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
-Leon Romanovsky (5):
-      RDMA: Add a maintainer profile and document branch workflow
-      RDMA: Document requirements for stable fixes
-      RDMA: Document SIW and RXE reporting policy
-      RDMA: Document release-cycle rules for bug fixes
-      RDMA: Require full panic output in bug-fix commit messages
+ Documentation/infiniband/maintainer-profile.rst | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
- Documentation/infiniband/index.rst              |  1 +
- Documentation/infiniband/maintainer-profile.rst | 65 +++++++++++++++++++++++++
- MAINTAINERS                                     |  1 +
- 3 files changed, 67 insertions(+)
----
-base-commit: a8671ee9bde18105775c2307bc71b0933bd24ed4
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-next
-change-id: 20261130-b4-rdma-maintainer-profile-split-63d83e817e39
+diff --git a/Documentation/infiniband/maintainer-profile.rst b/Documentation/infiniband/maintainer-profile.rst
+index 13e92e2b06ce..57442ea7f309 100644
+--- a/Documentation/infiniband/maintainer-profile.rst
++++ b/Documentation/infiniband/maintainer-profile.rst
+@@ -21,4 +21,12 @@ Its branches represent different stages of patch acceptance:
+ 
+ Base new development on ``for-next`` and fixes for the current release on
+ ``for-rc``.  Indicate the intended target with the ``rdma-next`` or
+-``rdma-rc`` subject prefix, respectively.
++
++Stable fixes
++------------
++
++For RDMA patches, add ``Cc: stable@vger.kernel.org`` only for fixes to
++reproduced bugs that affect the userspace API (UAPI) or have another
++user-visible effect.  In both cases, the bug must be triggerable and have
++been reproduced; a suspected problem found by inspection alone is not
++enough.
 
-Best regards,
---  
-Leon Romanovsky <leonro@nvidia.com>
+-- 
+2.56.1
 
