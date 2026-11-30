@@ -1,86 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024373;
-	b=D6QI1AiHzreYco/cbYjp5mmBTJmrxtcafT4wJpQGwePmvUDvTQ+0imG6FWwOkFR2agPM
-	 iI9S3bU138PWHFLF7G5UOkczc76dsMzgY+reSMSXW5MNR9Jhx/cw1+Qg6QGUR9VcKwO1h
-	 7UFMLMsrVW9NkZTj4USwVaU6TqTM+i6X5INA0BPwbtx1TjZ6NUCD1aqoItdGQhw4flNiW
-	 Qu/2cpVmNALtlleg77H9f1jPb5Bl27Z3ST3oI9gGzMSndhiTMyHJJVRQzs1dmlfQAig/f
-	 L5EG9I4YkE92DBQ6oDIK2xj1m9j/SPV2iD/RCATv5AqB2a8UQPTJXHlrPzJutfMrhzA==
+	t=1796024388;
+	b=0UpBUnXIrjnLxCLnoJ8lOmUnQgNnb4RhaDx07+fgQLaO6sZdNkIXJc8VShF9vDWzVtUI
+	 I22Lkj5UwVEl6YkaOABrVo39rHqAfNyLtb/PYO+3Gi19E+mwieKmEimEyajEJPFZYD404
+	 FgNcbfLApunOceQlaVpJaq6IZsxe53wu/ziZN2Px4Kimmj21iS6ZRHI85rVOg/iO6Tag1
+	 7y3DUlN4vnrEoF+db6S0YF2ykk1qvyvQA4fDrsgk5WdgEzLA/XPhuV3GFyCS9Nd/yYV5D
+	 ji7xhiv8BozXNupRSPgNuVzLhDm2nPJlBdb2ABCC4IbOL4NpjWmgSVr8xN6i5fE69yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024373;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=8NN1KprR0LLS4vlFTVx1Ru5wkbwtSMmnxML2A6jvcNI=;
-	b=4IRxJ9qgale7a0fLd7k2yHp9typ4X8noUNgF4mznB8uZlUZ4uU6KwQfqKW/seAikKZ6d
-	 9lrwlYTZwXJx+FtSL1WN/lGu/Feoj1icsBTEHIwtioHCtG3nD74aLe1aOLuIePmgaNpBX
-	 gfFvt/ttvjqgzW25DvJz5u78MHu/QvDvVXJ4cQ51uxjf466xoZf3ko6lV0e9X2TFfVul2
-	 1kTTckNBF4v+6kV454TnnApvQLd7noC06onxNlDEaM6JY8BYCWWiB+AnGDzKXPfWdkFvh
-	 shyUHuK1sbao/nU1wtPxhE6S327Nnb9nkHS39jUCafzop9aTtjdugbezjXYHMTLEGog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024388;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Zu7h1iQ6VGGlq+tn+rfk7U6StWT+eiVQfo/nnVU7DBk=;
+	b=XlziO1qvAdBjQFVUamijIcHjlXoqyL3tOH+atps06k6IvzAi/XYR54YgmUUskGiv2JHw
+	 8HlB2oBtoPo2cHEf2hidWjU/+rdsWfl/zLoNB6N/SFj9qr9Q0adjw/VMQBK+ohZMM9fM0
+	 McJLHsHY+FqDns2Or9UbidycUkLGh9M8DGr3OWUfqRBMDnPkAS0b0/+QM4zRUqlXCdpN3
+	 nFLbbuyMDiCuQeUWcrN2HD6++hRdOWMVOEOfqPZ9Je7AIw1gqPvMLohVd7LAlBXv7cgcI
+	 BrVh1kROb+d7DJ6p+Pc2TUsEXAef7BusKilI8Wz5Asf1NARo1wSqoQGCmcAHDNgbtSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="zNq/abrL";
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=xs2PHYBZ;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73998606A31C;
-	Mon, 30 Nov 2026 07:39:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73998606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1D2606A320;
+	Mon, 30 Nov 2026 07:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D1D2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=zNq/abrL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796024380; x=1827560380;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=CrQ+7PL5630ATgxoE7VYa6LeS6ariIsX+2lERifN+3g=;
-  b=zNq/abrLnmemsD86uBYCqZxYzHS4m2LEAPsTL6CQxuMbc8JUxOiLMVSG
-   hMZ82ZJLXYdNdlFFh5bxfp9UhA2c/uf7Q3ZmOJrk0r19BCnF39Mkgq4R5
-   RP4srmJGLzO4X7H5XVz36jq+u3Hdibhyz0vAglC4FKUcEVLJrP6eSQWvQ
-   Hw/VDrYKDKCUj7xukqkcj1ijRXgl6LKLn/ZieqX9H5Jndd7PVntihfhiF
-   bwz/cRrYvNdbs5IXLra7V6US9rANVhk+M9kzx5UmU93Y+J+5su1dhaGES
-   QveXYKgGl33cuKnH6bqcg53VBGLtRCANb9ggTY3dBZf6SbuQx00QjOuI3
-   w==;
-X-CSE-ConnectionGUID: izBPJY42QdG43tIk6VRoEA==
-X-CSE-MsgGUID: 8FEUgZx8Rk2x8D5/AF8Jbw==
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="66225649"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:39:39 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:39:30 -0700
-Received: from che-ll-i67131.microchip.com (10.10.85.11) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:39:18 -0700
-From: Manikandan Muralidharan <manikandan.m@microchip.com>
-To: <pratyush@kernel.org>, <mwalle@kernel.org>,
-	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
-	<richard@nod.at>, <vigneshr@ti.com>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-	<conor+dt@kernel.org>, <srini@kernel.org>, <nicolas.ferre@microchip.com>,
-	<alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
-	<linux@armlinux.org.uk>, <richardcochran@gmail.com>, <arnd@arndb.de>,
-	<linusw@kernel.org>, <aaro.koskinen@iki.fi>, <enelsonmoore@gmail.com>,
-	<pengpeng@iscas.ac.cn>, <mathieu.dubois-briand@bootlin.com>,
-	<gregkh@linuxfoundation.org>, <michael@walle.cc>,
-	<linux-mtd@lists.infradead.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<netdev@vger.kernel.org>
-CC: <manikandan.m@microchip.com>
-Subject: [PATCH v11 7/8] ARM: dts: microchip: sama5d27_wlsom1: read MAC address from QSPI SFDP
-Date: Mon, 30 Nov 2026 13:07:30 +0530
-Message-ID: <d0896ab2242bbd4b2e68b03049487e33d95aa0e4.1796023049.git.manikandan.m@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796023049.git.manikandan.m@microchip.com>
-References: <cover.1796023049.git.manikandan.m@microchip.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=xs2PHYBZ
+Received: from francesco-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch [83.173.201.248])
+	by mail11.truemail.it (Postfix) with ESMTPA id 055CF207D5;
+	Mon, 30 Nov 2026 08:39:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796024377;
+	bh=Zu7h1iQ6VGGlq+tn+rfk7U6StWT+eiVQfo/nnVU7DBk=; h=From:To:Subject;
+	b=xs2PHYBZialqQcG212T34uq4uXm5R1B4uprjwX4PMyRZULOL9Q2dimB1wLN3LVwAS
+	 ghuk/jxfxdn9KqdXvpKA86Uzbmo07YQ4hpEWg60RqqLZ3DiIi7i22sSl+lYCcA++LX
+	 93RsO35LYI6/xyITLbClYKzZcdTqsRJvtzAESqmyDq2ONA2Uee0Q7U3Uw2BsKovY3V
+	 7O8RjWXtg0j6nnIRVdibxzH1TLKQoCqnQfsyJSxlhyiNios//xq2DQ1+3sbfIDJmC0
+	 EbiiNpZ0ZIZXAHH7lGJy45qGDGZi4A40gYGudlnCCz7lh+nDrPZ6wdV+muPRRjfN+M
+	 n1CXdhhusrg/Q==
+Date: Mon, 30 Nov 2026 08:39:33 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org,
+	patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org, akpm@linux-foundation.org,
+	linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+	lkft-triage@lists.linaro.org, pavel@nabladev.com,
+	jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com, "Michael S. Tsirkin" <mst@redhat.com>,
+	sungbyeongchan <tjdqudcks0424@naver.com>
+Subject: Re: [PATCH 6.18 000/990] 6.18.66-rc2 review
+Message-ID: <20261130073933.GA8078@francesco-nb>
+References: <20261126105725.767748294@linuxfoundation.org>
+ <100e9459-ac70-4a3f-aed3-eefa395ebd78@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,63 +71,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <100e9459-ac70-4a3f-aed3-eefa395ebd78@kernel.org>
 
-Describe the QSPI flash SFDP as an NVMEM provider with the
-microchip,sst26vf-sfdp-eui layout, which exposes the factory-programmed
-EUI-48 as a "mac-address" cell, and point macb0 at it through
-nvmem-cells. This yields a stable MAC address on boards where U-Boot does
-not program one, instead of falling back to a random address.
+Hello,
 
-The sama5d27_wlsom1 SoM is fitted with the factory-programmed
-SST26VF064BEUI, and the QSPI flash node is only enabled on boards carrying
-that part, so the EUI-48 marker and its "mac-address" cell are always
-present. Boards without an EUI-programmed part simply do not reference the
-cell, so macb0 never defers waiting for it.
+On Fri, Nov 27, 2026 at 05:27:02PM +0100, Matthieu Baerts wrote:
+> I guess this is linked to one of these three patches (which are linked)
+> 
+>   virtio_ring: code cleanup in detach_buf_split
+>   virtio_ring: factor out split indirect detaching logic
+>   virtio_ring: use shadow flags when detaching split descriptors
+> 
+> They are the only ones modifying drivers/virtio/virtio_ring.c I think.
+> 
+> Do you want me to investigate more?
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
----
- arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi | 11 +++++++++++
- .../boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts    |  2 ++
- 2 files changed, 13 insertions(+)
+They are broken, and got removed from the queue
+https://lore.kernel.org/all/2026-11-26-1-daily-reply-0020@kernel.org/
 
-diff --git a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi
-index 6ce42a42a1bf..a4f55b2aa232 100644
---- a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi
-+++ b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1.dtsi
-@@ -238,6 +238,17 @@ qspi1_flash: flash@0 {
- 		m25p,fast-read;
- 		status = "disabled";
- 
-+		sfdp {
-+			compatible = "jedec,sfdp";
-+
-+			nvmem-layout {
-+				compatible = "microchip,sst26vf-sfdp-eui";
-+
-+				mac_address_eui48: mac-address {
-+				};
-+			};
-+		};
-+
- 		partitions {
- 			compatible = "fixed-partitions";
- 			#address-cells = <1>;
-diff --git a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts
-index 35a933eec573..5e87bf04bc47 100644
---- a/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts
-+++ b/arch/arm/boot/dts/microchip/at91-sama5d27_wlsom1_ek.dts
-@@ -97,6 +97,8 @@ uart6: serial@200 {
- 
- &macb0 {
- 	status = "okay";
-+	nvmem-cells = <&mac_address_eui48>;
-+	nvmem-cell-names = "mac-address";
- };
- 
- &pioA {
--- 
-2.43.0
+Francesco
 
