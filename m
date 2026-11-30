@@ -1,83 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068425;
-	b=yl8NwtohUr53jkoTnctcunTHCTC8mtTsHWrPnvOjqpc9zJt9vkeo901C+Q5KMvhuoXcK
-	 Q36IgUHd4l9Dnpb/uixY98X4qjRjjaOjAsDCCNSEQjjMCqwflK3FXnv36HnrMJAPIgfWc
-	 t98dfN6roske1HYGgd/a9gt/x2fhUu9Z0QDz/Za1hlmYC4wj682TIiTQaTF2n1FV1EPLe
-	 tbCMAwGxcURQMdLCW711TdiuM7rOahpCcnTndAsPIfFiRDlKtHBIBoAJlsBM1Mo6j+Vdn
-	 tbHnSiwILA2qcxMz5ROuczBk8dm73IrKfkOc4OBvjLRwum2Ke5UQzm9b2rb7S5IS0wg==
+	t=1796068474;
+	b=luadiPNcp1bprm2P7l+V4MC6fqMhW5Ikiw6Ru/3MJ3LevjmUHJ3fe88P7T1WJSU2LZXA
+	 16yPf/jH8aEawh5rl5qeALbLleuxV0m3rM8ONtBC/gYsmTr6sqdxmsORFECbRvOSlboAV
+	 y+5vZ52ORlUE/u+O5h9xn7VvonHu7u6qWXIMY198BnTmrKdayHnbzlUx+5b0S6YC5rAgE
+	 AOANr3hEt7VQZau2aF52wa7DPBFZiTsaYg0oG0nODQn521Kzoc1O80lx8T5JH+p/915ze
+	 2B7uRWQa919rkRSCnrWrVHzRc6DXzt11X56gnUHDe2ETVkUL0hj5e0cxp8b0Ddf+h6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068425;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1vI6jruJbl1MqWej+enM+/W9HgzbIFw1VMUZRyMuzCo=;
-	b=bQD/2WC4p5acgoHM4T2E5ou90EZetre+jeRTZPXwTH8BIhU93Thy+zDcFlZTjKzD0ReU
-	 j2+11NeJBmI3yar9plM7OEVFmTTOevmy8yhGWJ/hLbJkoKkpKWBr23auiY54EsGkaNVrb
-	 qHuZJls0mGJzHSZJnVLQ3V3uW9GBsvvTMU7cJrhPs9/cvgu7ZHkZk1WeRf2nFU/bqak1r
-	 x+Ls3PqLgEGXOGhEjMdixncet+3f8P81L6qc/2ZBO/2sxhDfB2AYv2dtq9MOEO1SGGzVt
-	 WSFPVL+aAVpTnzKywe8ySnhgMx0t1gkROjWZTiM06b1+BDIgEZ/TSOS7uYm/K+LcRyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068474;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=8Yc+OaT3xURvfqcT0dnH2CWKaumt5jN/INXMkr0X248=;
+	b=a5knmofQFyEE8mareMmeS2Ju3d+rxNgl66KawJz5jmAHU6AVOlW3H1DVLBB7smfPVqjn
+	 9DXVvhTsSvaKqZlm5fDiOiUrptCOs3bCELZOMoHV69xs8HSg/0sEQ8/ZqARBE+NBHEbdF
+	 jkKO6rrpNwd3xXRA7Szl9Di0iVSQRIQ6dpVzMCxEzQkhECxLtNp9Au6k85+VsMGGrDOBI
+	 WZN2svf3l+bXpf9bJ6uisFQC3X5TZWvs6CC09Ni/RBWvNAiIGKsGrup3LZW5jac5Y8Vbg
+	 jfs2ccaNlY9KdA5WBb03IGc/Jd9r40Rb8peETvuHHkjEo9WaYarSzH8yTPLXluDatVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcMXyKp4;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BhleCZ0G;
+	arc=none smtp.remote-ip=203.205.221.235
+Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9D1606A6B4;
-	Mon, 30 Nov 2026 19:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9D1606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25356606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25356606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcMXyKp4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796068425; x=1827604425;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=1vI6jruJbl1MqWej+enM+/W9HgzbIFw1VMUZRyMuzCo=;
-  b=YcMXyKp4fbDeFiRQa0v/Tc2Cv7HlHwblmwru0FAF/Ty656jLTsL/wR1f
-   3+YfZ0V7Z1g85iKxlEoQ/o1SkdRzAXyievY9DVW2b9SP+hDu6jSvYAo5f
-   7emV/LU74CN0IO2OIAiFVbEBtZ2mOqLp6HGR+pQcEcAxm9bhulFBTiQ81
-   0AreWlLk6FjHqb7Awz0Wbt+hZi4hldrD2bceX8nQ0wtvv+juD3uOsWr9W
-   Ja49+Cl4GuOMih+ndtfMuYHh9ILtEZ7NNgfepPm/hGqJ+GwnIC3GqG4Xs
-   xGeLpa//LBkLy6ozr0U0pKDX2VocFqWvoXHj7qWoIIUwp74YIHGPwyW+h
-   Q==;
-X-CSE-ConnectionGUID: x8n8cQJXQRK/i4r3GgxaYg==
-X-CSE-MsgGUID: otOfQVftSC+hu1j8Hb7PEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4805782"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4805782"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:53:41 -0800
-X-CSE-ConnectionGUID: 25TPAFFUSnWaQRvXe2y9Vg==
-X-CSE-MsgGUID: ykGEarn1QUe1wn+TCVTeqg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13036638"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 11:53:40 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	Dan Williams <djbw@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Daniel Byrne <daniel1.byrne@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 10/10] dmaengine: idxd: test a queue under its lock before quiescing it
-Date: Mon, 30 Nov 2026 11:47:21 -0800
-Message-ID: <20261130194721.1900266-11-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130194721.1900266-1-daniel1.byrne@intel.com>
-References: <20261130194721.1900266-1-daniel1.byrne@intel.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BhleCZ0G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796068469; bh=8Yc+OaT3xURvfqcT0dnH2CWKaumt5jN/INXMkr0X248=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BhleCZ0Gk4sD7+87si5XjTeSL4Lqz6JkVstrjBCn3FfGkqZEhzBE9BIsb2417KgEs
+	 2coobK4liAlcAmuPEfc3LCT40mXP6klnzWCzEcmG1pZHmsDD8PEqr07PrCPnEQ1Quf
+	 D8NDRQAIqu6ROsP3cyIdpXEkPKvwL/G4mxQrLpRg=
+Received: from [127.0.1.1] ([5.195.0.150])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id D991AE3E; Tue, 01 Dec 2026 03:54:25 +0800
+X-QQ-mid: xmsmtpt1796068465t2rosd460
+Message-ID: <tencent_C2A9B2AC5EBC880E725B97CC890350E39705@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+BhMxGTE1w+V/aqsVglqX0RNZKV/UUiXS4e3M6ovayAAd08tfsa
+	 OiAdxXeV/cs7bGpKcRMaxLJNRKfQF25Nfh2QFuWLt8OM68/ecDE9oM2+pBcMIw/4yKJMH/oqe4aO
+	 c60bEreDkNrXxmoPXKD57vesJJMZrM/rW3C0VV1x1O8MDPC4qd8BXUNqFrJdN3vb62QSedtOKs+2
+	 aRBeBRXIUfQzdsDqSlTW5fUknWO1KbmDsaFLDHoFOytKLY6vPGyL5s+cUkjwQaHtTLKpqGJDfNDC
+	 cT1ujxQzHSm5ssdlKi0WMwwOzhIONssn066KW/GVF9TBbBAJSEHjJ5ppZ98HTioAd1lwLBQ5sqxw
+	 r9NYFN3pbzqQ+prH6sFNvYmzhJBFjeg6yXI3YhhwPjTcNbBlyPWJO8883pflNtf3hQss8Kih9/L2
+	 Luphyzlfkg5oeknTzcmMKnsv4aWLBoKTIDxCYWYge3uT0Fm506I42GWNvURL8fZrzk3qeMIy8SGE
+	 hS8ITGGNGFBKe4PcsCKr89K4ZR3jkaP306r0dQqrm57EFXd1927yVbvBTZtBpjgr20dYCVt9SYDE
+	 VUo3nrI3mV9NU5egMFDZlxgHeXiHYzLL+y5G1TGECoq5k+y+NSeLz6NG7H7JwB6cZvFsSctUjH5N
+	 QFs3lBMriJKl4SNa5hQd7He3uEo22p6uTrnnSsigPY3YdjqNpYvDU6McRtLG1nX9hgdvHlmFMeEb
+	 9Bd2syuqTgSLi6naODTijlJuz9LtXV1RvSHZ5ur/ypalYUi572KKReaNsmACX58MAXc+3oP9y6Kl
+	 lMq9MErmf6xDUuRSX4VW9RnitlB7PeguTuvmKpXonMyogW1ZY6hbsU/5RIvjuxdk5l88cmko9PaC
+	 JC+YeuWb6Zado/AaNvW0+HfE8NgHFpIMS5pHS+ecaAgBU8uOzNT2F/iQWghXScV2GEkyS1ClNgrQ
+	 ITXfIYO535KAIQsLQ4LL7XvH7yWtLN4XelH9veyKLqpJJ7t2eEHb6RsznYCfrzch7kHy0fO8d5yc
+	 LP4x7vXDP66J6xIpQ//2qUfL5luL8qtvulxj44rQ==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+Date: Mon, 30 Nov 2026 19:54:25 +0000
+X-OQ-MSGID: <179606846589.2563946.2972346807736765524@qq.com>
+From: Jiawen Liu <1298662399@qq.com>
+To: Jernej =?utf-8?q?=C5=A0krabec?= <jernej.skrabec@gmail.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Samuel Holland <samuel@sholland.org>, dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] drm/sun4i: layer: stop frontend programming after resume failure
+In-Reply-To: <S2Q0E1SGRoeWU9AbICSpyA@gmail.com>
+References: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com> <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com> <S2Q0E1SGRoeWU9AbICSpyA@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,74 +79,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-idxd_wqs_quiesce() tests a queue's state and type without wq_lock and
-takes the lock only for the quiesce itself. The enable and the disable
-of a queue run under that lock from end to end, so the test can pass
-while one of them is under way, and the quiesce then runs once it is
-through. An enable that failed after it had stored the queue enabled
-never initialized wq_active, and a disable has released it by then.
-Either way percpu_ref_kill() works on a reference that has no data and
-dereferences NULL.
+Hi Jernej,
 
-The halt handler calls this for a halt that a system reset recovers
-from, and the interrupt thread calls it when it cannot allocate the
-work item for a revoked interrupt handle.
+Thanks for catching the stale framebuffer case. I'll disable the layer
+before returning from the failed frontend init and use
+dev_err_ratelimited() so repeated atomic updates don't flood the log.
 
-Test the queue again once the lock is held. A queue that reads enabled
-there has its reference. The test without the lock stays, as a filter
-that keeps the thread off a lock it must not wait for. Both callers run
-in the interrupt thread that also completes the device commands, and a
-queue's lock is held across such commands. The enable of a kernel queue
-and a cdev open issue theirs under the lock of a queue that does not
-read as an enabled kernel queue yet, so the filter skips that queue and
-the thread never waits for its lock. Taking every queue's lock here
-would let the thread and such a waiter wait for each other. An unbind
-issues its commands under the lock of a queue that does read as one, and
-the thread waits behind it, as it did before.
+I'll also correct the commit message. The put on disable doesn't balance
+a get on every update. The existing PM refcount issue deserves a
+separate fix.
 
-Fixes: 5b0c68c473a1 ("dmaengine: idxd: support reporting of halt interrupt")
-Cc: stable@vger.kernel.org # 5.13+
-Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
----
-New in v2.
+Thanks for the Reviewed-by on 1/2. I'll keep that patch unchanged and
+carry your tag. I'll send v2 as one thread with a cover letter.
 
- drivers/dma/idxd/init.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-index 4b827a329756..4f3693fb7975 100644
---- a/drivers/dma/idxd/init.c
-+++ b/drivers/dma/idxd/init.c
-@@ -1242,8 +1242,26 @@ void idxd_wqs_quiesce(struct idxd_device *idxd)
- 
- 	for (i = 0; i < idxd->max_wqs; i++) {
- 		wq = idxd->wqs[i];
-+		/*
-+		 * Skip a queue that does not read as an enabled kernel
-+		 * queue without taking its lock. This runs in the thread
-+		 * that completes the device commands, and the enable of a
-+		 * kernel queue and a cdev open hold the lock of such a
-+		 * queue while they wait for a command. An unbind holds the
-+		 * lock of an enabled kernel queue across its commands, and
-+		 * this waits behind it.
-+		 */
-+		if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
-+			continue;
-+		/*
-+		 * Test again under the lock. The enable and the disable of
-+		 * a queue hold it from end to end, so a queue that reads
-+		 * enabled here has its reference.
-+		 */
-+		mutex_lock(&wq->wq_lock);
- 		if (wq->state == IDXD_WQ_ENABLED && wq->type == IDXD_WQT_KERNEL)
--			idxd_wq_quiesce(wq);
-+			__idxd_wq_quiesce(wq);
-+		mutex_unlock(&wq->wq_lock);
- 	}
- }
- 
--- 
-2.43.0
+Thanks,
+Jiawen
 
