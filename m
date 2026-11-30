@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796010397;
-	b=PY0d+4wL9V4+9HlznAsMrL8NQr7A+BKiY24qFmgfxpaqNJfv7W9Wno/DA02vyX0KHWqw
-	 5DF+1fzk3c5ZrNXnMSDk9bo+hwGLi8YLnRjTwsVGIPTK0tig4LkcS8Jpd6xoeOiWhk11e
-	 I4g8UFcdF9B1F0DQ9C2NliWcUmbDt2PVUJbledqFwW3Mnzkn+Ycac40/B6F8RH/z0ThZd
-	 CUOzRnctjvcVbTK02DVOtjWxiMLngYaHA1Hv1KNj2olvjZXhmPlUDjYmBZVbdWqIJdf7y
-	 skIFaAh8e75YYZ7XgNOmv84PHQBcW1hnjcl0qzznCkhTH+n1lqAHlrpN3AD00A0vkUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010397;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8Dz+uHNp/ovLrh577ru4coKoHGadu1+L0gYf4ygq/NI=;
-	b=4jFdrg0ZscDl3Gwgh8GMln18JTvsxDCYwkc4f/jYY/YTWloLZjv1VP7Ouyv3RTa2NPBF
-	 1cd7SRdFdGF4WKDPwBLOYjv1JjClINkdaczth6i5YWyOWUYLdpS9y5yzgAFdT1WtJkRXt
-	 nrUVFy6F0IVhCtGhvsyqgpbJl1W691Sg7firpvgjMseNMiM0ewAuJ9+5D2rWaGwudjItG
-	 jqEsreAelH7rZ5QS917iavNhrJu9FtxZfM1XSLwJ3N7lKvqTmJIE3IFesBbh74+iENAd3
-	 PM+xWtspuMqzSLzvK+Ef/EJolvT6lHQNUYeilH1GyKdWREDSEbRorW3eaE9xz/wLZFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ENXiB+KP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.33
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011033.outbound.protection.outlook.com [52.101.62.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796010486;
+	b=4kkfacw9ZEScR0/4nRCP4TZT0zsawffrjS647YkWbt2MxHMCRse/qoF3/x1FhYDzOzhz
+	 jcwu2DHtRziGf0bjG6xxvR6j6IjTQeNn+JxYHPd0ysH1I5fz3mVMPZktt7kFf8Jr2GL8e
+	 pWbHuoQp4+eqgmIMpWPYxRq9rHLUkNw73dp0NoEXDTxLnkXIbGS3lZDCN3JziqfFxt69m
+	 i/PZpfknpBOKSXvd0UKgSX5fZQfwkEku3wsqJdPBe0zL7SPJvBqinsl68v1N08I5KHvuW
+	 hNK6ao0rLNovQXttrkOG8ZGjNkHEx0UqNSy202VIHlFKMmsMtPXQqDYp6YxQcYwDxIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010486;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9IGUg9/TnoctKKVg5frZLFCDN82c4OPhZdLH1rgz8G8=;
+	b=baQrp3AIbio/uwPKhVGQU9zUKod4GzbydiOamoRbaNB50ot5gJPxoD9Pddm9dVhyeXKv
+	 PCte85dJ3P75jv1NS81QF5pWkwyIFSIVb1vdXr+vlLK9fREqcL2+Yeh4oPJOTk66zAK4j
+	 Wz4hEa8uFdugLNRWBxgnZVZMZnuCHAu5WjuzkHlOqZ00Kt0I1A4VkgJkG8Y/g04n3Wjnp
+	 3qBOBZzy168GjVpgrELcCCiAj6pjX/Fjuk0Nbea+4dOJYQ/KyvEkrowg905mocGHMhbGT
+	 45IIORoi44HLRkmnCXzn3xhmIqD3xk4h3vnNAREe4hI7KyjlKd2PFRCzOFSNqpNmJNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OHBx5uNg;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87AA3606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87AA3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D562606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D562606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ENXiB+KP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IEwY6Mb2j3SI39R9t5WOFsH7TZvcMfs4F+wroLIN0MT95Ick6+A0nusDt5Up2bLooxhe5C1atm05Czkl05b+ecaJuPBZ7T/ua5wMbsjT6ZqxKHHgBqhQFcYZhpwcgL27f370rHYX/1DQL6jHbsf+mc/Ex6mPZeWlRxg3upXpXVn6VOapudI459wF2PmRhL+V7F392r7J7S+DrZwh8TOKLGNoC3GJFjs+RgeDKXgal9RfMX4Efnu6pGHeDaVBaTtfuH66nymbBpuIpGoL2mcFa5WNkbQ171cNJIxfUwdc6XUn5ZIGmFeDeJ/zxzfWKIhokGK8EgKF0vAPOeIT+Gpf1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8Dz+uHNp/ovLrh577ru4coKoHGadu1+L0gYf4ygq/NI=;
- b=izCBtdH/5BO+z5DXaVYgofw3cpqluKVYwXO8XNB82iKHkUYMac6v7lt1+i9M4OBXUe+CzZY/lF2AiMFNXMWBCPsIGnieTLNZJtYI71sH7JKD8j2s6mwcT7wvpjviJ/gwAOWcD4RMSGOxCXkkBWsMwTbtbdkK15D2KJp+VO1X0A3t982v0Zfq0KqBmoSpZ4Xi2+FATiVNjrwkcFv5Zak1x1ED3A65YPsN12ocFOorTrNll+WKPEAob1aQAdsLt3Lt2btzL+QpnQ2llsoSXVOyq7uSKgKUWrySpmPkEIjf4DjE7pMAdg++EFnLZfC8llQvUvOjSHATXdvs2c7nDNMKBQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=arm.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8Dz+uHNp/ovLrh577ru4coKoHGadu1+L0gYf4ygq/NI=;
- b=ENXiB+KPF010QfqbIyvHIdlNE20d1KQneQtevd0oDfxVyh+1UL8Rb+ytdghmn3jkpdW1YWEeKxRUK/7uGaMzUVtsk9i4mWyCai48Rkj8JLuYRUlEWMUQaly4ez6etbvT14dg9ZDixNnqMPyNTqxD6F5JkbQ/RphzEsMvlGIn/yE=
-Received: from SN7PR18CA0002.namprd18.prod.outlook.com (2603:10b6:806:f3::25)
- by DS7PR12MB6119.namprd12.prod.outlook.com (2603:10b6:8:99::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.11; Mon, 30 Nov 2026 03:46:27 +0000
-Received: from SN1PEPF000397B0.namprd05.prod.outlook.com
- (2603:10b6:806:f3:cafe::7f) by SN7PR18CA0002.outlook.office365.com
- (2603:10b6:806:f3::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 03:46:27 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- SN1PEPF000397B0.mail.protection.outlook.com (10.167.248.54) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 03:46:27 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 21:46:26 -0600
-Received: from [10.136.42.27] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 29 Nov 2026 21:46:23 -0600
-Message-ID: <0411e39f-4561-4cda-84f9-0bd48f0c489d@amd.com>
-Date: Mon, 30 Nov 2026 09:16:22 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OHBx5uNg
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so4705959b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:48:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796010485; x=1796615285; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9IGUg9/TnoctKKVg5frZLFCDN82c4OPhZdLH1rgz8G8=;
+        b=OHBx5uNgiXg5tJigVpYfI1BggwEpZ0tBpzXLi/bkG356VoW4oj0fmP2LsP7Hzl0Og1
+         2i3up53tp6+PwJgi3fTOxELo/6vBJIh+2Ji9okpHlzgm1SqyNlN8iug6VTKWx7Wmr/Un
+         4grVzzjw8gTaRFTT6k0tVS1AGe7ay0SPhDhtIbTz85x6/RPsg2HPVhbXIN74XZ1cUbrw
+         wPRQY+oezFksy7zWEorGF4pjW0cP4X9Qfnz/5blCjrCQFhpYxPDo2nJp8HOzgLMMc0jB
+         xZvjEkMPPv4elpB26vH3UgNtNgtN7SEMXLXrKKlnz2z4b+b+J87oSwEPSBK7n/Imck8J
+         641Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796010485; x=1796615285;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9IGUg9/TnoctKKVg5frZLFCDN82c4OPhZdLH1rgz8G8=;
+        b=ABEh1D7ZoO1JidnBVA2DdOW7hbZkDO+gpQLZ8le9b2kjDd4PGtunC4BuoGW6ldgqTP
+         TDrXXjV2Ec3P0yWQnXwikgWoZ5SbyKjqXB6CQNAKWSx132jQna8sk4iD3xGp5eeWxIzL
+         07YU82bQigo8BSXen4S1iknYqmYFa8yzfKy3M4kE6qJp6to529F4dP2aiv0xACF5eUCe
+         u3o8g5ndFJJh/T7xzEVRzeuvsy0a2UFha5zUGvuNcAX+L3Nxwz+CGChnDATVODwlDg8s
+         9OugbfF4IkHmY+8jeoFrmEb7nt3n/gWgRdDegSxHXUWVeTXOgzdL2mAGFpqnhpmaKaLm
+         PmjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWx0fEvmW6QTkPg22t/hTVMl0vSi8E2vvr/5Ke+xYKoK/vGaxsiXSUy1YdFihwX+JcojAH1bkP9MQ96+4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/p+tPOfQ86VoH8GIuwh0/Cu0T/TwiFB//eLm1QNC/SBG2n6oZI
+	bESErmSGKv1xmpltyZKI4fQKmhqma/5dhZiYYROHgEFLvvNCTbcd0jEyL6kVNIqa
+X-Gm-Gg: AZFdTZdT1MraF+j2LxuCEbXLGF+TDFpZVUhSY5ptKbA+GXuiBZ7LwPBcDaCtWqXD6na
+	UoB3L9Koi6MRpIlMYApp6VePOABHTwi7bpenvspbREeAfNYkLauePyJn6n3lD62iO6LW04cVtz9
+	USEZiOaDVvBiXuBKyqCnnhHDZFNTlAYlphivP/oHtITLYWZ+oYKRQBg+VRn/Z26tYboRKFhhYZt
+	1N5G0wNGY3rozsY5/mLTGOqCSRNKHqQ3Xn2pkwA8E2nRnG+ScwfpE10XotM+RGpyfBXik52RX6a
+	TnPTMmYcrBjn7VpjT7OeaKENl+gL30MPkujA3GHdDbaF+rC7q26sVEVcRBGf5nbjrHHOHzRtDfA
+	twRTJvqGz6O7tbO94oflsJp8LokO1qG+ljdq1vZ0LxFtq42JuuikISJTudfBQWCerovV8Mgy4cE
+	abf89PA04Vpbh2MjhnPZnxh0K24csDhCbrG6JfvuP6+zogy9e+3G5OhfWL0Wyl8maVJFIUSv6Su
+	l7HUT5tKVtOU1dYzUWyKRz7zfbs6yQgthOvhxuRNX26dbfEtOQ9Cpg8XWUov5U24EkZjHbRC/dE
+	P/clXCOJV6Hiu+DmvzLG5u5T8Q9jdoKzVv4pR30Kb1Ag7CKPahdJ159BwOwwZ7PVwFnSBTm/WCy
+	4zdB7aiqs5zVDJAyTjPG/t8W6Mg12
+X-Received: by 2002:a05:6a00:2341:b0:88b:9eca:951a with SMTP id d2e1a72fcca58-8c8792bf466mr30627537b3a.1.1796010485322;
+        Sun, 29 Nov 2026 19:48:05 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ca64ec4b9esm14602129b3a.24.2026.11.29.19.48.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:48:04 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] ASoC: hdmi-codec: ELD fixes for unplug and hotplug races
+Date: Mon, 30 Nov 2026 11:47:58 +0800
+Message-ID: <20261130034800.824934-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,103 +99,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq: schedutil: Allow use on UP kernels
-To: Christian Loehle <christian.loehle@arm.com>, Ingo Molnar
-	<mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli
-	<juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>
-CC: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
-	<rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
-	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	<mehmet.fide@gmail.com>, <linux-kernel@vger.kernel.org>
-References: <20261129201053.80590-1-christian.loehle@arm.com>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <20261129201053.80590-1-christian.loehle@arm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PEPF000397B0:EE_|DS7PR12MB6119:EE_
-X-MS-Office365-Filtering-Correlation-Id: b18736d7-e9e4-4f40-1c88-08df4e948310
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|7416014|10067099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	cofso1TSIJQ7fOpXKdSlJXSEapNI1Z8lyK4lhjzYd2n1Vs9ZPe3bawq1Se/3EH8xkWlY3TJDF9T5kH9gYaIeYDUaVqtdLmm6W/6glnCKnGRDpCzyv4iJO1StJZUS47Ii8CWrRn3+yiEwPjPUF1NswkVobflXK7nwm+0M1kjFHThgi69vPyx8ZO/kso8Qm/HsAbS3/8DFeIqQFXwsWBBLghDfZjnfj5UIqmSOxCKav5kFiRaQxLuNrRxeKHQ60AhheTb1ASih7qNdis1OIVQCiRthgg1B7/kqleQJdc+C94H4s+PuPJM8S3eqydL+nWbNJ4P7DIx83DLxsYkvWs/nRomSdnB91KwlRCYP1GZwlSjf6689VtA90KEVSGFELyDLqGhzNs7jAWIkjgWxHHVkYWXl1GrVw1nIFeFxY7P/ZIM6B2h51f4ah4dsHyBvcFQslBp52WifRv4si4BJt9PaPHdke3TEVIu1sGvJNSOgLUzm4rBEXpQCcUdt6glf0zsqaE0cPzg+EUx8BzofECO9R5/HiFMOVqCDX+h0Ah3/sZbKwVACOnQ2LRE++Sg91RevqYZRcZkxp/7403nsn+We5DhHelznjxi0dXV2XhZCCORgR5hs7CQ6DuJhPfQiROK7T9WCDxOaJbzkwVpnbsCK/whV3yj5GzDT6Y6SK8Y5dMi/34lJH0u9/zcwapGBeWHY
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(7416014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	bGvwtD5Y7rGceZzbyHtXRrOoi4rVfxVAgGDBQfPbC+Hs9OpbWC2l2myQ1cxSd17A9pFVR00lKlx3xyXsyl/VXKeaHJ8xWRYlzkuZCcIvo/fi2rgB6QEO7EraMxZ+LHmWhHQnAKW/RHu1flSmwkTTYqjLlLYX4jPIrmYVcKk+nX1mgVVtiyC/4HdfnIsIFI5mFF27LYh0TTY8lReuKEKmBSya9BItMz9nNuP1FGMswOcInCM2MmPnlT0F2mYrzxHR3s5Xv76a0hZoIlIRSGK+4p1n4dIiDihdpPHDcenFZrIKO/WkO3PU3HVTGy5wadKvkIabt7XgUiFNKQvhFnH58tTnWQU3acLRjEeX/PYQXIUt9q35S6hRWsyMll+NIu5HEssUlXxH8RtdhDc4acaLynJj5SFaHFr/xka+EI5TLsNwcaNKqy7aoADsOUcL+/2O
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:46:27.0261
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b18736d7-e9e4-4f40-1c88-08df4e948310
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SN1PEPF000397B0.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6119
+Content-Transfer-Encoding: 8bit
 
-Hello Chris,
+Two fixes for how hdmi-codec handles the ELD across hotplug.
 
-On 11/30/2026 1:40 AM, Christian Loehle wrote:
-> Schedutil was restricted to SMP when the scheduler did not provide
-> utilization data on UP. Commit cac5cefbade9 ("sched/smp: Make SMP
-> unconditional") enabled PELT accounting on UP, but schedutil's Kconfig
-> restrictions remained.
-> 
-> Allow UP kernels to build and select schedutil, including as their
-> default governor. Keep the existing performance default for ARM UP by
-> selecting schedutil automatically only on SMP.
-> 
-> Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+Patch 1 is v2 of "ASoC: hdmi-codec: Clear the parsed ELD on unplug".
+Patch 2 was sent separately as "ASoC: hdmi-codec: Hold the lock while
+the ELD is updated or read" and depends on patch 1, so they are now
+sent together.
 
-I can see schedutil running with all its glory on my UP server :-)
-Feel free to include:
+Changes in v2:
+- Patch 1: clear the ELD before reporting the unplug, as Mark
+  suggested, so userspace can't read the old ELD after the event.
+- Patch 2: rebased on the new patch 1. The unplug path now clears the
+  ELD under the lock and reports the jack after dropping it.
+- Use my full name in Signed-off-by.
 
-Reviewed-by: K Prateek Nayak <kprateek.nayak@amd.com>
-Tested-by: K Prateek Nayak <kprateek.nayak@amd.com>
+v1 of patch 1:
+https://lore.kernel.org/all/20261126103757.655758-1-rongh7426@gmail.com/
+v1 of patch 2:
+https://lore.kernel.org/all/20261129083329.786322-1-rongh7426@gmail.com/
 
-> ---
->  drivers/cpufreq/Kconfig | 4 +---
->  1 file changed, 1 insertion(+), 3 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/Kconfig b/drivers/cpufreq/Kconfig
-> index edc1299098d4..da6dd2acb3ce 100644
-> --- a/drivers/cpufreq/Kconfig
-> +++ b/drivers/cpufreq/Kconfig
-> @@ -37,7 +37,7 @@ config CPU_FREQ_STAT
->  choice
->  	prompt "Default CPUFreq governor"
->  	default CPU_FREQ_DEFAULT_GOV_USERSPACE if ARM_SA1110_CPUFREQ
-> -	default CPU_FREQ_DEFAULT_GOV_SCHEDUTIL if ARM64 || ARM
-> +	default CPU_FREQ_DEFAULT_GOV_SCHEDUTIL if (ARM64 || ARM) && SMP
->  	default CPU_FREQ_DEFAULT_GOV_SCHEDUTIL if (X86_INTEL_PSTATE || X86_AMD_PSTATE) && SMP
->  	default CPU_FREQ_DEFAULT_GOV_PERFORMANCE
->  	help
-> @@ -97,7 +97,6 @@ config CPU_FREQ_DEFAULT_GOV_CONSERVATIVE
->  
->  config CPU_FREQ_DEFAULT_GOV_SCHEDUTIL
->  	bool "schedutil"
-> -	depends on SMP
->  	select CPU_FREQ_GOV_SCHEDUTIL
->  	select CPU_FREQ_GOV_PERFORMANCE
->  	help
-> @@ -187,7 +186,6 @@ config CPU_FREQ_GOV_CONSERVATIVE
->  
->  config CPU_FREQ_GOV_SCHEDUTIL
->  	bool "'schedutil' cpufreq policy governor"
-> -	depends on SMP
->  	select CPU_FREQ_GOV_ATTR_SET
->  	select IRQ_WORK
->  	help
+Lin Tzu Yang (2):
+  ASoC: hdmi-codec: Clear the parsed ELD on unplug
+  ASoC: hdmi-codec: Hold the lock while the ELD is updated or read
+
+ sound/soc/codecs/hdmi-codec.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 -- 
-Thanks and Regards,
-Prateek
+2.51.1.windows.1
 
