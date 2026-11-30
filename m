@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029061;
-	b=o3Rtts117/e5azkhMDhi9epsPKVKcL080Vc8vOQSiw8bbE+OS7Wj4YIielf5OkfSZa41
-	 qNmiTX9cZ+M0k0QjhlcoazslwShPZJVQgwW9eITt/f/bIv8sZowuBc08x9VU0ZxjVBsvA
-	 lUuOZNw6gwllI6iLtsMOQNseQb2gib/yrZFb2qjg7Sa45a1nZNAG94zv3MEXE2r1bMnbc
-	 XYsTTQ6GqiDAg2JrPymdwoBm3RGsoMARGNFMAf3g0v278lno00mhh1GRWycwlZHt6ryAk
-	 WW+9x2fX/tNa/99+kCKmhrUFLruap/vB6F8PY52QiBmX5BwV1TCpAJeZuxuPT2LAVjg==
+	t=1796029053;
+	b=1P1VsWz8EIMIn0zkNzCR9IiYAIyln8uBUYdGIyQ/W2zGdbL4z3WKmQEJsmJsTbWBYGpa
+	 9WGANDib4adUtHilPiJ4clrEmQXeCmrXoG3BeNqWRKw3Gxxhws3zaQ7NgyfhfpZGMD2bj
+	 3wkfsoqK407WuSgvYzU1S2vqNDUjZVoSRMXGxdVRD6y2xrrp2M3Te7bUF5EYviX9Md6pa
+	 lO2wu86sKk+Ac/6tLIsBN5F1eYjxT50HwiXTQfraF7fi/rCKy9wAZhMno7XLYgn1jZluZ
+	 XXAsg5aGWLNEV8SsNYy+SLn4oC4uVghLTsQNDh6H/sX8zH9dMHXoUJF3ulBQqUxBogA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029053;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rE76QyWh38PQ8JKc9gTeUxanlSUOlTptbBAJWAKFGGk=;
-	b=k5t5731vvIu5jdHuMBUY7z6RlW2RCKzF8AHQFicFJb5jckOKW9NN4tYJtQ99NQbIL/Xd
-	 f0FdW+zf6z4LmXKH9bkDVVm5hQEMms/NRWN1MqQhawcRJ3doexXYlEvgUw8+ffFjtH+sm
-	 EFR7BqXYMEOKONmS++riCx5nRMjy0zXnHo3+9kOyGlUAYJrsI2yCc+JnCpUDIlCGXfsgJ
-	 xHdcj0VaF9DDZaMI2fp6ezPAFBbHDaxIJeOM038MxwgzPhp0EC9lMWK8m1EkEz/ARtVtU
-	 JgXIaZF+0H98sTVs/bhdaJdgiYXDfaaSBX2STlGe+tamICLNf++QRSaiN4xuCDMBd2Q==
+	bh=mmemuGHPLDGG4CWZE/a4M9oEUTVN9sMwuPE9c3oQiew=;
+	b=1jG9mn01Kr+OPMbOyrMO33d6GFErFHWg+V7L9FLSS5BnDqOGTApmVgLg6IWQKRfFaVPB
+	 HmTxqWmKvIwAHwCMDC+SR/wqux6fL6jplLsu7DoYYiWTlH7XtuigunhFyuFzOLNUgfWS/
+	 ovNpLvPqQ483e28V/B97fDDmBYIPuZFYxlBSD0JtU8332aryW3Oz0pWD84HwiRqOgeJFV
+	 1P2jDIHZphPWEkf5UPt1A3vRIMtZVim+xS6C5Fu73vENSE/qEMgdtgbDths70AG0c8WDb
+	 AzdVQA9gcbcvyjxWxyWBhIUZwEkKc0wTq5kbwFebnWtY5jhUmAkFLs78hny4q707rnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmzjHqBw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7+TXUQn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33674606A6AD;
-	Mon, 30 Nov 2026 08:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30835606A338;
+	Mon, 30 Nov 2026 08:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmzjHqBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B831F00926;
-	Mon, 30 Nov 2026 08:57:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7+TXUQn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41331F000C1;
+	Mon, 30 Nov 2026 08:57:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796029060;
-	bh=rE76QyWh38PQ8JKc9gTeUxanlSUOlTptbBAJWAKFGGk=;
+	s=k20260515; t=1796029052;
+	bh=mmemuGHPLDGG4CWZE/a4M9oEUTVN9sMwuPE9c3oQiew=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ZmzjHqBwWshLTGA+nIw+IFwyEMG6jtCHjwDht7bSibUcX+NPO+yJm+UjjOcZJdlat
-	 tjUWfY3NtDE6JmwdHD45QT+iDZG+CLOfdb7leUQV7ULmNiI2eDVEgjT/8jY7WhOwlI
-	 wgiX8cGHd1y2BspFGb44ZfLEiZIDABXlskIoKtdqXOoHn35mjnWPeligci7kzz+6zk
-	 plpm5xPt9EWwLV0zygqMX2B5RNRNVNOEB4ntK3VKhWc6MjhW5z6nJoYr7CYt1WGDvz
-	 S4oBpkjDI4d2mU1F7rKT1U6eLAanzx4NxhkwqevkaFXUqgajVKJQ7FT2wxtcwZ0Ra3
-	 eWXKIleLRL6mA==
+	b=H7+TXUQn1N1j3V7WpcSrmO0MF3DUMqkkW1DATnV7LSt+r/i/acHPvquwPIG6K8Tcp
+	 0oJ1CJgTF4pEPl5FzfVo8VQVucBqCkcI6GagAgUbVGZ78HU8zNybuappllqCUH7r0z
+	 tbyrIrbAC8ETXN8oCH5oXRrWMjeTuPhlilR69kIACFZAhJCqYi25L5vaz6tWnS0kjT
+	 H9WD0Cs62kf/JDSZtaQZfgfjkBhPnmh2OUWi8h1H+vNrMiajxGwXiD/bU4jEus+ZGH
+	 JnOciIQtpGgslaZ4XLIv97B71ZDN22f6PG4pRKWv9u4WfCezgqXK6TlnrnZo8iOnZe
+	 NDlE8d2iQX42A==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 30 Nov 2026 09:57:10 +0100
-Subject: [PATCH v2 5/6] fat: support O_TMPFILE on msdos
+Date: Mon, 30 Nov 2026 09:57:06 +0100
+Subject: [PATCH v2 1/6] fat: add fat_new_inode()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,120 +54,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-work-fat-tmpfile-v2-5-99af97d95683@kernel.org>
+Message-Id: <20261130-work-fat-tmpfile-v2-1-99af97d95683@kernel.org>
 References: <20261130-work-fat-tmpfile-v2-0-99af97d95683@kernel.org>
 In-Reply-To: <20261130-work-fat-tmpfile-v2-0-99af97d95683@kernel.org>
 To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, 
- Alexander Mikhalitsyn <alex@amutable.com>
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-04696
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3087; i=brauner@kernel.org;
- h=from:subject:message-id; bh=kDls1CZwEvaG4oLsGl3hdSU/abTffY7XiGUeItOKI0Q=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzWpV8yLeZH/45eW3uj5VOctq5u851PDzcm3GbK0Uqz
- Kdts41QRykLgxgXg6yYIotDu0m43HKeis1GmRowc1iZQIYwcHEKwESYXBgZ7my7UnJDZ6r0462+
- XaW9ZRfWp6zSTtr4ePaz3o7Jf1IW3WL4pyBaxC281c2Sk6n/aA2HYOmKIm1h12kCm69f77RLFc7
- kBAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1995; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=EGHPkwPrgHlarRS8P+DV2hvbuRJoCIetFaCWSPA+Qjw=;
+ b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzWhU4ep5aPvNJqIZx8KLLHNvubDbbVa7ub+qu+7IyO
+ +XzZOPMjlIWBjEuBlkxRRaHdpNwueU8FZuNMjVg5rAygQxh4OIUgIm8F2FkeJ163CdSrl1o1o6A
+ zYKLGP+0tZx0/aDbzCN09cfjhmO5jQw/GbMsHO6GH/9UuUpsippuoHCi+1/JQ5O8TN6o/9+sdeI
+ nFwA=
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Do what vfat does. msdos_link() creates the directory entry the same
-way msdos_create() does and handles ATTR_HIDDEN like do_msdos_rename().
-With the dots mount option a leading dot means the file is hidden and
-__fat_write_inode() writes the attributes from i_attrs. So i_attrs has
-to agree with the new name.
+Move allocating and filling in the inode out of fat_build_inode() into
+fat_new_inode(). The O_TMPFILE support in the following patches needs
+an inode built the same way but without attaching it.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+No functional changes.
+
+Suggested-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/fat/namei_msdos.c | 63 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
+ fs/fat/inode.c | 35 ++++++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
-diff --git a/fs/fat/namei_msdos.c b/fs/fat/namei_msdos.c
-index 36e6a14f1b134..14ef5d48d65e0 100644
---- a/fs/fat/namei_msdos.c
-+++ b/fs/fat/namei_msdos.c
-@@ -443,6 +443,67 @@ static int msdos_unlink(struct inode *dir, struct dentry *dentry)
- 	return err;
+diff --git a/fs/fat/inode.c b/fs/fat/inode.c
+index 642e690632d83..25b9d8e3bb7de 100644
+--- a/fs/fat/inode.c
++++ b/fs/fat/inode.c
+@@ -582,6 +582,26 @@ int fat_fill_inode(struct inode *inode, struct msdos_dir_entry *de)
+ 	return 0;
  }
  
-+/***** Give an O_TMPFILE its first name */
-+static int msdos_link(struct dentry *old_dentry, struct inode *dir,
-+		      struct dentry *dentry)
++/* Build an inode from @de without attaching or hashing it. */
++static struct inode *fat_new_inode(struct super_block *sb,
++				   struct msdos_dir_entry *de)
 +{
-+	struct inode *inode = d_inode(old_dentry);
-+	struct super_block *sb = dir->i_sb;
-+	struct fat_slot_info sinfo;
-+	unsigned char msdos_name[MSDOS_NAME];
-+	struct timespec64 ts;
-+	int err, err2, is_hid, old_attrs;
++	struct inode *inode;
++	int err;
 +
-+	/* FAT has no hard links. */
-+	if (inode->i_nlink)
-+		return -EPERM;
-+
-+	mutex_lock(&MSDOS_SB(sb)->s_lock);
-+
-+	err = msdos_format_new_name(dir, dentry, msdos_name, &is_hid);
-+	if (err)
-+		goto out;
-+
-+	ts = current_time(dir);
-+	err = msdos_add_entry(dir, msdos_name, 0, is_hid, 0, &ts, &sinfo);
-+	if (err)
-+		goto out;
-+	inode_inc_iversion(dir);
-+
-+	old_attrs = MSDOS_I(inode)->i_attrs;
-+	fat_attach(inode, sinfo.i_pos);
-+	if (is_hid)
-+		MSDOS_I(inode)->i_attrs |= ATTR_HIDDEN;
-+	else
-+		MSDOS_I(inode)->i_attrs &= ~ATTR_HIDDEN;
-+	mark_inode_dirty(inode);
-+	if (IS_DIRSYNC(dir)) {
-+		/* FIXME: this sync should be done within msdos_add_entry() */
-+		err = sync_inode_metadata(inode, 1);
-+		if (err)
-+			goto out_detach;
++	inode = new_inode(sb);
++	if (!inode)
++		return ERR_PTR(-ENOMEM);
++	inode->i_ino = iunique(sb, MSDOS_ROOT_INO);
++	inode_set_iversion(inode, 1);
++	err = fat_fill_inode(inode, de);
++	if (err) {
++		iput(inode);
++		return ERR_PTR(err);
 +	}
-+	brelse(sinfo.bh);
-+
-+	inc_nlink(inode);
-+	ihold(inode);
-+	d_instantiate(dentry, inode);
-+	mutex_unlock(&MSDOS_SB(sb)->s_lock);
-+	fat_flush_inodes(sb, dir, inode);
-+	return 0;
-+
-+out_detach:
-+	fat_detach(inode);
-+	MSDOS_I(inode)->i_attrs = old_attrs;
-+	err2 = fat_remove_entries(dir, &sinfo);	/* and releases bh */
-+	if (err2)
-+		fat_msg(sb, KERN_WARNING,
-+			"failed to roll back new entry (%d)", err2);
-+out:
-+	mutex_unlock(&MSDOS_SB(sb)->s_lock);
-+	return err;
++	return inode;
 +}
 +
- static int do_msdos_rename(struct inode *old_dir, unsigned char *old_name,
- 			   struct dentry *old_dentry,
- 			   struct inode *new_dir, unsigned char *new_name,
-@@ -655,10 +716,12 @@ static int msdos_rename(const struct mnt_idmap *idmap,
- static const struct inode_operations msdos_dir_inode_operations = {
- 	.create		= msdos_create,
- 	.lookup		= msdos_lookup,
-+	.link		= msdos_link,
- 	.unlink		= msdos_unlink,
- 	.mkdir		= msdos_mkdir,
- 	.rmdir		= msdos_rmdir,
- 	.rename		= msdos_rename,
-+	.tmpfile	= fat_tmpfile,
- 	.setattr	= fat_setattr,
- 	.getattr	= fat_getattr,
- 	.fileattr_get	= fat_fileattr_get,
+ static inline void fat_lock_build_inode(struct msdos_sb_info *sbi)
+ {
+ 	if (sbi->options.nfs == FAT_NFS_NOSTALE_RO)
+@@ -598,25 +618,14 @@ struct inode *fat_build_inode(struct super_block *sb,
+ 			struct msdos_dir_entry *de, loff_t i_pos)
+ {
+ 	struct inode *inode;
+-	int err;
+ 
+ 	fat_lock_build_inode(MSDOS_SB(sb));
+ 	inode = fat_iget(sb, i_pos);
+ 	if (inode)
+ 		goto out;
+-	inode = new_inode(sb);
+-	if (!inode) {
+-		inode = ERR_PTR(-ENOMEM);
+-		goto out;
+-	}
+-	inode->i_ino = iunique(sb, MSDOS_ROOT_INO);
+-	inode_set_iversion(inode, 1);
+-	err = fat_fill_inode(inode, de);
+-	if (err) {
+-		iput(inode);
+-		inode = ERR_PTR(err);
++	inode = fat_new_inode(sb, de);
++	if (IS_ERR(inode))
+ 		goto out;
+-	}
+ 	fat_attach(inode, i_pos);
+ 	insert_inode_hash(inode);
+ out:
 
 -- 
 2.53.0
