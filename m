@@ -1,77 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022462;
-	b=XMFngi3JsiReiDLIDQUBFX3KC3MJy4/IO2vPtLZHgtn0QL2dPrHGmZAwY2+yf5/gsqEX
-	 jQavVYvWJ/GOLIzy19DjZCjlB5jj+jbzZErEUjqVKzmfVIWH5v3+3g068Hb/B0UwklpH/
-	 jyGPVYk9E6LiAfQgpO1wQK4To29cssyEmV1pD4MfuEbvmPofiV+hrmJeE2kpIwO+0maUw
-	 REpr2Y8KAL2rB70wVOGl6QhPq2Zub66EtKXGSKlgieLZS9yIgEApU6RVpP4GhoY17ZWmY
-	 wzW1VCHXteOv2JjNgqVqDkEACR8lUGNKBnsTDUfMVMA82fOQlNdi3wvsNX++ETvx3iA==
+	t=1796022471;
+	b=vSa28ifK5LT8zcnEoweNvzhzp2gt6zDS4dv5cAD9Qn9LCskwN35adkbpdOySkCXxk3Yw
+	 J5rHDqpNbdLt76WcvvTv3b+atiGq0asXbbf/e4hf/uxJdB5SaGOogG5+mIXHstC/EZJqZ
+	 KLEvvgNd+65LyW1zteKZk0S6h8dT99oBaA69OOC6cKHEiTnQMEppVp1yqiwSaHgdSbW7u
+	 ek7eJSNlvhYs82ngsCji3jOHXdqmB/uebaed8jiOste2aM6Yg81/ui5kup4V2RWTU0t5v
+	 Gdb0EZutCqLZ7gCDrryV+klqdiwA4oSDkLxnfPSCab4kwoi4SN6YwqEwOu7mxlN46tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022471;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6khFW4MeSnffWnXbKo+agNMNpLEDZlmRpZCCe6JqCNw=;
-	b=Z2H6ApQmZmhZQnI56TYoXq277Cbf3MqEFs6dnJqNSUZZiFS/zE4V609gTODXas7YHOeG
-	 Dl7yqFKSoUN38HXSPrsx6N7BuMMoKNL0P5k/dJF39ceuFxFe8fD4GKqQAs5wK71KdHPmg
-	 aUfKYW3j8NwqDKBVBvTJUhvE3YXqFgv1dar0nfanyS4BMlAnucUfGgrCGxaXZSMbjRjWY
-	 5EXE566bfbOgOeUrRj3cUwgQt8QraqKUe3VZqSaw3XJ7Zwh9VO3lZhzklVqkjoEAh6NXq
-	 aTmX7qiVbHeHNFJCCTwhyzhMYyZeYXo4OpbzIXrT4sFT0jlUq1AnnLLlO4c+Lio9QsA==
+	bh=H8hvvRpKITg7vgDslRuhG3cqCOAnmw5pLgmgAcoJQws=;
+	b=Brv1RdN3VuYG1//gJutbZNDY1hCxHYAntlAD30GcpEKA8P5Qm5lmns/UQ6DtQ0iYyWkU
+	 5xqCk+idoP+QoAuib2LaybF4eZjmyrdcfRLkBP3ds/TzUY3cFjYiOpDw2WTtP3kyqM+gc
+	 8cwSa0BcuRyt/gTPyE48KY1Uubv49gArzjwqI2773+hWFo+15YUp6/744+k6DKpAsg4Cm
+	 qROIFnaLiFSHIJpjthxDrbuO9E9goScz71sJ8YyviBd5vtg2aKxwAQpifU1ChzMcNwvpe
+	 fXMhUcTsNAnKuOTBalUgODF8Uy9HctvSuHA3P9WN/Bmo0PJrMlubHqkfn3BbelaF85A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jztj7ZwB;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mLIn2qNg;
 	arc=none smtp.remote-ip=198.175.65.13
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B995606A327;
-	Mon, 30 Nov 2026 07:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B995606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810ED606A31C;
+	Mon, 30 Nov 2026 07:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 810ED606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jztj7ZwB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mLIn2qNg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796022462; x=1827558462;
+  t=1796022472; x=1827558472;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=6khFW4MeSnffWnXbKo+agNMNpLEDZlmRpZCCe6JqCNw=;
-  b=jztj7ZwB3ZAgvIdUbKKuPpyuFztCdbanYUH55aOUflYuWtjFGjJ1q/YR
-   434Qv1qPe7lCIaHutaUMSCKuia6hcTobIKGPYeb3TX9YYktqbI9ZbNNAT
-   CjWThLaUDkTLaVRvvYAydPKY5pdaszQpR/jfqmzh8n1D36CFqfr+1lGsF
-   eF6n9S/oLNd7+ySlJUo/xwADU/NedwJKhcNq6MrXTPPgYiTacT2yJAapS
-   chiShpJA8e01u3zquHWrgt4KySWzXyD5/4D/UzdNr/vHyKiCFUeJh00PA
-   FsFKyEy+Sdc4LhjIWveyXi88uIuiKRJA+0I29/qmTxKGyFUEidWy+lMFf
-   w==;
-X-CSE-ConnectionGUID: y7/wPPCBR5S8L+t5Qa+h7Q==
-X-CSE-MsgGUID: 99DkPgvTT8SMRvGE/9tisg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4743303"
+  bh=H8hvvRpKITg7vgDslRuhG3cqCOAnmw5pLgmgAcoJQws=;
+  b=mLIn2qNgM2MGcrWf2RQ6cpH3KXA2rszaYcNs4oqD4+jFS4mTkDslbAnl
+   g/E6VjZ8bMhRoN9KScPbDGVLOt5yTzYdsAh/J/sdmeVDHaCnD7LLqntbk
+   AOI2wTx2CCbQCkRUlrlGuwk8kADuEWoW+d4a8itmjPl2Mh86uhmz6SA86
+   FquLVLs8zAZhF9JRBwyz2lU0dLdyzsrbw9y41oAL6Ee1jT/n3wWDkdu/a
+   PZ3OGuEJbt65lAKHO0sf2YEDy9hqCAVMRXsvx6EpaAVXf/7Tf5c+fuCBF
+   Cmg2/xzv7OHnpN22/YGJG324H+PS38Q2Hu4XsJ9ROlnVDZBkUMq6kxzIU
+   g==;
+X-CSE-ConnectionGUID: 2GkftR/gQ0O6WmMSNkW9+g==
+X-CSE-MsgGUID: CC7+0HimS/+FL/kqEsFZiQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4743317"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4743303"
+   d="scan'208";a="4743317"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:07:42 -0800
-X-CSE-ConnectionGUID: emTQ1yHhT4SYfHpVba709Q==
-X-CSE-MsgGUID: +wJXJ+t/Tp+AGXvyDHVd8Q==
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:07:52 -0800
+X-CSE-ConnectionGUID: iyNwl2mbQxG6JumB0HGQ/A==
+X-CSE-MsgGUID: YFRmaHdSQF2jQkad/SlRAg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13465759"
+   d="scan'208";a="13465774"
 Received: from yufei-super-server.sh.intel.com ([10.239.92.104])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:07:39 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:07:49 -0800
 From: Fei Yu <fei.yu@intel.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: Kristen Accardi <kristen.c.accardi@intel.com>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Tom Zanussi <tom.zanussi@linux.intel.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] crypto: iaa - Only set cache control when the device supports it
-Date: Mon, 30 Nov 2026 15:13:27 +0800
-Message-ID: <20261130071327.3120126-1-fei.yu@intel.com>
+Subject: [PATCH 0/2] dmaengine: idxd: No shared wqs without shared wq support
+Date: Mon, 30 Nov 2026 15:13:36 +0800
+Message-ID: <20261130071338.3120264-1-fei.yu@intel.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -84,112 +83,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iaa_crypto sets IDXD_OP_FLAG_CC in every compress, decompress and
-verify descriptor. Cache control is optional: GENCAP bit 2 (Cache
-Control Support (Memory), cache_control_mem) tells whether the device
-accepts CC=1. The IAA on Nova Lake does not advertise it (GENCAP
-0x671f00801f1411), and fails each descriptor with status 0x11 (invalid
-flags) and invalid_flags 0x100, so no request is ever offloaded:
+A wq is shared unless WQ_FLAG_DEDICATED is set, so on a device without
+shared wq support (no ENQCMD, or no PASID) every wq starts out in a
+mode the device cannot use, and a wq goes back to that mode when it is
+disabled. Since a disabled wq keeps its group, the next device
+configuration fails; on the Nova Lake IAA, the restore after an FLR
+halts the device once iaa_crypto has released its wq.
 
-  total_comp_calls: 654612
-  total_completion_einval_errors: 654612
+Patch 1 makes dedicated the mode of every wq on such devices, at setup
+and after disable (the fix, for stable). Patch 2 rejects "shared" in
+the wq mode attribute there, so the invalid state cannot be set from
+userspace either; it is not needed for stable.
 
-zswap then stores every page uncompressed, which hides the failure
-apart from the error counter and a "cmp-rec" dump per request.
+Tested on Nova Lake (v7.3.4 based kernel, idxd and iaa_crypto built
+out of tree with this series): module reload, PCI unbind/bind and FLR
+10 times each with iaa_crypto bound, all pass. With wq0.0 released by
+iaa_crypto, an FLR no longer halts the device ("HALT: iax0 config
+fails" before), iax0 stays enabled and wq0.0 stays dedicated.
+"echo shared > wq0.0/mode" fails with EOPNOTSUPP.
 
-Set IDXD_OP_FLAG_CC only when the device advertises Cache Control
-Support (Memory). The capability is read once when the IAA device is
-added, and stored in struct iaa_device. Devices that support it, such
-as the Sapphire Rapids IAA (GENCAP 0x71f10901f0105), keep the current
-behavior.
+The series is based on dmaengine/next and also applies on top of
+"dmaengine: idxd: More error handling fixes" v2 [1].
 
-Fixes: 2ec6761df889 ("crypto: iaa - Add support for deflate-iaa compression algorithm")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fei Yu <fei.yu@intel.com>
----
-Tested on Nova Lake (v7.3.4 based kernel, iaa_crypto and idxd built
-out of tree with this patch): 7 rounds of 512 MB swapped out and in
-through zswap with deflate-iaa, data checked with SHA-256 each round:
-915727 HW compressions, 858471 HW decompressions, 0 einval or timeout
-errors, 0 software decompressions. Without the patch, all 654612
-compressions of the same test failed as shown above.
+[1] https://lore.kernel.org/r/20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com
 
-Tested on Sapphire Rapids (Ubuntu 6.17.0-42 kernel, iaa_crypto of
-v6.17.13 with and without this patch, built out of tree): GENCAP
-0x71f10901f0105 on all 8 IAAs, so CC stays set. An fprobe on
-idxd_submit_desc() shows the same descriptor flags with and without
-the patch (compress 0x1010c, decompress 0x10c, CC included). zswap with
-deflate-iaa, 3 rounds of 512 MB each, data checked with SHA-256: no
-einval or timeout errors, the same as without the patch.
+Fei Yu (2):
+  dmaengine: idxd: Keep wqs dedicated without shared wq support
+  dmaengine: idxd: Reject shared wq mode without shared wq support
 
- drivers/crypto/intel/iaa/iaa_crypto.h      |  3 +++
- drivers/crypto/intel/iaa/iaa_crypto_main.c | 16 +++++++++++++---
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/dma/idxd/device.c |  9 +++++++++
+ drivers/dma/idxd/idxd.h   | 13 +++++++++++++
+ drivers/dma/idxd/init.c   |  3 +++
+ drivers/dma/idxd/sysfs.c  |  2 ++
+ 4 files changed, 27 insertions(+)
 
-diff --git a/drivers/crypto/intel/iaa/iaa_crypto.h b/drivers/crypto/intel/iaa/iaa_crypto.h
-index 56985e395263..172f28aeb279 100644
---- a/drivers/crypto/intel/iaa/iaa_crypto.h
-+++ b/drivers/crypto/intel/iaa/iaa_crypto.h
-@@ -68,6 +68,9 @@ struct iaa_device {
- 	struct list_head		list;
- 	struct idxd_device		*idxd;
- 
-+	/* IDXD_OP_FLAG_CC if the device supports cache control, else 0 */
-+	u32				cache_control;
-+
- 	struct iaa_device_compression_mode	*compression_modes[IAA_COMP_MODES_MAX];
- 
- 	int				n_wq;
-diff --git a/drivers/crypto/intel/iaa/iaa_crypto_main.c b/drivers/crypto/intel/iaa/iaa_crypto_main.c
-index c9ab4b83ae02..3824b2240311 100644
---- a/drivers/crypto/intel/iaa/iaa_crypto_main.c
-+++ b/drivers/crypto/intel/iaa/iaa_crypto_main.c
-@@ -545,6 +545,14 @@ static struct iaa_device *add_iaa_device(struct idxd_device *idxd)
- 		return NULL;
- 
- 	iaa_device->idxd = idxd;
-+	/*
-+	 * Cache control (CC=1) hints the device to allocate its writes in the
-+	 * cache. It is optional: a device that does not advertise Cache Control
-+	 * Support (Memory) in GENCAP fails each descriptor with CC=1 with an
-+	 * invalid flags error.
-+	 */
-+	if (idxd->hw.gen_cap.cache_control_mem)
-+		iaa_device->cache_control = IDXD_OP_FLAG_CC;
- 
- 	list_add_tail(&iaa_device->list, &iaa_devices);
- 
-@@ -1194,7 +1202,7 @@ static int iaa_compress(struct crypto_tfm *tfm,	struct acomp_req *req,
- 	desc = idxd_desc->iax_hw;
- 
- 	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
--		IDXD_OP_FLAG_RD_SRC2_AECS | IDXD_OP_FLAG_CC;
-+		IDXD_OP_FLAG_RD_SRC2_AECS | iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_COMPRESS;
- 	desc->compr_flags = IAA_COMP_FLAGS;
- 	desc->priv = 0;
-@@ -1347,7 +1355,8 @@ static int iaa_compress_verify(struct crypto_tfm *tfm, struct acomp_req *req,
- 
- 	/* Verify (optional) - decompress and check crc, suppress dest write */
- 
--	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
-+	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
-+		      iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_DECOMPRESS;
- 	desc->decompr_flags = IAA_DECOMP_FLAGS | IAA_DECOMP_SUPPRESS_OUTPUT;
- 	desc->priv = 0;
-@@ -1431,7 +1440,8 @@ static int iaa_decompress(struct crypto_tfm *tfm, struct acomp_req *req,
- 	}
- 	desc = idxd_desc->iax_hw;
- 
--	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
-+	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
-+		      iaa_device->cache_control;
- 	desc->opcode = IAX_OPCODE_DECOMPRESS;
- 	desc->max_dst_size = PAGE_SIZE;
- 	desc->decompr_flags = IAA_DECOMP_FLAGS;
 
-base-commit: 9fb9278d13dca54ce7ecd3254c7df8839e59f03d
+base-commit: 2e02fb103be058cf8b2fb24112a74a2715e090f0
 -- 
 2.53.0
 
