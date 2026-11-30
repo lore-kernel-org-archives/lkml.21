@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127913;
-	b=KhryBt3CVITCNf7z6YBUCvaK53TTHa5AYYjXCLeCdVPWwrsmncq+RWOgfucNci0h9Ln+
-	 iqfWja1fKKLheYudb+yDoiOUNqvZ4YlAcVPfiyNj7YczMqF2szZuqOIfrYpIF4QPKn43l
-	 +CG6BhmpPT8MjwhW1k9xlTvomLPpyGX/bdifxDtCEMt8IexNrdggGTtrCOOPRxNu+EeaM
-	 EjQXrvuDUWixKA8fRjWMipMu7wh7KWwY7yAwMvrWn6HKf/vROly5dh9ZCaMTR5NeoKTZ5
-	 P1aHZd4D2+cOUih62nwzxFpg5SCKFhaQi2P1fe2akO++J3xPZXwdo9y+r39ebTYXkbw==
+	t=1796127912;
+	b=a3tsRI0SltWtgce17qFwFxBX+WjucX7hOEAwo5mnWJE35S99fMEsX3BiMKjg3VpEban+
+	 8yky3FzpUI1QzeDLIa5OQUNG05wDpEwW3ILxwj6ZE7Y3FcOngKzQ7HW3j/8Qgk/Yp+/9H
+	 Grl+ih4sM5KTldSe/Ktk5oqFYX8yavaBwgLbAxpFxvhrVQXxIBHZB5kO7/GH5Fwu8xNXI
+	 CyhTLc6Fi6YhjoACarGDGGN5xDqd2MW+SKEXTMXNMThV3+YQvXeqZalCu1euubxPeUago
+	 9Ux2w2cF9cEsOdqXE6+ArSx+MVk2QGHaGgZs2vjlKlc+/RZ5Bw1XlxNa2fVirtj2awg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127913;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fVafo7VVGOAxU7xppUD22xBkgF56cPIMm8sSKGz3KtE=;
-	b=DZnEAzIDp2u8XoC67J0kzvaqMSI9EW1RHaA7lcgmvEJUe6qmzjxdxum6UKuuHDapykMi
-	 CFoYSxa9qi56hX0SI/5J1rWFDdpFnjLpV/dAD2ZpnbKlyCmnRC65/PgWRFz7Uvsl51LOJ
-	 C082tdU0aqtQuTLJdlx8+OFP8fB2sZ64PhZlucB59wi1TnSo3zorWPsxKTglNBVCXg1tN
-	 sJHAYc9X6qTYEYz4dWiQo2VcYmMHUdawKNqXq364nV8Onb6KXf8pyv9ZHsDOCLogQWVTS
-	 wgxw483c2AcaEbP7P4VNA6gbgOYDfCAo3VhrqVDGHRWpqlQmlQtaS0TswxQXF32vkfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127912;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=s7utmGXZu2J80t9TcNqVHCx85v+iRLdZjlG/FIjMPD8=;
+	b=WY6iaogfVBZtGavJQRvjKaDabDnHLekfahAOG6qJSioBX5TaQmcNdC4NbhClyEtdX70Q
+	 uzog9azMl9TtG04BTpKxVxSnVEBQu2XyPyKrVhLenIdp2O3dhUzE7B02NywRCAuat/PmB
+	 GfObwVUJBUTMLISCtCG6e1QyYggGMkZGxnA9DL8sP4qvTQygBPqCJUTKe3OvJ/YEIW3nh
+	 8TFNBiS0Vt+bALPvZd4rJ1jZYDsiY8wSudftAH5p6fdim6xhrM/zer53PpRuKefFfENOz
+	 L29iMZiiKHScc25nOjQy1AjRduEJHmdMKU+UDoOP2kHfm1/ON9CDPbl5b0pshMNw+fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NWEm4Cu9;
-	arc=none smtp.remote-ip=95.215.58.70
-Received: from mta1.migadu.com (out-70.mta1.migadu.com [95.215.58.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2pwD9TT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BC5606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1BC5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4EA606A32C;
+	Tue,  1 Dec 2026 12:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NWEm4Cu9
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Dh7M6YJjkXymTwAnjqzCtNUHOOr/CM690rfac9vffno=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127910; v=1; x=1796732710;
- b=NWEm4Cu9QUR/sIshsvyl0XVWsFUGhzhrHBPYqDu6Jh44RnGW/WG8ks50ihiTwz2FuRNuozM6
- YP7n+qGi1igYx4BoSXjctztCAD9s25a0i1AZjCB3Z9NrBjg/pfNwk+gBpqUESRg+1EErVb2FopV
- F0GePyo7OwwW3HuOEQ8OI29Y=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7f6afb018433d512;
-	Tue, 01 Dec 2026 12:25:06 +0000
-X-Mizu-Trace-ID: 7f6afb018433d512
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Zijian Zhang <zijianzhang@bytedance.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 09/10] selftests/bpf: Fix errno expected by the wait send mem test of test_sockmap
-Date: Tue,  1 Dec 2026 20:18:57 +0800
-Message-ID: <20261201122055.269577-10-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
-References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2pwD9TT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42C71F0092B;
+	Tue,  1 Dec 2026 12:25:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796127912;
+	bh=s7utmGXZu2J80t9TcNqVHCx85v+iRLdZjlG/FIjMPD8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=g2pwD9TTaWqLdHv1+XanF5NGu+17uE4FrCnvfTtEmLxx6BDRkSn99lertsI0xKH78
+	 um09HRn53kOh4DKQq61y/ktT7AP8bTv/S3EFH3ol49YFAFeWqozLl+EZHYLxHck54J
+	 G1wL7OCiO/FOoCuYE8jJTSSaxTplpLyJ8uMNKbItF8lHme7Hr5y7p0AH0FEcUCQ9DJ
+	 Q7pV6/hgabeB5U47veejHuaWPX6JpBMiwlCsQuC14l0BSuTClF+f6TtJzQqsez6oS8
+	 BmeLdCq7COcVrxCPEArQmTDeShHLQT598/uUMZHiAzATgIXComYkmRfDNg0pJ2csIX
+	 96wjyBkEQ5q2Q==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, 
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Manuel Ebner <manuelebnerli@mailbox.org>
+Cc: sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261130092932.1812155-2-manuelebnerli@mailbox.org>
+References: <20261130092932.1812155-2-manuelebnerli@mailbox.org>
+Subject: Re: [PATCH] ASoC: SOF: fix kernel-doc
+Message-Id: <179606538260.253439.12094824721881210939.b4-ty@b4>
+Date: Mon, 30 Nov 2026 19:03:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,38 +66,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1068; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=25dyF3BVUIlvRcS/osBplRLbCj8tVhWqm3W+/l7+4Dk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL59iyJXLFgxdvGQ9/Krfi5SmM+NDjPlnh4s7eEQ3s33
+ 7z8PQcudZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAi3/sZGbb2ZT74eiU+nukW
+ 654ryp/SZxdOdFXoi3Cvtvv2OtA7J5fhn9E+4a3PO5oTEwUD3+3/qBW/MPSCl8bWkFOiPsbWKit
+ 6eAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The test closes the redirect target while the sender waits for its send
-memory. A part of the data has gone out, so sendmsg() returns that part
-and the test calls sendmsg() again.
+On Mon, 30 Nov 2026 10:29:32 +0100, Manuel Ebner wrote:
+> ASoC: SOF: fix kernel-doc
 
-With apply_bytes, the previous patch keeps the verdict for the bytes that
-were not sent. The next sendmsg() sends to the same target and returns
--EPIPE, instead of running the prog again, which no longer finds the
-target in the map and returns SK_DROP, -EACCES.
+Applied to
 
-Accept -EPIPE as well.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- tools/testing/selftests/bpf/test_sockmap.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thanks!
 
-diff --git a/tools/testing/selftests/bpf/test_sockmap.c b/tools/testing/selftests/bpf/test_sockmap.c
-index aaf2050e88450..771146268df77 100644
---- a/tools/testing/selftests/bpf/test_sockmap.c
-+++ b/tools/testing/selftests/bpf/test_sockmap.c
-@@ -566,7 +566,8 @@ static int msg_loop(int fd, int iov_count, int iov_length, int cnt,
- 			sent = sendmsg(fd, &msg, flags);
- 
- 			if (!drop && sent < 0) {
--				if (opt->tx_wait_mem && errno == EACCES) {
-+				if (opt->tx_wait_mem &&
-+				    (errno == EACCES || errno == EPIPE)) {
- 					errno = 0;
- 					goto out_errno;
- 				}
--- 
-2.43.0
+[1/1] ASoC: SOF: fix kernel-doc
+      https://git.kernel.org/broonie/sound/c/dccd5c63dd37
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
