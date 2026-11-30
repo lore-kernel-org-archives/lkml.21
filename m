@@ -1,94 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041632;
-	b=npDyWL7pdMY+K4HX4g9q+6csgcHjuw6KPYTxX8h92W0S8w2YNqO845KtBp+tqP+o7Eq2
-	 tx/qPT5Q5K2bb6Gx0MH+xFDyxdfW086R81GKp0jj22XeMsPM0LZClJaUm1gM/Y32NuhVC
-	 Gip1zO/yta3k4MC9hcX+UuCmoGhcchVJsYJTWPUNZ2hucnycsgP/2Y7wPRsezwcFlTcfZ
-	 ZSuCtqG4AbtrepmBQq9dqHy1xuUGW9ZykGqNIZBaN9Jel/pT8appp/kxEwm/vAIS6LBqU
-	 24VS0k7NNazJ0qfFNiQPErcY7Cy/IcYQWi3UebY/OTCI3aYgKem2TJ9IFC2yzWvG0zQ==
+	t=1796041643;
+	b=maMLnBWazn51DVyTO5vi6SUewE5lfdX1b/HctbxAP7Dp2C330Q49VC3BsA/OEB0znQIj
+	 dgdnHnidEcrxXH2u6mwaJbh2zQopElQIq9kEnKgwzbfFNNpUbHxFgUg9msgalQ/rQii/7
+	 pPXrkyw6eMZsf6x345ozIxmWPF+aN84+32reMrWaoD2rYEKv7OzDSl724qgF5TtCLW7Z+
+	 A9IQ1UFET6NlS/vwdipry/WzTaRfmLxVoRz0dSaUxI53mESiYlHQsGXqTj2MQHTTX8mgV
+	 yMJnhcSSJpnCXcnXZnKv08s7INXOPy6XB6Q7ipNI/7Ty8xe0diBGdkP58S6cKk3jRMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041632;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=iUmHwqYqqErZjCy9PzLoSePchEIU92M85RjWLGdLjDs=;
-	b=4ECeEJA6cDwBq+iu2nr4Oe6GWgEJOkcBTGSjdjToCXbOGnR33HR56TWgJRxvRN6Mk2YG
-	 8Cb6x5ttp0a5OwN+xJd5ifvsO4gLLOla4macyitvJKk77gEdNgksTPss8smU/FaiEX6om
-	 gLHUpF9RvGcRZq4CsFyuq3OdE6bmOLJsg1oRpMl0NoPmMJu6K04QRDaksffBaltfiRfVn
-	 6ogMSoxTMHhQR5zB54F3getrvJEl81bAYWpR9CpLo6p6RFJHYmBcVl8c1CwKTHiDwbRk8
-	 7AIPFXvNdNrJjO+rOwUrE6P+SLgD2eZlFOHIqqagBcp4ew9DFrioYQ/a5Cp39e1IV+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041643;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LldLrWDj1Qy6qukAKX7LKWe2jlKN+03huiGSHjfjMMw=;
+	b=I5L8kZPn3R8wBOVJ9iULqeJN35cERb9UR3Dc3Ta3cGIRvHgqsHIlvg1HHorU+ySUV7wX
+	 WVIMxjspczOdRyy3zUyrs71AkOng+9WTUGWAZZgd7v2TE0OA92dJp0Yf6SzGpa7E1813b
+	 ZNKUu6V3x2qyGQBkrToAVmm5iuLCIOKYTiulCt/1AnCZfycMJXk+3iAYg17AUCZbk4rh7
+	 7WNJAlpuDrPCjjicLtH2EPqF5tozYV+kVKynhyYZWYLZBTUuaJij3RmSoRdWt8aPMHtTu
+	 U9gmuofH7mBswdxpGHuJVRnWcF1YlzUEvn2oU6bKjwegjnnP/kJkYS/cxYdagyn7lYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a8N68SqL;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ77GDXT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60014606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60014606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785C6606A31C;
+	Mon, 30 Nov 2026 12:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a8N68SqL
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YiLN2800062;
-	Mon, 30 Nov 2026 12:26:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iUmHwq
-	YqqErZjCy9PzLoSePchEIU92M85RjWLGdLjDs=; b=a8N68SqLvR1bpGWxcRwb3v
-	sILu0BN6IXubWQA5LATiVIp+jUN87+eMWcGXtCCbARmPF77yafqmtvI2s9mkcPAY
-	DAvRnQt3VmSNZEvVBKiK00IA63aePSIY6MVxVTMSKLNJvDtTZVgE5l8wkbeucpiQ
-	6eP2/xt1QxeS7/ZEuOgFPWEquKD21sRfuMKD8/VkEqAA5WdQeUGg7x4eNv7+JM7b
-	w4kx2k6aW1JIvh1qRKuSTz6qEd9euZ2JUVqRWqYIvWq8O55I7EBJPmA5ObXFubf6
-	wP816xE6r+p9AGkxmcoQPX0tDPq/q1iobkEa+f0bX/YHKoAosjMdWIJy3YYpjr4w
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5qq2b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:52 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YROH3289293;
-	Mon, 30 Nov 2026 12:26:52 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvcxnw-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:51 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUCQmmr32309634
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 12:26:48 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EA17820043;
-	Mon, 30 Nov 2026 12:26:47 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 968BF20040;
-	Mon, 30 Nov 2026 12:26:45 +0000 (GMT)
-Received: from Linuxdev.ibmuc.com (unknown [9.43.87.11])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 12:26:45 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: Venkat Rao Bagalkote <venkat88@linux.ibm.com>,
-        linux-kernel@vger.kernel.org, chleroy@kernel.org,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Subject: Re: [PATCHv3 00/19] powerpc/mm, pseries, powernv: Enable clang context analysis
-Date: Mon, 30 Nov 2026 17:56:44 +0530
-Message-ID: <179604151704.510846.10351959125286033732.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1795147055.git.ritesh.list@gmail.com>
-References: <cover.1795147055.git.ritesh.list@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQ77GDXT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38C21F00897;
+	Mon, 30 Nov 2026 12:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796041643;
+	bh=LldLrWDj1Qy6qukAKX7LKWe2jlKN+03huiGSHjfjMMw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=aQ77GDXTha6aBBH5Y/AWjSlTNjyC8aKZEkP5NE8djY/FML9idVxR7RAVuOJPzNZa4
+	 8SweMooFutMcDvhjhVi/wkqDkaaTLbb4cd0TsZCMXNT30+82T8npWVh6zjquCy3LvV
+	 AECOv8qt/q8G7ZZD2nQnIjS3N9i9YSQT+EuBVtrFV7JZQ0tl2coWbRwtyJ69QH9WcJ
+	 nYl79liUejGTHErqZHcpGF030OgWi7iFDnLrXz+cTvHg0vpA/WWCFGzSaAtCKsp552
+	 ljiQynUhPVWGvX2iO4CC5qtyJV1jzSkCtTbGxXZYUl5K7WMlNRMAgR73YkVFvZF7sf
+	 LK1NCajq5PJTQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,89 +50,81 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: cberSUXvLnJcRxJspyRbtd3brGOjwpum
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXzC/fWuiUSinr
- Mfu+6Qn7KxUMlmO87MVbu7wFLgnvzxypChSgNBzXJxHghwqCFD3wAIQ/vj4FruF1GW7y69YN1dI
- PR1IxZW0lcIUcOgS4Gj2cmNIx+nL6+0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX0/keKFDYIBXu
- ea5aXOpcNVv77uCawDIdNKNtH4IYutiR8luVCmqLDkVrZH94IcYSGSdVsVqHSIrICdjXjpdfkcK
- +ft5KUuCTxDG9Ml5V1Bjo8If3njjMVS+qHyB4QhtC//oLRK+VeulzIqoyHq1RC7OuG3S5ao2sjE
- ztzOogYKnAxTWzmkZGeeOx1nKY9uMXBfN8FOwd0k3on+sGygXiX20zGgTnmtOEhqnKsyCvv6E3I
- oBFFI5ibVDXou/oU3+lOI5Tp26Z8A/r6PrfhhJjr7e978Mr6VQPZO+dOMWKdiGuVb78aOiTWryX
- k6YceydYLAE3Vwar8q8kSIRHKUPe2HNHRQGojAhkyhWw8rhYPac6OvNxKc7bDmeBsVptUHMQBzx
- kpChzjMcydoClxvUlDWdP6WI3KIexzzJs0onhPIjkOtCXIKoDDVUTrnyl+UXeqOUW2MgJMH39ar
- AuSGzwQD3ha01eVaJHQ==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0d6b8d cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=9zWaVFnyQGDlAAbWz_wA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: YI3ZyPVOe-8llnys2RK48pkZIetECh1-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300048
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/3] media: qcom: iris: venc: keep the crop
+ rectangle in visible resolution space
+From: bod@kernel.org
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Wangao Wang <wangao.wang@oss.qualcomm.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261117-iris-fixes-v2-1-0b21201ab137@oss.qualcomm.com>
+References: <20261117-iris-fixes-v2-0-0b21201ab137@oss.qualcomm.com>
+ <20261117-iris-fixes-v2-1-0b21201ab137@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:27:17 +0000
+Message-Id: <179604163782.1329975.7480083687803430039.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1615; i=bod@kernel.org;
+ h=from:subject:message-id; bh=HCfHLxIvLTgf5vbccwyAR+vkImrBd7qMuTbyrUCLi+I=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDWum6/b22KQBXuI+tKAmHV/eNBCUf0wJYFOku
+ Hln9caL8tWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw1rpgAKCRAicTuzoY3I
+ OqxQD/9ruxclxCYLIMEXDW3YjBk4Edvkmru5g3IURw9/ZgUdGV6kH1C/LvztWe8yjgSG0HmyAoz
+ JT97QNhLwXCFdopqOLM0w3sSPb1AUeBTRfSEJTGfmib+5q7jlGk7tbDcjfg0IeNGCR+Il45MOTm
+ UuLPECIL6jGUdhWWhZDrfQliK2w531gPGpTwjfE2wulwstGU/lXWCNTaFKSQ4PTBMxC2fDWG0BF
+ la73LQOObiYjyjP5nvDxGikHbMgWi2KWJEDre2HXqiJJQ3F0ciGHTzm3eUwlrnKO/vLB/Vvi7/Y
+ qk++akAiOM3i2qY9rSLeyLdZP7dd1e7V8F3EElTVVyD2BFMPB4MWlN2pFHjHjH0vNGsO0G0o5Xi
+ 7dAasj8qIvLohlNy9bPRVPUuA8rIxVyzfZ2S+l434cdncVBoEqGn1MipUqsnZBolNYp1OhUiGCS
+ cjHA+6rZ9uy5+IEMV9PACgSWodJeCxeYl4uHWWHQCYOucWfUcMzqDHHGggzy/q36KpP69veLDVK
+ Ic9RITW5xXcNB/BgIlaaeOkGTW0NkRjBvAsNZcytZsco2cC1pSaonV6ccXvdHKIJ0Zj1n20atFB
+ BntfhCvDogtRzS+HGAbGgIaojsAw9yoU1PyUmNU5pGnxjwBcXS/Rkl7ARuB8BLsuHqd9ZX+R6HO
+ GBAiiwEchc66q4w==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On Fri, 20 Nov 2026 09:32:59 +0530, Ritesh Harjani (IBM) wrote:
-> Enable Clang context analysis checking for most of powerpc/mm, pseries & powernv
-> platforms.
+On 2026-11-17 11:46 +0100, Loic Poulain wrote:
+> The encoder keeps two source resolutions. inst->fmt_src holds the padded
+> buffer geometry handed to userspace, with width aligned to 128 and height
+> to 32. enc_raw_width and enc_raw_height hold the visible resolution sent
+> to the firmware as HFI_PROP_RAW_RESOLUTION.
 > 
-> Lock acquire and release checking used to be done with Sparse. That support was
-> removed [1] and replaced with Clang context analysis [2].
+> inst->crop must use the visible resolution, because
+> iris_hfi_gen2_set_crop_offsets() computes
 > 
-> Note that enabling this caught a real locking rcu bug in arch/powerpc/mm
-> (Patch-1). Note, more invasive checkers to check what each lock protects
-> is deferred for later enablement.
+> 	bottom_offset = inst->enc_raw_height - inst->crop.height;
 > 
-> [...]
+> iris_venc_s_fmt_input() seeded inst->crop from the padded fmt_src instead,
+> so any height that is not a multiple of 32 underflows. Both offsets share
+> one payload word, so the right offset is corrupted too.
+> 
+> Seed inst->crop from the requested visible size, and report CROP_BOUNDS
+> and CROP_DEFAULT from enc_raw_*, so the bounds match the real source frame.
+> 
+> G_FMT is left as is. For contiguous NV12 pix_mp.height is the only way to
+> report the vertical luma padding, and the hardware is programmed with
+> scanline_y = ALIGN(h, 32).
+> 
+>   v4l2-ctl -d /dev/video1 \
+>       --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+>       --get-selection-output=target=crop
+> 
+> Before:
+> 
+>   Selection Video Output: crop, Left 0, Top 0, Width 1280, Height 736
+> 
+> After:
+> 
+>   Selection Video Output: crop, Left 0, Top 0, Width 1280, Height 720
+> 
+> Fixes: d9967fa37ca9 ("media: qcom: iris: Improve format alignment for encoder")
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
 
-Applied to powerpc/next.
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+---
+bod
 
-[01/19] powerpc/mm/book3s64: unlock RCU before returning from mm_iommu_is_devmem()
-        https://git.kernel.org/powerpc/c/d8a6f573d2e41f7780966d433fe6c66d79a6930c
-[02/19] powerpc/mm/book3s64: Rework tlbie() to remove conditional locking
-        https://git.kernel.org/powerpc/c/649a01e51a587293351c0fe7e26ad888856239fd
-[03/19] powerpc/64s/hash: Reference all arguments in the 4K pte_iterate_hashed_subpages()
-        https://git.kernel.org/powerpc/c/32f3ad73a01243d819aec542be634cce71b55539
-[04/19] powerpc/mm/book3s64: Rework native_flush_hash_range() to remove conditional locking
-        https://git.kernel.org/powerpc/c/c159e25b1565528a3f66edf0aee5b9e06f6d4ba7
-[05/19] powerpc/mm/book3s64: Annotate the subpage-protection PTE lock
-        https://git.kernel.org/powerpc/c/bed9247d45f30b16c474cd265c8c5852ac16f231
-[06/19] powerpc/mm: Rework nohash TLB broadcast locking
-        https://git.kernel.org/powerpc/c/65424ff9efd6f1adf60dc2376ddefe84b031afc7
-[07/19] powerpc/mm: Enable context analysis
-        https://git.kernel.org/powerpc/c/87ef3133325bfbe13a16a244199ebe664bb19636
-[08/19] powerpc/pseries: Drop inline from hugepage invalidate
-        https://git.kernel.org/powerpc/c/2663a5d2ce312eb57c53008c2ad0f861231ae72d
-[09/19] powerpc/pseries: Rework hugepage invalidate to remove conditional locking
-        https://git.kernel.org/powerpc/c/9ef129cddb7c64144ce4e224fc49f9ea1fa3fe5b
-[10/19] powerpc/pseries: Rework hash flush to remove conditional locking
-        https://git.kernel.org/powerpc/c/1d39eacbdddacd53e2d5b95c63b660c2d3bb89b5
-[11/19] powerpc/pseries: Add context annotations for the DTL worker lock
-        https://git.kernel.org/powerpc/c/196ad45c594bb46310661d77446a427b6f8d1b4e
-[12/19] powerpc/pseries: Annotate the VPD sequence lock context
-        https://git.kernel.org/powerpc/c/e0b1d91610a688ad1f8adff33962f00fae176845
-[13/19] powerpc/pseries: Annotate the RTAS indices sequence lock context
-        https://git.kernel.org/powerpc/c/23ae8c49d986fd998db0e4d581512a7950fe29e0
-[14/19] powerpc/pseries: Annotate the RTAS physical-attestation sequence lock context
-        https://git.kernel.org/powerpc/c/dc032ac72d240354a8b11f56e234927f6b250945
-[15/19] powerpc/pseries: Annotate the DTL debugfs read lock context
-        https://git.kernel.org/powerpc/c/f40d8b9c6efb73b93af952be612e9a6c46f852a1
-[16/19] powerpc/pseries: Disable context analysis for the CMM hotplug notifier
-        https://git.kernel.org/powerpc/c/5bf31ab770fc4b714c25fb29a89dd383a17369ba
-[17/19] powerpc/pseries: Enable context analysis
-        https://git.kernel.org/powerpc/c/dc3641bd40c73b346b4dfb9a6af18d5a19c0a5ef
-[18/19] powerpc/powernv: Rework OPAL console write to remove conditional locking
-        https://git.kernel.org/powerpc/c/eb917a9846aac7cb470293ce89f08d6eec2c5524
-[19/19] powerpc/powernv: Enable context analysis
-        https://git.kernel.org/powerpc/c/57f7a692020a3511f884ded876bbf37025927502
-
-cheers
