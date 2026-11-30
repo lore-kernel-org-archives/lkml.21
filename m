@@ -1,62 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024517;
-	b=LhRnUV++eG4D1F5VyKUSk2x2pribC7gh+CMMX1WO4MetCyDbD8sO2YYC5Swp/HTAJqW2
-	 RzLZkuDgO/xfPevh/GJnXNdj5r7z9I4L2n7zjLJOIYrEXIOPJKZVLzGwD5nI4Ujnb7n8Y
-	 vZ6myVLcy37CdabUYQ/jjqFJT25tfM45+c7cmS0t032eTyvxECCTlzGAHQZkR6ienTAOU
-	 CLfoBy8RwEmw9EEqj5wYY6nEvpkH9m5x/N0rt0jr32uga+Ins5Qd4sMRnT3ej0Ze8xcUH
-	 ws1zNb8uGYdJqAfAxj2kMVXr+ns9ulWBWVBrFPYeQcttWp2plSiW4e9aTJtBtwOvIcw==
+	t=1796024589;
+	b=F6nr0ysAG/sCJ/3iuTPaAFCmM62hpUY8m2pmrvByZfPLMO84MmHsUYvirhrxMWbm2YeW
+	 fkOBujapwDihWw/6Qzk8TScIecrrDQh1TnAijFGVPWpXEuroMnz1JWlYP/gTnCtgfNfxv
+	 TF8VvZKReEpq5WwiHSWthW/POLr2bFQXdgO+b7sbO7Uzd8b/4nyAyzUAzGeosERKI20Iv
+	 wAIUTGgejhZ9U1ZmH6d3uc4UBlgw2ju38NnfDG4d76RaPmNtvqGAyg4gicr6LOANJzEyf
+	 94u0OL3H2fWaQyUG0aU73E7f8HE+O9MyzcdvVk+lRqUcaK7JPdG8AMpR7iZiHbA8cnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024517;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7UlboD2pYr+xyLC4QDI4/9VA4BQKAj2L/BcPINwQR0g=;
-	b=q6Lv9tDiV90wM+Gsw3dCaDqLslX1bVjshiKkiLXMCQmGnt4siPtnxXhacVyZA5DUtP9R
-	 bqyFv6tEu40frCZ3r+929ebo0BzBYOfWKO7pmneGdtmW0sEp8Ecz5yZhM7IKRgx1w4YHs
-	 sbRB9Xoi3046u+IpNPCHcd0969+LBLL++QdnIYmdSoty4ZWOYUCClsUO06/Zr2vuHT5Wr
-	 XQzV5KJXJyh1eTs5K3kdCRBGfwuJ15ULQOKO7bnURb7/B1Tdm3pV3g7GhYOUICTKmP2Py
-	 aqlB1qAGFWf4Be/ZRZc7CjD7qeB8PEjAGVtooOtTG+tGPAuo5UYo2KFZ/zjMP9rX+NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+	b=b1zss2IK89CianWKdhP7kw49zdVmDIEqFxsu5ylV2JIkYkTxOcyxP4D/6KO2465hTMb3
+	 nxSvUgG1BSCwn72ETUviUCIYFY+C/PYlgDeeHi0gxqkxkUJ5ujpIaQqLvjYrljp2t5wWj
+	 9LzyYxQwhBpCY55NzSisuMnb8iU2uFLJrJi6CZZzEUsGCgH/zhnD8W7qHDX8iM/DGS5Wz
+	 41aRMffitC1pUP0zMG4ZG+5HvMnqctJ5D71SAFtbw8zq49yuRHhZqiRlur8UyRxPA6lF4
+	 y1wrm2Mc8bItjR7uwPmXqw2Tu2oOo0zum1iQJBHqZFbis3VruKJJTxRSFs2OB42IVSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mr6zFL5e;
-	arc=none smtp.remote-ip=95.215.58.61
-Received: from mta1.migadu.com (out-61.mta1.migadu.com [95.215.58.61])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm2w9swG;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE500606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE500606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A86606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:43:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A86606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mr6zFL5e
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cRFgDkyPEjZIPT+p0Xtf/OD6PS0Fc561F1mVPTB5tSE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796024514; v=1; x=1796629314;
- b=Mr6zFL5e6GyTRT+6UNNjnALWWvccgSBORkpSCVZ4j6O8gQSM899YP3OKRu2pj9DWDK/lLxz3
- +TOdKVgxbqjlEqVrJn6CREVSAkRT9ae/WwJI7jrKC2xfkN1SCQReUxiQNJmr11yxbI7fx8zacOp
- t+rf8VsAeZ8tyDaPUMHulrdo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 12098f572db6d5cb;
-	Mon, 30 Nov 2026 07:41:54 +0000
-X-Mizu-Trace-ID: 12098f572db6d5cb
-X-Migadu-Flow: FLOW_OUT
-From: Hao Ge <hao.ge@linux.dev>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hao Ge <hao.ge@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: pcm: derive the audio timestamp for the DEFAULT type
-Date: Mon, 30 Nov 2026 15:41:44 +0800
-Message-Id: <20261130074144.120573-1-hao.ge@linux.dev>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm2w9swG
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b29b83fdf1so5188071b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:43:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796024588; x=1796629388; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+        b=nm2w9swGsBFBZOHfgy0uBYq6VOajI8Z7cX8qa5LbsPoQNVRHCUAOrKcvZ3+q8vOTy1
+         iRv4CQysxq9JU/wxMMZg18ZxFK6zAA15NCZPEqp/JSdHe2CZ5+fvyUKQw4LUceNWgnXL
+         3vVVhpkMK3xCIxS00DY6qoI/6Kwy26RPWQ6JDYFydEk0widKCrHg5+xkxbXMNJbvmDrP
+         52WpXu8GcFYisGOwwg/s86scCNiqfYuYGh7yDAPKFqUF2VYpC7gvssLeQvxGApGOuHK5
+         SOsE1LKzaWGHcrIaUbG9lYdSyATEwRceW7xU+Yhh4fcwte3X6v5MWcAJlRlMZ/g3eviB
+         6fzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796024588; x=1796629388;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+        b=xshdFv3XFBx2CnzCWtTx1ktEVbuJrCD9wwgViADoSbgTwwm5Sro1LzMBehGge4lKYv
+         npsJ2TTc0U2Cr6IsVrDeRo8y5mRQlyxyfGTvKgA0To86jN6IIIlUe/DFDkdV/mCywxxE
+         utPOCq/oyCncg8sQ2e3hgdndXyPlZ66Fp67Bq4n3fmx9vR3m4izzp7R+o8v3q6nA5xFF
+         hgF2Ud3rtCPb9ioU6NYxGH3OSo3Mwn/QLs5TZTMe33DhjJCNyuSPkQIBxxX/mU3ZOO+5
+         /KO48HYn5mScujxlCzeZDezalCR1A3Xu3jXVfkeXz4rxkK/IPekrQ+g1y1TTbg/5bNvr
+         wN8g==
+X-Forwarded-Encrypted: i=1; AL+hErG3LMxsyH94iwuUyOFuUeXtRr7EEVpnRxD7doUG5XuePzD91a5uB4hdXBvFfh80PhtCvbu5B6s/DcmiaE0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Pu0C4JSiA0paxRNO/75pXsZvFaMvMcMDlxmuX/6yBWbijfv6X
+	IvDEUD8BNMVtM7epF7NE4sjAK9HZFMxdzkAvEP4xFx6AXt0DUkDHwo1n
+X-Gm-Gg: AZFdTZcZi+p+eTPHWYgwCr2BKgEnT4X3M2mXBg6KOGfyhfRw7nwzqhazFCAfQerFc97
+	wAZu/830ZQYyO3JRWHXnbx1/j5AflhyaNI/IiILCRxtPY8EmFhPof+59zx4aEMqqxt5TlHC99rG
+	Mehqwsm3L6PJOZSxn+IhSJZmqOSnI405yxRW2z7jGK6pL60Co5lcREZnuPqo+I2gxMTIBPpToTS
+	CnCQBQVtom65FmfB2tsiOCKy183wFQ2fZSU23n8117ePAvLLoFK9KWrqnC+Mfb3QVQITjKqJXOo
+	1o4DGgOEAZTt0PzddBvU3YLzUZMTD3NkVtk3ZpfrDq7MYmLSIijHCO5wqKBVPgIRwCKREzKbRNN
+	DCvkwDYvCsaUoYO4zFzhKS21al1mkE8qEe1X9zE3N7M3cPqLnRj1n/i1CI/OBO8eDVE6XIov0g8
+	XwypX3DKmO+VXAJgXd4XCx96MMt5Bykv4vPdKjBxQdSHDi5B+27oINxVLjxCJno7/2+MtBEznSZ
+	YsMUyc6dH1q3PGYnE7R3launJZedwc2VU2fjBZbejQqKJ9id+EvtzSiOcwltTCGeu2RN5bgUr9F
+	IenJZAZHR/wAUhlheoDzI7531Mw=
+X-Received: by 2002:a05:6a00:80c:b0:8c2:5120:4218 with SMTP id d2e1a72fcca58-8c8792b5de6mr30090106b3a.7.1796024588508;
+        Sun, 29 Nov 2026 23:43:08 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm17135473b3a.15.2026.11.29.23.43.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:43:08 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:42:54 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>, 
+	Inochi Amaoto <inochiama@gmail.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Niklas Cassel <cassel@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Aksh Garg <a-garg7@ti.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Vladimir Oltean <olteanv@gmail.com>, 
+	Rhys Tumelty <rhys@tumelty.co.uk>, Qiang Yu <qiang.yu@oss.qualcomm.com>, 
+	Manikandan K Pillai <mpillai@cadence.com>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>, 
+	Hans Zhang <18255117159@163.com>, Yao Zi <me@ziyao.cc>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-ide@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, Yixun Lan <dlan@gentoo.org>, 
+	Longbin Li <looong.bin@gmail.com>
+Subject: Re: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration
+ PHYs
+Message-ID: <aw0oMxRItHlSB_Da@inochi.infowork>
+References: <20261130063607.294823-1-inochiama@gmail.com>
+ <20261130063607.294823-9-inochiama@gmail.com>
+ <173fe224-6ec9-4f40-b63c-b2d88887901f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,60 +113,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <173fe224-6ec9-4f40-b63c-b2d88887901f@kernel.org>
 
-snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-audio_tstamp_config.type_requested is not DEFAULT, while
-update_audio_tstamp() derives the timestamp from the buffer position
-only when audio_tstamp_report.actual_type is DEFAULT. The two
-conditions do not line up for a stream that requests the DEFAULT
-type. The callback is never called for such a stream, so actual_type
-stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-local audio_tstamp that was never written. This path never reaches a
-driver, so it cannot be fixed driver-side.
+On Mon, Nov 30, 2026 at 04:14:10PM +0900, Damien Le Moal wrote:
+> On 11/30/26 15:36, Inochi Amaoto wrote:
+> > Currently the i.MX8QM SATA PHY relies on the first two HSIO lanes
+> > for shared impedance calibration. Store these calibration PHYs in
+> > a bulk array and acquire them by name with devm_phy_bulk_get().
+> > Then process it in the lane id order in the imx8_sata_enable().
+> > 
+> > The document of this controller shows that the PHY will enter
+> > calibration mode only after it is deasserted. And this deassert
+> > is performed in the PHYs' power_on() callback. As the init()
+> > callback only enabled the clocks of the calibration PHY. It
+> > should be safe to use bulk api to init all the calibration PHYs
+> 
+> "should be safe" ? Did you actually test this or are you assuming it is ok and
+> works?
+> 
 
-  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
-   update_audio_tstamp+0x728/0x880 [snd_pcm]
-   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
-   snd_pcm_delay+0x258/0x890 [snd_pcm]
-   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
-   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
-   __se_sys_ioctl+0x1be/0x340
-   do_syscall_64+0x138/0x4b0
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  Local variable audio_tstamp created at:
-   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
+I checked the document and assumed it is OK as the document has no
+words on the requirement that the calibration PHYs should be init fully
+one by one.
 
-The reports come from a PipeWire stream querying
-SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-period elapsed interrupt.
+In fact, I already said it is untested as I do not have a borad in
+the cover letter.
 
-Also take the requested type into account in
-update_audio_tstamp(), and derive the timestamp from the buffer
-position when the caller asked for DEFAULT, which is what the type
-means.
+Regards,
+Inochi
 
-Fixes: 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hao Ge <hao.ge@linux.dev>
----
- sound/core/pcm_lib.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-index bb16738bb591..a243a91f9489 100644
---- a/sound/core/pcm_lib.c
-+++ b/sound/core/pcm_lib.c
-@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct snd_pcm_substream *substream,
- 		return;
- 
- 	if (!(substream->ops->get_time_info) ||
-+		(runtime->audio_tstamp_config.type_requested ==
-+			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
- 		(runtime->audio_tstamp_report.actual_type ==
- 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
- 
--- 
-2.25.1
-
+> If you actually tested this, then please reword.
+> 
+> Other that this, this looks good to me.
+> 
+> > before powering on them, as the bulk api can preserve the power
+> > on order.
+> > 
+> > Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> > Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
+> > ---
+> >  drivers/ata/ahci_imx.c | 54 +++++++++++++-----------------------------
+> >  1 file changed, 17 insertions(+), 37 deletions(-)
+> > 
+> > diff --git a/drivers/ata/ahci_imx.c b/drivers/ata/ahci_imx.c
+> > index 6aaa18e29abc..3f7856eb4f08 100644
+> > --- a/drivers/ata/ahci_imx.c
+> > +++ b/drivers/ata/ahci_imx.c
+> > @@ -25,6 +25,8 @@
+> >  
+> >  #define DRV_NAME "ahci-imx"
+> >  
+> > +#define NUM_CALIPHY		2
+> > +
+> >  enum {
+> >  	/* Timer 1-ms Register */
+> >  	IMX_TIMER1MS				= 0x00e0,
+> > @@ -66,8 +68,7 @@ struct imx_ahci_priv {
+> >  	struct clk *ahb_clk;
+> >  	struct regmap *gpr;
+> >  	struct phy *sata_phy;
+> > -	struct phy *cali_phy0;
+> > -	struct phy *cali_phy1;
+> > +	struct phy_bulk_data cali_phys[NUM_CALIPHY];
+> >  	bool no_device;
+> >  	bool first_time;
+> >  	u32 phy_params;
+> > @@ -428,30 +429,20 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  	 * Initialize the first two lane PHYs here, although only the
+> >  	 * third lane PHY is used by SATA.
+> >  	 */
+> > -	ret = phy_init(imxpriv->cali_phy0);
+> > +	ret = phy_bulk_init(NUM_CALIPHY, imxpriv->cali_phys);
+> >  	if (ret) {
+> >  		dev_err(dev, "cali PHY init failed\n");
+> >  		return ret;
+> >  	}
+> > -	ret = phy_power_on(imxpriv->cali_phy0);
+> > +	ret = phy_bulk_power_on(NUM_CALIPHY, imxpriv->cali_phys);
+> >  	if (ret) {
+> >  		dev_err(dev, "cali PHY power on failed\n");
+> > -		goto err_cali_phy0_exit;
+> > -	}
+> > -	ret = phy_init(imxpriv->cali_phy1);
+> > -	if (ret) {
+> > -		dev_err(dev, "cali PHY1 init failed\n");
+> > -		goto err_cali_phy0_off;
+> > -	}
+> > -	ret = phy_power_on(imxpriv->cali_phy1);
+> > -	if (ret) {
+> > -		dev_err(dev, "cali PHY1 power on failed\n");
+> > -		goto err_cali_phy1_exit;
+> > +		goto err_cali_phy_exit;
+> >  	}
+> >  	ret = phy_init(imxpriv->sata_phy);
+> >  	if (ret) {
+> >  		dev_err(dev, "sata PHY init failed\n");
+> > -		goto err_cali_phy1_off;
+> > +		goto err_cali_phy_off;
+> >  	}
+> >  	ret = phy_set_mode(imxpriv->sata_phy, PHY_MODE_SATA);
+> >  	if (ret) {
+> > @@ -465,10 +456,8 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  	}
+> >  
+> >  	/* The cali_phy# can be turned off after SATA PHY is initialized. */
+> > -	phy_power_off(imxpriv->cali_phy1);
+> > -	phy_exit(imxpriv->cali_phy1);
+> > -	phy_power_off(imxpriv->cali_phy0);
+> > -	phy_exit(imxpriv->cali_phy0);
+> > +	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
+> > +	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
+> >  
+> >  	/* RxWaterMark setting */
+> >  	val = readl(hpriv->mmio + IMX8QM_SATA_AHCI_PTC);
+> > @@ -480,14 +469,10 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  
+> >  err_sata_phy_exit:
+> >  	phy_exit(imxpriv->sata_phy);
+> > -err_cali_phy1_off:
+> > -	phy_power_off(imxpriv->cali_phy1);
+> > -err_cali_phy1_exit:
+> > -	phy_exit(imxpriv->cali_phy1);
+> > -err_cali_phy0_off:
+> > -	phy_power_off(imxpriv->cali_phy0);
+> > -err_cali_phy0_exit:
+> > -	phy_exit(imxpriv->cali_phy0);
+> > +err_cali_phy_off:
+> > +	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
+> > +err_cali_phy_exit:
+> > +	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
+> >  
+> >  	return ret;
+> >  }
+> > @@ -844,15 +829,10 @@ static int imx8_sata_probe(struct device *dev, struct imx_ahci_priv *imxpriv)
+> >  		return dev_err_probe(dev, PTR_ERR(imxpriv->sata_phy),
+> >  				     "Failed to get sata_phy\n");
+> >  
+> > -	imxpriv->cali_phy0 = devm_phy_get(dev, "cali-phy0");
+> > -	if (IS_ERR(imxpriv->cali_phy0))
+> > -		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy0),
+> > -				     "Failed to get cali_phy0\n");
+> > -	imxpriv->cali_phy1 = devm_phy_get(dev, "cali-phy1");
+> > -	if (IS_ERR(imxpriv->cali_phy1))
+> > -		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy1),
+> > -				     "Failed to get cali_phy1\n");
+> > -	return 0;
+> > +	imxpriv->cali_phys[0].id = "cali-phy0";
+> > +	imxpriv->cali_phys[1].id = "cali-phy1";
+> > +
+> > +	return devm_phy_bulk_get(dev, NUM_CALIPHY, imxpriv->cali_phys);
+> >  }
+> >  
+> >  static int imx_ahci_probe(struct platform_device *pdev)
+> 
+> 
+> -- 
+> Damien Le Moal
+> Western Digital Research
