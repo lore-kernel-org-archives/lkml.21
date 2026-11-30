@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795996858;
-	b=QZbdhyCO0AAu/5ZaYDivIap0qrOH0LvsV2FfyloxxAeTbHLTGd2TKN/E3q9eZBisMpKQ
-	 e8/9aaEiF6nTsBBal8pqOD+MzxxhEDIGvlZ0hi8beXTAJRUkWyAGMRH4BWu4F++22sRal
-	 bffqLurn12bop3LHxwRigCG/8KyccqyrImCRkrVqpR5XBAraJa/DHiJinR4eu6gjZVYcP
-	 N0YG+AN46dYY2E28g1snn61RQ68Box3Ga2OPcwqE2zqb+6kTeJMqndDCbk9ZrYJxCwbTy
-	 W34aEEQbP7Ir/Ab4lHKr9eDcmI7NTf+jhv+FcVkBg4bApnE54gwp5q7axM8DElXKrmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996858;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EPq8oXUQhpFdpYKXyxvEdlrq00L5v26OyXibE1xnqsI=;
-	b=fzhOJ0+wFaGY0zLMJ3kIPp0bZUaB5ygDK50X2p/3LfVGoRkXe2aXeL7uD3qNXMUJHyRW
-	 47qr1PC/Qq3Y1uiM+0Y7vsoL2bF12imGszE8UoW020I3DA7hHwe1QN6jDb7vAoV5QHOZm
-	 9w4AF/5Ii+IJIYvEpVX34qllPnIg/1da6oIpXobqb/YAq4/JSWe+IjLwXQyfgDXNFcs/r
-	 uK9ZBRRj8cZyuHD56xHJ5NFJEmqkB29LWxfAkpVBurAkr8QmdyjfkEWuur+Rphr5ZWzKA
-	 GPDKnHPp1QxU8KjFrm/7sxIK/+1mbd9Yc5gzEiAPSIj1M+pk8SHSJWq4NfJhaf6katQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0QAZx0Mc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795997018;
+	b=Rw4MEjTiBs3ukz6ODTAzuv39yw1e9clZ8sJEcrSkSu0nDeGovr9ZP9QajYv6wUSjgBaX
+	 qrRDS0QF4ocTxKCod/GXXTMr0y5X57U5d1WMAARJ0RoBEgMHfX+o53DhAs1zG/mAX22YC
+	 b4JZDGRws4TZST7UQT5oC5vKYjBE6JmgG37ni6k/L6sKrxBp0T1YxQFU6LMwKak6brnlw
+	 pY0k6wAFN3zdTT0KvxNJSNGFmEbzUGLYwoMz8Ul/WTFUTbHOMO2kwM5vJiTVSbNYopkFb
+	 niZTfjnMEdZ8sig6yZAszA1vz5770UrBfs1/Rqc/9tcGlx4laWAaAOmvXTmVTuBU9zQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997018;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=;
+	b=WtPrComMuLNXmlfio2pS2M7ELcXGAd5dU5HIXoPU3dospy8dMXRXJ0ewezSVh0tDeW8U
+	 r9Hq8nGjEpVCgJHRIsBPTEHTTEBIFAgLgW8XKa9fICSmg6l1tfSKaLGlgSKzvyyTw2yLC
+	 +mUZ4jppsbhb/kLsrslw7cPBPHl1sN4XqRBik+xNRtYeF6LgRdo8nY2vD0f3fcyxuRNS/
+	 EXpItx2itZkMk/nMgxlHwQt+m+Ql03srBJYuAX+nZC5MF9FHk+WHnNFjHHHdKvTPe0x7O
+	 pxykXw00cfyjTpLtYrEPcIMzfEJ7NqlskkGezbhLjWB/Rcq/RtN6pODlOa5IKnLSOEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b="0/Fc9+xK";
+	arc=none smtp.remote-ip=212.227.126.135
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75935606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:00:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75935606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFBA606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFBA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0QAZx0Mc
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so14940425a12.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:00:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795996856; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p6fQHo/NbVd5b8yX2Wd7ST8J7N/cabxKXNJsYcmDUgqUUgIZPXDcWUyYecivE9w0VJ
-         sP9OjffA5llUWyPNlnOjif24c1ai4ZL9K6zL+XDzekJ7fzLp3qXff/DfqycgsSFxaGXm
-         w4qYEKZSrDJLLqzdQcvZKxzfmRlOnfSo6B7zKNVUQFfSM7jZwbRC6AqyqUMA9xvXj5JD
-         YDXT/o3ZwQu8ZQwO/TautliaHV5uz37QayfgHTd6MxkRqvfN1KddBq/CdTlXBIBjqDP/
-         0Om3L3wr5ILiQra5TUXfCPN35vb6/6e+qwilGyEpg23X+z4TJCVT4pi2eU0cS9Q/LIkv
-         Z2+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EPq8oXUQhpFdpYKXyxvEdlrq00L5v26OyXibE1xnqsI=;
-        fh=cKYUHSO6v/fQhUuf6/8eDH0vrDHImdRgzIS7R3YsEec=;
-        b=Bzf00+jpYrMmPUSurB+TVJ1VRdPG9vhVXFc6Na/tPxScO56mmuVEQaG45lxYxXYwXV
-         YZkxQPVxejSa9CX0HRdHA1BTFaD11ldiy7iBc7g/nz6twgRQnqt7rnecDJWFBWbd99uB
-         ucW67nBZU67XXXQUAU0iEprPqF3NpmbF1JXs//Jhhrg9pbBUCTZfPVR5nQwK/Bv634ZI
-         5m50hlW1D6BqTo2WmuuDbKfEdUyzn6udmdvUGFUqqJZl5zj/BioYyKl3GedIOFFku9V1
-         TAeEunqEqCLFuuJGf78rUQeO8AvFNm7nS+BmAF985U9Q7MF8Fp9KSd7s1nNnFzLHijSv
-         cq0A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795996856; x=1796601656; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EPq8oXUQhpFdpYKXyxvEdlrq00L5v26OyXibE1xnqsI=;
-        b=0QAZx0McFwXls1RccH8RRl/bMaWC0deVZ0s6wageSXKOJWI4zfZY5C5YDoeWXtq5CJ
-         f4ZCKWmwuqeYXazLz/SLgezuJaEKFxhehVK5M+lLDt+/KbmlACpasKUjwCWDZCb/v0ww
-         avANdXS4JjG92XEnHbwF3q8DR6NsD/zz5VpDcxhpb3iAG+09W3GGybuny8WMlQeS11Ie
-         5A5vFGjLmvIjy3BTYXTn0aMrEcWKW/oX4C6y8vRM8umT9thMVO7cLCrWUKPrk07KdOn0
-         vEzCyqqsv+FAT+/5VYkEQTykdRc6L4gbUYGfWHOj1y3SDzWP68guR2yHTPL4OU/CWHFN
-         nuKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795996856; x=1796601656;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EPq8oXUQhpFdpYKXyxvEdlrq00L5v26OyXibE1xnqsI=;
-        b=owUCIpqI0MamlPOuoGk1cTAHKDwsboFR5BiZyJ5BHuYguJ+ijfQxtK2YsHAQJY69OF
-         8WA4+TgpVMP5ZpoQV9zCCKtbPbImCmxcs8Urig9jD3BKJjDgzmW2wL9ZIOPOH7yZEJh9
-         3l+rYGL0QS0SxiObDxNHPnpShQ8NaQmWOI52mKI2NY1PLX1xfIZ3gx5eydubyWbMxnd+
-         BTtiKjAeITMCDP3bj12lTc7YxJ4NuuLvwbHyLkAhK3uGeh/eOhFJ1vsQFGB4tnlPr7vu
-         txWj88ks0gLuVF1YH/H+0zGwFoYGJzhwc7QYJyUjuj1QgVkkB584isvlwALA7XxO8P8z
-         l8zQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcsaKOW5Vw9wTl5PUyVFoA9KeQ1n82/NcxLwrg90Fs066HCaZF7NOHpygP1+QvadRSgW0Qcc0lW6yeFVw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Z/T84IaprmC2Txq4Y1AMxoLbx075DdCWFomwSfoeCcGDRPHeS
-	Haj0LdQ5LezBjaP2W3HLilXyoxCARub/ZdyLGvHMepGbGM3SDufPIOjG4Svm0p0eZAMQA/WTV8R
-	n1ttli3rQkLWDAac3XHcVUdf2ESU28MU=
-X-Gm-Gg: AZFdTZfgE/teWAM9MjfE/v3HZ5uXPNUvUImF0DxzdGR65uY1qExSzSoIQWVXBtoY4DI
-	zvKqrIE+SwHEwiau6hXV+L7Cko7hC6i+No0hPcLha/Ldw1ujoWksFy2D/suDWDwlqlkSvfILaqG
-	DEvXRPDPcn/sptoiHPQeIcM0IwijOtNEY/dGAx1RRJhSx+tLnlBDKOcnz9SqRAXv8L3KrjXIjiV
-	0MmxgyBFnFHcbTaWezW8E+oa1DagcmZObqyzsi7CqrcSKn0Rehyf9kANGd71UeTb0x6B7v3s57Z
-	paWGiu+hup4nxtJSuFya0YFxg9AIyZwaxo+qnII9iajhfSr2AHxT7N1Lhs7UCvpAANR5nNSBtH2
-	Ad9EOfmOKnQovp5D+XMzqUdHT4sbqIXkg1t+6yRkwnq9humRc7DPnCyekGNPxOajoYQDc6g==
-X-Received: by 2002:a05:6402:a594:10b0:6b8:a711:65f3 with SMTP id
- 4fb4d7f45d1cf-6ba37e935e0mr17409182a12.14.1795996855382; Sun, 29 Nov 2026
- 16:00:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=0/Fc9+xK
+DKIM2-Signature:  i=1; m=1; t=1795997015;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:cqz78t/to10tCUGdyuMiimCAWQT+
+   v/t9uPaPUgpSnQybEnwFDTZv9jflx943wAa6M2CG+8wJvX9XoQG3bavBmLMOf0BrlSKXm8kwc/W
+   vkZAWJ0v3uZglJRrnWVKkY4XgBake4his8yuXBVRgWHf6an3f4T6fW5Vmm1fc0/UUe0crF+QPjJ
+   fbtYjlLdcedjTUA853ZgNkWgzNxLtZRF0n1mN3WOyguLlTWYWgcij1Bq2t9uK/vk4DU2HuJm4Vx
+   EJm4aAHLWffo8jl2dRgSqqU8mRpvUTDn7Aw8mHVmCaY9YgEdImaNyku54GpyVstqwv7n+pq9lI5
+   su6vUMdI/15SGw==;
+Message-Instance:  m=1;
+ h=sha256:
+   NFxQLM1IzfnHlnJaaUS07ZEXsgSj0zcZj+51oJV/6PQ=:
+   QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=,
+  sha512:
+   yV3qF3cZa7zTNeb0wnUFvQaMmtV7g0U9Rk2lROM02WOwLs1wEOs+uC2dAxqs8PHCCat0Z/UR60PKZ9lDnnDlQA==:
+   eBJ+ogASa52zAuLeL2YkW2sNxNl5D1oFNPem1pCpk5oLU0TeWJhvNZPXwd6Hwpc4WZgMx78GEOF3D/g+zfOZRg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1795996958; x=1796601758; i=jonas@jonasjelonek.de;
+	bh=QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=0/Fc9+xKRgmzdNulRWS6NlCtAdXVtCw5QkEL1c6oqSz6SRmClqVnjJyhc/DUB95H
+	 YlnrE77O1SK2WIl/ULU6V90h7L0EHnUIZi8CijJeAEgIxvjQGQz4WZOoYBINiY1PM
+	 zTBXDzZWkzE1lzJuFhUBLrStE3ktPMOVabmZ6HUiYs6pRu/uGVdfizYyba1fvweBj
+	 7C38G0/7ktytxTUt59aYgtLRWFKITIEGyAtDE9EsX6k04sD9vfzUULYxW8E/Iyyzq
+	 BegM0yTYLE/vi62bW4B0Djzmp338un8sOtnjYumbsnZUnZPfcjgww0VROG7SXPvSk
+	 9sEcvZImyv4JkV3uzg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1MeTkC-1y5m9q1hn2-00iEzs; Mon, 30
+ Nov 2026 01:02:38 +0100
+Message-ID: <3247ac84-8cbc-4c86-8bd1-4bc663af9de6@jonasjelonek.de>
+Date: Mon, 30 Nov 2026 01:02:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,480 +81,208 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-3-koray.fra@gmail.com>
- <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com> <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
-In-Reply-To: <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Mon, 30 Nov 2026 01:00:44 +0100
-X-Gm-Features: Aa3M54o8K72GEsmwfuQum7k1Yi98DJH7K7ImlSUV3GNcrlzEavrOfF0_MskKA8Q
-Message-ID: <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH net-next 0/2] Add Realtek XSGMII interface mode
+Content-Language: en-US
+To: "Christian Marangi (Ansuel)" <ansuelsmth@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261117084748.2387647-1-jonas@jonasjelonek.de>
+ <df35e0d4-9f1f-4882-bc6b-257add4e9fb1@lunn.ch>
+ <6fecc631-e493-4e05-aa3c-61a8b0d2d1cc@jonasjelonek.de>
+ <CA+_ehUy2UYqELMFhh7Gf0JZ2uwVHFg4kGFbz03DosfgQC5buJA@mail.gmail.com>
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+In-Reply-To: <CA+_ehUy2UYqELMFhh7Gf0JZ2uwVHFg4kGFbz03DosfgQC5buJA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:kwnwQgc5jCKhRwgjVA2HhN9h1GPaNGZCav1usV1Fs1GocAVN9Qw
+ saEwo7r4f7/npoUZVPKBJK6o6YjOw2MppAghxZ0Ba41sTSvXCzI+5c1JyCjzxC2RKiIbqeT
+ BKRClpA1LwzuCMxhhTN1yJRXAZaevXX/vBtDSJcBJe8/cxZJGG7VPWpJ/QGe/x9bgZFkxyM
+ HzE3m8uFYavKTn5hgYbDQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:x+YPdwzbt2E=;mQBqSkMqBCv+HwolZFBRvMbtSR7
+ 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
+ nfZjo5HCtWaI3i5TlcOUyUaM=
 
-On Sun, Nov 29, 2026 at 10:44=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
-rote:
->
-> On Sun Nov 29, 2026 at 3:23 PM CET, Amir Goldstein wrote:
-> > On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com=
-> wrote:
-> >>
-> >> Add read-write and read-only masks to the fileattr API to let
-> >> filesystems advertise their support for specific xflags, like
-> >> statx.stx_attributes_mask, and to let userspace specify only which
-> >> xflags it wants to change without needing a RMW cycle.
-> >>
-> >> The masks have the following semantics:
-> >> - read-write mask:
-> >>   * for filesystems: advertise which xflags they support changing
-> >>   * for userspace:   specify which xflags it wants to modify
-> >> - read-only mask:
-> >>   * for filesystems: advertise which xflags they support only reading
-> >>   * for userspace:   ignored
-> >>
-> >> And they should be filled according to the following:
-> >> - GET:
-> >>   each filesystem that wants to implement this new API fills the masks
-> >>   according to its supported read-write and read-only xflags,
-> >>   then:
-> >>   * for boolean xflags: it fills fsx_xflags with the current on-disk v=
-alue;
-> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and the
-> >>     xflag value in the struct field;
-> >> - SET:
-> >>   userspace fills the rw_mask with the bits of the xflags it wants to
-> >>   change, then:
-> >>   * for boolean xflags: it provides the xflag value as a bit in fa_xfl=
-ags;
-> >>   * for value xflags: it sets the xflag bit to 1 in fa_xflags and then
-> >>     provides the value in the struct field; if the xflag bit is set to=
- 0
-> >>     instead, this informs the kernel to unset/clear that value.
-> >>
-> >> To achieve this, add fa_xflags_rw_mask and fa_xflags_ro_mask to struct
-> >> file_attr, both __u64 to match fa_xflags' size, and bump
-> >> FILE_ATTR_SIZE_LATEST to FILE_ATTR_SIZE_VER1.
-> >>
-> >> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
-> >> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use masks=
-,
-> >> otherwise normal RMW semantics are used.
-> >>
-> >> Add equivalent masks and a has_masks selector to struct file_kattr, se=
-t
-> >> according to AT_FILEATTR_MASKS, so we can know when a user of this API
-> >> (userspace or filesystem) supports them.
-> >>
-> >> If AT_FILEATTR_MASKS is not specified:
-> >> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and strip n=
-ew
-> >>   xflags added in or after VER1, so older programs doing RMW don't pas=
-s
-> >>   them back on SET;
-> >> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask or
-> >>   fa_xflags_ro_mask is non-zero; if they're zero, convert the input as
-> >>   necessary for masks filesystem or do normal RMW for non-masks
-> >>   filesystems.
-> >>
-> >> If AT_FILEATTR_MASKS is specified:
-> >> - on GET: if the filesystem supports masks, they will be filled,
-> >>   otherwise they will be zero, either way return the full struct;
-> >> - on SET: with fa_xflags_rw_mask =3D 0, return early as a no-op after
-> >>   permission and support checks; if it's non-zero, convert the input a=
-s
-> >>   necessary for non-masks filesystems or pass the input directly to th=
-e
-> >>   filesystem if it supports masks.
-> >>
-> >> To make both non-masks and masks programs interact correctly with both
-> >> non-masks and masks filesystems, add:
-> >> - xflags_to_flags() / flags_to_xflags(): use fileattr_fill_*() to
-> >>   convert FS_XFLAG_* xflags to their FS_*_FL flag counterpart and
-> >>   vice-versa, returning only the converted bitmask;
-> >> - fileattr_set_mask_to_rmw() / fileattr_set_rmw_to_mask(): convert
-> >>   between non-masks read-modify-write API and masks API.
-> >>
-> >> Furthermore, add the missing FS_XFLAG_PROJID xflag, to allow userspace
-> >> to set the Project ID using file_[gs]etattr() by leveraging the new
-> >> masks. In order to prevent FS_IOC_FSSETXATTR from accepting
-> >> FS_XFLAG_PROJID, add FS_FILE_ATTR_XFLAGS_MASK (superset of
-> >> FS_XFLAGS_MASK) to support new xflags and use it to validate/clamp bot=
-h
-> >> the {fa,fsx}_xflags fields and the masks.
-> >>
-> >> Finally, move FILE_ATTR_SIZE_* constants from the user-facing
-> >> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
-> >>
-> >> Assisted-by: Gemini:3.8-flash Gemini:4-hydrogen antigravity-cli-1.5
-> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> >> ---
-...
-> >> +/*
-> >> + * Convert RMW input format without masks, coming from userspace, to =
-input
-> >> + * format with masks, for filesystems that already support masks.
-> >> + */
-> >
-> > Sorry I am not fond of this terminology as well
-> > It's not like the new API cannot be used RMW style.
-> > I suggest to stick with plain boring converter names like
-> > fileattr_set_v0_to_v1() similar to FS_XFLAGS_VER[01]_MASK
-> > comment below.
->
-> I really don't like v0_to_v1 or similar, because it's not informative on
-> what it's doing IMO.
->
+Hi,
 
-Fair enough.
-
-> > It's not like the new API cannot be used RMW style.
+On 23.11.26 13:44, Christian Marangi (Ansuel) wrote:
+> Il giorno lun 23 nov 2026 alle ore 13:36 Jonas Jelonek
+> <jonas@jonasjelonek.de> ha scritto:
+>> Hi Andrew,
+>>
+>> On 22.11.26 22:24, Andrew Lunn wrote:
+>>> On Tue, Nov 17, 2026 at 08:47:46AM +0000, Jonas Jelonek wrote:
+>>>> Hi,
+>>>>
+>>>> This RFC adds an explicit PHY interface mode for Realtek's proprietary
+>>>> XSGMII transport. It carries eight 10/100/1000 Mbps ports over one
+>>>> 10.3125 Gbaud SerDes lane. Each logical port remains limited to 1 Gbps;
+>>>> the aggregate serial rate is not a per-port Ethernet speed.
+>>> We should be careful with naming. We have already have QSGMII and
+>>> PSGMII, for Quad and Pent. X is too vague. So we should somehow
+>>> indicate 8, Oct.
+>> In principal I agree, the naming doesn't really fit the others. I just used
+>> Realtek's naming for now, they use XSGMII everywhere for this.
+>>
+>>> But...
+>>>
+>>>> Protocol identity and naming
+>>>> ----------------------------
+>>>>
+>>>> XSGMII is the name Realtek uses for this interface. Calling it simply
+>>>> "octal SGMII" would describe its capacity without identifying its
+>>>> protocol. Existing modes such as QSGMII and PSGMII already distinguish
+>>>> multiplexed MAC-PHY transports; the PSGMII introduction is an example of
+>>>> adding the generic mode definitions separately from a driver user [1].
+>>>>
+>>>> Cisco USGMII is a relevant comparison, but equivalent port capacity does
+>>>> not establish interoperability. Cisco defines Q-USGMII for four ports
+>>>> over 5.0 Gb/s and O-USGMII for eight ports over 10.0 Gb/s, using 8b/10b
+>>>> coding and a packet-control header [2]. Linux already represents the
+>>>> quad variant as "qusgmii", with its own control-word decoding [3].
+>>>>
+>>>> Realtek documents XSGMII and O-USGMII as separate RTL8218E interfaces:
+>>>> XSGMII runs at 10.3125 Gb/s and O-USGMII at 10.0 Gb/s, with different
+>>>> hardware strap selections [4]. The SDK also distinguishes them in
+>>>> phy_8218e_macIntfSerdesMode_get() and applies separate initialization
+>>>> tables. Realtek's O-USGMII is therefore the candidate for comparison
+>>>> with Cisco's octal USGMII; it is not evidence that XSGMII can be renamed
+>>>> to USGMII. Compatibility of those O-USGMII implementations would need
+>>>> separate confirmation.
+>>>>
+>>>> This proposal retains the vendor's XSGMII name rather than assigning an
+>>>> existing protocol name to a distinct hardware configuration. It does
+>>>> not assume a particular XSGMII line encoding merely from the line rate.
+>>> https://deepwiki.com/lotusmomo/airoha_sdk/3.1-sgmiixsgmii-drivers-and-apis
+>>>
+>>> Airoha also seems to have an XSGMII. Is it the same, or different?
+>> Looking at the referenced code it seems to me that this is rather used
+>> like 'xSGMII' - an umbrella term for SGMII, HSGMII and USXGMII in the
+>> SDK code. Probably the deepwiki side summarized that incorrectly.
+>>
+>> Overall I found no other usage or naming of a real XSGMII mode apart
+>> from Realtek switch SoCs and PHYs. Those PHYs (mostly RTL8218D
+>> and RTL8218E) apparently are exclusively used with Realtek switches.
+>> The RTL8218E might be used elsewhere too but in contrast, it explicitly
+>> also support O-USGMII as a separate interface next to XSGMII.
+>>
+>>> Adding Christian.
+>>>
+>>> I hope we are not going to have vendors introducing there own
+>>> variants, and we need
+>>>
+>>> PHY_INTERFACE_MODE_REALTEK_OSGMII & PHY_INTERFACE_MODE_AIROHA_OSGMII,
+>>> etc.
+>> Doing some more research on this, as already mentioned in the patch,
+>> there is O-USGMII: described by Cisco, being compatible to SGMII and
+>> QSGMII, using 8b/10b coding, 10Gbaud rate. Though, this should be
+>> totally separate from the proposed mode because it uses 10Gbaud
+>> instead of 10.3125Gbaud like XSGMII does.
+>>
+>> Apart from that I occasionally saw some vague information about an
+>> extension to USXGMII, allowing 8 ports and reusing the USXGMII spec
+>> control word and format.
+>>
+>> There is no detailed documentation about XSGMII, so assuming it uses
+>> any standardized frame format would be risky and very likely doesn't
+>> apply. The naming of the mode - given it'll be accepted somehow -
+>> should reflect that and not conflict with variants like 10G-QXGMII.
+>>
+> Hi Jonas and Andrew,
 >
-> If the new API is used RMW style, it will still have masks tho, so if
-> userspace does a read-modify-write cycle using masks, the semantics of
-> the action would change from "I read the old file, I'll change only what
-> I want, then I'll persist the changes" to "I read the old file; now I
-> want to write all the flags and each needs to have this value".
->
-> In my mind at least.
->
+> yes I agree with Jonas here... It seems to me any vendor after the 2.5g
+> ""apocalypse"" (2500base-x vs HSGMII) just decided to use random
+> naming as xSGMII with anything that transports 10g traffic.
 
-I could not understand why _set_rmw_to_mask() is a good
-representation of what it is doing.
+I think Realtek used X because of 10G, while Airoha seems to use that
+x just as placeholder.
 
-Please see this code for example and say if it reads better:
-
-        if (fa->use_masks && !old_ma->accepts_masks)
-                return fileattr_set_apply_masks(fa, old_ma);
-
-        if (!fa->use_masks && old_ma->accepts_masks)
-                return fileattr_set_derive_masks(fa, old_ma);
-
-...
-
-> >> + * Handle converting between RMW and masks formats based on userspace=
- and
-> >> + * filesystem support.
-> >> + * Preserve unchanged bits from old_ma.
-> >> + */
-> >> +static int fileattr_set_convert(struct file_kattr *fa,
-> >> +                               const struct file_kattr *old_ma)
-> >> +{
-> >> +       if (fa->has_masks) {
-> >> +               if (!old_ma->has_masks)
-> >> +                       return fileattr_set_mask_to_rmw(fa, old_ma);
-> >> +
-> >> +               /* Both have masks, pass the request through. */
-> >> +               return 0;
-> >
-> > This is where the single has_masks bites twice.
-> >
-> > fa->has_masks is supposed to mean "caller specified AT_FILEATTR_MASKS",
-> > but for in-kernel get+modify+set callers (ovl_copy_fileattr(),
-> > ksmbd_vfs_set_compression()) it was set by vfs_fileattr_get() of a fs
-> > that reports masks, so their legacy requests are passed through as
-> > masked requests instead of going through rmw_to_mask().
-> >
-> > For ksmbd over ntfs, FS_COMPR_FL is not in the rw mask, so it is
-> > silently ignored instead of failing with -EOPNOTSUPP as ksmbd expects.
-> >
-> > old_ma->has_masks is used as "fs accepts masks in set", but it really
-> > means "fs reports masks in get", which is the problem Lauri reported
-> > for ocfs2.
-> >
-> > As I wrote in reply to Lauri, these should be three different
-> > properties:
-> > - caller has specified masks (AT_FILEATTR_MASKS =3D> has_masks)
-> > - fs reported masks in get (masks_valid?)
-> > - fs can accept masks in set (accepts_masks?)
-> >
-> > That last hint is the one that would help Lauri's case and read-only
-> > btime and it remains vfs internal, not exposed to userspace for now.
-> >
-> > Note that, as you have seen for yourself in the FUSE bug that you
-> > fixed, overloading the _valid hints for both directions was a source
-> > of bugs. If the _valid hints were split into hints from the caller and
-> > hints from the filesystem, things might have been less confusing
-> > (but you don't need to change that now).
+> Also from what I can see in the datasheet, they don't really declare
+> a specific standard they follow aside from saying that the xSGMII port
+> can be paired with USXGMII and 10g base-t (following the fiber spec)
 >
-> I thought about this for the past few hours.
+> Honestly speaking from what I notice, xSGMII is more the 10.3125 fiber
+> spec than the ethernet one...
 >
-> For the 2nd field, I chose use_masks:
->
->   bool  has_masks:1;    /* struct has valid masks (get, only out) */
->   bool  use_masks:1;    /* equivalent to AT_FILEATTR_MASKS but for
->                            in-kernel calls (set, only in) */
+> When configuring the the PCS with all the register, clocks and rate
+> they all gets set to 10.3125.
 
-ok.
+So it seems like this is no explicit support for 8 ports carried over
+a 10G lane on the Airoha side.
 
->
-> (current WIP diff [1])
->
-> While I don't like much having a 3rd flag for SETFLAGS (hence my comment
-> above the EOPNOTSUPP return), I gave a quick look at ocfs2's code, and I
-> can see how it could be not so trivial to switch to xflags (especially
-> the testing), so I can convince myself it's fine if it's a temporary
-> field before this is finished:
-> > The long term goal is for all fs methods to be converted to deal only
-> > with the canonical masked format, so they don't need to carry legacy
-> > code and all conversions will be done in the vfs.  A fs should accept
-> > masks in set only when all its writable flags can be expressed with xfl=
-ags,
-> > which may require adding new xflags first (e.g. DIRSYNC).
-> (Which means it will become a permanent field, but anyway)
->
->
+What might be the preferred way forward here regarding naming?
+I'd be fine with OSGMII instead of XSGMII if this doesn't expect
+any claims about the real wire protocol being the same as what is
+"standardized" in USGMII and USXGMII. But as said, at least I have
+no information about that.
 
-Converting all fs is going to be a long mission.
-There is no guarantee if and when this will happen.
-I think that Lauri's request for ocfs2 is very reasonable
-and we need to find an acceptable way to address it.
+Best,
+Jonas
 
 
-> >> +       }
-> >> +
-> >> +       if (old_ma->has_masks)
-> >> +               return fileattr_set_rmw_to_mask(fa, old_ma);
-> >> +
-> >> +       fa->fsx_xflags_rw_mask =3D 0;
-> >> +
-> >> +       /* Initialize missing bits from old_ma. */
-> >> +       if (fa->flags_valid) {
-> >> +               /* FS_IOC_SETFLAGS */
-> >> +               fa->fsx_xflags |=3D old_ma->fsx_xflags & ~FS_XFLAG_COM=
-MON;
-> >> +               fa->fsx_extsize =3D old_ma->fsx_extsize;
-> >> +               fa->fsx_nextents =3D old_ma->fsx_nextents;
-> >> +               fa->fsx_projid =3D old_ma->fsx_projid;
-> >> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
-> >> +       } else {
-> >> +               /* FS_IOC_FSSETXATTR or file_setattr without AT_FILEAT=
-TR_MASKS */
-> >> +               fa->flags |=3D old_ma->flags & ~FS_COMMON_FL;
-> >> +       }
-> >> +
-> >> +       return 0;
-> >> +}
-> >> +
-> >>  /*
-> >>   * Generic function to check FS_IOC_FSSETXATTR/FS_IOC_SETFLAGS values=
- and reject
-> >>   * any invalid configurations.
-> >> @@ -185,17 +420,27 @@ static int fileattr_set_prepare(struct inode *in=
-ode,
-> >>                               const struct file_kattr *old_ma,
-> >>                               struct file_kattr *fa)
-> >>  {
-> >> +       u32 rw_user_mask =3D fa->has_masks ?
-> >> +                          fa->fsx_xflags_rw_mask : FS_FILE_ATTR_XFLAG=
-S_MASK;
-> >> +       u32 changed =3D 0;
-> >>         int err;
-> >>
-> >> +       if (fa->has_masks && (rw_user_mask & ~old_ma->fsx_xflags_rw_ma=
-sk))
-> >> +               return -EOPNOTSUPP;
-> >> +
-> >> +       changed =3D (fa->fsx_xflags ^ old_ma->fsx_xflags) & rw_user_ma=
-sk;
-> >> +
-> >>         /*
-> >>          * The IMMUTABLE and APPEND_ONLY flags can only be changed by
-> >>          * the relevant capability.
-> >>          */
-> >> -       if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE=
-_FL) &&
-> >> +       if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
-> >>             !capable(CAP_LINUX_IMMUTABLE))
-> >>                 return -EPERM;
-> >>
-> >> -       err =3D fscrypt_prepare_setflags(inode, old_ma->flags, fa->fla=
-gs);
-> >> +       err =3D fscrypt_prepare_setflags(inode,
-> >> +                                      xflags_to_flags(old_ma->fsx_xfl=
-ags),
-> >> +                                      xflags_to_flags(fa->fsx_xflags)=
-);
-> >>         if (err)
-> >>                 return err;
-> >>
-> >> @@ -204,21 +449,21 @@ static int fileattr_set_prepare(struct inode *in=
-ode,
-> >>          * namespace. Enforce that restriction only if we are trying t=
-o change
-> >>          * the quota ID state. Everything else is allowed in user name=
-spaces.
-> >>          */
-> >> -       if (current_user_ns() !=3D &init_user_ns) {
-> >> -               if (old_ma->fsx_projid !=3D fa->fsx_projid)
-> >> -                       return -EINVAL;
-> >> -               if ((old_ma->fsx_xflags ^ fa->fsx_xflags) &
-> >> -                               FS_XFLAG_PROJINHERIT)
-> >> +       if ((rw_user_mask & FS_XFLAG_PROJID) &&
-> >> +           old_ma->fsx_projid !=3D fa->fsx_projid) {
-> >> +               /* Caller is not allowed to change the project ID. */
-> >> +               if (current_user_ns() !=3D &init_user_ns)
-> >>                         return -EINVAL;
-> >> -       } else {
-> >>                 /*
-> >>                  * Caller is allowed to change the project ID. If it i=
-s being
-> >>                  * changed, make sure that the new value is valid.
-> >>                  */
-> >> -               if (old_ma->fsx_projid !=3D fa->fsx_projid &&
-> >> -                   !projid_valid(make_kprojid(&init_user_ns, fa->fsx_=
-projid)))
-> >> +               if (!projid_valid(make_kprojid(&init_user_ns, fa->fsx_=
-projid)))
-> >>                         return -EINVAL;
-> >>         }
-> >> +       if ((changed & FS_XFLAG_PROJINHERIT) &&
-> >> +           current_user_ns() !=3D &init_user_ns)
-> >> +               return -EINVAL;
-> >>
-> >>         /* Check extent size hints. */
-> >>         if ((fa->fsx_xflags & FS_XFLAG_EXTSIZE) && !S_ISREG(inode->i_m=
-ode))
-> >> @@ -250,6 +495,13 @@ static int fileattr_set_prepare(struct inode *ino=
-de,
-> >>                 fa->fsx_xflags &=3D ~(FS_XFLAG_EXTSIZE | FS_XFLAG_EXTS=
-ZINHERIT);
-> >>         if (fa->fsx_cowextsize =3D=3D 0)
-> >>                 fa->fsx_xflags &=3D ~FS_XFLAG_COWEXTSIZE;
-> >> +       /*
-> >> +        * No need for projid here, because
-> >> +        *  (xflags & PROJID) && (rw_user_mask & PROJID) && fsx_projid=
- =3D=3D 0
-> >> +        * should give the same result as
-> >> +        * !(xflags & PROJID) && (rw_user_mask & PROJID) && fsx_projid=
- >=3D 0.
-> >> +        * but it depends on how each filesystem wants to implement it=
-.
-> >> +        */
-> >>
-> >>         return 0;
-> >>  }
-> >> @@ -283,21 +535,17 @@ int vfs_fileattr_set(const struct mnt_idmap *idm=
-ap, struct dentry *dentry,
-> >>         if (!inode_owner_or_capable(idmap, inode))
-> >>                 return -EPERM;
-> >>
-> >> +       if (fa->has_masks && !fa->fsx_xflags_rw_mask)
-> >> +               return 0;
-> >> +
-> >
-> > I understand the logic behind zero rw_mask means do nothing,
-> > but it looks to me like setting a trap for programs that read from
-> > old fs (zero rw_mask) and set the same fa blob to new fs.
-> >
-> > It is a variant of the caution clause in your patch 5 doc.
-> >
-> > IMO, AT_FILEATTR_MASKS should treat zero rw_masks as EINVAL.
->
-> Yeah, that is probably better in the end.
->
-> > Alternatively, I hate to change everything again, but maybe we made
-> > a bad choice with AT_FILEATTR_MASKS, because using
-> > FS_XFLAG_HASMASKS may have been better for all the
-> > backup/sync cases?
-> > I leave it up to you if you want to explore this alley.
->
-> Eh, unless I missed something, when I was thinking about using
-> FS_XFLAG_HASMASKS, either we use it like AT_FILEATTR_MASKS rn and strip
-> it before calling vfs_fileattr_g/set, so it wouldn't make sense even
-> adding it vs keeping AT_FILEATTR_MASKS, or we use it instead of
-> has_masks, but since it would be in fa/fsx_xflags, it would then be a
-> nightmare to do operations/checks on the actual flags, since the
-> FS_XFLAG_HASMASKS bit would alway be one (when using masks).
->
-> So I think it's fine to just return -EINVAL on 0 rw_mask, the only use
-> case I can think of where using 0 as rw_mask would make sense is probing
-> the fs for support/permissions.
->
-
-good.
-
-> >
-> >>         inode_lock(inode);
-> >>         err =3D vfs_fileattr_get(dentry, &old_ma);
-> >>         if (err)
-> >>                 goto out;
-> >>
-> >> -       /* initialize missing bits from old_ma */
-> >
-> > Is this comment not still relevant in this context after get of old_ma?
->
-> Yes, but I think it's better to keep it on above the same if (which is
-> why I copied it to set_convert along with the if).
->
-
-ok.
-
-...
-> >> +/* Flags only for fa_ fields */
-> >> +#define FS_FILE_ATTR_XFLAGS_MASK \
-> >> +       (FS_XFLAGS_MASK | FS_XFLAG_PROJID)
-> >
-> > I think these two similarly named constants will be confusing
-> > for coders and reviewers and the special-casing of PROJID is
-> > a pain for documentation.
-> >
-> > How about FS_XFLAGS_VER[01]_MASK?
-> > Do not define FS_XFLAGS_MASK so each macro
-> > user will need to be converted to use the correct macro.
-> >
-> > Using alias FS_XFLAGS_LATEST_MASK could read nicely
-> > in some common helpers, e.g.:
-> >
-> >         fa->fsx_xflags &=3D FS_XFLAGS_LATEST_MASK;
-> >         return 0;
-> >
-> > explicit VER1 could read nicer in other helpers, e.g.
-> >
-> >         u64 mask =3D fa->has_masks ? FS_XFLAGS_VER1_MASK : FS_XFLAGS_VE=
-R0_MASK;
->
-> Hmm, I don't think I like this approach too much, since right now my
-> thinking for FS_XFLAGS_MASK is
->
-> "mask of only the already existing xflags + any xflag being added from
-> the FS_*_FL counterpart"
->
-> while FS_FILE_ATTR_XFLAGS_MASK is
->
-> "FS_XFLAGS_MASK + all the future xflags that will be added (like
-> MAYSHARE and BTIME)"
-
-Ok, but "only the already existing xflags" is a cyclic definition
-or it depends on a specific point in time or uapi version/flavor.
-How can this documentation avoid from going stale?
-I am open to seeing what you come up with.
-
-I suggest FS_XFLAGS_FSXATTR_MASK for the flags supported via the
-old ioctl api and v0 and FS_XFLAGS_FILE_ATTR_MASK for the flags supported
-(now and future) via the latest syscall api.
-
->
-> For PROJID, personally it could also just be put in FS_XFLAGS_MASK, my
-> concern is that it may break programs, even tho fsx_xflags is already
-> expected to grow (as per your 276e136bff7e ("fs: prepare for extending
-> file_get/setattr()")).
->
-
-I am too concerned that this would break programs.
-
-Thanks,
-Amir.
