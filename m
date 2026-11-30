@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082464;
-	b=UoLDqyn4tLf6R6bkLQcMBn9p8FmRgtrb+Urxykbuj77m6pcx9rsQDV8uo9fTUTTIKc2C
-	 hKKqTVaResrjNJveKrvdVJ/Pg6EoDG5OzlCjci0jGBV0iC+Rl8X1Ovv41+yvpN/xxNruK
-	 ESbl9j+COrw+94gdJEer2yWLBCFzFDSdZRUqXmxETYbuh/CgccIfipDwT6qgqUsFOESxL
-	 p1iOlDikhK1qoMr/BrEQZ5MHuU2ajbAtFNZAUz9odTy4X0INC33zagQbwifY5+9xFmEBz
-	 neKIwBQ8+dPBdzWhO/nKSuAngng0IMgm8itpjuDG3owBCI2IYq5TksvGku95rr/CyVw==
+	t=1796082459;
+	b=iYlQ7MRiPryia13+DDcc3zbmaRp0ReVoHruDJZctNLeF/L9xIZPWxdt4vXJuGF1t3Xmw
+	 5e4zK9kJ9gslGjbiWjLEyPtMkeYgdVNHYoIGOZVcCdTqj8hKemNDZvJKoBtDxLA4LCv5O
+	 VvdmjMQAWeRWHXp1jSSYuOl3bCmbA6vO7kchgJBbPaDhhQJAVT1XHY2Gjwy4nIPPI5/00
+	 /9GApKJK2a9v5xsnzZvMmk8WNOgVtU23ddqiKswGMP8tPs5OBTu1RjBiiIKY36U3K+FH+
+	 gXecT2BoDI8oSq8jc7fTwUNKT3RPtwf+yXe45pUcssQjqI7/vE6Osh3od+51u5nRxMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082459;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=InGS80hQWRyzR1BTRoH19ejktTsHyzHHK891ypATtig=;
-	b=ZYhqQFBTGiHmc3VRY01mzvOfDZHTH0Ad+8E22pdIk8q6MqEST4Uou8QQzPqvMmW9DvOZ
-	 9Nw+eL2UCX0p4Ob1YonzbplE1kbDUlzs74yhbGfn74xtG3DV/Zv7Ll7p946R6VPw0i2Ox
-	 mNXalckh7umcjolC0UXvehY0kbSSAasz76FM7Hc/Sjac510Hx7psJJqUewl6G6HdwRtfT
-	 Ia2N1obdRkMQhSpArB3smKjVp5hqDlprX5ArgcWVn85ftezD+6oiNW1425dIvadk/XMIf
-	 FEwvmpdhWClNmpxt0BytveCnlRKfto+SMKgr6QjEWSuOUaNiL9ZnyTTBJhuRUBOwdIg==
+	bh=j2Ct9/fQqnfPO56804LeVRNuEuW1RPq5noSLHPgRrX4=;
+	b=CAP0SwME7qheKlpYp+ZUm+C1HrDjmradAgHRw6gu73+IYZ3xGxBpKWH3J8pZRjHYJ0Le
+	 wrfQCwNakS7yRD1yChmQZTDxwCDKF9qjZrqdPY8sG/x27LOAz8t0ON8lWII2Erj+DNMfq
+	 YFu78lWRs5zheJSVbxamyJl7V+W02qlsR7dKB1ER3Y2Defo066Sqw/Y1Vy1lcUGrE3yfL
+	 2LaY0unrwxxYihPPK7KMT9cSDTSa7vf+lryvBuGGTUzbE5MaLlJWuXAnuH9bhp/XlllGX
+	 TMbs5h+UEi8eJ+oMA0payBszAFl4NfmiV73Zia5jZwtaRRv8EjKpe9wt/GOwPYzCdwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3z6Qryp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYJ21b0X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A551606A31A;
-	Mon, 30 Nov 2026 23:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17795606A339;
+	Mon, 30 Nov 2026 23:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3z6Qryp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5151F0092C;
-	Mon, 30 Nov 2026 23:47:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYJ21b0X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B611F00897;
+	Mon, 30 Nov 2026 23:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082463;
-	bh=InGS80hQWRyzR1BTRoH19ejktTsHyzHHK891ypATtig=;
+	s=k20260515; t=1796082458;
+	bh=j2Ct9/fQqnfPO56804LeVRNuEuW1RPq5noSLHPgRrX4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c3z6QryptDjDiedOZ6iiN1KDu8+F2wJ2YjEUT/boEh0pFOFcZlRntaIA69e9A89dh
-	 51yQrRxFRCiqnwlSa6dqyGP3mOjGxpBJrzrx9sevFqimqich1TudwbwyF1pZLWblLY
-	 tXTxHmFY1TVNNy33uu46pSNNKy90or+Lin0gO4MsCaUTAmHQ7ymwJyWm3cM+MkwvzG
-	 WYaR4b8oEwb6N0mOl/dPd65fqSIG/gMqy8AjHMmghHXdcNZmvbxYHv1KVflK7BRPl4
-	 DRbZwpn7KzAN8M70+ZZKp0XJPLEXbcfbmkp7k60hyz3WHHyGYOvFutmx8yNzexgwid
-	 owiSgCcQZOSHw==
-Subject: Re: [PATCH net-next v23 06/15] net: phylink: add capabilities helpers
- and track modified advertising
+	b=EYJ21b0XbWCoDWKHJ2IJB+c0qbehb+NlJlA31lsvHLuGUax2Acmhu2vajIagMFAB9
+	 4sickvy0HyQ+ytdnJ1/fIpdq+3hRld+rV2Et0N8ic6GqlwkkAEjtXWihwqsewq3Awa
+	 0JB+fiKhO+6u6AhZbXOSwPWkSnnZSlUA7EA+YCfzvSCMtm3HyaAgSB0MWpUQQ4zUl2
+	 wmdFBBlP1vRo1hLRCznmDKIObD6iBC2XxlRWccRrrkcIACschI8NshI0QJ4k/UUAfz
+	 hTPva7igPTskd1CQU5uck0IVsLjfx/xYgnvGqc4QMM/aDVF+nhxFfR7KCyKDfZCoWf
+	 U3f4w43FpZztQ==
+Subject: Re: [PATCH net-next v23 04/15] net: pcs: implement Firmware node
+ support for PCS driver
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,11 +55,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
  zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:47:41 +0000
-Message-ID: <179608246142.3146.8194531736512870418@kernel.org>
-In-Reply-To: <20261129230558.612526-7-ansuelsmth@gmail.com>
-References: <20261129230558.612526-7-ansuelsmth@gmail.com>
-X-sashiko-severity: High
+Date: Mon, 30 Nov 2026 23:47:36 +0000
+Message-ID: <179608245661.3146.13401336858923870000@kernel.org>
+In-Reply-To: <20261129230558.612526-5-ansuelsmth@gmail.com>
+References: <20261129230558.612526-5-ansuelsmth@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -75,7 +75,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 3 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,336 +83,273 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net: phylink: unchecked validation failure in
-  phylink_update_capabilities()
-- [Medium] On SFP links, pl->advertising does not always hold "the full
-  validated advertisement" that the commit message describes, so modes…
-- [Medium] phylink_update_user_disabled_advertising() never clears a
-  restriction for a mode that is outside the current pl->advertising,…
-- [Medium] net: phylink: stale SFP caps after phylink_sfp_module_start()
-  failure
-- [Low] phylink_update_capabilities() falls back to
-  phylink_parse_inband_capabilities() after an SFP module is removed,…
-- [Low] net: phylink: phylink_set_fixed_link() leaves pl->advertising
-  stale
+- [Medium] The new helpers make `#pcs-cells` mandatory on every PCS node
+  that `pcs-handle` points to.
+- [Low] `fwnode_phylink_pcs_count()` (drivers/net/pcs/pcs.c:229-241)
+  stops at the first non-zero return from…
+- [Low] Concern: `fwnode_pcs_get()`/`fwnode_phylink_pcs_parse()` hand out
+  raw `struct phylink_pcs` pointers with no reference count or put API,…
+- [Low] The `!CONFIG_FWNODE_PCS` stubs in include/linux/pcs/pcs.h return
+  different error codes from the real implementation for the same…
+- [Low] `fwnode_parse_pcsspec()` has a name-based lookup branch (`if
+  (name)` → `fwnode_property_match_string(fwnode, "pcs-handle-names",…
+- [Low] include/linux/pcs/pcs-provider.h does not compile on its own.
 
 --
 
-net: phylink: add capabilities helpers and track modified advertising
+net: pcs: implement Firmware node support for PCS driver
 
-This commit adds pl->advertising and pl->user_disabled_advertising masks
-to struct phylink, along with helpers that recalculate the supported and
-advertised link modes when a PCS is added or removed. It also factors the
-fixed-link, in-band, PHY and SFP capability calculations into reusable
-helpers. The user-disabled mask is applied during SFP interface selection.
+This adds a small provider API. PCS drivers can register PCS instances
+against a firmware node with an xlate callback, and a devm variant is
+included. Consumers get fwnode_pcs_get(), and MAC drivers get
+fwnode_phylink_pcs_count() and fwnode_phylink_pcs_parse() for PCS
+described through the "pcs-handle" property.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 141da617b24bd..877a0a30ec222 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
+> diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+> new file mode 100644
+> index 0000000000000..a0b3681db54bf
+> --- /dev/null
+> +++ b/drivers/net/pcs/pcs.c
+> @@ -0,0 +1,279 @@
 
 [ ... ]
 
-> @@ -2236,6 +2286,157 @@ static void phylink_update_pause_state(struct phylink *pl, int pause_state)
->  	}
->  }
->  
-> +static void phylink_update_user_disabled_advertising(struct phylink *pl,
-> +						     const unsigned long *advertising)
+> +static void fwnode_pcs_free_provider(struct fwnode_pcs_provider *pp)
 > +{
-> +	__ETHTOOL_DECLARE_LINK_MODE_MASK(disabled);
+> +	struct phylink_pcs *pcs, *tmp;
 > +
-> +	/* Preserve restrictions for modes absent from the current full mask */
-> +	linkmode_andnot(disabled, pl->user_disabled_advertising,
-> +			pl->advertising);
-> +
-> +	/* Update restrictions for modes in the current full advertisement */
-> +	linkmode_andnot(pl->user_disabled_advertising, pl->advertising,
-> +			advertising);
-> +
-> +	/* Combine the updated restrictions with those preserved above */
-> +	linkmode_or(pl->user_disabled_advertising,
-> +		    pl->user_disabled_advertising, disabled);
-> +}
-
-[Severity: Medium]
-Can a restriction on a mode outside the current pl->advertising ever be
-cleared here, even when the user explicitly requests that mode?
-
-The result is D = (A & ~R) | (D_old & ~A). A mode that is in D_old and in
-R but not in A stays disabled.
-
-On optical SFP links, A only covers the current interface because
-phylink_sfp_set_config() sets it. The request built in
-phylink_ethtool_ksettings_set() is masked with pl->supported, which covers
-every SFP interface.
-
-Take two interfaces X and Y on a may_have_phy module where no PHY was
-detected:
-
-1. The link starts on X.
-2. The user advertises only a Y mode. D gets the X speed modes and the
-   interface switches to Y.
-3. After a link down/up, phylink_sfp_module_start() calls
-   phylink_sfp_config_optical(). That skips X, picks Y and sets A = A(Y).
-4. The user advertises only an X mode m_X. D & ~A(Y) still contains m_X,
-   and D also gains all the Y speed modes.
-5. After another link down/up, phylink_choose_sfp_interface() finds every
-   candidate empty after masking:
-
-	linkmode_andnot(tmp_state.advertising, tmp_state.advertising,
-			pl->user_disabled_advertising);
-	if (!phylink_is_empty_linkmode(tmp_state.advertising))
-		return interface;
-	...
-	return PHY_INTERFACE_MODE_NA;
-
-phylink_sfp_config_optical() then fails with "failed to select SFP
-interface". sfp_module_start() fails too, and the SFP state machine moves
-to SFP_S_FAIL with the link down.
-
-Later in the series the same stale bits also reach
-phylink_update_capabilities() on PCS add/remove. Its exit label sets
-link_config.advertising = A & ~D, which drops the modes the user just
-asked for.
-
-> +
-> +static void phylink_sfp_update_capabilities(struct phylink *pl,
-
-[ ... ]
-
-> +static void phylink_update_capabilities(struct phylink *pl,
-> +					struct phylink_link_state *config)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * Revalidate SFP modes before generic in-band capabilities, so module
-> +	 * EEPROM limits are retained for in-band SFP configurations.
-> +	 */
-> +	if (pl->sfp_bus && config->interface != PHY_INTERFACE_MODE_NA &&
-> +	    !phy_interface_empty(pl->sfp_module_interfaces)) {
-
-[Severity: Medium]
-Does the deferred optical path need the same cleanup as the error
-path added here?
-
-For a module with caps->may_have_phy set, phylink_sfp_module_insert()
-caches pl->sfp_module_interfaces, pl->sfp_interfaces and
-pl->sfp_support and returns 0. The optical configuration is left to
-phylink_sfp_module_start(), which runs once sfp.c has probed for a PHY
-and found none.
-
-If phylink_sfp_config_optical() fails there, phylink_sfp_module_start()
-only deletes the module port and returns the error. sfp_sm_main() then
-moves to SFP_S_FAIL while the module stays SFP_MOD_PRESENT, so
-phylink_sfp_module_remove() is not called until the module is pulled.
-Nothing clears the cached masks on that path.
-
->From then on phylink_update_capabilities() sees a non-empty
-pl->sfp_module_interfaces and takes the SFP branch whenever
-link_config.interface is not PHY_INTERFACE_MODE_NA. pl->supported and
-pl->advertising are rebuilt from the failed module's sfp_support. As a
-result, ethtool reports, and the next major config uses, modes from a
-module that phylink refused to configure.
-
-For may_have_phy modules, the window between insert and
-phylink_sfp_module_start() behaves the same way. In this commit the
-branch is only reached through phylink_update_mac_pause_capabilities();
-later in the series the PCS add/remove paths reach it as well.
-
-Should phylink_sfp_module_start() clear the cached module capabilities
-on failure as well, perhaps through a helper shared with the insert
-path? And should the SFP branch act on a module that has not been
-started yet?
-
-[ ... ]
-
-> +	if (pl->cfg_link_an_mode == MLO_AN_INBAND) {
-> +		phylink_parse_inband_capabilities(pl, config);
-> +		goto exit;
+> +	mutex_lock(&fwnode_pcs_mutex);
+> +	list_for_each_entry_safe(pcs, tmp, &pp->pcss, provider_list) {
+> +		list_del(&pcs->provider_list);
+> +		pcs->provider = NULL;
 > +	}
+> +	mutex_unlock(&fwnode_pcs_mutex);
 
 [Severity: Low]
-Does this branch handle links set up with phylink_set_fixed_link()?
+fwnode_pcs_get() and fwnode_phylink_pcs_parse() return raw struct
+phylink_pcs pointers. They take no reference and there is no put API.
+On removal this only clears pcs->provider and provider_list.
 
-phylink_set_fixed_link() derives link_config.advertising from the
-MAC-validated pl->supported with phy_caps_lookup() and sets
-cfg_link_an_mode to MLO_AN_FIXED. It does not touch pl->advertising,
-which still holds the generic mask computed in phylink_create().
+Could a consumer that stored the pointer keep using it after the provider
+frees its PCS?
 
-When phylink_update_capabilities() later runs on such a link,
-phylink_parse_fixedlink_capabilities() rebuilds everything from
-phylink_fill_fixedlink_supported(), which only covers 10baseT to
-10000baseT. Take a 25G or 40G link configured this way (txgbe_aml.c
-does this). phy_caps_lookup() returns NULL, pl->supported is reduced
-to MII, Autoneg and the pause bits, and the advertisement has no speed
-modes left. The -EINVAL is ignored, so the link silently loses its
-speed modes.
+This patch has no consumer yet. Later in the series, "net: phylink:
+support PCS provider release" makes fwnode_pcs_del_provider() call a
+FWNODE_PCS_PROVIDER_DEL notifier before fwnode_pcs_free_provider().
+phylink handles that notifier under pcs_list_mutex, so the intended
+consumer is covered.
 
-Even for speeds in the BASE-T table, the result can differ from what
-phylink_set_fixed_link() picked. That function used every mode at the
-speed present in pl->supported.
+That leaves a non-phylink caller of the exported fwnode_pcs_get(), and
+there is none in the tree. Would it help to document that such callers
+have to handle provider removal themselves?
 
-In this commit only phylink_update_mac_pause_capabilities() reaches
-this branch; later in the series the PCS add/remove paths do too.
+[ ... ]
 
-Should phylink_set_fixed_link() record its result in pl->advertising
-and keep the mask it chose? The fixed-link recalculation could then
-reuse it rather than the firmware fixed-link table.
+> +static int fwnode_parse_pcsspec(const struct fwnode_handle *fwnode,
+> +				unsigned int index, const char *name,
+> +				struct fwnode_reference_args *out_args)
+> +{
+> +	if (!fwnode)
+> +		return -EINVAL;
+> +
+> +	if (name) {
+> +		int ret;
+> +
+> +		ret = fwnode_property_match_string(fwnode, "pcs-handle-names",
+> +						   name);
 
 [Severity: Low]
-After an SFP module is removed, should this branch still run with the
-removed module's interface?
+This isn't a bug, but can this branch ever run? __fwnode_pcs_get() has
+only one caller, fwnode_pcs_get(), and it always passes con_id as NULL:
 
-phylink_sfp_module_remove() clears pl->sfp_module_interfaces but leaves
-pl->link_config.interface at the last SFP interface. On an in-band SFP
-port the SFP branch above is skipped and this branch runs instead.
+    return __fwnode_pcs_get(fwnode, index, NULL);
 
-If the last module used PHY_INTERFACE_MODE_100BASEX, the parser reaches
-its default case. 100BASEX is in phylink_sfp_interface_preference but not
-in the in-band switch list:
+Neither this patch nor the rest of the series adds a by-name lookup API,
+and the commit message doesn't mention name-based lookup.
 
-	default:
-		phylink_err(pl,
-			    "incorrect link mode %s for in-band status\n",
-			    phy_modes(config->interface));
-		return -EINVAL;
-
-By then pl->supported has already been reset to just MII, Autoneg, Pause
-and Asym_Pause. The error is ignored here, and the exit label rebuilds
-link_config.advertising from the removed module's stale pl->advertising.
-
-In this commit the path can only be reached through
-phylink_update_mac_pause_capabilities(). Later in the series it runs on
-every PCS add/remove event while no module is inserted
-(phylink_update_pcs(), phylink_remove_provider_pcs(),
-phylink_pcs_finish_init()).
-
+> +		if (ret < 0)
+> +			return ret;
 > +
-> +	/* No media is attached yet. Recalculate the generic capabilities */
-> +	linkmode_fill(pl->supported);
-> +	linkmode_copy(config->advertising, pl->supported);
-> +	__phylink_validate(pl, pl->supported, config);
+> +		index = ret;
+> +	}
 > +
-> +	/* Save the newly calculated full advertisement */
-> +	linkmode_copy(pl->advertising, config->advertising);
-> +
-> +exit:
-> +	/* Keep user-disabled modes out of the active advertisement */
-> +	linkmode_andnot(config->advertising,
-> +			pl->advertising, pl->user_disabled_advertising);
+> +	return fwnode_property_get_reference_args(fwnode, "pcs-handle",
+> +						  "#pcs-cells", 0, index,
+> +						  out_args);
 > +}
 
-[Severity: High]
-phylink_update_capabilities() returns void and drops every validation
-result. What state is left behind when nothing validates?
-
-In the generic path, pl->supported is filled and copied into
-config->advertising before __phylink_validate() runs. If
-config->interface is set but no longer in pl->supported_interfaces,
-for example because the PCS providing it went away,
-__phylink_validate() returns -EINVAL without masking anything.
-pl->supported and pl->advertising stay all-ones, and the exit label
-sets link_config.advertising to all-ones minus the user-disabled bits.
-phylink_validate_mac_and_pcs() has similar early returns when
-mac_select_pcs() or pcs_validate() fail.
-
-The other helpers behave the same way:
-
-- phylink_parse_fixedlink_capabilities() ignores the
-  __phylink_validate() result after filling pl->supported with the
-  fixed-link table.
-- phylink_parse_inband_capabilities() has already overwritten
-  pl->supported with the raw interface capabilities when it returns
-  -EINVAL. The exit label then copies the previous pl->advertising
-  back into link_config.advertising.
-- phylink_phy_update_capabilities() returns early, leaving
-  pl->supported, pl->advertising and link_config.advertising with the
-  values from before the PCS change.
-
-The unchecked fill and validate in phylink_create() predates this
-patch. However, the helper now also runs on a configured link: through
-phylink_update_mac_pause_capabilities() here, and on every PCS
-add/remove later in the series. That is exactly when an interface is
-likely to lose its PCS.
-
-Relatedly, for an MLO_AN_INBAND link whose PCS attaches late,
-phylink_parse_mode() still propagates the in-band validation failure
-and phylink_create() fails. Is that intended, given the aim of the
-series?
-
-Could phylink_update_capabilities() return an error to its callers?
-And on failure, should validation be done into temporaries and only
-committed to pl->supported and pl->advertising on success, or should
-the masks be cleared?
-
-[ ... ]
-
-> @@ -3567,6 +3741,7 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
->  	 */
->  	linkmode_mod_bit(ETHTOOL_LINK_MODE_Autoneg_BIT, config.advertising,
->  			 kset->base.autoneg == AUTONEG_ENABLE);
-> +	linkmode_copy(requested_advertising, config.advertising);
->  
->  	/* If this link is with an SFP, ensure that changes to advertised modes
->  	 * also cause the associated interface to be selected such that the
-> @@ -3614,6 +3789,7 @@ int phylink_ethtool_ksettings_set(struct phylink *pl,
->  		return -EINVAL;
->  
->  	mutex_lock(&pl->state_mutex);
-> +	phylink_update_user_disabled_advertising(pl, requested_advertising);
->  	pl->link_config.speed = config.speed;
->  	pl->link_config.duplex = config.duplex;
->  
-
 [Severity: Medium]
-Is pl->advertising still the right reference here when this call also
-switches the SFP interface?
+Does a non-NULL nargs_prop here make #pcs-cells mandatory on every node
+that pcs-handle points to?
 
-phylink_sfp_select_interface() or phylink_sfp_select_interface_speed()
-can move the link from, for example, 2500BASE-X to SGMII. Further down,
-only link_config is updated:
+On OF, of_fwnode_get_reference_args() does:
 
-	if (pl->link_config.interface != config.interface) {
-		...
-		pl->link_config.interface = config.interface;
-		linkmode_copy(pl->link_config.advertising, config.advertising);
-	}
+	if (nargs_prop)
+		ret = of_parse_phandle_with_args(to_of_node(fwnode), prop,
+						 nargs_prop, index, &of_args);
+	else
+		ret = of_parse_phandle_with_fixed_args(to_of_node(fwnode), prop,
+						       nargs, index, &of_args);
 
-pl->advertising keeps the previous interface's mask A(old), so the new
-restrictions are computed as A(old) & ~requested. A mode of the new
-interface that the user left out is not in A(old), so it is never added
-to pl->user_disabled_advertising.
+So the nargs = 0 fallback is never used. of_parse_phandle_with_args()
+uses a cell_count of -1. If the target node has no #pcs-cells,
+of_phandle_iterator_next() logs "could not get #pcs-cells" and returns
+-EINVAL.
 
-On the next recalculation those modes come back:
+The generic binding in ethernet-controller.yaml describes pcs-handle as
+bare phandles and doesn't mention #pcs-cells:
 
-  phylink_sfp_module_start()
-    phylink_sfp_config_optical()
-      phylink_sfp_set_config()
-        link_config.advertising = A(new) & ~user_disabled
+  pcs-handle:
+    $ref: /schemas/types.yaml#/definitions/phandle-array
+    items:
+      maxItems: 1
 
-Later in the series, phylink_update_capabilities() on PCS add/remove has
-the same effect.
+None of the in-tree DTS files that use pcs-handle set #pcs-cells on the
+referenced node.
 
-For example, run "ethtool -s ethX advertise 1000baseT_Full" on a module
-that offers 2500BASE-X and SGMII. After a link down/up the port
-advertises 10/100/1000baseT again.
+On such a DT, wouldn't fwnode_pcs_get() return -EINVAL and
+fwnode_phylink_pcs_count() return 0? fwnode_phylink_pcs_parse() would
+pass the fwnode_property_present() check and then return -EINVAL to the
+MAC.
 
-A related point concerns the commit message:
+The commit message says these helpers are:
 
-    The advertising mask holds the full validated advertisement
-    before applying the phylink user restrictions.
+    "provided for MAC drivers that declare PCS in DT or ACPI"
 
-With a PHY attached, phylink_phy_update_capabilities() copies
-pl->advertising from phy->advertising. That copy already includes
-phylib's ethtool restrictions and any phy_speed_down() reduction. The
-user-disabled mask is not used while a PHY is attached, so this part is
-mostly a description mismatch. Could the description be adjusted to
-match?
+but no existing PCS description seems to work with them.
+
+The custom xlate case also conflicts with the generic schema. Later in
+the series the Airoha binding gives airoha,an7581-pcs-pcie
+#pcs-cells = <1>, so a consumer needs pcs-handle = <&pcs N>. That is two
+cells per item, but ethernet-controller.yaml still has items: maxItems: 1
+at the end of the series.
+
+Should the lookup fall back to 0 cells when #pcs-cells is absent? Or
+should the generic binding be updated in a way that still covers
+existing DTs?
 
 [ ... ]
+
+> +unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+> +{
+> +	struct fwnode_reference_args out_args;
+> +	unsigned int index = 0;
+> +	int ret;
+> +
+> +	while (true) {
+> +		ret = fwnode_property_get_reference_args(fwnode, "pcs-handle",
+> +							 "#pcs-cells", 0, index,
+> +							 &out_args);
+> +		/* We expect to reach an -ENOENT error while counting */
+> +		if (ret)
+> +			break;
+
+[Severity: Low]
+Is any error supposed to end the count here, or only -ENOENT? A missing
+#pcs-cells, a phandle that doesn't resolve, or a malformed cell count
+gives -EINVAL. In that case this returns the partial index, and the
+caller can't tell that anything went wrong.
+
+fwnode_phylink_pcs_parse() returns that same -EINVAL for the same node,
+so the two helpers disagree. The kernel-doc also says this counts all
+PCS references in the firmware node.
+
+Later in the series airoha_eth.c sets config->num_possible_pcs from
+fwnode_phylink_pcs_count(). A short count means the later entries are
+never scanned.
+
+A count of 0 makes phylink_create() fail with "pcs_interfaces,
+num_possible_pcs and fill_available_pcs must be set together" instead
+of reporting the real parse error.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
+> new file mode 100644
+> index 0000000000000..6b03a635f73c0
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs-provider.h
+> @@ -0,0 +1,72 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +#ifndef __LINUX_PCS_PROVIDER_H
+> +#define __LINUX_PCS_PROVIDER_H
+> +
+> +struct fwnode_pcs_provider;
+> +
+
+[ ... ]
+
+> +struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspec,
+> +					    void *data);
+
+[Severity: Low]
+This header has no includes and forward-declares only struct
+fwnode_pcs_provider. Its prototypes also use struct
+fwnode_reference_args, struct fwnode_handle, struct device and struct
+phylink_pcs.
+
+If a provider includes it before linux/fwnode.h, linux/device.h and
+linux/phylink.h, won't GCC warn that those structs are declared inside
+the parameter list? It would then report conflicting types against the
+real declarations.
+
+pcs.h has !CONFIG_FWNODE_PCS stubs, but this header doesn't, and pcs.o
+is only built for obj-$(CONFIG_FWNODE_PCS). Would a provider driver that
+doesn't select FWNODE_PCS fail to link against
+fwnode_pcs_add_provider(), devm_fwnode_pcs_add_provider() and
+fwnode_pcs_simple_xlate()?
+
+The users in this series only avoid both problems through their include
+order and the select FWNODE_PCS in PCS_AIROHA.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+> new file mode 100644
+> index 0000000000000..b3bb158002d5a
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs.h
+> @@ -0,0 +1,74 @@
+
+[ ... ]
+
+> +#else
+> +static inline struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
+> +						 unsigned int index)
+> +{
+> +	return ERR_PTR(-ENOENT);
+> +}
+> +
+> +static inline unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+> +{
+> +	return 0;
+> +}
+> +
+> +static inline int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
+> +					   struct phylink_pcs **available_pcs,
+> +					   unsigned int num_pcs)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
+
+[Severity: Low]
+Should these stubs return the same error codes as the real
+implementation?
+
+The fwnode_pcs_get() stub returns -ENOENT. fwnode_phylink_pcs_parse()
+treats that code as the end of the pcs-handle list, while the kernel-doc
+gives -ENODEV for "no PCS available".
+
+The fwnode_phylink_pcs_parse() stub returns -EOPNOTSUPP. The real
+function returns -ENODEV when pcs-handle is absent:
+
+	if (!fwnode_property_present(fwnode, "pcs-handle"))
+		return -ENODEV;
+
+With FWNODE_PCS=n, a caller that treats -ENODEV as "no PCS described"
+would get -EOPNOTSUPP instead. The only in-tree consumer selects
+FWNODE_PCS, so nothing is affected today.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
