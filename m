@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045563;
-	b=lObq2Lw3iSqobr3CWSmbAl/uOLVhDTUhOQA6Uz81fvBRcx9JHDmy+z189rAPoAxWXAro
-	 WQ5/2tLh0fL8YGRXGJeqjnp/3e8N1K/DiLDq8iuEaR+3lGRQv88up/9SEBiObh5OiGI/m
-	 E3BDFH6fdYv6XlH9NJ4zGmI9F3v+iKXbgJ7YWPhEtTrL9u/OGb20p2v6rZSP019WsbwH7
-	 8dS6NjlysmB4VD1KGCcixZ3TIUbDCIUxJdMJLojgrm+amf8sB4n0+w7py35LfWPZxDL2L
-	 QwqavVc7xLnncfrQGG+8n86A3I9SrFgB4HsjncC4iyNFXoXKtl28xSuRxK1KujfmWaQ==
+	t=1796045586;
+	b=kmZsIpmNmYhZFz6ijySWeH6fLKu94jIuhsEH8fHIHHeD28B7CUf8LUfC/KHkPulHdvWn
+	 VRkaDXhZzTVrzpfaO+yEbVPr2JFtecTH5XOA//qly3TvDH0AOPmZpNJ9K3vKW+NWOekAf
+	 /v1Yz5jp7ld6V7ipHEdexHE19CstJPKnaydyNeKUTqi0s6kD1MUcJ14b9wRjetI1XF1aA
+	 j+KcwKy46VehsszMBHM2pYFczE/JS53EpWbA1FQLYnnGmswQBD5xtGrwHk/Yj41LCyEBC
+	 M8uUh1E/VPCkfpBrMMn2z9hThJCvkNCIZjifdZolfplln6gxf44YwLIGbtZzduqD0Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045563;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7sVhzEjYG+C4W5PMZHKN4dLR2c0H4N21gdEeKRvmUgc=;
-	b=GDIIzkN07QWviXpgpBz6WXGVBkpOXHta+vdq3tgASVM6CVfoa0jw0cz24kQLYqCWDosi
-	 M+Jw3NKLc91B+Zp37URz2u0vExzr2EZGTAYTXXF2d7Z0fluqvaeBIgNeXd29jjOCG1OTj
-	 kz2cgFUAL5v2AKloLhTrW8KZqmJUt0lv2Acl/SW3FfJEfGyBZ5167H+Up95zFDg0AWOU5
-	 dzp9isLGosbMSFHtKZaCURqgZHueRZNaZNGslNe6WAAJ3xiJkWr2Owr2WRADOpwiRqCZr
-	 WxaXyahT0MjLHKQ9IOiiqDC3ZfJkQFJan70U/VeSSkpT4r0Q7jQu0s6fTb0D9KbqZEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045586;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=;
+	b=bJmRuae/YwnU+hD2J7E4oLadkGxvgUgzyroOr/xrqUoyh733WlEEzHXCtx46Yr2F/86w
+	 YJcSgnljU1HfffkoRuaO+KYH/Luuy1Sjhsd+EDhhjh2Q+8MmuWC8C4z/JWDO4rzJpxw0N
+	 fPaDqb2I/TyNr3t8o9NYxFmn+km22Hab3I4TPoiaNjgE5Q1ec738AuChsmKQTKR0Th/ma
+	 MPPgLT4on7y9PfNE7Mt78aXSoaKuMTrTJj4CJBupxHLqw+zFw16jOUJ1upytU6rkL0lh3
+	 Zkvl24dabGRZrnkkYeoggunj2rdGsHAVVXqP8xX18CFJykDnydBwwTi72Ma7W7OpESg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=brBtha77;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mKZYQRyL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MMGPAR3r;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F24606A320;
-	Mon, 30 Nov 2026 13:32:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F24606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40940606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:33:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40940606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=brBtha77
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mKZYQRyL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MMGPAR3r
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD8MDJ2486221
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:33:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=; b=mKZYQRyLn8edBF+f
+	YVEbZPUinYxes+qZPTpUwDh1vhRYc2soJj4ePSObckHvDqNOQqlUQqNsyRtbP6nW
+	bZ0PmO7k/cbBjcWABQlByqX3RwP0m1yU2P6oc1X2WmIfaRg8/qQlzFdzc7zgKQ9O
+	Cpbnj9cEdLZTYyFJ5iq2YofOxf7bPw31t2YRmkLHZNtNFiIlpBAbc/7535T6HD4p
+	LMQm5ZR1i5Zd5FsZpj50mRp2B9WEbKgLN/UFDuMgd6f+W+uRf8ynQCLA3IRbe406
+	dZ/jTbb+WUzy48zGK5tcWjWCDzXaEpm2nywLhgmzo9mRDi3Djut9eaDIl61li5/R
+	GcW+yA==
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9477hhxf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:33:03 +0000 (GMT)
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4a78d710886so1611635fac.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:33:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796045563; x=1827581563;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7sVhzEjYG+C4W5PMZHKN4dLR2c0H4N21gdEeKRvmUgc=;
-  b=brBtha77fA4Yx50q7fqZjEt4J8LQUlobomsJDhViMA7GWhwZyB57jGEj
-   MVRIfFMP62bZ6KjdffVH58Rf5A5b65iaZCyG7MWa/Ob42Ag//tFqQ+qx6
-   14J4+f5ql/yDN3f3VnXqyeoNrmhf3lglRfy6/TlepEqxCOZQspR/UCRsZ
-   ylfbOZv2B1cJfm+3sqWikjSPEX2BWg+9WLP1EKquZFxJhmB8h9Wiyg4ap
-   ndZqnA9GF4Xj3QHXbr+Z2c7qQwOLHXFXFEgMs2RFzSWKgGgkd1LfkAfVz
-   PBd64TRhTpJWSgun3ezJo0pRN6KUDMZdVYUE/sgcfUPJxc3zVwIlOsRqI
-   w==;
-X-CSE-ConnectionGUID: mBC6rTNBQJSNOCx+koGuuQ==
-X-CSE-MsgGUID: s9K3gjyHQOaiA7BCoPqkgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4896074"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4896074"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:32:42 -0800
-X-CSE-ConnectionGUID: GInyfcdvRP2UeSlWp6BgRA==
-X-CSE-MsgGUID: TXU8XdLDS9mfLUA2Zb3Www==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="14693059"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa011.fm.intel.com with ESMTP; 30 Nov 2026 05:32:41 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 1CD1999; Mon, 30 Nov 2026 14:32:40 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:32:40 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Lee Youngjoon <getfeus@gmail.com>
-Cc: Pengyu Luo <mitltlatltl@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 2/2] usb: typec: ucsi: gaokun: Defer missing USB
- events per connector
-Message-ID: <aw16-NmvMODVHYbQ@black.igk.intel.com>
-References: <CA+m4KrA14J-3ovbau1EGjvwc1R4Maya3wzqD+n-_khotDhcRFQ@mail.gmail.com>
- <CA+m4KrBqx-_TmWWcoGrYVpGwspxkxWXZ8eOmrT4kfHZECN117A@mail.gmail.com>
+        d=oss.qualcomm.com; s=google; t=1796045583; x=1796650383; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=;
+        b=MMGPAR3rsFkVdvaAEn4kMJv007XNc++tlIS7EQ2eCqwAqBQZPavaYgE8JXMu2B9wDF
+         QE6HpCi93dL28/somuClrDNbss8QFzhoSIPpU8Uhgt1MfIzl9lZcFi546NQAUrKEno2a
+         ShmeCwpHWtDbAJXKYWa7fHbm1ZOE1zm9qB1F42wrAS+pqYP7tsD02J6xCSdLOtC05DdY
+         lE+WqcAWnaggUxpqFNTLU73TKDJoPT+3APyXWOvQm7pGiZ+GfSw3UCYx5jyIfet5J9qq
+         W7pWOunjtndu4SZAHKKvJaVFBjWyFtkQQqQgg9jvFd8iF147Qv6iUdznX8UW1H07vXS/
+         rGBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045583; x=1796650383;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S9Bl+Ode1DF00huxtVDvcxzcHNkZPQu3y0cxLKEhE2c=;
+        b=kcgbdXIpEug9hBx0Wh07kXjdOhaU4HG/SgPAFg8jFkPCOb377omuwr4r9exzJCVkHY
+         z9PSukSxExpWgxlO0u36K7pSeXI+/jxqZb1+JwKveGOsN0SsGJmAboHLv8AGKsx4NhK4
+         lLWbMxGjn8s75lN9tLtf2eQX0xlpvopoaweYROBHPE2+jUkpwBMPXfELVz1EV8WYB4r9
+         j6Ps8Egh0ZrHuALlv/P8aBpTFsfSg91i04+fg+D6UK/gMAetz+8kAwmSy+Qr+uQVhvBa
+         ygX8Zbw9gq3Z2lp+TLGt9binQdDEwH/k6/8hjp1ry0vJI/kq704TN+QJEZAV9CjcIbrq
+         ZUeA==
+X-Forwarded-Encrypted: i=1; AL+hErGqk/TU+mXX77tK5Cg+zsx1YyibYJioF7ujgBDkopE9n/Q2vy/K/EXUSVIwXIViwiT2om9Xq9NvkvlUfIo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8nuuukzo9kCKggJVMmR6WXqNXBmIRasEMOIM9ZE2VeWnE3pm5e
+	GsTEZaliF3gb/19aPwI1Pd49b7DM3N/1gM5kPehJX/llPZTgohSYXsYx63iHP79tCVJ3QuIDqVA
+	LSPQgwWk0ZkAwiVHm8qJolHwTA7uhw1whi+cjzBf8Ilf5O39NpQJtFVSWNksPeiOA7xM=
+X-Gm-Gg: AZFdTZeXg6q1GY83ytp1O5c+ztGcw4fitC08gklGdjmebsdvPqO1WPMx1l/ixZvDyM9
+	7SYRFa8V15+4CmPHNMX8txYWP9wr0mbvZzcxE6eLpV5kZ7pZTtQxQHAgWrk9pZFAh8nDQruiDny
+	fAlrkGrf3jvKjtv1wXs5ApHLgK6O2uR24q2soSss5BEJlKgYoMFuNDAB+kYdHcaoI79+esRQvIh
+	0K2UUO+jZZVA04ne7SneYkPTAcraZ1T2ze6+OiMKK3oyuQJt2rfUJchnFtKkHMGHJHY6cK8HYTQ
+	t7x8AFwc2S2/rV/ENPVzFx1Sni4sVxZbLShbaCGUfcvDrfp2xgTmFgwSh2WB6o7SpnRHrHNmYRd
+	6vXqyo1Nq8SVPxNTLTOE084vTLiJvCN5A+WaLm0ztRMlQYzq3Q/Xukx3bIxLMPJ0ksTKVmxU=
+X-Received: by 2002:a05:6830:6e10:b0:862:b558:4c04 with SMTP id 46e09a7af769-86314fe3616mr47159072a34.0.1796045582683;
+        Mon, 30 Nov 2026 05:33:02 -0800 (PST)
+X-Received: by 2002:a05:6830:6e10:b0:862:b558:4c04 with SMTP id 46e09a7af769-86314fe3616mr47159029a34.0.1796045582273;
+        Mon, 30 Nov 2026 05:33:02 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1155512066b.11.2026.11.30.05.33.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 05:33:01 -0800 (PST)
+Message-ID: <88f4e071-0ffd-49b2-8326-5a64aeec8947@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:32:59 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,240 +115,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+m4KrBqx-_TmWWcoGrYVpGwspxkxWXZ8eOmrT4kfHZECN117A@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] regulator: qcom-refgen: select the MMIO regmap backend
+To: Pengpeng Hou <hppiscas@163.com>, lgirdwood@gmail.com
+Cc: broonie@kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261130131710.81970-1-hppiscas@163.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130131710.81970-1-hppiscas@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 8riorbD6Rv_0lmcCv1toU3iXdmC8D8wr
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfX+cZwoQwW4ues
+ cXQZNOXYwjc1IxRSp9+3ptQn7BcsRJv7CodLDbPw9QBmCbKE73yaub4cIr9kSCNujGczH+HfIqc
+ A6mg1qxBpmi12N0fHMurGhtsU6/2Lsw=
+X-Proofpoint-GUID: 8riorbD6Rv_0lmcCv1toU3iXdmC8D8wr
+X-Authority-Analysis: v=2.4 cv=CN6/zhrD c=1 sm=1 tr=0 ts=6b0d7b0f cx=c_pps
+ a=Z3eh007fzM5o9awBa1HkYQ==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=81n0RDKEhK3WceDd460A:9 a=QEXdDO2ut3YA:10 a=eBU8X_Hb5SQ8N-bgNfv4:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MyBTYWx0ZWRfX/lrEOCmbnsIn
+ ddsqs4LLwCVsf8ua9Mi9h8hGxwbAYQVRiN6gU+k22gof4+n8Lm7qKZJdR0CdeFMmk0mHRdFm+DR
+ RNc/x2Wk4LtZ24MJPz1hRRVaqrC6wwQZNiSbw7jLHQgdKxpXZuLaGSOhgayG7q9a/+Zp9GC9Xd+
+ sBZHGksKeHjAxUGrVr+L0ZsnzfSVGk9+Hfejpv9zDzUCteHCGTJOa1B+vdt63xUVLjq2ZGDdtrE
+ wWupudHpSkdO3ZP0++rHV1TkiWU3APlUDmytHfuCiY+jPm7BXUGAbhrOFkZ8mBHM4qYYqR2QCDH
+ 2Qq1RypnGUmUnnsjHWKpdlT8TmF/mhlIygrQFfRfI66Hu89XTge9aGYY4OBptsBZovxOCgc8TuN
+ lGtP3rHHIVJpSSjuB0hsFQ406LxQDjaC58GlKnfkRAxPPYcORou7YhENOGGx1yS92n4w1GgZtdU
+ GS976j+XEI4581TzLTQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 impostorscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ clxscore=1015 suspectscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300053
 
-On Thu, Nov 26, 2026 at 01:32:03AM -0600, Lee Youngjoon wrote:
-> The EC IRQ thread dispatches both connector and USB events through a
-> blocking notifier. Waiting in the connector callback holds up the IRQ
-> thread that would deliver the USB event. The first USB event also
-> completes every port's wait, and those completions are never rearmed.
+On 11/30/26 2:17 PM, Pengpeng Hou wrote:
+> The REFGEN regulator driver creates an MMIO regmap but depends only
+> on the regmap core. That core dependency does not provide the MMIO
+> backend, so the driver can be selected with REGMAP_MMIO disabled and
+> fail to link.
 > 
-> Schedule the existing two-second fallback on a freezable workqueue and
-> return from the notifier. Track each connector independently. A USB
-> update cancels only the matching fallback. A newer connector change
-> moves its deadline even if the older worker is already running.
-> 
-> Serialize mode updates and acknowledgments from the two paths. Stop
-> notifications and drain per-port work before unregistering UCSI.
-> 
-> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
-> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
+> Replace the dependency on REGMAP with a selection of REGMAP_MMIO.
+> The backend enables the core; retaining the old dependency while
+> selecting the backend would introduce a recursive configuration
+> dependency.
 
-This needs CC stable as well.
+I don't think that's quite true
 
-Thanks,
-
-> ---
->  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 99 ++++++++++++---------
->  1 file changed, 58 insertions(+), 41 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> index d4c66de48..9b51b60b2 100644
-> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> @@ -8,9 +8,10 @@
->  #include <drm/bridge/aux-bridge.h>
->  #include <linux/auxiliary_bus.h>
->  #include <linux/bitops.h>
-> -#include <linux/completion.h>
->  #include <linux/container_of.h>
-> +#include <linux/jiffies.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/notifier.h>
->  #include <linux/of.h>
->  #include <linux/platform_data/huawei-gaokun-ec.h>
-> @@ -19,13 +20,15 @@
->  #include <linux/usb/typec_altmode.h>
->  #include <linux/usb/typec_dp.h>
->  #include <linux/usb/typec_mux.h>
-> -#include <linux/workqueue_types.h>
-> +#include <linux/workqueue.h>
-> 
->  #include "ucsi.h"
-> 
->  #define EC_EVENT_UCSI	0x21
->  #define EC_EVENT_USB	0x22
-> 
-> +#define USB_EVENT_TIMEOUT	(2 * HZ)
-> +
->  #define GAOKUN_CCX_MASK		GENMASK(1, 0)
->  #define GAOKUN_MUX_MASK		GENMASK(3, 2)
-> 
-> @@ -77,7 +80,9 @@ struct gaokun_ucsi_reg {
->  } __packed;
-> 
->  struct gaokun_ucsi_port {
-> -	struct completion usb_ack;
-> +	struct delayed_work usb_fallback;
-> +	unsigned long usb_fallback_deadline;
-> +	bool usb_fallback_pending;
->  	spinlock_t lock; /* serializing port resource access */
-> 
->  	struct gaokun_ucsi *ucsi;
-> @@ -102,6 +107,7 @@ struct gaokun_ucsi {
->  	struct gaokun_ucsi_port *ports;
->  	struct device *dev;
->  	struct delayed_work work;
-> +	struct mutex usb_lock; /* serialize EC mode and PAN operations */
->  	struct notifier_block nb;
->  	u16 version;
->  	u8 num_ports;
-> @@ -330,56 +336,63 @@ static void gaokun_ucsi_handle_usb_mode(struct
-> gaokun_ucsi_port *port)
->  	gaokun_ec_ucsi_pan_ack(uec->ec, port->idx);
->  }
-> 
-> -static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expected)
-> +static void gaokun_ucsi_usb_event(struct gaokun_ucsi *uec)
->  {
-> +	struct gaokun_ucsi_port *port;
->  	int num;
-> 
-> -	if (!uec->ucsi->connector) { /* slow to register */
-> -		dev_err_ratelimited(uec->dev, "ucsi connector is not initialized yet\n");
-> +	guard(mutex)(&uec->usb_lock);
-> +	if (!READ_ONCE(uec->ucsi->connector))
->  		return;
-> -	}
-> 
-> -	num = gaokun_ucsi_refresh(uec, expected);
-> -	if (!num && expected == GAOKUN_UCSI_NO_PORT_UPDATE)
-> +	num = gaokun_ucsi_refresh(uec, GAOKUN_UCSI_NO_PORT_UPDATE);
-> +	if (!num)
->  		gaokun_ec_ucsi_pan_ack(uec->ec, GAOKUN_UCSI_NO_PORT_UPDATE);
-> -	else if (num > 0)
-> -		gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
-> +	if (num <= 0)
-> +		return;
-> +
-> +	port = &uec->ports[num - 1];
-> +	gaokun_ucsi_handle_usb_mode(port);
-> +	port->usb_fallback_pending = false;
-> +	cancel_delayed_work(&port->usb_fallback);
->  }
-> 
-> -/*
-> - * When inserting, 2 UCSI events(connector change) are followed by USB events.
-> - * If we received one USB event, that means USB events are not blocked, so we
-> - * can complelte for all ports, and we should signal all events.
-> - */
-> -static void gaokun_ucsi_complete_usb_ack(struct gaokun_ucsi *uec)
-> +static void gaokun_ucsi_usb_fallback(struct work_struct *work)
->  {
-> -	struct gaokun_ucsi_port *port;
-> -	int idx = 0;
-> +	struct gaokun_ucsi_port *port =
-> +		container_of(to_delayed_work(work), struct gaokun_ucsi_port, usb_fallback);
-> +	struct gaokun_ucsi *uec = port->ucsi;
-> +	unsigned long now;
-> 
-> -	while (idx < uec->num_ports) {
-> -		port = &uec->ports[idx++];
-> -		if (!completion_done(&port->usb_ack))
-> -			complete_all(&port->usb_ack);
-> +	guard(mutex)(&uec->usb_lock);
-> +	if (!port->usb_fallback_pending || !READ_ONCE(uec->ucsi->connector))
-> +		return;
-> +
-> +	/* A newer connector notification may have moved the deadline. */
-> +	now = jiffies;
-> +	if (time_before(now, port->usb_fallback_deadline)) {
-> +		mod_delayed_work(system_freezable_wq, &port->usb_fallback,
-> +				 port->usb_fallback_deadline - now);
-> +		return;
->  	}
-> +
-> +	port->usb_fallback_pending = false;
-> +	if (gaokun_ucsi_refresh(uec, port->idx) > 0)
-> +		gaokun_ucsi_handle_usb_mode(port);
->  }
-> 
-> -/*
-> - * USB event is necessary for enabling altmode, the event should follow
-> - * UCSI event, if not after timeout(this notify may be disabled somehow),
-> - * then force to enable altmode.
-> - */
-> -static void gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
-> +static void gaokun_ucsi_queue_usb_fallback(struct gaokun_ucsi *uec,
-> unsigned int num)
->  {
->  	struct gaokun_ucsi_port *port;
-> 
-> -	if (idx < 0 || idx >= uec->num_ports)
-> +	if (!num || num > uec->num_ports || !READ_ONCE(uec->ucsi->connector))
->  		return;
-> 
-> -	port = &uec->ports[idx];
-> -	if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
-> -		dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT");
-> -		gaokun_ucsi_usb_notify_ind(uec, idx);
-> -	}
-> +	guard(mutex)(&uec->usb_lock);
-> +	port = &uec->ports[num - 1];
-> +	port->usb_fallback_deadline = jiffies + USB_EVENT_TIMEOUT;
-> +	port->usb_fallback_pending = true;
-> +	mod_delayed_work(system_freezable_wq, &port->usb_fallback, USB_EVENT_TIMEOUT);
->  }
-> 
->  static int gaokun_ucsi_notify(struct notifier_block *nb,
-> @@ -391,8 +404,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
-> 
->  	switch (action) {
->  	case EC_EVENT_USB:
-> -		gaokun_ucsi_complete_usb_ack(uec);
-> -		gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_NO_PORT_UPDATE);
-> +		gaokun_ucsi_usb_event(uec);
->  		return NOTIFY_OK;
-> 
->  	case EC_EVENT_UCSI:
-> @@ -402,7 +414,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
-> 
->  		ucsi_notify_common(uec->ucsi, cci);
->  		if (UCSI_CCI_CONNECTOR(cci))
-> -			gaokun_ucsi_handle_no_usb_event(uec, UCSI_CCI_CONNECTOR(cci) - 1);
-> +			gaokun_ucsi_queue_usb_fallback(uec, UCSI_CCI_CONNECTOR(cci));
-> 
->  		return NOTIFY_OK;
-> 
-> @@ -437,7 +449,7 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi *uec)
->  		ucsi_port->ccx = USBC_CCX_NONE;
->  		ucsi_port->idx = i;
->  		ucsi_port->ucsi = uec;
-> -		init_completion(&ucsi_port->usb_ack);
-> +		INIT_DELAYED_WORK(&ucsi_port->usb_fallback, gaokun_ucsi_usb_fallback);
->  		spin_lock_init(&ucsi_port->lock);
->  	}
-> 
-> @@ -523,6 +535,7 @@ static int gaokun_ucsi_probe(struct auxiliary_device *adev,
->  	uec->version = UCSI_VERSION_1_0;
->  	uec->nb.notifier_call = gaokun_ucsi_notify;
-> 
-> +	mutex_init(&uec->usb_lock);
->  	INIT_DELAYED_WORK(&uec->work, gaokun_ucsi_register_worker);
-> 
->  	ret = gaokun_ucsi_ports_init(uec);
-> @@ -548,10 +561,14 @@ static void gaokun_ucsi_remove(struct
-> auxiliary_device *adev)
->  	int i;
-> 
->  	disable_delayed_work_sync(&uec->work);
-> -	if (uec->registered) {
-> +	if (uec->registered)
->  		gaokun_ec_unregister_notify(uec->ec, &uec->nb);
-> +
-> +	for (i = 0; i < uec->num_ports; i++)
-> +		disable_delayed_work_sync(&uec->ports[i].usb_fallback);
-> +
-> +	if (uec->registered)
->  		ucsi_unregister(uec->ucsi);
-> -	}
-> 
->  	for (i = 0; i < uec->num_ports; ++i)
->  		typec_mux_put(uec->ports[i].typec_mux);
-
--- 
-heikki
+Konrad
