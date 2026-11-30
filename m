@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047152;
-	b=FIEHCfy8si3QLDHVWErWNjju8YLr8DN4rz/2cglrAB+liCE9dlf+qhobE4Qe6YJhvr7z
-	 on/DE6w9DpS8g989Ul4aBk31nyHlZW1EshGwDFR6VjRSGAeeXXLT96LdXSdDPt4f3yACL
-	 AeqJEz0mxrXrkCDotyHO5naUcGLreNr+5DQzE9HdblE+sIYqfYdHkkv/knquxJ/0Lcuq3
-	 E4JI9MrZfD6tPoqI8zBsVL78l/0Ymq5bDPlmjs2ha2lUqPKlRdHjd4Y+s5jOzhGQpgc/b
-	 XwFOnlOXjhx9DH5f4gVy9jquvE0EeCO4FLgAE2leMio1s257Zcl2NoAYq9LFtvEJZAg==
+	t=1796047158;
+	b=kPJTZMH+TuGdr4r0zDL/X8Nty+sbizQiKUU6uKdgJfMFe/I1joXHJkjeJZJe04tK4zd8
+	 ZlV878i7/u/AhyHdye1qgsSG+X78VyeYeGOhqgYdniIuOTVW+BRNX+84IAN93ZHbC6M0x
+	 O8g1L7yAqj1RXCiumejqtt7ZY8SIYoV5a5SSGdgMpAyU5z9aMoeJYVWaP3VkCVcmrZ6zI
+	 ShWT0WN5X9xckGk3iCrMoCokH+k1hpR6t2kXCyv+FjJejFbB1js+3ZdNUDVUcFX16jibj
+	 hAHqYMFtcd8FNSPDgS0BaKRggHimJL+WORFIes+deg9MjKR5JapfXXgHclcwfBeE7TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047158;
 	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=mjh3iDy77a1MEeDGWxmyDbSSym3WtX0EJCzNze5nNHc=;
-	b=H4Maaj47+K4G4BvWdj1rq6lKlIMhAGUo+e3FTuR1JFQgiWoC2k6L0r5cCwmQA57i0yjr
-	 aAV32GV8kJlYKUkgVrElJqbJT4S8EmrU89OX6oKbh+jn/NGzDQN/bCAxSaEGYklCEq8sw
-	 SPBPep67e1xN2134xj28jZKlepqHXnzoOrqwmT0u3Cb0EgJDGfjEI4Lq2zbZqRqpDn3Mg
-	 d79AZWiCYk+gHwARoAYHZX1jY4w9DfQpzVCkFotDyiWncFpNYJzFr35gAZBIF/WdHqugm
-	 pHY19NVHjGgfjh7jzvy+aPADhVCftsOCk8i9V0+IOWDcvYzoSTbhIIbQtfzRLaNyc2Q==
+	bh=OgaOKrCI97TGdp2h0WAoiZ6K14VBjQPB7Xb0TQdCLkw=;
+	b=UCfTv/BjXzEJw2TSDICKcm9pF1aaDLBFd0m2Q0KsHgifjKqQY9uF0YJLLdyrfztT8VW3
+	 cFwgPIPURXUJpzT1TOwn07VGesjXkAVtEx2LIUSfdnAA+tgqHbgfqAi7NaHB83CgbkmMF
+	 NqAphfrHT/0pvq/KxIblrearYxdKrheAgvZMrLj959KLJD2WMtg71p9muN9slk5O5Ojor
+	 iSMDotKjNd96UI8gJtRbnmuVfAKp520/9xx4LfAAmz6/EsH5bZmz1LHqQNnxN9vEcCv3m
+	 rhwUAKcWzdE420l6ATK2svc04qVgcZAiofjF2uzhDytiU6oVWTrxopACuPpphls/Pcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loGvRBsn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZI2cuiy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFCE606A689;
-	Mon, 30 Nov 2026 13:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21C960A2608;
+	Mon, 30 Nov 2026 13:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loGvRBsn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6331F00931;
-	Mon, 30 Nov 2026 13:59:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZI2cuiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559CE1F0182F;
+	Mon, 30 Nov 2026 13:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047151;
-	bh=mjh3iDy77a1MEeDGWxmyDbSSym3WtX0EJCzNze5nNHc=;
+	s=k20260515; t=1796047157;
+	bh=OgaOKrCI97TGdp2h0WAoiZ6K14VBjQPB7Xb0TQdCLkw=;
 	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=loGvRBsnMKxw/PWXtKA43oQYrltCB5bj216/FWT7KTANgMrCriiKSzDGOldgcIAWp
-	 CzaO2qwdJyaR2hXQp+0nG6ruFmusOjYSkYaZAz6ERTj+gcc250u+d7u8heBLGihtBA
-	 3eTek0h49lof4ZicYI2+3wLZ0Z9qGgwVCaCfxZFoA3D7DjsIDsAmFUGsHiuyW2zM/F
-	 L0s4cjTRd6M7Za6mI+2LUOTP+ejIxP83yDmgld+7hgT1jTiEWv9LKvGURIJZsOrxod
-	 6d4MXpLuxKds5EIBQr3ujFr6yuEysBDHn/MZW0sb/ozM0EluENoW4oVyWHniq/c/Jy
-	 cEDQRYSYjaU1Q==
-Date: Mon, 30 Nov 2026 07:59:10 -0600
+	b=LZI2cuiyA9Vng3IGN76KG6YvsZ0rkqH5kpiKaa4VO2EJ24LavqUEWgy+JcZLHNW9W
+	 Sj8h4jjJT2wKTJRzWgbgv1zDaCCX6btubuRtrr/r49806vu7bcyJB7lkJLhR6TmXHO
+	 U0yBAW3aRV33okk48uZYwtQAvNUS2nm1x8QTs7TkT/ckwo0jSMhV6rFVcNy04zpSIF
+	 buZgmcCZfgpbHgWcYEAcvrxPXpLRBoMHo8SdmH0x6hzQvUs177Vp89CZWECdIpkRfN
+	 q5FVuNP7fxxdti1vbokKPFWsZJyhaFsLfwtdrY3E1pdwS2B7ZGtgnMrCV3Sx3e5YF9
+	 DUXgqU2v41BrA==
+Date: Mon, 30 Nov 2026 07:59:16 -0600
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -52,38 +52,37 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>, devicetree@vger.kernel.org, 
- mfd@lists.linux.dev, Conor Dooley <conor+dt@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, 
- Stephen Boyd <sboyd@kernel.org>, 
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
- Abel Vesa <abelvesa@kernel.org>, Lee Jones <lee@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-tegra@vger.kernel.org, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- David Collins <david.collins@oss.qualcomm.com>, 
- Bjorn Andersson <andersson@kernel.org>, linux-input@vger.kernel.org, 
- Casey Connolly <casey@connolly.tech>, phone-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-To: David Heidelberg <david@ixit.cz>
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-2-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-2-a64ecd72d3bb@ixit.cz>
-Message-Id: <179604700238.3823087.9058717700275192044.robh@kernel.org>
-Subject: Re: [PATCH v8 2/9] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, devicetree@vger.kernel.org, 
+ Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org, 
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+In-Reply-To: <20261130114155.72920-13-clamor95@gmail.com>
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-13-clamor95@gmail.com>
+Message-Id: <179604700463.3823204.4952532391704756180.robh@kernel.org>
+Subject: Re: [PATCH v9 12/13] dt-bindings: display: tegra: Document 8-bit
+ CPU parallel interface
 
 
-On Mon, 30 Nov 2026 01:13:49 +0100, David Heidelberg wrote:
-> The haptics child node currently validates only against the
-> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
-> which describes the older haptics module in PMI8998 with a different
-> register layout.
+On Mon, 30 Nov 2026 13:41:53 +0200, Svyatoslav Ryhel wrote:
+> Document 8-bit CPU parallel MIPI DBI Type B interface provided by
+> Tegra20/30 SoCs display controller.
 > 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 > ---
->  Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+>  .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++++++++++++++++
+>  .../display/tegra/nvidia,tegra20-dc.yaml      |  15 +++
+>  2 files changed, 123 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
 > 
 
 My bot found errors running 'make dt_binding_check' on your patch:
@@ -91,12 +90,11 @@ My bot found errors running 'make dt_binding_check' on your patch:
 yamllint warnings/errors:
 
 dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): compatible: ["qcom,pm660"] has less than 2 items
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.example.dtb: /example-0/dbi/panel: failed to match any schema with compatible: ['hit,tx10d07vm0baa']
 
 doc reference errors (make refcheckdocs):
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261130-qcom-pmi8998-haptics-v8-2-a64ecd72d3bb@ixit.cz
+See https://patchwork.kernel.org/project/devicetree/patch/20261130114155.72920-13-clamor95@gmail.com
 
 The base for the series is generally the latest rc1. A different dependency
 should be noted in *this* patch.
