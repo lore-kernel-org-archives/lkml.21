@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004566;
-	b=g0KhmC0SkYHNlTPnIj3AuCPKFJfSvkQUiB3rqvsLYr2102BOcy2CuDNYqX8j+OKQpHFa
-	 49YGaUTzCtMQfrFLGhtfhQD8koo4UZicOhdGhQDyGcuDBAPLN3Cz2T/p4Ij29TTPnncLm
-	 pA9XlVt7/gmMs3zLUPQ2Jo+TdPJV5a49Y0byOAOqSQNWdQ2/tpk5QHlSIRA7gkrtPA9I3
-	 lMqB9TuDHOp3OvALBjaVWXYWP/sqj+ChlIpJDWkYYXyfvG/drKOx3IWr9DY+U2pUuTYqf
-	 LK7+TDeUvXs1YJ75tNk3bdJonU/Jv+4hkE/9k4MYacTqxITeiUJauRLP+MhC+kU1bTA==
+	t=1796004560;
+	b=xsDj6uq3rqp8qL3IHIUMwm4h9WZFA3kjZmsXrM+N/Jj7vU3OmJc5TWc6QsGnVMZKeD9V
+	 oc3ufUcEYxXykNZYMUerO32XkhdUmXPNJn582UDeWDeDkBRSJ4YjrMMegTdW3drbtZjWy
+	 e9W2W13kUeDH+gXBYrEKwPrTKdfXd99jX5TLRh9lkfcWvmXU9rphHIyeA4HJNC1awpWgG
+	 7rKWU7jn3g2La4e4rBYwUwTj2bFFOEQ+KdJ8Ea1NRSLPZUvro9tGJwPGG0GqZjFPkpXCR
+	 99qSg3tBrRr2XB1D8s++s0UTm43ehGUcu4CRfKk6O1wCUP2rrF5ssLfAewQ17V/H/9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tSwBDT9uiBM17nX2TNHbndJ85Dz40rJKI+401EHyQio=;
-	b=gtPXZnLuaKzYwsxAbU5m1kun5I22XXLKZ5PITWcbK7uccR4x06WcFpHrUc/Sdq9Ag9FB
-	 OPB9hF9eBJ+Ds5Nx+94xlAN4Sx7jkNjExsv+ORjcWcdn6qnKRY7ABqfphziW2o4NGcczu
-	 46xl1e/tWgxr8wsb2Ua2wNO8d9yX5L+MTvp2YSAwSzmfuBuVD9KDEcQEhq212QU0quqnI
-	 qoEupGBo6mchdV/r4jRhChkXAp/uYLHFo0gkRAzkSI8cV/DJJuBUlJNpsbr/+JxuCYNiF
-	 mSGub+9Y7V6y4Wkb8fWyZt8xcR+Fmpyw58v7H/jPa+WvRCCLPnvX0LQnCoxHcNdQIAw==
+	bh=/tTiEZsaW9la7fdacoLYsXt4fFiqcIpcQp1S9iWzFio=;
+	b=nw1EQ5m2P9OjCm6z9pny27oabsggP9CDcaDbDrAI9U2evCNB75eq10yiTVBm38MGhmTS
+	 ROoPCMbOTwnAi0MUCQ8ti60Z08QfAUaukjT0TzUvk1PCELiBRmfxXQ8W8xOITkwFPhMpT
+	 l7bkZBDdLEq9wM6sXNpk1gDgBDxn2Cz+/0hb9BzQ8E6ar2RwPCAgX9b82646kDe9GVyNn
+	 1krK2f690TdReRyKhDcAZrOvWRoEKicvf+ci/+up1lUiA4QhvIVnSsbZkIRLTUhL2J7b+
+	 Toivs1wOPqjuKfOKYPjk9/3q1wKJ1j+qTTG4Y8VmgKZMlDW+iygpQYZ7f1XsCRm2myQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="r+ScUVn/";
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=V6GP+r7Z;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292E4606A32D;
-	Mon, 30 Nov 2026 02:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292E4606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63380606A33E;
+	Mon, 30 Nov 2026 02:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63380606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=r+ScUVn/
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=V6GP+r7Z
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D1EDE42A36;
-	Mon, 30 Nov 2026 13:09:17 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 81252411A9;
+	Mon, 30 Nov 2026 13:09:11 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004557;
+	t=1796004551;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tSwBDT9uiBM17nX2TNHbndJ85Dz40rJKI+401EHyQio=;
-	b=r+ScUVn/oroMO+7V1hvN1HHGFQ1La+2USiG11lb9/L5UbKYOSqud7aCYXoZEEmgEQCGAQF
-	fYspzAUEFO6p39NaqXGl0hPHeq3yGxibUuetEXLT32XWrsICudZmWFaLsPSJPgc5gwU2U9
-	hUek6LqPDilVi2x45Xay0WrA56ozXq9poeIp7CPTJEAyvqLpeHbKapcPEw94dUBBYcrkLC
-	QD538Y4IGG9ZB/dIRSfFyxmzTZzxTMmDrTXSflGRRVjf7cnQH9VEIBvTBlD6TYxRypfmGK
-	j3heFCgpB83fPpL4X/WIyJ10T6uuapFpsSRQ3LI3GINZaMeV76haYGcG4/ntSw==
-X-GPT-Reason: This is a legitimate personal/technical communication.
-	The message is a technical patch description for a Linux kernel
-	(RFC PATCH 11/13) regarding hardware drivers for an Orange Pi
-	4 Pro, which aligns perfectly with the sender's identity (Alastair
-	D'Silva <alastair@d-silva.org>) and the recipient's mailbox
-	(alastair@d-silva.org). There are no signs of marketing, phishing,
-	or urgency, and the content is highly specific to software
-	development/embedded systems.
+	bh=/tTiEZsaW9la7fdacoLYsXt4fFiqcIpcQp1S9iWzFio=;
+	b=V6GP+r7Zo8VfEGH5lPUahdr1ZEmFvAraNi/i8JdVLfWzSoRq3t1wl2wOom5J6uUtitezkn
+	CgAQ9l+dNMkwRZFPZWFeZyKMwbMAQ+RM+j/SJSkI6uZuNiY8XUsXJkiXQWpt17GDjn4aYI
+	9uBtUg93IUvnHA5XCyzfmG5DOu8XaC+6HpHKEvsXdN+YEwyUZCqm+zUZAoVNjQieopdeSj
+	HOrYE++BcYtbUrlyFftbtfz+0qLUfbVl/JVIrfXv1bx1/BSHlU9MbRM3V+dRhqUZR05+0z
+	t+ReD/SojYu3B0sjzsKVYpGdtlhtuaaWikIkJv/aMWLtSA7bTOV+CABPAdo1DA==
+X-GPT-Reason: This is a legitimate technical communication regarding
+	a software patch. The content matches the sender's identity
+	(alastair@d-silva.org) and the personal mailbox (alastair@d-silva.org),
+	featuring a standard Linux kernel-style patch format regarding
+	device tree source (dts) for hardware components. No phishing
+	indicators, marketing content, or suspicious links were found, and
+	the message appears to be a personal/professional technical correspondence.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -81,9 +80,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [RFC PATCH 11/13] arm64: dts: allwinner: orangepi-4-pro: Enable HDMI output
-Date: Mon, 30 Nov 2026 13:07:56 +1100
-Message-ID: <20261130020758.3593663-12-alastair@d-silva.org>
+Subject: [RFC PATCH 10/13] arm64: dts: allwinner: sun60i-a733: Add DE3.5 and HDMI display pipeline
+Date: Mon, 30 Nov 2026 13:07:55 +1100
+Message-ID: <20261130020758.3593663-11-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
 References: <20261130020758.3593663-1-alastair@d-silva.org>
@@ -98,65 +97,233 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the display engine and DW-HDMI controller on the Orange Pi 4 Pro.
-Add the HDMI Type-A connector node, define reg_cldo2 on the AXP318W PMIC,
-and connect reg_cldo2 as the HDMI 1.8V supply.
+Add the PCK-600 power controller, system controller, DE3.5 planes and
+mixer, TCON TOP1, TCON TV0, DW-HDMI 2.0, and HDMI PHY nodes for A733.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 186 ++++++++++++++++++
+ 1 file changed, 186 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index 374287d962a8..a11b195a0f57 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-@@ -21,6 +21,32 @@ aliases {
- 	chosen {
- 		stdout-path = "serial0:115200n8";
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index fe62d0e0b013..ba2e9790f578 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -3,7 +3,9 @@
+ #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+ #include <dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h>
+ #include <dt-bindings/clock/sun6i-rtc.h>
++#include <dt-bindings/clock/sun8i-tcon-top.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/power/allwinner,sun60i-a733-pck-600.h>
+ #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+ #include <dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h>
+ 
+@@ -109,6 +111,12 @@ cpu7: cpu@700 {
+ 		};
  	};
+ 
++	de: display-engine {
++		compatible = "allwinner,sun60i-a733-display-engine";
++		allwinner,pipelines = <&mixer0>;
++		status = "disabled";
++	};
 +
-+	hdmi-connector {
-+		compatible = "hdmi-connector";
-+		type = "a";
+ 	hosc: clock-hosc {
+ 		compatible = "fixed-clock";
+ 		#clock-cells = <0>;
+@@ -467,6 +475,14 @@ i2c12: i2c@251c000 {
+ 			status = "disabled";
+ 		};
+ 
++		syscon: syscon@3000000 {
++			compatible = "allwinner,sun60i-a733-system-control";
++			reg = <0x03000000 0x1000>;
++			#address-cells = <1>;
++			#size-cells = <1>;
++			ranges;
++		};
 +
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
+ 		gic: interrupt-controller@3400000 {
+ 			compatible = "arm,gic-v3";
+ 			reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
+@@ -546,6 +562,176 @@ mmc2: mmc@4022000 {
+ 			status = "disabled";
+ 		};
+ 
++		de35_planes: planes@5100000 {
++			compatible = "allwinner,sun60i-a733-de35-planes";
++			reg = <0x05100000 0x180000>;
++		};
++
++		mixer0: mixer@5280000 {
++			compatible = "allwinner,sun60i-a733-de35-mixer-0";
++			reg = <0x05280000 0x20000>, <0x05008000 0x200>;
++			reg-names = "display", "top";
++			clocks = <&ccu CLK_BUS_DE0>,
++				 <&ccu CLK_DE0>,
++				 <&ccu CLK_AHB_DE>,
++				 <&ccu CLK_MBUS_DESYS>;
++			clock-names = "bus", "mod", "ahb", "mbus";
++			resets = <&ccu RST_BUS_DE0>,
++				 <&ccu RST_BUS_DE_SYS>;
++			power-domains = <&pck600 PD_DE_SYS>;
++			allwinner,planes = <&de35_planes>;
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				mixer0_out: port@1 {
++					reg = <1>;
++
++					mixer0_out_tcon_top: endpoint {
++						remote-endpoint = <&tcon_top_mixer0_in_mixer0>;
++					};
++				};
 +			};
 +		};
-+	};
-+};
 +
-+&de {
-+	status = "okay";
-+};
++		tcon_top1: tcon-top@5510000 {
++			compatible = "allwinner,sun60i-a733-tcon-top";
++			reg = <0x05510000 0x1000>;
++			clocks = <&ccu CLK_BUS_DPSS_TOP1>,
++				 <&ccu CLK_HDMI_TV>,
++				 <&ccu CLK_AHB_VID_COUT1>;
++			clock-names = "bus", "tcon-tv0", "ahb";
++			clock-output-names = "tcon-top-tv0";
++			resets = <&ccu RST_BUS_DPSS_TOP1>,
++				 <&ccu RST_BUS_VIDEO_OUT1>;
++			power-domains = <&pck600 PD_VO1>;
++			#clock-cells = <1>;
 +
-+&hdmi {
-+	hvcc-supply = <&reg_cldo2>;
-+	status = "okay";
-+};
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
 +
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint = <&hdmi_con_in>;
-+	};
- };
- 
- &hosc {
-@@ -51,6 +77,12 @@ axp318w: pmic@36 {
- 		#interrupt-cells = <1>;
- 
- 		regulators {
-+			reg_cldo2: cldo2 {
-+				regulator-name = "vcc18-hdmi";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
++				tcon_top_mixer0_in: port@0 {
++					reg = <0>;
++
++					tcon_top_mixer0_in_mixer0: endpoint {
++						remote-endpoint = <&mixer0_out_tcon_top>;
++					};
++				};
++
++				tcon_top_mixer0_out: port@1 {
++					#address-cells = <1>;
++					#size-cells = <0>;
++					reg = <1>;
++
++					tcon_top_mixer0_out_tcon_tv0: endpoint@2 {
++						reg = <2>;
++						remote-endpoint = <&tcon_tv0_in_tcon_top>;
++					};
++				};
++
++				tcon_top_hdmi_in: port@4 {
++					reg = <4>;
++
++					tcon_top_hdmi_in_tcon_tv0: endpoint {
++						remote-endpoint = <&tcon_tv0_out_hdmi>;
++					};
++				};
++
++				tcon_top_hdmi_out: port@5 {
++					reg = <5>;
++
++					tcon_top_hdmi_out_hdmi: endpoint {
++						remote-endpoint = <&hdmi_in_tcon_top>;
++					};
++				};
 +			};
++		};
 +
- 			reg_dcdc2: dcdc2 {
- 				regulator-name = "vdd-cpu";
- 				regulator-min-microvolt = <500000>;
++		hdmi: hdmi@5520000 {
++			compatible = "allwinner,sun60i-a733-dw-hdmi";
++			reg = <0x05520000 0x10000>;
++			reg-io-width = <1>;
++			interrupts = <GIC_SPI 61 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_BUS_HDMI_TV>,
++				 <&ccu CLK_HDMI_SFR>,
++				 <&tcon_top1 CLK_TCON_TOP_TV0>,
++				 <&ccu CLK_AHB_VID_COUT1>;
++			clock-names = "iahb", "isfr", "tmds", "ahb";
++			resets = <&ccu RST_BUS_HDMI_MAIN>,
++				 <&ccu RST_BUS_HDMI_SUB>,
++				 <&ccu RST_BUS_HDMI_HDCP>;
++			reset-names = "ctrl", "sub", "hdcp";
++			phys = <&hdmi_phy>;
++			phy-names = "phy";
++			power-domains = <&pck600 PD_VO1>;
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				hdmi_in: port@0 {
++					reg = <0>;
++
++					hdmi_in_tcon_top: endpoint {
++						remote-endpoint = <&tcon_top_hdmi_out_hdmi>;
++					};
++				};
++
++				hdmi_out: port@1 {
++					reg = <1>;
++				};
++			};
++		};
++
++		hdmi_phy: hdmi-phy@5600000 {
++			compatible = "allwinner,sun60i-a733-hdmi-phy";
++			reg = <0x05600000 0x1000>;
++			clocks = <&hosc>;
++			clock-names = "ref";
++			allwinner,rescal = <&syscon>;
++			power-domains = <&pck600 PD_VO1>;
++			#phy-cells = <0>;
++		};
++
++		tcon_tv0: lcd-controller@5730000 {
++			compatible = "allwinner,sun60i-a733-tcon-tv";
++			reg = <0x05730000 0x1000>;
++			interrupts = <GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_BUS_TCON_TV0>,
++				 <&tcon_top1 CLK_TCON_TOP_TV0>;
++			clock-names = "ahb", "tcon-ch1";
++			resets = <&ccu RST_BUS_TCON_TV0>;
++			reset-names = "lcd";
++			power-domains = <&pck600 PD_VO1>;
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				tcon_tv0_in: port@0 {
++					reg = <0>;
++
++					tcon_tv0_in_tcon_top: endpoint {
++						remote-endpoint = <&tcon_top_mixer0_out_tcon_tv0>;
++					};
++				};
++
++				tcon_tv0_out: port@1 {
++					#address-cells = <1>;
++					#size-cells = <0>;
++					reg = <1>;
++
++					tcon_tv0_out_hdmi: endpoint@1 {
++						reg = <1>;
++						remote-endpoint = <&tcon_top_hdmi_in_tcon_tv0>;
++					};
++				};
++			};
++		};
++
+ 		r_ccu: clock-controller@7010000 {
+ 			compatible = "allwinner,sun60i-a733-r-ccu";
+ 			reg = <0x07010000 0x250>;
 -- 
 2.53.0
 
