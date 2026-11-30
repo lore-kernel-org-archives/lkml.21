@@ -1,143 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796019405;
-	b=OBfSViIhDzVyBdzR9wgvGgghVEpVGFjeLvMvioBLp519GEQ4x9XMtzsBZcUAyqoVq07G
-	 2muUhqOiT8+D5PQdWmFb1WaYrJl+fGdphcsvluWsXriKgMU2E8qwE/7nBWV2iVQO6huDM
-	 azfvkEBYMzx1/9SOk1UxJ+R/E4CUuQDJMSlLDbAfpJR4CSugyv5BtFh39SFnK6x4deqTK
-	 52/9G5YXBQPU3wzHvla3Z93UB6rTTGSmZ0b5NtlJFtuRDXdoZOloKHHQBRDrUBoH4PLbC
-	 I6MkwXBJht4E19Dg4m9cGj6LydZAxlJNhKA4U78lcPplWQ9AXgi6q0KL+nLD1fcj3OQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019405;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/LeU=;
-	b=Bz3FaoC9fNUT9dQKH+z9C1HLZnlf7asjx4u1vtkxd4+4j4YLgF5vAGdd2V4LKRAmQa5K
-	 Kh0uHuP/M+BXtkjX72R2rLANnb4E3K0n7I4VvTmwAXDK4e8PGhMM9/EM0CXfJNDnHcHLU
-	 MgfhmC14FWp2lJzLiJQmM+zy1D5srergPL98NChh/74VZhG1+7YJxR4bW9RXqRV/8/OUl
-	 qJ0YGILVYHCjA4G0InJkByIgvvwZFgOKjWEX9YQNawgWZ7T1Y6fSn3wltbt6XQbvrLxDi
-	 +08Dy3zbDcWyhSQTnTeOFrKOw60hP81Itic8UwCH5HEnKEBtyoQqCFTZpzl5pnSW4Ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=a6F5TTcs;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=EqzhMreK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796019430;
+	b=OeJmJneN0+CMqHcsmt1bGdcIqklgUH5boZzNdSKLaBzcf/scK+HSgaA1/3lSDh6x5E75
+	 oWqIbfpiJM2ztg4cr41Sib4pKlAIGrVomoNczgc7BTw5TRxHgoCS+aDYcFs8Cv0TDf6pr
+	 pDcBdqH6JrA3BHWetdWulXkvaDLCxsz/f1noTaJkle5Oy16eKxc4xz5zi8UrCSYHj/YfF
+	 x9NiJMm5yh/+eRRHF9MlncO7eKuWgLqYtVgJkBBzzwxMsqkOQ5xIjrz0QkqgRxPUv2im+
+	 URcZhsmcK0a/98eQ9+ndLvMyBiiwuTUVp2QekNBld6IgnnQkCcSL4hCM1EUryDlKxpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019430;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/hNjvyFvCwjzCwfBQeTxNHKmCB3EyMDsgrof8SwYGnc=;
+	b=lHlRwgtDtvoBklpO/vUS+0LR+s6ST/+H0xGF6Clqj4dZUjep5vAvPjN1NXmSESdPGpJK
+	 z+rn3USu1qcsENjtLXxVv+O1yEVScdjgjCm5+4yf5oeC1SitwFYdGIGsCazUliz09chAb
+	 cvmhzfrbnHzfjDl/ZCC2AJE0MfRjWAvsfzvUDG2zTTMHDmY3fED4AQYnDiz7MI5ZPoqTg
+	 Qd0tr4Qojd+HoQhWuixX5Ml7ubK5jOnyOk9hZz16qLXmmo95Psg7Io4Ufp5UafkSF290m
+	 vRprDYF83NJ6xbKdgn81KD62VLxtSQYevqQjfMlDrP3UmEACwos9xg8BTsTjl4504Tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQPZAPBi;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B17A606A31C;
-	Mon, 30 Nov 2026 06:16:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B17A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BAE606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28BAE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=a6F5TTcs;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=EqzhMreK
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6AU5vf2k551213;
-	Mon, 30 Nov 2026 00:15:49 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/L
-	eU=; b=a6F5TTcsx1vA7cMsU+dvfwHJ3e0sKOlDXB2LtYDIJf1meuK2pB3TmByP2
-	HShGWY7X4szx29QFetyeNtrRidg0TTXW3vKwHYWUHAReyz9YYVPW0gmBXvrNup33
-	O+CpNmsnfVMXN4tIgKtT2KE0KHmBlG5WVcPdSy6Qcr4LAmOsUXytryE27ENfSFcv
-	Kfl8RQ0kN9tWQQTBtll1VWkZrrzSKeDdXHWxZuJLufCufB6BiEkB5XZbfa4Tvett
-	M6G3FhxeHTNtZz538aPtrt2ZlUjMVSIHGh4ycE+tZZREeJDCQfigigVVC05EANlU
-	NrpZoxIBFdktMyKuiryG7q5zwEXzw==
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012030.outbound.protection.outlook.com [52.101.48.30])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4j93exg34b-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 00:15:49 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ILv3xSXya935G/cZhia0yBVl1DyIFPlP63vzjXU56SbSnqyGXzXXqpJG2Pp3/KOPGq+ig/dRpbnN9+5Lfxc55hnz9q7DNhfUwDXqhBxah9Ol36TZuZLe3e1SoO/C7arltXW8FHFe/uUKZcaUDkrOVRvsYOMr/ItBsoToyY7YagRXedGhtTV4QPjnpyy9j5uOQcSzuGTRoP3mQvxZJzgFkunWzdASpSOL93XDF2u2FEBARYZG0SvT1CdIknvnryjfzhdWOMVZNwLpzAMN9wyDVpUUWg/dfJT2YOOGZXpzIddAyDFm+WnrKczpGqR+LOWXrRg+A2AjRHsNAcFYeRa3Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/LeU=;
- b=i8+lG4fXpI/t6OTCMlV91TsGRtCmT45b/rIBYRab1vLQkvLuPzKfuCqcYMh7dZvGF4nQy/Kaly6qvZt2tbCjt8cXKCFhIofcF09Ip8/NnGRv7xq4XZwJLDM416+CBzgNYNpK0CmFAlwtAxhbL2WC2CeImpsgl6xMbiSYEloc0aC3NKEFkKp4K1bDZDpCE2UTezSS5qyqxr0V8HAM6JXQcL1nXDLveOiu/nqwl5mK07Xktn2beeA5Q1TK4TGgzP9oEU/TkRahdQFtgewpITZ31HACcQwBuaMeI1BuqK0dUj91GAnAgn0wc4hf8SFfCWQ4Ns6+sz+wV0IZoqwQ/2vNPA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQPZAPBi
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so6810384b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:17:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Rn0Hztl+1Rxpaz6VSOqxY7axwG6J8hfa6rJC9Bm/LeU=;
- b=EqzhMreKNyJQC7K0EO+hF0c3XAVBCT3PBOf7FS3XE/FKhro3IhxB+ROn08PMPCgCqedA6Al3O6y7bOTjMVBS39gN5IA1eluIbGKa9BR/M/BcFg5g1jiQZO6V1HdQ5CO3KVNK7lOHRSlL2G4DFEgyO4wd2JAUPRDngailMhlMPHs=
-Received: from MW4PR03CA0207.namprd03.prod.outlook.com (2603:10b6:303:b8::32)
- by CY8PR10MB6635.namprd10.prod.outlook.com (2603:10b6:930:55::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 06:15:45 +0000
-Received: from CO1PEPF00012E66.namprd05.prod.outlook.com
- (2603:10b6:303:b8:cafe::24) by MW4PR03CA0207.outlook.office365.com
- (2603:10b6:303:b8::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 06:15:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- CO1PEPF00012E66.mail.protection.outlook.com (10.167.249.75) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:15:43 +0000
-Received: from DFLE203.ent.ti.com (10.64.6.61) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 00:15:07 -0600
-Received: from DFLE206.ent.ti.com (10.64.6.64) by DFLE203.ent.ti.com
- (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 00:15:07 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE206.ent.ti.com
- (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 30 Nov 2026 00:15:07 -0600
-Received: from abhilash-HP.dhcp.ti.com (abhilash-hp.dhcp.ti.com [10.24.51.219])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6AU6CjU83698465;
-	Mon, 30 Nov 2026 00:15:00 -0600
-From: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>
-To: <nm@ti.com>, <vigneshr@ti.com>, <kristo@kernel.org>, <robh@kernel.org>,
-        <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <Frank.Li@nxp.com>, <s.hauer@pengutronix.de>, <kernel@pengutronix.de>,
-        <festevam@gmail.com>, <andersson@kernel.org>, <geert@linux-m68k.org>,
-        <dmitry.baryshkov@oss.qualcomm.com>, <arnd@arndb.de>,
-        <ebiggers@kernel.org>, <luca.weiss@fairphone.com>,
-        <michal.simek@amd.com>, <sven@kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
-        <r-donadkar@ti.com>, <devarsht@ti.com>, <u-kumar1@ti.com>
-Subject: [PATCH v4 17/18] arm64: dts: ti: k3-v3link: Add overlay for IMX219+UB953 serializer
-Date: Mon, 30 Nov 2026 11:42:25 +0530
-Message-ID: <20261130061226.830617-18-y-abhilashchandra@ti.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130061226.830617-1-y-abhilashchandra@ti.com>
-References: <20261130061226.830617-1-y-abhilashchandra@ti.com>
+        d=gmail.com; s=20260707; t=1796019429; x=1796624229; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/hNjvyFvCwjzCwfBQeTxNHKmCB3EyMDsgrof8SwYGnc=;
+        b=LQPZAPBi20eJLJyWULTEZoccmQI3h+970v8zbAWAghJ8CN2eAlO/wxxr+jQiuo7KUq
+         ZFiMsV/RNvVb7wgYmK2zNUNd9T/tZQ15IOle2ULCyfVNIv/F3QscOzPfhJpV97QMgQsX
+         eOfTJBjbaWh/PMplsw0JCxE29/WSnhaA2pVyJdUSm8XF7NEa6hhZU/ojMtX9CfjqgzNW
+         W3qO8cEbtd8LBPyC7ulfe+n2WLXiwURh6OXfkRYkh09YOoEWEXPHSLp+ktCe08Hc/snd
+         Lvbn/vS5BJlzQgpmzkmYtGEo0IPq8qkSsLp6q0Fy0Iiitd9QsHRtqqVbS06jT/lJvCI7
+         1+OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796019429; x=1796624229;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/hNjvyFvCwjzCwfBQeTxNHKmCB3EyMDsgrof8SwYGnc=;
+        b=tfBOD9pwMMTV4Tdd44YUEQOknIcLFTZ+08teWbmQDP7boHqZMDIhFoxC5aAngsXlF9
+         puzb/AJoXy9rvmqgTiauGCTtT9Q3EBvVC98Gk07YKA0I1eSxT6wXq7AD6z66zzOuPwfH
+         w15vZ4Bln42WYfammwAQg+KnQjgYmVDNVJpU6cWyJ5kC1Xl5zsqZEyLroNXeve0kHloE
+         UqLi0ZDROoko889+LDgb4v4cs76b5FQqaUbmZsJuu9vot5jx9YU4n4iwBqpHbhnYndkM
+         m8+Pgr4/6n+RluUAJtsAGyhbediBc/phR3r5LvECXWZRApfcrwFMStLdNkXf828VqLuQ
+         lyqA==
+X-Forwarded-Encrypted: i=1; AL+hErEo/d77PzictZbQRklfy74Zj1VjDbNPhoiQL16Ncf1ReggmUN8Fq5Y6soCQGnrIWN21evgpw89QnIzBTI4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wzNLEO3Gc9qK37KSDhPrlLPv/1H9TKMR61F7w8+tbWUSxwMlo
+	c0BMvqeKXc8ygWzSKaxB9CS3BWMel1TdlGK22ggjv4YdR8HCPCCMRqAy
+X-Gm-Gg: AZFdTZfkbH/rEAhx9jlw3XsMianunCTC4mdoG+OnI/OKaUJOz9uQrMQpolZ7UL7il6w
+	A0nLXdDNBjAwAIt+n2wcsCmYReIVv6N/cWdWNkS9YgW39l0TD+YwRbdC4NfQ8yKV7jeOe6cl5uj
+	Zox6WSkdznd9yFzMV6SfLHZpXx0Ag5B3uPaM9bWMIheGM4d22BQeYJVqNigfao1Zk19fxEv0klI
+	4+xmm2FKMPW2Fwh5Wy6CMHgoXtLJ28LlWbE1nADCT6wX30fr8eiAbFFSbcmm0uU9gbA63Q3zhjk
+	11qtnGcQdf1157SXF/5Vo5qNqcQd5OaPfIynKr2SogIVW5z8R2VCefJxZL+ig0nsiZ7YRowhPdm
+	ve/g/w66xfEEb6aiDkSNkkDYzr/kzjCcpTEQEo5qMrykYgnxxyipS4/eMugGIKHPa+7hqBujDE9
+	2RZ++W9V3ZTYymQmRm9eHv7c+ExyI7mhD5I/Q2JIysMLY5ak94ODDr8K+pATYEhGEroiigheB+9
+	JHwpvd5Xf5s9Y715F/R1L8pFlDo00InTWDeJWZ3TtJQdlEFrUkFqvX4CzD9MtPzuPcUlyerTBO5
+	xX8uksOmQgMixAVj/G4PYEseopFzJANezRSL7OGn6LQe+1dmUL672MlJUXpdEq1P6PJo1UKAbgk
+	YTdWfljA=
+X-Received: by 2002:a05:6a00:3d12:b0:89f:d9b2:4a1b with SMTP id d2e1a72fcca58-8c87b4f39e7mr30601355b3a.9.1796019429104;
+        Sun, 29 Nov 2026 22:17:09 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c89dsm16828987b3a.13.2026.11.29.22.17.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:17:08 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/vc4: hdmi: Reject modes that don't fit the BCM2711 timing registers
+Date: Mon, 30 Nov 2026 14:17:04 +0800
+Message-ID: <20261130061704.830142-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -148,305 +103,218 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00012E66:EE_|CY8PR10MB6635:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0343abf8-a957-4ba8-0b49-08df4ea95dcc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|18002099003|22082099003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	sWkb9xZbOZHwcNOkn+BgRIrkG0GUThhgWVn7phf+xodt4wisb6e1JP83C9eX9ze0SNA25y5jFqoFdj83cVjv9nyiTWd+PCdJdX3X8wkp0IXIfzzZ0WvgL9XxQpSOUcb4y3TAMQ0z7YZgqUZJi3Vpcj4MYVaI5j5E/YW2F71Frot1N+Ed4rB7FgWzraj7ORdx4EBB2R2seOvKZp1WLgTvVrIm+AeEzjRueL65qRk0jBoEJGYRVwh1DRKsneO3sh1ZLXcRZixG3WWkNDh/Nua3FTHon6nlR8AumgKi3MmhjKcugORBpfblxy3rnJK8re3MXjCpq/qncgb8y1VwKRqriowwmgR505N+lr7n0GFdZhTifbJzsFrdu2QpTeFh/FD2EKHaDEvNDIDsSCKCj8lpkgeKuinOi15ciTMJw0e4Sh1URhmXXT6gulmgxW1hQHJvJUz7CpR+pJyLE42vPdxPhv4mKodBpVeIkAAFVyUAJjLc78zSpbeJQLMV40ANbAeMJS1mBf//gtdMWZk3TPnVFcCCXiZ+tOIqtQp7OZPY6T12deq1JSXEVyPhwMg7NlJndXBDGKwFOlsBgdxtLvNkbUM6UlIhuBE0u5SIJh68Msvb8g2tU054aabHDBPF7jWzESyX6KPR5FnhNVu6mHctfw==
-X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	3p3KG3z3gJDV2HkLAHZJi2M5awkb/SAF+kr9jdXnzrVz+PNL+THu7S4KXh25w9W1PBgfEcTtm/7kwaWZXVbDaQ1GpawP9iI67vZ1rwJJ0kGg1owwcBcbexGUPWC8es+vTCaBQ6C7HXhJWrbxIUep5LTByt73B76KjFtTZ0hPgACZbSU3A5eJ/JSbcB/+91ZH2fj1LWuH8pQspRydtdSzwoKDhB9A5p+Tj9Y1xKJ8xlUle+FGeWklHWQpg7iOUDPEtVIiUF3AJNcpsKKguNz/rq40sFYhZ1BlNU8csxTjrSYpq7lOTVqhg42Y8UPUJ2FqScBPqhNkujXbft9xm8PEoDtU+SEE+5O3zXwFV+nXBDPMO1tYPF69F0HJLHixpzg70VXM2Pq4Xgv6eBvOdAs3QNlmS5OGbidsPjZ4aAP0XvvWHDlBUvjt4CwOFbecX2Ia
-X-Exchange-RoutingPolicyChecked:
-	e2Dm8788d4UZqg5yx7VGxwKqM8BQ3kKndVPWAxx6TZmxOUgLeFo7Gmgjwe7l6FuqsUYQ+pW8VDu5RVYjKMyXo2mAKFSM/8RxeziWcmYaVXiW2IQojiuSeZpfULWLZj/CbbOoDdvVe5cRhUkheC4Vqv2UhcGtr7eXpleBSBVOTA/Lj+7B/s00tcVtfAfDgZT9vzDCE9WErGqpJwbmonQwGiIcVzoACb3vMXN+z2dnV/GWdv6dkiiBZorXo5zRIYgtKnxzjiDxg/EKbfgczMZXvcA3JeoMB35GW5YfxcJYhK0zivZMTZCr86lplLBvCuGkHVXghhKOc9M9Qrij713neA==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:15:43.8716
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0343abf8-a957-4ba8-0b49-08df4ea95dcc
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00012E66.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR10MB6635
-X-Authority-Analysis: v=2.4 cv=NuRE4MdJ c=1 sm=1 tr=0 ts=6b0d1495 cx=c_pps
- a=mSR3SZoAu6sfRwd3OpsTIw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=zJRp6_cAMcgA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
- a=KtRVGM7OAAAA:8 a=sozttTNsAAAA:8 a=zOxIcUUqBP0-Tl0XkjcA:9
- a=fO9at-cOa0qPyS5aOM0m:22
-X-Proofpoint-GUID: Mi6UWZBQHF8YZZbLccQdXVggL8D0kT5o
-X-Proofpoint-ORIG-GUID: Mi6UWZBQHF8YZZbLccQdXVggL8D0kT5o
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNCBTYWx0ZWRfX67SkJPNq2qZo
- beB/yrdT2vYI+OnUSvOV69iL3VSXIFDZ8PxSeBx5OsLzVVjMkSsn7MJ6Gva5G+j4/T415kn/qMn
- xLpEEAq255Jg6q64w2oV22Y+i7vlW/U=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNCBTYWx0ZWRfX768UPKCqDAAZ
- qNdWQzJSrpyXiOzVQc3CRnu2PeptSy7XxYqUtlnS58+hyIbRVwJhUk/koHQ1Sc1PbjYWHTF4OgS
- kkttOITiln41gFh9xbYe/Pr4akmgbNwfpfJWer/Kz86DhZoITcbJy7ldO9uL7Sh9bZXs2pArQs/
- 4zcEhSNKPBlndKqVmPApNqWaMnOL3LqOZT1nRdWtrZaA1Lyq3KX4EdHUWLY9ZdALWdyMuLlo7Wh
- HOqe7wRTiB+TPAHaYjoNalXZYNsegFGHMwgyRRH+ws34T9/14cpUbN1pGtTP+Rojl80LCLlnN/t
- Bk6bcO+rBU59cBKhJdvQ8PrJ1nCQwA5+qWtRuZFs2wJ2Z04XFhnLNIwDvqXK5KJDHzyv+A6PSDC
- CQXOxedorBH9k9CAYc60wLUb9auuzBAl7dAVcB20oYfO2RgFnMpJKns86cJ1UguoWQZTEJNM4Ak
- TLC8dNLhzIDpY0qrpGw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 bulkscore=0 clxscore=1015 malwarescore=0
- spamscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300024
 
-From: Jianzhong Xu <xuj@ti.com>
+vc5_hdmi_set_timings() packs the mode timings into register fields that
+are much narrower than the values a mode can carry (for example 11 bits
+for the horizontal back porch and 9 bits for the vertical back porch),
+but nothing checks that a mode fits before it gets there. Such a mode
+passes the atomic check, VC4_SET_FIELD() warns once for every field
+that overflows, and the truncated timings are written to the hardware.
 
-Arducam V3Link camera solution is shipped with an UB953 serializer
-and an IMX219 sensor [1]. Add an overlay for interfacing the UB953
-serializer and IMX219 sensor with the RX0 port on the UB960 deserializer.
+The igt test kms_invalid_mode, subtest overflow-vrefresh, hits this on a
+Raspberry Pi 5: it sets a mode with htotal = vtotal = 32768, the commit
+succeeds and four warnings are printed:
 
-This overlay can be used to interface an IMX219 sensor on any platform
-that supports the V3Link fusion board.
+  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1282 vc5_hdmi_set_timings+0x970/0xed8 [vc4]
+  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1284 vc5_hdmi_set_timings+0x980/0xed8 [vc4]
+  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1288 vc5_hdmi_set_timings+0x994/0xed8 [vc4]
+  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1311 vc5_hdmi_set_timings+0xbb4/0xed8 [vc4]
 
-[1]: https://docs.arducam.com/V3Link-Camera-Solution/V3Link-Camera-Solution-on-TI-Platform/Introduction/
+Add a timings_valid() variant hook, implemented for the BCM2711 and
+BCM2712 controllers, that computes the same values as
+vc5_hdmi_set_timings() and checks each one against its field, and call
+it from the encoder's mode_valid(). Modes that don't fit are now
+rejected at atomic check time, and dropped from the probed mode list.
+The atomic check calls it again after its DBLCLK fixup, since that can
+lengthen the horizontal back porch.
 
-Reviewed-by: Rishikesh Donadkar <r-donadkar@ti.com>
-Reviewed-by: Udit Kumar <u-kumar1@ti.com>
-Signed-off-by: Jianzhong Xu <xuj@ti.com>
-Signed-off-by: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>
+The check compares against FIELD_MAX() rather than using FIELD_FIT():
+VC4_MASK() makes the masks u32, and FIELD_FIT() then shifts the value
+as a u32 and drops its upper bits, so for example a 256-line vertical
+sync would pass for the 5-bit VSP field.
+
+The BCM2835 controller (vc4_hdmi_set_timings()) has the same kind of
+narrow fields but is left alone here, as I have no hardware to test it.
+
+Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39, with this
+change applied to its vc4 driver):
+- kms_invalid_mode: 12 pass / 1 fail, 4 warnings -> 13 pass / 0 fail,
+  no warnings
+- all 12 modes from the monitor's EDID (including 1920x1080i and
+  720x480) are still listed, and none is reported as rejected
+
+The failure was found with igt-gpu-tools. The fix and this changelog
+were written with the help of an AI coding assistant (Claude); the
+testing above was done on real hardware.
+
+Fixes: 8323989140f3 ("drm/vc4: hdmi: Support the BCM2711 HDMI controllers")
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
 ---
- arch/arm64/boot/dts/ti/Makefile               |  19 +++
- .../boot/dts/ti/k3-v3link-imx219-0-0.dtso     | 128 ++++++++++++++++++
- 2 files changed, 147 insertions(+)
- create mode 100644 arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso
+Changes in v2:
+- Compare against FIELD_MAX() instead of FIELD_FIT(), which misses
+  overflows with the u32 VC4_MASK() masks.
+- Also check the even field's vertical back porch.
+- Check the adjusted mode again in atomic_check() after the DBLCLK
+  fixup.
+- Use my full name.
+All three were pointed out by the Sashiko review bot. v2 is build
+tested (W=1). I checked the new logic against v1 in a userspace copy
+of the function: the same 8 common modes (1080p/i, 480i/576i DBLCLK,
+720p, 4K30, ...) are accepted, and the three cases Sashiko described
+are now rejected. The hardware test above was done on v1.
 
-diff --git a/arch/arm64/boot/dts/ti/Makefile b/arch/arm64/boot/dts/ti/Makefile
-index 156a9e1ff51e..3e742dfcd8b2 100644
---- a/arch/arm64/boot/dts/ti/Makefile
-+++ b/arch/arm64/boot/dts/ti/Makefile
-@@ -253,6 +253,9 @@ dtb-$(CONFIG_ARCH_K3) += k3-j784s4-j742s2-evm-usb0-type-a.dtbo
- # Boards with J742S2 SoC
- dtb-$(CONFIG_ARCH_K3) += k3-j742s2-evm.dtb
+v1: https://lore.kernel.org/all/20261126025311.640543-1-rongh7426@gmail.com/
+
+ drivers/gpu/drm/vc4/vc4_hdmi.c | 76 ++++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/vc4/vc4_hdmi.h |  6 +++
+ 2 files changed, 82 insertions(+)
+
+diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
+index f3ec65d..9e4d6c5 100644
+--- a/drivers/gpu/drm/vc4/vc4_hdmi.c
++++ b/drivers/gpu/drm/vc4/vc4_hdmi.c
+@@ -1254,6 +1254,61 @@ static void vc5_hdmi_set_timings(struct vc4_hdmi *vc4_hdmi,
+ 	drm_dev_exit(idx);
+ }
  
-+# IMX219 FPDLink Sensors
-+dtb-$(CONFIG_ARCH_K3) += k3-v3link-imx219-0-0.dtbo
-+
- # Build time test only, enabled by CONFIG_OF_ALL_DTBS
- k3-am625-beagleplay-csi2-ov5640-dtbs := k3-am625-beagleplay.dtb \
- 	k3-am625-beagleplay-csi2-ov5640.dtbo
-@@ -388,6 +391,9 @@ k3-am68-sk-fpdlink-fusion-dtbs := k3-am68-sk-base-board.dtb \
- 	k3-j721e-sk-fpdlink-fusion.dtbo
- k3-am68-sk-v3link-fusion-dtbs := k3-am68-sk-base-board.dtb \
- 	k3-am68-sk-v3link-fusion.dtbo
-+k3-am68-sk-v3link-fusion-imx219-dtbs := k3-am68-sk-base-board.dtb \
-+	k3-am68-sk-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-am69-aquila-clover-panel-cap-touch-7inch-dsi-dtbs := \
- 	k3-am69-aquila-clover.dtb \
- 	k3-am69-aquila-panel-cap-touch-7inch-dsi.dtbo
-@@ -419,6 +425,9 @@ k3-am69-sk-pcie0-ep-dtbs := k3-am69-sk.dtb \
- 	k3-am69-sk-pcie0-ep.dtbo
- k3-am69-sk-v3link-fusion-dtbs := k3-am69-sk.dtb \
- 	k3-am68-sk-v3link-fusion.dtbo
-+k3-am69-sk-v3link-fusion-imx219-dtbs := k3-am69-sk.dtb \
-+	k3-am68-sk-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-j7200-evm-pcie1-ep-dtbs := k3-j7200-common-proc-board.dtb \
- 	k3-j7200-evm-pcie1-ep.dtbo
- k3-j721e-common-proc-board-infotainment-dtbs := k3-j721e-common-proc-board.dtb \
-@@ -437,6 +446,9 @@ k3-j721e-sk-fpdlink-fusion-dtbs := k3-j721e-sk.dtb \
- 	k3-j721e-sk-fpdlink-fusion.dtbo
- k3-j721e-sk-v3link-fusion-dtbs := k3-j721e-sk.dtb \
- 	k3-am68-sk-v3link-fusion.dtbo
-+k3-j721e-sk-v3link-fusion-imx219-dtbs := k3-j721e-sk.dtb \
-+	k3-am68-sk-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-j721s2-evm-audio-dtbs := k3-j721s2-common-proc-board.dtb \
- 	k3-j721s2-evm-audio.dtbo
- k3-j721s2-evm-fpdlink-fusion-dtbs := k3-j721s2-common-proc-board.dtb \
-@@ -457,6 +469,9 @@ k3-j722s-evm-fpdlink-iv-fusion-dtbs := k3-j722s-evm.dtb \
- 	k3-j722s-evm-fpdlink-iv-fusion.dtbo
- k3-j722s-evm-v3link-fusion-dtbs := k3-j722s-evm.dtb \
- 	k3-j722s-evm-v3link-fusion.dtbo
-+k3-j722s-evm-v3link-fusion-imx219-dtbs := k3-j722s-evm.dtb \
-+	k3-j722s-evm-v3link-fusion.dtbo \
-+	k3-v3link-imx219-0-0.dtbo
- k3-j742s2-evm-fpdlink-fusion-dtbs := k3-j742s2-evm.dtb \
- 	k3-j721s2-evm-fusion.dtbo
- k3-j742s2-evm-ub954-dtbs := k3-j742s2-evm.dtb \
-@@ -543,6 +558,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-am68-sk-base-board-pcie1-ep.dtb \
- 	k3-am68-sk-fpdlink-fusion.dtb \
- 	k3-am68-sk-v3link-fusion.dtb \
-+	k3-am68-sk-v3link-fusion-imx219.dtb \
- 	k3-am69-aquila-clover-panel-cap-touch-7inch-dsi.dtb \
- 	k3-am69-aquila-dev-adapter-panel-cap-touch-10inch-dsi.dtb \
- 	k3-am69-aquila-dev-adapter-panel-cap-touch-7inch-dsi.dtb \
-@@ -554,6 +570,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-am69-sk-fpdlink-fusion.dtb \
- 	k3-am69-sk-pcie0-ep.dtb \
- 	k3-am69-sk-v3link-fusion.dtb \
-+	k3-am69-sk-v3link-fusion-imx219.dtb \
- 	k3-j7200-evm-pcie1-ep.dtb \
- 	k3-j721e-common-proc-board-infotainment.dtb \
- 	k3-j721e-evm-fpdlink-fusion.dtb \
-@@ -563,6 +580,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-j721e-sk-csi2-dual-imx219.dtb \
- 	k3-j721e-sk-fpdlink-fusion.dtb \
- 	k3-j721e-sk-v3link-fusion.dtb \
-+	k3-j721e-sk-v3link-fusion-imx219.dtb \
- 	k3-j721s2-evm-audio.dtb \
- 	k3-j721s2-evm-fpdlink-fusion.dtb \
- 	k3-j721s2-evm-pcie1-ep.dtb \
-@@ -573,6 +591,7 @@ dtb- += k3-am625-beagleplay-csi2-ov5640.dtb \
- 	k3-j722s-evm-fpdlink-fusion.dtb \
- 	k3-j722s-evm-fpdlink-iv-fusion.dtb \
- 	k3-j722s-evm-v3link-fusion.dtb \
-+	k3-j722s-evm-v3link-fusion-imx219.dtb \
- 	k3-j742s2-evm-fpdlink-fusion.dtb \
- 	k3-j742s2-evm-ub954.dtb \
- 	k3-j742s2-evm-usb0-type-a.dtb \
-diff --git a/arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso b/arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso
-new file mode 100644
-index 000000000000..3ec24d5ff2b6
---- /dev/null
-+++ b/arch/arm64/boot/dts/ti/k3-v3link-imx219-0-0.dtso
-@@ -0,0 +1,128 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
-+ * IMX219 Camera Module for V3-Link d-ch Adapter Board
-+ * https://docs.arducam.com/V3Link-Camera-Solution/V3Link-Camera-Solution-on-TI-Platform/Introduction/
-+ *
-+ * Copyright (c) 2026 Texas Instruments Incorporated - http://www.ti.com/
++ * FIELD_FIT() can't be used here: VC4_MASK() makes the masks u32, so
++ * FIELD_FIT() shifts the value as a u32 and loses its upper bits (a
++ * vertical sync of 256 lines would pass for the 5-bit VSP field).
++ * Compare against the field's maximum instead. Taking the value as s64
++ * also rejects differences that went negative.
 + */
++static bool vc5_hdmi_fits(u32 max, s64 val)
++{
++	return val >= 0 && val <= max;
++}
 +
-+/dts-v1/;
-+/plugin/;
++#define VC5_HDMI_FITS(field, val) vc5_hdmi_fits(FIELD_MAX(field##_MASK), val)
 +
-+#include <dt-bindings/gpio/gpio.h>
++/*
++ * Check that every value vc5_hdmi_set_timings() writes fits in its
++ * register field. Such a mode would otherwise be programmed with
++ * truncated timings, and VC4_SET_FIELD() would warn about it on every
++ * modeset.
++ */
++static enum drm_mode_status
++vc5_hdmi_timings_valid(const struct drm_display_mode *mode)
++{
++	bool interlaced = mode->flags & DRM_MODE_FLAG_INTERLACE;
++	u32 pixel_rep = (mode->flags & DRM_MODE_FLAG_DBLCLK) ? 2 : 1;
++	struct drm_display_mode m;
 +
-+&{/} {
-+	clk_imx219_24mhz: clock-24000000 {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <24000000>;
-+	};
++	drm_mode_init(&m, mode);
++	drm_mode_set_crtcinfo(&m, CRTC_INTERLACE_HALVE_V);
 +
-+	reg_1p2v_00: regulator-1p2v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "1P2V";
-+		regulator-min-microvolt = <1200000>;
-+		regulator-max-microvolt = <1200000>;
-+		regulator-always-on;
-+	};
++	if (!VC5_HDMI_FITS(VC5_HDMI_HORZA_HAP, m.hdisplay * pixel_rep) ||
++	    !VC5_HDMI_FITS(VC5_HDMI_HORZA_HFP,
++			   (m.hsync_start - m.hdisplay) * pixel_rep) ||
++	    !VC5_HDMI_FITS(VC5_HDMI_HORZB_HBP,
++			   (m.htotal - m.hsync_end) * pixel_rep) ||
++	    !VC5_HDMI_FITS(VC5_HDMI_HORZB_HSP,
++			   (m.hsync_end - m.hsync_start) * pixel_rep) ||
++	    !VC5_HDMI_FITS(VC5_HDMI_VERTB_VSPO, m.htotal >> (2 - pixel_rep)))
++		return MODE_H_ILLEGAL;
 +
-+	reg_1p8v_00: regulator-1p8v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "1P8V";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-always-on;
-+	};
++	/* The even field's back porch is one line shorter than the odd one's. */
++	if (!VC5_HDMI_FITS(VC5_HDMI_VERTA_VSP,
++			   m.crtc_vsync_end - m.crtc_vsync_start) ||
++	    !VC5_HDMI_FITS(VC5_HDMI_VERTA_VFP,
++			   m.crtc_vsync_start - m.crtc_vdisplay) ||
++	    !VC5_HDMI_FITS(VC5_HDMI_VERTA_VAL, m.crtc_vdisplay) ||
++	    !VC5_HDMI_FITS(VC4_HDMI_VERTB_VBP,
++			   m.crtc_vtotal - m.crtc_vsync_end) ||
++	    !VC5_HDMI_FITS(VC4_HDMI_VERTB_VBP,
++			   m.crtc_vtotal - m.crtc_vsync_end + interlaced))
++		return MODE_V_ILLEGAL;
 +
-+	reg_2p8v_00: regulator-2p8v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "2P8V";
-+		regulator-min-microvolt = <2800000>;
-+		regulator-max-microvolt = <2800000>;
-+		regulator-always-on;
-+	};
-+};
++	return MODE_OK;
++}
 +
-+&deserializer_0_ports {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
+ static void vc4_hdmi_recenter_fifo(struct vc4_hdmi *vc4_hdmi)
+ {
+ 	struct drm_device *drm = vc4_hdmi->connector.dev;
+@@ -1633,6 +1688,15 @@ static int vc4_hdmi_encoder_atomic_check(struct drm_encoder *encoder,
+ 			return -EINVAL;
+ 	}
+ 
++	/*
++	 * mode_valid() checked the mode before the fixup above, which can
++	 * lengthen the horizontal back porch, so check what will actually
++	 * be programmed.
++	 */
++	if (vc4_hdmi->variant->timings_valid &&
++	    vc4_hdmi->variant->timings_valid(mode) != MODE_OK)
++		return -EINVAL;
 +
-+	/* FPDLink RX 0 */
-+	port@0 {
-+		reg = <0>;
-+		status = "okay";
+ 	/*
+ 	 * The 1440p@60 pixel rate is in the same range than the first
+ 	 * WiFi channel (between 2.4GHz and 2.422GHz with 22MHz
+@@ -1656,6 +1720,14 @@ vc4_hdmi_encoder_mode_valid(struct drm_encoder *encoder,
+ {
+ 	struct vc4_hdmi *vc4_hdmi = encoder_to_vc4_hdmi(encoder);
+ 
++	if (vc4_hdmi->variant->timings_valid) {
++		enum drm_mode_status status;
 +
-+		ub960_fpd3_1_in: endpoint {
-+			remote-endpoint = <&ub953_1_out>;
-+		};
-+	};
-+};
++		status = vc4_hdmi->variant->timings_valid(mode);
++		if (status != MODE_OK)
++			return status;
++	}
 +
-+&deserializer_0_links {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
+ 	if (vc4_hdmi->variant->unsupported_odd_h_timings &&
+ 	    !(mode->flags & DRM_MODE_FLAG_DBLCLK) &&
+ 	    ((mode->hdisplay % 2) || (mode->hsync_start % 2) ||
+@@ -3233,6 +3305,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi0_variant = {
+ 	.csc_setup		= vc5_hdmi_csc_setup,
+ 	.reset			= vc5_hdmi_reset,
+ 	.set_timings		= vc5_hdmi_set_timings,
++	.timings_valid		= vc5_hdmi_timings_valid,
+ 	.phy_init		= vc5_hdmi_phy_init,
+ 	.phy_disable		= vc5_hdmi_phy_disable,
+ 	.phy_rng_enable		= vc5_hdmi_phy_rng_enable,
+@@ -3261,6 +3334,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi1_variant = {
+ 	.csc_setup		= vc5_hdmi_csc_setup,
+ 	.reset			= vc5_hdmi_reset,
+ 	.set_timings		= vc5_hdmi_set_timings,
++	.timings_valid		= vc5_hdmi_timings_valid,
+ 	.phy_init		= vc5_hdmi_phy_init,
+ 	.phy_disable		= vc5_hdmi_phy_disable,
+ 	.phy_rng_enable		= vc5_hdmi_phy_rng_enable,
+@@ -3289,6 +3363,7 @@ static const struct vc4_hdmi_variant bcm2712_hdmi0_variant = {
+ 	.csc_setup		= vc5_hdmi_csc_setup,
+ 	.reset			= vc5_hdmi_reset,
+ 	.set_timings		= vc5_hdmi_set_timings,
++	.timings_valid		= vc5_hdmi_timings_valid,
+ 	.phy_init		= vc6_hdmi_phy_init,
+ 	.phy_disable		= vc6_hdmi_phy_disable,
+ 	.channel_map		= vc5_hdmi_channel_map,
+@@ -3315,6 +3390,7 @@ static const struct vc4_hdmi_variant bcm2712_hdmi1_variant = {
+ 	.csc_setup		= vc5_hdmi_csc_setup,
+ 	.reset			= vc5_hdmi_reset,
+ 	.set_timings		= vc5_hdmi_set_timings,
++	.timings_valid		= vc5_hdmi_timings_valid,
+ 	.phy_init		= vc6_hdmi_phy_init,
+ 	.phy_disable		= vc6_hdmi_phy_disable,
+ 	.channel_map		= vc5_hdmi_channel_map,
+diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.h b/drivers/gpu/drm/vc4/vc4_hdmi.h
+index b1f41d5..397ebaf 100644
+--- a/drivers/gpu/drm/vc4/vc4_hdmi.h
++++ b/drivers/gpu/drm/vc4/vc4_hdmi.h
+@@ -71,6 +71,12 @@ struct vc4_hdmi_variant {
+ 			    struct drm_connector_state *state,
+ 			    const struct drm_display_mode *mode);
+ 
++	/*
++	 * Callback to check that the video timings of a mode fit in the
++	 * timing registers of the HDMI block. Optional.
++	 */
++	enum drm_mode_status (*timings_valid)(const struct drm_display_mode *mode);
 +
-+	link@0 {
-+		reg = <0>;
-+		i2c-alias = <0x44>;
-+
-+		ti,rx-mode = <3>;
-+
-+		serializer: serializer {
-+			compatible = "ti,ds90ub953-q1";
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+
-+			#clock-cells = <0>;
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+					ub953_1_in: endpoint {
-+						clock-lanes = <0>;
-+						data-lanes = <1 2>;
-+						remote-endpoint = <&sensor_1_out>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					ub953_1_out: endpoint {
-+						remote-endpoint = <&ub960_fpd3_1_in>;
-+					};
-+				};
-+			};
-+
-+			i2c {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				sensor@10 {
-+					compatible = "sony,imx219";
-+					reg = <0x10>;
-+
-+					clocks = <&clk_imx219_24mhz>;
-+
-+					VANA-supply = <&reg_2p8v_00>;
-+					VDIG-supply = <&reg_1p8v_00>;
-+					VDDL-supply = <&reg_1p2v_00>;
-+
-+					reset-gpios = <&serializer 1 GPIO_ACTIVE_HIGH>;
-+
-+					port {
-+						sensor_1_out: endpoint {
-+							remote-endpoint = <&ub953_1_in>;
-+							link-frequencies = /bits/ 64 <456000000>;
-+							clock-lanes = <0>;
-+							data-lanes = <1 2>;
-+						};
-+					};
-+				};
-+			};
-+		};
-+	};
-+};
+ 	/* Callback to initialize the PHY according to the connector state */
+ 	void (*phy_init)(struct vc4_hdmi *vc4_hdmi,
+ 			 struct drm_connector_state *conn_state);
 -- 
-2.34.1
+2.51.1.windows.1
 
