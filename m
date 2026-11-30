@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796026327;
-	b=r/oWy4/K/2oLPbrCEKgQnz0Vk1UimypSu65giLvNaapupZEbGmAOkgscd24CYdrvJiUT
-	 orThBqnsMeoauqP5mIGeHmJA91ijYZ2LH8j9bPthMSP0agghhz/NuR8L6BxAz++SmEOF1
-	 zCWsN3AgMtUw5c1v1AoHfJSR8Jia+ePwi3FXpXW3GNA4dyrQ06OR7rELiZVIDhDlAodbP
-	 Z798MX0m6qHX22tMCDWd7Mw9tV42PEvrySOe1Z9HMJuzdP8xGIncpmnUsSArefwpSFoCF
-	 H7V7kK8Y51O3no9+LF3HNWsHmlhdhk+VHXnPEc0LNtIOr2YppV/F6yEHlcyYlft5K/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026327;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rTkjFWhlkxR4OfWqZswtriN10QcYEqMWgBijTIBYy2w=;
-	b=WOVnFkensDUFx4MUYMW6cIIbfaeFai69yuAsoLcpjP9srLm1FK1AFP3x/Aw59YMlUc1t
-	 UnRIQD7YlYLLSx8gTlTUzutlyUdaFwMPzQxikqlo3xAyONF/AE4ZQnnN+5gkwkhCo0V7p
-	 nDbdJolwEM0klTkx4+OTMVPsDaFG6P/NrSsJGExKyooSpAs2GrhpR94QvV28Pku89ss82
-	 oZ1Jha/yCrMMi+r02K7p/ZPx2fypTMKm3M5kFl/atPABT95j53IXzyg0ysmeLIWmfb4/r
-	 ivaEP2l4X3QhMCNlyRjL7FFyOkX9Q3nVz3o8bUtjujJ8hZbO5TXnYU+0K694PkBEa5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="Jn+slt0/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.52
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013052.outbound.protection.outlook.com [52.101.83.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796026335;
+	b=X2r9mzE9GHCtAnJLFye5AGpCLiN8ySfdu0vkyCMOi3tVvhk4uMLnLscYORUVRP8buvXe
+	 s8hOg/I4o0Mog0ZWTUeO8EVFBvMEiGjrHAtH6bfGBNfrZSYHfzAk3ks7/+qqlj62oy2lq
+	 zwxHWFzbmsB7kAMG/UF9PYOIF+v60FhmmhjOaArMNLkLFpy3sfsqpgKoIU0WEOywYDVdD
+	 Q20nw+qY9V6nLZni0BlEXsCSAGwii4it7Akzp2OPHWPy6mlxQwbv1bcdUtjOlQBJK4KHa
+	 ynl6BoaFiGqWPl7YVaMtPStN+ZrVbr7uHlwtFnqiWxHv8X8hd611nEdpxxOGe+RfH3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026335;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=YCAOOT6jueu3coF3rAZC/azRz8me6PnsN16JRst1ad4=;
+	b=xuKQKnR5l1d4YYEMhmuABtSCynxLAEsLCXxTJLgUBudpeRYc77viVlC2fej8kYvlpaLN
+	 ZHrhCuKNWZtxZsS5JmktFYW0joqOHbvleW7u+WkAxQQta2s2d842KbEyb46qHb1LmP2WL
+	 +KhxhaXWs/yESJmfa+iyBycIi0MTzBUKFajIku7SVyW10JS8cZSdKGn3kLSZDuPVH7nw9
+	 w7T6V20ZdZPZ9RoJPC5GP3WCB+SS8gdZErZP6eqhN95Cc5sBRfORbzb4BRf2A6weZN2D7
+	 OI4R+UI1idaIRHG7zBD6UdI6vh4IFzJvkz+S+lm12x4gKufbacQhgMx/yrHjy+SCMBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rFNanj8n;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2D7606A31C;
-	Mon, 30 Nov 2026 08:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E2D7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7713D606A325;
+	Mon, 30 Nov 2026 08:12:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7713D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Jn+slt0/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fp2TrpaM+jvp+9Az83t0zhTLncAR1tQF+SyxO9i0QD6qi1XzPEQlQVWpdvBjPCUl8xuYGUlmcEQIkm9IiEn7ehvCS6+mHNWqaTQrK4GCYBpD7nXU3WX8qUc2YpzmblQVcx9NQZRfx4M58B9gpNPEYSxl/oyo5vGU8L/aI2W/8r1vPvP1ZRATH2kLkNfU/37kJ3o5VeK8V6XgP/5ucCbteaTyFmgUbLLadN1dhn84hxevHhqVZge3YIXfbpVFyTO7ByBzUezFIirhbXMPSpT9506OwqshUuMVeM8KB8bw624+DMybF2ZeKJgcX44Ee9vor22IxsLbUgJ3COMfSuGwRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rTkjFWhlkxR4OfWqZswtriN10QcYEqMWgBijTIBYy2w=;
- b=wp7dYTYNksFKk+diqBOxoc4Mta6FmjwkN0bKFCrQQ+njbb71/1CgloGjpF5ZFvx0zbPgzcYIxRCasxybWOsW+nAzKMyqy9ajfSX7V/sTrYVAxpKHml48xRmhan3XXXut08cKRUVFzB+EdkqF+4gOODTZhTL2xhPZ5amj0Kf1QoH3FH9VpAnxganPhvCW2YjeArzZky1/1/KeJpDC7IshcQJyGI6dhDSbSwc4nz+KTt3YAV/ldC0XIlh85SUAaoj25sWTXQYaG9m06eJoGvGBuRc3xRCrbE4xRJM8DEP/vfeny8vfv0LaT3zXFR98M0XlVJVXR4PTEDEt2VrumSMf7g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=gmail.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rTkjFWhlkxR4OfWqZswtriN10QcYEqMWgBijTIBYy2w=;
- b=Jn+slt0/Zmp0yNMv0Vl8VXHQCqTcT7uI9HA8l1tI2cGKVMzsMoeQsvLHIKIz5GagQgUQNWTF1DI9CZmV7V7d4ipBfxDonkFZb88IIeNALXb8ZzLPEGbwhjmVtOHwqCJ1Zy9YNckfOzX8BbmTw2l3JAoW00WvgcbBjg//N4T07i+Fjk/kmmbr50PuDfvFZoD4/Zj2RT8fkg3Zs/2rYfuL9We7IdMJNYb2qd9OpcT6FIAYIfMRH6WJC4tJhQ1cAP53H2Qc3cAyYAqCjGIjkoA20h0XVhzrukTezt3XjtuwqGF4VbOC12faVfWEearAeg2rRAR5QYVyO1yu4020S/dwpA==
-Received: from PR1P264CA0051.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:2cb::12)
- by PA6PR10MB9599.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:51b::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
- 2026 08:12:01 +0000
-Received: from ZR1PEPF0000E6B7.eurprd07.prod.outlook.com
- (2603:10a6:102:2cb:cafe::1e) by PR1P264CA0051.outlook.office365.com
- (2603:10a6:102:2cb::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 08:11:59 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- ZR1PEPF0000E6B7.mail.protection.outlook.com (10.167.241.70) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 08:11:59 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
- 2026 09:13:05 +0100
-Received: from [10.252.23.167] (10.252.23.167) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
- 2026 09:11:46 +0100
-Message-ID: <93af3008-9ea4-4bbb-a90f-d2fc402e27f4@foss.st.com>
-Date: Mon, 30 Nov 2026 09:11:45 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rFNanj8n
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=YCAOOT6jueu3coF3rAZC/azRz8me6PnsN16JRst1ad4=;
+	b=rFNanj8nTiSb6IXfeCNcEyU8kn+YQZ1uPwNqdTzgoeP91wxd90ZjpTClgPEcZUXzsBQYFne3U
+	KHitr4uSvu0lqFquuLEQUxD2ExyVhay1pRB4unu2ZF2SyOHWqQ63J/Y5kKmwumabCLyeNoINGWo
+	3kFHVKMpE7UodYVmJCCQlxw=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jdGvR1wFkz1K99h;
+	Mon, 30 Nov 2026 16:11:47 +0800 (CST)
+Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4C1804057A;
+	Mon, 30 Nov 2026 16:12:08 +0800 (CST)
+Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
+ (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 16:12:07 +0800
+Message-ID: <744b868b-55af-4a12-86a8-f4fd5d132e6a@huawei.com>
+Date: Mon, 30 Nov 2026 16:12:06 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,76 +63,146 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dmaengine: stm32-dma: drop the runtime PM reference when
- suspend is refused
-To: Cong Nguyen <congnt264@gmail.com>, Vinod Koul <vkoul@kernel.org>
-CC: Frank Li <Frank.Li@kernel.org>, <dmaengine@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>, <linux-kernel@vger.kernel.org>
-References: <20261129171616.487312-1-congnt264@gmail.com>
-Content-Language: en-US
-From: Amelie Delaunay <amelie.delaunay@foss.st.com>
-In-Reply-To: <20261129171616.487312-1-congnt264@gmail.com>
+Subject: Re: [PATCH v4] cpufreq: Keep global boost enabled after partial
+ enable
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, "Rafael J . Wysocki"
+	<rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>
+CC: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Christian Loehle
+	<christian.loehle@arm.com>, Ananthu C V <ananthu.cv@oss.qualcomm.com>, Pierre
+ Gondois <pierre.gondois@arm.com>, <linux-pm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261127060407.732709-1-jiangtianfeng@linux.alibaba.com>
+ <20261127090513.910723-1-jiangtianfeng@linux.alibaba.com>
+From: Pengjie Zhang <zhangpengjie2@huawei.com>
+In-Reply-To: <20261127090513.910723-1-jiangtianfeng@linux.alibaba.com>
 Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6B7:EE_|PA6PR10MB9599:EE_
-X-MS-Office365-Filtering-Correlation-Id: 428adeb8-71c9-4e02-ee0b-08df4eb99b67
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261026140227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	NZ9plFgOX/yupf7kZA57W7qa4kOZaPD+aq+HefmPNA9iBw0ZLlQiZzSIJkUx4OTT3TBzgDHyiqOlrTnqtywA//RY+LmdfXId/3x5b0BhLX/TVMiCkNTtQaSrWjJvuGV4nxfLRpNjuBNlyg2gKiBOugbJQzhWGz2molUZ6Gt8VTtYtU4thw5foMxg8fvBWiGuu+VljC/f2wPjm73c3lA1/OIGERxVWtgAr0YaDJ1c6kcSa6mIsxqnv4kZOVd8UiA/190MqvziLkSAwuShrD7WIQEFSfYqVpU3jAIoQP7DTEVmWLRFrCGMN67ctYym3WIc5+t1PP3TRm/7GuPPYjHHsUPeLXTsBj6zAsiwu7LhM5GCSBl60yFovssIs7JB5+cQRt/uQ62yDnnsBap9fJNjYUnWvOeGKQb+e/VUtdqcDW+otiZxdTOT4gYgIR5ANlNsRhxBgxBR8QBfj/xqqMBNGEW3WxF0bb1Fi67LBVt9g72XeJC5OeKu4k2puAuoU9DuOrAVLoXc9yk5zFNfFEt61oJ7/4+nppPds+xAaCR3M1d7umo2OLQpbdnxazetN5gYgqShHqkVURpWOBVkMXgyqOZ9F5/1HdpR4+g4GDMiRVE0gkh/GAfk5aNHP53aJU67QezVPFMpyRNLNuemH1i+20EyIIUCQLDWKV6I1osWj2rg9nCehjri3ShVQpT7GRmUXoHB7rxGWEzMdVXPGSS7EQ==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Cyt+qHfB7/4AntHjxpj/c+utVFIRSl68ccO+rMWBihn2l3Rng/x7BkWUaOOmkkKv2LfMmu5utP3dLfRZYIiLDd45mjc09sDmwyV5lG3IcDo0mAuujmeMSVgPRsRdvSYaFVnWNfHqE9EFA2p2RQ0xzsj5cIgZ75cSua3osCZUXE1kmNL0I1Na2yJ0sdmkLEHdd5LwC+j7Kg4IHWd8tONrCSkzeQ/gkCqtC60/OO4mkXi0cjmahb7JM9PJBUpSGaksOJ05AZLyHkoHusN4T7q1WfwzVuwbBPORhT9XVWL2mPvDx7rnQ1Ky2Cdr8xT4/KN9cvJhhsAo+plT7hjezbMOIXJ2yN4f1Ko8wJqicKv4jRrUCeeCk8vCo0Mrteh09s6TslK07u/j+8zH379Xm6HKXIxw4fLTaogk2WyRtb9sQWJSCiCjIBEfXtg//hcmk+//
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:11:59.2843
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 428adeb8-71c9-4e02-ee0b-08df4eb99b67
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	ZR1PEPF0000E6B7.eurprd07.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR10MB9599
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemr200004.china.huawei.com (7.202.195.241)
 
-Hi,
+Hi Jiangtian,
 
-Thanks for your patch.
-
-On 11/29/26 18:16, Cong Nguyen wrote:
-> stm32_dma_pm_suspend() returns -EBUSY when a channel is still enabled,
-> without dropping the runtime PM reference it took, so the controller
-> stays runtime resumed.
-> 
-> Call pm_runtime_put_sync() before returning -EBUSY.
-> 
-> Fixes: 05f8740a0e6f ("dmaengine: stm32-dma: add suspend/resume power management support")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-
-Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
-
+On 11/27/2026 5:05 PM, Jiangtian Feng wrote:
+> When global boost is enabled from the disabled state, a failure after
+> one or more policies have been updated successfully currently restores
+> the global flag to 0 without rolling back those policies. This leaves
+> them locally enabled, with their boost-related driver/QoS updates
+> retained, while the global flag rejects per-policy sysfs writes.
+>
+> Keep the global flag enabled if at least one policy_set_boost() call
+> succeeded, while preserving the existing error return path. Global
+> boost = 1 grants permission to boost; it does not require every policy
+> to have boost enabled. The mixed per-policy state is therefore valid
+> and individual policies remain accessible through per-policy sysfs.
+>
+> Restore the previous global state on disable and when no policy was
+> enabled successfully. After a partial enable, keep global boost enabled
+> so users can repair individual policies through sysfs. Do not roll back
+> earlier policy updates.
+>
+> Qoder, an AI coding assistant, helped analyze the issue, develop the fix
+> and state matrix, and draft this description.
+>
+> Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
+> Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 > ---
->   drivers/dma/stm32/stm32-dma.c | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/dma/stm32/stm32-dma.c b/drivers/dma/stm32/stm32-dma.c
-> index ba8121d37f51..5e1bf8cdedb3 100644
-> --- a/drivers/dma/stm32/stm32-dma.c
-> +++ b/drivers/dma/stm32/stm32-dma.c
-> @@ -1738,6 +1738,7 @@ static int stm32_dma_pm_suspend(struct device *dev)
->   		scr = stm32_dma_read(dmadev, STM32_DMA_SCR(id));
->   		if (scr & STM32_DMA_SCR_EN) {
->   			dev_warn(dev, "Suspend is prevented by Chan %i\n", id);
-> +			pm_runtime_put_sync(dev);
->   			return -EBUSY;
->   		}
->   	}
+> A failed write of 1 can leave the global flag readable as 1 when at
+> least one policy was enabled successfully. The write still returns an
+> error, and the resulting mixed per-policy state remains valid and locally
+> repairable.
+>
+> Changes in v4:
+> - Drop the RFC prefix after review and add Zhongqiu's Reviewed-by.
+> - Remove the human-review/DCO-process note from the posting.
+> - No code changes from v3.
+> - Link: https://lore.kernel.org/linux-pm/20261127060407.732709-1-jiangtianfeng@linux.alibaba.com/
+>
+> Changes in v3:
+> - Correct the changelog and comment to describe restoration on disable
+>    or when no policy was enabled successfully, and local repair after a
+>    partial enable.
+> - No code-logic change from v2.
+> - Link: https://lore.kernel.org/linux-pm/20261127014937.413500-1-jiangtianfeng@linux.alibaba.com/
+>
+> Changes in v2:
+> - Remove goto/out_err from the function using cleanup guards.
+> - Simplify the restoration condition to !state || !policy_success.
+> - Link: https://lore.kernel.org/linux-pm/20261126110903.3747240-1-jiangtianfeng@linux.alibaba.com/
+>
+> No normal in-tree trigger for the partial-enable sequence has been
+> identified. Same-state global writes already provide a resynchronization
+> mechanism. The same-state disable/resync failure noted by Zhongqiu is
+> left for separate discussion instead of expanding this patch.
+>
+> Validation (unchanged code from v3):
+> - mainline ARM64 defconfig build of the complete Image
+> - checkpatch.pl
+> - eight-case old-global/request/success state matrix
+> - independent static control-flow and locking review
+>
+> NOT_RUN:
+> - runtime fault injection or reproduction with multiple policies
+> - global/local concurrency, hotplug, lockdep or KCSAN testing
+> - CPPC, SW frequency-table, ACPI or AMD hardware frequency/QoS testing
+>
+>   drivers/cpufreq/cpufreq.c | 12 +++++++++---
+>   1 file changed, 9 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 4332cb114070..57f1874e087a 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2887,6 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
+>   	struct cpufreq_policy *policy;
+>   	unsigned long flags;
+>   	bool boost_enabled;
+> +	bool policy_success = false;
+>   	int ret = -EOPNOTSUPP;
+>   
 
+I agree with treating global boost as permission. When global boost
+is 0, boost must be disabled for every active policy. When it is 1,
+each boost-capable policy can have boost enabled or disabled
+individually. Policies without boost support remain disabled.
+
+Under that model, global boost can be 1 even when no active policy
+supports boost. Since 77cf053b041f, writing either 0 or 1 to the
+global knob returns -EINVAL in that case. This can happen on CPPC
+systems with no boost-capable policy, or when all boost-capable
+policies are offline.
+
+Initializing ret to 0 in cpufreq_boost_trigger_state() would let
+the core record the requested global setting and return success
+for either write in this case. Errors from policy_set_boost()
+would go through the failure handling in your patch.
+
+Thanks,
+Pengjie
+
+>   	guard(mutex)(&cpufreq_boost_mutex);
+> @@ -2911,6 +2912,8 @@ static int cpufreq_boost_trigger_state(int state)
+>   		ret = policy_set_boost(policy, state);
+>   		if (unlikely(ret))
+>   			break;
+> +
+> +		policy_success = true;
+>   	}
+>   
+>   	cpus_read_unlock();
+> @@ -2918,9 +2921,12 @@ static int cpufreq_boost_trigger_state(int state)
+>   	if (likely(!ret))
+>   		return 0;
+>   
+> -	write_lock_irqsave(&cpufreq_driver_lock, flags);
+> -	cpufreq_driver->boost_enabled = boost_enabled;
+> -	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+> +	/* On failure, restore old state unless partial enable needs local repair. */
+> +	if (!state || !policy_success) {
+> +		write_lock_irqsave(&cpufreq_driver_lock, flags);
+> +		cpufreq_driver->boost_enabled = boost_enabled;
+> +		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+> +	}
+>   
+>   	pr_err("%s: Cannot %s BOOST\n",
+>   	       __func__, str_enable_disable(state));
