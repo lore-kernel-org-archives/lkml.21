@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796081068;
-	b=VohBMPocypxBmbVMugGfFIvnKASR4dN9UKCX5hPY60OtoguGjRVMPKshB2N7pSO8ilrx
-	 CbEqbeqyZnTh7WkfTfMKcjDqC4VCwtQI26QwF4V0/kweB1PhiRtmVI0C3+ze3UpHNGNsD
-	 a6giz/4WHrZmBB3W41Gna5ubYThDDMDlsI1eo46vO+QGmQuZtZ9Puynap6svyStBotvS3
-	 dymLD51lvjr6E3dBLgq64P9CqlogcynjJWV4iJ6NQOuzgITxJOhHqe8DWOM6HAI2Fe23r
-	 4BTeqojNK2h7IIyiM7kYROSGpkUfBEGEKnNFhLNSzrMqrd76LKXFAr4AaVnDXB/eE6Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796081068;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=UaV/w1/xxHkz1q2Hyvs55pjBqR3TkUpYcSbik5HQabc=;
-	b=Bwk+6434+NvNZTWOlbW7FfAEymYj1XFJzkEC5YlTs1p9fEDd0HQBLi/JY22jCyo2ZGHE
-	 s851tlVNsiRfkAKM6xw+ukKNCKHsbQHcPixIDdmsphQVIs8upp1GwtRuADrsAm7M7gG+B
-	 yegaV2B6DBTzNzyEnW23zBOm/EPRtx0j4kxNXHYo1ltE8NLiimL60u0vLop3uZdMAL7OT
-	 672qeROuRvmYfPAvYvQSOKQ8E9KJQPqoF2a1+1L6kt+7+sD1rtz7IfBdM7z64f6rQ5kiL
-	 uxT9SoXdt3eq4ZicfJbjdeiEFeLf2rFsthXhXl9FWddEJeBetxgoqU9CbPGKo4+YWcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="VvZWFAN/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796081079;
+	b=MvXg1Q54PfA+6BiK4cj2D1RToaP8K8PK7AfkftZcItFbzpeXc+fltcplXnxlKr646UFm
+	 u112QpGQhkAU70eneR4nuI+iGEvATGZ9DaYijJUuYbx96NplInlGlIYRuoe1+bSBJpBfL
+	 osHsfIaFaG2bHphPPfin93d6f3ODejcMXEY5Rh+vHfgsM2+w8SLrROyEJDIXUG4lSEOq+
+	 CdZIiWgY92Smd8LaCb3KNf83S442CHrmioGIT4ZXzDU0wPleG/jDjRkDq451lbUFEzf1y
+	 atQUSJnqjdDXuir7MmFeBn11iVUhWJgaCh6+wzS+GPdu8uv251uUtwGYRjJ0JfERCFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796081079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zRBfKxGBk5jO4Qh+3d8OUeihElXJaRA0Tt3EmWf5qV0=;
+	b=suWYgxdv53ngk2f9bV9jZT8q8eRzqZ9KZ8yF3i8t31E+ktHlq3CQeplulmX1f76b5ddC
+	 gxHt6rN0l2xoCYDmbPCb/h3OdDQhamWOI0TA6Sa6gsAtYjBjqC+P5mtUK9TH1UACRDVzF
+	 4zYZx4aQdAn47F4M78e939cAztWEo5ktZOblVrlE/bj7HKK+2UXGC7GwtvaQngCfiAafu
+	 vEZUJs/lm4q6H7ntvek6xLJyH3WGr5hb2Xf3DWdMHQHhEf4Z5XDGpqccSX2XbdBwmiCHk
+	 ItLfixH7tPQc4bEm8RnMc0NUcUFXb8dfMlYaxxRNwWNWAjDae++t+YS4ZgWeeHZf1LQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LzKjtbmf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA9606A31A;
-	Mon, 30 Nov 2026 23:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FA9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080BB606A325;
+	Mon, 30 Nov 2026 23:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=VvZWFAN/
-ARC-Seal: i=1; a=rsa-sha256; t=1796081038; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=WM+MGjmFj8SfnOzBqd1s54F1Ospok7VO0FqUQclGBCBkcnI2UlWZPhsxFT0no52Y27QKg2t54jyaq34otZB3CCt8atNdrA92q5yGaAsWeDyjwgWsFvDAdvs+pt1sLj2zZuiNfH3nY578uwIhbwFspilrFQMOo8dLK5XWNivtKus=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796081038; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=UaV/w1/xxHkz1q2Hyvs55pjBqR3TkUpYcSbik5HQabc=; 
-	b=YFl8+SH0rUruU5EQnTOo+bPmZOtnR/hUeMfzXE02RFpzyztogOyrX7KOOJUtlqp8lhioUq3HlK6YHSP7zSuVQBcRFomacr0MDUzqf2V6ChNKPbg3oIvbWI8iLZRmjtelzWpauZTVgn2fRE3UD45kbDt0W/WVCV10f6Hv2NQthwY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=VvZWFAN/awvUazaK7nl5AmBuhmgV/T+0zI96wnTgECYHxhlUii0405oHNGnSalu6SnyDwilKqIsGE+DGIQAhv0t8nAYtOxQ+7WnL8CpQzZHpoAkFt4/8asF5YHhvBWgyv+SqIgpI4OQ5xrZmoKQMDo+7b0+eA2kPOAL7SaZta0M=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=UaV/w1/xxHkz1q2Hyvs55pjBqR3TkUpYcSbik5HQabc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796081036515937.069073806157;
-	Mon, 30 Nov 2026 15:23:56 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LzKjtbmf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2241F00898;
+	Mon, 30 Nov 2026 23:24:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796081078;
+	bh=zRBfKxGBk5jO4Qh+3d8OUeihElXJaRA0Tt3EmWf5qV0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LzKjtbmfIkcQNCfnlED/fbZnIX/2l4x7VtNX7M91lFX8IBH/qexv8rad31qirqLxG
+	 bgqNjWXn7QGgSTerDVLJugv0QeGdsN7gU3if13S4xLD2uGe4+z8v5YoBLvvmhkzLEp
+	 khQI8I65Hf0y/w14TNYyeg60MCqKkIjZwLjn+n4g=
+Date: Mon, 30 Nov 2026 15:24:37 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Carol L Soto <csoto@nvidia.com>
+Cc: willy@infradead.org, jack@suse.cz, linux-fsdevel@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, John Hubbard
+ <jhubbard@nvidia.com>
+Subject: Re: [PATCH] mm/filemap: bring a folio uptodate if all blocks below
+ EOF are uptodate
+Message-Id: <20261130152437.b31acd84e6baabe58d23eb9e@linux-foundation.org>
+In-Reply-To: <20261130181703.836051-1-csoto@nvidia.com>
+References: <20261130181703.836051-1-csoto@nvidia.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,62 +57,150 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 0/4] drm/tyr: use pin-init self-referential support
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <DN8XEIW6QENV.2NPH2JKJNS4KY@kernel.org>
-Date: Mon, 30 Nov 2026 20:23:31 -0300
-Cc: aliceryhl@google.com,
- airlied@gmail.com,
- simona@ffwll.ch,
- lossin@kernel.org,
- gary@garyguo.net,
- ojeda@kernel.org,
- boqun@kernel.org,
- bjorn3_gh@protonmail.com,
- a.hindborg@kernel.org,
- tmgross@umich.edu,
- tamird@kernel.org,
- acourbot@nvidia.com,
- work@onurozkan.dev,
- dri-devel@lists.freedesktop.org,
- rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <05936DC8-AEA1-4DF5-ACF3-82CA0E7785C2@collabora.com>
-References: <20261118233727.3147222-1-dakr@kernel.org>
- <084F476A-BD3F-4FAA-B47C-E875B542AA1B@collabora.com>
- <DN2ZFO94BZMF.2XTCCKEUDLZSB@kernel.org>
- <BF029262-22D0-41EB-884B-8C64C6BAEBB8@collabora.com>
- <DN8XEIW6QENV.2NPH2JKJNS4KY@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Danilo,
+On Mon, 30 Nov 2026 10:17:03 -0800 Carol L Soto <csoto@nvidia.com> wrote:
 
-> On 30 Nov 2026, at 20:15, Danilo Krummrich <dakr@kernel.org> wrote:
->=20
-> On Wed Nov 25, 2026 at 12:03 AM CET, Daniel Almeida wrote:
->> You're saying this is possible under the code you're proposing? =
-Because at
->> first glance this looks like a shortening of 'iomem to 'a (from
->> DriverFile<'a>), which I assume the compiler would reject due to =
-invariance?
->=20
-> Yes. A user VM can borrow &'a Mmu<'iomem>. The lifetime 'a bounds the =
-borrow,
-> while the invariant 'iomem stays unchanged. That's why Vm has separate =
-borrow
-> and resource lifetime parameters. The invariant parameter can e.g. be =
-hidden
-> existentially in the file-private data (or an abstraction for a =
-collection of
-> data associated with handles created by ioctls), as it is in Firmware.
+> When a filesystem block is smaller than a folio, a write that ends
+> before the last block of a new folio leaves the folio partially
+> uptodate. The write marks its own blocks uptodate and leaves PG_uptodate
+> clear. With 64 KiB pages and 4 KiB blocks, a 1280-byte write to a new
+> file is such a write.
 
+So the write which makes all blocks which are inside EOF uptodate
+doesn't bring the whole folio uptodate because the parts which are
+outside EOF haven't been zeroed?
 
-Ok, no complaints from my side :)
+> A read of that folio takes the folio lock and checks the blocks in the
+> range that the caller asked for. If one of those blocks is not uptodate,
+> the read calls ->read_folio(), which brings the whole folio uptodate.
+> If, on the other hand, all of those blocks are uptodate, then the read
+> copies its data and leaves PG_uptodate clear.
 
-Thanks a lot for the patches! I=E2=80=99ll have a look this week
+But does that read zero out the outside-EOF page contents?  Seems not.
 
-=E2=80=94 Daniel=
+> For the 1280-byte file, an
+> 8 KiB request is the first case and a 1280-byte request is the second.
+> 
+> A reader whose requests are all in the second case never brings the
+> folio uptodate, so every one of its reads takes the folio lock.
+> Concurrent readers of a small, newly written file therefore end up being
+> serialized on the folio lock.
+> 
+> Fix this by making a blocking read bring the folio uptodate in the
+> second case as well. If every block of the folio below EOF is uptodate,
+> the read calls ->read_folio(), as in the first case. The call does not
+> issue any I/O for the blocks below EOF, because they are already
+> uptodate. The filesystem zeroes each block beyond EOF,
+
+ah, there it is.
+
+> or reads a block
+> that holds fsverity metadata, and sets PG_uptodate. Every later read
+> then finds PG_uptodate set, so it does not take the folio lock.
+> 
+> The read path calls ->read_folio() and does not zero the folio itself,
+> because only the filesystem knows whether a block beyond EOF is zero.
+> The filesystem also keeps an uptodate state for each block, and iomap
+> requires that state to agree with PG_uptodate.
+> 
+> A read with IOCB_NOWAIT, IOCB_NOIO or IOCB_WAITQ set is not allowed to
+> start I/O and wait for it to complete. A ->read_folio() call may do
+> both, so the read path never makes that call for such a read. The fix
+> keeps that rule, so such a read still takes the folio lock, as before.
+> 
+> The fix provides a 4.32x speed-up for the test case, which runs 48 nginx
+> workers on one 1280-byte file. The test ran on v7.4-rc1, on arm64 with
+> 64 KiB pages and ext4 with 4 KiB blocks: three nginx instances of 16
+> workers each served the file over HTTPS to 16 wrk threads per instance.
+> Each figure is the median of three 90-second runs, in million requests
+> per second:
+> 
+>     How the file was created                Before    After
+>     1280-byte write                          1.255    5.417
+>     1280-byte write, fsync, FADV_DONTNEED    5.041    5.169
+>     64 KiB write, truncate to 1280 bytes     5.369    4.949
+> 
+> In the last two rows, the reads never find a partially uptodate folio,
+> so the fix does not apply.
+
+OK.  Seems a rare case - is any real workload known to be affected?
+
+> --- a/mm/filemap.c
+> +++ b/mm/filemap.c
+> @@ -2535,8 +2535,10 @@ static int filemap_read_folio(struct file *file, filler_t filler,
+>  
+>  static bool filemap_range_uptodate(struct address_space *mapping,
+>  		loff_t pos, size_t count, struct folio *folio,
+> -		bool need_uptodate)
+> +		bool need_uptodate, bool can_read)
+>  {
+> +	loff_t isize;
+> +
+>  	if (folio_test_uptodate(folio))
+>  		return true;
+>  	/* pipes can't handle partially uptodate pages */
+> @@ -2557,6 +2559,18 @@ static bool filemap_range_uptodate(struct address_space *mapping,
+>  	if (pos == 0 && count >= folio_size(folio))
+>  		return false;
+>  
+> +	/*
+> +	 * If only blocks beyond i_size are not uptodate, have a caller that can
+> +	 * read the folio bring it uptodate, so that later reads do not have to
+> +	 * take the lock.
+> +	 */
+
+"a caller that can read the folio" is a head-scratcher.  How about 
+
+/*
+ * If all blocks below i_size are uptodate, complete the folio now
+ * so later reads need not take the folio lock.
+ */
+
+> +	isize = i_size_read(mapping->host);
+> +	if (can_read && isize > folio_pos(folio) &&
+> +	    isize < folio_next_pos(folio) &&
+> +	    mapping->a_ops->is_partially_uptodate(folio, 0,
+> +						  isize - folio_pos(folio)))
+> +		return false;
+> +
+>  	return mapping->a_ops->is_partially_uptodate(folio, pos, count);
+>  }
+>  
+> @@ -2564,6 +2578,8 @@ static int filemap_update_page(struct kiocb *iocb,
+>  		struct address_space *mapping, size_t count,
+>  		struct folio *folio, bool need_uptodate)
+>  {
+> +	bool can_read = !(iocb->ki_flags &
+> +			  (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ));
+>  	int error;
+
+nit: 
+
+	bool can_read;
+	int error;
+
+	can_read = !(iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ));
+
+avoids the 80-col party tricks and creates a convenient place for adding
+an explanatory comment (not that I think one is needed in this case).
+
+>  	if (iocb->ki_flags & IOCB_NOWAIT) {
+> @@ -2597,11 +2613,11 @@ static int filemap_update_page(struct kiocb *iocb,
+>  
+>  	error = 0;
+>  	if (filemap_range_uptodate(mapping, iocb->ki_pos, count, folio,
+> -				   need_uptodate))
+> +				   need_uptodate, can_read))
+>  		goto unlock;
+>  
+>  	error = -EAGAIN;
+> -	if (iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ))
+> +	if (!can_read)
+>  		goto unlock;
+>  
+>  	error = filemap_read_folio(iocb->ki_filp, mapping->a_ops->read_folio,
+> -- 
+> 2.56.1
