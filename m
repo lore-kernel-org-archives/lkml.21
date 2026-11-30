@@ -1,64 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796048462;
-	b=LumzJDF1fiYI8mjOzikpXa+JU/BCjpzjKIpqeisEb2uLFIur7hMXWl6jgIVDpG8ihk+i
-	 qJLKHE0sx8CuXm8PkwvTqKe/qrnZ9T6JsVGpaeISYDdM/NsMng67mC390bibtRDjlQ70+
-	 M6L0OKvwO9aC3PV8FRYf62S4v6yVuf80RRl0tpBp3MTjFtalGbe3Oi05sv66DEY8IA5mE
-	 zr8YWwDOFd2zvu/irXlzSm7oJKnu+FivIy9EHzset0NaRSoAx9oLPfz2nGqDZwJaXqFcU
-	 E0rZZdMMoqhOfZx1ZKDrNL+ZltDGpRNMZaN3Jh4OzNyoREbJpy2ZyP3PelB6kZ9wZjg==
+	b=GCeimXRrNFQHrrnKDZrOr14GTxa8P9/I78opqe3Kn23bBkjzklCxGorrd8ltqQsCVGI2
+	 9h0Nm7RVvP27kcQ2yf8cEWOWYouayxDCGzSK6tXuAm9Wm0tGs4VVOQx0SiJJUXm7SIh+h
+	 RC/DmWzCODLk4wwijH8zw+r8q11oWrWqv+F2bwAkjV0kOtW4zFvJyn+MRCUv/uVa+X5zN
+	 1m6Pb4ILnpQ6JLimIYcuHH76fQTBXFonEbEX/9A5b2C99adbtnP0a5IpiRv6WbbhSHdiZ
+	 DzzgOK9yYDMIQRBO31oyFU/oJJJJ7i6RhqoxlC5KKKYJ9Y1m6y1nF+I/9zfkZI6UTCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796048462;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=7CEgcUCKgE941DRg4JxE9kn6SihKKTad7d+wVneS0Ig=;
-	b=X5YZJh+glXwBWfiV3oqHCsnY8j7OBHw+2d+NaqWkrmSmEMP9hOvheBzdCko0qIq3DLhu
-	 qreQLknCcn+uXSv34zMo7UPyTLpsFpuz8qXOWEJZTFD4CqLZ+383Y+G4I6VYeZi9GURou
-	 Jpg3AEqCqnXZEkAFofphnToZmqCoXXJOpTLmbNiamK+n/kFXsNbMoWeBZdTkRkR+3bIxH
-	 0yej3Tkq0V90+tiR4kI2A4DLgGyYd/eGmNUgK7BerjG/OCRjmngqCyPB2l9tH2KlCJ0dz
-	 EIqkhw2WEWpxfZWUWz9etwEFIfGzlEIm8NCrccUQy2g846vV5qLypJRcDsOxAm07eQA==
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=Oc6RfhqKrDrmVx/sAYgCiuiYjfzC7/kZHchy1wdA1lU=;
+	b=bKlfXUNsaYmcsgZyjeaWWazTvY4oi8EMd5VkOlnIcX7UVJpH9koifbHEtM3CLzEsmOR+
+	 Rs8TY5xdM7iuj0dQcuRK3IOAN0QoJ4TM8QpHi/TakgRSjNw3+YWLhZklLT6APSKX2FG5c
+	 KJmJc1pBe/ujTuh8RMIqrIHL3YNJLhW7zUtaJXlXMYyleoJNGKYQ3LUQ+pDLwxtffP+9v
+	 O3wcCdUuyI0OarAV62N2RkedRyoqxomDXKOI4uNtydzyhwl44BNJoZlZY2UraNx4/s/T9
+	 PEf6ggwQFL2FpsLnQgHLaaZD1UrgVqZ7UAVW5Yvx97fHJY2nqNAHBo2IDnDBwtUoBEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="aI/bruhh";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dSYZKXCv;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hVW1T3pX;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EA0606A69C;
-	Mon, 30 Nov 2026 14:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68EA0606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7535606A691;
+	Mon, 30 Nov 2026 14:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7535606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=aI/bruhh;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dSYZKXCv
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796048460;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7CEgcUCKgE941DRg4JxE9kn6SihKKTad7d+wVneS0Ig=;
-	b=aI/bruhh0h7Tr7PjbVHxGsQcQqBSGhZaQK4SsfTPZBrhCs4Vl7EQSKKb2zAf/Ghdk9LZGi
-	mfGAY2CzfFc4dEvtDpCPtSQf/GxTL8RosQ43MJctNWo84DDfoafIzXvN+gMU8C3y392mWj
-	mKB1VxlZUAah0/zV+I/Y6dzf5i7YC6MTxQCoVW70rNG6ZhHTCMpGJzJuRtqtgv+W2IEAN0
-	BdrTMkK8V3q37QUGWG2KbKqHW2A/8MGr+fZTZ0N7RRqtatcfSW9RXjgrxYzorwLA2Xl3y6
-	5CsxMGKXso2xv/u5/odU+ycBkalq3gLND6wXH5vh7nq0jTc2UHMqfc3An+eUHg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796048460;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7CEgcUCKgE941DRg4JxE9kn6SihKKTad7d+wVneS0Ig=;
-	b=dSYZKXCv2VF2T6ADYQSv5TSdyhR0/SYcHn1oHCl1ttkcZ9LqCPUW/WUsPKm8YSvLJurvd5
-	7P2Y7KgsRu+guuAw==
-Date: Mon, 30 Nov 2026 15:20:50 +0100
-Subject: [PATCH v3 4/4] rtc: test: Remove test_rtc_lib.c
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hVW1T3pX
+X-UUID: 413b70e6ecc911f1b9cf3d4034dccee2-20261130
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=Oc6RfhqKrDrmVx/sAYgCiuiYjfzC7/kZHchy1wdA1lU=;
+	b=hVW1T3pXhlIuaMMaRrEJDDNmMrIsB1jDnsNl9WeqeojHjj3ShRrR8fzsaZx8jKMX8JtithXhu8636U9De9AujnqoQZ18B01ysGRcPbBL5h/G0a+1velZzAqGkn/F6kGF5CdRdlM2tDnOcl8dEycbYlFMKN/XRGWC66TVT1OdtUU=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.21,REQID:9ffee49c-02c3-4d68-a87e-cd657cba5f3a,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:b0318ac,CLOUDID:72528c31-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 413b70e6ecc911f1b9cf3d4034dccee2-20261130
+Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
+	(envelope-from <shubham.paralikar@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1482006480; Mon, 30 Nov 2026 22:20:55 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 22:20:54 +0800
+Received: from mediatek.com (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 30 Nov 2026 22:20:54 +0800
+Received: by mediatek.com (Postfix, from userid 10034982)
+	id 03DF620267; Mon, 30 Nov 2026 22:20:54 +0800 (CST)
+From: Shubham Paralikar <shubham.paralikar@mediatek.com>
+To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=
+	<ukleinek@kernel.org>, <Fred-WY.Chen@mediatek.com>,
+	<Arnab.Layek@mediatek.com>, <linux-gpio@vger.kernel.org>,
+	<linux-mediatek@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v5 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+Date: Mon, 30 Nov 2026 22:20:52 +0800
+Message-ID: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,185 +86,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-time-time64-to-tm-v3-4-f68748ad4118@linutronix.de>
-References: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
-In-Reply-To: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Cassio Neri <cassio.neri@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796048450; l=4714;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=3GSm8KWmAVPGSGFPyC6vzRCcCLLG4mFQpZFOvw0eccQ=;
- b=cX30Y7VfCHmt1uyDkUR8VtuqpfXPTXyFhEe/xFMR2bIlAq6SnBzC9/RDpZCIjlUbEDg0w0QqR
- 4VvPQpb6ObhDEZAcGc+8wciwF8/TC6zflIq2VIrzC4IJBVFiG6Htuty
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Type: text/plain
+X-MTK: N
 
-Now that rtc_time64_to_tm() is only a thin wrapper around time64_to_tm()
-the dedicated test is not necessary anymore. time64_to_tm() is already
-tested with a similar test in kernel/time/time_test.c
+MT8901 and MT8971 boot with ACPI firmware and both describe their
+GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
+MediaTek Paris pinctrl drivers only probe from devicetree, so neither
+SoC gets pin control, GPIOs or EINT interrupts.
 
-Remove it.
+This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
+pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
+pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
+data to the helper, which reads the "ChipId" from the controller's
+vendor _DSD and returns -ENODEV when the device belongs to the other
+SoC, so the matching driver binds.
 
-Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
-Reviewed-by: Cassio Neri <cassio.neri@gmail.com>
----
- drivers/rtc/Kconfig        |   9 ----
- drivers/rtc/Makefile       |   2 -
- drivers/rtc/test_rtc_lib.c | 106 ---------------------------------------------
- 3 files changed, 117 deletions(-)
+It also extends the shared Paris, common-v2 and EINT code for ACPI and
+for these SoCs: resources mapped by index, ACPI _AEI event interrupts,
+fixed-stride pin register layouts and per-pin pull type registers
+(MT8971), firmware-owned skip-listed EINTs (MT8971 PROCHOT), wake-event
+EINTs, EINT-only virtual GPIOs and bus-hold bias.
 
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 73ec9230edfd..3fd586aef1ec 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -96,15 +96,6 @@ config RTC_DEBUG
- 	  Say yes here to enable debugging support in the RTC framework
- 	  and individual RTC drivers.
- 
--config RTC_LIB_KUNIT_TEST
--	tristate "KUnit test for RTC lib functions" if !KUNIT_ALL_TESTS
--	depends on KUNIT
--	default KUNIT_ALL_TESTS
--	help
--	  Enable this option to test RTC library functions.
--
--	  If unsure, say N.
--
- config RTC_NVMEM
- 	bool "RTC non volatile storage support"
- 	select NVMEM
-diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 46f1a0fc2416..51e2ca2d2a57 100644
---- a/drivers/rtc/Makefile
-+++ b/drivers/rtc/Makefile
-@@ -15,8 +15,6 @@ rtc-core-$(CONFIG_RTC_INTF_DEV)		+= dev.o
- rtc-core-$(CONFIG_RTC_INTF_PROC)	+= proc.o
- rtc-core-$(CONFIG_RTC_INTF_SYSFS)	+= sysfs.o
- 
--obj-$(CONFIG_RTC_LIB_KUNIT_TEST)	+= test_rtc_lib.o
--
- # Keep the list ordered.
- 
- obj-$(CONFIG_RTC_DRV_88PM80X)	+= rtc-88pm80x.o
-diff --git a/drivers/rtc/test_rtc_lib.c b/drivers/rtc/test_rtc_lib.c
-deleted file mode 100644
-index 0eebad1fe2a0..000000000000
---- a/drivers/rtc/test_rtc_lib.c
-+++ /dev/null
-@@ -1,106 +0,0 @@
--// SPDX-License-Identifier: LGPL-2.1+
--
--#include <kunit/test.h>
--#include <linux/rtc.h>
--
--/*
-- * Advance a date by one day.
-- */
--static void advance_date(int *year, int *month, int *mday, int *yday, int *wday)
--{
--	*wday = (*wday + 1) % 7;
--
--	if (*mday != rtc_month_days(*month - 1, *year)) {
--		++*mday;
--		++*yday;
--		return;
--	}
--
--	*mday = 1;
--	if (*month != 12) {
--		++*month;
--		++*yday;
--		return;
--	}
--
--	*month = 1;
--	*yday  = 1;
--	++*year;
--}
--
--/*
-- * Check every day in specified number of years interval starting on 1970-01-01
-- * against the expected result.
-- */
--static void rtc_time64_to_tm_test_date_range(struct kunit *test, int years)
--{
--	/*
--	 * years	= (years / 400) * 400 years
--	 *		= (years / 400) * 146097 days
--	 *		= (years / 400) * 146097 * 86400 seconds
--	 */
--	time64_t total_secs = ((time64_t)years) / 400 * 146097 * 86400;
--
--	int year	= 1900;
--	int month	= 1;
--	int mday	= 1;
--	int yday	= 1;
--	int wday	= 1; /* Jan 1st 1900 was a Monday */
--
--	struct rtc_time result;
--	time64_t secs;
--	const time64_t sec_offset = RTC_TIMESTAMP_BEGIN_1900 + ((1 * 60) + 2) * 60 + 3;
--
--	for (secs = 0; secs <= total_secs; secs += 86400) {
--
--		rtc_time64_to_tm(secs + sec_offset, &result);
--
--		#define FAIL_MSG "%d/%02d/%02d (%2d, %d) : %lld", \
--			year, month, mday, yday, wday, secs + sec_offset
--
--		KUNIT_ASSERT_EQ_MSG(test, year - 1900, result.tm_year, FAIL_MSG);
--		KUNIT_ASSERT_EQ_MSG(test, month - 1, result.tm_mon, FAIL_MSG);
--		KUNIT_ASSERT_EQ_MSG(test, mday, result.tm_mday, FAIL_MSG);
--		KUNIT_ASSERT_EQ_MSG(test, yday, result.tm_yday, FAIL_MSG);
--		KUNIT_ASSERT_EQ_MSG(test, 1, result.tm_hour, FAIL_MSG);
--		KUNIT_ASSERT_EQ_MSG(test, 2, result.tm_min, FAIL_MSG);
--		KUNIT_ASSERT_EQ_MSG(test, 3, result.tm_sec, FAIL_MSG);
--		KUNIT_ASSERT_EQ_MSG(test, wday, result.tm_wday, FAIL_MSG);
--
--		advance_date(&year, &month, &mday, &yday, &wday);
--	}
--}
--
--/*
-- * Checks every day in a 160000 years interval starting on 1900-01-01
-- * against the expected result.
-- */
--static void rtc_time64_to_tm_test_date_range_160000(struct kunit *test)
--{
--	rtc_time64_to_tm_test_date_range(test, 160000);
--}
--
--/*
-- * Checks every day in a 1000 years interval starting on 1900-01-01
-- * against the expected result.
-- */
--static void rtc_time64_to_tm_test_date_range_1000(struct kunit *test)
--{
--	rtc_time64_to_tm_test_date_range(test, 1000);
--}
--
--static struct kunit_case rtc_lib_test_cases[] = {
--	KUNIT_CASE(rtc_time64_to_tm_test_date_range_1000),
--	KUNIT_CASE_SLOW(rtc_time64_to_tm_test_date_range_160000),
--	{}
--};
--
--static struct kunit_suite rtc_lib_test_suite = {
--	.name = "rtc_lib_test_cases",
--	.test_cases = rtc_lib_test_cases,
--};
--
--kunit_test_suite(rtc_lib_test_suite);
--
--MODULE_DESCRIPTION("KUnit test for RTC lib functions");
--MODULE_LICENSE("GPL");
+Sorry for the delay since v4. v5 addresses Uwe's review and the
+problems reported by the Sashiko AI review of v4. Most notably, Linux
+now leaves the firmware-owned PROCHOT EINT completely alone (no D0EN,
+mask or ack writes, no Linux IRQ), which also fixes the v4 known issue
+of it being masked on suspend. The full changelog is in the patch.
 
+AngeloGioacchino, v4 reworked the driver structure as you asked in your
+v3 review (pinctrl-mtk-acpi helper, one driver and Kconfig symbol per
+SoC, no ChipId table, no mtk-pinctrl.h). I would appreciate it if you
+could take a look at v5.
+
+For other MediaTek SoCs, EINT init now acks interrupts left pending by
+firmware and sets D0EN only for EINTs present in the SoC's pin table,
+using read-modify-write. No behaviour change is expected beyond that.
+
+Built and tested on MT8901 and MT8971 hardware.
+
+Shubham Paralikar (1):
+  pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+
+ drivers/pinctrl/mediatek/Kconfig              |   33 +-
+ drivers/pinctrl/mediatek/Makefile             |    3 +
+ drivers/pinctrl/mediatek/mtk-eint.c           |  286 +-
+ drivers/pinctrl/mediatek/mtk-eint.h           |   15 +-
+ drivers/pinctrl/mediatek/pinctrl-moore.c      |    7 +-
+ drivers/pinctrl/mediatek/pinctrl-mt8901.c     | 1482 +++++++++++
+ drivers/pinctrl/mediatek/pinctrl-mt8971.c     |  108 +
+ drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c   |  153 ++
+ drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h   |   17 +
+ .../pinctrl/mediatek/pinctrl-mtk-common-v2.c  |  181 +-
+ .../pinctrl/mediatek/pinctrl-mtk-common-v2.h  |   41 +
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h | 2296 +++++++++++++++++
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h | 1676 ++++++++++++
+ drivers/pinctrl/mediatek/pinctrl-paris.c      |  125 +-
+ drivers/pinctrl/mediatek/pinctrl-paris.h      |    2 +
+ include/linux/gpio/driver.h                   |    5 +
+ 16 files changed, 6359 insertions(+), 71 deletions(-)
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mt8901.c
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mt8971.c
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h
+
+
+base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
 -- 
-2.56.1
+2.45.2
 
