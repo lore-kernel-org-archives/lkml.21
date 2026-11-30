@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045283;
-	b=OcTQjK3H1omANWIqY46Sr+kVFVNFHctkzHD8vYgmN5ZIEl07zrg4o3SNS9PfTneCDRek
-	 PkHF2tlRWawMIiH3ode6rQ7fgDyta7LLR+yKLBg0ttx/n6j9BsFJdGYzzk4XrlgHCB3e7
-	 IWiiui24B5egVfN8aHCIAKO7A9fGZfbN1oo48YmlAzn/f9WBp7Tdy2dK1DBHRdcXQPs0N
-	 dXKUOOm6k+EMB4LOSp69u2VsAQ9dB743UpSYfx4guRZLgXH5VmzEYCoCIuOBBdSkLBsuV
-	 xdoOgggW3ZmdaWMii3IHgdH5TQspMpFDX2lvAkdl/GWmo1oS+CfUcWUqf21ovdBdHwg==
+	t=1796045289;
+	b=n583wcoY1wPTqiYx/aQ7pL7+MWghe37QnZGOSodzFdPul3Ru0IRjNPwZLVMtywBIMer3
+	 W8N8lqQvUD+F28EK847zYTA5s/JvUjqdX8yYcvK/XLEGHssj83MHfbCJX99AqXSPPqmbI
+	 tyneI/fWeIY4bSmwuCTFqXXjDnl4mx+LJM4cRNmwhEiRFp0Qv9NjOiIqaisa6wuL83yP7
+	 /abSs4uNFXz3uHIW4VnwICDxFQG+5QD0xZ10sIfejhHR1uF3omp1oSERbsvmGthQrhRbi
+	 UL3eG/3pQty02nr6RTizkJqn8cLZfp7P9FQXVOnvxI4EhfnLtSbyq6/piKbz1FqTiHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045289;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
-	b=ClgpBB6I6mEvx+sUK2JyNLxrDylVmEcODzY7PUB4NTa+31AyXAyzPRlkqsiVSBnnELqu
-	 70cXhfB4MEYnp6k2x77Q0T5+9Wivw8+AnpFJJThEFh75F7YSlPKBaoDhH80jQJKf3ARq3
-	 U9y9RK+qRrABBnHMWrA+uvCTVGr0W0Dd9KpFEM3cKKOOa05X12vaPb1g+oHXGDPvEHGNC
-	 4IcoQOofBYTQZHl5zp0c4Emp8nf4vPbRNZRmZKkFaSkzaijgTEvzWiinqtyP3SMMOdRqS
-	 3ykp7p0HOOPBbLMWEezjG3CBVseJ6lsXxJKAW4AYB+2tcTrKRYtOgpmWYsceM0JFb+g==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HS6BtCf447Jm37HSdxZsni6OJ3/KVqJIXjTGuN/s/G8=;
+	b=ieYHmkmhcDH8wO+b1kKOKzKQ3ZmzmK1ZKoDTnojm15CXGvQ6MIoNiL0Xooaams8Bg6Uz
+	 adPugQloOSw47iCw0YTUnANJc5KASqMgk9vXtiJI//UflzWqO70IJlcrOl51ejKWKjg47
+	 99iFUcqjjsNvH85bFcFCfC4jz2g+syFAo/w5NiY83JT8zYJj/E6ffC31+nz3so/OlsXB5
+	 Iop5LqkvSMfdOZ3hGeFskZThDva1qQoYRS+vncKFz3EZ4l//fPRpg+HdeKc4k/7VZjm+3
+	 icJ5vlfV5a8GxYCApLZl+4O+SlUKX359bXZllX5Kq/35UdWC00eZYv3c/KOb5c7bidQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKq3cTfl;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z/jmNxJX";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A44606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:28:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92A44606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B75E606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B75E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKq3cTfl
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385d8a00598so18061710eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:28:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z/jmNxJX
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386bd881d39so3250083eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:28:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796045283; x=1796650083; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
-        b=HKq3cTflogcY5dm0ynr0mY1Kz0h/sNyunWahp4tgw16gqz0yMwEuFAqz4mMT25p6mr
-         /jNFGabjoqWwXpVdY1Y+9jJIrtM0B/1Ih9/j5wCuZk/pBkbLA+hRo2GFIRxDctzoM/JR
-         vCYuaNdW7eBFa+rXZMGZSHMpjiffPrZigRaaczyNn4mCObN/xdyG7VTt65Mqu2JSuAco
-         XGX1Pq8NGQL8VMv9uV3j5lM+iDSaNglukgV/0Z6B+249SnFwsf7jVIY/bUWD6yAlGsPQ
-         GDXM3mmZ47XBz8ZmPtevjEei4ci8In0c617kZqshN0uul1jhuALk2iKHWSHy2hECqG3Z
-         ECfw==
+        d=gmail.com; s=20260707; t=1796045288; x=1796650088; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HS6BtCf447Jm37HSdxZsni6OJ3/KVqJIXjTGuN/s/G8=;
+        b=Z/jmNxJX1smgO2czxr1Z2S87yPKcgDptT0F1sR8d2+GQ6PLC0a280f0L5kC1d8k5cD
+         I7/FtR4Xqr8BUNNW1bnHbsQbSoeSH17s8y/MmCf48czj4jWhbDVV4m7QaLX0dXsHYEUQ
+         jfSXEsQOT/huTfkZE0mWUNEv68B8EuOjsD7rtRYV4Cr2VbB6Cxq9TZby3NeoVSywQSs8
+         BE+KSD7JjVt8Ga0rngP/x+MnsT0NC/ljgwRuJhfp6vyKNar05e79yfusGh0bTz2UQc+k
+         gTUpjwyGarFuUzm39wiU/QY1eI/tKezndYCVxM+Dp8m/hJvjZyX2Z+6qGL9CFglpNth/
+         YEwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045283; x=1796650083;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
-        b=xs7VP5KZa9GUchKLqNdjoplJA/0YQ2GTEcKgmt+5DNH4fNui2KgadNEY2lVfS2J8QQ
-         pYX5m4/AjTqOnAeXhAifU81U9LkrFXDK5i6pUZ4OTtGe+a5z6EieczQdECS9ZBfx4Klf
-         oxx7qt7mwTHP7sNxtp1Nlq7rrmAU29LsoGTWkO1AyXrTmpABC5ga4foW276paGeTARMg
-         KTVkaODJOSkZpMylK/2A6V7qyywxHMwQo0XijERffrTvEq5HYKhvZK24x6nucC5uHZBB
-         Q5PV55r7lDPqzvE3aT2baB/4Srynu6l+B7N4BjUMjFHWzvhuG6g6Rqc8DCsVvPKi2nsW
-         CHjw==
-X-Forwarded-Encrypted: i=1; AL+hErGDszFnEDn22izq+/vftSTtJJsqLrds0lTingvBCBUNZJILi8G9pmtS9ZzKs9MPJFtRjWuIAaHd2j8aryY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96CVHjHeeBXgBbvALjbmDQHlBcPbxeOQLgXHhcILb06S9oa2R5
-	1ZtRogLPszpBA1TJuVeNtLVn190bhYn63gQtm4rwdzvqxTwu8k5g4vg0
-X-Gm-Gg: AZFdTZd7s1H8BQEgjAYtu4S+s+rNAojYt9PNZ27B+1TaIddpy9uKyko0usmnQcI/ucP
-	96/Fbm3PSb6i6MK/Afg5304vBfZyAYIj0HWWoIk16dL1KBqYtppiF6XxB3WPPdy3sWjX7E3Tv2d
-	E+5SDT8RBAiLDOuLSJW/l02VtxQGjc7MSxRkh7MzI9bxcbdtVVS54k01bQYbuuoF5D5rvdvQ9Fh
-	pYNrt92Qn2vsy0/t+bMeTECJi6MBCDGhOJqTm8J0Q7e8+5Qy1jNKVjfrH/jlF5LsFVspbTMGHkZ
-	t1z+TLr9Nm4i1RA/Xu75Bz+poZ6HdC0QDNnhx01JadR9K3oE7z7aWjlw/TbbQ4YZ8Zpw3fw1Th0
-	YYjmIFXDNc33udU3tOqS5osHQa/jABJz3ISofcceyYz4XaoTsaS7FLZf9DeGhZlOnvu831RiFvt
-	mWE3/7bEZhn35/M9dalem57hL6zyh2ETtC43IrdVqhCVHYndx9ug2tujl5efOAlNWcXQyjVqjm4
-	Cb062/P/7qJR8r2RraaCP4QDooh8Q/eRsYImSjzhzqaUmAL0/BSSiX+0qVoO619YtY8yyt3QYM/
-	xqfU46n293osHAa/LHXFyt3nNlUKeF6Te/BM4DXUzi9p/COOJUxetvrsgX+c5e7baQpxKDjzwtL
-	zYP7/tplJZ9XiazyFs7qXXvytAQ==
-X-Received: by 2002:a05:7301:f02:b0:378:7434:a526 with SMTP id 5a478bee46e88-3856f8519d9mr32616498eec.14.1796045282568;
-        Mon, 30 Nov 2026 05:28:02 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm67187812eec.18.2026.11.30.05.27.59
+        d=1e100.net; s=20260707; t=1796045288; x=1796650088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HS6BtCf447Jm37HSdxZsni6OJ3/KVqJIXjTGuN/s/G8=;
+        b=fr6JN7BAELuwlRo5bhqH3FNKJtVs+MVc/d6przOAhTe2vA1q2nz5VLmBHHhJtZ6aZM
+         x9kKp/XFfg2IVgdmlTmKoewxd2DvT2rESZLFxTO5QVI9ezlpUrzIUiwxER5k/1juouvs
+         049NrDNBr8NmEtkpL3lOXPez1eZwVH9gUXRbBPIZ+Sm10vLJIQOzCHFP2I+hu4mtOusz
+         5oAzBCfqw1n7DO9LBRwLklAWYqxhiRaumf6qVCEaJb//XaeUwMikGtzd3Qk8uwDntBoh
+         denvt855b7QLX+bHYau/8wwHzWu+/qKNDlNAvfs0ROKFZacltM3Bc8IysIsM5jE/FlAu
+         Bjpg==
+X-Forwarded-Encrypted: i=1; AL+hErEodG2+B0bMlRqT7rCzBtaiKPzmHXbrZ9h7cRFX3fxb/RujKgJrswF5+hfVQqXZAbtUbV+mkyBJ0W7nzc4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/qdMOX23nIno/O9wvxmFJqXBjaPozji7T6IBa69kpUzmzglF0X
+	uUDCZy9eX9Kyva6NGizM6agnY5enu/W6GS8M2Wi9Zer+JqlLktnu/uXJ65c6YUZhF+5xLw==
+X-Gm-Gg: AZFdTZcqrVJHXsRNIruAAgAqAx7PP2ujaiAgd7+tYEospho0hfT80AFw7Y/RpvkvuLD
+	FKT8AsL6Pd4BBfVlv6A+LL/vkNnmHeW21mUvGGQoDka7lCjptXLDsT0yIqwa6fDkyYvOptBESLM
+	4cpYWATU+zqPKRxNqDNpbIu93MDpD7xB/THO2eTvrdezgkwu0exteHG3fZHLDAmsQbmYoFgqvK9
+	iieHRsmzgVDpLwNmBwnwKso4UJJZxWZPb/w0FrXEnZmGFCUa0h1nnL3A0kjfRphuNKLUK3MF81m
+	00cy45ApE0Ta8ZuVawIMgaE6L6R4uzdmniFvnqWrpqVfD1+uymwEy5/TxQ76Ib/WXWLg/KGsHI8
+	fB/2vWBJK6ijqIsjVKKsgZ+IA9iQyuWmN7mEgMiu5DksC/KJVHWMx3srKNnB0hKE9tDDApqYbbe
+	lXNwKPHWw/vHY+5+j471w9w0AodAnphtEJFDtnkxJpB9WzYUsb4ShUN/ouwVcC6emCWgvyI3wmj
+	nuQYVEbS0/5X4alrW4XNxdN0HiQfKBtBFcNQvaW2Avbi+Donio6QQC1fXA6FT5mRu3i/i74OJUF
+	i2ojXcyVM8gJw7i0RKfMHyDYFB1/a7k2ahCxtF94unHn0sg74zFPY5B8JnSzaqvu4Qe13Eub8mV
+	6dZcfsm7jR9juLq8FdeWcs8EkEty7yLd754WspbK8iLLu9sg=
+X-Received: by 2002:a05:7300:4721:b0:386:da66:671f with SMTP id 5a478bee46e88-386da66762cmr13912923eec.28.1796045287904;
+        Mon, 30 Nov 2026 05:28:07 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm99945981eec.23.2026.11.30.05.28.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:28:02 -0800 (PST)
+        Mon, 30 Nov 2026 05:28:07 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
-To: Bart Van Assche <bvanassche@acm.org>, Martin K. Petersen <mkp@kernel.org>,
- James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
-Cc: Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>,
- Alim Akhtar <alim.akhtar@samsung.com>, Stanley Jhu <stanleyjhu@google.com>,
- linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2] scsi: ufs: core: disable exception work before removing hwmon
-Date: Mon, 30 Nov 2026 21:27:57 +0800
-Message-ID: <179604527753.2078146.17078942026387111471@gmail.com>
-In-Reply-To: <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
-References: <20261126111400.2828356-1-shunsheng1218@gmail.com>
- <20261127072503.3922964-1-shunsheng1218@gmail.com>
- <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+To: Hans Verkuil <hverkuil@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: tc358743: free the interrupt before tearing down the state
+Date: Mon, 30 Nov 2026 21:28:03 +0800
+Message-Id: <20261130132803.2078240-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,23 +97,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Bart,
+tc358743_probe() registers the threaded interrupt handler with
+devm_request_threaded_irq(), so the handler stays active during the
+whole tc358743_remove() call.  The handler reads registers and updates
+V4L2 controls, but remove() destroys the control handler, the confctl
+mutex and the CEC adapter before the devres cleanup frees the
+interrupt, and the probe error paths do the same.
 
-Thanks to both you and Bean for the reviews.
+Request the interrupt with request_threaded_irq() and free it at the
+top of remove(), which also waits for a running handler, before any of
+the objects it uses are released.  Do the same on the probe error
+paths that run after the request, including before deleting the CEC
+adapter if cec_register_adapter() fails.
 
-You're right -- e88e2d32200a only added ufs_hwmon_probe()/remove(), and
-322c4b29ee1f is what actually wired ufs_hwmon_notify_event() into
-eeh_work (with the broader missing eeh_work teardown going back to
-66ec6d59407b).  Since the changelog focuses on the hwmon UAF,
-322c4b29ee1f is the right Fixes tag.
+Fixes: d747b806abf4 ("[media] tc358743: add direct interrupt handling")
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+---
+Based on v7.4-rc5 (fe6ff8d5d675).
 
-Martin, would you mind updating the Fixes tag to:
+Tested in QEMU x86_64 (KASAN + PROVE_LOCKING) using a virtual I2C adapter
+emulating the tc358743 register file and a virtual IRQ controller (no
+physical tc358743 hardware).  Holding the threaded IRQ handler inside its
+first register read during unbind hits a KASAN slab-use-after-free in
+tc358743_s_ctrl_detect_tx_5v() on 4/4 unpatched runs; with this patch,
+4/4 runs hit the same stall and unbind cleanly with 0 KASAN reports.
 
-  Fixes: 322c4b29ee1f ("scsi: ufs: core: Add temperature notification exception handling")
+Build-tested on x86_64 and arm64 with W=1 (0 warnings).  Not tested on
+physical hardware.
 
-when applying, or would you prefer a v3 with that and the Reviewed-by
-tags?
+AI assistance: Claude (Anthropic) helped with the analysis, the QEMU test
+harness, and drafting the patch and changelog.  I reviewed the root cause,
+teardown order, test results, and the final patch.
 
-Thanks,
-Yaohan
+ drivers/media/i2c/tc358743.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
+index 8590e024c859..2987b3b13940 100644
+--- a/drivers/media/i2c/tc358743.c
++++ b/drivers/media/i2c/tc358743.c
+@@ -2274,11 +2274,10 @@ static int tc358743_probe(struct i2c_client *client)
+ 	tc358743_init_interrupts(sd);
+ 
+ 	if (state->i2c_client->irq) {
+-		err = devm_request_threaded_irq(&client->dev,
+-						state->i2c_client->irq,
+-						NULL, tc358743_irq_handler,
+-						IRQF_TRIGGER_HIGH | IRQF_ONESHOT,
+-						"tc358743", state);
++		err = request_threaded_irq(state->i2c_client->irq, NULL,
++					   tc358743_irq_handler,
++					   IRQF_TRIGGER_HIGH | IRQF_ONESHOT,
++					   "tc358743", state);
+ 		if (err)
+ 			goto err_work_queues;
+ 	} else {
+@@ -2293,6 +2292,8 @@ static int tc358743_probe(struct i2c_client *client)
+ 	err = cec_register_adapter(state->cec_adap, &client->dev);
+ 	if (err < 0) {
+ 		pr_err("%s: failed to register the cec device\n", __func__);
++		if (state->i2c_client->irq)
++			free_irq(state->i2c_client->irq, state);
+ 		cec_delete_adapter(state->cec_adap);
+ 		state->cec_adap = NULL;
+ 		goto err_work_queues;
+@@ -2303,11 +2304,11 @@ static int tc358743_probe(struct i2c_client *client)
+ 
+ 	err = v4l2_ctrl_handler_setup(sd->ctrl_handler);
+ 	if (err)
+-		goto err_work_queues;
++		goto err_free_irq;
+ 
+ 	err = v4l2_async_register_subdev(sd);
+ 	if (err < 0)
+-		goto err_work_queues;
++		goto err_free_irq;
+ 
+ 	i2c_wr8(sd, TYP_ACP_SET, packet_type);
+ 	i2c_wr8(sd, PK_AUTO_CLR, 0xff);
+@@ -2324,6 +2325,9 @@ static int tc358743_probe(struct i2c_client *client)
+ 
+ 	return 0;
+ 
++err_free_irq:
++	if (state->i2c_client->irq)
++		free_irq(state->i2c_client->irq, state);
+ err_work_queues:
+ 	cec_unregister_adapter(state->cec_adap);
+ 	if (!state->i2c_client->irq) {
+@@ -2343,7 +2347,9 @@ static void tc358743_remove(struct i2c_client *client)
+ 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+ 	struct tc358743_state *state = to_state(sd);
+ 
+-	if (!state->i2c_client->irq) {
++	if (state->i2c_client->irq) {
++		free_irq(state->i2c_client->irq, state);
++	} else {
+ 		timer_delete_sync(&state->timer);
+ 		flush_work(&state->work_i2c_poll);
+ 	}
+-- 
+2.34.1
+
