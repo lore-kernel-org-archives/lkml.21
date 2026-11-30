@@ -1,67 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796062326;
-	b=xRnvUz6Y+Wl6I1B5OA4mnyzbH5pBphEHtVDQDPWH0y7zkoJtdgPA3/Zrxckt98SU1aiB
-	 KkO9y3f4C3unFYteCXe1xHSWBICJWvcSTtUxlry0p7+PVdZjDD2M0D8dVigkGwB16tHA3
-	 6HqhDOqHHSJ5MDCQVuFur1jkwnu9ECRKqYRFobbKCXP9becmcJ9th6M6r6X9brN82hFCM
-	 8yA9scxU67HOwS82l22eEEP2SAJvRHJUMTBPJ/IsngPaLXrTLNKkIG/3wZo1orO+m76Cy
-	 PgnWVHNkjY2r05zO6L7TfPxptr46c6TOSyj4t9BpfIRJWPtLxTLDmduRzpj3q6kGB/Q==
+	b=O+tqX7Za4M4MQGRmocdFSaa3Eo3jq/Nnk4SjraE/AKwCgAd43ZRQsysdGRU+gyWkN9MP
+	 wiTMQI8mKJziYPI3e4Wx/qQACrzQjEdnxWyesuP0MSnEuGrWZ24hIWzBy55acV/j/Weg+
+	 krGtzKDO7ehe9NKe4Ie1Kwkgu8pKLR/RUKHGhK8N64Tb0lHxYT7FFDWMmMYLdZDGdUT6r
+	 XLH7WVhOnKfh1dNfc5qsqIbIuY35e9z5e8INp7USJr/QP8AJ1lLwKt8g4TGET+bDYyRpe
+	 tcuG6QhntyQhp3N9wdURWQQBniUFO2d3xbDT1zSAP864wGViuyGy3+UuxVIt1VPfQVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796062326;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=8uWj0QMH+h2A6OTmz/KI4/byCjx0b/L8dGXgLDwgRJ0=;
-	b=Hyj5CAln/FpsyyYXycxezcUEOxg0jmWJxHrGRcERj07Gph+p2rDUxr4JkF2mpCQbmn8X
-	 XFsFYaSbAbD4rmHq9OOM5psvDKEZ4df+Gj25QA+oxCgdRv0ZcwWx+8qVVJKRwhVG/GKZ5
-	 R35SiYOVNtOZS3xc4gCARumSdOXtO1u71g0DfKEJ94SY6pFrI1ktSX6eCN/1xJcpJzvGs
-	 6W10MFvfVc9oWZhr/L+rpEO1FSNawxdX0kHRKBOgrRyFG0KT2pMwunnKd5Nx4jGLPWapV
-	 a51iM2hb7eTha7xvC7kxNkap5c4IfnMdBOngySADy+hqzEwTgdaVUN6jcr59QfXLo1A==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+kZnpiTRQU8fEyaLz6XotHSaOpd8z5OQKShvTySDt+c=;
+	b=ROYNrHzBXEWT9iR+EYok72zIBi4ZEjuh23V5PgyeW7Y6zjauLKpxYTZmMx8Bz0I9R6rG
+	 LNqRRVPLF+c3+pJEy8eqUEvYzgA9V8XtbyDD6S7QKq4uABjE691ACUFZ1flOKiLmvvy7T
+	 7F5WUA3uuBr/CbcSALwMuwFXWbXvLatk/zuk7IMn3H+M8JkG3vtJQZOkf9Y6MEbTNh+aJ
+	 T670tMtbOZ5/YUQW50HDCvjfVu7T50B1HyW7779l1PvXOIbpwGssimbkrEZNb2p1HUS9m
+	 69SKYQEHQtH0OuswGFO82MvS7yrdzxupx2q9ls+4TMkgEpfjyR/h6Eqk+MARNfUd36Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yvt6DM6R;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AxLikw3/";
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB4D8606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:12:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB4D8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D32C606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:12:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D32C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yvt6DM6R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796062325;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8uWj0QMH+h2A6OTmz/KI4/byCjx0b/L8dGXgLDwgRJ0=;
-	b=Yvt6DM6RnjasoUmEHvZC0Afy1NNpbvCe18ePTOO83S02Cnld/fdG52KEb5gHRkpOxo4YlT
-	EtjauM30zqqZipIYR+mATVg36BNj0Qsm1EqpO2ZMb6Ca7dmuVgGHlXb/xvz/Xr6Sj3BNRb
-	4j2Zo5+EjPJpB5WTr5B2rJ6eiXAUq8Q=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-692-3i8YYmI5M3aLYEDZru6Xpw-1; Mon,
- 30 Nov 2026 18:11:59 +0000
-X-MC-Unique: 3i8YYmI5M3aLYEDZru6Xpw-1
-X-Mimecast-MFC-AGG-ID: 3i8YYmI5M3aLYEDZru6Xpw_1796062317
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6307C195605F;
-	Mon, 30 Nov 2026 18:11:57 +0000 (UTC)
-Received: from [100.91.18.181] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 25AE4436;
-	Mon, 30 Nov 2026 18:11:56 +0000 (UTC)
-Message-ID: <f03b1dfa-82f3-45f6-b422-54c1a60c8d9c@redhat.com>
-Date: Mon, 30 Nov 2026 13:11:55 -0500
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AxLikw3/
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so4127912a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:12:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796062326; x=1796667126; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+kZnpiTRQU8fEyaLz6XotHSaOpd8z5OQKShvTySDt+c=;
+        b=AxLikw3/pTLQv/cIKi2ZTtOE2gPgp+tgit9HXLkqD+Or20O1M9R1vvbuUT+GyXjBm5
+         W959conRuhdXoI3BX6qDTAhzrtWEdYZoBmPE3zbJWnaidFnRKmK70EcU/8aJS96RChcB
+         y4mP+a7Ck52JD0GKlUd/1n536eTltJPpBgp7N2WCuiPojMv/kscD6t+xW0yHe0yswOi7
+         vGVY3EHmX4BgjL0GnAaH04cam5M3oyKaFFnsGp0Ksxk4/1sl+lYRynlrpIoyk0uxzGB1
+         yZW+oy94oIUwy7F6YaV9eyxr/EGovljMilF0QYfy8iyhTv3tkMAAtuS9PLbY3OXBcVWA
+         wOhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796062326; x=1796667126;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+kZnpiTRQU8fEyaLz6XotHSaOpd8z5OQKShvTySDt+c=;
+        b=fPurh9ZH/RBwXxcwjSzqk8E+gCNlqONkI1fdq5Po/QM4Y/M6vwOfTuCL91+/uHN6Oa
+         myz/HtaHGxXMm3TdT0atu1keiqhzpZyPN2Pflmv5fm+uKayeb2UeRAjKsMJ9bCy2HM5M
+         j+bwfNdzP4IFmMnl68ocqpqJbbBniwpsa/1AEmC4zEyrrY4NLKLo7aJEFbx5k1KG6vws
+         +ZH08COD9yAtA3OnISO+QEoFp9xvIgl3rJJe3hWXwgO3UkBy/knfYds30WQmSJxsCUu+
+         OwbfbOakOJegJzN13KGUz6PVgXKilvdDyWsOk6nFuxkw5ptBa9tfPofXiplsXCRQip90
+         yjJA==
+X-Forwarded-Encrypted: i=1; AL+hErFQGZ05RqDsHUHa2NKsl1l3e/ERRWR+yEEuWrduGiKffHwdvVpESgq7qK/F4gm0ozqGBsB7YocfGm1E06Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HM5C5kbcoxQspGA5s9QI3QaJRFWrHSvL7GdO1IZO131psk1lo
+	YNscLSSW+iyJPWHJTHPXBOnlqFufYYurcx3/1uIx0kmP4+Jsg0d6tD3G
+X-Gm-Gg: AZFdTZcrPVwnFsg+9p6cq05DKGnRai/AJLoO8hsiktu0rLXpdpVb/mRazdRo0SuuI15
+	hPZziMXietjIk3feQ5YoXgBfCRLk59Rm8Jn29OJfeKSPkb77V19AoEifJTLuVZtRLEwzq4LHJW8
+	YFQEN7MavD2eLbcWRGKyjEn/I6KUoVc4gmaudMYjPNmrtu5LV4ZXpZbsFgFVdeSdOYoZodXuqJO
+	0AwcOSZ3QHy5RyoNLnFSAny9AYp4GKDusNfg+Ny2+EwjEQ6d0bIV02J1FqpigxsiLedmQnSG2M1
+	9X+ni9R/LHAsT/zjRfbcUoFsjvbqs6oonaKGKXKYk8+5UJ1WozHa+qUfCwFmuuhkISfSzqg1XXp
+	DYL0WPXTvlA+9kJD0pp6AMvpKIHUcT5zfK3Qw7K5APn7WL/zEG8T3BKrp40+FagUTtZs66S9Ey+
+	5gX7VxsFXRWsb4aC5P1gwLBBR+5XvrZEF/JjI3m48bQkKhaW63DHB83cYKnj8BFTLuKytER9w3w
+	N/8gcjtn1DDe3DwlABluOdPPPvX0ioR5svO3QM6Ga/m+S3R4TpmeeP3ooIpr7GECPZeQwMoqksa
+	bd2q55jvB5TfYPswdL9+vjIo36BgP437a/aPLUcstPN0b58VLiNpzzpDn5mnpURLxHWbqSw1tyz
+	/dX6YKXutZRgVR3YQb7yeO0wMFgQ704lom/3d+kOFQaLj9ky8WWC7SxRCaYaMBI3somUR/D2rod
+	Cw13Tvia6tkbDbBi3zy2IZcHMWSJiN3+el4tvj60vo
+X-Received: by 2002:a17:90b:57cc:b0:3b4:f23:43f8 with SMTP id 98e67ed59e1d1-3b41c908fa4mr30757804a91.20.1796062325483;
+        Mon, 30 Nov 2026 10:12:05 -0800 (PST)
+Received: from sid-dev-env.cgrhrlrrq2nuffriizdlnb1x4b.xx.internal.cloudapp.net ([4.155.54.158])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm37919254a91.5.2026.11.30.10.12.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:12:05 -0800 (PST)
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Allen Pais <apais@microsoft.com>,
+	Rachel Menge <rachelmenge@linux.microsoft.com>,
+	Hardik Garg <hargar@linux.microsoft.com>,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Gillian Laming <glaming@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] smb: client: fix cached-dir and deferred-close unmount races
+Date: Mon, 30 Nov 2026 18:11:57 +0000
+Message-ID: <20261130181159.93456-1-sidchintamaneni@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,73 +105,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] cgroup/cpuset: Drop cpusets_overlap()
-From: Waiman Long <longman@redhat.com>
-To: Chuyi Zhou <zhouchuyi@bytedance.com>, tj@kernel.org, hannes@cmpxchg.org,
- mkoutny@suse.com, ridong.chen@linux.dev
-Cc: linux-kernel@vger.kernel.org
-References: <cover.1796039668.git.zhouchuyi@bytedance.com>
- <ccdf18901e44c405ff5f42475dd901688ecf6f17.1796039668.git.zhouchuyi@bytedance.com>
- <9309294e-50f4-41d8-9814-2e3aae0602fd@redhat.com>
-Content-Language: en-US
-In-Reply-To: <9309294e-50f4-41d8-9814-2e3aae0602fd@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
+While investigating the cifs_kill_sb() unmount busy-dentry race fixed in
+"smb: client: fix busy dentry and inode on unmount from late oplock
+break" [1], I wrote a static analysis tool with AI assistance to scan
+for the same teardown pattern where objects are moved off shared lists
+and locks are dropped before their underlying dentry references are
+released.
 
-On 11/30/26 1:03 PM, Waiman Long wrote:
->
-> On 11/30/26 7:04 AM, Chuyi Zhou wrote:
->> cpuset1_generate_sched_domains() is the only caller of 
->> cpusets_overlap().
->> Call cpumask_intersects() directly on the two effective CPU masks and
->> remove the wrapper from the shared cpuset header.
->>
->> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
->> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
->> ---
->>   kernel/cgroup/cpuset-internal.h | 9 ---------
->>   kernel/cgroup/cpuset-v1.c       | 3 ++-
->>   2 files changed, 2 insertions(+), 10 deletions(-)
->>
->> diff --git a/kernel/cgroup/cpuset-internal.h 
->> b/kernel/cgroup/cpuset-internal.h
->> index 5c80f2798825..b1c8f8fc2edf 100644
->> --- a/kernel/cgroup/cpuset-internal.h
->> +++ b/kernel/cgroup/cpuset-internal.h
->> @@ -257,15 +257,6 @@ static inline int is_spread_slab(const struct 
->> cpuset *cs)
->>       return test_bit(CS_SPREAD_SLAB, &cs->flags);
->>   }
->>   -/*
->> - * Helper routine for cpuset1_generate_sched_domains().
->> - * Do cpusets a, b have overlapping effective cpus_allowed masks?
->> - */
->> -static inline int cpusets_overlap(struct cpuset *a, struct cpuset *b)
->> -{
->> -    return cpumask_intersects(a->effective_cpus, b->effective_cpus);
->> -}
->> -
->>   static inline int nr_cpusets(void)
->>   {
->>       /* jump label reference count + the top-level cpuset */
->> diff --git a/kernel/cgroup/cpuset-v1.c b/kernel/cgroup/cpuset-v1.c
->> index 7c7f2887dfaf..e64bbf181faf 100644
->> --- a/kernel/cgroup/cpuset-v1.c
->> +++ b/kernel/cgroup/cpuset-v1.c
->> @@ -756,7 +756,8 @@ int cpuset1_generate_sched_domains(cpumask_var_t 
->> **domains,
->>       /* Merge overlapping cpusets */
->>       for (i = 0; i < csn; i++) {
->>           for (j = i + 1; j < csn; j++) {
->> -            if (cpusets_overlap(csa[i], csa[j]))
->> +            if (cpumask_intersects(csa[i]->effective_cpus,
->> +                           csa[j]->effective_cpus))
->>                   uf_union(&csa[i]->node, &csa[j]->node);
->>           }
->>       }
-> Waiman Long <longman@redhat.com>
-Reviewed-by: Waiman Long <longman@redhat.com>
+That scan identified two more unmount races in cifs_kill_sb(), both of
+which I reproduced in QEMU where cifs_kill_sb() reaches
+generic_shutdown_super() while dentries are still in use:
+
+- Patch 1 walks cfids->dying under cfids->cfid_list_lock in
+  close_all_cached_dirs(), filters both cfids->entries and cfids->dying
+  for dentries belonging to cifs_sb, and holds cifs_sb->outstanding_rreq
+  across dput(dentry) in smb2_close_cached_fid() so dentries for dying
+  or concurrently closed cached directories are dropped before
+  kill_anon_super() runs.
+- Patch 2 counts cancelled deferred-close handles in
+  cifs_sb->outstanding_rreq while they sit on a local stack list before
+  _cifsFileInfo_put() completes in cifs_close_deferred_file(),
+  cifs_close_all_deferred_files(), and
+  cifs_close_deferred_file_under_dentry().
+
+Changes in v2:
+- Patch 1: Filter cfids->entries and cfids->dying in
+  close_all_cached_dirs() for dentries belonging to cifs_sb; fix
+  function name in commit description.
+- Patch 2: Update Fixes: tag to 340cea84f691 ("cifs: open files should
+  not hold ref on superblock").
+
+[1] https://lore.kernel.org/all/20261117001733.192399-1-sidchintamaneni@gmail.com/
+
+Siddharth Chintamaneni (2):
+  smb: client: drop dentries for dying cached dirs during unmount
+  smb: client: fix busy dentry on unmount from cancelled deferred close
+
+ fs/smb/client/cached_dir.c | 35 +++++++++++++++++++++++++++++++++--
+ fs/smb/client/misc.c       | 32 +++++++++++++++++++++++++++++---
+ 2 files changed, 62 insertions(+), 5 deletions(-)
+
+-- 
+2.43.0
 
