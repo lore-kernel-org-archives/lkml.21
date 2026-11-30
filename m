@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796031107;
-	b=VzLQ1hn+h7Gv3qLf3fBZFcJXmpe1mUBPbMjw5EoYYS38WXDI7D4z4iZsSSbOX6YkIt4+
-	 CWrnBXEWDd4MGWNexHxgqVETMXPBJW9v7ANbSBMWX72tVc83CDfPs3b2IJJq9NAt+lU/H
-	 UYpTTVblLe32u/OTJ+3pZzRzf0D8utb/SBvXZlxlmRc9kS2IqynW98DWeWK21Yp1ezqvQ
-	 0GXY5lOARGKPKpk/LE/F8WHBnVuYPmdVKZ169b/96VkGCTdFwv7NtoSFkc5DCqFqqzdSH
-	 O+8LBCutGEOXzgxvNZaMIQJSdnZz0D9OHnv29WgVRagxn70oGWij+fdRp7VMEhP6OEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031107;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QiYZde59//5tSUe27C+8fJan4QZOIupNqm80bqKu0B4=;
-	b=irqa4LVV7+WI5XcEy8VtX9t3LcNDXF06tFn9uf9mV+8JPoZRxUnkWZkRqz7GK0Oqnsv5
-	 WBVGEp67Np/g0vXY4aDhkzrMpO+ELc4mtGU69rP4yuADKe/d2zGWxymDmxK1sPGlZ0vQw
-	 9xGWAjjJJ9tgg0KXKFD4IHe+XwWhsFDVd3z5BTXCe+5zGxx818gNentq+vBSLBgl2Kwiq
-	 5CdpTbBqO84sWU5hNMqzC+w8Fdw6ulexRR1gwQnHTaLTQbTrOMDLt2DcjCEj/fMtO8qRt
-	 Jz8rn3Sd0DiiavRgxDXC/O2FPUSwdc4RgQqW4PN3d3N0xMnsUWfNVyFYdBuLQ8yo56A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goX0JtjF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F09606A6A7;
-	Mon, 30 Nov 2026 09:31:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goX0JtjF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796031107;
-	b=Y8Bmjw36SbfWkLR8kh9O8kzrOwR8vhRCRFM66QeF7ECquR1A0iDs2ikT50zZXBfVfzWP
-	 Ac0DL6yWZ3Z3DaiKq2N7HAoSayLnMajUzA0gZv5Hd5Thm0F7lnVu+zxviJZReBB/2xrKb
-	 C6jChP2Toe4k0gyfJqZjQ9/wKXAVPzCwnfEG4hv+0tI0SoNQCH2WbAbsEvePCLph5Qqlh
-	 WA6KtWxo8JyjnbVwVcYKkcmiedpWEKOrIVXFuo/4K+vCZiw9EBx4A5qFxTDSMh8h1v5TV
-	 Gyu7sg3Qr8BVdCCiq67HhNMvw/4/2LhIzWaGOC6kdNsyaJPS/J3zA3J1dVEHBxbsm5A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796031107;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=QiYZde59//5tSUe27C+8fJan4QZOIupNqm80bqKu0B4=;
-	b=nJOwwgcm+QDbNpjo5u2m38GQmEqm9HD80+jcoYjGuI49pkxIwzxMW78u343ka5FIy4MY
-	 k+XKBUuSp5IW9AecJ/P80gJlxBQdolouVONWqbTYAuvOyTGLoXdpcZoNpyDhjaIuQGRsL
-	 tlg8cz1Ocml7YMJonCXlaZr+50rszt+XCgmJWHuHTtCPMtHa+EhrZTt/YsSPdoFP+GYrN
-	 mJ7zhboWIQuBCuXQDn8AMpRYROy2hr5U/a5KKs16aW/G44yLINiG8yTku0o+NZQqEAuqI
-	 PIXdQ4oosm6JnKQsAVTWF3BUGwbqWS0VC4Rp0LfD5JIHfJfbnew2KBnDkwRntMBbT9w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796031151;
+	b=Ap0Rykh/U7YTA2t5z/I7/h6Ec5RpubyqoE8HTjihn36WiIjoft6kMN1h809IaAlinNxr
+	 9o/rrC5G3SdRL6wv+VLgscJ3w/DpfKjD9zyjSvc5Tlc28/TL3uL3XAD4IPTpA73324QR+
+	 x36OXEZZBCbFgpQlbS+AvLDZbX9G1SIaD/YffhrXpCjZcarEF3aNSBagRIy2quWLmhItJ
+	 BQMggGh4tTs2oE6LBYDijIKybqEeheLxRUpMRfAeyLgrpH8Dtd5ZuSk73bHTbSbRL4y4R
+	 g8zoWjfy3vn9vqDNFLrUGp+zbkYralEF6Adp0BRqplOcjgM2BkvGoXVz661NwiNvrBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031151;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=o0BRrbRWVZjqOu8KQ6WNvXlQ9Evbf/qSSN3E1raowfg=;
+	b=PEpcdc4JmlIFc1UkBHSfNZUvxtyCPtG8LL4AuITCnXB06vGCNmJiUZsaEhro2PasPzMF
+	 cFX/4QVanvzA1GsdERlbYiT9eS6nF6nCRg+Sl9vj2NnbFQznxTUD6XalNw5QthoTteznF
+	 hOjIE4V9HPpsoiP7VsVySGEZD50G1LStl/XOMnMY0OhDi4fF9kEbBzElKnY1zGe15yjhf
+	 qtZG8alftIzRkb9xFmj5U2W+TRO4UMZ0hn0UFyPLp9s+whieXAIe2oQYVHNfVoO3/KB5+
+	 8CH7UnJHVpST8hxznm47Cx/kI70/4/DSkn9tgBG2wXVmmkHmP4saq4pvQ2Sj5VbCoRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IckulyHy;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3072E1F000C1;
-	Mon, 30 Nov 2026 09:31:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031107;
-	bh=QiYZde59//5tSUe27C+8fJan4QZOIupNqm80bqKu0B4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=goX0JtjFnAvUlztNSLqgaZVW/yMPaZPnkzNTYScjEajK+ocmJd9CS9c2mwE7q8O8g
-	 lPAlhz/zg3W11LhPGGPx+G4R7O+6WgXs/0tQEggbUi28C/wZiMxYEq5y8FXu4hGBHB
-	 BztNQafTMTa+CqVH/iBBDHkbrGnEiMfyGXHaow127yVOut9WrR1EMHoUBJjt934yaC
-	 4sF6c7/Y2U75o8OVkYrjyIxEsXY4ChAUmwGGm/ZrNEmcDrg07GS8P39UqAPVbk0kTm
-	 HPtUcym1WohK6nLDfmEo/2XZb1/pVaWnogIh05PsDQULi1OBPKfPOpO5CfHkoPyHl3
-	 87d24WPb8RsgQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B68FC4E78B;
-	Mon, 30 Nov 2026 09:31:36 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Subject: [PATCH RFC 0/2] block: rnull: Fix hole reads and discard coverage
-Date: Mon, 30 Nov 2026 10:31:32 +0100
-Message-Id: <20261130-fix-rnull-memory-backed-correctness-v1-0-ff16977610c0@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D4A606A68C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D4A606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IckulyHy
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=o0BRrbRWVZjqOu8KQ6WNvXlQ9Evbf/qSSN3E1raowfg=;
+	b=IckulyHyXPKbQHjjWQIOii9KA0Q3EYmq8/xpABwkErfWyNx8eL9kbJlC905PyIFjE/U4b64vk
+	ifKUXsUCvK2hGf5GI9ojxCz4Fwo0i8YhIwqOjiOfsXXfNtAvTc20a0JIlIAeE87gf5yZS/Njjgr
+	NG/fncDy7CNE2LyBXI4krQQ=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jdJgt4GPwzRhVF;
+	Mon, 30 Nov 2026 17:31:54 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 3E7B140590;
+	Mon, 30 Nov 2026 17:32:16 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 17:32:15 +0800
+Message-ID: <0ea1c7d3-d461-4b20-8f00-cb4b133ce3a6@huawei.com>
+Date: Mon, 30 Nov 2026 17:32:15 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,69 +62,213 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHRCDWsC/yWNwQ6CQAxEf8X0bBUQIXo18QO8Gg/dpcgqLKQFo
- iH8u4sc32TmzQTK4ljhvJlAeHTqWh8g3m7AVuSfjK4IDEmUZHF8iLB0HxQ/1DU23LTyRUP2zQX
- aVoRt71kVKS9OxzJLyeQMwdQJh9n/5Q636wUea6iDeYXN4l9qhpTRCHlbLVHDPWlHlvfr35jvU
- hSbwDz/AC2H6223AAAA
-X-Change-ID: 20261130-fix-rnull-memory-backed-correctness-a7d95f64ab7e
-To: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>, linux-block@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796031096; l=1685;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=0wp5IwMQ/j+fsbxxhkueqaxwbkC5wsRw4eEVXcfn+YA=;
- b=HPnBwkIye5/kiWaIerDyMmJE72x2k/oW/NV92xUVFPie+C8Us6M2EMW4b94y1B2JPNKVqxC75
- xj3q7J2wbi1ATWOMPJm0yEKfyFKk+wkS1VdjRKtMMAXIH4Nr/1hBW8W
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] arm_mpam: resctrl: Use the domain's counter ID
+To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
+	<fenghuay@nvidia.com>, <jic23@kernel.org>, <will@kernel.org>,
+	<tan.shaopeng@jp.fujitsu.com>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261124074552.1701376-1-ruanjinjie@huawei.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261124074552.1701376-1-ruanjinjie@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-This RFC is based on Andreas Hindborg's rnull-v7.4-rc2 feature
-branch at 9c0fceca4feed. It targets the memory-backed driver
-under development in that branch.
 
-A read that starts in an unwritten backing page can return zeroes
-for data in the next page. Stop the zero fill at the backing-page
-boundary and look up the next page.
 
-A configfs device can retain its backing storage across a logical
-block size change. Track uncached occupancy in 512-byte sectors so
-partial discards preserve data outside the discarded range and free
-each page when its last occupied sector is discarded. Correct the
-sector stride in the cached discard path as well.
+在 2026/11/24 15:45, Jinjie Ruan 写道:
+> resctrl assigns MBM counters per domain: mbm_L3_assignments takes a
+> domain ID, a group can have a counter in one domain and none in
+> another, and resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+> are given the counter to use.
+> 
+> The driver ignores that counter and looks the monitor up in
+> mbwu_idx_to_mon[], indexed by CLOSID and RMID.
+> resctrl_arch_config_cntr() fills that array without looking at the
+> domain, so each group has one monitor for the whole resource.
+> Whichever assignment is written last selects the monitor the group
+> reads in every domain.
+> 
+> For example, with the counter ID each group uses for mbm_total_bytes
+> on each domain and "_" for none:
+> 
+>                                 domain 0         domain 1
+>   mount, mkdir g1               default=0 g1=1   default=0 g1=1
+>   unassign both on domain 1     default=0 g1=1   default=_ g1=_
+>   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
+> 
+> g1 is assigned the lowest free counter on domain 1, counter 0. That
+> assignment is the last one written for g1, so it selects the monitor
+> g1 reads in every domain. On domain 0, g1 uses counter 1, but reads
+> the monitor of counter 0:
+> 
+>                       counter whose monitor is read on domain 0
+>                       default      g1
+>   expected            0            1
+>   actual              0            0
+> 
+> That is the default group's monitor.
+> 
+> Translate the counter ID with assigned_counters[], which maps a counter
+> ID to a monitor of the class and is valid in every domain.
+> 
+> mbwu_idx_to_mon[] is left alone: resctrl_arch_config_cntr() still fills
+> it, but the read and reset paths no longer consult it, and a future
+> default mbm_assign_mode may use the array, so removing it can be
+> considered separately. Unassigning a counter now resets its monitor,
+> where before the lookup made the reset a no-op; the monitor is reset
+> again when the counter is next assigned.
+> 
+> Fixes: a5ff6ef2d73e ("arm_mpam: resctrl: Add resctrl_arch_cntr_read() & resctrl_arch_reset_cntr()")
+> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Cc: <stable@vger.kernel.org>
+> ---
+> v4:
+> - Rename: mon_for_cntr() -> mon_idx_from_cntr_id(), and drop the comment. (Ben)
+> - Add is_cntr parameter to make read_mon_cdp_safe() and
+>   reset_mon_cdp_safe() the same pattern. (Ben)
+> - v3: https://lore.kernel.org/all/20261118125417.671859-1-ruanjinjie@huawei.com/
 
-The x86-64 QEMU/KVM checks covered reads across backing-page
-boundaries, partial discards across adjacent pages, and reclamation
-after discards. The checks included changes between 512-byte and
-4 KiB logical blocks in both directions and a cached discard with
-an unchanged block size.
+Hi Ben
 
----
-OpenAI Codex assisted with coding and testing.
+Is this version what you were expecting?
 
----
-Peder Bergan (2):
-      block: rnull: stop zero-filling at the backing page boundary
-      block: rnull: track uncached discard coverage by sector
+It seems that many new feature implementations depend on this patch. Can
+this fix be merged into this version or some fix branch?
 
- drivers/block/rnull/disk_storage.rs      | 36 +++++++++++++++++++++--------
- drivers/block/rnull/disk_storage/page.rs | 16 +++++++++++++
- drivers/block/rnull/rnull.rs             | 39 ++++++++++++++++++--------------
- drivers/block/rnull/util.rs              |  7 ------
- 4 files changed, 64 insertions(+), 34 deletions(-)
----
-base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
-change-id: 20261130-fix-rnull-memory-backed-correctness-a7d95f64ab7e
+Thanks,
+Jinjie
 
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
-
+> v3:
+> - Keep mbwu_idx_to_mon[] and remove the cleanup. (Ben)
+> - Split out as a mpam seperate patch.
+> - Remove unnessary stable version.
+> - v2: https://lore.kernel.org/all/20261113083506.4129060-2-ruanjinjie@huawei.com/
+> ---
+>  drivers/resctrl/mpam_resctrl.c | 49 ++++++++++++++++++++++++++--------
+>  1 file changed, 38 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+> index 8e9d5c68c2c1..a81adb1b1bfc 100644
+> --- a/drivers/resctrl/mpam_resctrl.c
+> +++ b/drivers/resctrl/mpam_resctrl.c
+> @@ -463,6 +463,14 @@ void resctrl_arch_mon_ctx_free(struct rdt_resource *r,
+>  	resctrl_arch_mon_ctx_free_no_wait(evtid, mon_idx);
+>  }
+>  
+> +static int mon_idx_from_cntr_id(struct mpam_resctrl_mon *mon, int cntr_id,
+> +			enum resctrl_conf_type cdp_type)
+> +{
+> +	u32 idx = resctrl_get_config_index(cntr_id, cdp_type);
+> +
+> +	return mon->assigned_counters[idx];
+> +}
+> +
+>  static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+>  		      enum mpam_device_features mon_type,
+>  		      int mon_idx,
+> @@ -500,19 +508,25 @@ static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_c
+>  }
+>  
+>  static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+> -			     enum mpam_device_features mon_type,
+> +			     enum mpam_device_features mon_type, bool is_cntr,
+>  			     int mon_idx, u32 closid, u32 rmid, u64 *val)
+>  {
+>  	if (cdp_enabled) {
+> +		int code_idx = mon_idx, data_idx = mon_idx;
+>  		u64 code_val = 0, data_val = 0;
+>  		int err;
+>  
+> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+> +		if (is_cntr) {
+> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+> +		}
+> +
+> +		err = __read_mon(mon, mon_comp, mon_type, code_idx,
+>  				 CDP_CODE, closid, rmid, &code_val);
+>  		if (err)
+>  			return err;
+>  
+> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
+> +		err = __read_mon(mon, mon_comp, mon_type, data_idx,
+>  				 CDP_DATA, closid, rmid, &data_val);
+>  		if (err)
+>  			return err;
+> @@ -521,6 +535,9 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
+>  		return 0;
+>  	}
+>  
+> +	if (is_cntr)
+> +		mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+> +
+>  	return __read_mon(mon, mon_comp, mon_type, mon_idx,
+>  			  CDP_NONE, closid, rmid, val);
+>  }
+> @@ -552,13 +569,13 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+>  
+>  	mon_type = mpam_feat_msmon_csu;
+>  
+> -	return read_mon_cdp_safe(mon, mon_comp, mon_type, mon_idx,
+> +	return read_mon_cdp_safe(mon, mon_comp, mon_type, false, mon_idx,
+>  				 closid, rmid, val);
+>  }
+>  
+>  /* MBWU counters when in ABMC mode */
+>  int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+> -			   u32 closid, u32 rmid, int mon_idx,
+> +			   u32 closid, u32 rmid, int cntr_id,
+>  			   enum resctrl_event_id eventid, u64 *val)
+>  {
+>  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+> @@ -574,8 +591,8 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>  	mon_comp = l3_dom->mon_comp[eventid];
+>  
+> -	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
+> -				 USE_PRE_ALLOCATED, closid, rmid, val);
+> +	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu, true,
+> +				 cntr_id, closid, rmid, val);
+>  }
+>  
+>  static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+> @@ -603,12 +620,22 @@ static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon
+>  }
+>  
+>  static void reset_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
+> -			       int mon_idx, u32 closid, u32 rmid)
+> +			       bool is_cntr, int mon_idx, u32 closid, u32 rmid)
+>  {
+>  	if (cdp_enabled) {
+> -		__reset_mon(mon, mon_comp, mon_idx, CDP_CODE, closid, rmid);
+> -		__reset_mon(mon, mon_comp, mon_idx, CDP_DATA, closid, rmid);
+> +		int code_idx = mon_idx, data_idx = mon_idx;
+> +
+> +		if (is_cntr) {
+> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
+> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
+> +		}
+> +
+> +		__reset_mon(mon, mon_comp, code_idx, CDP_CODE, closid, rmid);
+> +		__reset_mon(mon, mon_comp, data_idx, CDP_DATA, closid, rmid);
+>  	} else {
+> +		if (is_cntr)
+> +			mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
+> +
+>  		__reset_mon(mon, mon_comp, mon_idx, CDP_NONE, closid, rmid);
+>  	}
+>  }
+> @@ -631,7 +658,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+>  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+>  	mon_comp = l3_dom->mon_comp[eventid];
+>  
+> -	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
+> +	reset_mon_cdp_safe(mon, mon_comp, true, cntr_id, closid, rmid);
+>  }
+>  
+>  /*
 
