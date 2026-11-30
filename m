@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054000;
-	b=1tcnejBtKHDkbJt6kTiRs/z8BJj7Gdx7pXnzInFM+2t8t2+dKl6Zb/nE3Sq3CgloQR71
-	 ZBcvTHDpffTK4rn/LNDzKVpkrTsGZHw3fgmK3wPzmKgs8YO+hNm7BmGDNxAtqFhbSm57g
-	 QJzZeSAZlw1UR+gdlsLS4WGldo4NTXXb4742Fq1izHCmKVWh6+S38wmfjE4t/3d7lhZu0
-	 VMu2FPdCYjrevBoud35mbgMoYMNStAKjD2THsQXpFqNbYhSvxxVKsc1vNeG1kigq5Gu3A
-	 Jq/rikPl3+aTD4ksabxOjVlGkguSHbw40SAZ7fSMsMzBD3AnqzBbVDcQVFphoB0eM1A==
+	t=1796054001;
+	b=V0b+0i9zGeoYiuNUtgGKBE8jAcaH/NG28zwEoBdviwrDIIGqSKfiM4l/vPIcjF2cKDyc
+	 9ZW6T84N1p237FHRBb/wRWT4ophA4TMV7BnWaPp3Q4QPKPpLobBEjRiAZ2a9BoIg6ppPr
+	 nKL+OqmP6Lp12Mc2q9Uyvv7QPX1Vg6NkBttcULuLKVozGJjQ9Vc9qJnZxg0ul3v5yrYeM
+	 gu/I1xMNjtMoCyYBecfQj15IgtcfUejf8f3l0lhc3JbJsz0DfmzzH+FTz2EbbSk1uLFUg
+	 dFLj4rXVanWqzXwtbYIanv5kdhqkwDUYB8M5VMAmIGqJfsqb11hizgYpx2m8Ml7IRzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054000;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=IpcnttV5upZRiO5alibXS4h2+JLYiiI9cOHu6kxLhvI=;
-	b=MJVhSmHU9M8+koBMhpuxcjChexu+ILqAw82TwJZ8ked13ytqPLCdQw1o8jn1qKbxTHgg
-	 /5AOHGlB4tcNOITo/1qZHYTz88VaaG6fA9bm7C6i50IkB1zzm0OsFJ2bDp/vP8dX2xypu
-	 WwV8b35o0TMEeIE0wFDyywCQ/+ZSG9JBFrxdTQuldYukS4LswdZgJrheaKEJ72M9P3B3d
-	 6H2gpcx0LTW/z+yxeA13Sa7esy7X/j+UD0qNRtIPrZiCEV20HjYipUFbY6ggzhRGQV/P4
-	 +oK1IGGq8VvthYNQcmRSLwvHAYISfOZrzaXE2fzzzuG2mjFxiK/KclJoELLnJeNIMPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054001;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=xfE4wdL9Uhb9cej7imbuJlncxhyfuApIYsNvkDRYq9U=;
+	b=2g8aoUBPsh1o9/o8FM+ZTxqrG6KiuQBB6Nv3gXKxc1/Uth+iqJUlIQJkQGWauwKkF6JH
+	 BvvPdyKyG1/N5FkQDMdMfTbqQ7K9THHPQ56Y/c/MDT0k6vXO5bG6ol3XJ+X4JqBOrmK0z
+	 +YrSuQjj+WH+nbPK8oMIBwFW60n8NzKwjp6yk5UMWam8SV622iei2q90l+YSrLvMnG2VY
+	 cvqrPCZRASSGD7v4LRNV1XpQGHRkkDRibXR1yN6kIPeeSo+4em6nHbrSleT2lGx2i+jGl
+	 OdtztJCiG1RN3+8E5kwwZHv66Qr1oHf43cRU61weuDxFNtOVG99G8wVGylBiwmwgIyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kRDkiygt;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LP+mJaLH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E74FA606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E74FA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0093606A32C;
+	Mon, 30 Nov 2026 15:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kRDkiygt
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb68d624baso70225725e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796053998; x=1796658798; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IpcnttV5upZRiO5alibXS4h2+JLYiiI9cOHu6kxLhvI=;
-        b=kRDkiygt2xzJ9RlLPL6PrSH4rba1RpcvGLvl07fPigjXxAdFZShs4RvPl6Rkm6Rs4+
-         srGi2ffWOcMangQFCuMsA9Uj9+BOssP2P1uL9xvIEAAxdhqrsox8o2gMAmnGoyFcNk7d
-         DE7v2kXQiUhNIw1kiZ0+te6kUk77EoXFlm8Oza4sJtw1yayBUwNqLwsgwRR9Ad8LOqe4
-         xHEO4stwYGb0rFBvQr8KD1OR4JkhezxVR9m8QrPEA1G1Vev6iKn97a7lbgcvyAvu1oCI
-         xkr3grjoG2yTNTNK0ZzQphfvS7LSDYTX9rX8wC5LWSz3zkVnu97rZs5yvGkDriBRgs4M
-         pkBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053998; x=1796658798;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IpcnttV5upZRiO5alibXS4h2+JLYiiI9cOHu6kxLhvI=;
-        b=xz25gYPNovLhICk3a5d1Zp4qcYJZcv6z36m1avXIC3iwmHsdK6uK2ye0e5mJ0jD4wD
-         EYKmW1nTogOEpKnud1AQ2PdzTR7/qmOPLGRcCzqruz75ZqvYUkvgyEtc+cZTVN5qrA/g
-         e46xx5ScPwPCnIzx6yBgUfl8Gc0v3Q/B/ksdlpm+yIkY8Ny0SufdDSH6IiIm045S/idm
-         a9pKu3ghPXMpCzWs2s25MeyWxQxwseJKRWMUMlF1xjfimdcjYJcVqwG2epIXFITry6YT
-         BnbBVOluuApP5kclB/utAHTaDQSOMO9U8XB75VOaq+BU3jwfRoGJmIa+BPDyY9gHuhU7
-         1f8Q==
-X-Forwarded-Encrypted: i=1; AL+hErHdi5nEp2O7KKXzAqAWMFGRUbNu9SDU8OR6+4jzNKYQrmPIDaxHrTJh9wY+HLFVpa9H2aWq2jhJoThKyDo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GqknPOi0n0udt2m459VZAd1SdI9w5HZ6A8l4dgaWGml0qTB9j
-	fQp/A/GS6fVsuZ4voMd9Za2DEgl7Rnb/obBEVJDxG8X5zBgVeTeq9MkAzzxZmdrkxeslRtH79WZ
-	8hr1/OIgdxPy7bA==
-X-Received: from wmcq5.prod.google.com ([2002:a05:600c:c105:b0:4bb:7ad9:3047])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a088:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bb8880b7bamr617305415e9.18.1796053997932;
- Mon, 30 Nov 2026 07:53:17 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:53:14 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LP+mJaLH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EB251F00898;
+	Mon, 30 Nov 2026 15:53:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054000;
+	bh=xfE4wdL9Uhb9cej7imbuJlncxhyfuApIYsNvkDRYq9U=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=LP+mJaLHyupUJ8kS6vLpJKNw9Vl2Brs7eaQ8KiEIxGDdaAmBI9HkKDy+obVO9f/J5
+	 PW2bnYpMoYkkOyYHzJ4RMAiW0i8DN8QZ06fJe1ieUIVS1p6IwP6MAOgrlpdn5z0bB4
+	 T1aSKrDcVcHQtpArTNqwPH1KkDsNF+qFLngAHDrxhdoIBh6EtQR0SZ5iJcPv7TiaXp
+	 uPT5wK5lt/wH0pO2BRo6CnJ6eujcvUyIpRzt3/zhbwGa1ECvzoL+NUzpTL9ErcX1Xp
+	 sD2IapgbTVPAEIJtbgEBZuXwTKF/U66ZpgUfYkkQ2kTquMalJOAhTL0H+9ujN6bOl2
+	 tWKGKUa5fi/pg==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Bilal Hashim <AeeSec@126.com>, Miguel Ojeda <ojeda@kernel.org>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, Bilal
+ Hashim <AeeSec@126.com>
+Subject: Re: [PATCH] rust: configfs: initialize AttributeList at compile
+ time without UnsafeCell
+In-Reply-To: <20261127120646.664-1-AeeSec@126.com>
+References: <NXvOf3zl4DgB-JlcZcWAvbuWb0188vJIT62ksFA84ON5lyL7Gay3LqY2i0kzLg_hwQqUw4qGcaWUaAsS93vtWA==@protonmail.internalid>
+ <20261127120646.664-1-AeeSec@126.com>
+Date: Mon, 30 Nov 2026 16:53:10 +0100
+Message-ID: <87y0aas4d5.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,74 +58,204 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130155148.2948874-1-jpiecuch@google.com>
-Subject: [PATCHSET sched_ext/for-7.4-fixes] sched_ext: Reject
- rq-lock-sensitive kfuncs from ops.sub_caps_updated()
-From: Kuba Piecuch <jpiecuch@google.com>
-To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>
-Cc: Kuba Piecuch <jpiecuch@google.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain
 
-scx_bpf_sub_grant() and scx_bpf_sub_revoke() deliver ops.sub_caps_updated()
-synchronously with locked_rq = NULL, so __SCX_CALL_OP() leaves
-scx_locked_rq_state and scx_dump_data untouched, while scx_sub_seed_caps()
-runs it unlocked. Depending on how the parent called grant or revoke,
-ops.sub_caps_updated() either runs unlocked or inherits the parent's rq lock
-or dump state:
+Hi Bilal,
 
-- scx_bpf_cidperf_set() aborts the sub-scheduler with "Invalid target CPU"
-  on any cid outside the parent's locked rq, or takes the target rq lock
-  when unlocked.
-- scx_bpf_locked_rq() aborts when unlocked and returns the parent's rq when
-  locked.
-- scx_bpf_dsq_nr_queued() (for SCX_DSQ_LOCAL), scx_bpf_dsq_reenq(),
-  scx_bpf_reenqueue_local___v2(), and bpf_iter_scx_dsq_destroy() consult
-  scx_locked_rq().
-- scx_bpf_dump_bstr() aborts outside dump contexts and writes into the
-  parent's dump buffer when called from ops.dump*().
+"Bilal Hashim" <AeeSec@126.com> writes:
 
-As agreed on the list, ops.sub_caps_updated() is only for tracking held
-caps and propagating grants and revokes to children (while cap-acting
-operations like scx_bpf_cidperf_set() belong in ops.sub_ecaps_updated()),
-so rejecting these kfuncs at BPF load time prevents the misuse up front.
+> The configfs_attrs! macro currently declares a global static AttributeList
+> wrapping an UnsafeCell<[*mut c_void; N]> and populates it at runtime via
+> AttributeList::add() on every macro invocation.
+>
+> Although the static identifier is lexically scoped inside the macro block,
+> the static storage is globally shared across all invocations and threads.
+> When a function invoking configfs_attrs! (such as make_group() in
+> drivers/block/rnull/configfs.rs) executes concurrently on multiple
+> threads, or while C configfs concurrently reads ct_attrs_const, the
+> unsynchronized &mut writes into the static UnsafeCell cause aliasing UB
+> and a data race.
+>
+> Replace UnsafeCell and the runtime AttributeList::add() calls with a pure
+> const AttributeList initialized at compile time inside the static item.
+> This eliminates the data race, removes the runtime pointer stores from
+> make_group(), and allows the attribute table to reside in read-only
+> memory.
 
-Patch 1 adds scx_kfunc_ids_no_sub_caps (overlapping scx_kfunc_ids_any with
-matching KF_* flags) and rejects those kfuncs from ops.sub_caps_updated()
-in scx_kfunc_context_filter(). scx_bpf_cpuperf_set() is already rejected
-because ops.sub_caps_updated() is only attachable on sched_ext_ops_cid,
-where scx_kfunc_ids_cpu_only forbids it.
+Thanks for the patch!
 
-Patch 2 adds the sub_caps_kfunc selftest. Without patch 1, sub_caps_kfunc
-fails because the verifier accepts the restricted kfuncs in
-ops.sub_caps_updated():
+When you submit a fix you need to add the "Fixes:" trailer, see [1].
 
-  ERR: sub_caps_kfunc.c:91
-  fail_cidperf loaded when it should have been rejected
-  not ok 1 sub_caps_kfunc #
+Fixes: 446cafc295bf ("rust: configfs: introduce rust support for configfs")
 
-The patches were written with the help of an AI coding assistant. I have
-reviewed the patches and verified the tests run by the tool.
+I can confirm there is a soundness problem, but not as described. C
+configfs calls `make_group` with `subsys->su_mutex` held, and child
+groups inherit the subsystem of their parent, so as far as I can tell,
+`make_group` does not run concurrently within one subsystem.
 
-Kuba Piecuch (2):
-  sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
-  selftests/sched_ext: Add sub_caps_kfunc test
+There are two ways to get a race:
 
- kernel/sched/ext/ext.c                        |  49 +++++++-
- tools/testing/selftests/sched_ext/Makefile    |   1 +
- .../selftests/sched_ext/sub_caps_kfunc.bpf.c  |  66 +++++++++++
- .../selftests/sched_ext/sub_caps_kfunc.c      | 107 +++++++++++++++++
- .../sched_ext/sub_caps_kfunc_fail.bpf.c       | 109 ++++++++++++++++++
- 5 files changed, 331 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+1) If the same `GroupOperations` implementation is used for two
+subsystems, the two `make_group` calls take different mutexes and can
+write the list concurrently.
 
+2) `populate_attrs()` reads the list after `su_mutex` is dropped, with
+only the parent directory inode lock held. With nested groups, a mkdir
+in one directory can read the list while a mkdir in another directory of
+the same subsystem writes it in `make_group`. `GrandChild` in
+samples/rust/rust_configfs.rs has this shape.
 
-base-commit: d43078a237230fd8fb6bf082ff285c93d0ccd763
--- 
-2.56.1.839.g22a8290db9-goog
+In both cases every write stores the same value. Please update the
+commit message accordingly.
+
+Please update the documentation that shows the expansion of the macro.
+
+In general I think, your approach for fixing the issue is good. An
+alternative would be a synchronized check if the list is already
+initialized before calling `add`. But handling the situation at compile
+time is better.
+
+See below for comments more detailed comments.
+
+>
+> Tested with LLVM=-22 (verified zero runtime stores to DEVICECONFIG_ATTRS
+> in LLVM IR) and booted in QEMU with CONFIG_PROVE_LOCKING=y, exercising
+> /sys/kernel/config/rnull mkdir/read/rmdir and 372/372 Rust KUnit
+> doctests.
+>
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> ---
+> --- a/rust/kernel/configfs.rs
+> +++ b/rust/kernel/configfs.rs
+> @@ -117,7 +117,6 @@
+>  use crate::sync::Arc;
+>  use crate::sync::ArcBorrow;
+>  use crate::types::Opaque;
+> -use core::cell::UnsafeCell;
+>  use core::marker::PhantomData;
+>
+>  /// A configfs subsystem.
+> @@ -714,43 +713,32 @@
+>  pub struct AttributeList<const N: usize, Data>(
+>      /// Null terminated Array of pointers to [`Attribute`]. The type is [`c_void`]
+>      /// to conform to the C API.
+> -    UnsafeCell<[*mut kernel::ffi::c_void; N]>,
+> +    [*const kernel::ffi::c_void; N],
+>      PhantomData<Data>,
+>  );
+>
+>  // SAFETY: Ownership of `AttributeList` can safely be transferred to other threads.
+>  unsafe impl<const N: usize, Data> Send for AttributeList<N, Data> {}
+>
+> -// SAFETY: We do not provide any operations on `AttributeList` that need synchronization.
+> +// SAFETY: `AttributeList` is immutable after compile-time construction.
+
+You don't need the compile-time construction part. Just state that
+`AttributeList` is immutable after construction.
+
+>  unsafe impl<const N: usize, Data> Sync for AttributeList<N, Data> {}
+>
+>  impl<const N: usize, Data> AttributeList<N, Data> {
+> -    /// # Safety
+> -    ///
+> -    /// This function must only be called by the [`kernel::configfs_attrs`]
+> -    /// macro.
+> +    /// Create a compile-time constant attribute list.
+>      #[doc(hidden)]
+> -    pub const unsafe fn new() -> Self {
+> -        Self(UnsafeCell::new([core::ptr::null_mut(); N]), PhantomData)
+> +    pub const fn new(attrs: [*const kernel::ffi::c_void; N]) -> Self {
+
+This needs to be unsafe with a requirement that `attrs` is the shape we
+expect.
+
+We should also add this as an invariant `AttributeList` so we can rely
+on it in `ItemType::new`, but that is orthogonal to this patch.
+
+> +        Self(attrs, PhantomData)
+>      }
+>
+> -    /// # Safety
+> -    ///
+> -    /// The caller must ensure that there are no other concurrent accesses to
+> -    /// `self`. That is, the caller has exclusive access to `self.`
+> +    /// Convert a static `Attribute` reference into a raw pointer for the list.
+>      #[doc(hidden)]
+> -    pub const unsafe fn add<const I: usize, const ID: u64, O>(
+> -        &'static self,
+> +    pub const fn attr_ptr<const ID: u64, O>(
+>          attribute: &'static Attribute<ID, O, Data>,
+> -    ) where
+> +    ) -> *const kernel::ffi::c_void
+> +    where
+>          O: AttributeOperations<ID, Data = Data>,
+>      {
+> -        // We need a space at the end of our list for a null terminator.
+> -        const { assert!(I < N - 1, "Invalid attribute index") };
+> -
+> -        // SAFETY: By function safety requirements, we have exclusive access to
+> -        // `self` and the reference created below will be exclusive.
+> -        unsafe { (&mut *self.0.get())[I] = core::ptr::from_ref(attribute).cast_mut().cast() };
+> +        core::ptr::from_ref(attribute).cast()
+
+I'm uncertain that having this function brings us anything. Could we
+open code this line instead?
+
+>      }
+>  }
+>
+> @@ -984,22 +972,7 @@
+>              @no_child($($no_child)?),
+>              @attrs($($aname $aattr)*),
+>              @eat($($rname $rattr,)*),
+> -            @assign($($assign)* {
+> -                const N: usize = $cnt;
+> -                // The following macro text expands to a call to `Attribute::add`.
+> -
+> -                // SAFETY: By design of this macro, the name of the variable we
+> -                // invoke the `add` method on below, is not visible outside of
+> -                // the macro expansion. The macro does not operate concurrently
+> -                // on this variable, and thus we have exclusive access to the
+> -                // variable.
+> -                unsafe {
+> -                    $crate::macros::paste!(
+> -                        [< $data:upper _ATTRS >]
+> -                            .add::<N, $attr, _>(&[< $data:upper _ $name:upper _ATTR >])
+> -                    )
+> -                };
+> -            }),
+> +            @assign($($assign)*),
+
+Is @assign dead code now? I think we can remove it.
+
+>              @cnt(1usize + $cnt),
+>          )
+>      };
+> @@ -1052,12 +1025,16 @@
+>                  // We need space for a null terminator.
+>                  const N: usize = $cnt + 1usize;
+>
+> -                // SAFETY: We are expanding `configfs_attrs`.
+>                  static [< $data:upper _ATTRS >]:
+>                  $crate::configfs::AttributeList<N, $data> =
+> -                    unsafe { $crate::configfs::AttributeList::new() };
+> -
+> -                $($assign)*
+> +                    $crate::configfs::AttributeList::new([
+> +                        $(
+> +                            $crate::configfs::AttributeList::<N, $data>::attr_ptr(
+> +                                &[< $data:upper _ $name:upper _ATTR >]
+> +                            ),
+> +                        )*
+> +                        ::core::ptr::null(),
+> +                    ]);
+>
+>                  $(
+>                      const [<$no_child:upper>]: bool = true;
+
+Best regards,
+Andreas Hindborg
+
+[1]  https://docs.kernel.org/process/submitting-patches.html#describe-your-changes
 
