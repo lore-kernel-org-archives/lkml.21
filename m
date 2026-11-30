@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070857;
-	b=FxFE6VIDOG3nzaj9zosveFIljQc4zhsyWSsWE8XGSpGlTFLq3qnL2DoAa/Plipd9yJ7n
-	 +PJNbrExmR/XXMlpb45FmVeuM21Ht8SCylD37kiq2ujMsmv7JN/0kkctzF//yJCs9/wfU
-	 FnvIBS58G8Yo80FAqUWcGLEDQJCjzGPeGIcoCdRyr5P9/AZNtsr369P9yC0syl1oCtPl+
-	 Hxs7zmbacTU6ZxO4dfc6JNjM0dAVaH9oDWsLfBSTWv3744m2mC82NwJovdGjGRoNhpmeo
-	 yDl6h+XEVXgRy8IHlR5FTxukAW4aIBengRMISLXg3marQR4ErggEgpJY4dAFMoiq7lw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070857;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-	b=dg5BKt30glwaFtUEv0wluabXfLVXFQnCAKZwjgA1rDc1ndON6nSPfmBpoaTxznrVp/rt
-	 1l0V5vyqizrsnssTrjWAZDXMHC6bOhWUj07keO0oiEdSbIM3d0sCr+35cnTLnsLSOeEPF
-	 hdgNQFpkgkeu+jifmR4Ha7U/N9PCmZ3FClA55RUtlWwirrxKdPF8fYn3sGPrpYT6/WlAa
-	 ogX4Lz/kdfv5vXAXBK23e0rS6YvpV4/vHLVUgbJPTGVatkjQCDxOLj4vojOyak3RtFCNk
-	 d5Sy+7O95c538UPFXHK0pJnc49qN8EJd17g78cP+nTW3j3aHyNjL759Ega0t2XW50OQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHqx4m9+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796070905;
+	b=tXcIAAGc3DgUF5C24sjoHKJEAZX+XNYZ5liiXL/uddBwXRDjhY1vPn0F3u4kVkGgpKkB
+	 jApMiben+6Zc/Bko6i/RmdK2zxTi15vwIwTyXRmSRErHed07Zcpp7OdS+Jc5M4lV9CGX0
+	 rRKuQBeGV7XTG5S11XB3ZWWHkROzmuHFRaUy0FpkKQ31xn6Pg1zqFUpVbCH9Fy4Rg40Yn
+	 061aVCCNTF2H479Z6reZbo5LmkELHV0GvMMbrFvTrXnjLg0eXIHDeictN/J0SP0IOl5L9
+	 /VsbrmATQvIbdyUJkZmevJIGt9HNzFh/aCiDCSvBUFBsS4WMq+jvYFCi411kzDVZYCg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070905;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=j0bXZYLsJmLCKmLEoLChpO4hQnCkxEOpeUb86ZqK5lQ=;
+	b=ZOyh6kJCl7zlalL/BkXHwIvS/FhRPtsbAC2X8pQ70vaAFcK+AuhCA8bScWhkDfnz3+IG
+	 fy39wARoEPvFtieL0eQcuLchAG8uw0EDCRcafJ92zMFGUSWhSJfBLYBUG/gWW4MKNzJIq
+	 ddGBVR/p99NgKjbFwRWvXyQUxfrhID/dzsdnUFGQvcm7qsx9rpxHNHoWe7igvW/yS+ekR
+	 CARCgwzRNpb9qwrtqqMtSFt+JkK3gzG1SaCvck0SjJWLnPkebsXjRnFcclX/ydYs+KUpJ
+	 4cVdvcUMF8rVTctyLtxg4z83YPCHX/LCJsPfW2J49ziLGVRSmDE5OOcNXfjH521X7Ng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=g4NSegjj;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD3B606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBD3B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7B5606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7B5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHqx4m9+
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67da564d9f2so14150645d50.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:34:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796070856; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rL+D4nkLLW3s4t9pqsXlvkqZpmuzAUk31A73eszXvkQC219NyL7grTw+advUSpDims
-         XLTDOU+wctvNTAaSGlGFR98FHc0XbH/XGkE4021T6p9sx8OtiNqDguFqOjoJe/U72NpU
-         uatNcpgsVMD73YU43BlsM5Ir2mqJkmyliMuLxTIV2KjKrYLgwCWf3ZRr0ckei0TUypAI
-         y/lPJIIynP4fObWGjLy1rPMCpLFrHbZcaHdyKsyeKQcYlWqvvBH36C9vRlhqG/ivClpN
-         WX/0FfKLseGJqrxXJtQ87hnqCTKZtwK5H1I7q8UtRHtfuFH4PaX82lCqo0D1zDzr6bXk
-         e+5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-        fh=ktHTXr9DVnmbCmP5UoGfCropt48h8N1MEUsXyqxuGRs=;
-        b=qJwxh6adbzYcAbV0DuNHuq1QOvjNDpnXeUA8lOvuQlbQ+xuEpSxLIFRr5O5eYtJqtF
-         szzKD5sQ2YgoVqCBtvenxnHdMEp27IZcAEoVRZPOVYNInNpbfxCdYDNE8eFjjdHVcKoB
-         ntuQLVd0Y//cPXWgSMZSrqzKpAQFLQhIqLwdXqdKKitEB6YxDCbkLyTy+S7oBfFw122B
-         OhXXZBc1Gu33LHUSlS4nXt8SCQvayntM7yFuAXSKf4lrHxPAAtyUmHC5Nd+GdrL8Qy96
-         47aqTAQxxSDvIEHguHiRUgHP1KkNto5QQjoKGnPcEt2bfvpaz3JjYNqannVKz9ygR99h
-         hU1g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796070856; x=1796675656; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-        b=VHqx4m9+mu63L/gNFhJ3XqykZ84rdjH9nJR8npwSz7MbnanxU553mtZYQl/xkXYFld
-         kF5h/z3YAUtjQP9Q/H2vRU6c/Gb62vaXEzAv6F0U6GY8qxffYDxRY3py1Z2xhUYCAYsC
-         eEwd7cTJkT7iYQUjX8SNSg5PjuvCwRtYxQNMp/NthqqpRcuPbaozr7vxYHWD7DbWqSis
-         rigieELGRruzviJMuumPDkPcmMO7jqNUuqLFV74u9W/i73IBSQFKNZk3o6gvK38oje9/
-         i0gHg8SFQMDZl6ri0yXPa5y+31TKzNir9IsaKppM2Ysky+ADuoWUAj9oFVgHpu2pgixx
-         AZXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796070856; x=1796675656;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
-        b=Amsx62r4dnYfARTCepGtzHbg7OeiihqI1WoLTOJjNdbH4ekSdPlZ2W1S85AHt+BaEk
-         z5q0OWgC1nBdnEM9KtbbABxQYa26Qhu57tZY2QZ22vsk7zkCJEXfx1s2bq+WVKX6W4uC
-         TbDgbS+JRGamUfRyCQvhMtTBnwI7vDtwkmugM6feIrOBRHSWDny/w6N3nEqPSxzH1K4Z
-         OCOqWbf5gO8npBea9Mkwd4twxB/rhOpxVGxExFgWCMHMfdvCOFkRUKOD/ALa2txa7O4r
-         VjUySbFeux/t4O9MAtMWkSZCYfEXtcrkJpGJBkyw7HZjZ+cbTaxp7p7NxcS7QIoTSBTC
-         d1OQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNaHZIKiQCKprYF53lzpbcVGOQvSla4xWTkOidnnGhylUEtoz55Ovu/C4wu58ZVsGDW5IyzCjjCOVJkhM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gXgWXsIcfRvpR5aMKPKaESgPeng6Y4bQSWowdkXF6kilLZ0BL
-	gqXM/ZC/A0gtfm+oKr8PmsdnUCCmF0Nm0q8X7yFUyvjBzg/sao2eDrLOsCRHPC9rgeobx491TgQ
-	lPEYrrcuQEkbTBKX3DhGNHAjKO3jxGvY=
-X-Gm-Gg: AZFdTZcOU9Dm9qJcbGYrtgBwz1q5W7c9KtE3VatLrxwRoySST/MaoQ1NTMJVjktFZVz
-	5qNLzjGQcK2lQGdyZV772UCVLIc9FWVhoAi23Jzje2aPh+bezDtverNmNsTcdriGvWM/GsgPDwI
-	npxbcjQFartESoPZzU7zCD8xOUfEM/s/zToIZebkbwHdc5o6fmvPcUIm93G11xn/NGeIAwA2IvL
-	t7LYPXTu6u2A6Ew1ZBcR6pjQc6WTCsMHTiN6XKtYNXUuQuewtgW8cKGkRx6QZH7BBCF/VS6CnYD
-	u2VH3+oZrEoJ7eA1MUFRJd8xYaBM8THfFdiI2Bu8NqzF5vlq+Afx27asVklubE6O0RPw8hCaKKV
-	q+ctCVnAJMtKsE+TOmflzIeyUuFug6fzDPAIKqgCgTZV9EbGr4H19fyGD8qeHMtkBJhU=
-X-Received: by 2002:a05:690e:4511:20b0:671:26c4:3ac6 with SMTP id
- 956f58d0204a3-67df43fbb7fmr10043610d50.37.1796070855473; Mon, 30 Nov 2026
- 12:34:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=g4NSegjj
+Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0CEB2160C27;
+	Mon, 30 Nov 2026 20:34:59 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 9461819;
+	Mon, 30 Nov 2026 20:34:47 +0000 (UTC)
+Date: Mon, 30 Nov 2026 15:34:46 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Andy Lutomirski" <luto@kernel.org>
+Cc: "Valentin Schneider" <vschneid@redhat.com>, "Linux Kernel Mailing List"
+ <linux-kernel@vger.kernel.org>, linux-mm@kvack.org, "the arch/x86
+ maintainers" <x86@kernel.org>, "Thomas Gleixner" <tglx@linutronix.de>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave
+ Hansen" <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>, "Arnaldo Carvalho de Melo"
+ <acme@kernel.org>, "Josh Poimboeuf" <jpoimboe@kernel.org>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Arnd Bergmann" <arnd@arndb.de>, "Frederic
+ Weisbecker" <frederic@kernel.org>, "Paul E. McKenney" <paulmck@kernel.org>,
+ "Jason Baron" <jbaron@akamai.com>, "Ard Biesheuvel" <ardb@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>, "David S. Miller"
+ <davem@davemloft.net>, "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
+ "Joel Fernandes" <joelagnelf@nvidia.com>, "Josh Triplett"
+ <josh@joshtriplett.org>, "Boqun Feng" <boqun.feng@gmail.com>, "Uladzislau
+ Rezki" <urezki@gmail.com>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Mel Gorman" <mgorman@suse.de>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Masahiro Yamada"
+ <masahiroy@kernel.org>, "Han Shen" <shenhan@google.com>, "Rik van Riel"
+ <riel@surriel.com>, "Jann Horn" <jannh@google.com>, "Dan Carpenter"
+ <dan.carpenter@linaro.org>, "Oleg Nesterov" <oleg@redhat.com>, "Juri Lelli"
+ <juri.lelli@redhat.com>, "Clark Williams" <williams@redhat.com>, "Tomas
+ Glozar" <tglozar@redhat.com>, "Yair Podemsky" <ypodemsk@redhat.com>,
+ "Marcelo Tosatti" <mtosatti@redhat.com>, "Daniel Wagner" <dwagner@suse.de>,
+ "Petr Tesarik" <ptesarik@suse.com>, "Shrikanth Hegde"
+ <sshegde@linux.ibm.com>, "Dan Beimborn" <Dan.Beimborn@qube-rt.com>, "Pak
+ Hung Vincent Chiu" <pak-hung.chiu@qube-rt.com>
+Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
+Message-ID: <20261130153446.56d07d33@gandalf.local.home>
+In-Reply-To: <0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+	<0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,94 +84,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127101915.1348807-1-a.s.protopopov@gmail.com> <20261130195911.GA249424@bhelgaas>
-In-Reply-To: <20261130195911.GA249424@bhelgaas>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Mon, 30 Nov 2026 21:34:00 +0100
-X-Gm-Features: Aa3M54oRN6C0kjcWE1hHFLcYho2QDWANRvgyKxHbUdUEY51_KpbVLyyjtURDuAY
-Message-ID: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
-Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Rob Herring <robh@kernel.org>, Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>, 
-	Ye Zhang <ye.zhang@rock-chips.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 8n1h6831ht999yj54jzkm3373x6azn4p
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 9461819
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+L4LcGHOTgyJP+wuzFwiWbz/Ia++H+W8I=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=j0bXZYLsJmLCKmLEoLChpO4hQnCkxEOpeUb86ZqK5lQ=; b=g4NSegjjEB83/Ny6YaKlNCqoqa6C5iTHlnNaxqBUPwrnFC3wyDnUGY3IiZ4vF+d04Z7vPOsB09F5uwF3BWeooO4LAkI8D218zoS72GOqnIAQVX3oM5ukL7muhEsUrb8K1vQ5u/KbIRdRm6o693cD5qu/u1I6UYgiopdayMO+1Uw=
+X-HE-Tag: 1796070887-364361
+X-HE-Meta: U2FsdGVkX1/6Igtevuj8pPuDciLV+QsvqFBu5/Oqcuhd7nacdT68It8NNARzF5ZkJHYGUt63VKwdseFf6vl+ZAh84NQGyEWjxPpNCaRxVYF50ORnVu7A4Tmh1nqaZL+g99H7EYSYO4Ob21jFA/yqQrRDA/fmYg9aN5+wSVsYtlXNqhRaJdaplr+8Z7TFAFJfU2Hdg9TV5Fkxh3Y8xfaJXRrDK+Fuzry3Hq41vAyMP4maglHIYpC99+FkKG9Epn+rrWGdmyR0u9GQZCa/wecekG7IBBhoEIgewnN+hQlQPqvN1nMUXZYSuW2J9sYOY6cRvmIvrQCDrlsCRFwihOBF+4Wf3GV59scf
 
-On Mon, Nov 30, 2026 at 8:59=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org> =
-wrote:
->
-> [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
->
-> On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
-> > The syscon_regmap_lookup_by_phandle_optional() function returns NULL
-> > only when the property is missing (-ENODEV). On other errors it returns
-> > an error pointer. The j721e_pcie_ctrl_init() function checks only for
-> > NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
-> > which uses it as a regmap. Propagate the error instead.
->
-> "Properly" in the subject is a noise word that takes up space without
-> adding much value.
+On Mon, 30 Nov 2026 11:55:11 -0800
+"Andy Lutomirski" <luto@kernel.org> wrote:
 
-Yes, thanks, not needed.
-
-> IIUC this avoids issues like a kernel oops when using an error pointer
-> (-EINVAL, etc) as a regmap pointer.
-
-I will add this to the commit description.
-
-> There are only five callers of syscon_regmap_lookup_by_phandle_optional()
-> in the tree.  wpcm_fiu_probe() looks right
-
-Actually, I think it also stores an error and later dereferences it in
-similar way. Probably should be something like
-
-fiu->shm_regmap =3D
-syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm");
-+          if (IS_ERR(fiu->shm_regmap))
-+                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap),
-+                                       "Failed to look up the SHM syscon\n=
-");
-
-> and you're fixing this one.
->
-> The other three are in drivers/pinctrl/pinctrl-rockchip.c, which looks
-> kind of suspicious, or at least too complicated to verify at a glance.
-
-Yes, 2 of 3 look buggy. Should I send fixes for all of them?
-
-> These were added by:
->
->   63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
->   dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
->
-> > Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-a=
-cspcie-proxy-ctrl" exists")
-> > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> > ---
+> On Fri, Nov 27, 2026, at 12:12 PM, Valentin Schneider wrote:
+> > Christmas comes early this year, here's v10!
+> >  
+> 
+> > Approach
+> > ========
 > >
-> > (Accidentally bumped into this while working on BPF stuff.)
-> >
-> >  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
-> >  1 file changed, 2 insertions(+)
-> >
-> > diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/c=
-ontroller/cadence/pci-j721e.c
-> > index 822602836b12..fdae51e368e0 100644
-> > --- a/drivers/pci/controller/cadence/pci-j721e.c
-> > +++ b/drivers/pci/controller/cadence/pci-j721e.c
-> > @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *=
-pcie)
-> >                                               "ti,syscon-acspcie-proxy-=
-ctrl");
-> >       if (!syscon)
-> >               return 0;
-> > +     if (IS_ERR(syscon))
-> > +             return PTR_ERR(syscon);
-> >
-> >       return j721e_enable_acspcie_refclk(pcie, syscon);
-> >  }
+> > The heart of this series is the thought that while we cannot remove NOHZ_FULL
+> > CPUs from the list of CPUs targeted by these IPIs, they may not have to execute
+> > the callbacks immediately. Anything that only affects kernelspace can wait
+> > until the next user->kernel transition, providing it can be executed "early
+> > enough" in the entry code as a postponed operation.  
+> 
+> So I had a thought a while ago that I called "exact CT" (exact connection
+> tracing).  Basically the idea was to promote CT from a
+> sort-of-specialized realtime/nohz feature to a core part of the entry and
+> exit path.  I probably sent some emails about it.  The complexity (aside
+> from rearranging a bunch of code) sort of boils down to needing a kind of
+> unfortunate full barrier, and it goes like this:
+> 
+> transition to user mode / quiescent:
+> 
+> we set a percpu [0] quiescent flag saying "I promise that I'm on my way
+> to userspace [1], and I will not access problematic mappings or rely on
+> RCU (or, with your idea) run deferred-pokable code until I transition
+> back".  We need accesses that logically predate this to be logically
+> synchronized with anything remote that reads this flag, so we make it a
+> release.  No big deal, I think.
+> 
+> transition back from user mode / quiescent:
+> 
+> This one is far trickier.  We're going to clear the flag.  But a remote
+> CPU needs to be able to observe that the flag is clear and therefore not
+> IPI us, which (on every architecture I'm familiar) requires smp_mb() or
+> the equivalent.
+
+Note, at least in our use case (and perhaps others), we do not need an
+"exact" moment for not bothering NO_HZ full after it enters user space.
+Heck, RCU needs a few ticks before it will stop bothering a NO_HZ CPU.
+
+Could we take advantage of that? That is, we do not use smp_mb() until a
+NO_HZ full CPU is fully registered after some time running in user space
+(perhaps way for a RCU synchronization period?). Once a CPU has fully
+registered that a task is running in NO_HZ full, then we can start doing
+more invasive memory synchronizations from other CPUs when it needs to send
+an IPI to this one.
+
+As NO_HZ tasks tend to not want to ever go into the kernel, we do not care
+if it is expensive when that task returns back from user space.
+
+> 
+> So I think we clear the quiescent flag and then read the "did anything
+> happen that we need to handle bit".  This could literally be a write,
+> smp_mb(), read, or it could be a CAS (and I haven't really contemplated
+> whether it needs to be a sequentially consistent CAS on architectures
+> (not x86) where this is a real distinction).
+> 
+> And here's why I'm bringing this up.  The unquiesce sequence is kind of
+> expensive (tens of cycles! we used to care about this on syscall
+> return!), but maybe it solves your problem too.  After all, a deferred
+> TLB flush looks a lot like a deferred serializing operation, and those
+> two look at least a little bit like a remote CPU relying on us being
+> RCU-quiescent. (Okay, RCU really is different, since we probably want to
+> increment a *count* of quiescence too, but I think this can be made to
+> fit in.)
+> 
+> And one thing I hate about the current context tracking is that it's sort
+> of glued on and RCU-specific instead of being a real part of the
+> entry/exit sequence.  But maybe it's actually time to change this.
+
++1
+
+> 
+> I call my idea "exact" context tracking specifically because I think this
+> stuff should change:
+> 
+> void noinstr __ct_user_enter(enum ctx_state state)
+> {
+>         struct context_tracking *ct = this_cpu_ptr(&context_tracking);
+>         lockdep_assert_irqs_disabled();
+> 
+>         /* Kernel threads aren't supposed to go to userspace */
+>         WARN_ON_ONCE(!current->mm);
+> 
+>         ^^^^^ excuse me, what is this doing here?
+> 
+>         if (!context_tracking_recursion_enter())
+>                 return;
+> 
+>        ^^^^^^ the x86 and generic code do not have recursion confusion
+> any more
+> 
+>         if (__ct_state() != state) {
+> 
+> 
+>        ^^^^^ the state transition really should be a foregone conclusion
+> 
+>                 if (ct->active) {
+> 
+> In the bad old days of the entry/exit code, we had lots of code paths
+> that didn't really know the state that they were transitioning *from*.
+> These days we keep extremely careful track of exactly what's going on,
+> but CT never got updated.
+
+Looks like this code could use some TLC!
+
+> 
+> 
+> I would be absolutely delighted to help review this if you write it :)
+> 
+> 
+> [0] We have a weird tradition of actually using per-task flags on the
+> current task for this kind of thing.  This particular use case might
+> require either annoying remote acquisitions of the rq lock or actually
+> using a percpu flag.
+
+This should most definitely be per-cpu flags and not rely on tasks
+themselves.
+
+-- Steve
+
+
+> 
+> [1] There's nothing wrong with aborting the transition as long as we
+> still do the reverse transition.
+
