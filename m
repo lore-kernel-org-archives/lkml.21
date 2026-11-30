@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054665;
-	b=E6gBKRUejEiuTF7XVnPandOZhZ1VzJsc02qVM/qMlz4u7HibjUqtHzrN9oCQX715GOl0
-	 4pquABFAwv5XOaLu8RhG9BpsZWeEEO5mPDwd8hiulo12HprcZFAAcI0a96xse/2b2r7jl
-	 W8EpQCq95a7JgvBlBolbzDbrVz87dJQk7Kb6Dy9p8yRgDcsXDVByHlrSZLcUNNozbhIw2
-	 R/W2y8VzQgItaAC+SJ3jqnJ0SCpwfQApkal2h+1Ys/k+k98OjSgkn3UmPiQr/gXKwOHqg
-	 /tK8dIL4tkI4pm0dSa/u/+U/7TOlqE9TlrHJkjQ9J8OU4KhwjEUgP59cEaLvgg1M9ag==
+	t=1796054678;
+	b=XNmzBMdTRVZED5NrMw8i1DIrDu7vV94RVi1ago1mat+0QL2MaeG4F+6V6NUnOXwe8PlS
+	 X2N/F4lryqpzWh+wpRdm7SQadt418PavNflcLJt9fj4Eil1hp8osKqLHj3wLPQaX870Oj
+	 /5TDpQ0OoLbdvf0MeDADqsq8dCGZVOuZrD2Gv3AFBqDWlJugX8cueejFh8T8zOGU4fG+4
+	 J9+BrbW1IPL+yLMOLH18yku9kIc4kje2k/O4EKyvN9kr2+E/LEzDRn5VY5zvRWa3Fpykl
+	 X9L5xATTv0eVIVD6NxpKswtHAg+cBfPaImcFsudys7mctBLoxdOCG/gNNZKs+0kpnhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054665;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=C5WYNl0EDHOJg29mXEUT2KlGz9WDOH7fadVaqmqBRb4=;
-	b=V3jy/0slXRveIYXi6u5unWDi5c8Pm3XRlOnDPSofo9cbJvya0zCZoq9xD2b8QetjvK18
-	 i5wzgh0gdv4Gjn0WPCs9Dx9L8MnAnkj3/CKg7E+8UEDTxGXz6aZMLE+1u/xmi+TkkmWee
-	 k+kxNHYEqzWxKP2IvwmJU77Ftjo6eto0uABgwCI1kE/Dwmp7/MQpUj6buLZCndl+M2gzj
-	 iSDN2ILXgw36Xj9dYirSpCU/69OyOFcTLpkYY+3S6pDHJXG2kPZ4mXMrvfTlS7NdH+HWs
-	 QIvT04UflcbkOXPARrVfi7HIJ33Thi4AE3IKEL9HmCi10o/grRJINreLl3oDMmisOsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054678;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=KcKzVnz70p4P1A5puDuD1ROQz5Utf5Gd4ANiXs0QCXM=;
+	b=QF+2mtPPvEBftJ1ru078g43vOvivk3Wym9ABGvT+ImBdZoP1qkgkr8FV13gPa13CtiBV
+	 CnD3iizHbnhaZ7jUW7yjke3DdYK2+8Ek5fVxWsMdJh9z18IXwAF3ciWk3DOQjvjrCESDv
+	 yxpouAl2QZFiGDhYHypMoIjtNoJ1A20kouZV/BeX93Jra6v5vA4QD51g5o+HcVfVRkF0w
+	 enYMJglJr6/DjwhBiwOaq2qSJ/rCFoUya6b9ySUsg8GM0DYhN5QXXwd/vbdBNl3cKowCY
+	 U72rGAaRPPHhC1nD/iCw5buQVz11/DymmrFR6pFlz8TG1hkdMo/ArVuREAh2Xtfg+fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLDSVISK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J4Cp8w5N;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 096F3606A33F;
-	Mon, 30 Nov 2026 16:04:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B92606A31C;
+	Mon, 30 Nov 2026 16:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B92606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLDSVISK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1BBA01F000C1;
-	Mon, 30 Nov 2026 16:04:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054664;
-	bh=C5WYNl0EDHOJg29mXEUT2KlGz9WDOH7fadVaqmqBRb4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QLDSVISK5GGvHKJUz4IboaoNHBudMz+8NmnfCk+b2MuLqkDBmg4TEJrAwbPe3zWqu
-	 0UlMgN1eAq+dTcanZzNLYhIwhLTdY4JRElO4bEMT5kzbBjqccFOtSHI52Tpk6Lb41b
-	 pdl0hv7fizyNOh4IdwH6PMiQL42EBD47oRNoexY3ujn7PEXlwkOAQj1YspPY8Mr01w
-	 UDkLruGbgF2nWAtLlbGMRfPgz6N5hWLUQRnlc2r5Fv9/cz4qLHaQzoGKQAW27jrwMQ
-	 le9jRYywc/ycWHJSgfu8VVECjEA3Xl7hm9t6aU+F8RMYAtbEuFKZYTn9Kk8gurJl9D
-	 a9t30arojL/Ow==
-Date: Mon, 30 Nov 2026 17:04:22 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: keguang.zhang@gmail.com
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
- validation
-Message-ID: <aw2eaS0sHEKINIhJ@monoceros>
-References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
- <20260920-pwm-loongson-fix-v4-3-41b36b3c6497@gmail.com>
- <aw2cpsSG3p0uCsL4@monoceros>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J4Cp8w5N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796054677; x=1827590677;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KcKzVnz70p4P1A5puDuD1ROQz5Utf5Gd4ANiXs0QCXM=;
+  b=J4Cp8w5NUp6WbF4OF0GJo5LI19TonexxivFPnhW9Nj3TO9/u0AbE4WfU
+   QUyyOjqgoTsPLLJ5W94ELbZ/El1BaXoMc6WFIJDdbXQPVByjzHGkSuuZ0
+   ZNMOwDYe5sCwvV8tamcV8PuCtg7FvKUsvfagkRZ49JK3wAniCDUHSvtBj
+   uF34/UDhBEjzR13OuWmlCpUj9fmkiH2GAjt1aYGu13JKxc6yG0kh7jggl
+   Ws6TfN0mUCH00lDtApZt+Jjymqs8+mrB0ThigN90kZRBfgKmePBKRCDB8
+   3nFYza2f7Zrc1yxeJkiC2LbJ0ECuLaHIHgQO5r9nXib2CXMTOETXheQBW
+   w==;
+X-CSE-ConnectionGUID: 0YOMsnqoQzmqCd6CJi1FKw==
+X-CSE-MsgGUID: JjyFUi2hRiaUjdWdmetDrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4743276"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4743276"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:04:37 -0800
+X-CSE-ConnectionGUID: 0Y6/ya1RQZidXXTepRSW2w==
+X-CSE-MsgGUID: 0B16iPhOSRuUYWL8TaLnKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13479248"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:04:34 -0800
+Date: Mon, 30 Nov 2026 18:04:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: "Nagavarapu, Dileep Kumar" <dnagavar@amd.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Conall O'Griofa <conall.ogriofa@amd.com>, linux-iio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	git@amd.com, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+Subject: Re: [PATCH v5 14/16] iio: adc: xilinx-xadc: Split driver into core
+ and platform files
+Message-ID: <aw2ekBzaSYsI7ZZW@ashevche-desk.local>
+References: <20261110050201.1850399-1-dileepkumar.nagavarapu@amd.com>
+ <20261110050201.1850399-15-dileepkumar.nagavarapu@amd.com>
+ <avNGcpcemoeE3J7O@ashevche-desk.local>
+ <42949fe9-b336-40e7-8a8e-43f6d24da9bc@amd.com>
+ <awVzDqxuwsOjoFCi@ashevche-desk.local>
+ <f7273b47-0835-4afb-9e45-ddf729f05b8e@amd.com>
+ <awXDzR6tSPHh64SZ@ashevche-desk.local>
+ <20261129000410.40db836b@jic23-hlaptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,43 +92,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7lbsuym24kghje4o"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw2cpsSG3p0uCsL4@monoceros>
+In-Reply-To: <20261129000410.40db836b@jic23-hlaptop>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+
+On Sun, Nov 29, 2026 at 12:04:10AM +0000, Jonathan Cameron wrote:
+> On Tue, 24 Nov 2026 19:05:17 +0200
+> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > On Tue, Nov 24, 2026 at 10:23:29PM +0530, Nagavarapu, Dileep Kumar wrote:
+> > > On 11/24/2026 4:50 PM, Andy Shevchenko wrote:  
+> > > > On Tue, Nov 24, 2026 at 04:33:59PM +0530, Nagavarapu, Dileep Kumar wrote:  
+> > > > > On 11/10/2026 9:59 PM, Andy Shevchenko wrote:  
+
+...
+
+> > > > > If I remove the 10% similarity threshold from the command,  
+> > > > 
+> > > > 10% is way too low threshold!  
+> > > 
+> > > Is it OK to use `-M -C --histogram` (default thresholds) instead?  
+> > 
+> > Yes.
+> 
+> No.  This makes it very difficult to see what is actually moving.
+> 
+> I found the result to be near unreviewable in patch form. I want to
+> see stuff disappear from one file and appear in another and -C destroys that.
+> So please don't use -C. 
+
+Hmm... My assumption was that -C with the default threshold in this case won't
+show anything as copied.
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
---7lbsuym24kghje4o
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
- validation
-MIME-Version: 1.0
-
-On Mon, Nov 30, 2026 at 05:03:38PM +0100, Uwe Kleine-K=F6nig wrote:
-> Also I wonder if the RST bit should be used when modifying the period
-> (or how the hardware behaves if the internal counter is already higher
-> than the newly configured period).
-
-Ah, that's patch 2, never mind.
-
-Best regards
-Uwe
-
---7lbsuym24kghje4o
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNnoQACgkQj4D7WH0S
-/k7kzQgAtKvbdunUyRlo9FOPT+h+d1kS6k1Cs1EU+CkbUwz5Z9QSsk1V5r7cWXrq
-p3tJOvIw62Zte7vrOazrhEZUqB2uS2OzuvT1r2/rc1czwyYOnNvtnIlZCxFHF5IE
-zjrVxjQis/tGS9OhNxzHlZQOYWnAjnm3y9aJUKKrGNDaqmuQlMvA4aTS7LDjKtGj
-2/cXyyqD4WyuKBBYGZbeObaYbjxJCN2CM+xq9pSB7fefVchur0D6e3qFwgH7gosI
-IhVedIU7UNF+wRQBB7HLjQwzldPrtAL+ADbj53Fh/4mJxXuu+aEEQCNf3EW/4Z3M
-hLYwOO8e4Sv++BjTd1Mmzu4ho9KZJA==
-=8dl9
------END PGP SIGNATURE-----
-
---7lbsuym24kghje4o--
