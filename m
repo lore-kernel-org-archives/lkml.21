@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018302;
-	b=PiHTi/j+KGpi/l+YR8kHhrrDC7crMhNKiVvvYeWJ+ewd1ZqDywUCyJrzehsszyTy1Tx/
-	 mM86dQ3srdV24F664FXKgkSe+vY99z6y1e9Q3+4KC7htkLNr4S3oity+xThNFkHWSCNgO
-	 yD4ifiazWkOXoK5H406PXTvrvQpnsJsblknZ9q9COD0hThptMhb0nKg/fYFP6Ewrv4JOY
-	 QkD+mwFtuq/JnGWk4WCa6fx4Bp5gKqNSIGxlGP+snYZioC8oJLXK0X7/TaK8423T78eLl
-	 vXVtEMhW+5uF3vrZ/QahTkSAzn49S0giANSJN/1D8D8eU90iYxm+eweW2mNP9je3ITg==
+	t=1796018307;
+	b=eTJVE5eeB4+iMBl38Kj5z7cbnz33DIu6K0e93MfVuXrYy484Je9Qcl09adYo3GiVcZHE
+	 SpHEWMSzO8XRKLDa2JdTSC0kOR6zc4sryNPBe2ZqhturfaIg4E1C06+AVh6ITdnjqHkvj
+	 RMrzdbzH4yY5w4gknfvUi16ievhBiZduhL2USwl/GDKCamHGmoZ8p7V86wLOX5VX7l8U+
+	 04BtYnltHpCQna+4bemUs+wNr2yoG2a1W7ulJXHrcdwIWEwd4RSX0Q6xYs0BQgwdOY0ry
+	 VtfI73iu79RqiWs/9eLa7HglrlC2+hY0SBTFTpNpNEfCCoc774wtdyLu3MnU9EVvIMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018307;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=K1MJy6hpsvJnO3ZYPp++zsdaJS+a+ejxh3NTKTjHhdw=;
-	b=5p1v8xuu8pAHHRpi3eUApwPXSYgwvIRcsAEvOX9lhq+daLzeJRarTpOgeXGvcE6iB2+e
-	 sturgAN1EFrw8mPnQ9OQ3it7fn25dUoGAaONvLZh9WHhx7RA1g9IIlQJzNzRpHZA0ZODU
-	 ByqtMnBD4Tw6PBWwOpFNcty+h1eMhaZ8xthbox8kH+YR3TYaikahovHTCIoyVlGMjn0d5
-	 Oj4aJxk2sueANVjVMvZ+RRNyCjSz7oQltn+o+yOqLWn5pQxeOBcY13LIQUZINxCUf52eY
-	 6V1m/pHdJTU8Cw/U3G50tnF7tNFkoyf5Cdc+wq3W+sIRDAKwtkwDl/ad5w0zLC5T7EQ==
+	bh=FGw+GuWFY4q1fwKrolCVhW/WJE9ZxtYtJk0eTf7O0+c=;
+	b=N2zpCSHqd9WZ7oxT5RfVOsAZbiCJTyR3hE3LrMw379IRKIz4aGOL4VrI50fpSAX4iAUb
+	 03Fun+gAvrNu9/wt0zbAQN9pbSX3//pChVHS7HtFXuSRFjgA41N28s39MIesmlI9ND1Zq
+	 Klf9DC3Tt4dvcZVLSdFYhP/IYIh7pFe0rWpuOXsGYObqQp46r3ENg+PvENio0Zy4MNk26
+	 W5QAH+3Y/0d78K0DRe+Wi6+zVic3Zss1wuyyHjsjRsNw7sFoPPgWAreNBXfEI6Pzi2EFw
+	 5jRJGhILJ7dO4RPEBI+5bv95iv151m+qxhMGIuA7Vnq1xfAkZjI4c96P3YvVPgSpgJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=D8GliXci;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FZmbTYYZ;
+	arc=none smtp.remote-ip=209.85.215.226
+Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F93606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:58:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5F93606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F25606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:58:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58F25606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=D8GliXci
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso6155548a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:58:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FZmbTYYZ
+Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-cde1479f76fso5280106a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:58:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796018301; x=1796623101;
+        d=1e100.net; s=20260707; t=1796018307; x=1796623107;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K1MJy6hpsvJnO3ZYPp++zsdaJS+a+ejxh3NTKTjHhdw=;
-        b=0zycD/VxyVaTTr27bd5XqGvN16ZcsWzXwQI25aBGMgPv8qkpDGLcdhxOdz9VFKWdV+
-         uputlBoKaJ7nLoO+jAsb2rXWSsAdzjDyvZsnASCwFMkCYRbUtjyxEsJn3o/hbiOQUdGB
-         jBxSEjkbFMd5C4FNF7/W4puuDN83vm6F8isw5cUvV6t/kvmMiHdpORu5WwbBkRqgtOl/
-         z8Q4P/W/KMI0VNR4Gh2AgLmm6BRGilq/Ztabi1cEZfIGRYeaUh6YlKewDflxPvRHDhJa
-         ItOCs9I+AhXcaJ6Gaj75bpnc1N8hWh1GnclVaNNCo+GgGXOsI90+5H6qsuFVc4D/o/Fy
-         hwCg==
-X-Forwarded-Encrypted: i=1; AL+hErH70iSqyVdatNwzNlq6X647cYvcYX+xbpPY22u+/a8DGTp7iYbIE2iAFIgmH1Lz53BtOhd8ueYLvdfAMhc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MZzXTNQFQNoj5EXB4OM/6LQaTwLfKfpJeSglAiqYGx8ZfSDjr
-	7TTQG8p5mKS5xq1E3sp/EsKFF19OuOTnqtplJ1dV7wKfZXB6xDDVhCOsJR3QsQ/S3Ma9lFiLqc7
-	TB6S5kQDUtlrfcqnht98VEt1jwM8GqF9FB6ba9egff1LH3jdydKheLAQnye4AfrXyvpDRhldXZn
-	/dOn4RuqknEzTqnXg0QXy6pN/7BQkJtR9Uk/0YDw87yMk1EvbkePm/QFNdF6qt+nXQETDzPnIMz
-	VFc1lNVLOdJ7KmPFA==
-X-Gm-Gg: AZFdTZeP3u2+it8kEN1gEZ4YuGMzB7Rm+coOX8z6kztQAHbqaiG6eqcykLEddaopyBG
-	I0vpoKyLKoT0Sni5J/c+K0XyEHhFctPuX4BtsMpBiMJKn+SXLAvRheTygbHacApahZkQCg9vOTG
-	ewoghXvUGtFHhEx8og/Pahaf0F4DGDRCVpk8zOg6MMvW7+D9qlSbdwMLH9B6JsJeKrioqtTEooa
-	iJzvUeGNvj0902qGgCNsfg7rHNeJBCls1V1g8Nv/5h4e5qVdCo8WasD3xXtsN3hy8beKq0ANoD6
-	ZkLCJpB/zQDgpJ7tItvMbaqPLdVChOHy6xIYuV3PEZajonylGtlni6dWbzXTpg38zAem0tdLQiC
-	ucwvGEXvPchpXbDuFDqOuMAB7R8AInO1yiWzIFi/droPWy6mpSsLGoNcMX61yxOV9q3Qxv5kK3K
-	ZbnHH0zxwZ7muGbBjcEQubX2M5dTpnNb1XEQ==
-X-Received: by 2002:a17:90b:5109:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b41c95ce8amr33210231a91.57.1796018301021;
-        Sun, 29 Nov 2026 21:58:21 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b4ddf8baaesm11810677a91.4.2026.11.29.21.58.20
+        bh=FGw+GuWFY4q1fwKrolCVhW/WJE9ZxtYtJk0eTf7O0+c=;
+        b=bj5UDYgjxXzxONxLY3ZZTJNsH3s/s8a+mmx2iPVbUqn+WLLrLVvKXvHvSMx3YVw1Pf
+         X6EiHnqfLTOTdCjziTZwW6v22t6zK8w4mm2S4qrv5SnBg9zKJo+s3SNCjvLtc2Z/FOqY
+         tgXwiS/1uYxCI/+SeNqjFoOJraZYww3je9C9Fiv3U/EuL9Q7MZG8O28iOSMRx4cHAxES
+         +rEnpR3ONeSkZ3ocDwzFt1yJcmA3Hl1I7IO408YPxL5pnHE6OFvJCkp9H2yx8g58UNLD
+         cChs17vrjwkHIkD3gRENgQiUe1a6T22jSHNT5F6v3rMGp6A/2/flHiv+kjeyV++TXR/E
+         VfgA==
+X-Forwarded-Encrypted: i=1; AL+hErFJR+m1Af7VqOccG0tInLVrvuU2qCwgtBl49GOajOWv09XnEbuKC0RH4QtYdWm5ADVWom5ZTLvX/WK2O/s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UnRqsDZkMb23tszWyBtqsfjTll07EB4v78Lhi7pzlOIB9cJq3
+	Lvnr0Y4eY/1Qj7iXiHnzvQ7wPTwB7Q6UhnKHBwUlrfcD7t/QQ+lLuYry0+SlTL3Z0+5iGBn/4yG
+	sNRNJ8BJYwJP5r6oQR4JYzC2H0eZ/JI6NmTGbK+8UG2eyYnCaPUfhsrbd2kSmtsVD0Sg0iEgdcY
+	yfBbkrJl90QbDm8Um1tQKFxX6JdUzdqRHfenL8B+rORUduF8eAFNvy6q2JN7Ox75RMU6PRQpZe+
+	J7K0NDuyPLwA/yxQw==
+X-Gm-Gg: AZFdTZdJw0ovt3BMq0hUFrXvQKDSa+Y72Rz8S0dY4Ce6/J+JeVSS8R0B++NWdXNle43
+	AYLVid+5IYjuUHulATJ4KW/yDVeR37b5yFK8STtYuT1zLsVZ5CZGbyThAv+bFzsDHoZgtsDlpCB
+	QsTnxeInNlq0tmA0qaauAhmE0Mryhnda4LufeebKcqUXU4be1NB2blpg7um00AF7MuUCEILxmuK
+	JSkHk2LmC6Rc+BDPEwnuBEGiVsUhDwLm5CJvNf/YlV9dLFYiaPXysyODqkBPv8yq+fRhjWJVIEw
+	XuCU8zRnrBZlClPCacakFMoxL/7UiIemst/GR/9YNxTT5EEVtxbSGVaADLmDXo2ZjTACTtZJd5h
+	up9PQsUpKCH+dI5bBgSWzJ8DprJUX+8Gb4hmZlEIrwds3zsUkjpn4YXd+UmOyLjNkNWdzINKQ87
+	UGACsIk/9X7AmySzX4jEy2MEYRmBBX5gwwqveO
+X-Received: by 2002:a17:90b:4ac5:b0:3ad:b7d1:8631 with SMTP id 98e67ed59e1d1-3b41c8d95cfmr33532946a91.17.1796018306720;
+        Sun, 29 Nov 2026 21:58:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ff51aa0sm9270317a91.2.2026.11.29.21.58.25
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 21:58:21 -0800 (PST)
+        Sun, 29 Nov 2026 21:58:26 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso10039789eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:58:20 -0800 (PST)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b597143a81so913129c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:58:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796018299; x=1796623099; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796018305; x=1796623105; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K1MJy6hpsvJnO3ZYPp++zsdaJS+a+ejxh3NTKTjHhdw=;
-        b=D8GliXcigk6B4Rfxz+yYTyDSsLfw2JVrc7D90diN8iTTl4S+mJrHkGDGo7vILgFAyv
-         +tAMw4WsAj8K4GvQ6ZegMeodbdVABi0tRu13cyMeI9uyv0IpGpJCYz2f9tJqcnpCCMz+
-         8Uj4zkPHqGsMMUXZxDB394YP3P0VLUM/NAZ5w=
-X-Forwarded-Encrypted: i=1; AL+hErH5r59fMMrfmnAIpviehHinxoY8L55KX6MzOq9iDEO1K1nJYBB7Or44YwKCX8lXLZwF2WeDScqUip6+gNw=@vger.kernel.org
-X-Received: by 2002:a05:701a:8148:20b0:1b5:227:7d1f with SMTP id a92af1059eb24-1b55689eac0mr30770332c88.11.1796018298940;
-        Sun, 29 Nov 2026 21:58:18 -0800 (PST)
-X-Received: by 2002:a05:701a:8148:20b0:1b5:227:7d1f with SMTP id a92af1059eb24-1b55689eac0mr30770304c88.11.1796018298175;
-        Sun, 29 Nov 2026 21:58:18 -0800 (PST)
+        bh=FGw+GuWFY4q1fwKrolCVhW/WJE9ZxtYtJk0eTf7O0+c=;
+        b=FZmbTYYZykPTvToTPRgLjgOBveAeq9UkYpC3gWe7xeRQhlQ8BPOU7KrCTUKwjPZdyo
+         7rjE64Jbo15ePt2ICPOshpOrWxxZ9rgy7rDXRVRNl8IXSJXyelJ0RWcK6eiKg3nRvZvT
+         8itRxxooy2CcO0sg5TfbQkl6WG5QZ2f4qsesc=
+X-Forwarded-Encrypted: i=1; AL+hErFp/AQ8rAVZHCTvmDmond9WQxFqbSl/AnVqH2HCzDP/oaoRgcM/Wn62pJTKnD2s1MMsxr3nbNbw9U5FuBw=@vger.kernel.org
+X-Received: by 2002:a05:7022:b043:10b0:1b2:471f:c4c with SMTP id a92af1059eb24-1b5568ce1f3mr32950855c88.19.1796018304521;
+        Sun, 29 Nov 2026 21:58:24 -0800 (PST)
+X-Received: by 2002:a05:7022:b043:10b0:1b2:471f:c4c with SMTP id a92af1059eb24-1b5568ce1f3mr32950834c88.19.1796018303914;
+        Sun, 29 Nov 2026 21:58:23 -0800 (PST)
 Received: from H5-S1 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm111911159c88.14.2026.11.29.21.58.12
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm111911159c88.14.2026.11.29.21.58.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:58:17 -0800 (PST)
+        Sun, 29 Nov 2026 21:58:23 -0800 (PST)
 From: Vikas Gupta <vikas.gupta@broadcom.com>
 To: davem@davemloft.net,
 	edumazet@google.com,
@@ -109,9 +109,9 @@ Cc: netdev@vger.kernel.org,
 	dharmender.garg@broadcom.com,
 	ajit.khaparde@broadcom.com,
 	Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: [PATCH net-next v11 05/10] bnge: add ethtool support to manage RSS contexts
-Date: Mon, 30 Nov 2026 11:27:31 +0530
-Message-ID: <20261130055736.2306367-6-vikas.gupta@broadcom.com>
+Subject: [PATCH net-next v11 06/10] bnge: remove refcount from L2 filter
+Date: Mon, 30 Nov 2026 11:27:32 +0530
+Message-ID: <20261130055736.2306367-7-vikas.gupta@broadcom.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261130055736.2306367-1-vikas.gupta@broadcom.com>
 References: <20261130055736.2306367-1-vikas.gupta@broadcom.com>
@@ -127,660 +127,129 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Introduce ethtool callbacks to manage RSS contexts.
+A reference count was previously used under the assumption that any
+context holding the last reference could delete the L2 filter.
 
-Each context allocates a dedicated VNIC with its own RSS indirection
-table and hash key, configured with TPA settings matching those of the
-default VNIC.
+However, going forward, the filter will only be removed by the same
+context that created it, making refcount unnecessary.
 
-The patch also changes existing behaviour:
-  - bnge_fill_hw_rss_tbl() remaps out-of-range entries for every VNIC,
-    including the default one.
-  - bnge_del_one_rss_ctx() resets fw_rss_cos_lb_ctx[] and decrements
-    rsscos_nr_ctxs, and bnge_hwrm_realloc_rss_ctx_vnic() takes rss_lock.
+With no reference to take, bnge_alloc_l2_filter() now returns
+ERR_PTR(-EEXIST) when a filter for the same MAC/VLAN key already
+exists, instead of taking a reference and returning that filter.
 
-RSS contexts do not depend on NTUPLE. They can be created and kept
-whether NTUPLE is on or off. Turning NTUPLE off deletes the user rules
-but keeps the contexts.
-
-When the number of RX rings changes at open, a user RSS context whose
-table no longer fits is deleted and reported with
-ethtool_rxfh_context_lost(): either the RSS table size changes with
-the ring count, or the table names a ring that no longer exists. A
-table is not folded to the new size, even when that would be
-possible. The NTUPLE rules steered to a deleted context (added later
-in the series) are deleted with it. Contexts that use the default
-table are resized.
+The L2 filter hash table is no longer walked under RCU.
+bnge_lookup_l2_filter(), which also takes over the RCU lookup wrapper,
+and bnge_del_l2_filter() now rely on the netdev instance lock, and
+assert it with netdev_assert_locked_or_invisible().
 
 Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
 Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
 ---
- .../net/ethernet/broadcom/bnge/bnge_ethtool.c | 172 ++++++++++++++++++
- .../net/ethernet/broadcom/bnge/bnge_netdev.c  |   4 +
- .../net/ethernet/broadcom/bnge/bnge_resc.c    |  61 ++++++-
- .../net/ethernet/broadcom/bnge/bnge_resc.h    |   1 +
- .../net/ethernet/broadcom/bnge/bnge_vnic.c    | 133 +++++++++++++-
- .../net/ethernet/broadcom/bnge/bnge_vnic.h    |  16 +-
- 6 files changed, 372 insertions(+), 15 deletions(-)
+ .../net/ethernet/broadcom/bnge/bnge_filter.c  | 33 +++++++------------
+ .../net/ethernet/broadcom/bnge/bnge_filter.h  |  2 --
+ 2 files changed, 11 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-index 878fe4888160..99a69f16a0a6 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-@@ -1073,6 +1073,175 @@ static u32 bnge_get_rx_ring_count(struct net_device *dev)
- 	return bd->rx_nr_rings;
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+index a8bb441ebef9..6316f75ca36e 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+@@ -4,6 +4,7 @@
+ #include <linux/kernel.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/jhash.h>
++#include <net/netdev_lock.h>
+ 
+ #include "bnge.h"
+ #include "bnge_netdev.h"
+@@ -13,8 +14,8 @@
+ 
+ void bnge_del_l2_filter(struct bnge_net *bn, struct bnge_l2_filter *fltr)
+ {
+-	if (!refcount_dec_and_test(&fltr->refcnt))
+-		return;
++	netdev_assert_locked_or_invisible(bn->netdev);
++
+ 	hlist_del_rcu(&fltr->base.hlist);
+ 	kfree_rcu(fltr, base.rcu);
+ }
+@@ -31,18 +32,19 @@ static void bnge_init_l2_filter(struct bnge_net *bn,
+ 
+ 	head = &bn->l2_fltr_hash_tbl[idx];
+ 	hlist_add_head_rcu(&fltr->base.hlist, head);
+-	refcount_set(&fltr->refcnt, 1);
  }
  
-+static int bnge_rxfh_context_check(struct bnge_net *bn,
-+				   const struct ethtool_rxfh_param *rxfh,
-+				   struct netlink_ext_ack *extack)
-+{
-+	if (rxfh->hfunc && rxfh->hfunc != ETH_RSS_HASH_TOP) {
-+		NL_SET_ERR_MSG_MOD(extack, "RSS hash function not supported");
-+		return -EOPNOTSUPP;
-+	}
+-static struct bnge_l2_filter *__bnge_lookup_l2_filter(struct bnge_net *bn,
+-						      struct bnge_l2_key *key,
+-						      u32 idx)
++static struct bnge_l2_filter *bnge_lookup_l2_filter(struct bnge_net *bn,
++						    struct bnge_l2_key *key,
++						    u32 idx)
+ {
+ 	struct bnge_l2_filter *fltr;
+ 	struct hlist_head *head;
+ 
++	netdev_assert_locked_or_invisible(bn->netdev);
 +
-+	if (!netif_running(bn->netdev)) {
-+		NL_SET_ERR_MSG_MOD(extack, "Unable to set RSS contexts when interface is down");
-+		return -EAGAIN;
-+	}
+ 	head = &bn->l2_fltr_hash_tbl[idx];
+-	hlist_for_each_entry_rcu(fltr, head, base.hlist) {
++	hlist_for_each_entry(fltr, head, base.hlist) {
+ 		struct bnge_l2_key *l2_key = &fltr->l2_key;
+ 
+ 		if (ether_addr_equal(l2_key->dst_mac_addr, key->dst_mac_addr) &&
+@@ -52,20 +54,6 @@ static struct bnge_l2_filter *__bnge_lookup_l2_filter(struct bnge_net *bn,
+ 	return NULL;
+ }
+ 
+-static struct bnge_l2_filter *bnge_lookup_l2_filter(struct bnge_net *bn,
+-						    struct bnge_l2_key *key,
+-						    u32 idx)
+-{
+-	struct bnge_l2_filter *fltr;
+-
+-	rcu_read_lock();
+-	fltr = __bnge_lookup_l2_filter(bn, key, idx);
+-	if (fltr)
+-		refcount_inc(&fltr->refcnt);
+-	rcu_read_unlock();
+-	return fltr;
+-}
+-
+ static struct bnge_l2_filter *bnge_alloc_l2_filter(struct bnge_net *bn,
+ 						   struct bnge_l2_key *key,
+ 						   gfp_t gfp)
+@@ -75,9 +63,10 @@ static struct bnge_l2_filter *bnge_alloc_l2_filter(struct bnge_net *bn,
+ 
+ 	idx = jhash2(&key->filter_key, BNGE_L2_KEY_SIZE, bn->hash_seed) &
+ 	      BNGE_L2_FLTR_HASH_MASK;
 +
-+	return 0;
-+}
-+
-+static int bnge_create_rxfh_context(struct net_device *dev,
-+				    struct ethtool_rxfh_context *ctx,
-+				    const struct ethtool_rxfh_param *rxfh,
-+				    struct netlink_ext_ack *extack)
-+{
-+	struct bnge_net *bn = netdev_priv(dev);
-+	struct bnge_rss_ctx *rss_ctx;
-+	struct bnge_vnic_info *vnic;
-+	int rc;
-+
-+	rc = bnge_rxfh_context_check(bn, rxfh, extack);
-+	if (rc)
-+		return rc;
-+
-+	if (bn->num_rss_ctx >= BNGE_MAX_ETH_RSS_CTX) {
-+		NL_SET_ERR_MSG_FMT_MOD(extack, "Out of RSS contexts, maximum %u",
-+				       BNGE_MAX_ETH_RSS_CTX);
-+		return -EINVAL;
-+	}
-+
-+	if (!bnge_rss_ctx_capable(bn->bd)) {
-+		NL_SET_ERR_MSG_MOD(extack, "Out of hardware resources");
-+		return -ENOMEM;
-+	}
-+
-+	rss_ctx = ethtool_rxfh_context_priv(ctx);
-+
-+	bn->num_rss_ctx++;
-+
-+	vnic = &rss_ctx->vnic;
-+
-+	bnge_init_vnic_mem(vnic);
-+	/* Number the VNIC after the base VNICs, so that its error messages
-+	 * tell the RSS contexts apart. The invalid id would print the same
-+	 * for every context.
-+	 */
-+	vnic->vnic_id = BNGE_BASE_VNICS + rxfh->rss_context;
-+
-+	vnic->rss_ctx = ctx;
-+	vnic->flags |= BNGE_VNIC_RSSCTX_FLAG;
-+	rc = bnge_alloc_vnic_rss_table(bn, vnic);
-+	if (rc)
-+		goto err_del_rss_ctx;
-+
-+	/* Populate defaults in the context */
-+	bnge_set_dflt_rss_indir_tbl(bn->bd, ctx);
-+	ctx->hfunc = ETH_RSS_HASH_TOP;
-+	memcpy(vnic->rss_hash_key, bn->rss_hash_key, HW_HASH_KEY_SIZE);
-+	memcpy(ethtool_rxfh_context_key(ctx),
-+	       bn->rss_hash_key, HW_HASH_KEY_SIZE);
-+
-+	rc = bnge_hwrm_vnic_alloc(bn->bd, vnic, bn->bd->rx_nr_rings);
-+	if (rc) {
-+		NL_SET_ERR_MSG_MOD(extack, "Unable to allocate VNIC");
-+		goto err_del_rss_ctx;
-+	}
-+
-+	rc = bnge_hwrm_vnic_set_tpa(bn->bd, vnic,
-+				    bn->priv_flags & BNGE_NET_EN_TPA);
-+	if (rc) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Unable to set TPA settings to vnic");
-+		goto err_del_rss_ctx;
-+	}
-+	bnge_modify_rss(bn, ctx, rss_ctx, rxfh);
-+
-+	rc = bnge_setup_vnic(bn, vnic);
-+	if (rc) {
-+		NL_SET_ERR_MSG_MOD(extack, "Unable to setup vnic");
-+		goto err_del_rss_ctx;
-+	}
-+
-+	rss_ctx->index = rxfh->rss_context;
-+	return 0;
-+
-+err_del_rss_ctx:
-+	bnge_del_one_rss_ctx(bn, rss_ctx, true);
-+	return rc;
-+}
-+
-+static int bnge_modify_rxfh_context(struct net_device *dev,
-+				    struct ethtool_rxfh_context *ctx,
-+				    const struct ethtool_rxfh_param *rxfh,
-+				    struct netlink_ext_ack *extack)
-+{
-+	struct bnge_net *bn = netdev_priv(dev);
-+	u8 old_key[HW_HASH_KEY_SIZE];
-+	struct bnge_rss_ctx *rss_ctx;
-+	u32 *old_indir = NULL;
-+	u32 tbl_size;
-+	int rc;
-+
-+	rc = bnge_rxfh_context_check(bn, rxfh, extack);
-+	if (rc)
-+		return rc;
-+
-+	rss_ctx = ethtool_rxfh_context_priv(ctx);
-+	tbl_size = bnge_get_rxfh_indir_size(bn->bd);
-+
-+	if (ctx->indir_size != tbl_size) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "RSS context indirection table size mismatch");
-+		return -EINVAL;
-+	}
-+
-+	/* Snapshot the software state so it can be restored if the hardware
-+	 * update fails, keeping the reported config consistent with the
-+	 * hardware.
-+	 */
-+	if (rxfh->key)
-+		memcpy(old_key, rss_ctx->vnic.rss_hash_key, HW_HASH_KEY_SIZE);
-+	if (rxfh->indir) {
-+		old_indir = kmemdup(ethtool_rxfh_context_indir(ctx),
-+				    tbl_size * sizeof(*old_indir), GFP_KERNEL);
-+		if (!old_indir)
-+			return -ENOMEM;
-+	}
-+
-+	bnge_modify_rss(bn, ctx, rss_ctx, rxfh);
-+
-+	rc = bnge_hwrm_vnic_rss_cfg(bn, &rss_ctx->vnic);
-+	if (rc) {
-+		if (rxfh->key)
-+			memcpy(rss_ctx->vnic.rss_hash_key, old_key,
-+			       HW_HASH_KEY_SIZE);
-+		if (rxfh->indir)
-+			memcpy(ethtool_rxfh_context_indir(ctx), old_indir,
-+			       tbl_size * sizeof(*old_indir));
-+		/* Part of the update may have reached the device */
-+		if (bnge_hwrm_vnic_rss_cfg(bn, &rss_ctx->vnic))
-+			netdev_warn(dev, "Failed to restore RSS context %u\n",
-+				    rss_ctx->index);
-+	}
-+
-+	kfree(old_indir);
-+	return rc;
-+}
-+
-+static int bnge_remove_rxfh_context(struct net_device *dev,
-+				    struct ethtool_rxfh_context *ctx,
-+				    u32 rss_context,
-+				    struct netlink_ext_ack *extack)
-+{
-+	struct bnge_net *bn = netdev_priv(dev);
-+	struct bnge_rss_ctx *rss_ctx;
-+
-+	rss_ctx = ethtool_rxfh_context_priv(ctx);
-+
-+	bnge_del_one_rss_ctx(bn, rss_ctx, true);
-+	return 0;
-+}
-+
- static const struct ethtool_ops bnge_ethtool_ops = {
- 	.cap_link_lanes_supported	= 1,
- 	.get_link_ksettings	= bnge_get_link_ksettings,
-@@ -1102,6 +1271,9 @@ static const struct ethtool_ops bnge_ethtool_ops = {
- 	.set_rxfh		= bnge_set_rxfh,
- 	.get_rxfh_fields	= bnge_get_rxfh_fields,
- 	.set_rxfh_fields	= bnge_set_rxfh_fields,
-+	.create_rxfh_context	= bnge_create_rxfh_context,
-+	.modify_rxfh_context	= bnge_modify_rxfh_context,
-+	.remove_rxfh_context	= bnge_remove_rxfh_context,
+ 	fltr = bnge_lookup_l2_filter(bn, key, idx);
+ 	if (fltr)
+-		return fltr;
++		return ERR_PTR(-EEXIST);
+ 
+ 	fltr = kzalloc_obj(*fltr, gfp);
+ 	if (!fltr)
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.h b/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
+index ea1acefd70b4..372657cba43c 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
+@@ -6,7 +6,6 @@
+ 
+ #include <linux/types.h>
+ #include <linux/if_ether.h>
+-#include <linux/refcount.h>
+ #include <linux/jhash.h>
+ 
+ struct bnge_net;
+@@ -49,7 +48,6 @@ struct bnge_l2_filter {
+ 	/* base filter must be the first member */
+ 	struct bnge_filter_base	base;
+ 	struct bnge_l2_key	l2_key;
+-	refcount_t		refcnt;
  };
  
- void bnge_set_ethtool_ops(struct net_device *dev)
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-index deb450929ded..f1fcac315380 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-@@ -2974,6 +2974,8 @@ static int bnge_open_core(struct bnge_net *bn)
- 	/* Poll link status and check for SFP+ module status */
- 	bnge_get_port_module_status(bn);
- 
-+	bnge_hwrm_realloc_rss_ctx_vnic(bn);
-+
- 	return 0;
- 
- err_free_irq:
-@@ -3219,6 +3221,8 @@ static void bnge_close_core(struct bnge_net *bn)
- 	clear_bit(BNGE_STATE_OPEN, &bd->state);
- 
- 	timer_delete_sync(&bn->timer);
-+
-+	bnge_clear_rss_ctxs(bn);
- 	bnge_shutdown_nic(bn);
- 
- 	bnge_nq0_napi_to_wq(bn);
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-index c1064e53cfbf..18f01b41b8cc 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-@@ -193,6 +193,16 @@ static int bnge_adjust_rings(struct bnge_dev *bd, u16 *rx,
- 	return bnge_fix_rings_count(rx, tx, max_nq, sh);
- }
- 
-+static unsigned int bnge_get_max_func_rss_ctxs(struct bnge_dev *bd)
-+{
-+	return bd->hw_resc.max_rsscos_ctxs;
-+}
-+
-+static unsigned int bnge_get_max_func_vnics(struct bnge_dev *bd)
-+{
-+	return bd->hw_resc.max_vnics;
-+}
-+
- int bnge_cal_nr_rss_ctxs(u16 rx_rings)
- {
- 	if (!rx_rings)
-@@ -215,7 +225,15 @@ static u16 bnge_get_total_rss_ctxs(struct bnge_dev *bd,
- 
- static u16 bnge_get_total_vnics(struct bnge_dev *bd)
- {
--	return BNGE_BASE_VNICS;
-+	u16 vnics = BNGE_BASE_VNICS;
-+
-+	if (bd->netdev) {
-+		struct bnge_net *bn = netdev_priv(bd->netdev);
-+
-+		vnics += bn->num_rss_ctx;
-+	}
-+
-+	return vnics;
- }
- 
- u32 bnge_get_rxfh_indir_size(struct bnge_dev *bd)
-@@ -395,6 +413,7 @@ int bnge_reserve_rings(struct bnge_dev *bd)
- 			     (bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) !=
- 			      bnge_cal_nr_rss_ctxs(rx_rings) ||
- 			      bnge_get_max_rss_ring(bd) >= rx_rings);
-+		bnge_check_rss_ctxs_lost(bd, rx_rings);
- 	}
- 
- 	bd->rx_nr_rings = rx_rings;
-@@ -403,7 +422,8 @@ int bnge_reserve_rings(struct bnge_dev *bd)
- 	if (old_rx_rings != bd->hw_resc.resv_rx_rings || rx_changed) {
- 		if (!bd->netdev || indir_lost ||
- 		    !netif_is_rxfh_configured(bd->netdev))
--			bnge_set_dflt_rss_indir_tbl(bd);
-+			bnge_set_dflt_rss_indir_tbl(bd, NULL);
-+		bnge_refill_dflt_rss_ctxs(bd);
- 	}
- 
- 	/* Notify only now, so the notification reports the new ring count
-@@ -476,7 +496,7 @@ int bnge_alloc_irqs(struct bnge_dev *bd)
- 
- 	/* The indirection table may point at rings that were just removed */
- 	if (bd->rx_nr_rings != old_rx)
--		bnge_set_dflt_rss_indir_tbl(bd);
-+		bnge_set_dflt_rss_indir_tbl(bd, NULL);
- 
- 	tx_cp = bnge_num_tx_to_cp(bd, bd->tx_nr_rings);
- 	bd->nq_nr_rings = (min == 1) ?
-@@ -660,6 +680,39 @@ static int bnge_alloc_rss_indir_tbl(struct bnge_dev *bd)
- 	return 0;
- }
- 
-+/* Check and reserve hardware resources for a new RSS context */
-+bool bnge_rss_ctx_capable(struct bnge_dev *bd)
-+{
-+	struct bnge_hw_rings hwr = {};
-+	int max_vnics, max_rss_ctxs;
-+
-+	hwr.grp = bd->rx_nr_rings;
-+	hwr.vnic = bnge_get_total_vnics(bd) + 1;
-+	/* The RSS context count scales with hwr.vnic, set it first */
-+	hwr.rss_ctx = bnge_get_total_rss_ctxs(bd, &hwr);
-+	max_vnics = bnge_get_max_func_vnics(bd);
-+	max_rss_ctxs = bnge_get_max_func_rss_ctxs(bd);
-+
-+	if (hwr.vnic > max_vnics || hwr.rss_ctx > max_rss_ctxs) {
-+		if (bd->rx_nr_rings > 1)
-+			dev_warn(bd->dev,
-+				 "Not enough resources to support RSS context\n");
-+		return false;
-+	}
-+
-+	if (hwr.vnic <= bd->hw_resc.resv_vnics &&
-+	    hwr.rss_ctx <= bd->hw_resc.resv_rsscos_ctxs)
-+		return true;
-+
-+	bnge_hwrm_reserve_rings(bd, &hwr);
-+	if (hwr.vnic <= bd->hw_resc.resv_vnics &&
-+	    hwr.rss_ctx <= bd->hw_resc.resv_rsscos_ctxs)
-+		return true;
-+
-+	dev_warn(bd->dev, "Unable to reserve resources to support RSS context\n");
-+	return false;
-+}
-+
- int bnge_net_init_dflt_config(struct bnge_dev *bd)
- {
- 	struct bnge_hw_resc *hw_resc;
-@@ -673,7 +726,7 @@ int bnge_net_init_dflt_config(struct bnge_dev *bd)
- 	if (rc)
- 		goto err_free_tbl;
- 
--	bnge_set_dflt_rss_indir_tbl(bd);
-+	bnge_set_dflt_rss_indir_tbl(bd, NULL);
- 	hw_resc = &bd->hw_resc;
- 	bd->max_fltr = hw_resc->max_rx_em_flows + hw_resc->max_rx_wm_flows +
- 		       BNGE_L2_FLTR_MAX_FLTR;
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-index c0b6992d7f82..278d98ea9da6 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-@@ -75,6 +75,7 @@ void bnge_aux_init_dflt_config(struct bnge_dev *bd);
- u32 bnge_get_rxfh_indir_size(struct bnge_dev *bd);
- int bnge_cal_nr_rss_ctxs(u16 rx_rings);
- bool bnge_aux_has_enough_resources(struct bnge_dev *bd);
-+bool bnge_rss_ctx_capable(struct bnge_dev *bd);
- 
- static inline u32
- bnge_adjust_pow_two(u32 total_ent, u16 ent_per_blk)
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-index a44971a7c74d..7d587290c33a 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-@@ -12,21 +12,26 @@
- #include "bnge_filter.h"
- #include "bnge_resc.h"
- 
--void bnge_set_dflt_rss_indir_tbl(struct bnge_dev *bd)
-+void bnge_set_dflt_rss_indir_tbl(struct bnge_dev *bd,
-+				 struct ethtool_rxfh_context *rss_ctx)
- {
- 	u16 max_entries, pad;
- 	u32 *rss_indir_tbl;
- 	u16 i;
- 
- 	max_entries = bnge_get_rxfh_indir_size(bd);
--	rss_indir_tbl = &bd->rss_indir_tbl[0];
-+
-+	if (rss_ctx)
-+		rss_indir_tbl = ethtool_rxfh_context_indir(rss_ctx);
-+	else
-+		rss_indir_tbl = &bd->rss_indir_tbl[0];
- 
- 	for (i = 0; i < max_entries; i++)
- 		rss_indir_tbl[i] = ethtool_rxfh_indir_default(i,
- 							      bd->rx_nr_rings);
- 
- 	pad = bd->rss_indir_tbl_entries - max_entries;
--	if (pad)
-+	if (pad && !rss_ctx)
- 		memset(&rss_indir_tbl[i], 0, pad * sizeof(*rss_indir_tbl));
- }
- 
-@@ -44,9 +49,18 @@ void bnge_fill_hw_rss_tbl(struct bnge_net *bn, struct bnge_vnic_info *vnic)
- 
- 		if (vnic->flags & BNGE_VNIC_NTUPLE_FLAG)
- 			j = ethtool_rxfh_indir_default(i, bd->rx_nr_rings);
-+		else if (vnic->flags & BNGE_VNIC_RSSCTX_FLAG)
-+			j = ethtool_rxfh_context_indir(vnic->rss_ctx)[i];
- 		else
- 			j = bd->rss_indir_tbl[i];
- 
-+		/* Defensive fallback: custom contexts with stale indices are
-+		 * invalidated via ethtool_rxfh_context_lost() during ring
-+		 * reduction. Clamp here to prevent out-of-bounds array reads.
-+		 */
-+		if (j >= bd->rx_nr_rings)
-+			j = ethtool_rxfh_indir_default(i, bd->rx_nr_rings);
-+
- 		rxr = &bn->rx_ring[j];
- 
- 		ring_id = rxr->rx_ring_struct.fw_ring_id;
-@@ -63,13 +77,13 @@ int bnge_hwrm_vnic_rss_cfg(struct bnge_net *bn,
- 
- 	rc = bnge_hwrm_vnic_set_rss(bn, vnic, true);
- 	if (rc) {
--		netdev_err(bn->netdev, "hwrm vnic %d set rss failure rc: %d\n",
-+		netdev_err(bn->netdev, "hwrm vnic %u set rss failure rc: %d\n",
- 			   vnic->vnic_id, rc);
- 		return rc;
- 	}
- 	rc = bnge_hwrm_vnic_cfg(bn, vnic);
- 	if (rc)
--		netdev_err(bn->netdev, "hwrm vnic %d cfg failure rc: %d\n",
-+		netdev_err(bn->netdev, "hwrm vnic %u cfg failure rc: %d\n",
- 			   vnic->vnic_id, rc);
- 	return rc;
- }
-@@ -83,7 +97,7 @@ int bnge_setup_vnic(struct bnge_net *bn, struct bnge_vnic_info *vnic)
- 	for (i = 0; i < nr_ctxs; i++) {
- 		rc = bnge_hwrm_vnic_ctx_alloc(bd, vnic, i);
- 		if (rc) {
--			netdev_err(bn->netdev, "hwrm vnic %d ctx %d alloc failure rc: %d\n",
-+			netdev_err(bn->netdev, "hwrm vnic %u ctx %d alloc failure rc: %d\n",
- 				   vnic->vnic_id, i, rc);
- 			return -ENOMEM;
- 		}
-@@ -97,7 +111,7 @@ int bnge_setup_vnic(struct bnge_net *bn, struct bnge_vnic_info *vnic)
- 	if (bnge_is_agg_reqd(bd)) {
- 		rc = bnge_hwrm_vnic_set_hds(bn, vnic);
- 		if (rc)
--			netdev_err(bn->netdev, "hwrm vnic %d set hds failure rc: %d\n",
-+			netdev_err(bn->netdev, "hwrm vnic %u set hds failure rc: %d\n",
- 				   vnic->vnic_id, rc);
- 	}
- 	return rc;
-@@ -155,7 +169,7 @@ void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context *ctx,
- 		for (i = 0; i < tbl_size; i++)
- 			indir_tbl[i] = rxfh->indir[i];
- 		pad = bd->rss_indir_tbl_entries - tbl_size;
--		if (pad)
-+		if (pad && !rss_ctx)
- 			memset(&indir_tbl[i], 0, pad * sizeof(*indir_tbl));
- 	}
- }
-@@ -168,8 +182,11 @@ void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rss_ctx,
- 
- 	bnge_hwrm_vnic_free_one(bn->bd, &rss_ctx->vnic);
- 	for (i = 0; i < BNGE_MAX_CTX_PER_VNIC; i++) {
--		if (vnic->fw_rss_cos_lb_ctx[i] != INVALID_HW_RING_ID)
-+		if (vnic->fw_rss_cos_lb_ctx[i] != INVALID_HW_RING_ID) {
- 			bnge_hwrm_vnic_ctx_free_one(bn->bd, vnic, i);
-+			vnic->fw_rss_cos_lb_ctx[i] = INVALID_HW_RING_ID;
-+			bn->rsscos_nr_ctxs--;
-+		}
- 	}
- 
- 	if (!all)
-@@ -188,6 +205,10 @@ void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
- 	struct ethtool_rxfh_context *ctx;
- 	unsigned long context;
- 
-+	/* Erasing lost contexts touches netdev->ethtool->rss_ctx and calls
-+	 * ethtool_rxfh_context_lost(), which requires the ethtool rss_lock.
-+	 */
-+	mutex_lock(&bn->netdev->ethtool->rss_lock);
- 	xa_for_each(&bn->netdev->ethtool->rss_ctx, context, ctx) {
- 		struct bnge_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
- 		struct bnge_vnic_info *vnic = &rss_ctx->vnic;
-@@ -201,6 +222,89 @@ void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
- 			ethtool_rxfh_context_lost(bn->netdev, rss_ctx->index);
- 		}
- 	}
-+	mutex_unlock(&bn->netdev->ethtool->rss_lock);
-+}
-+
-+void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings)
-+{
-+	struct ethtool_rxfh_context *ctx;
-+	unsigned long context;
-+	struct bnge_net *bn;
-+
-+	if (!bd->netdev)
-+		return;
-+
-+	bn = netdev_priv(bd->netdev);
-+	mutex_lock(&bd->netdev->ethtool->rss_lock);
-+	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
-+		struct bnge_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
-+		u32 *indir = ethtool_rxfh_context_indir(ctx);
-+		bool lost = false;
-+		u32 i;
-+
-+		if (!ctx->indir_user_size)
-+			continue;
-+
-+		if (bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) !=
-+		    bnge_cal_nr_rss_ctxs(new_rx_rings)) {
-+			lost = true;
-+		} else {
-+			for (i = 0; i < ctx->indir_size; i++) {
-+				if (indir[i] >= new_rx_rings) {
-+					lost = true;
-+					break;
-+				}
-+			}
-+		}
-+
-+		if (lost) {
-+			bnge_del_one_rss_ctx(bn, rss_ctx, true);
-+			ethtool_rxfh_context_lost(bd->netdev, rss_ctx->index);
-+		}
-+	}
-+	mutex_unlock(&bd->netdev->ethtool->rss_lock);
-+}
-+
-+void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
-+{
-+	struct ethtool_rxfh_context *ctx;
-+	unsigned long context;
-+	bool resize = false;
-+	u32 tbl_size;
-+
-+	if (!bd->netdev)
-+		return;
-+
-+	tbl_size = bnge_get_rxfh_indir_size(bd);
-+	mutex_lock(&bd->netdev->ethtool->rss_lock);
-+	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
-+		if (ctx->indir_size != tbl_size) {
-+			resize = true;
-+			break;
-+		}
-+	}
-+	mutex_unlock(&bd->netdev->ethtool->rss_lock);
-+
-+	/* bnge_check_rss_ctxs_lost() already dropped every context with a
-+	 * user table when the table size changed, even if the table could
-+	 * have been folded. Only the default contexts are resized here.
-+	 */
-+	if (resize) {
-+		if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
-+			dev_warn(bd->dev,
-+				 "RSS contexts cannot be resized to %u entries\n",
-+				 tbl_size);
-+			return;
-+		}
-+		ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
-+	}
-+
-+	mutex_lock(&bd->netdev->ethtool->rss_lock);
-+	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
-+		if (!ctx->indir_user_size)
-+			bnge_set_dflt_rss_indir_tbl(bd, ctx);
-+	}
-+	mutex_unlock(&bd->netdev->ethtool->rss_lock);
- }
- 
- void bnge_clear_rss_ctxs(struct bnge_net *bn)
-@@ -242,3 +346,14 @@ int bnge_alloc_vnic_rss_table(struct bnge_net *bn,
- 	vnic->rss_hash_key_dma_addr = vnic->rss_table_dma_addr + size;
- 	return 0;
- }
-+
-+void bnge_init_vnic_mem(struct bnge_vnic_info *vnic)
-+{
-+	int i;
-+
-+	vnic->fw_vnic_id = INVALID_HW_RING_ID;
-+	vnic->vnic_id = BNGE_VNIC_ID_INVALID;
-+
-+	for (i = 0; i < BNGE_MAX_CTX_PER_VNIC; i++)
-+		vnic->fw_rss_cos_lb_ctx[i] = INVALID_HW_RING_ID;
-+}
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
-index d11bd33fe254..58f17579db3d 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
-@@ -22,6 +22,11 @@ struct bnge_l2_filter;
- #define BNGE_MAX_MC_ADDRS	16
- #define BNGE_MAX_UC_ADDRS	4
- 
-+#define BNGE_VNIC_ID_INVALID	0xffffffff
-+
-+struct ethtool_rxfh_context;
-+struct ethtool_rxfh_param;
-+
- enum {
- 	BNGE_VNIC_DEFAULT	= 0,
- 	BNGE_VNIC_NTUPLE	= 1,
-@@ -32,7 +37,8 @@ enum {
- 	BNGE_VNIC_RSS_FLAG	= BIT(0),
- 	BNGE_VNIC_MCAST_FLAG	= BIT(1),
- 	BNGE_VNIC_UCAST_FLAG	= BIT(2),
--	BNGE_VNIC_NTUPLE_FLAG	= BIT(3)
-+	BNGE_VNIC_NTUPLE_FLAG	= BIT(3),
-+	BNGE_VNIC_RSSCTX_FLAG	= BIT(4)
- };
- 
- struct bnge_vnic_info {
-@@ -57,6 +63,8 @@ struct bnge_vnic_info {
- 
- 	u32		flags;
- 	u32		vnic_id;
-+
-+	struct ethtool_rxfh_context	*rss_ctx;
- };
- 
- struct bnge_rss_ctx {
-@@ -68,7 +76,8 @@ void bnge_fill_hw_rss_tbl(struct bnge_net *bn, struct bnge_vnic_info *vnic);
- int bnge_hwrm_vnic_rss_cfg(struct bnge_net *bn,
- 			   struct bnge_vnic_info *vnic);
- int bnge_setup_vnic(struct bnge_net *bn, struct bnge_vnic_info *vnic);
--void bnge_set_dflt_rss_indir_tbl(struct bnge_dev *bd);
-+void bnge_set_dflt_rss_indir_tbl(struct bnge_dev *bd,
-+				 struct ethtool_rxfh_context *ctx);
- int bnge_alloc_rfs_vnic(struct bnge_net *bn);
- int bnge_alloc_vnic_rss_table(struct bnge_net *bn,
- 			      struct bnge_vnic_info *vnic);
-@@ -78,6 +87,9 @@ void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context *ctx,
- 		     const struct ethtool_rxfh_param *rxfh);
- void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rss_ctx,
- 			  bool all);
-+void bnge_check_rss_ctxs_lost(struct bnge_dev *bd, u16 new_rx_rings);
-+void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd);
- void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn);
- void bnge_clear_rss_ctxs(struct bnge_net *bn);
-+void bnge_init_vnic_mem(struct bnge_vnic_info *vnic);
- #endif /* _BNGE_VNIC_H_ */
+ void bnge_del_l2_filter(struct bnge_net *bn, struct bnge_l2_filter *fltr);
 -- 
 2.52.0
 
