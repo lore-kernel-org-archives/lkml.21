@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997200;
-	b=FBramqABKtjtGN6JGe19L4yf3N6Ga/bHFN+9szjkZFmuwKZi0RJqwFwAMf52Qi+KvHMO
-	 //2A/xMlOIXRUmN9qhLgtV9EPs6Tm/06k7/wdBCjyMlul1gXUiX+wOO1yWeOuQOu85r81
-	 5wkjRyrQtV+UGXmmPC9f/cvlpEW+l+zCvJl7N0v5kiQlmQGfT3OyahFQzRDqrgHXwGVP9
-	 meUWdXUmurcL9ZImd2HdL2nwXuBAYL8Ir4R/S6ea0oqcv+qjAj17fKJ3PL6ddLUrpgiCF
-	 hpM4Vj6LZZCEonw/OHxkpQQmWFR3sJ1ZjoO0orIg4ASP0vDpeugEBMhu9RMil5tld9Q==
+	t=1795997212;
+	b=xk2ITEoc7403EFZkHvno3iDvV7ctpZikg2rcWs+/JqySRX7HcMuI7Pdj2A5HJps00KkS
+	 0qn6aXwPnSJGCEMJjnQ44DNq1zkHyZCPKq+cfqWphDqXts/6rdFn5PEQ0WSgcZkrtb0vc
+	 Zrlkuz1BYWOH3++2GGUFh/V4/sd3HyJSg0C3+sz2Cm5QJMQnp7fHhzgpl2wa9ycHToSOg
+	 4zNDlNS6yLPYoeuwOKRf3mxzmK68saIRPRW8OWb/Yv2uRGfsst4At+P7sEqKBr5SYFC6A
+	 QaYMiTjNkdaaGDNOvPZhUWTJedwcDkM6+WvaH3rrYuP7RfpkhFlxDTDEG9/mANh4EYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997200;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=86a9qKKvYu1A6sej2+g6VzIrvqC+Y1rvG2e70NWJ6C4=;
-	b=F1yZ718P6BgIuFOIz1I6R+kh1frfM3787AieA+orBex0K7K8FJCEfTGk2N4WzYPxM/Lf
-	 LS2ldY8Alro5jeSnVzxUp4eXzpXIOESwWqWsVbTpZTdsyvMfIAColBO0VrZP0QND/uUCg
-	 pmzY198t4jDbvgvHPSvjKJRX/s8a/dmWO6q+8JZZrEyliTf3QkXGMI/MsbAqBVMSGFbbk
-	 UgQ/SQim61Vgh1+zwgW5E/I207HMXCDA57sM2NUqQ12CYp2FwO1dd2zr1iHZOWooElbF2
-	 yt4b18JDK8ffyGPk80r0Xhjz5QrmZcNTqZgi6ExmM7lwYzxzn1MgxTi1hqZHQjDmRWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997212;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
+	b=kZ1KH3VV/LbHDPSLjgzZd7GkxZDvxnk4HBkQNBC1pIMo0HoYzM3Vhu+LUkM/S5sFxAOd
+	 H7T62ZlBAJrwFavTdXxJpL/8V+OgqQK0cyU3g20yC7QVQj7IYDzwDlPCcpQxZ9ecAZTmG
+	 hiAPW9qoXuQ7B62nzL5r5xZ4luqoPRrNtdDIYsqG5TOhyXoyXJ2qrchHZCayxuSzMxMo7
+	 jp8SG3Zg3X6MGcC6cX1mIg6VtIBaeV3SSUud8ICUWFANIKvoOwt/EkxK4i5NLe8FsOEhh
+	 JkvaYpqB1kJjkkOJ45aaOOEJibgyz4orXLJC3zp+yQ3TrCL88QuCGE7QGwjjfLG+GvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b="LM3Sg/co";
-	arc=none smtp.remote-ip=79.135.106.24
-Received: from mail-10624.protonmail.ch (mail-10624.protonmail.ch [79.135.106.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR7QLLp7;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8E5606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8E5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CD9606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73CD9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=LM3Sg/co
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1795997197; x=1796256397;
-	bh=86a9qKKvYu1A6sej2+g6VzIrvqC+Y1rvG2e70NWJ6C4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=LM3Sg/coCiUj1aajjGTKeY2NpeukXJ68t9iLe3OrsNH3m48ND/5vqcicrasivnzEw
-	 PHa9XyaqqYAUKdr0bNlm7bIm0Qu8fPa6IhrF3pKAEpk2Oaofe9TjOZwaUb8AA3tG/H
-	 Z+/3rwTiTlcE350c6Prcxg+JULQfqZxgIz2gB9JSCkLNUMOAgVo98AgR3DXvzvkEeL
-	 4dYHSXTZv+j8lIVxoT3CG0v4Fxitu9DqbzVL8P3W5mPIikTqGYRSekMWvDYy+T0PJA
-	 hrUMWbvtAyHC82vIHSriQS4M2GyKbK+fX2aTvxtZQEZ7Afe5XC+xh4q1RYKkrfatWU
-	 REjQGlVfgihtw==
-Date: Mon, 30 Nov 2026 00:06:35 +0000
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, Qu Wenruo <wqu@suse.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] btrfs: zoned: finish raid stripe tree zones once all data is written
-Message-ID: <epHLcsBMlQauxsclwbTlq0J4rF_4zhEsn7dqrjXQVdTpggSAPEBOdQucrknlkJjbNbGRpQ1ZNdFdXFZ-1NIQOQPOSrw-0YnhXIB1Z-YGRno=@raidlab.org>
-In-Reply-To: <14601324-079c-4e79-81d1-1d0a59d8bd6f@wdc.com>
-References: <20261122034826.2333981-1-mc@raidlab.org> <20261122034826.2333981-3-mc@raidlab.org> <14601324-079c-4e79-81d1-1d0a59d8bd6f@wdc.com>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: cf2a263729839827b22ea803e92edcb11bf83e2f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR7QLLp7
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8253bc5a613so6243575a34.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:06:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795997211; x=1796602011; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
+        b=rR7QLLp7upvJbojv8deTjV5gmXRxZKMDWT7sZMieK4vU2f3sf3Kjg06JqijRFs04kp
+         Z705HqXaKk2J8m/XZAok315D8PVB62N+pBapo0sWMmcO23mfHw3ztDfiFLS/XqDZeOJK
+         nZeIkrKePprTANOFuQtcLqu+phlm7S5ED0P0rTsYfjKbbkC4/n3EBFVDDsQ25fAUsPTp
+         48zv67Tu8RxXc1ALIboQUKWJVg3ZjwH+kcfT4l/Gt6aI9D4tyzGJ3KQwizIbyZX//qsf
+         6AxGCMwUgxiPO8Ru94DWPspumfBfDt9chFZ0mA24JnEaouNwwoc/skRvcC7PbAtt302x
+         Zmow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795997211; x=1796602011;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
+        b=o0mAQVjshh1gsNFK8YFkjP2XSTNwcteR5GsWEjATRLbX83aZ1yK0pBCt/3oUthHVW2
+         rL2U4zctTkuQwkSUqXifZWLNnCS390UGJ+JkXH7x389uyQmKx+1btcfshh3QMq9kWO1l
+         yb0bKj4PjmENROooPOIWg3qZckePtp0Rk+BruME4JfD55m5wYnZqGvaAj0Je50xOigGY
+         nUXUQqRkYKV/+EToxGiTo4V5kexB2LCOjCX6uFPjGKM83i4hOhy3ibULktdEs8m5p1Z1
+         2zdGltJRT/QjfqZlzmL0hUnC1PfMK7Q4tf4w5ZPQId9J4twpYflEqCc5RsoMSr8qDDtx
+         jcVw==
+X-Forwarded-Encrypted: i=1; AL+hErEDMytcdM3F0PDDiWjFdKY1aN7imfTH4s9o9xsncJPXyRCECGDoC4HTFw9TODt313kMtFNgvG41+lDNJOY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8IMABCmKcTcFfrbWJ5xjHcRUCQvpQrrCXo5ka+GQivp9s41Kn
+	fk6r5EAPPNmpkeHjP/BI5RJF7MPVOPmBBkUEEBglcLn81AfOzuJGV7gJ
+X-Gm-Gg: AZFdTZflEsmw/vFJK8qFTNjUPLKmOL7yRLic8Zo8SU22JDFqO1gbgpzaDZE96XeY95+
+	tXKIJmt89fp01CFDD52QXJFAK9AL6N7AEEOlbGuRfsmnjijpE0cskw10lmJEx033s131ne4/GuC
+	ZZr202jhVLhpmRPCQPgLxNkaVSCxxgDCvAyzUtAFgnQjwcY5uvc2fSOo4m1YYivI+rRVPaUcyj8
+	uE6YAQSg3Ep0mIXBd64mT+CViPnqBYyY0r8uvR6Ff22yHxN1kDjLhGG2NSMiXZE7Sm/eh80Mibt
+	meoNkTo2zZbkNHkqx7HVsUtqPu3Jw5Sn5dOHhBtMF2AwQfduWGU7ZH+HaERIyhbsDQgM8MWOlC5
+	Nr0+sTer3c1o3q8cUrr4jxdgC9oiGg+OnMM0L8CuIudtBeldxQ/t31pPksfSZXwnPv402h2FmA0
+	3Cv3Spd3KRmZMNxDLDRR6Pd/3L8Egl/32nxf6h9La4q1AUz6TaprGPGpFfpvamqWxaIRJMIkhmn
+	1iYntmmpYZR5y/pxCQ4GuADv6YKSqgB59dRGFvpgKKdf9GOxaeDsrG3GVBDgQ6DTYtfGDWBV36y
+	X/u2e0uNe0X1wE+IWVOT4G5nDAvyvxsoYmh2+hGLglCrpJMlcdoDIb9Gj7xxc4cKP6QNS74eMJT
+	TMuq4dnUtLtKRt+jUyij/szpR+Ml/ZHGu2hFqIaH/3w2C/SXRq/PE1edS9XBohheCnwg=
+X-Received: by 2002:a05:6830:438d:b0:84e:4a6e:5ced with SMTP id 46e09a7af769-863159f0374mr34164720a34.19.1795997211363;
+        Sun, 29 Nov 2026 16:06:51 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639825528bsm6084751a34.1.2026.11.29.16.06.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 16:06:50 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Arthur Kiyanovski <akiyano@amazon.com>,
+	David Arinzon <darinzon@amazon.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH net] net: ena: reset the device before freeing admin queues on restore error
+Date: Mon, 30 Nov 2026 00:06:33 +0000
+Message-ID: <20261130000647.1158646-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,21 +102,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Johannes,
+The ena_restore_device() error path frees the admin queues before it
+resets the device, so the device can still write AENQ events, such as
+the keep-alive, into freed memory. Reset the device first, as
+ena_destroy_device() does.
 
-Johannes Thumshirn <johannes.thumshirn@wdc.com> wrote:
+Fixes: d7703ddbd7c9 ("net: ena: fix rare bug when failed restart/resume is followed by driver removal")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+I used an LLM to help write this patch and its changelog.
 
-> Not a huge fan of another field in btrfs_block_group for a niche case.
-> Can we solve it differently?
+Compile-tested only: QEMU has no ENA device, and KASAN cannot see
+writes made by the device.
 
-I sent a v2 [1] that fixes this without another field.
+ drivers/net/ethernet/amazon/ena/ena_netdev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v2 also adds 2/3: unmount now waits for zone_finish_work.
+diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+index 560b20a5861c..5ef9c0967bb4 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
++++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+@@ -3370,8 +3370,8 @@ int ena_restore_device(struct ena_adapter *adapter)
+ err_device_destroy:
+ 	ena_com_abort_admin_commands(ena_dev);
+ 	ena_com_wait_for_abort_completion(ena_dev);
+-	ena_com_admin_destroy(ena_dev);
+ 	ena_com_dev_reset(ena_dev, ENA_REGS_RESET_DRIVER_INVALID_STATE);
++	ena_com_admin_destroy(ena_dev);
+ 	ena_phc_destroy(adapter);
+ 	ena_com_mmio_reg_read_request_destroy(ena_dev);
+ err:
 
-[1] https://lore.kernel.org/linux-btrfs/20261129235226.459661-1-mc@raidlab.=
-org/
+base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
+-- 
+2.56.1
 
-Miroslav
