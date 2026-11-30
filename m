@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058071;
-	b=hch2Ki+qe0onyYizRr0pVgB9Fd0hRVOSCOeAKC32+DKDxbdQ57lZgosdcE2JaTDe5PnO
-	 yIMYamFT/m/5BP7xNV4nKtOfJamPf0urVlA2JsbTaQdeSq8D3Py1EApR0JU3TLjAF6Gkl
-	 8MNyFjW2MsQN4OuuTpOpLE5Upm2fBRbC5fM/VEgcITsP4zwHbF0uL+o34S+JmLX5WxyrO
-	 CE3nKTGkJWMFghH6NZ2RnrwoEm8MYcgbODqYWIlKzXlzwfMyYEMJs5Y3MZYmDIzCtZynm
-	 C62IWsnmTKAyno7OtJB7dFBdo/m9cGSLgXMYhg1uxlL+eoZm2WxtP1tvu91vi60N3Ow==
+	t=1796058150;
+	b=dtWepL5PNPCmTCaQaa1E2OypgEQ8DaRpOfHa65RsSkznpYs6t4jSQncnI59KeVgvVhXs
+	 7y6zdNDq6VA95AGEt6/LEzuVzOOhVcQfR8yiTITiUZ8gN2RbNR7c/67RjrrMbaWk2O7a3
+	 0tvKGyeXKtvgIQwQVRTfDN64ET8OyZ2dswmZzFQ6UD53lP0Y2wfXaLDGIo4aOhWjNLmDA
+	 kZBEzA5zdeWQVy7JHYJ8gRMRV69fovuho5ssx40NeWdT5JSWHEGD9A7bwdPqylqcmUC3t
+	 OHt3wfapK0/WKKnCYXSkfI6Wqkz5Fi/SFGCRDSIUZLMoerROqIesrprzjkisZLyWhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058071;
-	h=DMARC-Filter:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=aENN7QBzBZKHav08KHAIG3hV7+Mde1vjJctDe+1dbGg=;
-	b=NJSOJHsuBURQP/5kJSQmOaH1HWvhA4aRbyg1LWKy3uJmYJHxBKPHBfkN1Gv+PqeAgj8T
-	 r3OZEsPTRJgZzcu59gurJzWoPfqELSWe74JQ9BmmDy6Lxs5yAwltx5jTC5vjwSt0RPh4R
-	 Jz7F6rj8ice6YpzQ6sFkH0pHZ9Wx6D+QCqNm9rpxuAKLmdOJ5/NEmsrwLq5hXCFK6YDyM
-	 wcGwWvy2aKlE3o9/yaTFdLFfN2VqeSaP0rAqz3/NZTIW62v9wSS1jIVfu3/Wt3kFpm+1B
-	 admZSrqd5LxP2iSPJedCZS4o3YBe4t/2533H4jenUwBHMC3m5k4BGmRki5tGdLqGMxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058150;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META:X-Rspamd-Queue-Id;
+	bh=nyajPpyBavb0N5n7hhOQiItg+WEkBZS4zgC4lpI1zPU=;
+	b=RFZij6ejNg8eq43QBb8CWJ8YxW+hCzbcniz4ljzti7qaG6vt/e9KFGczbn/J0ZtgKHbN
+	 N06tpqCVqCUiywTpu3+g/wwo75MS9xIegeE1Ww86KQaUrCNxN0tOKFgxTVBn2l08XzKDR
+	 wKgA3H7gYru15XzRPYADduVytIJqaGMKzzSy+owD7eAxBFrzi8m5p+cjMvNxny70bVVZI
+	 McQOpYELdLa/13Px0tVfA9gsONllxMvE2D8m43nFzN5x8V1tazO7oONnsJ2GdosDe4yP7
+	 QbTFkA4gOFqQkkpTU9Joj82xegclap9vbg8H1INQlDL1jzS6TFCn/rriNTAw2Qd0mHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yFjzPog0;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1FE606A31C;
-	Mon, 30 Nov 2026 17:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F1FE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
-Message-ID: <887d9b55de3804fa798781ca03b99402040cf833.camel@crapouillou.net>
-Subject: Re: [PATCH v3 7/8] MIPS: Ingenic: Expand Kconfig for X1600, X2000,
- and X2600 SoCs
-From: Paul Cercueil <paul@crapouillou.net>
-To: "H. Nikolaus Schaller" <hns@goldelico.com>, Thomas Bogendoerfer	
- <tsbogend@alpha.franken.de>, Paul Burton <paulburton@kernel.org>, 
- =?UTF-8?Q?=E5=91=A8=E7=90=B0=E6=9D=B0=2C?= Pengpeng Hou	
- <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>, Janusz Krzysztofik	
- <jmkrzyszt@gmail.com>, David Heidelberg <david@ixit.cz>, Paul Boddie	
- <paul@boddie.org.uk>, "Maciej W . Rozycki" <macro@orcam.me.uk>, Jiaxun Yang
-	 <jiaxun.yang@flygoat.com>, Danilo Krummrich <dakr@kernel.org>, Vinod Koul	
- <vkoul@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	letux-kernel@openphoenux.org
-Date: Mon, 30 Nov 2026 18:01:06 +0100
-In-Reply-To: <23dd02b96c717f3f3b00f3c2469dcab29bec148a.1795886445.git.hns@goldelico.com>
-References: <cover.1795886445.git.hns@goldelico.com>
-	 <23dd02b96c717f3f3b00f3c2469dcab29bec148a.1795886445.git.hns@goldelico.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D67606A325;
+	Mon, 30 Nov 2026 17:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D67606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yFjzPog0
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jdVgb4SZmzMkyn;
+	Mon, 30 Nov 2026 18:02:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796058139; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nyajPpyBavb0N5n7hhOQiItg+WEkBZS4zgC4lpI1zPU=;
+	b=yFjzPog0mLbX6aFLYToHEaJapwzBVmRQWz1LrAV/G157koVkWLUGa9BQFtRccp2A4P5awD
+	joBYq3HeDqqPM0/6pd5F25QGvZVirb9toRLndz93hOD32b7yGdJIehyp1EpINnVLEiKebC
+	WMRoWWUB7Ji/7vnRNRsG0bsalIVrTN1dXjjZmnBLG/JEoMrxp7RWTwZkfG0TZHklrA9CXU
+	NZHvNOgo/qZhXZ46OxauxTvd6Dkr5ZZrM2W34xuS4YsRSA0R7kjFnKHThOiR/kNIBVv9/P
+	LRUAFMmMtIm27y9QjMzwQElRQ/M2jc7rvrTQZ1okSezm3h1hO4as7A18NoJMUw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of phasta@mailbox.org designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=phasta@mailbox.org
+Message-ID: <f15f3e98ccd4d74a02c75cd8b0034efed8db0c09.camel@mailbox.org>
+Subject: Re: [PATCH v4 5/5] rust: workqueue: add ScopedWork for non-'static
+ work items
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Tejun Heo <tj@kernel.org>, Alice Ryhl <aliceryhl@google.com>
+Cc: Lai Jiangshan <jiangshanlai@gmail.com>, Danilo Krummrich
+ <dakr@kernel.org>,  Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,  =?ISO-8859-1?Q?Bj=F6rn?=
+ Roy Baron	 <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg	 <a.hindborg@kernel.org>, Trevor Gross
+ <tmgross@umich.edu>, Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir
+ Duberstein <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, John Hubbard	
+ <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	driver-core@lists.linux.dev
+Date: Mon, 30 Nov 2026 18:02:11 +0100
+In-Reply-To: <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
+References: <20261119-rust-workqueue-v4-0-707c68994940@google.com>
+	 <20261119-rust-workqueue-v4-5-707c68994940@google.com>
+	 <5eec17370f67438e43bb1c82b1d6a16b@kernel.org>
+	 <20261125181752.2027207-1-aliceryhl@google.com>
+	 <f9d8ff6a6c4a4d098e0d461da4e40474@kernel.org>
+	 <CAH5fLgjvFXX6oZRkH9OFCun4eNGWKkmoeCfVK3_16Yc75dfRkw@mail.gmail.com>
+	 <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,129 +93,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MBO-RS-ID: 03dd2d0765108f44137
+X-MBO-RS-META: san17nr4cdd9i7tzhd7wow8a35zisgr8
+X-Rspamd-Queue-Id: 4jdVgb4SZmzMkyn
 
-Le samedi 28 novembre 2026 =C3=A0 18:20 +0100, H. Nikolaus Schaller a =C3=
-=A9crit=C2=A0:
-> Expand MACH_INGENIC_GENERIC to select all existing and newly added
-> machine variants (including JZ4750/55/60/75, X1600, X2000,
-> and X2600).
->=20
-> Introduce individual Kconfig blocks for the following SoCs:
-> - MACH_X1600: Selects MIPS32_R2 and HIGHMEM.
-> - MACH_X2000 / MACH_X2600: Selects MIPS32_R5, SMP support, broadcast
-> =C2=A0 clockevents, O32 FP64 support, and weak ordering optimizations.
->=20
-> Also enable SMP support and broadcast clockevents (when SMP is
-> enabled) for the existing dual-core JZ4780.
->=20
-> Some X2000 Kconfig settings were adapted from definitions in the
-> Ingenic-community Linux v6.1.y tree, including changes published by
-> Reimu NotMoe. These definitions were reviewed and extended for
-> current upstream Ingenic platform support.
->=20
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+Howdy, just 2 cents from me:
 
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+On Fri, 2026-11-27 at 06:12 -1000, Tejun Heo wrote:
+> I didn't explain myself well. I'm not saying that the current scheme
+> doesn't work. My concern is how easy the interface is to use, and I wonde=
+r
+> whether taking workqueue lifetime out of the compiler-managed lifetime
+> rules could make it simpler. Something like the following:
 
-Cheers,
--Paul
+[=E2=80=A6]
 
-> ---
->=20
-> Notes:
-> =C2=A0=C2=A0=C2=A0 Changes in v3:
-> =C2=A0=C2=A0=C2=A0 - Remove MACH_X1500 and MACH_X2100 selections, which a=
-re not defined
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 in this series. Replace the unverified co-=
-development attribution
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 with a source-history reference to the Ing=
-enic-community tree.
-> =C2=A0=C2=A0=C2=A0 - Keep FP64 and eretnc handling outside the scope of t=
-his revision.
-> =C2=A0=C2=A0=C2=A0=20
-> =C2=A0=C2=A0=C2=A0 (More) support for X2000 and X2600 is in the queue.
-> =C2=A0=C2=A0=C2=A0 It is easier to group this here.
-> =C2=A0=C2=A0=C2=A0=20
-> =C2=A0=C2=A0=C2=A0 Review: Paul Cercueil identified the undefined MACH_X1=
-500 and
-> =C2=A0=C2=A0=C2=A0 MACH_X2100 selections, suggested reconsidering
-> =C2=A0=C2=A0=C2=A0 MIPS_O32_FP64_SUPPORT placement, and questioned the at=
-tribution
-> =C2=A0=C2=A0=C2=A0 of the source Kconfig definitions. Hunter Laux reporte=
-d a
-> =C2=A0=C2=A0=C2=A0 separate X2600 eretnc boot issue; this series does not=
- change
-> =C2=A0=C2=A0=C2=A0 the generic MIPS exception-return implementation.
->=20
-> =C2=A0arch/mips/ingenic/Kconfig | 36 ++++++++++++++++++++++++++++++++++++
-> =C2=A01 file changed, 36 insertions(+)
->=20
-> diff --git a/arch/mips/ingenic/Kconfig b/arch/mips/ingenic/Kconfig
-> index f595b339a4b84..ca9d40fe874f8 100644
-> --- a/arch/mips/ingenic/Kconfig
-> +++ b/arch/mips/ingenic/Kconfig
-> @@ -5,10 +5,17 @@ config MACH_INGENIC_GENERIC
-> =C2=A0	select MACH_INGENIC
-> =C2=A0	select MACH_JZ4740
-> =C2=A0	select MACH_JZ4725B
-> +	select MACH_JZ4750
-> +	select MACH_JZ4755
-> +	select MACH_JZ4760
-> =C2=A0	select MACH_JZ4770
-> +	select MACH_JZ4775
-> =C2=A0	select MACH_JZ4780
-> =C2=A0	select MACH_X1000
-> +	select MACH_X1600
-> =C2=A0	select MACH_X1830
-> +	select MACH_X2000
-> +	select MACH_X2600
-> =C2=A0
-> =C2=A0choice
-> =C2=A0	prompt "Machine type"
-> @@ -62,8 +69,10 @@ config MACH_JZ4770
-> =C2=A0config MACH_JZ4780
-> =C2=A0	bool
-> =C2=A0	select MIPS_CPU_SCACHE
-> +	select GENERIC_CLOCKEVENTS_BROADCAST if SMP
-> =C2=A0	select SYS_HAS_CPU_MIPS32_R2
-> =C2=A0	select SYS_SUPPORTS_HIGHMEM
-> +	select SYS_SUPPORTS_SMP
-> =C2=A0
-> =C2=A0config MACH_X1000
-> =C2=A0	bool
-> @@ -71,8 +80,35 @@ config MACH_X1000
-> =C2=A0	select SYS_HAS_CPU_MIPS32_R2
-> =C2=A0	select SYS_SUPPORTS_HIGHMEM
-> =C2=A0
-> +config MACH_X1600
-> +	bool
-> +	select SYS_HAS_CPU_MIPS32_R2
-> +	select SYS_SUPPORTS_HIGHMEM
-> +
-> =C2=A0config MACH_X1830
-> =C2=A0	bool
-> =C2=A0	select MIPS_CPU_SCACHE
-> =C2=A0	select SYS_HAS_CPU_MIPS32_R2
-> =C2=A0	select SYS_SUPPORTS_HIGHMEM
-> +
-> +config MACH_X2000
-> +	bool
-> +	select MIPS_CPU_SCACHE
-> +	select GENERIC_CLOCKEVENTS_BROADCAST if SMP
-> +	select SYS_HAS_CPU_MIPS32_R5
-> +	select SYS_SUPPORTS_HIGHMEM
-> +	select SYS_SUPPORTS_SMP
-> +	select MIPS_O32_FP64_SUPPORT
-> +	select WEAK_ORDERING
-> +	select WEAK_REORDERING_BEYOND_LLSC
-> +
-> +config MACH_X2600
-> +	bool
-> +	select MIPS_CPU_SCACHE
-> +	select GENERIC_CLOCKEVENTS_BROADCAST if SMP
-> +	select SYS_HAS_CPU_MIPS32_R5
-> +	select SYS_SUPPORTS_HIGHMEM
-> +	select SYS_SUPPORTS_SMP
-> +	select MIPS_O32_FP64_SUPPORT
-> +	select WEAK_ORDERING
-> +	select WEAK_REORDERING_BEYOND_LLSC
+> Workqueue looks the way it does because it's C and leaves all lifetime
+> management to its users. Carrying the same model over to Rust and then
+> wrapping it for each use case seems like a missed opportunity. I don't
+> know Rust well, so I could just be blowing hot air.
+
+The thing is that in C the only real tools for lifetime management at
+our disposal are either doing it right manually with discipline, or to
+do refcounting.
+
+Exposed refcounting, as Danilo pointed out many times, has the
+disadvantage of objects being able to live longer than they should,
+like outliving driver unbind.
+
+Next to refcounting, Rust has borrow-checked lifetimes. IMO you are
+right that they make the code more difficult to write and read.
+
+But effectively, if you do "internal refcounting" then you just *re-
+implement* lifetime-checked references with refcounts: an internal
+refcount, wrapped-away for the user, and constructors and destructors
+(in?)transparently manage the count.
+
+Whereas with lifetimes the rules of drop order become visible to the
+user directly. Which is what you want, basically: tear down A before B.
+
+Refcounts would then, in this "Rust model", be the tool of choice if
+you really *don't know* how long something shall live, for example with
+objects you loan to userspace.
+
+
+Greetings,
+Philipp
