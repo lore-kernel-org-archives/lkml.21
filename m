@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032250;
-	b=f/hi6tLN65I0Yi6h5XJfE5NcFk8LpAaerMPSK9KKOcKzmIXAHQrhiaVetX1i+3bBrItU
-	 raabxCnXxVSk78SWWN/11cwRH98l/Sx4Bx7uzBWd7D/dkaCe4iyrox+DlQaM3+anpwNfk
-	 nZUPzRO8aDWNfGveVKkTy9fAJtwPJa4WdpqUiMW6EwTo8n8N4NDIHaIdYm3oYR6ilg+oS
-	 J1GSPGGBgOSftTVSZfvuqD8C04w8h4IpbO1bOf3IwVb0I1ax4OIlchZGNFpoiYn0WI0eE
-	 Ic5DRUJd9S8kVeZGt6gvA4FJo2RCZE1uLoPG9RT7gJLt8XrQMudKA09tc23xdHC6htw==
+	t=1796032252;
+	b=fHlaw2ZsAD6aEZ63o2T3NeWQ5wLWQ5m1mMR8h4Q5585nXOumgBKXCtb765NFQqmIAXxe
+	 JTUi7LS4bChB8+h/vEo78K+UOGKgCHeSRHb9zfvN1wrYLyyNXQ4Vh/aK6ktJ9um7tdWaK
+	 nA9g7FbOQ06JC9fbetqXFQHlcp2PugibsX6/Ycbyu0D/3/IQoFpA6+285edUacxeXKn40
+	 d7B9yhCb/YJwwZKi+Ef2mDPVNinxJHJUEpuoJcXXyFFi3oqkZMZo2UTdFJXzhpakxlDWP
+	 HckWwklzclYVct1fYh1ZlQGhAzg/6F5V8hHurbxQ8ihzNidHocrfkx/iPKE1mrll0jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032252;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rmOusNq18odZn0kZwpkQGx5AGJw94BJ71Egxa9Xx4xA=;
-	b=MUJOx0cGzHYQsrQ2jxMgeiH4iphCR60deGEPM/coc2l58EgPw8mcrxBjxPGtnCnSDWGK
-	 qZkXWDEsuhjcr6/gEvR/vgnQ7IokCUvHi6a+z4MehC3fj4HjI7Efg8J4m49XNEy+MTs+b
-	 LzGxSZl5rSJ/+xbEq1q7uC3TBOaws0Atw6wkYYRT1PdNNPO9FtRAc1O4fJiQF5SwIz8Ss
-	 neOeJGoddXK57h0tt2gNsTE4D7HhwAw8OktHV1n1YBxJfAjQaABhajWAvx8G6+0lpebzE
-	 H7Bu7Ecg5wYr+iCv42lFbD0BoAmfYJrOMD45DQCJHMsT86ilKTTDfpUmi4eLj4K2jCg==
+	bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+	b=zEBBSmeTxHNwPztq0xTR+yMIiEzEZwEMgLG3vWRZm7zKb3IPkiadch5CjagejFiV8Pva
+	 Xf7bahhvv6zw1pYEk9zrgc7CYzErCMkfP0zhb2DynNU/Q8MYg+7lrmkKEvzOmcrv7GRyE
+	 tXdSGOogbcuMAUUYQD86AX/o4TkPvcNFHXlIc/1XnUCXY5JDwN6MioXbwlMAyauagVoBf
+	 X970tCWS7rvYGsEGy3KCxS0Z3hSzbG32vgxwya8/J3K0TIqSCEKEC4Lil8CL68p16vDp6
+	 yTZVOMSWnakcENxLYsMerhgPlcKhLgTtrXp68mR0LLjep6youx1NcGxpZlHloeDbiFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pkYcq1y9;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nvsT7Tcu;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63213606A6AA
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:50:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63213606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2888606A6B9
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:50:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2888606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pkYcq1y9
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so92918915e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:50:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nvsT7Tcu
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso13835845eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:50:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796032249; x=1796637049; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796032251; x=1796637051; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rmOusNq18odZn0kZwpkQGx5AGJw94BJ71Egxa9Xx4xA=;
-        b=pkYcq1y9GHRe/MrMEGzZzga3KpMn/uEcGpx05nkqAIkehukWk+uC0ys8hAAcJE5fRh
-         BchgRiOfN3eCm4FdHzlYxHXFvJrBLxpbOazQuavY6ycwpOQKeXQLfTbi2EzJOqECWnXw
-         fWhFis8w513F01y8giAbSFZCobtm4o3uk0BL4F6G9+ahoE7YoplUHL364CjJ0c78CzsC
-         yu9mzFofow3KV39CSfOPcjWpSCJNhM72MvEHlDltJR6t75VUOP+kWNm0V3HQY0hUxLFJ
-         TEoaSByddQKaC+/BKEPDCVYsLqyfiwqKP/76t7dCMmEFdh7Shh849aVfn9pTvxS4ufNy
-         babg==
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=nvsT7TcuGaEwNeeJkgt2stoPae8Rl/+Nw5kHVNuZoPhoHI+8wJRh+CNbLUePajuLk+
+         V5LRnvNjZUw/HMpFS3RzI/XuAYVY8s1HM7Dj8yh/ql4FQ5sOrmG5+lMAAezgwsANiQYL
+         CzLQeP80EmGlHtAKQFBgK1H/dWn0diF/2cu2akghmjQlOYx6B1JxrjvBUPbfLQfsJYMm
+         V8WzHT3PmcmxtmWc+iZ9VKjK3U0ug7vswFByyCHq41nnGWhLmSbR1/C305PZtnc392Aa
+         2X4rkeSWNe5uy2JeBl3xDdtY0MRnAQolD+Y3MIV+9INCHfb11cmWWmHkNDYk+69jvLa/
+         Bkog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032249; x=1796637049;
+        d=1e100.net; s=20260707; t=1796032251; x=1796637051;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rmOusNq18odZn0kZwpkQGx5AGJw94BJ71Egxa9Xx4xA=;
-        b=tVcDofncjFTPv5myfaA6JEXRmCJkdLpZ0d+cTpSj6ERXar9bWbW84PCUB83cPdmerE
-         kBp69/CTEa/gu3mtr1lr6DtOAh1TYft7cf987oT6JUVEP5FMFuY+6TJspdsz96htjWAY
-         I7TPk1fi20c41TscbsfKk7tAxORzFJhrctZnFqQnUl1ssv+aIqOfe5IUniWIRz6cxaCp
-         FwvEkCbBBEDSiqm93KzGK5OttIQ0hTgjIbzD3QVCszs4yCD4mb2DTE/G8IC8lSBBJ1Zd
-         jkC8REGcZnb5pjbn/QU23raJ18eY5uMvQwU+S/YtVWuXYp5OvVAda3an+AZCnFGIJ3uX
-         sI+g==
-X-Forwarded-Encrypted: i=1; AL+hErHqYCSHV/RBhWc5qgAVaNUfKBI2t5iDK35GnABH+5jvl8Jge7m5xgxR08So0TzpiyFNk4kCdLOS5RzDM64=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uEEau2221eARaZ/0mbEz878VLUKt+u3DhpiYfWA5z67bgu5SR
-	4MztFRJKW0dZgYt3bXZssBMhFZOWzxS27SZlWpvUcemN3VcEPn0XqA79IZ6FNQLt
-X-Gm-Gg: AZFdTZcaf+GCLKXalLhCNyz/YRvs5uJ8Ov3E0B6t7J0BAj0tNBit2DUs2RYUSQ5hBIA
-	fZD/c+syZwOBLgT/iYi+FZjdVDKzIiIS5afUcxofUauSaQTtxYMLpM7vGPRpMPBamtVX1OP0KdJ
-	2EjgkY5B/qTKTC+MfGt7YbLQU8k4JSPCtfDnZIrNf+TSJe17mB6MPNvYc/7EcAxS7Vj1yaLepEd
-	oLtkq4ZTeMeea02IestrxrOy4v2ZSqnWFw/XNy+TYt1rzcn5qfsvGd543/7g2X3O7wk7k/3rcmM
-	cYv9jjDJnj+QassjP9ZuubDTDN/QiQPds8aWkdhhB5jgP59GTDCDSdcTxgR5gtI+T2Wb3WhPfmx
-	dqT96ZnDl31ioOOLY329V34SWfD8oIfFjgtvQJvC1SQjeW3uALG1pI8tLZIosWEl4JKxMTFQxRv
-	b751tqPmWqqTfTAoVKYWoF9203NoX0KISG9hqTfxAoxsWxTWgTpWRXPq30yr/ZjnuwdN/vOzhlB
-	B15BLKnlg30gzekaooY8clYuehyNgkBZgI2aCeMxlHAoJRx2kC/LdGE5rEeMf51BjIeTzNAnhqz
-	Ds3OAqygb5ZJzbCIrSH0Z64RrdR7eGtIExU6ylC/uG9fEUOp2rUXav6nfS9TEDlalLuhKQFzBcT
-	HIAlihCLs18wfapuvLqIl5Mbl2fdMfab9/8ftmY1R/fHVo0oO3almEWk+n7ERNKwXsIjECQlhpc
-	zAl9QWWXN5O9dZLfI23F2VMtrddBCZj7XSYC+o6cGetaMyOJaK6+zYwPy/dm73d31Yi+cHDU5Dh
-	A==
-X-Received: by 2002:a05:600c:4e87:b0:4a3:59c9:a758 with SMTP id 5b1f17b1804b1-4bb88922c81mr646594165e9.32.1796032248729;
-        Mon, 30 Nov 2026 01:50:48 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1080-8fd8-c252-0ba8.ipv6.o2.cz. [2a00:1028:8388:a84e:1080:8fd8:c252:ba8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b5f6sm59591566f8f.34.2026.11.30.01.50.47
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 01:50:48 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ath-next 5/9] dt-bindings: net: wireless: add QCA6006 binding
-Date: Mon, 30 Nov 2026 10:50:38 +0100
-Message-ID: <20261130095042.41330-6-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261130095042.41330-1-pepe.schlehofer@gmail.com>
-References: <20261130095042.41330-1-pepe.schlehofer@gmail.com>
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=CwJnZyz6BmYBn13/23s4/EVP9FIXt1ZiHHiu0TA7TpfnUbEOPDMjATt7E/YE0gz/zp
+         gsUUrj0a6Afj6720YJttx9Rod2VSflg114+KmRnph6fDw3E+rOnHNSUFAcOPi69ohOFm
+         yVhxyOu7hLOrI2PQi+KJ9pWVZzr2hBGQrKLHA+Tf1rkbMQYchZ3rjdQmQAZXaF30h6sF
+         FOg4hUT0GUtN0IT3OVBAfUa8B5DSoKRsaqUedGFkg1eNq93Lidspgs3XKdMEvq1MvVsO
+         DqHiXhyf8PGNnVyYsQSdRe8YLPLfSucGj/VaacYPhlCiIiOyHPYR34ZuCuzEyJEDU/cm
+         eIyQ==
+X-Forwarded-Encrypted: i=1; AL+hErETv519kak4C3F1wcuWx1A0c2cfA4jcDgbgHtRH26O+B3QeqQaa7ITX0+yPFbgtSaChYH8RhG9NbYD4hyw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94kT1tbjfIHY0F5xcSExznklW0bwSS//MyqVi48TIy4CzbPzqH
+	cN+tQCPEgxq+CumUTGCVYmG6JXP5xQILhxtfoYsUaRWcb0SrNUVCgSY=
+X-Gm-Gg: AZFdTZfRXXdSUjjR6QtS7THSSLLDeIZwEI6+vljDUGeC41mm0brXRK507aMGckRhZcx
+	9ZStwmTff6WE4njSk8ZFVFJS2/IpTk98G4cQW7iJgXdY8aAcCN2IoLOeguwLQuD6OYqZCTuMdfn
+	Xag4qY5/BMry7VVWmglVUCtPu0X/QkWDnmmjSAXP2xC1w7uP38oPbClwM4GUdKEHG5goORvgZ+G
+	sh+GVs5F80/8LU6voeKCQijDRc5hrLodGrDHFraRjSFOtXSf+P4FBEjfNmleoi5NjgAhKexHKpY
+	+jpSLGvgtDa3P8MXV+pCkoZbWBs8e7xlazvVwNQFxJG7uzXB2d9t7BLl37fwY4V0gb7iA8MZiKe
+	G5U4TUgTNpif4Iao8hZHSY0dkMibbxNjJBYPJX6dGzhKSrLZe6k0lvb5jjqlzrwNmmMnJ3bbtEk
+	tqcc6Q4loCwDIOou0P+b2FYQC6zhDMT1iSgSB9hez1O1hWCu1arl5aZGiCVi8v17SGCERVQ5yog
+	EEAp0qbIhsOXyfnJQenuqHSCkBaQ5rtPpW7+EKo4i1hhwkJY+wDfY/zXa31P4LE9utE9KdWVfz3
+	fTSehOTs1/LDTECOpKQ2f9K+yh8v/jZekLQmQm4f+wkneOhWnhXvVLdai+WIHMTb
+X-Received: by 2002:a05:7300:ce11:b0:361:167c:2364 with SMTP id 5a478bee46e88-3856f148c9emr34495936eec.8.1796032250725;
+        Mon, 30 Nov 2026 01:50:50 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.64.11])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm41157859eec.2.2026.11.30.01.50.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:50:50 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: atharvatiwarilinuxdev@gmail.com
+Cc: gregkh@linuxfoundation.org,
+	linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH v2] usb: acpi: Get correct location data for Apple macs
+Date: Mon, 30 Nov 2026 04:50:44 -0500
+Message-ID: <20261130095044.1504-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261123062519.11531-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261123062519.11531-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,97 +100,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the QCA6006 (AR6006 hw1.1) USB wireless chip as a USB device
-node, so a board can give it a MAC address and an ieee80211-freq-limit.
-The Xiaomi AIoT AC2350 router needs both. Its QCA6006 has only a
-2.4 GHz front end, and its board data carries the Atheros default MAC
-address.
+Hi,
 
-The compatible follows usb-device.yaml, with VID and PID in lower case
-and leading zeroes suppressed. The common wireless properties come
-from wireless-controller.yaml.
+Can I get an update on this, please?
 
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- .../bindings/net/wireless/qcom,qca6006.yaml   | 56 +++++++++++++++++++
- MAINTAINERS                                   |  1 +
- 2 files changed, 57 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
-
-diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
-new file mode 100644
-index 000000000..3f727c368
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
-@@ -0,0 +1,56 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/wireless/qcom,qca6006.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Atheros QCA6006 USB wireless chip
-+
-+maintainers:
-+  - Josef Schlehofer <pepe.schlehofer@gmail.com>
-+
-+description:
-+  The QCA6006 (AR6006 hw1.1) is a wireless chip connected over USB. The
-+  node describes the USB device on the port of its hub.
-+
-+allOf:
-+  - $ref: /schemas/usb/usb-device.yaml#
-+  - $ref: wireless-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: usbcf3,9372  # QCA6006 (AR6006 hw1.1)
-+
-+  nvmem-cells:
-+    maxItems: 1
-+    description: Reference to an nvmem node for the MAC address
-+
-+  nvmem-cell-names:
-+    items:
-+      - const: mac-address
-+
-+required:
-+  - compatible
-+  - reg
-+
-+dependentRequired:
-+  nvmem-cells: [nvmem-cell-names]
-+  nvmem-cell-names: [nvmem-cells]
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    usb {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        wifi@1 {
-+            compatible = "usbcf3,9372";
-+            reg = <1>;
-+            ieee80211-freq-limit = <2400000 2483000>;
-+            local-mac-address = [02 00 00 00 00 01];
-+        };
-+    };
-+
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index deb787820..7b9e18566 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4384,6 +4384,7 @@ ATHEROS ATH6KL WIRELESS DRIVER
- L:	linux-wireless@vger.kernel.org
- S:	Orphan
- W:	https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath6kl.html
-+F:	Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
- F:	drivers/net/wireless/ath/ath6kl/
- 
- ATI_REMOTE2 DRIVER
--- 
-2.54.0 (Apple Git-157)
-
+Thanks,
+Atharva
