@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020683;
-	b=xYYatY8f6oN92sL64+A5s7+TumnYfjwJGC05T5DPn3dYnijInbkiH/xXxEx7XnwZotmV
-	 gM1lh5UFd8S7GYMduwM6/IXVLdlrZTxbU8avFQqh9wr/iSTANkNp6HfIsI1PvjTSZ7lDG
-	 OXm8XpNEaptp455XKc7cJ66/nSPK8O5Z7TGA/ReYImaRo0NM8gM1YV3NLTUWCER57v2EZ
-	 8kjSEQQVMYxS0oFmPDZzL7o7bJv16ALaDesa/UxybA+uMjZhl47SNdhe9fegdIVi34wwu
-	 enDZRDm6blDEvOT+GdXU9OmTFwIF4nA1Ibq+4WXANgD3EZ4TwFzNnMoLSQ5jWCag1ww==
+	t=1796020788;
+	b=zeaDq+kQZkkPEQaf4EbrjQ3Mcz0UXTXBAqjeJKEgTbmxRPqPUXniOvPoRBjuzYzDs7oz
+	 FF9f8HAvJnnGCv2fwfEfOmRnvT0l+zBDgDwnB8o6wnf6LrqMwJYUHVtDczzc3OG3y6Af3
+	 b9LjrQ81lePLHH4HunbNcq91R2YbTJhRbZjPLluDvxKLIw1v8AOVB1WrCSUkg7cNcHOMC
+	 aLxmK9Vja1hkgveYS1QkgiM69nGuVHm/SZk33nXWJchrtfIGrhhC2LQBNv7TedaeqK8ja
+	 TYikGToHGwUJVFKd6ljgE4e/GgZFBEgUIzeRXFzF+ENxzdL8SK6btbx+4sqUER+WZ8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020683;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=KtlKmd+Nb+QClUKjbFpd75qJCi2+iA4jWtz92WDKyIg=;
-	b=2xS0RTWUtSccbrUXYDTYbyoCjq6ey9PHCE44P8XvNLhQaca8yrGzXUdwbOvD4PvLwUrg
-	 bgRn8+csDSLLexoprtcU9UjZrXupAEyPwuLL/9yY3SDYNO83ChhanC9ZcLB7QQQgkaCA6
-	 AolTbqZ8dQd6qk2lPfwdx5XTuwe34X8PT4z/vZsC4QC18tL1zxucKyB/TfsYNBwV7+ES6
-	 avzf4jzKuwqsev0S2zGkK+VEWFgnoIqhqLPjRBPBri+JFiwy2INXGxVEtQtUjb6KYZde6
-	 0Lt0VkF8Y0rgnAIPB/wsQ0R0/LuK7FZYL18qfkbcxSFYokLnfoJgNZl187u86ZkRJCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020788;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vM1wTjSZMGkLE+IssdfDk20671X/HlMB13nzXF9dK0Q=;
+	b=JlJsjXgFZKgFQSx2/owqzip+Clog9xgDmsgBt3aDLgjVvGaRh+H2P92c578ZASDnAi+I
+	 DSWcNsxo+aBGsgiiAr0VFKaEDLRbjf9x6qVP9R/GEiDwK7bSzN+7oZW6UsR0YctB6E8vm
+	 PL7L+gjdXZ/Dua6Xadruy2OErjvMaRiTDW8fQbaxrEKupiqvorTgli3RPGNWfnjQhws8V
+	 bxpU83C9sBevMuhlLEr2bef/+vAjWpr1RODHpkEddPgWr84ap0TsR5sVH3q1iJNzo+Zt/
+	 ptQbseLo9aSBUPl84URQvgMp/8SEVtcFtPhAXYqWbtJ4nuGSxU1u8yv5K3eQrO+UtEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WpfN03M/";
-	arc=none smtp.remote-ip=91.218.175.41
-Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=tlUsNheG;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04830606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04830606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96D1606A32D;
+	Mon, 30 Nov 2026 06:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96D1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WpfN03M/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1+FVYB5+DU6fEC3lmCkDU2eS/DjfiIzUxM4MzWyH0xs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796020680; v=1; x=1796625480;
- b=WpfN03M/4HCDlurWIhk37GdSzx4dsIcGtcx+4iRUhJWayb+o1/4Z1z5dZVd7XalqG0K6j/qQ
- +SrZ5DTmoZ8GjhLwH2V0fcyd/+5WJXL9JCt+ty7AAwHx3P2BfI20Ta3zgzHvX0oWBf403wDYKVf
- QyHPPrAnrqtCHIjQeNW6B0ks=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7b79a2873375582a;
-	Mon, 30 Nov 2026 06:38:00 +0000
-X-Mizu-Trace-ID: 7b79a2873375582a
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 30 Nov 2026 01:37:51 -0500
-Subject: [PATCH] mm/memory_hotplug: return early from try_online_node() for
- online nodes
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=tlUsNheG
+Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 292234DC;
+	Mon, 30 Nov 2026 07:37:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796020628;
+	bh=I155gyXR1iXamCaFDUPUu6yFBAmsMJ0GAIjl8Vq+58k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=tlUsNheG6XL//vNcuh/UNJE7oYVDL8xskuHdqQu64vW0uj5SGM9BpfHgOfeRo7zal
+	 2g8326zi+cmCDwTxN8hXckErF/IMBU7O5ay4Slzoav2K0CbVVrBs5A/4fFXD/88rRd
+	 Ji+Yt9JcJZ172govDwf4r/lzrO6xG+F9l4zzZWZE=
+Date: Mon, 30 Nov 2026 15:39:40 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Bui Duc Phuc <phucduc.bui@gmail.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when
+ LCDC is stopped
+Message-ID: <20261130063940.GC24781@killaraus.ideasonboard.com>
+References: <20260707093004.987846-1-phucduc.bui@gmail.com>
+ <avRbEGoPh3bqR93f@ninjato>
+ <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,73 +68,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-feat-memhp-try-online-node-v1-1-b65dd4a9af92@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAL4ZDWsC/x3MQQqDMBAF0KvIrDtgNETSq5QuxPzUAZ1IImIR7
- 97Q5du8iwqyoNCzuSjjkCJJK8yjoWke9QOWUE1d2zlj+pYjxp1XrPPGe/5y0kUUrCmArfPe2zj
- 01k5Ugy0jyvnPX+/7/gGIpTCtbAAAAA==
-To: David Hildenbrand <david@kernel.org>, 
- Oscar Salvador <osalvador@suse.de>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
 
-cpu_up() calls try_online_node() for the node of every CPU it brings up,
-so that a CPU on a memoryless node that is not online yet gets its node
-onlined first. try_online_node() takes mem_hotplug_lock for write with
-mem_hotplug_begin() before it checks whether the node is online.
+On Sat, Nov 28, 2026 at 10:27:05AM +0700, Bui Duc Phuc wrote:
+> On Wed, Nov 11, 2026 at 7:09 PM Wolfram Sang wrote:
+> > On Tue, Jul 07, 2026 at 04:30:04PM +0700, phucduc.bui@gmail.com wrote:
+> > > From: bui duc phuc <phucduc.bui@gmail.com>
+> > >
+> > > The LCDC on R8A7740 may show a completely white screen after resuming
+> > > from suspend (s2idle or s2ram).
+> > >
+> > > After resume, both Set A and Set B registers are reset to 0. As the
+> > > Frame End interrupt is not generated while the controller is stopped
+> > > (DO=0), the hardware register switching mechanism is not triggered.
+> > > Consequently, Set A remains at 0x00000000 even though a valid Start
+> > > Address is written to Set B, resulting in a white screen.
+> > >
+> > > This is a timing-dependent race condition. In some configurations,
+> > > debug options slow down the resume path enough for a Frame End
+> > > interrupt to occur, which can mask the issue.
+> > >
+> > > Fix this by priming both register sets with the Start Address while the
+> > > controller is stopped, ensuring a valid base address is available
+> > > immediately after resume.
+> > >
+> > > Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> > > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> > > Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+> > > ---
+> > >
+> > > Note:
+> > > It was originally posted in March and has already received both
+> > > Reviewed-by and Tested-by tags. I'm resending it to bring it back
+> > > to attention in case it was overlooked.
+> > >
+> > > Changes in v4:
+> > >  - No functional changes.
+> > >  - Resend.
+> >
+> > Still not upstream? Who is the person to pick this up? This is a
+> > valuable fix we surely want to have.
+> 
+> This issue had been around for over 10 years, and it took me two
+> weeks to track it down and fix it. It's also been about eight months
+> since I sent the v1 patch in March.
+> Hopefully, the relevant maintainer will consider picking it up.
 
-mem_hotplug_lock is a percpu rwsem, and taking it for write waits for an
-RCU grace period unless another writer released it shortly before.
-Bringing a CPU online through sysfs, as done when hot-adding vCPUs to a
-VM, therefore waits for a grace period although the node of the CPU is
-almost always online already.
+Geert, I've assumed you would push the patch, was that an incorrect
+assumption ?
 
-Check node_online() before taking the lock. A node with present CPUs is
-never offlined, see try_offline_node(), so the node of the CPU being
-brought up cannot go offline concurrently.
+I've just noticed I'm still listed as maintainer for the shmobile-lcdc
+driver. As I haven't worked on it for a long while (and I'm not even
+sure if I have functional hardware to test it), I'd like to retire and
+leave you as sole maintainer. Would that be OK ?
 
-Onlining CPUs of a 32-vCPU VM through sysfs, base and patched kernels
-alternating over 4 rounds of 5 runs, median of the 20 runs and
-interquartile range in parentheses; "single" onlines one CPU 0.3 s after
-taking it offline, "16 in a row" onlines CPUs 16-31 back to back:
-
-  case                 before (ms)           after (ms)   change
-  single          24.8 (24.2-25.9)     16.7 (15.9-17.3)     -33%
-  16 in a row  143.1 (139.8-147.2)  130.0 (127.3-133.7)      -9%
-
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- mm/memory_hotplug.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 944ea6fd88562..eb50d6e0fe48d 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1299,6 +1299,14 @@ int try_online_node(int nid)
- {
- 	int ret;
- 
-+	/*
-+	 * A node with present CPUs is never offlined, see try_offline_node().
-+	 * Skip mem_hotplug_begin(), which waits for an RCU grace period, when
-+	 * the node is already online.
-+	 */
-+	if (node_online(nid))
-+		return 0;
-+
- 	mem_hotplug_begin();
- 	ret =  __try_online_node(nid, true);
- 	mem_hotplug_done();
-
----
-base-commit: 2fffa854b7babdaf17e9722636015dacd205039f
-change-id: 20261130-feat-memhp-try-online-node-469994f7344c
-
-Best regards,
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+Regards,
 
+Laurent Pinchart
