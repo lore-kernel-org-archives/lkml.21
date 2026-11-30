@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027586;
-	b=1xQRFmcxeml1fO5hXsI2c7CixXV56ar2bCIoouDtkVvOGj7fauJaDxt1K27a9xawUR90
-	 xeHOXMMezxNrDLqmBgBtSA1Pa3OjoB9ZDZiADuvAm1S/x3R3H5Dj3zU9b6MNDWh7Vl/05
-	 M/W3XxfsNJt89Os6hsu9++otWBirVnVRja290s9HNh6QymPFMPoymJAb0iGOUQZ8kVMPY
-	 uF+ngRAU8yE7Z+sgkh/x7Zg/43/tDl/W9SBhSLJ423EdwiP9fHNLLyKVVDhbLue+hJInn
-	 RoTD30YhRoPxPgZf/pV82SXV8UMeTPEabl2KNfdrGvDRva1EZS3QzK8GFIGpuaJNWXA==
+	t=1796027602;
+	b=HJlCBA0hxj35r7VjLu4H2d43JS4vLNwQ3HNQ68acLAhPBM/u/y0QxFqjUEqwlBtQj/vY
+	 767nf0sA15wNC5BqVRCudExj5ZIbr0YvSuVJzsRly0HB1ymWZxDMVaLfdYvJ4++IHMFhJ
+	 PWUS8IMM7VTcfYAfdkwF0DGfDHu+MfkLgHo9YGST9maf9a0m+Gy6zXtqx4K4bpBIz2HGz
+	 oFXXvboaBmh+gLcAx0+DW79GqpTEIAdkGBz0yX0lf/Cd07IYS6I2OK+FVcApCFp1VsK6u
+	 R6iYnkvMctJrZBVS+cp6eugpglVV5KT3bTl1DlF6GEFu2BWbBElNWJWAA3QE91bOi5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027586;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
-	b=HfxJMcn1P6Fhru8zo38LKR1ogddP/zMCyPueJJM1t+iRLU71PNQ1VqnyBScp8iX7slPq
-	 BEdiMM+xPjmXUCIdjZ7nN5XSXynpOOLHowS4DYs33GG/5zXn+zMpVUsssU6gK0jYVM4MN
-	 uvFy/GdOLSUe8CKL2VpaSJ4KZnJHVjsfytRiQx1to4ywJA4Mr4Sacqqh+nSs6hN1Anb3Q
-	 6NqQFdSX5ceMOUQH9QGmedL3DqP0xtjBBkiXcYsRRXiVcTgI/4THBGg1iIQqjjPTgpysi
-	 cZXXo3vslMX77+gH9sZhLUGTjbKlHpYxLXTUOpUl71ioFDtSggFopIf+GVYCIF3DMjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027602;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=yAZYSBlFWnMGdL4jX5IkWw64uvkdDWx3jPt63qy4RyI=;
+	b=rXD3hXEV0RP2YKwAP1q+oSscz46xMVLa3plLBiQazPIxF2u6xPP0bQk9P+uTXrijSutC
+	 nvlpcqGcKzN2E4KeF6bhNil5gQ8eGa0v9DfPNJtKEnD4FKTiOn2YUijLCCYf7cLsaOD7m
+	 KYmhuHrgXKoY2XrRroZMkkBWigvAR3jaFAYfZqN5kcePmUBcOXHNVw6fW/BZFHRzvTDpf
+	 CFxtJIjaHySeE95ZzKU+Dvo1mGF8P9Bf6PfHiqpHzeHSxQFjrG1uULK1GM1YZ7oXT2Q3X
+	 q9+JWe1yxjTtv52LqvxqwAt/VdZAeyGJQEgespKUQujgpyOXhw9Z6lFmLMkqOwgizLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b="eA/D7s+6";
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B93606A329;
-	Mon, 30 Nov 2026 08:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B93606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dtPoETln;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B4F0606A68F;
+	Mon, 30 Nov 2026 08:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B4F0606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=eA/D7s+6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796027539;
-	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=eA/D7s+60v7it4m9I2S6CXHwUP25aMQwso2LvQV+KvpeAVuG9PoljbgQbfnwydOTW
-	 hkpNVchz6auwvu82QsCMUuLEZGmnZZVxFoc02rd45PvV2f+Bx5HSUnNFbcBCZUNteZ
-	 TutWyUULoUiWMYqJLEhPf7oMESa61V7eNoQ5G7tE=
-X-QQ-mid: esmtpsz18t1796027533t21bb1fc5
-X-QQ-Originating-IP: xnjZiofelt77CHbWlUsZLH5cxetF7kItdqixiBJASwA=
-Received: from = ( [183.48.246.22])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 16:32:11 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 3211602318136116084
-EX-QQ-RecipientCnt: 19
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dtPoETln
+Received: from [10.95.64.116] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6EC1A20B7166;
+	Mon, 30 Nov 2026 00:33:10 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6EC1A20B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796027592;
+	bh=yAZYSBlFWnMGdL4jX5IkWw64uvkdDWx3jPt63qy4RyI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=dtPoETlnr1lQNRY1byhkXDO428fNm7+yav+JMBwywC+WN9CeaN2HfOAqCTNnxHnQw
+	 S/FJsmRsjStJnh20w6SoquSwblZHAOTFWLnCdZhbB09rqBkvaVtlVG7bXpBhsUQtRn
+	 Gk/UpXeyrExJprLkwBfAEOhM8KgGYJCRjFcmFPVw=
+Message-ID: <5bb09f89-0301-45a6-80c2-7f04e787cb74@linux.microsoft.com>
+Date: Mon, 30 Nov 2026 14:03:15 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,87 +52,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 08:32:09 +0000
-Message-Id: <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
- "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
- <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
- <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
- <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/9] dt-bindings: embedded-controller: Add SpacemiT K3
- EC window
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Wang Yang" <yang.wang@deepcomputing.io>
-In-Reply-To: <20261118085742.1817536-3-yang.wang@deepcomputing.io>
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
-	<20261118085742.1817536-3-yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MLS+ZzjmY4bhWdjKJ4u65dCAEFOQcG87b7QEm9FpD4xFK+Aj+NwcAfU4
-	or/ciXNj5KI9RM1hZSXytfhCLALHJgGd9Eb6nNvx+2nrrhJMI/QlozU73d0Hm/4FUfuVePX
-	zXNxViKgiYbwmwdPEXJJyPEhfCagS83O2tM5Mp/mpMCyRLtRG2+s8pSoxBjWJEG1RGo0Y1o
-	rwKLBtoxTLCJFCuWgUtJ/p0rCWQPm1ufTKXzfhLabH9+8hasdanw/AJl2p7mj2qDNnCvrXm
-	+inJGBUIEsuPmYY/5pTCxRFKuw8yxpo4HcYua/uA2rzXmau7nw3caPLy5dOVAOEI/r/tn/h
-	4Hp0mSK2PZHjHnuL76K8kOu1o2skAHlhf0wd2enso6zgCigh6opfqig4zysWkZH/QW5+uB/
-	ulCI4H3cJRvurge2Yaj8ZB0QMl+AJFdmwutJ6WIjXbQ8eVoFK7XY78f/7+IJD/x0JhmlBmj
-	go1V4x4Yl0o6S2R6/Fbdl8/SH6Hp+ty74jnW2sozFKzEWK3tf+oH2YZ463o0rtr7fWBcEJ8
-	OgO6+Cdvvw0BWpmUdV9ntqzXMPINTzJzrL+XlVjyOOUkgum9gMYjXVe44ubSLiseQndcKZY
-	P7s+yzkkQHsHcxt/qnBsIxKHD7KBFDO6HLEzbnMJnWU3cf3SdfcviE0zoIH9ll9Pxw0iAkC
-	sPNn2oaeGBsPaEXXRH9xfEwLv83nuW88mz/Amatp3nywSQ9MMRh3KvQiCaoCFbBPLafKItV
-	pN+jJ74iLqk/xwC9cohpTuVl3IzwoC2V3a4jXR0VeK0Bj2QaS8my2UV3ROYHEbM5IwX6G9D
-	Ltxo5KCqrpmZI17vssKT0w94qUspgZ6C0Q47anqcm/FMu6lua9Hhnnxss3g29+u62Vy7bUo
-	QPjpVyXDNVzmS5nCijm+3Qi808CdzWLl6C9/K6SHI90c6CnFD/B+kkIRlXG130UPNryheBK
-	gKR6Pj/2dN1Tejx7t9ctWSAt1Cy+NytzPUpZ//KffuikZ6xWzF2soDG1OOBNTYueMl4t+PP
-	RgWgbd1wFqXMEPMu77vvE9gg2+tkmn1fe+djAKBQh7uaPgaDUxHQdPpzogDoNT8yQzDb+Eu
-	w==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] uio_hv_generic: Close the channel on remove if it is
+ still open
+To: Yuho Choi <oss.patchbox@gmail.com>, Haiyang Zhang
+ <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Michael Kelley <mhklinux@outlook.com>,
+ Emerson Busson <emersonbusson@gmail.com>, linux-hyperv@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261129184024.1092604-2-oss.patchbox@gmail.com>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <20261129184024.1092604-2-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
 
-On Wed, 18 Nov 2026 16:57:35 +0800, Wang Yang wrote:
-> Describe the K3-specific non-linear peripheral window in a vendor
-> binding. Reuse the existing EC keyboard schema and keep the Google EC
-> binding unchanged. Point the vendor controller child schema at this
-> binding.
->
-[...]
->  patternProperties:
->    '^ec@[0-9a-f]+$':
-> -    $ref: /schemas/embedded-controller/google,cros-ec.yaml#
-> +    $ref: /schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
 
-Patch 1 points the ec@ child at google,cros-ec.yaml, which does not
-accept spacemit,k3-cros-ec, and this patch rewrites that line right
-away. Please add the EC binding first and have the controller binding
-reference it from the start, so no intermediate commit describes the
-child wrongly.
+On 11/30/2026 12:08 AM, Yuho Choi wrote:
+> hv_uio_release() closes the VMBus channel when the last file is closed,
+> and hv_uio_remove() then frees the ring buffer. But once
+> uio_unregister_device() has run, the uio core no longer calls
+> ->release() for files that are still open. If the device is unbound
+> while a process has /dev/uioX open, the channel is never closed:
+> 
+>   - the host keeps the channel open and the ring GPADL established;
+>   - hv_uio_channel_cb() stays installed, and dereferences a NULL drvdata
+>     the next time the host signals the channel;
+>   - after the driver is bound again, opening the device fails, since
+>     vmbus_connect_ring() finds the channel still open.
+> 
+> hv_uio_remove() also frees the ring in that case. In most VMs the pages
+> happen to be leaked instead, because ringbuffer_gpadlhandle.decrypted is
+> still set. A channel with a confidential ring buffer never sets it, so
+> there the pages go back to the allocator while the GPADL still covers
+> them. The same happens when vmbus_disconnect_ring() fails in
+> hv_uio_release().
+> 
+> Close the channel in hv_uio_remove() if it is still open, and hold a
+> reference to the uio device until then, as hv_uio_channel_cb() uses it.
+> A process may still have the ring mapped, and uio maps it with
+> remap_pfn_range(), which takes no page references, so keep the ring
+> memory in that case. Keep it too when closing the channel failed in
+> hv_uio_release(), as vmbus_close() does, and warn when the ring is
+> leaked.
+> 
+> Fixes: cdfa835c6e5e ("uio_hv_generic: defer opening vmbus until first use")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 
---=20
-Troy Mitchell
+<snip>
 
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
-Content-Type: application/pgp-signature; name="signature.asc"
+>   }
+> @@ -385,15 +389,35 @@ static void
+>   hv_uio_remove(struct hv_device *dev)
+>   {
+>   	struct hv_uio_private_data *pdata = hv_get_drvdata(dev);
+> +	struct device *uio_dev;
+>   
+>   	if (!pdata)
+>   		return;
+>   
+>   	hv_remove_ring_sysfs(dev->channel);
+> +
+> +	/* hv_uio_channel_cb() may use it until the channel is closed */
+> +	uio_dev = get_device(&pdata->info.uio_dev->dev);
+>   	uio_unregister_device(&pdata->info);
+> +
+> +	/*
+> +	 * The uio core does not call hv_uio_release() for files that are
+> +	 * still open after the device is unregistered, so close the channel
+> +	 * here. A process may still have the ring mapped, so keep it.
+> +	 */
+> +	if (atomic_read(&pdata->refcnt)) {
+> +		vmbus_disconnect_ring(dev->channel);
 
------BEGIN PGP SIGNATURE-----
 
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw00iSEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+dlAEAu+SXX+lkUv3g
-n6WTX44fk/BIAqrC0Fv9b25RS6QzIGEA/jg8kzBLZdSsqPT0VRqBBZA+/8V7XT/T
-KP1bb0BNgQED
-=gM7v
------END PGP SIGNATURE-----
+This can free a subchannel's ring pages while an application still
+has them mapped. The sysfs removal above only unmaps the primary
+ring. The application can still access the subchannel pages after
+they've been freed, even if the kernel has allocated them for
+something else.
 
---d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4--
+Can we remove each subchannel's ring file before freeing its pages?
+You may also want to check Sashiko's comments on this patch.
+
+Regards,
+Naman
+
