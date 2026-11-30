@@ -1,69 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025491;
-	b=hXwJ/P+4cxAC4rbI/0JD/RUhXXn2J27pf/RHe/ehLofd2eN7rlt7LFW9tSxE1H0FUNMf
-	 Al50NiqLyfJ3VbdFQhWgLdEMYQGXIYwjOjqZjnHZTDUy8Q5MGeABd2g6hkHS7KMeCuJD+
-	 SdK4z1roc/5vCMIeWqH3rc64jZHJFje4BhlWSnMCnh6rnwGHJC6U+F6GhJYi4Vmtc9/13
-	 GFi1GKCDkXSN5U0Q9zfzeZMPPmVGuYKNB1rWqFSb4dqVficB9Zq0kdqyRwyU/DdoUuLcz
-	 K5z6CLcL8+Fuqd+orETHZuelyM3P7EsLDmC2hW4uL/Lo0Iyqt37fKNIwWM4OtGnqq8w==
+	t=1796025533;
+	b=c0YChQAXTIlvg1PHHSyg2TSsagj59NdAHPh+zer5WShFtLwafcfwsoepcM4efKdJMKrR
+	 AN5Fw0xbeFkmXl8Wrmu413IdZWZXd4mPJVCswdK3CDIAIH6wDoYGpF5bCjxgFV7FHVc4y
+	 bqA7y12+rSzrTn5AsEGQma4nK6QZuAgf2qhcVhuXE68/Ybsmkyjdd1JFQKDlQVr1QpIq1
+	 EUXOmLYqMi1o42HayIjDxOeLYhqtGehACF31KuYcb21jnh+V+PT/zZFBjBlieyggij2/z
+	 lA3YOmgotylQaMgei2B0Bb7u53NM/ULk32tbkaMRaeqgZ0m7OBjjhxIHqGPLAmhEG1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025491;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=mfYn0Kw/rSqL4n7MSc5Nl6cMP/kRGd0EAVmN0sbZaVg=;
-	b=Z6s545at2SOhPWu82ivPDEfWRhrx1HDTwlDYnxAR21MEj1pqIbDXr6T59Q1fEWFq3s74
-	 JdwZocRzRH2XPwLb4evwWFlipIlIydvL0QB0+BaukkyNgggFKsxop4y/g7KBoD4fzPFoy
-	 Ip8v7czH/zmXrSM8qNuIRU3rm9v9O1nJePBOUApmp8o8QM+0LqZm03tG2MGpWyFK8nJw8
-	 AfxAvkMfScW6BD6coFAoX/85/aWK1YfUOy6iyT9ZtGLBNWE8HP5LzLQc62h+ikJaz7/6P
-	 ttMwv098Hd1j/CCTgOwLywOABVTxp7zj90S8/4o8QK/+uW24OgR3cr2wR5OxFE3u6wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025533;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=D7jsV1kPAIuBlwC7YKSUdGJe9A1CkX6z+0/36g75n4E=;
+	b=tPNW8s5lAc8VpixL4YZERb4Vfgq/bH0OViNbfdBQpAYwf9Dc1YOYut9ljOs47xUnVyks
+	 FwNYyFwSUKIovzuVuNzU0MY9oWUQvekamcxkjrqo96oN9paKSwHHgKrCyru5HqWfVh31U
+	 pfas2cNpHSI5Ov/tf3cEeiye+VM5aeWNfnkAa9YLK3d09r1E5M61bTmcpwI6pWWUteTda
+	 iADBulQgVcGeM6ybxRLZioky70XnKg5eKfY4rIv0i41Wh3s2pMwfkw/LUhMo8Xi573mcR
+	 6WY9cltMhqFdaPOLsqaFbnaMt4v91rgm5G9tEwXILd1Xhsi/Go938e47z9z74AWmpUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=hJUQc0r+;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C4E606A68E;
-	Mon, 30 Nov 2026 07:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C4E606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=hJUQc0r+
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=mfYn0Kw/rSqL4n7MSc5Nl6cMP/kRGd0EAVmN0sbZaVg=;
-	b=hJUQc0r+tDc6GWgMUZARHmDm++JEdxG35f24oH106xn7H8NjRaBFcyY3ew6UZQ8CMUUIDtmO5
-	18knO36ACcmRjOCVaAMAMOyDK6+ZyfLhz3YXCF78zj2g97p2dk7OGc/XJI1CYAcAkBQqd0rPUva
-	bMDAEfLRr2Jl1O3Li8BPpGI=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jdGb85S4fzmVBZ;
-	Mon, 30 Nov 2026 15:57:40 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8C21B40572;
-	Mon, 30 Nov 2026 15:58:07 +0800 (CST)
-Received: from octopus.huawei.com (10.67.174.191) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 15:58:06 +0800
-From: Cai Xinchen <caixinchen1@huawei.com>
-To: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
-	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <caixinchen1@huawei.com>,
-	<maguicai@kylinos.cn>
-CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-Subject: [PATCH v4 8/8] selftests/lsm: add lockdown securityfs test
-Date: Mon, 30 Nov 2026 16:29:14 +0800
-Message-ID: <20261130082914.129495-9-caixinchen1@huawei.com>
-X-Mailer: git-send-email 2.18.0.huawei.25
-In-Reply-To: <20261130082914.129495-1-caixinchen1@huawei.com>
-References: <20261130082914.129495-1-caixinchen1@huawei.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5FD606A31C;
+	Mon, 30 Nov 2026 07:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5FD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: da272196ec9311f1b2470fb4f881575f-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:f8b98764-b8b8-4045-b30b-dc0f1830fc9e,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:fd57401a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
+	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: da272196ec9311f1b2470fb4f881575f-20261130
+Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef21.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 2008002517; Mon, 30 Nov 2026 15:58:38 +0800
+X-UUID: d807c780ec9311f1ac5ad32317dbfffb-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:7f7b2003-e83f-43e9-9580-3ac70a2fdf1e,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:ed8fc102-81d0-458f-8bf7-f638b34bb110,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|836|865|888|
+	898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS
+	:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,A
+	RC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: d807c780ec9311f1ac5ad32317dbfffb-20261130
+Received: from sdbmbx11.tpe.compalcomm.com [(10.113.2.135)] by sdmg12.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
+	with ESMTP id 1211033099; Mon, 30 Nov 2026 15:58:35 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX11.tpe.compalcomm.com (10.113.2.135) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.56;
+ Mon, 30 Nov 2026 15:58:34 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28%11]) with mapi id
+ 15.02.2562.056; Mon, 30 Nov 2026 15:58:33 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "loic.poulain@oss.qualcomm.com" <loic.poulain@oss.qualcomm.com>,
+	"ryazanov.s.a@gmail.com" <ryazanov.s.a@gmail.com>,
+	"johannes@sipsolutions.net" <johannes@sipsolutions.net>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "wen-zhi.huang@mediatek.com"
+	<wen-zhi.huang@mediatek.com>, "shi-wei.yeh@mediatek.com"
+	<shi-wei.yeh@mediatek.com>, "Minano.tseng@mediatek.com"
+	<Minano.tseng@mediatek.com>, "matthias.bgg@gmail.com"
+	<matthias.bgg@gmail.com>, "angelogioacchino.delregno@collabora.com"
+	<angelogioacchino.delregno@collabora.com>, "horms@kernel.org"
+	<horms@kernel.org>, "corbet@lwn.net" <corbet@lwn.net>,
+	"skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, "Yu. Robert (GSM)"
+	<robert_yu@compal.com>, "Chang. Jeff (GSM)" <Jeff_Chang@compal.com>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v13 1/6] net: wwan: t9xx: Add PCIe core
+Thread-Topic: [PATCH net-next v13 1/6] net: wwan: t9xx: Add PCIe core
+Thread-Index: AQHdgKCYQk8nVOjPn0y0+3yq9GYFEw==
+Date: Mon, 30 Nov 2026 07:58:33 +0000
+Message-ID: <99a52f16c10145a3b0c2863cd0fd9da7@compal.com>
+References: <20261125-t9xx_driver_v1-v13-1-92d9be5fb51e@compal.com>,<179593796217.3146.12932735833019291995@kernel.org>
+In-Reply-To: <179593796217.3146.12932735833019291995@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30352.004
+x-tm-as-result: No-10--31.834900-8.000000
+x-tmase-matchedrid: YJd3j4I3X6kuv++HU7VXryRFbfQbCufdN0X64jGy2dZJTOxleK2tZuZd
+	NI5cmL7EsdzeBfTA9wIbXGBiQjU7oTURLmZdK2fKybaMhlRNDfA7GoGr6+PiifIGR9rtTLtAyFz
+	pfhm0BGsSIpOZI85QVxP2q9BG9y5j+sEpYAE6cRObZ5Rb+gO6IYYvRkePEUAeoS8p4LVgO5DDmd
+	nLZf43HgH69yDojFP86NfCIcVesD0lKlGPWZqNQ8hQ2ZMNvRp3dmGhZQBbA5CQgk3vbjFBAcykg
+	KpMb0U2mZagkORcFrJJ6NeIYoiaaoNyAGSHJy/qn44P8x8zBokHgEx+rhLN4vdQU0A/LUZ4zBX1
+	pcVOs2TUfHJ3of6P7MUP6JNDDF1BRWee2a4q/fyhLKZs1qqHr36u8VnsVatcV721LaN5BimbtZh
+	mdNq7ftAdT04ArkBM+nHHtNSnYvDntuwTIvnDyzku7f/qY9nwiV3qB2lI8QOL12p7cZqBWFe4zR
+	e+hjNUCIHV6MOlRUqXGkpcnxMeVSeWwpOkdWdJ4JrOTY8E3wvEu6IYOQ1zF86tJc684va3/7RKI
+	uPEJ7n8EkipmSXG6Bg0mD5ur2qoA9Jfc2ZspGbBcAkkfZSxiDSSxxZ1ewmwH7tJno0Yum3+qaj1
+	chSLjRsa5VB444KDbo+qz8BHs6GDLSJhT1lBn6a5LaHlPm0+0J735/IbYe0cO9g0wIXVO7PCSau
+	I6HLiAo0lbSu0Pdm8hD0GklNqbdp3kmw2qWU4qJrbbk7CFoGFEtM7u1PJt5a2qchs3q6JuudR5w
+	9ehBN54oJghUOg0biK1U4I07XyaIPKiVVYWOwRLjqoJJt/9frDHrB5YKTLXFAIRSIiEKJxg7svM
+	tapLiJsZ0L4JGotOvT30G5nOJt+3BndfXUhXQ==
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--31.834900-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30352.004
+x-tm-snts-smtp: 982129F44348A2CF73282D9EDF8D572677C3F414B4D75FF872314AD26307C91E2000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,444 +145,192 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemk100010.china.huawei.com (7.152.184.41)
 
-Add a kselftest for the lockdown securityfs interface.  It checks the
-exact read format documented in
-Documentation/ABI/testing/securityfs-lockdown, rejects unknown levels,
-verifies that an already locked down kernel neither accepts the current
-level nor a lower one, checks that the level can be upgraded, and that
-an unprivileged writer fails at open() time with EACCES.  The tests
-that write skip themselves when lockdown is not enabled, when not run
-as root, or when the file cannot be opened for writing; the read-only
-tests only skip themselves when lockdown is not enabled, and the test
-that expects EACCES skips itself when run as root or when the task
-holds CAP_DAC_OVERRIDE.
-
-The upgrade test irreversibly raises the lockdown level, so the test is
-built but not run by default; run "make -C tools/testing/selftests/lsm
-run_lockdown_test" to execute it, preferably on a disposable test
-system.  It runs before the tests
-that expect an already locked down kernel, so they do not run at the
-none level.
-
-Enable CONFIG_SECURITY_LOCKDOWN_LSM and its EARLY variant in the
-selftest config fragment, so that the lockdown LSM is ordered in even
-when another fragment pins CONFIG_LSM without it, and the test has
-something to exercise.
-
-Use the shared file read helper from common.c instead of duplicating
-it, and share the read checks between the tests through a fixture
-setup.  The root and writability checks run in the tests that write,
-so that the read-only tests also work when run unprivileged.
-
-Suggested-by: Guicai Ma <maguicai@kylinos.cn>
-Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
----
- tools/testing/selftests/lsm/Makefile        |   8 +
- tools/testing/selftests/lsm/common.c        |  47 +++-
- tools/testing/selftests/lsm/common.h        |   2 +
- tools/testing/selftests/lsm/config          |   2 +
- tools/testing/selftests/lsm/lockdown_test.c | 272 ++++++++++++++++++++
- 5 files changed, 322 insertions(+), 9 deletions(-)
- create mode 100644 tools/testing/selftests/lsm/lockdown_test.c
-
-diff --git a/tools/testing/selftests/lsm/Makefile b/tools/testing/selftests/lsm/Makefile
-index 3f80c0bc093d..a569366a5661 100644
---- a/tools/testing/selftests/lsm/Makefile
-+++ b/tools/testing/selftests/lsm/Makefile
-@@ -8,10 +8,18 @@ LOCAL_HDRS += common.h
- TEST_GEN_PROGS := lsm_get_self_attr_test lsm_list_modules_test \
- 		  lsm_set_self_attr_test
- 
-+# lockdown_test changes the machine's lockdown level, so do not run it
-+# by default.
-+TEST_GEN_PROGS_EXTENDED := lockdown_test
-+
- include ../lib.mk
- 
- $(OUTPUT)/lsm_get_self_attr_test: lsm_get_self_attr_test.c common.c
- $(OUTPUT)/lsm_set_self_attr_test: lsm_set_self_attr_test.c common.c
- $(OUTPUT)/lsm_list_modules_test: lsm_list_modules_test.c common.c
-+$(OUTPUT)/lockdown_test: lockdown_test.c common.c
-+
-+run_lockdown_test: all
-+	$(call RUN_TESTS, $(OUTPUT)/lockdown_test)
- 
- EXTRA_CLEAN = $(OUTPUT)/common.o
-diff --git a/tools/testing/selftests/lsm/common.c b/tools/testing/selftests/lsm/common.c
-index 927dce4f04cb..aa01203a65f9 100644
---- a/tools/testing/selftests/lsm/common.c
-+++ b/tools/testing/selftests/lsm/common.c
-@@ -7,6 +7,7 @@
- 
- #define _GNU_SOURCE
- #include <linux/lsm.h>
-+#include <errno.h>
- #include <fcntl.h>
- #include <string.h>
- #include <stdio.h>
-@@ -50,23 +51,51 @@ int read_proc_attr(const char *attr, char *value, size_t size)
- 	return 0;
- }
- 
--int read_sysfs_lsms(char *lsms, size_t size)
-+int read_file(const char *path, char *buf, size_t size)
- {
--	FILE *fp;
--	size_t red;
-+	ssize_t len;
-+	int fd;
-+
-+	if (!size) {
-+		errno = EINVAL;
-+		return -1;
-+	}
-+
-+	fd = open(path, O_RDONLY);
-+	if (fd < 0)
-+		return -1;
- 
--	fp = fopen("/sys/kernel/security/lsm", "r");
--	if (fp == NULL)
-+	len = read(fd, buf, size);
-+	if (len < 0) {
-+		int err = errno;
-+
-+		close(fd);
-+		errno = err;
- 		return -1;
--	red = fread(lsms, 1, size, fp);
--	fclose(fp);
-+	}
-+
-+	close(fd);
- 
--	if (red <= 0 || red == size)
-+	/*
-+	 * An empty file is not a valid status string, and a completely
-+	 * filled buffer means the string did not fit: no room is left
-+	 * for the terminating NUL.  Fail in both cases, like the
-+	 * previous read_sysfs_lsms() implementation did.
-+	 */
-+	if (!len || len == (ssize_t)size) {
-+		errno = EOVERFLOW;
- 		return -1;
--	lsms[red] = '\0';
-+	}
-+
-+	buf[len] = '\0';
- 	return 0;
- }
- 
-+int read_sysfs_lsms(char *lsms, size_t size)
-+{
-+	return read_file("/sys/kernel/security/lsm", lsms, size);
-+}
-+
- int attr_lsm_count(void)
- {
- 	char *names = calloc(sysconf(_SC_PAGESIZE), 1);
-diff --git a/tools/testing/selftests/lsm/common.h b/tools/testing/selftests/lsm/common.h
-index 06d12110d241..2f824de2d1ad 100644
---- a/tools/testing/selftests/lsm/common.h
-+++ b/tools/testing/selftests/lsm/common.h
-@@ -31,3 +31,5 @@ static inline int lsm_list_modules(__u64 *ids, __u32 *size, __u32 flags)
- extern int read_proc_attr(const char *attr, char *value, size_t size);
- extern int read_sysfs_lsms(char *lsms, size_t size);
- int attr_lsm_count(void);
-+
-+extern int read_file(const char *path, char *buf, size_t size);
-diff --git a/tools/testing/selftests/lsm/config b/tools/testing/selftests/lsm/config
-index 1c0c4c020f9c..b895f64f301f 100644
---- a/tools/testing/selftests/lsm/config
-+++ b/tools/testing/selftests/lsm/config
-@@ -1,3 +1,5 @@
- CONFIG_SYSFS=y
- CONFIG_SECURITY=y
- CONFIG_SECURITYFS=y
-+CONFIG_SECURITY_LOCKDOWN_LSM=y
-+CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y
-diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
-new file mode 100644
-index 000000000000..d9f8696a687b
---- /dev/null
-+++ b/tools/testing/selftests/lsm/lockdown_test.c
-@@ -0,0 +1,272 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Linux Security Module infrastructure tests
-+ * Tests for the lockdown securityfs interface
-+ */
-+
-+#define _GNU_SOURCE
-+#include <linux/capability.h>
-+#include <linux/lsm.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/syscall.h>
-+#include <sys/types.h>
-+#include "kselftest_harness.h"
-+#include "common.h"
-+
-+#define LOCKDOWN_PATH "/sys/kernel/security/lockdown"
-+
-+static int write_status(const char *value)
-+{
-+	ssize_t len;
-+	int fd, err;
-+
-+	fd = open(LOCKDOWN_PATH, O_WRONLY);
-+	if (fd < 0)
-+		return -1;
-+
-+	len = write(fd, value, strlen(value));
-+	err = errno;
-+	close(fd);
-+	if (len < 0) {
-+		errno = err;
-+		return -1;
-+	}
-+
-+	return 0;
-+}
-+
-+static int status_writable(void)
-+{
-+	int fd;
-+
-+	fd = open(LOCKDOWN_PATH, O_WRONLY);
-+	if (fd < 0)
-+		return -1;
-+
-+	close(fd);
-+	return 0;
-+}
-+
-+static int has_cap_dac_override(void)
-+{
-+	struct __user_cap_header_struct hdr = {
-+		.version = _LINUX_CAPABILITY_VERSION_3,
-+	};
-+	struct __user_cap_data_struct data[2];
-+
-+	if (syscall(SYS_capget, &hdr, data))
-+		return -1;
-+
-+	return !!(data[0].effective & (1U << CAP_DAC_OVERRIDE));
-+}
-+
-+static int get_active_level(const char *buf, char *level, size_t size)
-+{
-+	const char *start, *end;
-+	size_t len;
-+
-+	start = strchr(buf, '[');
-+	if (!start)
-+		return -1;
-+	end = strchr(start, ']');
-+	if (!end)
-+		return -1;
-+
-+	len = end - start - 1;
-+	if (len == 0 || len >= size)
-+		return -1;
-+
-+	memcpy(level, start + 1, len);
-+	level[len] = '\0';
-+	return 0;
-+}
-+
-+static int read_lockdown_status(char *buf, size_t size)
-+{
-+	if (!read_file(LOCKDOWN_PATH, buf, size))
-+		return 0;
-+
-+	return errno == ENOENT ? 1 : -1;
-+}
-+
-+FIXTURE(lockdown)
-+{
-+	char status[128];
-+	char level[32];
-+};
-+
-+FIXTURE_SETUP(lockdown)
-+{
-+	int ret;
-+
-+	ret = read_lockdown_status(self->status, sizeof(self->status));
-+	if (ret) {
-+		if (ret > 0)
-+			SKIP(return, "%s is not present", LOCKDOWN_PATH);
-+		TH_LOG("cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
-+		ASSERT_EQ(0, ret);
-+	}
-+
-+	ASSERT_EQ(0, get_active_level(self->status, self->level,
-+				      sizeof(self->level)));
-+}
-+
-+FIXTURE_TEARDOWN(lockdown)
-+{
-+}
-+
-+/*
-+ * The format is documented in Documentation/ABI/testing/securityfs-lockdown:
-+ * every level in ascending order, the active one bracketed, separated by
-+ * single spaces, terminated by a newline.
-+ */
-+TEST_F(lockdown, read_format)
-+{
-+	const char *expected = NULL;
-+
-+	if (!strcmp(self->level, "none")) {
-+		expected = "[none] integrity confidentiality\n";
-+	} else if (!strcmp(self->level, "integrity")) {
-+		expected = "none [integrity] confidentiality\n";
-+	} else if (!strcmp(self->level, "confidentiality")) {
-+		expected = "none integrity [confidentiality]\n";
-+	} else {
-+		TH_LOG("unknown active lockdown level: %s", self->level);
-+		ASSERT_TRUE(false);
-+	}
-+
-+	ASSERT_STREQ(expected, self->status);
-+}
-+
-+/*
-+ * The status file is created with mode 0644: anyone may read it, but
-+ * an unprivileged writer fails at open() time with EACCES.  A task
-+ * holding CAP_DAC_OVERRIDE can open it regardless of the mode, so the
-+ * capability, not the uid, decides what counts as unprivileged here.
-+ */
-+TEST_F(lockdown, unprivileged_open_eacces)
-+{
-+	int fd;
-+
-+	if (geteuid() == 0)
-+		SKIP(return, "requires a non-root user");
-+
-+	fd = open(LOCKDOWN_PATH, O_WRONLY);
-+	if (fd >= 0) {
-+		int cap;
-+
-+		close(fd);
-+		cap = has_cap_dac_override();
-+		if (cap < 0)
-+			SKIP(return, "cannot determine capabilities: %s",
-+			     strerror(errno));
-+		if (cap)
-+			SKIP(return, "task holds CAP_DAC_OVERRIDE");
-+		TH_LOG("unprivileged open of %s unexpectedly succeeded",
-+		       LOCKDOWN_PATH);
-+		ASSERT_TRUE(false);
-+	}
-+	ASSERT_LT(fd, 0);
-+	if (errno == EROFS)
-+		SKIP(return, "%s is on a read-only filesystem", LOCKDOWN_PATH);
-+
-+	ASSERT_EQ(EACCES, errno);
-+}
-+
-+TEST_F(lockdown, invalid_write)
-+{
-+	char after[128];
-+
-+	if (geteuid() != 0)
-+		SKIP(return, "requires root");
-+	if (status_writable())
-+		SKIP(return, "cannot open %s for writing: %s",
-+		     LOCKDOWN_PATH, strerror(errno));
-+
-+	errno = 0;
-+	ASSERT_EQ(-1, write_status("invalid-level"));
-+	ASSERT_EQ(EINVAL, errno);
-+
-+	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-+	ASSERT_STREQ(self->status, after);
-+}
-+
-+/*
-+ * This test raises the lockdown level and cannot undo it, so it runs
-+ * before the tests that expect an already locked down kernel.
-+ */
-+TEST_F(lockdown, upgrade)
-+{
-+	const char *next;
-+	char after[128], level[32];
-+
-+	if (geteuid() != 0)
-+		SKIP(return, "requires root");
-+	if (status_writable())
-+		SKIP(return, "cannot open %s for writing: %s",
-+		     LOCKDOWN_PATH, strerror(errno));
-+
-+	if (!strcmp(self->level, "none"))
-+		next = "integrity";
-+	else if (!strcmp(self->level, "integrity"))
-+		next = "confidentiality";
-+	else
-+		SKIP(return, "kernel is already at the highest level");
-+
-+	errno = 0;
-+	ASSERT_EQ(0, write_status(next));
-+
-+	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-+	ASSERT_EQ(0, get_active_level(after, level, sizeof(level)));
-+	ASSERT_STREQ(next, level);
-+}
-+
-+TEST_F(lockdown, same_level_rejected)
-+{
-+	char after[128];
-+
-+	if (geteuid() != 0)
-+		SKIP(return, "requires root");
-+	if (status_writable())
-+		SKIP(return, "cannot open %s for writing: %s",
-+		     LOCKDOWN_PATH, strerror(errno));
-+
-+	errno = 0;
-+	ASSERT_EQ(-1, write_status(self->level));
-+	ASSERT_EQ(EPERM, errno);
-+
-+	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-+	ASSERT_STREQ(self->status, after);
-+}
-+
-+TEST_F(lockdown, no_downgrade)
-+{
-+	const char *lower;
-+	char after[128];
-+
-+	if (geteuid() != 0)
-+		SKIP(return, "requires root");
-+	if (status_writable())
-+		SKIP(return, "cannot open %s for writing: %s",
-+		     LOCKDOWN_PATH, strerror(errno));
-+
-+	if (!strcmp(self->level, "confidentiality"))
-+		lower = "integrity";
-+	else if (!strcmp(self->level, "integrity"))
-+		lower = "none";
-+	else
-+		SKIP(return, "kernel is not locked down, nothing to downgrade");
-+
-+	errno = 0;
-+	ASSERT_EQ(-1, write_status(lower));
-+	ASSERT_EQ(EPERM, errno);
-+
-+	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-+	ASSERT_STREQ(self->status, after);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.18.0.huawei.25
-
+VGhhbmtzIGZvciB0aGUgcmV2aWV3Lg0KDQo+IENhbiBtdGtfcGNpX3BsZHIoKSBhY3R1YWxseSBw
+cm9taXNlICJEZXZpY2UgdW50b3VjaGVkLCBzdGlsbCBydW5uaW5nIiBvbg0KPiAtRUlPPyBUaGUg
+b25seSBjaGVjayBpcyBBQ1BJX0ZBSUxVUkUoKSBvbiB0aGUgYWNwaV9ldmFsdWF0ZV9vYmplY3Qo
+KQ0KPiBzdGF0dXMuIEEgZmFpbHVyZSBzdGF0dXMgZG9lc24ndCBzYXkgd2hldGhlciB0aGUgQU1M
+IGhhZCBhbHJlYWR5IHRvZ2dsZWQNCj4gYSByZXNldCBHUElPIG9yIHBvd2VyIHJhaWwgYmVmb3Jl
+IGl0IGZhaWxlZC4NCj4NCj4gbXRrX3BjaV9yZW1vdmUoKSByZWxpZXMgb24gdGhpcyBwcm9taXNl
+LiBPbiAtRUlPIHdpdGgNCj4gcGNpX2RldmljZV9pc19wcmVzZW50KCkgc3RpbGwgdHJ1ZSwgaXQg
+cmluZ3MgdGhlIERFVl9FVlRfSDJEX0RFVklDRV9SRVNFVA0KPiBkb29yYmVsbCB0aHJvdWdoIEJB
+UjIvMyBhbmQgdGhlbiBzbGVlcHMgMiBzZWNvbmRzLiBBIGRldmljZSB0aGF0IGlzIHBhcnQNCj4g
+d2F5IHRocm91Z2ggYSByZXNldCBjYW4gc3RpbGwgYW5zd2VyIHRoZSBWZW5kb3IgSUQgY29uZmln
+IHJlYWQuDQo+DQo+IFNob3VsZCB0aGUga2VybmVsLWRvYyBiZSByZWxheGVkLCBvciBzaG91bGQg
+dGhlIE1IQ0NJRiBmYWxsYmFjayBiZQ0KPiBza2lwcGVkIG9uIC1FSU8/DQoNCldpbGwgZml4IGlu
+IHYxNDogdGhlIGtlcm5lbC1kb2Mgb2YgbXRrX3BjaV9wbGRyKCkgb25seSBzYXlzIHRoYXQgLUVJ
+Tw0KbWVhbnMgTVJTVC5fUlNUIGZhaWxlZCBhbmQgbm8gbG9uZ2VyIHN0YXRlcyB3aGF0IHRoZSBk
+ZXZpY2UgbG9va3MgbGlrZQ0KYWZ0ZXJ3YXJkcy4NCg0KVGhlIGZhbGxiYWNrIG9uIC1FSU8gc3Rh
+eXMuICBUcnlpbmcgdGhlIG5leHQgcmVzZXQgd2hlbiBvbmUgZmFpbHMgaXMNCndoYXQgX19wY2lf
+cmVzZXRfZnVuY3Rpb25fbG9ja2VkKCkgZG9lcyBhZnRlciBhIGZhaWxlZCBfUlNULCBhbmQgYQ0K
+ZG9vcmJlbGwgd3JpdHRlbiB0byBhIGRldmljZSB0aGF0IGlzIHBhcnQgd2F5IHRocm91Z2ggYSBy
+ZXNldCBpcyBzaW1wbHkNCmxvc3QuICBTa2lwcGluZyBpdCB3b3VsZCBsZWF2ZSBhIHBsYXRmb3Jt
+IHdob3NlIG1ldGhvZCBmYWlscyB3aXRoIG5vDQpyZXNldCBhdCBhbGwuDQoNCj4gSXMgaXQgc2Fm
+ZSB0byByZWx5IG9uIHRoZSBwb3dlci1vbiBkZWZhdWx0IGhlcmU/IG10a19wY2lfaXJxX21zaXgo
+KQ0KPiBsaW1pdHMgZWFjaCB2ZWN0b3IgdG8gaXRzIG93biBiaXQ6DQo+DQo+IAlpcnFfc3RhdGUg
+Jj0gaXJxX2Rlc2MtPm1zaXhfYml0czsgLyogc2NvcGUgdG8gdGhpcyB2ZWN0b3IgKi8NCj4gCWlm
+ICh1bmxpa2VseSghaXJxX3N0YXRlKSkNCj4gCQlyZXR1cm4gSVJRX05PTkU7DQo+DQo+IFNvIGRl
+bGl2ZXJ5IGRlcGVuZHMgb24gSVNUQVRVUyBiaXQgTiBiZWluZyByb3V0ZWQgdG8gdmVjdG9yIE4u
+DQo+DQo+IFByb2JlIGRvZXNuJ3QgcmVzZXQgdGhlIG1vZGVtLiBUaGUgY29tbWl0IG1lc3NhZ2Ug
+c2F5cyB0aGUgZGV2aWNlIGNhbg0KPiBhcnJpdmUgdW4tcmVzZXQsIGZvciBleGFtcGxlIGluIGEg
+a2R1bXAgY2FwdHVyZSBrZXJuZWwgb3IgYWZ0ZXIgYSBmYWlsZWQNCj4gcmVtb3ZhbCByZXNldC4g
+SWYgc29tZXRoaW5nIGVhcmxpZXIgY2hhbmdlZCB0aGUgTUFDIE1TSS1YIG1hcHBpbmcgKGZvcg0K
+PiBleGFtcGxlIGEgdmVuZG9yIGRyaXZlciBpbiB0aGUga2V4ZWMnaW5nIGtlcm5lbCB0aGF0IG1l
+cmdlZCB2ZWN0b3JzKSwgdGhlDQo+IE1IQ0NJRiBldmVudCAoYml0IDI4KSBjb3VsZCBhcnJpdmUg
+b24gYSB2ZWN0b3Igd2hvc2UgbXNpeF9iaXRzIGRvZXNuJ3QNCj4gaW5jbHVkZSBiaXQgMjguDQo+
+DQo+IEluIHRoYXQgY2FzZSB0aGUgaGFuZGxlciByZXR1cm5zIElSUV9OT05FIHdpdGhvdXQgbWFz
+a2luZyBvciBkaXNwYXRjaGluZw0KPiB0aGUgZXZlbnQuIFRoZSBib290IGhhbmRzaGFrZSB3b3Vs
+ZCBuZXZlciBjb21wbGV0ZSwgYW5kIGdlbmlycSBtYXkNCj4gZXZlbnR1YWxseSBkaXNhYmxlIHRo
+ZSB2ZWN0b3IuDQo+DQo+IFRoZSB0N3h4IGRyaXZlciB0cmVhdHMgdGhpcyByZWdpc3RlciBhcyBo
+b3N0LW93bmVkLiBJdCBwcm9ncmFtcyBpdCB3aXRoDQo+IHQ3eHhfcGNpZV9zZXRfbWFjX21zaXhf
+Y2ZnKCkgYXQgcHJvYmUgYW5kIGFnYWluIGluDQo+IHQ3eHhfcGNpZV9pbnRlcnJ1cHRfcmVpbml0
+KCkuIFdvdWxkIHByb2dyYW1taW5nIGl0IGV4cGxpY2l0bHkgaGVyZSBiZQ0KPiBtb3JlIHJvYnVz
+dD8NCg0KTm8gY2hhbmdlLiAgSW4gdGhlIGNhc2UgZGVzY3JpYmVkIHRoZSBkZXZpY2UgcmVhY2hl
+cyBwcm9iZSB3aXRob3V0IGENCnJlc2V0LCBhbmQgdGhlbiB0aGUgZHJpdmVyIGNhbm5vdCB1c2Ug
+dGhlIG1vZGVtIHdoYXRldmVyIHRoZSB2ZWN0b3INCm1hcHBpbmcgaXM6IHRoZSBib290IG5vdGlm
+aWNhdGlvbiBpcyBvbmUtc2hvdCBhbmQgaGFzIGFscmVhZHkgYmVlbg0KY29uc3VtZWQsIHdoaWNo
+IGlzIHdoYXQgdGhlIGNvbW1pdCBtZXNzYWdlIHNheXMgYWJvdXQga2R1bXAuICBUaGUgMToxDQpt
+YXBwaW5nIGlzIHRoZSByZXNldCBkZWZhdWx0LCB0aGlzIGRyaXZlciBuZXZlciBjaGFuZ2VzIGl0
+LCBhbmQgZXZlcnkNCnJlc2V0IHRoZSBkcml2ZXIgcGVyZm9ybXMgcmV0dXJucyB0byBpdC4NCg0K
+PiBXaGF0IGhhcHBlbnMgaGVyZSBvbiBhIHN1cnByaXNlIHJlbW92YWw/IFdpdGggcHJlc2VuY2Ug
+PT0gZmFsc2UsDQo+IHBjaWVocF91bmNvbmZpZ3VyZV9kZXZpY2UoKSBjYWxscyBwY2lfZGV2X3Nl
+dF9kaXNjb25uZWN0ZWQoKSBiZWZvcmUgdGhlDQo+IGRyaXZlciBpcyB1bmJvdW5kLiBBZnRlciB0
+aGF0LCBwY2lfZGV2aWNlX2lzX3ByZXNlbnQoKSBhbHdheXMgcmV0dXJucw0KPiBmYWxzZToNCj4N
+Cj4gZHJpdmVycy9wY2kvcGNpLmM6cGNpX2RldmljZV9pc19wcmVzZW50KCkgew0KPiAJLi4uDQo+
+IAlpZiAocGNpX2Rldl9pc19kaXNjb25uZWN0ZWQocGRldikpDQo+IAkJcmV0dXJuIGZhbHNlOw0K
+PiAJLi4uDQo+IH0NCj4NCj4gSWYgTVJTVC5fUlNUIHN1Y2NlZWRzIGluIHRoYXQgY2FzZSwgdGhp
+cyBsb29wIGFsd2F5cyBydW5zIGFsbCA1MCB4IDIwIG1zDQo+IGl0ZXJhdGlvbnMgYW5kIGFsd2F5
+cyBwcmludHMgdGhlICJkZXZpY2Ugbm90IGJhY2siIHdhcm5pbmcuIFRoZW4NCj4gcGNpX3Jlc3Rv
+cmVfc3RhdGUoKSBydW5zIG9uIGEgZGlzY29ubmVjdGVkIGRldmljZS4gVGhlIHBsYXRmb3JtIHJl
+c2V0IGlzDQo+IGFsc28gaXNzdWVkIGZvciBhIHNsb3QgdGhhdCBwY2llaHAgaGFzIGFscmVhZHkg
+ZGVjbGFyZWQgZ29uZS4NCj4NCj4gU2hvdWxkIG10a19wY2lfcmVtb3ZlKCkgY2hlY2sgcGNpX2Rl
+dl9pc19kaXNjb25uZWN0ZWQoKSBiZWZvcmUgaXQNCj4gYXR0ZW1wdHMgdGhlIHJlc2V0Pw0KDQpX
+aWxsIGZpeCBpbiB2MTQgdGhlIHdhaXQ6IGFmdGVyIHRoZSByZXNldCwgbXRrX3BjaV9yZW1vdmUo
+KSByZXR1cm5zIGF0DQpvbmNlIHdoZW4gdGhlIGRldmljZSBpcyBhbHJlYWR5IGRpc2Nvbm5lY3Rl
+ZCwgc28gdGhlcmUgaXMgbm8gcG9sbCwgbm8NCndhcm5pbmcgYW5kIG5vIHJlc3RvcmUgaW4gdGhh
+dCBjYXNlLg0KDQpUaGUgcmVzZXQgaXRzZWxmIHN0YXlzLiAgcGNpZWhwIG1hcmtzIHRoZSBkZXZp
+Y2UgZGlzY29ubmVjdGVkIG9uIGFueQ0KbGluayBkb3duLCBpbmNsdWRpbmcgYSBtb2RlbSB0aGF0
+IGhhcyBjcmFzaGVkIGFuZCBkcm9wcGVkIG9mZiB0aGUgYnVzLA0KYW5kIHRoZSBwbGF0Zm9ybSBy
+ZXNldCBpcyB3aGF0IGJyaW5ncyB0aGF0IG1vZGVtIGJhY2sgc28gdGhlIHBvcnQgY2FuDQplbnVt
+ZXJhdGUgaXQgYWdhaW4uDQoNCj4gRG9lcyBhIGxpbmsgdGhhdCBpcyB1cCBhZnRlciB0aGUgZml4
+ZWQgZGVsYXkgc2hvdyB0aGF0IHRoZSByZXNldCBoYXMNCj4gYWN0dWFsbHkgaGFwcGVuZWQ/IG10
+a19wY2lfc2VuZF9leHRfZXZ0KCkgcG9zdHMgdGhlIGRvb3JiZWxsIHdyaXRlcyBhbmQNCj4gcmV0
+dXJucyAwIHN0cmFpZ2h0IGF3YXk6DQo+DQo+IAltdGtfcGNpX3dyaXRlMzIobWRldiwgcmNfYmFz
+ZSArIE1IQ0NJRl9SQzJFUF9TV19CU1ksIGh3X2JpdHMpOw0KPiAJbXRrX3BjaV93cml0ZTMyKG1k
+ZXYsIHJjX2Jhc2UgKyBNSENDSUZfUkMyRVBfU1dfVENITlVNLCBmZnMoaHdfYml0cykgLSAxKTsN
+Cj4gCXJldHVybiAwOw0KPg0KPiBtdGtfcGNpX2xpbmtfY2hlY2soKSBpcyBvbmx5IGEgVmVuZG9y
+IElEIGNvbmZpZyByZWFkLiBJdCBjYW4ndCB0ZWxsICJub3QNCj4gcmVzZXQgeWV0LCBsaW5rIHN0
+aWxsIHVwIiBhcGFydCBmcm9tICJyZXNldCBhbmQgYmFjayIuDQo+DQo+IFN1cHBvc2UgdGhlIGZp
+cm13YXJlIGNhcnJpZXMgb3V0IHRoZSByZXNldCBhZnRlciB0aGUgMiBzZWNvbmQgd2luZG93Lg0K
+PiBUaGVuIHBjaV9yZXN0b3JlX3N0YXRlKCkgd3JpdGVzIHRvIHRoZSBkZXZpY2UgYmVmb3JlIHRo
+ZSByZXNldCwgYW5kIHRoZQ0KPiBsYXRlIHJlc2V0IHdpcGVzIGl0LCB3aXRoIG5vIHdhcm5pbmcu
+IFRoZSBCQVJzIGFuZCBQQ0lfQ09NTUFORCB3b3VsZCBiZQ0KPiBsZWZ0IGF0IHBvd2VyLW9uIGRl
+ZmF1bHRzLiBUaGUgbmV4dCBwcm9iZSdzIHBjaW1fZW5hYmxlX2RldmljZSgpIGRvZXNuJ3QNCj4g
+cmVwcm9ncmFtIHRoZSBCQVIgcmVnaXN0ZXJzLCBzbyBwY2ltX2lvbWFwX3JlZ2lvbigpIHdvdWxk
+IG1hcCBhZGRyZXNzZXMNCj4gdGhlIGRldmljZSBubyBsb25nZXIgZGVjb2Rlcy4NCj4NCj4gVGhl
+IE1SU1QuX1JTVCBwYXRoIHNlZW1zIHRvIGhhdmUgdGhlIHNhbWUgZ2FwIGlmIF9SU1QgcmV0dXJu
+cyBiZWZvcmUgdGhlDQo+IGxpbmsgaGFzIGRyb3BwZWQsIHNpbmNlIHRoZSBmaXJzdCBwcmVzZW5j
+ZSBjaGVjayB0aGVuIHBhc3NlcyBhdCBvbmNlLg0KPiBUaGUgY29tbWVudCBhYm92ZSB0aGF0IGxv
+b3Agc2F5cyBfUlNUICJtYXkgcmV0dXJuIGJlZm9yZSB0aGUgbGluayBoYXMNCj4gcmV0cmFpbmVk
+Iiwgd2hpY2ggc3VnZ2VzdHMgaXQgY2FuIGJlIGFzeW5jaHJvbm91cy4NCj4NCj4gSXMgdGhlcmUg
+YSBwb3NpdGl2ZSBzaWduIG9mIHJlc2V0IGNvbXBsZXRpb24gdGhhdCBjb3VsZCBiZSB3YWl0ZWQg
+Zm9yDQo+IGJlZm9yZSB0aGUgcmVzdG9yZT8gRm9yIGV4YW1wbGUsIGEgZGV2aWNlIHN0YXRlIHJl
+Z2lzdGVyIHJldHVybmluZyB0bw0KPiBpdHMgcmVzZXQgdmFsdWUsIG9yIHRoZSBsaW5rIGdvaW5n
+IGRvd24gZmlyc3QuDQoNCk5vIGNoYW5nZSBpbiB2MTQgeWV0LiAgWW91IGFyZSByaWdodCB0aGF0
+IHRoZSBWZW5kb3IgSUQgcmVhZCBjYW5ub3QgdGVsbA0KIm5vdCByZXNldCB5ZXQiIGZyb20gInJl
+c2V0IGFuZCBiYWNrIi4gSSB3aWxsIGNoZWNrIHdpdGggdGhlIGhhcmR3YXJlDQp0ZWFtIHdoZXRo
+ZXIgdGhlIGRldmljZSBoYXMgYSByZWdpc3RlciB0aGF0IHNob3dzIHRoZSByZXNldCBoYXMNCmNv
+bXBsZXRlZCBhbmQgdGhhdCBjYW4gYmUgcmVhZCBiZWZvcmUgdGhlIHJlc3RvcmUuDQoNClRoZSBk
+ZXZpY2Ugc3RhdGUgcmVnaXN0ZXIgY2Fubm90IGJlIHVzZWQgZm9yIHRoaXMgYXMgaXQgaXM6IGl0
+IGlzIE1NSU8NCmFuZCB0aGUgQkFScyBhcmUgdW5wcm9ncmFtbWVkIHVudGlsIHRoZSByZXN0b3Jl
+LiAgV2FpdGluZyBmb3IgdGhlIGxpbmsNCnRvIGdvIGRvd24gZmlyc3Qgd291bGQgdGltZSBvdXQg
+d2hlbmV2ZXIgTVJTVC5fUlNUIHJldHVybnMgYWZ0ZXIgdGhlDQpsaW5rIGlzIGFscmVhZHkgYmFj
+ay4NCg0KVGhlIHNlcXVlbmNlIGlzIHRoZSBvbmUgdDd4eF9yZXNldF9kZXZpY2UoKSB1c2VzOiBp
+dCByZXN0b3JlcyByaWdodA0KYWZ0ZXIgTVJTVC5fUlNUIHJldHVybnMsIGFuZCBhZnRlciBhIGZp
+eGVkIDIgcyBmb3IgdGhlIHJlc2V0IGRvb3JiZWxsLg0KVGhlIHByZXNlbmNlIHBvbGwgaGVyZSBp
+cyBpbiBhZGRpdGlvbiB0byB0aGF0Lg0KDQo+IENhbiBtdGtfcGNpX3JlbW92ZSgpIGVuZCB1cCBy
+dW5uaW5nIHR3aWNlIG9uIGEga2V4ZWMgcmVib290PyBUaGUgZHJpdmVyDQo+IGNvcmUgZG9lc24n
+dCBrbm93IHRoYXQgc2h1dGRvd24gYWxyZWFkeSByYW4gcmVtb3ZlLCBzbyB0aGUgZHJpdmVyIHN0
+YXlzDQo+IGJvdW5kLg0KPg0KPiBCZWxvdyBhIGhvdHBsdWctY2FwYWJsZSBwb3J0IHRoZSByZXNl
+dCBkcm9wcyB0aGUgbGluay4gQXMgdGhlIGNvbW1pdA0KPiBtZXNzYWdlIHNheXMsIHBjaWVocCB0
+aGVuIHJlbW92ZXMgdGhlIG1vZGVtOg0KPg0KPiBkZXZpY2Vfc2h1dGRvd24oKQ0KPiAgIG10a19w
+Y2lfc2h1dGRvd24oKQ0KPiAgICAgbXRrX3BjaV9yZW1vdmUoKQ0KPiAgICAgICBtdGtfcGNpX3Bs
+ZHIoKSAgICAgICAgICAgPC0gbGluayBkcm9wcw0KPg0KPiBwY2llaHAgSVJRIHRocmVhZA0KPiAg
+IHBjaWVocF9kaXNhYmxlX3Nsb3QoKQ0KPiAgICAgcGNpZWhwX3VuY29uZmlndXJlX2RldmljZSgp
+DQo+ICAgICAgIHBjaV9zdG9wX2FuZF9yZW1vdmVfYnVzX2RldmljZSgpDQo+ICAgICAgICAgbXRr
+X3BjaV9yZW1vdmUoKSAgICAgICA8LSBzZWNvbmQgdGltZQ0KPg0KPiBPbiB0aGUgc2Vjb25kIHJ1
+biwgbXRrX21oY2NpZl9leGl0KCktPm10a19wY2lfdW5yZWdpc3Rlcl9pcnEoKSBmaW5kcyB0aGUN
+Cj4gTUhDQ0lGIGNhbGxiYWNrIGFscmVhZHkgTlVMTCBhbmQgbG9ncyAiaXJxX2lkPSVkIGhhcyBu
+b3QgYmVlbg0KPiByZWdpc3RlcmVkIi4gVGhlIElSUSBtYXNrcyBhcmUgd3JpdHRlbiBvdmVyIE1N
+SU8gYWdhaW4uIE1SU1QuX1JTVCBpcw0KPiBldmFsdWF0ZWQgYWdhaW4sIG9yIHRoZSBkb29yYmVs
+bCBpcyBydW5nIGFnYWluIHdpdGggYW5vdGhlciAyIHNlY29uZA0KPiBzbGVlcC4gVGhlIHJlYWRp
+bmVzcyBwb2xsIGFsc28gcnVucyBhZ2FpbiwgYW5kIGl0IGNhbiBuZXZlciBzdWNjZWVkIGlmDQo+
+IHBjaWVocCBoYXMgbWFya2VkIHRoZSBkZXZpY2UgZGlzY29ubmVjdGVkLg0KPg0KPiBMYXRlciBp
+biB0aGUgc2VyaWVzLCBtdGtfcGNpX2Rldl9leGl0KCkgZ2V0cyBhIGNvbW1lbnQgc2F5aW5nICJy
+ZW1vdmUoKQ0KPiBjYW4gZm9sbG93IGEga2V4ZWMgc2h1dGRvd24gdGhhdCBhbHJlYWR5IHJhbiB0
+aGlzIi4gVGhhdCBndWFyZCBvbmx5DQo+IGNvdmVycyB0aGUgRlNNIGFuZCB0cmFuc3BvcnQgdGVh
+cmRvd24uIEl0IGRvZXNuJ3QgY292ZXIgdGhlIElSUSBhbmQNCj4gTUhDQ0lGIHRlYXJkb3duIG9y
+IHRoZSByZXNldCBoZXJlLg0KPg0KPiBDb3VsZCBtdGtfcGNpX3JlbW92ZSgpIHJlY29yZCB0aGF0
+IGl0cyB0ZWFyZG93biBoYXMgYWxyZWFkeSBydW4gYW5kDQo+IHNraXAgaXQgdGhlIHNlY29uZCB0
+aW1lPw0KDQpXaWxsIGZpeCBpbiB2MTQ6IG10a19wY2lfcmVtb3ZlKCkgcmV0dXJucyBhdCBvbmNl
+IHdoZW4gaXQgaGFzIGFscmVhZHkNCnJ1biwgc28gYSBob3QtcmVtb3ZlIHRoYXQgZm9sbG93cyB0
+aGUga2V4ZWMgc2h1dGRvd24gbm8gbG9uZ2VyIHJlcGVhdHMNCnRoZSBJUlEgYW5kIE1IQ0NJRiB0
+ZWFyZG93biBvciB0aGUgcmVzZXQuICBUaGF0IG1ha2VzIHRoZSBndWFyZCBpbg0KbXRrX3BjaV9k
+ZXZfZXhpdCgpIHVubmVjZXNzYXJ5IGFuZCBpdCBnb2VzIGF3YXkuDQoNCj4gRG9lcyByZXR1cm5p
+bmcgUENJX0VSU19SRVNVTFRfRElTQ09OTkVDVCBhY3R1YWxseSBkaXNjb25uZWN0IHRoZSBkZXZp
+Y2U/DQo+IEZvciBmcm96ZW4gY2hhbm5lbHMsIHBjaWVfZG9fcmVjb3ZlcnkoKSByZXNldHMgdGhl
+IGxpbmsgd2hhdGV2ZXIgdGhlDQo+IGRyaXZlciByZXR1cm5zOg0KPg0KPiBkcml2ZXJzL3BjaS9w
+Y2llL2Vyci5jOnBjaWVfZG9fcmVjb3ZlcnkoKSB7DQo+IAkuLi4NCj4gCWlmIChzdGF0dXMgPT0g
+UENJX0VSU19SRVNVTFRfTkVFRF9SRVNFVCB8fA0KPiAJICAgIHN0YXRlID09IHBjaV9jaGFubmVs
+X2lvX2Zyb3plbikgew0KPiAJCWlmIChyZXNldF9zdWJvcmRpbmF0ZXMoYnJpZGdlKSAhPSBQQ0lf
+RVJTX1JFU1VMVF9SRUNPVkVSRUQpIHsNCj4gCS4uLg0KPiB9DQo+DQo+IFdoZW4gcmVjb3Zlcnkg
+ZmFpbHMsIHRoZSBjb3JlIG9ubHkgY2FsbHMgcmVwb3J0X3Blcm1fZmFpbHVyZV9kZXRlY3RlZCgp
+LA0KPiBhbmQgdGhlIGRyaXZlciBzdGF5cyBib3VuZC4NCj4NCj4gQWZ0ZXIgdGhlIHNlY29uZGFy
+eSBidXMgcmVzZXQgb3IgRFBDLCB0aGUgQVRSIHRhYmxlcywgSU1BU0sgYW5kIE1IQ0NJRg0KPiBF
+QVAgbWFza3MgYXJlIGJhY2sgYXQgdGhlaXIgZGVmYXVsdHMuIE5vdGhpbmcgaGVyZSBxdWllc2Nl
+cyB0aGUgZGV2aWNlDQo+IChtYXNraW5nIElNQVNLLCBjYW5jZWxsaW5nIG1oY2NpZl93b3JrLCBw
+Y2lfY2xlYXJfbWFzdGVyKCkpLCBhbmQgbm90aGluZw0KPiByZXByb2dyYW1zIHRob3NlIHJlZ2lz
+dGVycy4NCj4NCj4gQSBsYXRlciBtdGtfcGNpX3JlbW92ZSgpIHRoZW4gcmluZ3MgdGhlIERFVl9F
+VlRfSDJEX0RFVklDRV9SRVNFVA0KPiBkb29yYmVsbCB0aHJvdWdoIGFuIHVucHJvZ3JhbW1lZCBC
+QVIyLzMgd2luZG93IGFuZCBzdGlsbCB3YWl0cyAyDQo+IHNlY29uZHMuDQo+DQo+IFNob3VsZCBt
+dGtfcGNpX2Vycm9yX2RldGVjdGVkKCkgYXQgbGVhc3QgcXVpZXNjZSB0aGUgZGV2aWNlPyBUaGUN
+Cj4gImRpc2Nvbm5lY3QgdGhlIGRldmljZSIgY29tbWVudCBjb3VsZCBhbHNvIGJlIHJld29yZGVk
+LCBzaW5jZSB0aGUgY29yZQ0KPiBkb2Vzbid0IGRpc2Nvbm5lY3QgaXQuDQoNCldpbGwgZml4IGlu
+IHYxNCB0aGUgY29tbWVudDogaXQgb25seSBzYXlzIHRoYXQgQUVSIHJlY292ZXJ5IGlzIG5vdA0K
+c3VwcG9ydGVkLg0KDQpObyBxdWllc2NlIGluIGVycm9yX2RldGVjdGVkKCk6IHR3byBvZiB0aGUg
+dGhyZWUgc3RlcHMgKG1hc2tpbmcgSU1BU0ssDQpjbGVhcmluZyBidXMgbWFzdGVyKSBhcmUgZGV2
+aWNlIGFjY2Vzc2VzLCB3aGljaCBwY2ktZXJyb3ItcmVjb3ZlcnkucnN0DQpydWxlcyBvdXQgaW4g
+dGhpcyBjYWxsYmFjaywgYW5kIHRoZSBpbnRlcnJ1cHQgaGFuZGxlciBhbmQgdGhlIE1IQ0NJRg0K
+d29yayBhbHJlYWR5IHJldHVybiBlYXJseSB3aGVuIHRoZSBkZXZpY2UgcmVhZHMgYWxsLW9uZXMu
+ICBUaGUgbW9kZW0NCnN0YXlzIHVudXNhYmxlIHVudGlsIHRoZSBkcml2ZXIgaXMgdW5ib3VuZCwg
+d2hlcmUgdGhlIG5vcm1hbCB0ZWFyZG93bg0KYW5kIHRoZSBwbGF0Zm9ybSByZXNldCBydW4uDQoN
+Cj4gVGhlcmUncyBubyAuZHJpdmVyLnBtIGluIG10a19wY2lfZHJ2LCBzbyBhY3Jvc3Mgc3lzdGVt
+IHN1c3BlbmQgdGhlIFBDSQ0KPiBjb3JlIG9ubHkgc2F2ZXMgYW5kIHJlc3RvcmVzIGNvbmZpZyBz
+cGFjZS4gVGhlIGNvbW1pdCBtZXNzYWdlIHNheXMNCj4gInN5c3RlbSBzdXNwZW5kIGlzIG5vdCBz
+dXBwb3J0ZWQiLiBIb3dldmVyLCBub3RoaW5nIHJlZnVzZXMgb3IgZGV0ZWN0cyBhDQo+IHN1c3Bl
+bmQvcmVzdW1lIGN5Y2xlLCBhbmQgTU9EVUxFX0RFVklDRV9UQUJMRSBhdXRvbG9hZHMgdGhlIGRy
+aXZlciBvbg0KPiBsYXB0b3BzIHRoYXQgaGF2ZSB0aGlzIG1vZGVtLg0KPg0KPiBJZiB0aGUgc2xv
+dCBsb3NlcyBwb3dlciBpbiBTMyBvciBEM2NvbGQsIHRoZSBzdGF0ZSBwcm9ncmFtbWVkIGF0IHBy
+b2JlDQo+IHJldHVybnMgdG8gcmVzZXQgZGVmYXVsdHMsIGFuZCBjb25maWcgc3BhY2UgcmVzdG9y
+ZSBkb2Vzbid0IGJyaW5nIGl0DQo+IGJhY2suIFRoYXQgc3RhdGUgaXM6DQo+DQo+ICAgLSB0aGUg
+QVRSIHRhYmxlcyBmcm9tIG10a19wY2lfYXRyX2luaXQoKQ0KPiAgIC0gdGhlIE1BQyBJTUFTSyBz
+dGF0ZQ0KPiAgIC0gdGhlIE1IQ0NJRiBFUDJSQyBtYXNrIHdyaXR0ZW4gdGhyb3VnaCB0aGUgQkFS
+Mi8zIHdpbmRvdw0KPg0KPiBtdGtfbWhjY2lmX2lzcl93b3JrKCkgYW5kIHRoZSBERVZfRVZUX0gy
+RF9ERVZJQ0VfUkVTRVQgZG9vcmJlbGwgaW4NCj4gbXRrX3BjaV9yZW1vdmUoKSB3b3VsZCB0aGVu
+IGdvIHRocm91Z2ggYW4gdW5wcm9ncmFtbWVkIEFUUiB3aW5kb3csIGFuZA0KPiB0aGUgbW9kZW0g
+d291bGQgZmFpbCBzaWxlbnRseSBhZnRlciByZXN1bWUuDQo+DQo+IENvdWxkIHRoZSBkcml2ZXIg
+ZWl0aGVyIHJlcHJvZ3JhbSB0aGlzIHN0YXRlIG9uIHJlc3VtZSwgb3IgZmFpbCB0aGUNCj4gc3Vz
+cGVuZCB3aGlsZSB0aGUgbW9kZW0gaXMgYm91bmQ/DQoNCk5vIGNvZGUgY2hhbmdlIGluIHRoaXMg
+c2VyaWVzOyB2MTQgc3RhdGVzIGluIHRoZSBjb21taXQgbWVzc2FnZSB3aGF0DQpoYXBwZW5zIGlu
+c3RlYWQgb2YgIm5vdCBzdXBwb3J0ZWQiOiBzdXNwZW5kIGlzIG5vdCByZWZ1c2VkLCB0aGUgUENJ
+DQpjb3JlJ3MgZGVmYXVsdCBoYW5kbGluZyByZXN0b3JlcyBjb25maWcgc3BhY2Ugb25seSwgYW5k
+IHdoZXJlIHRoZQ0KcGxhdGZvcm0gcmVtb3ZlcyBwb3dlciBmcm9tIHRoZSBzbG90LCBhcyBpdCBk
+b2VzIGZvciBoaWJlcm5hdGlvbiwgdGhlDQptb2RlbSByZXN0YXJ0cyBhbmQgaXMgdW51c2FibGUg
+dW50aWwgdGhlIGRyaXZlciBpcyBib3VuZCBhZ2Fpbi4NCg0KU3VzcGVuZCBhbmQgcmVzdW1lIGhh
+dmUgdG8gYmUgbmVnb3RpYXRlZCB3aXRoIHRoZSBtb2RlbSBvdmVyIE1IQ0NJRiwNCndoaWNoIGNv
+bWVzIHdpdGggdGhlIHBvd2VyIG1hbmFnZW1lbnQgcGF0Y2hlcyBhZnRlciB0aGlzIHNlcmllcy4N
+ClJlcHJvZ3JhbW1pbmcgb25seSB0aGUgQVRSIHdpbmRvd3MgYW5kIG1hc2tzIG9uIHJlc3VtZSB3
+b3VsZCBsZWF2ZSB0aGUNCmRyaXZlciBpbiBpdHMgaGFuZHNoYWtlZCBzdGF0ZSBhZ2FpbnN0IGEg
+bW9kZW0gdGhhdCBoYXMgcmVzdGFydGVkLCBhbmQNCnJlZnVzaW5nIHN1c3BlbmQgd291bGQga2Vl
+cCB0aGUgd2hvbGUgbWFjaGluZSBmcm9tIHNsZWVwaW5nLg0KDQpUaGFua3MsDQpKYWNrDQotLQ0K
+cHctYm90OiBjcg==
