@@ -1,47 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026410;
-	b=wkDkFnJXl3n56w5f/22+PumrdUKhZ/vB2YYIIkjJILDDukKTvfBGpCW2G0MlXqrUgKxM
-	 TeR7w6KanQ91qmI//M7r37qUxdIbUS//eD2I4DH66h8Jv5XLRQQc/ezxD5P5qAtks2OC2
-	 GPabgS4fbZIO2dnPix78il+fTkSM3QJjdRJ2eg7GI7SkaXD0E2MFHto69c8M/f4Ie7alw
-	 m4nBWOHKbrqewywAa87cCydSTrLVpY0gpMTT9916EysD4UCUDXbIBN4X+Im7pHr09NOPW
-	 yINFExz827rHaea48yeRvWlGmsd9Gzj259aWqfDRMy/Zn/hOw36CYlu5J5jevPkMPFA==
+	t=1796026430;
+	b=VJJOg4MTtxputzts8RGBaaa3YVxW4b4BFJusC/YmevBP7Gzpdln6UIpKDoA2u9QidVno
+	 46WnSCefJjDT5jCMaaOl2Jc5XcA81OV8eoM6dQjKmSBL1pdOZvEbFv3fhgTuSAZbbR9c1
+	 edYoJ2SsoNQd5GFvm+3d7MaS0vERvikR3AcQ/PufGqSJ85cvo1CBE5fxh/y+L1Inca+it
+	 655JCkV6GkqUpV+OzOBGgJ8Fq4fZMyUz8Wx4mcX69VqyepZkIJyEz17jNO/ZuWpp1enep
+	 2OZUtBfRLLVl0Pnu6rZQ2+VAybob5dO+toH6UpNN1HRYFMVNVOtPStm1JjDc3zcvpfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026410;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=OBPDBhulq7/cbSA0P+KO9lNSL7P0hwksA5/Hg7MiQTk=;
-	b=aoEPLWTV6PeHd8wglgF9L2igtAWn8/aSIrW+wNXhGxachMXEH8IJxUFkFFURdlH4nFMN
-	 S8dqIjBA7RwbImk9uduCclMwfDpOPHLU+TUGH/o84eH8w7aYPbreZXCwb03+xg0TGEL5a
-	 HnfasFmLjxXGQcy0AgNIsLodxTT85gVKiW6fvMBShBPcwVTxS3BTxhfV7Qo/kHp04MCFA
-	 lTx8Plr6rPu4KXikbvr/jaWMxWrgVYskV9tdxaHTQWzixiNMdzRdvLdB0t0SMVsXu+kU4
-	 9heOKTdJQ0lja1L0+16MnJpx4KgQ5RhDwGaTKwmD7rekP2bJJuJI9O5JphcBcPS8NoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026430;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 User-Agent:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Ba5B8Azccs2p/ptVGPLNWWllwvjL5gHgdyZjjBF8pzY=;
+	b=4bZwf8rgBWsy5F2Fv0lXQNtWQ2WpRqLzc/OMyD/VnP/a31Mwoaky3FK7BBcZpbX7kl7R
+	 IXh0xEcjysGrwEZeNUhZZQVyyt408p4VFcf7OeV7B1qfAeAai0ckoeA4IGpLM+4MX3qC3
+	 PQ7tahOoQi7Bd6yJYb4C4QmcL5FCBz3pfB7a8DIEgerA9I0GOLm23jKuWV+iJRHEdXJVO
+	 eQeTG3ygZJFak1qOgSG1c8cxmH3OIOS+QJNbO1yGVeRdMhKirH237DOCm7vWZAyySBJ0p
+	 N6368Pq0B6Wp1ND5CZHAA80n03NlA0sdHvFnaK7tKXWZEwAtUKBdiFehsUOnKuGLUQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=G+Cal0CC;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zUOsfShg;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE9F606A325;
-	Mon, 30 Nov 2026 08:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE9F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2132B606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:13:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2132B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=G+Cal0CC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=OBPDBhulq7/cbSA0P+KO9lNSL7P0hwksA5/Hg7MiQTk=;
-	b=G+Cal0CCJcUDWvZO1k6l2Rj1iYURiuU27SVRCucrwrFFjvV7IoNoHe2+jb3AS0
-	+HzsRB1AzZPglIxpJumkjY++kQM2UotrdC/EoLJpBi4BtBm4KUMNCBsi+avS8yeA
-	j9WQ/1L/+8i4n2rgGjt4B/avMejUTMJCWPVx1lnQsQh8c=
-Message-ID: <3f8e7f21-ddfa-4bed-9225-ed21319db5b5@126.com>
-Date: Mon, 30 Nov 2026 16:12:32 +0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zUOsfShg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 7EC261A187E;
+	Mon, 30 Nov 2026 08:13:48 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4AB036007C;
+	Mon, 30 Nov 2026 08:13:48 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D105111EA007D;
+	Mon, 30 Nov 2026 09:13:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796026427; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Ba5B8Azccs2p/ptVGPLNWWllwvjL5gHgdyZjjBF8pzY=;
+	b=zUOsfShgI2klTyjqZ5EBpT6pOR/Z2P9N5nWwuHBFhFFAPbNzbiHIp1McZI8BY8UFdhTw0o
+	OtpPc+EXTOeMWyTCN0ymtFp8iMdCIqqUAloZh6+WMDofa4Jtv6UVWKVUkBCzyaeiN0Mug2
+	jd4sfv+1l709Ax9P73GqelPXmspiH5AUe9gOvKiy5TV8ZMgOap3zqRbcY2VfrJZdh0W4LF
+	U89acJQFYi/3PmuacbnmCFNVJL3PLiDUDrs13l5KwtrrwTiY/LLNyuVIkHcu1adq1uSMfw
+	j+1MV0XhjmIVKJtmIV9BzrjuDTrRgc106BNkC9lTmt/12JYOfBdek/2TfIcQPA==
+From: Romain Gantois <romain.gantois@bootlin.com>
+To: Ajit Singh <blfizzyy@gmail.com>
+Cc: romain.gantois@bootlin.com,
+	gregkh@linuxfoundation.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	heikki.krogerus@linux.intel.com,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: usb: ti,tusb1046: Document no-hpd
+Date: Mon, 30 Nov 2026 09:13:36 +0100
+Message-ID: <20261130081336.5962-1-romain.gantois@bootlin.com>
+In-Reply-To: <20261127132449.89081-2-blfizzyy@gmail.com>
+References: <20261127132449.89081-1-blfizzyy@gmail.com> <20261127132449.89081-2-blfizzyy@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,57 +75,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] netlabel: fix duplicate IPv4 entries in the
- staticlist dump
-To: netdev-bot+sinfo@kernel.org
-Cc: Paul Moore <paul@paul-moore.com>, netdev@vger.kernel.org,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- James Morris <jmorris@namei.org>, linux-security-module@vger.kernel.org,
- linux-kernel@vger.kernel.org, Linkui Xiao <xiaolinkui@kylinos.cn>
-References: <20261127092325.3563681-1-xiaolinkui@126.com>
- <20261127092325.3563681-2-xiaolinkui@126.com>
- <179577180965.3294.12209541123439066397@kernel.org>
-Content-Language: en-US
-From: Linkui Xiao <xiaolinkui@126.com>
-In-Reply-To: <179577180965.3294.12209541123439066397@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wDXN+vwLw1rtoQuEQ--.4875S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrtry5JrWxWF4rWryUKFWUXFb_yoWDArbE93
-	42qw17JayUZF47Aw1UKFn0yrZ7Wa48ur1rGrykGrnxt34kAFZ5uan8Ww1Igw4rXFZavws8
-	Wrn0y3sxWws29jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1hID7UUUUU==
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlRAm-GsNL-CnkQAA3Q
+User-Agent: koshi/0.3.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
-
-On 2026/11/27 17:30, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
+On Fri, 27 Nov 2026 18:54:48 +0530, Ajit Singh <blfizzyy@gmail.com> wrote:
+> Describe boards where the TUSB1046 HPD_IN pin is not connected to a
+> usable HPD signal.
 > 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
+> Signed-off-by: Ajit Singh <blfizzyy@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/usb/ti,tusb1046.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
->   - How the issue was discovered, e.g. hit in production, hit during
->     development, syzbot report, manual code inspection, LLM or static
->     analysis tool scan.
-> 
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
-> 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-Thanks for the reminder. The issue was discovered during manual code
-inspection while reviewing the netlabel IPv4 staticlist dump path.
-There was no production report or syzbot report.
+> diff --git a/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml b/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml
+> index e1501ea6b50b..8d09c98ecd42 100644
+> --- a/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml
+> +++ b/Documentation/devicetree/bindings/usb/ti,tusb1046.yaml
+> @@ -20,6 +20,11 @@ properties:
+>    reg:
+>      maxItems: 1
+>  
+> +  no-hpd:
+> +    type: boolean
+> +    description:
+> +      The HPD_IN pin is not connected to a usable HPD signal.
+> +
+>  required:
+>    - compatible
+>    - reg
+> -- 
+> 2.50.1 (Apple Git-155)
 
-I will not repost the series just for this. If a v2 is needed for other
-reasons, I will include this information in the cover letter and/or
-commit message.
-
-Thanks,
-Linkui Xiao
-
+Reviewed-by: Romain Gantois <romain.gantois@bootlin.com>
