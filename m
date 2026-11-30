@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000449;
-	b=mh+ZiCXcQA2sFnWEJHuwSyFiCU1lUChpBVsBPO2NLziInUwBZ/4/VQ0CsaLjp/Ao+Vie
-	 A7NDVnEF7TJSM9xmWQ53RgOcyHzjUTyIrKfWuoshnsXOdl6eCxVT+sU7kCH2qdzDOpJFs
-	 Ai2j9vJofewhDUNJeysrIWsQ4FxWaePnicrevoJwbkIQ3qH3+U6SwYKMByiLH8M9cfvHq
-	 tm5Zb/iEFg2hfMjxo647BtV2QitzXZxEWa57MUOMqbl1rfe1dV80b7O2RYMVuuz4qv3nK
-	 ZU0m+E6ngmT3mB1FKoYcpwWGd/YEz1pwmDt8+TMvHIfQ/FlsJO20nUWOkn6SdExjirg==
+	t=1796000502;
+	b=rSeMQTcwlNQObnOe8iMt4uuk0T47Me53YW0j1dQ7sIGmM6ZDjrNzbCkpaj6woBUTluoL
+	 6uNYCY8IiPEuc7cxgFDkugW+GU0r+mxuaFHZjcZRG9p80zB1qXMFg2CCDSvnCAIO0ZKsy
+	 6+3quf52OozlaPHVXQ8h4uOnUwrnDPm1/BcpS84uCC/aribVAgwF3gjXSmU4LVNPSbvqY
+	 gb2ZnOASHk+vQSseoHkoMH5n8A/hNBQRVmBYPdTuJTDHzFenqef4voMbaG9RWGsYKZKw1
+	 4HF0idQe1eGcxFnTZbC3QbQqh77SRqVrYeNa4LrIw53axcpGtil+Y3X4wkh/fdVB94Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=38cFzPvUMxtA7zizxQN7BCoRdpGhhcuH9gArMlGzi7s=;
-	b=Vy+jrCB1lAUj1mg2KQguazi8oUhl3VjZgaOnuiHNdhjEyeCCKKEbwi7GAYxFKP2astgl
-	 0d6v2Uc01E4eMseHSDAKAVXoXz/F6Btu7sLcXLpi/hC+YHlHpOpQVHeY3WjXpyqGq/trz
-	 hHeq6g3Xb7rhaHYrVN9U+soD6r2CW7ntBrSo2PjjVFK8eisWzW1BE3C+TbzK2ptlI4Axe
-	 1HtLRQM5b0MFgKX85qtFec6JMt/zNEBuLjkSP6nnwUrD//sxtHFc4TSH0EIxH0+EzY8uU
-	 MsnByKXDzwT2ccJY01cV5oLBfQIrq4C3jIWLuB543jMu+fcpFbEpoFGT/R95JCLR5Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000502;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8xBpJVynfr9h8UMOrrifxBxxsWcjECvQxticNF4AX9Q=;
+	b=eWEVGvjLOhLNereIGc/qou4QzC4W/uu/9N4ZdWVUfRN+D18nf1CS4KMJmfERDb4/tyji
+	 n+3FzhPATPH3R8HmrjP89VWJuo6Z5g283CO/2vcpwwNCnrPd2S2p3c27+CAapZU9Kb3I3
+	 WIl5yK3j9agzD+B1WtU6f7xsOYGAiCAFJiqIdbRMPCIR8y3atWakp2SdGDTqsfSD5zc5Z
+	 VZwRMGXsiPJJrWn0AgRTwBSMeU1/53UZSWHCVAPMFRQYsEiaSifYNbV3Jxlhl65Vm7UDR
+	 +fzjn285QBgrHkhsWNAZsom79OLCdUDOCcQDwaK2Evq1mQDP1M2S9ujq44GdMTE9/8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNaj3oiK;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QwEAeLVQ;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCE5606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCE5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5C3606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:01:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA5C3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNaj3oiK
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0621eec70so70759885ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:00:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796000448; x=1796605248; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=38cFzPvUMxtA7zizxQN7BCoRdpGhhcuH9gArMlGzi7s=;
-        b=jNaj3oiKhpk2nIatVvu8gpIwv0A6yLyAXzT444ESCHLy0w+E/3pEnnnIJ+OSRE3DMi
-         fgX1N1r8vSnvJk4qn2TXoSsiSppZ7PuEkGnK0UtPAnfZYhAgx8cXhtiteOMjbpR5+CP3
-         IEp37EQcP1oAz9wvzkiLL/NfWekv26GKFzI6a/mDOzGp9JSdi6Xwen0s6gZQiN8M32cC
-         lWFTtCRQyYkh6iuCbPcmErS1nG59pJsiumTfN1kCiJKNUDEZA0Yd2TShuALUDjwxdAD/
-         OoB4FN9LIouhsvwilwZniHvjKKbCfWctjVklqPlmXssirt/5GApIVUwldkhDJrWTWYdv
-         kfsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796000448; x=1796605248;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=38cFzPvUMxtA7zizxQN7BCoRdpGhhcuH9gArMlGzi7s=;
-        b=0iDSQWVN31MU1K43Q5Z1g7lKyfN/9gkRqtYw6gtPSiMBA/A9i+wrVZekyPB8A3ywXc
-         g5kSljkZvP1nS3B8vG16elLF4+uQp7ggv7XAoUdZ30GG8Y7CXi1LC5jIrlN8ILXdo754
-         IhJQHL/jl2fwfq4KJYM5thy5rgMZhBctq1GpTtijPpVhN4fINaaeUJv93LgYfVMJAkhl
-         anmImCZpNXYbiRjTEz9Quvh9JT4BSNqJyGphX2qFPmOHcSdJC2FxK66r/VNbX89ko5VZ
-         DjNXzYWxW89tQ+sd+hQqYly1AEI4VG0ZF4b7tR+kO+0K51EATeyOquFGVwtObbR3k/+l
-         mV4Q==
-X-Forwarded-Encrypted: i=1; AL+hErFqkd6KTBxVizgB/7H5bx1gI7naM/PfBJWIhgU/0+3ED3trN5V1YteTsHVw8x/oZBiwwD+LAgZoa7QUGbs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zYa1kjQCncTNh3VbeHdJfxZKloNtMGaoAValHWCjT6C536TnW
-	pzp9BeFrdWqCDniJtpR6C7LHf6L9NeIiHoMfMERw0UWk84pZur5nIPg8
-X-Gm-Gg: AZFdTZfHARz+XVHuy7pPESCh3t0qZaqKTAwvw4Qq/PQddrhdXoB5bAfvIdFMBkb0lbe
-	vizwWnWozNtymF8IQO9dTHAsL/5uKDwqY9JwplPRI7kfgFFUIVOI81lMW2fTDGQLRZG1BU9vDdf
-	b73mKP+3XhZ2hg7Zx9IhWmRloro4C66ACSVdUjaRl4MgttSYURzrjUJiPzjccbfWUzvTH9OE+Jm
-	M6p3S/Ys+uxj47JTo5Kge2JermF3EsQBKIwfT63DcjPP/PJbzUv19XzRZoFyb0qPMs2Rl6JHl3Q
-	yThIQIo2msdPa79VKR+tX9VCoHGEsDVm+ymlbNZJvprXBQWBP+BFAsi+uXpQlTYl9ImY/PzIPbH
-	GBQxFr7Pgp+BLKAigzpLiLLVT5TezQysMSee4L5OZrbELdF/qLzrMDS3uWaKRkLIe/2dkYIGeno
-	hok949MfX6QiwDQ/ZlfeG/ylXmlanWR/31rhTl3OoqDitsuCgpFzv4ThQn0l+iE1fGJz6D18p5l
-	gDD990Li9MT2aG9sXem1hmUP2ngY/Gqh4NJrRV58OoFW6yPMLhqsgIBkUxihmb8+npyef1tXwFP
-	4DKvGYufthQEaJT3+iictvs5IB67XJTm5O5RmSyf5hCBqM39Qt4VvV5/WSOJUXwpRLrZUJlApti
-	D3a+s4f11CdULcTZoiqK946jVXLSorF5kO/w=
-X-Received: by 2002:a17:903:1745:b0:2f0:5b55:edf3 with SMTP id d9443c01a7336-2f05b55ee4bmr302842025ad.32.1796000447842;
-        Sun, 29 Nov 2026 17:00:47 -0800 (PST)
-Received: from localhost ([153.61.198.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm155588925ad.64.2026.11.29.17.00.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 17:00:47 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 01:00:46 +0000
-Message-Id: <DN850V177P5S.2F41971NJXQTD@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Richard Cochran" <richardcochran@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, "Nicolas Schichan"
- <nschichan@freebox.fr>, <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3] bpf, arm32: build constants inline instead
- of using a literal pool
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Ramin Moussavi" <ramin.moussavi@yacoub.de>, "Russell King"
- <linux@armlinux.org.uk>, "Puranjay Mohan" <puranjay@kernel.org>
-In-Reply-To: <20261129232844.2693843-1-ramin.moussavi@yacoub.de>
-References: <20261122195600.2573516-1-ramin.moussavi@yacoub.de> <20261129232844.2693843-1-ramin.moussavi@yacoub.de>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QwEAeLVQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796000502; x=1827536502;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hPOavsqkUGbmLxktW8DZk5ii92DIqy/qwFYgGd7fLAg=;
+  b=QwEAeLVQJSAEFGUFX5wXsjGmsGpxIH3CWUDAcc8LkmL+gGGXWgcSeFED
+   O+B4Iiq7jEDHVm8WJkbXRH4+v/alzMg5yRkE9gBKMmfUkgmUHZ2LwhWFh
+   HwzC89LlGnRkeMV7NvqB3XdVN5bzQRi7EWBtWyEJPKI3nzOFxqK50ZAPe
+   iEb95LC/rQhes8xzVcAKQ9y3gH0V8HoxRHB1726eI2yocElweG1dIzOKL
+   zxB8CzKH7uuI2hP9cOLqWlQefm8lDfmM3ji/limhvLq1ikVTHC3V/emvY
+   J4UwXC3QuISUx73MpWFFdncuN3FZ776JCg782wqwRe2maBbC6rsn7iRks
+   g==;
+X-CSE-ConnectionGUID: Q4PTkRsURcW0leIxsapVBA==
+X-CSE-MsgGUID: tA0ycKPeSJ2nzAMNZp4Ohg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4725513"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4725513"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:01:41 -0800
+X-CSE-ConnectionGUID: mp59KRoXRruv/dlgqaa9yg==
+X-CSE-MsgGUID: Hk1E5G4zSEeCAe8+lbwvbA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12930651"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 17:01:39 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXplw-000000001D0-2uxr;
+	Mon, 30 Nov 2026 01:01:36 +0000
+Date: Mon, 30 Nov 2026 02:01:14 +0100
+From: kernel test robot <lkp@intel.com>
+To: Edward Adam Davis <eadavis@sina.com>,
+	syzbot+97fde463a8ffb9e839d2@syzkaller.appspotmail.com
+Cc: oe-kbuild-all@lists.linux.dev, tj@kernel.org, jiangshanlai@gmail.com,
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] workqueue: Avoid noise generated by real-time tasks
+Message-ID: <20261130015819.Pex762qN-lkp@intel.com>
+References: <20261126102530.37205-1-eadavis@sina.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,13 +83,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126102530.37205-1-eadavis@sina.com>
 
-On Sun, Nov 29, 2026 at 03:28 PM Ramin Moussavi <ramin.moussavi@yacoub.de> wrote:
-> Ping.  v3 has been sitting in patchwork since Nov 22 with no reply, and
-> it still applies cleanly to bpf-next/master (fcd1857c35eb).
+Hi Edward,
 
-Applied to bpf-next,
-but let me ask why do you care about arm32?
-You didn't test it on real HW. Only on qemu.
-Why bother touching a mostly dead architecture?
+kernel test robot noticed the following build errors:
 
+[auto build test ERROR on tj-wq/for-next]
+[also build test ERROR on linus/master v7.4-rc5 next-20261127]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Edward-Adam-Davis/workqueue-Avoid-noise-generated-by-real-time-tasks/20261126-182530
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/tj/wq.git for-next
+patch link:    https://lore.kernel.org/r/20261126102530.37205-1-eadavis%40sina.com
+patch subject: [PATCH] workqueue: Avoid noise generated by real-time tasks
+config: s390-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261130/20261130015819.Pex762qN-lkp@intel.com/config)
+compiler: s390x-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130015819.Pex762qN-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130015819.Pex762qN-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> kernel/workqueue.c:56:10: fatal error: sched/sched.h: No such file or directory
+      56 | #include <sched/sched.h>
+         |          ^~~~~~~~~~~~~~~
+   compilation terminated.
+
+
+vim +56 kernel/workqueue.c
+
+  > 56	#include <sched/sched.h>
+    57	#include <linux/nmi.h>
+    58	#include <linux/kvm_para.h>
+    59	#include <linux/delay.h>
+    60	#include <linux/irq_work.h>
+    61	#include <linux/math64.h>
+    62	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
