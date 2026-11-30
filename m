@@ -1,82 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001740;
-	b=4PCRUGPcH/Oo/la3cr0uSiRD3Yl15fIHOVq3KxLBy8BIQK1qGw6s1nPKvAFWuw7oILDN
-	 wu/A1rXX5BHPvGJCZqdSfq9V/y5NnYtbfJRi+2v7RMBoYDo6jeQvdovmfz+E9+DuziCeD
-	 OK5aqlNGRRYmdPJ6DDT1Cm9X9jwm0jPXsd5Equ8bAK3xOHXfpvmSncBy/yZS5kZD95z6G
-	 5gbBLoewSBUtccAhqTBCMmOCejJhcpj/ReuAy1umdf8oXx9W5EaoVgsYGBv2FHMc9gGXY
-	 lDd/gtyWvp0ZG1vDQ2HA6C433HOMxiSLbVeIURSURadss1yIcGKNaSRIVXEp0SA6uiQ==
+	t=1796001747;
+	b=hwm7A4MYzhpDBhiBeGsftlsa7QOQTSj7H8sX/yZRvAL2UKZB4LZjiA6f/W4gGg8r+b/D
+	 78IWGnWEqG5tri09AFHzeEgGhFL7Y3+uioOCy4+Ha96/FPQlibtiBMpEHsD8Gk1UpdLSm
+	 TubTrlAshU6k2hBNuB2Dv9oAs5Q4VAwkp0QlkBtAJfy/zV9RUFfmMriAFpP/wuuKYlozJ
+	 wUYh8PoewMrJSY0YqNC6Qnfb7eLqbTbYyNpTtPG534mVsu43H+a+pwr2wY18vAOF8x9V6
+	 qqgojeX9FIQeKrjITii4EMQCcUNFFDYcI0kJePJNCfuoAadKYSfB6Va7EkFsvQv3WeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8usuiBkBLQuX2QaU3sJw/rxdpxVrTo1BEcmdqUbYzsE=;
-	b=aQmSQTKHCnTKHJB1/SViIaFlk/Lp2AUXK2coVCUqkZXlrnvQwJI5Oy/2tcN1bOatypyq
-	 PgWGUWFAm4DB251Qam0CJ5Rd1c/VgZDstjIuFiDPbZ9rvLAh296WbG93mSYsaOuPM+7kJ
-	 inHLzg7w8rJz5emNMVMjxiQGbNPV6UMwSH1z8ZDL47crP6VAfrGEK0d9uJ/tOol9UhPmt
-	 5WiUvMCfhDlVUo9GZosaLCLrXbE0u5qOQM9O8XiSi5EbsuO7qMoywdJVk8lITd5lkVW7w
-	 yI+map/zUVBBXQKPeHmYreHaq+o3eQI2gUcHwAWuGNVNVyoah+Ljp+R4lbQ2sZzHYGg==
+	bh=+SN+OvbyoeT8Kw+1MqPcvg5pvFq/ygGLyHg5fuC7W48=;
+	b=tlKnNGG8rzNPKUQt09ecb4DE90tgZBu9wt1acdgQaGFP21zIK0qNf8dmkm8NEIopQyVb
+	 QgdSB7o2b6493FL47EP/ks7yB3Pv0BtLaIDE997fhQa3gaSpuIqBGeOm1e6LIBgr/yflO
+	 VPd1pGf9e3B1VGlusFevxBtYddi4jvVWArWZHtSpvdBBGwmH6JNdx1CWxTWE0NO3wsptc
+	 I7DxKLF+FUyNZWV2edeGZK0NxBQ6M0qVNjqGsRUGXCNlNoXwlaWs+hnq9Ajc1hXKPI7tg
+	 0GM1dIbdqzlt1epfNZ7vjtTmrdrfmXrYisTZcHkfZuQGSr6IFdEdb8q5lQZnHlAx/8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=DjDCtfqu;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=SeroesUV;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C522C606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C522C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D50606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D50606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=DjDCtfqu
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f048476ab9so68365955ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:22:19 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=SeroesUV
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso66302215ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:22:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796001739; x=1796606539; darn=vger.kernel.org;
+        d=iiitd.ac.in; s=google; t=1796001747; x=1796606547; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8usuiBkBLQuX2QaU3sJw/rxdpxVrTo1BEcmdqUbYzsE=;
-        b=DjDCtfquBA8ONelgOKdsfazKAOsr1ThIRDzJ4JS9H+03FUmBABMrg+FTqv/ZNzUaB2
-         klHrLzjzraEkUWNmYQmBWvQGzU/7ot1WWjmZlegj2Xk0amk9vxQoLIvp8oflp5iRhjH+
-         3SogWLYJIw38aJSRWvR2upGASiYefcZf5ipcY=
+        bh=+SN+OvbyoeT8Kw+1MqPcvg5pvFq/ygGLyHg5fuC7W48=;
+        b=SeroesUVqCrA23SW4Brd6BQHI2qtk7wHEn7YI1jhyso5zYpEGE8xALR1qrr6XfLkca
+         X1ULs61ZT9hZUG3L+NNgH9O3GPxZvCrz7kQLeiwIuv9hD0zmyFm6EvHiMyacDD7UjXp9
+         nudils7UOVOWCgRz8nqrulJff0a6jAyaioe5M=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001739; x=1796606539;
+        d=1e100.net; s=20260707; t=1796001747; x=1796606547;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8usuiBkBLQuX2QaU3sJw/rxdpxVrTo1BEcmdqUbYzsE=;
-        b=EzYXHjO9m1zxvD73PA5OYuX9OdqxNhUTj9UDSuF5BN/WilWGgotB9+hyOy2ebOecGU
-         88zbs7LVh6xoMEB4oNhkOqXpH7zC1pYNfAGYMCJs1rKWwT1kwDtzfn8jfPweicJPCfhF
-         doI0Ncj+7b3i017507JBF5lzCKyrzSoqV3DG+WyJueoye79VPbMNHQyKMWodVjFrQY4k
-         r99KyMWQ+svYDKHRUkWco0Gc4+/+frg6hJKljYC+AhFPHcBw1XBivC8wJ6ScANAkpodI
-         MYITLULkWQ+9wUdYWbv64iKB/+ItB+WfQihUZ60aNAOPZ8AqEL3b8uA1lCxMgPT7Ob8s
-         6f4w==
-X-Forwarded-Encrypted: i=1; AL+hErELjbLhv2v0iBwrSs0jb2M+PIXTrOVnKy82HvPSgqcOZEx9hLlXO9P2SKfT3xTM/8a2fNmT6jid7nPL8A0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++R94AL+YYc2eX3QVLipgpWP1pGhGOgTq3v+iv8DYdxZmBaJk7
-	T2dMwDdtuDs+7X/3Q4+CMf+Kbl3QkzB9MRpmtf70yFNywLadqkkU4k4Ud8/t/JWWTQc=
-X-Gm-Gg: AZFdTZeYbOtMZOWozCfeB8A5AQOBQf6O9qu5G6l6RYWSQJHuD5BI4HwTGVNyjmK3ind
-	7smnqTGIGow097DYKhw7+phxeEsCSNL2uX1y325Sx30xIylnDKPmiGhm6FtKEXAMyS4ZmRua8+y
-	yIkD0OAJMt05tSrLYfs0oNN0MFSo/DNHu7mkB4tkyNobg1QKCKLuga8qc7JfRi6BB9843ncwyG0
-	zvuvO3xujoXUm+iXbjS6ZQ2OYVftcwiEbcovhPKHlfeoEwjouU+mvgDDHJJM3Nxt+/e7RSJwTh5
-	c0Wodi5KyAgsoxf0ihuzchypY/eVrguYWyHuThLG8jwKdsS26kgSK4WS8HNe9yMS0uXRoYJ6wTw
-	eHnAAmKv5AHLNtM6RFyLa+7YxaVWaJVJNIGB5S8zN1oZw53UcZrTByQe56dExkdMw9Z5Q4PSRRb
-	HB7hsPFXE3p6Q/jZWl48gKoDsP/4F9qCZvgEgyyL9OtZMJzj2AC8lN626enYo7JSsP24SYyAXnp
-	sZX9dnR+Qge1M0fxQjbKhBrH8GGPBNJTAUJoN/uBZHeyi47GT4E+LLEaVKfBZC96mY0vXWsOjZx
-	PPoQ4OZH+H4zAnvQarUczBbg21OZGg1ls9BVBim0MJ/FJ71W00O1YRscQ5cPopNaJMAFpa+j2ow
-	JkrHQx56LfJbRCCDHnq9BKGPIkbgX4v7sv3JmT+TxJFZfbW1NKOYPe/z4ZPgGb3cro4QGolncRf
-	4E1R7KxJ8FT+g=
-X-Received: by 2002:a17:902:da81:b0:2ed:cab:e973 with SMTP id d9443c01a7336-2f03f0fbd8dmr340472885ad.13.1796001738844;
-        Sun, 29 Nov 2026 17:22:18 -0800 (PST)
+        bh=+SN+OvbyoeT8Kw+1MqPcvg5pvFq/ygGLyHg5fuC7W48=;
+        b=dANKnTxiGWmsPKQxndTVfCP/MkacDcZVDKvRnxsyBlRDA/eR0wwAjOOAYBMHLUJA76
+         Sm/scyCf91XsECM0rAgDRp4bmbnWdEK5DqoI2e7HHd0Q5Bmqs7lU0XHLpPc5wZQEN7FA
+         zzmGeY9q39bgZ60l0IPkrsWDN4RbSqj0seaBFXojWQoGBTIMLkvK/UAD5JKIdqnxXZgC
+         b4wfusvAaV9vwY3z0TcTismTMBvlmD2NQcPNtMQabTFr8tg3PvqjSYZBcpA2tlo5abco
+         McHTLqpUYqZVOvN+QDfSZKdPFQQDKVt1CfFkHOT5hYiZRfdX45tQcyxOKQ2Zvmjv4ec7
+         +FdA==
+X-Forwarded-Encrypted: i=1; AL+hErHHT9liMn7Xwa/XXhCgMjFjvWyRcrWhwHd3531/T/R64p195ie18PAup4/B7g8/FQN2iMxvc0E7PRmW5sw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ph7HRwzdGh0GcJGhdHmxgIooYQbWQ5UMGKoDhexFoUxV9u2EG
+	VzNwYR1qxgxhSJ2YeK+aBH+wQidAGxDY5xppTMDnDXNTwU7Sa0jReKhZzHHmyRunuB4=
+X-Gm-Gg: AZFdTZfCcHw62DR43p9iu/uyNCPwYPiKBnHdnuzrfVhNtAdfVSvvrvDu6dyiR/u9t1C
+	FYIao4nv43n4i4FhRraCHfd/+VMVgRaUrcra1hPaMaUFBiWHt835oNy88IH7sj5xo2BhjWZqNJB
+	tB8nWGg/yS498fInCThSTjLTO5AqRiRQjevLZmlitOKqLsaB32LHw3bJrYo1PkKfCewOrmCFTEQ
+	2SiXvb6slxwKpaEU4emZ0DkME1wDGnOWvXELzhk2/PkGcH93Ih4zOkS8BLCjqMQ8JTUB0l/qLVY
+	73Nv2pYfy5ajsbFQmjvPiwpClbiPTQhetGf2CoN7bOVJcLGvZU4wZDDzO6VFtTJe2LO33ZQPIh0
+	m21evalkQt0dOT5NNceBKG2Hpnojzz+o2ZPy3baKQJ9sM3yDtF8DKiK9DkvaV8xXF/heqCe1/gn
+	I4cNa9KWpRiS7O/bKMgxuh4z/uT1Zxfb2XzocD27jV8gq6zRvxNGLH5YSgOOFbTuMFcyD9khPzy
+	nrWj5pM8olu1nssy+PNK6GJmH6rV2RWchfF5kmcbTknD8aVGawrxOZUlJwXTrYJ8ld3woSWHG+z
+	F2phb0qq/5W2XDHITUYJSg4MdYI0L4IJYTuDrLohUbCoOA/wYfnh0qIOTa3DiyP7wOb7fUfv+mo
+	o0hLej99D2gIG/hJu+s8ymkuFqiVbA1+Khy+4hKxwa8PcjTSCt17APSlrxBCHUFZI
+X-Received: by 2002:a17:903:228b:b0:2e8:3a42:7edf with SMTP id d9443c01a7336-2f031e4847emr261947395ad.12.1796001746804;
+        Sun, 29 Nov 2026 17:22:26 -0800 (PST)
 Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0bc695f31sm98858205ad.49.2026.11.29.17.22.15
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0bc695f31sm98858205ad.49.2026.11.29.17.22.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:22:18 -0800 (PST)
+        Sun, 29 Nov 2026 17:22:26 -0800 (PST)
 From: Piyus Kedia <piyus@iiitd.ac.in>
 To: David Heidelberg <david@ixit.cz>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -89,9 +88,9 @@ Cc: oe-linux-nfc@lists.linux.dev,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH net v2 1/3] net/nfc: llcp: fix the 16-bit truncation that overruns the SNL response skb
-Date: Mon, 30 Nov 2026 06:52:06 +0530
-Message-Id: <20261130012208.1962491-2-piyus@iiitd.ac.in>
+Subject: [PATCH net v2 3/3] net/nfc: nci: do not hand a NULL skb to the nfc core
+Date: Mon, 30 Nov 2026 06:52:08 +0530
+Message-Id: <20261130012208.1962491-4-piyus@iiitd.ac.in>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130012208.1962491-1-piyus@iiitd.ac.in>
 References: <20261130012208.1962491-1-piyus@iiitd.ac.in>
@@ -106,70 +105,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfc_llcp_allocate_snl() accumulates the allocation size in a u16 while the
-length it is given is a size_t:
+nci_add_rx_data_frag() frees the skb and clears the local pointer when it
+cannot make room for the data accumulated so far, then falls through to the
+exit path shared with the success case:
 
-	u16 size = 0;
+		if (skb_cow_head(skb, reassembly_len)) {
+			pr_err("error adding room for accumulated rx data\n");
+
+			kfree_skb(skb);
+			skb = NULL;
+			...
+			err = -ENOMEM;
+			goto exit;
+		}
 	...
-	size += tlv_length;
+exit:
+	if (ndev->nfc_dev->rf_mode == NFC_RF_TARGET) {
+		/* Data received in Target mode, forward to nfc core */
+		err = nfc_tm_data_received(ndev->nfc_dev, skb);
 
-	skb = alloc_skb(size, GFP_KERNEL);
+In target mode that NULL reaches nfc_llcp_data_received(), whose own NULL
+test is on the LLCP local and not on the skb, and __nfc_llcp_recv() then
+dereferences it in pskb_may_pull():
 
-nfc_llcp_recv_snl() builds one SDRES TLV for every SDREQ TLV of a received
-SNL PDU and passes the total as tlv_length.  Each inbound SDREQ costs
-three bytes - type, length, tid - and each SDRES it produces is four, so
-the total is four thirds of the PDU and about 48 KiB of SDREQs drives it
-past 65535.  The sum then wraps, alloc_skb() reserves a fraction of what
-is needed, and nfc_llcp_send_snl_sdres() puts every entry of the list
-into it anyway:
+  BUG: KASAN: null-ptr-deref in nfc_llcp_data_received
+  Read of size 4 at addr 0000000000000070 by task kworker/u8:0/13
+   skb_headlen
+   pskb_may_pull_reason
+   pskb_may_pull
+   __nfc_llcp_recv
+   nfc_llcp_data_received
+   nfc_tm_data_received
 
-	hlist_for_each_entry_safe(sdp, n, tlv_list, node) {
-		skb_put_data(skb, sdp->tlv, sdp->tlv_len);
+Test the skb before forwarding it.  The other branch,
+nci_data_exchange_complete(), already accepts a NULL skb and reports the
+error to the pending data exchange, so only the target-mode call needs it -
+and returning early instead would leave that exchange uncompleted.
 
-skb_put() runs out of tailroom and trips skb_over_panic().  With 16400
-SDREQs the accumulated length is 65600, which truncates to 64:
-
-  skbuff: skb_over_panic: text:... len:382 put:4 head:... data:... tail:0
-  kernel BUG at net/core/skbuff.c:215!
-  RIP: 0010:skb_over_panic+0xcd/0xd0
-   skb_put
-   skb_put_data
-   nfc_llcp_send_snl_sdres
-   nfc_llcp_recv_snl
-   nfc_llcp_rx_skb
-   nfc_llcp_rx_work
-   process_scheduled_works
-
-Hold the size in a size_t so the value that reaches alloc_skb() is the one
-the caller computed.  A request that large may now fail the allocation
-instead, which the existing IS_ERR() path in both callers already handles.
+A peer reaches the failing branch by growing the reassembly with PBF_CONT
+fragments until the GFP_ATOMIC head expansion for the accumulated length
+cannot be satisfied.
 
 How this was found: by AI-driven fuzzing built on top of syzkaller.  Its
 analysis was then checked by hand against the code, the fault was
 reproduced on net.git main under KASAN, and the patched kernel is clean on
 the same reproducer with ordinary NFC LLCP traffic unaffected.
 
-Fixes: e0ae7bac06cc ("NFC: llcp: Service Name Lookup SDRES aggregation")
-Link: https://lore.kernel.org/netdev/20261123023548.3351531-1-piyus@iiitd.ac.in/
+Fixes: 122c195872e9 ("NFC: NCI: Forward data received in Target mode to nfc core")
+Link: https://lore.kernel.org/netdev/20261123023446.3350387-1-piyus@iiitd.ac.in/
 Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
 Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
- net/nfc/llcp_commands.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/nfc/nci/data.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/net/nfc/llcp_commands.c b/net/nfc/llcp_commands.c
-index 80a00938c869..0a3d66e6cd59 100644
---- a/net/nfc/llcp_commands.c
-+++ b/net/nfc/llcp_commands.c
-@@ -542,7 +542,7 @@ static struct sk_buff *nfc_llcp_allocate_snl(struct nfc_llcp_local *local,
- {
- 	struct sk_buff *skb;
- 	struct nfc_dev *dev;
--	u16 size = 0;
-+	size_t size = 0;
+diff --git a/net/nfc/nci/data.c b/net/nfc/nci/data.c
+index 4253edea5c8d..d7597fbd2a64 100644
+--- a/net/nfc/nci/data.c
++++ b/net/nfc/nci/data.c
+@@ -258,10 +258,17 @@ static void nci_add_rx_data_frag(struct nci_dev *ndev,
  
- 	if (local == NULL)
- 		return ERR_PTR(-ENODEV);
+ exit:
+ 	if (ndev->nfc_dev->rf_mode == NFC_RF_TARGET) {
+-		/* Data received in Target mode, forward to nfc core */
+-		err = nfc_tm_data_received(ndev->nfc_dev, skb);
+-		if (err)
+-			pr_err("unable to handle received data\n");
++		/*
++		 * Data received in Target mode, forward to nfc core.  skb is
++		 * NULL when the reassembly above could not make room for the
++		 * accumulated data; there is nothing left to forward and the
++		 * core would dereference it.
++		 */
++		if (skb) {
++			err = nfc_tm_data_received(ndev->nfc_dev, skb);
++			if (err)
++				pr_err("unable to handle received data\n");
++		}
+ 	} else {
+ 		nci_data_exchange_complete(ndev, skb, conn_id, err);
+ 	}
 -- 
 2.34.1
 
