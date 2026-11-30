@@ -1,59 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053403;
-	b=cKCiPSjbeelB3nfedbQp/Gy/d/N0OS1gbY78opY88y89Mb8/CZT0A6K1WHYfEc7sqVYx
-	 hFGzHS4LXhMEKkozJrmg93uUX8o9Kc2MP04wy0y8wVmZrTbZLKFCTbkFRPMangINAOKcS
-	 fD+/swLfNMKICjB4OccVDAO+8fubYQ5nF8KztceS+NF1FLkjVGGgF1VZmdOVZ+zcH5lLg
-	 oaLwFFlCUiPqicMXQM9fbUyY7SxTlNsd2TAMHNBg6Nk50xUTWkq6FH5CQJROSCZJcmcEx
-	 zLOgpptjKKRtryNQfxYjBzwcWPyLtSNx1ucsWTIeb0uhQFIpfGStbP/f8qI8uUR81FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053403;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6AdmKUB2HNfD5NFllLOK46x19weihkcR+GphEB1c7/c=;
-	b=bVH3+UoiMbLo+X0wBhmdd0Nb0qcgnDJYfOI25K0zx1ozt87JW8/V780c4cEG70G0MjeL
-	 TYynPWMs1ysv6kGseoLw7HQzVMsw0SjMU5m4juruLGtFpCi7818CJBWCLXhuc4k09Q3h3
-	 Hucv6HJD/zVhg+GcLNHIvCZEguYekVG7ZK8aW0NeKbu3Lg1EhZklBSYCZCkG5qNSrWJBz
-	 4FqxAvn6iBpsHU7NCCqwg0uY9FmFgjZE6rSOD+JaZGqEh1CrsaCoPPgaUyxGXQ36WlLAh
-	 6MIQSamtIh1pfm2nq0Dz/lrm4ED97laC8zr5twv94KO1n5ztoUW8976FNnXwm82Wwpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rqmZC3dK;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796053398;
+	b=al0rqnrHmnAAkJ2D0Ih0suxVj4DGqcS7Xv/EkS40y8wJtDAW7I87ebrS0VA8gnPLBcPp
+	 SK3ML+4BMSl80htd6paRDQfnbTQnMGVa5XrsKzQ5RGC5gpJGcrHZHjXXUpULTuNpeEdMO
+	 gXIgaPYMYqdRVCBBEaGuK/mnr2J7431GPxCHUL8GhnA0tNPHAadc1EBxrH87cKsWEiWol
+	 TZend8R/TWVqpTZQAN0F4teBfag7O9Q9xW5P9ff0cLATnLPBszfEF0u93RvNG0Up+MPrb
+	 ZDBTOyWaRsvEZVCsj5ZmdYqbb9L19qQLxiwH7R+uwzgTVH7Pony0epvhkDGz4tkKOfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053398;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9IZIeeLhQPaY1nEmsk5GrvgQ8awcrEaHaUGmAYT5eRU=;
+	b=jwRObiyIF/Vlvm57wT9NTiC3XFevh/3NHJdk1AYIin7Jg5K2t6KcJLmY3FbAF8i+n4Yt
+	 YBrGKzc58pRFs9ro3S+FAJ0DYyrMcfBpOi28iuW/+qwR319W4g1YoWP3IbUSPg+SNRDS0
+	 IMpOUBfJ9fWXirqr+PNW7OfCpVshnhxyYtyqxsopIzqo1BLPVpEXhmUqH8M7ZHXNbjxd0
+	 Ohviy+8zCSW+5/A5r7rKTdz/sTQ6BqiaMbjD6TjdPhPhP+a0df1wJRSU+nMcu/ZrXRud2
+	 bYPa8tPXK+7oN9NwDqCvceG16RYAgIwgQvC6lpUdXq/Vnei6b4dV4yM/z3Uno78ZwwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eaz4ivKj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC84D606A335;
+	Mon, 30 Nov 2026 15:43:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eaz4ivKj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796053398;
+	b=rck0tIh2bgf+bwYhb3WBknIGrOP1rtfgvsPSMSbeIc0DBmcqVQ1wVcyHkK4KL6QbTg8t
+	 sIIpAXPyzSQhpNPlOKk0dn/fk+5AodX5P/WIkiFdOxS3UZPsLKVrYypigt9O7puvHb1x6
+	 a7h2SLpkoSqekBbLjog4TfwpktjJPa0ID16J1ADQgRUwIUplg8r4P4mHiSnQ55Ejg86Rh
+	 lJEEfoVGzEBxTyDeReoRDywTfcxV7qAyUP81FZZXdBZAjK5aF3mPIE9cxKH9aGBmsFcHE
+	 DGih8CPJfhBHMi93mHMN68Dbk8FlJG4lRmJbfczJQ5eNI7HJB3ILk07QiUSXlGD59yQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796053398;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9IZIeeLhQPaY1nEmsk5GrvgQ8awcrEaHaUGmAYT5eRU=;
+	b=aGxpGd5ABjEI2TwgPFw+5AfwEuR6AjFdc59pH2vXD3yBRrboZgGfnSi+wCeFm/hgfW4F
+	 VQdUEgqvrxauL+ht5ml37xUNw/VMRjH5BwjBmtSazoGH9xWr7dQMGQ7C7wMCFhGON/fk0
+	 hgasJIfQdneTjCy6sekcWkneoUQOSPpDIJn6iV1daQI9fxtr42yig0BlUNI237V24zDSV
+	 eIdQgL8af1Z7dQ7lQZEbI7dVwiTQUTvZcQs/AhIfl/pVpdCpSw2xukYU1tRMlMdwzw3FC
+	 G8CdDk2XrWY01//5Ppz0t+wM4ez0A9kSx5lBEwsC4AO0EgyoV3D/crYNtbC4AKWc9og==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2D2606A329;
-	Mon, 30 Nov 2026 15:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC2D2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rqmZC3dK
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796053398; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=6AdmKUB2HNfD5NFllLOK46x19weihkcR+GphEB1c7/c=;
-	b=rqmZC3dK7X5AtLLIBu46nS8cevfox3xBFfl0eQcyZiAb1mXfqbT9o+Yb8e+KtiR4o8G+H8dwIlAIYm0XkgxNrTiWaxccw5YyxpUGjAx2kT6xyNDvvJVyvPFVC3gge5fVIDYe6D6sx3gD8xCVaruIdcM8BK3x0vJgqre7i9Y9HxQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XFp6mL0_1796053397;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XFp6mL0_1796053397 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 23:43:18 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Niklas Cassel <cassel@kernel.org>
-Cc: linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Feng Tang <feng.tang@linux.alibaba.com>,
-	Anju Zheng <zaj01616726@alibaba-inc.com>
-Subject: [PATCH v2] PCI: Quirk devices with broken MRRS function under PCIE_BUS_PERFORMANCE mode
-Date: Mon, 30 Nov 2026 23:43:17 +0800
-Message-Id: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	by smtp.kernel.org (Postfix) with ESMTPS id 64D0A1F008A0;
+	Mon, 30 Nov 2026 15:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053398;
+	bh=9IZIeeLhQPaY1nEmsk5GrvgQ8awcrEaHaUGmAYT5eRU=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=Eaz4ivKj48EAse09IF5u1RRdOkXS29Qpc8A46nLpcQWO1n7jf1JimVGZpRbeLXrzy
+	 7botQQaSQLnKeT28nZn3vyavB2kJTQHn2osLVS5Ag08QOmUq32G1I6h0KObr5qm1Or
+	 y7wgEwrRvghbjOksNzNBj5KZ+vOVdBn5jhKLZp2JYn2AX3oQ3PITlkmcohd/8027xx
+	 5hibPOoSMd7x2NnnyKHDJcFMkH2egTB0v4a1Obyai+AlKzQYQybRLlDQsBQEW3LJYa
+	 9R6YFIpF3ZstGGLTnQd0SMG9t/iEyGgWWK0qJ6bu+Nhw1fBZgUJRnDYBm0tOItU971
+	 Bb2+Xlzr5nyFg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BD1204E8FA;
+	Mon, 30 Nov 2026 15:43:05 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org
+Cc: hdegoede@redhat.com, sven@kernel.org, j@jannau.net, 
+ Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] usb: roles: serialize unregister against callbacks
+ and fix dwc3-apple lock order
+Date: Mon, 30 Nov 2026 15:43:04 +0000
+Message-Id: <20261130154304.90482-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,185 +88,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053384; l=1678;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=d2ZDepTNZmQRkZnxdH4a8NuPvWjareGiWDiBzmhfD7M=;
+ b=AmHksLtslT8RY1vRPxc52Jb6s/9TcLSMK2DCxJsy5vYVDHktHYIzzELW5Vt1xQbw2YyBaCqEj
+ 6Yt9428Oc0JAn2uhwGcBIlZjfRwVwWnkvP8Ul21JTiWgOo1EMWGydJZ
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
 
-During stability test with "pci=pcie_bus_perf" cmdline parameter, there
-was a bug that running 'mount' on one commercial NVMe disk failed on an
-arm64 server, raised PCIe RAS error of "Malformed TLP", and panic the
-kernel. The issue can't be reproduced after removing "pci=pcie_bus_perf".
+This two-patch v3 series fixes the race between
+usb_role_switch_unregister() and concurrent usb_role_switch_{get,set}_role()
+callbacks without introducing an ABBA lock-order inversion in callers:
 
-The NVMe device has MPS(Max Payload Size) capability of 256 bytes while
-its corresponding Root Port is capable of 512 bytes. When enabling
-PCIE_BUS_PERFORMANCE mode, its MPS and MRRS(Max Read Request Size) are
-both set to 256, while the Root Port's are both set to 512. But the
-NVMe device doesn't comply with PCIe spec (v6.3), Section 7.5.3.4:
+1. Move usb_role_switch_unregister() outside appledwc->lock in
+   dwc3_apple_remove(), the only in-tree caller holding a mutex taken by
+   its role switch callbacks.
+2. Serialize sw->registered checks and teardown under sw->lock in
+   drivers/usb/roles/class.c and document the locking contract on
+   usb_role_switch_unregister().
 
-"
-Max_Read_Request_Size - This field sets the maximum Read Request size
-for the Function as a Requester. The Function must not generate Read
-Requests with a size exceeding the set value
-"
+Changes in v3:
+- Add Cc: stable@vger.kernel.org to both patches (per Heikki Krogerus).
+- Move the AI coding assistant note below the --- line in both patches.
+- Link to v2: https://lore.kernel.org/r/20261126005318.71705-1-iasnezhkov@gmail.com
 
-that it doesn't honor the MRRS setting, and sends out Memory Read request
-with length of 512 bytes, and when Root Port replies CplD packet with 512
-bytes payload which exceeds device's MPS, PCIe RAS error is issued.
+Changes in v2:
+- Audited all 15 in-tree usb_role_switch_unregister() callers and
+  confirmed drivers/usb/dwc3/dwc3-apple.c is the sole caller holding a
+  lock also acquired by ->set()/->get().
+- Added patch 1/2 fixing dwc3_apple_remove() before patch 2/2 takes
+  sw->lock in usb_role_switch_unregister().
+- Documented the lock-ordering requirement in the kerneldoc of
+  usb_role_switch_unregister().
+- Link to v1: https://lore.kernel.org/r/20261125234825.94733-1-iasnezhkov@gmail.com
 
-The problem can be reproduced on some arm64 server and Intel server.
+Found and drafted with an AI coding assistant.
 
-This caused some data damage, and there were quite a few NVMe cards of
-the same type damaged (though we are not sure these are directly related).
+Ilia Snezhkov (2):
+  usb: dwc3: apple: unregister role switch outside appledwc->lock
+  usb: roles: serialize registered checks and unregister under sw->lock
 
-So add a quirk for this kind of devices which don't honor MRRS part of
-PCIe spec, and under PCIE_BUS_PERFORMANCE mode, limit the MPS/MRRS of
-the corresponding Root Port and its children to avoid the problem.
+ drivers/usb/dwc3/dwc3-apple.c |  4 ++--
+ drivers/usb/roles/class.c     | 19 ++++++++++++++-----
+ 2 files changed, 16 insertions(+), 7 deletions(-)
 
-Reported-by: Anju Zheng <zaj01616726@alibaba-inc.com>
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
----
-Changelog:
-
-  since v1:  
-    * Limit the mps/mrrs from Root Port first, then top-down. (Sashiko)
-    * Use correct vendor named VID instead of raw magic value (Niklas Cassel)
-  
-  since RFC: 
-    * Add a quirk for devices identified to have broken MRRS (Christoph Hellwig)
-
- drivers/pci/probe.c  | 54 ++++++++++++++++++++++++++++++++++++++++----
- drivers/pci/quirks.c | 23 +++++++++++++++++++
- include/linux/pci.h  |  1 +
- 3 files changed, 73 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 27008e2ea5af..f7fa417e6dde 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -3025,6 +3025,23 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
- 	return 0;
- }
- 
-+/*
-+ * Find the smallest mps of devices with broken MRRS function
-+ * under a Root Port, if they exist
-+ */
-+static int pcie_find_sbmps(struct pci_dev *dev, void *data)
-+{
-+	u8 *sbmps = data;
-+
-+	if (!pci_is_pcie(dev))
-+		return 0;
-+
-+	if (dev->broken_mrrs && *sbmps > dev->pcie_mpss)
-+		*sbmps = dev->pcie_mpss;
-+
-+	return 0;
-+}
-+
- /*
-  * pcie_bus_configure_settings() requires that pci_walk_bus work in a top-down,
-  * parents then children fashion.  If this changes, then this code will not
-@@ -3033,11 +3050,12 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
- void pcie_bus_configure_settings(struct pci_bus *bus)
- {
- 	u8 smpss = 0;
-+	struct pci_dev *bridge = bus->self;
- 
--	if (!bus->self)
-+	if (!bridge)
- 		return;
- 
--	if (!pci_is_pcie(bus->self))
-+	if (!pci_is_pcie(bridge))
- 		return;
- 
- 	/*
-@@ -3049,13 +3067,39 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
- 		smpss = 0;
- 
- 	if (pcie_bus_config == PCIE_BUS_SAFE) {
--		smpss = bus->self->pcie_mpss;
-+		smpss = bridge->pcie_mpss;
- 
--		pcie_find_smpss(bus->self, &smpss);
-+		pcie_find_smpss(bridge, &smpss);
- 		pci_walk_bus(bus, pcie_find_smpss, &smpss);
- 	}
- 
--	pcie_bus_configure_set(bus->self, &smpss);
-+	if (pcie_bus_config == PCIE_BUS_PERFORMANCE &&
-+	    pci_pcie_type(bridge) == PCI_EXP_TYPE_ROOT_PORT) {
-+		u8 sbmps = bridge->pcie_mpss;
-+
-+		/*
-+		 * There are devices with broken MRRS function, that they issue
-+		 * Memory Read Requests with length larger than their MRRS, and
-+		 * the corresponding Root Port may return CplD packet with
-+		 * length larger than device's MPS, triggering "Malformed TLP"
-+		 * AER error.
-+		 *
-+		 * Limit Root Port's MPS/MRRS down to the smallest mps of all
-+		 * broken devices under it to avoid such issue.
-+		 */
-+		pci_walk_bus(bus, pcie_find_sbmps, &sbmps);
-+		if (pcie_set_mps(bridge, 128 << sbmps))
-+			pci_warn(bridge, "Can't set Max Payload Size to %d\n",
-+				 128 << sbmps);
-+
-+		pcie_write_mrrs(bridge);
-+		pci_info(bridge, "Max Payload Size set to %4d/%4d, Max Read Rq %4d\n",
-+			 pcie_get_mps(bridge), 128 << bridge->pcie_mpss,
-+			 pcie_get_readrq(bridge));
-+	} else {
-+		pcie_bus_configure_set(bridge, &smpss);
-+	}
-+
- 	pci_walk_bus(bus, pcie_bus_configure_set, &smpss);
- }
- EXPORT_SYMBOL_GPL(pcie_bus_configure_settings);
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index de9bbccda21f..3c5441010628 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -6423,3 +6423,26 @@ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9750, pci_mask_replay_timer_timeout);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9755, pci_mask_replay_timer_timeout);
- #endif
-+
-+/*
-+ * Some commercial NVMe devices do not honor their Max_Read_Request_Size: they
-+ * issue Memory Read Requests with length larger than the MRRS the kernel set
-+ * (while under PERFORMANCE mode, the kernel sets MRRS <= MPS), which breaks
-+ * PCIe spec (v6.3), Sec 7.5.3.4.
-+ *
-+ * Under PERFORMANCE mode, the upstream Root Port may be set with a larger MPS
-+ * than the device, so it could reply CplD packets with length larger than
-+ * device's MPS.  The device then reports them as Malformed TLPs, raising PCIe
-+ * RAS error or Machine Check Error(for x86 platform).
-+ *
-+ * Flag such devices so that later on its corresponding Root Port's MPS can be
-+ * limited down to match the device, keeping CplD packet's length within the
-+ * device's MPS.
-+ *
-+ * This only affects PCIE_BUS_PERFORMANCE mode.
-+ */
-+static void quirk_broken_mrrs(struct pci_dev *dev)
-+{
-+	dev->broken_mrrs = 1;
-+}
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SAMSUNG, 0xa80a, quirk_broken_mrrs);
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index d31a8d107b1e..adeafed52ff6 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -504,6 +504,7 @@ struct pci_dev {
- 	 */
- 	unsigned int	external_facing:1;
- 	unsigned int	broken_intx_masking:1;	/* INTx masking can't be used */
-+	unsigned int	broken_mrrs:1;		/* Issues read request with length > MRRS */
- 	unsigned int	io_window_1k:1;		/* Intel bridge 1K I/O windows */
- 	unsigned int	irq_managed:1;
- 	unsigned int	non_compliant_bars:1;	/* Broken BARs; ignore them */
 -- 
-2.39.5 (Apple Git-154)
+2.54.0 (Apple Git-157)
+
 
