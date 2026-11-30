@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050871;
-	b=bsvuV4nnE4c9ISlt9pW7i4G36PJyddmF1lacN7axtn6wjnG/VB16evBkMCxY+7ggS/aN
-	 Hfnj7LBt9blUZedzpAmoH0QujRq6JqoXZfHfI9noitH9S7hT08OgON7Uv2GOX81yw3KzA
-	 tZ57qxR9JMK3Jzy6+GwgO3k76di9J1HcYLs3kH9oaAcctuDa64VaktDwMqRkyokT+jkkU
-	 AI7ZRHuz1Dqd64bVOaDVOISHE034cuaMvM3BPBhqMjyJutoIPMuqDPE2Ql841o9ZdQKUF
-	 5qJQlfPBdWr6XhH9WMBN68IgkWIsQe5VZE0ReB2ooum8RurQtfW8uY5/ZnmU1H6LtwA==
+	t=1796050900;
+	b=tp8g6KjFOibUNBFeiOtMWpNPLhl80KzsBOwMbAcx9c9NdHz+HumZyNkImIF4Zs9NBnBs
+	 v5HFFdyrY4bCHD/d3hcogSXOVo+rQvAvRRkdgTsylYM3oQfbynaO5PoU+Rqzq2ks/rJ3H
+	 lBqYpjiBAiIK1D2XY2Bkq1QgX5cT1KcBKIJwaSsv2GCkrAnhT35SV4Ixu7yQHDHidAPxh
+	 6TBYxMHM/Kdf1zPNm6cH63C/gX1FkCe2k9hV8jBLykScub3cy3oFHbJn9HrkE+csLii8N
+	 cHzkXyTnB5PBv/uB9gmLK/3Dhm8uTDmEAdArnoG9z6dAK0cCsbI6TOdu8iVlpBrnixA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050871;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PKB5r+dbfoH47bELWTMEQjG6dWfT8vWPov3A5ngDYDU=;
-	b=V3WNigzoujqCZhRNxC5L0mQZ25olImc0BRKaWhsGtKe/M+E6l0qJlQ7KivaO6CNoz4H9
-	 zYT0hnBi3gJNw6Gc05qKqaPVSO2IQFsZ+JxYW1Q5Vr/uX0tK8BOoAiUZtMo4ofH6ho+V/
-	 N6Ec/ZEor1SAzM5H2+cVL6143bvQuT9CQWSLnucbNPPf15X18ETQGiy0jNEJAom8ZcDy0
-	 Ot5uWlBNktk7X4IYZtLPkAYwJAgdU4RnBHDm9ukpo9VAcY7MNL7LjiJTxrF23xVR7d7Ew
-	 lxnix748NSCjhYGWagaIV5MHYpYzN6ZxE0HWw0k3drTxH3ABAAJ4cld4speOi6Xrf9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050900;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=khF6m3T3BL/KBuCVaeWfkI1xSJI0F4tqGgRrw+LjnJI=;
+	b=CMTqtFj7pvFJLuFNl70xAydTS67B9q2vxRkCarGvs8hJcFOla9I1LbgbeDNWX04QYIdI
+	 ZU7Oc1wGfENkEs/d3bWXBDDd4Q9fU2t34JQpE0X09e83lQMvKoovJ+y5hOR7ZJBhmdjaB
+	 ZBmvrkHDpmO02cSqHDT3qvkL3YM4KcenXfXNJUGKpxF0+1tYFUHFaG2rA/v7kGpyJxcHy
+	 KjC9RKTgwud7TkbDy/STe/z6Otr7DTMvepl4NR2vyJe/7hb558OkBg8cQYeLVs3lRvUSF
+	 /nN9gdWw/ztR/KkuzHAsCiwpOPRfKDk7SemoIZl1/PPyIF1TFyBszt8WOJ1C31k3KtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=whnwScII;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F99606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F99606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=whnwScII
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b546061d58so4266685c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:01:11 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5BDE606A31C;
+	Mon, 30 Nov 2026 15:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BDE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796050871; x=1796655671; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PKB5r+dbfoH47bELWTMEQjG6dWfT8vWPov3A5ngDYDU=;
-        b=whnwScIIvfAdG0JZK8mmMyOiJnZzdabZMElvflf+m3jxhDeqY1ukkJ+nOkSvPtGzjh
-         +atCpvKlaGUtS5cvCjhf7GAE5N7KEQURe7p1NYH3NPBjDFpOinGGso19gn7GsDdobD7L
-         ueXm4WTtEYZ6CBXyj/msXEFYZLl6jtwTXM59cxolkhixg/5vUvGS+y+SmuTTrscFKtWJ
-         PHHbPIjTNTjKCe/j/6q78OiuXfyf6hterzVqLvpDohQy5qY2PVpzPs50gpmIyeXs7lhN
-         ORP5WJ06WvnHSjbMS/wywQ/f9e/ll6zh9xYTXD+yxaHLYRkfR/Hhxk8G58ok7TJFKelU
-         r8KA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050871; x=1796655671;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PKB5r+dbfoH47bELWTMEQjG6dWfT8vWPov3A5ngDYDU=;
-        b=wl1TOjI2BGBoPnGa6KjLrCYNpr4uLbRharJBHtu0WkrvVNIUnWpG1V0K+idfDwt8mu
-         J7b5xwhJxdW98Fv2EsmKBwwSwcRyDVyIkoy6g+kDiB3/EhBSq4KUh36xvQjjJYb4qcm9
-         xsarZmAelx/f98c7iR4Fb1h2sjcd3rVehHos9zojBPXZVWVrdMOK8Z9McIw8ZjUDJrKb
-         9arI0Epbv0gWYbe8wmo9BY5/OqxUFoml2DSx1F+p/WvYCsHlEMYkXf8rv2FnR9xOVNcG
-         JAcWwrKIm5lUOBjBQ+WDpFqtudjKt89eqvvaRfkmlGPPqUigx26NQHaOFCisEpIv4KbD
-         yRkg==
-X-Forwarded-Encrypted: i=1; AL+hErH8APVkCFiBd6zxnOUonu+GlXCmfDG0ZQC1gFfs204p5O+SYEaDMcTKJRkbjLZGqXhTNaeFrbeL4B+RBAE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BO+O8Xr1k8PP0VGYc+dgDyCEko5Z5yMwAwCORSDWI7kln8h1M
-	I6eMaN9wFRu/TJXLu4bjaK670SvD1BfZMka0HU5S5LQsLMbsGLMfostB
-X-Gm-Gg: AZFdTZdWSZx3+OXadoMjpaSaQ9u9WrLWIGTnDrD+Cxzs/ROnjvLg8oiu4ZA4LivXREo
-	okT+0e7ZpoCPNGXhUO3h1aYm6X9jcCfUAxB99bOiocHixJxX1GvEsWJK07QcMv9nm+wZMN92nnL
-	YfJPBVsbHIGNC0xg5v/9Qcq8F+n25+HNEGKHM1RmL+Ea+ixeUaq4M25cC0U6kAKw7WZRLk5bsHP
-	ordIUNw+ANFVgxdkqKBrUQYTnwjDQll0Do5mfIOGZkaxMp24BbDj6OQGwhGL/rYYEb9gUlb3LkN
-	y84nJ+tLBxWNXSljhTKEmtnUzc5JDy9cIMCVBMSJWXe4qjJJoZ7c25nTgydU7Chz97Yrg2eO0bV
-	aoU3u6EDHYvHRsK7rjFyvUd/bebS7hRbJ98Jc0amY/NFfL3mSVsrFGpfgJJlf5Lk4XgCOW9ZOz2
-	jOmRxii4/ppXYJZwB/hXKzVrG9zex2e0tI4NqRDgxt8UlHGCYJnJ+0mltdXzeuUxKZ2+L+iZifv
-	cqWXXULNv5oUyajW00trU9P6K3DoSQgc46sTXMDuT5AKlCHVgulO7kYEL/TCHfV/ZQa1+wmuVsQ
-	ylK4K5gwwU6M8LTDURLm01QcHA+cvLpzzd37TxB04nZ11b4IhMxn0vJPj7TgwYU4euqEpO4g/bn
-	9UjCmx93d6NTD/Y/J3ZTjPmwzxNNFPWP9cAyI1x0cNch3exUFvknZI3Dh4mxoe14ir4fXK+Xfbi
-	oXfvkgIBy7FIOhfxbgv1/jUmllsgMVBkdBeInm2DpjROtOxb22WMzfhT7k5eNLZQI=
-X-Received: by 2002:a05:701b:428a:20b0:1b5:1a0d:b544 with SMTP id a92af1059eb24-1b5568a145bmr35400189c88.7.1796050869739;
-        Mon, 30 Nov 2026 07:01:09 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm119381397c88.14.2026.11.30.07.01.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:01:09 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=khF6m3T3BL
+	/KBuCVaeWfkI1xSJI0F4tqGgRrw+LjnJI=; b=xKv5MqeMhWYTgFQGeqa+dcjolb
+	IGZD5vU3wXC2G+s0m55Lt/zC7IyPphlQ2Fa2uoFAgFGdBPkISiagJBCNXKP6t1Pg
+	YqUANgNx9LbzT7OjVAG6L78hwAE7noB/q+RIdzTJSK80SJnmxCbrStuoFSBhcx+i
+	meeFXfKWmI0NNmuGs=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCmrgG+jw1r0n1pAg--.23397S2;
+	Mon, 30 Nov 2026 23:01:19 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	git@amd.com,
-	amitrkcian2002@gmail.com
-Subject: Re: [PATCH v2 2/3] iio: adc: versal-sysmon: validate temperature hysteresis
-Date: Mon, 30 Nov 2026 20:30:59 +0530
-Message-ID: <20261130150059.168916-1-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130101937.1022383-3-amit.kumar-mahapatra@amd.com>
-References: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com> <20261130101937.1022383-3-amit.kumar-mahapatra@amd.com>
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] USB: serial: ti_usb_3410_5052: fix read urb resubmission at open
+Date: Mon, 30 Nov 2026 23:01:17 +0800
+Message-Id: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,17 +59,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkCmrgG+jw1r0n1pAg--.23397S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ary7trWDWry5tw47GFykZrb_yoW8Zr43pF
+	Z8trWYkFZ8trsIyws8JrsrZa45Can7tF9xZFyxX39IvFnxXw4fKw12grZxtrnxtrWFkryj
+	qFsrtr4UCa90krJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUsg4SUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9reqAAAsy
 
-On Mon, Nov 30, 2026 at 03:49:36PM +0530, Amit Kumar Mahapatra wrote:
-> The hysteresis written through sysfs is only checked for being negative.
-> A large value makes upper_mc - hysteresis in sysmon_update_temp_lower()
-> overflow before it is clamped.
+A port that has been throttled keeps TI_READ_URB_STOPPED across close as
+the read urb state is never reset.
 
-Reviewed-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+During the next open(), ti_set_termios() is called before the port has
+been started and would therefore restart the read urb, which is then
+submitted a second time at the end of open():
 
-Not for this series: write_event_value() ignores val2, so with the
-default IIO_VAL_INT_PLUS_MICRO format a hysteresis of -0.5 is accepted
-as 0. Might be worth a separate follow-up rejecting val2 != 0, as
-Jonathan suggested for sx9324 [1].
+	URB 00000000b0fe02b4 submitted while active
+	WARNING: CPU: 0 PID: 1840 at drivers/usb/core/urb.c:379 usb_submit_urb+0x14c5/0x1790
+	ti_usb_3410_5052_2 ttyUSB0: ti_open - submit read urb failed, -16
 
-[1] https://lore.kernel.org/linux-iio/20261130003945.0afa767e@jic23-hlaptop/
+The failed submit also leaves the read urb running after open() returns
+and, as the port is never marked initialized, close() will not kill it.
+
+Fix this by resetting the read urb state before termios is applied so
+that the read urb is only submitted once, after the port has been
+started.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org	# 2.6.12
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/usb/serial/ti_usb_3410_5052.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/ti_usb_3410_5052.c
+index b3f00e315815..c71f1feac588 100644
+--- a/drivers/usb/serial/ti_usb_3410_5052.c
++++ b/drivers/usb/serial/ti_usb_3410_5052.c
+@@ -653,6 +653,12 @@ static int ti_open(struct tty_struct *tty, struct usb_serial_port *port)
+ 	if (mutex_lock_interruptible(&tdev->td_open_close_lock))
+ 		return -ERESTARTSYS;
+ 
++	/*
++	 * The read urb is only submitted after the port has been started;
++	 * make sure termios processing below does not restart it.
++	 */
++	tport->tp_read_urb_state = TI_READ_URB_RUNNING;
++
+ 	tport->tp_msr = 0;
+ 	tport->tp_shadow_mcr |= (TI_MCR_RTS | TI_MCR_DTR);
+ 
+-- 
+2.34.1
+
