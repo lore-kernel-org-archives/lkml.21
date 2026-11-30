@@ -1,81 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.54.11.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001771;
-	b=nVYQHii/AKEungm5wdSR+g/AlZM5bGShZ4ApuOr/imO9z8SEnf5Tul78EYIe6QdWqhfo
-	 V3DEHumuRHLZ6qzAnek5auzq9CVFSIKR2V/kJqHxFnYHNnQ5J1p9lE/yV6aj+9bZAsJLM
-	 v3KmgPiDg1TVTyjunTND3I+srtSIUCiFngaRjhONeZrfNfNJdSdaASlVVQdB8KjRsRbt/
-	 jWMwx1+L1eb3PTZn+if8I8YDnYyByxm5DzMLORMxXUlojT7PxDG+iNk8cQc3CXUpEUh9j
-	 8LLHUFOdqBih0F3sYmO1rqa4lezNvDCSxJJe7CqW/2a/OfxA0VG7shC3oWC48drBTuQ==
+	t=1796001790;
+	b=aB+hEKlHLUJEiTCeoMYD5cl12Cr27odXkMQ5+fkKrxTxKXqJJ1A4Qay19lOaTkXTXTXX
+	 9zcsQDuNQLaSFgUVunRn81rwFRg7+3FpXU78z1PcFWHsmYJqomQei+FL0JbIkZ60CILmO
+	 ZTyJwvwfkkj+NVzkedhsTsg07pm2snBUtviZS/Aj2D3RodBxuRf2VUr0uhOxFhVJjvpMp
+	 mvRnFPQB+H0dvU5xjVInNjQL1yP9WaHj1MeIAh1fw7tAF4iMvTBup9jIbEzaLChE8ksDJ
+	 MHRblPzk4gLnYpoVqvGaq17ixuxBQjuKxx3aCIjxEVBuYZvxk11lwNh9ciyKD5oS6IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001771;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=OJQKA2xNTagujruauejRO7ad8++m7lr/ivnCyQ/KxVU=;
-	b=xROs2Jrd8IDhOzuM4PXCC6ANimo3bttWT8zpUj+AxlpngjZdA7/NTGHvJ+KA7cOffEq2
-	 z/U6RXCYSNd4fxxnb71AGiLYT06ZOfzyLIXI+xlEhKnrEyDf9EshqL1Dl6XewK8rwzwGE
-	 oJDTnDea+9hGD2xIaUXfkXX6hFeGBceIp43PcusfturSu15u9s55sG/jz9eDpxyX5h2Vf
-	 uC5QF1qsXlBxHnBusXXlHMPHNAkr0D7wqwrR0593s54qCqwx+c48L5ALc5lL9wtJmraP2
-	 c13CEIUIlFuebhxAOYafWmCTWnf+XM2+KsCkZAT/meabTmorpqbtADD7N94KQBp9QEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001790;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=z/4UgIdJmpe/iPq2psrPfR6+VDEdfQ6iKMOo+pZBsG4=;
+	b=TiUv98/RI74sigz5D2T7aHYG+/9zy59AuVlGPE+9Ai4+ufv6odBwmLRDoBIm+OJUn6oT
+	 sWYuGebChbzUJOG+Kf7N0qCFs7KorQpjuQB1zROeId7C0cGvEeRsZ4PWWQ/fFfkiEuS5i
+	 A2555lKhif1XGxgT0OfgJ/ol/jK6rRf2kEVddt9Uw8PyJYA4fwssCeLrZaSf1PPdJcYZU
+	 xAg4uCZShlpPeoIu3EVjreOKWPnx297yilVUWjQE/ZNOnTAyHpOmrg2jNsSyb4irZlY7L
+	 5e5QipX3gtZVYvcVoFtMQRk2KtiiOt4S616vzEsJmUF9+eym1N/z2mHOkeKwGrIBf8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=KYtkjEj0;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inf.ufrgs.br;
+	spf=pass smtp.mailfrom=inf.ufrgs.br;
+	dkim=pass header.d=inf.ufrgs.br header.i=@inf.ufrgs.br header.a=rsa-sha256 header.s=dkim2026 header.b=EFTIl98V;
+	arc=none smtp.remote-ip=143.54.11.23
+Received: from smtp.inf.ufrgs.br (smtp.inf.ufrgs.br [143.54.11.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C66A606A31C;
-	Mon, 30 Nov 2026 01:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C66A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2197B606A31C;
+	Mon, 30 Nov 2026 01:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2197B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inf.ufrgs.br
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inf.ufrgs.br
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=KYtkjEj0
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6AU1MRiZ42949335, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796001747; bh=OJQKA2xNTagujruauejRO7ad8++m7lr/ivnCyQ/KxVU=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=KYtkjEj0MqZGRwCEBxLU63LWHCWysymdsqarJuojgVEXOKs6ZOR75niM7e0TXdZQv
-	 xVUPscP/nfBq/6aiVS/eZq9wGSCXD1n0IRnoBdgRmHncGdXU/iaWDfktPpLyuH5It8
-	 1avWOFP8xELBhV5rJ1cLcB3+iqBYfgZndPWoxlvGQl17iXfs9ts9szjIc46w/43Ia7
-	 S/i3prIjPmivLWCn/rtzJ6zgZ8gQ5X/tpkSy0kB7PZhN6DCAQAe2o3C8TENA8BKShP
-	 3kMnolper4FfaQiPcpACXAFRS9Inc8CO6gUJn77Bmgm6uZpfMU1cReGLWgsvxIn7Xy
-	 E+5ZuS1Pq7d7w==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6AU1MRiZ42949335
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 30 Nov 2026 09:22:27 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 09:22:27 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Mon, 30 Nov 2026 09:22:27 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Enver Ikromov <owner@ph4ntom-rev.uz>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "Ahmet
- Zeren" <niko3x@proton.me>, Luka Gejak <luka.gejak@linux.dev>, Bitterblue
- Smith <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH rtw-next v2 2/2] wifi: rtw89: pci: fix NO_ACK TX status
- reporting
-Thread-Topic: [PATCH rtw-next v2 2/2] wifi: rtw89: pci: fix NO_ACK TX status
- reporting
-Thread-Index: AQHdflhzmaPTPGnPp0CE05vWB7G3+7dF1b9g
-Date: Mon, 30 Nov 2026 01:22:27 +0000
-Message-ID: <ddc9988f8f594b758c46013eb6b0a712@realtek.com>
-References: <20261127101307.15-1-owner@ph4ntom-rev.uz>
- <20261127101307.15-3-owner@ph4ntom-rev.uz>
-In-Reply-To: <20261127101307.15-3-owner@ph4ntom-rev.uz>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=inf.ufrgs.br header.i=@inf.ufrgs.br header.a=rsa-sha256 header.s=dkim2026 header.b=EFTIl98V
+Received: from DESKTOP-PJTTJ93.localdomain (unknown [189.6.233.4])
+	by smtp.inf.ufrgs.br (Postfix) with ESMTPSA id DCC5212030F;
+	Sun, 29 Nov 2026 22:23:05 -0300 (-03)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=inf.ufrgs.br;
+	s=dkim2026; t=1796001785;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z/4UgIdJmpe/iPq2psrPfR6+VDEdfQ6iKMOo+pZBsG4=;
+	b=EFTIl98Vg036Eshoa4OkDmAFhdsf+yPUH1ws0fhs3UrgY2hAIPcKiMAV1mBTAPxFE5vo8L
+	eEQiy8ZMh8U1ItyRj3Hf3Z+U7V5AWDpDygdodE339/LNVaB+58juCVeRBJw3lxjCk3yHJx
+	gRF3/Dl2bK4uhGhdegc+PhQb+oAFv0b1j0NvwmxkbAotaqo+9dUDhCr5k3B3ouRKfKXJym
+	HZXuipfT4pHrPvCeKQkp1Io5rcGmnjIpDmGe/TKyrIYNPLiShiXl4or78tALNnxhat28lL
+	2mjE9VpSJCq5xa5XcS8lGfZ/JIbxpoaABx7/rmcbT/bsddc0Airvj3k+aq1erQ==
+Date: Sun, 29 Nov 2026 22:23:01 -0300
+From: Matheus Alves de Almeida <matheus.aalmeida@inf.ufrgs.br>
+To: Christoph Hellwig <hch@lst.de>
+Cc: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	linux-fsdevel@vger.kernel.org, brauner@kernel.org, djwong@kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 5/8] fat: drop ->write_begin() and ->write_end()
+ usage from fat_cont_expand()
+Message-ID: <awzOql0FgHrGAORe@DESKTOP-PJTTJ93.localdomain>
+References: <20261118020150.1023865-1-matheus.aalmeida@inf.ufrgs.br>
+ <20261118020150.1023865-6-matheus.aalmeida@inf.ufrgs.br>
+ <20261120183142.GB2339@lst.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,19 +67,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120183142.GB2339@lst.de>
 
-Enver Ikromov <owner@ph4ntom-rev.uz> wrote:
-> PCIe devices report TX status via rtw89_pci_tx_status() rather than
-> rtw89_tx_rpt_tx_status(). Currently it sets
-> IEEE80211_TX_STAT_NOACK_TRANSMITTED even when a NO_ACK skb was dropped
-> (MACID_DROP or LIFE_TIME), so mac80211 counts dropped frames as sent,
-> and it also sets IEEE80211_TX_STAT_ACK on RTW89_TX_DONE.
->=20
-> Only set NOACK_TRANSMITTED on RTW89_TX_DONE or RTW89_TX_RETRY_LIMIT,
-> skip the TX failure debug log in that case, and do not set
-> IEEE80211_TX_STAT_ACK for NO_ACK frames.
->=20
-> Signed-off-by: Enver Ikromov <owner@ph4ntom-rev.uz>
+On Fri, Nov 20, 2026 at 07:31:42PM +0100, Christoph Hellwig wrote:
+>On Tue, Nov 17, 2026 at 11:01:45PM -0300, Matheus Alves de Almeida wrote:
+>> +	while (pos < new_size) {
+>> +		index = pos >> PAGE_SHIFT;
+>> +
+>> +		folio = __filemap_get_folio(mapping, index, FGP_LOCK | FGP_CREAT,
+>> +					    mapping_gfp_mask(mapping));
+>
+>This code would benefit a lot from moving the per-folio logic into
+>a helper.
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+That's true, thanks.
 
+>And given that all of the code until marking the folio dirty
+>is entirely generic, can we have it in common code?  Did this get copied
+>from somewhere else or are there other obvious users that can share the
+>code?
+>
+
+I didn't copy it from anywhere and I couldn't find another filesystem
+doing the same thing. I could make this generic if desired, although it
+would be limited to fat only for now.
+
+Thanks,
+Matheus
