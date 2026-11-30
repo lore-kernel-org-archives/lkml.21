@@ -1,45 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026032;
-	b=gkzJpC1RMpMlmzB803JsdAqtUfSg7+yEdB1tSsxWHHOGR4i3ut+lNzPlAvuWVjErDZC8
-	 8/tLRwaHLIZ9cmFZTC/Pc62Dfc4Nm/qxhyfT9p5h0mAc8AqX+sCvbnLYFbbw1N8djanSo
-	 KFkMblAOQZzJ3xzHnTmCINSkyqSZK1tRZ1nGcs5e2VwHqU68/UbsQrIWBglof8wSxrZpR
-	 hD1CVGUCPrhNOUs7wYyAd1Nhl3/AD9FLMn473fKe8MFT61jCebdJ9yS6gI9U/kdVPMkaT
-	 mySCFUBadbD2AQHlWKZqqGV31Qsa0RQ+bL1qrovOByI85n+FT3ddvuie69g1uzJCreA==
+	t=1796026143;
+	b=DHwLq18DM8G/bQk4kbPy6QpUTU9tQIRgUo7EXel0Eq79OCdvSUTFojxyK8u3NDW/2DY3
+	 AS0PkaP+iL01Bt4bszIrWa6i1aS7GK0qgtqnUGt3Nkf+nBuLNfO8NYxgwIiNZ+V/LkBNV
+	 pDQa8wP3PZjOLSEydJNGRmElr4ZJdlRi/UjCR6/w15Zq4EdhPgUzClHTWfYDQayl0C9G1
+	 9aStsfc09yxhB34ganMr5oApHvzxP0i5dz3e2N/1U1IpyzTu14z921sP9ZT2cS53+qkps
+	 hR3yXwh7EYbzmbOdt8lW/yaPT2+ecrlCLUAvtmhrSzZE4msSs/jb3Cko1KH/4FFphFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026032;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=d9btf1hq/ERfZ7UNihZxnr/MbrmVVZPiGxJ07fsvAcI=;
-	b=xTzLm4GK3BGGzXELhjuQmrKLA1OY6QSUvin7V3ETJznDrXhaZRksHksFcKBaURtHaI/b
-	 CU+VkZ76WP8TDUlXjmb/U8896Zi5Qj4YydxsTX7azJYYw83fSt+y1h0J12tz73qp+1Xbp
-	 HlB/bL+WShiMp8CtQtFr88Z8VsQk407MRIHtSkFrvFnzMIT/Wcm0hYN6Su8QvJqQmcISy
-	 5ZGmtXP7zM2hDjrv/gjeEccQ0dUlDB58kxUeS9cB6t476jdng74Tnmi+Ulyk1n4mytNyK
-	 wYZPfMPRaldHiucI7jzkUyyB9bk6iXFKOa4HqbiwUMi3qH1piagzbQpou2CyEOXFZFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026143;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=i7+Hk/KK1xuFlDXukwZhW+cZiKqe4EetDuJJu5TMMBM=;
+	b=r/oRsMaRm2FgIYajaM9yqPVayZM4trNlAxEjor+HPjYz/XQIbd8YBmsJXCtwsiTQtxQj
+	 4nSMkPmNJfrxggGASw1ELkoWj0MsQkJoUHOl1ie2spjTMR+ULktvz/+i8fWlEeikevsm/
+	 mJF59jPjqlOeuAmMhewVgDfD6knoyVbBYRE91zg6McOj1PlJTyrK5CuqBgynyU/4G5S4P
+	 kuKYkSdjOgWFKomJCw53OXHPIN42VkNDtZN4acqCzieRcaKWtHmLYFpwfA9M8YMjeBMTr
+	 tpmOuWGtONPtQX1wuQtIDMICNedAzL/ZOzAnZgXhNycuXHiar2gW6B1lz7QTG3WsjjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dSXwqpBc;
+	arc=none smtp.remote-ip=95.215.58.10
+Received: from mta1.migadu.com (out-10.mta1.migadu.com [95.215.58.10])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54521606A31C;
-	Mon, 30 Nov 2026 08:07:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54521606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id E6C0F68BEB; Mon, 30 Nov 2026 09:06:59 +0100 (CET)
-Date: Mon, 30 Nov 2026 09:06:59 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Christoph Hellwig <hch@lst.de>, Haris Iqbal <haris.iqbal@linux.dev>,
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Keith Busch <kbusch@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org
-Subject: Re: [v4 0/3] block: delay support for error injection
-Message-ID: <20261130080659.GA8222@lst.de>
-References: <20261111215838.103356-1-haris.iqbal@linux.dev> <179501806989.17649.3138860274842922761.b4-ty@b4> <20261120164416.GA32719@lst.de> <edb8249a-7bc3-430e-bbb7-243e1881a0b8@linux.dev> <1cf30693-44c6-4761-9900-e36259082e4e@kernel.dk> <20261126083421.GA7403@lst.de> <970946a8-855e-4d65-97d9-71c7cb2ceb20@kernel.dk>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E620606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E620606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dSXwqpBc
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cMad3UXYn6gFMSnHUWZajHe+IsElNJvQGzyP1RfzKgc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796026141; v=1; x=1796630941;
+ b=dSXwqpBcuGEtvMFay+zrOzRawcld9+AnV+JsHkuPQBIgTGUCrdcpJiyO3/7K81p/sOpKueI+
+ +iR2vZtmhi6kYPnVX8O+JEAkH2h2Y8zsTfGrxmtXHwa4/lwRB5GfdzMePndCzjvNtgF+FmfHf2i
+ PG1HHrEcEefsBQjT7j9WGmU4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 15edaf06f96537a6;
+	Mon, 30 Nov 2026 08:09:01 +0000
+X-Mizu-Trace-ID: 15edaf06f96537a6
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Radu Rendec <radu@rendec.net>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <tabba@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/5] irqchip/gic-v3-its: Fixes to table allocation and the ITT pool
+Date: Mon, 30 Nov 2026 08:08:51 +0000
+Message-ID: <20261130080856.636755-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,26 +72,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <970946a8-855e-4d65-97d9-71c7cb2ceb20@kernel.dk>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 08:29:46AM -0700, Jens Axboe wrote:
-> Gah, yes that is certainly a mistake, in my mind I had it staged for 7.5
-> of course. But looks like that ship sailed, as it's now in Linus's tree
-> as well as part of updates from last week. How broken is this right now,
-> in terms of what fix(es) we need? We can always just disable it. For
-> 7.5, we can just pull in the block-7.4 branch and resolve the conflicts
-> that way, fairly straight forward and usual approach.
+Hi folks,
 
-The sashiko report is here:
+Changes since v3 [1]:
+  - Fixed patch 4's commit message. (Marc)
+  - Collected Reviewed-by from Marc. (thanks!)
 
-https://sashiko.dev/#/patchset/20261111215838.103356-1-haris.iqbal%40linux.dev
+A few fixes to how the ITS driver sets up the memory the GIC reads.
 
-The main issue is bios outliving the gendisks.  Which feels like it
-could be hit relatively easily, and might even happen for typical
-test case uses.  Of course none of this matters if you don't use
-the new feature, but I think sending a revert to Linus and then
-reapplying it in 7.5 is probably the best.
+The first adds the barrier that was missing between zeroing a table
+page and the write that makes the page visible to the GIC. The second
+cleans the GICv4.1 vPE table to PoC, as the driver already does for the
+pending table. Without the clean, only a redistributor that accesses
+the table as non-shareable can read stale contents from it.
+
+The other three fix the ITT pool. Its 1-byte granule keeps ITTs aligned
+only while every ITT's size is a multiple of 256, which holds for
+power-of-two ITE sizes but not for QEMU's 12-byte ones. The third gives
+the pool a 256-byte granule. The fourth zeroes an ITT reused from the
+pool, as MAPD requires. The fifth frees the page when gen_pool_add()
+fails.
+
+Based on Linux 7.4-rc3 (aebb727447640).
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261127120623.891129-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (5):
+  irqchip/gic-v3-its: Order table zeroing before the GIC can see it
+  irqchip/gic-v4.1: Clean the vPE table to PoC
+  irqchip/gic-v3-its: Align sub-page ITTs to 256 bytes
+  irqchip/gic-v3-its: Zero ITTs reused from the ITT pool
+  irqchip/gic-v3-its: Free the page when gen_pool_add() fails
+
+ drivers/irqchip/irq-gic-v3-its.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.47.3
 
