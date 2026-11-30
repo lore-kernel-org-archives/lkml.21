@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796062122;
-	b=mqmCcWYm1VqJB7l1tctOE0LTYv5uLNXv1cfI3bwGUz8xdNZbF8rppnBbpVAQZ1igR9hH
-	 y8yNCOi0K5MINSwiqQviagn+dvhp7VWzOvTF9UCa5OX/7ixRfQ1b05OHvohUTYl50n1of
-	 Y4Q3p96U0GLjq+j/Gi6G7U7h7YZ5rJxKGgDMuSvKsWqlJoy2TShkfHq7+vLh8rPTxpLcs
-	 gtU8El28UYupyLKt6LyHe9nYpmgH8E4PjVPqROoQrbdQ6KSgzDUhoLH1hTz0QIkXBulae
-	 x8KIAEV0kdiiB4gRRfxvfI/Rm6xirMYmcODHKtWas9DBXokcVsWX7giTeOjOkeUrZ0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062122;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796062149;
+	b=GW9ehfxawThmLg1gPvTL/HKRPnCLEB2hQofISNSyjEWgpCC44i97ezJ/UM5cqka2dCGY
+	 xDvcR1cVIw0jF1gNf1ZYuJwRY3/FNQxp+G4lZ7lYNUgcb3PZ5Fry9RgJyAIH7kxlxsU6A
+	 binVFo4kvRMdPDFClNrNeExLuEP1iXDJfB+AiabMtMHFs4SrPjPLx7wc4J5DCRT3+z58M
+	 YepgkQokgYqp8dsKtec8+vO5jPaY++clLTHLyDF2zjMfT6JbUhlbc9c4NUcyeL1UEU+dT
+	 U4ZKYK/KK9dB2FWIgmJ+9Q877GTc+8ScaO8stsMzli/ivfN75dAFbRofqTIGCrWAi+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062149;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-	b=tSX8uqsLmO8vA8Wo7RK2yO3zPHpkK2HxYrSq0NxKyABXJnbeNtycHdGdC/XFIySqgMNB
-	 0gMs4wpxjjhYMqk/FJXJlLmqs2QR4zuUfY6R9M6miRad/hrbBmcZ5tT10aljAGNZYlYse
-	 u4S/6K4O+A//dLgafEzryXa9kUW9GuQwMpMi/w1FBcBX7lNqmiQHurGP2c5KXaJFnIzjb
-	 1D8tcB0ruR35aEQOxiRUMVN0DDYQrpF/RjCW6lCGlQThnxS97GmteMBc7H9t4wSK0h0hE
-	 yMTzEsPw2cOlrnQgPY/C7bVbc9u7ueGf2jPCIJ/hx6tr8JvGDf0f44IP+wtmJHBv7OQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYtm3YH4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hbsKOpaRnTWCu7wKhhyxQKDsf/76iuDr9xPZtJy+xPI=;
+	b=pq8uu+MkTl3NOhNQwqZ8Ae3OuLfnkut7zJXnyAkHac48t/CiZBnxI0dQU4KLYe+f4vVZ
+	 hb38eb3MOApKjzNsa7Rp93BGQ16dcC9gBjBWyz9j5EIuUVfMCvDjCN10agJXhfM1gVKOa
+	 ctfWy7VQ1cdNmWeHL/o9ojZ3cD22jWKxhwJobbuHWw7Ht/HvG26HB2tOZTIozMhzP8XSo
+	 6M2onRV1TOpH+E5thcL4R/s3CDKEdT+OXCJCjLd14pUZJsKmrTco2Aw8dTn+FZ9TkyKpx
+	 5hSLib0FOz1TBuYIpqm5lQsS/1V5NLbMY80cHinYMdG9w0ey8rDaTDuizCVwtSpIR8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNLbQNOH;
+	arc=none smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161C2606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 161C2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89B5606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:09:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89B5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HYtm3YH4
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55df91cf1e0so237081cf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:08:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796062121; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AvvIqEdoRunq3UCNnlCFgOeMI7gnUUjm+gC9Pk7ZaSTb93SRgkY6fMhHHlVf1mZpis
-         Gmxf1ulxp3xsbFuC5FQe0NoqtPHit1GSfW9Y9s2FLY+oTEjUbrSP5eVUQMD4mGLFP86s
-         3TocEsMUFlY4jh6ps7gpXN4xtSq1fFvqBPSrIgCEmfu5zGDk2uXWSWfXwrV5vKWM8Zdz
-         UKhLrQ6fgyGNMt6X/C+jAKwwceJUYpBfvtgY8sdBBY+TAlO8dteC/A1FnG2HlP7iIK73
-         F1/mi0XjnxW7RoEJoF8HtbRjE38QheIwB/kyQm4dIm8GPgM+mjEqMFEOeA/0gUO4pBmh
-         cKig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-        fh=UKBvhPP66SxuDH/GvGQLFwlVxWH6Pza9TNfFfQspl2k=;
-        b=lw4VkIrkrl37QXiWLpYpMjyK4sVUF6CXdn1uO5XKYjkhGogjPLjYaaJkZmy2wSj/o1
-         a8WHzKsBs02RUvlGLJZdCp6Yb7UMSBI2A8p1maf723WW/7u5X0994dYg0ZhD2iBzcBce
-         u7fqQPz/JQXRGJnS259m6DlHHjYT2EOBohs5PDCZtx44rRmV/T8DBpE7AHvWyEIJr3hw
-         Xmc9CCayVm9Jx8+MSgfn/T0NyMqSBgQHXAwrsR3TXmPuIx+Vh3SN9qi1l5sY0Gg1mdir
-         zLgNySEj5P23TscGdj6sFwVpb//NsJ5txqLiZDiqN7OLR717JfO345+RpbNzzU3lXRMP
-         DZ2A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNLbQNOH
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-499f20c7054so5651069fac.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:09:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796062121; x=1796666921; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-        b=HYtm3YH4HyAYK9qFUZJ+C6+JlCEFYoSVZPnRNp4vQzvGIumXiGZEGkKZx5lwKbcCgl
-         5YLktcWmzAEibDSGReCi9MUyQ5coNMgRWGYPRMWhQ3UievCFu6a7/arc3qpYe5bgrWZb
-         ZUC1of6DOTALX3ivVmxxxEOPhgaO7JmwCFrX0Dz0rJiUFuhUcyySz1W7Mxxb+FzhEhH/
-         a5poJh1tfGXdetlpl8VcD5PXOe/cypnoXi8u/SZ92+/KD50pv8+Nc/GHNj0x1lgiDpVK
-         FN/KSUFabxLM+nVE/OwrFjzMH8dinam0MH1tZnL3t1QtnbyDsvpn5fpBCN5bmZXkNY3Y
-         ELiQ==
+        d=gmail.com; s=20260707; t=1796062148; x=1796666948; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hbsKOpaRnTWCu7wKhhyxQKDsf/76iuDr9xPZtJy+xPI=;
+        b=dNLbQNOHiy40QNeHlp/joMU0ZARID5m9w3BhBi9ZRNbdCdnZrlxYfcuNBGH8RzsPsl
+         OANnd9U7puyk/k5vCesqPzioH6kQ7Semuk8D/L+HVnkVPBlMNesHTB6zPKQHIageu6qG
+         9C5DpQmLStGkOWrFLhg11EbaC1hqAz/pBCkBTddudCmLUywOiMNOP17e5pUwXCSikcrc
+         8LLM7wyAx5dubbSA+dy7i39XweNx81yyCCfFFB4sGxtruebCtSzmwKFvivH7IeJMinOK
+         3BE21QapCMtsXT4AP1BEN6FY9vYdc6DLOrZIt8VPi8ZnW7Q3tTnV30yiVFL9F6X5ABjR
+         bfzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062121; x=1796666921;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6jd3s1ZB7GXbJzgEe2UUd8Y+kVPeTLX2nl/67s4Tj04=;
-        b=Si3N54vun4Vf87MO5tkaOWwk8SJxngFlv1stsHq/PXmmCFIIqRY0SJ9OKCR/ib7jnG
-         QDPtHk3Q/53JdQHfrv11Ifl5DoWmYp83ANJINLrzHB7Js2ywEd3Bvs94ui3FGSVQzNMK
-         0ybQrUOPoU1RXvjBUXHtxOAYHj3DR6kOKqyg2q1D6PXH+8HwACLpYRwO0AXCagtWhQnn
-         HNkUcGjXyPGrSsWIgH48ieG69j0EoNv3WK26FlAHeUjaNLT/m5QtakHlwVwfl82ToeQl
-         KcR4hvLZ/8Xxc7L82Wdko5m93h0//mlLFwVUQduwpkEvuxdalnKxKjjfOyHS1GgicWEE
-         tdfw==
-X-Forwarded-Encrypted: i=1; AL+hErFTit6RPA8AXoMB1NDPLw9p1bDnYHypRF4zCbu6OtPBboddWOmXPVkEUE2wXV+LDu7OiGRowPE04JpTSu8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QKG5vYn70ddK2yTJDzc909LSOvqI5gM1cWycvgEuLDjjcNhXE
-	lQinHr9iV1XJzXjGNqvnRr04OhAEJPuYzqUwHiSE/0pZGyq/xM6R/tDBXTtRqEhRQ2w7ZjV0fLS
-	sG+OU749BDiaczzSVo5Q+/Y4gKSXRdgWKDvH57nsM
-X-Gm-Gg: AZFdTZcWb+edWUuHQdexn0imWWnwblo4uTd7+voWChMuX9RDmEPnPVB5i9VtVu7FODO
-	kG9CBg9FUkNCCzZ6j4llgVtBkeCcUQfTBa4DjMlYZM+isLPeJEXpMcqvZ3Jwmj0aj6WVCSbWiGO
-	G1XsUskW8mgVOxWOa/y8iBm5UPh9g+Y+Crhssulj+N1t0//xammDq826yJRf/+z7xN9kXg2C1L+
-	iS6VVIgDEcPMYFgmsiGPkgrN47Hfw3CeNU9nURDTaGd2tfhLMgruqPXJKwdRJvvZgzFhpGDPnub
-	2YsbDaMK/aqCceuJYLlb3wP8vZnxg4PpRUp5ZzHJ6QAJ5y0zpEZfS59Gmj10ndEhLZWb+O8ee4K
-	HcNeUB7VSKvKGfKiVU0mzhQXTuguJFXh8wnSmUEmFq8oW8Yt9ucYsxyVhIVfEe9J/rs4Atsj8KC
-	lycdcI3b+sKAHKQR9QBvDXm4lD2g==
-X-Received: by 2002:a05:622a:1b94:b0:532:eff8:3491 with SMTP id
- d75a77b69052e-55d89075962mr145463541cf.14.1796062119844; Mon, 30 Nov 2026
- 10:08:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796062148; x=1796666948;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hbsKOpaRnTWCu7wKhhyxQKDsf/76iuDr9xPZtJy+xPI=;
+        b=BhkSvVhTo9fAmTZHD3pEByI9CUiVhZX/gtzUzL91JW7Yn5kR780C3aDwCQZyE+skEF
+         u0kzOhv0UWUA4H072NhwVB7Mm3EmbfeaUlr+JAmEes2l7aDLTqQSvpIBAzIT9aYfzLbG
+         Kd3Y0EySBBwzAOiaE9nfnLQbSqQioXoozrPzsk8gXQiFBa6DppwjmfQj9EH7nD1d3lIt
+         9MEvgDJLRrQPqMMHOWXsUwk/93bVcM06hzCTzGMt+uArm5D2PZQqHUebGwVx/jtobzW+
+         +dZsCc8z2MxSI6e5fwtbpcsmeXmr7S5rUMDk4z0C6+vpDDq/ugnDYUh+xN6Q4vrG//Zp
+         OmfA==
+X-Forwarded-Encrypted: i=1; AL+hErFeZ1hypGuvMVDvoI2bC5QxUjcgukpQ+vXG2egPwAyCszwADX22BzfDW+oOBorLON14sOFbcgHN0uqP3Fk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9Zmj0UbrVUVkAQ34wmR817CZ3ozPRaWzaOXo//HcwhNtcs2uV
+	pn3erO2zgSvVoNeYqCPg/OLV5FnzBl4H9PQFYdZm81WHKXQSYNe43g8QaqjfAGN3
+X-Gm-Gg: AZFdTZdUeM8kqK/pXj2zDnr+b8bpqvjCsjY3/2CBjxWEdWNS5LAJMcm1VE64LFnBW2P
+	vBGc59Bz7qdffuHaw81SBngrQ83foKaAUWgHA0+bIO7u54ljH3JI3+apWmcxEUYkEMt/HfR3IMK
+	fFm2iqtbA9SC5s76QuwsXEZYKnPaAg6icWKluT3snm99YGjH5J1HpnOv2xiLTHnkNMEggUYhKnt
+	TRtq4UxjKg8XG2oEJ0hwybi4j2GgKo+7mOXof1Wmo5vS2nVaHRl+XGjLG7aVDNQBku9zTaaWCM4
+	k0l5pHbd50KG/i0HFfSczVPL/FVRwQXccJJOPbawH7ah7tPwoAytCogURvLVsJqB36H7eqAGsNg
+	STxEiYftQNGhM3bxaLtp0aXd8JuoZYQjMuGaiXz35jHkDclhvHGq1hYxnJsHUFk5ifuaxKd3x2H
+	1HCmPDfrZ6V+VHPeCQG8h2IJKGjAOWGz7W19LdEjjlo5gCAfWQ+1D5MCH1NGw6Cw0rRG70GN9pd
+	/JmgZZ3upvSGaU6NXD6KRxbq9M/+A3pIqu7oDmYstnQi6eC+jxibJKpiCutZi3JXYaw8SAzQ6Ok
+	wdXiSJf2o1qBl2Y3lknHx5LdDUpAamU=
+X-Received: by 2002:a05:6871:cc:b0:47b:7862:c1c6 with SMTP id 586e51a60fabf-4bc80ec76a6mr30345472fac.23.1796062147584;
+        Mon, 30 Nov 2026 10:09:07 -0800 (PST)
+Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5ebdbb4fsm27841569fac.5.2026.11.30.10.09.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:09:07 -0800 (PST)
+From: Will Porter <mrwillporter@gmail.com>
+To: Christian Ruppert <arc@gmx.li>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Andrews <neil@androos.io>,
+	Nikita Tarasov <nik@tarasov.top>
+Subject: Re: [PATCH v2 00/21] ALSA: usb-audio: Audient driver and iD14 MkI support
+Date: Mon, 30 Nov 2026 12:08:28 -0600
+Message-ID: <20261130180828.2995520-1-mrwillporter@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130164428.2930348-1-mrwillporter@gmail.com>
+References: <20261130164428.2930348-1-mrwillporter@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,94 +101,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130012354.1894611-1-souravpanda@google.com>
- <20261130012354.1894611-4-souravpanda@google.com> <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
-In-Reply-To: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
-From: Sourav Panda <souravpanda@google.com>
-Date: Mon, 30 Nov 2026 10:08:28 -0800
-X-Gm-Features: Aa3M54rOjEDqUXZo4Ytyw0SRN3fTUyxnJOc-6E01gf3JAZXQ7EIf1tg5rnEUnBQ
-Message-ID: <CANruzcTZZhrkmczVD_gEG89odJ7ahBBOZEr_nsd+R+2vyvPJLA@mail.gmail.com>
-Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
- implementing ->fallocate()
-To: Jan Kara <jack@suse.cz>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, iweiny@kernel.org, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 5:55=E2=80=AFAM Jan Kara <jack@suse.cz> wrote:
->
-> On Mon 30-11-26 01:23:52, Sourav Panda wrote:
-> > vfs_fallocate() returns -ENODEV for anything that is not a regular file
-> > or a block device, before it looks at f_op->fallocate.  Let a character
-> > device through when its driver implements ->fallocate().  All other
-> > character devices keep returning -ENODEV, and since no character device
-> > in the tree implements ->fallocate() today, nothing changes for existin=
-g
-> > drivers.
-> >
-> > The first user is device-dax, in a later patch, where punching a hole
-> > releases device memory.  An ioctl could do that too, but
-> > madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
-> > FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
-> > through ->fallocate() lets an allocator release part of a device-dax
-> > mapping with the madvise() call it already uses for shmem.
-> >
-> > The permission and sanity checks in vfs_fallocate() are unchanged and
-> > still run before the driver is called.
-> >
-> > Signed-off-by: Sourav Panda <souravpanda@google.com>
-> > ---
-> >  fs/open.c | 8 +++++++-
-> >  1 file changed, 7 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/fs/open.c b/fs/open.c
-> > index bb484b07390ac..0f31caf9e7597 100644
-> > --- a/fs/open.c
-> > +++ b/fs/open.c
-> > @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, lof=
-f_t offset, loff_t len)
-> >       if (S_ISDIR(inode->i_mode))
-> >               return -EISDIR;
-> >
-> > -     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
-> > +     /*
-> > +      * Character devices that implement ->fallocate() (device-dax use=
-s it
-> > +      * for discard, see drivers/dax/device.c) are allowed through; al=
-l other
-> > +      * character devices keep -ENODEV.
-> > +      */
-> > +     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-> > +         !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
->
-> I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
-> we'll return EOPNOTSUPP a few conditions below. Yes, the error would chan=
-ge
-> from ENODEV to EOPNOTSUPP but I don't think that really matters and if
-> we're going to support fallocate() for char devices, then better keep it
-> consistent with e.g. block devices.
->
->                                                                 Honza
+Hi Christian,
 
+sashiko-bot flagged three things in patches 2, 4 and 20. I'd like to
+fold these changes into a v3. Any concerns, or would you rather handle
+them another way?
 
-Agreed, that is simpler!
+1. Patch 20 ("Unify snd_audient_*_set/get functions for different
+   types"): in snd_ctl_audient_set(), the switch that converts the
+   control value has no default, so val can reach
+   snd_audient_raw_set_one() unset. All current control types are
+   covered, so this path is unreachable. With gcc 15, W=2 warns
+   (-Wmaybe-uninitialized). I'd add
 
-I was trying to keep the errno unchanged for existing character
-devices, but being consistent with block devices makes more sense.
+	default:
+		return -EINVAL;
 
-I'll switch to a plain S_ISCHR() check.
+   and say so in the existing [will: ...] line. Patch 21 then adds its
+   FU 12 case above the default.
 
-Thanks for the review!
-Sourav
+2. Patch 2 ("Fix endianness of boolean inversion"): the commit message
+   names snd_ctl_evo_boolean_get(), but the change is in
+   snd_ctl_evo_boolean_set(). I'd correct the name.
 
->
-> --
-> Jan Kara <jack@suse.com>
-> SUSE Labs, CR
+3. Patches 2 and 4: add
+
+	Fixes: 025877a3833d ("Add Audient EVO4 mixer quirks")
+
+   That commit is in mainline since v7.4-rc1, so I'd add the tags.
+   OK with you?
+
+Takashi: patches 1, 2 and 4 fix Christian's mixer_evo driver, which
+is in mainline since v7.4-rc1. Would you prefer to take those
+separately for 7.4? If so, I'll base v3 on them and keep patch 3 in
+the series. I plan to send v3 in a few days, with these changes and
+any other review comments.
+
+Thanks,
+Will
