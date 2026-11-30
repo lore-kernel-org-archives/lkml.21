@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051566;
-	b=Hdch+eeUqNNeTuH5R13twcBOmihEp0U0E5ktU+qhzU5DPU3kkpCbchGI78chkXdQY/lg
-	 /CPvud0pINU3Sj6upnuRfp3OJ6OlMF5llp6vsIXWNF2H3ds34GyuHPtttiS55xA4iczeB
-	 Fmhz1q6qTCqJnkWKK1ugaHmXLOUru0cW+6yuP4jeVP5AhWG5tBbj7DC91+/zAu2+PMt4x
-	 U5ntrTPiqnj0/4bUO00bdh+SvSTzoPWfTE2fQb2njVlO79PQLZJaHksdl1hj9y3wBG3RD
-	 Zoq+f3e/fq5k6JUIe74fz4DRIgrdVEMTdSQjkxM/zmrPlinl3feXeMv6PTwfGylP8JA==
+	t=1796051568;
+	b=UPJsvXfWQQDZNc5IE9v31rxeeUl2a9iF4c/NlzSQYKMco+XJtAjr5TL5VWy4/pwr6dUn
+	 4L4LLfCsMWQhr/tvujufSrHeed3b3bXNqScSyjKJWcLsSVi63cuhInkn7dcTWQ4A7kImf
+	 AokQyQLud/nnVwqysSvvoCSuIa7jNRBlJAT+Jh9IVii6fagC5bhvGieumZvAnYZi+xn25
+	 t6fF9HMxLYjRtB4LHBBGHk9V9NiZxmR8BLPxG9bFQAlVkGG7rKkOzsaTOJcVl/Wve34bX
+	 F1zuqK6bPXHL1nnBi3aff+p7pBvxF5GSeP6Hmreum7czLWWxgDiKIlpQUp8sYg4CeEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051568;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=JRYUi31wR+P/vOfP920/RFQ+pGiXW1it1lYMWtw5yO8=;
-	b=ecUo6wWk/WgRLbiz25jXBb6h7qm1Xl4ak6XzcsvVWZdka2RvnRco2H56CczrizTZhgqc
-	 oRyXa5uSx1yOQIG9QWm2ufP7agQT8n0pswv1t9JGkP0LaO+qtCdifC9Hmymis2u+AfEHE
-	 lvcbqJjjjO15DmbrYrNUiLQDWTVfDDP7qARnmIvy/6XMQSNTdxTuJ5juN93/DPi5czmXX
-	 5NRkQzXN9oAL6NeDgwYKLOguR+dViFPbJtL31EDuVlNQrSJEHFGldyKG1ML6IXz4QtjVR
-	 6xRFNgCyzSfah9X2qTjFaCxd5pG+BrxxAikJHDfc/kTogBfbLZX5D9SXCTrnzkNBNaw==
+	bh=+U9wfuqVmW1qSkfeNlxjKChieGJ8Gcx4PMYSTerb754=;
+	b=sOkNBKjaVLf+oZtA+puQFatoPQwLmJZ/p4gsEQQ1sVYR16SOcObdfQq2yXJRotN0N4RI
+	 FNQZyG/o2s7GxqW7XXQok3GjyvE+1mK4XLH1jusnkbWFkApxa+RwRXB48wiQHZpaSZkVS
+	 oSNFpkAkka82a6BTMAHjzPPXOek8rC9T5pPW4AvRP14x9yBUnQmqtg+1RfFCGzuKXD3Zq
+	 CRuGNTYjRm2HBLTHudoHWAvME7Q5MxZLVC2w0TDc1E+ehScV9iq7ilDo5NFNa3Qf7t1zl
+	 go6dl4dmWf63SQYRu8AKJ4reXjl7JF5y/Jf+Hx6bOsKQwMKYHwTZ1gPmSAb8++pEfSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBW4Fzdl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxiaP8+n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89458606A685;
-	Mon, 30 Nov 2026 15:12:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D17F606A33C;
+	Mon, 30 Nov 2026 15:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBW4Fzdl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C271F000C1;
-	Mon, 30 Nov 2026 15:12:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxiaP8+n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82C21F00896;
+	Mon, 30 Nov 2026 15:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051565;
-	bh=JRYUi31wR+P/vOfP920/RFQ+pGiXW1it1lYMWtw5yO8=;
+	s=k20260515; t=1796051568;
+	bh=+U9wfuqVmW1qSkfeNlxjKChieGJ8Gcx4PMYSTerb754=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PBW4FzdlPASyHgrm8y5sNpuMFYFtM6AOVY1Mm3GgstC+YVceJ31eNu37f7Ko8ODqV
-	 rjby5CWm6qq2cjonHmjKuCn71SKIuJICwZV0uRCk2YhZyf0smXTf0T4eaEadke7/EF
-	 v2EU8EZlALtlj9GQryBbVojcJAPwcaG1tPxuMn7Kam10rn2vzHNtsImY01AG4O80G9
-	 VjedGfB8ilpAHOKXEiSXd3rwysol704XkQEslcW5zIKU4sgbLZSzKQPyYt3jo0G+zE
-	 amqufeqqXZnU0B0egTDrkEbiYzZt345E3zDfpMPXjtnEa7q72El2qdYmsvoEd15dkb
-	 ai0sCQ5p6Tozw==
-Subject: Re: [PATCH net-next v16 07/15] net: dsa: realtek: rtl8365mb: set and
- get VLAN 4k for family D
+	b=LxiaP8+n9fTFMz4lqXGPamBrG51Y5CiKDXVRtt0kp7YafuAtygD4/0HldxFPU9z2Y
+	 qWZmh1x9Txj/JUqUBoXJ1omFKxj0GHkJzTphN3mqjhhtTPkL96Vqxmb9GZX2Iww/AI
+	 NiXIszS5lBVE9XG+aT8GXyReBr/nFA663MeknO28CoKaF2gQN+zrez/uov5c2ZuvNk
+	 407pih2cTaPjZW1U63fqov+FHT2CxqvZapdprOfNPXaA5ZTZ1b+V/xkaF435+yvKKJ
+	 GeRHY0DAqnQApQPdd9g2SeLTZRjIQgkpg2YyAgpA7sEsh8fUzFBM4fn6ON65tvfJw4
+	 6dsEFT1zeBj8Q==
+Subject: Re: [PATCH net-next v16 10/15] net: dsa: realtek: rtl8365mb: add
+ family D SDS13 PCS support
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,11 +51,11 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Mon, 30 Nov 2026 15:12:44 +0000
-Message-ID: <179605156446.3146.2067251065745661227@kernel.org>
-In-Reply-To: <388e3024-0731-4113-a25a-1e739d6a0c39@yahoo.com>
-References: <388e3024-0731-4113-a25a-1e739d6a0c39@yahoo.com>
-X-sashiko-severity: Low
+Date: Mon, 30 Nov 2026 15:12:46 +0000
+Message-ID: <179605156649.3146.10383763580449481811@kernel.org>
+In-Reply-To: <d095cf30-6a85-476c-bc7c-febadbda27a2@yahoo.com>
+References: <d095cf30-6a85-476c-bc7c-febadbda27a2@yahoo.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,184 +68,163 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] In rtl8365mb_d_vlan_4k_set_ivl()
-  (drivers/net/dsa/realtek/rtl8365mb_vlan.c), nothing guarantees the LUT…
-- [Low] The comment above rtl8365mb_d_want_ivl()
-  (drivers/net/dsa/realtek/rtl8365mb_vlan.c) says "@port/@filtering…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On family D the SerDes port (port 6, SGMII/2500base-x) still
+  advertises MAC_SYM_PAUSE | MAC_ASYM_PAUSE to phylink.
+- [Low] In drivers/net/dsa/realtek/rtl8365mb_main.c, two new family D
+  definitions name the same SerDes in contradictory ways.
 
 --
 
-net: dsa: realtek: rtl8365mb: set and get VLAN 4k for family D
+net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
 
-This adds two-word CVLAN pack/unpack helpers for family D. It also makes
-IVL_EN follow a switch-wide policy: IVL while any user port is VLAN
-filtering, SVL otherwise. When a vlan_filtering change flips that policy,
-IVL_EN is rewritten on the entries tracked in the new vlan_4k_used bitmap,
-and the dynamically learned L2 entries are then flushed on all user ports.
+This commit extends the rtl8365mb SGMII/HSGMII PCS code to family D
+switches. On these switches the CPU SerDes is reached through the indexed
+SDS13 window, and SDS_MISC has a different layout. It adds family D tuning
+tables, an index argument for the SDS indirect accessors, and family D
+branches in pcs_config(), pcs_get_state(), pcs_link_up(), get_caps() and
+mac_link_up().
 
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> index 566c6bc1449af..e923c7f3bb0a1 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index 7500ea9b3a627..59901e683dca1 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
 
 [ ... ]
 
-> @@ -277,6 +325,131 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
->  				     data, ARRAY_SIZE(data));
->  }
+> @@ -334,7 +340,25 @@
+>  #define   RTL8365MB_SDS_OPTION_ARM_KEY		0x0249
+>  #define RTL8365MB_SDS_OPTION_REG		0x13C1
 >  
-
-[ ... ]
-
-> +/* Family D has no EFID. Use IVL while at least one user port is VLAN
-> + * filtering and SVL otherwise. The family D L2 helpers added later in the
-> + * series use the matching key for static FDB/MDB entries. @port/@filtering
-> + * override the state of the port currently being changed, as DSA updates
-> + * dp->vlan_filtering only after the driver callback returns. The result is
-
-[Severity: Low]
-Does this describe the DSA ordering correctly for every call of
-.port_vlan_filtering?
-
-In dsa_port_vlan_filtering(), the restore path calls the driver a second
-time after dp->vlan_filtering already holds the new value:
-
-net/dsa/port.c:dsa_port_vlan_filtering() {
-    ...
-	} else {
-		dp->vlan_filtering = vlan_filtering;
-
-		err = dsa_user_manage_vlan_filtering(dp->user,
-						     vlan_filtering);
-		if (err)
-			goto restore;
-	}
-    ...
-restore:
-	ds->ops->port_vlan_filtering(ds, dp->index, old_vlan_filtering, NULL);
-
-	if (ds->vlan_filtering_is_global)
-		ds->vlan_filtering = old_vlan_filtering;
-	else
-		dp->vlan_filtering = old_vlan_filtering;
-    ...
-}
-
-The code still seems to work in that case.
-rtl8365mb_d_vlan_4k_refresh_ivl() reads the current state through
-rtl8365mb_d_want_ivl(ds, -1, false). That value comes from the
-already-updated dp->vlan_filtering, so it matches what the forward call
-left in hardware.
-
-This only works because the ordering is the reverse of what the comment
-says. Could the comment be corrected so that later changes do not rely on
-it? One example would be caching the IVL state in the driver.
-
-The later commit "net: dsa: realtek: rtl8365mb: make L2/LUT access work
-on family D" repeats the same claim in the undo_refresh_ivl comment in
-rtl8365mb_port_vlan_filtering():
-
-    DSA updates dp->vlan_filtering only after this callback
-    returns, so old_ivl is the state before the change.
-
-In the DSA restore call, old_ivl is the state left by the forward call.
-It is not the state from before the original change.
-
-> + * switch-wide: a VLAN-unaware bridge that shares the switch with a
-> + * VLAN-aware one also gets IVL (known limitation).
+> +/* Family D uses the SDS13 indirect window for its MAC6 SerDes.
+> + * RTL8365MB_SDS_MISC_REG is at the same register address as on family C
+> + * in the vendor RTL8367D API, with the bit layout below.
 > + */
+> +#define RTL8365MB_D_SDS_EXT0_INDEX			13
+> +#define RTL8365MB_D_FIBER_CFG2_REG			0x13E8
+> +#define   RTL8365MB_D_FIBER_CFG2_RX_DISABLE_MASK	GENMASK(7, 6)
+> +#define   RTL8365MB_D_FIBER_CFG2_RX_DISABLE_SDS0	BIT(6)
+> +#define RTL8365MB_D_SDS_MISC_PA33PC_EN			BIT(11)
+> +#define RTL8365MB_D_SDS_MISC_PA12PC_EN			BIT(10)
+> +#define RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0		BIT(9)
 
 [ ... ]
 
-> +int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
-> +{
-
-[ ... ]
-
-> +	for_each_set_bit(vid, priv->vlan_4k_used, VLAN_N_VID) {
-> +		ret = fi->vlan_4k_read(priv, vid, &vlan4k);
+> @@ -1575,34 +1663,58 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+>  
+>  	/* Tune the SerDes with vendor-prescribed parameters */
+>  	for (i = 0; i < sds_jam_size; i++) {
+> -		ret = rtl8365mb_sds_write(priv, sds_jam[i].reg,
+> -					  sds_jam[i].val);
+> +		ret = rtl8365mb_sds_write(priv, sds_index,
+> +					  sds_jam[i].reg, sds_jam[i].val);
 > +		if (ret)
-> +			goto rollback;
-> +		if (!vlan4k.member || vlan4k.ivl_en == want_ivl)
-> +			continue;
-> +
-> +		vlan4k.ivl_en = want_ivl;
-> +		ret = fi->vlan_4k_write(priv, &vlan4k);
-> +		if (ret)
-> +			goto rollback;
+> +			return ret;
 > +	}
 > +
-> +	dsa_switch_for_each_user_port(dp, ds)
-> +		rtl83xx_port_fast_age(ds, dp->index);
+> +	/* Family-specific post-tuning configuration */
+> +	if (is_d) {
+> +		/* The register and field names follow the vendor RTL8367D API,
+> +		 * whose SDS numbering differs from the SDS13 window used
+> +		 * here. As in the vendor sequence the whole 2-bit field
+> +		 * (bits 7:6) is written, so bit 7 is cleared as well.
+> +		 */
+> +		ret = regmap_update_bits(priv->map, RTL8365MB_D_FIBER_CFG2_REG,
+> +					 RTL8365MB_D_FIBER_CFG2_RX_DISABLE_MASK,
+> +					 RTL8365MB_D_FIBER_CFG2_RX_DISABLE_SDS0);
+>  		if (ret)
+>  			return ret;
 > +
-> +	return 0;
+> +		misc_mask = RTL8365MB_D_SDS_MISC_CFG_MASK;
+> +		misc_val  = RTL8365MB_D_SDS_MISC_PA33PC_EN |
+> +			    RTL8365MB_D_SDS_MISC_PA12PC_EN |
+> +			    RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0 | sds_mode;
 
 [Severity: Low]
-Can a failed flush go unnoticed here? The commit message says:
 
-    After a successful switch-wide IVL_EN change, flush the dynamically
-    learned L2 entries on every user port, so that none learned with the
-    previous SVL/IVL key remains ... Such entries must not occupy LUT
-    slots or become visible again after a later toggle.
+This isn't a bug, but the two new family D names used here seem to
+contradict each other:
 
-rtl83xx_port_fast_age() returns void. When l2_flush fails, it only logs
-the error:
+  - RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0 (BIT(9) of SDS_MISC) reads as
+    muxing MAC6 to SDS0.
+  - RTL8365MB_D_FIBER_CFG2_RX_DISABLE_SDS0 (BIT(6) of 0x13E8) reads as
+    disabling RX on that same SDS0.
 
-drivers/net/dsa/realtek/rtl83xx.c:rtl83xx_port_fast_age() {
-    ...
-	ret = priv->ops->l2_flush(priv, port, 0);
-	mutex_unlock(&priv->l2_lock);
-	if (ret)
-		dev_err(priv->dev, "failed to fast age on port %d: %d\n", port,
-			ret);
-}
+Read literally, rtl8365mb_pcs_config() selects SDS0 for MAC6 and disables
+its receiver in the same bring-up sequence.
 
-rtl8365mb_l2_flush() can fail on a regmap write or on a busy-poll
-timeout. In that case rtl8365mb_d_vlan_4k_set_ivl() still returns 0, and
-rtl8365mb_port_vlan_filtering() reports success. The dynamic entries
-learned under the old key then stay in the LUT until hardware aging
-removes them.
+The comment above says the names follow the vendor RTL8367D API, whose SDS
+numbering differs from the SDS13 window. Both macros use the vendor
+naming, though, so the comment doesn't explain why they conflict.
 
-> +
-> +rollback:
-> +	/* Best effort: restore the entries rewritten so far. IVL_EN is
-> +	 * switch-wide, so before the scan every entry in use had the old
-> +	 * value (!want_ivl) and every entry below @failed that now has
-> +	 * want_ivl was rewritten above. The entry that failed is included:
-> +	 * its write may have reached the chip before the error was reported.
-> +	 */
-> +	failed = vid + 1;
-> +	for_each_set_bit(vid, priv->vlan_4k_used, failed) {
-> +		if (fi->vlan_4k_read(priv, vid, &vlan4k))
-> +			continue;
-> +		if (!vlan4k.member || vlan4k.ivl_en != want_ivl)
-> +			continue;
-> +		vlan4k.ivl_en = !want_ivl;
-> +		fi->vlan_4k_write(priv, &vlan4k);
-> +	}
-> +	return ret;
-
-The rollback path has a similar gap. It returns IVL_EN to !want_ivl on
-the VIDs that were already rewritten, but it never flushes. Entries the
-chip learned under the temporary want_ivl key on those VLANs would stay
-in the LUT.
-
-Should this path also flush the user ports? And should a flush failure
-be returned to the caller rather than only logged?
-
-The outer undo_refresh_ivl path added in "net: dsa: realtek: rtl8365mb:
-make L2/LUT access work on family D" calls set_ivl() again. That does not
-cover the internal rollback here or a failed flush.
-
-> +}
+Could the definitions be renamed? Or could the comment say which SerDes or
+path bit 6 actually disables, for example only the fiber RX path?
 
 [ ... ]
+
+> @@ -1982,10 +2131,17 @@ static void rtl8365mb_phylink_get_caps(struct dsa_switch *ds, int port,
+>  	}
+>  
+>  	if (extint->supported_interfaces & RTL8365MB_PHY_INTERFACE_MODE_SGMII &&
+> -	    mb->sds_supported)
+> +	    mb->sds_supported) {
+>  		__set_bit(PHY_INTERFACE_MODE_SGMII,
+>  			  config->supported_interfaces);
+>  
+> +		/* The SerDes rate is not programmed for 10 and 100 Mbit/s on
+> +		 * family D, see rtl8365mb_pcs_link_up().
+> +		 */
+> +		if (rtl8365mb_is_d(priv))
+> +			config->mac_capabilities &= ~(MAC_10 | MAC_100);
+> +	}
+
+[Severity: Medium]
+
+On family D, MAC_SYM_PAUSE and MAC_ASYM_PAUSE are still set in
+mac_capabilities for the SerDes port. Will pause actually take effect on
+that port?
+
+With this patch, rtl8365mb_phylink_mac_link_up() skips the SerDes pause
+enables on family D:
+
+    if (rtl8365mb_interface_is_serdes(interface) &&
+        !rtl8365mb_is_d(priv)) {
+        u32 val = 0;
+
+        if (tx_pause)
+            val |= RTL8365MB_SDS_MISC_SGMII_TXFC_MASK;
+
+That leaves only the TXPAUSE/RXPAUSE bits that
+rtl8365mb_d_ext_config_forcemode() writes into the MAC force register.
+
+The family C comment in the same function says flow control testing
+showed pause frames are only sent when the SerDes TXFC bit is set. It also
+says the MAC force pause bits alone have no effect on the SerDes port.
+
+The commit message drops 10 and 100 Mbit/s for the same reason:
+
+  "It is not known whether the SerDes follows that register"
+
+It also says:
+
+  "Flow control on the family D SerDes port has not been tested."
+
+If the family D SerDes behaves like family C, phylink would resolve
+tx_pause and rx_pause as enabled and advertise pause to the link partner.
+ethtool -a would report pause as on, but no pause frames would be sent.
+
+Should MAC_SYM_PAUSE | MAC_ASYM_PAUSE also be cleared on family D until
+flow control on this port has been checked?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aebcc7f6-d5f8-4157-b63a-e2e707d9859b%40yahoo.com
