@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.122
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796008668;
-	b=yPtTIS2SFd/i8wMsTz5/kBtq3PZFzsp5+/Dp6LvwtXVknhXfGWhfjv6K1Aal1SBUFYro
-	 HGbLPj/a6sG4YlQxDTOjEHW5cH1BMVvBC6p9xABilCWhglNOlUDcG40CRiZ+jEouW+TvK
-	 KeMRytKjzzfpmtV3cetFWVlRGJDKdK0K8ziRIeNuh2Ae806MhBC6tVnvcZzq7QK5nzB6K
-	 +pjLXMLLOkAEBaoa11X7umrb9lYJacyPRRG0ZnBDVIl3L97o71thdhrSMqS3S+E4Uoxgl
-	 lhsOmdBIBijXQgIX2wt/QAxPYG0iiPN/I1VDoYPeVI/Cgnw8BD6ep67p5IGqSw0ltuw==
+	t=1796008685;
+	b=dxoc6XyQEW+HXK75+rXuOmX6XWWkLTknJwFHTxnEOS4yLskdCI2tXz1omWQo9eCJf0eL
+	 opiKiKjC8DJ3BHQ40q5HBztaKe8Ey5B83mX30gySCk364AOV52JUkd6l13Xb2/E2h08Fu
+	 5V8KRWq+MQnFsDPWE5vB08UTNeOS9Hx2cEcAQC3Xl19wQBdqmllOAnw2rIvSvjpHDKNRq
+	 Iv5dPoVs8/J2D3b4JFNwQZsUe0GbtuyLf28QLOVpQt0fKeHGpiiUM2/dsUtgkVVQImnkd
+	 LOEnKkMClQT4/ci+Yb5KZEXgkyRIqMSqjgi3oYd7vgSW7nB+BB33IOdWMGfu1v7jZLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008668;
-	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=40ymAHpYLnTBn6ng8ImezszqahH2ijm3glJoXGKSbyM=;
-	b=yHHXlNd9ta/kHRtYOo0VlfMFRy+8fU62p19CMnqhmxWrLZqbZZekUuIBLUQHS2yJOnIh
-	 tseIPQBdxRBnJNNwCg0EKXS0KHntXHe0c1cXPq6WAXtijA1ZPoDl2xx2+hADXMmZjW/pv
-	 0JW3hNPGeeWXxysdcHhyUKvRqzFUxB7jAZwmpuYfBoXTfAM9wC4cGns9IembhJLYmLUK1
-	 VVUwJxbhiID5cXsNTyRAemH5R9nYhD/yHf+OtL2IDfWVErGgvp5MzzVSmbExN8NP4yhUN
-	 gjgpZrRGs09xXkJ3+G1WhU/usyxxqhIuBmuzRiUa7Tr0HTnvx/vpOcXOJ5ZQVlTl6EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008685;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+	b=ArzTVysnaSNoqeCN6eURYkBcJIoDAbS3cOcaiEWQ7RDhpzbY6QWjgy0JQK8OIGEILXc8
+	 D6JwNeEHJl5vsGGvfelNfbvEsAZ42cANn8kZdbF+jQO5Up76C8fuW2KwG4AHIURZ7fvip
+	 l9OJbfdKmoQ5WCbejr0M7NmlyVvHWaidNHXfz9afLlQLNNYym9IvQtQE04sjUWL2Ex3Df
+	 S0jT1lP/bCWwznbkqDr2VvhXcfOxBU//CbZxz8QPHGxA8wJ3ugi/DP9W35htZ3PpmvG8I
+	 Mjd2SMalUotje+KOBzwsd/FVAoX++g3WC9P+IDQ9v1AsAAbUXDX19mD//4Ne/J362tg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.122
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022122.outbound.protection.outlook.com [40.107.75.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FaAPA4Dk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B221D606A31C;
-	Mon, 30 Nov 2026 03:17:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B221D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XHHO+tKsAQAmJ2Ycni+lcTceh9ojrDktlx1q9EFc6ZDka+MHPtgrfkj1I5hpy6Fa0aQm69QioJKd1PWT0S2fZeR4Jjl0FZsc4KcnudhcGCs6JNiSXG4d8j2lXAAtSTKZLCr32wBwmRBbzExu1PFJTXP5LslPoVIWxCNfuDZAGtX68AIBAy/Ur7iV5QVA6QJQjbYi/2XddUtTQwbKEG1WIzLP9/X+TDbYgsd42O/t+btKt0CRQwi3GpTLP9TuEV87xDcp9m5BubRCjmGWQAmiseAtH1A1yhqmFOAElmdIBPo0KvbN6ydlmMhiv4tgXQwQE7mRrdMiHYgbiPE2StlOaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=40ymAHpYLnTBn6ng8ImezszqahH2ijm3glJoXGKSbyM=;
- b=CFHDmllZeCFygapKmkknUECCLm5ndqQ/6rZwNh6UZc85NNxCrn6Z9yMN94IOu0PcTq+pwW/2txyBUF/8yEw18nkbKpzLBW9akYg4yzN9RSGpFJhaDoypmvrKTunUoJii4oyqFWC5xgQZ0rwYWCoC6UGcNZWtJRjaSajIhE2t2fPagPtQf3WsUGJd7+NvC0QbibOrQZ9VvM3CHVVrsxlY9PNl6yZXvSvDPZFZoMlOjmC7S9Y/2Bvfb6BFaVkQy+4pMXvJ8vPlp+wlEMfF+ysJAyAHg/9VK3PCxLsVxEuivf+BM4Qf1XKn8+l7AlE6Wk8J6zwTf4yL4XW92SvUdcwHrQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from JH0PR01CA0070.apcprd01.prod.exchangelabs.com
- (2603:1096:990:57::14) by KUXPR06MB8509.apcprd06.prod.outlook.com
- (2603:1096:d10:a5::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
- 2026 03:17:43 +0000
-Received: from SG1PEPF000082E8.apcprd02.prod.outlook.com
- (2603:1096:990:57:cafe::21) by JH0PR01CA0070.outlook.office365.com
- (2603:1096:990:57::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 03:17:43 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG1PEPF000082E8.mail.protection.outlook.com (10.167.240.9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 03:17:42 +0000
-Received: from ubuntu (unknown [172.20.64.99])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 5FAF0427EFC7;
-	Mon, 30 Nov 2026 11:17:41 +0800 (CST)
-Date: Mon, 30 Nov 2026 11:17:40 +0800
-From: Jelly Jia <Jelly.Jia@cixtech.com>
-To: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
-	sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
-	tglx@kernel.org
-Cc: devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	joakim.zhang@cixtech.com, radu@rendec.net
-Subject: Re: [PATCH v5 0/6] soc: cix: Add the Sky1 AUDSS DMA-350 interrupt
- path
-Message-ID: <awzq1NOY6qxQf+ln@ubuntu>
-References: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B5A606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B5A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FaAPA4Dk
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5ee3a3d281fso6358812e0c.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:18:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796008683; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QsBLsUgVQ2HsugJosuPNJ9FdDPpUUYgtMmzZAreAGB8WJOK+MpCU47cVssXMuj6cDq
+         Zu+waULQ/fd3DFW5wCaWdoS8hI55zJNydhUGrzPdAu/rKV/xkpKToW/PKrCeZdNsFt1d
+         UGDb4bBQIs6IpXAFdMU3gm49dv48dDCxEOHqHlW0N9dXhYjIcWB/kaORz68XMzHp280y
+         Bvk5tj+n15rUIgteEWcd8X+OyUkvG+34ZZ41MXcTsBRaijIA0g7DbRbt3Ecb65gN0WkP
+         OW4xL5Db1BjaqqzacaWYA/qmLc5ldXYtsYvEkzDhEsjZtztogkGi6mEj0IHjbQV7mC8K
+         zxqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+        fh=PYIK65MWM9dyIved8glqqeZYNoFrZDQOdEeroCN3bPw=;
+        b=Z3olWPIpmlstBURzT21RSR7D9a6yB13+t9KHw8lgq8+DlXHP9P5Gwl8uKKdQv43dKm
+         1npL62fxaloY2RyXWevNhJ6EjSKXtOXYFIWtP9xwGK7Zmn4FTK6CHOkDnS6l10wVCWd2
+         XeQtC/9KbzpIfpRcGupYQRh5eNukRMOniMVAB/mSD5KfGcTgsTsljIZb3oRXDNkDeHNG
+         7dfFYIAxnXySgv4hekwK0AcdB0fkLD2I12xtRq9Gwc1TcpYsMEpW3NEkP8Nl5s8R/2Jv
+         fc2fk9v10wXZdnBH8bW7LDEbZGZF7qghCaYDAR0yNDmCkHyJli/8YTRt5/Sp1/S3BsQe
+         J7ig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796008683; x=1796613483; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+        b=FaAPA4DkmmTYBNQA920JJLTr1QTOOAlDN4NHJh/dk1IDiOHBYzp+Vbp0B6AbN5KwhS
+         8+y+tElN/Ej04cxiBXR4R5pNMc3oKTJ0YzTQ0r8H2CUhwStorpE4WbSJPk2QnBcrJMIC
+         6pDBi3hb+vlDQJOtlTZp1KHTttgUgRRtemFlW0X2QqPm+XdAQ3Ang69RqGt9ODeavhD8
+         VhLZZMQLXoddCyJV0b73wJWG5V8tu8cdvxpdgcF5TqZXiFbHKJ5VxMaQMyyqfKRaUNtV
+         JoHaCfF596NpYj6BODjgY/vTvDkFnq5B8eFTFvXtjyLQX0EENV47MmDYBxlUqiYIWckk
+         8htw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796008683; x=1796613483;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JjwFTiwm1U3FFrSkOHmV5xMx0aHrg2utuX2evKTJj2Y=;
+        b=LTbQA09cGqjjSnhX0X2ERaD5qdQXbCkEtgFAyPkg0nOqhKUxANE1vIfsaVOEjH8IZG
+         G22HJyucY4rfs8Ku81KGjjIwIRZYMQhvU8gBSP2ljeWvjvjNQ2VZacf1h04bmRbjTFBh
+         fBEfzorSWTUJ8aiGP76HgV9Tp7gmwUpxP3GV6AlKuBdvISV03mnDG2jzCrkFW3ysmamX
+         A5CGXxgc63t/fA7WwZyRPEXncWb0hklaADDmu071VXqp9jxbnyl2hn/h2ZM68WWI1Xnh
+         oaMxLe1oZ5JZ5V3lsFWQFTMPG61qnPSp3DL1nQ3GHYFYYmGKkhbFu0C038IbTlNlfzqW
+         H1ag==
+X-Forwarded-Encrypted: i=1; AL+hErHL6Um/Hr68T6zGBK7rbPKcEcPqAXay8sLG9TYBtovtNBKNzcEMi2xNP0kMVmJZwmz2CwgnkQCYAVKH54o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/EcOHHjhQd2cnd3R39JMsRYqIOzVE3tw80ZYeQ77wr/TVdEGSg
+	QlqBCWO2tm2cCmR4g6czRttsLYMudq9qNe+9Vgta2f0qvvA0pH+0dcJuE96nCMeJype0Uj7fkr4
+	CbcprJN+1QTVnXdbFss/MBM1TARWrMXer0w==
+X-Gm-Gg: AZFdTZcjKMCOnL4yK2a5aeKC5qwxT0uclDjLvqluEa7FcP4DEfFsUXf//iWsMs+0k2L
+	kPkXCnftxfLz6I0PY/+uxax+H6SeSAKbENZ+M4D6pfebFMlTfRjOD0xJU3pQd3VFvDR9dRilzMk
+	TXfrGQTD6/Rfx/9bqgL6lnm6vgl4J/vLEHzvVhx5kYE3t8npa2PNmLhhvpI99yjoEIiqk8axHll
+	nrNXFmR+CBNAQLN1qlCKNyleMOwedlGVh2vSNlFrboRPxaFA4cUz9hQmeewwbt4GaukD9vzzXx3
+	NUaokuR+lMWTc4oXcUdOChOkrOVAMbE/ReZle/WdNQUSLvn0xZ8xiiYCswyLAGZgdvrXIrHjU72
+	Uh7H97wd/cPH+Sb1JnOVOUL/aQDK4s3sTnDLzEr8OcUuKHJPWPFXQLg==
+X-Received: by 2002:a05:6122:4687:b0:5d0:1207:b693 with SMTP id
+ 71dfb90a1353d-5ee8adf6ba3mr21336186e0c.1.1796008683596; Sun, 29 Nov 2026
+ 19:18:03 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 30 Nov 2026 03:18:03 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,39 +103,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG1PEPF000082E8:EE_|KUXPR06MB8509:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1da9b904-985c-4d4c-a655-08df4e907f48
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|7416014|376014|36860700016|1800799024|23010399003|22082099003|18002099003|921020|10067099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	cRI4RGG/J8b8wPcDDhxE2T7ZNFHBi4iH6eAXwNPRvcRACVql30yJ6Dpv/mKXTA9uyr2rhJIua2vPc+bO/hXYjhz7sAclwprlBzeqfboHmsyPwNG6iHehZn0cJAwVIuEY9MibpKPFHIO+HMxJoZtCjndJygBENKsxXPH50rPsm64BgDxRXePKniqwPEv2V8e3NglTozlcRy2MEGbmFa0hhSa7jCcy89sZAGxCcFzZftKQufWEnmogja2AVK9dZpqXJYrb6Yx5PtsOr6gcVd+thf+yLwZ6eLET7lwmZcQSgWJGZaJ8xHrTnGZMUjlF0v11hJ8tcjd88UOIogcuvGIe8QgoVjeVWcUYqtHVbNt/I6SpobOvE/G7zgYlVdv6VvEFE2CqbWoswRqpVAfdKNCJN9DKovV0KIbfxuQ7VfJzMJjnxTfiYJ7QcgMxFVTNCokvToIrHOf86j/t68wPwg/fV/u6zTZSr7T4mCGGGZdobSecgrkGZLDuF+zdloGPPtvv1suf10ZJT7vm5EN24JmnGk+j6vuemrTbXN5ckk/Tjqsrfh6vCAHfv2De3jl4d9b9jDCbUW6F5WT9ETd/MFlw/bhOgBo8wqHoQH+VV7aqOks4+jAaQ72L01MNH3rO8h92lzzqHn7jm5QW99pRtoWqqBadKmnZzUni06Pz0LqQ8TSd6ed5VNHoc3S6BjCmPw1UbxByFgu5AMsDSmHQB2iNbiDh4dHHe0ntjFYTJp0dnxY6bHEClFzeLKsnaDOLSSrS
-X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(7416014)(376014)(36860700016)(1800799024)(23010399003)(22082099003)(18002099003)(921020)(10067099003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ChiWtK1A2dOXFTlEHMlDkHYWPsOovjuZCLfBAt3jpIUln9D5wJuJLgEJCNO49C18mDCg6HMXRtOMTyhBW3tCaDrAxxDK1mvrKs1pDopMIUckJztoto4WX7tEhU5TOp8Me5SN+Plmh349QkjvoUtFmV+BC8p2AlGOwOXUw5oCj/V3I3nWuC/HT/MEGcFa8T8PTrd+STFyutlPEf53gOyjit5gzm+QpStbIkWRFLCgg23jqb6EoGtEDozNt2MALjL8Cnxtp9WaB6ZN7psXzONmQATijXumfwM732/QCnJ/L9UaDu85+hor3h7b5oWyVv3RcFkWZLxjTSGdw0q20hOB/T6yM2mxLr0B7MTvT+Iy2Ty0/zrvxWg1Geldx+kdAi22K8azhu6GA3YV5PjrJ1LMpm52nSkgqzs4tKUYNzGPFNvWvxFcyMdOf1yzx6cliP9F
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:17:42.3843
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1da9b904-985c-4d4c-a655-08df4e907f48
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SG1PEPF000082E8.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB8509
+From: pocj8ur4in@gmail.com
+Date: Mon, 30 Nov 2026 03:18:03 +0000
+X-Gm-Features: Aa3M54olAdi_EajcBuEKv13zl1eoVdfYXblQMKI4AA6l71oc0iglybsAHUGmG10
+Message-ID: <CAGDrb2WMTPt2Aj30TtUPyWn_VtUaaTmpmphERgdWLY-9zY80NA@mail.gmail.com>
+Subject: [PATCH v4] mm/secretmem: Keep locked memory accounting until inode eviction
+To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>
+Cc: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+A secretmem inode can outlive its original file. An O_PATH descriptor
+opened through /proc/self/fd keeps the inode and its unevictable folios
+alive after the mapping and original descriptor are closed. The file
+release path nevertheless drops the locked-memory charge, allowing the
+same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
 
-Gentle ping on this series.
+Move private-state and locked-memory accounting cleanup to inode eviction,
+after truncating the page cache. Keep secretmem_users active over the same
+lifetime so the hibernation guard covers retained secret pages.
 
-Thanks,
-Jelly
+Initialize private state after creating the secure inode. The filesystem
+root and an inode evicted before state attachment have no private state,
+so skip private cleanup in those cases. Once state is attached, iput()
+handles file-creation failures and releases the user reference on eviction.
+
+Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+---
+Changes in v4:
+  - Restore private-state allocation after secure inode creation.
+  - Explain why inode eviction can encounter a NULL private state.
+
+Link to v3: https://lore-kernel.gnuweeb.org/linux-mm/179586776810.146060.16432032400935006500.c113-v3@gmail.com/
+
+On arm64 QEMU/KVM, an 8 KiB RLIMIT_MEMLOCK allowed the original kernel
+to fault a third 4 KiB secretmem page while O_PATH retained two pages.
+This patch rejected that fault until the last O_PATH reference closed.
+Injected security-init, state-allocation, and file-allocation failures
+returned the expected errors and released attached state at inode eviction.
+The hibernation guard remained active while O_PATH retained the inode.
+W=1 used KCFLAGS=-Wno-error for unrelated GCC 16 warnings; secretmem.c
+had none. KASAN, lockdep, a full hibernation cycle, and long-running
+concurrency were not tested.
+
+ mm/secretmem.c | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/mm/secretmem.c b/mm/secretmem.c
+index b3f79ad56..706ef6e1b 100644
+--- a/mm/secretmem.c
++++ b/mm/secretmem.c
+@@ -189,14 +189,7 @@ static void secretmem_destroy_inode_priv(struct
+inode *inode)
+ 	free_uid(state->user);
+ 	kfree(state);
+ 	inode->i_private = NULL;
+-}
+-
+-static int secretmem_release(struct inode *inode, struct file *file)
+-{
+ 	atomic_dec(&secretmem_users);
+-	secretmem_destroy_inode_priv(inode);
+-
+-	return 0;
+ }
+
+ static int secretmem_mmap_prepare(struct vm_area_desc *desc)
+@@ -216,7 +209,6 @@ bool vma_is_secretmem(struct vm_area_struct *vma)
+ }
+
+ static const struct file_operations secretmem_fops = {
+-	.release	= secretmem_release,
+ 	.mmap_prepare	= secretmem_mmap_prepare,
+ };
+
+@@ -274,6 +266,7 @@ static int secretmem_init_inode_priv(struct inode *inode)
+
+ 	state->user = get_uid(current_user());
+ 	inode->i_private = state;
++	atomic_inc(&secretmem_users);
+ 	return 0;
+ }
+
+@@ -296,7 +289,7 @@ static struct file *secretmem_file_create(unsigned
+long flags)
+ 				 O_RDWR | O_LARGEFILE, &secretmem_fops);
+ 	if (IS_ERR(file)) {
+ 		err = PTR_ERR(file);
+-		goto err_free_priv;
++		goto err_free_inode;
+ 	}
+
+ 	mapping_set_gfp_mask(inode->i_mapping, GFP_USER);
+@@ -309,11 +302,7 @@ static struct file
+*secretmem_file_create(unsigned long flags)
+ 	inode->i_mode |= S_IFREG;
+ 	inode->i_size = 0;
+
+-	atomic_inc(&secretmem_users);
+-
+ 	return file;
+-err_free_priv:
+-	secretmem_destroy_inode_priv(inode);
+ err_free_inode:
+ 	iput(inode);
+ 	return ERR_PTR(err);
+@@ -335,6 +324,20 @@ SYSCALL_DEFINE1(memfd_secret, unsigned int, flags)
+ 	return FD_ADD(flags & O_CLOEXEC, secretmem_file_create(flags));
+ }
+
++static void secretmem_evict_inode(struct inode *inode)
++{
++	truncate_inode_pages_final(&inode->i_data);
++	clear_inode(inode);
++	/* The root has no state; failed setup can call iput() before attachment. */
++	if (inode->i_private)
++		secretmem_destroy_inode_priv(inode);
++}
++
++static const struct super_operations secretmem_super_ops = {
++	.statfs		= simple_statfs,
++	.evict_inode	= secretmem_evict_inode,
++};
++
+ static int secretmem_init_fs_context(struct fs_context *fc)
+ {
+ 	struct pseudo_fs_context *ctx;
+@@ -342,6 +345,7 @@ static int secretmem_init_fs_context(struct fs_context *fc)
+ 	ctx = init_pseudo(fc, SECRETMEM_MAGIC);
+ 	if (!ctx)
+ 		return -ENOMEM;
++	ctx->ops = &secretmem_super_ops;
+
+ 	return 0;
+ }
+-- 
+2.55.0
