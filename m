@@ -1,112 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078013;
-	b=OjLijoTMLSVylMsvL3t4GYu9qrgFSvnHcrpG1xlCW7aUWbAuA5+nAu/Q8H6lQxmmDGB9
-	 k562em93MrjGMc4wQtq296Bfc5upf+v9LOUzG+AgsVDmmcljH4MzkxQ8Gu4O1FuDYWKo6
-	 LnwHPgkyy7QccHVlUCeb3NuwmdBg7im/SCXTlwFnigzmCpte9esVGc9G0sk7E8Gg7jSRv
-	 EnffH2Y0jwqn9KGwGWRVWqCh8yinwDZbFNhVVDs5+PRd/RqwAHtHFwupqpzZl/DkDTCJ+
-	 q/b+8FEDSa7PkNjiUzG5aWUtkWviJZ8Iyxhy2YXsOj9Vri/uSVUC4RK7P1Dn8G5c8Vg==
+	t=1796078025;
+	b=N+fUuqj/K/kRU7cztUKlXitKQidms2yXCOnknqn/Q6XkVeJYvGtbszXscJiW/1ORvEne
+	 VbfV+HOQttxxQLHNkb9E1HxdMYKVjqAIGgIM6NDVqgrt6bLpGjkJwGovOwsbt17VZkqxK
+	 /l9Bz0LY/4Xxeqpl8WL0pq62CK6UquNjtuNkTqC51Khb/nimZDFoK/wYqBbdKs8oHAZw5
+	 VXzghdaXQFpoB+eVwt2dp5GHtynIi9zOoqTGIocyCHjfYGpYhqIoTwTvj6cc3uJzgZYVl
+	 UsIr4dgTatu65F0PsupzloSnBWlERSRkjdJ2pGpjfg8JclvcfWbiN1hUWEkdIsSt9lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078013;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=MqvFTN093f7hbT6/AAng1pu+YkhCaCRHYOHjxqd9NuE=;
-	b=hgj6pKQpZP+KUlF3B9mPMCY2IkSFyOZ2x1nC5RTW/7KZl+BiNqamVb4lAxRCO08hz0zz
-	 GX98tdAtundrofJc9BYFAPwyux6SHYeutMVKn0hz1ozDyqop8r1B/d+uUYPEtQ80qoR/j
-	 I49po0upG1wsG0b5sl4QSfsPkP1EKEJ2MjTF5pOUVhxFtFdTvhzcV8fnraGEVF8xnrP88
-	 BqwsM5BgZYXlI63L8u/b1IzygujPMiSkafE3d8nXgRJyI/4YluKYuh59bCNGQtNfS4SuQ
-	 j5GUDBD/B/3dH+nxDSpJcC1N7mEqEhMemaNDca9ZLaAGX0wE0v7B42SBKQ98+rl/LAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
+	 MIME-Version:Content-Type;
+	bh=4If3ma6DG6s9MkWlTlW4MQOyyK2dWfZehSCIZuiRBJk=;
+	b=fVFyV9QHF9Q7KHQT6Eq3gE752EdiXFs0N07cWl+v9rCX/uvMb6AiJqF7q6rbLD7YXLBn
+	 m6mBrplzqpA8hJPl7JBdqrYt20DF778osFdJvoLaudFVgKRq+LgKLZ6wDy4TyeK0Mkqz0
+	 uUmYZHeFbJpDE1XhM/YqKI8U+4QpUWI93cxPXLEyQm19YqYX+7wxwcyQcU+95vQolHuV0
+	 JBp3c9XV3Aj+xWVzhzFMsrVV3/oPHPWNcKpVQntnmNk71Fka9HuXhP00wKDo7YeQ7AELP
+	 AZlCVKkwEIFNtkiI2iZSyFpOSNsbYJgkaWYZIonnImRZz54To7q77rZy4NGN1U3alyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WcGci8LN;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Pgd4oP/X";
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FB1606A33E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8FB1606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D3B606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D3B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WcGci8LN
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso6768289a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:33:32 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078012; x=1796682812;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MqvFTN093f7hbT6/AAng1pu+YkhCaCRHYOHjxqd9NuE=;
-        b=Pgx+ViEqhrgfvDpfUD7p75vbUdU292fdmZPnkkNzd2J7nvrjdPTjFVteqLisEd7+tM
-         DZQg9XD796UbK5RW5Z4ylCxJIkt4GbhWuq7Y2WnrVukJ4tK0kUzT2eMptEQDTsFkRtrP
-         RjWjj77fnpbzm378DXsx9cDoeIPkhs3goS257kABdZA9oy58dvvQu6QOsiDrq8QkEh5j
-         DoAjKu4HTWsysloEt06CfdP2iibutOGXXJVgciqey7VkJdJkGgaspzqiO8rgbplGp9Kx
-         ayv48IwSno3zukc12uLySHNoZeejhlC8r4YGGGicRuSSvZffoXGUZhNNKnXg/YbkX5NE
-         Lu5g==
-X-Gm-Message-State: APuU4Z8BLImu10gpsnb28MhNr/HyVLTuATO7d4Gyd58WiL1OeuLJke+Y
-	8gO1EjYSCTU3dzMCDyTig7dTanJO1fJ1FuSJTmRztvLP1LxFu5gqaXkkEbT86pDbgT4df81cIja
-	ykphtt3o42l4rxrax7V5QP7YJ+W6sEZtQR7eDzh4yIRqwAcZjgUZuUEEeaQoG6tldTj7mlqiT8m
-	fY3/1XQ3gF1rH1CAZj+PRzGdAwFqe/M9yX54F8Wh/IaK9ESQm52q4aT54W4ER3kF80uyjMkgBuy
-	FaqtsEkQWYF1JlcCafH7Io6
-X-Gm-Gg: AZFdTZdPvqPJCz49zbiudwKzzRuCc3xpV7QtiSBuOg5bQNlt6hOG29Ov8+EUjkTaVEZ
-	q8Z4aaTp7AlWrgbbxjONvPVSVxe3aAXoLKMM2PEgUKuGCRw9v6bR+TL3cwu+msOuPtiZn2yIFJY
-	76orTUk1XK5qaKSLn1D+XxeCR6eDNv2zXlNcDzGu1gjDrq/lRgFf2zui2UiGMk42fnjx5pdDwdq
-	bVE5EigXxRcvcJbYGdsgKHJUwOG0y2e62nE5CIe0uTrIYJL7r6mEGprCdopIgBKv1N1iyTCM1QE
-	CY8gXg7o34TZ72qdHoHVKrJvem+xE8ILhRfnpLwi+G+4kewuNovu9XmllSdfW6wlwk0W7fcnDUz
-	FlxmheISuxefku0+WwVZTSuavEb8R9xjfDZho8hzWttA4ytNxoVdEdiIjj7WaxM4yNULXXxP/Bs
-	KjBeoTxTgD4kppKN5eV3h95eWj2angeWjrPRJ/E35HWVA=
-X-Received: by 2002:a17:90b:4c0b:b0:3b0:a38a:6715 with SMTP id 98e67ed59e1d1-3b41c95dd5emr37294509a91.59.1796078012094;
-        Mon, 30 Nov 2026 14:33:32 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b517bae3b2sm3081324a91.1.2026.11.30.14.33.31
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:33:32 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso10891776eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:33:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Pgd4oP/X
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f146d5607aso83505ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796078010; x=1796682810; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=google.com; s=20260707; t=1796078025; x=1796682825; darn=vger.kernel.org;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4If3ma6DG6s9MkWlTlW4MQOyyK2dWfZehSCIZuiRBJk=;
+        b=Pgd4oP/X9ECeZCYruUdpUnjWBdcBGutdqoKPAiX1ZJ8Z7wJmUgBoKVT4p7P9Ti1ZDt
+         MopoIVp7JROiZN3cWDbYoWFdo5cISydL1k7zRr653u/FTHOcwmFZDY8CgT+KAT2GkB9n
+         mDcnkvmqCJYT04zHUA1TwczViJ1P8+1xDm0cWsj+VeSfh11RIb+cx5vnINYWV/emI6/G
+         ILnTQGxs3b9ax/WD1uKgKNme7i/bfPhvdpVFWoevgwL0CGmGqgoxpF4v2+oYL09ZoMfa
+         5okvvB+NtoqZYYqRTWIVP4u1gY1MXk5tByUJFTRFAxVx3907R04uvfBNOmf3FjNzSocI
+         KjXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796078025; x=1796682825;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MqvFTN093f7hbT6/AAng1pu+YkhCaCRHYOHjxqd9NuE=;
-        b=WcGci8LNGHXdxH/X6XWqO/vjfHeIeCbuLTzhL9TQkroqP+C3u9SYwGaa+vXyKFnD3v
-         yFYZ2O0zDdQZ2NLj8m3yuEq4g44A0ORsay5Pkim4Tv4WnqaakUIX4g5CqO5fM2P6W4+g
-         kuD1m4XMjOi5TAiD8Gyp+32yVBv22Ig9Qni5A=
-X-Received: by 2002:a05:693c:88cd:20b0:386:a16d:1bce with SMTP id 5a478bee46e88-386a16d1cb0mr27130971eec.36.1796078010244;
-        Mon, 30 Nov 2026 14:33:30 -0800 (PST)
-X-Received: by 2002:a05:693c:88cd:20b0:386:a16d:1bce with SMTP id 5a478bee46e88-386a16d1cb0mr27130935eec.36.1796078009402;
-        Mon, 30 Nov 2026 14:33:29 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566fdce48sm110023215eec.14.2026.11.30.14.33.28
+        bh=4If3ma6DG6s9MkWlTlW4MQOyyK2dWfZehSCIZuiRBJk=;
+        b=eR1e7o6+I+YyfnVbJGWvqgNsfK8jImhEt1hHFMmLCUQo5F/PtWX0Tf2+5qDeXje3l+
+         TptpW7CeGoH2J/UO9wHE7qaoDjgEhWd58OR7IOkcm3brnP6H8ZmFcxKwzwG8UtbSJA2U
+         gCtSzrHG+fovzdvsEnuTdzrksWaA/oI3TdNSxIykNOLNd/NITi4d+GyXgFWkjHzE5lNy
+         MuOCzdXGPubEo3ZkwWWpMdtEI6NW6RXR+GNfBgZUTecf6or7tIfis6WzgyIV0Nx25ltU
+         UbR1An3BNAoeEWJNX7yxWmcmoOCBEjYfsb12l5DkrskZVSBEuNX5hPYMY7r1rkxUEoVI
+         F7vw==
+X-Forwarded-Encrypted: i=1; AL+hErFdO1jF98GL4kTcpKyK8bTbyk+Xp+MXAfBuzGgRlPToQeySP1o616pHnElwjVRq3djXfIsH2/Q/y1E04+U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+RzGRhGksKukBcjTN3hUcNhnC/PN/RPA0YUmvumUkXSqoIGrSp
+	L8U+gXQprcxNEC5tGNOTsB72Hm5SRoswTPmkOAP545eNW+dreQhk48TI0c2fSWk2FA==
+X-Gm-Gg: AZFdTZf3/zEcsaF69lgi4hEmNQ0qlZZUdgvWi0n8a5Rfz3tnHM8cTSSn1wlPIRccUK6
+	1dgXUc4r55Ce/+dhI2dkn30CAqcn4Q3kEL3MxvPkk0AcI+HxJWCm2e22Ysh1ES1uyWXEXc/GS95
+	3JcnelQ0jqsJHet290fdS8gv5BQ67aQvKvhy31w3lYVAGSn+kL155jt1rVNJEB78UdioLV8qjxs
+	prQGE+Ekb22YMOGDp++j1WFFYSeJJnkLC5uxOlRbhOe8/MDsiziC75+i9bKURnhIDgZGIX7Kk8h
+	/84UlyURy6drEwFbB/lPHgKW0mkNuRUwHVBSj+M+pqJ6QjRV26hb1B88qz6X8UnVQxWOxS3weAM
+	3ktx8T0o/L7m8WajtCRUIUS6Leu2reC0SNXbduu7wzAdDx0A2FxrfhYUoniJNS+VQg0zbbcep5b
+	XezbPgjijKoqrIPrSQ0LRG6mOg7Ypu9Dap4OKMJQxfJ8pdYpCvKrJ5MAkvHwCM/vVLLjhq27jC0
+	ylaP3PMj+GTbSHQeITRgbQypREn9issn8E7kYdGORoAy0oM5wqDe3zJ+RpGE/TlvIh8s+NylY4+
+	4ywtUToOScgROMC82qAby/TsBHN0oA1xn0oBMaVzQBTU3WELo7jn26yx/0acqNRbswsOfjwK5Pi
+	3Zjls35uIhsn+raat8w5bwidoKxbb0khZiSpq7GgdRiCn6DI8V0icVnLxP6wlb+g49N0712NuMQ
+	mrhmQPT/Xm4/MlRKPPXJI8CwssBim2RKxkhY5v27YCSoH4jsAiRj9c8MzDU3/ztGnC
+X-Received: by 2002:a17:903:1905:b0:2e2:dfb8:8184 with SMTP id d9443c01a7336-2f0665a6717mr31007135ad.11.1796078024149;
+        Mon, 30 Nov 2026 14:33:44 -0800 (PST)
+Received: from [2a00:79e0:2eb4:9:c2f7:c5b4:c05:2e42] ([2a00:79e0:2eb4:9:c2f7:c5b4:c05:2e42])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b6fe711sm24902995a91.1.2026.11.30.14.33.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:33:28 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: linux-kernel@vger.kernel.org
-Cc: Yuval Raviv <yuval.raviv@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-hwmon@vger.kernel.org (open list:HARDWARE MONITORING),
-	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
-	bcm-kernel-feedback-list@broadcom.com
-Subject: [PATCH 2/2] hwmon: ina2xx: add support for TI INA236 power monitor
-Date: Mon, 30 Nov 2026 14:33:10 -0800
-Message-Id: <20261130223310.2979752-3-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130223310.2979752-1-florian.fainelli@broadcom.com>
-References: <20261130223310.2979752-1-florian.fainelli@broadcom.com>
+        Mon, 30 Nov 2026 14:33:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:33:42 -0800 (PST)
+From: David Rientjes <rientjes@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+    "David Hildenbrand (Arm)" <david@kernel.org>, 
+    Vlastimil Babka <vbabka@kernel.org>
+cc: Christoph Lameter <cl@gentwo.org>, 
+    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+    Sarthak Sharma <sarthak.sharma@arm.com>, 
+    Johannes Weiner <hannes@cmpxchg.org>, 
+    Suren Baghdasaryan <surenb@google.com>, 
+    Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+    Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+    Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [patch resend 0/2] mm: kunit: complete the 2009 mm test suite
+ trifecta
+In-Reply-To: <1a4f2c62-5e7d-e8db-792c-94da59486b35@google.com>
+Message-ID: <5f42d36f-f691-4186-7fcb-2241941a5bf6@google.com>
+References: <1a4f2c62-5e7d-e8db-792c-94da59486b35@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,77 +108,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=US-ASCII
 
-From: Yuval Raviv <yuval.raviv@broadcom.com>
+On Sat, 28 Nov 2026, David Rientjes wrote:
 
-The INA236 shares the same electrical characteristics as the already
-supported INA232 (calibration value, shunt/bus-voltage/power LSBs,
-alert support, update interval), so it reuses that configuration
-verbatim. Add it to the chip enum, config table, I2C device ID table
-and OF match table.
+> Follow-up to "mm: vmstat_kunit: add synthetic benchmark for mm stats"
+> staged in mm-unstable.
+> 
+> These are two additional tests from 2009 that we've been carrying
+> internally since then.  They were converted to use KUnit just like the
+> vmstat variant.
 
-Signed-off-by: Yuval Raviv <yuval.raviv@broadcom.com>
-[florian: forward porting, commit message, comments]
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
----
- drivers/hwmon/ina2xx.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Sorry, this resend series is obsoleted in favor of the v2, please see 
+https://lore.kernel.org/lkml/20261129212551.1812084-1-rientjes@google.com/
 
-diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
-index aa5b39a87622..82598d3fac90 100644
---- a/drivers/hwmon/ina2xx.c
-+++ b/drivers/hwmon/ina2xx.c
-@@ -126,6 +126,7 @@ enum ina2xx_ids {
- 	ina226,
- 	ina232,
- 	ina234,
-+	ina236,
- 	ina260,
- 	sy24655
- };
-@@ -225,6 +226,21 @@ static const struct ina2xx_config ina2xx_config[] = {
- 		.current_shift = 0,
- 		.has_update_interval = true,
- 	},
-+	[ina236] = {
-+		/* same electrical characteristics as ina232 */
-+		.config_default = INA226_CONFIG_DEFAULT,
-+		.calibration_value = 2048,
-+		.shunt_div = 400,
-+		.shunt_voltage_shift = 0,
-+		.bus_voltage_shift = 0,
-+		.bus_voltage_lsb = 1600,
-+		.power_lsb_factor = 32,
-+		.has_alerts = true,
-+		.has_ishunt = false,
-+		.has_power_average = false,
-+		.current_shift = 0,
-+		.has_update_interval = true,
-+	},
- 	[ina260] = {
- 		.config_default = INA260_CONFIG_DEFAULT,
- 		.shunt_div = 400,
-@@ -1140,6 +1156,7 @@ static const struct i2c_device_id ina2xx_id[] = {
- 	{ .name = "ina231", .driver_data = ina226 },
- 	{ .name = "ina232", .driver_data = ina232 },
- 	{ .name = "ina234", .driver_data = ina234 },
-+	{ .name = "ina236", .driver_data = ina236 },
- 	{ .name = "ina260", .driver_data = ina260 },
- 	{ .name = "sy24655", .driver_data = sy24655 },
- 	{ }
-@@ -1179,6 +1196,10 @@ static const struct of_device_id __maybe_unused ina2xx_of_match[] = {
- 		.compatible = "ti,ina234",
- 		.data = (void *)ina234
- 	},
-+	{
-+		.compatible = "ti,ina236",
-+		.data = (void *)ina236
-+	},
- 	{
- 		.compatible = "ti,ina260",
- 		.data = (void *)ina260
--- 
-2.34.1
+Sorry for the noise.
 
+> ---
+> Resending with email threading.
+> 
+>  MAINTAINERS                 |    2 
+>  mm/Kconfig                  |   26 ++++++
+>  mm/Makefile                 |    2 
+>  mm/tests/page_alloc_kunit.c |  490 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  mm/tests/slab_kunit.c       |  614 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  5 files changed, 1134 insertions(+)
+> 
