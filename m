@@ -1,52 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041276;
-	b=lUS+cg7X/C7IA/cNrqpbM06Ot4NjZECDZq06v+0IQlLWN1cGZKYhPOb3xbkkskLwF1qK
-	 vb43Sagy0k5H6YS1hgoWclxG25PrNkpR0lUoAacML5k5mcyb8JZ3/ODEAeqjmLSmx0mxB
-	 FbNwR06ZMsVXwZYXw9v+3u8eNOkIOld7Ot99RmKj30Finwe4UD4JKzimUl+5v1a7cpp2Y
-	 kA4Ywmn6OhW7uGYsu1rrIDAIAHuG8mOK9cgSZwdQbeZ+soaR+G5+sa9y7tUnG9HphqlJn
-	 h3YFqpeV3ORcIgYrRyjeblQ+JP0I+Aye7vTqrbp5i7V+78jVC0+C4XFXbG+JWDdHBMA==
+	t=1796041348;
+	b=QmtOkmyq23IyH04TgR3w25i+JLSwdP1/sYuovStD3Td1dD8zBP38Q0uZCD0OreKtD0yo
+	 3/wBCbjMglHAvXOkEr7RfFNwfn2RSUMMgGRor2KeODihguOU6s1Me+g6zAbtJvvbbM8Wq
+	 i7zU06Pyy83tw1E0QxeOTg/QSWHYFbC6SFO/wOHTwSoVT0R6rJXRiUwSPVD3loTAFSjjt
+	 8ja4y40HDFlLJ1PhcB8aenAInCeSIdS6dEEtYiMJe7ZVErDVtJIA4PswBMXhBYAWk+vi4
+	 FP/MffoNjZU9ZtmmD+83IAtr2LKBRt298mlexnHFU9M1agnlAhiSWfSKCEK61PmtwuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041276;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=40k8x5dOe1GaVCWx2Arz1yt8p89FfaRS0fuzTypMT7A=;
-	b=LBmGEpXqXI6fdk8pcRQ3SeOPTuFHo0UoBHjdnX/wn+JEnXh0ajPOwMHs8IgXxsW+KMEF
-	 lXOB859zyTarbaWnPZ0Tz0bLiCORP6u8+lI7hcH4WxJ3lWufDe0BPytfGjLiekE83rss2
-	 ZKDDho1EX79CMnJgaFp4xkEF8lRlMjBg1/Uht3vNmCV3t6W3JtWQq5uqFe3kDkwdJAtDF
-	 OkRScZ7KqGivdDaL+tsORykeaXgOJMRvZrqJTzYd8mgx+DdS53T6kPqCqtsHxSdNsdEhI
-	 1Cin3NqPyhgSvkmJeTskuHiUc6Q1jkcBxmTljjV5qFPvLZkofYSHS1YWYHwEpvBH9Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041348;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=SjLxnGfirGJlI7O7qgvUKJ+FILt9SPmf/toacNCXn24=;
+	b=gqhFqsPeLbVO10ChOH+ZB9f+AceNacKpwQ/lMII6bb3efCF9klHfiqfwja4WTrIPPUXx
+	 Nf9HoSc5nalkg60WDYtOGoXgAJfTFQ4SViRIkSDuoAUnn9gZhH5g5dBP8JxXCecbLfDK8
+	 DgRmU0M/JHnLWtpv2dbJ9t6+1p8p1GxosHWx8pm0D7UM+Va6+yIofL+QdthUqCYxbkx2L
+	 X6k3Nx8inytsnJRNMQ2JK0Xeh/lmmfHoftW8Gw1OOPjDvXZje7g1f3N0jY7xP313L6z96
+	 XzksNtOJcvKu4S3c5Qm8m9Mf0gZF54Q9ENpjItU7n5E8XS0DI1S9zS8+xoVdPiPEiZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4943606A32C;
-	Mon, 30 Nov 2026 12:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4943606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8CxyLU4ag1rvkgkAA--.8736S3;
-	Mon, 30 Nov 2026 20:21:12 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxg8w1ag1rCEc4AA--.17830S2;
-	Mon, 30 Nov 2026 20:21:10 +0800 (CST)
-Subject: Re: [PATCH bpf-next v1] riscv, bpf: Remove invoke_bpf_mod_ret in code
- comment
-To: Pu Lehui <pulehui@huawei.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Puranjay Mohan <puranjay@kernel.org>
-Cc: linux-riscv@lists.infradead.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130090000.2848-1-yangtiezhu@loongson.cn>
- <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
-Date: Mon, 30 Nov 2026 20:21:08 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 282D5606A31C;
+	Mon, 30 Nov 2026 12:22:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282D5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=SjLxnGfirG
+	JlI7O7qgvUKJ+FILt9SPmf/toacNCXn24=; b=r+vHRUfpmQlxVcG+u/CHBPEvJU
+	DcFiWvafOhGur/DODSJzJd89UblQQE10z2Xwm9MXghz3A4oVu3kk7bqCWh74uCNV
+	+2m6kM/ZfFHv4gqBvkV++NzCRMcsAjWPYYZSwS/2UbtkTXwu4HEfedFDmSWYkxE6
+	6iBwuQbE8Z+u8rmms=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGagB2ag1r8jJpAg--.54497S2;
+	Mon, 30 Nov 2026 20:22:15 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: opticon: fix use-after-free in write completion
+Date: Mon, 30 Nov 2026 20:22:13 +0800
+Message-Id: <20261130122213.11578-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,91 +58,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxg8w1ag1rCEc4AA--.17830S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxCF48Ary8GF48Zw4kuF48AFc_yoW5Gw4rpr
-	WrJF4fArWq9rnYqFyIqa18XFy7Jr1qg3ZrGry8KFWrAanFqryjqr1Sqa1Y9FW5Ar4FyF40
-	vrWUKwn8u3WkZFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUU9Sb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
-	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
-	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C2
-	67AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI
-	8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWU
-	CwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBI
-	daVFxhVjvjDU0xZFpf9x07jYSoJUUUUU=
+X-CM-TRANSID:BrQMCkBGagB2ag1r8jJpAg--.54497S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF1xJFyfZryDGr17CrWxJFb_yoW8KFW7pF
+	W3KFWqkFyDtr1ak3Z8Aw4fZF1ruwsrJFy7Cr92g34Yvr1aqw1FyFy0q3s0kFZ8GF92yFZI
+	qw1qq3yUGa45KFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0bzstUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9q2nwAAst
 
-On 11/30/26 7:56 PM, Pu Lehui wrote:
-> 
-> 
-> On 2026/11/30 17:00, Tiezhu Yang wrote:
->> There is no function invoke_bpf_mod_ret(), remove it in the code comment
->> to reflect the reality.
->>
->> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
->> ---
->> I guess this is a copy-paste issue from other architectures,
->> because there was already no invoke_bpf_mod_ret() in the initial
->> commit 49b5e77ae3e2 ("riscv, bpf: Add bpf trampoline support for RV64"):
->>
->> $ grep -rn "branches saved in invoke_bpf_mod_ret with" .
->> ./arch/x86/net/bpf_jit_comp.c:4552:        /* Update the branches 
->> saved in invoke_bpf_mod_ret with the
->> ./arch/arm64/net/bpf_jit_comp.c:3524:    /* update the branches saved 
->> in invoke_bpf_mod_ret with cbnz */
->> ./arch/powerpc/net/bpf_jit_comp.c:1150:    /* Update branches saved in 
->> invoke_bpf_mod_ret with address of do_fexit */
->> ./arch/riscv/net/bpf_jit_comp64.c:1300:    /* update branches saved in 
->> invoke_bpf_mod_ret with bnez */
->>
->>   arch/riscv/net/bpf_jit_comp64.c | 2 +-
->>   1 file changed, 1 insertion(+), 1 deletion(-)
->>
->> diff --git a/arch/riscv/net/bpf_jit_comp64.c 
->> b/arch/riscv/net/bpf_jit_comp64.c
->> index a7a7d2f9da85..fb58524cd095 100644
->> --- a/arch/riscv/net/bpf_jit_comp64.c
->> +++ b/arch/riscv/net/bpf_jit_comp64.c
->> @@ -1297,7 +1297,7 @@ static int __arch_prepare_bpf_trampoline(struct 
->> bpf_tramp_image *im,
->>           emit_sd(RV_REG_FP, -(retval_off - 8), regmap[BPF_REG_0], ctx);
->>       }
->> -    /* update branches saved in invoke_bpf_mod_ret with bnez */
-> 
-> I think this is a bit vague. How about:
-> /* patch fmod_ret nops with bnez to skip orig_call */
-> 
->> +    /* update branches with bnez */
->>       for (i = 0; ctx->insns && i < fmod_ret->nr_nodes; i++) {
->>           offset = ninsns_rvoff(ctx->ninsns - branches_off[i]);
->>           insn = rv_bne(RV_REG_T1, RV_REG_ZERO, offset >> 1);
+The write URBs are anchored in a per-port anchor that is embedded in
+the driver's private data, but the anchor is never drained when the
+port is removed.
 
-The reason I wrote
-/* update branches with bnez */
-is to keep it symmetric with the earlier comment
-/* update branch with beqz */
-in invoke_bpf_prog(), and also consistent with the LoongArch
-BPF JIT implementation (arch/loongarch/net/bpf_jit.c), which
-uses the exact same phrasing in both places.
+The close callback does kill the anchored URBs, but it runs before the
+line discipline is released: tty_release() calls ->close() before
+tty_ldisc_release(), and some line disciplines (e.g. ppp) call
+tty->ops->write() directly from their transmit path.  A write
+submitted after the close callback has drained the anchor will
+therefore remain in flight until the port is removed, where the
+deferred giveback of the URB accesses the already freed private data:
 
-Also, branches_off[] is populated right above this loop with
-the comment /* nop reserved for conditional jump */, so the
-context is quite close and clear here.
+    BUG: KASAN: slab-use-after-free in usb_anchor_suspend_wakeups
+    Write of size 4 at addr ...
+    ...
+    usb_anchor_suspend_wakeups
+    __usb_hcd_giveback_urb
+    ...
+    Freed by task 11:
+    ...
+    usb_serial_device_remove
+    ...
+    kfree
 
-I am fine with either way, let's see what Björn and Puranjay
-think, and I can send a v2 if the more descriptive comment is
-preferred.
+Fix this by killing any anchored URBs in port_remove() before freeing
+the private data, as is already done by the garmin_gps driver.  The
+completion handler also queues the port work, which
+usb_serial_disconnect() cancelled before removing the port, so cancel
+the work again before returning.
 
-Thanks,
-Tiezhu
+Fixes: e6421583953f ("USB: serial: opticon: stop all I/O on close()")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+v2:
+- Cancel the port work queued by the completion handler: it is
+  queued after usb_serial_disconnect() cancelled it and could
+  otherwise outlive the port.
+
+ drivers/usb/serial/opticon.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/usb/serial/opticon.c b/drivers/usb/serial/opticon.c
+index 152dfc901cd8..3477faff1e24 100644
+--- a/drivers/usb/serial/opticon.c
++++ b/drivers/usb/serial/opticon.c
+@@ -368,6 +368,12 @@ static void opticon_port_remove(struct usb_serial_port *port)
+ {
+ 	struct opticon_private *priv = usb_get_serial_port_data(port);
+ 
++	usb_kill_anchored_urbs(&priv->anchor);
++	/*
++	 * Killing the anchored URBs may have run the completion handler,
++	 * which queues the port work after usb_serial_disconnect() cancelled it.
++	 */
++	cancel_work_sync(&port->work);
+ 	kfree(priv);
+ }
+ 
+-- 
+2.34.1
 
