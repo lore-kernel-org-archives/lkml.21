@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006649;
-	b=ETtp3HP3Yt1MXq6tF6fL2ChNmzV7N0iZewMz4+mF0ruB/gzkgDfGBYdj59iuikjImDGg
-	 /GGdey1cVOqDBM3UF304ycS8ehz86zR2s1CmS/6vXhzTc+eaSXKbGWKuU8z4jk9TDquQd
-	 4BPX0Pg3eMLF/7Y/pihgmPGQ5bBTA+UME4EK+rEYvyCOhb5I/n/+rLvR1vP/AF2fkDuzU
-	 3cBpUK4QP28vPy7lxNN8WqSYbQKzU7BlJVFK6mE75wEytWTI+BuzyP0pRe3rFEQodDp4y
-	 K/Z/K4vlfZ9Fem++BBS7Ke45r28jUbUMX21eMDOvz4oFIcNynWZO7QCNWibOzoyd/YQ==
+	t=1796006655;
+	b=Jv67ZSZAxk1mpydtHnEgOJxdVOIQXQ9B+6bzB5x8QZ2df9s1t07DyqxJVMw7vTqvQkbn
+	 1xawqN3XFE+3qCXtmSFs+q8S69QgpaLC8/FSTEDclm+/FWl4q2G3GLUyL8fq/QnKPRH62
+	 IjJEZasSU/pFRsOt1dVKYDmAwAJgiweunJoBZzxi0jIKzXI7shRxO6+Y2w5GhYmF3FtHQ
+	 UZMq6tGBUe3SSZTXjv3/XYXx3p0VgeO4nl4YTvM8tW4T19vrQ9QDVBbVZSVTPerg7ilQ1
+	 yjAbdQ6RHyVp8tDJ/ZwmcxAD7LEf6oor/QLT7X1rxR0lKdvD1Dfxr9R2RPOglF4XaFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006649;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GhnGbtNPCt2aSFqIPPVa+LuCV1CQQ75akMXiTPHLpOE=;
-	b=HJUqG/UiyKBds+/GPYDMF3GRDj+iwKA9Iih8fZgYwUxUszwsCb56Z6PLoMHEz5R+cXbQ
-	 sewxvi4XmZx0B4ftZeJlv3JAakVq68Z+X2OEgzy8ki1JegyFHO6W+t2nNSK5C4ZQ9XK9l
-	 8BQ3vzJ+R3z2TH3VntsgvBgaSGFfIcLf6BPdR7yZ4L8YMRRhuctHqIvWvH1vVE8nmxVRJ
-	 QEPEPfbxm16q85iaLg4tM2L9dC2+YzuK9ShjktIQZhRnC6QWByFX3oyFZ4TxnRR7BpYfI
-	 8HHe4rm++xLhCXFTwPaehAiOK2Dgb1+bvhI6h5FLqa1Oub7WyB3351wL1On2sjl4gDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006655;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=9A+4xJP05rD0I+YhGVxO5QhCVJ8ysctC3azAV5HkWSI=;
+	b=nk/jf67pErPyYtdaMYbwCfO2IhINHz5ppXithvp/8bpc8ElUeGEBbdXoSuiaM+X4xxMD
+	 ELytHiDr80xz4ABpjbMaSW+MsA8YW7GbXsexUddA4SuMhZcSKrbsPUoJMGAO+mVqcApDv
+	 /ZVr5mefzZYR4ijMTBPW80x4E1oWMZ1Xkcqo9346ba6QmVYaN34HpUQ1qs2oH47bazUhC
+	 vZ4kRbHWqOFWLFhG68v6rIXP99TZDT3Jh2ewCXsN0eDvSNp0IHfRXSXj4Szi8/QL3QDPV
+	 uLBBKI6dn9Owd1AddFTGT8DoRgDy0wpyMNRz2NGhLwc8tutpVJG1XBl7WUSyKc2JvLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EKmrKy14;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=k92xDClv;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E709606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E709606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41317606A31C;
+	Mon, 30 Nov 2026 02:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41317606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EKmrKy14
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f20c3aaa5so831897085a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:44:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796006648; x=1796611448; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GhnGbtNPCt2aSFqIPPVa+LuCV1CQQ75akMXiTPHLpOE=;
-        b=EKmrKy14/36fOSfpsO4CrE+/1rZLf5PiB2rGdyL1oBgnbZQn12cudzw503BzWYEGwX
-         ld9WVwSMSkoI6Y+1+qcMjO78PmU6KlYDwi81XacMda0ieEMl7RNdvk3oRv5xhpq4ZWg6
-         ZsFuTDxDc2VsC7yAqJ8aA6gkHiSpE2t/ZUIgw5wpAIwWTwzh9AitPqeprl4hGDlUWCv3
-         osCxbk3yXGR4tz58HAPEadbnRnLkzZ0autJlnMakjYF61td0nzswDwZdO0F6r9UEgPQw
-         S+bO5XGUifikhZbcj/fRWbjF9J/fL5bKJaV8SNA+FW8y7k9xmQ7QDqqicOfoQWf8ZCuJ
-         TM/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796006648; x=1796611448;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GhnGbtNPCt2aSFqIPPVa+LuCV1CQQ75akMXiTPHLpOE=;
-        b=X93Yuzxz3yH+6Fkkp17kikBFLcrPcfuM+G4dBghKHe0fgRA7+NCbLJL9mmc6iIXs8p
-         y39YttXWIn/Csu7s9DASTBQcLOnqB3ylfuz5Tkjj/ya0gZnvxKiWf4hRDdrbb1ZD3rUc
-         WXUjMhwnQEC+LBeizIt2RNgi1bU6VYJrqjH0jYT1vQNJe9uOrxZ/MRi0ftw8P/0fv0m6
-         MU87flCd1IWK1e2iIffBGSX5y36SMGt2xwXV0tr0qiswXoorUCeRYFIMQBo2L62NExbP
-         0+5zwNcDoC8l/k1SaZNcAZcv/tOq9hHHYgNKEzgFU/q8xGKdZikuFK58F+6Daw63RM3b
-         PBTw==
-X-Forwarded-Encrypted: i=1; AL+hErGnHZ6/GupTIw97myQXvXAwC428I6fdofhEzOGGGgJ79RPTK7jiiHoaftZH7QVxuZmRohIPtIF7dapEcaA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mJjnjJbH6Tge+urO/tk2PqN/UW8tDr9ZIcyVgnc5oiu3UA1Gz
-	iCdVJW9g+QhdqZe7c082IvUfaAI6NRJJC+GZTVzVgGMOeYDCWl714lpV
-X-Gm-Gg: AZFdTZdq3x+BQR++h2kPbAaImYVb4koW5+N2AOyEIpvKrGq7rhoJb7KCpSLHHseg2l9
-	gYY7RKTV2oNMJGQqIzJZmZnrBPmDbt/SI9djc+g9s1NDalAy6YdYK5DGbfRqEzyhkKYjfBqESaK
-	JzXCRDqfgL3+jE71qf1KT383J1XP8O4S4P2fqh+Ge5hVufnm7CCIWhrESu8JRKN0HMFdByea/wm
-	eJg9FNPhPdFJ3r1NswMItY3aYonBnEmYSCZaTbG60yBAGiGbIlYeEn9Jh756+peszg0bhMHVWYZ
-	4uXB30y8ZOBkNMUobg0eg6KZism5klhAdNnkh2yWwjacYajh7hDqhfFWil3PpFDH8FA7Md4U2w6
-	7HvvWyog/qAF/VJlD0SFAX6Ly9X5czkeDTtTLbTC+eD/VfmJfAtCxOCt+bgJXd1/FJnxZJ45rtS
-	np3sFlEKTYWunjQJnBNsXQm6F902tyjjhHgqIDLI3ZnsR/4+lgK3EwVJOf8PJPWqCtrJgMXE7tL
-	z5mzdu3AG6BkmMBkEKVMx1iKjyMB1WKTQN2t++lIqtsJ4RT0wu1JKpSs24gb5LX6i6xUgbeez4m
-	CMDhcRTIEq2fafvAWSxxclUkrl0G0w==
-X-Received: by 2002:a05:620a:468e:b0:949:6ece:8ae8 with SMTP id af79cd13be357-949bab7df0bmr6202524985a.71.1796006648457;
-        Sun, 29 Nov 2026 18:44:08 -0800 (PST)
-Received: from itsalwaysthefirewall ([2603:6010:6500:1713::1718])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40ea12sm2445039385a.35.2026.11.29.18.44.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 18:44:08 -0800 (PST)
-From: Jarod Anders <janders7762@gmail.com>
-To: Maulik Shah <maulik.shah@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jarod Anders <janders7762@gmail.com>
-Subject: Re: [PATCH v2 2/2] soc: qcom: rpmh-rsc: Skip read requests on unsupported platforms
-Date: Sun, 29 Nov 2026 21:43:45 -0500
-Message-ID: <20261130024345.492037-1-janders7762@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260911-rsc_read-v2-2-98675c248278@oss.qualcomm.com>
-References: <20260911-rsc_read-v2-2-98675c248278@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=k92xDClv
+Received: from killaraus.ideasonboard.com (sp49-96-232-4.msc.dcmisp.ne.jp [49.96.232.4])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3C60573E;
+	Mon, 30 Nov 2026 03:41:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796006496;
+	bh=VEY2mxca5UGTWSchuYsDf3MoIeItO80SB7fg4DEtrjo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=k92xDClvMjUAgxDPN7kVYnHUrxJfRdxL8gzrt29ggZjHv0FM3t+ouQd5wDsRLyjRU
+	 7029hQkGpXOdXc9xv1sMxnhwFhZArrdqrh2LHGK7D7X1ZXIoWvzYc2SDXuZeVzC4So
+	 VBr+Nif8yzzZxscanazQogzs/a7+9nR4wMEfFpik=
+Date: Mon, 30 Nov 2026 11:44:07 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 02/18] media: sony-starvis2: Reorder link frequencies
+ to remove lookup
+Message-ID: <20261130024407.GC4286@killaraus.ideasonboard.com>
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-2-b33a1332fdfc@raspberrypi.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,31 +69,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261029-media-starvis2-v7-2-b33a1332fdfc@raspberrypi.com>
 
-On Fri, Sep 11, 2026 at 02:38:14PM +0530, Maulik Shah wrote:
-> Skip issuing read commands on sm8150 and sc8180x platforms. For such
-> platforms return success to the caller with the resource level at zero
-> to avoid the caller taking any action on error code.
+On Thu, Oct 29, 2026 at 02:18:23PM +0000, Dave Stevenson wrote:
+> link_freqs_reg_value is table that just reverses the order of the
+> link frequency enum.
+> 
+> Reverse the order of the link frequencies so that the table is
+> redundant, and remove it.
+> 
+> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> ---
+>  drivers/media/i2c/sony-starvis2.c | 31 ++++++++++---------------------
+>  1 file changed, 10 insertions(+), 21 deletions(-)
+> 
+> diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> index e62cde583324..134fececac5c 100644
+> --- a/drivers/media/i2c/sony-starvis2.c
+> +++ b/drivers/media/i2c/sony-starvis2.c
+> @@ -187,25 +187,14 @@ enum starvis2_lanemode {
+>  
+>  /* Link frequency setup (DDR: lane rate = 2 x link freq) */
+>  enum {
+> -	STARVIS2_LINK_FREQ_297MHZ,
+> -	STARVIS2_LINK_FREQ_360MHZ,
+> -	STARVIS2_LINK_FREQ_445MHZ,
+> -	STARVIS2_LINK_FREQ_594MHZ,
+> -	STARVIS2_LINK_FREQ_720MHZ,
+> -	STARVIS2_LINK_FREQ_891MHZ,
+> -	STARVIS2_LINK_FREQ_1039MHZ,
+> -	STARVIS2_LINK_FREQ_1188MHZ,
+> -};
+> -
+> -static const u8 link_freqs_reg_value[] = {
+> -	[STARVIS2_LINK_FREQ_297MHZ]  = 0x07,
+> -	[STARVIS2_LINK_FREQ_360MHZ]  = 0x06,
+> -	[STARVIS2_LINK_FREQ_445MHZ]  = 0x05,
+> -	[STARVIS2_LINK_FREQ_594MHZ]  = 0x04,
+> -	[STARVIS2_LINK_FREQ_720MHZ]  = 0x03,
+> -	[STARVIS2_LINK_FREQ_891MHZ]  = 0x02,
+> -	[STARVIS2_LINK_FREQ_1039MHZ] = 0x01,
+> -	[STARVIS2_LINK_FREQ_1188MHZ] = 0x00,
+> +	STARVIS2_LINK_FREQ_1188MHZ = 0x00,
+> +	STARVIS2_LINK_FREQ_1039MHZ = 0x01,
+> +	STARVIS2_LINK_FREQ_891MHZ = 0x02,
+> +	STARVIS2_LINK_FREQ_720MHZ = 0x03,
+> +	STARVIS2_LINK_FREQ_594MHZ = 0x04,
+> +	STARVIS2_LINK_FREQ_445MHZ = 0x05,
+> +	STARVIS2_LINK_FREQ_360MHZ = 0x06,
+> +	STARVIS2_LINK_FREQ_297MHZ = 0x07,
+>  };
+>  
+>  static const u64 link_freqs[] = {
+> @@ -914,7 +903,7 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+>  	cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
+>  		  &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL,
+> -		  link_freqs_reg_value[__ffs(starvis2->link_freq_bitmap)],
+> +		  __fls(starvis2->link_freq_bitmap),
+>  		  &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
+>  		  &ret);
+> @@ -1177,7 +1166,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  {
+>  	struct v4l2_ctrl_handler *ctrl_hdlr;
+>  	const u32 hmax_4lane =
+> -			min_hmax_4lane[__ffs(starvis2->link_freq_bitmap)];
+> +			min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
+>  	const u32 lane_scale =
+>  			starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
+>  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
 
-Another SM8150 data point: the Microsoft Surface Duo (1st gen) hangs the
-same way on v7.3.6. The display never comes up, and the log (recovered
-through ramoops) ends with:
+As far as I understand, the driver hardcodes usage of the lowest link
+frequency. The LINK_FREQ control is initialized with
 
-  qcom-rpmh-regulator 18200000.rsc:regulators-1: failed to read VOLTAGE ret = -110
-  ldo1: Setting 1800000-1800000uV
-  WARNING: drivers/soc/qcom/rpmh.c:425 at rpmh_write_batch+0x17c/0x298
-  Error sending AMC RPMH requests (-110)
+        link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+                                           V4L2_CID_LINK_FREQ,
+                                           ARRAY_SIZE(link_freqs) - 1,
+                                           __ffs(starvis2->link_freq_bitmap),
+                                           link_freqs);
 
-That's the PM8150L (pmic-id "c") regulators, then ldo1, which fits
-Dmitry's finding that the ldoc1 read is the one that times out.
+which I think should also be updated, otherwise the control will report
+the highest frequency.
 
-With this patch applied on top of v7.3.6, the Duo boots normally again.
-Both DSI panels, GPU, DSPs, Wi-Fi, Bluetooth, audio and sensors work as
-they did on v6.19, and no RPMh timeouts are logged. (The kernel also
-carries out-of-tree board patches for the Duo, none of which touch RPMh.)
+A side effect of this patch is that it reverses the order of link
+frequencies exposed to userspace in the LINK_FREQ control, from highest
+to lowest. The order isn't defined in the V4L2 specification, but I
+wonder if it could cause breakages in userspace.
 
-Tested-by: Jarod Anders <janders7762@gmail.com> # Microsoft Surface Duo (SM8150)
+-- 
+Regards,
 
-Thanks,
-Jarod Anders
+Laurent Pinchart
