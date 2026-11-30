@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048002;
-	b=Y3/0tghF32XV0puHlD6Om3e+yhQ9mf/JubRKcZc3O9G62yLl3EulgBzKReMgPI4BZvIZ
-	 MztHtUCBl0AuNIiL3iGDo6+6VHc2p2KoaDcFWb9dgvrDcKRpM6SDpOt7KOnNPnuPEPEtM
-	 nk0oC+HX/zH7Y0OSLsNO3WzHeS1pSgA0eT/7RHy+1GtSlQB6l5nEH0d5rp8uSWcf4xss+
-	 lf5QAzS8nt2rcu2EYWvw7+O/SBDpcqA89WEcNwRM/VQDx8iDo+u7E9wjj3G52xzSIOUOX
-	 GeymUorqVPGuqwC96JUoWZUfNYmg2UNKR1YZ5+GcwNjLDHgGp9bIXxbleguZnm3N6vA==
+	t=1796048067;
+	b=bV+ibL/Bi4gmXX22mqDzI6QGmYMmtANOUvN5XC1vp5LKTG+XdhrX+th1ma3lyIFbpED6
+	 UjfTP+109xfP1fzY5WbC2HudufbQuyO9NHkvbiMQg1JnKwp9pzsVhDDP1a+ahyCJJF588
+	 Lnt7L1m4JGIzW8eVMIlUUAcI4zuicLuA8pv/406/kw+aL1aSLlqHCUADiwl8MnmYqfx+C
+	 EyTpV4K0YFNGPQgCqMDT2KAmIZZhB2ZnbrFRYZTBwWQVhamlgYmc9GzDLQVrOSEs7zq0a
+	 tdPy50AFLsx9kCo5Un1QX5DdRTCeQFEPRIHeuXw3UhMooeCvsZYWSfAZmdLLyibF+qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048002;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=KwaFNkv4zfkNZ0ikMLoKdnxEpGH7Ia3s26MIsR5QRVc=;
-	b=EjTB9Y3PLNN27SCRRQLAaxd2Y5k5CCuWmVCP0AZPWlYXhpVMe34BwumMqbjHk2RIKgaV
-	 8TmRV1YUnGLorZx6RHLbl+bNOO6LzYUQDEDY73EzXMd4Mek+30/AHeJLRGeNcEq9oABP6
-	 mQdtb2kQ6pMMciIgBJQCLdDsE+Kfl6Ow8jkEYt5KNg8jmHWgowv+jvjF1XEWe+JthPusI
-	 WhTe/IiAZz8INwyVNzLH7hLoY9kFQ1S5E8qdbjTD8rHqeLGRs/y0hbPmJuTWntwDT736I
-	 Ghc08kQeIq5qjKsZE73Huv39HLdTIagn6COjoDYyBjCHzutPh1cDL3ARfQLAeO+Ab+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048067;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qNdLpmp2nr+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=;
+	b=ba1uo23UaslcuXDkkkm/FS5Yvk+oZrXw8S6tnhQaimpp5D+9GXaDILqEMX7BAhIB07qE
+	 PCR5VPEH+PvS44pegGhkN5jG5mxB/SJWPRvx4ED0WUCm0bGlJ4/QaJGaY5KcO/KXNFYns
+	 NNVxgWXFSHWFwZO0nZ2oSvhtZtSnDEIieqNYCpxjZHOUTg8ZjyZ5OljyVkLC+xtuK3GRK
+	 CGgo3dFWlUMo1s9R7enXsj15H6J99iPhh0W51M8aF43vgHLmEwv3tSBZGz1VSW8kTeeIC
+	 0VtnyCrrFOgoQwAPj41NA6VcESudzHPBfZyhazZdFPF1H9HfeCQLFqd4Kjx/mhdu4bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEF1606A31C;
-	Mon, 30 Nov 2026 14:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CEF1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jdQwG20c2z1c0YX;
-	Mon, 30 Nov 2026 22:13:02 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id 7C9AD40574;
-	Mon, 30 Nov 2026 22:13:16 +0800 (CST)
-Received: from [10.174.178.164] (unknown [10.174.178.164])
-	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAnZPN6hA1rFYmlGQ--.58007S3;
-	Mon, 30 Nov 2026 22:13:16 +0800 (CST)
-Message-ID: <457b3f3a-f4c3-48ba-a3b9-fdc560883684@huaweicloud.com>
-Date: Mon, 30 Nov 2026 22:13:13 +0800
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99B4A606A31C;
+	Mon, 30 Nov 2026 14:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B4A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qNdLpmp2nr
+	+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=; b=401qPmHGC8bh/MORa22wS71XBf
+	izSl7VgHo429BS9nLjqrZ1A1X3wtWy8h90/nI9P51bD66AREMNSyY4SeTuOjEpRB
+	7oiieNjW+UbUK4g8aIYWXXABTGjnJVF/RaZ1TU0o/HkZXe6CjLPAekHRLzAmxx3W
+	e/PrG9JQhDEOWzzJg=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGawG1hA1rNrFpAg--.52972S2;
+	Mon, 30 Nov 2026 22:14:14 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] tty: port: fix hangup of a reopened tty
+Date: Mon, 30 Nov 2026 22:14:13 +0800
+Message-Id: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,78 +59,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] md/raid0: don't BUG() on a bio that lands off the end of
- the array
-To: Palla Raghunath <raghunathpalla.0209@gmail.com>, yukuai@fygo.io,
- linux-kernel@vger.kernel.org
-Cc: shuah@kernel.org, me@brighamcampbell.com,
- linux-kernel-mentees@lists.linux.dev,
- syzbot+422b372cabfbaa528725@syzkaller.appspotmail.com, song@kernel.org,
- magiclinan@didiglobal.com, xiao@kernel.org, neil@brown.name,
- Maciej.Trela@intel.com, linux-raid@vger.kernel.org, chengzhihao1@huawei.com,
- yangerkun@huawei.com
-References: <20260923161729.122240-1-raghunathpalla.0209@gmail.com>
- <7f55f471-867b-47a9-8f02-f65adaf6cd29@fygo.io>
- <b7fd32d5-ae6f-4eb4-b02f-ba27db86ab5d@huaweicloud.com>
- <20261130140553.8067-1-raghunathpalla.0209@gmail.com>
-From: Zizhi Wo <wozizhi@huaweicloud.com>
-In-Reply-To: <20261130140553.8067-1-raghunathpalla.0209@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:gCh0CgAnZPN6hA1rFYmlGQ--.58007S3
-X-Coremail-Antispam: 1UD129KBjvdXoW7GFyfKFW3Kry8urykWw45ZFb_yoWkGrb_uF
-	Z09a4kJan8Jr47tFsrKF4avFWvga1agry7JFyUXwsFk34rXF4rXr4jg39avryrWw4IyrnF
-	vrsrZa13Crs3ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbxxYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E6xAIw20E
-	Y4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwV
-	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x02
-	67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUF1
-	v3UUUUU
-X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
+X-CM-TRANSID:BrQMCkBGawG1hA1rNrFpAg--.52972S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CrW3uF1rZFyUGryrZw48Crg_yoW8trW5pa
+	98JrW5tFWkJFnrCa13Ja13uFW5C3Z2va4xGrZrA3yUArn8uwn0kr1F9r909r1rCrs2yFyF
+	yr45JFyUCFy3urJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
+	ylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xryl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxU42NtUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9rOpAAAsu
 
+Drivers rely on tty_port_tty_vhangup() to synchronously hang up their
+port before releasing port resources at deregistration (e.g. on physical
+disconnect).
 
+tty_vhangup() does nothing if the tty has already been hung up.  If the
+tty is reopened while still being referenced by another process, the new
+open may reactivate the port, but TTY_HUPPED is only cleared once the
+open has completed.  A hangup request during that window is therefore
+dropped and the port remains initialised while the driver tears down its
+port data.
 
-在 2026/11/30 22:05, Palla Raghunath 写道:
-> On 14/10/2026 07:31, Zizhi Wo wrote:
->> We've recently hit the same takeover issue on our side, so this is
->> definitely a real problem that still needs fixing.
->>
->> I noticed the thread has been quiet for a while. If you haven't had the
->> bandwidth to follow up, I'd be happy to pick this up and send a patch
->> along the lines Yu Kuai suggested.
->>
->> Please let me know if that works for you, or if someone is already
->> working on it so we don't duplicate effort.
-> 
-> Hi Zizhi,
-> 
-> Sorry for the slow reply. I haven't had time to do the level_store()
-> rework, so please go ahead and take it. Feel free to Cc me and I'll
-> test it against the syzbot reproducer if that helps.
-> 
-> Thanks,
-> Palla
+A blocking open then ends up calling into the driver (e.g. dtr_rts() or
+carrier_raised()) with the port data already gone.
 
-Hi Palla,
+Make sure the port is shut down after tty_vhangup() also when the tty has
+already been hung up.
 
-No worries at all, and thanks for letting me know :)
+This was found while analysing a NULL-pointer dereference in
+pl2303_dtr_rts() on disconnect.
 
-I've been a bit swamped with work lately as well, so I may not get to it
-immediately, but it's on my pending list and I'll carve out time for it
-as soon as I can. I'll definitely Cc you when I send the patches —
-really appreciate the offer to test against the syzbot reproducer, that
-will be very helpful.
+Fixes: b48820de8c1a ("tty: port: fix tty_port_tty_vhangup() race")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/tty/tty_port.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-Thanks,
-Zizhi Wo
-
+diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
+index 4ca4796d1309..756a43e0b323 100644
+--- a/drivers/tty/tty_port.c
++++ b/drivers/tty/tty_port.c
+@@ -438,10 +438,23 @@ void tty_port_tty_vhangup(struct tty_port *port)
+ 	tty = tty_port_tty_get(port);
+ 	mutex_unlock(&port->mutex);
+ 
+-	if (tty) {
+-		tty_vhangup(tty);
+-		tty_kref_put(tty);
+-	}
++	if (!tty)
++		return;
++
++	tty_vhangup(tty);
++
++	/*
++	 * tty_vhangup() does nothing if the tty has already been hung up.
++	 * A concurrent reopen may however have reactivated the port while
++	 * TTY_HUPPED was still set (it is only cleared once the open has
++	 * completed), so make sure the port is shut down here as well.
++	 */
++	tty_lock(tty);
++	if (tty_port_initialized(port))
++		tty_port_hangup(port);
++	tty_unlock(tty);
++
++	tty_kref_put(tty);
+ }
+ EXPORT_SYMBOL_GPL(tty_port_tty_vhangup);
+ 
+-- 
+2.34.1
 
