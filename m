@@ -1,86 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018286;
-	b=WMPhl/3i6O9GZBLixxhQnUl6KjlqKlqDw31OL3PuXaia2H0dP1xirSLlTxe6ChK+F8VZ
-	 9demNaYhsmmt4tlK6a5In06yoVgFPk/w2qvPsTUsRPHqhwL7IHEDJIhXYVUyWp/TzB7am
-	 btb7rg99aNj4FpBIedrZRJpz6qGqy+ZIv8ulI9vOvv+tF4JYVTOMiaJgC/9u5E9o02EbB
-	 1IvvdaH2IZLruYlGKQnZjkQLf5M7gjni8/NChkZFFMgMTH/HKg4W7kGCj07fVaAhtXZSO
-	 SY3kkAwmzrcuM2S9B6bHQz4ch/VqcNPAk0O30sadCh/KvIfLdowHpoUPhVBKVqI5cHQ==
+	t=1796018287;
+	b=C9/Bjj6PpBm9XYDtkF5LERkiGZMBH906p5A/SPm2SQ0hoLQTEwD7zc8FTsuYWwiSgjy7
+	 gL6BYyuM4zR0vtsNFZSyo3yU1G6h7XE1jv77hJZkjiTLUH4wwzIJ6AqhnOuMF46332fao
+	 5Bt3iRvWn3wubajYnvRNiBKwdP5mC1EHZkzOyzdzZh3gJyG0OWUdR/Nfo4USRUz28eEL9
+	 2IScotZpRt5dsuy6vMByzqlXthyd0uvi4s572yawqLIZa53m2+sxnMIAhhFdez5JNZIZ/
+	 OfwIu/yO1TSwTxJYGPhOQDZDezf/5gRUcfP0SIZ3AexDQmXBXHijy1YgKleM599je2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018286;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=xISW1uKQ3nUffwxXmd4ab/EIcXQydW6ZBa3XnzXlSVA=;
-	b=YFknmBFrkilHmAWKN/sBmkBlnmQ3M6RtqpJLAfdwxiGDQpQ1hBSsSrlufh0enn3kc0l2
-	 nosxJCkEVDdP9K9pJAKcogaxtxiY69pRcNSwoSrdmoHUNWtqi0aValrbAyOdKjXnUZ9Kp
-	 NGsWLiNMZp/dVK9+AktmgcnMBfyw6vRLanFAO1RbUy3hmrqIeQmMEwumrpBYo42UOg47P
-	 nPgcro4tQX15ZuQzHu5QS+Apu1fL0bZLS+mrzWMXyusv43vtyISens3YJ9YfNy4f6wUn/
-	 SB79Cl3s46guM9xOwA0Z3yHNnJ4bximFdPCRdgyrcKsi8Mgu0e33MXOp0P/rYwjooYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018287;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=rSIEZcCmE8wfKBYee1PB/mZPx7D6ZfxybOWWwa5yU5c=;
+	b=lxITXuYOwB0gi8hDH/VbnE2+YDmz9LdZgJnpVbPOQQsOuSTj/8jne09Ggnka4BVnYH5n
+	 R3fsoSEj+4Vil3RtDsft+W59IiM0YQNh9VOAf2g7uvW2VjwPOWy99OvCy0C1LfWt3Aaev
+	 TCYOq5HfLzj34TDqSYxx1BBvfML5Twbdl/5P/qXNHiP1HgyqRsTUKLDkricoyxpO/SPU2
+	 oqNhiXXCczD9ebLGXQFE/nXg4NiZ6smmGBInkRHu4EDvsXZu97TLv+7HcWEGsFt79NQg4
+	 dvB0Lct76arOx//V7cajIx6NFIUY7c8BbwD1ftI+y/AqDs7zO64UNV4AGlo7IzNwqEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=hi3hfpwA;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Nl7KN1Xr;
+	arc=none smtp.remote-ip=209.85.215.227
+Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C286606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C286606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB30606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:58:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB30606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=hi3hfpwA
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-14394530ec6so4749085c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:58:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796018285; x=1796623085; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xISW1uKQ3nUffwxXmd4ab/EIcXQydW6ZBa3XnzXlSVA=;
-        b=hi3hfpwA6FXqhGrMB0SJOjHee+oi3nptY7PDa+gc16BrxnL2+liIF2JHRitQz3929w
-         ZsFrdyMYNnPoveYSqNqeozmpL2WxMW8sKnwRO+Vx99BeDrUCz6ItGRXd8r2itHpg1Ne4
-         lwUhibj6UnNXpNfXjVDesLE0JEdPMsSRLuXGg=
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Nl7KN1Xr
+Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso6580769a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:58:07 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796018285; x=1796623085;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=xISW1uKQ3nUffwxXmd4ab/EIcXQydW6ZBa3XnzXlSVA=;
-        b=gTohS3n5P7lmoG4Ln20w0gG9vWBvepsjOvQCZd3HxptF65raTESkUsKzG0uTeEvsit
-         0H1aSYnnFS6ttpqFPQDcPIpWBrqECsxAPXVth3bm1nTL6ZpZJaApUNrYdi/pLPo2dQ4M
-         9Kd2w4fKedivk+Ko8Fk17HRQzdM3KBzY0fGg7o9E0zddKExpLGZ0bbJPF9qllNiQceZC
-         xPC9hDHWMuJryj7R6NGDdacZ1UjvmpU9FlS4XB1GdIfHRf5LB//qsWFPrKSOrrfBEET4
-         6WsOAvwy+8rFSq/DB67K0LVx9wAYm5D/wveQ5T2vUA2Ac+YfCZcbbJDX7DcG+210ZbkX
-         SYGQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLOmEas8moydron5CNnvZ8o9rqEfvvgnUFa4ntIGEe1muN3ow3PaMeIpENEwvwb+VY51Odjzkj9DYP9NA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9WadvHZh6MVFDmYbNFdGazphzgzfoLbK9d9ZjP4yqm3IjzUuT6
-	MDY6d2GY7EHWHxPcbaJlkZMywc32Kkj3HNBfsbK02vkhVBLGACmCapw8uj2pdczifCGiK8JTFxN
-	M1NY=
-X-Gm-Gg: AZFdTZe6OjDnvZRuFmk/xI09Ja5gpx4pSpMkwOXh1MEPa2qyc2Rz4QvN9bu+/gV73Ye
-	YuyOYhN2sKp8FzO7wpx9TKUFteX+gHxQkT/Sp33+kGcWTbVCd5J60i83y+s6HahFH3JszM5R19f
-	ewFDdN1zWkPpTEgV4Zqkku+r8E2XcWfSQbQrxNDWozxdab0L8WcgTmKMbc/ovlWs+R85jR/HlLE
-	TpbdXC1qwHQOXD5+cXzVOWExTiD/KH1kqnpnbfUiP2nsW+cDO0NSeQS9944pnM5DJYJTYSTuBOP
-	Vjq4xaoaJnZr5qG0st06Z6lVv3PacAiQOh0m849TOAeBcqT4C8fv92tdU/OasVCQCikvqSPgokw
-	dh7Ba57bG4e3zDvvCVAVJ9WrmzOXbg7fskgaLkxj0RF+ANWD1ymgTZ0dIpXK3p3gn6oY9C1ZjxV
-	+412TU0LSdb1BdjwvQPwpi4JzmtZ0GgJ8CQtd8X32EbuSHIjlxqQYk5UyOtGX/BTg+4EeK7kqGo
-	jNGy6QeJxcxc53hBaVRSJZoSpB9DdEV/bF7Zn+hxGI3jEyhtZoATNYrj86pic2dh5MLG/KrXuwe
-	Rjer4xHR3VL0XtJrFQ96noVcXpNUOWsQUrrznDuxKYPWwjxNEhT/rigQO4BTaAUEBPpgMV7Uqis
-	B2SQasJ61/KaMc/IsDZq7ZBDtR5cdk+82t7c48RIG1ZM=
-X-Received: by 2002:a05:7022:45a7:b0:1a8:4997:65f6 with SMTP id a92af1059eb24-1b5568c7032mr45583301c88.20.1796018285174;
-        Sun, 29 Nov 2026 21:58:05 -0800 (PST)
-Received: from fshao-cloudtop.c.googlers.com (123.142.199.104.bc.googleusercontent.com. [104.199.142.123])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm111914927c88.14.2026.11.29.21.58.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        d=1e100.net; s=20260707; t=1796018287; x=1796623087;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rSIEZcCmE8wfKBYee1PB/mZPx7D6ZfxybOWWwa5yU5c=;
+        b=BgcfgAyrhMNcc5bJRE8Np8CR5WNvN360zNJFLGVcQGOrpaJgtPRIwiZvawBeD6pSF8
+         dDQFfbtOHu0RuDLvuPreuFF8guG/bdRJh+Bkz9+YInbCaq4HiIkYBFznRKYfp4kMzEiX
+         S6hPjpuzWt+3N3absbqnY4LB/Szg/wm+Ag7MnOJ59gXKwLXiPOq2lRNWcqxxaEFjIbjh
+         YnrjI+uAocHhwBuGJdM+3yM89bsssZKKZZgPTMJVUZGoP+bAczgVlJc0fpk0kgarbNjR
+         yGR9GSMhSipBwqDMn/fwoZEGut1fEsl/cQlEKZRC0lCTPAv26kDxJjSTFfR09ZJom+60
+         DkwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGR1DvffRZBrIFuqlRHaYVG27gBhRAvCujFW8QS/DvfiNnrNbYLf8nytdM4bpLlEbt/2ZNr/0svlEBH7Xk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ZjUeY/T3x1vq5iVIKTSrdpzWSZ+m5Q0R7v/Dq+vkZAfObazZZ
+	0aGuaydh8kEG38O/jZHDseYt8R7s3og5sYeHVGPS//oWtVLYWR/qKbcdqzafP6sH3GkOsBUhkl/
+	6PkPtjE0lEVoPQweErFIK5RKGaXRCqeHXxR3+kcXIuGonRbqTJyOljN9uKEwKEiVSCPKlU090Fo
+	b9Jbej6RVqcrz/IAoxYmXr4ZewEiD4zASOZyGYkf6ehgmk0JvIJzSu5j972xs64DQh3zMvkA8t+
+	+hi0JlfWo5pHH62YQ==
+X-Gm-Gg: AZFdTZcpyt9/hZtBneLftrbRxuJ46x/g2A4NyGBWWeOiMZbt/8VTnDL1EFbGq3u2saP
+	HTH+PxyLSY/6FlXVO6ZiriQO6/57igZ8oF5xoxNbFi8nlwnUeZmnDn7Yw683/feaZmwcKuMdxeB
+	5pAJta1wKLkkfAUWb4vC/k/gArfff9QfwsNx+i7cIx7bA/sKpq75kdTCFVRG+ErT+L8HH4pOzjx
+	jZtM7ZvreSXxWjJujjVJdpOKFJjdNV8iiD2U4SceVgJQCV/gH/EoHsKobRo7gyQ35rYUM1X5XfB
+	/XgJotymz0McYMGGlKE03U02ir78TJURLWHJzRF7hNAAX0RzKdZlsjOlfuNzOo25a66m4Ot9jsS
+	RL5srNi/ItIJaDVHSFbXYw/RCKPqAdTd08w+TsOYbSwA38J8iJeOAfVluF00UI9VkhBd41W5z9s
+	GugHCMv/HR8NUaLH7ubrpdIRY32qY7odFQew==
+X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr34440820a91.11.1796018286726;
+        Sun, 29 Nov 2026 21:58:06 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b420093e30sm10810334a91.5.2026.11.29.21.58.06
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 29 Nov 2026 21:58:06 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-16bc6f3fdb1so6732350c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:58:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796018285; x=1796623085; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rSIEZcCmE8wfKBYee1PB/mZPx7D6ZfxybOWWwa5yU5c=;
+        b=Nl7KN1XrtgOqDic6B6FRLbWftuUkAwt/Vld2zRtn5cZMwT9o2Fnwjc+0XiXLmhn4xz
+         9sxA4e7p7nfe+LOdnr9pYA+wmXeGlrNSK/u8OTK2i8VI75SKaniRsiRxQY79BJmB/Hao
+         SnxWzyZfy06ZvLAYZRaXY2i4OZ9rArFkXH9ZA=
+X-Forwarded-Encrypted: i=1; AL+hErF7ijdplh3ZpfhaHXypIGJTXv7bHCVQLXkafw3V7LmmvgzVqZdDBeZAGdpGs5LfvL7H6VnM1G4K8YM0NHc=@vger.kernel.org
+X-Received: by 2002:a05:7022:7f18:b0:1b3:9b4d:85f3 with SMTP id a92af1059eb24-1b5568a28a5mr37031109c88.19.1796018284805;
         Sun, 29 Nov 2026 21:58:04 -0800 (PST)
-From: Fei Shao <fshao@chromium.org>
-Date: Mon, 30 Nov 2026 13:57:47 +0800
-Subject: [PATCH v4] media: mediatek: vcodec: Validate source buffer vaddr
- in buf_prepare
+X-Received: by 2002:a05:7022:7f18:b0:1b3:9b4d:85f3 with SMTP id a92af1059eb24-1b5568a28a5mr37031071c88.19.1796018284114;
+        Sun, 29 Nov 2026 21:58:04 -0800 (PST)
+Received: from H5-S1 ([192.19.203.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm111911159c88.14.2026.11.29.21.57.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:58:03 -0800 (PST)
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bhargava.marreddy@broadcom.com,
+	rahul-rg.gupta@broadcom.com,
+	vsrama-krishna.nemani@broadcom.com,
+	rajashekar.hudumula@broadcom.com,
+	dharmender.garg@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: [PATCH net-next v11 03/10] bnge: add helper functions for multi RSS contexts
+Date: Mon, 30 Nov 2026 11:27:29 +0530
+Message-ID: <20261130055736.2306367-4-vikas.gupta@broadcom.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261130055736.2306367-1-vikas.gupta@broadcom.com>
+References: <20261130055736.2306367-1-vikas.gupta@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,119 +124,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-vcodec-null-va-v4-1-7a488076979f@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAFoQDWsC/5WPQQ7CIBBFr2JYSzMMLa2uvIdxUelUMFoMtERje
- ndBF02MG5c/+e/NnycL5C0Ftl09madog3VDCuV6xbRphxNx26XMEFAJgTWP2nWk+TBdLjy2XHc
- A0NCmF1KxBN089fb+Fu4Pnxym45n0mC250Xt35aPx1C5iQAl1pUospKpFAxUXvA+mdTttUt1O1
- 8L5U6aNDaPzj/feiPnKX4Y8KcoF+/FRlAklLCsU0ChQ+GWY5/kFIZB7PDYBAAA=
-X-Change-ID: 20261127-vcodec-null-va-cd0008e9f136
-To: Nicolas Dufresne <nicolas@ndufresne.ca>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- Yunfei Dong <yunfei.dong@mediatek.com>, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Fei Shao <fshao@chromium.org>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-If an OUTPUT buffer has no kernel mapping, vb2_plane_vaddr() returns
-NULL. Both the stateful and stateless decoder workers only peek the
-source buffer and finish the m2m job without returning it, so the buffer
-stays at the head of the ready list and the same job is scheduled again.
-In the stateless decoder, the media request is also never completed; in
-the stateful decoder, vb2ops_vdec_stateful_buf_queue() also passes the
-source address to vdec_if_decode() without a NULL check.
+Add infrastructure for creating, modifying, and deleting user-defined
+RSS contexts. This helps the next patch implement commands for ethtool.
+For each user RSS context, a VNIC is allocated.
 
-Add a vb2_plane_vaddr() NULL check for OUTPUT buffers in the shared
-vb2ops_vdec_buf_prepare() instead, then remove the late checks from both
-workers. Unmappable buffers are rejected before entering the queue, and
-userspace gets immediate feedback.
-
-Fixes: 590577a4e525 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video Decoder Driver")
-Fixes: 7b182b8d9c85 ("media: mediatek: vcodec: Refactor get and put capture buffer flow")
-Signed-off-by: Fei Shao <fshao@chromium.org>
+Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
+Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
 ---
-Changes in v4:
-- Return -EINVAL instead of -EFAULT to match the V4L2 spec:
-  https://www.kernel.org/doc/html//latest/userspace-api/media/v4l/vidioc-prepare-buf.html#return-value
-- Split the OUTPUT check and CAPTURE payload setup into two separate if
-  statements using V4L2_TYPE_IS_OUTPUT() and V4L2_TYPE_IS_CAPTURE().
-- Link to v3: https://lore.kernel.org/all/20261127-vcodec-null-va-v3-1-e24521086062@chromium.org/
+ .../net/ethernet/broadcom/bnge/bnge_netdev.c  |  14 +--
+ .../net/ethernet/broadcom/bnge/bnge_netdev.h  |   2 +
+ .../net/ethernet/broadcom/bnge/bnge_vnic.c    | 113 ++++++++++++++++++
+ .../net/ethernet/broadcom/bnge/bnge_vnic.h    |  15 +++
+ 4 files changed, 132 insertions(+), 12 deletions(-)
 
-Changes in v3:
-- Consolidate into a single patch.
-  Validate OUTPUT buffer in shared vb2ops_vdec_buf_prepare() and drop
-  the late checks from both workers per suggestion in v2.
-- Link to v2: https://lore.kernel.org/all/20261023075642.3671805-1-fshao@chromium.org/
-
-Changes in v2:
-- Call media_request_manual_complete() instead of
-  mtk_vdec_stateless_cap_to_disp() to avoid dequeuing a capture buffer
-  that may be in use by the core workqueue on MediaTek LAT platforms.
-- Link to v1: https://lore.kernel.org/all/20261019060825.4163770-1-fshao@chromium.org/
----
- drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c    | 7 ++++++-
- .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c     | 6 ------
- .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c    | 6 ------
- 3 files changed, 6 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
-index d76e891f784b..45cc73f7bb20 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
-@@ -811,7 +811,12 @@ int vb2ops_vdec_buf_prepare(struct vb2_buffer *vb)
- 					  i, vb2_plane_size(vb, i), q_data->sizeimage[i]);
- 			return -EINVAL;
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+index fef45dfa9179..45996d91dc55 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+@@ -1126,7 +1126,7 @@ static int bnge_alloc_vnic_attributes(struct bnge_net *bn)
+ {
+ 	struct bnge_dev *bd = bn->bd;
+ 	struct bnge_vnic_info *vnic;
+-	int i, size;
++	int i;
+ 
+ 	for (i = 0; i < bn->nr_vnics; i++) {
+ 		vnic = &bn->vnic_info[i];
+@@ -1151,18 +1151,8 @@ static int bnge_alloc_vnic_attributes(struct bnge_net *bn)
  		}
--		if (!V4L2_TYPE_IS_OUTPUT(vb->type))
-+		if (V4L2_TYPE_IS_OUTPUT(vb->type) && !vb2_plane_vaddr(vb, i)) {
-+			mtk_v4l2_vdec_err(ctx, "failed to get vaddr for plane %d", i);
-+			return -EINVAL;
-+		}
-+
-+		if (V4L2_TYPE_IS_CAPTURE(vb->type))
- 			vb2_set_plane_payload(vb, i, q_data->sizeimage[i]);
+ 
+ 		/* Allocate rss table and hash key */
+-		size = L1_CACHE_ALIGN(BNGE_MAX_RSS_TABLE_SIZE);
+-
+-		vnic->rss_table_size = size + HW_HASH_KEY_SIZE;
+-		vnic->rss_table = dma_alloc_coherent(bd->dev,
+-						     vnic->rss_table_size,
+-						     &vnic->rss_table_dma_addr,
+-						     GFP_KERNEL);
+-		if (!vnic->rss_table)
++		if (bnge_alloc_vnic_rss_table(bn, vnic))
+ 			goto err_free_vnic_attributes;
+-
+-		vnic->rss_hash_key = ((void *)vnic->rss_table) + size;
+-		vnic->rss_hash_key_dma_addr = vnic->rss_table_dma_addr + size;
  	}
+ 	return 0;
  
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
-index aa9bdee7a96c..fbd5791e78c1 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
-@@ -347,12 +347,6 @@ static void mtk_vdec_worker(struct work_struct *work)
- 	buf.va = vb2_plane_vaddr(&src_buf->vb2_buf, 0);
- 	buf.dma_addr = vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 0);
- 	buf.size = (size_t)src_buf->vb2_buf.planes[0].bytesused;
--	if (!buf.va) {
--		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
--		mtk_v4l2_vdec_err(ctx, "[%d] id=%d src_addr is NULL!!", ctx->id,
--				  src_buf->vb2_buf.index);
--		return;
--	}
- 	mtk_v4l2_vdec_dbg(3, ctx, "[%d] Bitstream VA=%p DMA=%pad Size=%zx vb=%p",
- 			  ctx->id, buf.va, &buf.dma_addr, buf.size, src_buf);
- 	dst_buf->vb2_buf.timestamp = src_buf->vb2_buf.timestamp;
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-index ab1894fba0d9..3d5f9e11a49b 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
-@@ -342,12 +342,6 @@ static void mtk_vdec_worker(struct work_struct *work)
- 	bs_src->va = vb2_plane_vaddr(vb2_src, 0);
- 	bs_src->dma_addr = vb2_dma_contig_plane_dma_addr(vb2_src, 0);
- 	bs_src->size = (size_t)vb2_src->planes[0].bytesused;
--	if (!bs_src->va) {
--		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
--		mtk_v4l2_vdec_err(ctx, "[%d] id=%d source buffer is NULL", ctx->id,
--				  vb2_src->index);
--		return;
--	}
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
+index 13871d3d8286..e0462a0f4f2c 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
+@@ -376,6 +376,8 @@ struct bnge_net {
  
- 	mtk_v4l2_vdec_dbg(3, ctx, "[%d] Bitstream VA=%p DMA=%pad Size=%zx vb=%p",
- 			  ctx->id, bs_src->va, &bs_src->dma_addr, bs_src->size, vb2_src);
-
----
-base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
-change-id: 20261127-vcodec-null-va-cd0008e9f136
+ 	u8			pri2cos_idx[8];
+ 	bool			pri2cos_valid;
++
++	u16			num_rss_ctx;
+ };
+ 
+ #define BNGE_DEFAULT_RX_RING_SIZE	511
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+index d98a6196c859..a44971a7c74d 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+@@ -129,3 +129,116 @@ int bnge_alloc_rfs_vnic(struct bnge_net *bn)
+ 	vnic = &bn->vnic_info[BNGE_VNIC_NTUPLE];
+ 	return bnge_alloc_and_setup_vnic(bn, vnic, bn->bd->rx_nr_rings);
+ }
++
++void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context *ctx,
++		     struct bnge_rss_ctx *rss_ctx,
++		     const struct ethtool_rxfh_param *rxfh)
++{
++	struct bnge_dev *bd = bn->bd;
++
++	if (rxfh->key) {
++		if (rss_ctx) {
++			memcpy(rss_ctx->vnic.rss_hash_key, rxfh->key,
++			       HW_HASH_KEY_SIZE);
++		} else {
++			memcpy(bn->rss_hash_key, rxfh->key, HW_HASH_KEY_SIZE);
++			bn->rss_hash_key_updated = true;
++		}
++	}
++
++	if (rxfh->indir) {
++		u32 i, pad, tbl_size = bnge_get_rxfh_indir_size(bd);
++		u32 *indir_tbl = bd->rss_indir_tbl;
++
++		if (rss_ctx)
++			indir_tbl = ethtool_rxfh_context_indir(ctx);
++		for (i = 0; i < tbl_size; i++)
++			indir_tbl[i] = rxfh->indir[i];
++		pad = bd->rss_indir_tbl_entries - tbl_size;
++		if (pad)
++			memset(&indir_tbl[i], 0, pad * sizeof(*indir_tbl));
++	}
++}
++
++void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rss_ctx,
++			  bool all)
++{
++	struct bnge_vnic_info *vnic = &rss_ctx->vnic;
++	int i;
++
++	bnge_hwrm_vnic_free_one(bn->bd, &rss_ctx->vnic);
++	for (i = 0; i < BNGE_MAX_CTX_PER_VNIC; i++) {
++		if (vnic->fw_rss_cos_lb_ctx[i] != INVALID_HW_RING_ID)
++			bnge_hwrm_vnic_ctx_free_one(bn->bd, vnic, i);
++	}
++
++	if (!all)
++		return;
++
++	if (vnic->rss_table)
++		dma_free_coherent(bn->bd->dev, vnic->rss_table_size,
++				  vnic->rss_table,
++				  vnic->rss_table_dma_addr);
++	bn->num_rss_ctx--;
++}
++
++void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
++{
++	u32 tpa_flags = bn->priv_flags & BNGE_NET_EN_TPA;
++	struct ethtool_rxfh_context *ctx;
++	unsigned long context;
++
++	xa_for_each(&bn->netdev->ethtool->rss_ctx, context, ctx) {
++		struct bnge_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
++		struct bnge_vnic_info *vnic = &rss_ctx->vnic;
++
++		if (bnge_hwrm_vnic_alloc(bn->bd, vnic, bn->bd->rx_nr_rings) ||
++		    bnge_hwrm_vnic_set_tpa(bn->bd, vnic, tpa_flags) ||
++		    bnge_setup_vnic(bn, vnic)) {
++			netdev_err(bn->netdev, "Failed to restore RSS ctx %d\n",
++				   rss_ctx->index);
++			bnge_del_one_rss_ctx(bn, rss_ctx, true);
++			ethtool_rxfh_context_lost(bn->netdev, rss_ctx->index);
++		}
++	}
++}
++
++void bnge_clear_rss_ctxs(struct bnge_net *bn)
++{
++	struct ethtool_rxfh_context *ctx;
++	unsigned long context;
++
++	xa_for_each(&bn->netdev->ethtool->rss_ctx, context, ctx) {
++		struct bnge_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
++
++		bnge_del_one_rss_ctx(bn, rss_ctx, false);
++	}
++}
++
++struct bnge_rss_ctx *bnge_get_rss_ctx_from_index(struct bnge_net *bn, u32 idx)
++{
++	struct ethtool_rxfh_context *ctx;
++
++	ctx = xa_load(&bn->netdev->ethtool->rss_ctx, idx);
++	if (!ctx)
++		return NULL;
++	return ethtool_rxfh_context_priv(ctx);
++}
++
++int bnge_alloc_vnic_rss_table(struct bnge_net *bn,
++			      struct bnge_vnic_info *vnic)
++{
++	unsigned int size = L1_CACHE_ALIGN(BNGE_MAX_RSS_TABLE_SIZE);
++
++	vnic->rss_table_size = size + HW_HASH_KEY_SIZE;
++	vnic->rss_table = dma_alloc_coherent(bn->bd->dev,
++					     vnic->rss_table_size,
++					     &vnic->rss_table_dma_addr,
++					     GFP_KERNEL);
++	if (!vnic->rss_table)
++		return -ENOMEM;
++
++	vnic->rss_hash_key = ((void *)vnic->rss_table) + size;
++	vnic->rss_hash_key_dma_addr = vnic->rss_table_dma_addr + size;
++	return 0;
++}
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
+index 72357e0b37ac..382df442789e 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
+@@ -58,10 +58,25 @@ struct bnge_vnic_info {
+ 	u32		vnic_id;
+ };
+ 
++struct bnge_rss_ctx {
++	struct bnge_vnic_info vnic;
++	u32 index;
++};
++
+ void bnge_fill_hw_rss_tbl(struct bnge_net *bn, struct bnge_vnic_info *vnic);
+ int bnge_hwrm_vnic_rss_cfg(struct bnge_net *bn,
+ 			   struct bnge_vnic_info *vnic);
+ int bnge_setup_vnic(struct bnge_net *bn, struct bnge_vnic_info *vnic);
+ void bnge_set_dflt_rss_indir_tbl(struct bnge_dev *bd);
+ int bnge_alloc_rfs_vnic(struct bnge_net *bn);
++int bnge_alloc_vnic_rss_table(struct bnge_net *bn,
++			      struct bnge_vnic_info *vnic);
++struct bnge_rss_ctx *bnge_get_rss_ctx_from_index(struct bnge_net *bn, u32 idx);
++void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context *ctx,
++		     struct bnge_rss_ctx *rss_ctx,
++		     const struct ethtool_rxfh_param *rxfh);
++void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rss_ctx,
++			  bool all);
++void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn);
++void bnge_clear_rss_ctxs(struct bnge_net *bn);
+ #endif /* _BNGE_VNIC_H_ */
+-- 
+2.52.0
 
