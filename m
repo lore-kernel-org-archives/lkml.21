@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058783;
-	b=GBIW7I7PIEaKUkg28echyW4rz12XJUjXAeJHfmUzLf1VD8EQeZtN7v/V4VNRTzIlB6on
-	 0X6M1SyHotjd/aW11MRtY8GzNL9tFNP2KvViq1d3oLCLBw/sGF96VraIpgjZwE0+qwLzQ
-	 s3fGNaxdsti5yuXZFAzT9xndd/EHtNEU9ybEf6ZooxJ5dd4m9HjAk0L60FcHXUb1HFr3K
-	 adkPGHKgN+U00DrK7GzckLH90AQ4x0GU5m6PvzBT264GZEW3OU+Cr5uiT6kuXspsF/2Ig
-	 SS93bVoCIFDOPfuhaPfw/tbNHdB3Y5mesvuvHndj9TbuznaAWqDtojs9HaAtcHFtBSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058783;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
-	b=iZL8VwRkJw9Svrpd3fwmoIgwp2LTxkgoJwjszn77RifxKar+e+4Y+iJQDE0oHj8y96GG
-	 V3JEbGECDN0wvZJxok1P/kSFjRPbhGY62sPk+1dH3u0yls7JzkCf3p2nnhSFQreyjtWu0
-	 xF5T2MwIl7PM4mmRC67D3+Y1KMRVxM/hLJy2qKYdmlBysz6CbgGhUe/FzUbnxQs1NzQ1S
-	 Yi/1oKkszfrcetkZ7K324klAXZI1IH0d/kAQ2qyeFbOrASInMOsQ12HQFdpBoXaYeEZ2M
-	 rF0ZnKPnBumCKMalfyjt4XnwTv/nPMMEH8RV5j6oDv3gbeWYDomyFc5gHNCzBUPrmNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796058794;
+	b=DbXNoWYw4SfSS3rkwOElOyBNjVMN3DEZ6wyma12EQNtxBq9EO8g4H/kf1XrZX5RTSmcp
+	 exmuaqzqHebqqOhLMNlMb4kwonQYyO8JqHB993Ach5q/VdIt2gWWBFLorjlB9Z3yrqtW9
+	 NBLEvg2qs1JDKLRhTr0DUGKf/BCelMLZJRhadWQew79cOFwG6dmwIeOAE/l6CdY5NxFBS
+	 kReQd35yN6boL19z7VWJIWGYBNoWr2WbNtmvxowiOB9P9W7/aasnnakK9o7ftm9LItGLz
+	 chN8nV6eWeBhjG7n7yZnhl3iO/LVliOQe0x+r5k8MBkfMRtjk4Z/ZF5F/Ugh++/hsZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058794;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mME83NJ7KyEApLsBcIyF62UqTMBKt5dOx8Vuzhyhr34=;
+	b=BAzcSJ6hxNzvJPAe2An04KXIUJM9hsiW7h+3Ie8MvjTyCHoWFlahVmDYUrI6/FfRgp8y
+	 k9qftonQEc+UnxJErEMnIHCK0QKTjnrsRYllRKOdbkJozNmRsA4muOr2vbqbKNDxMo8a/
+	 207thKDPNG5k9eD4nqJGsKsWn51DR8aEmEBo2t01y+5KQ1BQs7+KfPfbgGarZgjEor4BE
+	 /w7yg6TE6r17jJRMO8pUvHMZdtw6ICYF7YyguoRGVOqvvpr6O0JKcUoETxL2RmImEByKD
+	 URzxlGMHFfS9lVF/WsCyj6ZuRQinhtbuWpb0NC0krDu9G5hSEULD9XDWc1RefBZkp1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQfK4BWV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3536B606A320;
-	Mon, 30 Nov 2026 17:13:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FC2606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05FC2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DF41F00896;
-	Mon, 30 Nov 2026 17:13:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796058783;
-	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=gQKvG8EfOBSpZfNn4AJSkBm5sVr5xbcFUlokOZnkfeR8snN4RdR08phKzVaC9tnQk
-	 F4mLOgp81cL6vWdu1NWK2WnMoLaRRLuVbrNZSfKDOiTaCp0AbygYr/kvqeBBPqEh86
-	 TZ2RAILGxIzZaejv8GRMBwQ6jJRY57REV0tQcmA+7QGDGW7C8SCnNq4np4mjbgVHCS
-	 6atjUIxM98wEFwUE2zIGnkNpuG/xf1oRKBGUjt0zFTOxE97jEhtV/ursZ30PtH5p8C
-	 ueuHq0/IFMb0uU6Wk2q0v9Pc8vSTAMNO1ckgPUKm6VOYAAhB8+K3Go5gmYLoPh//NG
-	 PK/ugCYASPrfA==
-From: Brian Masney <masneyb@kernel.org>
-To: Drew Fustini <fustini@kernel.org>, 
- Joel Stanley <jms@oss.tenstorrent.com>, 
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, linux-riscv@lists.infradead.org, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Lee Jones <lee@kernel.org>
-Cc: stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261127132958.2714501-1-lee@kernel.org>
-References: <20261127132958.2714501-1-lee@kernel.org>
-Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
- Atlantis PLL
-Message-Id: <179605877490.299249.13471450427265030237.b4-ty@b4>
-Date: Mon, 30 Nov 2026 12:12:54 -0500
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQfK4BWV
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so5538315e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:13:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796058792; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DrFm6PjupkXayIyI52EcP49rEzICSkiFacxLN+PTljfLOSVy/Mbd3OzhzXMrbbs4TC
+         xfF2W+7JNZoKi12xrjrEDVkBK7xsYWEwRG6XYv29eDPqPIl5QTCjplkcwnerheIPQcu3
+         4XE7bmCcwKrUhEY2UqWjnl6d0iwMXryUUsjvBmkRtmLyT+XKcj5Rl5mU69r7HILM3pD9
+         P7gO7jxCULPHWqcDLWRu5HF1296eEN2p0FZcWHF0LYGX6QNs10Vej8yvW9Vjo/PpcHpv
+         FD2FDMcxS10D6FgrspC3/J3Q1ZOWsyrZS1RWunusOy/7/ntOZGgbgV8gZivO1rDOv4SJ
+         z2Rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:references
+         :in-reply-to:from:mime-version:dkim-signature;
+        bh=mME83NJ7KyEApLsBcIyF62UqTMBKt5dOx8Vuzhyhr34=;
+        fh=ibeER+YnK91+kKNzDf0Hf9ILp193U/cJmY1wghnXpxg=;
+        b=H2T8SGDGqPzElYwAA6uMWBpUUuhS1KzKTuWPih557aTeZWIzkffjRZqx7hDHYOA/ed
+         vZjzIZ5nMtYMbjAEOdewDjg12kjlCU6tsCw6dJ+wVbHz4weQQNtkrf0kjC+vcfhG+v5V
+         IhOa5iCE3rkfreww5bzfLq+OE4hEw0hAwmyI7RrFXYPQkSJk9rARV6f/9U3l4cVBKrMa
+         pyroBet2xgMnFuLbxl9+9BxFsTqH8SxMc/V6Ra7vChiCsbHMZA+5rW285XmAYOgbwwfC
+         NOCaqT5X3uTroJrhf1apNfV7U94VjJCo3h31JDSyXtjPyHp8nW0PzlrjCCrdyQpBcsME
+         HSVQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796058792; x=1796663592; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mME83NJ7KyEApLsBcIyF62UqTMBKt5dOx8Vuzhyhr34=;
+        b=AQfK4BWVlFpb7X6u+swW9daxAkXq/PSaZbwZPMZQcEoeM8lUX2y3jEk3zhDn7csIbh
+         9rvETmiAN8QAQ6rcVGEqCtOIEgljgX3hUgP8yPxLUi5aKZQyearAzVefwRT5cUXd2o1N
+         0GXMQRQCQvYAymqEQyc2cTNGWOLiqe38WGqPd7lSPadPOOFGoSF0LJ8gempzFLbYR7RQ
+         pLKRq6UfELW1MMtzWFZHQ0dqjh47cYBnhYsrJmbyUbUWUWCmsMOzz+84LDCM/8U+ni+k
+         s2RMbptMgYIIlVs8EIBRu31+XOBscY9ODdP5+wYtw1DTL3pQ7/7TWEpOeBlJ7ajvjNrU
+         EazA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796058792; x=1796663592;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mME83NJ7KyEApLsBcIyF62UqTMBKt5dOx8Vuzhyhr34=;
+        b=0If/5WrF+D89NLncMoJnZSk5XUHR3Glgatm6+rw/aw0A5InsGOsZzYEcNswVSqJ/xu
+         5N7rwwsY10syldqu/beAulS6GqjAD9yUFvihuvrWNj3bb+1BN2ing4U/iTjFcXxRPEgf
+         nNrTgqPQXoRRPdAjNTDCCm9eJutdPf71X5JB13JS8LUK8tFoOZogfkTsMTFgxrtFrI7I
+         NkcXjQjfGMPQLMaaXwvOUnar1VOhVSAbo+RtFDvaI7I3s6xbGY3NJ/eLfTkNXSIwDYyN
+         Zyb8YU4I9EHUhIKJtKfostcJRoBMhnjNB599DJEuNc0566rq5ntZkkeTHsM5SCanfbaH
+         TKZg==
+X-Forwarded-Encrypted: i=1; AL+hErHX0unc89sZt3t3kKTymnwP3LAypm0I/ayiNghuo+K3A4dsTjoJBK2fQmC6rrUnaUYx8cMIPKibzCY3Lxo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AD9NsJozZSgr8r2vNQnBt5Em9QPQRO+4k5fpmTjJGpMXtAVX+
+	9s0SERUVeY+btDubXwhtRmKcsSn1ith3hiEP46ByXELsvomxm1R3YMriiswAKcc93GU1YjbVdIl
+	7Z/zzTVgGZPWvrnS67tezLmgQy7aotTk=
+X-Gm-Gg: AZFdTZczQAFVhXlSEy9O95J165d9cIntZeMqTRwswHVrfYu+cm3QXp0N7H3S44JEeK3
+	9C3wa1oKAyig7YrYyfkKCbRboNvZK6JK6gUGMQNGE912EdolGACGQJsFGhGuievSVzlaWzRxLQL
+	LPxQgKRzfcGjh6hu0S5r5g03txHSSmI3ASQn9l/nayFpmpi2g2SQJhvjnStUCZXotEe943sMwTC
+	da5Y6+1R5K67G1zhLyYx21tlFPudjIrgXd1mbeLcVJMGuwQtruOitNgzCAyHWSvExTHf1pdx38m
+	XjCrAAP/iSlAQhncljyUPgcUfsfA+AOrHkWfyesY7FxFIdtMiU1wGd06QpjNB0Ys6TyolYX2XmW
+	uYu9WXGDZ1qpWVzEkKcbpuU3YNUEUcn2Gsr1UCaQ3N6FeVQY2fyshhEeX2eyRHqTC2w==
+X-Received: by 2002:a05:6512:3d10:b0:5c0:d7c:7a1 with SMTP id
+ 2adb3069b0e04-5c1bc7d0f5amr10809775e87.25.1796058791935; Mon, 30 Nov 2026
+ 09:13:11 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 30 Nov 2026 12:13:09 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,29 +106,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=320; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=Bm9+HITgJ2znaIoHPOrBggWUHFh5C7UxzM7vht7NKg8=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ51838cFpQ69znn+Y5cx80Ki7q1tAL+3cgLX6S5Mync
- bZPXD//6ihlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiX+8xMszb31o4k/HLjC/6
- letk3e9uOr36wtIPtaxC55I0ZC8ydMUwMlw+YX1hWeffhZ9Xad6Zln5C9Tj/3Kn9RU8FEs/v3rk
- 635cLAA==
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+From: Chengfeng Lin <lin2530632123@gmail.com>
+In-Reply-To: <aw2onPsw6K2r6Yfy@gremlin>
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+ <aw2fLfCw1k7_SUUV@gremlin> <CANGjgdkxcEXQY5ssDB6x9_VFFtYreUJYRz3T1wL63UAiUCMkgA@mail.gmail.com>
+ <aw2onPsw6K2r6Yfy@gremlin>
+Date: Mon, 30 Nov 2026 12:13:09 -0500
+X-Gm-Features: Aa3M54rHa0HtplTjLP3N6XUV8g5NeY9mi-rIWlUTk9rGrr3QM0U68cT4RgAm31s
+Message-ID: <CANGjgdnuD=f7M=pDL-0maX5jPdiJ_v+_OFoxB3hwPTTLxR=KHA@mail.gmail.com>
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+To: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Dev Jain <dev.jain@arm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Lorenzo,
+
+No worries at all, and thanks for the note. The [DISCUSSION] prefix is
+a good suggestion and would have made my intent clearer. I'll use it
+for similar threads in the future.
+
+I appreciate the feedback and the discussion.
+
+Best,
+Chengfeng
 
 
-On Fri, 27 Nov 2026 13:29:36 +0000, Lee Jones wrote:
-> clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
-
-Applied, thanks!
-
-[1/1] clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
-      https://git.kernel.org/clk/linux/c/beab724407a8
-
-Best regards,
--- 
-Brian Masney <masneyb@kernel.org>
-
+On Mon, 30 Nov 2026 16:48:33 +0000, "Lorenzo Stoakes (ARM)"
+<ljs@kernel.org> wrote:
+> On Mon, Nov 30, 2026 at 08:44:45AM -0800, Chengfeng Lin wrote:
+> > Hi Lorenzo,
+> >
+> > Thanks for taking a look. I meant to share a microbenchmark result,
+> > not submit an RFC or patch. Sorry I didn=E2=80=99t make that clear.
+> >
+> > I don=E2=80=99t have evidence that this matters in an application workl=
+oad,
+> > and the follow-up test actually showed a slowdown when most offsets
+> > were nonzero. I agree that these results don=E2=80=99t justify adding t=
+he
+> > branch, so I won=E2=80=99t pursue the change.
+>
+> Ack OK well I don't want to scare away reasonable discussion either :P
+>
+> Probably the easiest way to clarify is to prefix [DISCUSSION] to the thre=
+ad
+> but I don't think we really have a great convention for this.
+>
+> Always with this stuff it's a bit of a 'why are we doing X' vs. benefit
+> trade-off.
+>
+> But do welcome feedback + discussion, sorry didn't mean to dissuade that =
+:)
+>
+> --
+> Cheers, Lorenzo
