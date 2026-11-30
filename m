@@ -1,75 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064074;
-	b=dKvwsI5p2Xrdp+dJV0vih2VQGTnVm7/iqsn7AMJ73G80cX+D0K4UPcEkTb4EhtZfLURx
-	 O7A2ojadCVp5KYACTfjxCFr7aBVo4WwawvW+lVZd4gwDmGYp2y8ttaYarOlgtpfDRRoN8
-	 ygfdXg1Wxvw6Qle/nsTN8RUrwa0O40JjKkSLt7yuYnaV/rvBJ+yOkBQEyDYvxJnhvws3D
-	 eAoQ6xpYjLEY59bUUAabj0rFlcRZCbwugtZeCpwDlEbHBtNl7gqeJsWfwFIMIfIo/FeFn
-	 aq+9fxU+BgRAbC14nh4Nydxt89KDGJ8fmHbAuVILRDkIClfI5SXzuVgDzyeQY0oW3mw==
+	t=1796064095;
+	b=z0CNWilDnL31oDGtliJwFc7KApU8I3QXlm00/K8uiFFJ21niDifelyv2QT7dqZ545Whe
+	 Sn+LBrLnaSawaaGrx9JOwCYy88a8qNf/6b8vPM5rBVg8HuRoDGKbZv+dD1TH0u8oy0qld
+	 0c8o1oHL+2g8v7snOFLFT9AwOIopYvmW0E136ecL+RdBRnSYVGn9P5kABAKR96Dc2UgGm
+	 cMnP3WXsVhR0FsX3IXwZ+ltTbjcRghAku5dGPMAswpkhIEB7nVvVWPIN2acHgwV1Vvxbl
+	 Hg4DWTZH2QTSEmZnmXmsWs+oyPXMYAK8GXYyPp5S8yOBeA16D1l7zU3vjxqxq8uuthA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=0kEUSg37vnmH3MBTVqdv+UrBQeWiNudKfZwafd3iw3I=;
-	b=3N0tDutl5ilihvrh/gktWoYrH1HsifXt57vZadv+oHKhlC+tX0mnBevrlNZZC5UxmmHi
-	 /dYhJ5JjEit982FuNEl2vpoGfz4AVDn48H2TagJuWeGcp6yDI6kqkh0t9QeA7lhVAXcrW
-	 xYejvY/8HRp5Mi6hCB1rU6nu46k4ws5pi+jaEjhM/uU8q1Psvw8B4+CSAazLzDbdB3wpO
-	 FXO/BQkR3asvcO9xx6GHQq5Bcx7U+AMQpKrC8Nwto2jf5qm1kHjRvdAPjh77slTYwHKrE
-	 9zmArZw+mjLNml/t7/xawHC+tNclNkPX5usbcYOHvZplvVAXuDEiiZYCUV2GGsywvwQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+	b=P5YTlPVG5vj4qrqBdl+ei/4t/BM6bP7quRNdPZILq+thX8nI7MKJa5oOzmmZmMVbJ+Tr
+	 9KtfJC4xLZHoc84BKqZp2qD3p4IVpeGuBbraY83VnZU+QidVcxHhd1hAgD4Yk4DS9mboH
+	 l/0+54wGoM+zVBI+7eW1AQbzzY/SC0o62RGe2JoQq6pszLtj9C2ozkzi7TT61hbw/aAGy
+	 zH6EBDxGh2fT5GyufU3Eyx3Iog3HjImtuP2Jd45s8yq3uqgnWSMvVoI5co1l/+5CJF2Xc
+	 mU0fkspPBVhlHGpFI8ZwejAuPLMG4pcdDV4eFlCyTHHI+kRrhdUbgvmGegoW95zxWhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aveF3qcq;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l;
+	arc=none smtp.remote-ip=209.85.222.53
+Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7CB5606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:41:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CB5606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4477606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4477606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aveF3qcq
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so15748528eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:41:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l
+Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-9906034086cso2999274241.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:41:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796064072; x=1796668872; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0kEUSg37vnmH3MBTVqdv+UrBQeWiNudKfZwafd3iw3I=;
-        b=aveF3qcqWuyLH9xCEYCFrDBWiduPJzaJzzRLDC+pBwi7Rf3Mq5hJRhyw+htrO5CrQy
-         TU1t7FToZZCLW1+yhVonSagx9yapQ72QUfDoulYKY40rM8wZdei4lRE4mr8iY62VlCEj
-         SypU6fSvDKQiZCV2O+ojUgVkF3oL99mBb2h7KpHN586J/0tMURLzr/WLxRHQCgmOBcSI
-         C/GYcwLLveSCiZ+5fuOh0ILxs6y+m9aGijTLSfyV9gh+/4dukWtAmJkDTAFYEDqBSiO4
-         xMyW2kJsZ189sC4YK6PzSUZc+T4A4aCg3QWbelz8wxnY7rh73SPOVfcgem33jLa6+CIn
-         FVRw==
+        d=gourry.net; s=google; t=1796064094; x=1796668894; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=RlLD5X8l3kK1wkANFKoQ6rj/cL2lxnKh6kzshDCIiVIxJhIr+aj3IJRHeYT0VgXB1t
+         a8xIBjjmIesWLh8BrcpocY/hEZxgciVp/T6rfQ5ttK6tQqsijYfI7l4EAxkwaRTSQ6Zi
+         mFr0mJ/4lI6EC2YDyIKN1J2subUyaYoVVKam+aWh2q/BT01M+cj3kRKiRZxGY0f1RRbj
+         MdoKvX2yLOmYWvdTFKhbreXwRflB3NMa0fdx7O2UcEmk7SFmz/mEq+GcoNjODhE/N2mo
+         xZshHinjoLZZw/wcojndkgzFWa2OOGohiAAOxIBtnZjQay7/lHpdGJs3T/+c69NaZ4zQ
+         tNZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064072; x=1796668872;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0kEUSg37vnmH3MBTVqdv+UrBQeWiNudKfZwafd3iw3I=;
-        b=Ug9IIA38RRxveNqo/41R/d1q+2xsa4vpBnvSNvhNff6/F5b5vaGZIuZwnvPx53W5lf
-         STTIXohOPAMDrVEd1CbYSwcjDCQDm95AfQfuwFZK4xuNLfQtzgczMxnA+FNsXM1yMfBW
-         JhUldBcjJHgl0dwRG0kvMKWjf/9zVmEZUShjIUenktrxIRGJe9ID2nSmTcLybbaJ77Rv
-         Bw0J9N4cgE/JEVJ+gynLDd1a46qohBsQMER6T0FfF39T+PNGWXJ1tv+s8AzuUW/jt1uc
-         92OVApctrue/d1fE9aKcfSEbaZXe66faQfu8gRXfcbwU2gWI03/7kB3/B8rD2pexiZyu
-         1LEA==
-X-Forwarded-Encrypted: i=1; AL+hErEk7lC+KeALY2wg+jgp09wF0CDfVGJv0uTIXbAxJUrJNIcVxgwhTgbXRNWMxk6eVljJtDQ7t0euO5CW2q8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sZrlS1neWqibXrs1aG1/WQ9dRLT7gS+SisZH1phudCFVXM3vB
-	T2VXGbw1svevRSz8oCaRFMC6hhkHp6I2/4uNSc9iIdWZ9t0Yu8bnKlqSnNiiiPFxBAi4mslpHn6
-	jxlJPy/ZsdQ==
-X-Received: from dybnj14.prod.google.com ([2002:a05:7300:d08e:b0:381:f292:18e4])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:f02:b0:378:7434:a526
- with SMTP id 5a478bee46e88-3856f8519d9mr33373249eec.14.1796064071477; Mon, 30
- Nov 2026 10:41:11 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:41:06 -0800
-In-Reply-To: <8b61be11e09ae7f663253cde769eff5456ebc263.1796063587.git.irogers@google.com>
+        d=1e100.net; s=20260707; t=1796064094; x=1796668894;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=gZPdb12rh/iy5NBYpGRfISc+NPfJWL69a53YqDaxojEBk+LnNmLMZYZX3Lai7f8Dw/
+         EUOvt87fIrRWHinJOGY/Da6gP2aWfo8EEdp8QNwQbNT/i2VGOpN/7LBnaK3+vcKWjHL6
+         kyiV+zMC66Imv0/51tbqjdDvWzil2RPOgZb4BBJA+nU54G9kFzgJZ7SrMBOl/Y9YhsmM
+         HL3rBcwZNbUXtt+9AxJP1dRp+Cvxs4P+xF94HYDRAcwrsMzxz0rYXJxWVdFDXlIy/aOM
+         cVGdhmmpw47lxldFe7UvZkgVB7VZUzx/TFt9PVp5jDK4R2GwXJabBv0VP+8zeUf+KVcP
+         62GA==
+X-Forwarded-Encrypted: i=1; AL+hErHa7wgYhRVT3VQvc154WTVrSvWL+KyW7j+Tkcr0P5gK7jAmjcaXi07k6MLJsxeK5kT+sqgVRPu0x5ZUdWM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EOrvmx4BalEcM84rClIHKTLmJM1n8Nb/zXxQ0cZV3FVrtSv4F
+	Y7byAUCLv1FocBJFU4669MS4N+4RRJfDdUlVnnUQrucPaKJ49iwRmNjWP8FfKaB4B8A=
+X-Gm-Gg: AZFdTZd6INRZjhDbRXDh8a91Np6i0Ou9/fUgnDUFo8te9XT8ur6T4GI9aJbAa1px5ya
+	BcLFBQebPciUoUiNNHa5mhzFn7WKCffjK7qkx5/O8QBqifYxWeTGoYyQAJ2MBcy/i1aa547ZDgh
+	Xq5cIBDygF5PokV+BO8T6+GiqgF/noetQq5L4tWdybby+wpSClFXert8hhj5dIiOQWYBDwygChL
+	PiAuL15LK9Xztpwjj+i4DmEZDZNmx6KaTqL0IudaqvemeNkhawsSpmuUBptTQNBqcMtEbF2Q73q
+	dQeab/bZv0c2OReMaAQ9Lxcl5E6U2U7sLs/45IP9kHNbbglxQUJDJX2AC01JP4do39ACtI/nTP5
+	xcuZQP3Gm6N1Qjwb8dq24SCyiK/1k+aucEL6HVWpNFhiZJwF4x+iC+y3JRInmd2u3Ae+hplYEZJ
+	JIHvyA0sNBdwRtVUzQ4JvJY8GztXxD8kpcMILkBySwaVNk6OXGJPX7HOVQdxpnCCFWohef4+RcA
+	0UUZgIRqmpXuMJHfKJjeY5n3YsxwUt72WYS9gsHaTZHFZxQRbnzUxWGIcrPHe+fde+9kjYgKg1S
+	TmyHJuvHo2zI2Bwpsom2npdvfz9tMd0bEC/c7/Fr0/DAzXIRTNVmGPhpR9l9SWDUn/5Fl5c8ELd
+	+fH8ADrg=
+X-Received: by 2002:a05:6102:2ad4:b0:7a7:196a:84ea with SMTP id ada2fe7eead31-7d744311a7fmr20975026137.34.1796064093365;
+        Mon, 30 Nov 2026 10:41:33 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b081csm299192426d6.7.2026.11.30.10.41.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:41:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,836 +88,184 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <8b61be11e09ae7f663253cde769eff5456ebc263.1796063587.git.irogers@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <a94c838a36f96010cb1ccc0709e58754b5f65523.1796063587.git.irogers@google.com>
-Subject: [PATCH v4 2/2] perf test: Add filtered event enabled time tests to event-times
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	Andi Kleen <ak@linux.intel.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
-	Kan Liang <kan.liang@linux.intel.com>, Thomas Falcon <thomas.falcon@intel.com>, 
-	Stephane Eranian <eranian@google.com>, Ian Rogers <irogers@google.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 00/60] Private NUMA nodes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awcbCkFUNfBp3ANM@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <awMdeK8O-5mffg2m@yury>
+ <179537469194.412063.13456998694958645706.b4-reply@b4>
+ <awNavE8dAGr-amfQ@yury>
+ <179542121527.412063.3452837736734095837.b4-reply@b4>
+ <awcbCkFUNfBp3ANM@yury>
+Date: Mon, 30 Nov 2026 13:41:30 -0500
+Message-Id: <179606409008.412063.14078709203102662193.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Extend the "Event times" test suite (tools/perf/tests/event-times.c)
-with subtests verifying that filtered-out events stay in
-PERF_EVENT_STATE_ON and do not accrue bogus total_time_enabled:
+On 2026-11-25 12:29 -0500, Yury Norov wrote:
+> > 
+> > Patch count is not what we want to be optimizing for here.
+> > 
+> > Your branch carries the same code (+3 lines net actually).
+> 
+> Line count is neither the metrics.
+> 
 
-- Task and CPU filtered event times: open a cpu-clock event targeting
-  both the current thread and one CPU, verifying zero enabled/running
-  time when enabled on a non-matching CPU (including the mmap userpage),
-  matching enabled and running times on the target CPU, zero time
-  accrued after migrating away, and matching times across fork()
-  inheritance.
-- Hybrid PMU filtered event times: on systems with multiple core PMUs
-  (including >2 core types), iterate all core PMUs and verify per-task
-  core PMU events accrue zero enabled time while running on CPUs
-  belonging to any other core PMU.
-- Multiplexed and group filtered event times: iterate core PMUs and
-  verify flexible events and groups in PERF_EVENT_STATE_INACTIVE
-  (including siblings promoted to group leader on leader close)
-  transition back to PERF_EVENT_STATE_ON on context switch and accrue
-  zero enabled time after migrating to a filtered-out CPU.
+Right, i'm pointing out it doesn't appreciably reduce complexity.
 
-Reuse struct affinity from tools/perf/util/affinity.{c,h}, hardening
-affinity__setup() to retry on EINVAL for large kernel cpumasks, adding
-affinity__has_cpu(), and returning an error status from affinity__set().
+It's the same code just shuffled around.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-v3:
-  - Try PERF_TYPE_HARDWARE with PERF_COUNT_HW_CPU_CYCLES first on
-    non-hybrid systems (perf_pmus__num_core_pmus() <= 1) in
-    open_core_pmu_event() before falling back to raw PMU configs, as
-    spotted by Sashiko on v2:
-    https://lore.kernel.org/linux-perf-users/c41f98313862f6545863598dcde871cfb80aba59.1795582691.git.irogers@google.com/
-  - Loop over candidate configs in open_core_pmu_event() and iterate all
-    core PMUs via perf_pmus__scan_core() in the hybrid and multiplexing
-    subtests to support hybrid machines with >2 CPU types.
----
- tools/perf/tests/event-times.c | 550 ++++++++++++++++++++++++++++++++-
- tools/perf/util/affinity.c     | 100 ++++--
- tools/perf/util/affinity.h     |   5 +-
- 3 files changed, 620 insertions(+), 35 deletions(-)
+> > It also broke get_mempolicy(MPOL_F_MEMS_ALLOWED) - it now returns
+> > memoryless nodes even if the system doesn't have a private node.
+> >
+> > > The more important thing is that N_MEMORY and the proposed N_MEMORY_NOALLOC
+> > > is a disjoint, contrary to N_MEMORY and N_MEMORY_COMMON.
+> > 
+> > The proposal here is not novel - version 5 was also disjoint:
+> > https://lore.kernel.org/linux-mm/20260720193431.3841992-5-gourry@gourry.net/
+> 
+> Alright, this is the important piece of information, and it's not
+> highlighted in the cover letter at all.
+> 
+> For the next iteration, please use the [PATCH v7] tag to highlight that
+> there's some history and background for the current design.
+>
 
-diff --git a/tools/perf/tests/event-times.c b/tools/perf/tests/event-times.c
-index 56dd37ca760e..92246c110767 100644
---- a/tools/perf/tests/event-times.c
-+++ b/tools/perf/tests/event-times.c
-@@ -1,18 +1,31 @@
- // SPDX-License-Identifier: GPL-2.0
-+#include <linux/bitmap.h>
- #include <linux/compiler.h>
-+#include <linux/perf_event.h>
- #include <linux/string.h>
- #include <errno.h>
- #include <inttypes.h>
-+#include <stdlib.h>
- #include <string.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
- #include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
-+#include <internal/lib.h>
- #include <perf/cpumap.h>
-+#include "cloexec.h"
- #include "tests.h"
- #include "evlist.h"
- #include "evsel.h"
- #include "debug.h"
- #include "parse-events.h"
-+#include "pmu.h"
-+#include "pmus.h"
- #include "thread_map.h"
- #include "target.h"
-+#include "util/affinity.h"
-+#include "../perf-sys.h"
- 
- static int attach__enable_on_exec(struct evlist *evlist)
- {
-@@ -239,4 +252,539 @@ static int test__event_times(struct test_suite *test __maybe_unused, int subtest
- 	return ret;
- }
- 
--DEFINE_SUITE("Event times", event_times);
-+static int find_two_allowed_cpus(const struct affinity *aff, int *cpu0, int *cpu1)
-+{
-+	unsigned long c0, c1;
-+
-+	c0 = find_first_bit(aff->orig_cpus, aff->cpu_set_bits);
-+	if (c0 >= aff->cpu_set_bits)
-+		return -1;
-+
-+	c1 = find_next_bit(aff->orig_cpus, aff->cpu_set_bits, c0 + 1);
-+	if (c1 >= aff->cpu_set_bits)
-+		return -1;
-+
-+	*cpu0 = (int)c0;
-+	*cpu1 = (int)c1;
-+	return 0;
-+}
-+
-+static int first_allowed_pmu_cpu(const struct affinity *aff,
-+				 const struct perf_pmu *pmu)
-+{
-+	struct perf_cpu cpu;
-+	unsigned int idx;
-+
-+	if (!pmu || !pmu->cpus || perf_cpu_map__is_empty(pmu->cpus)) {
-+		unsigned long c = find_first_bit(aff->orig_cpus, aff->cpu_set_bits);
-+
-+		return c < aff->cpu_set_bits ? (int)c : -1;
-+	}
-+
-+	perf_cpu_map__for_each_cpu(cpu, idx, pmu->cpus) {
-+		if (affinity__has_cpu(aff, cpu.cpu))
-+			return cpu.cpu;
-+	}
-+	return -1;
-+}
-+
-+static uint64_t mono_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
-+}
-+
-+static void burn_user_ms(unsigned int ms)
-+{
-+	uint64_t end = mono_ns() + (uint64_t)ms * 1000000ULL;
-+
-+	while (mono_ns() < end) {
-+		for (int i = 0; i < 10000; i++)
-+			asm volatile("" : "+r"(i) :: "memory");
-+	}
-+}
-+
-+struct read_times {
-+	uint64_t val;
-+	uint64_t ena;
-+	uint64_t run;
-+};
-+
-+static int read_times(int fd, struct read_times *rt)
-+{
-+	return read(fd, rt, sizeof(*rt)) == (ssize_t)sizeof(*rt) ? 0 : -1;
-+}
-+
-+static int open_core_pmu_event(const struct perf_pmu *pmu, pid_t pid, int cpu,
-+			       int group_fd, bool disabled)
-+{
-+	struct {
-+		__u32 type;
-+		__u64 config;
-+	} candidates[3];
-+	unsigned long flags = perf_event_open_cloexec_flag();
-+	int nr_candidates = 0;
-+
-+	if (perf_pmus__num_core_pmus() <= 1) {
-+		candidates[nr_candidates].type = PERF_TYPE_HARDWARE;
-+		candidates[nr_candidates].config = PERF_COUNT_HW_CPU_CYCLES;
-+		nr_candidates++;
-+	} else if (perf_pmus__supports_extended_type()) {
-+		candidates[nr_candidates].type = PERF_TYPE_HARDWARE;
-+		candidates[nr_candidates].config =
-+			((__u64)pmu->type << PERF_PMU_TYPE_SHIFT) |
-+			PERF_COUNT_HW_CPU_CYCLES;
-+		nr_candidates++;
-+	}
-+	candidates[nr_candidates].type = pmu->type;
-+	candidates[nr_candidates].config = 0x3c;
-+	nr_candidates++;
-+	candidates[nr_candidates].type = pmu->type;
-+	candidates[nr_candidates].config = 0;
-+	nr_candidates++;
-+
-+	for (int i = 0; i < nr_candidates; i++) {
-+		struct perf_event_attr attr = {
-+			.type = candidates[i].type,
-+			.size = sizeof(attr),
-+			.config = candidates[i].config,
-+			.read_format = PERF_FORMAT_TOTAL_TIME_ENABLED |
-+				       PERF_FORMAT_TOTAL_TIME_RUNNING,
-+			.disabled = disabled ? 1 : 0,
-+			.exclude_kernel = 1,
-+			.exclude_hv = 1,
-+		};
-+		int fd = sys_perf_event_open(&attr, pid, cpu, group_fd, flags);
-+
-+		if (fd >= 0)
-+			return fd;
-+	}
-+	return -1;
-+}
-+
-+/*
-+ * Verify that an event opened on both a task and a specific CPU remains in
-+ * PERF_EVENT_STATE_ON (accruing neither enabled nor running time) when enabled
-+ * or scheduled on other CPUs, including across fork() inheritance.
-+ */
-+static int test__event_times_task_and_cpu(struct test_suite *test __maybe_unused,
-+					  int subtest __maybe_unused)
-+{
-+	struct perf_event_attr attr = {
-+		.type = PERF_TYPE_SOFTWARE,
-+		.size = sizeof(attr),
-+		.config = PERF_COUNT_SW_CPU_CLOCK,
-+		.read_format = PERF_FORMAT_TOTAL_TIME_ENABLED |
-+			       PERF_FORMAT_TOTAL_TIME_RUNNING,
-+		.disabled = 1,
-+		.inherit = 1,
-+		.exclude_kernel = 1,
-+		.exclude_hv = 1,
-+	};
-+	struct perf_event_mmap_page *up = MAP_FAILED;
-+	struct read_times rt0, rt_before, rt_after, rt_child;
-+	struct affinity aff = {};
-+	int cpu0, cpu1, fd = -1, status = 0;
-+	int ret = TEST_FAIL;
-+	pid_t pid;
-+
-+	if (affinity__setup(&aff) < 0)
-+		return TEST_SKIP;
-+
-+	if (find_two_allowed_cpus(&aff, &cpu0, &cpu1) < 0 ||
-+	    affinity__set(&aff, cpu1) < 0) {
-+		ret = TEST_SKIP;
-+		goto out;
-+	}
-+
-+	fd = sys_perf_event_open(&attr, 0, cpu0, -1, perf_event_open_cloexec_flag());
-+	if (fd < 0) {
-+		ret = (errno == EACCES || errno == EPERM) ? TEST_SKIP : TEST_FAIL;
-+		goto out;
-+	}
-+
-+	up = mmap(NULL, page_size, PROT_READ, MAP_SHARED, fd, 0);
-+
-+	/* Enable while running on non-matching cpu1: must stay in ON state. */
-+	if (ioctl(fd, PERF_EVENT_IOC_ENABLE, 0) < 0)
-+		goto out;
-+
-+	burn_user_ms(25);
-+	if (read_times(fd, &rt0) < 0)
-+		goto out;
-+	if (rt0.ena != 0 || rt0.run != 0) {
-+		pr_debug("FAILED: filtered CPU %d: ena=%" PRIu64 " run=%" PRIu64 "\n",
-+			 cpu1, rt0.ena, rt0.run);
-+		goto out;
-+	}
-+	if (up != MAP_FAILED && (up->time_enabled != 0 || up->time_running != 0)) {
-+		pr_debug("FAILED: userpage accrued time while ON: ena=%llu run=%llu\n",
-+			 (unsigned long long)up->time_enabled,
-+			 (unsigned long long)up->time_running);
-+		goto out;
-+	}
-+
-+	/* Run on matching cpu0: enabled and running time must match. */
-+	if (affinity__set(&aff, cpu0) < 0)
-+		goto out;
-+	burn_user_ms(25);
-+	if (read_times(fd, &rt0) < 0 || rt0.run == 0 || rt0.ena != rt0.run) {
-+		pr_debug("FAILED: mismatch on matching CPU %d: ena=%" PRIu64 " run=%" PRIu64 "\n",
-+			 cpu0, rt0.ena, rt0.run);
-+		goto out;
-+	}
-+
-+	/* Migrate back to cpu1: neither enabled nor running time may advance. */
-+	if (affinity__set(&aff, cpu1) < 0 || read_times(fd, &rt_before) < 0)
-+		goto out;
-+	burn_user_ms(25);
-+	if (read_times(fd, &rt_after) < 0)
-+		goto out;
-+	if (rt_after.ena != rt_before.ena || rt_after.run != rt_before.run ||
-+	    rt_after.ena != rt_after.run) {
-+		pr_debug("FAILED: CPU %d: %" PRIu64 "/%" PRIu64 " -> %" PRIu64 "/%" PRIu64 "\n",
-+			 cpu1, rt_before.ena, rt_before.run, rt_after.ena, rt_after.run);
-+		goto out;
-+	}
-+
-+	/* Verify inherited child event also stays in ON state on cpu1. */
-+	pid = fork();
-+	if (pid < 0)
-+		goto out;
-+	if (pid == 0) {
-+		if (affinity__set(&aff, cpu0) < 0)
-+			_exit(1);
-+		burn_user_ms(20);
-+		if (affinity__set(&aff, cpu1) < 0)
-+			_exit(1);
-+		burn_user_ms(20);
-+		_exit(0);
-+	}
-+	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
-+		goto out;
-+
-+	if (read_times(fd, &rt_child) < 0 ||
-+	    rt_child.run <= rt_after.run || rt_child.ena != rt_child.run) {
-+		pr_debug("FAILED: inherited task+CPU mismatch: ena=%" PRIu64 " run=%" PRIu64 "\n",
-+			 rt_child.ena, rt_child.run);
-+		goto out;
-+	}
-+
-+	ret = TEST_OK;
-+out:
-+	if (up != MAP_FAILED)
-+		munmap(up, page_size);
-+	if (fd >= 0)
-+		close(fd);
-+	affinity__cleanup(&aff);
-+	return ret;
-+}
-+
-+/*
-+ * On hybrid / heterogeneous systems (>1 core PMU, including >2 CPU types),
-+ * iterate all core PMUs and verify per-task events on each core PMU do not
-+ * accrue enabled time while the task executes on CPUs belonging to any other
-+ * core PMU.
-+ */
-+static int test__event_times_hybrid(struct test_suite *test __maybe_unused,
-+				    int subtest __maybe_unused)
-+{
-+	struct hybrid_pmu_entry {
-+		const struct perf_pmu *pmu;
-+		int cpu;
-+		int fd;
-+	} *entries = NULL;
-+	struct read_times *before = NULL, *after = NULL;
-+	struct perf_pmu *pmu = NULL;
-+	struct affinity aff = {};
-+	int max_pmus = perf_pmus__num_core_pmus();
-+	int nr_pmus = 0, checked_pairs = 0;
-+	int ret = TEST_FAIL;
-+
-+	if (max_pmus <= 1)
-+		return TEST_SKIP;
-+
-+	if (affinity__setup(&aff) < 0)
-+		return TEST_SKIP;
-+
-+	entries = calloc(max_pmus, sizeof(*entries));
-+	if (entries) {
-+		for (int i = 0; i < max_pmus; i++)
-+			entries[i].fd = -1;
-+	}
-+	before = calloc(max_pmus, sizeof(*before));
-+	after = calloc(max_pmus, sizeof(*after));
-+	if (!entries || !before || !after)
-+		goto out;
-+
-+	while ((pmu = perf_pmus__scan_core(pmu)) != NULL && nr_pmus < max_pmus) {
-+		int c;
-+
-+		if (!pmu->cpus || perf_cpu_map__is_empty(pmu->cpus))
-+			continue;
-+		c = first_allowed_pmu_cpu(&aff, pmu);
-+		if (c < 0)
-+			continue;
-+		entries[nr_pmus].pmu = pmu;
-+		entries[nr_pmus].cpu = c;
-+		nr_pmus++;
-+	}
-+
-+	if (nr_pmus < 2 || affinity__set(&aff, entries[0].cpu) < 0) {
-+		ret = TEST_SKIP;
-+		goto out;
-+	}
-+
-+	for (int i = 0; i < nr_pmus; i++) {
-+		entries[i].fd = open_core_pmu_event(entries[i].pmu, 0, -1, -1, true);
-+		if (entries[i].fd < 0) {
-+			ret = TEST_SKIP;
-+			goto out;
-+		}
-+	}
-+
-+	for (int i = 0; i < nr_pmus; i++) {
-+		if (ioctl(entries[i].fd, PERF_EVENT_IOC_ENABLE, 0) < 0)
-+			goto out;
-+	}
-+
-+	for (int i = 0; i < nr_pmus; i++) {
-+		struct perf_cpu pc = { .cpu = entries[i].cpu };
-+
-+		if (affinity__set(&aff, entries[i].cpu) < 0)
-+			goto out;
-+
-+		for (int j = 0; j < nr_pmus; j++) {
-+			if (read_times(entries[j].fd, &before[j]) < 0)
-+				goto out;
-+		}
-+
-+		if (i == 0) {
-+			for (int j = 1; j < nr_pmus; j++) {
-+				if (!perf_cpu_map__has(entries[j].pmu->cpus, pc) &&
-+				    (before[j].ena != 0 || before[j].run != 0)) {
-+					pr_debug("FAILED: %s accrued time before running\n",
-+						 entries[j].pmu->name);
-+					goto out;
-+				}
-+			}
-+		}
-+
-+		burn_user_ms(25);
-+
-+		for (int j = 0; j < nr_pmus; j++) {
-+			if (read_times(entries[j].fd, &after[j]) < 0)
-+				goto out;
-+		}
-+
-+		if (after[i].ena <= before[i].ena) {
-+			pr_debug("FAILED: %s accrued 0 time on CPU %d\n",
-+				 entries[i].pmu->name, entries[i].cpu);
-+			goto out;
-+		}
-+
-+		for (int j = 0; j < nr_pmus; j++) {
-+			if (j == i || perf_cpu_map__has(entries[j].pmu->cpus, pc))
-+				continue;
-+			checked_pairs++;
-+			if (after[j].ena != before[j].ena ||
-+			    after[j].run != before[j].run) {
-+				pr_debug("FAILED: on %s CPU %d, %s ena %" PRIu64 "->%" PRIu64 "\n",
-+					 entries[i].pmu->name, entries[i].cpu,
-+					 entries[j].pmu->name, before[j].ena, after[j].ena);
-+				goto out;
-+			}
-+		}
-+	}
-+
-+	ret = checked_pairs > 0 ? TEST_OK : TEST_SKIP;
-+out:
-+	if (entries) {
-+		for (int i = 0; i < nr_pmus; i++) {
-+			if (entries[i].fd >= 0)
-+				close(entries[i].fd);
-+		}
-+		free(entries);
-+	}
-+	free(before);
-+	free(after);
-+	affinity__cleanup(&aff);
-+	return ret;
-+}
-+
-+static int test_one_pmu_mux_migration(const struct perf_pmu *pmu,
-+				      struct affinity *aff)
-+{
-+	enum { NR_FLEX = 12, NR_CHECK = 14 };
-+	struct read_times before[NR_CHECK], after[NR_CHECK];
-+	int flex_fds[NR_FLEX];
-+	int leader_fd = -1, sib_fd = -1, dis_sib_fd = -1;
-+	int cpu0 = -1, cpu1 = -1, ev_cpu = -1;
-+	unsigned long c;
-+	int ret = TEST_FAIL;
-+
-+	for (int i = 0; i < NR_FLEX; i++)
-+		flex_fds[i] = -1;
-+
-+	cpu0 = first_allowed_pmu_cpu(aff, pmu);
-+	if (cpu0 < 0)
-+		return TEST_SKIP;
-+
-+	if (perf_pmus__num_core_pmus() > 1 && pmu->cpus &&
-+	    !perf_cpu_map__is_empty(pmu->cpus)) {
-+		for_each_set_bit(c, aff->orig_cpus, aff->cpu_set_bits) {
-+			struct perf_cpu pc = { .cpu = (int)c };
-+
-+			if (!perf_cpu_map__has(pmu->cpus, pc)) {
-+				cpu1 = (int)c;
-+				break;
-+			}
-+		}
-+		ev_cpu = -1;
-+	} else {
-+		for_each_set_bit(c, aff->orig_cpus, aff->cpu_set_bits) {
-+			if ((int)c != cpu0) {
-+				cpu1 = (int)c;
-+				break;
-+			}
-+		}
-+		ev_cpu = cpu0;
-+	}
-+
-+	if (cpu1 < 0 || affinity__set(aff, cpu0) < 0)
-+		return TEST_SKIP;
-+
-+	for (int i = 0; i < NR_FLEX; i++) {
-+		flex_fds[i] = open_core_pmu_event(pmu, 0, ev_cpu, -1, false);
-+		if (flex_fds[i] < 0) {
-+			ret = TEST_SKIP;
-+			goto out;
-+		}
-+	}
-+
-+	leader_fd = open_core_pmu_event(pmu, 0, ev_cpu, -1, false);
-+	if (leader_fd < 0) {
-+		ret = TEST_SKIP;
-+		goto out;
-+	}
-+	sib_fd = open_core_pmu_event(pmu, 0, ev_cpu, leader_fd, false);
-+	dis_sib_fd = open_core_pmu_event(pmu, 0, ev_cpu, leader_fd, true);
-+	if (sib_fd < 0 || dis_sib_fd < 0) {
-+		ret = TEST_SKIP;
-+		goto out;
-+	}
-+
-+	if (ioctl(dis_sib_fd, PERF_EVENT_IOC_ENABLE, 0) < 0)
-+		goto out;
-+
-+	burn_user_ms(30);
-+
-+	/* Detach leader while group may be INACTIVE to exercise sibling promotion. */
-+	close(leader_fd);
-+	leader_fd = -1;
-+	burn_user_ms(10);
-+
-+	if (affinity__set(aff, cpu1) < 0)
-+		goto out;
-+
-+	for (int i = 0; i < NR_FLEX; i++) {
-+		if (read_times(flex_fds[i], &before[i]) < 0)
-+			goto out;
-+	}
-+	if (read_times(sib_fd, &before[NR_FLEX]) < 0 ||
-+	    read_times(dis_sib_fd, &before[NR_FLEX + 1]) < 0)
-+		goto out;
-+
-+	burn_user_ms(20);
-+
-+	for (int i = 0; i < NR_FLEX; i++) {
-+		if (read_times(flex_fds[i], &after[i]) < 0)
-+			goto out;
-+	}
-+	if (read_times(sib_fd, &after[NR_FLEX]) < 0 ||
-+	    read_times(dis_sib_fd, &after[NR_FLEX + 1]) < 0)
-+		goto out;
-+
-+	for (int i = 0; i < NR_CHECK; i++) {
-+		if (before[i].ena == 0) {
-+			pr_debug("FAILED: %s event %d accrued 0 enabled time on CPU %d\n",
-+				 pmu->name, i, cpu0);
-+			goto out;
-+		}
-+		if (after[i].ena != before[i].ena || after[i].run != before[i].run) {
-+			pr_debug("FAILED: %s event %d CPU %d: %" PRIu64 " -> %" PRIu64 "\n",
-+				 pmu->name, i, cpu1, before[i].ena, after[i].ena);
-+			goto out;
-+		}
-+	}
-+
-+	ret = TEST_OK;
-+out:
-+	for (int i = 0; i < NR_FLEX; i++) {
-+		if (flex_fds[i] >= 0)
-+			close(flex_fds[i]);
-+	}
-+	if (leader_fd >= 0)
-+		close(leader_fd);
-+	if (sib_fd >= 0)
-+		close(sib_fd);
-+	if (dis_sib_fd >= 0)
-+		close(dis_sib_fd);
-+	return ret;
-+}
-+
-+/*
-+ * Verify that flexible events and groups in PERF_EVENT_STATE_INACTIVE (on
-+ * epc->flexible_inactive), including promoted group siblings after leader
-+ * close, transition back to PERF_EVENT_STATE_ON on sched_out and do not accrue
-+ * enabled time after migrating to a filtered-out CPU across all core PMUs.
-+ */
-+static int test__event_times_mux_migration(struct test_suite *test __maybe_unused,
-+					   int subtest __maybe_unused)
-+{
-+	struct perf_pmu *pmu = NULL;
-+	struct affinity aff = {};
-+	int tested = 0;
-+	int ret = TEST_SKIP;
-+
-+	if (affinity__setup(&aff) < 0)
-+		return TEST_SKIP;
-+
-+	while ((pmu = perf_pmus__scan_core(pmu)) != NULL) {
-+		int err = test_one_pmu_mux_migration(pmu, &aff);
-+
-+		if (err == TEST_FAIL) {
-+			ret = TEST_FAIL;
-+			goto out;
-+		}
-+		if (err == TEST_OK)
-+			tested++;
-+	}
-+
-+	if (tested > 0)
-+		ret = TEST_OK;
-+out:
-+	affinity__cleanup(&aff);
-+	return ret;
-+}
-+
-+static struct test_case tests__event_times[] = {
-+	TEST_CASE("Basic event times", event_times),
-+	TEST_CASE_REASON("Task and CPU filtered event times",
-+			 event_times_task_and_cpu,
-+			 "permissions or <2 allowed CPUs"),
-+	TEST_CASE_REASON("Hybrid PMU filtered event times",
-+			 event_times_hybrid,
-+			 "not hybrid or permissions"),
-+	TEST_CASE_REASON("Multiplexed and group filtered event times",
-+			 event_times_mux_migration,
-+			 "no hardware PMU or <2 allowed CPUs"),
-+	{	.name = NULL, }
-+};
-+
-+struct test_suite suite__event_times = {
-+	.desc = "Event times",
-+	.test_cases = tests__event_times,
-+};
-diff --git a/tools/perf/util/affinity.c b/tools/perf/util/affinity.c
-index 6c64b5f69a4e..e610eb959347 100644
---- a/tools/perf/util/affinity.c
-+++ b/tools/perf/util/affinity.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- /* Manage affinity to optimize IPIs inside the kernel perf API. */
- #define _GNU_SOURCE 1
-+#include <errno.h>
- #include <sched.h>
- #include <stdlib.h>
- #include <linux/bitmap.h>
-@@ -10,73 +11,98 @@
- #include "cpumap.h"
- #include "affinity.h"
- 
--static int get_cpu_set_size(void)
-+static size_t get_cpu_set_bits(void)
- {
--	int sz = cpu__max_cpu().cpu + 8 - 1;
-+	int max_cpu = cpu__max_cpu().cpu;
-+	size_t bits = max_cpu > 0 ? (size_t)max_cpu : 0;
-+
- 	/*
- 	 * sched_getaffinity doesn't like masks smaller than the kernel.
--	 * Hopefully that's big enough.
-+	 * Start at >= 4096 bits, aligned to BITS_PER_LONG so bitmap_zalloc()
-+	 * matches the exact byte size passed to sched_{get,set}affinity().
- 	 */
--	if (sz < 4096)
--		sz = 4096;
--	return sz / 8;
-+	if (bits < 4096)
-+		bits = 4096;
-+	return BITS_TO_LONGS(bits) * BITS_PER_LONG;
- }
- 
- int affinity__setup(struct affinity *a)
- {
--	int cpu_set_size = get_cpu_set_size();
-+	size_t bits = get_cpu_set_bits();
- 
--	a->orig_cpus = bitmap_zalloc(cpu_set_size * 8);
--	if (!a->orig_cpus)
--		return -1;
--	sched_getaffinity(0, cpu_set_size, (cpu_set_t *)a->orig_cpus);
--	a->sched_cpus = bitmap_zalloc(cpu_set_size * 8);
-+	*a = (struct affinity){};
-+	for (;;) {
-+		unsigned long *orig = bitmap_zalloc(bits);
-+
-+		if (!orig)
-+			return -1;
-+		if (sched_getaffinity(0, bits / 8, (cpu_set_t *)orig) == 0) {
-+			a->orig_cpus = orig;
-+			break;
-+		}
-+		zfree(&orig);
-+		if (errno != EINVAL || bits >= (1U << 20))
-+			return -1;
-+		bits <<= 1;
-+	}
-+
-+	a->sched_cpus = bitmap_zalloc(bits);
- 	if (!a->sched_cpus) {
- 		zfree(&a->orig_cpus);
- 		return -1;
- 	}
--	bitmap_zero((unsigned long *)a->sched_cpus, cpu_set_size);
--	a->changed = false;
-+	a->cpu_set_bits = bits;
- 	return 0;
- }
- 
-+bool affinity__has_cpu(const struct affinity *a, int cpu)
-+{
-+	return a && a->orig_cpus && cpu >= 0 &&
-+	       (size_t)cpu < a->cpu_set_bits && test_bit(cpu, a->orig_cpus);
-+}
-+
- /*
-  * perf_event_open does an IPI internally to the target CPU.
-  * It is more efficient to change perf's affinity to the target
-  * CPU and then set up all events on that CPU, so we amortize
-  * CPU communication.
-  */
--void affinity__set(struct affinity *a, int cpu)
-+int affinity__set(struct affinity *a, int cpu)
- {
--	int cpu_set_size = get_cpu_set_size();
-+	int err;
- 
- 	/*
- 	 * Return:
--	 * - if cpu is -1
-+	 * - if cpu is < 0 (e.g. -1)
- 	 * - restrict out of bound access to sched_cpus
- 	 */
--	if (cpu == -1 || ((cpu >= (cpu_set_size * 8))))
--		return;
-+	if (!a || !a->sched_cpus || cpu < 0 || (size_t)cpu >= a->cpu_set_bits)
-+		return -1;
- 
--	a->changed = true;
- 	__set_bit(cpu, a->sched_cpus);
- 	/*
--	 * We ignore errors because affinity is just an optimization.
--	 * This could happen for example with isolated CPUs or cpusets.
--	 * In this case the IPIs inside the kernel's perf API still work.
-+	 * Callers such as evlist ignore errors because affinity is just an
-+	 * optimization (for example with isolated CPUs or cpusets, where IPIs
-+	 * inside the kernel's perf API still work), while tests may check the
-+	 * return value.
- 	 */
--	sched_setaffinity(0, cpu_set_size, (cpu_set_t *)a->sched_cpus);
-+	err = sched_setaffinity(0, a->cpu_set_bits / 8, (cpu_set_t *)a->sched_cpus);
- 	__clear_bit(cpu, a->sched_cpus);
-+	if (err)
-+		return -1;
-+
-+	a->changed = true;
-+	return 0;
- }
- 
- static void __affinity__cleanup(struct affinity *a)
- {
--	int cpu_set_size = get_cpu_set_size();
--
--	if (a->changed)
--		sched_setaffinity(0, cpu_set_size, (cpu_set_t *)a->orig_cpus);
-+	if (a->changed && a->orig_cpus)
-+		sched_setaffinity(0, a->cpu_set_bits / 8, (cpu_set_t *)a->orig_cpus);
- 	zfree(&a->sched_cpus);
- 	zfree(&a->orig_cpus);
-+	a->cpu_set_bits = 0;
-+	a->changed = false;
- }
- 
- void affinity__cleanup(struct affinity *a)
-@@ -87,17 +113,25 @@ void affinity__cleanup(struct affinity *a)
- 
- void cpu_map__set_affinity(const struct perf_cpu_map *cpumap)
- {
--	int cpu_set_size = get_cpu_set_size();
--	unsigned long *cpuset = bitmap_zalloc(cpu_set_size * 8);
-+	size_t bits = get_cpu_set_bits();
-+	unsigned long *cpuset;
- 	struct perf_cpu cpu;
- 	unsigned int idx;
- 
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpumap) {
-+		if (cpu.cpu >= 0 && (size_t)cpu.cpu >= bits)
-+			bits = BITS_TO_LONGS((size_t)cpu.cpu + 1) * BITS_PER_LONG;
-+	}
-+
-+	cpuset = bitmap_zalloc(bits);
- 	if (!cpuset)
- 		return;
- 
--	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpumap)
--		__set_bit(cpu.cpu, cpuset);
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpumap) {
-+		if (cpu.cpu >= 0)
-+			__set_bit(cpu.cpu, cpuset);
-+	}
- 
--	sched_setaffinity(0, cpu_set_size, (cpu_set_t *)cpuset);
-+	sched_setaffinity(0, bits / 8, (cpu_set_t *)cpuset);
- 	zfree(&cpuset);
- }
-diff --git a/tools/perf/util/affinity.h b/tools/perf/util/affinity.h
-index 7341194b2298..d21028e2465f 100644
---- a/tools/perf/util/affinity.h
-+++ b/tools/perf/util/affinity.h
-@@ -3,16 +3,19 @@
- #define PERF_AFFINITY_H 1
- 
- #include <stdbool.h>
-+#include <stddef.h>
- 
- struct perf_cpu_map;
- struct affinity {
- 	unsigned long *orig_cpus;
- 	unsigned long *sched_cpus;
-+	size_t cpu_set_bits;
- 	bool changed;
- };
- 
- void affinity__cleanup(struct affinity *a);
--void affinity__set(struct affinity *a, int cpu);
-+bool affinity__has_cpu(const struct affinity *a, int cpu);
-+int affinity__set(struct affinity *a, int cpu);
- int affinity__setup(struct affinity *a);
- void cpu_map__set_affinity(const struct perf_cpu_map *cpumap);
- 
+I recently shifted my workflow to use b4 prep branches and didn't
+realize it didn't pick up the versioning, this will get fixed.
+
+> >    N_MEMORY and N_MEMORY_PRIVATE are mutually exclusive states.
+> > 
+> > I moved away from that because it changes the definition of N_MEMORY.
+> > 
+> > The subset model is easy to understand
+> > 
+> > N_MEMORY               - a node has memory
+> >  -> N_HIGH_MEMORY      - subset of N_MEMORY
+> >  -> N_NORMAL_MEMORY    - subset of N_MEMORY
+> >  -> N_MEMORY_COMMON    - subset of N_MEMORY
+> >  -> N_MEMORY_PRIVATE   - subset of N_MEMORY
+> >                          (COMMON and PRIVATE partition N_MEMORY)
+> >  -> N_MEMORY_<FEATURE> - subset of N_MEMORY
+> >                          all N_MEMORY_COMMON
+> > 			 some N_MEMORY_PRIVATE
+> > 
+> > It's additive. Users pick the set of nodes they want for their purpose
+> > and don't have to cobble sets together or remember special helpers.
+> > Users don't even need to know about private nodes most of the time
+> > (mempolicy being the one major exception here).
+> 
+> Do you support private nodes for HIGH_MEMORY? 
+>
+
+no in-tree architecture supports NUMA=Y and HIGHMEM=y
+
+> 
+> Does it mean that COMMON and PRIVATE is disjoint in this model(s)?
+
+Yes
+
+> If so, the COMMON is excessive.
+
+No.  COMMON is the set of nodes that don't include private.
+
+i.e. the set of nodes services / walkers / etc should use by default
+unless that service explicitely has been made to support private memory.
+
+Without common, anywhere you touch N_MEMORY needs to explicitly exclude
+N_MEMORY_PRIVATE.  Rather than make everyone know that, you have them
+walk N_MEMORY_COMMON instead.
+
+> 
+> I didn't understand the N_MEMORY_<FEATURE> passage. Can you please
+> elaborate on the 'all this, some that' part?
+> 
+
+consider COMPACTION
+
+compaction.c walks N_MEMORY_COMMON by default after the first set of
+conversions.  This means private memory is never touched by compaction.
+
+Later we introduce N_MEMORY_COMPACTION and compaction.c walks
+N_MEMORY_COMPACTION.
+
+A private-memory node-owner then registers the node with compaction
+support and compaction.c is allowed to walk / touch that node's memory
+because the feature gets turned on.
+
+COMMON nodes are automatically opted into every feature (because they're
+common memory - the kernel manages the memory by default).
+
+
+> If common and private is a disjoint, you need a single flag to cover
+> both states. Or I miss something on it?
+> 
+> Also, it looks like the 'COMMON' memory is one that available to MM
+> allocator and other API. Maybe N_MEMORY_MM then, if you still need the
+> name?
+
+N_MEMORY_(MEMORY_MANAGEMENT) lol
+
+N_MEMORY_MANAGED but that's equally confusing. this can be adjusted
+whenever in the series, since it's a big find/replace.  I'm not attached
+to any specific name.
+
 -- 
-2.56.1.839.g22a8290db9-goog
+~Gregory
 
