@@ -1,51 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033957;
-	b=zsyhNkl+HJoYaJWxXdflydt2zC1Dlje3rCDszpVruYjKG9BTP96drVzI35kKIcJTeKFg
-	 4z/lE/dgsiXJlLn87OGwm961eU7xLIDO+dawP7gOBto+KdrSk4b/CkFXx09lZ3RsZZLpV
-	 +BYlJLzLZM4fz3s9jLM7AnrZdM1jU/Zf3T9Ghtu2JRNneTqHx1/PH8EtNnae7W7L81jWu
-	 cSVE40smc9MGJuCfBRQPRVd3XdZucmjlZT2O13AqLgi4R6meGfKVc2SRwWOwsY9OoypwE
-	 LckWx2k5vmpUfx26KZNjliKgZeI9P6AnV1ZFZKvUT1VoKx2iaOaBq4LB0LlN/8h7MUA==
+	t=1796033996;
+	b=dOI8Jr7WnzPUEAkGHfZe9u3Sf6DQNCp/ndBdJq8Z6lwqmzFsDraqCI+sHTueI0qI3YuP
+	 8/F4c3R5sP1zSSSmbPQS8dnoCJ7IVSN+fI+9Az5Pow3hUF3boFWjQDn9yBypLxNLiJZ6j
+	 LIQ74RPjdNpCWKRo1hc8hmpUxKSR8dW8vCmKUjYbHfCY3oQKhOANYM81qyl5gyqqSC4gH
+	 my+hqtY+RQYuL02i/9kjvrSxDcq+CnU82DlOLqz4qVwjpETNwsejFg1raVWu5TNWlz6Uj
+	 ML85xHXruXvbchbV2TD9ZbM6NRPcqPfPpA92IjXhh3RSJYK+/hfAPwhT8OXLAjFtf+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033996;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XdOo8kXwo1crPCqhQs1cUxeWKsxAQb+A0U8/a0fFkRw=;
-	b=BfCss4MXHzWPg8vf5T7+T3TyAuXSIRkJ1buhpg4eJAMkwcogKp8u4qELufAF6ydSSZLe
-	 vofbseHMX50SEXS8QNPx4BgvKWvF+YAGl21ardDOEL9dkcv5eLRerUwRi5/sKSv/aYl9b
-	 JwklNlDitAd8d28XvOLCcvrfr9D8phSOIo+X0M3DLWjKAkdNh92rm1mcbdrF/b2CmLnmJ
-	 9Ze1ksf93EQverZQqQkR1hvSK+xemaFSi6yqzvkZg50p8fq2DxK/+MJsejGXxjHUS5/GE
-	 bc17kgF276U52+QWHPoblJuPh3eRImYdvjiZIJAHCIte9yQc+Dx++EdCPu+Lgx9RY7w==
+	bh=VbVrZlKO5JboiLsxfGLGvMWT8kUBS7K0/Jn4ILCanOs=;
+	b=E7p9UT4A/FVpvSc95KUyeNmjQ/QDIJtcNnanlzV83R28mG+F8Khki+SpRu8estLN2eqH
+	 4Vl1kdKWZIQqzvYBdHE13DOu2R1ZYo6vBbh/Ak2gu5tDolVwx38jQ96iMAjUvRhNs2K5a
+	 T6OeRwQ2b80BD7tfpfM5ARjGIbfp4N/wFwLp/LGuEdXAi1Il3aJiYfS1OIsjdVXevfaQT
+	 1PUOYpaH6WtYfgMCVqG3nu0v2FgomIZTwSGosNxj95sVyCeubbrzdCBdkDK0K5mO71pUe
+	 bkm5VujV1bRl0DyKqaKT2/cQLY26O6aSQUF3L4Avyn+B7Lph0PMRUwKK6ce3u2eG6og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g4nu33sS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny+0pXNo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E3C606A31C;
-	Mon, 30 Nov 2026 10:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF232606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g4nu33sS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9A01F008A0;
-	Mon, 30 Nov 2026 10:19:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796033956;
-	bh=XdOo8kXwo1crPCqhQs1cUxeWKsxAQb+A0U8/a0fFkRw=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny+0pXNo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5731F00898;
+	Mon, 30 Nov 2026 10:19:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033995;
+	bh=VbVrZlKO5JboiLsxfGLGvMWT8kUBS7K0/Jn4ILCanOs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g4nu33sSm6CghSAvnbYsoO5K14w0kmx20np4FPNWRi/Gnk7RPBZmm3kKoC8zohP9a
-	 Picmni9SRxruxWTcAOchmRFvACP43knd+u0T1XXds+vs/UfcDbNC57SRJwGD1QQZw1
-	 AhJo3D9NIpBo6eZUwzxIxH7xMkB5G2XoigMq+VHM=
-Date: Mon, 30 Nov 2026 11:19:14 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH] USB: serial: f81534: fix write urb reuse while still in
- flight
-Message-ID: <2026113058-strum-bloomers-fdcf@gregkh>
-References: <20261130090037.24537-1-25031212351@stu.xidian.edu.cn>
+	b=Ny+0pXNo1Pc5qQwWNjX+Wn/EgKkxVb2CmxefOTU054dPXEYUe/MCL7Vcyqn9+dwip
+	 p8Px8LbRCGZhSdRnkZ+ckyxRgBLhz36gfoveYXM3QDzYx5RN2pxFRo/g9M/aVaaahu
+	 e7oY0Yw4daXiiVulxS/BfGl0AqUMZOW0r7SMpVLJ7tjFfvQLeLPq3jpIDu1G4nrqHO
+	 qsZDIYIQSvCa5+aR99scQbCHA80MSxB0E3dk5cKXA6HB6uL5Fi1JQFYgiyjUgMl1Ne
+	 6LsB10BHpsVwMqvPPqq5DC5PbxQmAdnZy9D9t3LoHE5eC+li2C8vq2AYaK/9sXtZmM
+	 AVEnx4xPPMsOw==
+Date: Mon, 30 Nov 2026 11:19:50 +0100
+From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zhengchuan Liang <zcliangcn@gmail.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Davidlohr Bueso <davidlohr@hp.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/hugetlb: stop hashing address_space pointers for
+ fault mutexes
+Message-ID: <aw1NxmIse7AeZofC@localhost.localdomain>
+References: <9a97a64f7e7aabc668499c426a2417a77d13a2f4.1795587203.git.zcliangcn@gmail.com>
+ <650e5497-1625-4e05-afc4-9db9472262ae@kernel.org>
+ <3a5c3796-8ab5-4516-bb3a-e1c3993d5b8a@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,68 +65,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130090037.24537-1-25031212351@stu.xidian.edu.cn>
+In-Reply-To: <3a5c3796-8ab5-4516-bb3a-e1c3993d5b8a@kernel.org>
 
-On Mon, Nov 30, 2026 at 05:00:37PM +0800, YuanZhe Liu wrote:
-> The driver uses the device's TX_EMPTY notification as the only gate for
-> reusing the single bulk-out urb.  That notification only tells that the
-> device transmitter has drained; it does not guarantee that the host has
-> retired the previous transfer, which is completed asynchronously.
+On Sun, Nov 29, 2026 at 11:35:06AM +0100, David Hildenbrand (Arm) wrote:
+> On 11/26/26 12:20, David Hildenbrand (Arm) wrote:
+> > On 11/25/26 07:15, Zhengchuan Liang wrote:
+> >> --- a/mm/hugetlb.c
+> >> +++ b/mm/hugetlb.c
+> >> @@ -6091,13 +6091,8 @@ static vm_fault_t hugetlb_no_page(struct address_space *mapping,
+> >>  #ifdef CONFIG_SMP
+> >>  u32 hugetlb_fault_mutex_hash(struct address_space *mapping, pgoff_t idx)
+> >>  {
+> >> -	unsigned long key[2];
+> >> -	u32 hash;
+> >> -
+> >> -	key[0] = (unsigned long) mapping;
+> >> -	key[1] = idx;
+> >> -
+> >> -	hash = jhash2((u32 *)&key, sizeof(key)/(sizeof(u32)), 0);
+> >> +	u32 seed = HUGETLBFS_I(mapping->host)->fault_mutex_hash_seed;
+> >> +	u32 hash = jhash2((u32 *)&idx, sizeof(idx) / sizeof(u32), seed);
+> > 
+> > Both can be const.
 > 
-> When a TX_EMPTY block is received while the tty layer is submitting the
-> next transfer, the block is parsed in the bulk-in completion handler and
-> f81534_submit_writer() submits the same urb again:
+> Can you fix that up and add my
 > 
->   URB 00000000f03a9f3b submitted while active
->   WARNING: drivers/usb/core/urb.c:379 at usb_submit_urb
->   ...
->   f81534_submit_writer
->   f81534_process_read_urb
->   ...
->   f81534_submit_writer
->   f81534_write
+> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> usb_submit_urb() rejects the urb with -EBUSY and the transfer buffer is
-> rewritten while the controller may still be using it.
+> ... and add some more details about what we leak and how you reproduced that?
 > 
-> Track whether the write urb is in flight and only reuse it after the
-> completion handler has run.  A TX_EMPTY notification received while a
-> transfer is pending is kept and the completion handler submits the next
-> transfer as soon as the urb is available.
-> 
-> Fixes: 0c9bd6004d25 ("USB: serial: add Fintek F81532/534 driver")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-> ---
->  drivers/usb/serial/f81534.c | 18 +++++++++++++++++-
->  1 file changed, 17 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/usb/serial/f81534.c b/drivers/usb/serial/f81534.c
-> index 8fc60c4d6166..13bd29d5075b 100644
-> --- a/drivers/usb/serial/f81534.c
-> +++ b/drivers/usb/serial/f81534.c
-> @@ -159,6 +159,7 @@ struct f81534_port_private {
->  	struct work_struct lsr_work;
->  	struct usb_serial_port *port;
->  	unsigned long tx_empty;
-> +	unsigned long write_urb_active;
+> ... and then resend? Maybe that makes it easier to get hugetlb maintainer's
+> attention :)
 
-Why are you using an unsigned long for a boolean flag?
+Sorry, lots of hugetlb fixes lately
 
-LLMs are dumb auto-word-generators, please use your judgement when
-reviewing their output, this shows it was not reviewed :(
+Current version with the const fixups LGTM, I will add my ack later.
+Just wanted to ask about the suggestion of using the inode number. Does not that
+provide enough randomness?
 
-And LLMs _love_ adding new boolean flags, be very sure that this is the
-only solution for this "problem" before proposing it again.  Odds are,
-based on what we have seen for kernel-output from these tools, it's
-almost always not the proper solution (i.e. they can deduce state easy
-from this type of change, when the real solution is a logic change
-instead.)
 
-good luck!
 
-greg k-h
+-- 
+Oscar Salvador
+SUSE Labs
