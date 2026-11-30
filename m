@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080075;
-	b=2zTU+Th1GNeS9hIubAm1lVbeoWwRUOp7e4E2tTJO4n+m3Z7FHcGEWHsFkMWcJGqxmlA2
-	 A2r/E7FvtTe3obYRUfjpMfw7tN8iSpm9pdQdIb/dPl6TuIE0wEho8wRD51Z9Ew/VZJOmO
-	 jcV4/VPbAkPDj60KXEqcmTDhUOEUrjiy6W8j5BsWA9ZO9x4kvwNa7d3EbZToM+SGSt6Gg
-	 OdOVjcc0YnGV1mJIbVW+VGY5EY7cSzjalSlFiDZmTD7OtZhknpiZXAEtfk0MCyHCNa1q9
-	 Qoy2macaLiSWv61CQQf21LDatLUjhfWapow3swtkI82oxOGNQ/4IY8rum2HiIYpzIbw==
+	t=1796080138;
+	b=hbmPdHg1bXfUaePYYQEJjFVr4O3SljuEKKVIO422lEf/7N9x1M4vppVTE1aBZtY4mywb
+	 aWiIdT3OG2q/EoCdZKsPoABp6XMelmW5AueDGOQz45rkSSa4PWVkAFYqmknkUMhIm0x90
+	 Du8gNclVdU/Bn5PJd6CIuADoQLJpHteEePfLyYAaGnnjOvsHVNs/PXDNy5WdOmxDRr6R/
+	 FW7Q0YPrLEj1zkBddoU7v1DGT1agtHyqonkFKT4l3g/oiZ6FojUtpdyp3Vbw+2GJFiL68
+	 7roasArRfgxQXNcTmWUuYL2yf6p93Rq4E7ClYnfUfIceAmUGTO+Gezg/UeYaOworX3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080075;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=c1mIpYdfKawDaTvkXH/PLlChfmfNXCgtmMW1R8/Av00=;
-	b=w1jCcmZkg1IebTrbjzWyOO+50ebal0wFRCcOPks1xr+YGrg31mp9mNvE93qpvwaX5J8Q
-	 PRxPe92eCXEjf+Wn9E8oFqGfU22TT0Bbe14wA3i/sDnqR5zfDUrvzcLQHNU+kcRN8FCrv
-	 xfgTvF/c8mfMyOmhj95Ao3a2ifrCzGWxNkTOJTMPg8c3ly2xMICKmEAJfhPKSoDjgkppq
-	 1YoHxfxgTR/IkxFP90wTEjzLHHbw4pRnODw+q/KqfKrbYNdXEMwDVWlLK0EThuBVqRtGi
-	 P+aiCfp5iH7tw9A6i86WLdWoglxw7aL5Z2CI/snlz07HALiF7Xg8ZTpGghfj52Y+QQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080138;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=MA/N3IZacpWWstdfQCvTycEnb1DFfzLj+i3BkbeJg10=;
+	b=SSoyrg1a9WZ+zYy7L8Sn/oZdpyxipUkdlgs7zw9bIHPUHAfIW603YtMgw0rcYEc8l9Bu
+	 +E2JQ4/KOpGfKnXr9RFIXGZENYB+cnqG4Icasu41auBazEOZZnVZ+Pon+naOa+2hArggT
+	 2AUb3kVOnhqju8pfIiHRXDA3geBKkS7UB3KhMXHHqmDtG5nTVfnZoIC/RhNkB5QXQZTKm
+	 EFXXzN1cFQd81PCrhNVV3TNZ5kXUDTO4oh2NNyf71nkn7Foi1m6ihGlo9rUz656UXZc+r
+	 fTOK4Qji6gtDrUe05xx9M3MSJ/PdD55SgcBWp2bH7/68LqnNg6aiQ7d6tu2FiLt1shg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZfvImNRt;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dDhxZPG0;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E763A606A31A;
-	Mon, 30 Nov 2026 23:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E763A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E8C4606A31A;
+	Mon, 30 Nov 2026 23:08:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E8C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZfvImNRt
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 405AB4015C;
-	Tue,  1 Dec 2026 10:07:49 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796080069;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=c1mIpYdfKawDaTvkXH/PLlChfmfNXCgtmMW1R8/Av00=;
-	b=ZfvImNRtip2nuZWY2PNq6DxrQ9NZVUCipz2XCJF77EyuDwpg6boRGu48z2iB7SJDpi6JwQ
-	XHBzsZSx1d7FdNNnAQK3JF2RAJekbVkSzIK74wWCiCW70CMjNdO3LzQ0Uk/pmneuzDPuby
-	dT/ADBtxvlWxeXyAfM2m5Y0jye7ifVQMoCZ1Xj5cVhHeRiccJ8dQqNo5fFao1WMf7K6NIq
-	ha64JIHUBPGmA2mKHHeoFfrsmMPzniRbLhqnB9yvL2BW153qQHkbF6im0L/WBfvF8u4DZ6
-	x5vUHs6mTmsMx+hDNzxaUKPmSsKpGfcWQ3yx6fZZd2w4vQRjOB6cPpLveuDDyw==
-Message-ID: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
-Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
- Add Allwinner A733
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
- <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
- <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
- linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
- linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:07:49 +1100
-In-Reply-To: <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
-	 <20261130011623.3475209-2-alastair@d-silva.org>
-	 <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dDhxZPG0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796080137; x=1827616137;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=MA/N3IZacpWWstdfQCvTycEnb1DFfzLj+i3BkbeJg10=;
+  b=dDhxZPG0n9P4CGQZiayG4HRMBRyPxXy3mTWOWlwWpJCTmS7+x09VbS7s
+   lCQUg3yHxCAHR1SRInmICOuIJZnBTpJuSXPqggDCiQwZeqQQ84L9Bl2rJ
+   yPzrqItqldl6a1sXWK8HELOr7xoLrsA8QMF2JlIJQXxs8MnVxiTZauIKR
+   gPxnR/m01iXkO1u7oUVWrDQc4tuIjP1oROKVkQcjxZ4HVpnXYZvUMYWuQ
+   AB8fW3a+YIceVmi/Kn4PBsGguJdu+ebNjbechGW6xLRLtNw9q5G3jLnr/
+   Qr9maFbH8ylLx+tJTnkinyThAPHlxpLFd6uhBmGz27FLjO4k8532Mhfov
+   Q==;
+X-CSE-ConnectionGUID: FTbdAwymRoyHMTu7p9R+3A==
+X-CSE-MsgGUID: xe2fSMjYTYq81bT7DQxcrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4935169"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4935169"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:08:56 -0800
+X-CSE-ConnectionGUID: tsrKBvB5R4q/R43KTotIDg==
+X-CSE-MsgGUID: QXvEeJyTQK6Rx/DiL0fWhA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13042145"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:08:52 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 01:08:49 +0200 (EET)
+To: Vishnu Sankar <vishnuocv@gmail.com>
+cc: Huang Wei <huangwei@kylinos.cn>, Hans de Goede <hansg@kernel.org>, 
+    Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    "Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+    Henrique de Moraes Holschuch <hmh@hmh.eng.br>, 
+    platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
+    LKML <linux-kernel@vger.kernel.org>, klorico2@lenovo.com, 
+    vsankar@lenovo.com
+Subject: Re: [PATCH] platform/x86: thinkpad acpi: Fix fan speed reporting on
+ X9 Gen 1
+In-Reply-To: <CABxCQKtECpcti+Hos+o5GUNQv2AqAZE1Pyf_DrR7aMzX=3WF=g@mail.gmail.com>
+Message-ID: <4ae33045-26bf-3cab-e914-51e46ba3cb10@linux.intel.com>
+References: <20261126085937.53711-1-vishnuocv@gmail.com> <20261127070150.3655628-1-huangwei@kylinos.cn> <CABxCQKtECpcti+Hos+o5GUNQv2AqAZE1Pyf_DrR7aMzX=3WF=g@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,58 +84,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="8323328-1494600083-1796080129=:21476"
 
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
-> Hi Alastair,
+--8323328-1494600083-1796080129=:21476
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+
+On Tue, 1 Dec 2026, Vishnu Sankar wrote:
+
+> Hi Huang Wei,
 >=20
-> On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.or=
-g> wrote:
-> > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addit=
-ion
-> > to the two PHY reference clocks.
+> Thanks for the review.
 >=20
-> My A733 PHY binding v2 [1] already adds this compatible with the D1
-> fallback, and Krzysztof acked it. Your patch adds the same compatible
-> without the fallback and requires a third clock.
+> On Fri, Nov 27, 2026 at 4:02=E2=80=AFPM Huang Wei <huangwei@kylinos.cn> w=
+rote:
+> >
+> > On Thu, Nov 26, 2026 at 08:59:37AM +0000, Vishnu Sankar wrote:
+> > > On the ThinkPad X9-14 Gen 1 and X9-15 Gen 1, the EC reports fan1 RPM
+> > > in registers 0x84/0x85 and fan2 RPM in 0x82/0x83, and does not use
+> > > bit 0 of 0x31 as a fan select. As a result fan2 reports fan1's speed,
+> > > and every fan read overwrites an EC-owned bit.
+> >
+> > For context from the other side of this history: we ran into the X9-14
+> > Gen 1 EC layout back in August from the thermal side (bug 221228),
+> > tried to reuse the non-standard quirk-table offsets at the time, and
+> > reverted after the EC data showed the X9 has its own register layout -
+> > so it's good to see the fan side done right this time, based on what
+> > the EC actually implements.
+> >
+> > Verified against the current source:
+> >
+> > - The new quirk bits (TPACPI_FAN_2REG 0x0100, TPACPI_FAN_UNLATCH 0x0200=
+)
+> >   don't collide with the existing fan quirk flags (0x0002/0x0004).
+> > - With 2REG, fan_select_fan1()/fan_select_fan2() become no-ops, which
+> >   removes both problems in one go: fan2 no longer aliases fan1's
+> >   registers, and the 0x31 writes that clobbered an EC-owned bit are
+> >   gone.
+> > - The UNLATCH re-read (MSB, LSB, MSB again until stable) is the right
+> >   guard for a non-latching register pair.
+> >
+> > One thing worth a line in the commit message, maybe: the unlatched
+> > path reads the MSB first, while the latched path keeps the "read 0x84
+> > before 0x85" ordering that older EC firmware requires. Your testing
+> > shows the X9 EC doesn't have that old quirk, but a note that the read
+> > order is intentionally different would save the next person some
+> > archaeology.
+> >
+> Thanks for the review, and for the background from the thermal side.
 >=20
-> On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
-> specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
-> left enabled by firmware, so this doesn't establish that the clock
-> is unnecessary.
+> Yes. The X9 EC does not latch, so the LSB-first rule doesn't
+> apply there, but that isn't obvious from the code.
 >=20
-> Is there a manual reference or a test showing that the PHY needs
-> this clock explicitly? Could we keep the D1 fallback when combining
-> the binding changes, if it's still appropriate?
->=20
-> [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pe=
-drosa@gmail.com
->=20
-> Thanks,
-> Vinicius
+> Hans, Ilpo, I can either send a v2 adding a short comment in
+> fan_read_rpm(), or a small
+> follow-up patch on top if you'd rather take this one as is. Whichever
+> is easier for you.
+> > Either way, that's a nit, not an objection:
+> >
+> > Reviewed-by: Huang Wei <huangwei@kylinos.cn>
 
-Hi Vinicius,
-
-Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
-an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
-
-- With `CLK_BUS_OTG =3D 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
-  (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
-  is unaffected.
-- With `CLK_BUS_OTG =3D 1` (even with `RST_BUS_OTG =3D 0`): `phy_ctrl` read=
-s
-  `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
-
-I also booted your v2 series on the OrangePi 4 Pro without
-`clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt =3D 0`) and
-the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
-
-I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
-fallback. Since none of the four A733 boards enable USB0, we can leave
-`CLK_BUS_OTG` for when PHY0/USB0 is used.
-
-Regards,
-Alastair
+v2 is easier for me. Thanks.
 
 --=20
-Alastair D'Silva
+ i.
+
+--8323328-1494600083-1796080129=:21476--
