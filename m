@@ -1,76 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063469;
-	b=U8ExXHmvGiCG2HFDneuAfa2zeyc39w8jd9whlTx6wKOmpAQl4MMEETP10+NLH1oQhjrN
-	 xK4EFxr0aaHkDKvBytqV8fBbjWn2z1pNh7ca3+7uZAN5X7IJXY2qz8JG0Kp8LynMF80Ve
-	 Q2nzzP77MiGjmy5IJykeihT0S+R00cn4Yn5hTaocenFvsa8Rh9PZm3QP5Mz4hZwXvbtr3
-	 ELPWDII6iiBnpIUgJr0NH8iWLSBRphJo8jHNDB0kQAprcmH2n3X4uYYKOYd7C/VpVyhVK
-	 UL9Sda0yIg/dGofzf/zQWbolRcI2QUoI35eJ+iOx2TseFZN/1F5RSR20TYHwY8rkSew==
+	t=1796063472;
+	b=kvC2BcmdXXV1/gi97K5KwetD7A7TXYrFxrGDKzNCeHKlgDAzKCTMxtpfAbTTBOcyixyL
+	 +zZC/prGLCxanEHPFrWIjtYJCJ+XYEJD5ceirx+0vfKgQ0vuvs8Nz315QWXvk7onKf1Ho
+	 rJEYFqKgve5reUduboiLyLFjCtqU8rnJdzlrN41xd35tiQCt+a8vc3UOAA3eEDXkp8c5o
+	 P5Si5yXcIK+FdzKHJyq4njs/rmUYW/lyOFQDJrAj/QByMiYzUs7IKlvbwx+QOTfuJR/Co
+	 rDfuFVjgKRKJbUODFHgTH2GHUPlLvE+O5ICvVh0vJ7tAeTizqSjx5PXYPtWgLNgVSEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063472;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QeWHZIAMMO40AvIoDz/qTv4xTM3ghWqQJBnAiaRRd3k=;
-	b=MhZQRJSbD4uQY7yr1Gm2MwllYaTpwxmo7VLJfERjdNj85wde1chk5OAuei9x69/eWqHR
-	 raH+KwDu+Y44gwV+wpEJyueqWdfkoIEHOiLTEpDnU147hoZw+FYmPk8mSMosnn8xumWp6
-	 HGEomf9zClfJwRqiw8YxgIRFDvej05QNMxGXPNWEmmTUPFNtaiXDB9bB9uU+hirGqFvja
-	 DlQbQTKLvaYgH+pqOPq09ud+TgTHpFjcs3kuGhmUUZDc+uEThlXx9E/8utIII+bzVLiA9
-	 n5ONPcViA9IeToPMYRqURixgvRoEZ9vQMdEIjIjk3uBidIKQl50nphO7bipVkT/bb6g==
+	bh=FGR2o3Z9kpXPCwAv1iC4Ijt4E2JNVrNgHiVoVefsa+A=;
+	b=LwzNKpGD6tJG78pHLQ9iQ4Hk80SaBswDAMpD1XyY8aeeV8/WlLFFz60uUSZlm8nvA86i
+	 D6HRnmtpJfwtRhFl9mE9hBGLYAu53zp40Dz3Oggs9B/dWSWcOymE8ikk5afCSIo5YFnv6
+	 2Yy5BHRp8B1jaPc7rdj3tImWIsBEQEo8o5eQy7pdrpYMX0HY1wkq9tsF60VRVLfiX5eoT
+	 sNESFGljZ3Xy4vTx+dZE6E8TgjeYw+/TE0mSZgY8PcgGXbJ5IWrLsVC1sb744Tf8aSko9
+	 NI0swBTLIZjMs6QubvaTiGfllKCATo33S/6JS6EWMfvpiRSJd7oLWUPBQq4wkey5iOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ByXH1I5o;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LPuJfeG1;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F0F60A3824;
-	Mon, 30 Nov 2026 18:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F0F60A3824
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC9560A2639;
+	Mon, 30 Nov 2026 18:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC9560A2639
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ByXH1I5o
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LPuJfeG1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063467;
-	bh=7/JDfbhCPvonYlSXxYCaszrZC4psz2znUttzXd2GGX4=;
+	s=mail; t=1796063470;
+	bh=768EDUALUK9aGm7lk8fNKtS4sglYfqzM+ddw3TzfBLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ByXH1I5og7n/+lZm5eyPO66O+9o+mttVYYWLtcj8D7Otgb2fZBKsDnrk61eJdeX3m
-	 crbeR8sjt00+sPmNJe47WpLBs2jCZodD3Ko/wM2lhc3uhdqTK4ax0IsYcF3FlkbPtU
-	 xPr4911GFg3AkI5zqyAVl/OMXY6HtnoS5ehIo1ilq02M6tPd8ngaep0vmkT3UCkiCv
-	 1UG8h/xTBCp2kbEDVAOwgw2AXlm5goPYg7kS05Gu+3xPZ1qillNsyaidSxx0VwOxrW
-	 eP5TTs0YiMx5EDXaQ7O4QUOyHtvus+SK2ImI5vY6wkHZk//nRptWXaRLUs9H/F5qP9
-	 ZHvvTSGLoCyIQ==
+	b=LPuJfeG1xDE3WCqjXjVr+txIxH7xTzDJwkYEhXLwoRWTgqTqqDFkoGZnKVNTDqMi2
+	 D/IOv9/n++8IOO8cCKZGsmet+8fvSxsBWXhio08QlmiXKQW/Cby5NLZfVLthWbWSgE
+	 fxvD5GThPssxg9xz9xLE2Itd9xEPjHiPv4Pw+w6PCOQlQmLxbQtVZQ0W3pE/wGqkff
+	 v3KKS8uatikaGYwAUiZZ/B5XxbUtQdvH7EDHOkUvA6XDPeec2acjl7lpUaFlw2ItS9
+	 xXQdoFqUwl0epbZdB58InuqLHkQ4VLObqYVDcsbJMDKCvvQ68VHeGVLo720VLQs4a2
+	 t30FHgz5xCVow==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B57C317E154C;
-	Mon, 30 Nov 2026 19:31:05 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3554B17E0A80;
+	Mon, 30 Nov 2026 19:31:08 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: benjamin.gaignard@collabora.com,
-	p.zabel@pengutronix.de,
-	Mariia Nikitash <nikitash.mariiaw@gmail.com>
+To: Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Allen-KH Cheng <allen-kh.cheng@mediatek.com>,
+	"Rob Herring (Arm)" <robh@kernel.org>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	mchehab@kernel.org,
-	hverkuil+cisco@kernel.org,
+	Kyrie Wu <kyrie.wu@mediatek.com>,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	kees@kernel.org,
-	justinstitt@google.com,
-	morbo@google.com,
-	david.laight.linux@gmail.com
-Subject: Re: [PATCH v2] media: verisilicon: Replace strlcat() with scnprintf()
-Date: Mon, 30 Nov 2026 13:29:45 -0500
-Message-ID: <179606297692.348956.3153925576840326489.b4-ty@collabora.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
+Date: Mon, 30 Nov 2026 13:29:46 -0500
+Message-ID: <179606297696.348956.15118561277682083952.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111032446.29803-1-nikitash.mariiaw@gmail.com>
-References: <20261105084518.386234-1-nikitash.mariiaw@gmail.com> <20261111032446.29803-1-nikitash.mariiaw@gmail.com>
+In-Reply-To: <20261019212431.4109371-1-robh@kernel.org>
+References: <20261019212431.4109371-1-robh@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,20 +89,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 10 Nov 2026 19:24:46 -0800, Mariia Nikitash wrote:
-> In preparation for removing the deprecated strlcat() API [1], replace the
-> strscpy() and strlcat() calls in hantro_add_func() with a single
-> scnprintf() call.
-> 
-> This preserves the resulting string, including NUL termination
-> and truncation behavior.
+On Mon, 19 Oct 2026 16:24:29 -0500, Rob Herring (Arm) wrote:
+> The if/then schemas in mediatek,vcodec-subdev-decoder are all at the
+> wrong level as they apply to child nodes. The clock-names schemas
+> applies to the parent node, but the clock-names properties are in the
+> child nodes. Move the clock-names definitions to the child node
+> clock-names property. This exposes that the MT8186 clocks are not
+> documented, so add them as well.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: verisilicon: Replace strlcat() with scnprintf()
-      commit: b9094b6e6fa85c21220446f43f0f71cde4ba8003
+[1/1] media: dt-bindings: mediatek,vcodec-subdev-decoder: Fix child node if/then schemas
+      commit: b6599d5ae021b8a6de3ebc7da338fdcdb3688aa3
 
 Best regards,
 -- 
