@@ -1,48 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.107
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062415;
-	b=p3hm45zOvPnr+V0YnyqKIB2fdQR6KETYjzaBUawVcHE7fkTJaAmupj05gRgTul/737ao
-	 2DTLqwVls5FXpyO0qXdt0b3CzX/kdnLl90lb97hNfvoXBIEHR7RlNWk5i+tXRobJcIRvd
-	 QbzPPtpRkapTuRCAUBG8qXWnCz5nAQXyO4/7yZnOreubTEL3Zshow2LYP5qVUFXrdDeTp
-	 yNOEw4pOTOG6rZVbA/zRqbQgYtfnRpuPeDy7usn93IKRKsOyxgfhDN9IakyU89NUp+zwa
-	 NOumXjw6g9Ljt7XPfYLTBfMrPI7IDoJPXYEs00FwMCaF5cjwH+sPPvdFQJcEe3tFuxw==
+	t=1796062433;
+	b=4ie/IG/AahqgH8XhYSj33Bw1O9S2uO3Ss+V/uhbeeBMq8VYf7QuanqM0TxYvIHIHUugh
+	 pu9mCPiER+dVZU1Ge8nG2hvSBJEUuOf4GFunNrhbsVeRTekrkpX6KHYeJM7QpVP0R5JvQ
+	 ca3R+SdD1f4LU/MsNHvuJ8+e92lCMBpCIXRrsVcDiroL5SIxs0575ja8z7y2xmVgyYff8
+	 1pZA+dKKztx4gzocJqfif9y++NRvyn8ydPZPcqTrIkL6Srq6xCVf7sQLlOI/AP2mmWroe
+	 +M4aK4my08xPE9plM4CTwuESDll1NOTGMghmOnVzjdZYIOun4xaST0gDJa+TUyFumUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062415;
-	h=DMARC-Filter:X-Pm-Submission-Id:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zrojexcu9GlL+gGwF/rZAtLdlPKfRoSLilrNnrIMwJw=;
-	b=nWxdApUtpZuP1PFPa9WjC6Wu2jZ/pmen29nv3JWRqSBsPjYixUbkyCEDtfJCO5rO+adO
-	 Wg2G5wWqn8v1u1yaF1zlDOuUPlYZn6JfIJZtT7xjzjiTkHT8UHCmk2U/+E1ALJ/PMXIuu
-	 n1MZ1QhNot9c/LcLeQwksit+loMLIzfl++4F+BJ+y9k+Vimk2EVga3WZgc1JlbPp2+iq9
-	 Wrr5etBdKUiEZkYDmVZX3Y31qZaWCujmdIWK/i+j9ua0Mz5Mh+6fZge2z96J8oDQPc3rR
-	 fJ4wbfz5zuQTqfUzFN48HtFqKffW9NFcnjjkosWd0zDYqUpTf3ZLscQ9EPRDUsfACYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062433;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=e9NqH62ugchJhSmEZIxRyj6ajuHFV2ISKhqDH9/eJCE=;
+	b=uqQm4FyR7ZPYjNygUNp5HglOmAGMDAgpnrt1wg5190+VEL6LmsBdoJwEhypJZalqs0D2
+	 2/zzCWFQaIX7hKsHv0uiO5ZlUnFc4EjntNo4/0y76XkKtbIF8r3BQU2Y3PEg0aaYN1e8/
+	 Bp0aL+awPWl4XRJQhc9tmNpbQuwuOTSQgDSCxcGx/n81PbJTMNX6Q07cfkA6F+HYnNYkH
+	 S7ZktOCqDnLqBwuyAFQY8fmsUOQyDv+H3eMTYOXcfdB79dC62bu6q2+KKFRFwkLdgWE7S
+	 WZf/v6UJlveJOo/+jsU9bqSLbBqUgCCMc4/jnZhqAPKGmxgE4lkXgtx66t1ckabUY/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phorex.org;
-	spf=pass smtp.mailfrom=phorex.org;
-	arc=none smtp.remote-ip=109.224.244.107
-Received: from mail-244107.protonmail.ch (mail-244107.protonmail.ch [109.224.244.107])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn0Ftxvt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A876A606A31C;
-	Mon, 30 Nov 2026 18:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A876A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phorex.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phorex.org
-X-Pm-Submission-Id: 4jdXFY357Yz1DDqy
-From: Luke Macken <luke@phorex.org>
-To: kbusch@kernel.org,
-	axboe@kernel.dk,
-	hch@lst.de,
-	sagi@grimberg.me
-Cc: linux-nvme@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Luke Macken <luke@phorex.org>
-Subject: [PATCH v2] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for UMIS AM6B0
-Date: Mon, 30 Nov 2026 11:13:15 -0700
-Message-ID: <20261130181315.1552287-1-luke@phorex.org>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C29606A31C;
+	Mon, 30 Nov 2026 18:13:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn0Ftxvt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6BC1F00899;
+	Mon, 30 Nov 2026 18:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796062432;
+	bh=e9NqH62ugchJhSmEZIxRyj6ajuHFV2ISKhqDH9/eJCE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mn0FtxvtcyrCpUqhvWPOrgfymKPj2ws6cNZiSRfHXux1zeifJ2OWcCjERkFOn5Rg0
+	 FUGB9V0IPKSPc2AEIjUJVqVg/sFozwrpBmSUc4tjfeSTldQEsp+OZwntNRT3Eam2t5
+	 FnSaPtyhkNMZMJ1Ce0RSdXoh6eUIVRFJeUDOgyl7MwicoD/s91rhba0xgVDCfz+6Rt
+	 fWsn+kbesJBgy3BmsUfzn+o72sO+wazvXF9c10tU/K4CUw7B8OyTfnf5+rIKI16yCC
+	 srdExVujHMPaKc39Nvi9dSLgsuakZ705MRsiJk7CbdWPrUaDtu7h+SOMid7unHtWaA
+	 2QrzWPy75JHZA==
+Message-ID: <a66f3a0e-4724-4b73-9768-4b9d8305ed55@kernel.org>
+Date: Mon, 30 Nov 2026 12:13:51 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,50 +51,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCHv4 1/4] EDAC/altera: use flag to differentiate 64-bit
+ platforms
+Content-Language: en-US
+To: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
+ niravkumar.l.rabara@altera.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-edac@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261116202854.3087673-1-dinguyen@kernel.org>
+ <20261125203753.GP2156781@yaz-khff2.amd.com>
+From: Dinh Nguyen <dinguyen@kernel.org>
+In-Reply-To: <20261125203753.GP2156781@yaz-khff2.amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The UMIS AM6B0 accesses memory past the end of a PRP list that
-completely fills a 256 byte small pool block. When that block is the
-last one in its dmapool page, the access lands on the next page. If that
-page isn't mapped, no IOMMU fault is logged and my ThinkPad T14s Gen 7
-(arm-smmu-v3) hangs:
 
-  rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
-  rcu:  2-...0: (1 GPs behind) idle=e86c/1/0x4000000000000000 softirq=36187/36189 fqs=12506
 
-Filling the block requires a slightly larger write, and those became
-possible with commit 2e8e30b3cf9f ("Revert "nvme-pci: clamp
-max_hw_sectors based on DMA optimized limitation"").
+On 11/25/26 14:37, Yazen Ghannam wrote:
+> On Mon, Nov 16, 2026 at 02:28:51PM -0600, Dinh Nguyen wrote:
+>> In commit (d4486fc3098e "EDAC/altera: Use ECC manager compatible to select
+>> A10/S10 IRQ layout"), it added a way to only differentiate Stratix10 from
+>> a 32-bit platform. In preparation to add support for Agilex5, it needs a
+>> way to make a further differentiation.
+>>
+>> Make use of the driver match data to hold a flag for different platforms,
+>> specifically Stratix10 and Agilex5.
+>>
+>> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
+>> ---
+>> v4: no changes
+>> v3: no changes
+>> v2: use enum for altr_platform_idx
+>>      use SOCFPGA_A10 for A10 platforms
+> 
+> The first revision had a cover letter but the follow ups don't. Is this
+> intentional?
 
-Do what we do for other disks and use 512 byte aligned small pool blocks
-for this controller.
+Yes, I didn't think it needed one. I'll add one to v5.>
+>> ---
+>>   drivers/edac/altera_edac.c | 20 +++++++++++---------
+>>   drivers/edac/altera_edac.h |  8 +++++++-
+>>   2 files changed, 18 insertions(+), 10 deletions(-)
+>>
+>> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
+>> index bb95dab847b3c..78f4a1b0fc64a 100644
+>> --- a/drivers/edac/altera_edac.c
+>> +++ b/drivers/edac/altera_edac.c
+>> @@ -1489,7 +1489,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+>>   	int edac_idx, rc;
+>>   	struct device_node *np;
+>>   	const struct edac_device_prv_data *prv = &a10_sdmmceccb_data;
+>> -	bool is_s10 = device->edac->is_s10;
+>> +	unsigned long flag = (unsigned long)device->edac->flag;
+> 
+> Why is the cast needed? 'device->edac->flag' is already unsigned long.
 
-Assisted-by: LLM
-Signed-off-by: Luke Macken <luke@phorex.org>
----
-Changes in v2:
-- Shorter commit log (Christoph), no code change.
+Will remove.
 
-v1: https://lore.kernel.org/r/20261128061928.337587-1-luke@phorex.org
+> 
+>>   
+>>   	rc = altr_check_ecc_deps(device);
+>>   	if (rc)
+>> @@ -1538,7 +1538,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+>>   	 */
+>>   
 
- drivers/nvme/host/pci.c | 2 ++
- 1 file changed, 2 insertions(+)
+<snip>
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 252536fae854..cb05a0f77e15 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -4485,6 +4485,8 @@ static const struct pci_device_id nvme_id_table[] = {
- 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
- 	{ PCI_DEVICE(0x1cc4, 0x6302),   /* UMIS RPJTJ256MGE1QDY 256G */
- 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
-+	{ PCI_DEVICE(0x1cc4, 0x6b04),   /* UMIS AM6B0 */
-+		.driver_data = NVME_QUIRK_DMAPOOL_ALIGN_512, },
- 	{ PCI_DEVICE(0x2646, 0x2262),   /* KINGSTON SKC2000 NVMe SSD */
- 		.driver_data = NVME_QUIRK_NO_DEEPEST_PS, },
- 	{ PCI_DEVICE(0x2646, 0x2263),   /* KINGSTON A2000 NVMe SSD  */
+>>   	{},
+>>   };
+>>   MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
+>> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
+>> index 9387056fd65e3..4a9da28fa96ba 100644
+>> --- a/drivers/edac/altera_edac.h
+>> +++ b/drivers/edac/altera_edac.h
+>> @@ -351,6 +351,12 @@ struct altr_sdram_mc_data {
+>>   #define ECC_READ_EOVR                     0x2
+>>   #define ECC_READ_EDOVR                    0x3
+>>   
+>> +enum altr_platform_idx {
+>> +	SOCFPGA_A10,
+>> +	SOCFPGA_S10,
+>> +	SOCFPGA_AGILEX5
+> 
+> AGILEX5 isn't used yet, so it could be added in the patch that first
+> uses it.
+> 
+> Also, consider having a comma (,) for the last entry, so that new
+> entries can be added without changing multiple lines.
+> 
 
-base-commit: b2e0423d643818158371825a998401cfd257c74d
--- 
-2.43.0
+Will do in v5.
+
+>> +};
+>> +
+>>   struct altr_edac_device_dev;
+>>   
+>>   struct edac_device_prv_data {
+>> @@ -394,7 +400,7 @@ struct altr_arria10_edac {
+>>   	struct irq_chip		irq_chip;
+>>   	struct list_head	a10_ecc_devices;
+>>   	struct notifier_block	panic_notifier;
+>> -	bool is_s10;
+>> +	unsigned long		flag;
+> 
+> So it looks like this 'flag' is used to store the 'enum
+> altr_platform_idx' values, correct?
+> 
+> It does not contain flags.
+> 
+> Consider using a more explicit name and defining the field with the enum
+> type. Something like 'enum altr_platform_idx platform'.
+> 
+> Also, '_idx' reads as 'index', but these aren't used that way. So you
+> could remove '_idx' from the enum definition above.
+> 
+
+Will address in v5.
+
+Thanks for the review!
+
+Dinh
 
