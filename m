@@ -1,91 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001409;
-	b=2+q9wEnpf0E4UqIeIdZdpnzGaHr/E9kw4LqIqM9hOy+3oaghe19a7OPr5zMF3X/4jgCz
-	 7JeAKFvErwPW7VCdgvhlzhNjedBlC8ZUI/T1Z7VmjDDojESYlMl+jeJGl6i851HGkcLUZ
-	 3wvZhG3QuVVaLnoO1lnn31PMqitX/n5e8ul9MhYAtgFVYqY6xG+QLGkfVteqSVGFcLhnx
-	 616MIp37sh9f7wDKslmWWxS46YxpMYj6Y7D0tL3tOv9x/jG16T9t2zc+H0XLKTa19G9pB
-	 q4KcenAbjyha/tjD0vA0+FrpvVApKsdmJc2p7HNH1+F+YgGAn5VWGu17D61O2cL8LxQ==
+	t=1796001416;
+	b=HXkz4fdkUJ/cDRCYMJMuto0u5HYiq99Vi5rsC4SCmKhAdHC9LNsFE/hkjX7SWVoOGMMg
+	 Vlz4aFI9Xl0VvNFg1CVqUuFsM6kv2yNN4Af3UJ9Cc43Tj+TgA+M8xM4HVxSEYtYJ0NsVw
+	 f+o0Iz6x6wXuQihZpP+U+aAHtcd3fpYxQWZXBqLGA3q7xex1JNKbpSK6wJilzItdQmrdD
+	 DU2XHMLwj3cGH00s686eio+So34bB3/I6WxmYE4NVPVy8Qnk4H9Gcb76wWDDPIrODv1TY
+	 M+0s7oztNv755FYAuEhaXzor50Z7eHcgW2bpgIXfDKANpb3JVz/UjKpaosCk+B3piMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001409;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001416;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qmFt2y1qFG8Z/f/0OwsJjRke/gX9/7vTLShsOzVks/8=;
-	b=gbSJk70AjlqYWAnmQMCk/dXJRxtVdAmzezD37V41ekzJVPxRGx4CrA0daGc85o/u73e3
-	 nkMGRHZukgfX9ldURqot4f14JaNsmXSFJNDCqP/oOZplkzUZI0wmqDGrn+VvYV+Rs/hG4
-	 s+DzuM4YpArDU8GERKx3g82RMuCPjeNCHXRwT227kL0LUkzWi/bWfKGXOFxARwyqD/O16
-	 Iwd82NpKWTwA7s7p60jlVkLDWpg7A7EUBCpxd0q2+/MXgmNQR4Iwm6Am5rl1zB4QwE9Um
-	 h+Sob3hlanxQfxG8mIpqjkmdltkmHsKHEj+F2z4jede2MkTzGDVDV1QBBdzVl/Ir+Gw==
+	bh=zUOzdGDd151CMJZFj9PQFaYQh/rvFNCz5XccwVpbb1w=;
+	b=M4GoUqQi1ojOpuwm860+TKjYecp6Y/ZZIaGBHevaiAD7bv/KVUR90jMdvR76wvTw6x0H
+	 3qOKFXsLJBYLcRbEYSQGukAr65Dc69slfoyG8L2E3EJZG+bhjBZk1jGwW/LtH4fGWAVrL
+	 D38Aypzu1f7Rfo8bI/kTMAjOO/Boj2VTAhmRxtLy18R1zaZI9yRRYjvLaebg3r3cx0aUK
+	 zjoXCuP7D6oJq/paOANUu/ceZeRsYpLVAw6su+3/EKIGGd6XD754jx/5R0jNlS84I1z9O
+	 EpGI1WcaYFOexfBQvMQv61GQesZiM3FIbELgQu6I/BZf3gPekzOyj6cSl5jVjaJnuyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2BmT9dRr;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8ABB606A327;
-	Mon, 30 Nov 2026 01:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8ABB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2BmT9dRr
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 50CB445857;
-	Mon, 30 Nov 2026 12:16:37 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796001397;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qmFt2y1qFG8Z/f/0OwsJjRke/gX9/7vTLShsOzVks/8=;
-	b=2BmT9dRraa/F885E6emM9nf/TpvYL4ESvQxGGWi6qlBa3481arGgHP4NB+/dQRVFwdprR4
-	og5xgP+mesfwr7RLLLxwmmH+kFoLXmjj6Ma59eW20W9yfMkNrW1OGL15GWwd645TWUBQDQ
-	+1PbajjoGx7iriadM/CoPIJJ5JqZIijq66XUvd6GStjHAmWK3rwyKvLWVAmfI3Efz/CY52
-	3fy8mGAdwrTkTli1GN/l6KNSHouwiL5J0PBOgEWUJr4kRdgSTFNkT1WSypItCIxcahnhaj
-	iWPyAzsWaWpvZXyBhMN+1z9VerLiMWJBRglPzU8QCuqVX0b3wf4SV4WZqSeiTw==
-X-GPT-Reason: legitimate; This is a technical, non-promotional email
-	regarding a Linux kernel patch (dt-bindings) that aligns perfectly
-	with the recipient's identity (alastair@d-silva.org); the sender's
-	domain (d-silva.org) matches the recipient's domain, indicating
-	a personal/professional correspondence; the content is highly specific
-	technical documentation without any marketing, urgency, or phishing
-	indicators; and there are no suspicious links or authentication
-	failures shown.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39642606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:16:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39642606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: b1fce6b6ec5b11f19a56ed5b684f684d-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:50ad3626-34f8-4df7-93bb-e216872fd725,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:6a9110b9ce1b4b8f21be81b680d229eb,BulkI
+	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
+	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
+	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b1fce6b6ec5b11f19a56ed5b684f684d-20261130
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1652435890; Mon, 30 Nov 2026 09:16:39 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 2/9] dt-bindings: usb: generic-{ehci,ohci}: Add Allwinner A733
-Date: Mon, 30 Nov 2026 12:16:16 +1100
-Message-ID: <20261130011623.3475209-3-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
+	Hongling Zeng <zenghongling@kylinos.cn>
+Subject: [PATCH v2 0/6] ntfs: synchronize the in-memory size handling
+Date: Mon, 30 Nov 2026 09:16:29 +0800
+Message-Id: <20261130011635.18589-1-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,84 +72,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the Allwinner A733 EHCI and OHCI compatible strings to the generic
-EHCI and OHCI bindings.
+The in-memory size fields of an ntfs inode - data_size,
+initialized_size, allocated_size and the compressed size - are
+meant to be protected by size_lock, but the iomap readers and the
+runtime writers reach them without the lock in several paths, and
+the mmap write fault path extends initialized_size without the MFT
+record lock every other caller of ntfs_attr_set_initialized_size()
+holds.
 
-The A733 EHCI controller requires 5 clocks (bus EHCI, bus OHCI, OHCI
-module, AHB USB SYS, and MBUS MSI-Lite2) and the OHCI controller
-requires 4 clocks. Constrain the clock counts for the A733 compatibles.
+The first two patches fix bugs found while auditing those paths: a
+resident write whose data can land in an extent record that is
+never marked dirty, and a failed write that leaves the attribute
+extended. The remaining four close the races: the iomap paths
+take a coherent snapshot of initialized_size, the writers publish
+the sizes under size_lock, the fault path is serialized with the
+MFT record lock, and the mmap prepare path reads initialized_size
+under the size lock.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../devicetree/bindings/usb/generic-ehci.yaml   | 17 ++++++++++++++++-
- .../devicetree/bindings/usb/generic-ohci.yaml   |  5 ++++-
- 2 files changed, 20 insertions(+), 2 deletions(-)
+Compile-tested on x86_64.
 
-diff --git a/Documentation/devicetree/bindings/usb/generic-ehci.yaml b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-index 908b02d9175e..ae376b8d7c04 100644
---- a/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-+++ b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-@@ -21,6 +21,7 @@ properties:
-               - allwinner,sun50i-h616-ehci
-               - allwinner,sun55i-a523-ehci
-               - allwinner,sun5i-a13-ehci
-+              - allwinner,sun60i-a733-ehci
-               - allwinner,sun6i-a31-ehci
-               - allwinner,sun7i-a20-ehci
-               - allwinner,sun8i-a23-ehci
-@@ -98,7 +99,7 @@ properties:
- 
-   clocks:
-     minItems: 1
--    maxItems: 4
-+    maxItems: 5
-     description: |
-       In case the Renesas R-Car Gen3 SoCs:
-         - if a host only channel: first clock should be host.
-@@ -217,6 +218,20 @@ allOf:
-       required:
-         - access-controllers
-         - clocks
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-ehci
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 5
-+    else:
-+      properties:
-+        clocks:
-+          minItems: 1
-+          maxItems: 4
- 
- unevaluatedProperties: false
- 
-diff --git a/Documentation/devicetree/bindings/usb/generic-ohci.yaml b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-index 7a8c3c231815..65d057f247fe 100644
---- a/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-+++ b/Documentation/devicetree/bindings/usb/generic-ohci.yaml
-@@ -21,6 +21,7 @@ properties:
-               - allwinner,sun50i-h616-ohci
-               - allwinner,sun55i-a523-ohci
-               - allwinner,sun5i-a13-ohci
-+              - allwinner,sun60i-a733-ohci
-               - allwinner,sun6i-a31-ohci
-               - allwinner,sun7i-a20-ohci
-               - allwinner,sun8i-a23-ohci
-@@ -210,7 +211,9 @@ allOf:
-       properties:
-         compatible:
-           contains:
--            const: rockchip,rk3588-ohci
-+            enum:
-+              - allwinner,sun60i-a733-ohci
-+              - rockchip,rk3588-ohci
-     then:
-       properties:
-         clocks:
+Changes in v2:
+
+- 0002: a non-resident attribute rollback would have to truncate the
+  page cache beyond the old EOF under mrec_lock, which can deadlock
+  with writeback. Defer the rollback to ntfs_inode_attr_pwrite(),
+  which releases mrec_lock first and then follows ntfs_setattr_size():
+  truncate_setsize() outside the lock, __ntfs_attr_truncate_vfs()
+  under it.
+
+- 0003: reuse the initialized_size snapshot taken for the unwritten
+  mapping decision in the length adjustment of
+  ntfs_read_iomap_begin_non_resident() instead of taking a second
+  snapshot, so the type and the length of a mapped extent cannot be
+  decided against different boundaries.  Also take the
+  size_lock in ntfs_iomap_read_end_io(), whose unlocked
+  initialized_size read in the bio completion path can tear on 32-bit
+  builds (Hyunchul Lee).
+
+- 0004: hold size_lock across the index root size updates in
+  ntfs_ir_reparent() so the reparent path publishes the sizes under
+  the lock like the other resident resize paths.
+
+Hongling Zeng (6):
+  ntfs: mark the record dirtied by a resident write at iomap begin
+  ntfs: roll back the size update when the attribute lookup fails
+  ntfs: read initialized_size under size_lock in the iomap paths
+  ntfs: update the in-memory sizes under the size lock
+  ntfs: serialize the mmap write fault initialized size update
+  ntfs: read initialized_size under size_lock in the mmap prepare path
+
+ fs/ntfs/aops.c   |   3 +
+ fs/ntfs/attrib.c |  49 ++++++++++++--
+ fs/ntfs/file.c   |  11 +++-
+ fs/ntfs/index.c  |   5 ++
+ fs/ntfs/inode.c  | 163 +++++++++++++++++++++++++++++++++++++++++++----
+ fs/ntfs/iomap.c  |  63 ++++++++++++++----
+ 6 files changed, 264 insertions(+), 30 deletions(-)
+
 -- 
-2.53.0
+2.25.1
 
