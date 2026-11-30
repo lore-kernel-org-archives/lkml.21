@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056079;
-	b=l77v1O9FiZqYplz3yEKz6d2BNDifJUybebbWXi/ICqInNYIyzGddbHj8qE9nKbIMzJGU
-	 jbXnlse7tArYcpUw4n2366D1vbqcpFUH4EXeqp+MF8nLbbbJHU+lGqoyjh8aYcrdq2xCd
-	 2CY4J+Tz69dtKoyzlZ1XTR1P7YP4s3e7Wxi1NDdhBj+mUzjElKeaJSWFR8wLjdcVu6I9y
-	 kAaf3OVR/lqys0m+y0LoMNLrkrZdRVCcdqZklzxSdti/gjN5l7f8s4I2rjBxjDmfxxde5
-	 S3ETVmz65Ighqp6l1E3vh1qGXmD8g+ka5SZT0BChoOE+qJ/no/OjTLXgMehLL5iAPKg==
+	t=1796056102;
+	b=0tYf8C8HYLzshxKEDQoICCjIbMdF4Gr3J+stDAyhEDFuCiBQRb3eN/lhiT5onOsMw2Tn
+	 HliXCmGVJV825OoIryoSTKo74fXm89jqmFPIkZBQdn5wHx6fQGTPzsYUFPnOBo0/1oB9r
+	 t17PtrT9u7gxXKcJGG6mD2DatVhms21uUMvqARCTFYLO0JShrI0J7XuLuaTzf0LbXhuxi
+	 6nEmFPpRYHh590C4mLSzzQwd1+ELEwIdWXESsu2dh4cPh1Q8Fz7dLYZwuOYq5NMRTAG+c
+	 ZxvmWcokQTPfvo4XbMvFOuw7swqxPz4ttTQrfr9TGgw98SlDzFHkVuE0mdKKzo5riBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056079;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Iitlsh8azwfDdFdprqhP7kwtckPuXCC/a3L/wY9CwsY=;
-	b=KV7cfGQAkMmA0nTdVPh9PAmAgmU1USXijs516CxMWDdjo4VEft+PP1+5LrSC4bkHbut7
-	 ZRwHbj5EFaGC3Kr7Jza4M58uCYnqknobipz4OQtLdZGQWr1ydMzws5sKjDVrbvTi6fQJl
-	 H76JwuCodhsCd3K1yZrdgFiOjl2OmWBLU+ucznq1IUqkPYKrWyurwMGWOmvYGgwrm5ZIe
-	 22weskThtfif6ccWXXLoSKR8BbGr4Xmu53Gl5UaPDjEHLf+SNGZVu9TWti60EyEHnLEV2
-	 L+nlB4cLxxT3taT7qh0vdvb9pmiPeniiozUtKKcmncZxM5fkp4Sp94oNljvJFag0IZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056102;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=Ddwp/SN9By3TNJCRrH0kedlLA4EXBKKv6pn1tC4XSX0=;
+	b=mMf6CWHyPyeJO2nRu8WfrBlwlgkJZxXb+qrXb2tCkhu2MgYO7BSnRD/M8/c1QPn6HwnH
+	 K15eSmknwrTxMZBR4GFYyInLjor56xpsfoNwZBEN+jyACsUf5A2oCoS0cuQavg2Pe4ET/
+	 RmoQDJR5h02yZpj/eBDSw9XR+Jh8Jqi7IPEo2yXwrGqtXr0Zvz8vrsp2jCDnRuF+XrPYf
+	 1nIkO2LIaL9nDFo9vJgUKG+1mb3KveXQJMEfn72yJYhVXVhp3i+v1tJ7AXCO4ws7HgIXA
+	 aplNVj4jZ9lICQn4S+fOUMTj6geQyqCXgDH8OXtfCQhAfwJM+o8fq345MREp9F6fsQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0382D606A330;
-	Mon, 30 Nov 2026 16:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0382D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=Iitlsh8azwfDdFdprqhP7kwtckPuXCC/a3
-	L/wY9CwsY=; b=lGcp+NzRMJDwmZcVVHds7jD98tjMBkeBVYESKZwWn7YAMbE24B
-	QuoTQbcAGhT+/bBv4j8spdHojYTt5Ix8hmk9/7f24qUmNSReoUPNzROuWo764fZL
-	ylNjXpWvOmGQxwM8w26OByDsQlihV276TzcJI/kmze1g0bNCcihCbLTLg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.11])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBWfwX9ow1rQ6pqAg--.53205S2;
-	Tue, 01 Dec 2026 00:27:43 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH] tty: port: fix hangup of a reopened tty
-Date: Tue,  1 Dec 2026 00:27:40 +0800
-Message-Id: <20261130162740.5539-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <2026113039-untangled-headsman-e0cf@gregkh>
-References: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn> <2026113039-untangled-headsman-e0cf@gregkh>
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=meta.com;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E00606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81E00606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG1QxN4004939
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:28:20 -0800
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8gfnxxxy-6
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:28:20 -0800 (PST)
+Received: from twshared91143.16.frc2.facebook.com (2620:10d:c0a8:1b::30) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.56; Mon, 30 Nov 2026 16:28:17 +0000
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 0D7162FCE6264;
+	Mon, 30 Nov 2026 08:28:02 -0800 (PST)
+From: Keith Busch <kbusch@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi
+ Grimberg <sagi@grimberg.me>,
+        Seiji Nishikawa <snishika@redhat.com>
+CC: Hannes Reinecke <hare@suse.de>, Chris Leech <cleech@redhat.com>,
+        <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261126063255.3240292-1-snishika@redhat.com>
+References: <20261126063255.3240292-1-snishika@redhat.com>
+Subject: Re: [PATCH v2] nvme-tcp: limit the direct send path to poll queues
+Message-ID: <179605608205.3038005.14726515835644746236.b4-ty@kernel.org>
+Date: Mon, 30 Nov 2026 08:28:02 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,90 +68,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBWfwX9ow1rQ6pqAg--.53205S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxuF4DWrWftFW5urW3tr13Arb_yoW5Zr1fpa
-	y5GFZ8KrWDCFy8KF4kCr15ZayFyanxAa43Gr1kJ347Wry5Kry2kF4I9ayY9w4DKrs3Jryj
-	vr4Uua98CasFvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUkl4iDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sNk8wLtgAAsB
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-FB-Internal: Safe
+X-Proofpoint-GUID: tdkA21lmIFrC1aJt7qY78mNP_mT2Urzw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX2QAEIlRx4pGw
+ RKB88A9+J8fJtV886xusEijZNmuuYM18p80MJI/VSKRXzpiC5NceXzHp4zoH/swveEiguRk5HFE
+ ty1UvJ0VRjXspxCy5XkMRl6TZQ2K4hfmO1MhGkBBUQnJHCl/L077jI6lSY+Sw9U/Yrzh32eaPNv
+ 91fd8vDRy/drraHGZ/bQpXwLx8g5BFJ3uqS4xVC80nQh6MV0gv3G1FzBj4I4aXwIs4qBtYcG02n
+ TRK/g3h5OpE0TiLnMsWfOyOJI3dlFNN4MO1w+BGAeRDgk4t/hpXuPJOtYVV3UkX+IuvZtyi3Hjv
+ jb09yGOUUpTxiA0IQKsYmhEDh12tIV8ZKkwFeXOgt+UJHqCPTSf3F6JJcLR05XyWsjasvlXQz2n
+ KOWU76TjpFlueB+Yf+rjRVGed/O8uMRktc1kx8GODpp0DV34ODQuCos84W6A+crQSAcDG1w0yfz
+ c6pFijSeO7Mijv0B4bg==
+X-Authority-Analysis: v=2.4 cv=MsPHeGae c=1 sm=1 tr=0 ts=6b0da424 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22
+ a=VwQbUJbxAAAA:8 a=OEIItuvFIkyOF8HMR4UA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: tdkA21lmIFrC1aJt7qY78mNP_mT2Urzw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX31A22rYp4crz
+ hldU6sGCimYVYLmaP/qj8rQdwFTm/uZXnRrnCLZ+Unh1o76dX1XVGGzs58Dk5MrFoNqTRGndbZf
+ 24Mktep05e9mIBJ2QYxash/Qi3xUTGY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
 
-On Mon, Nov 30, 2026 at 04:37:43PM +0100, Greg Kroah-Hartman wrote:
-> How was this found and tested?  And are you sure this isn't fixed in
-> newer kernel releases?  Johan did some work on the hangup path here, so
-> verifying if that fixed this or not would be good.
->
-> Also note that the pl2303 driver might have different issues than all
-> tty drivers due to them being on the usb bus...
+On Thu, 26 Nov 2026 15:32:55 +0900, Seiji Nishikawa wrote:
+> nvme_tcp_queue_request() sends the request directly from the submitting
+> context when it runs on the io_cpu of the queue, the queue is empty and
+> it can take send_mutex. Commit db5ad6b7f8cd ("nvme-tcp: try to send
+> request in queue_rq context") added this so that an idle queue can send
+> the request without waiting for io_work to run.
+> 
+> Since then this path has needed a series of fixes for races and
+> priority inversions between it and io_work. These are
+> commit 5c11f7d9f843 ("nvme-tcp: Fix possible race of io_work and direct
+> send"), commit a0fdd1418007 ("nvme-tcp: rerun io_work if req_list is
+> not empty"), commit 70f437fb4395 ("nvme-tcp: fix io_work priority
+> inversion"), commit 08acb54b063a ("nvme-tcp: defer TLS inline send to
+> io_work") and commit 5db358f3a7f9 ("nvme-tcp: fix io_work priority
+> inversion when send_mutex is held").
+> 
+> [...]
 
-It was found by syzkaller with a simulated PL2303 USB device.  The
-crash is a KASAN null-ptr-deref in pl2303_dtr_rts() when the device is
-disconnected while a blocking open is still sleeping in
-tty_port_block_til_ready() (kernel 7.3.6):
+Thanks, applied to nvme-7.5.
 
-  BUG: KASAN: null-ptr-deref in _raw_spin_lock_irqsave+0x64/0xc0
-  Write of size 4 at addr 0000000000000000
-  Call Trace:
-   pl2303_dtr_rts+0x43/0x140 drivers/usb/serial/pl2303.c:1064
-   serial_port_dtr_rts+0x83/0xb0 drivers/usb/serial/usb-serial.c:822
-   tty_port_raise_dtr_rts
-   tty_port_block_til_ready+0x660/0x9a0 drivers/tty/tty_port.c:569
-   tty_port_open+0x190/0x200 drivers/tty/tty_port.c:806
-   tty_open+0x37d/0x12f0 drivers/tty/tty_io.c:2112
-
-usb_get_serial_port_data() returns NULL because the port device has
-already been unbound; dev_set_drvdata() is cleared by
-device_unbind_cleanup() after device_del().
-
-The sequence is: the tty was hung up earlier (e.g. a session leader
-exiting) while another process still holds a reference; a blocking
-reopen then reuses the tty through tty_reopen() and reactivates the
-port, but TTY_HUPPED is only cleared once the open has returned.
-disconnect's tty_vhangup() sees TTY_HUPPED and returns without hanging
-up the port, so the port stays initialised while device_del() frees the
-driver data.  When the blocked open wakes up it re-raises DTR/RTS and
-dereferences the NULL private data.
-
-Testing so far: compile-tested only on x86_64; I do not have a runtime
-reproducer for the fix.
-
-I checked v7.3.6 (where it was reported), v7.3.7 and tty-next as of
-7.4-rc5: the relevant code is unchanged there.  Johan's b48820de8c1a
-serialises tty_port_tty_vhangup() against tty_port_hangup(), but it does
-not cover the case above where TTY_HUPPED is already set from an earlier
-hangup and a reopen reactivates the port.
-
-A v2 crossed with your reply:
-
-  https://lore.kernel.org/r/20261130161204.5003-1-25031212351@stu.xidian.edu.cn
-
-sashiko-bot found problems in v1: forcing the hangup from
-tty_port_tty_vhangup() leaves the reopening filp and line discipline
-un-hung-up, and can desynchronise port->count for console ports.  Rather
-than leave a known-broken patch in your queue, I sent v2 to supersede it;
-it clears TTY_HUPPED in tty_reopen() instead, so a racing hangup runs to
-completion under a single tty lock hold, and it no longer touches
-tty_port_tty_vhangup().
-
-You are right that the crash is in a USB serial driver, but the port data
-is freed by usb_serial_disconnect() only after tty_port_tty_vhangup()
-returns; the missed hangup is what lets the blocked open call back into
-the driver afterwards.  If you would prefer this to be handled in
-usb-serial instead, please let me know.
-
-thanks,
-YuanZhe
+[1/1] nvme-tcp: limit the direct send path to poll queues
+      commit: 4a3c17566089abfcaba5eddd24cfb1f6e51f6236
+--
+Keith Busch <kbusch@kernel.org>
 
