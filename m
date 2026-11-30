@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063561;
-	b=yitgUSGfB2KzoAsPl3iwgwQuKP6eJAr9upHmimT0uw+JETpzR1/OvKMbrhYlDUqrotaD
-	 EzP2WuPsFBFjFNjgVlq8vsx87n5DH5oIU5O1TfZItNR4a0zzK+Y+EcIjM5L07dOqOV4Fb
-	 7yK/Bs4ZkScNxNmkhtJwobtt2CeCD+HntWUjezDTzwGi5VCsWv6PpwhEncwUun37LVCVk
-	 umZ+0I6AdVPNg+9QysV4EFUaYXpmypR32lc+4u/X/ttDZsFCvJXDoj/KRMqOkCNWrQHWV
-	 GknjzuGydCy5XCpmlxxhaRDB/8j8I+74vnepT7DXWrowoo5h6b7aSwSc5Pvb+sUR1sA==
+	t=1796063569;
+	b=fTygvIMK4BwSV/O8SToKFZ0tesccJcTD5Hg7rxLIuBrZjRtOzt41AzeordhgHCm5SlWk
+	 f4CxDzfvYA9cpJWjxsIej6p7ocsFRWJCd/gYzt11bRQ+kwQAfXtwBu8O5fQaxW87JwnDU
+	 A+MalB2P2iA8nrsSt+CGJsrjRetJpvVUTPcWpFrn28pilE/m5hghP64UepBH24ZzBdI5B
+	 0daGl3FuiZgaOax9JJplCWgA/7g+r4sTF8L63lqKi2OXc3/3FcposeLePQX3foCF209NT
+	 fVrmYB0fcpGqWaf3MQ0ndKE2V4K3gU+PlnrNhKJRWBOr6Bk5/xqA4beAiZt6UYPkWUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063569;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
@@ -15,88 +15,88 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-DetectorID-Processed;
-	bh=RKP0K6JXPIYnOd1nRHjFCgc8tGmWNcSJ9HUM2qx2ew0=;
-	b=Ey8cWq1DIgzUHymOaPfD01zvhIOjUE5TMke0K+rXpmf67GRIdJbu7l8J3C3MsfLiDNjH
-	 1xmZadJGG42PCvF2Wqe5+vg9J4JmChykKyT06PjfAZBq05vsXOqt7Wb1Bfj43k/rQV46Y
-	 2TKLe/CZgIPpGPrYmP+cBgR9I6mBtzVIP5GqM+/0fi1KzFwvi3hrvEojPGsb8kG6FEFWx
-	 IHfjwn6uQFZrPP2atTfwiYjvOG5jFeFZ07z25QnTgB9RuyD7fBHPebFsiSR/LtwUHowGx
-	 VDc4gPalPbkIxSR4WWjPXKhLPpf0tIPUlwjwJRHb9lK6nTAD2tIXuy9sIHRpOnvZzIQ==
+	bh=Ep7P4Iiy0IxPblmqTpt/WvWfcQPs2vFodiU6tPhFaxk=;
+	b=Slxs0WMdQiDlNZw64pzbTCDDvjHP9mk1M5eKY8Gl5sfBycbFlGzAj7X8objt5Za+c1Uq
+	 +evdlEeTfrJrfAmR3+ApXs6csuuOWalTpkNbLY8SZLGeyXcj4r6I9QSEg+oY9P6CVwp+n
+	 hPz2yrtf2pnrnekO/uASbMhnwgB/I9obIJI1ElHDVZedvVdbiVDTOXdlFSR+7VSL49RU3
+	 AxtVomLQ8iEjhn6z1U5866tyvL3DG2ewBCACQbnHzXCxm5vwAAcLIeKoEB4xdB858/f78
+	 v0qUqLuSRfKuhKxGLstglhk3yrcq/dP01TkNZr5MAtiAW9nmt4ubMMqh4A7mtncXxZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZrllZSaS;
-	arc=none smtp.remote-ip=209.85.215.228
-Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WoYNrzDT;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48BD606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48BD606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD14606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD14606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZrllZSaS
-Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cdab938dc83so4284977a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:32:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WoYNrzDT
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b413997581so7495532a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:32:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063560; x=1796668360;
+        d=1e100.net; s=20260707; t=1796063568; x=1796668368;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=RKP0K6JXPIYnOd1nRHjFCgc8tGmWNcSJ9HUM2qx2ew0=;
-        b=cpnAp2m51K8IfZR0cEZRt6pyJzcW29ot9ycu3wtNELPulK0eIa3SlyXotv0/d8bCo/
-         TDoGOaCLX6r1uumVxPbGZa2tN1PfW+rYDvMqaAgdkn4REssVt0hfV01yg82f6xjd70JY
-         QMjsyDkr8ROJGb+mX3DOIRjQruXRGReanxOJYHENRLprgu6fsEQz2RKyTUiJGfPECKM1
-         ceseHt9FwjoIlDSdf0lSKdtZf4BrC2PurFHROdRJb2wRmyYYV1QZBqDHRAC5XFX3TC3K
-         VEX5zOfjgsiEtj0IOkGsx1xLumrz+kUfnCNGRnGFBomSmwCtolEW4sxyOCmdfSldYA18
-         sGUA==
-X-Forwarded-Encrypted: i=1; AL+hErFmrr2fHqxFj1Z6bJuZpx5RQNJ3tzEtZhlJJPsHTOUZfhPE48a8npiy1WKYgDBeHKPHjIc63LxSLRV2onw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+m8UUDjY0qpJTLJsZJR+ZoTafMu8irrCSqkm4bh7vQ1u5HPzZa
-	YRIjuUgvUhlGqxleDg5Rj/LnL+T90W7djlRXvqr7vJn5xtqcDoiJIyRz/LruDHM+0KPTe/xQ6GK
-	85B15Hy+nOGAjgVZb0ecgz83tprG/MEz6WJqdoXbuMZHbgmGayj2wBnpozGjA6oiyCtD6/VCaeO
-	gndPGzmGDenusrlIDMQWwTle1jCykg0xL9v+dZ1au0cGxAkU8/9enC43xJt24iiR61eBCX86I0r
-	DaAD02ra1r5YPSQeScwqfU6
-X-Gm-Gg: AZFdTZcMjBzrDCpwHSf625MNY0eNuF7/LT6wBTlTqCkwyc6v2SDGsKz/MLjoiH0RHJc
-	PzFosUAU3sdb3yd2OYM7z549jqj7c0w7bfsc9nkQWjIszUUAbrkVa6q0vUy2LdkKvnXzacGowm7
-	CZRdeSLD6mPlvKx5bR4z/k5VuSpi9kBmjlu0Hdy3Kho+w1BCG0ImndArd35k8X+Wz0tKOsWYno/
-	qjBwJ197qGFAFypYh/VYbsiun0gwOxYP8nyKa8XCRlyYKpPtLAvhLA3MdDI9MkJbtGH0oNPvl63
-	pziHexfQ5aBXLyPLE4d5KEhDoIK8LQxtOOBNwO8hMgN+l+7NFAHFm0LlBnLHk22JU+eNhFeedXh
-	9g0Ppsm46fhBqph+OZk+CBKe5Xh6DxlxzbO0fsVpSpEU7j89CrnTMagD8mDkJHRSq4IHKLZkLyF
-	J40fIkuqGQnm77Wi07xIN5bP7pdBojQH5lCOxct1o/9uw=
-X-Received: by 2002:a17:90b:5346:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b41c9bbe00mr32116437a91.66.1796063559981;
-        Mon, 30 Nov 2026 10:32:39 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b42a5a2de9sm21745414a91.5.2026.11.30.10.32.39
+        bh=Ep7P4Iiy0IxPblmqTpt/WvWfcQPs2vFodiU6tPhFaxk=;
+        b=gYE7AWroENT5NvypYtH3PJndVdX4Wzvg+4/3XlbKRSlzKGVijZjhfCnjCA5yHL9N9/
+         TWwKn5yCaziKlUM/hro4MZgLTT2p67LgqVZGSdOneF6t6T8aQzhr0y39nmJ2Olh9bXp/
+         NuXjlv6ct4Cc+FTmXw/DPLQY3WtdJIdXEO8lfD28EQAPms+pzVuNu69ZoXZSIZF1QRby
+         uXP3Lh4+hWsz7VUq3mwpxnHDQsr3oa6M7uMzo0zofGkSVDa0TsJYG+p8fQA42TEDxuK8
+         R34lpDMoMeol7p2STvh3Itl+KOlIh3IWBsYw9l7gETKL3HizFbRGSwLtXj/AGKAB4bIA
+         Dh0g==
+X-Forwarded-Encrypted: i=1; AL+hErF2JPkFCVUMMJN2846DzkFc82kCL2XYEYZubbdIGvL8mpOe4IlnlZ1I8TvjB5aTVcQfo27Pu2j9LfZ5pDw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Vk782ij32N4ncUOOTuRIC45L29b/64K/I6sR2TQjfD/lhlJFd
+	c8307wMPmFviNcCWlja8z0OkWQXpkH8MxOFv/keUBzcPX2BwtfJzxjiO8TNk2cyArNPMCpmll+c
+	A/Y7B5rH3N1RECrrWFcVpq1HGKonZlVqgx1Ym/L4NBE0IV706s5SoeSShEX1Cm6H56ZRGB+X3FZ
+	tacYwFO+w9nNHQh04UU8SKU9HDnb6HL1GkR30rClXvsbWUBBTrA50M//mhoI5WHCWc3bGJp0Btt
+	Y93WP2TUJVuRGkMUg409aKK
+X-Gm-Gg: AZFdTZecouJHLp6QLZXvXmiUIwINm3lJv3wjY+mxv8YR3uEp7+CpyuLswyi2z5OT8CM
+	mvh+udXB/20hCaAdhqZufiHtoPc+mLJW9mvAdDr2CbEn9YyVpm8iPpGunBxiIIGVKE6TACeMphU
+	q0pS5vZjNQOl2Fkb6LStG3xhpkJYhKN7qO33eYVYEvLY7L3eR+lZpiYdEonvLud/c6X/Ag4wYoN
+	Dtx0ZLPZd1mdWnvF7GBpxBFIVlmwuFYRStZOmsVpOWlODIamJ0fTvVE0qEwM0XhcRVIExWdAeFo
+	4Akyl0zbycjbzm9rzstD4R5aD8VEuYVbO9mu56u0oJgGj4NY+CmMlHTzpfgD9AZUb2mpEIEcvIC
+	ML1X+JRpzMqUusNN9JXVuQ3+9psLjE5NUb7kWIon8ebpqVrimZlUfBBqkZ105QkpbEl5AaMCWhZ
+	POVaUE6FNfb5SzhWeEmVE7U5fT2bA2ju1VQ6q4z+HaR4Y=
+X-Received: by 2002:a17:90b:3f0f:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b41c9120c3mr37070889a91.23.1796063568084;
+        Mon, 30 Nov 2026 10:32:48 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b58e943653sm1175067a91.7.2026.11.30.10.32.47
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:32:39 -0800 (PST)
+        Mon, 30 Nov 2026 10:32:48 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd48746a49so6146767a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:32:39 -0800 (PST)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so8904728a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:32:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796063558; x=1796668358; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796063566; x=1796668366; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RKP0K6JXPIYnOd1nRHjFCgc8tGmWNcSJ9HUM2qx2ew0=;
-        b=ZrllZSaSwDtI9zdkcxuNUTLQkSf5A2iKhQAeyps37AZQt/q9b3btdd4WRbqcRQGiFo
-         8dnoN739LRcHBuqSeLDhNYEVBol65sWtmJ3OEIDA/aZW1nf2rh4X7fDeh9EQ2saJU3u5
-         6G0oXh2iPCvscj0LUA9Si1wDidqsCxbmOCjKY=
-X-Forwarded-Encrypted: i=1; AL+hErGg7L53rGtcORrNdcw94hDHpl4e/lcQLB51dXStpCPiYPL+BEl3A6pGVobFSxucdR3nT04/OypwmM07+5k=@vger.kernel.org
-X-Received: by 2002:a17:902:e847:b0:2ed:3db6:2eb0 with SMTP id d9443c01a7336-2f03f1d63c6mr353316735ad.48.1796063558219;
-        Mon, 30 Nov 2026 10:32:38 -0800 (PST)
-X-Received: by 2002:a17:902:e847:b0:2ed:3db6:2eb0 with SMTP id d9443c01a7336-2f03f1d63c6mr353316315ad.48.1796063557686;
-        Mon, 30 Nov 2026 10:32:37 -0800 (PST)
+        bh=Ep7P4Iiy0IxPblmqTpt/WvWfcQPs2vFodiU6tPhFaxk=;
+        b=WoYNrzDTRBN/i3aZmF+r4vrgQp9HwTAN4q2Ats4ytp06agoDBY9nHKEV9z9m7tNTNB
+         Ps5x8aSTNODpM6dQovkm7gIFy3ehE1hXq+o5zt0djLnF+ACi4XBF5Z+cqLIqHwUOVgY0
+         CoxGdSIV3kd6Dkh4xs1x6kk/6R4UzuoZ/dIg4=
+X-Forwarded-Encrypted: i=1; AL+hErEDtS3h7RdPRxj99jgvmm3bat9m5zzrRVMav2/lDrO9su8rcAVnUVHHTrVlTPGu0e0bWzGusUXnuE9H854=@vger.kernel.org
+X-Received: by 2002:a17:90b:2c87:b0:3b0:a37a:230a with SMTP id 98e67ed59e1d1-3b41c911819mr32601462a91.25.1796063565939;
+        Mon, 30 Nov 2026 10:32:45 -0800 (PST)
+X-Received: by 2002:a17:90b:2c87:b0:3b0:a37a:230a with SMTP id 98e67ed59e1d1-3b41c911819mr32601431a91.25.1796063565293;
+        Mon, 30 Nov 2026 10:32:45 -0800 (PST)
 Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1a8asm168585815ad.24.2026.11.30.10.32.36
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4efb59622sm14867012a91.4.2026.11.30.10.32.43
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:32:37 -0800 (PST)
-Message-ID: <113f0517-a8a1-4af7-ac91-ca549cc32bba@broadcom.com>
-Date: Mon, 30 Nov 2026 10:32:35 -0800
+        Mon, 30 Nov 2026 10:32:44 -0800 (PST)
+Message-ID: <6bd219a7-72c2-423c-9e73-b2a6980c0995@broadcom.com>
+Date: Mon, 30 Nov 2026 10:32:43 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -190,6 +190,6 @@ On 11/28/26 07:08, Simon Horman wrote:
 
 Thanks, yes, this is mostly defensive at this point, but it helps keep 
 the noise floor level down with Sashiko such that subsequent changes are 
-more meaningful when reivewed.
+more meaningful when reviewed.
 -- 
 Florian
