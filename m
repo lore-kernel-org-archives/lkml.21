@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051059;
-	b=SlrRBQ0FxadCIbH+2FMUmjTYTCKJxlaDSR6246Pga+tXuThs/Rf7PpqUF59Np1iFJINA
-	 yM811vTJAkF1EKxYxVyWwyizrLjcMMbqWlLNp7881PEoNucmV9o213wY9eQVtsLEl3o2V
-	 CUSl3zDLjMR1ghwnzl4auvONrcjjlBGlV5yL2JFDD+XuFKFEac0bjy6J3jyalub/ABDR3
-	 XY93qwadKTYeMOJcY7RS+AUU8m1Y2XVBvQLrlFTdpO+PXwPgqPvp5Mh+sQxUrJsaNovHa
-	 1kPErBsVvNd/09Dnm+Pv+hX5x2DaCTtToT3bvGbhvrw77EvfjlHuwTBHUnNQw3yBzow==
+	t=1796051062;
+	b=T2+kc6RuAGfN6pJIP+5brDsa74BERy1Sy+cC7TPk6jmRkCYS5OEZfyyAoQeHHzLwmC9H
+	 F2fOLKh8dGGFXbn9aoscUSkdr8u03gPzKd9pw6TVkAMQSi0k5TpXmTk9eoUsAfQ+y0KeD
+	 0w9/GAn/jwUGM9VYiy8hmVyWFGuWnSgNm4E714A+U0TlS8IOGT3S4jznH3ZxKJ/XCqXYI
+	 pV/y/+Auc/YAoe7vu2cx/pM1K98VvuObfV1WaCBoxJ5GRzyvfDAjthd0LHu71opAOJytO
+	 ilbvsoCiYbcHoCD6nGRvk91VrVrcTAGzDXi+Gqrcbq2jHjZYgCtkbf/8zTP17mwFALA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051059;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=piBpSDOB89s4XQ22wgU3nnJUFnzHUwscHN3aiv51H7E=;
-	b=P0dg4U9opWPXofeP88hyqpDYbtpc35rHLl75pvyax7l0gOBhz9N9DguK6dMOd1h73mrN
-	 itTRxCOausVfMczfj7EnfjS4c++iUixsLOCjLubpUnDgwdGsfhpd73M5uAtPzmZ++zrhI
-	 NeejwnUtbC6wNRnGjalpg4OTRGqHWL1b7Au3sJ52B7cYkt+CucSBNSLva3tUTSaFqzqHl
-	 3TJR0kZs4Bi7P65ckCMifiDH408XzCTyzTVdlcYfTvo/C/TMloJp93ksb8ZK/CLqC11/U
-	 lz6190ueQf0k7dQP9uF3MlXPXu7NNiDJw7BvD2RZ5TekKNacZ+p80Gtjfq9xxVKF3BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051062;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3b3Mp8MrncnZPAWPM9hQD5o0inrnx0gzw6wPQBayVHY=;
+	b=A1zj20lGcH9IcEroqymPLsrp7bs2Kds2FCbbQOOlXa7K+Tgsa4FqH64mLdv4modBx50N
+	 pVP0kVZYK2SKznwfLeAhNhbfaqjjFPlVZ9c/7XMmKN5H7YGMQbfiy7Eeeylz6Cr0f/EtD
+	 dAflN3nSV9YuTgAZ4NHoC3W7KFRGdvAv+hN3p5GXqhp7vIkluOjE9PaSSlAAAKqceJzly
+	 DFrRg1QOv9+m3DA+C/jsAgXIzVw8AAlkTbs1ojldQW3rXu+Py7MM7VZ65PZf6egRAV8UM
+	 uKOjp00qsPSdU7NTlPHoW/tPHTJQVkrSYcbGG5UQHIyEesA/WstC+WL+Yl00lLhwziA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=A0UH9m8c;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6Khufdum;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9WG+Pm1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69AE606A32C;
-	Mon, 30 Nov 2026 15:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B69AE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0746E606A682;
+	Mon, 30 Nov 2026 15:04:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=A0UH9m8c;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6Khufdum
-Date: Mon, 30 Nov 2026 16:04:13 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796051056;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=piBpSDOB89s4XQ22wgU3nnJUFnzHUwscHN3aiv51H7E=;
-	b=A0UH9m8cWqRQD0peMPwdutxeyR4wF7ng2lyRzZoK3tSP9dDfoNnBWkXzJPbFV/pecFoook
-	fWyjyVcOnACixJncYd9Unu0GQnXrUn6fC1h8vrmTyI+LtQyeMkhxuRwM3uLE6/t0T2VWyy
-	KuSGjbE9/eJaOItyXMBY7+LnO9HXPQIaltFLYZdIyOqHPCI5BavO4bnhBMjG7aenuiGx/x
-	TOKqAVYQK5jAKxKaBBe5wbvj5wKTx57MjB4gaKf1HtX6fqh/LfQZ3nFFMnRWi3YyP1cK8S
-	KFYcSs5ZhxcURnIfJH/g3IENNCBqQ5xWzi8r2tDaLhFpkvofw4kgVVJQT9BKuQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796051056;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=piBpSDOB89s4XQ22wgU3nnJUFnzHUwscHN3aiv51H7E=;
-	b=6KhufdumIBqfvnFSxR1NA/YS2TGhF2SR1TFPqTrHALXntz4XFfCSRc0qSpEEpPT0YiVADZ
-	z72xUwh3NYKfDdCQ==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: Zixin Wang <w1355457260@gmail.com>
-Cc: linux-doc@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	bigeasy@linutronix.de, frederic@kernel.org,
-	john.ogness@linutronix.de, clrkwllms@kernel.org,
-	rostedt@goodmis.org, corbet@lwn.net, wagi@monom.org,
-	atomlin@atomlin.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7] Documentation: real-time: Add runtime tuning guide
-Message-ID: <aw2QbdKENwxOIu_L@lx-t490>
-References: <20261126114102.615558-1-w1355457260@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9WG+Pm1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16F931F0089B;
+	Mon, 30 Nov 2026 15:04:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796051061;
+	bh=3b3Mp8MrncnZPAWPM9hQD5o0inrnx0gzw6wPQBayVHY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=O9WG+Pm1WwFH3n6HA6OILH26IAPsy1ckW7z4L03loURAe0eG3G2yhEbfzDk+qm9pb
+	 NEP1splogX+mw7weA7oOLiarK5NeZL0+1310OUIpVa8YyGFp5eGKTWfH1W1fLzHKwt
+	 FJWZRR0Ivxq80qGmRmppm9k2EqC+KbvReOn7H4NpQzBew9gPaS+edIiq2RI3kCldpk
+	 uXSemOGDI+BLcOzDKKWJ0CvIhW13PskQtAQ7aC9URwBz35MVKoyFpWEbM/QHsdXfaC
+	 +w+oQxyz4tTetZ44KRgzRcVjiKyJiON7AYNiAASNUo6yc5qYENSCM6srIOkn5tRY2H
+	 fn3x3/M6Qy8gQ==
+Date: Mon, 30 Nov 2026 17:04:18 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Mark Brown <broonie@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
+	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
+ and a cover letter
+Message-ID: <20261130150418.GD31440@unreal>
+References: <awmJ2c87NSDjtSwp@gremlin>
+ <20261127143124.1039470-1-sashal@kernel.org>
+ <awmU4L01OH9kWEVv@gremlin>
+ <20261127153902.1320179-1-sashal@kernel.org>
+ <awmrvCPm6ZI7Yd7_@gremlin>
+ <20261127165951.1741013-1-sashal@kernel.org>
+ <aw1q05t0GOw_v9kt@gremlin>
+ <aw2Kb9LzRwYzTn4N@laps>
+ <20261130145245.GC31440@unreal>
+ <aw2OIXylx-udNiyl@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,26 +85,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126114102.615558-1-w1355457260@gmail.com>
+In-Reply-To: <aw2OIXylx-udNiyl@gremlin>
 
-On Thu, 26 Nov 2026, Zixin Wang wrote:
->
-> +``CONFIG_RCU_NOCB_CPU``
-> +-------------------------
-> +
-> +:Expectation: allowed
-> +:Severity: *info*
-> +
-> +Enable support for offloading RCU callback invocation from selected CPUs
-> +to per-CPU ``rcuo`` kthreads.  Use it when RCU callback processing causes
-> +jitter on CPUs dedicated to latency-sensitive tasks.  See
-> +:ref:`real_time_rcu_offload` for the runtime parameters and
-> +Documentation/admin-guide/cpu-isolation.rst for the isolation model.
-> +
+On Mon, Nov 30, 2026 at 02:55:31PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Nov 30, 2026 at 04:52:45PM +0200, Leon Romanovsky wrote:
+> > On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
+> > > On Mon, Nov 30, 2026 at 12:40:31PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > > (Sigh, I guess I got dragged back into this... maybe I'll regret it :)
+> >
+> > <...>
+> >
+> > > > You're adding more work by doing that, also where we want cover letters for >1
+> > > > patch, you're now making the _key_ means of getting a gist of the series
+> > > > actively worse.
+> > > >
+> > > > So again, please, don't do that.
+> > >
+> > > Cool, if there's a strong objection to the cover letter approach, let's figure
+> > > out some other way to make it better.
+> >
+> > Somehow, we survived the pre-AI era without long cover letters for
+> > individual patches or even entire series. I wonder why that should
+> > be different in the AI era.
+> >
+> > I think we can all agree on the following:
+> > 1. Less text is better.
+> > 2. No to AI prose, but yes to a function ladder.
+> > 3. Don't hide basic information.
+> >
+> > Even these three items will significantly improve our lives. We can tailor
+> > additional guidelines later.
+> 
+> It's funny that you are the cited counter-example 
 
-I think this should be 'expectation: enabled', with a severity low.
+It is probably my fault, I tried to ride on Sasha's work in this area to
+solve my issues (item 3). He tried to help me.
 
-Then, integrators can have the freedom to use rcu_nocbs=, or not.
-
-Thanks,
-Ahmed
+Thanks
