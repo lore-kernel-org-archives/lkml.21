@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058927;
-	b=f7IPEHIEAwbuA+9ufSr5yHy74jTdeMGHccbCB4ap6LcxR/Wb5gTqebnJub+Ox+Aum+ky
-	 IpybvrGMJhKtw8x+PEOT/H4scyKmNOGpe4048o9IPVpFBUFHZpKjMnPhpZn+XEBQthGzl
-	 OAHCpkPdyCnNBbuZZE9JIZLcgCZX0rQUKwB+YEPN+dlsSNxIwS+WY2cQZnADEnstI1WvP
-	 OgFVa3N847NkSDQCrCj3Khv3Z+lV1VhQRiS1408kOr42UX7mg913EoGsG2/XiTPLfXnzn
-	 ibdvnkt2l1XojuR+Bd44Wepas9gxiEiI3xGLnUulyGLR2yMIIFQ3WQGp5zxLpmhUM8Q==
+	t=1796058945;
+	b=vZUn8J221QQ8eirnMZj2rLAZt15+cDYvK5F5n6i/KH5ticRqQnetU1Q3fcFtwa0xat9v
+	 Os9OEwYymcfU4kdEMyjVDJuqlS3PdkyvnjKjiWiP0Fs9lUKjl3iIGJ/eqEu6+wtjm21vI
+	 UydptltWb2anH/SP1WlyweoIUnXdeYZhNTaefbNHs3W5xQgiBEqEJC3vHI+d806t4EU58
+	 RKjuGtQ5f2OTrweAXbyl3B6PPAL3VDukrzc0PwKbR6MYk1sNml+AKAmLBSwpqcAsGthR1
+	 yjOzyo4eVQpD9POsl1l72SpQaKOqA7GTeztiq071k7dd+gspc1/LrkfK+USZpTR5xtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058927;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058945;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Z59uJdiWSp3o68sTvrY8/lJwNS165fVBmjuUFRtq1F0=;
-	b=Mkq/2LvECPJL6/40gZvA4sHnK8yNQIFZlGJfl9L67VUC37tr1AE+pNyyhRdUUkK/VrdF
-	 dhZBKu1zIQmrfl2qUr4aqxLLE8mWVnKtjx0tf2Khgzm+oQ2LImRXej6+PgXnUtBS73fkr
-	 7pA26IrfMZk4v4VBqjL3Rxh2L2BwKzoWLg3w7PfaPy6kclnYGDXLOUM5eXiUPoEFRZ2h8
-	 EVtq7zQOLwRqp7oje71a84QhsOl/yEpt1u1dXmyIyRvAUDQBfBXgR0KmKaBGS/1Fjied9
-	 pH2IASfVhktdhXZ71CspE010JQEy0R2xDbZ4vu6OJHqhSajQ+7JwIu89GjZEPqXU5Ww==
+	bh=2oe+8vT44X71UO/3kKgkUEmReq6By8etRLAnLap1nNo=;
+	b=abP+lUl+X3pkXjoF9sk2fK2EZaEf9IdKwplRTYZ1uPphmVVjy0taFN6WG/CrA+V1MBaU
+	 xAF/xlWU1Q0hX8oqTCPAO7YLjKv1f5ywdhqxcZ7NyKDTL/zEI+1edlIHyNw+lXapUylXK
+	 r3SN36rkDgrl+XkURIlbAa3zghg1FmsOdWRs3O0sg4XBc4+cWBDwmCOkPbekWC3iEZUcC
+	 h5li/RN9cmTWV+sbwEfDHX5oOhnvXQPFlnPnGI319APa2uGbUCs8mX/XyoCXFky3aY2lN
+	 xfpbrTBXIaxpHfIUNlva7I57eJS7b+urpYdQTmvpQ/XWshltNq33TS9WEBIOx4CZAdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AR6F5WAx;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="NHp8v/q2";
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C4E606A325;
-	Mon, 30 Nov 2026 17:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C4E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FDA606A31C;
+	Mon, 30 Nov 2026 17:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FDA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AR6F5WAx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796058928; x=1827594928;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Z59uJdiWSp3o68sTvrY8/lJwNS165fVBmjuUFRtq1F0=;
-  b=AR6F5WAxuGzcpPCoGLXku4xL9AInrYUJFEG8YwABQQV42m+XMQFuIb9H
-   2Ygl3f1XZmCLDyH7ELNZzP2aKPlUtorpyxliVUR5FQWzk3KnlzkF4HwOG
-   Qdr8ZnAqzz0Mh0LH/f5Iqg7gh+yXc2H//XLqXdrnTSusLCgU5weD0CoEl
-   zy/wwGm49HDoj+mymEdY35REwwjhRtlMVdUcRWnbZEbZRaSyeVAFtSATf
-   79bW3ofraaPOBJMIlDucBIoxkmjO2ZSibxoX6QsOANskvMnIvqS7C9hz5
-   0A7mt4k+Kc+Myj60x8Nr+lImmQcMtJg9T13AL7Z5RUrxqwTp1r766JQbm
-   w==;
-X-CSE-ConnectionGUID: /MzgDGxRTUi00qvhoKY6dA==
-X-CSE-MsgGUID: +Xt2hu/kRm+xN/gVIU5CcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4783270"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4783270"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:15:27 -0800
-X-CSE-ConnectionGUID: +rUYBEdPQr+MlKM1WuShNg==
-X-CSE-MsgGUID: kt+Co71nSX+cXtf6Ljeaow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12791168"
-Received: from cooperst-gp92.amr.corp.intel.com (HELO [10.125.110.218]) ([10.125.110.218])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:15:26 -0800
-Message-ID: <371ae506-2744-408a-bd5e-796b14f11772@intel.com>
-Date: Mon, 30 Nov 2026 10:15:23 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=NHp8v/q2
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xY4yM-009yCU-H2; Mon, 30 Nov 2026 18:15:26 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=2oe+8vT44X71UO/3kKgkUEmReq6By8etRLAnLap1nNo=; b=NHp8v/q2kktRKTFK/LGjrXoD9t
+	YwaWL8UiCNvpI40PoiJIN6EkI71/dokSE3vPyyPyH2LYgwbCv9k7M1kdoulm6DkmR2H6xeVuRnWsV
+	q5Xhn91Z1wQ8pVzYWUBkIgDicm4s1JRUpYUlMXSKjOYeSIx1I0bKZj6zPqhul9dxbetJiIpPSJZ1Q
+	QnlyGEZVZcvIDWpSRaMGgZoEbgp0NVl1/ZAhF9iE7p8YKxireDvTypS0KsCCiPvic/F3RrkZdMIIy
+	tw+aSZdGw/whclqU8O3XRGG9qE1OFWuv/6CarNiMp0ZR4VS0y1/nu4BHj2qKGAFcPOx7ywNZHC5KE
+	kvrwWMlQ==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xY4y4-0003Bs-Ev; Mon, 30 Nov 2026 18:15:08 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xY4xt-008Q63-5n;
+	Mon, 30 Nov 2026 18:14:57 +0100
+Message-ID: <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Date: Mon, 30 Nov 2026 18:14:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,103 +67,46 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 7/8] dmaengine: idxd: Do not release interrupt handles
- on terminate_all()
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Fenghua Yu <fenghuay@nvidia.com>, Shuai Xue <xueshuai@linux.alibaba.com>
-Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Zhenzhong Duan <zhenzhong.duan@intel.com>
-References: <20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com>
- <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v7 1/7] vsock: constify the transport in
+ vsock_for_each_connected_socket()
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com>
+ <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-
-
-On 11/25/26 4:49 PM, Vinicius Costa Gomes wrote:
-> idxd_dma_terminate_all() calls idxd_wq_flush_descs(), which also
-> releases the WQ's interrupt handle. The WQ stays enabled, but the
-> handle is never requested again, so the device fails every later
-> descriptor with "Device error 0x19" (invalid interrupt handle).
-> dmatest shows it on its second run on a channel.
+On 11/18/26 02:54, Bobby Eshleman wrote:
+> Allow const transports to be passed too. The function only compares the
+> pointer against vsk->transport, which is itself const, and never writes
+> through it.
 > 
-> Move the release to idxd_wq_release_int_handle(), called only from the
-> FLR path, which needs both. Skip a handle that is already invalid, as a
-> failed refresh after a revoke leaves it.
-> 
-> Fixes: 2a93f5747d0e ("dmaengine: idxd: Flush all pending descriptors")
-> Cc: stable@vger.kernel.org # 7.0.x
-> Reported-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
-> Signed-off-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
+> No functional change.
 
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+Which made me wonder: why stop here? Constify all 'static struct
+vsock_transport *_transport'. I see no reason why all these transport
+callbacks are writable.
 
-> ---
->  drivers/dma/idxd/device.c | 15 ++++++++++++++-
->  drivers/dma/idxd/idxd.h   |  1 +
->  drivers/dma/idxd/irq.c    |  1 +
->  3 files changed, 16 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index 131138483b87..21a0c32325ea 100644
-> --- a/drivers/dma/idxd/device.c
-> +++ b/drivers/dma/idxd/device.c
-> @@ -1349,6 +1349,16 @@ void idxd_wq_free_irq(struct idxd_wq *wq)
->  }
->  
->  void idxd_wq_flush_descs(struct idxd_wq *wq)
-> +{
-> +	guard(mutex)(&wq->wq_lock);
-> +
-> +	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
-> +		return;
-> +
-> +	idxd_flush_pending_descs(&wq->ie);
-> +}
-> +
-> +void idxd_wq_release_int_handle(struct idxd_wq *wq)
->  {
->  	struct idxd_irq_entry *ie = &wq->ie;
->  	struct idxd_device *idxd = wq->idxd;
-> @@ -1358,7 +1368,10 @@ void idxd_wq_flush_descs(struct idxd_wq *wq)
->  	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
->  		return;
->  
-> -	idxd_flush_pending_descs(ie);
-> +	/* Revoked and not re-acquired, or released by an earlier FLR */
-> +	if (ie->int_handle == INVALID_INT_HANDLE)
-> +		return;
-> +
->  	if (idxd->request_int_handles)
->  		idxd_device_release_int_handle(idxd, ie->int_handle, IDXD_IRQ_MSIX);
->  	idxd_device_clear_perm_entry(idxd, ie);
-> diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
-> index ce78b9a7c641..f4aed90560e0 100644
-> --- a/drivers/dma/idxd/idxd.h
-> +++ b/drivers/dma/idxd/idxd.h
-> @@ -804,6 +804,7 @@ int idxd_wq_init_percpu_ref(struct idxd_wq *wq);
->  void idxd_wq_free_irq(struct idxd_wq *wq);
->  int idxd_wq_request_irq(struct idxd_wq *wq);
->  void idxd_wq_flush_descs(struct idxd_wq *wq);
-> +void idxd_wq_release_int_handle(struct idxd_wq *wq);
->  
->  /* submission */
->  int idxd_submit_desc(struct idxd_wq *wq, struct idxd_desc *desc);
-> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
-> index 6a25e1fd0e62..26d75d744797 100644
-> --- a/drivers/dma/idxd/irq.c
-> +++ b/drivers/dma/idxd/irq.c
-> @@ -405,6 +405,7 @@ static void idxd_wqs_flush_descs(struct idxd_device *idxd)
->  		struct idxd_wq *wq = idxd->wqs[i];
->  
->  		idxd_wq_flush_descs(wq);
-> +		idxd_wq_release_int_handle(wq);
->  	}
->  }
->  
-> 
+I'm happy to post a patch, just making sure I haven't missed some good
+reason why not to.
 
+thanks,
+Michal
