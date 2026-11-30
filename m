@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070084;
-	b=jNykg3NhD+6YDBHFCqX9m1mTbDUpkzqq11kVR1T6i3C3xCbF1hNYsCpjMNwqBXov+j7S
-	 U0pJCQoHrhJEbMoFIqm8hJThRXnzjTUDrY3PMA1nE19Q3aCYRFXrbhK2rNSrlv+JaSGai
-	 7Ao1usFFmDRkDwGYrudMXnPqUgAb/74Kf5xzvtroWoq6jdkemsqbvKrlMEws9Uj+1LAz5
-	 ZJLqPwQvvmFJmIJ/pFKAynsRd6xFh5jSt96roVPDS/eCJcKz5KO67DU2lN5nlQNw6UV4M
-	 iDbKPfN7nmUwgxT1Bq6KDUPcXh6coqa3fJPpFfAHPMZvvbZ7wnKviqyLFKLD0YV9IHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
-	b=AzotD6w/8YRk8EO8d+8pV7HLFkIKpUnnMkP2wXQkIxanD/E3ELtyv0/K5yWnV789JzbV
-	 XcUX+qbgXa+v7VQgDojzPMjOFLcA/exyymTN0rG1QH+19nW2+Qxr/Ug7rx/XCo1SWyS6Y
-	 vP5E2wfua/BhsfX96/T0E8zF9S28sYdbsaoKLl5sqMpUTj/RnHLQ0xUedPsvy9hrOr4a9
-	 21H1f9Ysy5dkNy0ZQLjlFhdaLoMJOU56pfGuqtop9S7K4mhN8IANscWDV5rVp/luHlfpj
-	 Y321XWalUjIFIAmZbxa9lw7i/uHlINWDti/MLBVOtA3k7GNA4kDqWPcEhKPZxMwcqDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbt1xaeF;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796070089;
+	b=XSSWNpd/lBUyFzwRDo6wX6aycI+elVSHkoFYQcD/BhX0PVwMiLj289a5fyL6KAEuBYgi
+	 7P88ZOoVRBq405iATEsuOGJoXB9bEkSessm3SX9DgeSgrvyFVpImMJKm2oOAYw/SvcNni
+	 wxlLhtjYluZwlV7yCWIAnLkrt0zy+FkUrQcuG9+uK2rRJcgikImXXheWZJo/Kl3KKGp87
+	 DDhEkE5dZ4kxaMKd9U5oqXdzrxkHvJxaFSwg0uWQnBEyKUyAYg6ZxlQW2UNzEBoGiW1zg
+	 SSZnZZT/DGz7ulQmly8jr5uDhdNlrTyiR4+KU7QpqVVGd5nbm16utscQzAl1vtJSrMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070089;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GBkh2R1uYVL+qcnfn/4KgJCG/BM7bllYA14Ck/lOuz4=;
+	b=KgcKR5WrO2+Id9OnWGz65KjuNiXG6vswvQ1V5DXeYAl71wtp1OM0wNS6BpUIMU3HdGHN
+	 riL/IVEH+gvNz3bndNqHylyjE8I0LqMYK9ISDqjvj9KNbAvM24XZXq8OSUsi3JdbIMF32
+	 jC6kUo01U3OIWeVe9PIVGP9LxtNj08aFLB5HWwgzdwihdgjcHKG4RL089FcNrvhkUG8hS
+	 YJu+2tXaZi7umhUQYtgY+tvXUwvecrbVbn/m86NsE6gD9CXdQLsPV/uUpWJKvy92KLHJq
+	 mn3AhB5wlu6s12KiMNb6X6/zAdgeFWF5uxZYlOSfYWLLHbVJjpDo52Im82ORCbfFE6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3NUB1aJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B09606A31A;
+	Mon, 30 Nov 2026 20:21:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3NUB1aJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796070089;
+	b=mwN4pwxaLJUojgxkuUaz8H/AYtzg4POzYcnNwxaIje4lTVvanVvHMFbH5IWG8YE/KTj4
+	 3eSPu7YPXOpsp362JdQbOhf+lOj5C2ZpU6a7Nwz7IG9jLu5Z2Kzm0Neoc1Z1PppvUVD96
+	 YH6kWKYJ6pIRbP+fv6+VgxLzCHWagH6iM0qqY/1P4sPRfSbphPv8x/CYVPfep2IIE0fZ3
+	 DozRnSA/+xSYnxhstYq+TTqWziKJkp3vqfPR0oyxFID6Ln0O466s4PBDQJEWnjyEGkTzQ
+	 DUA/fodcU+sPFt2RuFiii7r5G4BUk7kT0Vwl6WKfTCKRv5bccDYO+u5dwhrJbmVydnQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796070089;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GBkh2R1uYVL+qcnfn/4KgJCG/BM7bllYA14Ck/lOuz4=;
+	b=J27jt36sOmD87VrWVIy56Oj1sjWARYg/GH8whcpjSdvDPqeZWNwH2Z/e4d0YR74n4fn+
+	 oUOYkGwDIad75UVV1M1Pp3WPSAkK8HI82WcGP26LNkqhVS+nY5YJAt3QfdAtret9UeQLv
+	 UBgVwymTkYDD2YwFQOa9DY2BvxTi/tBcJvYLdEwJhyzcW7jpLk+KrXd3u92+4aJJ/0UiK
+	 0Lk3eAjf/IwqaiPy/OvapzWpPbK5Nd1dliPn7NK3o46vYtgdstWp6Y+9u5q/Z63V4KohX
+	 fV2aGM6XqZRC6zaUK/yi9V6tb2/slChn/abj1QyI5CUCt5YqqXv6oSTSErFBgJawEvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F6E606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbt1xaeF
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5786e099cso10779121c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:21:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796070083; x=1796674883; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
-        b=rbt1xaeFUDzoSEcxSutSXVxqqqxbteIP52+RszulLDO8PPF0d4vsSfkK4Ycbkpy0tD
-         ky7zeRQZAWPX638FTXTB+j6BtduOzVwKEik8opojcH1/AG1QQ8fuTPCCowwkolmPCXMY
-         djhwV8ncRO6TrdZ1CZDQK+nknS32dzQUU3Ih6fdMiJlmpMaaXeUjIrDAZlZr82B9Gq68
-         gOx/vRCmOE//IP0UD9+jHrr8/vUpTzzwJrOgCOcyBeC6l0YlVo0GMSrL9IyXTk4oxsin
-         WTuEwSdbJNgLM1z8/LtzUEN1pgFMAvPmdnyNXmDLhc0dpej9fBuo+ZrSBm234gz20zdL
-         lXAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796070083; x=1796674883;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
-        b=igvlZmB8QaRPBAvVxMqLoQpxzO5AhfcxBIDHtEvjwG/TVAkualt5foyQe9K0t53FjZ
-         sDoxE4Qp8JI1VEcgbo7X3z+zXKc2902v0cmDnuFYPvooHyoeMYbJmswgz9GxPHwoC0j4
-         b6tQyqG8bijMNVdZ02PY+ICIof9wIHsVYCNEy/e6U2IMXViY77irOXrFNvrOYxWoCwTI
-         w8GgQfZHJDsKQC4kwZRSztwv3cuPkcMLzXXezaWzLlcFSxCyvG7xkbH3fVSNSDVXLTRn
-         Pf5nEH7oXDItToZ6CJRQOMAGVwMTHQYg8uVaiRgIjSglFAIFZWAVyfugoeX7NcHhU89O
-         kefQ==
-X-Forwarded-Encrypted: i=1; AL+hErHWPDi4c+0V2oRamEWh4eO0YTFgmV7JrFkJhvjq2s88qOZU57IRa03IXb+Rx2OyOYfxwrsf1pTEEBuT+b8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TdEuea6f+cZRFdNsYZEiVOyKlRb8hsyc+l1Pk8fhZzmAZgIZZ
-	5phrU712qdkfBJXOTin4ROkOKTXnGwZmnkjMMtusbU9d20Ku7PP87gUU
-X-Gm-Gg: AZFdTZeVLWZv7Hg+loXBidMDTPcRh/ydd1qA/4f+tM7OAYpiWPqITGNHZmdJqAEQdlO
-	3VvP1+gH+G3x5CI+gbmzmKv+GnMBCL7G+K0HJRA6vJAn7dph1KA4IlExG1vNIcroAtGiqJ+w4T8
-	9/VECxQiotFUo8RMDOchw9LyqsC0bSBlt6iPMkEq9mxNsqzBdWwk8KpKDLdUiMxyeBCauVCLWKW
-	9WrtLd0+a4fTib5W8yZBTfy4O+JsERyDGtia1u2b6bG9O3hg96ZBL7EVJucoAm9O02yPlwOAY0l
-	NnGEEyVek+jIJ4XMAtY7tcI/9VRqGqdTapgZ09G8U2W/osKjVFxPs2jPtP/4GxwBBDcHaWqx7Ik
-	bn3iy/wvkd7ICIN/64pJ0c+F0INWzL+RSdAtc5A5WyaWaYFhk4C8uiXfw0XogKXifERVAZL6aW3
-	miQjPI69GVmoI0gCZGqAp86U7ojiDeMtneu3QT6AU8aiIzYizyLIAyt7O2MU6R1KexXS9Gg4gjT
-	3BLojwLj/+4dOzu9HmFn8Bl3QqwMflGCaB6HWYz8lUfozN7VaPCFY7TYOwQxSTDjbrnzdI7tM1o
-	zTArqFpwn+x0+wv7ho8N8xaiOTabXAEyJCXHE8S7i7u2t7kU/PHW0UovdHiq2XYE4vqQ
-X-Received: by 2002:a05:701a:cccd:20b0:1b5:3819:f8f with SMTP id a92af1059eb24-1b55692aa4emr33141019c88.36.1796070083296;
-        Mon, 30 Nov 2026 12:21:23 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm77727699c88.2.2026.11.30.12.21.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:21:22 -0800 (PST)
-Date: Mon, 30 Nov 2026 12:21:21 -0800
-Message-ID: <1ca7055b40b6f0c6e71f2d2582c4c5ad@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-bot <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] Input: ili210x - widen firmware address types to u32
-In-Reply-To: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
-References: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 29A2A1F00897;
+	Mon, 30 Nov 2026 20:21:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070089;
+	bh=GBkh2R1uYVL+qcnfn/4KgJCG/BM7bllYA14Ck/lOuz4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=S3NUB1aJlfnEt8o6lWMc46ccpwHxggHiS4909O4hXncLubrfNXnAc8y+mwxlsKN1A
+	 Yl94lBePhEmMfVS/XD+B0jTZlfF5qmORfXoMnla3W3FpIpbLIgqBBrRtPG0ZcHzNb/
+	 e4CSz/VvKnRDra12KD3kuCGEX9Zw0ATOhhQv5aJ1VvixQLe00NKpe0Ue7U0CIyX/kU
+	 FweLykJ7HRzBM3nI5E32dPttU+GrGczRHY2ecrnNZe3ufv/rrnsUBfzEfqTdQmK+gn
+	 l9zQkyZQhgiz8YILY4XuUP1HYlDRiL1NdNrvrqfdrmprKI70B3KxJotDvZRLlGX8+T
+	 tr96npwCIEnqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B058C4E9CD;
+	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 20:21:22 +0000
+Subject: [PATCH 2/2] regmap: mmio: Free the context if regmap init fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,61 +82,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-regmap-devm-ctx-v1-2-cfabbeaadee8@gmail.com>
+References: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
+In-Reply-To: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
+ Xu Yilun <yilun.xu@intel.com>, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070081; l=1946;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=2ks5NTL22DBm9SXl9sr8SKF21OinyVhmA3II7pqSs0U=;
+ b=ejXe4X0xNrT4fOOLLG7qFAgMHoSMXYXkci/jQvxt9iXH59aymrrDzUuBdTGfV4rHononP8QQQ
+ trE9O4bt8N8BYC3Beb6JenhK2823S6ib7uVJA2RhRKZpZHdCaoRHB6i
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Aibing,
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-On Sun, Nov 29, 2026 at 05:03:41PM +0800, Aibing Chen wrote:
-> Widen the address types to u32 so that the full 3-byte address range
-> is usable and the upper byte in the write command reflects the actual
-> address.  For the CRC field, write 0x00 for the upper byte directly:
-> CRC-CCITT always produces a 16-bit value, so the upper byte is
-> constant, which also silences the Smatch warning about shifting a
-> 16-bit value by 16.
->
-> Suggested-by: sashiko-bot <sashiko-bot@kernel.org>
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+The MMIO context is freed only by regmap_exit(), so it leaks, together
+with its prepared clock, when __regmap_init() or __devm_regmap_init()
+fails. Free it on that error.
 
-Please address the two issues Sashiko pointed out: widen ac_end and
-df_end to u32 in ili210x_firmware_update() as well (otherwise 0x10000 is
-still truncated back to 0 before reaching ili210x_do_firmware_update()),
-and add the Fixes tag:
+The devm part needs the previous patch: without it a failed devres
+add has already freed the context.
 
-  Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
+Fixes: 45f5ff8107a8 ("regmap: add MMIO bus support")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/base/regmap/regmap-mmio.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Please also keep the Reported-by and Closes tags for the kernel test
-robot Smatch report from your earlier patch, and mark the respin as v2
-so it is clear it supersedes the previous submission.
-
-...
-> @@ -717,7 +717,7 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
->  	u8 cmd_wr[10] = {
->  		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
->  		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
-> -		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
-> +		0x00, (crc >> 8) & 0xff, crc & 0xff
->  	};
-
-Please use put_unaligned_be24() instead of open-coding the byte shifts:
-
-	u8 cmd_wr[10] = { REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash };
-
-	put_unaligned_be24(end, &cmd_wr[4]);
-	put_unaligned_be24(crc, &cmd_wr[7]);
-
-Separately, as a follow-up cleanup patch, could you also update the
-firmware update and cached-state helpers to take "struct ili210x *priv"
-directly (starting from ili210x_firmware_update_store() and
-ili210x_i2c_probe()) instead of bouncing between dev, client, and priv
-and repeating to_i2c_client() / i2c_get_clientdata()? While at it,
-ili210x_firmware_update() and the four ili251x_firmware_update_*()
-helpers returning ssize_t can switch to int. (Keep
-ili210x_hardware_reset() taking reset_gpio since probe calls it before
-priv is allocated.)
-
-Thanks.
+diff --git a/drivers/base/regmap/regmap-mmio.c b/drivers/base/regmap/regmap-mmio.c
+index 6adbc950877c..a7eeb9498cd2 100644
+--- a/drivers/base/regmap/regmap-mmio.c
++++ b/drivers/base/regmap/regmap-mmio.c
+@@ -559,13 +559,18 @@ struct regmap *__regmap_init_mmio_clk(struct device *dev, const char *clk_id,
+ 				      const char *lock_name)
+ {
+ 	struct regmap_mmio_context *ctx;
++	struct regmap *map;
+ 
+ 	ctx = regmap_mmio_gen_context(dev, clk_id, regs, config);
+ 	if (IS_ERR(ctx))
+ 		return ERR_CAST(ctx);
+ 
+-	return __regmap_init(dev, &regmap_mmio, ctx, config,
+-			     lock_key, lock_name);
++	map = __regmap_init(dev, &regmap_mmio, ctx, config,
++			    lock_key, lock_name);
++	if (IS_ERR(map))
++		regmap_mmio_free_context(ctx);
++
++	return map;
+ }
+ EXPORT_SYMBOL_GPL(__regmap_init_mmio_clk);
+ 
+@@ -577,13 +582,18 @@ struct regmap *__devm_regmap_init_mmio_clk(struct device *dev,
+ 					   const char *lock_name)
+ {
+ 	struct regmap_mmio_context *ctx;
++	struct regmap *map;
+ 
+ 	ctx = regmap_mmio_gen_context(dev, clk_id, regs, config);
+ 	if (IS_ERR(ctx))
+ 		return ERR_CAST(ctx);
+ 
+-	return __devm_regmap_init(dev, &regmap_mmio, ctx, config,
+-				  lock_key, lock_name);
++	map = __devm_regmap_init(dev, &regmap_mmio, ctx, config,
++				 lock_key, lock_name);
++	if (IS_ERR(map))
++		regmap_mmio_free_context(ctx);
++
++	return map;
+ }
+ EXPORT_SYMBOL_GPL(__devm_regmap_init_mmio_clk);
+ 
 
 -- 
-Dmitry
+2.55.0
+
+
