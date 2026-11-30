@@ -1,117 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017645;
-	b=MruFCipXKen0RSS1Dz/nwXUrnck+soJX09D4lkSKFxQ602TwU3wx0+GDW3012rR8aiSw
-	 BXK81+v83vt7QJs3JmN8osoKGIRJAIdB5e7iamVbl7G4KpegiPCZq0mV3yJGBfVQHP6LK
-	 waZuH7c2IKJHDs/fvPF22zfzLGOM1/vwASI8cBJ2BXk71n7NVN5Hvq1uHIDM9HgZ+g4zS
-	 CdMkjnP1Lsxclre/GLsgNgXekVukwgkwPHjDqmJnLPLacM13Cv5tYeliyxFyYi2VNfEf/
-	 SP1Yxt/razJlrcs2JsLCa39ljkzmQjAKSV1ZyVkG4Sy/AiXvJdn4pd3rDQvZuuGBAXw==
+	t=1796017858;
+	b=IfthfPoGz9yv5THO1o5TQ747rJnvbrzVKuEp4V8du6V9cnSO0uKusJAD8K7ypYBLMtXC
+	 a3Tv0jXffSCC0LPkaDWAfWDYMmq87ENbZznYfeFIRXKc+9TsqPho8958UYBABuuWuGYiV
+	 vS4QgeL1TV1juF4Cn5CFdkm/SkLJIPuumVP/mZhU52f6w5W7PDVO87Cvr48651vXQb4V9
+	 RgWPowFGAMXn7zacEp9If9MuDlEQ1l7ahJMSAVQ4Cs66o76R7vVGUn2Tach2Tqp4dxw2t
+	 cCFo0C7eXNByk4TzupVg4ca0U9lLaRNdMBQRSwm02VGh3DR+nO8cM054gFHrR+TAIvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017645;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-	b=kh6y7mbLiZIk/lr0GFdXHy3aBSoLNv3Mbipai46LqZSW1WvJb2o81KQtGmX5dOBZYVmB
-	 ci0SJA8KJk3XGxiMvYs9NP3zvSDT+T2mcR9aoERMu9A9Rmud0R+WSAQPYdym0OgmKbqit
-	 h9pNcxb5YkImBix0pPQUwqq0TGL0ptBH0Qi3fd901ZLmYAl1wo86kMBwitmAbnTpYFWWC
-	 sH6/T3RtYerALkL8nsJOyxyCEUagGsTQSJdp/x7TgWVBE2gTz3uMvb+RX2PXvRYyY0a5V
-	 3oxfgZe64ZxcjR7gdIKfbStsO1In+yUS6obQk2eZ69W21wDeSIiuPsSbyBYOGCxL6BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017858;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
+	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=whZmcPqGqXziFFhezrUIRZ/+Kau7Fb4JQIku2KWPRCQ=;
+	b=AHe42lNCEu2iS3gcChIozJzYnKXSHLe+Stuc945L8x/yQNpcqEuqF6BpruK+bcoRNWRI
+	 kX0ZZyWkfnywswSMaLQlWBssYLqLIshRRMJLQOiCl9lyMquncIAnTsOUGeQvkQbLE8O1E
+	 /e3rllcyeMZkRCAHFWjQecZxtvOdzgYb1wbrdHvLrKbjSRVqqubHd6qa9Vzjp6w8z7a4K
+	 +i48fdN0dn2nUxkejfZmd0iTC1aVYPJXdLTwDfHV8/jAxFlViJuHRK66sIczR0ZffmVNw
+	 /ekYYag0qtWnd9OcTeWMi9HYUMEzPAmRJ3VgciHTGCf0Y43gjLbo6QEnL98uzS23zLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBTtdHpy;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=PuvYV9VP;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EF7606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EF7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C94D606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C94D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBTtdHpy
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso8909327f8f.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:47:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017643; x=1796622443; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-        b=XBTtdHpytVfZ/CzL2LGUUkupkGL8QCeoYWiXcH+Qns+7etBYR06YZxvmAS5ZgSHtYx
-         uDUJy5hm+s/00RLlIzR6oZYkDSGjhvJXkt6LZVG+2mhS3Rn59jYS6Cl7kCPWltBv/83R
-         lDuMuDYk9tmWVUmrVJOc5e7d0hXswvJKBtg2+qtEGPIaN+KH5aFPqPe+ZCyv3hiOBA1T
-         /8iSavbpQH9BBTf3Fy+SDqHyshVImRzXXtKs+Dw3ptgFCDKxTqNfiMiz7AZqcxKYAuUI
-         USfkbTuWBl28deqsVwJBYSOV/acjEpuF+XBqkhIW8jDA1Uw+weMzB89ifpT8qiAamdET
-         t48Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017643; x=1796622443;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
-        b=vYIof/kzsATZtUZHvpMeCH8yptF50MyoyczlSz3wfVjakNVs4frjBv5GGw7euR/olF
-         bVkdLrx134c2JgJ9hRze2GSsC3Kh3r/OOneKbjYAzjYEZllT5bRvNMqhYyw+noh9KTj0
-         OSl/BniAg7matw1eDxOiQGdcewORRBuE9xQ3Fd2a/1YaENqWEYxYdSCxap2ag3qNcYPD
-         iLdQkUgzGwjeel6IBiBLxWm5Dllim1mwzT4SXm+/oMWt/nB5CWIW/xSV0bOL+avvO9Cc
-         xvIuxXU5tBwZqd24SmqXHNTtBOs0qudH+vsO4Nl63JjWzykMsWq2QfNZs2Yyuu12WwMN
-         7L6w==
-X-Forwarded-Encrypted: i=1; AL+hErHUV8VlB+xbyLpQhRhLhoysta8Vk94f5YvyMqeXqRlx4SbLDqDhYNSmfG9utyMnitr8qsIK1RMYxBOfEMc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jEVhCD/mt3TIEAI35rHWHzCriO4Eg3doTUn5IMcozUXpFyN9H
-	TaVGePKubanpoe/dHqyTy10zUnJuUwfdBuP4BfXAC3G0Iz4K6hMa92bi
-X-Gm-Gg: AZFdTZfnwCRxC0CVN6QH4lmxTFDBWvAI/NE8gdVK9L64akXI7w581z1lJdB0TIQmKTs
-	X/621ecTaHFSbVtKUH+bXaNnUwO/XBmBtRGZqbnA2p8p4gD9eUvY8zB9m0wWegPn0zx6QqdSVlI
-	EPT14CCP1P5qw4DLWHnmd2Ws8k5nQuAGl+UCj4hbWjuxmP24BrUW8zeCZ3ClD8LyGZegBNb9U/3
-	afIQUU4BF/S+Gt/EKelkfgmiH2pT0bZrJM0hGQa40gbBS8EQSSZYFSNhQ2JZAxChbh8uQgXqy9q
-	gYeMf1H5EpZMWpv+fl8JfnT+YATb0wP4g5l4DfWinGXc4AVL/p4RU2mo+18Y23vr+T/oONSL1Ll
-	nQSUQvXMnRRL+qf9T3gJTb4P/i6sAsWGfHevnldOVTLpdJtuD/vuk1qPV9WHCuuTwgAN+0cHgZF
-	qjMXU7HIRsffKFYhBMfeW2amBtgquscBcvOM5YN8aVEqJF8mtluwPJfQMsUPhJnSyrtlqvskilO
-	dUDXsTdWQar7SHsHqV1RAtJoIgN2NsRGVy3jvVBDD2TVeSYZnc9WSsuTTUbr29rVKfxHFlH2han
-	q5y5iMpyE+R3/UK47UDWwxP61J3D2YvLIVOb9G1sMXzcck/++l145ZCpiYK40DiWMPw+Y7eYzgi
-	ZY6pvuh+O/ROVU1XVysYnisc0uaBHPB7CyTXCAK2cjWBlNYWrRSxvHV49/YK6fryHVxY=
-X-Received: by 2002:a05:6000:299c:20b0:4a7:9630:7b4c with SMTP id ffacd0b85a97d-4abb9459073mr45637905f8f.47.1796017642876;
-        Sun, 29 Nov 2026 21:47:22 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm71376677f8f.14.2026.11.29.21.47.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:47:21 -0800 (PST)
-Date: Mon, 30 Nov 2026 08:47:17 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: oe-kbuild@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
-	Andy Yan <andyshrk@163.com>
-Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific
- HPD detection scheme
-Message-ID: <20261127191930.YPrJQfCE-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=PuvYV9VP
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id 39826810E5;
+	Mon, 30 Nov 2026 06:50:55 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id vrNwyDAg4fTM; Mon, 30 Nov 2026 06:50:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1796017854; bh=dD6vLNXPzUGcKCyGvi4pyUuEdZlFnXYsQYCBnERNEQQ=;
+	h=From:To:Cc:Subject:Date;
+	b=PuvYV9VPULLSt4/NNwtQJbLUn1Hu+iR0Z06SgUKghDCZNoOsS2LLUAKzko2Tka8i8
+	 7UBqoyeUUOcNni/UUgUUSuOi++DEgkTBIUBGUIYjLIFR2JOnLTVXD2XrH9BHttd9YF
+	 zjzJFyD1s2zWNYwRsZeiulxqB5VfL+BKynJANP+mqXtkIyzJI0z19jQ5/Oezt9zy/k
+	 T33Owtyth918gMiiDVKb8JzINJNh4//rJhsG3Vcw3gbtebd2DOaSi8cBMuipvk/ske
+	 wuM6AsejoMOnikP1yQ56x5lbS+A9VIZO1cRNnHQra9cEO9zr6PtycV/+jLFNcTr9Bz
+	 84KQi0ZuhfD1A==
+From: Masoud Aghasi <maghasi@disroot.org>
+To: sched-ext@lists.linux.dev
+Cc: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com,
+	linux-kernel@vger.kernel.org,
+	Masoud Aghasi <maghasi@disroot.org>
+Subject: [PATCH sched_ext/for-7.4-fixes v2] sched_ext: Fix kernel OOB memory read in scx_bpf_x_bstr kfuncs
+Date: Mon, 30 Nov 2026 05:49:57 +0000
+Message-ID: <20261130054957.570822-1-maghasi@disroot.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,85 +68,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125112141.1434903-13-damon.ding@rock-chips.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Damon,
+The format string arguments of the sched_ext BPF kfuncs ending in
+_bstr() are passed to bpf_bprintf_prepare(), which searches for
+a terminating NUL using strnchr().
 
-kernel test robot noticed the following build warnings:
+Previously, the verifier only checked that these pointers were
+accessible for a single byte. It did not guarantee that the format
+strings were NUL-terminated. Consequently, an unterminated format
+string could cause an out-of-bounds read during the initial
+strnchr() call.
 
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Additionally, format strings larger than INT_MAX could cause
+signed integer overflow in the subsequent formatting loop, which
+uses an int index. This could result in out-of-bounds accesses
+regardless of whether the format string was NUL-terminated.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/drm-bridge-Select-VIDEOMODE_HELPERS-for-DRM_OF_DISPLAY_MODE_BRIDGE/20261125-192122
-base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-patch link:    https://lore.kernel.org/r/20261125112141.1434903-13-damon.ding%40rock-chips.com
-patch subject: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
-config: riscv-randconfig-2200-20261127 (https://download.01.org/0day-ci/archive/20261127/20261127191930.YPrJQfCE-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 13.5.0
-smatch: v0.5.0-9187-g5189e3fb
+Annotate the format string arguments with __str so the verifier
+validates that they point to valid NUL-terminated strings.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Dan Carpenter <error27@gmail.com>
-| Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
+Also, limit the maximum format string length to INT_MAX to
+prevent signed integer overflow in the formatting loop.
 
-smatch warnings:
-drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c:163 analogix_dp_reset() error: we previously assumed 'dp->plat_data' could be null (see line 136)
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Signed-off-by: Masoud Aghasi <maghasi@disroot.org>
+---
+v2:
+- Make the format string declaration in
+  scx_bpf_bstr_preamble() const-qualified to satisfy the
+  verifier's read-only string requirement.
 
-vim +163 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+- Update kernel-doc parameter names to reflect the fmt__str
+  annotations.
 
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  129  void analogix_dp_reset(struct analogix_dp_device *dp)
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  130  {
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  131  	u32 reg;
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  132  
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  133  	analogix_dp_stop_video(dp);
-3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  134  	analogix_dp_enable_video_mute(dp, 0);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  135  
-709445fb6fc57aa drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-06-01 @136  	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
-                                                                                                            ^^^^^^^^^^^^^
-Can this really be NULL?
+- Clarify the description of the out-of-bounds read bug.
 
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  137  		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  138  			SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  139  	else
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  140  		reg = MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  141  			AUD_FIFO_FUNC_EN_N | AUD_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  142  			HDCP_FUNC_EN_N | SW_FUNC_EN_N;
-4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  143  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  144  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  145  
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  146  	reg = SSC_FUNC_EN_N | AUX_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  147  		SERDES_FIFO_FUNC_EN_N |
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  148  		LS_CLK_DOMAIN_FUNC_EN_N;
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  149  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  150  
-a2c81bc12c81189 drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-07-18  151  	usleep_range(20, 30);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  152  
-bf63a72ea005d5e drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-08-28  153  	analogix_dp_lane_mapping(dp);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  154  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  155  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_1);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  156  	writel(0x40, dp->reg_base + ANALOGIX_DP_SYS_CTL_2);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  157  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  158  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_4);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  159  
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  160  	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  161  	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  162  
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25 @163  	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
-                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
-Because if so we are screwed.
+v1: https://lore.kernel.org/sched-ext/20261129093555.3890002-1-maghasi@disroot.org/
 
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  164  		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  165  		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  166  	} else {
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  167  		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
-092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  168  		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
-b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  169  	}
-e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  170  
+ kernel/sched/ext/ext.c                   | 26 ++++++++++++------------
+ kernel/sched/ext/internal.h              |  2 +-
+ kernel/sched/ext/sub.c                   |  8 ++++----
+ tools/sched_ext/include/scx/common.bpf.h | 10 ++++-----
+ 4 files changed, 23 insertions(+), 23 deletions(-)
 
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index a4a93ed97f7b..adf2ed869827 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -11357,7 +11357,7 @@ __bpf_kfunc_end_defs();
+ 
+ __printf(5, 0)
+ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+-			 size_t line_size, char *fmt, unsigned long long *data,
++			 size_t line_size, const char *fmt, unsigned long long *data,
+ 			 u32 data__sz)
+ {
+ 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
+@@ -11375,7 +11375,7 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+ 		return ret;
+ 	}
+ 
+-	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
++	ret = bpf_bprintf_prepare(fmt, INT_MAX, data_buf, data__sz / 8,
+ 				  &bprintf_data);
+ 	if (ret < 0) {
+ 		scx_error(sch, "format preparation failed (%d)", ret);
+@@ -11405,7 +11405,7 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+  */
+ __printf(5, 0)
+ bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
+-		   s64 exit_code, struct scx_sched *fmt_blame, char *fmt,
++		   s64 exit_code, struct scx_sched *fmt_blame, const char *fmt,
+ 		   unsigned long long *data, u32 data__sz)
+ {
+ 	struct scx_exit_info *ei = sch->exit_info;
+@@ -11432,7 +11432,7 @@ __bpf_kfunc_start_defs();
+ /**
+  * scx_bpf_exit_bstr - Gracefully exit the BPF scheduler.
+  * @exit_code: Exit value to pass to user space via struct scx_exit_info.
+- * @fmt: error message format string
++ * @fmt__str: exit message format string
+  * @data: format string parameters packaged using ___bpf_fill() macro
+  * @data__sz: @data len, must end in '__sz' for the verifier
+  * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
+@@ -11441,7 +11441,7 @@ __bpf_kfunc_start_defs();
+  * disabling.
+  */
+ __printf(2, 0)
+-__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
++__bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str,
+ 				   unsigned long long *data, u32 data__sz,
+ 				   const struct bpf_prog_aux *aux)
+ {
+@@ -11451,13 +11451,13 @@ __bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
+ 
+ 	sch = scx_prog_sched(aux);
+ 	if (likely(sch))
+-		scx_exit_bstr(sch, SCX_EXIT_UNREG_BPF, exit_code, sch, fmt,
++		scx_exit_bstr(sch, SCX_EXIT_UNREG_BPF, exit_code, sch, fmt__str,
+ 			      data, data__sz);
+ }
+ 
+ /**
+  * scx_bpf_error_bstr - Indicate fatal error
+- * @fmt: error message format string
++ * @fmt__str: error message format string
+  * @data: format string parameters packaged using ___bpf_fill() macro
+  * @data__sz: @data len, must end in '__sz' for the verifier
+  * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
+@@ -11466,7 +11466,7 @@ __bpf_kfunc void scx_bpf_exit_bstr(s64 exit_code, char *fmt,
+  * disabling.
+  */
+ __printf(1, 0)
+-__bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
++__bpf_kfunc void scx_bpf_error_bstr(const char *fmt__str, unsigned long long *data,
+ 				    u32 data__sz, const struct bpf_prog_aux *aux)
+ {
+ 	struct scx_sched *sch;
+@@ -11475,13 +11475,13 @@ __bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
+ 
+ 	sch = scx_prog_sched(aux);
+ 	if (likely(sch))
+-		scx_exit_bstr(sch, SCX_EXIT_ERROR_BPF, 0, sch, fmt, data,
++		scx_exit_bstr(sch, SCX_EXIT_ERROR_BPF, 0, sch, fmt__str, data,
+ 			      data__sz);
+ }
+ 
+ /**
+  * scx_bpf_dump_bstr - Generate extra debug dump specific to the BPF scheduler
+- * @fmt: format string
++ * @fmt__str: format string
+  * @data: format string parameters packaged using ___bpf_fill() macro
+  * @data__sz: @data len, must end in '__sz' for the verifier
+  * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
+@@ -11493,7 +11493,7 @@ __bpf_kfunc void scx_bpf_error_bstr(char *fmt, unsigned long long *data,
+  * multiple calls. The last line is automatically terminated.
+  */
+ __printf(1, 0)
+-__bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
++__bpf_kfunc void scx_bpf_dump_bstr(const char *fmt__str, unsigned long long *data,
+ 				   u32 data__sz, const struct bpf_prog_aux *aux)
+ {
+ 	struct scx_sched *sch;
+@@ -11514,10 +11514,10 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+ 
+ 	/* append the formatted string to the line buf */
+ 	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
+-			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
++			    sizeof(buf->line) - dd->cursor, fmt__str, data, data__sz);
+ 	if (ret < 0) {
+ 		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
+-			      dd->prefix, fmt, data, data__sz, ret);
++			      dd->prefix, fmt__str, data, data__sz, ret);
+ 		return;
+ 	}
+ 
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index c77f62cd7bc9..bdc968b71f1d 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -2349,7 +2349,7 @@ int scx_sched_sysfs_add(struct scx_sched *sch);
+ bool scx_is_descendant(struct scx_sched *sch, struct scx_sched *ancestor);
+ __printf(5, 0) bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
+ 				  s64 exit_code, struct scx_sched *fmt_blame,
+-				  char *fmt, unsigned long long *data, u32 data__sz);
++				  const char *fmt, unsigned long long *data, u32 data__sz);
+ 
+ extern raw_spinlock_t scx_sched_lock;
+ extern struct mutex scx_enable_mutex;
+diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+index 7c069a289766..d10f85a31789 100644
+--- a/kernel/sched/ext/sub.c
++++ b/kernel/sched/ext/sub.c
+@@ -3162,7 +3162,7 @@ __bpf_kfunc s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask *out_
+ /**
+  * scx_bpf_sub_kill_bstr - Kill a direct child sub-scheduler
+  * @cgroup_id: cgroup id of the direct child to kill
+- * @fmt: reason message format string
++ * @fmt__str: reason message format string
+  * @data: format string parameters packaged using ___bpf_fill() macro
+  * @data__sz: @data len, must end in '__sz' for the verifier
+  * @aux: implicit BPF argument to access bpf_prog_aux hidden from BPF progs
+@@ -3180,7 +3180,7 @@ __bpf_kfunc s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask *out_
+  * Naming a sched that exists but is not a direct child aborts the parent.
+  */
+ __printf(2, 0)
+-__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
++__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str,
+ 				      unsigned long long *data, u32 data__sz,
+ 				      const struct bpf_prog_aux *aux)
+ {
+@@ -3207,7 +3207,7 @@ __bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
+ 		return -EINVAL;
+ 	}
+ 
+-	scx_exit_bstr(child, SCX_EXIT_PARENT_KILL, 0, parent, fmt, data, data__sz);
++	scx_exit_bstr(child, SCX_EXIT_PARENT_KILL, 0, parent, fmt__str, data, data__sz);
+ 	return 0;
+ }
+ 
+@@ -3237,7 +3237,7 @@ __bpf_kfunc s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask *out_
+ 	return -EOPNOTSUPP;
+ }
+ 
+-__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt,
++__bpf_kfunc s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str,
+ 				      unsigned long long *data, u32 data__sz,
+ 				      const struct bpf_prog_aux *aux)
+ {
+diff --git a/tools/sched_ext/include/scx/common.bpf.h b/tools/sched_ext/include/scx/common.bpf.h
+index 6194484d4d9a..dbddcc833174 100644
+--- a/tools/sched_ext/include/scx/common.bpf.h
++++ b/tools/sched_ext/include/scx/common.bpf.h
+@@ -74,9 +74,9 @@ int bpf_iter_scx_dsq_new(struct bpf_iter_scx_dsq *it, u64 dsq_id, u64 flags) __k
+ struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *it) __ksym __weak;
+ void bpf_iter_scx_dsq_destroy(struct bpf_iter_scx_dsq *it) __ksym __weak;
+ bool scx_bpf_dsq_reenq_task(struct bpf_iter_scx_dsq *it, struct task_struct *p) __ksym __weak;
+-void scx_bpf_exit_bstr(s64 exit_code, char *fmt, unsigned long long *data, u32 data__sz) __ksym __weak;
+-void scx_bpf_error_bstr(char *fmt, unsigned long long *data, u32 data_len) __ksym;
+-void scx_bpf_dump_bstr(char *fmt, unsigned long long *data, u32 data_len) __ksym __weak;
++void scx_bpf_exit_bstr(s64 exit_code, const char *fmt__str, unsigned long long *data, u32 data__sz) __ksym __weak;
++void scx_bpf_error_bstr(const char *fmt__str, unsigned long long *data, u32 data_len) __ksym;
++void scx_bpf_dump_bstr(const char *fmt__str, unsigned long long *data, u32 data_len) __ksym __weak;
+ u32 scx_bpf_cpuperf_cap(s32 cpu) __ksym __weak;
+ u32 scx_bpf_cpuperf_cur(s32 cpu) __ksym __weak;
+ void scx_bpf_cpuperf_set(s32 cpu, u32 perf) __ksym __weak;
+@@ -123,7 +123,7 @@ u32 scx_bpf_cidperf_cur(s32 cid) __ksym __weak;
+ s32 scx_bpf_sub_grant(u64 cgroup_id, u64 caps, const struct scx_cmask __arena *cmask__arena, struct scx_cmask __arena *denied_out__arena__nullable) __ksym __weak;
+ void scx_bpf_sub_revoke(u64 cgroup_id, u64 caps, const struct scx_cmask __arena *cmask__arena) __ksym __weak;
+ s32 scx_bpf_sub_caps(u64 cgroup_id, u64 caps, struct scx_cmask __arena *out__arena) __ksym __weak;
+-s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, char *fmt, unsigned long long *data, u32 data__sz) __ksym __weak;
++s32 scx_bpf_sub_kill_bstr(u64 cgroup_id, const char *fmt__str, unsigned long long *data, u32 data__sz) __ksym __weak;
+ 
+ /*
+  * Use the following as @it__iter when calling scx_bpf_dsq_move[_vtime]() from
+@@ -146,7 +146,7 @@ void ___scx_bpf_bstr_format_checker(const char *fmt, ...) {}
+  * refer to the initialized list of inputs to the bstr kfunc.
+  */
+ #define scx_bpf_bstr_preamble(fmt, args...)					\
+-	static char ___fmt[] = fmt;						\
++	static const char ___fmt[] = fmt;						\
+ 	/*									\
+ 	 * Note that __param[] must have at least one				\
+ 	 * element to keep the verifier happy.					\
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.47.3
 
