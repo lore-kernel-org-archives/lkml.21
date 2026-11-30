@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796025388;
-	b=e4iDe1903oO43oRJ9wPvt3JPSIRKrCVHfRguvJvFw5CCvQvkjB2BpfzLjEpWGqrL6sd6
-	 WnNQCHNuJYkp1sGLNLkDKp+LsryteFefFBFfFF1E9wwMZEXSLAfLb5QbNJkwri5EyDTcX
-	 bHmFpZ5SB9FS8BO/e6B76yngct0oREAIbj9BGzOc7QW00qKJsZnyjnZxZWiHMajfhh651
-	 A88zx7gYwLXLCq7e6DqqjPlovlIvg4D6/fPXdO/CR9nzc8O1AjU45i4dCiY0H/fK5j1qD
-	 +bcueVQfMbh6/0JmqwQwh1OikY9lRBRdxs1wPjEBXbpbvQb5AE6ukEdJUgBrK8I9a3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025388;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
-	b=UBTX1E+6ibq+X0IMlWnXdhOu46rETBoIZDSAz5lS0nYOxbdkzLB5jr2Bnkd/61EqlXWP
-	 zhqBg9DDL8QwvTlv/CGuMsFym3oIZaZZB08ttGTrFVEXiZUZbBtZMekse1wOT76Qvb4io
-	 WD+sMi17tvjcaQf6yMiXgoNdwBpte0EOkxxCApvW0ULvOVeUg0C8PgMDk/tCc3keIYFe6
-	 jHkJH3zo4EytwzuKZt+ZgWHf149vJ0fA6VqafyVXB7xpQLNfOGC73UiLq7gv6iBaEi+iX
-	 TJzlVpTTBRvUpAEQ0GqnZh+ZO6WyewhavzilVZg2i/vnQwaK3x1t0Ow0/arGynKcN6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmteFG33;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796025462;
+	b=2wNTZuhKXl4tX9vqMPEmottbYn5vDp/53ghLyl+29dmJEIw4kY8/O3LaZz8HPf0eJMCQ
+	 9984mgjSEI8F4O9m5P34OAhP3ZHA2H1fGvHMFGJ93Swdio/vpJEwrG+wKaqJFD5NkiTlJ
+	 t/qf0R7DYMaq6eaBS0TNPcjLWRFT8xGx+2rO6H0RW9jAMsW+h2C6Pct+AktDYMyxvUV6M
+	 F9p6bXXMPSQ1MjVLMH+zaIFvd0IkV/M6za+yzj21rzV4+PRidE3yPkiJ1esp8kbqHHOA7
+	 DHA1HSMaFZEXAKiSvQ64qnT2saQAv1cvkGzCRG70FxEJ+I2YlgM8pLF6lcuUlVYBHTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025462;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=CVpG39z0sWKzx7BceQSPYDovD+oy9c1a4KP1k10jXNo=;
+	b=WfUS6WaAcpuUMnflFZJkc9Uc/l5cuY580LN++6GDbsoh+Rf3n061zd3tv1H+ct7zNS55
+	 EStf2FQZ1Eufb74F+vAaGqy4aVZN0HqRedrdNfQTkO+wFt1nq2hn0qU0FIf105kH/GCiq
+	 licnGh2x+pZzPhkwvz/djfw7le2EpUQhQok5XLiEIE/GC0EaiyYvr/2SAIAMZ+ru8RyLt
+	 cPcOO9J+4zzUicEHk6GivfLvW85WV+zqIRfPPHULrN6zjcH/dbxQZEYUIRd9BErCtxcc3
+	 kyU2n/j8BNDTvXL+kh4VGySvFpj6KAaQn3EAbKbX313F9d4Z3KiRQIAI370TDL2+x7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0ZlZ9BW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9611606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9611606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1C7606A31C;
+	Mon, 30 Nov 2026 07:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmteFG33
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-70bf1671c21so5755948eaf.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:56:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796025387; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cCVFFTV6dHnQ6jRF8O53jmgtSOj1NKatEZY355Z830q4jbOZ+1NH5myG0Mg1gsIOmS
-         RIpvxHQOvULvUjJzpRz0ahWhSr4iP1iKItmaMW4ebOkjeiTily54p8U2FHNUEXBPizh2
-         d9oN9f7N2kuBZ1K+9S1oL1S9xjUWjIPH5NwLphhbnX6zarEWLbgJr9PEb1V9hyJg3jEN
-         emgi6AW0JyT9OatXyFnqEgN808BzeKUz0+YREmC7UJmeyGOqLu9PhXkod/auEzLxOj9k
-         M8Q1pbQqi9ODsJFkU6l9T/ujnLIFy6dBofOi9qsk/awMIQv+iTrY2VrFAE2G3xUMmh+6
-         dGjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
-        fh=YSNVyLOx5fT637NcsfMU6w/3a6aVuQpPIiKFH9zDnwM=;
-        b=ImRoV55w9OmIbcedfCopLvOUo7gQjmcDJoAhaRzD4X/knLSWqkrhNw/2pCKD++N+XR
-         7K6FqVMRe4LkkThYab4MKs5G81TKkNEwnEcTQwKWczejSqxwu030p3PdIAhbXXqaMDWh
-         Ldc82/qfTa0cWw/CUAf5kQ8VdnRjFriztFVxwxu/6XC8IVPt6nB3LxgkWcnhY51Z02ys
-         3lPcghWheAi+Ge+ePliD7kJpoSXYJgO7VYrkQQ2I0OHpkClgwTkmsS/EPRO8E7dnOltN
-         oyQl0Cy8svYxhaeF+kOGjVp6c3zWp4aGcdMiIh6G0/ENFm49RJccftpyd+WtWUup8mMy
-         tFDg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796025387; x=1796630187; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
-        b=lmteFG33Mp4wX85Kn9YwbZEMG5NKp5ct2t7WfXj8R7YGMOPEY6ThpQNhwcvjtPVP3N
-         3D3HH6TT0fpCfUezQb9rx8nXPofadTw5rYi4ksmeP1UebV/4fu+3ZBk4Em6SgFW9jdHf
-         1Cjdg/sOSdfiZolxsoyyD2zMAXc+uLzGr3K3OO2XjsJpQy1eeeCWyLrbpmGL51LP8yqd
-         kJeGhDy9yDARP6cUGuo44VPJucFyCsAwGpXLX5/Wi2MRJ06xzdHkyoKjrn6b5SFviSAv
-         djgzQ4nhKmXYHo7PYOCAQO77hFY669qHOCjJi4IdjtRBTENipAJvkBW2rtB+3+K15qeS
-         o8sA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796025387; x=1796630187;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
-        b=sjTtqb/smRvNIu8uy7Ujf4p12khQxdJLiADoqTD1n9Lp+MgPYDsuexhO3CbglM5l9Y
-         ryxzURN53DC9UpI1YuJymkF8pXbHG5oFcMOVCUlouWXVgjJfN1KGdBjpdPdqNFfppUSJ
-         dfZDzeCMm1nAHNUQ+0vQyooQ88g32IlRCfBRIEQejHZ446zGvl9G5z3sEyQbxUc86yl9
-         EZ4+THPEEwG7w+sY0KLxttycwgUgmnsz+RY/vbcTl/QxfygRcw8S5/dPpOubJYlyFbCx
-         SDsFAMTLSiHXv/0f1VVd9C+Q5Mm9p72+KsIsGXcxJmymCGUTPd8RRs2G4YUMqPrNH0l4
-         ZHnw==
-X-Forwarded-Encrypted: i=1; AL+hErHHdlZGZNLt3E9y4bs3bioNA3V2M3BEjyKdV3oOfpGOEn+xIcasr0kPwADzkKWs7gpfUJ/Tpa1wAcROit0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+hvS1CP1Es6YYxHzyBeC19pfRCBT5obL2Xuv8NmCo6hkTUXzQ
-	b1LqArlNFq/xcRJkJRQrICQBDTkFOzAb08n5pENQTi7/Z8jeAzXfsqrdV4V/u1ZqsbSNUNufwxW
-	qG+5o2/D5kpnBxxLrsfEUptXEtMAnu/s=
-X-Gm-Gg: AZFdTZe1/lba+ppxHMmmhe0xe0U6U4DsVG2oYcKhsYP8rwbQzNX1lOp27S87S8ryoBs
-	OREVMh9rBHcUdL5EpkALAqa/cP9r9zYyAXyQIxbpON8AFhUrVpmDpK6j/7f/AH4V+P6MXlUx4uP
-	Mru0snpWmDB/0CS/KZgPe6E6zOW7bGVmfZST/WntR82PweB7T1wpF4Mc1akyYHcc8lJw+6V9JgI
-	fP3GvlL8uAVm8z68i8Xl3yLOVGMYi9j51irl2ejbnd2AVk2fjQxwgIo8oalYPa/oE1NxtGtCx51
-	pmNE02tXyRr4kCEwSc8Yd9XlvUKN8hHJcHYmGEgL7smNGaWhNFzKoL1iS7x8o6L4vzQiElQGHUV
-	+tYDpe2LEGUdxCld3Sbw89etr94ZGj6kcwrFh9XGEug31jIGu4fMGXfJcdbPTkd5tiyl1FJA32A
-	dYXyq+NLDm2knjyA==
-X-Received: by 2002:a05:6820:a74b:10b0:71a:fe9a:6e91 with SMTP id
- 006d021491bc7-71b395fe3d3mr18415050eaf.84.1796025386763; Sun, 29 Nov 2026
- 23:56:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0ZlZ9BW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F901F000C1;
+	Mon, 30 Nov 2026 07:57:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796025461;
+	bh=CVpG39z0sWKzx7BceQSPYDovD+oy9c1a4KP1k10jXNo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X0ZlZ9BWdpht2xrvW/GKtOYIMqaceKIBQfF4rWE7HWvoRKS2nKM7kXZFkq4UHsjsH
+	 lSZwm966KI3D1vcddTTnLaZB2fGpxdaWlXvkQsXNiRoYgvjBQwdm/mJZXJYHbmCgRl
+	 VoSVkLFU2eJZlS4wNaNliibicWFqRcObMTtnjuPMekK3P7H4wnKVEMFoBqseZnmqXN
+	 o1NrfNOMA/cNAQO+sMcAkWQURxSGYE1vzR2Jl/tBPKf3GYh2N427qaJdb5kxFCCO0F
+	 feKkYbs+uOQP+kgbZRrB2fVWhNPjmmUcNJSVmx8YpKgq2ZxKzf8beRAV3Hd1JXDgSv
+	 Fqf31OLmrRPmQ==
+Date: Mon, 30 Nov 2026 13:27:31 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Igor Velkov <iav@iav.lv>
+Cc: Enrique =?utf-8?Q?Hern=C3=A1ndez?= Bello <ehbello@gmail.com>, 
+	shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
+	bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	heiko@sntech.de, dlemoal@kernel.org, devicetree@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive
+ delay configurable
+Message-ID: <aw0rinzOKMPaQlPU@debian>
+References: <20261104215848.2087944-1-ehbello@gmail.com>
+ <20261104215848.2087944-3-ehbello@gmail.com>
+ <179596114526.2288.5995800864070065544.b4-reply@b4>
+ <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,132 +65,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Forest Huang <foresthuang3@gmail.com>
-Date: Mon, 30 Nov 2026 15:55:53 +0800
-X-Gm-Features: Aa3M54q01VSHemahL9z57mTLH0QIHMoIFAITaYBxzztjqgLjPjBnWmlkpORG78k
-Message-ID: <CA+_=DuRsVXZuvxJuGBmLX-9=p-K9wa0k+4EW9F_hOJU_ATbCQQ@mail.gmail.com>
-Subject: [PATCH] fs: require CAP_SYS_CHROOT for empty mount namespace reset
-To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
 
-Hello,
+On Sun, Nov 29, 2026 at 08:20:36PM +0200, Igor Velkov wrote:
+> On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
+> > Basically, I just moved the LTSSM start after PERST# deassert and increased the
+> > status check to 1s as per the spec.
+> 
+> The diff does not move the start of training: rockchip_pcie_init_port()
+> already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
+> PCIE_CLIENT_CONFIG write before the core resets are released. The moved
+> write only sets the bit again, so the 1 s timeout is the only change.
 
-copy_mnt_ns()'s CLONE_EMPTY_MNTNS branch replaces the caller's
-fs_struct.root and .pwd with the new namespace root.  This is
-equivalent to chroot(), but the only privilege check on the path is
-CAP_SYS_ADMIN in the caller's user namespace.  A task rooted in failfs
-deliberately counts as chrooted: current_chrooted() is true and
-create_user_ns() refuses to create a new user namespace.  The empty
-mount namespace reset clears that state: after
-unshare(UNSHARE_EMPTY_MNTNS) with only CAP_SYS_ADMIN, current_chrooted()
-becomes false, unshare(CLONE_NEWUSER) succeeds, and the process regains
-the full capability set in the child user namespace.  The same reset
-also clears an ordinary chroot.
+Ah, I didn't look into the implementation of rockchip_pcie_init_port(). But it
+feels super weird to start the LTSSM in two successive places without a comment
+in the code.
 
-The PoC runs as a user-namespace process with
-CAP_SETGID|CAP_SETUID|CAP_SYS_ADMIN|CAP_SETFCAP, no CAP_SYS_CHROOT and
-no CAP_SETPCAP, no_new_privs, and a private fs_struct.  It enters
-failfs with fchroot(FD_FAILFS_ROOT), then shows that
-unshare(CLONE_NEWUSER) fails while the failfs root is installed, that
-UNSHARE_EMPTY_MNTNS succeeds and clears the root (open("/") reports
-nullfs), and that a child user namespace then gets the full capability
-set and can install a tmpfs root.  No host pathname escape or kernel
-privilege escalation is claimed.
+> To start training after PERST#, init_port() would have to clear the bit
+> for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
+> 
+> Enrique, a test on the ROCK Pi 4C that needs no register change:
+> move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
+> The pulse stays ~100 ms, but training starts only just before PERST#
+> is released.
+> 
 
-Require CAP_SYS_CHROOT in the user namespace that owns the new mount
-namespace when the caller is currently chrooted.  This mirrors
-mntns_install()/setns() and covers both unshare(UNSHARE_EMPTY_MNTNS)
-and clone3(CLONE_EMPTY_MNTNS).  A non-chrooted caller keeps the
-existing CAP_SYS_ADMIN-only behavior, and the devtmpfs boot caller is
-unaffected because it passes with init_cred.
+That reduces the delay window, which can help. But ideally, LTSSM should be
+started after PERST# deassert. But doing so would require some code reorg and
+need to ensure that the sequence mentioned in the hardware manual is not
+disturbed.
 
+Perhaps, Rockchip folks should make such a change?
 
-HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
-source version: Linux 7.4.0-rc4
-compiler:       gcc 11.4.0, GNU ld 2.38
-QEMU:           6.2.0, x86-64 TCG
+Shawn, comments?
 
-Console output:
-https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/console-output.txt
-Kernel config:
-https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/kernel-config.txt
-PoC source:
-https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/poc.c
-Init harness:
-https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/init.c
-Fixed-kernel console:
-https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/fixed-console-output.txt
+- Mani
 
-Build the test kernel from the commit above with the attached config:
-
-    mkdir -p build
-    cp kernel-config.txt build/.config
-    make O=build olddefconfig
-    make O=build -j"$(nproc)" bzImage
-
-Compile the PoC and the init harness, then create an initramfs:
-
-    gcc -static -O2 -Wall -Wextra -o failfs-poc poc.c
-    gcc -static -O2 -Wall -Wextra -o init init.c
-    mkdir -p rootfs/proc rootfs/sys rootfs/dev rootfs/tmp
-    cp failfs-poc init rootfs/
-    chmod 0755 rootfs/init rootfs/failfs-poc
-    (cd rootfs && find . -print0 | cpio --null -o -H newc | \
-        gzip -9) > initramfs.cpio.gz
-
-Boot the guest:
-
-    qemu-system-x86_64 -m 512M -smp 2 \
-        -kernel build/arch/x86/boot/bzImage \
-        -initrd initramfs.cpio.gz \
-        -append 'console=ttyS0,115200 panic=-1 rdinit=/init loglevel=7
-selinux=0 lsm=capability' \
-        -nographic -no-reboot -monitor none
-
-On the unmodified kernel the PoC printed SUMMARY PASS and POC_EXIT=0,
-with unshare_empty=0 and open_root=allowed f_type=0x4e554c4c.
-
-With this patch every chrooted empty-mount-namespace transition returns
-EPERM, open_root stays denied, and the PoC prints SUMMARY FAIL /
-POC_EXIT=1 because its bypass scenario no longer succeeds.  The failfs
-confinement is held.
-
-Fixes: 9d4e752a24f7 ("namespace: allow creating empty mount namespaces")
-Signed-off-by: ForestHYS <foresthuang3@gmail.com>
----
-
-Validation: scripts/checkpatch.pl --no-tree --strict reports no errors
-or warnings, and git apply --check succeeds.  The patched kernel was
-built and booted in QEMU; all chrooted empty-mntns transitions returned
-EPERM and the PoC reported SUMMARY FAIL, confirming that the
-confinement is held.
-
-diff --git a/fs/namespace.c b/fs/namespace.c
-index aecd05ac0..320b6e903 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4420,6 +4420,17 @@ struct mnt_namespace *copy_mnt_ns(u64 flags,
-struct mnt_namespace *ns,
-  return ns;
-  }
-
-+ /*
-+ * Creating an empty mount namespace resets root and pwd to the new
-+ * namespace root, like chroot().  A task that currently counts as
-+ * chrooted must not lose that confinement: require CAP_SYS_CHROOT in
-+ * the owning user namespace, mirroring mntns_install()/setns().
-+ * Non-chrooted callers keep CAP_SYS_ADMIN-only behavior.
-+ */
-+ if ((flags & CLONE_EMPTY_MNTNS) && current_chrooted() &&
-+    !ns_capable(user_ns, CAP_SYS_CHROOT))
-+ return ERR_PTR(-EPERM);
-+
-  old = ns->root;
-
-  new_ns = alloc_mnt_ns(user_ns, false);
-
-Thanks,
-
-Forest Huang
+-- 
+மணிவண்ணன் சதாசிவம்
