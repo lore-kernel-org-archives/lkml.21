@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054002;
-	b=sag4EsYOXcbKq83cOl3k/14PJZqt0p9F7tQqBltPlzcuXOwdYAHpjedExQoyVKzXzaYr
-	 GiCd5xxqnDaZ+18xpDs9TgjMzwxVjIIkyRCg5FsEuf3VDUgWfVlhUyY64ReW4vAw4R4u4
-	 Zsk1Kwyr4WS4lM+EAaDKI0ySaUEGLJYppbrxmLhKMmisgH4BM010a8BsF9s807RUFZVlG
-	 T0KhXJwDuWnQWDPt/ItPG/zB4+1/IGR0jHL5Zj8jHu5B+bjrowTvy89vTEESR2b5FYyma
-	 pYIhw9oZY4pkvSM91B/JY1uCFYb3vEJ0VWMHNdiSD4LFax0Yjpdsfn7TK5M+RCeHbuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054002;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796054034;
+	b=Y/bGLGpi1GlPz+kiw6h1bO8ygq4tyMYXPYBBpTn5+yW6gVu/wipVwMYkZAr9uCjHKvsr
+	 fgrekXv1OKAYQeAYP0LYudR+HYHh3Rh28bzTCz1Zixr2ePOpGxnbkFaS+QRHegqUIgojp
+	 Z7k4J4HwehvO+6Ts2DpaVttnXFMP7uF1hFAwSSj1DLIxY9egZ+tA5jjqFb3TogXGQW+/O
+	 2hSfwzaIu40SF8A1voPutfREcA1owiHh8m/9n9oc//iVx/ffFMnUvfsDk9MEvPZ+RMkpI
+	 JeS8qOvjkgjiz/hMn3ReenmTuxhM4x8eL4WvrN9qCtPNOM9kFrGBiiLYV2X+jsyGIvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=XMDvjemEHzp2M+VJI1NwV6WM1QyUs/Mgvn3yVJxT9z4=;
-	b=pZ9J503qrXNu7tb0e0al0B1JFAoQjSswWU0Mce5bS+wqsdVSYEgrHXq2O1FvnUrODfRs
-	 XKVgAW0G5uLtF6Wr+YziW7d0L1oDMktiFxEW2YmqHooa0rQk146s0tQqo1oxfFoiR+axU
-	 yraJbcXqKSSr+FqZ5aib4rw40qvGnhiS76j9QoFcXglY9H/NutyytenGcf2SriTgCNnlx
-	 qJ3gq3KAX2Ei1pKCw6vXFlIq0H1gVe3B+pf3M7NkTTf2rW/65TUELOnsnPjaIKr7crkBI
-	 FjFgCYspKrEUh4w2uowUcEI4cnugKTSqUkJ0Oza/Iz6Y6tqiL1nBn/F5+hLKa87ZXoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VNpMJYZt;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
+	b=jteJydN94yEEJGwqjYUFF/VJZCUFeDQczmtnv4SqCzu728XBgy5EH8p/0oBp1Ad0Kiuc
+	 uHvyWEdsYI1esF7Vw56NuEPhd2S3s4uOL4jVch/AV2OR2GD9yVWbj+1Jg6bHB40Dqxlsf
+	 daZ1f53rDr/EFunWqTEbQt2QCC2PkdAU4cQR0wDHYHBt/BrA1z5hX6eqeaXz4rt2z9heJ
+	 3spk71KS4hhcpChgvDyRXhGobhbJ0YEGcM0k43gMg7DgwMnVhYgDMAg8KF4bvgKpgbog6
+	 mwjfT9F00J3wlFOt55pQYBpLM9MkbxKpLMfCEcCMhc+Ix/ujOMxIjnaJHTq/pxeovSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIDQFfvR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111FD606A684
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 111FD606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9065A606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:53:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9065A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VNpMJYZt
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a35db2d6b3so76434975e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIDQFfvR
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so13736942a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796054032; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Kgsw+yvoSjahJg2u14ZUwazey7wxg3UQXMYh9osns0pdpnwZEd5hJi01nilGZ+ErZN
+         yks0SKEifMn/MYPIZoGCcNi/39JJ3wFL6W3my/tRqy0hKT+v9DXACEcTAFVwvuZVev5q
+         e5dUOGdH5eEXPmoyUdiYPgzlNXTuMQktwMG/Ks+h7ijc/u9HrYC+nSRrJP0KpQIZXtKO
+         rEtloatcLlqJJfQqEirdJbMBXrYv1Z0iW8JPI7PVnoW94B7qzGX7H9VnFbY6jOg62WMq
+         7VuZNjoEGvokz5hbj+aOvlC0utPLkphB+EmeodctxfDTXYV+Ns5AGyZtTXplo9CxhX+i
+         Y+uA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
+        fh=7PsePLZd+XyaipJjjs6AfPkuIKoL/Fv5rvHgXSxV23Q=;
+        b=nnuRnahdIutYXtWa2cuTMMq3IHRWcNoZTolLBt6MElDN/bSkF1WhBwi7Fqd8eZTXQu
+         wUgCc54DcZSMiA7Ib1vsdS12kYvRZtpYfOoxyjfVUUHfGbC3oryTPI4xPHtl6rvd7WNh
+         McL2JJs1QA3td/PD/PVRQIpMEKqv7nXz6HzHcHoWeBknMZlx2whZWMXLJfF14DEP+LG0
+         Yw77SOmL1ensYdXc6c0NNLIbS0AfkTN0kKIEBp3g12EoU1KR4MaC6D2F1Hv/gmJZwM4d
+         INYA0rXyg+XZtUkA3EBtcamuvC+G20cGI+VeA5fFtbJuvezOxuRfTo4NhCFVZh37g37d
+         mmdg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054000; x=1796658800; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XMDvjemEHzp2M+VJI1NwV6WM1QyUs/Mgvn3yVJxT9z4=;
-        b=VNpMJYZt/VDZSF75vOopE7CiMfqBd2vIvzv8QN8D5APMRouQsMucYZMUYNqtA691We
-         cwrxMrBoHrBNCmXIiMXY9dSuQ4MtUMzU38gwc81Zcm9fUKauuPikdOdPFhzB5q7/CsXB
-         AL37tSym9j94XaqJVijNGVMyJjFan7sSma8QNdzpzRTXj1G/Bxt5r5ztXWDBKrW+7phl
-         QpNYquqL7Dhp3fMOsD5rYyYEMCFqdn0KgLekQgbScq48DaNQ7cKmyRaaIq/PjlPJEXNA
-         atbXxBwYih9A3uHcwYGrca/baMtizOeidflajmw9rVBVueoPFRw/MKDf0i7kR1Ak65SG
-         ji3w==
+        d=gmail.com; s=20260707; t=1796054032; x=1796658832; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
+        b=zIDQFfvRh/0b71CLfZ5Ocsll2OKXTRl+F4p9kveBpQITRRnablNcGuQt3qNiZorozo
+         EhM5uiFtvYQT5PhVkDqlc3ZqjOdaA9dY72XDDxBF3OwVS6OahtLXoWECW7BZp6oq39bq
+         8S64QOq97G5hCjn6UT2CWF4zseR7coroEVvgefD4bq+3MZK5HUKq1zYXtB1Zi3ypGlol
+         1xQqon9APloQKa3MsdJC7ooLGbpaQWs0JmGFOQGxwSKS15+1InTlRx+XR7aw7aogkNqn
+         A2knGDtc4t3S/KQ+hebcZJZioatGLzuNTjif1GoUipuJlROGMSG/SYflWHjWXL25sw90
+         kfPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054000; x=1796658800;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XMDvjemEHzp2M+VJI1NwV6WM1QyUs/Mgvn3yVJxT9z4=;
-        b=T5k2yWB1YmGuqNmtHEgSK4iTjB0q/Its4A1z0Xb+EAzQUp1AGcWcLMgxwFwfEp2bwE
-         hLQn7/YJQiYLp87hI1L+mFZ3JbMsm/3CmNH2k21JtmCJbq1tTPPkdwUu8nIPYrGuXClp
-         nu6djN2oAnLNTHsKr/f6/zRdLtqVbHhO4PFiDGWqxWWPcNc3HJNCJxxHrTKiCi0iBFTQ
-         7r3HKmGEJ1RnyTnHsNLN15ulR67Krckmwt6WRndBsLnASLDqls3h72lvDgxlCcBJBdiv
-         eB7TdyK0xzkMalufrbggnlH7hyZ93U7WpOdCEin/1HMNRRXEcsf3LDnN99rbfbHPTaKH
-         30QQ==
-X-Forwarded-Encrypted: i=1; AL+hErGys/HcwuktiHWuwXfAUUE2WD9S1PgTyfvt4ffCqCI7IfYFh82TC40LUnW6Ahgs4Suu4q5wv9d7J6qKPPk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aESn5FDHjNNxKsaEDne4Vysx4nwHiuDEZ27ofATOP4V7pQM7s
-	jZWOKYPFqcQEGYNrCzdMYkkBkK6bOku9RowM2xI4inOIFCZo9Skl5lwWmWSTxzyOpE2HsqgEYN9
-	ZSuFLYCvpi0Ud9w==
-X-Received: from wmcn11.prod.google.com ([2002:a05:600c:c0cb:b0:4a1:d8be:ba51])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a11:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bb888120famr692569545e9.16.1796054000314;
- Mon, 30 Nov 2026 07:53:20 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:53:16 +0000
-In-Reply-To: <20261130155148.2948874-1-jpiecuch@google.com>
+        d=1e100.net; s=20260707; t=1796054032; x=1796658832;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9wqjxWIF86Kgc3IGdpyHJ3Fjn+WmiMh90U0/D3AskCU=;
+        b=W8pli0CqWNNTAvlgDpcs6ayIXSkXsROwOu2rk78fEE2I0RBcBtsiaFpnDxBUNF2vKx
+         80/3dFTRthZOnlxh8XBr0CQ7Tyev/SS/BbuXOrTV+WYJwOvN/PoY5rosljX54BSFjaiG
+         ZkcCBU0BmnwZ67CvN7k9A52phT/BCCFKio+vTFHnn46jXlDurlWgH6oma9yBE7ItZjIc
+         kZ2IE+yL4b50kcsTrhWUp5qEMHcyzWnhCy3qvA2B3LM81LZHvaqBT6ZkQwlYmiGPHb/B
+         cw4SVm0xyCWWd4qquoPdA55PYXJd74eNMRdrMyjyngPEe0Ap4Hh3c14ax7MZf1Y/0BPm
+         oG8g==
+X-Forwarded-Encrypted: i=1; AL+hErGiT64Hmk3SH+VqGCIwHL0i+3hmjXgMmSdZO1EtO/jgRpgzfee1iBGyneqRmrzyqBh4iaXlzGOX7IMDpGs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qIPNL5xwFRZ3gBIcGgIkq5jBWQ7NxJHDecX2zhQm89QHNgAhs
+	M44VPg28AmEFQPw0Chrsif94xyoiuiehRrZQwangLMG4czn3qagIZEnPiF6f2nL5mx29+MaiKA0
+	zk6xWzmIi8pxtC5jmPro9pQkjXzyIEb8=
+X-Gm-Gg: AZFdTZcbLQFYcitQvyQlG2HfSVcT3zDH81iWl9Uim+dszteLWCkryaxfllmZ0sjqAwh
+	mrDz/T1whI49S1Kw4sObE/o3D9koujA0XxHFQ3bUSHQUF8OatLzwm1V8/xfxJ9Ie2NFV869LpO7
+	AMpEgZoxlQOF6z3GQuh4k69nWzNuN6/9/Sq8ZnFXEUjnyqD/agISCeeCkrHtQDJzY/FMDOtwKUE
+	JayhAx8W7d3zZshKYf1FooXsHTMzduFIy2oi0nwC1JitIK0ffkXkm9WLHHqVqWxkJMEldc5hsQM
+	04udaLCO4vz5sf89giBrNo44IlFcPAfmfHFJP3hAkCdp8kHno+ogIT228d/L4MlPMh8fWV3hblx
+	P51pp7h3fph4amMDaVyyiLC/IALyGuGf4X8dMKZcVIZO6MpfhD2hey20tkQ7LPcFQxIf3Hw==
+X-Received: by 2002:a05:6402:5d96:b0:6b7:8ace:4be0 with SMTP id
+ 4fb4d7f45d1cf-6ba37d1839emr16781739a12.15.1796054031740; Mon, 30 Nov 2026
+ 07:53:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,357 +103,361 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130155148.2948874-1-jpiecuch@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130155148.2948874-3-jpiecuch@google.com>
-Subject: [PATCH 2/2] selftests/sched_ext: Add sub_caps_kfunc test
-From: Kuba Piecuch <jpiecuch@google.com>
-To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>
-Cc: Kuba Piecuch <jpiecuch@google.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-3-koray.fra@gmail.com>
+ <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
+ <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com> <CAOQ4uxhb3bfsctKMtNZMEx35ofBw6rzsLP8SiX27TroscuQeTw@mail.gmail.com>
+ <DN8I9NR5BOCA.2HY15ESL5G31P@gmail.com> <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
+In-Reply-To: <DN8IDPJTPASJ.26LBOB3ISEKXT@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Mon, 30 Nov 2026 16:53:39 +0100
+X-Gm-Features: Aa3M54rS4dwQyuMK2_zGmINahDrH_9YdmbACJxlFshig9z_SRPMuOSXLI6jz84I
+Message-ID: <CAOQ4uxjaUDL3psCOP0Lekrr-RoLL1j3g15OZNUWPaZ0EAo_YbQ@mail.gmail.com>
+Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add the sub_caps_kfunc selftest to verify BPF verifier restrictions on
-ops.sub_caps_updated().
+On Mon, Nov 30, 2026 at 12:28=E2=80=AFPM koraynilay <koray.fra@gmail.com> w=
+rote:
+>
+> On Mon Nov 30, 2026 at 12:23 PM CET, koraynilay wrote:
+> > On Mon Nov 30, 2026 at 1:00 AM CET, Amir Goldstein wrote:
+> >> On Sun, Nov 29, 2026 at 10:44=E2=80=AFPM koraynilay <koray.fra@gmail.c=
+om> wrote:
+> >>>
+> >>> On Sun Nov 29, 2026 at 3:23 PM CET, Amir Goldstein wrote:
+> >>> > On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail=
+.com> wrote:
+> >>> >>
+> >>> >> Add read-write and read-only masks to the fileattr API to let
+> >>> >> filesystems advertise their support for specific xflags, like
+> >>> >> statx.stx_attributes_mask, and to let userspace specify only which
+> >>> >> xflags it wants to change without needing a RMW cycle.
+> >>> >>
+> >>> >> The masks have the following semantics:
+> >>> >> - read-write mask:
+> >>> >>   * for filesystems: advertise which xflags they support changing
+> >>> >>   * for userspace:   specify which xflags it wants to modify
+> >>> >> - read-only mask:
+> >>> >>   * for filesystems: advertise which xflags they support only read=
+ing
+> >>> >>   * for userspace:   ignored
+> >>> >>
+> >>> >> And they should be filled according to the following:
+> >>> >> - GET:
+> >>> >>   each filesystem that wants to implement this new API fills the m=
+asks
+> >>> >>   according to its supported read-write and read-only xflags,
+> >>> >>   then:
+> >>> >>   * for boolean xflags: it fills fsx_xflags with the current on-di=
+sk value;
+> >>> >>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and=
+ the
+> >>> >>     xflag value in the struct field;
+> >>> >> - SET:
+> >>> >>   userspace fills the rw_mask with the bits of the xflags it wants=
+ to
+> >>> >>   change, then:
+> >>> >>   * for boolean xflags: it provides the xflag value as a bit in fa=
+_xflags;
+> >>> >>   * for value xflags: it sets the xflag bit to 1 in fa_xflags and =
+then
+> >>> >>     provides the value in the struct field; if the xflag bit is se=
+t to 0
+> >>> >>     instead, this informs the kernel to unset/clear that value.
+> >>> >>
+> >>> >> To achieve this, add fa_xflags_rw_mask and fa_xflags_ro_mask to st=
+ruct
+> >>> >> file_attr, both __u64 to match fa_xflags' size, and bump
+> >>> >> FILE_ATTR_SIZE_LATEST to FILE_ATTR_SIZE_VER1.
+> >>> >>
+> >>> >> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
+> >>> >> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use m=
+asks,
+> >>> >> otherwise normal RMW semantics are used.
+> >>> >>
+> >>> >> Add equivalent masks and a has_masks selector to struct file_kattr=
+, set
+> >>> >> according to AT_FILEATTR_MASKS, so we can know when a user of this=
+ API
+> >>> >> (userspace or filesystem) supports them.
+> >>> >>
+> >>> >> If AT_FILEATTR_MASKS is not specified:
+> >>> >> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and str=
+ip new
+> >>> >>   xflags added in or after VER1, so older programs doing RMW don't=
+ pass
+> >>> >>   them back on SET;
+> >>> >> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask o=
+r
+> >>> >>   fa_xflags_ro_mask is non-zero; if they're zero, convert the inpu=
+t as
+> >>> >>   necessary for masks filesystem or do normal RMW for non-masks
+> >>> >>   filesystems.
+> >>> >>
+> >>> >> If AT_FILEATTR_MASKS is specified:
+> >>> >> - on GET: if the filesystem supports masks, they will be filled,
+> >>> >>   otherwise they will be zero, either way return the full struct;
+> >>> >> - on SET: with fa_xflags_rw_mask =3D 0, return early as a no-op af=
+ter
+> >>> >>   permission and support checks; if it's non-zero, convert the inp=
+ut as
+> >>> >>   necessary for non-masks filesystems or pass the input directly t=
+o the
+> >>> >>   filesystem if it supports masks.
+> >>> >>
+> >>> >> To make both non-masks and masks programs interact correctly with =
+both
+> >>> >> non-masks and masks filesystems, add:
+> >>> >> - xflags_to_flags() / flags_to_xflags(): use fileattr_fill_*() to
+> >>> >>   convert FS_XFLAG_* xflags to their FS_*_FL flag counterpart and
+> >>> >>   vice-versa, returning only the converted bitmask;
+> >>> >> - fileattr_set_mask_to_rmw() / fileattr_set_rmw_to_mask(): convert
+> >>> >>   between non-masks read-modify-write API and masks API.
+> >>> >>
+> >>> >> Furthermore, add the missing FS_XFLAG_PROJID xflag, to allow users=
+pace
+> >>> >> to set the Project ID using file_[gs]etattr() by leveraging the ne=
+w
+> >>> >> masks. In order to prevent FS_IOC_FSSETXATTR from accepting
+> >>> >> FS_XFLAG_PROJID, add FS_FILE_ATTR_XFLAGS_MASK (superset of
+> >>> >> FS_XFLAGS_MASK) to support new xflags and use it to validate/clamp=
+ both
+> >>> >> the {fa,fsx}_xflags fields and the masks.
+> >>> >>
+> >>> >> Finally, move FILE_ATTR_SIZE_* constants from the user-facing
+> >>> >> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
+> >>> >>
+> >>> >> Assisted-by: Gemini:3.8-flash Gemini:4-hydrogen antigravity-cli-1.=
+5
+> >>> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> >>> >> ---
+> >> ...
+> >>> >> +/*
+> >>> >> + * Convert RMW input format without masks, coming from userspace,=
+ to input
+> >>> >> + * format with masks, for filesystems that already support masks.
+> >>> >> + */
+> >>> >
+> >>> > Sorry I am not fond of this terminology as well
+> >>> > It's not like the new API cannot be used RMW style.
+> >>> > I suggest to stick with plain boring converter names like
+> >>> > fileattr_set_v0_to_v1() similar to FS_XFLAGS_VER[01]_MASK
+> >>> > comment below.
+> >>>
+> >>> I really don't like v0_to_v1 or similar, because it's not informative=
+ on
+> >>> what it's doing IMO.
+> >>>
+> >>
+> >> Fair enough.
+> >>
+> >>> > It's not like the new API cannot be used RMW style.
+> >>>
+> >>> If the new API is used RMW style, it will still have masks tho, so if
+> >>> userspace does a read-modify-write cycle using masks, the semantics o=
+f
+> >>> the action would change from "I read the old file, I'll change only w=
+hat
+> >>> I want, then I'll persist the changes" to "I read the old file; now I
+> >>> want to write all the flags and each needs to have this value".
+> >>>
+> >>> In my mind at least.
+> >>>
+> >>
+> >> I could not understand why _set_rmw_to_mask() is a good
+> >> representation of what it is doing.
+> >>
+> >> Please see this code for example and say if it reads better:
+> >>
+> >>         if (fa->use_masks && !old_ma->accepts_masks)
+> >>                 return fileattr_set_apply_masks(fa, old_ma);
+> >>
+> >>         if (!fa->use_masks && old_ma->accepts_masks)
+> >>                 return fileattr_set_derive_masks(fa, old_ma);
+> >>
+> >
+> > You mean mask_to_rmw =3D apply_masks and rmw_to_mask =3D derive_masks r=
+ight?
 
-A positive cid-form scheduler verifies that ops.sub_caps_updated() can
-still call sub-scheduler cap and context-free kfuncs (scx_bpf_sub_caps(),
-scx_bpf_sub_grant(), scx_bpf_sub_revoke(), scx_bpf_sub_kill(),
-scx_bpf_nr_cids(), scx_bpf_kick_cid(), scx_bpf_dsq_peek(),
-scx_bpf_task_set_slice(), and scx_bpf_destroy_dsq()) and that
-ops.sub_ecaps_updated() can still call scx_bpf_cidperf_set().
+Right. you can only apply masks if you have them
+but you can derive the masks from other bits if you don't.
 
-Seven negative test cases verify that the verifier rejects
-scx_bpf_cidperf_set(), scx_bpf_locked_rq(), scx_bpf_dsq_nr_queued(),
-scx_bpf_dsq_reenq(), scx_bpf_reenqueue_local___v2(),
-bpf_for_each(scx_dsq, ...), and scx_bpf_dump() from ops.sub_caps_updated()
-with -EACCES.
+> >
+> > Considering it wasn't as immediate to me which corresponded to which,
+> > I'm not sure ahah.
+> > Once I understood which is which though (since the ifs are also inverte=
+d
+> > I think) I can see why you thought of apply (derive is more explicit).
+>
+> And I forgot to give another possible example:
+>
+> fileattr_set_to_masks();
+> fileattr_set_from_masks();
+>
+> which is not the best but it's clear enough I think.
 
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
- tools/testing/selftests/sched_ext/Makefile    |   1 +
- .../selftests/sched_ext/sub_caps_kfunc.bpf.c  |  66 +++++++++++
- .../selftests/sched_ext/sub_caps_kfunc.c      | 107 +++++++++++++++++
- .../sched_ext/sub_caps_kfunc_fail.bpf.c       | 109 ++++++++++++++++++
- 4 files changed, 283 insertions(+)
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc.c
- create mode 100644 tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+Fine by me. _masks was always the clear part.
+It's the _rmw part that I had a problem with.
+Let's see:
 
-diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
-index fac8b26c4d70..47dafa4c08c4 100644
---- a/tools/testing/selftests/sched_ext/Makefile
-+++ b/tools/testing/selftests/sched_ext/Makefile
-@@ -197,6 +197,7 @@ auto-test-targets :=			\
- 	select_cpu_dispatch_dbl_dsp	\
- 	select_cpu_vtime		\
- 	rt_stall			\
-+	sub_caps_kfunc			\
- 	sub_core_caps			\
- 	test_example			\
- 	total_bw			\
-diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
-new file mode 100644
-index 000000000000..05c590c63738
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc.bpf.c
-@@ -0,0 +1,66 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A cid-form scheduler that calls allowed kfuncs from ops.sub_caps_updated()
-+ * and calls scx_bpf_cidperf_set() from ops.sub_ecaps_updated().
-+ *
-+ * Copyright (c) 2026 Google LLC.
-+ */
-+
-+#include <scx/common.bpf.h>
-+
-+#define SHARED_DSQ	0
-+#define MAX_CIDS	1024
-+
-+char _license[] SEC("license") = "GPL";
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 1 << 4);
-+} arena SEC(".maps");
-+
-+struct sub_caps_kfunc_cmask {
-+	union {
-+		struct scx_cmask mask;
-+		u64 words[CMASK_NR_WORDS(MAX_CIDS) + 2];
-+	};
-+};
-+
-+struct sub_caps_kfunc_cmask __arena_global caps_mask;
-+
-+void BPF_STRUCT_OPS(sub_caps_kfunc_sub_caps_updated, const struct scx_cmask *cmask, u64 caps)
-+{
-+	struct task_struct *p;
-+
-+	/* @cmask is an arena pointer, associate the arena */
-+	asm volatile("" :: "r"(&arena));
-+
-+	if (scx_bpf_nr_cids() > MAX_CIDS) {
-+		scx_bpf_error("too many cids");
-+		return;
-+	}
-+
-+	scx_bpf_sub_caps(0, SCX_CAP_ENQ, &caps_mask.mask);
-+	scx_bpf_sub_grant(0, SCX_CAP_ENQ, &caps_mask.mask, NULL);
-+	scx_bpf_sub_revoke(0, SCX_CAP_ENQ, &caps_mask.mask);
-+	scx_bpf_sub_kill(0, "sub_caps_kfunc");
-+	scx_bpf_kick_cid(0, 0);
-+
-+	bpf_rcu_read_lock();
-+	p = scx_bpf_dsq_peek(SHARED_DSQ);
-+	if (p)
-+		scx_bpf_task_set_slice(p, SCX_SLICE_DFL);
-+	bpf_rcu_read_unlock();
-+
-+	scx_bpf_destroy_dsq(SHARED_DSQ);
-+}
-+
-+void BPF_STRUCT_OPS(sub_caps_kfunc_sub_ecaps_updated, s32 cid, u64 before, u64 after)
-+{
-+	scx_bpf_cidperf_set(cid, SCX_CPUPERF_ONE);
-+}
-+
-+SCX_OPS_CID_DEFINE(sub_caps_kfunc_ops,
-+		   .sub_caps_updated	= (void *)sub_caps_kfunc_sub_caps_updated,
-+		   .sub_ecaps_updated	= (void *)sub_caps_kfunc_sub_ecaps_updated,
-+		   .name		= "sub_caps_kfunc");
-diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc.c
-new file mode 100644
-index 000000000000..c689538d8594
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc.c
-@@ -0,0 +1,107 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Verify that the BPF verifier rejects rq-lock-sensitive and dump kfuncs from
-+ * ops.sub_caps_updated(), while still allowing sub-scheduler cap propagation
-+ * and context-free kfuncs there (and scx_bpf_cidperf_set() from
-+ * ops.sub_ecaps_updated()).
-+ *
-+ * Copyright (c) 2026 Google LLC.
-+ */
-+#include <bpf/bpf.h>
-+#include <errno.h>
-+#include <scx/common.h>
-+#include "scx_test.h"
-+
-+/* opaque to userspace, must match the size in sub_caps_kfunc.bpf.c */
-+#define MAX_CIDS	1024
-+struct sub_caps_kfunc_cmask {
-+	__u64 words[(MAX_CIDS + 63) / 64 + 1 + 2];
-+};
-+
-+#include "sub_caps_kfunc.bpf.skel.h"
-+#include "sub_caps_kfunc_fail.bpf.skel.h"
-+
-+struct fail_case {
-+	const char *name;
-+	size_t map_off;
-+	size_t prog_off;
-+};
-+
-+#define FAIL_CASE(id) {							\
-+	.name = #id,							\
-+	.map_off = offsetof(struct sub_caps_kfunc_fail, maps.id##_ops),	\
-+	.prog_off = offsetof(struct sub_caps_kfunc_fail, progs.id##_cb), \
-+}
-+
-+static const struct fail_case fail_cases[] = {
-+	FAIL_CASE(fail_cidperf),
-+	FAIL_CASE(fail_locked_rq),
-+	FAIL_CASE(fail_dsq_nr_queued),
-+	FAIL_CASE(fail_dsq_reenq),
-+	FAIL_CASE(fail_reenq_local),
-+	FAIL_CASE(fail_dsq_iter),
-+	FAIL_CASE(fail_dump),
-+	{},
-+};
-+
-+static struct bpf_map *case_map(struct sub_caps_kfunc_fail *skel, size_t off)
-+{
-+	return *(struct bpf_map **)((char *)skel + off);
-+}
-+
-+static struct bpf_program *case_prog(struct sub_caps_kfunc_fail *skel, size_t off)
-+{
-+	return *(struct bpf_program **)((char *)skel + off);
-+}
-+
-+static enum scx_test_status run(void *ctx)
-+{
-+	struct sub_caps_kfunc *skel;
-+	int err, i, j;
-+
-+	if (!__COMPAT_struct_has_field("sched_ext_ops_cid", "sub_caps_updated") ||
-+	    !__COMPAT_has_ksym("scx_bpf_sub_grant"))
-+		return SCX_TEST_SKIP;
-+
-+	skel = sub_caps_kfunc__open();
-+	SCX_FAIL_IF(!skel, "Failed to open sub_caps_kfunc");
-+	SCX_ENUM_INIT(skel);
-+	err = sub_caps_kfunc__load(skel);
-+	sub_caps_kfunc__destroy(skel);
-+	SCX_FAIL_IF(err, "Failed to load sub_caps_kfunc (%d)", err);
-+
-+	for (i = 0; fail_cases[i].name; i++) {
-+		struct sub_caps_kfunc_fail *fail_skel;
-+
-+		fail_skel = sub_caps_kfunc_fail__open();
-+		SCX_FAIL_IF(!fail_skel, "Failed to open %s", fail_cases[i].name);
-+		SCX_ENUM_INIT(fail_skel);
-+
-+		for (j = 0; fail_cases[j].name; j++) {
-+			if (j == i)
-+				continue;
-+			bpf_map__set_autocreate(case_map(fail_skel, fail_cases[j].map_off),
-+						false);
-+			bpf_program__set_autoload(case_prog(fail_skel, fail_cases[j].prog_off),
-+						  false);
-+		}
-+
-+		err = sub_caps_kfunc_fail__load(fail_skel);
-+		sub_caps_kfunc_fail__destroy(fail_skel);
-+		SCX_FAIL_IF(!err, "%s loaded when it should have been rejected",
-+			    fail_cases[i].name);
-+		SCX_FAIL_IF(err != -EACCES,
-+			    "Expected -EACCES loading %s, got %d",
-+			    fail_cases[i].name, err);
-+	}
-+
-+	return SCX_TEST_PASS;
-+}
-+
-+struct scx_test sub_caps_kfunc = {
-+	.name = "sub_caps_kfunc",
-+	.description = "Verify verifier kfunc restrictions on ops.sub_caps_updated()",
-+	.run = run,
-+};
-+
-+REGISTER_SCX_TEST(&sub_caps_kfunc)
-diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-new file mode 100644
-index 000000000000..c33e030c62df
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-@@ -0,0 +1,109 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Verify that the BPF verifier rejects rq-lock-sensitive and dump kfuncs from
-+ * ops.sub_caps_updated().
-+ *
-+ * Copyright (c) 2026 Google LLC.
-+ */
-+
-+#include <scx/common.bpf.h>
-+#include <scx/compat.bpf.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 1 << 4);
-+} arena SEC(".maps");
-+
-+static __always_inline void assoc_arena(void)
-+{
-+	/*
-+	 * ops.sub_caps_updated() takes an arena pointer (@cmask), so
-+	 * check_attach_btf_id() rejects the program with -EINVAL before
-+	 * scx_kfunc_context_filter() runs unless an arena map is associated.
-+	 * Reference the arena so verification reaches the kfunc context check
-+	 * and fails with -EACCES.
-+	 */
-+	asm volatile("" :: "r"(&arena));
-+}
-+
-+void BPF_STRUCT_OPS(fail_cidperf_cb, const struct scx_cmask *cmask, u64 caps)
-+{
-+	assoc_arena();
-+	scx_bpf_cidperf_set(0, SCX_CPUPERF_ONE);
-+}
-+
-+SCX_OPS_CID_DEFINE(fail_cidperf_ops,
-+		   .sub_caps_updated	= (void *)fail_cidperf_cb,
-+		   .name		= "sub_caps_fail_cidperf");
-+
-+void BPF_STRUCT_OPS(fail_locked_rq_cb, const struct scx_cmask *cmask, u64 caps)
-+{
-+	assoc_arena();
-+	if (scx_bpf_locked_rq())
-+		bpf_printk("locked rq\n");
-+}
-+
-+SCX_OPS_CID_DEFINE(fail_locked_rq_ops,
-+		   .sub_caps_updated	= (void *)fail_locked_rq_cb,
-+		   .name		= "sub_caps_fail_locked_rq");
-+
-+void BPF_STRUCT_OPS(fail_dsq_nr_queued_cb, const struct scx_cmask *cmask, u64 caps)
-+{
-+	assoc_arena();
-+	if (scx_bpf_dsq_nr_queued(SCX_DSQ_LOCAL) > 0)
-+		bpf_printk("queued\n");
-+}
-+
-+SCX_OPS_CID_DEFINE(fail_dsq_nr_queued_ops,
-+		   .sub_caps_updated	= (void *)fail_dsq_nr_queued_cb,
-+		   .name		= "sub_caps_fail_dsq_nr_queued");
-+
-+void BPF_STRUCT_OPS(fail_dsq_reenq_cb, const struct scx_cmask *cmask, u64 caps)
-+{
-+	assoc_arena();
-+	scx_bpf_dsq_reenq(SCX_DSQ_LOCAL, 0);
-+}
-+
-+SCX_OPS_CID_DEFINE(fail_dsq_reenq_ops,
-+		   .sub_caps_updated	= (void *)fail_dsq_reenq_cb,
-+		   .name		= "sub_caps_fail_dsq_reenq");
-+
-+void BPF_STRUCT_OPS(fail_reenq_local_cb, const struct scx_cmask *cmask, u64 caps)
-+{
-+	assoc_arena();
-+	scx_bpf_reenqueue_local___v2___compat();
-+}
-+
-+SCX_OPS_CID_DEFINE(fail_reenq_local_ops,
-+		   .sub_caps_updated	= (void *)fail_reenq_local_cb,
-+		   .name		= "sub_caps_fail_reenq_local");
-+
-+void BPF_STRUCT_OPS(fail_dsq_iter_cb, const struct scx_cmask *cmask, u64 caps)
-+{
-+	struct task_struct *p;
-+
-+	assoc_arena();
-+	bpf_rcu_read_lock();
-+	bpf_for_each(scx_dsq, p, 0, 0) {
-+		if (p)
-+			break;
-+	}
-+	bpf_rcu_read_unlock();
-+}
-+
-+SCX_OPS_CID_DEFINE(fail_dsq_iter_ops,
-+		   .sub_caps_updated	= (void *)fail_dsq_iter_cb,
-+		   .name		= "sub_caps_fail_dsq_iter");
-+
-+void BPF_STRUCT_OPS(fail_dump_cb, const struct scx_cmask *cmask, u64 caps)
-+{
-+	assoc_arena();
-+	scx_bpf_dump("caps=0x%llx\n", caps);
-+}
-+
-+SCX_OPS_CID_DEFINE(fail_dump_ops,
-+		   .sub_caps_updated	= (void *)fail_dump_cb,
-+		   .name		= "sub_caps_fail_dump");
--- 
-2.56.1.839.g22a8290db9-goog
+     if (!fs_has_masks)
+                return fileattr_set_from_masks(fa, old_ma);
 
+     if (fs_has_masks)
+               return fileattr_set_to_masks(fa, old_ma);
+
+Right? not the best, but fine by me.
+
+>
+> > btw my current code uses get_only_mask, so it's more explicit that
+> > filesystem that fully switch to masks keep that as false:
+> >
+> > @@ -389,15 +391,17 @@ static int fileattr_set_mask_to_rmw(struct file_k=
+attr *fa,
+> >  static int fileattr_set_convert(struct file_kattr *fa,
+> >                               const struct file_kattr *old_ma)
+> >  {
+> > +     bool fs_has_masks =3D old_ma->has_masks && !old_ma->get_only_mask=
+s;
+> > +
+> >       if (fa->has_masks) {
+> > -             if (!old_ma->has_masks)
+> > +             if (!fs_has_masks)
+> >                       return fileattr_set_mask_to_rmw(fa, old_ma);
+> >
+> >               /* Both have masks, pass the request through. */
+> >               return 0;
+> >       }
+> >
+> > -     if (old_ma->has_masks)
+> > +     if (fs_has_masks)
+> >               return fileattr_set_rmw_to_mask(fa, old_ma);
+> >
+> >       fa->fsx_xflags_rw_mask =3D 0;
+> > diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
+> > index 9a8de4190133..1c24de0ded1c 100644
+> > --- a/include/linux/fileattr.h
+> > +++ b/include/linux/fileattr.h
+> > @@ -64,7 +64,13 @@ struct file_kattr {
+> >       /* selectors: */
+> >       bool    flags_valid:1;
+> >       bool    fsx_valid:1;
+> > -     bool    has_masks:1;
+> > +     bool    has_masks:1;    /* struct has valid masks */
+> > +     bool    use_masks:1;    /* equivalent to AT_FILEATTR_MASKS but fo=
+r
+> > +                                in-kernel calls (set, only in) */
+> > +     bool    get_only_masks:1;/* Temporary. Filesystem doesn't actuall=
+y
+
+If we want to be more honest I would say Transitional: ...
+
+> > +                                 support masks yet, but wants to suppo=
+rt
+> > +                                 read-only / get-only xflags like
+> > +                                 MAYSHAREEXTENT or BTIME */
+
+First of all, documenting future flags here is a bit questionable
+but I think you can skip the example.
+
+Also, it is not really about read-only xflags, those exist already
+it's about the xflags_ro_mask, so maybe
+"Transitional: filesystem doesn't support xflags_rw_mask for set
+but does support xflags_ro_mask for get"?
+
+
+> >>> >> +/* Flags only for fa_ fields */
+> >>> >> +#define FS_FILE_ATTR_XFLAGS_MASK \
+> >>> >> +       (FS_XFLAGS_MASK | FS_XFLAG_PROJID)
+> >>> >
+> >>> > I think these two similarly named constants will be confusing
+> >>> > for coders and reviewers and the special-casing of PROJID is
+> >>> > a pain for documentation.
+> >>> >
+> >>> > How about FS_XFLAGS_VER[01]_MASK?
+> >>> > Do not define FS_XFLAGS_MASK so each macro
+> >>> > user will need to be converted to use the correct macro.
+> >>> >
+> >>> > Using alias FS_XFLAGS_LATEST_MASK could read nicely
+> >>> > in some common helpers, e.g.:
+> >>> >
+> >>> >         fa->fsx_xflags &=3D FS_XFLAGS_LATEST_MASK;
+> >>> >         return 0;
+> >>> >
+> >>> > explicit VER1 could read nicer in other helpers, e.g.
+> >>> >
+> >>> >         u64 mask =3D fa->has_masks ? FS_XFLAGS_VER1_MASK : FS_XFLAG=
+S_VER0_MASK;
+> >>>
+> >>> Hmm, I don't think I like this approach too much, since right now my
+> >>> thinking for FS_XFLAGS_MASK is
+> >>>
+> >>> "mask of only the already existing xflags + any xflag being added fro=
+m
+> >>> the FS_*_FL counterpart"
+> >>>
+> >>> while FS_FILE_ATTR_XFLAGS_MASK is
+> >>>
+> >>> "FS_XFLAGS_MASK + all the future xflags that will be added (like
+> >>> MAYSHARE and BTIME)"
+> >>
+> >> Ok, but "only the already existing xflags" is a cyclic definition
+> >> or it depends on a specific point in time or uapi version/flavor.
+> >> How can this documentation avoid from going stale?
+> >> I am open to seeing what you come up with.
+> >
+> > Oh that is just my interpretation, with "currently" I meant right now,
+> > november 2026, not also in the future.
+> >
+> >>
+> >> I suggest FS_XFLAGS_FSXATTR_MASK for the flags supported via the
+> >> old ioctl api and v0 and FS_XFLAGS_FILE_ATTR_MASK for the flags suppor=
+ted
+> >> (now and future) via the latest syscall api.
+> >
+> > Oh yes that's a good idea, tho it would also need to be documented that
+> > it can be expanded with FS_*_FL counterparts.
+> >
+
+Sure. If we manage to document the macros in a clear manner
+then all is good.
+
+> >>>
+> >>> For PROJID, personally it could also just be put in FS_XFLAGS_MASK, m=
+y
+> >>> concern is that it may break programs, even tho fsx_xflags is already
+> >>> expected to grow (as per your 276e136bff7e ("fs: prepare for extendin=
+g
+> >>> file_get/setattr()")).
+> >>>
+> >>
+> >> I am too concerned that this would break programs.
+> >
+> > Hmm, I'll ask the robot a bit about solutions to this, but...
+> > what about adding an exception for PROJID that it must never be set in
+> > fsx_xflags and only used in rw_mask (so for chattr -p)?
+> >
+
+I don't think this is the answer. Let's see what the bot has to offer.
+
+Isn't PROJID in FS_XFLAGS_FILE_ATTR_MASK, but not in
+FS_XFLAGS_FSXATTR_MASK?
+Is there more to it than that?
+
+Thanks,
+Amir.
