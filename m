@@ -1,43 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=174.142.148.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796021541;
-	b=errJea+NGMA1z24laKKPkd1S0WdXIy+ggtga9M6afR7vzRfFw9RQSL3Lg2j29u+Z2IIC
-	 donAqPs0zvjxvGV9LqPvCv1Pok9+C4xjRHAbzfFSnXZ/KTO2Ef0VuIUF607VAl7LtTmqV
-	 azU99zrUACJvlfgZl6VMilfJcRiK+MLNlYKiVVc5ODjF/0tdHbtK/HOZhJqyjilieXY44
-	 G33zY7fPgKipjSOa30t1XEWQG+AUnXTRTj+dMVI6pYidi+hSEPBy8e/Or+1SLv0LJ4u0v
-	 lGLJyhOTxJzRiz2vHv8zoh/nea1dk+KM8Lz/MGNEfcWq5/PxXlhFjR9cHEQ4UuMLHBA==
+	t=1796021768;
+	b=uoW6qd5sZK1cUk9HUMePCEZrSuf59BOM0z9YC2IF/mS/La3MWwpB3kY0zzWm5tSdj9vW
+	 CCJBcPccc88xGqS3WdpkhCQLPK4D0qws8tlXnuhC+e0xdLcVaL0fHVVmqIxwEJ7fPac1H
+	 oJyFFmI8oIugkc/OoX+LsXONwgMWMch20KB08oZ2XhBV1J+r+2ivp0Jc9OAn57EnQvilA
+	 T8opV4RHV4OQ1u8gHLEiUdJYq8Z/6e4bk5/+jilWd/o2oLsyMKWxpbx7t0exCUZu1x9T0
+	 MSGLDZkRuj+z6n2o+RpiR8txRM+U5nlpqb8T/StOyqxcjZzODwh8fg2YBWLCbh5kp0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796021541;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dr+DNEijJuIzgM6OP0k0m3P6AgMLoN8cLyBbEW2DE8o=;
-	b=wrconXgW7q6CMwcNGbUg7+2KfZzg8EXdYL7kb78bYiLVxW+nAIYsY9QO69iLnA9ha5hL
-	 pOYnw1ePPgR/DfXg/qX1klCS2W6kegeU9KzBDnfz8bTTrDuuV9HF1DmeN8/sUfP7IIDgf
-	 C+1W3wOfYmxJ9L5sBzRuKqiV64j4wubi4ewa4d9RuAlxcU6J3+EsBCgHQvzFW+f5AUG5b
-	 FxC2mm3cy56fJbSBsnn6DGoEJmRoiBKPERgrZQfDVZmaUUbhEqCCV/+xICRcXPBjqLaOR
-	 OSTyGWuottgAGQyW1ZqbLOArm0AUkamZX5UAVk7zta5W/6ez3LcRWsvJO0NHrmM9CRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021768;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0j217IwFUFotmT/CA4XxIx+FQFLCx8YeCgYRZcYAggo=;
+	b=OwVrEgcRDmmKpq2yGNOavmfXPcWACTva3703alYzulDa99Vl8+M2zuNY3lwnOIPVEP6V
+	 fS7aigOdOO/DkgZ55gyAoE+l8UyjiwQGfZRFF/sHKnr9ENypD/KZQZEsH+ow/eaZyjKtg
+	 zxtHG0x4FHgnrGLK3faEVPFKS1ChGFaz02IAlCsjyz6yz0Vg1RitMTVlceo0B1D6e1Cpk
+	 dFkFumfHarKDes4sXIw7hJNFrbyOO52evLJpBiGtR92+EPB2ajgf9JdTP1InZNNhxjQBC
+	 onHDVFqdFSVaCoSmkRkYJzeVmb5g8DpIbEUyCqhVlNlWyBWr1wse8kXa5QQPThDvi4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=umail.furryterror.org;
-	spf=pass smtp.mailfrom=drax.hungrycats.org;
-	arc=none smtp.remote-ip=174.142.148.226
-Received: from drax.kayaks.hungrycats.org (drax.kayaks.hungrycats.org [174.142.148.226])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B748606A31C;
-	Mon, 30 Nov 2026 06:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B748606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=umail.furryterror.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=drax.hungrycats.org
-Received: by drax.kayaks.hungrycats.org (Postfix, from userid 1002)
-	id 90B2E1D202C9; Mon, 30 Nov 2026 01:52:13 -0500 (EST)
-Date: Mon, 30 Nov 2026 01:52:13 -0500
-From: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
-To: Ismael Luceno <ismael@iodev.co.uk>
-Cc: linux-btrfs@vger.kernel.org, David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
-	Qu Wenruo <wqu@suse.com>, Anand Jain <asj@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: Re: [PATCH 0/6] btrfs: trim unused space when relocating data extents
-Message-ID: <aw0dHePYufjzt2-_@hungrycats.org>
-References: <20261129133125.3293-1-ismael@iodev.co.uk>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBDctZeW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7449A606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:56:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBDctZeW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7931F00897;
+	Mon, 30 Nov 2026 06:56:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796021768;
+	bh=0j217IwFUFotmT/CA4XxIx+FQFLCx8YeCgYRZcYAggo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iBDctZeWIa7y53xSPpParl1oxGM8FrSB5B44Uy17kwx6yW6E1Yg4k8SpEuS7gy5DI
+	 CUJmIKl+8BwQgLhqmBam9U/6tnSjm7zd5+brSzyQfDZIAkj2LkuSSubEejA3phQLRh
+	 n01T1AXDCS7pu7bJtt7859R4DXB1XY0gqFqM2HyT7eCPiWAbPh0/tamNFC33yYI8hs
+	 DSshUYXJLvQgZ888CGKqk8vCGVusOXm4cDNSGBu/Kp4/CJTuOkLijotwDIuVjbfPQf
+	 wYyXYdJbMTDkRh70zCPDbV94RdToom0TOc27W0m00SUaUWp4SDaCXlZq2RbbrtC9RQ
+	 jMk6iTXS8W4bg==
+Date: Mon, 30 Nov 2026 08:56:02 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 RESEND] mm/secretmem: Keep locked memory accounting
+ until inode eviction
+Message-ID: <aw0eAjsIRpOweF2z@kernel.org>
+References: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,118 +61,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129133125.3293-1-ismael@iodev.co.uk>
+In-Reply-To: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
 
-On Sun, Nov 29, 2026 at 02:31:13PM +0100, Ismael Luceno wrote:
-> A data balance copies every data extent whole, including bytes that no
-> file references. Those dead bytes stay allocated, and an overwritten
-> file keeps its old extents until every reference to them is gone.
+On Mon, Nov 30, 2026 at 12:20:21PM +0900, Baek Kyu, Kim wrote:
+> A secretmem inode can outlive its original file. An O_PATH descriptor
+> opened through /proc/self/fd keeps the inode and its unevictable folios
+> alive after the mapping and original descriptor are closed. The file
+> release path nevertheless drops the locked-memory charge, allowing the
+> same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
 > 
-> This series copies only the referenced bytes. For each old extent, the
-> referenced ranges are collected and laid out in one new allocation, and
-> each file extent is remapped to its own range. Dead bytes are not copied,
-> so they are freed with the old block group.
-
-Patch 4 walks the running transaction to find new refs, which needs the
-tree mod log to be reliable, as in the LOGICAL_INO ioctl.  Even when
-it's working as designed, tree mod log is slow, and consumes increasing
-amounts of memory as long as it exists.  A patch in for-next adds a flag
-to LOGICAL_INO_V2 to allow users to opt out of using the tree mod log.
-
-Using only commit roots avoids all the bugs and most of the performance
-issues associated with using the tree mod log--the missing tree mod log
-sequence in these patches (as Sashiko pointed out), and two pre-existing
-upstream that I know of.
-
-Relocation already handles new reflinks using only the commit roots.
-It runs a loop which picks up new refs that were added during each
-UPDATE_DATA_PTRS pass.  Each pass starts with a commit, so all delayed
-refs in flight are committed, and can then be found in the commit root.
-This repeats until there are no refs left in the commit root.
-
-The transaction handle in patch 4 is still needed, to keep a commit from
-switching the roots during the walk and the leaf scan, but it should not
-be passed to the backref walk.  relocate_block_group() already does this
-for add_data_references() in UPDATE_DATA_PTRS.
-
-New reflinks can only be created from reachable blocks, so any new
-reflinks that appear should consist entirely of reachable blocks that
-were copied in the MOVE_DATA_EXTENTS phase.  Patch 3 already verifies
-that: get_new_location() returns -ENOENT if the range was not copied, and
-the CoW of the leaf aborts the transaction, before the loss of data can
-become permanent.  In theory, that situation will never happen.
-
-In practice, there is a pre-existing bug that should show up when testing
-reflinks and balance, because the locks held by a reflink don't block the
-merge of reloc trees.
-
-Reflinks are the only race between adding refs and balance I know of.
-Snapshot metadata page CoW holds more locks, and it and the other cases
-read the item and add the refs in a single transaction, or run during
-log tree replay at mount.
-
-btrfs_clone() copies a file extent item, and adds the new reference in a
-transaction started later.  If relocation merges the reloc tree in
-between, the last reference of the extent X is gone before the reflink
-adds its own:
-
-            Reflink                 |            Relocation
-------------------------------------+--------------------------------------
-btrfs_clone()                       |
-|- btrfs_search_slot()              |
-|- read_extent_buffer()             |
-|  Item points to extent X          |
-|- btrfs_release_path()             |
-|  No reference on X, no            |
-|  transaction handle               |
-|                                   | relocate_block_group()
-|                                   | |- merge_reloc_roots()
-|                                   | |  \- merge_reloc_root()
-|                                   | |     |- replace_path()
-|                                   | |     |  Source leaf replaced, the
-|                                   | |     |  old leaf pointing to X is
-|                                   | |     |  now in the reloc tree
-|                                   | |     |
-|                                   | |     \- invalidate_extent_cache()
-|                                   | |        Source range is not
-|                                   | |        locked, doesn't wait
-|                                   | |
-|                                   | |- btrfs_commit_current_transaction()
-|                                   | \- clean_dirty_subvols()
-|                                   |    \- btrfs_drop_snapshot()
-|                                   |       Reloc tree dropped, and the
-|                                   |       last reference of X with it
-|                                   |
-\- btrfs_replace_file_extents()     |
-   \- btrfs_insert_replace_extent() |
-      \- btrfs_inc_extent_ref()     |
-         X no longer exists.        |
-         Too late.                  |
-
-The reflink holds the i_mmap_lock of the source inode, but that only
-stops replace_file_extents(), not replace_path().
-
-Before commit 5d6f0e9890ed ("btrfs: stop locking the source extent range
-during reflink"), invalidate_extent_cache() waited for the source range.
-
-> Patches 2-6 support this change: a helper that preallocates one allocation
-> for several file extents, NOCOW writeback into relocation extents, a scan
-> of the running transaction for references, a retry for references that
-> survive the update stage, and a group length derived from its members.
+> Move private-state and locked-memory accounting cleanup to inode eviction,
+> after truncating the page cache. Keep secretmem_users active over the same
+> lifetime so the hibernation guard covers retained secret pages.
 > 
-> Testing
+> Initialize private state after creating the secure inode. The filesystem
+> root and an inode evicted before state attachment have no private state,
+> so skip private cleanup in those cases. Once state is attached, iput()
+> handles file-creation failures and releases the user reference on eviction.
 > 
-> Measured in QEMU guests, one run per kernel. Base is f2805cb. Series is
-> this six-patch series. Every run passed btrfs check. Timings are not
-> reported, because they varied more between runs than between kernels.
-> 
-> - Holes: a 64 MiB extent with 16 dead 1 MiB holes, then a balance. Data
->   used 80 MiB -> 64 MiB (base -> series). Extents stay at 33.
-> - Random overwrites: a 256 MiB file with 600 random 4 KiB overwrites, then
->   a balance. Data used 258.32 MiB -> 258.32 MiB (base) and 258.32 MiB ->
->   256.00 MiB (series).
-> - Read: a 64 MiB file written as 32 2 MiB chunks with 1 MiB overwritten in
->   the middle of each, then a direct sequential read. Device read requests
->   136 -> 136 (base) and 136 -> 134 (series).
+> Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
+> Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-Test cases for compression and reflinks would be good too.
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+> ---
+>  mm/secretmem.c | 30 +++++++++++++++++-------------
+>  1 file changed, 17 insertions(+), 13 deletions(-)
+
+-- 
+Sincerely yours,
+Mike.
