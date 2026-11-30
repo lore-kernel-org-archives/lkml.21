@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064647;
-	b=d7L2/Pbc1/qpfwoygv3ydSgcmL75snnn5koyrvt3sR7zQwA951crCra/kaYNhQ+7oqqf
-	 Tsh+Jo0mSXFSHE1ntWa6D073f+c+lesDJPX1KreJ17CN+nJgvE1wx7M9kWhuXAededjIz
-	 h6xOgLVSKe/rDICTMohLPQwUJS1V4oM6Fn5lvLIaCnkrtd6Y600GlWy+iUefmv5hwbOqQ
-	 4/0I7XbzCIGCrlgF9616df8yWwKYlORkboBOFYlsv033uO3OMx8dIxIgXVUxMhsAmDFg0
-	 gjBZaO2H4QpbFZ0Dd2gjYImoQmmXuU9fyWwhWzXY6We2l+iZbsTPqyP7GwSp7+BxXmA==
+	t=1796064661;
+	b=NGKfIEw29fCzTCmBoFJ22qjMaJKgrbl/Bd/HxkT2rLYcIic7SZnBlYlOQdsQtQmiabah
+	 1Um8isWaeiMYR74EisLWcZ636qU1VLZPSMt9UB5ohbiaak8tRwpE1IxHWDpUqi7/J8X0e
+	 x6P5JsvqaPGDzMEuoYiHEfSc+p2N+hcd/1yqU1XYwlFzAtRF9ZgFQr5/U2B1mz+lHnFN1
+	 ErqsIpPyMU11FYRVrEbyMx0ZMlUHV3VMAY5wziScPXjsZuWeiLvmJFSctrOlBHRBWDR4C
+	 2l62hU62b1UdaRnez9x3BiCOWh82eU8DO31YQvPg2x+1f4Fz5HadSqDyNXMTCIGaafQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064647;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=/kgRXYg3AOFMWRJBY35dJoi7Y4pcYJTYLPwDI3j306E=;
-	b=vg66bZ3aO5s1M7WKiC1DQmA/fgV9IoMt+6WCmO4pcvWh7cVahwEsVMLmemvSvpNvMZm+
-	 Qiy73HRo6q9bpjNerq0/kVTCcGRPvTPz8OfAMvJ7Dv+TKaejDdhO5Ds3+lhD8INOzG3ve
-	 v+HgViHD9DpWJwknGhJdxg8auj0H9T4uRfrscYvJCUNvIY6LJTqMMXivVyPeCG2ttgr4y
-	 Un7GUHyQHNhu1g/ifC14d7YfKNlXF235OdKak3a1YjNLUPxF+RoF+25TfXJbY+pUwz/oB
-	 xK5d3GLOCfZLEGPbjlvYPugge94ArK2hlf8Oda7X+v8e2UqPcR22U9fz3gMxBrEqijA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064661;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PDKoWPMqYMF4SLxG0qO3gEpF2YAETWlxYbzOcGHOrK4=;
+	b=VbsA4UBuPGwpd1ydraDYi0/MXcTs7vkeWY03E2oMyHtWhytLboXScRfPlObVd1m8rDKw
+	 q1ZaYYngCwq/QcOFCAvSsxDHkSlF48pQjAFDRVo+i0XUjASy9udcXIct4aHrMrq0/6aFi
+	 pJPZe35r9USB+Al7jMaSS3zMMUMdKuCu9lQcnEWyx+T7lCHPPf++hOC0spjNgDsOvS/be
+	 rcEaAF4ZAtX3q2iJ3BqeYEI/4zTFkwRMXYLWkCO531SSALqNejR0RIPINRg0Idai7uaHT
+	 mXsic9pHANOWcOzzWTQXyI2dwR9F9M6c5mQgY8CBLjcpaqMSeZfOlScpIAtUSePx0fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=XjQ3j4yO;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mONjiSw5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E431B606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E431B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CF3606A327;
+	Mon, 30 Nov 2026 18:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=XjQ3j4yO
-Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D20DA80B77;
-	Mon, 30 Nov 2026 18:50:40 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id D77A935;
-	Mon, 30 Nov 2026 18:50:28 +0000 (UTC)
-Date: Mon, 30 Nov 2026 13:50:27 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Andy
- Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Josh Poimboeuf
- <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Arnd Bergmann
- <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>, "Paul E.
- McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>, Ard
- Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
- "David S. Miller" <davem@davemloft.net>, Neeraj Upadhyay
- <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
- Triplett <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
- Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Mel Gorman <mgorman@suse.de>, Andrew
- Morton <akpm@linux-foundation.org>, Masahiro Yamada <masahiroy@kernel.org>,
- Han Shen <shenhan@google.com>, Rik van Riel <riel@surriel.com>, Jann Horn
- <jannh@google.com>, Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov
- <oleg@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Clark Williams
- <williams@redhat.com>, Tomas Glozar <tglozar@redhat.com>, Yair Podemsky
- <ypodemsk@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner
- <dwagner@suse.de>, Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde
- <sshegde@linux.ibm.com>, Dan Beimborn <Dan.Beimborn@qube-rt.com>, Pak Hung
- Vincent Chiu <pak-hung.chiu@qube-rt.com>
-Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
-Message-ID: <20261130135027.364e6272@gandalf.local.home>
-In-Reply-To: <75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
-	<bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
-	<20261130124446.72136a89@gandalf.local.home>
-	<75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mONjiSw5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94FCE1F00924;
+	Mon, 30 Nov 2026 18:50:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796064660;
+	bh=PDKoWPMqYMF4SLxG0qO3gEpF2YAETWlxYbzOcGHOrK4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mONjiSw5rvmC/kUSFH+KoxPHuge16bhq99sRN/hSSUgu4oF9Q4/OEY8/SxqEAx2m5
+	 3dHGM34KnnCwk4+O5YBQG/zMU2/At4aNEbOOdHIwgJroyjTJr/HKbnnQNzsBLEfh3m
+	 FkCBov6/A1R0Ef345B4/hZdRVTHVLqKTevPLLAmnH9KfH0zrWjtYmJdKoWO+S5A6wF
+	 cQ8ooMEHxCdzN46UkXyD8P0ggatEmVYBWm3u+ePy5jyd8RtXJj0/RsGfjZpGJEsKX1
+	 12eI2mS82ZW+D2cmEu3t8UkvSLwnCiej9Yf7b7tfR9Pmve2PNqxIWU3NbF1MwWTfgr
+	 Ua08CGBNjg8Zg==
+Date: Mon, 30 Nov 2026 18:50:55 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	linux@analog.com
+Subject: Re: [PATCH 12/16] dt-bindings: iio: frequency: Add AD9523-1
+Message-ID: <20261130-vindicate-sitter-469f8822d728@spud>
+References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
+ <20261130-iio-ad9523-fw-v1-12-9aee15b7a7a2@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,73 +63,394 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: D77A935
-X-Stat-Signature: arm53q5ycqzjq8657e6qzfqff7q4spc8
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+89cbd1kgRS+Jg2+yp4VqrVlSDAalVIRw=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=/kgRXYg3AOFMWRJBY35dJoi7Y4pcYJTYLPwDI3j306E=; b=XjQ3j4yOa0zNxnymsfb+pN5aA6u6tk8QuejYWkpP10jsRxPuyojbg1FeUtOsfU16zYxGouuj6Iaic/RQFLyMmRscriK2I1c/gYAyfZzlTl1rw7GG93g7VisIoBm0CzXkkkPsEnlAPBym6GwqCj3JCbOK3s3hQ88pNfI25PObihU=
-X-HE-Tag: 1796064628-568861
-X-HE-Meta: U2FsdGVkX1+kpuQENq+wEEso7Xy8JOy+BZLHFkT7WLYRlZub0vAX62CHX5iYNpoDZZY/ltUvdWsdz6nSIGLwPbiyNV/rlRZ35epKEIxzI7GDLp458sDfeVfrQDkvA/HO4dLnwPYaRIJxj8x2zVmBvDWvAggBUZB+Xf0N9ynz77JqLARguX6u6b3ixCxWAhBCdOCHrBBUgQ7wY8h57Kg9a5+PwdydRSzIOrH6oxZlRx2wJi/O33zKRtf1U8PH4PySHxEHKIOLhPHyMPHbXDQdBAYuLkJ9cGXDkxu1IjiEdbkzbCdcDf/sPe8arypA++1PAasEQbl/4Ai5iERjLkcWijkTgc9c9Yj9WvSNI1NJBMJwmf1sB0UEvqJU9bmsXbJ4ZNVij7ZS+PoZQVqT9MEs5w==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="1qQpxOhTo8tqH5ku"
+Content-Disposition: inline
+In-Reply-To: <20261130-iio-ad9523-fw-v1-12-9aee15b7a7a2@analog.com>
 
-On Mon, 30 Nov 2026 09:55:32 -0800
-Dave Hansen <dave.hansen@intel.com> wrote:
+--1qQpxOhTo8tqH5ku
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> On 11/30/26 09:44, Steven Rostedt wrote:
-> > On Mon, 30 Nov 2026 09:31:55 -0800  Dave Hansen <dave.hansen@intel.com> wrote:  
-> >> On 11/27/26 12:12, Valentin Schneider wrote:  
-> >>> So yeah, thoughts welcome here!    
-> >> My first thought is that it's not worth it. Want to skip text patching
-> >> IPIs? Get a Meltdown-free CPU.  
-> > Hmm, how does that help?  
-> 
-> I honestly don't mean to be dismissive about it. There are natural
-> limits to how far we're willing to push the kernel to achieve a given
-> goal. Think of the 4G/4G kernel patches [1] for example.
-> 
-> There were two ways to get 64GB of RAM on x86 in those days: Run the
-> 4G/4G patches or get an x86_64 CPU. The upstream kernel path was "get an
-> x86_64 CPU".
-> 
-> So, how do we avoid text_poke() IPIs? There are two paths I see:
-> 
-> A. Get a Meltdown-free CPU.
->    Pro: Simpler kernel maintenance forever
->    Con: Lots of otherwise-fine CPUs can't avoid the IPIs
+On Mon, Nov 30, 2026 at 05:37:10PM +0000, Nuno S=E1 wrote:
+> Document the Analog Devices AD9523-1 jitter cleaner and clock generator.
+>=20
+> Only single loop operation is described for now, with PLL1 bypassed and
+> the VCXO on OSC_IN directly feeding PLL2. This is how the known boards
+> use it. REFA/REFB and the PLL1 properties can be added later without
+> breaking anything, as a missing reference clock keeps meaning that PLL1
+> is bypassed.
+>=20
+> The PLL2 frequency plan is described by the M1 (and optionally M2)
+> output frequency, which also sets the VCO frequency. Like for other
+> PLLs, the reference divider and doubler can be given as they affect the
+> PFD frequency, and with it the loop filter design. The charge pump
+> current and the loop filter components are given in physical units.
+>=20
+> Signed-off-by: Nuno S=E1 <nuno.sa@analog.com>
+> ---
+>  .../bindings/iio/frequency/adi,ad9523-1.yaml       | 289 +++++++++++++++=
+++++++
+>  MAINTAINERS                                        |   1 +
+>  2 files changed, 290 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1=
+=2Eyaml b/Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1.yaml
+> new file mode 100644
+> index 000000000000..e0f328866859
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1.yaml
+> @@ -0,0 +1,289 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/frequency/adi,ad9523-1.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Analog Devices AD9523-1 low jitter clock generator
+> +
+> +maintainers:
+> +  - Michael Hennerich <michael.hennerich@analog.com>
+> +  - Nuno S=E1 <nuno.sa@analog.com>
+> +
+> +description:
+> +  Jitter cleaner and clock generator with 14 differential (or up to 29 L=
+VCMOS)
+> +  outputs. It has two cascaded PLLs. PLL1 cleans up a reference on REFA/=
+REFB
+> +  using an external VCXO on OSC_IN, and PLL2 multiplies the OSC_IN clock=
+ up to
+> +  the VCO frequency. The VCO output goes through the M1 and M2 dividers =
+to the
+> +  output channels, each with its own divider.
+> +
+> +  Only single loop operation is described for now, with PLL1 bypassed an=
+d the
+> +  VCXO on OSC_IN directly feeding PLL2.
+> +
+> +  https://www.analog.com/media/en/technical-documentation/data-sheets/AD=
+9523-1.pdf
+> +
+> +properties:
+> +  compatible:
+> +    const: adi,ad9523-1
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  spi-max-frequency:
+> +    maximum: 25000000
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 0
+> +
+> +  clocks:
+> +    items:
+> +      - description: VCXO connected to OSC_IN.
+> +
+> +  clock-names:
+> +    items:
+> +      - const: oscin
+> +
+> +  "#clock-cells":
+> +    const: 1
+> +
+> +  clock-output-names:
+> +    minItems: 1
+> +    maxItems: 14
+> +
+> +  vdd3-pll-supply:
+> +    description: 3.3 V supply for PLL1 and PLL2 (VDD3_PLL).
+> +
+> +  vdd3-vco-supply:
+> +    description: 3.3 V supply for the VCO and VCO divider M1 (VDD3_VCO).
+> +
+> +  vdd3-ref-supply:
+> +    description:
+> +      3.3 V supply for the output drivers reference and VCO divider M2
+> +      (VDD3_REF).
+> +
+> +  vdd3-out-supply:
+> +    description: 3.3 V supply for the output drivers (VDD3_OUT[x:y]).
+> +
+> +  vdd18-out-supply:
+> +    description: 1.8 V supply for the output dividers (VDD1.8_OUT[x:y]).
+> +
+> +  powerdown-gpios:
+> +    description: GPIO connected to the active low PD pin.
+> +    maxItems: 1
+> +
+> +  reset-gpios:
+> +    description: GPIO connected to the active low RESET pin.
+> +    maxItems: 1
+> +
+> +  sync-gpios:
+> +    description: GPIO connected to the active low SYNC pin.
+> +    maxItems: 1
+> +
+> +  adi,oscin-mode:
+> +    description:
+> +      How the OSC_IN receiver is used. In single-ended mode, either the
+> +      positive (OSC_IN) or the negative (OSC_IN complement) pin is used.
+> +    enum: [single-ended-positive, single-ended-negative, differential]
+> +    default: single-ended-positive
+> +
+> +  adi,pll2-charge-pump-current-nanoamp:
+> +    description:
+> +      PLL2 charge pump current, in steps of 3.5 uA. This value depends o=
+n the
+> +      PLL2 loop filter design.
+> +    minimum: 3500
+> +    maximum: 892500
+> +
 
-I guess my question is why does a Meltdown-free CPU not need the IPIs?
+> +  adi,pll2-m1-frequency-hz:
+> +    description:
+> +      Output frequency of the VCO divider M1, which feeds all output cha=
+nnels.
+> +      M1 divides the VCO frequency (2940 MHz to 3100 MHz) by 3, 4 or 5, =
+so the
+> +      valid ranges are 588 MHz to 620 MHz, 735 MHz to 775 MHz and 980 MH=
+z to
+> +      1033.33 MHz. It sets the frequencies the outputs can provide and,
+> +      together with the PFD frequency, the PLL2 feedback divider the loop
+> +      filter is designed for.
+> +    minimum: 588000000
+> +    maximum: 1033333333
+> +
+> +  adi,pll2-m2-frequency-hz:
+> +    description:
+> +      Output frequency of the VCO divider M2, which can feed output chan=
+nels 4
+> +      to 9. The VCO frequency divided by this value must be 3, 4 or 5. I=
+f not
+> +      present, the M2 divider is powered down.
+> +    minimum: 588000000
+> +    maximum: 1033333333
 
-Text poke changes the running kernel text. To do so, it must synchronize
-*all* CPUs. It's needed because of required memory barrier that all CPUs
-must perform.
+I note that these properties are exceptional in that they don't have a
+comment noting that they depend on hardware characteristics of the
+board.
+Why are these not computable?
 
-In order to convert a nop into a jump, the patching CPU will create a new
-page table over the text page that needs to be udpated. It then inserts a
-breakpoint at the beginning instruction. In order to make sure all CPUs see
-that breakpoint, it issues an IPI to all CPUS to force memory barriers. It
-then updates the rest of the instruction and issues another set of IPIs to
-force all CPUs to see the new update. It then replaces the breakpoint with
-the jump op code and now all CPUs see a jump and not a nop.
+Cheers,
+Conor.
 
-Of course a CPU running in user space under NO_HZ doesn't need the IPI as
-it's not executing kernel code. Which is the point of this patch series.
+> +
+> +  adi,pll2-reference-div-factor:
+> +    description:
+> +      PLL2 reference divider (R2). Together with the reference doubler, =
+it
+> +      sets the PLL2 PFD frequency, which must not exceed 259 MHz. The VCO
+> +      frequency must be an integer multiple N of the PFD frequency, wher=
+e the
+> +      feedback divider supports N =3D 12, 16 to 17, 20 to 22, 24 to 26 a=
+nd 28 to
+> +      255. As it affects the PFD frequency, this value depends on the PL=
+L2
+> +      loop filter design.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    minimum: 1
+> +    maximum: 31
+> +    default: 1
+> +
+> +  adi,pll2-reference-doubler-enable:
+> +    description:
+> +      Enable the frequency doubler at the PLL2 input. As it affects the =
+PFD
+> +      frequency, this value depends on the PLL2 loop filter design.
+> +    type: boolean
+> +
+> +  adi,pll2-loop-filter-rzero-ohms:
+> +    description:
+> +      Internal PLL2 loop filter zero resistor (RZERO). The PLL2 loop fil=
+ter is
+> +      made of these internal components and an external capacitor on the
+> +      board, and together with the charge pump current they set the loop
+> +      bandwidth and phase margin. So their values come from the loop fil=
+ter
+> +      design of the board. 0 bypasses the internal resistor, which requi=
+res an
+> +      external series zero resistor.
+> +    enum: [0, 1850, 2000, 2100, 2250, 2500, 2750, 3000, 3250]
+> +    default: 3250
+> +
+> +  adi,pll2-loop-filter-rpole2-ohms:
+> +    description:
+> +      Internal PLL2 loop filter pole 2 resistor (RPOLE2). Like the other=
+ loop
+> +      filter components, its value depends on the loop filter design.
+> +    enum: [225, 300, 450, 900]
+> +    default: 900
+> +
+> +  adi,pll2-loop-filter-cpole1-picofarads:
+> +    description:
+> +      Internal PLL2 loop filter pole 1 capacitor (CPOLE1). Like the othe=
+r loop
+> +      filter components, its value depends on the loop filter design.
+> +    enum: [0, 8, 16, 24, 32, 40, 48]
+> +    default: 0
+> +
+> +patternProperties:
+> +  "^channel@([0-9]|1[0-3])$":
+> +    type: object
+> +    description: Output channel.
+> +
+> +    properties:
+> +      reg:
+> +        description: Output channel number.
+> +        maximum: 13
+> +
+> +      label: true
+> +
+> +      adi,driver-mode:
+> +        description:
+> +          Output driver mode. The CMOS modes are named cmos-<pos>-<neg>,=
+ where
+> +          each pin is either true or complement phase relative to the di=
+vider
+> +          output, or high-Z.
+> +        enum:
+> +          - lvpecl-8ma
+> +          - lvds-3.5ma
+> +          - lvds-7ma
+> +          - hstl0-16ma
+> +          - hstl1-8ma
+> +          - cmos-true-true
+> +          - cmos-true-complement
+> +          - cmos-true-hiz
+> +          - cmos-hiz-true
+> +          - cmos-hiz-hiz
+> +          - cmos-complement-complement
+> +          - cmos-complement-true
+> +          - cmos-complement-hiz
+> +          - cmos-hiz-complement
+> +
+> +      adi,divider-output-invert-enable:
+> +        description: Invert the polarity of the channel output.
+> +        type: boolean
+> +
+> +      always-on:
+> +        description: Keep the output running even if no consumer uses it.
+> +        type: boolean
+> +
+> +    required:
+> +      - reg
+> +      - adi,driver-mode
+> +
+> +    additionalProperties: false
+> +
+> +dependencies:
+> +  clock-output-names: [ "#clock-cells" ]
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - vdd3-pll-supply
+> +  - vdd3-vco-supply
+> +  - vdd3-ref-supply
+> +  - vdd3-out-supply
+> +  - vdd18-out-supply
+> +  - adi,pll2-charge-pump-current-nanoamp
+> +  - adi,pll2-m1-frequency-hz
+> +
+> +allOf:
+> +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +  - if:
+> +      not:
+> +        required:
+> +          - "#clock-cells"
+> +    then:
+> +      patternProperties:
+> +        "^channel@([0-9]|1[0-3])$":
+> +          properties:
+> +            always-on: false
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    spi {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        clock-controller@0 {
+> +            compatible =3D "adi,ad9523-1";
+> +            reg =3D <0>;
+> +            spi-max-frequency =3D <10000000>;
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +            #clock-cells =3D <1>;
+> +
+> +            clocks =3D <&vcxo>;
+> +            clock-names =3D "oscin";
+> +
+> +            vdd3-pll-supply =3D <&vdd3>;
+> +            vdd3-vco-supply =3D <&vdd3>;
+> +            vdd3-ref-supply =3D <&vdd3>;
+> +            vdd3-out-supply =3D <&vdd3>;
+> +            vdd18-out-supply =3D <&vdd18>;
+> +
+> +            powerdown-gpios =3D <&gpio 93 GPIO_ACTIVE_LOW>;
+> +            reset-gpios =3D <&gpio 91 GPIO_ACTIVE_LOW>;
+> +            sync-gpios =3D <&gpio 92 GPIO_ACTIVE_LOW>;
+> +
+> +            adi,oscin-mode =3D "differential";
+> +            adi,pll2-charge-pump-current-nanoamp =3D <413000>;
+> +            adi,pll2-m1-frequency-hz =3D <1000000000>;
+> +            adi,pll2-loop-filter-rzero-ohms =3D <1850>;
+> +            adi,pll2-loop-filter-rpole2-ohms =3D <900>;
+> +            adi,pll2-loop-filter-cpole1-picofarads =3D <16>;
+> +
+> +            channel@1 {
+> +                reg =3D <1>;
+> +                label =3D "dac-clk";
+> +                adi,driver-mode =3D "lvds-7ma";
+> +            };
+> +
+> +            channel@5 {
+> +                reg =3D <5>;
+> +                label =3D "fpga-clk";
+> +                adi,driver-mode =3D "lvds-7ma";
+> +                always-on;
+> +            };
+> +        };
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d747e10ef125..3edb552c50ea 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1765,6 +1765,7 @@ L:	linux@analog.com
+>  L:	linux-iio@vger.kernel.org
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+> +F:	Documentation/devicetree/bindings/iio/frequency/adi,ad9523-1.yaml
+>  F:	drivers/iio/frequency/ad9523.c
+> =20
+>  ANALOG DEVICES INC AD9739a DRIVER
+>=20
+> --=20
+> 2.56.0
+>=20
 
+--1qQpxOhTo8tqH5ku
+Content-Type: application/pgp-signature; name=signature.asc
 
-> B. Merge something like this series
->    Pro: Old CPUs are free of text_poke() IPIs
->    Con: A harder to maintain kernel forever
-> 
-> So, how does it help to just throw out all the old CPUs? It makes
-> maintaining this chunk of the kernel easier forever.
-> 
-> 1. https://lwn.net/Articles/39283/
+-----BEGIN PGP SIGNATURE-----
 
-I haven't looked at the entire patch set yet, and I'm guessing there's ugly
-logic to handle old Meltdown CPUs. I'm fine if we only make this feature
-available for kernels without the meltdown mitigation. My point was that
-even with a Meltdown-free CPU we still need IPIs.
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw3FjwAKCRB4tDGHoIJi
+0krwAP9p2L/d379Df0HqoWtpH/idNpymSDhPovYiC6dXSapnswEA+l0boEeQA/9i
+NLZ1Chly+yiYNzSxaJmgquNuqKC0Iww=
+=KjOC
+-----END PGP SIGNATURE-----
 
-
--- Steve
+--1qQpxOhTo8tqH5ku--
