@@ -1,92 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016974;
-	b=QoxIDssVWpX57Lk3ujVP1+cNH8kTVmGcBToiXFRqkPNsZfCc+8n4jgdXZasqfWUw8Nre
-	 7XXeehV4GdKoQstefHncqbBb0JjF+ozsEQDS2hF5WqMroh/Nhs4nTNds+j9HqUUGDdQud
-	 2pIrvH61o9bYFu3tsPyrXCcRD0JPXW42U6ZLPq4oYsqVudjCzqcpIxtOn0bb36DJXiCb/
-	 Fndx/f9XbhQoWiNWGoIFddQFfgRvFrH2XKjvWA80jKI6GMnl9CG90FHpRDzsjGaprN3NR
-	 1Ar7EbReP8wMH2dkUkfy9iqguH0xyo8++sylba9fSeZlyvBPnuho315BQeccXqQmqOw==
+	t=1796017166;
+	b=cnHPdehToHuAIJKcKG4aNTLqZyPjk4LmOTA6C0ew+0/SbuL4rBK9VYJ8amHB1Rx3zp3t
+	 X78lpZ23tts/efFLEjQaK8tu+pKcNBxFHhV65DfJTmAs9hKfM30zpxc338RFf3aXb9OOT
+	 XMjmAJ09I5KD7vbm/JJM0BtLygsyyxV+Il62McArQ3iIfjInmt2yFeLzxFxobBZ2MzdgX
+	 3bDD+TEqw/fQoVmu2miXZ+d4ItZgS/4H1rtKNzVOUIZ6NDPJe+AeO/jJrm5Kl+WUGHr0h
+	 oPAaLY6p2Cev8kL+9l0mkjmbGPG7QBz8HGP+sd1hYU+hxIEAgny1g3PgsLtEZ4J2rtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=;
-	b=T7NvZoaSzmjO15+cggysQMY4N9fYR1V8l9eRrRCIp9nnGxMlhFWqBGAy95qGb69ri/fn
-	 HTM8ba2l5YkolEV6MDqDXMQ6BSpR/KgPCFjvAns3ig1nTQdssl/LwxC9kmaIrSdQNY/pH
-	 4NWexVSzf2nBxzmnX7kPHDsWFDIMXHNCF6Q+PSBQnBaYhJctSa2OwgE3IYIvormiJ1CHp
-	 z3wp14XPGbsDC6Ul1T0r52s1x98mwoxdKpD+LtKBXBmb+sc+xw6mwgj9mYF+RKygr4mjj
-	 6SIKamdpqENVyquYM//QcaKtA2wQJlO+HurUeJZPTDkcL740AupfNgO337IiEWYH1UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017166;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=yyQG9k2x0URHT3Ved+2ef5QSDD41LbE68RVhyY/Nm8c=;
+	b=bMk5R0bKKv4MQtUMercl9SBqHN8IF0NnzetDUFtUM81Ez6f6TWLvbJ0+1I8v/IseeAMl
+	 qiSUryNDurUrR5q2IuUCo00pDno1vDDdCTzXksKYHpFEhewjXKOvlTog8EbQeaQPzaQ9d
+	 v6CiSHkKsLquTdl3pjQ3Sb7xWMHZdA/SlJ2jQp3Pmp5LY447m5tePdvKFsQe9WD1Bfm1Y
+	 ttO6RLU1QAe0WddnWluWLxl49i6a/U5MzGyfCpqkusYNz1HWnZq+LRSsWEHW1rULqbWVx
+	 lN6JRcpl7fExZUibCfvHtd5W2wsLgQVDCeHOGpa4C3Yi4KBPDqvPgVJNFg2kv6MakzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HsAdg0TV;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Hlp90pdZ;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83394606A329;
-	Mon, 30 Nov 2026 05:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83394606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0663606A325;
+	Mon, 30 Nov 2026 05:39:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0663606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HsAdg0TV
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 4A2CD4B6BF;
-	Mon, 30 Nov 2026 16:36:06 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016966;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=;
-	b=HsAdg0TVIERIAGtKoT8WQYGZ2pgaVuTEUQb0sgw8r2lyd/cf/sVN0FmWIsvEOaCDdKEI8r
-	Dxd7E2bzFXS4jC4p4wLo2r8EQ1ppRGUNvOQk1EnUpjgH7NNA1zdKIVPCh/XLA52l285DgS
-	/sIKEJThruhy3c9d4uJerzo5a0ERBZ1xt65/g9sU9u+JzbDcTMxyuHX6h3PulHdEHESN3w
-	QjF6mCSddN799f7awywGbIbxsVUN01yt5ri/6wK09X7i7xykOoj/IR/u5A/JoVHIDNuju3
-	y8CenBy3bMYw6iQXXt4m2GwzEvR2bvMEVRfru3ChDR8y5WxSaLtIEnyHnJGNkw==
-X-GPT-Reason: This email is classified as legitimate. The mailbox
-	alastair@d-silva.org matches the From domain alastair@d-silva.org,
-	and the content describes a specific technical patch for a hardware
-	controller (USB 3.0 on Radxa Cubie A7Z). There are no phishing
-	indicators, no urgency/scare tactics, and the subject line aligns
-	perfectly with the technical body of the message.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Hlp90pdZ
+Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2A50C230;
+	Mon, 30 Nov 2026 06:36:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796017006;
+	bh=6lc3u25qfkxEXgZs+spyhVDRY8166oy4ekXQiNGACEQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Hlp90pdZangZuolYdCLKcCmBp/SQEnqT17UBxn9RczQm7kDTXLpXKcKkRxYY+DcR+
+	 JyusUTTa7UctAWx0EBLFi0lq9KlbAN28QK0K4HA14apRxIp8AQh22EzRuphArkoM0C
+	 7oQ1ws9UhfFiZSGrvlhal415IpxdRSKDNqEtOTTc=
+Date: Mon, 30 Nov 2026 14:39:18 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 14/14] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 3.0
-Date: Mon, 30 Nov 2026 16:34:09 +1100
-Message-ID: <20261130053428.253765-15-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 15/18] media: sony-starvis2: Parameterise exposure min
+ and step
+Message-ID: <20261130053918.GG4286@killaraus.ideasonboard.com>
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-15-b33a1332fdfc@raspberrypi.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,149 +69,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261029-media-starvis2-v7-15-b33a1332fdfc@raspberrypi.com>
 
-Enable the DWC3 controller, USB2 PHY, combophy0 orientation switch, and
-ET7304Y Type-C controller on the Radxa Cubie A7Z. Add the PL2-controlled
-5V Type-C VBUS regulator and wire combophy0 to CLDO5.
+On Thu, Oct 29, 2026 at 02:18:36PM +0000, Dave Stevenson wrote:
+> All the Starvis2 sensors supported to this point have specified
+> the range for the SHR (exposure) register as being 4 to
+> (number of line per frame -1).
+> 
+> Newer sensors are deviating from that, so parameterise
+> these into the sensor variant, replacing STARVIS2_EXPOSURE_MIN,
+> STARVIS2_EXPOSURE_STEP, and STARVIS2_SHR_MIN.
+> 
+> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> ---
+>  drivers/media/i2c/sony-starvis2.c | 37 ++++++++++++++++++++++++++-----------
+>  1 file changed, 26 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> index e64d943369b1..15d5a066a556 100644
+> --- a/drivers/media/i2c/sony-starvis2.c
+> +++ b/drivers/media/i2c/sony-starvis2.c
+> @@ -68,11 +68,8 @@
+>  
+>  /* SHR internal */
+>  #define STARVIS2_REG_SHR		CCI_REG24_LE(0x3050)
+> -#define STARVIS2_SHR_MIN		4
+>  
+>  /* Exposure control */
+> -#define STARVIS2_EXPOSURE_MIN		1
+> -#define STARVIS2_EXPOSURE_STEP		1
+>  #define STARVIS2_EXPOSURE_DEFAULT	1000
+>  
+>  /*
+> @@ -641,6 +638,9 @@ struct starvis2_variant {
+>  	unsigned int vmax_default;
+>  	const u16 *hmax_min_link_freq;
+>  	u16 hmax_min_pixel_array;
+> +	unsigned int exposure_min;
+> +	unsigned int exposure_step;
+> +	unsigned int shr_min;
+>  };
+>  
+>  static const struct starvis2_variant imx678_variant_def = {
+> @@ -668,6 +668,9 @@ static const struct starvis2_variant imx678_variant_def = {
+>  	.vmax_default = 2250,
+>  	.hmax_min_link_freq = imx678_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 550,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  static const struct cci_reg_sequence imx662_common_regs[] = {
+> @@ -798,6 +801,9 @@ static const struct starvis2_variant imx662_variant_def = {
+>  	.vmax_default = 1136,
+>  	.hmax_min_link_freq = imx662_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 990,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  static const struct cci_reg_sequence imx675_common_regs[] = {
+> @@ -985,6 +991,9 @@ static const struct starvis2_variant imx675_variant_def = {
+>  	.vmax_default = 2024,
+>  	.hmax_min_link_freq = imx675_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 528,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  static const struct cci_reg_sequence imx832_common_regs[] = {
+> @@ -1078,6 +1087,9 @@ static const struct starvis2_variant imx832_variant_def = {
+>  	.vmax_default = 1136,
+>  	.hmax_min_link_freq = imx832_min_hmax_2lane,
+>  	.hmax_min_pixel_array = 990,
+> +	.exposure_min = 1,
+> +	.exposure_step = 1,
+> +	.shr_min = 4,
+>  };
+>  
+>  struct starvis2_model_info {
+> @@ -1249,12 +1261,15 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  		starvis2->vmax = format->height + ctrl->val;
+>  
+>  		current_exposure = clamp_t(u32, current_exposure,
+> -					   STARVIS2_EXPOSURE_MIN,
+> -					   starvis2->vmax - STARVIS2_SHR_MIN);
+> +					   starvis2->variant->exposure_min,
+> +					   starvis2->vmax -
+> +						starvis2->variant->shr_min);
+>  		ret = __v4l2_ctrl_modify_range(starvis2->exposure,
+> -					       STARVIS2_EXPOSURE_MIN,
+> -					       starvis2->vmax - STARVIS2_SHR_MIN,
+> -					       1, current_exposure);
+> +					       starvis2->variant->exposure_min,
+> +					       starvis2->vmax -
+> +						starvis2->variant->shr_min,
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
+Wrong indentation.
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..cbe231de2423 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -5,7 +5,9 @@
- #include "sun60i-a733.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/leds/common.h>
-+#include <dt-bindings/usb/pd.h>
- 
- / {
- 	model = "Radxa Cubie A7Z";
-@@ -60,6 +62,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
- 
-+	reg_vbus_typec: regulator-vbus-typec {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vbus-typec";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
-+
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +82,18 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
- };
- 
-+&combophy0 {
-+	phy-supply = <&reg_cldo5>;
-+	orientation-switch;
-+	status = "okay";
-+
-+	port {
-+		combophy0_typec_ss: endpoint {
-+			remote-endpoint = <&typec_con_ss>;
-+		};
-+	};
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -102,6 +126,19 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&dwc3 {
-+	dr_mode = "otg";
-+	usb-role-switch;
-+	role-switch-default-mode = "host";
-+	status = "okay";
-+
-+	port {
-+		dwc3_typec_hs: endpoint {
-+			remote-endpoint = <&typec_con_hs>;
-+		};
-+	};
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -328,6 +365,50 @@ reg_swout2: swout2 {
- 	};
- };
- 
-+&r_i2c1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c1_pl_pins>;
-+	status = "okay";
-+
-+	typec-portc@4e {
-+		compatible = "etekmicro,et7304", "richtek,rt1715";
-+		reg = <0x4e>;
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <0 3 IRQ_TYPE_LEVEL_LOW>; /* PL3 */
-+		vbus-supply = <&reg_vbus_typec>;
-+
-+		connector {
-+			compatible = "usb-c-connector";
-+			label = "USB-C";
-+			data-role = "dual";
-+			power-role = "source";
-+			source-pdos = <PDO_FIXED(5000, 1500,
-+						 PDO_FIXED_USB_COMM | PDO_FIXED_DATA_SWAP)>;
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					typec_con_hs: endpoint {
-+						remote-endpoint = <&dwc3_typec_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					typec_con_ss: endpoint {
-+						remote-endpoint = <&combophy0_typec_ss>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &r_pio {
- 	/*
- 	 * PL powers the PMIC bus itself, so firmware must keep ALDO1 enabled:
-@@ -342,6 +423,10 @@ &rtc {
- 	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
- };
- 
-+&u2phy {
-+	status = "okay";
-+};
-+
- &uart0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&uart0_pb_pins>;
+> +					       starvis2->variant->exposure_step,
+> +					       current_exposure);
+>  		if (ret)
+>  			return ret;
+>  	}
+> @@ -1778,10 +1793,10 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  
+>  	starvis2->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+>  					       V4L2_CID_EXPOSURE,
+> -					       STARVIS2_EXPOSURE_MIN,
+> +					       starvis2->variant->exposure_min,
+>  					       starvis2->variant->vmax_default -
+> -					       STARVIS2_SHR_MIN,
+> -					       STARVIS2_EXPOSURE_STEP,
+> +						starvis2->variant->shr_min,
+
+Same.
+
+> +					       starvis2->variant->exposure_step,
+>  					       STARVIS2_EXPOSURE_DEFAULT);
+>  
+>  	v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
+
 -- 
-2.53.0
+Regards,
 
+Laurent Pinchart
