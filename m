@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010620;
-	b=sMDwZXj5KOt3hI74Ynskk7gHHd4UQMF3WDHRxCtubGCa4LxcXPj9RVspDIYf+CZcaaF2
-	 Dl+5TP5yqX5Sg5yA16g+lAoVzmwIrwMrYJ5yFfgz5ROyWKEnn1tMqspz3yUKcwQVczjHy
-	 V8cRDEyy/G6DnFoVvdz4KG6YfUQkUn8n1IvsHItTHNq3DyxpsEIks4KLMZ1fN/1yCcud1
-	 jl5PXxOpbDCgL8132TYXriTJo4gU+9AY2WV5dGuOW/9NHxAjb51arhFtYjK3TDSUF62Rw
-	 1SR0iR35TS9QlgamvrHcpUTTaGMpyUFU1kGlPra0GYyAasI1LqtI7VA8tlzJgTXm2Zg==
+	t=1796010635;
+	b=JDOTlcf29VlrmG+WSu3WdIYaUwuJkevqbCtN37iHPqwIML+0I1SoSx06n0sFqHliJXPs
+	 Dx/k+SKHrEalk8WVMi20s4jrCCJl1JkhrcNHBwQt9v2aBpAF+gePxIxZQNRQK6PZ1ZldE
+	 ctxqkddzjA8Kn16LHNAegS+1bRHHkCgtwFPhGJXyNmcOLyuG3bf3KENt7O9Td3JjsUgC7
+	 hNomPaY1ajQv8RHT3Q0asqfNxmfwt/c0DS4eVSzHWfmONXjNtMSsq/k2NsWKLlq6eqXV6
+	 Ou7UQat37BwIlEWMSB8mYwfA3Myx1TB8BM2fdPQVNHacWKSOgfDHrzHFzWhw/Qkc7Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010635;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=jf+5OOzRKvTWJiLE9AKo21rGVJ42H2ND9f4Xd9IR8tI=;
-	b=Q3bcbQObZ6/BZUt8+valtX7hXoPOkti5pjus5WNDbQJlOAPe9kO6v64cfQE2a3j+kVRo
-	 CU0acdwHDRxlQs9O6+FReJFIwz/vCC+IvN2PsHwIzA691jXEYkbG87Da75OlrI1io7pHX
-	 Ki7kJfkhQ+vig6ep/qDF3Cf4GNFR/6xvxVbK9ZsRwzIbBWMgwztzzb6bRrp+fevYBng2C
-	 +IIYiDRRyv0ebZDk35qywaffDt4aWBAN64oGGpn6M7b4a1FzPJmHcFqI5DTRaSL4ktqQa
-	 o4kDJuB16nS9XdbpKpiWfB6ScoxO92NVzF3QrQUAfDvjf0nG25rk5m6iAOy8SpQyL2A==
+	bh=LK5mjfhy1l1DIAC0iLSgzOSe3C9biUJTBu+hQIsZc7g=;
+	b=TfvjKfqtzFMcomHSAMXYiAC9ouF1F6Ab12Cx5St1pJa8njSQheKh95c1YH6ofIEEIO2A
+	 y0a0/ZvlDUYB8xwpGJ1Gkv1gkAtL1+GuwYoU7icFbl7BUxrQeGKHZYe58Wmsmxy43wufs
+	 axm5dRSpoml7EmHjNKwiiKiAluAk0ivdrkc4vgE/BxXjzmLAcKiDmVZLYKbOijzHmZfIV
+	 +VqUbTEA5ddzdaoWeWrmrKpnSnC+KRAEx83XHNME64dHu0IweMuMaXoT29lTkEd1lDUiE
+	 1qzWQDUqjKVo/zZs+VX6PXd9tKuRaGkxtd5Nv8Zo6lmnFCjLBknv7dLevKP/guIDhLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3T1U5wX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBfUmY8G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9E4606A68C;
-	Mon, 30 Nov 2026 03:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CD7606A325;
+	Mon, 30 Nov 2026 03:50:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3T1U5wX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5DD1F0092A;
-	Mon, 30 Nov 2026 03:50:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBfUmY8G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424691F0089B;
+	Mon, 30 Nov 2026 03:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010619;
-	bh=jf+5OOzRKvTWJiLE9AKo21rGVJ42H2ND9f4Xd9IR8tI=;
+	s=k20260515; t=1796010635;
+	bh=LK5mjfhy1l1DIAC0iLSgzOSe3C9biUJTBu+hQIsZc7g=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=X3T1U5wXEBIFW/QD3/3JmpLSZf9V8fl3C1kesHNPdvmu6B9ETfUX5F0P3CWUne4Lt
-	 WDmChP7VfIQS5HtMYiEAg7PzUq3jLULY3E/Q1QlTe3M9OvmKMZz2g86yYCJrmYnhgy
-	 /hnE9du8gqTUwHYU5OeJAsE4jHzhlalyYtbdLWG15ooKnCv+MiM3shfeNf3WD93JlV
-	 XSs9jyM2+qAAvs1T1XLO8jrGefI/94LWbu5n7F3tJIrVvdWNehX4+Pnx6mdOm4OEkD
-	 Dc0BRLCtDJ+D/oMUd2VvAWDPCJe/fMeXXmt00G387LvheGdJjt+2Da8qudYW+Smb3O
-	 d2mviAUvYeE3g==
+	b=QBfUmY8GQOubGT4cFOSO50PmCGLpdOKYIuHRy8u/x4nu6BZVYpJZw1TSaYaaaxiU5
+	 KIp6PV3FadHaUNYdV1Ssw3Ti9g7vWmcHDc2opSXTKSUsCXxfZFlEnScmc0pQcUwbtw
+	 0A6KxVmGrKboYwJS86wQy4CATKed2E1DAHOZpHLr72ZxQ/+GjiqQ9bpRSi8i4JWrPL
+	 0rSkFxujN3Reh7qVeA07TRr1l5juF2DMvlSr1pUtmbYoFJZ5xdnwcxrBPdcn9uBbZ3
+	 HuqwhSJOmvu35DIEbAONjeKEKzXtBhsQkQuqUeOBB889rfgEUZ4U/LWsAkuBjI7+Y5
+	 OQUklKUJlQFfw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8A0392EA7F;
-	Mon, 30 Nov 2026 03:50:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346B6392EA7F;
+	Mon, 30 Nov 2026 03:50:35 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,40 +54,46 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] sctp: preserve the peer transport during INIT
- error
- cleanup
+Subject: Re: [PATCH net-next v4 0/2] tcp/mptcp: prevent blackhole timeout
+ arithmetic wraparound
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601061824.3033121.8835949784967442113.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:18 +0000
-References: <20261124022107.32283-1-ljp1205831794@gmail.com>
-In-Reply-To: <20261124022107.32283-1-ljp1205831794@gmail.com>
-To: Lin Jiapeng <ljp1205831794@gmail.com>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- vladislav.yasevich@hp.com, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, jiapenglin@tencent.com,
- stable@vger.kernel.org, corvus@tencent.com
+ <179601063374.3033121.5303754825383480209.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:33 +0000
+References: <cover.1795424546.git.x-professor@outlook.com>
+In-Reply-To: <cover.1795424546.git.x-professor@outlook.com>
+To: Yingjie Wang <x-professor@outlook.com>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kernel@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, linux-doc@vger.kernel.org, edumazet@kernel.org,
+ ncardwell@google.com, gang.yan@linux.dev, kuniyu@google.com,
+ davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ matttbe@kernel.org, martineau@kernel.org, geliang@kernel.org,
+ ycheng@google.com, weiwan@google.com, joel.granados@kernel.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 10:21:00 +0800 you wrote:
-> From: Lin Jiapeng <jiapenglin@tencent.com>
+On Mon, 23 Nov 2026 09:04:32 +0000 you wrote:
+> The TCP Fast Open and MPTCP blackhole timeout calculations can wrap in
+> 32-bit unsigned arithmetic, even on 64-bit kernels. With HZ=1000 and a
+> 64-fold backoff, 67109 seconds becomes 8.7 seconds instead of about
+> 50 days.
 > 
-> sctp_process_init() removes non-ACTIVE peer transports when INIT processing
-> fails. The transport matching peer_addr may itself be UNCONFIRMED, because
-> sctp_assoc_add_peer() only promotes an existing UNKNOWN transport to
-> ACTIVE.
+> Compute both delays in u64, cap them at MAX_JIFFY_OFFSET, and limit both
+> initial timeout sysctls to one day. The new input limits reject values
+> that were previously accepted, so this series remains for net-next and
+> is not intended for stable.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] sctp: preserve the peer transport during INIT error cleanup
-    https://git.kernel.org/netdev/net/c/df41f9ba1ab1
+  - [net-next,v4,1/2] tcp: avoid wrapping Fast Open blackhole timeout
+    https://git.kernel.org/netdev/net-next/c/bef93023805f
+  - [net-next,v4,2/2] mptcp: avoid wrapping blackhole timeout
+    https://git.kernel.org/netdev/net-next/c/2b19b98d5ea3
 
 You are awesome, thank you!
 -- 
