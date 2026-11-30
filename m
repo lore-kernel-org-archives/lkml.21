@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796072082;
-	b=mQcIEX0J+ZAzNR8FUZDCtHkOQ93aoJKpAPkImidtf0KzMx6d2OGmxV0YLOWnW3FO0kbM
-	 ggWZduMk59hJKwA1V0dCNC+cQlDLfMrduIn0pugkW+p1FR+q+619u3FVMxduoMWYgtnUU
-	 etBf6fTS9YxIRu7L0u1208i64GSXEYt/aC1Jf/Cjbn2uQ6uG0L9SCsZqyrpD4MR673KmG
-	 ehgiXP9CIPvwIZ9bDhMMY+SCZeJJ0Wn8tKmQZ2hSZNlkh7hBRxTVeK7oPKBN45tVXcPxt
-	 pBLzsQVcMJe69KQatrREonbAJ4rJf11kXmWPLvmLtD3kXNFmb9OlZ+UY2G++Owj0m7A==
+	t=1796072089;
+	b=RrMvVIfL1mReEg5DthZIvZv+dD57sVsJmrSKuVAz9Q0YvQBsYiEy9HzRcysbCf4V7wN2
+	 cz+iPdopBeR1wus/G+NxTgPnV/CW45P055bzhcF+rSDbJO8yL2fe7brc6xo3ssNFOlTrx
+	 hj8mX+x9ClQmOKYGqA/Xr2o05cYebnkfpG1yZokRf4mv2PojPO6NeGAuCleBUewXzcvmi
+	 IQkWTBTPrT9h3tdrZzsJSj7pkwkMebQG5CBWmxSiP8HHrGwQxdimbH5is21c7BIrPAEc7
+	 jzPSbhXuN5kfyOKv1kM64hfAO8gxrty+WwBeevxMHPhXbXB5RIKani9rN2z/bWtfPBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072082;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=YG2WR0JaenJjit0F218E+WLAiB8s7pCWrOo8dQcgFJk=;
-	b=vutmUaQyGfRnvCyM9D+UDEcHMQTToio200NnBUHIIB8T/iDJQILArMsRJHUvKbY5/ymH
-	 U4KxOEWDcg+imjhyOBoNqup7vsaTCmTwHk9lGP2IGaHtd6dAb+EjcK3rDIjq39PbTHBE9
-	 b+zoBYWhWwS9SefDcifwHp3XkjIWjOQWqUVjfrrWVMmd6dM+Os1awgqtiQ6eCl5KACztr
-	 XrOp0dXgwcADzeOTkmJq7feEy6JWyGsQlIbin0cjoq5dtbmsFaKKFQVoItbkcdi2RPESG
-	 6v6AkSPshuBcFGxh5EtZuC/40ZK3WEIL9i6npnK69SXULa5gyHCxbEAi9AXWYp8MVdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072089;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YWJSJbRfp8z0VQLw7PA20Lhj+ENdXZXvfRqkS7Bam1o=;
+	b=ZrqxO329DMhuUHt0dT+CV2g3oz9/Td2bcfFOIVqIQDHfmZFwkd9b47QxkMSYlH++I4oK
+	 SQblkJc62s0XQQOWsPvQCOrvIjX1VYax+ovlobUh1Af0SmK4Rl4SG3jI7BXVSCQuCy3Ta
+	 dhB0z+tF85A5mSrwf1iRaDUUmNRYmWN7L8e4tvLcobUh7O5r+IZf+bcOdbsDSNuCjHAKe
+	 oUyXLilGQa75HqvaaKMilSBdVoAjrJLWQeFcf4QPAynVUr98tekROP3+izHWqBXxiJ95N
+	 /ofew/OVlKksrjlsRMLFopMyIEkxsnYLUOrtuHQm8p9V6RPAyMcDn0gxAKUf/JhMpeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyRryuk+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="JO+3S0Q/";
+	arc=none smtp.remote-ip=79.135.106.30
+Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C659C606A31A;
-	Mon, 30 Nov 2026 20:54:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F234D606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F234D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyRryuk+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DC321F000C1;
-	Mon, 30 Nov 2026 20:54:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072082;
-	bh=YG2WR0JaenJjit0F218E+WLAiB8s7pCWrOo8dQcgFJk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=IyRryuk+uOXvDQoL9UcR6iYSZU+h8U6yuW3hR5dPG0xaCAtG7Z912e9njfjalLb0s
-	 D79UjluEZhtgAOt3nmvJEt44ihvXzpB9Ma4j670HN15UlSEbGCgNWCZYG0amgM2tky
-	 tlZwroyPeh+2IGTNTlzZNQ5uhZVEo22GUSlYIYP2FNWLzBVd3RDUb+NZQ58NKXuwdk
-	 azEiM4ctM/+Lk0ie95Mf+lOA5nloJLqJrqtaLmyZ3WthATPwE+C7mzO/PYaHW1VRsm
-	 5WdAR4xz+Kr6ngnD9TCUumqWiBb+5SqfZWhPmYZeQXA42lpieY4oxjkf3LqNAAYby8
-	 REM2/emLnNK2Q==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, mingo@redhat.com,
- peterz@infradead.org
-Cc: linux-kernel@vger.kernel.org, dvhart@infradead.org, dave@stgolabs.net,
- andrealmeid@igalia.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests/futex: Retry the wake in futex_wait instead
- of sleeping
-In-Reply-To: <7636700d-1aed-4e6f-adc6-720b1aa98501@efficios.com>
-References: <20261108142309.1527337-1-mathieu.desnoyers@efficios.com>
- <7636700d-1aed-4e6f-adc6-720b1aa98501@efficios.com>
-Date: Mon, 30 Nov 2026 21:54:38 +0100
-Message-ID: <878q2aqbu9.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JO+3S0Q/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796072080; x=1796331280;
+	bh=YWJSJbRfp8z0VQLw7PA20Lhj+ENdXZXvfRqkS7Bam1o=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JO+3S0Q/EUnrmpMqvQvv+DOwtA1kM7XvkQsxxAzQcjoLRgp72OpEyl4H450Dc4oF1
+	 wTK/I68Nlrf+t6pLXdGFhxHcgPo8BoCQNXspLi0VD8FYg9s94TR5WaaixlvXKI0brb
+	 sAcAhjbKnYD39tQCqwi4ccUo+iZZBlnqpBTcrXwY53zPeSu24UylPM92wmG5zyqfeR
+	 AqEQhThoEwhqJzmfsuV/NmDW3a5cahJbG75tQglaPGvyxMzx2hwdoeWEhC+ewAZ0Cx
+	 Nr4Bnn28x27297HaoaW5xE5K0AKodJSR1W/Vu1VIqIcJaKfydMcvSJEi2/EndPwEnW
+	 MkKdfBwIIZ1vA==
+Date: Mon, 30 Nov 2026 20:54:33 +0000
+To: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: devnull+rva333.protonmail.com@kernel.org, andrew-ct.chen@mediatek.com, angelogioacchino.delregno@collabora.com, conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org, lala.lin@mediatek.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com, robh@kernel.org, srini@kernel.org
+Subject: Re: [PATCH v6 3/4] nvmem: mtk-efuse: add CPU speedbin post-processing
+Message-ID: <0YQSUvYlZ2tIsw0hevzRE_HpdAnZhwvROER8odrbAbMmzoSs40L2Ys2EQrCbGjoGj56yMS6mvXcu0YKJ0cw9ocmzoFwQjBcmvFdshzvFQNQ=@protonmail.com>
+In-Reply-To: <20261130201147.439221-1-l.scorcia@gmail.com>
+References: <20261123-6572-nvmem-v6-3-7ba710b15657@protonmail.com> <20261130201147.439221-1-l.scorcia@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: c2078076f376db405ac64e3fbb095ec3626a83e6
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,34 +64,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 08 2026 at 09:34, Mathieu Desnoyers wrote:
-> On 2026-11-08 09:23, Mathieu Desnoyers wrote:
->> Each futex_wait test starts a waiter thread, which calls futex_wait()
->> with a 30ms timeout. The main thread sleeps 10ms, then expects
->> futex_wake() to wake one waiter. So the test assumes that the waiter
->> reaches futex_wait() within 10ms, and that the main thread runs again
->> within 30ms.
->> 
->> A busy machine breaks both. The built-in locktorture at times holds a
->> spinlock for 100ms with preemption off. With it, private_futex failed in
->> about 0.5% of the runs in 8-CPU VMs, on v7.4-rc1.
->> Timestamps showed two cases. The waiter started up to 75ms late, after
->> the wake. Or the main thread woke up to 105ms late, after the waiter
->> had timed out.
->> 
->> Fix this by retrying futex_wake() every millisecond until it wakes the
->> waiter, for up to 5s. Give the waiter a timeout of 10s, so that it
->> outlasts the retries. The tests then wait for the waiter, instead of
->> assuming when it runs.
->> 
->> With this patch, private_futex passed 6000 runs of 6000 in the same VMs,
->> and the three tests 2000 runs of 2000.
-> Self-nack. That's flaky as well. A bounded retry can still fail. This
-> needs a proper synchronization flag. Will respin a v2.
+Hi Luca,
 
-See:
+On Monday, November 30th, 2026 at 10:11 PM, Luca Leonardo Scorcia <l.scorci=
+a@gmail.com> wrote:
 
-6c4a1b972643 ("selftests/futex: Provide thread creation and synchronization helpers")
-23dd3f884926 ("selftests/futex: Use thread synchronization helpers instead of usleep()")
+> Hello, I am interested in this series as I have the same need to identify
+> the cpu variant for OPPs on MT8167A/S/D.
+>=20
+> I have two questions:
+>=20
+> 1. Is post-processing really needed?
+
+Yes.
+
+> It seems that nvmem cells can use
+> the bits property to retrieve only the necessary bits from the cell, e.g.=
+:
+>=20
+>   cpu_speed_bin: cpu-speed-bin@40 {
+>     reg =3D <0x40 0x4>;
+>     bits =3D <0 2>;
+>   };
+>
+> To me this seems more intuitive than driver-based post-processing and
+> is already supported by device tree syntax. I did a quick test and it
+> seems to work, but I'm sure there's some step that I'm missing.
+
+I guess you're missing how this links with OPP tables. In short, there's
+opp-supported-hw property, which expects a *bitmask*.
+
+Let's assume the mt8167 A/S/D is 0 (the worst), 1 (medium) and 2 (the
+best) in the efuse. There's e.g. 16 OPPs, some of them are shared for
+worst and medium, and some are exclusive to the best. If we simply take
+raw numbers, we can't create a bitmask.
+
+That's why there's post-processing - we apply BIT (so 1 << n) to
+the raw number, so we can have opp-supported-hw =3D <0x03> (after
+post-processing: BIT(0) and BIT(1) =3D 3) for the shared opp, and
+opp-supported-hw =3D <0x04> for best-tier OPP.
+(note you can also mix BIT(1) and BIT(2) to exclude the worst speedbin).
+
+> 2. Am I correct in saying that at the moment there is no upstream support
+> for nvmem-cells references in the operating-points-v2 OPPs? How do you
+> plan to connect your new cpu-speedbin support to OPPs?
+
+There's generic nvmem-cells and nvmem-cell-names =3D "speed_grade" for
+device_type =3D "cpu". I've posted series for mediatek-cpufreq driver
+support some time ago [1], but it's blocked by this one.
+
+If you want to look at more complex example regarding speedbins
+and maybe pick some patches (note they're not very upstream ready),
+you can take a look at mt6768 fork [2].
+
+[1] https://lore.kernel.org/linux-mediatek/20260923-6572-cpufreq-v1-1-41f7a=
+f6d6d1a@protonmail.com/
+[2] https://github.com/mt6768-mainline/linux
+
+Best regards,
+Roman
