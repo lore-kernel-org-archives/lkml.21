@@ -1,123 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796054036;
-	b=lKIyldLyT5b+wyx+bCl6HmQLSyIyq5WLd2yWBoGpBcbvVTBwpHcqw/3N/qiWCNm1xNgr
-	 zmasTASGv5SXXnIR/0hHtCZpHYtEpAR469nfD6ugGWITzUEPZErYn9+NcopG1WyVZK7vI
-	 PFGbmQwQrD3cda/ZNxUEudQaP9ES8zvyu8Pj0C4Q3aM6dI3waOt/Gg7kYsttcfrlRaFFy
-	 SvhXx2Ia3VLjT9+cMfLEJdN9ZV9CX72gktlkzZhQovEY0IlqABTOXDyp4X0oXTWIsSt4/
-	 e29pa4SAD85Tl3JzPao3o5iGy1mA83ud+MpzeGlJSH94WSRB7KpCvYgG06jL9gEUMyQ==
+	t=1796054052;
+	b=lLOIeXJgf/c3W01nZ/zr7RFLhREzUVxP/ufsIXwQKjuklUNluT09/L8wBJF+mVJ5uxPE
+	 FhBbVZ1wexc2SftYCYBKBSSRYThA9py25UqyAY8mW8MJVXWhA1OSnGLs1fO2D765xzczy
+	 1bdKGbMP3agkPFFR6M9tQmJB5VUPbcsDJAfGwp2WRNEQAfWA8iRQPlO3NuSF6acPvS5PC
+	 4MHeIAU1AHYpaKo3a6GC5bKvUCvgNLfgp3C4onQbi+OLrUVihuc1LBSwciCirTh0tBu6R
+	 tTnWUy7T6tiG//q+XjxOcIUSpfHlvFgZvRg9mXF+XDCVSewGjlirkVK0tqyvLlMtKvw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054036;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dC1Tq1A4gBa1U36EvU5er8oQq9cdMraFUUtXW928pYs=;
-	b=40fQ5gtQWQOeCE+PoK0w/3LJbLjTw5/q4hT97BQepEYjt0kZKvg/8cv8nG/ejbmMzUfE
-	 kHszc0235xpjXKAG4KEzmAkwclUQt+eYPUj71U/7PcmDTGbWlPZNMwNg9kv1CIOloZmue
-	 LTyx6it5Xt4z9UrFpJbQVNc2au3hiwomsgxnshk6epXz7EaxdBY7x/qoKuirHr/MNg4tq
-	 PdblvZpkOaLTfoBnTGKzFlUar5AEdSxmvwyLunNIZylX9ZS8bJ7x7P/tsrxhLJqYHiA7x
-	 fvvdExeAiDU3FBitt7x/ztg/HweziQcis2IOgNk1jU0S9fxgzTYHVwbCPWRcvka/IzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054052;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-ZohoMailClient;
+	bh=lZjKsbe+0yAZX7BKRxnUv23kvbFe3XcpeyYMLQu/B8A=;
+	b=mCKwp7n8HVY5r7tvROBVVAnRf24Ytwsa0gJ0Nqoz9vWL3LeO7UdvLxZFiCXmaHbXD+e5
+	 jbgINH3djbILwcu8XSO4yOUVTVH8U+F+xAXC6fqBF1IXwb5o3JPhV39xbWxLTNwuyD3Pn
+	 C1TvHD0VNeEwy9KLkXC9OWpM+K3DRK546yEJmpr63T7q1W4Bb78L+0CPcLJWQIyYhMI0J
+	 QAqZYoEUmRGNfe8OgyIpo+9Aefau+EoJ8jbuAw32P0VfCVjDqM1KdP5r9NvGimDM8Czo+
+	 GKz9z1EME/0XaixrAYkpE8n16k8OFZUtuJ707EDQLmpe2ZA+X58IYtMHX6ddFu4Lm3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LSxI4NKC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BNTdT9X6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hqIqOIke;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B089D606A691
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B089D606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29595606A31C;
+	Mon, 30 Nov 2026 15:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29595606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LSxI4NKC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BNTdT9X6
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFk2FK1200119
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:53:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dC1Tq1A4gBa1U36EvU5er8oQq9cdMraFUUtXW928pYs=; b=LSxI4NKCcvDyD+pz
-	4yLtpg3zQgN0ABxrr8pDXuIGQXCELV4xCJTQxGWBDE9rsfG2cSYhNb1dveBwR8Ut
-	40+UxLOgLXJ8bQjK0Bk7a4/PtJr3EIhphbInZ+411ysgevXY0dOSeGyORvwspwlx
-	47iwJL9eb7dRpD0p/xz7vwoVn3ze8S1BeJ1HHOMxJIKLcJfW3+L0wtQsDkOwFGKY
-	LNeaIfmORS1OpLkyL98V0IIjMNgL4M88B4uyOOqFzcsT7bS5W98z1yhqAS/maDm0
-	l129C2gDHcvPka5+Ycd1d6NnqbJ0whThW327UEj8SRfOmArnNALK/Y/2ktb2Igq1
-	EPGSDw==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1txqp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:53:54 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so3264914a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796054034; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DNvbj6Cu1TLC4gWRlDapkanGhX3rMuURKMSrvyIFTfhqlLvMmY7A+pWaWk+Kk0m1JW
-         gXXeHhQ3qQM+i90g2UZi+7uMuvatiCpI/nOYlojSqnD/FM5Jg0Cjs0iWmOB6HmSSAjOe
-         XpvyIc+kGDH9ooKvdEvtimShv/aR4uqWP4rZPejvHDp0OzymgE9a+ao0ESIe4YgeM44O
-         pTBiIo1Zo2ZZYMtp9kS8qwvahiHjhENsFQpvZeQE7yCFv4ALGJhdjoqd2+Mj8SyloAmS
-         wIKYRRWqSBItsMuMzJZesU7gaVmJPTwo6YwhIdkXXkrNH6UntY0nx4cGBrJaJRAzlPbm
-         FoVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dC1Tq1A4gBa1U36EvU5er8oQq9cdMraFUUtXW928pYs=;
-        fh=CskyelX2NQaax/KoJL10lG073TAzCLRruMoNFR+BE/4=;
-        b=NNvsf/YNQBkDb5y5UhDZo95XgM8bpSUoo3DdH+tGmh+jt1GNPfxn2IAWCjb8ECsyhc
-         IxIkAcxKBhc8Iyp3zRYz77WfLag+IeDcDbXbDwWmRTgfC/2PbLrF0g60SvXfMPsf51Di
-         5Kr1jDyvabfNVdiVo6NBA7m0nYUFMpccbTmjPN9ul1kdC9XjUR3SrtR78xOhxk4rd7Nr
-         yxbWu4NAxYEabcMrxqzc2U/ecaxEs5dcfBW/PKfjANrwTGnjqXwF08tUDmgkMzm3sDpR
-         7r8SDALAy+iL/8+3kOVZqVfhoYE3ewZ/vvB5FFy9h9HNkCZ1f3GGbqOzaTKKfhriSSLw
-         Lq2A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796054034; x=1796658834; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dC1Tq1A4gBa1U36EvU5er8oQq9cdMraFUUtXW928pYs=;
-        b=BNTdT9X6yINIstLWmDZKBva1eKC3/vnhSsgo9PmCQFduAOxKHfaacHEtkR8sjV0L44
-         Fak+g1HgEOdFU52UYxQ/OEiRbzVj7Jxeh23NNGJaErJzpezpoa4mH5JQbINHE3PnTBzk
-         ZoWBqsE99czELrmYyPu0JXUil8Hz5JxXFQQsdbpFTs58AUZIwIH59fRWMwm//TBynATy
-         BWxm4QPPRiywDjkUXAIE9SZ6Vi9j4mqISRcHSZm3f7mbUif53sgSp5bbvQD/lbZ0WLGt
-         XOMt/agpn6RKLXL3QCncYfSnr5wZAr8I6tC18w+jdD98C4Rx+z9PqUmgAeBpbX0sSNk9
-         zRQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054034; x=1796658834;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dC1Tq1A4gBa1U36EvU5er8oQq9cdMraFUUtXW928pYs=;
-        b=BTeAzF+HSVhsEMwYQ4UJNIy/YJ+jxAVdVkM8a3fx9XfuiHvku51zWwORvE2sVwf56R
-         biTc6G5czZWdCC2H+MfhnIW7Hqn/LqHhp/J9hgmIJIhOe48lkEPqgPvZ+ET3g98vB3wM
-         B/d4mob5LlTN993A29lMnirmNpN6mFBBOpICcdyAN8fkp1AJ3sQmi0kO9l/b7EHrE1O4
-         Ei4GWC6OhmaHyr8esOKqh7xsE4tlWbTFfAWagvhU2qFJM7/vtvQeLEnV90upyhD4DJ1z
-         wTmAFSxlim7Wbv0vbFaAwirz3ifvlRYhqhX1Yi8Wc5dg2UBuAAro+B5mvxbT+pcStJGR
-         0rXw==
-X-Forwarded-Encrypted: i=1; AL+hErFB0zi3ZQQO+LU9wrWIq5MEOypIU2uC071wSAI8LNNthGKylgg69DI3704aElo3j7E+oHg5q5ZYYdCOthI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/aBM8S/8vguilBJITnemJv15NT6jlfJzkEllrQz5KmFo4M4KXk
-	Uekux/o9BF+JlultK2SkcnuOXzDY9AINH6EmR3etyLQp72fb0qSUTmZIBCMe0kGQVqll714gEpy
-	nuVeSAGL1KsC0LiLMpV5KGc8flKR51CZCLxszg39N7+WPYjwhoLRFtftSYfOGfRyIIbDYZKGc3l
-	urnpIsb4GN4eWPXJ+kRCzUsmGspqS9/WxORheu+gMlMg==
-X-Gm-Gg: AZFdTZcZCi+v4PmhinRj9JGvAIQ3zbBmBP9+YOq7iAlBLI4gi4qb4iVqDdSESbl/yGe
-	NqOYDWxArUmL8zVNg2YgnT7icJIAT6tQvJMoG7HxWCMu7LJuyLuAD7D5jH00nrTcIx3AyN4qG5Q
-	XMU0I8T9oG2OgeF4PuHUxNlFVwurYf5jpjsJgLeiXD89aBWVatBYBtceWAnQ==
-X-Received: by 2002:a17:90a:e705:b0:3b3:cfc5:60b3 with SMTP id 98e67ed59e1d1-3b41c9ba746mr31253768a91.63.1796054033565;
-        Mon, 30 Nov 2026 07:53:53 -0800 (PST)
-X-Received: by 2002:a17:90a:e705:b0:3b3:cfc5:60b3 with SMTP id
- 98e67ed59e1d1-3b41c9ba746mr31253747a91.63.1796054033046; Mon, 30 Nov 2026
- 07:53:53 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hqIqOIke
+ARC-Seal: i=1; a=rsa-sha256; t=1796054003; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=bPVBl/5rH4rkTSv01UC5spiymEbobo6vlVYNkj49CAfg3xwWs1kfBEMZtimoNVZL31BSTCfbWdrfVgv5LkadLldQYPbsHdUdVOy+IF+UwPZe9JO4FS0THFOa5aoJ7/7u+eCjQxLqMUGM/jHV8f18mRpO7qVhEeKY9TJllFdiEhY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796054003; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=lZjKsbe+0yAZX7BKRxnUv23kvbFe3XcpeyYMLQu/B8A=; 
+	b=OrTRfCfDrxSkpizVe2/K000/hshg3kdUecgUZBet47zgT53bZX+Js7mTEnmy/QTO/LqlC4dF3hbV67EaUHYNCZ2PHHwlJPIiESnZVdGv1hWCMhFZsSr7NFiNb/Z8gXixgUnAFK/whfSufcW4F/bs0sEg/06AiTGUaiPPXAFZfms=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=detlev.casanova@collabora.com;
+	dmarc=pass header.from=<detlev.casanova@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=hqIqOIkeDThlc09WrVreGRbOcesg/mLyxqIxu6YhAMQeBcoxSbTKxI/7s/ssqYj2pitKyJp8cZMdnC8DOlC9B2eCUErPoKqB50PhSAwwDeeBsdTwa9N/UG3uY0xY4vNlQtytJtL2qno/TrKCq5wokMHJSi+s+0HMcZF8sPraYo4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=lZjKsbe+0yAZX7BKRxnUv23kvbFe3XcpeyYMLQu/B8A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796054000062317.9163857056118;
+	Mon, 30 Nov 2026 07:53:20 -0800 (PST)
+From: Detlev Casanova <detlev.casanova@collabora.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil+cisco@kernel.org>,
+ Jonas Karlman <jonas@kwiboo.se>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Cc: Sven =?UTF-8?B?UMO8c2NoZWw=?= <s.pueschel@pengutronix.de>,
+ kernel@collabora.com, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject:
+ Re: [PATCH v2 4/5] media: rkvdec: Split into core and master platform drivers
+Date: Mon, 30 Nov 2026 10:53:18 -0500
+Message-ID: <DHzDE1dLRbaR-tn1tg9ZoQ@collabora.com>
+In-Reply-To: <c0e155b0a64e193572f33d13d58b2492ceafa601.camel@collabora.com>
+References:
+ <20260810-rkvdec-multicore-v2-0-986f89d22cdc@collabora.com>
+ <20260810-rkvdec-multicore-v2-4-986f89d22cdc@collabora.com>
+ <c0e155b0a64e193572f33d13d58b2492ceafa601.camel@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,107 +75,1224 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120-a4_mmc-v1-1-5a84cbcdcace@amlogic.com>
-In-Reply-To: <20261120-a4_mmc-v1-1-5a84cbcdcace@amlogic.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 16:53:41 +0100
-X-Gm-Features: Aa3M54rgeCt7YoSMi-ablruM5UbNCOIcTsW8wu6D8djDBFN7wQr6DPv-GAgYPbc
-Message-ID: <CAPx+jO_eMsxU_+CQGkK+wnPhORgH72Gmt-GUxiJbucS5KghrJA@mail.gmail.com>
-Subject: Re: [PATCH] mmc: meson-gx: Add reset for Response Mode Error Mask (RMEM)
-To: rong.chen@amlogic.com
-Cc: Ulf Hansson <ulfh@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Kevin Hilman <khilman@baylibre.com>,
-        Jerome Brunet <jbrunet@baylibre.com>,
-        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-        linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d9c12 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=BY5PBP3jAAAA:8
- a=RSESMYnETn-0nVrS6OgA:9 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
- a=gQW0MTutLl7eKD3OLfcZ:22
-X-Proofpoint-ORIG-GUID: 7SghqJQ3iPK9SLdigPsRLfl8pfaFK74k
-X-Proofpoint-GUID: 7SghqJQ3iPK9SLdigPsRLfl8pfaFK74k
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MyBTYWx0ZWRfX9yydUQ7aRX0l
- IqCcMasS1iDWuD8fjHCxJfN7sVUp3ZFXgZ9y+fmPB8pGrKU+1fzWL0FDA4JfdZpmyP8YQQ8bdSS
- I8Y0XIerVBUDcmi6VwyHktIjR1HEruQZrpFHTneGM6tdvcyodtYGmjJ+sMUUYRXwTHLqJjW8Qw2
- sDHpHTx3CRfTYEvxnK4Bmr5bnB+WofCkMqxhQ3qbP8PkO38XUXRkrGBOQAL8wB+o9JcW/XhW7Rv
- 3pdwYwo+p4JI0WRafYX0Csp7D53esC7NsgtKw2YZOEQ+nslIQa5OboFV3t2mNOBqgSKbk3hA3MG
- UR3w8anZALxrtiYgyOSyMWBcxFW01+zAbRxwSSLN7tnA4/X0gy34H2d6uFVgjzfteEu9HMbJtK6
- dSebPDfV4K/MdWlnrxIYYd51/Xx7SZI3WOMS2S9nTnFDg7ZXC7U4AHGnVNwA9Y9XoE39rWvHyUR
- c4PDTi+gbHV2MBtKzYg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MyBTYWx0ZWRfX0NoPjWBaf1xG
- L7oYJYjYvUny62d43oRwVzIxUtXnPedskL+L/T0ofM/KJNxm607y5ekr2e8QjyhdgtttGtGK/0w
- eKG8znhu1Rld0t3ihJVauGawe0alTmg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300063
+Content-Type: text/plain; charset="utf-8"
+X-ZohoMailClient: External
 
-On Fri, Nov 20, 2026 at 6:53=E2=80=AFAM Rong Chen via B4 Relay
-<devnull+rong.chen.amlogic.com@kernel.org> wrote:
->
-> From: Rong Chen <rong.chen@amlogic.com>
->
-> For T7 and older SoC families, the RMEM has no effect. Starting from
-> the SoC family A4, RMEM acts as an interrupt mask for the device status
-> field received in R1/R1b responses.
->
-> By setting RMEM to zero, the device status is ignored, thereby
-> preventing controller hangs caused by spurious IRQs under specific
-> device states.
+Hello !
 
-Is this a fix or just something that seems like the right thing to do?
+On Thursday, 19 November 2026 12:58:37 EST Nicolas Dufresne wrote:
+> Hi,
+>=20
+> Le lundi 10 ao=C3=BBt 2026 =C3=A0 11:22 -0400, Detlev Casanova a =C3=A9cr=
+it :
+> > Prepare the driver for multi-core support by restructuring around the
+> > component framework, based on what rga does.
+>=20
+> Add a blank between paragraph.
+>=20
+> > This commit only adds the plumbing and does not yet enable more
+> > than a single core to run (Each additionnal core adding will return
+> > -EBUSY).
+> >
+=20
+[...]
 
-If a fix, should it be tagged for stable kernels?
+> > diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c
+> > b/drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.c index
+> > 191f78278c01..44df5b6df80c 100644
 
-Kind regards
-Uffe
+[...]
 
->
-> Signed-off-by: Rong Chen <rong.chen@amlogic.com>
-> ---
->  drivers/mmc/host/meson-gx-mmc.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-=
-mmc.c
-> index 49df33bbd8e5..9d9b00b199b6 100644
-> --- a/drivers/mmc/host/meson-gx-mmc.c
-> +++ b/drivers/mmc/host/meson-gx-mmc.c
-> @@ -113,6 +113,7 @@
->  #define SD_EMMC_CMD_RSP1 0x60
->  #define SD_EMMC_CMD_RSP2 0x64
->  #define SD_EMMC_CMD_RSP3 0x68
-> +#define SD_EMMC_CMD_RMEM 0x150
->
->  #define SD_EMMC_RXD 0x94
->  #define SD_EMMC_TXD 0x94
-> @@ -1086,6 +1087,9 @@ static void meson_mmc_cfg_init(struct meson_host *h=
-ost)
->         cfg |=3D CFG_ERR_ABORT;
->
->         writel(cfg, host->regs + SD_EMMC_CFG);
-> +
-> +       /* ignore status in response */
-> +       writel(0x0, host->regs + SD_EMMC_CMD_RMEM);
->  }
->
->  static int meson_mmc_card_busy(struct mmc_host *mmc)
->
-> ---
-> base-commit: d2616724e01132376c78872b8324f38659af9f28
-> change-id: 20261120-a4_mmc-dd4b9b36cb00
->
-> Best regards,
-> --
-> Rong Chen <rong.chen@amlogic.com>
->
->
+> > @@ -77,12 +76,13 @@ void rkvdec_free_rcb(struct rkvdec_ctx *ctx)
+> >=20
+> >  		case RKVDEC_ALLOC_SRAM:
+> >  			virt_addr =3D (unsigned long)cfg-
+>rcb_bufs[i].cpu;
+> >=20
+> > -			if (dev->iommu_domain)
+> > -				iommu_unmap(dev->iommu_domain,=20
+virt_addr, rcb_size);
+> > -			gen_pool_free(dev->sram_pool, virt_addr,=20
+rcb_size);
+> > +			if (iommu_get_domain_for_dev(core->dev))
+> > +			=09
+iommu_unmap(iommu_get_domain_for_dev(core->dev),
+> > +					    virt_addr,=20
+rcb_size);
+>=20
+> Also, see
+> https://lore.kernel.org/all/70ed0df5a04b11d8dcfe41d91e86fc28dedcb132.came=
+l@c
+> ollabora.com/ where I suggest to port to dma api. I mean, its not like the
+> page table of SRAM is going to move, but I also don't see why we have to
+> use iommu_map/unmap(), so if not, better clean that up now.
+
+I'll add a separate commit to fix this and to be backported to stable versi=
+ons.
+
+> > +			gen_pool_free(core->sram_pool, virt_addr,=20
+rcb_size);
+> >=20
+> >  			break;
+> >  	=09
+> >  		case RKVDEC_ALLOC_DMA:
+> > -			dma_free_coherent(dev->dev,
+> > +			dma_free_coherent(rkvdec->main_core->dev,
+> >=20
+> >  					  rcb_size,
+> >  					  cfg-
+>rcb_bufs[i].cpu,
+> >  					  cfg-
+>rcb_bufs[i].dma);
+
+[...]
+
+> > diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+> > b/drivers/media/platform/rockchip/rkvdec/rkvdec.c index
+> > db2731af06cf..d3b13132b751 100644
+> > --- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+> > +++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+> > @@ -11,12 +11,14 @@
+> >=20
+> >  #include <linux/hw_bitfield.h>
+> >  #include <linux/clk.h>
+> >=20
+> > +#include <linux/component.h>
+> >=20
+> >  #include <linux/genalloc.h>
+> >  #include <linux/interrupt.h>
+> >  #include <linux/iommu.h>
+> >  #include <linux/module.h>
+> >  #include <linux/of.h>
+> >  #include <linux/of_device.h>
+> >=20
+> > +#include <linux/of_platform.h>
+> >=20
+> >  #include <linux/platform_device.h>
+> >  #include <linux/pm.h>
+> >  #include <linux/pm_runtime.h>
+> >=20
+> > @@ -652,14 +654,11 @@ static int rkvdec_enum_framesizes(struct file *fi=
+le,
+> > void *priv,>=20
+> >  static int rkvdec_querycap(struct file *file, void *priv,
+> > =20
+> >  			   struct v4l2_capability *cap)
+> > =20
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D video_drvdata(file);
+> >=20
+> >  	struct video_device *vdev =3D video_devdata(file);
+> >=20
+> > -	strscpy(cap->driver, rkvdec->dev->driver->name,
+> > -		sizeof(cap->driver));
+> > +	strscpy(cap->driver, "rkvdec", sizeof(cap->driver));
+> >=20
+> >  	strscpy(cap->card, vdev->name, sizeof(cap->card));
+> >=20
+> > -	snprintf(cap->bus_info, sizeof(cap->bus_info), "platform:%s",
+> > -		 rkvdec->dev->driver->name);
+> > +	snprintf(cap->bus_info, sizeof(cap->bus_info), "platform:rkvdec");
+> >=20
+> >  	return 0;
+> > =20
+> >  }
+> >=20
+> > @@ -1026,8 +1025,6 @@ static void rkvdec_stop_streaming(struct vb2_queue
+> > *q)>=20
+> >  		if (desc->ops->stop)
+> >  	=09
+> >  			desc->ops->stop(ctx);
+> >=20
+> > -
+> > -		rkvdec_free_rcb(ctx);
+> >=20
+> >  	}
+> >  =09
+> >  	rkvdec_queue_cleanup(q, VB2_BUF_STATE_ERROR);
+> >=20
+> > @@ -1062,26 +1059,28 @@ static const struct media_device_ops
+> > rkvdec_media_ops =3D {>=20
+> >  };
+> > =20
+> >  static void rkvdec_job_finish_no_pm(struct rkvdec_ctx *ctx,
+> >=20
+> > -				    enum vb2_buffer_state result)
+> > +				  enum vb2_buffer_state result)
+> >=20
+> >  {
+> >=20
+> > +	struct v4l2_m2m_ctx *m2m_ctx =3D ctx->fh.m2m_ctx;
+> > +	struct v4l2_m2m_dev *m2m_dev =3D m2m_ctx->m2m_dev;
+> > +
+> >=20
+> >  	if (ctx->coded_fmt_desc->ops->done) {
+> >  =09
+> >  		struct vb2_v4l2_buffer *src_buf, *dst_buf;
+> >=20
+> > -		src_buf =3D v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
+> > -		dst_buf =3D v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
+> > +		src_buf =3D v4l2_m2m_next_src_buf(m2m_ctx);
+> > +		dst_buf =3D v4l2_m2m_next_dst_buf(m2m_ctx);
+> >=20
+> >  		ctx->coded_fmt_desc->ops->done(ctx, src_buf, dst_buf,=20
+result);
+> >  =09
+> >  	}
+> >=20
+> > -	v4l2_m2m_buf_done_and_job_finish(ctx->dev->m2m_dev, ctx-
+>fh.m2m_ctx,
+> > -					 result);
+> > +	v4l2_m2m_buf_done_and_job_finish(m2m_dev, m2m_ctx, result);
+> >=20
+> >  }
+> > =20
+> >  static void rkvdec_job_finish(struct rkvdec_ctx *ctx,
+> >=20
+> > -			      enum vb2_buffer_state result)
+> > +			    enum vb2_buffer_state result)
+> >=20
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D ctx->dev;
+> > +	pm_runtime_mark_last_busy(ctx->core->dev);
+> > +	pm_runtime_put_autosuspend(ctx->core->dev);
+>=20
+> Since we modify its default domain, so basically call into the core0 iomm=
+u,
+> should be also make sure core0 is up, or does the iommu driver handles it
+> independently?
+
+=46rom what I checked, when the domain table stored in ram is written on it=
+s=20
+devices, the function checks if the device is powered on before writing or=
+=20
+just skips it. (See rk_iommu_zap_iova())
+When the device comes back on, the domain table is written on it from RAM.
+
+> p.s. didn't take the time to check the DT here
+>=20
+> > -	pm_runtime_put_autosuspend(rkvdec->dev);
+> >=20
+> >  	rkvdec_job_finish_no_pm(ctx, result);
+> > =20
+> >  }
+> >=20
+> > @@ -1112,14 +1111,14 @@ void rkvdec_run_postamble(struct rkvdec_ctx *ct=
+x,
+> > struct rkvdec_run *run)>=20
+> >  void rkvdec_quirks_disable_qos(struct rkvdec_ctx *ctx)
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D ctx->dev;
+> > +	struct rkvdec_core *core =3D ctx->core;
+> >=20
+> >  	u32 reg;
+> >  =09
+> >  	/* Set undocumented swreg_block_gating_e field */
+> >=20
+> > -	reg =3D readl(rkvdec->regs + RKVDEC_REG_QOS_CTRL);
+> > +	reg =3D readl(core->regs + RKVDEC_REG_QOS_CTRL);
+> >=20
+> >  	reg &=3D GENMASK(31, 16);
+> >  	reg |=3D 0xEFFF;
+> >=20
+> > -	writel(reg, rkvdec->regs + RKVDEC_REG_QOS_CTRL);
+> > +	writel(reg, core->regs + RKVDEC_REG_QOS_CTRL);
+> >=20
+> >  }
+> > =20
+> >  void rkvdec_memcpy_toio(void __iomem *dst, void *src, size_t len)
+> >=20
+> > @@ -1131,40 +1130,42 @@ void rkvdec_memcpy_toio(void __iomem *dst, void
+> > *src, size_t len)>=20
+> >  #endif
+> >  }
+> >=20
+> > -void rkvdec_schedule_watchdog(struct rkvdec_dev *rkvdec, u32
+> > timeout_threshold) +void rkvdec_schedule_watchdog(struct rkvdec_core
+> > *core, u32 timeout_threshold)>=20
+> >  {
+> > =20
+> >  	/* Set watchdog at 2 times the hardware timeout threshold */
+> >  	u32 watchdog_time;
+> >=20
+> > -	unsigned long axi_rate =3D clk_get_rate(rkvdec->axi_clk);
+> > +	unsigned long axi_rate =3D clk_get_rate(core->axi_clk);
+> >=20
+> >  	if (axi_rate)
+> >  =09
+> >  		watchdog_time =3D 2 * div_u64(1000 *=20
+(u64)timeout_threshold, axi_rate);
+> >  =09
+> >  	else
+> >  =09
+> >  		watchdog_time =3D 2000;
+> >=20
+> > -	schedule_delayed_work(&rkvdec->watchdog_work,
+> > msecs_to_jiffies(watchdog_time));
+> > +	schedule_delayed_work(&core->watchdog_work,
+> > msecs_to_jiffies(watchdog_time));>=20
+> >  }
+> > =20
+> >  static void rkvdec_device_run(void *priv)
+> >  {
+> > =20
+> >  	struct rkvdec_ctx *ctx =3D priv;
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D ctx->dev;
+> >=20
+> >  	const struct rkvdec_coded_fmt_desc *desc =3D ctx->coded_fmt_desc;
+> >  	int ret;
+> >  =09
+> >  	if (WARN_ON(!desc))
+> >  =09
+> >  		return;
+> >=20
+> > -	ret =3D pm_runtime_resume_and_get(rkvdec->dev);
+> > +	ctx->core =3D ctx->dev->main_core;
+> > +	ctx->core->curr_ctx =3D ctx;
+> > +
+> > +	ret =3D pm_runtime_resume_and_get(ctx->core->dev);
+> >=20
+> >  	if (ret < 0) {
+> >  =09
+> >  		rkvdec_job_finish_no_pm(ctx, VB2_BUF_STATE_ERROR);
+> >  		return;
+> >  =09
+> >  	}
+> >  =09
+> >  	if (!rkvdec_rcb_buf_validate_size(ctx)) {
+> >=20
+> > -		rkvdec_free_rcb(ctx);
+> > +		rkvdec_free_rcb(ctx->dev, ctx->core);
+> >=20
+> > -		ret =3D rkvdec_allocate_rcb(ctx,
+> > +		ret =3D rkvdec_allocate_rcb(ctx->dev, ctx->core,
+> >=20
+> >  					  ctx-
+>decoded_fmt.fmt.pix_mp.width,
+> >  					  ctx-
+>decoded_fmt.fmt.pix_mp.height,
+> >  					  ctx->dev->variant-
+>rcb_sizes,
+> >=20
+> > @@ -1340,10 +1341,11 @@ static const struct v4l2_file_operations
+> > rkvdec_fops =3D {>=20
+> >  static int rkvdec_v4l2_init(struct rkvdec_dev *rkvdec)
+> >  {
+> > =20
+> >  	int ret;
+> >=20
+> > +	struct device *dev =3D rkvdec->main_core->dev;
+> >=20
+> > -	ret =3D v4l2_device_register(rkvdec->dev, &rkvdec->v4l2_dev);
+> > +	ret =3D v4l2_device_register(dev, &rkvdec->v4l2_dev);
+> >=20
+> >  	if (ret) {
+> >=20
+> > -		dev_err(rkvdec->dev, "Failed to register V4L2=20
+device\n");
+> > +		dev_err(dev, "Failed to register V4L2 device\n");
+> >=20
+> >  		return ret;
+> >  =09
+> >  	}
+> >=20
+> > @@ -1354,7 +1356,7 @@ static int rkvdec_v4l2_init(struct rkvdec_dev
+> > *rkvdec)>=20
+> >  		goto err_unregister_v4l2;
+> >  =09
+> >  	}
+> >=20
+> > -	rkvdec->mdev.dev =3D rkvdec->dev;
+> > +	rkvdec->mdev.dev =3D dev;
+> >=20
+> >  	strscpy(rkvdec->mdev.model, "rkvdec", sizeof(rkvdec->mdev.model));
+> >  	strscpy(rkvdec->mdev.bus_info, "platform:rkvdec",
+> >  =09
+> >  		sizeof(rkvdec->mdev.bus_info));
+> >=20
+> > @@ -1420,9 +1422,9 @@ static void rkvdec_v4l2_cleanup(struct rkvdec_dev
+> > *rkvdec)>=20
+> >  	v4l2_device_unregister(&rkvdec->v4l2_dev);
+> > =20
+> >  }
+> >=20
+> > -static void rkvdec_iommu_restore(struct rkvdec_dev *rkvdec)
+> > +static void rkvdec_iommu_restore(struct rkvdec_core *core)
+> >=20
+> >  {
+> >=20
+> > -	if (rkvdec->empty_domain) {
+> > +	if (core->empty_domain) {
+> >=20
+> >  		/*
+> >  	=09
+> >  		 * To rewrite mapping into the attached IOMMU core,=20
+attach a new empty
+> >  		 domain that * will program an empty table, then detach=20
+it to restore
+> >  		 the default domain and>=20
+> > @@ -1430,29 +1432,29 @@ static void rkvdec_iommu_restore(struct rkvdec_=
+dev
+> > *rkvdec)>=20
+> >  		 * This is safely done in this interrupt handler to=20
+make sure no memory
+> >  		 get mapped * through the IOMMU while the empty domain=20
+is attached.
+> >  		 */
+> >=20
+> > -		iommu_attach_device(rkvdec->empty_domain, rkvdec->dev);
+> > -		iommu_detach_device(rkvdec->empty_domain, rkvdec->dev);
+> > +		iommu_attach_device(core->empty_domain, core->dev);
+> > +		iommu_detach_device(core->empty_domain, core->dev);
+>=20
+> On second core, that will restore the second core default domain, which is
+> also empty. At least for the second core, you have to explicitly attach t=
+he
+> main core default domain. It should be possible to just attach the empty
+> domain, attach the main core default domain regardless.
+
+Yes, but this commit only separate cores/master devices. It still will only=
+=20
+use the first core only (extra cores will not be in the list of cores). The=
+=20
+next commit takes care of multi core support.
+
+> nit: Remember this is a hack, we should plan on having a call or ops into
+> the rkiommu driver to signal that we (or the IP) operated a soft reset.
+> >  	}
+> > =20
+> >  }
+> > =20
+> >  static irqreturn_t rk3399_irq_handler(struct rkvdec_ctx *ctx)
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D ctx->dev;
+> > +	struct rkvdec_core *core =3D ctx->core;
+> >=20
+> >  	enum vb2_buffer_state state;
+> >  	u32 status;
+> >=20
+> > -	status =3D readl(rkvdec->regs + RKVDEC_REG_INTERRUPT);
+> > -	writel(0, rkvdec->regs + RKVDEC_REG_INTERRUPT);
+> > +	status =3D readl(core->regs + RKVDEC_REG_INTERRUPT);
+> > +	writel(0, core->regs + RKVDEC_REG_INTERRUPT);
+> >=20
+> >  	if (status & RKVDEC_RDY_STA) {
+> >  =09
+> >  		state =3D VB2_BUF_STATE_DONE;
+> >  =09
+> >  	} else {
+> >  =09
+> >  		state =3D VB2_BUF_STATE_ERROR;
+> >  		if (status & RKVDEC_SOFTRESET_RDY)
+> >=20
+> > -			rkvdec_iommu_restore(rkvdec);
+> > +			rkvdec_iommu_restore(core);
+> >=20
+> >  	}
+> >=20
+> > -	if (cancel_delayed_work(&rkvdec->watchdog_work))
+> > +	if (cancel_delayed_work(&core->watchdog_work))
+> >=20
+> >  		rkvdec_job_finish(ctx, state);
+> >  =09
+> >  	return IRQ_HANDLED;
+> >=20
+> > @@ -1460,12 +1462,12 @@ static irqreturn_t rk3399_irq_handler(struct
+> > rkvdec_ctx *ctx)>=20
+> >  static irqreturn_t vdpu381_irq_handler(struct rkvdec_ctx *ctx)
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D ctx->dev;
+> > +	struct rkvdec_core *core =3D ctx->core;
+> >=20
+> >  	enum vb2_buffer_state state;
+> >  	u32 status;
+> >=20
+> > -	status =3D readl(rkvdec->regs + VDPU381_REG_STA_INT);
+> > -	writel(0, rkvdec->regs + VDPU381_REG_STA_INT);
+> > +	status =3D readl(core->regs + VDPU381_REG_STA_INT);
+> > +	writel(0, core->regs + VDPU381_REG_STA_INT);
+> >=20
+> >  	if (status & VDPU381_STA_INT_DEC_RDY_STA) {
+> >  =09
+> >  		state =3D VB2_BUF_STATE_DONE;
+> >=20
+> > @@ -1474,10 +1476,10 @@ static irqreturn_t vdpu381_irq_handler(struct
+> > rkvdec_ctx *ctx)>=20
+> >  		if (status & (VDPU381_STA_INT_SOFTRESET_RDY |
+> >  	=09
+> >  			      VDPU381_STA_INT_TIMEOUT |
+> >  			      VDPU381_STA_INT_ERROR))
+> >=20
+> > -			rkvdec_iommu_restore(rkvdec);
+> > +			rkvdec_iommu_restore(core);
+> >=20
+> >  	}
+> >=20
+> > -	if (cancel_delayed_work(&rkvdec->watchdog_work))
+> > +	if (cancel_delayed_work(&core->watchdog_work))
+> >=20
+> >  		rkvdec_job_finish(ctx, state);
+> >  =09
+> >  	return IRQ_HANDLED;
+> >=20
+> > @@ -1485,24 +1487,24 @@ static irqreturn_t vdpu381_irq_handler(struct
+> > rkvdec_ctx *ctx)>=20
+> >  static irqreturn_t vdpu383_irq_handler(struct rkvdec_ctx *ctx)
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D ctx->dev;
+> > +	struct rkvdec_core *core =3D ctx->core;
+> >=20
+> >  	enum vb2_buffer_state state;
+> >  	u32 status;
+> >=20
+> > -	status =3D readl(rkvdec->link + VDPU383_LINK_STA_INT);
+> > -	writel(FIELD_PREP_WM16(VDPU383_STA_INT_ALL, 0), rkvdec->link +
+> > VDPU383_LINK_STA_INT); +	status =3D readl(core->link +
+> > VDPU383_LINK_STA_INT);
+> > +	writel(FIELD_PREP_WM16(VDPU383_STA_INT_ALL, 0), core->link +
+> > VDPU383_LINK_STA_INT);>=20
+> >  	/* On vdpu383, the interrupts must be disabled */
+> >  	writel(FIELD_PREP_WM16(VDPU383_INT_EN_IRQ |=20
+VDPU383_INT_EN_LINE_IRQ, 0),
+> >=20
+> > -	       rkvdec->link + VDPU383_LINK_INT_EN);
+> > +	       core->link + VDPU383_LINK_INT_EN);
+> >=20
+> >  	if (status & VDPU383_STA_INT_DEC_RDY_STA) {
+> >  =09
+> >  		state =3D VB2_BUF_STATE_DONE;
+> >  =09
+> >  	} else {
+> >  =09
+> >  		state =3D VB2_BUF_STATE_ERROR;
+> >=20
+> > -		rkvdec_iommu_restore(rkvdec);
+> > +		rkvdec_iommu_restore(core);
+> >=20
+> >  	}
+> >=20
+> > -	if (cancel_delayed_work(&rkvdec->watchdog_work))
+> > +	if (cancel_delayed_work(&core->watchdog_work))
+> >=20
+> >  		rkvdec_job_finish(ctx, state);
+> >  =09
+> >  	return IRQ_HANDLED;
+> >=20
+> > @@ -1510,11 +1512,14 @@ static irqreturn_t vdpu383_irq_handler(struct
+> > rkvdec_ctx *ctx)>=20
+> >  static irqreturn_t rkvdec_irq_handler(int irq, void *priv)
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D priv;
+> > -	struct rkvdec_ctx *ctx =3D v4l2_m2m_get_curr_priv(rkvdec->m2m_dev);
+> > -	const struct rkvdec_variant *variant =3D rkvdec->variant;
+> > +	irqreturn_t ret;
+> > +	struct rkvdec_core *core =3D priv;
+> > +	struct rkvdec_ctx *ctx =3D core->curr_ctx;
+> > +	const struct rkvdec_variant *variant =3D ctx->dev->variant;
+> > +
+> > +	ret =3D variant->ops->irq_handler(ctx);
+> >=20
+> > -	return variant->ops->irq_handler(ctx);
+> > +	return ret;
+> >=20
+> >  }
+> > =20
+> >  /*
+> >=20
+> > @@ -1591,62 +1596,19 @@ static void vdpu383_flatten_matrices(u8 *output,
+> > const u8 *input, int matrices,>=20
+> >  static void rkvdec_watchdog_func(struct work_struct *work)
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec;
+> > +	struct rkvdec_core *core;
+> >=20
+> >  	struct rkvdec_ctx *ctx;
+> >=20
+> > -	rkvdec =3D container_of(to_delayed_work(work), struct rkvdec_dev,
+> > +	core =3D container_of(to_delayed_work(work), struct rkvdec_core,
+> >=20
+> >  			      watchdog_work);
+> >=20
+> > -	ctx =3D v4l2_m2m_get_curr_priv(rkvdec->m2m_dev);
+> > +	ctx =3D core->curr_ctx;
+> >=20
+> >  	if (ctx) {
+> >=20
+> > -		dev_err(rkvdec->dev, "Frame processing timed out!\n");
+> > -		writel(RKVDEC_IRQ_DIS, rkvdec->regs +=20
+RKVDEC_REG_INTERRUPT);
+> > +		dev_err(core->dev, "Frame processing timed out!\n");
+> > +		writel(RKVDEC_IRQ_DIS, core->regs +=20
+RKVDEC_REG_INTERRUPT);
+> >=20
+> >  		rkvdec_job_finish(ctx, VB2_BUF_STATE_ERROR);
+> >  =09
+> >  	}
+> > =20
+> >  }
+> >=20
+> > -/*
+> > - * Some SoCs, like RK3588 have multiple identical VDPU cores, but the
+> > - * kernel is currently missing support for multi-core handling. Exposi=
+ng
+> > - * separate devices for each core to userspace is bad, since that does
+> > - * not allow scheduling tasks properly (and creates ABI). With this
+> > workaround - * the driver will only probe for the first core and early
+> > exit for the other - * cores. Once the driver gains multi-core support,
+> > the same technique - * for detecting the first core can be used to
+> > cluster all cores together. - */
+> > -static int rkvdec_disable_multicore(struct rkvdec_dev *rkvdec)
+> > -{
+> > -	struct device_node *node =3D NULL;
+> > -	const char *compatible;
+> > -	bool is_first_core;
+> > -	int ret;
+> > -
+> > -	/* Intentionally ignores the fallback strings */
+> > -	ret =3D of_property_read_string(rkvdec->dev->of_node, "compatible",
+> > &compatible); -	if (ret)
+> > -		return ret;
+> > -
+> > -	/* The first compatible and available node found is considered the=20
+main
+> > core */ -	do {
+> > -		node =3D of_find_compatible_node(node, NULL, compatible);
+> > -		if (of_device_is_available(node))
+> > -			break;
+> > -	} while (node);
+> > -
+> > -	if (!node)
+> > -		return -EINVAL;
+> > -
+> > -	is_first_core =3D (rkvdec->dev->of_node =3D=3D node);
+> > -
+> > -	of_node_put(node);
+> > -
+> > -	if (!is_first_core) {
+> > -		dev_info(rkvdec->dev, "missing multi-core support,=20
+ignoring this
+> > instance\n"); -		return -ENODEV;
+> > -	}
+> > -
+> > -	return 0;
+> > -}
+> > -
+> >=20
+> >  static const struct rkvdec_variant_ops rk3399_variant_ops =3D {
+> > =20
+> >  	.irq_handler =3D rk3399_irq_handler,
+> >  	.colmv_size =3D rkvdec_colmv_size,
+> >=20
+> > @@ -1757,49 +1719,75 @@ static const struct of_device_id of_rkvdec_matc=
+h[]
+> > =3D {>=20
+> >  };
+> >  MODULE_DEVICE_TABLE(of, of_rkvdec_match);
+> >=20
+> > -static int rkvdec_probe(struct platform_device *pdev)
+> > +static int rkvdec_core_bind(struct device *dev, struct device *master,
+> > void *data) +{
+> > +	struct platform_device *pdev =3D to_platform_device(dev);
+> > +	struct rkvdec_core *core =3D platform_get_drvdata(pdev);
+> > +	struct rkvdec_dev *rkvdec =3D data;
+> > +
+> > +	if (rkvdec->main_core)
+> > +		return dev_err_probe(dev, -EBUSY,
+> > +				     "rkvdec already has a bound=20
+core\n");
+> > +
+> > +	rkvdec->main_core =3D core;
+> > +
+> > +	dev_info(dev, "Registered core\n");
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static const struct component_ops rkvdec_core_ops =3D {
+> > +	.bind =3D rkvdec_core_bind,
+> > +};
+> > +
+> > +static int rkvdec_core_probe(struct platform_device *pdev)
+> >=20
+> >  {
+> > =20
+> >  	const struct rkvdec_variant *variant;
+> >=20
+> > -	struct rkvdec_dev *rkvdec;
+> > +	struct rkvdec_core *core;
+> >=20
+> >  	int ret, irq;
+> >=20
+> > +	if (!pdev->dev.of_node)
+> > +		return -ENODEV;
+> > +
+> >=20
+> >  	variant =3D of_device_get_match_data(&pdev->dev);
+> >  	if (!variant)
+> >=20
+> > -		return -EINVAL;
+> > +		return dev_err_probe(&pdev->dev, -ENODEV, "failed to=20
+get match
+> > data\n");
+> >=20
+> > -	rkvdec =3D devm_kzalloc(&pdev->dev, sizeof(*rkvdec), GFP_KERNEL);
+> > -	if (!rkvdec)
+> > +	core =3D devm_kzalloc(&pdev->dev, sizeof(*core), GFP_KERNEL);
+> > +	if (!core)
+> >=20
+> >  		return -ENOMEM;
+> >=20
+> > -	platform_set_drvdata(pdev, rkvdec);
+> > -	rkvdec->dev =3D &pdev->dev;
+> > -	rkvdec->variant =3D variant;
+> > -	mutex_init(&rkvdec->vdev_lock);
+> > -	INIT_DELAYED_WORK(&rkvdec->watchdog_work, rkvdec_watchdog_func);
+> > -
+> > -	ret =3D rkvdec_disable_multicore(rkvdec);
+> > -	if (ret)
+> > -		return ret;
+> > +	core->dev =3D &pdev->dev;
+> > +	INIT_DELAYED_WORK(&core->watchdog_work, rkvdec_watchdog_func);
+> >=20
+> > -	ret =3D devm_clk_bulk_get_all_enabled(&pdev->dev, &rkvdec->clocks);
+> > +	ret =3D devm_clk_bulk_get_all_enabled(&pdev->dev, &core->clocks);
+>=20
+> Just a note, we'll have a conflict here, someone noted that PM runtime
+> should enable the clock instead, there is a small fix that might be picked
+> before this one. Just rebase if that happens.
+
+I'll rebase before sending the next version
+
+> >  	if (ret < 0)
+> >  =09
+> >  		return ret;
+> >=20
+> > +	core->num_clocks =3D ret;
+> >=20
+> > -	rkvdec->num_clocks =3D ret;
+> > -	rkvdec->axi_clk =3D devm_clk_get(&pdev->dev, "axi");
+> > +	core->axi_clk =3D devm_clk_get(&pdev->dev, "axi");
+> >=20
+> > -	if (rkvdec->variant->has_single_reg_region) {
+> > -		rkvdec->regs =3D devm_platform_ioremap_resource(pdev, 0);
+> > -		if (IS_ERR(rkvdec->regs))
+> > -			return PTR_ERR(rkvdec->regs);
+> > +	if (variant->has_single_reg_region) {
+> > +		core->regs =3D devm_platform_ioremap_resource(pdev, 0);
+> > +		if (IS_ERR(core->regs))
+> > +			return PTR_ERR(core->regs);
+> >=20
+> >  	} else {
+> >=20
+> > -		rkvdec->regs =3D=20
+devm_platform_ioremap_resource_byname(pdev, "function");
+> > -		if (IS_ERR(rkvdec->regs))
+> > -			return PTR_ERR(rkvdec->regs);
+> > +		core->regs =3D=20
+devm_platform_ioremap_resource_byname(pdev, "function");
+> > +		if (IS_ERR(core->regs))
+> > +			return PTR_ERR(core->regs);
+> > +
+> > +		core->link =3D=20
+devm_platform_ioremap_resource_byname(pdev, "link");
+> > +		if (IS_ERR(core->link))
+> > +			return PTR_ERR(core->link);
+> > +	}
+> > +
+> > +	if (iommu_get_domain_for_dev(&pdev->dev)) {
+> > +		core->empty_domain =3D iommu_paging_domain_alloc(core-
+>dev);
+> >=20
+> > -		rkvdec->link =3D=20
+devm_platform_ioremap_resource_byname(pdev, "link");
+> > -		if (IS_ERR(rkvdec->link))
+> > -			return PTR_ERR(rkvdec->link);
+> > +		if (IS_ERR(core->empty_domain)) {
+> > +			dev_warn(core->dev, "cannot alloc new empty=20
+domain\n");
+> > +			core->empty_domain =3D NULL;
+> > +		}
+> >=20
+> >  	}
+> >  =09
+> >  	ret =3D dma_set_coherent_mask(&pdev->dev, DMA_BIT_MASK(32));
+> >=20
+> > @@ -1816,32 +1804,26 @@ static int rkvdec_probe(struct platform_device
+> > *pdev)>=20
+> >  	ret =3D devm_request_threaded_irq(&pdev->dev, irq, NULL,
+> >  =09
+> >  					rkvdec_irq_handler,=20
+IRQF_ONESHOT,
+> >=20
+> > -					dev_name(&pdev->dev),=20
+rkvdec);
+> > +					dev_name(&pdev->dev),=20
+core);
+> >=20
+> >  	if (ret) {
+> >=20
+> > -		dev_err(&pdev->dev, "Could not request vdec IRQ\n");
+> > +		dev_err(&pdev->dev, "Could not request core IRQ\n");
+> >=20
+> >  		return ret;
+> >  =09
+> >  	}
+> >=20
+> > -	rkvdec->sram_pool =3D of_gen_pool_get(pdev->dev.of_node, "sram", 0);
+> > -	if (!rkvdec->sram_pool && rkvdec->variant->num_rcb_sizes > 0)
+> > +	core->sram_pool =3D of_gen_pool_get(pdev->dev.of_node, "sram", 0);
+> > +	if (!core->sram_pool && variant->num_rcb_sizes > 0)
+> >=20
+> >  		dev_info(&pdev->dev, "No sram node, RCB will be stored=20
+in RAM\n");
+> >  =09
+> >  	pm_runtime_set_autosuspend_delay(&pdev->dev, 100);
+> >  	pm_runtime_use_autosuspend(&pdev->dev);
+> >  	pm_runtime_enable(&pdev->dev);
+> >=20
+> > -	ret =3D rkvdec_v4l2_init(rkvdec);
+> > -	if (ret)
+> > -		goto err_disable_runtime_pm;
+> > +	platform_set_drvdata(pdev, core);
+> >=20
+> > -	rkvdec->iommu_domain =3D iommu_get_domain_for_dev(&pdev->dev);
+> > -	if (rkvdec->iommu_domain) {
+> > -		rkvdec->empty_domain =3D=20
+iommu_paging_domain_alloc(rkvdec->dev);
+> > -
+> > -		if (IS_ERR(rkvdec->empty_domain)) {
+> > -			rkvdec->empty_domain =3D NULL;
+> > -			dev_warn(rkvdec->dev, "cannot alloc new=20
+empty domain\n");
+> > -		}
+> > +	ret =3D component_add(&pdev->dev, &rkvdec_core_ops);
+> > +	if (ret < 0) {
+> > +		dev_err(&pdev->dev, "failed to register component:=20
+%d\n", ret);
+> > +		goto err_disable_runtime_pm;
+> >=20
+> >  	}
+> >  =09
+> >  	return 0;
+> >=20
+> > @@ -1849,60 +1831,254 @@ static int rkvdec_probe(struct platform_device
+> > *pdev)>=20
+> >  err_disable_runtime_pm:
+> >  	pm_runtime_dont_use_autosuspend(&pdev->dev);
+> >  	pm_runtime_disable(&pdev->dev);
+> >=20
+> > -
+> > -	if (rkvdec->sram_pool)
+> > -		gen_pool_destroy(rkvdec->sram_pool);
+> > +	if (core->empty_domain)
+> > +		iommu_domain_free(core->empty_domain);
+> >=20
+> >  	return ret;
+> > =20
+> >  }
+> >=20
+> > -static void rkvdec_remove(struct platform_device *pdev)
+> > +static void rkvdec_core_remove(struct platform_device *pdev)
+> >=20
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D platform_get_drvdata(pdev);
+> > +	struct rkvdec_core *core =3D platform_get_drvdata(pdev);
+> >=20
+> > -	cancel_delayed_work_sync(&rkvdec->watchdog_work);
+> > +	component_del(&pdev->dev, &rkvdec_core_ops);
+> >=20
+> > -	rkvdec_v4l2_cleanup(rkvdec);
+> > -	pm_runtime_disable(&pdev->dev);
+> >=20
+> >  	pm_runtime_dont_use_autosuspend(&pdev->dev);
+> >=20
+> > +	pm_runtime_disable(&pdev->dev);
+> >=20
+> > -	if (rkvdec->empty_domain)
+> > -		iommu_domain_free(rkvdec->empty_domain);
+> > +	if (core->empty_domain)
+> > +		iommu_domain_free(core->empty_domain);
+> >=20
+> >  }
+> > =20
+> >  #ifdef CONFIG_PM
+> >=20
+> > -static int rkvdec_runtime_resume(struct device *dev)
+> > +static int rkvdec_core_runtime_resume(struct device *dev)
+> >=20
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D dev_get_drvdata(dev);
+> > +	struct rkvdec_core *core =3D dev_get_drvdata(dev);
+> >=20
+> > -	return clk_bulk_prepare_enable(rkvdec->num_clocks, rkvdec-
+>clocks);
+> > +	return clk_bulk_prepare_enable(core->num_clocks, core->clocks);
+> >=20
+> >  }
+> >=20
+> > -static int rkvdec_runtime_suspend(struct device *dev)
+> > +static int rkvdec_core_runtime_suspend(struct device *dev)
+> >=20
+> >  {
+> >=20
+> > -	struct rkvdec_dev *rkvdec =3D dev_get_drvdata(dev);
+> > +	struct rkvdec_core *core =3D dev_get_drvdata(dev);
+> > +
+> > +	clk_bulk_disable_unprepare(core->num_clocks, core->clocks);
+> >=20
+> > -	clk_bulk_disable_unprepare(rkvdec->num_clocks, rkvdec->clocks);
+> >=20
+> >  	return 0;
+> > =20
+> >  }
+> >  #endif
+> >=20
+> > -static const struct dev_pm_ops rkvdec_pm_ops =3D {
+> > +static const struct dev_pm_ops rkvdec_core_pm_ops =3D {
+> >=20
+> >  	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
+> >  =09
+> >  				pm_runtime_force_resume)
+> >=20
+> > -	SET_RUNTIME_PM_OPS(rkvdec_runtime_suspend, rkvdec_runtime_resume,=20
+NULL)
+> > +	SET_RUNTIME_PM_OPS(rkvdec_core_runtime_suspend,
+> > +			   rkvdec_core_runtime_resume, NULL)
+> > +};
+> > +
+> > +static struct platform_driver rkvdec_core_pdrv =3D {
+> > +	.probe =3D rkvdec_core_probe,
+> > +	.remove =3D rkvdec_core_remove,
+> > +	.driver =3D {
+> > +		   .name =3D "rkvdec-core",
+> > +		   .of_match_table =3D of_rkvdec_match,
+> > +		   .pm =3D &rkvdec_core_pm_ops,
+> > +	},
+> > +};
+> > +
+> > +static int rkvdec_bind(struct device *dev)
+> > +{
+> > +	struct rkvdec_dev *rkvdec =3D dev_get_drvdata(dev);
+> > +	int ret;
+> > +
+> > +	ret =3D component_bind_all(dev, rkvdec);
+> > +	if (ret) {
+> > +		dev_err(dev, "component bind failed\n");
+> > +		return ret;
+> > +	}
+> > +
+> > +	ret =3D rkvdec_v4l2_init(rkvdec);
+> > +	if (ret)
+> > +		goto err_unbind;
+> > +
+> > +	return 0;
+> > +
+> > +err_unbind:
+> > +	component_unbind_all(dev, NULL);
+> > +	return ret;
+> > +}
+> > +
+> > +static void rkvdec_unbind(struct device *dev)
+> > +{
+> > +	struct rkvdec_dev *rkvdec =3D dev_get_drvdata(dev);
+> > +
+> > +	cancel_delayed_work_sync(&rkvdec->main_core->watchdog_work);
+> > +
+> > +	rkvdec_v4l2_cleanup(rkvdec);
+> > +
+> > +	rkvdec_free_rcb(rkvdec, rkvdec->main_core);
+> > +
+> > +	component_unbind_all(dev, NULL);
+> > +}
+> > +
+> > +static const struct component_master_ops rkvdec_master_ops =3D {
+> > +	.bind =3D rkvdec_bind,
+> > +	.unbind =3D rkvdec_unbind,
+> >=20
+> >  };
+> >=20
+> > -static struct platform_driver rkvdec_driver =3D {
+> > +static int rkvdec_probe(struct platform_device *pdev)
+> > +{
+> > +	const struct of_device_id *match_desc =3D pdev->dev.platform_data;
+> > +	struct device *dev =3D &pdev->dev;
+> > +	struct component_match *match =3D NULL;
+> > +	struct device_node *core_node;
+> > +	struct rkvdec_dev *rkvdec;
+> > +
+> > +	if (!match_desc)
+> > +		return dev_err_probe(dev, -ENODEV, "missing platform=20
+data\n");
+> > +
+> > +	for_each_compatible_node(core_node, NULL, match_desc->compatible)=20
+{
+> > +		if (!of_device_is_available(core_node))
+> > +			continue;
+> > +
+> > +		of_node_get(core_node);
+> > +		component_match_add_release(dev, &match,=20
+component_release_of,
+> > +					   =20
+component_compare_of, core_node);
+> > +	}
+> > +
+> > +	if (!match)
+> > +		return dev_err_probe(dev, -ENODEV,
+> > +				     "no matching available=20
+component devices found\n");
+> > +
+> > +	rkvdec =3D devm_kzalloc(dev, sizeof(*rkvdec), GFP_KERNEL);
+> > +	if (!rkvdec)
+> > +		return -ENOMEM;
+> > +
+> > +	rkvdec->variant =3D match_desc->data;
+> > +	if (!rkvdec->variant)
+> > +		return dev_err_probe(dev, -ENODEV, "failed to get match=20
+data\n");
+> > +
+> > +	mutex_init(&rkvdec->vdev_lock);
+> > +
+> > +	dev_set_drvdata(dev, rkvdec);
+> > +
+> > +	return component_master_add_with_match(dev, &rkvdec_master_ops,=20
+match);
+> > +}
+> > +
+> > +static void rkvdec_remove(struct platform_device *pdev)
+> > +{
+> > +	component_master_del(&pdev->dev, &rkvdec_master_ops);
+> > +}
+> > +
+> > +static struct platform_driver rkvdec_pdrv =3D {
+> >=20
+> >  	.probe =3D rkvdec_probe,
+> >  	.remove =3D rkvdec_remove,
+> >  	.driver =3D {
+> >=20
+> > -		   .name =3D "rkvdec",
+> > -		   .of_match_table =3D of_rkvdec_match,
+> > -		   .pm =3D &rkvdec_pm_ops,
+> > +		.name =3D "rkvdec",
+> >=20
+> >  	},
+> > =20
+> >  };
+> >=20
+> > -module_platform_driver(rkvdec_driver);
+> > +
+> > +static bool rkvdec_of_has_available_node(const char *compat)
+> > +{
+> > +	struct device_node *node;
+> > +
+> > +	for_each_compatible_node(node, NULL, compat) {
+> > +		if (of_device_is_available(node)) {
+> > +			of_node_put(node);
+> > +			return true;
+> > +		}
+> > +	}
+> > +
+> > +	return false;
+> > +}
+> > +
+> > +static int rkvdec_create_platform_device(struct platform_device **ppde=
+v,
+> > +					 const struct=20
+of_device_id *match)
+> > +{
+> > +	struct platform_device *pdev;
+> > +	int ret;
+> > +
+> > +	pdev =3D platform_device_alloc(match->compatible,=20
+PLATFORM_DEVID_NONE);
+> > +	if (!pdev)
+> > +		return -ENOMEM;
+> > +
+> > +	ret =3D platform_device_add_data(pdev, match, sizeof(*match));
+> > +	if (ret)
+> > +		goto free_platform_device;
+> > +
+> > +	ret =3D platform_device_add(pdev);
+> > +	if (ret)
+> > +		goto free_platform_device;
+> > +
+> > +	ret =3D device_driver_attach(&rkvdec_pdrv.driver, &pdev->dev);
+> > +	if (ret)
+> > +		goto del_platform_device;
+> > +
+> > +	*ppdev =3D pdev;
+> > +
+> > +	return 0;
+> > +
+> > +del_platform_device:
+> > +	platform_device_del(pdev);
+> > +free_platform_device:
+> > +	platform_device_put(pdev);
+> > +	return ret;
+> > +}
+> > +
+> > +static struct platform_device *master_pdevs[ARRAY_SIZE(of_rkvdec_match=
+) -
+> > 1]; +
+> > +static int __init rkvdec_init(void)
+> > +{
+> > +	unsigned int i;
+> > +	int ret;
+> > +
+> > +	ret =3D platform_driver_register(&rkvdec_core_pdrv);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret =3D platform_driver_register(&rkvdec_pdrv);
+> > +	if (ret)
+> > +		goto unregister_core_driver;
+> > +
+> > +	for (i =3D 0; i < ARRAY_SIZE(master_pdevs); i++) {
+> > +		if (!
+rkvdec_of_has_available_node(of_rkvdec_match[i].compatible))
+> > +			continue;
+> > +
+> > +		ret =3D rkvdec_create_platform_device(&master_pdevs[i],
+> > +						   =20
+&of_rkvdec_match[i]);
+> > +		if (ret)
+> > +			goto unregister_platform_devices;
+> > +	}
+> > +
+> > +	return 0;
+> > +
+> > +unregister_platform_devices:
+> > +	for (i =3D 0; i < ARRAY_SIZE(master_pdevs); i++) {
+> > +		if (master_pdevs[i]) {
+> > +			platform_device_unregister(master_pdevs[i]);
+> > +			master_pdevs[i] =3D NULL;
+> > +		}
+> > +	}
+> > +	platform_driver_unregister(&rkvdec_pdrv);
+> > +unregister_core_driver:
+> > +	platform_driver_unregister(&rkvdec_core_pdrv);
+> > +	return ret;
+> > +}
+> > +module_init(rkvdec_init);
+> > +
+> > +static void __exit rkvdec_exit(void)
+> > +{
+> > +	unsigned int i;
+> > +
+> > +	for (i =3D 0; i < ARRAY_SIZE(master_pdevs); i++) {
+> > +		if (master_pdevs[i]) {
+> > +			platform_device_unregister(master_pdevs[i]);
+> > +			master_pdevs[i] =3D NULL;
+> > +		}
+> > +	}
+> > +	platform_driver_unregister(&rkvdec_pdrv);
+> > +	platform_driver_unregister(&rkvdec_core_pdrv);
+> > +}
+> > +module_exit(rkvdec_exit);
+> >=20
+> >  MODULE_AUTHOR("Boris Brezillon <boris.brezillon@collabora.com>");
+> >  MODULE_DESCRIPTION("Rockchip Video Decoder driver");
+> >=20
+> > diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+> > b/drivers/media/platform/rockchip/rkvdec/rkvdec.h index
+> > a24be6638b6b..36eadcfcabdb 100644
+> > --- a/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+> > +++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.h
+> > @@ -125,23 +125,28 @@ struct rkvdec_coded_fmt_desc {
+> >=20
+> >  	u32 subsystem_flags;
+> > =20
+> >  };
+> >=20
+> > -struct rkvdec_dev {
+> > -	struct v4l2_device v4l2_dev;
+> > -	struct media_device mdev;
+> > -	struct video_device vdev;
+> > -	struct v4l2_m2m_dev *m2m_dev;
+> > +struct rkvdec_core {
+> >=20
+> >  	struct device *dev;
+> >  	struct clk_bulk_data *clocks;
+> >  	unsigned int num_clocks;
+> >  	struct clk *axi_clk;
+> >  	void __iomem *regs;
+> >  	void __iomem *link;
+> >=20
+> > -	struct mutex vdev_lock; /* serializes ioctls */
+> >=20
+> >  	struct delayed_work watchdog_work;
+> >  	struct gen_pool *sram_pool;
+> >=20
+> > -	struct iommu_domain *iommu_domain;
+> >=20
+> >  	struct iommu_domain *empty_domain;
+> >=20
+> > +	struct rkvdec_rcb_config *rcb_config;
+> > +	struct rkvdec_ctx *curr_ctx;
+> > +};
+> > +
+> > +struct rkvdec_dev {
+> > +	struct v4l2_device v4l2_dev;
+> > +	struct media_device mdev;
+> > +	struct video_device vdev;
+> > +	struct v4l2_m2m_dev *m2m_dev;
+> > +	struct mutex vdev_lock; /* serializes ioctls */
+> >=20
+> >  	const struct rkvdec_variant *variant;
+> >=20
+> > +	struct rkvdec_core *main_core;
+> >=20
+> >  };
+> > =20
+> >  struct rkvdec_ctx {
+> >=20
+> > @@ -152,8 +157,8 @@ struct rkvdec_ctx {
+> >=20
+> >  	struct v4l2_ctrl_handler ctrl_hdl;
+> >  	struct rkvdec_dev *dev;
+> >  	enum rkvdec_image_fmt image_fmt;
+> >=20
+> > -	struct rkvdec_rcb_config *rcb_config;
+> >=20
+> >  	u32 colmv_offset;
+> >=20
+> > +	struct rkvdec_core *core;
+> >=20
+> >  	void *priv;
+> >  	u8 has_sps_st_rps: 1;
+> >  	u8 has_sps_lt_rps: 1;
+> >=20
+> > @@ -179,7 +184,7 @@ struct rkvdec_aux_buf {
+> >=20
+> >  void rkvdec_run_preamble(struct rkvdec_ctx *ctx, struct rkvdec_run *ru=
+n);
+> >  void rkvdec_run_postamble(struct rkvdec_ctx *ctx, struct rkvdec_run
+> >  *run);
+> >  void rkvdec_memcpy_toio(void __iomem *dst, void *src, size_t len);
+> >=20
+> > -void rkvdec_schedule_watchdog(struct rkvdec_dev *rkvdec, u32
+> > timeout_threshold); +void rkvdec_schedule_watchdog(struct rkvdec_core
+> > *core, u32 timeout_threshold);>=20
+> >  void rkvdec_quirks_disable_qos(struct rkvdec_ctx *ctx);
+>=20
+> So not that much, yet the iommu restore hack seems broken now at first
+> sight.
+
+I don't agree for this commit.
+
+> Nicolas
+
+
+
+
