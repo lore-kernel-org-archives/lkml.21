@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044689;
-	b=Y3E5G2ECakmTCTYJEjR7ByeNfX2gP2UA7VnXQCTqmcblFk4aFP14T7xRmtnjechNlxHm
-	 6jtWeUHqDNktpb1O3FWqwiC/LAI5lF0pcQC1A93aY0En0kFAfcG3WLFIe3p3PkQeFPRSl
-	 t/fOR7KCC8EVzTUG5TbpiE/tuUoQhziIzI0kBGaB++tCL+ZAQIPYNf9T//Fq2NMV+I1bV
-	 VrKcmBn9GFTZLGBbT9XrIiLjA/Axu0dI3Npr4G9IViuhFaPr+BlBHhjpNFp01TaXLo3Wp
-	 kgt4UBodzR2Xwxm8PoaU3J44UsV/8ZBbQ8Fx4Lu8E1OXOaFhU8FnQZP//QQIGo2PpTw==
+	t=1796044700;
+	b=1UUhVh/ss59oYxu092a8AeScElQ6MVrg9tADu/dRpXz+bUC8lnWgbKVhFkWdwzcyXoJi
+	 f3UobzVUn1ngAyjiRG+LPvLZPJIuPyjHIoYfv87nIFaBllpouxrcFw7QptPaR5YzK4t3r
+	 hLdQcswz6kdoQJTZ7zrtPyQ5UO+0tEYX7LsFIlikisaRSP6HiUCUysQL6BpYwdYRga4Qu
+	 Bzf9dU8uhsvX9g1MEJ0ZtpXIms5t3zrfVXjXJrmN3cH+PtifrhqM/mErgBDXOz+nNo8mX
+	 4uTxQh0G+EwdNjVSCX1jjwRDQSr4Q+lWPKm7O4/I800WEqBRLv91j9rq0nh3Owl4fRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044689;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MDcuYBMattxsJCdtLT1KxvSbfM6n61PPSe9HmP/1x48=;
-	b=1yK4ulB2eWLz/maL+yhKWg/2i9jxYFRrRrAyx3Z0fc+PRbzDQUZsD3rpVfoe3XEO8L8n
-	 /MP5N+orsJxbDR1/9aEEY3PlhLjNSBSSxuWBhU+89ht/0qlGY9MD01FVVrRmwuJhUjdac
-	 Xbga7F90LGujS1XceEDmhLYezNkJ3o/HfUAdhsWAD9NIMc+B8hK5HlkYqXKxDMZauaQdw
-	 CesmsXkeUhDJlwElKcMMeCPTZol9ZjomyZ+yDr5hfIKx1x/7uW0hKjviDTF+oeWidH2vD
-	 0r2EqoX/qKDnGFsxsQ4JYafeRjgerlkd8/Rf+7poTgbj0gAnWjlRq46BR1G+gBE/Nhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044700;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=Fz+/vww1tj1KObrtAPx5iqBr6UWAHCynAGHD8U5hyXU=;
+	b=yk0mvNZOxHKOT51gdNjM4tql3K2WBb/sOJ7N699EUEFN73MXzjfOtMY49UCa9zbtn7ny
+	 oKYjr+XpYrzK7Rm+B/sqVvcy2QnbCqteJzogWWGVLpdWioH3Uxd22ZU90Wat+olQjTEWy
+	 bP4F0g/OO4QRe18NzT3wro61b3YnYMwOotlhziFuDyYXEV153p+zgfQOC0KOut+B+60Qk
+	 baW3QrBsQ5MsJDjrWbG225BDRD75B3aT+GMfo97gqyTtKa5EAX2CoJGCdY2lQttX50qXK
+	 3h0PgBrqNNmJkPyOu5xMCRRkvR32IGY3kUDNcIuwyPL5upOCAzfhUuVWnRN47P6pLGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=kJ1kDjV9;
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF898606A332;
-	Mon, 30 Nov 2026 13:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF898606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=kJ1kDjV9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=MDcuYBMattxsJCdtLT1KxvSbfM6n61PPSe9HmP/1x48=;
-	b=kJ1kDjV9BV2mOlXaqN1QtNhA1Ulx+6DH3IPf5SVJ2hg1Mn4Uul0kNvIiJNBnm1
-	G2bTi6kb7x5y9qSHkO+unlesFozCozEw4DdfajMIkt++N2lr59qIopFCkKEneZL2
-	Yu2xAFaCQyLH7UM+vCtkHCqP0Xyf8nsOlVS7t/gcqIWlI=
-From: Bilal Hashim <AeeSec@126.com>
-To: Viresh Kumar <viresh.kumar@linaro.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rust: opp: clone cpumask before adding OF table in
- from_of_cpumask()
-Date: Mon, 30 Nov 2026 21:17:24 +0800
-Message-ID: <179604464473.13032.3572169864639839233@126.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951EB606A325;
+	Mon, 30 Nov 2026 13:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 951EB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 7F59D68AFE; Mon, 30 Nov 2026 14:18:15 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:18:14 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Naman Jain <namjain@linux.microsoft.com>,
+	Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Oscar Salvador <osalvador@suse.de>,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Leon Romanovsky <leon@kernel.org>, Keith Busch <kbusch@kernel.org>,
+	linux-block@vger.kernel.org, linux-mm@kvack.org,
+	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device
+ pgmaps
+Message-ID: <20261130131814.GD29203@lst.de>
+References: <20261126053433.88531-1-namjain@linux.microsoft.com> <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org> <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com> <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,55 +56,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wDnVyRldw1rJ+dtEQ--.45665S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyrur45tw1xXrW5Kr48WFg_yoW8WrW8pr
-	yUJFWUtrWYgFyxG34DXa1Igry8G3ykX34vyw4UJ3yFva4fCw18tr1qqa1ag3WDG395Gr1F
-	vryqgF4aqa4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUzVbUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrAgWsGsNd2h99AAA3y
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-In Table::from_of_cpumask(), CpumaskVar::try_clone(cpumask) is currently
-called after bindings::dev_pm_opp_of_cpumask_add_table() succeeds. If
-the cpumask allocation fails, Table is dropped before table.cpus is set,
-so Drop does not call dev_pm_opp_of_cpumask_remove_table() and the
-C-side cpumask OPP table is leaked.
+On Sun, Nov 29, 2026 at 11:32:20AM +0100, David Hildenbrand (Arm) wrote:
+> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
+> quite clear. In memremap.h it's a bit weird.
+> 
+> If this is all about bios, I'd squeeze that into the filename and make it
+> clearer for *what* they are compatible.
 
-Clone the cpumask before calling dev_pm_opp_of_cpumask_add_table() so
-that an allocation failure returns cleanly without leaking the OPP
-table.
-
-Fixes: d52c7e868fbc ("rust: opp: Add abstractions for the OPP table")
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
----
-Changes in v2:
-- Drop the unreachable Self::from_dev() error rollback hunks in
-  Table::from_of() and Table::from_of_cpumask() and keep only the
-  CpumaskVar::try_clone() move (thanks to Zhongqiu Han).
-- Update commit message and add Fixes: tag.
----
- rust/kernel/opp.rs | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
-index 62e4467..1236ce3 100644
---- a/rust/kernel/opp.rs
-+++ b/rust/kernel/opp.rs
-@@ -687,6 +687,8 @@ impl Table {
-     /// entries.
-     #[cfg(CONFIG_OF)]
-     pub fn from_of_cpumask(dev: &Device, cpumask: &mut Cpumask) -> Result<Self> {
-+        let cpus = CpumaskVar::try_clone(cpumask)?;
-+
-         // SAFETY: The cpumask is valid and the returned pointer will be owned by the [`Table`]
-         // instance.
-         //
-@@ -696,7 +698,7 @@ impl Table {
- 
-         // Fetch the newly created table.
-         let mut table = Self::from_dev(dev)?;
--        table.cpus = Some(CpumaskVar::try_clone(cpumask)?);
-+        table.cpus = Some(cpus);
- 
-         Ok(table)
-     }
+This is not about bios at all.  And despite the extremely misleading
+subject it also has nothing to do with direct I/O at all.  Fundamentally
+is is about dma mapping, as each incompatible pgmap or pgmap vs non-pgmap
+pages can't be mapped in the same IOMMU transaction.
 
