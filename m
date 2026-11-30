@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049053;
-	b=qcLWs2nyWTVHlW9bWdx6U5jPRLFy68nZNVcYNVfTKkkJT4ZgOaR1j4Up5pM4TAxDc4NC
-	 FL0uggbGt8oUIW9XUHGEI4JfjzHE1kKMNNbkoqVgL99iZWZU4Zwubw5LMgh4q/YDz6Pot
-	 Z8OsNbODI86aULP3IK2AGJKGoNy3E+ECk3owMoBISqvRfiPm7DBuyWGldwgklannCGwYs
-	 q4ELUAcJHgXVByNRVvN2/5/m/4PSY0Rd2ciYI7mrH0lteZN1cwP/TUj9UNNsyki1fY9pN
-	 QMIzZ5X31TsvbtEENEvbHdJ+RIY327HtF57nkDlLK/Sura1EP5uk8PXdYTp16b2IQ/A==
+	t=1796049058;
+	b=sveV6rrSxGZAU+SnFP6uBXEJww3NXkSFmYCl473Sxu0z1JJq/wqQ+a20uBW2l1cYe7N5
+	 iCwpoV403hrBax7jAAgVWaeWunhV6tjVYhHHKQjwzHdw2E9fq067yZQwZkyeGJhmPzTOH
+	 5D7zchye7Sym9MbHluwFKmX1ngzX7FdALAVHjMX8CDGxYn1oyncoccMSnil12F8AUQa8i
+	 oJVP+0GRUVgqZPoljzyg19WB4LdpiVyLcBNxdo/bn30p4kvVuiKRpPuJHywVwBoPmPwj9
+	 NU43gBQJGe9zzFGj7fjUmBmZrSZtOfwduz6cZKojdmMz3sLgaumXAVJLe1k1bLf6uFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049053;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jMCVu4DU6cKVA3+HhdpOlk/bG3HkufIEPptSCT8Fetg=;
-	b=H6cZSEt6Q02bq6DICeLLKAzUkYGk2+2G5tngcE7AJu7h71AMw1h1pyJBNcUcwmROpi57
-	 QEsMMY6RHHMn7B+3zT8EgEiTCJCxc4iqySbHPUBhmypPfu2+pBXgFWRssWSMny7vMuh5c
-	 ctYz5emb55ad+xOAEfs5l1vuUsvH3j/8ow69vF0TgEDbU9wMi5zPLrn80lfEZeHf8cYaK
-	 eI6WpeXhszEg/XY3UKa/5E+DCIp2i2PrTG3lDphidcgPpd/kWuvVLPMM25FvyQiEkYPZq
-	 z8JXMJLoWhnLTOy58mVT0j7yprWkf/SSBwWL27LQ0u7OsnM+jzMF40MI9GSv92/UgxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049058;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=P/icFdb6dgXu/Tc1rFMe1MezQ1IjSLGJT+1ldOyO5yE=;
+	b=s9vs5RUhEVqme5R8oRdj0qZbr48V1br3IC35VxeFNBJjiXrxDc8SOBtnwPTEkuJu4aJf
+	 P2QplqHoeKEmdB/bK0Vk81X8Y42x1bLr9VUJ8aLDrYqiBSNjTvhFmOq/Cpz3arjKEVr3d
+	 lhYQ0H3Nbn/q2GPRE+LUR7yzPuXA+mAFiQ0Cx3vhcdo3SG+6ScsVTTyBZWe8eQkUxx5Ss
+	 5ANmdh8z5yDBYAmcBydifF9afjwUkKr7DIrG8iPXvh3ohAokpo70Ui7kreKKKpY2iXxlO
+	 2Eh3S88ieHMQ81088OhTRC4GvfRom1U2AcS1VXHVkBZok8Y5bBJrMN8mZ8ToBUhrF4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en7ax5gl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hRa8dHxs;
+	arc=none smtp.remote-ip=95.215.58.223
+Received: from mta1.migadu.com (out-223.mta1.migadu.com [95.215.58.223])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2487A606A325;
-	Mon, 30 Nov 2026 14:30:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18313606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:30:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18313606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en7ax5gl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869461F00896;
-	Mon, 30 Nov 2026 14:30:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049052;
-	bh=jMCVu4DU6cKVA3+HhdpOlk/bG3HkufIEPptSCT8Fetg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=en7ax5glWSUnmuyJ7N2HA5tgnKNRDkgbVPRvfM0AiahS7SwMucuMc+oY4kLVgf8OB
-	 KSqLxGbI3jnlVko5bnnkr04/Kj2NDKT85FChZFxqca6yt0e+H2M4rL0KlR0xU0BTCM
-	 eV1N6g2Vj2JIZkhmc3wL45pdMvzCMKf66Xg/ChOC4ZJrNriPHwV0VzRmiSsOgtfx9j
-	 ubJ3kDrmriEYDmXZ6MDefo8F2yggsVL3rteF4hwd/PZmTJbZJGU1XwDhTT8lSOpIfO
-	 WLvzYcErWqxVnJEjiaZCq3gAhU8X3DFdN1c26uOfp2o4/WxQcGI95/z/uN/QP8ngSp
-	 hFT7J16DVDVrA==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Cong Nguyen <congnt264@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261128164039.1831620-1-congnt264@gmail.com>
-References: <20261128164039.1831620-1-congnt264@gmail.com>
-Subject: Re: [PATCH] regulator: qcom-labibb: use the platform device in
- dev_err_probe()
-Message-Id: <179604303634.253439.6911609186261922134.b4-ty@b4>
-Date: Mon, 30 Nov 2026 12:50:36 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hRa8dHxs
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ANQHgiIxtvkVN0o2489odr1GxrTKcdyWqy9cXvrAfS4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796049056; v=1; x=1796653856;
+ b=hRa8dHxsmq+vcHoEwmvWpEpW2rMk1z7z1gniCdcIr3OKTZsS3w7PGs+20wxG1f8Tyxz56r/Q
+ RyP7J7JvzH7z8LiGiqDIsZaaGoIYQGnkhoJSvxjVntww+af3Kd7ydCF4ZoXrVhvuLxx03YA2qcy
+ E4ok8x5XB8xUVpjYEMXELf90=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2163897bc8bdb266;
+	Mon, 30 Nov 2026 14:30:55 +0000
+X-Mizu-Trace-ID: 2163897bc8bdb266
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <83fee173-9f1a-4f64-9df1-de89940e8664@linux.dev>
+Date: Mon, 30 Nov 2026 11:39:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] ASoC: tas2783-sdw: ensure PM runtime active to fix no
+ sound issue
+To: Baojun Xu <baojun.xu@ti.com>, broonie@kernel.org
+Cc: tiwai@suse.de, andriy.shevchenko@linux.intel.com, 13916275206@139.com,
+ alsa-devel@alsa-project.org, shenghao-ding@ti.com,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, k-yi@ti.com,
+ henry.lo@ti.com, robinchen@ti.com, niranjan.hy@ti.com, pin-hao.huang@hp.com,
+ Syed.SabaKareem@amd.com
+References: <20261130000912.492-1-baojun.xu@ti.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <20261130000912.492-1-baojun.xu@ti.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1157; i=broonie@kernel.org;
- h=from:subject:message-id; bh=JZsP5eyrihyYrO+rL23vOnocfirDnzV2+su4LgmCkcM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5O2YqTvo2W/GU8KGA/tyrgrMW8bBwazYdaQvanDQ5q
- +3bwkelHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIzFqGf0Y1jx3W/YwJCU3u
- bDvgpzz7+TdtPoZkK+fbb7TOSt2W3crwh/O56zQd/YPP34c5bMi1DWHpPlm+dtXmhW9/feeNTph
- 1nR8A
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 28 Nov 2026 23:40:39 +0700, Cong Nguyen wrote:
-> regulator: qcom-labibb: use the platform device in dev_err_probe()
+On 11/30/26 01:09, Baojun Xu wrote:
+> Fix an issue where sound output fails after multiple reboots.
+> The driver now explicitly ensures the device is in PM runtime active state
+> during initialization/resume to prevent the codec from remaining in a
+> low-power state..
+> 
+> Signed-off-by: Baojun Xu <baojun.xu@ti.com>
+> ---
+>  sound/soc/codecs/tas2783-sdw.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
+> index 08b37e7b3a9e..86c1fb153abd 100644
+> --- a/sound/soc/codecs/tas2783-sdw.c
+> +++ b/sound/soc/codecs/tas2783-sdw.c
+> @@ -1105,7 +1105,7 @@ static s32 tas_init(struct tas2783_prv *tas_dev)
+>  	pm_runtime_set_autosuspend_delay(tas_dev->dev, 3000);
+>  	pm_runtime_use_autosuspend(tas_dev->dev);
+>  	/* make sure the device does not suspend immediately */
+> -	pm_runtime_mark_last_busy(tas_dev->dev);
+> +	pm_runtime_set_active(tas_dev->dev);
+>  	pm_runtime_enable(tas_dev->dev);
 
-Applied to
+There are two issues with this change I am afraid:
+- first why would you keep a comment related to mark_last_busy() but
+remove that call?
+- and then the set_active() is typically done when the device becomes
+attached, not when the driver/component is probed. See other drivers for
+reference, e.g. rt711
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+/*
+ * PM runtime status is marked as 'active' only when a Slave reports as
+Attached
+ */
+if (!rt711->first_hw_init)		
+	/* update count of parent 'active' children */
+	pm_runtime_set_active(&slave->dev);
 
-Thanks!
 
-[1/1] regulator: qcom-labibb: use the platform device in dev_err_probe()
-      https://git.kernel.org/broonie/regulator/c/21cff6dd85cb
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+It does look like your driver is indeed missing the set_active() call,
+but you added it in the wrong location.
 
