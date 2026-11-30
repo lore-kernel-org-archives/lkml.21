@@ -1,93 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796025196;
-	b=Ua2vhsBThiKut6c3fvQ/qgVIbyWaDh4wPKyHDlWALbArDAld3MoC+p+c1r5z13OrJxsL
-	 Gm1TgPIoXH37CbBfbuP0r2yq+mzdcUwfBTrRx6/aCZQVVBY5w6Ps0dUotwYwAUcjZE+SF
-	 eVqBEnBPab2pR8vh8f5kMdyxKdbYcpUAG/KUXaQQZrLuQNI6kOgPHIsEIRVH31YY+3gx0
-	 gjSrgGwqHj5855zo2NzLXPKKX0BQRQUny2MlyZB3Mw7rZHI3VU9Yy/f+Z6q3KPpD6eAcL
-	 jPut4zLqh5cGXZRzApg8TcTQy1Xuc9MqezZadMyMkqd1KfRjhza8MoM1p5aqdBKMoAQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025196;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FKEU8qjCdrosVWEuEJrduqDSFYXCCtHl2TiCxqXmebw=;
-	b=rQqaxeUnKHjwTHrCd39cSnc18/wZfKfexDZ/qbSITAwYWKHOgW6RDJ5TsUNNuP0xZDMy
-	 XUOY9++d9EBCQ/Uxf72EU0XinlOu0n/HxpDbbCvcgnl13plbp2e1oGgIkf/rTHTeMoMPu
-	 ZTfLnJI/iEZt13Y00Wn2ctQLzwb1CYtAG0Ckeh847aekk9ZcZj3g5xh1CxCqNXhe852uB
-	 kfHUcjePLNIZxh9MX8+9yhpZCaDk3dgkwFSjzHlLv/OiQFmM/KKxBlxxjr00BrDd6ZGx+
-	 gKrOY3S1WIeRPEQ4IvqPq8r5FPsZ0LDG8VPaF0LP0+fLm4Uujg2GL7ylISxTGnp+V+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W1vn1hxE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.6
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010006.outbound.protection.outlook.com [40.93.198.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796025228;
+	b=kRtfcYhWGoSTAwwh6Mtuuzvl+ZOD1MYQn0QAxrafeUiCpnO8/BPq2fBYD3yaTSRZcNx9
+	 0XOEs2hCmPMpD8+K22oaz3vJ7WuTOxI+76D+RnEpFjV5ukwWucjjPu/cMoxNbtIYhc1NY
+	 ep8Vqejbg/LTlqZoFz2RkcDH8Ke3UbxkeIGaHdIKvlNEyKeM48B3HgGe3vM2WNfA4aD7B
+	 B3d2/6SqGtk0ncYtHVSoV5Wp25mlC3KYZuOKmb1kA84sihPA2nEzlg8iLGYMf30wCj8Q3
+	 PDuuwdelKzUDzsTtZawry0jCgxPgcD6YgxlZXOr1aY1U1Le4sVQ7UEgRRErKe6ZUI0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025228;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KSiV1OKr6YUN7IM21nGhurLagPz8N4x8nEwK/gKWChM=;
+	b=KQZPJa7lPTtceErAcmI/3zT+WYT1I91gn3j+LP2mJAniwnePkZevijBk1fVUpPpuYamA
+	 ec/UE+0uZtrmHvYOjQ8OWFvRANx/hmzJIWCFf6v/dRrRwo1UiGx0KU2PjzgHzLnnemUaE
+	 L7i/LUtohTh9qrrGlnw2/31PZH6Bt69LSE/0azQtZ6TsiK+RUgCGLLvyVz4YN0462qX2Z
+	 K73Ecx6UNLMHiA0xu7LQos8xX3wPpH8KwuUeQF5oYemOE7UTQcZwSYI1y0gdN8GIsFLuk
+	 wMeP3J+lajOSMcLR2OlANdZXXcuLZo0KcMzgsyQfrZvBygnZr2oO7LJ2RAT2AwvH2wg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oLBGqnQW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XLtV6sUf;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59600606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59600606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96343606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96343606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W1vn1hxE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qxe8b5o0DkYjFa8ZCuwJ9iqLLmSt7KNKltnpDCzP7TamsG1y9jhEr1araZdVqor9ba5ETBc4xDrDKTYyZYkIXlauOWy+t2b+1Y0P7j0Y7w9NOkOvsgzbWZiuq2eLHyDfQWQ3xilhEXvr+KfVQYAvIhG7R2599xDnW7OksEHwM7GvOOjlfIVNFk5HCHG+gfXDUKpdKvWsESQOnGNC/6Rf7BPfdDzebZ7A0p5nCOJS4LrYFxOOQm2xtDNsnupEO1Lzmy1+SJ7/vN3J4lxD8XNM9ekq2eIojyq1eo8AugsVhNnGbQ7wflF5FinIuXxuh5iG8zqJCA3k3510jhtLCpj6sQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FKEU8qjCdrosVWEuEJrduqDSFYXCCtHl2TiCxqXmebw=;
- b=tcOyG0WRivmQQmfIBC4Ka2gqOmn2U2yYYo3tunoDTfddsbWDHLsBR+uxYScurtda8kQH67Gr7whqkc8dOozo+60yhqo/EYxuE8XxeK6afeIeRD/+AL7sHzyDGEbZAVeZai0CxeYIso5q2Ot3Agi35i/LjUl88bnjPl1hjUMVd7PDOT49lmDXq8CO4RLZ56WKwOdXJr15KnQ+jXJyxPD/9CU7eSGQjZaXIQGG5DiTIM6Hls/By4bunKwJCEso2XBaqxLHce9UgA9xlhj9ktUTtHnoHh4FOTnr+D+ebxYskAAQfErJ503JLSEFYRnUpG4DZrG3DLCt76dyQgW4/BhJqQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FKEU8qjCdrosVWEuEJrduqDSFYXCCtHl2TiCxqXmebw=;
- b=W1vn1hxENOn0qdEmBsv0iC1+HeZDKxdIxEGKZ4bPGcll783EY87d/pXZoiCYZN2M8IV0EGLhPoFNGUQD4qE9PLHRc6kDPsw0bzc9b/FxsEQQp95Wyy3tI5fethV/kTgZcdzlVH6d7TcFGnOFHXakqtC8vezgkLqREvl9FmS2sc41cGzq3IqEK7YPmkQKubP1ml6UcyZJl9Wco1atjpGTRnw9p+ahiaVtBKICCSd6HGin49bZ9NZ4o72o7ZtVPFYKvluwu1kDfIJUg4JDy3HUVvs9mSpRmxdizbzBmZAPS1PjvpJVCJzJRG2ciZZHPMtiLeMxLciBK2CSQbPJEtVB7A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by CH3PR12MB7523.namprd12.prod.outlook.com (2603:10b6:610:148::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 07:53:10 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 07:53:10 +0000
-From: Andrea Righi <arighi@nvidia.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: Masoud Aghasi <maghasi@disroot.org>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix unbounded format string reads in the bstr kfuncs
-Date: Mon, 30 Nov 2026 08:53:03 +0100
-Message-ID: <20261130075303.1261456-1-arighi@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR4P281CA0149.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:b8::15) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oLBGqnQW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XLtV6sUf
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GLjQ2039619
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=KSiV1OKr6YUN7IM21nGhurLagPz8N4x8nEw
+	K/gKWChM=; b=oLBGqnQWydVMYkSZJPYIOUTkxAThwKQnlQdXa39HeV5JvgQdHk6
+	If2QAU+P1W1PLeqY+DtEA7cYYRFtkZBUhBilzLPDKVIP4OjdI/nF9OtCwOzE6qWu
+	vht3MYLBsgnhi40+FujJJPJ1i3/K3o9uNSnXKKiMZKAhAdEhuHgDb6vpI9mJmXIi
+	b7JEeIpkXzsxTmyJqx/04/P4mzqc/5SMWIX0Ba/pN8uS3YLAwRMouOUzv7pKcYk3
+	WM++V6Bz34x68gXM/wgvtsYp9nrpXbWvbVZBgnIs27ggnplzWQUrTt4LgR+pS6Xr
+	DZ16vhoKw+QKbuNEpMGZ6hfsAo5Ju3fSk4Q==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurjbt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:53:46 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso12105596eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:53:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796025226; x=1796630026; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KSiV1OKr6YUN7IM21nGhurLagPz8N4x8nEwK/gKWChM=;
+        b=XLtV6sUftIpcJWCAybQXCvv9ad4HZYhj4adId9s/AWitXTcIgpV9rON0kYdJ+tzVAI
+         m7bDPgEvT0SXAGfbeHo0qBx3SeXmqCNSj5gbT8sR0qJn6N6CZ24J2Lr/WCqR7kZ/Ap8j
+         WH6KiSVXm7wVXHg5hjRaQu6Nmzne/9hBnbpzs9cZZ4HsDBATN8wH6a2+VpQ/deo0O9FO
+         9wFlJPInMynTWDnzlnd5CVqHzWqxBKiADHxMRsAlyqDroj9iNiisGBv1RTA3ClXEimqG
+         azZqeFuvz4KO4AtswU/JEsM2uEibmkZ4NU5U8ybiU9beJC7NhraMA94o7EJMZqEs6sEe
+         tb+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796025226; x=1796630026;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KSiV1OKr6YUN7IM21nGhurLagPz8N4x8nEwK/gKWChM=;
+        b=J8o2EfixOAJfe6LxHD71HxoKXsFaKF6tTx96G2sqXsFmlA8oc8icImYcvNep+PiVow
+         vgFYPAjy2istSM6V7xJ+MaaYT1ZjOhVAVF+gngXjV48AuwOPoMnnynk87rI9KHnuXg2x
+         lt9HBIDc9dHvgnmu0rQxxvm03D3iw606jiqoK2U1VL/7R5e+MQg1HDPS7Engbab6XSQm
+         HLdQe86EktOMb4I/O/wZBmss+sfpcrXIiICh0VKPXqQ+dKzXtgIgTF11/0FSg5j0KKtU
+         d2RYgsE6AuwQqQbEWeN1fhUKniY97QtbOGSAmvPgvJDQ7XL71TUlPpMcqK9iORPTWLeR
+         6+1w==
+X-Forwarded-Encrypted: i=1; AL+hErHjz3kmBdvjPdPrMjSuvwknCkEEo5LEvsVOGy91FJQ1tpDCYV6mhjjaJuoib/sxJaw1LPqTLTClZ/QNEN4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+up+GgePGTJhrV7R4z8kuIhmSbHhO+qqVGbcay2aFlkpmo3u6+
+	nUWhUNvtzKjyULXkuJblqW3SLL/EHLajBNPf62+RNVI3CPhNDQhtPesOyr2dhIS9BF5Dhz9Izlx
+	X884fhzxTaLAMs5EtO61pNurHvBHf5cLPy2md0JZdSI41IF8R+5ATnQIUbYvjNCZe9zY=
+X-Gm-Gg: AZFdTZcnIu7d0N3hw0rOiu+JfTL3Kb+F5yP+WbA03prmF7xpq8oQQJBuP/YiP2s74C6
+	RNq6dRBtnW6XLfRYav+xE1gWgRT2iLepl4REdfkSfEBUJ9sJz+x0T8+f0mjX1SmT3+NLp0SktMJ
+	4svn0Z+kJmPCdDYsolLEK2EPXW8eVkTBVOWHUoj/L71Nz5EOocdIEnMnT7Qy42/lJo0tKN/qWmb
+	MRP4Lvx8GQIX/NVZglC58rzQLdR2LprG3bNBFuez2+15MwYkD4AsxfheGLBACIALEIYuIX7pH+o
+	QmK8F9KVwFUcZ4Uu87xge07gPx/ExtDmx/O1Rw7AuLRCVm1siVwAFg6SLqsYx+v7gMiPIJeMZo5
+	MWZJ6JqDAw5FJcV1JDyte9X8Gjr0kSfanTsAwe6eJpzbmy0IGpc4QIwzS5qV5aePaqoAffMhECa
+	yoiFh93DM5PdpuJxYdiP1aBSFhvlKQSa+X
+X-Received: by 2002:a05:7300:6da7:b0:384:5885:2f81 with SMTP id 5a478bee46e88-3856c0c7c06mr20440325eec.5.1796025226140;
+        Sun, 29 Nov 2026 23:53:46 -0800 (PST)
+X-Received: by 2002:a05:7300:6da7:b0:384:5885:2f81 with SMTP id 5a478bee46e88-3856c0c7c06mr20440303eec.5.1796025225629;
+        Sun, 29 Nov 2026 23:53:45 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm19865156eec.4.2026.11.29.23.53.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:53:45 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
+        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v2 0/3] ASoC: qcom: qdsp6: Fix audio after an ADSP restart
+Date: Mon, 30 Nov 2026 15:53:30 +0800
+Message-ID: <20261130075333.43354-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,253 +123,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CH3PR12MB7523:EE_
-X-MS-Office365-Filtering-Correlation-Id: ae8342a3-228d-4953-7ab6-08df4eb6fa96
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022115727099003|261021123027099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|18002099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	uA1h8TkO8oWLHTqt4bA6BE7ipN0TzBqGh7Sj9On+qV+Ed5fAIevjINbDwQ3Vd+qp7p8XKnyZ87CXWHn7koDWmb368xdTCs8CfVqiEgFAsGpWWtjZ2yRCRM0BSxZ01biQFLK3kOFkBMq9qMpjDAZEr257+5Ua/bz6QxQeZ1U+xvuOKI1rRpWaDvTE1Jom/69I1dBOIcXTv6mHQnDPE1QrOpSbQ8QZ6xbjM/3BSO+sKoHP/6MIAhjvBbMQoMTYqrx8D9Kbt7vKZ/D1ve/72uzyJUc9lxJgFaQwfo2eVnnLkEz159mgWGZhlWNDDUvWzuidVSOFcxNdjMQweJePZFcvFcL7YN59lpbA1VjAT/GWOd28X20PtFKC1YDgH2hgQeC0QTMCe2gn4FBVSRLED9bkMyuOjonxj4AMSixRpIwXsbdYakdQPlPnphTtUKojRy4/oeIDysIK5WHb7Ifwlr/CKty/MYQkku/dP5FwJlWaATmeUnmYuGVltQimCgcyRXNZApPPY7zI+/KvtB+QRgvA8vSsN69Ehupl9WA6JnRPIE4j0lOY1iNjR2G1xFXogzkJNJue+dTIhynglASgSN7P2wBqX6XScHPlJc4/nYm0Tu3U+B+YZUUPeSbhIHTED/bzcPLC6Jg6NHhaF3YPVY8udL2rE9gQXHey7eMEuHAb45k=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022115727099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?notU1nQA5IcWetYaUiE9rLNQPdKArGOezh2AwjjJxHa55bd1F7YD3Dh1fYWQ?=
- =?us-ascii?Q?lqeXygdg+KTPtbwULOsUwS+oWs/Qa3jxkZrmnCs0XXakYV/0r0SEEBQ217gC?=
- =?us-ascii?Q?ZpmcLoBxsntAjWRD1JogucdhrCnWfNNgr/bSqyIU/3E5N5b8KGXCvTLvTx1T?=
- =?us-ascii?Q?hNCcfscVdIC0/PQitQkSw4lrsLYhAXTdIyF3d78M6Rxv+tJmYLmPA2zLOUoy?=
- =?us-ascii?Q?Gq15UrFTuORuTejhnoeqjQmVGKUmm8cOXxGFJ4GyEa1oE4E4ayS2wsvayL03?=
- =?us-ascii?Q?BY6xI2E8ppRtG6SOARWMny5VzEErg3E5++tNanHd1YefWWYdz98sw+vYOi2h?=
- =?us-ascii?Q?MAXeaHQJGbvyiP4ybvfQKE7jFzDDqocOBVLITb4nZobYxuIDKN4RRb4HDJNY?=
- =?us-ascii?Q?I19P9BABjI5EsS3bCQYAKXLnseCYCLgXXc17sDjeOvwhHDydaVKbN2G0J8DO?=
- =?us-ascii?Q?WCn/fQaN2xzRkfieoGc6xVDsUyfgDsnJzch+qt/5nGbC08yqi8zPV7JCJuTC?=
- =?us-ascii?Q?JXjXQNn65+CAoibY3VCjjhwH62x4ihMYkoMIwIzK1YYcFRBLdS2xIOBqPeel?=
- =?us-ascii?Q?9VQn1syHKD4wdov1NYAsCbEzBHpywxEQJJzrOc6ZjzkmwboEPIbm1e06HYFi?=
- =?us-ascii?Q?8bQ3EecQI5dqvhFcjZdOEAeYGuUCZnwej47rKxehk/S7iYGf7taCswE/XrBJ?=
- =?us-ascii?Q?odLgK8zW7NB4RqnT2+J8zVkwjLQN2d3Ot9uc9uEitQpUnatwTKkMhNy4MHyy?=
- =?us-ascii?Q?vwFF4Esb+7SE2vxwcaqL/yASlA50BDZPSwu4AU5BDBA9D3J4eTvGiTo3jLn+?=
- =?us-ascii?Q?w7fN1EQ7hO5+PGa5kJ5Sah+TqvfmZi7DKA0EVC0imqG3/XCdcgCB60E93xMs?=
- =?us-ascii?Q?aPLRCKebzzMwu117WmRNFjZB7JWUNMFOdacOqFIjuu/JdDAOcmOfJXKCErKo?=
- =?us-ascii?Q?gyG6szBBdxjISZ+efj4hL55jeyLXlYkt2VjBKKr0D9Cpm4TMjl8mXSRoOm1n?=
- =?us-ascii?Q?hcreNltQAQY/nFIs7jufXJEeDO44DlTVavqsrQ0pEkkoeZwxmr55dsu/ijI1?=
- =?us-ascii?Q?oXKd/qfHCQd3p5XdX3wSCIXbJFcZKC0r3ShKjubeZZkYhLbQL4tPQVgBRVDq?=
- =?us-ascii?Q?jPVFF+Ifa4K8Gbs0ulu4gk5K6VU6jbIPZdNVMqtHpLofz6XdmYkZ/8X6KqPY?=
- =?us-ascii?Q?kX6+ZkKdRIOFzUez7f7cMROVxKBkBj4mrchBIAiycHjY3lrXIdFQSoOh5Vni?=
- =?us-ascii?Q?DYPfHKUSq+GHwFQ+H1/KbmVG1HVydT4qF3rGDW/0waA/YId7lZzPDqNS9Lmp?=
- =?us-ascii?Q?XD36Sq8+wZV6M8atAluYvZTg4aDrlhHeizbUS5mTOY2kU545aT0F1DzQRUoN?=
- =?us-ascii?Q?CLbr+oaqN2M522VPnIInK/Z78docm3CoZvLuhLzejO9d0+Shh4NfzVjpzpBY?=
- =?us-ascii?Q?RUlRhsTLaFNjUm/2jYZlll+EKL4svGSCjq3zx2GWPzv0+rapjIxLJxYnwXCR?=
- =?us-ascii?Q?zXSWoY2xWZfAX1HZisaihVdN0QsWsUiI/2jdPsqTV20Fw/YAEU1A8rk+6V4j?=
- =?us-ascii?Q?jXcRoFLx0mraUM3fGeqApVlooxTSMLYDsOF8noKRCCKDDosGsMDIkIoygOC1?=
- =?us-ascii?Q?moGVYhnJk4OjNu6LZykDbnTnyDyC/OShGXiF6BxRMQAku+FiUXY6902DwNo+?=
- =?us-ascii?Q?tI9336h2Zjt4xPisvrvLW52kxJfvrq/NCio8tcItn0r+qJV5?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ae8342a3-228d-4953-7ab6-08df4eb6fa96
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:53:10.6436
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fyWXOfawfrZZoC5ZgIqzB4dlIJdfpv01fQUhsISRI5GcfYdpehz+YXmA2TWGfYoldkU7QoKHmVpfioomwPmLug==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7523
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: i1PjZCSQtMx42ftkru6JiTodNlDgkjqs
+X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d2b8a cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=G7n33azJLpTFfIg68gsA:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMSBTYWx0ZWRfX5umut8RY5jml
+ KAbnkVtWDz5plC34J5OqGd1yKBmGlfyzDOkHNgU+DMdTvU6nvqRgJcaBgFjv+1bj3Y2opryzq8n
+ 5m/TTJ0tLw+qhHAS9/flVbDdK+vSfVBph/662aMZK2X6PD7u1ESZOp/mGiJbOBGhqVgg/66FvgM
+ Lp6DlvWVJ2vv1o1Qcx4afyPmvTbUV9yCyjb52tUonRwKu1wWdEUlm9E8DEoXl52XEytLEn5sQxj
+ z0gAt4oqrj3iLruSYsi/e6+bSZ9KuygpaZ13pqXGk1m0ZoDUqY6cQJQm6e7Y+QWEM495BZvNPMd
+ WlBJXGt5+1kxorVwrtSsGp8LIyPbeFoUQ6WiXfcrrsihXNYgvxSs3iectAYA7PGkMDSuviGfLnn
+ YNOPTcYa7F3vLLKIbEwNhdxfGlAPis/zq+338FREQKok4H4z5yeG8lcvyWFEsBtvrTjKHipDPXs
+ omEiP7vrDSTvWEt84+w==
+X-Proofpoint-ORIG-GUID: i1PjZCSQtMx42ftkru6JiTodNlDgkjqs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMSBTYWx0ZWRfX+darki4DVyOW
+ JWbXK0Y8NJOU4n3oTW+A6ZEYA7P1DwW6wNopzbt95doaYF0Ga3PC7aszKE9GKIcvalmWulBT5N+
+ 2fzh/0vEOOoYmskZoATZY2pqHVTObuo=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
+ spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300031
 
-The format string arguments of the sched_ext bstr kfuncs
-(scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr() and
-scx_bpf_sub_kill_bstr()) are passed to bpf_bprintf_prepare() with a
-UINT_MAX length. The verifier only checks that the pointer is readable
-for a single byte, so an unterminated format makes strnchr() scan past
-the end of the BPF object, possibly into unmapped memory. If the scan
-covers more than INT_MAX bytes before finding a NUL, it can also
-overflow the int index of the parsing loop.
+On Qualcomm Nord, audio does not come back after an ADSP restart
+(echo stop/start > /sys/class/remoteproc/remoteproc0/state). There are
+two separate problems:
 
-Moreover, the format usually lives in a writable .data map, so it can be
-modified by the BPF program between bpf_bprintf_prepare() and
-bstr_printf(), making the latter interpret arguments that have not been
-validated and prepared.
+ - The sound card takes 5 seconds to come back. The q6apm GPR service
+   probes about 0.5 ms after remoteproc reports the DSP up, which is
+   too early for SPF. SPF drops the command without replying, and
+   apm_probe() waits out the 5 second command timeout before the card
+   can bind. If the card binds earlier than that, its shared memory map
+   times out and the card fails to come up.
 
-Fix this by taking a snapshot of the format into a private kernel buffer
-using a bounded, fault-safe read and using only the snapshot for both
-preparation and formatting. Formats of SCX_BSTR_FMT_LEN (1024) bytes or
-more, including the NUL, are rejected with -E2BIG, which doesn't affect
-any realistic format, as messages are already limited to
-SCX_EXIT_MSG_LEN.
+ - Once the card is back, playback fails:
 
-The snapshot is too large for the stack (these kfuncs can run in NMI),
-so store it next to the existing output buffers, which already have a
-single user at any time: scx_exit_info (per scheduler, written only by
-the winner of scx_claim_exit()) for the exit path, and scx_bstr_buf
-(serialized by scx_dump_lock) for the dump path.
+     pcm1681 0-004c: Failed to enable sck: -6
 
-Note that the bounded read may still access memory beyond the BPF object
-up to SCX_BSTR_FMT_LEN bytes. This is not a concern, since loading a
-struct_ops program requires CAP_PERFMON, which already allows reading
-arbitrary kernel memory via bpf_probe_read_kernel_str().
+   The q6prm clock controller is a child of the q6prm GPR device, so it
+   is unregistered when the DSP stops. Its consumers stay bound, and
+   their clk handles are left pointing at clk_nodrv_ops. In addition,
+   the DSP forgets every clock request and vote when it stops, so
+   clocks that consumers held prepared across the restart are no
+   longer running.
 
-The kfunc prototypes and the BPF-side wrappers are unchanged, so
-existing BPF schedulers keep working on fixed kernels and newly built
-ones keep working on older kernels.
+Patch 1 polls SPF with a short per-command timeout before q6apm
+registers its component.
 
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Reported-by: Masoud Aghasi <maghasi@disroot.org>
-Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
----
- kernel/sched/ext/ext.c      | 50 ++++++++++++++++++++++++++-----------
- kernel/sched/ext/internal.h |  4 +++
- kernel/sched/ext/types.h    |  1 +
- 3 files changed, 41 insertions(+), 14 deletions(-)
+Patch 2 makes q6dsp-lpass-clocks track prepared clocks, and adds
+q6dsp_clock_dsp_down()/q6dsp_clock_dsp_up() so the DSP service driver
+can mark them lost and request them again. On its own, it does not
+change behaviour.
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index a4a93ed97f7b6..e06bd464dbd28 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -7389,6 +7389,7 @@ void scx_bypass(struct scx_sched *sch, bool bypass)
- static void free_exit_info(struct scx_exit_info *ei)
- {
- 	kvfree(ei->dump);
-+	kfree(ei->fmt);
- 	kfree(ei->msg);
- 	kfree(ei->bt);
- 	kfree(ei);
-@@ -7405,9 +7406,10 @@ static struct scx_exit_info *alloc_exit_info(size_t exit_dump_len)
- 	ei->exit_cpu = -1;
- 	ei->bt = kzalloc_objs(ei->bt[0], SCX_EXIT_BT_LEN);
- 	ei->msg = kzalloc(SCX_EXIT_MSG_LEN, GFP_KERNEL);
-+	ei->fmt = kzalloc(SCX_BSTR_FMT_LEN, GFP_KERNEL);
- 	ei->dump = kvzalloc(exit_dump_len, GFP_KERNEL);
- 
--	if (!ei->bt || !ei->msg || !ei->dump) {
-+	if (!ei->bt || !ei->msg || !ei->fmt || !ei->dump) {
- 		free_exit_info(ei);
- 		return NULL;
- 	}
-@@ -11355,14 +11357,35 @@ __bpf_kfunc void scx_bpf_reenqueue_local___v2(const struct bpf_prog_aux *aux)
- 
- __bpf_kfunc_end_defs();
- 
--__printf(5, 0)
--static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
--			 size_t line_size, char *fmt, unsigned long long *data,
--			 u32 data__sz)
-+/*
-+ * @fmt may be unterminated and writable by BPF, use only the bounded copy in
-+ * @dst to prepare and format the string.
-+ */
-+static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
-+{
-+	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
-+
-+	if (ret < 0)
-+		return ret;
-+	/* @size means truncated or NUL in the last byte, reject both */
-+	if (ret == size)
-+		return -E2BIG;
-+	return 0;
-+}
-+
-+static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *fmt_buf,
-+			 char *line_buf, size_t line_size, const char *fmt,
-+			 unsigned long long *data, u32 data__sz)
- {
- 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
- 	s32 ret;
- 
-+	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
-+	if (ret < 0) {
-+		scx_error(sch, "failed to read format string (%d)", ret);
-+		return ret;
-+	}
-+
- 	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
- 	    (data__sz && !data)) {
- 		scx_error(sch, "invalid data=%p and data__sz=%u", (void *)data, data__sz);
-@@ -11375,18 +11398,17 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
- 		return ret;
- 	}
- 
--	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
--				  &bprintf_data);
-+	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
-+				  data__sz / 8, &bprintf_data);
- 	if (ret < 0) {
- 		scx_error(sch, "format preparation failed (%d)", ret);
- 		return ret;
- 	}
- 
--	ret = bstr_printf(line_buf, line_size, fmt,
--			  bprintf_data.bin_args);
-+	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
- 	bpf_bprintf_cleanup(&bprintf_data);
- 	if (ret < 0) {
--		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt, data, data__sz);
-+		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt_buf, data, data__sz);
- 		return ret;
- 	}
- 
-@@ -11417,8 +11439,8 @@ bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
- 	if (!scx_claim_exit(sch, kind))
- 		return false;
- 
--	ret = __bstr_format(fmt_blame, data_buf, ei->msg, SCX_EXIT_MSG_LEN,
--			    fmt, data, data__sz);
-+	ret = __bstr_format(fmt_blame, data_buf, ei->fmt, ei->msg,
-+			    SCX_EXIT_MSG_LEN, fmt, data, data__sz);
- 	if (ret < 0)
- 		scnprintf(ei->msg, SCX_EXIT_MSG_LEN,
- 			  "exit message formatting failed (%d)", ret);
-@@ -11513,11 +11535,11 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
- 	}
- 
- 	/* append the formatted string to the line buf */
--	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
-+	ret = __bstr_format(sch, buf->data, buf->fmt, buf->line + dd->cursor,
- 			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
- 	if (ret < 0) {
- 		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
--			      dd->prefix, fmt, data, data__sz, ret);
-+			      dd->prefix, buf->fmt, data, data__sz, ret);
- 		return;
- 	}
- 
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index c77f62cd7bc9a..9fa3bc0913beb 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -124,6 +124,9 @@ struct scx_exit_info {
- 	/* informational message */
- 	char			*msg;
- 
-+	/* snapshot of the BPF-supplied format string for @msg */
-+	char			*fmt;
-+
- 	/* debug dump */
- 	char			*dump;
- };
-@@ -2251,6 +2254,7 @@ struct scx_enable_cmd {
- /* string formatting from BPF */
- struct scx_bstr_buf {
- 	u64			data[MAX_BPRINTF_VARARGS];
-+	char			fmt[SCX_BSTR_FMT_LEN];
- 	char			line[SCX_EXIT_MSG_LEN];
- };
- 
-diff --git a/kernel/sched/ext/types.h b/kernel/sched/ext/types.h
-index 38514d6bf1495..6450e94cc8405 100644
---- a/kernel/sched/ext/types.h
-+++ b/kernel/sched/ext/types.h
-@@ -36,6 +36,7 @@ enum scx_consts {
- 
- 	SCX_EXIT_BT_LEN			= 64,
- 	SCX_EXIT_MSG_LEN		= 1024,
-+	SCX_BSTR_FMT_LEN		= 1024,
- 	SCX_EXIT_DUMP_DFL_LEN		= 32768,
- 
- 	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
+Patch 3 makes q6prm keep the clock controller device across DSP
+restarts, parented to the remoteproc platform device, and calls the
+new helpers from its probe and remove functions. No DT or binding
+changes are needed.
+
+Changes for v2:
+- Rebase on next-20261127
+- Patch 3: Explain in the commit message why correcting the fw_devlink
+  supplier of the clock consumers does not help (Srini)
+- Link to v1: https://lore.kernel.org/all/20261115032027.414953-1-shengchao.guo@oss.qualcomm.com/
+
+Shawn Guo (3):
+  ASoC: qcom: q6apm: Wait for SPF to be ready before registering
+  ASoC: qcom: q6dsp-lpass-clocks: Restore clocks after a DSP restart
+  ASoC: qcom: q6prm: Keep the clock controller across DSP restarts
+
+ sound/soc/qcom/Kconfig                    |   1 +
+ sound/soc/qcom/qdsp6/q6apm.c              |  50 +++++-
+ sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 147 ++++++++++++++---
+ sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.h |   2 +
+ sound/soc/qcom/qdsp6/q6prm.c              | 190 ++++++++++++++++++++--
+ 5 files changed, 350 insertions(+), 40 deletions(-)
+
 -- 
-2.56.1
+2.43.0
 
