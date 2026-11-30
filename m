@@ -1,75 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079239;
-	b=htWE/EyvqYK1ZP799XcsdC47ISC8YKUlkvN1zv/6ZnJ14RQmOxMYaIwnwp/r7quY9xZk
-	 ZrSttnIDQ2sh9f7IAXXiZZxqD/ZvED2pmO0GI/k2F/h31HFyR/MTY6oLQm+s0hU0AklS0
-	 e/xJIfP+abtgX7blKToytniqsNlKxxNrgEvCUJVUfBPZsUNrwS0r5XCA1lqzBFoha9PpH
-	 De9HQg02Ce7ErvdEIsLfM6moiAhHBaH8K3Q+QMsiRy3nhr5AaPLT9splJ/KhVSVrqPtLD
-	 fI34Etv38JUElnZoeQe+tj+obq7omBAcY5xr0vunlsFM0HqScs06R/4eAiveazqnxlQ==
+	t=1796079245;
+	b=XJx4X0paGy4Vm9wyGJUAqdLGPvTB466gz1j5fmzVO0QLM/3LVV7bVC2G+fJPjdIi2QcL
+	 K43TW5uX4GKYe7W1CG8UOzeOwtUI/KaUHHNw99Uj/WMMhtl9i7EwYCqqfgp97ei/mT/FY
+	 bFJA4YSMJSZ9jlJ0UuzbR6wsBfm1/RGGkZSoeHnkoO0KZQk3owH0xe5P71H18Qkg2cy1s
+	 IWaDL/CRH7giGK4OtlxesdMO/yW72hv+ZqNB6VXa4XPr8eNeymCwSeg2cJxtaeizDE/Cg
+	 Tlhvi+z7rnEYNHWt/QQtrq2VvbvaZC50i0LT5H2zh16bYGNoP/dvQniYHIjcWZBXbQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079245;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=62Wfy+i8FJFpSMnVfrzLH+SU9wxJ0R0rHXMC8fiVnRQ=;
-	b=upbS/0i/6uKAJveZfG1BEWI17LApDPu4NKp1/83LMcnvUvdWU9oZ/5Mz0/v6nTbI6ix2
-	 M6sTvkuYKSchGArGFbkzFtb9wi1oKwRDNbJ5bHNg33lOoyagXzvUlSELRmKTJ90oXM1we
-	 0bCkAP0u6bNNS/+8kZRgxzPNuUKtB5K5HYfHqoey1AeyTxxHz+Ztcm8L867ps8oOM+xEr
-	 vBS0ykuVM4/ber6h0PBvjTpXhePQq6VywssiwMK/wZXUjBbqqWNa+tnGKtSd5dIMiJJ3m
-	 HvPGAn2JjgyLrv4U6vofGBzOhfZzOPfl45bj8K9fMH/LmqBLymLwN6VbFKcU/VBVLIA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yUsE8TEvtiwPWOhBl53lKJDjKHa9fNK9apiAwce4wvg=;
+	b=HBbZHlqXsFsFf81TAQRgd3NCgtyLSMz2Bn5hw99DBOZbCHHkO5Vdt+2eKKQHqo26BkWa
+	 nWo5JEUWl+7CPWpty5sBo6NQPB/q5Ifq43sTMfm/fzxw6Rt9bDPACs8Y1P8uj8kpzP+9f
+	 a7GivoutH6KyoZwc5JjPW7BfdnoaHJgdvhcDELnSUYsC0fieYrJpmqCltcskBp/Zoi+ca
+	 AZ0i6RBPicRwDsuD1y6JbmnFYwzVdgh4JhIRFLDezegnX8aP4RYiOLi5zr10T0a2Qf9Ei
+	 Xc40GbA5Y4q9e5hmb+KYHq6VyB6u/Yf9wzeCd0pX+LGlvyBP3GtyWcni412XKqeY/TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CxpmGjKN;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YYDhkmmy;
 	arc=none smtp.remote-ip=74.125.82.200
 Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01318606A33E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:53:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01318606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C461B606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C461B606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CxpmGjKN
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386177b0516so2523649eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:53:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YYDhkmmy
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3854627c1c8so14209365eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:54:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079238; x=1796684038; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=62Wfy+i8FJFpSMnVfrzLH+SU9wxJ0R0rHXMC8fiVnRQ=;
-        b=CxpmGjKNSljbP2ABtbfxWQJyUVypzJnay6qIrdZiXFpu2O6redbRcb12yCuSpyF8TY
-         Aq5UQB3+vMXxZUIoZGl7WMW3TYcl8kQUcaUKh0VmS5VKlismz3PFNdr2GJ97Ho7D1O76
-         w0Q1AggEhhNOI0LaYa2v59F/2rFd4itzkYXwROTCCt26jjDBvLFCspNtlLfdYjPk7LoE
-         1oR5U/Do9rJHsoteHZe8gZC5n6U9jDCo0zWjyY707HM9XPq0RUZIQxJ3EZxRRdlmkwFo
-         NoIbFzUK/IoMFsO5RRBOLjvGrRyhLFjU48jMQwH6hueqz0V92KZA1yxyZiUydJbxVw8A
-         d9hA==
+        d=google.com; s=20260707; t=1796079244; x=1796684044; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yUsE8TEvtiwPWOhBl53lKJDjKHa9fNK9apiAwce4wvg=;
+        b=YYDhkmmyvl1xvSnvf0epnghb0NeKVaEuYBMzW5iobcHzy1Edus45/jFg1m6Vfx0Hc1
+         pixOid63uA4tsGI6eseGCoo67Jt+4JHEJ4QpDp7Dxn3jb4TVQzgdK8Ahc/JyrrEdnCdO
+         Iskih4Q0OrDvRcFrXnCC+0HUmVgy36ZP0piDgmMzvrUUJqLej0G8iqTY6ardn8gWdscd
+         leX7TXMlRq6okBFPVZNPNc2c3UAjWDO4MkL1ZJ5oJJVN+kw3Ky0pzx7JjZZO3mzgrGqk
+         dlpBMwV3QIge2UN2cJ0X7nC2H9YgJfDOGNCmn/UUOExNq/8XwUFx6xCGnrWTtx64C0sp
+         oudQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079238; x=1796684038;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=62Wfy+i8FJFpSMnVfrzLH+SU9wxJ0R0rHXMC8fiVnRQ=;
-        b=V7LmtriAu+9FHkUjmmxtpulsGPqKB0EIbvUWOBgSSrsw2Sxcy0LpdXi7471Hj4Httn
-         ztCe+P3Zy0Md/W0YqjybHHL2ncWpFPhN32NurGhlZ4zfqRjgenWcJKEpF9Nam0m6vyRp
-         bj/Lx/XjBc/pwDsm4+Ac/mPT6pLR0pmvqxzixLujpBsWbepAQ7so2NySVtLMvBN059BC
-         cihGG3nZSS1wZVjQEVF1EP0xtSwP02UAXI6iOfvKv3t1KTR9So6LwfcT4al9sau/IIY6
-         rYAAs7GYeb7nxa3J5hGRoIiqzFuWUZm9Z6QehXPsIb9/iftxd9saPghZ0RYjlEKndtMt
-         dLBQ==
-X-Forwarded-Encrypted: i=1; AL+hErF78dS12P71syEU9GM6lWvV8+EKWzIOP9if6G0+ws6xVmJ5izTU73H/m2F1pd5CR/Xp7sLI94AQiydN7Mc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bMCgxDnNJp7xL4bOdFnpDTzXNF7iexLFJiCXn39VH/C91j7Ni
-	/6phCjCuoecVap0IZcUP7wz/+VzsjyRA73jmaTY0Is8BJBkC4Rq528wv7Ayg1rzPI9Rc/AGY2lU
-	mgn3UdzzGvw==
-X-Received: from dyaw26-n1.prod.google.com ([2002:a05:693c:415a:10b0:359:a8c8:38e2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf84:b0:386:ebc5:3dfe
- with SMTP id 5a478bee46e88-386ebc53ea7mr12209233eec.22.1796079237788; Mon, 30
- Nov 2026 14:53:57 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:53:40 -0800
-In-Reply-To: <20261130225340.96859-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796079244; x=1796684044;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yUsE8TEvtiwPWOhBl53lKJDjKHa9fNK9apiAwce4wvg=;
+        b=1hO4OUtbC/Zlkm/h5d68ntrhsO3BLzpJudLrRMyARV1nHQn7I2zoUiCyyKxIWbqx+i
+         RtdMrLbiK7bWSSuitpUOkj3ap7DVNyzjbDcLHd+nISW9RVjhnWDuAy4G8SgyTvnpOjKz
+         1Rx4f4izaDh7loOfdq2LqRQae/OyF3GXkq4jWTQHNmnh6GasTq7ucwJQijUIrwvigzfK
+         7BXNnxHbUz6OZPa0D5kYVdBy0mFdOycu+u06oYTRMBdS32pkao2NkdUgxzBUWBUXuds7
+         i5H76RX5QS+0LXP+rkr21GURIekmVU65eoht54CM96x4ORAWNPBTsZ/k6GJAk/scE0vd
+         Wn+w==
+X-Forwarded-Encrypted: i=1; AL+hErGxRUz7juTU8qad7vK0k8CRnagp8WOgY9F/roQDu7eq17XZ3Co4pD6xKlM5pF0AJxrPSf+S7K1m6p9Phik=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9UdmUjNXSaBEGaDx9pjagVwtomNxHAClw2WjZvVnXjJQNoPz8g
+	J7eUzN26GlfRhNpEhJpCgxYNvlSH5LDXyG2auxf7aGXfJt6KI13O7ds3zX5pYsgCGRZDV4563UT
+	JzNPF5jAarg==
+X-Received: from dycmv4.prod.google.com ([2002:a05:693c:2804:b0:387:16a9:be02])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:e9d9:10b0:386:ce20:31c6
+ with SMTP id 5a478bee46e88-386ce20334emr21674618eec.29.1796079243729; Mon, 30
+ Nov 2026 14:54:03 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:53:58 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,53 +76,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261130225340.96859-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225340.96859-4-irogers@google.com>
-Subject: [PATCH 3/3] firmware_loader: Annotate mandatory fw_upload_ops with __must_init
+Message-ID: <20261130225358.97751-1-irogers@google.com>
+Subject: [PATCH] vfio/cdx: Fix missing detach_ioas op
 From: Ian Rogers <irogers@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>
-Cc: Dave Ertman <david.m.ertman@intel.com>, Ira Weiny <iweiny@kernel.org>, 
-	Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev, llvm@lists.linux.dev, 
+To: Alex Williamson <alex@shazbot.org>, Nipun Gupta <nipun.gupta@amd.com>, 
+	Nikhil Agarwal <nikhil.agarwal@amd.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Nathan Chancellor <nathan@kernel.org>, kvm@vger.kernel.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-firmware_upload_register() requires prepare, write, poll_complete, and
-cancel in struct fw_upload_ops and returns ERR_PTR(-EINVAL) if any are
-omitted.
+vfio_cdx_ops sets bind_iommufd, unbind_iommufd, and attach_ioas to the
+vfio_iommufd_physical_* helpers, but omits detach_ioas. Both
+vfio_df_ioctl_detach_pt() and the error path in
+vfio_df_ioctl_attach_pt() invoke device->ops->detach_ioas(device)
+unconditionally, causing a NULL pointer dereference if an IOAS is
+detached on a VFIO CDX cdev.
 
-Annotate these mandatory callbacks with __must_init so missing callbacks
-are caught at compile time.
+Add the missing vfio_iommufd_physical_detach_ioas callback, found with
+Clang's require_explicit_initialization attribute.
 
+Fixes: 234489ac5613 ("vfio/cdx: add support for CDX bus")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- include/linux/firmware.h | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Note: Found using Clang's require_explicit_initialization attribute;
+an AI coding assistant helped audit call sites, verify Fixes commits,
+and draft the changelog.
 
-diff --git a/include/linux/firmware.h b/include/linux/firmware.h
-index 0fa3b027f02f..65126ca6c8d9 100644
---- a/include/linux/firmware.h
-+++ b/include/linux/firmware.h
-@@ -69,12 +69,13 @@ struct fw_upload {
-  */
- struct fw_upload_ops {
- 	enum fw_upload_err (*prepare)(struct fw_upload *fw_upload,
--				      const u8 *data, u32 size);
-+				      const u8 *data, u32 size) __must_init;
- 	enum fw_upload_err (*write)(struct fw_upload *fw_upload,
- 				    const u8 *data, u32 offset,
--				    u32 size, u32 *written);
--	enum fw_upload_err (*poll_complete)(struct fw_upload *fw_upload);
--	void (*cancel)(struct fw_upload *fw_upload);
-+				    u32 size, u32 *written) __must_init;
-+	enum fw_upload_err (*poll_complete)(struct fw_upload *fw_upload)
-+		__must_init;
-+	void (*cancel)(struct fw_upload *fw_upload) __must_init;
- 	void (*cleanup)(struct fw_upload *fw_upload);
+ drivers/vfio/cdx/main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/vfio/cdx/main.c b/drivers/vfio/cdx/main.c
+index 28dc8c825600..8aca3538293d 100644
+--- a/drivers/vfio/cdx/main.c
++++ b/drivers/vfio/cdx/main.c
+@@ -308,6 +308,7 @@ static const struct vfio_device_ops vfio_cdx_ops = {
+ 	.bind_iommufd	= vfio_iommufd_physical_bind,
+ 	.unbind_iommufd	= vfio_iommufd_physical_unbind,
+ 	.attach_ioas	= vfio_iommufd_physical_attach_ioas,
++	.detach_ioas	= vfio_iommufd_physical_detach_ioas,
  };
  
+ static int vfio_cdx_probe(struct cdx_device *cdx_dev)
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
 2.56.1.839.g22a8290db9-goog
 
