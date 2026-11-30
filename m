@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052762;
-	b=wOZX4YVJHUPo1w+WDqDiOSjUypPDQJTzsnK7yVi5HGWqexll8DK7J0TfFoFM89W2xpuM
-	 7ISko5AUHblNBlkqWys0qtfudReIfwqgqGoqfZDSk1f+MP010eWl7J0JY1vVQGMiX87dw
-	 kHhkcNc24qYuBZ7rmU9s5C/QPJ/4hibXKL4yphLN1Lyc9xV7q/LBLu6FHp0k/HWesru8S
-	 6cBjs+bPQCzAkTgToFEO39tGacSBsJQAutBl1elaSjWG8iThuGJzfHU7+B4L3ZoISD1VK
-	 57NZaML4PS3ztJ2W5BiSkCf3dAcNPXkafcj7ufHCuqpHQ3iJSI90hds1fe/62vgLWpw==
+	t=1796052782;
+	b=KvjTE8PnmPb+B3Y7tbIhSaVjREo1LLbMBQBQDWxqoV8MCwRWmgLwyduyIGRSMY6bJzAI
+	 CdtUTVIN14N0Z8ROhLAvJLbp33kjVa5OrQCX+KPZ269SLAEurxWrNJk8id3M46YaYccj5
+	 rSCa8x/UVguKOIgcgIwnS842KqHfCcCsRWpuyGEnVoug5+BmMB3ix9Jk2P1YuTZ25TrJ5
+	 nAyZDnVpyfvpXgbPvKkTMKc3Rnx/ge3gGifcC7cV80ijHu1s/kAkk4qPienKavtEtBnM7
+	 rnaLqxEjLXfJv+sF5gG+TqqsoZaZC+7RiFA0Q7I1GfhmK3UW397oDYwAwl0jY0i5cKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052762;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Vk2im9/rATrDoe+oSwxIQzpVvXpsCVMH1E2gxq32DtI=;
-	b=zttiC/iEaJnCYDABH4PzN3+oG9SxlRqdK0nfzcZ3LQo4Mk+5gUi8z+fIUk/hyOJAO7qb
-	 5KaAEUK4CKDdt9T6bae2XyHeEg34T54FwWTVqc7o6aAjPmSZ3C8jD2yr65kBT/Wa2tI8x
-	 VcamF2djQCTfjDs87/v7V0BMtk1W5WQXrrpIr0GWXOMFgoobEF/e5NhF4KxWu6+pVrGc4
-	 pNTTvKF+w428Ej4mz3avBrmEcZ+GE7aCALzHTYWlu8dgT/99jJR+gRVLSEEfePWo921gk
-	 cPk+sjIVUbkxo5rdWZLnOuIITzfNLLSUTaMb2+mw8fLGPuuw+2yhHBj56Nw0dr0KUVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052782;
+	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=zBY7Lw7z+1xjInserW5a9LKU1qdqOWC5Tb1SgAlvCuc=;
+	b=w/eiBHKPT8/eVW9dn1vnmGCXL62LWnmWyaix+XpQIrGhe1KQBfwzmKDHAiDzoGlF18Ht
+	 LOorkWsqkXtoUN2EL9rqHsll63EixdXTtfPNNx7xSfJt61KE986RKhbC22RqDHER5umZL
+	 YxFpDsj97QOchLfkMatK4kzWQyopyhsdlVQW55fRC4Ww9gsp4bneXVClpmM9cLvP7Suim
+	 53ByquAFpRSqsweOUtmOAoHsvzFYw+7umjkjbOdV65mSJ+dliEm6GDQBlsX1tTfD1EVfx
+	 EgcLXEF/dv3HqvfDr8v+3rnI1elZ/q0eyzf/LKyUrEe5sPcimepFv6t4wHTrJI+pGJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5217B606A695;
-	Mon, 30 Nov 2026 15:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5217B606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E0D7A4B0;
-	Mon, 30 Nov 2026 16:30:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796052601;
-	bh=KGz/hsFqtS7vjLTNx3y87emkiVvYNer2mJzt6axhG1g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ZJtjhAMj7erWctF55cW2J5oa/PaG+XuKLWRvKkTuoamKl0bL+Jil6pEtSaSfwTvJF
-	 R2vRT9ArpaeVIgIrQoDAsBoeaBQFqNps2oKTHw4gfOu49cWwvJ6Wt3/3zm7NZaymfR
-	 28W3SIhEoQam8HBRgGpWKZwQOVzfJz6QNCqiFGJ0=
-Date: Tue, 1 Dec 2026 00:32:34 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 10/11] media: imx8-isi: Add i.MX952 ISI support
-Message-ID: <20261130153234.GD57763@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
- <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C36F606A68D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C36F606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
+	by APP-01 (Coremail) with SMTP id qwCowADXA_4Nlw1rTCwHAg--.12502S2;
+	Mon, 30 Nov 2026 23:32:31 +0800 (CST)
+Message-ID: <f18cf9cee3d2a4bc106bf0f9b0623e7fd0568c4e.camel@iscas.ac.cn>
+Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
+ hcomponent lbcc
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: Romain TISSERAND <romain.tisserand@gmail.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
+ <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
+ Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
+ <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
+ <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
+ Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
+ Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 23:32:29 +0800
+In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
+References: <20261101143031.880389-1-romain.tisserand@gmail.com>
+	 <20261127095556.1794628-1-romain.tisserand@gmail.com>
+	 <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
+	 <20261128162913.2534854-1-romain.tisserand@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,91 +69,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
+X-CM-TRANSID:qwCowADXA_4Nlw1rTCwHAg--.12502S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurX_u3
+	W5ZasFyw18WanrJF4fKF1rZrWfKFWDur1xZw1rWryUC3s5CFs8tFykXayxZFySyrWfZFyY
+	9F4Ygrs7K3sFgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbs8YjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF
+	7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI
+	8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AK
+	xVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI
+	8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
+	aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43
+	ZEXa7IUYsSdPUUUUU==
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-On Mon, Nov 16, 2026 at 11:28:28AM +0800, Guoniu Zhou wrote:
-> The i.MX952 ISI is reused from the i.MX95 ISI with a minor silicon
-> revision. It can process up to 8 image sources simultaneously and
-> obtain image data from up to 4 pixel link sources.
-> 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> ---
-> Changes in v3:
-> - Extend mask globally instead of per-platform (Laurent)
-> - Add Reviewed-by tag from Frank
-> ---
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 13 +++++++++++++
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h |  1 +
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h |  2 +-
->  3 files changed, 15 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-> index f2a8eb82fbfd..bedf8515b1e7 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
-> @@ -384,6 +384,18 @@ static const struct mxc_isi_plat_data mxc_imx95_data = {
->  	.has_36bit_dma		= true,
->  };
->  
-> +static const struct mxc_isi_plat_data mxc_imx952_data = {
-> +	.model			= MXC_ISI_IMX952,
-> +	.num_ports		= 4,
-> +	.num_channels		= 8,
-> +	.num_vc			= 8,
-> +	.reg_offset		= 0x10000,
-> +	.ier_reg		= &mxc_imx8_isi_ier_v2,
-> +	.set_thd		= &mxc_imx8_isi_thd_v1,
-> +	.buf_active_reverse	= true,
-> +	.has_36bit_dma		= true,
-> +};
-> +
->  /* -----------------------------------------------------------------------------
->   * Power management
->   */
-> @@ -574,6 +586,7 @@ static const struct of_device_id mxc_isi_of_match[] = {
->  	{ .compatible = "fsl,imx91-isi", .data = &mxc_imx91_data },
->  	{ .compatible = "fsl,imx93-isi", .data = &mxc_imx93_data },
->  	{ .compatible = "fsl,imx95-isi", .data = &mxc_imx95_data },
-> +	{ .compatible = "fsl,imx952-isi", .data = &mxc_imx952_data },
->  	{ /* sentinel */ },
->  };
->  MODULE_DEVICE_TABLE(of, mxc_isi_of_match);
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> index ba0d6df98fd4..64e6961a4ea4 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-> @@ -164,6 +164,7 @@ enum model {
->  	MXC_ISI_IMX91,
->  	MXC_ISI_IMX93,
->  	MXC_ISI_IMX95,
-> +	MXC_ISI_IMX952,
->  };
->  
->  struct mxc_isi_plat_data {
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> index b83a25a58ebe..d2b8a26b7c21 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> @@ -23,7 +23,7 @@
->  #define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
->  /*
->   * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
-> - * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
-> + * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX{95,952} only
+=E5=9C=A8 2026-11-28=E5=85=AD=E7=9A=84 17:29 +0100=EF=BC=8CRomain TISSERAND=
+=E5=86=99=E9=81=93=EF=BC=9A
+> Hi Icenowy,
+>=20
+> > I have to copy the ugly extra lane bandwidth logic from the rockchip
+> > glue to make my panel work.
+>=20
+> Then the callback should help you too: with it, the TH1520 glue can
+> return its own lbcc from its lane rate instead of the core guessing it
+> from the pixel clock. If you try it on the Lichee Console 4A, a
+> Tested-by or a comment on whether the hook fits your glue would be very
+> welcome.
+>=20
+> On the GPD XD panel burst mode is not an option: the ILI9881C on it
+> gives a black screen in burst mode, it has to run non-burst with sync
+> pulses, which is where the lbcc mismatch shows up.
 
-You should also update the comments for CHNL_CTRL_RAW_IN_MSB_ALIGN and
-CHNL_IMG_CTRL_FORMAT_RAW14. With that,
+I wonder where is the panel driver available now.
 
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+I only found Miyoo/PocketGo things when filtering your name on dri-devel.
 
->   */
->  #define CHNL_CTRL_BLANK_PXL(n)					FIELD_PREP(GENMASK(23, 16), (n))
->  #define CHNL_CTRL_VC_ID_1(n)					FIELD_PREP(BIT(16), (n))
+Thanks,
+Icenowy
 
--- 
-Regards,
+>=20
+> > BTW is it worth to get a GPD XD for $50-?
+>=20
+> For mainline hacking, I'd say yes: RK3288, 2 GB, 5" 1280x720 ILI9881C
+> DSI panel, RT5631 codec, ESP8089 Wi-Fi. Display, sound, pad, Wi-Fi,
+> touch, accelerometer, LEDs and suspend work on a mainline-based kernel
+> (6.18 + a few patches); headphones and HDMI are still open. Boot is
+> from SD with the vendor RK loader.
+>=20
+> Thanks,
+> Romain
 
-Laurent Pinchart
