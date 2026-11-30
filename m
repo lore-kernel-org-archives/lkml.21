@@ -1,162 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796006359;
-	b=fIVkYo6DrKvvapHx85V9MvJNtzeHtq9JEDbV+q9XjeD+KFUYTdOqflT4zppVAL2jqw/Z
-	 cfMNNcsXBM07jWS4+63ua+Oc+2Q31HekJkJjryt4IaIsRJAbYIq4YoqaTn1Ntw8sFZMYS
-	 oIze5prZ5+wGGDUdhOH2QrOLFLKhkszBhohXS1dyskcMshnOh7pgGmFLuaevjv0vP4Deq
-	 nCRr0VNbaIZ/+o+G2A3bwCXybjBySFomxTEIbmO+8MhK9FaHIYSaVsEsWpDokH5eiDgYr
-	 +ZcioCs6OjPzQqXEaAPvf6/nYOPrcxCBRTbKpUl825bGgTJMMn4mnbIJLGJc3DlCAlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006359;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=up5eAUQBU0eJDsIY2wXlK0zOtuHR3FOKiSdMkylfkFo=;
-	b=0aPzs5POJkBYUrvmv88dOceNn7UHrP/JJuZ+BnvmBBoyU4Mso+nrMnXr2g/rY/dRJqKc
-	 t53RNncQD1uZ5jsyuk/vVTpdNZOVJ9f0quByRFEKgBMn02PcvDZan8YT+/DxenDHe6sGP
-	 HHugclZgOTS50Mh0UCWJA9zymjc/cDNwTbyiIb+fWZeHF0o1wxCbmSCiutt740ksxjhp9
-	 pUS9YgFVZq26PpKsqWKcVWDZDOHjMhm/hP2jTJmVAp3ATL5uaXSdz16L9SGIzaDFzpB4/
-	 9ue06YMFPibPA24yVsIf03r+X5X8/VR0elliv9PQ/9GHtmHPI0Sn0lzMLQKLZeFvasg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AoRlvyCG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.49
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011049.outbound.protection.outlook.com [40.107.130.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796006370;
+	b=gz/MWhGaLEBJcYu+VzDLujHmvze91kPVJDh4DhA+9nnhmUOtor4Mlg4Khdgb1m/P9+v6
+	 1hBzo3jnA8+QmrEEizZhB4OXXrUgytRzXs1D2DKOZ7ceDwM3nUXPpQe8gykeVLgQXbNwe
+	 wkFapVh4nNo0rElNX7dHPAWuquKO0x5WbFkXntCOmjLrgsqsKjnF3vTGmMUe3f7xm3Ta9
+	 p1VOQ/+i18iXleUUI6VRsgNdwjV9BwVnpd3nYQDs3fIxs9YvXErNwTcIKAJtPB6pOszqX
+	 cmI7xZgqsb7mPvpMfXhigdjSJ8ngGMDzAIC43O7ylCHw25sek0XBVhYKsDgN6e7SW4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006370;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=3jVANVF8MBFdJaDE0Z7MB/e6zYyVP+L0RgP31Vjagtc=;
+	b=NFXnt2XS2Y3oE2Fw3WEDuCYgt0hwta3x6lS9AlRQKdrcJ5AG9W1O3r9oE1D0iQy8SwTF
+	 sltxKVHxuDECg1ppksBvakxEXLHyjxuC77XWeKo06u9XTU4T7uRDtiA+t3r+yitxCRJnh
+	 t9fbUgKBBZg7eR5uXzWuHgOOLO++D/4GfCj3IntiSadljy7ddO0D3FLS7ocf7rPeXJhlK
+	 JBZdA7ct6XQ/fK/uuVG6gXWuTQKAw94FwIh+LeQ0qvhVDujhDuKcRuCX9rB/+qeLKz8GW
+	 i1gtWeyr9jN6lLdYLZCejAN6qZMhdugmY3OWIN+sDNWcB9nGHB5ToglVkct5MgftHSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFEC606A31C;
-	Mon, 30 Nov 2026 02:39:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAFEC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AoRlvyCG
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wdipP0Fs2eVHQvNtBym7ATVSTrfwLBHUgC2Vh1Z3EEA2/5E7vQwdbTHhBGYdYQzLZhDS07sx6XUSmuj0x8ALlITeOMgr+Iw30IhuWc+nqOdv8yHZ3TJM0ugaJOeCkYycXN8OEs/ucad4bLB2os7ndrTTVm47SM+oC6pN9oZB+jxC8CyqLh5B2npieA/5yqde3hYC7ZV3YoNVZWZINvMC+qLveuqHAMWsPC04DRwKNcQ0D1HMTJreMf4dTs75uyPKuLvom+RUW/oB6fXRrn1xp+QE7TAjUDBn+4PJvIulO0TQotDjZQFoRStT57IBAyNOzKfYsXZVIh6NK/Rpxj/Pnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=up5eAUQBU0eJDsIY2wXlK0zOtuHR3FOKiSdMkylfkFo=;
- b=fQ7KkbmwZAAcOydr3EoldLx0MXZYjD+JxDlh8+FUFctKznWvgrUbmpLJejj+NjZHAsPtmet6D6LuW1s1xOEJ+gxd14K+iciAEUnqOPoP3+BzaImdicg2OJv9EE6deq8ykRMY215aFb/mEieHGYfYr+U69x08lrXcI7M7a88XPup3alH4dQmED8a/vxu3pUGWUlNg1sw+PwueW6FXX6tS3TwyhzMUaWxSxHB+tqpprByrTx+iR57q2ogJyIXh6DU3wvP9meAdY0JChF7QgilbZzEgz1JSKhhly5vn2qTzF5qh6AP1OUNQjVIS5Er6/VcwMoBkOQIDeocYusMTRWWXOA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=up5eAUQBU0eJDsIY2wXlK0zOtuHR3FOKiSdMkylfkFo=;
- b=AoRlvyCGOmrG6/UU/VbNYY5tdTM5lrY/DeMkPsE1nLQsoS9NMPnukPVJzz0sud+BpCxisoVKARptewKahwevIKXBzrRmOnAMwGjDIC6Vhsu+yLeit5M3j66akDI6p7aLdrIwSb7Eih9rLIQ3HRAws2OdIxW61bIHTn0CEJ2tnQXZUAY7EVEuidJgMTxeT36d6eJy8nvIQGJq6sO/Y12/drVPDA1o8Ltlh9ZgmRmv+YX6tWPNw/OFNDwJh2v5auIqv0AjiVMDz9H9adSQnRen17NurarAolcvWYv8h24L2cS4BPq8IC9ZAMZiEeq1worh3YByLiQuN4hUn+VT59ZmDg==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by DB9PR04MB8431.eurprd04.prod.outlook.com (2603:10a6:10:24e::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 02:39:16 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 02:39:15 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Paolo Abeni <pabeni@redhat.com>
-CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linuxppc-dev@lists.ozlabs.org"
-	<linuxppc-dev@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "Wei Fang (OSS)"
-	<wei.fang@oss.nxp.com>, Clark Wang <xiaoning.wang@nxp.com>, "andrew@lunn.ch"
-	<andrew@lunn.ch>, "olteanv@gmail.com" <olteanv@gmail.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "edumazet@google.com" <edumazet@google.com>,
-	"kuba@kernel.org" <kuba@kernel.org>, "horms@kernel.org" <horms@kernel.org>,
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "linusw@kernel.org"
-	<linusw@kernel.org>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>
-Subject: RE: [PATCH v8 net-next 8/9] net: dsa: netc: add PTP two-step
- timestamping support
-Thread-Topic: [PATCH v8 net-next 8/9] net: dsa: netc: add PTP two-step
- timestamping support
-Thread-Index: AQHdd9JFrual8XbhpkqJwtDHKU1MD7dBzqMAgAQpGNA=
-Date: Mon, 30 Nov 2026 02:39:15 +0000
-Message-ID:
- <AS4PR04MB9338C9ACFAE21ABE06E8FE06884E2@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261119030534.1892935-1-wei.fang@oss.nxp.com>
- <20261119030534.1892935-9-wei.fang@oss.nxp.com>
- <fa61e083-d6c0-40d2-b25a-f83cad368397@redhat.com>
-In-Reply-To: <fa61e083-d6c0-40d2-b25a-f83cad368397@redhat.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DB9PR04MB8431:EE_
-x-ms-office365-filtering-correlation-id: ed70fdad-b070-4e3b-520c-08df4e8b2043
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|19092799006|366016|1800799024|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|38070700021;
-x-microsoft-antispam-message-info:
- XBPMgJpGBOq4HiuX/CQK24QGCf1UyCM5FskzrPwZKB8qa2xCsw1g48DjiRTW3+gRuTw5dq1bH5TMqom+q5B0SNN9B3MwiJusGAm6sr3yaS6olyTVHSYLb5NojqXMAUw+Y8MMWvKNjQIBegiYj6ek3CZHlZjIHxMntlp5jc7UOWZDV/BRoiTbxsVF6Cm9oPo4NL4jHrdnYEDfbBtWONM57Kfim7+SCc8mDB9wbY1O9h17rQ5/y0HkGfBdqbK1/Lo6GGXkfM7Lsr7V3kF7WMinC4wdUMalbThgLlVdaZJBOaDKf9fRBL7FkvjRVWeRtk2BzVTDA7+egptmnCuP4cKBGtAeQCW4/OgTbExz8jOk37S+G70kERksYEycChvKMPYxp7uKxD2Fcyet9BFJflWLTVOwyhJufFnMXj3aAqa+Jmdej4YKXdpoXxUYFaHZdiuctTNVA4tEhGYZREKmYfS3td515y5w6tj8ZxNvlAgulQqR5tIFRYIPchf1N+Wh1LAIbuzGip5HRVhl+fJ62pfbvytE0ZkHSjFZBq80X37nqfeC085itpEBe00Pq7xyZMGbJQ6BzDXP9Rya7IxMrfw6QjPisbrCYtxbFAaygVGk7CoWbrGprwZ5k3E8lAcNb0l6vtbGIpIxbyV73F7EnOYlK8aLy+pnDyzouX28fJsthcQZK2vzwbe/AiSiolwPU3QR1Cm9kjVJUhZmc7ZHnFH+5xuaSZipcMG+H4gaMXsnm00=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS4PR04MB9338.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?L1AxMGd0bC83dnlSTFdvM1dNc01pTDgzSHlRMjZlSmVVc3Y1V1ZqZ1ZRU2h4?=
- =?utf-8?B?cElndjJWYnFZb2t4SkV4Y00wWC84TGhBNkJLM3ZHZ0RQd1dDNzAzSHpzTU5i?=
- =?utf-8?B?dmFrSmJCb0xOVzV5YVFlVTlwYXdTYzB1VzlZN0Nkblc5cVpiVTllTEVwbCtJ?=
- =?utf-8?B?TDl5TG8zTzh6dU93dVFQYlArUHFBWHZ3bFg0UENnSkNoT2c3ZS85YnUzU05E?=
- =?utf-8?B?SVZRTlVkeEtsMUhiWHNiT0NKV3ZjVDRPT2FVUkJzSGJoZUszWUtoVEIwQnU5?=
- =?utf-8?B?T1crSy85aE1Idlhwa3FXSy9DKzk3RHJ3dEZadkp1U1kvOFhRcVlQL2hLT0Ir?=
- =?utf-8?B?aDIvV0pFeE5OVy8ranNRYVlxSzBaYkp3a0NzandCVGJ0YVkrckFVMnFBUks4?=
- =?utf-8?B?MWYrQk1NbmtNZlMvbTlzSDZTZWxYbXliYmZGNnV2dGtkaVprZXlJOC84M1F0?=
- =?utf-8?B?SFZ0R1ZJaUM3M08rdXdFV0dIVDFBY0wzRVU3cTY2QVo2T25iZ1BIYWtFWHM1?=
- =?utf-8?B?ZEZGSFd1S0NYUjkzVisvSTdjQU5zekhLdW9PVXpEUktwdnc0OWdXVWtabDZT?=
- =?utf-8?B?VVRhRkFRb3N2Tmtha0VTUkN0NTFmSysyblJZVlFZcjhwTWNhWEt1cmxRbHBJ?=
- =?utf-8?B?TCt0Z201NThuQlRaa3lhNC8xaWdhS3phRCtoNjhtREJKdHQwRk5Md0J4ZnJx?=
- =?utf-8?B?ZUJkYTBpTFFZRzFFYytPbWM1a2FUcDFPRWVNVW45aUp0ako5VzFtWlIwQ1Fu?=
- =?utf-8?B?dnIwM01lU2hwQVJlODRBdkIwR2JyTWdaTHQ4TjRON29UVjVJMVIxa0VQeXVQ?=
- =?utf-8?B?ZG5XanBjTFJHYVlndUI5N2NlR3puZExkSnV6M0FjdVlITVlxWGNLSnNJc05V?=
- =?utf-8?B?Mmo3MGdNRGQxVHBXdWlrcDFPZGdlS2JFNzE0QzFCVk9uKzJtb0I5czFoUDA1?=
- =?utf-8?B?QkpCRnAvenE2NXVvb05WUjFZMjR6cFMxajVXSFl0aXNaQ2lxSkZ4UXJFRWRj?=
- =?utf-8?B?c1dUTDk3WHNhOHduRy9jMG1qNFVtdDR1TEdOM0d1bEdpZ0Rjb252MzBOZDdX?=
- =?utf-8?B?bmJWYm9Cai9SOWRGaHhnNnZsTjRXMTNnQ2UyNm9hTmZUN3RFaHpsbU5GdndR?=
- =?utf-8?B?TlVUWFZUVFQyNUE3TkR3c0tXYzhFQ0VFTVdrRXlhcmIveGlIQzBxMEhpTWhZ?=
- =?utf-8?B?SEZ1YWo1TWRvbmQyZWlMa05CQzJWMVFqT2FWdXdmOHZRNUJJNXRvQ1ZwcGxM?=
- =?utf-8?B?Ri93VU9MQW0xRFQ0bHl0YU5INVplcEg4NG92c0dFRFZWNGxSYlJFandPdG1l?=
- =?utf-8?B?KzhlSGd1M3l5RmgwMUNQTGdmTEhaRGpXOWN0YzdSK3MwTFhSdWVtUHJZRnlk?=
- =?utf-8?B?RWF4R01kZnlsYktxL0haUUZINS83NGJ4NkQ5bFExeENGay80VDR0dXcrSzRz?=
- =?utf-8?B?MGl1Q0Z3MlBjYkRobTkwcUViS3NmRCtqMisyS1Z2SC9JUlBSZVhlMzl6Q1lx?=
- =?utf-8?B?QVJES0xkdDBIMFFsZjlxOHp6dmc5QlhNYzM4U0MvODVVSlFBbEpQUUhRMjZK?=
- =?utf-8?B?T3BqdXlEa3ZjSWxkSGdPVHNFL1VVTktOeGFZK2RnWWlyOGs0Z3NwRk9YM2Vz?=
- =?utf-8?B?Zk5UekVrcVFReTIwVmw3Q2tLMFhiZlhhbTJ0b1Uwd1NDd0RiTng0NWNZaEhC?=
- =?utf-8?B?V1ZNbks2UGNHbWFTb2p6WWxlUk5jaFk0Z0pqTlZIZVRqZ0hhdS9pVHp6Qy9i?=
- =?utf-8?B?NEZZU2MyVXpzUDRnY3VkbkVIMGdsSTVXWkx3UHZFVnlpSW05aGQzbG9uV3Ru?=
- =?utf-8?B?cU1qR29tWGorRkdGWDFzUzBtV0t6WHRYSm5oV3gzR1YzQ21VNVNUOWRaYVJl?=
- =?utf-8?B?T1lHR0x2bXR6TXNtRmZMT3ZFWTNybmNOa3BrTTZONXNycDluUE5DTDBvd0Y5?=
- =?utf-8?B?OGxVVW1wRm11RUxEOFJHMkduS2IxWEMxWWtucC9odEc5dm5FTFB6L2ZSOHJN?=
- =?utf-8?B?L1paMi90RTE2QmY0VEJFdVdvMEtsVVQ4M2hicHgvbnlMMUhWOC94cXFTNVVF?=
- =?utf-8?B?RDY2ZFpyOGdaOEszWW1yWi82NlRjOERTQmZ2SWxSZGpHZjh1YXd5VDFkRldG?=
- =?utf-8?B?RHlZaEszb1VZVzQ2eElDQkJPaXpXcTMxUGdVOE9iRTgvMjJIdHgxblMza1JP?=
- =?utf-8?B?RXVScmRvZnMrTTRIYVBLbXMvV2VhMzFWZVRveVRTanhHUEJ3QmZVUlF3VzFJ?=
- =?utf-8?B?cGwxbFBUc0RzZlUza2QzUEYvRlFzY3BoOTU2VDQvUzNtZDlHNStIVU1LTUls?=
- =?utf-8?Q?4zyNkyIpPIXeLMP82X?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD71606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD71606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4dab94dc3e7so19610354b6e.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:39:30 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796006369; x=1796611169;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3jVANVF8MBFdJaDE0Z7MB/e6zYyVP+L0RgP31Vjagtc=;
+        b=tnX1BwdK2tUbck+CzrcIBoUkZm4HtTtYTcRxC0eZwELjt6WGja3inBCKDZtTkWqrHz
+         K2dazjiq+R4boEC2N9ri9qzJl9Huu+nkzGAXjeESQFhyh4kCTh908nYHqU8FFO53WboB
+         HI2vG5Jg5tKUrSgPWDpiA9b8/FFPBbq5khq8KKs8xkAUNymgOnlfDGm9bYQYX0NL6//I
+         JWYwyEvit8xjpBhvsxTIAGGJWcuVX24ueVvlw4YbKtPk3CNjC989RHNh7KPBhTzO4NWk
+         VyhxAmRvfeXFD+0DvlTQbCp2HNmxP/h+apFsS3KzsrN+xi8zFoqW6fUmp5Y/TVLLZseO
+         LbPg==
+X-Forwarded-Encrypted: i=1; AL+hErFs95R7hZ6a/8cCedw9ndmw0RJHrLss5aEOgJeWccv1MvxQVK5cke1ui0vJ8ShbohR484+5sWVjARdtV/s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6FtP5WsDPy+lFL0vuPbOZ4qHC4EqB6/GE1VR48UFzicQ4lyab
+	0wZuu5IgAJYKpqTwKLnmArMRRFOtITgaF+KEvbLfAHGoiTY71r/O9j13RWTIJdd3Yq0F0APCyiq
+	lYRUjxPz0xs9qf/sRKi4SXTEBZ2Iz6XcgsTYpVQPYPeZzScYplmJZSI3IcEw=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -166,32 +58,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed70fdad-b070-4e3b-520c-08df4e8b2043
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 02:39:15.8406
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: eBQDU+6ZgJGBf+iZHN4KQ9RpDqPPJf/oiosgdvVFksRN+bv5CbNGo+Xonb7sXJZNGneVSdI+/y6AXM9fxh4Ycg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8431
+X-Received: by 2002:a05:6808:3008:b0:567:e971:200c with SMTP id
+ 5614622812f47-57a0bb56e1dmr31727929b6e.41.1796006369390; Sun, 29 Nov 2026
+ 18:39:29 -0800 (PST)
+Date: Sun, 29 Nov 2026 18:39:29 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0ce1e1.8ccee5ca.1045fd.02b4.GAE@google.com>
+Subject: [syzbot] [ext4?] general protection fault in utf8nlookup (2)
+From: syzbot <syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com>
+To: djwong@kernel.org, jack@suse.cz, krisman@kernel.org, 
+	linux-ext4@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, tytso@mit.edu
+Content-Type: text/plain; charset="UTF-8"
 
-PiBPbiAxMS8xOS8yNiAwNDowNSwgd2VpLmZhbmdAb3NzLm54cC5jb20gd3JvdGU6DQo+ID4gK3N0
-YXRpYyB2b2lkIG5ldGNfcG9ydF90c3RhbXBfdGltZW91dF93b3JrKHN0cnVjdCB3b3JrX3N0cnVj
-dCAqd29yaykNCj4gPiArew0KPiA+ICsJc3RydWN0IG5ldGNfcG9ydCAqbnAgPSBjb250YWluZXJf
-b2Yod29yaywgc3RydWN0IG5ldGNfcG9ydCwNCj4gPiArCQkJCQkgICAgdHN0YW1wX3RpbWVvdXRf
-d29yay53b3JrKTsNCj4gPiArCXN0cnVjdCBza19idWZmX2hlYWQgZnJlZV9saXN0Ow0KPiA+ICsJ
-c3RydWN0IHNrX2J1ZmYgKnNrYiwgKnNrYl90bXA7DQo+ID4gKw0KPiA+ICsJX19za2JfcXVldWVf
-aGVhZF9pbml0KCZmcmVlX2xpc3QpOw0KPiA+ICsNCj4gPiArCXNwaW5fbG9ja19iaCgmbnAtPnRz
-dGFtcF9sb2NrKTsNCj4gPiArCXNrYl9xdWV1ZV93YWxrX3NhZmUoJm5wLT50c3RhbXBfcXVldWUs
-IHNrYiwgc2tiX3RtcCkgew0KPiA+ICsJCWlmICh0aW1lX2lzX2FmdGVyX2ppZmZpZXM2NChORVRD
-X1NLQl9DQihza2IpLT5wdHBfdHhfdGltZSArDQo+ID4gKwkJCQkJICAgIE5FVENfVFNUQU1QX1RJ
-TUVPVVQpKQ0KPiA+ICsJCQljb250aW51ZTsNCj4gDQo+IE5vdCBhIGJsb2NrZXIsIGJ1dCBJIHRo
-aW5rIHRoYXQgc3RhcnRpbmcgZnJvbSB0aGUgdGFpbCB3b3VsZCBiZSBiZXR0ZXI6DQo+IHRoZSBs
-b29wIGNhbiBiZSBzdG9wIGFzIHNvb24gYXMgbm9uIGV4cGlyZWQgc2tiIGlzIHNlZW4uDQo+IA0K
-PiBJbiB0aGUgaG9wZWZ1bGx5IGNvbW1vbiBzY2VuYXJpbyBvZiBubyB0aW1lb3V0cywgdGhlIHdv
-cmtlciB3aWxsIHBlZWsNCj4gYSBzaW5nbGUgc2tiLCBpbnN0ZWFkIG9mIHRyYXZlcnNpbmcgYSBw
-b3NzaWJseSBsb25nIGxpc3QuDQo+IA0KPiBDYW4gYmUgYSBmb2xsb3ctdXAuDQoNClRoYW5rcywg
-SSB3aWxsIHByZXBhcmUgYSBzZXBhcmF0ZSBwYXRjaCB0byBpbXByb3ZlIHRoZSBsb2dpYy4NCg0K
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=136c28e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
+dashboard link: https://syzkaller.appspot.com/bug?extid=68178aa1e39c8606392e
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1626c3bd580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14ee707e580000
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/66ff8e791620/disk-4f069ab1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/35a2aede79e4/vmlinux-4f069ab1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/408f236d215b/bzImage-4f069ab1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/2f066f5ff899/mount_0.gz
+  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=163a0611580000)
+
+The issue was bisected by AI to:
+
+commit 04a91570ac67760301e5458d65eaf1342ecca314
+Author: Theodore Ts'o <tytso@mit.edu>
+Date:   Wed Sep 17 03:22:49 2025 +0000
+
+    ext4: implemet new ioctls to set and get superblock parameters
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=6527b76a-ea78-44f2-b547-71ab4018729e
+
+AI-generated root cause summary:
+ext4_ioctl_set_tune_sb() (EXT4_IOC_SET_TUNE_SB_PARAM) permits enabling
+EXT4_FEATURE_INCOMPAT_CASEFOLD on an already-mounted ext4 filesystem via
+ext4_sb_setparams(), setting es->s_feature_incompat, es->s_encoding, and
+es->s_encoding_flags without initializing sb->s_encoding (which is normally only
+loaded at mount time by ext4_encoding_init()). Because
+ext4_has_feature_casefold(sb) then returns true while sb->s_encoding remains
+NULL, EXT4_CASEFOLD_FL (S_CASEFOLD) can be enabled on a directory via
+ext4_ioctl_setflags() (or accepted for an on-disk inode by __ext4_iget()).
+Subsequent lookups on that directory enter ext4_fname_setup_ci_filename(), which
+passes the NULL dir->i_sb->s_encoding to utf8_casefold(), leading to a
+NULL-pointer dereference of um->tables (offset 0x18) in utf8nlookup().
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=68178aa1e39c8606392e
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+
+EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 r/w without journal. Quota mode: none.
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+CPU: 0 UID: 0 PID: 5619 Comm: syz-executor296 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:utf8nlookup+0x39/0xa60 fs/unicode/utf8-norm.c:306
+Code: 89 44 24 10 49 89 ce 48 89 14 24 89 f5 49 89 fd 49 bf 00 00 00 00 00 fc ff df e8 32 07 c9 fe 49 8d 5d 18 48 89 d8 48 c1 e8 03 <42> 80 3c 38 00 74 08 48 89 df e8 98 07 3d ff 48 8b 1b 48 83 c3 30
+RSP: 0018:ffffc90004cbf568 EFLAGS: 00010206
+RAX: 0000000000000003 RBX: 0000000000000018 RCX: ffff88801cbb8000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000001 R08: 0000000000000005 R09: 0000000000000000
+R10: ffffc90004cbf6f8 R11: fffff52000997ee2 R12: dffffc0000000000
+R13: 0000000000000000 R14: ffff8880400838d0 R15: dffffc0000000000
+FS:  000055555c16c4c0(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000000000000000 CR3: 00000000387ec000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ utf8byte+0x342/0x13b0 fs/unicode/utf8-norm.c:-1
+ utf8_casefold+0x145/0x260 fs/unicode/utf8-core.c:110
+ ext4_fname_setup_ci_filename+0x23c/0x460 fs/ext4/namei.c:1226
+ ext4_fname_prepare_lookup+0x32e/0x4f0 fs/ext4/crypto.c:54
+ ext4_lookup_entry fs/ext4/namei.c:1547 [inline]
+ ext4_lookup+0x129/0x710 fs/ext4/namei.c:1619
+ __lookup_slow+0x1fb/0x2f0 fs/namei.c:1925
+ lookup_slow+0x59/0x80 fs/namei.c:1942
+ walk_component fs/namei.c:2288 [inline]
+ lookup_last fs/namei.c:2795 [inline]
+ path_lookupat+0x3f5/0x8c0 fs/namei.c:2819
+ filename_lookup+0x265/0x5d0 fs/namei.c:2848
+ user_path_at+0x40/0x160 fs/namei.c:3647
+ do_mount fs/namespace.c:4347 [inline]
+ __do_sys_mount fs/namespace.c:4563 [inline]
+ __se_sys_mount+0x2dc/0x420 fs/namespace.c:4540
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fc021bf6249
+Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fff02f621b8 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fc021bf6249
+RDX: 0000000000000000 RSI: 0000200000004680 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000001202010 R11: 0000000000000246 R12: 00007fff02f62200
+R13: 0000000000000002 R14: 431bde82d7b634db R15: 00007fc021c5504b
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:utf8nlookup+0x39/0xa60 fs/unicode/utf8-norm.c:306
+Code: 89 44 24 10 49 89 ce 48 89 14 24 89 f5 49 89 fd 49 bf 00 00 00 00 00 fc ff df e8 32 07 c9 fe 49 8d 5d 18 48 89 d8 48 c1 e8 03 <42> 80 3c 38 00 74 08 48 89 df e8 98 07 3d ff 48 8b 1b 48 83 c3 30
+RSP: 0018:ffffc90004cbf568 EFLAGS: 00010206
+RAX: 0000000000000003 RBX: 0000000000000018 RCX: ffff88801cbb8000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000001 R08: 0000000000000005 R09: 0000000000000000
+R10: ffffc90004cbf6f8 R11: fffff52000997ee2 R12: dffffc0000000000
+R13: 0000000000000000 R14: ffff8880400838d0 R15: dffffc0000000000
+FS:  000055555c16c4c0(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000000000000000 CR3: 00000000387ec000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	89 44 24 10          	mov    %eax,0x10(%rsp)
+   4:	49 89 ce             	mov    %rcx,%r14
+   7:	48 89 14 24          	mov    %rdx,(%rsp)
+   b:	89 f5                	mov    %esi,%ebp
+   d:	49 89 fd             	mov    %rdi,%r13
+  10:	49 bf 00 00 00 00 00 	movabs $0xdffffc0000000000,%r15
+  17:	fc ff df
+  1a:	e8 32 07 c9 fe       	call   0xfec90751
+  1f:	49 8d 5d 18          	lea    0x18(%r13),%rbx
+  23:	48 89 d8             	mov    %rbx,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	42 80 3c 38 00       	cmpb   $0x0,(%rax,%r15,1) <-- trapping instruction
+  2f:	74 08                	je     0x39
+  31:	48 89 df             	mov    %rbx,%rdi
+  34:	e8 98 07 3d ff       	call   0xff3d07d1
+  39:	48 8b 1b             	mov    (%rbx),%rbx
+  3c:	48 83 c3 30          	add    $0x30,%rbx
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
