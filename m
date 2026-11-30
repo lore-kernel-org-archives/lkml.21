@@ -1,87 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796024880;
-	b=zFDph/W5qP1OX6QAlTFTAWr9/XC1clbBJ+I4I+KmRY8K9Cw4DsbmzrnKt83uPbYlF+wa
-	 tqbEGjF6EH+5WnFQNIczyrpoMwoVkZcyteMCa4/yKv56k3xCGkOdL925HGb0Ws9XT11f6
-	 p46AlOqJoWuU5xoMSYJ4W7y8qvAYKfiWswY0CWjeN9sufbNd5mSWLim1qVcRJ5PWqOcW0
-	 M8WlkNCQKKG2QFSMH3/k/42UquXKLobfK1WOQRgNg0hHvGIsJoloy/tsbjV8oyOA+xey+
-	 qkcvMiuBNVspRFlk8bMNlTB5wUlOHP5jwFlW+nn24v/4NtyMePCvNAPVt/SwE29MtYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024880;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Lu5IJGhOAbmtPIxrYAu1caYrZv1vsdG/fqtpqO7f55o=;
-	b=zA1bkl9Du1bI15cWZqqrA7rLFXp9pzLof6AfVatlYqtEPOGcnoW4ZQwbxg7E8rPNwd5h
-	 d1ZD8fUSdIOteU+4dejW63so1DEjWf6TpDlOSCqVMOBpaOg+ymMZ2kAjOXFhYYU2qOQ8H
-	 Lk9uPn/nG7QbzmiTmL59N9ySeTQS3H7Cs9p2VvEX7YT/sjwPaZ4Up8SCoX4EE+pJrf8l7
-	 +aPBj851Y+jBQR+vKDuDBevAzz/m5SwbXpKWd6KAQGkz2mVpoHKToq9OSUHy5BYLuhCuE
-	 3SnEsRzsaL5Tl0r5013pLSFkUkyua9iMcpVZ89duQJg6X66euHWuQZTnv2td3dwhtgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="IfMgiw/H";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796024901;
+	b=VQ2WTmjmytO9I6ZQ53O3a9q1M1QKcFw70t4+QcoGtu0IvvYRk/n0vXd348ka+vsCh6qI
+	 GX3TzCcYPCe/COk8DfXZn2e+IxSAgSRf4wAUyeRei3E5XhnAMCMJAGnCpy6yNinCzjo5s
+	 KGZwu4ac2NxOvkjVmEQ96eTAxD8GL8mlNRTRBqLkY8HkbPpDCmLOjKQb4iDEW6rN+eMhc
+	 +L0ns/qEaF93IscY6vvOHUoiKmcWdcOCLmlXPAxR/zUEUxp9k4YAbxBf8bPkr5UMAoa3g
+	 AYVwn1C+KeCROKni93DNL5RGSvX1OZTNRmx7JRO+dyBoloEzekWJ6xFl+Rr2B/EFiJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024901;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mi/tjQU9SVnf00kg5rBg+645r5NrghdRYyqUDX3E3MM=;
+	b=NOmmKr2vvUqudyj7fMXT7963pmxfRVRWEAKww40dXNe3rBLccwn35+73xgOgrGGOc3FD
+	 Sm8QgoBJhE5Ho0YvrT4CQaBXYP4OdcG5frLEnx+dg+VEwdDaU+RRRsQ/dOANxUYBleujN
+	 /vrgdMKYD2h1kRqMD0Zs4x9C5utD61GD0nyz/lZ1buDBrw8WNm0014Yd1HScGXdCmQmsx
+	 tMWQPdrab0UfGEZVBY5MkmgOS4sL5EfSX3R3kiaOZD9zucHe2IMFze7036pCp+FFIU+iN
+	 TX6N4k7wKmy9hfiOnvh+yc2Vu8i2qXHYDfAJoGtIWXyuueYTC4ke4f4FlyWpWeRNTag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F86606A31C;
-	Mon, 30 Nov 2026 07:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F86606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IfMgiw/H
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5EF8620200C;
-	Mon, 30 Nov 2026 08:47:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796024876;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Lu5IJGhOAbmtPIxrYAu1caYrZv1vsdG/fqtpqO7f55o=;
-	b=IfMgiw/H54R30mKGYpoIFg1pgoxOg53e4gu5bcuwGucL7bi31IA/c8S8Qq77OPCKLq1Pjl
-	GIHPjKA7iC/FtZuOShfUcgY3eQXYvC4bp9wq0ILvY4BTrSutTZQ6OhKDzfVjvtuV8Sua12
-	phWfpkBbffmJEHRNgI8V0JN92TA82cRFZuMv9FzMoLHEQJ9ce9AwHiZ9yq59AgzaPjNWhF
-	Xov2+b1pf/SByVdGlMhbDaLqj4LYIw9DLjnGK7fxaiiWdbOU9g2QOUMhhZU8r6J4QPZPtT
-	vk4kIKBQrD+ejcyvuTDByyCnc+zcGo3xfcbgpgOH2+q9AXip1Ysluc51UsbH1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796024876;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Lu5IJGhOAbmtPIxrYAu1caYrZv1vsdG/fqtpqO7f55o=;
-	b=VMawwzgbTcYsu0egSe1wmC+7Sac2HZbctLZmQnl3V8z4pL6CXrq31T5dXvEKEfqR23rrjE
-	ZQB9g/eiCtCHBwhAJyah0s3VO6DQqFRKawcsM1e0e+9dr/9rsj3wCowYq22/aqkClOZsB2
-	341LfdB6tH8xqsWDztPr5yZpIyDfBfyM06ktFZx2UP8DL5AggCHHf6BpiAVV+mz/7AFLKB
-	jCIdUEApaDq93RMaMhTGmcful05TkzDQXVyzYzuyB9lAILKHhFuES3MDgTLBHKZII4nJhl
-	T0kTcf0MyGa0/SerjJGdLkPE4lAqeepA62bWWIqjiIWKG6hvKH6g/8nYzJvXww==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796024876; a=rsa-sha256;
-	cv=none;
-	b=QERccnI4vJubK4on2X2nFZ7UE4O3J0O99xPfGULTdz8sh5fASCO44TkZBfI6f0XSaKROXe
-	xaeGe/x7ymqfgmmdrSMFYd1Or/+a69/3pon5oMwvM4AeG1TRJ9AU7nV2U1ZmWQhRYUMtO3
-	4eoYhs6NGKUn4rPrY/N+SVyVLDsXhSEXtm9EeF5IhTbHEiOJf5g2Uzb1wn+hnteaB5k/8S
-	Ni2ooPrHjYDnEQSVnEHcALBfy2ku606BxUchEvDMCWcG0khRriembs4A/02PDxlxPUj8dq
-	ZamZIECGEN2pSpeVChV0Ni1vNP44AARiXBmISkJUt3X2UTRYfyyptUhEz2jGxQ==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 41F5E1BF65C; Mon, 30 Nov 2026 08:47:56 +0100 (CET)
-Date: Mon, 30 Nov 2026 08:47:56 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: Robin van der Gracht <robin@protonic.nl>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Marc Kleine-Budde <mkl@pengutronix.de>, linux-can@vger.kernel.org,
-	kernel@pengutronix.de, linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: Re: [PATCH net v4 0/2] can: j1939: the NULL session skb, split in two
-Message-ID: <aw0qLO4QmE5Kg_ux@pengutronix.de>
-References: <20261130033422.2143435-1-piyus@iiitd.ac.in>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9D5606A681;
+	Mon, 30 Nov 2026 07:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C9D5606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 642f360aec9211f19a56ed5b684f684d-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:7a217d6b-d916-4d3a-a9da-34c720983912,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:7db8b62,CLOUDID:cf9ccc91ea9229b6e81e8bb422a7325d,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|83|102|136|865|898,TC:nil,Content:0|15|50|99
+	,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
+	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 642f360aec9211f19a56ed5b684f684d-20261130
+X-User: huxiaoying@kylinos.cn
+Received: from thinksys.. [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <huxiaoying@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1116750053; Mon, 30 Nov 2026 15:48:11 +0800
+From: Tom Hu <huxiaoying@kylinos.cn>
+To: Rong Zhang <i@rong.moe>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	linux-kernel@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org
+Cc: Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
+	"Derek J . Clark" <derekjohn.clark@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: Re: [PATCH v4 1/2] platform/x86: thinkpad_acpi: Update charge_stop only after it was applied
+Date: Mon, 30 Nov 2026 15:47:59 +0800
+Message-Id: <20261130074801.796886-1-huxiaoying@kylinos.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <9b7206772ad9ff49bbde3c9695c7af4c9aa698f7.camel@rong.moe>
+References: <20261127015018.81906-1-huxiaoying@kylinos.cn> <9b7206772ad9ff49bbde3c9695c7af4c9aa698f7.camel@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,24 +74,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130033422.2143435-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Piyus,
+Hi Rong,
 
-On Mon, Nov 30, 2026 at 09:04:20AM +0530, Piyus Kedia wrote:
-> Posted as a series rather than as two independent patches because 2/2 does
-> not apply without 1/2 - sent separately, the second one fails to apply for
-> everyone and for the bots.  If you would rather have 1/2 alone first and
-> 2/2 after it lands, say so and I will resend that way.
+I'm so sorry.  I was focused on the v4 2/2 trailer
+discussion and never answered your Fixes: requests on patch 1/2; I
+should have replied to each of them.
 
-Yes, please send 1/2 alone first.
+v5 adds the tag to patch 1/2:
 
-Please use "can" instead of "net" in the subject prefix, for example
-[PATCH can v5].
+Fixes: 2801b9683f74 ("thinkpad_acpi: Add support for battery thresholds")
 
-When you resend 1/2, you can add my Acked-by.
+which is the commit that introduced the cache update before the EC
+write.  No code changes.
 
-Regards,
-Oleksij
+Thanks,
+Tom
