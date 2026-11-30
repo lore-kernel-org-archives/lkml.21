@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060433;
-	b=lir2XzeSjCaOLg57ZZWwroJMkX/bsqSQATyR+HIn8nlri/rjVZQ0+WdPPoTVOy4HuD3a
-	 187NP82t/N5g6KTiTcPZWK/YLuzSEajGo1wSgY7Lwuhlz66Iuo2KosJ/wzzdLG8ynmRD7
-	 PxSpGFU2sRMvZWivGqLJJ2GKmKhQT0sXW1B4ESjlR4uGZcwK7olzecaAdksRK6HGnqm2l
-	 +o36JAz7P3Y1jbXwrznSXv/39lBs9AfBnIMoNwkS2IzPpWsJQhdRZmHZwb7B9M+fjvbws
-	 QyPHvk+zJcnmw2aLXIEDcwMNAUvm4bdcbHtuvIp68HnuVgMBfWqMeQIGSj/Xhe2H3TQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060433;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.200
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796060473;
+	b=KKFNjbWZyjPLNMJZCXdGpkKvtY26VzUonKcgWX7SFIdlJEEIOHvHPtTW84V3QCwqhnRF
+	 KMZQN0/MNK0WqN5ERjA4q8vl0Lrkx5/18TTpzPI/Krn/czu8v1l7hbiG+6GlIvaumtV+u
+	 QOIyPU5tLx7rlGdMa8DE0bqM4mGJ0tSDWmL8LooeR6N/nrNoUwRZuafSwcnTFKpXs86np
+	 OD+hX28Xxww7Q63ZlsMYkfvUX35VbxtsRa4SpIIQ//n9h3dLWgU31ixDv33Z6Fz+370SY
+	 36z5ySZlGw9rKOoA+qWY+Bz1nTD6uoj19dxwyLyrlOsJbUfsbq+RWhvXa5oz8gTWBxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060473;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-	b=S7lfWdz+bIescCzLxwAX0iq4tDz075WMZdeqeP+7Fm+p6sRS0SF2sqc+JXSseikdev2g
-	 d2cCTFoMRaFPaQAM6e/S/DfXbJuQ2PSxCuo0SoKQWK+FwM9lfJKok/GELxVycdsaP4Fsb
-	 xFs1DOiFbfI3CMUSpaF5WkSty/ResDbkGllUDRdqyQzvfYlC0LUFn2ogSKJtcf/BUCTJw
-	 1w1gjcG1wDIo1d2uHOAFP83Y2KX0zUj9NsztZ17I1l4PMhroNNXcEYDIgDx0htWi5zkPK
-	 6DTJhXWy8IiNG/9MS5DVFnjSqWYhq7Ok40wR3jY+9W50p6AiqRKgAsPzFSuzsxjo8+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
+	b=dQgq4ho0r0AxMA5hbwsVfCdFoj6ruVGea4VMgRwXfWvcS7L/sHXqpP6ppnt73PmoaSJ2
+	 GA8nNXyOn952q0ahCsGKqKZkgMB01Psyq29ivjH+9Ur2tr4+xYmFmYUgV6Y8DfP7lyC8F
+	 8jK0exNMAFkpdS+KvJZifA8VnL42qN4Npa1C3xG6Rs0flgkUZrBOgaWeodORtTZG3Kd35
+	 CEwUFME934iWndRCFkX+mUNMHTGeLdqXR5A3ka1OJTm5qrblq0gZDbQEhBOxnqC4KPsFO
+	 9OGRj5u4lM38mXKJ3hK/UVxO9FeN9PoMNb7h0O0j6MFeqj/3cRRRqMaLrNqVKkfrf3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWIMdw4Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C63606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C63606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E79606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E79606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so105029955e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:40:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWIMdw4Q
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so3970527b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:41:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796060472; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NleYERVXrJ9WMrE/GV3IRqJCsecKovjG+gwXJtQ/R0wyYM/76NVStFA+tbckF3iVLw
+         ZE7gTHSOvEOhNInrYWW2A7K7gsFcLEBXD9HJIbDGOCV8IqNDLgkv4N0GQ8deah2HLqyM
+         mSTcrlPhWJmOrwvJVlvoYrRCj0oA32wiR8JB4kxn+FU9fYKyCNVeXKXLlqXyHR3rrH3R
+         qPa4DYG4cS9cy5f+XDUtWoFwqTLzsEn5B9+rhHMiqFFcZBmxm+lswAa1IA7CbmieGMR+
+         QgPh/LgbhFV4zSXvkYzX1rqdBRORsqfMLeQK3yTVmQ2F7w08NOzeJvadNt1rOrgksqMH
+         2z7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
+        fh=NlDdM7DDzem4ekS8+ue0EqRmwFXVBlJwScEjoBkapHI=;
+        b=UTyzcDFd6RJgXBdRSThdNkZh6B3RLuz7I+tRjW/hAz9IrUxEAQOigO3Enb77Bo+mMg
+         K5P9msaEjKcTCL0XG3QQYab1aOB/vS3tHh/szvmaE9QWwI1hmr4UepWhvz/hU0SeYOgF
+         8Lhz4I06m6NxtWx8LhMY9NjddTkr56igSPXRalVSsFQGIj0v1IlOD4dulJpvYiPOblCb
+         PllyoO/IFYWi0usgDADqqhibdXqn7Fbo12j5vH/4bCyNyNtomv1xcTDs+RwepjaVpmBg
+         edUBYs4UY3JyhK17YPBMt8wttcyEQzcGrQ1vP8PXIwUUHwOo86CG1Ldvdy+lP+vS1HoL
+         D6XQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796060431; x=1796665231; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-        b=Syie7fdZs2DAGj0nqhx4DJJTCQzhFkUlHTZuXy8fy6XiDtX3H/J1ETFz2iZHOdWQ14
-         KcVIalbpAUT1w8sWZI5JkHWV7ulUC4oRsjPBuz+ojQTNEl9KI6PsMnh7FlD2E+LiHG+a
-         NqInz3WBUzlsxtctY6+fIlnUOc3PTcQ3p5RgSigbDHIj8Xwls67F+YycGsSK75JaENny
-         TzOO2wA7/6n3ytf5x1k+ZgLXnTrk7ZRmWGn7PxMUwJEWBAGS9nO43cHJhwxOfAOQ1DqY
-         LTIDDa81B2zXc6RHbB5Syud+8zEDHX4u4STS0U/T75OF0aszmANtPjjZzb9EceAP1PTM
-         uXAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060431; x=1796665231;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796060472; x=1796665272; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-        b=2ZX1KS/baGf7R401LBKOP2IB5BiA1uoKQYKVGHDb98fLiCjJ//sKd2FBYD7jdm+f31
-         NcnHYDVs7rLD3lZYq+NSTaF99KQYX35ha7Vj9yg3LnNlymMLXHvjysvQCa1BkDWsOg6V
-         oCBPQ0xA177okL2KtIh1wpIWzJNltFcjLkrCb2hZxb7mJhjm7XRoyRkr15A8oMEtIjQO
-         TVFI3ZTtv6fUkz9nrXHgW2f3AjDyMviZY1PqooxmJfX/5cVATYYGAU8lb5AJ1HPoURso
-         RFbqgQNx4Etc7AfwZn2/qSWhruSha5vqpdTGl0rEjncv/cBYwk2ELsPb5e2M0zsEg+ZV
-         7eRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGvs3kdfdAuUL5mhISAIiwkvj+AQstAaS4JSbNqS1pEIiOw7p5bZmFMl5YKpTLVYXalIO9ONqm7ixIHDq4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4ORyqrzt5U7G4HUJP2mi67pU7Pmph9QmCcm+l40bZkdHjwqqs
-	v6ClKLQqVeh+WVZy1GVFec2N2yAk69WmXCvBXmR/2guecZuvKvrgJ/PWEd5rrgaJDMU=
-X-Gm-Gg: AZFdTZdC24SqEbid/Wan3MpRT9gCxw4wQ65auEIuALuZahpysxvG5grRQ+KiGNYahHg
-	CBStsEdRjT7qFYI35KIu1SUOPy/6sqYXR4m9MXQswmGzq4Ze8UaPws0qEN2gXhpba9mu+ahLr0Y
-	5pdBisrB9Te6DJpADm1KqG+MdTIiDFq1KQEkSd6NAJ99mE0dHgqz+VVizO87xYkDuhJy0T6u6xU
-	sgOm6k58Oi9+7JJ9ws7CwE+AW80Kzz2EGVKus2tNkiXpSGXxwzHePajPtWjOaftTCV8UEeDq/8E
-	KE0G76v9eTEHxHr3fg5nwoYPReffbubYdC271/mcPqSp2q9gxt+xZA9kKU5jhbvW09I9EwKOVQp
-	ZGRTZ3a0iN/EFk7IBQu+YxK3SdgSSLNLhwTXnhjbxzjPO2gZOsEC7x52PMV9Eszi9VUjCO00Fwc
-	odupEHk8oGnsuMY2acR37PaAqH6ct56fcAp6EYvS6knFkNxzRh0fOrJfO9gHgDZM/f2vrpw8IVK
-	5n5w+KGJD6O/63uEC5zVMW7+uDA5/bsE3LOIWEAqrtVTlSrpFxOa62Oo8prKqlCD+BvwS5utP2R
-	3F6NlskGS/KYkQ91uQ6pbBPr0RaYeOfA1pOMGI+OZAvWoo2BdBe0BBuxUvksWJL4AJtGM/v4qCm
-	ciUCN80BRYY3k4wn0
-X-Received: by 2002:a05:600c:b85:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bb8892ca5amr686724355e9.24.1796060431046;
-        Mon, 30 Nov 2026 09:40:31 -0800 (PST)
-Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884b39b6sm879800775e9.12.2026.11.30.09.40.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:40:30 -0800 (PST)
-Date: Mon, 30 Nov 2026 18:40:29 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, 
-	virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, 
-	gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, 
-	karthiproffesional@gmail.com, michael.christie@oracle.com, oss.patchbox@gmail.com, 
-	sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, 
-	stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, 
-	virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, 
-	zhaoguohan@kylinos.cn
-Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
-Message-ID: <aw20CBoztBUHo2O-@monoceros>
-References: <20261130105008-mutt-send-email-mst@kernel.org>
+        bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
+        b=kWIMdw4QTiKW7m0ixBqZq386uhZ4Eexn6EfuT9SxM6eS7CUEfTOYJkZWewCHZnvqaM
+         Z7ftwKTue+YfMzaRooYb40qVLId6H4awcuskptgY97vHowxqsqDWuYh3NnGFrGXdtyiS
+         RxueGJLN9Mz89wgQw4pYCKD6OR/DD/qDLkTi5CTykaGxk2qOqeqQQh2WT8yd1AlukQI6
+         oLMG4APlwoebwvZ9K2jQqDE5I+CqILy9CTLG0FP20rIAa7T6xDm0R/YSfJFpj8Jip/BO
+         CK8CXFoq4lu00OOOIsyBKoC/FE6qT6BGCQ55gYoH5klpK8tf20hFFaVAMKHC8whpgSjL
+         +J1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060472; x=1796665272;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
+        b=BOWn8JDmx0WyOL7Il4DEO6D3di+VpdBUKUBmQ3lvaV1/z91r5tA/ZhlTWkWm8uzGy5
+         NuqTMNzstKn83XO7Dw63bziBQu36aV65T+cwPq7u/N7y20VRaF7r6mjfPw1rmCmyJynG
+         AZdx1glN0GHgODO3nPQ7loKayIQbHovrRz9lm58CgbR6M79BODCKqFJ64ut2jIRM0O7D
+         SGzzJz60t4v5tHB/a11KTXjk8cD/X/I0+t2K8l49soOboVSTdf9zrz3vTYVmnzeOFixo
+         OcNWjqi5sdRDCWFymhZMIKCymvf+9jyakhAiqL11IWzuLgjAoiGGGPaKmTCf6bbezwSe
+         eWpg==
+X-Forwarded-Encrypted: i=1; AL+hErERU5bSdG/rNIHC8M1kcZ9qi27OZ8yhfq+x5TdQroInv3bOktIZPUF4PtXMoglclZ4IhDVkmjoQ9V0En6Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95Y9lvt0wQkW1Ho9p+psiGV0fXBwNAp7Mc68uiYqYdJiPsQOCj
+	M7VFUsm65oXJBkP3vPm35+L6hn8HRqMPIFJpF11OHPjma/LdYGqAKdyBdrFag7j8ao3Ry+7rFSh
+	RtztFsWZxvCpohCM25YmfaxhUPGdZERU=
+X-Gm-Gg: AZFdTZf6DlAQm8X08D5Zu8tXWVjhJiO7w+TIhMz0a9iai1ndwrUrXh4wB3jhjsFRhWM
+	rcWaOU9hnQZL5NjTnrN73wKIMH0hNR3p/nKtjthbVoT4UIY+t14Slr43hT7spD5UHhuyay3eG4C
+	nml0umB22LrgRVNY7ivlXKF6JzKUSwxUsLZszTU3gX/l3xvf7ei/9aXMfAxOWSvQypIDEUWsabp
+	BwlD9w+lTL5YJkRU5AFf1GIwQAXNtvw0KWHRqm3Cj47WVelfFnbSFS7ub8HG3H7upz2w5kksPDK
+	gEChSKvoZ8u1vcyoLXY2HOEJckFzwsyUkOdcTbE+1MHglpdIXDe//xRPsKTLpBZCpOTkpiqwQ8u
+	5Xitn0Ra+ok1V7Oc2dMx62VzEPqRgZPiFfMcDZVJRYpz+a9pGnc/0Xes97Jfc2mele5Ubo0uNT2
+	/Ti2kRoa2paHIA1ytTWpEAXHu6k8FWfg==
+X-Received: by 2002:a05:6808:250d:b0:572:f24f:c443 with SMTP id
+ 5614622812f47-57a056c81d6mr33652997b6e.8.1796060471992; Mon, 30 Nov 2026
+ 09:41:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,50 +104,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vh3zhuhpbt7durcn"
-Content-Disposition: inline
-In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
+References: <20261130-damon-preserve-region-age-v1-1-8701093ad356@gmail.com> <20261130155346.90801-1-sj@kernel.org>
+In-Reply-To: <20261130155346.90801-1-sj@kernel.org>
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Tue, 1 Dec 2026 04:41:01 +1100
+X-Gm-Features: Aa3M54rY3N_klmZwHdTeU7BE6rW59gqu2t1od9y2bXUlC6In0QGvBU24v0VeWcE
+Message-ID: <CANOyQmFV+1XDcQhkXuSynXbmqUcnrBNvtRxheVLA_g=nXwUU+g@mail.gmail.com>
+Subject: Re: [PATCH RFC] mm/damon/core: preserve region age differences during merging
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi SJ,
+Thanks for your reply
 
---vh3zhuhpbt7durcn
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
-MIME-Version: 1.0
+On Tue, Dec 1, 2026 at 2:53 AM SJ Park <sj@kernel.org> wrote:
+>
+> On Mon, 30 Nov 2026 23:25:42 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
+>
+> > DAMOS can split a region to fit the remaining quota and reset the age of
+> > the part it acts on. If the two parts still have similar access
+> > frequencies, a merge can bring the size-weighted age below the scheme's
+> > minimum age and delay work on the untouched part.
+>
+> But it will eventually be processed.  In real time workload that runs for
+> long time, I don't feel like this could be a real problem.
+> >
+> > On the first merge pass, keep adjacent regions separate if either has no
+> > accesses and their ages differ by more than both ten aggregation
+> > intervals and the younger region's age.
+>
+> To me, this feels like an arbitrary heuristic that made without clear
+> reasoning.  I'm concerned about the complexity.
 
-Hello,
+Hmm. I think you're right.
 
-On Mon, Nov 30, 2026 at 10:50:08AM -0500, Michael S. Tsirkin wrote:
-> Sadly, a bunch of issues still left. Working on testing and merging.
-> Notably vduse is still borken, and v3 of a fix just landed in my
-> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
-> [...]
-> Uwe Kleine-K=F6nig (The Capable Hub) (1):
->       virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
+> > I'm not sure how this change would behave in production. I ran an
+> > eight-range SQLite workload for 900 seconds per run with PADDR, a
+> > 120-second minimum age, and THP=never.
+>
+> Do you mean you ran DAMOS_PAGEOUT?
 
-While I appreciate that my patch goes in, I'd expected it to be merge
-window material and not go in this late in the stabilization phase. So
-if you respin before Linus pulls for further fixes, feel free to drop my
-patch. (But then please schedule it for the next merge window :-)
+Yep
 
-Best regards
-Uwe
+> With only given information, I understand this patch can make DAMOS more
+> aggressive.  Correct me if I'm wrong.  This result concerns me, since users
+> might show more memory saving but also performance regression.
+>
+> >
+> > So I then tried lower limits.
+>
+> What is the lower limits?  Lower minimum age?
+It's the maximum number of regions.  The minimum age stayed at 120 seconds.
+> I'm not sure from where "300" regions came out.
 
---vh3zhuhpbt7durcn
-Content-Type: application/pgp-signature; name="signature.asc"
+I tried a few limits in this particular setup, and 300 seemed to strike
+a good balance here.
 
------BEGIN PGP SIGNATURE-----
+> I'm not clearly understanding what this means.  I understand you are saying
+> the impact of this patch can be tuned, though.  I don't feel like it is a
+> good justification for the complexity of this patch.
+>
+...
+>
+> To me, unfortunately, this looks like adding too much complecity for unclear
+> benefit.
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNtQoACgkQj4D7WH0S
-/k5uTAf9HLjTl73tvN0lzsqLISGnk7gOT/o5x9xJczJE/xJWJRYuRv8kKFnoFugT
-NMypzr6czofUotzCmIQaICxLCmJpErb5/z+9w0QJ4Debrtbjl055YsiiJzxRGgcB
-AdFBboTuGCPI78a8YJp59vi38fwGaXt2DKaGj09H5E04jMjIQl/DbE3mycgehMJt
-zibhxtHgksEFJ55l4jbHhtSgoT3FoNukikJu4qn+uC2vruhv5pUg1AICO7wEzNIq
-y65j9kF+n5qI1o/Nm4sKbxmpl3OYERD5hthM2+tRv42YaqMGLFYY6ty3DVxXHcQQ
-HmdwU2oUM9lEkiN4Sef96k6W01p73A==
-=aFay
------END PGP SIGNATURE-----
+Thanks for your advice SJ :)
+Your opinions are helpful. Looks like blocking merges based on age isn't a
+good approach after all, and tuning doesn't seem to help much either...
+Maybe I'll try something else then.
 
---vh3zhuhpbt7durcn--
+Thanks~
+Aveline
