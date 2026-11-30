@@ -1,108 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.128
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796044328;
-	b=pdl4bdYr7UEnoNZDa+V7geEjjVcHeQqkgnKLtxVZNaqrcje55kyHGr44S3vQtFZkI1ne
-	 OIe16tOBv7LKtjXn9tPSKrjnNjhTLijGDvdATDeP3AExxrESEKzW79UA8yqzQlqDO2n1o
-	 4cRxqpT9CdbFbQX5W/5tu0fMOszliZ73deBAZK/bXqwqIjoKCtPp6nVoSZdCpurKMbZcL
-	 /AhePJDJx2uxdf2OWsGnQgHX8qpBguVedwNy/aUERLwfRjib+kGVTAhX2/PEhRt0a+DXj
-	 xMfEW7AXxuYr3xVMVWnEt0HARH+m7bvQJjPhzevGWHSZ7rKCqCXgHMfAcsaD8K11t9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044328;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RS+CIMTQLTII30eZLFeHT7kgTYPSRIInQY8PqTJ3oFE=;
-	b=Co+9yRcWvQFixm3h709HL1iUGiw0BiayHcF/hnsw4JEnoveTjrRXcNcFe9x3nB+D41NH
-	 zQANkIbWyX7ikfzJrPzMVMxJnUFNCYbi3NjAomUEJTF8VtuywIwco+IjdfuRJmvpiTNbI
-	 4fmgXRNDV98qPAFEBWnhPFzqUOPwMJ3fLXsBcjqNVivbV1maa45kNQDRRsV+iEQD90sOa
-	 PD+SfDQPFUkRAmz12keSY9Cba/32Rt+oJy/5SrRP0tBmBdz7o7WjVgqM1whQFjeYRnJ5X
-	 X23RCbyeoC793FjHtfjmPkqoQYO1LQEQY/G8ZtMNJ3/qPLSguZdKS8j5LJwP4D0ru5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=E5MztUn4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.128
-Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021128.outbound.protection.outlook.com [52.101.100.128])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796044342;
+	b=4ppWmWT2PhZ+3+H9wzNyGktUD8GzsOVysphgqYFDek+AD/u7rXca39VwCzczwBrMqyuC
+	 vYozJ+nHRuNotpGWgJJ1WHzOj6WkRe07+Ee5Sa6CATOiZJV1dI7+S2BABmAhvgC8f94Jl
+	 WDwfIvDjlzYO0RAPxGmFsES7W+ZeuWd2Z6dTOtG4yyK2GjNLS09eS1ieIgFWLQcJV7tWs
+	 dv+snAowfuWnX5uEDy0g0K5Ysma3jAAVnJskpu/km6Pw8RpHqrebbgkNJtwnJCfOOnbMy
+	 J2gqN0drO0yCihF+i/dCG2ijoEBT9hShCEkxTyvJIBcYObxIvPJnbfhn+BPd6cYA2qA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044342;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=k2GOicCbqIHamc3regA0Mcmzic/zX4CP8yrmxbgUw+s=;
+	b=Rkpw+TK8IgMrHKxf/hFPdJbdZ+FNTAxzeCzwovS+h/wlhXgnoKhNglrdTES7HCd2lRau
+	 foR1WPh9wOSKUjiUfGomoLrVoVcPptXbFZpTHvu9FufpZ6pe+P++DJ+Xwd3zY4HsRXncb
+	 hi7ZtoOvZJvNLZn1ROEqe/Sm7VQehmq25voxma8hs3xdW0xTAcqlosXQxnu+sUlhdT0S5
+	 fhNfGyc++bHAFtuo6uMwCy30nIEM4kJVzeshDBufZkny0pQcB7olJypzvH7k3eI5k3Jib
+	 w6odm3RJGx8sOOgF1J9M7BItQmbKMkUbOBWG9eur9IcdMuLgoohB7MxtMplGaJw2IOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="EiwI0/g7";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68982606A320;
-	Mon, 30 Nov 2026 13:12:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68982606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A45606A31C;
+	Mon, 30 Nov 2026 13:12:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A45606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=E5MztUn4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TDSY3yRXAwGwXR7i1X9YliJw1J950BSAQkTuaPd781pYgNr8d1vyRXYdUR4BwhTOWuBiOBs4HKP4Pd+D3wrjjgoh22f8Pbx2IbY1C5609jImni7/WUGDcXM8AhLFVPkj07V2z/DVhkEW5n4wVeE2v/EF8jaC4B/F3Fs6prGAFZwmHX9P2+vQ+airN9gjrLOdf1KQ8MGiku+yIe28jGqxMSDL4TVTtkmECECxzOYnvNKFiDo2UihbFyRUUp9PlvhN9nU/AXZOk4ksm4b/IFN1IZ4DbkMmDBD0Xc5HwTdT7O9GhlMqmCYNUX+lPixCg/yBVS+3IIIjt9wdNN7K9J62QQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RS+CIMTQLTII30eZLFeHT7kgTYPSRIInQY8PqTJ3oFE=;
- b=C23PMqPJbJJ196vtQVZ8WXKTxZ3HWWAahqVhlPME2A3xGmkg03minHbM5OCK1PAaaaaXYMNhxKhchTbhTud5JsjjO6VLL3/kz8LBgGpo0AlUJ0Fih688vW94C38mppjbGu06DMcY4XMhms7lei3Qi8qW35R8O+lIK4ENESz8JKtlY0NMWHmD6YZ+Dmv1NWlQTCCtmWKR2ismlx4Ztk57WivlpXvpAg1NHjUrw/uHk9dxUXVqwpIfdv5FhRXffEAKNMtMomi2lEabcrGUXzt1eJFQWgbAolmjy8FdO9WTqMkdlWgZRjIj4CxfALbqV0unKPSUOZu1GcQqcWS+9immRg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RS+CIMTQLTII30eZLFeHT7kgTYPSRIInQY8PqTJ3oFE=;
- b=E5MztUn4mvXn4TH+n3ldixf/SVVZkaylRRbFk8kw1ftayIg8PE2DuPAYi1UyG+AzIBnA3I2EpH+YY44PBnpRPIvVMfLoOWHZkhvEEnhvU4DJhvi/L5/hwwuwUOSdLcJboiDpXigVjz48rk8YF29l+22PCaB8Dz3+CTU8UV6hMt0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO7P265MB7799.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:410::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 13:12:06 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 13:12:05 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 13:12:04 +0000
-Message-Id: <DN8KKS8IR9CU.3T4CQMHJE2TBX@garyguo.net>
-Subject: Re: [PATCH 3/3] gpu: nova-core: gsp: send the PCI domain, bus and
- device to GSP-RM
-From: "Gary Guo" <gary@garyguo.net>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Yury Norov"
- <yury.norov@gmail.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Bjorn Helgaas"
- <bhelgaas@google.com>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, "Alistair Popple" <apopple@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
- "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261127-nova-gsp-dbd-v1-0-0fb5f7c2ce63@nvidia.com>
- <20261127-nova-gsp-dbd-v1-3-0fb5f7c2ce63@nvidia.com>
-In-Reply-To: <20261127-nova-gsp-dbd-v1-3-0fb5f7c2ce63@nvidia.com>
-X-ClientProxiedBy: LN2PEPF000202DC.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:608:1::599) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EiwI0/g7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=k2
+	GOicCbqIHamc3regA0Mcmzic/zX4CP8yrmxbgUw+s=; b=EiwI0/g7DPIijkNIoL
+	zxMEjVHQKypfWHbbhQozmQHi9M3Whofc5SQIRYgXOzIPaJuj9lJ78j6+oHoYW7sU
+	F0V+BV9M/shxJJoLboEOg3FeK9tc27oLi7epZNorNkVi4OPZwMzyav1WwpnM5UgZ
+	0GvlM3eTXJgqhCPQmuO9BK8T8=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXAXIYdg1rARVgJA--.42722S2;
+	Mon, 30 Nov 2026 21:11:52 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: vkoul@kernel.org
+Cc: neil.armstrong@linaro.org,
+	mani@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] phy: qcom: sgmii: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:11:50 +0800
+Message-ID: <20261130131150.80498-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,159 +63,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO7P265MB7799:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2df6d659-6d08-4d27-cf82-08df4ee387ef
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|10070799003|366016|23010399003|1800799024|4143699003|261009223027099003|18002099003|22082099003|3023799007|921020|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	UcnCkDNPYzcXHMlNoAEqMTNYKPZzXn4ZgyEslaLVquMLx/TgCZgPF+xfguj0Borf4GdDgSnCQA/nIB9qOFO6Z8Fxfe+pnZon6XhQol2NrM+T32lIgNoskEf4+MYfhyuHC6NZ6aiobo2O6Ku7q0BSntLS//BiEZ2u5jvR1bgfwEFiJ0XBTNIg59guGdK67AEfqB+5A2vTy3BEoOALcEC3ncRdUSimN43YKNsPtJcX3y3sXkdu64eEXJd/xurHBvyfKtn1WelqMFbVglIm/obUBlF891WOawhCFXTTrcWOefByrHtHsKjdv9Q0REb3ZvyINISlesOTAhennG/S8qi/Bl2kJT7QVfPtvKh20GLMTfpA2Gp1ascc4Uv5NQjkqEGZ+zpIFc7cPwgmNo+zDKvl/eeSMcoP2+QcRIrt6MIQde4WLM9Ztn9u2c0ivlPYaTHSVWgGQL6evuAY68xv1oayUS9YKYKULAuJ1c2DAUjLX1GykXT6XuG8GHq+Wm8j5WFHEni4YbTwEDGe0kPhpMaToS3pUH90HGNN5+9gdp0So0wBKPin1xnTMWIt40zTtdN32dmcCsLACtiJCwliuvnhemOql3a3KZz++bT8m1bAogg/qQvGFMfSIsVc1YtvP3B5PMorZKBxUkfVZ07VMMS6AVBJjuNQXH5oqaUkxzyxfG+5xp6LQtBwwMM9uscE7fHi6nToZWF5uj616sU7+HNNCA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(366016)(23010399003)(1800799024)(4143699003)(261009223027099003)(18002099003)(22082099003)(3023799007)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YnVMbTc1UlJpeHlvQTd1cFQ5aU00WnRTbERLN1UvbDY1Q0ltdm9vQ29NTWxk?=
- =?utf-8?B?MTloWDhUOHlxT0oydEJVWmxBZ1ZPUitsclJJbHBqTmttVTZ1OVdtRlMxTXpO?=
- =?utf-8?B?aENHeWEvUktXaE1QL3NUd2twSnlqaG1IN3BnUkFTY21sMmhuUDN6Si92dnJI?=
- =?utf-8?B?Zno4Q1VIenNrOTUrU1NtZUJydzlYVVRWUURuUmxoZ3QyeGxzZVB4Q3JUUklJ?=
- =?utf-8?B?TEU0SlZDRmYvU21waVRFYndvRnJBR0lNamVPSEVXeC9WZHVIN0FZZDN3cFpP?=
- =?utf-8?B?WWRFMWdubjFtcEZnTVBIaEozYmdLcEVucm5ySmloeENHNHJpQ1hlM2hPakFo?=
- =?utf-8?B?RTFicUs5WVFaQnpud2hEUTE5c0MzTHJNak8xbnFhU1MxazE0Q2Y1VHdabDlY?=
- =?utf-8?B?b1hzWEwxYWV5VEpnTXhxeXNVRzkvSERBTlFxZVVVR3lVamF3VmhwUGZFbjdI?=
- =?utf-8?B?WUJaSHVjRjg2Z3hZNmdwVk8rSlhXbkU4UzN6dWRVOXhKLzN2aWptSVFUSmVi?=
- =?utf-8?B?QjlibXp5L01tTFU0ak42QjYwVzRGSzBuRE5zTVdrbVd4UkpDZGp5Ykh6ajNH?=
- =?utf-8?B?amNlMXVKK0pTQm10c2RsUzZWMnZqYUFUR051Q010eWtOc2M3dG40RGdITE1V?=
- =?utf-8?B?cDRzQnlRSDl5RVFwYURrbExiQkkzQkdUQzg5R3NjQ0VIZ3JIL0h4ZHFUU1VT?=
- =?utf-8?B?b0FKT2o0WWNQb2V0YU8xWTY3MXhUOW51bStqSGdaNlpYZzYrdWFRTGZoeWtD?=
- =?utf-8?B?TjFVVW9KaTAxeXZ4QjN6SmhFcS9qaWpLbHpNekpzYnpJckJYVDdEVk9kcTlO?=
- =?utf-8?B?N3I4NCtJTzUyZUM1a3FLbWZreHVnWU85T0hQTHFjT01nYmJTeXA5YzJLTTZv?=
- =?utf-8?B?b3JER2UzTWZHeXR4SjBxQnBmNlZZaWU0d2VaMjZ1M1hVbStySjQ2QUIyR2Nm?=
- =?utf-8?B?RXRtNng5eEZJNTJuejA1a3g1R1hTd3VNWU9tSFlaWTJyVm96NUpjRHI1MDl3?=
- =?utf-8?B?VmEyQyt1RFBxeXhmQ29NeDIxYzk5NmtUNkt1UTNYNEZVTTNqellUdDFNQW4z?=
- =?utf-8?B?VEhqaFlod3NQQVl5UTBqQ1REM1NNS1diMHdFWU5STVZsWFhhWkliVm5YRDZG?=
- =?utf-8?B?ckJGbGpzRi9sOHVJSVYrMUczVjJUQU5FaHJhN2RoMC93QlFWM0c3anM1UEJs?=
- =?utf-8?B?N1FEeU1hSDRKcXpnZmdpcGx0bEpHaTZtellreERVRjUyUS9HTldyamhkRWht?=
- =?utf-8?B?amFWZnR1VTVkd3hkOEdTZER6S0FmcUpOZEhubG5rdk5UYkFrNzNMYzJnOUtw?=
- =?utf-8?B?OVhMUXFYZDhsdktydFBVc09rbmtnMnlxd2hSbEpZTEpDQUxubDFIbHpCSElw?=
- =?utf-8?B?aDRyMi9ObXR6dTk5ZVpMS2VzSEJVQ1F4aWorT1AwazlRVklGQkxQZUdSYlBj?=
- =?utf-8?B?L2ZwMVJiR21QOWUxOUFHMW15cFVUendQKzUyMW1WajFuYzA0S3N6bWhuU00r?=
- =?utf-8?B?RFRodU85WFlzVHdvMkZtcy9iNGxtN3FLZW53QmVLeUY2S2Z6N2NZU1l6NnV6?=
- =?utf-8?B?TkxmRFlyZlNTSEhuUXVyNXNhQTFiSWpjUVBrS3VBbW41VmFYMVA5R2F0T0RO?=
- =?utf-8?B?ejBDLzdFd1FsUW1veEJrMzlXb2I4ajFhRkphK1o1RkhnMmlsVkNObDg2NGMx?=
- =?utf-8?B?QXZjdTdPVUlOV2o3TjhnWmJxUjY5L0NjWER3RWIxMzA3Z0xyc3dwSmp0d2FV?=
- =?utf-8?B?MkhtZmhQU3hIaitrMlp4aXlDZ0N3SWJjNnBZdWlLNWNrUitzQnVzMUtvYS9l?=
- =?utf-8?B?WEZsU1FUVUwyWXZRZG10MlV6UGR2UnBpakxsUFQxRU5Cc2xBUXhtTW1peXFk?=
- =?utf-8?B?Q0dxR1hCS3dnS1ZMemsxVm1NTDBVeHBFQVpSWTBrQjNoWm1wbjhCczFHSkpH?=
- =?utf-8?B?S1lHejR3L1lRc2NrTUxKTzNKV0R1N3RvYm1aekpJVXU1cmRPNDdoWUE1Zmh2?=
- =?utf-8?B?MThvUEJyMHhRbzBqeFZOV3Q3MkJ2ei91d01Hbm11T2x5djhsaE1RTEQxc3dl?=
- =?utf-8?B?bDRST0hrQyt4bzdSVW1kdmNlaHpLWXNuV0VFUHR5N0R4WmlVSFVrM1lxVjNE?=
- =?utf-8?B?UnM3T0IrSlZTUkVVNDFpSkpJT1loWENEcnMvT1AzUk9SR2NkWlFPZ0I3NXNW?=
- =?utf-8?B?TnlhYjBIWkU1cHpOLzlCN1BYTEQvT1RCSXFuc055cFR2TGk4bkUrRTJSWTM1?=
- =?utf-8?B?L0h1QlpVc2lXY2ZmaUovRzd5RjIxQkdOUEtBcGNSRGZKYVgxZlV0SjJ5N1Bw?=
- =?utf-8?B?QUpuOVAxQUlWU3lhcU5pOHZmSVl3VUozbmhibDJnTHFxSFJ0UEFIUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2df6d659-6d08-4d27-cf82-08df4ee387ef
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:12:05.7503
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WBwpVULTnowrYYLneg0JSHnPtPFA3W35UkMVTTYtKRFmP6hDOtPvYnPq+L27/Wn40sUNBokKi1wiKcBfRQBkzQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO7P265MB7799
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBXAXIYdg1rARVgJA--.42722S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrKw4DZFyxXr43Cw4xWw18uFg_yoW8Jr4kpr
+	Z3Ka48JF1xt3yrAF47JryxWFyrG3ZaqrW2krnYk3yYgFyDAFyS9wnYq3y7Za4Yvrs7Cr43
+	t34kWayfCa45AwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRwvtPUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hnBimsNdhmEygAA37
 
-On Fri Nov 27, 2026 at 11:46 AM GMT, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> Open RM sends the PCI location of the GPU to GSP-RM as one word, which
-> gpuEncodeDomainBusDevice() builds: the domain in bits 63:32, the bus
-> number in bits 15:8 and the device number in bits 7:0.
->
-> Nova-core's system-info command sends the PCI device ID in that word
-> instead: the bus number, the device number and the function number, with
-> no domain. The two words are equal only for a GPU at device 0, function
-> 0 of domain 0, so GSP-RM receives a wrong location for a GPU anywhere
-> else.
->
-> Send the domain, the bus number and the device number instead, in the
-> layout that Open RM uses.
->
-> Fixes: edcb134264f7 ("gpu: nova-core: gsp: Add SetSystemInfo command")
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/fw/commands.rs | 30 ++++++++++++++++++++++++++=
-+++-
->  1 file changed, 29 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-=
-core/gsp/fw/commands.rs
-> index 37b89e62387f..a1a5e0d5569e 100644
-> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
-> @@ -88,7 +88,7 @@ pub(crate) fn init<'a>(
->              gpuPhysAddr: dev.resource_start(0)?,
->              gpuPhysFbAddr: dev.resource_start(1)?,
->              gpuPhysInstAddr: dev.resource_start(3)?,
-> -            nvDomainBusDeviceFunc: u64::from(dev.dev_id().into_raw()),
-> +            nvDomainBusDeviceFunc: u64::from(DomainBusDevice::new(dev)),
-> =20
->              // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems w=
-rong because
->              // TASK_SIZE is per-task. That's probably a design issue in =
-GSP-RM though.
-> @@ -377,6 +377,34 @@ struct GspInitRequest {
->      }
->  }
-> =20
-> +bitfield! {
-> +    /// A GPU's PCI location as GSP-RM reads it: the domain, the bus num=
-ber and the device number.
+phy-qcom-sgmii-eth.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but PHY_QCOM_SGMII_ETH does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-nit: the latter part of this line can probably be moved down to be in the s=
-ame
-paragraph of "function".
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Or it can be omitted completely, given this info is already available in th=
-e
-name and also the bitfeidl definition.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Best,
-Gary
+Fixes: 601d06277007 ("phy: qcom: add the SGMII SerDes PHY driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-> +    ///
-> +    /// The function is omitted on purpose.
-> +    struct DomainBusDevice(u64) {
-> +        /// PCI domain number.
-> +        63:32 domain;
-> +        /// PCI bus number.
-> +        15:8 bus;
-> +        /// PCI device number.
-> +        ///
-> +        /// Note: this field is larger than the equivalent one in [`pci:=
-:Bdf`]. This follows OpenRM.
-> +        7:0 device;
-> +    }
-> +}
-> +
-> +impl DomainBusDevice {
-> +    /// Returns the PCI location of `dev`.
-> +    fn new(dev: &pci::Device<device::Bound>) -> Self {
-> +        let dev_id =3D dev.dev_id();
-> +
-> +        Self::zeroed()
-> +            .with_domain(dev.domain_nr())
-> +            .with_bus(u8::from(dev_id.bus()))
-> +            .with_device(u8::from(dev_id.device()))
-> +    }
-> +}
-> +
->  // Decode:
-> =20
->  // Should decode with UnknownKeyPolicy::Ignore.
+ drivers/phy/qualcomm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
+diff --git a/drivers/phy/qualcomm/Kconfig b/drivers/phy/qualcomm/Kconfig
+index 44a8053..3731dae 100644
+--- a/drivers/phy/qualcomm/Kconfig
++++ b/drivers/phy/qualcomm/Kconfig
+@@ -257,6 +257,7 @@ config PHY_QCOM_SGMII_ETH
+ 	depends on OF && (ARCH_QCOM || COMPILE_TEST)
+ 	depends on HAS_IOMEM
+ 	select GENERIC_PHY
++	select REGMAP_MMIO
+ 	help
+ 	  Enable this to support the internal SerDes/SGMII PHY on various
+ 	  Qualcomm chipsets.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
