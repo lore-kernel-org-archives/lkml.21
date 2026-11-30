@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796069489;
-	b=KICKnXkOHIvJPbFMfaq0evG/DWpfzAxlQ3TFIcImPprQXh9CN3Vqw0TLfaslqsDtxPVE
-	 Kn/Hed7DNbupnL+B2k6UeqhKYDlA0DcEi/R812HRhh5uWYShh+pkLoQBAvwB3qU8GZf+E
-	 BfAIiuw7dYWd2mBoFz7/PPGslfIiA3RJJN5PkmO3YVnet8OlmQ/ldcv0g9Z96ynlsGG9m
-	 c2Qk9+07QeZe63reOIGXdMBrJdNdINILtSEEs6jtMnhzq3HJdJVcg9ql/zsm717D7BaeR
-	 Tw3wiPepgrJdcQYn8d/ASqRU4ZCnU18JC5O+5MKiDfogvkB93ub/F9EUStGHWcrY2zw==
+	b=C+Sr6PSmj1dRCF6m5obmgHmSQWVr1T8ZlPv7I2lbsX5drbneop9qjvmTRZFxrt/5DCwX
+	 g1VYLEjnHYGys5tGCEaKxAH5C0mUBpOVEXvl0CgxQcm6yfZfz9kjT19qxvpJ+kC5e77bu
+	 vOKCGNeqP4O7BedD0xtyS6kn3c0AMAf0ca4czxw/hOlbfj/Yx5zu0273AH1ucXTlMfymO
+	 qUVXoCktpnLiQSbJqNwWSLKMNUZ/KhzZPQlQv2kmgL80kcESClAAuu8K3Npd2vneVNBXp
+	 QtwItNAvbUW039soM9owSzrSV3eOfoj7M56UdsQyJtKsVcm96qpWdg3nVk2u8xic7xg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796069489;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wiZbp2TTRP3gaBUtk4AKXVQS58s8ME/z3ohq7+HKBoY=;
-	b=3678IkjyQxU9wYlR2RuY/kcl1arSGYKehJ0R0EsWYYFqFGYGlpEeNlGzLii9MeMwxv/3
-	 nW/rg3HyyOyl4JObj4ejU0POnhoEm6QpH2RS9aYAXwvQ9ZPyZTHVZgxAuVc9IeEeWHlgi
-	 hwlIY13bCIzG9qHaYI39ArcMQnyqnciZY/iAWSLjemunsTISU/XKngpf2kDgJkbWHA+hV
-	 efJOcM/jXNMEA5gxsU0RZJ+xRKqPPHVE4x7J4gI4/jpCaUjXynMvOoRWkCBFWn7S81APO
-	 dKZFowpgV9Q87aTXHIAaGN/GBUNn175SCWCP0OFq0Kb78Wql5WFyAiUp3GxX0O7sU+w==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DwQh/e1lZT/jP/dv7xEPlRSap01cZDFskdHRX1EnAao=;
+	b=JHqpNkBPWkUIYlAhW0Lf2V4ykzmVlVXFKtDnWJPdFTu44HMYVRl9ujWNIP9oSQL+As4d
+	 1UWRP1CSRzqvgiKfYDlPkThZPvdx2kVWtX0Sra7pPLRexMoSqJPnhCLlfNrrrYYCJt7lY
+	 BfxtszZs5jj9kY99rmK9HdcVhcjnYzMMiICg4V/2cE4dF3MAu6K1YO98OPHy4DLaqDmhd
+	 J5BikPdsEVTKBMMcUVXL5AZWm9TikFqA+MRgyuErdhMo8Cgony1ZZEBcr9EjCNuLd1UQk
+	 YZmOqXfaLvcBVo7XObNNy8BDqaYwlmaceh/iniwBBXnMRXmk5QfmWSW/wj/i2B09jHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARsqxx2s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlllbaRW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760EC606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76035606A320;
 	Mon, 30 Nov 2026 20:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARsqxx2s
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlllbaRW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796069488;
-	b=fVIA0IexAXj3JOBtUM7wKMr+FpwEk9LnhS6q86E9c+Oe/nm1faAj3p1XiikgL3YRwmrv
-	 j+gpyJOVomAXfom+ExElYtzRLLH4Cg+vQI6iEzKEhRyPN8H2EAtrdaQPwnLBbRc9Lw1dp
-	 RcIBGnWLZy7nVxpuoWgjuYWQuOzXBm1EZnaDFqTuwsInQZ7caDo+yrrhC1c5NSpbCf6AS
-	 9ASfLeHzjllfuoehra6PiTafK9ry+NzCBav0XYi9aqmgqLaKyANncOiIAP3v1R9rgefVr
-	 mYsf0UmItc9ykhFDtGn14/AaEotnIN2PEmWx7B/owVIEnOKQlz5lVh04xFmxoEjSWWg==
+	b=frmH4/MHmzUOxcdru9BEWg6gdMy8VUM+Q/6MqdOGDdwxXs0qlWz1CDo9nXD7DHZTHCfK
+	 Yu6Faq1a/o291UCRZmj7LB0iluB0MxKKqbP8LoPaVdbFJTJnLVtA2TTlAOPOTYU96GDrx
+	 rxGQ6bLNbv2bwEw2B37DgfA8nmSVQue5MGRFGNxODVbogUtjOvY/r9J+Osdyc2A9VjY8a
+	 jOY+WxlX661IyE8nvvtN4DLgRNhqmLBZXOLO5rW4HpFnbEwjXcmm54hLmROzOCyJJfKqk
+	 pm5zKfJ3RFTXK9dJ2MJ2lB+JliurK2oM3S7bFK8avwQgblnijdPasUWObjk/lATcljw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796069488;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wiZbp2TTRP3gaBUtk4AKXVQS58s8ME/z3ohq7+HKBoY=;
-	b=oi7KhR0O4kCikDUGxkuLULQZEWZKwEnGKZLeuEVMwAzWaURXlG2inAkl7EOBCkissWb3
-	 9UEj+IXOgqY6DFcJSrODDw8Rm7ggvhxdZb0ebGFDOq6jzdlm3h4ujz4Iw3EUPBA3iAjAz
-	 FYvRiZQkA6SjuCkwcHVrQDq6BR2pilbAUO/jcBPYqPVjMZ2e28HR/WsimzVzhFsGuanze
-	 qZsD8pBTkyxSRNa9/HT5kPHgKTKl/fJAsHya9Bc4InMmJLczbbSdsmLwnC0cc1C7hCLLN
-	 NxWHN5HupJhNtkLlB9fY3rav9JckSPKRFSpr+LAnHPnOGd2uwca47gmQ77CToljy0Gw==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DwQh/e1lZT/jP/dv7xEPlRSap01cZDFskdHRX1EnAao=;
+	b=dVldZteOJ3ImerRcp6uaBSBVZw4GR7IdZRL++Z9CbpBfgyJvRG3l5ZzoqUJ7LDFDRyDH
+	 yNKwgKKlCpLJFMIH3tRXRqtj1Pdo4zGg+qFraguH+S+FoQB2c78jE2K+wFvr37t+LgEkh
+	 +ysbYtaHFAviwMwQKR+iHgGHlz9WJhZ6jBRAzXo1b0pbu4baC9xjopUErujKrdOEkThXK
+	 7aGL2C+0cRtRPWqHthyotbXmtPKA2avSNE717D+5RWBahg8bT3wP+oX104q1CTIgMazOl
+	 0m8KxRCel7pJKO1FNmo+SzVw+LDuBVsZZiI1rE6nGixEE1HUknKitsv8toLOYEtYz8Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47AD91F00926;
+	by smtp.kernel.org (Postfix) with ESMTPS id 03CA41F0089C;
 	Mon, 30 Nov 2026 20:11:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796069488;
-	bh=wiZbp2TTRP3gaBUtk4AKXVQS58s8ME/z3ohq7+HKBoY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ARsqxx2s6vVHivG00RCOMq/CT7p1dZgSlG9BWOUEeZXCtsg3nlQXlMCyl4mGD0Zyu
-	 Z7+0juAZMUSO3Zku2X6pHAyVNHR0eSs+oQxC5iI5ANTJYGS5bqbUwXg9rkaEA320gU
-	 UkGg5GSHZDqFAIpoPiR6XiBUjdazt8fRnpqZztQNIx3qht9LlDDWrGdCuqKTgYCqVX
-	 acLhulnVFhfVtg+ba7XU+zxlR+aZO+OfGUf9j4/YBjGhkq8THJzo4/agg0v6om9thj
-	 aWiFl/o1OXh06p3kEQ4iRc2tvR+PHb8+lLzHnhZDri4grhk3W2zAw6u6gr2qlrWjmt
-	 g2LMZkT1AursQ==
+	bh=DwQh/e1lZT/jP/dv7xEPlRSap01cZDFskdHRX1EnAao=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UlllbaRWXuZbJ7nMpvl8SjWBuHvKrUsWwXjjI+lZTNc/Xh1LyxrozOKs/uM/WAe5G
+	 Elel+f9LqpNxBlYP4vpULyNFUBuRitC0yy8HiLuRbqEfhevKmZYiSpFfVoZ/zrqrv5
+	 oD6WJM3XY5YtmNUSdOxqBSmHDyL/Zrgd7db+a5CT2d1X5tn9auyGUOP1MfIjonWDKy
+	 wLHINeWEpg2IbB3Fk2EorWfP9GUDZ3CwF6CIKN27EmjhFMT7/HGRLLDlGFuCSXfMus
+	 SuVkzh8qcKynD7HSR51ND8EpGf6Vfk+Cpjp0Ix+Ow+x2o1Ews/Bm8VbstOlMdLVk0P
+	 ff0MvTZgYG1Bg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D34864E9B7;
+	by lkml.kernel.org (Postfix) with ESMTP id 8EA724E9A5;
 	Mon, 30 Nov 2026 20:11:17 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 21:11:17 +0100
-Subject: [PATCH v3 2/2] arm64: dts: qcom: sc8180x: add IMEM and IPA nodes
+Subject: [PATCH v3 0/2] arm64: dts: qcom: sc8180x: add IMEM and IPA nodes
+Date: Mon, 30 Nov 2026 21:11:15 +0100
+Message-Id: <20261130-sc8180x-dts-ipa-v3-0-141ff9b0d2ef@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,9 +84,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-sc8180x-dts-ipa-v3-2-141ff9b0d2ef@gmail.com>
-References: <20261130-sc8180x-dts-ipa-v3-0-141ff9b0d2ef@gmail.com>
-In-Reply-To: <20261130-sc8180x-dts-ipa-v3-0-141ff9b0d2ef@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNywrCMBBFf6Vk7UiSmj5c+R/iIo+xjdgHSQ2V0
+ n83qZuCyKwO3HNmIR6dRU/O2UIcBuvt0EfIDxnRrewbBGsiE055wRgX4HXFKjqDmTzYUQKlFdY
+ ohK6VIdEaHd7tvBWvty/7l3qgnlImLVrrp8G9t5eBpd3/emAQj6M46RJZrsSl6aR9HvXQkVQPf
+ O8Xvz4HCtKIUjGFpS7p3l/X9QNdoOAfAAEAAA==
+X-Change-ID: 20261125-sc8180x-dts-ipa-008e9e55c9bd
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, 
@@ -94,113 +98,69 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796069477; l=3003;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796069476; l=2210;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=Xl8nF33pGqcjUB2KkjHC87DZc2tgo5yBGYEW7KJc3zs=;
- b=xohkDQXOEQ3KtMIAVLBMknG8vC4qXNyfpjup5LTD76oPqio9wrPk4jnIoY7Plk9yFT6aJ+r5s
- euPfUJo8gTRB79E8eCfgRKkxMzb9zwqxQ/+HpTdxamJwvJ6PxqtoSFm
+ bh=V0j68VUikChW4YG+6DfMwTYZ9HaSpa1E5Gb+zRzSjcg=;
+ b=72YvOrqmyS4P9M5z4zeizb5eCo33FCWAY46UEfFAl8Pd33/EQ7Z0W/w6VvfbrxVKtCMan6IEQ
+ TzdFDWbUsraDCrpFeKDEOLVVup3F5KtW0MedKBrhjbmoR+TD3Ie0mz6
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
  auth_id=1604
 X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
 Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+Document the SC8180X on-chip SRAM (IMEM) compatible string under the
+generic mmio-sram binding and add the IMEM (sram@14680000) and disabled
+IPA v4.1 (ipa@1e40000) nodes to sc8180x.dtsi so board devicetrees can
+enable IPA with their board-specific firmware and reserved memory region.
 
-Add the on-chip SRAM (sram@14680000) node with the IPA modem-tables
-region and the disabled IPA v4.1 (ipa@1e40000) node to sc8180x.dtsi
-with its register regions, GIC and SMP2P interrupts, RPMh core clock,
-interconnects, SMMU streams, AOSS QMP handle, SMP2P SMEM states, and
-IMEM sram reference so board devicetrees can enable IPA with their
-board-specific firmware and reserved memory region.
+Note: Patch 2/2 references the "qcom,sc8180x-ipa" compatible string
+documented in the companion net-next IPA v4.1 series [1].
+
+[1] https://lore.kernel.org/r/20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com
 
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 60 +++++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
+Changes in v3:
+- Update ipa@1e40000 reg sizes in sc8180x.dtsi to 0x19000 for
+  ipa-shared and 0x28000 for gsi (Konrad Dybcio).
+- Leave iommus at the two streams allowed by qcom,ipa.yaml (maxItems: 2,
+  AP 0x520 and uC 0x522), as upstream drivers/net/ipa does not handle
+  the 0x521 IPA<->WLAN stream.
+- Link to v2: https://patch.msgid.link/20261126-sc8180x-dts-ipa-v2-0-ad57b1be7c70@gmail.com
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-index a85e3211958d..0189b9d7d8a8 100644
---- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-@@ -2253,6 +2253,51 @@ ufs_mem_phy: phy-wrapper@1d87000 {
- 			status = "disabled";
- 		};
- 
-+		ipa: ipa@1e40000 {
-+			compatible = "qcom,sc8180x-ipa";
-+			reg = <0x0 0x01e40000 0x0 0x7000>,
-+			      <0x0 0x01e47000 0x0 0x19000>,
-+			      <0x0 0x01e04000 0x0 0x28000>;
-+			reg-names = "ipa-reg",
-+				    "ipa-shared",
-+				    "gsi";
-+
-+			interrupts-extended = <&intc GIC_SPI 311 IRQ_TYPE_EDGE_RISING>,
-+					      <&intc GIC_SPI 432 IRQ_TYPE_LEVEL_HIGH>,
-+					      <&modem_smp2p_ipa_in 0 IRQ_TYPE_EDGE_RISING>,
-+					      <&modem_smp2p_ipa_in 1 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "ipa",
-+					  "gsi",
-+					  "ipa-clock-query",
-+					  "ipa-setup-ready";
-+
-+			clocks = <&rpmhcc RPMH_IPA_CLK>;
-+			clock-names = "core";
-+
-+			interconnects = <&aggre2_noc MASTER_IPA QCOM_ICC_TAG_ALWAYS
-+					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
-+					<&aggre2_noc MASTER_IPA QCOM_ICC_TAG_ALWAYS
-+					 &system_noc SLAVE_OCIMEM QCOM_ICC_TAG_ALWAYS>,
-+					<&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ALWAYS
-+					 &config_noc SLAVE_IPA_CFG QCOM_ICC_TAG_ALWAYS>;
-+			interconnect-names = "memory",
-+					     "imem",
-+					     "config";
-+
-+			iommus = <&apps_smmu 0x520 0x0>,
-+				 <&apps_smmu 0x522 0x0>;
-+
-+			qcom,qmp = <&aoss_qmp>;
-+			qcom,smem-states = <&modem_smp2p_ipa_out 0>,
-+					   <&modem_smp2p_ipa_out 1>;
-+			qcom,smem-state-names = "ipa-clock-enabled-valid",
-+						"ipa-clock-enabled";
-+
-+			sram = <&ipa_modem_tables>;
-+
-+			status = "disabled";
-+		};
-+
- 		tcsr_mutex: hwlock@1f40000 {
- 			compatible = "qcom,tcsr-mutex";
- 			reg = <0x0 0x01f40000 0x0 0x40000>;
-@@ -3615,6 +3660,21 @@ spmi_bus: spmi@c440000 {
- 			#interrupt-cells = <4>;
- 		};
- 
-+		sram@14680000 {
-+			compatible = "qcom,sc8180x-imem", "mmio-sram";
-+			reg = <0x0 0x14680000 0x0 0x40000>;
-+			ranges = <0x0 0x0 0x14680000 0x40000>;
-+
-+			no-memory-wc;
-+
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			ipa_modem_tables: modem-tables-sram@3d000 {
-+				reg = <0x3d000 0x2000>;
-+			};
-+		};
-+
- 		apps_smmu: iommu@15000000 {
- 			compatible = "qcom,sc8180x-smmu-500", "arm,mmu-500";
- 			reg = <0 0x15000000 0 0x100000>;
+Changes in v2:
+- Document qcom,sc8180x-imem in Documentation/devicetree/bindings/sram/sram.yaml
+  as generic mmio-sram.
+- Add sram@14680000 with modem-tables-sram@3d000 to sc8180x.dtsi and
+  reference it via sram = <&ipa_modem_tables> from ipa@1e40000 so the
+  IPA driver obtains the IMEM slice from Devicetree (Konrad Dybcio).
+- Link to v1: https://patch.msgid.link/20261125-sc8180x-dts-ipa-v1-1-12e54c7e13b5@gmail.com
 
--- 
-2.56.0
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+
+---
+Robert Ijtsma (2):
+      dt-bindings: sram: document qcom,sc8180x-imem compatible
+      arm64: dts: qcom: sc8180x: add IMEM and IPA nodes
+
+ Documentation/devicetree/bindings/sram/sram.yaml |  1 +
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi            | 60 ++++++++++++++++++++++++
+ 2 files changed, 61 insertions(+)
+---
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+change-id: 20261125-sc8180x-dts-ipa-008e9e55c9bd
+
+Best regards,
+--  
+Robert Ijtsma <robertijtsma@gmail.com>
 
 
