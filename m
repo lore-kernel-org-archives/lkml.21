@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031349;
-	b=MxFaMlPMFNkL64dgjukW+EWDcgNSPlet1Hm3q4WRFPyQrsNwsRvoZy9yXsb5bMtqOhsp
-	 /90/2aX//Fl1oWAzJ6gNaTgzvHclKLhTaOYwhYt0fj7skdxXnJvgSSPbFtl2QBat45ACP
-	 wBQQRJNQBQDvk3OGZEaCRKQ1O5D25o0cTCkZfuZGiB8URxTBN9uDcVlF1fH/4mX6dtFq9
-	 w3fvoIIyYbQbji12UixO55Sllp4ZrXaFddF+g2ko1R/1K9LAUIWni0C/njCmTOxJPN3U+
-	 /z44Ezw4MpwHXQuPvpXMDqlzlljI5tWIKp9Bu3PsG2qvfOHhhiEph5OVuXN3bZwIwNw==
+	t=1796031386;
+	b=ZUgGe1jdHQ3V+XneYRdzx1O76syoQEnqaIQGte3ba00jirk4EKumIQzElJsoca1B5YDg
+	 QE7zBZRcYWxIa8TUFz2BeRTJdaS0Mdq+M41L1hIZ1ax15xJh2FB7oGTrOb2EgAq7Y6Fm1
+	 kAcjqF+SFjIpATVSdEUj+FIvlQYiE4HHxWCFgldQOWljE1UQmVAbisEo1zOZRglS2Syfr
+	 +kdyo0ZSeHK6SEL6m//XSBatUyewmCPyUhMeZ2icmZDOP77FicMCSptxb/hXkGXVu0sIp
+	 r2P74EqNk8d+p4JPKTr0lkPeVI4iGHYAqCsd2zKlomm0FYb7X+aAs/cltKmXJxXG26w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031349;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=QovPbCqEaSBW3gpqxZzZQnUGibGjHxWDnpPXOraFN0k=;
-	b=vfBddWJ9td35c6r3wjiTkniBMARupuptmqFdyqUGvkjlxPD2tuTI2qg7J78WCdcWtyuS
-	 j/Oep4V4CqZLXQTuP8mGP/etS8ND6huYELNZuI1CUw86aMFxgnQ9/9P+qyvJsrNoGAwuZ
-	 szFh3sFaGydoFzOSQn/Keeqq1KXv6upmJbcidLYwwoeCT7zTPTieCYECQrntCMKZumaRC
-	 xx2uYTxAN2Dz740jnETmoELHFQEWMm4Mx0263urRDdnURh2S9x1/Cqv0JAmqYqC5Yty1A
-	 XjW010LK92/SCibI6ciz02v2HFulpYgfrjDwlBGMRSyQDCcpqnMTo6XcNwXEa9vL3rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+	b=dF9rCu3gU/HaPqPRxvouEuCzv+PgBWGN8+Ea8Agtycesimtl4SJnnXe53gNj1bEyXZLe
+	 u6ACkpIprbSd9FcOU7Wjxd3kD02MMkPEyw2/4nNxtPxzXN3r3M4TUCDxoP9oOkp9jnJ4F
+	 Vyn3mPYwjJGMwDv1tS5/FamOYQr3X7yyRUXfVBiUV8iZxma+iOzOg84fpUO/aa+AeFi7x
+	 QI8ud7gyZqtqmoa2hbTT4rsK53zZ17RYYZlaV0zvbv+eBUSdBjjztqKXV1NfaGelGyCLe
+	 bnhv+XiHi9AKoK5ch7ElII9KLhDp97yM/4HXzaj3g49TdnIb87hwOa5+OHAogrRIxNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KAKN1Vbm;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l9spRbXP;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358EC606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358EC606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B90606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B90606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KAKN1Vbm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796031347;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QovPbCqEaSBW3gpqxZzZQnUGibGjHxWDnpPXOraFN0k=;
-	b=KAKN1Vbm/o32qn2JKG5oy7PbT0Qtq3Y0CEqajFHfyTXkt92wCaPBWji/FtaGvw1kTq2xWN
-	eC9uVPggeZJRdrwHn9EcJIOAGy+gIT1nI6Oi0xEr2PF0kFmaYIO0lsseQBnLGNa2BEY6P7
-	+kgqROjX4Ji/VxnEg7IsIFwYv64n5xE=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-547-OdRWKrsNPmGWhO8PRKaBqw-1; Mon,
- 30 Nov 2026 09:35:43 +0000
-X-MC-Unique: OdRWKrsNPmGWhO8PRKaBqw-1
-X-Mimecast-MFC-AGG-ID: OdRWKrsNPmGWhO8PRKaBqw_1796031342
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A63EB180066B;
-	Mon, 30 Nov 2026 09:35:41 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 2BAD43000229;
-	Mon, 30 Nov 2026 09:35:38 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Mon, 30 Nov 2026 10:35:41 +0100 (CET)
-Date: Mon, 30 Nov 2026 10:35:37 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: akpm@linux-foundation.org, brauner@kernel.org, ebiederm@xmission.com,
-	linux-kernel@vger.kernel.org, thnkslprpt@gmail.com
-Subject: Re: [PATCH 1/2] signal: fix/simplify .si_signo checks in
- dequeue_synchronous_signal()
-Message-ID: <aw1Daf3IegsNvYQn@redhat.com>
-References: <aww3-2LIfZqiIWMK@redhat.com>
- <1B900F51-11F7-4279-BEA1-35988038FA37@linux.dev>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l9spRbXP
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so80008935e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:36:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796031385; x=1796636185; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+        b=l9spRbXPZQqW7xYlyQhH/HoPFEwIjBhh3B6NoanF3Na5z/cQqN2F9nZ6vH0tmsF98i
+         s+l1XzpQL7TgUFWndJ14FjXyGgXke4y53UpRUdXcvKjc6NbYBIuruAdc5VDgPyzLOXDU
+         u5n4IRNFPoNOZ3JBND2eRl8mKKJYe2PSOLtnwdFhb5yyYBjZIm3bYEg3C9tasaHgLwXL
+         1Ccjf063zzy7eYCg+BXPr355zFixwUqpuY7yHXoJgavtzp7NsWwUVmuNxHMXFWyQ5JJD
+         Isj02VxFaGf4pQdnpB7+Ypn/snGQzPL10izcIiIJJzSjmtu7Rn95MlmBoKkd9LYurVtG
+         3vPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796031385; x=1796636185;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+        b=qtJvMcbWeIyUzcigwTBMGNJMBT9yQUBoYQJFuQYv7WXizQVyAKDb5Kv+7551ld4duo
+         nxRFc5CNONzpFwwGkZC/npP6677e8ZFm4emW1EcL0qfsxAXalVz1zJMvAWYxIVvAtfo1
+         ID8cfcggIZ/xH1r8pMW4nhyj8DciMFpA9SuFcg77a2ewa+7QoTaXv+9pO4q4QfVQ8HSw
+         vAgVYqVOelIWrMFwI88sImISN6ekZDDnJT/SJkI6zN3lPI2euOpwQBYxdV9rrMgWycLV
+         2f2f3SWmLaPz61ynnSFNDNo6izze5TlnbPSnzZ2ld88SmMK16ZfcWBStYqnQ5Av4r2ZE
+         w87g==
+X-Forwarded-Encrypted: i=1; AL+hErGidg7Px+Oxf+aAMxwDdFY0LIH5Y9mXX7+xCT60eE9X9SNY/GWtUVSrRQ1xLhOD4di3tDRsQfVPWEsYciY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6bNm+U3Y+4X90MlgL8jtGS4f4dkYt3+yzVxm5RUDm1ZnAScyR
+	GIV4wEq8Yi78Qs3qTSy3D6is4R0FaHpREH03h4Sv2rp+0GlPaL0yikckdU4ztsne5HA=
+X-Gm-Gg: AZFdTZceFtajHsee3R4AFRWPDeZjy01QracVeGkZKoh3pPXlLDdGDPa/1V8labaM6Cx
+	zd/GH8pHdkxwQFoaZRqEp+siERnD97q6qeqPt7Tw4NHXwJ5iRnhih74+w52Kn2HkYJCGuSJl5RG
+	5gHm6Co1Djh9oz6ZK5Nm/kckjpo2swweIouI51Z3bETE5+c9KtSPEDQDWWdFXPSZQm457P2HekE
+	YfFaEsCjeRFaCnpn1V1+Rp5x/UITVolnkBwB6D/H56totV3rxV5FUsWNyYU3B91l9lrIZWexLKP
+	42Ex5BxaxLlmT3n7ghxuckXkIsC+phPDwk6m8dHFV8SBMdskhg/rlNxKv5uySx12ZnLy+xu/ViY
+	dgkJgSKMkCPthwWqYG/xfrm7qlEf4LXBFqCuwDS8kW26qMS08CjfxCkWub7i9EBzNWOiNKPzBtP
+	mTz4D7r4Yg4JXLXnAzRln79BN1fQaQ/64XS1rDBlNUnBvbbonXT8L7ogeDh3dQLxpZv5LCXSfkz
+	Ban8dumFDA4i0AEEm1J1Sf334TRj34VGDwfJtkHAyzolAt889/vipn4CsqgiNjb6mwMsGW8bGCC
+	hAzWFAMyKdNmXfFPEuDmdErmh2vZuTrGdQtr2F3HOvrEfPe6RPGlkobCllzoeCfVWbUL3VkBmiW
+	kAh9Yp0Q0aMr2eYYmj1/mKy6p2RzSePPOXFcU
+X-Received: by 2002:a05:600c:638e:b0:4bb:6c5e:b006 with SMTP id 5b1f17b1804b1-4bb887e265fmr623049935e9.3.1796031384768;
+        Mon, 30 Nov 2026 01:36:24 -0800 (PST)
+Received: from localhost (p200300f65f125a08387e7f7fdd460e07.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:387e:7f7f:dd46:e07])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb90660cb4sm901500475e9.2.2026.11.30.01.36.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:36:24 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:36:23 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Patrick Fischer <admin@tsv-stahl-riesa.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Henrik Rydberg <rydberg@bitmath.org>, 
+	Svyatoslav Ryhel <clamor95@gmail.com>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
+Message-ID: <aw1DBJkxptRqqwJB@monoceros>
+References: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
+ <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,30 +101,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lgf5vtx7a63axtlk"
 Content-Disposition: inline
-In-Reply-To: <1B900F51-11F7-4279-BEA1-35988038FA37@linux.dev>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+In-Reply-To: <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
 
-On 11/29, Bradley Morgan wrote:
->
-> On 29 November 2026 14:34:35 GMT, Oleg Nesterov <oleg@redhat.com> wrote:
-> >
-> >-	/*
-> >-	 * Return the first unblocked synchronous signal in the queue.
-> >-	 */
-> >+	/* Return the first synchronous signal in the queue. */
->
-> I may be stupid here, but why did you drop unblocked?
 
-"unblocked" was added into this comment in V1 but Eric disliked this
-https://lore.kernel.org/all/87tsmeo0cn.fsf@email.froward.int.ebiederm.org/
+--lgf5vtx7a63axtlk
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
+MIME-Version: 1.0
 
-Avi sent V2 without "unblocked" and it was acked by Eric
-https://lore.kernel.org/all/87mrs5o5kq.fsf@email.froward.int.ebiederm.org/
-but V1 was already merged.
+On Sun, Nov 29, 2026 at 07:54:49PM +0100, Patrick Fischer wrote:
+> +#include <linux/mod_devicetable.h>
+> [...]
+> +#include <linux/spi/spi.h>
 
-Since I agree with Eric I decided to drop unblocked.
+<linux/spi/spi.h> already provides spi_device_is and of_device_id
+without the additional headers (and thus build dependencies) that
+<linux/mod_devicetable.h> gives you. So please drop the latter.
 
-Oleg.
+Best regards
+Uwe
 
+--lgf5vtx7a63axtlk
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNQ5QACgkQj4D7WH0S
+/k4f2ggAgrYCiVrReBClzX9tXpyN/Z1+tT/fvYHL7HQWZLv7l/P6RWMjxgt7F8NJ
+k6WiqxVTjM7xd9xKISGPsOfOgHcs7yvCosT+desh5mpes8TWqfRt1S36xwl67uKQ
+ab68V0iP/bG9Va/qdsjbcKeINVyUbhUXYzeVBmgH8Fwr0gVLmeftekGsviqb20P4
+qNW2iafXCeXZ4q+kEg1SAkKd74g1ANyLYW6P5mfIwLEltW+CelVBRTIH3u7Xcick
+b4n4/8Gn0qxffet34jwmLWGnWcwKapqIe1VFwrxHifW/9RhgKPxZrdKCnpjcJ8Vy
+7XbGYIDjOxstZMx97fD3DqKAlQbm8g==
+=2snB
+-----END PGP SIGNATURE-----
+
+--lgf5vtx7a63axtlk--
