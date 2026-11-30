@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039194;
-	b=FoPLhAjilDzB8sHepuBuisx6i2TfBo5OW9dAgvzUlvipdpGsaxKkIJ1f7wq2mtsWfhWu
-	 iwYaL8W21T+XNBwrEg4frOHR8AFTsalCPP0PZsFOORFiBRxSmwEKl2JOPE+D6UgjdwnpJ
-	 Ei8yCNZhZeFJua08ixhZ0l5s/2OnznV16koVrN/Rj4JV4SnefyEkbOVuWqcrqjmpOz+1K
-	 EgkisAerSGex7yu6+/UqBaAE1jonUQkHPFZhv6HgKFFF400CS5E9SRVars5P5XaLvCyR3
-	 odLKEhUKXSiilXrGKthUhuVPTa7LutAEzmUXC8fNZoPBcoDTcGNUkLP10n1qPS0QDcw==
+	t=1796039237;
+	b=I8+PZNXejP8WP3l4UfAO/jODMf3/k6rJzxzreHQ5vKoGHHVFXMoDm5GXWyzobWvaTkr9
+	 5PNTuMa+H19v3DE5QuJ21c6Mj/L8D2CK3CAa78bgO7OSoDeC2NNMVZLiT54yIizRy55eu
+	 hEkYEC/I3G6lwDN5hh0YgJvq+ghuZ593BLStDP824CVVM0ggfNf5fRM974w6yFKKBKbkF
+	 /8KTKQE5yNko/RnqspUQa7uLc3kg4Tsa5WeWPTCbIhQaUaCcLNdoMNRLBSpqsWZinJzp5
+	 q7dfU55fJZqGbYe8zihQLKhHEdyTN5aglAJ12F8+7RR4/87ALBORN+nYJL9Y29Mr2tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039194;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=B8TBoDvk71dhfKrrQ5e670Z4SKPECXNCpUmS1QJJM3s=;
-	b=GZfAvHynNfbIaYsEozkx2LSkiZcd6kSCc9ssrt2t7GWOQ97WPlbNOWvivPDWQUdplCnX
-	 A9SvjpzXbLHJQ+OnyOw9oE/6TOjTwwkA83nPgNWo7u9hfjkDzBwEOsUGp0PrpSGA+s8+C
-	 oqxtiGCdpO6QXWxybaXZ9toqttblij06TzBrSuHH0KTV3r00MfsIxHjvrs2pyZI7VRgRk
-	 H9WxQx0dA6z+0IpEvngQZT8utLh1MTZv3P4EJvS+kOkWKEs0YbeCYSag/YRLDbJEcsLoF
-	 18xHaZwLqM0vcdViZ0q/dZTugERRtUtMgagkGEI/LgW69lCQB5RaGkm7bUzLZrXPJwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039237;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
+	b=gk5EYA9EXFy6vPHYxIbVQnlHWXTM7vXY2VNnuWpYZy4/c3KHRXT2mfG4PePPHzXovoPP
+	 Td3LacIV+IlNrVhJpjqS5UI4PfDfOg++Pmj4IqJP74ZlQ1YyuVgpv9vs4dYflosGZhZL1
+	 5I2ua3fjf/EgBD4LLuu/6WMGvge7VCpYAPQCBZNiJK/AVjgHSBTpqB/NIMAh66mQSfqLi
+	 l3tVcB3cL0rOxlUHEm4Ylb4pisimP/5/4R+xJHUvMmglousmTsv8eEB8GueuMVKTVDjlY
+	 juF4p2RnTxgtPfnK5RE4tt+RhxPn/adIRzdnADMR5oaXrAVCFY+6g37HiXaEN/VVBXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8315B606A335;
-	Mon, 30 Nov 2026 11:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8315B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxMLESZi;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535AB606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:47:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535AB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxMLESZi
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so4989539b3a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:47:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=B8TBoDvk71
-	dhfKrrQ5e670Z4SKPECXNCpUmS1QJJM3s=; b=UfHSf6kKSJ1rMAZ+73ZdFDtkq0
-	oLBPQUCUzwvZ9FBdWD/4q801a8UiCXagpZaPQ9LGRFfXatd+e5y93DI9k2LfmU9N
-	P12ElrKsku4VltCRuM1YfAdVH4UB7CkFLD29PVjI3uzwEGsUdEZgTDkb1huB6EZx
-	ubwQE8W2F+qSPoDOo=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAGSv8JYg1rFhJpAg--.25260S2;
-	Mon, 30 Nov 2026 19:46:18 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] USB: serial: opticon: fix use-after-free in write completion
-Date: Mon, 30 Nov 2026 19:46:16 +0800
-Message-Id: <20261130114616.31927-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796039237; x=1796644037; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
+        b=lxMLESZimfGroil7kRo2PeKMAc5r0C+vNw51IfnjnEnNw6wSoVilG1pZT8FD/7M9n+
+         NJ7aAe3PyBEaVW6Q5jnYGc/sAZFdj3cQrfprP8mWWf8pk+efS2g1n5JXLaVE6QgsU9RU
+         Hp/GEaBS2MiX0+xf7AzQ/iYxJikUcZ50jYefl4NVagde2zdOMaC04NfmaFKpovZZooui
+         JPuByCYfx9Fs8ftHuzsWFl/HT1jZWPNBFGEAtAJtPuzGzSPv1VWKBbSK/yjQK+DyfC4t
+         zqvxRt9qvXCD4e9Ot2ofgbd8YIVnNLrQzRPoUUrVV1Sq9qAx/sbyXByQmH9XGbAxYipX
+         bt2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796039237; x=1796644037;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
+        b=nCuzprA7ppl+tslCO//OLHC4fT/NcclrgpuIejfiJNPr/RtOyNqyBAZiJoVgJVL8Ai
+         q25+w9EIUeiGDyzH0X4XTVujtLi0p2sK8qZdBH1iAQ3DVDf6JO8jvLiyfqXyNpdjWWoZ
+         JBIpds6zacDtu3OoiuwKsqIg2BNaPm4QDNg7U8NM3KFnbBXUDcBZf4J4haWABu25Awnn
+         wDSEYSa9MNRWHpYldw5dHCgN5QDRY5p7Vhm+NYTII7YgBi86h7zFRrhcJ5Nx28CaSEnu
+         HobaR1vIg0qeOBtfZ3OxJbOf+FQPxkqlY+yC5b6x1X9r+c8YnuVmKR7UaUjNA+uOHpix
+         CUgQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2gmYA5ZHPRMyK6xxub3W7PtOrbDBELzUe3f3LPaceXMmp79q2Ofzkhlwr9PAttD7iTAOvxWpkMlLA6q8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+s8gC/01rWRz/uS8xAyLdhWdXGtdx6Nb2XBzLcKrFsxuc02VOC
+	SW6v7l1LpPwqKExTK1eUdFx96QFouJuxeqgGM/xEzAsHP7HiPWbtNgGX
+X-Gm-Gg: AZFdTZfgY6yRzEv2/+q7Sn2bcm6dBSJLRImUzuPV35qUM26RTCFPhSU0g1iopRIO6Jw
+	jwjL5B/d2igeNC8mekrVGlSCCnksOaAtiiWQ0HUX91uPCrSV9tXqrO1UGfEZYLzeZxodW8TOUNJ
+	L0C7SOrHT1lN4mLfMVePSNEVrAY0Y8Q5BcUnV60Rzv8hM03fMTAnUNclpEp7A33aaYwOxaGdgOL
+	9AM4UqeNJIrq8mf4udqVNlQSGBLYFtCK38hrbR22/8JXrQBrCZk02EKp36vvwmkI0wTsL4L3uyw
+	EA+5jZk+d6Zya3Uv2lfEQ91em9kNiwxNNM7rIvWlI1sKkRazmBm+R+oU2jremtRjDKHVUuMtmMA
+	UlKImtXs5ysK/+rc/R9jNHwfZjPvujUDZgf/1dmCXFkWINHSuva1Vsv39JM/EYNBG5oH5lRazhy
+	QNGTtmG5cm9Q8YcUo5dYvIpJR2cPsXb3dZ12onxofOeeg1/R/S7+u1qLgvF8KXhduX0lOHGYYgM
+	+udUfUgv1hs0wSR02hPZCZKGvx35BrUtH9Y5PawmG9cTPpfdNsFukJIOpaUfLwpGk78OtBAqPPI
+	7xiscouHnDgsCVeNlNW4/kuz8R22ddTSxv8RrYkAoLBybbYvFEeJuNS1daK3UDktoPQX3dw90oZ
+	bbWueGqU=
+X-Received: by 2002:a05:6a00:2d06:b0:8a9:95d6:31f4 with SMTP id d2e1a72fcca58-8c87c8605d3mr30421801b3a.32.1796039236302;
+        Mon, 30 Nov 2026 03:47:16 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8706844a0sm17782030b3a.1.2026.11.30.03.47.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:47:15 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>,
+	Hannes Reinecke <hare@suse.de>,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] nvmet: fix one-byte overflow in configfs string show callbacks
+Date: Mon, 30 Nov 2026 19:47:11 +0800
+Message-ID: <20261130114711.842577-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,75 +100,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkAGSv8JYg1rFhJpAg--.25260S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tF1xJFyfZryDGr17CrWxJFb_yoW8CF1rpF
-	WjgFWjkFyqqryS9w15Jw4xZFyruwsxJFy7Cr929343Zr1avw1Sya4Iq34YkFZ8KFyIyFn0
-	q3Wqv34UGa4YkrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4kMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0U5r5UUUUU==
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sMQkytgAAAsB
 
-The write URBs are anchored in a per-port anchor that is embedded in
-the driver's private data, but the anchor is never drained when the
-port is removed.
+The show callbacks for the namespace attribute device_path and the
+host attributes dhchap_key and dhchap_ctrl_key print the stored string
+with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+store, and the store side keeps them all, so with a 4095-byte value the
+show writes the string, the newline and the terminating NUL, one byte
+past the PAGE_SIZE buffer.
 
-The close callback does kill the anchored URBs, but it runs before the
-line discipline is released: tty_release() calls ->close() before
-tty_ldisc_release(), and some line disciplines (e.g. ppp) call
-tty->ops->write() directly from their transmit path.  A write
-submitted after the close callback has drained the anchor will
-therefore remain in flight until the port is removed, where the
-deferred giveback of the URB accesses the already freed private data:
+KASAN in a QEMU arm64 guest, after writing 4095 bytes to
+namespaces/1/device_path and reading it back:
 
-    BUG: KASAN: slab-use-after-free in usb_anchor_suspend_wakeups
-    Write of size 4 at addr ...
-    ...
-    usb_anchor_suspend_wakeups
-    __usb_hcd_giveback_urb
-    ...
-    Freed by task 11:
-    ...
-    usb_serial_device_remove
-    ...
-    kfree
+  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+  Write of size 1 at addr ffff0000127cf000 by task cat/4329
+   vsnprintf+0xdd8/0xdfc
+   sprintf+0xb0/0xec
+   nvmet_ns_device_path_show+0x44/0x68
+   configfs_read_iter+0x284/0x46c
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region
 
-Fix this by killing any anchored URBs in port_remove() before freeing
-the private data, as is already done by the garmin_gps driver.
+dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
+bytes give the same report.
 
-Fixes: e6421583953f ("USB: serial: opticon: stop all I/O on close()")
+Use scnprintf() with PAGE_SIZE, as the passthru device_path show
+already does. A value that does not fit loses its trailing newline
+instead of overflowing the buffer.
+
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
 ---
- drivers/usb/serial/opticon.c | 1 +
- 1 file changed, 1 insertion(+)
+Tested on configfs-next 2e0fad9d2eae in a QEMU/KVM arm64 guest with
+KASAN and kasan_multi_shot. Writing 4095 bytes to each of the three
+attributes and reading it back gave one KASAN report per attribute
+before the patch, and none after; reads return 4095 bytes. Normal
+values such as /dev/nullb0 and DHHC-1:00:abcd: still read back with
+their newline, and enabling the namespace still works. Build-tested
+with W=1 on nvme-7.4.
 
-diff --git a/drivers/usb/serial/opticon.c b/drivers/usb/serial/opticon.c
-index 152dfc901cd8..af53ed13577e 100644
---- a/drivers/usb/serial/opticon.c
-+++ b/drivers/usb/serial/opticon.c
-@@ -368,6 +368,7 @@ static void opticon_port_remove(struct usb_serial_port *port)
+Found by writing boundary values to every nvmet configfs attribute.
+
+This patch was written with the help of an AI coding assistant
+(Claude). I ran the tests above and reviewed the change.
+
+ drivers/nvme/target/configfs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index 27c50fa533..f88a295bc1 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -531,7 +531,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
+  */
+ static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
  {
- 	struct opticon_private *priv = usb_get_serial_port_data(port);
- 
-+	usb_kill_anchored_urbs(&priv->anchor);
- 	kfree(priv);
+-	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
++	return scnprintf(page, PAGE_SIZE, "%s\n",
++			 to_nvmet_ns(item)->device_path);
  }
  
+ static ssize_t nvmet_ns_device_path_store(struct config_item *item,
+@@ -2242,7 +2243,7 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+@@ -2275,7 +2276,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
 -- 
-2.34.1
+2.47.3
 
