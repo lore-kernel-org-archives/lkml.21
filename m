@@ -1,90 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078497;
-	b=urf3cXuq749xPkBtlZatlo2m/m2rQPPoNxuA8PDfe2ojWQuZfIWyuud3otM89wa8J6gu
-	 S9J06AVusjogl3bTUD+3qPYWmYmBtypCWjT1i+iKhjfTEow+I9nZUL8KjlX05c+BRIkVk
-	 Ja2Q/iC9KoSl4IOvNaGrq72a8mxUUYVnjlNkiyPP0h+WunGiP1ru1+nQQaqZP886MnpU8
-	 nspNvdOiE+x0OQqNUUCF1RZhAYdYfOWWWcm/1hMqYjXcp/3abgkqBrfCyeLNsWw4YuPUw
-	 z5wkm6EPEF65eAEWSjPKin8GK2HQraP7tjvW0EAnuacQVaXrxwPz80t+KhqG2w+u35Q==
+	t=1796078520;
+	b=xI5S5n8xBt68nag3ltMb8ZjswVeDsfgd06kyNN4MouyP7QIlYQ4pHcM3VWujKeclVH52
+	 uzNnSwx3CiXa139ewwg3lYvMaI4+ta4l57k15ltNVU5Ey0/YDu0tR294Udi+mmiTxAEGK
+	 fNTxM3FvHq/hivL1+0GgC7krgp+EecCO7BawwxkhTYE43HS/J0jLWmiA9vI4/IAa2//Ly
+	 cQkzQ3D4f6sk2nJTrl7LZC6rr4SUroSiEZXm8a2rPFFsYo5A6rDxOoXg94uYZmfRS6kdc
+	 cmm9mC570iJ9mMcpclqlLeh+vsViNZDXrXJv9dWNo9RC0RQ3v5VZEwfbJT+MJOnVfGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GTFK4EzjKWYEKjJ6GJOwt5lXS6uWTAKFL8JfdTypTw0=;
-	b=EPanOgN8oS6VZ16GMMpCGnH8LAAT3KixAt3zhZjQkcgaUMrj1UB6dnFKPnnhfJVDlXbt
-	 y2Wos83Ii8JbuD307CA3cd/BbGIGHnTEurL/XgM3oiZTy0guVtJWaB3nf9+W7KHHcddyL
-	 hNIZWBJD1N8j9Ve/Uky9uwPIJkhChPdJKt55slRBldGKKjEnLCcaPsXTw5mM4OpDmZiGl
-	 s+Nq3G5PtJmT4cG3GPkg+uMmMyr7uL1EsPLr9lt5TmSYblU0DKQutCQv+oQ1tqfcHPbL+
-	 xzU2SqyIG7p9czTOpMHhJY6UTvQwoaC/qDNUJ5EZpYai1pAmYFDy9OssEVHWYENHQ4w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
+	b=bAq0QbEEzNrteGdyCwLpe/+VTCfRdOI3VFPS1iSZgHvzVxRtpZGgKV36SnTZEced5sqj
+	 r128XcU3+9TivUhB/UNN6IUUM+tZuYl5I96VpLsILrct+nXXN/htIGkOKiFAhjXit7jpT
+	 KfFQsDh0iwj04q56D8IjrRZEAICH8zdr06jr3paMA+U7/ziap9CcEOsLLJcphDaEbWo/G
+	 8jvbm1/Pb6dvnIK+mmpJYZ3fBc9Y8+h9uvbB74JKZuUYxKXFqkGLf9CZL7jm/LFuEutDi
+	 yC3w2joYACuzfG3MNDO1k3pf9wqxj7Qfkn/Kf2WNqX7yl2c8tGgNzlaP4Uqug2liAXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="nNxt/FJ4";
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=W84Yp4vy;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5668606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:41:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5668606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7069606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7069606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=nNxt/FJ4
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c51bf011392so697688366b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:41:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=W84Yp4vy
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94960131b30so1002684385a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:41:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796078495; x=1796683295; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GTFK4EzjKWYEKjJ6GJOwt5lXS6uWTAKFL8JfdTypTw0=;
-        b=nNxt/FJ4u4biY+vqR2EOQBtfb9s4RHrt6krvNBcNtEwBI9pn+8FlH2iFniuZKNnTy0
-         oB8Ldzi8lkBYoMhyyxKBwwEOph+aJZsF++tESpwl8ZhRbqJ2nwSWcXptpD/OWMCYL/Wb
-         tisgTAD9IzGueeVh3huixySIox7TaR/O6ECSY=
+        d=gourry.net; s=google; t=1796078518; x=1796683318; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
+        b=W84Yp4vye86SFhU6H/Vf4is25k9K+x5C1srqJFn4NnfJtVtLC3PP5qL8ibM9H2x5hp
+         uCzJBgYQe70GN+dDVBOSoBNyFLDQ3hNX653Tszy2WwZG8erP+E0INMQBM1tGqY/+Fjnl
+         IYzI9xl+vk/zZD2uKNLn4CYgbVBXYrm2PltieXevE29lPS74MlmZ9HacYdC7m1Y0ba5C
+         6Fg2S3iU2k0YqhvE4/5CC3J96i9nJAy/za378EVIckAN0XLRLq7LT8sCUMaGnDH+UUII
+         wD4/mxsZyvTHgH7NV4AVzSi8zqpbM/9rtWPy5A/i//T3QsoDSHLhY2yAA+j/Njs/jyiO
+         HgLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078495; x=1796683295;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796078518; x=1796683318;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GTFK4EzjKWYEKjJ6GJOwt5lXS6uWTAKFL8JfdTypTw0=;
-        b=QaItInfaWz3na7L+VK6OBzrGTmiiHP9gBl59J2IatF0Wq9jSfPZ3+AUcgFck/r6RIy
-         8C2kAhNJvz0hJNfmsekiagvdB/bHdfED9VobWZNFtGMb8WX+uRJeYkmrZYKbenlhllN+
-         FGT/8sbLPPg4biJxCPE/0VFZ05sYUQuAbYH+GOTFv5LgtF8IxIAYJqVWlNx0bRRinHXi
-         hTXoHHFD95iiYHKMcFfoPKmsg+ZO7MV5qec+iS3V3L4PU5r4Ad8HKQjloWfQAKHSZtn8
-         xNnUqF/Mr41Fu0DucuSrHHm2O0CI+xjWZfd5RZcrExb0VACdwcc55DZirZIoaqc7oHu8
-         JXrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFSAb7ZCM9RtFrx8HRhQWmcaPEyicFqbZR9uCnOxY+aAK5kR/1hzZ4ufGkGZYxFLGhRD489lY6AkdT1F50=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9K70SAWVuCBWbIYx5d5xbusDgf65qf7zbzTmGc+WWgKiFwTB0Z
-	kuz4oMRxiVUMfYMh6Prvmla6iXa806vxPM1tYwElmiCIZLX7ePMwm2RBdrjbIU1TsW8/JKfoAH0
-	PNGRZMCNH
-X-Gm-Gg: AZFdTZd5AQmVTr8FYO5YGVpoD2vmprSMj6jIZr2OUi7v3uGpnAPp5ZPPmcmyxZYApsB
-	ikTnsDYtS7qdtdXnZ/75Eg6xdwYew6hBrVNJc0aeXYE4imGLdnnrU7be/3FnIgaANFg4htGG70Z
-	Vabr0B65kzxHSVZlRJyFpxW3BicZAgLHVUlNjr5lX3g/Iv3bgeOn1E2L7arcc7s46Yw29R3x8LZ
-	ZiIFLJVjB2peFGr+ogH1UHmLL+/wc7RBQjRd/BFnE+lrZ7gJtPHQEYfdHjUZ/5o85Ilggdk0IQ7
-	SVtNCwMYT+80m9YXLwAL+HqdphvQHnxX8L9SWtQUPf9ThgEBy8I6LHKtwvCSjwbCseHzjM9EPJR
-	TChJ1QpCKRFwfpux9bmBW4s4BqlBcKvnWheTe39ALQ5O+xTFKj6ItzwbE1D4CqpvnwdWfTcz/ZH
-	si1bcflxfhUwDpS6zl3dVt6o+KqQBT5PvH+I/DUhJr4hnQd5YyRwx2hxKe8dT7JwnnRVjxV4VjF
-	oyZspnBZ66pyX3cpZB6HkFtGfrU2jr1jlKTRNy+VF3wLhitBQ+JFxsRF7dLVM2vj6jqsmE4SYL9
-	/pZqVsCVxq/Yjvvjr3eDb5uTlaQ29W/KuA0GpJDDbszS5DW7+GOfL3vgBGouWhAc75c7
-X-Received: by 2002:a17:906:7ad7:b0:c51:3b2f:ff13 with SMTP id a640c23a62f3a-c513b30058dmr1969371666b.6.1796078494966;
-        Mon, 30 Nov 2026 14:41:34 -0800 (PST)
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com. [209.85.221.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afeca8dsm1217491266b.75.2026.11.30.14.41.33
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:41:33 -0800 (PST)
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492690dd5daso8600837f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:41:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHzk8K7vqZ0M+csRJ/rn7gTX0NVKmIcVWkWenC0BXTkU5Z4Y9otm0FisyIqhn5Ly0QL56xAcyp+Z/2o7ao=@vger.kernel.org
-X-Received: by 2002:a05:6000:2881:b0:4a7:1fca:e52e with SMTP id
- ffacd0b85a97d-4b80908279fmr36271492f8f.50.1796078491718; Mon, 30 Nov 2026
- 14:41:31 -0800 (PST)
+        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
+        b=pu8Mpqa5jy95FX+kmFa7fyu20DyYEL/SdauOCpxcwclJO7g+JCw90C8gQBQkBynqdl
+         Jaq50cB3ZLsdBug5jg4VZ89gdE16OarV5WKXBiTuA+wjtsIQGoIINVAWwhDeGKIHaL57
+         ciL5U0S9fp3aXJL4ddkW6+wOu5w3Xhh+EL9hmJ0o2/VocK8dXVjIklY2ed99bh4uzqX0
+         mG1QwAdFb3MAfu/K916lDLd7MjugmacMiof5G4Ui1E4rAjGkzmsFremBYEgdhU211AwM
+         IBofdGwyyr+eIZ325jkGRWFH1RAYTPvtvgcoi1ME2glorvdNWyHCsd/qjMKtuq+8Zu5i
+         7EqA==
+X-Forwarded-Encrypted: i=1; AL+hErF8tuwEkBB2alIqD5YFEC6UYeB8OH0c/QX1HdvAIh8pJsgjkYEu9eOuxI8GwQRkdBU/C3NPmdouQeXqa/I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/N4aL5IOob9eQbOjWPSYyM9ANWKYv7GblOj5cQpkIrih3siuM/
+	YxcJDn/cjWBxf085mbluPFKW5bCHtyRHJIE+7pZONLOvjWUoM5fL0Ms3S0EOPKGY7eA=
+X-Gm-Gg: AZFdTZd4gr3A0ALYl9e2ZfYNbV1LlJIEkw3tIB0UkX24Xmzg3Ux2OGvvRIFe2dHnAI0
+	Df5tjb+Ugv7Us4dzyIXEHZjmi54OHpf/pAx9DvnAsBYKere7SRc2UbunSOWd6LPYC4YY7MApQtN
+	qdkqI7sbdPWIddhPLSBqGMjNdNT8Ww4D02iJeJkUHlPeckuTezz8Yv2WO6wTxldiMFhzier6OMz
+	4OSFqgRsAyJJRCPsg0i2h0JEgLvoxBbdRHptpNIcWoPzjKWKJ97BYibv4me4tXZx7kiq31zKLh8
+	39vtlwU00my9pfY4O332WrWrTMHNmHLNsUqZdvkQ1msm1za98uj7n6dTrbWRfzOC2WAZhNotho5
+	gJ7Q+USQoJUxkAHuezCA6sDUKCxLXJCuJGzXzSWihITyeA6hR/upxVsPoFLAQjPXSoghv0dc6Wx
+	E+NyjDdFI0dnELgtrWAjxBbPqbOQw7uIMnHgPxbiFiu+73V03g/mz7LPrJYLr+n0CqF0ap1ErlQ
+	2/4iga6P2fooooN8ylnKCRs6bW8ilR61Pi1KFg3Bm9PKvGfYv0EM69410nDiwnPhQBNmgTLTO7q
+	7fL9hiupkAfJYrvn7Eu8MAzC2f7PEiJNAENLfqJnlc4+hUCmVV0eqXxEFnqYhknVfOFXboG2DnL
+	D0DEfRC6rH2exUhZ1/1iBmNQNntvN
+X-Received: by 2002:a05:620a:27ce:b0:949:9388:41db with SMTP id af79cd13be357-949ba9f1bcbmr6728232885a.58.1796078517821;
+        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca6a0693sm2422051385a.20.2026.11.30.14.41.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,64 +89,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118150045.2414052-1-haoxiang_li2024@163.com>
- <CAD=FV=WQQyw8_bhVi8Y0JbxXB8XP62ivBPUnfrgWGMcLo7qLtQ@mail.gmail.com> <DMYIF16G9BI6.22TYKMLFPA3IM@bootlin.com>
-In-Reply-To: <DMYIF16G9BI6.22TYKMLFPA3IM@bootlin.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 30 Nov 2026 14:41:20 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=Ui6NZ1CU2f-iKJ2UXtEx4h2b_DbQ3fGzyUTaCD=eEVaw@mail.gmail.com>
-X-Gm-Features: Aa3M54pUwNe6ACZB3-rExaAc83L19LgeLSHRHBiKdkFb5hFmMVHytbSReaXTCzs
-Message-ID: <CAD=FV=Ui6NZ1CU2f-iKJ2UXtEx4h2b_DbQ3fGzyUTaCD=eEVaw@mail.gmail.com>
-Subject: Re: [PATCH] drm/bridge: ti-sn65dsi86: Fix DSI host node reference leak
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>, Haoxiang Li <haoxiang_li2024@163.com>
-Cc: andrzej.hajda@intel.com, neil.armstrong@linaro.org, rfoss@kernel.org, 
-	Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se, jernej.skrabec@gmail.com, 
-	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, 
-	airlied@gmail.com, simona@ffwll.ch, sam@ravnborg.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
+ files
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 17:41:55 -0500
+Message-Id: <179607851565.412063.2683253406086915180.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Hi,
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> A process can resize the underlying shmem file of a SysV shm segment or of
+> a shared anonymous mapping through /proc/<pid>/map_files.
+> 
+> We account these files by their size when creating them and unaccount
+> them by their size when destroying them, so resizing them can underflow
+> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
+> that are charged to neither.
+> 
+> Consequently, an underflowed vm_committed_as lets the whole system commit
+> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
+> underflow triggers a WARN_ON_ONCE().
+> 
+> Since commit 77142517990f ("shmem: update memory reservation on truncate")
+> we adjust the commit charge on truncation, but not when writing or
+> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
+> 
+> Let's fix it by sealing these files against growing and shrinking when
+> creating them instead, similar to what is being done for SysV segments on
+> hugetlbfs [1].
+> 
+> Truncating such files and writing or fallocating to them beyond EOF will
+> now fail with EPERM, and F_GET_SEALS will now report these two seals.
+> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
+> shouldn't matter, as obtaining an fd for them requires
+> CAP_CHECKPOINT_RESTORE.
+> 
+> It's highly unlikely that any user would rely on this: e.g., CRIU only
+> maps and reads these files through /proc/<pid>/map_files, and only
+> resizes memfds. A search didn't reveal any other relevant cases.
+> 
+> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
+> 
+> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
+> 
+> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-On Wed, Nov 18, 2026 at 9:24=E2=80=AFAM Luca Ceresoli <luca.ceresoli@bootli=
-n.com> wrote:
->
-> On Wed Nov 18, 2026 at 5:42 PM CET, Doug Anderson wrote:
-> > Hi,
-> >
-> > On Wed, Nov 18, 2026 at 7:01=E2=80=AFAM Haoxiang Li <haoxiang_li2024@16=
-3.com> wrote:
-> >>
-> >> ti_sn_bridge_parse_dsi_host() acquires a reference to the remote DSI
-> >> host node with of_graph_get_remote_node(). If ti_sn_attach_host()
-> >> fails, the probe error path removes the bridge but does not release
-> >> this reference.
-> >>
-> >> Call of_node_put() after removing the bridge in the probe error path.
-> >>
-> >> Fixes: c3b75d4734cb ("drm/bridge: sn65dsi86: Register and attach our D=
-SI device at probe")
-> >> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> >> ---
-> >>  drivers/gpu/drm/bridge/ti-sn65dsi86.c | 1 +
-> >>  1 file changed, 1 insertion(+)
-> >
-> > Reviewed-by: Douglas Anderson <dianders@chromium.org>
->
-> Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-> Tested-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->
-> > I'll probably let this sit for a bit and then merge it in a week or
-> > two. It doesn't seem urgent, so I'd plan to land it in drm-misc-next
-> > instead of -fixes. If anyone else feels like landing it sooner, feel
-> > free.
->
-> Agreed.
->
-> Luca
+reproduced the wrong seal reporting and that previously successful
+operations now fail with EPERM
 
-Pushed to drm-misc-next:
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-[1/1] drm/bridge: ti-sn65dsi86: Fix DSI host node reference leak
-      commit: 5de4885dae61a0e1708402e1fbf8f9d600ef1f4f
+-- 
+~Gregory
+
