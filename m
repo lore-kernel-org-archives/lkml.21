@@ -1,80 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.190.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069345;
-	b=ECVNVuH0SHS2MnTpsgeUnGVJz0donbNNzy/wede/nEdrO+CJIccbpxyZnH6do5jD7nly
-	 x6H/HIjiKaiTfJx64ytWNw7M+lo+nszbl2vZqm97GR+dp/U+z/oxy5WAvsETncm1/IhHI
-	 Q0LdIwXskOmdwbuz9BqlZBJoUnMkQr/M7hxe65o1HFcxYy3HuaaEQOBlmTdEP18SLg8xA
-	 DqS1pEvO8GiofjOYlzUxiQzLoshW5DmlJ2DSC0+44kxVb5tBPekbCJs+OzEVFgda1cgKs
-	 FSHMKBfG7Knf8JvdLaYnmFqcXHAqOqikZjyUGdur9jGL+WsXe+eIh2K0pFoS9ATi9tw==
+	t=1796069343;
+	b=ZbIJ7Q3jAyDP2t9CngFUelfGATNIyE5WCoUvrEjcji3Eqwt15k/iVZhOC8G8eXMEYQ0C
+	 tLVp0jDvm5ZEFE4EtEQ/+tdkNcX03qzEun1MZ3MIS/VV8DDRX+IUVkSp+8nr8wMeMosLt
+	 1sj8DNpgk6DGIaHr2kqco39xNIBEVhaf8XmlyND9BZ9c6kaGnEB+3G+XKupFEnX/qMnIc
+	 qF1keEPCj8CMHXqvfz6kaJBSxKB8VTYxun5579pztZgc7+y4cait5OHzjwo/9Nf5xYflE
+	 cezFDtW/YBdbcsquvFD7tndfatVgg0QALuH8v5HzIR7wLQDAZEnv8JJlDMZ6qtlXNRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069345;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=oKLlzoWb2GyfJuzb4mDJj+3ptHgqWrpkEo3RBCiamKE=;
-	b=VJikVdZzEN0ajEsXOka7fK3X9c3V3hIXK/e5PEzmhXeeSjz79vPT/NgMFdqtKlqP9pvC
-	 OPilwwf+F162+UuMa3EFybJ71RhcDobzirpnkH5p6UMf62UDZnnS614IczrHMN45Ezi/d
-	 8SJHfOUA+w6x3x+a1+6ocyeINlxbK6eRoy8bIB0toyX3zr5SSaaeMr9kFgcBqgOVBFLFG
-	 cGH6WN6OltykiHaxufHX+c453uZfW5WQCuqahaiGtbPxyITJocEC0ckrDqY75QZTJKjZr
-	 e7NvLFsglcTyc01RYDP1p/0j7vZRdt7ApX0HOtH3T6gm3ujMgJonj3d1pEsILgatpYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069343;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=l/+aYUmYk3Q1W9u+aFdHVWHhyKh/l+YpnvDb4V487bo=;
+	b=eo27R0Vv/ht+fONeBJJ/zFUwLGcR5QUsVQiOFRQRvoeJrXooPzqu5eEBPkjvtj0MYm9H
+	 6cr6l9uwojDqnPnwrZg8M2p5jYhovoypU9xyH28npnRClB1Kz8z9fbBGw1R7bLK/j2lwS
+	 ydidDzIwd3Bi1ioprUAwcWEe5E2A0+rw63BNFwy+eWmdpL3QG0PaNlBvSdX3wgOGjw/d3
+	 CGnxGYWns8REqDHWGNVJEA458HPnfFxU6A9/rGYjI17gBxYU+iHvZWqi6+z4gARR0Uxvy
+	 bYiFA7M9/N6pRO2HHfwVKO1EpVFrGw2qLm0Okbyrp5XLNNY5nElgY7wthvIbt4kf+4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r+aRtbXA;
-	arc=none smtp.remote-ip=66.163.190.32
-Received: from sonic307-9.consmr.mail.ne1.yahoo.com (sonic307-9.consmr.mail.ne1.yahoo.com [66.163.190.32])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NU+8Fqx+;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E79606A690
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E79606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115C7606A325;
+	Mon, 30 Nov 2026 20:09:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115C7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r+aRtbXA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069343; bh=oKLlzoWb2GyfJuzb4mDJj+3ptHgqWrpkEo3RBCiamKE=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=r+aRtbXAf9oCDHg8hwLhsAnTID23N10neA/wX5OIK91L+BLkYkqiiamCpWMyM7901WMTUpwet3DtxuF2xnzKxKQSJqu6UiaiZMcQebfCzifU2a3kDhRCYUIbzSEfE7cTtKH8PIWOnM8s65hL6scMdtoWFPWToG36iME6rEbphba1kjpfw8nXrbAfQ8lj7W84KOwv8HeULzNe84tsaX3NRwJenRo/bAnTNb9N3xJ74XqqaBNzvzPh7XDQFT4NfK4+xcnLlAdOr/AFIzFlp8z7GLxHL5Z/rz3N6MoXyiqXX06zGM7FJgEbvGiGS7LKNTYK0IWJDxAJHCIL56v2ut+SOA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069343; bh=i8Gqr4QI0UgVlhU+mNPO8OtqK/qZ9UP8JM8OC2O2QVN=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=PD1KvcTDuIFQ1NK0PGig7CKszFdBHmGm0nou9b3zLiTCew9UC7RGktNc7T27lD+u5hV6Ky8IO96RwM73fe8nujjJZDYt53yCL6xGNhKRLLhbJn5pUpUwTZ9a52jS7KHtojeCxxexThdEKjYVvtL6vsZCRcCcTCfN6eAr5OYbk1p8ug/TDoiUB76wEkYxkv/Zq+/nHKoiBRo/rOR4JMIKQ937RSGnvs/Qzo1nHkuvnzYjPjCUBD+04QfY1439NdAUAzbOtwizvUmndk78YFyrOPzkcRMDdyJr1HmbBLvIQ1hIkTdLn6IDJqSki55nMvH7U5D2wCnQMKBzAI5jHhC30A==
-X-YMail-OSG: axeMDbwVM1mlda8VzdfO_xHhFICSIMsvbPjFjpR2QjlB5wYg7_i1JYLVi0hpk0L
- awSMWQNHzAlGT5RsOg5mQhiCeoKTrDmoEPH36rJMt6TfHq7Dg44NbQDnlYvi06qt_CaG7SJw3xgy
- 9Dol3oyNU0hFFnOLLYooZrL79ctBOKdtdIcb8wIq1YCJjVnBmgo.trxHJzy9MRDrLdaFfob4b4hK
- 8Estd.EnQEqk6EdUZOxiRniloE_rSbJfeCHIcNAL8jWjozdpBgJZVenmlnBTIjmtK_oKbHEAeP4q
- xDKz908tKJlKZpVxFk1cAChdLDg9gq4Ry7TFBdVL05EDcVNz5iaPDwOvEdbwJFv2dT8rTczgovd0
- rhjjIpcm31gC.HrSgUY8P_54e1DYWfV5nt5YUWSHJxglIfMhcI.Pr6ZgCI7TNJfFzX5veioAKgvk
- w4mVb4x2eor93wzuBmfJ9DyxHv2Fz1QHbI8RgeRAIiK6iSIgIpJPKU1HIPrAvmKTBre.NRnpexgG
- bZV58MfzyHc0BabhR1y.4NBwXfJkqcjDm3PfEb94v7sBw71_2b91lMDNwHefHfPoX_IC83.SRpeq
- nF6ZhW9RgOaVl7_VSYQwXkTTFkvPspiWlVqQ0N0Yom8T1ZcUNL7WC5M6QsR3DEcqyVWzZeO2PjHj
- _eB_1wfvIiXBCGzBiB9mvJy2qrNHoX.D60LcqLDSOn6w31hi_bI.dALRzNUaN8jPz1FxEU_NNo9Y
- exMBaKKYkTmyYWzF3kR43_yUNki4RvZjip9jBz.6kgCPees9Jnb39zzFcC_eIbiv9kbACOevwkxj
- bL5_WG.IpA4_sMS9dzM47xU0EYghNYy_nVhf68m.PJXWF5Mq3rwvSoCTp1URBlmxi1zMCe4.l0_S
- e49pypJQzLBs5eEDwqsW1WoNtINUZkxFzJoGp.LoqtlpvtGuTRo2.8_NSt6uOqDuy_bf7aVTyG7i
- T0WrEuE75qY6_mIYLNUqw.3UDRjaMgDulAbB5TO0lRQadRZfmiQ9rx_QEAcDtuh5dyaLcJ7PfqYi
- zesYWXsa8EpjUK2BTmXqyjHUq6Jw9m4U_vT2e0e0sSMAtnJ.lb1ydFyqK3m2vh_QpwVugSuse.yo
- 3P3hfqmK2ZegmbC3zihG93MKAvNgIow.s_DBOV1yFE_Q08gdR7iXC1RRtWzAn_mr7liF8Ypx_BXu
- EnKiiTHmAopBn5hI134ou3esOnBnh8RLGYq2WUrUsb6pBoHgQFe8ASBgrC.rhgI3.VT9_y7JX83Z
- lc8f8jcDpnX75zp7luLd43u1WImJ.cp2bEJD7TF62ruAY6rswbRjIJpMk89KOKLgsgQrpbqiX_.B
- ZaQdvXUuipw1bizB0e8GXeFsIHgfHaT4HK1JLCD_WqXPHR7XPLZ_zKhaX6hy7yH_5gxV3k31lCSA
- PZVcp6OpkPQzM34i1Casemah1zHfh3FVzuGUMXJ.Voy9LV89Pv8YpZZPVqTW95jjmOfopH2dJw8b
- pHSfgOam2rwXdo36ElO3GO1qogrutq4IIvwMM_1eJGF95AZe.ajoNF.27eRhUxBzY_r9EDeIXd4C
- p2HNz_eYKlviaBgapp7cRjNX5ZGT6FPbnQQN_m.JRlm6uKU7UXkewgLwQCKFVd24Pdmox4HflX0O
- MgMHHXWi_w0RKFItDoo3kuUmmjLc7GNaeHgL3ksepCjbJppHoM1AYLwx0J0EgEWqBBuKpuHeJRfg
- GQzmfLBhrzzkUM_nE77tvZM6BJ6xKRgGHCxwJfYWHnoFBv4vdIooOa6AmKixNoqARoPnrL8L1rrI
- okgxFkutoLPnakvMFvyrfX9xv148LtjRpfxvtm2xD1oATQWH8PdXaNT8u6f_JwEtVNnn.grxesXo
- 6n2ydvWIsAbTjZhknx0KwpB4ZtIP5j3DERQuOmHDOZbyyWAmUPo.ONispWTEf3iPwfE5YhJLIF3B
- KJGuZnRFlsrdOJ3g7FUBwN4BuWPVAggVcToBLP5puC95qurQAuOGQHtX_S6w0_XY.VMmcJhxE9c3
- 3hevBV2JA.MB1it9hHTwZcrQnczCqWsf8hfyZ0JcZEMfp5R8EY1OJy3s_3uPn8v.mxVRZq00vxkP
- UhwsfwA_pe_UDolTN7MD3H8HYGTe_Y_gcD3i_Nj0XHK.F34k.4EO88mru.o9rcaM.b.hkHbVeNwP
- vNvflIJ3GONVdSOTYESdZM8yTIlScePZxLqdWNF0R1ndt8W4DwoDcC1EgK4GN4iwy73FKTZH1wum
- qUTJYyeHT7ev_WbnYGslWsgcgYUMX.MQJR0k8q5LBE.IDNx7k2UlP4ShEA6.YElRel1SBCtADtLv
- tUX2Ddh8PPy51g2zvkcidS_KyhZeMOtksLt5WzyfM8Q--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 9fba4ba4-f19a-4ac1-a698-b34418d9fdc7
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic307.consmr.mail.ne1.yahoo.com with HTTP; Mon, 30 Nov 2026 20:09:03 +0000
-Received: by hermes--production-ir2-7c4859dc89-8w8b5 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 8b41667fdd8c7e04803f0eb16d128817;
-          Mon, 30 Nov 2026 20:08:58 +0000 (UTC)
-Message-ID: <0f620977-30d8-47da-9c72-1741eef70b5f@yahoo.com>
-Date: Mon, 30 Nov 2026 21:08:54 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NU+8Fqx+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796069343; x=1827605343;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=l/+aYUmYk3Q1W9u+aFdHVWHhyKh/l+YpnvDb4V487bo=;
+  b=NU+8Fqx+64PprMSy4W9fXUEiWZ7PzVcTTTLzrJVX517fabf2RT9nSPRu
+   eV/anulMaQT56n5X0+dSwKXnF3QD9M6+qCe/A20dlDry8ZpfEf6bazTEn
+   pqDhbHhGwjogdbOkt7yYtY+hzbnC4Idjr216CXvlquaNeMMvvlEcCgjQO
+   8pp0Fe1hTJBljoD2+egUyAXTu3dJhijrfeaTqAwKCeOD8Gxwix5hRvdw0
+   IG79pNM1SYgg5aN2Xn+6ZDx509oSkUEgXD+V3djQYwnzUk0QExPhsEvWB
+   VohAyLUvwlAannWjibz2oBydWvQD/Kah3i6JRNvXea+g6xNsoihrst9RU
+   A==;
+X-CSE-ConnectionGUID: D4qO5VneQqe6vmxaM0PqVg==
+X-CSE-MsgGUID: vNJYpfAIR8mrinyUwCaZMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4824831"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4824831"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:09:02 -0800
+X-CSE-ConnectionGUID: 7d3Cy1JPS5OuVbZoqD3k8A==
+X-CSE-MsgGUID: lZQ54LaJTu2F85gb6NxqlQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13402889"
+Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
+  by orviesa009.jf.intel.com with ESMTP; 30 Nov 2026 12:09:03 -0800
+From: Daniel Byrne <daniel1.byrne@intel.com>
+To: Dave Jiang <dave.jiang@intel.com>
+Cc: Daniel Byrne <daniel1.byrne@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Fenghua Yu <fenghua.yu@intel.com>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Ludovic Desroches <ludovic.desroches@microchip.com>,
+	dmaengine@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] dmaengine: idxd: generation-number transaction status
+Date: Mon, 30 Nov 2026 12:02:48 -0800
+Message-ID: <20261130200248.1903384-1-daniel1.byrne@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <d7a9311c-f559-485e-b9bc-30d34188d24e@intel.com>
+References: <20261019150632.4026424-3-daniel1.byrne@intel.com> <d7a9311c-f559-485e-b9bc-30d34188d24e@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,184 +88,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v17 03/15] net: dsa: realtek: rtl8365mb: refactor
- forcemode handling
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <236d002f-5ca5-4f12-bf5b-0ed6442e5c9a@yahoo.com>
-Content-Language: pl
-In-Reply-To: <236d002f-5ca5-4f12-bf5b-0ed6442e5c9a@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Transfer-Encoding: 8bit
 
-Move the external interface force-mode configuration behind struct
-rtl8365mb_family_info, so that family D can provide its own versions
-without is_d() checks in the shared code. The existing code becomes
-the family C implementation and is otherwise unchanged. The
-mac_link_up() and mac_link_down() callbacks call it through the family
-info.
+On Mon, 19 Oct 2026 18:53:11 +0000, Dave Jiang wrote:
+> LLM suggests possible race:
+> 1. Recording the count too early. idxd_dma_tx_submit() saves the reset count into desc->epoch (dma.c:321) before calling idxd_submit_desc(). Until __idxd_submit_desc() checks idxd->state (submit.c:230) and takes wq_active, the submitter holds no lock and no reference.
+>
+> 2. The halt doesn't wait for this submitter. idxd_halt() (irq.c:509-529) sets HALTED and increments reset_epoch, then calls idxd_wqs_halt_flush(idxd, true). That flush's idxd_wq_kill() waits only for submitters holding wq_active, so it never waits on ours. It then revives wq_active and queues idxd_device_reinit().
+>
+> 3. Recovery finishes. idxd_device_reinit() (irq.c:32-70) resets, configures and enables the device, which sets ENABLED (device.c:810). It then re-enables the queue (device.c:217). Nothing in this path touches the descriptors or desc->epoch.
+>
+> 4. The descriptor runs on the new device. The submitter resumes and passes both state checks and the tryget. It then posts the descriptor, which still carries the old count, and the reset device runs it.
+>
+> 5. The poll frees it early. The first poll after the post sees status 0, and the descriptor matches the cookie. The desc->epoch != reset_epoch branch (dma.c:264-267) then calls idxd_dma_complete_txd(..., true, ...), which frees the slot. It returns DMA_ERROR while the copy is still running.
+>
+> 6. The late write corrupts the next user. __get_desc() clears the completion record when the slot is reused (submit.c:19). The device then writes its record to the same dener can see a result for a transfer that hasn't run.
+>
+> LLM suggested fix:
+> Move the reset-count read (desc->epoch) out of idxd_dma_tx_submit() and into __idxd_submit_desc(), after the submitter holds wq_active and before the second state check. On the halt side, order the state store before the count store.
+>
+> --- a/drivers/dma/idxd/dma.c
+> +++ b/drivers/dma/idxd/dma.c
+> @@ static dma_cookie_t idxd_dma_tx_submit(struct dma_async_tx_descriptor *tx)
+>         tx->cookie = cookie;
+> -       desc->epoch = READ_ONCE(wq->idxd->reset_epoch);
+>
+>         rc = idxd_submit_desc(wq, desc);
+> --- a/drivers/dma/idxd/submit.c
+> +++ b/drivers/dma/idxd/submit.c
+> @@ static int __idxd_submit_desc(struct idxd_wq *wq, struct idxd_desc *desc,
+>         smp_rmb();
+> +       /*
+> +        * Stamp under wq_active: a halt that bumps the epoch after this
+> +        * read waits in idxd_wq_kill() for the reference, so an old stamp
+> +        * proves the post came before that halt's flush. A halt stores its
+> +        * state before its bump, so a bumped stamp fails the check below.
+> +        */
+> +       desc->epoch = READ_ONCE(idxd->reset_epoch);
+> +       smp_rmb();
+>         if (idxd->state != IDXD_DEV_ENABLED) {
+>                 percpu_ref_put(&wq->wq_active);
+>                 return -EIO;
+>         }
+> --- a/drivers/dma/idxd/irq.c
+> +++ b/drivers/dma/idxd/irq.c
+> @@ static irqreturn_t idxd_halt(struct idxd_device *idxd)
+>         if (gensts.state == IDXD_DEVICE_STATE_HALT) {
+>                 idxd->state = IDXD_DEV_HALTED;
+> +               /* Pairs with the smp_rmb() after the submit's epoch stamp. */
+> +               smp_wmb();
+>                 /*
+>                  * Every descriptor submitted before this point is dead: the
 
-No functional change.
+Yes, that race is real in v1. For v2, we use suggested flow: the
+epoch is stamped in __idxd_submit_desc() after the wq_active try get
+and before the queue-state gate, and idxd_halt() stores the state
+before it bumps the epoch, with the smp_wmb()/smp_rmb() pair between
+them. idxd_device_fail() bumps the epoch the same way. A halt that
+bumps after the stamp waits in idxd_wq_kill() for the reference, so a
+descriptor cannot post to a reset device with an old stamp, and a
+stamp taken after the bump fails the gate.
 
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Tested-by: Oleg Gavrilov <gabonpivovich@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
----
- drivers/net/dsa/realtek/rtl8365mb.h      |  3 ++
- drivers/net/dsa/realtek/rtl8365mb_main.c | 44 ++++++++++++++----------
- 2 files changed, 29 insertions(+), 18 deletions(-)
+I tested with KCSAN (default and STRICT with WEAK_MEMORY),
+submitters running while a simulated halt bumps the epoch. No report
+on the stamp/bump pair and every parked submitter returned.
 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 7b0c710..390ff0a 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -15,6 +15,9 @@ struct rtl8365mb_family_info {
- 	enum rtl8365mb_family family;
- 	const struct rtl8365mb_jam_tbl_entry *jam_table;
- 	size_t jam_size;
-+	int (*ext_config_forcemode)(struct realtek_priv *priv, int port,
-+				    bool link, int speed, int duplex,
-+				    bool tx_pause, bool rx_pause);
- };
- 
- const struct rtl8365mb_family_info *
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 8c59b1e..d124702 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -348,15 +348,15 @@
- #define RTL8365MB_PORT_SPEED_1000M	2
- 
- /* External interface force configuration registers 0~2 */
--#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG0		0x1310 /* EXT0 */
--#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG1		0x1311 /* EXT1 */
--#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG2		0x13C4 /* EXT2 */
--#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG(_extint) \
--		((_extint) == 0 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG0 : \
--		 (_extint) == 1 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG1 : \
--		 (_extint) == 2 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG2 : \
-+#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0		0x1310 /* EXT0 */
-+#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG1		0x1311 /* EXT1 */
-+#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG2		0x13C4 /* EXT2 */
-+#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG(_extint) \
-+		((_extint) == 0 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0 : \
-+		 (_extint) == 1 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG1 : \
-+		 (_extint) == 2 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG2 : \
- 		 0x0)
--#define   RTL8365MB_DIGITAL_INTERFACE_FORCE_EN_MASK		BIT(12)
-+#define   RTL8365MB_C_DIGITAL_INTERFACE_FORCE_EN_MASK		BIT(12)
- #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_NWAY_MASK		BIT(7)
- #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK	BIT(6)
- #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK	BIT(5)
-@@ -701,10 +701,15 @@ struct rtl8365mb_extint {
- 	unsigned int supported_interfaces;
- };
- 
-+static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause);
-+
- static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.family = RTL8365MB_FAMILY_C,
- 	.jam_table = rtl8365mb_c_init_jam,
- 	.jam_size = ARRAY_SIZE(rtl8365mb_c_init_jam),
-+	.ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
- };
- 
- /**
-@@ -1649,9 +1654,9 @@ static const struct phylink_pcs_ops rtl8365mb_pcs_ops = {
- 	.pcs_link_up = rtl8365mb_pcs_link_up,
- };
- 
--static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
--					  bool link, int speed, int duplex,
--					  bool tx_pause, bool rx_pause)
-+static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause)
- {
- 	const struct rtl8365mb_extint *extint =
- 		rtl8365mb_get_port_extint(priv, port);
-@@ -1706,7 +1711,7 @@ static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
- 		r_duplex = 0;
- 	}
- 
--	val = FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_EN_MASK, 1) |
-+	val = FIELD_PREP(RTL8365MB_C_DIGITAL_INTERFACE_FORCE_EN_MASK, 1) |
- 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK,
- 			 r_tx_pause) |
- 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK,
-@@ -1716,7 +1721,7 @@ static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
- 			 r_duplex) |
- 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK, r_speed);
- 	ret = regmap_write(priv->map,
--			   RTL8365MB_DIGITAL_INTERFACE_FORCE_REG(extint->id),
-+			   RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG(extint->id),
- 			   val);
- 	if (ret)
- 		return ret;
-@@ -1832,12 +1837,14 @@ static void rtl8365mb_phylink_mac_link_down(struct phylink_config *config,
- {
- 	struct dsa_port *dp = dsa_phylink_to_port(config);
- 	struct realtek_priv *priv = dp->ds->priv;
-+	const struct rtl8365mb_family_info *fi;
- 	struct rtl8365mb_port *p;
- 	struct rtl8365mb *mb;
- 	u8 port = dp->index;
- 	int ret;
- 
- 	mb = priv->chip_data;
-+	fi = rtl8365mb_get_family_info(priv);
- 	p = &mb->ports[port];
- 	cancel_delayed_work_sync(&p->mib_work);
- 
-@@ -1848,8 +1855,8 @@ static void rtl8365mb_phylink_mac_link_down(struct phylink_config *config,
- 	 */
- 	if (phy_interface_mode_is_rgmii(interface) ||
- 	    rtl8365mb_interface_is_serdes(interface)) {
--		ret = rtl8365mb_ext_config_forcemode(priv, port, false, 0, 0,
--						     false, false);
-+		ret = fi->ext_config_forcemode(priv, port, false, 0, 0,
-+					       false, false);
- 		if (ret)
- 			dev_err(priv->dev,
- 				"failed to reset forced mode on port %d: %pe\n",
-@@ -1868,12 +1875,14 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
- {
- 	struct dsa_port *dp = dsa_phylink_to_port(config);
- 	struct realtek_priv *priv = dp->ds->priv;
-+	const struct rtl8365mb_family_info *fi;
- 	struct rtl8365mb_port *p;
- 	struct rtl8365mb *mb;
- 	u8 port = dp->index;
- 	int ret;
- 
- 	mb = priv->chip_data;
-+	fi = rtl8365mb_get_family_info(priv);
- 	p = &mb->ports[port];
- 	schedule_delayed_work(&p->mib_work, 0);
- 
-@@ -1883,9 +1892,8 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
- 	 */
- 	if (phy_interface_mode_is_rgmii(interface) ||
- 	    rtl8365mb_interface_is_serdes(interface)) {
--		ret = rtl8365mb_ext_config_forcemode(priv, port, true, speed,
--						     duplex, tx_pause,
--						     rx_pause);
-+		ret = fi->ext_config_forcemode(priv, port, true, speed,
-+					       duplex, tx_pause, rx_pause);
- 		if (ret) {
- 			dev_err(priv->dev,
- 				"failed to force mode on port %d: %pe\n", port,
---
-2.53.0
-
+Thanks,
+Daniel
