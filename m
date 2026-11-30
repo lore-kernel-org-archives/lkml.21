@@ -1,71 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080215;
-	b=oLrh+KLQBSwmGBobYYfqwNb7kt4B0XaYHZvdhoAG44ykhKFjzQWKnZVTf0ifWk3DtD+V
-	 3mixlK+eajIwAKLrgtKwrkOU7+G5bJqN0uK/uZKeM8HOMlU4riUCDEhfT770NKjTll9Nd
-	 g4QhjdBfR1KfPFkptbte+tEp9WIrw/WcxNEzGNFfDcGztatNmZFAmG/gtIaK7+Ef4VkMQ
-	 1lsLW3tkS6+sDAXD27lTfu8MwyvnYam35URy0ZXk9uGSP4W8eqf8sPuTAB3xL3MCbONTD
-	 1HuP7+iuXfbrENWB+6wx8p1KyqW5MAeUOc+wqAZ2/KNSBIoQX63BbEBp0p+HN04V7AQ==
+	t=1796080465;
+	b=xvp6dUt1fpNlzdZnRHOSYmYOOJq0cIAdiymZVv2Ymh2BszAYX/f1zW2odFSnuGoQqwVj
+	 g1BytEPBpLdNMOGKc9PL1l7IuPr5o7SJhjoGUCymEHXjLhm/nRSCEV7v4xsh6A4cGlDw4
+	 qjqJepnDmFfPRO52K3JmGhRfvNZiyY9vF502xThyVOuJ49As7htpRupHoGSF0knKXp2LE
+	 2jkNcDAaM3pfKtxlGGKrebWZ7vVI90NBLJB6D43fpzzNjT8UHlMq4YFuTIX5PMqqJlbyL
+	 oW4mkrj77u4ltXiUcpQwQRttZuyWsAlS9gQvJHxxg32l8HRBYn378IpnGqfSYtF0PHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080215;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=ZGhTNS5EPvXsZi4sFxyctGKzUSBvQIivlML+E14pl8w=;
-	b=hbZNyZ+9sgBNIbtTSjZtYXGn8eIGVeBmPbOYoIggylxRI2+AtZY3FKMOqHAqqdO55PAa
-	 oj99fO8G+a9rPIieEOja3BzNZrlGSHEJ6B6TuXWqRDneHmgTfBvKlKGtlVWu+AXK70SrV
-	 X3WSP4HKYqc29kKeOFkgTyksSnWAwwAdl4qw4w2KYelrevZWbqADQbbP4Zzj8XkwesP1C
-	 50Ej4a1zplN+Nfjptk1adon8W9a9jlZY59IRhGc0brsN0/eq3P26GC0WD0IWhG7aE9QrW
-	 uW4fOJzJDKPuMSo04oMbP+rOcIhSAuKdig6tRX91lf8TaSR6t7BGMVa+pOuSuGMnOXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080465;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=o8yMzjJXyIKDMpdADKernUBKO7Mwld1aw3YY+Bidons=;
+	b=OmyIqMg4zRLNhJiNTvWHrCUBhiFVUXeAnw23qP6vEvXq48HwlRcTMz9ggnF2cMe9ImdR
+	 48lhjS0rafnLjY+jo7qxauj8Ee8f+lCOWVQ1Cgsio2prlwVKY2dyR+G7me1Cfd6QvWWus
+	 109g8UXO2pacWXPiYIMT8mPQtVRBitFDptsJnwNtLKhcmDvQP8sxp2sUSxWEMxuFTXzNB
+	 I5W5tUMTRUt8YkfuYcn1cBUgoxWo3WziCHvoUWo2s+0hWsyh5Mgs86U7eYp3fP33ULyXl
+	 bgXl75IQKS6qTg2Qi1ajxLPC/66dB8cC6NcbQG0z/qYaNZsQfezatlz5ffJOvkbmuEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="n/M/8kqR";
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=oizXmIJH;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b="eqkPTlB/";
+	arc=none smtp.remote-ip=121.127.44.73
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDFF606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDFF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A993606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:14:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A993606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=n/M/8kqR
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id Y93bxslO0yb4YYAVixrNHZ; Mon, 30 Nov 2026 23:10:14 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YAVixI7cs8cn4YAVixlk2C; Mon, 30 Nov 2026 23:10:14 +0000
-X-Authority-Analysis: v=2.4 cv=Qrde3Uyd c=1 sm=1 tr=0 ts=6b0e0256
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=22Ak0VDkhMhQidxQytcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ZGhTNS5EPvXsZi4sFxyctGKzUSBvQIivlML+E14pl8w=; b=n/M/8kqR43AR
-	HC+teP6A+EQhxx5/XeHSaoUUlrRhg4eytFnzT3fpCaDOJhcWbvoOi9P6AaDcIZ010nhfj0BdYKTby
-	BXjPTCB9oubYUccUcSNkvaGa3VWpJkxiS8obXmALkVr2zJQkaLd02snKmKsKTlS6m4IJ920jIbvXf
-	veKWMq/eW278jP7oCgUBW6FDTrUl/Z45J4iT8p3feS8QAufDWFN/SCrJrgoLQ6nRdtLZBN5+RnwSQ
-	DPwQFu/Y7WLMbiRvf0K2PPEvGT2Knii8gu2UuJLrUdKk365LVOxC1mZbAIQlhXieXiBgLqJFqpM4s
-	aFwtMOypn4udknBnWAqgPw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59746)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYAVh-00000000zU0-3TA8;
-	Tue, 01 Dec 2026 04:40:13 +0530
-Message-ID: <e76b08e2-9fb3-4517-b7a5-4751b83ee8c2@roeck-us.net>
-Date: Mon, 30 Nov 2026 15:10:12 -0800
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=oizXmIJH;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=eqkPTlB/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
+ Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
+ s=fe-54a0ea1b23; t=1796080457;
+ bh=o8yMzjJXyIKDMpdADKernUBKO7Mwld1aw3YY+Bidons=;
+ b=oizXmIJH2I2noh+8dZMf/z6fv1dgep/mZ7S+otJN1UlJeAZlidBZN1M/ZmCT6mP88kvP/+L/A
+ o7WctbnMgMIULOqEHmi7fGkEp0vXUSNeui+T7yGBScR1V8FZWxggu/arHrbZlbNnjE0jW/F1CpK
+ oaSCeei0IPKzwIaY96wew/0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
+ Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
+ s=default; t=1796080457; bh=o8yMzjJXyIKDMpdADKernUBKO7Mwld1aw3YY+Bidons=;
+ b=eqkPTlB/pfiv+8P5ZhkQ3dJsdrD3zAsmZOVARM4wf+c8p0Ma5JAVwEOAgC2aWQBPQh837PSyQ
+ 8V1jR1F3ztNhZ6gURGGuKK0CR63ZWjPd1gvwH7w8jY13BbxPWmnw0e06tXjb0qARO+2jsZ4MtPe
+ IbDBO1joEQKI9BzUNeO8zB8=
+CFBL-Feedback-ID: 6b0e0348c9c93dac61dc8128:f0a99541201812fb0a5e1f32f4f87107
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b0e0348c9c93dac61dc8128
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.73
+X-Forward-Email-Version: 2.19.40
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: "Miguel Ojeda" <ojeda@kernel.org>,
+	"Lyude Paul" <lyude.paul@maintainer.cc>
+Subject: [PATCH] rust: Update my email in MAINTAINERS
+Date: Mon, 30 Nov 2026 18:14:06 -0500
+Message-ID: <20261130231409.332971-1-lyude.paul@maintainer.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,107 +80,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] watchdog: Set missing .owner = THIS_MODULE in
- watchdog_ops
-To: Ian Rogers <irogers@google.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
- llvm@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261130225410.98349-1-irogers@google.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261130225410.98349-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYAVh-00000000zU0-3TA8
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:59746
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 7
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDBAWAonp+UaSAN7MdUpvDzStgsvr7taErAJjR30F9MTP8YMM8UF34mdkYEdYYnnkWjRdK9/uc6pZXvPe/niKnWWx5Mv29GE4ayM1obV7sc0l9bdLNPb
- ptJ/KUJM3D3HCyMQ5lV6ikIhU3NE4ZyQ+B43yKqt6j67+ON/uo/TH3OGGtidIOI6G2dvFHU9Enm2FxwtwHsyG5VXjZHfXN+PbkDuo9J7zH6HfHNULCtGBqFP
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Ian,
+Update the email address I use for various rust subsystems, since I'm no
+longer using my redhat.com email address.
 
-On 11/30/26 14:54, Ian Rogers wrote:
-> watchdog_open() calls try_module_get(wdd->ops->owner) so a modular
-> watchdog driver cannot be unloaded while /dev/watchdog is open. Five
-> modular watchdog drivers omit .owner = THIS_MODULE in their const struct
-> watchdog_ops definitions, leaving wdd->ops->owner NULL.
-> 
-> Split per driver to simplify review and stable backporting.
-> 
-> Tooling note: Found using Clang's require_explicit_initialization
-> attribute; an AI coding assistant helped audit call sites, verify Fixes
-> commits, and draft the changelogs. All five drivers were build-tested as
-> modules (-DMODULE) with LLVM=1.
-> 
-> Ian Rogers (5):
->    watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
->    watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
->    watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
->    watchdog: max77620: Set .owner = THIS_MODULE in watchdog_ops
->    watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
+---
+ MAINTAINERS | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Series applied. Note that I dropped the second Fixes: tag from the first
-patch as suggested by Sashiko.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c498..6281143208e2e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11979,7 +11979,7 @@ M:	Andreas Hindborg <a.hindborg@kernel.org>
+ R:	Boqun Feng <boqun@kernel.org>
+ R:	FUJITA Tomonori <fujita.tomonori@gmail.com>
+ R:	Frederic Weisbecker <frederic@kernel.org>
+-R:	Lyude Paul <lyude@redhat.com>
++R:	Lyude Paul <lyude.paul@maintainer.cc>
+ R:	Thomas Gleixner <tglx@kernel.org>
+ R:	Anna-Maria Behnsen <anna-maria@linutronix.de>
+ R:	John Stultz <jstultz@google.com>
+@@ -24699,7 +24699,7 @@ RUST [SYNC]
+ M:	Boqun Feng <boqun@kernel.org>
+ M:	Gary Guo <gary@garyguo.net>
+ M:	Alice Ryhl <aliceryhl@google.com>
+-R:	Lyude Paul <lyude@redhat.com>
++R:	Lyude Paul <lyude.paul@maintainer.cc>
+ R:	Daniel Almeida <daniel.almeida@collabora.com>
+ R:	"Onur Özkan" <work@onurozkan.dev>
+ L:	linux-kernel@vger.kernel.org
 
-Thanks,
-Guenter
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1
 
