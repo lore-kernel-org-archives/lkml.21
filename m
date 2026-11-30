@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998047;
-	b=bogHdlCCT+CB4+kflUcLtv05RX/FL0XFZOPxXt2yNMxcx6Y0QulI0cWK474tNa9pPD0V
-	 +8MkRGkDAb4NUmBUdmMyclrRR3qCKoUOFS2lb0wTXOU+xPfJgo38xPYmW7kuQdGXkzU/M
-	 1A4TJNX83ugL7QjInZ8lNQBngWPJDD+LRV5gbKDOBHfwtTofLnazlSczXGpfQOvkIBr6k
-	 kD7/Tp2ukca5WJT6xaKdjQudkiu1N4AF0+CrOONDlHFFNAZb5iXUZSJX+98hjxT4iNFyx
-	 Erm9hTzbCshdKWfle+9P8df6VhRxCMwAsM+bvFbc4Kq8Tflxxqplxfz3KUODRC7TVww==
+	t=1795998049;
+	b=G/qAwtLYA2BeTjzeqKUZbUCSdzVVqbJUvXWFBPuO/JBjtaOllKBJ7OAcSlGHhn6D0mLK
+	 Cw+i3VvVDBkjipRN+snCMWc8q+rVPv7tPbPRGCGwUY2Mn72TmEGhVAv9XdgXxaAoG58vY
+	 1mftN1NM0EDJzTkTgH8ZbowfRNL0NaRKpBPuNcb4Kd+wA5hSQhlSk676F/E6JmANqiKta
+	 hut5yxexv1e3tOFuQRN1E3NzqRW8FKAcyr5j1sazbT+aB652vY93/tWvxhCH2ywW903+D
+	 ABpR3/r8VbLWZXBJUoZj38VAB3yQq/xM6nXAgC6ROEsLTW50doR/79dXpuARVIyxHhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ypQ21VYhktPQW3Q3nJYOXOK1wP1CdXe+Sg4FCUUs+JM=;
-	b=DNIwN+QMZ+zMcKbwMh48RdUJsTlWg9S/j/m0De6ty7+y419kPMPeoJdXEf4Io0A2ZhXb
-	 YGiEkzkHO+eVYe0Tf5Gv+MEIgRidsvMlmylG+YU2M4KmfCxTRm1e9oAmqxKwU2n284HzD
-	 gVZzLFtxvbokvcX1vmSZkDX5K5FFyGxQXz1fSve/9tmrq4a9Vogi+UMbzCFztSqdFzOoJ
-	 9rKD+iWG3UQQMU3OIqxbdpe5k+ObgPZbjEQAtydmNTvpFPKlk9njClmR+ysODHN7qUICs
-	 niASSFyw6ltKW+4JtKnR+OLJ9e1hRn82b8TYxmX5RMA3oEM37lnuBctATCEW8/P64lg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=NCLSU1paIl1GNFx9/QVEDYq8AXqlvV16HW4RERBdgaw=;
+	b=Bn9J+PHiUIkx3dkmdGbbxEWOXdbY75Rxd+X9VDr2SGEU8iWom1/G1nSo+gi5It9hHZ8i
+	 a/Tq9gLxnvtn1hYr8SCgluehcHBGuEempdbcD9/OqAL+8RMtV4MF5htNw95YwqymrE0PS
+	 tMlR7wxi7DkehhKfrw2tcaZT7vn99cCNM+mImQPHc0lcnfy0oZdvioHkP3l44rn+fdpKg
+	 H7eGNBscuEC33r8CMaBCj4Z7WUGRzF+twDiHZ3aQzLvMO8YACVpMkucUr1oIwLOEOZ72X
+	 aUREegFWJjYvs04L7xMe1/9NDK5/WlKapzzNqY8Jv/jW4pm5NsSPXq3N9XsznyoVx9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX8r3Btd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JKNY/c6k";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8FC606A33B;
-	Mon, 30 Nov 2026 00:20:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA63F606A335;
+	Mon, 30 Nov 2026 00:20:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CX8r3Btd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502921F00898;
-	Mon, 30 Nov 2026 00:20:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKNY/c6k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391D01F00919;
+	Mon, 30 Nov 2026 00:20:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998046;
-	bh=ypQ21VYhktPQW3Q3nJYOXOK1wP1CdXe+Sg4FCUUs+JM=;
-	h=From:To:Cc:Subject:Date;
-	b=CX8r3BtdaUfgFrEPAUMYG18U43ZVmnmxXDQVV5jH9MjdL63R0Fbm/W931RYlZMvpe
-	 KslY5gTsFT/K4JFlOVHpUSG2JeDGS5kFdFML9O524N5utXUd8N8OgFoC3Ne6Xysq5E
-	 ueS1KhUeKZWInxEo9Pb9ARJtFaAdszghxOVxfhpLtGUZgU66FWw7TPhn1k5cALp7fZ
-	 PryziTQNCHzXzUe4u9DnYf5+oNsUYVd47kIMxdnr8A8Qz0pYQQWXtzhMou2hoCSw+A
-	 yEUgOLQ/1/Li2lz9PFDs1YatgKKKnYQsasauCBiDn15DExrfIrQkELYi7AFkwRQwNQ
-	 3CwWcKdYUfOZw==
+	s=k20260515; t=1795998049;
+	bh=NCLSU1paIl1GNFx9/QVEDYq8AXqlvV16HW4RERBdgaw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JKNY/c6kdyOkzXu3/c26m77i2g7h8hFtZyC2+ZGQuUmmxFRbtUS+dnl/L1FDlJrHi
+	 xSF/1yCBqwUHP6jjsKgm5CJ0AoQBWJilvftq71BAA5QBiLkRi6CbGdNlHdXiwfKQ6k
+	 zFOvm9vqxtrOsZ1H4ItKxtPD/+cfgUqlfd6FtSxHmKFPvJvzLRrjkJ29Czn9DQOIsb
+	 MCbA2b01lHJci7NxAxTD1Y3b3Wq9jIKrOErIIk5iEZDQ823KYWPFMpZg/KVV7ksKCB
+	 M63vBMV2zABEQ03rJzKEJaZyq7F6En+Eq0Vd04gwd4sXyEYYjirBtfi/hbOrrwWBGG
+	 orBZ2d7vKInmg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -48,11 +48,14 @@ Cc: Ian Rogers <irogers@google.com>,
 	Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>,
 	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org
-Subject: [PATCH v5 00/11] perf tools: Enhance namespace and chroot handling
-Date: Sun, 29 Nov 2026 16:20:34 -0800
-Message-ID: <20261130002045.1964237-1-namhyung@kernel.org>
+	linux-perf-users@vger.kernel.org,
+	Athira Rajeev <atrajeev@linux.ibm.com>
+Subject: [PATCH v5 01/11] perf tools: Add HEADER_BOOT_ID feature
+Date: Sun, 29 Nov 2026 16:20:35 -0800
+Message-ID: <20261130002045.1964237-2-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+In-Reply-To: <20261130002045.1964237-1-namhyung@kernel.org>
+References: <20261130002045.1964237-1-namhyung@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,122 +67,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Save /proc/sys/kernel/random/boot_id in the perf.data header and
+struct perf_env so post-processing tools can identify if it's the
+same kernel boot on which the data was recorded.
 
-This series improves namespace and chroot handling when perf accesses
-files from /proc.  It defers reading /proc until namespace info is
-actually needed, verifies thread liveness, matching boot IDs, and
-mount namespace inodes against PID/TID recycling, and avoids entering
-target mount namespaces for host-side files such as the build-id cache.
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+---
+ .../Documentation/perf.data-file-format.txt   |  5 +++
+ tools/perf/builtin-inject.c                   |  1 +
+ tools/perf/util/env.c                         | 44 +++++++++++++++++++
+ tools/perf/util/env.h                         |  3 ++
+ tools/perf/util/header.c                      | 28 ++++++++++++
+ tools/perf/util/header.h                      |  1 +
+ tools/perf/util/session.c                     |  1 +
+ 7 files changed, 83 insertions(+)
 
-It's assisted by LLM.
-
-v5 changes:
-
- * Match "Tgid:\t" and "NStgid:\t" at the start of /proc/<pid>/status
-   lines using strstarts() instead of strstr(), and add a regression
-   test for spoofed Name: values.
- * Return an error from nsinfo__host_proc_get() without incrementing
-   host_proc_refcnt when open("/proc") fails, and bail out early in
-   nsinfo__mountns_enter().
- * Pre-check dso__read_binary_type_filename() before entering the mount
-   namespace for non-DEBUGLINK types in dso__find_binary_type_locked(),
-   dso__find_dbginfo_type() (via __dso__get_filename()), and dso__load(),
-   with comments explaining why DEBUGLINK differs.
- * Add Tested-by from Athira Rajeev.
-
-v4: https://lore.kernel.org/r/20261125212851.1792988-1-namhyung@kernel.org
-
- * Fix a potential struct thread reference leak on failure in
-   test__nsinfo_thread_liveness().
- * Rebase onto the latest tmp.perf-tools-next (preserving chroot
-   tracking for --lazy-load-symbols in dso__load()).
-
-v3: https://lore.kernel.org/r/20261123232025.1406560-1-namhyung@kernel.org
-
- * Guard evlist before calling evlist__session() in write_boot_id().
- * Repipe PERF_RECORD_HEADER_FEATURE events in perf-inject pipe mode
-   and add a boot ID pipe-injection shell test and unit test.
- * Pin a reference-counted host /proc descriptor across
-   nsinfo__mountns_enter()/exit(), access relative /proc paths via
-   stack-buffered nsinfo__proc_{open,stat,readlink}() helpers instead of
-   heap-allocating mntns_path, and handle ENOENT/ESRCH on ns/mnt stat.
- * Skip filename_with_chroot() chroot resolution when
-   nsinfo__need_setns() is set.
- * Add compiler context-analysis lock annotations (__guarded_by,
-   __must_hold, __returns_ctx_lock) for struct nsinfo, host_proc_lock,
-   thread->nsinfo, and __thread__reset_nsinfo(), plus locked accessors.
- * Expand mount namespace tests to verify overmounted /proc during
-   nsinfo__mountns_enter() and own a private mount namespace in
-   enter_private_userns() for clean nsinfo__mountns_exit() restoration.
-
-v2: https://lore.kernel.org/r/20261116055731.707164-1-namhyung@kernel.org
-
- * Keep dso__filename_with_chroot() (guarded by nsinfo__check_proc())
-   instead of calling chroot() inside nsinfo__mountns_enter().
- * Add a mutex lock to struct nsinfo and replace thread->nsinfo safely on
-   exec/namespace events rather than mutating shared instances in place.
- * Mark offline sessions explicitly, propagate exit on fork replacement
-   and perf_event__exit_del_thread(), and guard sub-thread fallback in
-   thread__e_machine_endian().
- * Gate mount namespace entry for debuginfo/binary probing callers,
-   include distro debuginfo types, and handle build-id lookups in
-   symbol-minimal's dso__load_sym().
- * Add unit and shell tests for namespace, nsinfo, chroot, and boot ID
-   handling.
-
-v1: https://lore.kernel.org/r/20261023071141.134149-1-namhyung@kernel.org
-
-
-Namhyung Kim (11):
-  perf tools: Add HEADER_BOOT_ID feature
-  perf tools: Add perf_env__is_same_boot()
-  perf tools: Add nsinfo__new_thread() to track tid
-  perf tools: Add lock to struct nsinfo
-  perf tools: Defer /proc lookup until nsinfo is used
-  perf tools: Verify thread status and mount namespace inode
-  perf tools: Check thread liveness when accessing /proc
-  perf tools: Export filename__read_build_id_ns()
-  perf tools: Only enter mount namespace if necessary
-  perf tools: Scope mount namespace entry in dso__load()
-  perf tests: Add namespace, nsinfo, and boot ID tests
-
- .../Documentation/perf.data-file-format.txt   |    5 +
- tools/perf/builtin-inject.c                   |   29 +-
- tools/perf/builtin-trace.c                    |    2 +-
- tools/perf/tests/Build                        |    1 +
- tools/perf/tests/builtin-test.c               |    1 +
- tools/perf/tests/namespaces.c                 | 1193 +++++++++++++++++
- tools/perf/tests/shell/header.sh              |    9 +
- tools/perf/tests/shell/pipe_test.sh           |   21 +
- tools/perf/tests/tests.h                      |    1 +
- tools/perf/util/build-id.c                    |   15 +-
- tools/perf/util/capstone.c                    |    8 +-
- tools/perf/util/debuginfo.c                   |   19 +-
- tools/perf/util/disasm.c                      |    8 +-
- tools/perf/util/dso.c                         |   78 +-
- tools/perf/util/dso.h                         |   34 +
- tools/perf/util/dsos.c                        |   17 +-
- tools/perf/util/env.c                         |   69 +
- tools/perf/util/env.h                         |    4 +
- tools/perf/util/event.c                       |    1 +
- tools/perf/util/header.c                      |   28 +
- tools/perf/util/header.h                      |    1 +
- tools/perf/util/jitdump.c                     |    2 +-
- tools/perf/util/machine.c                     |   16 +-
- tools/perf/util/map.c                         |    2 +-
- tools/perf/util/namespaces.c                  |  457 +++++--
- tools/perf/util/namespaces.h                  |   23 +-
- tools/perf/util/session.c                     |    1 +
- tools/perf/util/symbol-minimal.c              |    4 +-
- tools/perf/util/symbol.c                      |   53 +-
- tools/perf/util/symbol.h                      |    3 +
- tools/perf/util/thread.c                      |   97 +-
- tools/perf/util/thread.h                      |   15 +-
- tools/perf/util/util.c                        |    7 +-
- 33 files changed, 2046 insertions(+), 178 deletions(-)
- create mode 100644 tools/perf/tests/namespaces.c
-
+diff --git a/tools/perf/Documentation/perf.data-file-format.txt b/tools/perf/Documentation/perf.data-file-format.txt
+index 1f8e7d8e9ae21d73..359d6ef0c80aac26 100644
+--- a/tools/perf/Documentation/perf.data-file-format.txt
++++ b/tools/perf/Documentation/perf.data-file-format.txt
+@@ -491,6 +491,11 @@ struct memory_range {
+ 	u8 remote_region_id;
+ }; [nr_memory_ranges]
+ 
++	HEADER_BOOT_ID = 36,
++
++	A perf_header_string with the kernel boot ID read from
++	/proc/sys/kernel/random/boot_id.
++
+ 	other bits are reserved and should be ignored for now
+ 	HEADER_FEAT_BITS	= 256,
+ 
+diff --git a/tools/perf/builtin-inject.c b/tools/perf/builtin-inject.c
+index 3f3108fd39811017..0e01b14fa51676ab 100644
+--- a/tools/perf/builtin-inject.c
++++ b/tools/perf/builtin-inject.c
+@@ -2307,6 +2307,7 @@ static bool keep_feat(struct perf_inject *inject, int feat)
+ 	case HEADER_CPU_DOMAIN_INFO:
+ 	case HEADER_CLN_SIZE:
+ 	case HEADER_MEMORY_RANGES:
++	case HEADER_BOOT_ID:
+ 		return true;
+ 	/* Information that can be updated */
+ 	case HEADER_BUILD_ID:
+diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
+index 9e8e5d1d822a55a6..f624ba98e23c6a77 100644
+--- a/tools/perf/util/env.c
++++ b/tools/perf/util/env.c
+@@ -12,6 +12,7 @@
+ #include <linux/string.h>
+ #include <linux/zalloc.h>
+ #include "cgroup.h"
++#include <api/fs/fs.h>
+ #include <errno.h>
+ #include <sys/utsname.h>
+ #include <stdlib.h>
+@@ -258,6 +259,7 @@ void perf_env__exit(struct perf_env *env)
+ 	zfree(&env->os_release);
+ 	zfree(&env->version);
+ 	zfree(&env->arch);
++	zfree(&env->boot_id);
+ 	zfree(&env->cpu_desc);
+ 	zfree(&env->cpuid);
+ 	zfree(&env->cmdline);
+@@ -401,6 +403,48 @@ const char *perf_env__os_release(struct perf_env *env)
+ 	return release;
+ }
+ 
++static char *read_host_boot_id(void)
++{
++	char *buf = NULL;
++	size_t sz;
++
++	if (procfs__read_str("sys/kernel/random/boot_id", &buf, &sz) < 0)
++		return NULL;
++
++	strim(buf);
++	return buf;
++}
++
++const char *perf_env__boot_id(struct perf_env *env)
++{
++	const char *boot_id;
++
++	if (!env)
++		return NULL;
++
++	mutex_lock(&env->lock);
++	if (env->boot_id) {
++		boot_id = env->boot_id;
++		goto out;
++	}
++
++	/*
++	 * If this is an offline target environment (set by perf_session on
++	 * read or via HEADER_ARCH / HEADER_HOSTNAME), do not fall back to the
++	 * host's boot_id when boot_id is not populated in the file.
++	 */
++	if (env->offline || env->arch || env->hostname) {
++		boot_id = NULL;
++		goto out;
++	}
++
++	env->boot_id = read_host_boot_id();
++	boot_id = env->boot_id;
++out:
++	mutex_unlock(&env->lock);
++	return boot_id;
++}
++
+ int perf_env__set_cmdline(struct perf_env *env, int argc, const char *argv[])
+ {
+ 	int i;
+diff --git a/tools/perf/util/env.h b/tools/perf/util/env.h
+index 6b2083e3640c375e..4180380f4533790a 100644
+--- a/tools/perf/util/env.h
++++ b/tools/perf/util/env.h
+@@ -81,6 +81,7 @@ struct perf_env {
+ 	char			*os_release;
+ 	char			*version;
+ 	char			*arch;
++	char			*boot_id;
+ 	/* e_machine expanded from 16 to 32-bits for alignment. */
+ 	u32			e_machine;
+ 	u32			e_flags;
+@@ -154,6 +155,7 @@ struct perf_env {
+ 	/* For fast cpu to numa node lookup via perf_env__numa_node */
+ 	int			*numa_map;
+ 	int			 nr_numa_map;
++	bool			 offline;
+ 
+ 	/* For real clock time reference. */
+ 	struct {
+@@ -187,6 +189,7 @@ void perf_env__exit(struct perf_env *env);
+ int perf_env__kernel_is_64_bit(struct perf_env *env);
+ bool perf_arch_is_big_endian(const char *arch);
+ const char *perf_env__os_release(struct perf_env *env);
++const char *perf_env__boot_id(struct perf_env *env);
+ 
+ int perf_env__set_cmdline(struct perf_env *env, int argc, const char *argv[]);
+ 
+diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
+index 9eec6deee190ff21..80fa9a896933a6ed 100644
+--- a/tools/perf/util/header.c
++++ b/tools/perf/util/header.c
+@@ -494,6 +494,27 @@ static int write_version(struct feat_fd *ff,
+ 	return do_write_string(ff, perf_version_string);
+ }
+ 
++static int write_boot_id(struct feat_fd *ff, struct evlist *evlist)
++{
++	const char *boot_id = NULL;
++	char *buf = NULL;
++	size_t sz;
++	int ret;
++
++	if (evlist && evlist__session(evlist))
++		boot_id = perf_env__boot_id(perf_session__env(evlist__session(evlist)));
++
++	if (!boot_id) {
++		if (procfs__read_str("sys/kernel/random/boot_id", &buf, &sz) < 0)
++			return -1;
++		boot_id = strim(buf);
++	}
++
++	ret = do_write_string(ff, boot_id);
++	free(buf);
++	return ret;
++}
++
+ static int __write_cpudesc(struct feat_fd *ff, const char *cpuinfo_proc)
+ {
+ 	FILE *file;
+@@ -2079,6 +2100,11 @@ static void print_version(struct feat_fd *ff, FILE *fp)
+ 	fprintf(fp, "# perf version : %s\n", ff->ph->env.version);
+ }
+ 
++static void print_boot_id(struct feat_fd *ff, FILE *fp)
++{
++	fprintf(fp, "# boot id : %s\n", ff->ph->env.boot_id);
++}
++
+ static void print_cmdline(struct feat_fd *ff, FILE *fp)
+ {
+ 	int nr, i;
+@@ -3022,6 +3048,7 @@ FEAT_PROCESS_STR_FUN(osrelease, os_release);
+ FEAT_PROCESS_STR_FUN(version, version);
+ FEAT_PROCESS_STR_FUN(cpudesc, cpu_desc);
+ FEAT_PROCESS_STR_FUN(cpuid, cpuid);
++FEAT_PROCESS_STR_FUN(boot_id, boot_id);
+ 
+ static int process_arch(struct feat_fd *ff, void *data __maybe_unused)
+ {
+@@ -4496,6 +4523,7 @@ const struct perf_header_feature_ops feat_ops[HEADER_LAST_FEATURE] = {
+ 	FEAT_OPR(E_MACHINE,	e_machine,	false),
+ 	FEAT_OPR(CLN_SIZE,	cln_size,	false),
+ 	FEAT_OPR(MEMORY_RANGES,	memory_ranges,	false),
++	FEAT_OPR(BOOT_ID,	boot_id,	false),
+ };
+ 
+ struct header_print_data {
+diff --git a/tools/perf/util/header.h b/tools/perf/util/header.h
+index 765037762758ca11..5bbf16342b4d26d8 100644
+--- a/tools/perf/util/header.h
++++ b/tools/perf/util/header.h
+@@ -57,6 +57,7 @@ enum {
+ 	HEADER_E_MACHINE,
+ 	HEADER_CLN_SIZE,
+ 	HEADER_MEMORY_RANGES,
++	HEADER_BOOT_ID,
+ 	HEADER_LAST_FEATURE,
+ 	HEADER_FEAT_BITS	= 256,
+ };
+diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
+index 4e11eabbbe6fde1b..4d9450ef5df8e9ce 100644
+--- a/tools/perf/util/session.c
++++ b/tools/perf/util/session.c
+@@ -179,6 +179,7 @@ struct perf_session *__perf_session__new(struct perf_data *data,
+ 		session->data = data;
+ 
+ 		if (perf_data__is_read(data)) {
++			session->header.env.offline = true;
+ 			ret = perf_session__open(session);
+ 			if (ret < 0)
+ 				goto out_delete;
 -- 
 2.56.1.839.g22a8290db9-goog
 
