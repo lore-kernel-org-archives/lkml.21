@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997212;
-	b=xk2ITEoc7403EFZkHvno3iDvV7ctpZikg2rcWs+/JqySRX7HcMuI7Pdj2A5HJps00KkS
-	 0qn6aXwPnSJGCEMJjnQ44DNq1zkHyZCPKq+cfqWphDqXts/6rdFn5PEQ0WSgcZkrtb0vc
-	 Zrlkuz1BYWOH3++2GGUFh/V4/sd3HyJSg0C3+sz2Cm5QJMQnp7fHhzgpl2wa9ycHToSOg
-	 4zNDlNS6yLPYoeuwOKRf3mxzmK68saIRPRW8OWb/Yv2uRGfsst4At+P7sEqKBr5SYFC6A
-	 QaYMiTjNkdaaGDNOvPZhUWTJedwcDkM6+WvaH3rrYuP7RfpkhFlxDTDEG9/mANh4EYw==
+	t=1795997263;
+	b=HRhcssdQ0ckLAMA7LOm+Mgs3oIaKh2bul4Q+UPmXMXfKK2+cmeFlmE0UygRwgnfRdgsM
+	 bhmBbZ10VzvnDUHF+gfYMSrTUU6k/cthEAds5wVVIHCve1hn+95iYpdXOKrfEdu9hD/J0
+	 i4a5nAqaQLQhYhlikwHkI8DYpC0dnL3GgLxNFm/ws3L8GrPyORGzoznCoMDsxxfIHGqp5
+	 vWCohIj0mDHP+L3GK5a4nrczHM+s2RTCh9RPJ9bvvd3kdQPa/Ns4Qy7m61PKdjXuAkSCC
+	 44we5+8O1EYz3RQrWYyvPBr9jWL+ZyLQs8ywUEH9ftUwOSs1WzweFqqE5oJNMMwaw/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
-	b=kZ1KH3VV/LbHDPSLjgzZd7GkxZDvxnk4HBkQNBC1pIMo0HoYzM3Vhu+LUkM/S5sFxAOd
-	 H7T62ZlBAJrwFavTdXxJpL/8V+OgqQK0cyU3g20yC7QVQj7IYDzwDlPCcpQxZ9ecAZTmG
-	 hiAPW9qoXuQ7B62nzL5r5xZ4luqoPRrNtdDIYsqG5TOhyXoyXJ2qrchHZCayxuSzMxMo7
-	 jp8SG3Zg3X6MGcC6cX1mIg6VtIBaeV3SSUud8ICUWFANIKvoOwt/EkxK4i5NLe8FsOEhh
-	 JkvaYpqB1kJjkkOJ45aaOOEJibgyz4orXLJC3zp+yQ3TrCL88QuCGE7QGwjjfLG+GvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997263;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wf/vqO7/aI613Z8ZYVyRG/lbsZWSuiasmgPjxLRYPJQ=;
+	b=4AkuYoOv1KiykP/qmWt5a9FtojWAVObf37baFz5HP1Gpg5+CQmprE5T6+1DCFNtcKbAv
+	 f6uP6mA129YmySXCprTD9idZGKvRONQX/asau87joocEpBoVvYGLgQAjkL7Zq0BTvPhIt
+	 k3Dt64CnIMt/Nnk/mS8MfZWxyC/Dce9y4DasPrRhq8cc59FP5xvZCduhUsby+mdfm+oCz
+	 U5mDI0UWKI/vSQdVj/9UeGaUUKnd3kN76N7SvQwmyIyTO3mjip55PCwX0ih4bF/wgokjf
+	 IdklMn3YWXqCF9lyyihG3bYm0YMsYWOWXQ4FBBw5RCQhYKb9jweOki5aeAUbCgm4U4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR7QLLp7;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgVnA2f4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CD9606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73CD9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B73606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:07:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR7QLLp7
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8253bc5a613so6243575a34.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:06:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795997211; x=1796602011; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
-        b=rR7QLLp7upvJbojv8deTjV5gmXRxZKMDWT7sZMieK4vU2f3sf3Kjg06JqijRFs04kp
-         Z705HqXaKk2J8m/XZAok315D8PVB62N+pBapo0sWMmcO23mfHw3ztDfiFLS/XqDZeOJK
-         nZeIkrKePprTANOFuQtcLqu+phlm7S5ED0P0rTsYfjKbbkC4/n3EBFVDDsQ25fAUsPTp
-         48zv67Tu8RxXc1ALIboQUKWJVg3ZjwH+kcfT4l/Gt6aI9D4tyzGJ3KQwizIbyZX//qsf
-         6AxGCMwUgxiPO8Ru94DWPspumfBfDt9chFZ0mA24JnEaouNwwoc/skRvcC7PbAtt302x
-         Zmow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795997211; x=1796602011;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
-        b=o0mAQVjshh1gsNFK8YFkjP2XSTNwcteR5GsWEjATRLbX83aZ1yK0pBCt/3oUthHVW2
-         rL2U4zctTkuQwkSUqXifZWLNnCS390UGJ+JkXH7x389uyQmKx+1btcfshh3QMq9kWO1l
-         yb0bKj4PjmENROooPOIWg3qZckePtp0Rk+BruME4JfD55m5wYnZqGvaAj0Je50xOigGY
-         nUXUQqRkYKV/+EToxGiTo4V5kexB2LCOjCX6uFPjGKM83i4hOhy3ibULktdEs8m5p1Z1
-         2zdGltJRT/QjfqZlzmL0hUnC1PfMK7Q4tf4w5ZPQId9J4twpYflEqCc5RsoMSr8qDDtx
-         jcVw==
-X-Forwarded-Encrypted: i=1; AL+hErEDMytcdM3F0PDDiWjFdKY1aN7imfTH4s9o9xsncJPXyRCECGDoC4HTFw9TODt313kMtFNgvG41+lDNJOY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8IMABCmKcTcFfrbWJ5xjHcRUCQvpQrrCXo5ka+GQivp9s41Kn
-	fk6r5EAPPNmpkeHjP/BI5RJF7MPVOPmBBkUEEBglcLn81AfOzuJGV7gJ
-X-Gm-Gg: AZFdTZflEsmw/vFJK8qFTNjUPLKmOL7yRLic8Zo8SU22JDFqO1gbgpzaDZE96XeY95+
-	tXKIJmt89fp01CFDD52QXJFAK9AL6N7AEEOlbGuRfsmnjijpE0cskw10lmJEx033s131ne4/GuC
-	ZZr202jhVLhpmRPCQPgLxNkaVSCxxgDCvAyzUtAFgnQjwcY5uvc2fSOo4m1YYivI+rRVPaUcyj8
-	uE6YAQSg3Ep0mIXBd64mT+CViPnqBYyY0r8uvR6Ff22yHxN1kDjLhGG2NSMiXZE7Sm/eh80Mibt
-	meoNkTo2zZbkNHkqx7HVsUtqPu3Jw5Sn5dOHhBtMF2AwQfduWGU7ZH+HaERIyhbsDQgM8MWOlC5
-	Nr0+sTer3c1o3q8cUrr4jxdgC9oiGg+OnMM0L8CuIudtBeldxQ/t31pPksfSZXwnPv402h2FmA0
-	3Cv3Spd3KRmZMNxDLDRR6Pd/3L8Egl/32nxf6h9La4q1AUz6TaprGPGpFfpvamqWxaIRJMIkhmn
-	1iYntmmpYZR5y/pxCQ4GuADv6YKSqgB59dRGFvpgKKdf9GOxaeDsrG3GVBDgQ6DTYtfGDWBV36y
-	X/u2e0uNe0X1wE+IWVOT4G5nDAvyvxsoYmh2+hGLglCrpJMlcdoDIb9Gj7xxc4cKP6QNS74eMJT
-	TMuq4dnUtLtKRt+jUyij/szpR+Ml/ZHGu2hFqIaH/3w2C/SXRq/PE1edS9XBohheCnwg=
-X-Received: by 2002:a05:6830:438d:b0:84e:4a6e:5ced with SMTP id 46e09a7af769-863159f0374mr34164720a34.19.1795997211363;
-        Sun, 29 Nov 2026 16:06:51 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639825528bsm6084751a34.1.2026.11.29.16.06.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:06:50 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Arthur Kiyanovski <akiyano@amazon.com>,
-	David Arinzon <darinzon@amazon.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH net] net: ena: reset the device before freeing admin queues on restore error
-Date: Mon, 30 Nov 2026 00:06:33 +0000
-Message-ID: <20261130000647.1158646-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgVnA2f4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97D71F00897
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:07:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795997262;
+	bh=wf/vqO7/aI613Z8ZYVyRG/lbsZWSuiasmgPjxLRYPJQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=SgVnA2f4gmufVvt5GWq2xL1/Yc7/SFmnYDMjj9XuGHx9QUGgY19udF8Aji2sisnI4
+	 QC5s7kwnNG9quplnML2FMngIFfvT6W/oBJ/JkDr6igTLH7O+mzrJ0uJMzNUXwQRfT9
+	 pfsiVLxc6SxOP7/Pg6V9mOX+M8JSICWnsJ5Qcbv6BRUF0jSlSyfY5Pr3MiRKCKIfeM
+	 tzYNls6zThavAUyw+4XBytOqpBIe3+2xPTJ1BFFfzDpPzix2gc1hxiN6KN5Pvj4F/9
+	 MaBMDy2vpxgel71BBdQSv3Zpz//DF2zVKndepTuVG4sz13CpkkyyOxSOfjw7v3Q99B
+	 acCmveXpU4haQ==
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c511c0e2826so1133938566b.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:07:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGl2e/8900xie14Fr71Ph1LM9CjWvOu9NbXsDB4OEWH4LryTI2i7jzC+39Y3h5xiBCVGgPC5NDcNPsetCc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ELTrpOa2lb+v3EjFGQBfyQhIn0edZOr8N+jJwps3TDvRGmOz6
+	8o1nlQsS8Xp12KeccVPUMPaO/naLYeZL6RqOy4mjJeNxb1PKGfbnkOTvKwWHDmtB6hhekD1aXlR
+	femcglrBtyYIC831ALkE3Exf1UVhT2/U=
+X-Received: by 2002:a17:907:d01:b0:c51:8f06:99c0 with SMTP id
+ a640c23a62f3a-c518f06aa3dmr1481152966b.25.1795997261347; Sun, 29 Nov 2026
+ 16:07:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,40 +59,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261129135309.80871-1-bugs@stellman-greene.com>
+In-Reply-To: <20261129135309.80871-1-bugs@stellman-greene.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 30 Nov 2026 09:07:27 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-5+dBHQRUF=k+Uir63Bkb2DE5nukHpSPt8CK48-FKC-Q@mail.gmail.com>
+X-Gm-Features: Aa3M54o8dmoiyb6khNize_avU0z-nxIqZcXWR61tF53M_yN9Y8hzxYevdfOLTz8
+Message-ID: <CAKYAXd-5+dBHQRUF=k+Uir63Bkb2DE5nukHpSPt8CK48-FKC-Q@mail.gmail.com>
+Subject: Re: [PATCH] exfat: reject cluster counts above the exFAT maximum
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The ena_restore_device() error path frees the admin queues before it
-resets the device, so the device can still write AENQ events, such as
-the keep-alive, into freed memory. Reset the device first, as
-ena_destroy_device() does.
-
-Fixes: d7703ddbd7c9 ("net: ena: fix rare bug when failed restart/resume is followed by driver removal")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-I used an LLM to help write this patch and its changelog.
-
-Compile-tested only: QEMU has no ENA device, and KASAN cannot see
-writes made by the device.
-
- drivers/net/ethernet/amazon/ena/ena_netdev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-index 560b20a5861c..5ef9c0967bb4 100644
---- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
-+++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-@@ -3370,8 +3370,8 @@ int ena_restore_device(struct ena_adapter *adapter)
- err_device_destroy:
- 	ena_com_abort_admin_commands(ena_dev);
- 	ena_com_wait_for_abort_completion(ena_dev);
--	ena_com_admin_destroy(ena_dev);
- 	ena_com_dev_reset(ena_dev, ENA_REGS_RESET_DRIVER_INVALID_STATE);
-+	ena_com_admin_destroy(ena_dev);
- 	ena_phc_destroy(adapter);
- 	ena_com_mmio_reg_read_request_destroy(ena_dev);
- err:
-
-base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
--- 
-2.56.1
-
+On Sun, Nov 29, 2026 at 10:53=E2=80=AFPM Andrew Stellman
+<bugs@stellman-greene.com> wrote:
+>
+> From: Andrew Stellman <astellman@stellman-greene.com>
+>
+> exfat_read_boot_sector() adds the two reserved clusters to the on-disk
+> ClusterCount without a range check, so a ClusterCount of 0xffffffff
+> wraps num_clusters to 1, and the FAT length check that follows uses the
+> wrapped value. With a crafted 64 MiB image, a read-only mount got as
+> far as the allocation bitmap size check, which reported a required size
+> of 536870912 bytes, before failing.
+>
+> Reject a ClusterCount above EXFAT_MAX_NUM_CLUSTER before adding the
+> reserved clusters. This changes behavior for images with a
+> ClusterCount above that limit: the mount is now rejected at boot-sector
+> validation.
+>
+> Tested in an arm64 QEMU guest with KASAN: the crafted image now fails
+> with "bogus cluster count", and an ordinary image mounts with and
+> without the patch.
+>
+> The issue was found by Claude running Quality Playbook, an LLM-driven
+> code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+> Claude Opus 5.5, and both were reviewed by me.
+>
+> Fixes: 719c1e182916 ("exfat: add super block operations")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Applied it to #dev.
+Thanks!
