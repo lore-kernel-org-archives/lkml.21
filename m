@@ -1,95 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007748;
-	b=s/eRnh/+xaGjenxAS+pTBa06Ut5G+068SMYjOixydcwB7ngSTajYHA9/AD1emdgCtdL6
-	 yxMXMB08+ZiHak+wb6QKrueYhZbB1qQuCKUU/ySXTsL4Ah5gKkQdOYBdT/nish+1rmFbT
-	 b36svQxWk8fj65XAZ3ply2FeWjTtH5mbKziexrMq4Ba6V49KdM9X7aVDh1zDt10u7y2q/
-	 Bck4qzVM3C0/mCTKxdYDP0N21596olU3m8cAVgombpnQa+O/4d1MIgutjuoapCbNzFhzp
-	 fTvHxVlL9zOBWp72TwV6UjYrerLWT7rIJ/fm4XD+9a5Ms6gVofsJj1xRQ/elVHl7vKQ==
+	t=1796007756;
+	b=vGYK7JqT2dYeXNLVOwoRRE7ANUHppN2VJnTdohGi2SvjRVq/ppfet+H83ukVMy5i8enF
+	 uaCfTG4jMkLZnc6ZNNtCX+e3JbCew6afuWU/JZQB4tT9jjPRQ9oCFNoGEiPqMX0uYbLtd
+	 89C/L/16hNvItNxY7/93/W+BJHrVJpdXAHZugUYKIvkdtH+xMJE2C+Jgt6p8GKcwqDwDJ
+	 NvVTeqhEm/cJW0EO7AGlHuSdWlPeIegkHPhssTkE7fdIwAHW8mTzkbP+y0NlvHzCfb3tO
+	 kXQPWR3Wf2Ofb5xmxxYN8norC3Hz9nF8PeYag7kNgmmme/tozW3csF7xSXO45PZSUGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007748;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N+98l3m31AxWbFOI1i3QqwS1m/mTsUt5xjHBwRZpvPw=;
-	b=qLER6zqFg4e/I/MzDtgDa7SYNhbPZc0KzYhjOU7z/KaTtf7z/GUnK4+IjVEFRkXlcUvl
-	 s3r0/2Cvc1t0gQxzQqEUhaz5GBe6CrspewIV25C80tNksT3eqBPNpQPi5sasMUFECiQpe
-	 Td08EH3Ib8Vr3TteHeIBsjTBpua07myjlakoIW7VssB0P71Row44v5QLmOfe8pWuJTQzG
-	 SBfHzwsUvS2GYNWr8GwVHv6cVYJ57hJl1YfG8Ux7xtbUhPaO9/gqaooLabdHXdVjUld5E
-	 cSmqm48am6yxoft0w+Hc4Ni3GixRdRoTlsT/HnU04dRbgFSf3yrrCRDt0FLuomj0Y0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007756;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=bYxzYNE1bvjqTgPvU/Q0Xe7526vJmREDBaeoqKne5vM=;
+	b=39TW3RuMHX6JYUywVV9OAat6OS8Lrj8KbMrNz2aOqPSWmDLYn5qrwENyoh1dedO78Rlx
+	 +Y6xxgt5LiwU0kSYdiSdiFdpCLPX8Sx4uI2fb9R4DvraYlIC/osfV/s2ItWfFbN5kocx2
+	 B+cj6nT9qC8kxvCxk1DRIPBIHp+IxhRyOBFdUJWuhH3BgLJFOtoVSw6dS/0ggT3K7T9uR
+	 Oe9Nq93Q3lTHk+aCBaZmB/7QZD4iTPkNM9xy8ql/qSAKKvPk2yXg3jesNWKG89rZplAvI
+	 KO6fzr2ibaW/rHOnL53eGEnBybxXkNB8P0XvfnPWt/rh2XZPZqSa5OPe21DmDO1lOgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GORxBI43;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=sjPeM34r;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0E2606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B0E2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CE1606A330;
+	Mon, 30 Nov 2026 03:02:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CE1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GORxBI43
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso3785575a12.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:02:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796007747; x=1796612547; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N+98l3m31AxWbFOI1i3QqwS1m/mTsUt5xjHBwRZpvPw=;
-        b=GORxBI43rp3qaWg4IMxje2lKrPLCfjFPi5GU/bF/c1fVmL2B2j+UpHPP1pzQuz67Xm
-         VhLohvFvLi4SL1QSfOSGyv2jdhDgp55y3BzIYseo5wq876w2Rz2GaJXPJmcvhsXWiSSp
-         exrjmwuC1GSj2Cjql6vDI/Q9Jm2Ckufq3gnjo4G+QbVdBK8MlRVd1DsKiWCFZTgy2uXm
-         tTv0HX1s3s/Rru42dRsO8VszNSbaqE+DzQVg3bVMlaTGNWSZyi/T7KAZEKVwLeXmirCg
-         djs4JyQ8UXG4c99BkSkXbVXWn+/SELxLSnTO8EvBeODOOmp44HUJYHPRF9W/rs2m66ZA
-         wTdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796007747; x=1796612547;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N+98l3m31AxWbFOI1i3QqwS1m/mTsUt5xjHBwRZpvPw=;
-        b=U8NXhM4eQaFayCswpM6O8BPn9/F/swVllyh2UBUBCmsmjv/6hSWVW/BD/gaaSSm26S
-         n9MdpJe+5gSNg5zk4GygIIBxjnlxmLrMmLkdmxAco+AlL/GaHAb19CIKpRm3nN2T5IK1
-         R0JSdzETEWMnmTqwWDTOlhVF9Vwsr5q4HkBThNSnjM/+guTkhdrNbfenLGSOQ2pvlAoY
-         3axHKmunnPP3XK8yUer2eT48eDhf3vipkSjAc/lv4QrXzejGgfKwGJww+xLcxJyRm5Lm
-         I7yh6kUHnxqhch41zqPvDg93swP/o1le+EDIM/kwIxJoys0Ex2N/iFzjSUFMKfHh7ABM
-         +Z9A==
-X-Forwarded-Encrypted: i=1; AL+hErHzCTFU6xzmo+a7k0DSJXlkE4HLoyWnZK4kokMLqUjzh/zHzsMXh+KOhvn+lbz2xwWbmHpUkt1YIRsizhI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Cexchv72dJ1QCLuxEPO84P4VzwZ8kCSmZrlvXC6EGBGNW7xUW
-	QTTIwuTnK+FbfO6kePINDdqZVcKCGUGempxF5llusV//wHI6itq+CfSu
-X-Gm-Gg: AZFdTZfo157Eoqwa9tA71+OLtvNcBJi5NAW6a5fMkbZvOCcnedfO7gGyhpNR69RjV20
-	hVIt/zxfAwNmJ0wokXi0dTEU06L2vfLx/0gR3pF3JSXZRCwnj6ynzOeIiW+Qd6xZ5DrGOSMuuPv
-	g82r2xqFaFvFsc5w1bPP2Ygj/IKifJUsLPFnC/LQIGqtDgRtAkcT3jRTBpmFm+iQqEoWC3XyDZy
-	VvV42ucOMVOW1oPryKv4n3pOloNODAv2u5TT5o2QFS6qzoCl9yZmNoLsRgCevCh91q2byPNbfdE
-	CMZ+hmFq/Arsk+4BvbZLjTq+DP824kMptcYc/h+Bypd+l4DW+hb7kA4aPbedi9uNqnrIXt3sT2o
-	bv5T447lN6HTEsqQHSMnYlEf0X2cxV2Cbks+jDBWQoBQ+Oi+UksnEwSAE8gNaDUsOxA6ibavzFf
-	/k02ElJQhH2aEuvIWBFRtNZUCbWi+5vTXcOpS+WbYbcwX9xgq9jGpPW8U/k8pYwthWPA26CgNr8
-	sbmmY/ND1hRyMr+Tc7pHYAgzHeEmbHnZv0nNWM+I51Ws70wznBM8zjy5ANm7gGmNoChi4mUFzsg
-	PzFuz/kw+9um6MDEY+KwhfujlRDcol2KsHzgBvSnzVTUDQ==
-X-Received: by 2002:a17:90a:e7d0:b0:3ac:929e:691 with SMTP id 98e67ed59e1d1-3b41c8d5a52mr30070755a91.17.1796007746850;
-        Sun, 29 Nov 2026 19:02:26 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b6fc28asm25012012a91.1.2026.11.29.19.02.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:02:26 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: zero up to a page that a shared mapping makes writable
-Date: Mon, 30 Nov 2026 11:02:20 +0800
-Message-ID: <20261130030220.1100209-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=sjPeM34r
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796007746;
+	bh=bYxzYNE1bvjqTgPvU/Q0Xe7526vJmREDBaeoqKne5vM=; l=8901;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=sjPeM34r9ZopPaQdJWJBK23qsAelcC/OrPFcUFVESa73SwilozQxQsjhwcpbpLpBw
+	 X8phCRsKgSegBppQN5dJQffQP5utjv2IIZWFmsrHYtS1CkHUC3BAw241L9ECLMxQ2N
+	 h74h17C97AT514FHT4UYI4OlUbCkFl5112k1FC80xmCYVavUPyvX2q/DgML9ec4MEO
+	 7jsS/yg2Zaf00Y0lvP4wRV0fpOTQJ9EGGLRg9bn5qGanX9tk7Td3NdQtRVSQ3k7NUk
+	 HH4SZrvbsmZLZ3Yg6sXLf1Fp92IOIBbO/8Q21E431mxidGEi1i1HzsjMgBVKyBvQJ5
+	 G/V1wQyXGTPbA==
+Received: from 192.168.10.46
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325282:0:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Mon, 30 Nov 2026 11:02:05 +0800 (CST)
+Received: from ex6.rt.l (192.168.10.47) by ex5.rt.l (192.168.10.46) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Mon, 30 Nov
+ 2026 11:02:05 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Mon, 30 Nov 2026 11:02:05 +0800
+From: <cy_huang@richtek.com>
+To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	<rdunlap@infradead.org>, Alexis Czezar Torreno
+	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
+	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
+	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
+	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
+	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
+	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
+	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
+	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
+	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
+Date: Mon, 30 Nov 2026 11:01:59 +0800
+Message-ID: <a38945fe8ff955a9585b273f2a5a8f0b52c001d0.1796005535.git.cy_huang@richtek.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <cover.1796005535.git.cy_huang@richtek.com>
+References: <cover.1796005535.git.cy_huang@richtek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,82 +88,284 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+From: ChiYuan Huang <cy_huang@richtek.com>
 
-A page fault that makes a page of a shared mapping writable moves the
-initialized size to the end of that page.  If the page starts past the
-initialized size, nothing zeroes the range in between, and the
-allocated tail of the cluster holding the old initialized size becomes
-readable with whatever the disk held before.  This needs clusters larger
-than a page.
+Add a PMBus driver for the Richtek RTQ2886B single-output
+synchronous buck regulator.
 
-For example, with 64K clusters, write 4K to a new file, map it 4M
-MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-through the mapping.  After msync() and a remount, [4K, 64K) reads back
-the old contents of the cluster.
+The RTQ2880B and RTQ2882B are register-compatible derivatives of
+the RTQ2886B and are supported by the same driver.
 
-Zero the gap with ntfs_extend_initialized_size() before the fault takes
-the invalidate lock, as a write past the initialized size does.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
+Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
 ---
-Tested in a VM on ntfs-next 8b42a85768e9, with all free space filled
-with a known pattern first.  The example above, bytes of old data in
-[0, 64K) after remount:
+ Documentation/hwmon/index.rst    |   1 +
+ Documentation/hwmon/rtq2886b.rst |  54 ++++++++++++++
+ MAINTAINERS                      |   8 +++
+ drivers/hwmon/pmbus/Kconfig      |  19 +++++
+ drivers/hwmon/pmbus/Makefile     |   1 +
+ drivers/hwmon/pmbus/rtq2886b.c   | 117 +++++++++++++++++++++++++++++++
+ 6 files changed, 200 insertions(+)
+ create mode 100644 Documentation/hwmon/rtq2886b.rst
+ create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
 
-                   ntfs-next  patched
-  4K clusters      0          0
-  64K clusters     61440      0
-
-The 4K written first and the bytes stored at 2M are kept in both.  A
-pwrite() of one byte at 2M instead of the store gives 0 with and without
-the patch.  Shared mappings made writable with mprotect(), the killed
-and stalled writer cases, fsx (buffered and O_DIRECT), insert/collapse
-range and the partial O_DIRECT cases give the same results with and
-without the patch.  No lockdep or KASAN reports.
-
-This only runs for a page past the initialized size.
-ntfs_file_mmap_prepare() already moves it to the end of the mapping, so
-that takes a file grown after mmap().
-
- fs/ntfs/file.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 612498b45fbb..d0da022d0860 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -993,6 +993,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
- 	struct address_space *mapping = inode->i_mapping;
- 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-+	loff_t pos;
- 	int err;
- 	vm_fault_t ret;
- 
-@@ -1011,6 +1012,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 		file_update_time(vmf->vma->vm_file);
- 	}
- 
-+	/*
-+	 * Making the page writable moves the initialized size up to its end.
-+	 * If the page starts past the initialized size, zero what lies between
-+	 * first, as a write there would, or the tail of the last initialized
-+	 * cluster becomes readable with whatever the disk held.
-+	 */
-+	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-+	if (NInoNonResident(NTFS_I(inode)) &&
-+	    pos > NTFS_I(inode)->initialized_size) {
-+		err = ntfs_extend_initialized_size(inode, pos, pos);
-+		if (err)
-+			goto out_error;
-+	}
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index 199ca79621e9..ca8f30a48695 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -240,6 +240,7 @@ Hardware Monitoring Kernel Drivers
+    q54sj108a2
+    qnap-mcu-hwmon
+    raspberrypi-hwmon
++   rtq2886b
+    sbrmi
+    sbtsi_temp
+    sch5627
+diff --git a/Documentation/hwmon/rtq2886b.rst b/Documentation/hwmon/rtq2886b.rst
+new file mode 100644
+index 000000000000..91e65e346376
+--- /dev/null
++++ b/Documentation/hwmon/rtq2886b.rst
+@@ -0,0 +1,54 @@
++.. SPDX-License-Identifier: GPL-2.0-only
 +
- 	/*
- 	 * Serialize against truncate/fallocate which hold the lock
- 	 * exclusively while invalidating pagecache and changing extents.
++====================================
++Kernel driver rtq2886b
++====================================
++
++Supported chips:
++  * Richtek RTQ2886B
++  * Richtek RTQ2882B
++  * Richtek RTQ2880B
++
++    Prefix: 'rtq2886b'
++
++    Addresses scanned: -
++
++Author: ChiYuan Huang <cy_huang@richtek.com>
++
++Description
++-----------
++
++The RTQ2886B is a single-output synchronous buck regulator with a PMBus
++interface. It exposes voltage, current, power, and temperature telemetry through
++the standard PMBus hwmon interface.
++
++The primary difference among the devices in this series is their maximum load
++current capability. The RTQ2880B, RTQ2882B, and RTQ2886B support maximum load
++currents of 20 A, 16 A, and 8 A, respectively.
++
++Sysfs entries
++-------------
++
++======================= =======================================================
++curr1_crit		Critical output current limit
++curr1_crit_alarm	Output current critical alarm
++curr1_input		Measured output current
++curr1_label		"iout1"
++
++in1_alarm		Input voltage alarm
++in1_input		Measured input voltage
++in1_label		"vin"
++
++in2_alarm		Output voltage alarm
++in2_input		Measured output voltage
++in2_label		"vout1"
++in2_rated_max           Maximum rated output voltage
++in2_rated_min           Minimum rated output voltage
++
++power1_input		Measured output power
++power1_label		"pout1"
++
++temp1_alarm             Temperature alarm
++temp1_input		Measured chip temperature
++======================= =======================================================
++
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..0bc9ee8c2b9d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24074,6 +24074,14 @@ F:	include/linux/rhashtable.h
+ F:	lib/rhashtable.c
+ F:	lib/test_rhashtable.c
+ 
++RICHTEK RTQ2886B HARDWARE MONITOR DRIVER
++M:	ChiYuan Huang <cy_huang@richtek.com>
++L:	linux-hwmon@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
++F:	Documentation/hwmon/rtq2886b.rst
++F:	drivers/hwmon/pmbus/rtq2886b.c
++
+ RICOH R5C592 MEMORYSTICK DRIVER
+ M:	Maxim Levitsky <maximlevitsky@gmail.com>
+ S:	Maintained
+diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
+index fd6641316454..876e389a7ec9 100644
+--- a/drivers/hwmon/pmbus/Kconfig
++++ b/drivers/hwmon/pmbus/Kconfig
+@@ -728,6 +728,25 @@ config SENSORS_Q54SJ108A2
+ 	  This driver can also be built as a module. If so, the module will
+ 	  be called q54sj108a2.
+ 
++config SENSORS_RTQ2886B
++	tristate "Richtek RTQ2886B"
++	help
++	  If you say yes here, you get hardware monitoring support for the
++	  Richtek RTQ2886B and compatible PMBus regulators.
++
++	  This driver can also be built as a module. If so, the module will
++	  be called rtq2886b.
++
++config SENSORS_RTQ2886B_REGULATOR
++	bool "Regulator support for Richtek RTQ2886B and compatible devices"
++	depends on SENSORS_RTQ2886B && REGULATOR
++	help
++	  If you say yes here, the driver registers a regulator device for
++	  the Richtek RTQ2886B through the PMBus regulator framework.
++
++	  This allows the regulator output to be controlled through the
++	  regulator subsystem.
++
+ config SENSORS_STEF48H28
+ 	tristate "ST STEF48H28"
+ 	help
+diff --git a/drivers/hwmon/pmbus/Makefile b/drivers/hwmon/pmbus/Makefile
+index b67ec382328e..88fbde32f212 100644
+--- a/drivers/hwmon/pmbus/Makefile
++++ b/drivers/hwmon/pmbus/Makefile
+@@ -67,6 +67,7 @@ obj-$(CONFIG_SENSORS_PLI1209BC)	+= pli1209bc.o
+ obj-$(CONFIG_SENSORS_PM6764TR)	+= pm6764tr.o
+ obj-$(CONFIG_SENSORS_PXE1610)	+= pxe1610.o
+ obj-$(CONFIG_SENSORS_Q54SJ108A2)	+= q54sj108a2.o
++obj-$(CONFIG_SENSORS_RTQ2886B)	+= rtq2886b.o
+ obj-$(CONFIG_SENSORS_STEF48H28)	+= stef48h28.o
+ obj-$(CONFIG_SENSORS_SQ24860)	+= sq24860.o
+ obj-$(CONFIG_SENSORS_STPDDC60)	+= stpddc60.o
+diff --git a/drivers/hwmon/pmbus/rtq2886b.c b/drivers/hwmon/pmbus/rtq2886b.c
+new file mode 100644
+index 000000000000..f197cbac4d97
+--- /dev/null
++++ b/drivers/hwmon/pmbus/rtq2886b.c
+@@ -0,0 +1,117 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Hardware monitoring driver for Richtek RTQ2886B
++ *
++ * Copyright (C) 2026 Richtek Technology Corp.
++ */
++
++#include <linux/errno.h>
++#include <linux/i2c.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include "pmbus.h"
++
++#define RTQ2886B_PMBUS_VOUT_MIN	0x2B
++#define RTQ2886B_ONOFF_DEFAULT	0x1E
++#define RTQ2886B_N_VOLTS	65535
++#define RTQ2886B_STEP_UV	(1000000 / 1024)
++#define RICHTEK_MFR_ID		"RT"
++#define RICHTEK_MFR_ID_LEN	(sizeof(RICHTEK_MFR_ID) - 1)
++
++#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
++static const struct regulator_desc rtq2886b_reg_desc[] = {
++	PMBUS_REGULATOR_STEP_ONE("regulator", RTQ2886B_N_VOLTS, RTQ2886B_STEP_UV, 0),
++};
++#endif
++
++static int rtq2886b_read_word_data(struct i2c_client *i2c, int page, int phase, int reg)
++{
++	switch (reg) {
++	case PMBUS_MFR_VOUT_MIN:
++		return pmbus_read_word_data(i2c, page, phase, RTQ2886B_PMBUS_VOUT_MIN);
++	case PMBUS_MFR_VOUT_MAX:
++		return pmbus_read_word_data(i2c, page, phase, PMBUS_VOUT_MAX);
++	default:
++		return -ENODATA;
++	}
++}
++
++static int rtq2886b_identify(struct i2c_client *i2c, struct pmbus_driver_info *info)
++{
++	/*
++	 * The device powers up with PMBUS_ON_OFF_CONFIG configured for
++	 * hardware control. Configure it for PMBus-controlled operation
++	 * to allow regulator output enable/disable management.
++	 */
++	return pmbus_write_byte_data(i2c, 0, PMBUS_ON_OFF_CONFIG, RTQ2886B_ONOFF_DEFAULT);
++}
++
++static const struct pmbus_driver_info rtq2886b_info = {
++	.pages = 1,
++	.format[PSC_VOLTAGE_IN] = linear,
++	.format[PSC_VOLTAGE_OUT] = linear,
++	.format[PSC_CURRENT_OUT] = linear,
++	.format[PSC_POWER] = linear,
++	.format[PSC_TEMPERATURE] = linear,
++	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_HAVE_POUT |
++		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_VOUT | PMBUS_HAVE_STATUS_IOUT |
++		   PMBUS_HAVE_STATUS_INPUT | PMBUS_HAVE_STATUS_TEMP,
++	.read_word_data = rtq2886b_read_word_data,
++	.identify = rtq2886b_identify,
++#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
++	.num_regulators = ARRAY_SIZE(rtq2886b_reg_desc),
++	.reg_desc = rtq2886b_reg_desc,
++#endif
++	.have_pmbus_revision = true,
++	.pmbus_revision = PMBUS_REV_14,
++};
++
++static int rtq2886b_probe(struct i2c_client *i2c)
++{
++	u8 buf[I2C_SMBUS_BLOCK_MAX + 1] = {};
++	struct device *dev = &i2c->dev;
++	struct pmbus_driver_info *info;
++	int ret;
++
++	ret = pmbus_read_smbus_i2c_block_data(i2c, PMBUS_MFR_ID, buf);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to read MFR_ID\n");
++
++	buf[ret] = '\0';
++
++	if (ret != RICHTEK_MFR_ID_LEN || strncmp(buf, RICHTEK_MFR_ID, RICHTEK_MFR_ID_LEN))
++		return dev_err_probe(dev, -ENODEV, "Expected MFR_ID 'RT', got %s\n", buf);
++
++	info = devm_kmemdup(dev, &rtq2886b_info, sizeof(*info), GFP_KERNEL);
++	if (!info)
++		return -ENOMEM;
++
++	return pmbus_do_probe(i2c, info);
++}
++
++static const struct i2c_device_id rtq2886b_id[] = {
++	{ "rtq2886b" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, rtq2886b_id);
++
++static const struct of_device_id rtq2886b_of_match[] = {
++	{ .compatible = "richtek,rtq2886b" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, rtq2886b_of_match);
++
++static struct i2c_driver rtq2886b_driver = {
++	.driver = {
++		.name = "rtq2886b",
++		.of_match_table = rtq2886b_of_match,
++	},
++	.probe = rtq2886b_probe,
++	.id_table = rtq2886b_id,
++};
++module_i2c_driver(rtq2886b_driver);
++
++MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
++MODULE_DESCRIPTION("PMBus driver for Richtek RTQ2886B");
++MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("PMBUS");
 -- 
 2.43.0
 
