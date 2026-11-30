@@ -1,58 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056326;
-	b=HIPvUe/Nxi7Z/6Dv7NtpWGwxS2sh8RzM6phdvkGDYZuAxZbDxlanwDcgL+qgXDRcgl/f
-	 CCJDb+dHzwJVYIIYzief+xe3h2mWTxy2fvP57HTcIGH+J2zMTaq3BmnAsPaDgZHL2l+ur
-	 z9a1sSZPwX1H/ib3JR/UUnrQvDPVVOzpDwR0wJtGlxXAOjUVgF/h3CSJhzZRsuOfH2fKH
-	 U20pDjbmuNJjf/nVFJGmjjHt4MppKjSUkWjGYd3WoYsOrISZePJVvWjWGmaCl+AiqxSS/
-	 /YnOwKZM7nLlVUWNVUMTD8h9HCSfLJKiuqP5+1Ge3V2xw5PI7AWrRxVYcv31fW1eQ3g==
+	t=1796056376;
+	b=YRD+hlegLIcu7LTHiRi13gTVACaUNri9rzG95erHq8ow4u4IrXIIRpW4J695CPnAk6EA
+	 rdD6Jv5uooIwgb+n/yXAbOqjEDbtWsvQj8lmevBBWvJzDL4jNBAdu815Xii+0Jaqd2aIF
+	 LJ2WIqZaVJFc0/W/qxoBXb++6i8elp6a7s+7gOoWUQKMnS2niR9HemNtiOP67t0vD7lFY
+	 RTwdjUrB303elr48gD0ECQv86Hesdj2ojAnUb+K6sy4SMXbkEnLVpqqzXsfLTxE55mJSw
+	 LYfW8PVeBqUvWzq/dqFMrpS5ErwpITZPbeZeCOWZWUx19MId+ZdK9RlpyCKA4GA2dTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056326;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=W7itOX9u9x6sqnn3B+P0bH8qmSwhrxhyQLcWecgC02I=;
-	b=TS+au9g/T+9TO0dEbWi49MXjOtz/ZmxFu8JcypE1qk1BDkpNIewOT/lzte7Br8XFO9B6
-	 AXz0F73qBkClu+9riecHdyMNg2KlkSkFhfmnKSg35ZCScYXEAAjs//oCzad99B3cQQVeP
-	 WpCiz8IFRc1BofJvpfSmJ0lmZtCe7vByzyZ1YRxaYeCNhzzDNJRKG05Hh+HJrv5g0uRWg
-	 FOvCwPyNWLVJUBnzbaGMzZQlXRJFQk8eBuQEG0ERO5U1S2AfNUcGgpVMlXKNSvav1ignd
-	 KQeNaf/gUFTbmxwqdTZoJFN2FFx9MxYxeyOHvMzB20RNs2OHBVSbvM6chTdBHlHrflA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056376;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=PBmYLbV+XT1rBUQpcyRq3uxJUPWDGLEtH2Oub3+kmRs=;
+	b=yPvNIk92zb3dwN1wfP+VEpgX14+uudVAtAvm9LPU6gkjdszHmci+r5Ygh/Z3hVy6ZvJu
+	 BV11hOgQpwPpEL2l15yGxKwJ8381Y0QQuvTLKfp3CCdVT7mBRbDcMfeh64B9fX714mPvF
+	 vzo3I5RxB8ySzj/xAb3MFO6nVGVYC1D9Y8fcHjzIJpWClzHq53w4eFSajerBFjkHNkFSG
+	 NCHMKKxoY77MjBzSqTLx1PnUsKSsN9DFyh9vopB35+Ax6deCXHOoFKPVSbLWoQXCGfWNQ
+	 f8lS+ucr8bQsNsQGzkEOwecIyvYf6CgKw6wj+PxhdPM5gdry2xR7wd//f1NFaywEpNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kkaAWrME;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Fm/XQX1S";
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FDE606A33D;
-	Mon, 30 Nov 2026 16:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1FDE606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7EC606A320;
+	Mon, 30 Nov 2026 16:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7EC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kkaAWrME
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EE0D0C2AC6A;
-	Mon, 30 Nov 2026 16:32:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C50BA6007C;
-	Mon, 30 Nov 2026 16:32:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EEB4F11EA04AF;
-	Mon, 30 Nov 2026 17:31:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796056322; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=W7itOX9u9x6sqnn3B+P0bH8qmSwhrxhyQLcWecgC02I=;
-	b=kkaAWrMEGB62vHKJVkurCfeAhyWqTGRctjE4VhlY4TNY6KELUTVrJssfFVLiPEt/lvMWnW
-	LWpuHrhhcX7dRZbu7uzQffgelctsJBqBawJQBziqFYwlrUwCErxqHXkGFL9p6HZlRobXvH
-	230xbY9Gai0VqhOUY9/Ru/izs3soa4TlvbJ7aXrv+eoqbc2jCweOM52wQy+6Dkt2De6ITt
-	dStT2JHik0bT/uMQLMa2IXICcwQXuVfDy6YA+4xkP1yzvOvoyTq/2a+KuGzWFTolc/oJVh
-	J6ZgGugD3LtkNR9CIS1bDOlGKgyY/HAqVJ6dQiDiqYS+iojlO143VE7JSbcP8g==
-Message-ID: <b362e981-01ed-4b1b-b561-76306fde3094@bootlin.com>
-Date: Mon, 30 Nov 2026 17:31:55 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fm/XQX1S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796056376; x=1827592376;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=PBmYLbV+XT1rBUQpcyRq3uxJUPWDGLEtH2Oub3+kmRs=;
+  b=Fm/XQX1SR3tbNqp5wPnBbez8scQ4fuOOQPzjqALw2dOqUBP7KhYn1hZ2
+   /mCXG/nYvV1TIOom/0I69KK4ZKUq77aJw0cGoS9zGciDBG8UIWVvc2Rsu
+   jzuK1HuixaRmeVVePqqFg7OyiMB6R6dwvkrfNQz+McoLZ5DVp30ciJR/V
+   qPYtwHyo6eu5kRO6BEL7DNbpIC7lQlTsqyHHDX/kPyk5Wncyt9GL6K2cP
+   orU9+RCFyQEFnBnpSHBuRZO/229dn9z4L2ALgCa4GzWol5H203ryD1vPk
+   hjc3TytAWmuvv4SzVoP3fPME8OE6fUXOefS8dEqweI47wpTLXxN2DtLpe
+   g==;
+X-CSE-ConnectionGUID: XIPtSDAXSuqvk01e/ZJxWg==
+X-CSE-MsgGUID: 6uDbHNo0SES7/HsVR0N9jQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4777133"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4777133"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:32:55 -0800
+X-CSE-ConnectionGUID: 4lxTcy2VSlCaeSSN8XSWNQ==
+X-CSE-MsgGUID: uweVMIGlQa2LhmJh67tJFA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="12964140"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa004.fm.intel.com with ESMTP; 30 Nov 2026 08:32:52 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xY4J7-00000001b9F-16zl;
+	Mon, 30 Nov 2026 16:32:49 +0000
+Date: Tue, 1 Dec 2026 00:32:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Edward Adam Davis <eadavis@sina.com>,
+	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
+Cc: oe-kbuild-all@lists.linux.dev, djwong@kernel.org, jack@suse.cz,
+	krisman@kernel.org, linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com, tytso@mit.edu
+Subject: Re: [PATCH] ext4: Add validity checks for the casefold feature
+Message-ID: <20261201001916.FMgZboPW-lkp@intel.com>
+References: <20261130110526.116017-1-eadavis@sina.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,500 +85,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v6 2/2] net: pse-pd: add LED trigger support via
- notification path
-To: Carlo Szelinsky <github@szelinsky.de>,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Jonas Jelonek <jelonek.jonas@gmail.com>,
- Ross Cawston <ross@r-sc.ca>, netdev@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261128121525.3909836-1-github@szelinsky.de>
- <20261128121525.3909836-3-github@szelinsky.de>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261128121525.3909836-3-github@szelinsky.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130110526.116017-1-eadavis@sina.com>
+
+Hi Edward,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on tytso-ext4/dev]
+[also build test ERROR on linus/master v7.4-rc5 next-20261127]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Edward-Adam-Davis/ext4-Add-validity-checks-for-the-casefold-feature/20261130-190526
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
+patch link:    https://lore.kernel.org/r/20261130110526.116017-1-eadavis%40sina.com
+patch subject: [PATCH] ext4: Add validity checks for the casefold feature
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261201/20261201001916.FMgZboPW-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201001916.FMgZboPW-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201001916.FMgZboPW-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   fs/ext4/ioctl.c: In function 'ext4_validate_tune_sb_params':
+>> fs/ext4/ioctl.c:1470:25: error: 'struct super_block' has no member named 's_encoding'
+    1470 |                      !sb->s_encoding))
+         |                         ^~
 
 
+vim +1470 fs/ext4/ioctl.c
 
-On 11/28/26 13:15, Carlo Szelinsky wrote:
-> Add two LED triggers per PI, "delivering" and "enabled", so a board
-> can show the PoE state of each port on its LEDs.
-> 
-> The core updates the triggers when the IRQ or poll path reports an
-> event, when a PI is enabled or disabled through its regulator, for
-> example from ethtool, and when the core itself switches a PI on or off
-> to share the power budget. "enabled" shows the admin state as ethtool
-> reports it, also under software power control, where the hardware
-> stays off until a PD is detected.
-> 
-> "delivering" changes when a PD is plugged in or removed, and only an
-> IRQ or the poll helper reports that. So the core registers it only
-> for a controller with one of them. For a driver that calls
-> devm_pse_irq_helper() after registering, the helper adds it.
-> 
-> Reading the PI state can be slow, pd692x0 for example waits 30 ms per
-> command. So the core reads a state only while an LED uses its
-> trigger. It counts the bound LEDs in the .activate and .deactivate
-> callbacks. When an LED is bound, at registration or later from sysfs,
-> .activate also reads the state of that trigger and shows it.
-> 
-> The triggers are registered before the PI regulators. So a consumer
-> that enables a regulator right away finds the triggers ready, and
-> devres removes the triggers only after the regulators are gone. A
-> "delivering" trigger that the IRQ helper added goes away before the
-> IRQ. Once no LED is bound to it, the core no longer touches it.
-> 
-> The triggers are per PI, as phy_led_triggers.c does it per PHY, so a
-> board can bind a port LED with linux,default-trigger alone. One
-> trigger with a per-LED port setting, like ledtrig-netdev, can be added
-> later if the number of triggers becomes a problem.
-
-Human readable commit message please.
-
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
-> ---
->   drivers/net/pse-pd/pse_core.c | 307 ++++++++++++++++++++++++++++++++++
->   include/linux/pse-pd/pse.h    |   4 +
->   2 files changed, 311 insertions(+)
-> 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index 2fb10f5d8f8e..0e8584567042 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-> @@ -8,6 +8,7 @@
->   #include <linux/device.h>
->   #include <linux/ethtool.h>
->   #include <linux/ethtool_netlink.h>
-> +#include <linux/leds.h>
->   #include <linux/of.h>
->   #include <linux/phy.h>
->   #include <linux/pse-pd/pse.h>
-> @@ -350,6 +351,7 @@ pse_pi_is_admin_enable_pending(struct pse_controller_dev *pcdev, int id)
->   static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
->   					     int id,
->   					     struct netlink_ext_ack *extack);
-> +static void pse_led_update(struct pse_controller_dev *pcdev, int id);
->   
->   /**
->    * pse_pw_d_retry_power_delivery - Retry power delivery for pending ports in a
-> @@ -387,6 +389,9 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
->   		ret = _pse_pi_delivery_power_sw_pw_ctrl(pcdev, i, &extack);
->   		if (ret == -ERANGE)
->   			prio_max = pcdev->pi[i].prio;
-> +		/* The core switched this PI on without an event for it */
-> +		if (!ret)
-> +			pse_led_update(pcdev, i);
->   	}
->   }
->   
-> @@ -501,6 +506,7 @@ static int pse_disable_pi_pol(struct pse_controller_dev *pcdev, int id)
->   	ret = _pse_pi_disable(pcdev, id);
->   	if (ret)
->   		notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
-> +	pse_led_update(pcdev, id);
->   
->   	ntf.notifs = notifs;
->   	ntf.id = id;
-> @@ -678,6 +684,287 @@ static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
->   	return 0;
->   }
->   
-> +/**
-> + * struct pse_pi_led_triggers - LED triggers of a PSE PI
-> + *
-> + * @delivering: LED trigger for the power delivering state
-> + * @enabled: LED trigger for the admin enabled state
-> + * @pcdev: the PSE controller of the PI
-> + * @id: PI index
-> + * @nr_delivering: number of LEDs bound to @delivering
-> + * @nr_enabled: number of LEDs bound to @enabled
-> + * @last_delivering: last delivering state, for change detection
-> + * @last_enabled: last enabled state, for change detection
-> + *
-> + * @nr_delivering and @nr_enabled are changed under pcdev->lock.
-> + */
-> +struct pse_pi_led_triggers {
-> +	struct led_trigger delivering;
-> +	struct led_trigger enabled;
-> +	struct pse_controller_dev *pcdev;
-> +	int id;
-> +	unsigned int nr_delivering;
-> +	unsigned int nr_enabled;
-> +	bool last_delivering;
-> +	bool last_enabled;
-> +};
-> +
-> +#if IS_ENABLED(CONFIG_LEDS_TRIGGERS)
-> +/**
-> + * pse_pi_get_states - Read the delivering and enabled state of a PI
-> + * @pcdev: PSE controller device
-> + * @id: PI index
-> + * @delivering: out, true if the PI delivers power. NULL to not read it.
-> + * @enabled: out, true if the PI is admin enabled, as ethtool reports it.
-> + *	     NULL to not read it.
-> + *
-> + * Reading a state can be slow, so read only the ones asked for.
-> + *
-> + * Return: 0 on success, negative errno on failure.
-> + */
-> +static int pse_pi_get_states(struct pse_controller_dev *pcdev, int id,
-> +			     bool *delivering, bool *enabled)
-> +{
-> +	struct pse_admin_state admin_state = {};
-> +	struct pse_pw_status pw_status = {};
-> +	int ret;
-> +
-> +	lockdep_assert_held(&pcdev->lock);
-> +
-> +	if (delivering) {
-> +		ret = pcdev->ops->pi_get_pw_status(pcdev, id, &pw_status);
-> +		if (ret)
-> +			return ret;
-> +
-> +		*delivering = pw_status.c33_pw_status ==
-> +			      ETHTOOL_C33_PSE_PW_D_STATUS_DELIVERING ||
-> +			      pw_status.podl_pw_status ==
-> +			      ETHTOOL_PODL_PSE_PW_D_STATUS_DELIVERING;
-> +	}
-> +
-> +	if (!enabled)
-> +		return 0;
-> +
-> +	/* Under software power control, the hardware is off until a PD
-> +	 * is detected, so use the admin state the core keeps.
-> +	 */
-> +	if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[id].pw_d)) {
-> +		*enabled = pcdev->pi[id].admin_state_enabled;
-> +		return 0;
-> +	}
-> +
-> +	ret = pcdev->ops->pi_get_admin_state(pcdev, id, &admin_state);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*enabled = admin_state.c33_admin_state ==
-> +		   ETHTOOL_C33_PSE_ADMIN_STATE_ENABLED ||
-> +		   admin_state.podl_admin_state ==
-> +		   ETHTOOL_PODL_PSE_ADMIN_STATE_ENABLED;
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * pse_led_update - Update the LED triggers of a PI
-> + * @pcdev: PSE controller device
-> + * @id: PI index
-> + *
-> + * Reads the PI state and fires the triggers whose state changed. Reading
-> + * the state can be slow, so do nothing while no LED uses the triggers:
-> + * pse_led_activate() reads it when an LED is bound.
-> + */
-> +static void pse_led_update(struct pse_controller_dev *pcdev, int id)
-> +{
-> +	struct pse_pi_led_triggers *trigs;
-> +	bool delivering = false, enabled = false;
-> +
-> +	lockdep_assert_held(&pcdev->lock);
-> +
-> +	if (!pcdev->pi_led_trigs)
-> +		return;
-> +
-> +	trigs = &pcdev->pi_led_trigs[id];
-> +	/* No LED bound. This also covers a PI that is not described and
-> +	 * a trigger that is not registered.
-> +	 */
-> +	if (!trigs->nr_delivering && !trigs->nr_enabled)
-> +		return;
-> +
-> +	if (pse_pi_get_states(pcdev, id,
-> +			      trigs->nr_delivering ? &delivering : NULL,
-> +			      trigs->nr_enabled ? &enabled : NULL))
-> +		return;
-> +
-> +	if (trigs->nr_delivering && trigs->last_delivering != delivering) {
-> +		trigs->last_delivering = delivering;
-> +		led_trigger_event(&trigs->delivering,
-> +				  delivering ? LED_FULL : LED_OFF);
-> +	}
-> +
-> +	if (trigs->nr_enabled && trigs->last_enabled != enabled) {
-> +		trigs->last_enabled = enabled;
-> +		led_trigger_event(&trigs->enabled,
-> +				  enabled ? LED_FULL : LED_OFF);
-> +	}
-> +}
-> +
-> +/* An LED was bound to @trig, at registration or later from sysfs. Read
-> + * its state, as pse_led_update() skips a trigger while no LED is bound
-> + * to it. Only touch @trig: the other trigger may not be registered.
-> + */
-> +static void pse_led_activate(struct pse_pi_led_triggers *trigs,
-> +			     struct led_trigger *trig, unsigned int *nr,
-> +			     bool *last, struct led_classdev *led_cdev)
-> +{
-> +	bool is_delivering = trig == &trigs->delivering;
-> +	struct pse_controller_dev *pcdev = trigs->pcdev;
-> +	bool state;
-> +
-> +	mutex_lock(&pcdev->lock);
-> +	(*nr)++;
-> +	if (!pse_pi_get_states(pcdev, trigs->id,
-> +			       is_delivering ? &state : NULL,
-> +			       is_delivering ? NULL : &state)) {
-> +		if (*last != state) {
-> +			*last = state;
-> +			led_trigger_event(trig, state ? LED_FULL : LED_OFF);
-> +		}
-> +	}
-> +	led_set_brightness(led_cdev, *last ? LED_FULL : LED_OFF);
-> +	mutex_unlock(&pcdev->lock);
-> +}
-> +
-> +static int pse_led_delivering_activate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     delivering);
-> +
-> +	pse_led_activate(trigs, &trigs->delivering, &trigs->nr_delivering,
-> +			 &trigs->last_delivering, led_cdev);
-> +	return 0;
-> +}
-> +
-> +static void pse_led_delivering_deactivate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     delivering);
-> +
-> +	mutex_lock(&trigs->pcdev->lock);
-> +	trigs->nr_delivering--;
-> +	mutex_unlock(&trigs->pcdev->lock);
-> +}
-> +
-> +static int pse_led_enabled_activate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     enabled);
-> +
-> +	pse_led_activate(trigs, &trigs->enabled, &trigs->nr_enabled,
-> +			 &trigs->last_enabled, led_cdev);
-> +	return 0;
-> +}
-> +
-> +static void pse_led_enabled_deactivate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     enabled);
-> +
-> +	mutex_lock(&trigs->pcdev->lock);
-> +	trigs->nr_enabled--;
-> +	mutex_unlock(&trigs->pcdev->lock);
-> +}
-> +
-> +/* "delivering" follows the PD, which only an event source reports. */
-> +static int pse_led_delivering_register(struct pse_controller_dev *pcdev)
-> +{
-> +	struct device *dev = pcdev->dev;
-> +	int i, ret;
-> +
-> +	for (i = 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs = &pcdev->pi_led_trigs[i];
-> +
-> +		/* Skip PIs not described in device tree */
-> +		if (!trigs->pcdev)
-> +			continue;
-> +
-> +		trigs->delivering.name = devm_kasprintf(dev, GFP_KERNEL,
-> +							"pse-%s:port%d:delivering",
-> +							dev_name(dev), i);
-> +		if (!trigs->delivering.name)
-> +			return -ENOMEM;
-> +		trigs->delivering.activate = pse_led_delivering_activate;
-> +		trigs->delivering.deactivate = pse_led_delivering_deactivate;
-> +
-> +		ret = devm_led_trigger_register(dev, &trigs->delivering);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int pse_led_triggers_register(struct pse_controller_dev *pcdev)
-> +{
-> +	struct device *dev = pcdev->dev;
-> +	const char *dev_id;
-> +	int i, ret;
-> +
-> +	dev_id = dev_name(dev);
-> +
-> +	pcdev->pi_led_trigs = devm_kzalloc_objs(dev, *pcdev->pi_led_trigs,
-> +						pcdev->nr_lines);
-> +	if (!pcdev->pi_led_trigs)
-> +		return -ENOMEM;
-> +
-> +	for (i = 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs = &pcdev->pi_led_trigs[i];
-> +
-> +		/* Skip PIs not described in device tree */
-> +		if (!pcdev->no_of_pse_pi && !pcdev->pi[i].np)
-> +			continue;
-> +
-> +		trigs->pcdev = pcdev;
-> +		trigs->id = i;
-> +
-> +		trigs->enabled.name = devm_kasprintf(dev, GFP_KERNEL,
-> +						     "pse-%s:port%d:enabled",
-> +						     dev_id, i);
-> +		if (!trigs->enabled.name)
-> +			return -ENOMEM;
-> +		trigs->enabled.activate = pse_led_enabled_activate;
-> +		trigs->enabled.deactivate = pse_led_enabled_deactivate;
-> +
-> +		ret = devm_led_trigger_register(dev, &trigs->enabled);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	/* A driver that sets up its IRQ after registering gets "delivering"
-> +	 * from devm_pse_irq_helper().
-> +	 */
-> +	if (pcdev->irq || pcdev->polling)
-> +		return pse_led_delivering_register(pcdev);
-
-I don't get why you separate the registration of the two led triggers.
-What is the reason for that?
-
-> +	return 0;
-> +}
-> +#else
-> +static inline void pse_led_update(struct pse_controller_dev *pcdev, int id) {}
-
-Please no inline in C files. Let the compiler decide.
-
-> +static int pse_led_triggers_register(struct pse_controller_dev *pcdev)
-> +{
-> +	return 0;
-> +}
-> +
-> +static int pse_led_delivering_register(struct pse_controller_dev *pcdev)
-> +{
-> +	return 0;
-> +}
-> +#endif /* CONFIG_LEDS_TRIGGERS */
-> +
->   static int pse_pi_enable(struct regulator_dev *rdev)
->   {
->   	struct pse_controller_dev *pcdev = rdev_get_drvdata(rdev);
-> @@ -708,6 +995,7 @@ static int pse_pi_enable(struct regulator_dev *rdev)
->   			pcdev->pi[id].admin_state_enabled = 1;
->   			ret = 0;
->   		}
-> +		pse_led_update(pcdev, id);
->   		mutex_unlock(&pcdev->lock);
->   		return ret;
->   	}
-> @@ -715,6 +1003,7 @@ static int pse_pi_enable(struct regulator_dev *rdev)
->   	ret = ops->pi_enable(pcdev, id);
->   	if (!ret)
->   		pcdev->pi[id].admin_state_enabled = 1;
-> +	pse_led_update(pcdev, id);
->   	mutex_unlock(&pcdev->lock);
->   
->   	return ret;
-> @@ -732,6 +1021,7 @@ static int pse_pi_disable(struct regulator_dev *rdev)
->   	ret = _pse_pi_disable(pcdev, id);
->   	if (!ret)
->   		pi->admin_state_enabled = 0;
-> +	pse_led_update(pcdev, id);
->   
->   	mutex_unlock(&pcdev->lock);
->   	return 0;
-> @@ -1153,6 +1443,14 @@ int pse_controller_register(struct pse_controller_dev *pcdev)
->   			goto free_kfifo;
->   	}
->   
-> +	/* Register the LED triggers before the regulators: a consumer can
-> +	 * enable a regulator as soon as it exists, which updates the LEDs.
-> +	 * devres then also removes the triggers only after the regulators.
-> +	 */
-> +	ret = pse_led_triggers_register(pcdev);
-> +	if (ret)
-> +		goto free_kfifo;
-> +
->   	/* Each regulator name len is pcdev dev name + 7 char +
->   	 * int max digit number (10) + 1
->   	 */
-> @@ -1386,6 +1684,9 @@ static void pse_handle_events(struct pse_controller_dev *pcdev,
->   				notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
->   		}
->   
-> +		/* After pse_set_config_isr(), which can switch the PI */
-> +		pse_led_update(pcdev, i);
-> +
->   		dev_dbg(pcdev->dev,
->   			"Sending PSE notification EVT 0x%lx\n", notifs);
->   
-> @@ -1524,6 +1825,12 @@ int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
->   		return ret;
->   	}
->   
-> +	/* The controller is already registered, so add the "delivering"
-> +	 * LED triggers now. See pse_led_triggers_register().
-> +	 */
-> +	if (pcdev->pi_led_trigs)
-> +		return pse_led_delivering_register(pcdev);
-> +
->   	return 0;
->   }
->   EXPORT_SYMBOL_GPL(devm_pse_irq_helper);
-> diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
-> index e40ed754dbdb..c7253332ec48 100644
-> --- a/include/linux/pse-pd/pse.h
-> +++ b/include/linux/pse-pd/pse.h
-> @@ -12,6 +12,8 @@
->   #include <uapi/linux/ethtool_netlink_generated.h>
->   #include <linux/regulator/driver.h>
->   
-> +struct pse_pi_led_triggers;
-> +
->   /* Maximum current in uA according to IEEE 802.3-2022 Table 145-1 */
->   #define MAX_PI_CURRENT 1920000
->   /* Maximum power in mW according to IEEE 802.3-2022 Table 145-16 */
-> @@ -312,6 +314,7 @@ struct pse_ntf {
->    * @ntf_fifo_lock: protect @ntf_fifo writer
->    * @unregistering: set under @lock when unregistering starts; the PSE
->    *		   core switches no PI on after that
-> + * @pi_led_trigs: per-PI LED trigger state array
->    */
->   struct pse_controller_dev {
->   	const struct pse_controller_ops *ops;
-> @@ -339,6 +342,7 @@ struct pse_controller_dev {
->   	DECLARE_KFIFO_PTR(ntf_fifo, struct pse_ntf);
->   	spinlock_t ntf_fifo_lock; /* Protect @ntf_fifo writer */
->   	bool unregistering;
-> +	struct pse_pi_led_triggers *pi_led_trigs;
-
-There is one led trigger per PI isn't it? So why do you put it here 
-instead of in the pse_pi structure?
-
->   };
->   
->   /**
+  1404	
+  1405	static int ext4_validate_tune_sb_params(struct super_block *sb,
+  1406						struct ext4_tune_sb_params *params)
+  1407	{
+  1408		struct ext4_sb_info *sbi = EXT4_SB(sb);
+  1409		struct ext4_super_block *es = sbi->s_es;
+  1410		int enabling_casefold = 0;
+  1411	
+  1412		if (strnlen(params->mount_opts, sizeof(params->mount_opts)) ==
+  1413		    sizeof(params->mount_opts))
+  1414			return -E2BIG;
+  1415	
+  1416		if ((params->set_flags & ~TUNE_OPS_SUPPORTED) != 0)
+  1417			return -EOPNOTSUPP;
+  1418	
+  1419		if ((params->set_flags & EXT4_TUNE_FL_ERRORS_BEHAVIOR) &&
+  1420		    (params->errors_behavior > EXT4_ERRORS_PANIC))
+  1421			return -EINVAL;
+  1422	
+  1423		if ((params->set_flags & EXT4_TUNE_FL_RESERVED_BLOCKS) &&
+  1424		    (params->reserved_blocks > ext4_blocks_count(sbi->s_es) / 2))
+  1425			return -EINVAL;
+  1426		if ((params->set_flags & EXT4_TUNE_FL_DEF_HASH_ALG) &&
+  1427		    ((params->def_hash_alg > DX_HASH_LAST) ||
+  1428		     (params->def_hash_alg == DX_HASH_SIPHASH)))
+  1429			return -EINVAL;
+  1430		if ((params->set_flags & EXT4_TUNE_FL_FEATURES) &&
+  1431		    (params->set_flags & EXT4_TUNE_FL_EDIT_FEATURES))
+  1432			return -EINVAL;
+  1433	
+  1434		if (params->set_flags & EXT4_TUNE_FL_FEATURES) {
+  1435			params->set_feature_compat_mask =
+  1436				params->feature_compat &
+  1437				~le32_to_cpu(es->s_feature_compat);
+  1438			params->set_feature_incompat_mask =
+  1439				params->feature_incompat &
+  1440				~le32_to_cpu(es->s_feature_incompat);
+  1441			params->set_feature_ro_compat_mask =
+  1442				params->feature_ro_compat &
+  1443				~le32_to_cpu(es->s_feature_ro_compat);
+  1444			params->clear_feature_compat_mask =
+  1445				~params->feature_compat &
+  1446				le32_to_cpu(es->s_feature_compat);
+  1447			params->clear_feature_incompat_mask =
+  1448				~params->feature_incompat &
+  1449				le32_to_cpu(es->s_feature_incompat);
+  1450			params->clear_feature_ro_compat_mask =
+  1451				~params->feature_ro_compat &
+  1452				le32_to_cpu(es->s_feature_ro_compat);
+  1453			params->set_flags |= EXT4_TUNE_FL_EDIT_FEATURES;
+  1454		}
+  1455		if (params->set_flags & EXT4_TUNE_FL_EDIT_FEATURES) {
+  1456			if ((params->set_feature_compat_mask &
+  1457			     ~EXT4_TUNE_SET_COMPAT_SUPP) ||
+  1458			    (params->set_feature_incompat_mask &
+  1459			     ~EXT4_TUNE_SET_INCOMPAT_SUPP) ||
+  1460			    (params->set_feature_ro_compat_mask &
+  1461			     ~EXT4_TUNE_SET_RO_COMPAT_SUPP) ||
+  1462			    (params->clear_feature_compat_mask &
+  1463			     ~EXT4_TUNE_CLEAR_COMPAT_SUPP) ||
+  1464			    (params->clear_feature_incompat_mask &
+  1465			     ~EXT4_TUNE_CLEAR_INCOMPAT_SUPP) ||
+  1466			    (params->clear_feature_ro_compat_mask &
+  1467			     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP) ||
+  1468			    (params->set_feature_incompat_mask &
+  1469			     EXT4_FEATURE_INCOMPAT_CASEFOLD &&
+> 1470			     !sb->s_encoding))
+  1471				return -EOPNOTSUPP;
+  1472	
+  1473			/*
+  1474			 * Filter out the features that are already set from
+  1475			 * the set_mask.
+  1476			 */
+  1477			params->set_feature_compat_mask &=
+  1478				~le32_to_cpu(es->s_feature_compat);
+  1479			params->set_feature_incompat_mask &=
+  1480				~le32_to_cpu(es->s_feature_incompat);
+  1481			params->set_feature_ro_compat_mask &=
+  1482				~le32_to_cpu(es->s_feature_ro_compat);
+  1483			if (params->set_feature_incompat_mask &
+  1484			    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
+  1485				enabling_casefold = 1;
+  1486				if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
+  1487					params->encoding = EXT4_ENC_UTF8_12_1;
+  1488					params->set_flags |= EXT4_TUNE_FL_ENCODING;
+  1489				}
+  1490				if (!(params->set_flags &
+  1491				      EXT4_TUNE_FL_ENCODING_FLAGS)) {
+  1492					params->encoding_flags = 0;
+  1493					params->set_flags |=
+  1494						EXT4_TUNE_FL_ENCODING_FLAGS;
+  1495				}
+  1496			}
+  1497			if (params->set_feature_compat_mask &
+  1498			    EXT4_FEATURE_COMPAT_DIR_INDEX) {
+  1499				uuid_t uu;
+  1500	
+  1501				memcpy(&uu, sbi->s_hash_seed, UUID_SIZE);
+  1502				if (uuid_is_null(&uu))
+  1503					generate_random_uuid((char *)&sbi->s_hash_seed);
+  1504				if (params->set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
+  1505					sbi->s_def_hash_version = params->def_hash_alg;
+  1506				else if (sbi->s_def_hash_version == 0)
+  1507					sbi->s_def_hash_version = DX_HASH_HALF_MD4;
+  1508				if (!(es->s_flags &
+  1509				      cpu_to_le32(EXT2_FLAGS_UNSIGNED_HASH)) &&
+  1510				    !(es->s_flags &
+  1511				      cpu_to_le32(EXT2_FLAGS_SIGNED_HASH))) {
+  1512	#ifdef __CHAR_UNSIGNED__
+  1513					sbi->s_hash_unsigned = 3;
+  1514	#else
+  1515					sbi->s_hash_unsigned = 0;
+  1516	#endif
+  1517				}
+  1518			}
+  1519		}
+  1520		if (params->set_flags & EXT4_TUNE_FL_ENCODING) {
+  1521			if (!enabling_casefold)
+  1522				return -EINVAL;
+  1523			if (params->encoding == 0)
+  1524				params->encoding = EXT4_ENC_UTF8_12_1;
+  1525			else if (params->encoding != EXT4_ENC_UTF8_12_1)
+  1526				return -EINVAL;
+  1527		}
+  1528		if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS) {
+  1529			if (!enabling_casefold)
+  1530				return -EINVAL;
+  1531			if (params->encoding_flags & ~SB_ENC_SUPP_MASK)
+  1532				return -EINVAL;
+  1533		}
+  1534	
+  1535		return 0;
+  1536	}
+  1537	
 
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
