@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020600;
-	b=NRtgMIjwCz2c8B7zekKJax0VcnimQ8GkhxWY73HzQYis+VNVcFEu0So4L91MA80JHlyY
-	 IL4zarD0YsC/V9S7VsO94q9uDrYSaBYyqdRHS8fPsoEa+U8EskM+IL7pJ0Oipmb7lxQo9
-	 vYUYjx6vrL6Oqh/OLmnUdM4e0+ze/qW70GCUP26UTfZgZJY7xY79mOPhtMVQcvhuEf02A
-	 17o4kglxb1AZ1hUlyjvTnQxHxCcuJaf94d5HSS6mosBrmC9V10BYnqo16Vipy1t5fhAx5
-	 td1DUvJNF0/zKtkT6FqSd4v6QTXAc2Krgq0A4x4sRB5EvrobSCf4HF1lHyWdB1x8Hqg==
+	t=1796020604;
+	b=MaKFUwoI1hwy2Sq4Qolg77X32Qkk8dZix/0b38ZYlrqF8FtY0IKK2Vnz74hV+kdUr79+
+	 lYosVd9AOzmQWSZleomh9qDfUJe6EljgroedF2Yw11xcaw/3+SB81kYdS/36ZUaTBe6yg
+	 GSgODLW2SZBfiE2eLxuOlZMBR3mFZbwpK8Vi890dP145Glfklz0WIt8dW07NJ+03Pm40g
+	 OFGLlEenpM4LgVr69a+yBIGp+ZrNb4fsWlSuGrF94O1NAhvONwaxvGR5fvCIMmqnL608M
+	 s8CCrNcfjf75z2j4CwsiMOrkRv8QPWcQC9n/CFFrz068SoaGY4RAMUNJuK3o8Je9u1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=37Yw/Yh5Rz5Fzq741ubEI/Rr+lL1nn4+JbSz5DFAcwM=;
-	b=EUQ1Uhbmdk+M3L7Hr3hc3Ww8M8I6watNBiJq/zsqfG/vZSNmHAHL05cqw0YNgW5plxMF
-	 IqXDGgDZ1XqNh8HToj2RKuPv/w6q7/hPlT7HJwHYuovrdS0KHP149SqX1IyTbk6lQkmIa
-	 G1CPKcjeMjV7FAdNDfNgFnFJg6ZRk7czYvCSMbjbJBYHCMMI3+FwLphSGjfYKvs7HNRld
-	 tjxX6VlVsCNNh6V8PbkqSbdOmKyi23cKHA1ogw8G0zOMHEHndyNDxElg6X3AtAeyJOpxT
-	 qVtK+2Q5mWpoY9PolvzkVxYCrlXuU0NYPBSKDAFYk4N851nZXEEP/ei1nmTQsK2uZxw==
+	bh=Cj7SJS22ovWqVoAONdLtsgSUP7ccYKoEdjqfmFBZwl4=;
+	b=BH6D9wisDlVGGxL9VV/e3Y/zac22u3g6kT41hJxY6sTn1m4VWSrcSWLKVEghR2sw/EhJ
+	 fvph0IO6aep7NLc6/L80ghj8gH8oGkGe0Gd+LdMcN0DFMna7zMn6JI8F9JAs28jKyFV1L
+	 8iDrkXxWueeXS4lfA4MOS9IetwtieDkR00yVWTeD8m4APTIXT/EWXZit1e+XBev/ClTkR
+	 Xh7iPYZGTZEIhoHVCWeiGPvcHXIeoqNAEAUUqprA25XB0PHZLDJuDX4rrLmtrNONoyAVW
+	 Rmhciml653MC1FguZUDpSpDpOpOp48Lr11grepGkX0qKDyPCHBMolJ61x0Zw3M8CP3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgYdMJa5;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NOuv/A5R";
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2166606A69B
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2166606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBB9606A687
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBB9606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgYdMJa5
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso4877574a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:36:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NOuv/A5R
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cde7e8abf9cso3846347a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:36:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796020599; x=1796625399; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796020603; x=1796625403; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=37Yw/Yh5Rz5Fzq741ubEI/Rr+lL1nn4+JbSz5DFAcwM=;
-        b=FgYdMJa5pyiQzWpEgX0lCj9/E7rz8gJlEqU9wwWZpRU9IF5fM+McdzbkVRm6asEeeD
-         QUccAjl9kDxJptrEiFmxC6tcWRXWI/V2MvQoCGPPnVFRO/Gm0V/xlkc4ZA1uT36HIHqu
-         RXZD/HSDAEfpClas2EYqK+i/ylcffOeSfRSursOo8GFJMMemOnk5XTgI7X/nUFVyYVCf
-         0X4U+GuPu7rYJq2jB2FfawZBbhZbqbYTsFED3nfTAL5ZZDtYH6wu93ccV7MKAF5gAVN7
-         JvxXgco865WVU4R8MiW2isTW7hy4172hUybaKeFsTGHuBo1mf5OE+UDhHw54f9A8ozCQ
-         Zz2g==
+        bh=Cj7SJS22ovWqVoAONdLtsgSUP7ccYKoEdjqfmFBZwl4=;
+        b=NOuv/A5RaXb8ql+XxgoZ1jewzOJNQM9tDQhm4GsvhTlW/ubMet54kxrP9Q94GHs4Rs
+         g4VwbjceN8sc2yi510pVbuUF0tSymd0+PXkSktAHtz0QxU/FKtc7ETDSi0r7YKMn4/yI
+         V3OEWQlz0AQdYygj8TaJag3Atpse6YGTG0jIvGAX46nIu0J7hK/+elphq3t85b0kHYFy
+         c9hCxfQU7etCoAF+EtTGaEYDZF7Jy40BsMCNqBfzsTKqIwEhoM0dgS+427AfAOCKn3vI
+         6bbnSDjRiaRmGKTV9vufGi2Wbod+Fc6rzY0tYF+3NQnJ69fm7IGr8IzQy+LsFMsGbVRs
+         CwQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020599; x=1796625399;
+        d=1e100.net; s=20260707; t=1796020603; x=1796625403;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=37Yw/Yh5Rz5Fzq741ubEI/Rr+lL1nn4+JbSz5DFAcwM=;
-        b=CR/cynkaTEBNz2FtMTxr2JrNY+zS+R+UN/9SmLQCp8iS6Fsc/QcBtD6BgAscliPjp4
-         7karELWtAT/ryk3JdoWqJcEKFxGKygUmebUCAM6eB4gKaC/EnzzAlkNxXd0Zgi20yoNo
-         sytGkDEQI8YIl6a0Nk0zjCkMZsASqJ6azDXfPq4QZ6ELQgEoqgWDy5uBggkR2Rb/dx7R
-         KCc/memYK5nYHALwVqjKI1MGH/afeK/ndA7v+b4U8PBo0WImxyJ2MX2pLAzWuEA8jx+m
-         /4OjOE9l9P25Pam9NKzLpZOVGmtQiUEIQLMUaU5k6k0C2zZc3Uu+NoQX3C5iNuuf24xW
-         +IkQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/WXI+mHNN+Wqyhw+ngTr7aeQOaEiD0k44ZFRhbLf3dgqk8r43VH8iAnlfBOssTp6hVJqKEeDyr+6H2Dk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jX+rspZeSvoi13DnGFQcXH5yaBBl8y5JV8xo5hemxUUo/KWhS
-	HOqqzWBjXK/sc6eSteBQUiI0xLlPH2d9cvcOHcOvIVzWRqTTh7Q+nyGk
-X-Gm-Gg: AZFdTZfb2hpRkuj92LvYoLONw0GiS6ExTKW26kMlATc0VvXF3HwAGWONzeWnqNI1tqR
-	PH3aCePRwNRbxNEOQfQWt0JPYUYbjZTvVucYi5TmlTI0imEs+wDocK6tlOhgcS/8Pfq0SLq9pzz
-	p+zSLa9UU+6X6+1HFIAYPajFK5cF4UKjRv7HL60wqKvRSwP2aTW5z9twuydronWWD2FAxIMunXo
-	kgauZLXUg4FSRYcNZKmvCd+JMFq5SO3mHFsqacqkr2vMYYfdsBxELG1aJj5DvIgx+VPPgCXqOmb
-	qjkJBTSUM6zFfM1bZYXlIcTMYZPUoI9Xtm8aysfgTewE/0F8D3YuYnOsIhJx3zZfNHSx8Rf7JMC
-	SNQN3uZ6tq+B6m0QrHhnWlnqgCXID48sZo08fFDgIBixeWGIVp3FSryYnC/heAC0lzgQ5wJzbtp
-	N1S2BKrt3TfgBTKFZLFtoRU8biawQ093q2lBEWF/5r5DZbRvaeIZBJCr1fBhZjkkrt78nGXtLPT
-	G8JVm0JCiTFdc0Yjd+P4I2l4XZJA8Tw5dRaMMwg+gAlcfGplISo8H1ILc+wp5rAKEILyNLUBH2n
-	mORiALmAZBXm6C7MTJYCUUKfgNM=
-X-Received: by 2002:a17:90b:17cd:b0:3b0:bc3c:3e7 with SMTP id 98e67ed59e1d1-3b41c8ffaaamr30984592a91.10.1796020599191;
-        Sun, 29 Nov 2026 22:36:39 -0800 (PST)
+        bh=Cj7SJS22ovWqVoAONdLtsgSUP7ccYKoEdjqfmFBZwl4=;
+        b=UGtYHhE2ycMUL8CeEXEjPJPJNcEwzrKxj5NtQ5dgsMjzq7QkkJhRWKhLVNo7AJtltE
+         pPFkqIRs1pUA+ziVJkmlV/eODPTApnJCtnb1OrAi/jrEEqcTpKNmIZgxH2ETrFZBOk41
+         KkPVuoHoeRLQuI0D04DhDsw7DLarzp1161LJdJlMIP/DWEr81KWuCvNBjcGyHXH0mnYZ
+         yNp9hSeVY6H275XfhwUl6FzYPHV0ucJJIngkb5AhYoIh8Vg21xmfrvX2jbagp8G5AEnH
+         ysd503vRnmxvoSVAJcYQu/65LOGCPWz7x9OgwLjK4TXZ9y8kdQiFSGT3QyXaoAK6cGJ7
+         Y7CA==
+X-Forwarded-Encrypted: i=1; AL+hErEl07EQuHf1KYy/6gsGKp9m1g6TIAKaYBivTlnpTLaNXOzd7/ntBdHW1y1WAFObc62z5vxWc69zpI13IoM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sfq8PQIygSuqrlf3CZ1vt+f9pueS5UCsujZUjpJAl8jxXNa7l
+	MjX6muduW/ySbg/CSzL01MlLy69uFp92g9pCqRjKcDH5A/xbRe2PHvcx
+X-Gm-Gg: AZFdTZelcZH5OE4B1KO+JY1/ddzEXCYTehkrQYZCMyMxoT6prdaKxKM1InULxLDuR/r
+	uWwK+JopA9/oDoYRwyuxH4LHWx47ulDCxd3V/tHOHFL8CTNcxN/ekJ9gjOrSrEyDE/ynb1eV9wf
+	DWguQPN17qxWZQTE5rEDpqvwDMm8uFUpLuBHb+aGHzxGiWhp80qNQZb12mo6x5OBQIQ0qd/EXgv
+	I+ZJ2/nJ/Ut69BI3RbC22cST97ywVcP/wjcGele6WU+gPgMGXz2oeG+w3L8ukfZKctGxw35341N
+	uqeCuqVXEluaSStzbGEhe9I863IqJpCh6yWT5TMX4EeJWU4jj0VPCM8UzAgOkAMFwAHFwWg6a5G
+	ngRvUNCfd3AyvJJxDesBxkFNz7q64fLYRogUETnRI9+YvZjpzcA85c8uIyr/Zqe+l+cCZNMBdRp
+	/HE1CiLdvrADkAntv9GNE7s2807z9X9lJ/oYiU1nPHCoM1ziUMAxyj5GXT2rwY4+AeDhGf50AuT
+	y6nabta9xEEq07ZQkO5yo8s0nyTiR8YKO8ffFw1VPnlTkk2q9EgBIARjJKzgYxvJNwL751gbzac
+	AumZ64BOap4tVmreU+fGT7eEQhY=
+X-Received: by 2002:a17:90b:39a7:b0:3b3:bb55:d9c with SMTP id 98e67ed59e1d1-3b41c7b5dfamr31954328a91.2.1796020602889;
+        Sun, 29 Nov 2026 22:36:42 -0800 (PST)
 Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578d771sm52540533a91.1.2026.11.29.22.36.38
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm50851254a91.4.2026.11.29.22.36.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:36:38 -0800 (PST)
+        Sun, 29 Nov 2026 22:36:42 -0800 (PST)
 From: Inochi Amaoto <inochiama@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Jonathan Corbet <corbet@lwn.net>,
@@ -114,9 +114,9 @@ Cc: linux-doc@vger.kernel.org,
 	linux-phy@lists.infradead.org,
 	Yixun Lan <dlan@gentoo.org>,
 	Longbin Li <looong.bin@gmail.com>
-Subject: [PATCH v6 3/8] phy: core: Make phy_put() ignore NULL and error pointers
-Date: Mon, 30 Nov 2026 14:36:02 +0800
-Message-ID: <20261130063607.294823-4-inochiama@gmail.com>
+Subject: [PATCH v6 4/8] phy: core: Add phy bulk data helper functions
+Date: Mon, 30 Nov 2026 14:36:03 +0800
+Message-ID: <20261130063607.294823-5-inochiama@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
 References: <20261130063607.294823-1-inochiama@gmail.com>
@@ -131,29 +131,210 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add NULL and error pointer check to the phy_put(), so it can ignore
-any bad and empty pointer, this will simplify the release handler
-of the bulk data API.
+Add several helper functions that allow drivers to operate the many
+PHYs in one operation. This can relieve the driver owners' life who
+needs to handle many phys, as well as each phy error handling.
 
 Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
 ---
- drivers/phy/phy-core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/phy/phy-core.c  | 120 ++++++++++++++++++++++++++++++++++++++++
+ include/linux/phy/phy.h |  38 +++++++++++++
+ 2 files changed, 158 insertions(+)
 
 diff --git a/drivers/phy/phy-core.c b/drivers/phy/phy-core.c
-index efbd7e139dce..5004d28b167a 100644
+index 5004d28b167a..6991e5359afb 100644
 --- a/drivers/phy/phy-core.c
 +++ b/drivers/phy/phy-core.c
-@@ -780,6 +780,9 @@ EXPORT_SYMBOL_GPL(of_phy_put);
-  */
- void phy_put(struct device *dev, struct phy *phy)
- {
-+	if (IS_ERR_OR_NULL(phy))
-+		return;
-+
- 	device_link_remove(dev, &phy->dev);
- 	of_phy_put(phy);
+@@ -1100,6 +1100,126 @@ struct phy *devm_phy_get_by_of_node(struct device *dev, struct device_node *np)
  }
+ EXPORT_SYMBOL_GPL(devm_phy_get_by_of_node);
+ 
++/**
++ * phy_bulk_init() - initialize multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to initialize
++ *
++ * Initializes the PHYs in array order. If an initialization fails, all PHYs
++ * initialized by this call are exited in reverse order.
++ *
++ * Return: %0 if successful, a negative error code otherwise
++ */
++int phy_bulk_init(int num_phys, struct phy_bulk_data *phys)
++{
++	int ret, i;
++
++	for (i = 0; i < num_phys; i++) {
++		ret = phy_init(phys[i].phy);
++		if (ret)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (i--)
++		phy_exit(phys[i].phy);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_bulk_init);
++
++/**
++ * phy_bulk_exit() - exit multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to exit
++ *
++ * Exits the PHYs in reverse array order. If error occurs, all exited
++ * phys are inited again.
++ *
++ * Return: %0 if successful, or negative error code if one fails.
++ */
++int phy_bulk_exit(int num_phys, struct phy_bulk_data *phys)
++{
++	int ret, i;
++
++	for (i = num_phys - 1; i >= 0; i--) {
++		ret = phy_exit(phys[i].phy);
++		if (ret)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (++i < num_phys)
++		phy_init(phys[i].phy);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_bulk_exit);
++
++/**
++ * phy_bulk_power_on() - power on multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to power on
++ *
++ * Powers on the PHYs in array order. If a power-on operation fails, all PHYs
++ * powered on by this call are powered off in reverse order.
++ *
++ * Return: %0 if successful, or negative error code if one fails.
++ */
++int phy_bulk_power_on(int num_phys, struct phy_bulk_data *phys)
++{
++	int ret, i;
++
++	for (i = 0; i < num_phys; i++) {
++		ret = phy_power_on(phys[i].phy);
++		if (ret)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (i--)
++		phy_power_off(phys[i].phy);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_bulk_power_on);
++
++/**
++ * phy_bulk_power_off() - power off multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to power off
++ *
++ * Power off the PHYs in reverse order. If a powers off fails, already
++ * power-off phys are powered on again.
++ *
++ * Return: %0 if successful, the first negative error code otherwise
++ */
++int phy_bulk_power_off(int num_phys, struct phy_bulk_data *phys)
++{
++	int ret, i;
++
++	for (i = num_phys - 1; i >= 0; i--) {
++		ret = phy_power_off(phys[i].phy);
++		if (ret)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (++i < num_phys)
++		phy_power_on(phys[i].phy);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_bulk_power_off);
++
+ /**
+  * phy_create() - create a new phy
+  * @dev: device that is creating the new phy
+diff --git a/include/linux/phy/phy.h b/include/linux/phy/phy.h
+index c480d6cb42c5..c170d9aeeeb4 100644
+--- a/include/linux/phy/phy.h
++++ b/include/linux/phy/phy.h
+@@ -83,6 +83,18 @@ union phy_configure_opts {
+ 	struct phy_configure_opts_hdmi		hdmi;
+ };
+ 
++/**
++ * struct phy_bulk_data - Data used for bulk phy operations.
++ *
++ * @id: phy consumer ID
++ */
++struct phy_bulk_data {
++	const char	*id;
++
++	/* private: Internal use */
++	struct phy	*phy;
++};
++
+ /**
+  * struct phy_ops - set of function pointers for performing phy operations
+  * @init: operation to be performed for initializing phy
+@@ -313,6 +325,12 @@ void devm_of_phy_provider_unregister(struct device *dev,
+ 	struct phy_provider *phy_provider);
+ int phy_create_lookup(struct phy *phy, const char *con_id, const char *dev_id);
+ void phy_remove_lookup(struct phy *phy, const char *con_id, const char *dev_id);
++
++int phy_bulk_init(int num_phys, struct phy_bulk_data *phys);
++int phy_bulk_exit(int num_phys, struct phy_bulk_data *phys);
++int phy_bulk_power_on(int num_phys, struct phy_bulk_data *phys);
++int phy_bulk_power_off(int num_phys, struct phy_bulk_data *phys);
++
+ #else
+ static inline int phy_pm_runtime_get(struct phy *phy)
+ {
+@@ -584,6 +602,26 @@ phy_create_lookup(struct phy *phy, const char *con_id, const char *dev_id)
+ }
+ static inline void phy_remove_lookup(struct phy *phy, const char *con_id,
+ 				     const char *dev_id) { }
++
++static inline int phy_bulk_init(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
++
++static inline int phy_bulk_exit(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
++
++static inline int phy_bulk_power_on(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
++
++static inline int phy_bulk_power_off(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
+ #endif
+ 
+ #endif /* __DRIVERS_PHY_H */
 -- 
 2.56.1
 
