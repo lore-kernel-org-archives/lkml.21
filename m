@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036466;
-	b=xLUZGt/w7fK4C1JdIzVY5sgqmEr0k+GcSTyans2fbqvR75G9a3GJUGzpZAOVWq9zb8AD
-	 cCo/luAp02Y8mOAmhOuuVkdkq1zev2kv/slJwCZoia+W8rpKa0Z5DwxvmOYSHa8Zp/bVX
-	 lYnrkOK8Xb+L0CiZZ3mgFBk07BR63XOYi5+6ahutj+AeogfmvdSL1X03XS+ds+xBbJUAS
-	 v+PQvo6JQt9nFlH6ACga0GkdNlsboaOIGy1LiZLEwvR3W14sSuBWY86tgWQV794S+Dd2F
-	 noLDH8OBzxMNW5K2NKSwzKhUaWROOVDF6Ma2T4LHN3P9ehLXyZgQ9q/cIIXR1P26ekw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036466;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=;
-	b=fx6IwIYz/1/SB8QMVNu200dihRKnnxudwHO/YwM5Y72335VdIVnQhvTLdCUiBt4TXnaX
-	 DCUvlddr60KqsHNUtotVBGFRDZaTSNIYUqCOFSVEle9aGh4szdqepPsUckWo00Tf8jq6K
-	 ML9DAxIxH8WUaSPC0Ld2d8r59vjgUkIppZSOg1Lj93Ujh3iNCX2O59Cr8EN4MuFabWD6d
-	 SHNCGe+1Ysg4AT1ymf0MCHcFqf6KzeJtHNYBb/JoiiRhpW/0m6UKNqPpF+mcrGc75V84z
-	 TJ9/AljR+ol/G5MyjzvmEkUxNlrlU3ErZ483zDTZZJ1dQLsJ/zlbdzBqUaiPjujekYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k2MKXolz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GvIw3izY;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796036627;
+	b=JkcWK7e1V49bgJoJrZxwel1JD/inJRQ/KoBp6k41KuVww3lgZobS0/hJSIhF8hFr/VsJ
+	 SPJ4DO0myPS/3qyzMhLQT+n5lU69hKIqVIEkVdyKgnPVfw09GIrY55QD8/KjD/TfaPUT7
+	 TQWdzcn9bcS0aPixukcSxc7/gxotCtJ5EvD4DwXdzzz3Qkz0vkASKYmsaDnqA3Yyc5Ut4
+	 3Q0suTW0qoKEUZFnB6kS7zLxoD8LNLhHpuHyqrpQ6MyMBp8nwwKKel5xhKYrZDesshyj9
+	 jwbh1N5+34ig0E5TNtrT8c81w4lK1AZrBMl8D8UQX91Osu2gRD+V+/k7GXR7C9QZLaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036627;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OsfFYfMA5bg6WzdXv7o4JtnROQAq5fBopvD9YhVKEuM=;
+	b=gKkXZkRh6hpYltNrfR7f9r1X7WvP4jxDolJJrcBZCCZ3Wa7h73CrGzbI2UJwIDR8lhhJ
+	 RefdqhY+DN0dQOh2ht4tSppHAYgg9uwyP4/o1gzUGhRbQXQi8JzOtco9DHn2GzmibOvbo
+	 8GL99ky8sMt0fEWQv+Y02eW/5Atu73/GPookKAzTvxB5yMYWDQupUpzi3udy8vBJYb7jG
+	 FvlTMEJMNDAaUNqDneMCletq03NAsDSYxYQ833AAN2PMh4bAETr0IrLUPDwUR0JjPC50b
+	 QiT2eFIoi4UlEmIGgFu2obhP316S2fZxCnwGza65lZSu1bwO8FcJ4xVYjVp20JnOymg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HadXJdDl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.7
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012007.outbound.protection.outlook.com [40.93.195.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F728606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F728606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A92606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A92606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k2MKXolz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GvIw3izY
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9UwrM2375833
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:01:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=; b=k2MKXolzck+hAVfw
-	k3f88XXYSyPSmNK84P1Bom74vPEzWo1T0Y3w8PH+z2AQH4mUJNs8+BUXj+DMnzEm
-	1QL8PDN51JlI7i4wfML5mZZBykTebJZSxWIgvNzf+rhE32gnvNOIxQxSDGkH1fY/
-	reqNu06cjjFepQ+RwtvBaBwLfpepmc/6tJDuqHn00Om0crpmUzfoeHcjCNC1WNzX
-	LLl0FXbnR1e6BolhldpIxuWs0N2qsKgbLKD3XllwkmCVamM2eMKnq4UC2M+x6fLo
-	MhDOaiRtxmhFdc4KOVMMPX78lKFmXaIiFc2RSwb+uqAYeGOszJg7YcSpVkwmkRZ6
-	hl8GUw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0rdqn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:01:01 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so13138763a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:01:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796036460; x=1796641260; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=;
-        b=GvIw3izYebOnY3RRnYmyibJrn3NfLWT3imh+4zwVGv8Te3DbfvYyGOtz1YmdeSmO5u
-         VYEBI+cq+yy0Y16uuQCtz5NXR/PQKYcnS6FP8A2Eaf/pDZTXhqoXHpOVmTT0NLH0XwVt
-         wfBW3+YgevWWSKA9ZitYrhRYCwNB6XDAdJKiY6Khw3YiFCJKy3cDLCeMOsXSh1uGyKib
-         HiHYB1hwkuKGo12srEK7s3i1IsBL0XjoYN4gvK4wBQya1qXqH0MmxAguJH7P63tm1X7Y
-         eFic31/opPDO1RgELtv9azCFt9Dj96WhVJdKS3lI4epThSn+sofVWXLsRRzMbuiZt+Sr
-         59oA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036460; x=1796641260;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=;
-        b=MRBHCiWcC/J9LU7vXi3IapeWxHkXJkWtIGlBkfiLJQq5O425lj8ZymXQxitGoIGmaj
-         skDo+QXRDv4MxuJRskdPdWiTK1SEQfw+3DrMFC/9JEIq9edivsuWhS66k1r4wYUhYEIB
-         nQwqpmoKJVLmn3SKFCjbPJ9ns2E3KkWhSWtTs8imRSoKQbbZ5hZV2wj/p/2Vl2l/7ijj
-         OVG3i2zTy8pZ5/ouQW5FSobOtjc8HskOauWh1f2hFb4zZRJXoX9xx7BLFDuE7epyc9w2
-         kK2+PX6HpJl3REGzzXpMXmibY2GxPdKPGR3XaDGf2vu2FCCLqpP1kRl9jzSKTFicibD2
-         OssQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjas1q8Fa1C3szFTaxIXNYW8rlTYTR70CxUGlqvikqV56m3EWi7SD+rhr9Gl9nLwTpvCGWbqnVOpL5heE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gZrNHDwodYS38zXCcR8l0TyD4ec281gALcBbfOu8S542JvTqf
-	KM/OPb3NLorVg9dsGCWs8YPnPAicdH0qpcfEYsNaPvgvoVm93ggzeG8cIsTLoZaVjds+RuQaN24
-	Timp4DtMl16b6aMeAan572mM3+6tai76iJPWCfnAJwH2hQcLYBJLLUl5Ll1qwFkDrRXo=
-X-Gm-Gg: AZFdTZf/1iEJawgfmm3EFzUQjLsf9pi6CaxoAvtkCer2xv6OA7Rgs8H4jwxDM1uCNw8
-	QgN4qfMhOy6AmN2Sk7YxXKPEY6dqmh6yoFcB48DAEVQ6bpmkhytytXMUXfjrqGnIfri96SR+074
-	ZWOnU/CJLYbEeHCCS7ihjo+hVyAy+r4xJvW2/m3gqST/KWzKOA6Kb82Wu8SXj9LSoxZ2At69qYV
-	Lwi9mfSzamXb0jlUB7Sea3FIgzSEGEUhhlklhvQVFG9MefMzV9xzCLmbZ1bL/6CLj6JlL4DX0PD
-	6PHf5RBuHu+En1ghG4IRJS5KEufH8WeJi9lTCJnsuLpVMAp008YyKa/AE9gjQqYACuNxZTgCZnx
-	OLfIqzbW99GQUvttKR0X956Iepvj17XypWcTIY1Ujnc3C0EdESGHodW2+aE+SraWdpU7c2/Vm0f
-	cGHA==
-X-Received: by 2002:a17:90b:4fcf:b0:3b5:728d:2d18 with SMTP id 98e67ed59e1d1-3b5728d2e6amr4725259a91.2.1796036460323;
-        Mon, 30 Nov 2026 03:01:00 -0800 (PST)
-X-Received: by 2002:a17:90b:4fcf:b0:3b5:728d:2d18 with SMTP id 98e67ed59e1d1-3b5728d2e6amr4725132a91.2.1796036459197;
-        Mon, 30 Nov 2026 03:00:59 -0800 (PST)
-Received: from [10.218.10.142] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm51923149a91.4.2026.11.30.03.00.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 03:00:58 -0800 (PST)
-Message-ID: <1cfd168f-325a-4d2d-b79f-3f79d14a03de@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 16:30:54 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HadXJdDl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cLZtDKN2jKjhKd95d6tLcncV29iZ2LIoMMivSQ7ic3yHdFCfKQvQYO+3AbwwjpTxgQp6gjjrg7fxuZsf3iGNWGlhbnlUbmyTt1IJ21A8vkINx3YLBd8XWLbHaRdviKH35Lqp4ViJ3gZaPzKYyfVOMobnLvbQdymAWtrGROCH+02ZAE1sRd23rUl42SrdlNBCy+AHpfe7+W3v/4+bbtLYpr7KkN29FdOg0psCj+7O3FxeY66vAOnaWc68H3vOycBulLA2xg29zbagCtilDx9TE3Ss5/rvwVm52y63OZnSs162HFlCkZhrWxkwUBj87lqXmfy62Gk0pWNZDo3iw4ctWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OsfFYfMA5bg6WzdXv7o4JtnROQAq5fBopvD9YhVKEuM=;
+ b=QJTpK5Ox+IlobIJhHxCQTaiEhPFkygWncMOpx8Rz7p0fn7fKhC97HNiiPrGgjR9wbKELOGVvmJOimV3qP2sxPer/jK3U5MjeU7+Alm6oTjAfXQQqtjDjJz6ubBekP/VAFd28DrsJ/2nOrs5hewKez8L2Ulf+qG3vzMq1y+ts7ICb+jzFjjzlWB1obwo/pu1ZVQwaOFbZ9WCW7Z1plUV98nO8yxfrk/0hv6beGRwotrlIq14i/mnUxZ7t+TKjzzx1Om8XTOS5YmoBMlXsC3WMC6+vOOZbTcRd2gyloGZTjMPCQ+Kl/xjVn/lJiO0bdpKZNI1UKpyrTEPMP3JShZfa/g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OsfFYfMA5bg6WzdXv7o4JtnROQAq5fBopvD9YhVKEuM=;
+ b=HadXJdDlMUTMRTeDaZrnWuc/rh9+I7E5BEmmn0lUstMjrG0tT8+rjnxuiz3Rkex2zMztRS6hgCMED/OE/xZgNfxVas0BptrusT7qwUXyu1FX2szGmHpYTsGBRv5O9X1T61NakNtyo3Z7kGefQ7OGiEIcwIRkiOvvnl3UnsZEAegm0H8Wb3GjEjTbvVE/IIjkRQWoh2/CcKO/j0wLUdIw+Y9AOcCd6LqHzahIvB3NHwBg9+KxnwkYEb5koGaANScHtNadtTAJc5B1HtagMCVWUnUqP8uMc9doCm1GKvjXFtDujDmV/usLHYeDlagwckMrtTBOVP9psOxz5T0xrtwgIw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BN9PR12MB5179.namprd12.prod.outlook.com (2603:10b6:408:11c::18)
+ by PH7PR12MB6419.namprd12.prod.outlook.com (2603:10b6:510:1fd::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 11:03:43 +0000
+Received: from BN9PR12MB5179.namprd12.prod.outlook.com
+ ([fe80::cf08:f59b:d016:c95f]) by BN9PR12MB5179.namprd12.prod.outlook.com
+ ([fe80::cf08:f59b:d016:c95f%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 11:03:43 +0000
+Date: Mon, 30 Nov 2026 12:03:29 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: Masoud Aghasi <maghasi@disroot.org>
+Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix unbounded format
+ string reads in the bstr kfuncs
+Message-ID: <aw1YAdyZNHuvYW1m@gpd4>
+References: <20261130075303.1261456-1-arighi@nvidia.com>
+ <ee0ac918-ff18-486b-91de-2b8770cbe4dd@disroot.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ee0ac918-ff18-486b-91de-2b8770cbe4dd@disroot.org>
+X-ClientProxiedBy: MI2PEPF000016AC.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4e7) To CH0PR12MB5169.namprd12.prod.outlook.com
+ (2603:10b6:610:b8::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,113 +98,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] phy: qcom: qmp-combo: Add PM suspend/resume
- callbacks
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Kishon Vijay Abraham I
- <kishon@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-References: <20261113103111.156476-1-prashanth.k@oss.qualcomm.com>
- <20261113103111.156476-3-prashanth.k@oss.qualcomm.com>
- <179578690105.13164.10122053052435645688.b4-reply@b4>
-Content-Language: en-US
-From: Prashanth K <prashanth.k@oss.qualcomm.com>
-In-Reply-To: <179578690105.13164.10122053052435645688.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: goLuZMqPKPAI26lgbB0DCrqIIqxRHdyB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfXwOdb2Gvt64m9
- 49L58Oc3lAGrjBAbRJTyHlbQMR/PbyEHaq0a+CAy3qASjyIxQVuCy9HNzbGDiXKfdGvD/+o+RbW
- xjaVezwjnQGLzIOR6XTsCLy4ORt5j7Q=
-X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0d576d cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=aUfI303XAKCfRJQOB4MA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX3SoAUQhBWjRj
- 4p0ABXLKLNZ+U80c+AzUy/0exUzxcLyzoJM/z06U3UydQ2ZEDCA8cMLDGD2TH0htaaf1kvXehZ0
- 0lANKUAXpuRA0xFlIFUxyTW7dZBozZdFpJzZCMajpNfS2qclwi5uRWullERDh0reClFMxmqzK/Q
- ODHpXH4hRnU7BZNKBJ8ct8TDHagtsPICbkGNT2Ht++nsI9syTONo3I+JwzcERzwUiIaAmn6T5Bi
- k1laDmuV00oRzkhZpFFXZFzX5rcE49CY8+sYVxbKHYqnV7JI8sb41G7Ufi/pSYuey71/SbSJWjc
- zwpER6aWZXUTjEoiiQahD6fhlVwgOPGFH/ZvkFxDV+ruB4Zxjcyr4Tr/sZ+9IYnIe4LRZ90vudP
- p6ft7G+3X1EZUVCAzP1okoCBjVL/mjSOzyrwiYmghHaHTW9Z0nHtIZOnEz9ak/CzmcetgT9eX5T
- KWzd/NdwvlAdwy2s4NA==
-X-Proofpoint-ORIG-GUID: goLuZMqPKPAI26lgbB0DCrqIIqxRHdyB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300043
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN9PR12MB5179:EE_|PH7PR12MB6419:EE_
+X-MS-Office365-Filtering-Correlation-Id: 998de4b0-41e3-4c37-f147-08df4ed198f5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|10067099003|56012099006|11063799006|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261022113327099003|261022115727099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|261102123227099003|22082099003|18002099003|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	oEyvBUUZfg2wnzT2XJqMf/Kt3+oH56MHA6cqEz5pxe8qnyC0H2FvOabstsbMjbq63yEtG7umsgBNgQFZLHYtLXNa1wb6f56/EDOrlF1rWwSdRiLdo1RIyLmAD1eGJV7jG2WXMaPoFm8mu8m3E2TjBvmosATY3Zzk+7QoKNg4uxZWpCI8rwH/VFl8+3vYIvTTTxl7IGLygloJO9ZIsGcGA6BylHUCyyJo+yKkIiLfaFQaBkPz9GALm7HySAdkGVtapWZOZI0dLjV98uFnAeZlcAwP1+tV/OrXRD/DfubW1xXYtmvZrdFfH7iWPqJvtQn2kVBKKAIxD7a6ZxQftTdNIi/VBwvLzWBzSZlI5Zz/uioAKg1zeMp8U4eBDzw+a4F1LCXR4yd+jLXSbv8a/PpjmnLQTRkng2grAYs53grfHxIA7CQKVVKSXxMYXqUo7i4v/dlK7naNleWE3J+5HSeKPHDPzsDCfL/IeN38D3XBgINJtLXirynEaKq+VNT4LlgR0xmNF9Djht+98RMVJZVAsbrCMOzmmbOHFbC63weaAXTeP5rUr0/mushYWons/ASKFkzyx7xFDZqFqLH4IFw+84HRfQbXy5QbqTf8Yl26111BLqTuiJB+5Js2vmBKOpc5hEtAN0Cef1Lak9spuhQJjPbzBEJTvXn3ONlP+kIOlEQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR12MB5179.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022115727099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?UxLHHJOwlEjDZfu3vFjM87vo32FbzlHDGEGEnVD29j2i2Wq++NU4LJiDq88z?=
+ =?us-ascii?Q?PEt26hPE1ELEG21kAAoNPI4B2qC79b3II3JyBuk2FxwiJiKFU5Jo4QaXtS/y?=
+ =?us-ascii?Q?QFoF7ImQdsImIzL7EmH567EMxnyvqVpL6lIvyHb+XV8seXVJ4hAyttyj4XVB?=
+ =?us-ascii?Q?OAsDnobobgmRHxSJEdEmXJb5p6Vy7iR2VbfhM/ddMP3NtJ0sJl3d9TgWoHrL?=
+ =?us-ascii?Q?4mflEwpaOUqFrFc4UU8MerHUlR3r7rJhLgfemVMcM5Hhb9d9dKCnrRU1cbXq?=
+ =?us-ascii?Q?Mh9ADHI99ErmC4z4w4QXNqvU9bPCDN40nXdtmh9wftu4dPtchgOZR3UptfWh?=
+ =?us-ascii?Q?0Q0Wds28sw+unJPxKNTN1pLd3XBw4UlRHR0JnS25ykMno85m0pNn8zR047UI?=
+ =?us-ascii?Q?CwhcJ82OxYCP9KuVM5rjTrJaCW6ap0xHymmkfh73Xy1ctq9QP4NQnoQDa5j4?=
+ =?us-ascii?Q?c8QCRmt4esTUstQy5XEQbxAyAnKZR+m2ptrntwlvrSEMAMl7tYyNimlHnxlp?=
+ =?us-ascii?Q?G+zqJYOWc7WmzqezJN5elD3FAOv4oUvplMJAMJKBWVTaVHBpszSkI3IGfeUN?=
+ =?us-ascii?Q?Vj1xOGMV31LNKXJr/RK/O8aqKb532I2CP3p+nWmLLXw2DYc9y0WVHySATEfk?=
+ =?us-ascii?Q?VpZOp7SybCuWEw1ajrmWuBRvyhRoaDmp8XsIse3YMUNAtuQS5wZVkAv73oZ/?=
+ =?us-ascii?Q?0OKiTt4Ty1k1190WZDGEOVocho5X1UZPJmnSKtSC2Sm1QRty6WmAiaF4/Lod?=
+ =?us-ascii?Q?QgNvq0Qa6Q5V8XIDdb7i+Yo/iK0wlGiucgYLKVH+asjsR82cmhDoY9gK4TvR?=
+ =?us-ascii?Q?PE9oK8cWpjhGlpg6eSkUCqaUJ3ncIn3EfRMVHAbTpYaYeKXHFNmHdK+Ougr9?=
+ =?us-ascii?Q?xBOeLRnrIAevigEgYfbQbdNxYP9/UiCJrHrIB/UohjhMwbr8UltGpKv9vu9r?=
+ =?us-ascii?Q?AkPM1YH/VOGKa7sWNtYtpLK2ii78XjRvaeFh3OOn7Ytqiyo/KwP8EMIyYVXz?=
+ =?us-ascii?Q?0gNRev38/e53lbHY6mxMHaV/t2SWXu73jxXLfwbgo42ubkbmlXJ5yr1HSfDW?=
+ =?us-ascii?Q?FSYOKRYyz/oB11KyLABU8OX1pjUorbaQgxHsWQA9XYV2rwTfoLdEcCSplLw7?=
+ =?us-ascii?Q?KiG4SZMomDIPU37cdyY6YspuASlt0FFBfGORsOyJQsXtl1xlQpzDbUnMjj1f?=
+ =?us-ascii?Q?5hFD6vKNEvR1e4TZnL4xM/O/xWH3NaM9SIwmuRYzego2WkUntbrYdVKIkEag?=
+ =?us-ascii?Q?fDg5+y+QHTTqLsBJSUJFxhRRV3oNOvm/n+GsB9Th5yHICUTc6dvSMeABB+Og?=
+ =?us-ascii?Q?FCjGUGpDjD5ToZZnPgkQxF2A4wxc06D7tKLz+/FRflxNZhVHoKeYa9Np2XeC?=
+ =?us-ascii?Q?eJKBJRvfUzhdBIcdXzyXoic9dlMUP0hVBKbHBpFMAvc9SO0b+yanLaDlpTXZ?=
+ =?us-ascii?Q?Ep/IjAmvCe+PZXFUhuReN6an3NMpbIN9I07k9VqytT0bMjw3O4qi2BfbbsBU?=
+ =?us-ascii?Q?u7w8FU/xRK1finB078fXv/wgBb3vqh0OyZP/sJoJgjm7GAWWSct9vi4/ixwV?=
+ =?us-ascii?Q?doloVmBZ/m1HLBjGT/dCfEbFvPMdhOW96WUNTtnqGRa2nMBw3S3MtfN35NF7?=
+ =?us-ascii?Q?L1pEqFFswRpPI6RCqI7P4LMq9q9/LPHRpEH1Ecqp1eMJkBEFWfTzvL0UFOx5?=
+ =?us-ascii?Q?UiRsBFiqxBCzEAK4aaOBGJiU9xsN4AEYxjr7zzN2bL1PBH9H?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 998de4b0-41e3-4c37-f147-08df4ed198f5
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5169.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:03:43.8520
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dtahQjuIFpqwetlsMAuhsTUJBAexkB0vJl602DE/mHQQqG0RZfcj/9SMghlllB0Ep8Ov2m8/7jMLS6ea/VHbYQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6419
 
+Hi Masoud,
 
-
-On 11/27/2026 7:11 PM, Manivannan Sadhasivam wrote:
-> On 2026-11-13 16:01 +0530, Prashanth K wrote:
->> Currently when we perform system suspend, the phy clocks aren't
->> turned off leading to power leakage. Prevent this by adding PM
->> suspend/resume callbacks for the qmp-combo-phy which toggles
->> clocks on/off correspondingly.
->>
->> While at it, add mutex guard in runtime_suspend/resume in order
->> to prevent any race between RT operations and phy_init/exit(),
->> as it can lead to unclocked register access crash, underflowing
->> the clock enable counts.
->>
+On Mon, Nov 30, 2026 at 10:49:04AM +0000, Masoud Aghasi wrote:
+> Hi Andrea,
 > 
-> I don't see how this race can happen.
+> On 30/11/2026 07:53, Andrea Righi wrote:
+> > The format string arguments of the sched_ext bstr kfuncs
+> > (scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr() and
+> > scx_bpf_sub_kill_bstr()) are passed to bpf_bprintf_prepare() with a
+> > UINT_MAX length. The verifier only checks that the pointer is readable
+> > for a single byte, so an unterminated format makes strnchr() scan past
+> > the end of the BPF object, possibly into unmapped memory. If the scan
+> > covers more than INT_MAX bytes before finding a NUL, it can also
+> > overflow the int index of the parsing loop.
+> > 
+> > Moreover, the format usually lives in a writable .data map, so it can be
+> > modified by the BPF program between bpf_bprintf_prepare() and
+> > bstr_printf(), making the latter interpret arguments that have not been
+> > validated and prepared.
+> > 
+> > Fix this by taking a snapshot of the format into a private kernel buffer
+> > using a bounded, fault-safe read and using only the snapshot for both
+> > preparation and formatting. Formats of SCX_BSTR_FMT_LEN (1024) bytes or
+> > more, including the NUL, are rejected with -E2BIG, which doesn't affect
+> > any realistic format, as messages are already limited to
+> > SCX_EXIT_MSG_LEN.
+> > 
+> > The snapshot is too large for the stack (these kfuncs can run in NMI),
+> > so store it next to the existing output buffers, which already have a
+> > single user at any time: scx_exit_info (per scheduler, written only by
+> > the winner of scx_claim_exit()) for the exit path, and scx_bstr_buf
+> > (serialized by scx_dump_lock) for the dump path.
+> > 
+> > Note that the bounded read may still access memory beyond the BPF object
+> > up to SCX_BSTR_FMT_LEN bytes. This is not a concern, since loading a
+> > struct_ops program requires CAP_PERFMON, which already allows reading
+> > arbitrary kernel memory via bpf_probe_read_kernel_str().
+> > 
+> > The kfunc prototypes and the BPF-side wrappers are unchanged, so
+> > existing BPF schedulers keep working on fixed kernels and newly built
+> > ones keep working on older kernels.
+> > 
+> > Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+> > Cc: stable@vger.kernel.org # v6.12+
+> > Reported-by: Masoud Aghasi <maghasi@disroot.org>
+> > Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
+> > Signed-off-by: Andrea Righi <arighi@nvidia.com>
+> > ---
+> >  kernel/sched/ext/ext.c      | 50 ++++++++++++++++++++++++++-----------
+> >  kernel/sched/ext/internal.h |  4 +++
+> >  kernel/sched/ext/types.h    |  1 +
+> >  3 files changed, 41 insertions(+), 14 deletions(-)
+> > 
+> > diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> > index a4a93ed97f7b6..e06bd464dbd28 100644
+> > --- a/kernel/sched/ext/ext.c
+> > +++ b/kernel/sched/ext/ext.c
+> > @@ -7389,6 +7389,7 @@ void scx_bypass(struct scx_sched *sch, bool bypass)
+> >  static void free_exit_info(struct scx_exit_info *ei)
+> >  {
+> >  	kvfree(ei->dump);
+> > +	kfree(ei->fmt);
+> >  	kfree(ei->msg);
+> >  	kfree(ei->bt);
+> >  	kfree(ei);
+> > @@ -7405,9 +7406,10 @@ static struct scx_exit_info *alloc_exit_info(size_t exit_dump_len)
+> >  	ei->exit_cpu = -1;
+> >  	ei->bt = kzalloc_objs(ei->bt[0], SCX_EXIT_BT_LEN);
+> >  	ei->msg = kzalloc(SCX_EXIT_MSG_LEN, GFP_KERNEL);
+> > +	ei->fmt = kzalloc(SCX_BSTR_FMT_LEN, GFP_KERNEL);
+> >  	ei->dump = kvzalloc(exit_dump_len, GFP_KERNEL);
+> >  
+> > -	if (!ei->bt || !ei->msg || !ei->dump) {
+> > +	if (!ei->bt || !ei->msg || !ei->fmt || !ei->dump) {
+> >  		free_exit_info(ei);
+> >  		return NULL;
+> >  	}
+> > @@ -11355,14 +11357,35 @@ __bpf_kfunc void scx_bpf_reenqueue_local___v2(const struct bpf_prog_aux *aux)
+> >  
+> >  __bpf_kfunc_end_defs();
+> >  
+> > -__printf(5, 0)
+> > -static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+> > -			 size_t line_size, char *fmt, unsigned long long *data,
+> > -			 u32 data__sz)
+> > +/*
+> > + * @fmt may be unterminated and writable by BPF, use only the bounded copy in
+> > + * @dst to prepare and format the string.
+> > + */
+> > +static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
+> > +{
+> > +	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
+> > +
+> > +	if (ret < 0)
+> > +		return ret;
+> > +	/* @size means truncated or NUL in the last byte, reject both */
+> > +	if (ret == size)
+> > +		return -E2BIG;
+> > +	return 0;
+> > +}
+> > +
+> 
+> Thanks for the fix. I see 2 potential limitations with this approach:
+> 1- as you mentioned, the bounded nofault read does not establish
+>    the actual readable object boundary.
 
-https://sashiko.dev/#/patchset/20261022104321.306679-1-prashanth.k@oss.qualcomm.com?part=1
+Right, the kernel doesn't know where the object containing the format
+ends, so an unterminated format can make the copy read past it.
 
-This was suggested by sashiko, and later Konrad also suggested to throw
-a mutex guard for safety. Its true that we havent seen any issues for
-now, but it would be safter to have a mutex to avoid concurrency.
+However, the formats generated by scx_bpf_exit/error/dump() are static
+variables in .data, which libbpf creates as a BPF_F_MMAPABLE array map.
+Such maps are backed by a dedicated, zeroed, page-aligned vmalloc area,
+followed by a vmalloc guard page. So, if the format is not terminated,
+the copy either hits the zero padding after the variables (finding a
+NUL), or the guard page, which strncpy_from_kernel_nofault() handles by
+returning -EFAULT. In both cases it never reads outside the map.
+
+Only a format passed explicitly from other memory could read into a
+neighbouring object, but the read is still bounded to SCX_BSTR_FMT_LEN,
+can't fault, and the program has CAP_PERFMON, which already allows
+reading arbitrary kernel memory via bpf_probe_read_kernel_str().
 
 > 
->> Signed-off-by: Prashanth K <prashanth.k@oss.qualcomm.com>
->> ---
->>  drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 7 ++++++-
->>  1 file changed, 6 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
->> index 187f0cd11f6c..65d280f45db1 100644
->> --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
->> +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
->> @@ -4717,6 +4717,8 @@ static int __maybe_unused qmp_combo_runtime_suspend(struct device *dev)
->>  
->>  	dev_vdbg(dev, "Suspending QMP phy, mode:%d\n", qmp->phy_mode);
->>  
->> +	guard(mutex)(&qmp->phy_mutex);
->> +
->>  	if (!qmp->init_count) {
->>  		dev_vdbg(dev, "PHY not initialized, bailing out\n");
->>  		return 0;
->> @@ -4737,6 +4739,8 @@ static int __maybe_unused qmp_combo_runtime_resume(struct device *dev)
->>  
->>  	dev_vdbg(dev, "Resuming QMP phy, mode:%d\n", qmp->phy_mode);
->>  
->> +	guard(mutex)(&qmp->phy_mutex);
->> +
->>  	if (!qmp->init_count) {
->>  		dev_vdbg(dev, "PHY not initialized, bailing out\n");
->>  		return 0;
->> @@ -4761,6 +4765,7 @@ static int __maybe_unused qmp_combo_runtime_resume(struct device *dev)
->>  static const struct dev_pm_ops qmp_combo_pm_ops = {
->>  	SET_RUNTIME_PM_OPS(qmp_combo_runtime_suspend,
->>  			   qmp_combo_runtime_resume, NULL)
->> +	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
-> 
-> Same comment as patch 1.
-> 
-> - Mani
+> 2- couldn't the source be modified concurrently while the snapshot is
+>    being copied? (e.g. through updating the writable array value
+>    from userspace)
 
-Yea, that sounds better, will do that.
+Yes, the snapshot isn't atomic, but it doesn't need to be: what matters
+is that bpf_bprintf_prepare() and bstr_printf() see exactly the same
+bytes. Once copied, the snapshot is private and always NUL-terminated,
+so a concurrent writer can only produce a garbled message (or one
+rejected by bpf_bprintf_prepare()), but never a string that is formatted
+without being validated first. The data arguments already behave the
+same way.
 
-- Prashanth K
+And the issue pointed out by Sashiko is also valid:
+https://lore.kernel.org/r/sashiko-outbox-240675@kernel.org
 
+However, calling scx_bpf_dump() from a tracing program doesn't really
+make sense IMHO: it's only meaningful from ops.dump() and friends, and
+called from any other CPU it just aborts the scheduler.
+
+I'll send a separate follow-up patch that adds scx_bpf_dump_bstr() to
+scx_kfunc_ids_no_tracing, rejecting such programs at load time.
+
+Thanks for reviewing this!
+-Andrea
