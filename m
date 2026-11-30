@@ -1,76 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049388;
-	b=JzXWIIbLEGr1at6r+dXi7CHu/y22jexL5A0FRTORKfvaSUL5OzjEpSSztYI5qEwd4JuQ
-	 M1TM3LQuG9CBXd9vjUyGP+QdtmzYEvb0Ftx3HXYyvYxGp9bz0MrC+Vi23uLMWMFmxBMkx
-	 AGJBRuXby61tO0qOumiaWKdOnfbIgpYsNv47Iq56xXHvNRHcoGgO+gnAqzvfNjdC6os84
-	 glLVBo06agdjFNmg0QTpuI75tGufJZevfseriIvLac5+iJ5p2Umm6e5MH5iY2mP23nvNC
-	 e3K2TyEPOd2pR9Ew1bIpm09PkcoWLHXuE8Sr4vbtm/OfxYC/kfTphYr1ULSdrmHPF1w==
+	t=1796049436;
+	b=Aji8iAejDKEWMQzHWmpcAIjLmkEMqJQEqTbedpemtJtsLxJiZMkxgM7yZfCC91eSTd15
+	 loAFACnH0d1ryAJDITOOxr4O22LlofVcbPDtQYtuX1yzZEkmdVBEHUjeMclmt0OZdPGQg
+	 ykU5sW8rrRbIeawPefJqh9pgfMvcUnjjfdIRNOhc+9XH+RF+PHmN/rUidP8rWSxDR1Up/
+	 Rod5U5n2Kub068h9QVssxL4beij316LaQVWfWJn+SgrCLTFLSI9fPSiqaXskWRGr4yF6q
+	 dMg5e7Cnyr0fAe0ea+W1ZiMutzJ/nySf+8zmfnfHPVUPCquVcxA6Fpsls8z5ja8rdKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049388;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Infomaniak-Routing;
-	bh=OtCbBr2RVc9z3gSuXNMdTm1J1JQ3dDnBiVIHcprotSE=;
-	b=nHuUL7mUdR4qLoQh4QWvA+EeoP0m7BfXODpBTmL01MHg1HVMapM0gSkaYyTcyHxQpEdk
-	 EKeh2SZq++EHHYjpW6n5I97QWLSbACroLbIYJnDDY3WZG33UNo1uZMDkRB+RETirb+6eq
-	 PWHLWvO26xfnuhuagO3y0bIkAeNuE/Uv1hWL0tzH9rSeZOGID9RI0fj4EtI2hatpltWMu
-	 MSA57lXrHHKCoHo7mm4NmU5d5Jqxo+SokBvU8gz1RW8fMhyYi8cMDXarYAnUOivGUI6JO
-	 UnaIgN+LJ+8EfULr3TTL7c4kPKICUEyhzgJXIJkWM4Jr47ayecpgZHY9Rp1OQ89P8Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049436;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=07OX1ddH1+maokm7+0H7Sla4MWWGtQSgivLR8aeOdV8=;
+	b=1hL6OQiVt5xKGp0kod2b8H65OVJhzO0+An+rF8orkRDdb/tEaMwyy/pN8kISvvylAXy0
+	 NIRNeH0x2fKHVhdTwxcM/oQs6CpMwFMMEyHCvgKMvx4DPs9eijcxRjX/9csu8fY7TjNnl
+	 dDZPuYucz1VCHyR2SgFeT5Zkrm1V+cZfWttlj6WPkghVdU1g/FvCZRHkENMAgLKLPY3mV
+	 c8f2aXClnQIRe0vu9WdYnHjrIHphHZyCQIFMJtF5V4O64A25NdGTjspek2/TGBGZFz0/9
+	 CNqX4sS+zP5xN5Ya3UfLD+5+MMUW96it3R9eSfH7ZcPDbM2JieckCVi9E+VedBP75xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b="H8JIM/ZM";
-	arc=none smtp.remote-ip=185.125.25.11
-Received: from smtp-190b.mail.infomaniak.ch (smtp-190b.mail.infomaniak.ch [185.125.25.11])
+	dmarc=none header.from=mails.ucas.ac.cn;
+	spf=pass smtp.mailfrom=mails.ucas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FF3606A69B
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FF3606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=H8JIM/ZM
-Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
-	by smtp-4-3000 (Postfix) with ESMTPS id 4jdRR54wPNzJtC;
-	Mon, 30 Nov 2026 15:36:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796049377;
-	bh=OtCbBr2RVc9z3gSuXNMdTm1J1JQ3dDnBiVIHcprotSE=;
-	h=From:To:Cc:Subject:Date:From;
-	b=H8JIM/ZMxk2r3SbCLZPD3/jhRhdTF5k2wpLX0jsd6qLx4dVoC4ea2ARfd1sjswOKr
-	 RHfxSxUEVG+4t0p6L2dvxfR+RBL8ISz8cCv0gokAtFp4QIgWUABY9SRA4PwKJHHjTG
-	 Rn7XsQKQQLDqOAaa1j17PHUvKDE99L8oFTDA8iYw=
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jdRR31SV0z74Z;
-	Mon, 30 Nov 2026 15:36:15 +0100 (CET)
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-To: Christian Brauner <brauner@kernel.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Tejun Heo <tj@kernel.org>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Cen Zhang <blbllhy@gmail.com>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
-	James Morris <jmorris@namei.org>,
-	Jann Horn <jannh@google.com>,
-	kernel test robot <lkp@intel.com>,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
-	Marco Elver <elver@google.com>,
-	NeilBrown <neil@brown.name>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>,
-	Yihan Ding <dingyihan@uniontech.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51569606A681;
+	Mon, 30 Nov 2026 14:37:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51569606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mails.ucas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.ucas.ac.cn
+Received: from k3-03 (unknown [159.226.43.8])
+	by APP-01 (Coremail) with SMTP id qwCowACXvvjbiQ1rz6IGAg--.5055S2;
+	Mon, 30 Nov 2026 22:36:12 +0800 (CST)
+From: Tan Chi <tanchi25@mails.ucas.ac.cn>
+To: anup@brainfault.org
+Cc: atish.patra@linux.dev,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	yosry@kernel.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	cgroups@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] landlock: Do not hold exec_update_lock across the TSYNC wait
-Date: Mon, 30 Nov 2026 15:36:02 +0100
-Message-ID: <20261130143603.512171-1-mic@digikod.net>
+	lkp@intel.com,
+	tanchi25@mails.ucas.ac.cn
+Subject: [PATCH v3] RISC-V: KVM: Account G-stage page table memory
+Date: Mon, 30 Nov 2026 22:36:09 +0800
+Message-ID: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,272 +69,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+X-CM-TRANSID:qwCowACXvvjbiQ1rz6IGAg--.5055S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuFW5Xry7Kw13Cw4fJF4Utwb_yoW7uF15pF
+	WkC34S9w4rJ34fCr13JwnF9r13GayrWrZ8Aryq9a45ZFnxJr9ayw1vqry2vFn8XrykAFWf
+	XrZIgFyYvr40ywUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUP014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
+	JVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r4j6F
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
+	648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK67
+	AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
+	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCIc4
+	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
+	xVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
+	1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7sRECD7DUU
+	UUU==
+X-CM-SenderInfo: pwdquxrlsvqzpdlo2hpxfd2hldfou0/
 
-landlock_restrict_sibling_threads() write-locks
-current->signal->exec_update_lock to serialize TSYNC callers, and holds
-it until every sibling thread has run its task_work.  This wait is
-unbounded: TWA_SIGNAL does not wake a TASK_KILLABLE sleeper, so a
-sibling blocked as a vfork() parent runs it only once its child execs or
-exits.
+RISC-V KVM currently does not account G-stage page table memory
+in NR_SECONDARY_PAGETABLE.
 
-Meanwhile, readers of this lock block, mostly in D state:
-/proc/<pid>/stat, mm_access(), pidfd_getfd(), kcmp(), perf_event_open(),
-etc.  An unprivileged process can thus stall tools run by other users,
-including root, such as ps and top.
+Use kvm_account_pgtable_pages() to account for the allocation and
+freeing of the root and lower-level page tables, including those
+allocated when splitting huge page mappings.
 
-Only a per-process "TSYNC in progress" marker is needed.  Use an unused
-signal_struct.flags bit, protected by sighand->siglock, which is held
-only to set or clear the marker.  A second caller still restarts the
-syscall, and a cleanup class releases the marker on every return.
+This makes G-stage page table memory usage visible through
+SecPageTables in /proc/meminfo and sec_pagetables in the cgroup
+memory.stat interface.
 
-Like de_thread(), treat a group exit or an ongoing exec as a held
-marker: a group exit may overwrite the flags, and both kill the other
-threads, which the restart lets the caller handle.
+Update the documentation accordingly.
 
-Add KUnit tests for taking a free marker and for rejecting a held one.
-A concurrent TSYNC caller cannot be started deterministically from user
-space, but a KUnit thread has no sibling and can hold the marker itself.
+Tested on a RISC-V KVM host running under QEMU TCG with Sv57x4.
+The observed G-stage page table memory usage was:
 
-Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Yihan Ding <dingyihan@uniontech.com>
-Cc: stable@vger.kernel.org
-Reported-by: Lee Seong Hyeon <ihopenre@gmail.com>
-Suggested-by: Lee Seong Hyeon <ihopenre@gmail.com>
-Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Acked-by: Günther Noack <gnoack@google.com>
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-Fixes: ff88df67dbf7 ("landlock: Serialize TSYNC thread restriction")
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+  100 empty VMs:                         1600 KiB
+  8 GiB sparsely mapped with 4 KiB pages: 16448 KiB
+  256 MiB mapped with 2 MiB pages:          36 KiB
+  After enabling dirty logging:           548 KiB
+
+The accounting in /proc/meminfo, /proc/vmstat and cgroup
+memory.stat matched the expected values and returned to zero
+after destroying the VMs.
+
+This reimplements the work originally proposed by Yosry Ahmed
+in 2022, adapted to the current G-stage MMU code.
+
+Link: https://lore.kernel.org/r/20220426053904.3684293-6-yosryahmed@google.com
+
+Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
 ---
+Changes in v3:
+- Rebase on riscv_kvm_queue.
+- Move page table unaccounting to the RCU callbacks to match
+  the deferred freeing of G-stage page tables.
 
-Changes since v1:
-https://patch.msgid.link/20261120151554.2651743-1-mic@digikod.net
-- Resolve current->sighand in current_siglock() before passing the lock
-  to the guards, including the KUnit guard. This fixes the Sparse
-  address-space warnings reported by the kernel test robot:
-  https://lore.kernel.org/oe-kbuild-all/20261123155122.GQ2URc4f-lkp@intel.com/
-- Carry forward the Acked-by and Reviewed-by tags from v1.
+Changes in v2:
+- Use the allocation order to calculate the number of root page
+  table pages, fixing a Clang warning reported by the kernel test
+  robot.
+  https://lore.kernel.org/oe-kbuild-all/20261126015340.s7bzBtEB-lkp@intel.com/
 
-Changes since the initial report from Lee Seong Hyeon:
-- Rewrite the fix, storing the marker in an unused signal_struct.flags
-  bit protected by sighand->siglock instead of adding a signal_struct
-  field.
-- Treat group exit and ongoing exec as a held marker, because group exit
-  may overwrite the flags.
-- Release the marker with a cleanup class.
-- Clarify that not all readers wait in D state: perf_event_open() waits
-  interruptibly.
-- Add KUnit tests.
-- Credit Lee Seong Hyeon with Reported-by and Suggested-by instead of
-  authorship, because the implementation was rewritten.
----
- include/linux/sched/signal.h |   1 +
- security/landlock/tsync.c    | 140 +++++++++++++++++++++++++++++++----
- 2 files changed, 128 insertions(+), 13 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst | 4 ++--
+ Documentation/filesystems/proc.rst      | 2 +-
+ arch/riscv/kvm/gstage.c                 | 7 ++++++-
+ arch/riscv/kvm/mmu.c                    | 9 ++++++---
+ 4 files changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index 0adb51ab1542..f68bbaa3527a 100644
---- a/include/linux/sched/signal.h
-+++ b/include/linux/sched/signal.h
-@@ -262,6 +262,7 @@ struct signal_struct {
- #define SIGNAL_STOP_STOPPED	0x00000001 /* job control stop in effect */
- #define SIGNAL_STOP_CONTINUED	0x00000002 /* SIGCONT since WCONTINUED reap */
- #define SIGNAL_GROUP_EXIT	0x00000004 /* group exit in progress */
-+#define SIGNAL_LANDLOCK_TSYNC	0x00000008 /* Landlock TSYNC in progress */
- /*
-  * Pending notifications to parent.
-  */
-diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
-index cfa73a2a67ca..6c6e28946c79 100644
---- a/security/landlock/tsync.c
-+++ b/security/landlock/tsync.c
-@@ -5,6 +5,7 @@
-  * Copyright © 2025 Google LLC
-  */
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 9e3c67b02ae2..c79d6432ecc3 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -1591,8 +1591,8 @@ The following nested keys are defined.
  
-+#include <kunit/test.h>
- #include <linux/atomic.h>
- #include <linux/cleanup.h>
- #include <linux/completion.h>
-@@ -479,6 +480,52 @@ static void cancel_tsync_works(const struct tsync_works *works,
+ 	  sec_pagetables
+ 		Amount of memory allocated for secondary page tables,
+-		this currently includes KVM mmu allocations on x86
+-		and arm64 and IOMMU page tables.
++		this currently includes KVM mmu allocations on x86,
++		arm64 and riscv and IOMMU page tables.
+ 
+ 	  percpu (npn)
+ 		Amount of memory used for storing per-cpu kernel
+diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+index fa7a468e8edf..cd1a74da287c 100644
+--- a/Documentation/filesystems/proc.rst
++++ b/Documentation/filesystems/proc.rst
+@@ -1208,7 +1208,7 @@ PageTables
+               Memory consumed by userspace page tables
+ SecPageTables
+               Memory consumed by secondary page tables, this currently includes
+-              KVM mmu and IOMMU allocations on x86 and arm64.
++              KVM mmu and IOMMU allocations on x86, arm64 and riscv.
+ NFS_Unstable
+               Always zero. Previously counted pages which had been written to
+               the server, but has not been committed to stable storage.
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 66e25b6b4743..241f4c19ca18 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -24,7 +24,10 @@ unsigned long kvm_riscv_gstage_max_pgd_levels __ro_after_init = 2;
+ 
+ static void gstage_free_page_table_rcu(struct rcu_head *head)
+ {
+-	put_page(container_of(head, struct page, rcu_head));
++	struct page *page = container_of(head, struct page, rcu_head);
++
++	kvm_account_pgtable_pages(page_to_virt(page), -1);
++	put_page(page);
+ }
+ 
+ /*
+@@ -182,6 +185,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
+ 				return -ENOMEM;
+ 			set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+ 					      __pgprot(_PAGE_TABLE)));
++			kvm_account_pgtable_pages(next_ptep, 1);
+ 		} else {
+ 			next_ptep = (pte_t *)gstage_pte_page_vaddr(pte);
+ 		}
+@@ -379,6 +383,7 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *gstage,
+ 
+ 		set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+ 				__pgprot(_PAGE_TABLE)));
++		kvm_account_pgtable_pages(next_ptep, 1);
+ 
+ 		if (flush)
+ 			gstage_tlb_flush(gstage, current_level, addr);
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index dee36dc77c8b..e92d564f9c77 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -802,17 +802,18 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
+ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+ {
+ 	struct page *pgd_page;
++	int order = get_order(kvm_riscv_gstage_pgd_size);
+ 
+ 	if (kvm->arch.pgd != NULL) {
+ 		kvm_err("kvm_arch already initialized?\n");
+ 		return -EINVAL;
  	}
+ 
+-	pgd_page = alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
+-			       get_order(kvm_riscv_gstage_pgd_size));
++	pgd_page = alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
+ 	if (!pgd_page)
+ 		return -ENOMEM;
+ 	kvm->arch.pgd = page_to_virt(pgd_page);
++	kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
+ 	kvm->arch.pgd_phys = page_to_phys(pgd_page);
+ 	kvm->arch.pgd_levels = kvm_riscv_gstage_max_pgd_levels;
+ 	kvm->arch.pgd_split_page_cache.gfp_zero = __GFP_ZERO;
+@@ -823,8 +824,10 @@ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+ static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
+ {
+ 	struct page *page = container_of(head, struct page, rcu_head);
++	int order = get_order(kvm_riscv_gstage_pgd_size);
+ 
+-	__free_pages(page, get_order(kvm_riscv_gstage_pgd_size));
++	kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
++	__free_pages(page, order);
  }
  
-+static spinlock_t *current_siglock(void)
-+{
-+	/* Only the current task can replace its own sighand. */
-+	return &rcu_dereference_protected(current->sighand, true)->siglock;
-+}
-+
-+/*
-+ * try_set_current_tsync_marker - mark the current thread group as under TSYNC
-+ *
-+ * Returns false if another TSYNC operation, group exit, or exec is in progress.
-+ */
-+static bool try_set_current_tsync_marker(void)
-+{
-+	struct signal_struct *const signal = current->signal;
-+
-+	guard(spinlock_irq)(current_siglock());
-+
-+	/*
-+	 * Group-exit paths may replace all signal flags, including an active
-+	 * marker.  Treat SIGNAL_GROUP_EXIT as a held marker to prevent another
-+	 * TSYNC operation from starting during group teardown.
-+	 *
-+	 * Like de_thread(), also treat an ongoing exec as a group action in
-+	 * progress.  de_thread() sets group_exec_task in the same siglock
-+	 * critical section that sends SIGKILL to all other threads, including
-+	 * current.  Instead of queuing task_work for exiting threads,
-+	 * restart_syscall() lets current handle its pending SIGKILL.
-+	 */
-+	if ((signal->flags & (SIGNAL_GROUP_EXIT | SIGNAL_LANDLOCK_TSYNC)) ||
-+	    signal->group_exec_task)
-+		return false;
-+
-+	signal->flags |= SIGNAL_LANDLOCK_TSYNC;
-+	return true;
-+}
-+
-+static void clear_current_tsync_marker(void)
-+{
-+	guard(spinlock_irq)(current_siglock());
-+
-+	current->signal->flags &= ~SIGNAL_LANDLOCK_TSYNC;
-+}
-+
-+DEFINE_CLASS(current_tsync_marker, bool, if (_T) clear_current_tsync_marker(),
-+	     try_set_current_tsync_marker(), void)
-+
- /*
-  * restrict_sibling_threads - enables a Landlock policy for all sibling threads
-  */
-@@ -492,6 +539,19 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 	size_t newly_discovered_threads;
- 	bool found_more_threads;
- 
-+	/*
-+	 * Serialize concurrent TSYNC operations to prevent deadlocks when
-+	 * multiple threads call landlock_restrict_self() simultaneously.  If
-+	 * another operation got there first, gracefully yield by restarting the
-+	 * syscall.  This allows the current thread to process pending
-+	 * task_works before retrying.
-+	 *
-+	 * sighand->siglock protects only the marker, not the wait below.
-+	 */
-+	CLASS(current_tsync_marker, marker)();
-+	if (!marker)
-+		return restart_syscall();
-+
- 	atomic_set(&shared_ctx.preparation_error, 0);
- 	init_completion(&shared_ctx.all_prepared);
- 	init_completion(&shared_ctx.ready_to_commit);
-@@ -503,16 +563,6 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 		(restrict_flags & LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS) ||
- 		task_no_new_privs(current);
- 
--	/*
--	 * Serialize concurrent TSYNC operations to prevent deadlocks when
--	 * multiple threads call landlock_restrict_self() simultaneously.
--	 * If the lock is already held, we gracefully yield by restarting the
--	 * syscall. This allows the current thread to process pending
--	 * task_works before retrying.
--	 */
--	if (!down_write_trylock(&current->signal->exec_update_lock))
--		return restart_syscall();
--
- 	/*
- 	 * We schedule a pseudo-signal task_work for each of the calling task's
- 	 * sibling threads.  In the task work, each thread:
-@@ -536,8 +586,9 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 	 * 5) signals that it's done altogether (barrier synchronization
- 	 *    "all_finished")
- 	 *
--	 * Unlike seccomp, which modifies sibling tasks directly, we do not
--	 * need to acquire the cred_guard_mutex and sighand->siglock:
-+	 * Unlike seccomp, which modifies sibling tasks directly, we do not need
-+	 * to hold the cred_guard_mutex or sighand->siglock around the thread
-+	 * walk:
- 	 *
- 	 * - As in our case, all threads are themselves exchanging their own
- 	 *   struct cred through the credentials API, no locks are needed for
-@@ -634,6 +685,69 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 		wait_for_completion(&shared_ctx.all_finished);
- 
- 	tsync_works_release(&works);
--	up_write(&current->signal->exec_update_lock);
- 	return atomic_read(&shared_ctx.preparation_error);
- }
-+
-+#ifdef CONFIG_SECURITY_LANDLOCK_KUNIT_TEST
-+
-+static bool is_current_tsync_marker_set(void)
-+{
-+	return current->signal->flags & SIGNAL_LANDLOCK_TSYNC;
-+}
-+
-+static void test_tsync_marker_free(struct kunit *const test)
-+{
-+	const struct cred *const cred = current_cred();
-+
-+	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
-+	KUNIT_ASSERT_FALSE(test, is_current_tsync_marker_set());
-+
-+	KUNIT_EXPECT_TRUE(test, try_set_current_tsync_marker());
-+	KUNIT_EXPECT_TRUE(test, is_current_tsync_marker_set());
-+	clear_current_tsync_marker();
-+	KUNIT_EXPECT_FALSE(test, is_current_tsync_marker_set());
-+
-+	/* Takes and releases the marker. */
-+	KUNIT_EXPECT_EQ(test, 0,
-+			landlock_restrict_sibling_threads(cred, cred, 0));
-+	KUNIT_EXPECT_FALSE(test, is_current_tsync_marker_set());
-+}
-+
-+static void test_tsync_marker_held(struct kunit *const test)
-+{
-+	const struct cred *const cred = current_cred();
-+
-+	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
-+	KUNIT_ASSERT_TRUE(test, try_set_current_tsync_marker());
-+
-+	KUNIT_EXPECT_FALSE(test, try_set_current_tsync_marker());
-+	KUNIT_EXPECT_TRUE(test, is_current_tsync_marker_set());
-+
-+	/* Restarts without releasing the marker held by another caller. */
-+	KUNIT_EXPECT_EQ(test, -ERESTARTNOINTR,
-+			landlock_restrict_sibling_threads(cred, cred, 0));
-+	KUNIT_EXPECT_TRUE(test, is_current_tsync_marker_set());
-+
-+	/* Clears TIF_SIGPENDING set by restart_syscall(). */
-+	scoped_guard(spinlock_irq, current_siglock())
-+		recalc_sigpending();
-+
-+	clear_current_tsync_marker();
-+}
-+
-+static struct kunit_case test_cases[] = {
-+	/* clang-format off */
-+	KUNIT_CASE(test_tsync_marker_free),
-+	KUNIT_CASE(test_tsync_marker_held),
-+	{}
-+	/* clang-format on */
-+};
-+
-+static struct kunit_suite test_suite = {
-+	.name = "landlock_tsync",
-+	.test_cases = test_cases,
-+};
-+
-+kunit_test_suite(test_suite);
-+
-+#endif /* CONFIG_SECURITY_LANDLOCK_KUNIT_TEST */
+ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
 -- 
-2.56.1
+2.53.0
 
