@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034928;
-	b=33EiTQzUMwnLQeo2OVIH+efsNJbtWtlmSOmm9dHBRskYLg2LYo2B9vfuitBckD33WOm3
-	 fwfm0FKu9nQVILAtPlp3MRJBoOHaw8IGG8BY9HdzdLxfr8XWec84zQdJo/a/8NpGt9JXB
-	 9kYB7h/YIKPSME2crvzjMV3sNWWfTwNpig0+IeyYkmiAs5bgoa0DKXu75iCIPq1wqvmI5
-	 39xcgzUEXmgyrWKnOV4aZehbHtyGM6TMn6DGVG+Ondh7wXXHnpguYuO5ssELKkLPbWJAA
-	 SWtroB+GSDPA2nXa6gR0gcxhcnY4VVmNpAxpCtmtazRicWmKYLzeBaAE53HA/GlUtDQ==
+	t=1796034954;
+	b=Ax95VcsyqObQj7RkVkY92JfwJZkHf5JHqj75peM+rVDryHMmlllNoc6eleDGWaQQLdso
+	 ZDNmWdCTJhHtiUqK8WpJF6PKMcIfJ23qTacwHt36bY2RXeZXSiuqJIpHKHxG7Nt7gCTG9
+	 ksl46UpUJ+zp9da0q9K376xv6Gs8XVolm0KdfeNCi0wEDlFXCRGF4mDvr0sBbySznjFDC
+	 8sdZhKO3xXNQAlbZCAG4zjYkFsEw61RvoXyfRz9SOXih7kGQ1XI1q5BPlVouNYIvLU+d5
+	 kY1nmQY8+ZsEX9jy/RldTCGUEFhuPjIpLxuxL2WXVr2DouG2+8R8yNEzfpMH954nPbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034954;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=D9QQGmYCXG8IJbBSp2eQphxqbRgpZ3psgS79bzniRvE=;
-	b=MJD2ZmNy/nooKuLQzeLDMOXG6sbGKJ5LQLb9Q0PUd0Ab7ucpVDJBiDFrolP/YOGN1UIL
-	 BwGL4aohLbMUf+53DWvhNUYB8OP6SlgjwLEf61sOBIowr0XgVKY5oELNakTLhRNbB9qba
-	 YgiK36vcOYxWy/36Bv1cfBQWv4i1CUa2vgk3MR/TI4HA1hfVWhki5rGz9tr2mDdNcbr6P
-	 Hy8tZJhnITiPtKKvnNChrMj7RUY0JT8yG+AOwSBK9lI62EGCCVkWRpuKysNK/FqXDK+aC
-	 GhMKmolaRCfoWmjQROtPI0hE5qTyqiUQHP2MC/7IPK+aGxi75SqxRiBZdimdWMyQYFw==
+	bh=G8TNC1McseLQe3PfmADJPLEE0HTCfkjFbV9W50W1Ehg=;
+	b=isQCtHOtuWAAprKa0dFbPRfGX8eIoIUr8F6WGb8t4VUBsJnOylofyBqkdlEN8RlXymh1
+	 6JlF+bZ+ZxeKeb+xMdHvdzxYnGrjXumAMHzXJbflksJ1HPMSpWQ60W6bCcWlVU4f342BK
+	 J9dHP4wPdYKMSs7+HNsX0zvDeGuXHJg+zUDKbuvI+egQdtQs5TryxoorWl1DonjXO5MS5
+	 hryHg70hgAajtetlsGN9AzDYdgT3sHmNvZQ7YJtisumvOHs4kyhXLc3SjSvxMCEtKjTfI
+	 ZY8fDqeEiaOemCwmpmLKar6/3f6nqSKgKo/j3U/Vl9Euxr1LBAREoBWNZtRwHVPgYZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k5vMOZL2;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="oL/gaQiq";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218BE606A320;
-	Mon, 30 Nov 2026 10:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218BE606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F33606A31C;
+	Mon, 30 Nov 2026 10:35:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F33606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k5vMOZL2
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oL/gaQiq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=D9
-	QQGmYCXG8IJbBSp2eQphxqbRgpZ3psgS79bzniRvE=; b=k5vMOZL2pJZFklexYi
-	YWB+oTWbJ3bAoPqS2uW9lcDPhh5hsKpM8sxwpUeRWU2J3PQ2/2Hv5oJpj9wCOgRp
-	F53EM3Qm+MM6AeZitqOEIfplkIfQYlXXL6VVaRxK6q9685I1F3irhi3FjBlmhvt/
-	HZU1eQScQnC/eQypW5zfJKoaQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=G8
+	TNC1McseLQe3PfmADJPLEE0HTCfkjFbV9W50W1Ehg=; b=oL/gaQiqly3wHMYty3
+	tXoyEznofSwQoA4drAH5jEPgfEb+p88Jg5yfDydvVDIyNBPM2X+IeK0OraJYjDlH
+	8ommMfY2zzaXgbnMOhhQuYU4gsS6SCzawUFfI/IFZIMJl7mWP4qFNH7Lb8T4YdD/
+	mP/fmMnLR94ZTwIjYGzIDYfN4=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wC3fMxfUQ1rsrJMLA--.43842S2;
-	Mon, 30 Nov 2026 18:35:11 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3Z6NwUQ1r_qIJLg--.52178S2;
+	Mon, 30 Nov 2026 18:35:29 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: "Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>
+Cc: Olga Kornievskaia <okorniev@redhat.com>,
+	linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: target: iscsi: hold cmd_lock and istate_lock across status SNACK recovery
-Date: Mon, 30 Nov 2026 18:35:11 +0800
-Message-ID: <20261130103511.1384218-1-zihengw03@163.com>
+Subject: [PATCH] lockd: serialize host->h_rpcclnt across rebind, bind, and shutdown
+Date: Mon, 30 Nov 2026 18:35:27 +0800
+Message-ID: <20261130103527.1384262-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -61,80 +63,204 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3fMxfUQ1rsrJMLA--.43842S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW5WF15Jry7tw1UZryfXrb_yoW5Xr1rpF
-	yDWa9xCr1UWFWq9rnrX3Wq9rn0ga1rKr9xCa43XF1rXF1UArZ09F4UJ343WFZIvFZ2gFn8
-	Xw4Dt3ZxCayYyrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jhEfOUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QCK2msNUWCS-wAA3H
+X-CM-TRANSID:_____wD3Z6NwUQ1r_qIJLg--.52178S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WFWkKFyDAw15Ww4xZFWrZrb_yoWxCrW8pr
+	9akrZxKrnYgr4UW3y7tF45ZF4fCw1kCw47Ga1kGw1a9F4fJr4aq3WqkFyjvF1rAr1xGFnY
+	gF15Ka1rur1UJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jBUDJUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hGO3msNUXGg4wAA3q
 
-In iscsit_handle_status_snack(), conn->cmd_lock is released right after
-finding cmd, before acquiring cmd->istate_lock, and cmd->istate_lock is
-released before writing cmd->i_state = ISTATE_SEND_STATUS_RECOVERY and
-queueing the command. A concurrent iscsit_ack_from_expstatsn() (which
-locks cmd_lock -> istate_lock) can transition the command to
-ISTATE_REMOVE, unlink it, and free it in that window, causing a
-use-after-free or overwriting ISTATE_REMOVE.
+lockd_down() -> lockd_down_net() calls nlm_shutdown_hosts_net(net) while
+the lockd kthread is still running. nlm_shutdown_hosts_net() shuts down
+and clears host->h_rpcclnt without holding host->h_mutex, racing with
+nlmsvc_grant_blocked():
+- nlm_rebind_host() reads host->h_rpcclnt without h_mutex and passes a
+  freed or cleared pointer to rpc_force_rebind().
+- nlm_async_call() -> nlm_bind_host() drops h_mutex before dereferencing
+  clnt->cl_procinfo and calling rpc_run_task(), allowing a concurrent
+  shutdown to free clnt or nlm_bind_host() to recreate a client on a
+  shutting-down host.
 
-Keep conn->cmd_lock held from lookup through cmd->istate_lock and
-iscsit_add_cmd_to_response_queue(), reject ISTATE_REMOVE as well as
-ISTATE_SEND_DATAIN, update cmd->i_state under cmd->istate_lock, and pass
-ISTATE_SEND_STATUS_RECOVERY explicitly.
+Export rpc_hold_client(), mark hosts h_shutdown and detach h_rpcclnt
+under h_mutex in nlm_shutdown_hosts_net() before rpc_shutdown_client(),
+return a held rpc_clnt reference from nlm_bind_host() (failing if
+h_shutdown), serialize nlm_rebind_host() in nlmsvc_grant_blocked() with
+h_mutex, and release the reference in nlm_bind_host() callers.
 
-Found by LLM-assisted static analysis and compile-tested on x86_64.
+Found by LLM-assisted static analysis; the original rebind/shutdown race
+was reproduced in QEMU+KASAN (slab-use-after-free in rpc_force_rebind())
+and the fix was compile-tested on x86_64.
 
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/target/iscsi/iscsi_target_erl1.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ fs/lockd/clntlock.c |  9 +++++++--
+ fs/lockd/clntproc.c | 11 ++++++++---
+ fs/lockd/host.c     | 24 +++++++++++++++++++-----
+ fs/lockd/lockd.h    |  1 +
+ fs/lockd/svclock.c  |  2 ++
+ net/sunrpc/clnt.c   |  1 +
+ 6 files changed, 38 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
-index d8ca06e69..22638e091 100644
---- a/drivers/target/iscsi/iscsi_target_erl1.c
-+++ b/drivers/target/iscsi/iscsi_target_erl1.c
-@@ -497,9 +497,9 @@ int iscsit_handle_status_snack(
- 				break;
- 			}
- 		}
--		spin_unlock_bh(&conn->cmd_lock);
- 
- 		if (!found_cmd) {
-+			spin_unlock_bh(&conn->cmd_lock);
- 			pr_err("Unable to find StatSN: 0x%08x for"
- 				" a Status SNACK, assuming this was a"
- 				" protactic SNACK for an untransmitted"
-@@ -508,9 +508,11 @@ int iscsit_handle_status_snack(
- 			continue;
- 		}
- 
--		spin_lock_bh(&cmd->istate_lock);
--		if (cmd->i_state == ISTATE_SEND_DATAIN) {
--			spin_unlock_bh(&cmd->istate_lock);
-+		spin_lock(&cmd->istate_lock);
-+		if (cmd->i_state == ISTATE_SEND_DATAIN ||
-+		    cmd->i_state == ISTATE_REMOVE) {
-+			spin_unlock(&cmd->istate_lock);
-+			spin_unlock_bh(&conn->cmd_lock);
- 			pr_err("Ignoring Status SNACK for BegRun:"
- 				" 0x%08x, RunLength: 0x%08x, assuming this was"
- 				" a protactic SNACK for an untransmitted"
-@@ -518,10 +520,12 @@ int iscsit_handle_status_snack(
- 			begrun++;
- 			continue;
- 		}
--		spin_unlock_bh(&cmd->istate_lock);
--
- 		cmd->i_state = ISTATE_SEND_STATUS_RECOVERY;
--		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
-+		spin_unlock(&cmd->istate_lock);
+diff --git a/fs/lockd/clntlock.c b/fs/lockd/clntlock.c
+index f797cc99f..fa0070772 100644
+--- a/fs/lockd/clntlock.c
++++ b/fs/lockd/clntlock.c
+@@ -58,8 +58,13 @@ struct nlm_host *nlmclnt_init(const struct nlmclnt_initdata *nlm_init)
+ 				   nlm_init->net, nlm_init->cred);
+ 	if (host == NULL)
+ 		goto out_nohost;
+-	if (host->h_rpcclnt == NULL && nlm_bind_host(host) == NULL)
+-		goto out_nobind;
++	if (!host->h_rpcclnt) {
++		struct rpc_clnt *clnt = nlm_bind_host(host);
 +
-+		iscsit_add_cmd_to_response_queue(cmd, conn,
-+						 ISTATE_SEND_STATUS_RECOVERY);
-+		spin_unlock_bh(&conn->cmd_lock);
- 		begrun++;
++		if (!clnt)
++			goto out_nobind;
++		rpc_release_client(clnt);
++	}
+ 
+ 	host->h_nlmclnt_ops = nlm_init->nlmclnt_ops;
+ 	return host;
+diff --git a/fs/lockd/clntproc.c b/fs/lockd/clntproc.c
+index f8018bfe9..dcc89f8ee 100644
+--- a/fs/lockd/clntproc.c
++++ b/fs/lockd/clntproc.c
+@@ -288,7 +288,9 @@ nlmclnt_call(const struct cred *cred, struct nlm_rqst *req, u32 proc)
+ 		msg.rpc_proc = &clnt->cl_procinfo[proc];
+ 
+ 		/* Perform the RPC call. If an error occurs, try again */
+-		if ((status = rpc_call_sync(clnt, &msg, 0)) < 0) {
++		status = rpc_call_sync(clnt, &msg, 0);
++		rpc_release_client(clnt);
++		if (status < 0) {
+ 			dprintk("lockd: rpc_call returned error %d\n", -status);
+ 			switch (status) {
+ 			case -EPROTONOSUPPORT:
+@@ -344,6 +346,7 @@ static struct rpc_task *__nlm_async_call(struct nlm_rqst *req, u32 proc, struct
+ {
+ 	struct nlm_host	*host = req->a_host;
+ 	struct rpc_clnt	*clnt;
++	struct rpc_task	*task;
+ 	struct rpc_task_setup task_setup_data = {
+ 		.rpc_message = msg,
+ 		.callback_ops = tk_ops,
+@@ -361,8 +364,10 @@ static struct rpc_task *__nlm_async_call(struct nlm_rqst *req, u32 proc, struct
+ 	msg->rpc_proc = &clnt->cl_procinfo[proc];
+ 	task_setup_data.rpc_client = clnt;
+ 
+-        /* bootstrap and kick off the async RPC call */
+-	return rpc_run_task(&task_setup_data);
++	/* bootstrap and kick off the async RPC call */
++	task = rpc_run_task(&task_setup_data);
++	rpc_release_client(clnt);
++	return task;
+ out_err:
+ 	tk_ops->rpc_release(req);
+ 	return ERR_PTR(-ENOLCK);
+diff --git a/fs/lockd/host.c b/fs/lockd/host.c
+index d572cb275..aebeabb04 100644
+--- a/fs/lockd/host.c
++++ b/fs/lockd/host.c
+@@ -146,6 +146,7 @@ static struct nlm_host *nlm_alloc_host(struct nlm_lookup_host_info *ni,
+ 	host->h_server     = ni->server;
+ 	host->h_noresvport = ni->noresvport;
+ 	host->h_inuse      = 0;
++	host->h_shutdown   = false;
+ 	init_waitqueue_head(&host->h_gracewait);
+ 	init_rwsem(&host->h_rwsem);
+ 	host->h_state      = 0;
+@@ -386,7 +387,7 @@ struct nlm_host *nlmsvc_lookup_host(const struct svc_rqst *rqstp,
+ 
+ 	chain = &nlm_server_hosts[nlm_hash_address(ni.sap)];
+ 	hlist_for_each_entry(host, chain, h_hash) {
+-		if (host->net != net)
++		if (host->net != net || host->h_shutdown)
+ 			continue;
+ 		if (!rpc_cmp_addr(nlm_addr(host), ni.sap))
+ 			continue;
+@@ -463,6 +464,11 @@ nlm_bind_host(struct nlm_host *host)
+ 	/* Lock host handle */
+ 	mutex_lock(&host->h_mutex);
+ 
++	if (host->h_shutdown) {
++		clnt = NULL;
++		goto out_unlock;
++	}
++
+ 	/* If we've already created an RPC client, check whether
+ 	 * RPC rebind is required
+ 	 */
+@@ -513,6 +519,9 @@ nlm_bind_host(struct nlm_host *host)
+ 		}
  	}
  
++	if (clnt)
++		rpc_hold_client(clnt);
++out_unlock:
+ 	mutex_unlock(&host->h_mutex);
+ 	return clnt;
+ }
+@@ -650,13 +659,18 @@ nlm_shutdown_hosts_net(struct net *net)
+ 	dprintk("lockd: nuking all hosts in net %x...\n",
+ 		net ? net->ns.inum : 0);
+ 	for_each_host(host, chain, nlm_server_hosts) {
++		struct rpc_clnt *clnt;
++
+ 		if (net && host->net != net)
+ 			continue;
+ 		host->h_expires = jiffies - 1;
+-		if (host->h_rpcclnt) {
+-			rpc_shutdown_client(host->h_rpcclnt);
+-			host->h_rpcclnt = NULL;
+-		}
++		mutex_lock(&host->h_mutex);
++		host->h_shutdown = true;
++		clnt = host->h_rpcclnt;
++		host->h_rpcclnt = NULL;
++		mutex_unlock(&host->h_mutex);
++		if (clnt)
++			rpc_shutdown_client(clnt);
+ 		nlmsvc_free_host_resources(host);
+ 	}
+ 
+diff --git a/fs/lockd/lockd.h b/fs/lockd/lockd.h
+index 14cc952fe..ca2e03570 100644
+--- a/fs/lockd/lockd.h
++++ b/fs/lockd/lockd.h
+@@ -93,6 +93,7 @@ struct nlm_host {
+ 				h_server     : 1, /* server side, not client side */
+ 				h_noresvport : 1,
+ 				h_inuse      : 1;
++	bool			h_shutdown;
+ 	wait_queue_head_t	h_gracewait;	/* wait while reclaiming */
+ 	struct rw_semaphore	h_rwsem;	/* Reboot recovery lock */
+ 	u32			h_state;	/* pseudo-state counter */
+diff --git a/fs/lockd/svclock.c b/fs/lockd/svclock.c
+index 495eacb32..1daa82179 100644
+--- a/fs/lockd/svclock.c
++++ b/fs/lockd/svclock.c
+@@ -835,7 +835,9 @@ nlmsvc_grant_blocked(struct nlm_block *block)
+ 	 * Just retry the grant callback, possibly refreshing the RPC
+ 	 * binding */
+ 	if (block->b_granted) {
++		mutex_lock(&block->b_host->h_mutex);
+ 		nlm_rebind_host(block->b_host);
++		mutex_unlock(&block->b_host->h_mutex);
+ 		goto callback;
+ 	}
+ 
+diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
+index 6cedc824c..5e9f2d484 100644
+--- a/net/sunrpc/clnt.c
++++ b/net/sunrpc/clnt.c
+@@ -1048,6 +1048,7 @@ void rpc_hold_client(struct rpc_clnt *clnt)
+ {
+ 	refcount_inc(&clnt->cl_count);
+ }
++EXPORT_SYMBOL_GPL(rpc_hold_client);
+ 
+ /**
+  * rpc_release_client - release a reference on an rpc_clnt
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
