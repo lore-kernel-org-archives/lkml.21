@@ -1,72 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026435;
-	b=z9oNC/5KmyH8SJhulcJPlxGxi+yjXtAcNk4GV2Swcq463ahHKVQx3wMayi3CoGN07V1t
-	 OV2qxk0lWqSmGytCV029FGt/HR8fax81w2hfb/QdvIhNdc+37aY1ZYGf/VyhKH0Hqii2b
-	 B0OV4oRwLCegDYj1p4RGf4V44PcoulsuvrVR4XmGRAarL2++ottHFHwfGNptEJUcYMs3Y
-	 M7GmKcjrmTX/sLfkD5E80yCqlPCWzTfaA5OPFi+ts0ZqrPSZ4P9tjy1beG7sTH66dkaMW
-	 dcL2mUr4Kqmrdcpdk9jQYGJMWU/IU51vRAUVcAZ2nJ/QA1fFi+CEiMpqh1K7OQjvnyA==
+	t=1796026440;
+	b=k68AizjFpRvRCgMGOqWt/pqPTNt4mlS74ZybMKLFLgHNV7H3aXWU67dC5HvxtEPKOKEj
+	 TrwDu5DoFYlFp0NQftyLjDFgiwOUMRKpIhFaj7lNefywPl1MZSK2/gxOseB/ZjI19F2R/
+	 NmkSodDpk9UKUn09FhKWulikX4bYQyWoN+omVH4rQq1Fy+GxfZJN2fqWL5qMnYnLmd2AV
+	 TZjiT7+33/i83YPyr6KpycvZFhsF5Ms5IQEjoiUVitOHn1KLy+ZbzkDD6WXuavr0j2uFk
+	 z3+kRuZd1Ktja7lz6ihUZjxLdog0k+vTTpPhPENbjx2//MXrxa/p117wrydbvbmvfGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026435;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=usQKWZO5e9BNa0aO09c76gRGsHD7exQpLCXz1DiKwpM=;
-	b=h1ZQhQv3VwXcTbvlmvtfp/3QqKfXiB/UlmnXiWtpRwLudFto5+smZt1J2ag5ieax/KnS
-	 qHuNULdRui2XaoRzR6jwr+N74wpU6cZiLS7I7tcy4xq+t6rX5BQfCg5zzjuKlFMB2W86q
-	 WsO2VUMYcbUK9Hq0wt+OPCGQRiLM6+5XnItc8QhSrzMbT5mxKMXMgEvX6WGtsHtJhQ+VX
-	 VZBeKrnc/Fqr1o8AqR56oZVCbAp8ggSgnno1t/ljqnG0nnOnvD3SmRkms3oUMKBCFHZT5
-	 YX5OPBy2DF2LmifouRbnJaP0U4Px/6/T9qZPHrd8pmhFlziAaPTs7BM71iJcrSgM8zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026440;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=GI67NFo4gGvPtJJ63a155tiuImqQ5CGlBasl2fA6Bxg=;
+	b=pyZTo5V1BAEAhnmY93GX/2OYj86Olx25NfGZAu6HPYzAfRmttpKMBQhXnOGxoznajVnh
+	 dfViD19uygMZ3Pff1xFbL+krC+6Do7GD31CUd/FQ7FGheUQeA7XTUz+lQ32Z2QeBpQgVF
+	 jyEW2Tl0OX8rQr3KiUHIK5KT/csGriw6tNUt7F5Al7gfMpFULIFHtOCVYmC+i3R+g84aj
+	 jQFsfdJayfrBKrDqy426wXmmn41N+v1RLYwXGt2LhdfeufQFxbYHvCBtEQk5sSjB7zDYi
+	 iSTQuiaCq6BihtY7PYM2IK0IWhBNazV4kOrcLuONRdttRr7yq6/XwWed+kP6fLs4SLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VDLRWcni;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MH6LEeJP;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="PYQT99x/";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B071606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B071606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51355606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51355606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VDLRWcni
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=usQKWZO5e9BNa0aO09c76gRGsHD7exQpLCXz1DiKwpM=; b=VDLRWcniRgeuvfybTnzzwhS8eT
-	NX6dbkdTS0QKd+oY11kBmqSPAffzLqMiH4qp4H7lz449x2nTCKSmc5BvdqlG14JwJ/RGgVEqGy4df
-	ukm4sUWYq3iEhNuj+EdG3WpZw080i4b4HJjXC1VGuX+d8AAgWvmnO7JrqfKfoXKVBUxSKAJSn75Ra
-	JViO5SBbdv1J3in511wjCMsOJXti+OrUK61B4SGF3s45Wk3uAvfF7T6u2WQvpoRQ2BDHe8DPUzbIw
-	OD18ZSxdGG3dV4b1euu0UBp/B+IY/ADUXQFkQ0i4LIU0rxcrK/K7bQUPaKRRJjoyMn5nVRWyHFpHv
-	xOGfwUNQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwWD-00000009efn-1Pqv;
-	Mon, 30 Nov 2026 08:13:49 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 5423F3011E4; Mon, 30 Nov 2026 09:13:48 +0100 (CET)
-Date: Mon, 30 Nov 2026 09:13:48 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Christian Loehle <christian.loehle@arm.com>,
-	Mehmet Fide <mehmet.fide@gmail.com>, Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] sched/fair: Skip PELT on !CONFIG_SMP
-Message-ID: <20261130081348.GJ2668804@noisy.programming.kicks-ass.net>
-References: <f5f09e6d-a69e-497f-a740-a24849b75b6c@arm.com>
- <20261129193248.858301-1-mehmet.fide@gmail.com>
- <cbddd151-dd01-4884-a485-8cda8cac789d@arm.com>
- <4c3bf78f-55e3-411c-92fe-4eabaff6a23c@amd.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MH6LEeJP;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PYQT99x/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796026438;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=GI67NFo4gGvPtJJ63a155tiuImqQ5CGlBasl2fA6Bxg=;
+	b=MH6LEeJPtJqACNHC4q/fxEdfAyqiLhT60S4Q8OUsX0yUw5thiv6FdSFNJzkntCX1oh26qe
+	LsL1nW2f/sa5QcGVvAROq9qcPN1fqfnxurXHY8cswYqsA8qxDpYjkcVhCLHFMTMWyJCVLb
+	M5a+LbVlfGssmFLRLNOszvyZXD5oO5M=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-438-tSXZtJ6jOlqnmpqe10f2nw-1; Mon, 30 Nov 2026 08:13:56 +0000
+X-MC-Unique: tSXZtJ6jOlqnmpqe10f2nw-1
+X-Mimecast-MFC-AGG-ID: tSXZtJ6jOlqnmpqe10f2nw_1796026435
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4ad3d35e899so82833425e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:13:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796026435; x=1796631235; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GI67NFo4gGvPtJJ63a155tiuImqQ5CGlBasl2fA6Bxg=;
+        b=PYQT99x/1x7B/kd8VvRH9APKwhRcib73R57RF5E/BwGI0LO6TafzCa0Gpj6w3z/wjf
+         +xna4x1XmRIkUVRD/hYX+61/5CE55bSb8/E5dYL8ZXLwPhojGItJaVNJMEXYH8uupUkX
+         Fc1E0PucYUK/EP8ccSJU6m+R05lnJlNcWw8LgR3qeGKPi+N5vYBkEPtG68i9OXlWp8TS
+         PdIxhHcj2kJajjrkSW5ffhtKLO5NcPK7KXM/gZxuaa2yrdLfC7g0ppWaobtgZyIYb/ls
+         yqY5UghH9HhJRbzEMXW9fYaIbB920SVpyT4PPre2JYne9RvzJr72tWQt4slsGOLBPaWn
+         nMAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796026435; x=1796631235;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GI67NFo4gGvPtJJ63a155tiuImqQ5CGlBasl2fA6Bxg=;
+        b=X6Q0LnuXbdJodkmyjPIPJGPhPB5m9fIVg4PC1taw4lLwj5LRJzCQn9FzgVV1M3ohD8
+         1cC8ma8M6+yJwKFSXRCIEYrn1zuf+H5re4ginSPwzaXFX27R6zxYMMefTFjP08kxgj8Z
+         U2N/8S4k0FGwf5uBPXBgvAkZWPo+uNmaquGMRjaCHSYhvNtzzopQ9AfQbRdg3nIxHgZF
+         TPybvv4JHjtVP/d/6DuQ/H3svut5Ph2VEcDeRu1VZFpjSoddJ6/WZlIsrIJmNflUrJM3
+         n573njXLgAX5h5Cdr/ypg19Ft83Jwm9o6Mpn1Ky/KiahrkDkZxFDZmaaKK3pfAQDm/QN
+         57xA==
+X-Forwarded-Encrypted: i=1; AL+hErH6sxzw4NeqwnHO/mGdSicvvFvtBrKPR5qBcfJTeS1hFzzSHbhpXDRh5fupLtXBO74MF1StFTq30WdNGBo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZptsJ33xu5si41vXbtGarNOz7IkXeOWZBl260bH6cP2dBjaYy
+	GvflF+JpUodgjLn/aJ27Xzh+9wDJkLgVJbQq3JVCmfmlupXbIYz5A1lTa9y2s1BW2uuXy5qT8kc
+	rLaZYcqmM3CdKbiIqjvOabsdu5vY3hjuMv2+I2RK1ky1no7TJ1IZUQxK3SdOCIxFAyQ==
+X-Gm-Gg: AZFdTZeoO7DO0p1klMe28eDWVAoFZXsLBVkNNzFN4J0NJIXOEsRJFBhfn1RHAnQqU3Q
+	j3bacsrcH8+3GT2NT9vS9430UMEJjJgbKfxFE6Br4NY3L8wycT6PgwzgGQMmqZYXEcZrEcujL79
+	HouuOs9S4crPm4vO7lY3HgeR6XjJhhpOZkQtNw+KIyFjGMCdCzr8dRsybzUwncikD5snJ92diea
+	Qomyne+GTww8pXc9ExtYYiG1rHcbYvfDgC3hTo67bYHjaceZMTS78n+pvrdn88PRhJgxaYwn6hB
+	mnNIlvBdQpINQ8sTg6YPzOhHOsgfRdPbuhX7o7qxooom4onY6bhUpKa2DknD55ehyjwWTODroFK
+	fb9ZMB/lA23pZb8ROTYMB4oYHrSvHNkKGSUy3pVpoKCngkM3aMfNC88CAvGVQt7gEUvhbhSmDny
+	o4Yw==
+X-Received: by 2002:a05:600c:4e0d:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bb8882445cmr608885915e9.26.1796026434900;
+        Mon, 30 Nov 2026 00:13:54 -0800 (PST)
+X-Received: by 2002:a05:600c:4e0d:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bb8882445cmr608885615e9.26.1796026434571;
+        Mon, 30 Nov 2026 00:13:54 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1257726705e9.13.2026.11.30.00.13.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:13:54 -0800 (PST)
+Message-ID: <97835b29ccb9f9d0e504d38e2b10a2a2eb123a30.camel@redhat.com>
+Subject: Re: [PATCH] rv: Select RV_LTL_MONITOR for all LTL monitors
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Karl Mehltretter <kmehltretter@gmail.com>, Steven Rostedt
+	 <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+	 <mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>, 
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 09:13:52 +0100
+In-Reply-To: <20261130005328.11709-1-kmehltretter@gmail.com>
+References: <20261130005328.11709-1-kmehltretter@gmail.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,39 +133,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4c3bf78f-55e3-411c-92fe-4eabaff6a23c@amd.com>
 
-On Mon, Nov 30, 2026 at 09:24:18AM +0530, K Prateek Nayak wrote:
-> Hello Chris, Mehmet,
-> 
-> On 11/30/2026 1:23 AM, Christian Loehle wrote:
-> >> I went by the cover letter of the series, which asked for UP
-> >> improvements through "well-placed IS_ENABLED(CONFIG_SMP) kind of
-> >> toggles". If seven of them in fair.c are too many for 7-22 % on the
-> >> round trips of a UP board, is there a form you would accept?
-> >>
-> > 
-> > You'll be glad to hear that I don't call the shots here ;)
-> > The feeling I get is that scheduler folks dream of dropping support
-> > for CONFIG_SMP=n altogether if there was a way that they could...
-> 
-> Peter and Ingo did drop a bunch of CONFIG_SMP specific build handling
-> since UP builds were failing frequently from not testing those
-> configs enough but I agree that even "well-placed" sprinkling of
-> !IS_ENABLED(CONFIG_SMP) is pretty ugly in scheduler path.
-> 
-> Enabling building with schedutil for UP is the right thing to do IMO
-> too so ack on that direction.
+On Mon, 2026-11-30 at 01:53 +0100, Karl Mehltretter wrote:
+> Enabling the wakeup monitor without the sleep and pagefault monitors
+> breaks the build:
+>=20
+> =C2=A0 kernel/trace/rv/monitors/wakeup/wakeup.h:23:31: error: 'RV_MAX_LTL=
+_ATOM'
+> undeclared here (not in a function)
+>=20
+> RV_MAX_LTL_ATOM and the members of struct ltl_monitor are only defined
+> with RV_LTL_MONITOR. The sleep and pagefault monitors select it, but the
+> wakeup monitor only selects LTL_MON_EVENTS_ID. So do the Kconfig files
+> rvgen generates for LTL monitors.
+>=20
+> Select RV_LTL_MONITOR from LTL_MON_EVENTS_ID, like HA_MON_EVENTS_ID
+> selects RV_HA_MONITOR.
+>=20
+> Fixes: 6fdaab4e1636 ("rv/rtapp: Add wakeup monitor")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+> ---
 
-Right, 99% (probably more) of the Linux kernels out there run SMP. It
-makes absolutely no sense to invest in UP. All it generates are (mostly
-trivial) build failures that nobody cares about.
+Good catch, thanks!
+Technically speaking, the issue was there way before the wakeup monitor, ju=
+st
+other monitors selected both LTL_MON_EVENTS_ID and RV_LTL_MONITOR so it cou=
+ldn't
+show up.
 
-Now; there was a patch that make PELT less expensive over-all:
+From stable's perspective this doesn't make any difference so your Fixes ta=
+g
+should work just fine.
 
-  https://patch.msgid.link/18e8d60c92652608.3137322e32332e3235332e313736.371783.0000sendgmr%40google.com
+Acked-by: Gabriele Monaco <gmonaco@redhat.com>
 
-Which is a win for everybody.
-
+> Assisted by an LLM.
+>=20
+> Build-tested on x86_64 with GCC 14.2, CONFIG_RV_MON_WAKEUP=3Dy,
+> CONFIG_RV_MON_SLEEP=3Dn and CONFIG_RV_MON_PAGEFAULT=3Dn. Without this pat=
+ch,
+> kernel/trace/rv/ fails to build. With it, the whole kernel builds
+> without warnings.
+>=20
+> =C2=A0kernel/trace/rv/Kconfig | 1 +
+> =C2=A01 file changed, 1 insertion(+)
+>=20
+> diff --git a/kernel/trace/rv/Kconfig b/kernel/trace/rv/Kconfig
+> index 9bfd429ff..24a400b83 100644
+> --- a/kernel/trace/rv/Kconfig
+> +++ b/kernel/trace/rv/Kconfig
+> @@ -18,6 +18,7 @@ config DA_MON_EVENTS_ID
+> =C2=A0
+> =C2=A0config LTL_MON_EVENTS_ID
+> =C2=A0=09select RV_MON_EVENTS
+> +=09select RV_LTL_MONITOR
+> =C2=A0=09bool
+> =C2=A0
+> =C2=A0config RV_LTL_MONITOR
+>=20
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
