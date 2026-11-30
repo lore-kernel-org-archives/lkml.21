@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043382;
-	b=c+wV594hC9B1frsDMkdbju46FDKbWL/tp/f9ARCMvRuZzQIdFsJFSgarcZM4ZIzNnfBm
-	 OZouRS9n24k/+uSWiUCHxe7766pnRByKykV0upvvWUsjsGfTEkoWJZuDgrQsOFh1oHn6H
-	 VoYxZtlaW2uH5jDZ1didXej+rA0NVuV5KmW80nrRhTHNQjz1Vq7NE6o3bnEJKXzCN326y
-	 zP2i1lo+btLSxu6b9i3ySt9eObL3yovyiduPQFXjDxbzEplpOm11yc0hCxf2EorLgWgqn
-	 IoI1I0rcKqQEnkyivZ+e6PYDauY/+n51IqDzhlhCTNVKQLY9WZxp7l4XM5YpfF1Fi6Q==
+	t=1796043383;
+	b=IqWlnACxnQ9x10mqqwaeRcTxJM35uqqT6XfFfQWMY2Fzimb/iScj+7PzYRAPP3UrsEMa
+	 ZTvk2sHgojNowy3JXj20u4bi9HFx3CKfeFJICRL0dRTQxZaAPFQXBfkTeBvHbZlqnPYU9
+	 GlfBvn4htujZFDEFY5hz9Dt+h2lBnd3h3NNFJy/hoD0N0ZgDUGRfebiYl6m+T7q2jp/+O
+	 XUUTqDVGdt+cvOSPmyjy+gMztnV5oWFivXrIm4rmKOddEvqWfRZqNtNatYfTmVS+CeAN+
+	 uYavAYKCC01uN0PkB2zmoYZIcLvDF4YUtTmMXgUpiUjM052KlFJoKg6Mg1nCidkIVFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043383;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=PU/EFB+VchMZfy9q7Y3QQl5gRcVp9NfFdbFPAQA+Sio=;
-	b=BBwChjIK5JORZOTfaCkWc6vyfksbg+9OsHanYL5S2mIsxa/VgSJ7GokhkXcg1tnNwT3h
-	 vn9xYTPauP74BTTnU2Hv5gECP7IDkOn/clgrS/8HbMnzi3tMjD+41SW5+CZkvx2JhdtT3
-	 86gfeakEJPctqoyHYF7Bkfht/KjLWNXUpP0trtZskAC9347lWLsDkEGuREgFpeTCiV6Wx
-	 6+ghIIwXeHOq2k9wdgonwmkCwH16F9qn35CKhWo7VMrtdvtOJCThSaRdQAX7UEAZK1FXN
-	 JkgQUonHnjcpdCXBPb9L3us+8zA12iqWHWWm288zfjMQ40Rrazzdy9YqiQKwnWAwzRw==
+	bh=urrgTOdhrZbA2FGtYgxftgMNBud/Y8/6+LuWZZfe/7k=;
+	b=MruMY5gQtB0t3tG2bn2qpEcIHKqERgFT5ms+yXqEqwStDthGvEX/IGZZj4BQ6z59YPJr
+	 v5rOvePYRQgPHE8Oo8pwBS9jNCpq4TNyRCN5kfiweoIcVVG5+lSkwF5oD8tKoTEPAsxum
+	 0AcrQNPGwEf1pWUQc7ZXmC7PCBB3252s6qnKo6DKj5V+j7ILb0x7vwGJL28YGfyZG/ohX
+	 VtUnaMtOVY/xQ4ctf7QZQJMEqq2mPvzSashzn7jeJiBXQ+tQfKV9w8xecTZ2syYgvHP+J
+	 fMCDS75apzgy+X1i9T3rweXNquHilz43bLHK9hjlj6U1X5fI7SeeL51XbEO/ew3n9Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jyYmOERM;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="R/XmzgCs";
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6D4606A6B8
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:56:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE6D4606A6B8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F858606A699
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F858606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jyYmOERM
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so110302455e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:56:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R/XmzgCs
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so81750435e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:56:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043380; x=1796648180; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796043381; x=1796648181; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PU/EFB+VchMZfy9q7Y3QQl5gRcVp9NfFdbFPAQA+Sio=;
-        b=jyYmOERMPJBaaTykdwcE+7a/egr9G1q4p+0Zd5gWZvqYjmXmqeyCAkPNg3Mu9EIXFz
-         NurXwQyAHkNCy/kv3ovvhUdaTpO436QqQ93T73QF1Iewjv/mt80xwl+QPIr424vmxkhR
-         9d9rOu2yhm3z9nFvXpvwhAP98Nw9W0NZqHRGCeAdYpw4HDTK4xk2bsO6VGpUNHfxf9+i
-         YVxw2TI+NSC6LsiGbpgoHgTAIlhdklqIQzyFftLTwzbPoeekNvi02JXYuDwiOP1Dp8wu
-         QGY0+MOGApEFfXIh4a1Pp55cU58A2cyGVlmDKu62YfD7lAvx5sRImNl6zA/3KTLheuaN
-         WaIw==
+        bh=urrgTOdhrZbA2FGtYgxftgMNBud/Y8/6+LuWZZfe/7k=;
+        b=R/XmzgCsc4wAyxX59hEj3LZNNluR5n2s5hJJFgTd3C7d4xfalVu8jnkpLFdq+JxsjB
+         oofHzWc066DpmAKPU5ozDnIyal5OmqPlT0Va3TACnI5k4shhe1FJnRI+ogL0GjtaJqwV
+         s6d7I8VshsKBm19xfMsTW2pTtJfywN6akLDAQ00FDNPvs/B7iE8E3dhCslGzEpoFiyQW
+         OhrozgOzEHF/Z8J1YahaPf6zOewuOdNB9npsPzh4KLM2UBpiVkz40LZXl1W1lsG3wmQ4
+         6mN8h1iRaWRLayNcNZ6qLiKg968ee5W94+w2OYKebyabbXf0ESy62hZ0s32KA39PSK4T
+         DU8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043380; x=1796648180;
+        d=1e100.net; s=20260707; t=1796043381; x=1796648181;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PU/EFB+VchMZfy9q7Y3QQl5gRcVp9NfFdbFPAQA+Sio=;
-        b=kC0FxmzqKqVQq6m7jDB0DzSJ9V4By9SM5Dma0D9bk1MIel6hhbGuDOT/VDMKsQBsVz
-         dP2hnlUAlyaDO7Pu5ugCzc8erI0x10zsjfs08GUCpdeR6pWliO65y08fnFNoxIAaZ49Y
-         bT322YwsKYEFWql3CyzljIy72F8s1gKgmxgwZc/3GcgU3ww6zZujZVALDv+9eUAoRmjf
-         42UhXLPVr5DQ9PwhSbp6tHIp1KV/qabgwLTR2i/wDguyAyPXpKGK2RC3nrsoqwSJJj91
-         t7FIrxjb85dksimEpLI6jK9dR0r+lwyRpv+o7Qadh0mOmsOA3iB1KCfNtmnjEbma0naa
-         bHhA==
-X-Forwarded-Encrypted: i=1; AL+hErF1z47jCLnJ+q4Nd+m9+KN14B3bfz+oiEyZsap4KO16KONPNaooNPL0+SOPk1lByDMDoeXvIRLeJ4dtRWo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BqK9PvRpxcjO8VyrTjjM5Z6aRThy6zWJIgKst92O5ht6UJ8Pv
-	qlvcWgMQH/SKrSo9SA7hlXSWT9p9d9J9p6wUC4kSTvPuE3EsqyeHsk6pYL+MJmK9YAM=
-X-Gm-Gg: AZFdTZdE6ECC5DHj59QjbS63DUkORMwmpFR2omajDsvSZXYJUxgKpFH7jw8ll72Uogk
-	X4IZhvvvT0WLQynIhiMvdepihRtvLXlJYuzAp/0OE5MStWZVRVvPKQsSX6l6fIdD+C8zsLtHREO
-	cqDaOERigvy6eMPEOk0NGwORMyzFS9k0oTpO1GwLjNd/ArZOWTvGhkrS1+QhqfTOhZES+USG3J+
-	nyZUlsWcVILstRYuobTWnDT8cYVLZvfvnG/SGn54n/1ScUmaVVxiQDAJaifCjT1cAjlGL968Kkp
-	wzs6hYrJMii83FoBVazqCHw2l0XABSPcaAlCdrRaappIUB5cYd+lX7CZjpikCA8Tiv7GmuI7osA
-	dKmWWi3DBGMsn+SCO87a+RjjOlFCwcxuqblN/dV6qMSYljsENkITfWN9w+CjsysYXmc3HOieuMm
-	MtSZk7jaVv5VearEEGXjzgKf7VrIm0JAZjDM+QovDVv6SUtrXfaLVx9NjISqkUmLhubM6OpX+Ts
-	Vh35L/HgZlEacf8ZKCPJjv/bcOjxtT0WPQLDe5rRmS9XmvlmI9DicjJlomDd+B6ihY9LpUCNL6u
-	Ni6/pL6aThdj10NFHVrO8T2SEmHVPn/BBIfhIGO2N0hThxXQ5Xfyew==
-X-Received: by 2002:a05:600c:8210:b0:4a1:dbdf:17a8 with SMTP id 5b1f17b1804b1-4bb887e25e8mr650821895e9.2.1796043380169;
-        Mon, 30 Nov 2026 04:56:20 -0800 (PST)
+        bh=urrgTOdhrZbA2FGtYgxftgMNBud/Y8/6+LuWZZfe/7k=;
+        b=yUbNvGjsQLW9ODWihcFyW+jhN/LTDraroB2Z+GVp3CnBVE5uydLiz1tP873qTGg2IS
+         59jj2VcrdfGqHePYlyRitFzSoVcBnu1UZ9vDNSdnQBrovqvitpU7cA6hBdgPW06jFi6C
+         HfiNkh28LLoObp80axFrXK15P4qlz2HDmf6cObAtmDzGypePnrGpzRrvF2qJvb49GKoM
+         7ZiPhHHia9lYk4paZIYeB9Hb7pJYXJ/vFNSUrXi5BF6DiNBCW5eVpH5pF1VCUMhQd37P
+         pPCYyMEO+qJKReguTWHcj44KqOCCEVwt51XTGbHdsDvCfl+4k/oclEgvIp8ggvIdeK8I
+         reQg==
+X-Forwarded-Encrypted: i=1; AL+hErGYpfK+N5ytuTg8vbEbEKmOA1GX02wT6kVgg3haus6jd18wjlokYPuWJP3j+m7v9qGebOd4OpHLNXbKdMs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GRaAvWGG5HbGCe+3hBnvE25G7vQTH0hgFKTlqB51QukNqP5t5
+	/ZkhY3lubL7q72kx3tUZDc0AI5eDTf1/WVOlOpDmM+yQtUxZtSK6j04v0/HjT2HUvmk=
+X-Gm-Gg: AZFdTZeK8iL8ZET3/Gg4TLN7A78+35ZCd/nCipGepvU/+/Xm7+3H/+HSOXOnQenWSH0
+	O25rpTGxHoNWKFIYiCYOzvgFlrxjBxEXgvdwtfg2ppxA3Ye242aMWWkN3bBzDdUjKGoI5sQ2Gzd
+	4VnIpMUWRjdlJiCkb0vDv8rVqf8jaGXRtnG0689Rh8WW7yUDg6CMMZnlWoDqus8LHkKdISx8fAN
+	aduAc196eGmP9Rk07qEryyGdSFloXCHfyE/NlX4N89eq/j73HGmmPSWwco9+tBQwFbPfmeu/qNC
+	9Eife2YdzPyBWrKv2vLe/G6JPYSaCLZzPHHSnJFNhChIFA9mA5lrSgK/lpE8k/nUz96tb1epFtN
+	Y0JvbZHJdbyr8WEdnb2nGLQg8tqhIR5Dq/q/BmuDV3Am4RnxDeFSaTHXX1QT7tO/nGvF0RfeH1i
+	p7+o53tw36AYWCfj1isnBjuqO8cRjf8EyMj8IBoVDytifnptFwMpGKrrpLaZh2XSC7V0yt2w9tD
+	zHEa0MFWSktG2IwRpGcFnBuP5i1+YKU3NsDT6OVG1VguVmqhC9eARxPWNca+ImcavF9rwQdeXCX
+	9uM6XePQcovjHHAdbIwPhXebNiIo1FrI
+X-Received: by 2002:a05:600c:1548:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bb88814405mr687408385e9.13.1796043381519;
+        Mon, 30 Nov 2026 04:56:21 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:19 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:21 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:29 +0000
-Subject: [PATCH v5 17/19] perf test: cs-etm: Add test for per-thread mode
+Date: Mon, 30 Nov 2026 12:55:30 +0000
+Subject: [PATCH v5 18/19] perf test: cs-etm: Test multiple per-thread
+ threads
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-17-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-18-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -113,40 +114,51 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 
-Test that per-thread mode works when the process migrates across CPUs
-and that the decode happens in the correct order.
+Launch something that has multiple child threads, attach to it and
+make sure that all child threads are present in the samples
 
-A TODO is left in for when support for decoding in order with Perf
-records is added.
+This will only work with 1:1 sinks/sources, and looking for TRBE is an
+easy way to guarantee this. In theory this could also work for ETR
+sinks, but we'd have to attempt to record and skip if that fails, which
+would make the test silently skip if the record command started failing
+on TRBE too.
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
+Reviewed-by: Leo Yan <leo.yan@arm.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/tests/shell/coresight/per-thread.sh | 48 ++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ .../perf/tests/shell/coresight/per-thread-multi.sh | 76 ++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-diff --git a/tools/perf/tests/shell/coresight/per-thread.sh b/tools/perf/tests/shell/coresight/per-thread.sh
+diff --git a/tools/perf/tests/shell/coresight/per-thread-multi.sh b/tools/perf/tests/shell/coresight/per-thread-multi.sh
 new file mode 100755
-index 000000000000..8a1ab9d8f1e7
+index 000000000000..bace76cb6a51
 --- /dev/null
-+++ b/tools/perf/tests/shell/coresight/per-thread.sh
-@@ -0,0 +1,48 @@
++++ b/tools/perf/tests/shell/coresight/per-thread-multi.sh
+@@ -0,0 +1,76 @@
 +#!/bin/bash -e
-+# CoreSight per-thread CPU attribution (exclusive)
++# CoreSight per-thread multiple threads (exclusive)
 +
 +# SPDX-License-Identifier: GPL-2.0
 +
 +# If CoreSight is not available, skip the test
 +perf list pmu | grep -q cs_etm || exit 2
 +
-+if ! tmpdir=$(mktemp -d /tmp/perf-cs-per-thread-test.XXXXXX); then
++if ! tmpdir=$(mktemp -d /tmp/perf-cs-per-thread-multi-test.XXXXXX); then
 +	echo "mktemp failed"
 +	exit 1
 +fi
 +
 +cleanup_files()
 +{
++	if [[ $parent ]]; then
++		kill -9 $parent
++		wait $parent || true
++	fi
++	if [[ $perf ]]; then
++		kill -9 $perf
++		wait $perf || true
++	fi
 +	rm -rf "$tmpdir"
 +	trap - EXIT TERM INT
 +}
@@ -154,30 +166,50 @@ index 000000000000..8a1ab9d8f1e7
 +trap cleanup_files EXIT
 +trap 'cleanup_files; exit 1' TERM INT
 +
++# Multiple --per-thread events are only supported with 1:1 sinks/sources
++if ! ls /sys/bus/coresight/devices/trbe* > /dev/null 2>&1; then
++	echo "No TRBE sinks, skipping"
++	exit 2
++fi
++
++# Launch 2 threads to run indefinitely
++nthreads=2
++perf test -w named_threads $nthreads 0 &
++parent=$!
++
++# While parent still exists, wait for the 2 children to spawn
++while kill -0 "$parent" 2>/dev/null; do
++  threads=(/proc/"$parent"/task/*)
++
++  if (( ${#threads[@]} >= $(($nthreads + 1)))); then
++    break
++  fi
++
++  sleep 0.1
++done
++
 +echo "Recording..."
-+perf record -o "$tmpdir/data" -e cs_etm//u --per-thread -- \
-+	taskset --cpu-list 0 taskset --cpu-list 1 taskset --cpu-list 2 true > /dev/null 2>&1
++perf record -o "$tmpdir/data" -e cs_etm//u --per-thread -Se -m,128K --pid $parent > /dev/null 2>&1 &
++perf=$!
++
++sleep 1
++
++kill $parent
++wait $parent || true
++unset parent
++wait $perf
++unset perf
 +
 +echo "Decoding..."
-+perf script -i "$tmpdir/data" --itrace=b -F comm,cpu 2> /dev/null | \
-+	grep -Eo '(taskset|true).*(\[[0-9]+\])' | \
-+	uniq | tail -n 3 > "$tmpdir/script" 2>/dev/null
++perf script -i "$tmpdir/data" > "$tmpdir/script" 2>/dev/null
 +
-+# Check that the decode says it ran on CPU 0, 1, 2, in that order. TODO: The
-+# correct result should be "taskset [0,1,2], true 2" but we don't decode trace
-+# in order of the Perf events yet, so everything is associated with the last
-+# exec.
-+cat > "$tmpdir/expected" << EOF
-+true [000]
-+true [001]
-+true [002]
-+EOF
-+
-+if ! diff -q "$tmpdir/script" "$tmpdir/expected"; then
-+	echo "FAIL: per-thread output doesn't match expected:"
-+	cat "$tmpdir/script"
-+	exit 1
-+fi
++# Check all threads were traced and they have the correct thread name and symbol
++for i in $(seq 1 $nthreads); do
++	if ! grep -q "thread${i} .* named_threads_thread${i}" "$tmpdir/script"; then
++		echo "Error: thread${i} missing" >&2
++		exit 1
++	fi
++done
 +
 +exit 0
 
