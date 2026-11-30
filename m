@@ -1,63 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046250;
-	b=oL9oZYikeAmuceyhgcjz9DYzxWT50IDdTfOjEXwvrD9UQ8RJBKXH3EisF5FW0N+09ZI7
-	 cW7AWxWQ/ix60FFO1bGMystswcg6AzZarPo7t6FRoo0IA1T+AZjt/JIPk/TEonuSAb9xD
-	 CaOVVFNxn1gg5J8xbwWI3YuRT3mDoWtJbqeyoZJ3nfYmyS9yLTt9vlJJcBxD8j5GZZ+VB
-	 efIktXQt+pBPPHkX5oJ+BavtY7llmGZ3ZNdkVao4/4S4XihE4nV04NQezkLDVttLDQQ6B
-	 GAyJ6N0MJk6r588waU+lrletoF1nK+1gkCEnK2KY/PAYpaPtU2aQoD20BVinz2f93wQ==
+	t=1796046269;
+	b=K70oBP+0TrP5+zM4ZBXYPwksjTjdd5yVz31JNHzIMnSzWXAnJg8oUJ3MbxJNF+oZb9sE
+	 oAH5B+RaK9lh284H6wquGneFkpHOPOpQPEunZU5mOF0IZZvbiaz4Td7CiPD9zgusmtigc
+	 qabQP/yA4WgC11bR4jZMXpkteFcqO7EBpIOg7yeTg8nyrdipk/p6M52WNPgEfBTCNI1oX
+	 2m8lpCDob6ZNqJYah+JI9fO0q00/81emtCw4wUzmNXOXNT+1fmLwGQJP5XvdnV8tjWpn5
+	 deIhaGJhBie2LZn/1DMCds8nYm2zt45TbNO0q+pA8rQgBUW8t7AMYPylnHeuBl519NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046250;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=zRIcG1mzGzwoR01F8mrxU/WoS6PcLjmcfpEjbCN7PCg=;
-	b=XV+Aciwb/51BCk6t6eLQm1GLGPR/pitOKlLAKmP3i0l//kmDEEMBqzPCDPa9XKpXNL25
-	 0/GM4ekK1lXyQFs4pJQINYxRySQKWhYpGtOceKOyRN6Wz2hhnfJjhehh3sC8X0qi9DA9E
-	 aALbGBWdxvLfBf9thgdbMNXQrAMI8SeC/hHAAD06bPiZzl9hKBt7LXnVolWkleeirpkRL
-	 9uJNOf0cvqHrsJcacmcNu8kYkX/uHtKIXsrEFzxtW123YiW9QHDnxzqqSvd9QX+x2UOk8
-	 ncaisx38BqHYb48Vb4g5kYEFdJdU+Dq8v6SY7n2CMTW3vHOriprmduKLpRzHFykksdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046269;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wcOd06rw1VJ9DXieOAUcuugWoD5BFmH1snODNPn8kvQ=;
+	b=hs9xLaF7IffAE7SaM0nuFkiYJFj9NydYr+koImbW3QNymS7msoswoho7FuwX5HUMH4cw
+	 Q0zwnrT1IfsAkLUoqLazjF2+1UGGsN0izKZrwmfi2LQTrSz2J0gFKNlBiNH8/7luDE94R
+	 TkhOYhwaxkdqAAOqoBee/0BWEXkPmRmwtHA7vP8e4HIVfu5YuhM1mWW/+4ipK4N3GPc3k
+	 YiosxtfRl3mWEKGc8bgxKspq5YoBUN2tS6hDVIZn1HHgKPpY8WdeR5NJUA8qjsPCLAHZu
+	 SMBB+6HYqSwbHTCBEuV1TymZGiPFn+gYTaf9PQG9a0DVRp8dIlYYIz1Sb9q9uijYczA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W6EFVjqu;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IusO3LBV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dpFXaa5O;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93CF606A334;
-	Mon, 30 Nov 2026 13:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93CF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1343606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1343606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W6EFVjqu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zR
-	IcG1mzGzwoR01F8mrxU/WoS6PcLjmcfpEjbCN7PCg=; b=W6EFVjquUouLnebFhA
-	7bYe1D7ISQawdAgNtZshuksUoa1ch9JzuXsXm2VelsA5cYeAhx+02lb/CwF/OH9x
-	xTO0WokdC2cNRti9F1siCuMO/X59yPA9YFl6/VnpYoU5gRhjuoWonBvjk/Zujmd4
-	BtAA3b7XCO3zS2LDZkyAA5Egg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3H656fQ1rl6KSKw--.9880S2;
-	Mon, 30 Nov 2026 21:43:22 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] lockd: serialize server host->h_rpcclnt across rebind, async submit, and shutdown
-Date: Mon, 30 Nov 2026 21:43:20 +0800
-Message-ID: <20261130134320.1412254-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IusO3LBV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dpFXaa5O
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD86K71841609
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:44:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	wcOd06rw1VJ9DXieOAUcuugWoD5BFmH1snODNPn8kvQ=; b=IusO3LBVtXPLLA5D
+	XR+afbyzHNNpHKJnXJq4LZsa4pLRotHDXcnSBmY9hqm7Z5qPRr5+l7pekwrDWBGW
+	c0NecjJ+kyKtLHu7lUw9aOErRwd6QtTYq1UDfZzdsrxYNbRlpUeIlhOU+n4JPr5B
+	UOE1gyBhrxYDXtH475AcKUww62LnWn+eIn2734AoPfamUsK2YEXU0vDWfUrB6iTG
+	WWLSKHy6tgvPWu6/sZ8fGBf9K/gTgbKoxQLzVBfEYKujgdr6sTkGe/VX8hOo5vIP
+	Lu9coiJM0dAcY7T0KeIqqTxYIj1hYJ4mdpcX+OgD9BWRrJWRqx4ygUQHRbyO/G/Z
+	SWUrlw==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972drtm3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:44:27 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a0522cdaf3so7120310b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:44:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796046267; x=1796651067; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wcOd06rw1VJ9DXieOAUcuugWoD5BFmH1snODNPn8kvQ=;
+        b=dpFXaa5OAEiZO+zSiTr1Kx9UnZJJaDW0r2amj+onDPPA6jZkr5DKNOVV2jZdxGYElt
+         2JzCq2SL9lMICHQzKt8J1XUlwNKhHClS8UTKCoztca8Gy0qAQ9JZCBD+QffsEbzSTR59
+         CygHpKjEj6sXewk2ZGkVhSRQ1GIMf8YeTSZqh4ZptWU7dT36tJ1nUpKgCDu3g1ARD0GP
+         E9B6TkdmK9cdGxs0Ez6ugTImYhbJRJHtCESxqSFpHD8i8L7cDYTSFGBgp5T6crl8dH9O
+         i8EMCrXeDKGSQr4QzOEpHSLCQBQjF+nN7wWRt289AL5+A5FzsYREIC9F1Eu5M12abr5F
+         Kkaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796046267; x=1796651067;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wcOd06rw1VJ9DXieOAUcuugWoD5BFmH1snODNPn8kvQ=;
+        b=SFYT+n+3khCtBxTMV4YY5TUMv0ZzED6bzj8XIfIfGZNxplCovi5MS0Szay80ed3jiU
+         AgXYxS8JyHsdFruqDoqVB6JVJvvSip96nuid+jPaEpYPx9fwy2qBCw9HGVff21VscvVk
+         P/E5izPNpCXQosjc9RxeKEiVUDNY9g77ILHsVwSgfMLaO2ZvkkcoQXxtuFJu7M0gR1ym
+         FYmv49KXKLDhRF9OnQPFqqEF0yjzMyLJ6X8v4/nyG1p9D1+17PxFCYIrYQNddzaBHdLv
+         TKpyqewmjJUBopaet4dpSTJmnFJ+DvjPHa6GzZrGfH+yJYVRJgxtrkvow29EJJRZqPAG
+         QVyA==
+X-Forwarded-Encrypted: i=1; AL+hErH+24m0QsUBj7/RnTwjD+cGO/X9y0sU3wIEiXYUU0Qp8xxnbn5pLAJCPzFjHgpTgLTyz2kM0iZSpfdN7lc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1O0AGfwTlBU03hvCIjMDyMa4H6uVphQYMj1vVeAanBHdyuiMi
+	i4SFbTsUEnBK0+NHJi9jJT8EwGCQt7vFB5m/HdPrCEYF1yFXIORWzGM1rAhzcNQxQTa7hTK5L3l
+	l4hp2YcD0C2E2mjIel4xk2uMYBMJwNUkDCNWbTyVV60xkWQ89xZQieyQMawgeYlq7i0o=
+X-Gm-Gg: AZFdTZd50vyXxeVrGojeUfDYExsQE62ox5Kh5ZIETEzm1rVM5ux2Lo0UFqX+bsemhjt
+	t9LRKouYiF0R8HDCbeec4L/h/BDYCxvT+Pdk7YUr8XmuiXyhNklrw1xH12b73JKcTpPgOsUi5Pc
+	OzFU09Hd4yN6wxDXMQzb6ZxrRff6Osjg/t+Ex8I0tF45iE1joM0lMWV/Nt/ruLBUL2OFv3iCuaF
+	sd/9/GoCfKoN18v/N+X7Mcnx54uFYSsPJuuN7wCqgTYoFbbBzsk+Y+ddODWLYdkWfpfpTIFp8UL
+	DHzqfKxKbdXR0GamPOtVweHfSNQUl/643MLaPFPa1aBy9v7Q3x+vbxWyyJ9Nhx5vy4MWBi7l33N
+	6Qv+QDRsxEAh8gWeOXnwWWAQEik0OxihflwWKyVWbn1SkctKF939oS/dOUU4sUGPtQlNL8uESPc
+	CFGgzmez5jz4Tf5TR5Cdt4FBavFbJZx5ANV4o9RwJ51PNU
+X-Received: by 2002:a05:6a00:4189:b0:899:55e9:880b with SMTP id d2e1a72fcca58-8c87bacb423mr32433195b3a.14.1796046267131;
+        Mon, 30 Nov 2026 05:44:27 -0800 (PST)
+X-Received: by 2002:a05:6a00:4189:b0:899:55e9:880b with SMTP id d2e1a72fcca58-8c87bacb423mr32433149b3a.14.1796046266601;
+        Mon, 30 Nov 2026 05:44:26 -0800 (PST)
+Received: from [10.133.33.226] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b27900sm17978213b3a.47.2026.11.30.05.44.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 05:44:26 -0800 (PST)
+Message-ID: <80895dfb-a8d0-4ac5-af0d-8641ff8d3a93@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 21:44:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,245 +116,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H656fQ1rl6KSKw--.9880S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3GF1UZF15Jr4kAF4Utry8Grg_yoW3Gw17pr
-	9ayFsIkrnaqr4UX3y7tF45ZF4fKwn5Ca1UGa4kG3W3uFs7Gr4aqr1q9FWUuF1rCr47GFn0
-	gF15Wa1Ykry7Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSCJQUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rub62sNfXsESgAA3o
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq: schedutil: Allow use on UP kernels
+To: Christian Loehle <christian.loehle@arm.com>,
+        Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+        Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+        K Prateek Nayak <kprateek.nayak@amd.com>, mehmet.fide@gmail.com,
+        linux-kernel@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        "open list:CPU FREQUENCY SCALING FRAMEWORK" <linux-pm@vger.kernel.org>
+References: <20261129201053.80590-1-christian.loehle@arm.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261129201053.80590-1-christian.loehle@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: eGXBERY5ltcQSP4PdtDjIgwAf_ZnyHi_
+X-Proofpoint-GUID: eGXBERY5ltcQSP4PdtDjIgwAf_ZnyHi_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX8fLoigZqAdFL
+ zjP0IVapU29i9cSfVr/Q+sslWxFYyl66dfFK+P/gb226hx2zyv9/2kwB6dGCrT3Urf0HG3wO4Bz
+ xEqojGszgh90MZLkqlW4EwX7FtckW1DUNykHONNo5CzH1Xv/NTWP+Y33G7ynWL3FXhbKt6+vg9o
+ 12JQ3HhxQNJoQ8RVKyw/NhgXaPG7H8B+EnVGyfhMt927BCnQ/alY3+4eD1JMrDzeWv6Bvl4fXMH
+ HIxzdFwcBJbdsHG9nBIgVXAixE7OtM1OSpv9TwJ56p2Gs9N50IaCWmlVzENYdcR7K+hXI1R3Svv
+ KdmO517K1XSvimxc50t1KbJKKk/lBrisiQT/x7wO8JQ3eR6cz8VIq/fpc6rGvBUDfLHJa6qqgdH
+ Fld+dXjiJTz1zYuJ0t0pdeO0h6fwpSb0myG4UPix2+zRT4fZUSrPU2DsRiyOo8x5Mxk2SE7//J/
+ 4lb+V2zj6DeEsLX8F/A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX7M9/PwPKQVsq
+ s//IJe8u0sSrCuNTtmJnz2yc76XM6PXAHGrPtaTcCaqzObc4elFeuVRkT3fhrDFo2dEEOksCKfZ
+ P8Yb/FhfEA4dxPkslhdByPu74nWabsM=
+X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0d7dbb cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=7CQSdrXTAAAA:8 a=vhx2kk2zp3GypYUHfHwA:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300054
 
-lockd_down() -> lockd_down_net() calls nlm_shutdown_hosts_net(net) while
-the lockd kthread is still running. nlm_shutdown_hosts_net() shuts down
-and clears host->h_rpcclnt without holding host->h_mutex, racing with
-server-side callers:
-- nlmsvc_grant_blocked() calls nlm_rebind_host() without h_mutex, passing
-  a freed or cleared h_rpcclnt to rpc_force_rebind().
-- __nlm_async_call() drops h_mutex inside nlm_bind_host() before reading
-  clnt->cl_procinfo and calling rpc_run_task(), allowing a concurrent
-  shutdown to free clnt or allowing a new async task to be queued after
-  rpc_shutdown_client() has already drained cl_tasks.
+Hi Christian,
 
-Add bool h_shutdown to struct nlm_host (initialized in nlm_alloc_host(),
-set under h_mutex in nlm_shutdown_hosts_net() while detaching h_rpcclnt
-before rpc_shutdown_client(), and cleared by nlm_reopen_hosts_net() in
-lockd_up_net() before opening new sockets so any surviving cached host
-can bind again after a service restart in the same netns). Factor out
-nlm_bind_host_locked() so __nlm_async_call() pins the server host and
-holds host->h_mutex across nlm_bind_host_locked() and the non-blocking
-async rpc_run_task() call, guaranteeing rpc_shutdown_client() sees and
-drains every submitted task. Also serialize nlm_rebind_host() in
-nlmsvc_grant_blocked() with h_mutex.
+Thanks for the patch.
 
-Found by LLM-assisted static analysis; the original rebind/shutdown race
-was reproduced in QEMU+KASAN (slab-use-after-free in rpc_force_rebind())
-and v2 was compile-tested on x86_64.
+On 11/30/2026 4:10 AM, Christian Loehle wrote:
+> Schedutil was restricted to SMP when the scheduler did not provide
+> utilization data on UP. Commit cac5cefbade9 ("sched/smp: Make SMP
+> unconditional") enabled PELT accounting on UP, but schedutil's Kconfig
+> restrictions remained.
 
-Fixes: 3b64739fb928 ("Lockd: shutdown NLM hosts in network namespace context")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v1 -> v2 (addressing Sashiko AI review findings):
-- Do not skip host->h_shutdown entries in nlmsvc_lookup_host(), avoiding
-  allocating duplicate leaked nlm_host/nsm_handle entries for in-flight
-  requests arriving before svc_xprt_destroy_all() completes.
-- Add nlm_reopen_hosts_net() called from lockd_up_net() under nlmsvc_mutex
-  before make_socks() so any surviving cached host has h_shutdown cleared
-  when lockd restarts in the same netns.
-- Hold host->h_mutex (with host pinned via nlm_get_host/nlmsvc_release_host)
-  across nlm_bind_host_locked() and the non-blocking async rpc_run_task()
-  for server hosts so rpc_shutdown_client() cannot return before a newly
-  bound async task is registered on clnt->cl_tasks, avoiding exporting
-  rpc_hold_client().
-- Add Fixes: 3b64739fb928 and Cc: stable@vger.kernel.org.
+[Adding Rafael, Viresh and linux-pm]
 
-diff --git a/fs/lockd/lockd.h b/fs/lockd/lockd.h
---- a/fs/lockd/lockd.h
-+++ b/fs/lockd/lockd.h
-@@ -93,6 +93,7 @@
- 				h_server     : 1, /* server side, not client side */
- 				h_noresvport : 1,
- 				h_inuse      : 1;
-+	bool			h_shutdown;
- 	wait_queue_head_t	h_gracewait;	/* wait while reclaiming */
- 	struct rw_semaphore	h_rwsem;	/* Reboot recovery lock */
- 	u32			h_state;	/* pseudo-state counter */
-@@ -287,10 +288,12 @@
- 					const char *hostname,
- 					const size_t hostname_len);
- void		  nlmsvc_release_host(struct nlm_host *);
-+struct rpc_clnt *nlm_bind_host_locked(struct nlm_host *host);
- struct rpc_clnt * nlm_bind_host(struct nlm_host *);
- void		  nlm_rebind_host(struct nlm_host *);
- struct nlm_host * nlm_get_host(struct nlm_host *);
- void		  nlm_shutdown_hosts(void);
-+void		  nlm_reopen_hosts_net(struct net *net);
- void		  nlm_shutdown_hosts_net(struct net *net);
- void		  nlm_host_rebooted(const struct net *net,
- 					const struct lockd_reboot *);
-diff --git a/fs/lockd/host.c b/fs/lockd/host.c
---- a/fs/lockd/host.c
-+++ b/fs/lockd/host.c
-@@ -146,6 +146,7 @@
- 	host->h_server     = ni->server;
- 	host->h_noresvport = ni->noresvport;
- 	host->h_inuse      = 0;
-+	host->h_shutdown   = false;
- 	init_waitqueue_head(&host->h_gracewait);
- 	init_rwsem(&host->h_rwsem);
- 	host->h_state      = 0;
-@@ -453,15 +454,17 @@
-  * Create the NLM RPC client for an NLM peer
-  */
- struct rpc_clnt *
--nlm_bind_host(struct nlm_host *host)
-+nlm_bind_host_locked(struct nlm_host *host)
- {
- 	struct rpc_clnt	*clnt;
- 
-+	lockdep_assert_held(&host->h_mutex);
-+
- 	dprintk("lockd: nlm_bind_host %s (%s)\n",
- 			host->h_name, host->h_addrbuf);
- 
--	/* Lock host handle */
--	mutex_lock(&host->h_mutex);
-+	if (host->h_shutdown)
-+		return NULL;
- 
- 	/* If we've already created an RPC client, check whether
- 	 * RPC rebind is required
-@@ -512,7 +515,17 @@
- 			clnt = NULL;
- 		}
- 	}
-+
-+	return clnt;
-+}
-+
-+struct rpc_clnt *
-+nlm_bind_host(struct nlm_host *host)
-+{
-+	struct rpc_clnt	*clnt;
- 
-+	mutex_lock(&host->h_mutex);
-+	clnt = nlm_bind_host_locked(host);
- 	mutex_unlock(&host->h_mutex);
- 	return clnt;
- }
-@@ -639,6 +652,23 @@
- }
- 
- void
-+nlm_reopen_hosts_net(struct net *net)
-+{
-+	struct hlist_head *chain;
-+	struct nlm_host *host;
-+
-+	mutex_lock(&nlm_host_mutex);
-+	for_each_host(host, chain, nlm_server_hosts) {
-+		if (net && host->net != net)
-+			continue;
-+		mutex_lock(&host->h_mutex);
-+		host->h_shutdown = false;
-+		mutex_unlock(&host->h_mutex);
-+	}
-+	mutex_unlock(&nlm_host_mutex);
-+}
-+
-+void
- nlm_shutdown_hosts_net(struct net *net)
- {
- 	struct hlist_head *chain;
-@@ -650,13 +680,18 @@
- 	dprintk("lockd: nuking all hosts in net %x...\n",
- 		net ? net->ns.inum : 0);
- 	for_each_host(host, chain, nlm_server_hosts) {
-+		struct rpc_clnt *clnt;
-+
- 		if (net && host->net != net)
- 			continue;
- 		host->h_expires = jiffies - 1;
--		if (host->h_rpcclnt) {
--			rpc_shutdown_client(host->h_rpcclnt);
--			host->h_rpcclnt = NULL;
--		}
-+		mutex_lock(&host->h_mutex);
-+		host->h_shutdown = true;
-+		clnt = host->h_rpcclnt;
-+		host->h_rpcclnt = NULL;
-+		mutex_unlock(&host->h_mutex);
-+		if (clnt)
-+			rpc_shutdown_client(clnt);
- 		nlmsvc_free_host_resources(host);
- 	}
- 
-diff --git a/fs/lockd/svc.c b/fs/lockd/svc.c
---- a/fs/lockd/svc.c
-+++ b/fs/lockd/svc.c
-@@ -231,13 +231,17 @@
- 	if (error)
- 		goto err_bind;
- 
-+	nlm_reopen_hosts_net(net);
-+
- 	error = make_socks(serv, net, cred);
- 	if (error < 0)
--		goto err_bind;
-+		goto err_socks;
- 	set_grace_period(net);
- 	dprintk("%s: per-net data created; net=%x\n", __func__, net->ns.inum);
- 	return 0;
- 
-+err_socks:
-+	nlm_shutdown_hosts_net(net);
- err_bind:
- 	ln->nlmsvc_users--;
- 	return error;
-diff --git a/fs/lockd/clntproc.c b/fs/lockd/clntproc.c
---- a/fs/lockd/clntproc.c
-+++ b/fs/lockd/clntproc.c
-@@ -354,6 +354,27 @@
- 	dprintk("lockd: call procedure %d on %s (async)\n",
- 			(int)proc, host->h_name);
- 
-+	if (host->h_server) {
-+		struct rpc_task *task;
-+
-+		nlm_get_host(host);
-+		mutex_lock(&host->h_mutex);
-+		clnt = nlm_bind_host_locked(host);
-+		if (!clnt) {
-+			mutex_unlock(&host->h_mutex);
-+			nlmsvc_release_host(host);
-+			goto out_err;
-+		}
-+		msg->rpc_proc = &clnt->cl_procinfo[proc];
-+		task_setup_data.rpc_client = clnt;
-+
-+		/* bootstrap and kick off the async RPC call */
-+		task = rpc_run_task(&task_setup_data);
-+		mutex_unlock(&host->h_mutex);
-+		nlmsvc_release_host(host);
-+		return task;
-+	}
-+
- 	/* If we have no RPC client yet, create one. */
- 	clnt = nlm_bind_host(host);
- 	if (clnt == NULL)
-diff --git a/fs/lockd/svclock.c b/fs/lockd/svclock.c
---- a/fs/lockd/svclock.c
-+++ b/fs/lockd/svclock.c
-@@ -835,7 +835,9 @@
- 	 * Just retry the grant callback, possibly refreshing the RPC
- 	 * binding */
- 	if (block->b_granted) {
-+		mutex_lock(&block->b_host->h_mutex);
- 		nlm_rebind_host(block->b_host);
-+		mutex_unlock(&block->b_host->h_mutex);
- 		goto callback;
- 	}
- 
+The Kconfig change looks fine, but one thing may be worth discussing:
+on a single CPU rq->sd is NULL, so the blocked load update never runs
+and rq->avg_rt/avg_dl don't decay until another RT/DL task runs.
+Couldn't that leave the frequency stuck high? Should NULL-domain CPUs
+decay these from the tick, like scx_tick() does?
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+> 
+> Allow UP kernels to build and select schedutil, including as their
+> default governor. Keep the existing performance default for ARM UP by
+> selecting schedutil automatically only on SMP.
+> 
+> Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+> ---
+>   drivers/cpufreq/Kconfig | 4 +---
+>   1 file changed, 1 insertion(+), 3 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/Kconfig b/drivers/cpufreq/Kconfig
+> index edc1299098d4..da6dd2acb3ce 100644
+> --- a/drivers/cpufreq/Kconfig
+> +++ b/drivers/cpufreq/Kconfig
+> @@ -37,7 +37,7 @@ config CPU_FREQ_STAT
+>   choice
+>   	prompt "Default CPUFreq governor"
+>   	default CPU_FREQ_DEFAULT_GOV_USERSPACE if ARM_SA1110_CPUFREQ
+> -	default CPU_FREQ_DEFAULT_GOV_SCHEDUTIL if ARM64 || ARM
+> +	default CPU_FREQ_DEFAULT_GOV_SCHEDUTIL if (ARM64 || ARM) && SMP
+>   	default CPU_FREQ_DEFAULT_GOV_SCHEDUTIL if (X86_INTEL_PSTATE || X86_AMD_PSTATE) && SMP
+>   	default CPU_FREQ_DEFAULT_GOV_PERFORMANCE
+>   	help
+> @@ -97,7 +97,6 @@ config CPU_FREQ_DEFAULT_GOV_CONSERVATIVE
+>   
+>   config CPU_FREQ_DEFAULT_GOV_SCHEDUTIL
+>   	bool "schedutil"
+> -	depends on SMP
+>   	select CPU_FREQ_GOV_SCHEDUTIL
+>   	select CPU_FREQ_GOV_PERFORMANCE
+>   	help
+> @@ -187,7 +186,6 @@ config CPU_FREQ_GOV_CONSERVATIVE
+>   
+>   config CPU_FREQ_GOV_SCHEDUTIL
+>   	bool "'schedutil' cpufreq policy governor"
+> -	depends on SMP
+>   	select CPU_FREQ_GOV_ATTR_SET
+>   	select IRQ_WORK
+>   	help
 
+
+-- 
+Thx and BRs,
+Zhongqiu Han
