@@ -1,97 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002789;
-	b=t18nc3nts9q19Zgg/7rWQsDs2OkCmm9VGmSB3ECnvBUEkT4jN6Qen6y/P/nNfYyVyO6v
-	 A/31NY+wV5ZO1L+KRYLAdK4E97xGMVI5SY8DYzSgLmoWYMKHZR78ZD1wpzLhxaLQmqCxq
-	 KztOMkFcz5udyncz6tQWs6M1EtP4NWogc1c3pUT8SCV8OTfLmQ7ciMEpFojAt6g3+F8gQ
-	 2wUR0AAkzeLlW+by/yzlYdlxr1FjIIETl57FeNlPrXAUSFq4Cm3dv0H8wv/xh7c69m91m
-	 j8xxYxf5zzMg/2lKbBIsViQYrWTox/EceZVnpUDkZwXjXTbh97NwDp8awlmlnbCXwzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002789;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lhppVCfZv4U7kSsGiXB5Ycf1pL+nnnuuOC36LaxA2JY=;
-	b=AbC68LPEE7Yvq7HprNNfFvXqg+lYFcfmy25kWlkaCSJ+46iUfz0v8ez7PtE0EDnKR+qL
-	 tITktbGNJ0XxqJsJqpN5gs9+JuEeSUuH64k1rrTLoef9IpBVjkjtvHxj3hdAwI+8HHwt4
-	 HofqzuQCL1ZfMtHCB6G7OnbdlZvL5M9y5ZJuRKRb3vnrir+Iwcwxs7zaRXpgUKFAX6Abo
-	 knAcNQrbHGKuOfNXt6YrNnsBL+L+8EBGk7trQnXsci9DdcTfJVWV7KXgBSd8c1p/wKNW9
-	 dKbcQkoAEiNXczrWHRg6kX62b5RZuRQZI4EA4sQCtg1qJ5FTS65VyXHKg2ZHGivzP4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DAsVGFQK;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.62
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796002854;
+	b=QR7xPmlrQSJXD+TPntRhaFjibQ9/kJd71OSD1eFPQ3d/YsOLucxeXBM/tZxE2H9Zk7tU
+	 IGh8aYdHxg4hjQ0dZVcWww5Yc9tSGXAoAKmdjf1wsq6/VQdUQm3XAkgPKphMF/oMt5o13
+	 +Ljg6StZEiB7EenjHIjfaMSAzamm5WZNhN6GOl1jQo2G7a96sm2aMJ0LDJVhtZ2rFnC7M
+	 JvLt3XztceHM/xmEyhn9CpO5Ug9alhkqs7B7YBGIB/iMh4gHy0e7sZz4EcqZFp7yplAel
+	 m+Kkw3KUfhrOBhwVO4goj0a94wj3VDLZAU9kJKsqedJ1WD/eE6Rn3qPF+KQlrk9bgTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002854;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4LvdNyTL5fyUBw4sVF9ym3NmbZN8dg98VJpxFoSyYvg=;
+	b=S6JW75IpggRfEH35N4jrQKwqKxz6KsTqChUJkWDuMNMSdpJVBSZUPuyX4/KIVUTjHwix
+	 qi9PxtnmXbghBEhy0aUfqq7WaJs/NPyYS4jP71zXcSstVuYGvHpewLXS5r9t8u/1Cuzpl
+	 lclchNu6aOyB7/le9kfXQmIEOdXCiUdUznpfEw+uQioAS3g8s2EuE2MjSlA7/8J6JF5RC
+	 /ZcGZe0V9+2ZC3Td92CnLe5JLEkyAWr2P7Zvj5Ln6WxnECtdy6rWqzLoC01wvhdZgYf2+
+	 YyjOf+KuZJytyc3cvI1CtnI1wwkDQ03wFsRi8zjYOFBP0U61vZ3najPwpd+ndhWNz5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ctMGHETM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.62
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010062.outbound.protection.outlook.com [52.101.56.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB21606A31C;
-	Mon, 30 Nov 2026 01:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB21606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4328D606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:40:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4328D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DAsVGFQK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796002787; x=1827538787;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=PCbIw8pmKmn9nml2AxwK1elXKvMVCqafjeYNDxkHo98=;
-  b=DAsVGFQKi3Lpx8NYV9kqFsi/wl3p+VvYyYMm/fLQ75L7zJUWjGKRWNHw
-   fPIbzDGSIlmWGaMb+9nmvdie5BtNVQJVY7mMppP59dEs1jjwUVhOzPOW1
-   KmG4fmCeE9Bq+mmWSAUNNL044gk8+0fh03yV8EmGeErVXpK/5ylh6LJMU
-   woNYs9RJN5rQbsF5heTlzE8jvND27OaG+SjFd/uIoU8E3XVoPKcWpvuYk
-   3w20RKa3k7nOECQ8iZKsnbxzXU5N0g5i9uN5ywofSxCSykahhUhcnupem
-   9m5dkF8d5MXpSc/YsHCmZBC+gfb4uCd0yDlxqC0T+Km0JkWQvOgmgC9bD
-   w==;
-X-CSE-ConnectionGUID: 3S799xSoRSqeIpHQki1aMQ==
-X-CSE-MsgGUID: 2JD85StOSi+3/apGx535CQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4730379"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4730379"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:39:46 -0800
-X-CSE-ConnectionGUID: wFfhI1MpTdeVeCA/9QaZPg==
-X-CSE-MsgGUID: 6UuWrgSQTgaiCDG8xDAHZg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="14562484"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 29 Nov 2026 17:39:41 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXqMk-00000001Znt-2n67;
-	Mon, 30 Nov 2026 01:39:38 +0000
-Date: Mon, 30 Nov 2026 09:38:42 +0800
-From: kernel test robot <lkp@intel.com>
-To: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	linux-phy@lists.infradead.org
-Cc: oe-kbuild-all@lists.linux.dev, Thanh Quan <thanh.quan.xn@renesas.com>,
-	Phong Hoang <phong.hoang.wz@renesas.com>,
-	Hai Pham <hai.pham.ud@renesas.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Tam Nguyen <tam.nguyen.xa@renesas.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
-	Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
- driver for R-Car X5H
-Message-ID: <20261130092534.wxcEPXfE-lkp@intel.com>
-References: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ctMGHETM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=p/pueA2JdPXSMZrHHmYVrWpo/eZzEn7fDDgoX4bo+046afeqTmOqrAr+YdkLK3/TPjYRPb/etISeGnmfbzoAnJ/DHSIdnIYYTeypWckib+nL3HLCYxz1raZJOz46aDbi71lUqwDT0B27M2fkU4slY2E7t0D/dCCm1T2k6m7rfAEz/hIZGPpImfDQRn9jiIUEZPnW/xBpVZ6GyCew+jlBXSSUmGd1Coz3qjlK7A3gLOOEvFtq5uSj/55Nbh0O+GometCk5KLbyJ2I+Zh3tvG/l+cu5cSioNWqg83BNDuvz/aWgwyqfNDzDFm78wLdYOSopZOdx17AhY/tnjX2AC8p0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4LvdNyTL5fyUBw4sVF9ym3NmbZN8dg98VJpxFoSyYvg=;
+ b=dDqJDE6GrHBRe7RCTZ+g8U4yf9VUFN+IL8ZcPaUO758eMhJT7+Xz5Ds35xJl13AuUOUgRroHaYTQOmyVTdNKGEOcfE+ILimom3dRGMamlgUdUiAYfaFeXuuoYl4fbehBQdiVy9cpEMj/ncLidhn2w199b2AflyXsrp5pdO6RHxqIr640JEcFgGHEh9porYk2xYv5Q0kn//j7byKcNa4u+MtvMYjusDu9hWSLrxaELCPMD98vJeY6Ggxtx6HD4Q12TZozyz3jHEicIat4aJOvnsa20Bb3U4jbIOT4kuDDdLOI085iU6NrTLVlHQxYakaewCe2FmPH3TPUyMwOAXTwTw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4LvdNyTL5fyUBw4sVF9ym3NmbZN8dg98VJpxFoSyYvg=;
+ b=ctMGHETMb9oxnG/yvh1u76gNF87Wjn9cEJVsXfqXpPBiTwI8+LoTYjlaCAIZ+ql0hKUdilYlYuDb9sgpTq0xKagq1k81PpNWfBNlsL2TCUS5oJ6agek1UtYEUAlQkwonHlTkv9HlPGh/vCFeZrfULJD07KSlaUCbeBusOwpmnrY=
+Received: from SJ0PR03CA0229.namprd03.prod.outlook.com (2603:10b6:a03:39f::24)
+ by SA1PR12MB9547.namprd12.prod.outlook.com (2603:10b6:806:45a::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 01:40:49 +0000
+Received: from MW1PEPF00018893.namprd03.prod.outlook.com
+ (2603:10b6:a03:39f:cafe::f) by SJ0PR03CA0229.outlook.office365.com
+ (2603:10b6:a03:39f::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
+ 30 Nov 2026 01:40:48 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ MW1PEPF00018893.mail.protection.outlook.com (10.167.249.170) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 01:40:48 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 19:40:47 -0600
+Received: from xsjdavidzha51.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Sun, 29 Nov 2026 19:40:46 -0600
+From: David Zhang <yidong.zhang@amd.com>
+To: <quic_jhugo@quicinc.com>, <karol.wachowski@linux.intel.com>,
+	<max.zhen@amd.com>, <lizhi.hou@amd.com>, <ogabbay@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+CC: David Zhang <yidong.zhang@amd.com>, <sonal.santan@amd.com>,
+	<mario.limonciello@amd.com>
+Subject: [PATCH V1 0/4] accel/amdxdna: Add AIE4 async events and TDR
+Date: Sun, 29 Nov 2026 17:40:34 -0800
+Message-ID: <20261130014038.712239-1-yidong.zhang@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <yidong.zhang@amd.com>
+References: <yidong.zhang@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,138 +111,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129173739.282027-2-marek.vasut+renesas@mailbox.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW1PEPF00018893:EE_|SA1PR12MB9547:EE_
+X-MS-Office365-Filtering-Correlation-Id: a5d11f1b-e35d-47c3-f6be-08df4e82f597
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|5023799004|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	DhQBU6eBDZGUmUEUH9KEVoQnALn++tPolDAorjVOU/lPMcAkq3P7WDBdSe/F3v2OnZcORwfNzcNH7f4pZVKO69Bx3bTvtaIYp5/cjVLQh88xw7Ir4iGw2y9OER7ZcIGcNAfjc/3+doLgoFuVirDuVwV7rDEBkqohxvTQaC+3G0qAScYnWl7GEpeTwkh2TqLOz15PHTN1hDhGfNiVme0FHiVcNyS79YbyWJPFZAg4H7vQwnmt72KKti4UmUR8X5BNij3uqEoIcAaTIXWlwSEwIKAv/Eb3okAoLPqIHYgLhDc2TkCfhSx7+Y0N9oRlh2Z10CYU4UhHhuEJNQhXDTDGdY1DxdX4r4FsNJdI2uWpRsozoqh5Ma3yrNsoWv8eR+8IAq4jb/SM9O0XI2awSg5GdWlMH1mu0n7V0TBxrqnIe+G4nrn5ctR6F63ehps3GFqnsVth28o9L3SR98MnMRr+k3/v/k/C157P17h39TAwAlBf3UBt8zut7Xo3sMVHmoG/dMcetstmwunUKHjFRJoewbcHw+YWEfy7Gupb2NCp1ETwEUWcD7KTs4ZIm97YrXT+x8h6fu1atzlJDV3GcodQDg54fasK5dKdNR9/1AgUBKVyXIlRgHrzrPZg/Qw7z8ncYpQsOfhzzpo4KWr1ZBqardzOmpzJ09rqpiwIMQS2C+cPMghquFfzT4uF1Pf5jdhRkrTcPJLiw890kxz/xGlmQg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	46mwH4n0twewG31/H0mNvFPnOGxf/Xz9k4/5igahX/zM6SHnKLAhDfSHdYhYNM7ErKBs6mZSPFtLEd16jfurmNYP5DyVm4wVU1/Qxkzlj/mgJTeLbe7yzwYIvpg1Mc3kUArWM9omL6BttMPipuCgCDRFYwm+uxV7wIl3P0E/ku7Yy++tmXv5lEpCWDpY9vjDCY2Q1MNAlhQ+/A8zTV9Ss5VUgYBZzSdsv6plyGWYQnMz9ijEI+qxGE6MYc0b04WF6UDsM8VCDCuZJda1lKCNC845RBCOCi7gWHkDfHZTwvC25nGHUzoO8ee9iwEeV48CH1V6KPOLweNYYeXgN2kXgsh2X9IQ1RV5Ly+z5INDE1QBpSThryTJWOg0pdNLFGeLq1CamxVeTipIhBs4KpcjabM/fbsdax5T2EjtyIe3/ldRIhQxuLTzEzSNTRfck81p
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 01:40:48.1554
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a5d11f1b-e35d-47c3-f6be-08df4e82f597
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MW1PEPF00018893.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB9547
 
-Hi Marek,
+This series adds AIE4 async event handling and timeout detection and
+recovery (TDR) for AIE4 hardware contexts.
 
-kernel test robot noticed the following build warnings:
+- Register AIE4 async event buffers with firmware.
+- Reset an AIE4 context on a context error reported by firmware, and
+  keep the last one for the last async error query.
+- Handle AIE4 firmware notifications, which report the context errors
+  that have no async event buffer, including all errors on a VF.
+- Recover hung AIE4 contexts, detected the way AIE2 detects TDR;
+  raise the job timeout to 10s.
 
-[auto build test WARNING on phy/next]
-[also build test WARNING on geert-renesas-devel/next soc/for-next linus/master v7.4-rc4 next-20261127]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+This series applies on top of drm-misc-next.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Marek-Vasut/phy-renesas-Add-Renesas-Multi-Protocol-PHY-driver-for-R-Car-X5H/20261129-183704
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/phy/linux-phy.git next
-patch link:    https://lore.kernel.org/r/20261129173739.282027-2-marek.vasut%2Brenesas%40mailbox.org
-patch subject: [PATCH v2 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
-config: sparc-randconfig-1001-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130092534.wxcEPXfE-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130092534.wxcEPXfE-lkp@intel.com/reproduce)
+David Zhang (3):
+  accel/amdxdna: Add AIE4 async event buffers
+  accel/amdxdna: Add AIE4 context recovery
+  accel/amdxdna: Recover hung AIE4 contexts
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130092534.wxcEPXfE-lkp@intel.com/
+Nishad Saraf (1):
+  accel/amdxdna: Handle AIE4 firmware notifications
 
-All warnings (new ones prefixed by >>):
-
->> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:635:12: warning: 'mp_phy_resume' defined but not used [-Wunused-function]
-     635 | static int mp_phy_resume(struct device *dev)
-         |            ^~~~~~~~~~~~~
->> drivers/phy/renesas/phy-rcar-gen5-mpphy.c:584:12: warning: 'mp_phy_suspend' defined but not used [-Wunused-function]
-     584 | static int mp_phy_suspend(struct device *dev)
-         |            ^~~~~~~~~~~~~~
+ drivers/accel/amdxdna/Makefile          |   1 +
+ drivers/accel/amdxdna/aie4_ctx.c        | 310 ++++++++++---
+ drivers/accel/amdxdna/aie4_error.c      | 558 ++++++++++++++++++++++++
+ drivers/accel/amdxdna/aie4_message.c    |  59 ++-
+ drivers/accel/amdxdna/aie4_msg_priv.h   | 111 +++++
+ drivers/accel/amdxdna/aie4_pci.c        | 162 ++++---
+ drivers/accel/amdxdna/aie4_pci.h        |  69 ++-
+ drivers/accel/amdxdna/amdxdna_ctx.h     |   1 +
+ drivers/accel/amdxdna/amdxdna_error.h   |  10 +
+ drivers/accel/amdxdna/amdxdna_mailbox.c |  18 +
+ drivers/accel/amdxdna/amdxdna_mailbox.h |  17 +
+ 11 files changed, 1179 insertions(+), 137 deletions(-)
+ create mode 100644 drivers/accel/amdxdna/aie4_error.c
 
 
-vim +/mp_phy_resume +635 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
-
-   583	
- > 584	static int mp_phy_suspend(struct device *dev)
-   585	{
-   586		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   587		int i, ret;
-   588	
-   589		for (i = 0; i < MPPHY_NUM_CHANNELS; i++)
-   590			priv->chan[i].initialized = false;
-   591	
-   592		ret = reset_control_bulk_assert(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
-   593		if (ret)
-   594			return dev_err_probe(dev, ret, "Failed to assert PHY resets\n");
-   595	
-   596		clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
-   597	
-   598		return 0;
-   599	}
-   600	
-   601	static int mp_phy_suspend_late(struct device *dev)
-   602	{
-   603		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   604		int ret;
-   605	
-   606		ret = pm_runtime_force_suspend(dev);
-   607		if (ret)
-   608			return dev_err_probe(dev, ret, "Failed to force suspend\n");
-   609	
-   610		ret = reset_control_assert(priv->reset_core);
-   611		if (ret)
-   612			return dev_err_probe(dev, ret, "Failed to assert PHY core reset\n");
-   613	
-   614		clk_disable_unprepare(priv->clk_core);
-   615	
-   616		return 0;
-   617	}
-   618	
-   619	static int mp_phy_resume_early(struct device *dev)
-   620	{
-   621		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   622		int ret;
-   623	
-   624		ret = clk_prepare_enable(priv->clk_core);
-   625		if (ret)
-   626			return dev_err_probe(dev, ret, "Failed to enable PHY core clock\n");
-   627	
-   628		ret = reset_control_reset(priv->reset_core);
-   629		if (ret)
-   630			return dev_err_probe(dev, ret, "Failed to deassert PHY core reset\n");
-   631	
-   632		return pm_runtime_force_resume(dev);
-   633	}
-   634	
- > 635	static int mp_phy_resume(struct device *dev)
-   636	{
-   637		struct mp_phy_priv *priv = dev_get_drvdata(dev);
-   638		int i, ret;
-   639	
-   640		ret = clk_bulk_prepare_enable(priv->num_clks, priv->clk_phy);
-   641		if (ret)
-   642			return dev_err_probe(dev, ret, "Failed to enable PHY clocks\n");
-   643	
-   644		ret = reset_control_bulk_reset(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
-   645		if (ret)
-   646			return dev_err_probe(dev, ret, "Failed to deassert PHY resets\n");
-   647	
-   648		/* Reload configuration */
-   649		regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
-   650		regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
-   651	
-   652		for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-   653			regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-   654			regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
-   655	
-   656			if (priv->write_cntxt1 & BIT(i)) {
-   657				regmap_write(priv->map, MPPHY_CHAN_BASE(i) + 0x10c, 0xff0ff);
-   658				regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
-   659			}
-   660	
-   661			regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-   662		}
-   663	
-   664		regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
-   665		/*
-   666		 * Release only the PCIe PHYs here. Ethernet PCS released while its
-   667		 * PHY is still not initialized blocks the PCIe40 rate change (link
-   668		 * stuck at Gen1).
-   669		 */
-   670		regmap_clear_bits(priv->map, MPPHY_PCS0REG5, priv->pcs0reg5_mask);
-   671	
-   672		return 0;
-   673	}
-   674	
-
+base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.34.1
+
