@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001627;
-	b=cZGch7PXrJlc6lfTJ/AKYSWA1KqQk398qfVvhpnTqrxB25W8d0VghzkSq012MNYaS40E
-	 tKO8LtnxbQquqj+m6ENXdoY4ZyGTsLE5akXo2e7oG/EyvI95mrvXiEIFJxDCqBSSI0Qqn
-	 +GUrPBc8K0nnBUyKFoFt46uBdI9KHdWaW5hQsCNYgTygiIIYcDSZ9sKd4lALfFvavV/WW
-	 tvK3P5YLyfCLOv/n9ZXJKTdcyCN1+R/aXfGjL1O7LvtbqIDA3MIVPIRYZCvssJ+jkQG+i
-	 +s9IQussXfJT8jSIB4w7Ycd8Bc8KjVzFT56rgqB73/K5ukQ7g9D9ZWZJ58Xn+2lXRyw==
+	t=1796001629;
+	b=pX+8liNLtikTntLigkagR00OHrGztgYUk3pXOn0fRxVzgtPb9Fn+QWY7fi6yuV3JFB4m
+	 VaJNp/jPy+UbzK99xinO+Zgv+R4VYMXhu311rRnSL8z1oMCh0y5SaIGKSBwZhjR54ACSc
+	 FydnZrbfUTKJK0dMZR6wMW2lQwCiAE+CHR/FG1f6Jr3YQd4U6h0czetjm2RGwEG0TQogh
+	 /ZrxzpmUeYTYGTanvaThzMI5UICWJomaTKLH6Ji0SnHadnZKCIvaptbTMV3CMXu2Ni3o4
+	 L4TJ0ADjYs1qsYxSPP7c2YZiDscXKm5w0b2PXXzEBP7rlGrRpUXuNeKrlNhXGIWcHOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=goUvRNJwN30nMP9rQBb2RPXxzw2IrvAhhcwEe5PPn7s=;
-	b=GqEowiZ+Yc2IvoyMIgWvp/EaTZ8PE3dKmkePLEbeAHMHumgMtjCLzORg7V1l8QmWYCvs
-	 qhT1bP8YyY5T0wyB+BmE6YWhXAIjffqzEQ43rN6MeScfaPaFS6nvpTqxHdSSB9LG4VR3L
-	 uTXlHhExgiI8iq+EAlITBOMaJppaKv+tRKkLjl4MW8FN9WiFO/t3miWhb7YPQQoALJjkP
-	 YrI86D8EoMbHjh47FHrw/1RNVz4AB3Urs0Bgv/5LzifODNddlKTDwD2o8Yy38MgqqrtTI
-	 MdBgbJSVGLKF1WunSIcfxy6SLk2J6EUmLkTntH2Lu535ubinMC+r+FejgSSZTBJr/8Q==
+	bh=HdI6uBaamdRhMJA2PIokQYPCoAzZu5wWr6zccfgAHnA=;
+	b=2/zv5de7ZDobG/gyT/NsO+i8j/FglFJfVRa5Sbw59IbRCzllqOtBnF1Q5bwj3ey35Olf
+	 PG5Qvc3qm3huM7ck0sKxLYpOMgfyaZON4D2yFG0LyTQwAtKi6u2CzpuXbLkul5LXtaQVE
+	 S4eBIGWLfrWe4tnQtWoOwl0YFfx4BoR3jnL4ZqPy5MTElDS9fSvujjSiC0zV5d4zDlzU6
+	 A1NY3CTtFYv3dihqdXRvdTn6+h0dSCrmHvVkkth1EgMjDEuf2Eb2Ryb4OHnjD+Jqu5DaC
+	 uSdZl+Oe7AnZ1qG9RUr5ReljQEd9itkBWXHSZUV+108j19tyHVu8KBvK0Xdq/AFesdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qpX8tgQg;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G34jNBOO;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C52606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C52606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC9F606A68C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:20:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBC9F606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qpX8tgQg
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb77a462c6so76990455e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:20:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G34jNBOO
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so48158945e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:20:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796001625; x=1796606425; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796001627; x=1796606427; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=goUvRNJwN30nMP9rQBb2RPXxzw2IrvAhhcwEe5PPn7s=;
-        b=qpX8tgQg9KhieRN9LSzy8yZCWfa3pEN82B4HPftKVezeXKOWJo59zlhyj+owSVgG4t
-         UVRlhqGOuW2wD12cUMdri2RCRkauIYOkKOdj0Jl8orPS9NEwxrFtfCLoFyRLM5omj+vn
-         mylMUAd5/PnHg4shy6fBfPThPMexUlfgYnTXcz2t/O/cVb3rPx5uCwGZGhnSLcmNvaZG
-         fJyxaQZUaph+8Mn37bNBoKKayNx4wsz5nojeYW3+dXMkbT3vL2+v7EWHlOSAbh6Lzraf
-         pXFUghptluFC1dP5YSB2wUIMF1fJUqrl7TP5Dc7sz7omfniEKTDvQjNuvMVphWOq0C3R
-         B9Rg==
+        bh=HdI6uBaamdRhMJA2PIokQYPCoAzZu5wWr6zccfgAHnA=;
+        b=G34jNBOOzPjwYVLMv+2+5dhQENwonnmYE2zhjkj/AyhXPxPyQV2LV/ZWrJPXE/P41B
+         Sr8T5Zjr4IjyVmWhqG5gcYyVPErZY8OuwR71hOKcDWx40AxTJ7wU+EzflQw5H6KUJuR4
+         hxAvbhj5uB0VySphvgA+n3iOtpTIFpeuQ4SYgZuv8ys7xi6uumYtBQdOB21LH+BoVeHH
+         wfLjksrOm7TG7krbGIne0AqZuiLwbOocxW6r/r9lR8r8qbrI+kIjAN9lE+S/74cLCDr9
+         0k51437r0f8iZeRQ7TnWWe29gTy27w83fuWCpYvyh1isKVeZLbmWbaoxSdyOfCCaLuH7
+         yl7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001625; x=1796606425;
+        d=1e100.net; s=20260707; t=1796001627; x=1796606427;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=goUvRNJwN30nMP9rQBb2RPXxzw2IrvAhhcwEe5PPn7s=;
-        b=zTEgDPXW/ghoLZxLjRg6H+n0tPPV/iE42ev4xqgIpJ1t4r9XKzvD7Gn0mH9ob2aVCR
-         NB9CXq9f826U2Szpqu2jWomxgCOpuZwTuoBuELKqKN8IikVmgtm6oDVec2RfmoMOBkaJ
-         BmAT1s72KVr1k2kGP06ubaDIPlnADVk9M6Hn4dvcBT7GSKbMaZDavcyslkNUlf0b7TMQ
-         TolCPs/sltkY1dziRODQaEGY0LN+y3e/Qxxx5OE2qezo3wjCVM/e42ANGf8s+igqTzhE
-         HPj1osFttCj+autRWZ71BviMiDrj9H2c0wv5vqXoO98G4ElhpejsmGBcqB2uDGeQOhlr
-         drGQ==
-X-Forwarded-Encrypted: i=1; AL+hErHq3i/0D+3VLo/U9JNJjlgEHIuk50G7F6U9mEifLAgBrd1oJfuQWrmVvT/81wq3m9DAb5GQ6rBf6uX0M/M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8V4c/NdX6wawWF/VVEqvVcZa8jqCE5OqJiTkSq3TPmmUmSMRPk
-	/3jQ11EGUW8U4oJ+IIn2kuu7GAJBODSTOsI+WbLy51ahyxjmIwmE6nE=
-X-Gm-Gg: AZFdTZff6F1dusaKW5KTV4N8gEBwc7c7Lik8OKqkTqndcmqBj4sVrQF0pe9GCH3qTzl
-	zlu3yyQEL2Ubqw0gOaOyX9QILvkeQb+vTyQHcxv1KkauApFuGgKLoyRnegDXsLlxzzToP3xtCOv
-	rYr5JJyVvHy9MqS/RMHHTXwLcJwA7hKfdxvduY35ivagamMl6oGh0VPsAr+mW6uH0oiNLjNMZWB
-	0GiMaQipHWuLtrTzXwcefj146K4tg7ZVfB8nYrMcjFurdQVj6u3ah0/uliRg9PxUw59Bb8Y8Qlx
-	yeI/gs2cdKcj66rpr5dcRMoXd7GGFlCWLtr2TCrn5XgUpZizkc5Xj2xrvvUtFH3/yZv+DSCEIMl
-	9T5d4EBUq0fiB8yIGtJ3xqlQPfbUHVJjhrconlB+8BQedPbl/N+/a7WGvEjhkL41GVFLWLc8kIG
-	ypQOqVLGge4/vHqfxLSVcAcNqStfnxqWD20f5lZsazTv6E/Z/jt96jQLkG4khqTSdFXxSC2/Z5y
-	Wl3R+c+gdhtTNc9MdG3CCs7/MYLclKH7dA+U69P6RYnQgb/LNXTZ/j7mAsuL5Gyxulr6qZzwrFl
-	q85dvgj8kChsdMxLpo3GhumsKQN1qgWjTaaHR203U4BXZa1rPIBOdvFaC7FKi7P3dMrzSPtpimb
-	+
-X-Received: by 2002:a05:600c:828e:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bb88785898mr653993045e9.0.1796001625167;
-        Sun, 29 Nov 2026 17:20:25 -0800 (PST)
+        bh=HdI6uBaamdRhMJA2PIokQYPCoAzZu5wWr6zccfgAHnA=;
+        b=c3c/5cdNF48AvZNHE+vdnj2lMh3BXO6tOaGavBsWx+GmyjJyHFo2ZD2mwK+2JLk1l6
+         N8yBw7MQ2XxB4pZOiV+IF+Ji/Q2T47++b1jqk4YR3URx7dfhN3fUHG61jH2uccnfgcx7
+         eUQGI+LN+g3qMA+70pob7Z2tat5iX46LLQByh6Ucoltmu4utZx7GF7bf515yPtePyjMZ
+         EiQ8rUdg9sEcG/NyC7UMxA0DU0lNCkM8W4y2dGif4Y2zUvuE+aypW8xhgdn3hBrCm5l0
+         mWSclQpKLXmSqupNWtvrth+WmB426dOS0FZV0I+aGoGKISN3y0bjg60B+G1jqfeorLqq
+         zpRg==
+X-Forwarded-Encrypted: i=1; AL+hErEqdq5LA7ZqPJ6LVBeP2Z00v/ObDHRVmAyeye4eakeI9vKwuMZAwjyOhg9On8rpGhWiap7LIMTW2/tJK4k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/i6aV2JGSJTpQcKppQbGxS2+dWmhLnHd4t/Zt8pDRuU//2hPYM
+	MyKTUKSc0xi1hDr/DUSuJ3gesuyPpewGqQVGod7a9db4uY2GkabPU90=
+X-Gm-Gg: AZFdTZeVjR+J13IokPr49/YJQyYkBCi+/kbkBHeStsmiRiz1JnjZ2WW9MbdmU8X/H26
+	7RgUyinW9KWq+fCLdXSfhhmIwarBSk+ZxAGg14OkVMg4jIlWTvF013K1RdH4IqWG7czEzEQBDvt
+	LVIFzDQY2X6GK3J5U99dpL6EPHWWO8whZnq5TTICOH2dcBs9P2iShUjtUcSCS3SV1KJ/m1TQgi0
+	AagnpQ2Atv6SLi7R32KmE2snwFGb94hHDqCt2qyjVgu5XUIoROfq088XwqBJzyaW8bpwJARktvZ
+	LDuVxw3dRy1qiCtepU1SVNYuW8r9fIZMaszaoyblDrimH7TXqCvK+0eY6mzXupWVfSr+rmPh9z/
+	aed8arLvfcDztE7HkSQo5KVe/A6sZEeNpUeAhHq/cjkXmowC8cGTU5SB7G4hZMsfiDV4Sp+3Hld
+	4WpF2eC4T0Ctf5wEMK69Eao/GlPfKYJO9h0VnYuZOMsXvdgufHu7xSHVj4XuIhwFH81LjQL5Eei
+	KnK67k9Fc9aNQk4vdkyZHeZ8My8KYbSBkBPe+GWow87f8D75401fFtohUmPK5YqwyVVeRvxrq7+
+	5qI6yK+SYZ/rwh7P2AQVvm+m1dEoGc0XsLtpf7IAd8q10mHAKYWv+utnZ2U1Ua1ptvO7kHDNsxg
+	=
+X-Received: by 2002:a05:600c:64c7:b0:4bb:872a:f500 with SMTP id 5b1f17b1804b1-4bb887c2697mr633558805e9.3.1796001627219;
+        Sun, 29 Nov 2026 17:20:27 -0800 (PST)
 Received: from h7015t.. ([193.207.232.28])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm860513975e9.1.2026.11.29.17.20.22
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm860513975e9.1.2026.11.29.17.20.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:20:24 -0800 (PST)
+        Sun, 29 Nov 2026 17:20:26 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>,
 	Mark Brown <broonie@kernel.org>,
@@ -99,9 +99,9 @@ Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH 2/3] ASoC: qcom: sc8280xp: move Arduino Monza config out of qcs8275_priv_data
-Date: Mon, 30 Nov 2026 02:20:13 +0100
-Message-Id: <20261130012014.181326-3-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 3/3] arm64: dts: qcom: monaco-arduino-monza: use arduino,monza-sndcard compatible
+Date: Mon, 30 Nov 2026 02:20:14 +0100
+Message-Id: <20261130012014.181326-4-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
 References: <20261130012014.181326-1-gianfranco.mariotti94@gmail.com>
@@ -116,115 +116,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls
-for qcs8275") attached Arduino VENTUNO Q (Monza) MAX98090 widgets, pin
-switches, DAI format, and 256*fs codec sysclk setup directly to
-qcs8275_priv_data, which backs the generic "qcom,qcs8275-sndcard"
-compatible already used by Monaco EVK, Monaco AC EVK, and other QCS8275
-carrier boards.
+Use the dedicated "arduino,monza-sndcard" compatible with
+"qcom,qcs8275-sndcard" as fallback so Arduino VENTUNO Q (Monza) matches
+its board-specific sound card configuration without relying on the
+generic QCS8275 sound card data.
 
-On non-Monza QCS8275 boards this causes multiple regressions:
-- Replaces sc8280xp_dapm_widgets with max98090_dapm_widgets and adds
-  max98090_controls, exposing six nonexistent MAX98090 pin switches on
-  Monaco EVK / Monaco AC EVK, colliding with max98357a's "Speaker" DAPM
-  widget, and dropping the "DP0 Jack".."DP7 Jack" widgets.
-- Forces codec_sysclk_set (256 * rate on MI2S, bitclock rate on TDM) and
-  codec_dai_fmt (I2S | NB_NF | BC_FC) onto every QCS8275 board's codecs,
-  breaking codecs clocked from a different MCLK rate or DAI format.
-
-Move the MAX98090 configuration to a dedicated monza_priv_data entry
-bound to "arduino,monza-sndcard" and restore qcs8275_priv_data to the
-generic QCS8275 defaults while keeping LPI_MI2S DAI ID handling in
-sc8280xp_snd_hw_params(). Fall back to monza_priv_data when matching
-"qcom,qcs8275-sndcard" on an "arduino,monza" machine so existing DTBs
-continue to work.
-
-Fixes: 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for qcs8275")
+Fixes: 70e3a6120ef7 ("arm64: dts: qcom: Add Arduino Monza (VENTUNO Q) board support")
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- sound/soc/qcom/sc8280xp.c | 34 ++++++++++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
-index e136407c56bf..874b4a19c78a 100644
---- a/sound/soc/qcom/sc8280xp.c
-+++ b/sound/soc/qcom/sc8280xp.c
-@@ -3,6 +3,7 @@
+diff --git a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
+index 940a03732eef..004b847e8571 100644
+--- a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
++++ b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
+@@ -62,7 +62,7 @@ hdmi_connector_in: endpoint {
+ 	};
  
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/platform_device.h>
- #include <sound/soc.h>
- #include <sound/soc-dapm.h>
-@@ -522,6 +523,9 @@ static void sc8280xp_add_be_ops(struct snd_soc_card *card)
- 	}
- }
- 
-+static const struct qcom_snd_soc_common monza_priv_data;
-+static const struct qcom_snd_soc_common qcs8275_priv_data;
-+
- static int sc8280xp_platform_probe(struct platform_device *pdev)
- {
- 	struct snd_soc_card *card;
-@@ -542,6 +546,15 @@ static int sc8280xp_platform_probe(struct platform_device *pdev)
- 	if (!data->priv)
- 		return -ENODEV;
- 
-+	/*
-+	 * Legacy monaco-arduino-monza DTBs used the generic
-+	 * "qcom,qcs8275-sndcard" compatible before "arduino,monza-sndcard"
-+	 * was introduced.
-+	 */
-+	if (data->priv == &qcs8275_priv_data &&
-+	    of_machine_is_compatible("arduino,monza"))
-+		data->priv = &monza_priv_data;
-+
- 	card->owner = THIS_MODULE;
- 	card->dev = dev;
- 	dev_set_drvdata(dev, card);
-@@ -602,6 +615,18 @@ static const struct qcom_snd_soc_common maili_priv_data = {
- 	.wcd_jack = true,
- };
- 
-+static const struct qcom_snd_soc_common monza_priv_data = {
-+	.driver_name = "qcs8300",
-+	.dapm_widgets = max98090_dapm_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(max98090_dapm_widgets),
-+	.controls = max98090_controls,
-+	.num_controls = ARRAY_SIZE(max98090_controls),
-+	.codec_sysclk_set = true,
-+	.codec_dai_fmt = SND_SOC_DAIFMT_NB_NF |
-+			 SND_SOC_DAIFMT_I2S |
-+			 SND_SOC_DAIFMT_BC_FC,
-+};
-+
- static const struct qcom_snd_soc_common nord_priv_data = {
- 	.driver_name = "nord",
- 	.mi2s_bclk_enable = true,
-@@ -662,12 +687,8 @@ static const struct qcom_snd_soc_common rubikpi3_priv_data = {
- 
- static const struct qcom_snd_soc_common qcs8275_priv_data = {
- 	.driver_name = "qcs8300",
--	.dapm_widgets = max98090_dapm_widgets,
--	.num_dapm_widgets = ARRAY_SIZE(max98090_dapm_widgets),
--	.controls = max98090_controls,
--	.num_controls = ARRAY_SIZE(max98090_controls),
--	.codec_sysclk_set = true,
--	.codec_dai_fmt = SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_BC_FC,
-+	.dapm_widgets = sc8280xp_dapm_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(sc8280xp_dapm_widgets),
- };
- 
- static const struct qcom_snd_soc_common sc8280xp_priv_data = {
-@@ -731,6 +752,7 @@ static const struct qcom_snd_soc_common sm8750_priv_data = {
- };
- 
- static const struct of_device_id snd_sc8280xp_dt_match[] = {
-+	{ .compatible = "arduino,monza-sndcard", .data = &monza_priv_data },
- 	{ .compatible = "ayaneo,pocket-s2-sndcard", .data = &ayaneo_ps2_priv_data },
- 	{ .compatible = "qcom,eliza-sndcard", .data = &eliza_priv_data },
- 	{ .compatible = "qcom,hawi-sndcard", .data = &hawi_priv_data },
+ 	sound {
+-		compatible = "qcom,qcs8275-sndcard";
++		compatible = "arduino,monza-sndcard", "qcom,qcs8275-sndcard";
+ 		model = "arduino-monza";
+ 		audio-routing = "IN12",  "Headset Mic12",
+ 				"Headset Mic12",  "MICBIAS",
 -- 
 2.34.1
 
