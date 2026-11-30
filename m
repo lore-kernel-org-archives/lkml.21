@@ -1,62 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082484;
-	b=ReSWdAyN6aocnQcvnL0jiZCiwjh0hXWXeJKhVSkP0F199cYTydJ3444fOqOg7x+1n7hc
-	 Nbfc/tP+83oucbSgcv9zC3IF9VBgPkl9ZK0yEvbFmIGAspPuhNmvHsd7PcZJnyWd0Ve46
-	 34CLPG0w8BhyjtCoS33eMU4uNWKvOyrERFNVyrm8o0ZZRhZjafFlHi9BMpX/1LGcAmuvt
-	 tGGY5amekUlkZLfbXGJslOb/kX9alGlG2yTu/n05ySjujITUreMx4nGc0xohU/xhbyONX
-	 76ZUpM/YVTVPkiUPjs095J14L1T+xxWGbJpcSv/0hKCnNs575ylZ29CP2B4YFl2eh4A==
+	t=1796082519;
+	b=RmCaE2GI2WaGY5d65ahH6sBOyjMWwUUNbnckzkvPpR6vnqhjxhsgoOpGUnlGi0S+mTjy
+	 bbAUtVhoNZOLkluihSkhJLQf2yNSfysWgVyf8kbQ/+7NeDnAnRTxrFWbfquykLsLcaNi5
+	 HgQiQ5TiCSWnvRagiRoGjnSPij/AcATkY1Emdls7FjGC4snQZOVZeOk7XJsLxuMs925d7
+	 HHK+ZkmWMZHwNk3KQmuqkaVWsWvKp+QnSOB8pWTguTlitvCntJGwXVs1z9OZzgToHP9IX
+	 1wdBnZziIsQYxI1z5FFip0WJuoa4q5Gci60vn84VSOg1K8Vi7t4YbElJOSLBS7+xsUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082484;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=mgLGWzkTcB++nrqoSG89tEKFDYli3PoCaCpzNG7EuQU=;
-	b=ARbQAkQoaBdjr81R1wisZNhuhW+gDKsIGjiMKelf0uDi7mgM9rL3Nj572Hegy8oHW9Ol
-	 zuWZ6r1xruiB+dk5T+VHytx9KiP6U3flBhuMH2bMVSwcHCVQ2npL/3H4MHQaoLC35Sixp
-	 wf11SBz93EDLEWrOZXMo/XkJNZhNNIC4Mp2lqBllVbRYKQsWO9h28tW4nex/OIVUxStX+
-	 SSDUTXUuHCDJ4W3yu+36YJBwwGu/NG5r/Rfe7+pu2iVxfNHPvIHPK6dc+sPZPln+J1EI1
-	 +4X9SWlGVKNXtiVUWP+vHvxxTRNJIyaQObBqhNuXp7w6xQL1gnOJoX54QdIQBJzaNWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zVie4D0w76bbb1b4CHqChsyktDrfHRFFYw2wn7suH8Y=;
+	b=RbJJQ4E1JHUPCBTwapSJR2R5dRppO/UJi2BcSFm1md3Y6zOCsJdb89BxRdf8jUB79sCL
+	 FHAk4supEGJF9aRq+7nWnXxsgZpaQJEAs/wWwtRjLGZBg847hErRf6fs+80F3E7ZUPYJH
+	 SqP442/BAdaQ1X1fXKre3PE+uz5gmU7MR7daGCoJZnoeZ+dPALfII6eLY65IBFr5rC60E
+	 MajqDIup84Tz7Mr/Tsw6Dq+eNEginLipYEWv/BXuJMXLNZysVblyaMfR8ldyFYB+4dpQB
+	 LziQXDhQnMqJ7xB8kGpJxq6pKLV9zm+Xzuffx1Zyc6Cmz3Ea77K9pAZ2OmhEsCK3VGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=fygy4OjP;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B42B606A69E;
-	Mon, 30 Nov 2026 23:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B42B606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XiqGzZI7;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EAA606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59EAA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=fygy4OjP
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XiqGzZI7
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so16728991a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:48:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=mgLGWzkTcB
-	++nrqoSG89tEKFDYli3PoCaCpzNG7EuQU=; b=fygy4OjP3QQ/MrMHunRiU9XBkn
-	JiZTJkWuL7ySRkRAIG3nZWSBxg2AUZYrvKEEUbC1iZaPlERtRapAyYaDv35M9bXA
-	uMzFps7YqK3zrYbhJ2UeUmSiqMYENxKpvFVcuxWtska2IIS+hrz20NcMFFLwFs55
-	H93R/fWRARILaFYpE=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3azAhCw5r_qkTAQ--.3395S2;
-	Tue, 01 Dec 2026 07:47:47 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	wangweidong.a@awinic.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] ASoC: aw88461: add the Awinic AW88461 speaker amplifier
-Date: Tue,  1 Dec 2026 07:47:43 +0800
-Message-ID: <20261130234745.1063224-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+        d=chromium.org; s=google; t=1796082518; x=1796687318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zVie4D0w76bbb1b4CHqChsyktDrfHRFFYw2wn7suH8Y=;
+        b=XiqGzZI7EfBEwS+lb4x3ODIiZV+HxH54qY+U9PHVGCKyBvfeUymnrvlt6EA1H83hl8
+         CifsFu0gHEkEVjKPHqzTAUFEasuiR95WhNvz9u2xIRJaIiw+Iw1LZVaeBCrkb+XUIMCy
+         YmiEVmkfVbC8IRc4yxThmFxKZAhQdKKLOx22w=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796082518; x=1796687318;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zVie4D0w76bbb1b4CHqChsyktDrfHRFFYw2wn7suH8Y=;
+        b=Grt0DFa2usZAsWZSzlVAtjvzC7TjSiDXWEVc6KunVHxp8xUfWBqFNTWOg2JV1C2HAE
+         HxMBK0g2q8aCgi+il8fMQo2a7xcps+C7ksHBVf6vB4af0ZqclyTDOdTDDvGkASJrFwK1
+         EZyXpBOHGB1yFmpI6hv1pM5GUYy/pN0Lc75O0G4hTu84pWK6EuWcU+ox7cnEo94+L3bc
+         F0KoBV7AxZ4CVLy0gJEXGJaoiV5lo2pOpj77tBjE6zsfYHGSzky0xz8V9L30eYOqo+Jm
+         Xo8easUkSMVZf+lOoCQ3pJsEsLUgaXMqOYrwHJlhZjs/9eU1HTXcPV3DvzIp8wVEDzUS
+         ooEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGR8iwbUbzMbzNOmJU7Qf7rBvc5qN8IllNw/MMKrVgNVBX/g0OkusF+kdadhZyRy7O6ObMV630vyiqYq6o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/WpsaMZB9pKlMNRyIfo+zaEybNMpnUwC1YTeie0X4bBIcivRn
+	um24+U0z1SQ5ChhUvBGHotsFk4sJBtAenO1RviTbzDYiv47+rlooCI2IX4qopU46IHskGyDjVFs
+	Zln9fof0N
+X-Gm-Gg: AZFdTZfdQ55t4kU/g/M+7G+wwtJurCK7V1pNvE/HEKPrGaOAdOFvNBfYn+kX608X9EQ
+	nCFfiOlBp1BLQVAHYdIsPGph4r4hxbJOQwmkH0um4C+FDS55MiOuNCnd6E3lxyt4GBcdnx9RE1D
+	NhEtawlMjk3x+YeAhnGZF6Cg5R2WWHwdSlJFGf/cwr18VcD7IpGg6zXEOIexuXZVwEupqb1pbaH
+	uepLyqk7oRiFXyfJ2P51Kunze+WtOBCCIjBai0XxvsBQiYH+P/QlQFHWcYxnITffCHB3Usailxn
+	hrQw5ZmG9wTNJGVsxrKfNTo1eQaCl20Q0bUyYXz8P+5//3+6i8+ymBvehTyfF4xyNH8q0nFlDa8
+	TKRHkIjgPbui+FCzPdvkiL5vy3l+mGk/NXHXLgnactaqKfYGdwAL/qgcQkeeDYh5eH4RWuzu4ZO
+	4IlJmypWvk+BWmC8hHip+3mOetjbUFSNZdPNbUn+xR4HCRFdRxzGatlJe7TFrth14F31Vl8RqKI
+	ChBkUgccxxIsYmIxpeU1ZiEZXUClY6yS3+rYj5I33Db7q+f3zxhgcOYZudWAN8UGh7Wb6G5YTfv
+	iv5eH//UdPnx30ac/22KwKs/Fa4zf9KRbTniuDfova8ILudaDeDhWMku3m3TK+2/z/Uy
+X-Received: by 2002:a05:6402:c70c:20b0:6bb:9224:d504 with SMTP id 4fb4d7f45d1cf-6bb9224d6a8mr6571852a12.8.1796082517765;
+        Mon, 30 Nov 2026 15:48:37 -0800 (PST)
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com. [209.85.221.43])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370e77d8sm14313652a12.14.2026.11.30.15.48.36
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 15:48:36 -0800 (PST)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so6350026f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:48:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHpyTzbVEzCBOh+SanFABJ+694zWEZ6yDdVmD9PgjBoc6UhiuF/I6eVz3VLzf0UBp/JQ4Do/MVEwQ7J+S0=@vger.kernel.org
+X-Received: by 2002:a5d:59c4:0:b0:4c7:d25a:640f with SMTP id
+ ffacd0b85a97d-4c7d269a71bmr6384023f8f.17.1796082516081; Mon, 30 Nov 2026
+ 15:48:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,72 +94,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgD3azAhCw5r_qkTAQ--.3395S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WrWfCrWfuFW7GFWkKr13CFg_yoW5JrWrpF
-	s5G3sYqa1DJFWrC34ftw48Ca4fAFZ3Gay3GF1fta4UAw45Xryxtrn8tw45uF47Crn2v3Wa
-	qFWa9rZ5uw4DAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
-	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
-	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
-	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
-	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
-	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
-	nxnUUI43ZEXa7IU56yI5UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sNCfk+7AASsG
+References: <20261127183624.3341010-1-lee@kernel.org> <20261127183624.3341010-2-lee@kernel.org>
+In-Reply-To: <20261127183624.3341010-2-lee@kernel.org>
+From: Doug Anderson <dianders@chromium.org>
+Date: Mon, 30 Nov 2026 15:48:24 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
+X-Gm-Features: Aa3M54oCnzsrm-Q4yvvqj-uQhkMn_ditEhm2qX5QpLn4MNyLpW0TGBK1nh7pxik
+Message-ID: <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
+Subject: Re: [PATCH 1/8] regulator: core: Defer supply cleanup and unregister
+ event forwarding on error
+To: Lee Jones <lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Oleksij Rempel <o.rempel@pengutronix.de>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This adds support for the Awinic AW88461, a speaker amplifier of the
-AW88xxx family that is used as the speaker PA on Lenovo TB322FC (SM8750)
-tablets, where two instances drive the left and right speaker.
+Hi,
 
-The part reports PID 0x2308 and is tuned from an ACF firmware image, so
-the existing AW88395 device library is reused for parsing and profile
-selection.  It differs from the other family members in two ways: it has
-no sample-level VCALB backup register, so the startup ramp is done by the
-driver itself, and it is always wired to a reset GPIO and always needs a
-firmware image, which is why the new compatible makes both properties
-mandatory in the binding.
+On Fri, Nov 27, 2026 at 10:36=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+>
+> When enabling rdev->supply fails in set_machine_constraints(), the error
+> path calls _regulator_put(rdev->supply) without holding
+> regulator_list_mutex and clears rdev->supply to NULL.  Neither
+> regulator_register() nor regulator_resolve_supply() holds
+> regulator_list_mutex here, and when called from
+> regulator_resolve_supply() under regulator_lock_dependent(), clearing
+> rdev->supply prevents regulator_unlock_dependent() from unlocking the
+> supply chain and skips unregister_regulator_event_forwarding().
+>
+> In addition, the wash error label in regulator_register() releases
+> rdev->supply and drops the device reference without calling
+> unregister_regulator_event_forwarding(), leaving a dangling notifier on
+> the supply chain after rdev is freed.
 
-Patch 1 extends the existing awinic,aw88395 binding, patch 2 adds the
-driver (Kconfig + Makefile + sound/soc/codecs/aw88461.c).
+Are these two fixes somehow related to each other? As far as I can
+tell, these are two independent fixes and really shouldn't be in the
+same patch.
 
-Changes in v2:
-- Do not latch a permanent error when the start sequence fails.  The
-  amplifier is parked muted and powered down, so the next playback can
-  retry; the reset line is cycled only for a real hardware fault.
-- After such a reset, replay both the ACF register sequence and the I2S
-  format computed in hw_params(), which the reset would otherwise drop.
-- Only over-current, over-temperature and boost faults are treated as
-  fatal, and they are checked inside the poll loops, so a stuck clock
-  fault ends as a retryable power-down instead of a timeout.
-- Select the Music profile by name for V1 ACF images, whose profile ids
-  the library renumbers sequentially.
-- Initialise the software volume to the profile level, so the amplifier is
-  not stuck at maximum attenuation before userspace sets a level.
-- Verify the expected SYSST bits after each poll loop; a stop/start race
-  could otherwise enable the output without PLL lock.
-- Add the driver to SND_SOC_ALL_CODECS.
+My AI seems to agree. It suggests:
 
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
+> Splitting into two commits (first fixing wash: with Fixes: 433e294c3c5b, =
+then fixing set_machine_constraints() with Fixes: 05f224ca6693 and Fixes: 8=
+d38423d9dea) would let each fix target its relevant stable branches cleanly=
+ without introducing an intermediate regression.
 
-Qianhui Xu (2):
-  ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
-  ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
+I'll also note that as of 05f224ca6693, the code looked pretty
+different. I guess that commit still contained a bug, but the fix will
+look different from the fix on ToT.
 
- .../bindings/sound/awinic,aw88395.yaml        |  11 +
- sound/soc/codecs/Kconfig                      |  14 +
- sound/soc/codecs/Makefile                     |   2 +
- sound/soc/codecs/aw88461.c                    | 645 ++++++++++++++++++
- 4 files changed, 672 insertions(+)
- create mode 100644 sound/soc/codecs/aw88461.c
 
+FWIW, my AI also noted a nit:
+
+After removing the call in set_machine_constraints(), regulator_put()
+(:2696) is the sole remaining caller of _regulator_put() (:2665), so
+static void _regulator_put(struct regulator *regulator); at :118 is
+now unused. Fine to leave as-is to keep a stable fix minimal, or drop
+if doing a cleanup.
+
+
+-Doug
