@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036695;
-	b=M2qBt1WtIsqq8asSbYGnEEsSURc44U3tfvwiOklMh0dMjG7WsTlBDAu/xigjNmx3qZQf
-	 9rfp3mEXAjP8FSLq6jnFfbwRR7ehLhU0TD20Ny04DorKRr0bB5vyvj7xMPXTUE6I50hB3
-	 WlCaotikRrMnSWpfkdaKGCg7De7h8jJlN2pdB6Zxys3+qHuDQmfmPBdOt2rsh+ZzMmPma
-	 UrvUpUcKokKfH1KHBWsFLHK1fzLWJueXvuL+WE9NoxGnnDCLfNRBduE27yevPkBZYjFjQ
-	 1kViPH6+wT7++9l8I4AY2RPuyVgPIKkhOZdsegtOxPZ+3BkT7wv2z4YgvYy8MXhkP7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
-	b=Od/MAlw0wees01GdL65jVEZuYUIJJz+8Bvg+vBYkBA46p0bE2wvaQiYrKageHaT6WIiK
-	 fBdQOKhSeQt/hs4WHe6Z0N37Yz6/vztiSheJOZEHC3vY35j39sWaTbZ+6FVpkpVmZeC0/
-	 VNxFYoGpTP8MJ5c7m0LPL+vYjE+cJM5LmMw3V8QgPEYHgX5r24nJEm6/t3+E2+ZyCYUVl
-	 Vg4uBLRi2I8gbSeB5UDwR1WzP0tqc2DRCWqVzrUzwSqphgw/QgtWLjYfL6ZaRxBe0LZpe
-	 mp2X/kmc+8zzOqePihbzvKIKw32wl+9NItSJbEUv1SplEJt+5e3fIwpzCiqLeKkA8YQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796036703;
+	b=3O+LBjGV+IC1XfDXX2lJv2kkoYucDhehjAsuBX7W7JwNdqLZM3FE/6MhPLdGDW79Ibol
+	 d8t26oDx1lrCPBQAf8U+qzhO0+tkcuL3wlJKKLM+5a+zKSAl2aDyi7IQ+IDmhtRbw6mha
+	 hdY26XFO/4/bFsJagseZUiGajTFSU1PZQumvgH/CfrNm8ndWSwtzjab18+dTazjahxY0T
+	 dnxYaryzxoudvmkTen8DfH2d3SsMDh3DdB8RkmJ/Yfn3VcLKf+To2JX4wJHW7S8/PFpXZ
+	 h/mjU/6H2ePGid/xv91B8V9BllZjmEgId+TcOTDATLnTu4f3gDpnktKSfEd+v6ytStw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036703;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
+	b=Gc9xO4sUSpBfOpcgd3wdybl6rbmHrWkKXu2FZ5yZ7OKPsI4nm6NJ2CwWOwqfUjv2fabo
+	 z29OI2Kq9jZvv+bYweLwSsoY0sa6iXpIhujGcUWljgbjH11pKLwYAfo49IYn7dSNVfN+u
+	 SC7zythWD++u765qwj3326bgXj0iokDoAQ8uDteArq+smkUhwgYnbptSc+FCj13TVM/WP
+	 4X7m2Sn65adV/usnDhPheHw0tv862l95GUvAt01/9M6+X/pebBmN+QF/f4uojSnG6wwbm
+	 PrwRGSldyCJXXeUA2xrrjJsne4EjSyNLPgiFXRQJDAS9Sh4D0yLD19CbKe8dpgBmvqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1M7bVRQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6652606A31C;
-	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E1C606A334;
+	Mon, 30 Nov 2026 11:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25D31F00896;
-	Mon, 30 Nov 2026 11:04:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1M7bVRQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796036703;
+	b=KjaG9Q3gj5nS/6jLSgzU5Mhglsjd8w6aXOQYOgVJOFQQnDbWqTjHxO+ARNyzhwFuvLCR
+	 mh5YUxHkTstmAsfffLMn6xfZbB/hCeVfZ0iMPn7hmYkVagxUmmXMUHGzDB6dcAK7qcAKv
+	 0GVRHdzZOaW4Ks3rUkIYiIsRk7ycNJhtxNOk7o6eA2BUwYiuIVInalarlBAXC6XSo2WSL
+	 qCaVREIDED2CfDhPWSfedrcbQtQhYf8OIZSj7gu0BV7RROSfvuKMiGIG2UpIARKfLuD/E
+	 iPvRK0CCv6y6uNyRLLYmfhE0eFkbSZLA2BLlkFJTVSWU6oDE3Opd9fnCdER8QbKLNlA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796036703;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
+	b=t+N2vHTZzfQZK7lpKgkTuV+4nMwt4z22LWANjJ09VoCvmI8UwIAhXXX0MZK790ooFOFQ
+	 /X+BtO7rNugWIcdfJ+3rDVKWAmDI9cADg3bi16qkF1cBPEDdXcmasnPDJM0/0yt7Sfj3u
+	 4o2PYmf+DA2CPtzbcyeLJDmj9laMX8F9jDQQu9Xbe9sh82PnW4DbZnzxpm0B2Fx0gn4/S
+	 FxYaiU/noeRKZo8yfoK1ED5DiDCWYdxsmMx9IEITyRAq9pZeNwgLh2JfEbbFb+/1b+J7z
+	 oClOX/7t9WO+0Vfp0oOTY49W2EdaVBBFC9jJ94YOBuLkKDPWPP61x/zkC9FMEIR+jwg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B78C01F00929;
+	Mon, 30 Nov 2026 11:04:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036695;
-	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KsAxvsL9DlUO8LZDRcmwxaYv3OuhyKgcOI9mTsULQyflBnN8jnchyUsjRE6h5jpbJ
-	 AnxoKW45/bGbwxof/EqKi2yaOLSyC38nubbOGvITVZ8OATWaXCCO2dLSUtg2RGr3Nh
-	 csFee31sz4IuFHe+i+BIiJa0smarNV7AcLIvRL0e7BWxJwV5PDDsqJAAkLFoW9DNC9
-	 uni3mQTAxPq0BnAK6gfESCXWWXpDdk9t8YOW5b332VLuOiIxz5S4/jNWF9a+I4Q+iL
-	 Sw4B0PdkxasSoshmZrLKpBTLwU5Mnu3x2BgPFLdqrbkVTFS5iHn374SqExPfKpfuzI
-	 jGjYzYb1lcKVQ==
-Message-ID: <957202f6-f0f1-4855-8a7f-7e554abacccc@kernel.org>
-Date: Mon, 30 Nov 2026 12:04:35 +0100
+	s=k20260515; t=1796036703;
+	bh=T9wPiUUipeM4VQ8JH/cBSSqno2PmAf3Timh43xEkiyY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=n1M7bVRQdvvIDOKkMPRCSgu4I6uh5RvsL0vFuAStRWujL6jw8oYegWiAEb8EiPle6
+	 8sUtk4SqNZlbEqr6A3v1OCOeJrCukRxvwA7M1kZDaHT2Kxb0KwMZyZJ5NoWfIZKFuc
+	 BEXMILr2Ka/Iiyn9hpTdgA8qDCoJxbetL/GG+Ld1O2EWYaHv6rPc13beCjHfbjXLJ0
+	 lb06xYd1jZaPdqHiuF98XTDgbssR4Jmku47BkPiV7oCLEmi4KJLyRFY45LsNEeogHU
+	 5kZUeD1Yd+QvuMmKmge8wrS1TlO95taCSLZNIVslPjlubukXP+soUwtqMXGEzh2+dp
+	 F0YPGepRiVwGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4912B4E7CD;
+	Mon, 30 Nov 2026 11:04:56 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 12:04:47 +0100
+Subject: [PATCH RFC v2 1/2] block: rnull: stop zero-filling at the backing
+ page boundary
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,143 +83,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Mike Kravetz <mike.kravetz@oracle.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
- <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
- Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
- Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>,
- Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Wanpeng Li
- <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
- Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
- Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
- Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
- KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
- "Kirill A. Shutemov" <kirill@shutemov.name>,
- Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
- <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
- linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-fix-rnull-memory-backed-correctness-v2-1-250755ece813@gmail.com>
+References: <20261130-fix-rnull-memory-backed-correctness-v2-0-250755ece813@gmail.com>
+In-Reply-To: <20261130-fix-rnull-memory-backed-correctness-v2-0-250755ece813@gmail.com>
+To: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>
+Cc: Boqun Feng <boqun@kernel.org>, linux-block@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036695; l=2529;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=KRAlJYUX9NClhycgT/B75DPxqAC+Nkf+JHn37pCQwq4=;
+ b=+6+mqhosO7pY6+Q5WLnlyqfzg+MfXI8/73MlDGW50lTPs+fL8nBZU7X9ldloKzVPXcaJekVt5
+ gRI7Qw0JTNhApoSUYb4MqzxPKzhhzrqHkVPEDi1elWqxsTHlmcINRDJ
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 03:52, Andrew Morton wrote:
-> On Wed, 25 Nov 2026 23:32:58 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-> 
->> Hi,
->>
->> some more hugetlb fixes,
-> 
-> What's a "fix"?
+From: Peder Bergan <peder.bergan@gmail.com>
 
-Fixes only come in bulk nowadays ;)
+A sector-aligned read can start in an unwritten backing page and
+continue into a resident page within the same bio segment. Filling
+the segment page with zeroes can overwrite the part of the read
+that should have come from the resident page.
 
-> 
->> this time not as horrible and confusing stuff as
->> last time:
->>
->>  - Patch #1: a hotfix for v7.4
->>  - Patch #2 - #18: a bunch of non-urgent fixes
->>  - Patch #19 - #20: two related improvements
->>  - Patch #21: an RFC for a hugetlb cgroup fix
-> 
-> I queued #1 as a 7.4-rcX hotfix and presented the rest as a 20 patch
-> next-merge-window thing.
+Limit zero-filling to the current backing page, then look up the
+next page. Advance the storage position by the sectors copied.
 
-Ack, that's what I had in mind.
+Fixes: 15484843cc92 ("block: rnull: add memory backing")
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+---
+ drivers/block/rnull/rnull.rs | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-> 
->> I think patch #21 is the right thing to do, but I am not really a cgroup
->> expert.
-> 
-> I added a note-to-self to ping cgroup peeps.
-
-Pinged off-list just now as well.
-
-We should drop the RFC label in the unlikely scenario that this doesn't need a
-resend.
-
-> 
->> Patch #19 deserves a closer look from our VMA locking experts :)
-> 
-> you know who you are.  Added a note for this also.
-
-Also pinged some off-list.
-
-Thanks!
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 9f99fe46826a1..0ce1c27b53db6 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -705,21 +705,20 @@ fn read<'a, 'b, 'c>(
+         let access = self.storage.access(tree_guard, None);
+ 
+         while !segment.at_end() {
+-            let page = access.get_read_page(sector);
+-
+-            match page {
+-                Some(page) => {
+-                    // CAST: Page offset always fits in 32 bits.
+-                    let page_offset = ((sector & u64::from(block::PAGE_SECTOR_MASK))
+-                        << block::SECTOR_SHIFT) as usize;
+-
+-                    // CAST: Casting from `usize` to `u64` never overflows.
+-                    sector += segment.write(&page.page().as_slice()[page_offset..]) as u64
+-                        >> block::SECTOR_SHIFT;
++            // CAST: Page offset always fits in 32 bits.
++            let page_offset =
++                ((sector & u64::from(block::PAGE_SECTOR_MASK)) << SECTOR_SHIFT) as usize;
++            let page_remaining = PAGE_SIZE - page_offset;
++            let copied = match access.get_read_page(sector) {
++                Some(page) => segment.write(&page.page().as_slice()[page_offset..]),
++                None if segment.len() as usize > page_remaining => {
++                    static ZEROES: [u8; PAGE_SIZE] = [0; PAGE_SIZE];
++                    segment.write(&ZEROES[..page_remaining])
+                 }
+-                // CAST: Casting from `usize` to `u64` never overflows.
+-                None => sector += bytes_to_sectors(segment.zero_page() as u64),
+-            }
++                None => segment.zero_page(),
++            };
++            // CAST: A segment copy is no larger than a page.
++            sector += (copied as u64) >> SECTOR_SHIFT;
+         }
+ 
+         Ok(())
 
 -- 
-Cheers,
+2.56.1
 
-David
+
