@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796062341;
-	b=AZYcopB+P4xZjYbWh2w/oha1zXPy/620TGG1M4AYGndlnUBefFCl+MvKHnHlxCGrd9QW
-	 Zjtd97QpqFw101j83oTdIsEgNqpNRug0qHToEI7vooJIMtNkcezK65htYoHWrnlch5lEI
-	 10Hv1SEkZVZWznZxNZe8lIcWfp6dElR7pc32ItseZgeDV2XO+S+4wDpiPoeNKdaK5Mi28
-	 VObMNfEJPoWSa/vztptdm3HSoUkqT1lG3FGRmQ/8nc4KBxvDhRrt9OewtwSCxGS1daZW8
-	 VyL8wLoodLh0brc/ovsHrzrf5t40PWGvsbQ3bOcK847Y5QA+px4ZtDCKfBDG2L2IuYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062341;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kIdTFM4oM31kcVso963pfjYdbWaaWH8Zmnr2SuZB7q0=;
-	b=at30aGzUcTt3wukeqPXeB8PzWru+5z4NSg4m64U2T21l2v55d/LKyu8XksHU2wPmuKrS
-	 tkCqwd5+uxJM18kmOqFkv03kzL3uVorJp7VyA9TgiuCUv/DtWSLXMH3p+2zfScXMTzfKn
-	 ldrmvULW83AAfROlhUazKjMStK9dKvbqSGx+bA4UaFouxDatJC9JcirLonfz8pmT1E77Q
-	 TRpeJbWurChdJ19UCGioDOOfOMoP1LUwbm1+EU+MtjQaktL1yj5URHL2zuPVqTvxVnpNm
-	 +DURpNbh+6sl1+qH1UrTz6JVPXKxljCfDpGZ/dByzztWI7/UGYoI9UtpvLsPy5ohl+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3aGueVDx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.56
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011056.outbound.protection.outlook.com [52.101.62.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796062386;
+	b=mr4JC+p2y22hXGqr3Xhdrv+WDMTrbt2XU0xxytA5jNm5GvAUrSRVsKiTHJCUKEgnyfUT
+	 /bExYo/BktuXQhro32oV4fzkB4eabfnl57+8M2VnRiglTgwy8OBd3VhMcyofpGHYfr/LX
+	 /TBUayd7RcXrQdzyZRMwQCW9H2jeNb8hQMXE/kHhHt/lRnFEqc/ymNMGScbcV0J4XbI2M
+	 H1/bAy5s2wNJNhN52+vFc1HIQeiF4Q+4ZJVwwgnD9cjrAy5fzv6Zgek+jGJSlmNCF1z23
+	 d9WMdo8gOa27pOlYnM2dzwuKQAlfuEN+P5h4Tcrz7ZBUY4Vx3vcVsvmCicOIROn/teA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yRMvcT55qpHLyD6UviEjW0Nxvon9BiSnKWA1bF2az2Y=;
+	b=jZlL4W8fTrhV5N5ne7+/d0JfJE7/uhHN2/1sn8C9lr/gC+0nYz0YmzKJk4SizoFR1qD0
+	 fHNDTtjYOnpTuqmvDZm4Cbl7PjJ17LDAcjuKJdYajtDmwespSKbqfxJGNj+YY5iLfpT0M
+	 QFXgpWbHU/ydm/4ZD927Nhn43HcZp5uiDRKCC61wHisunEu9wvN9fYFv/bx0JbVkSHoUg
+	 Z0mpIY1S/P0Uzm8tw/zekcDEdsBxenKR15a/RZ+rkmpjdF3slS4X4HObXXdAhGJWmH1dy
+	 ghpW73sFAiWET5dwGLmH1LkYSc8+l0peVf68D5R9KJINd4GKeKwsm0COFq935rPMV6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DC+SnVFt;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C17BD606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:12:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C17BD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DEF606A332
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:13:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47DEF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3aGueVDx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=acvmdjZ8R1DgtzA+GDKLXFtyitmvza+y+pZtwQfL51/4aDs1xOXHufkbIgxQv7IpcPkVKakQIv5diaXa+MAuhCxcOktcBTEZ29u5dKyOWGj3/oSXVqCuQ/YHareR0DCr2sBu4S2thaGZaNfM7RV81ZV1kfFdL8xqtbL99t6/4T0ExBzcDz28lmo3somUOaHZnFYngCzQCwc4GsOxN5S3fbgNqF+ovStkipYNUTHO4YRhtouUIrsq93F67w52crwGNMJCSPQ3ekeP1+FypXOZonf1+tuE8hzckS1a74G6ar/QNdJFZel+JV7Ul5yzsCCSjOvuUd+AwWypOs8sNyuInA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kIdTFM4oM31kcVso963pfjYdbWaaWH8Zmnr2SuZB7q0=;
- b=gmdilT2dd7Sb2hTM69Q+kYTLz6bbCQE3BBoXX7JBqkrduPqSKRWZYjSYYhHmMRn7Q/1hEq0QV2nu8pWgIwKVGVR6Drojq7vPODYAoNTYYiwrI4e8AdDKX09DSfIPseCsVkaKfY6fhnpXzNiUJHIZEy1/CerrCUU6SCTuOhfUQPsdAuaexOA1DI8er/c4KXgb/WmUm5h0cJYvk8Ls+kLSKGPBEGmSzHWJF/UxXFYXISMRTLgl4jAqA0gQNPQa/GZ1Dvho3LtGYYmMh4GUzMj6ScduuaHB82IVhN9toD7fEf7P74h6H1NBrzTIO3rgBp1fXHkMwf6Kl9nbvcAEVMrsTA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kIdTFM4oM31kcVso963pfjYdbWaaWH8Zmnr2SuZB7q0=;
- b=3aGueVDxP3q/i16WcWJ24tswmtzTIU9PwpUlMhL0NYdlFgySXSOGtpdoiX8qtEvh3JmDxac4e3ijtWtLspmbw07ScBwvwbG3E+o0gsopW3wk+W8Dc+6qoEabsgUsGH/BTsBFQ22LIRcoNQGDKrNQDRoEvQ62hgQijY4iizhePFs=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from EAYPR12MB923140.namprd12.prod.outlook.com
- (2603:10b6:303:2fd::15) by PH7PR12MB6443.namprd12.prod.outlook.com
- (2603:10b6:510:1f9::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 18:12:12 +0000
-Received: from EAYPR12MB923140.namprd12.prod.outlook.com
- ([fe80::b986:8b81:beda:c167]) by EAYPR12MB923140.namprd12.prod.outlook.com
- ([fe80::b986:8b81:beda:c167%4]) with mapi id 15.21.0662.004; Mon, 30 Nov 2026
- 18:12:12 +0000
-Date: Mon, 30 Nov 2026 13:12:07 -0500
-From: Yazen Ghannam <yazen.ghannam@amd.com>
-To: Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
-Cc: Borislav Petkov <bp@alien8.de>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>, x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
-Subject: Re: [PATCH v9] x86/amd_node: Continue initialization even if SMN
- reservation fails
-Message-ID: <20261130181207.GB212336@yaz-khff2.amd.com>
-References: <20261129181258.GAawxrKj-7W6xvu9Jy@fat_crate.local>
- <20261130172815.18404-1-ilan.bonneauzamon@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130172815.18404-1-ilan.bonneauzamon@gmail.com>
-X-ClientProxiedBy: BN0PR10CA0005.namprd10.prod.outlook.com
- (2603:10b6:408:143::19) To EAYPR12MB923140.namprd12.prod.outlook.com
- (2603:10b6:303:2fd::15)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DC+SnVFt
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb61185057so68802815e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:13:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796062384; x=1796667184; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yRMvcT55qpHLyD6UviEjW0Nxvon9BiSnKWA1bF2az2Y=;
+        b=DC+SnVFtb/f3RqkKRSJW1imlu09sI6PXHb9y/iJIODGd8NlR6sKoRYBjzRQVlVfpuu
+         4Q7NDZHE82YPoUipmkNwQF2Vl2RrOUDwT9P+M7HVhvS5kGexmovLjZRui0FQzNIbj0Y7
+         o2sevOttb3J6KCwgwLnmObi/TiMbhC7sYKKij9NKLBEuFEsWHhglovJLXZG1JOcGzW2i
+         UWh8PvBopnYorSlduH5CFCPFD/JZHlbVh19b4I1U4KPHeMhH+I52q8KNF+/jpue0evqU
+         +UO+UGv1hv10EkbBr4NwVxmG4UFc7rnc1wEFAvu/f6+Bs3I+ROWjOffywJYT0rwxpVb2
+         itDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796062384; x=1796667184;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yRMvcT55qpHLyD6UviEjW0Nxvon9BiSnKWA1bF2az2Y=;
+        b=cHY01CFZMj9a5EOKSDGo0wO7xaHAENbZ3vnFVLX1MWy8FvFOcju3ti13PcisLweNYc
+         Kn3CpVkKujGlQbm7mOaXqX9xz7yO6qQxD5z6EiQXjv/jEzMFfhYeGoUzMJK3Ss+iwamA
+         b1Hn5Fkqeh1hZMK1CG4Ofi+nPaflSfrJiRDRTcW0C1y4y6MEvM9dm7c3Kwx1x1ocputU
+         BvA7ibC5rXdkVdydSSlFSwfwJU1V+DIFSgB6FOBkKbMLgaf/y09gdVTpK+0EfwRKddt4
+         pdgJIyStKYNGTWFPUKOj9YSTXZu+0aLxfPgQ1jTINr9qjQKgQIYg4WaVY0vdLLv37egm
+         Q9Fg==
+X-Forwarded-Encrypted: i=1; AL+hErGkGXjb8Tnk7emNp2o5GnZzEriSXWXPXVEEiQs6jfwFAH8BKYuuy5fUsMV3KfmsEcyctkjX9G+pKu4kyzc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dGfVXGn7P6XfeD1m9w0TAHjN7UB62GbhDfNUfsCJ+kUPCPO38
+	5wi/xpyKCsNy0DdiXMVb/ImdJE3n28Xx9EK7MV/JImpE/wAUoCquvJiQ
+X-Gm-Gg: AZFdTZda9QhgDSW3KOlAo7TCNPnU2zdDeRSc3d0xT0B4d2xznGxCQimNss9a3ddeP+N
+	uFFx2RG6tJLa4CMyvebwvcxBJbUOdcaA7Ugujl4JnHwsHo4PkmNkumnTVatk+buzrP5pjrYypJn
+	pjvt3NjbaRZeOnAZ6RuviCA8XsLIyFY8KNP+J3jz9YFKgDPgIYFh4JI4l7WOJSDXuMdYRrog//N
+	Xz5OYHnwZfB1uLz+wN/xef9XKc7pA+RQDjPzMV6KxXlyXf4Q7wEEg2MoSg4HZsmgPJndtezymzE
+	Arvhim+HdnthPryAsAznNPWimJ4szMspRIbuXNCj84NIjxtHrOSJ1U8pmFpfT3C+Qno/jK+O1ws
+	5IeauMABznIMuupf2WWwGs7hVi4SrfpeOFTPNQfVgBcdC4XSURqWP/4x+5VoZpe5UhLjYPR0yhP
+	XFSgm9RvOt3wsF2hNfEXMfPjgFNXwFJ/NLlzXJcbJLiSua5JH/krnajn1YQ3RGTizqfI62UO/03
+	nG8VnbvOEo7TBMYOq8B+ed6OifQtQBI2hesKKmssIgjuyUEcw7Ke0nQAmv0p5Wfu1MQQKAtbILt
+	UkDMBNBx2S5O+jEPvxPMV26uEy15TqUXGWjjqWJGh1yyynyC/6PcsI2T1ZnqbSdkmZBHpgX44TY
+	lIXD6rNA5eYfdk3+Az+8/wpnA9OUJfTLAsA==
+X-Received: by 2002:a05:600c:4f10:b0:4bb:60bd:5398 with SMTP id 5b1f17b1804b1-4bb88804d35mr782517045e9.10.1796062383420;
+        Mon, 30 Nov 2026 10:13:03 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm881685715e9.12.2026.11.30.10.13.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:13:02 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Felix Fietkau <nbd@nbd.name>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Christian Marangi <ansuelsmth@gmail.com>
+Subject: [PATCH v17 0/8] clk: add support for Airoha AN7583 clock
+Date: Mon, 30 Nov 2026 19:12:45 +0100
+Message-ID: <20261130181255.693022-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,110 +104,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EAYPR12MB923140:EE_|PH7PR12MB6443:EE_
-X-MS-Office365-Filtering-Correlation-Id: dcd50660-d237-4c46-031b-08df4f0d74dd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|6133799003|18002099003|22082099003|4143699003|11063799006|56012099006|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021123027099003|261009223027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	ubonduVxKamrWw7vabMcfMcqEgrMmQiuL2BpFrwAhnQqkxoG/+kLcRQE/yEWM6W5467RSN2ZWqhqqA+dcBqAb5bU+D0cBCuwu8JqT+x064c05ZYprDSZWY1ZaHFFfUC+irf3r95HAXJSHbT1Y/bgvxPMiB5h3y4E1XdGQDzGXo9LcKMcgqX2Yu+qMyvpDtAOOuWwTBSDk0MansKFoPC/SdtFSTnQqRhUdSW0krcqhxIM+lwqak4ubLFY0+Qx3cfb4pnIh4eAkwzssig6d5bq1Y5pcBwb14QQ906AhYCp1WrD58KeJM4NErpg0NRqYEjq5dkMIIya0ppRmwe4gdrZpUOcS2osLwm94m5XNY85lty/29F2r/ew3atdwUaEq59kF1pz35zWw6kzq9NcXGmEQ3BnQVTP4Bc+xMgHAiA1XQtC9LUES/X1+MmRE9jiNETHGTmJxl1oGsQvK711OUvpgtqc+zUyMbauOqYn6I+Rk28tbMKkT3k2v9pOJDG98tBUDqbnZiETl4Tbp41Wzw0hW8BKYaVSmyVlG8VmeRRUEoVlwKNIzepU0D7z9LU8XfAg8M16qAi+0i8Utk2+pVXMqDwtn8hADEViHWJZ/ddiM3p/G/0n4YVV2jkpeulax9N8hQxc3NQXbhyQTbQNepFuKEuLsv8cEwSU9aJmEgbix4A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EAYPR12MB923140.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(6133799003)(18002099003)(22082099003)(4143699003)(11063799006)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021123027099003)(261009223027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?B4O0arRpXjk1ZvMGniJP+BYNmioWAIAHU3IgZ1RxvANjfYJYN6IAAgb3AVMo?=
- =?us-ascii?Q?qhPeMb3UPQFBvYYyvrCEZAvDHsKTmjUodLArymqX2OD8NUf+v955gTPfyLYx?=
- =?us-ascii?Q?2JOns57B0cnaQgMSA55XXsRtAZb351zKVFuivDo8FUBJGFi3O2ite5BJNEfR?=
- =?us-ascii?Q?c2F0fh10GgYWxd0E/vsA+SxXYZGUWNe4DkmssI9V6lZvxKnmf1+v8epRDWgL?=
- =?us-ascii?Q?PO8CkbYBnqvjRhN4BKUFqCM5t7IrrMH+YOzN6X62KjlpUOZxvXLZojzSmLBi?=
- =?us-ascii?Q?Bwdv0eKmJESm22Qx2Q+K3q1j7pPAqzZDhMKUeQv1dGi5/Dgy0AxE3A0VEwRe?=
- =?us-ascii?Q?kFu+5FhQwdwO/qgDVB9EX4gGOz2J7wjPQoxViRuffMAbboGnDv11tgwGlTm2?=
- =?us-ascii?Q?fo4cRS4HLSesO4BvzH7CPf9D2aJeUl6ul9mqSTuS8V+BL3gYtohC6THkM7kV?=
- =?us-ascii?Q?VaNVF5F7u6Qjs9wUloLlr7vUSJAm91Cgiba6ZdkYhovnBDxfDQFoIBy18fZD?=
- =?us-ascii?Q?vuO1nRG0q4On12SfMYV0kiYuntCcdPUU7pSqtXDXhANRFm7XT7KSquxa+/6d?=
- =?us-ascii?Q?x4YBJ+Q0NEGbnUktk+pS1W2RurfNz/IKW0AI4JS2/FpwJnriKWUF6kPD4qBp?=
- =?us-ascii?Q?aHiIkddb36nbvdaSX7F6CZ45hH78dgVUYR+srP4o9gpsRO4ZGf/scBjUlsdq?=
- =?us-ascii?Q?B4r5yaNmDoKt8GTx6W4JzTNCO/IL5i7ZLKHPFIsdhDP6JGYwMcu7CFq9A4Rj?=
- =?us-ascii?Q?m5wgiTIXWHybcsHb+VIAKO9CwTjnIae1kzHvqNm4SgwwXv7357halv+a6TXn?=
- =?us-ascii?Q?j6XyWzGtAqttjeAA7PnmQ+WQE3zuCEDAIqAwURKgkWldmnttFqpH9t89kiec?=
- =?us-ascii?Q?oE+JQltLdp5zJG0WJjZCv43lBF4XRMbiXL7ox8tChyZN2UABmPzWe6f4ka/q?=
- =?us-ascii?Q?gM5ABaKVvD1Sic+IN56xz6YoZsd16gKQSCVNzIJVJpUeKgFVUzmROOmBchpf?=
- =?us-ascii?Q?vEHAktwqwgM7lgNFfGXtVaI0TGq2VmJMyMePMjVcWPuwdKwfoUbaYPZP3sJb?=
- =?us-ascii?Q?Eeh37Ufq9t/j01np7bZAEPpaTyT3Lx49jEJl+naJCjTbqh6UvtcztBrdRU0z?=
- =?us-ascii?Q?usL2xUKftK1mws+gjtcaGxalo5qFdF1WQjuVz322GyI4DUADDuFj3J8g7Uhk?=
- =?us-ascii?Q?6pq19hSG6JjMHU8y3bjP4ARjsUhscM0mYzwLOCu7jvek3qyjtQv4B6PCrymx?=
- =?us-ascii?Q?YZlHhblqBKoNC1hcQSxAl+U3JrvrjzjT8pR6tO0Y8Nc/Q5qPxBi0phWZ/20D?=
- =?us-ascii?Q?TFkpTDdKXRW5bqbe4FsWMQqc7WKddTOMYNuhQ9rQNHDrWncOjz7jqC+l1KN3?=
- =?us-ascii?Q?utDbYU5fEp0RUtYkG2D304sN46wR9xzfbO2f0aqskA3APrW03rLR9WjpsV59?=
- =?us-ascii?Q?Nzm2U9q+LP73la6b2y04M9J7TaZVCdDRxjtRvCPttr9qhHFNfLPp2QqASd4l?=
- =?us-ascii?Q?HaVb+UCaRz8TxuJMlWuH9UkIzK88DFpQBly337Wycqz/1pLS6kHVAyl6QNfN?=
- =?us-ascii?Q?Dvx2P5S3p3PKEftIwgaWw/UWKldY6ysH7OCPjcftxJhQbBrJOIj3M5KWRIH0?=
- =?us-ascii?Q?RXCgxqKc+nxZpODe6Egk9g4gKexcAvPtZqHtXNOGmGsaWK2hR8lNkhz1XcY+?=
- =?us-ascii?Q?9M/h5zlSvjFT+5gm2n1QW1vi084/cgpxHUvrWRo/IimKMJbr?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dcd50660-d237-4c46-031b-08df4f0d74dd
-X-MS-Exchange-CrossTenant-AuthSource: EAYPR12MB923140.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 18:12:12.5057
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MrHRSqX2eN/0MMUxghUbixjuTZPJN50N11NJrZ2L57BtsB4IYevHkE7ymgdfht5vw2nrIsWgdJ3K6ISV2lrTXA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6443
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 06:28:15PM +0100, Ilan Bonneau-Zamon wrote:
-> On multi-root AMD systems, another driver or firmware mechanism may
-> already have reserved the PCI config space of a single root device.
-> Aborting amd_smn_init() on the first reservation failure needlessly
-> prevents initializing and protecting the SMN registers on the remaining
-> roots.
-> 
-> However, if reserving PCI config space fails for every discovered root,
-> no SMN protection is in place at all and initialization must still
-> fail with -EEXIST.
-> 
-> Suggested-by: Yazen Ghannam <yazen.ghannam@amd.com>
-> Suggested-by: Mario Limonciello <mario.limonciello@amd.com>
-> Signed-off-by: Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
-> ---
-> Changes in v9:
-> - Rewrite commit message to focus on why the change is needed rather
->   than describing what the diff does.
-> Changes in v8:
-> - Track failed reservations and return -EEXIST if all roots fail.
-> - Add Suggested-by tag for Mario Limonciello.
-> ---
->  arch/x86/kernel/amd_node.c | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
-> 
-> diff --git a/arch/x86/kernel/amd_node.c b/arch/x86/kernel/amd_node.c
-> index b7926ba3610a..14a97df63ce2 100644
-> --- a/arch/x86/kernel/amd_node.c
-> +++ b/arch/x86/kernel/amd_node.c
-> @@ -250,8 +250,8 @@ __setup("amd_smn_debugfs_enable", amd_smn_enable_dfs);
->  
->  static int __init amd_smn_init(void)
->  {
-> -	u16 count, num_roots, roots_per_node, node, num_nodes;
-> -	struct pci_dev *root __free(pci_dev_put) = NULL;
-> +	u16 count, num_roots = 0, failed = 0, roots_per_node, node, num_nodes;
-> +	struct pci_dev *root = NULL;
->  
->  	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
->  		return 0;
-> @@ -261,7 +261,6 @@ static int __init amd_smn_init(void)
->  	if (amd_roots)
->  		return 0;
->  
-> -	num_roots = 0;
->  	while ((root = get_next_root(root))) {
->  		pci_dbg(root, "Reserving PCI config space\n");
->  
+This small series introduce some cleanup and support for
+clock and reset of Airoha AN7583.
 
-You didn't answer about these changes.
+The implementation is similar to EN7581 but AN7583 introduce
+new reset and more clock divisor support.
 
-Thanks,
-Yazen
+Changes v17:
+- Check return value of en7581_register_clocks
+
+Changes v16:
+- Add num_base_clk extra variable
+- Add .set_rate patch
+- Use dev_err instead of pr_err
+- Use dev_dbg in hot path
+- Better organize patch order
+
+Changes v15:
+- Fix num_clocks with new implementation for AN7583
+
+Changes v14:
+- Fix wrong definition for chip-scu
+- Use scoped guard and guard API in reset
+- Rework for better num_clocks handling
+- Address some forma impovement suggested by Brian
+
+Changes v13:
+- Use guard API
+- Drop spinlock on read operation
+- Use enabled/disabled now that they don't sleep anymore
+- Rebase on top of linux-next
+
+Changes v12:
+- Fix dereference on pcie early unprepare
+
+Changes v11:
+- Move to global spinlock
+- Move pci ops to sleepable prepare/unprepare
+
+Changes v10:
+- Fix whitespace in include patch
+- Add reset and phy cell as required
+- Add additional patch for devm variant
+- Add additional patch for lock for clock and reset access
+
+Changes v9:
+- Fix compilation error for priv (again) (this time fixed)
+
+Changes v8:
+- Add ACK tag by Connor
+- Fix missing priv->base assign
+
+Changes v7:
+- Add further info for DT patch
+- Add serdes selection support
+- Rebase on top of linux-next
+  Link: https://lore.kernel.org/all/20261009070725.13196-1-ansuelsmth@gmail.com/
+
+Changes v6:
+- Address bot suggestion for DT patch
+- Add further information on chip-scu phandle
+- Add dedicated PERSTOUT reset and PCIE_HB reset
+  Link: https://lore.kernel.org/all/20260819221458.30040-1-ansuelsmth@gmail.com/
+
+Changes v5:
+- Rebase on top of linux-next
+- Drop even more patch to reduce patch delta
+- Make chip-scu specific to AN7583
+  Link: https://lore.kernel.org/all/20260528190000.9164-1-ansuelsmth@gmail.com
+
+Changes v4:
+- Add review tag for DT patch
+- Fix clock patch to use en7581-chip-scu compatible
+- Drop PCIE SCU SSR write
+
+Changes v3:
+- Drop .set_rate patch (will be proposed later)
+- Drop chip-scu binding and related patch
+  Link: https://lore.kernel.org/all/20251106195935.1767696-1-ansuelsmth@gmail.com
+
+Changes v2:
+- Add .set_rate support
+- Rework DT to EN7581 implementation (clock driver is parent)
+- Add additional cleanup patch
+- Merge binding with schema patch
+- Add chip_scu phandle
+
+Christian Marangi (8):
+  dt-bindings: clock: airoha: Document support for AN7583 clock
+  clk: en7523: use devm variant for clk_hw_register and fixed clock
+  clk: en7523: don't call PCI clk OPs for early unprepare
+  clk: en7523: protect concurrent access to reset and PCI register
+  clk: en7523: convert to full clk_hw implementation for en7581
+  clk: en7523: add support for .set_rate for en7581
+  clk: en7523: generalize register clocks function
+  clk: en7523: add support for Airoha AN7583 clock
+
+ .../bindings/clock/airoha,en7523-scu.yaml     |  26 +
+ drivers/clk/clk-en7523.c                      | 808 ++++++++++++++++--
+ include/dt-bindings/clock/en7523-clk.h        |   3 +
+ .../dt-bindings/reset/airoha,an7583-reset.h   |  65 ++
+ 4 files changed, 810 insertions(+), 92 deletions(-)
+ create mode 100644 include/dt-bindings/reset/airoha,an7583-reset.h
+
+-- 
+2.55.0
+
