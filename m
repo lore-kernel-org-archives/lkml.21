@@ -1,71 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068367;
-	b=y7u1CVDIqStWjK13VGqMPD9pQO5Vml3Jj7FlqQhuf8Lt0i71r/uLgmAAwDlwxzElR8C7
-	 H2N+NLitcDVf/sraM+5jEVwXAuYi33yHIhZjwL9GmVaw6CpBY0SQjz6MP2d4gIgWAZmRw
-	 KMYudbqKXWHqFHoSR3QNP71xn8k1mr3x9Rz50yjt1McHGrhefWEOTD39tQglugkKndmJB
-	 f+9mt2A4Hq+hIEFnjNjQ4B/cjgrX6KQ53APIbgNRmCYMCp7rLObDbxltPpx/eZDLo00re
-	 Z0MJNiXSED4R0axRfUvecRQsqm2L/elBuK6trvuExAe/0WDqR9mZAY5jV5prfc3qN1w==
+	t=1796068422;
+	b=dwo/1GjeaHgnyPLsHeSwTMg4XwxtC5q/pFm2O2iSqfUjg/lOvBv6xk6WIDt6r22h23Xn
+	 oOvLXkB/+hDzQwfKpzMz+1dEx4pEpKpJlzJv6Wts0u1cLkOo/WiH+SWfX3kxwUg91Jyfw
+	 RSl86m32mqXAUmqPqHww9z6mpXATVpdJZFvNwgIT9kW2itL+MDYis9M2wfKfsYhUULsxz
+	 YROyviA6aDqMh36sbJN4zoIbCnW2B50NKnK20FZOotfa4QLzTShuu7Bt/YvMfJEmNsK9Q
+	 d6q/NvhMHV7f1D899GSzGP5DzWkQ6tQJXz57anoAooU60ig85ZjKkB+UNszx7s1vGgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068367;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=5Az5yT74T3lhg2Uaw+0pJWaVz30+ky/yAQuIU9A2JOw=;
-	b=WnXOHNFQgBshpy1ySZfOcjOXUaq/+IbouYaVxFex2a0HtNi1AobSsRd6d5FdiiTUkt3x
-	 rndCmIyiuo4cZjvCqzD0TjEztaQgBctC4HVUj7Dg0gHDmYVtnQR2ymZCtjbwkT6ZZhkRH
-	 HudUy7Bc/NMrSCr1lW8I72LQRiQdtw8rTv+pAd+eiNWkRJvzy6bek/Jay4j23u9FBnaBD
-	 UiiGMGjmMIw5UBF6E/UolH4pUsgVh1p2f3KRxCMceCUC2JuPqERq5LDiGlhPdhcMWHsyw
-	 vFElG+2tcXM36zjcHyunGlQJdeZ/kkzgZoERu4qTk445KslfEzSK35TD00uhmADDFxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fbGLck1jaB7nLyUy8fIa5++AvaQ00fbbwe4UnmRKfTo=;
+	b=Ri0hFg+gUNAU2VmOCkvwbTxAjxjEFIOQAIAXweht3tQTb5akI5wh2mIKc0e1rQ3++JH2
+	 ikueelmULTav7Ck48bCyachCxXQQGTKlhcthHNsYl0MMqQuH9mVHVLmre9ASJRJA1tsLz
+	 Z6DagQ56IQnTj+jh+FjOQF04jHtuOj/WqP9gZUeFGX65+VIRTe7fww/e09cjWsgemigBA
+	 G+zGdGiJCgDH1SnfFjAWnzdrvQAdRZ4GtV2Zm4+fNsfdCSxJ2YRUkppaGH+sTSPlFSCWc
+	 5hl5egpsv4ewAL2ZjO1pOcgGGVPCzIUr+VRXxaBwXBwlTZWQHJhlON0ohZSxY1sYWAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="DaY/7Gg6";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mWCHuNNg;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BDB606A336;
-	Mon, 30 Nov 2026 19:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BDB606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEDA606A32F;
+	Mon, 30 Nov 2026 19:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FEDA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=DaY/7Gg6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=5Az5yT74T3lhg2Uaw+0pJWaVz30+ky/yAQuIU9A2JOw=; b=DaY/7Gg61s/hfHtjZ/IcdaLtqF
-	WNLc19NgaX7JTG44NqR2SR81ZWxCHcfKAIRV495KoEAY8/pqa6v8XPkrv6K0OoQxPwC0pdVnpPgxq
-	2+lSF9Bate2WXA86GvdZvtOIuUxZNqwa7AUZYSaeMjrbYjAUGvdKZSjNhDuJceUv8cQg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xY7QE-002Qzs-0d; Mon, 30 Nov 2026 20:52:22 +0100
-Date: Mon, 30 Nov 2026 20:52:21 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v2 2/2] net: stmmac: Add glue layer for
- Synaptics SL2610 SoC
-Message-ID: <c007f9cc-be2d-49d6-ab1b-44fc45b78d25@lunn.ch>
-References: <20261130165639.12839-1-jszhang@kernel.org>
- <20261130165639.12839-3-jszhang@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mWCHuNNg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796068423; x=1827604423;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=fbGLck1jaB7nLyUy8fIa5++AvaQ00fbbwe4UnmRKfTo=;
+  b=mWCHuNNgioy9lNs75PrHZ71kemxAK5x8yP7eg0vtd6l/Ch4zVkKS+O9O
+   Ale7vHVjdQpAaCDyvpU1dXimyL7sMwtAzlchW2hLJ9BPqK965CLkE2cfj
+   9538OFzcQstoN7aabjW44A7Rs+rtzorsyQ356X6dJtDrNEhFV19dTuJXF
+   xJOBEGCm8bWvTSphE61AZhL7ttzLDeWqCavoDH63Qo1CSXmgVeqwREgO8
+   qYiXFS9vwj5m2kdmuz4j8DqQmvOSGi43AfquzMLq+n63dLDtirKCii6Qv
+   c24WxD4ssAOQ0NQbMtjv8VEsNDRYPnB9xld5XP87pkAq4LNCkj28tJ1/x
+   g==;
+X-CSE-ConnectionGUID: 7YDBUcthR0yycr87G/8CMg==
+X-CSE-MsgGUID: ylz32N/uSfaCZcYV74txKg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4805761"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4805761"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:53:40 -0800
+X-CSE-ConnectionGUID: moZHnrbfSa+s7qRr7PXJ3g==
+X-CSE-MsgGUID: DrdGmDipTW2pOQFid4gtNg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13036617"
+Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
+  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 11:53:40 -0800
+From: Daniel Byrne <daniel1.byrne@intel.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Fenghua Yu <fenghuay@nvidia.com>,
+	Dan Williams <djbw@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Daniel Byrne <daniel1.byrne@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 03/10] dmaengine: idxd: free the event log fault item when no record is copied
+Date: Mon, 30 Nov 2026 11:47:14 -0800
+Message-ID: <20261130194721.1900266-4-daniel1.byrne@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130194721.1900266-1-daniel1.byrne@intel.com>
+References: <20261130194721.1900266-1-daniel1.byrne@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,22 +87,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130165639.12839-3-jszhang@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-> +static int syna_dwmac_init(struct device *dev, void *priv)
-> +{
-> +	struct syna_dwmac *dwmac = priv;
-> +	u32 mdio_sel;
-> +
-> +	/* Only the MAC providing the shared MDIO bus selects its master. */
-> +	if (!dwmac->plat->mdio_node ||
-> +	    !of_device_is_available(dwmac->plat->mdio_node))
-> +		return 0;
+idxd_evl_fault_work() returns without freeing the fault object when a
+batch event log error entry has no completion record to copy, because
+the batch descriptor did not request one and no earlier fault in the
+batch failed its copy. That is the only path where the worker has
+nothing to do, and the only free of the object is at the end of the
+function, so one evl_cache object the size of an event log entry leaks
+per such entry. A user of the work queue drives it at submission rate,
+and kmem_cache_destroy() complains about the live objects when the
+device is unbound.
 
-I think it would be good to have some sort of validation here, that if
-both MACs have an available mdio node, the probe of the second one
-fails with EINVAL and an error messages.
+Free the object on that path too.
 
-      Andrew
+Fixes: 2442b7473ad0 ("dmaengine: idxd: process batch descriptor completion record faults")
+Cc: stable@vger.kernel.org # 6.4+
+Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+---
+New in v2.
+
+ drivers/dma/idxd/irq.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
+index 65f3e389113c..9210a8a148fa 100644
+--- a/drivers/dma/idxd/irq.c
++++ b/drivers/dma/idxd/irq.c
+@@ -264,7 +264,7 @@ static void idxd_evl_fault_work(struct work_struct *work)
+ 	}
+ 
+ 	if (copy_size == 0)
+-		return;
++		goto out;
+ 
+ 	/*
+ 	 * Copy completion record to fault_addr in user address space
+@@ -305,6 +305,7 @@ static void idxd_evl_fault_work(struct work_struct *work)
+ 		break;
+ 	}
+ 
++out:
+ 	kmem_cache_free(idxd->evl_cache, fault);
+ }
+ 
+-- 
+2.43.0
+
