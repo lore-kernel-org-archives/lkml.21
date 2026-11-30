@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034840;
-	b=mUjX/sxnAuRoL9QatmRJ0K59HqCnLwtJ74TCag+WO26/1hKD0PFDTHIFKMyQ3GxIZnWo
-	 QktcUoYVjwdoj4pd6Wf4B7OU8lArxgeaKRziQPn2tUbQQPsgdvYYFFe1GPaQywXKbME7d
-	 n1utcw7egWQT08VlsYsiLqp3Cu8hGcb0+f2en/AlPBKO3hJIMbSpL6id5sRt+qA4YDRxg
-	 lZnTFaQHRo2uGPS+Wrhsa7794fqt3WDawjcTfDeiHmVe6EGREclI17qPrOqDfn9+OKhoE
-	 qmdhvs/HkvPgwKcEpdmYoXDSelKezV1Enj9cim7rmmEZvM+Ro3SByZ5yDNIWnVRHbWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034840;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pNO1Sx8wn2Dyjh4pzYxXrXbIstnr5IwbRMy9c77Ai/I=;
-	b=JWu4zCWIjjlurhSfzxcjCqwWZPwWNEe8j6kd9jGZlAWX4TNtSHbiaX3DMroN1YBzT500
-	 /IpWvHbRlafLEXpsq/iFTTdvLc29u47z9mk7NJo1igTPgdle1YCFB9ymTnuTRwPBW+R8j
-	 VodFcLx0t6iAqwAzN6O045jRDhCTUdhLAFSex6W1gCkIMUG1p6a4GvRNo0e48/vCH6CKd
-	 XtLtukFGM3morxKO9KsafopkQW+RxTNtRFWemPDcCJw9U6MJL01YRHRbdGMPxDYt0hkQw
-	 oITpic52iE+sLLLOV+XU/Sj+WQKqI5VxWAVdlrKyV6f52lUNt7WDrmZFViA3Z/EppaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fn+k7glP;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796034856;
+	b=Z2B97fT8PlzK96El3ZJzb49d+08RWHdMgNYyqA4wkvKoKt93tJXRBigo8aVK5BRn3T6Z
+	 hXGUHduSVknJJB3XiOZb1a9x1577lB5JjgDCO43YIZ6EjGFLXnKXeYnFx3FYlru+PCjGG
+	 cWCc5ZT1CROQr5IzzOEPXapaRb2BJa1mU+JJnF8jyZRD423sEG10Mi2oIiEHlWGNyUZX5
+	 l697Ss8LTYcaitiDSeiujIdzcE8BLtJn5B8B3JeIdHx27zHpnAxYWcePHdTOiPCToTGm5
+	 80ROuCUBTX2FOtYoYxg2gXKBkIkFP4U1FeDdyenhongk6tWF+HRJcsluv0vbpaoUeWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034856;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Cgun0u7EsxTDrNZIz+6GF7K5Oq9cxZLLhNpuZZD9U8k=;
+	b=IQ3bgukVkaP3Ba/bQeBmz1gCdYnrWCwlVDpwErYlEu3JuzrrBuchDqWembpw4M+bDD81
+	 Nif7JRM7q50XyxlRSkl5X7or1e/xLATnfXZSgN/Yq3ev75WMr1DxrVxfjMse09bfCnBsa
+	 VRJrXPHMTTbzXH+lesp0ZCKvPp65JZsTHFrBiyhUcmaqV+5eKrXfcNc8LusKuH+RaP7+B
+	 ZOKDZTSyByERZm0sbQ9kUyLYH+gt5bN/HEkC4Zpz5BGXTPYBgzNFLzPHwHuN0R5hbKUt+
+	 mUmhwtz47C7fitGowI/vqnWncbgFARY7sVw2Cotz+AYcnq2nvwptRQ53tZCR/8i2MEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgM0BEPB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796E2606A320;
+	Mon, 30 Nov 2026 10:34:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgM0BEPB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796034855;
+	b=iwqfe7lk4xFnPj6NwDKrfhV6moEYL3S9zM2g90D2OS/3N8AC2Wpzaj3vGWq7ZfRQsmIF
+	 iIfNulOqaL+MyIa1OVviHIrQhdBp6JHbHJxADTGn14jNX65/AyAfLljByfsAXxHalDa6/
+	 j/WpGdPxBp27sDxeh1+gUw5jaHWZC2gNSbvlWLDoUiAhNuwLUdcYWj1NFBS9DVdfhO2tZ
+	 Zx5xYSwvpM3AO63yKnNKzVEyvKUrQGE3ZtUVzHkERFUv4bOdkOUiYlxclzZIcDkxkJM7Y
+	 9jZ+/iDY4klM9UZ3HAvjb176MuAw4J00yJA+ro4to1oyIG9dcRCV7qwf1IKZr5lPcMg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796034855;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Cgun0u7EsxTDrNZIz+6GF7K5Oq9cxZLLhNpuZZD9U8k=;
+	b=KW4ArCAmLd+G+1dnonu6w7W/kW8H98TuMo77JMwMm7mQ9k9vuDbtuM9aujCWXaaguKWU
+	 Y44pDTxg8GobXoC89vCE2rljhn8cLq5ayr3foxtfDItMbS9AyCXrZ7QzBPDMXF8tN2pxB
+	 eBIpOnPEUJj+T81rnDQdXpzTgGrSP/efUe05PZSehxf+RE3uKFTodwfgMZUS5hGaOpuOf
+	 qXoD+Nxk6/+RYbYsitF4eh+X2+lBHiWBXXSmcH3liwHpoNMDso4yXj8CJpUNVXN8ryJq6
+	 ne3verjro/1t4jlhnuxwff+i2cqfvUQzjT3RNn3rQbT4u+XeLVRuYLq7R+ZcmBxJjHA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C53606A31C;
-	Mon, 30 Nov 2026 10:33:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C53606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fn+k7glP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pN
-	O1Sx8wn2Dyjh4pzYxXrXbIstnr5IwbRMy9c77Ai/I=; b=Fn+k7glPVZHmWI6d9m
-	hCqp9ymBgCvwFIuOVeEDVPjTuteS3g59PHsOV6a5a4F7Q+CEakyEh/PaWhQidUEs
-	94Fq4l+YmwMBXXxTOUGnDoeAyJyfo+U1eUVBrZTcTy965Bext7oKHZ8VQGEsju3Y
-	68Sz3NGuYolNweOD45zgYV9fg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnDwQNUQ1rQPZNMA--.48411S2;
-	Mon, 30 Nov 2026 18:33:49 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: tw68: guard empty active list and serialize stop_streaming
-Date: Mon, 30 Nov 2026 18:33:49 +0800
-Message-ID: <20261130103349.1383941-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 00D8C1F00898;
+	Mon, 30 Nov 2026 10:34:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796034855;
+	bh=Cgun0u7EsxTDrNZIz+6GF7K5Oq9cxZLLhNpuZZD9U8k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=SgM0BEPBGTlN3MET+B4mpyY7ktH61KWlHJpMuo8nvEp7frHtErLpZxbL8rEBrHueQ
+	 973PLaziWJZO6muU2LAF/U78Vzxy+EBYazbYVjMG8+RdvAqX+3J9BV2SLm0FM5bnoc
+	 ttnTNnGt9t9jNiZUqt3O+ofMuJyF/UZnq9t/qtGZKmWtqC91lZGvpQgtWNfSKi954A
+	 11ixyqYpC6qj71foTWN452z2/2oNslQwXrIqqSIqS4EIujBcq1VadTm5QERJNz2obr
+	 qv2rLTpoDc1SF69LfycOHcl/rrWOySbHLupSYlSkXjZOeLDOGsKalAsNPwxxrWporn
+	 ubSQI+YifAL+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7F7DF4E7A8;
+	Mon, 30 Nov 2026 10:34:09 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: peter.wang@mediatek.com, stanley.chu@mediatek.com, 
+ martin.petersen@oracle.com, James.Bottomley@HansenPartnership.com
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+ louisalexis.eyraud@collabora.com, linux-scsi@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/3] scsi: ufs: mediatek: skip PA_TXHSADAPTTYPE on
+ pre-UniPro-1.8 hosts
+Date: Mon, 30 Nov 2026 10:34:07 +0000
+Message-Id: <20261130103406.96018-2-iasnezhkov@gmail.com>
+In-Reply-To: <20261130103406.96018-1-iasnezhkov@gmail.com>
+References: <20261130103406.96018-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,118 +92,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnDwQNUQ1rQPZNMA--.48411S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAryDGw43AFW8tw13Gw4xXrb_yoWrWF43pa
-	93ta45C3yxXrZ8ua17Aw43Gr4Yvw1rWFWxurWfCwn3ZF4UtF48WFWYq347Ar18GrW2vrs8
-	Wr45XrZ7Wr4UuFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlZXrUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7g51xWsNUQ6QKQAA3Q
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796034847; l=2703;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=1or1bAXcxKPp0VXzvKknbZWk8ZblkXdiVsnwjxe9C2I=;
+ b=g50lfYg5dF3IjHrD0DBdBgMy9KrMflZAiaQUw+tISsaCzR9ZyGNIdfR75DWWEZjh7c7ITurNM
+ +DZomKS+cvFBlF1GmRQEBuzcKj6oIAhBtHruoGccClfR5WC2zgZaDYN
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-tw68_irq_video_done() unconditionally calls list_entry(dev->active.next,
-...) and vb2_buffer_done() on TW68_DMAPI interrupts without checking for
-an empty list, while tw68_stop_streaming() drains dev->active without
-masking video IRQs, calling synchronize_irq(), or holding dev->slock. A
-racing interrupt during STREAMOFF/close therefore operates on a bogus
-struct tw68_buf derived from &dev->active. tw68_resume() has the same
-unconditional container_of() on dev->active.next when no buffer is queued.
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Use list_first_entry_or_null() in tw68_irq_video_done() and tw68_resume(),
-and mask video IRQs, synchronize_irq(), and lock dev->slock in
-tw68_stop_streaming().
+ufs_mtk_pre_pwr_change() calls ufshcd_dme_configure_adapt() on every
+power mode change, which writes PA_TXHSADAPTTYPE (0x15d4) even when
+passing PA_NO_ADAPT. PA_TXHSADAPTTYPE was introduced in UniPro 1.8, and
+ufs_mtk_get_controller_version() sets host->hw_ver.major = 3 only when
+PA_LOCALVERINFO >= UFS_UNIPRO_VER_1_8 (leaving older hosts at major = 2).
 
-Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
-(VB2 state warning and corrupted active list before the fix;
-0 findings after).
+On pre-UniPro-1.8 MediaTek hosts such as MT6789 (UFS 2.2, HS-G3 rate B),
+the DME write fails on every gear change with
+"dme-set: attr-id 0x15d4 val 0x3 failed 0 retries". While mainline
+ufshcd_change_power_mode() ignores the PRE_CHANGE return value after
+commit d3eba21c7170 ("scsi: ufs: core: Introduce a new ufshcd vops
+negotiate_pwr_mode()"), older stable kernels still discard the
+negotiated parameters on PRE_CHANGE failure, and mainline still emits
+spurious DME-SET errors on every power-mode transition.
 
-Fixes: 5740f4e75f71 ("[media] tw68: add original tw68 code")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Return early from ufs_mtk_pre_pwr_change() when host->hw_ver.major < 3
+so pre-UniPro-1.8 hosts do not write PA_TXHSADAPTTYPE, and simplify the
+remaining major >= 3 branch.
+
+Fixes: 7212d624f863 ("scsi: ufs: host: mediatek: Fix PWM mode switch issue")
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
 ---
- drivers/media/pci/tw68/tw68-core.c  |  7 +++----
- drivers/media/pci/tw68/tw68-video.c | 26 +++++++++++++++++++-------
- 2 files changed, 22 insertions(+), 11 deletions(-)
+Changes since v2:
+- Collected Reviewed-by from Peter Wang.
+- Rebased onto linux-next (no code changes).
 
-diff --git a/drivers/media/pci/tw68/tw68-core.c b/drivers/media/pci/tw68/tw68-core.c
-index 1263e26ec..bd4a88281 100644
---- a/drivers/media/pci/tw68/tw68-core.c
-+++ b/drivers/media/pci/tw68/tw68-core.c
-@@ -394,10 +394,9 @@ static int tw68_resume(struct device *dev_d)
- 
- 	/*resume unfinished buffer(s)*/
- 	spin_lock_irqsave(&dev->slock, flags);
--	buf = container_of(dev->active.next, struct tw68_buf, list);
--
--	tw68_video_start_dma(dev, buf);
--
-+	buf = list_first_entry_or_null(&dev->active, struct tw68_buf, list);
-+	if (buf)
-+		tw68_video_start_dma(dev, buf);
- 	spin_unlock_irqrestore(&dev->slock, flags);
- 
- 	return 0;
-diff --git a/drivers/media/pci/tw68/tw68-video.c b/drivers/media/pci/tw68/tw68-video.c
-index 6232bac17..8e9ce000c 100644
---- a/drivers/media/pci/tw68/tw68-video.c
-+++ b/drivers/media/pci/tw68/tw68-video.c
-@@ -16,6 +16,7 @@
-  *  Copyright (C) 2014 Hans Verkuil <hverkuil@kernel.org>
-  */
- 
-+#include <linux/interrupt.h>
- #include <linux/module.h>
- #include <media/v4l2-common.h>
- #include <media/v4l2-event.h>
-@@ -505,16 +506,23 @@ static int tw68_start_streaming(struct vb2_queue *q, unsigned int count)
- static void tw68_stop_streaming(struct vb2_queue *q)
- {
- 	struct tw68_dev *dev = vb2_get_drv_priv(q);
-+	unsigned long flags;
- 
- 	/* Stop risc & fifo */
- 	tw_clearl(TW68_DMAC, TW68_DMAP_EN | TW68_FIFO_EN);
-+	dev->pci_irqmask &= ~dev->board_virqmask;
-+	tw_clearl(TW68_INTMASK, dev->board_virqmask);
-+	synchronize_irq(dev->pci->irq);
-+
-+	spin_lock_irqsave(&dev->slock, flags);
- 	while (!list_empty(&dev->active)) {
- 		struct tw68_buf *buf =
--			container_of(dev->active.next, struct tw68_buf, list);
-+			list_first_entry(&dev->active, struct tw68_buf, list);
- 
- 		list_del(&buf->list);
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
+Changes since v1:
+- Corrected Fixes tag from e1e25d1b8996 to 7212d624f863.
+- Updated commit description for mainline post-d3eba21c7170 behavior.
+- Found on hardware and drafted with an AI coding assistant.
+
+ drivers/ufs/host/ufs-mediatek.c | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
+index 338a1cc..4ba071e 100644
+--- a/drivers/ufs/host/ufs-mediatek.c
++++ b/drivers/ufs/host/ufs-mediatek.c
+@@ -1486,21 +1486,18 @@ static int ufs_mtk_pre_pwr_change(struct ufs_hba *hba,
+ 		return ret;
  	}
-+	spin_unlock_irqrestore(&dev->slock, flags);
- }
  
- static const struct vb2_ops tw68_video_qops = {
-@@ -982,13 +990,17 @@ void tw68_irq_video_done(struct tw68_dev *dev, unsigned long status)
- 		struct tw68_buf *buf;
++	if (host->hw_ver.major < 3)
++		return ret;
++
+ 	if (dev_req_params->pwr_rx == FAST_MODE ||
+ 	    dev_req_params->pwr_rx == FASTAUTO_MODE) {
+-		if (host->hw_ver.major >= 3) {
+-			ret = ufshcd_dme_configure_adapt(hba,
+-						   dev_req_params->gear_tx,
+-						   PA_INITIAL_ADAPT);
+-		} else {
+-			ret = ufshcd_dme_configure_adapt(hba,
+-				   dev_req_params->gear_tx,
+-				   PA_NO_ADAPT);
+-		}
++		ret = ufshcd_dme_configure_adapt(hba,
++						 dev_req_params->gear_tx,
++						 PA_INITIAL_ADAPT);
+ 	} else {
+ 		ret = ufshcd_dme_configure_adapt(hba,
+-			   dev_req_params->gear_tx,
+-			   PA_NO_ADAPT);
++						 dev_req_params->gear_tx,
++						 PA_NO_ADAPT);
+ 	}
  
- 		spin_lock(&dev->slock);
--		buf = list_entry(dev->active.next, struct tw68_buf, list);
--		list_del(&buf->list);
-+		buf = list_first_entry_or_null(&dev->active, struct tw68_buf,
-+					       list);
-+		if (buf)
-+			list_del(&buf->list);
- 		spin_unlock(&dev->slock);
--		buf->vb.vb2_buf.timestamp = ktime_get_ns();
--		buf->vb.field = dev->field;
--		buf->vb.sequence = dev->seqnr++;
--		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
-+		if (buf) {
-+			buf->vb.vb2_buf.timestamp = ktime_get_ns();
-+			buf->vb.field = dev->field;
-+			buf->vb.sequence = dev->seqnr++;
-+			vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
-+		}
- 		status &= ~(TW68_DMAPI);
- 		if (0 == status)
- 			return;
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+ 	return ret;
 -- 
-2.43.0
+2.54.0 (Apple Git-157)
+
+
 
