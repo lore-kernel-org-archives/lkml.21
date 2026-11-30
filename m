@@ -1,96 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998788;
-	b=IGIxxPAxX4dydGGxFEfixJ9YnGkJBeCx7PQLer+q6Br13qPixnerKo4sbEu4W7cUO6vE
-	 w/8bG8hbbM6eC61LuR1svJ2jODdgn5T1CqJFbQlPJ517ImB1KdQJ/iKMjkcaPDY7bfAn0
-	 O1GqtxGv42TvvV4KxqQXnpnAIg9B8dfb98UhgAtXA8J1NxrYnSLUynXPZT7kW9iOslg0y
-	 9W8nbL3SP/nZIn0jMrq/zYFAYQPq9vW24y5gMeeyXeU05Q82jalxr+N1kF9WDzWcYPe/Q
-	 3pRSbtoXAwEHSWzD6kCeXwev9N1P0ECDv4irg90JC7w1UQicVXKQOV6JKFtSxCKqD5w==
+	t=1795998853;
+	b=cxmIrLd2HD3CdEns03QgCfvswC1ELnnF4JU9gQ3dd4lW3AhC7tj/EOgs/M7BTVwUowoi
+	 ws+BI++nqeUKtSqsqTy1uqCaY15WzdgvAnstqwzz6pHJN917RAjIlL5de9Y/TB7FqrQ+m
+	 NSODmp7jAU8hdZix+ewYLqxXB4SY0+dgyf0INqKGiba3jG7qd0ZRQdwq8WoL+U1Ck97Un
+	 LRAvL/t2FBMQMvOActZPE345l0MFiVdPpGlzw/LvyvUhhbReWZTctO9Pf7HlHvB5XKPAY
+	 pjtXLbg1sOhu4WHuQcDoT6y1vxyQOXLZWhmljx3saFdS57gJeoaGHNyjN8ECDG/YCLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998853;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=34tU6HrMJek3yd07dTVyy3fYYHk17RtxRCj9NQDeJFw=;
-	b=Mf9sX4VA1M1Wu+/k+7oWY4d3KH364pXdnIf/7hqrez7s9NYHWGpsp4AJ7de5Z2maEUy1
-	 ImoxYRLi1Lj6WKgcWOURYRHHdv1xtWDOdvgH7orKObzGpJZL3J1zL9IsKYzNFe3oP4LEt
-	 0IflxABp7zARetX9F3nYsUZoLxGzF2+zPRTwIVLdrVPqTPidgjX5foO9hRVtJDDIWcHNb
-	 4SkE4dfyhGXq1j5lBUnVbbrAPDw0iFrZO2Icn7LqtHVpp6yLtgSd2ggObhOrgtZfpK6nZ
-	 d1wqhJ1VIgPC2/uJwhJMtfKj4IKGpSBvh9ClJIwfmGuDOI2WS600lm9cjXkKGGhXRTQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=OifBpZwnWd7Ep4Uj9tF7hAcuQIcqntifHMEKr4SrEWY=;
+	b=XzpXWMmY7MRI78ygOe90Jti3U369PHpP9YrRwtNbea8LVGV1OSkCgyCARoP5Eh22bWgC
+	 1btmZiE2MzJCkv1zU0O04eTk+/uf+niTfAzPrN5CIsAxiXm7cP83xkchmmlbe4C3rK92U
+	 eYacW7d+THy/Q8cBm0Lyiy65oyImevvEHEefwS3ffDomDye+68gan8Lp4K8gMgVFkeGbB
+	 10tz5HxbA8OOJ2SJqFlmCVJ5CXk6BsC3BPIbZhCHuPSUS7/W5hnn+wetb4F5YYIwu2SJx
+	 yZAMP9p3Sx1cnWvuLX6t/ZI4QdK7aOzFQzh2j6m9w78tI2NJ6RnTkXroY5HFgMlFm2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ngLj0V1R;
-	arc=none smtp.remote-ip=209.85.167.181
-Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Kar/LYmJ";
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09E7606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D09E7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5234606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5234606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ngLj0V1R
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-57e468d51b1so2322850b6e.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:33:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kar/LYmJ
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so13295163a91.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795998787; x=1796603587; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=34tU6HrMJek3yd07dTVyy3fYYHk17RtxRCj9NQDeJFw=;
-        b=ngLj0V1RoH847lw+7wJ35Fytgs149HlYoYP4yW30Mexwzm/g5iDwdDKFzfkpLqa18W
-         yW/DAZCc6c/Fe2rUSwOn4VNnmD4jZs1xwbWvx6vYSsCPRx9Rpm836oDXCztK2xDbGssp
-         WDw+P7GFGK9YS1IW8c4PQx1izjeU70tmdGyLwOBrCK6Za2lH0QYjwXX7zgFKIFKueCj+
-         nvOGIeKbb9kh1MCLAAi3Yr09xNp8h2sriXnbk/ZZf+AG2tfRiPcReUgevcIMC9aKXW7j
-         57P4pTYvy/vR2Ynktsj30+0zaui6Ng9zAhhNzN/3cTHvjuPXjOWw75cGJsyzEwWjJeRO
-         K04g==
+        d=google.com; s=20260707; t=1795998852; x=1796603652; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OifBpZwnWd7Ep4Uj9tF7hAcuQIcqntifHMEKr4SrEWY=;
+        b=Kar/LYmJZbutR36hp+W7NpxurCCBzmavBx3Uq8qxpeit8uyyKQUEV/fShvTyci9m9V
+         /CGBXVi/uam0FRkMJ4gS37MYiQElWdovjQarxpBg5kL/kkpjKWFf9s3a19+cfJOdmVIL
+         5Y95vZZl6xtQRb0pV9X9w2TTrAAw2qJazJjBYDnClxw9dzE8C325v6tgFVRLxIjY3Xbq
+         AqUWhsXoXtEX96urpU6NKGwtypAiclTE+cbYo+19zrECAchBVLO4gfEtgXE80g43MDVA
+         n/QZPaWaxQvqc1j87+6xHab5qwkbdNLrVR+vgMU6ZrjwaBW/ZhGqb81tKqapf6Si32RR
+         hnig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795998787; x=1796603587;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1795998852; x=1796603652;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=34tU6HrMJek3yd07dTVyy3fYYHk17RtxRCj9NQDeJFw=;
-        b=RGSsPX/E22QtZhr9UUwGAsnFIZvEtFOIU0/8ntVKVdwiX8qlq0W6Mwu0XiO4pNEdoq
-         fRx6ZKjJWsyATveRmZ5mT/nzXDOXKfMnjDWk9Mi9/oDIlKDVrMfFJ1+6dWzq2Vj6TFGo
-         Pw3Z9KWkcq6bjHBmzs93GTNGigHf/ZU0o/hpyEtzG/Ed997yEzUcpGSnNDnSCbzSvwik
-         fUcUlvz+oHQkPYTNfYrTRmvKcns0loEB9KmtCcRQrtEmvhCQQZpbJsL0RfnMkSLh+gug
-         7SlXwlOTWQiHWkl8YWi8GS7PIo+FaOqvGeXTYeKHgyScdooNw/8qUDjZFxAQQqO/VTs7
-         Tp2w==
-X-Forwarded-Encrypted: i=1; AL+hErHk9miwdSZCN27nsJcPml/Kee+gSsTJ4Pj0Inx7bQqIm+VPUx/WJ3NTr9gOHn4j/bYkolOqQuPnCC6i9Ws=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FXudpgoqhy8Kjal5/G+dBWGXq/kDDTqljHqI6YxW51W/ebXtm
-	l3LoD3L3qllQcGEUedEfFvRtxSuA9s7lbM0m6VXUmIR7fhHrbM2+UMk3
-X-Gm-Gg: AZFdTZe1LVhk+mhXeOquJiQcs9GE/C2eIOxaf2BG+wUzgwmfMg7nr6d+g/fALv+P+fH
-	vfRkpgyLHlyLew3qA8TKwkRw3gfiEj4B/9uT9sdRGTwDXfQfLSp5B+2+he76KY6r2hKKlCBZ0kr
-	SW6YPNREdp6sk5u/CIJ4uHmfCr84MBVZomfG3xZ4dSSFgJxnc/0LJyhoIo+s8ksUw5PxCNt2b91
-	zSybArD1VP8bnbTMmoeBVs94JOJdXx9WTUtNSJIKt3fgg+ePFYDtw6RwZvVAw3Y5/HuK3muPq/z
-	8o+6AYIunKgNEg0cUE+4DmS9sMMEBzYMC+XrVaZGyJulkEpERSV18GT2XmhyUaVaxyX3UwcGL9B
-	OvajrBO8Zn2otsFqN7p1npHNxr/AMBBu/m7Kuj5NeRh5el+x9mUHIJz5fzayrx2Q3roMIApCNCs
-	ex5qjbEq4fMvFzWd3RAz8BY6z7yUSyeHr3p+vjx5CJkjZoxEV2XGVN2mBL4W7ZSdjDrSHgJdbyX
-	tvvWoV+L4L647QOODQYwSplUKtWs8F/1dmmcTW+OfC0M7cABP8OvLTSQogk9/6FFrwpi71lSgFD
-	Ndsld4ASQPxrmC3QfL2jZ8ZWf/vuQrheMaeCZwzWBnqPsz0NjBNnp4bK9HAeh2B2r/euBiaW68S
-	ArcoyWTMx00CbpOiYMNB6WUP81Q2atESj0Y1+YKPjmP8tWzrViMS5Ehy+nN/+OzrUIOg=
-X-Received: by 2002:a05:6808:c3eb:b0:4b9:e5fa:8a17 with SMTP id 5614622812f47-57a0a913526mr30631410b6e.28.1795998786674;
-        Sun, 29 Nov 2026 16:33:06 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a2eb50d63sm23932048b6e.0.2026.11.29.16.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:33:05 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Kiran K <kiran.k@intel.com>,
-	Ajaykv <ajay.k.v@intel.com>,
-	Tedd Ho-Jeong An <tedd.an@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] Bluetooth: btintel_pcie: Clear bus master before freeing DMA buffers
-Date: Mon, 30 Nov 2026 00:32:52 +0000
-Message-ID: <20261130003300.1166041-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=OifBpZwnWd7Ep4Uj9tF7hAcuQIcqntifHMEKr4SrEWY=;
+        b=cgiVFBRHGn+PUPI92Mqzc4iYHCO1tXgqQfpyqTuALRlXsE7zyaskNBKaFdZkQPGmkl
+         9sfMQwgjzW76O9OszVWNZL7IHlyuAOZsGTZtT7nhtEzU+AfVWF0KHroknrL1BMm65YOm
+         hI4wQSrt6ptjTX4bagv8HxxncBcGj1rgdpCMKKm88IZe5G30t8CUH1jywzVCv2TOaGQ6
+         N3GpmZedWbIJnDJVaYO7w70KDoR8MVbOuTtDY1NgndTVx94EQeUlhpcRfuEBGqJ2s8+L
+         ghfUxvwScLPxVC/BDLTFffMdE/wQtlYoTwPQ6NS8J0BBBWCntOwZz+d2Zn9jvwMoqWpJ
+         KbGg==
+X-Forwarded-Encrypted: i=1; AL+hErFqPRPqKfZlcepBvABK9r0PpsQLSQl/wy7zOtNRxmZ7J0FcfswxGnXAI4TeLStWTG9zhvK4TjQuufXGBds=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gNq0lpWaqfDEMbfcggul8243hpvpJS4f/tVZSaLzzymzEtPCL
+	GZcEhohseCMvNvz5ipvneg9AvIS4LLYCt5hVGRx/ExuuAf7AEmMqyOF7dT8B+rWBvNNvOMit6zj
+	7i9d5QA==
+X-Received: from plbjf22.prod.google.com ([2002:a17:903:2696:b0:2f0:fe7f:9bf5])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3f10:b0:3b3:b8f1:f152
+ with SMTP id 98e67ed59e1d1-3b41c7e1414mr29827442a91.2.1795998851907; Sun, 29
+ Nov 2026 16:34:11 -0800 (PST)
+Date: Mon, 30 Nov 2026 00:34:11 +0000
+In-Reply-To: <20261125124212.4145820-1-graypanda.inzag@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,64 +77,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261125124212.4145820-1-graypanda.inzag@gmail.com>
+Message-ID: <awzEeeArDb1tKnib@google.com>
+Subject: Re: [PATCH net] tcp: do not BUG on an unreadable urgent byte
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Junyoung Jang <graypanda.inzag@gmail.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	Gwanhyun Lee <gwanhyunlee@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-btintel_pcie_remove() and the probe error path free the RX/TX buffers
-and the DMA pool before calling pci_clear_master(). The result of
-btintel_pcie_reset_bt() is ignored there, so a controller that failed
-to reset can still write to the freed buffers. Clear bus master before
-freeing them.
+On Wed, 25 Nov 2026 21:42:11 +0900, Junyoung Jang wrote:
+> tcp_urg() checks that the urgent byte offset is within skb->len and
+> then calls skb_copy_bits(). The byte can still lie in an unreadable
+> Device Memory fragment. In that case skb_copy_bits() returns -EFAULT
+> and tcp_urg() calls BUG().
+> 
+> Mark the byte as TCP_URG_READ when the copy fails. Leaving
+> TCP_URG_NOTYET pending lets a later segment retry the old urgent
+> pointer: the unsigned offset can wrap into that segment's TCP header
+> and return a header byte through MSG_OOB. Clearing urg_data instead
+> would drop the urgent-byte hole and make ordinary recvmsg() hit
+> -EFAULT on the unreadable byte. TCP_URG_READ prevents the retry and
+> lets the receive path skip the hole until copied_seq passes urg_seq.
+> 
+> A custom LLM agent developed by the authors found this issue.
+> The author manually reviewed the root cause and tested the reproducer
+> and fix. A test-only netfilter module put a loopback MSG_OOB byte
+> in an unreadable skb fragment. On a 7.4.0-rc2 KASAN kernel, the
+> original code hit BUG(). The return-only fix avoided the BUG but let
+> a later MSG_OOB read return a byte from the next TCP header. With
+> this fix, that read returned -EINVAL, and a normal MSG_OOB control
+> still returned its byte. A test-only KUnit case seeded TCP_URG_READ
+> on a synthetic NET_IOV_DMABUF skb and confirmed that a successful
+> MSG_SOCK_DEVMEM read clears it. Device Memory hardware was not tested.
+> 
+> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+> Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+> Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+> Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
 
-Fixes: c2b636b3f788 ("Bluetooth: btintel_pcie: Add support for PCIe transport")
-Fixes: 8bb9a261e856 ("Bluetooth: btintel_pcie: Add initial YoYo debug support")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-I used an LLM to help write this patch and its changelog.
-
-Compile-tested only: QEMU has no Intel Bluetooth PCIe controller, and
-KASAN cannot see writes made by the device. Based on bluetooth-next,
-where the probe error path frees the buffers since 8bb9a261e856.
-
- drivers/bluetooth/btintel_pcie.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index 3b2c8bbb36e9..ceba0fbc5405 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -4972,14 +4972,14 @@ static int btintel_pcie_probe(struct pci_dev *pdev,
- 	if (pcie_configured)
- 		btintel_pcie_probe_cleanup(data);
- 
-+	pci_clear_master(pdev);
-+
- 	if (data->pcie_alloc_init)
- 		btintel_pcie_free(data);
- 
- 	destroy_workqueue(data->dump_workqueue);
- 	destroy_workqueue(data->workqueue);
- 
--	pci_clear_master(pdev);
--
- 	pci_set_drvdata(pdev, NULL);
- 
- 	return err;
-@@ -5043,10 +5043,10 @@ static void btintel_pcie_remove(struct pci_dev *pdev)
- 	destroy_workqueue(data->dump_workqueue);
- 	destroy_workqueue(data->workqueue);
- 
--	btintel_pcie_free(data);
--
- 	pci_clear_master(pdev);
- 
-+	btintel_pcie_free(data);
-+
- 	pci_set_drvdata(pdev, NULL);
- }
- 
-
-base-commit: f57f78086ab54f3b3122fbaeba2c842ba7bb6d00
--- 
-2.56.1
-
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
