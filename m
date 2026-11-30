@@ -1,78 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060711;
-	b=M3W+BizJqY+WCBIqsE604vNQf36yDh5JCBLPGlTiu80d+qTqaOSW+hkIbzGkSbUvxEa6
-	 zBVy82ETgc+IMIgOiOFf/+5wjhKY5AwB0b12cfrR0fFlRl3xHZ3lk68Vr2pXv3ecQ6nd7
-	 wheMzzKJUgmRwlI40BOQ1/8h55rLGxEJI2+bFUq60Ntbawrx48WbeF54WqNwPs7dmxEtl
-	 5hSJGBOFmqXH3IdAvcZlOMnZTehjwrH7lZuAC2/wEHJQd51//JoWIB0RT0EvNRBr9saAM
-	 0PXCF1pQBqy+JhxY60VX78xfJDdEj1oDxie2W3/YgvGXOcmRrYRKGr8iXjd5POlPGyA==
+	t=1796060744;
+	b=qdmrmrLbg+WkNsrJnx19gkI0VjqBxbrD21iFGUSv47cDGIT7Z4x/btBXdEL25W0tsgUy
+	 f3HLAoxzwRTsye3LiNstXnLWkJ357Ga/VLE4aLpHXMDMz7AYvvuu/2ch/dS83OlH+U57r
+	 wgOUOVqP3OL8xQaiyiUiy3F0+5yOgeFlHcPV1jb6XtSB2KQ4Kh1HNIwwvjFcEthMMjJm4
+	 +iEpg9I0sYG4iwsULFkdDvvJqM2QbpxGLtQqq1XhGnOV+1Ctkj2Odm4cwlKzocpDpIFxU
+	 IGgEIBSRE2fmnwlWeh+DtYSlpVBggGrezdG1ahH3JNrs2Sc+F5VTnltbKTr7RgSA21Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060711;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=EhevmirBERAw7KsfNHUFOCu8CzAjD+giDaMMHWb8eJ4=;
-	b=VUWw+9uuJFJ3Rcs/mk4mDGXOvvcBg04aHFXfB0IlucZwBF2ioPA8r8GL/6xsvtLkpmcs
-	 Oo0tQ69nDVnCJNKnxhiqEk4Pruj83IWryo9liUBrgZxQKPRj897XWrIAr1yfLatCb1tIf
-	 e2fQ752UAMF1S6iikjomjy1Mrfni9W5xMKavrsYdG1NSOdw02Jr14lyX+/5s2hFLW42BP
-	 SgV5NlrTdiWqnGc3zvY49qdRAs2+U9wCAoBwyNSMH0+k6GY3s75uzNpTuxynz7p1Dvl0K
-	 C5dRVuRVh9ICZ7NCY/3qW6m5x9bzQ3ngYQlqyIYmhEbDC+HVHDXo6KR/uw4RNRcmU7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060744;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TJ+wssgF9rfkXLecw6YrhkALdmzQSluKzwUw5RPWsds=;
+	b=x4NiD8yQl2wNsfy3UwcAIX6n6vCHvCSb4m6LMuaQMGjqH076LB09Tl53vtL/XqngpCie
+	 wBCd1IeHt0HkxJhcwClwmv1lKyV7xsjQ6JxeiCTxEftIVd66LYkGP9CgpPfOqqPodHuDc
+	 lcvvmExHjmwaQWriTrescV1MbEwUpmtqtZkNjBZTZNW2lD3a24lAV7SpdtqMMik3qWUw/
+	 QketcVjpHvk1msvaKKHAVizyi/uf+BW99xKpEwieWADdkn1Yp1W+IYroSR7PhC8T0Mww5
+	 e9Z/u9nXnNtJM6PNa+W1W+6IAy/dPxptZeVHm3lI+BRZE52qYDrfPf8QUr/FV64ui0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RDThhsDd;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPOCrCMW;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CC0606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04CC0606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E32606A325;
+	Mon, 30 Nov 2026 17:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E32606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RDThhsDd
-Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id F380D160B8A;
-	Mon, 30 Nov 2026 17:44:59 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 2AEFC2000F;
-	Mon, 30 Nov 2026 17:44:48 +0000 (UTC)
-Date: Mon, 30 Nov 2026 12:44:46 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Andy
- Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Josh Poimboeuf
- <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Arnd Bergmann
- <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>, "Paul E.
- McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>, Ard
- Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
- "David S. Miller" <davem@davemloft.net>, Neeraj Upadhyay
- <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
- Triplett <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
- Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Mel Gorman <mgorman@suse.de>, Andrew
- Morton <akpm@linux-foundation.org>, Masahiro Yamada <masahiroy@kernel.org>,
- Han Shen <shenhan@google.com>, Rik van Riel <riel@surriel.com>, Jann Horn
- <jannh@google.com>, Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov
- <oleg@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Clark Williams
- <williams@redhat.com>, Tomas Glozar <tglozar@redhat.com>, Yair Podemsky
- <ypodemsk@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner
- <dwagner@suse.de>, Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde
- <sshegde@linux.ibm.com>, Dan Beimborn <Dan.Beimborn@qube-rt.com>, Pak Hung
- Vincent Chiu <pak-hung.chiu@qube-rt.com>
-Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
-Message-ID: <20261130124446.72136a89@gandalf.local.home>
-In-Reply-To: <bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
-	<bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPOCrCMW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796060744; x=1827596744;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=TJ+wssgF9rfkXLecw6YrhkALdmzQSluKzwUw5RPWsds=;
+  b=JPOCrCMW5q9n6TlV/4fex80T0u7VkwKQoFqq6aYZQF/QyK3Gmi3r3Rk8
+   w3BJXY0c5uePLUZkNyFU8nc+ZuV8TwHdiv7Rwg+whnfbY9SUCPhINu0gh
+   B5BTrmFfy/tSBTtCZHo84OTcmm0FaEOLeKwRPebF+Hj8ORXg1vcKMhyIY
+   bgH2QbDMNygRffb+sKuxU+krb9FBotPc9i90WjD3fzAIcvIgVLsn0oSZX
+   oHgi1+cIC7Rtcr5oHst7LiGLqIjjBNKweljiQ0IRNgsuW5dO7k/R2lCoQ
+   wGCUAUJ08f7G3Zz3l5KhsyfWB3K/mbWIOWIrVlaH5OAchgxLSsDg5CNsT
+   w==;
+X-CSE-ConnectionGUID: 8Z6R+O7GSBSf/JOu7oSXUA==
+X-CSE-MsgGUID: /WMXhFAPSlyDtMUGXtlX/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4810353"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4810353"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:45:43 -0800
+X-CSE-ConnectionGUID: 02unEOgOQdiODSwbUNzDEw==
+X-CSE-MsgGUID: 2JhRlasIRYaizc4KXRqUCQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13318160"
+Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:45:41 -0800
+Message-ID: <ab3933d8-4d4d-4d39-8128-20dad9647a9f@intel.com>
+Date: Mon, 30 Nov 2026 09:45:39 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,26 +73,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] x86/cpu/hygon: Work around XSAVES Erratum 1386
+To: Tina Zhang <zhang_wei@open-hieco.net>, x86@kernel.org
+Cc: puwen@hygon.cn, tglx@linutronix.de, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, andrew.cooper3@citrix.com,
+ david.laight.linux@gmail.com, hpa@zytor.com, linux-kernel@vger.kernel.org,
+ yangzhen@hygon.cn, dengqiming@hygon.cn, stable@vger.kernel.org
+References: <20261127003818.1208038-1-zhang_wei@open-hieco.net>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261127003818.1208038-1-zhang_wei@open-hieco.net>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: yx4xaomqrd4psdbmca43oxqk14pap8r4
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: 2AEFC2000F
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/MQwgt+HGu83HOqUabO4h9qL9JzH7m7aw=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=EhevmirBERAw7KsfNHUFOCu8CzAjD+giDaMMHWb8eJ4=; b=RDThhsDdfC3q/P/Dc/XukxkQZgM/TXP0MQYaPQ/KmzHArPpO9KXLHKZ/fBVFH+1tbRuT+xyII3JvUrCNWiiYbVg0yWCS4MeTPv2S6ShtqHIVi3YUJVPbyvqyQ+vP2dRQPB515/x09AA4cefFOV/sKCLSLq0WxuxebAfrf1gNDfw=
-X-HE-Tag: 1796060688-604276
-X-HE-Meta: U2FsdGVkX1/5LRc6e2cNqiTpED1ZQCnHf65bHi9RbnJfaKHgqR3ZrFvLsNZgphiPSGk5vS+JbQrgMAWnxhMkBcBVDcSQooXK1voFjjXSjB2uHCbh5Ee8ijhnmVL8J94ix5aP7ODi2egk7UqssHl39mzVsIe0IF6Q3S2PqDu3AYp/wYbtyJWGMVh/cURiUJnbo4JUsvDPrwOvrbmJS1XlzH8Utswgf4khxd0h0zQBdTrCkg/glOPqVjWsouM1j3Y7+1pWCFGSaP0t7b79iy61cKvd65AnMrxVbgq9B0RYlA0IcKhTfY4PeaoI15fXEemQxI0xEtxeM1wnFQ5/relPqrBgHTRwA30A
 
-On Mon, 30 Nov 2026 09:31:55 -0800
-Dave Hansen <dave.hansen@intel.com> wrote:
+On 11/26/26 16:38, Tina Zhang wrote:
+> Family 18h models 00h through 06h and model 10h are affected. Other
+> Family 18h models contain the fix in hardware.
 
-> On 11/27/26 12:12, Valentin Schneider wrote:
-> > So yeah, thoughts welcome here!  
-> 
-> My first thought is that it's not worth it. Want to skip text patching
-> IPIs? Get a Meltdown-free CPU.
+BTW... Is Hygon the only vendor that has valid model 0's? This will
+surely cause more problems going forward if so:
 
-Hmm, how does that help?
+#define X86_MODEL_ANY  0
 
--- Steve
