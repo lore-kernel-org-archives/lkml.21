@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043971;
-	b=sWETZG8O0aioGBBc0naAX2TIngudIrZfdd0W9ibE+jUX6x3BR1vyv392f8qEBXvflgrx
-	 RXrL8WqSHWwysPxgsVLM+yzPC6mGgk9bLc1D6+swwlPT8r0Hx7e6JCB6AUtPmUUVGT9xQ
-	 eFFJXbIsOV7hkdUF1Z1XY9Hln6TqnC5mcAhwUppAiguapWQjMMProB3f7io+qPEAZw9eb
-	 oUc4nHBKhr6zjUDmBOZElf4bjxd1DRfJlbMBrRLd/wjO8x3ATnhDBu9S9jrPM810M3+Uv
-	 VNWT+YqCAnYFr+WSEn1MdQBcJeMTX70vZ8FxCIKXklfmUJtCe0+YJ3Ah2BoT7lhmrHg==
+	t=1796043986;
+	b=0tl5uXyDwLaksUo+WxahAMvN3AyiOt28CRn5KLuf4CnITBac0zmBPzIjrR2U8CDZMx5f
+	 b0So9u05r1QZpKPiPazVtujdGUqjKgBGqJoebK87SdotscRkowsyQkp5Ty+utYyKJJNgV
+	 ML61YWwIyOqJvxFUFrX6D+62srHzm1f72yLj+OAzjmsFWJNJOc6CnSDevk/W0IVVdtp2V
+	 LQmPAdQ6qep6qt/ZKTppDhXc6I+o8gVazjBX8ZRoFJmois4+UdZJbfrebNCvmRzNLSvx2
+	 8Gkx29HCvREIKGW8KdGlmyGPA8x16oUyQa0bHQAdStYMMBnKlWKZ9excvMYE/L+58tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=anqxGXr3ZRMtL244pfS7nrx4L7CHh0SvpqyeWJFPRgI=;
-	b=CmfeXoOdaAVLEEXI5nsD+PyO0I/xoyNa5GEkyc72srnpUiZ+nUMdqIo4aWUTx5Kmz5L/
-	 iJWBfI7FYk4oYn+ybIZpGHd2IPQr6/CWjlV1ATZS5PZBGh3CcrKlFsTxaM56jBEmlHEji
-	 gpaOqlkWcoSA6mIeq5HDnQYA5HMnoEqL66fdCsdH/vyPzOCB/cM9wGmQ7hOBjS5jey2Yd
-	 2CTk5EqZX26UHokn85MwXsBGKQ7gHgoKf1+YYHuwgPsF/QS2CtYIfKnLH7kkJLNKUSf7W
-	 n3hG13zmK58ZmoNuvr8ASRsgzmpjK8g2vNBmfBpBobP6u7/pKtfZvV2EJcnEX/6o/jQ==
+	bh=5fpOnf4yz0HUoal1xfKDWPyqjJwSU7K3gxIymIGyejA=;
+	b=iqOgSVRyi1LNO6k9BwfSKC+6RslJUzfvM/NzHspU18sBpNy+kTEANW8KAXoPU4ayuSql
+	 PA9SNlow76RVSOYOOOkJOMnmCD3zGk3jA7iUq2NMlJRtEaCX+9wBWuxBUwOHlhmUVxoj+
+	 J9OkUhuxG/I+TQ4nQowZSv2gvM0bPZQzqMpfCGOROUOSV7hp41K34jtfDfgQHI3jJxRf3
+	 Fi43wuQjiLykAzNasgfpYlYnTiybPAKms9eULlR7w9t5G8cdW78IXuUp01QT9cDs8/IFx
+	 598USwHWEcFDlVoNsUovuLa4vZz/n3ZKr9OM3NbkJhyzu1dc48G7Wa8xrt4kbgfjtOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nP38hT5K;
-	arc=none smtp.remote-ip=209.85.221.72
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BVaHYuEz;
+	arc=none smtp.remote-ip=209.85.218.71
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97169606A690
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97169606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E91606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:06:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E91606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nP38hT5K
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e011829easo6319451f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:06:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BVaHYuEz
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c5095dd1514so895053166b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796043969; x=1796648769; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796043985; x=1796648785; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=anqxGXr3ZRMtL244pfS7nrx4L7CHh0SvpqyeWJFPRgI=;
-        b=nP38hT5KY5PqSZ7HTCw/xR3g+VAyf7iT7vsyTkShaxdNS1GVa1tQQNnTME+XBmPHrH
-         TKLJDy4yVE2Ntb0HPCj2fTThUxpM7eAM2HbRUhZ1E0W0LwcuhKK/bn03yBmQrZ5gI8EF
-         FitVt/lBnDhAXvPdyt4Yvu259BcPbORYg2fN7JdOzTvBed6aloJfIHs6d3RAeCUC2zZP
-         5PnfkHCDhIBxFYoh/7zobjTUutl+lLHxSSXVJuJAubMMKI/ICxlafxGesOibUoqlslvR
-         P8F7HIIjw7u1g9px+BoqvbU7XBmwivPdDbj5HeqVB0tTsnvbLceW4DTevFthJb4DObgg
-         e0lQ==
+        bh=5fpOnf4yz0HUoal1xfKDWPyqjJwSU7K3gxIymIGyejA=;
+        b=BVaHYuEz20u4dU0OH5oIJrd8Tps0tMJ/28qF7Nh4wJS5iOWFMYD2yAs7mrynjHk9zf
+         8vtys+EA4iyHptk0Mr5tKlSTZLpZOHIaSdBPKBX0A2IteAzy6kihdIoov1TkB5MHhWSv
+         LBvEQoShU5sHytlcOVWx8J6+pQQEttJjy7Xy07/kRooclDs2AIZIVv7R2kxW63tQ9+V/
+         PEid6oa7d37OzXOdZMHfUVXKO7lpJpVXXiq+kSt/dv0dG5NEKUcWHbr3ukAUfc+rwpC0
+         NK6VWE/Ci9GmTJsh4mXtK5skgxAP9E9fS1QTzPrWYBo5u2rKfnGCWAcUiLDTidUe7SUG
+         /24A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043969; x=1796648769;
+        d=1e100.net; s=20260707; t=1796043985; x=1796648785;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=anqxGXr3ZRMtL244pfS7nrx4L7CHh0SvpqyeWJFPRgI=;
-        b=San4He5Lwic3ul8jGi8jjRilCNaTuIS+kU/GEmSUtZtd53LohPbHXn9LLLq0NXN6ma
-         Vrx3pqRgTdlSey5q6atMMRIrwKLHqHA8rf3qx7y/lzaMxiAsmAOBQ9yDbCq1QvskoRdH
-         uFHMqUwMJJ13GLQ0ic5lPbq0DFr5Wn3rD47WvyckWkMgZuh0dpWah3IeZhA/1HEpDYFq
-         hJSa82WyTioQ97ASlsmcJrDifIIt7W9pdD96KRxJh5U8pkhPi6PzPMRZXfZ4wN2ibURG
-         nJnhFfNc+wWgNhTeJHvMFdnKxHX3WAjmI7psfkmrDVU7vssi1DL/K1GUXsrZGfdxs+ej
-         SVJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGw6PUFN7+Ujn1Q4CginOCqt/Fa93ARAtVHL3ul3RPI1zXMVk7F9eKGJw+jid1QvGr7dRcYRLY6F8Xx/xk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OWkjbt0olfxf/trrne4JiL9szHPEYufcaZP2wlHvesoIt8Qdm
-	OcPfbRucqo1C08kkG1ncPEWolfgryD7AM7icPrkV2AwtLukNfeoid+uVmA2Bx1TTU9DOvEjeHde
-	4AwBrz53RYsLXCg==
-X-Received: from wrnx6.prod.google.com ([2002:adf:ec06:0:b0:48f:bf6b:c658])
+        bh=5fpOnf4yz0HUoal1xfKDWPyqjJwSU7K3gxIymIGyejA=;
+        b=OYK+EgXiG3KwbY/mudXkF2vINQ+dKk2uYz5IlUbMjWP89dU475IIUWvbFJve14/+cC
+         hnzBaPKr7JrGef88tI1KC/SnGTlLGJGN780J6oD9M3Ruky2Uv+ORd8NFZawbRk2fkR0u
+         p5UMLb2KEY/5QHR12qu8LZEnpq8WGdtWRQTlINVcdTyhhXDpCy/iHfni7JWnDiGZchjT
+         z/oe1s3RA8S+RRQQE0Wl8atbZ0+oHXrJzLwJomn8J7E+uSvZz359YGp+n1pbY/CAdlZO
+         2p+c719c0P3bRjOdaSjJbpVwuVx7gHWqnaqur1PWta1724yl/fwxXiD2rAiRJSrFkIXI
+         0G5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHZo++XqTN9J/rRL0G4YmQcNLRsWUDSZgTP0JIlhOECffZn2pr8UMs8T8fgYb6CRCF1/S14vCzbr/GzwwE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Bm8E3kFDcaIXXBx6NAysz8H+uC1NMXkr0RUBswLCKW6QGW4f4
+	2ydUSS2JWpRTYF7aA5lOOj0lRibQWAmR1tt3gKYcAwTDm6ydJf1joURPzlRjqk4agwqNmvUmYWy
+	g+8DEb0Lrw96yyA==
+X-Received: from ejfv12.prod.google.com ([2002:a17:906:3bcc:b0:c2e:1582:b113])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:490f:b0:48d:e6f6:21cf with SMTP id ffacd0b85a97d-4b8dab1636cmr34349800f8f.31.1796043968683;
- Mon, 30 Nov 2026 05:06:08 -0800 (PST)
-Date: Mon, 30 Nov 2026 13:05:58 +0000
+ 2002:a17:906:2c10:b0:c4c:b545:f29d with SMTP id a640c23a62f3a-c513a9ab757mr2019929766b.36.1796043961185;
+ Mon, 30 Nov 2026 05:06:01 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:05:57 +0000
 In-Reply-To: <20261130130447.2225810-1-jpiecuch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130130447.2225810-1-jpiecuch@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130130447.2225810-3-jpiecuch@google.com>
-Subject: [PATCH v3 2/2] selftests/sched_ext: Test SCX_ENQ_CPU_SELECTED with
- queued wakeups
+Message-ID: <20261130130447.2225810-2-jpiecuch@google.com>
+Subject: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued wakeups
 From: Kuba Piecuch <jpiecuch@google.com>
 To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
 	Changwoo Min <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>
@@ -91,381 +90,97 @@ Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>, sched-ex
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add a test that checks that SCX_ENQ_CPU_SELECTED on a wakeup
-ops.enqueue() is set if and only if ops.select_cpu() ran for that wakeup.
-The scheduler sets SCX_OPS_ALLOW_QUEUED_WAKEUP so that queued wakeups
-are covered too.
+ENQUEUE_RQ_SELECTED tells a sched_class that ->select_task_rq() was
+called for a task wakeup. sched_ext exposes this flag to BPF schedulers
+as SCX_ENQ_CPU_SELECTED.
 
-ops.select_cpu() records in task storage that it ran and on which CPU.
-ops.enqueue() checks that record against SCX_ENQ_CPU_SELECTED. Pairs of
-tasks ping-pong over pipes to generate the wakeups. Each task is
-affined to its own two CPUs, so ops.select_cpu() is still called, but
-the waker and the wakee never share a CPU and the wakee's CPU has
-nothing else to run, which ttwu_queue_cond() requires for queueing
-within an LLC. Tasks stay on prev_cpu and are dispatched to the local
-DSQ. An enqueue on a CPU other than the one that ran ops.select_cpu() is
-counted as a queued wakeup. The test is skipped if there are fewer than
-four CPUs or if no queued wakeups are seen.
+When a BPF scheduler sets SCX_OPS_ALLOW_QUEUED_WAKEUP, a wakeup can be
+delivered through the ttwu wakelist in two ways:
 
+ 1) from the p->on_cpu path, before ->select_task_rq() is called. In this
+    case WF_RQ_SELECTED is not set and SCX_ENQ_CPU_SELECTED is correctly
+    clear;
+
+ 2) from ttwu_queue(), after ->select_task_rq() has been called. In this
+    case WF_RQ_SELECTED is set in wake_flags, but sched_ttwu_pending()
+    only carries WF_MIGRATED across the wakelist, so the flag is dropped
+    and ops.enqueue() is wrongly told that ops.select_cpu() was skipped.
+    This also results in undercounting SCX_EV_SELECT_CPU_FALLBACK events.
+
+Fix case 2 by preserving WF_RQ_SELECTED across the wakelist in the same
+way WF_MIGRATED is, so that ttwu_do_activate() passes
+ENQUEUE_RQ_SELECTED to activate_task(). Case 1 is unaffected.
+
+Fixes: 3539c6411a7c ("sched_ext: Implement SCX_OPS_ALLOW_QUEUED_WAKEUP")
+Cc: stable@vger.kernel.org # v6.15+
+Acked-by: Tejun Heo <tj@kernel.org>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
 Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
- tools/testing/selftests/sched_ext/Makefile    |   1 +
- .../sched_ext/enq_cpu_selected.bpf.c          | 111 +++++++++
- .../selftests/sched_ext/enq_cpu_selected.c    | 215 ++++++++++++++++++
- 3 files changed, 327 insertions(+)
- create mode 100644 tools/testing/selftests/sched_ext/enq_cpu_selected.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/enq_cpu_selected.c
+ include/linux/sched.h |  6 ++++--
+ kernel/sched/core.c   | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
-index fac8b26c4d70..efd58550cefc 100644
---- a/tools/testing/selftests/sched_ext/Makefile
-+++ b/tools/testing/selftests/sched_ext/Makefile
-@@ -175,6 +175,7 @@ auto-test-targets :=			\
- 	ddsp_vtimelocal_fail		\
- 	dsp_local_on			\
- 	enable_cmask			\
-+	enq_cpu_selected		\
- 	enq_select_cpu			\
- 	exit				\
- 	hotplug				\
-diff --git a/tools/testing/selftests/sched_ext/enq_cpu_selected.bpf.c b/tools/testing/selftests/sched_ext/enq_cpu_selected.bpf.c
-new file mode 100644
-index 000000000000..5b5df2b0bdcd
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/enq_cpu_selected.bpf.c
-@@ -0,0 +1,111 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Verify that SCX_ENQ_CPU_SELECTED is set on a wakeup ops.enqueue() if and
-+ * only if ops.select_cpu() was called for that wakeup. The scheduler sets
-+ * SCX_OPS_ALLOW_QUEUED_WAKEUP so that the wakeups which are delivered through
-+ * the ttwu wakelist (and thus enqueued on a CPU other than the one that ran
-+ * ops.select_cpu()) are covered too.
-+ *
-+ * Tasks stay on prev_cpu and run from its local DSQ, so a wakeup crosses CPUs
-+ * whenever the waker and the wakee have disjoint affinities, which the
-+ * userspace part of the test arranges.
-+ */
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 1c93da75226e..2770cd507034 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1006,7 +1006,7 @@ struct task_struct {
+ 	/* Unserialized, strictly 'current' */
+ 
+ 	/*
+-	 * This field must not be in the scheduler word above due to wakelist
++	 * These fields must not be in the scheduler word above due to wakelist
+ 	 * queueing no longer being serialized by p->on_cpu. However:
+ 	 *
+ 	 * p->XXX = X;			ttwu()
+@@ -1016,9 +1016,11 @@ struct task_struct {
+ 	 *     p->on_rq = 0;			p->sched_remote_wakeup = Y;
+ 	 *
+ 	 * guarantees all stores of 'current' are visible before
+-	 * ->sched_remote_wakeup gets used, so it can be in this word.
++	 * ->sched_remote_wakeup and ->sched_rq_selected get used, so they can
++	 * be in this word.
+ 	 */
+ 	unsigned			sched_remote_wakeup:1;
++	unsigned			sched_rq_selected:1;
+ #ifdef CONFIG_RT_MUTEXES
+ 	unsigned			sched_rt_mutex:1;
+ #endif
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index f7a452123ef5..c0c8c8580d09 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3975,13 +3975,20 @@ void sched_ttwu_pending(void *arg)
+ 	update_rq_clock(rq);
+ 
+ 	llist_for_each_entry_safe(p, t, llist, wake_entry.llist) {
++		int wake_flags = 0;
 +
-+#include <scx/common.bpf.h>
+ 		if (WARN_ON_ONCE(p->on_cpu))
+ 			smp_cond_load_acquire(&p->on_cpu, !VAL);
+ 
+ 		if (WARN_ON_ONCE(task_cpu(p) != cpu_of(rq)))
+ 			set_task_cpu(p, cpu_of(rq));
+ 
+-		ttwu_do_activate(rq, p, p->sched_remote_wakeup ? WF_MIGRATED : 0, &rf);
++		if (p->sched_remote_wakeup)
++			wake_flags |= WF_MIGRATED;
++		if (p->sched_rq_selected)
++			wake_flags |= WF_RQ_SELECTED;
 +
-+char _license[] SEC("license") = "GPL";
-+
-+UEI_DEFINE(uei);
-+
-+struct task_ctx {
-+	bool	select_cpu_called;
-+	s32	select_cpu_on;
-+};
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_TASK_STORAGE);
-+	__uint(map_flags, BPF_F_NO_PREALLOC);
-+	__type(key, int);
-+	__type(value, struct task_ctx);
-+} task_ctx_stor SEC(".maps");
-+
-+/*
-+ * nr_selected: wakeup enqueues preceded by ops.select_cpu()
-+ * nr_queued:   of those, enqueues on a CPU other than the one which ran
-+ *		ops.select_cpu(), i.e. delivered through the wakelist
-+ * nr_missing:  ops.select_cpu() was called, SCX_ENQ_CPU_SELECTED is clear
-+ * nr_spurious: ops.select_cpu() wasn't called, SCX_ENQ_CPU_SELECTED is set
-+ */
-+u64 nr_selected, nr_queued, nr_missing, nr_spurious;
-+
-+s32 BPF_STRUCT_OPS(enq_cpu_selected_select_cpu, struct task_struct *p,
-+		   s32 prev_cpu, u64 wake_flags)
-+{
-+	struct task_ctx *tctx;
-+
-+	/* fork enqueues don't carry SCX_ENQ_WAKEUP, only track ttwu */
-+	if (!(wake_flags & SCX_WAKE_TTWU))
-+		return prev_cpu;
-+
-+	tctx = bpf_task_storage_get(&task_ctx_stor, p, 0, 0);
-+	if (tctx) {
-+		tctx->select_cpu_called = true;
-+		tctx->select_cpu_on = bpf_get_smp_processor_id();
-+	}
-+
-+	return prev_cpu;
-+}
-+
-+void BPF_STRUCT_OPS(enq_cpu_selected_enqueue, struct task_struct *p,
-+		    u64 enq_flags)
-+{
-+	struct task_ctx *tctx;
-+
-+	tctx = bpf_task_storage_get(&task_ctx_stor, p, 0, 0);
-+	if (tctx) {
-+		bool called = tctx->select_cpu_called;
-+		bool flagged = enq_flags & SCX_ENQ_CPU_SELECTED;
-+
-+		tctx->select_cpu_called = false;
-+
-+		if (enq_flags & SCX_ENQ_WAKEUP) {
-+			if (called) {
-+				__sync_fetch_and_add(&nr_selected, 1);
-+				if (bpf_get_smp_processor_id() != tctx->select_cpu_on)
-+					__sync_fetch_and_add(&nr_queued, 1);
-+			}
-+			if (called && !flagged)
-+				__sync_fetch_and_add(&nr_missing, 1);
-+			if (!called && flagged)
-+				__sync_fetch_and_add(&nr_spurious, 1);
-+		}
-+	}
-+
-+	scx_bpf_dsq_insert(p, SCX_DSQ_LOCAL, SCX_SLICE_DFL, enq_flags);
-+}
-+
-+s32 BPF_STRUCT_OPS(enq_cpu_selected_init_task, struct task_struct *p,
-+		   struct scx_init_task_args *args)
-+{
-+	if (!bpf_task_storage_get(&task_ctx_stor, p, 0,
-+				  BPF_LOCAL_STORAGE_GET_F_CREATE))
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+void BPF_STRUCT_OPS(enq_cpu_selected_exit, struct scx_exit_info *ei)
-+{
-+	UEI_RECORD(uei, ei);
-+}
-+
-+SEC(".struct_ops.link")
-+struct sched_ext_ops enq_cpu_selected_ops = {
-+	.select_cpu		= (void *)enq_cpu_selected_select_cpu,
-+	.enqueue		= (void *)enq_cpu_selected_enqueue,
-+	.init_task		= (void *)enq_cpu_selected_init_task,
-+	.exit			= (void *)enq_cpu_selected_exit,
-+	.flags			= SCX_OPS_ALLOW_QUEUED_WAKEUP,
-+	.name			= "enq_cpu_selected",
-+	.timeout_ms		= 1000U,
-+};
-diff --git a/tools/testing/selftests/sched_ext/enq_cpu_selected.c b/tools/testing/selftests/sched_ext/enq_cpu_selected.c
-new file mode 100644
-index 000000000000..1204671e2fba
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/enq_cpu_selected.c
-@@ -0,0 +1,215 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Verify that SCX_ENQ_CPU_SELECTED reliably tells ops.enqueue() whether
-+ * ops.select_cpu() was called, including for queued (wakelist) wakeups.
-+ */
-+#include <bpf/bpf.h>
-+#include <scx/common.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+#include "enq_cpu_selected.bpf.skel.h"
-+#include "scx_test.h"
-+
-+#define MAX_PAIRS	4
-+/* ops.select_cpu() is skipped for tasks that can only run on one CPU */
-+#define CPUS_PER_TASK	2
-+#define WARMUP_MS	200
-+#define RUN_MS		2000
-+
-+static int nr_pairs;
-+static cpu_set_t masks[MAX_PAIRS * 2];
-+
-+/*
-+ * Give each task its own CPUS_PER_TASK CPUs so that every wakeup crosses CPUs
-+ * and the wakee's CPU has nothing else to run. ttwu_queue_cond() requires the
-+ * latter for queueing a wakeup between CPUs sharing the LLC.
-+ */
-+static int setup_masks(void)
-+{
-+	int i, cpu, nr_cpus = 0;
-+	cpu_set_t allowed;
-+
-+	if (sched_getaffinity(0, sizeof(allowed), &allowed))
-+		return -errno;
-+
-+	for (i = 0; i < MAX_PAIRS * 2; i++)
-+		CPU_ZERO(&masks[i]);
-+
-+	for (cpu = 0; cpu < CPU_SETSIZE; cpu++) {
-+		if (nr_cpus == MAX_PAIRS * 2 * CPUS_PER_TASK)
-+			break;
-+		if (!CPU_ISSET(cpu, &allowed))
-+			continue;
-+		CPU_SET(cpu, &masks[nr_cpus / CPUS_PER_TASK]);
-+		nr_cpus++;
-+	}
-+
-+	return nr_cpus / (2 * CPUS_PER_TASK);
-+}
-+
-+static enum scx_test_status setup(void **ctx)
-+{
-+	struct enq_cpu_selected *skel;
-+
-+	nr_pairs = setup_masks();
-+	SCX_FAIL_IF(nr_pairs < 0, "Failed to get CPU affinity");
-+	if (!nr_pairs) {
-+		fprintf(stderr, "Needs at least %d CPUs, skipping\n",
-+			2 * CPUS_PER_TASK);
-+		return SCX_TEST_SKIP;
-+	}
-+
-+	skel = enq_cpu_selected__open();
-+	SCX_FAIL_IF(!skel, "Failed to open");
-+	SCX_ENUM_INIT(skel);
-+	if (enq_cpu_selected__load(skel)) {
-+		enq_cpu_selected__destroy(skel);
-+		SCX_FAIL("Failed to load skel");
-+	}
-+
-+	*ctx = skel;
-+
-+	return SCX_TEST_PASS;
-+}
-+
-+/* Bounce a byte back and forth between two tasks to generate wakeups. */
-+static void pingpong(int rfd, int wfd, bool initiator, const cpu_set_t *mask)
-+{
-+	char c = 0;
-+
-+	if (sched_setaffinity(0, sizeof(*mask), mask))
-+		exit(1);
-+
-+	if (initiator && write(wfd, &c, 1) != 1)
-+		exit(1);
-+
-+	while (true) {
-+		if (read(rfd, &c, 1) != 1)
-+			exit(1);
-+		if (write(wfd, &c, 1) != 1)
-+			exit(1);
-+	}
-+}
-+
-+static int spawn_pair(pid_t *pids, const cpu_set_t *pair_masks)
-+{
-+	int a2b[2], b2a[2];
-+	int err;
-+
-+	if (pipe(a2b))
-+		return -errno;
-+
-+	if (pipe(b2a)) {
-+		err = -errno;
-+		goto err_close_a2b;
-+	}
-+
-+	pids[0] = fork();
-+	if (pids[0] < 0) {
-+		err = -errno;
-+		goto err_close_b2a;
-+	}
-+	if (!pids[0]) {
-+		close(a2b[0]);
-+		close(b2a[1]);
-+		pingpong(b2a[0], a2b[1], true, &pair_masks[0]);
-+	}
-+
-+	pids[1] = fork();
-+	if (pids[1] < 0) {
-+		err = -errno;
-+		goto err_close_b2a;
-+	}
-+	if (!pids[1]) {
-+		close(a2b[1]);
-+		close(b2a[0]);
-+		pingpong(a2b[0], b2a[1], false, &pair_masks[1]);
-+	}
-+
-+	err = 0;
-+err_close_b2a:
-+	close(b2a[0]);
-+	close(b2a[1]);
-+err_close_a2b:
-+	close(a2b[0]);
-+	close(a2b[1]);
-+	return err;
-+}
-+
-+static enum scx_test_status run(void *ctx)
-+{
-+	struct enq_cpu_selected *skel = ctx;
-+	pid_t pids[MAX_PAIRS * 2] = {};
-+	enum scx_test_status ret = SCX_TEST_PASS;
-+	struct bpf_link *link;
-+	int i;
-+
-+	link = bpf_map__attach_struct_ops(skel->maps.enq_cpu_selected_ops);
-+	SCX_FAIL_IF(!link, "Failed to attach scheduler");
-+
-+	for (i = 0; i < nr_pairs; i++) {
-+		if (spawn_pair(&pids[i * 2], &masks[i * 2])) {
-+			SCX_ERR("Failed to spawn workers");
-+			ret = SCX_TEST_FAIL;
-+			goto out;
-+		}
-+	}
-+
-+	/* skip the wakeups racing the scheduler enable */
-+	usleep(WARMUP_MS * 1000);
-+	skel->bss->nr_selected = 0;
-+	skel->bss->nr_queued = 0;
-+	skel->bss->nr_missing = 0;
-+	skel->bss->nr_spurious = 0;
-+
-+	usleep(RUN_MS * 1000);
-+
-+	fprintf(stderr, "selected=%llu queued=%llu missing=%llu spurious=%llu\n",
-+		(unsigned long long)skel->bss->nr_selected,
-+		(unsigned long long)skel->bss->nr_queued,
-+		(unsigned long long)skel->bss->nr_missing,
-+		(unsigned long long)skel->bss->nr_spurious);
-+
-+	if (skel->bss->nr_missing || skel->bss->nr_spurious) {
-+		SCX_ERR("SCX_ENQ_CPU_SELECTED doesn't match ops.select_cpu() calls");
-+		ret = SCX_TEST_FAIL;
-+	} else if (!skel->bss->nr_queued) {
-+		fprintf(stderr, "No queued wakeups observed, skipping\n");
-+		ret = SCX_TEST_SKIP;
-+	}
-+
-+	if (skel->data->uei.kind != EXIT_KIND(SCX_EXIT_NONE)) {
-+		SCX_ERR("Scheduler exited unexpectedly (kind=%llu)",
-+			(unsigned long long)skel->data->uei.kind);
-+		ret = SCX_TEST_FAIL;
-+	}
-+out:
-+	for (i = 0; i < nr_pairs * 2; i++) {
-+		if (pids[i] > 0) {
-+			kill(pids[i], SIGKILL);
-+			waitpid(pids[i], NULL, 0);
-+		}
-+	}
-+	bpf_link__destroy(link);
-+
-+	return ret;
-+}
-+
-+static void cleanup(void *ctx)
-+{
-+	struct enq_cpu_selected *skel = ctx;
-+
-+	enq_cpu_selected__destroy(skel);
-+}
-+
-+struct scx_test enq_cpu_selected = {
-+	.name = "enq_cpu_selected",
-+	.description = "Verify SCX_ENQ_CPU_SELECTED on queued wakeups",
-+	.setup = setup,
-+	.run = run,
-+	.cleanup = cleanup,
-+};
-+REGISTER_SCX_TEST(&enq_cpu_selected)
++		ttwu_do_activate(rq, p, wake_flags, &rf);
+ 	}
+ 
+ 	/*
+@@ -4025,6 +4032,7 @@ static void __ttwu_queue_wakelist(struct task_struct *p, int cpu, int wake_flags
+ 	struct rq *rq = cpu_rq(cpu);
+ 
+ 	p->sched_remote_wakeup = !!(wake_flags & WF_MIGRATED);
++	p->sched_rq_selected = !!(wake_flags & WF_RQ_SELECTED);
+ 
+ 	WRITE_ONCE(rq->ttwu_pending, 1);
+ #ifdef CONFIG_SMP
 -- 
 2.56.1.839.g22a8290db9-goog
 
