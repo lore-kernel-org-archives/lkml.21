@@ -1,92 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039459;
-	b=S1zfHmL/KHGCfm+O1HAmz7OJwCJt9yhkbXf+YFUsEvkJ2ItDS+gepLzrBOAkIOFQ5EgF
-	 x0pvhS4YujkuGxoTNfSYSk/RXuY4TFbOUdIV8CREqYmIhVd4r5OEkjjZSSYYSMsR4KSpP
-	 qELBiDcBQVbdP+DeGxEWL7bPqKtnk6OOp0XAlnJUTqhVfSrsjo6uIx8vwV5/aS3GAG2Ao
-	 V8nu1fWUQal0L4ICXrJVQ7z7Gl5l/h25tIb+sKE7AclN0UEdxC3A1AMatCDir15qea+ge
-	 SXRzXUVrbtxybQRutQenVVMRPu4CvDzHzBOrwxWPqnJBXUyPo+I6gxYIOV3hzTjLV6w==
+	t=1796039475;
+	b=xjg0O6Ti4U1HKp3V7137K/QnyWaPKVpxdotkXr7ujde5427X/dFeOtQVWLvzw5M9fwlb
+	 Xf0sv3u3hV23G7MNXdt7KZi+RB/A9tYjW2gEj9KRuD9vQ+QbQXmIdf4kF1D34qVvhnoqv
+	 2sdDBm0T2SqW+k/3EKtkZEXv02u6BvVHAOWHQtTc3EYyRmYdDgqySHSp/xRe2NJWsaqhZ
+	 /T9NGol1civA+5eryTvXd6G/4OFyjq1Y7uQbbA5nn2yHwCXkRI6gZpfFe0CakKgPNIfxm
+	 YUAV2NvbwPzSwxIQw4zPxk5mj3XPmq3sg1qRtonT7I1D/Jedy+OUnODROFsVDlCQJ/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039459;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9YJOVsbo29z5nzigmGldqmUKsTKk+1JNvhSuUTlhjU8=;
-	b=IeBX3iZUe2Ccg5yBNDzPQMdxn/Q7WXd+qf810VzhQZ3ZmuOrl7UYefRw+IKyBl7l4VD9
-	 I/KxBIH8pnVYArrsY3DHjmK9vzbJcAGEkzDQhq7zVvh/bJ7pqab7fsyvH63Q/RuTGId7B
-	 sifbH+xUNVhg56qDzPQvczJWuJiGfGkZPv6ccC4LOH/m1t0+TKBpvswE0a6DGDz/Ol1gi
-	 kiTqXOBACVxL/MyzUaiGZmf2lDd4wiXMEj3ljcnwItmhuG26sqYTg4M6ZqqmBFlfdBL1b
-	 JH3+ezw9Ob7ZBvWP+hfmfVc8DsdmI0ogq12mYzy22r9L7bYQzKP2Ece+QQBeZcXG3nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039475;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=mOvEFP1449mT1W5cf5glpDg7KHxPYXfrf2GzUTCtBIQ=;
+	b=hGa7OndY95tC0qOtEVbxDGy7ACpnoFrvYzod5+5YZecpDyCy2r73dJNv4Lmxxp2M/fXo
+	 Pe4XREHN0nKkasw7WGmgUv0B3wy8C21qkE5eOa4vgVsnhJNLjj+WjFKtEh8rT3l5b/cL4
+	 B/oBX4kcoOIi+NEV5p7BOUlgEusYksbr8xk8sST6ABJvZrqhbJHnPSFizEgcLe7qSvAmU
+	 3AT/QxrlkP4Cb2hTRaeh33spyaPLYW5H1fjr5QZqKQ3SKOffE36eMXs05Si5N2rAWl5OX
+	 jWGtOBV108s9TObsWAmu98lXtmoacJjcAkFj6ZjpY/UTqYu6mo5qjwb2dH9iqnr9DjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tcSFPXRl;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jq7gb1Ue;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NiQdf8aj;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C40606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C40606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F409606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:51:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F409606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tcSFPXRl
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cddac941ed1so4597155a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:50:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jq7gb1Ue;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NiQdf8aj
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Uqw22375734
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:51:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	mOvEFP1449mT1W5cf5glpDg7KHxPYXfrf2GzUTCtBIQ=; b=jq7gb1Uew6zhbwAL
+	CyUjCU5gOq1kMRMRDKm8tG/iK/p0hmhYxAgzhmJsCuShv4lkt+Y2S0f7bWtCg98H
+	GOP6x+ND8n3njKgNqLYcoIfNLhZ2Pq7bk/+UTwVd1zkOO13kgQ9HnjUv+WzTWBaB
+	nMRyj0vKIEnCqypG2XYEAHM4hmxDO+NyVtGnp44t4TDNu9TglowGvdJf4BMI5r+F
+	W2jmu94wFpBKgPpcF+45R7Ct9lc0Sn5wE2L40I3XgQ2AWaArTFedXYGwXfGk8gTa
+	wOplHpjyIkaEdYJpxTO2z/W1dl03VX6L0ATZZOcYyJJdyoSxOt4qf9XdoE8g7WZB
+	ScTZSA==
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0rmbx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:51:13 +0000 (GMT)
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9212747f4a4so12081576d6.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:51:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796039458; x=1796644258; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9YJOVsbo29z5nzigmGldqmUKsTKk+1JNvhSuUTlhjU8=;
-        b=tcSFPXRlzej+XSTXRU+ewiA1fudo0m4v9t3wDzQ0q4roZz5Tf7JwgX2k93sQx+jC/M
-         aA95lkKjKTxGDJK6m7AlMc//u58SgboBtwEGLv4LEqyUrM+xKt6eM8mEo2/MZymeZMRE
-         tH6HsLja64y4GzVh2VJacnQEHlxb3bxPjMXuHAGJxFloCm9nLa5R+WXSC9UymF9lRbys
-         Pafy7lvAq/d5F5enuh7uGalU1oCGt4SX6f5xudpcrXk1YUz+O01v423Vn9xQVffXijyN
-         bkjZ36B4EdrtF+4S2p/AFPH0DpNNetvWz0gFfAT9S5V41aodIaZ0rOSlNdynP/S18WXW
-         QpnQ==
+        d=oss.qualcomm.com; s=google; t=1796039473; x=1796644273; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mOvEFP1449mT1W5cf5glpDg7KHxPYXfrf2GzUTCtBIQ=;
+        b=NiQdf8ajL0f1XidUZwcnUTQyrXMx/SbURwgaIXZB+z7zps4jFth7xQPF2evFXBYn27
+         ltWrp2FTy9763FSvLTmsexNg01RB52AZTAEIxAWeNr8kbnw4nyww9wFzH4c4ujzupWIW
+         LU3bzsC8efPtYsuVRZL3mIwZygp1l2oPzLrhano3oLeeTzTl9RudjZ7hcaXu/7iLkqii
+         YBdnS5RrhjvjeqPMsrRKHyGFki+3iX3aBjcV6RrLFAJ5PvYrJnXxmScZr0hMDYQMpLv1
+         jj20acuQvRQrIWnK+GueBRY9fwniJ3G6OEPLy8q39wPaiWhgUeV2B0DNLPgAcUx54XR+
+         J/IQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796039458; x=1796644258;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796039473; x=1796644273;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9YJOVsbo29z5nzigmGldqmUKsTKk+1JNvhSuUTlhjU8=;
-        b=0N6Qrk/x+/UpjNKdmVBduAKKLBwkS/jFII2X66kQqP8HAr+WZkUCfQVtV88fNU7rdh
-         7GdpeGpaSc+Lc6zHe1vL1U/HUIRR3Oqgv0/kGH+7c8hbQRbUzoi3kUgSnX/Qpcv8HHUF
-         pYuzmXTDljcMg14wxMasBnql+o7Xmot7iDRNdzBOsEdVDU8eYcmw97ttkT5BBkIE9cz9
-         q/1Bbcgi6RgkUEetvbxkHNzRTVX9WnioYxwQ6UykPz+CocC0FoBB7SwHIi3on/0+GmMk
-         1DHudvDtCZrgOK00ZUf51pQeCRulfqFsOIsjGm2ybePIQkcjeeDxa7JGvr50BNLf+gIS
-         d23Q==
-X-Forwarded-Encrypted: i=1; AL+hErGxiAIKxDEljD+0BWy3cSDwF3uo6QLG+R1N7PlPs07/OLMefb/smhY1cpNStIt5siWrNLm9cJGT0xi1W6A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9GduMQ5q4Bfz8mC6AF5mNk13Zpgq9p84mnfh9LsnCHLhxf+P7
-	+xFGCPiMBCuoh1t4JjbNsFDqBM5kR2sORwcVNlH2/NxIbrwtHhTLAdNl
-X-Gm-Gg: AZFdTZfDIG00COf3sp0UrmKacXPQJj4MqI29S7SBewa1kDm6aHZVZGG87dF7scB53YO
-	x8DbRnkeOaNKgFpKCkydJG+lUM6+wWgMK8fAinfzfESsThcVoFucNAJY0XYR5kBq8Dt1U9nbOFr
-	SbBNqBv81ewYtVaVT1c7cOD+IU+2LFaG9GppSCg8ClfaF9P5U8vQUNicqPhtV/XsYBByW1ROYPk
-	vV6AWa5x75+HP93aWEzNY6gorTU+UBFCUNpB9VwQHmjSanQ0KRl9m1oHNjcJyvTqUeSBB+5+fN8
-	PIQ1op9/8Nx50o0P5bKSpV07j76pZ8Kb0SKi9H34qYNhCU217ngqKytCVopaMWKpVUKqRtmuLRq
-	nCHjk70pwrSwYOfC5XvXa1d349lLLZ4XPVvb3qajpEobL57EzlDoGMWT/G/HJ/CCZwVsH+H/IkO
-	bIKI7WVy08v9oVxEpVsYesJvAGkaIbWM7JmBJB+MFO42YM9PCt0sCGHFqVcYIefE7PMVRuWnPw9
-	gYrhWltikBR81zfW3mWedPByMoXpxttK6JCbGqmj/DfwsBt/bmfKfYUYhtpKQZjIm6ZY18lClFR
-	pRQ8t+vyRlhFCUm8DvjH8ivQG4CqshfYfCohsRosxLahPyRH1AlQSz8HPHzWMUfJMk/J9UOQGnv
-	0dFouQXo=
-X-Received: by 2002:a17:90b:2516:b0:3b4:c9f8:abce with SMTP id 98e67ed59e1d1-3b4c9f8abe0mr15842496a91.35.1796039458107;
-        Mon, 30 Nov 2026 03:50:58 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5639e13f7sm9765613a91.12.2026.11.30.03.50.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:50:57 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: gadget: f_uac1: fix return value of string attribute stores
-Date: Mon, 30 Nov 2026 19:50:55 +0800
-Message-ID: <20261130115055.842820-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+        bh=mOvEFP1449mT1W5cf5glpDg7KHxPYXfrf2GzUTCtBIQ=;
+        b=f08ndRfCnst5zrdTGKMGc7+Le2l07+KlWmD15gPK6lrk/jOHo+jb5VtsRC7t6c7eYd
+         hXRiwGPTYD9SBYRQgIOAL8lXUIdsr1gDvc3xvvD0pIVwIQX8e+aMFc4Oqektigy1No50
+         q7pu5FgDB3fHHZlkEQxnMRcl6KdQhmH1XTmlXQRIYOMejSeRdvo6py3tpTnR9LQSg+er
+         bVlpGm18fD/PQsnxqe+xiIXZ3m8HPRKMnxuvpZ6MUJ8JiBVm2Fx+/mof6+bE0PtXgBWc
+         QovJxH1V4gMRUdtqaPPHiTrlVepxC/ETnTOnPTDCVpEZ9qeW0j5BYW5cRWJPxdSblxyp
+         dDgg==
+X-Forwarded-Encrypted: i=1; AL+hErFPQ38dTKWQse0PXVNea7czdw4SWsP50z8LeJjV2kM3KGaEcyfFzz5lUj5jnLkRfCJj+k24fSnN4LAMU9w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZtyJv3pnj1JJ1WIp22a3/uxZeU3x/8ERY36zB4syqw2rOq5nK
+	2sG7mfwCzPvqNnYlPDaJXEN7xsDozCL+lox1NPaDRTGBEvrhYJc/WBOdIhJa2G4u36uKxvGGbJ8
+	TbmJYNVfAeyNHLRoUXXi2hJPEImvu2VKeX1KNVr2RNYUjF3RNIvY3Orx3LidkzFFUtTU=
+X-Gm-Gg: AZFdTZdEc4C9qjFJWy9b/1W/Wq8N5YEn4D8C/IZ0mlMmW1D8m/Rf0yvm3YkFO6uEHWn
+	nVAEto1PgOeQcrvPy2SqlkRrAi+11t6sIUpMXKsCl91N+DwitcrOcuq7EgGfPG+eGU1R62JWPvn
+	aZZ/Dj+KWSmJCPVBOwE39E7cLKz6TGiIP0u5U+xCc2TR1Is/T2ef/8dQS6DO4YU1ZYymOixsm1m
+	yToVcKJw7x7mBX4jgQjFP57n+crQxvp/vRXd2bShc58DCKa23rBnNGfCJ8wnralIVn+6MBj1LXZ
+	bohWRqRUymV8U5LrDjI8di+zbMds7sxqBJY3Q0Mok/lrZswZkdzHd6cKSvx2tV6piWCM+MuwnaX
+	AaKHsTROtwlGJtr/wVJaVdNVh0715a9YKwVqimC6Es3z6qrrL3e1EGA6NEjasICHzT7cOe2M=
+X-Received: by 2002:a05:6214:21ec:b0:921:2dd3:19c5 with SMTP id 6a1803df08f44-921349be90emr817625126d6.2.1796039473378;
+        Mon, 30 Nov 2026 03:51:13 -0800 (PST)
+X-Received: by 2002:a05:6214:21ec:b0:921:2dd3:19c5 with SMTP id 6a1803df08f44-921349be90emr817624526d6.2.1796039472859;
+        Mon, 30 Nov 2026 03:51:12 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba371072f6sm14405285a12.28.2026.11.30.03.51.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 03:51:12 -0800 (PST)
+Message-ID: <26d867c5-c3be-4b40-a958-7e43e2f4c3c3@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:51:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,83 +115,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/7] i2c: qcom-cci: Runtime capability detection and
+ improved read/write
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+References: <20261130-cci-imp-v5-0-d2ac891f2bc6@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-cci-imp-v5-0-d2ac891f2bc6@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: uX1Lfh7tbOpTs9CPSuUPD6waoUY07N5Q
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0NyBTYWx0ZWRfXxCX2C+2xpyac
+ SEbxpKBfpAOuq0zskNs88Y2/XM9dY2X4b7X0+J8DjoSnc9pJQwFJjjM+Bf+627HmvqBOybn6I7i
+ qhLV7I6NuKPborPcwEarekrVpS0p/hM=
+X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0d6331 cx=c_pps
+ a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=eBevWOtCXoc6O04Qp4IA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+ a=pJ04lnu7RYOZP9TFuWaZ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0NyBTYWx0ZWRfX8v9OCLxgpHcA
+ xoF84Nz7fDLNbUZ7P0wm+M6RU2hruY9nfHtRJw1nkaYKINZxSbB3SG/zZZ2V3vKKer7jyP7M+/W
+ ya6XWanj0AEXxPjgWTEt1j0D7vubqaYB8qxY72gyQLajZAihtBrL2nSDsWnDmJ8opsacaoHKlLH
+ 4yjtoYAOOYRgBJdYzTCh8QsmBjJpk3Lg2FDNm/xbrPRaFiHIV0pvA2QnN3Z3yWiR+3Z2UAoeuPb
+ LdQYxsLt/sqShNpJ948E9c/JrnHhjbXEx/BrZAKAmgX3OcC6ulRuUO8PLdurhsFg0NpKamyEiFN
+ kndjGHXFqDtzWgoxKlBkGrqECk4+J6mLww/cXuf6lajNf/xYbSXpK6u++OQZgPmFcyr9D56TV9m
+ N3fifGuwlmBPmDz5ryYWSAEnHG5LvB1AaqdXV1+Erugt95DpEEmroDvUdHCqFUFqeTxLErikSrP
+ yDgLZzkpxpCzpAYUMZQ==
+X-Proofpoint-ORIG-GUID: uX1Lfh7tbOpTs9CPSuUPD6waoUY07N5Q
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
+ lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300047
 
-The configfs store for the f_uac1 string attributes (function_name,
-p_it_name, c_it_name and the others) returns the result of scnprintf()
-with a size of min(sizeof(opts->name), len). That is at most len - 1,
-so every write is reported as short. The writer then writes the rest
-again; for the last byte the size is 1, nothing is stored and 0 is
-returned, and a writer that retries on a short write never finishes.
-Each retry also overwrites the name with what is left, so the name ends
-up empty.
+On 11/30/26 11:36 AM, Loic Poulain wrote:
+> Improves the Qualcomm CCI I2C driver read/write in different ways:
+> 
+> - Capabilities (queue sizes, max transfer lengths, supported I2C mode)
+>   are currently hardcoded per DT compatible string in a handful of
+>   cci_data instances. Replace the static per-compatible structs with a
+>   single version-sorted capability catalog resolved at runtime from
+>   CCI_HW_VERSION.
 
-With busybox in a QEMU arm64 guest (dummy_hcd), all of these hang until
-they are killed, and the name reads back empty afterwards:
+Sashiko complains this patchset fails to apply (couldn't find base-commit
+and didn't apply on Andi's tree nor on next/master).
 
-  echo MyAudio > functions/uac1.0/function_name
-  printf NoNewline > functions/uac1.0/function_name
-  echo Mic > functions/uac1.0/p_it_name
-
-This started when snprintf() was replaced by scnprintf(): snprintf()
-returned the full length of the string, which is len.
-
-Do what f_uac2 does since commit 9499327714de ("usb: gadget: f_uac2: fix
-return value for UAC2_ATTRIBUTE_STRING store") and commit e60284b63245
-("usb: gadget: f_uac2: fix non-newline-terminated function name"):
-return len, and strip only a trailing newline, so a name written without
-one keeps its last character.
-
-Fixes: c1a371866db9 ("usb: gadget: f_uac1: Replace snprintf() with the safer scnprintf() variant")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-Tested on configfs-next 2e0fad9d2eae in a QEMU/KVM arm64 guest with
-dummy_hcd and busybox: before, the writes above hang; after, they return
-and read back MyAudio, NoNewline and Mic, a single-character name and a
-70-character name are stored as written, and writes while the function
-is linked into a configuration still fail with -EBUSY. I could not check
-the strings on the host side, since dummy_hcd has no isochronous
-endpoints and uac1 does not bind there. Build-tested with W=1 on
-usb-next.
-
-The same return value change is part of a syzbot RFC from July, "usb:
-gadget: f_uac: fix multiple bugs in configfs attributes", which as far
-as I can tell was never sent to the lists.
-
-This patch was written with the help of an AI coding assistant
-(Claude). I ran the tests above and reviewed the change.
-
- drivers/usb/gadget/function/f_uac1.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_uac1.c b/drivers/usb/gadget/function/f_uac1.c
-index 7539817cd4..656be855e4 100644
---- a/drivers/usb/gadget/function/f_uac1.c
-+++ b/drivers/usb/gadget/function/f_uac1.c
-@@ -1649,7 +1649,7 @@ static ssize_t f_uac1_opts_##name##_store(struct config_item *item,	\
- 					  const char *page, size_t len)	\
- {									\
- 	struct f_uac1_opts *opts = to_f_uac1_opts(item);		\
--	int ret = 0;							\
-+	int ret = len;							\
- 									\
- 	mutex_lock(&opts->lock);					\
- 	if (opts->refcnt) {						\
-@@ -1657,8 +1657,11 @@ static ssize_t f_uac1_opts_##name##_store(struct config_item *item,	\
- 		goto end;						\
- 	}								\
- 									\
--	ret = scnprintf(opts->name, min(sizeof(opts->name), len),	\
--			"%s", page);					\
-+	if (len && page[len - 1] == '\n')				\
-+		len--;							\
-+									\
-+	scnprintf(opts->name, min(sizeof(opts->name), len + 1),		\
-+		  "%s", page);						\
- 									\
- end:									\
- 	mutex_unlock(&opts->lock);					\
--- 
-2.47.3
-
+Konrad
