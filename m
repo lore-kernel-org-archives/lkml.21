@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.38.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796080640;
-	b=Tzx4NivQjlttbPuze41jqLHECqIFR2FM3Q7qyVbLgg9rThndUtO9hsLsF2DEjD8Qdyke
-	 4iQfc3qXFsYCWGV0m907VL8xuaYRZtcqs+JAPtDSjUcWrCtLNfCyVat5I48oIohsRMxWY
-	 F7mj6XlktktA6iN6ZMAUZSFRepTpWBncIJOCVBh28J83XIuUk7TfrSpN58021pa1YLOxH
-	 UGpLtPU8MigPum0gitU8B+qVEwEmwjWzdI+QSiof+1K8t6vUHCzehi+U+o5LvVjde7Awk
-	 ydAgmUqZV5Swg47ZikCycfBwUubuapgoPV/fH3iJTnmV69WGYSd/kA3fYJQppGDU08w==
+	b=PVh8bGwYUl70fGb1tV8GNawiGS0cKJzXhOLkHMSDw4C14Fhr/RGXbg+vV1CZJ48nK1PK
+	 ZI98cgU4OKld1QuWTDxK+bmkQY8igZEkokTsMwBRJsABQr9ZOa2p5LogAEOgLan6FWD4X
+	 f4E4gTfwmNr6tHo6tw9rL2vFT6uGP9CxRyOtO6Na4TyP0zS7f+bUb2vHMIZc8ylIwL1Jm
+	 zLd1IUfkgiNMdiyYmAF7RPAB4WAI519600XGEO/ZXFK4yiV9x/804XQGAlITVge6OpLjt
+	 R7roe7LvOWkidNb/nGkdv+kIQVazkFMS/uH5X2pqSjXG0qjqCCjcj4PEBirrcf0Qoag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796080640;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Avr8eKTu3j5mTnVWFgKmGakZ8gqFBKuKwjClbF66t4k=;
-	b=F3Prx2A0hbnqHUGGKJqEk8ACrsgHMbKP1iTLpsAtDrooMEMGTysdst/6FpqUwSytGBcy
-	 4vMVufe64JgOfgoT3K6NmEylD6ru8eVbDiwXVsBpSfePOnxwbl8AeMof1ACRy/8PauXd4
-	 nlj+pdT+yw/w5jobpNuVdy2uw3uzl5JqGxTJnhipabz8qX6vcbo8rLepO9E/yN7VLOk8D
-	 8OecXDondKWFicYh24JVMKja5C3IiRnj+GFpZndg5cXdN/8Soq2fR69rpRAEe1WyYeeOj
-	 jyegbRMWYUk9foWJ2F6VTyVXoqL3VQN3+uJojIWzPBUUvYR82g7QKwNsZlfGGDU/0+A==
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Cc:Cc:Cc:Subject:
+	 Date:Message-Id:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=oZWWSXO9BRjXFl6Sw8TxgM54biWBdFhDZwrfA63OiKQ=;
+	b=Vp8yAbqCDJ7AFDe2ioNjtZ3sidQDdHXSo0Gvc6nFe37mRGroaHUdqyUT44A6G+azN1wL
+	 35YYN2WnLnou05wWhivCEuT8tJqZuomdSwKhC1UhDhslDPMQW+3uhjMu39dQZS8TbjfxY
+	 /Yi6guqA2FDaKXPOZ6uaJGfh1Gr8tJv3vKZkWcL+M8tE243p7e78qs68/qsFhfwyhOdr1
+	 66P2w4IGOu6DjF7G+cFtvPYeGhiB6/On3C6MRHwatqE8od/MW15+DOgBdhMk1i+X9kANi
+	 HftJ5+ZYwcc6yxWR6RyLPUgF71UYOqsJI9I3Dca8w6rIY9BQhBWKO6pTfbOGZ0Y8xuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=loljews.com;
 	spf=pass smtp.mailfrom=loljews.com;
-	dkim=pass header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=lLfC+mVE;
+	dkim=pass header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=usdanaWx;
 	arc=none smtp.remote-ip=54.38.221.178
 Received: from mnc015mcc432.ss7-reroute.local (unknown [54.38.221.178])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC88606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCBA6606A325;
 	Mon, 30 Nov 2026 23:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC88606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCBA6606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=loljews.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loljews.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=lLfC+mVE
+	dkim=pass (2048-bit key, unprotected) header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=usdanaWx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=loljews.com; s=mail;
-	t=1796080627; bh=Avr8eKTu3j5mTnVWFgKmGakZ8gqFBKuKwjClbF66t4k=;
-	h=From:To:Cc:Subject:Date;
-	b=lLfC+mVEJkP0EIPENS/KNiPeCY6DXt+mhEYwb6VYY039YRK4l4rWNjyuimRZ9NZ3v
-	 b91u6OZ0mbsoAYqQbKSJMnfdxKBy/5ZUcNfJy9t//61zvFaoz2xvmGnFviJyd+m1aE
-	 FOYr7QpHQu6e/i3PQoKOxjdE/R6vptJZvFWSyBF/t5KofiObP0Nf6/o5C9PX1Mombu
-	 GbcF4aJvLADsCGXiQzfCcILy1eyS0GbQCma/vymqZIUousSl1/9jbJkGtq+XLt7VCv
-	 QAcwH0w92nvpbfFUTfLb8hihT2sEAkEx8hcP1pP9MvHvi7G+ittrz7ZVIgSDPA4V+N
-	 l8nS6GaGmfG1A==
+	t=1796080628; bh=oZWWSXO9BRjXFl6Sw8TxgM54biWBdFhDZwrfA63OiKQ=;
+	h=From:To:Cc:Cc:Cc:Cc:Subject:Date:In-Reply-To:References;
+	b=usdanaWxXavxjazWjsRuq/X1s11ZjQX9PqPODF6kEww37s/rKFIdlJqfsK4WT7US1
+	 SlpHbfATOABZldX8nvb1U+R39G9NSmNtieOyzeS+C2M+arlfcd9iUuu4kA2OlUzF09
+	 NYVlCefztwH9mFeXR7IVhiDySUp7IM89LRn9eRcLfN14JBWU7M/K5b0JQbhW+E19jK
+	 mdq8x+gZ5ZdIcxi7p7GXX9V/H1oQtXBkhQ0090DGiS3XN9fAlA72r69Lz4keUno23r
+	 9bQtqsrkK1YDRbTQLkqaXYkry/Mr0duaEwJjrkKsqN2oD9Y23DvAQ2yiK38jt7qL/q
+	 gdFVtBum/cpZA==
 Received: from loljews.com (localhost [127.0.0.1])
-	by postfix (Postfix) with ESMTP id C74DD27A3214;
-	Tue, 01 Dec 2026 01:17:07 +0200 (EET)
+	by postfix (Postfix) with ESMTP id 65A5427A3667;
+	Tue, 01 Dec 2026 01:17:08 +0200 (EET)
 From: Sandeep Haemoon <sandeeph@loljews.com>
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Daniel Golle <daniel@makrotopia.org>, Eugene Markus <eugene@fiftyone-percent.net>, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: ethernet: mtk_eth_soc: reset dma_addr for every RX
-Date: Tue, 01 Dec 2026 01:16:10 +0200
-Message-Id: <patch-d7f0fb2678768cc97f1e9fb7ff0a27b5@loljews.com>
+To: Eugene Markus <eugene@fiftyone-percent.net>
+Cc: netdev@vger.kernel.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v7 1/3] net: ethernet: mtk_eth_soc: fix the RX
+Date: Tue, 01 Dec 2026 01:16:48 +0200
+Message-Id: <reply-872ec7a67a8d5b5f3b22ef27752bfa1a@loljews.com>
+In-Reply-To: <17e86b6f-25af-43fc-b0ca-a0eb982e6cf4@fiftyone-percent.net>
+References: <patch-295a65477d87017ff5b65482ffae46fb@loljews.com> <17e86b6f-25af-43fc-b0ca-a0eb982e6cf4@fiftyone-percent.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,83 +65,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-mtk_poll_rx() keeps one dma_addr_t across the whole poll loop and only
-refreshes it when a replacement buffer was mapped for the descriptor
-being processed.  The paths that jump straight to release_desc (no
-netdev for the source port, MTK_RESETTING set, or a refill allocation
-failure) re-arm the descriptor with the buffer it still holds.  The
-address written back must therefore come from the descriptor's own
-rxd2, and the release path relies on dma_addr being DMA_MAPPING_ERROR
-to select those bits.
+On Sat, Nov 28, 2026 at 07:34:01PM +1100, Eugene Markus wrote:
+> This bug is not theoretical: it has been corrupting memory in the field
+> on a BPI-R4 Pro 8X (MT7988A, 8 GiB) running OpenWrt main (r38441,
+> kernel 6.18.60) as a home router with a Bitcoin node behind it.
 
-The declaration was moved to function scope and initialised to
-DMA_MAPPING_ERROR by commit e10a35abb3da ("net: ethernet: mtk_eth_soc:
-fix uninitialized variable"), which also added the first check for
-that sentinel on the release path.  The check was later replaced with
-the FIELD_GET(rxd2) fallback below by commit 6e0490fc36cd ("net:
-ethernet: mtk_eth_soc: fix SER panic with 4GB+ RAM").  Because the
-sentinel is
-only still true before the first successful mapping in a poll, that
-fallback has only ever been taken before that point.  From the
-second iteration on, the previous descriptor's high address bits are
-combined with the current descriptor's low bits in rxd1.  With
-MTK_36BIT_DMA and DRAM above 4 GiB the hardware then DMAs the next
-frame into kernel memory the driver does not own, silently corrupting
-it, and the driver passes the stale contents of the untouched buffer up
-the stack.  mtk_rx_clean() unmaps the same mismatched address during a
-SER, which is the panic that commit was fixing.
+Thank you for the detailed report and the bench data - that is much
+stronger evidence than the series had.  Your mechanism matches the
+analysis: every path that reaches release_desc without a fresh mapping
+relies on dma_addr being DMA_MAPPING_ERROR, and before this change the
+sentinel was only still true before the first successful mapping in a
+poll.  The comparison between the old handling and this patch is exactly
+the test that was missing.
 
-Eugene Markus reports that on an MT7988 board with 8 GiB of RAM,
-misdirected frames corrupted page-cache and page-table pages.
+I have sent the fix to net on its own, with Cc: stable, your Tested-by
+and a Reported-by, and a Link to your report:
+https://lore.kernel.org/all/patch-d7f0fb2678768cc97f1e9fb7ff0a27b5@loljews.com/
 
-Reset dma_addr to DMA_MAPPING_ERROR at the start of every iteration,
-so a descriptor that is released without a new mapping keeps its own
-address bits.
+The jumbo work continues on net-next as v9, without the fix, so it is
+not submitted twice:
+https://lore.kernel.org/all/patch-957a473dc4caca415acb95d2d6cfa1ab@loljews.com/
 
-This change depends on the FIELD_GET(rxd2) fallback, so that commit or
-its stable backport has to be present: on a tree without it the
-release path would clear the high bits instead of preserving them.
+The v8 cover said the 36-bit fix had not been triggered at runtime;
+that was wrong and v9 corrects it.
 
-Fixes: 2d75891ebc09 ("net: ethernet: mtk_eth_soc: support 36-bit DMA addressing on MT7988")
-Cc: stable@vger.kernel.org
-Reported-by: Eugene Markus <eugene@fiftyone-percent.net>
-Link: https://lore.kernel.org/all/17e86b6f-25af-43fc-b0ca-a0eb982e6cf4@fiftyone-percent.net/
-Tested-by: Eugene Markus <eugene@fiftyone-percent.net>
-Signed-off-by: Sandeep Haemoon <sandeeph@loljews.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 21abeccfe0..6c8b039fad 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -2210,7 +2210,7 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 	u8 *data, *new_data;
- 	struct mtk_rx_dma_v2 *rxd, trxd;
- 	int done = 0, bytes = 0;
--	dma_addr_t dma_addr = DMA_MAPPING_ERROR;
-+	dma_addr_t dma_addr;
- 	int ppe_idx = 0;
- 
- 	while (done < budget) {
-@@ -2219,6 +2219,12 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 		u32 hash, reason;
- 		int mac = 0;
- 
-+		/* The release paths below hand the descriptor back with the
-+		 * buffer it still holds, so only overwrite its address when
-+		 * a new buffer was actually mapped for it.
-+		 */
-+		dma_addr = DMA_MAPPING_ERROR;
-+
- 		ring = mtk_get_rx_ring(eth);
- 		if (unlikely(!ring))
- 			goto rx_done;
-
-base-commit: 76fca30e8d34eb151fcf4f363b51c21b7e8c4709
--- 
-2.53.0
+If you would rather not have the Reported-by, say so and I will drop it.
 
