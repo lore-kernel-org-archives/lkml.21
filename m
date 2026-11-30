@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046101;
-	b=osnICElVDe8RrgOxUlcWfK6gVvceG7ugT5BxVla5XKq3mDnlW5T/919CVbIjqPJkZUMv
-	 uA88kUkDpzvBVb4aK2vNEoHzFfk/KQArEW1gSVq8JwSxpMQUWhNiR4elhIAuriTsgTzN3
-	 2cl991m/dfkbDJ5hJQOesJ+DmpavH/ZLIGg7yUg0nnWYtzL3DNIhUyJ8MGDR3XT134tBE
-	 YXMDYl8SBTnQiNLhUj18AdDtwA1NzBSmyRUPD4qEqmd3lqOpdBvcfgQgyk3xDverrT4aV
-	 CvB0CpYhZGgjJkNiWX03bRp6l2nBiybO5qYl/26jfD7XgyK+qQ6Uon7RORt1/1gB2Cw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046101;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TOq6LLLfnUz9QsDNb/XparxUFWQAorYdpz94HLdNtVI=;
-	b=jYe12ya6c74mG+9BxZQYdBOFDRTEkCSP3mq4myGGPtcuDyMylNykwCyffvdQCt3ME2Wc
-	 H9ulS2dfjYWhJTUhy+W9+5TSMGnruNNa+dqkA4+CCVNtlMirbzZyHPTYR8Tbd+ugE32Hz
-	 Yv6lOA7okZnF1R0norxcN5s3TR4xFmsHq+pOIb+V6S5qfbjF9Fybj9gy/+s3iW9aI1T/S
-	 8pqc1dEyeOMHw3PN+HIbVjYQBN2/oZdSleBKsjA5+5KHkTKuU4piRe2kUTiDwc8P5IWyd
-	 5u9yvj1Umrqftse9inlh9N7flVbg/vJlpAQx428aDkIPJOwIhsVqzBq1WwD/Jjhsu7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8gpKXTB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796046121;
+	b=zKAxVurb6dIvauWuSMgGTG8HFtkGQvbreC/MhQvuqqewH4vvcAqHuHElffPVPkzpHaL+
+	 X6Xmyv7yAaIitfi6H3YxctHJsX2yOMyzkKpxFh3VAEkXqLQNymq2QJoCItPUDRgLYUvxA
+	 4rqA6O1AvBSUEcLBOpXWd63KJerXgV2L+lMCZGHVgb+rqdF8Ms6na2aJiiue8+H9he1og
+	 WXWDdSTGEmUF70YeVieUcz1wSLucCWwjShDcYHSIAyPA/POS3MT4NpvcxDn+h6DpNvPzK
+	 9f9GapZFq/z+4VPa5YUfB9ADvypoRw4sSH63JRWQcrCh6Qbs3qmv33/G39ejdbcPVPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=JsOMKqBNNXpqIm1ubcMzLyf2vTF4n07eMweNBfHDf/4=;
+	b=4vxWuEs7PS6ImtqV3YYWEubhBjC6Z9f6HFuWMMgZ6MQC/pdhb1cIyDK1yh+MxmD8Um+b
+	 QHgAuAfqbDZ1DkXQT31FTcFI2gSg/rnyfFeBJrxHuh1upDWFUTkC72G9lxpecPVWZuzne
+	 /wwWA+6MLnMeLmSxNyXN0W+2vKW+JH1qkyol8rRs8OFlOpLaXYLtnrvPapszO4Hjcwepo
+	 7pKfSS6ve7wp3nXgQLR70xYzpQj1droS0pvk6pNWvY4/UnWpdSNuXdYc20Pl4c/1jSfhw
+	 Xgm80XZZkECuxSpumFZtRUyZCM5J3Mhp8tWW52d6FOM3psjEnRJ9wiPEobs+EkXi1pQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTz8VYOG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2087E606A31C;
-	Mon, 30 Nov 2026 13:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F68606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F68606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8gpKXTB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3B2B1F0092A;
-	Mon, 30 Nov 2026 13:41:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046100;
-	bh=TOq6LLLfnUz9QsDNb/XparxUFWQAorYdpz94HLdNtVI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D8gpKXTBqF2OnfHXaQRcgdbRyrBkHAj8i+H4KvoXci1X9Jk0LBDImIxNGrOC9uHJR
-	 RXdTApzKuF+xZ4AqxccAsztDSiNoY0vDByy/9COxI2paoK8w7kRtcTV1enii6oL539
-	 Chki8/j6uUPEl5oYXvwryhk9Zz9LLn+RPKLhaFBJB8VGfKrZAD1rboIIZUqOUQYl4l
-	 EMkABfCBv89zAe/mC9JZpiAmS8SEW3xPf/T3GwXGrjDYFQccj4Ccf13IsxxQcCMwNX
-	 j+ynsll7sk0HgbGxVGOOAvxV0uoc4uDfTtT7JBcvuJufMiFQ63yfqNsUqrAIx0y6bF
-	 j4twxr2UuxIvA==
-Message-ID: <7ed3b0d0-997d-4e5f-b630-d6b9071f0b68@kernel.org>
-Date: Mon, 30 Nov 2026 14:41:38 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTz8VYOG
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6b1afdf5196so4023581eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:42:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796046119; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EFupB9+ykuSOghxFlrCuS6WruJlJzuo71ogDTQ1CLDz1v2etVYtu8oV67pyvd5jL1S
+         6P7sX4lQgxKzC21Tj1/sHHXP+cXpRU94YZMFDEPFaHHaDDfvq8Q/L3ECmfDmyOZW/rxf
+         PUECT4gVclx4fUFSgMeN3/1Mi2m/QhdXrSR7/4iIbW9KCbri3qPrI+fiPoTulf9Mb7+X
+         uY21qrS/sr+h/6pjK0R2KVv1BPIsUuhRUHvGAbYMjh88VtUioP9qH4f4Oj4Cfc0jkpfV
+         z3Ucdl/S4i5VNtXzEFczJXDzUk05cEh3UiGTDNEtiF8Vwlj+a3Tj6yLVnLdWSC5pJ08u
+         irLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=JsOMKqBNNXpqIm1ubcMzLyf2vTF4n07eMweNBfHDf/4=;
+        fh=KdarJB1/vMYPxjY1hT4RO8mWsaSwjaMysgythBtT6c4=;
+        b=PBYhsTh1A9tO4SaaB+onTD1GtK0cviXnAdd4C4lm9mJyxSewdq97Uh32U+Rm1/DdhM
+         zE/0eUlW3jXtQTZTYlXXp5408udVEh3GHUgE6Zq1stgNh649KX8X1XZacOvNXfK3OorU
+         gDAYNCujGlTm3jv4n75FdWyQDp29iId4yOQ4NEx/mYuiwKaSmTWRbGXnZlp9iUVgPYDH
+         G0kSKpzAoUtvlKH7JFDQFY290pY9Z6Gd5Nr/MM5kOpGg3JtC8B4g4ZCzrEuj9kJJpn8k
+         GoWKxIwSWsPk8/+8Eon9cWdo4+zAh5aFeRpXwdBWO0V0WR+j1RPGcFb2NGi02VHwtbEf
+         im6g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796046119; x=1796650919; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JsOMKqBNNXpqIm1ubcMzLyf2vTF4n07eMweNBfHDf/4=;
+        b=DTz8VYOGWeO/QWFHP9+8mwyiZocybRnd8aMLoPrf3HidkA3skNhnfmX+f5uJppfqrw
+         4nc4WTLh4bmtvVjjdYVlbBLSHvoa4MQW+DgS362q1ueJnGbdeS7urC1rl1LB+UTPDtiA
+         nvpJp5fHxWNTJEGYemB4u6XnxG72zULwuv1i4Cqe5P9mmrhjBQv3lV4RFlBp4lTlEOUV
+         /ZBG14hX5NANEx5EJIRqc0Av9CrfTqL2u9joJ842vzylqPENM/5EBobuWabLFl4vxAdu
+         +RAsD3cW80aChyK+va5d0joJyxHyU5/dk8cQrgQxxhmulH7vMEsdQx9fhNvEdDPoOwxv
+         31vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796046119; x=1796650919;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JsOMKqBNNXpqIm1ubcMzLyf2vTF4n07eMweNBfHDf/4=;
+        b=Zv4qED/TKEkKazMPtcAQ2aOFOnjbivtMrDMLfjCVY3fYhfNzNmHuW7h+ecTW509gm1
+         KmXD5eK8uyIjqHMjd9F+ffP1XPDl9SazKymbFBnWcqZxh9P4TGnFnVLm+XkFL0VJWH2U
+         YaoKlRYajH4yzHanO8f8gFO/CrDVb4MP58gGk5Wo3sk7rNghhiPb55A9BRv3JI86ZMlp
+         uUUQWa8iuJVUP2Pv9gDBLlYMRTT2DP96gyUJhCZZBZ9ltneca8d1CAeb5aiBd17Ga4R8
+         OV3Srqc5VWuFSuADG0iOaQMyBwnEE3pdg+e8vRlTwVr4dzyLwH+ZSHD+qdAITGDYk9xj
+         uymQ==
+X-Forwarded-Encrypted: i=1; AL+hErG69t9D/QL0DR4U9g9eaf2R17d59SJLwZ3xA/lm8T3h0UCx3UJB+2UDthqiuTle6NoKDk5iE9O/0tzNSTE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0EsXKGTqRPdi7s1iQiLKzMIk0pghYpKZMUniY27cimMITX22t
+	dW8qz72h5oFahMAn2qOoV6KXOiWZXSU8qAuy8H1oP8wAUGpoomMI7l6InsQ1Sis0fZ/U32zSKuG
+	a4q55YeRCsXFhAnDqITL2OhkI4/5oorI=
+X-Gm-Gg: AZFdTZeM+lDx1OgaMcumg153ShsjbvmVWD/3JqtVq30vDy2C39/Xotlwv9dxYQ1eFoC
+	2FBvh8df8nIwwce50p5AM6ZS/oxq8qJAJftugRGe7k0I4TrH3RgquUG5XEnM+j4M/FE65xamXtl
+	emhJh1wsU7Z0AuU0h3Iy5vDVrXEfpDW++t77sOfvi6n5NFu2QEC4QsAnTgJppCUieeIYRhvVaFW
+	tjkKY0mcmrzD6gtsyjbbFdp4ARKmPoo3YvyiGssWi2TpvJjcpYruTMFF6wi7gpQa18cRHvxSxv3
+	6nqpPPnGvvsWwGkM59uOhjAWk9lcCf9uZQzZGPjQYTaG2YNoG/aS9Ys+aIShxD7oJBagz846Q6e
+	8R0LA6k6THcGc+tiFBTC5ZOu/CMHPbtARNsu7etz/35h+tURtFntYVK0c3O3EbDYYcg==
+X-Received: by 2002:a05:6820:1628:b0:71b:5db3:f1ce with SMTP id
+ 006d021491bc7-71b5db3f416mr20191139eaf.67.1796046119351; Mon, 30 Nov 2026
+ 05:41:59 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 30 Nov 2026 07:41:58 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,115 +103,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] media: uvcvideo: Convert one quirk to a per_device
- check
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Ricardo Ribalda <ribalda@chromium.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
- <20261002-uvc-sorted-v1-2-65f52e4d7e16@chromium.org>
- <20261130132132.GA91231@killaraus.ideasonboard.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261130132132.GA91231@killaraus.ideasonboard.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: getfeus@gmail.com
+Date: Mon, 30 Nov 2026 07:41:58 -0600
+X-Gm-Features: Aa3M54qy0O82WvEAo9YXa8CickOmmGjEjqZu_WKFIbAGUwrdVD739xvDd1fJo90
+Message-ID: <CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com>
+Subject: [PATCH v2 0/2] usb: typec: ucsi: gaokun: Validate and defer port updates
+To: Pengyu Luo <mitltlatltl@gmail.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
 Hi,
 
-On 30-Nov-26 14:23, Laurent Pinchart wrote:
-> On Fri, Oct 02, 2026 at 03:29:06PM +0000, Ricardo Ribalda wrote:
->> It is the only quirk that does not use USB_DEVICE_AND_INTERFACE_INFO...,
->> convert it to a usb_match_one_id in uvc_status.
-> 
-> I don't like this much, partly because it's a hack to enable 3/3, but
-> more importantly because it shows that 3/3 won't work if we later have
-> to add a device match that depends on bcdDevice. Can we do better ?
-
-I'm not a big fan either. Thinking more about this: how about if we keep
-this as is using the long form to specify the quirk, but move this single
-quirk outside of the /* keep-sorted start block=XXX */ block ?
-
-We can add a comment below the sorted block that quirks which cannot use
-USB_DEVICE_AND_INTERFACE_INFO() need to be put below the sorted block?
-
-And then move this quirk there ?
-
-Regards,
-
-Hans
+Changes in v2:
+- Add Cc: stable@vger.kernel.org to both patches, as requested by
+  Heikki Krogerus. No code changes.
 
 
+On the Huawei MateBook E Go the EC reports UCSI connector changes (0x21)
+and USB port updates (0x22) on the same threaded IRQ. The connector
+callback currently waits up to two seconds for an event that this IRQ
+thread would dispatch. Also, a failed port-register read is handled like
+a valid empty mask and can generate a PAN acknowledgment.
+
+Patch 1 validates the EC reply before selecting a port or sending an
+acknowledgment. Patch 2 moves the missing-event recheck to per-connector
+delayed work. A real USB update retires only the matching recheck. The
+existing two-second interval and the first-set-bit policy for a real USB
+event are preserved.
+
+The IRQ wait and the mutable port-count bound were also raised in this
+earlier review:
+https://lore.kernel.org/r/20260607214621.9586A1F00893@smtp.kernel.org
+
+Testing was done against usb-next, building an arm64 Image and modules
+at each commit. To exercise the firmware-facing behavior without moving
+cables, substitute the D3 register reply at gaokun_ec_ucsi_get_reg()
+and capture the connector argument to gaokun_ec_ucsi_pan_ack(). For a
+two-port reply, use update mask 01 and port data 04 00 02 00. Queue a
+right-port connector change and let the timeout expire: there should be
+one D3 read and no D2 write. Next deliver a real 0x22 with update mask
+02 and port data 04 00 09 19: the driver should process the right port
+and request an ACK for port index 1. A valid zero mask on a real 0x22
+retains the no-port ACK. These cases replay EC outputs on the host and
+observe the resulting firmware inputs. They do not emulate the EC's
+decision to generate a new interrupt.
+
+The two patches use the existing EC API. The separate EC transport fix
+is needed for the parent to report all short I2C transfers reliably.
+This series does not add speculative firmware ACKs or change DP training.
+The isolated series has been tested in host-side replay. System suspend
+and resume on hardware remain unverified.
+
+OpenAI Codex assisted with source inspection, the fixes, regression tests
+and drafting this series.
+
+Thanks,
+Lee Youngjoon
+
+Lee Youngjoon (2):
+  usb: typec: ucsi: gaokun: Distinguish empty updates from EC errors
+  usb: typec: ucsi: gaokun: Defer missing USB events per connector
+
+ drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 138 ++++++++++++--------
+ 1 file changed, 85 insertions(+), 53 deletions(-)
 
 
-
-
-> 
->> We could probably just use normal USB_DEVICE_AND_INTERFACE_INFO and
->> ignore the bcdDevice version, because the code already checks that
->> interval needs to be > 16, and I would expect that the newer versions
->> have fixed that.
->>
->> Since I do not have access to the hardware this is the most conservative
->> approach.
-> 
-> I actually have that device, but I won't have access to it before I
-> return from OSS Japan :/
-> 
->> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
->> ---
->>  drivers/media/usb/uvc/uvc_driver.c | 11 -----------
->>  drivers/media/usb/uvc/uvc_status.c |  7 ++++++-
->>  2 files changed, 6 insertions(+), 12 deletions(-)
->>
->> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
->> index b789bc55e02b..049566a4e5f7 100644
->> --- a/drivers/media/usb/uvc/uvc_driver.c
->> +++ b/drivers/media/usb/uvc/uvc_driver.c
->> @@ -2740,17 +2740,6 @@ static const struct usb_device_id uvc_ids[] = {
->>  	/* The Imaging Source USB CCD cameras */
->>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
->>  					1, 0) },
->> -	/* Bodelin ProScopeHR */
->> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
->> -				| USB_DEVICE_ID_MATCH_DEV_HI
->> -				| USB_DEVICE_ID_MATCH_INT_INFO,
->> -	  .idVendor		= 0x19ab,
->> -	  .idProduct		= 0x1000,
->> -	  .bcdDevice_hi		= 0x0126,
->> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
->> -	  .bInterfaceSubClass	= 1,
->> -	  .bInterfaceProtocol	= 0,
->> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
->>  	/* MSI StarCam 370i */
->>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
->>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->> diff --git a/drivers/media/usb/uvc/uvc_status.c b/drivers/media/usb/uvc/uvc_status.c
->> index 97c939206302..6f8eaecad3dc 100644
->> --- a/drivers/media/usb/uvc/uvc_status.c
->> +++ b/drivers/media/usb/uvc/uvc_status.c
->> @@ -254,6 +254,10 @@ static void uvc_status_complete(struct urb *urb)
->>  
->>  int uvc_status_init(struct uvc_device *dev)
->>  {
->> +	/* Bodelin ProScopeHR */
->> +	static const struct usb_device_id bodelin_proscope = {
->> +		USB_DEVICE_VER(0x19ab, 0x1000, 0, 0x0126)
->> +	};
->>  	struct usb_host_endpoint *ep = dev->int_ep;
->>  	unsigned int pipe;
->>  	int interval;
->> @@ -282,7 +286,8 @@ int uvc_status_init(struct uvc_device *dev)
->>  	 */
->>  	interval = ep->desc.bInterval;
->>  	if (interval > 16 && dev->udev->speed == USB_SPEED_HIGH &&
->> -	    (dev->quirks & UVC_QUIRK_STATUS_INTERVAL))
->> +	    ((dev->quirks & UVC_QUIRK_STATUS_INTERVAL) ||
->> +	      usb_match_one_id(dev->intf, &bodelin_proscope)))
->>  		interval = fls(interval) - 1;
->>  
->>  	usb_fill_int_urb(dev->int_urb, dev->udev, pipe,
-> 
-
+base-commit: 90d6263e867be7089b3d3323bef8d2accd327c77
