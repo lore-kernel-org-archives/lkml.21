@@ -1,112 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030597;
-	b=CAB1XAGhPHp5SQPniEIM2NsDCClaytDTGe4uN9zUhPcdXM0FFW4Z6HYmjcWCgFSzJF+Q
-	 qUVWg0T6q2m0TgTWThC2bBsiMimzNYyFU5mR3uRUVWNzU83C3XZPtOjHHizPwNgdPbP4Z
-	 Qmk1PLsErHE0rmNBq7bPGH1+2QrNDKUdrS6ty00T2JXv0j0Kg4LZfY7EtzDeqQ/dW1IhX
-	 qMQtUzFKC4WyJtCOKjgTldgP40ZFskEvDr7RbVjhsVf8wmLEpaAW7FAAS0lCt/7mjqh1Q
-	 S34BrcKB4GomQlgM2ZgrgPJiaXToVbFMXUMOrvXi7BmaQ+2INT/MtnFRzKBWX18SWmg==
+	t=1796030669;
+	b=JKfb8wJTOVTjdA/GVJ+Gta2+QX9elJ73DFqBJNedYaTbEeStBZY/HuQK26cotjVgHz3h
+	 tZg6YLOMgRfNhyPYDFmZmyJj5OW2HkZESIdoDN3zoODgqOZwtFGq1f403HCtz0+Clarbp
+	 tLu2FJYYxS+j6VRs+YfJYAHPeuqaIHTg09tVuzSeUgi5+V6v7QjcxiVs73/Hln5s4A4yY
+	 IRScQSltaq4Hwi7h9juTGCbhlnO0jnJN+lsqMYMC+igYqcGSfUrnNsCwmOf5EWZRS9peP
+	 t6HUvNBr64foiuuhVcAh/Rdl41HPZl4x2zLB0iZi90gvnGz+uSdgiUHHy/Ikwpw3fHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030597;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=;
-	b=IyRkinU93eSOXIA4vFPKruoLCeTPdSf70RYix/GLU1BVd9aPQi0Ge81tCjteGXA6+Kbr
-	 mreBOUjsm1trzivcrzUy0wiNTGLLZvWfdhdqICSHu1oQSX9GJk8jOEyk6bIQou9EWDoaJ
-	 iP5S7Iw/LGHbz67MdeUEvawwaSIbKQ8aEdXnQIIAHs7FYZsNKSjaJx9ekb3ZbhPQbH4qJ
-	 t145L/OzRbEJ1pRwFG/+YAJSJrgrDMGYmq/yXz4qIxUCys34/C5k8g2D7DgIUjBqdIWWO
-	 E0+6p57tONT138X+WxFksfeQKlQogbGo0qa8wCTy7qwJT2oaxYTzDZWXQ9jwLY/zGrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030669;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CC6OG2JUGE9FfGT2ftbvkZwCgijXRvUsATlzGjAbHio=;
+	b=NS2wbBFFc2fwIvo2VtCgh4c5CWUIypTqRtjRE8DezxHjP1RvKgkU7QvEb7PCwtFTn7ZU
+	 ctRHZv3lwPICaSJuRnyjJurNPy9lEBfQQHDr6vW80zGA/T+r0osp6JKOfcJRcf11I0rGX
+	 pEa6SgPnSRhH5EERrIuKUugGePo3XbB2oWky3V89vhtZkxKuQz0EfIS5bkbBtJNdaKYZl
+	 BS9nAe/6Zgym44QniO2NzXfe26UKjhlbKkjzgspuxsSn4/F68t5KL4ayWdAK9g1COs2aV
+	 Md8mNEJnVje2vuX3vuS9Bz4YfOggSwfv8BiYRlgzemvldWKC3NrLOJwIZ33Qv7Nt/mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FOVLo9Mn;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K69lcbuh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gH26lpJh;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2657B606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2657B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947BB606A31C;
+	Mon, 30 Nov 2026 09:24:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947BB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FOVLo9Mn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K69lcbuh
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GKDR2653296
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:23:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=; b=FOVLo9MnedHluDf1
-	UCEb4ykBGYPzufR9OCHZE7PXh59/wkxFGELa9OEA271rQTSylwvorR20qCzEqAoU
-	Q8ku6SH6TEpIbPzmRNIS5Esk7fY21/Aoi4OnoPNeZ5dv+RIGbKbvbPuIybXFnCBP
-	zYZctDoFSwRw6TsEc6VB+xNT+pXXT40WwpPDySSHWBrhuDQZTlfw29DHwSB7Ll4/
-	3kdj57olLX7JRB0w8t3IKoRnIRIvqnaMjHVERsrV+fOqJTWseGpWqGqXue3HetKI
-	3evM87iGB6A37+0ZoC+n/vtrhTRtLiFDPGp1EzUCJfzmpqEh5ZHbyOYqoO8vf2Qy
-	+Ej3lQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7mnenxaw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:23:16 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f074b87307so69814305ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:23:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796030596; x=1796635396; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=;
-        b=K69lcbuhUhyN9WeBcVv228R7O+44h2NZ46+lapF+tNEP0HJAKmz3Oi/rr/Y25NjeKU
-         EvoIE2LAPFSzyTNL4wW+TAjnW+jT/tgu/H9uuLw5SeXF1kQfEFP0JTSm+K6L0vF8ZyWB
-         2lWpCK+Lo20izLCm+o9WO/rFS6+/5KeT1qaGEvPAFI627PGURIJoL4Ji/WjTfSRPYyrm
-         zRVTqbM7VbqpMsGMP82sWBoJcPSaiVy0lpPJcMHgm6qASKz3SYBis+yDlbuT6KTlRSNe
-         HSl/kVKhno3oEsDFAEXvDMrxSXMiTD4QmV6wyPJysNnUpJKo9tgTMPNyQR4JhzaTIrX6
-         JSaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030596; x=1796635396;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+2vniLuUea1ZIlMpwsLEd2ECCj5POHo1TimUeYroi6A=;
-        b=g5t2zRAxqMbcdAv/AqEaEOT+9IBIpSEWxIM4LEbpTtzfSACsf6UU4Twt2OUln+Q47o
-         puskaxBUQP/iuh5DseSG8v3LOYWibhZkrvL1kajJ7HxLxkJXusjGGRQO0hSIL48rzpd9
-         67b7+MX4OgJOcQaeHSzef2KhbQAb5Dcr8W3KwMbPSHAUR9Ih353CeXGyfAzCH/vr872T
-         olzW79ejU5IyXzoLHnK+R1IMWPqMHzeRpSlix5WJ2jaoRKMiRaY/7l+PSDvjnlnRQPgy
-         yJK0y6Kf7+rx1s3T40JVSzsHXA6ODd3saqxrAMBjiOXmtKT8U/5VMaj7Bq//POnJ/as3
-         +nLg==
-X-Forwarded-Encrypted: i=1; AL+hErHb/u38AVgbzuExURI1BoBrJPaCfXLYrPuJ4wfPGM0+CkiiSyli/edKdQ32yROpMe5EWUMC/T7HVUQxo4o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Aum4QjGcThY2jgy+S8mwQh4rxQ6DhZ4lUR/TmR3RZ9N0AEzCe
-	/mev1fjlSHvAKCO8K6iBRkFmyxcZn4KHHtrc7x2gq4mnaAkYi+eLcHweDgADi1cftrUf6dcNADZ
-	2r4StksIEwG2FLD6ot0gbPXzyjnIckbS+BptF8upPGeqYmSTTFhASm+p3nhe1dvL91gw=
-X-Gm-Gg: AZFdTZdJNVINguqYrR61zBeGiD7mF5A/nEp8ER6Ux2taEDm6lYT7cLigXlIyg602gE8
-	p4pBcFWaDKymEheA8/ga/R+d+87WrFwovuFwe2tt7TXlF1wWOPoa5BWl7E1A2V3YVArV1xPQvTX
-	fR3oaoSFyyvgnJ4WJ5FhFk72mKoLotYF66l9Brulck4HOJMAqzZCiSys0MExrD/YesVgspvKgmx
-	j8sA07hA1ox9sJZ8U6/ekCLKwjumd2zOoyyYquf32HQml/sRQi2m7lUDleu0UsvqCwa86HhzyVY
-	8Rw2f8h44LOGZQ8EzBEq7Ulmf6xmihqmxcBbZrOhY/47nFUoNhgDlzTnIRJO2bzZq+b8MVUQHYm
-	DQObIFwkuogTLN4DPx0iaZFNC6Fa9GhdJnQC9EImuLs9k99jJBcxhUdSKARul8LUfRi2xe75N28
-	UFEA==
-X-Received: by 2002:a17:902:ecca:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f04e5e0119mr289033105ad.55.1796030595457;
-        Mon, 30 Nov 2026 01:23:15 -0800 (PST)
-X-Received: by 2002:a17:902:ecca:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f04e5e0119mr289032735ad.55.1796030594795;
-        Mon, 30 Nov 2026 01:23:14 -0800 (PST)
-Received: from [10.219.56.59] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm5091755ad.36.2026.11.30.01.23.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 01:23:14 -0800 (PST)
-Message-ID: <3dd8cd8f-47de-4fcc-a1a6-fdb6f6c8df7a@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 14:53:03 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gH26lpJh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796030666;
+	bh=QGiukGp7ThVyXf+A2yhpqHTSb37rpmp2nZ8+fv0q1wk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=gH26lpJh7Yb2c1md6yN0/vmXQy5tvlGAxS0lkbof59amI6GGkIRB02DVgByNx2Vut
+	 jDZ+oWD8KXGJ7O0oO1+ljt+cZyvAoblhZnA9TcMU4Ir01gjehRzLk3eVQhCEbMDKBU
+	 IwIU916u3qmVbHfqvDST2Yk8h6sowSYZ/CJ5kpJlev+i77b9S2gZcCGPmkxfipHfGK
+	 TQt6qaOQu477PH4m4DYVZwG+A1Y/GmFE3O0iBB+95vUX0WZ9/Rq+bkhOUbCryAHDvj
+	 CdJIj0KqPzbMxl4oXskMS+TITku1AqAP8tdk22Ks4yJuP+HTt1A6eGrHO/tN4JYS9P
+	 Wyg04jxxGLKUA==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D312F17E0883;
+	Mon, 30 Nov 2026 10:24:25 +0100 (CET)
+Date: Mon, 30 Nov 2026 10:24:18 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich
+ <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, Christian
+ =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Luben Tuikov <luben.tuikov@amd.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ kernel@collabora.com, stable@vger.kernel.org
+Subject: Re: [PATCH] drm/sched: Sanitise wqueue_start/wqueue_stop/is_stopped
+ interleavings
+Message-ID: <20261130102418.68ed62fd@fedora1.home>
+In-Reply-To: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
+References: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,764 +77,238 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 06/25] accel/qda: Add buffer allocation for the DSP
-To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
- <rdunlap@infradead.org>,
-        Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>, dmitry.baryshkov@oss.qualcomm.com,
-        andersson@kernel.org, krzk@kernel.org, rob.clark@oss.qualcomm.com,
-        jgg@ziepe.ca
-Cc: lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com,
-        sandheep@qti.qualcomm.com, Bharath Kumar <bkumar@qti.qualcomm.com>,
-        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
-        dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-        Bharath Kumar <quic_bkumar@quicinc.com>,
-        Chenna Kesava Raju <quic_chennak@quicinc.com>,
-        Ekansh Gupta <ekangupt@qti.qualcomm.com>
-References: <20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com>
- <20261102-v4-v4-6-88f2f24a5f0b@qti.qualcomm.com>
-Content-Language: en-US
-From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-In-Reply-To: <20261102-v4-v4-6-88f2f24a5f0b@qti.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: necWQNF7zSjp5vEovTpOQ3Wy3D41FhiC
-X-Authority-Analysis: v=2.4 cv=Rf8FmFtv c=1 sm=1 tr=0 ts=6b0d4084 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=BpaaVolPKobEZ3kbk74A:9 a=GUof7lxTmRZPXoVE:21
- a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfX8owEyi/h8opp
- 2b1/VjSEGIqBsCdlMAJpcB43Ewe4ZWBZCbhDGeAJRvOpsf+D6Ztm3LwQ1jPP845s1DFUUrQ8ART
- 6+JNUA9iDNnG7jqDOvCWDtjGEowVLTPY235+/Y9hhDYvva1R7g6vXUD/Yqpcl44+kffo7kHOwEV
- Twtv7EadgBkVNJUFXByUBqSWd1sCXlEutH8Vx4j5fyocgtcNRTq3uWC4Sad74MChPLiYecuAVuG
- bfs8hD6vapFAvwQ81YupSO0+14jzmfY0t+Zwvi201C/dXNHpAyQLe0VC1p8eyyGgkEozB42pA0c
- T54KvPPDqEUwvR5MLrNT1ryw5gX7N1cimZcHA0hMNJTGZgdAc05OMYsUvb6NS9KeCjxme1BU6jA
- iLhk6iN/4zVAoMjm35vNGcSuVKaRT4aiALY/zBC4duxG2KbopH/izBPLJI3FxeeeiIkwKE3WqWo
- lHADAl+EcxR2DMrSAZg==
-X-Proofpoint-GUID: necWQNF7zSjp5vEovTpOQ3Wy3D41FhiC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfX+LmtX9d6MrYN
- uXORjlzpeisdiHhvXDq/q5r12MsJitzYlXaJE5OQki88Ikdz8BLU8yXOCrGCBY9J3IHqV+hzhyG
- aH34yMVZjK0lEX36eKLUr36qJFYUffQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
- priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300037
 
-On 02-11-2026 03:51, Ekansh Gupta wrote:
-> Offloading work to the DSP means handing it buffers, and the DSP can
-> only reach memory mapped into one of its context banks. Allocate those
-> buffers as GEM objects so that user space gets the usual handle-based
-> lifetime and the usual mmap path, and so that buffers can later be
-> shared with other drivers through PRIME.
+Hi Nicolas,
+
+On Sat, 28 Nov 2026 09:27:07 +0100
+Nicolas Frattaroli <nicolas.frattaroli@collabora.com> wrote:
+
+> drm_sched_wqueue_stop() will WRITE_ONCE 1 to the sched's pause_submit
+> member. This member is checked (with READ_ONCE) in every
+> drm_sched_run_job_queue() and drm_sched_run_free_queue() invocation,
+> which is how the two work items drm_sched_wqueue_stop() cancels would
+> usually get re-armed.
 > 
-> Buffers are allocated with dma_alloc_coherent() from the context bank
-> the session owns, which is assigned on the session's first allocation.
-> Coherent memory avoids explicit cache maintenance on every invocation,
-> at the cost of uncached CPU access.
+> However, this is of little consequence on SMP systems, where the effect
+> of WRITE_ONCE is not guaranteed to be ordered with READ_ONCE calls on
+> other CPUs. As a consequence, during drm_sched_fini(), a work item may
+> become re-armed after its call to drm_sched_wqueue_stop(), and run into
+> a sched->sched_rq that is now NULL, dereferencing a NULL pointer.
 > 
-> The DSP does not take a context bank identifier alongside an address.
-> It derives the context bank from the upper bits of the address itself,
-> so the stream ID of the bank is folded into every address handed to it,
-> at a bit position that differs between SoCs. The DMA API must never see
-> those bits, so they are stripped again before each free and mmap. This
-> is also why the context bank devices are given a DMA mask covering only
-> the lower bits: the allocator must not hand back an address that would
-> overlap the stream ID field.
+> To fix this, add a pause_lock mutex which prevents queue starts and
+> stops from interleaving. This lock also guarantees that the wqueue
+> remains stopped during the drm_sched_fini() teardown.
 > 
-> Add DRM_IOCTL_QDA_GEM_CREATE to allocate a buffer and
-> DRM_IOCTL_QDA_GEM_MMAP_OFFSET to find the offset to mmap() it at.
-> Nothing passes these buffers to the DSP yet; that comes with the
-> invocation path.
+> Additionally, use disable_work_sync during wqueue stopping to ensure
+> that no previously stopped work item can be re-queued during the process
+> of stopping the wqueue. work_tdr in drm_sched_fini() is also disabled
+> rather than cancelled, so that no stray work timeouts can trigger
+> anything of concern during teardown.
 > 
-> Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+> Finally, use the smp stores/loads to set and read the pause_submit
+> member, so that drm_sched_is_stopped() will observe the results of a
+> start or stop operation in a properly ordered fashion, so that drivers
+> which use this function don't need to worry about unexpected
+> interleavings.
+> 
+> The drm_sched_run_job_queue() and drm_sched_run_free_queue() functions
+> consequently no longer need the (racey) drm_sched_is_stopped() check, as
+> the work disabling achieves this in an atomic manner immune to TOCTOU
+> bugs.
+> 
+> Fixes: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 > ---
->  drivers/accel/qda/Makefile             |   2 +
->  drivers/accel/qda/qda_cb.c             |  14 ++++-
->  drivers/accel/qda/qda_drv.c            |   4 +-
->  drivers/accel/qda/qda_gem.c            | 108 +++++++++++++++++++++++++++++++++
->  drivers/accel/qda/qda_gem.h            |  44 ++++++++++++++
->  drivers/accel/qda/qda_ioctl.c          |  45 ++++++++++++++
->  drivers/accel/qda/qda_ioctl.h          |   2 +
->  drivers/accel/qda/qda_memory_dma.c     |  72 ++++++++++++++++++++++
->  drivers/accel/qda/qda_memory_dma.h     |  20 ++++++
->  drivers/accel/qda/qda_memory_manager.c |  37 +++++++++++
->  drivers/accel/qda/qda_memory_manager.h |   8 +++
->  drivers/accel/qda/qda_soc.c            |   2 +
->  drivers/accel/qda/qda_soc.h            |  28 +++++++++
->  include/uapi/drm/qda_accel.h           |  38 +++++++++++-
->  14 files changed, 420 insertions(+), 4 deletions(-)
+> We've been told of a NULL pointer deref stack trace in
+> drm_sched_run_job_work() on systems running panthor during teardown of a
+> GPU context. The affected customer reported that by disabling the work
+> items in drm_sched_fini(), rather than cancelling them through
+> drm_sched_wqueue_stop(), the crash would go away. The reason was that a
+> job could persist beyond the wqueue_stop, since they can be re-armed by
+> one of the other work items being processed on a different CPU.
 > 
-> diff --git a/drivers/accel/qda/Makefile b/drivers/accel/qda/Makefile
-> index 402e7dbebbf0..2d3bcc3050eb 100644
-> --- a/drivers/accel/qda/Makefile
-> +++ b/drivers/accel/qda/Makefile
-> @@ -8,7 +8,9 @@ obj-$(CONFIG_DRM_ACCEL_QDA)	:= qda.o
->  qda-y := \
->  	qda_cb.o \
->  	qda_drv.o \
-> +	qda_gem.o \
->  	qda_ioctl.o \
-> +	qda_memory_dma.o \
->  	qda_memory_manager.o \
->  	qda_rpmsg.o \
->  	qda_soc.o
-> diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
-> index 6f1cff1133f9..033d1502282a 100644
-> --- a/drivers/accel/qda/qda_cb.c
-> +++ b/drivers/accel/qda/qda_cb.c
-> @@ -10,7 +10,7 @@
->  #include "qda_memory_manager.h"
->  #include "qda_soc.h"
->  
-> -static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev)
-> +static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev, u32 sid)
->  {
->  	struct qda_iommu_device *iommu_dev;
->  	int ret;
-> @@ -21,6 +21,7 @@ static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev)
->  
->  	iommu_dev->dev = cb_dev;
->  	iommu_dev->qdev = qdev;
-> +	iommu_dev->sid = sid;
->  
->  	ret = qda_memory_manager_register_device(qdev->iommu_mgr, iommu_dev);
->  	if (ret) {
-> @@ -50,8 +51,17 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
->  	struct qda_cb_dev *entry;
->  	struct platform_device *pdev;
->  	u32 dma_bits;
-> +	u32 sid = 0;
->  	int ret;
->  
-> +	/*
-> +	 * The stream ID identifies the context bank to the DSP. A node without
-> +	 * one is accepted so that buffers can still be allocated from it, but
-> +	 * the DSP will then see every such bank as stream ID 0.
-> +	 */
-> +	if (of_property_read_u32(cb_node, "reg", &sid))
-> +		drm_info(&qdev->drm_dev, "No stream ID in %pOFn, using 0\n", cb_node);
-> +
->  	pdev = of_platform_device_create(cb_node, NULL, qdev->dev);
->  	if (!pdev) {
->  		drm_err(&qdev->drm_dev, "Failed to create CB device for %pOFn\n", cb_node);
-> @@ -66,7 +76,7 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
->  		goto err_destroy;
->  	}
->  
-> -	ret = qda_cb_setup_device(qdev, &pdev->dev);
-> +	ret = qda_cb_setup_device(qdev, &pdev->dev, sid);
->  	if (ret)
->  		goto err_destroy;
->  
-> diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-> index e722135238f3..37019ff38ecb 100644
-> --- a/drivers/accel/qda/qda_drv.c
-> +++ b/drivers/accel/qda/qda_drv.c
-> @@ -58,10 +58,12 @@ DEFINE_DRM_ACCEL_FOPS(qda_accel_fops);
->  
->  static const struct drm_ioctl_desc qda_ioctls[] = {
->  	DRM_IOCTL_DEF_DRV(QDA_QUERY, qda_ioctl_query, 0),
-> +	DRM_IOCTL_DEF_DRV(QDA_GEM_CREATE, qda_ioctl_gem_create, 0),
-> +	DRM_IOCTL_DEF_DRV(QDA_GEM_MMAP_OFFSET, qda_ioctl_gem_mmap_offset, 0),
->  };
->  
->  static const struct drm_driver qda_drm_driver = {
-> -	.driver_features = DRIVER_COMPUTE_ACCEL,
-> +	.driver_features = DRIVER_GEM | DRIVER_COMPUTE_ACCEL,
->  	.fops = &qda_accel_fops,
->  	.open = qda_open,
->  	.postclose = qda_postclose,
-> diff --git a/drivers/accel/qda/qda_gem.c b/drivers/accel/qda/qda_gem.c
-> new file mode 100644
-> index 000000000000..864bac914e48
-> --- /dev/null
-> +++ b/drivers/accel/qda/qda_gem.c
-> @@ -0,0 +1,108 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> +#include <linux/dma-mapping.h>
-> +#include <linux/slab.h>
-> +#include <drm/drm_gem.h>
-> +#include "qda_drv.h"
-> +#include "qda_gem.h"
-> +#include "qda_memory_dma.h"
-> +#include "qda_memory_manager.h"
-> +
-> +static void qda_gem_free_object(struct drm_gem_object *gem_obj)
-> +{
-> +	struct qda_gem_obj *qda_gem_obj = to_qda_gem_obj(gem_obj);
-> +
-> +	if (qda_gem_obj->virt)
-> +		qda_memory_manager_free(qda_gem_obj);
-> +
-> +	drm_gem_object_release(gem_obj);
-> +	kfree(qda_gem_obj);
-> +}
-> +
-> +static int qda_gem_mmap_obj(struct drm_gem_object *gem_obj, struct vm_area_struct *vma)
-> +{
-> +	struct qda_gem_obj *qda_gem_obj = to_qda_gem_obj(gem_obj);
-> +	int ret;
-> +
-> +	/* The fake offset only identifies the object, it does not index into it */
-> +	vma->vm_pgoff = 0;
-> +
-> +	ret = qda_dma_mmap(qda_gem_obj, vma);
-> +	if (ret)
-> +		return ret;
-> +
-> +	vm_flags_set(vma, VM_DONTEXPAND | VM_DONTDUMP);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct drm_gem_object_funcs qda_gem_object_funcs = {
-> +	.free = qda_gem_free_object,
-> +	.mmap = qda_gem_mmap_obj,
-> +};
-> +
-> +/**
-> + * qda_gem_create_object() - Allocate a buffer the DSP can access
-> + * @drm_dev: DRM device
-> + * @iommu_mgr: Memory manager to allocate from
-> + * @size: Requested size in bytes
-> + * @session: Session the buffer belongs to
-> + *
-> + * Return: The new GEM object on success, ERR_PTR on failure
-> + */
-> +struct drm_gem_object *qda_gem_create_object(struct drm_device *drm_dev,
-> +					     struct qda_memory_manager *iommu_mgr,
-> +					     size_t size, struct qda_session *session)
-> +{
-> +	struct qda_gem_obj *qda_gem_obj;
-> +	size_t aligned_size;
-> +	int ret;
-> +
-> +	aligned_size = PAGE_ALIGN(size);
-> +	if (!aligned_size)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	qda_gem_obj = kzalloc_obj(*qda_gem_obj);
-> +	if (!qda_gem_obj)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	ret = drm_gem_object_init(drm_dev, &qda_gem_obj->base, aligned_size);
-> +	if (ret) {
-> +		kfree(qda_gem_obj);
-> +		return ERR_PTR(ret);
-> +	}
-> +
-> +	qda_gem_obj->base.funcs = &qda_gem_object_funcs;
-> +	qda_gem_obj->size = aligned_size;
-> +
-> +	ret = qda_memory_manager_alloc(iommu_mgr, qda_gem_obj, session);
-> +	if (ret) {
-> +		drm_gem_object_release(&qda_gem_obj->base);
-> +		kfree(qda_gem_obj);
-> +		return ERR_PTR(ret);
-> +	}
-> +
-> +	return &qda_gem_obj->base;
-> +}
-> +
-> +/**
-> + * qda_gem_create_handle() - Give user space a handle to a GEM object
-> + * @file_priv: DRM file to install the handle in
-> + * @gem_obj: Object to install
-> + * @handle: Returned handle
-> + *
-> + * Consumes the caller's reference on @gem_obj: the handle holds one of its
-> + * own, so on success the object stays alive until user space closes it, and
-> + * on failure it is destroyed here.
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_gem_create_handle(struct drm_file *file_priv, struct drm_gem_object *gem_obj, u32 *handle)
-> +{
-> +	int ret;
-> +
-> +	ret = drm_gem_handle_create(file_priv, gem_obj, handle);
-> +	drm_gem_object_put(gem_obj);
-> +
-> +	return ret;
-> +}
-> diff --git a/drivers/accel/qda/qda_gem.h b/drivers/accel/qda/qda_gem.h
-> new file mode 100644
-> index 000000000000..af3b9dfc7509
-> --- /dev/null
-> +++ b/drivers/accel/qda/qda_gem.h
-> @@ -0,0 +1,44 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +#ifndef __QDA_GEM_H__
-> +#define __QDA_GEM_H__
-> +
-> +#include <linux/dma-mapping.h>
-> +#include <drm/drm_device.h>
-> +#include <drm/drm_file.h>
-> +#include <drm/drm_gem.h>
-> +
-> +struct qda_iommu_device;
-> +struct qda_memory_manager;
-> +struct qda_session;
-> +
-> +/**
-> + * struct qda_gem_obj - A buffer the DSP can access
-> + */
-> +struct qda_gem_obj {
-> +	/** @base: DRM GEM object base; must be first member */
-> +	struct drm_gem_object base;
-> +	/** @iommu_dev: Context bank this buffer is mapped into */
-> +	struct qda_iommu_device *iommu_dev;
-> +	/** @virt: Kernel virtual address of the buffer */
-> +	void *virt;
-> +	/** @dma_addr: Address of the buffer as the DSP sees it */
-> +	dma_addr_t dma_addr;
-> +	/** @size: Size of the buffer in bytes */
-> +	size_t size;
-> +};
-> +
-> +/**
-> + * to_qda_gem_obj - Cast a drm_gem_object pointer to qda_gem_obj
-> + * @gem_obj: Pointer to the embedded drm_gem_object
-> + */
-> +#define to_qda_gem_obj(gem_obj) container_of(gem_obj, struct qda_gem_obj, base)
-> +
-> +struct drm_gem_object *qda_gem_create_object(struct drm_device *drm_dev,
-> +					     struct qda_memory_manager *iommu_mgr,
-> +					     size_t size, struct qda_session *session);
-> +int qda_gem_create_handle(struct drm_file *file_priv, struct drm_gem_object *gem_obj, u32 *handle);
-> +
-> +#endif /* __QDA_GEM_H__ */
-> diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-> index 380c2526d9d2..b11743ab791e 100644
-> --- a/drivers/accel/qda/qda_ioctl.c
-> +++ b/drivers/accel/qda/qda_ioctl.c
-> @@ -3,8 +3,10 @@
->  #include <linux/string.h>
->  #include <drm/drm_device.h>
->  #include <drm/drm_file.h>
-> +#include <drm/drm_gem.h>
->  #include <drm/qda_accel.h>
->  #include "qda_drv.h"
-> +#include "qda_gem.h"
->  #include "qda_ioctl.h"
->  
->  /**
-> @@ -28,3 +30,46 @@ int qda_ioctl_query(struct drm_device *dev, void *data, struct drm_file *file_pr
->  		return -EINVAL;
->  	}
->  }
-> +
-> +/**
-> + * qda_ioctl_gem_create() - Allocate a buffer the DSP can access
-> + * @dev: DRM device structure
-> + * @data: User-space data (struct drm_qda_gem_create)
-> + * @file_priv: DRM file private data
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_file *file_priv)
-> +{
-> +	struct qda_dev *qdev = qda_dev_from_drm(dev);
-> +	struct drm_qda_gem_create *args = data;
-> +	struct drm_gem_object *gem_obj;
-> +
-> +	if (args->pad)
-> +		return -EINVAL;
-> +
-> +	gem_obj = qda_gem_create_object(dev, qdev->iommu_mgr, args->size,
-> +					file_priv->driver_priv);
-> +	if (IS_ERR(gem_obj))
-> +		return PTR_ERR(gem_obj);
-> +
-> +	return qda_gem_create_handle(file_priv, gem_obj, &args->handle);
-> +}
-> +
-> +/**
-> + * qda_ioctl_gem_mmap_offset() - Get the mmap offset of a buffer
-> + * @dev: DRM device structure
-> + * @data: User-space data (struct drm_qda_gem_mmap_offset)
-> + * @file_priv: DRM file private data
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_file *file_priv)
-> +{
-> +	struct drm_qda_gem_mmap_offset *args = data;
-> +
-> +	if (args->pad)
-> +		return -EINVAL;
-> +
-> +	return drm_gem_dumb_map_offset(file_priv, dev, args->handle, &args->offset);
-> +}
-> diff --git a/drivers/accel/qda/qda_ioctl.h b/drivers/accel/qda/qda_ioctl.h
-> index b8fd536a111f..d1cbbfb6d965 100644
-> --- a/drivers/accel/qda/qda_ioctl.h
-> +++ b/drivers/accel/qda/qda_ioctl.h
-> @@ -9,5 +9,7 @@
->  #include "qda_drv.h"
->  
->  int qda_ioctl_query(struct drm_device *dev, void *data, struct drm_file *file_priv);
-> +int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_file *file_priv);
-> +int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_file *file_priv);
->  
->  #endif /* __QDA_IOCTL_H__ */
-> diff --git a/drivers/accel/qda/qda_memory_dma.c b/drivers/accel/qda/qda_memory_dma.c
-> new file mode 100644
-> index 000000000000..0f4715a55b9d
-> --- /dev/null
-> +++ b/drivers/accel/qda/qda_memory_dma.c
-> @@ -0,0 +1,72 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> +#include <linux/dma-mapping.h>
-> +#include "qda_drv.h"
-> +#include "qda_gem.h"
-> +#include "qda_memory_dma.h"
-> +#include "qda_memory_manager.h"
-> +#include "qda_soc.h"
-> +
-> +/*
-> + * The DSP identifies the context bank a buffer belongs to from the upper bits
-> + * of its address, so the stream ID is folded into every address handed to it.
-> + * The DMA API only ever sees the plain address, which is why the context bank
-> + * devices are created with a mask that covers just those lower bits.
-> + */
-> +static dma_addr_t qda_gem_dma_addr(struct qda_gem_obj *gem_obj)
-> +{
-> +	return qda_soc_dma_addr(gem_obj->iommu_dev->qdev->soc_data, gem_obj->dma_addr);
-> +}
-> +
-> +/**
-> + * qda_dma_alloc() - Allocate a buffer from a context bank
-> + * @iommu_dev: Context bank to allocate from
-> + * @gem_obj: GEM object to back with the allocation
-> + * @size: Size to allocate in bytes
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_dma_alloc(struct qda_iommu_device *iommu_dev,
-> +		  struct qda_gem_obj *gem_obj, size_t size)
-> +{
-> +	dma_addr_t dma_addr;
-> +	void *virt;
-> +
-> +	virt = dma_alloc_coherent(iommu_dev->dev, size, &dma_addr, GFP_KERNEL);
-> +	if (!virt)
-> +		return -ENOMEM;
-> +
-> +	gem_obj->virt = virt;
-> +	gem_obj->dma_addr = dma_addr +
-> +			    qda_soc_sid_offset(iommu_dev->qdev->soc_data, iommu_dev->sid);
-> +	gem_obj->iommu_dev = iommu_dev;
-> +
-> +	return 0;
-> +}
-
-Our security review flagged that gem_obj->iommu_dev, which
-qda_dma_alloc() stores here, has no lifetime link to either the
-qda_iommu_device or its dev.
-
-1. iommu_dev->dev is the platform device created in patch 3. On rpmsg
-removal, qda_cb_unpopulate() calls of_platform_device_destroy() and
-frees it, while iommu_dev stays alive for any open session. A later
-close of the file runs qda_session_release() and drm_gem_object_put() on
-the pooled buffers, then qda_dma_free(). That passes the freed
-iommu_dev->dev to dma_free_coherent().
-2. If the session is released first, qda_memory_manager_release_device()
-drops the last reference and frees iommu_dev, but a GEM object (for
-example one exported as a DMA-BUF whose fd outlives the file) still
-holds a dangling gem_obj->iommu_dev. Closing that fd then dereferences
-freed memory in qda_dma_free(). The same problem applies to
-qda_dma_mmap() and qda_dma_get_sgtable().
-
-> +
-> +/**
-> + * qda_dma_free() - Release a buffer back to its context bank
-> + * @gem_obj: GEM object to free
-> + */
-> +void qda_dma_free(struct qda_gem_obj *gem_obj)
-> +{
-> +	dma_free_coherent(gem_obj->iommu_dev->dev, gem_obj->size,
-> +			  gem_obj->virt, qda_gem_dma_addr(gem_obj));
-> +
-> +	gem_obj->virt = NULL;
-> +	gem_obj->dma_addr = 0;
-> +	gem_obj->iommu_dev = NULL;
-> +}
-> +
-> +/**
-> + * qda_dma_mmap() - Map a buffer into user space
-> + * @gem_obj: GEM object to map
-> + * @vma: Virtual memory area to map into
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_dma_mmap(struct qda_gem_obj *gem_obj, struct vm_area_struct *vma)
-> +{
-> +	return dma_mmap_coherent(gem_obj->iommu_dev->dev, vma, gem_obj->virt,
-> +				 qda_gem_dma_addr(gem_obj), gem_obj->size);
-> +}
-> diff --git a/drivers/accel/qda/qda_memory_dma.h b/drivers/accel/qda/qda_memory_dma.h
-> new file mode 100644
-> index 000000000000..f4d76b806df6
-> --- /dev/null
-> +++ b/drivers/accel/qda/qda_memory_dma.h
-> @@ -0,0 +1,20 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#ifndef __QDA_MEMORY_DMA_H__
-> +#define __QDA_MEMORY_DMA_H__
-> +
-> +#include <linux/mm_types.h>
-> +#include <linux/types.h>
-> +
-> +struct qda_gem_obj;
-> +struct qda_iommu_device;
-> +
-> +int qda_dma_alloc(struct qda_iommu_device *iommu_dev,
-> +		  struct qda_gem_obj *gem_obj, size_t size);
-> +void qda_dma_free(struct qda_gem_obj *gem_obj);
-> +int qda_dma_mmap(struct qda_gem_obj *gem_obj, struct vm_area_struct *vma);
-> +
-> +#endif /* __QDA_MEMORY_DMA_H__ */
-> diff --git a/drivers/accel/qda/qda_memory_manager.c b/drivers/accel/qda/qda_memory_manager.c
-> index 87e8d3485e81..ccab85c17203 100644
-> --- a/drivers/accel/qda/qda_memory_manager.c
-> +++ b/drivers/accel/qda/qda_memory_manager.c
-> @@ -5,6 +5,8 @@
->  #include <linux/spinlock.h>
->  #include <drm/drm_print.h>
->  #include "qda_drv.h"
-> +#include "qda_gem.h"
-> +#include "qda_memory_dma.h"
->  #include "qda_memory_manager.h"
->  
->  static void iommu_device_free(struct kref *ref)
-> @@ -86,6 +88,41 @@ void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev)
->  	kref_put(&iommu_dev->ref, iommu_device_free);
->  }
->  
-> +/**
-> + * qda_memory_manager_alloc() - Allocate a buffer for a session
-> + * @mem_mgr: Memory manager of the device
-> + * @gem_obj: GEM object to back with the allocation
-> + * @session: Session the buffer belongs to
-> + *
-> + * Allocates from the context bank the session owns, assigning it one on its
-> + * first allocation.
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_memory_manager_alloc(struct qda_memory_manager *mem_mgr, struct qda_gem_obj *gem_obj,
-> +			     struct qda_session *session)
-> +{
-> +	int ret;
-> +
-> +	ret = qda_memory_manager_assign_device(mem_mgr, session);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return qda_dma_alloc(session->assigned_iommu_dev, gem_obj, gem_obj->size);
-> +}
-> +
-> +/**
-> + * qda_memory_manager_free() - Release a buffer
-> + * @gem_obj: GEM object to free
-> + *
-> + * The buffer remembers the context bank it was allocated from, so no
-> + * memory manager is needed here.
-> + */
-> +void qda_memory_manager_free(struct qda_gem_obj *gem_obj)
-> +{
-> +	qda_dma_free(gem_obj);
-> +}
-> +
->  /**
->   * qda_memory_manager_register_device() - Add a context bank to the registry
->   * @mem_mgr: Memory manager of the device
-> diff --git a/drivers/accel/qda/qda_memory_manager.h b/drivers/accel/qda/qda_memory_manager.h
-> index 13354158674b..d2ca6682d58b 100644
-> --- a/drivers/accel/qda/qda_memory_manager.h
-> +++ b/drivers/accel/qda/qda_memory_manager.h
-> @@ -13,6 +13,7 @@
->  #include <linux/types.h>
->  
->  struct qda_dev;
-> +struct qda_gem_obj;
->  struct qda_session;
->  
->  /**
-> @@ -31,6 +32,8 @@ struct qda_iommu_device {
->  	struct device *dev;
->  	/** @qdev: Back-pointer to the parent QDA device */
->  	struct qda_dev *qdev;
-> +	/** @sid: Stream ID the DSP identifies this context bank by */
-> +	u32 sid;
->  	/** @assigned_session: Session owning this device, or NULL if free */
->  	struct qda_session *assigned_session;
->  	/** @ref: Reference count controlling when the object is freed */
-> @@ -66,4 +69,9 @@ int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
->  				     struct qda_session *session);
->  void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev);
->  
-> +int qda_memory_manager_alloc(struct qda_memory_manager *mem_mgr,
-> +			     struct qda_gem_obj *gem_obj,
-> +			     struct qda_session *session);
-> +void qda_memory_manager_free(struct qda_gem_obj *gem_obj);
-> +
->  #endif /* __QDA_MEMORY_MANAGER_H__ */
-> diff --git a/drivers/accel/qda/qda_soc.c b/drivers/accel/qda/qda_soc.c
-> index 323b620b8adb..fb316b74103d 100644
-> --- a/drivers/accel/qda/qda_soc.c
-> +++ b/drivers/accel/qda/qda_soc.c
-> @@ -5,11 +5,13 @@
->  #include "qda_soc.h"
->  
->  const struct qda_soc_data kaanapali_soc_data = {
-> +	.sid_pos = 56,
->  	.dma_addr_bits_cdsp = 34,
->  	.dma_addr_bits_default = 32,
->  };
->  
->  const struct qda_soc_data default_soc_data = {
-> +	.sid_pos = 32,
->  	.dma_addr_bits_cdsp = 32,
->  	.dma_addr_bits_default = 32,
->  };
-> diff --git a/drivers/accel/qda/qda_soc.h b/drivers/accel/qda/qda_soc.h
-> index b052964f11ae..fb5b786d0928 100644
-> --- a/drivers/accel/qda/qda_soc.h
-> +++ b/drivers/accel/qda/qda_soc.h
-> @@ -6,6 +6,8 @@
->  #ifndef __QDA_SOC_H__
->  #define __QDA_SOC_H__
->  
-> +#include <linux/bits.h>
-> +#include <linux/dma-mapping.h>
->  #include <linux/types.h>
->  
->  struct qda_dev;
-> @@ -16,6 +18,8 @@ struct qda_dev;
->   * Selected by OF match on the fastrpc node; see qda_rpmsg.c.
+> Upon looking at the code I realised that drm_sched_wqueue_stop() was
+> actually broken in several subtle ways that go beyond just changing
+> which function of the workqueue APIs should be used.
+> 
+> While I was tempted to get rid of drm_sched_is_stopped(), several
+> drivers do use it. I think it's a potential TOCTOU footgun unless the
+> driver itself makes sure that no start/stop is issued between the check
+> and the code that is subsequently run to act on its result. But now it's
+> at least sequentially consistent as well.
+> ---
+>  drivers/gpu/drm/scheduler/sched_main.c | 52 +++++++++++++++++++++++++++-------
+>  include/drm/gpu_scheduler.h            |  1 +
+>  2 files changed, 42 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+> index 99252674e266..4662f024ad88 100644
+> --- a/drivers/gpu/drm/scheduler/sched_main.c
+> +++ b/drivers/gpu/drm/scheduler/sched_main.c
+> @@ -138,8 +138,7 @@ bool drm_sched_can_queue(struct drm_gpu_scheduler *sched,
 >   */
->  struct qda_soc_data {
-> +	/** @sid_pos: Bit position of the stream ID in DSP-visible addresses */
-> +	u32 sid_pos;
->  	/** @dma_addr_bits_cdsp: DMA address width of CDSP context banks */
->  	u32 dma_addr_bits_cdsp;
->  	/** @dma_addr_bits_default: DMA address width of all other context banks */
-> @@ -27,4 +31,28 @@ extern const struct qda_soc_data default_soc_data;
->  
->  u32 qda_soc_dma_addr_bits(const struct qda_dev *qdev);
->  
-> +/**
-> + * qda_soc_sid_offset() - Stream ID bits to fold into a DSP-visible address
-> + * @soc_data: SoC parameters of the device
-> + * @sid: Stream ID of the context bank
-> + *
-> + * Return: @sid shifted to its SoC-specific position
-> + */
-> +static inline u64 qda_soc_sid_offset(const struct qda_soc_data *soc_data, u32 sid)
-> +{
-> +	return (u64)sid << soc_data->sid_pos;
-> +}
-> +
-> +/**
-> + * qda_soc_dma_addr() - Recover the DMA API address from a DSP-visible address
-> + * @soc_data: SoC parameters of the device
-> + * @iova: Address with the stream ID folded in
-> + *
-> + * Return: @iova with the stream ID bits cleared
-> + */
-> +static inline dma_addr_t qda_soc_dma_addr(const struct qda_soc_data *soc_data, u64 iova)
-> +{
-> +	return iova & GENMASK_ULL(soc_data->sid_pos - 1, 0);
-> +}
-> +
->  #endif /* __QDA_SOC_H__ */
-> diff --git a/include/uapi/drm/qda_accel.h b/include/uapi/drm/qda_accel.h
-> index b9dc4787bd42..8e64480cdd82 100644
-> --- a/include/uapi/drm/qda_accel.h
-> +++ b/include/uapi/drm/qda_accel.h
-> @@ -12,10 +12,16 @@
->  extern "C" {
->  #endif
->  
-> -#define DRM_QDA_QUERY		0x00
-> +#define DRM_QDA_QUERY			0x00
-> +#define DRM_QDA_GEM_CREATE		0x01
-> +#define DRM_QDA_GEM_MMAP_OFFSET		0x02
->  
->  #define DRM_IOCTL_QDA_QUERY		DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_QUERY, \
->  					 struct drm_qda_query)
-> +#define DRM_IOCTL_QDA_GEM_CREATE	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_GEM_CREATE, \
-> +					 struct drm_qda_gem_create)
-> +#define DRM_IOCTL_QDA_GEM_MMAP_OFFSET	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_GEM_MMAP_OFFSET, \
-> +					 struct drm_qda_gem_mmap_offset)
->  
->  /* Query type definitions for drm_qda_query */
->  #define QDA_QUERY_DSP_NAME		1
-> @@ -34,6 +40,36 @@ struct drm_qda_query {
->  	__u8 dsp_name[16];
->  };
->  
-> +/**
-> + * struct drm_qda_gem_create - Buffer allocation parameters
-> + * @size: Size of the buffer to allocate in bytes (input)
-> + * @handle: Handle of the new buffer (output)
-> + * @pad: Must be zero
-> + *
-> + * Allocates a buffer the DSP can access and returns a handle to it. The
-> + * handle identifies the buffer in later ioctls, and the buffer is released
-> + * when the last handle to it is closed.
-> + */
-> +struct drm_qda_gem_create {
-> +	__u64 size;
-> +	__u32 handle;
-> +	__u32 pad;
-> +};
-> +
-> +/**
-> + * struct drm_qda_gem_mmap_offset - Buffer mmap offset query
-> + * @offset: Offset to pass to mmap() (output)
-> + * @handle: Handle of the buffer (input)
-> + * @pad: Must be zero
-> + *
-> + * Returns the offset at which a buffer can be mmap()ed on the accel node.
-> + */
-> +struct drm_qda_gem_mmap_offset {
-> +	__u64 offset;
-> +	__u32 handle;
-> +	__u32 pad;
-> +};
-> +
->  #if defined(__cplusplus)
+>  static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
+>  {
+> -	if (!drm_sched_is_stopped(sched))
+> -		queue_work(sched->submit_wq, &sched->work_run_job);
+> +	queue_work(sched->submit_wq, &sched->work_run_job);
 >  }
->  #endif
-> 
+>  
+>  /**
+> @@ -148,8 +147,7 @@ static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
+>   */
+>  static void drm_sched_run_free_queue(struct drm_gpu_scheduler *sched)
+>  {
+> -	if (!drm_sched_is_stopped(sched))
+> -		queue_work(sched->submit_wq, &sched->work_free_job);
+> +	queue_work(sched->submit_wq, &sched->work_free_job);
+>  }
+>  
+>  /**
+> @@ -1153,6 +1151,7 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
+>  	init_waitqueue_head(&sched->job_scheduled);
+>  	INIT_LIST_HEAD(&sched->pending_list);
+>  	spin_lock_init(&sched->job_list_lock);
+> +	mutex_init(&sched->pause_lock);
+>  	atomic_set(&sched->credit_count, 0);
+>  	INIT_DELAYED_WORK(&sched->work_tdr, drm_sched_job_timedout);
+>  	INIT_WORK(&sched->work_run_job, drm_sched_run_job_work);
+> @@ -1190,6 +1189,20 @@ static void drm_sched_cancel_remaining_jobs(struct drm_gpu_scheduler *sched)
+>  	}
+>  }
+>  
+> +static void drm_sched_wqueue_stop_locked(struct drm_gpu_scheduler *sched)
+> +{
+> +	lockdep_assert_held(&sched->pause_lock);
+> +
 
+	/* Queue is already stopped, bail out so we don't mess up with
+	 * the disable_cnt on the work items.
+	 */
+	if (sched->pause_submit)
+		return;
+
+See below for more details as to why I think it'd be preferable to do
+that here.
+
+> +	disable_work_sync(&sched->work_run_job);
+> +	disable_work_sync(&sched->work_free_job);
+> +
+> +	/*
+> +	 * Anything that observes pause_submit will also want to see the effects
+> +	 * of any of the previous memory operations.
+> +	 */
+> +	smp_store_release(&sched->pause_submit, true);
+
+This feels clunky given the newly introduced lock is taken in the
+stop/start helpers. I get that drm_sched_is_stopped() is the reason you
+have to enforce ordering with smp_store_release(), but mixing a lock
+for write accesses and lockless mechanism for read accesses feels odd.
+
+> +}
+> +
+>  /**
+>   * drm_sched_fini - Destroy a gpu scheduler
+>   *
+> @@ -1212,13 +1225,15 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
+>  {
+>  	int i;
+>  
+> -	drm_sched_wqueue_stop(sched);
+> +	/* Guarantee queue is paused for the entirety of the teardown */
+> +	guard(mutex)(&sched->pause_lock);
+> +	drm_sched_wqueue_stop_locked(sched);
+>  
+>  	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
+>  	wake_up_all(&sched->job_scheduled);
+>  
+>  	/* Confirm no work left behind accessing device structures */
+> -	cancel_delayed_work_sync(&sched->work_tdr);
+> +	disable_delayed_work_sync(&sched->work_tdr);
+>  
+>  	/* Avoid memory leaks if supported by the driver. */
+>  	if (sched->ops->cancel_job)
+> @@ -1303,9 +1318,9 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
+>   */
+>  void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
+>  {
+> -	WRITE_ONCE(sched->pause_submit, true);
+> -	cancel_work_sync(&sched->work_run_job);
+> -	cancel_work_sync(&sched->work_free_job);
+> +	guard(mutex)(&sched->pause_lock);
+> +
+> +	drm_sched_wqueue_stop_locked(sched);
+>  }
+>  EXPORT_SYMBOL(drm_sched_wqueue_stop);
+>  
+> @@ -1320,9 +1335,19 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
+>   */
+>  void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
+>  {
+> -	WRITE_ONCE(sched->pause_submit, false);
+> +	guard(mutex)(&sched->pause_lock);
+> +
+
+Similarly, I'd add:
+
+	if (!sched->pause_submit)
+		return;
+
+> +	enable_work(&sched->work_run_job);
+> +	enable_work(&sched->work_free_job);
+> +
+>  	queue_work(sched->submit_wq, &sched->work_run_job);
+>  	queue_work(sched->submit_wq, &sched->work_free_job);
+> +
+> +	/*
+> +	 * Anything that observes pause_submit will also want to see the effects
+> +	 * of any of the previous memory operations.
+> +	 */
+> +	smp_store_release(&sched->pause_submit, false);
+>  }
+>  EXPORT_SYMBOL(drm_sched_wqueue_start);
+>  
+> @@ -1334,7 +1359,12 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
+>   */
+>  bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
+>  {
+> -	return READ_ONCE(sched->pause_submit);
+> +	/*
+> +	 * Ensure drm_sched_wqueue_{stop,start}() && drm_sched_is_stopped()
+> +	 * gives a consistent view to any observer that ensures no concurrent
+> +	 * starting or stopping operation is ongoing.
+> +	 */
+> +	return smp_load_acquire(&sched->pause_submit);
+
+This is all super fragile IMHO, because it relies on the fact the state
+of the scheduler doesn't change between the moment this helper is called
+and the moment the caller decides to do something with the result.
+Acquiring the newly introduced pause_lock doesn't help unless we turn
+drm_sched_is_stopped() into drm_sched_is_stopped_locked() and force the
+caller to check the pause_submit state and do the associated action
+with the pause_lock held, but that's likely to cause nasty lock
+ordering issues because drivers probably have their own locking to
+enforce serialization of pause/unpause sequences of the component
+embedding the drm_gpu_scheduler being paused.
+
+My gut feeling is that we should find a way to kill
+drm_sched_is_stopped() altogether and try to find a replacement for all
+the current users. As things stand, all users in the core gpu scheduler
+code are gone. That leaves us with Xe and AMD. The
+drm_sched_is_stopped_locked() calls in AMD could go away if we move
+the is_stopped check in drm_sched_wqueue_{stop,start}_locked() and bail
+out when the queue is already stopped/started. Those in
+xe_gpu_scheduler.c can go away if we use the same disable_work_sync()
+mechanism for the work_process_msg work. This would leave the one in
+xe_guc_submit.c, which I'm sure how to addres. Christian, Marteen,
+what's your take on that?
+
+>  }
+>  EXPORT_SYMBOL(drm_sched_is_stopped);
+
+Regards,
+
+Boris
