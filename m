@@ -1,89 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035050;
-	b=UFf3jDwYHycR3X9FI5CtN81MJATyjzT8JU03FaknSo4EVm8bPqOc1aRhemN7ryc+pmXy
-	 7Ew6mUvI4OdSLlhpEJGLLRcZNe1w9bbFCGEoHM+R/AcGBmiWuqZkHqBgtBqt+VF+nhUKV
-	 SVC2m/MCP0CQ27y2kvaAog4hPqFjuc1HnSW3obaFFeeqz+zdJ8lNobzGruTfIPvV3lii/
-	 C30Cvvrn9/SxdO+jPnphaJH60BV3ryE4Rk42TNUq78qRN7DI8ZKm0VTyGvj4m+oeyqtKp
-	 XrE/Wc9NirzDirbqoZNzX7cki57bL1p99MDjyjw+Iqz3ILYKeY+ka18xSVFk9D56lmw==
+	t=1796035054;
+	b=CdmiDWFz0K/zN504vK/GG1VhwjEWZAy6tcYYfAoSunRoOTwTZTUv0ueZBRhd9w1AVqMC
+	 p1EpCb29bs6z8JH6BLZNjshBJ8VGoaKBzQrWt7FTxCsG8HngD0tQLU5wj/p81T89O5r33
+	 Hu1FMdife1w+odooKaH8h6bTAJSx/eMCjqiv3DrzSA7PYaJo4uvPnnIeEoAUxbIs+IY4x
+	 s3BbCncic6UqUx/QANtlg9/Yk2rk3YXw5a5lN/aVw9T7RM0bmxfh3UmPlrfdMpNm0QFi7
+	 l7k/tamABguMfdW/c+prAmDYwvIgtW/JsUe6vMou3tzQIlfsSGtkUF7mAVfZtDeJDdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035054;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pK6yuTtwfGKihMYAJejSk4pQxGMBffJlrpdPT61X1rM=;
-	b=bTxlixsdUxebduaSR+BieHHQrPAW02Xes+txKKiu5k8KqiKFfimCoIBR2gwPcmQ3D+GO
-	 ZFu6xnFhdev4Z4limrK6IssO+mLlxyS0mWYR1o5Hv1WMqzV8NQtW5KRBSYed32PWayeCT
-	 UYXq9EA6kXITWExlYgY/a5f2Hd5mfzzVJo7T3cw70mMqEepA6nI2hc5kCCFGPhFbgIyv4
-	 IcUs9F5thbHtgFFrP8GyxTnp1XChudd2FLH6xB6z9podZHP4gT8aySaaxPVBa4UVf3S6T
-	 v1CQ92aj+pgE4dL2/9L5D1hgDGEbdgmcgcUeP2p2M7u/yASk2Ug8hbj5N8MRQ0iknkA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
+	b=1stHKdirrIDND9zDBFwzuLKkSFMs+nbReV7kyjlabPxvE28wQ2dK1oM8iXON2riYWRws
+	 7m8pd/0CR4fdbV/ox9spsJIId+nmVwWXCdE3ozC5zaheWrby+9LZkwZXf1tabMPVk6bWU
+	 uu7Y3TVCHtxJrGTxrQmULHFvbRVNl5+LiQJot4BSPBaJjdkv7mBpaqq/JHxmtMWhx2M1z
+	 vV70uUtfrW8xuTSfFT3bPeZQZEalGhcl5s8TI5G8wWhaFSFOaGfZlcMyNnZ4RGBgpxdch
+	 ERCjyqXkjAOUD1cAwYU1VIPe29foJYp3u1PMuLKP7hrX9Aen94mVV75YLPdSm85yRGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=UDbxSHDm;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BYI+omzH;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD67606A69F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD67606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B242D606A6A9
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:37:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B242D606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=UDbxSHDm
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbb0db845aso2544875e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:37:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BYI+omzH
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so92762275e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:37:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796035048; x=1796639848; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pK6yuTtwfGKihMYAJejSk4pQxGMBffJlrpdPT61X1rM=;
-        b=UDbxSHDmXWBxaEm5UFcK8/HVkk1FznXgC9PiwbpHdgCi0MY9gzJjZZgTnpB3Y+j85n
-         yk9a2QF0b8lOJ36+xwaJ3CEBM9t4m5O7h9AhJQNRDyPFiTq4acV6uAcFjmvj7KsuosLK
-         ekF4ffb7xAnSHHp1QANCfep+gAEtSeDTaAd8TVmhnKP7vFqf3HBfPHnRaOLMlg+x5VK6
-         +8V7SQd6g6XQZZnA+9f4r6/ojwo0RA1CcYg8Sz2ta6h28opNJUoUKV751GJq4tgA1UEA
-         Xvs2Lpun0xHh5Vq8bVZbLaLMx51COhd30W36+05X0CelUfAk/QIbosqbrUtKRZPcrgM2
-         MR/A==
+        d=gmail.com; s=20260707; t=1796035052; x=1796639852; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
+        b=BYI+omzHkVFM/G5Z64YbRQFULtQJ3Mcwr13+yvEctRTDcKHZNnh+FYP2jhnw3ATwXT
+         BiDYHImI/DCrx8EM5T5fSw9anqoP8s7HFa8OhzRuA/IM60VhQe5LBa7jSREPTnnmQbKS
+         MpTTs3Edqfh6tpQtQEjtH6ux8IEvf9NtSCv/4p+03zzpUo2scb6w6OY9sSqD855kvvK4
+         6oRtsIYA9QR+bbF3oDXdqhyyFvhv2LSL8+t1OK7xHpk/WLF2X9h9nR10MNwRKo3qhg6X
+         lUK5zy9asGEH4zXqdCPsSZ7c8sel0Y48GICv17O5Z9Q0RjaP2BLHyfGGflFcwdgpZ3W+
+         QnRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035048; x=1796639848;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pK6yuTtwfGKihMYAJejSk4pQxGMBffJlrpdPT61X1rM=;
-        b=iQHStRAYKsIAUxatfcpCRHu7uvVAHkxvV6IWMkCR5rREILrwNyzwqpwaF8LfmnPJhj
-         LWC0qrWVndG56fxvneuYVIEjwGsNn+yBOJ103G+RykPR8MnB7t2DXuMuDAGa+f1xJsSn
-         kZ1LnnE2sS/IGBdhiVH69hXc0boBT+y+3q8r4RdYQ9QCtkuJx1Qh86G256O1yNlrICex
-         9f65Plucd4MPcr8oRK7PWFWRmic+nneEyEbgV7J00z+pKrhgt1U+xkkjsm63vLPrbLzo
-         VN4YpaT6UW9l9f9DYNGlkW0/iJ4r8IcXoU6d3/O970Q4iPdYAyV7BOztyx3hHhma1HyA
-         bpKQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbHtMLq/DYzBrSueJ1vcjJsOyK6mruYe1b14KO1DH1LpGIpi88P17WDxKq+WNsnfNw952QuZFUzy33cGA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+N/LzV5hLeuGL6hlKrM6ojreenMvJRkenHOETm5Bb7SVkaabTa
-	w84ZYdbnPEDzSDL9bFpJ5ZaFGH3ay/ohMerU9QSNyuXRs1jhsFbJL/mFlkssS+qimwA=
-X-Gm-Gg: AZFdTZdVDdl0folKG/aN18efJMT0AgWeh9Vx+bv/qn7UXJQVpByo4DoylUpHL+TBNNb
-	Z00ayvyMTFoLOBr7lPAQ1qXWLp1IrOyJSOkWpgK4JapHsJ45RENBeCql3qwjj6Lf/SXB4yMHr02
-	Fb+dwmQjWcHfl/NZlaTU7mtt+UJ0j1jx4u3oS4j8bjm9+IlvwXlOPl2opS7Wny71noy5H6rMJIi
-	McDrPu4T+X5IrjnHqkEuvqoCi/cehgnsRPcPOvfn6o6Xn1U4NZz2ZuEoOroDBk8gV5btO141dGj
-	fj7od/xIDp+ymKKvJPPqOc9IyiMjEhVC2bqZuNG3iPRKFwq9UaA14CE5B/LMrRgp5fH5bdIqoZJ
-	zSW4jd51Va/3lpxMgnPhd/ObbodXsaW8YtNwZQntvGYWvNBIsMIRBldAlPWySlW2qOHMGAqM7TR
-	Q1ES9XE0MRX0gHbhsNmw3fepavJsV415FSsaeEkmL1HWZJOCvFr0c947RYKGwchefDNtc0vbeYs
-	1NOK1bDDwo7KdmFFZnJsIkzt+pzZYJOHXMXImZ4zPQLaeTvPVgxVOXB59Ula26CX0flGUFYgsth
-	NO5hzEcNK2fBnCUPf6tlfsp8w5XG05XtYfqrRUe5KrnAp3B0Eh9owcWGIWfGMtbTh/Ebl+AEWb8
-	WAiO/CA==
-X-Received: by 2002:a05:600c:8284:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bb887f55c1mr608784655e9.2.1796035048282;
-        Mon, 30 Nov 2026 02:37:28 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm53727505f8f.46.2026.11.30.02.37.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 02:37:27 -0800 (PST)
-Message-ID: <57feb920-02ca-4e10-b35e-4234f5bbc0ee@6wind.com>
-Date: Mon, 30 Nov 2026 11:37:27 +0100
+        d=1e100.net; s=20260707; t=1796035052; x=1796639852;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D5D1coIlC64l+aJCeGZhH9ZX60z04knaykfEuvaUpYE=;
+        b=xCe/65AIrKwYIX4ZLEwF6cpiXZNYS04DGA6XDWjWI0EB00X7BhBhcs4yn1aegGqJBp
+         TzffX5VfC2b28CuJdBGWjX+cdwywi6NJVdNtP00A0mfy9APnxzekNbQoU2f0v5UCrE+d
+         U5zIjD6jjxhPcwiBcwsLSEbbtwykZ72w+qol4BLqge7Em2s6O2Pkb1KM7E0BOXHJmfLx
+         ZRPd81OK6d0E+gKN260g5MBcGU8QYULXSwVcXZS1UnTBdngtP0LYNxi/PQ/K4yEYtlLR
+         y5NTPS2UzzQiqDflKPUBb3RdlAGce7yV/uDNk3GvwhEWEyoLb7fRa9P5JV8Fimb1w2yk
+         puGA==
+X-Forwarded-Encrypted: i=1; AL+hErHNfoBP6H15LNYFG/4b9wl4fqhhgOg6qdipSD7rKpTGXQn88msz1oRgSGLoLXfyJ238BzqFdFKlpO5Jyb8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99+O5HP8ALfIB0SBd5wQ3pCSLgXXahCwesdO53N5HyqBRHTGEE
+	Z/g7cmf9468T4/F0E1UqWF43/odPpshSBZEd+fYYRKP+CDVgCrg557x/
+X-Gm-Gg: AZFdTZdCSfkj4pFDwJPtEmi+aNbC831GjHoJn36JTU4dDeTeY4KVEH2bA3t+uJHTNwm
+	vrqjkP202Oe+whqA6LFGeqY/Rym9R+RwfoYZRamk2Vkk0dOvJ8518fN7klUZNs7Uwrmz6la2ktN
+	2PT1DdFKUvUuYRx0fHLPJ4J3znFnbdnbRUUJP9ydADDFqK43miPH8DGWRodInb/LikMBCiGVxw4
+	Gb1h2KLBkxix2ffaFY0HRO6krsqf+cp0MCxBOA/N0w/EqfVXA/sEd1KxHuC5sQo9FftBUSV7XA5
+	F5SHAQJZPj6t1wr0polxyH1k+Yocne/60BF4wBjTQwnngPXyNEG5ndCYf2h4gYozC93LUs5Btxu
+	9pBZ/Kw9WcRxJFRcKCFzxmLM6AmkI8kSUKdV5xzeOEbE1vLaPwTgoURoGRjVY/Zfe/lUOAV1LoF
+	lMVSEiBwiuL0fVoevYKPRbBLqM+wCddkb5m7/W5v5l8CcbGOw/zHW19AgLLqFZKsfaY1yE21ipz
+	YldrjHSDaCWfadzsIiln7HHObk1ky7/EOXuyAjU5FnVVENEke+5lk75rq9g6WuyF2GIqvbWUOtw
+	1NpquNw8lIzTLY6Ezx6l77mnWFA=
+X-Received: by 2002:a05:600c:4f10:b0:4bb:60bd:5398 with SMTP id 5b1f17b1804b1-4bb88804d35mr750895615e9.10.1796035051785;
+        Mon, 30 Nov 2026 02:37:31 -0800 (PST)
+Received: from flare5 ([212.58.121.92])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906817ccsm578500775e9.5.2026.11.30.02.37.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:37:31 -0800 (PST)
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Georgi Djakov <djakov@kernel.org>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v3 14/14] arm64: dts: qcom: Add Samsung Galaxy XR
+Date: Mon, 30 Nov 2026 10:37:15 +0000
+Message-ID: <20261130103715.791471-1-lightofmysoul@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
+References: <20261125-halliday-dts-v3-0-5c8311c0b70b@gmail.com> <20261125-halliday-dts-v3-14-5c8311c0b70b@gmail.com> <87280d80-9047-405b-8dcc-11276d34d2dd@oss.qualcomm.com> <20261127231445.3623202-1-lightofmysoul@gmail.com> <9189f45d-571d-410b-b562-beb7ff07c9ba@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,45 +139,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH net v10 2/2] selftests: net: test joining genetlink groups
- no family owns
-To: Anil Kaushik <anilkaushikwireless@gmail.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, idosch@nvidia.com, willemb@google.com,
- jacob.e.keller@intel.com, jiri@resnulli.us, fw@strlen.de,
- martineau@kernel.org, v3rdant.xiang@gmail.com, aliceryhl@google.com,
- linux-kernel@vger.kernel.org, nhorman@tuxdriver.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org
-References: <20261127032246.2886407-1-anilkaushikwireless@gmail.com>
- <20261127032246.2886407-3-anilkaushikwireless@gmail.com>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <20261127032246.2886407-3-anilkaushikwireless@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Le 27/11/2026 à 04:22, Anil Kaushik a écrit :> Check that a Generic Netlink
-group ID no family owns cannot be joined:
-> 
-> - setsockopt(NETLINK_ADD_MEMBERSHIP) on a free ID fails with ENOENT,
->   and still works on an owned group.
-> - bind() with a mask of free IDs succeeds and joins nothing. With an
->   owned group in the mask, it joins only that group.
-> - A socket bound to the free IDs is not a member of the NET_DM groups
->   after drop_monitor is loaded. The test unloads drop_monitor again
->   after it loaded it. Skipped when NET_DM is already registered or
->   drop_monitor is not available.
-> 
-> The free IDs are found with a family dump, which only lists the families
-> of the current network namespace, so these checks are skipped outside
-> the initial one. It is found with its fixed nsfs inode number, which
-> also works in a container with its own PID namespace. Kernels before
-> v6.17 do not have that number, so the checks are skipped there too.
-> 
-> Suggested-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-> Signed-off-by: Anil Kaushik <anilkaushikwireless@gmail.com>
+On Mon, Nov 30, 2026 at 09:40:08AM +0100, Konrad Dybcio wrote:
+> Do we know if all of these revisions shipped in production?
 
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+1. The vendor firmware has r00-r22 and r25 devicetree overlays.
+   The bootloader selects the highest one that is not above
+   the board id.
+2. My headset was bought very early. Its board id is 24, so r22 is
+   selected.
+3. The r25 overlay was added in a firmware update (I610UEU2AZCI),
+   about half a year after the headset release.
+
+So, I assume that only two versions of the headset were sold: the
+initial one with the Sony panels (rev22 overlay) and rev25 with the
+Samsung panels. I do not have a rev25 headset to confirm it.
+
+Best regards,
+Stanislav
