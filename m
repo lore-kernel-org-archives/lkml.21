@@ -1,78 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024724;
-	b=IHctKT4L19fQvEGN3A9ja1koVUn1F+eROt0uNOkC3pHmJAcGWpB7P4Q61p2Owg4QgZus
-	 oGqPHh5UhXwCwizht06/0fa7yJyiqREqlzc4noouMVcfPAXEB/7nAs24dvgxgNmMVt16z
-	 uK5zzoWktmJLXQlyNNasZjaMj+14BJmV60tqBiCgGbqw1jrIPjNS2UCijOdMo3uWbLIwf
-	 WOwRTssEftZfvzCdO629I+J1BkbTWiOrvzelXJf+cu2OmPV4KA1SUVE4qFzegJQPhxa7b
-	 vMn1KVOkgk8tBCbL2oLoBZjQcIciHVYcrGW08nG56zRsV5DPjCv5qNhDODX6krOsKzw==
+	t=1796024750;
+	b=Ga0kaHN5wfL/ik9vSkw6rka0ge9ueuFFfMFnDz0CfivFgymheWkpWNKI8T65EybQzn7p
+	 S+LQDSYC69LsCFwp1y/8qoVjR13/8gF/e7N4taicLhpbkzBkTMHXG3lv5MhBSCga0x++s
+	 CqUPYnDxpCv8lG9Kd1977k0rgJrYo9T2uIQH7sHgvYbeKdaVrlSARrO1N3cZq9HVzY9QR
+	 dDY0ufDIlc9HcuexyH700bcSuzt2aGje+rDN8V0/TMQKr4oVYvJbzfDV1QkOCLJ4fuKw+
+	 AGIDTYhjuGm43XV6q0tXaBOBYrGNz9R0P55YBLWODlB0cmq5zqPJKIcfu1dzS+CxtEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024724;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=kfBhQXtewf2sYF4OnIuGKGbuWrG4bScGYmAvEpA0coI=;
-	b=CBvxhaQr5KkKFeXSidQAIXjhbLOF3ktoNYIq4tuyZoBntbKWAtT06yy+gInXEE9eDonP
-	 J1ontWK3A3eWvylKZe1sJ1dc1r7uIib5MMsPtxDc7L2qKq8dYHPr/2BFNJwv9aikbrUMI
-	 XanXxxroqNVUtLbRJclxWjrFu+ni4JgN4A4D2yiUngVa9HnwptYd/VlEYfIni4dIw+6fG
-	 e+20I/UnXIygL0IV+kVPzdtQRiMQ7eLwhKujb0E0II/mB1iVCuIp34HaNVPplH7mAuxqQ
-	 3J5wsnha7/xcsM3IJtcLQRlf8w4h0xMy0WHCrvQfyZ2bgCnpPytr7+1UKLtN8WnX+VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024750;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FoglpP+VbTkm9x6o2wjqN2zRl4XhlKdCxiDEzEMwVgk=;
+	b=TcYtYybQYzG/wpZTUN1F+LOtTmAnfgcKrlbGqchPBTnDaE6+Zi9drq+53pFHEx9ziOby
+	 17EaN3SJ3Ls28obBybT/HOCf728Gc0beFqmXt2KQeudObnTggOz9/0cL5nxt1//dtCTEI
+	 PMTNxHkjGb+k4kBPaGF5ThUAdhgwnL4AjF/sd4DROxr3m2lNM3wChn5pGzAebPs4v+Ewx
+	 VNqFq1AmRXBwB9J4Kq8Cy3mQWr8dhKcrLFbJUR81VMhyUzD0DPTobDaGZ0tybLxDbOLx/
+	 Ln2o1IxGOraYmOc3bDD/yw/MZuTb09dBkC2CtNSRqvBqCmyhfywbgdwswuBgb/Sj3sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="p/zS7WJP";
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZvpPmpK;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A133D606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A133D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49515606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49515606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=p/zS7WJP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796024723; x=1827560723;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=mzGjinilvOutaS1mf3W2GwPTk8NgmvlWOWxtPp4bLgs=;
-  b=p/zS7WJP5n0Sw+gTrYIxng1aJh3OqiQul6OsxFXlOqxaH5yAkUkh25pd
-   j80XrpFIm5mPW8sWSk9BxlhSBzMES8ixgHMhDA1R8nV54g1O8+S103L9B
-   ukU7FoKnBd6WkBMD/Ky82s7RNBcDHcx+6CT8d3G9o8ciIICE52n1Zx/08
-   ViwoqXuPiXpKwnPYMY9hN/OSVpx8ST7tRXxogOpEnXYREUiSF1CMMwAs3
-   bHX+Zrj4Ym14vK6Z9iTRqPjsL4d1m68Rho0K3hzPcVELgUTQZSW3TdHEX
-   m2j90i1LlY0cz6aGPH28fg/3a8bR2y4B8Pu/Vt3ysmQdb8KDcjhZePBAW
-   A==;
-X-CSE-ConnectionGUID: zhXJhovVRLGqdTSNx4qzMw==
-X-CSE-MsgGUID: RZgGFJrQQxmYwMWzmagYkg==
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="67434734"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:45:23 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:45:22 -0700
-Received: from che-ll-i67131.microchip.com (10.10.85.11) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:45:19 -0700
-From: Manikandan Muralidharan <manikandan.m@microchip.com>
-To: <pratyush@kernel.org>, <mwalle@kernel.org>,
-	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
-	<richard@nod.at>, <vigneshr@ti.com>, <srini@kernel.org>,
-	<linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-CC: <manikandan.m@microchip.com>
-Subject: [PATCH v2 2/2] nvmem: core: stop deferring for a cell after the deferred probe timeout
-Date: Mon, 30 Nov 2026 13:15:07 +0530
-Message-ID: <ee2fda09bf32d61229fa670e393c40869320ba37.1796023057.git.manikandan.m@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796023057.git.manikandan.m@microchip.com>
-References: <cover.1796023057.git.manikandan.m@microchip.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZvpPmpK
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f066274caeso48966715ad.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:45:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796024749; x=1796629549; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FoglpP+VbTkm9x6o2wjqN2zRl4XhlKdCxiDEzEMwVgk=;
+        b=xZvpPmpKe3Y7MBfH7qqBnP7jWOoHg+CNxxL2tQRG4fjbQJLwbcWCdyAnJgBP6Zaz8h
+         TfzwpLGtl4OMnnX8cZGzTHzxHOOCHJ4qGwH198qw44XUMTvd30j/CjPr/cuj2L31RXgn
+         w2eFCz/52vq01dwJwHrIiTbrOXBzndQ/u0vE39oE4mzX5JLtr9KO1/o0SraNfLC8iPP0
+         ud1krpfJ4v9yysmLhNlenDdXummDCcFSUfFJ+eTImsmsjJLXkG+nO25WYcxQ+EilnzTi
+         Erl6NVfLu+YKx3NtBwT/xhytL6dwE2XLwSEdd4ktrsXHxsL7glsL5HJlzwbycN+MR+g2
+         iShA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796024749; x=1796629549;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FoglpP+VbTkm9x6o2wjqN2zRl4XhlKdCxiDEzEMwVgk=;
+        b=DYwMURGW/GwkuXFTx7U4eNwFib/8Hi8fChBsk5TUXT4QcIljSseR8pTxY14XRJM7/1
+         3GpWQJWr9VQrhwjnuRADMUDn8YjKyPY83KfAnxHh599nmrh5ZHjyM1KDY3LNWVs6rB9S
+         UDP1KwyBzOBxQ/twyx4bapUf4JreZMlqh94jT1dP/1eXqmbHcuvMjiITa3tlXzppdaAN
+         4UHsJRssw3grj7/wupLs5uKwEh+Z4riS07WrLzbfoCt+4f8XFV2xE3nAMAD6zox+sn+h
+         FJhdYpu44jH1wX+M6ZjRBCIIBoM5+XiiaID8tGQcckTwBz77ABK+5FiMuJjuDmEsWlJP
+         fx8A==
+X-Forwarded-Encrypted: i=1; AL+hErGJaurlDRxTFFYRi9E6d4tD7MGdkbAXdzA9UdiJ1favIcZQ7drqhOUig96MqpkwDALX+xDkQd1PBXByqg4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aMlPJfQaA+mQ9DLv3mPunEv+7xV5ZCnen33ZVDPwVql9h0Hls
+	IeCKuAsoiJ1sOzPxLhZl2qtN4tVrYiJCeNWKZjY6wGMwueFxyCdQju21
+X-Gm-Gg: AZFdTZfTFKlvGe7dAZY6oAH8ZzfAVtFDRbGEu4x5g+rViGw2FTPODY7d3e+4nLzYacC
+	7OyVl57oW/3SzhNwRDUw5hj+iNG+AukgeSIe/YesiZBSC5KyOFdUxU2/ZxwLXJpJ/zI/vcWXGoD
+	0bYR6Jcdq80Bx59p8qJI+7CQT27FpA+E2c5b6ASOz4ZsnxTVH57JNmRSoK0IQIXkoWPkxKQYj0S
+	MlDBYe9xcCQ22VSOyi32KUTaeB84kz5bNBBEFQuLKKc8uBcSNJc7DAR2ggrNDz8eJ9SHJvBXVuV
+	a82/w5LmwjfoYY8YnWsQ3rEGXMLATAUuzqDLTg1NKWiBO5ORyqGUrGiy4bSe4tBqXbK8aYWI6P+
+	P7Cm981wY7OKGbUTlhi1ETEf8TB2UDI9rsWVFKggkfDFNCz8+BhQxKOkRIxEWsY6IKsN0rBrnfy
+	K1Ya6INozfAZJ7qbA4zR51uwz+O3X1iiy7Wy3HpUZ7NQ2Mq2vN/LAeCufe1SmNIqx+ieCI9HJ4U
+	N9BhA6iSs8LmhAQ+gygHcc/SUyVvKw45+jn9atDPJ0foyCDM1C5CwQl2kQgj5SOgPzKYmTLd5u3
+	q2eVQeZB14vSjZC4kOp85uelJoBi3lHj5JmrZgbVYcHVlUlJxQ==
+X-Received: by 2002:a17:902:cf08:b0:2f0:59dd:4d07 with SMTP id d9443c01a7336-2f059dd50f7mr307942855ad.38.1796024749495;
+        Sun, 29 Nov 2026 23:45:49 -0800 (PST)
+Received: from server227.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0667679d8sm143284175ad.48.2026.11.29.23.45.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:45:49 -0800 (PST)
+From: Zxyan Zhu <zxyan0222@gmail.com>
+To: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	rmk+kernel@armlinux.org.uk,
+	Zxyan Zhu <zxyan0222@gmail.com>
+Subject: Re: [PATCH net-next v6] net: stmmac: program the FSM timeout timer
+Date: Mon, 30 Nov 2026 15:45:42 +0800
+Message-Id: <20261130074542.3632073-1-zxyan0222@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179578083166.3135.13505754138480842888@kernel.org>
+References: <179578083166.3135.13505754138480842888@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,44 +110,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
-nvmem_cell_get() returns -EPROBE_DEFER for as long as the nvmem device
-providing a DT cell is not registered. When that device never shows up,
-for instance because the flash holding the cell is not populated on the
-board, the consumer is deferred forever instead of falling back to
-another source.
+On the High point (csr_clk_mhz == 0):
 
-Once the deferred probe timeout has expired, as reported by
-driver_deferred_probe_check_state(), return -ENOENT instead, so that the
-consumer treats the cell as missing. A provider that is merely late is
-still waited for until then.
+> What happens on platforms that request tmouten but have no stmmac_clk,
+> or whose stmmac_clk runs below 1 MHz? In that case csr_clk_mhz stays 0.
 
-Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
----
- drivers/nvmem/core.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Nothing changes for those platforms: NTMRMD is left at 0, exactly as it is
+today, so the checker stays disabled there and the patch is a strict
+improvement (it arms the timer where a CSR clock is available and is a
+no-op elsewhere). Falling back to plat->clk_csr is not viable because
+clk_csr is a frequency *band* index (STMMAC_CSR_250_300M and friends), not
+a rate, so it cannot produce the exact TMR value (CSR clocks per 1us).
+Leaving TMOUTEN off when the clock is missing would be a behavioural change
+for platforms that already request it, which is worse than the status quo;
+Maxime already agreed that ASP without a CSR clock is legitimate (e.g. the
+GMAC5 PCI device). The separate observation that stmmac_clk is not always
+the CSR clock is theoretical -- as the review notes, no in-tree platform
+hits it (Intel has tmouten = 0 and no XGMAC).
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index a755cc4318dc..a1208663b50e 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -1508,6 +1508,15 @@ struct nvmem_cell *nvmem_cell_get(struct device *dev, const char *id)
- 
- 	if (dev->of_node) { /* try dt first */
- 		cell = of_nvmem_cell_get(dev->of_node, id);
-+		/*
-+		 * Don't wait forever for a provider that never shows up, e.g.
-+		 * when the device holding it is not populated. Once the
-+		 * deferred probe timeout has expired, report the cell as
-+		 * missing so that the consumer can fall back.
-+		 */
-+		if (PTR_ERR(cell) == -EPROBE_DEFER &&
-+		    driver_deferred_probe_check_state(dev) != -EPROBE_DEFER)
-+			return ERR_PTR(-ENOENT);
- 		if (!IS_ERR(cell) || PTR_ERR(cell) == -EPROBE_DEFER)
- 			return cell;
- 	}
--- 
-2.43.0
+On the Medium point (4s timeout and the resulting reset):
 
+A safety timeout is an uncorrectable error by design, so the full reset via
+stmmac_global_err() is the existing intended safety response, not something
+this patch adds; "reported" in the commit message refers to the safety
+interrupt now firing. The 4s value was chosen to exceed a single
+maximum-quanta PAUSE frame (~3.36s at 10 Mb/s) with margin. Whether
+back-to-back PAUSE frames keep the FSM "active" and thereby suppress the
+timeout is undocumented hardware behaviour that cannot be confirmed from
+the databook, so longer encodings only shift the threshold and add
+detection latency. 4s was acked by Maxime.
+
+The XGMAC side programs the timer whenever csr_clk_mhz is non-zero, without
+checking tmouten; that matches how dwxgmac3_safety_feat_config() already
+sets XGMAC_PRTYEN and XGMAC_TMOUTEN unconditionally.
+
+Regards,
+Zxyan
