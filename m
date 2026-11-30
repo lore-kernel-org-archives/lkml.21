@@ -1,54 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029434;
-	b=rqkS571XUPp5a98yme/yx+CC2EmDIYhrnQo+noNSYGuYFvAFgUiKCzGq4tAGU55/KEYa
-	 76OJvBnt3iVS/7UXHTTMwfu8RTFaGqth/ESY1QXiMAOsGxH4W4qqKNCDgUBA7cPkZWO+Z
-	 8w5IPrRYRp86On++vQnR65gjLOxtvHU8sM1loPZwPKHjzKFMxMUny9MR4sMUjlJbJ7LcO
-	 SM8RXLqP8GJ9j2i3GS0h1v2Ve6m1DZVnPmrHVdcfsTFn2V3D1mxaBbJme95ZDYZupQ3Gw
-	 mQZCxg2KDPpqV7CRdYBSqDgrmBMcXO7vzOEaNCoFhZ/n+3fk5M3+f939oM8olMkAfxA==
+	t=1796029471;
+	b=T+F1Sw8/8Yz/Zr0WmYmfeS+fxFK4abRn0VYsAO2iYeNW8bTsuUjpy6TeXEqOSrP+RuiN
+	 Gf0IYH8wJVscmKy/AgI9vqCpjLDPtg98eVSh3nlKyVsUeHoBfLHlb/y4wGx32MGYQeNA9
+	 8bovJuqcw3Pfr9JOP2PmRNiWzWe8Pq+q+oMrNvXfuas4Qa0jgJVJWRuYdRiVJh57NpRXO
+	 Zts/63Z9I4re3A+6HAyBsAbECLusJ2/7s+S3jbTzCEkv6mAlO6KfUJ1EbZXSzRE8FWKUO
+	 8q0uViA0rIetO6uZttn/35jVb7NjKngwhIHkoGq21AY3kAVxgEpcBmWWcEiWqymNbuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029434;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wSpG2PF1aupdBeQuqYwACL0y6/s6joZWoxioMmB4cnc=;
-	b=aQKnYXQPxdG/4ScbCgDmpFEIe01HLlI+PO40Lnn72pYkQbArsiLTVzTl4Zg7HGLK/m9r
-	 kczOnFgHZkbxK8J3WDAlaf2L1gvCE+XKX+04MOdz9jz/Kw20R0q3B9Q4eQ5x+AqlBBHt/
-	 OUN6/Wq0VBBfdjskxHY5l3z8touxNMonU5WEFCaewvauCdbKH8NGo5XxIgtaMdfAmfipY
-	 gIi43SPncFem1uirkEFfyoUAhid2Oq840tbGFW0GIWgBLzBfHYXA/0Qpubgz0aa+5rss6
-	 ad+5VOCY4Uu13i3OfyZ6UFhxF+djj/9He7JLWxwGdZaIWIX5VPP0F52h2zxvFn1uMKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029471;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=bUuEaVccbWs+QsV2RiB31fy6+PhblXI5JusO8ffLMDA=;
+	b=HaDGfOcQ0Lti4ERIlj/65xnPxH+YvkIsUFrFnkeS5moZFG3/rhVXkRZ8GCEO+GwQSPqo
+	 SV83JhO4joLJwvoBoTc73W51Nnehfh8tKm+pfy8dO2RJaM82WCFYMhN7U8JuepiR96plN
+	 JZh7uSWZ5hAhZoFNtIsTdxEHGeoM28l8mMzvPhin2sjad0aPK78N3wTDLg/jVZkQOmR3d
+	 eH6Tfsp41jaDHZGbfYnG4tW8dMuD02vVFZGTUVkuJdu9T2x2KAX70laKmpLXY9MGXyCX6
+	 zoFCJCNWqLzRJOHLrcZKMInnXRr9kpg0eAbDEB6iy678/gwrFTyswCs6iEsOI8IxVZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iia2kxbw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+aStKjX;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F228D606A31C;
-	Mon, 30 Nov 2026 09:03:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD32606A333;
+	Mon, 30 Nov 2026 09:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD32606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iia2kxbw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98671F000C1;
-	Mon, 30 Nov 2026 09:03:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796029433;
-	bh=wSpG2PF1aupdBeQuqYwACL0y6/s6joZWoxioMmB4cnc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iia2kxbwGzNbRgYVCj5wUR6O9pLoP079QnwroOdjzmGmWeik5VjZWIr692xMYCgR2
-	 U8GscPRhPbzWnHeBiPxliL3y8y3lSA83TA5TFNSLbIpK8Q6PH8BmR+FWi8RtMSYfMi
-	 M67b/yFoXijA46fakCRj82GbYtueK0GFdPxDU8WU=
-Date: Mon, 30 Nov 2026 10:03:49 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: "Poil Zero(Shengqiang Zeng)" <poilandgginchi@gmail.com>
-Cc: Alice Ryhl <aliceryhl@google.com>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v2] rust_binder: unregister shrinker if binderfs
- initialization fails
-Message-ID: <2026113029-spiffy-relic-9cd7@gregkh>
-References: <CAGdLfDcLoYY+TNb7W0=_skPY9f4D9ELo30csgkRS+8gXdRfYOQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I+aStKjX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=bUuEaVccbWs+QsV2RiB31fy6+PhblXI5JusO8ffLMDA=; b=I+aStKjXGKzlAqqNRbUFlmXxzr
+	N8n9IKti7u1jTmfh5wJLTaIajXK7mDTfFwJNpv7v+xw/8gBVjJ9sVUAH+UwmxCt5ceibJ+EniXJ72
+	qhzeA6iWvHO/tPQxJswlIXUtanc1L8EOHIjxhfZi1oJTLKy9J1RvjrvAB+bGWze+8O40XXQFJMHU6
+	DYZP9yHzyAS59QgOeFxWzrlFfn+P9t8hwshMGpFhkRU1FFZX/ep3Q8jwE32ucugxqHFJhjH5XaRSR
+	NHiHBD5Wxd+R1TycATfGfgNr/tmf04/hyyiRSTrvFdJuSRoBKEsRnINnQpuJ9YSBS3HShkfgn5Kqq
+	+b6FSApw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXxJE-00000003tNy-2xFU;
+	Mon, 30 Nov 2026 09:04:28 +0000
+Date: Mon, 30 Nov 2026 01:04:28 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Christoph Hellwig <hch@infradead.org>, Keith Busch <kbusch@kernel.org>,
+	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Kanchan Joshi <joshi.k@samsung.com>,
+	Anuj Gupta <anuj20.g@samsung.com>, florence.schadle@ssi.gouv.fr,
+	frederic.tronel@centralesupelec.fr, louis.rilling@irisa.fr,
+	stable@vger.kernel.org
+Subject: Re: [PATCH RESEND] block: pin user PI pages for writing when ref
+ tags are remapped
+Message-ID: <aw08HAIGjqHT5Qbp@infradead.org>
+References: <awBnB-55HQ54C1x6@infradead.org>
+ <20261120162257.498238-1-zakaria.belkadi@inria.fr>
+ <awB8OODx0fCFGc5G@kbusch-mbp>
+ <awB_xd60To4UawrJ@infradead.org>
+ <yq18q2mnb36.fsf@mail.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,44 +76,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAGdLfDcLoYY+TNb7W0=_skPY9f4D9ELo30csgkRS+8gXdRfYOQ@mail.gmail.com>
+In-Reply-To: <yq18q2mnb36.fsf@mail.kernel.org>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Mon, Nov 30, 2026 at 08:46:38AM +0000, Poil Zero(Shengqiang Zeng) wrote:
-> BinderModule::init() registers the Binder shrinker before initializing
-> binderfs. If init_rust_binderfs() fails, the driver returns an error
-> but leaves the shrinker registered and its list_lru allocated.
+On Fri, Nov 20, 2026 at 10:14:21PM -0500, Martin K. Petersen wrote:
 > 
-> Unregister the shrinker on this error path before destroying its
-> list_lru so that active reclaim callbacks finish before teardown.
-> Return the original binderfs error.
+> Christoph,
 > 
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Signed-off-by: Poil Zero(Shengqiang Zeng) <poilandgginchi@gmail.com>
+> > We could fine tune based on if we need remapping due to partitions, if
+> > we limited remapping to partitions, but I think Martin last time
+> > voiced an opinion that remapping could also be used to pass in
+> > arbitrary tags (which always felt a bit odd to me).
+> 
+> The application has no way of knowing what the first ref tag should be
+> except in cases where it is writing directly to a single block device.
 
-Hi,
+Which is the only user interface that we have ever supported.
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
+> Once the storage configuration involves multiple devices, or when
+> writing to a file, the concept of the user-visible ref tag being
+> LBA-based goes out the window. All the application knows is that it is
+> writing to block N of a given file.
 
-You are receiving this message because of the following common error(s)
-as indicated below:
+The it is the file systems job to map it properly.
 
-- It looks like you did not use your "real" name for the patch on either
-  the Signed-off-by: line, or the From: line (both of which have to
-  match).  Please read the kernel file,
-  Documentation/process/submitting-patches.rst for how to do this
-  correctly.
-
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
-
-thanks,
-
-greg k-h's patch email bot
