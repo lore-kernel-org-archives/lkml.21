@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046146;
-	b=RE03S5fLpx/AZO7eK3/3mWT640z62fo17Yzsi4yctyzfZ0cWWvi9stT/lctLib9R+RWU
-	 rpwegPJH537jJzkOpmrcuD3KETFKXvNuI1KsF6DjQKKqq3f2LuFqSb4TOrkWg6fTRvJJ4
-	 ZMBNa8zLK4J2oOljV3xlZp9OvdE/FInP8+q8lzYW4VulHIRCkcfZRY2W89uCMBeCzqSpC
-	 g/igSDfb4dzetiLbOrNHCtBRdP5JQv6dE6yMCpiA+vFvSx4iV1IBf0e12p7O6GzBp3p0s
-	 L0VFXwTv+GxcN1FfgxqtHBkK0eoZ3kcSSXJbvyDYFm8n0whHveYSG1EnxwkVNPAUBxw==
+	t=1796046149;
+	b=h0zvRQ+Zo3QIiJ0pBZwYGeAsICSyKaPSo/iZx6ssy/ssdc/OBiVVVu//5R/NK85DIfSi
+	 wFP7g10+aMMQxUGlQnSqYt8bZXWX6XsYsT93aMh6ID+4WWZNtCRrCu+dINjT8Tsho5Hsg
+	 aFv6Gqvsxwrk5gIqEeByBK3UVYtjtaXXSEp+uOr6scHhp8izZb9yEiANcbi+pi72Etm+B
+	 eYjJ0HQ9x7ObobJbHCNoFr6H25YxBuSX/ZMRTT/QvJ9VKkewaooeLpZBU4QL9jJDLm2CV
+	 e0NepwE6RYAa7nh2QZOkWERfVIidETXVve8FZyCNC4kUcwHW6EtDVCs/0DWcBBxSFmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046149;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=OBLZQg42kVabXOhxkrXba966XBUHdGNyFACXtLngbvo=;
-	b=deodGGYZCUVESRCTUDgrsCxJHf4XGgQY7BOI3ZJoctacUg+cqBpor2rbrAy6P3r4I11b
-	 KERxkNmL86Dtn/D2B8MZmLorm866B+7JP4HEXcd7YsuTTAsbtcX+pIQQkYrFwlSOhyZWn
-	 i1wZcfE39/IwCZF+vVyVVRGguuSvTA40Q8fiPyDSaYchcs2vXWTiCxEeovzUyKw4XtfS1
-	 V5sE/jGTuhpK2RkAXrsimhUw65U8Muw19dg3aag02fr4O0oHvct9pA7obFAwnu2NuTn5e
-	 jM4E8Zx+WQI0zvuTahXRutmBmQHQ4xJJJZTy3PMCUnyVVmhCDim9tG/2OhFuZytY7+A==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MHw7c54sszLc1R3lDG8SmTTglN0u/kFczukdxcpIxqA=;
+	b=DNm9Jpgb1RLewFNpW184KZ6KlGung87O2X+gqsP/Djue7cgTxXJndZSLp+xqVTIjLUns
+	 4gLisP19HBzCSmK8etXeDPe9UeuWnNxMZGEs8kMwV/g9w9hhDHQgW8x6Y7GEcngS4HHXz
+	 pykQY4Cxb9FUjsshU6xA84ElM5vPyUTA0UBes8PwAR/PjCq28Zste4R7fE9g4k2v2Ur2S
+	 iO8C827UN1FBKqUdhnYgeqtKJc+2iQGjjetPypvEofTB3pPlcEkM9RHkDoD++9l2O+MSA
+	 lW/T9jpvYEJH+5dmT5fJNso/dnkXBiofF66zdBYLcYSrmD6AiwoXzcpPSVvIZ16ZWPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="DEk+b/0p";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ne4Kjkm1;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2F6606A31C;
-	Mon, 30 Nov 2026 13:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED2F6606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6915606A33E;
+	Mon, 30 Nov 2026 13:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6915606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DEk+b/0p
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ne4Kjkm1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=OB
-	LZQg42kVabXOhxkrXba966XBUHdGNyFACXtLngbvo=; b=DEk+b/0pXXu2d6VvJn
-	LBwtKzYShwxY47gB7tdCUSE5l2l3xhzTiZVKP0XlcqOcl6ODSmNvdMiFUnJD5QHd
-	+h9APqXFCbUA5/dwsNE46+bVFAq0WxCBOM7F1I5P575CA6DHFDCtXsvA2BM/w2AH
-	8wRmd2YHV16mPl5azY98lrVOw=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MH
+	w7c54sszLc1R3lDG8SmTTglN0u/kFczukdxcpIxqA=; b=ne4Kjkm12QchKkQ7h4
+	4lG7pKHn+OnXI/PEYPk8qt1QhV/gUff3LIBMrf/EmRIiGTOrkdF03jUPTwk7z3VU
+	GgDQlu9FFvY/LGFo4o0V9AOreov3kumHlTB2kJOhEItCIFD4J9Hi34P83Eu1pKnn
+	8kkZoRFVTU3KvGl2lz9wjP6oE=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3v0kOfQ1rQalvMA--.57058S2;
-	Mon, 30 Nov 2026 21:41:35 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3lyYzfQ1r3LFuLQ--.56981S2;
+	Mon, 30 Nov 2026 21:42:12 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Daniel Machon <daniel.machon@microchip.com>
-Cc: Sunil Goutham <sgoutham@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] octeontx2-pf: propagate ME IRQ registration failures
-Date: Mon, 30 Nov 2026 21:41:34 +0800
-Message-ID: <20261130134134.1411961-1-zihengw03@163.com>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] usb: xhci: drop xhci->lock around pm_runtime calls in test mode
+Date: Mon, 30 Nov 2026 21:42:11 +0800
+Message-ID: <20261130134211.1412065-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130112655.xv5igtnefscyw6e5@DEN-DL-M70577.microsemi.net>
-References: <20261130112655.xv5igtnefscyw6e5@DEN-DL-M70577.microsemi.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,18 +62,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v0kOfQ1rQalvMA--.57058S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUx89NUUUUU
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7g+A0GsNfQ++nAAA3H
+X-CM-TRANSID:_____wD3lyYzfQ1r3LFuLQ--.56981S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFW8KF1kKF1rCr4DCF4rZrb_yoW8Kw43pF
+	17uasxKFnrJFyrXF4DKFZ8Zw4Yywn8J34DGFy7JayUA3yUKw1jgr1j9FW29Fy7XFWkZr15
+	tF1rXFZxAan8J3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jAuciUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RSK2msNfTT2XgAA3u
 
-On Mon, Nov 30, 2026 at 12:26 +0100, Daniel Machon wrote:
-> The fix looks good, but I agree with sashiko that the fixes tag is wrong.
+xhci_enter_test_mode() calls pm_runtime_forbid() and xhci_exit_test_mode()
+calls pm_runtime_allow() while holding the IRQ-safe spinlock xhci->lock.
+Both runtime PM helpers take dev->power.lock with spin_lock_irq() and
+unconditionally re-enable hard IRQs (and pm_runtime_forbid() may also
+sleep via rpm_resume() if the controller is not irq-safe), triggering
+lockdep HARDIRQ-ON-W warnings and potential deadlock.
 
-Thanks for reviewing, Daniel! Indeed, otx2_register_flr_me_intr() was
-introduced by 547d20f10dc5 ("octeontx2-pf: Handle VF function level reset").
-I will send v2 with the corrected Fixes tag.
+Drop and reacquire xhci->lock around pm_runtime_forbid() and
+pm_runtime_allow(), matching the existing lock-drop pattern in
+xhci_enter_test_mode().
 
-Best regards,
-Ziheng
+Found by LLM-assisted static analysis; the xhci_enter_test_mode()
+HARDIRQ-ON-W lockdep warning was reproduced in QEMU with PROVE_LOCKING
+and the fix was compile-tested on x86_64.
+
+Fixes: 0f1d832ed1fb ("usb: xhci: Add port test modes support for usb2.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2: add Cc: stable@vger.kernel.org alongside the Fixes tag.
+
+diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
+--- a/drivers/usb/host/xhci-hub.c
++++ b/drivers/usb/host/xhci-hub.c
+@@ -722,14 +722,17 @@
+ 	if (retval)
+ 		return retval;
+ 	/* Disable runtime PM for test mode */
++	spin_unlock_irqrestore(&xhci->lock, *flags);
+ 	pm_runtime_forbid(xhci_to_hcd(xhci)->self.controller);
++	spin_lock_irqsave(&xhci->lock, *flags);
+ 	/* Set PORTPMSC.PTC field to enter selected test mode */
+ 	xhci_dbg(xhci, "Enter Test Mode: %u, Port_id=%d\n", test_mode, portnum + 1);
+ 	xhci_port_set_test_mode(xhci, test_mode, portnum);
+ 	return retval;
+ }
+ 
+-static int xhci_exit_test_mode(struct xhci_hcd *xhci)
++static int xhci_exit_test_mode(struct xhci_hcd *xhci, unsigned long *flags)
++	__must_hold(&xhci->lock)
+ {
+ 	int retval;
+ 
+@@ -743,7 +746,9 @@
+ 		if (retval)
+ 			return retval;
+ 	}
++	spin_unlock_irqrestore(&xhci->lock, *flags);
+ 	pm_runtime_allow(xhci_to_hcd(xhci)->self.controller);
++	spin_lock_irqsave(&xhci->lock, *flags);
+ 	xhci->test_mode = 0;
+ 	return xhci_reset(xhci, XHCI_RESET_SHORT_USEC);
+ }
+@@ -1584,7 +1589,7 @@
+ 			xhci_set_port_power(xhci, port, false, &flags);
+ 			break;
+ 		case USB_PORT_FEAT_TEST:
+-			retval = xhci_exit_test_mode(xhci);
++			retval = xhci_exit_test_mode(xhci, &flags);
+ 			break;
+ 		default:
+ 			goto error;
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
