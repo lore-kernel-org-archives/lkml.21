@@ -1,69 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001416;
-	b=HHYFhe/w7pSv9PdDElTBgGEq5YSD84WRWCvPbFeI2sYjE8SUk7XPLyeD+f+jGXJK6BA/
-	 rtu0mvlilg6Stz7HY+Bi9lNNHuabMSWaLjnfksRz54yKLORiii8wpK7/XyoxRbTtc7HE+
-	 wad7DWaLEbk53qX1qAtl7Y5FKNIIIgIeE84ftOXM0GvqvmsFJMkWpgakeZwic7nuj3zxk
-	 LasQQ9Fn8C9DI7dfINF69PuBeAjvUc5OEcefsVYX7CMvmhUCnou4mSDyFSdngVU8UiMcP
-	 VQn9RF4bQu1sSzO3G9ux34wXeTPopn8RwDp7wDmvOXs3jMpsyfZknfdLH//Xns2uIOQ==
+	t=1796001415;
+	b=EaWd5+u6/G1yo4mVkVDFOVTBdB2/mBT43JbwsRjrUS6Wv/8jf6+YNcVF/dRPwXQ6MoF/
+	 aWGOpDVwMGd0qIHj2BC0i3mIZs4z2xcAkDQOKnnBuPjtYHbiUvBmfkcHSVYkQJIGTrW61
+	 U4y3cvI1HR7nvgHOKogomPVUVqpQWGDOKtecI4S4HJWC6n3682RexQ4fCn+2/Zv7f5JoZ
+	 iabdEwKB1Mk4cn31peTnZuqlYUGw9cNGtQxvAeaTIAVB1apNRJ3tIrtFcbAB81X/8pqct
+	 4rGCWOlTniC17OhVmVmbWZTnCAXwGN9gVBn8WOBVVemXtDIp1z/tdjJ1vXWHJA+MPDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001416;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=x9/j0ho0go9K6lJ7El8XeWMQeKEf4qWc0b1SmrWdPrs=;
-	b=Wkc4KFepdZfvn2ZHah1sGDWEl05q171Stglj9hQY5pmDeRfujtYaf2URGcw6EjOx9xh0
-	 UL1x1jcnjZFm5+LFvXPOvErEHCaJ8jy7XuQzxv+5daMgXQb89yyD2Pqxxh34yiQ1KLby2
-	 IVfWqk+p2vOR9CWaMRsufoWiJAOh/A4cebrQ0Gg4f89EWau8HoDZehHUPCpzPgJwisfyg
-	 C42eAKBpvZ4cqVbpqeyrajGfFDRGMb9MhpkhpH489mZ/rCx8peji1Bijv5hv2lS+eb/rv
-	 ilH/M888x8/tywqS+jIxZI31fxiv6u/ATfu/TrJyAUDu/ZY16Y3bESTtKqDzYzvw/5g==
+	bh=+gnemFabxPi+E2F8l9PM8xebHJFgLWfmZ/835Kdgwfk=;
+	b=41DwmvDDrQArbLqa60JFRs9218BV42oGqfVLbQ7jnxwOPH+WMZ08AhSrIx1FfQHcB8fu
+	 TuvFXVriCr381Yy4wsrvnZfV7qHryO/ltkb8peQEfEWdZyyj0NDMet/HHOuwD6VdC5ler
+	 bTqoHj7JcHIf8gF58SSp3iaH8jSHZzkebXCcOZKqYhl8TP0JDrjwGb5jFZVF2+UcT24Mw
+	 28Ztae0rdtq94gVX0bF5SlAEa0EJSMVUYnlkJoaZjF5e49A7o9ubcxwORyvOGwNGSTp42
+	 QPoXE6CG2pH1J+HIlk0bylCMkPCNuF4rZ8RydF2MDlXu5y9ActSjaGt3QTCg/+ROUBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=heFFrEt5;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5DB606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A5DB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: b2473680ec5b11f19a56ed5b684f684d-20261130
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5941543f-20b8-4b4a-85b8-142bfce8ae46,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:6d70295125fdb96fac16a1b1a8de4c55,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b2473680ec5b11f19a56ed5b684f684d-20261130
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1912177458; Mon, 30 Nov 2026 09:16:40 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329AD606A31C;
+	Mon, 30 Nov 2026 01:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 329AD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=heFFrEt5
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 1A3AA45861;
+	Mon, 30 Nov 2026 12:16:47 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796001407;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+gnemFabxPi+E2F8l9PM8xebHJFgLWfmZ/835Kdgwfk=;
+	b=heFFrEt5sLVDEe3O/ddqRWYtkK8YwTGDRWY3Ls9uoP79peSbUAi+cYxkq3jIs7awLji+cO
+	MtiA1CYMG5Aul3DIHRy92EHOaAoXTu/EPGWI5r4FsdlUj/uE4igat9PXWWRA9AtFrFODyZ
+	ZcEORyb8dm3mi+ydSEGz1R+6b1LZB26ZYE6me6YHc5xp/EV4c3nkhD30MJR443w4C+LILT
+	MqWBrf4hPk46G0A6s8MF6d6w/khr6n0OekU41wJM72II70N4A/uanThdNIBj2adTa70Iro
+	W7e4FgZD9ces2nWGaVGHVICslog19MgY6HUzoOVno8VGuU5JtYGyrOh7E/Vzxw==
+X-GPT-Reason: This email is classified as legitimate personal/professional
+	communication. The message content is a technical software patch
+	(Linux kernel style) that aligns perfectly with the sender's identity
+	(Alastair D'Silva) and the recipient's mailbox (alastair@d-silva.org),
+	showing a clear personal/professional relationship. There are
+	no phishing indicators, no urgency or scare tactics, no suspicious
+	links, and the From/Return-Path domains are consistent with a
+	personal/professional domain.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v2 1/6] ntfs: mark the record dirtied by a resident write at iomap begin
-Date: Mon, 30 Nov 2026 09:16:30 +0800
-Message-Id: <20261130011635.18589-2-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261130011635.18589-1-zenghongling@kylinos.cn>
-References: <20261130011635.18589-1-zenghongling@kylinos.cn>
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 3/9] usb: ehci-platform: Increase EHCI_MAX_CLKS to 5
+Date: Mon, 30 Nov 2026 12:16:17 +1100
+Message-ID: <20261130011623.3475209-4-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,51 +97,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A buffered write to a resident attribute is copied straight into the
-mft record found by the search in ntfs_write_iomap_begin_resident().
-With an attribute list that record can be an extent record, while
-ntfs_write_iomap_end_resident() only marks the base inode dirty, so
-the record holding the copied data is never written out and the write
-is lost on a clean unmount.
+The Allwinner A733 EHCI controllers require 5 clocks (bus EHCI, bus
+OHCI, OHCI module, AHB USB SYS, and MBUS MSI-Lite2).
 
-Mark the record the lookup found at begin time, while the search
-context still points at it.  This is safe against a concurrent
-writeback of the record: extent records are only written out from the
-write_inode path of the base inode, which takes the same mrec_lock
-the write path holds until iomap_end.
+Increase EHCI_MAX_CLKS from 4 to 5 so ehci-platform enables all five
+clocks.
 
-Keep marking the base record in iomap_end.  The base record also
-holds the standard information, which the write's timestamp update
-modifies and which is likewise only written out when the record is
-marked dirty.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- fs/ntfs/iomap.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/usb/host/ehci-platform.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index ce916707f69b..8933f432aa68 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -682,6 +682,15 @@ static int ntfs_write_iomap_begin_resident(struct inode *inode, loff_t offset,
- 		goto out;
- 	}
+diff --git a/drivers/usb/host/ehci-platform.c b/drivers/usb/host/ehci-platform.c
+index f61f095cedab..cf40b7b8d1c1 100644
+--- a/drivers/usb/host/ehci-platform.c
++++ b/drivers/usb/host/ehci-platform.c
+@@ -40,7 +40,7 @@
+ #include "ehci.h"
  
-+	/*
-+	 * The record holding a resident attribute can be an extent record.
-+	 * Mark the record the lookup found dirty here, while the search
-+	 * context still points at it.  The writeout of the record cannot
-+	 * overtake the inline copy: it is serialized by the mrec_lock held
-+	 * until iomap_end.
-+	 */
-+	mark_mft_record_dirty(ctx->ntfs_ino);
-+
- 	a = ctx->attr;
- 	/* The total length of the attribute value. */
- 	attr_len = le32_to_cpu(a->data.resident.value_length);
+ #define DRIVER_DESC "EHCI generic platform driver"
+-#define EHCI_MAX_CLKS 4
++#define EHCI_MAX_CLKS 5
+ #define hcd_to_ehci_priv(h) ((struct ehci_platform_priv *)hcd_to_ehci(h)->priv)
+ 
+ #define BCM_USB_FIFO_THRESHOLD	0x00800040
 -- 
-2.25.1
+2.53.0
 
