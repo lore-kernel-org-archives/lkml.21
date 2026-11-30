@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796060422;
-	b=bqTg3NSqirXvvSrQyQ0SZ0/PKUUhuFgYm2bvUJBgVZnzvEiAZcwkezLpHwiW5qIEbbWO
-	 h+emK/2HtYrZPwPF7mp8gqKilxBtrMJDR8hqEvK3CGs/Xb8C+aOhGOb5p4bQdle1zWf2J
-	 hNYbdTET/ofPT5X4Onx+WqBTpJXniFIJK5zYQUt4pBkoxbOtC1bbqjF2yird5cKdI79WJ
-	 EUq7KTODv1vYewJL61HwdAeOuQDuxrtFa7+A2uBKjHsJ5zhxURGX3aX6M/7VuUJJhCTqr
-	 xqPILwvDtrs3ePjg1AbFM3mUk+Qerc8bsQXGwOo/TXV42y2XniEEVHfsUsOR6P02UlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060422;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fsLY+VJR3U91n1eckcBK0M4Vy9nnlOy46kT6wKQYcvc=;
-	b=o32H0ZVR2CYWnkbDUp7SsIG6AAhbtG2czo/KN/gMBiJyQeJcG6448UtX5HPo2OKowzrv
-	 vV0v891oyej9EO3Vm5UfvgbXDuzDVc5LUZtSYvE+mEvKrlQIoljr2dQ4IrzJlnF0LBYoa
-	 EBNWjzHf4+auYAZdhfaL9P7Rn8U3rAIBphy4QmuR0T7fkHJO0fqBFe86PCnuYv4sbT1Cz
-	 TQ27o7Cv2GU0MkBK9HZqjboNA/TnElgCG+TL3TWdQFqR7fVAlcCwfpRx6ta1C/jdHkNHR
-	 MJnGrg5gJxEJjZmbcE7n5CHXDlu6LMPYnSd0jnLB3PN3nFw3fv6FNheSiANAJK8ZPag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp58ZTBt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DF4606A331;
-	Mon, 30 Nov 2026 17:40:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp58ZTBt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796060421;
-	b=gynTpFAPeR1uaDuakt+NTSm/jzbxYTvWIWpReXcbcr7cV5T740oetUAMFh995LVkv/0W
-	 kEiJN2wX1Rnr97wXi5u14PbbG4rt27dHFOK+dHRRAJzJDOyUy1oEMK80qpwOYZQEh0682
-	 EM1t880krrqwfV5OccuMCQbFetBAktPymYT5EkdWmQGQinoe0Og6XZNBEU6cJDQZ/4Tw6
-	 F7TnPrGDCRvE198X0teC5baYQYxwtaU9B64qg5cwD8tUe1Uvktq1V4u7lCBL4KyZ65DX7
-	 2Hb9rlyWCk1w25vksdmzHBAPPl9T01Vl3vtL+fmGGWE7dsWWqVjbsVfxCFVy3ZPO8lw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796060421;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fsLY+VJR3U91n1eckcBK0M4Vy9nnlOy46kT6wKQYcvc=;
-	b=0qMJVkvK3D1WFBZMlxecOIkkdn898IgKtPhvrqiXoPtnoGFnJoRdrE6Nj42qn4g8DRVY
-	 SoxjHqlizLZPvHmmUcESKrK/pFt8uz2tJqZiJGm3YkbyOs8hWGSTayykhLBT6eL8D3lqF
-	 HtALzsni50jWAnfiKwiL1QdUCl+DhctScgKjvr0sVmjGUFKtMxdM2b9F1cbyDgp6K3ao1
-	 sd7xH5kRQCB+9HvO6az43qa89Bk/6Mp11DErZ/i9gtaj8JqRUor5sciKaJ52KUl8822XK
-	 36OIzlQZ1We3/0NhboK3IHim0G+t1gTlLsNRO75lyzS9zpB4tiNwv6S0OJg+yitv0bg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796060433;
+	b=lir2XzeSjCaOLg57ZZWwroJMkX/bsqSQATyR+HIn8nlri/rjVZQ0+WdPPoTVOy4HuD3a
+	 187NP82t/N5g6KTiTcPZWK/YLuzSEajGo1wSgY7Lwuhlz66Iuo2KosJ/wzzdLG8ynmRD7
+	 PxSpGFU2sRMvZWivGqLJJ2GKmKhQT0sXW1B4ESjlR4uGZcwK7olzecaAdksRK6HGnqm2l
+	 +o36JAz7P3Y1jbXwrznSXv/39lBs9AfBnIMoNwkS2IzPpWsJQhdRZmHZwb7B9M+fjvbws
+	 QyPHvk+zJcnmw2aLXIEDcwMNAUvm4bdcbHtuvIp68HnuVgMBfWqMeQIGSj/Xhe2H3TQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+	b=S7lfWdz+bIescCzLxwAX0iq4tDz075WMZdeqeP+7Fm+p6sRS0SF2sqc+JXSseikdev2g
+	 d2cCTFoMRaFPaQAM6e/S/DfXbJuQ2PSxCuo0SoKQWK+FwM9lfJKok/GELxVycdsaP4Fsb
+	 xFs1DOiFbfI3CMUSpaF5WkSty/ResDbkGllUDRdqyQzvfYlC0LUFn2ogSKJtcf/BUCTJw
+	 1w1gjcG1wDIo1d2uHOAFP83Y2KX0zUj9NsztZ17I1l4PMhroNNXcEYDIgDx0htWi5zkPK
+	 6DTJhXWy8IiNG/9MS5DVFnjSqWYhq7Ok40wR3jY+9W50p6AiqRKgAsPzFSuzsxjo8+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A99771F0089F;
-	Mon, 30 Nov 2026 17:40:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060421;
-	bh=fsLY+VJR3U91n1eckcBK0M4Vy9nnlOy46kT6wKQYcvc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Cp58ZTBtygAUsQJFW5a10l9S74v6AMvGLTTcp7onC37zrnxhyYj4MzT1nWCHcjgfz
-	 6g/qonTJdRVKjuShp8xlvlelSvJzhYffX6Ll3lUN1xCihN9kXbfK8DvRX8ICwo21xk
-	 C0TGskb40OHzkVQ2CmnCXnMeKOkR1Fm7bkobMVslPbTHjQZBEzkWUZw0T0PfL1j3Uc
-	 NzbqNy24D/0uzzYjnU2P5h96pz1ydtSl0KwaVKQimYZqYdhKQqzdiQnVcrK0htNPdm
-	 XXaJZPJiOGLUkA8xwAqTsTUA7Bbt2C6CzuD951jIFHLVpCugqM4wxVV/JzMMGOAzBX
-	 am82jStriqH9A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 391EB4E969;
-	Mon, 30 Nov 2026 17:40:10 +0000 (UTC)
-From: Fernando Monticelli via B4 Relay <devnull+Fernando.Monticelli.cern.ch@kernel.org>
-Date: Mon, 30 Nov 2026 14:40:09 -0300
-Subject: [PATCH] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Enable
- PWM backlight
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C63606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C63606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so105029955e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:40:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796060431; x=1796665231; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+        b=Syie7fdZs2DAGj0nqhx4DJJTCQzhFkUlHTZuXy8fy6XiDtX3H/J1ETFz2iZHOdWQ14
+         KcVIalbpAUT1w8sWZI5JkHWV7ulUC4oRsjPBuz+ojQTNEl9KI6PsMnh7FlD2E+LiHG+a
+         NqInz3WBUzlsxtctY6+fIlnUOc3PTcQ3p5RgSigbDHIj8Xwls67F+YycGsSK75JaENny
+         TzOO2wA7/6n3ytf5x1k+ZgLXnTrk7ZRmWGn7PxMUwJEWBAGS9nO43cHJhwxOfAOQ1DqY
+         LTIDDa81B2zXc6RHbB5Syud+8zEDHX4u4STS0U/T75OF0aszmANtPjjZzb9EceAP1PTM
+         uXAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060431; x=1796665231;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+        b=2ZX1KS/baGf7R401LBKOP2IB5BiA1uoKQYKVGHDb98fLiCjJ//sKd2FBYD7jdm+f31
+         NcnHYDVs7rLD3lZYq+NSTaF99KQYX35ha7Vj9yg3LnNlymMLXHvjysvQCa1BkDWsOg6V
+         oCBPQ0xA177okL2KtIh1wpIWzJNltFcjLkrCb2hZxb7mJhjm7XRoyRkr15A8oMEtIjQO
+         TVFI3ZTtv6fUkz9nrXHgW2f3AjDyMviZY1PqooxmJfX/5cVATYYGAU8lb5AJ1HPoURso
+         RFbqgQNx4Etc7AfwZn2/qSWhruSha5vqpdTGl0rEjncv/cBYwk2ELsPb5e2M0zsEg+ZV
+         7eRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGvs3kdfdAuUL5mhISAIiwkvj+AQstAaS4JSbNqS1pEIiOw7p5bZmFMl5YKpTLVYXalIO9ONqm7ixIHDq4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4ORyqrzt5U7G4HUJP2mi67pU7Pmph9QmCcm+l40bZkdHjwqqs
+	v6ClKLQqVeh+WVZy1GVFec2N2yAk69WmXCvBXmR/2guecZuvKvrgJ/PWEd5rrgaJDMU=
+X-Gm-Gg: AZFdTZdC24SqEbid/Wan3MpRT9gCxw4wQ65auEIuALuZahpysxvG5grRQ+KiGNYahHg
+	CBStsEdRjT7qFYI35KIu1SUOPy/6sqYXR4m9MXQswmGzq4Ze8UaPws0qEN2gXhpba9mu+ahLr0Y
+	5pdBisrB9Te6DJpADm1KqG+MdTIiDFq1KQEkSd6NAJ99mE0dHgqz+VVizO87xYkDuhJy0T6u6xU
+	sgOm6k58Oi9+7JJ9ws7CwE+AW80Kzz2EGVKus2tNkiXpSGXxwzHePajPtWjOaftTCV8UEeDq/8E
+	KE0G76v9eTEHxHr3fg5nwoYPReffbubYdC271/mcPqSp2q9gxt+xZA9kKU5jhbvW09I9EwKOVQp
+	ZGRTZ3a0iN/EFk7IBQu+YxK3SdgSSLNLhwTXnhjbxzjPO2gZOsEC7x52PMV9Eszi9VUjCO00Fwc
+	odupEHk8oGnsuMY2acR37PaAqH6ct56fcAp6EYvS6knFkNxzRh0fOrJfO9gHgDZM/f2vrpw8IVK
+	5n5w+KGJD6O/63uEC5zVMW7+uDA5/bsE3LOIWEAqrtVTlSrpFxOa62Oo8prKqlCD+BvwS5utP2R
+	3F6NlskGS/KYkQ91uQ6pbBPr0RaYeOfA1pOMGI+OZAvWoo2BdBe0BBuxUvksWJL4AJtGM/v4qCm
+	ciUCN80BRYY3k4wn0
+X-Received: by 2002:a05:600c:b85:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bb8892ca5amr686724355e9.24.1796060431046;
+        Mon, 30 Nov 2026 09:40:31 -0800 (PST)
+Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884b39b6sm879800775e9.12.2026.11.30.09.40.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:40:30 -0800 (PST)
+Date: Mon, 30 Nov 2026 18:40:29 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, 
+	virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, 
+	gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, 
+	karthiproffesional@gmail.com, michael.christie@oracle.com, oss.patchbox@gmail.com, 
+	sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, 
+	stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, 
+	virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, 
+	zhaoguohan@kylinos.cn
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+Message-ID: <aw20CBoztBUHo2O-@monoceros>
+References: <20261130105008-mutt-send-email-mst@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,147 +104,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-arm64-for-7-5-v1-1-c67eb7f42a47@cern.ch>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDtgbGrAq0gX+ZnoFBplolKQ3
- L2xXX6L907IJEwZhuYEoYMzL6lC3Rrws00TIYdq6NquV+reopV3rzEuggYf6C35aFzQjgLUZhW
- K/Pn9xuffeXcv8ts1gVK+RthGmXEAAAA=
-X-Change-ID: 20261130-arm64-for-7-5-caecf7bd4bed
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, ggo@tuxedocomputers.com, 
- Fernando Monticelli <Fernando.Monticelli@cern.ch>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060409; l=3446;
- i=Fernando.Monticelli@cern.ch; s=20261130; h=from:subject:message-id;
- bh=u46OMmdEKQXGz9dKgSpo6x9ptlBsjcfZK3TbKnxlxBY=;
- b=P8U6QpinkeNWMnA0ccIfzHE/6oQQRfbnK6TVhiu/pNTywgYd1+Wh0FwcUHxaxeXsTIx6htu5E
- 7Y9+B/uR8M7DrSGYlu9XlkKlaOO0uXUScVR9dfiYLVn90bWu8JdBA1/
-X-Developer-Key: i=Fernando.Monticelli@cern.ch; a=ed25519;
- pk=I/3Wph1Zz2cDgjBGY03IXvUaL5iq6PZZEatU/bxj7Tw=
-X-Endpoint-Received: by B4 Relay for Fernando.Monticelli@cern.ch/20261130
- with auth_id=1699
-X-Original-From: Fernando Monticelli <Fernando.Monticelli@cern.ch>
-Reply-To: Fernando.Monticelli@cern.ch
-Content-Transfer-Encoding: 7bit
-
-From: Fernando Monticelli <Fernando.Monticelli@cern.ch>
-
-The CSOT MNE007ZA3-2 eDP panel used in this laptop only supports
-brightness control through its PWM input pin (DPCD 0x702 = 0x81:
-BACKLIGHT_BRIGHTNESS_PWM_PIN_CAP set, BRIGHTNESS_AUX_SET_CAP clear), so
-the DP AUX backlight that panel-edp registers ends up with
-max_brightness = 0 and brightness cannot be changed.
-
-The Windows ACPI panel configuration (\_SB.GPU0._ROM) describes the
-backlight as PMIC PWM on PMIC index 1 (pm8550), bank 3, 9 bit, 2 kHz.
-The PWM input of the panel is connected to pm8550 gpio9. Routing LPG
-channel 4 to that pin through function "func1" does not work on this
-board (the panel stays dark at any duty cycle), but routing it through
-the DTEST1 line does. The backlight enable is pmc8380_3 gpio4, which
-the Windows display power sequence drives high and the firmware already
-leaves high.
-
-Describe the pwm-backlight and wire it up to the panel.
-
-Tested on a Medion SPRCHRGD 14 S1 (X1E78100, BIOS 1.04): brightness
-keys and the GNOME slider work across the whole range, and the
-backlight survives suspend/resume.
-
-Signed-off-by: Fernando Monticelli <Fernando.Monticelli@cern.ch>
----
- .../dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts    | 40 ++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts b/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts
-index 9b599917c15a..b161c98ba219 100644
---- a/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts
-+++ b/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts
-@@ -52,6 +52,20 @@ wcd938x: audio-codec {
- 		#sound-dai-cells = <1>;
- 	};
- 
-+	backlight: backlight {
-+		compatible = "pwm-backlight";
-+		pwms = <&pm8550_pwm 3 500000>;
-+
-+		brightness-levels = <0 2048 4096 8192 16384 65535>;
-+		num-interpolated-steps = <20>;
-+		default-brightness-level = <80>;
-+
-+		enable-gpios = <&pmc8380_3_gpios 4 GPIO_ACTIVE_HIGH>;
-+
-+		pinctrl-0 = <&edp_bl_en>, <&edp_bl_pwm>;
-+		pinctrl-names = "default";
-+	};
-+
- 	chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
-@@ -997,6 +1011,7 @@ &mdss_dp3 {
- 	aux-bus {
- 		panel {
- 			compatible = "edp-panel";
-+			backlight = <&backlight>;
- 			power-supply = <&vreg_edp_3p3>;
- 
- 			port {
-@@ -1084,6 +1099,11 @@ &pcie6a_port0 {
- };
- 
- &pm8550_gpios {
-+	edp_bl_pwm: edp-bl-pwm-state {
-+		pins = "gpio9";
-+		function = "dtest1";
-+	};
-+
- 	rtmr0_default: rtmr0-reset-n-active-state {
- 		pins = "gpio10";
- 		function = "normal";
-@@ -1103,6 +1123,16 @@ usb0_3p3_reg_en: usb0-3p3-reg-en-state {
- 	};
- };
- 
-+&pm8550_pwm {
-+	/*
-+	 * The panel PWM input is on pm8550 gpio9, which LPG channel 4 only
-+	 * reaches through the DTEST1 line (the func1 path does not work).
-+	 */
-+	qcom,dtest = <0 0>, <0 0>, <0 0>, <1 1>;
-+
-+	status = "okay";
-+};
-+
- &pm8550ve_9_gpios {
- 	usb0_1p8_reg_en: usb0-1p8-reg-en-state {
- 		pins = "gpio8";
-@@ -1114,6 +1144,16 @@ usb0_1p8_reg_en: usb0-1p8-reg-en-state {
- 	};
- };
- 
-+&pmc8380_3_gpios {
-+	edp_bl_en: edp-bl-en-state {
-+		pins = "gpio4";
-+		function = "normal";
-+		power-source = <1>; /* 1.8V */
-+		input-disable;
-+		output-enable;
-+	};
-+};
-+
- &pmc8380_5_gpios {
- 	usb0_pwr_1p15_reg_en: usb0-pwr-1p15-reg-en-state {
- 		pins = "gpio8";
-
----
-base-commit: dde0308a2f8867806a444df1fdd7e685b1c56d5b
-change-id: 20261130-arm64-for-7-5-caecf7bd4bed
-
-Best regards,
---  
-Fernando Monticelli <Fernando.Monticelli@cern.ch>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vh3zhuhpbt7durcn"
+Content-Disposition: inline
+In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
 
 
+--vh3zhuhpbt7durcn
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+MIME-Version: 1.0
+
+Hello,
+
+On Mon, Nov 30, 2026 at 10:50:08AM -0500, Michael S. Tsirkin wrote:
+> Sadly, a bunch of issues still left. Working on testing and merging.
+> Notably vduse is still borken, and v3 of a fix just landed in my
+> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
+> [...]
+> Uwe Kleine-K=F6nig (The Capable Hub) (1):
+>       virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
+
+While I appreciate that my patch goes in, I'd expected it to be merge
+window material and not go in this late in the stabilization phase. So
+if you respin before Linus pulls for further fixes, feel free to drop my
+patch. (But then please schedule it for the next merge window :-)
+
+Best regards
+Uwe
+
+--vh3zhuhpbt7durcn
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNtQoACgkQj4D7WH0S
+/k5uTAf9HLjTl73tvN0lzsqLISGnk7gOT/o5x9xJczJE/xJWJRYuRv8kKFnoFugT
+NMypzr6czofUotzCmIQaICxLCmJpErb5/z+9w0QJ4Debrtbjl055YsiiJzxRGgcB
+AdFBboTuGCPI78a8YJp59vi38fwGaXt2DKaGj09H5E04jMjIQl/DbE3mycgehMJt
+zibhxtHgksEFJ55l4jbHhtSgoT3FoNukikJu4qn+uC2vruhv5pUg1AICO7wEzNIq
+y65j9kF+n5qI1o/Nm4sKbxmpl3OYERD5hthM2+tRv42YaqMGLFYY6ty3DVxXHcQQ
+HmdwU2oUM9lEkiN4Sef96k6W01p73A==
+=aFay
+-----END PGP SIGNATURE-----
+
+--vh3zhuhpbt7durcn--
