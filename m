@@ -1,124 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045596;
-	b=akozroZ2ZSV+lMhCG0UboX3kXM1rsEG3I7t2H4uHTEtb6jPpdxYV0HrmStngXNUJl+rb
-	 9IJCkmFgUBXQuvL1CvbW7rt95RP/krVo48lm5b+4yTD5pX/qrve/+qXGPeKeTBKc8XBru
-	 ipicX7CmmxLgiEKZ47PUpC/3gI8hKn3EGkb0qr7oj/2zlApzWUJMGh8nUpmYk9DvLsPg1
-	 2ebkO69/uLLibdGKMVevo5Z7q7TT76DB8fvBnBLMDuz3B88CS0TYXTCzYZwzc3ImUtD6k
-	 eXdvXt/f0p1eG3dIgaFQ/RxdNfEORt0jVWMe6U/wUI3NGniWn76JlVroZNeZq5KuRbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045596;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796045609;
+	b=h5H9ujjCIcr7hWDeDlfV1HfQeVc4oMfiLv4P7NXEDxL7ti2/2DprDRIrFP8UQFq6Q/rz
+	 prbrYYELz2NWpXiktG5svfQ9fQaW5x7VDUw9HHvtKHDqwERARJ4MzheNwiyrnTHEJIJWV
+	 ywjVJCni4Q5z7IyDKI2oRZtk6yWxwevsr08uqGlzGqsiIKZAXo3PF7Syv4C6etUz4RWXq
+	 ubAZ8HuI8l1lRX06d4bCGBXV5ub2aSe7zldaznyj1qhl7rMT7WkYSWVIyTpGEZU6fAGXu
+	 3wBX3LLZ3gXcIARsXlY2jchBkMaA7hco0Wj3iwfX1NmCAuQy3s+1m+5uO8xj/9oxQAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045609;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L3ZZUpZQv6OH7J+TQEpaQ9xleVN0paIrZ1e0B72UU4M=;
-	b=beId9jgTp+jE1A772x1P7ozVMf6tSrl4uG8Af4jBdoj4Pus7E9z4SESHeppyo6v4foxS
-	 J8mjK7bGTkqGDWpu6JaSs+uD9lIp+qpetxX7dREgx93JVFVnAMmKrQ6Tfx5x2wqPweTz9
-	 lHPA8r7eLUImzvYLYxWI/MU+zm5YUUwXE0RfsbR8eU5su50zc4bn9giiCuNDTXtRMCluM
-	 eAsAfkvaztxJcPamnkN7/5w34rloR1iwSf23SwgZrW/nsVs071F02cGxG4yQtrNRw3/wW
-	 r3+73gHLYca7FWsZZwEU5loBY8hPW3RhCKU54RBt7Rz8XBtJiw2ixBJjRujitNiYFmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VV38tueD;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="M2/dEdrc";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=CBQDuzfrWXPZrdL1wcel2KmCxJRh9OOViil+D1albTI=;
+	b=PyUSTb9hyaaVCbZg9sEEyisYdFO88pqWBVBnfRM2nOCG5ROqQoGtohlwgjnH6rcYZ7Cj
+	 sSmiYuXLeMywbT1GfBmy6ki1I0ZHKEPM3+0iUUpdDnzAujaXkJ28/Lsh+uCHPrCUIgeTR
+	 D8jId6BxDoaqJ6JpzCW2wJqqQxUw8JQKcL0O8ZnZF/sp8Q15on8Q7ubgPv8svd3oTkzBw
+	 0pVR5DXXgihOeyZcFY1FjaPX86mSZtD+xDyCJEstbP5ep+mjDQlaMm50+BpFQtTvxLdCW
+	 S2AXJfWYo7GSwMmccnB8tt2qez9SeKiwN+Q2qg1OYEAco8zk9zruZjYOweTUGc6SLBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=fcD8I6CM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFD4606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EFD4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77EF0606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77EF0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VV38tueD;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=M2/dEdrc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796045595;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=L3ZZUpZQv6OH7J+TQEpaQ9xleVN0paIrZ1e0B72UU4M=;
-	b=VV38tueDX7PtMiCVcPdAN9+bbA68mpLxyISQ6iHLcsGcoAwRHKwV2X8eYFvKpMSglp3uX4
-	L3U8zTljJwD/JGwlUve3ohkpgbWT9U2eRqztozDs9g+BsYm0YZCko09eJ8Mh5kqSR88cHH
-	yOnhAutoQ0NYBYcocT1j6B3FtBJZcCQ=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-592-OKwLNIJDOx-olBNDX2H2MQ-1; Mon, 30 Nov 2026 13:33:13 +0000
-X-MC-Unique: OKwLNIJDOx-olBNDX2H2MQ-1
-X-Mimecast-MFC-AGG-ID: OKwLNIJDOx-olBNDX2H2MQ_1796045592
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a17741243eso22070995e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:33:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=fcD8I6CM
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c51a14bd405so693010366b.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:33:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796045608; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KFR8yL0WNSronJyPBgTYk1WfFSE+psLjtzx7M5J8sN1xmq6CmrXAv7JpjFWwK9gszz
+         dRYHEEul8KIkErMVkOwdro/tL/VheGTcfwkxBK8dr4Ynn3p8migRiF47RqzPINkJei1/
+         Wvy5VWWFF8lFeITMKHwzQDBgxFbVgnj8kquBf6bfiv7lflUwryiudjf6k+L5i1nINlzX
+         6o20QuZnl2kPXeqazAd9n6wO8DLV3KWW66SopTDUjJ3OcLKM7g8pK0m4RcZQzbFpDr99
+         2aEwQgWztkIzWAegyli/30A0Bj0Ly2tM/U+9A0Vygi/AsZ+xzHdfGZKNbNEh+D/RylDs
+         JQLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=CBQDuzfrWXPZrdL1wcel2KmCxJRh9OOViil+D1albTI=;
+        fh=fgsh42jJXrkoA0twtNba50scn9W0udFOz5ZDd5H3y2g=;
+        b=KuubhfW+bnG6ALq8sTlxjjGKe01YDHUHSLoI0FnfqMIdmrw+EHf7Fd0GBjnRC6svyb
+         Opwe8xkpC74bYIjk3BO1NAAj0NWui6kMK8F36iG+mc50lDLvOsza94sqrFHvm/S6dXOA
+         LfKbQFcg46y1wfOhYpoa9eSrtawtkrj928WDI/eC++jC12q7t57pwN5N21uuthnoUsW0
+         ELHtZjz98xCWCYbnvc/Ddr5Y0GPnh2F4fnUzkCB22TnLdpohz24MBh+CoV8KWZhuakTn
+         hhBxSDg62p0tjR3EckIkqKkLvrJVK0o65HllF7pKiydJxP9QQMYvLKgueDC9H5uVULLe
+         HDXQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796045592; x=1796650392; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L3ZZUpZQv6OH7J+TQEpaQ9xleVN0paIrZ1e0B72UU4M=;
-        b=M2/dEdrcsDpOE3jCKoBA9zQnz/vvM4rodDIui3YtR326DRCDDglL0CFslId2+ybYWU
-         zhVykR27QAbV01gtmUYK77tQwUatbBJeyEO/24FB0KakElTk5R98YBht+I7D/u+m6RKW
-         S3eqc/ldQh2dA0Nn30nmB398KVI9UcXrKXgw0/7HsQaJUb93ffHa51QIdlBhM9y6NuZn
-         zERwY8QRSmCpHdvQ/Mu8GILPem4rJaCL839c2cN61dLMa/DBMwvudJcl2sevQ4fNAKmI
-         E6hWDXXnUZa4eITCzTrFwTwV7rM/EFTTRZD7WuIx1xKj3ukS9KM9TaY1Ajab5/AAsEgo
-         yqVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045592; x=1796650392;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=cloudlinux.com; s=google; t=1796045608; x=1796650408; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L3ZZUpZQv6OH7J+TQEpaQ9xleVN0paIrZ1e0B72UU4M=;
-        b=fBD++5Gmh+neuTZaVXu1dDvFU/NsLGafiGO5Czwopg9UJcCwL6ch7IETSxaHZY7muS
-         X8KBilmfA3fzaIimZ0HdhFxeTqXUqqSEl17eEOr74sClH6cb1OHgAPFC9RyECziEutLO
-         lsPcjLCDeCx6OP41cO92ikZC3270wRB47AT+nk36VUVl6jwavpCXmGV31F4qzcWpTrzR
-         2qXrCXjg/pAIKYOt6c97+rEZtRKb4qz23Zpv1AkEK5kjxQ1zWrHwBS/MJVNyepYCMtoA
-         631TYsp59jhb19BEA8bzKynFO5NOZ1lO32krimHmq4w05ZiDyCzFF9VqJK0KqMMtIhqm
-         gqXg==
-X-Forwarded-Encrypted: i=1; AL+hErF+5TUU9xWbfD6FeZoJ9iCyutcBpYhyXsBzAdgDcSjEAi2CdncOJ015F/zB1YV35kTl8VK6XOa+CvSBc6A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//bi1aQN6lWlhc8ZCmizkl5tKhMkZXpMWOABOp72yn2vVmugGM
-	KMyueXYbuvnlh4ZZq8HxzfDGNxAZ2pZp1hztf3QvjDa5ECYmR7CVv6U8bN+EzMWnNhnN8kJbApv
-	4brngDTKIc4Y0obexKH81RyUIcbO+EPUztmwyXi0AgYT3i2qrX0a/xG2o+/dWio47
-X-Gm-Gg: AZFdTZdZhDkeykkCBu3QLM4jbf3WDMFWEL8BrUKPxHc1KVTgGYZlKgDIVnG5DPVY/+2
-	9SIhzoI+Cca5JBUFN7y+Cs3wPvSu5jp8foVIoj5+Tf7yCGLZiPpqF0LNZ4TK8QC9xzfcsgSiBaJ
-	cqYCCBKqgBqwR2xmAY2RLKvSkQgQk304i4VRCkETPG3EC7FAvYTVD5wkkk6gj0R9NEX7c4Z279J
-	ObUD3hS7tAtDxL+opIt+6Yx5BBRFBLC4nteGmIbTOHeDvXq56QEd71+Z078WRdupIW1u3nyzBda
-	va5z6mFwQ3ubawyL8Iz0pzrGNRLIRhfmFnWc/4tiymt0WEoPSAnKzbfy98JWElceqGVA/AlW37h
-	zbCnwhSGG0duq0eg2wfqSyGFcqse2Nm02KR1zLp8vNyhlE7Bxy5rZ5qcGM2RA3Ywb9jubgSqBeB
-	bbTJhQ/mY=
-X-Received: by 2002:a05:600d:1c:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bb9de0d5ffmr400418275e9.25.1796045591907;
-        Mon, 30 Nov 2026 05:33:11 -0800 (PST)
-X-Received: by 2002:a05:600d:1c:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bb9de0d5ffmr400417325e9.25.1796045591291;
-        Mon, 30 Nov 2026 05:33:11 -0800 (PST)
-Received: from aalbersh-thinkpadx1carbongen13.rmtcz.csb ([217.30.74.39])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm562658145e9.0.2026.11.30.05.33.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:33:09 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:33:08 +0100
-From: Andrey Albershteyn <aalbersh@redhat.com>
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, 
-	Dave Chinner <dgc@kernel.org>, linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, ntfs@lists.linux.dev, 
-	linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-unionfs@vger.kernel.org
-Subject: Re: [PATCH v3 5/5] docs: add fileattr API documentation
-Message-ID: <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-6-koray.fra@gmail.com>
+        bh=CBQDuzfrWXPZrdL1wcel2KmCxJRh9OOViil+D1albTI=;
+        b=fcD8I6CMKzUy7ACcYITKxhthkBFfv5KDrbaeqY6dBSZeHRdYNi0PW/hovDmlDM11rV
+         jnznU/1bFbBOkQ9x5zI79CJpdCj+4T3A03oP/XXyKRSu/QFmdeqAgWy/96xrYAuhrke1
+         CvgWLj6uilePARbNZ1RA6U9gW2I4zPi1xhBbfcQmS3x/Jq0bFvXEO1u3Qzw2F6gVyBfY
+         OMUPsYnagkpCwvYIwtzSvMoBYOAqKbvYF8skhQ1gJstcOGE5DvhA27/j4vKj2Lj3suv2
+         ve56WmrlP/6kU33Ow2aWBFgVxTTVZIAPdvGN7AN0b1rZVc8E0MVuRF8SHoaqAx25Hhgt
+         YEuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045608; x=1796650408;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CBQDuzfrWXPZrdL1wcel2KmCxJRh9OOViil+D1albTI=;
+        b=fdWTv5NjH3gzknNq7pDjRafPghzTmdTMOZw7ZcMFHVVvu6bWWbrkWKSTCj3lyfVYv0
+         DtmmQ7mKU7T5Y5VeOu9rM89B9FqANIj6N/KzV7Qm/0eyvEeY8JmLnJdCE+cEDMH6WNjy
+         IHB8+8He2UIkonuB/6Hd/SNQidNAGZoiQnhwNaDG7k80vDZ0gmEV3pV9dqEVavGjh0Ui
+         ZbvHXtAAm896ijCI/qutoARNeEukz9ABla/olwhCbhyc49gdzCnEDa665FgnGbSNBUaV
+         LHEZlR2+0AqipstZrsjfjVx4p3P7pBDMFJa7X4gZAsAxED5JvIUv27uaIOKKAjF+UWoC
+         t0xg==
+X-Forwarded-Encrypted: i=1; AL+hErGv4pKMGQsXVg+/JD121DUUml1XLgDsJG8VFS9rYjv3ZFuzcpa00hwfqDPEYWgDvcYw30Bjg37dnv+sOFI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Q1vNqV4/77i7xSkBaRfN63MWT4hUykEHpnZPh+YZiR9PUyB3c
+	eT7bsOz3ISmuEdEmpv+j2ZLrorQVEycVPb+jCvX6BefZ3ObwZr8OSIYVge/bCDpyOyOytdtV0p0
+	0nV4N8mYdaumD6naDRuX35vEOAUHwQew2oYfliTpALg==
+X-Gm-Gg: AZFdTZe7tr6Rse3FeP5YxcyCwIdkE5YpOIbIIgbAtr1nhDB9uxKdDItmNRciYS2zlhs
+	uWRERsQ2j5JMUoGCVd89OJ2ifHvYC+LlePQYC3nPpBGCTi/yamoo/VochCwRAFqp5xhjPMElHGK
+	wp8ZG6wY5AZpnSa626znxo3Qjz4e27OS+kiDoy4UykoLhlhlX+DhyB9n9JKtwlJFQTHTiTLGW67
+	wzrt/IOvbu97QYfiwdiuhOWg5PNlGH7Z5Yh8Omt/aTNbbXlDctc5QqYlGa6ftkrlhXZvIoI6EWc
+	g1C1JyNUpnyugAy4/+j0ttulAoX0u/FYQ9+Q3F0eYLaWmM/Oq28kCYoEyQuURMM6WHja7/ngeSK
+	w5RpM3cninIViMQMk9I7uriY1y/RBNFVkGksTb+zH
+X-Received: by 2002:a17:907:d01:b0:c51:8f06:99c0 with SMTP id
+ a640c23a62f3a-c518f06aa3dmr1652696266b.25.1796045607827; Mon, 30 Nov 2026
+ 05:33:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,51 +103,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129024233.2361718-6-koray.fra@gmail.com>
+References: <20261127142550.66326-1-rmustafin@cloudlinux.com> <179587778754.3135.634434342885030903@kernel.org>
+In-Reply-To: <179587778754.3135.634434342885030903@kernel.org>
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+Date: Mon, 30 Nov 2026 20:33:18 +0700
+X-Gm-Features: Aa3M54rlFEIjMRRyTihH3aojSExmxFfChG0_R0uIqWVbhsDFw2OFKs5KOAGCOVo
+Message-ID: <CAG6=z5vmGYE3qziF+0o5KVJESDZsqzSrGpiTyfuLNDsfMghx4w@mail.gmail.com>
+Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
+ frame's own socket
+To: netdev-bot+sashiko@kernel.org
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org, 
+	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-11-29 03:42:33, koraynilay wrote:
-> Add documentation for the fileattr API.
-> 
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->  Documentation/filesystems/fileattr.rst | 530 +++++++++++++++++++++++++
->  Documentation/filesystems/index.rst    |   1 +
->  Documentation/filesystems/vfs.rst      |  19 +-
->  include/uapi/linux/fs.h                |  28 +-
->  4 files changed, 568 insertions(+), 10 deletions(-)
->  create mode 100644 Documentation/filesystems/fileattr.rst
-> 
-> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/filesystems/fileattr.rst
-> new file mode 100644
-> index 000000000000..9e3515dc4517
-> --- /dev/null
-> +++ b/Documentation/filesystems/fileattr.rst
-> @@ -0,0 +1,530 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +
-> +============
-> +Fileattr API
-> +============
-> +
-> +Overview
-> +========
-> +
-> +The fileattr API provides a modern way (instead of the older
-> +``FS_IOC_[GS]ETFLAGS`` and ``FS_IOC_FS[GS]ETXATTR`` ioctls) to query and modify inode
-> +flags (like immutable and append-only).
+On Sat, Nov 28, 2026 at 9:56 PM <netdev-bot+sashiko@kernel.org> wrote:
+> > @@ -1832,7 +1832,7 @@ static int iptfs_is_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
+> > -     if (sk)
+> > +     if (skb_to_full_sk(skb))
+> >               xfrm_local_error(skb, pmtu);
+>
+> This fixes the IP-TFS caller. Is the same NULL dereference still
+> reachable through __xfrm6_output() when the SA is a plain IPv6
+> tunnel-mode ESP SA rather than IP-TFS?
 
-Note, there're man-pages for file_getattr()/file_setattr() merged
-for a next release [1] and [2]. The `struct file_attr` man page is
-already merged in 6.20 [3].
+[ ... ]
 
-I think it worth referencing these and maybe focus this doc more on
-internals?
+> Since this is tagged for stable, could __xfrm6_output() also check
+> skb_to_full_sk(skb)?
 
-1: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=f73700438c6cdbe80a28619dbc3f41708e339247
-2: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=e5a0a8c70331002298f070920e18ee0ffbcdad32
-3: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=8afa46e2ada9331c44d91026f1214b8ad4c1cfaf
+__xfrm6_output() is fixed by the earlier patch, which this one follows
+up:
+https://lore.kernel.org/all/20261123104236.4179425-1-rmustafin@cloudlinux.com/
 
--- 
-- Andrey
+> > -             if (xtfs->cfg.dont_frag && iptfs_is_too_big(sk, skb, pmtu)) {
+> > +             if (xtfs->cfg.dont_frag && iptfs_is_too_big(skb, pmtu)) {
+>
+> This isn't a bug introduced by this patch, but can this deadlock on
+> x->lock?
+
+It is pre-existing and this patch does not change the locking. Whether
+it can really deadlock needs a separate look.
+
+Br,
+Rustam
