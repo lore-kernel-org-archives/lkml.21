@@ -1,116 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059693;
-	b=zGuUHkAG8Jt32gFHuiaKHiNsWU0WSEW29n+J6Replbd+9AGp0KevrGDxbs/bUIk0wZoT
-	 9a9otfyrD4/NW++YeQmc0kv4KRZ8qGZai5NuhHAaCRMI9ucryWMd/2KaHybetYXlFzc4k
-	 8tNqLSpuKa0hcGfxxc/gQknjOMFsxND92IBhTGjqx2IbS4dpn1IMcoLmDoyPZtJjh07OG
-	 Ks/IiGeJ32SXkNPTb2YNqn7sl0qR5Qf5P6IY1P95KaKlefkYblKwh8krFIIyBpnmm8PMM
-	 otwrrFbrgm9WFweHRWdbSNGJAIclUzPX5be7FRNAACNrZvOO0CbMQAvVIjO7ATcxVww==
+	t=1796059703;
+	b=LSEa76gbCmuzCP4ZlwBHqUGAyVtNSup3w8/Jjhw8IA27xQglZNKXtyQEdxr9biR7dzed
+	 1PHphf6usWSQ8JgN/itysKmY2NtrEwqPjTxvbGifFWaTft+j9gQJBotY54X0a6YtprUcP
+	 HFqUDgzCz+3ho2FdE0vNQ4nXPdPgFK5k+3KyrZ+vycNkoN7XU6bjFloFIgSUZsFX58Pfb
+	 gIMlvWaU+4W0FF0cYkztE/urGwyPC6n9/yjyfHYSZZ7yWwQpEZ9S9mPz2USOWsMhDsSlN
+	 Py9H+HJw8p8SKOGYV2cVDWECJc9bDpo0+wejprDBrxO4I0Ixqh6DY8Pju5oZtJPWDOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059693;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059703;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
-	b=nDGiCuXI9lS7FhfqgyPZBFrBC4uSgHQS7Wv4JorPSnhzkQY4i/63N88LmEwoKofAeFaE
-	 +vmo6VCVX+Ookui4RIjiSN2W9erkZtWscUs9Oda9/bLHs0oi+Q/ERw6g0GepQ4/TzPqux
-	 DIG41chJZLw5VewGUxwR2OESDJ5fzWSHmG2jPmE5Qs6+Zi7TxJ7XQ3oJdXIx/28AQePWP
-	 tPrBSiTTAouueRoQYYreyuZeH3HCb/KQHkmrbY+1iqgkCpclBiVe+NZ/CMq1XkzbagG9/
-	 PgC+1SJILiQVJfFcHffxF2Ws6juCzhDaaSl9715s+yQNFiWsrx82SeB/PDLXeIR4oXw==
+	bh=HyTrsOSzHsELD5P3Nkgf+M0La/e/+p3I/xxJbbojyuo=;
+	b=rmGai26A5ex6NkDsK6sMRxOreym0+Z01IhJcU85QW1CAPiLzhZJa8J38VEJG5CcizZhp
+	 Rj5iCOAbLvBA84P4RoGGGcPLfT5raW+n1Eqo93Kn79dH8SpTyJVEvZvVMOSzHH/5iYm7O
+	 viC8azHR8fNITBWizioDp3dhIiP/sSZNIxoyyamIWOyQyFiRYt8EY3EgWmPt/jam72sBb
+	 D5XiSLVvGQkHTx21Ejg/BC1CCwyAMIY3EO+oIRDyxK/zWmfRG1xfTA3K1oojM7bhIN7vg
+	 qi8g47zYSDCXAGsMqih6hhQjz/NPY1hnUdkyiN73CGpLozURi2wMLzz9l2zggjDpJdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzTgCqPI;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rJ3kDVeD;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUFKaubL;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C722606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:28:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C722606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BC2606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BC2606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzTgCqPI;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rJ3kDVeD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796059693;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
-	b=EzTgCqPIN6dATujrJg+sDoR6Yzbj9w3IH7tWRNecVQfh6ia8abR9NdgLHqfdrN2Wqkqgf6
-	gguFwvWIIRbYRzF2y4LgL4SERnXzDYbmxx5JuiaZCTlfp9gAqMiBn15i5dSjjq2wcgIy4/
-	C/k4lPXLaG3VKjkNmJSQstHFVkiOTnA=
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
- [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-599-VLwT77E0OAileAKDIUg2vQ-1; Mon, 30 Nov 2026 17:28:09 +0000
-X-MC-Unique: VLwT77E0OAileAKDIUg2vQ-1
-X-Mimecast-MFC-AGG-ID: VLwT77E0OAileAKDIUg2vQ_1796059688
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c50547b4992so750069166b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:28:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUFKaubL
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso9588527f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:28:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796059688; x=1796664488; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796059701; x=1796664501; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
-        b=rJ3kDVeD4c77M17Vku2oWEMfN6fYcrOncrpnWfOX0nnjKYb9+5/oXPHXxeKszb/FPd
-         GuTm8Ix3wVcDE1THEWv6EMixgjchXSovG12w5PrAFpwG7WcwICuHxMdmiu/woxLL7ZxP
-         2niyDKCqDX2BOMT3m9QjBRwN7LiGMmL71IMIMBxxu0EkRuMkpQJ8xz6pSwRXW6uEEQ5g
-         P5M+HN121fSZEPE9LUKvu52HX5PBQdhEL2IveAzwAftHugk1CmJrMSR2gJcVZg+5k8jJ
-         2azhTkWyNuIyevF/a6g94TXRsH6LxN+FMUXPMJfr6tGOLpweCOwJyyYLhc/7xB1zWfBS
-         Td8Q==
+        bh=HyTrsOSzHsELD5P3Nkgf+M0La/e/+p3I/xxJbbojyuo=;
+        b=kUFKaubLkvWaZfBC83u297EGaIisJ9sJXf8u+98xCN6cMTNst49HGKOJAbei9IwhbD
+         Ch3tV+8sCVKqQ+lrPNzUCOKR4jRcU7RsH9PuuDyM6/VlyGbJLFQ8kvwbpUwLEPHbSzkD
+         FqzEfchsjMZbEwaZf+k2zODY0C7CyguLkuulIi0LqVF2t77Uv6YLxeSatYJ2AKePekZ0
+         J703SEIdKQVrwoj6uz/decljMutPGHARQedy+kaiCGcNTX81s1Tv2y8WhdBFrVwtmI1r
+         6jI0NdlHrAN60e/8MZSIpocRZ4ql08HjfeUF6clo2zx3/PH2tMThBg8+uKyAxgOl+QSw
+         0u9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059688; x=1796664488;
+        d=1e100.net; s=20260707; t=1796059701; x=1796664501;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
-        b=GPdRKau/JS5GUlDLSSqRH37RhspuEA5sB58rTLHdXyoJl0Jf3GeFR1GxW4MnD7qPQz
-         Pe5abiWfLX1lCFTYU4kJ0+BjyQK0MSjkUUiw+/DnppUqeakfu9MpQm5hR1uLDju7HTeF
-         SQ3lO2UKR4qpjSnlhcCI3iPr/hQ3lLV9D3jSkC9AZKTPSov9lvlcvkoGCNrp9ObG4tnr
-         G5PcYOgWIAVatJMscPyR5vL4vxNcRiVpcR6ycYcs3dvwAZxN/XEOciVngJ/vLJ18NsXR
-         j2qhBfKFR2AIrM5WHXOwMAjUM3+EJ+Mi6+O9OAjdhYul8g4/96HWLDqkU2/YFnN06cE5
-         TQwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHoXDR6dfA6SBSqOr5lubyH1Up3roApXdE4xHeJQgFjIQouFakLwUQzbuQVo2S2vYJwElM4V4Jl24KI8D8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8wqIbR+cZB3nrh8lxNGLNQYZq+Pf5dLaKYydJ9jjQejYSS6Mv+
-	xTfulRW8vkM3xAuHMmsOqYWJS0BPRE76v+Y85elJ94DtYFGfDodG4fYhk5CsAOPQLdk8fKKhoEf
-	rY/17/fQBDOSB6WAlxGaMG33aGEbVW/jmAUIchPFHaoUi3izkClEV+tma0b38I1C5xw==
-X-Gm-Gg: AZFdTZfzIDSdMYxZVZQB45COnnI8OdxMWdnplCprtUxy6i4G1M3o2UlFmvVFRscd+++
-	K6YOI0DOr2ogfDVrycvBA4pbaN2ftD4/nG+hH8ZaS6ucmWqPahTlwr8G9DbLLvY40lwKhs9shPv
-	1/0k7m6OowZkUZZCuFwI3PUaDivn9/jeYMwMSS5vxiXUvuqjP2Z2pmOvF8CyHIpJiBYB3YSsYQT
-	ZUsjLm/3AUUqng1MpHYlEnTWUM2ea0lHvGN2FnMcE/xOCdtYDSFtlt7RbGW3auk/6iBqf09j5s0
-	mf/NBd5qmFVCx/fTbS75tb/J45J38SLvFppcfWT4lStmrBFiDST1CCWsO+dXVgyyrbV8LSDFyOi
-	33BALo9V9QSbaj4gCnIuNFZjLlJMVh6MgiaBYB+YoveWXPJoXe305ChjIyRmILOdJwNmnZL+1S7
-	Ki8ccTN0ocADwN9L4S/X5Z/HoDYg3GA3cyGTxPDdSM9pidsLBy029RBUXPjgFXl1epSpKsxvxqm
-	hDTS9Ix8kcwX2k7dXgPRHPMTBZ9f6PrP2icAOkmP9K+ZP2s+Inx
-X-Received: by 2002:a17:906:f885:b0:c4c:fd37:bb0c with SMTP id a640c23a62f3a-c513aaea94amr1905190266b.29.1796059688017;
-        Mon, 30 Nov 2026 09:28:08 -0800 (PST)
-X-Received: by 2002:a17:906:f885:b0:c4c:fd37:bb0c with SMTP id a640c23a62f3a-c513aaea94amr1905188866b.29.1796059687564;
-        Mon, 30 Nov 2026 09:28:07 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8f70fsm1173941066b.40.2026.11.30.09.28.06
+        bh=HyTrsOSzHsELD5P3Nkgf+M0La/e/+p3I/xxJbbojyuo=;
+        b=Y7npYA7k8fMRp9i6mUie5K6eL4UQCAXcSisv3ftmvyBDOF9GnljbkZMWwdpfel/jFo
+         K6wfDncXW2fWUqyeIPigfjIFPGd7iJfs4ZeJYkQum7np58HRImlONcsyut25pFx8YRRm
+         A8c179P1iPfAYPy+NLmOhMlkHgjr0hNJCBfBBzvDDTm05Mc/hbRTVKa2blA+lFNLuaoA
+         dHc65ktsfyMqeTszKrWk8NzHQNqkQVEeOG7jAOofYhowR3CRNhBwgMcLTAP1IPdV+PUq
+         02jnDZKCpY2akUHydTn6kQJM+kBpXX39PshBWbgO5EOtCwkXZaH25s5F//DuXxSjvGhF
+         yvdg==
+X-Forwarded-Encrypted: i=1; AL+hErFP6O3G7rVibjxZ+UfWx6JJN+sQFU4o9hvk1Mt9jMIgF/ahan22wET4/vqO3A74/mMuSimPglm9IqmzbbA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9q0qveClJCzh1LIJ1DlJqw4M1Q73NQ7TpIJvhS1q9QzcueGVtm
+	jJG2YrHZWgBl/1TsPd98h9RV70kQAXgF5BRUMUmeMjapqXBU2r4Gixnk
+X-Gm-Gg: AZFdTZebtzgOG5FudCh9DM+mHDBgDt2M5GjP6Nhr3GdUPXJwzg119GJTNR51BW4iqFK
+	Ag+1x+Vrkcq48+3w4kZ46ZhAaO/AAwoMoFyd53JG8R+Zbx69IS7sfZvJh3hcJN5hAvLLYcyfPxE
+	TNRwz9lLA6DYFG/NcxaPZ8yNRBcN5AZVjcz5PuhdLfEpwzKH7fORQSqdQ5/6B/bJivvnfdr7LgD
+	2dsgJZWOd4XcFwJtDTiPgQGD0gjbAVlZoXEks7RnYK/+ayWWCBw53nXTLogGKMMa4nwacjXhVR0
+	WcBGKp5hOn9LyBQE3VBE2f1JjZf6eic0Jo1PtmDak/NC8aerB8bnqMcJJOApje41htyL4bPV1aU
+	qn2ACNdi4EnpnKLj7EgcfoZqsdtxBXEd/xG7CWrNxx6ag8FLzjuF7m4QKqg4YiYQE5sGfm9XDkq
+	n4Usu7XgUB8GHB7ci5w8tHiy+B9kmd8qYzN5d5A7eoGDFZWagHzxbHuD+9qR7D+KjhOrhc4CDqp
+	d6BHspAaJ17vJ53ceYFJDVTVvxmHTxdlP++L4KCNJe9ikkXVtRwo2+L8vqz+lMnqV/C8sOW+AlC
+	GDi3sOZIjJQr4Po1p324+5buWkLuJR9S3sRpk7LYWm/2PIx+sQ3IesU5Nw1g+sisAmaJ4H+gFYz
+	QANKZ7rhT4F3FGO6mm6PxQETDQJSh/J2m0UC+2u2GfsKjTSB7TWH375HDT8yChf56J3dOr+E=
+X-Received: by 2002:a05:6000:2887:b0:4b3:e5d7:215a with SMTP id ffacd0b85a97d-4b3e5d72317mr52662157f8f.24.1796059700662;
+        Mon, 30 Nov 2026 09:28:20 -0800 (PST)
+Received: from fedora-portable.home (2a01cb0082e4ed0003fef01df0cf8b0e.ipv6.abo.wanadoo.fr. [2a01:cb00:82e4:ed00:3fe:f01d:f0cf:8b0e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm62954046f8f.47.2026.11.30.09.28.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:28:07 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 0/5] ceph: reduce mdsc->mutex contention in the cephfs kclient
-Date: Mon, 30 Nov 2026 17:28:05 +0000
-Message-Id: <20261130172806.129767-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261126-ceph-mdsc-mutex-optimization-v8-0-5bb2299ef4ee@clyso.com>
-References: <20261126-ceph-mdsc-mutex-optimization-v8-0-5bb2299ef4ee@clyso.com>
+        Mon, 30 Nov 2026 09:28:18 -0800 (PST)
+From: Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
+X-Google-Original-From: Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
+Subject: [PATCH v9] x86/amd_node: Continue initialization even if SMN reservation fails
+Date: Mon, 30 Nov 2026 18:28:15 +0100
+Message-ID: <20261130172815.18404-1-ilan.bonneauzamon@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261129181258.GAawxrKj-7W6xvu9Jy@fat_crate.local>
+References: <20261129181258.GAawxrKj-7W6xvu9Jy@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,29 +108,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Xiubo,
+On multi-root AMD systems, another driver or firmware mechanism may
+already have reserved the PCI config space of a single root device.
+Aborting amd_smn_init() on the first reservation failure needlessly
+prevents initializing and protecting the SMN registers on the remaining
+roots.
 
-Thanks for fixing the replay wakeup and the async-create submitter
-self-wait from v7. There are still three issues to address:
+However, if reserving PCI config space fails for every discovered root,
+no SMN protection is in place at all and initialization must still
+fail with -EEXIST.
 
-Patch 4 drops mdsc->mutex before create_request_message() reads
-mdsc->mdsmap->m_epoch. A map update can free that map during the read.
-The ceph_monc_got_map() call also reads the epoch after unlocking.
-Please capture the epoch under the mutex for both paths.
+Suggested-by: Yazen Ghannam <yazen.ghannam@amd.com>
+Suggested-by: Mario Limonciello <mario.limonciello@amd.com>
+Signed-off-by: Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
+---
+Changes in v9:
+- Rewrite commit message to focus on why the change is needed rather
+  than describing what the diff does.
+Changes in v8:
+- Track failed reservations and return -EEXIST if all roots fail.
+- Add Suggested-by tag for Mario Limonciello.
+---
+ arch/x86/kernel/amd_node.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-In patch 5, a delayed forward handler can redispatch after the original
-sender has handled RESEND, even after a safe reply has unregistered the
-request but before GOT_RESULT is set. A delayed kick can also send a
-request that has since been put back on a session wait list, leaving its
-wait node linked. Please give each resend one dispatch owner, reject
-stale work at handoff, and unlink the wait node before sending.
+diff --git a/arch/x86/kernel/amd_node.c b/arch/x86/kernel/amd_node.c
+index b7926ba3610a..14a97df63ce2 100644
+--- a/arch/x86/kernel/amd_node.c
++++ b/arch/x86/kernel/amd_node.c
+@@ -250,8 +250,8 @@ __setup("amd_smn_debugfs_enable", amd_smn_enable_dfs);
+ 
+ static int __init amd_smn_init(void)
+ {
+-	u16 count, num_roots, roots_per_node, node, num_nodes;
+-	struct pci_dev *root __free(pci_dev_put) = NULL;
++	u16 count, num_roots = 0, failed = 0, roots_per_node, node, num_nodes;
++	struct pci_dev *root = NULL;
+ 
+ 	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
+ 		return 0;
+@@ -261,7 +261,6 @@ static int __init amd_smn_init(void)
+ 	if (amd_roots)
+ 		return 0;
+ 
+-	num_roots = 0;
+ 	while ((root = get_next_root(root))) {
+ 		pci_dbg(root, "Reserving PCI config space\n");
+ 
+@@ -272,8 +271,8 @@ static int __init amd_smn_init(void)
+ 		 * specific registers piecemeal.
+ 		 */
+ 		if (!pci_request_config_region_exclusive(root, 0, PCI_CFG_SPACE_SIZE, NULL)) {
+-			pci_err(root, "Failed to reserve config space\n");
+-			return -EEXIST;
++			pci_warn(root, "Failed to reserve config space\n");
++			failed++;
+ 		}
+ 
+ 		num_roots++;
+@@ -284,6 +283,9 @@ static int __init amd_smn_init(void)
+ 	if (!num_roots)
+ 		return -ENODEV;
+ 
++	if (failed == num_roots)
++		return -EEXIST;
++
+ 	num_nodes = amd_num_nodes();
+ 	amd_roots = kzalloc_objs(*amd_roots, num_nodes);
+ 	if (!amd_roots)
+-- 
+2.56.1
 
-Once request encoding runs outside the mutex, it can pick up the zero
-that __unregister_request() stores in oldest_tid before publishing the
-next TID. An MDS that interprets zero as trim-all can then discard
-completion records the client still needs for retries. Please compute
-the replacement before publishing oldest_tid, so removal doesn't
-expose zero when another tracked request remains.
-
-Thanks,
-Alex
