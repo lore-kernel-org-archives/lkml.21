@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.216.20.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004735;
-	b=3J9OIcjmvkUWrugCJo6X4IvdHIZ4bQ/m4xus2Vyejg0ZbhAwUwMl/w02K+QW+azH05cP
-	 m9coYabC+I10Pj0pldS9dW8xQfL/EMfAXF6c49K3ii4qBC4kii4AcUHGTDJ1+Zkvk6obw
-	 +YSRthBF9sIv657jwo/MDK0TkJDxKrtq+JEDYPyZDVzA046JaARjvpL606JaIdC/+3WXH
-	 GIM+zMiEqpNqRG4iKCfFpM8VXK+TNeChTB7afmjRhlQxAihw0NiDvwicGe0/m/cYMwHRV
-	 db0Aub819m+skg19bcslU1598KHVS5gJkNT1KZoUk+nwQjsjoET1qT36vRbvE6dxkiA==
+	t=1796004766;
+	b=3Dlq/vbAUJa/ptQwFPLhOk1Zte023f7uMFMvNn5HAIfenmssgxF9oHsSawcxQbbTIT4O
+	 S64j5twasRF23XUqsge7GXeC2IfxyViRBurclKw0vllNcq3p8/v7hRND5JchbI5TvoCmM
+	 M5X+kzhuEjAUBoMlPD4tM2XI3CragenZL9MXDf4Hn+gDODyhnMkY/fOxK96T8LT8zF5P1
+	 rLsTa24CmFKed9FbknD1Orohbh8pcWNsihNi5BvID4+t3bAXGndTRyS2KUDRQtgD3csug
+	 F+fhTwTcSJKsETyBrJOPPHfJydYfTHibZNH/M1B+Zm9/DgkM8J9TnTRVTEcvgN9/lcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004735;
-	h=DMARC-Filter:Received-SPF:Received:From:To:Cc:Subject:
-	 X-TERRACE-DUMMYSUBJECT:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
-	 X-TERRACE-SUPERWHITEIP:X-TERRACE-SID:X-TERRACE-CLASSID;
-	bh=HB7F9Jb1Dfb7FPT29Rennts2GXh45gXWRkXd4Pn2TrY=;
-	b=WBFCecgUCU/PoOpz69yCpflOvNSSI7e9JoFJEUD9/nne/+g0hoGB8jcjHrYUaMTG6Z9K
-	 JWrdcDFauyFZJ30YQHUWEbCRdUVn8/UQhX1PCpOcd06bDHmX2skVYUWGmu+job33BrSlX
-	 ESvB3pyNY8/AJsXQ9c+aoGAuR607ylAqjUBbrfpKZPKDwWv1+SHZCBuO4uCZQ3YwTtFMk
-	 cUlxn/z5HT7RhEL7818GWHLnX2aZzC2b4AEJAL18mpTnws/Ch+wYy5n97p3RQz5EpIYal
-	 DDckF6C9J3eYLbK1s+DMMqrwzwnZOhTieJTdPRWIVEMxAzZoaGKaUSs9rCLyptHiKlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004766;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uZEgUBZo5SDQA/yVwv6sSt5IrbhQXbrpEe7uFwuXrZM=;
+	b=eGc3Pg9XfKw4JiJj4Ex5g0i25r4L9jz5Qo/o7MaZlKNJf0BGjLYOaFDt1O/RZfq6AR30
+	 Y/zfZb1TXSt9vApWyY53GKesTg9uCtlmcOdK7kDQvOAgBMYBpaXsw3Q9HGKKxsgYrmX8q
+	 /nCNOm3yHZbyxEfwKSpDydMGsqBKt5Wr98KVQESP1DjFgIY2RFDi5G28SawAUKhzZXXvD
+	 T7E8UgTYFBjciQ8FA/diozUWHTs0viBtaEY7H6o/eP3b/qMX1Q+nlGx98NMzWdzZ1nrYv
+	 DPJuHvC7p7uaYbf7r+kE5RIJvZeNgA0wlDmHWSTfndtFA+RSl3KYPkv98G5tMb0j0Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pribit.com;
-	spf=pass smtp.mailfrom=pribit.com;
-	arc=none smtp.remote-ip=35.216.20.220
-Received: from prod-dose-smtp-3.daouoffice.com (prod-dose-smtp-3.daouoffice.com [35.216.20.220])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KdYugQBQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE633606A31D;
-	Mon, 30 Nov 2026 02:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE633606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pribit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pribit.com
-Received-SPF: SoftFail 
-	client-ip="106.245.249.210" envelope-from="his1415@pribit.com" 
-Received: from [106.245.249.210] ([106.245.249.210]) 
-          by prod-dose-smtp-3.daouoffice.com ([10.37.10.10]) 
-          with ESMTP id 1796004661.930717.140446839821888.prod-dose-smtp-3
-          for <>; 
-          Mon, 30 Nov 2026 11:11:01 +0900 (KST) 
-From: Hong In-su <his1415@pribit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	sd@queasysnail.net,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	his1415@pribit.com
-Subject: Re: [PATCH ipsec-next v3 2/2] xfrm: add ARIA GCM support
-X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
-Date: Mon, 30 Nov 2026 02:10:59 +0000
-Message-ID: <20261130021059.73163-1-his1415@pribit.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179583319029.3135.1719122173893517950@kernel.org>
-References: <179583319029.3135.1719122173893517950@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D03606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:12:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KdYugQBQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABBD31F00899;
+	Mon, 30 Nov 2026 02:12:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796004765;
+	bh=uZEgUBZo5SDQA/yVwv6sSt5IrbhQXbrpEe7uFwuXrZM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KdYugQBQrNF8kQeofI7ZVWtQenEMAMNsaDxsjonEDpO2en3o1d2CVuP7v2nnb4i1Y
+	 sjTVsiy6n/u+yR9izeEZJUwaAckJjwX7wXv5SjdrJFHVWlinHk7y/+84APKWHL8j+H
+	 vxOCMscw6FrAafV/zoJXAUuY8R0fOFifmHkD7TjA=
+Date: Sun, 29 Nov 2026 18:12:45 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Gregory Price
+ <gourry@gourry.net>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tmpfs: escape the space in the mpol mount option
+Message-Id: <20261129181245.b72c78f8e75252dbe582dbbe@linux-foundation.org>
+In-Reply-To: <20261130020905.79031-1-evanfengff@gmail.com>
+References: <20261128233747.60722-1-evanfengff@gmail.com>
+	<20261128181319.fefb285a551d3e477a38237f@linux-foundation.org>
+	<20261130020905.79031-1-evanfengff@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,33 +58,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TERRACE-SPAMMARK: NO       (SR:11.72)                     
-  (by Terrace)                                                  
-X-TERRACE-SUPERWHITEIP: pribit_com_packetgoOS
-X-TERRACE-SID: 1796004661.930717.140446839821888.prod-dose-smtp-3
-X-TERRACE-CLASSID: Terrace Spam system                                      
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thanks for the review.
+On Sun, 29 Nov 2026 18:09:05 -0800 Yifan Feng <evanfengff@gmail.com> wrote:
 
-The NFP offload issue is valid. I have prepared a fix to reject
-unrecognized encryption algorithms with SADB_EALG_NONE, while
-preserving the existing handling of AH and ChaCha20-Poly1305.
+> On Sat, 28 Nov 2026 18:13:19 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+> 
+> > >   # mount -t tmpfs -o 'mpol=prefer (many):0-1' none /mnt
+> >
+> > what's in /proc mounts at this point?
+> 
+>   none /mnt tmpfs rw,relatime,inode64,mpol=prefer (many):0-1 0 0
+> 
+> That is seven fields where six are expected. findmnt and getmntent()
+> stop at the space, so the options they return end in "mpol=prefer".
+> 
+> > and what does /proc/mounts look like after making this change?
+> 
+> After the mount:
+> 
+>   none /mnt tmpfs rw,relatime,inode64,mpol=prefer\040(many):0-1 0 0
+> 
+> After the remount with size=128M:
+> 
+>   none /mnt tmpfs rw,relatime,size=131072k,inode64,mpol=prefer\040(many):0-1 0 0
+> 
+> findmnt and getmntent() decode the \040, and the options they return
+> end in "mpol=prefer (many):0-1".
 
-The fix returns -EOPNOTSUPP instead of -EINVAL to allow fallback
-to software crypto.
+Great, thanks.
 
-I have also added test vectors for rfc3686(ctr(aria)) and
-rfc4106(gcm(aria)), covering all three ARIA key lengths and all
-three supported ICV lengths for GCM.
+> I can send a v2 with these lines in the changelog if you prefer.
 
-The changes have been compile-tested. I plan to run the crypto
-self-tests before submitting v4.
-
-Thanks,
-Hong In-su
-
-pw-bot: cr
-
-
+If you could please.  I expect David will be processing this patch.
