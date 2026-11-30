@@ -1,64 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796011700;
-	b=Z7Bx5EGpbCRejZCVVkOfCT4h8mnANsofOisSpR8foRH/nd1FrALLkOCNSWOHk7DiHdB5
-	 Yl6dF1/lazOW6TYVccqUMsYeYqTW1Q8a+IVBSXL6XFUs+t5aSYWGyrRSS9yW/QSjKzF0u
-	 IR1QW1X47TeQ5aDfT9Sf9+oIL18e5G28FHiMdfEpcemiDThOxrzGxvd3uPZfPeaZZXCPL
-	 sCz6gcZ+Hwp/XZGeNAzyHkIzoXagd9+z+OwIXw1aqZLobOIVyHkwJp2A+dR/25At1QUxx
-	 zV+UTYHSPGhItzaQRAjWRF9E+hJhv5gVC55dVdldjf8otk3IyTZHvM9gz9d8tkLxa1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796011700;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=MmsbRkgQpatfcKXYJoTbO1I5PKtvewI7vSb1a1s2+jg=;
-	b=1Iaz0Sht25yPk3uGQaGvnOSQbY5DeNK8dJ/QtVwPzRHKUxIh4X7CoMgCrkqF6RnkXhZV
-	 n6OZctS5AZdEMExtYDuiSFroIZJQBVML+cPanj8bBwfgh1ps7FVvvjx43Nf/u0uciraUf
-	 HYjVLPEt7lOGBvEt6wLBBTtRDPnOLn1u6011u5ca2y/JVDSpBS8t/f9SGCefXWbooaL5l
-	 sZ7sJOJvJNkzWIrVNCMdQ7ambFrlLzAiCoynRNlMYPh6QoXscNvv0dW/nlvyfi+x/t2oZ
-	 iqQNXwdbwvt+8GV1trlYKHphp43/Qu7lSCCfBtyK9DSnsAxLkBHdWUYmR8WyoCxP29w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=MYc7i4Tg;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796011706;
+	b=oua3C5CqTM/gWVVSSaZRzoOSEYIkamiZMdGMhiTD79B+jX1knWwi89uAK06V12chgm5z
+	 VyollfKOA1NZKS+7Ax+pXFelrhcJ4zcwf/hCFU4Q9Vq4/L4ay0fmSB3wFU6yFxuonr29H
+	 cGzyxL5CctkQz3+6Z0P7DCGyBzF9MV+FiW22KKjhaxhKau0Zz0WWvxhdfYQFAt83tI5ry
+	 kgE3GlbK+gkBJB/FYMDj5gmCdeHQhy9l2j4Cmy4pGtF3zK39nIUycVymBP4IiJid6lzag
+	 MhaxfUWqCGRIo0EDEuRtgLhI1IGuXzJPIBYgNIuVwCDgEnEHpvcKbcPSE5Z24RwRvPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796011706;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZuhbNSrJoTsEoirpjLXohht3X7CiYgOu8qmSW7hf1LY=;
+	b=dBc6zBgUWYYMCgr4+cZhl6Dsr3PIWqPPxAX1tDm2aUZXcVFN6EsxPlrFagS5RsBhNN8C
+	 3ANWsJsgvzkGFxW8nBSnxHPgJJHoVvNjBmfnnI2xFYou8GZXzTOSLI0yVn6pdfYsDR60Q
+	 NvPywmIGNfGdFc+srSx/Cop1ysUDWlweoEXCxugJ3qbafn/DJufqRQFwnwjrQzZxcGbVZ
+	 wiIVo8tHasSFAhnJQqOlN02+zsNL1ggyPsETLBCxaF6r5vxa+6oZh9moH7bsZ30x6zOTR
+	 YgEk971qCieMtN1Egs/PRI4HXgY0KCE9+BHUKfPJf8UKhmlswFReJ9xkXCo7YGqBGcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=est.tech;
+	spf=pass smtp.mailfrom=est.tech;
+	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=RmR6fc2S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.69
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011069.outbound.protection.outlook.com [40.107.130.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81084606A329;
-	Mon, 30 Nov 2026 04:08:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81084606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81437606A333;
+	Mon, 30 Nov 2026 04:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81437606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=MYc7i4Tg
-Received: from killaraus.ideasonboard.com (sp49-96-232-4.msc.dcmisp.ne.jp [49.96.232.4])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 19FF6802;
-	Mon, 30 Nov 2026 05:05:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796011541;
-	bh=gXyNkJYMzPGIVkPbdRS3E3xdJPLZMG8PFom3dDjWju4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=MYc7i4Tg1MQV+YhhfYbMpLMFkWZXzyR9s36V+xoaWAHp9O26Op4OyCUvJV6n3qqmD
-	 nxanDC5aC3mmIejJJFNxpxombsKuX63+hIBp8vouQhBGl1i45mAZFXjvENlchkRW90
-	 tm+H3cKRvKJ+YInILpDTYdYhGGRPQ3GUsZYkHWJw=
-Date: Mon, 30 Nov 2026 13:08:11 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexander Shiyan <eagle.alexander923@gmail.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v7 11/18] media: sony-starvis2: Add support for IMX662
-Message-ID: <20261130040811.GF4286@killaraus.ideasonboard.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com>
+	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=RmR6fc2S
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nMUsEDgVRbJ0CIeNLu9vGav6Xxhe+ylnoWYubsbIsbtNSl2L2C5Vt5KXp2N4Xcy3WKTw9JacX3RZ1nAuGyVpxFW518yas0fYlTjQgAi/JuxNdRzzflxXTBTNba2qVB/VaF9pyzdBrY/WbwKTte5QUSqlSvsPII97pqfHXNLamdy04X/l/0fmhUtQmDf53WiQZQnASTvAwGrv6TP8iZGvljiV/2a2evUdWjyLUz4tKx2hsYAtuGQi7VgXsR5+vM8+K0IKbRE7KRHCXqiWOWOQUMbejIrvbHgaJysT1DJXhv4h97CecdFF17rM6xqU2m8zjl5+3ixO7AuoMR9Lkibjqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZuhbNSrJoTsEoirpjLXohht3X7CiYgOu8qmSW7hf1LY=;
+ b=YTsdzcJbjJ9ZXg23T3iWmpHUf6v76tTHQ/7fwUdkTINz3lEFnApQ+om3EdMBwpLSao1guKzn1ZXANG1b+Hw2vkHis2Kd/lAHtYSUhfvyAUgXoeTOIebl2DfNAop2pntRus7qSr69cUElKNIU20+H5D8kCLI+lYONRhtebLq+xfMfPdfeAA7l/Cpub55Zn/Cugx/TjQdVDYLQ8/bu9c5g/cF8unxI8AOaBSVjk6ZzVLLnXa8hOvudgDySFx3rhJ/9Tji05/md29Blo9wBAzA9wrQq/ylF1Hbk4NJsiBf9t5ZmEYxCG19HqnOgjuRdVo98Le1OjfwN1UbDDS4Y927gEQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZuhbNSrJoTsEoirpjLXohht3X7CiYgOu8qmSW7hf1LY=;
+ b=RmR6fc2SVjpTt7jVXWzwLlASSpiv8oKA8yWAtLnXP0hvmcasnvPgTBbJP33Bj8J4m2GgMIzc4xx96eQJ+K8pEMrv6uCjWoZa53Qt3bVM9bAH0c+LOx7M6LV7Q3JrRJD7xiAnVVACahUNVjpgZdrhIsQo9PLz5e8y95SEVLAR1Xsh3DwBL0m++YPPCKBL4Czg3xmV4t9PI4SjVRreYNPvoMKlOcTxArWc+v+dqHR7kLYr8PP7YqwlFgG8kgR38q6zXmaoRPR0hdQDlGtDXLypE9zj3JfZKLRckrBhaxrBr/hmwahFw9lzx1aLajPPtt0czCDKJkVeI7cjvCIdy2PiTg==
+Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:17e::23)
+ by AM8P189MB3142.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6bd::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.9; Mon, 30 Nov
+ 2026 04:08:21 +0000
+Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
+ ([fe80::86f0:8ce1:a437:b2d5]) by AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
+ ([fe80::86f0:8ce1:a437:b2d5%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 04:08:21 +0000
+From: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+To: Andrew Stellman <bugs@stellman-greene.com>
+CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"tipc-discussion@lists.sourceforge.net"
+	<tipc-discussion@lists.sourceforge.net>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Jon Maloy <jmaloy@redhat.com>
+Subject: RE: [PATCH net] tipc: reject bundles too short for an inner header
+Thread-Topic: [PATCH net] tipc: reject bundles too short for an inner header
+Thread-Index: AQHdf0H4+PiOPk0kikOUdx1TfpnQOLdF/9ZA
+Date: Mon, 30 Nov 2026 04:08:21 +0000
+Message-ID:
+ <AM7P189MB1137D6935706703EED5A44D7C64E2@AM7P189MB1137.EURP189.PROD.OUTLOOK.COM>
+References: <20261128140830.58925-1-bugs@stellman-greene.com>
+In-Reply-To: <20261128140830.58925-1-bugs@stellman-greene.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AM7P189MB1137:EE_|AM8P189MB3142:EE_
+x-ms-office365-filtering-correlation-id: cede2359-7980-487d-1c54-08df4e979267
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|38070700021|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|22082099003|18002099003|11063799006;
+x-microsoft-antispam-message-info:
+ wdbDars0rJ+Is7FgePjviuCWqlHr482J7yBgISWbDeZ+XchqrCuaNO6FNjHz4iBVER3QsEZ/L/IFgma8QMVJr85qVOk0Mu0F/Huz7JypLxPgpeFwRzjdUpZcPbhFPdle2XotMh5VQeqVaJoAFmrZ3ROv9JBPzFgWCTXS2vMTzGD958nPNQw3GGgt+3H/mVynucauae7XnyMII6jpJ2XJHtWPUGGy47bg2/guPe1JIE29oeAary19s09lJdI1wzW4tTKrzSFtmU3m+sMiGbWDgrNGxKyiaNYyt5AiOoPJPAcT2J7tHvlvqJsrkxYgrwQ0Z6B6SN+t4XvAnI46n4dQtdxk8PaHUSCF4s0A4BWoXvcB+UF/zW2Dt3v5XQI9BlUWZPgu0hG8JYg49LYjb5il+73Bzb4H0hKyVtroZwOaHzbAC/JzCEpAyUZAP+vCDwUvrEBiA756a7VsipfeCwyQ7u/gzH8GVj9a0iDiyCiIuoByfhbVD7MNubHCrg5VzNIlWbuJLyW/SBKQfj3MngN28xyRAzIGLc2YHhPbtYH0L25Ec3xU1cscW+lgeSHShES1X7ZRtzobUoo3XmwE2B4fRC8WCLAt00fp9ZaYnS3cLhMZX5NmM1aI9Em0Dl+qtV7601BFUch788yoB7hjpIwwjk97MJShULcHMlYjj6LGrogwQZSkC2gtNp89OYIpbEI0dkDZrT20l26OOeUuGsdAkevPBM3WDyS18Fnl7BrHfWM=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM7P189MB1137.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(38070700021)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?0Giz5bd89bo6sv57466IASC4qI6zl90EIO8RLWJQQC2Jq8lozSXRgIdPqX8l?=
+ =?us-ascii?Q?edJgLPYGo8Aa8cYCjzCTZPMsrNdrI3xX0c56Y+ZAWDqsRmynKMQ4FnE20Smy?=
+ =?us-ascii?Q?CaulGTe3lpWw3U41bgoLqRokMOcn2yFOdK04uXP8xO/f2Mt6sMfcMT3yBDR7?=
+ =?us-ascii?Q?ChIAt31JPeE6bMVE9MwGtFugT9A5zY89XweZ1tg5MRXGAALJqev2ezOe0dL4?=
+ =?us-ascii?Q?BcBKog9S34UD4OeBylouZCsy8qYsCnHb4UyPWrqOLEVKKKBrqiUdvX0WSKG5?=
+ =?us-ascii?Q?yEL7FPhjFQi2XntgiH16nnTDZRoiM1FqxS1PjH4eWGhVh32KTgshuY7C/4FY?=
+ =?us-ascii?Q?SzWHtDPF/EsbPlcWqAkZ1hmVrieAm4vHCULNePBMDWsnmpe9O9p+Of+Ka/X1?=
+ =?us-ascii?Q?dSXJYiYeJdqfUg5cs1JBXk/+nKpOk/pzb4AytiWqF01jx/10BBHkPYovY046?=
+ =?us-ascii?Q?OSi+RhIL24UUroOwOkXB9aFBFFMql34sre7iJEX42ettDp/+ySLTc6Q7edVZ?=
+ =?us-ascii?Q?x5QoKpu4C/jTwxFdCWsSEaAB+r7ci8slVv+BqD2Sha62IfuBQ5pl5QLmcmy/?=
+ =?us-ascii?Q?4/fZVNrSlQxRJGaFKDI6bhqU7GFIEhTh3UXrcQiEwazQHXUl9cLXE2Iva9na?=
+ =?us-ascii?Q?VGWxsRVYTIRVnW3/fyC1l2auN7bD7svUdxiT5MVIHz1A4dprh2wN99zeTptE?=
+ =?us-ascii?Q?X+ZVNp2P9SMzgEwpwqy21HSq6km2eWnCXvFPMJJZuFKgX63om5uDv3/yiNtu?=
+ =?us-ascii?Q?TXOeOsT7x8RLX7ksn+6wlYxCmc/jkCwe2lLjD+pDWNSG/X1+JRYobaV2hN+Z?=
+ =?us-ascii?Q?kO2J5tj3hBDLIZfaeEGKblNTVlx9zsA9fggzAeIMA4tCUANu2W+C6T6RPLNJ?=
+ =?us-ascii?Q?/g9O4RAAmNm24j6o/uYrpP+aakOHE8VwAPh0xz4Z/tbsh/qvPy07a4spldhA?=
+ =?us-ascii?Q?3Fz7ts9a/ebdWc7xlQpRDFXmwWbeyG2XwODg2Z2RkjysKnCLI5n+EgdI/T2h?=
+ =?us-ascii?Q?Bujtln9hHO15RpNI+ssr1Cr+I8SLhK6Y2dPzAn5Q10JlUid5mzDuMo5mx1qq?=
+ =?us-ascii?Q?xiyLPsN1Z4nCuyL6R+0Obo0yImWRVYoUi/YU3cdaYg6R+/OkMY1bpXIVMH0F?=
+ =?us-ascii?Q?qye6Kms0uwpPsz+FR2csjJUKQHg7zlXGNLmUb7mQdrBc9e9wktPo1O/KhstD?=
+ =?us-ascii?Q?EUiLszzYSBjs7gw9PcLFYnj6RXWS00ZOBqsg99Xmofr4yY7D+mfjtDIlbO7u?=
+ =?us-ascii?Q?N+SEHxwxphJIn5ttrpF/+bt2tn2F6ki8BujMrTH24U1NEF71jVIlHvRmQW3G?=
+ =?us-ascii?Q?TycPcuyrzAe6qF831RYg9jS6avYtY13cheMQ5V5jy3GsDaqihOe27AoRRvTV?=
+ =?us-ascii?Q?lDCv+O3wUlNJqqKbtPE2XYQ1iOoVSnf2W2fh/CezTFvojbK0IEuqA3SVfdvb?=
+ =?us-ascii?Q?HGlyPlWzpkm8NvJIJi3SDvl+Uj4I344qOMeZOdERelVs6eeENsZR0MzJeu8L?=
+ =?us-ascii?Q?4LfAvW24BZXAWdjcd2QmLz9GwT+5xgFLGC++tDw4ceVJjgBUMWCWgeEcsFFG?=
+ =?us-ascii?Q?8oBBqJ5c0ptS39QO1yuCvorj6gOsiv5+FUECI2YgJiJjjoYmTGayGzJiwX77?=
+ =?us-ascii?Q?ZaRNcDLONcIFA1UL/oPe7KX9YYvWQHlXVe93e+cjoe9Y/aYPOYoKrhixssre?=
+ =?us-ascii?Q?JxmRneZYydUP9T7vZVgZNJ6ANvC+gWDToSQ1cYXJRkYRP/SNhEf60dMaGcDF?=
+ =?us-ascii?Q?oTubcWLfDQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,229 +147,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com>
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: cede2359-7980-487d-1c54-08df4e979267
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 04:08:21.2958
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: zmbPiiOtvfzSaQz5aNd0WCWgwvb7lgML8jj6WQk/d7hkFB/9GC/etTDo4C9JRCiHbjpcRBmDNkunHnPmOBTSvii6FyB0QYvpyzw4Pfoo1XA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB3142
 
-On Thu, Oct 29, 2026 at 02:18:32PM +0000, Dave Stevenson wrote:
-> IMX662 is a 1080p Starvis 2 sensor that follows the same programming
-> pattern as IMX678, so add it to the newly parameterised common
-> driver.
-> 
-> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> ---
->  drivers/media/i2c/sony-starvis2.c | 155 ++++++++++++++++++++++++++++++++++++++
->  1 file changed, 155 insertions(+)
-> 
-> diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> index 27357cc293be..2db9ac28308a 100644
-> --- a/drivers/media/i2c/sony-starvis2.c
-> +++ b/drivers/media/i2c/sony-starvis2.c
-> @@ -8,6 +8,8 @@
->   * Currently supported are:
->   * IMX678: Diagonal 8.86 mm (Type 1/1.8) CMOS image sensor with 8.40 M effective
->   *         pixels.
-> + * IMX662: Diagonal 6.45mm (Type 1/2.8) CMOS image sensor with 2.12 M effective
-> + *         pixels.
+>Subject: [PATCH net] tipc: reject bundles too short for an inner header
+>
+>From: Andrew Stellman <astellman@stellman-greene.com>
+>
+>tipc_msg_extract() checks *pos against msg_data_sz(hdr) - MIN_H_SIZE.
+>msg_data_sz() is unsigned, so for a header-only MSG_BUNDLER, which
 
-Let's sort entries alphabetically, here and everywhere below.
+There is no such "header-only MSG_BUNDLER" sent by a correctly-configured T=
+IPC node.
 
->   *
->   * Copyright (C) 2026 Ideas On Board Oy.
->   * Copyright (C) 2026 Raspberry Pi
-> @@ -663,6 +665,136 @@ static const struct starvis2_variant imx678_variant_def = {
->  	.hmax_min_pixel_array = 550,
->  };
->  
-> +static const struct cci_reg_sequence imx662_common_regs[] = {
-> +	{ CCI_REG8(0x3444), 0xac },
-> +	{ CCI_REG8(0x3492), 0x08 },
-> +	{ CCI_REG8(0x3b00), 0x39 },
-> +	{ CCI_REG8(0x3b23), 0x2d },
-> +	{ CCI_REG8(0x3b45), 0x04 },
-> +	{ CCI_REG8(0x3c0a), 0x1f },
-> +	{ CCI_REG8(0x3c0b), 0x1e },
-> +	{ CCI_REG8(0x3c38), 0x21 },
-> +	{ CCI_REG8(0x3c44), 0x00 },
-> +	{ CCI_REG8(0x3cb6), 0xd8 },
-> +	{ CCI_REG8(0x3cc4), 0xda },
-> +	{ CCI_REG8(0x3e24), 0x79 },
-> +	{ CCI_REG8(0x3e2c), 0x15 },
-> +	{ CCI_REG8(0x3edc), 0x2d },
-> +	{ CCI_REG8(0x4498), 0x05 },
-> +	{ CCI_REG8(0x449c), 0x19 },
-> +	{ CCI_REG8(0x449d), 0x00 },
-> +	{ CCI_REG8(0x449e), 0x32 },
-> +	{ CCI_REG8(0x449f), 0x01 },
-> +	{ CCI_REG8(0x44a0), 0x92 },
-> +	{ CCI_REG8(0x44a2), 0x91 },
-> +	{ CCI_REG8(0x44a4), 0x8c },
-> +	{ CCI_REG8(0x44a6), 0x87 },
-> +	{ CCI_REG8(0x44a8), 0x82 },
-> +	{ CCI_REG8(0x44aa), 0x78 },
-> +	{ CCI_REG8(0x44ac), 0x6e },
-> +	{ CCI_REG8(0x44ae), 0x69 },
-> +	{ CCI_REG8(0x44b0), 0x92 },
-> +	{ CCI_REG8(0x44b2), 0x91 },
-> +	{ CCI_REG8(0x44b4), 0x8c },
-> +	{ CCI_REG8(0x44b6), 0x87 },
-> +	{ CCI_REG8(0x44b8), 0x82 },
-> +	{ CCI_REG8(0x44ba), 0x78 },
-> +	{ CCI_REG8(0x44bc), 0x6e },
-> +	{ CCI_REG8(0x44be), 0x69 },
-> +	{ CCI_REG8(0x44c0), 0x7f },
-> +	{ CCI_REG8(0x44c1), 0x01 },
-> +	{ CCI_REG8(0x44c2), 0x7f },
-> +	{ CCI_REG8(0x44c3), 0x01 },
-> +	{ CCI_REG8(0x44c4), 0x7a },
-> +	{ CCI_REG8(0x44c5), 0x01 },
-> +	{ CCI_REG8(0x44c6), 0x7a },
-> +	{ CCI_REG8(0x44c7), 0x01 },
-> +	{ CCI_REG8(0x44c8), 0x70 },
-> +	{ CCI_REG8(0x44c9), 0x01 },
-> +	{ CCI_REG8(0x44ca), 0x6b },
-> +	{ CCI_REG8(0x44cb), 0x01 },
-> +	{ CCI_REG8(0x44cc), 0x6b },
-> +	{ CCI_REG8(0x44cd), 0x01 },
-> +	{ CCI_REG8(0x44ce), 0x5c },
-> +	{ CCI_REG8(0x44cf), 0x01 },
-> +	{ CCI_REG8(0x44d0), 0x7f },
-> +	{ CCI_REG8(0x44d1), 0x01 },
-> +	{ CCI_REG8(0x44d2), 0x7f },
-> +	{ CCI_REG8(0x44d3), 0x01 },
-> +	{ CCI_REG8(0x44d4), 0x7a },
-> +	{ CCI_REG8(0x44d5), 0x01 },
-> +	{ CCI_REG8(0x44d6), 0x7a },
-> +	{ CCI_REG8(0x44d7), 0x01 },
-> +	{ CCI_REG8(0x44d8), 0x70 },
-> +	{ CCI_REG8(0x44d9), 0x01 },
-> +	{ CCI_REG8(0x44da), 0x6b },
-> +	{ CCI_REG8(0x44db), 0x01 },
-> +	{ CCI_REG8(0x44dc), 0x6b },
-> +	{ CCI_REG8(0x44dd), 0x01 },
-> +	{ CCI_REG8(0x44de), 0x5c },
-> +	{ CCI_REG8(0x44df), 0x01 },
-> +	{ CCI_REG8(0x4534), 0x1c },
-> +	{ CCI_REG8(0x4535), 0x03 },
-> +	{ CCI_REG8(0x4538), 0x1c },
-> +	{ CCI_REG8(0x4539), 0x1c },
-> +	{ CCI_REG8(0x453a), 0x1c },
-> +	{ CCI_REG8(0x453b), 0x1c },
-> +	{ CCI_REG8(0x453c), 0x1c },
-> +	{ CCI_REG8(0x453d), 0x1c },
-> +	{ CCI_REG8(0x453e), 0x1c },
-> +	{ CCI_REG8(0x453f), 0x1c },
-> +	{ CCI_REG8(0x4540), 0x1c },
-> +	{ CCI_REG8(0x4541), 0x03 },
-> +	{ CCI_REG8(0x4542), 0x03 },
-> +	{ CCI_REG8(0x4543), 0x03 },
-> +	{ CCI_REG8(0x4544), 0x03 },
-> +	{ CCI_REG8(0x4545), 0x03 },
-> +	{ CCI_REG8(0x4546), 0x03 },
-> +	{ CCI_REG8(0x4547), 0x03 },
-> +	{ CCI_REG8(0x4548), 0x03 },
-> +	{ CCI_REG8(0x4549), 0x03 },
-> +	{ STARVIS2_REG_WDMODE, 0x00 },
-> +	{ STARVIS2_REG_MDBIT, 0x01 },
-> +	{ STARVIS2_REG_XXS_DRV, 0x00 },
-> +};
-> +
-> +static const u16 imx662_min_hmax_2lane[] = {
-> +	[STARVIS2_LINK_FREQ_297MHZ] = 1980,
-> +	[STARVIS2_LINK_FREQ_360MHZ] = 1980,
-> +	[STARVIS2_LINK_FREQ_445MHZ] = 1188,
-> +	[STARVIS2_LINK_FREQ_594MHZ] = 990,
-> +	[STARVIS2_LINK_FREQ_720MHZ] = 990,
-> +	[STARVIS2_LINK_FREQ_891MHZ] = 990,
-> +	[STARVIS2_LINK_FREQ_1039MHZ] = 990,
-> +	[STARVIS2_LINK_FREQ_1188MHZ] = 990,
-> +};
-> +
-> +static const struct starvis2_variant imx662_variant_def = {
+>tipc_msg_validate() accepts, the subtraction wraps and the check passes. T=
+he
+>following msg_size(ihdr) then reads four bytes past the end of the bundle.
+>Check that the data can hold an inner header before subtracting.
+>
+>Tested on mainline (7cd8495c0f16) in arm64 QEMU with KASAN. A test-only
+>debugfs hook, not part of this patch, built a header-only bundle in the ke=
+rnel,
+>passed it to tipc_msg_validate() and tipc_msg_extract(), and poisoned 8 by=
+tes
+>of tailroom after it as a redzone so KASAN would flag the read. No live TI=
+PC link
+>was used, and the bundle didn't come from a peer
 
-There are no variants other than this one, so you can call it
-imx662_variant (or starvis2_variant_imx662). Same for all other models.
+This is a wrong usage of TIPC because TIPC does not accept "Man-in-the-midd=
+le tampering" messages.
+Those kind of messages must be prevented from entering TIPC stack (by using=
+ IPsec or TIPC encryption feature).
+It is obvious that checking/validating a tampered message cannot return a r=
+eliable result.
 
-> +	.name = "imx662",
-> +	.id_reg = CCI_REG16_LE(0x4d1c),
-> +	.id_mask = 0x3ff,
-> +	.id_value = 0x296,
-> +	.native_area = {
-> +		.top = 0,
-> +		.left = 0,
-> +		.width = 1937,
-> +		.height = 1101,
-> +	},
-> +	.active_area = {
-> +		.top = 0,
-> +		.left = 0,
-> +		.width = 1936,
-> +		.height = 1096,
-> +	},
-> +	.pixel_rate = 222750000,
-> +	.pix_per_clk = 3,
-
-3 is a fairly strange value. Where does it come from ?
-
-> +	.common_regs = imx662_common_regs,
-> +	.num_common_regs = ARRAY_SIZE(imx662_common_regs),
-> +	.vmax_default = 1136,
-> +	.hmax_min_link_freq = imx662_min_hmax_2lane,
-> +	.hmax_min_pixel_array = 990,
-> +};
-> +
->  struct starvis2_model_info {
->  	enum starvis2_type type;
->  	const u32 *codes;
-> @@ -693,6 +825,26 @@ static const struct starvis2_model_info imx678_autodetect_info = {
->  	.auto_detect_mono = &imx678_aamr_info,
->  };
->  
-> +static const struct starvis2_model_info imx662_aaqr_info = {
-> +	.type = STARVIS2_COLOR,
-> +	.codes = codes_bayer,
-> +	.num_codes = ARRAY_SIZE(codes_bayer),
-> +	.variant = &imx662_variant_def,
-> +};
-> +
-> +static const struct starvis2_model_info imx662_aamr_info = {
-> +	.type = STARVIS2_MONOCHROME,
-> +	.codes = codes_monochrome,
-> +	.num_codes = ARRAY_SIZE(codes_monochrome),
-> +	.variant = &imx662_variant_def,
-> +};
-
-Given that the media bus codes are the same across all variants, it
-could be nice not to store them in starvis2_model_info structure.
-
-> +
-> +static const struct starvis2_model_info imx662_autodetect_info = {
-> +	.variant = &imx662_variant_def,
-> +	.auto_detect_colour = &imx662_aaqr_info,
-> +	.auto_detect_mono = &imx662_aamr_info,
-> +};
-> +
->  static const char * const starvis2_supply_name[] = {
->  	"avdd",  /* Analog (3.3V) supply */
->  	"dvdd",  /* Digital Core (1.1V) supply */
-> @@ -1528,9 +1680,12 @@ static const struct dev_pm_ops starvis2_pm_ops = {
->  };
->  
->  static const struct of_device_id starvis2_of_match[] = {
-> +	{ .compatible = "sony,imx662-aamr", .data = &imx662_aamr_info },
-> +	{ .compatible = "sony,imx662-aaqr", .data = &imx662_aaqr_info },
->  	{ .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
->  	{ .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
->  	/* for non-conforming DTs that rely on runtime check */
-> +	{ .compatible = "sony,imx662", .data = &imx662_autodetect_info },
-
-See my comment in 04/18.
-
->  	{ .compatible = "sony,imx678", .data = &imx678_autodetect_info },
->  	{ /* sentinel */ }
->  };
-
--- 
-Regards,
-
-Laurent Pinchart
+---
+pw-bot: rejected
