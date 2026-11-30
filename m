@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075860;
-	b=wBBkDEYve9apJUDBh8GgRPSDXOeUFAXq2I//lm/Cgt8m7N6b9qtnxRC6f69ROamvJmai
-	 NFz80KGsXGjjopvSlzzLb3rHhhcFcyq9RM4CNnrVMXLDpQjhXu8+xwEmVgiStpK8/H1Il
-	 67iG392pUGmszvvMpfhGn2/ibm4l9Yr4miaOPKg1JF6FcUeXJ1MvmWqK5OAQunQd3iZBc
-	 vnvxZL+VYcVSbAIbXAPsoYQ485zYC0eTVfdRkDIIMT1qG8i1i+t5dfZVU691I/3FTKq74
-	 seU7+dnrqWGF+RsUIGZaTrtqm9g+xEDN4CwpqJyR71V4ntcZnlBzsYGIFKboG/RzFfg==
+	t=1796075980;
+	b=uf9i8DYOw7enMpTDPaLW/qIxyNrvkFOcEPt5ma+THMqmyknHVNUIuozrzHihT3Vt0llg
+	 fsQIB9bObBbY0ErbGPwRqT/WhmnYsm9WGYqrqxHlGvkAJPvSssE9viYVGCc7+aIKsUXWf
+	 7CDwqdhT2vNDOEYa+1+2gOPUKuLrTlgj/6wpQL+jUjkMFSUP/QNac6YNly96Jb5apFS+9
+	 bdJ2UUlUvmnvgPptZAVn06MI6GJYxmJcJZDOnLqlfRQDlO+Xp9Sqh1LCcSG2wXPbOecgx
+	 AT9UokwitB0M1K4uUJO7usf+yJzqhWUBh5eoCgyg4Z/SJCwioty3yzHQcJW7bt3Q0oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075860;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=1fsoqyTqkdOS+km3aOy/9GNcpwNfeUbWabefmBSRDv0=;
-	b=scPggO5ACGbOJk4Boeheu45d9v3v7cf8EYrlaMPzhPxAo9dfgepxgX7HuDBpZcmZD20f
-	 xfNCHc4UhAxWZJ/yehhZ+lgqMVgmOgTixf8xlD/mulVHqp9bSuWhIkGF1joJMnWVx8Zmd
-	 Evw4q2r2AFDm1ypTTc8bYWe0O3kJmVltyo5E1hbLdSRbHzv5S7sttqSrA6hLgaZTwIB1b
-	 z4WmgkTa89PrrAQt7WyMNJuJ14EMojTlS0A0nnMNG4NLtjwram0LpUoOxNS9WBB5mvsXP
-	 wUR/itKaSsYNfhVx36kalWLz8eo6xXk22SlZVaQBwNfRkloHRZZetVR/rsOuQuDzJgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075980;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WA3yv7sXo16Pio8pJOpGOquNv6+h8IDpyU9SU29/PfM=;
+	b=lHcqWW07FCFhgoMRoYp+z+utOFmXs7/mTaN+xkFGVoxBmGBOS9b7/HSGGGRJPo7pzauW
+	 X7b2th8VtzXtk8vPzuxHslHtCTKPTBH39r/VgQHkg1uqvhmjFUCgAMb54KM4NrDeivgBY
+	 LCGrjlkqrHk1x1vA6Sn+uGAf8kWhMe8lKzYERHQVc4CD7hi8oFsIp4WY6JDpZDHyhXWqx
+	 JQ300yRgI0l0JdiHW/NdAWe0/Mf3CLuyDs7OkA5v8xLg9u7LxsfaMZemipA6N5hVfz8E+
+	 nTL508hbjyU95Fb7up1xZszeuLxTrIHhLU8qWPoNeF2S0dkXC00AWMJEvwLt4Fv7LfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARPQM268;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E4C606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:57:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E4C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-55bf11583d9so10801659b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:57:39 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796075858; x=1796680658;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1fsoqyTqkdOS+km3aOy/9GNcpwNfeUbWabefmBSRDv0=;
-        b=1eWz4hoOiBmJNE7460lpitYQopjzg7ryyz4qr+1I/FxScZCQkdaqinhUVAi1yOoBhx
-         /KFeaB89MR5biiuOYlJkTM8TjarnEA6RNIgFHhAmbWDEoOMrWHXx+7ZkAh+BQAA1s383
-         SfQdOT7VLDRsEycQFY2rgziYosBYukT2qGIftni3tS2uX7rSqSWO3b3ApqO/srhbv0sQ
-         +rC5wdHitk6QppFL/q3wLCky6Sz+aIYFCJtm9wtGnwXncqXkjbjdCMPPHUGPcNvjYnkc
-         Kmv/Tx9rYxXLpxnK3v4V4hrgNWsyG5gCJUvh81VFl2RqFe6j+iR5r84EITBeIcLsZnSL
-         TMTw==
-X-Forwarded-Encrypted: i=1; AL+hErEKAGw9lJpj85Bnnb+5bAD6ryU24EsaLaKTaF34qLfInAc44C2zRg43GrfWWbk03ZJxla2wixICWZfW2Jc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QyTWgmshQt9J14fSqcS2gXQFkDJzvcxi3cGxQLkAvQr+o4orK
-	s66kea7X06jCvWGicvwCJUwl8Zg4OrgZQs7XcOw3gwxFzKEagIsRuWtZerZIP6hdr/lY3I5sLcy
-	CrP/zhDRLpJ7dimObGduiLbirKxQeNyzg7r+JEjwCRz+RZR+dTkoIc7UzAIQ=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E48F606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:59:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARPQM268
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB22F1F00897;
+	Mon, 30 Nov 2026 21:59:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796075979;
+	bh=WA3yv7sXo16Pio8pJOpGOquNv6+h8IDpyU9SU29/PfM=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ARPQM26893kpI/4YfVCU6qYtufVMg037l3OUONxZhZXvsrO+yJ2V73iRPthULsIto
+	 a361ugjNxEGl+Bb0Cjtop2akngAr+L4EzsbXxTBhGYSzsZok5PpTpI/AvoKuJbu3KV
+	 TnXiUJ4fak2LX5kcymnCPLhRaVH71nD36Q5fS68iNbyAYRPvwhxMJsce+t8/8EwyY0
+	 l95c61BxJRbYYYI8DCELwRIYvJ6ua9SSzJpsMFsTnZ438Dt9Gp6RXchOep4G7DJ+8s
+	 T8X5vd+5RQTCsgYKS05C9OBFzGJRVJtpwcc8RJW94yD4ld5o4Ant4Gy/fcm/lBCavS
+	 5xgSX1HH8/nrw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: =?utf-8?Q?Andr=C3=A9?= Almeida <andrealmeid@igalia.com>, Bradley Morgan
+ <brads@mainlining.org>
+Cc: Darren Hart <dvhart@infradead.org>, Peter Zijlstra
+ <peterz@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>,
+ linux-kernel@vger.kernel.org, Ingo Molnar <mingo@redhat.com>
+Subject: Re: [PATCH 2/3] futex: reject the unused PR_FUTEX_HASH arguments
+In-Reply-To: <c9077b39-b7d9-45c7-968a-6bd1b3ab5572@igalia.com>
+References: <20261105003129.3130709-1-brads@mainlining.org>
+ <20261105003129.3130709-3-brads@mainlining.org>
+ <c9077b39-b7d9-45c7-968a-6bd1b3ab5572@igalia.com>
+Date: Mon, 30 Nov 2026 22:59:36 +0100
+Message-ID: <875wxeq8tz.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,189 +61,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c123:b0:4ec:1bf1:fa82 with SMTP id
- 5614622812f47-5797e19453bmr24829769b6e.46.1796075858763; Mon, 30 Nov 2026
- 13:57:38 -0800 (PST)
-Date: Mon, 30 Nov 2026 13:57:38 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0df152.8e3793c5.1bab8b.1352.GAE@google.com>
-Subject: [syzbot] [gfs2?] INFO: trying to register non-static key in gfs2_release_folio
-From: syzbot <syzbot+fdf698d264f79d100307@syzkaller.appspotmail.com>
-To: agruenba@redhat.com, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Mon, Nov 09 2026 at 18:32, Andr=C3=A9 Almeida wrote:
+>> diff --git a/kernel/sys.c b/kernel/sys.c
+>> index 755bfa5ccd92c..c4839c986f5e0 100644
+>> --- a/kernel/sys.c
+>> +++ b/kernel/sys.c
+>> @@ -2885,7 +2885,7 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long,=
+ arg2, unsigned long, arg3,
+>>   		error =3D posixtimer_create_prctl(arg2);
+>>   		break;
+>>   	case PR_FUTEX_HASH:
+>> -		error =3D futex_hash_prctl(arg2, arg3, arg4);
+>> +		error =3D futex_hash_prctl(arg2, arg3, arg4, arg5);
+>>   		break;
+>
+> By reading kernel/sys.c, it seems like most of PR_ options check for=20
+> (arg4 || arg5) here, not inside of the function. Any reason why you=20
+> didn't follow the current pattern?
 
-syzbot found the following issue on:
+Well, the two prctls have different number of used arguments.
 
-HEAD commit:    e5aad2bdbbee Add linux-next specific files for 20261127
-git tree:       linux-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=152dffed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=235638d4599b6687
-dashboard link: https://syzkaller.appspot.com/bug?extid=fdf698d264f79d100307
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+But all of this is moot because that's a user visible change, which will
+result in regressions.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+So far the prctl() accepts random values for arg3/arg4/arg5 with GET and
+for arg5 with SET.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/6bdcd1f8d9f8/disk-e5aad2bd.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/515f8db93468/vmlinux-e5aad2bd.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/7953d2395d69/bzImage-e5aad2bd.xz
+Which means if there is user space handing in crap it will fail
+after this hits the tree as the updates to the selftests show.
 
-The issue was bisected by AI to:
+The man pages even document that the extra arguments are not required to
+be cleared:
 
-commit b886e0e5de6e7b15ddb302d824ba6a6bb3622c5b
-Author: Andreas Gruenbacher <agruenba@redhat.com>
-Date:   Thu Nov 12 18:58:36 2026 +0000
+   int prctl(PR_FUTEX_HASH, PR_FUTEX_HASH_GET_SLOTS);
+   int prctl(PR_FUTEX_HASH, PR_FUTEX_HASH_SET_SLOTS, flags);
 
-    gfs2: keep glocks alive while they have active buffers
+I agree that glibc's implementation of prctl() which reads
+unconditionally all five arguments is actually undefined behavior, but
+that's a different tree to bark up.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=be745086-4b45-4a9d-a980-22ed4dc1b6f8
+This ship has sailed when the futex hash prctl() was merged and we are
+not going to apply this because a revert due to regressions is pretty
+much guaranteed.
 
-AI-generated root cause summary:
-In gfs2_fill_super() (fs/gfs2/ops_fstype.c), the mount-failure error path frees
-the superblock private structure via free_sbd(sdp) without waiting for glock
-disposal (gfs2_wait_glocks(sdp)), flushing deferred delete work
-(gfs2_flush_delete_work(sdp)), or calling rcu_barrier(), and calls
-gfs2_lm_unmount(sdp) before destroying sdp->sd_glock_wq. Consequently,
-GLOF_ASPACE glocks (struct gfs2_glock_aspace, whose embedded mapping uses
-gfs2_meta_aops) can outlive free_sbd(sdp) with cached metadata folios still on
-the LRU and a dangling gla->glock.gl_name.ln_sbd pointer. When memory reclaim
-later invokes shrink_folio_list() -> filemap_release_folio() ->
-gfs2_release_folio(), gfs2_mapping2sbd(folio->mapping) returns the freed and
-reallocated sdp pointer, and spin_lock(&sdp->sd_log_lock) operates on arbitrary
-reallocated heap memory, triggering the Lockdep non-static key error and the
-UBSAN out-of-bounds tail-CPU index in decode_tail().
+That obviously means that the unchecked arguments cannot be used to
+extend the existing GET/SET subfunctions, but that's fine.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=fdf698d264f79d100307
+Thanks,
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+fdf698d264f79d100307@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: b886e0e5de6e ("gfs2: keep glocks alive while they have active buffers")
-
-INFO: trying to register non-static key.
-The code is fine but needs lockdep annotation, or maybe
-you didn't initialize this object before use?
-turning off the locking correctness validator.
-CPU: 0 UID: 0 PID: 28098 Comm: syz.6.4686 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- assign_lock_key+0x133/0x150 kernel/locking/lockdep.c:1028
- register_lock_class+0xcc/0x2e0 kernel/locking/lockdep.c:1343
- __lock_acquire+0x10c/0x2de0 kernel/locking/lockdep.c:5162
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- __raw_spin_lock include/linux/spinlock_api_smp.h:190 [inline]
- _raw_spin_lock+0x2e/0x40 kernel/locking/spinlock.c:173
- spin_lock include/linux/spinlock.h:347 [inline]
- gfs2_release_folio+0x10c/0x570 fs/gfs2/aops.c:671
- shrink_folio_list+0x2361/0x5110 mm/vmscan.c:1456
- evict_folios mm/vmscan.c:5024 [inline]
- evict_folio_lists+0x2bf4/0x3e80 mm/vmscan.c:5199
- try_to_shrink_lruvec+0x186e/0x2ac0 mm/vmscan.c:5254
- lru_gen_shrink_lruvec mm/vmscan.c:5423 [inline]
- shrink_lruvec mm/vmscan.c:6201 [inline]
- shrink_node_memcgs mm/vmscan.c:6450 [inline]
- shrink_node+0xe26/0x6ae0 mm/vmscan.c:6494
- shrink_zones mm/vmscan.c:6712 [inline]
- do_try_to_free_pages+0x50e/0x1880 mm/vmscan.c:6774
- try_to_free_mem_cgroup_pages+0x2f2/0x7f0 mm/vmscan.c:7057
- mem_cgroup_resize_max+0x23c/0x510 mm/memcontrol-v1.c:1466
- mem_cgroup_write+0x1a6/0x230 mm/memcontrol-v1.c:-1
- cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4427
- kernfs_fop_write_iter+0x3a4/0x540 fs/kernfs/file.c:345
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007fb0c67a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fb0c7739028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007fb0c6a35fa0 RCX: 00007fb0c67a9b59
-RDX: 0000000000000020 RSI: 0000200000000480 RDI: 0000000000000004
-RBP: 00007fb0c683a18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fb0c6a36038 R14: 00007fb0c6a35fa0 R15: 00007ffcead31648
- </TASK>
-------------[ cut here ]------------
-UBSAN: array-index-out-of-bounds in kernel/locking/qspinlock.h:68:9
-index 2460 is out of range for type 'unsigned long[8]'
-CPU: 0 UID: 0 PID: 28098 Comm: syz.6.4686 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- ubsan_epilogue+0xa/0x30 lib/ubsan.c:233
- __ubsan_handle_out_of_bounds+0xe8/0xf0 lib/ubsan.c:455
- decode_tail kernel/locking/qspinlock.h:68 [inline]
- __pv_queued_spin_lock_slowpath+0xaf3/0xbc0 kernel/locking/qspinlock.c:307
- pv_queued_spin_lock_slowpath arch/x86/include/asm/paravirt-spinlock.h:37 [inline]
- queued_spin_lock_slowpath arch/x86/include/asm/paravirt-spinlock.h:71 [inline]
- queued_spin_lock include/asm-generic/qspinlock.h:115 [inline]
- do_raw_spin_lock+0x26c/0x2f0 kernel/locking/spinlock_debug.c:116
- spin_lock include/linux/spinlock.h:347 [inline]
- gfs2_release_folio+0x10c/0x570 fs/gfs2/aops.c:671
- shrink_folio_list+0x2361/0x5110 mm/vmscan.c:1456
- evict_folios mm/vmscan.c:5024 [inline]
- evict_folio_lists+0x2bf4/0x3e80 mm/vmscan.c:5199
- try_to_shrink_lruvec+0x186e/0x2ac0 mm/vmscan.c:5254
- lru_gen_shrink_lruvec mm/vmscan.c:5423 [inline]
- shrink_lruvec mm/vmscan.c:6201 [inline]
- shrink_node_memcgs mm/vmscan.c:6450 [inline]
- shrink_node+0xe26/0x6ae0 mm/vmscan.c:6494
- shrink_zones mm/vmscan.c:6712 [inline]
- do_try_to_free_pages+0x50e/0x1880 mm/vmscan.c:6774
- try_to_free_mem_cgroup_pages+0x2f2/0x7f0 mm/vmscan.c:7057
- mem_cgroup_resize_max+0x23c/0x510 mm/memcontrol-v1.c:1466
- mem_cgroup_write+0x1a6/0x230 mm/memcontrol-v1.c:-1
- cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4427
- kernfs_fop_write_iter+0x3a4/0x540 fs/kernfs/file.c:345
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007fb0c67a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fb0c7739028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007fb0c6a35fa0 RCX: 00007fb0c67a9b59
-RDX: 0000000000000020 RSI: 0000200000000480 RDI: 0000000000000004
-RBP: 00007fb0c683a18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fb0c6a36038 R14: 00007fb0c6a35fa0 R15: 00007ffcead31648
- </TASK>
----[ end trace ]---
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+        tglx
