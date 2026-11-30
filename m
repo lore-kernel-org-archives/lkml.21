@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076288;
-	b=movKKRybNyBJoAJElVMwgE2YkXasQ/rp2FrMURgCiFcLranyRlRDXE8FUZbS+5/t/eMf
-	 0aZNqk5S+ClzGgKfboFCvn9XHNUHFZCg13wvGip45318/9uoxzAFBvboQocKm6pOKX3wZ
-	 vBa9rdC6UP2NMgmma8aOPNChTlI30ADsopDydoqmZB9ycRwIkbUTnttoRLG9qLxC315mR
-	 0Hdda1Iw6s63Z4eKZnXvwWMi+ZtFGvywrv93IL+H5R9ukmS4pCjH+H4dFeu7FHkJrYNuN
-	 py29I/ab3uojr7OgzPO5ykQ0Cjz1dJS+vavzt1pDFnWUuhHJZV5cNZPwmYOS7cmCSkQ==
+	t=1796076291;
+	b=vUWPkTC0JuF02AzPOlfDyUX57kD0VYQAodLkhIYFH8mmBE6JfX+d1pefBgndNUUYIfvv
+	 GJ49boPXEt5ui68B5sGaHcZ2/wlg0/yiop92+1VQoYh36B2Ryyc+0rF65XmIHQvzFrlvz
+	 X9WHBIrGQ8awkS2jm3NbDYAd06yECrNUG4bt7w1OFd+m7/psUc9/d7v7u/UojTN9kCon3
+	 RrKJkp/3kxiq33hhmQKSi5fpSZBA0+Ds2zC7vbRnCKEoGViM9oY7IrXb+/QyLkM+4BHzJ
+	 DVEdYEX/+ogPapsICNSVH5eKDhl8qWbl4tlHhbkz9nBlVUu+U84TbykXBVz8b53MLhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=7+l+wzLXP98s/tyXwj7FI+BG7Wn7Qv6sXTiZg+V7XNw=;
-	b=VTxfdCq0ZQ7V8YWmFfhC++toc2XEt7z2AoGkNLzEqqUajQviVyh4hbXZKcB9ITqbAp5L
-	 xYnC0S+0OqtOTBju7mqrh3Dg0w7W1lbYqllqqScQqzVTi94//0buV8jqEHT/c6+W2j9hE
-	 89+iRV+DL8d5vyRSyv0C38//pNevSBnqnNb4e2Y1svn+HaIC21QxzW844KnjUrwrF00TV
-	 d9tIvmLxQdu7J69MgNVcW4AuB15rzXPq8Dp/D7oLmW3QUJygaMMJ7Qx6Pqh/XLLbBVHLD
-	 BcK2rAAneT6ruxwJlmd1D00yJTPGAe05zVvD0T8a4IFphoW//zYM5vS3Yrqz7jwz3kg==
+	bh=Adm4YlLzdbPji1vlzPatYhK/7NTjWIz1tDKAaiCSStI=;
+	b=sFM0eqdjzkj4/QvRr9pMgV7n2ignTqiLXonmVDpOQfomUj+dBYl+4j65qJ5AAqmdW8oZ
+	 8+G+LBCkgZY+czVbTUqnijXDbURWPAF17QgHiwb/Vq210aJTq6rnOctSn14jTzM4kxSP7
+	 w3h6UxK47u/JdxMgXzTgin1V3xkEela1a21XF0WBomidnV+TChCRVnhVKStX86wtmEl9V
+	 LInd923QK3AVjXRNmHzz2WaFjPaKmgCV8dgH7TFw9RYbGQamE0p6PQEfkeahTMXXZQT1U
+	 THeT/lzMJQzpw/wzY24VC3BoNiMu+vg1PkgP01brk/1k6FbqHZEtyYSzGTua7LFL1eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gvJ9FC7s;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oUCwKIkF;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46C9606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A46C9606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E3F6606A33C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:04:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E3F6606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gvJ9FC7s
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c467e19391so15315363b6e.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:04:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oUCwKIkF
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-863a494dddaso3209909a34.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:04:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796076287; x=1796681087; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796076289; x=1796681089; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7+l+wzLXP98s/tyXwj7FI+BG7Wn7Qv6sXTiZg+V7XNw=;
-        b=gvJ9FC7stRAgphySMLTN/YwKW17TudV6kki/Zpka1kH6J7YCBQkLB7V7z+/q6V9jV9
-         +C6icowFBqJWtEFjmNGdwgxgjKn+l9P8ormnjtJm4zOVMGKPf+JqsZJYSW+ApMH1tF4t
-         XShd84ezM8RPVXUAxdKjsUnQoCvQc+5jV0Uol+SSlEFieySBECV8/tSmzKs0+jtfpbk3
-         BuDAd1FijKi6nhbS+0xPQnMyVYhdatu3kpp5T/VTn62rd3ZdrYT9c9m9h2Ohdc9KQrs4
-         //o6iCLOFwsl2lzAUXFiCfO5E4d2Q8MfAY7uPppybLEwCYmPa8Su2gUP4kXbPsDZhsCG
-         YQlw==
+        bh=Adm4YlLzdbPji1vlzPatYhK/7NTjWIz1tDKAaiCSStI=;
+        b=oUCwKIkFztfD0sQmjgla0QZ38gQYyl7pADV7k3PS+5BInoQn/4fNXiNaa2b/4yqA1Z
+         kNDWVyVG43e8IZndpzzLJyB3TFNzc6mDLMu9I8PinEdmKOioHiNE1bN4SF+YoEC5usWH
+         Spn/5+QXtriTgMScYQUVRRKtCEvixD9pzxZ23s2FxniW7mpiRah1QgTLhifA+W3pQKG8
+         A+dEqgCV92NXbm+j7Lqmc/D1t//hN8ZNcV4rFcYDP21OqGQ901YhUP6KBBFSBGxqK/LF
+         XVWyJRO2dD7gLNGj+fzLNmclbK2/6EpVL5x8FBxKGIpbpernU65sue8oo6/UZSdzAmLs
+         EfrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076287; x=1796681087;
+        d=1e100.net; s=20260707; t=1796076289; x=1796681089;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7+l+wzLXP98s/tyXwj7FI+BG7Wn7Qv6sXTiZg+V7XNw=;
-        b=QtEePwonrDPQh73OZcECk3YHvj8ujoee3M6nCGjtMPBsng9KTO9Ht34qG5Bqfh2dMk
-         wotJT3FfBQnPdXhvsmLEki95KfTNXJn5IIU5GfHLw+B9rMPipye6R281F8RfB3alZRDm
-         dZBlmWqp45oiP/wZZ6gQN9lpZpgi/VE77dgHinWWI3YNb85nR9CF8wO21uIWiqe5nzxB
-         6OPqH9nnvu67t+OOe4M6rjx9WnqmUIOGOG5bUKbkMJcB4crd933Utrv11wskv564sxXA
-         BWGL/W9F8JY9gKbkeSOnxb+fQa+WZjYaT3lxiJ5C0esBiqrjdcDh5rihP47EcAgrUjzQ
-         U7RQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfw6P61u5XZxaLyiq7suA9qxOqJk4zUyc7dnLfw08nsIvce2DhDM60tOKGClgMeRSw0UFs7Wu7llSUSk0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9c+8SlJINJ83dm+OXIP9uOJXT/aRk2IVPxwWxK7UKCF863Aacv
-	8bceRj8xidbbcfMy43wqFn3+e+lxOum660ZdUI90ZtIi9vEM+aYNLpyfo4nrOWhQ6MrN3wmeM2M
-	JDjtKR8B7+Q==
-X-Received: from oim24-n2.prod.google.com ([2002:a05:6808:4a58:20b0:4b3:7bff:bf15])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c3d2:b0:53b:87e5:8c9a
- with SMTP id 5614622812f47-57a09c0fa5dmr36092755b6e.17.1796076286276; Mon, 30
- Nov 2026 14:04:46 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:04:34 -0800
+        bh=Adm4YlLzdbPji1vlzPatYhK/7NTjWIz1tDKAaiCSStI=;
+        b=sQP7sQVcft/50AxZX+r/RYk2obszloKvo5H1Jsn//4C58lEMdwiPFywOR2AFd6ooag
+         36+mcCymd9qDwquOxF5W0DIIpjyVK7vUyZh1geXyxEC87AAo22v7fL+Og3ajOH7JzVY5
+         rVRbecIwFj1IOkfzNGIFG0ziaTCT/kIu1gWqF8a68nxvLeKrZokOSTP9EyzCnEWA0Ldb
+         NfGNm2SfwVxa9WqAFEUEfjNLQXVGMpf/hWvDtMzgkcUJMAhdjbgHney/Dt+dQl5Mj3fg
+         aBhymf7ZI6urXbotMVMI2sJe9Ek4rDYGXtkOVY0YPEun7TP1I9N4o+ZtckNtkaaYxhm0
+         KgmQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4F1dA1n5Y+aPX+eImc3dO/v4o1vegdLApux5PICSuysBtm8r/8SRjKWnux15MxSqwEf2jDywM+T8KQCw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/d1Ia69SLDCTAaYikfizlUR2DCkyiO5LbV2gtTVdAmO9iw4OvN
+	vUmvIvYFiOYDmHt6UjBsKSiJxZnyF5qwjde6QRi6WZ+PbBVCK/ehC75AKzQnKmdR/Gp5GHwQu7A
+	nTJ2rNYjptw==
+X-Received: from oackm32.prod.google.com ([2002:a05:6871:bd20:b0:4be:1015:dee2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:60a:b0:71a:f24a:a3ab
+ with SMTP id 006d021491bc7-71b32773f58mr24768797eaf.44.1796076288968; Mon, 30
+ Nov 2026 14:04:48 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:04:35 -0800
 In-Reply-To: <20261130220437.4099852-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130220437.4099852-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130220437.4099852-4-irogers@google.com>
-Subject: [PATCH v11 3/5] perf symbol: Replace sorted boolean with sorted_cnt
- prefix length
+Message-ID: <20261130220437.4099852-5-irogers@google.com>
+Subject: [PATCH v11 4/5] perf symbol: Add secondary sorted run for dso__insert_symbol()
 From: Ian Rogers <irogers@google.com>
 To: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
 	Alireza Haghdoost <haghdoost@uber.com>, Ian Rogers <irogers@google.com>
@@ -92,284 +91,406 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Jiri 
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When symbols are appended after an initial sort, re-running full-array
-merge sort across the entire symbol table rescans the already-sorted
-prefix and allocates a scratch buffer even when only a few symbols were
-appended.
+Dynamic symbol resolution via dso__insert_symbol() can insert symbols
+out of order (with sym->start < symbols[sorted_cnt - 1]->start) into an
+already-sorted DSO symbol table. Binary-inserting directly into the
+primary sorted run memmoves O(N) pointers on every insertion.
 
-Replace the @sorted boolean in struct symbols with @sorted_cnt, the
-length of the leading start-address-sorted prefix (so @sorted_cnt ==
-@cnt indicates the entire array is sorted):
-- Pass first_unsorted to symbols__insertion_sort_range() so
-  already-sorted prefixes are not rescanned.
-- In symbols__sort_locked(), binary-insert in place without allocating
-  when <= 8 symbols have been appended (or cnt <= 64), and otherwise
-  sort only the newly appended tail [sorted_cnt .. cnt) before merging
-  with [0 .. sorted_cnt).
+Add @sorted_tail_cnt to struct symbols tracking an optional secondary
+start-address-sorted run at
+symbols[sorted_cnt .. sorted_cnt + sorted_tail_cnt) (keeping
+sizeof(struct symbols) unchanged at 88 bytes on 64-bit) and expand the
+struct symbols kernel-doc to document the three array regions:
+- Append ascending symbols in O(1) (advancing @sorted_cnt) and
+  binary-insert in place for small tables (cnt < 64).
+- For larger out-of-order dynamic insertions when no unsorted bulk
+  entries are pending, insert into the secondary sorted run with an
+  amortized sqrt(N) merge threshold (sorted_tail_cnt >= 256 and
+  sorted_tail_cnt^2 >= sorted_cnt).
+- Search both sorted runs under a read lock in symbols__find() while
+  preserving single-array highest start <= ip lookup semantics, and
+  merge into a single sorted run in symbols__sort_read_lock().
 
 Using 'perf bench internals symbols':
 
-  Before:
-    Average append + lookup: 1551.533 usec (+- 3.379 usec)
-  After (-90.3%):
-    Average append + lookup: 150.333 usec (+- 0.273 usec)
+  Default (10,000 symbols, 200 appends):
+    Before:
+      Average append + lookup: 150.333 usec (+- 0.273 usec)
+    After (-71.4%):
+      Average append + lookup: 43.000 usec (+- 0.311 usec)
+
+  Large DSO (-n 100000 -a 500):
+    Before:
+      Average append + lookup: 3315.200 usec (+- 12.532 usec)
+    After (-91.1%):
+      Average append + lookup: 294.000 usec (+- 11.574 usec)
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/symbol.c | 75 +++++++++++++++++++++++++++++-----------
- tools/perf/util/symbol.h | 21 +++++++----
- 2 files changed, 68 insertions(+), 28 deletions(-)
+ tools/perf/util/symbol.c | 151 ++++++++++++++++++++++++++++++++++++---
+ tools/perf/util/symbol.h |  38 +++++++---
+ 2 files changed, 172 insertions(+), 17 deletions(-)
 
 diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index aa9fb69bf6e5..d86b64a4776e 100644
+index d86b64a4776e..74545a7ba9a0 100644
 --- a/tools/perf/util/symbol.c
 +++ b/tools/perf/util/symbol.c
-@@ -242,8 +242,8 @@ void symbols__init(struct symbols *symbols)
- 	symbols->symbols = NULL;
+@@ -243,6 +243,7 @@ void symbols__init(struct symbols *symbols)
  	symbols->symbols_by_name = NULL;
  	symbols->cnt = 0;
-+	symbols->sorted_cnt = 0;
+ 	symbols->sorted_cnt = 0;
++	symbols->sorted_tail_cnt = 0;
  	symbols->allocated = 0;
--	symbols->sorted = true;
  }
  
- static void symbols__delete_locked(struct symbols *symbols)
-@@ -255,8 +255,8 @@ static void symbols__delete_locked(struct symbols *symbols)
- 	zfree(&symbols->symbols);
+@@ -256,6 +257,7 @@ static void symbols__delete_locked(struct symbols *symbols)
  	zfree(&symbols->symbols_by_name);
  	symbols->cnt = 0;
-+	symbols->sorted_cnt = 0;
+ 	symbols->sorted_cnt = 0;
++	symbols->sorted_tail_cnt = 0;
  	symbols->allocated = 0;
--	symbols->sorted = true;
  }
  
- void symbols__delete(struct symbols *symbols)
-@@ -301,9 +301,10 @@ static unsigned int symbols__upper_bound(struct symbol **arr, unsigned int len,
- 
- static void symbols__insertion_sort_range(struct symbol **arr,
- 					  unsigned int start,
-+					  unsigned int first_unsorted,
- 					  unsigned int end)
+@@ -457,12 +459,16 @@ static void symbols__sort_locked(struct symbols *symbols)
+ 	__must_hold(&symbols->lock)
  {
--	for (unsigned int i = start + 1; i < end; i++) {
-+	for (unsigned int i = max(first_unsorted, start + 1); i < end; i++) {
- 		struct symbol *sym = arr[i];
+ 	unsigned int m = symbols->sorted_cnt;
++	unsigned int t = symbols->sorted_tail_cnt;
+ 	unsigned int k;
  
- 		if (!symbol__less_or_equal(arr[i - 1], sym)) {
-@@ -377,7 +378,7 @@ static void symbols__sort_range_with_tmp(struct symbol **arr, unsigned int n,
- 	unsigned int i = 0;
+ 	if (m >= symbols->cnt) {
+ 		symbols->sorted_cnt = symbols->cnt;
++		symbols->sorted_tail_cnt = 0;
+ 		return;
+ 	}
++	if (t > symbols->cnt - m)
++		t = 0;
+ 	k = symbols->cnt - m;
  
- 	if (n <= 32) {
--		symbols__insertion_sort_range(arr, 0, n);
-+		symbols__insertion_sort_range(arr, 0, 1, n);
+ 	/*
+@@ -473,10 +479,24 @@ static void symbols__sort_locked(struct symbols *symbols)
+ 	if (k <= 8 || symbols->cnt <= 64) {
+ 		symbols__insertion_sort_range(symbols->symbols, 0, m, symbols->cnt);
+ 		symbols->sorted_cnt = symbols->cnt;
++		symbols->sorted_tail_cnt = 0;
  		return;
  	}
  
-@@ -401,8 +402,10 @@ static void symbols__sort_range_with_tmp(struct symbol **arr, unsigned int n,
- 		}
- 
- 		if (i - start < 32 && i < n) {
-+			unsigned int run_end = i;
-+
- 			i = min(start + 32U, n);
--			symbols__insertion_sort_range(arr, start, i);
-+			symbols__insertion_sort_range(arr, start, run_end, i);
- 		}
- 
- 		runs[nr_runs++] = (struct symbol_run){
-@@ -453,22 +456,48 @@ static void symbols__sort_range_with_tmp(struct symbol **arr, unsigned int n,
- static void symbols__sort_locked(struct symbols *symbols)
- 	__must_hold(&symbols->lock)
- {
--	if (symbols->sorted)
-+	unsigned int m = symbols->sorted_cnt;
-+	unsigned int k;
-+
-+	if (m >= symbols->cnt) {
-+		symbols->sorted_cnt = symbols->cnt;
- 		return;
-+	}
-+	k = symbols->cnt - m;
- 
--	if (symbols->cnt <= 64) {
--		symbols__insertion_sort_range(symbols->symbols, 0, symbols->cnt);
--	} else {
-+	/*
-+	 * When only a few symbols have been appended since the last sort
-+	 * (including single-symbol insertions), insert them directly at
-+	 * their binary-searched sorted positions in O(N) without allocating.
-+	 */
-+	if (k <= 8 || symbols->cnt <= 64) {
-+		symbols__insertion_sort_range(symbols->symbols, 0, m, symbols->cnt);
-+		symbols->sorted_cnt = symbols->cnt;
-+		return;
-+	}
-+
-+	if (m <= 1) {
- 		struct symbol **tmp = malloc(((symbols->cnt + 1) / 2) * sizeof(struct symbol *));
- 
- 		if (tmp) {
- 			symbols__sort_range_with_tmp(symbols->symbols, symbols->cnt, tmp);
- 			free(tmp);
- 		} else {
--			symbols__insertion_sort_range(symbols->symbols, 0, symbols->cnt);
-+			symbols__insertion_sort_range(symbols->symbols, 0, m, symbols->cnt);
-+		}
-+	} else {
-+		struct symbol **tmp = malloc(k * sizeof(struct symbol *));
+-	if (m <= 1) {
++	if (m + t == symbols->cnt) {
++		/*
++		 * Both [0 .. m) and the secondary run [m .. cnt) are already
++		 * sorted; merge them into a single sorted run.
++		 */
++		struct symbol **tmp = malloc(min(m, k) * sizeof(struct symbol *));
 +
 +		if (tmp) {
-+			symbols__sort_range_with_tmp(&symbols->symbols[m], k, tmp);
 +			symbols__merge_runs(symbols->symbols, 0, m, symbols->cnt, tmp);
 +			free(tmp);
 +		} else {
 +			symbols__insertion_sort_range(symbols->symbols, 0, m, symbols->cnt);
- 		}
++		}
++	} else if (m <= 1) {
+ 		struct symbol **tmp = malloc(((symbols->cnt + 1) / 2) * sizeof(struct symbol *));
+ 
+ 		if (tmp) {
+@@ -498,11 +518,12 @@ static void symbols__sort_locked(struct symbols *symbols)
  	}
--	symbols->sorted = true;
-+
-+	symbols->sorted_cnt = symbols->cnt;
+ 
+ 	symbols->sorted_cnt = symbols->cnt;
++	symbols->sorted_tail_cnt = 0;
  }
  
  /*
-@@ -478,7 +507,7 @@ static void symbols__sort_locked(struct symbols *symbols)
+  * Acquire @symbols->lock for reading after ensuring @symbols->symbols is
+- * sorted.
++ * fully sorted into a single contiguous run.
+  */
  void symbols__sort_read_lock(struct symbols *symbols)
  {
- 	down_read(&symbols->lock);
--	while (!symbols->sorted) {
-+	while (symbols->sorted_cnt < symbols->cnt) {
- 		up_read(&symbols->lock);
- 		down_write(&symbols->lock);
- 		symbols__sort_locked(symbols);
-@@ -527,6 +556,7 @@ void symbols__fixup_duplicate(struct symbols *symbols)
- 		}
- 	}
- 	symbols->cnt = write_idx + 1;
-+	symbols->sorted_cnt = symbols->cnt;
- 	zfree(&symbols->symbols_by_name);
- 	up_write(&symbols->lock);
- }
-@@ -755,9 +785,10 @@ static int __symbols__insert(struct symbols *symbols, struct symbol *sym)
- 		symbols->allocated = to_allocate;
- 	}
+@@ -787,14 +808,81 @@ static int __symbols__insert(struct symbols *symbols, struct symbol *sym)
  
--	if (symbols->sorted && symbols->cnt > 0 &&
--	    !symbol__less_or_equal(symbols->symbols[symbols->cnt - 1], sym))
--		symbols->sorted = false;
-+	if (symbols->sorted_cnt == symbols->cnt &&
-+	    (symbols->cnt == 0 ||
-+	     symbol__less_or_equal(symbols->symbols[symbols->cnt - 1], sym)))
-+		symbols->sorted_cnt = symbols->cnt + 1;
+ 	if (symbols->sorted_cnt == symbols->cnt &&
+ 	    (symbols->cnt == 0 ||
+-	     symbol__less_or_equal(symbols->symbols[symbols->cnt - 1], sym)))
++	     symbol__less_or_equal(symbols->symbols[symbols->cnt - 1], sym))) {
+ 		symbols->sorted_cnt = symbols->cnt + 1;
++	} else if (symbols->sorted_tail_cnt > 0 &&
++		   symbols->sorted_cnt + symbols->sorted_tail_cnt == symbols->cnt &&
++		   symbol__less_or_equal(symbols->symbols[symbols->cnt - 1], sym)) {
++		symbols->sorted_tail_cnt++;
++	}
  
  	symbols->symbols[symbols->cnt++] = sym;
  	zfree(&symbols->symbols_by_name);
-@@ -970,11 +1001,13 @@ void dso__delete_symbol(struct dso *dso, struct symbol *sym)
- 	struct symbols *symbols = dso__symbols(dso);
+ 	return 0;
+ }
  
- 	down_write(&symbols->lock);
--	for (unsigned int i = 0; i < symbols->cnt; i++) {
-+	for (unsigned int i = symbols->cnt; i-- > 0; ) {
- 		if (symbols->symbols[i] == sym) {
- 			memmove(&symbols->symbols[i], &symbols->symbols[i + 1],
- 				(symbols->cnt - i - 1) * sizeof(struct symbol *));
++static int __symbols__insert_sorted(struct symbols *symbols, struct symbol *sym)
++	__must_hold(&symbols->lock)
++{
++	unsigned int idx;
++
++	if (symbols->sorted_cnt + symbols->sorted_tail_cnt < symbols->cnt)
++		return __symbols__insert(symbols, sym);
++
++	if (symbols->cnt == symbols->allocated) {
++		unsigned int to_allocate = symbols->allocated ? symbols->allocated * 2 : 32;
++		struct symbol **temp = realloc(symbols->symbols,
++					       sizeof(struct symbol *) * to_allocate);
++
++		if (!temp) {
++			symbol__delete(sym);
++			return -ENOMEM;
++		}
++		symbols->symbols = temp;
++		symbols->allocated = to_allocate;
++	}
++
++	if (symbols->sorted_tail_cnt == 0) {
++		if (symbols->cnt == 0 ||
++		    symbol__less_or_equal(symbols->symbols[symbols->cnt - 1], sym)) {
++			symbols->symbols[symbols->cnt++] = sym;
++			symbols->sorted_cnt = symbols->cnt;
++		} else if (symbols->cnt < 64) {
++			idx = symbols__upper_bound(symbols->symbols, symbols->cnt, sym);
++			memmove(&symbols->symbols[idx + 1], &symbols->symbols[idx],
++				(symbols->cnt - idx) * sizeof(struct symbol *));
++			symbols->symbols[idx] = sym;
++			symbols->cnt++;
++			symbols->sorted_cnt = symbols->cnt;
++		} else {
++			/*
++			 * Start a secondary sorted run at symbols[sorted_cnt]
++			 * so out-of-order insertions do not memmove the entire
++			 * primary sorted run on every call.
++			 */
++			symbols->symbols[symbols->cnt++] = sym;
++			symbols->sorted_tail_cnt = 1;
++		}
++	} else {
++		idx = symbols->sorted_cnt +
++		      symbols__upper_bound(&symbols->symbols[symbols->sorted_cnt],
++					   symbols->sorted_tail_cnt, sym);
++		memmove(&symbols->symbols[idx + 1], &symbols->symbols[idx],
++			(symbols->cnt - idx) * sizeof(struct symbol *));
++		symbols->symbols[idx] = sym;
++		symbols->cnt++;
++		symbols->sorted_tail_cnt++;
++
++		if (symbols->sorted_tail_cnt >= 256 &&
++		    (size_t)symbols->sorted_tail_cnt * symbols->sorted_tail_cnt >=
++		    symbols->sorted_cnt)
++			symbols__sort_locked(symbols);
++	}
++
++	zfree(&symbols->symbols_by_name);
++	return 0;
++}
++
+ int symbols__insert(struct symbols *symbols, struct symbol *sym)
+ {
+ 	int ret;
+@@ -813,7 +901,9 @@ static inline bool symbol__covers(const struct symbol *s, u64 ip)
+ 	return ip >= start && (ip < end || (ip == end && ip == start));
+ }
+ 
+-static struct symbol *symbols__find_range(struct symbol **arr, unsigned int cnt, u64 ip)
++static struct symbol *symbols__find_range(struct symbol **arr, unsigned int cnt,
++					  u64 ip, bool *has_candidate,
++					  u64 *candidate_start)
+ {
+ 	unsigned int low = 0, high = cnt, idx;
+ 	u64 start;
+@@ -826,8 +916,10 @@ static struct symbol *symbols__find_range(struct symbol **arr, unsigned int cnt,
+ 		else
+ 			high = mid;
+ 	}
+-	if (low == 0)
++	if (low == 0) {
++		*has_candidate = false;
+ 		return NULL;
++	}
+ 
+ 	/*
+ 	 * Rewind across any equal-start group so a trailing zero-length or
+@@ -836,6 +928,8 @@ static struct symbol *symbols__find_range(struct symbol **arr, unsigned int cnt,
+ 	 */
+ 	idx = low - 1;
+ 	start = arr[idx]->start;
++	*has_candidate = true;
++	*candidate_start = start;
+ 	while (idx > 0 && arr[idx - 1]->start == start)
+ 		idx--;
+ 	for (; idx < low; idx++) {
+@@ -847,17 +941,43 @@ static struct symbol *symbols__find_range(struct symbol **arr, unsigned int cnt,
+ 
+ /*
+  * Binary search @symbols->symbols for a symbol covering @ip. Lazily sorts
+- * @symbols under @symbols->lock if unsorted.
++ * @symbols under @symbols->lock if unsorted entries are present.
+  */
+ struct symbol *symbols__find(struct symbols *symbols, u64 ip)
+ {
+ 	struct symbol *res;
++	bool has_prefix;
++	u64 prefix_start = 0;
+ 
+ 	if (symbols == NULL)
+ 		return NULL;
+ 
+-	symbols__sort_read_lock(symbols);
+-	res = symbols__find_range(symbols->symbols, symbols->cnt, ip);
++	down_read(&symbols->lock);
++	while (symbols->sorted_cnt + symbols->sorted_tail_cnt < symbols->cnt) {
++		up_read(&symbols->lock);
++		down_write(&symbols->lock);
++		symbols__sort_locked(symbols);
++		up_write(&symbols->lock);
++		down_read(&symbols->lock);
++	}
++
++	res = symbols__find_range(symbols->symbols, symbols->sorted_cnt, ip,
++				  &has_prefix, &prefix_start);
++	if (symbols->sorted_tail_cnt > 0) {
++		struct symbol *tail_res;
++		bool has_tail;
++		u64 tail_start = 0;
++
++		tail_res = symbols__find_range(&symbols->symbols[symbols->sorted_cnt],
++					       symbols->sorted_tail_cnt, ip,
++					       &has_tail, &tail_start);
++		if (has_tail) {
++			if (!has_prefix || tail_start > prefix_start)
++				res = tail_res;
++			else if (tail_start == prefix_start && !res)
++				res = tail_res;
++		}
++	}
+ 	up_read(&symbols->lock);
+ 
+ 	return res;
+@@ -993,7 +1113,13 @@ static struct symbol *symbols__find_by_name(struct symbol *symbols[],
+ 
+ int dso__insert_symbol(struct dso *dso, struct symbol *sym)
+ {
+-	return symbols__insert(dso__symbols(dso), sym);
++	struct symbols *symbols = dso__symbols(dso);
++	int ret;
++
++	down_write(&symbols->lock);
++	ret = __symbols__insert_sorted(symbols, sym);
++	up_write(&symbols->lock);
++	return ret;
+ }
+ 
+ void dso__delete_symbol(struct dso *dso, struct symbol *sym)
+@@ -1008,6 +1134,8 @@ void dso__delete_symbol(struct dso *dso, struct symbol *sym)
  			symbols->cnt--;
-+			if (i < symbols->sorted_cnt)
-+				symbols->sorted_cnt--;
+ 			if (i < symbols->sorted_cnt)
+ 				symbols->sorted_cnt--;
++			else if (i < symbols->sorted_cnt + symbols->sorted_tail_cnt)
++				symbols->sorted_tail_cnt--;
  			zfree(&symbols->symbols_by_name);
  			symbol__delete(sym);
  			break;
-@@ -1366,8 +1399,8 @@ static int maps__split_kallsyms_for_kcore(struct maps *kmaps, struct dso *dso)
- 	old_cnt = root->cnt;
+@@ -1400,6 +1528,7 @@ static int maps__split_kallsyms_for_kcore(struct maps *kmaps, struct dso *dso)
  	root->symbols = NULL;
  	root->cnt = 0;
-+	root->sorted_cnt = 0;
+ 	root->sorted_cnt = 0;
++	root->sorted_tail_cnt = 0;
  	root->allocated = 0;
--	root->sorted = true;
  	zfree(&root->symbols_by_name);
  	up_write(&root->lock);
- 
-@@ -1438,8 +1471,8 @@ static int maps__split_kallsyms(struct maps *kmaps, struct dso *dso, u64 delta,
- 	old_allocated = root->allocated;
+@@ -1472,6 +1601,7 @@ static int maps__split_kallsyms(struct maps *kmaps, struct dso *dso, u64 delta,
  	root->symbols = NULL;
  	root->cnt = 0;
-+	root->sorted_cnt = 0;
+ 	root->sorted_cnt = 0;
++	root->sorted_tail_cnt = 0;
  	root->allocated = 0;
--	root->sorted = true;
  	zfree(&root->symbols_by_name);
  	up_write(&root->lock);
- 
-@@ -1586,8 +1619,8 @@ static int maps__split_kallsyms(struct maps *kmaps, struct dso *dso, u64 delta,
- 	if (root->cnt == 0) {
+@@ -1620,6 +1750,7 @@ static int maps__split_kallsyms(struct maps *kmaps, struct dso *dso, u64 delta,
  		root->symbols = old_symbols;
  		root->cnt = write_idx;
-+		root->sorted_cnt = write_idx;
+ 		root->sorted_cnt = write_idx;
++		root->sorted_tail_cnt = 0;
  		root->allocated = old_allocated;
--		root->sorted = true;
  		old_symbols = NULL;
  	} else {
- 		for (unsigned int j = 0; j < write_idx; j++)
-@@ -1613,13 +1646,13 @@ static int maps__split_kallsyms(struct maps *kmaps, struct dso *dso, u64 delta,
- 	if (root->cnt == 0) {
+@@ -1647,12 +1778,14 @@ static int maps__split_kallsyms(struct maps *kmaps, struct dso *dso, u64 delta,
  		root->symbols = old_symbols;
  		root->cnt = write_idx;
-+		root->sorted_cnt = (delta == 0) ? write_idx : min(write_idx, 1U);
+ 		root->sorted_cnt = (delta == 0) ? write_idx : min(write_idx, 1U);
++		root->sorted_tail_cnt = 0;
  		root->allocated = old_allocated;
--		root->sorted = (delta == 0);
  		old_symbols = NULL;
  	} else {
  		for (unsigned int j = 0; j < write_idx; j++)
  			__symbols__insert(root, old_symbols[j]);
--		root->sorted = false;
-+		root->sorted_cnt = min(root->cnt, 1U);
+ 		root->sorted_cnt = min(root->cnt, 1U);
++		root->sorted_tail_cnt = 0;
  	}
  	zfree(&root->symbols_by_name);
  	up_write(&root->lock);
 diff --git a/tools/perf/util/symbol.h b/tools/perf/util/symbol.h
-index e6e511920926..41bc09d24e1e 100644
+index 41bc09d24e1e..fc42a1e21790 100644
 --- a/tools/perf/util/symbol.h
 +++ b/tools/perf/util/symbol.h
-@@ -109,14 +109,18 @@ struct symbol {
- 
- /**
+@@ -111,11 +111,31 @@ struct symbol {
   * struct symbols - A locked collection of symbols stored in a sorted array.
+  *
+  * The @symbols array of @cnt pointers (within an allocation of @allocated
+- * slots) keeps a start-address-sorted prefix @symbols[0 .. @sorted_cnt)
+- * followed by an optional unsorted tail @symbols[@sorted_cnt .. @cnt) from
+- * bulk symbols__insert() appends. When @sorted_cnt == @cnt, the entire array
+- * is sorted; otherwise the unsorted tail is lazily sorted and merged into the
+- * prefix on lookup or iteration.
++ * slots) is partitioned into up to three contiguous regions:
 + *
-+ * The @symbols array of @cnt pointers (within an allocation of @allocated
-+ * slots) keeps a start-address-sorted prefix @symbols[0 .. @sorted_cnt)
-+ * followed by an optional unsorted tail @symbols[@sorted_cnt .. @cnt) from
-+ * bulk symbols__insert() appends. When @sorted_cnt == @cnt, the entire array
-+ * is sorted; otherwise the unsorted tail is lazily sorted and merged into the
-+ * prefix on lookup or iteration.
++ *   [0 .. @sorted_cnt)
++ *       Primary run, sorted by ascending symbol start address.
++ *   [@sorted_cnt .. @sorted_cnt + @sorted_tail_cnt)
++ *       Optional secondary sorted run holding out-of-order dynamic insertions
++ *       from dso__insert_symbol() whose start addresses precede
++ *       @symbols[@sorted_cnt - 1]->start (so the two runs overlap in address
++ *       range rather than forming one ascending sequence). Keeping @sorted_cnt
++ *       at the boundary between the two runs avoids memmoving the primary run
++ *       on every insertion while allowing O(log N) binary search across both
++ *       runs under a read lock; once the secondary run reaches
++ *       O(sqrt(@sorted_cnt)) entries (or a single contiguous run is required),
++ *       the two runs are merged and @sorted_cnt advances to @cnt.
++ *   [@sorted_cnt + @sorted_tail_cnt .. @cnt)
++ *       Optional unsorted tail from bulk symbols__insert() appends, lazily
++ *       sorted and merged into the primary run on lookup or iteration.
++ *
++ * Invariants:
++ * - @sorted_cnt == @cnt: all entries form a single sorted run
++ *   (@sorted_tail_cnt is 0).
++ * - @sorted_cnt + @sorted_tail_cnt == @cnt: all entries reside in the two
++ *   sorted runs and can be binary-searched without sorting.
++ * - @sorted_cnt + @sorted_tail_cnt < @cnt: unsorted entries are present and
++ *   must be sorted under @lock for writing before searching.
   */
  struct symbols {
  	/** @lock: Read/write semaphore synchronizing access to the arrays. */
- 	struct rw_semaphore lock;
--	/**
--	 * @symbols: Dynamically allocated array of @allocated symbol pointers,
--	 * sorted by start address when @sorted is true.
--	 */
-+	/** @symbols: Dynamically allocated array of @allocated symbol pointers. */
- 	struct symbol **symbols __guarded_by(&lock);
- 	/**
- 	 * @symbols_by_name: Optional lazily built array of @cnt symbol pointers
-@@ -124,12 +128,15 @@ struct symbols {
- 	 * is 0, or when invalidated by a symbol-table mutation.
- 	 */
+@@ -130,11 +150,13 @@ struct symbols {
  	struct symbol **symbols_by_name __guarded_by(&lock);
--	/** @cnt: Number of valid entries in @symbols. */
-+	/** @cnt: Total number of valid symbol pointers in @symbols. */
+ 	/** @cnt: Total number of valid symbol pointers in @symbols. */
  	unsigned int cnt __guarded_by(&lock);
-+	/**
-+	 * @sorted_cnt: Length of the leading start-address-sorted prefix in
-+	 * @symbols. The entire @symbols array is sorted iff @sorted_cnt == @cnt.
-+	 */
++	/** @sorted_cnt: Length of the primary start-address-sorted prefix. */
 +	unsigned int sorted_cnt __guarded_by(&lock);
+ 	/**
+-	 * @sorted_cnt: Length of the leading start-address-sorted prefix in
+-	 * @symbols. The entire @symbols array is sorted iff @sorted_cnt == @cnt.
++	 * @sorted_tail_cnt: Length of the secondary start-address-sorted run
++	 * immediately following @sorted_cnt (0 when absent).
+ 	 */
+-	unsigned int sorted_cnt __guarded_by(&lock);
++	unsigned int sorted_tail_cnt __guarded_by(&lock);
  	/** @allocated: Capacity (in entries) of the @symbols allocation. */
  	unsigned int allocated __guarded_by(&lock);
--	/** @sorted: True when @symbols is sorted by address range. */
--	bool sorted __guarded_by(&lock);
  };
- 
- void symbol__delete(struct symbol *sym);
 -- 
 2.56.1.839.g22a8290db9-goog
 
