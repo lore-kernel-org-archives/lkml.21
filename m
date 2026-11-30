@@ -1,81 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053524;
-	b=ob68qDJB2W/f7xJeS2Zq48pd7JbLAYMNS3xgMIKT02hBdxwDgWbe5YVQJukpm+B28nQF
-	 d2o7LBVr2ERuqmuXusQoC58mbuXYHPKjoGvB64D/p7mc7DHxkh14R8hyt4yn2iWsW45Lk
-	 SjQ1pHPjojEndDmiunyPph0lkhuVCW/P/oa5oJ51H+rrYKaoh1AwhALRJBWKCI/BsgvXk
-	 7dK/+Xb6ZEoBhmFmYHBd+zS+gXOnsJDY3Aiw5bFUAaRTy76GnwsBVeTG5GcsAC3cJdpKM
-	 NXD2apjQA3osWCy3K7m2NJcgtjiYuwT3q+el0CxSCtqjukPW7SpPVLfHmWVhietoGDg==
+	t=1796053571;
+	b=Iln1iH1KLCkyr6v2KOG1u7S+7c6qweNnoWy2BJ68i6Pt6o0m0aozcz1aTtO0z14ffFik
+	 XiXfghUK5Ky3r3WsKYFMNOaKPzbGn9VfHYJPaiyOZFkiZEf798iH6t1VvudDAEA3FbRSq
+	 tl+Yy//ti1uTmFe85AM9Eu8D5oqyOREYi2P2anB+EZl/aRDBuq3aWs1ZzFUbkxLwDhSFs
+	 5+86m776VqQRlXEAhUhUwUrXUJ0ogld654XjjLrBnREW+Q4BPZZLhNFardEBMTIKSV02p
+	 BeMtlfYiqsFwardgTzMvN08ncYNaIEUs7/xUQB6ugzFieGA5M3v1hGxXdXRVEel0+RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053524;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=drDdiSNXSjsXPeyR5MqHfO3OvYIdpxYNQ6WK86e3dd0=;
-	b=xHObjvmnoPpUwSOFK2MjlvbiyHg0HdNOJU/ZfJzR/ofu1gCrdo5z8HbSLV+IKsuDjZ/O
-	 AQ35vIFmoZT2aixoqpSA9XV5h2V4fZXAgrE5kwU5eWVrsWr1HAyHDIwaY37TApw84+WOo
-	 sw8dJmuXzDQeQjDHA/3ucHmN+7XKknopLWSht4Ms7/Sb7mXWyzf2LPctinfPtS3CObbUi
-	 04BMWGHSLfgVxnxl+IUD01tnMF+DOAJ5HEYnphra09Q5wbDXUn5eNld4y1+BgqcMovVjT
-	 BfGd1ch5rqUh7yBTQBWieb7+yIzo7rlKLAh86qP1B0Yan2fFTyOEpwQc1eJXxGYo2/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053571;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=zHbGwRxtN5YO1rucSITryObr6jeiiWYU87NoZY4gjcs=;
+	b=QlmcqUghMIsXmQuqajb7ylKnIolAXmFmCGSiN2cY/qd5MgEunMn4MvV79L8U5FKFrdD4
+	 dTu5mE/1CfDZofelRBObn/8i+nbCurkf4iwDy4bxbDqfQ1tD+5XI6YADJvTwo3LUhe8jg
+	 cgDfdF67DgbdWf3I+UUvM5ANZ+EdUbhruA4koAI/1zKiyjE/WQXbVoGgDxka7NmwOiiRG
+	 EJI96gVluTSQHm4YbChVqdR8QUUtwx8KcY3hYy7cb6PD7Rvs5G7IksKf76K98w+EZmzSg
+	 y8gJ3tUza0ioG/gBSwMSYITEVqbW6SK15htCAShNPAoUpyDZMTZUHwKqjOqXWXfxhDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YrjUilg7;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="M8dcgC/b";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="VLe5rKd/";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB183606A325;
-	Mon, 30 Nov 2026 15:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB183606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445DC606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 445DC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YrjUilg7
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYVeg1645025;
-	Mon, 30 Nov 2026 15:45:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=drDdiS
-	NXSjsXPeyR5MqHfO3OvYIdpxYNQ6WK86e3dd0=; b=YrjUilg7BGpinsfHvNydvm
-	ghMFweChVHmJ+WHCUc5EswxKhDoGK6keRFNi60P+MfrS1c2ku8CgsSmO9LqiFvA0
-	dvdYR9XxakXC0dG1VmxmcfNe/LZRfWfimP1vMHqA+caa4WFXC3Zcm4OWyW2coAIf
-	P72WvyXasdD6Le9AmMaAO41nD38UcZ3FU8OWZVFnffBiNcgi9jraw52D91OgQ5xh
-	Opcl7z2bbCy+sHFVm9yDG0VoT733JKoEyXHnPAI6C+vTwn17CUUEVDYjosSNtK/T
-	6r9XU5kR8Iw3IHL9owIflaLftc2EiXY/WPtSMyUv/IdjGKTTZftYirHlJ/43eXRw
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt0hj2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 15:45:07 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJFR91148430;
-	Mon, 30 Nov 2026 15:45:06 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asgncg8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 15:45:06 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUFj4Fh24904234
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 15:45:04 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CADA75805A;
-	Mon, 30 Nov 2026 15:45:04 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7E01158054;
-	Mon, 30 Nov 2026 15:44:59 +0000 (GMT)
-Received: from [9.124.210.21] (unknown [9.124.210.21])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 15:44:59 +0000 (GMT)
-Message-ID: <da6ea2bb-7226-4b4c-81a4-88ffc3a98f91@linux.ibm.com>
-Date: Mon, 30 Nov 2026 21:14:57 +0530
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M8dcgC/b;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VLe5rKd/
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFkAL72557203
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:46:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=zHbGwRxtN5YO1rucSITryO
+	br6jeiiWYU87NoZY4gjcs=; b=M8dcgC/b2YRFK405ahmgoG6+7Fi63OJyHpVt0B
+	Xx2b6TnQe6iYP9FwKfc+qx62V/MP99JxE9iLv81PPeNJjCN8j1EgknUxLL7+C2gj
+	qWMWzRu5uFlnmezvn8PjTSxWnNp54AXhPin6TTXkCikQt3jXYr9Zk6mDyz3LEl2h
+	atuhpukwEn5ikebvAA6m05+JNWjrStj9rkkuQqatgh0lU3nqs+h1Ir4cpbCOCAd1
+	nLXInzGuSwlkC32+mNm99orj+joPN7fTl5m9gBbC3Y9Gx7h2LHiYD7EQrbKNfO7s
+	zH1tXN9B6sU0rhb8P3+oMSBSL1Y2Gr6+9+P9p18SkqBwfY1w==
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94wfsyh9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:46:10 +0000 (GMT)
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-540e2737afaso1591048b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:46:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796053569; x=1796658369; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=zHbGwRxtN5YO1rucSITryObr6jeiiWYU87NoZY4gjcs=;
+        b=VLe5rKd/t/BBB4VK+XZqGFKzIuM8VqipsaQBi9/MMvscui2ikEYI3dHBirKeRHnm4G
+         5EqBEzWTq1k/uuL3IHF2MQ61mvySiiw2ZUhKAXOdPZyf2aGXWUSmFwmYAUOxiEZ4ZXnf
+         MQMDuuLLYJ59kuqTF493joc1oAIWkArL3uOL1LcsnehpLla2kh0Qs0kIrJcHxO4RbzKa
+         DB0Ha3El5mC5x/2EFUiHhDEeOz+uLSOEzby0nGerLfUQ4B12+iuuh1Gu+u+tdFrVlPkg
+         dD8nymSjuIWrByfO00R5Zu5oME0FehFk5nGiDy/WqMNhJ3w4q2ulcHk/U0yzSW5V5Psw
+         f1hQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796053569; x=1796658369;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=zHbGwRxtN5YO1rucSITryObr6jeiiWYU87NoZY4gjcs=;
+        b=hPIUBv76pTuJSPONhqmLR3iTX8JESIDGAbNRmAplTu36OupwrPpULWa38ZoEXHrxMI
+         +VK0MDQadBsr2g41mwU4HAf5GM4gCguVHksO1beL2W8zqda5ECGOcS0lKEJKSLhOTpKS
+         CWC6zfKTwpSwNKHr/YH03h0wmYWamZrQKGz88HL9y9eZlzOV5W2Fmlo/BByHbfFV0Tcz
+         YIqi8VsGWhEuTMkCjtjSuFC3Y1MFHGbIodNGvozNA5vVQIJ09DvXp66FV51aa3e7H3oo
+         6jkQ/d8nYuuyTNrLucFuNTBVPd0BS4wudNGDOtZyDJiO0KHKmiU1zxeZ7LByvP9afR+F
+         HRaQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzh48r1ZOGqwIKHlnr+X9x5TRIQknAeoLUayqWJXVW/FetD5+H8m04HDHjRqSfjRnDRIgZfRsqbwA2GoM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kIWWV4DUa1KFoXEP2u46ZXNpnv6F86nxO42feEt9XSvQs9YCt
+	UVx6N8KpJTJb/6kymJ1kqspoVCAQv9bNPyVIwZci2dxDl1QxdnEriL2Ppv9rqZg/P/+HEis8MZh
+	vsfPmGB11LQ/ByVQl9Cd3OSH8zuEKec6sloQ+evcv7iDzrr+R8jaq8+LgdoYH6QNtfcrPlB1Lh4
+	s=
+X-Gm-Gg: AZFdTZf3wb0FAFPCgyfMZH8enh9IYabriXA682XwZXKILNi8RE/6GsuXuFqb2ZZM16G
+	5Kr5O0baAr3kAZJodtxSnAVgpwu9U/3RHHkycOW2IZjkxR/JdXqkqMB5+yvhc5RieITbqJo/koR
+	Q+g3lA7aUTChXG/r6jDz/xjwNsg/a+kyFnYjEDhdo501bVu4WGP7EPOS4YRSLZ42gc+0oFk/ULf
+	p1SGVoXiEzl4A1eOQYkBUpeF+OzLfkSZf660itcuNwaAOrubQf9Lx0pBoHrp+ec4lUXIJoFnD2S
+	z8F0F8vr34kPji7YImGc+SK7zezplw+Kiwwt2DkdRjpedSVjQJApw4HAFcGwfBzxCqtF+8N3TJn
+	/aUJ3kwN4LzARrKqsiRPptZwisVBBW6X6wurFsReb2jrvAj6zKymqOJtgInjhN+UVS1yuv78Yge
+	S+Z7nKpXs=
+X-Received: by 2002:a05:6808:3199:b0:4e8:b729:3ebe with SMTP id 5614622812f47-57a0b953d28mr52545791b6e.4.1796053569314;
+        Mon, 30 Nov 2026 07:46:09 -0800 (PST)
+X-Received: by 2002:a05:6808:3199:b0:4e8:b729:3ebe with SMTP id 5614622812f47-57a0b953d28mr52545738b6e.4.1796053568815;
+        Mon, 30 Nov 2026 07:46:08 -0800 (PST)
+Received: from KDYBCIO.eu.qualcomm.com ([2a02:2a40:15fe:b200:ac49:a7ee:c83f:43d9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b9add26sm65853096f8f.44.2026.11.30.07.46.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:46:07 -0800 (PST)
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:46:04 +0100
+Subject: [PATCH v2] soc: qcom: pmic_glink_altmode: Disable TBT/USB4
+ negotiation for now
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,127 +116,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets
- receive path with the socket lock
-From: Hidayath Khan <hidayath@linux.ibm.com>
-To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
-        Alexandra Winter <wintera@linux.ibm.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: Thorsten Winkler <twinkler@linux.ibm.com>,
-        Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
-        linux-s390@vger.kernel.org
-References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
- <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
-Content-Language: en-GB
-In-Reply-To: <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: FwhNuBqLUM0NJ5fQpiM6Y6fApB28VPX3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX/PFZtV8z7MdX
- jRQtYDQDUrD2IJdDjZaqYQOFUAv4JgRzDEDNABvmrMZrSIPGVv1cpUoG4ngcre65lh37zADjEab
- 4vjDv35k7Rb/THBcNd2r+DFLAoWSDWHwYssmo1etI81xqidZBxutyeNw+y+XmAIvdjCDf3m8Of7
- BXZc/bFKppsbsjbJjEmXYrfWhK/L9ehUnPs0mFB+qLQ7B3hKwBqc1DT+fy+7fgv+BjDYJgNkKiv
- Ovt+j+RCY4AGIhZLeY1Up/fHCHNddEF8zpDC5r7LB5TUAnn0lq5rA8nnunFfCn/sBcPqBDNHqKP
- mUlmqEAnDxeNt0WPxngWOD/wdqwOReN6BhyW9W0YgV9OF9ZAZmLf9l5Zln+z+eQjUIFduRiLzz/
- RRyzubKgZGQRo1HQPLeRc9E5b4zkmw410Xoh2BUDrTZ6kSr3kfieig7cg85jwj8PdQScMqgSwvC
- p/hekDco4NKgU5hJOgQ==
-X-Proofpoint-GUID: FwhNuBqLUM0NJ5fQpiM6Y6fApB28VPX3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX71xr+g8o0gCl
- +ddFErAS/Ldcoe9ql0eLNadkZ1asMURr3u4CHcyoK98fsA7/HJHHRpeNYcg8GDItZHyUEqpXuHO
- KEe5X+6SM0GCZwvqI4STuTGfzMxYDW0=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d9a03 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=AdUxwWreVLD3XBN1YcEA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-topic-pga_nousb4_glymur-v2-1-a240dfb2331f@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIADuaDWsC/4WNUQqDMBBEryL73Ug2FS396j2KiMZVF9RoVqUi3
+ r2pF+jPwBuYNwcIeSaBZ3SAp42F3RjA3CKwXTm2pLgODEabFBEztbiJrZrashjdKlVStP0+rF6
+ RbSp8pPcqMRmE9eSp4c9lfueBO5bF+f062vDX/nduqFBpqilLKDW61i8nEs9r2Vs3DHEIyM/z/
+ ALxEhlgxQAAAA==
+X-Change-ID: 20261117-topic-pga_nousb4_glymur-ecfb1863b427
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053567; l=2449;
+ i=konrad.dybcio@oss.qualcomm.com; s=20260604; h=from:subject:message-id;
+ bh=8GV1gYVrhPPlMk8rtb6ky/XYdpG7jGPR6xO53unWOiE=;
+ b=5e67w//7GandXbLkd/G9GH7t/+XKB1A7XFQsdGPAtKhCx7oDWMpJDHkkmv3onehLSKvDtyeia
+ KP4vdJu+aJmD8U7iJhxkhFSls1m4L9NMkYGVzPbXKxQ8SN6wPohzoxQ
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=SGRRMmlLTuP/lGKdQ0f4KPvxn8VVsXtXaTpdGc8i82c=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX9jAIAG2fJh8D
+ k5r9nEcCDksTFfNQriWgw/IRkwZSaMwigT9zcksF5OBs+MdXpXjuvsDmV6QGqRWJ7LHIncBOyCI
+ fLSMCjRw+XoJtHwMuNirfveosmP11t8=
+X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b0d9a42 cx=c_pps
+ a=4ztaESFFfuz8Af0l9swBwA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=qTGeEKirSk94T24DpoIA:9 a=QEXdDO2ut3YA:10
+ a=TPnrazJqx2CeVZ-ItzZ-:22
+X-Proofpoint-ORIG-GUID: inIXsh3YEgUPFZDfTFXtJj0UgGg3DN-k
+X-Proofpoint-GUID: inIXsh3YEgUPFZDfTFXtJj0UgGg3DN-k
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX876qfQ2qneU8
+ cDvyQRscsPOHtsnkwxyVPRtTT48PaD+VmpE8ACbxU68cw8s30VJM/C0Nmpz/wrCE2lRuThdLRjj
+ V266GEUa0/z55eGuam5fTZb5D59BJSbcKUmg0jPKdqygIaR65b6pW2I6yPFxj6XcB+ZV7S+tyXz
+ eIlk9i5SCl3VMkRl1zxMKpreVwCkfhhFahX0yrGnn0nXDl2Tf6bBWy2ltnKkNoeZSSVEIIXozaA
+ O6cpdzwOKJhMgWDemkZF31wlH3YDbxXJHRXiSRwrCDfbDVp9+kYlfni8Q/8rHJJIc2JCZPvmlP0
+ FbNY2Nw2dGB162KDRbpn7js1WDSG9UbINL/dB1AZEVAt2q8NDBPamZ7ZGy8RQsdyMVZx9P/5M40
+ QJWk8lkr7lTGDpBgqle8Pn0d9NnZNL2y6F2ZBX8bDfrw7udaqvtoghXivGcxTZeSHuo6237yRJW
+ 693TJRi+aToZdkGzezw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ lowpriorityscore=0 priorityscore=1501 suspectscore=0 phishscore=0 bulkscore=0
+ malwarescore=0 impostorscore=0 clxscore=1015 spamscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300062
 
+Some platforms (like Glymur) accept a versioned flavor of PAN_EN,
+allowing to specify a parameter that denotes the OS type, which
+influences Type-C capabilities. In particular, there's a setting for an
+installer image (which implicitly doesn't ship all the required
+drivers) which disables TBT/USB4 negotiation to let the connected
+devices fall back to USB3/DP mode cleanly.
 
-On 30/11/26 2:04 pm, Hidayath Khan wrote:
-> Hi Bryam,
->
-> Here are the Stage 1 v4 patch series results from the z/VM machine.
->
-> One z/VM guest with two HiperSockets, 7.4.0-rc4+, 4 CPUs, 
-> afiucv_test_locking_hs.
-> Baselines in brackets are my v1 run on net-next.
->
->   sk_shutdown      0 misses / 97678 cycles     (565 / 7281)
->   shut_rd          0 misses / 148 cycles       (32 / 212)
->   recvrecv         0 backwards / 4.2M words    (3917 backwards)
->   rxclose          0 of 127 races              (51 / 906)
->   fin_wake         32086 EOF, 0 ENOTCONN       (ENOTCONN 13627 / 13627)
->   msglimit_bound   0 lost / 16470 cycles       (1 lost / 6297)
->   backlog          0 lost over 312602 windows  (guard)
->
-> msglimit_bound also ran three times for 300 s: 41234, 41393 and 41226 
-> cycles,
-> no data lost in any of them.
->
-> KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP: no report from any 
-> scenario. That
-> is the control I expected rather than a result, since stage 1's 
-> defects are
-> missing locks and show up as lost data or a wrong errno, not as bad 
-> memory.
->
-> KCSAN: no af_iucv report left that this series owns. In a v3 run I did 
-> not
-> post I had 19 reports between afiucv_hs_dispatch and iucv_send_ctrl, 
-> and they
-> are gone, so 2/8 does what it says on the z/VM machine too.
->
-> Note: KCSAN has one af_iucv pair left, 22 reports: __iucv_sock_close 
-> against
-> afiucv_hs_rcv on hs_dev, read from the NAPI receive path and written from
-> close(). 1/2 of the two net fixes covers it, as your cover letter says.
->
-> I went through the series as well. Two questions on 6/8, neither of which
-> should change behaviour.
->
-> In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays NULL 
-> and
-> tracker is never set, and the netdev_put() at the end still runs. 
-> Harmless,
-> since netdev_put() tests dev first, but should it be under if (dev) 
-> rather
-> than passing the address of an uninitialised local? The rest of that 
-> function
-> looks right to me, including copying dev and the tracker out before the
-> dispatch consumes the skb.
->
-> afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in 
-> softirq, while
-> iucv_sock_listen() writes it plainly under lock_sock(). 
-> sk_acceptq_is_full()
-> uses READ_ONCE(), and v2 had a WRITE_ONCE() in listen() that v3 dropped.
-> Should both be marked again? KCSAN did not report it here and a stale 
-> read
-> costs one frame of budget, so this looks like annotation rather than a 
-> bug.
->
-> On your question about 2/8, and on the stable tags and which tree the 
-> later
-> patches belong in: Alexandra and I will come back to you on those 
-> together.
-2/8 stays a patch of its own.
+Utilize that.
 
-The series should go to stable as a unit. Could you say in each 
-changelog why
-the patch is needed in stable ? Is 5/8 included as a prerequisite ?
->
-> Thanks,
-> Hidayath
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+Changes in v2:
+- Turns out not all previous firmwares ignore the argument.
+  Flip it back to zero on things that don't claim compatibility
+  with Glymur.
+- Link to v1: https://lore.kernel.org/r/20261117-topic-pga_nousb4_glymur-v1-1-0ede74e620d0@oss.qualcomm.com
+---
+Tested on Glymur with SOCCP.FW.2.1-00267
+---
+ drivers/soc/qcom/pmic_glink_altmode.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/soc/qcom/pmic_glink_altmode.c b/drivers/soc/qcom/pmic_glink_altmode.c
+index 9e8e103ef8592a8da6ad19d80ddd7961a5ee916b..75692a99dc8bca74a6601a67ab7d1ed4b43c70af 100644
+--- a/drivers/soc/qcom/pmic_glink_altmode.c
++++ b/drivers/soc/qcom/pmic_glink_altmode.c
+@@ -32,6 +32,12 @@
+ #define ALTMODE_PAN_EN		0x10
+ #define ALTMODE_PAN_ACK		0x11
+ 
++/* These fields are ignored on older FWs */
++#define PAN_EN_OS_TYPE		GENMASK(6, 3)
++ #define PAN_EN_OS_DEFAULT	1
++ #define PAN_EN_OS_INSTALLER	2
++#define PAN_EN_VERSION		GENMASK(2, 0)
++
+ struct usbc_write_req {
+ 	struct pmic_glink_hdr   hdr;
+ 	__le32 cmd;
+@@ -563,9 +569,16 @@ static void pmic_glink_altmode_disable_work(void *data)
+ static void pmic_glink_altmode_enable_worker(struct work_struct *work)
+ {
+ 	struct pmic_glink_altmode *altmode = work_to_altmode(work);
++	u32 val = 0;
+ 	int ret;
+ 
+-	ret = pmic_glink_altmode_request(altmode, ALTMODE_PAN_EN, 0);
++	/* Set OS to installer for now to restrict USB4/TBT negotiation */
++	if (device_is_compatible(altmode->dev, "qcom,glymur-pmic-glink")) {
++		val = FIELD_PREP(PAN_EN_VERSION, 1) |
++		      FIELD_PREP(PAN_EN_OS_TYPE, PAN_EN_OS_INSTALLER);
++	}
++
++	ret = pmic_glink_altmode_request(altmode, ALTMODE_PAN_EN, val);
+ 	if (ret)
+ 		dev_err(altmode->dev, "failed to request altmode notifications: %d\n", ret);
+ }
+
+---
+base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
+change-id: 20261117-topic-pga_nousb4_glymur-ecfb1863b427
+
+Best regards,
+-- 
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
