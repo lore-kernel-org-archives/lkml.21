@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050644;
-	b=nBFPNQVdGfoii/t+ih8X8IZTccm8Rc6uyGisbLa9tuoZfcVP3dqS6f4QWYZ2eLWyxGjS
-	 98GFig6pi+JzMkj8CBJGTxnGFy7YpCToJ166P3hpV8PWq8b2zGf7k2RCN+uv5aRspSQ52
-	 SAp98lT+cqKuOntms/if0CThlnrJKenooWySI+/cTnt4xZ9+8pxBhpGyvy86YqyElTxVx
-	 efFJho8f25MHQU9P4rYaEq1wjo3MK8TeWU1fdg7krlzIW2nf32Auhj0to4ckRwqbcTh83
-	 fMs7hme2zr9CcRzgigYnQ4n+JgUUZoKM11ea2qXp47HPJwTniQpL77I/QsWSbmGQHYA==
+	t=1796050700;
+	b=fz3AjSYuNaYRgEq1ey46aM/biG4UubEaaEJic2ozszKLf2yds9IO4F8gdBEVf6La4ML3
+	 dGcl/kmOEGRiHzcDaFI9Y7XV1VOLcuwYI3GZCGGPQWiTQoK4rXVIAsf/JAGES6M18C7R7
+	 rxrmlz4v+FitVgaRW8uAzdlz5tm03D5B8/xduRzGbKmc9y9wPG3WsZiyv+XoEMmJbRzAx
+	 cALci5QCcnCQ/i3n9/bwtNscjDJ5y9reELNOi91lcb/r50fQtW4XPY8QWuPqDu46rpQKS
+	 88RTxAGsdcNwviQOKmd/4ub4eOEnRmcqJuKREJm1XZ36IohJ+g2ypL8bIYCebD0H4Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050644;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:User-Agent:
-	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=F2X5OLihHyfN/X3PncnctAXxqniPgFNh+DT7DB/5nAk=;
-	b=j2rBPxB8Op2sFZ+Cu7Em4ioR4dZWwooc2k/DA40/O+Bx1QdH4g4QInVjU/Ewug8gmcAP
-	 MBMg0NB8e36mpVSeLKHp/m2x3D4TrRh1544qk3zM20aCEKJNwGqgQ0AWuoZXCziQsW0XN
-	 /Q6lunwKAlI8gI77AmTvEAol5FcQUkX1g//0Q89sPmJ9ry5e1jyerhjeprKNNJjoCzzPY
-	 ZOpXslIwviw+8jf+oQfygl1bPsW4CWIHhNz9DK2bqCwzzdjBNKU1KXg2kPKL4kGXjfRyc
-	 KiS5IgyyM2ZbT5dpCMiahU7rzvP/bcJ0zoqMwftfrytjt1fhOzJfdqOlwWkDyqBoG4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050700;
+	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
+	 References:Cc:Content-Transfer-Encoding;
+	bh=nj72uDZtGr48bdIHCB4RuLlrK6fYA8XX9ElDRBzZ3j0=;
+	b=bt8G8LMGkoJE9BRRodurnMz2xUKkylknby+3OamYtXfgyH8ItHugwDSf7r3FGNaUvK5q
+	 1xfO0UJIWZdQPH1W7IBjCfw1U9q8NAGYjEG4GF9uIotLXBZZm/Vrb1hfffoiXMprTlxxO
+	 Ld0kdpY87HqN1sEoKLeq0TcJMlZ1SzTFQHJ6dtTSXptXjR1IND8QYSTC7icxCn4+r/VxA
+	 7igtlC7WR9qCxwc1hpD9Pnr+eFgaGMi8AIfqrqKx664lztjnZ+/BQdBD3ideNotjRzBg6
+	 q7ZA0emgHVlbqa8hsihX9l5f37K8Z9BYg+y41RtA401KWKgGZHp+yKhQuQZltleQthQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Qwq/E6WS";
-	arc=none smtp.remote-ip=95.215.58.223
-Received: from mta1.migadu.com (out-223.mta1.migadu.com [95.215.58.223])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LA5Xy5s/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A28606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A28606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F6A606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:58:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qwq/E6WS
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=S33ALPGnd5tmLgDRkewQPJA7PQl+bXRFLlOFRe+KcAk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796050641; v=1; x=1796655441;
- b=Qwq/E6WSp06+N3kkNlWfuEQorUzykNr/eDXkSuXOpZLAZffXC8oigIKZqD9W/M0eA2vISAwo
- er03+HNuCoyyjNWZs8vdZuvhG8kcOqOCfp5jSvvfHD/9nanwKII9Va/qBtyOC1/hmONWOtw4kFm
- M6Q891Y2H7do1ufpMi6KKxts=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id db6d0eb55c83a471;
-	Mon, 30 Nov 2026 14:57:21 +0000
-X-Mizu-Trace-ID: db6d0eb55c83a471
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 22:57:09 +0800
-From: Tao Cui <cui.tao@linux.dev>
-To: Bart Van Assche <bvanassche@acm.org>
-CC: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn,
- cui.tao@linux.dev
-Subject: Re: [PATCH v9] loop: defer the queue limits clear to a workqueue
-User-Agent: Thunderbird for Android
-In-Reply-To: <6eed3fd1-3c0e-42ac-8d86-634522516f05@acm.org>
-References: <20261126054223.176824-1-cui.tao@linux.dev> <20261126135628.495497-1-cui.tao@linux.dev> <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org> <0523850b-2049-41ff-8dfa-ca3a8f055a5f@linux.dev> <6eed3fd1-3c0e-42ac-8d86-634522516f05@acm.org>
-Message-ID: <2FD3BF4D-509E-4A3E-B605-D6DD16226148@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LA5Xy5s/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75731F00896;
+	Mon, 30 Nov 2026 14:58:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796050700;
+	bh=nj72uDZtGr48bdIHCB4RuLlrK6fYA8XX9ElDRBzZ3j0=;
+	h=Date:From:To:Subject:In-Reply-To:References:Cc;
+	b=LA5Xy5s/mlQfYzLYLgoNp1qkb7686uh6R89DaDMcxZfRahxNztjVE7kWqobexn6o/
+	 7dX6G2YNDtcflMAuFDpZ+zPY1Pgu4FJNGsL6/P+UmQWTSeooKRjDhHt6rJAgk35oxj
+	 Ltrl1ojWjY9RMYFwOsIyjAJrreVDixajblS8Zy6UUz0pITVR0eY1Io4Kz8tMzkzg1u
+	 hqFf+Ky6K0khl+uFJS6Jcr13V+B1LWG5axr4/TJftPiIMpZhUQPDp9c/sCDot4GAMK
+	 viEP4XJkWylmsfRYImMphB9ARVafDYNYOpPm9pxeFX7JUgSiJLLW1DC3/XeNx+1/VC
+	 NNNwV9Et1G8ag==
+Message-ID: <9c7cc2f32a96a91c6a8484f4f8bcfd3c@kernel.org>
+Date: Mon, 30 Nov 2026 14:58:17 +0000
+From: "Maxime Ripard" <mripard@kernel.org>
+To: =?utf-8?b?SmFuIENsYXXDn2Vu?= <jan.claussen10@web.de>
+Subject: Re: [PATCH v6 4/8] drm/bridge-connector: Pass supported colorspaces
+ to the HDMI helpers
+In-Reply-To: <20261121160725.6344-5-jan.claussen10@web.de>
+References: <20261121160725.6344-5-jan.claussen10@web.de>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, "Andrzej
+ Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Javier
+ Martinez Canillas" <javierm@redhat.com>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime
+ Ripard" <mripard@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Robert
+ Foss" <rfoss@kernel.org>, "Simona Vetter" <simona@ffwll.ch>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,39 +64,17 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Hello, Bart,
+On Sat, 21 Nov 2026 17:06:56 +0100, Jan Clau=C3=9Fen wrote:
+> Add a supported_colorspaces field to struct drm_bridge so HDMI bridges
+> can declare the colorimetries they support, and pass it on to
+> drmm_connector_hdmi_init() so the colorspace property gets created.
+>=20
+> Suggested-by: Javier Martinez Canillas <javierm@redhat.com>
+>=20
+> [ ... ]
 
-=E4=BA=8E 2026=E5=B9=B411=E6=9C=8830=E6=97=A5 GMT+08:00 22:04:09=EF=BC=8CB=
-art Van Assche <bvanassche@acm=2Eorg> =E5=86=99=E9=81=93=EF=BC=9A
->On 11/30/26 2:20 AM, Tao Cui wrote:
->> I'm planning to send this as v10 unless you see a problem with the
->> design=2E
->Are there any lo_fallocate() callers that expect that
->loop_clear_limits() has completed by the time lo_fallocate() returns?
->
-I think no, nothing depends on that=2E  lo_fallocate() is only called from
-do_req_filebacked(): both call sites return the fallocate result
-directly to request completion, so the failing request completes with
-EOPNOTSUPP regardless of when the limits update commits, and nothing
-reads the queue limits expecting the cleared state right after
-lo_fallocate() returns=2E  Requests dispatched before the work item runs
-also fail with EOPNOTSUPP, the first one reports, repeats are quiet, and t=
-he work items serialize on lo->workqueue, so the update
-converges=2E
+Acked-by: Maxime Ripard <mripard@kernel.org>
 
-Tested with PROVE_LOCKING enabled: loop/011, the concurrency sweep and
-the mkfs/unbind stress run clean=2E
-
-Please correct me if I have misunderstood anything here
-
-Thanks,
-Tao
-
->Thanks,
->
->Bart=2E
+Thanks!
+Maxime
