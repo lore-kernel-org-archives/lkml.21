@@ -1,54 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.167
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034018;
-	b=3YCxiRcLyMNUi7+E97DyZb2aJt57wWs+2TFU+9b955nURJL50hzZga4+Nr6UDFCAFNrk
-	 F4ctKRuaJ2jg+qFjZ76TYQLUNUG5c3TiL9/4L+KwQHEImS122n7a8iYT8DNKri4XNcewt
-	 7Z3dQvgPVhBlgiR6HAeObSsY/VoL9HhgtKw5neK1NHQn4m2ivaR2F4F2yX31WaL6MPcMw
-	 ZfF6sxbIZ1WG//eCWrpq0XQjinqAupmcYdOxNLkO2syW6N8tzJMJCfDkz/vDg6/fQQeb5
-	 jJfxwKyPdyJVVFAb1tf3z/+rQ8lq+dhh+CKPEXIO0LBUEsSWWqAub7rdOmBmevtxVKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034018;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AoPps37o/XNI7lEgSfINfd58w62OFVRKhgUQArYfhgM=;
-	b=dQvM18l9kfcYwND4neM0KjJw3rB0Y9tv8UXCCCEh5IduQ5lUHOSbWQI7aWDuHPmlQ7lD
-	 iU/tEna/DkRsmc+tq4vcTmrSUWC/Xu+pfhIJ2F1V9StRjoFA9qMJm1btwrayM2znWbMCO
-	 Ao2uJVknBaS40m3RKsrzCpXREiWgz5zTcnRW4RXGZNdurkxHCvxhNieQMMiLn5azUHiJT
-	 A/K0978iJ6qK60dYg9p+4EnSpcPxpAaAHKGwj9UsvkOVbAoM1V0jstj0ioBOLFx0XgcTc
-	 1OLps6kuykImX5+5cmbdX/Iq9Cq+hC3JQJL5vkGqIjA28dvVMrlZZno/oYGeg5qp6xw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpoD05k5;
-	arc=none smtp.remote-ip=95.215.58.167
-Received: from mta1.migadu.com (out-167.mta1.migadu.com [95.215.58.167])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796034019;
+	b=FlBd52FRfdUoZaps7f7xROtBzJZecHeeHkOCbUFIDn8I/V/GQEq4rXCuivt4evoL8PyZ
+	 0Y6AM2WJS25pG95hNjwOxFrQavPoaVN8jhl3u+Yb+fVP2Nrsqk+a1ltOsEbw/euMTVEJU
+	 y7hHstHCnpq45fHmrxwkhZ1LK09xI6VflIGMZw40QBeK5hXYP16vEUxKJhS4VUau6nThc
+	 /EC3vaKuIIQ8nIJle9zqOgLrRdEtQe3ae6srPbo7uqy1J7Gcx6WQkU8L9O+b+2TOf9jFQ
+	 jstf1Aqeq2Ytd4/4mWwq8gab3moK/qr8F6PWjLi6IVz/0TEC2vO/RQSeOiJ+qSr+2Jw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034019;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Ff1k7Cre63lsY7OzWnUHwRRLjl4bc/C8Tk2QzqGRJPg=;
+	b=uawr65+Y7ryrsyteggZsZi0fWAtrJqgWiMp6eXqEXQgFdSVAvA9bRi/4M7Y9mKtcUpnS
+	 fmPiV/mttNvs+AGobVctzgROfIz/bmOUpnhSGhpYzOpwEpHX0W6xmJzRy3SZ5sqxEk+lj
+	 RE9RabqbmVpXZU0KwKTJfiO4L8+Wi9RGqiEbLNkWna/PObJGhMbM2Rf2L8B3wWbR3m1/V
+	 NckEx348IGrnszhbKIoJnWlaMr/IszoQ4p3e5jJQ5nTAhvYOnnqMuCelpOu2plo2EG1Zj
+	 NgEK8YZsbYZskgaw8zT3wGzC/5WMkuC8VkDZX8hP/8sioLLs9FPnTxFfXdcqcbdUScQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qoQJ7ggH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.17
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012017.outbound.protection.outlook.com [52.101.43.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A77606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:20:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A77606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C49F606A33F;
+	Mon, 30 Nov 2026 10:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C49F606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wpoD05k5
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/ceRecYart57/MVFkIT0Liw3OHaj6pTiazo1MqPhIA4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796034014; v=1; x=1796638814;
- b=wpoD05k5b4t+znVT9Ctfh7Q8A3K7o8T1bkSr9Z/xL9ycm9Syu02zQEApnWF8VACGeflPZ+MR
- dMcDf2rHRbv4X7Zx1QMNwVRoFZgQrulBIIColAiWM2UwjTg0ApZry2XE0GE/hZty5+Rj5z2gFzR
- xobIkuUxZyGx5vTWnSEuM1Pg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6e97d8d445612790;
-	Mon, 30 Nov 2026 10:20:13 +0000
-X-Mizu-Trace-ID: 6e97d8d445612790
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0523850b-2049-41ff-8dfa-ca3a8f055a5f@linux.dev>
-Date: Mon, 30 Nov 2026 18:20:08 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qoQJ7ggH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IHZd0UdwAMB2Okxbq7RbUC2Q8jsq+tyepvz8OfOO8OABq6rh5GKh0yHThy45SRlWVfaOgS5098hPsljYy4aYZv+nzGJYeoUv7NXhmKy2ivm1n3vDTQX4eLjn0rZ++IYJPQgZ9Gle1urIWgoPRrdiZd4xOoGaaT3PtLwfdH5KVF9WkAZz5l8M3Rz4N2rBCWHFsR9o3rMUbYdqkI0WDW3YA0lSI0TEPcORzeW6ppHWmKQyqKYycHeiEh2qlxQJZYLu9DNXOEWFhYluX5f/luRfjj26lQZ1wLK3t8wVooZaIUZ4+tWoHpO08VMsZX7yze2MuELW9iYc1AuF7K7sHlcagw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ff1k7Cre63lsY7OzWnUHwRRLjl4bc/C8Tk2QzqGRJPg=;
+ b=gqIv7xl6IUtRzCfRFLnWdjZQNGetNw4vsBKZdRiage1ZXvkrc3Pww5fX6Ed6r5Z2y+x2G7eQU0nk5kDZi+DZ8Ngz+UCC6cW9EWFUZJdL+zxNFGu6lE2VFWvt09pO87h1TV721Ce2ZzJuzqdFLrAwl6FF/4TrRuKZtCypMPNdU+7nP0hhvGJWl5g6zV+Je5/ravlyXhEFWJOfXS7LTrpwqcWetVr9EzZyLx6IoeL0mMckDybl3eWKk+iLQs0j7OSquFFIEqNfuEsgse+1sL+cQ4NdE8RyDA1Cpb16hW38BBBybc4dEtXDz5Berqpk3421PP+PV7PX2Km0eM1/jRzUmg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ff1k7Cre63lsY7OzWnUHwRRLjl4bc/C8Tk2QzqGRJPg=;
+ b=qoQJ7ggHLmQ1AiF8aA2qwMf7Sp/6Ogbb/9VFZiNxPfQyNgXd9xKnFVqoBe+b3qrQd7Fv6qS/uvemMn/0dt+feZZ55Dq4FpldIez7TocC8066FcE/J+upt7SkdwYTITWbIQZkjMOJuuIjQZxCoROstcJ7It2VjvjKzVh3OXaibrY=
+Received: from SJ2P221CA0008.NAMP221.PROD.OUTLOOK.COM (2603:10b6:a03:5db::11)
+ by SN7PR12MB7909.namprd12.prod.outlook.com (2603:10b6:806:340::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 10:20:12 +0000
+Received: from SJ5PEPF00000207.namprd05.prod.outlook.com
+ (2603:10b6:a03:5db:cafe::96) by SJ2P221CA0008.outlook.office365.com
+ (2603:10b6:a03:5db::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 10:20:12 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ SJ5PEPF00000207.mail.protection.outlook.com (10.167.244.40) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 10:20:12 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 04:19:56 -0600
+Received: from xhdakumarma40.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 04:19:53 -0600
+From: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+To: Jonathan Cameron <jic23@kernel.org>
+CC: <linux-iio@vger.kernel.org>, David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko
+	<andy@kernel.org>, Michal Simek <michal.simek@amd.com>, Sai Krishna Potthuri
+	<sai.krishna.potthuri@amd.com>, Prasanna Kumar T S M
+	<ptsm@linux.microsoft.com>, <linux-kernel@vger.kernel.org>, <git@amd.com>,
+	<amitrkcian2002@gmail.com>, Amit Kumar Mahapatra
+	<amit.kumar-mahapatra@amd.com>
+Subject: [PATCH v2 2/3] iio: adc: versal-sysmon: validate temperature hysteresis
+Date: Mon, 30 Nov 2026 15:49:36 +0530
+Message-ID: <20261130101937.1022383-3-amit.kumar-mahapatra@amd.com>
+X-Mailer: git-send-email 2.44.4
+In-Reply-To: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com>
+References: <20261130101937.1022383-1-amit.kumar-mahapatra@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,185 +114,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn,
- cui.tao@linux.dev
-Subject: Re: [PATCH v9] loop: defer the queue limits clear to a workqueue
-To: Bart Van Assche <bvanassche@acm.org>
-References: <20261126054223.176824-1-cui.tao@linux.dev>
- <20261126135628.495497-1-cui.tao@linux.dev>
- <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ5PEPF00000207:EE_|SN7PR12MB7909:EE_
+X-MS-Office365-Filtering-Correlation-Id: ee3549fb-2cfc-4d03-b403-08df4ecb8503
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261009221227099003|18002099003|22082099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	SSEmjw0dUp6cXhG0XE5zgP7IB33hNMenTxht/TvmRcNShoHZuvaHTd92iKAZtENPb3Jas9ginYyBQnXwANIFdlb7R4sxjKMfHSG7WgKpAwskGmDqn1ZOpu7K7ZuxCVuUa2WhepuSoAsuJN2WthTi5TNceSKCLszD+8KaYjHIfW5+cpziylS5L849clpKBGMOtX1xkl+aZXtdq8pZx3buQv80OZ2pOPumRSAi4LwoCNw/vElRS1akcSKmGcRaO9VlBcph/uFlBqbn8I3eOKAPPjwhXcYoVUjZnoSZmrW00Yxs9YO/oN5D6GmFztCBe6YE5w0XhOKGY8HKuk5KAJ2yutjpH2iVIsfj6veSna5RFPhgU16EuQgSswkoXez7cyfqhiFrQmwPBxGctvjdIFepr6GjpVoUIiY9ucvDqti5r6U60FwAHDUKToswprlQPT19KTd563xNLjoq1DNdNiFopoOn45GuXrr9vzO8Dh7Ua3wTfGQtde7vGXQPI2IIPiJ4jVL1vjj7KAI5Nsi7Dsk5TZIig1J2zjPrFJDL2pnI6jLwNpx+XbQ04LdU24Q8Vvo9Dxdl73uTJz9AD40IwDEis3SNdVgmuHSOzpoJKOg+fH2uq0MsQcGVCQvaN1kKGgA1KiJpQyMptCQMEzfN9J+2Za0kTUbRebLaMb7Rf26cHQkLWDSUNl0Yai7srivGsbIVL9Af81r/BbudCqGLR8QndA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	bAqeHlR5SNhc4ygJxekTFPupt8s42EujjbV2528MLwlI7P+ufII8xyWKo87Pc02RQgj3hL1INmuKCtexQ/1rZ3pr/5FWKiDnEyInGb1Gh4gLzUZMKGGV72MTvCbla1LZ0D/RqVEoMe08FYxR9cgQXcRvun98aYCup478LF4thqx5m1dFbLsHZocEo9PaS3jSFrFWxRY/T4ARy752jg/qJ5bBBi6YJ4+XQpi8fFj8L/5Di6DWbCv6iu+tx/NDgigoH/IsgqOymAaxUB44b2Pwl6zd8beafITXOwoJ8YTNWhhD05XWxDVT0giHmsqgRI1u1iJSiv91iHU4rvInzc9DYemfO1Lohk+W8CCc2LHxYFsa4sQ+0alVUNtmq76pHt7aFvjTKi/uxb+Q0simTaQSQCRP8iBN8WIF21WR2eQXJKxrXGITAx+Xf2oE2oJxNGc4
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:20:12.5563
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ee3549fb-2cfc-4d03-b403-08df4ecb8503
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ5PEPF00000207.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7909
 
-Hello, Bart,
+The hysteresis written through sysfs is only checked for being negative.
+A large value makes upper_mc - hysteresis in sysmon_update_temp_lower()
+overflow before it is clamped. Reject values above the full Q8.7 span of
+511992 millicelsius, and name the Q8.7 temperature limits so that the
+span and the existing range checks share one definition.
 
-在 2026/11/26 23:32, Bart Van Assche 写道:
-> On 11/26/26 5:56 AM, Tao Cui wrote:
->> loop_clear_limits() calls queue_limits_commit_update() directly from
->> the loop workqueue that processes the request.  That does a
->> non-atomic struct assignment to q->limits without freezing the queue,
->> which races with lockless readers of q->limits on other CPUs, such
->> as bio splitting reading max_hw_sectors and the discard path reading
->> max_hw_discard_sectors, letting them observe torn values.  The
->> trigger is a discard or write-zeroes request on a loop device whose
->> backing file does not support the corresponding fallocate operation.
->>
->> The code already has an XXX comment saying this should move to a
->> workqueue.  Do that: schedule a work item on the system workqueue,
->> where it is safe to freeze the queue around the limits update.  The
->> work item takes the queue limits lock before freezing, matching the
->> order used by loop_set_dio() and loop_set_block_size().  The
->> unsupported modes live under a new mutex, lo->clear_limits_lock,
->> guarded by a backing-file check that drops records from a racing
->> unbind or rebind.  The work item is scheduled while holding that
->> lock, so an unbind resets the verdicts under the lock before calling
->> cancel_work_sync() and cannot miss a schedule from a request that is
->> still in flight.  Requests that arrive while the clear is in flight
->> fail quietly, so the console report stays at the first failure.
->> loop_remove() also cancels the work item before the queue becomes
->> unreachable.
-> 
-> This patch is more complicated and harder to verify than it should. Has
-> it been considered to allocate memory dynamically instead of adding new
-> members to struct loop_device, as is done in the untested patch below?
-> 
-v10 will below switches to your suggestion.  It is indeed much simpler: a
-dynamically allocated work item carries a reference to the backing
-file, so unbind and rebind are detected by comparing against that
-pinned file under lo->lo_mutex, and the clear_limits_seen tracking,
-the clear_limits_lock mutex and all three cancel_work_sync() calls
-are gone.
+The cached hysteresis is seeded at probe from the threshold registers
+without checking that the lower threshold is not above the upper one.
+These registers are not described in DT: at probe they hold either their
+reset values or whatever the platform firmware programmed from the
+design configuration. Failing the probe would take away every voltage
+and temperature reading over a comparator setting the driver does not
+own, so treat an inverted pair as zero hysteresis, as negative values
+are rejected on the write path. The next threshold write then restores
+lower = upper - hysteresis.
 
-I first implemented your sketch as-is.  That removed all of the shared
-state used to track queue-limit updates.  The only shared state left
-is a single reported bit for one separate requirement: loop/011
-expects exactly one console report per binding, which is inherently a
-cross-request property.  Without that bit, concurrent failures against
-the same binding can all report before the first work item updates the
-queue limits.  The first failure per binding is left without
-RQF_QUIET, repeats are marked quiet, and the bit is reset on unbind.
-If the loop device is already unbound, no backing file reference is
-taken and the work item is simply discarded.
+Fixes: c7f7eb10638f ("iio: adc: versal-sysmon: add threshold event support")
+Signed-off-by: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+---
+Changes in v2:
+- Explain in the commit message where the probe-time thresholds come
+  from, and why they are not rejected at probe (Andy)
 
-I'm planning to send this as v10 unless you see a problem with the
-design.  Tested with PROVE_LOCKING enabled: loop/011, the concurrency
-sweep and the mkfs/unbind stress run clean.
+ drivers/iio/adc/versal-sysmon-core.c | 10 +++++-----
+ drivers/iio/adc/versal-sysmon.h      |  4 ++++
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-Thanks,
-Tao
-
-> Thanks,
-> 
-> Bart.
-> 
-> 
-> diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-> index d122cb008811..bd9c453a9b8c 100644
-> --- a/drivers/block/loop.c
-> +++ b/drivers/block/loop.c
-> @@ -222,26 +222,76 @@ static void loop_set_size(struct loop_device *lo, loff_t size)
->          kobject_uevent(&disk_to_dev(lo->lo_disk)->kobj, KOBJ_CHANGE);
->  }
-> 
-> -static void loop_clear_limits(struct loop_device *lo, int mode)
-> +/*
-> + * Information passed from lo_fallocate() to loop_clear_limits_workfn().
-> + * @lo_backing_file holds a reference to prevent that the backing file is
-> + * freed and its address is reused by another backing file before
-> + * loop_clear_limits_workfn() has finished.
-> + */
-> +struct loop_clear_limits_work {
-> +    struct work_struct    clear_limits_work;
-> +    struct loop_device    *lo;
-> +    struct file        *lo_backing_file;
-> +    int            mode;
-> +};
-> +
-> +static void loop_clear_limits_workfn(struct work_struct *work)
->  {
-> -    struct queue_limits lim = queue_limits_start_update(lo->lo_queue);
-> +    struct loop_clear_limits_work *w = container_of(work,
-> +                struct loop_clear_limits_work, clear_limits_work);
-> +    struct loop_device *lo = w->lo;
-> +    struct queue_limits lim;
-> +    unsigned int memflags;
-> +    bool changed = false;
-> 
-> -    if (mode & FALLOC_FL_ZERO_RANGE)
-> -        lim.max_write_zeroes_sectors = 0;
-> +    mutex_lock(&lo->lo_mutex);
-> +    /* Skip the update if the loop device has been unbound or rebound. */
-> +    if (lo->lo_state != Lo_bound || lo->lo_backing_file != w->lo_backing_file)
-> +        goto unlock;
-> 
-> -    if (mode & FALLOC_FL_PUNCH_HOLE) {
-> +    lim = queue_limits_start_update(lo->lo_queue);
-> +    if ((w->mode & FALLOC_FL_ZERO_RANGE) && lim.max_write_zeroes_sectors) {
-> +        lim.max_write_zeroes_sectors = 0;
-> +        changed = true;
-> +    }
-> +    if ((w->mode & FALLOC_FL_PUNCH_HOLE) && lim.max_hw_discard_sectors) {
->          lim.max_hw_discard_sectors = 0;
->          lim.discard_granularity = 0;
-> +        changed = true;
->      }
-> -
-> -    /*
-> -     * XXX: this updates the queue limits without freezing the queue, which
-> -     * is against the locking protocol and dangerous.  But we can't just
-> -     * freeze the queue as we're inside the ->queue_rq method here.  So this
-> -     * should move out into a workqueue unless we get the file operations to
-> -     * advertise if they support specific fallocate operations.
-> -     */
-> +    if (!changed) {
-> +        queue_limits_cancel_update(lo->lo_queue);
-> +        goto unlock;
-> +    }
-> +    memflags = blk_mq_freeze_queue(lo->lo_queue);
->      queue_limits_commit_update(lo->lo_queue, &lim);
-> +    blk_mq_unfreeze_queue(lo->lo_queue, memflags);
-> +
-> +unlock:
-> +    mutex_unlock(&lo->lo_mutex);
-> +    fput(w->lo_backing_file);
-> +    kfree(w);
-> +}
-> +
-> +/*
-> + * The queue limits can't be modified from inside lo_fallocate() since that
-> + * would require freezing the queue while a request is being processed. Hence
-> + * defer the queue limits update to a work item. The work item is queued on
-> + * lo->workqueue such that lo_free_disk() waits for it to finish.
-> + */
-> +static void loop_clear_limits(struct loop_device *lo, struct file *file,
-> +                  int mode)
-> +{
-> +    struct loop_clear_limits_work *w;
-> +
-> +    w = kmalloc_obj(*w, GFP_NOIO);
-> +    if (!w)
-> +        return;
-> +    INIT_WORK(&w->clear_limits_work, loop_clear_limits_workfn);
-> +    w->lo = lo;
-> +    w->lo_backing_file = get_file(file);
-> +    w->mode = mode;
-> +    queue_work(lo->workqueue, &w->clear_limits_work);
->  }
-> 
->  static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
-> @@ -268,7 +318,7 @@ static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
->       * supported and clear them here if that turns out not to be true.
->       */
->      if (unlikely(ret == -EOPNOTSUPP))
-> -        loop_clear_limits(lo, mode);
-> +        loop_clear_limits(lo, file, mode);
-> 
->      return ret;
->  }
+diff --git a/drivers/iio/adc/versal-sysmon-core.c b/drivers/iio/adc/versal-sysmon-core.c
+index a7ff65075d7d..2bbc6808132c 100644
+--- a/drivers/iio/adc/versal-sysmon-core.c
++++ b/drivers/iio/adc/versal-sysmon-core.c
+@@ -352,7 +352,8 @@ static int sysmon_update_temp_lower(struct sysmon *sysmon)
+ 		return ret;
+ 
+ 	sysmon_q8p7_to_millicelsius(upper_reg, &upper_mc);
+-	lower_mc = clamp(upper_mc - sysmon->temp_hysteresis, -256000, 255992);
++	lower_mc = clamp(upper_mc - sysmon->temp_hysteresis,
++			 SYSMON_TEMP_MIN_MC, SYSMON_TEMP_MAX_MC);
+ 	sysmon_millicelsius_to_q8p7(&raw_val, lower_mc);
+ 
+ 	return regmap_write(sysmon->regmap, SYSMON_TEMP_TH_LOW, raw_val);
+@@ -429,8 +430,7 @@ static int sysmon_write_event_value(struct iio_dev *indio_dev,
+ 	case IIO_TEMP:
+ 		switch (info) {
+ 		case IIO_EV_INFO_VALUE:
+-			/* Q8.7 signed range: -256000 to +255992 mC */
+-			if (val < -256000 || val > 255992)
++			if (val < SYSMON_TEMP_MIN_MC || val > SYSMON_TEMP_MAX_MC)
+ 				return -EINVAL;
+ 
+ 			sysmon_millicelsius_to_q8p7(&raw_val, val);
+@@ -443,7 +443,7 @@ static int sysmon_write_event_value(struct iio_dev *indio_dev,
+ 			return sysmon_update_temp_lower(sysmon);
+ 
+ 		case IIO_EV_INFO_HYSTERESIS:
+-			if (val < 0)
++			if (val < 0 || val > SYSMON_TEMP_MAX_MC - SYSMON_TEMP_MIN_MC)
+ 				return -EINVAL;
+ 
+ 			sysmon->temp_hysteresis = val;
+@@ -838,7 +838,7 @@ static int sysmon_init_hysteresis(struct sysmon *sysmon, int *hysteresis)
+ 
+ 	sysmon_q8p7_to_millicelsius(upper_reg, &upper_mc);
+ 	sysmon_q8p7_to_millicelsius(lower_reg, &lower_mc);
+-	*hysteresis = upper_mc - lower_mc;
++	*hysteresis = max(upper_mc - lower_mc, 0);
+ 
+ 	return 0;
+ }
+diff --git a/drivers/iio/adc/versal-sysmon.h b/drivers/iio/adc/versal-sysmon.h
+index bb9a75bf71c0..930b7e7d21ce 100644
+--- a/drivers/iio/adc/versal-sysmon.h
++++ b/drivers/iio/adc/versal-sysmon.h
+@@ -75,6 +75,10 @@ struct regmap;
+ #define SYSMON_FRACTIONAL_SHIFT		7U
+ #define SYSMON_SUPPLY_MANTISSA_BITS	16
+ 
++/* Q8.7 signed temperature range in millicelsius */
++#define SYSMON_TEMP_MIN_MC		-256000
++#define SYSMON_TEMP_MAX_MC		255992
++
+ /* Bits per alarm register */
+ #define SYSMON_ALARM_BITS_PER_REG	32
+ 
+-- 
+2.44.4
 
