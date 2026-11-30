@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.200
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796060473;
-	b=KKFNjbWZyjPLNMJZCXdGpkKvtY26VzUonKcgWX7SFIdlJEEIOHvHPtTW84V3QCwqhnRF
-	 KMZQN0/MNK0WqN5ERjA4q8vl0Lrkx5/18TTpzPI/Krn/czu8v1l7hbiG+6GlIvaumtV+u
-	 QOIyPU5tLx7rlGdMa8DE0bqM4mGJ0tSDWmL8LooeR6N/nrNoUwRZuafSwcnTFKpXs86np
-	 OD+hX28Xxww7Q63ZlsMYkfvUX35VbxtsRa4SpIIQ//n9h3dLWgU31ixDv33Z6Fz+370SY
-	 36z5ySZlGw9rKOoA+qWY+Bz1nTD6uoj19dxwyLyrlOsJbUfsbq+RWhvXa5oz8gTWBxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
-	b=dQgq4ho0r0AxMA5hbwsVfCdFoj6ruVGea4VMgRwXfWvcS7L/sHXqpP6ppnt73PmoaSJ2
-	 GA8nNXyOn952q0ahCsGKqKZkgMB01Psyq29ivjH+9Ur2tr4+xYmFmYUgV6Y8DfP7lyC8F
-	 8jK0exNMAFkpdS+KvJZifA8VnL42qN4Npa1C3xG6Rs0flgkUZrBOgaWeodORtTZG3Kd35
-	 CEwUFME934iWndRCFkX+mUNMHTGeLdqXR5A3ka1OJTm5qrblq0gZDbQEhBOxnqC4KPsFO
-	 9OGRj5u4lM38mXKJ3hK/UVxO9FeN9PoMNb7h0O0j6MFeqj/3cRRRqMaLrNqVKkfrf3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWIMdw4Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796060490;
+	b=1vUdBHVU+b9aMyb+0hCvoMy2NRg9/vxzDbhClnRXcXlQkg/FOxksEE4jG7V7GUFEqrfV
+	 SbMiNB61aOPNmau/LOkXeeIlAgNsbNKRrZuMbbUWuf74RckVWGtf6QCjF/oGNHv+hhXeT
+	 /4o5CdD4ulzVnETlq+yzxOzbwiZxoGMbwjKpVimfDxWkf+VAlazB2dnTsphSVBvd9jzPg
+	 YDTuve88VLy1CfFzZ0EmJuF296Pl8QwSE0SxGDcB3tB++L1FsGDAg4lx8HagIGOhc6D7+
+	 ImddqsnzL/KQX5sFFhNqNCLclTPbC5rCb36sEuat4CZbIWfg6VZ767mo/V1WiMdeueg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060490;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AWbJxD+GBO188SOfRR0xzHeRVaARQN81yXQYs6gWDgA=;
+	b=1k+edc+TEtUVq1PwcFJxeOQ++Fbc5o4dk5hkMfLQ7/aHx2HK27tuRRpBmU1M/uJm5GFT
+	 Qp6klrqd1BmZDC4w/rL9lmoE2XqKfIOFeC0se+acJJ9+GcCZENb5HdwfnKDpDXoYrn8B6
+	 sfrVwyhbaO89CRg6ZJ+Wv1wp22ZUuBacvyHsGJ/B70wR8GXl+u6sTsp+GjV2WJ7QZ/pNx
+	 HitAgz9yywblLYNTbJ+I1XkfuCsh4N4cJpdKTQd88/GOVkqrEbmHtBvXtsEke4Q8zuDmR
+	 P9uwOM77bIrPu8OVxfpYmP/MXfpvMX0VbNpRNZf0jCtljVLsQx2EmoR1iOmky8sYUCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FaLSuDLt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cXYv6hJB;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E79606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35E79606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921BB606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 921BB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWIMdw4Q
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so3970527b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:41:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796060472; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NleYERVXrJ9WMrE/GV3IRqJCsecKovjG+gwXJtQ/R0wyYM/76NVStFA+tbckF3iVLw
-         ZE7gTHSOvEOhNInrYWW2A7K7gsFcLEBXD9HJIbDGOCV8IqNDLgkv4N0GQ8deah2HLqyM
-         mSTcrlPhWJmOrwvJVlvoYrRCj0oA32wiR8JB4kxn+FU9fYKyCNVeXKXLlqXyHR3rrH3R
-         qPa4DYG4cS9cy5f+XDUtWoFwqTLzsEn5B9+rhHMiqFFcZBmxm+lswAa1IA7CbmieGMR+
-         QgPh/LgbhFV4zSXvkYzX1rqdBRORsqfMLeQK3yTVmQ2F7w08NOzeJvadNt1rOrgksqMH
-         2z7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
-        fh=NlDdM7DDzem4ekS8+ue0EqRmwFXVBlJwScEjoBkapHI=;
-        b=UTyzcDFd6RJgXBdRSThdNkZh6B3RLuz7I+tRjW/hAz9IrUxEAQOigO3Enb77Bo+mMg
-         K5P9msaEjKcTCL0XG3QQYab1aOB/vS3tHh/szvmaE9QWwI1hmr4UepWhvz/hU0SeYOgF
-         8Lhz4I06m6NxtWx8LhMY9NjddTkr56igSPXRalVSsFQGIj0v1IlOD4dulJpvYiPOblCb
-         PllyoO/IFYWi0usgDADqqhibdXqn7Fbo12j5vH/4bCyNyNtomv1xcTDs+RwepjaVpmBg
-         edUBYs4UY3JyhK17YPBMt8wttcyEQzcGrQ1vP8PXIwUUHwOo86CG1Ldvdy+lP+vS1HoL
-         D6XQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FaLSuDLt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cXYv6hJB
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFjutN1406634
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:41:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=AWbJxD+GBO188SOfRR0xzH
+	eRVaARQN81yXQYs6gWDgA=; b=FaLSuDLtwUmCBkSskpmpd4ZpAah0wKJcqLyZma
+	IgUo3owZyx0WuvVIDcTFXhj2yxCenVRoMyqCUaPAAw4W8oVd+QBNVs2dYq86zz27
+	ZIHV9xqOdG/jLNh3W+Aphc9jGp3P3ULOeu7gSUdYFCg4XSfsr7Bh+18FqYMklzw5
+	fBbtH93Rap0HJEJQ9d6LDPNVsVCmR4R+S53g7TT9a3dHyUTonfj6Phc5vXBkejor
+	Yfn7+Zmu+pxXs6og/WY69diRjFR2s5GKPAGHHNs2iehzjQC13N02Y5E9zGfV8G79
+	MS+yEpc00d58r4vFciE7An4/7/54yVlo0g/3jOgLNVgkpjkA==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrjh2a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:41:28 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-384c78aa0dbso13261760eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:41:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060472; x=1796665272; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
-        b=kWIMdw4QTiKW7m0ixBqZq386uhZ4Eexn6EfuT9SxM6eS7CUEfTOYJkZWewCHZnvqaM
-         Z7ftwKTue+YfMzaRooYb40qVLId6H4awcuskptgY97vHowxqsqDWuYh3NnGFrGXdtyiS
-         RxueGJLN9Mz89wgQw4pYCKD6OR/DD/qDLkTi5CTykaGxk2qOqeqQQh2WT8yd1AlukQI6
-         oLMG4APlwoebwvZ9K2jQqDE5I+CqILy9CTLG0FP20rIAa7T6xDm0R/YSfJFpj8Jip/BO
-         CK8CXFoq4lu00OOOIsyBKoC/FE6qT6BGCQ55gYoH5klpK8tf20hFFaVAMKHC8whpgSjL
-         +J1A==
+        d=oss.qualcomm.com; s=google; t=1796060488; x=1796665288; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AWbJxD+GBO188SOfRR0xzHeRVaARQN81yXQYs6gWDgA=;
+        b=cXYv6hJBpn5tUwxpUbvKMdoC7Fzb9Sp5w1N2MqCABQFPsHD6DoS3HKMftBlmVdZAW/
+         QrNTGpsAQ6nt1A6Th8gv60y9CBRfsprNQbkReyO5EJtCSssOCGec8u4VvfgNCKAKbtTE
+         V6zsn0LZy/auWLIvGuppPpzaStJ1O7k7d6VT/tnhVgjXhCHJ8Cga1mHIfDmDwsNxOwOV
+         ymJuETtkGR/GQ1X8k6wAj1NvGjnmmLJAJt0mFjWu3L11D6JGQB/OhxHDQoifNu4QRFwL
+         b0RO2PfChc2aGMzHP2dSKgt/IShxQ5i93IEsHEbhgdTK6RabQbOxF0vymAtPApl6iYQ2
+         SXgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060472; x=1796665272;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1796060488; x=1796665288;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=+yuHUVKKb9tNYwkJViVKqfI8fytHJdIE/NtHzSc2KCI=;
-        b=BOWn8JDmx0WyOL7Il4DEO6D3di+VpdBUKUBmQ3lvaV1/z91r5tA/ZhlTWkWm8uzGy5
-         NuqTMNzstKn83XO7Dw63bziBQu36aV65T+cwPq7u/N7y20VRaF7r6mjfPw1rmCmyJynG
-         AZdx1glN0GHgODO3nPQ7loKayIQbHovrRz9lm58CgbR6M79BODCKqFJ64ut2jIRM0O7D
-         SGzzJz60t4v5tHB/a11KTXjk8cD/X/I0+t2K8l49soOboVSTdf9zrz3vTYVmnzeOFixo
-         OcNWjqi5sdRDCWFymhZMIKCymvf+9jyakhAiqL11IWzuLgjAoiGGGPaKmTCf6bbezwSe
-         eWpg==
-X-Forwarded-Encrypted: i=1; AL+hErERU5bSdG/rNIHC8M1kcZ9qi27OZ8yhfq+x5TdQroInv3bOktIZPUF4PtXMoglclZ4IhDVkmjoQ9V0En6Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95Y9lvt0wQkW1Ho9p+psiGV0fXBwNAp7Mc68uiYqYdJiPsQOCj
-	M7VFUsm65oXJBkP3vPm35+L6hn8HRqMPIFJpF11OHPjma/LdYGqAKdyBdrFag7j8ao3Ry+7rFSh
-	RtztFsWZxvCpohCM25YmfaxhUPGdZERU=
-X-Gm-Gg: AZFdTZf6DlAQm8X08D5Zu8tXWVjhJiO7w+TIhMz0a9iai1ndwrUrXh4wB3jhjsFRhWM
-	rcWaOU9hnQZL5NjTnrN73wKIMH0hNR3p/nKtjthbVoT4UIY+t14Slr43hT7spD5UHhuyay3eG4C
-	nml0umB22LrgRVNY7ivlXKF6JzKUSwxUsLZszTU3gX/l3xvf7ei/9aXMfAxOWSvQypIDEUWsabp
-	BwlD9w+lTL5YJkRU5AFf1GIwQAXNtvw0KWHRqm3Cj47WVelfFnbSFS7ub8HG3H7upz2w5kksPDK
-	gEChSKvoZ8u1vcyoLXY2HOEJckFzwsyUkOdcTbE+1MHglpdIXDe//xRPsKTLpBZCpOTkpiqwQ8u
-	5Xitn0Ra+ok1V7Oc2dMx62VzEPqRgZPiFfMcDZVJRYpz+a9pGnc/0Xes97Jfc2mele5Ubo0uNT2
-	/Ti2kRoa2paHIA1ytTWpEAXHu6k8FWfg==
-X-Received: by 2002:a05:6808:250d:b0:572:f24f:c443 with SMTP id
- 5614622812f47-57a056c81d6mr33652997b6e.8.1796060471992; Mon, 30 Nov 2026
- 09:41:11 -0800 (PST)
+        bh=AWbJxD+GBO188SOfRR0xzHeRVaARQN81yXQYs6gWDgA=;
+        b=uO7WfsP0FjZ6pKgru0UK5DT8IRVDFK1DGHsyDG1bU2UBBgSYFwYjGXChwLh1dOxMhs
+         zpxLMlSQj4xIq0KEpxWiZIPM898ayrR5/ueW+Uhpz9cgRRvU2ZUwQFKo/uWT5xdD0GTG
+         1NNrbFRly+2AsQyN3+2xZH6SmfY2CE5n8d6irit28joZrHrHn6L+VvXG+sQShZQn0V3c
+         691DbS9YAbe8aOiyDi7GrQHOeF8Lv5Dnt+0T5xtei8xNm4eZREYwKGD7LszKrOBRLfoS
+         U1eoUsOh7PG1IHr8sy9FdBPXo4uYX6PuggrZEoMr6ZRaKbXYwDEPS3WeKm+SY6r4yJ1m
+         HQyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCAiJlbkjXY08ZqxiV6b+Mb+XTyyagFUZkXCwv1qp4Fa4yryGBNc+3GPZwWabq88NFN0JztQ2qNdzFZsE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eUnQ81duAcM2z51K8l6Zn3x+UqzN92gNJ2ruj3DxqlCd9VLDi
+	u317iSBhdRhkq/Cuamb7gwQryDhCFGrVoRdmQPJroAFyoYdKx2UwREisXiTdZKO/kgQ7ya77Vdi
+	u5hMl/8oJOthvlkUb4r/LLSV1Qp9f/bAV1MKkjZssXw5ipf9vdQhgTnOG1ZgnWt6snCQ=
+X-Gm-Gg: AZFdTZchPbvIbQioDU5NGrnDZ2H7lF3QFnFPVXyIbTRc6jRVrTaMcm2YLxNCTrf0rZD
+	H+KYN/o1MrlFPkBy5xVhMHEr+dxWEbceqboMUnaic1z2okMCynkVmJ4AsM/4cUGb82NehfhBTdB
+	n+rewJAUJ3uIo4ry/Z1Hd3n1o6xdDDVloEaFDY7fZZKfOAcjKGRdb8ClSnFFGhiWQ68OxGc3LSH
+	OoRbArK8O4zqNVz37vuaU2GxthD4D8qmWhgccFGAYi4Mc/+6aY2srryukhKJKWUxGNnhSEOpjrO
+	kI4QgPL0XLPBhNb9IFYlR3gys4RrJp8uCIdAV3UqYveBQY9yPkjt+PLIGVo6WefQPtXMNKAqN/w
+	WG3jDwD0nflWHmJUiFib0fCbcEFEvZCgqHG4WpZsNMncRTuSqk1Ugx9NJOzKHe6KhpSb5k80DAn
+	PSwRmicpx9v/0zM/TpUnwjJJVquEMm5TsVVxCg/DV6zOM=
+X-Received: by 2002:a05:7300:dd46:b0:385:7762:e1a3 with SMTP id 5a478bee46e88-3857762e729mr31943214eec.24.1796060487966;
+        Mon, 30 Nov 2026 09:41:27 -0800 (PST)
+X-Received: by 2002:a05:7300:dd46:b0:385:7762:e1a3 with SMTP id 5a478bee46e88-3857762e729mr31943198eec.24.1796060487456;
+        Mon, 30 Nov 2026 09:41:27 -0800 (PST)
+Received: from hu-kriskura-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm124156668eec.10.2026.11.30.09.41.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:41:27 -0800 (PST)
+From: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Subject: [PATCH RFC 0/2] Support dynamic icc voting based on negotiated usb
+ speed
+Date: Mon, 30 Nov 2026 23:11:11 +0530
+Message-Id: <20261130-dynamic-icc-voting-v1-0-1a05a5320adc@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,77 +116,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-damon-preserve-region-age-v1-1-8701093ad356@gmail.com> <20261130155346.90801-1-sj@kernel.org>
-In-Reply-To: <20261130155346.90801-1-sj@kernel.org>
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 1 Dec 2026 04:41:01 +1100
-X-Gm-Features: Aa3M54rY3N_klmZwHdTeU7BE6rW59gqu2t1od9y2bXUlC6In0QGvBU24v0VeWcE
-Message-ID: <CANOyQmFV+1XDcQhkXuSynXbmqUcnrBNvtRxheVLA_g=nXwUU+g@mail.gmail.com>
-Subject: Re: [PATCH RFC] mm/damon/core: preserve region age differences during merging
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADi1DWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyMz3ZTKvMTczGTdzORk3bL8ksy8dF0zC0sLQ1Mzy7RkEwMloMaCotS
+ 0zAqwodFKQW7OSrEQweLSpKzU5BKQcUq1tQCCexKDewAAAA==
+X-Change-ID: 20261126-dynamic-icc-voting-68981569fc40
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Pratham Pratap <pratham.pratap@oss.qualcomm.com>,
+        Jack Pham <jack.pham@oss.qualcomm.com>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Peter Chen <peter.chen@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060483; l=1608;
+ i=krishna.kurapati@oss.qualcomm.com; s=20260707; h=from:subject:message-id;
+ bh=Nn/q6QuPTTLaR0NF389gqIFP47hE2T2pBUZLGlFsEZg=;
+ b=zgybhS8ZsBbh+RPVKauqotbTmPkIc5Vj1KTIKwITIJpcGHqCFg9GuaH3tA7Okp9DoLsWzO2ub
+ kI37IogbippDk93U9Sq7vEdRs/fumUKj+n+e9RaGCEYTTKRgJ2SbWQQ
+X-Developer-Key: i=krishna.kurapati@oss.qualcomm.com; a=ed25519;
+ pk=6PmiuwGCdov3wRO+bdmRlRxRtmJyDKz3ED57LLPVgds=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA3MCBTYWx0ZWRfX/nDpAwlG7uFp
+ 8pgXrY1l8rgTtgk/hfZGSV3Gp01JFF7pHR1OsSkT21Sb7ckB142udEaNcczsbbdKQM2c8068JQx
+ 0q/yqrdGywWFODS8EkktGdwfA7QqcHet3e5Giui1zOJZizUCS+irtn3mUYyLdnYlI4rhLQ938Jq
+ I13liZi2er4bK+id1MRRwVG2W6+UK9rrzyCFif7GbUmw4myXGWSeHg+cq7DlYXJUWpFbNM+CZFu
+ kUOdw+v2vujflV+ej+fn0uKGZ007eHrWMPsTUXNTWx16Tj5xsHVvKYnSo6woCJt9y4Ws8Adw291
+ MamucL5/btZHNv0ig1ZqyNoHhN5FYy4cf2ImZIGdaxLa9Yr2c8gTZeeHbDwO8Nufkxb3XJTmq2c
+ w8alSmfGxp6hh+bczuYQ9qdh8Uzy53FrHGqsXu9KYcKi9UbyLnwuculJPtE6UYy6/9qMHIt9efA
+ tOFaZDD/TtF1OWx9ZUA==
+X-Proofpoint-ORIG-GUID: QIMNA3tqMuauq90f55gkbjlpmNb2EBYv
+X-Proofpoint-GUID: QIMNA3tqMuauq90f55gkbjlpmNb2EBYv
+X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0db548 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=VcIqz7rIA9SKr9RYLWcA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA3MCBTYWx0ZWRfX2vSB82tpgSnH
+ kd/q6rjnoLX90Xdq3221iLjHtIkq+lWn2y/l/KCCgeQ1Mr3lFmHzAtnvRT7W8QCtQOepM8YauUe
+ JWzz2C+XY5i68y3hjQQT91jcvmH+/wY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300070
 
-Hi SJ,
-Thanks for your reply
+This series allows DDR ICC BW voting to be done based on negotiated
+usb speed when host mode enuemration is happening. This has been done
+on downstream production builds for a long time to conserve power when
+in host mode and high icc voting is not necessary.
 
-On Tue, Dec 1, 2026 at 2:53 AM SJ Park <sj@kernel.org> wrote:
->
-> On Mon, 30 Nov 2026 23:25:42 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
->
-> > DAMOS can split a region to fit the remaining quota and reset the age of
-> > the part it acts on. If the two parts still have similar access
-> > frequencies, a merge can bring the size-weighted age below the scheme's
-> > minimum age and delay work on the untouched part.
->
-> But it will eventually be processed.  In real time workload that runs for
-> long time, I don't feel like this could be a real problem.
-> >
-> > On the first merge pass, keep adjacent regions separate if either has no
-> > accesses and their ages differ by more than both ten aggregation
-> > intervals and the younger region's age.
->
-> To me, this feels like an arbitrary heuristic that made without clear
-> reasoning.  I'm concerned about the complexity.
+The implementation also is a pre-requisite for a multiple other follow-up
+patches if the approach gets accepted:
 
-Hmm. I think you're right.
+a) Core clock rate is currently static at 200/240 MHz. This can be brought
+down to 60MHZ (or whatever hs clock rate requirement is) based on the host
+notifier implemented.
 
-> > I'm not sure how this change would behave in production. I ran an
-> > eight-range SQLite workload for 900 seconds per run with PADDR, a
-> > 120-second minimum age, and THP=never.
->
-> Do you mean you ran DAMOS_PAGEOUT?
+b) According to [1], the qmp phy drivers need to know whether the device
+connected in host mode is a SS capable one or not to enable autonomous
+mode accoordingly. The plan is to remove unused speed suffixed phy mode
+enums [2] and ues phy_configure to inform the phy of the negotiated speed.
 
-Yep
+[1]: https://lore.kernel.org/all/20261106082716.128968-1-tapas.rana@oss.qualcomm.com/
+[2]: https://lore.kernel.org/all/3de365a0-4632-42ea-8a8a-5a4765945a76@oss.qualcomm.com/
 
-> With only given information, I understand this patch can make DAMOS more
-> aggressive.  Correct me if I'm wrong.  This result concerns me, since users
-> might show more memory saving but also performance regression.
->
-> >
-> > So I then tried lower limits.
->
-> What is the lower limits?  Lower minimum age?
-It's the maximum number of regions.  The minimum age stayed at 120 seconds.
-> I'm not sure from where "300" regions came out.
+Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+---
+Krishna Kurapati (2):
+      usb: dwc3: qcom: Refactor DDR ICC bandwidth setting into helper
+      usb: dwc3: qcom: Vote ICC DDR bandwidth based on connected device speed
 
-I tried a few limits in this particular setup, and 300 seemed to strike
-a good balance here.
+ drivers/usb/dwc3/dwc3-qcom.c | 118 +++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 107 insertions(+), 11 deletions(-)
+---
+base-commit: 90d6263e867be7089b3d3323bef8d2accd327c77
+change-id: 20261126-dynamic-icc-voting-68981569fc40
 
-> I'm not clearly understanding what this means.  I understand you are saying
-> the impact of this patch can be tuned, though.  I don't feel like it is a
-> good justification for the complexity of this patch.
->
-...
->
-> To me, unfortunately, this looks like adding too much complecity for unclear
-> benefit.
+Best regards,
+--  
+Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
 
-Thanks for your advice SJ :)
-Your opinions are helpful. Looks like blocking merges based on age isn't a
-good approach after all, and tuning doesn't seem to help much either...
-Maybe I'll try something else then.
-
-Thanks~
-Aveline
