@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045196;
-	b=fdg2dsrJ1m3/ZLiUvQxHw1C0izsNqdqvx7ri6Z/nJpidgNCXvJ+TjPdcfay4rtJAMvME
-	 NgCmqfR2Z8iT1mlYAPjBhETXG6I6j7vWsI6bYakAR02wzVhylzBhT/sExZ5IleB7wxrNL
-	 0FHAZ38Okthi1gGDB8sEaCfTa9kHbpWEXHdr4BkW06fVfVu8BN6F7Arpt2+ZcsNWl/LMX
-	 yXMHOJD4pshL+Rk37y3t4Fale7FqCdDZwHIyl3AppWMmWJG/nvluTUVqxGbFGmrpjM053
-	 gG6G4B8Exqg0KX2JI5/470BByUtvP3ssDFQr8hyQGlJq8LgUQ+nBoO4Fntk5Y4SgJDg==
+	t=1796045225;
+	b=GdE6UhQn7pFHBV1buDY068G5mFrvWuw7B4Hro5wytMjKF6gmuIxzvg7Hrds7XM/yEm5P
+	 PpDUvAb0cA37RNmwFo16OEVkVpttf6cqCs45YBxhaCr87ACUqpSrn1WZrjtv7ZGDpf2GO
+	 faj8wKPoWdNZtwVTuNkwxbxWu1y2zHsFtyCJTMVm7ztV7qxl9UVz/AXh3ESbTo9JdGpof
+	 hdJP72XPu7LWHqDEJUFz8piXq+o6PFs4STXOOnB50BJYFYnmM5nSbCBdPsBzM8ucRzTMg
+	 YLFR0cXrc7Ujt4plFBbbWuvvF6S/pPmQkULxzZj726wlVeVsBNNMlCWmvatZ2zS+x5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045196;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=d0H3dK4oz+eZjdibr8yHB6NTlkNwsp99v8r+SuWsYuc=;
-	b=giKfLh/IA0hq2ARuV3KL/B2IgHl24yqZgDZm4qUvJR5L6awebclYqsKOuvdKo3EwhBpf
-	 iJIv+h2KyfTRD7pz1d9wFnfPz/ZxA5xpCoMbRHKr7NIyhiGztNlcOd0KfpuUMq0aDrxYy
-	 UDzLQjMT4j0lcQGZzdklVXVJ/T2lyTQEp9kzVUZx9pdPQOduPxki+tzI7/ICt4qIV7Dp8
-	 PfRMsmVT8NYsyIeV//0qcWaWxEs7XUBx3A/bEDcyec4hvayWMOnoAAxm9lUoeAT941IfI
-	 DKpu2UNy3+9L60a/7kK+NuRg90IevIom04vj/ZAFGmc1OwupYfr7pZF2YpILU8T5/ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045225;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
+	b=n+dFZ8BB/jlElTdorix9IiYgY90M0hDqW1k0xjjWYq0pyvzn514qeN03DN7Dk+d6dnNe
+	 BfxRyPl3rGbpVOvPCnlGdGT6g8a6OvccEair8FV+mEfcZX9c4kZVzPThYnapMbxNsv7Rt
+	 8Xn4vs7GzUAlmS+gnux30Bkw1kVwTCt+Jdcynkde2b/xfFabWob3dnHKTDH0SYICUl+/g
+	 C5CDQs92A2wFJjZY9B8XvM04omwsqNdxXLeYbouTwgCj4mnTCCeCP3bGfN1KwQGK6/OED
+	 vAzh3hpbUvWE5wyoRFTe741bYRv4+lDaY6ESecyPUfh8FT+GCdnKNsREIMAFJYPFztw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=idoh+42G;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YkH7jD/O";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6601606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6601606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70888606A31C;
+	Mon, 30 Nov 2026 13:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=idoh+42G
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so323610a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:26:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796045195; x=1796649995; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d0H3dK4oz+eZjdibr8yHB6NTlkNwsp99v8r+SuWsYuc=;
-        b=idoh+42GVvi3HkzOleZ6aButWqRrtifxTVMH4OYHtwIxRUUULKJAb92/VcWvmsG8pa
-         OCsknlU/OuOF3dwZdRW+cc8JMwhP6tZiJUfS0uh/juLEcULdsjWWnjYPk9NbdGzlMdiR
-         9p9Lwj0ww/MXOlCCVYeA/8PxZgwpA6owhD/ps=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045195; x=1796649995;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=d0H3dK4oz+eZjdibr8yHB6NTlkNwsp99v8r+SuWsYuc=;
-        b=KyKZ61j106XWv/bCmPA/oO8rtgWox1IlszvOBHNWiSyfLiImCyoBkX8PtRz8jXvnqY
-         14tYtruabQx90CSxas4cCGKkURRWwZ+LV33HqEL9wcuuxEiVf/yFqbaGD8HQFevbBZMR
-         xHof4OCrbVNY4/fgUMnXwXYqFYb81jv6oP1A3ZENe+fZyg1Zbdp7mQ4YgYG0w/RC4BQr
-         2U2o2nDRsBW07xfLVJO0iod5pj44dGmsLXIowh1/8IVVuXrg33B+nx6ojumI/SdFw2Pi
-         iB1EuEXDJLTEWE/FTkAWbeLfn2d48hWk6zvWuL1pJ/tRrJb5DjiKGKdRhzRDjHlYQiRo
-         8ZmQ==
-X-Forwarded-Encrypted: i=1; AL+hErEw53ZAW7UIuZAdN4Xt4R7XfGW5463FDo3qGIiNw0tHpOZcu75Dk3EaM/oF5npe/nqqJhTtzHOMx5oRwk8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7PirXHTwxmTOjedY6zKsIfl6wGNYEf0ISzaXcjmHZ7drGNX0p
-	RkWKgORISLAh1pTz6QHtAWrEXhQQGJnquK7qMBo8fQ3F3PrGRDyklxqt7unlP3HQAJe5X0sp2H7
-	CB2WUnA==
-X-Gm-Gg: AZFdTZecML+8DfrgCcFdUSbmfw1xlBIEVH4B9QvIddU31AIkHc1kXru/4HC9zB8jYrP
-	sKRJPCZ6Ej7n+kP7I6wTr7KQoiAgUUd+3ZoLTzsthExnc7LS7VAsloQComzLr2fa3IpwXbVelLw
-	9u5tykDCmJon8ulr274vyYUw8NIVvzyPkloVjlyU5RZubZxNNZmmprBCmLSGUBZRw/+VBTOGZlc
-	Eff7vEPOC0G6Rx0iNYY+DbvPTih1WWHXrN76JmZFoMNz5IiyWCumKPQmajKLnaRaV0ArDoxoTkD
-	z5Ap7D/cdvbO8ApZDhpan84zqqjeL7MBEepN9YVGXV8ZV43/h9cdobxsxdecO8oaVJ0Eb6euL0U
-	9XzJlRk5Wi6PhUXPlhaGUKBwREybDU3jbblo534HYue3VqEc7Py5kLLknEkYjJo1WvJ1FtZ/DAA
-	6+G2+/pb2TnqhLg3U9twYqqdME3liWvz5v4m7qmxllbpSoAli6TbVeJZxgKPPBOWoq4Tbk+BFb9
-	jb/hE8wilLNJ3/nPPlCyFxBL8IE4VDPzPVWfhhO4jcOcR0TaFmQPtUrxJc0A4Y088V436DZgPbA
-	ahYMAaQKlGBpfmgAquVdICgtAnocS5rsscizzWpFOaFSbfPxqCpAKrPj2pWX+eHk3Q==
-X-Received: by 2002:a17:90b:1d03:b0:3ab:7031:d962 with SMTP id 98e67ed59e1d1-3b41caecd21mr32148185a91.41.1796045194817;
-        Mon, 30 Nov 2026 05:26:34 -0800 (PST)
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com. [74.125.82.51])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm33300882a91.17.2026.11.30.05.26.34
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 05:26:34 -0800 (PST)
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so15758811c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:26:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGWiVXb8pVBpzqyg0+bNK3q8ObRq2AxzoxRF0H2Muzw/jy+xG2aL8KxwGpACFtfsxFaQjEpND8ur6hlr6s=@vger.kernel.org
-X-Received: by 2002:a05:7022:ea8d:b0:1ae:59d6:91d7 with SMTP id
- a92af1059eb24-1b5568eebafmr29735798c88.40.1796045192990; Mon, 30 Nov 2026
- 05:26:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkH7jD/O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E1E1F000C1;
+	Mon, 30 Nov 2026 13:27:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796045224;
+	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YkH7jD/O33RA6Xj6fF8uHseiX44nvR76XcqoZ99L2zwRcc2RB3gwnpsQesm8TofbJ
+	 ZNcCKfwVYKrs0c9NK59bRRIzFymk1OdOUfEu7cMMoIlZmH4f6XDVAr2OoZWAqqIcJN
+	 kqwQQB2PCpuJTngYiKvyS0lluL/7rbLoGj99qBPjxIqXAMScv5rxdHopSGV5jUyUvg
+	 XNF/6KJJGTo2kK+1wFTuQF48fpzZ7xbfbXXQUQc4lXw7OcNWs8QHmfYdj6lAr1f3q8
+	 TIwjGkGQYXajpzF44lTDGKWSbKxx1TpdU0eaFTRi0ju2N0EhZeZkpjZrUS81UMN2+B
+	 QOx8QIGEDDpCw==
+Date: Mon, 30 Nov 2026 13:27:02 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Salvatore Dipietro <dipiets@amazon.it>
+Cc: linux-kernel@vger.kernel.org, hch@infradead.org, abuehaze@amazon.com, 
+	akpm@linux-foundation.org, alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, 
+	dgc@kernel.org, dipietro.salvatore@gmail.com, djwong@kernel.org, 
+	hannes@cmpxchg.org, jackmanb@google.com, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
+	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
+	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
+	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev, kas@kernel.org
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <aw12ZA6QugnWNSnX@thinkstation>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,110 +64,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
- <20261002-uvc-sorted-v1-2-65f52e4d7e16@chromium.org> <20261130132132.GA91231@killaraus.ideasonboard.com>
-In-Reply-To: <20261130132132.GA91231@killaraus.ideasonboard.com>
-From: Ricardo Ribalda <ribalda@chromium.org>
-Date: Mon, 30 Nov 2026 14:26:17 +0100
-X-Gmail-Original-Message-ID: <CANiDSCtD8Z4a90KvWPph90g-E67M+vFt91paetF93H-Qevvjsw@mail.gmail.com>
-X-Gm-Features: Aa3M54qTgcNXdSaaX3jDPc9xd0chobtcitnALY1r0eDG2iSHehW5umkslD30IaM
-Message-ID: <CANiDSCtD8Z4a90KvWPph90g-E67M+vFt91paetF93H-Qevvjsw@mail.gmail.com>
-Subject: Re: [PATCH 2/3] media: uvcvideo: Convert one quirk to a per_device check
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Hans de Goede <hansg@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261001082152.2879289-1-dipiets@amazon.it>
 
-Hi Laurent
+On Thu, Oct 01, 2026 at 08:21:51AM +0000, Salvatore Dipietro wrote:
+> Commit 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
+> introduced high-order folio allocations in the iomap buffered write
+> path.  When memory is fragmented, each failed costly-order allocation
+> enters __alloc_pages_slowpath() which runs direct reclaim, direct
+> compaction and drain_all_pages(), causing a 0.38x throughput drop on
+> PostgreSQL pgbench (simple-update) with 1024 clients on a 96-vCPU arm64
+> system.
+> 
+> The root issue is that direct reclaim and direct compaction are too
+> expensive for hot allocation paths that have fallbacks to smaller
+> allocations.  __filemap_get_folio_mpol() already marks higher-order
+> allocations with __GFP_NORETRY | __GFP_NOWARN, signalling that the
+> caller can handle failure.  However, the page allocator still enters the
+> full blocking slowpath for costly orders with __GFP_NORETRY, which is
+> unnecessarily aggressive when the caller will simply retry at a lower
+> order.
+> 
+> For costly-order allocations with __GFP_NORETRY, clear
+> __GFP_DIRECT_RECLAIM at the very start of the slowpath, before
+> can_direct_reclaim, can_compact and the nofail checks are evaluated.
+> This makes the entire slowpath treat the request as non-blocking: no
+> direct reclaim, no direct compaction and no drain_all_pages() IPI
+> across every CPU.  Reclaim and compaction move to the background
+> instead: kswapd is still woken for reclaim, and it wakes kcompactd for
+> defragmentation.  The system keeps its long-term health while the
+> latency-critical direct allocation path no longer stalls.
+> 
+> Allocations that also request __GFP_THISNODE are exempted.  That flag
+> pairing identifies the local-node-first THP attempt issued by
+> alloc_pages_mpol() (mempolicy.c), which relies on direct compaction to
+> form transparent huge pages.
+> 
+> Clearing __GFP_DIRECT_RECLAIM makes these allocations reach the
+> !can_direct_reclaim bailout, which since commit 4c0ed883e051
+> ("mm/page_alloc: fix defrag_mode for non-reclaimable allocations") drops
+> ALLOC_NOFRAGMENT and retries instead of failing when defrag_mode is on.
+> With vm.defrag_mode=1 a __GFP_NORETRY allocation could therefore succeed
+> by fragmenting another migratetype's pageblock.  That is the wrong trade
+> for a caller that has already communicated it can handle failure and has
+> a cheap lower-order fallback, so exclude __GFP_NORETRY from the
+> relaxation.  The exclusion is not restricted to costly orders: any
+> __GFP_NORETRY caller has said it can cope with failure, so failing is
+> preferable to fragmenting for all of them.
+> 
+> Test environment:
+>   Hardware:  AWS EC2 m8g.24xlarge (96 vCPU, arm64)
+>              12x 1TB IO2 32000 IOPS RAID0 XFS
+>   OS:        AL2023
+>   Kernel:    v7.3-rc1
+>   Database:  PostgreSQL 18.4
+>   Workload:  pgbench simple-update, 1024 clients, 96 threads, 1200s
+> 
+> Results (average of 3 runs, TPS):
+> 
+>   Config                                       Avg TPS   % vs baseline
+>   v7.3-rc1 baseline (vm.defrag_mode=0)          58,602               -
+>   v7.3-rc1 + this patch (vm.defrag_mode=0)     157,246         +168.3%
+>   v7.3-rc1 baseline (vm.defrag_mode=1)         109,012               -
+>   v7.3-rc1 + this patch (vm.defrag_mode=1)     157,778          +44.7%
+> 
+> Link: https://lore.kernel.org/all/20260403193535.9970-1-dipiets@amazon.it/T/#t [v1]
+> Link: https://lore.kernel.org/linux-mm/20260420161404.642-1-dipiets@amazon.it/T/#u [v2]
+> Link: https://lore.kernel.org/all/20260710143437.12379-1-dipiets@amazon.it/T/#u [v3]
+> Link: https://lore.kernel.org/all/20260904115629.3993331-1-dipiets@amazon.it/T/#u [v4]
+> Link: https://lore.kernel.org/all/20260911142102.2294202-1-dipiets@amazon.it/T/#u [v5]
+> Fixes: 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
+> Cc: stable@vger.kernel.org
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: David Hildenbrand <david@redhat.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Johannes Weiner <hannes@cmpxchg.org>
+> Cc: Matthew Wilcox <willy@infradead.org>
+> Cc: Christoph Hellwig <hch@lst.de>
+> Cc: Dave Chinner <dgc@kernel.org>
+> Cc: Ritesh Harjani <ritesh.list@gmail.com>
+> Cc: Zi Yan <ziy@nvidia.com>
+> Cc: Dmitry Ilvokhin <d@ilvokhin.com>
+> Cc: linux-mm@kvack.org
+> Cc: linux-fsdevel@vger.kernel.org
+> Cc: linux-xfs@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+> Reviewed-by: Christoph Hellwig <hch@lst.de>
+> Signed-off-by: Salvatore Dipietro <dipiets@amazon.it>
+> ---
 
-On Mon, 30 Nov 2026 at 14:23, Laurent Pinchart
-<laurent.pinchart@ideasonboard.com> wrote:
->
-> On Fri, Oct 02, 2026 at 03:29:06PM +0000, Ricardo Ribalda wrote:
-> > It is the only quirk that does not use USB_DEVICE_AND_INTERFACE_INFO...,
-> > convert it to a usb_match_one_id in uvc_status.
->
-> I don't like this much, partly because it's a hack to enable 3/3, but
-> more importantly because it shows that 3/3 won't work if we later have
-> to add a device match that depends on bcdDevice. Can we do better ?
+Hi, just wondering...
 
-Do not worry too much about 3/3. We can add a couple more tags.
+>  mm/page_alloc.c | 21 ++++++++++++++++++---
+>  1 file changed, 18 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 12fac9084c48..64d09964ca77 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -4784,10 +4784,10 @@ static inline struct page *
+>  __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  						struct alloc_context *ac)
+>  {
+> -	bool can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
+> -	bool can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
+> -	bool nofail = gfp_mask & __GFP_NOFAIL;
+>  	const bool costly_order = order > PAGE_ALLOC_COSTLY_ORDER;
+> +	bool can_direct_reclaim;
+> +	bool can_compact;
+> +	bool nofail;
+>  	struct page *page = NULL;
+>  	unsigned int alloc_flags;
+>  	unsigned long did_some_progress;
+> @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  	bool can_retry_reserves = true;
+>  	unsigned long alloc_start_time = jiffies;
+>  
+> +	/*
+> +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> +	 */
+> +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> +	    !(gfp_mask & __GFP_THISNODE))
+> +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
 
->
-> > We could probably just use normal USB_DEVICE_AND_INTERFACE_INFO and
-> > ignore the bcdDevice version, because the code already checks that
-> > interval needs to be > 16, and I would expect that the newer versions
-> > have fixed that.
-> >
-> > Since I do not have access to the hardware this is the most conservative
-> > approach.
->
-> I actually have that device, but I won't have access to it before I
-> return from OSS Japan :/
+Does this apply when the order is not costly but reclaim_compact_order
+is promoted to a costly order by defrag_mode?
 
-We can reintroduce the quirk after you test it with real hardware if needed.
-
->
-> > Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
-> > ---
-> >  drivers/media/usb/uvc/uvc_driver.c | 11 -----------
-> >  drivers/media/usb/uvc/uvc_status.c |  7 ++++++-
-> >  2 files changed, 6 insertions(+), 12 deletions(-)
-> >
-> > diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-> > index b789bc55e02b..049566a4e5f7 100644
-> > --- a/drivers/media/usb/uvc/uvc_driver.c
-> > +++ b/drivers/media/usb/uvc/uvc_driver.c
-> > @@ -2740,17 +2740,6 @@ static const struct usb_device_id uvc_ids[] = {
-> >       /* The Imaging Source USB CCD cameras */
-> >       { USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
-> >                                       1, 0) },
-> > -     /* Bodelin ProScopeHR */
-> > -     { .match_flags          = USB_DEVICE_ID_MATCH_DEVICE
-> > -                             | USB_DEVICE_ID_MATCH_DEV_HI
-> > -                             | USB_DEVICE_ID_MATCH_INT_INFO,
-> > -       .idVendor             = 0x19ab,
-> > -       .idProduct            = 0x1000,
-> > -       .bcdDevice_hi         = 0x0126,
-> > -       .bInterfaceClass      = USB_CLASS_VIDEO,
-> > -       .bInterfaceSubClass   = 1,
-> > -       .bInterfaceProtocol   = 0,
-> > -       .driver_info          = UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
-> >       /* MSI StarCam 370i */
-> >       { USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
-> >         .driver_info          = (kernel_ulong_t)&uvc_quirk_probe_minmax },
-> > diff --git a/drivers/media/usb/uvc/uvc_status.c b/drivers/media/usb/uvc/uvc_status.c
-> > index 97c939206302..6f8eaecad3dc 100644
-> > --- a/drivers/media/usb/uvc/uvc_status.c
-> > +++ b/drivers/media/usb/uvc/uvc_status.c
-> > @@ -254,6 +254,10 @@ static void uvc_status_complete(struct urb *urb)
-> >
-> >  int uvc_status_init(struct uvc_device *dev)
-> >  {
-> > +     /* Bodelin ProScopeHR */
-> > +     static const struct usb_device_id bodelin_proscope = {
-> > +             USB_DEVICE_VER(0x19ab, 0x1000, 0, 0x0126)
-> > +     };
-> >       struct usb_host_endpoint *ep = dev->int_ep;
-> >       unsigned int pipe;
-> >       int interval;
-> > @@ -282,7 +286,8 @@ int uvc_status_init(struct uvc_device *dev)
-> >        */
-> >       interval = ep->desc.bInterval;
-> >       if (interval > 16 && dev->udev->speed == USB_SPEED_HIGH &&
-> > -         (dev->quirks & UVC_QUIRK_STATUS_INTERVAL))
-> > +         ((dev->quirks & UVC_QUIRK_STATUS_INTERVAL) ||
-> > +           usb_match_one_id(dev->intf, &bodelin_proscope)))
-> >               interval = fls(interval) - 1;
-> >
-> >       usb_fill_int_urb(dev->int_urb, dev->udev, pipe,
->
-> --
-> Regards,
->
-> Laurent Pinchart
-
-
+> +	can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
+> +	can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
+> +	nofail = gfp_mask & __GFP_NOFAIL;
+> +
+>  	if (unlikely(nofail)) {
+>  		/*
+>  		 * Also we don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
+> @@ -4918,8 +4930,11 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+>  		 * Reclaim/compaction cannot run, so defrag_mode's strategy
+>  		 * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. Allow
+>  		 * fallbacks rather than failing the allocation outright.
+> +		 * Not for __GFP_NORETRY: those have a cheap lower order
+> +		 * fallback, so failing beats fragmenting.
+>  		 */
+>  		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+> +		    !(gfp_mask & __GFP_NORETRY) &&
+>  		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+>  			alloc_flags &= ~ALLOC_NOFRAGMENT;
+>  			goto retry;
+> 
+> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+> -- 
 
 -- 
-Ricardo Ribalda
+Cheers,
+Harry / Hyeonggon
