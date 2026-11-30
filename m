@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068480;
-	b=UEryCCOLRfBZD+E3jmlD73jpL1wB8hwDBqo+3hMZmHJ33v86AilTd/bTexT3C4GVCRKN
-	 g/Wh8EAbrLVsT2BWz8Elz9QjWgOmMsNCqv8vt0u107bypB0QvlO7tjdM0v/g/tKWUvcKc
-	 fjHFd3UwB4X7CQU9Wy2IGnoL3n5wZYej2bS4QmxGEiiQpMbf66vaJWh/pI0E/QPPUgQ1L
-	 2QPWQsDD2z3RK1y4ca5DyTdktGZfOiE3tpQMBp/ysUAcPgvU+V7Cxu8M0geRMDHT3gAOB
-	 nI6T9mQFO+JjqTGQt1anyRqnw1VAxjRRx+gDUq8fsFsCnSngMT3hspIIvkxfWkV7E1A==
+	t=1796068482;
+	b=uGLSVt1P52/2jNM0CqS1y1SIyUU7P81KUYODtRLpA++A+/huJptDMqS8OZX2aI+YXXA4
+	 L6588alUkU18up59J6LIBaAXVWmMG7muqI83bWTMn0JGK5O4tRomVgv8t5pH6VrDLFZr8
+	 bMVVSvYJ1oIoKIJxlQZaE4WwiYE6o4g8svsW5nF7rAFuVfluM1YfbYeIyhv6JNKj9WRUI
+	 US2bDzDx+7/OnebMhykQlHt3fKWR5n4Qbcotn5iWO5f0he30M+jOTMeUgJqPdGwl05YsS
+	 lEb+t4MxWA6iuuQjeNv488+a/0M94Fgna2lwkUFuhnL2HZPU3MFujfeoz+/OcHPi85w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068482;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:X-OQ-MSGID:From:To:Cc:Subject:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version;
-	bh=7G1xSaagOORf9JRd2ozqHicm806VnU9puRUHYupHvYc=;
-	b=1WdvrpiMDT0zqq7/PG2LWZaCM4EKIanGJ4g64fQydKdAOiKorrCr/CvrDs6WhNapHsr7
-	 OPY5Eo1JEP2eila1V5IM5TBq23fHHOc2umXFPVuAzMgXQ1w1A1NHvYheK+iy3fanKGmRr
-	 jpc4xWIQz8ytV3GzKQTz6BdLsHHI3AA8YvDCn+ifjqlfHZS6bWYDryBPBinLDnFIOfzIr
-	 otbbXP3F1iJSJLunClEXXFVrpA3RuuIQPa0ceGdFLIr0nEKit0mopk2/U5yLfgDBttv77
-	 Rq6DhBd0ycRc/5lchSTEGZnixN3oQcgsP8kGoHqwslSThxfAUQoiJIH0fgEey+vkArw==
+	bh=G7mfcMx6Yk7iWefW1fpYW7iH5kPxPKWsGGPTUfZjRxI=;
+	b=Ayj584KQWc6UYA8CNYXt9d/BwN4iu+9eCGLhKmbZ23ogFE43BlcOf/LtUT/zT4pdv+Jn
+	 qF8mUV4fVGo++r2RAuWZtfR1QOMlmTXhuIVOry+Kn+O2H2tAwZcz2dG00/2ZytA/mAEVX
+	 jMZugpNNrA80wKZqbEJ09W21xYIlJVYqOZ5hq+1l/OuLFjJaSKghT8xs6AsyJHPsvOvTl
+	 6+J4zlgUj1hKy/RLO42DZAB3qcgNUZ2VPaOA0gMtWniAGN5TmRWeTtkqV5VdDA1+xS4A7
+	 QkqSwQLaeGJqD2jfWTGT22qkeBLWMse+itngxX99fFXCqJTLRA8o3tO5UplpLik2Vew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Z+ksA2E6;
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bvDkyp4h;
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AB9606A320;
-	Mon, 30 Nov 2026 19:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1AB9606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5639606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5639606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Z+ksA2E6
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bvDkyp4h
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796068471; bh=7G1xSaagOORf9JRd2ozqHicm806VnU9puRUHYupHvYc=;
+	t=1796068474; bh=G7mfcMx6Yk7iWefW1fpYW7iH5kPxPKWsGGPTUfZjRxI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Z+ksA2E6fZ5GFPEDUCETiYZUIWNeQkjENkYipD81/eNLc0YIVqAaWc4T2CmfPuqBD
-	 1zf9ZaUqvELumytW6w676DghlXB7cKDHOBaLG+kC2TkxmaLyjIhpcd8Qp1qsbhGsMg
-	 qjt0SFqav0u0rgrYx3sl8P2/sxeiPyPwzT1siVK0=
+	b=bvDkyp4h7KVL9OCJKW/+s7T1lkjQnAa7rLBAvMH9gaEJbNjQeE+0DhevCU6SEUzT+
+	 F0YpQ+X5JHA1P07gU+wSI8MmNARJplsgFklrE5bhbhtZoJrJuXfKaNLEGUEwtm5ACr
+	 pKVmsYt5PJf5GiSvKnPQip9FHJK4HJHIWPjfl1tA=
 Received: from [127.0.1.1] ([5.195.0.150])
 	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
 	id D991AE3E; Tue, 01 Dec 2026 03:54:25 +0800
-X-QQ-mid: xmsmtpt1796068468tq8sry18r
-Message-ID: <tencent_9CA73AC0C75FAB4ACEFAB4A27A4823DD4C07@qq.com>
-X-QQ-XMAILINFO: OUnVc07lD2ZBmW5avYRULestL03Uw3UJTsopWYZGXDPF+CMR9iJRDlQxoQsUbp
-	 oiBJf7w5Z/L4wpHHELhxMP1pJKg8ckMvmE5iOrHajFB4mGwXYFPPiNlgXOqRumVF/4R6TGU2kDll
-	 jujg7Q49dRaJTe4FEiEkIlH32N3GXNsVbayTBdRA6Zu5UXakaZtpXfHklz5SQIvtMm+MtaEurN4/
-	 o07rCboM6knAr+jbM81L9rWXRyrzk3hbMbPXr8X3eRSnBmUXqVIcgN8uR7P8LxwY1lWuzRl+F9hN
-	 RZAq7eRP62qFMr2HARFusS7w/jyLnta5/0rk/PrbUe/YhsJ/8zZ01EFI4gpE9QGe7PdbdxKtSL+x
-	 qhVbahmdXWTifUkDQzZGc4sOHiCYqt2F1p9cjZnh1hHKa5ZGZsD04Xr/+gZJ9kWOwFxNRqqessDD
-	 an3EwPWjSZ4YXp/Xnmrcc1hciEPhCzMnPv3DVZmCKN3yn2Baru8tpXLMGP1T5j3KGgpgIvYvjiuE
-	 uuC5Wv17kRqsPcI/DKj7an09nac/Y2IBvVGwyDKEFOd38LAq0zd56ET3o1nEzADK3AiM+de/0D/o
-	 +t8XV4CqNWKKwSZ8k23iK9MWLSB0ihO3lwl3UhBDZv4rARAsfLfYF1HvjMxcUEAm2e3I5Ywgjf2u
-	 copFa40mAX8MLabF+yvVWJQ9mhhvi3xjSQ+XSjvfxOYqNdnjltmg9nVt125umxOp0NpqxAM6YiiN
-	 lDpmAPQ2Jrsee4txsQC7foNrDOO6SHfVymUp1NTkzKsiTaGgt1mG1DtPldHFhaf/dYdA3qQhtwu4
-	 WLXMClSAITG5uk0PdFsU+Sq3mirv7filYR2LRYhwkGJHgcFyHCuPglGLe2Et0szWDns3zdqfVnR6
-	 7h9oPqT3dhCglLWOpokWc7SjFplrgEc2XpVjUVe6IeRMteNle3yBGiIK8su+ggVfI6TNiWsmDsXg
-	 BgsddOJZXOYVVDF9AgnUn/yO0xKmd7Yf2sC27oG2PNjQ+xg9IUCDWDQjWjpJaV9fjApSkbHl5y2R
-	 XbN4+eqXsbJr1ldPgrMdVLeJwhp3G9nUsosC5xKQ==
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-Date: Mon, 30 Nov 2026 19:54:28 +0000
-X-OQ-MSGID: <179606846859.2563946.11754422533414348517@qq.com>
+X-QQ-mid: xmsmtpt1796068470tqjrgyse6
+Message-ID: <tencent_BB1D4ECB8026BFC39560F5EB4519909FBA08@qq.com>
+X-QQ-XMAILINFO: OQac6g2KrvnWd+qQ2wxvXjpxxhy8DN+WMvG85a38JR1jGgBtou1eOPbpD02edi
+	 C/+ffpEROS2IhVh+WQQFWWnoFFqvQHavM/y9KlEcbBA3Wz8GgcegNMdX05OM6PpRA0DWwKzy/7Gq
+	 xKyUivwQxB2HHMEqVU27xjIaK3BhdZJu5uqCkfW+e6xK0I9PnatLdOJoQzfBhiPPB5tjneAoqhWB
+	 n8UdPRPa3arNzqtaHsw21P1M/0XxsJkSCqYVKt5q3RYo2vrD1sNWH6wS4NAgyW8XPH3R/sEs5tlJ
+	 vMoF6gPeUoK30YYz7/AmepFFW2ycj75aEIeo0mWV3WyfHeqjOUVg3/RtMnHZqXK6YQer8zGu3GxR
+	 JN2jB7mf0M8yXcA6+O/fFRYKJRvTTyg6CCcbqQ3fpIfi/Fz8qAwQpL+jPf4P4a7uqiRv0E/pVAGT
+	 XTWpIfSpm1BC18rZhO78okDWiQTcMsMTo0g1PGyics0JnhwxQsWLKL9lq2Ys2FaF2eZ6i1j4bhUf
+	 U+CmHWKp3YFXJ1TcBRIsp37kR1zunCHTk0ugwQYn5c7GGK8r00RLo0SsR2WwJuB29QsZWpxIVckZ
+	 NLZ4hQf4jNtQ4CTWAV/bDJ+1hvWI7u4Whph7coAwejGgYLnSPK3LjkKcasWfw/l9KOiFO/ZNgZEd
+	 pbcXkJP3SygE3kVEwjcqDGG5dKn5pbovCIlPwqxjV0GWwjzhFBlPiTQcEzaunD9KwbqbIIKvm8AQ
+	 zFxCp220gXiAF4r8Z+fTiaIOSQ+KNe+xU4KR3Lq4+XEdxO8Ig1c1UqSkMYd7MxsTMHLy3WaNbU4X
+	 Vxozbz7yuUxhs2KKR1+xW+306DgrsaXMaC0vRWw9EaKCU6gPzPy6QCZSN+bS3bPPR0VpirCGRkrn
+	 M9VBN/5HJsYgUXIEhOyjNRFlMGyqYwYr9nymvdwpu6BE77R2gQMubOtdrLsGetd6qCQlgLlSnhLx
+	 /IB9MNbpn46XJvPOTQhfqjD1Yeh2B7EP6zpwXnwGT6WHp88o1wox+28MszzoNg1CmtJ6aYJQdc1g
+	 ujkWHXwoolyCx1Kbpu2ABHADfBbnoqHBnFm6uTP7WW36HLmyCNIfgtgP+HhHg=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+Date: Mon, 30 Nov 2026 19:54:30 +0000
+X-OQ-MSGID: <179606847042.2563946.6740135989708913257@qq.com>
 From: Jiawen Liu <1298662399@qq.com>
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>, Jizhou Tong <fqwqf@fqwqf.xyz>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soundwire: fail slave probe if IRQ cleanup cannot be registered
-In-Reply-To: <aw2bXjNfmCtis7FC@opensource.cirrus.com>
-References: <tencent_768BC420EF74999D8200877ECD2A1BEB0B09@qq.com> <fdf0167e-4068-49c4-afbf-2130267ec61d@linux.dev> <aw2bXjNfmCtis7FC@opensource.cirrus.com>
+To: "niklas.soderlund" <niklas.soderlund@ragnatech.se>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, "magnus.damm" <magnus.damm@gmail.com>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] thermal: rcar: handle runtime resume failures during probe
+In-Reply-To: <20261130153801.GP3898744@ragnatech.se>
+References: <tencent_1232B47EAD6812F24557C6090AF0E457A805@qq.com> <TYYPR01MB660309318BFFA01D4A4BA8F6864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com> <20261130153801.GP3898744@ragnatech.se>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -80,20 +80,15 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Charles,
+Hi Niklas, Biju and Geert,
 
-The original code used devm_add_action_or_reset(), which calls the
-action if registration fails. This patch switches to devm_add_action().
-If the devres allocation fails, that helper returns -ENOMEM without
-calling the action.
+I'll use devm_pm_runtime_enable() in v2 and check its return value.
+That lets me drop the explicit pm_runtime_disable(), including the one
+in rcar_thermal_remove(). The pm_runtime_put() there still balances the
+reference acquired by a successful pm_runtime_resume_and_get().
 
-At that point the new mapping is still in the local variable irq.
-slave->irq is only set after registration succeeds. Dropping
-irq_dispose_mapping(irq) here would leak the mapping, so I'd keep it.
-
-Thanks, Pierre-Louis, for the review and the pointer to the earlier RFC.
-This change covers the probe error path. The locking question during
-alert dispatch is still open.
+I'll also reword the commit message to describe what probe would do if
+resume failed. I don't have a report of that failure on R-Car hardware.
 
 Thanks,
 Jiawen
