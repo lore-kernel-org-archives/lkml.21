@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048105;
-	b=3AC/P5SGjTn7l5oxe8efFkePBLbTX5oa/2v6flNyDwq9rSlH47AMVrVcYQXALtA5QzRx
-	 koYBoHRgNVpWq/LdQHazw7VOQL8rrDP1J/FU/F5iRmUhcGt/2Yyc2kMtnmtldSydziSc9
-	 S0NiAgsSUVNvX48Z9MsyoeG9F4yQfqzHMcUmPL4AAAD5WqGGdj0kvpwpLTkSS3Fz3aaWR
-	 sbCpaCY/lpgzA2EvUxGJMf2/zj6c4LFTRJclDnfaQqm4lUG5I/ptZVY0GrEwKtHSi4JEt
-	 0fJ/HxdqcTmggSwpatS31U5QiW4SoN7EqjtebtixpuCNrVkh5EtWs6HirHo0WWUocEw==
+	t=1796048113;
+	b=4/wQldTir1AkKySXIcNRauxK/Oz7JUqJ8S6WyJOvVSjPlJS8YW9sOzE2Z8eciiyuusqH
+	 L3eq84RMHe7yMUnXct3v/mtAGJEbbSfIO/8Tmc6SS91ju0r984xPuKw88ugnjZS3dPkN7
+	 vxvl/9EFZXjj+IRT/KSQtzBDcJCW4jw6/N0q/jDTC4xVWFUFd0EMvkQUpcUnHc0vu9J1Y
+	 n3e9+wzbAHbTULbopnTMGqhpWBrRNy9DwK7YghCezpBINK3gY087Pf12cVf5oPIKgjS55
+	 VtnDLa437HXhRqAVxNkI5qutcbnbSRmg+HlQ00WAl/ENiINDFEnFYWTiD5jM3BB8Xxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048105;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+FDIEtFCzhYb1FloU+s1EjVX/9EZek62bb84MMXe4dk=;
-	b=WrlC4RvPPAhOCU3i0vMZJViwx71b9qpxBhQT4gC8BkNpyyQzEWpZ4EOjinplPm/t2+re
-	 dIljZqjBw4KsII9BfYoEXhnPS/Cqsq5ppH+BgJJbmoGzzQrah7v40yhQ7RglC4lCtnaOv
-	 NTa346o4YSDNOOS+ZMZJJVCu6ND2sYlci8G9V7Sw7kyZvoNx7KKnRDwJiwt+VUrGN8GQF
-	 X14gZkvk9UNZoeQPRJj//pXvwwFXcPR1ZqLGxtP/ajuArDVANWloSYFa+fIYUJjudBy2l
-	 0qWWzGotnWnMIcTggvQxtbPzek+Be5YY0Na/RIfuOpbF3m2ju0c7K6yIzinRJsvAJKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048113;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=els5qCweDoLYW54PxLmemMjeOYDTaZLCyRSg/1MH+HU=;
+	b=csaqVCSjT7Ynr+yGYmmhN0PWuZ5PGozYTL9gjX1EbyrsK2/pv42TwrrO8xCP7T95OjNR
+	 Jof6B4VQC5krfU/jP8ldFSoOjRknf7cg6xr/Q9btqTxzr3iWG6QEIxuDHnl7Qc3WpHcrQ
+	 5ErIMLSIJAmKeqGmIOXcdnIobLpNzVv7smjfCv9yZxV3s0JK0bzpfQRDXmxXubk2VPuVN
+	 A83Fbq6/GVIL5moZ/tOeNhwrfe8KShavbBf3Ffv3LjmU+unbRT38hfGCHxJnQBdcbGnFw
+	 taWbbKVzGnXiMN3vG2Pi139pIpSNzQxJ98lwVf5RU1eZo+hM03vIg2WaDhgdg13zanw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZ8UeEvY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8LpMg9p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050B5606A320;
-	Mon, 30 Nov 2026 14:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7127F606A31C;
+	Mon, 30 Nov 2026 14:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZ8UeEvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D99D1F00898;
-	Mon, 30 Nov 2026 14:15:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8LpMg9p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32B71F0089B;
+	Mon, 30 Nov 2026 14:15:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048104;
-	bh=+FDIEtFCzhYb1FloU+s1EjVX/9EZek62bb84MMXe4dk=;
-	h=From:To:Cc:Subject:Date;
-	b=TZ8UeEvY8RYHK/cVGWSWLRhM/ON7+vhkf6SuTre/+IB3Y3cFm4hGUDq8bnfmC4mRN
-	 6cIwl32cq4VxuQqzTIxvPrF2cZtxgffoGIw9djOj3UzBvEP4+zYVdQ6i2nBgOG6b0g
-	 Use3GGLjHphOcGZYvhV0xOOtrSa+f38Tg+p0gO28DPnENjkgc9MCbRhA3L1M3AHH8f
-	 Zp+xmt4ER9yTI5yk0gkwYeV7Y40jbH2yEybdIhJn52pbY2pOZUY/q9cpxjp5Qgqh0p
-	 FA+7yOhxL8OU67M33PB1gRb+5dqRgzEV20ubf3TsMkTxcVkJ65gtVFW4WSaK4Ntbx2
-	 ICJjn1nGRfTKw==
-From: Sasha Levin <sashal@kernel.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] drm/msm: Use designated initializers for the map_ops tables
-Date: Mon, 30 Nov 2026 09:15:00 -0500
-Message-ID: <20261130141501.1793800-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1796048113;
+	bh=els5qCweDoLYW54PxLmemMjeOYDTaZLCyRSg/1MH+HU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=G8LpMg9pVhYCDOLiO7ka8xqXIw3JkbYu52NafpDccQt5cRQOtP/bVfxembBzGeIIx
+	 zujy1Xg5WUMMN86ynCw/YNq80lJWKj/Xgw42Jj/eR3ZE4yS56MBmTsZtRfSrJa9qEI
+	 Wf1iZsUk6d7bXUyDBy7oXUP42iMxkNkNSjNEDsbW0hkF/xfikp1y3u4MsxpDHJQ8xr
+	 ZCn6AgI1a7aWIyLwOHD9A9bdDbQhja4Wq9LfC/P8En45XeTLSXtFHbGr8rdjtuq7/H
+	 na2vksXdAkeSvkUuhO3JYenzM7xhcvu7ZB86TiTvsLc2tBQYhlryGArmBS82PnTGD5
+	 SOgWXmeVoTNbg==
+Message-ID: <24f42252-43ee-429b-a70f-e13ecade1545@kernel.org>
+Date: Mon, 30 Nov 2026 15:15:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,61 +51,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] media: i2c: ov08x40: Do not expose the broken
+ 1928x1088 binned mode
+To: =?UTF-8?Q?Edvinas_=C5=A0ulcas?= <edvinas.sulcas@gmail.com>,
+ Pierre PINON <pierre@pinon1.fr>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Jason Chen <jason.z.chen@intel.com>, Jimmy Su <jimmy.su@intel.com>,
+ linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-kernel@vger.kernel.org
+References: <c09eb409-a7df-4d9e-8a18-944382a6cf0f@pinon1.fr>
+ <20261017132953.45183-1-edvinas.sulcas@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261017132953.45183-1-edvinas.sulcas@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-struct map_ops has only function pointers, so CONFIG_RANDSTRUCT
-randomizes its layout and it can't be initialized positionally. Builds
-with RANDSTRUCT fail on both tables:
+Hi,
 
-  drivers/gpu/drm/msm/msm_iommu.c:228:2: error: a randomized struct can only be initialized with a designated initializer
-  drivers/gpu/drm/msm/msm_iommu.c:762:2: error: a randomized struct can only be initialized with a designated initializer
+On 17-Oct-26 15:29, Edvinas Šulcas wrote:
+> Hi,
+> 
+> I can confirm this on a second CVS machine, and I think the data
+> supports what Jimmy wrote about CVS and Sakari's suggestion to deal
+> with it on the CVS side.
+> 
+> Machine: Dell XPS 14 DA14260 (Panther Lake), OV08X40 (OVTI08F4) behind
+> the CVS chip (ACPI INTC10E1, USB 06cb:0701), 2 data lanes. Ubuntu
+> 7.0.0-38-generic with the in-tree intel_ipu7 and ov08x40 (the latter
+> built out of tree from v7.0 for the tests), intel_cvs from
+> intel/vision-drivers at 845d6f8.
+> 
+> - 1928x1088 (2 lanes, 749 MHz link frequency): the kernel logs "error
+>   group 3 code 18 details [0 0]" about twice per frame, which is
+>   INSYS_MSG_ERR_CAPTURE_HW_ERR_BAD_FRAME_DIM as Pierre found. A raw
+>   dump with libcamera's raw stream (stride 3904 bytes) has data only in
+>   line 0 (samples 42-90); the other 1087 lines are entirely 0xffff.
+>   Pierre saw the first and the last line; my buffer has 1088 lines, so
+>   a 1089th line would not fit. In the 3856x2176 mode all 2176 lines
+>   carry data and there are no errors.
+> 
+> - It does not depend on the extra registers of the binned list. That
+>   list writes about 110 registers the 3856x2176 list never touches
+>   (0x3a1a-0x3b06, 0x4911-0x497f, 0x49e0-0x49f1) and differs in 0x4501,
+>   0x4542, 0x3894 and 0x5000/0x5001. With a debug parameter that drops
+>   each group alone, all of them, and with 0x4501/0x4542 forced to the
+>   full-mode values, 20 captured frames at 1280x720 gave the same number
+>   of errors (43 or 44) in every case. That fits Jimmy's description
+>   that CVS only handles 1928x1088 as sHDR while the driver programs it
+>   as linear: changing details of the linear programming does not help.
+> 
+> - It is not CPU frequency either (all CPUs at 4.3 GHz instead of
+>   400 MHz while capturing, the idea from libcamera issue #328): same
+>   errors.
+> 
+> - Pierre's patches 1/2 and 2/2 applied to ov08x40.c from v7.0 (2/2 with
+>   fuzz 1) work here: 640x480, 1280x720, 1920x1080 and 3840x2160 all run
+>   at 28.6 fps with zero ISYS errors, and libcamera no longer complains
+>   about the missing crop rectangles. I have been using it in video
+>   calls. For patch 2/2 as posted:
+> 
+>   Tested-by: Edvinas Šulcas <edvinas.sulcas@gmail.com>
+> 
+> Oleg's report that the mode streams fine on a Yoga Slim 7x without a
+> vision chip in between points the same way: the mode itself works, it
+> is the combination with CVS that does not. Hiding it unconditionally
+> would take a working mode away from boards without CVS. So I think the
+> better place is on the CVS side, as Sakari suggested: either only make
+> the mode unavailable when the sensor is behind CVS (for example the
+> CVS driver restricting the sizes a sensor may use), or program the
+> sHDR variant of 1928x1088 for that case, which I cannot do without
+> documentation of the sensor's sHDR setup. Until one of these exists,
+> 2/2 is a fine workaround for the affected machines.
+> 
+> I can test patches or run experiments on this machine, for example
+> logging the ISYS CSI-2 frame/line counts with dyndbg, or trying a
+> larger minimum size from the CVS driver. I can also send the lsusb
+> output if useful.
 
-allmodconfig selects RANDSTRUCT_FULL when the compiler supports it and
-no Rust toolchain is available, so KernelCI's allmodconfig builds
-fail too.
+So it looks like this is not going anywhere (wrt finding a solution
+for this) and in the mean time more and more x86 laptop users are
+being bitten by this, see .e.g:
 
-Use designated initializers.
+https://bugzilla.redhat.com/show_bug.cgi?id=2415297
 
-Fixes: aa20cf2a2960 ("drm/msm: Extract out map/unmap helpers")
-Fixes: 1600c10eeda0 ("drm/msm: Convert iommu map/unmap to helpers")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261130033851.XvzzLGV5-lkp@intel.com/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Built drivers/gpu/drm/msm/msm_iommu.o with clang 21, x86_64 allmodconfig and
-CONFIG_RANDSTRUCT_FULL=y on top of msm-next: fails before, builds after.
+At this point I think it would be best to disable the non max-resolution
+modes but on x86_64 only.
 
- drivers/gpu/drm/msm/msm_iommu.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+So basically wrap the lower-res/binned modes in a:
 
-diff --git a/drivers/gpu/drm/msm/msm_iommu.c b/drivers/gpu/drm/msm/msm_iommu.c
-index cc0856d4817d7..55655f25a1c75 100644
---- a/drivers/gpu/drm/msm/msm_iommu.c
-+++ b/drivers/gpu/drm/msm/msm_iommu.c
-@@ -225,7 +225,9 @@ __flush_pgtable(void *arg)
- }
- 
- static const struct map_ops pgtable_ops = {
--	__unmap_pgtable, __map_pgtable, __flush_pgtable
-+	.unmap = __unmap_pgtable,
-+	.map = __map_pgtable,
-+	.flush = __flush_pgtable,
- };
- 
- static int msm_iommu_pagetable_unmap(struct msm_mmu *mmu, u64 iova, size_t size)
-@@ -759,7 +761,9 @@ __flush_iommu(void *arg)
- }
- 
- static const struct map_ops iommu_ops = {
--	__unmap_iommu, __map_iommu, __flush_iommu
-+	.unmap = __unmap_iommu,
-+	.map = __map_iommu,
-+	.flush = __flush_iommu,
- };
- 
- static int msm_iommu_map(struct msm_mmu *mmu, uint64_t iova,
+#ifndef CONFIG_X86
+#endif
 
-base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
--- 
-2.53.0
+pair with a short comment explaining te problem + a link to this kernel
+thread.
+
+This then would need to be done with both the hi556 and ov08x40 drivers,
+since there are bug reports for both not working when a binned mode is
+selected on some x86_64 devices.
+
+Doing this might cause problems for the out of tree proprietary IPU6 psys
+support, but with that being out of tree I consider that not a problem,
+while the current status quo is hurting mainline kernel users.
+
+Sakari would wrapping #ifndef CONFIG_X86 .. #endif around the trouble-
+some modes be an acceptable solution to you ?
+
+Regards,
+
+Hans
+
 
