@@ -1,59 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043176;
-	b=A9pC3kue9bXqBO9sCEI7jCkwFY1JBsJhX5n54ppDrWBTYDDmtwiACgY2hLEcD5Hm/3pG
-	 hH2/aVHVCDLq/sqSNLeiLe4JjURI1BNfI7dGsi3P30PQ3ZpYCtzxFva6J8k17ptPJsGby
-	 pJL/mhPylUCGFZPR3yNqn1PT2v7CTyWjpeDuUxzb1JhMyKnfdvbZMef6V/TOHr3SIyM3W
-	 zLW3Ainb7KgUFcI8cUr2WE5GbGiDe0jZCoyPVhXl4CTSUby6fV+6KSKwCAY04mQp6y/iW
-	 zXo4lZUuBDt9P53uDQHe9JUqU6RLsqRZ1R3yrd5d3gDBFW8gKHzx9iPrpGUJtOGfRJQ==
+	t=1796043182;
+	b=aEBbdSGdx9pTlMxLZbIgnPl9IZqFE1LY7nTiUv0gfmMaPv68Pn/MjXgmARL+mYO1SjjL
+	 50Z2KqaNHA9QJdEBiGWLgDajRipFDKXiMYHga09zgYbK0yZnndQ3JzLvpzG4/A/1I00w7
+	 XvH/YoT+2kRKT6rxwPmbiG/qHf7jeBFI+On+q66vEM+HUwSIUqcl6wIqYSs4m+7UTjEpU
+	 u3rbDNBdSTw4HWkmasvjc2JWTc1jUVoOch8s+xrj14lWFEIYxlmWyifZJ7MmZm8Gt16Cn
+	 XZu917T2hNUPX1x1efvBTz9eWHvlkKZ44+Gn6X0umPOx7yHzTPCOSAdkc442wf1VZhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043176;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dPm0SCIqFNboUbsOL2HpisAyjDbaSudhpqBpvz2pIvo=;
-	b=w5W2BrVjThwyP/aeukBCYDO0nFqTBW3Bf8nAtJGqGibsEtSbbx0fPMPyQU4/vSnHsZ2P
-	 rRkKr0ZKLkdNWkyXwe1Vluz3eMPUv+lc249tJms8/NAx0PpupuzuCErMeiBIEZGCBQT3m
-	 rd0V1rQPZef39SCr17CFs46tuY24AfnU9LFWRfLbmDZ8LnYz+DLqehjvkncazYF7BofC2
-	 GO/gLNGv9zaejBjWLhXw/V2aC1JDY8xejZ7arTxelGiBmqiUk2FrMMnX1fPAOc1eaamfp
-	 44zfh41Ju3Is/kql60XmAyGePqWbKzOXRXhks5FvhW+Egi/NXCIHEqJOZ3sIVNhiEbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043182;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=T14FI+7B64anMpks0k4cwWP7zUuPC/XIA4FexCx9a4Y=;
+	b=NfMk9IN++HCBFLg7dIDLPUovDjAASfAdK9zpd+a6ptHK+Ojfm2Q2CLxa0zN5HsZTLVrS
+	 8uhQRVl8kh2v2RGVk/8Gx+X8ztXaHfRkqaxszLGqPSXSUMH9aUwOcnffvRPkIvmbnQyCV
+	 hfsm1WeJvpN6h5cpoYNBVMsjUt1xTY9FxDAt4sI2bP4yDPhlCkvYDQUrdJTxdxAM2/EWj
+	 k/ez3yULvb1mpXHdf1I7fMomeHS0QufcPcklAdysgIhJUnSE+gajQYRFwxAsFWnDBkAA1
+	 p9tIaFfS6lyKeQp5NfNdPra5YiAr4XeaM/sGJ8ce7bmf1N48r4IHnpz1/TPT42CQJVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="c/HJts55";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918FB606A31C;
-	Mon, 30 Nov 2026 12:52:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 918FB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c/HJts55
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dP
-	m0SCIqFNboUbsOL2HpisAyjDbaSudhpqBpvz2pIvo=; b=c/HJts55ClLTNQ2Ltv
-	64vaknLPh/tSOJc00o7zjrmRx1gOhiNEUjsWm1oIEGbkzi4lOhYp8pmOE1DafDef
-	DCgHKbIvx2WJktftBQLTqcC0n8hHAtHrFqfybSTHyEs3HRIhSHiB4o9m7juagv5E
-	UrbueD05wDvaEySZ59ztTmGG0=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDXn0qHcQ1r07CvJA--.49811S2;
-	Mon, 30 Nov 2026 20:52:24 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: trannamatk@gmail.com
-Cc: lee@kernel.org,
-	pavel@kernel.org,
-	griffin@kroah.com,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] leds: lp5860: select REGMAP_SPI for the SPI interface
-Date: Mon, 30 Nov 2026 20:52:21 +0800
-Message-ID: <20261130125221.76259-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C78C606A683;
+	Mon, 30 Nov 2026 12:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C78C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id DAECC68AFE; Mon, 30 Nov 2026 13:52:56 +0100 (CET)
+Date: Mon, 30 Nov 2026 13:52:56 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Zizhi Wo <wozizhi@huaweicloud.com>
+Cc: cem@kernel.org, dgc@kernel.org, djwong@kernel.org, hch@lst.de,
+	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	yangerkun@huawei.com, chengzhihao1@huawei.com, wozizhi@huawei.com
+Subject: Re: [PATCH V2] xfs: remove duplicated lines
+Message-ID: <20261130125256.GA27971@lst.de>
+References: <20261126135947.2820748-1-wozizhi@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,45 +48,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDXn0qHcQ1r07CvJA--.49811S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xw15uFy3Kr1rZF4rXw47Jwb_yoWkuFbE9a
-	y8Zr17JF4ku39rAr15ZFs2vr92kws5XFyUJa1qqa4fX347uF1Sqrs09FnYvr1UGa17XFn8
-	Wr4SkF18Cr47JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_NVgDUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QicZWsNcYjpaQAA3D
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126135947.2820748-1-wozizhi@huaweicloud.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-leds-lp5860-spi.c initializes an SPI regmap using
-devm_regmap_init_spi(), but LEDS_LP5860_SPI does not select
-REGMAP_SPI. The driver can therefore be enabled without the required
-register-transport implementation and fail to build.
+On Thu, Nov 26, 2026 at 09:59:47PM +0800, Zizhi Wo wrote:
+> From: Zizhi Wo <wozizhi@huawei.com>
+> 
+> Remove duplicated lines:
+> - xfs_ondisk.h checks the size of struct xfs_attrlist twice.
+> - xfs_rtgroup.h declares xfs_rtginode_irele() twice.
 
-Select REGMAP_SPI so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+These look entirely unrelated, why combine them into a patch?
 
-The issue was found by our static-analysis tool and manually reviewed.
+> Fixes: 650b774cf944 ("xfs: add static size checks for ioctl UABI")
+> Fixes: 6b08901a6e8f ("xfs: add realtime reverse map inode to metadata directory")
 
-Fixes: f0a66563aa2d ("leds: Add support for TI LP5860 LED driver chip")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
-
- drivers/leds/rgb/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/leds/rgb/Kconfig b/drivers/leds/rgb/Kconfig
-index 6e9ab5f..5e72efc 100644
---- a/drivers/leds/rgb/Kconfig
-+++ b/drivers/leds/rgb/Kconfig
-@@ -58,6 +58,7 @@ config LEDS_LP5860_SPI
- 	depends on SPI
- 	depends on OF
- 	select LEDS_LP5860_CORE
-+	select REGMAP_SPI
- 	help
- 	  If you say yes here you get support for the Texas Instruments
- 	  LP5860 LED driver for SPI bus connections.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+and no, removing dead lines is not a fix in the Fixes: tag sense.
 
