@@ -1,91 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016361;
-	b=EyNFbDO8C9JK0BxuZrVsc6u/tSf/2JJnYD+9rMwennL73kCdyrIq/R7LtcGCJCbITfyX
-	 ndzGW3e3pQ4SBgWrSRAMEf2YxYVIf4ez8I6lC/SmSgoTk+wNHF8dznyJYeaEZaAEfHz0x
-	 GoV6N0ENfXaKbaKfJGO/huqIxlMxMQMGPz+RuPen679KPm12a6wHMEOqMdQsa4NNL///c
-	 OQkaQTVMV9at2dISGVrC/Iu5trVkdGBfRCTTSsUo2LyK+b7/uXGcauiIvwzK3oSN59Kei
-	 Q2ZSKdlNKFj1AvT/E/E2sdD0JLZKU3CEZ4YPfghqvjZ9FuiO4w3ba6er9bsdnLQyA2w==
+	t=1796016488;
+	b=lWIW6zSWpr/T6I3/kjZ6GsAh5guTFq6ANGAKKFJbMTogAz9NKLNjdzOB3Kf008XNKyfN
+	 NCK67WXIs6xnWukPxLu4ucU8EjijoAFYnSwf8q1s+wDCl7a2K/sQllE9QSswF0Ed3cVPx
+	 cCq+SpBnQtV7BkwJocpmpBeu0omo5piMknDr+TocMbOQa/9b5B+cZY7EiNdrR++VVwx20
+	 ssMzieqoS9oeMonvx+EirPocsep4S5MWk5WJRZDTmbU9pEbINhOYe3NMdiek5/Qt+0u0e
+	 +CjstZcce8hZ67R+OzJ1s5y/keT3wX4hx2MHlBxN5zRIbt3spIExdsRxb7jG2nZ1S/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
-	b=0AahQzhP4xhHbSbPPTV6QLQd2EyuKa+lPbeNFyw6RS1vkXfHDMIvLdgD+o39ZpcfZPfm
-	 EEYMDpsmHHyTogiFpOHYelIMocndPA6k5ELxqnfwmqYpuuIuevI6nOtFtLIEieMFQ2CYQ
-	 CjH+X/k5e2mWVQWBMOVHHAXk1qBEuWV+itlaLzkzficN2bIUU8mIf1rJBbBh5hpNwRbSX
-	 aLtinNIbh7jQrIqBWoU4a+7k4o/gP0Jn5GZwPF/FHCtQLTsMJDLqbSxYfnpWt1M+ZZNZr
-	 S6jxdkUkdtD6kiLXgWvNTBveN5C7FUD5/N5qqB9LlY5m71WkwSynpTNHNuhqrZCumFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016488;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
+	b=xehQQFfumFLvblJVLmf3eRHd5xB3CgkQ8pvuPD8YTm5bInCxE7FdBQNcoYclIxKMK1qO
+	 w0KNTQck8dJ4LY6deKZlbtlOM5rrBcFofBzi9OfwCEp+1JfJzBkJDsvfs4GOtKn06T9k1
+	 0vjmcmnyNUGe+/yu3YpJG7u2RnaKrXBREZwWXBSZ9SS5zvBZpgOia46MAMZxc0C10dCx+
+	 vgAXLst98P/xPAxIMsMKlFpJKkPRbKmd9WpoPTlA8TGnRlSHphyatVfjpplnTEtPLMdvM
+	 HniZc5cRrZtoaSwjqL79mQ/a1klUEoVrSBw7SDLpDebvFyAXShBVcp2WjAZEf1GJ3YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qW/YNL32";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D86606A338;
-	Mon, 30 Nov 2026 05:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D86606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C639A606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C639A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 2221745861;
-	Mon, 30 Nov 2026 16:25:53 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016353;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
-	b=n+BohfTryMwWYx8pwFeg8SHzdvYyrzfg4G4ph9c2+KzhOxwo5VedufmybulZIMo9Emjbx9
-	4zCxlzh0JVpnAK0W7GgNcFkpYs+zE1DWbZb7C88U7/tVC2F9OHQ/BvLahWo7LLaPKpCB+z
-	wKuKE/7e180DW8ZdAREB2MGgkQpF4dutWJENQ8T1p96xQONaqy9xr5l/FXz64aKn/DWHyC
-	gyd3ickvymcEk263mxYPMNIxlpjj1xYELToVOaqX24EK0P+ipR7hlTa7DlSjGAlXawE3qD
-	/4JTvB9+3y5qecfFC5Fj/hlfV1ykCdkPUAe0ABpKVy+z2nqRdmkCJOrz7Mdehg==
-X-GPT-Reason: This email is classified as legitimate personal/professional
-	correspondence. The sender identity (alastair@d-silva.org) perfectly
-	matches the intended mailbox (alastair@d-silva.org), and the content
-	describes a specific technical patch for hardware drivers (arm64/allwinner).
-	There are no indicators of phishing, no suspicious links, no urgency
-	or fear tactics, and the "Signed-off-by" line confirms a standard
-	developer workflow for open-source software.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 9/9] arm64: dts: allwinner: cubie-a7z: Enable PCIe
-Date: Mon, 30 Nov 2026 16:24:50 +1100
-Message-ID: <20261130052450.177136-10-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
-References: <20261130052450.177136-1-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qW/YNL32
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso6564187a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:28:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796016487; x=1796621287; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
+        b=qW/YNL32FYG2CLTGIkDf9+8fDgmZkjA5//1lfpmhsLKuWP+BQ7ccEy7g2icW3/u7Bs
+         HB3axj/8F8F+Nmmcv1X8gOu4Hb1PHvlgS1CK9baAmQnIhg+VECHeY1duX4Ys+6QwSTdS
+         jMAl0SdfK9dPw7aTGusQtoBkIhy//qEwvOnWfDjnHSvL6ikDKkPlpIGWQLw54u6gV4kf
+         SKtxHprkcY66ovyE9C1VaTN5IvlFHCIQl1S1cLfU3VJcqCWE6QMXsvys336o3nQYvNaB
+         AD5Z50GezjxV2WpK0k9bhibPvLm8Fe8LVz1D0+Symd6fbiKW3p9MLCsV1P6Seu0SbuVm
+         iPPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796016487; x=1796621287;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
+        b=zf4U89nQak3AjQxOpPeq2WWZqcjn5m+DscBA5VDU3hsXjFNAinaT6aPTH/eztMWG1w
+         WlBYGiP7/AGZ3T5Wz8wxB3bq5dwgi6U9SgL1EirQV/kPEhFDdyI2bYNKz3SdG9uFFZMX
+         qnXIvhUsZ5CXmb9/3dMj7TZBdz3IUkn1nbdq+NHGGnrI5mCYJ6E+r/J1ABpa/7ULWTs1
+         RtKGFv1YHYTQgDK569MVNAP8Befj01fG+d24fzYAF4n85DK6T5a9vyt3rdwQoElHsDjD
+         5Vmgs2vNii36JmFG8eMnBketLeiejo7GPNtJqA2b7ZM9AUYvy1oJdJ+jeLYGQSqKA62X
+         wBAA==
+X-Forwarded-Encrypted: i=1; AL+hErGd60/kL5SN+cx4ySFtdlbRKgPv181ixdaU9hM93TBoZiAHfy6DZf0xwz/aG4Tz7hkwa4+LhEPsybkaJNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+EhJ9eRZt95ZtmE6NnU0KCZ6XHu5Y6QFYThQBAs2EWwGY9Mfyh
+	aKsxYhhz98M23Oor1LsmQ0kPH7ZWbiM8wrepHXFuMKt7yar0EqcknMkg
+X-Gm-Gg: AZFdTZf9nvNBBFy3FtUTxm6s5BrBESw9ZPzRtejx7QNTcuKEEEaWaB+eqiXeArJA1Gy
+	Dj4VakZyBv3LD0rSDyuAAXN/GWfDtzLKsj8NsSGZMrWO9XiVQiEfLgEUqC3u0KiGhElJmKtZF7Z
+	Ac0ev//G9LJBuhMxO7Fvdme+KmW3CBfmvMnwGiYPaNNofNEwYpH4AdCaLl8jye144zH0fhu8vYk
+	nbNEc/O4LFv1eLgTv81y4Q5zVHP2VnK7A4feVhlowmiK+lVtAeATFzA70VHRlvPeowbzfH1PTHb
+	ARqQXJH+sZXbh5x/Tu2p/Rno8fESkVxuib+U101mKwJnHUjPj4L5slG47VDRRSldAhPeJHzi/eU
+	wiYX58nHlRjvf+1mRbD0j6ar8P076lxX2rshlFkefP5m+lj9xD17yRYC8T16lhMdd5I/brRwsn6
+	N8pdiXeaQ+NG4ugc0x1cx7S9Mu4ikec8mYDNH0ddRJz6QuAfgTHeoA0w1pDPfFP9RBATaIo0T90
+	Fl+GoJPKyA7CnljEQ7LeRNA68ym3Ggfg0w1ej+t2/xYgqb9oBrjnVQulCXOIOHF08WTUngTDHHS
+	vQDh+IMvjOEY5C4rnuPBRr1/dkrvMAA/fCmcL7QbDjXWAP8JM9+CwH33K7BAeYyIDaDHl8vz5xC
+	OHGor1aYEB+gr9Gfgehom8RiYamK047hacyA=
+X-Received: by 2002:a17:90b:4e83:b0:3b3:ff70:4d06 with SMTP id 98e67ed59e1d1-3b41c9b324emr31183123a91.16.1796016486889;
+        Sun, 29 Nov 2026 21:28:06 -0800 (PST)
+Received: from localhost ([153.61.198.255])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7087888a91.14.2026.11.29.21.28.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 21:28:06 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 05:28:06 +0000
+Message-Id: <DN8APJC61A66.1KO9ZDY5IPHWL@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Stanislav Fomichev" <sdf@fomichev.me>, "Willem
+ de Bruijn" <willemb@google.com>, "Chris Mason" <mason@kernel.org>,
+ <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf] bpf: Handle unset mac_header in
+ bpf_skb_adjust_room() and bpf_skb_change_proto()
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Hu Xinyao" <huxinyao@kylinsec.com.cn>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>
+In-Reply-To: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
+References: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,65 +106,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Enable the Cadence Combo PHY and PCIe Root Complex for the 16-pin FPC
-PCIe connector on the Radxa Cubie A7Z.
+On Sun, Nov 29, 2026 at 09:00 PM Hu Xinyao <huxinyao@kylinsec.com.cn> wrote:
+> On L3 interfaces such as IFF_TUN and wireguard, ingress packets enter TC
+> BPF programs with skb->mac_header unset (~0U) and skb->data at the
+> network header.
 
-Use CLDO5 for the 1.8V PHY supply, PD20 for PCIe power enable, and PD22
-for PERST# per the v1.10, v1.11, and v2.00 schematics.
+No. Both drivers call skb_reset_mac_header() before the skb gets to tc:
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+  driver     where
+  ---------  ------------------------------------------------
+  tun        __virtio_net_hdr_to_skb(), from tun_get_user()
+  wireguard  wg_reset_packet(), from wg_packet_rx_poll()
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..48c09a00d126 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -60,6 +60,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
- 
-+	reg_vcc3v3_pcie: regulator-vcc3v3-pcie {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3-pcie";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
-+
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +80,11 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
- };
- 
-+&combophy1 {
-+	phy-supply = <&reg_cldo5>;
-+	status = "okay";
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -117,6 +132,12 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&pcie {
-+	reset-gpios = <&pio 3 22 GPIO_ACTIVE_LOW>; /* PD22 */
-+	vpcie3v3-supply = <&reg_vcc3v3_pcie>;
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
--- 
-2.53.0
+skb->data is at the network header at that point.
+So skb_mac_header_len() returns 0 and both helpers work.
 
+> Found during a GLM-5.4-assisted code audit and verified manually against
+> mainline; compile-tested only (not triggered at runtime).
+
+It cannot be triggered on tun or wireguard.
+Pls don't send fixes for bugs that you didn't reproduce.
+
+pw-bot: cr
