@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058888;
-	b=bZzakwWxECt5oLUGjP3kmgrWZQpgHk4RLd8U0A0iOVWd62xgs6pJJ/kNStFQKynBKDdK
-	 DwkvGtfj9ZVJh5lOb4sBhD7FtptCPpld2XrNVR6sBXQhTrqBHwIWu5GV2UeSmCH+FWST7
-	 FSxagzwF1Pz7GVlpibudb2MLT0ANY2abhEao07EC2rJHl16IL6Aar6IUXGkuW6kdGSyFm
-	 bzKShjfPBD8jm9O7xjoRVSqcw1cCVTRv2u62nOwZZiyopliQRplBp6fPh3rbdkatoXC6r
-	 3DHXusIbhl7oChRznVh32P6Ur2zIsRMMkIMLjBpV8Mv/hukasIXnVKi1GdwZ6QxI78A==
+	t=1796058904;
+	b=gPgAvwTnWvy1GXTmkSZqGHf4JzGA465LFWstmQspOboWXcigWBlfQLK02iLgrG0i7HvI
+	 RxKNdfeeM/KyxkgmlWy2DC+hxgKFLPYqFPmLHPWXvSefwuuYsl3t5puii+fG4vZWDrlIR
+	 LQqE/7F/U7LvZvHky8scCsAXoGz7KelFs6iU/AcXVLE8b8S71mVOaYypVWJgiFx8LoNao
+	 ni89ZMXR959t173z6qGI3PrphuJR9Q4Lc0LNcMptBdTeycGL+XdYyu0HtJzbExWZ2Nz/o
+	 tlTF//bC+ShFVfv3X+1EUPPvmaWjsenK4nYzUJHxpAxiQaPCdAyk5NNRYpM8z/uqCFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058888;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058904;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=uxpN9dN6fgEBA2lGDRfKXTz239yQHWTFrTfP8sWmr+0=;
-	b=Rbh+S+L3f1Px8TFaWUELIAI+Yf4VGJO7q/A/mlltSwC8Dt6hckzNsPFtdgpa4ed7GgcW
-	 NqOEOVAAM7N9vHJvGwekMzzukwzot7xE/eLYRCgr8/4axLMjf+OSFS4ANLpwSSq/8Yrt8
-	 ni8uDNnEoqCVqJ6Bqdw3qVLDD4EyBnMbdUJCbE3qUulmdQkmXPkDVWHghqB63kLDWAo7y
-	 6zerrtlJrq8mex4ln8q/dfAgh6HTF4FY5Sr/xYp7E3aBIQilnvTUT8u7pyPhEb2grNcYc
-	 +pH/GDOiiUQdn9K/gkYGVV/CsoXuUukzz8iZ6zIFjMwxPJx+g+eC2lGjqUjWIMhs7Uw==
+	bh=qwHQ8bkH2QqAxe9B0Aa5TIr4g1cW1tb30AKIESwmpwo=;
+	b=FDT/qaZRJwyRyuIzApQdC5mfg8Nr+L0zH65AXIAhk/RxTlVsZJ7Gr2VROu1b/N7hBTc9
+	 Qk3Wj4tWS1uvCNe1C7/y9j/Nc6HC4w2rvWk30FABHM0IwJLMa6g+r+FKAFRMp9yivMXW6
+	 cD3hvbCDt9DP0XTHpA3pqzw6NxIpj87E6P7p8YBmrwdGOwAuOqZtJBkVQ7B3fEpWvEFVv
+	 kSk1/nMN5QRKpo4fYhS3RvutAiNV6BW7P9nzuitQyZLbM6AskkxoA9aVpt49lexLaBCU7
+	 FtEfQUVIJwAs3w6ej3K8oM6KmQhjwBz1Vy678QXOp9xGB5L2W13SGpj/iK6fevYcc6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHaPkf5X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TG9bD1RJ;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C992606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE115606A32C;
+	Mon, 30 Nov 2026 17:15:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE115606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHaPkf5X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C2F1F000C1
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:14:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796058887;
-	bh=uxpN9dN6fgEBA2lGDRfKXTz239yQHWTFrTfP8sWmr+0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=AHaPkf5XLZ5zCXt1ILwWfG3929MuU67TquXoYEVFN7Y0R8PhVKDGAfYm2Vby5SGD0
-	 ufvBAIH7fJEE2Dw9mjQaiiJfzZDU4UJ7SmUEivbjaTwKgy5AYwb64mQXkk7CbNFIOn
-	 YSXYvTlPotgf3PLWIyS+YyPZAiFbtVK9UfLgw9KtVm2BqTcDyYPpoOhpm+Yt4MTulz
-	 NO+lYVHfjhj1WF+Z2IvSilihd402WL2Vuae9k0kGO+OCWtss+6aRKv/LFRR1G2iL4Q
-	 cV/HPI1DoIZC4hJ6NrnXlAwnbE2HS1ECEMezujWOiBqI5YnU7JseHV2dYdXsX1Vh1Z
-	 wCnn+xDkdHRoQ==
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949589c1495so973210485a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:14:47 -0800 (PST)
-X-Gm-Message-State: APuU4Z8MlH+ZbsenAFl4OgR5RUtpl7ESvbJysss3KLyQX2RlCYQITtMS
-	NGFpdP9QC0fdyfm6l0eBXnyfRuRSnXQtQNAhm6IaRTH1+j6Z9P0C33YReUa59W191f/58so6yIz
-	+IBigY+Dar5b3RX1QsoXMUGmKT4JmeF0=
-X-Received: by 2002:a05:620a:4046:b0:949:6476:91df with SMTP id
- af79cd13be357-949ba9b395bmr6635904885a.27.1796058886918; Mon, 30 Nov 2026
- 09:14:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TG9bD1RJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=qwHQ8bkH2QqAxe9B0Aa5TIr4g1cW1tb30AKIESwmpwo=; b=TG9bD1RJLoOLsv6b0Iymg0UGbH
+	k1Q9fina4EwDOLrZ5QJbaGbRaJ5qeMTIoHvzJ6LmvvmB/5FFC5jzL6V/eD4SVMwtg4InSXUna0UXX
+	NKwMfHffqLvYZH3V4Ue34w6pcuO/PbtsGljra4/wP3LY66keRkasJA10u3C2Eq+yzHRp3FeQK3DXO
+	Hm/DWkLI0PrCC3G62v7jTMFoeRur7VNc4ywP/KT4nc03k4jfc/BkNANXaNJKS2wrIIbW3qQsGvKf/
+	z3PmdsYLvCItQ6hEUm5BmmFjE7gsepbVaQ87936Q/Y32VoNQoCMHxD3wF99sPV6M3PthUEoFpOA9s
+	LpHHR3hw==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY4xx-00000005Myf-0KJw;
+	Mon, 30 Nov 2026 17:15:01 +0000
+Message-ID: <7511c1e9-a8fe-464a-b041-c98426838d5c@infradead.org>
+Date: Mon, 30 Nov 2026 09:15:00 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,70 +58,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023011049.1164625-1-song@kernel.org> <20261023011049.1164625-8-song@kernel.org>
- <20261023093256.20d3e300@gandalf.local.home> <CAPhsuW78w86tV3gwRWQMOdWUK7Rcc8dSsp==XypKdB5BMP6QiQ@mail.gmail.com>
- <20261028210844.105c431f@fedora> <CAPhsuW54Tco1Y_khWHeomq_ZTxvDoHFuX77w9cqojuXCrhGKWg@mail.gmail.com>
- <20261029134721.66bb584c@gandalf.local.home> <CAPhsuW5t2OqERqVm5LDCGDjae17LNpijqRgB3mbi8Mmv41P2RQ@mail.gmail.com>
- <20261116103450.4575d61b@gandalf.local.home>
-In-Reply-To: <20261116103450.4575d61b@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Mon, 30 Nov 2026 09:14:34 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qtIM20F1yuFDIRYD9XdsPGotFXLkI2uYgdbQMzA-VnGlo3-8pb4B4xOi4
-Message-ID: <CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
-Subject: Re: [PATCH v2 07/16] tracepoint: Mark __do_trace_##name() notrace
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	live-patching@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hi Steven,
-
-On Mon, Nov 16, 2026 at 7:35=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org=
-> wrote:
->
-> On Fri, 13 Nov 2026 12:33:28 -0800
-> Song Liu <song@kernel.org> wrote:
->
-> > Hi Steven,
-> >
-> > On Thu, Oct 29, 2026 at 10:47=E2=80=AFAM Steven Rostedt <rostedt@goodmi=
-s.org> wrote:
-> > >
-> > [...]
-> > > >
-> > > > I think this should go through the ftrace tree. It has very little =
-to do with
-> > > > BPF. We discovered the need for this change when building live patc=
-hes.
-> > > >
-> > > > Regarding ACKs, it is a bit tricky. For the code we touched in this=
- set,
-> > > > there is actually no behavior change at all. OTOH, the real change
-> > > > happens to "inline"s that we didn't touch in this set. If such a fu=
-nction
-> > > > was left out-of-line by the compiler, it was not traceable before, =
-but is
-> > > > traceable after this set. How should we approach this? Maybe we can
-> > > > just ask ACKs from the maintainers of all the code touched here.
-> > > >
-> > >
-> > > OK, I'll just add it to Linux next around -rc2 then.
-> >
-> > I haven't seen this set in linux-next yet. I guess we would like to que=
-ue it
-> > up soon so it gets enough pre-upstream testing?
->
-> Sorry, I've been traveling. I'm trying hard to catch up on all my patches=
- this week.
-
-I just noticed that this set was not included in the for-next patchset [1].
-Did we miss this patchset?
-
-Thanks,
-Song
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs and
+ a cover letter
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>,
+ Borislav Petkov <bp@alien8.de>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Mark Brown <broonie@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
+ Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+ Jonathan Cameron <jic23@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Theodore Ts'o <tytso@mit.edu>, Security Officers <security@kernel.org>,
+ workflows@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+References: <20261127143124.1039470-1-sashal@kernel.org>
+ <awmU4L01OH9kWEVv@gremlin> <20261127153902.1320179-1-sashal@kernel.org>
+ <awmrvCPm6ZI7Yd7_@gremlin> <20261127165951.1741013-1-sashal@kernel.org>
+ <aw1q05t0GOw_v9kt@gremlin> <aw2Kb9LzRwYzTn4N@laps>
+ <20261130145245.GC31440@unreal> <aw2OIXylx-udNiyl@gremlin>
+ <20261130150418.GD31440@unreal> <aw2WsBotfSWlrkvd@gremlin>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <aw2WsBotfSWlrkvd@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
-[1] https://lore.kernel.org/lkml/20261126162423.442922469@kernel.org/
+
+On 11/30/26 7:32 AM, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Nov 30, 2026 at 05:04:18PM +0200, Leon Romanovsky wrote:
+>> On Mon, Nov 30, 2026 at 02:55:31PM +0000, Lorenzo Stoakes (ARM) wrote:
+>>> On Mon, Nov 30, 2026 at 04:52:45PM +0200, Leon Romanovsky wrote:
+>>>> On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
+>>>>> On Mon, Nov 30, 2026 at 12:40:31PM +0000, Lorenzo Stoakes (ARM) wrote:
+>>>>>> (Sigh, I guess I got dragged back into this... maybe I'll regret it :)
+>>>>
+>>>> <...>
+>>>>
+>>>>>> You're adding more work by doing that, also where we want cover letters for >1
+>>>>>> patch, you're now making the _key_ means of getting a gist of the series
+>>>>>> actively worse.
+>>>>>>
+>>>>>> So again, please, don't do that.
+>>>>>
+>>>>> Cool, if there's a strong objection to the cover letter approach, let's figure
+>>>>> out some other way to make it better.
+>>>>
+>>>> Somehow, we survived the pre-AI era without long cover letters for
+>>>> individual patches or even entire series. I wonder why that should
+>>>> be different in the AI era.
+>>>>
+>>>> I think we can all agree on the following:
+>>>> 1. Less text is better.
+>>>> 2. No to AI prose, but yes to a function ladder.
+>>>> 3. Don't hide basic information.
+
+ack this.
+
+>>>> Even these three items will significantly improve our lives. We can tailor
+>>>> additional guidelines later.
+>>>
+>>> It's funny that you are the cited counter-example
+>>
+>> It is probably my fault, I tried to ride on Sasha's work in this area to
+>> solve my issues (item 3). He tried to help me.
+> 
+> I completely get that need, and I agree if there's a way we could improve this
+> I'm all for it.
+> 
+> But I'd prefer this stuff in the commit message, and separate.
+> 
+> This patch is conflating a number of things all at once, and I don't think
+> succinctness and correctness need to be distinct things.
+
+s/don't/do/ ?
+
+since earlier you said:
+I think the correctness bit and the succinctness bit should be separate patches
+also.
+
+
+> As you say this has been the requirement for all of the kernel's recent history.
+> 
+> --
+> Cheers, Lorenzo
+> 
+
+-- 
+~Randy
+
