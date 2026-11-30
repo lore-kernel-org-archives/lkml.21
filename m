@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036695;
-	b=nOnWwErFlxhhE6BPNQTNElSxCzK7EH507NQ4laQzYzRHC2kd/VIn8hHqmYs0PEt4hNSE
-	 mTkzdoVVaJaCSTK+MwuFI8rWYKlkN9f/hkHYnxmZJSa2mDFgx2bQTfGLzlgvl0mQm2BiD
-	 ZQeJO3CUpCq++wCcehmO09dGD3VhIwVpi5Cz3EYY6BOt+agzWcKsbu1WwIsrxt4o5mSrU
-	 L/ryXwKdv37LOSKJp+7/DduqPGxZ0hvh0ogYRIcPQbBGNUl6U1vegwmpJDwmRydGxfi96
-	 lHEskkK2lafPfbJ1MduEF8/xuPL3/BtwrS1pe+Pc5IXIZlTrEgx0eKbCPs6btwpAvyA==
+	t=1796036702;
+	b=Es3ibWTFF9JySe6ixeMwDEee8bI1hC0JWIhZFKJGteH0qf0a9tHS7PvCoKoZGBipxuYe
+	 5DungeEkH8WTUHvZcZLgIP8wOU7bAn6iLjv6ZfeaDlOPF8/bPh+0PWqeCO/N7DLQWwNAX
+	 AleaswWxLuYcdVefwTVWii1dAS2UHRDiCnrggRRZjQiS2Hf406y83sDeHl1FM736pkrFr
+	 LrboaiawrlbWGxxaozWC5u/pRTagmPHiVW1tH/DrpkSsv0JOZtyII52/SpPzaytHDaFe4
+	 XZs2yHEDBj9T9SbNBNOwYhxH2vNqDfM9542bd+Cd+oEEmFFedPauwxt9O/FuQq704Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
-	b=43MMYLgRTwC9dN65mRzCeg7ZpNDAf0PVBGIJcxfVjQgJ3oWwNvNG+UGD79YJeKjxJFJZ
-	 R7SKyZklsGqCiozXY3t0Kd5c4AmixGljoJt/m1JsWpki2aY8s2Wv1qqELXiv8ZkwJ0jy6
-	 oFYFS4CvdpUNux4QWWVdnm0auBAhrC3OsriRnWPma6OXPj3LPN0vH5/90+miYydettaL1
-	 bZPSqtq9n0iXKqiIeoA4fjBxScBnfYlz8LDmQEJeQ1atr2VXelH5SBy53PmlzFLhdtJbg
-	 PkpBpAhJjjvWZk4ZQAZjXKQx1s/KJbOeGukxN06wMLUQc7pWtNdFikkKPEZRAACBr5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036702;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=rIFqgf882FmrLIGf2XjaR/HcTbITqUZimM9NNrYX4h4=;
+	b=W+31/7ebbz0GQ7G7iLoTSNFTrjgCLGDNQJyTakXd6egOG7ZCaeCDcxbZdzqERo0Cs8lw
+	 Jhk3ER3hsBmKCUGjJGg4o0KXv0M513/hiSGZlzSSNWoPaq1dd6t9ZRBEzKIhJ1p1tfE+e
+	 FaZlWQBtKAgY+ZcCd7C+7g+lXaAPOz9VpT7LdcMnJRNU4vLu3ufucjVUXahgjjRI0qmD7
+	 mhFnzfnp9TMsHfSTZHKlqafl7XEev9KWcyOB8CQHbIH3iGc2UoXCg60SqV3HJIxwYU0Df
+	 HGRg9yfaR9wp39sZlkMiJxB2953Ud6b/+Ai+z56enmnuIRO+gQucLMKDnfVfkJTYtqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imy72uOs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63332606A325;
-	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E07606A332;
+	Mon, 30 Nov 2026 11:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AF21F00897;
-	Mon, 30 Nov 2026 11:04:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imy72uOs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345391F00899;
+	Mon, 30 Nov 2026 11:05:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036694;
-	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DyvBeYKIOfHbXuv3V/PdGCfLsijZowvfWJ91OBX+pCAGUkFJFYGaP/L50mBJrlMLY
-	 r9Omfohf8+nT7ix5iq5L1mxIF2F1s/BV3y7iATSNABtHeH+I/Qf7kw9GFDvHNzlsF7
-	 Eqbb7xs6FvMFzooz3/Fs4L11WtN8urSDKHEOReIJk9FDCZTLH8WJbJmn6VoYM5aT83
-	 XQSfZ1dZmE43Y2EWlG0LIhvUm5XHLHLotYDqznLRGnf20+fGUtN1GigFrfXT61eQ9H
-	 4Fnbg/zmMx2weW/f20hSwo5sN4IwCJ25AxzE3g2AqweZl0T6E2ug2Gvxn+FDZ8FAEQ
-	 UQdeg8We+JTnw==
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, daleyo@gmail.com, 
- Jarrett Schultz <jaschultz@microsoft.com>, 
- Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-In-Reply-To: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-Id: <179603667800.328104.9375209355503748002.b4-ty@b4>
-Date: Mon, 30 Nov 2026 12:04:38 +0100
+	s=k20260515; t=1796036701;
+	bh=rIFqgf882FmrLIGf2XjaR/HcTbITqUZimM9NNrYX4h4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=imy72uOszX24iLz7cP+Uts8zi/1nScK89zWJ+76z8TZJfcf2wzEzm2XLNYrrF2rJh
+	 kmu2O1aptWvkfSNwdbuv4awdrAjg369L2BK/qC4dLzuSFd9k0sf9pbT6PwzIDSqhCp
+	 MDehKetUq7cBkz8cJY20dsz5D0B1KX12d2ftiooPlDkBHougkyQDX1WAhebrmXvx1U
+	 heJMrGcVWbQgpij2I4NVCJsIKTWev75DdhW8aZoLXSi/s1K/TkYLQskzR1seQT0L/H
+	 egG31zP476gKnJCU8Q5FWvoivQETefoIyFs4LJtRqSvhIRShqekqw0++89NiJYxCiJ
+	 auod4wRy/h7sA==
+From: Niklas Cassel <cassel@kernel.org>
+To: Artem Novak <artem122novak@gmail.com>
+Cc: Niklas Cassel <cassel@kernel.org>,
+	dlemoal@kernel.org,
+	linusw@kernel.org,
+	linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	vireshk@kernel.org
+Subject: Re: [PATCH v5 0/4] ata: add missing newlines to error and warning messages
+Date: Mon, 30 Nov 2026 12:04:52 +0100
+Message-ID: <179603667112.4120742.307688220308175272.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127184228.185827-1-artem122novak@gmail.com>
+References: <20261127181619.183139-1-artem122novak@gmail.com> <20261127184228.185827-1-artem122novak@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,53 +64,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036690; l=1863;
- i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
- bh=Y5vXtWqm2V6y7EBoRXlwujyhyiFJw+gJam6grhL7h00=;
- b=L0jRqtSZUHSGBNPGJG76VYrKPAiofgmxBYL+0Y7IyxvKXLbXWXaE6Ebao+24wA0QzRL9e9wCp
- DErB8sBr/bWAjGeNn6rMtsJMp2fig0yCbISR7hxWMkE4w9f0gKABBr6
-X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
- pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=970; i=cassel@kernel.org; h=from:subject:message-id; bh=2kiXZ+GfxztIKF/xU6uiDWGgxjK0oG8C7Q4bV6msZ+I=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJ5I0IceORvXp2RFRIrJPGGI+BrUWBmVt/W8Iw1vDnaN 2edzvjRUcrCIMbFICumyOL7w2V/cbf7lOOKd2xg5rAygQxh4OIUgIn8DWFk+Cx31tTSIJlBq2/1 nrlz9D/MYz/DnqhRGnZkSsDv2ae4Whn+e190Zp77MOzN53UXuwOmxAiYTFq15sW/Ur3OybImHzb FsAAA
+X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
+Content-Transfer-Encoding: 8bit
 
-On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> Add spi-hid transport driver
+On Fri, 27 Nov 2026 12:42:24 -0600, Artem Novak wrote:
+> This series adds missing trailing newlines to error and warning messages
+> in four ATA drivers.
 > 
-> This series picks up the spi-hid driver work originally started by
-> Microsoft. The patch breakdown has been modified and the implementation
-> has been refactored to address upstream feedback and testing issues. We
-> are submitting this as a new series while keeping the original sign-off
-> chain to reflect the history.
+> The changes are formatting-only and do not alter driver behaviour.
+> 
+> Changes in v5:
+> - Restore the sata_dwc_error_intr() newline that was accidentally
+>   dropped in v4. This change was already included in v2 and reviewed
+>   by Damien Le Moal.
 > 
 > [...]
 
-Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+Applied to libata/linux.git (for-7.5), thanks!
 
-[01/11] Documentation: Correction in HID output_report callback description.
-        https://git.kernel.org/hid/hid/c/13e66e46f131
-[02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
-        https://git.kernel.org/hid/hid/c/5650fa1193f2
-[03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
-        https://git.kernel.org/hid/hid/c/228adae75caa
-[04/11] HID: spi-hid: add spi-hid driver HID layer
-        https://git.kernel.org/hid/hid/c/198270c33dc0
-[05/11] HID: spi-hid: add HID SPI protocol implementation
-        https://git.kernel.org/hid/hid/c/bfa737d083ac
-[06/11] HID: spi-hid: add spi_hid traces
-        https://git.kernel.org/hid/hid/c/10e0ca21496a
-[07/11] HID: spi-hid: add ACPI support for HID over SPI
-        https://git.kernel.org/hid/hid/c/53a73eb282b9
-[08/11] dt-bindings: input: Document hid-over-spi DT schema
-        https://git.kernel.org/hid/hid/c/373cb0928cbe
-[09/11] HID: spi-hid: add device tree support for HID over SPI
-        https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-[10/11] HID: spi-hid: add power management implementation
-        https://git.kernel.org/hid/hid/c/547efcd26b57
-[11/11] HID: spi-hid: add panel follower support
-        https://git.kernel.org/hid/hid/c/b0515d0016cb
+[1/4] ata: pata_arasan_cf: add missing newline to warning
+      https://git.kernel.org/libata/linux/c/05b02318
+[2/4] ata: pata_pxa: add missing newline to DMA warning
+      https://git.kernel.org/libata/linux/c/83b0d498
+[3/4] ata: sata_dwc_460ex: add missing newlines to error messages
+      https://git.kernel.org/libata/linux/c/1d28e4f9
+[4/4] ata: sata_gemini: add missing newlines to error messages
+      https://git.kernel.org/libata/linux/c/d8f7cc53
 
-Cheers,
--- 
-Benjamin Tissoires <bentiss@kernel.org>
-
+Kind regards,
+Niklas
