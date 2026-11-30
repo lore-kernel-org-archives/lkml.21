@@ -1,66 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037248;
-	b=hH5k3Ukdq5pEOgvyVBZq1JKsoiVyccRcnCv0PIeYTwefs0UmybY2nh+/zzHZYly3HhPw
-	 X2Zp5M3+/albwVUaXVq196nO8M5GDlj8SMXTIIdn16/YhyOPwDrs+cRhlsxl0TSm7dOuS
-	 jXg8u8tJsO3GHx2mT9oEZ7dcwvtIFTtTmx3neHs0I50FFBTf+2z3GvMt9pLuaGxOJyvlh
-	 xQ3hJg1ftOrJ9ayx0GHC7RSdmCRLQnxSqU+xieSe8RoQJBedqOdLFxAj1yhpazMThcQqi
-	 GCwSAjAfOi7kAuUoEEaYYOvtEls60bZkNsP7iWXljaETbXmsygGniWziq1MK6cl44FA==
+	t=1796037294;
+	b=SycES32Y940WulDsrz49YxFG3HCdDpog8EvdlYBJYqyU/sGxQPlzfkbeHi6MCzl3dOGf
+	 Mfi8LnvCGZkDS8gH094PGXYFzcrIWlsFzcWZdvpxHrIf+oObyRDlZY0nUyUn6+WHY1ouf
+	 v0cw07zcQoQokZu37cq3jp/ncNA1QnaLtDP7BW4mquSGJ85/MNpcdivsN32HDgZ1EG/Vy
+	 ZPl0mzeOXDSRJHOZ9hfH89B9ML/IABdN9/E+JRoj35G4TL5OYSFADV4U5iG1XH/BUX7z9
+	 BR3Q5JAzHVZFyoV9pRUATYJYk5jtl2k/ReRfLLpN506877tJs8WrSA2Jt4uJgmacpCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037248;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oRTxAxtNz4SXYhWPBXz5wphaxlXmy6/Oz7Qr08goKTo=;
-	b=313F67gVsIj9MnExvwtaxrDzYAGH3Ib3UdvtnYrjzirE1y+ctbFGiJ6EQ4vhhvB8btnO
-	 DnrJzDBuOsaKwienwqBE0IQaiEgDlm1ee0OeYSeVGjFAUcnLNLqwlvVroYCTnE2KoliD2
-	 uL2VUJw0eifqrn7o4RpS6wHalMe+CGDP8RNPBG0niowP05GHgujKVK9pHuSRxtGi0zTMR
-	 Qy8KzvC4S43bX1Q+Ux2Fpul6SQLcV0/kql5WlZ8PRSlDHaq1LGLzt6ueo5/33y0rjFKKw
-	 Jkfqk6LEoj4HMyw7/bmbahoeUe1sI131s6p7H0RGnSNJqV9NjxD8I8qJzdUZ9t/af+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pw/KEusDQHRcjISVMh/TZkNz6Id6S74I4fVZhO/jTPU=;
+	b=Ukssg9Hq8wE8wWk9txTmI8GxRVM2zNAeWhVWwdmkON9R/xQQVRtGbd5V3mMpxeislwOl
+	 UkmDM8FY0g7uVfgFdrXGGXsuYQN6CVJzJD9enBoslqi5R2/UHsj1K0ah6VdxBf0QzeiE6
+	 GaHI65575DmZNG1Ns9aByxt8dJ8mUr16Msou/Rwvf9J4CVMk/yaXXplo6HWng/P4PCFDq
+	 73MT9xqGQk1vzMwM87iO6qq4QnfXPk1a8OjMoC6fqr8DuU+PjwxoK3ysCFyARDkFxZi/m
+	 e4fUZu7pS+RXiCaQ8Ne+vA8wx2AGyo0+pqueWR7RR4ONw+gv7rU0q1JvTznKE66K+RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P1KFWafk;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zyuYbWd;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A796606A334;
-	Mon, 30 Nov 2026 11:14:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A796606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EC5606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85EC5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P1KFWafk
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796037245; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=oRTxAxtNz4SXYhWPBXz5wphaxlXmy6/Oz7Qr08goKTo=;
-	b=P1KFWafk3nT3CKuUK/2cj/pxwAAAXsLujW/BhdkxiXi5iRHQLfyASw8O+kBDOsCsK2Wi2/aKF2WRMUijTwoTx+axu4HtjLqKi6iiOB8ZTKGTy3ra7GFpdfMr71TzqXRn3iaZe0LWwrziNVbCc/gD4KGFAdqFJW4gTaxgE7x92bM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XFk0Sm4_1796037242;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XFk0Sm4_1796037242 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 19:14:04 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zyuYbWd
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso98973205e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:14:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796037293; x=1796642093; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pw/KEusDQHRcjISVMh/TZkNz6Id6S74I4fVZhO/jTPU=;
+        b=0zyuYbWdD88d55HlZI1ROHE2FrbxSzTq0E0mjTAbpR7RDtrS/xxkA/IUW4imek6fG4
+         HMfUuKGm+QwIryoddnaTIEnrEOMNvvoPZgyFUWL8hZFaY2SMXcRx0q+2g1zGK9wI2ilo
+         6vCRSS/aIe0o/MjuLlF54SrMMUchf9vDV9yWVnX6Ei71ZYkPjH98ikJzX2rubRU0q6sB
+         1OiZVdQcXg2uGr+Ce0wBZPR08ZAjn7ESXmhajMZVkPmF39e7UMDmbxx95uVV3zsbxc9Q
+         7fZZvLqgI5roBlZQSaqiLETOvjyHev9sZZdOthPUSfbhxF/915Ed912ySI5mRApw1fWU
+         tWoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796037293; x=1796642093;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pw/KEusDQHRcjISVMh/TZkNz6Id6S74I4fVZhO/jTPU=;
+        b=e29chB/uec8TQ3m7f4ZqVOjXyHJ5vvIdae4F35+9AFtz+JuMSZsHWQuLvFqy+u7WFG
+         fga6nFSarv8FrA4D7yGqna15lCc9ZoLC6dzDPcaOyDj7IfSVzOJkx836LQPzbcd3WIwa
+         UQveJv5lGYfQaNvBJ6BOCotUyACDB7hLz9o0VTc8+CpMoS3lpT+qMpUfmQpkCNtmuoI5
+         4X0IwPfREH07fhmSSrBfeOcvZ73GPPx9+adBZP8d91fdu+waBOk2wpdA+ujjGKNe+pKC
+         umNjEf/WIZXxNsxCsAYD7dj+FshnBVre7xqzXLKOPtBSwTrUfjW9Bmif2iJ++9IU5oB7
+         PSCQ==
+X-Forwarded-Encrypted: i=1; AL+hErEFXArlYOi9JP/zPK03US25Uduso+K1k5Ca5Uzi6uMWPsHQMWP4JLUCV/wrHMgaPKaBYtLHxYM7v+TkNwQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/cIe9OyQJJF55ZNd4sTLHxEd9JDoKCnvFOaiUd0w3HGsWmvfG
+	7hANMmRjAIEIJxGl0sXKsntZVCMbXUXzDWFKktus41QYT5I9JaQFaN4O
+X-Gm-Gg: AZFdTZduFSBLFys2uqQ26X/ODgkvfGnvf2LB0HSRRp0/tROCZzC7AN2ccK3qM+wJsVR
+	eGML8hf2ejRkQo2SfXdh/EYS7LgZEKhUq8P5SwgDceGDxn8pOhwZCgKwNNwA5/hj912vT2DWt0G
+	tFu6E4ZBOSjhO7lCbLGNUfuvx3FGfn2/2MigvlosSUOBCGpHID/S71EdZL52/A86kPaUSs12Lgf
+	wcBrBQyOMwWm6l3IQetoL8/vzJwUbwG5qSR/ch8QsY+D5FCsggDnydQNIOLt8YmO/mRvLaGD6+H
+	tKnGs+bZNI3l4nv9P818WO0+A4XDuA3ct+nXDBZRxCcJc0KAeQY/8YH72bNPprG8jq5S9FHQSQn
+	Vxckuc76oMTQ4nMLFloJsySV5z6aKR3VXXgkBqX0oIgFNpAWSlXFgHarECmK+f+mNRo0WRP/Jpm
+	JfzZuaaZOIflilXHUyMrHoEynC2G/7Gq5rtqgaxe9j5tj5RrsFkQVeA1N3gsHD8HP5XdkEsMtdI
+	SQq5YGjn0NkLLs3nDj/7rPyfH2dxN+KOO3i4yO9HlQXmxlRQmsi2venIUzHqKugIpXWw2lrj5RG
+	Bt3qwLwyp5d5TRimX7Z+jk5z+TSYZEo4Rlm9tbLyw3hb4sfuipjc8Zw+
+X-Received: by 2002:a05:600c:3491:b0:4a2:c2b:a91b with SMTP id 5b1f17b1804b1-4bb8880014dmr692050145e9.10.1796037292703;
+        Mon, 30 Nov 2026 03:14:52 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm846924015e9.1.2026.11.30.03.14.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:14:52 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Luka Gejak <luka.gejak@linux.dev>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	zhongqiu.han@oss.qualcomm.com,
-	christian.loehle@arm.com,
-	ananthu.cv@oss.qualcomm.com,
-	pierre.gondois@arm.com,
-	zhangpengjie2@huawei.com,
-	zhenglifeng1@huawei.com,
-	zhanjie9@hisilicon.com,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH 2/2] cpufreq: Keep global boost enabled after partial enable
-Date: Mon, 30 Nov 2026 19:13:48 +0800
-Message-ID: <20261130111348.363810-3-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130111348.363810-1-jiangtianfeng@linux.alibaba.com>
-References: <20261130111348.363810-1-jiangtianfeng@linux.alibaba.com>
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH rtw-next v15 2/3] wifi: rtw88: support channel switch in AP mode
+Date: Mon, 30 Nov 2026 12:14:51 +0100
+Message-ID: <20261130111451.1520435-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261128120816.36110-1-luka.gejak@linux.dev>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,70 +102,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When global boost is enabled from the disabled state, a failure after
-one or more policies have been updated successfully currently restores
-the global flag to 0 without rolling back those policies. This leaves
-them locally enabled, with their boost-related driver/QoS updates
-retained, while the global flag rejects per-policy sysfs writes.
+Hi Luka,
 
-Keep the global flag enabled if at least one policy_set_boost() call
-succeeded, while preserving the existing error return path. Global
-boost = 1 grants permission to boost; it does not require every policy
-to have boost enabled. The mixed per-policy state is therefore valid
-and individual policies remain accessible through per-policy sysfs.
+> Where should we run the AP calibration after the retune?
 
-Restore the previous global state on disable and when no policy was
-enabled successfully. After a partial enable, keep global boost enabled
-so users can repair individual policies through sysfs. Do not roll back
-earlier policy updates.
+In rtw_ops_config(), after rtw_set_channel(), while the switch is
+active. v16 adds a chip op for it that runs the IQK only, on the chips
+whose firmware runs the IQK: RTL8822B, RTL8821C and RTL8822C. On an
+RTL8822BU and an RTL8821CU the IQK results after a switch were still
+those of the old channel.
 
-Qoder, an AI coding assistant, helped analyze the issue, develop the fix
-and state matrix, and draft this description.
+The full calibration is too slow for a switch on the RTL8822C: with
+GAPK and DPK it took about 190 ms on an RTL8822CE and up to 1.7 s on
+an RTL8822CU, and the AP sent no beacon meanwhile. The IQK alone took
+a median of 20 to 28 ms on all four and did not lengthen the switch.
+The DPK of the RTL8822C stays that of the old channel, as on rtw89,
+and its tracking goes on.
 
-Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/cpufreq/cpufreq.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> Could pre_channel_switch() reject the request while the station still
+> needs the old channel?
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index f83fc6e40fbe..3d8927cc9787 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2888,6 +2888,7 @@ static int cpufreq_boost_trigger_state(int state)
- 	unsigned long flags;
- 	bool boost_enabled;
- 	bool any_boost_supported = false;
-+	bool policy_success = false;
- 	int ret = 0;
- 
- 	guard(mutex)(&cpufreq_boost_mutex);
-@@ -2915,6 +2916,8 @@ static int cpufreq_boost_trigger_state(int state)
- 		ret = policy_set_boost(policy, state);
- 		if (unlikely(ret))
- 			break;
-+
-+		policy_success = true;
- 	}
- 
- 	if (!any_boost_supported)
-@@ -2925,9 +2928,12 @@ static int cpufreq_boost_trigger_state(int state)
- 	if (likely(!ret))
- 		return 0;
- 
--	write_lock_irqsave(&cpufreq_driver_lock, flags);
--	cpufreq_driver->boost_enabled = boost_enabled;
--	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-+	/* On failure, restore old state unless partial enable needs local repair. */
-+	if (!state || !policy_success) {
-+		write_lock_irqsave(&cpufreq_driver_lock, flags);
-+		cpufreq_driver->boost_enabled = boost_enabled;
-+		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-+	}
- 
- 	pr_err("%s: Cannot %s BOOST\n",
- 	       __func__, str_enable_disable(state));
--- 
-2.47.3
+Yes, v16 will reject the switch with -EBUSY while a second interface
+is up, before anything is announced.
 
+Mehmet
