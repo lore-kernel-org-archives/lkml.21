@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037973;
-	b=0wDunoV57R3Wilyevy+EuytrpOXjSvWZDQpVmCIr1WHNDa2h2dIZ33s7Q/0y5hODM8vX
-	 l3WOBRTEQqX49m9UtBRPt6YCfTYpBEzF082jA0KubsaGlx52q/O6/0XhBvrw5HuckZS8w
-	 /uBPwMu3m+FDknL+AEUFtB9PVeS4bvmb3xevQkZnWPARKEqf+a0zudXxyNfTt0F9fIqo9
-	 Qt4r7ef+x6DF4EqM0YKniKflhM976e1QuSYdY7Vu1npSVWJHjjFvQI3ECVjuv8CkLLE5A
-	 lDJz94RqRRS6Zg7DRjJOmagBCgUtv2TWvEkUl7Mvk6hbadLPTR9C4gLbcrAtwnn9PcA==
+	t=1796037982;
+	b=ewIcaIvMY+6Ayxmw6nnRHekRIf68YmkGq6deyYjKK3DRd5VLaXDTMccDHdM5H7oeJtcK
+	 aR0iGMvKxbuZ4+8Wf2hTqz6z6n8SxEMyGfoW37XocHJtmdsiyyxnB43jIkggeY78QlE/e
+	 U15lDzq1qu67J7zrN2gthli4UQ7QL0IH4exClFnFxDBr+kpbduDey0aWOfNBD+GAGvQ1o
+	 U4b94Pez6yKPcrNo14hCMfKf1o3Q3ySaMQvRM5qd3YidsTjHuQcuvgyvZ46foEpkCPfXr
+	 a6xsF8NZmpvy5RCU9KvCkIYnsvSToB8y7rsdFZ6tQkM+bp1CD2Ci+fDUifBJaeNIvLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037982;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=kzzWI9nlajm9/4d7lGpIikgLMcmnAL+4uE2Ldwk7Ho0=;
-	b=mbM//QIQ+CuYVBpNSpZAYiNP4hgkyhbbvxR4Z2mh6UwblChU9TvPwc0/1Zjg71qaU9vd
-	 v4XL9DJlIhiiVj9966+EgIMLQuHfwdNl9nSP9ccYY7QteqL9xPYjhLG+r8TQbIhcock9P
-	 SkzPH0QZiaYkyNk5Dc4yeId+xfVawBRS/dzJG1pDIVHJfW2jigbfwaJ8z0R2C6d+b6Wyd
-	 Fc41TkVBBZEFfYltwnCQAgbz6aQLBQ3pUlZ0AX/0H+FAh+g2ppYfLhCnlWu9FreYdr3/l
-	 IwHAeAIPtZaKeYbgTjPgW1LdO23H58hMmaoppJpWsouxShJkGLmcPeIUL09PefUrj7w==
+	bh=RaHVjQnQYpLxShyEjKKSNb2/YIhD4KcVgWrnSKx6i6A=;
+	b=DbLTtgYLQLOkwqE1a+KKlF+zpr/5VtqvdIeAoFSnkLa+uNWPPNDZVkVz7PGtbvnLnWcm
+	 X9IaOjIfktFO9K7eCgg/an67VHSGJqtOvl0AHWLcK2qMfKIg0f9yi56y6f+ZVtmAf9ULR
+	 x3bqoptGkjFvK9B10Zc4OMCMqjky51crZHJ5yDgLsbmxMvQhwjryncIYGEiZtdDbisWQ5
+	 Fn4e6SUTxnOini9pvwMcJ/2Jj7Qx15eIJBrug3X1MkJBlDv/qTfbIUqrGe0d2ZH6g3sxa
+	 TT3NAfinKikvHEujjrbhfu24qjGnx3rzEqm34CjNgM3vBgsBKPXsxSAkL5PAts5L5RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWLO+1ZE;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFN9WnsR;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C57606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C57606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890B6606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890B6606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWLO+1ZE
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so1099684a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:26:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFN9WnsR
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so2563515a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:26:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796037972; x=1796642772; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796037981; x=1796642781; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kzzWI9nlajm9/4d7lGpIikgLMcmnAL+4uE2Ldwk7Ho0=;
-        b=pWLO+1ZESc99Wxe4K5ewd03hoxMfyIaaMP6/uYd2s48PJP6WiXiow9cq4N2MSLt7/1
-         jt15/T42wAL/lOZ56/bVN9DHyYL0MI6gH/zt2yXht7iWpXzkwm2HMqMcuUI7SiELoPUV
-         vuClITwx+voWDTYrv5qNNRkZddu6c8CO83sDthOp8J4LZGmeITmjxLarQpZJqMjG9Cq1
-         2f2MlQ44mMOM80Rwv2eBGzG8YebX8FSnaKtrhko1g6Aaw64chh242/lHG2oKpwHVtTgL
-         7zyS9fZHp84j2TUuCeP9EbLNWjzDQezTlIg+TbOILDTstrplK3f2VvB15hWVhlPZORcd
-         xJ4g==
+        bh=RaHVjQnQYpLxShyEjKKSNb2/YIhD4KcVgWrnSKx6i6A=;
+        b=vFN9WnsRQ4e2pJbQZxlKXm9FDZU1SwWwfdkLKI4AeFx+cixh2tZWexCM6/+6m+LvH9
+         /N3OXp033WRahD5Pg0azxPeDU/ZdNgenXyKZJgV49avYPjxksXMDS2u8xYU+xvFyG0CQ
+         VyxurC/VbQU56n/0dgeaCCckNUwDpCyjnz5hPyGraB0dY/So7OLsoyaQEfl3ZDS3axHB
+         FFJ3HKo9mYelBbZZXgy8JXxfSu3cnOXZl6WvaZwcAGS9TXYxO7iNQ7RVcvbaDZsn1h22
+         6JwbnANrZ5nbBHB2tzM9FmA8wgvl3rIigAhkK+jf+skNutfqubPm4C/mnDtqCmyu/0UU
+         4GFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037972; x=1796642772;
+        d=1e100.net; s=20260707; t=1796037981; x=1796642781;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kzzWI9nlajm9/4d7lGpIikgLMcmnAL+4uE2Ldwk7Ho0=;
-        b=Q+cur3XWB5+JrjiqxC+EzhhUamoW95WbwpTtdiHIIlKzfIZSQUmh5KfTC9mkMVqekl
-         aDl4b1XZezmvKL7+bj3qKMBJxS9sxCXqk3TtG0m1TKs9+RLdMDWqmIlP2sFI0wo5+dK4
-         d6CIwzzRmONMtX1PVYYqscP/kHsa520apeErbcJpoDC0qb0vQq7wHcYHkAGTecDH82xs
-         FssVxYdMYIUqAGkwOiv/Ht5CROoWv6cuRj6sUMrf0GYZwSVO92j3ZNxRzXKHG/Ve90I/
-         r3ieMpSFYiuCbqM243rE1vejtqt2IMWriD8mSiDnefavQA3FecGweZTCeCCTRw6LgJsa
-         3www==
-X-Forwarded-Encrypted: i=1; AL+hErEzpTrHICdrL4RDIGwkBgDYCfR/qQdDLKSoCcqwVwjKse+J1rJ7KEk9+Vtt0gJJOA4de5hy88o+/Udo4xQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mkSx3jiiB6B/wTDgsUO7N5gNbM6WUjx56EcK3xcFoplrHoUSw
-	52m6rnEWQvgmgge/lmf+zhCpWxHeNoJPXSSAPiJ/DxgbIaKoPSb2M+nh
-X-Gm-Gg: AZFdTZc495MFsiqhhyBFe8E1GyS6PtnZanH0Iq5MALa43bp238wFGKeydnr4vPg8Ntt
-	q1fu9/I/fmMqVPWRiDhAn6Tz05qUc2/T+rk/s7fiCRvZDDYJPJ6aFxG5zjf2QSi5Pa7i9epnwcc
-	4XLHdNt1OvEkxc7G8sbJBY4ZpEvPFjbj3whFYAjBp7HIxMMFeOGY0wnkcmblJC3rWqGgsWhmxr8
-	X4oL8b0rzpVRJ0AmI/QCPjz6rivImOzh8UvPuWiyQj/Ah9KsFQFcDe9F1rvVczu1pTFIZ/jnzpN
-	uYZvtWd1GWN4PNHOVsTf8493kwTthiCBRD7ADd9nLir/8Ut11Q4y/PwQVW1iD4I+/nUj1GFBTJU
-	2t87BnzmmYOaWgrf++Pwh4glGx3CF7LVk2j4isyo0StuRCBedyNLjtj4/wiJq/F0wowPkUoHBhm
-	6OC6nE1C4l/C3em7abZdSYRGXkzJ+ByqbCggCKX0x9obfnnXqNgDqfW/XPPQg4HehdJ0O7uTGwF
-	mE3c1s1/3buzy4AvNzlnRtkWJe2Z+NvN7rd5/Y/NumlwumIlicUKSDH6Tbmaqxmkudqs4JpCRXv
-	CaiNLvUBFRqZCwwZSnRzgskmLndLCA==
-X-Received: by 2002:a17:90b:4a48:b0:3b3:b5b4:e4a9 with SMTP id 98e67ed59e1d1-3b41c7ac07amr32513773a91.3.1796037972115;
-        Mon, 30 Nov 2026 03:26:12 -0800 (PST)
+        bh=RaHVjQnQYpLxShyEjKKSNb2/YIhD4KcVgWrnSKx6i6A=;
+        b=eTVExSIwdGh0N6ZpWWgOOkoajWrIsv275BkHWlxZ6+FSRIEEyVAGUg7GINe+opjFVi
+         X0pOpUskgianrTanhTK3qWjuKaNaaHrN4yiqRygFfJaBShZjMalNgAbtTefNDkaMdCNU
+         7ta/BejbM6WWRq9QM7SiAlMEIKFnMDuW8Ogg7Do/PCUjmlfybeAsKQX7Lq3BHARrMJ5t
+         3En/E7Dhq5T3qGMqi+nBlkKIbUBm3nIW86aMYteZmU/VLfXP0BY2ZOUCVb/m1q3CL715
+         RPUSzSyWdPZv6qx89SfkTPJR2HJiVOfXFEPIhARvFSC+6MhKw5zTt2o8QSgFL1+4X61H
+         Rczw==
+X-Forwarded-Encrypted: i=1; AL+hErEW6eTmFlMi/KgHNyT1Qs1wsfw/0nrGXEIVJTGO438rG5wfYuOqTlyMHtYYsxSXGu6wGHKbSnowBr9pVLU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9WeU+1lX+X/sZ8vUQFGzB0ZXYXnb0p8gc3SK2eUouxXqc4G/WA
+	NwTnNiP2zfSxSm+aavFx/wRLWyapMlJqdPq5HV24jLIv/qD6U4nQLOvR
+X-Gm-Gg: AZFdTZduPqaJQQtXrlaNLiaaX3DlG5fb22qtBq/FYI4PGHK1foHrC/S2dxcU7xWRLCh
+	xMK0gDzpn6muDAH4pFbFFVKFVlmnE/xHSmA14j9u/EqL2aMkDCEHdqqra+kuOSikErk0iIybIpt
+	GBlL2LCLf+RpX3SXpy75eyPBOhLepmS7Ql//sEEvZ8SM/YTKywnv637AVPNlS0wC22Fjfyjf+Vf
+	0F59EvAggOItBPQqQDQu8ICEW67rmTpu5DjtWnddeLRaWzb3MAQRfJGFeikLT3fycenxpaIC1eA
+	Q1ouJ84ThdSWC3W6DcE0T9x5JdIwku788Nw/wDEPl5eg0wAqDLyJVC8sab7Qc+vERbB0ilN+S3O
+	BdMxka+VDK0rRpga87N4csQeRc6ITNUFpmgzb+rOR5/lm9SjfxE2pFpysKbN0Q3YJlGCiq71o+R
+	ZcqX2r9h31F3L5STdaUf/n34mOgodMu7dwMOlv674AmZmcltmEOsGR16cIzPSMA6NubBE5DJVob
+	SOTJxVTcie2R2OFxGrAke4LC2G4kGAh3t7x0cPgm+0VAQCXPgzyJWHfjQVQwBpdmEMtDfJZpiZ6
+	gGfd+YbG42BiOv5vz17/GnY31wbLPTL4oHQkMv2o8EWAfuSB4eI=
+X-Received: by 2002:a17:90a:d2cf:b0:3b3:ffb2:6ae3 with SMTP id 98e67ed59e1d1-3b41c902f49mr34131891a91.32.1796037980791;
+        Mon, 30 Nov 2026 03:26:20 -0800 (PST)
 Received: from [127.0.1.1] ([150.117.174.129])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b217a5bsm25503535a91.0.2026.11.30.03.26.06
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b217a5bsm25503535a91.0.2026.11.30.03.26.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:26:11 -0800 (PST)
+        Mon, 30 Nov 2026 03:26:19 -0800 (PST)
 From: Gary Wang <is0124@gmail.com>
-Date: Mon, 30 Nov 2026 19:25:36 +0800
-Subject: [PATCH v5 3/5] pinctrl: meteorlake: add some groups and functions
- for INTC105E
+Date: Mon, 30 Nov 2026 19:25:37 +0800
+Subject: [PATCH v5 4/5] pinctrl: upboard: fix I2C pinmux-select set CPLD
+ GPIO OUT not function mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-3-2ca1440b4e5c@gmail.com>
+Message-Id: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-4-2ca1440b4e5c@gmail.com>
 References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
 In-Reply-To: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
@@ -103,68 +103,51 @@ To: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>,
 Cc: Daniele Cleri <danielecleri@aaeon.eu>, 
  JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
  BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Gary Wang <is0124@gmail.com>
+ linux-kernel@vger.kernel.org, Gary Wang <is0124@gmail.com>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.13.0
 
-Add i2c0,i2c1,pwm0,uart0,spi0 pin groups & functions in mtlp_soc_data for
-device id INTC105E. The pinctrl-upboard driver set the correct pin
-function corresponding to these data.
+The CPLD I2C pin mode setting through pinmux-select is not correct.
+Should be set UPBOARD_PIN_MODE_FUNCTION on AANT0F04 devices.
 
+Change UPBOARD_PIN_MODE_GPIO_OUT to UPBOARD_PIN_MODE_FUNCTION for both
+i2c0_grp and i2c1_grp. Additionally, replace the check variable `mode`
+with `modes` to prevent the value of `mode` from being 0.
+
+Cc: stable@vger.kernel.org
+Fixes: dca2f73cf19f ("pinctrl: Add pin controller driver for AAEON UP boards")
 Signed-off-by: Gary Wang <is0124@gmail.com>
 ---
- drivers/pinctrl/intel/pinctrl-meteorlake.c | 32 ++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ drivers/pinctrl/pinctrl-upboard.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pinctrl/intel/pinctrl-meteorlake.c b/drivers/pinctrl/intel/pinctrl-meteorlake.c
-index 6fefee7827ed..870658eac91d 100644
---- a/drivers/pinctrl/intel/pinctrl-meteorlake.c
-+++ b/drivers/pinctrl/intel/pinctrl-meteorlake.c
-@@ -339,6 +339,34 @@ static const struct pinctrl_pin_desc mtlp_pins[] = {
- 	PINCTRL_PIN(288, "vI2S2_RXD_2"),
- };
+diff --git a/drivers/pinctrl/pinctrl-upboard.c b/drivers/pinctrl/pinctrl-upboard.c
+index b9af6dd93c34..bb0fd404f2b2 100644
+--- a/drivers/pinctrl/pinctrl-upboard.c
++++ b/drivers/pinctrl/pinctrl-upboard.c
+@@ -289,8 +289,8 @@ static const unsigned int upboard_up_adc0_pins[] = {
  
-+static const unsigned int mtlp_i2c0_pins[] = { 122, 123 };
-+static const unsigned int mtlp_i2c1_pins[] = { 124, 125 };
-+static const unsigned int mtlp_pwm0_pins[] = { 208 };
-+static const unsigned int mtlp_uart0_pins[] = { 111, 112, 113, 114 };
-+static const unsigned int mtlp_spi0_pins[] = { 88, 89, 90, 91 };
-+
-+static const struct intel_pingroup mtlp_groups[] = {
-+	PIN_GROUP("i2c0_grp", mtlp_i2c0_pins, 1),
-+	PIN_GROUP("i2c1_grp", mtlp_i2c1_pins, 1),
-+	PIN_GROUP("pwm0_grp", mtlp_pwm0_pins, 2),
-+	PIN_GROUP("uart0_grp", mtlp_uart0_pins, 1),
-+	PIN_GROUP("spi0_grp", mtlp_spi0_pins, 5),
-+};
-+
-+static const char * const mtlp_i2c0_groups[] = { "i2c0_grp" };
-+static const char * const mtlp_i2c1_groups[] = { "i2c1_grp" };
-+static const char * const mtlp_pwm0_groups[] = { "pwm0_grp" };
-+static const char * const mtlp_uart0_groups[] = { "uart0_grp" };
-+static const char * const mtlp_spi0_groups[] = { "spi0_grp" };
-+
-+static const struct intel_function mtlp_functions[] = {
-+	FUNCTION("i2c0", mtlp_i2c0_groups),
-+	FUNCTION("i2c1", mtlp_i2c1_groups),
-+	FUNCTION("pwm0", mtlp_pwm0_groups),
-+	FUNCTION("uart0", mtlp_uart0_groups),
-+	FUNCTION("spi0", mtlp_spi0_groups),
-+};
-+
- static const struct intel_padgroup mtlp_community0_gpps[] = {
- 	INTEL_GPP(0, 0, 4, 0),		/* CPU */
- 	INTEL_GPP(1, 5, 28, 32),	/* GPP_V */
-@@ -380,6 +408,10 @@ static const struct intel_community mtlp_communities[] = {
- static const struct intel_pinctrl_soc_data mtlp_soc_data = {
- 	.pins = mtlp_pins,
- 	.npins = ARRAY_SIZE(mtlp_pins),
-+	.groups = mtlp_groups,
-+	.ngroups = ARRAY_SIZE(mtlp_groups),
-+	.functions = mtlp_functions,
-+	.nfunctions = ARRAY_SIZE(mtlp_functions),
- 	.communities = mtlp_communities,
- 	.ncommunities = ARRAY_SIZE(mtlp_communities),
- };
+ static const struct upboard_pingroup upboard_up_pin_groups[] = {
+ 	UPBOARD_PINGROUP("uart1_grp", upboard_up_uart1_pins, &upboard_up_uart1_modes[0]),
+-	UPBOARD_PINGROUP("i2c0_grp", upboard_up_i2c0_pins, UPBOARD_PIN_MODE_GPIO_OUT),
+-	UPBOARD_PINGROUP("i2c1_grp", upboard_up_i2c1_pins, UPBOARD_PIN_MODE_GPIO_OUT),
++	UPBOARD_PINGROUP("i2c0_grp", upboard_up_i2c0_pins, UPBOARD_PIN_MODE_FUNCTION),
++	UPBOARD_PINGROUP("i2c1_grp", upboard_up_i2c1_pins, UPBOARD_PIN_MODE_FUNCTION),
+ 	UPBOARD_PINGROUP("spi2_grp", upboard_up_spi2_pins, &upboard_up_spi2_modes[0]),
+ 	UPBOARD_PINGROUP("i2s0_grp", upboard_up_i2s0_pins, &upboard_up_i2s0_modes[0]),
+ 	UPBOARD_PINGROUP("pwm0_grp", upboard_up_pwm0_pins, UPBOARD_PIN_MODE_GPIO_OUT),
+@@ -710,7 +710,10 @@ static int upboard_pinctrl_set_mux(struct pinctrl_dev *pctldev, unsigned int fun
+ 		return -EINVAL;
+ 
+ 	for (i = 0; i < grp->grp.npins; i++) {
+-		mode = upgroups[group_selector].mode ?: upgroups[group_selector].modes[i];
++		if (upgroups[group_selector].modes)
++			mode = upgroups[group_selector].modes[i];
++		else
++			mode = upgroups[group_selector].mode;
+ 		if (mode == UPBOARD_PIN_MODE_FUNCTION) {
+ 			ret = upboard_pinctrl_set_function(pctldev, grp->grp.pins[i]);
+ 			if (ret)
 
 -- 
 2.43.0
