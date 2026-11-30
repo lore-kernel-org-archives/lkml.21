@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019430;
-	b=OeJmJneN0+CMqHcsmt1bGdcIqklgUH5boZzNdSKLaBzcf/scK+HSgaA1/3lSDh6x5E75
-	 oWqIbfpiJM2ztg4cr41Sib4pKlAIGrVomoNczgc7BTw5TRxHgoCS+aDYcFs8Cv0TDf6pr
-	 pDcBdqH6JrA3BHWetdWulXkvaDLCxsz/f1noTaJkle5Oy16eKxc4xz5zi8UrCSYHj/YfF
-	 x9NiJMm5yh/+eRRHF9MlncO7eKuWgLqYtVgJkBBzzwxMsqkOQ5xIjrz0QkqgRxPUv2im+
-	 URcZhsmcK0a/98eQ9+ndLvMyBiiwuTUVp2QekNBld6IgnnQkCcSL4hCM1EUryDlKxpA==
+	t=1796019591;
+	b=j4WkXjRAJRLGLs0yUvW/gmZNjRsdH+csZgo3eQsDHtG/CA1WnkhPqocBuAsEuSEWDEgw
+	 d/jHab1oJRUD+0AUnT1chP6RKL6nTUO+Vg5Zz1SQBeTYslUv/SqSiYBOjODInxez17nsN
+	 pZlNKt8pU9uXdujSbP6j8jZhpG9OG6S1NucCt2zf8EkAjUSHJ4/64gbnsqb6uqezz7V2d
+	 euBiGZ1hinHaIe35gYExFk39moE2+g5jM8aVOxbkyNwckoecjNqCo9cYOHDOK4TbD/nuu
+	 CkOih/EHd8rPax8vutqMDX1tUgfPNan7hXhPEqsGdKLQJYduWdQiAOTAgMnODiQ5jvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/hNjvyFvCwjzCwfBQeTxNHKmCB3EyMDsgrof8SwYGnc=;
-	b=lHlRwgtDtvoBklpO/vUS+0LR+s6ST/+H0xGF6Clqj4dZUjep5vAvPjN1NXmSESdPGpJK
-	 z+rn3USu1qcsENjtLXxVv+O1yEVScdjgjCm5+4yf5oeC1SitwFYdGIGsCazUliz09chAb
-	 cvmhzfrbnHzfjDl/ZCC2AJE0MfRjWAvsfzvUDG2zTTMHDmY3fED4AQYnDiz7MI5ZPoqTg
-	 Qd0tr4Qojd+HoQhWuixX5Ml7ubK5jOnyOk9hZz16qLXmmo95Psg7Io4Ufp5UafkSF290m
-	 vRprDYF83NJ6xbKdgn81KD62VLxtSQYevqQjfMlDrP3UmEACwos9xg8BTsTjl4504Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019591;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=u1DliAavYkWNNLJqfDO0jweTADhKcCl1/Xud9q1+Ias=;
+	b=1vhFPQ4jcT6URGhDnotxvwGvql+NVWjAF1tb4ONXB4bUJizL/odEaapjmARPV+fYkqhB
+	 ZI0tzO4NqMn8SuncDYfSe98WJUfj1QCqLkXkoqcB65dT0wEkjfhQz7ognRxtNV6Ud3AgW
+	 Dz5mYzGMLsjJZg4pVDRKOUzfdtroSPI9W0DINlhLMZgD/UBqUO49IbBtECXfA0p9jV0bz
+	 E17vsT7fua/AtbFtA1MaktPAybsWG005cnjKgd6BCx0iFTBwkR5g06XhdcLY+o3CmPMj4
+	 1qidWbznEyPetz8qXnjKPWyzG8afDGL5nEGCb89WOBct98hybUClbGUt2qopiTvbqcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQPZAPBi;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrHfkxAE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BAE606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28BAE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A228F606A31C;
+	Mon, 30 Nov 2026 06:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQPZAPBi
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so6810384b3a.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:17:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796019429; x=1796624229; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/hNjvyFvCwjzCwfBQeTxNHKmCB3EyMDsgrof8SwYGnc=;
-        b=LQPZAPBi20eJLJyWULTEZoccmQI3h+970v8zbAWAghJ8CN2eAlO/wxxr+jQiuo7KUq
-         ZFiMsV/RNvVb7wgYmK2zNUNd9T/tZQ15IOle2ULCyfVNIv/F3QscOzPfhJpV97QMgQsX
-         eOfTJBjbaWh/PMplsw0JCxE29/WSnhaA2pVyJdUSm8XF7NEa6hhZU/ojMtX9CfjqgzNW
-         W3qO8cEbtd8LBPyC7ulfe+n2WLXiwURh6OXfkRYkh09YOoEWEXPHSLp+ktCe08Hc/snd
-         Lvbn/vS5BJlzQgpmzkmYtGEo0IPq8qkSsLp6q0Fy0Iiitd9QsHRtqqVbS06jT/lJvCI7
-         1+OQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019429; x=1796624229;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/hNjvyFvCwjzCwfBQeTxNHKmCB3EyMDsgrof8SwYGnc=;
-        b=tfBOD9pwMMTV4Tdd44YUEQOknIcLFTZ+08teWbmQDP7boHqZMDIhFoxC5aAngsXlF9
-         puzb/AJoXy9rvmqgTiauGCTtT9Q3EBvVC98Gk07YKA0I1eSxT6wXq7AD6z66zzOuPwfH
-         w15vZ4Bln42WYfammwAQg+KnQjgYmVDNVJpU6cWyJ5kC1Xl5zsqZEyLroNXeve0kHloE
-         UqLi0ZDROoko889+LDgb4v4cs76b5FQqaUbmZsJuu9vot5jx9YU4n4iwBqpHbhnYndkM
-         m8+Pgr4/6n+RluUAJtsAGyhbediBc/phR3r5LvECXWZRApfcrwFMStLdNkXf828VqLuQ
-         lyqA==
-X-Forwarded-Encrypted: i=1; AL+hErEo/d77PzictZbQRklfy74Zj1VjDbNPhoiQL16Ncf1ReggmUN8Fq5Y6soCQGnrIWN21evgpw89QnIzBTI4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8wzNLEO3Gc9qK37KSDhPrlLPv/1H9TKMR61F7w8+tbWUSxwMlo
-	c0BMvqeKXc8ygWzSKaxB9CS3BWMel1TdlGK22ggjv4YdR8HCPCCMRqAy
-X-Gm-Gg: AZFdTZfkbH/rEAhx9jlw3XsMianunCTC4mdoG+OnI/OKaUJOz9uQrMQpolZ7UL7il6w
-	A0nLXdDNBjAwAIt+n2wcsCmYReIVv6N/cWdWNkS9YgW39l0TD+YwRbdC4NfQ8yKV7jeOe6cl5uj
-	Zox6WSkdznd9yFzMV6SfLHZpXx0Ag5B3uPaM9bWMIheGM4d22BQeYJVqNigfao1Zk19fxEv0klI
-	4+xmm2FKMPW2Fwh5Wy6CMHgoXtLJ28LlWbE1nADCT6wX30fr8eiAbFFSbcmm0uU9gbA63Q3zhjk
-	11qtnGcQdf1157SXF/5Vo5qNqcQd5OaPfIynKr2SogIVW5z8R2VCefJxZL+ig0nsiZ7YRowhPdm
-	ve/g/w66xfEEb6aiDkSNkkDYzr/kzjCcpTEQEo5qMrykYgnxxyipS4/eMugGIKHPa+7hqBujDE9
-	2RZ++W9V3ZTYymQmRm9eHv7c+ExyI7mhD5I/Q2JIysMLY5ak94ODDr8K+pATYEhGEroiigheB+9
-	JHwpvd5Xf5s9Y715F/R1L8pFlDo00InTWDeJWZ3TtJQdlEFrUkFqvX4CzD9MtPzuPcUlyerTBO5
-	xX8uksOmQgMixAVj/G4PYEseopFzJANezRSL7OGn6LQe+1dmUL672MlJUXpdEq1P6PJo1UKAbgk
-	YTdWfljA=
-X-Received: by 2002:a05:6a00:3d12:b0:89f:d9b2:4a1b with SMTP id d2e1a72fcca58-8c87b4f39e7mr30601355b3a.9.1796019429104;
-        Sun, 29 Nov 2026 22:17:09 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c89dsm16828987b3a.13.2026.11.29.22.17.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:17:08 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Maxime Ripard <mripard@kernel.org>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] drm/vc4: hdmi: Reject modes that don't fit the BCM2711 timing registers
-Date: Mon, 30 Nov 2026 14:17:04 +0800
-Message-ID: <20261130061704.830142-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrHfkxAE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C895D1F00897;
+	Mon, 30 Nov 2026 06:19:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796019591;
+	bh=u1DliAavYkWNNLJqfDO0jweTADhKcCl1/Xud9q1+Ias=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YrHfkxAEFZg4oDIyN387LbY+bukbCAKhXk25LayrSb1QdVzUFYZBvnBqCvotI31lP
+	 p7z65Qhq2YKmLWwdng3TKJY8BoaPd6JMc7+LG+G62OAWMQqmz3NpX6xwxaF4RdwmNQ
+	 jJY75pBeD0DB+4Y6GUgNaTsk3BOsBZ0mDIvajljaiblh1F537qVvFDLBpr9wu0BI80
+	 /4DHcxjPoBDCs8Gi+d8BVeFRDiRJkvRiS/yQo44uiuxD+X36nkgB4dpo2Wed9/Iy+0
+	 ySprIbTmE7tu38cdu7ad16G3P7FbTd8svH+I+4ZQJibG6zh9PoHa48IrfKFP959F9L
+	 drR9O1ofUQgog==
+Message-ID: <044db48c2f9bcea1d814e72ed1a771ad86b28cb1.camel@kernel.org>
+Subject: Re: [PATCH net] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+From: Allison Henderson <achender@kernel.org>
+To: Piyus Kedia <piyus@iiitd.ac.in>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
+Date: Sun, 29 Nov 2026 23:19:49 -0700
+In-Reply-To: <20261128033737.467966-1-piyus@iiitd.ac.in>
+References: <20261128033737.467966-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,219 +65,198 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-vc5_hdmi_set_timings() packs the mode timings into register fields that
-are much narrower than the values a mode can carry (for example 11 bits
-for the horizontal back porch and 9 bits for the vertical back porch),
-but nothing checks that a mode fits before it gets there. Such a mode
-passes the atomic check, VC4_SET_FIELD() warns once for every field
-that overflows, and the truncated timings are written to the hardware.
+Hi Piyus,
 
-The igt test kms_invalid_mode, subtest overflow-vrefresh, hits this on a
-Raspberry Pi 5: it sets a mode with htotal = vtotal = 32768, the commit
-succeeds and four warnings are printed:
+Thanks for the patch. The Sashiko review for this one didn't get mailed out=
+, so you may not have seen it:
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128033737.467966-1=
+-piyus%40iiitd.ac.in
 
-  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1282 vc5_hdmi_set_timings+0x970/0xed8 [vc4]
-  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1284 vc5_hdmi_set_timings+0x980/0xed8 [vc4]
-  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1288 vc5_hdmi_set_timings+0x994/0xed8 [vc4]
-  WARNING: CPU: 0 PID: 64500 at vc4_hdmi.c:1311 vc5_hdmi_set_timings+0xbb4/0xed8 [vc4]
+Comments below:
 
-Add a timings_valid() variant hook, implemented for the BCM2711 and
-BCM2712 controllers, that computes the same values as
-vc5_hdmi_set_timings() and checks each one against its field, and call
-it from the encoder's mode_valid(). Modes that don't fit are now
-rejected at atomic check time, and dropped from the probed mode list.
-The atomic check calls it again after its DBLCLK fixup, since that can
-lengthen the horizontal back porch.
 
-The check compares against FIELD_MAX() rather than using FIELD_FIT():
-VC4_MASK() makes the masks u32, and FIELD_FIT() then shifts the value
-as a u32 and drops its upper bits, so for example a 256-line vertical
-sync would pass for the 5-bit VSP field.
+On Sat, 2026-11-28 at 09:07 +0530, Piyus Kedia wrote:
+> rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and only
+> clears ic->i_cm_id afterwards:
+>=20
+> 	rdma_destroy_id(ic->i_cm_id);
+> 	if (ic->rds_ibdev)
+> 		rds_ib_remove_conn(ic->rds_ibdev, conn);
+> 	ic->i_cm_id =3D NULL;
+>=20
+> rds_ib_remove_conn() takes locks and can sleep, so the pointer is left
+> pointing at freed memory for a while.  Both FRMR paths read it with
+> nothing that excludes this teardown - rds_ib_get_mr() from sendmsg()'s
+> RDS_CMSG_RDMA_MAP handling, and rds_ib_unreg_frmr() from the MR pool
+> flush - and the NULL test in rds_ib_unreg_frmr() does not help, because
+> the pointer is not NULL, it is dangling:
+>=20
+>   BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
+>   Read of size 8 at addr ffff888022d67010
+>    rds_ib_unreg_frmr+0x119/0x860
+>    rds_ib_flush_mr_pool+0x685/0x9f0
+>    rds_ib_flush_mrs+0x57/0xc0
+>    rds_release+0xc9/0x220
+>    __sock_release+0x65/0x160
+>=20
+>   Allocated by task 37:
+>    __rdma_create_id+0x48/0x4f0
+>    __rdma_create_kernel_id+0x3c/0x80
+>    rds_ib_conn_path_connect+0xfa/0x320
+>=20
+>   Freed by task 9508:
+>    kfree+0x1c7/0x660
+>    rds_ib_conn_path_shutdown+0xc2b/0xd30
+>    rds_conn_shutdown+0x3ca/0x940
+>=20
+> The same dangling pointer reaches the registration side, where a fuzzer
+> found it posting a work request to the QP of a cm_id already destroyed -
+> rxe reports that as "qp has been destroyed" from its own
+> WARN_ON_ONCE(!qp->valid) and then faults on qp->state_lock.
 
-The BCM2835 controller (vc4_hdmi_set_timings()) has the same kind of
-narrow fields but is left alone here, as I have no hardware to test it.
+The rxe "qp has been destroyed" crash doesn't look like it comes from the
+freed cm_id. rdma_destroy_qp() frees the QP and clears id->qp well before=
+=C2=A0
+rdma_destroy_id(), so that post went through a live cm_id. The new check in
+rds_ib_post_reg_frmr() doesn't close that. So please either drop that claim
+from the commit message or fix it separately.
 
-Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39, with this
-change applied to its vc4 driver):
-- kms_invalid_mode: 12 pass / 1 fail, 4 warnings -> 13 pass / 0 fail,
-  no warnings
-- all 12 modes from the monitor's EDID (including 1920x1080i and
-  720x480) are still listed, and none is reported as rejected
+>=20
+> Clear ic->i_cm_id before destroying it, so a racing reader sees NULL
+> rather than freed memory, and check the pointer in rds_ib_post_reg_frmr()
+> the way rds_ib_unreg_frmr() already does - it is the one FRMR site that
+> dereferenced it without a test.
+>=20
+> This does not serialise the two sides: a reader that has already loaded a
+> non-NULL pointer can still be preempted before using it.  Closing that
+> would mean giving the registration path the exclusion the other users of
+> ic->i_cm_id have, which is a larger change than this one.
+>=20
+> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
+.
+>=20
+> Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registrat=
+ion mode")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 
-The failure was found with igt-gpu-tools. The fix and this changelog
-were written with the help of an AI coding assistant (Claude); the
-testing above was done on real hardware.
+Nit: as written, the sob chain says Kapil handled the patch before its auth=
+or did. If
+Kapil co-developed this, his Signed-off-by needs a Co-developed-by ahead of=
+ it.
 
-Fixes: 8323989140f3 ("drm/vc4: hdmi: Support the BCM2711 HDMI controllers")
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-Changes in v2:
-- Compare against FIELD_MAX() instead of FIELD_FIT(), which misses
-  overflows with the u32 VC4_MASK() masks.
-- Also check the even field's vertical back porch.
-- Check the adjusted mode again in atomic_check() after the DBLCLK
-  fixup.
-- Use my full name.
-All three were pointed out by the Sashiko review bot. v2 is build
-tested (W=1). I checked the new logic against v1 in a userspace copy
-of the function: the same 8 common modes (1080p/i, 480i/576i DBLCLK,
-720p, 4K30, ...) are accepted, and the three cases Sashiko described
-are now rejected. The hardware test above was done on v1.
+> ---
+>  net/rds/ib_cm.c   | 12 ++++++++++--
+>  net/rds/ib_frmr.c | 12 +++++++++++-
+>  2 files changed, 21 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index 16bfeaaf3b97..17d748f08607 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+> @@ -1077,6 +1077,7 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path=
+ *cp)
+>  {
+>  	struct rds_connection *conn =3D cp->cp_conn;
+>  	struct rds_ib_connection *ic =3D conn->c_transport_data;
+> +	struct rdma_cm_id *cm_id;
+>  	int err =3D 0;
+> =20
+>  	rdsdebug("cm %p pd %p cq %p %p qp %p\n", ic->i_cm_id,
+> @@ -1178,7 +1179,15 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pat=
+h *cp)
+>  		if (ic->i_recvs)
+>  			rds_ib_recv_clear_ring(ic);
+> =20
+> -		rdma_destroy_id(ic->i_cm_id);
+> +		/* Clear the pointer before freeing what it points at.
+> +		 * rds_ib_unreg_frmr() and rds_ib_get_mr() read ic->i_cm_id
+> +		 * without holding anything that excludes this teardown, and
+> +		 * rds_ib_remove_conn() below can sleep, so a pointer left
+> +		 * behind here is one they dereference after the free.
 
-v1: https://lore.kernel.org/all/20261126025311.640543-1-rongh7426@gmail.com/
+rds_ib_remove_conn() doesn't sleep, it only takes spinlocks, so the "can sl=
+eep"
+part should be reworded here and in the commit message. Also, the load and =
+NULL
+check are in rds_ib_post_inv(), not rds_ib_unreg_frmr(), so this comment, t=
+he one
+in rds_ib_post_reg_frmr() and the commit message should refer to that inste=
+ad.
 
- drivers/gpu/drm/vc4/vc4_hdmi.c | 76 ++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/vc4/vc4_hdmi.h |  6 +++
- 2 files changed, 82 insertions(+)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
-index f3ec65d..9e4d6c5 100644
---- a/drivers/gpu/drm/vc4/vc4_hdmi.c
-+++ b/drivers/gpu/drm/vc4/vc4_hdmi.c
-@@ -1254,6 +1254,61 @@ static void vc5_hdmi_set_timings(struct vc4_hdmi *vc4_hdmi,
- 	drm_dev_exit(idx);
- }
- 
-+/*
-+ * FIELD_FIT() can't be used here: VC4_MASK() makes the masks u32, so
-+ * FIELD_FIT() shifts the value as a u32 and loses its upper bits (a
-+ * vertical sync of 256 lines would pass for the 5-bit VSP field).
-+ * Compare against the field's maximum instead. Taking the value as s64
-+ * also rejects differences that went negative.
-+ */
-+static bool vc5_hdmi_fits(u32 max, s64 val)
-+{
-+	return val >= 0 && val <= max;
-+}
-+
-+#define VC5_HDMI_FITS(field, val) vc5_hdmi_fits(FIELD_MAX(field##_MASK), val)
-+
-+/*
-+ * Check that every value vc5_hdmi_set_timings() writes fits in its
-+ * register field. Such a mode would otherwise be programmed with
-+ * truncated timings, and VC4_SET_FIELD() would warn about it on every
-+ * modeset.
-+ */
-+static enum drm_mode_status
-+vc5_hdmi_timings_valid(const struct drm_display_mode *mode)
-+{
-+	bool interlaced = mode->flags & DRM_MODE_FLAG_INTERLACE;
-+	u32 pixel_rep = (mode->flags & DRM_MODE_FLAG_DBLCLK) ? 2 : 1;
-+	struct drm_display_mode m;
-+
-+	drm_mode_init(&m, mode);
-+	drm_mode_set_crtcinfo(&m, CRTC_INTERLACE_HALVE_V);
-+
-+	if (!VC5_HDMI_FITS(VC5_HDMI_HORZA_HAP, m.hdisplay * pixel_rep) ||
-+	    !VC5_HDMI_FITS(VC5_HDMI_HORZA_HFP,
-+			   (m.hsync_start - m.hdisplay) * pixel_rep) ||
-+	    !VC5_HDMI_FITS(VC5_HDMI_HORZB_HBP,
-+			   (m.htotal - m.hsync_end) * pixel_rep) ||
-+	    !VC5_HDMI_FITS(VC5_HDMI_HORZB_HSP,
-+			   (m.hsync_end - m.hsync_start) * pixel_rep) ||
-+	    !VC5_HDMI_FITS(VC5_HDMI_VERTB_VSPO, m.htotal >> (2 - pixel_rep)))
-+		return MODE_H_ILLEGAL;
-+
-+	/* The even field's back porch is one line shorter than the odd one's. */
-+	if (!VC5_HDMI_FITS(VC5_HDMI_VERTA_VSP,
-+			   m.crtc_vsync_end - m.crtc_vsync_start) ||
-+	    !VC5_HDMI_FITS(VC5_HDMI_VERTA_VFP,
-+			   m.crtc_vsync_start - m.crtc_vdisplay) ||
-+	    !VC5_HDMI_FITS(VC5_HDMI_VERTA_VAL, m.crtc_vdisplay) ||
-+	    !VC5_HDMI_FITS(VC4_HDMI_VERTB_VBP,
-+			   m.crtc_vtotal - m.crtc_vsync_end) ||
-+	    !VC5_HDMI_FITS(VC4_HDMI_VERTB_VBP,
-+			   m.crtc_vtotal - m.crtc_vsync_end + interlaced))
-+		return MODE_V_ILLEGAL;
-+
-+	return MODE_OK;
-+}
-+
- static void vc4_hdmi_recenter_fifo(struct vc4_hdmi *vc4_hdmi)
- {
- 	struct drm_device *drm = vc4_hdmi->connector.dev;
-@@ -1633,6 +1688,15 @@ static int vc4_hdmi_encoder_atomic_check(struct drm_encoder *encoder,
- 			return -EINVAL;
- 	}
- 
-+	/*
-+	 * mode_valid() checked the mode before the fixup above, which can
-+	 * lengthen the horizontal back porch, so check what will actually
-+	 * be programmed.
-+	 */
-+	if (vc4_hdmi->variant->timings_valid &&
-+	    vc4_hdmi->variant->timings_valid(mode) != MODE_OK)
-+		return -EINVAL;
-+
- 	/*
- 	 * The 1440p@60 pixel rate is in the same range than the first
- 	 * WiFi channel (between 2.4GHz and 2.422GHz with 22MHz
-@@ -1656,6 +1720,14 @@ vc4_hdmi_encoder_mode_valid(struct drm_encoder *encoder,
- {
- 	struct vc4_hdmi *vc4_hdmi = encoder_to_vc4_hdmi(encoder);
- 
-+	if (vc4_hdmi->variant->timings_valid) {
-+		enum drm_mode_status status;
-+
-+		status = vc4_hdmi->variant->timings_valid(mode);
-+		if (status != MODE_OK)
-+			return status;
-+	}
-+
- 	if (vc4_hdmi->variant->unsupported_odd_h_timings &&
- 	    !(mode->flags & DRM_MODE_FLAG_DBLCLK) &&
- 	    ((mode->hdisplay % 2) || (mode->hsync_start % 2) ||
-@@ -3233,6 +3305,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi0_variant = {
- 	.csc_setup		= vc5_hdmi_csc_setup,
- 	.reset			= vc5_hdmi_reset,
- 	.set_timings		= vc5_hdmi_set_timings,
-+	.timings_valid		= vc5_hdmi_timings_valid,
- 	.phy_init		= vc5_hdmi_phy_init,
- 	.phy_disable		= vc5_hdmi_phy_disable,
- 	.phy_rng_enable		= vc5_hdmi_phy_rng_enable,
-@@ -3261,6 +3334,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi1_variant = {
- 	.csc_setup		= vc5_hdmi_csc_setup,
- 	.reset			= vc5_hdmi_reset,
- 	.set_timings		= vc5_hdmi_set_timings,
-+	.timings_valid		= vc5_hdmi_timings_valid,
- 	.phy_init		= vc5_hdmi_phy_init,
- 	.phy_disable		= vc5_hdmi_phy_disable,
- 	.phy_rng_enable		= vc5_hdmi_phy_rng_enable,
-@@ -3289,6 +3363,7 @@ static const struct vc4_hdmi_variant bcm2712_hdmi0_variant = {
- 	.csc_setup		= vc5_hdmi_csc_setup,
- 	.reset			= vc5_hdmi_reset,
- 	.set_timings		= vc5_hdmi_set_timings,
-+	.timings_valid		= vc5_hdmi_timings_valid,
- 	.phy_init		= vc6_hdmi_phy_init,
- 	.phy_disable		= vc6_hdmi_phy_disable,
- 	.channel_map		= vc5_hdmi_channel_map,
-@@ -3315,6 +3390,7 @@ static const struct vc4_hdmi_variant bcm2712_hdmi1_variant = {
- 	.csc_setup		= vc5_hdmi_csc_setup,
- 	.reset			= vc5_hdmi_reset,
- 	.set_timings		= vc5_hdmi_set_timings,
-+	.timings_valid		= vc5_hdmi_timings_valid,
- 	.phy_init		= vc6_hdmi_phy_init,
- 	.phy_disable		= vc6_hdmi_phy_disable,
- 	.channel_map		= vc5_hdmi_channel_map,
-diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.h b/drivers/gpu/drm/vc4/vc4_hdmi.h
-index b1f41d5..397ebaf 100644
---- a/drivers/gpu/drm/vc4/vc4_hdmi.h
-+++ b/drivers/gpu/drm/vc4/vc4_hdmi.h
-@@ -71,6 +71,12 @@ struct vc4_hdmi_variant {
- 			    struct drm_connector_state *state,
- 			    const struct drm_display_mode *mode);
- 
-+	/*
-+	 * Callback to check that the video timings of a mode fit in the
-+	 * timing registers of the HDMI block. Optional.
-+	 */
-+	enum drm_mode_status (*timings_valid)(const struct drm_display_mode *mode);
-+
- 	/* Callback to initialize the PHY according to the connector state */
- 	void (*phy_init)(struct vc4_hdmi *vc4_hdmi,
- 			 struct drm_connector_state *conn_state);
--- 
-2.51.1.windows.1
+> +		 */
+> +		cm_id =3D ic->i_cm_id;
+> +		ic->i_cm_id =3D NULL;
+
+Since the readers are lockless, please use WRITE_ONCE() for the store and a
+single READ_ONCE() snapshot in the readers (rds_ib_get_mr() currently loads
+ic->i_cm_id twice). Also, the same free-then-clear ordering appears on both
+error paths in rds_ib_conn_path_connect(), so please apply the same change
+there.
+
+
+> +		rdma_destroy_id(cm_id);
+
+> =20
+>  		/*
+>  		 * Move connection back to the nodev list.
+> @@ -1186,7 +1195,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path=
+ *cp)
+>  		if (ic->rds_ibdev)
+>  			rds_ib_remove_conn(ic->rds_ibdev, conn);
+> =20
+> -		ic->i_cm_id =3D NULL;
+>  		ic->i_pd =3D NULL;
+>  		ic->i_send_cq =3D NULL;
+>  		ic->i_recv_cq =3D NULL;
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac..09e732ac2324 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
+> @@ -124,6 +124,7 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibm=
+r)
+>  {
+>  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
+>  	struct ib_reg_wr reg_wr;
+> +	struct rdma_cm_id *i_cm_id;
+>  	int ret, off =3D 0;
+> =20
+>  	while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <=3D 0) {
+> @@ -164,7 +165,16 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ib=
+mr)
+>  			IB_ACCESS_REMOTE_WRITE;
+>  	reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
+> =20
+> -	ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+> +	/* Check it the way rds_ib_unreg_frmr() does: the teardown clears
+> +	 * ic->i_cm_id, and nothing here excludes it.
+> +	 */
+> +	i_cm_id =3D ibmr->ic->i_cm_id;
+> +	if (!i_cm_id || !i_cm_id->qp) {
+> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> +		ret =3D -ECONNABORTED;
+
+This should return -ENODEV like rds_ib_get_mr() does, so that sendmsg() get=
+s
+-EAGAIN and a reconnect is started.
+
+> +		goto out_inc;
+> +	}
+> +	ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+>  	if (unlikely(ret)) {
+>  		/* Failure here can be because of -ENOMEM as well */
+>  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+
+Lastly, the CI shows a conflict with commit 5b61d9aed8f6 ("net/rds: give
+cm_id->context a reference on its  connection") in net-next. This patch tar=
+gets
+net, but we should mention the conflict below the --- in v2 so the maintain=
+ers
+know to expect it.
+
+Thanks for working on this!
+Allison
 
