@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051381;
-	b=MPRPYn5SFB4a9LnW83pk7ZiIg9hGvn/uz2GzqdsLYfg/cbORFm8p47AgLIF4pAiThsyR
-	 pyJYaENRaKbeKuR/M9f87RyzYu1SqUYYoJzyDQ4ptQ94bqtCi5BdD/EIERZSJKvCuIJp7
-	 s/WmtrrU5nTxD9KzKgjysfDQK1z5YNr8E6xXyuqyQwzu+dOfqTARlhDYvnJy+ixpGAzoN
-	 XhAqf1UKHmAWqtCbtJHRCX67WkwNmI0WooCAdx3X7DxgULTiQ+TfK9eVYvzWZCb7Sx0UR
-	 v0yju4o5fTnZbKcL1sy/A0vMEpbB9stETKqYERPqoWx/XEksScHM4jCOxv8wi6uqnmw==
+	t=1796051394;
+	b=sSPXHD0NaIUFrh75pd+ivb9RzyZMY+xHd0Jkrpblj09jAhHXbceYZFgg6fzWM4C3P4ey
+	 vtSqND0M4cgy3s0UcqimOlT+j7XQLdVr9CmFrJDdDH5O8wQ6HNVwUT9p6grrH/F5dmy7k
+	 MyKFo3M9jkIErlFcskkN+ekwL7XPW2DpwYrC+Jf5eTzeEKuzQgb/AyrQ8bbhnuT2V9xTV
+	 FjD59ROYr0LmoA2mLxnKpXsoUAdA+bhKww+gkCkSNs08Jxxr497/c5ApW+El8Pfxqcdpv
+	 nJHQzcrhJmWjUsKIvN6wzikTTnOlfjjN5mKkgJlSnF6/bDVKxaWwuJJptnXpfH3o0sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051381;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=skPj4XuURWCZdRDlKoYVxz1KPGsDqmsUAc0XGGOZb/Y=;
-	b=FYv90oegHOX+E4CJIiQatxZnlIRlDcue1aMWcOWOoVktqXxMxd5Wq3ChXOoMN3MHdsYg
-	 FUAmqa5BefHdnw++jwl03Xy1PZH4/m8jNT3Nan4NbquEf5S5L45JUNpKbk4kbVsQtIAst
-	 9WVTwxDjQHs+p43ZtzqOO195CPI2RkhNTqHuTRxZ19ULKSZrk2ljVCK9U1H4PiNXzPtF9
-	 dwd9IL4r1g2TNAVZZonq8ojTXuKngiRnQTP1TD3dBBP/L5aYWXY2FsQr7fdn7oH5U4ZMT
-	 8nnErPLeueNuPL9Je295Yk/t6oeDLiBc2D2nyInpgPGzGOp9XUKZiU+/xRMMWesVyJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051394;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=boK2XKuAPnivxN6mtQepvagOUQ07cCPMlR2zHaK8h5U=;
+	b=nzMUqNqJW8ebZm3yYwl1f4DE2ARureENb5N2A++O4UWYITuMDpzJBTy3J6FlLmMEpnis
+	 h5Y9teDb527yGloNDPYlXdNxh0RVFnn9LXclM/ku7YxHeChxgCug7YLmAwQewMcQrcqQS
+	 ZHLLte782VGIaYch1sewy11lLmrUixo1Hdbm/VN7B/PI+gyXFLB5zKz3ur+/M0tBJ5WU0
+	 3WFyEOZAVmHRiqAhvUa3XXl2RXmQTrbrmYz1SKeJwVXLH+Mppt6oPbRCzzYBquX/ZZQ7e
+	 Zl9PPKhALSeM11Uv9D6q5wTMKIcznPFSB0znd21jVnt+wLNY2I8QF3U8uq4AbAn1I2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tvr9rqCC;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGBT4qlS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83760606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83760606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60409606A31C;
+	Mon, 30 Nov 2026 15:09:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tvr9rqCC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9014C1A1891;
-	Mon, 30 Nov 2026 15:09:35 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5D9746007C;
-	Mon, 30 Nov 2026 15:09:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1BAB811EA024F;
-	Mon, 30 Nov 2026 16:09:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796051370; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=skPj4XuURWCZdRDlKoYVxz1KPGsDqmsUAc0XGGOZb/Y=;
-	b=tvr9rqCCIQGFG7iGmkeuEo8D83suAJOIijsX9kjlG9ooW31bJLOVqPp6sB3isbQS85ylUR
-	ZCNLOEq7HcEOvmw22CWsbc+KuF2wUT9dPqCES4TLUnprRO/kKdg1KK0MDgvqHnBnfBYiyu
-	cYnvhe+gAFmVyJ6iH9H6KxCU3gOxRpyBxbCtTbJL+ifRbGSFYzbDNysJTk5IBy9r99lU+M
-	0/zuFZPffPC1vzF03mpuI7Onmuo7eKXpg9QCmnJh4IJ1SctTPXt7z5xiNwCO/evsrMFWGY
-	7DNMvYNkx0pPGftPK73bYaHDHqRtyBEUlcZD8SsVOsxgaIshxGqu+AnPQqMRnA==
-Message-ID: <e901e046-81b7-4fa3-9cfd-dd70a4d63712@bootlin.com>
-Date: Mon, 30 Nov 2026 16:09:25 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGBT4qlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B10D1F00919;
+	Mon, 30 Nov 2026 15:09:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796051394;
+	bh=boK2XKuAPnivxN6mtQepvagOUQ07cCPMlR2zHaK8h5U=;
+	h=Date:From:To:Cc:Subject;
+	b=JGBT4qlSjSthHUWu2Auef0csuyq9ya+EpYJgGhaBPn8ZwOfMPbUVaC2WR99Aelc6q
+	 LtKXzR7mEmoKyk4xxITonPE7IAuzWZFaapS8XTAOrPy80inGRqfvQgt5C9eeUxeepq
+	 lnZ5GFGv9lYQ24f3fQb+A557gG4vYbjG3A/gpaW6USjsndHvxwjl83EFs8o8nXrR+j
+	 662Q+5ir6U2iQwSo1ZUyTS7MApn2drrrkL5jaiOm49flJgt33y83Hj3FANX3yeSLfK
+	 rylG5Ju9NemcLHQRuzaGMG/BwuxBLMcL7Ovwo0QGh5mwRkRLIcnud5lMU2Z/XzMAdN
+	 mXr53YruYDnmw==
+Date: Mon, 30 Nov 2026 15:09:50 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Marc Zyngier <maz@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the arm64 tree
+Message-ID: <aw2RvlzRomXViNR0@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,45 +57,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
- power management
-To: Jonas Jelonek <jonas@jonasjelonek.de>,
- Oleksij Rempel <o.rempel@pengutronix.de>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Russell Senior <russell@personaltelco.net>
-References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="JNQd3vmAWR5uqQ0u"
+Content-Disposition: inline
 
-On 11/30/26 00:46, Jonas Jelonek wrote:
-> From: Russell Senior <russell@personaltelco.net>
-> 
-> The MCU may have any power management mode configuration by default
-> but the driver should ensure that the MCU performs dynamic power
-> management with priorities as advertised. On certain devices, the
-> default MCU configuration ships with another default, possibly
-> preventing any power delivery.
-> 
-> Both protocol generations define the mode-setting command, and no
-> firmware lacking it is known. Fail probe if the command fails rather
-> than register a controller advertising dynamic power management without
-> having established that policy in the MCU.
-> 
-> Select the mode before deasserting the hardware port gate, so a failure
-> to establish the management policy does not ungate the ports.
 
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
+--JNQd3vmAWR5uqQ0u
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Thank you!
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Hi all,
 
+After merging the arm64 tree, today's linux-next build (x86_64
+allmodconfig) failed like this:
+
+/tmp/next/build/include/clocksource/arm_arch_timer.h:113:13: error: unused =
+function 'read_sched_clock_is_arch_counter' [-Werror,-Wunused-function]
+  113 | static bool read_sched_clock_is_arch_counter(const struct clock_rea=
+d_data *crd)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Caused by commit
+
+   71c11e8be95d2 (clocksource/drivers/arm_arch_timer: Add read_sched_clock_=
+is_arch_counter() predicate)
+
+(it's missing an inline on the new stub function).  I have used the tree
+=66rom next-20261127 instead.
+
+--JNQd3vmAWR5uqQ0u
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNkb0ACgkQJNaLcl1U
+h9CS4Af8CM8XcBHqD44HO4CuEHifpUlISoKRv7QC764GYFp1jL81mN/0RUDh+Shi
+TkuyDo44Y9Ah3FitfcVVYOYFuNOX+KuXm9PPKdjDrWZF0TjBmnXRRqf0U6HNtZ5A
+6ludY/OLUEIM3bP7PRmDOFKKIQ9BmSFFOlAmDXbucaW0D4KeZrW/UKhZPPGdjPAT
+cOKDXGNvBuUby1sBpWQ/edUhFb0Wr4JSJlnLemw6rQbN8iNbdAeFXTDaOGNw0PSI
+k+yUuJ9LF6EZpu5tJfxyaDROwo0IvZazk3Dje90fyHd6VlANQrcsjJJwoOxVBDUt
+47qy9fRugTHPY/5o7aGEgQ76cZ6EsA==
+=y4lW
+-----END PGP SIGNATURE-----
+
+--JNQd3vmAWR5uqQ0u--
