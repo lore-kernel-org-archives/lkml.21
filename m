@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056323;
-	b=nGXZK3kxOyasWY9tRBVQMtsBVMWuLL/hzVdCdvcyD/twCzR1LtNAqlSByBYqGLM3J5J+
-	 aS8f2QVcz7YK2bkXAFXUlJDlD8kz2KiSxKBaPWISyqc3g5oYZJADnstx6a4oALfQ2r8BW
-	 Fv2+PpS9OnnCQs0qFHlZIWQFmlt17+Y4rqDgQDnmWlTGif9NlNvRk26z7eijsCJgPcpvp
-	 pRleEtn/i2PnVUVzuGAIHwBtq2AciZbZBhy7btwcR1QukR+c0k8n4hGBcxPLPx5RRTbek
-	 VxfGTDT+wxFa9XKq1oZUfw85soaGHEcotQOaKRKiyvG1xAzkHOsb5winkIAJRThQiMg==
+	t=1796056324;
+	b=5MOcwp0Y/8KYU5vSZYaoo0PJAEuDtDaSAA0a5K/GtOStBs0fgMohYTva6tKIfuHDa/8H
+	 6ykY89Buq11JLK3vG+rhnxw8bVZs9I5Ex0/sxwB1DZOqaOCqK/rsHXrSTk9JldjqB3era
+	 iPSfWe3awkxVMcsYTVApzdCd0hb0XweN49ifjPu3Fcs4RkLjbnYuRKU0VSRS+rdHtU0k3
+	 DhckW/tePRnNBf+wDhbPifi3exPeBLtOpNFdfb2AlXK3DJS/XYBghBm/JH/V0ZK70iKo6
+	 /TCoGgvj38fPy8sTaAyoeBAHSI9YK51lTzx3KFEHTURn/03PzXXi+SJFx1xxhY0y1/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056323;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=i9+x9kUjaQb6ipSZkthC+fwW4zFvCbyzeWd6qtL7IOs=;
-	b=esO2ZJJ18KgxpmkBH/ZdcXz1en6zB/yJ07O9D4RZLHx2G4NZ1iqCvbIP7F5rouQ5AnEI
-	 vR5PB5CqH7xr8XoqfeQ/vj1jpd5009FALCRllZg9GcC8kfahy4Pk/gyUeE+fAACoIfr8A
-	 4EuW2/A7qvRNPDcWPTjuF5arB3m61O5wS5uFzzEDBhEQYqEw7nRCDuHLMdWieV6c8csYn
-	 E6TzZPnKmpa1ftNKoCmAm0D0XsXwCHh24oaiW0CozoOKsY8SixC2rRWVTDCY35uF9/pL7
-	 WPAiOjTotlAE0b3ytfpwLYfIR5ifc9iFlSXYjCVjMM1Tm1/B/CKPleTBnx4RfGZmG5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056324;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
+	b=C5oFoejdau/mVi2YhQ28WSgehD5vQIekn90UxePatix5sYN9EqH0VsJ5BJZ69t4HCdVr
+	 BdOO4gE2oRhr8EQf2FbgCDwQ5K3k2oCd2QzSnyzvk6KKVlB7E9DDb2Yp3ttSjb2ZEF7x2
+	 yrtGi3CN66HQasakk9szdVYeO9Ezn8NK0BzHOgTxBrV+IcnRjJWA16jbK5SCHY3ZDUbOj
+	 0miam5e0aJSs3xxPzZUFfM9jysDw2nuG94aAz1KTJDKV4+F7W8vgwJ2xpDffPRbKdQhRq
+	 gZMjIVFV8NitbwnBdCYc/Cq/G9LvqxjrECvwriqczK5QzUfwNjZAOrD0oY0rAq7svig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=JHmZNQNK;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IBewGlDL;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8157606A31C;
-	Mon, 30 Nov 2026 16:32:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8157606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96602606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96602606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=JHmZNQNK
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jdV0Z3zTjzKvms;
-	Mon, 30 Nov 2026 17:31:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796056318; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=i9+x9kUjaQb6ipSZkthC+fwW4zFvCbyzeWd6qtL7IOs=;
-	b=JHmZNQNKLjZnVJCPTSooMX/QLzspjkxOhNVsOOvzObzF4qsYE9+tWSgsa4kJwLYJDv34oa
-	vUyUZUchDiwfjBIBNRlYP1tiafdjfCpRo1HH+cGRhl0ZlJD2+xfVgWNXmXK06KPP486ODo
-	Jhd6T97WdfpseginDUJ2xIQg67KXYM/KNu+bfOoSiGyKFwvfCXWYj6/1fjly94KJMn1u9R
-	vKfvwu28oM1m7sB5+cBaTpUvN6j+uXhiIh1gWmZNyHEyES30I963zOkjxvd7/rYQAxMrVb
-	WRgI6ohf4it5CC9ngvdvrcMqdI8F/r7XziHSIwvyc7f3fWl4H3jy0QLzgb7WqQ==
-Message-ID: <649a3337c3a51bd5d8fc677e531aba4fd0a0afe9.camel@mailbox.org>
-Subject: Re: [PATCH] drm/sched: Sanitise wqueue_start/wqueue_stop/is_stopped
- interleavings
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Boris Brezillon <boris.brezillon@collabora.com>, Nicolas Frattaroli
-	 <nicolas.frattaroli@collabora.com>
-Cc: Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich
- <dakr@kernel.org>,  Philipp Stanner <phasta@kernel.org>, Christian
- =?ISO-8859-1?Q?K=F6nig?= <ckoenig.leichtzumerken@gmail.com>,  Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>, Luben Tuikov
- <luben.tuikov@amd.com>, 	dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, 	kernel@collabora.com, stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:31:56 +0100
-In-Reply-To: <20261130102418.68ed62fd@fedora1.home>
-References: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
-	 <20261130102418.68ed62fd@fedora1.home>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IBewGlDL
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f020d0169eso52765155ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:32:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796056323; x=1796661123; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
+        b=IBewGlDL8n4jbHRB9YjiGh7QxcaINi+ZpUihQUCQe5WYhRB3Z6BnV6MkP63d0Y2m9y
+         jCiw6jWMRlYpVnvhc+a8XKsik16iLRtKb3vaJFeA8D05giZ9J8crtFsRhObhsiI9iHHd
+         8DRJXmH9CuiLbnR/EmhQq3dhFxnbuu6EteToVzquuZkyxFyNtgMOC2MiRfyQGtJzm9sg
+         XCkKcgWhJv+kFpp5+QxxIoyUC82EL/hJy3hZV5cAXuvk8H38si4yvRGc3iBTZrElKorY
+         I1+Az3cJ7k+EqdFVsWnw97LsikDQaxWIbs+Rokx3nda3nWdu1cWkN5yGp3Cq1l0/qdFD
+         gGdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056323; x=1796661123;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cFKU1y1OWe+LNLr+YaRB0AV498oXIR99K/+LSMoaJbc=;
+        b=XiiQoFc5EdakIQnphkjqW7GnED+eDz2Tll3Ulr8+FZPxm4jYinT1CcsQrx8TU11xi1
+         xOHCA3rWto2Io2JNCFBwAJLXBOPWEGBsmHlCVkL/54ymkl1sLegn3F94EbeN9WPPzHd3
+         u+g84StWn1D0UTPFCgwhnZ0iq9/FX2PfXR993yLIL7Z4ihoGRg/iPNQLPrjM6mbOsWBS
+         bM01rlqX7ehP8EpfNef5Rg6J9ASmAEJVDe8CmaKUXZjy1//Qi7+YY/YTcUe087vwm9Qd
+         pONToNAXVFooD1feoU6Yw9HmbzOZ/eyZQGQFV+CHhctcLTgUWIQW34fXuNixF41kV7lH
+         q6tQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9fiLWABUIbeFVXrScuIG5iyIRLj9tG6sa9fvngOFIbSQzq8N1fgep3McJbHrnjyI72RvU/ksAA4DEvCM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wGIKIzdlPjLp63JxsTPpgr0JBQzCW7qXrao/ITaSg62Ets4yv
+	9SVdEudeU0KwIClSjUgkOOA2Lzag0S+MMFf4g1RwkekVg/Pcd6AGUMicehu4tpMr7a8=
+X-Gm-Gg: AZFdTZdcD/0HNg/c6gGL7sIYBN9Yhp91SM5FcBB0+uz/veScJ2cGlPvRcIxsGO1Ihoi
+	GtPdKufd7W45rZ9TbD1de0QjZHsd/MA+rgI18ug/6VEIq+ReVEoZxw/H5f3WTb4i9ONmCOPeE3D
+	r/LqFB2gCWKPsnNKNg/NuWnBmqCV0upHdtpM+7RWjHlF8+rUip8ViGbF+WdgpXrEqVqoS3fnJJg
+	HY15Xo1/3iT4TnlCL5CuK335W9Wkmfd1nRwQWpux46BnIurvNOaPqbH297L3GiwbD9JKc1tkLkm
+	OkaiRUw9LS6yLMZh4EM3IQ7WvgsCXLxRhrfploMfbUTKXRcLFLtcN6O5gjXsS4Uo82HOy0QrACR
+	qfWVtpJl3PfnaSTF3y9okb9A4ojuHKBExlhgpSFPOrfLlLK5Ncg/WePJn05Koe9SEnrRQJw0Qty
+	CYvy7moJIVEU/r3o9ZvQcD1CKdcyptHTIuZ3amc5WFvsWjL7QydCX7AYZgyRXsxtrnZXqNMPUb8
+	5Si3NaXHtqNFVmF2Ry1dKkHpIxFu3B6yczz5WiHu9jwBFHGxAJTRwHr5MxLjLH0bOhhPC37srik
+	r3A/IwDo16sdxMTD87+2Bizjb8nbzGEz
+X-Received: by 2002:a17:902:e5c1:b0:2f0:44b2:645c with SMTP id d9443c01a7336-2f044b26739mr350467835ad.2.1796056322543;
+        Mon, 30 Nov 2026 08:32:02 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:c67b:8f68:1819:dc4b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84425sm171171885ad.6.2026.11.30.08.32.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:32:02 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:32:00 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: shyckless@gmail.com
+Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
+	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] remoteproc: omap: Fix cleanup after timer start failure
+Message-ID: <aw2lANZrMmYdyh6q@p14s>
+References: <20261118-omap-rproc-v1-1-c2824060fd10@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,66 +96,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 2b94835fa579ef2ec45
-X-MBO-RS-META: mfthbuy5z7g3bu8ttq1sdtuyzax7zyua
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118-omap-rproc-v1-1-c2824060fd10@gmail.com>
 
-On Mon, 2026-11-30 at 10:24 +0100, Boris Brezillon wrote:
-> Hi Nicolas,
->=20
+On Wed, Nov 18, 2026 at 03:38:25PM +0000, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> When omap_rproc_start_timer() fails in omap_rproc_enable_timers(), the
+> error handling has three problems.
+> 
+> First, the stop loop also stops the timer that failed to start:
+> 
+> 	while (i >= 0) {
+> 		omap_rproc_stop_timer(&timers[i]);
+> 		i--;
+> 	}
+> 
+> omap_dm_timer_start() drops its runtime PM reference when
+> pm_runtime_resume_and_get() fails, so stopping that timer calls
+> pm_runtime_put_sync() once more than it should.
+> 
+> Second, the loop leaves i at -1 and then jumps to put_node, which falls
+> through to free_timers:
+> 
+> 	while (i--) {
+> 		...
+> 		omap_rproc_release_timer(&timers[i]);
+> 
+> With i == -1 the condition is true and the first iteration uses
+> timers[-2]. The loop then keeps going through negative indexes.
+> 
+> Third, when configure is true, put_node puts np again. The parse loop
+> already put every node it got, and np still points at the last one, so
+> that reference is dropped twice.
+> 
+> Only stop the timers that were started. On resume (configure == false)
+> return the error and keep the timers: they still belong to the driver
+> and are released later by omap_rproc_disable_timers(rproc, true). On the
+> first start (configure == true) release all the timers that were set up
+> and skip put_node, since no node reference is held at this point.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: e28edc571925 ("remoteproc/omap: Request a timer(s) for remoteproc usage")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Compile tested on arm with clang (W=1, no new warnings). I don't have
+> the hardware, so the failure path hasn't been run.
+> ---
+>  drivers/remoteproc/omap_remoteproc.c | 11 +++++++----
+>  1 file changed, 7 insertions(+), 4 deletions(-)
+>
 
-[=E2=80=A6]
+Applied.
 
->=20
-> This feels clunky given the newly introduced lock is taken in the
-> stop/start helpers. I get that drm_sched_is_stopped() is the reason you
-> have to enforce ordering with smp_store_release(), but mixing a lock
-> for write accesses and lockless mechanism for read accesses feels odd.
-
-+1
-
-> > =C2=A0bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
-> > =C2=A0{
-> > -	return READ_ONCE(sched->pause_submit);
-> > +	/*
-> > +	 * Ensure drm_sched_wqueue_{stop,start}() && drm_sched_is_stopped()
-> > +	 * gives a consistent view to any observer that ensures no concurrent
-> > +	 * starting or stopping operation is ongoing.
-> > +	 */
-> > +	return smp_load_acquire(&sched->pause_submit);
->=20
-> This is all super fragile IMHO, because it relies on the fact the state
-> of the scheduler doesn't change between the moment this helper is called
-> and the moment the caller decides to do something with the result.
-
-+1
-
-> Acquiring the newly introduced pause_lock doesn't help unless we turn
-> drm_sched_is_stopped() into drm_sched_is_stopped_locked() and force the
-> caller to check the pause_submit state and do the associated action
-
-The "caller" is the right keyword here.
-
-> My gut feeling is that we should find a way to kill
-> drm_sched_is_stopped() altogether and try to find a replacement for all
-> the current users.
-
-This existing is_stopped() mechanism seems to be yet another relic
-where the gpu_scheduler is used a synchronisation mechanism and a
-storage vessel for knowledge that lies in the driver.
-
-The driver stops the scheduler, so it knows that it has stopped it. Why
-does it need to check at another place with drm_sched_is_stopped()?
-
-I agree that this function shouldn't exist, and the state for which
-function it has called on which object should be stored in driver data.
-A first glance at the xe code looks as if there is synchronisation with
-a mutex in place there, which is likely the reason why the explosion
-has not been observed there.
-
-amdgpu also seems to hold a mutex, except for in
-amdgpu_multi_ring_reset_helper_begin().
-
-@Christian, any info on that?
-
-
-P.
+Thanks,
+Mathieu
+ 
+> diff --git a/drivers/remoteproc/omap_remoteproc.c b/drivers/remoteproc/omap_remoteproc.c
+> index f52a531877ae..d50f2e993c4e 100644
+> --- a/drivers/remoteproc/omap_remoteproc.c
+> +++ b/drivers/remoteproc/omap_remoteproc.c
+> @@ -418,11 +418,14 @@ static int omap_rproc_enable_timers(struct rproc *rproc, bool configure)
+>  		}
+>  	}
+>  	if (ret) {
+> -		while (i >= 0) {
+> +		while (i--)
+>  			omap_rproc_stop_timer(&timers[i]);
+> -			i--;
+> -		}
+> -		goto put_node;
+> +
+> +		if (!configure)
+> +			return ret;
+> +
+> +		i = num_timers;
+> +		goto free_timers;
+>  	}
+>  	return 0;
+>  
+> 
+> 
+> 
+> 
