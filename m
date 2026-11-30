@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034824;
-	b=g3PTvQohD626B+oQInx1+uV9uBjYAFc2sitgTU0KvdYvX6UNG/GBqj/r1KQOK9wlWHXj
-	 rpdBTHIFBDYYmzp/i/VJKn/wWoClKPGnuyCniMRngfI3HkJSAymluiQcxXWSD1etcP7jT
-	 ibcEeDs3EfoFgIcTCsiZDwfk4+ETUuIAdRXo3Q32hApiNW17bV6G9QbqsXI4cZsbkvR0U
-	 Db55LK6730wsETpJFM33SccIsVeinW3nMO7PYUifdeixVsXzuVRfIYfXjSnbmK5nH/elQ
-	 j+bdDs8fxYhKEwRWtkJX/EeGD2v2HkwaIVMW+NMQ6jVHizM/r4Ll+wEBsydpJi1FqSw==
+	t=1796034826;
+	b=m0ssYNifmuWb31KFNt4nqva8klEwbPKZiZ+dTvzcvN/eVNQXxLGlBmjg5inuO4nF2SwH
+	 rD3YbctaE3Oq6cCcqmyaEEDIBpkEYkPjbng9G9oIvsrSCWfx5VupNSng7RLzK4nn/Tk0E
+	 XzsJJ6EBNkZFZAOlOj+muWevAXe/ZvPdsHSaLoXBH//SvO8sD1eMzCnmum5FQLaUyu4hY
+	 m0+H/OVVNvPJVCcttfXEyouaulMUd4kQQ6v3hGo5b0uO9E6MOqEraEWHqLRxXifUHHdPm
+	 tvzIZfAkwFcIno0n9NiI1gSaN9RgSv3Cwblc8xULdCKx8OkcebAa33xXDsZq65bj2kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034826;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=FbeBMy1wesb9AYq7j11mTcdR8OaAnQPKeqEmK6qHMCA=;
-	b=RNSz2kHcqrCA96fPygi3OVgiJbuGh8CdmuQv1NWLf0S3HShyaDcFRgjvsuPLucjMpi5f
-	 E8G4OsgIWeci0uH7w7eZpkd3VEdy1ExfsgO17TCtAANF5DCnFr4bgeTsfuyHquI/D07QY
-	 hEg9QkKVrW6v8yLAuSw4VL1a3/xvdwiDk5jZ04CUhYAMq6XTqE5ZBskNCApu35smtue5E
-	 2KAxuWWHbRQPbEQxhGlcw0/zdBUEh9QqmaDv2Xe5Cv1voxiU2Ur18FbA/b/cM7ut0eBzP
-	 H4jhmF1O4kCMkBC3ijnUtX1khg/PR16S8QHd3HAagUp0o8DJhQlZrBO9hEimW7T26GA==
+	bh=XT6t0fSLeYiSUTE7XAM5tpYLLUZwbCT+kHpS/t9tDMY=;
+	b=zilsRqOgBFErocrbJS7OGMnKbok1hNLX8/O4NFsgr5LzwGIKOdpXDyxZPzvSQy18dTcp
+	 7huHwkFBWRgDyq/WFRkW5C8WYKYqNFjGR+v5KissHcdtz50pA9LpSE7cicLWaMFgyU9GI
+	 I+TDDTsCos3r2pIri1SFX5/p7Vbae6342eIHhu9CeQB3wboiXSbArYqcky4rv/lQ5Ve6I
+	 /z9sZk7Abx5w5XTDZBxoQS4Kzl/PMgQ3hc0bCzkLloLGMf4mMf3YL4vrf6mCBtDf3r01l
+	 LoFeSaEpd2ceWiE53DQ5GheWn7wGP9qA53QBOlA5WodVVXO43mdeEOUtbwNn/eudRxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dLaaxJ4H;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="W8/EqCt2";
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B692606A31C;
-	Mon, 30 Nov 2026 10:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B692606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F56606A32E;
+	Mon, 30 Nov 2026 10:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66F56606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dLaaxJ4H
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8/EqCt2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fb
-	eBMy1wesb9AYq7j11mTcdR8OaAnQPKeqEmK6qHMCA=; b=dLaaxJ4HK0zO8gjL44
-	1dSR1jLX5oJ6ipqVPqZmTXLVBxX76DSR3F6kRUgxZcBbKDP+u3VLJC4Q5NeZOt21
-	6HW46TWYTLvYaR7SUAhjpBEU8Jkvrp6cdFL0ktJCWGm4vQg03WFY/pWZFj3bGLY1
-	Jq3AKJgsSEn/qPN0nSrSMyMT4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XT
+	6t0fSLeYiSUTE7XAM5tpYLLUZwbCT+kHpS/t9tDMY=; b=W8/EqCt2LUdIiXC7Eh
+	prkjv5Xpua21sgAKBC950xYJPsX3K2IULc1ZXUtCuq2JAPMCmUdw/7YluFc2CAZl
+	n/Wr6opKzfMktTsYzztfiGG8XSqd0w43ep412/ii+TEFEbUsMixktEdg2KIGFd0K
+	+SY2mVwFNcHiX/ampMc/BeoUk=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v7z9UA1rd+rSMA--.47582S2;
-	Mon, 30 Nov 2026 18:33:34 +0800 (CST)
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnRyTtUA1r8+58LQ--.43174S2;
+	Mon, 30 Nov 2026 18:33:18 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
+To: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	dmaengine@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: cx88: guard against empty active list in cx88_wakeup()
-Date: Mon, 30 Nov 2026 18:33:33 +0800
-Message-ID: <20261130103333.1383896-1-zihengw03@163.com>
+Subject: [PATCH] dmaengine: mediatek: mtk-cqdma: fix list entry type and locking in tx_status
+Date: Mon, 30 Nov 2026 18:33:17 +0800
+Message-ID: <20261130103317.1383850-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -60,43 +64,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v7z9UA1rd+rSMA--.47582S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrZF1xGrW5ArykJF1kJrW8Zwb_yoW8JrWfpr
-	y5Kayjvr48XFW8AFWUA34a9as8uF1FgFWUurW8Cw1SvF4aga18Zr1fta1jqrs0yr1I9FW3
-	uw4rJFy8WF45Jr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j6yIUUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h5xwWsNUP6NowAA3m
+X-CM-TRANSID:_____wBnRyTtUA1r8+58LQ--.43174S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw48Wr4xtFykWFykJr1rCrg_yoW5Jr15p3
+	y5K3y5CrWUtF4xWF4DKF1jqr4rA3Z5KFZ093y7u3ZxCr45Arn0qr17Ca4Y9Fy3Jr92kF97
+	JF47tasxua1jy3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jMsjbUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q5tvWsNUO6ApQAA3O
 
-cx88_wakeup() calls list_entry(q->active.next, struct cx88_buffer, list),
-unlinks it, and calls vb2_buffer_done() without checking whether q->active
-is empty. Because stop_streaming() drains dmaq->active without masking
-MO_VID_INTMSK or synchronizing the IRQ, a racing or trailing risc1
-interrupt can invoke cx88_wakeup() on an empty queue and corrupt the
-owning device struct via a bogus container_of() pointer.
+mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue via
+struct mtk_cqdma_vdesc::node, but mtk_cqdma_find_active_desc() walks
+pc->queue using struct virt_dma_desc::node. This shifts each recovered
+descriptor pointer so vd->tx.cookie reads the wrong field; if it matches
+cookie, to_cqdma_vdesc(vd)->residue reads past the end of the allocation,
+and otherwise active transfers falsely report zero residue.
 
-Return early from cx88_wakeup() when q->active is empty.
+mtk_cqdma_tx_status() also reads cvd->residue after dropping vc.lock and
+pc->lock, racing with tasklet completion and descriptor free.
 
-Found by LLM-assisted static analysis and compile-tested on x86_64.
+Walk pc->queue as struct mtk_cqdma_vdesc and read cvd->residue under lock.
 
+Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
+(slab-out-of-bounds before the fix; 0 KASAN findings after).
+
+Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/media/pci/cx88/cx88-core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/dma/mediatek/mtk-cqdma.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/media/pci/cx88/cx88-core.c b/drivers/media/pci/cx88/cx88-core.c
-index 52be42f9a..691266d64 100644
---- a/drivers/media/pci/cx88/cx88-core.c
-+++ b/drivers/media/pci/cx88/cx88-core.c
-@@ -522,6 +522,9 @@ void cx88_wakeup(struct cx88_core *core,
+diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+index a7000608d..61fd98a92 100644
+--- a/drivers/dma/mediatek/mtk-cqdma.c
++++ b/drivers/dma/mediatek/mtk-cqdma.c
+@@ -419,12 +419,12 @@ static struct virt_dma_desc *mtk_cqdma_find_active_desc(struct dma_chan *c,
+ 							dma_cookie_t cookie)
  {
- 	struct cx88_buffer *buf;
+ 	struct mtk_cqdma_vchan *cvc = to_cqdma_vchan(c);
++	struct mtk_cqdma_vdesc *cvd;
+ 	struct virt_dma_desc *vd;
  
-+	if (list_empty(&q->active))
-+		return;
-+
- 	buf = list_entry(q->active.next,
- 			 struct cx88_buffer, list);
- 	buf->vb.vb2_buf.timestamp = ktime_get_ns();
+-	list_for_each_entry(vd, &cvc->pc->queue, node)
+-		if (vd->tx.cookie == cookie) {
+-			return vd;
+-		}
++	list_for_each_entry(cvd, &cvc->pc->queue, node)
++		if (cvd->vd.tx.cookie == cookie)
++			return &cvd->vd;
+ 
+ 	list_for_each_entry(vd, &cvc->vc.desc_issued, node)
+ 		if (vd->tx.cookie == cookie)
+@@ -451,13 +451,12 @@ static enum dma_status mtk_cqdma_tx_status(struct dma_chan *c,
+ 	spin_lock_irqsave(&cvc->pc->lock, flags);
+ 	spin_lock(&cvc->vc.lock);
+ 	vd = mtk_cqdma_find_active_desc(c, cookie);
+-	spin_unlock(&cvc->vc.lock);
+-	spin_unlock_irqrestore(&cvc->pc->lock, flags);
+-
+ 	if (vd) {
+ 		cvd = to_cqdma_vdesc(vd);
+ 		bytes = cvd->residue;
+ 	}
++	spin_unlock(&cvc->vc.lock);
++	spin_unlock_irqrestore(&cvc->pc->lock, flags);
+ 
+ 	dma_set_residue(txstate, bytes);
+ 
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
