@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060144;
-	b=l9snTi5V8W/1OoXzui0cWXRg3uZqCLOnWj+AMDr13zExdbvcWi1Uobro7H2iC4y3EqJS
-	 Md0YoSrcYEVhyk0YMOE9+/dH4RLRylvpav7OXO3b2q+qvplGcAOi21vIogZkAUY3ThXT0
-	 kw5c8ehc6qHjLsdgHy8vnEoJ+Q6a+MzAfyenJPoUcpggdFVcT5lGyxFaLJHTig/RwCF1W
-	 Lj8pkkV5Umb8LGYmshNSeRyY5Ld/cZRXxMrDTPtwJP0k2P2Pr4BNv5w6kL+Otxxx0sV99
-	 ThKeL3FyWRnNS9/jyHJYuq4a0oTCUgXwZowGpK0iNVR/q6EyYt55a6ZP5gO1nsanx7g==
+	t=1796060156;
+	b=UYnaXx52aBa4nTjdu/CblgpYpZ65ONevBGgv3Xn/JQHnR4d1yId59TQ6lgINwtrszbMD
+	 DPq1ca/2OBwjXU2NDDVmXLtJnNtf2jGnQ8o0ovm6U8q1sQ8Qcw7N0pz6jpNfBnHAg2AR7
+	 QaGTuNznVwAALIuuQvn9kMPH0Qfgu8y3/Pa1Am15rzPcexNCEEhiN2rQC/eh7qiyKBuPq
+	 jgmTv9uCvK4t3ldvTn44hvnErnzKC31bfE7A9fyEidwquLhFpL8iGJwNUmKMm7Rz4R5Zq
+	 ITQ1WgkWIqaEqDWBakCOvcMGkf6BDCb7AnpPtloECBGO8r7cEF4Bo/4bLKAJFXOO3vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060144;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/TEzVK+gdSwpHDLEIbBTi0l+t2GWhLt0tRyJAI93oVc=;
-	b=0HUO89cIQYfKfy0j1LXOK090tTEKG2K0wD8RqV2IKtkQvDfiUL648QekLOZk31TJFK1T
-	 aEYjnfudwIBB2+IGH4hAFwF89rGGl06O9St/6Eg+6pSMcE8o3GgFdE1hrqBoxKM0Mpu66
-	 B7wiw1Cxr9fYypaXlkFqHYtGwnwLTOcBzgfAXjKhZImJH22JD6IVMdy6FEtVlwmJPpAki
-	 xCva3q0TYI1xMD7+lj11W9Yip/068qLX6NZRm7EMlQYP4pyYmpDIHPet/raBSQRMmunoU
-	 KqxTPrvuUHHFChZlJtRC55KfSDtwmgKnUnbm3G9rlFKzsGZpb67aeeDUAmE5ozIxAkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=gy69I8XruNBF75S4IX37QfuSW38hPAHM24F6E/5o+a4=;
+	b=rK2NRYFJDkoRrziexb6oyDwOepEvoObC0Un+gWbaKFKiGqLCf/pznV5Wn8f7DtlpZnWI
+	 +v2TxDN1Wsy0y3yf+OIq8J8fKiAvZF2gx2OA+uWygFEoBIEdPcxzc8H4uA6DDcFnBS5sy
+	 m2jZvW3B3StqwyQ7xyCECRI+lwS1fdFYpvjJj73VZkGSKLtHa8v0Pi0rxCLd+G3QV/kPk
+	 oZsmu8uRy2b9S55oSLb4FPovS4eGH3EA6fENH/tA0yhMGn8T7jtGeUqpbF+lkxpxPtw05
+	 G15UcUveTX5JyGlWwziQjxjos7Yfp7tcqhoBfimvOSka22lN9abUUnP9zW+ddZpwCZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jFpNDw0+;
-	arc=none smtp.remote-ip=91.218.175.55
-Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OoptgTTv;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF7C606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:35:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF7C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D0A606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7D0A606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jFpNDw0+
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8yFk74gim7vQaIk52waqZL3JvxhQBaSefbZbVAPYdGc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796060141; v=1; x=1796664941;
- b=jFpNDw0+Ms59BBPN8Sp1HYYGxuIoYUO7Z5RXW3o1Slq6PimPoO8SfHpEgvB/wP5AY7TnBzEo
- k/Bf7BdyIDFt7GJfkG7BpOVT59Z3CPrG08qW/ObdBfWOlZbsq93eKVTbWgdvZq0dm8RrKLNxJPm
- POmJlblUwY/dvdr+J+ytUFkI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 56b0f2577195d7eb;
-	Mon, 30 Nov 2026 17:35:38 +0000
-X-Mizu-Trace-ID: 56b0f2577195d7eb
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 10/11] cgroup: don't hold cgroup_mutex for cgroup.kill
-Date: Mon, 30 Nov 2026 09:34:24 -0800
-Message-ID: <20261130173425.4117363-11-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
-References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OoptgTTv
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so22711675e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:35:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796060154; x=1796664954; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gy69I8XruNBF75S4IX37QfuSW38hPAHM24F6E/5o+a4=;
+        b=OoptgTTvpp+uj2MKhpXM/o9+W8VF0vRcUswir+XrMPWciKsxroztN80VXoB54HIkMj
+         T41P0NL/Irz5IW+1wAt/Ro2/P3AmwzSmNUFoHgdp6b8YcWiaO8tuJ89VCM9HcnhjTXOe
+         7e1UZTXu4bFfMyaGLdnJteeLr82a1OysoM+MarDIFczMzDJcJRvmMqO4MscG7cMRZmMm
+         cis5v/H61UbF4L6KIefXm0Onmo8cSKTUKtaJCJyq3mPGvoAIq7DNRow8HA4i7cT9v+c6
+         oou0bn6JfmJD+wmuiNr5nFV+QhEs8TpvKmzG+eGI8i7GIzpdJZ9JTXVkSwXoWQAWAeyl
+         8OnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060154; x=1796664954;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gy69I8XruNBF75S4IX37QfuSW38hPAHM24F6E/5o+a4=;
+        b=i3pgVa4bZbhGa0kQTL6fJTEupq8SQh1GsbKzLSkWfQj0Vs+vI37o7COJggu/7vuISq
+         DWEfI03XN7rP8/fflIw2O/VJjQwd6n5Y7WXjTbpWQc22BidVRxPC4kRR+tCNw4mP95df
+         RdZipWad9J1Kfq007y20UjoVQaH5BXGoNySF1kh5WTLA1O35yz5mx0kA/08S1/p2BeQ3
+         XEs2dzTUk2oLR4SiAKzHeIfdaL1USBns3ZBW5th9zP8zyLkAcNqrFI4IHd95sVSWIUhS
+         Sbz3LaO3EIVo4lVm60wmJQnpojcK2FEhCzpt9EuXCbPRCPRoTQde18r0Hj9rmhehpj0V
+         /d7g==
+X-Forwarded-Encrypted: i=1; AL+hErEVa8UnuWIkuYel0XBoPwRb7n/XDwOPG95CbTEh6z/nnKo8+vI1dW7RhOsIp9s654g9gNXAtqgJc/oPUG0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1Wmax+5xOzGFJ0gCZDzsjqiQKsr/SWJFBg1wTLFm42/YDjOkI
+	FC/p2pFmasg/Z1y8eN3R2i4r4pgb8JEfE2mU2fBy52mocK5QrpcDUGdWuFUiNH+6rSxh5038VVx
+	W2AIixH1+ZjxE6g==
+X-Received: from wmg12.prod.google.com ([2002:a05:600c:22cc:b0:4a1:8e4a:36d3])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:1d03:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bb888130cfmr778957955e9.18.1796060153719;
+ Mon, 30 Nov 2026 09:35:53 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:35:53 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,505 +75,138 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130173531.340393-1-jpiecuch@google.com>
+Subject: [PATCH v2 sched_ext/for-7.4-fixes] sched_ext: Clarify
+ ops.sub_caps_updated() context and intended use
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>
+Cc: Kuba Piecuch <jpiecuch@google.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-cgroup.kill holds cgroup_mutex while it signals every task in the subtree.
-It is often used when the system is already in trouble, so it should not
-wait for other cgroup operations, and they should not wait for it.
+The doc comment on ops.sub_caps_updated() states that the callback is
+"delivered asynchronously after the change is recorded", which can be
+misread as running in a separate unlocked context.
 
-cgroup_mutex kept the cgroup and its subtree stable, and blocked
-migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
-kill. Replace it:
+In reality, scx_bpf_sub_grant() and scx_bpf_sub_revoke() deliver
+ops.sub_caps_updated() synchronously before returning, after releasing the
+shard locks. When called from an SCX op, ops.sub_caps_updated() inherits
+whatever locking context the parent or ancestor holds (such as an rq
+lock). If a delivery for the shard is already in flight, a racing update
+folds into its buffer and is delivered by the in-flight caller from its own
+context; updates made before the child's ops are ready are delivered
+unlocked by scx_sub_seed_caps(). As discussed on the list, synchronous
+delivery is intentional to keep competing updates ordered;
+ops.sub_caps_updated() is only for tracking held caps and propagating
+grants/revokes to children, whereas acting on caps (such as calling
+scx_bpf_cidperf_set()) belongs in ops.sub_ecaps_updated(), which runs with
+the cid's rq lock held once the change is in effect.
 
- - Pin the cgroup with cgroup_kn_break_active(), which also drops the
-   kernfs active reference so that rmdir doesn't wait for the kill. rmdir
-   can now remove the cgroup during the kill. The reference keeps the
-   cgroup in memory, the walk skips removed cgroups, and kernfs lets the
-   write outlive the removal of its file. Commit 071d8e4c2a3b ("kernfs:
-   Relax constraint in draining guard") removed a warning that this
-   overlap could trigger. Walk the subtree under RCU, pin each cgroup
-   while its tasks are killed, and skip empty subtrees.
+Clarify the execution context and intended scope in the doc comments on
+@sub_caps_updated, struct scx_caps_updated, scx_bpf_sub_grant(), and
+scx_bpf_sub_revoke().
 
- - Count the running kills in the top cgroup (nr_subtree_kills). When a
-   task leaves a css_set in a subtree being killed,
-   cgroup_migrate_execute() kills it. This covers moves out of the
-   subtree, moves inside it, and css_set changes from controller changes.
-   Tasks that move in are left alone. A list of running kills lets
-   migrations skip the check when no kill runs.
-
- - The walk sends SIGKILL from the writer, and a pid namespace init
-   ignores it unless the writer is outside the init's pid namespace. In
-   cgroup_migrate_execute(), current is the migrating task instead. So
-   each kill records its writer's pid, and a task that leaves the subtree
-   gets a forced SIGKILL only if one of the writers is outside its pid
-   namespace. Otherwise a pid namespace init is left alone, as the walk
-   would leave it.
-
- - Kill a CLONE_INTO_CGROUP child if its parent's subtree was being killed
-   at any time during the fork.
-
- - Several kills can now walk one cgroup at once. Instead of an odd
-   kill_seq, bump it when a walk starts and when it ends, and count the
-   walks in nr_killing.
-
- - Only an empty cgroup can switch to threaded, but threads from outside
-   could join it while a kill of it still runs, and the checks above
-   would kill their whole process. So the switch fails with EBUSY while
-   the cgroup is being killed. cgroup.kill returns right away for an
-   empty subtree, which has nothing to kill, and nothing can enter the
-   cgroup during the switch, so no kill can start during the switch. A
-   CGRP_THREADED flag is set under css_set_lock when the switch succeeds,
-   and cgroup.kill fails with EOPNOTSUPP once it is set. cgroup.kill
-   checks for a removed cgroup in the same section.
-
-The walk relies on the task iterator to return every task that stays in
-a cgroup during the walk. This needs "cgroup: don't lose a task in
-css_task_iter when a migration fails".
-
-Document that a process moved out of the tree or inside it during a kill
-is killed, and so is a CLONE_INTO_CGROUP child that a process in the tree
-creates outside of it. Also document that a process moved in may or may
-not be killed, and the new EBUSY.
-
-Tested in a VM, with sleeps added by a debug patch that is not part of
-this series. Tasks moved inside or out of the subtree, and a
-CLONE_INTO_CGROUP child of a task in it, all died, and so did a task
-whose migration failed during the walk. A pid namespace init that moved
-during a kill died when the kill was written from the host, and survived
-when it was written inside its namespace, as it does with the walk. With
-the matching check turned off, these tests failed. A switch to threaded
-during a kill failed with EBUSY, and a kill during a switch that failed
-returned 0. With the EBUSY check turned off, an outside thread that
-joined and created a thread took its whole process down. The test_kill
-and test_core selftests pass with lockdep on.
-
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Link: https://lore.kernel.org/all/8e4043f995e96c0d4642287bc5009000@kernel.org/
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
- Documentation/admin-guide/cgroup-v2.rst |  10 +-
- include/linux/cgroup-defs.h             |  18 +-
- include/linux/sched/task.h              |   1 +
- kernel/cgroup/cgroup.c                  | 246 ++++++++++++++++++++----
- 4 files changed, 235 insertions(+), 40 deletions(-)
+This patch was written with the help of an AI coding assistant. I have
+reviewed the patch and verified the tests run by the tool.
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff29425..7d60d405d508 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -1057,11 +1057,17 @@ All cgroup core files are prefixed with "cgroup."
- 	tree will be killed via SIGKILL.
- 
- 	Killing a cgroup tree will deal with concurrent forks appropriately and
--	is protected against migrations.
-+	is protected against migrations: a process that is moved out of the
-+	tree, or between its cgroups, while the tree is being killed is killed
-+	as well, and so is a process that a process in the tree creates
-+	outside of it with CLONE_INTO_CGROUP.  A process that is moved into
-+	the tree, or created in it with CLONE_INTO_CGROUP from outside, while
-+	the tree is being killed may or may not be killed.
- 
- 	In a threaded cgroup, writing this file fails with EOPNOTSUPP as
- 	killing cgroups is a process directed operation, i.e. it affects
--	the whole thread-group.
-+	the whole thread-group.  Writing "threaded" to "cgroup.type" fails
-+	with EBUSY while the cgroup is being killed.
- 
-   cgroup.pressure
- 	A read-write single value file that allowed values are "0" and "1".
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 0dae54b033e9..a6f42dede900 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -72,6 +72,13 @@ enum {
- 
- 	/* Cgroup is frozen. */
- 	CGRP_FROZEN,
-+
-+	/*
-+	 * cgroup.type is threaded.  Set under css_set_lock when a switch to
-+	 * threaded succeeds, so that a kill of the cgroup and the switch exclude
-+	 * each other, see cgroup_enable_threaded() and cgroup_kill().
-+	 */
-+	CGRP_THREADED,
- };
- 
- /* cgroup_root->flags */
-@@ -528,11 +535,16 @@ struct cgroup {
- 	int nr_threaded_children;	/* # of live threaded child cgroups */
- 
- 	/*
--	 * Sequence number for cgroup.kill, odd while a kill is walking the
--	 * cgroup's tasks. Incremented with both cgroup_mutex and css_set_lock
--	 * held. Readers hold either one.
-+	 * cgroup.kill state, protected by css_set_lock.  A kill bumps
-+	 * kill_seq when it starts and when it ends walking this cgroup's
-+	 * tasks, and nr_killing counts such walks in progress.
-+	 * subtree_kill_seq and nr_subtree_kills do the same for whole kills
-+	 * of the subtree rooted here.  See cgroup_kill().
+Changes in v2:
+- Document concurrent in-flight coalescing delivering from the in-flight
+  caller's context, ancestor callers on scx_bpf_sub_revoke(), and
+  scx_sub_seed_caps() handling any pre-ready grant or revoke (Tejun Heo).
+
+v1: https://lore.kernel.org/all/20261130125422.3895514-1-jpiecuch@google.com/
+
+ kernel/sched/ext/internal.h | 31 ++++++++++++++++++++++---------
+ kernel/sched/ext/sub.c      | 12 ++++++++++++
+ 2 files changed, 34 insertions(+), 9 deletions(-)
+
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index c77f62cd7bc9..0024b6712484 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -902,13 +902,22 @@ struct sched_ext_ops {
+ 	 * all changes since the last delivery. Direction (set vs cleared) isn't
+ 	 * encoded. Query current state with scx_bpf_sub_caps().
+ 	 *
+-	 * Delivered asynchronously after the change is recorded, and may run
+-	 * before it takes effect on any given cpu. Use it to track which caps
+-	 * the sub-sched holds and propagate to its own children, not to decide
+-	 * if a task can run on a cpu now. sub_ecaps_updated() reports that per
+-	 * cpu, once it is in effect.
+-	 *
+-	 * May call scx_bpf_sub_grant() / scx_bpf_sub_revoke() on children.
++	 * Delivered synchronously from the parent's scx_bpf_sub_grant() or an
++	 * ancestor's scx_bpf_sub_revoke() after the shard lock is released. It
++	 * inherits whatever locking context that caller holds (e.g. an rq
++	 * lock, or unlocked from an unlocked caller), and may run before the
++	 * change takes effect on any given cpu. If a delivery for the shard is
++	 * already in flight, concurrent updates fold into its buffer and the
++	 * in-flight caller delivers them from its own context, possibly after
++	 * the racing kfunc returns. Any update before the child's ops are ready
++	 * is delivered unlocked by scx_sub_seed_caps().
++	 *
++	 * Use this only to track held caps and propagate grants and revokes to
++	 * children via scx_bpf_sub_grant() / scx_bpf_sub_revoke(). Do not act
++	 * on caps here (e.g. deciding if a task can run on a cpu or calling
++	 * rq-lock-sensitive kfuncs such as scx_bpf_cidperf_set()). Acting on
++	 * caps belongs in ops.sub_ecaps_updated(), which runs with the cid's
++	 * rq lock held once the change is in effect on the cpu.
  	 */
- 	unsigned int kill_seq;
-+	unsigned int nr_killing;
-+	unsigned int subtree_kill_seq;
-+	unsigned int nr_subtree_kills;
+ 	void (*sub_caps_updated)(const struct scx_cmask *cmask, u64 caps);
  
- 	struct kernfs_node *kn;		/* cgroup kernfs entry */
- 	struct cgroup_file procs_file;	/* handle for "cgroup.procs" */
-diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
-index 90ed5bc3c7af..bc1c17fcafea 100644
---- a/include/linux/sched/task.h
-+++ b/include/linux/sched/task.h
-@@ -45,6 +45,7 @@ struct kernel_clone_args {
- 	struct cgroup *cgrp;
- 	struct css_set *cset;
- 	unsigned int kill_seq;
-+	unsigned int subtree_kill_seq;
- };
- 
- /*
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index bdc044ad21d3..cb8d9165ead2 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -2635,6 +2635,81 @@ void cgroup_attach_unlock(enum cgroup_attach_lock_mode lock_mode,
- 	cpus_read_unlock();
- }
- 
-+/*
-+ * A cgroup.kill write in progress.  It lives on the writer's stack and is on
-+ * cgroup_kills, which is protected by css_set_lock.
-+ */
-+struct cgroup_kill_ctx {
-+	struct list_head node;
-+	struct cgroup *cgrp;		/* the cgroup written to */
-+	struct pid *writer;		/* see cgroup_kill_leaving_task() */
-+};
-+
-+static LIST_HEAD(cgroup_kills);
-+
-+/**
-+ * cgroup_subtree_kill_seq - sample the cgroup.kill state of a cgroup's subtrees
-+ * @cgrp: cgroup of interest
-+ * @killing: if not %NULL, set to %true if a kill of @cgrp's subtree or of an
-+ *	     ancestor's subtree is in progress
+@@ -1664,8 +1673,12 @@ enum scx_cap_flags {
+  * delivery is in flight per shard. Further changes fold into the same buffer
+  * and ship as the next callback, so a shard's callbacks fire in order.
+  *
+- * (3) leads to deferred delivery. Events accumulate during grant/revoke and are
+- * delivered after the shard lock is released.
++ * (3) leads to delivering outside the shard lock. Events accumulate under the
++ * shard lock and are delivered synchronously after it is released, before
++ * grant/revoke returns. If a delivery for the shard is already in flight, a
++ * racing grant/revoke only folds into the buffer and returns. The in-flight
++ * caller then delivers it from its own context, possibly after the racing call
++ * returns.
+  */
+ struct scx_caps_updated {
+ 	raw_spinlock_t		lock;
+diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+index 7c069a289766..a581ce7aa9cc 100644
+--- a/kernel/sched/ext/sub.c
++++ b/kernel/sched/ext/sub.c
+@@ -2862,6 +2862,12 @@ static s32 sub_cap_preamble(u64 cgroup_id, u64 caps, const struct bpf_prog_aux *
+  * All-or-nothing keeps the caller-visible result binary per cid, so the denied
+  * mask is one mask to interpret rather than a per-cap matrix.
+  *
++ * Resulting ops.sub_caps_updated() callbacks run synchronously after the shard
++ * locks are released, inheriting the caller's locking context. If a delivery
++ * for the shard is already in flight, the update folds into it and is
++ * delivered by that caller instead. Updates made before the child's ops are
++ * ready are delivered unlocked by scx_sub_seed_caps().
 + *
-+ * Returns a value that changes whenever such a kill starts or ends.  The root
-+ * can't be killed.
-+ */
-+static unsigned int cgroup_subtree_kill_seq(struct cgroup *cgrp, bool *killing)
-+{
-+	unsigned int seq = 0;
-+	int i;
-+
-+	lockdep_assert_held(&css_set_lock);
-+
-+	for (i = cgrp->level; i > 0; i--) {
-+		struct cgroup *anc = cgrp->ancestors[i];
-+
-+		seq += anc->subtree_kill_seq;
-+		if (killing && anc->nr_subtree_kills)
-+			*killing = true;
-+	}
-+	return seq;
-+}
-+
-+/**
-+ * cgroup_kill_leaving_task - kill a task that leaves a subtree being killed
-+ * @task: task leaving a css_set of @cgrp
-+ * @cgrp: cgroup of interest
+  * Return 0 on full success, -EPERM if any cid was refused, -ENODEV if the child
+  * is gone or being disabled, or a negative errno on other failures.
+  */
+@@ -2995,6 +3001,12 @@ __bpf_kfunc s32 scx_bpf_sub_grant(u64 cgroup_id, u64 caps,
+  * Clear @caps bits on @cmask__arena from the child named by @cgroup_id and all
+  * its descendants. The origin parent's pshard lock is held across the subtree
+  * walk so a concurrent grant from the origin parent observes the revoked state.
 + *
-+ * If a kill of @cgrp's subtree or of an ancestor's subtree is in progress,
-+ * kill @task the way the walk of that kill would.  The walk sends SIGKILL from
-+ * the writer, and a pid namespace init ignores it unless the writer is outside
-+ * its pid namespace, see send_signal_locked().  current is the migrating task,
-+ * so decide for the writers here.
-+ */
-+static void cgroup_kill_leaving_task(struct task_struct *task,
-+				     struct cgroup *cgrp)
-+{
-+	struct pid_namespace *ns = task_active_pid_ns(task);
-+	bool killing = false, force = false;
-+	struct cgroup_kill_ctx *kill;
-+	unsigned long flags;
-+
-+	lockdep_assert_held(&css_set_lock);
-+
-+	list_for_each_entry(kill, &cgroup_kills, node) {
-+		if (!cgroup_is_descendant(cgrp, kill->cgrp))
-+			continue;
-+		killing = true;
-+		if (!pid_nr_ns(kill->writer, ns))
-+			force = true;
-+	}
-+
-+	if (!killing || (task->flags & PF_KTHREAD) ||
-+	    !lock_task_sighand(task, &flags))
-+		return;
-+	if (force || !(task->signal->flags & SIGNAL_UNKILLABLE))
-+		send_signal_locked(SIGKILL, SEND_SIG_PRIV, task, PIDTYPE_TGID);
-+	unlock_task_sighand(task, &flags);
-+}
-+
- /**
-  * cgroup_migrate_add_task - add a migration target task to a migration context
-  * @task: target task
-@@ -2820,6 +2895,10 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
- 			struct css_set *from_cset = task_css_set(task);
- 			struct css_set *to_cset = cset->mg_dst_cset;
- 
-+			/* a task can't leave a subtree being killed */
-+			if (unlikely(!list_empty(&cgroup_kills)))
-+				cgroup_kill_leaving_task(task, cset->dfl_cgrp);
-+
- 			get_css_set(to_cset);
- 			to_cset->nr_tasks++;
- 			css_set_move_task(task, from_cset, to_cset, true);
-@@ -3810,6 +3889,20 @@ static int cgroup_enable_threaded(struct cgroup *cgrp)
- 	    !cgroup_can_be_thread_root(dom_cgrp))
- 		return -EOPNOTSUPP;
- 
-+	/*
-+	 * cgroup.kill doesn't hold cgroup_mutex.  Threads that join @cgrp
-+	 * after the switch could be killed with their whole process by a kill
-+	 * of @cgrp that is still running, so don't switch during such a kill.
-+	 * No new kill of @cgrp can start until we're done: @cgrp is empty,
-+	 * nothing can enter it while we hold cgroup_mutex, and cgroup_kill()
-+	 * returns right away for an empty subtree.
-+	 */
-+	spin_lock_irq(&css_set_lock);
-+	ret = cgrp->nr_subtree_kills ? -EBUSY : 0;
-+	spin_unlock_irq(&css_set_lock);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * The following shouldn't cause actual migrations and should
- 	 * always succeed.
-@@ -3825,6 +3918,13 @@ static int cgroup_enable_threaded(struct cgroup *cgrp)
- 		parent->nr_threaded_children++;
- 
- 	cgroup_finalize_control(cgrp, ret);
-+
-+	/* new kills of @cgrp fail from now on, see cgroup_kill() */
-+	if (!ret) {
-+		spin_lock_irq(&css_set_lock);
-+		set_bit(CGRP_THREADED, &cgrp->flags);
-+		spin_unlock_irq(&css_set_lock);
-+	}
- 	return ret;
- }
- 
-@@ -4349,18 +4449,16 @@ static void __cgroup_kill(struct cgroup *cgrp)
- 	struct css_task_iter it;
- 	struct task_struct *task;
- 
--	lockdep_assert_held(&cgroup_mutex);
--
- 	/*
--	 * kill_seq is odd while this walk is in progress.  The walk can signal
--	 * a forking parent after copy_process() passed its
--	 * fatal_signal_pending() check, and can pass the parent before the
--	 * child is linked.  cgroup_post_fork() therefore kills the child if
--	 * kill_seq was odd when cgroup_css_set_fork() sampled it, or if it
--	 * changed since.
-+	 * The walk below can signal a forking parent after copy_process()
-+	 * passed its fatal_signal_pending() check, and can pass the parent
-+	 * before the child is linked.  cgroup_post_fork() kills a child that
-+	 * is linked while a walk is in progress (nr_killing), or after one
-+	 * started or ended since cgroup_css_set_fork() sampled kill_seq.
- 	 */
- 	spin_lock_irq(&css_set_lock);
- 	cgrp->kill_seq++;
-+	cgrp->nr_killing++;
- 	spin_unlock_irq(&css_set_lock);
- 
- 	css_task_iter_start(&cgrp->self, CSS_TASK_ITER_THREADED, &it);
-@@ -4379,18 +4477,83 @@ static void __cgroup_kill(struct cgroup *cgrp)
- 
- 	spin_lock_irq(&css_set_lock);
- 	cgrp->kill_seq++;
-+	cgrp->nr_killing--;
- 	spin_unlock_irq(&css_set_lock);
- }
- 
--static void cgroup_kill(struct cgroup *cgrp)
-+/*
-+ * cgroup.kill doesn't hold cgroup_mutex, so tasks can migrate, the subtree can
-+ * grow and CLONE_INTO_CGROUP forks can run while it walks.  Tasks that are in
-+ * the subtree when the kill starts (nr_subtree_kills raised) can't get out:
-+ *
-+ * - a regular fork links the child next to the parent, see __cgroup_kill();
-+ * - cgroup_migrate_execute() kills a task leaving a css_set of a cgroup in the
-+ *   subtree, which covers moves out of the subtree, moves between its cgroups
-+ *   and css_set changes from controller changes.  It decides like the walk
-+ *   would, see cgroup_kill_leaving_task();
-+ * - cgroup_post_fork() kills a CLONE_INTO_CGROUP child whose parent is in the
-+ *   subtree while it is being killed.
-+ *
-+ * Tasks that join the subtree from outside after the kill started may or may
-+ * not be killed.  So a kill of an empty subtree has nothing to do.
-+ *
-+ * Killing is a process directed operation, i.e. the whole thread-group is
-+ * taken down, so act like we do for cgroup.procs and refuse threaded cgroups.
-+ * A cgroup can't switch to threaded while it is being killed, see
-+ * cgroup_enable_threaded(), so every process with a thread in the subtree is
-+ * entirely inside it.
-+ */
-+static int cgroup_kill(struct cgroup *cgrp)
- {
-+	struct cgroup_kill_ctx kill = { .cgrp = cgrp };
- 	struct cgroup_subsys_state *css;
--	struct cgroup *dsct;
-+	int ret = 0;
- 
--	lockdep_assert_held(&cgroup_mutex);
-+	spin_lock_irq(&css_set_lock);
-+	if (cgroup_is_dead(cgrp))
-+		ret = -ENODEV;
-+	else if (test_bit(CGRP_THREADED, &cgrp->flags))
-+		ret = -EOPNOTSUPP;
-+	/* an empty subtree has nothing to kill, see above */
-+	if (ret || !cgroup_is_populated(cgrp)) {
-+		spin_unlock_irq(&css_set_lock);
-+		return ret;
-+	}
-+	kill.writer = get_pid(task_pid(current));
-+	list_add(&kill.node, &cgroup_kills);
-+	cgrp->subtree_kill_seq++;
-+	cgrp->nr_subtree_kills++;
-+	spin_unlock_irq(&css_set_lock);
-+
-+	rcu_read_lock();
-+	css_for_each_descendant_pre(css, &cgrp->self) {
-+		/*
-+		 * A task that enters an empty subtree later comes from
-+		 * outside, or from the part being killed and is killed then.
-+		 */
-+		if (!cgroup_is_populated(css->cgroup)) {
-+			css = css_rightmost_descendant(css);
-+			continue;
-+		}
-+		if (!css_tryget_online(css))
-+			continue;
-+		rcu_read_unlock();
-+
-+		__cgroup_kill(css->cgroup);
-+		cond_resched();
- 
--	cgroup_for_each_live_descendant_pre(dsct, css, cgrp)
--		__cgroup_kill(dsct);
-+		rcu_read_lock();
-+		css_put(css);
-+	}
-+	rcu_read_unlock();
-+
-+	spin_lock_irq(&css_set_lock);
-+	list_del(&kill.node);
-+	cgrp->subtree_kill_seq++;
-+	cgrp->nr_subtree_kills--;
-+	spin_unlock_irq(&css_set_lock);
-+	put_pid(kill.writer);
-+	return 0;
- }
- 
- static ssize_t cgroup_kill_write(struct kernfs_open_file *of, char *buf,
-@@ -4407,21 +4570,17 @@ static ssize_t cgroup_kill_write(struct kernfs_open_file *of, char *buf,
- 	if (kill != 1)
- 		return -ERANGE;
- 
--	cgrp = cgroup_kn_lock_live(of->kn, false);
-+	/*
-+	 * No cgroup_mutex, see cgroup_kill().  Still drop the active
-+	 * reference, so that removing the cgroup doesn't wait for a long walk.
-+	 */
-+	cgrp = cgroup_kn_break_active(of->kn);
- 	if (IS_ERR(cgrp))
- 		return PTR_ERR(cgrp);
- 
--	/*
--	 * Killing is a process directed operation, i.e. the whole thread-group
--	 * is taken down so act like we do for cgroup.procs and only make this
--	 * writable in non-threaded cgroups.
--	 */
--	if (cgroup_is_threaded(cgrp))
--		ret = -EOPNOTSUPP;
--	else
--		cgroup_kill(cgrp);
-+	ret = cgroup_kill(cgrp);
- 
--	cgroup_kn_unlock(of->kn);
-+	cgroup_kn_unbreak_active(of->kn, cgrp);
- 
- 	return ret ?: nbytes;
- }
-@@ -7070,9 +7229,18 @@ static int cgroup_css_set_fork(struct kernel_clone_args *kargs)
- 		goto err;
- 	}
- 
-+	/*
-+	 * cgroup.kill doesn't hold cgroup_mutex.  Sample the target, which the
-+	 * child joins, and the subtrees containing the parent, which the child
-+	 * leaves, see cgroup_post_fork().
-+	 */
-+	spin_lock_irq(&css_set_lock);
-+	kargs->kill_seq = dst_cgrp->kill_seq;
-+	kargs->subtree_kill_seq = cgroup_subtree_kill_seq(cset->dfl_cgrp, NULL);
-+	spin_unlock_irq(&css_set_lock);
-+
- 	put_css_set(cset);
- 	kargs->cgrp = dst_cgrp;
--	kargs->kill_seq = dst_cgrp->kill_seq;
- 	return ret;
- 
- err:
-@@ -7194,7 +7362,7 @@ void cgroup_post_fork(struct task_struct *child,
- {
- 	unsigned int cgrp_kill_seq = 0;
- 	unsigned long cgrp_flags = 0;
--	bool kill = false;
-+	bool kill = false, killing = false;
- 	struct cgroup_subsys *ss;
- 	struct css_set *cset;
- 	int i;
-@@ -7206,13 +7374,22 @@ void cgroup_post_fork(struct task_struct *child,
- 
- 	/* init tasks are special, only link regular threads */
- 	if (likely(child->pid)) {
--		if (kargs->cgrp) {
--			cgrp_flags = kargs->cgrp->flags;
--			cgrp_kill_seq = kargs->cgrp->kill_seq;
--		} else {
--			cgrp_flags = cset->dfl_cgrp->flags;
--			cgrp_kill_seq = cset->dfl_cgrp->kill_seq;
--		}
-+		struct cgroup *cgrp = kargs->cgrp ?: cset->dfl_cgrp;
-+
-+		cgrp_flags = cgrp->flags;
-+		cgrp_kill_seq = cgrp->kill_seq;
-+		killing = cgrp->nr_killing;
-+
-+		/*
-+		 * A CLONE_INTO_CGROUP child leaves the parent's cgroup.  Don't
-+		 * let it out of a subtree that was being killed at any time
-+		 * during the fork.  @current's cgroup is pinned by the
-+		 * threadgroup lock.
-+		 */
-+		if (kargs->cgrp &&
-+		    cgroup_subtree_kill_seq(task_dfl_cgroup(current),
-+					    &killing) != kargs->subtree_kill_seq)
-+			killing = true;
- 
- 		WARN_ON_ONCE(!list_empty(&child->cg_list));
- 		cset->nr_tasks++;
-@@ -7247,8 +7424,7 @@ void cgroup_post_fork(struct task_struct *child,
- 		 * child down right after we finished preparing it for
- 		 * userspace.
- 		 */
--		kill = kargs->kill_seq != cgrp_kill_seq ||
--		       (kargs->kill_seq & 1);
-+		kill = killing || kargs->kill_seq != cgrp_kill_seq;
- 	}
- 
- 	spin_unlock_irq(&css_set_lock);
++ * Resulting ops.sub_caps_updated() callbacks run synchronously after the shard
++ * locks are released, inheriting the caller's locking context. If a delivery
++ * for a descendant's shard is already in flight, the update folds into it and
++ * is delivered by that caller instead. Updates made before a descendant's ops
++ * are ready are delivered unlocked by scx_sub_seed_caps().
+  */
+ __bpf_kfunc void scx_bpf_sub_revoke(u64 cgroup_id, u64 caps,
+ 				    const struct scx_cmask *cmask__arena,
+
+base-commit: 2f6b5acb51e3a49a32f5b8cc066a871031837d4b
 -- 
-2.53.1-Meta
+2.56.1.839.g22a8290db9-goog
 
