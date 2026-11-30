@@ -1,105 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064473;
-	b=It6HjtXCtMtaI74lgMnEZWgjNBxUTgLZHmr5Au+RafrNtTOG2DSq/HAqk0oUTs4dGV6m
-	 g4AhXABXbEnsPuVPFRYyZbpygIolSYOQ5mMHwKMavPjNaNKEYS5PzTaojUuvkE5xVZL+Q
-	 4Aodm1gM31MSDGQ/U0k4CKXVmtw05QKhqjeaP/eBPKgvHqKFuReP9yz9y4m1ag9ZnX9s4
-	 +le8GMOCiy8emXtK5BYWVO/95XDcZ1BEbbvv59N8ULuyUyV2aQ/+qQlluWrFrN33oxmJo
-	 4qt9d5bCuL5rBNp8IMIE5qmw8SKQqenbdeNRpBaScTW6bwXlF3/8dLSEFO08vNpK1Cw==
+	t=1796064508;
+	b=aPxDON9VAqaIUyGl+2/Dt2yzdP1Dj2g2utwssVj3SMIPVHfHt2APQS6vBJRK5vyD3tcN
+	 Hd1V7ToKlL5OPHxDY+mfmqHOT8Pi+utYg/gwZOsJxGhklrXB+l13KUybroU213w1lpH/Y
+	 RMgXnKM6KGQptf3KrDZBXx0J5Py6rltDJlNTrjjuGHHIZh9asQqClJAPcGAbzKAxdf+6A
+	 LnGJ5tE9Z2wFBKeU/3NwnxK8U6STBM+Z/T40oV7Ikzs6Q70iXuM9GlI38yQRXb1sXgJtz
+	 1UdiaWPqONQaWGrIA5sOnOUVEGWvfPlvbnOI0RQOy5HRn/7+BVyWt3y2WHoSIz5N94w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e8bpa+8l/fAPmAt8/ZWLKZvVa0bnWlwdQGAMdQINVbs=;
-	b=fPGap8SUUlP5oano0DbvjsfF91wCeys199cKNp3iTnUXzQeyhpIUcmffk8XEudbciXes
-	 SKEUSipW/04HIRptBHSVwu5GP0ZIHT4HHPPKU7JmenfuTOuQ6pQiBz4JGiBv0NKfq8rjG
-	 zVZEETv1lDSjbbYZkIZ0aJ/cMtWi9xzgnPLF6ECyfKwQk3evnpTyejYeBUuMmCspGkY4S
-	 KEaG713TUaKb6GMBUC6unDmapID3TQqnOYQkD7e/orJn+AsFUPfaQN8AF1k+VaJFJmCuq
-	 4OsxutYGK9na5B3z4s45ekv+/XHYwvIL+tLKTAH0rhY8T2Ltzh9mdjlJAWo4pPIwgCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064508;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=n7Hi40KPqNf+9F6Im8MLgXyYWlQhD3o8CeTKlZI1lUNf3LFv+uxJKjIpy5WqYum+1ceB
+	 CdUGYWMXvcom34KMpgOCqkc7LaLobQpaRXmIR4pigYGwm51XVt4WeY/aHjZ3YikvMsSre
+	 LNnf+i0NJVek/EZXUfrOR1dSnkN1Wd3f0NvBmfviAe3lveQxAvKpax0pVtHIR705i66hT
+	 8wgk+z5lZT2HQ+RwceZUloaRqagqhdG+ZaJxFZ7n4yUIHNVVl2QmuCL8S5vAF0plqLg/A
+	 bjLFtlbRgfaEZPBxAmLwKluFyEotcrM+AesidPr1b6y/Kmn6Hl2MS36k8DmfwL6SpAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XaDzRoG8;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7QGVv70C;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7QGVv70C;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2A0606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:47:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2A0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B5E606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:48:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0B5E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XaDzRoG8
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f146d5607aso67655ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:47:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796064472; x=1796669272; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e8bpa+8l/fAPmAt8/ZWLKZvVa0bnWlwdQGAMdQINVbs=;
-        b=XaDzRoG8vSZrQ06Q7XcAUK1mgdXx+o3zzFVcP71dc/IabOEG9BUWPtOy8pj7fuCYCw
-         m+m5V6cbZwfckhBdOyP4PdUBNd9yC0NC1HsIPTYxIKv9vo6NpSM3CsPYw9Ov6ncI/nDn
-         IVpMr4BxEBdzeNsD6LRNqP6L8mP1pRqLTtPcdv+XkoiXfc9ozNz/PyotZ9Veo5bQ5OUe
-         jJ8B0b7Xc9w1o5v07UJ8J5OXvcTurjeTYOKeels61NUobVQQWriEKlzqYX+2Q6V3eXmu
-         K9bwUu4hIyULUbH4YMKFRa4NImEfe56Ef3Q4ABi43gSqsTR45xgMcAn/AyUoiiy8+I9G
-         SQqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064472; x=1796669272;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e8bpa+8l/fAPmAt8/ZWLKZvVa0bnWlwdQGAMdQINVbs=;
-        b=NlOAjj3APXJikGRKn58RqmjA/3e/MoOhof9BugEWgEoSKx/YSat+4B2qgjnYociphh
-         Td099z144Xa9eqLpWhvThSZoLRWiBuQlUb82O75SyUk3M385o6IlBLUSh8E3PGHXv/Ic
-         9lZbDBSoMPIu147SxHztb/dX0P8nGUwY8Eb82uOuNxxJvWc82bbeXktd9PjAeMMHGRvv
-         dDASmJyaJwoLyVgFk0qYcZb3khugWl8uvoVz5NGVZRhDYEUZeeHYz1cMK1d+3vEuLmZZ
-         xpHhC0j2T42yi+v7W9C0v0bh58dDd7JsVpSo/4quLwBtOOq8aABU5lPJw69BY65F4F4h
-         jG+w==
-X-Forwarded-Encrypted: i=1; AL+hErFyN3aYM1PtWtf8OuA70BvGBKdNOrunglPCk7mkQt+UHVlSsTHC4sKkvTonHGOHjLuSY6X8TSJrXBW2vTo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Whse4djmq+n4qsFtWWwx8p1krFkmqkLyxTBn4nCMhPTV+CrNQ
-	m8yGqVWhSTNaRNXjAN5JUbZBnk82Yx92Vn6qBHGyarGYURlxi5rxmCw7icQTMlZwxw==
-X-Gm-Gg: AZFdTZfxbBYVOv9llM2SFwOKABsLo7OIZDl2hLNHa6KAc3/jVwvsU1ubsyy0sEQAv7W
-	xIzv3dqC7tOmXzbvEDtxEqPKwc4JhC8le0U/4+aZ/ZqGzs82EYjlL8kJ30FMow5asWk7VsOcZMr
-	dFFPG1fUDtUYytDoYh7t4C1sM2rSc2OiZGGezq3rGFQl5Cti56HmBpnYFiaNmjfhdE3yr7NyitE
-	uB07e3PltqOBfXRZ3cNpfSwNqNQBniE5COHC+QEcov4KQVlvisOxyau32KrBHlqHXUTdvjDyM3I
-	hZqv/xKZSL8rd4+xZZGTGFgzSTtocDRbjGi3q3WUE2NJK6e1VEHC4Md0NkSJ9+Pda9G1bfS7y7x
-	Kl3nRWletIEAie3qasjL5r+GAksrEvdwlCyFWLrdtjO8QchCGi+v3/ha9P5O9jKpoMmT2tIicXm
-	i8F1m3rLG9PkyRHS4d+31mumYvqKgCA1RPZOtcFBIrp+tG8u2lrCl8lwwui8yMtluYwBJA9z27y
-	opLEWoxhI6qYmlelVSe/fXiw58TNvbUh3aVEFgR+noyf7N1jhNgtnO1hMO/kvOl5xG1KTe/Ay37
-	fHAw3rQLvjNHwj85npZMueaGQ9UAcHriCwrD9jrOba9x9uuv1WD3JwcBiXPh1eDjmto=
-X-Received: by 2002:a17:903:350b:b0:2ec:f228:764d with SMTP id d9443c01a7336-2f06670a01emr32661185ad.18.1796064471674;
-        Mon, 30 Nov 2026 10:47:51 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077babfsm18554386b3a.5.2026.11.30.10.47.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:47:50 -0800 (PST)
-Date: Mon, 30 Nov 2026 18:47:43 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	David Matlack <dmatlack@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>,
-	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 02/18] iommu: Implement IOMMU Live update FLB callbacks
-Message-ID: <aw3Ezx2TwsQO-Ges@google.com>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-3-skhawaja@google.com>
- <aw3DAewDOvnhTHmB@google.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7QGVv70C;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7QGVv70C
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 1981F1FABC;
+	Mon, 30 Nov 2026 18:48:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796064504; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=Ne4sqPlERM6jSiOafThOBUYY6x/CeUGpeG/LiqcA8eFnTNa8eCiSCaRCt3UO8t1gO+lrQz
+	9h7X6qiNuEclXu6aiU92/oWjWyKTPlTX9JMoD10bSsn4NemfyffSJJod5USf5+P74Tz4WK
+	Mx8jXChlHb4FOZvJSQjtP6d+feXb3PQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796064504;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=7QGVv70CS/A67SEmHB020EBb1HRMovcxyyOq73xJv3opW5rN+koVt8FdOnHCVOHajz4OOG
+	RTak2rbjhbU+ZYAg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ne4sqPlE;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=7QGVv70C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796064504; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=Ne4sqPlERM6jSiOafThOBUYY6x/CeUGpeG/LiqcA8eFnTNa8eCiSCaRCt3UO8t1gO+lrQz
+	9h7X6qiNuEclXu6aiU92/oWjWyKTPlTX9JMoD10bSsn4NemfyffSJJod5USf5+P74Tz4WK
+	Mx8jXChlHb4FOZvJSQjtP6d+feXb3PQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796064504;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uh4pdAv9bG6jZEOPd6P5saCUeiUGvyeT7S/Blga8w/s=;
+	b=7QGVv70CS/A67SEmHB020EBb1HRMovcxyyOq73xJv3opW5rN+koVt8FdOnHCVOHajz4OOG
+	RTak2rbjhbU+ZYAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 32E7013408;
+	Mon, 30 Nov 2026 18:48:23 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id D3KSAPfEDWttHgAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 18:48:23 +0000
+Date: Mon, 30 Nov 2026 18:48:21 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: Chengfeng Lin <lin2530632123@gmail.com>
+Cc: Dev Jain <dev.jain@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-mm@kvack.org, "Liam R. Howlett" <liam@infradead.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+Message-ID: <aw3ErpDOoG3FBr-C@pedro-suse.tail5790ac.ts.net>
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,67 +113,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw3DAewDOvnhTHmB@google.com>
+In-Reply-To: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+X-Rspamd-Queue-Id: 1981F1FABC
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-13.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -13.51
 
-On Mon, Nov 30, 2026 at 06:40:01PM +0000, Pranjal Shrivastava wrote:
-> On Mon, Nov 23, 2026 at 04:49:33AM +0000, Samiullah Khawaja wrote:
-> > Add liveupdate FLB for IOMMU state preservation. Use KHO preserve memory
-> > alloc/free helper functions to allocate memory for the IOMMU Live update
-> > FLB object and the serialization structs for device, domain and iommu.
-> > 
-> > During retrieve, walk through the preserved obj array headers and
-> > restore each folio. Also recreate the FLB obj.
-> > 
-> > +/*
-> > + * Restore a set of serialized objects from the previous kernel. The objects
-> > + * are read using the size recorded by the previous kernel in their header.
-> > + *
-> > + * Failure to restore preserved IOMMU state is considered fatal. This is
-> > + * because the IOMMU translations for preserved IOMMUs were kept enabled in the
-> > + * previous kernel and the preserved devices have their IOMMU domains still
-> > + * present. Not being able to restore means that the memory mapped into
-> > + * preserved domains might be already corrupted by the preserved devices.
-> > + */
-> > +static void iommu_ser_set_restore(struct iommu_ser_set *set, u64 head_pa)
-> > +{
-> > +	size_t entry_size = sizeof(struct iommu_hdr_ser);
-> > +
-> > +	if (head_pa) {
-> > +		struct kho_block_header_ser *block = phys_to_virt(head_pa);
-> > +		struct iommu_hdr_ser *hdr = (void *)(block + 1);
-> > +
-> > +		entry_size = hdr->size;
-> > +	}
-> > +
-> > +	if (entry_size < sizeof(struct iommu_hdr_ser) ||
-> > +	    entry_size > KHO_BLOCK_SIZE - sizeof(struct kho_block_header_ser))
-> > +		goto err_fatal;
-> > +
+On Mon, Nov 30, 2026 at 05:21:47PM +0800, Chengfeng Lin wrote:
+> Hi Dev, Pedro and all,
 > 
-> With the callers passing sizeof(struct iommu_domain_ser) etc. Or, if
-> every layout change is supposed to bump IOMMU_LUO_FLB_VERSION (see the
-> comment on the ABI doc below), simply require that entry_size matches
-> sizeof() of the struct.
+> On bare-metal x86 (i7-12700KF), I tested mprotect() with the libMicro
+> benchmark used by MMTests. Before timing, it writes to a private
+> /dev/zero mapping to populate its pages. It then changes permissions
+> between PROT_NONE and PROT_READ | PROT_WRITE in 128 KiB requests.
+> In a direct-parent / cac1db8c3aad / direct-parent comparison, requests
+> took 8.1-8.3% longer on the commit than on either parent run. I saw this
+> both with and without reading each page before removing access.
 > 
+> To isolate one cost, I kept batching enabled on v7.3 and skipped just the
+> two pte_advance_pfn() calls in prot_commit_flush_ptes() when idx is zero.
+> At offset zero the subrange starts at the first PTE, so neither the old
+> nor the new PTE needs its page frame number adjusted. Nonzero offsets,
+> protection commits and TLB flush decisions are unchanged.
+> 
+> Means of nine uninstrumented runs per arm:
+> 
+>                                    stock before   guard only   stock return
+>   libMicro with read-touch,
+>     us per 128 KiB request            2.462113     2.377241     2.456938
+>   Separate 16-PTE fixture,
+>     ns per NONE + RW round trip      2669.41      2591.66      2676.70
+> 
+> The first row averages libMicro's default usecs/call medians from all
+> nine runs per arm. libMicro filters batches within each run. With -w,
+> the pages are written before timing. With -t, reading each page before
+> removing access is part of the timed work. The result is time per
+> 128 KiB benchmark request, not syscall-only latency.
+> 
+> Request time fell by 3.45% / 3.24% (about 80-85 ns) versus the before/return
+> baselines. In separate observations, all 8,192 batch queries returned one
+> page and all 16,384 PTE advances had offset zero.
 
-Oops, I lost a part of the comment while trimming, what I meant was:
-The lower bound here only guarantees that the common header is
-readable, but the users of these sets dereference each entry as the
-full iommu_{domain,device,hw}_ser. If the previous kernel recorded a
-smaller size, we'd read past the end of each object into the next
-entry. Should the lower bound be the size of the struct the set holds,
-e.g.:
- 
-  static void iommu_ser_set_restore(struct iommu_ser_set *set, u64 head_pa,
-                    size_t min_size)
-  [...]
-      if (entry_size < min_size ||
-          entry_size > KHO_BLOCK_SIZE - sizeof(struct kho_block_header_ser))
-         goto err_fatal;
+This doesn't match my expectations. What architecture is this? pte_advance_pfn()
+is a fairly simple function with (AIUI) a fairly simple, predictable branch.
 
-With the callers passing sizeof(struct iommu_domain_ser) etc.? Or, if
-every layout change is supposed to bump IOMMU_LUO_FLB_VERSION, simply
-require that entry_size matches sizeof() of the struct.
+What's the difference in codegen? Could it be some artifact of code alignment?
 
-Thanks,
-Praan
+-- 
+Pedro
