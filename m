@@ -1,93 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033264;
-	b=msSJl7wdtoFJnvGNXYG0XK9gpGh5hXepPBTUJAmvlwtxVPD3TYtJUQ1wPtQUvlXex/2E
-	 h5Q4R3I7RMHafFeYoF7VQyLY1SAOqYGyeslhh63kK3+cmxV3d21NRd234Ae31r3VQuFwV
-	 JsJr+IYibYOASY6AzHWwSeTEsECkT+qvRHUQE2sGp4cRtyoqnO9YxOIpCwxRwkfrKPeNL
-	 fvMka/k3+SGnF9NNjYFipquDi2thfT+sHZMeDJV2r+jAZZZF2ot5q072YfJ7Mtaej1t4E
-	 YhLvny2N2UCZJMCgbWaAFNv21bUxXr9z7IvUxxW++3mCWLAdP3AaobNgFyafLxibI7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033264;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4NueczoKFnktfBR27Z7wfNy77QQ8lf1fxAukO1HVAvY=;
-	b=IX+G0wSInDRdVTVaPyZzQfTJMhkHAXI1wKQVnMEcKzaSGJ0j/+x8fN2NlVxQt+6y1+KC
-	 hHMyQpYvnou6tKOEYrVgmI0sl6//moakEZmOitT2cdPc3Y+qoyW4j/bYTs5m7HrsvP/zS
-	 tsognVCe84M/LXVCj+f/FN152khclBdmFVUQMvK7jEIFx10WZct5jCNu5mljR0MfOyLQU
-	 fx5MBQAO8rs9F3qFd/NrBINbaOxrNj9BVlQuSd3KNcy4TGx2ECfBADh6aANIyyvr1ih8g
-	 2kYKfO8bHAsRmla9oEi/6BrAEsXtdy/r4ALESwny/iCyaS8QrJdPxI/uQdLkkk6oTug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UeIB2pDH;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796033276;
+	b=difzOLnwH8pGAf8vaW0Sv0lAcMlcn7j7tnFD7LWc08j7i4l73DpkfP7W9Yxv5ahvCGZJ
+	 8NiJ93ldwvPqa6WPgSFU+NP3aKb6+gA4fuqwvgGFbhHYGLfntTB/ULcPfOAqsQrSkSkq4
+	 eYyC7zWRFjW/vQqwGUU7o+XbExLMiSVJSuEbwIbRnU1SkuYP+oN+FOLZBPWdy9wIJL8ic
+	 EuQR05TCsDcip2PZP2bQiJnojba9GCTAfWtkyuI1eqL4P5JGZbsRIp0HPSMcXy1fx3Nvw
+	 99tM3751LfCL7R606/DEMcJaPnaSwOEc0DmnovODVX0dSSsNXFWKfHhyaWyVAV3oMtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033276;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Xu6/OJMeokZoiOGFHdEW86d8SZgUY5tUwbYanGPnX3c=;
+	b=32Y8nZ6SRiGb2MbMXQp+Z6OkA3JzTUmeKj1IeEFQidVwihh3MvbaYS5OLmKhxGYe/3bp
+	 +HxzrRrhS9Hmfqkk7M9hcJGKqX/fqOCGbM3RAnPlDNlidmvONVh9fHpGY1acVuIIhxtr0
+	 yf8FqEKc4K/IhothO6AQtkptRw0ATgsGBhYeI1qs+ZKeVkRuLct6AWXA3WZ/O/c5U0aW/
+	 JYJen1OytlF9h5UrrZPeeWnZS2gC55vX2qUqTIu763FAvZuJElOjRmHtuy3xOOnsYuO2R
+	 yBI7897bVM7rZuPmlio5RZI4Pqd9yecTW1ZKZlPWmXRcbMaPv9+/AKFM8HKYliiEwFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rDoy0tZG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.25
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013025.outbound.protection.outlook.com [52.101.83.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDCB606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DDCB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FF4606A31C;
+	Mon, 30 Nov 2026 10:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FF4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UeIB2pDH
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c84abcb549so154471f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:07:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796033263; x=1796638063; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4NueczoKFnktfBR27Z7wfNy77QQ8lf1fxAukO1HVAvY=;
-        b=UeIB2pDHShpcQZ1dJS71AqRyDTzALUJazMU7o2NMykr9s3wAochZ7IpEzS6gpQChWO
-         xIVhSIddGUKw0+PPMFJpwrliQezJVNWhxzrksYfSlg6qTw/tyXw5kME6K67205z7pOy5
-         2XNWh+I/ILgHw6CZ05gzwwR+jeJlMZ+3QHSHrpfi0B5x7duT/AJvEoDkI09CTeCrhWNs
-         IeWHMSwPVmxsirsdkNpernWszKZqr/IJ8MbF0rzquxO0sKIXEBSc3mb6stbiCvN4zKEP
-         6PCTIb59FxhRHBKDTip5vyH/Z0Ri2zX9Ypls3E6bxfhhvsftCKH1TELRCAIlKckUlDU8
-         xVtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033263; x=1796638063;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4NueczoKFnktfBR27Z7wfNy77QQ8lf1fxAukO1HVAvY=;
-        b=ntZpyF15V/7vQ/nl+C5wwD/kMlEcwJ7zw4moAueZ6omR7lkqI4pTMVe4a7O7vyB8b/
-         XHtkHzHO67zyeBxnXW71xw6l3tA2lPKfchtY+m4xCDnuias/buc6E2hGXLe9cjdypr7c
-         DOALVH6MhwH50NEKn6cfiOpBswpbJtiJMpHdcFIrny9skZH2SwXkYS5PeMeX/lebuxT/
-         1+4X1pdFE6DJJvpvtSIPl7roZDMX3GaHZpdXfbh2a6eZYyF1aFX8veZBLPcpNGfSQVs8
-         ifQ+dc1e2LgbGPH/Ep7LsK5ynC8bq+t/E0PZpTXNMqw7QYf1QxU5FB8G6VUFJHDVN+xj
-         dxKA==
-X-Forwarded-Encrypted: i=1; AL+hErGv35z3ffs6qRR8/82rM8GCu/WLCzia8PTbB02LfYIaSxccSgMCKXlyI5GK3P2CFlOchSGz+JlQK2B5UCg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CI3ij5v7NS+JS9ISyXjl9qVSp3WXWkqYVfAZi+KzSsjuFk7Jk
-	wRsCiMx6RNmCpoeOcdUhgDSpa1GpdbMbh4hXGLMLmpW9qD+RQ0K3epVFo4/fyw==
-X-Gm-Gg: AZFdTZfThYTW40phMERBtA/tCOgrEeNUmPsXzqCfgIys1OE+OppPg23jF0NBH6xc99z
-	d1l3zvI0ohjaYe8oZaCzG5Oc7048Atln/8LfXi8/q9KYYouSOcmTTBCDklz0PAGY7iUWfg4dE79
-	rZk37L+5PvK7pZ4sqld4yi8MRqV2+sUjXZ9wHwvj8ICLXX3Kp8uOpJoqhnGSaDe8RlmHJ66OV9T
-	MbEWXrwg8ZxWCKGRSnTml5q5c/Oxn3jzztBUtajSsH1yWoLvMxLVWhgJcy4ukkLjDDVEZVAyi2H
-	1LPraoUl5HhcH5HRIUSDc2SD35Rd7t4uXgHXl8hNVLlL11qvwtDHUsl2M+LP0Jzr91Z06z8+uQg
-	hb+nMJfaWNanf8E1SRp2dfaZ7vaa2G/p6MzmMl36BPAu/szQvSNJEZbjqrdNmqjbbrUtMpZKzAa
-	LONWukIVVKAGaUNAHZ63GgP8rcU4AGWl47+uXzNuyJXiYe2BgTrpBOhFQf9R2QlTHmbLqm6CVqX
-	15KNcJPXS5wbyjLALQa/Gc35zFkvMrfN/8z9+4DA4BZiF3p2aUaSsLmy9/Gum2QF1sOop3dHhI0
-	2tQcvy8OMgPyVJvmwNUGTJHjmiKwdNgcGL+ZChT1FPKB8PxFo40aPwlYMaJIUy+c+Nwd42832HB
-	d9Fcbdh5J4fykBgvPitesjzRowh9A+sauhbR9hA==
-X-Received: by 2002:a5d:5f08:0:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4abf5b0a8fcmr58586399f8f.4.1796033262425;
-        Mon, 30 Nov 2026 02:07:42 -0800 (PST)
-Received: from andreayoga.localdomain (93-42-14-189.ip84.fastwebnet.it. [93.42.14.189])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm63037297f8f.4.2026.11.30.02.07.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:07:42 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: John Stultz <jstultz@google.com>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>,
-	Miroslav Lichvar <mlichvar@redhat.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] timekeeping: Mark auxiliary clock active under tk_core.lock
-Date: Mon, 30 Nov 2026 11:07:32 +0100
-Message-ID: <20261130100733.13227-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rDoy0tZG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fhpU9nEIt5oOwcPAwj0on5cRqkAEqXKkNCffNaZmFg224wLKhsYhWqEka+NIjJH4wly09U5p2zAuFGBAxQI4RlLjy4jgFKRGLTZHEZ7y38SG/cq8imY8J77bslf8gWMinQQ2wM+mcoTqZGUWeGh/jozhYAdKcaZiOLYMU32ugq9AiMXwJ3uAVU+sjyrEc6CKMP5tE0ONB/gGqQ10LfvOEiIhC15SjA0QS55HcMne4RHphlXTpBeNSOytJ+9+qL3pzaiRwNAPOCLSnFCOp6PuHSWeEysjBJNXEqcTyALKIRTg6VmpNHZNu1jA9IX17tc0HjluCQ+v4nhncjAYuYu69g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xu6/OJMeokZoiOGFHdEW86d8SZgUY5tUwbYanGPnX3c=;
+ b=IS3UfzEga88S4zmx/WPEIE84jDLLWiKz8TuASS0MMge6mlzPS2hpVia0u0Cgedxswi40cEi6FhKzQ1aUH21tgAC/j/h7oCDIMnye1i1KcCDhXo5sytY/4LpiTu1kSO2hLGQ48tjJIWYiP51hy5NlashZoWpiLcojazEcFvukr1qSJodcBkk7aNEPGLjkc6bdVhQ1rCKV7n27FBDiABrvs62K8d5aJkX8IAknOeX5BlFDGdXfaYhrLK5tYgwU3DH5XsuQgbQooT1fzZ3TLDqTl50rf0drY7ObmSCmcVM9+WbsvaJlt4Wcb0W2Vi9l9Rg3u6dmRa+VFdF9z0j/jH1l2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xu6/OJMeokZoiOGFHdEW86d8SZgUY5tUwbYanGPnX3c=;
+ b=rDoy0tZGuhhmH7HUG9DKvHNjzlakpD6pt4YDSa4pqdjOVVAVacTYCaMxtbT5Lu9Nh7HRlJjQu83IBoRvxnn7ebXDSE6WtXF5LWKZwm8ZdyQmH1wOL7xxW/OIH5fPh3yYwshc7TqRNW+RMWpRJ8CSM8WbJh2Gl+JQaMOU46aY63y+yhdaTkOr2eYN5/C4T84ND/reTRBKh33gJej8CYjT+Y9P4oJXj6uKoX105f115iinIDG8ZONS6A/7AvnFqbSj7+xWiTiQAjVxNTE5myVPx+uIkOg7yIxdhWlhlYjUUIGwK3kiGLXJb+dkN7f02Hqhw+XGI69l+BLE13bLq5F5dw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22) by GVXPR04MB10327.eurprd04.prod.outlook.com
+ (2603:10a6:150:1e2::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 10:07:48 +0000
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:07:45 +0000
+Date: Mon, 30 Nov 2026 18:12:54 +0800
+From: Bough Chen <haibo.chen@oss.nxp.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
+	Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 01/35] spi: spi-mem: Stop checking the dummy
+ buswidth against board wiring
+Message-ID: <20261130101254.ythmlshetshmtmuv@shlinux89>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-1-5c93f5e5d630@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-1-5c93f5e5d630@bootlin.com>
+X-ClientProxiedBy: SI2PR01CA0045.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:193::19) To PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,338 +133,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|GVXPR04MB10327:EE_
+X-MS-Office365-Filtering-Correlation-Id: ecefed3c-1cb0-4182-b832-08df4ec9c76b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|23010399003|366016|11063799006|4143699003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	Uu5m+NxYnyjRCq2gzEEpm7b8swhZhjW7+1fpP6M/1Z9P5zPwdAnAhG0sNjTV2VLmBaFe5iikR0vNGfbAOfGDP5OBKHwxYJ+AC3ANnYD954oq+cYzQWnRt/p/wDCuYHLFyn28V90XAa3CbAN8cgrwjl1O9OXcGxwy6Cv8cpy0QKJYEkn9xMFdKSRDlz/w3M0B8H93deFjmqRWVsI0xFlWp7kLSkt+KZ6eIP/nuwV72bzYnHYEumUCr+blsk3WCjVa2pOQmaG2SQfq5u21NvOdPfGug+JevXEkQoW9+BN06VFkDHGt2yZzZqOxvAdoy0KmN3AHke+RMAUW4UiAnVyrsSQigkCQ+iHwzkJ/YJBv4M0gOjtNL5OUh5zn326cmdVC2A5+7oEymaqe/7ZTr7R07jPRpGzDsteSMbEE9SaZQZKLI0MkJQTBXCtNM9uuhpjyi58iUcQ6ODDD2BDKRqySQf4D6MpMTESDHW+kaqC4gjomNJ0bm4/hUgFhDYWZ8R9N2gbzOU8XwCm72Ahcq4fetYO6Tga1Squ09RbNEdfFXRW7un93O7IC8yNbAJHfcKEMJJJGS4F5MPFuxByaDq2QYFpWXwCaJoyUZemqVuEOQ0U0TXhvZI6lRBVoiZFo6GCG
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?5O+9efG8ft6wFPy70f3cD0tOgotc4PvW3a7RQ9kHt61Ao3nTQlq8kdd9CrBg?=
+ =?us-ascii?Q?SwiB3NG58SBXUSvBZu3q4z/B8PMh/xM/5K/0aVbwigAl/n1kvsgxDl1PrXYS?=
+ =?us-ascii?Q?AqhDLUhAAnoLb5If4twYaChlBSD7KkiSRZitxiyfZEgKQsZo08t3pQ+ONiPd?=
+ =?us-ascii?Q?2vcRNQt1dwhPr34ZzdMky0Wo4LHRJOTZNzeQIE6gapTM0QTswyg3yWL/3VRQ?=
+ =?us-ascii?Q?O5cTh5AWCorkIgPbppkzmiAI32J/qvLM4Y7FWdyBCtodhyjGzdDdx6p6haha?=
+ =?us-ascii?Q?+2k75fsWh7ByAFEHYiUWtNYpCloz46FQcMbo9t6AUsE6ptORCG61Y7VGd90m?=
+ =?us-ascii?Q?mpBGQc7wnCsfZ9wbm3dDAw5XfTL/eGIBSiBxExH1yJJmyPYas4laL8bSs0E5?=
+ =?us-ascii?Q?u1Rfb3s9fV9dsqTvyJxIJX6AfYm5G859UHy3YiWbRDmRB5qsqh8a/gjHcf2H?=
+ =?us-ascii?Q?MfKkT2EDD11jOehwPqhyNXPwYGl+xeMJVZAJJvjxjd/8g8EksY9SM4Xrq5GB?=
+ =?us-ascii?Q?3lyxdeBKVvh/O1neK7aDANVJoEpPai7MEEhZU4WzWcGiz1N4ukd13w4Qb2Ko?=
+ =?us-ascii?Q?hr0flVDQYmKExOsMN3sMQZoswUr62VrWz53gDv26XD7N6C+Y8aRbe6vp07VG?=
+ =?us-ascii?Q?QuUsU69XEt+ZebJR2vnPirwQyn5nd+YYj64jIv2RtqMbWYQPGzuCmsTjpu1S?=
+ =?us-ascii?Q?pIYGnXdDF6xTOaV/LQJbZwn+fr+XL2ArGSj7RC1e4cHsOzMcKqW8fv2rl933?=
+ =?us-ascii?Q?Uwz3TEhJ6dBOQiPU8rP2jVt/35zjpzUTdBTcNj3g/Eo5qHX6CXZZMdREyfpo?=
+ =?us-ascii?Q?H90sPSScYwGePt4rWbb2UOpY/6Bost4bYB0gyS4Mucvnqyn2SAbItHQR4fH1?=
+ =?us-ascii?Q?chDhGlf/pCh4kKyCeNlUvBBVbGay0f1FZV6KYVzVw1vt6J0svaxoTk/MH34E?=
+ =?us-ascii?Q?kxtGVZgoa2+R50q1lIVBuHscwdtPiKb2zpVauF29gEAQz7QiUfDTr5nNVcY3?=
+ =?us-ascii?Q?UprJ7wfBCON+XuhhgHGNeEHZgxw/BA/P4yJMWulSwtYRThtzajX3kRsU+Ab2?=
+ =?us-ascii?Q?TJJFTaWA8Xu9QENOr7hwKi7pvxbHQ6JqJ2llGP83mmz42GLugrsTXamB27dO?=
+ =?us-ascii?Q?oBHwyl2p7RQoQ3g3kp52dqqLfaVPTncqP84FznIEBX106wHQ52BAkcHnXdKT?=
+ =?us-ascii?Q?8vHmtgURAv99BFTFXyiiimvX5OqcoYGY7lzgY0XH4b0vij97qItPPmPgLBC3?=
+ =?us-ascii?Q?EqV+rW2i59sXwczNWexqw6TdftkXoBPgkFvpf6o+Y7RLKGoAvj/dkd2MG3Ja?=
+ =?us-ascii?Q?qCEYZJkiYxh6QA816xbQ4zs/0vJ8FIPxkAN9NVOJk56vIRW3sURFq5z55QKB?=
+ =?us-ascii?Q?fiHUIy38GMoM/IBjvj0mS5GkhnGqE9AvzOJd5NNgjNB5P0IlAcAqYVH5x6bE?=
+ =?us-ascii?Q?BHKKxQzRUBKLr+ooaj3tUltNg9PhELkjgmMuvJTjLpWQJDg+yR4Muvt95Zwi?=
+ =?us-ascii?Q?3Wp+7L6CbA8KJiO8tu3b4wxykponWJY8sjeru3ACnOh6ryURqU+44tDPXIav?=
+ =?us-ascii?Q?Jw2mtXoG9GFsMsJwqgnvqJKVXdWUmmSl6WPNkp+hvOGc64Lcz5B2aiOunP4g?=
+ =?us-ascii?Q?/hzpqWMbGRDd/WphMvyfzfxuku03Do5d1+nE4DzU3xw8cz0zfEgEfVaqw2iN?=
+ =?us-ascii?Q?2mu3DhZdm/8/4MkVOa1aEpNAD+zRzUZ12D9ExXfnKb6TIfmL7xFd5JnZSbro?=
+ =?us-ascii?Q?3UUa61/zyBVFai+TDGZPbydbOo3BtHPBjJbZxKWyxdAkR8mV9mdn?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ecefed3c-1cb0-4182-b832-08df4ec9c76b
+X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:07:45.5737
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: M0bJeMtbTEO3Kkh3MDBfPtDt6Z9b+04KtJQjMsZeQxYkjly7ZouQFGLfRTfFmYPizq+LNhL0a9utQbajAzOEbGt5Ev+oOXFbmZsPznxUN+rL1Os1ILwFqO7SIANfmWwT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10327
 
-Enabling an auxiliary clock can race with a clocksource change, leaving
-its timekeeper on the old clocksource until the next change.  On x86-64,
-a timekeeper left on hpet after tsc is selected runs fast by the
-TSC/HPET frequency ratio, 31 with a 3.1 GHz TSC and QEMU's 100 MHz HPET.
+On Fri, Nov 27, 2026 at 03:22:23PM +0100, Miquel Raynal wrote:
+> The dummy phase does not transfer any data. Its buswidth only describes
+> the pin state during the dummy cycles, so it must not be validated
+> against the board's Tx/Rx wiring.
+> 
+> Drop that check (the sanity check in spi_mem_check_op() stays).
+> 
+> Suggested-by: Pratyush Yadav <pratyush@kernel.org>
+> Link: https://lore.kernel.org/linux-mtd/20241112075242.174010-1-linchengming884@gmail.com/T/#m7cc1a5055702f5a42a8f3949c968842d845914d7
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 
-aux_clock_enable() binds the auxiliary timekeeper to the current
-clocksource under tk_core.lock, but aux_clock_enable_store() sets its
-bit in aux_timekeepers only after the lock is dropped.  On a preemptible
-kernel the stopper thread can run in between, and
-tk_aux_update_clocksource() rebinds only timekeepers whose bit is set:
+Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
 
-  CPU 0                          CPU 1
-  aux_clock_enable()
-    lock tk_core.lock
-    bind aux timekeeper to old
-    unlock tk_core.lock
-  <preempted by stopper>         stop_machine(change_clocksource, new)
-                                   switch core timekeeper to new
-                                   tk_aux_update_clocksource()
-                                     bit clear, timekeeper skipped
-                                   old->disable(old)
-                                   module_put(old->owner)
-  set_bit(id, &aux_timekeepers)
-
-The auxiliary timekeeper then keeps the old clocksource pointer along
-with its mult, shift, mask and cycle_last.  Since commit 2e27beeb66e4
-("timekeeping: Allow inlining clocksource::read()"), tk_clock_read() on
-x86-64 reads the TSC directly once tsc is selected, so a timekeeper left
-on hpet converts TSC cycles with the HPET mult and shift.
-
-Without the inline read, tk_clock_read() calls the old clocksource's
-read() callback instead.  Either way, timekeeping_cycles_to_ns() and
-__timekeeping_advance() read ->max_cycles and ->max_raw_delta from the
-old clocksource, which is a use-after-free if it was unregistered and
-freed.  That case was not tested.
-
-Set the bit in aux_clock_enable() before tk_core.lock is released.
-stop_machine() cannot run change_clocksource() while this CPU holds
-tk_core.lock with interrupts disabled, so the change either runs before
-the timekeeper is set up, which then uses the new clocksource, or after
-the bit is set and rebinds it.
-
-The disable path needs no change.  aux_clock_disable() clears
-clock_valid before the bit is cleared, and tk_aux_update_clocksource()
-skips timekeepers with clock_valid false.
-
-Tested in a 4-vCPU x86-64 KVM guest with PREEMPT_LAZY.  One thread
-alternates the clocksource between tsc and hpet.  Another toggles aux
-clock 0, checks current_clocksource after each enable and samples the
-CLOCK_AUX rate after every transition to tsc.  Unpatched, 3 out of 3
-runs hit the race within 3 transitions to tsc.  Patched, none of
-919075 transitions to tsc did.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: 7b95663a3d96 ("timekeeping: Provide interface to control auxiliary clocks")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Cc: stable@vger.kernel.org
----
-Reproducer below, run as root with "auxrace [seconds]".  It needs a
-preemptible x86-64 kernel and the tsc and hpet clocksources, e.g. a QEMU
-guest with "-cpu host,+invtsc" and a machine type that provides an HPET.
-Without this patch it prints "HIT" and a rate of about 31 until the next
-clocksource switch.  With it, it prints "no hit" along with the
-transition and sample counts.  It exits with 3 if no transition to tsc
-was sampled or a switch request failed, and with 4 if tsc or hpet is
-missing.
-
-// SPDX-License-Identifier: GPL-2.0
-/*
- * Race enabling an auxiliary clock against clocksource changes.
- *
- * CPU 1 toggles aux clock 0 on and off.  CPU 2 alternates the system
- * clocksource between tsc and hpet, one switch per request from CPU 1.
- *
- * After each enable, CPU 1 reads current_clocksource.  The read takes
- * clocksource_mutex, so it waits for a switch in flight and reports every
- * completed transition, including one that ran during the enable.  On each
- * transition to tsc, with the clock still enabled, CPU 1 compares the rate
- * of CLOCK_AUX against CLOCK_MONOTONIC_RAW.  An auxiliary timekeeper left
- * on hpet after a switch to tsc runs at the TSC/HPET frequency ratio.  A
- * stale binding after a switch to hpet keeps the right rate and is not
- * detected.
- *
- * Needs root, at least three CPUs, the tsc and hpet clocksources and a
- * preemptible x86-64 kernel: the race window needs preemption, and only
- * x86-64 reads the TSC inline, which is what makes a stale hpet binding
- * visible in the rate.
- * Build: gcc -O2 -pthread -o auxrace auxrace.c
- * Usage: auxrace [seconds]   (default 60)
- * Exit status: 0 race hit, 2 no hit, 3 inconclusive (no transition to tsc
- * sampled, or a switch request failed), 4 tsc or hpet missing.
- */
-#define _GNU_SOURCE
-#include <fcntl.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdatomic.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include <unistd.h>
-
-#define CLOCK_AUX0	16
-#define EN_PATH		"/sys/kernel/time/aux_clocks/0/aux_clock_enable"
-#define CS_PATH		"/sys/devices/system/clocksource/clocksource0/current_clocksource"
-#define AV_PATH		"/sys/devices/system/clocksource/clocksource0/available_clocksource"
-
-static atomic_int go, stop;
-static const char *_Atomic target;
-
-static void pin(int cpu)
-{
-	cpu_set_t set;
-
-	CPU_ZERO(&set);
-	CPU_SET(cpu, &set);
-	if (sched_setaffinity(0, sizeof(set), &set))
-		perror("sched_setaffinity");
-}
-
-static void wr(int fd, const char *s)
-{
-	if (pwrite(fd, s, strlen(s), 0) < 0) {
-		perror("pwrite");
-		exit(1);
-	}
-}
-
-/* Current clocksource name, without the trailing newline */
-static void rd(int fd, char *buf, size_t len)
-{
-	ssize_t n = pread(fd, buf, len - 1, 0);
-
-	if (n <= 0) {
-		perror("pread");
-		exit(1);
-	}
-	buf[n] = '\0';
-	buf[strcspn(buf, "\n")] = '\0';
-}
-
-/* Whether @name is listed in available_clocksource */
-static int available(const char *name)
-{
-	char buf[256], *tok, *save;
-	int fd = open(AV_PATH, O_RDONLY);
-	ssize_t n;
-
-	if (fd < 0) {
-		perror(AV_PATH);
-		exit(1);
-	}
-	n = read(fd, buf, sizeof(buf) - 1);
-	close(fd);
-	if (n <= 0)
-		return 0;
-	buf[n] = '\0';
-	for (tok = strtok_r(buf, " \n", &save); tok; tok = strtok_r(NULL, " \n", &save))
-		if (!strcmp(tok, name))
-			return 1;
-	return 0;
-}
-
-static long long ns(clockid_t clk)
-{
-	struct timespec ts;
-
-	clock_gettime(clk, &ts);
-	return ts.tv_sec * 1000000000LL + ts.tv_nsec;
-}
-
-/* Lower bound of the CLOCK_AUX0 / CLOCK_MONOTONIC_RAW rate ratio */
-static double rate(long long interval)
-{
-	long long r0 = ns(CLOCK_MONOTONIC_RAW), a0 = ns(CLOCK_AUX0), a1, r1;
-
-	while (ns(CLOCK_MONOTONIC_RAW) - r0 < interval)
-		;
-	a1 = ns(CLOCK_AUX0);
-	r1 = ns(CLOCK_MONOTONIC_RAW);
-	return (double)(a1 - a0) / (r1 - r0);
-}
-
-static void *switcher(void *arg)
-{
-	int fd = open(CS_PATH, O_WRONLY);
-
-	if (fd < 0) {
-		perror(CS_PATH);
-		exit(1);
-	}
-	pin(2);
-	while (!atomic_load(&stop)) {
-		if (!atomic_load(&go))
-			continue;
-		wr(fd, atomic_load(&target));
-		atomic_store(&go, 0);
-	}
-	close(fd);
-	return NULL;
-}
-
-static unsigned long requests;
-static int pending;	/* a request is out and not yet accounted for */
-
-static void request_other(const char *cur)
-{
-	atomic_store(&target, strcmp(cur, "tsc") ? "tsc" : "hpet");
-	atomic_store(&go, 1);
-	requests++;
-	pending = 1;
-}
-
-int main(int argc, char **argv)
-{
-	long long end = ns(CLOCK_MONOTONIC) +
-		(argc > 1 ? atoll(argv[1]) : 60) * 1000000000LL;
-	unsigned long enables = 0;
-	unsigned long transitions = 0, to_tsc = 0, samples = 0, failed = 0;
-	int k, busy, hit = 0, en = open(EN_PATH, O_WRONLY), cs = open(CS_PATH, O_RDONLY);
-	char cur[32], now[32];
-	double r = 0;
-	pthread_t t;
-
-	if (en < 0 || cs < 0) {
-		perror("open");
-		return 1;
-	}
-	if (!available("tsc") || !available("hpet")) {
-		printf("skip: tsc and hpet must both be in available_clocksource\n");
-		return 4;
-	}
-	pin(1);
-	wr(en, "0");
-	rd(cs, cur, sizeof(cur));
-	k = pthread_create(&t, NULL, switcher, NULL);
-	if (k) {
-		fprintf(stderr, "pthread_create: %s\n", strerror(k));
-		return 1;
-	}
-	request_other(cur);
-
-	/* After the deadline, keep going until the last request is resolved */
-	while (!hit && (pending || ns(CLOCK_MONOTONIC) < end)) {
-		wr(en, "1");
-		enables++;
-		busy = atomic_load(&go);
-		rd(cs, now, sizeof(now));
-		if (strcmp(now, cur)) {
-			transitions++;
-			pending = 0;
-			strcpy(cur, now);
-			if (!strcmp(cur, "tsc")) {
-				to_tsc++;
-				samples++;
-				r = rate(200000);
-				if (r > 3.0) {
-					hit = 1;
-					break;
-				}
-			}
-			while (atomic_load(&go))
-				;
-		} else if (pending && !busy) {
-			/* The request completed without a transition */
-			failed++;
-			pending = 0;
-		}
-		if (!pending && ns(CLOCK_MONOTONIC) < end)
-			request_other(cur);
-		wr(en, "0");
-	}
-
-	/* No further switches, they would rebind the auxiliary timekeeper */
-	while (atomic_load(&go))
-		;
-	atomic_store(&stop, 1);
-	pthread_join(t, NULL);
-
-	printf("enables=%lu requests=%lu transitions=%lu to_tsc=%lu samples=%lu failed=%lu\n",
-	       enables, requests, transitions, to_tsc, samples, failed);
-	if (!hit && (!samples || failed)) {
-		printf("inconclusive: no transition to tsc sampled, or a switch request failed\n");
-		return 3;
-	}
-	if (!hit) {
-		printf("no hit\n");
-		return 2;
-	}
-	printf("HIT: aux/raw rate %.2f after transition to tsc\n", r);
-	for (k = 0; k < 3; k++) {
-		usleep(200000);
-		printf("  aux/raw rate over 1ms: %.2f\n", rate(1000000));
-	}
-	wr(open(CS_PATH, O_WRONLY), "hpet");
-	printf("  after switching to hpet: %.2f\n", rate(1000000));
-	return 0;
-}
-
- kernel/time/timekeeping.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index be72cfd2b1ca0..d8560d9d0ff32 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -3319,6 +3319,12 @@ static void aux_clock_enable(clockid_t id)
- 	/* Mark it valid and set it live */
- 	aux_tks->clock_valid = true;
- 	timekeeping_update_from_shadow(aux_tkd, TK_UPDATE_ALL);
-+
-+	/*
-+	 * Mark it active before tk_core.lock is dropped, so that any later
-+	 * clocksource change rebinds it in tk_aux_update_clocksource().
-+	 */
-+	set_bit(id - CLOCK_AUX, &aux_timekeepers);
- }
- 
- static void aux_clock_disable(clockid_t id)
-@@ -3351,7 +3357,6 @@ static ssize_t aux_clock_enable_store(struct kobject *kobj, struct kobj_attribut
- 
- 	if (enable) {
- 		aux_clock_enable(CLOCK_AUX + id);
--		set_bit(id, &aux_timekeepers);
- 	} else {
- 		aux_clock_disable(CLOCK_AUX + id);
- 		clear_bit(id, &aux_timekeepers);
--- 
-2.53.0
-
+Regards
+Haibo Chen
+> ---
+> This is not really a fix, so no fixes/cc:stable is on purpose.
+> ---
+>  drivers/spi/spi-mem.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
+> index 8047b7508c8d..648982350863 100644
+> --- a/drivers/spi/spi-mem.c
+> +++ b/drivers/spi/spi-mem.c
+> @@ -152,9 +152,10 @@ static bool spi_mem_check_buswidth(struct spi_mem *mem,
+>  	    spi_check_buswidth_req(mem, op->addr.buswidth, true))
+>  		return false;
+>  
+> -	if (op->dummy.nbytes &&
+> -	    spi_check_buswidth_req(mem, op->dummy.buswidth, true))
+> -		return false;
+> +	/*
+> +	 * The dummy phase implies no actual transmission nor reception.
+> +	 * Its buswidth therefore does not matter much.
+> +	 */
+>  
+>  	if (op->data.dir != SPI_MEM_NO_DATA &&
+>  	    spi_check_buswidth_req(mem, op->data.buswidth,
+> 
+> -- 
+> 2.56.0
+> 
