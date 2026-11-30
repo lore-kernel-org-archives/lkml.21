@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007548;
-	b=b/PQ6b+RVfcRygBh1oeAkxC2UWi8MEimXzC/CXVlpLujvv/u2aPHlHuLM0rA6DidnFJ1
-	 Owdz82CivbvPMR0dzzTNxNHmR4Xmq9M1atBfVNhcYStnGhw2VwfiBPNjob8MSWvi7EEI6
-	 fookgQ6mWKvfix7oa6c7JhHXnOm9mg9cInzqgjEmCGDoFOACA78XO1RBDmzEqvgev8IDp
-	 KuSj15nfoDXiyDvl9Hq0U9PHmLq6TqNAXDz1UMHoJp9PP4Hld0w0Tv0kP0BLkAG93AM0h
-	 p6i+9M1xO57QdKEwuJNH+SouoST8adlyEHlx7zzCHjI8TzGrgYoxICDiVSLLjO2R7tg==
+	t=1796007555;
+	b=C/FuvZKywBXcQWte6Be8USGptYJdLykBrZuqSuMPcBdG0tsfE0k7DBU0hviXMJNfSGUz
+	 GFCo61ItEeHHRwMs5pwNk6fnGu5l8fykz067yDkRvNdxdya/vDNNMLagkqBvJv4waHTne
+	 SVmTOWl3HHyxu2D3cy66hxtRkLdfp7cjkfBmPqlM5zUXKgUGHXPFkVYPIMkbgY0/wRzEW
+	 OTzXXaUpU8DiP76a9jyKfPpX7WdkMkCmTB/2B2+gDaPPWzpNpgKiUUiPywu/f4Hbq2D6c
+	 BD22RaMIFInILfPcesz7n8CjQ5bdQyPXUDsPhlgv35gNGN7zj+/YOPuMCmaIPEHAvgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=nAx5gGQsfI4ceym+1nAz7aE5OeUk8FWFsTUq+SjZXPsMbF9B5kaz/1XL4hTh5SOW7VP0
-	 3AK4bIFiWUuslsfo/Zl+zaN6kZ2b8yHYvurhP27CV0Lo7/ciGNv98/LLN6STZ6f3uNtIj
-	 5cXkAbwJyKjFi7l5SshDbuu0yMRjUSnKEaSRLmhHUjnMB2Fd3NJ+HOAqALfB87Wq72dEs
-	 1OnPHoEy4788ORyvt/F/Mq8LLL43foNY7V+8d50e2aESuDyxYtv5MDGSSg9hmNOMetAPa
-	 1t6/oScJzTrqFETEbmSjoZ/+xcKQb1gTYTpsTBKx/nP2pBqf4WmMiNv8Mg5hAppCQsw==
+	b=nyuq1WVa4NzIULKh5e51YTikq/xwnfSdmqYGTrgg8EAXiRzeO5gyMF82rsyeWH8gFcK9
+	 9JSL/nfn5wxmxbpxn4YuAJjQWIe4pxydfj0mGNSlN67EtkPgo0skIVjbe9k1rFHzad9u5
+	 QXr4Ev1+V69drcDZHzMO1olwpfeEUgYPIEgbtltL+mBToXIqz55+p1RBHiElaNxmCnkwC
+	 t7iRU339uR6kXOw4kYweCWd7u8fo8zEqDADXRjuS9F1fn2/bYLDqfEQYMi0DWVIbcEdVT
+	 heO+cWaERlFX3HZ4mtnQkR5em2ZAWi5G2Fx9wW7/vaRrZLzerTIszG0KKJon3VKSddg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aabO6qX9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN5FVbPu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E83606A329;
-	Mon, 30 Nov 2026 02:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDB2606A329;
+	Mon, 30 Nov 2026 02:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aabO6qX9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5048B1F00896;
-	Mon, 30 Nov 2026 02:59:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN5FVbPu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52CD1F00919;
+	Mon, 30 Nov 2026 02:59:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796007548;
+	s=k20260515; t=1796007555;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aabO6qX9AupHrsWrSdjYxJIBBAPYfep9G9YusFBf7TPonRKtAoK8t2gvX9PBE0nyT
-	 qYPnnde2P2rwTF1QbC7RmxF2OdcFvmmXhhFO1zztllVf8N+0FAVJWvu1LHKnjECPRh
-	 m0XSrSKIgsh7ULoNAvNHUt/mDwHqc7+WYwePAz04O75mafLOdd27IdMCAY+LvZr7oX
-	 BG61mUYyla8VNP+fS6I2fCgHTeIv6A8JrPXkDX70IXwhEWy453hLpfbWw2FKK7s2UK
-	 w+cdp7g9PEdBIrEDb5/BfgCQiRIxjadtn3daQ0CElozEzxREmyn1h9QK4cEFIIdJ7H
-	 Gnw2ml92rFbtA==
+	b=fN5FVbPuLYvv6omPnYT8Lx4ITEdEmf1p0F3nXPfymoLS7d64BlHZS4VGTxwMCCAg3
+	 tNiDJN+uKPAhjrRdK30a1+fU0z2Mtc6nPA2WJq0TsOwdYWly6xeQwUgFQXhUk3jJhC
+	 +DgIGDQUh+iKO0o4WW29lgQ2/d3dUXpkUs1iZH0s51BsR2cwU3mKwdXpGdaYwKCRAc
+	 gk9ZsyGv7UhI/t5km6U9hnB42chkTmSw22t29/svkc+RHTskccOJLN2cWEePXNp6DV
+	 /wpGRR/GIBdBFSBHGae08HKB60LJjGS/fOBj0Wf5/g6j6efq8irsHWdlnSyr9b0sfe
+	 c41xFjSFrNATQ==
 From: netdev-bot+sinfo@kernel.org
 To: Hu Xinyao <huxinyao@kylinsec.com.cn>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Stanislav Fomichev <sdf@fomichev.me>, "David S. Miller" <davem@davemloft.net>,
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: 
- Re: [PATCH] xsk: Fix locked_vm leak on partial pin in xdp_umem_pin_pages()
-Date: Mon, 30 Nov 2026 02:59:06 +0000
-Message-ID: <179600754683.3305.2206343815196330985@kernel.org>
-In-Reply-To: <7E0188A1F2D2B61B+1796007332.199083-1-huxinyao@kylinsec.com.cn>
-References: <7E0188A1F2D2B61B+1796007332.199083-1-huxinyao@kylinsec.com.cn>
+ Simon Horman <horms@kernel.org>, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] netfilter: nft_set_rbtree: clear stale rbe_end on
+ unexpired start element
+Date: Mon, 30 Nov 2026 02:59:14 +0000
+Message-ID: <179600755431.3305.2560932631899691797@kernel.org>
+In-Reply-To: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn>
+References: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
