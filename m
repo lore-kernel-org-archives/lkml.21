@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796075605;
-	b=smfPhFLOm7ps5i1wUcnbgvNr+0a8FFLNUv3u6KRmgvEcRUmZePyizvz/PPpEgi0+rcoW
-	 YUfNd6AZM6P3MuG9dAN6I7shezUNhY9w0nUDfKvstvSdYcNrxRda4mbVfSxoxCKUYCeQn
-	 +jwdrvn0wHq2teuTWJ2Y1y0VGtWtigFn2uyIokzsnFmOsU2ZmggDebFsulGvW3e50ho9f
-	 obQHqOym6S3LFQPfsb8PPQL8bj3hWf9+LXlrVNEaPSJco9MDSI0kse03RZeQ9eeneaSd8
-	 XGDyu+XjEIfq0zqnqH/IX60YwR6qqVsvD5zn0lfoMN25mtTxB8k0PM8a8hMVGKJk29w==
+	t=1796075595;
+	b=JgwQP6kizPKF5NsnzAADYu7Q8GtbpnQiqepBYz/wJJwk09VGGXeXXXBtD2mCnX5ht1OH
+	 NHItwAsQYj8+AEh61fYK+EhPKmS7P8doD/DZ9VKLI7hPz3+p1meg0KAUo+KhS/u4G5uhu
+	 d27QVK+BYeN+/LiwYmJuaIQGTKV4LLFKJssGMS7pCfMB6M4xxoMN7H4Zkat34o2sYH3ok
+	 eHXq/Vds58CfjrCi6V2N3/dBI7lRGgLoaQ6VEXsHLkEI77DTpw/y6+Bts+pCnFRYPA4Q1
+	 ah39KJNFnmSs4q4gGaceUzeIHZdI0bMY6fKrKkk1oS2eprwxxkeBxGMzKyfylCBdeSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075605;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=mubsse5vbp2qV/7bzDshu/H7FcLnj/8VIe0nOYfRQhE=;
-	b=dPi+krfUZQSE+eIJpVePejLeuUBmtRwIiGyeFsqh016UCPp4HC08ri9uI8x0DdcTxRFl
-	 Fulc8ghMjQQoBCKP0uNYKi4h60F2e3JATXFHOF4SjqoGz6W3U/fY0o5fg+6enSv7T+3xL
-	 IyU15vwFAHAR/eg7DKU37JOcUn0PfLBuHYwhmA8sS7ZL8eJA3NxHtdM4XdtciTwsX0B07
-	 xHOz8pBsEAnm3TSgR3GEioFVSb24uW7D+z1+vqUltMrgT4tP/DeWHN3siCypCSFpKEUpv
-	 2j6u/ATL9sVX7cdJa4/PNC3wRiQ43A/rEz9PYZvEsx4B/GKDgYFfTyrRloewFQelufA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075595;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sLCcqxZCQCfTlvx4K5sC51XLPPZay2r7AvD+5DuLu1k=;
+	b=SNhrMtQVetHsPNYwZoBmd1QiyTSpk5vkQ8bs88Qg5/aStQWqOPVLK4hL/OIrbxhXSh+m
+	 x0e1orLBXpGw+Wa2gutAAEwcT1ojumz0UKCScjSvZJzbKad/bmm30KHn5nS8C7rxi6kz4
+	 rnywofwTrHKgYTT2tIzcPSAodmrvDYsIW/0GC5IUjLlqmWzEzCSaPSSGLIUwslT23sKJK
+	 cwiU5N+nrXhjstCZKkpKfqO2sXVg3KvzqJUtR4RNB/VrvpTnRrbZ0qgvlhWda5uCjTx72
+	 ZweBQjcOvPzhg3x123A9Pvxhn8vilzNdyrE2GDA1xdM+CO7gcaSqXr0nJC7YaY4I3cA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wlm2oDeU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQohX5BY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CF9606A329;
-	Mon, 30 Nov 2026 21:53:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EC0606A331;
+	Mon, 30 Nov 2026 21:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wlm2oDeU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQohX5BY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796075605;
-	b=sFRM7e2ME3pbeIML+PtmNCaM/ADgVUFtcp2gDn6nrqGbp9vPnlhtl6uO45qTQWy0Qjzy
-	 bK/FvwUDHpTwz3GLJ2zqj7FnOHbxRfqWrPPR75X15LHUlhzhUcPISwza2oMiir5mlQ0hq
-	 OJVyvXlCdityFT4iT4SmXKCIblZaOcv7fuibXcbTEN+gKI56O6J9Bw3RyRdBzzR7z1+dC
-	 iBIoUi33wJZGxkIDdkkppMTvl+djI7ABzzMo6ISHqFkab8t+ZAkyDfaIXaqQGUOEFyGmy
-	 vO0r2dbZrdQNbSH26tCooK/mEi2L6//dd8iVZ9IDwvRMmXlPshVSYixm33EmDGm4M9w==
+	t=1796075595;
+	b=ABlG4e8EAbG+UBR6W/bWVpDZApn+dFXVEKzoFdTo9+xcnOLkHOdlG0yEFlsx/c7xpAu2
+	 Of8nG2hWbNjJw6zUTja+MGQf982lwK9y9GZ8EdK+iKlE26nhWPB/vVPfb2m/qyKFBRDZv
+	 ra+QLRWAwXjjKtr9Yu77lpkzEcJdnZZr6rBmrqDYmsTKdMVbRW8mFPLfRWqPhu4yioX77
+	 jTMCWInBP9n7MUNp11P+r2vGYPVwU01goLGxONrDoysuVjvQqzIvfQipJcKvnI7JY5h8J
+	 DNgA8cvxyaZWIebDFV6wyujTpAJDyTleBf7CcrZl7Pymd7J3Ja3s/VmKFCa157DxgNw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796075605;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=mubsse5vbp2qV/7bzDshu/H7FcLnj/8VIe0nOYfRQhE=;
-	b=gpppjDilWNtBzFzfo9EMjPBUFjr/ZTdPXF76jLt9L7QrpvjpwtpDYuWZvvU+xdHQx3+v
-	 unAxNCDL/JvaQ7+RNwHx6kSGjmp2+b87kFMR0c1GbZnRRyTrkWeC0349+6gqDEs2w6yIC
-	 tz+lHbmSbISnJKnkK99fO6bViwO07gOzjPMVfBcdMblzWbmPK+uCTKd1f+aeqpfr2/MhN
-	 15ubfUPJheZJrI+2W3VHcQQTpVMxTdn4yGCtvltrEQoAd6a65/3WnJII0/WW7YLhnYJjp
-	 RGHavQDIj7t7nrxIgwY1z65Yfj5dxIZfMavPT6Qu329ylmIGv1B/uH6Tda7sleSmThg==
+	c=relaxed/relaxed; t=1796075595;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sLCcqxZCQCfTlvx4K5sC51XLPPZay2r7AvD+5DuLu1k=;
+	b=oOnFy7OGagXlKKOBWyY4eDwrzuRf3rE2nSMqaJm1uD48cgXc8g5YndotZQOWZl8NOvBZ
+	 HKmuyssqcAB873p5a8ZFYkkDY/Z2wIH36N+fTWoCyGngRhzSrph0rsCVzdE3Y23rjxlJp
+	 hvJoEg7c+/NCEKx23CK0MxAdUfhtc+478VR5WZLEEpAdMh47Azr/giUqsuV5Cp3HCB2ld
+	 gcjXu7zPOlRDDYX0oTl9iUpHdpNKjC9XleUPbZEXGlCWGPbD/J3Vgv0+B02ob7q8nwBCN
+	 bav2EBBhY2897+ng/CAZbJ9OZsw3GKc6kJIV11ylE+Eq8QN68cHO4O2SFErmzYUfc1g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1A0221F0089A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 816811F00924;
 	Mon, 30 Nov 2026 21:53:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075605;
-	bh=mubsse5vbp2qV/7bzDshu/H7FcLnj/8VIe0nOYfRQhE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Wlm2oDeUgp7LqzrAyUPyp1JY8ypfrTS2m4b0f4h3/8zWNyh6rJgywMn/mzuPc2RyI
-	 smSLGBw6TwsbobnpLIEz0pJvvB9CtfRX3bcf9fcPuy5e4GJEK/vx+dwiPBbkVvTyrb
-	 14kiw15eOgvQxUxVkFF0WTax5mbu4ROdwOlgE0wRcyLjS65oIzse8btIjrNSU3T166
-	 eVYHBgqpGyXtOLYRHF3OpZDoX4hXDirn+yJ+8ppasDiWHIqEfb/d+E6iNbhBvlJk8W
-	 G/jFKpEW++1kM5nCtL8w8Dfeq3h3xh9eqVKpfOv39HiJpRpOTFwDthl2SnmfH+HwCr
-	 MoDQjVKI9ATKg==
+	s=k20260515; t=1796075595;
+	bh=sLCcqxZCQCfTlvx4K5sC51XLPPZay2r7AvD+5DuLu1k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nQohX5BYdPoviu6BQXooBS8QH0rtDFrcRwI7R2+5UEO9cvrNH4YZSfuSd2RkdBZ/l
+	 lmQwxnCTPYYsGCLpJqkot+I8N92txy7Hd/Chggba1ueslmaxZK4E8+Zq1l/xtmk3jS
+	 BjRW7FXHrijkiN9Rj5GB603o8SYiJUncM4OHdc4mLGnKFZvHsCFfRPdGC20WLaGmhN
+	 peDz89E/+HZr8OxlvM7reSazDDrP4JOmwmEVTdHt0e3BRfsoUude2TGo84KvZEI7UZ
+	 eyBOCQQC2RJKVRMd1nPCrGjiX01/bRBaCaGSZX+FRxSUHSX+MFj7I97foPxEzU+t2q
+	 R9/WEMj/7rpyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BE774EA2D;
-	Mon, 30 Nov 2026 21:53:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 087EB4EA31;
+	Mon, 30 Nov 2026 21:53:04 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v3 0/5] media: verisilicon: Keep the CAPTURE format in line
- with the decoder
-Date: Mon, 30 Nov 2026 21:53:01 +0000
-Message-Id: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
+Date: Mon, 30 Nov 2026 21:53:03 +0000
+Subject: [PATCH v3 2/5] media: verisilicon: Set need_postproc before
+ resetting the CAPTURE format
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12Nyw7CIBBFf6WZtRigz7jyP4wLoNN2jBUDlWia/
- rtQY1Jd3jv3nJnBoyP0cMhmcBjIk73FkO8yMIO69ciojRkkl5UQImexnJxlHT3RM6UM8qItZdV
- oiMjd4XqIxOn8yf6hL2im5EiLgfxk3Wv9F0TafdXFrzoIxpnSum5kVTRc4LEfFV33xo6Q1EFu4
- fIPlhHWHZpO81rlWG/hZVnePWb33vcAAAA=
-X-Change-ID: 20261113-hantro-fixes-aace04d5268b
+Message-Id: <20261130-hantro-fixes-v3-2-5324f239c22e@gmail.com>
+References: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
+In-Reply-To: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
  Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
  Philipp Zabel <p.zabel@pengutronix.de>, 
@@ -103,63 +99,70 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075583; l=2122;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075583; l=1943;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=ZSZqlRrcrWKzhSHLWQqhgG8qM+NB2mvuAkeICBMFquY=;
- b=dn8KNBMuOljMpVLQ+KjG+OLGgPBZKxvq5XetNDwlw4JcFtWguaB0Dn0Nu4Bqf2PJHhkoPwaWq
- 4re5ByZkl1mAFIiHIROClY6yLC14VIKRKVZxXPtiswgis7q6Q8ZPCfO
+ bh=mJbsEGfoGFudE5XICZ/fFq1aPhbQR8B+vDLhcqNk6N8=;
+ b=b8d09seCMttg9k8ZP0Xzi/LYkOIt1RPJ49XOx75j8YGcAW1uKcoFkdlA5my2eKFcmUNmA7BXs
+ DxcdfdIEsQZBhRCb9IFJje29f7HevaFTS1waY8nYBVmNLz5CBjJWm/A
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Fixes for cases where the decoder writes past the CAPTURE format or an
-auxiliary buffer, found by Sashiko on hantro-dec-size-check v1 [1].
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Tested with AV1 on an Orange Pi 5 (RK3588S): CAPTURE format checks for
-patches 2, 4 and 5; 64 10-bit vectors to NV12 bit-exact with libdav1d
-for patch 3. VP8 and AV1 fluster on v2: no new failures. The overrun in
-patch 1 was not reproduced. HEVC and VP9 (G2) are untested.
+hantro_reset_raw_fmt() sets bit_depth and need_postproc only after
+hantro_set_fmt_cap(), so hantro_try_fmt() sizes the format with the old
+values: after AV1 film grain is turned off, the CAPTURE buffers lack the
+motion vector area. Set them first and restore them on error.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
-
-[1] https://lore.kernel.org/r/20261112-hantro-dec-size-check-v1-1-e5f1180b625f@gmail.com
-
+Fixes: 80c7373a456e ("media: verisilicon: Conditionally ignore native formats")
+Cc: stable@vger.kernel.org
+Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Changes in v3:
-- New 3/5: size reference frames by the stream bit depth (Sashiko on v2 3/4)
-- 5/5: drop the NULL check, v4l2_ctrl_new() now sets the handler error
-- Reviewed-by from Benjamin on 1/5 and 2/5
-- Rebased on media-committers next
-- Link to v2: https://patch.msgid.link/20261115-hantro-fixes-v2-0-bfecfb07a3e7@gmail.com
+ drivers/media/platform/verisilicon/hantro_v4l2.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Changes in v2:
-- 3/4: also replace a native format when post-processing; second Fixes tag (Sashiko)
-- 4/4: check the control returned by v4l2_ctrl_new_custom() (Sashiko)
-- Shorter commit messages, fewer code comments
-- Link to v1: https://patch.msgid.link/20261114-hantro-fixes-v1-0-abb78264801e@gmail.com
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index 8d9545423c65..bf5f608bdbe8 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -449,6 +449,8 @@ hantro_reset_raw_fmt(struct hantro_ctx *ctx, int bit_depth, bool need_postproc)
+ {
+ 	const struct hantro_fmt *raw_vpu_fmt;
+ 	struct v4l2_pix_format_mplane raw_fmt, *encoded_fmt;
++	bool old_need_postproc = ctx->need_postproc;
++	int old_bit_depth = ctx->bit_depth;
+ 	int ret;
+ 
+ 	raw_vpu_fmt = hantro_get_default_fmt(ctx, false, bit_depth, need_postproc);
+@@ -465,14 +467,17 @@ hantro_reset_raw_fmt(struct hantro_ctx *ctx, int bit_depth, bool need_postproc)
+ 	hantro_reset_fmt(&raw_fmt, raw_vpu_fmt);
+ 	raw_fmt.width = encoded_fmt->width;
+ 	raw_fmt.height = encoded_fmt->height;
++
++	ctx->bit_depth = bit_depth;
++	ctx->need_postproc = need_postproc;
+ 	if (ctx->is_encoder)
+ 		ret = hantro_set_fmt_out(ctx, &raw_fmt, need_postproc);
+ 	else
+ 		ret = hantro_set_fmt_cap(ctx, &raw_fmt);
+ 
+-	if (!ret) {
+-		ctx->bit_depth = bit_depth;
+-		ctx->need_postproc = need_postproc;
++	if (ret) {
++		ctx->bit_depth = old_bit_depth;
++		ctx->need_postproc = old_need_postproc;
+ 	}
+ 
+ 	return ret;
 
----
-Arun Iyengar (5):
-      media: verisilicon: Size the VP8 segment map for the largest frame
-      media: verisilicon: Set need_postproc before resetting the CAPTURE format
-      media: verisilicon: Size reference frames by the stream bit depth
-      media: verisilicon: Keep the CAPTURE format at the stream's bit depth
-      media: verisilicon: Set the bit depth again when its control is rewritten
-
- drivers/media/platform/verisilicon/hantro_drv.c  | 11 +++++++++--
- drivers/media/platform/verisilicon/hantro_v4l2.c | 23 ++++++++++++++++++-----
- drivers/media/platform/verisilicon/hantro_vp8.c  |  4 ++--
- 3 files changed, 29 insertions(+), 9 deletions(-)
----
-base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-change-id: 20261113-hantro-fixes-aace04d5268b
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
