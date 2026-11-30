@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036874;
-	b=rho8GOQ2Pl8F1GYd2/IX8xoZ9KYk68kdhd2cwLhIiHUt46GCFnSUtk1ASsIlDYBDtyVx
-	 IYn6QRFIyk2apHxUGHH8QOctv3ErfP6zevIHqlXPzLIFIxkPGA6QtyUin2BYdxmkNOZVq
-	 wYcnMUfct3ALNULl5jnQg87eb6BD6aGg4p5tLBtGtNG0gbI5/VJ7jDUSJKwtNtHa7bd/u
-	 aH0XRXJ0wFXU2IWod2sVTbF/ba+owKbHr3daTEG68GdtuUgNCpgVJWbFGn9sHYas4E1iq
-	 6rOM7X2kJJK+C68ERmtQeNbnhWJuU9ezlQ2p5B84Dt/cV4EuFHUCAUPdr2O9K8zdWnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2g5j0KWgShcm3+b3D8g63JOAMhRYdBudYmmvr1Gv9NU=;
-	b=iLVNG3hrDC5yvufChZCI99yZZRcX+L78H/x8UZ1Hs41IFNkrzMBYM4RSxOBTua9m+wXD
-	 tgYJzUB6xAyztXXKwi+nhrkNnJRXJYW6BlzmmqOICkQZGNTeQdux3tkgq3LK+Neag38Pr
-	 x+Xedrq5MENs+vmGmnd89bYnoijnkXBI2VjV2Z2R6iB6i2E+yWFhKzInNCWaKSaxj2qtr
-	 O1J0udaH6QVPhc3QplJIV5ybGinxNmwX3+TEh7yYhwV1xCCULUs+Y1nZkGmytARqLBWQC
-	 HwRTs4jIxYzANtrMgpryfAXdSd36BUxhtexEf2sFW8IlsTYjXvUvjtY+qsMoHEFpmCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0lhnIN9;
-	arc=none smtp.remote-ip=209.85.217.51
-Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.96
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796036883;
+	b=m45SwqkoEchmAo3Ba0crze8BXEw9wEUeF4cYrq3yKwslctnEWBKnMFLwby75edViorVA
+	 Yw3QaLsKYWiT4KjNtrNXh/hg1U9lYxGhzTYXBVVdbFZkbZo49IHLpQ8IRMbIOY6cIvHN9
+	 TcvfP7Cd4IqwSHYmPSw6Fe4W1J+1EMSIK7qnK+NW0MppDPzn9hvh/reFlXoPKh+r5jjJM
+	 bp0JeXRFaI9m7RMwyObCSOgAn6gJNiwiYpVj2fxtrkKRqy6qnR6c7SrpZhRp1exB62fbX
+	 bbzsVRKe2fk3dKobevUNez+mS3UQJem+GxuwkmQADkfaRaUjaX+9Wgr8ug7eLP3ucew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036883;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RnlnsmEe53I6fbqt+wiaXjSw5pnQdiSvpO3aI2hNqyU=;
+	b=UlUtg8iV79+Cr5rkdv6ld3NZP+1n3vRzU60RglGUAQZf671uI0PVsOrAtPKojyey/HC4
+	 wGFUhD8JltWmK2nfufzFhuqNCYj5lzSz/QM7AL3zc8PniFFrcEkJ5XBhk/dwu4zs/hqKn
+	 UpnNnuAbb0dB2/YVHb/HGMXrxrpKYowSJEeRnptlFL4hz1O+aLrNn9mYGJ4CWp6l7JMlZ
+	 ta8/wMPGZdQoz7CNsKe3D47KKTvDHId3gd3khX8FZIjSy3/IhMBKsQuQ4CVIrocm1gihk
+	 QiEZVB3XA0HYn+wG8LfGimvcgBc7C4KvMk9HyCiEmvpV14WHd7ELEkPvXYPplTYAA3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.96
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2096.outbound.protection.partner.outlook.cn [139.219.17.96])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A83606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A83606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0lhnIN9
-Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7d6a6776719so6355061137.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:07:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796036873; x=1796641673; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2g5j0KWgShcm3+b3D8g63JOAMhRYdBudYmmvr1Gv9NU=;
-        b=d0lhnIN9lGcfFvhnBEfrkiHgHyevKBNZNWGIxHn4ka9b8L0x6RcX3tvAMvWIw7j1q9
-         fFQXYbRUPDVg5lF/28JdMxYaC7FFQ7Oi62OCG5NspBqllD2mkWmoIFLDJ/HGCepcZTRB
-         z9zvZEsKsqyx/Ph8BUqYCc84HGy0/ixtnWcoL7ReyOStF0hC+8zycTzeRjyg0KuPqxNk
-         EgN26i4Q8nkD/52cgeDdff8mqgXBSX5gj8ej2++MdsfUADfqxMlAmQc1uMcjI1O5S9pI
-         Gd7+tI+RFlu83tKv4jNK+1cLx6pgEyDYlxuFHk4J5uSWO3vwOzDsuCIIn9O0UctXU/tv
-         78cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036873; x=1796641673;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2g5j0KWgShcm3+b3D8g63JOAMhRYdBudYmmvr1Gv9NU=;
-        b=CVpqz8FeezfSSzy/uShbJxx2X4M0DAcEE/Lc/w5ms7A37aw5fJK1BOwKBoTWW+x7g5
-         yR9ueWzj3Un4Zpo0sVwPN/QTKxA8SdxKohzuRy5ZrixC/AIAwwa2vJn29ldISlhuJgjR
-         /8rabKMoCozZeRI8kVvqdYpRdWrtDcueSd8vC4Vvzr78LAxMtexpmQ1O/Ipk4xLF6QCt
-         JcE0vYnEgKJsQlNPi/kBNsEwn/OSRg84k0d09/EbSLnCBg6TN9DKYEFg2ghQIf1no0uw
-         laKGHv9u16MzO2YRZhNJ1kAx2AM2dDksonBSGBPbe99ENYwBDB6c2yBUhfID91bShca2
-         xL3w==
-X-Forwarded-Encrypted: i=1; AL+hErFt/R4UsOFMuxQafbY7spFhSVKYFRnnVU8/tT1cfGwjnUJWSk4exxycOCb1faRXFxsY3Hz/z4bB7XRFzJU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9N22N/2iA/i9ckQyCGEZHLzL2bGIWRF/hqO+o5jfR28GKfbs9a
-	nr+3e/wrVNETBwxddNqzjkvD8BpbxtbU/PW9sg23zrd4duBfr3CJFNox+g4rexoNNK8=
-X-Gm-Gg: AZFdTZeK8VQb1YA4zioR2on7MGPw6Joh7jbZVwAZIREIEMFhoM/CFi3HS0gVA4SYuuA
-	deREAs223l5y4ovxvQkqZVw7IZSdQ5RIxl75YjiPNHI3+ovZ8a6dL1fGomyk9WDLAaH44eHIyGE
-	uhRgEqIVs2y39rUmsL0ukpR3+X8V9r4mdqui5Ny9gKvl6q2uJo85I1vqFGNN+iVE9s6RK1hKAAJ
-	dzbgDIwicD3jduO+u2R2WPpUzOnsM8Gp4Z4/66GlfW2yeMGfpIbR/V7Ogc16Rk3MneE0KqIJKvw
-	w1uVyA7jF0gA9BmEV5KGhertI78lXOb8lqmlXLbOx/nnuHWINUPRDxsFvKC5rhU1p847A7ofAAc
-	C7E+B+TmTfVbHwia/RzRSvbFeyAJKY6xZNGIURUdCRoOtI+Pn+aPrlBlrExKb/29uFWdL1TYC1H
-	muCjz8DuyOmnwfyGJqBvNbKCMXoKSxK4uLtISRY0BmE1sQPaxVPkOkyRnNtsUadGLi9TcxsKfax
-	6vnWp2w47/XTx2xYbmUD6+ObEMRMIgHhfwE+yAyjVgK4WWK04d+p3RCVxFykadBWc16l8cO80uS
-	ljHjTWCMXScpyb6MY/+jnBm9T9ORuFRZb+bLFbJ+czAUwMrb5ZAV/+3R5nL65Y4bvQ1Sgce45Ra
-	yoDAZNH1M6iTOGBaM+pwz5/4hvcLAsG2d9rVTQ/iVQNtgOgkw5BxqFxr6jPCUsaW8X1DiuA==
-X-Received: by 2002:a05:6102:604b:b0:7a7:b6a:b022 with SMTP id ada2fe7eead31-7d7395adfc6mr17214431137.22.1796036872818;
-        Mon, 30 Nov 2026 03:07:52 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:ea7b:56e6:1aaf:485f])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7d784b3sm33583930137.2.2026.11.30.03.07.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:07:52 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B6A606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39B6A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=IHBO8WZa2f4n4vEPCNHVFeRAUIueih3u3oyzV2CIWg8ydMJNfCTTdyA9JGaFWNA7tGs7kiL0bTwwShV1a4cjTY8I48TVMCvS0iDTK0tjnH9e6H7bag9YurRTOnKyzRNsFgJL0VEDfGK/gKNcGYWMyjgC8zV5p0Y82ZFxl3VFALC7vbm4Tx/CMpYsw7jly76xBtsEJgREMSDIT1F9HTW/aRcQ99nb+0IA/za2oTHu0byAxxBSSklmmagk5yoyAMDuSj44i13++X8t4+bnKdN4ZfX8R+yEFzj0peF2Ftt5S4bBoDlSMJ1c+XdXBf/Od8mwzpy1Vo21gfNCQsM3wycEfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RnlnsmEe53I6fbqt+wiaXjSw5pnQdiSvpO3aI2hNqyU=;
+ b=iWxixPiQ+r37l08zKhNGADMR0LE6h/eKQ+2UEJ0/b+qJYdsTD7FCYkVxwARXwt9ZnfsPOJaHNJ5kahkF2AOqTndebYueGPE9gNN1wW668dY4q794oih3MRDZ1OBarv232vZ2Vu8SZxmb4CI+26mbJ276knUfJL0Creo1PT2yszBLcy3cuQHrgpCvJgulJQ5LBfK/AFebLcExTqfZdclMUxW5xgDeRMNUlBLtbeHDTIpx/W1fYuXnCy7Au2crjJRcwO3irmXw0joVonTaayAPaN3+6eI4NEfcKi3umPsuWiV1w7y0FrwQicHsuzrJTAJhVtBQhtusrRzO9yES4AZLcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:15::18) by BJXPR01MB0680.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1b::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Mon, 30 Nov
+ 2026 11:07:50 +0000
+Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+ ([fe80::88f8:86eb:a080:3eca]) by
+ BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%7])
+ with mapi id 15.21.0615.017; Mon, 30 Nov 2026 11:07:50 +0000
+From: Joshua Yeong <joshua.yeong@starfivetech.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu
+Cc: alex@ghiti.fr,
+	rkrcmar@ventanamicro.com,
+	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	Norman Herms <dockseed@proton.me>
-Subject: Re: [PATCH v6 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-Date: Mon, 30 Nov 2026 08:07:35 -0300
-Message-ID: <20261130110735.44699-1-vinicius.eduardo.pedrosa@gmail.com>
+	Joshua Yeong <joshua.yeong@starfivetech.com>
+Subject: [PATCH] riscv: sbi: Pass system failure reset reason on panic
+Date: Mon, 30 Nov 2026 19:06:43 +0800
+Message-ID: <20261130110643.2414998-1-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261127-a733-dt-v6-03-reply@gmail.com>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-4@gmail.com> <sashiko-outbox-236169@kernel.org> <20261127-a733-dt-v6-03-reply@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ZQ0PR01CA0034.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:2::12) To BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:15::18)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,36 +89,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0680:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe5b54fb-d508-433f-7a55-08df4ed22c0d
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|52116014|376014|366016|1800799024|23010399003|38350700014|10067099003|56012099006|261021135927099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261009223027099003|261028144727099003|261102123227099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	hkf/+vQcv2A97QOFvt8gy+gBv1vnBqdzLODK2cIWxSWp0OOEWToWFdMVN4TAN3j2C5ihjb8PfMScA/leb2bffbK2uVpDpAgvfCbpWM5CQZoPpacoujGPgKQj1Q1KbMPU6LrVSjAEiuE243JMyAtUZ2bsbDOtZFJzzgTkd3XKCnTIUtXMbVPKzkhHoaUlRSwjowz4sb1U6eZN3LiqvYqmvn5vkB4eaCc1/bgDF7As84NuVFqAwoNAVc4lOkg4tPFb2RrkbqyfvT2c7h0xHY1UWxTH2oM798y5+1jWT2tySV5S/+lkuQ5REkHDEavEXQTrrIxvmThOP5oAlsyGT7uCg2Jmf4T0FiCZsmplppxFdtSjtDD6DlOmQftyQExjrb/4dXqGoDHV7AqOFEpKS52hx7ZHEbcU9ZMXMqGUjJo+uvKWlL68DtOUircSVZ3dLondo+G7gLUOF2xtupU+thsHoLShy0WpfbeZ9Z+u1br+2S4mj3PGpdNds2PdTySeQ9YwCi1WQArLPmInLmiocowhX/fQiyzVdfSGihUTbY8RqCDs8jXGf7uihk6Pw4yLac+l
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(366016)(1800799024)(23010399003)(38350700014)(10067099003)(56012099006)(261021135927099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?PTRXRbbsEti8y8318UaxgbYoiL3aDZz2ENg630fYoy/ktWJorvy2fxIoDXs6?=
+ =?us-ascii?Q?d5KgiIELhw0rU3GZZfIWzk12fK13ZizpmwnD098htnvbD8rA6hffecsgjIz+?=
+ =?us-ascii?Q?HBT3KSvBNgid7h6z6Yqlkf55vDnExNaDlqKW0sowjp/eosd9xRBn0F0k/9sN?=
+ =?us-ascii?Q?u6p8e1Zw6L9H8rR+r8G4xEB7kKN2EW6ryhp81Q8Y8HNGYruQyIIavyTxBiXf?=
+ =?us-ascii?Q?MD2BOUzU7IGxH3a86Rj+V9xudzzpLXzv5fkW2NKcEr9LAziP2Yf4C/tdQH3o?=
+ =?us-ascii?Q?zUwmnOdsAGBdW5zv0PpE1a2erj3j97FVtfqrZu0CoLGU1pr0etX5vRTJ8VIN?=
+ =?us-ascii?Q?J9gjLz+FL9sOxGu5r97DwQvxrh9kavN0CXfkNMnVHogES1YKu3EyaCmc49Rw?=
+ =?us-ascii?Q?e0IESv7BOCD7++d3/PWmDJ3CkUxeA5ccV/pBOuZHBVy4tEvwzTUqmPOEbZGh?=
+ =?us-ascii?Q?LxL1mlmJGAS4R377yP+UVmF/fxeWahCj+uMeKp+Sf3p/SmZRisrrw2+DJkci?=
+ =?us-ascii?Q?V//0OgVrLO6qUga3nX/Q6fydiuoWNaBYT5Q8p6QSViOxSNEvrN10oGYS1iIy?=
+ =?us-ascii?Q?bHQ9Bp5Z+PB4mMnxgTxE7j0s43Knpg1y6l2yTssNt9yWLD44kL2nYdQb0CHH?=
+ =?us-ascii?Q?OZad/Vgph+pmHKSOugMSSByFxEfnC/6CvDVciOQTDY3m+caFTvOUfmgOKfc9?=
+ =?us-ascii?Q?ZAmYIuGwe3skY3GSSjtAOqTTp/caDOsEN4HEnoN/B4lML9k/j+22cqHDT6Vg?=
+ =?us-ascii?Q?SJFSFTRMq3NnYNMQkduP+OlWh0af2M3IkBQjCD2st/GE9OHutF3aiQY3gKOf?=
+ =?us-ascii?Q?L8oC7eWfiHiXu8mt/FSi7mTVZxk2kboMtnRxy0WofhTTDWRypfX7TR+lonZD?=
+ =?us-ascii?Q?Lf42V7WZwVPEWmIxkRZ04tneffPyxp5lEOocEGvRz1dnk1sGMl+KRGKQ2EGy?=
+ =?us-ascii?Q?cCeQooSiOUaN74AkQMSTcJ62sE+sUhb/qtnWQyt93YwDjVJT+RB3Dn9rQWLn?=
+ =?us-ascii?Q?s4bGJ7GeMZhvIy+bJbRTIBTjEMQzw3WcUL2Moql3aGhuM4opdKQqpZ23dm4L?=
+ =?us-ascii?Q?NGX82yXohZaQoLCNG9JGXTpLypirzDtvl1z6cJ5wqYipC8qGqZjXH67c/9JY?=
+ =?us-ascii?Q?3CEVlvWhgReAeS5PC61Dh1uLyEPbT+uOEuEh5wFW4xoDVlg/cMdVA4rT7RkO?=
+ =?us-ascii?Q?BRHAtXfSdsuHATFB5pt8lju1ZGWcYfZ98vcDZnyM77lt0D5PkgStt+DYMWeL?=
+ =?us-ascii?Q?rDU75FD+CCOghJAdAklIKnsjn0Ked1LVYgHj6u70wMW8YFQsdYk2abSaAM1B?=
+ =?us-ascii?Q?a779V42v8RDxk4KbXYEskxALb7sEUcKyXLC4rGciXWztPuUagos3PyeSX3G8?=
+ =?us-ascii?Q?lNhGe+JN08ExZNk/m4xpKVTd3WvIWBxwj88eua0xqdlK5QB2nv8aKOZ6paYK?=
+ =?us-ascii?Q?0fwChJ/WEL/TbSQkDSTPS2j96DFvxuFIOycPNLZDOFEfRkYp95ClfWt9oKnx?=
+ =?us-ascii?Q?CK8qPEC8O0tDisixrC2ybir+JDQsaoT4XAAzGOqUWmEap0oTrRaGc0oQDOMw?=
+ =?us-ascii?Q?4lMoaVMx3T4O6YfcR0ivwFKZjFbFi1em6DiIxzBqVpqHlhbBx33GGZ8RQmKp?=
+ =?us-ascii?Q?QfNpaVSFTBGzu8S8v+bYg48i90Y95KaMdD+1ia2rSJ0oK6Yb8A0SQTa83HXL?=
+ =?us-ascii?Q?xY350BEjKfEtyQZ9Az9Q8b1no3zNgStmMYVJn+7fdoiGJrtShRHllLgm6CCn?=
+ =?us-ascii?Q?3Sjy09DiTzhMZsg74mGHjYdjvTPiPs4=3D?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe5b54fb-d508-433f-7a55-08df4ed22c0d
+X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:07:50.1586
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nO+0c96aww+Y27MdcdLEHqdVON2VIHMxGzQBv/uPSvl85Gn8YWVMDia53SBwEQJLQCTQ+fa2DCMBQuWMlJQPmAPu7goW3PhLBDLHueqYjqU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0680
 
-Hi Enzo,
+A restart from panic() is sent to the SBI SRST extension with reset
+reason NONE, the same as a normal reboot, so firmware cannot tell a
+panic reboot apart from a requested one.
 
-On Fri, 27 Nov 2026 13:07:20 -0500, Enzo Adriano <enzo.adriano.code@gmail.com> wrote:
-> Vinicius, could you check VCC-PM on the A7Z schematic? &r_pio uses
-> reg_aldo1 for vcc-pm-supply, while cldo1 is named "vcc-pm-lpddr". I
-> will carry whichever fix you confirm in v7, with a note.
+Pass SBI_SRST_RESET_REASON_SYS_FAILURE when the restart is requested
+while a panic is in progress.
 
-I checked sheet 7 of the A7Z v1.10, v1.11 and v2.00 schematics. The
-connection is the same in all three. The SoC's VCC-PM pin connects to
-VCC-PL (ALDO1, 3.3 V) through RA13 (0R). The alternative path to the
-VCC-PM net goes through RA11, marked NC/0R. The Port M signals are
-labelled PM3_3V3 through PM5_3V3.
+Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
+---
+ arch/riscv/kernel/sbi.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-So I'd keep vcc-pm-supply = <&reg_aldo1>. On my v1.11 board, I
-measured continuity across RA13 and confirmed that RA11 isn't
-populated. ALDO1 was also held enabled by the pinctrl vcc-pm consumer.
+diff --git a/arch/riscv/kernel/sbi.c b/arch/riscv/kernel/sbi.c
+index af1ccea222f1d..e44f23c5ded8d 100644
+--- a/arch/riscv/kernel/sbi.c
++++ b/arch/riscv/kernel/sbi.c
+@@ -8,6 +8,7 @@
+ #include <linux/bits.h>
+ #include <linux/init.h>
+ #include <linux/mm.h>
++#include <linux/panic.h>
+ #include <linux/pm.h>
+ #include <linux/reboot.h>
+ #include <asm/sbi.h>
+@@ -515,10 +516,16 @@ static void sbi_srst_reset(unsigned long type, unsigned long reason)
+ static int sbi_srst_reboot(struct notifier_block *this,
+ 			   unsigned long mode, void *cmd)
+ {
++	unsigned long reason = SBI_SRST_RESET_REASON_NONE;
++
++	/* Restart requested from panic() */
++	if (panic_in_progress())
++		reason = SBI_SRST_RESET_REASON_SYS_FAILURE;
++
+ 	sbi_srst_reset((mode == REBOOT_WARM || mode == REBOOT_SOFT) ?
+ 		       SBI_SRST_RESET_TYPE_WARM_REBOOT :
+ 		       SBI_SRST_RESET_TYPE_COLD_REBOOT,
+-		       SBI_SRST_RESET_REASON_NONE);
++		       reason);
+ 	return NOTIFY_DONE;
+ }
+ 
+-- 
+2.43.0
 
-The "vcc-pm-lpddr" name for CLDO1 is confusing here. I'd rename it
-to "vcc18-lpddr", as on the A7A, without changing the supply.
-
-> Also, is no-1-8-v on &mmc0 fine with you?
-
-The A7Z &mmc0 node in v6 4/5 doesn't have no-1-8-v, vqmmc-supply or
-max-frequency. I'd leave it that way.
-
-On my v1.11 board, with the v5 dtsi and my A7Z DTS candidate, MMC0
-ran at 3.3 V and 50 MHz, with no 1.8 V switch attempt in dmesg.
-I haven't booted the v6 DTB on the A7Z yet.
-
-Thanks,
-Vinicius
