@@ -1,106 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045012;
-	b=XJydm/8BW3JZVaCj2PTc/E7slSeC2T6pKITIIM2XMpdnC7GBAEW3NU44wDFwtxWZEhXm
-	 G96r9QwzVulPYjTHIal85Gj6PqOOc4YjbhJHNOUYTA77KdrX2GCTeHUM5FS9M2O7PW7Lp
-	 xkGcwTRydP9QBrVaELFp5knbNWx9MW33eqH1JgdG85qx/tzFK5nunxPiHh5WzKwNdqkdi
-	 A4pIL8+Ostqj9m77cQeJIRvcdP4VseTyD5KPVMqWNSyttiL2W/ntQlyIZTM4SH/AFcUpx
-	 QvYpmsMIkBOh+vI9rArnrUf9tlamBcLmEsBL6zGrjcqcSASP082tPmT3gyGirTap1sA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045012;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=xFmMuAjtQUpJH756Vv0XS7oSca8lp1Zwyixs/bw4NWo=;
-	b=aWxAUDsyHn7TlJnUDoksW7IU69UhCW032Q6Lm/aYS+afBkTxvthwIzuf/hvds+WmnJyB
-	 CPfsu1W/yzilJDsEK8Q6gcCAydwK5oC1RnG0bilr9Hs+YULbGCFLJMd3g1b7wPw0/x699
-	 2AfeWwfngs9iKW98H1nBCsyWlsa4WRVlZfnPlslaKYycYTLKwhfG7e12ychONEPBHjnAu
-	 NX7xviLaBm/RMy1F4/ixKkQf2Go8LxOczv/8j37KHQdjW02IKKQlse47PMFWt/51Lubxn
-	 Z5B5GC0q/MwLYt62Zh0NPJ+Ohm7ApW+5aCqZ6vFtXM1DanU8IdnDwssNeckUoQoXkHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=arVjw1eX;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lMsLhshg;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=VccrpguC;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LHd9VfmP;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796045002;
+	b=iFSo4E/fOHnluxVfUPcje5IJ7tEiVMoizF8OASJsiA2CbqMmUtwRFEoq4evN2BuiJv/z
+	 S+kGmzfZWyPjvgo3bjzuP3qJV7z4b2PDQXBnpVF94Gj1XHjnmojHbMKTqdiAcSJoRyZyR
+	 0CgjhikSgncWFlKWrHzfzV8V2WRuxbNu1TH9k4FgxOHwNZ+JX5chb27h2UnUWKqm4K9/9
+	 IGE7JCjsjXP1B5IcqAC9ZutKZqxRcH0hV3Y0VY+e4DGLjPXL64P7UDYNN0sHv/+8AEO9S
+	 o/uFvJD47jvJp6sweLEjh3x8bSJxfpJa2UsREosK2caA6LM7HL3V2wEPHECIw+Jv2Dg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045002;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=PVWostQf4Xv1xroYBjDqX//uJlyL0jx6X5GHLKTPNe0=;
+	b=Fp/EkBKban37Gm7PsXwUnJKXpCN8DT+QybMjCa1k9CQDIp0mBfBZs33tfmB+r0flT4MV
+	 l2WLTRV5eCJNgPHZgeteT7WD/yiTZp9lO9cvLuoLKRO918KO8dOnjw8F5Odh/B2P5FR63
+	 RwrGt6MtxUSCVDQZv6r2OS94UBSMEaexJ5uydkw/mrlUJCXuaIMiYlj3SwgS06fYhmmtD
+	 WhPgPasnE7xRRdyn7yiVAWY1TiRI9grty/HsWIihZYSrScztZyDSRdC/qEj1qXuN71UUb
+	 eVLI76yfEWHs1ZyZ9nIqk1PjF4yizxSY+lOZR877I8asb+EDhzKphF4B06Dvo+ox/dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fAP9uLqY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD5B606A32D;
-	Mon, 30 Nov 2026 13:23:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD5B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5766606A31C;
+	Mon, 30 Nov 2026 13:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5766606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=arVjw1eX;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lMsLhshg;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=VccrpguC;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LHd9VfmP
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 80C7D22075;
-	Mon, 30 Nov 2026 13:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796045009; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fAP9uLqY
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
+	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D4814205BA8;
+	Mon, 30 Nov 2026 14:23:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796044998;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=xFmMuAjtQUpJH756Vv0XS7oSca8lp1Zwyixs/bw4NWo=;
-	b=arVjw1eXrc4DdQkRY4TZxxMAzgXbjXjF7k84EYGHlCMDjCc7s18pntZb2p41fkH3WImKSD
-	+5MH1ps1BTDGVZaxfmlRApYXirh0t+R1dGfU3CIgFNC4I+hs9yYcUP5Fh1xonoEb6g2J5W
-	MkCUDPy726P9Mc6qqXWPQkSJXz6ThP8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796045009;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
+	bh=PVWostQf4Xv1xroYBjDqX//uJlyL0jx6X5GHLKTPNe0=;
+	b=fAP9uLqYNccmB6HOhO659mLUFBANSp5wXTvhsimr4R4MdwJQc1W15e2eO0EI8nvpzCHrFx
+	thEjp3MZf8tc1/ebsRbVWVhOn4B/UBWjb6CmAaZcr3lKG/8WmJ2IGKV42XTMutpYDvjqee
+	a5AdDNBUmvYaGA+wN3YuOeYCPe0Kd+D1FX5MLWmN1qU4bn7UmNsddwLL4c9zCpHfjwO05e
+	KgrDANiXNlGhaYbTdkxJ2VEHVMWeXj3Q5agrE8Fvsvpy3z8wN47B815PTbXG3fZI4Rb7b6
+	MDKFZq0xCnJnrRqFkdzNpa9qkGbZ+UaCeR+Zl7SZpOJyytykxZQiPaVIpNApNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796044998;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=xFmMuAjtQUpJH756Vv0XS7oSca8lp1Zwyixs/bw4NWo=;
-	b=lMsLhshgyURtZ46lq4BQB/u3oITi2CpuHhclDqNMc2CtPCVue1VYRlnDg1Y4WMyhxZHR5G
-	ekjwrdu1ByxM0RCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796045008; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xFmMuAjtQUpJH756Vv0XS7oSca8lp1Zwyixs/bw4NWo=;
-	b=VccrpguCj8OVH/dPRWBMcqlSK8SOu/CkAoYjB98sYggV7SYybf8Oz3oRoO/Csun8CGHBuA
-	c8SRg9hkiP2BhHn8nM4ZIPDL8X05C/c8sLgmxBZCzOb+FCUIDOLbmwML5hKCeoGgtb8UPT
-	7uCp/vR8oClyLhW0lcMefwztsk8/9KU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796045008;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xFmMuAjtQUpJH756Vv0XS7oSca8lp1Zwyixs/bw4NWo=;
-	b=LHd9VfmPlN2JPqXVONkRizWLwPNhYveiKK2aqgVCAgizCZvqEI6GTzNxtjXuwCdGDCio1c
-	/BTswY4+sTDE1AAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3323F13408;
-	Mon, 30 Nov 2026 13:23:28 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id gvYVBNB4DWuiTAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:23:28 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 7ABAB51377; Mon, 30 Nov 2026 14:23:23 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:23:23 +0100
-From: Jan Kara <jack@suse.cz>
-To: Wesley Atwell <atwellwea@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ext2: report failed synchronous inode writes during
- truncate
-Message-ID: <nmapzrm7fe5mkbuw57uxjsnzrljl7jtxw2hos2fuszhnf2ph43@ewdyuvofzxay>
-References: <kernel-5e344791e4b04a67-v1.atwellwea@gmail.com>
+	bh=PVWostQf4Xv1xroYBjDqX//uJlyL0jx6X5GHLKTPNe0=;
+	b=Gz6SN4kPks9Ev/oZ5GR4/oowoyzzGdB76eZmPUDf7XBIwj2zYK3s993y39x23vGnp8lvaT
+	3ESENLjaEFRjGRvIpHVQOKUuHtLQ/rIsnn1NrQBpPQFpDOOn2UhY9ammZunZXMOypPrwXD
+	JAO45fz4srsDmy5osKb/CDUVEFDx/SjO1ohBb8aBPbsxG0DVk5kg/9coCH+AoTszhscsK+
+	FxVwuJ2xUiwtEKyfcFxqCneNY17Vd6vfGEQBADCPiLxzOlJsyU/0uzq0h1+2bDomGDLRSY
+	CTo7Uc38T0w8uI1cwBXidioo3jrcKfreO8mxeBbM+gtJyV6fHDdK0kqQm7OIiw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796044998; a=rsa-sha256;
+	cv=none;
+	b=KUAdh1z+wb6yW2d51G/BBx82wx4Kha7pmlYlOtm5C/SfS7yUYK4DkhuqDf2ZM4BA5fcl1w
+	GgBB6DV97wjIP/2ka8D8bPbjjkvWqums0Ey0slqpbWF5naI13BjFb2mEAGeiOXKnN/1rSu
+	FLHv81kaoiEHKe4OywxaVZCcJKWQwQn9yAki65YR4rOVFd3wpncuBng4FVsctcJwBzthfz
+	cTCmnjbc0btXJ7FivZ54J5NDnXxdN2gfiOyLeQvTE7irFGaBe2fIzilNJHTOwCnjWmO4MH
+	opRhe56JCly1m17O2M2ahEVBTZ1sIKHhRoVR5QxALakBkvPaRe4yx9srbiEtxQ==
+Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
+	id C644538056C; Mon, 30 Nov 2026 14:23:18 +0100 (CET)
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+Date: Mon, 30 Nov 2026 14:23:14 +0100
+Subject: [PATCH net-next v2 1/2] net: dsa: realtek: rtl8365mb: default the
+ egress scheduler to WFQ
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,89 +86,192 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <kernel-5e344791e4b04a67-v1.atwellwea@gmail.com>
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-rtl8365mb-ets-strict-v2-1-9639f6f40499@pengutronix.de>
+References: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>, 
+ Luiz Angelo Daros de Luca <luizluca@gmail.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: =?utf-8?q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, kernel@pengutronix.de, 
+ Oleksij Rempel <o.rempel@pengutronix.de>
+X-Mailer: b4 0.14.2
 
-On Sat 28-11-26 14:19:22, Wesley Atwell wrote:
-> For a file marked synchronous with chattr +S, ext2_setsize() writes the
-> changed inode metadata before returning from truncate. It currently
-> ignores the result of sync_inode_metadata(). If the inode-table write
-> fails, a caller can receive success even though the new size was not
-> persisted.
-> 
-> On an unmodified kernel from the ext2 for_next tree, a QEMU guest used
-> GNU truncate to clear an 8 KiB ext2 file marked +S. A targeted write
-> error on that file's inode-table block was reported by ext2, but
-> ftruncate() returned 0. After an abrupt guest stop and a fault-free
-> read-only mount, the original file and its hash remained. Two separate
-> fault runs reproduced this result; the healthy control truncated the
-> file durably.
-> 
-> Return the synchronous metadata-write result through ext2_setsize() and
-> its existing ext2_setattr() caller. With the same fault, GNU truncate
-> now receives EIO in two runs; the healthy control still succeeds. This
-> reports failed persistence to userspace. It does not roll back changes
-> already made in memory or repair the filesystem after a device error.
-> 
-> OpenAI Codex identified the ignored write result, drafted the fix and
-> changelog, and prepared the QEMU truncate tests. Both fault runs on the
-> changed kernel returned EIO. The healthy controls persisted the new
-> file size on both kernels.
-> 
-> Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
+Set the egress scheduler of every port in use to WFQ (weighted fair
+queuing) with equal weights at setup. WFQ serves all queues of a port
+in turn, so no queue is served before another.
 
-Thanks. Added to my tree.
+The chip resets every queue to strict priority. With strict priority a
+busy higher queue can starve the lower ones.
 
-								Honza
+By default every frame gets the Best Effort traffic type and uses one
+queue. The scheduler change therefore shows only after apptrust or the
+default 802.1Q priority of a port is configured.
 
-> ---
->  fs/ext2/inode.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ext2/inode.c b/fs/ext2/inode.c
-> index 1989258aef8a..43d155bb09b6 100644
-> --- a/fs/ext2/inode.c
-> +++ b/fs/ext2/inode.c
-> @@ -1266,9 +1266,9 @@ static int ext2_setsize(struct inode *inode, loff_t newsize)
->  	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
->  	mark_inode_dirty(inode);
->  	if (inode_needs_sync(inode))
-> -		sync_inode_metadata(inode, 1);
-> +		error = sync_inode_metadata(inode, 1);
->  
-> -	return 0;
-> +	return error;
->  }
->  
->  static struct ext2_inode *ext2_get_inode(struct super_block *sb, ino_t ino,
-> 
-> base-commit: cc226183b2c07b301f21af709b2f95c8c7050393
+The next patch lets tc switch a user port to strict priority. No tc
+interface reaches the scheduler of the CPU port, so it stays on WFQ.
+
+The microchip ksz9477 family driver uses the same default.
+
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+
+---
+Changes in v2:
+- No changes.
+---
+ drivers/net/dsa/realtek/rtl8365mb_main.c |  4 ++
+ drivers/net/dsa/realtek/rtl8365mb_qos.c  | 90 ++++++++++++++++++++++++++++++++
+ drivers/net/dsa/realtek/rtl8365mb_qos.h  |  1 +
+ 3 files changed, 95 insertions(+)
+
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+index 6c11c3631eb10f8eebdb8526908534c2256ed12d..a81ef9dfaf970f45a988a1b496c011e0824ba939 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_main.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+@@ -3199,6 +3199,10 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
+ 	if (ret)
+ 		goto out_teardown_irq;
+ 
++	ret = rtl8365mb_qos_sched_init(priv);
++	if (ret)
++		goto out_teardown_irq;
++
+ 	/* Start with all ports blocked, including unused ports */
+ 	dsa_switch_for_each_port(dp, ds) {
+ 		struct rtl8365mb_port *p = &mb->ports[dp->index];
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
+index 5b9e1abe75c8b43b0cb6d07de0fd2ac09353f9d1..25d18cbc6fd1228fb0bf5c535b2a16548d614087 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
+@@ -90,6 +90,38 @@ static_assert(RTL8365MB_QOS_1Q_REMAP_REG(IEEE_8021Q_MAX_PRIORITIES - 1) <
+ static_assert(RTL8365MB_QOS_DSCP_PRI_REG(DSCP_MAX - 1) <
+ 	      RTL8365MB_QOS_PORT_PRI_REG(0));
+ 
++/* Egress queue ids per port */
++#define RTL8365MB_QOS_SCHED_QIDS			8
++
++/* Egress scheduler queue type: one bit per (port, queue id), two ports per
++ * register
++ */
++#define RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG		2
++#define RTL8365MB_QOS_SCHED_QTYPE_REG(_p) \
++	(0x0302 + (_p) / RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG)
++#define RTL8365MB_QOS_SCHED_QTYPE_BIT(_p, _qid) \
++	(((_p) % RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG) * \
++	 RTL8365MB_QOS_SCHED_QIDS + (_qid))
++
++#define RTL8365MB_QOS_SCHED_QTYPE_STRICT		0
++#define RTL8365MB_QOS_SCHED_QTYPE_WFQ			1
++
++static_assert(RTL8365MB_QOS_SCHED_QIDS *
++	      RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG <=
++	      RTL8365MB_QOS_REG_BITS);
++
++/* WFQ weight of a queue: one whole register per (port, queue id) */
++#define RTL8365MB_QOS_SCHED_WFQ_WEIGHT_REG(_p, _qid) \
++	(0x030c + (_p) * RTL8365MB_QOS_SCHED_QIDS + (_qid))
++
++/* The unit of the WFQ weight is unknown; the driver writes the same weight to
++ * every queue.
++ */
++#define RTL8365MB_QOS_SCHED_WFQ_WEIGHT_DEFAULT		1
++
++static_assert(RTL8365MB_QOS_SCHED_QTYPE_REG(RTL8365MB_QOS_MAX_PORTS - 1) <
++	      RTL8365MB_QOS_SCHED_WFQ_WEIGHT_REG(0, 0));
++
+ /* Priority-decision weight tables. In the driver's model of the decision
+  * hardware, a source ranks by its highest set weight bit (a one-hot rank), not
+  * by numeric magnitude. A weight of zero disables the source.
+@@ -294,6 +326,8 @@ static int rtl8365mb_qos_set_qmap_qid(struct realtek_priv *priv, int qmap,
+  */
+ #define RTL8365MB_QOS_QID_TOP				7
+ 
++static_assert(RTL8365MB_QOS_QID_TOP < RTL8365MB_QOS_SCHED_QIDS);
++
+ static u8 rtl8365mb_qos_tc_to_qid(unsigned int num_queues, u8 tc)
+ {
+ 	if (num_queues > 1 && tc == num_queues - 1)
+@@ -334,6 +368,62 @@ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv)
+ 	return 0;
+ }
+ 
++static int rtl8365mb_qos_write_port_sched(struct realtek_priv *priv, int port,
++					  unsigned int num_queues)
++{
++	u32 weight = RTL8365MB_QOS_SCHED_WFQ_WEIGHT_DEFAULT;
++	unsigned int tc;
++	u32 qtype;
++	int ret;
++	u32 reg;
++
++	if (!num_queues || num_queues > RTL8365MB_QOS_SCHED_QIDS)
++		return -EINVAL;
++
++	reg = RTL8365MB_QOS_SCHED_QTYPE_REG(port);
++	qtype = RTL8365MB_QOS_SCHED_QTYPE_WFQ;
++
++	/* Program the queue ids that the traffic-type-to-queue map uses */
++	for (tc = 0; tc < num_queues; tc++) {
++		u32 mask;
++		u32 wreg;
++		u8 qid;
++
++		qid = rtl8365mb_qos_tc_to_qid(num_queues, tc);
++		mask = BIT(RTL8365MB_QOS_SCHED_QTYPE_BIT(port, qid));
++		wreg = RTL8365MB_QOS_SCHED_WFQ_WEIGHT_REG(port, qid);
++
++		ret = regmap_write(priv->map, wreg, weight);
++		if (ret)
++			return ret;
++
++		ret = rtl8365mb_qos_regmap_update_field(priv, reg, mask, qtype);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++/* The chip resets every queue to strict priority. Put the ports in use on
++ * WFQ with equal weights.
++ */
++int rtl8365mb_qos_sched_init(struct realtek_priv *priv)
++{
++	unsigned int nq = priv->ds.num_tx_queues;
++	struct dsa_port *dp;
++	int ret;
++
++	/* Unused ports carry no traffic; their scheduler is left alone */
++	dsa_switch_for_each_available_port(dp, &priv->ds) {
++		ret = rtl8365mb_qos_write_port_sched(priv, dp->index, nq);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
+ static int rtl8365mb_qos_set_pridec(struct realtek_priv *priv, int table,
+ 				    int src, u8 weight)
+ {
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.h b/drivers/net/dsa/realtek/rtl8365mb_qos.h
+index 9602807f7db5b9c5bf0202612e4cd77b85079cb7..1daeee16e47294dead49b0843a863991de9731cd 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_qos.h
++++ b/drivers/net/dsa/realtek/rtl8365mb_qos.h
+@@ -19,6 +19,7 @@ struct realtek_priv;
+ 
+ int rtl8365mb_qos_pridec_init(struct realtek_priv *priv);
+ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv);
++int rtl8365mb_qos_sched_init(struct realtek_priv *priv);
+ int rtl8365mb_qos_get_port_prio(struct realtek_priv *priv, int port);
+ int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
+ 				u8 untag_pcp);
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.47.3
+
