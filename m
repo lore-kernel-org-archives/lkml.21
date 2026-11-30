@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063231;
-	b=gsJDw8OHaKQz/U7wV8Nw4AtcV6Szop4M4o45sTr7xvOskhKLGL157+C7iP+Hls0DKSj0
-	 P47eTw62FKw0vdkl1nsgWz4rKASS8bRkTGA4IQwjKMzXV+Ay/mo/+XX0zE6t0PJYLkJN2
-	 dv20XJVpRheSDxfRNW3ILWgGTBRbIE7xXLta+Kab1En0NwTJNVtl8/OLROZg2WueQcTLp
-	 k4baltVW7e1senkxgDMTnWxwT4jw1c1HJe10YaxScBAP6unR8tNFyTVhT66LA+iTfjqBK
-	 opqsDmbkeq1JcNe9oJEpizcr3LASOzhBp5/mDeOkAlBH4weMDSW0QwlaYS6jk13+7ng==
+	t=1796063228;
+	b=L5C+ZQ6zvU6LimaoD/euROkNAF0TG/U3Vidyj9yEayihoTXKHxGgc+6v2NVjXT7Z/38G
+	 yJhkL33OSzwHnaPIVUZU9VljvH7pMaVPSbSmoCd0ryOjzupRC5akvbsZHjsyUa1ldQeqB
+	 AFZz1rWbuGm8H5EP0JvjOb9eK0i8dkt3lRdMiInKUlelQMy71nhS6hZy/fpDBu4yiK7xI
+	 DWDGiSt7JsIxfDkkAH5nwxZMDtxXNypGE7mAuvHTc+qIuXlWRw2veOf68hvBrxeMbdypF
+	 TVRPhL0TTj8f8kiIk6encex9M/wxseePt2F59NA5QjEBPuyN7xKg2yJlH5ixO620cvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nKW0ygY+ZRbJKMAuc0hDt6Xe++SkVaN6uVm3JumCZoM=;
-	b=hvrQ4fOCwpBHqw/lg9C5NXURKZ4ePm7f2QekaEuNyAQzSdB+dSFK5Ohxk0nrFvZPQins
-	 qQESn0o+dh01Sg7dgxqztxYXvoH+2BKhJ18vtq3FEP1MOloHZUkop+8LzyxQufoDGoO4Z
-	 cImEgJz0D90e4Qr0oy5llkMHtanRZIspGJtF7H/1kUAIMcvMU69gYSUPaBZghhVmm3+hz
-	 4QhAkIzVX7gEafOT0epqS4xs336Pp3+Z8as52yGZ7yHcgLv/cUUvTtBXhm3FN0vFTvG9z
-	 MIacSpyNOJ0yyNFSAkSCGtuad5MbWTc1M2fJfp+k/6JeGofbiG1lXBzdfo392yez9qw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hS00FiHSugPUVeI3Ms83PEyqxLDttPmXA3TO3JIteM4=;
+	b=EZ0UUDR/CHfYOjoUZoPtjFEzUM7XfULw1ZTsP6QVeuQre2k6bIhvPTF4sKL9bEfJfBe8
+	 T79gPDwL2MtCZyDzFd8DTuOZkxw0eAnE9LLY4H5vjtZYPrGHiPygG4dN/CRcOOJ/63Nu7
+	 AEuy0voQalGryTJIyxh2r1KgBFIR9jz0tdqbGTIjM4wJiRPWnuQ60es4MwX8UGcQToMQm
+	 vi/8Hpz5M68Rr6V4pay8q8B0zjmno+f9TH7TppYgqAJUulH9sOdSO2Pa7s1Ets33DpcZL
+	 +YRcUmdJotenUUXZ4lSF93XjNCyVBJwUNhBGdlq7igpzyYDbsub2cMdeYEi9jAqQ3zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=openvz.org;
 	spf=pass smtp.mailfrom=openvz.org;
-	dkim=pass header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b=LQT9FT78;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b="ZqnV/YFe";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498D8606A696
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 498D8606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62127606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62127606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvz.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvz.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b=LQT9FT78
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ac95761c85so84499545e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:27:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b=ZqnV/YFe
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so54296355e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:27:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvz.org; s=google; t=1796063230; x=1796668030; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nKW0ygY+ZRbJKMAuc0hDt6Xe++SkVaN6uVm3JumCZoM=;
-        b=LQT9FT78/ICHVDD1LC5+JzjwXw8VW483kuRiW7egBeDwmoaGUX3sH7FUwhjO6pY9Y1
-         eqtRSiiMZv9SVlA/Fx2pHfixWiZZsdy+Om4eK2R+HGsnTcrsNAqiu5lFyNZlIBMpRBKd
-         7q5uAZ2j46pzFQndXtIffn0dqogFqUsSsZgnZEXsPERqP85BL/vX35H0VxPOx6O+MzgR
-         eswaQM+DwC95sQg1N6Yzs2+GCLyYb33Oc3wKlOXwlwuyCRxA5noAOLTJPaqPzm8ptJcg
-         soZO+OWB6YRYOKZsIquODFLmIrn+g4o0W3CCTkNGZTFLCLq/e/RuOjNKinFQncq9oG8X
-         UZNg==
+        d=openvz.org; s=google; t=1796063227; x=1796668027; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hS00FiHSugPUVeI3Ms83PEyqxLDttPmXA3TO3JIteM4=;
+        b=ZqnV/YFelpj7VAv5+MuuHBKk8TzKakRVv0FX+7tZwEx0HLphzy0cvoD2tX+0nhROmI
+         H4h6IW0/ChWs0U/mZHDxV960l+8+c6SodfVepNDx0B9dmEYTBRhg4MqTD8rtvncKZAVV
+         5kte13rDsMg+FxrCTWk/pXoMswrRflLozqAiqn79Ot6CNei6bi0BRLPheV78yRE3+7DW
+         0HRSAJ2fhRId0d9p+b0xlvV+zHFvIu8YJsLLyNXG5RGca8L8VceaoKCx6tAbd56yQB3h
+         5L/b5ynF6yavXegkjubBBEFhUynPBUFbD3rXvUbxsTNNvvtdErqYC8SNgZZllsL/nQQ4
+         HZqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063230; x=1796668030;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nKW0ygY+ZRbJKMAuc0hDt6Xe++SkVaN6uVm3JumCZoM=;
-        b=0T5IXGev/LYvM3Zk63whYsc610cDaLjApIsPN7xqRPnKKfU/r0aXzMBzbPaQVDmjAM
-         6xvb6Go5fqMQuTjFSEZnhN1Tz6OHJM5RMZf70ZNIGoK8sWOOT2KcoXOsnNZU00WB08G5
-         Vy3NWlwchuYlzc8LuNM7FmgBXaWhXBGK+oG9ostSvNb2HuFzeBGtZ7Npc5wFMslBkTE7
-         M/GzjawbR1b7USvWh1HQjFOxKJqg5YgfvNjGxkoKfAW+tzJDlenGRVBlFIoXM2z2iO8f
-         RfqRtxGXemHhISIEcIdiZ0xuKNuu34jqCN5DYmTEdCI7OjvaKrveCK4FMsUVtzCb2jV2
-         pi1A==
-X-Forwarded-Encrypted: i=1; AL+hErH5rFYirUa1cD2YGQSUP0GaRrB93QIzWYcm362xFYWJx5aQNjlL4ri+SoBLG6FDJTiFW6Sa88eOdVYX03Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xN/tjsSwrcxlBOzCxQKXeP+YDAVYUWo76fFk2X3v5Kc8JaX00
-	NQAPF9pH/CCrVU3gHhXaLqosb8j5tHYrtB5p4b8bPBDqWzoUksQtsmtTp5UHdScfKwg=
-X-Gm-Gg: AZFdTZev4MNQugQnel9QYpS4GvXEpwrVKEUzfbKd6gLTJP2ZN/TU6P1umlV1rWGFwHG
-	xKrSD5nUwphAofDhFNuUq57UyP94sfvu2Ced+GxkayKQv8R0tdH/hQevlv7oYX/utMqb/sr31qB
-	MCa9y+Y1h47tGqMJVGTyiIfYtJIE/cy5/1NwTMW+/zEZo6C+zPe2dXErYznodzFjeFkZ+l+SbOz
-	xC6R9aneRVI8ToZemZscWM8w6CQ4EVlWWMPdZBEitCJLFR7GlEY6dxTpTQoYlmq3MtVq7+OEX4u
-	W9G7Hl1TR/MasxFNdpUxG+DXteQX3qrJIf0zQgllWQHwPdlYtwlC1k2KRsBvK5wtK7S/WRcNc4j
-	nWbTrspCJ5FwW3gFFjUSRrB9NqIf/vMwdbobm69KXX8ZL2CZYtxeuW8B7twVCanHNavhDYkAACQ
-	4wEWVJSz9VEFx7LognnMLt8WRfQ5TuSWIWTCXGhlfVhXpNWzeeRbdxhj4QcjLxcdneT9Zrk8C2j
-	LLVz6LE4IVSGASzczvrYWGJwQ6pyVZh9WGSUhcCTJakwICeazY11J++OXF6b2PssdFhYvIZyShx
-	cVelrWcFksnK2MmZiow5pg88MwgFQh1utzF4jQqB2mywgWNR
-X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr692948395e9.33.1796063229743;
-        Mon, 30 Nov 2026 10:27:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796063227; x=1796668027;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hS00FiHSugPUVeI3Ms83PEyqxLDttPmXA3TO3JIteM4=;
+        b=myREdHCMeyxIGTrotxIpTsTrY58W5JHyfWHgt2bj61jeZJiDCJfhec62ejH3CVp09F
+         YqletRw3qHZ94FjL5fK65TErx7wm659Qa+6g3iy8Rph9fEcJq+/LgqjOxxEZqewJ3ciF
+         J3gt/r5+LOanKuMUpQq61dFXoTkcO5FPfqVGkxBg+sm07zeJG9tBCaCh6IW+c5Ky6EaG
+         mH60MTidC+R+f4ynlSDO/hAhKHh4LWvFAo0p23tSEVeWUOBXcCVyrYcnjSz0iC2+D9Zs
+         IMCfVvu4H+UKZPFxrBpeZslQgJssowej3iw/TTMkWlYZxGR5KGIMD/SxNfQBQfq5mGKJ
+         6eTg==
+X-Forwarded-Encrypted: i=1; AL+hErHM+5iktKzTYhI4wHzk/EwyEbGudgpew6BrIKu8q5w69up813Q9ciVqmlgfYM7Rgj1jDxywMiFoQKGKTLo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xz8kmVAQYE9mCs97l1C5hNBfwkNg+RWBZB8L5C08YtV2han6C
+	wkGzYNXrPzheAtUmFsZH9IYadK5FuBl/38+OM7fYUg+7aXRgvIODWYkL88R5revfUYzub1Y0nur
+	omdJ0
+X-Gm-Gg: AZFdTZcBRG+Ize0IXseDQz2O0+BJQpUk/VMJPAraImEUScQxXJRzjMXBko37al9qq8m
+	VSbJuh0xSV0IBmNXxtHHuzlaLwqoD+WXhdgBhbcztNcv4AqFsidbt/0D6BZuYcfzRWfzrTzAOBr
+	KDsd17Py15oCXR266Av08wAzNJpHGfvgsWi06tg5xbUVYWixmSbrLDRDU3auZV9AFu2SQXVJQZF
+	ip2v1Ry0PXgMtr4tzgyZ4Gw0sj9x9NG/iuXz0geNaKwzq5/KGNqhkVxjuSQPAIji0hBy30+0IqB
+	tRBluerEoD2U09hg/K7R4sS5AHUiqL82r1jx+V1r72JMfAeKQS6UDdelw7/H6JXBbICqHA3ouY5
+	IKmGU334Q9JKw73ccS3bh8OFDJiRj/4cINMMyzPBaC39uMRQ6sXPYOwFuZFlDxUpVcDDk20b31e
+	3jR+vbH4zn0AgxyMjp75SF7TrQIZylumNM5UgzMwbBzBQDONtsPlv+oLMjIP2pEyDTznny4d5um
+	tOy2VEtqXdvbWUYmjqeQ8Bu/a/tJRDU1aALAS9XJft56wamiUxhNaodSpEjIrzP/turU/BiYSI8
+	f7hCxz6OeYiYRnqMKEbCliQYjRA=
+X-Received: by 2002:a05:600c:1546:b0:4a1:fc98:1cb1 with SMTP id 5b1f17b1804b1-4bb887c2cb0mr748299565e9.2.1796063226667;
+        Mon, 30 Nov 2026 10:27:06 -0800 (PST)
 Received: from artemis.sw.ru ([2a06:5b06:b600:300:5748:a9a4:9c41:84f3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm63908482f8f.7.2026.11.30.10.27.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm63908482f8f.7.2026.11.30.10.27.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:27:09 -0800 (PST)
+        Mon, 30 Nov 2026 10:27:06 -0800 (PST)
 From: "Denis V. Lunev" <den@openvz.org>
 To: agk@redhat.com,
 	snitzer@kernel.org,
@@ -88,12 +88,10 @@ Cc: bmarzins@redhat.com,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	den@openvz.org
-Subject: [PATCH v3 3/3] dm era: construct the target suspended
-Date: Mon, 30 Nov 2026 19:27:03 +0100
-Message-ID: <20261130182704.2728591-4-den@openvz.org>
+Subject: [PATCH v3 0/3] dm era: a metadata device that never comes back
+Date: Mon, 30 Nov 2026 19:27:00 +0100
+Message-ID: <20261130182704.2728591-1-den@openvz.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130182704.2728591-1-den@openvz.org>
-References: <20261130182704.2728591-1-den@openvz.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,53 +103,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Denis V. Lunev <den@openvz.org>
+We move running containers between machines without restarting them,
+and their block volumes travel with them, so dm-era tells us which
+blocks changed between copy passes.
 
-era_preresume() resizes the era array and commits the metadata in the
-thread that resumes the device, and starts the worker only once that is
-done. That is safe only while the worker cannot run, and nothing makes
-it so: struct era is zeroed, so era->suspended reads as running from
-the moment the target is constructed, and an rpc arriving before the
-resume wakes the worker alongside the resize. Both allocate from the
-same space map and take the same metadata block, which corrupts it:
+About one move in three ended with the volume dead rather than moved:
+the metadata broke, every commit after it failed, the target reported
+"era Error", and the writes it tracked began to fail, which takes the
+workload's filesystem read-only. Rebuilding the device recovers the
+tracking, not the filesystem.
 
- device-mapper: block manager: validator mismatch (old=array vs new=index)
- device-mapper: space map common: unable to decrement block
- device-mapper: era: metadata_commit: pre commit failed
+Three unrelated causes, all of which the kernel log blames on the
+space map, which is the victim. Two need no bad luck: multipathd asks
+every target that appears for its status, so one is asked exactly
+while it resumes, and again while it suspends. The third is older and
+wider - a transient read failure in the persistent-data library leaves
+the space map short, and the next commit makes that permanent. dm-thin
+and dm-cache reach it too, where it costs a transaction rather than the
+device, because they can abort and dm-era cannot.
 
-Every commit after that fails the same way, the target reports "era
-Error", and the writes it tracks fail, which takes the workload's
-filesystem read-only.
+Each patch is reproduced on a kernel whose only modification is the fix
+under test. Patch 3 must not be backported before patch 2, nor before
+cca2c6aebe86, where the resize goes through the worker the two would
+refuse.
 
-Userspace gets there without trying. multipathd asks every
-device-mapper target appearing on the node for its status, over its own
-uevent socket, to learn whether the target is a multipath map, so a
-target is asked exactly while it resumes.
+v2: https://lore.kernel.org/dm-devel/20261124122601.436965-1-den@openvz.org/
+v1: https://lore.kernel.org/dm-devel/20261118110239.2910290-1-den@openvz.org/
 
-Mark the target suspended when it is constructed, which is the state
-start_worker() already assumes it is leaving. The resize and the commit
-then run with the worker held back, as they must, and a status query in
-that window is reported busy rather than served beside them.
+Changes since v2:
 
-Fixes: cca2c6aebe86 ("dm era: only resize metadata in preresume")
-Cc: stable@vger.kernel.org # v5.12+
-Signed-off-by: Denis V. Lunev <den@openvz.org>
----
- drivers/md/dm-era-target.c | 1 +
- 1 file changed, 1 insertion(+)
+ - patch 1 releases the block allocated for the copy on the paths that
+   fail, which v2 left leaked. v2 argued that releasing it is wrong
+   while the space map is in bootstrap mode, where blocks are handed
+   out without a count to decrement. That was wrong: sm_ll_extend()
+   calls dm_tm_new_block() in exactly that mode, and its error path
+   already decrements the block it allocated, so the two neighbours
+   differed for no reason. Reported by the Sashiko AI review.
+ - the unwind label that takes the original's reference back is named
+   for what it does rather than for releasing one.
 
-diff --git a/drivers/md/dm-era-target.c b/drivers/md/dm-era-target.c
-index 29b0602e7849..d40a98169b04 100644
---- a/drivers/md/dm-era-target.c
-+++ b/drivers/md/dm-era-target.c
-@@ -1557,6 +1557,7 @@ static int era_ctr(struct dm_target *ti, unsigned int argc, char **argv)
- 
- 	spin_lock_init(&era->rpc_lock);
- 	INIT_LIST_HEAD(&era->rpc_calls);
-+	atomic_set(&era->suspended, 1);
- 
- 	ti->private = era;
- 	ti->num_flush_bios = 1;
+Changes since v1:
+
+ - patch 1 no longer moves the decrement past the copy. Holding the
+   copy's write lock across dm_sm_dec_block() raises the number of
+   blocks one task holds, because the decrement starts by shadowing a
+   bitmap block of its own, and the targets size their dm-bufio reserve
+   for the peak without that.
+
+Denis V. Lunev (3):
+  dm persistent data: put back the reference a failed shadow dropped
+  dm era: refuse metadata rpcs once the target is suspended
+  dm era: construct the target suspended
+
+ drivers/md/dm-era-target.c                          | 10 +++++++++-
+ drivers/md/persistent-data/dm-transaction-manager.c | 13 ++++++++++---
+ 2 files changed, 19 insertions(+), 4 deletions(-)
+
 -- 
 2.55.0
 
