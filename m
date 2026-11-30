@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036702;
-	b=Es3ibWTFF9JySe6ixeMwDEee8bI1hC0JWIhZFKJGteH0qf0a9tHS7PvCoKoZGBipxuYe
-	 5DungeEkH8WTUHvZcZLgIP8wOU7bAn6iLjv6ZfeaDlOPF8/bPh+0PWqeCO/N7DLQWwNAX
-	 AleaswWxLuYcdVefwTVWii1dAS2UHRDiCnrggRRZjQiS2Hf406y83sDeHl1FM736pkrFr
-	 LrboaiawrlbWGxxaozWC5u/pRTagmPHiVW1tH/DrpkSsv0JOZtyII52/SpPzaytHDaFe4
-	 XZs2yHEDBj9T9SbNBNOwYhxH2vNqDfM9542bd+Cd+oEEmFFedPauwxt9O/FuQq704Tg==
+	t=1796036695;
+	b=M2qBt1WtIsqq8asSbYGnEEsSURc44U3tfvwiOklMh0dMjG7WsTlBDAu/xigjNmx3qZQf
+	 9rfp3mEXAjP8FSLq6jnFfbwRR7ehLhU0TD20Ny04DorKRr0bB5vyvj7xMPXTUE6I50hB3
+	 WlCaotikRrMnSWpfkdaKGCg7De7h8jJlN2pdB6Zxys3+qHuDQmfmPBdOt2rsh+ZzMmPma
+	 UrvUpUcKokKfH1KHBWsFLHK1fzLWJueXvuL+WE9NoxGnnDCLfNRBduE27yevPkBZYjFjQ
+	 1kViPH6+wT7++9l8I4AY2RPuyVgPIKkhOZdsegtOxPZ+3BkT7wv2z4YgvYy8MXhkP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036702;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=rIFqgf882FmrLIGf2XjaR/HcTbITqUZimM9NNrYX4h4=;
-	b=W+31/7ebbz0GQ7G7iLoTSNFTrjgCLGDNQJyTakXd6egOG7ZCaeCDcxbZdzqERo0Cs8lw
-	 Jhk3ER3hsBmKCUGjJGg4o0KXv0M513/hiSGZlzSSNWoPaq1dd6t9ZRBEzKIhJ1p1tfE+e
-	 FaZlWQBtKAgY+ZcCd7C+7g+lXaAPOz9VpT7LdcMnJRNU4vLu3ufucjVUXahgjjRI0qmD7
-	 mhFnzfnp9TMsHfSTZHKlqafl7XEev9KWcyOB8CQHbIH3iGc2UoXCg60SqV3HJIxwYU0Df
-	 HGRg9yfaR9wp39sZlkMiJxB2953Ud6b/+Ai+z56enmnuIRO+gQucLMKDnfVfkJTYtqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
+	b=Od/MAlw0wees01GdL65jVEZuYUIJJz+8Bvg+vBYkBA46p0bE2wvaQiYrKageHaT6WIiK
+	 fBdQOKhSeQt/hs4WHe6Z0N37Yz6/vztiSheJOZEHC3vY35j39sWaTbZ+6FVpkpVmZeC0/
+	 VNxFYoGpTP8MJ5c7m0LPL+vYjE+cJM5LmMw3V8QgPEYHgX5r24nJEm6/t3+E2+ZyCYUVl
+	 Vg4uBLRi2I8gbSeB5UDwR1WzP0tqc2DRCWqVzrUzwSqphgw/QgtWLjYfL6ZaRxBe0LZpe
+	 mp2X/kmc+8zzOqePihbzvKIKw32wl+9NItSJbEUv1SplEJt+5e3fIwpzCiqLeKkA8YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imy72uOs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E07606A332;
-	Mon, 30 Nov 2026 11:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6652606A31C;
+	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imy72uOs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345391F00899;
-	Mon, 30 Nov 2026 11:05:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25D31F00896;
+	Mon, 30 Nov 2026 11:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036701;
-	bh=rIFqgf882FmrLIGf2XjaR/HcTbITqUZimM9NNrYX4h4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=imy72uOszX24iLz7cP+Uts8zi/1nScK89zWJ+76z8TZJfcf2wzEzm2XLNYrrF2rJh
-	 kmu2O1aptWvkfSNwdbuv4awdrAjg369L2BK/qC4dLzuSFd9k0sf9pbT6PwzIDSqhCp
-	 MDehKetUq7cBkz8cJY20dsz5D0B1KX12d2ftiooPlDkBHougkyQDX1WAhebrmXvx1U
-	 heJMrGcVWbQgpij2I4NVCJsIKTWev75DdhW8aZoLXSi/s1K/TkYLQskzR1seQT0L/H
-	 egG31zP476gKnJCU8Q5FWvoivQETefoIyFs4LJtRqSvhIRShqekqw0++89NiJYxCiJ
-	 auod4wRy/h7sA==
-From: Niklas Cassel <cassel@kernel.org>
-To: Artem Novak <artem122novak@gmail.com>
-Cc: Niklas Cassel <cassel@kernel.org>,
-	dlemoal@kernel.org,
-	linusw@kernel.org,
-	linux-ide@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vireshk@kernel.org
-Subject: Re: [PATCH v5 0/4] ata: add missing newlines to error and warning messages
-Date: Mon, 30 Nov 2026 12:04:52 +0100
-Message-ID: <179603667112.4120742.307688220308175272.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127184228.185827-1-artem122novak@gmail.com>
-References: <20261127181619.183139-1-artem122novak@gmail.com> <20261127184228.185827-1-artem122novak@gmail.com>
+	s=k20260515; t=1796036695;
+	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KsAxvsL9DlUO8LZDRcmwxaYv3OuhyKgcOI9mTsULQyflBnN8jnchyUsjRE6h5jpbJ
+	 AnxoKW45/bGbwxof/EqKi2yaOLSyC38nubbOGvITVZ8OATWaXCCO2dLSUtg2RGr3Nh
+	 csFee31sz4IuFHe+i+BIiJa0smarNV7AcLIvRL0e7BWxJwV5PDDsqJAAkLFoW9DNC9
+	 uni3mQTAxPq0BnAK6gfESCXWWXpDdk9t8YOW5b332VLuOiIxz5S4/jNWF9a+I4Q+iL
+	 Sw4B0PdkxasSoshmZrLKpBTLwU5Mnu3x2BgPFLdqrbkVTFS5iHn374SqExPfKpfuzI
+	 jGjYzYb1lcKVQ==
+Message-ID: <957202f6-f0f1-4855-8a7f-7e554abacccc@kernel.org>
+Date: Mon, 30 Nov 2026 12:04:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,34 +51,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=openpgp-sha256; l=970; i=cassel@kernel.org; h=from:subject:message-id; bh=2kiXZ+GfxztIKF/xU6uiDWGgxjK0oG8C7Q4bV6msZ+I=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJ5I0IceORvXp2RFRIrJPGGI+BrUWBmVt/W8Iw1vDnaN 2edzvjRUcrCIMbFICumyOL7w2V/cbf7lOOKd2xg5rAygQxh4OIUgIn8DWFk+Cx31tTSIJlBq2/1 nrlz9D/MYz/DnqhRGnZkSsDv2ae4Whn+e190Zp77MOzN53UXuwOmxAiYTFq15sW/Ur3OybImHzb FsAAA
-X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
+ <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>,
+ Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Wanpeng Li
+ <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
+ <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
+ linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026 12:42:24 -0600, Artem Novak wrote:
-> This series adds missing trailing newlines to error and warning messages
-> in four ATA drivers.
+On 11/30/26 03:52, Andrew Morton wrote:
+> On Wed, 25 Nov 2026 23:32:58 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
 > 
-> The changes are formatting-only and do not alter driver behaviour.
+>> Hi,
+>>
+>> some more hugetlb fixes,
 > 
-> Changes in v5:
-> - Restore the sata_dwc_error_intr() newline that was accidentally
->   dropped in v4. This change was already included in v2 and reviewed
->   by Damien Le Moal.
+> What's a "fix"?
+
+Fixes only come in bulk nowadays ;)
+
 > 
-> [...]
+>> this time not as horrible and confusing stuff as
+>> last time:
+>>
+>>  - Patch #1: a hotfix for v7.4
+>>  - Patch #2 - #18: a bunch of non-urgent fixes
+>>  - Patch #19 - #20: two related improvements
+>>  - Patch #21: an RFC for a hugetlb cgroup fix
+> 
+> I queued #1 as a 7.4-rcX hotfix and presented the rest as a 20 patch
+> next-merge-window thing.
 
-Applied to libata/linux.git (for-7.5), thanks!
+Ack, that's what I had in mind.
 
-[1/4] ata: pata_arasan_cf: add missing newline to warning
-      https://git.kernel.org/libata/linux/c/05b02318
-[2/4] ata: pata_pxa: add missing newline to DMA warning
-      https://git.kernel.org/libata/linux/c/83b0d498
-[3/4] ata: sata_dwc_460ex: add missing newlines to error messages
-      https://git.kernel.org/libata/linux/c/1d28e4f9
-[4/4] ata: sata_gemini: add missing newlines to error messages
-      https://git.kernel.org/libata/linux/c/d8f7cc53
+> 
+>> I think patch #21 is the right thing to do, but I am not really a cgroup
+>> expert.
+> 
+> I added a note-to-self to ping cgroup peeps.
 
-Kind regards,
-Niklas
+Pinged off-list just now as well.
+
+We should drop the RFC label in the unlikely scenario that this doesn't need a
+resend.
+
+> 
+>> Patch #19 deserves a closer look from our VMA locking experts :)
+> 
+> you know who you are.  Added a note for this also.
+
+Also pinged some off-list.
+
+Thanks!
+
+-- 
+Cheers,
+
+David
