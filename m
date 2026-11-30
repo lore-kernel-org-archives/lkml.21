@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068703;
-	b=1dVAsYXrMqBWuvGTzoYzQqlyJfqYWfRsyNujTMhdkpH5+WDP1UzPMhejaZUpWwE11KAs
-	 Rbzg8HAgx6nq2mirQ/0qBAHw9sPwNxWJF14grmPGLn0ERprJPKJXzTa79ZtIlTLr6xblG
-	 FpAIYCEu85l6qS2KUDbJWVK+REo30clv1ncweaF/r/hBBGxm/lyHcJjTR/MNQAlMQ2eqK
-	 3B1tFgI50Ted3+mpT1DzE5uLKvFs7tTiUz26skPbFxA12xCLUwP510+7RUlIPa7VseWYO
-	 Soir0b9CZXP+aOFL9E/OX0U6HScIJ8sevlB3o37nlYZqvrzKU3iPhGpv2bmzFW6RvDw==
+	t=1796068704;
+	b=abEgZnYSuNDtGXUmp2FeU4b5d5XVSc6u3pa038xwpTWgZJgkhXcfk9VKRR/lyGn+KWnF
+	 xQJreAZNMcTE4+qNi4BxxrJ6iXgrnhuP8+x7NOjMN4SaEIZ7U8bmHCOZ16axaZJ3Bwz0E
+	 NhP2enFneCEc1HdXrYEx5I2JWs/RaF6UTNcnccKbuM3ivmVC73s0neM0do9IGNZ0/NfNE
+	 AA8qmfeuA007upM7mBVWBYhTLt9xs2ZHoWOSytD+8hlv2WZQPtdtldK00McW+Qvf/oqDN
+	 OWMfarBVCbEK/2M+UkRiEtdLVoCGraj8lJ+Kko+vXOuIrIOHyksGxM217PDvaJnpoXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068704;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zqZKxllSLt2x7Uzud2OoeHVKn2oobrHR+QVNLBfX9gk=;
-	b=pyhKxPBBDaw3JDUOSwuInemikGQr1rgJrTfWCczXg8KBpCwVX/aanDJswdCPlidrjI/i
-	 hmuqHjNQgjPDXA+nAG543SuaNmj09Uc8nM40SmDu6ZUI0WNuaHTbhRvmE11rDNQzzAbiI
-	 v0lxJ/TbfhF9vb1ioYlPEz9Ikw/ekr1pPFF7sRHPUns/ugF8LvrG6+G6b9CusdxD8C8n2
-	 dmWKhI4zsXwJjvNjdjKLyVErwJtuyw+j1FxIf8ggDvDFhM5uhbrCEXyARj1kRTfHKOMJI
-	 GQEEFjlIk2Y9QPwCEpdBoiZdfo/6VP6bHLee8Mi94DarsIiZaN5J6g0HTjCtPSo/9iQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D53pSVgPF19mHHLTG+OJj4c1QOA+8DFWMWIx5pLbDco=;
+	b=dEi+AJYT3DJ1pGl9pNvCYFdyr7hbKH2hXzKyW8EkLL66FI+iOzR2Cz71h1CLyqZCUzZ6
+	 PeZIu+UmByf4HgsCB3MZtEvpQ0xFsdxM9JQTwAF9gEdJv8HebsFBbu/rOIDSzaYErRJyp
+	 j3DRPEiG1YJzJIdqY+7UF/w2e3XvWzIAfr7xk1+2KG0KFV4opZP4zNmsA35TYt+iKv2ai
+	 S46by1LbcdqJSPCFJdsTePcIz+W8Q7yGGc1FUFTadaXsVNsblyk1h6FubavXkyFX06nVY
+	 zckYsZeDHEqvXllNfDhe+uBrdbhHrh9QcYrOAy5n+jU1HF6FQOx9qHx8IbzNC1ic3Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbVFXI+j;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0ZjBSGg;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6E0606A320;
-	Mon, 30 Nov 2026 19:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E6E0606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8B5606A333;
+	Mon, 30 Nov 2026 19:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF8B5606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BbVFXI+j
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M0ZjBSGg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796068703; x=1827604703;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=zqZKxllSLt2x7Uzud2OoeHVKn2oobrHR+QVNLBfX9gk=;
-  b=BbVFXI+jxvK2TDe1P7wwyQxosfqVv+jGzpvzQ1IuHTxl8sS88hZFczwu
-   iN/PbZ4WJM3upqC4RkfWFtbfdunge/E93yyOyIsLwY7+ny4e8auaMDfjy
-   TQCfTV2nZqhb61snjZhvPdT7NsZ0RqBhfNuA7ZEQuj3AW+n71iqVrxzU7
-   MfPteF6x++dRaUrOHoo6w0dweE9PPs5UofqjViWwe9Q9I653dpj3rKl1d
-   I8aTqWfYqrK/n5GYUNn21XhV5kfN63tyUpCjCl2hTMu+Vz6SQ7BJ7VgZU
-   li+k04vwAUcX68Irt/VACpxG5o/5vhxd+jPoeOBhBRwDwyJ4qD1+ImHY2
-   A==;
-X-CSE-ConnectionGUID: rAKa/2UCTNChk/uaYFiL4w==
-X-CSE-MsgGUID: pe7UNhi5RUWfva0+9+W6nA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4936887"
+  t=1796068704; x=1827604704;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=D53pSVgPF19mHHLTG+OJj4c1QOA+8DFWMWIx5pLbDco=;
+  b=M0ZjBSGgFwFR/p1JeHqxLYFAKuvILGLHGZynq8oLjYvtreYFy2dajFEh
+   XWFeuRwY1ghn2vnfQuUQI8BswNfcZ2/INwJiEL2GQd9mXK+IevRywUMru
+   5bZID4qXF+3cHgwsAfn3h5NKSwbhWpugmoUkTyQEYBM5n2E8vASUUeDPK
+   ggE4kekUw6/htTX2AX6F8g2dupQnCY5PTK3QUTujgbkMhExkHIAtTGWSK
+   J8PZvbMxQvJUDLrKjPkIUdEPCNk94VfisvuezPTB7Z8NPK/+sRv4n1sn9
+   xu93oM02qFWkMhDfBurRTjgUBVKao+0pLTwZLHCO3Q9W0wv5IH6mhw9io
+   g==;
+X-CSE-ConnectionGUID: wZjgPpcNROe/m9TAIKpvzA==
+X-CSE-MsgGUID: Sf1ZAdBkQmew7WiLh88WgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4936899"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4936887"
+   d="scan'208";a="4936899"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
   by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:58:22 -0800
-X-CSE-ConnectionGUID: zvNd+CK1TnGBh3Hf6yB71A==
-X-CSE-MsgGUID: 73LkqJMgQ6WlfFh8RuwPhw==
+X-CSE-ConnectionGUID: mKBvJ8NIQHC/yAUyV+lUzA==
+X-CSE-MsgGUID: tBJIueqkSFqR3GX7NW9QcA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4517781"
+   d="scan'208";a="4517794"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by orviesa010.jf.intel.com with ESMTP; 30 Nov 2026 11:58:21 -0800
+  by orviesa010.jf.intel.com with ESMTP; 30 Nov 2026 11:58:22 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	dmaengine@vger.kernel.org
@@ -71,11 +72,14 @@ Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
 	Changyul Lee <lcy8047@gmail.com>,
 	linux-kernel@vger.kernel.org,
-	Daniel Byrne <daniel1.byrne@intel.com>
-Subject: [PATCH v2 0/4] dmaengine: fixes for channels registered and removed at run time
-Date: Mon, 30 Nov 2026 11:51:59 -0800
-Message-ID: <20261130195203.1901143-1-daniel1.byrne@intel.com>
+	Daniel Byrne <daniel1.byrne@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 3/4] dmaengine: idxd: unlink a channel under dma_list_mutex before removing it
+Date: Mon, 30 Nov 2026 11:52:02 -0800
+Message-ID: <20261130195203.1901143-4-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130195203.1901143-1-daniel1.byrne@intel.com>
+References: <20261130195203.1901143-1-daniel1.byrne@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,132 +91,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These four patches change the dmaengine core. Patches 2 and 3 add core
-helpers for a channel that is registered or removed at run time and
-convert idxd to them. One of the four was patch 4 of v1 of "dmaengine:
-idxd: fixes found by an in-kernel polling client", and the other three
-are new. The other idxd fixes do not depend on them, so they go as a
-series of their own. They apply to v7.4-rc2 on top of two fixes from
-the list that are not applied yet, see "Patches on the list" below.
-The patches meant for stable carry a Cc: stable line with the first
-affected release. Patches 1 and 4 have a Fixes tag and no stable line.
+The unbind of a work queue unlinks its channel from the dma_device's
+channel list after the core has unregistered the channel, and without
+dma_list_mutex. A channel request walks that list under the mutex and
+may hand out any listed channel without a client, so it can still take a
+channel whose sysfs device is gone and whose idxd_chan the unbind is
+about to free, and the unlocked list_del() races the locked link of
+another queue's channel. The quiesce that precedes the unregistration
+kills the queue's submissions, not the channel's presence on the list.
 
-A dmaengine channel can be registered and removed while its device
-stays registered. idxd does that for every work queue that is bound to
-its dmaengine driver or unbound from it.
+Add dma_async_device_channel_remove(), the counterpart of
+dma_async_device_channel_add(). It unlinks the channel under the mutex
+first and unregisters it afterwards, which the core can do and the
+driver cannot, since the mutex is private to it. Use it in the unbind.
+After the locked unlink no walker under the mutex finds the channel.
 
-In short, one patch each:
- 1. a channel device whose registration failed is put, not freed with
-    kfree();
- 2. a new dma_async_device_channel_add() lists a channel only once it
-    is registered, and idxd uses it;
- 3. a new dma_async_device_channel_remove() unlinks a channel under
-    dma_list_mutex before it is unregistered, and idxd uses it;
- 4. the rebalance of a dynamically registered channel is done under
-    dma_list_mutex.
+A client that took the channel between the quiesce and the unlink still
+holds idxd_chan across the kfree(). This is a broader lifetime problem
+of a channel unbound under its clients, and is left for the change that
+reworks the unbind for channels that clients still hold.
 
-v1 was one series of 17 patches. v2 is posted as three series:
- - "dmaengine: idxd: event log, cdev and prep fixes", ten fixes that
-   stand alone, posted with this one;
- - "dmaengine: fixes for channels registered and removed at run time",
-   this series;
- - "dmaengine: idxd: fixes found by an in-kernel polling client", on
-   the device commands, terminate_all, the teardown, halts and
-   resets. It applies on top of the first and is not posted yet. Two
-   of its patches overlap patches 7 and 8 of Vinicius Costa Gomes'
-   "dmaengine: idxd: More error handling fixes" v2, and it follows
-   when that is resolved. This series applies with that one or
-   without it.
-   https://lore.kernel.org/r/20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com
+Fixes: 397862855619 ("dmaengine: idxd: fix dma device lifetime")
+Cc: stable@vger.kernel.org # 5.13+
+Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+---
+New in v2.
 
-The channel lifetime series, posted after the three, builds on this
-one. It makes dma_async_device_channel_remove() detach a channel that
-clients still hold.
+ drivers/dma/dmaengine.c | 26 ++++++++++++++++++++++++++
+ drivers/dma/dmaengine.h |  2 ++
+ drivers/dma/idxd/dma.c  |  3 +--
+ 3 files changed, 29 insertions(+), 2 deletions(-)
 
-Link to v1: https://lore.kernel.org/dmaengine/20261019150630.4026341-1-daniel1.byrne@intel.com/
-
-Changes since v1:
-
-v1's 17 patches were reviewed by Frank Li, by sashiko.dev and by a local
-run of the same reviewer. v1's patch 4 is patch 2 here, and the other
-three are new. The per-patch changes are under the --- line of each
-patch.
-
-What the reviews found, as far as it concerns this series:
- - sashiko.dev had no finding on v1's patch 4.
- - The local run found the other three in its review of that patch,
-   all in code that v7.3 has already: a channel unlinked after its
-   unregistration and without dma_list_mutex (3), the rebalance and
-   the channel count without the mutex (4), and a channel device freed
-   with kfree() after device_register() had initialized it (1). It
-   also found the channel id freed while the channel's name is still
-   in sysfs, which a patch from the list fixes now, see below.
- - The v2 patches were reviewed by a local run of the same reviewer as
-   well. Its last run reports no issue on the four. In earlier runs it
-   noted on patch 3 what the changelog of that patch says too: a
-   client that took the channel before the unlink still holds it
-   across the kfree(). The patch does not introduce that, and the
-   channel lifetime series closes it.
-
-Patches on the list:
-
-Two fixes by other authors are reviewed and not applied yet. Each makes
-a change that a patch of this series made too, so the series is now
-based on them:
- - "dmaengine: idxd: Remove channel from list on registration failure",
-   Ruoyu Wang, two Reviewed-by. It unlinks a channel whose registration
-   failed. Patch 2 never links such a channel and removes that unlink
-   again.
-   https://lore.kernel.org/r/20260709062303.4167624-1-ruoyuw560@gmail.com
- - "dmaengine: Free channel ID after device_unregister()", Zhejun Huang,
-   two Reviewed-by. It was the main change of patch 1, which keeps its
-   other change. Changyul Lee's "dmaengine: Free channel and device IDs
-   correctly" makes the same change and also frees the ids on an error
-   path of dma_async_device_register().
-   https://lore.kernel.org/r/20261110101607.13784-1-zhejun_huang@linux.alibaba.com
-   https://lore.kernel.org/r/20261106005154.1669214-1-lcy8047@gmail.com
-
-Testing:
-
-The three series were tested as one stack, and were one series for most
-of the rounds. The cover letter of the third, "dmaengine: idxd: fixes
-found by an in-kernel polling client", will describe them: a test
-module's scenarios on a dmaengine channel, dmatest, iaa_crypto with
-zswap, user queues, resets and halts, under KASAN with lockdep and
-DMA-API debugging and under KCSAN, on v7.3 and on v7.4-rc2. Every
-scenario passes.
-
-Of this series those rounds run the registration and the removal of a
-channel on every bind and unbind of a work queue, with dmatest's and
-the test module's channel requests and releases around them, and
-dmatest started and stopped against the unbind in both orders. The
-failed registration of patch 1 was not provoked in these rounds.
-
-
-Tools:
-
-I used Claude Opus/Fable model to review (sashiko and local reviews)
-the code, suggest fixes, and edit the changelogs. I also used it to
-run the builds and the test rounds described above. I reviewed the
-results and fixes it suggested and I am responsible for them.
-
-Daniel Byrne (4):
-  dmaengine: put a channel device whose registration failed
-  dmaengine: idxd: list a new channel only once it is complete
-  dmaengine: idxd: unlink a channel under dma_list_mutex before removing
-    it
-  dmaengine: rebalance a dynamically registered channel under
-    dma_list_mutex
-
- drivers/dma/dmaengine.c | 87 +++++++++++++++++++++++++++++++++++++++--
- drivers/dma/dmaengine.h |  4 ++
- drivers/dma/idxd/dma.c  | 16 +++++---
- 3 files changed, 97 insertions(+), 10 deletions(-)
-
-
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-prerequisite-patch-id: 97748f72eb2738963faecb0a1b611532641acd94
-prerequisite-patch-id: 5c96dea1a1c642b3c619d6291cf7741eebd0977d
+diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
+index 1d8d2949a810..85a98aae6a97 100644
+--- a/drivers/dma/dmaengine.c
++++ b/drivers/dma/dmaengine.c
+@@ -1231,6 +1231,32 @@ void dma_async_device_channel_unregister(struct dma_device *device,
+ }
+ EXPORT_SYMBOL_GPL(dma_async_device_channel_unregister);
+ 
++/**
++ * dma_async_device_channel_remove - unlink and unregister a channel
++ * @device: the channel's device
++ * @chan: the channel, added with dma_async_device_channel_add()
++ *
++ * The channel is unlinked from the device's list under dma_list_mutex
++ * before it is unregistered, so that a request that walks the list under
++ * the mutex cannot hand out a channel whose sysfs device is gone and whose
++ * memory the driver is about to free, and so that the unlink does not race
++ * the locked link of another channel. The driver must have quiesced the
++ * channel. As with dma_async_device_channel_unregister(), a client that
++ * already holds the channel is not handled here.
++ */
++void dma_async_device_channel_remove(struct dma_device *device,
++				     struct dma_chan *chan)
++{
++	mutex_lock(&dma_list_mutex);
++	list_del(&chan->device_node);
++	mutex_unlock(&dma_list_mutex);
++	__dma_async_device_channel_unregister(device, chan);
++	mutex_lock(&dma_list_mutex);
++	dma_channel_rebalance();
++	mutex_unlock(&dma_list_mutex);
++}
++EXPORT_SYMBOL_GPL(dma_async_device_channel_remove);
++
+ /**
+  * dma_async_device_register - registers DMA devices found
+  * @device:	pointer to &struct dma_device
+diff --git a/drivers/dma/dmaengine.h b/drivers/dma/dmaengine.h
+index 371509b26e6b..c6c03174c97a 100644
+--- a/drivers/dma/dmaengine.h
++++ b/drivers/dma/dmaengine.h
+@@ -215,6 +215,8 @@ int dma_async_device_channel_register(struct dma_device *device,
+ 				      const char *name);
+ void dma_async_device_channel_unregister(struct dma_device *device,
+ 					 struct dma_chan *chan);
++void dma_async_device_channel_remove(struct dma_device *device,
++				     struct dma_chan *chan);
+ 
+ #ifdef CONFIG_DEBUG_FS
+ #include <linux/debugfs.h>
+diff --git a/drivers/dma/idxd/dma.c b/drivers/dma/idxd/dma.c
+index 6293842689fb..bed71e66eca6 100644
+--- a/drivers/dma/idxd/dma.c
++++ b/drivers/dma/idxd/dma.c
+@@ -312,8 +312,7 @@ static void idxd_unregister_dma_channel(struct idxd_wq *wq)
+ 	struct dma_chan *chan = &idxd_chan->chan;
+ 	struct idxd_dma_dev *idxd_dma = wq->idxd->idxd_dma;
+ 
+-	dma_async_device_channel_unregister(&idxd_dma->dma, chan);
+-	list_del(&chan->device_node);
++	dma_async_device_channel_remove(&idxd_dma->dma, chan);
+ 	kfree(wq->idxd_chan);
+ 	wq->idxd_chan = NULL;
+ 	put_device(wq_confdev(wq));
 -- 
 2.43.0
 
