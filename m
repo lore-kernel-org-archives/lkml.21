@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058150;
-	b=dtWepL5PNPCmTCaQaa1E2OypgEQ8DaRpOfHa65RsSkznpYs6t4jSQncnI59KeVgvVhXs
-	 7y6zdNDq6VA95AGEt6/LEzuVzOOhVcQfR8yiTITiUZ8gN2RbNR7c/67RjrrMbaWk2O7a3
-	 0tvKGyeXKtvgIQwQVRTfDN64ET8OyZ2dswmZzFQ6UD53lP0Y2wfXaLDGIo4aOhWjNLmDA
-	 kZBEzA5zdeWQVy7JHYJ8gRMRV69fovuho5ssx40NeWdT5JSWHEGD9A7bwdPqylqcmUC3t
-	 OHt3wfapK0/WKKnCYXSkfI6Wqkz5Fi/SFGCRDSIUZLMoerROqIesrprzjkisZLyWhcA==
+	t=1796058165;
+	b=IAkQAcKWI0Q0Q5+yOzA6Gc2wN2ooAgMvYD1bMO6oGnR6vy9+cf/kDwBdqubi7Om71cwZ
+	 hVSrgv69uNwl8lmPOqUUupyep+9erMgajrJ5dC5aQTCfvwqlbG0xtateGlMIIi1da3jtc
+	 saz4yI5q+W1QxRjInnFGnixWitkXQIBFtfBbAoBQ002eBhL3AqoaQryOxtkS2MeGJk3JA
+	 eqSnGKE+wb0ExM0MZLyu70VzlLGsoU3LC4Aw9bJxu17fOiwBr7PbeFTBv9+/klQWSNHFv
+	 OCMiDItILPmcyG1ZKdF+n5TiWh85ccJu/SpWMQMnSItye7RnCI9p4Q/h01aQpf44boQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058150;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META:X-Rspamd-Queue-Id;
-	bh=nyajPpyBavb0N5n7hhOQiItg+WEkBZS4zgC4lpI1zPU=;
-	b=RFZij6ejNg8eq43QBb8CWJ8YxW+hCzbcniz4ljzti7qaG6vt/e9KFGczbn/J0ZtgKHbN
-	 N06tpqCVqCUiywTpu3+g/wwo75MS9xIegeE1Ww86KQaUrCNxN0tOKFgxTVBn2l08XzKDR
-	 wKgA3H7gYru15XzRPYADduVytIJqaGMKzzSy+owD7eAxBFrzi8m5p+cjMvNxny70bVVZI
-	 McQOpYELdLa/13Px0tVfA9gsONllxMvE2D8m43nFzN5x8V1tazO7oONnsJ2GdosDe4yP7
-	 QbTFkA4gOFqQkkpTU9Joj82xegclap9vbg8H1INQlDL1jzS6TFCn/rriNTAw2Qd0mHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058165;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=odz0SygPpfJxk8Mz99PiariBqHpUcYofAkZry7utFws=;
+	b=xUJB8/Bv82NtoXvmbw7i16WK8YT07OElImJnzKQCvWm+WSJJlN5kiBqZaFCTYPoTmd0t
+	 dttZIhWfKme6tylq2jvFt5DUuAmUMFN+ngOPJ8HILMjOi7pP3H02xYoGjVUgIGfRA2XsN
+	 tZSJPrlVAG7TCUgOrmGtJvh533kdtsgky0cu8Y2bkZTjhcBBpP7wwhA2NNQvrfd4umBZT
+	 Lmd0wXkoR1/JWQVLYjqq5U7aEfTw2OqUgUBeB3En122p71C+/rAflQjWczqriKYrgwP2G
+	 S+/Yk4NzAoQEvmG+fIQ6rP6Lej2J2V6cc4pMRvU0VGIOLzNKs8H0S1uM6BEpN3xUkwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yFjzPog0;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2nwzJf+;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D67606A325;
-	Mon, 30 Nov 2026 17:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D67606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E267606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E267606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yFjzPog0
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jdVgb4SZmzMkyn;
-	Mon, 30 Nov 2026 18:02:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796058139; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nyajPpyBavb0N5n7hhOQiItg+WEkBZS4zgC4lpI1zPU=;
-	b=yFjzPog0mLbX6aFLYToHEaJapwzBVmRQWz1LrAV/G157koVkWLUGa9BQFtRccp2A4P5awD
-	joBYq3HeDqqPM0/6pd5F25QGvZVirb9toRLndz93hOD32b7yGdJIehyp1EpINnVLEiKebC
-	WMRoWWUB7Ji/7vnRNRsG0bsalIVrTN1dXjjZmnBLG/JEoMrxp7RWTwZkfG0TZHklrA9CXU
-	NZHvNOgo/qZhXZ46OxauxTvd6Dkr5ZZrM2W34xuS4YsRSA0R7kjFnKHThOiR/kNIBVv9/P
-	LRUAFMmMtIm27y9QjMzwQElRQ/M2jc7rvrTQZ1okSezm3h1hO4as7A18NoJMUw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of phasta@mailbox.org designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=phasta@mailbox.org
-Message-ID: <f15f3e98ccd4d74a02c75cd8b0034efed8db0c09.camel@mailbox.org>
-Subject: Re: [PATCH v4 5/5] rust: workqueue: add ScopedWork for non-'static
- work items
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Tejun Heo <tj@kernel.org>, Alice Ryhl <aliceryhl@google.com>
-Cc: Lai Jiangshan <jiangshanlai@gmail.com>, Danilo Krummrich
- <dakr@kernel.org>,  Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
- <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,  =?ISO-8859-1?Q?Bj=F6rn?=
- Roy Baron	 <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg	 <a.hindborg@kernel.org>, Trevor Gross
- <tmgross@umich.edu>, Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir
- Duberstein <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>, John Hubbard	
- <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	driver-core@lists.linux.dev
-Date: Mon, 30 Nov 2026 18:02:11 +0100
-In-Reply-To: <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
-References: <20261119-rust-workqueue-v4-0-707c68994940@google.com>
-	 <20261119-rust-workqueue-v4-5-707c68994940@google.com>
-	 <5eec17370f67438e43bb1c82b1d6a16b@kernel.org>
-	 <20261125181752.2027207-1-aliceryhl@google.com>
-	 <f9d8ff6a6c4a4d098e0d461da4e40474@kernel.org>
-	 <CAH5fLgjvFXX6oZRkH9OFCun4eNGWKkmoeCfVK3_16Yc75dfRkw@mail.gmail.com>
-	 <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2nwzJf+
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so5643898b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:02:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796058165; x=1796662965; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=odz0SygPpfJxk8Mz99PiariBqHpUcYofAkZry7utFws=;
+        b=X2nwzJf+Z/8kmicc1ebP9K0cjE2f767PWkGlgU1E0ZIPtCFuIs98Ag0FJIrePjuSBj
+         Ihvk/Ha1rw4JIvSY7vzlh1lZLhUw/SP4lp+xoHTd0VGz6IvxWtQxhBwojSPdw7hCZvBj
+         h0k27F5v2acNPosSqtpMe/wmvFv7HN9vbwpwDbHOyIfazkCv4fM8ZF0iPK1kstUzpeb4
+         QqCbbVbcDHeF7d94clkVo/g2cgtlB9xY7HkSq9ocf8MD0k9CXav8cyBUTqTNDezohM4T
+         8ZeQb7nFRaNaCRdeDJRYAtcJ/kntHZTqpWaWu+cGsCiRWhGi9aSDrYIj57wk6AIkmkDx
+         dssw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796058165; x=1796662965;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=odz0SygPpfJxk8Mz99PiariBqHpUcYofAkZry7utFws=;
+        b=0EX9eVH9zoa+BpgR2qCNrc1hFhdeaZW6H4I2pCxwt45jg74fLfbNYLumzZpceaR1W5
+         n2zbGzljNvkFKpevDb7DpH1T49KfPTFk1O+cWkxjE/fcOw74PTx/eOpxunFB7s4J+VcE
+         Lsq6cJGx5kT6jg9pCqgor4asegGo/9QYI0RGikkSmkLh/Ujf4b5dgQILdpkMgOpQbLDx
+         k/YFV8osEGA0/W/OJXLtSJenqN0pR/+Wz5BfBT/vn/JIhIC1dVkmllAIHK3ug7pGHB5B
+         rBHkagUh3lyEZN29XdCqK8aPb6bHFq/f0tlSxeZy8oW36J0bS4M3AENpiMILKDiSUBjJ
+         o+fg==
+X-Forwarded-Encrypted: i=1; AL+hErFW38KwboLYTdzPP2xyiB0x7gXuxElHlE6Hm9pA8uZ4gCSjjNpggDBvgAXZor/BDImsLp0B5CfcwlxEuCQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DXigEtzpN1EklxuftS5TF6eemoveAQsQdzqmzMDtL97mFuABE
+	zEfxB+Q9/6N+hF097wTziTSKjIsutkvUVaCBgDYkRTEn8aze+aHdNZ1o
+X-Gm-Gg: AZFdTZfCgx3Yz9iv7hj+nMPP51xyLHj2WFew8Tz+PFxEkFsBwJUA4lWI+rWo9aLGKhw
+	Ibl6km7O8tBB/iU1DxRZLzekpm9/GOfijIiOzLeVOMbmhCL9PA1Te8AinOmKMdAV3kCek5qpjzC
+	s3ZekWy7fnchq9J6GBhp0hARM3YwMh9m8v8AklNUAB3ktJPF2A3yP+2n9RmsBbCGu9MeNrkaYc5
+	Z6I6mlgt1uSLc8+LfCkbCjVrcvTCjvGmLyxnrjBKKh3AgXHMSujOLWOJWebMZqW++j/oYrV1UG6
+	oMH8iohjX1JKg7OJj0XXdIkB2TmKjoB6DRNbKJ9XHjvauljRd6sfgI8/eFo3moMVBCsBw09m9W9
+	d+K6af8pDniEtGkzafaOQEChmeO8o1cIp/ghAQWMdaBgSxIjUG+PeDBXgMdPd7pcvuKoPw/AdDL
+	u+MZ+psAhoybZR1E2lkR4af2VhPcAzYBNRn/4b6innPyKuIQyJS20cgSBVP87t7q0sKQOH3Tmho
+	+UlC0OUhxwWJctcODUEXtORHpcYLJUbNy4NRFKAWi/J9kvlpiguXyYDQZecIQZBn/ua939S2FPd
+	UU1KDPRHqRjzJsJDcFNFlhuCIETf54MAatB0WfViKMaJxdru+xhqpWw=
+X-Received: by 2002:a05:6a20:2446:b0:3de:46cc:b63c with SMTP id adf61e73a8af0-4014b5642femr34969228637.11.1796058164469;
+        Mon, 30 Nov 2026 09:02:44 -0800 (PST)
+Received: from smtpclient.apple ([173.249.205.2])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d0332bfsm18588758a12.22.2026.11.30.09.02.35
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Nov 2026 09:02:43 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,50 +89,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MBO-RS-ID: 03dd2d0765108f44137
-X-MBO-RS-META: san17nr4cdd9i7tzhd7wow8a35zisgr8
-X-Rspamd-Queue-Id: 4jdVgb4SZmzMkyn
-
-Howdy, just 2 cents from me:
-
-On Fri, 2026-11-27 at 06:12 -1000, Tejun Heo wrote:
-> I didn't explain myself well. I'm not saying that the current scheme
-> doesn't work. My concern is how easy the interface is to use, and I wonde=
-r
-> whether taking workqueue lifetime out of the compiler-managed lifetime
-> rules could make it simpler. Something like the following:
-
-[=E2=80=A6]
-
-> Workqueue looks the way it does because it's C and leaves all lifetime
-> management to its users. Carrying the same model over to Rust and then
-> wrapping it for each use case seems like a missed opportunity. I don't
-> know Rust well, so I could just be blowing hot air.
-
-The thing is that in C the only real tools for lifetime management at
-our disposal are either doing it right manually with discipline, or to
-do refcounting.
-
-Exposed refcounting, as Danilo pointed out many times, has the
-disadvantage of objects being able to live longer than they should,
-like outliving driver unbind.
-
-Next to refcounting, Rust has borrow-checked lifetimes. IMO you are
-right that they make the code more difficult to write and read.
-
-But effectively, if you do "internal refcounting" then you just *re-
-implement* lifetime-checked references with refcounts: an internal
-refcount, wrapped-away for the user, and constructors and destructors
-(in?)transparently manage the count.
-
-Whereas with lifetimes the rules of drop order become visible to the
-user directly. Which is what you want, basically: tear down A before B.
-
-Refcounts would then, in this "Rust model", be the tool of choice if
-you really *don't know* how long something shall live, for example with
-objects you loan to userspace.
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [PATCH net v2] net/sched: cbs: fix 32-bit overflow in
+ transmission time estimate
+From: Jack wang <163wangjack@gmail.com>
+In-Reply-To: <20261123121513.2112743-1-mhm.dawod@gmail.com>
+Date: Tue, 1 Dec 2026 01:02:18 +0800
+Cc: netdev-bot+sashiko@kernel.org,
+ netdev@vger.kernel.org,
+ vinicius.gomes@intel.com,
+ jhs@mojatatu.com,
+ jiri@resnulli.us,
+ davem@davemloft.net,
+ edumazet@kernel.org,
+ kuba@kernel.org,
+ pabeni@redhat.com,
+ horms@kernel.org,
+ ye.zh-yuan@socionext.com,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <8C43C9BE-9615-4C18-8C59-EEB227CF2B06@gmail.com>
+References: <20261122064155.2094434-1-mhm.dawod@gmail.com>
+ <20261123121513.2112743-1-mhm.dawod@gmail.com>
+To: Mohamed Dawod <mhm.dawod@gmail.com>
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
 
 
-Greetings,
-Philipp
+> However, this is a separate issue that is already addressed by Jack =
+Wang's patch series:
+>=20
+> [PATCH net v3] net/sched: cbs: perform rate conversions in signed =
+64-bit arithmetic
+>=20
+> https://lkml.iu.edu/2608.1/09680.html
+>=20
+
+Hi, I noticed you are working relevant work about patch I send in 8 =
+august, I=E2=80=99d like to pick my original work and send patch to =
+solve rate-conversion. For watchdog issue, another patch is a good way=
