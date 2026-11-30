@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043380;
-	b=P2RWT6k+UfmmoKFZe31Ev9XcrlsxT7efEZj9Y8iVCFLuJBApHWdyUb1s7oD31T6QrP3w
-	 wGI2x67bdW590FMOm7uZ/hzeX43CQzhiXJepWgAkeZyB52KbPpQx7l6LAQyXrwY4Y/dKB
-	 7GZ/8+Gi8XhnMQqcrJBLHrQlVm2sdCCzOZNYNcSJ6gOga3uEohnmdN2+dF16yJkZQGr8L
-	 qT3S/c9zR3F+dQAT5F59RaxY+9HW6OFtsR9Q7yLW/FAy7an2pit60J9hc9kAjeZwXiDou
-	 3UUZDeCIGDQqLw1u5gUc4TUW0e9tGW77Rf+G/W4ESN3lyo3tgwdXf5gz2PNdDPFPWxw==
+	t=1796043381;
+	b=s0Vtd82l7l4a5rUoyFzl7ebJW2jmZ6IU8RdHpsVk+NKxEzaKK/J1rA65U0VLbF6H/g6M
+	 shqGjj8RBR5Da9uBZTqZMOg0uPOzHibeFMYCSDPzJfKo4+atRSLfcsNvHORL3sFX1GUKN
+	 6RXyLbPPymgPAbuvZ4Efsu2Y4HT9fRyxkDwE3yhFZ2g2cTWFgmBmGVDhgSGdKbeOFO1P8
+	 g73r1WUD1n8oUJb0mEcZTHS9HRVlY4YOhFVhNeJQhFZO2t+nnmm800blkGvENgyLkelaR
+	 W/dh7FkhvSGUKz08n5B+NvklT2mBa8DkI7uphQh99YXTHKR0mFlza9pJadiVsDa8wew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1ZW+FRdzvT/p/aouMIfUaY9GOcbpuSIFHLcP+36Vm3Y=;
-	b=WQht5agKJwsvsU9upn8jhsRFgIotehlHATkPufLBDBzV70l6aM85SRa6Ym+zXzl0bdRR
-	 HN5N9IJX5J31t5QVp8gTHtIUXxns29C51OTghBYmNlkrQLSIIsUq6JK9MYIXwAbtbBFYi
-	 CsmYc/9iUO6of5KoalXSaiqnoY6XiOR4J1KkVcQjzCfFfI8V8JLQg9bYlU+kXAtQkYrnQ
-	 bOSyfBbeWkPRfVtZeiIpXG4TDZWtUYW1S8r//zTXfhSdQiIgulsfEOHZb+gcqCzfg0fSp
-	 aZuSGoBIQ5WYlCNQ+yYLV4vZYbfKdlZXDe8Yiqc5v3rh3OpuOocPJvGAlOV0MVI/XHA==
+	bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=;
+	b=eMt+vRnO2NMsgH0rQCICGRRwHezxVh5XyHIWs/1iwa7K4keAyp9tkh6bf/RFdxmzoOw6
+	 hSo/I7ZX7Xu73CLpcfEx6q+954bfMvMY00CR5FeMhsHMKmKF8pL3dH+KIeEjkhZ3SYHKh
+	 XBlMMnEeMSpk6+vqw2VK4TetJMVnjtEnDWW6Wsv5rTUl2yajwkz2Ut7nIi+IRKOUhLq5N
+	 frI5w1tp4xjNY5x10FX6OYr0i6XsaQRX1RflHz+erbUxejyNlpi86yMHnpgLvNoHcn3AC
+	 amnwuh6jEUrbW1ES8dva+7CiiBkuF6Uumz+i+LBbWYMiir/lT+CYtemNKahViB/E3cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Dl5fk+ON;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u9zpfd32;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3755660A3819
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3755660A3819
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B67660A3812
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:56:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B67660A3812
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Dl5fk+ON
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so133020125e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:56:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u9zpfd32
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so75227015e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:56:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043378; x=1796648178; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796043379; x=1796648179; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1ZW+FRdzvT/p/aouMIfUaY9GOcbpuSIFHLcP+36Vm3Y=;
-        b=Dl5fk+ONECWquD7rH8fqTm0IwJI7Nsa3flUb74FKSe0Yg9UILPjz0gVwcKkY6y1c1v
-         Psol09FdxC0lutFx1mDyK13x73VmGuLsesjV2YnSM4EwJfW9upMcUurH2/zHMAwz58tn
-         xeUV4iyWoL+1BTil2TiSE8HIUHFSDruXxi6q9GNoobUV5mrbJcJ7YR4sBtu/gesQR4Q8
-         4sJ83Jr1Jim0dR9RYYve/i1P5WcqgkuISrgJjQ9FJpbEhC0QBBLYdQ7GHRHDDhlzSuBZ
-         r6zKguF2tusY0hXe/2H/W9kugw5XHukEvL7jIfa18xmADGSpZ4mQSk48oJPEH2xUhHkn
-         BnLQ==
+        bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=;
+        b=u9zpfd32NVvCxIaNEzlKfJN2jDvw0YZLAhAU8d7Hh1JR0DsoEIQwdhgqfb+J267bBe
+         S3jnQKpqwUYV3ihG6IEKG6p/fruW4hUDa9ek3i987vCQyxTALd55p3sWP8G85gr6mKw7
+         itYHz+APnsfsEKXo+vG8UjP00w4b+uWXHocOOyE2e0KaX/Gm8BjG/5LdY+sgUY/cq3II
+         nJkiqnpFeP/Ub+8f1ViNQYeoH4ecmJ+7+Yw5Lng13+Ea1oi/3D1JjyDl2myVbl5PZSBg
+         rE+DtkxCSTavpD/WtNaum5YUQPkmJqT2KEwlZWWf/7L6JfnCF2Wd5jnEmMvt/pDpqwer
+         tmOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043378; x=1796648178;
+        d=1e100.net; s=20260707; t=1796043379; x=1796648179;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1ZW+FRdzvT/p/aouMIfUaY9GOcbpuSIFHLcP+36Vm3Y=;
-        b=H8LOUYMrQmmyonV4fYv2sFSyrbdhE8IjTeXO6ArkesPi11ecs0VqQYxIB8lxSzLYLX
-         LQo7jF+A9Gm/k+mBpj/owifUnE3CKDwP7vhchR42weTRbX8NXVfHuKo8mnpn5M/3nAtM
-         qRvrQNr6MO+N7kNg5ATZcMRYI/snCNvEAMRZ7e0VQvIKFh//sq/RHh5aN786Tgkpaoig
-         lxo3CIQhZU4L41rRbL3iehkiCOtTmFtbpwDgLCPJr2Q5MapLBGYv8rbrpqNxd5mE0jfd
-         MPdkGiLNzoFuuLiX/99+GC49sTXM2RoHo9A3cvXzMNGCeH0pbGmjQ79B31IWMFETnjvX
-         O6xQ==
-X-Forwarded-Encrypted: i=1; AL+hErH03G4/nsvHfWp42/NZAgVI1VxpBOiz21iNJbVtCxWj/VcAuJHcH+isxkwiZZXaYz9LKLzVh8cm0KYqwAs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gvUCCTVAbZnKgy/RbLwgzCANL3dnTLzmvgVw/baSTCyhi4VWt
-	sG+AWkLpzlgKlFvJ74hPueSTcv3jAGXBMnI0riFY4L74CE8WA91fJ7wkYE4S2vfo84g=
-X-Gm-Gg: AZFdTZfzWVKbR1R8lZAFy/bUx9c3Oab5SYXRMhMG+LJuzN7XyWg7OY0a3Fltl3ggEau
-	kCvRCJxYl0P5iESTKfOMauIm9CWHq7qHlUnMDP98PkyvU8yADYvsDMhAzQ2fqk0DwBD2e3NSKrm
-	FCrfzt5XTtFUIVOzBTTNv2NMLSAQRisy7rznGWHI/Zm50kkmOrVqWjCp9RDXWs5qbPfrOMs6mDT
-	BNuO/hMYvI49aNmCPzZWtLD0Jh33NbD0HNxNuajJWq6cKxRNRKJ3fpyo2RKjMfoManRhLDQT/kH
-	I6yAgX8+2/eHKpf1Ul/XTbF382TA5klYRpTI9aKiwpQEpGY9caONEqex3V9iQbCGSqdxQHHWjoe
-	vENzd4jmGPLvkd+o/ER16WWguIga/iLspaTt+QCmrQSsxK4Fn26D9XWaXUbSwxVNhOdM9Xnewwj
-	n7pEMr6LSqBGXB76udsN+/hS8HbLkUz2LlwCu6jwFd0uqFa3SmhE+wDapT7FAB/8z+1gpdBzdg8
-	Iz+lp8uYHlCy+F22+7PdflQ/4KJ081hpkNdzQwndOK6mMSKOzqqiudn7hzzs5UzMRRCqwRmOW2U
-	8UXqqZ90oM4/6jtM2Fg3YbsH6B8sgb9n
-X-Received: by 2002:a05:600c:8b6b:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbba61a187mr167846235e9.7.1796043377682;
-        Mon, 30 Nov 2026 04:56:17 -0800 (PST)
+        bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=;
+        b=Z3ND6xJpLUGrxCFWwA/bQDHLqerzTG1qQYmNu3TZE9DyPhUFDOcivkmt8SVHRrVc1H
+         p0iZzACoH4L5s76yjwvtBk8kpu/ee10MFjL9oYgqYc2/3BHzW5v+qfdfTWbqKe/8KCnZ
+         ImToVk3804FSd3JYVpc9NVeVmKxEXKEcM+lq40nR9Fq/m/nNuB4v0zR3sDvciDozzJV2
+         nRdxI+GgixzryMvmybSstA/C0KKLup3XE2GO8I0YlyGgO3+0u9EstDwDgntYd9WR0ugQ
+         5jlm8go6NovkzM+AJAek7uhV0DzFJdQ+ia7c4aiQ5hKR9bc4z6E6JXbgpXbXSO+OhJat
+         1tVA==
+X-Forwarded-Encrypted: i=1; AL+hErHOhq/XdcpsPQszI8LXJCfLim+HBG7Zgj++deAc0Y+MtO7+7I2ibQ1Cyhnx779xe7HM3m33yq44SmX8xlo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+m7bebP+Ve74rcgljomTfjFMRK6/bllF28zxnNzgTjnxA+lXui
+	MRSAWvVOT1CCI28SJYP/vDXnGkhXMcVeWz3JnjpgWlAxcxhJH8yNoFUq0k6ODPGa1Gk=
+X-Gm-Gg: AZFdTZdREnHaK0weDKLo563R/+iUDV1PguyieVCti+cn+lWfMnltlCRvNdKLfESRUAT
+	UXf5DiWojl++x/u4luD7Lex24p+Fd9JvYRm2IHlnkQy/q+QOOeSDKvw4XUDkuK2BxJFcXIKBlEP
+	K7Ev+kr3JSE0GU/vSfvxQH4agDr3wZEQcZXD1j7IecYrd1usB3T18vDWTR9r7toVosxADpo7hfW
+	vFNecTckSfrsMYxmwmw7tBBS7Hrds42wQ+jAJYruy9vjqk/VzApgxvgiNUlXYLWV0CjWGu97YI8
+	yXpB5OQ0vDITiIc/6z4q7g9IX8DGTz/zAPXqKApt+UygoQCZhlZE3mAulwDXn5T8Act1Po+Hvka
+	qtxhSxi4EIvsjt9XR6RoYe0kMvmE95HI/2gPzgIRC8oBqTc8CWlRw+6gyV9UtO4+JaTT8iWvTQK
+	Jv6uxHt9jPaqEcPrfpB1aGx2Qg70CC2M4qTav8oPnM7z6qX9vKfHjdROXu08bYKz96KPSkTFsET
+	ZZ1b0PCG9OXj5z8upUMFmnSCMXk2ciSbxoXL/p9JzoGdNScikYQmSKULqN1vCR2GSgL3GLlckqi
+	hWcMdYlLU9mqVy7H4hgjMfWa0uyVY6n6
+X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr656669725e9.3.1796043378957;
+        Mon, 30 Nov 2026 04:56:18 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.16
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:17 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:18 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:27 +0000
-Subject: [PATCH v5 15/19] perf auxtrace: cs-etm: Capture wrapped snapshots
+Date: Mon, 30 Nov 2026 12:55:28 +0000
+Subject: [PATCH v5 16/19] perf test: Allow infinite named_thread loops
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-15-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-16-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -113,123 +113,64 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 
-find_snapshot() isn't implemented for Coresight, so when a wrap occurs
-we only save from offset 0 to current head, modulo buffer size, rather
-than capturing the whole buffer. Coresight drivers currently use a
-monotonic head pointer even in snapshot mode, which gives a lot more
-information for taking snapshots than a wrapped pointer. It means we
-don't need to search for data at the end of the buffer to guess if a
-wrap has occurred, and we can go back to saving partial buffers after a
-wrap by checking if the next size to take is less than the buffer
-size.
+The following test will want this to run forever, so add support by
+treating 0 loops as infinite.
 
-The drivers will always be able to generate a monotonic head because
-TRBE has a bytes written counter, so even if we stop generating an AUX
-record on every overflow, we can check if the counter indicated an
-overwrite and offset head by a whole buffer size if it wrapped. This
-forces userspace to read the whole buffer rather than between last and
-current head. ETR and other sinks use software double buffering, so can
-continue as they are.
+Convert i and named_threads_work to be unsigned to avoid undefined
+signed overflow behavior in infinite loop mode.
 
-Add auxtrace_record__monotonic_find_snapshot() and use it for Coresight.
-A monotonic head can't be auto-detected in the default find_snapshot()
-by checking if head > buffer size, because before the first wrap a
-monotonic head looks the same as a wrapped one. The search would then
-falsely detect a wrap when head is near the end of the buffer, and the
-wrapped pointer fixup moves 'old' and 'head' a whole buffer ahead of the
-driver's head. With a wrapped head that doesn't matter because only the
-offset within the buffer is used, but with a monotonic head the next
-snapshot would either save already saved data again or drop up to a
-buffer's worth of new data.
-
-Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/arch/arm/util/cs-etm.c                  |  1 +
- .../perf/tests/shell/coresight/raw_dump_stress.sh  |  5 -----
- tools/perf/util/auxtrace.c                         | 23 ++++++++++++++++++++++
- tools/perf/util/auxtrace.h                         |  4 ++++
- 4 files changed, 28 insertions(+), 5 deletions(-)
+ tools/perf/Documentation/perf-test.txt     | 2 +-
+ tools/perf/tests/workloads/named_threads.c | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util/cs-etm.c
-index 5e7d09b7170c..84a5d7392a5f 100644
---- a/tools/perf/arch/arm/util/cs-etm.c
-+++ b/tools/perf/arch/arm/util/cs-etm.c
-@@ -922,6 +922,7 @@ struct auxtrace_record *cs_etm_record_init(int *err)
- 	ptr->itr.info_fill		= cs_etm_info_fill;
- 	ptr->itr.snapshot_start		= cs_etm_snapshot_start;
- 	ptr->itr.snapshot_finish	= cs_etm_snapshot_finish;
-+	ptr->itr.find_snapshot		= auxtrace_record__monotonic_find_snapshot;
- 	ptr->itr.reference		= cs_etm_reference;
- 	ptr->itr.free			= cs_etm_recording_free;
- 	ptr->itr.read_finish		= auxtrace_record__read_finish;
-diff --git a/tools/perf/tests/shell/coresight/raw_dump_stress.sh b/tools/perf/tests/shell/coresight/raw_dump_stress.sh
-index bea70d825596..c9459ded4cbe 100755
---- a/tools/perf/tests/shell/coresight/raw_dump_stress.sh
-+++ b/tools/perf/tests/shell/coresight/raw_dump_stress.sh
-@@ -48,11 +48,6 @@ read -r size offset last_idx <<< "$(awk '
- # everything was dumped. Allow 48 bytes difference to cover 3 frames: current
- # frame length, a partial frame and a final empty one, all of which aren't
- # dumped.
--#
--# TODO: for a single snapshot, offset should always be zero. However, we
--# currently output AUX records in snapshot mode when we shouldn't, which
--# increments the offset. Allow for that until it's fixed so we can test raw
--# dumping.
- decode_size=$((1 + last_idx - offset))
- if [ "$decode_size" -gt "$((size - 48))" ] && [ "$decode_size" -le "$((size))" ]; then
- 	echo "PASS: AUXTRACE buffer length matches dumped packet index"
-diff --git a/tools/perf/util/auxtrace.c b/tools/perf/util/auxtrace.c
-index c7c30adc76d3..1a69a102db6c 100644
---- a/tools/perf/util/auxtrace.c
-+++ b/tools/perf/util/auxtrace.c
-@@ -751,6 +751,29 @@ int auxtrace_record__default_find_snapshot(struct auxtrace_record *itr, int idx,
- 	return 0;
- }
+diff --git a/tools/perf/Documentation/perf-test.txt b/tools/perf/Documentation/perf-test.txt
+index ca58f8d6298f..b5ad77873807 100644
+--- a/tools/perf/Documentation/perf-test.txt
++++ b/tools/perf/Documentation/perf-test.txt
+@@ -108,7 +108,7 @@ OPTIONS
+ 		nrloops: brstack, context_switch_loop
  
-+/*
-+ * auxtrace_record::find_snapshot() implementation for drivers that don't wrap
-+ * 'head' in snapshot mode, so it's already monotonic like in full trace mode.
-+ * No search is needed, only force a full buffer read if more than a buffer's
-+ * worth of data was written since the last read.
-+ */
-+int auxtrace_record__monotonic_find_snapshot(struct auxtrace_record *itr __maybe_unused,
-+					     int idx, struct auxtrace_mmap *mm,
-+					     unsigned char *data __maybe_unused,
-+					     u64 *head, u64 *old)
-+{
-+	pr_debug3("%s: mmap index %d old head 0x%"PRIx64" new head 0x%"PRIx64"\n",
-+		  __func__, idx, *old, *head);
-+
-+	if (*head - *old > mm->len) {
-+		*old = *head - mm->len;
-+		pr_debug3("%s: wrap-around detected, adjusted old head 0x%"PRIx64"\n",
-+			  __func__, *old);
-+	}
-+
-+	return 0;
-+}
-+
- int auxtrace_record__options(struct auxtrace_record *itr,
- 			     struct evlist *evlist,
- 			     struct record_opts *opts)
-diff --git a/tools/perf/util/auxtrace.h b/tools/perf/util/auxtrace.h
-index 9d86f8366ad7..980acb2dc687 100644
---- a/tools/perf/util/auxtrace.h
-+++ b/tools/perf/util/auxtrace.h
-@@ -607,6 +607,10 @@ int auxtrace_record__default_find_snapshot(struct auxtrace_record *itr, int idx,
- 					   struct auxtrace_mmap *mm,
- 					   unsigned char *data, u64 *head,
- 					   u64 *old);
-+int auxtrace_record__monotonic_find_snapshot(struct auxtrace_record *itr,
-+					     int idx, struct auxtrace_mmap *mm,
-+					     unsigned char *data, u64 *head,
-+					     u64 *old);
- void auxtrace_record__snapshot_fixup(struct auxtrace_mmap *mm, bool wrapped,
- 				     u64 *head, u64 *old);
- u64 auxtrace_record__reference(struct auxtrace_record *itr);
+ 	'named_threads' accepts the number of threads and the number of loops to
+-	do in each thread.
++	do in each thread. Use 0 for an infinite loop.
+ 
+ 	The datasym, landlock, deterministic and callchain workloads don't accept
+ 	any.
+diff --git a/tools/perf/tests/workloads/named_threads.c b/tools/perf/tests/workloads/named_threads.c
+index d051d41a3cfe..6672c2f77684 100644
+--- a/tools/perf/tests/workloads/named_threads.c
++++ b/tools/perf/tests/workloads/named_threads.c
+@@ -11,7 +11,7 @@
+ #define MAX_THREADS 25
+ 
+ static int iterations = 500;
+-int named_threads_work = 1234;
++unsigned int named_threads_work = 1234;
+ 
+ typedef void *(*thread_fn_t)(void *);
+ 
+@@ -19,7 +19,8 @@ typedef void *(*thread_fn_t)(void *);
+ noinline void *named_threads_thread##n(void *arg __maybe_unused)	\
+ {									\
+ 	pthread_setname_np(pthread_self(), "thread" #n);		\
+-	for (int i = 0; i < iterations; i++)				\
++	for (unsigned int i = 0;					\
++	     i < (unsigned int) iterations || iterations == 0; i++)	\
+ 		named_threads_work += 3;				\
+ 									\
+ 	return NULL;							\
+@@ -65,7 +66,7 @@ static thread_fn_t thread_fns[MAX_THREADS] = {
+ 
+ /*
+  * Creates argv[0] threads that run a unique function named "thread[x]" which performs
+- * a multiplication in a loop for argv[1] loops.
++ * a multiplication in a loop for argv[1] loops (use 0 for infinite loop).
+  */
+ static int named_threads(int argc, const char **argv)
+ {
 
 -- 
 2.43.0
