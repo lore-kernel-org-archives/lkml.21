@@ -1,58 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046578;
-	b=LmFLUZ2sQ4T1u/MehjcyK+oKVvDcyQ+8qdXLbrrlqSm8JXs6JaFp7Ck4T1yX1DtHryGF
-	 dMRzo1jG/CJQdVt0irZMHO1tjOjInijgEdnFqa55aZHU1s8gUMeRrOFS5v6RfX+gbahYP
-	 bawFAhLM75IWTlj5dLEbO94k0v4OBYCR2pBuV5bbyVL2xfrcCmp3mhExJyM9IhFmc93dl
-	 jkpjpT570xdwAawn8VtOKH8l75GzsZnxJFrAqfgMtDQb5RpEoR/hpkeFVxzxyspKtkBCw
-	 VxiG3gHXhRisZu6EUN5WIfQWp01tHRYu2Q5FBLda6t7FeFJeG908aaDaGVRYIefYqrg==
+	t=1796046608;
+	b=mmHcKUlcPrkmAlXhpSz9UAIF8RkZsKcqfPyeB9wRbZ3h56800Dq8wzSXilx318DEH4TQ
+	 0NgM30KMKahn8fenYFIMYxLjQKygiY3eiMiyNYD60uPUxN0y9LD6NkthcnXodjNMM8H3m
+	 /flwo4fymyZXNqol2HZUOjJPpnajHnkNQLxe5E5sW8+1mIHaDfAtRa/olAn8bInL/TvyP
+	 tARwDJnQOhqMozDwCPh3QvjWztd07j64TbpD2cMVuZJHoit4D57uM9spjr7Z4FSlfJDl7
+	 IwFa9o5aEtjJSdnQdGni+TTQ+GR3qZvKr43zhyot9exoe2uavlgESZ6nvB536mAtG3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046578;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=c7cYl/Y3Za+IvdWBwwXwMBVLmWtMcpz7MlpERp6nG1w=;
-	b=H+3a3Mjk2yza3/Z1OnKWr9w5wy5oOHGj6nP5THocubWJKapw26ajVHnpCYOHnPE6s7k4
-	 nr549j86BP9UFYF3/vo9nAKjxEicEUogi9Qq3zy6qTOD84n3IkartLdpzKspRmPcCpeDz
-	 k0ISdF4Dbmw0CoLB/ZcXTKLmzwxFnlolKVnocQmwcR8Mw+xF4dRb/83yt1UDjfYqab+yO
-	 R6iprx3gl5IZWqcRuHyn5bE9z3qWrQX9c2IoORsssknmtLZi5u1vsYnnB+rp+4iUTK2KF
-	 /3mAFYJs5enAcO5n9ldIkAuTr+vxnsi5adbruaV18fnnR0IRipXkz7VbYnbWZEBUl8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046608;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IrBXcgMtQZpwvGlGJA61YWwYw/GjYkP4DEyZJiXixRQ=;
+	b=NJht4n0t5W+ZPmiUhvbRBYVsyZTVo0yOk4+0Oh+PJ9bzhGCUF7Of+h+NPAut9h0A5fST
+	 m2MotHfLXH4ctRZ8AA2f9t3PMXVn5fBS1N9acrpVdQdtSZEYMAbKgL8BsisUk+FksxVXw
+	 QkMt7RUgXGunLJqxHyqvoi2NbJBBghYXMVYg4EGJhLOXS1NEEQWpyfUggmd8YbxMXd7mT
+	 rCZ2C+V0a8KfeKKTDppuHMImOkGFCwmUTOHY4fg5BUaC/APCEXd4P7u+YhZZn/I+Ahlhz
+	 fugfy64zIwSZHGrC6bAPPpMqOBLCtJvI8leL2lIkwIuQ0YUGrHWWvysX+IkzOB7nP0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="RMzqW/Uk";
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SI7g2W9T;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1385606A31C;
-	Mon, 30 Nov 2026 13:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1385606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C81D606A320;
+	Mon, 30 Nov 2026 13:50:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C81D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RMzqW/Uk
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=c7cYl/Y3Za+IvdWBwwXwMBVLmWtMcpz7MlpERp6nG1w=;
-	b=RMzqW/UkXa0QXbZbuBqE9l0/5NkaxxIyMcZxjld4/GSXdGNwxb+R7gsBsDiAbttzFALvnPaLD
-	rRwOBKHXbcgMDxaxoqCzDeYeC32Fh5g2Qnu9+tClj5tvr/pX2itm+fAJUTARkpv6+Mfbv5k0iET
-	wbB1m0YEnn0ILk08kb7gMfg=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jdQMj5KHgzpTN8;
-	Mon, 30 Nov 2026 21:48:17 +0800 (CST)
-Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4EE21203AB;
-	Mon, 30 Nov 2026 21:49:29 +0800 (CST)
-Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
- (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 21:49:28 +0800
-Message-ID: <467b9ef5-1fc3-4771-9895-363e815670c7@huawei.com>
-Date: Mon, 30 Nov 2026 21:49:28 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SI7g2W9T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796046609; x=1827582609;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IrBXcgMtQZpwvGlGJA61YWwYw/GjYkP4DEyZJiXixRQ=;
+  b=SI7g2W9Tt5Y4BD0BC7amIoLTFVqvy1uUQQcoY92LQ4vW147qQSTL/wp3
+   2OlwAgOsuPOQcFSkHfTEq3FbfEWbToJIeBRdbnDwf9BSxyW0iOL72iDFI
+   CA11eig3yDpaxJv1EMKtkLeRbVuZJCZIO1yTz/qYvviCB+twS0xukUHKG
+   gKg/7/E7ACRocpO2pOjz91JXm+mvBKXZtG8BSriJAhRsZpgTE2IwOXDeM
+   huHg919Ebj1vY2KsNFmL0rfFKtcRpCEWPNP5a1dXgpImRaeij0HopgVDl
+   gQN+K6tJyJmQ/Diqdl9QpjeMuCSWpPoHxRwsYazfDhtfz9oM5u48svtXU
+   w==;
+X-CSE-ConnectionGUID: 9JX7a2UjRcajTaOgcUKCaQ==
+X-CSE-MsgGUID: z+eSU2wfToirrkMKotICyg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4865311"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4865311"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:50:08 -0800
+X-CSE-ConnectionGUID: vnDSKvkuT5eOl/hLgVJ4sg==
+X-CSE-MsgGUID: jbLTForzScGjgTeNDWvzmg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12793757"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa005.jf.intel.com with ESMTP; 30 Nov 2026 05:50:06 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id EB87D99; Mon, 30 Nov 2026 14:50:04 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:50:04 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: aiyengar1990@gmail.com
+Cc: Badhri Jagan Sridharan <badhri@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Heiko Stuebner <heiko@sntech.de>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] usb: typec: fusb302: Toggle with the default Rp
+ current
+Message-ID: <aw1_DMDVso5FPSdd@black.igk.intel.com>
+References: <20261126-tcpm-attach-reboot-v3-0-1c97dfa5024a@gmail.com>
+ <20261126-tcpm-attach-reboot-v3-2-1c97dfa5024a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,111 +86,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] cpufreq: Allow global boost updates with inactive
- capable policies
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, <rafael@kernel.org>,
-	<viresh.kumar@linaro.org>
-CC: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<zhongqiu.han@oss.qualcomm.com>, <christian.loehle@arm.com>,
-	<ananthu.cv@oss.qualcomm.com>, <pierre.gondois@arm.com>,
-	<zhenglifeng1@huawei.com>, <zhanjie9@hisilicon.com>
-References: <20261130111348.363810-1-jiangtianfeng@linux.alibaba.com>
- <20261130111348.363810-2-jiangtianfeng@linux.alibaba.com>
-From: Pengjie Zhang <zhangpengjie2@huawei.com>
-In-Reply-To: <20261130111348.363810-2-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemr200004.china.huawei.com (7.202.195.241)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-tcpm-attach-reboot-v3-2-1c97dfa5024a@gmail.com>
 
-Hi Jiangtian,
+On Thu, Nov 26, 2026 at 09:19:22AM +0000, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> The FUSB302 does not detect some sinks while toggling with Rp 3.0A.
+> Toggle with the default current and set the requested one on attach.
+> 
+> Fixes: c034a43e72dd ("staging: typec: Fairchild FUSB302 Type-c chip driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Thanks for handling the offline case in v5.
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-With 5785772fe9e6 ("cpufreq: CPPC: Enable boost by default") [1] in
-linux-pm/linux-next, the global boost knob can start at 1 on a CPPC
-system where no registered policy supports boost. With the v5 core
-changes applied on top, writing 0 would still return -EINVAL and
-leave the knob at 1.
-
-I understand that 77cf053b041f deliberately made this an error.
-Since the global knob controls permission to boost, could we let
-userspace write either 0 or 1 and read that value back even when
-no policy supports boost? A successful write of 0 must leave boost
-disabled on every active policy that supports it.
-
-[1] 
-https://lore.kernel.org/all/20261118013558.3075038-1-zhangpengjie2@huawei.com/
-
-Thanks,
-Pengjie
-
-On 11/30/2026 7:13 PM, Jiangtian Feng wrote:
-> Global boost is a permission to use boost, not a statement that boost is
-> currently active on every policy. A boost-capable policy can be inactive or
-> offline when the global knob is written. Rejecting the write in that case
-> loses the requested global setting and makes the policy list state affect
-> the result in a way that is not useful to userspace.
->
-> Track boost support across all registered policies under cpus_read_lock,
-> but continue to call policy_set_boost() only for active, boost-capable
-> policies. An inactive boost-capable policy therefore no longer makes the
-> global write fail, and the requested setting can be applied when it becomes
-> active again.
->
-> Preserve the -EOPNOTSUPP result when no registered policy supports boost,
-> as introduced by 77cf053b041f, and leave all real policy_set_boost()
-> failures unchanged.
->
-> Link: https://lore.kernel.org/all/744b868b-55af-4a12-86a8-f4fd5d132e6a@huawei.com/
-> Link: https://lore.kernel.org/all/wnnfdvp3r3bg5wztazoijei2uji5xypl4b4wlvlxuwxaizu6g7@2xxyrk7kdxhf/
->
-> Qoder, an AI coding assistant, helped analyze the 77cf history, review the
-> policy-list locking/lifetime and draft this change and description. The
-> policy state matrix and hardware/hotplug behavior remain subject to final
-> review and validation.
->
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 > ---
->   drivers/cpufreq/cpufreq.c | 13 ++++++++++---
->   1 file changed, 10 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 4332cb114070..f83fc6e40fbe 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2887,7 +2887,8 @@ static int cpufreq_boost_trigger_state(int state)
->   	struct cpufreq_policy *policy;
->   	unsigned long flags;
->   	bool boost_enabled;
-> -	int ret = -EOPNOTSUPP;
-> +	bool any_boost_supported = false;
-> +	int ret = 0;
->   
->   	guard(mutex)(&cpufreq_boost_mutex);
->   
-> @@ -2902,8 +2903,11 @@ static int cpufreq_boost_trigger_state(int state)
->   	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
->   
->   	cpus_read_lock();
-> -	for_each_active_policy(policy) {
-> -		if (!policy->boost_supported)
-> +	/* Track capability across inactive policies, but only update active ones. */
-> +	for_each_policy(policy) {
-> +		if (policy->boost_supported)
-> +			any_boost_supported = true;
-> +		if (policy_is_inactive(policy) || !policy->boost_supported)
->   			continue;
->   
->   		guard(cpufreq_policy_write)(policy);
-> @@ -2913,6 +2917,9 @@ static int cpufreq_boost_trigger_state(int state)
->   			break;
->   	}
->   
-> +	if (!any_boost_supported)
-> +		ret = -EOPNOTSUPP;
-> +
->   	cpus_read_unlock();
->   
->   	if (likely(!ret))
+>  drivers/usb/typec/tcpm/fusb302.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/fusb302.c b/drivers/usb/typec/tcpm/fusb302.c
+> index 83bd287dadc7..64d02cc0ecae 100644
+> --- a/drivers/usb/typec/tcpm/fusb302.c
+> +++ b/drivers/usb/typec/tcpm/fusb302.c
+> @@ -97,6 +97,7 @@ struct fusb302_chip {
+>  	/* chip status */
+>  	enum toggling_mode toggling_mode;
+>  	enum src_current_status src_current_status;
+> +	enum src_current_status toggling_src_current;
+>  	bool intr_togdone;
+>  	bool intr_bc_lvl;
+>  	bool intr_comp_chng;
+> @@ -942,10 +943,11 @@ static int tcpm_start_toggling(struct tcpc_dev *dev,
+>  	}
+>  
+>  	mutex_lock(&chip->lock);
+> -	ret = fusb302_set_src_current(chip, cc_src_current[cc]);
+> +	chip->toggling_src_current = cc_src_current[cc];
+> +	ret = fusb302_set_src_current(chip, SRC_CURRENT_DEFAULT);
+>  	if (ret < 0) {
+>  		fusb302_log(chip, "unable to set src current %s, ret=%d",
+> -			    typec_cc_status_name[cc], ret);
+> +			    typec_cc_status_name[TYPEC_CC_RP_DEF], ret);
+>  		goto done;
+>  	}
+>  	ret = fusb302_set_toggling(chip, mode);
+> @@ -1357,6 +1359,12 @@ static int fusb302_handle_togdone_src(struct fusb302_chip *chip,
+>  			    typec_cc_status_name[cc2]);
+>  		return fusb302_set_toggling(chip, toggling_mode);
+>  	}
+> +	ret = fusb302_set_src_current(chip, chip->toggling_src_current);
+> +	if (ret < 0) {
+> +		fusb302_log(chip, "cannot set src current, ret=%d", ret);
+> +		return ret;
+> +	}
+> +	rd_mda = rd_mda_value[chip->src_current_status];
+>  	/* set polarity and pull_up, pull_down */
+>  	ret = fusb302_set_cc_polarity_and_pull(chip, cc_polarity, true, false);
+>  	if (ret < 0) {
+> 
+> -- 
+> 2.55.0
+> 
+> 
+
+-- 
+heikki
