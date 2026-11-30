@@ -1,133 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796077794;
-	b=FlADU1CMMS6f/4WFlGruuSxWc/lVvfyi112ygP+xGHrF2CGxde31GrKVMK06s0a5rlyT
-	 MGkC4wMRdUluHUuxZPYPKRtiEBjvcVC0d1OJ4BzM9dXDz3LF3L5+RIYCjE+S7bvgquKb5
-	 Ejdhd2zSJ5MhVe+0RghJLnDymvODpjqqs+I8uuj6uNw3v3phQ6j/Pq8giBxpsdaC08nTP
-	 wlYWC3kLPd+CWq9y22Vjox6hLySwhlML6Yz5o8Wy949go0BNP0kKHn1eJkogC6onSAK1x
-	 hQStt0ArJ5HK3xWdLDkUDBsW1ag6elcnhOVcEfX93YW633HwmA7zwzLIcYpAC2DV2Sw==
+	t=1796077961;
+	b=RNP800rxwaGheJFrttklM0q495MoMvmapmsLUEJay2jg9W3GIiwKGC4BkiQ3oAbRxJbR
+	 Xlm1t0tyRgvVKw5w60zXVmX/scsm4oUOsNBKihudNZlMV+gfsQmMpr1Vpg6+dBVcmS7z/
+	 84jYRu9jmb5eKbfCn42jENkOOXsFVuuVbbas2ZhAnok8tHJHusJIkcXJo38cH4sDe459H
+	 cLr4gKSDLTBuqgBi/KLQH1NrT8jgd6Il8Sq8AEAS28HzfzHf0Vi5WC6oBXICuKeo4LWeW
+	 PrBya2/YMyQ1TSC1Lwko9b6n0bq2LRLRn8pKATdYoaSWFl1GePtS6jR7pN7Da4/Ujlw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077794;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077961;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=g14k9urF06Nmkun5sbNKEhquinB+5/pNrAhi8AmoIFM=;
-	b=k+/f7aCuXlVJocZMaA+WNkLBO6tt53bJazqE1b9XP9PBEjnWYp36OL/ufocffWVx6IzU
-	 R5mNf9K13yUyQ8/1uQBsJpyzDV9KGTaXuuNCXtINeqmNwUTCujmloeNmmLHkArhKBhi/J
-	 3gKJ8lK2fyEAiVj6JDi/oSu7d3NXqF9546hmUKXKPQ9z8xr87sNzmonoim0aXENxyyeRm
-	 qPL1HkMoZ5Ojtl1m523NiKSZ9y2p0nK3gLoI2avqyImcjkQe8sXijDRR2Qs6pwI055RHf
-	 LvYtKOoHJL1rUXN/DmZNZ+SuE4Cg8HoLvzyRZzhYMHrFizwwNtJbQwtLdlDJq/9T8WA==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jeMPh0Ok1O0YSyiT02ilTg2gem44bpYBi6U8PQOX2rs=;
+	b=E5P23LVI75R/+1oTFCDg+xP26RRWK0w3121AmEIWPy3YsF0rJoAacJkux0DsW0+VOGmb
+	 wHpzIFWa6+/hmT7MNoh1hjZnPhjfWFgrHhNCqdzHUm5Xp+tPPjDq7nUnQzoHyqBw/RNse
+	 n1qQeYL8qHXnPWfmj13pGpHF9QAPY/416D9Y82oluJlxaGi8qnuuEb6JRMwOGYSeoiado
+	 noDqYSd3jcLANlA35bRvMrJ+px3OdkscnlTBmyGobf0EHaCQg1yfZSpGMlL0NGtU1RqV3
+	 fNpilry++bDbTm+HN/qHL6nhsv/1+Ry83ETsq1NkfEOKhR42WIErZQQVyu6Zs/7tJVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=haut3a25;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Qpzq6Y7W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013032.outbound.protection.outlook.com [40.93.196.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D065E606A336;
-	Mon, 30 Nov 2026 22:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D065E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C86606A31A;
+	Mon, 30 Nov 2026 22:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C86606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=haut3a25
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796077794; x=1827613794;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=g14k9urF06Nmkun5sbNKEhquinB+5/pNrAhi8AmoIFM=;
-  b=haut3a25QN2taNyt4Fz1hXKy+A/QPshThuTsHZqQqDQSQjSstPGeurYJ
-   6SlvDryszcxid4MaWGowFqonRydPk90ra9dDxtAKWGCrmdQsM3MPdv/Nv
-   0uiavrc+g3Cp+stqgm1Mlc2fMia7pjVeKbQKL33M7rPntHHsHAYqy8Lqy
-   edtiqP/v0a52SKliHAS6F7VNehn9UQtKNkWRtpUIPmT1EhGm6nbSoTFsB
-   +8u0afCEmqpuDi3dwBwsjL1Yp69GrFwSem95dMsbk2v2K28LdfpZnVCxS
-   SDt/k5Ve7NwFBoVexkUsTLwwxPsMqIiyTercFXDyDHXxt7E4bvd2ff3u9
-   Q==;
-X-CSE-ConnectionGUID: gRk4Ee0fRjWyDEjcpmj+lA==
-X-CSE-MsgGUID: 0NCKaQSqSUytzvNPuAA8+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4932177"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4932177"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:29:53 -0800
-X-CSE-ConnectionGUID: SmvDqzT1QIydWAMv5RBUXg==
-X-CSE-MsgGUID: h7Eh3KjqRKGTkFM4/6BGDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13351952"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:29:53 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:29:52 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 14:29:52 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.19) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:29:52 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Qpzq6Y7W
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nbYbSF/46ij/MgtZQCY5WpmoD1Z7GE3HVVIrNxbSCiLXA5IBkJE8pvzxzXcGO0jHN2eG/rvfGYeUIgSO6Pu1HdnOB11EaseFiamRVi2IicB6zRzaAgrbXo+b9Io+YcA7043voKFuj8yQKE14HGgcsMNfcL9UHT7yzDwX4FSHLY3rv0+xc8TLU67CUfjmdPP+2CCzzoeygTgf+Tr+5hHLn6JNhbObsUl2Fpnj94PhxAu/GBjEb6OTiPc/uhxQ1JkK3pzkALKdLTq9rhwf8oMJTBRxhMwJnIYW6jpoVYomWArovdYyrywNRI2eWgc83ogNwqkdxs80y1s7Qy3aoEeYWw==
+ b=mEX4rPd3+PhC5a2/bxJ3BTlghnF3UGL41t7tVjDjbvZ+mPQn01zzr4KL05QQ36xZBGe+efqBdGpEEes0AG2fuIXqKgQ0YDNPGqBtjTYtOIP3CBw95TG1s4SYClwoBkG1/NyXesFKtBmWGMR6Zkjo0vCNkTlRs1h/eH+OvXO9KwknvE7Uzk4fOzISEnFyDwwbLql2eD1ejtQYv/hG8TBXdX++2dgCPGqE4u+d/QtJpc23aRHJ79QV0ZK383b4+IYG7+CTxPmRIpL+fi78srul1gfa8Y5xNLK62606V7Fv0QFsqT+NTonJvRkmJdz+XAaDH/Z1JKqaKM/YM27j390paw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=g14k9urF06Nmkun5sbNKEhquinB+5/pNrAhi8AmoIFM=;
- b=J40iiL0xbWpx2dNkNPLgcTcvSOsutuEetzFuBhGKRnSfKDkWeZbLA88DY1soQHo/SMrhw98bCClfXr/e25N1Rf0ldV/gUokkbw5g3ZxUu8NpfpaEL2Py5QICvUCQQOMiMqpbDtaoJRqeHrUaYqPT5sC35xTAbddHndmtqog28j3gVadDDNrb+YL928z6kZm6cioeqLWcn7WCZ9k3hc7QK0EnwJHU8h0/Q0//WtJOi3elo+STGKIJ2SlmIiKOi5E3ZGFYTNrZYlzeMc6Tn/NfoAH6OdeDZPAInY3BtisasUo9Q1l9+veXuzmFFhIBfB7HMh7asBH+8E0Oo5p2zGmG3Q==
+ bh=jeMPh0Ok1O0YSyiT02ilTg2gem44bpYBi6U8PQOX2rs=;
+ b=FJYOmDMPZMbDQeXbAexn+7pdyam4E5MsYdUoamvIfKy2Scfj+87dfJcktLAZUhfFChQgDRPm+06vX4noLod4G807JZSP6QJiWEXAVKpOlcUBGxDkQVR6/OsqNzcDyMHcXn1SEn6oY+NuWVBjkd4EJu18fVXwllFK1XCenp2GapWXvTQ37vlqYZbQ5ivnm0uO3I8IX/XLXGpbdjNE3a8rIxiBkXS/oAKeGnsVJ7FcaKuMVm/6+FwOWpT7xkF9YpzWCJYF2le4Jk8PCtM2VZ8uFZgkTGs+H9qPRNukalnvtwOAyejYNzrkLyCCaw22eYfcxNPCBup2vhXJf2Hu+Pyw9A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jeMPh0Ok1O0YSyiT02ilTg2gem44bpYBi6U8PQOX2rs=;
+ b=Qpzq6Y7W7VCNeBLncQ291laFUsPE6dllEhhogADy9wDEk0CHQnXrVFOJTfbUTwhjBh51HPCmXw1pHA0i+bT9yjYiUZvY1GhdO5YzFh5D0OJJmY4dUM+HgwL1CKJvnQM9cYqLmzg2hnralpJoufJ40j16JBWwQgIEMlXvibPWY98=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by PH7PR11MB7550.namprd11.prod.outlook.com (2603:10b6:510:27d::21) with
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com (2603:10b6:510:2ed::9)
+ by DS5PPF8B1E59479.namprd12.prod.outlook.com (2603:10b6:f:fc00::659) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 22:29:49 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 22:29:48 +0000
-Date: Mon, 30 Nov 2026 14:29:38 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Anisa Su <anisa.su887@gmail.com>
-CC: <linux-cxl@vger.kernel.org>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Dave Jiang <dave.jiang@intel.com>, "Jonathan
- Cameron" <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny
-	<iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, Fan Ni
-	<nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>, Benjamin Cheatham
-	<benjamin.cheatham@amd.com>, Gregory Price <gourry@gourry.net>, Richard Cheng
-	<icheng@nvidia.com>, Anisa Su <anisa.su@samsung.com>
-Subject: Re: [PATCH v1 13/14] cxl/mem: Trace Dynamic capacity Event Record
-Message-ID: <aw340jP4CUdEWisT@aschofie-mobl2.lan>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-14-anisa.su@samsung.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261104230445.66625-14-anisa.su@samsung.com>
-X-ClientProxiedBy: MW4PR03CA0168.namprd03.prod.outlook.com
- (2603:10b6:303:8d::23) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+ 2026 22:32:38 +0000
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc]) by PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc%7]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 22:32:37 +0000
+Message-ID: <8f0b88fc-02ab-4af8-9087-0b6d1e590225@amd.com>
+Date: Mon, 30 Nov 2026 16:32:35 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/10] platform: dell: Move out of x86 and support Dell
+ XPS 16 Creator Edition
+Content-Language: en-US
+To: Brian Mak <bmak@nvidia.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
+ Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
+ Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+ Armin Wolf <W_Armin@gmx.de>, Prasanth Ksr <prasanth.ksr@dell.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261123230905.13899-1-bmak@nvidia.com>
+ <efd2b44c-9503-4b48-835c-75364069fa48@amd.com>
+ <7a2e98b4-cee3-48eb-a885-d70f2eae2a41@nvidia.com>
+ <1d9bca11-0f0a-42a0-bcd7-fc912c6e0444@amd.com>
+ <692be2f7-634f-46cf-845f-40beea1fa07e@nvidia.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
+In-Reply-To: <692be2f7-634f-46cf-845f-40beea1fa07e@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SA1PR04CA0004.namprd04.prod.outlook.com
+ (2603:10b6:806:2ce::9) To PH7PR12MB9174.namprd12.prod.outlook.com
+ (2603:10b6:510:2ed::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,216 +112,105 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|PH7PR11MB7550:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7b0305bb-e725-4ec7-d8f3-08df4f317127
+X-MS-TrafficTypeDiagnostic: PH7PR12MB9174:EE_|DS5PPF8B1E59479:EE_
+X-MS-Office365-Filtering-Correlation-Id: cef89be3-62b5-4c85-f58d-08df4f31d61c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|4143699003|6133799003|18002099003|22082099003|3023799007|11063799006|56012099006|10067099003|261022113327099003|261022075727099003|261026121527099003|261028144727099003|261022105027099003|261022115727099003|261026140227099003|261026135527099003|261026130827099003|261021121427099003|261021133027099003|261102123227099003|261021130227099003|261009223027099003|261021123027099003|261021135927099003;
-X-Microsoft-Antispam-Message-Info: QR34f/z186SQuH4KPXt8BjZt+vN4ZhAr8PJxL7yF8eJYKcOKh15pSFbwnXKtGMH2Bc5lr/h+TZABMwJ21BJriiywWoZQOcj58rHrrHJ8xQ6wwEZ18GcMpSSBaOq4SqFU1vZ9nvbDuPiflAiUjXWzDntmm/dy0BL0IpsOjhshC7PklmERgJhOgEb5yTWjZ7BgObRBJ6YNb8fsOnawvtBGFajZOLzmtEeLWfiey7aGieADKTv4IA6sd0zhSOtHhvoCno9WkCplTHE/NxGlHZ+T2NCpCbjzHB6QClPt5OxyzN0XgddW3f8KmVgvqlb/r5reA+AsCbLYymyo/Q3n03m/Zb2CWnZ70a5UPVyO2rXKzHNljBNE6D7jhrWyenTn46jZrbo09chCGO1eDRBHjYgS8HemChaRqFpyfw8waBL+sohF0B4K+wfRGKYz8ZkD7kaVc012UEKd3wpbka4KC0Xy7uLMpCxisXzCVPpyiwg9t/fNuD4wfe5z0YNaaOMmMDd2o2GHPemLp6nc5g2t90cqsd/WVFcUrLLgHaqcebY002W413JBkw/TbGyyHP7nqGZMFKlP8g8bWjaGnT6/JHg7Vp7OG2j3yQd1LROhIMffk4UYFWxPxhLJDOsIXq6bhZZubszldyY7OzQ0z9O9NaYYnKqmMaWm1phkNU2w9uz/RhU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(11063799006)(56012099006)(10067099003)(261022113327099003)(261022075727099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022115727099003)(261026140227099003)(261026135527099003)(261026130827099003)(261021121427099003)(261021133027099003)(261102123227099003)(261021130227099003)(261009223027099003)(261021123027099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|4143699003|6133799003|18002099003|22082099003|11063799006|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	yUX4rvpsfgqt1OuudZyArN3WXxHt92e+p+eUyC476ezoy6F8K3FDFinljTad0dR/2+f7+PWADVIE8NiTLFeMWVgamKMxKf2XsU/mdlVgLvHi00X++hz8Y7ZnAzb8CKQIf7sk60cLcGbzWuRGkeXQWTCUOZKOFRkjZXSXHZxXWxM1lY5waP38QsoNCuCZw6F4SQR2fBPtYHwQu0LOu5P6cYgu50S+K56gTpzeBsD511oVvcuecY9tIoLZYlba+/AZtEkPXpwMHSASM+jVrhb3chJVHtDX8U8fF7xnApSUSsmmib1kxuATjkMMiRPL1FJ4HIfY3RC1Osb2YySElV1jav2eNyMPyiI+I6VIISyL42gAV6JJ2PPC/IjP+alwMo4JefgsgtvUYU5i/250350GBtIYvL2Re7bXuZsbyRJ9g06ygzMSFlMzgkeqNP4DZRA97CEAHAAd/l5C/tNCCqI7r7jbyEZ1z8qwfBC5CMeMWcCFyZwa58Hp5XxHDO93Tny89+adDSzrNjWuYjZwZ9BlCG0FEiZ8JpS+9S85AKSQTnxoYgQJjn5gRv+wNuMiFbzcLu/BB0gbFzKxfKMMiXbXxOwzeBQtaJsVHaO0tFN43aply6Q9S6vja2iclz+EUibL7n9PqyhD6K12jnD3Se9BxWM7Pdew3uB6tVmKfBgRnj0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB9174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(4143699003)(6133799003)(18002099003)(22082099003)(11063799006)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KzemhcbskU9lWbXnCvPmkDyKlJO4ErGUsN+SLvuZQ6vKNttNEc8qOIPF2Uk1?=
- =?us-ascii?Q?pKoIb7XDJD702AnRrmmENyPwZdxFC8XGiaBn6i/G1pec/VuYAZD0rYn2c1rO?=
- =?us-ascii?Q?lkVRYz47PYfoALrXRQTusxIXCJYxyUqi8UMEbc3KQXxMNNapXGZD4lkXjJFN?=
- =?us-ascii?Q?9pZ7aFWlM5sstQrO4nGX4TK92ijKxlwCUU3vHE/UL61Awvi97pJMjIhLvuLd?=
- =?us-ascii?Q?momLsuVCf7pUGvXCaDiDzXNZL/Tl7vEMoPKtbpkQ6Cn/fKsvdP9tXbmkkpsP?=
- =?us-ascii?Q?D+V83cDJgyDs9F4n4wUTsNhHuMXuycSunmGX5WiHer9hGDnw9EeAPCETaGBt?=
- =?us-ascii?Q?hNccOsEwYDOmlC2Qy0Nn6DO6GnZrKcY8CPrjvCA4NEUl5mEcVyLBla5sm4o3?=
- =?us-ascii?Q?FFVLr/8GhlXRyIxkh6t7Aru7vaMbsj+8JWBwAPGOX7nR6STZo29iARddaStc?=
- =?us-ascii?Q?546uHURA7oLpn84UQRkg1mClU2jGm98tMUhb131KI6HbpZzHCDaYChJM7IRD?=
- =?us-ascii?Q?tEfLxKZaXnjc6vnIvEjMI8VTNeCdVVJRlqChz3mIn357p5ZIzO7aPpWnS7j+?=
- =?us-ascii?Q?mQcQiPAGrRvy9WKV2xFbu1fryLctWZnWMMptCWeedHcQNzkZ8tr2oH8PV/1e?=
- =?us-ascii?Q?Urs6QWJrXTmCBEnZdFoXLmUWDfdAgvOQlAYH79jvGjHDnAspthX008uGPGaf?=
- =?us-ascii?Q?5AiXeJtQMJuGgPeIfMd0VIUdNv9EC9iwA4e2hPTDJ4VZsRY6R3fNSW7RP+jK?=
- =?us-ascii?Q?2UV6PzpVD2SmD/rhdtl9ylETXHEklI5UdQyeVU/bHuvxVMEF9jH2LInV51Do?=
- =?us-ascii?Q?XW19I/Bqh5lz0SMzOa/ldtrZaJCZjUiy276T9kZjcWjprFCkGAUPJK2QO808?=
- =?us-ascii?Q?UrpwTaAl504LiIT4XJLGo5CpPK4oeJ0ia99JYoKVz7INWx6wx6xOsFyffoOB?=
- =?us-ascii?Q?urXvIqxJx8EU639hY8Bo0jJA2pZ7pETgC+zRGW3JqBWZeAh+/C15JTaDwhjY?=
- =?us-ascii?Q?LAExwoK3ub9hD1qYCaFwAdfYG+3GOMi0UQ15nloLou8E0qkioZgDl9uy5V3S?=
- =?us-ascii?Q?oIBa0rWywcA49oJ633EnAJmKQPza9FX64KqNobzbp8hrwKHAv53m1QYAlchT?=
- =?us-ascii?Q?WaslfqvUroEvAbc9GedFd72IEBqekThYlrtsVXF+4q9/KLjdMytBoXeTLKSA?=
- =?us-ascii?Q?2gM97+Q+iE3EUA7g0tCOvvmF/MSbtp6oJNzvdupUjc1+pizzYWixsY9s5jwT?=
- =?us-ascii?Q?5eMu8yTqhajUbjzm2nc7xPmLFryctSj+xin59ON16oOAsgiS/+nvU1KVQeC8?=
- =?us-ascii?Q?n3BVAJq42H6xYbe5QL4xoT6Bv7rHSd1Yt/7+SlK6kHI8cyTroAxEDzg1NCZc?=
- =?us-ascii?Q?8IWKm82qMDi3NPEkfLcjcK5w+hKjB89pshP3VxpzWZvEY7WI7As0s2kdfsyy?=
- =?us-ascii?Q?VtGvmccsKYkgYx5PNV/F3tfvgnm5ZthkhS6VVsGdbmbfCfoTOpwJi98YRPGb?=
- =?us-ascii?Q?l7JTK0wzKtIa48XZLXk3YLNC3AU0qjLHcU3SYgBR3N4Hbi+EXgzPS1bmjl7j?=
- =?us-ascii?Q?Z6+olgUrQrVaodg8SNotzWjrPGkmhZKm9vkJWHobnSYaCN8gJw6ld/38gPvw?=
- =?us-ascii?Q?oaI9jRNa7wpmJay4fcvJwOPc2A7LgriWnHTWTd0DuXUGgjCu9o8E0ll4ZtGq?=
- =?us-ascii?Q?p1nKhPJqz7Cv017+0FTN3lUVw+gAnLbwV4gfpgPq/XpYArJwV7uQ9f0LyJ1z?=
- =?us-ascii?Q?qcHRTgEVUDrvnhXHMFuqpMdP2+epVvU=3D?=
-X-Exchange-RoutingPolicyChecked: Yw+CTebfSBNHFbOImZ9RA4QTDqkVqBThavENfZag3HjMswKKOUoDxWfmotn8XIfQXNUmeokhCOcDW96z8hDo91cKS+co+d/1JmqCAre7UU65hyKuleaZo6saDlgcOZoN1fM1tXOMWtg+byVDQDNMfw/DZAxyCgDbEpk82uI1P9fTqsuLUNM3JvHt1XVO2EB6mfQozy8xlhvcPBq24/LfANfGvNMeJnWFM62gePQ1e5N86cZTr/AzyuXPpArZBL6g5Rr8eNlIGEkI325i0DzYh+wYyH2PF4sNwmdGLs/uxLDzisNLz8XFoIBq1dndYaqvNnU6+y3Ogk3Dnqh26uj07Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7b0305bb-e725-4ec7-d8f3-08df4f317127
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?UlB6TWcvNTVHdXkrZWtSelpvT3lNbHc3TmExSGhNeTlTOVd1KzdMb09FVkVO?=
+ =?utf-8?B?SDljcm4rMjNmaDBha0NGSEI0d0JqeTFGOXZiUHhNKzFuNUcrU0Z4VmRFVEJw?=
+ =?utf-8?B?V1FjUG9mUVUwU0NIaDlwNExVZlJDbDF0aG9YTHpWT2dWeGhQYzJtNllSakFz?=
+ =?utf-8?B?WDdURWtkRVNrMCtqeC9jSWI5YVlxdXpZVlV3V2lwZFJtaUFIaFJnRWZHd1VC?=
+ =?utf-8?B?aTZZSHpxOEd5OFdFcTFud05oeHU0dE5JclNYYzEwVUFHd1FScjNmalNKdVJt?=
+ =?utf-8?B?UFUvaEsyZWNxK05DYisxWkJ2MTd1MFVDNTdSaDU4UDVSU1pmQ3B1MGpZWGMy?=
+ =?utf-8?B?RFoyamNMUnpWSjdMeUtGbGlrVENDM2JYS2NaMmdPV1IxNTM5TlZHKzJBalZO?=
+ =?utf-8?B?bVlneHhQdVB4bHdZT041SVF1OGZYZU1DQ1JoOE1GellSeDZPRVY0Y3EyUXht?=
+ =?utf-8?B?eVdnazErcEh3RXNTU2wxaU9kK3RSRTJyeThKK1NLZ2IyRzhEZ091SzRhWkRN?=
+ =?utf-8?B?S3VxUWpXT3c4dFE3bHF6dTRGbnQ5dmJwcGcyaG1rSXpBTkxaNWg1QmVMVk1F?=
+ =?utf-8?B?NU42S2JuendqY2FvUHo0VVhra2x3dDRRakExa1NKRUNSc1hmKzNYK3ZwRmZn?=
+ =?utf-8?B?cTBVLzIxMkRXOGpzekNCQ1l3NmtheXNqeVMzOVdSWlhObDE1bXdlbXcxdTl3?=
+ =?utf-8?B?cWJvUkxnU3Y5QUlNOUtEMzNuYlh4NWNiTm16Rm1hZHN2VHNad2VINXA2WGtz?=
+ =?utf-8?B?TEdic29KaFNFZnoxZFhzWVI0Uy9QL1dhNUpJWnp6ZHltMFZreUJ6VjdaTFhJ?=
+ =?utf-8?B?SllaYlFvOXIrdDY4RnBZUEV0cHRvR3ArckQ2d0krazg1MWpkNVV4MFJkRDF2?=
+ =?utf-8?B?cWt2S1V0UW5EZTVMYkdoL2c1NytMUFQ2OGRVQW5pUGorUTMyb2lrV2g5OVgy?=
+ =?utf-8?B?VXdwSFJPdjhiK05sSWIvVmRuMkY2VVRzMi9YaHJ5NFNoRzU2WEc4TFRTR09Q?=
+ =?utf-8?B?YXNMUFhpMEZyUlRUNW82d3NoWDlvQzh1L280YTNnSkRlVzZic1hySmFWTkZF?=
+ =?utf-8?B?QzZxS29BVnpwZTlSWE9pRktKSXF1Zlk2NElna3I1OEZub2hYY2hwbGozM2F2?=
+ =?utf-8?B?UCtPOFNMdHhTUG1tQTFtM2pRNGN1bSswbEE2WHgvZXB6ams1VFBpWm1rOFRy?=
+ =?utf-8?B?UUc4OXA3cEJySjhIL0VTbitYSzlBbXJPQ1ZMamF5QnZGZlA1YjFYUUl2TURP?=
+ =?utf-8?B?cWg2UFByY3E2WGtYOVdsdWludnVPRUhsdldOdVFyNWtoaDFIUUJlNVNldXpi?=
+ =?utf-8?B?RHUzenVFWitFU1hESWdLU3JuajZvM1FpM1JxeWRvS2hGK1c5c3ZCcURUM2JC?=
+ =?utf-8?B?eHBpU25uWXEyOWxML1Nwdk5tMVFDOXdtaERjOUFHMUE0MDJNRG41cTZybytu?=
+ =?utf-8?B?RVB0Yys0NzRlcjFEZDRIOUhqd3U1UWMvOGlBWlN5U0xKOHpmOGhtUmJ1Q0dh?=
+ =?utf-8?B?UENJazRzdS9jR0ZxcTExUHVwRUNDZEVWYSs0dDFUdkNqK1kxVnBFdUxLUnFB?=
+ =?utf-8?B?cVpJTGFDRUJ6a2FXc2ltblVWZ3FtOFVYUENZSlRXMVlWQU5rcGdLM1A5OU1U?=
+ =?utf-8?B?RGJUNGk3M3ZmdTRsTTdHcUJuOWZRNjhqcnppZEF3bmlYVkZzbzNMblRKRjdD?=
+ =?utf-8?B?ZFE2WVAvN1IyU01CV0JQVGhtNXZPRm1CODBkb01EY1ZiTGdISlRIR3BXM3RF?=
+ =?utf-8?B?Mk9tbmJibzZUSE9SUXFzU29EOEF4dm9sTDYwUUMwQTIra09KVmR0dXFEeE5W?=
+ =?utf-8?B?cHlVZTNMbXhIaHFlY1drYnJObTd0bStFUllYVHcrY1JwRnpMR1RDa2dYTEc5?=
+ =?utf-8?B?Z2hVazcybG9zMWtiTFluaXhmdnlSc2ErQVdoc3B0a213MTBMZmYwMkJiS2tV?=
+ =?utf-8?B?TXVDQ2ZsNTdKOUoyTmIzNEplMFUyWFJNOVBXNFo5aGQ4dEdYTVlEOS85dkla?=
+ =?utf-8?B?U21iQnJCUzFOdldiNzNaVkIvdEpORklKUDlXcXpncnpaWExZZkR4anA5eG9y?=
+ =?utf-8?B?QUZqYWl2V0JER2JCZXNuNGFtcHhHQ0gvQ1BFb0RPd2FwUTZZNW44aWtQTmtu?=
+ =?utf-8?B?elhwNkdsS2JTdWl6bkNoRU5lZm1kNzB3YTk0Y2dHZXA4ZCtyVlVuRmhSd1RV?=
+ =?utf-8?B?YlQ3SzVBVHNGNjNXL0czcXRZTG9MWTZKL05GYWZuODU5Ny9WNHRMaUJiN2FW?=
+ =?utf-8?B?KzVKK3doWGEySkxhOXVOS1g1c295YVNqMmxONjRaVWpkU0k1K3hoczNDdzVq?=
+ =?utf-8?B?UjN2S0IwRlEvM1ArZGoxSUVwbU8rRzlqNVpxa3N2bkZpNzlKWmFNQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cef89be3-62b5-4c85-f58d-08df4f31d61c
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB9174.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:29:48.2788
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:32:37.6980
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6Fm9C+LMUnYFVVyLfitTUiNSoWvAMxry4BrcdN58iKuP0xRKKn2nBHwKpI1Cc1NhS8fZo4R+ZTA0DwsyYO5rtimdhHg266MWhQVfyxBghvg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7550
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6NlZvZfd1pYuCNcR2bnJsYgHpnNPSQwxIXVW2x8w2B/fB2/WejeOGHnWeb9DSTNW/YI4AA5nd+eKHXcbDtMQqw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF8B1E59479
 
-On Thu, Nov 05, 2026 at 08:02:37AM +0900, Anisa Su wrote:
-> From: Ira Weiny <iweiny@kernel.org>
+
+
+On 11/30/26 15:53, Brian Mak wrote:
+> On 11/30/26 13:49, Mario Limonciello wrote:
+>> On 11/30/26 15:46, Brian Mak wrote:
+>>> On 11/30/26 13:14, Mario Limonciello wrote:
+>>>> On 11/23/26 17:08, Brian Mak wrote:
+>>>>> The Dell XPS 16 Creator Edition (DX16263) is an ARM64 laptop based on
+>>>>> NVIDIA RTX Spark. Its firmware exposes the same ACPI-WMI and SMBIOS
+>>>>> interfaces as Dell's x86 laptops, so existing Dell platform drivers
+>>>>> apply to it as-is. Today, they live under drivers/platform/x86/ and are
+>>>>> gated on X86_PLATFORM_DEVICES, so they can't be enabled on ARM64.
+>>>>
+>>>> They work as is?  How is that possible?  Is something emulating the SMI
+>>>> and SMM mode?
+>>> There are two backends: SMM and WMI. The SMM backend is x86-only and not
+>>> used here. The firmware on the Dell XPS 16 Creator Edition handles the
+>>> WMI calls with FF-A messages. This makes the necessary drivers, like
+>>> dell-wmi, work mostly as-is (minor tweaks in subsequent patches).
+>>>
+>>> Thanks,
+>>> Brian
+>>
+>> OK, but the dcdbas and rbu code is being moved too.  That shouldn't stay
+>> in drivers/platform/x86?
 > 
-> CXL r4.0 section 8.2.10.2.1.6 defines the Dynamic Capacity Event Record.
-> User space can use trace events for debugging of DC capacity changes.
-
-'DC capacity' expands to 'Dynamic Capacity capacity', just write
-dynamic capacity changes.
-
-snip
-
-
+> All of the x86-specific mechanisms should be gated behind CONFIG_X86 (or
+> similar). I moved everything together, so the Dell platform drivers stay
+> together. If there's a preference to maintain two separate directories
+> (one for arch-independent and one for x86-specific), I can do that too.
+> I'd like to hear other's thoughts on this too.
 > 
-> Add DC trace points to the trace log.
-> 
-> Based on an original patch by Navneet Singh.
-> 
-> Signed-off-by: Ira Weiny <iweiny@kernel.org>
-> Co-developed-by: Anisa Su <anisa.su@samsung.com>
-> Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> Tested-by: Wonjae Lee <wj28.lee@samsung.com>
-> Tested-by: Junhee Park <jh9934.park@samsung.com>
-> Tested-by: Heesoo Kim <habil.kim@samsung.com>
-> ---
->  drivers/cxl/core/mbox.c  |  4 +++
->  drivers/cxl/core/trace.h | 76 ++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 80 insertions(+)
-> 
-> diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> index a18b41ff5d23..c60c10d7bd31 100644
-> --- a/drivers/cxl/core/mbox.c
-> +++ b/drivers/cxl/core/mbox.c
-> @@ -1041,6 +1041,10 @@ static void __cxl_event_trace_record(struct cxl_memdev *cxlmd,
->  		ev_type = CXL_CPER_EVENT_MEM_MODULE;
->  	else if (uuid_equal(uuid, &CXL_EVENT_MEM_SPARING_UUID))
->  		ev_type = CXL_CPER_EVENT_MEM_SPARING;
-> +	else if (uuid_equal(uuid, &CXL_EVENT_DC_EVENT_UUID)) {
-> +		trace_cxl_dynamic_capacity(cxlmd, type, &record->event.dcd);
-> +		return;
-> +	}
->  
->  	cxl_event_trace_record(cxlmd, type, ev_type, uuid, &record->event);
->  }
-> diff --git a/drivers/cxl/core/trace.h b/drivers/cxl/core/trace.h
-> index 64c6ce0878e2..d7b237203bb5 100644
-> --- a/drivers/cxl/core/trace.h
-> +++ b/drivers/cxl/core/trace.h
-> @@ -1108,6 +1108,82 @@ TRACE_EVENT(cxl_poison,
->  	)
->  );
->  
-> +/*
-> + * Dynamic Capacity Event Record - DER
+> Thanks,
+> Brian
 
+Ah got it.  Thanks for clarification.
 
-"DER" in this comment is the DRAM Event Record's acronym; the other
-records use their own initials (GMER, MMER, MSER).  DCER?
-
-
-> + *
-> + * CXL r4.0 section 8.2.10.2.1.6 Table 8-229
-> + */
-> +
-> +TRACE_DEFINE_ENUM(DCD_ADD_CAPACITY);
-> +TRACE_DEFINE_ENUM(DCD_RELEASE_CAPACITY);
-> +TRACE_DEFINE_ENUM(DCD_FORCED_CAPACITY_RELEASE);
-> +TRACE_DEFINE_ENUM(DCD_REGION_CONFIGURATION_UPDATED);
-> +
-> +#define show_dc_evt_type(type)	__print_symbolic(type,				\
-> +	{ DCD_ADD_CAPACITY,			"Add capacity" },		\
-> +	{ DCD_RELEASE_CAPACITY,			"Release capacity" },		\
-> +	{ DCD_FORCED_CAPACITY_RELEASE,		"Forced capacity release" },	\
-> +	{ DCD_REGION_CONFIGURATION_UPDATED,	"Region Configuration Updated" } \
-> +)
-
-Inconsistent strings, suggest
-s/Region Configuration Updated/Region configuration updated
-
-
-> +
-> +TRACE_EVENT(cxl_dynamic_capacity,
-> +
-> +	TP_PROTO(const struct cxl_memdev *cxlmd, enum cxl_event_log_type log,
-> +		 struct cxl_event_dcd *rec),
-> +
-> +	TP_ARGS(cxlmd, log, rec),
-> +
-> +	TP_STRUCT__entry(
-> +		CXL_EVT_TP_entry
-> +
-> +		/* Dynamic capacity Event */
-> +		__field(u8, event_type)
-> +		__field(u16, hostid)
-
-Is Host ID ever valid in any record the host receives. Table 8-229
-defines it only for Add Capacity Response and Capacity Released, and
-those are reported only to the FM. Drop field?
-
-> +		__field(u8, updated_region_index)
-> +		__field(u64, dpa_start)
-> +		__field(u64, length)
-> +		__array(u8, uuid, UUID_SIZE)
-> +		__field(u16, sh_extent_seq)
-> +	),
-
-
-flags byte is missing above. That's where MORE bit is.
-Other record tracepoints in this file record validity_flags.
-
-
-> +
-> +	TP_fast_assign(
-> +		CXL_EVT_TP_fast_assign(cxlmd, log, rec->hdr);
-> +		__entry->hdr_uuid = CXL_EVENT_DC_EVENT_UUID;
-> +
-> +		/* Dynamic_capacity Event */
-> +		__entry->event_type = rec->event_type;
-> +
-> +		/* DCD event record data */
-> +		__entry->hostid = le16_to_cpu(rec->host_id);
-> +		/*
-> +		 * The Updated Region Index is only defined for Region
-> +		 * Configuration Updated events (Table 8-229); report U8_MAX
-> +		 * (not a valid index) for other event types where the field
-> +		 * is reserved.
-> +		 */
-> +		if (rec->event_type == DCD_REGION_CONFIGURATION_UPDATED)
-> +			__entry->updated_region_index = rec->updated_region_index;
-> +		else
-> +			__entry->updated_region_index = U8_MAX;
-> +		__entry->dpa_start = le64_to_cpu(rec->extent.start_dpa);
-> +		__entry->length = le64_to_cpu(rec->extent.length);
-> +		memcpy(__entry->uuid, &rec->extent.uuid, UUID_SIZE);
-> +		__entry->sh_extent_seq = le16_to_cpu(rec->extent.shared_extn_seq);
-> +	),
-> +
-> +	CXL_EVT_TP_printk("event_type='%s' host_id='%d' updated_region_index='%d' " \
-> +		"starting_dpa=%llx length=%llx tag=%pU " \
-> +		"shared_extent_sequence=%d",
-> +		show_dc_evt_type(__entry->event_type),
-> +		__entry->hostid,
-> +		__entry->updated_region_index,
-> +		__entry->dpa_start,
-> +		__entry->length,
-> +		__entry->uuid,
-> +		__entry->sh_extent_seq
-> +	)
-
-Tidy up namings...
-sh_extent_seq in the entry, shared_extent_sequence in the output and
-shared_extn_seq in struct cxl_extent. Make the entry fields match the
-record fields?
-
-
-> +);
-> +
->  #endif /* _CXL_EVENTS_H */
->  
->  #define TRACE_INCLUDE_FILE trace
-> -- 
-> 2.43.0
-> 
+I don't feel strongly on the eventual location.  It should be up to Ilpo 
+and Hans to decide.
