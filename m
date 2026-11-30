@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124216;
-	b=wHOPoL5mw5ADhSDuyhF2b+pDQT9HGhX1Z7cZqJ5j89Bzat0zVZxtB8i65q7LhxmSP3XS
-	 OtoygkBC/RyS+rzpsXME6pispK1Hjhj91+yUDdgOHsS4RQ4DdqnxDaPKXWcXOWfCVnClN
-	 jPHdyktNG+ABYpx8wuYLdF4xczNHk326tzZ12A+RNcucldR5ZK3U8I8oP6SfX4TTikx25
-	 OBoreVH1ewN8xpqf2hLQcFsFIBCn3GdoUAz+kteXUuNg8xE8+PVtakkBSnaubcxAFouKL
-	 1ezCqmffYb7v790I6Dx3c69q+/M3wXn+b22NuEWXIwEQyHBaonx0LI493bcUL0BLDBw==
+	t=1796124236;
+	b=aBiGF26NTpO+TKiKi2lrtSjYpAFq5zz6NNpQMsUdxD6UCx2oukw5Js8zqUGsRv//ZUA0
+	 kCIo5PKr12U6p4f4EBqiFzDRYlDmJM4YIJZXgdhCgWHHNjUpeQJdWyD16D9/48B1CeBQd
+	 GW9w+WlJavIZ66KAOQ3pUTBQZ9FEJmDiuW5krXWPk6k+2m3v/q7XniUfxY5Cjtpe8Gnh5
+	 G05uIrOVA6W04AcBiblBSFEobIjc75jB2sm12pRq11ac05pTwlVhYp4c8u+kWPcDFiBIq
+	 3CqN4yj2H72Mgjty/VzEISl2NTM81CnQ2jGSSzveGZ+9PnNAF7m/UEQWVq+STWQ1kGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124236;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mKUuQJhkT+oq2z7rDevgyefeCnwapy7POqHBQTjzsIQ=;
-	b=ebLw/gtIevUrD+jRs59bA85xeHTLW7KBXrfhGYT+7eb8as8Yop+19Lv5z97nJNS67b1F
-	 lxpoxingfygCxAAALcvNnGxDUEjF/z7cdq1A5VaXEdqj5ohqSeFoON+8aNjFoiMsshDKO
-	 n1Clg5F2oDa63gkVPZDFSqipdx8IuXLzSmCfNi2Bco5RbOE3L7xGuePMrMy+2FCJMqlQq
-	 x3gCLrDEHavPTNwriMp//JCXirT2RSmft2mrrliJphoKEWA4GtKyzo9mvNOqzG2Hhebxq
-	 zTn9LYv/hjsZZW/MxiI/DMo3Ha1f7Vibqu9WrjbJJcymoQcuVBUrHqFYNg7C3cR9MYw==
+	bh=xDnGdIO+L2nWRo6W6TZz3zw+dKfB6F/mdMV9HOTfC6w=;
+	b=5e7pPxUzHOsT0sQtLOEL9SjKd0opWyWii6f7w+WzIjW3DQbDb4fDLO3Q4hS6NG0lvxZ5
+	 7r9Ts2O5BcSCBbToCIx2RgM1u2PXgaC2D3e4NW8l9KdiKwvNeG2aB7Ai1pLHL4AvSFkRt
+	 j58QhSq1A3l8qRziNH4oHcWUOo0myy4nLYSgVftUbvX2W2P7EO9pwMADt7g9HehZpb+hA
+	 YUKrBkKtUd+JcmAn5F+JBYfEJ6zuXw3BRFsYgqkbweM82+gF7x7r9mb3FcmFbmUqka5/H
+	 P0N9HiJhmw73y8/JM28vbmFZ0FgU4D47HNnu7xT17UXSDxJoo/bClv80usmzfuYasEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYCTs0bj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHwI9J5J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD75606A31A;
-	Tue,  1 Dec 2026 11:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C16606A31A;
+	Tue,  1 Dec 2026 11:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYCTs0bj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C95301F000C1;
-	Tue,  1 Dec 2026 11:23:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHwI9J5J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82F21F00893;
+	Tue,  1 Dec 2026 11:23:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124215;
-	bh=mKUuQJhkT+oq2z7rDevgyefeCnwapy7POqHBQTjzsIQ=;
+	s=k20260515; t=1796124236;
+	bh=xDnGdIO+L2nWRo6W6TZz3zw+dKfB6F/mdMV9HOTfC6w=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=oYCTs0bjksYqP7WgHoq3Z3SMc5BahJNbKZDDFpnl9fX0HAQu6/McZhxsP2yJzgrF6
-	 D0Ouo/FKgxCifUN03Lj0apfQaOjsbAcB262dnSsyHQaKyPug3EnS4wgez7ygkz/Fe9
-	 WL4H5mrgyGiYlhJVOTqfDYHXmY9yVdLu4xQczOVwfrWsMk3FEEZeMW48xxHeJ0Grqp
-	 whpqtX3IfwM29UwLvufJRg/tEPhQ02O33lXFGVAyz06fTOx1Icjr/URkj35g8azjYy
-	 bRmQ0DNm8zx1WbMz/krZJYc/cJ9eh3Zo04rbdGvtt51G+rYo3CG8Pmw5C5TM4b6uGN
-	 SI1iQ9GbJnV9A==
+	b=CHwI9J5J2qu1+ZPL9RAQYkg0rk4twWZ/ZNVB7B/iTBmZ/1RHuzG18OuSSijclr2R+
+	 sGVJbooq9o0k0PBUxVVr2N2KQMu9wLfENIjDp88vUs6YJfQmguG3BsAjhGaU+UJ9jW
+	 1pdzuwbCPayg7NlfjtGQNuJieOHGf3WJw6O311IdNFmSjuOFJAdeT3VXZDcgvdm02l
+	 dLMySs911t3fOLqlQIE6Qdb0lBG5x2/J2NbLz3FQiP24wIXsqnqqwrebBZhPX8lPkp
+	 mM8q1zrS+y76inMsZD9r36Da1KXPx0h2Yrrq3QAplS2ckuAu3kJwGG0NB0Hc7vpKc8
+	 azHLiFmLc7+AQ==
 From: Mark Brown <broonie@kernel.org>
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Bharat Bhushan <bbhushan2@marvell.com>, 
- Sunil Kovvuri Goutham <sgoutham@marvell.com>, 
- Tanmay Jagdale <tanmay@marvell.com>, Jisheng Zhang <jszhang@kernel.org>, 
- George Cherian <gcherian@marvell.com>, 
- Witold Sadowski <wsadowski@marvell.com>
-In-Reply-To: <20261127160759.249979-1-paul.cercueil@bootlin.com>
-References: <20261127160759.249979-1-paul.cercueil@bootlin.com>
-Subject: Re: [PATCH v6 0/1] spi: cadence-xspi: Fixes and ACPI changes
-Message-Id: <179606196563.253439.10941266412300193592.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:06:05 +0000
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: alain.volmat@foss.st.com, mcoquelin.stm32@gmail.com, 
+ alexandre.torgue@foss.st.com, linux-spi@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130124050.73934-1-hppiscas@163.com>
+References: <20261130124050.73934-1-hppiscas@163.com>
+Subject: Re: [PATCH] spi: stm32: select GENERIC_ALLOCATOR
+Message-Id: <179605700540.253439.596064498853598505.b4-ty@b4>
+Date: Mon, 30 Nov 2026 16:43:25 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,24 +63,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1218; i=broonie@kernel.org;
- h=from:subject:message-id; bh=7nRo0/lrLiGnVq/Jsgdvg+Rx36DvU4T4uZeM+GULjJA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51pkc5lrxp/O8n+nfxgmTmnrL3Qzi7n76Ol36Vu2EO
- 1Z7pD6md5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAi+1gZGab+duSZf3r3MhGd
- oxwKwS39GvrL/VeE7XHb0r/ozoqFsyYx/E8rMlHavOG86fvZpsqbtmR+TnaXCNd3+deSoMzguJt
- LiQ8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1086; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=nE7fTCm7cg21x8KlHZA7eKvc/lxvIacJRjQv9EJrGc8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51nmul/+WnRk5zT88VCS1zd93I8uNLN9zW66HbdZdW
+ Gs4yVKzo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABM57cHwP5H32tt44e23Xn43
+ ri3MZ5vA/cR6IkvDdxeXjZ/9ViVdU2b4Kyy88V7NkYLg969eVDAtlZmbzrPWs3nLs4h3dW3mT0J
+ uMQMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 27 Nov 2026 17:07:58 +0100, Paul Cercueil wrote:
-> spi: cadence-xspi: Fixes and ACPI changes
-> 
-> Hi Mark,
-> 
-> This v6 fixes the remaining patch of my "Fixes and ACPI changes"
-> patchset [1].
-> 
-> [...]
+On Mon, 30 Nov 2026 20:40:50 +0800, Pengpeng Hou wrote:
+> spi: stm32: select GENERIC_ALLOCATOR
 
 Applied to
 
@@ -91,8 +81,8 @@ Applied to
 
 Thanks!
 
-[1/1] spi: cadence-xspi: Rework resource discovery
-      https://git.kernel.org/broonie/spi/c/d8b28518ad28
+[1/1] spi: stm32: select GENERIC_ALLOCATOR
+      https://git.kernel.org/broonie/spi/c/123d35f02ecf
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
