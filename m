@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054536;
-	b=B/azqNKziy8exB2HpDtGiPprBGRMG0LD8IDga7v5H3FpSE7ukrXOR84/NxchdpjQhRLS
-	 a7wsZZ9cPhfcarTWDX5pMdKRKyJI8waal6Ry4l+QwRIQtVsz6HToHwQd4CAp2OSJyfkzy
-	 EEntfkCQ2RWipZgrZ2wDTeDD4KWwU3QM8mY1m4P5pIpW27iOhuyv/ILDZGsntSTGjUuTm
-	 Xro2T/zXa8ZRgENbwG9QopQ3FjYxSHjVhHNw9rvvEGctdG9Z6EFh0YGTJ5ReWEGcZ1U7A
-	 PqGp9/LrRhbi5xVFDkzCSofGtliSDSNf9QO5+wRdiVQcAGJcaRTo/llgHEQfQw09+FA==
+	t=1796054542;
+	b=h/bOUvXppVSnRpDC1HEm35LVa+DOmj0KHBd+L9pzUucPU0Oi3YPvNrSEC02P7nozXjuF
+	 Lr0cJDP9JkAiVjflvT6Poi7Cqhf2hbeJ2athVLu7sR/QeVO3UnCbnawfydEi4AgiJaEzp
+	 7rlex3AWPaxiGyotZRAMHhE/mhfv0FlxW2xGgYvd0O/tdyxf0Cd2lTC252MDflAI4OzXU
+	 /IfxctQ3MMDoUcesw1OXFG5QM4L0F2rGKhG44Hy9gzZDxvg9rCUP86sys6iPGmYQh+4Ij
+	 zlYBHwzTp7UabZMCcmgAHTTs3FbTqZOq5QJRT92VN0tiQ9U5CUOZJXfEqaIDoLL4gYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054536;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-	b=2fOySw5E41w8Ptd7dJzsY1NBnQME3Yd8pfa30+gdUcSP6KrjfbP/oWjN9/b/T3Wxg2ul
-	 T46BVLGmC/TCJoqAPV1wiWS6tmjjEQqxn42/V2NQzEt6fMVLWXoJyuQ+2/Z5O3hIYOaS7
-	 yM/8Zr7S6R+F/upH5nMM9okQ9rFg66THmiQ9uthfhaMnsAWGPCdTF5diXWr5/GUEkh3vd
-	 MJU7jFkMUtTOJEXA17POjou1xx4uHgCYgqssGBO57Whx6qqdJUBLVLnj9iLPbEZshemid
-	 6OLMQKT+/VSw+ywK0lxpckcT+MhEdqRXuEmA8FHJVXw6DWeJiIWHpT7Ux89oDP8Xjnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054542;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DD+enpvXwyPsNA0DXB9ool1OLSiimE1+mcINjzAigl4=;
+	b=oRhGvKEjGDVjIgjvYbv1eksgNu6jQ1tgDagzDo0y0sA8G2m3/r4nNpn2GCEnNfLbCcU2
+	 +azah98o1NaTDGi36LJGwYVrah/I8Nrp/I2UIgOObTs/45qugp7zo0TRk6P+r94cxjp6y
+	 CSj/pSCnicggXKUaIn9vjoaxiwqLB9dEBedSjoQbSR2Tj37HxGhFh7J5JwwBs+5hD8nhW
+	 oGohH8nk8GE6LJ0MlUjIUyshresndpAUJ/25390uHUJErTvM4oFAAD60PZq415SVm3m3r
+	 syJ5hKdsFTpP2Yr+FvqZBxz7SrnUdkEdQreDnSTFALks3mlFygr9FEYQXiC7zJzcpvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/Z/rg9y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0073606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0073606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DA3606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c505ee610feso847414966b.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:02:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054534; x=1796659334; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-        b=oWUUO35DFiChJsD6HVHeleOkNsfQBvsm7/vzLzg+EjzcGbSCI1hpaTaxuJB08wg3SC
-         nUjJ1QJj8AL0WMYNCbrR0GQQyWbvK95dbU9+LZ9aUIYZaSAAcpbzybrI8rudfN6uKQGu
-         m67RFx4tc3p+YrVKMaiDgtoE0eEnSDEQnI17vihHYM3Q3iLwaf0xNHSeRouMgvla6W6H
-         rXofIW75qciHyRmkyVK7FG2rDVE+e7C+HWD4Mon6h2hNiHhwttzQEeaMT6meGzAY8y95
-         HXfeQn5VeJ/mq8M/OJrDas3encL6+KauVwUIYxowru0ITd5sxXGPYTQZjzEx/V4odc4W
-         1Drg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054534; x=1796659334;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-        b=x97I89YpndhVk//EOLOKifmDIHYsvgkVTUFkS/in3UcuNIEhXPKUERlM0HZ4yX4h17
-         UPp2rKRWqoaQeC3L1usnvPmDoDHK1fiOc3tgI656ZyZa77d9mE/TjEaoIB2LKfItERQ5
-         LB2Mt71xci4XjYYPlH/C1EqBAZSaeMKph3KrMCXqRSqGUymXKdcYne/S/8avDr2KyNMa
-         EHt7VR0UVUnhOwpHo9AwFRApniQ3QdAZMOrPjlSGnxLbHGp9nPPX645f9he7katJLOLL
-         jQfGKkIu5o9s+PEMWp/PlWtcFfMoEv3vfCozlxwolQPgqq9pqITcY8i6cSJvHt69R2FR
-         E1+A==
-X-Forwarded-Encrypted: i=1; AL+hErEfnkdVwzLYKwPOeP+culqg8fD/JGFWbNhQFB0gBzJBnaTspyn357/njAf26ue0dSxg8TjDCroTRtGsTa4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zJv1dgDnya7Mb5GvWAgQcw1Fa8dj5AcINrkubaOYXupWfLWlD
-	rxrOW1pDvJnDht2glFenu9TBWVgrybCKC/0sBWLRT4kJ5k19Rx202otPpGBPLkodrYi/R1abz6c
-	oE2YeVJjMds4j2yR23A==
-X-Received: from ejdf22.prod.google.com ([2002:a17:906:856:b0:c3f:75a:4837])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:c491:b0:c25:91bc:ff55 with SMTP id a640c23a62f3a-c513ab0c6b4mr2651944366b.23.1796054533462;
- Mon, 30 Nov 2026 08:02:13 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:02:12 +0000
-In-Reply-To: <2vxzo6bbwlqv.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/Z/rg9y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B351F00925
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:02:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054542;
+	bh=DD+enpvXwyPsNA0DXB9ool1OLSiimE1+mcINjzAigl4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=T/Z/rg9y5HfoRNMbbH86eW1dHlD5O9bsqEH1YZF4j7dobKPEl2UzRSAM/uoqIcflI
+	 CTzxCEFBZXL9RBJ3dy2oSBtwKf7KlDSuSY/yfXLKpLKJBuq9vOyRyQuEsezAzZXcZB
+	 THUiAxvJhcCZdU2U8U5zG/czwoybG+NDqlpGNrvPsdzxVz//xdlqW0K0hbf0RMdFT4
+	 WjTlPGBuX6nBmu57TgL4EAb6pd6/7mba7W2ez41E+JBBku0skbw2KlZdF25GiEkMJ7
+	 XZPV0gJfl8eJMO9CqbC8bnVtNAiedKvfzVmqOI8kHVOQsgZLeLplRfSx3oz7VA2LM/
+	 OpcMXg3uHhYkg==
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso14144671a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:02:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGdm4nNTCd3hMnt/ND31fiau3dWjgfUDfc4vhlX++WRU8dmPERuTukjUnNi+ufQF7OdO66QUzMvUDEgEso=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1spDgMXUwcd5UA2nnBimU3QpTJOfvP8qQrc2YY8Pj9c9rUAeU
+	qFN4lI4nKggkXrH+oCcNgkxJxfvL7dZwOTUWeuVW07oaAfiwMpjPpEGrxw1gVpo0PA2TFROKLQf
+	hRl8Av20X8KShYjvMXn0vuBgnRL/qrW4EuniMduPGbw==
+X-Received: by 2002:a17:907:5c8:b0:c52:16ce:c353 with SMTP id
+ a640c23a62f3a-c5216cec455mr206917666b.18.1796054540636; Mon, 30 Nov 2026
+ 08:02:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,477 +58,394 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-6-tarunsahu@google.com>
- <2vxzo6bbwlqv.fsf@kernel.org>
-Message-ID: <9huzse0imhob.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI compatibility
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+References: <cover.1795439990.git.lianux.mm@gmail.com> <ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com>
+In-Reply-To: <ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Mon, 30 Nov 2026 08:02:09 -0800
+X-Gmail-Original-Message-ID: <CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com>
+X-Gm-Features: Aa3M54qTEr34LDQSSJOlLxy8TZWPJOBWS41y4nMil1yODPipmN4Hts4KOxSBvDE
+Message-ID: <CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com>
+Subject: Re: [PATCH v5 13/19] mm/swap: bound synchronous discard outside the
+ allocation reader
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
+	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Pratyush Yadav <pratyush@kernel.org> writes:
+On Mon, Nov 23, 2026 at 6:19=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
+te:
+>
+> From: Kairui Song <kasong@tencent.com>
+>
+> The synchronous discard fallback drains a list that freeing paths can
+> keep replenishing. Limit each foreground step to one cluster, retaining
+> CLUSTER_FLAG_DISCARD while I/O is in flight and returning the cluster to
+> the free list only after completion. The background worker continues to
+> process the remaining list.
+>
+> Keep synchronous discard outside the topology reader. Enter this fallback
+> only after a complete normal order-0 allocation walk fails. A higher-
+> priority device with only pending discard work does not force synchronous
+> I/O if a lower-priority device satisfies that walk.
+>
+> Find a writable discard-capable device under the reader and take its live
+> reference, then release the reader before issuing I/O. Drop the reference
+> after completion and restart allocation with a fresh cursor, so a
+> concurrent topology change cannot leave stale ring state. This also sees
+> discard work produced by the preceding reclaim scans.
+>
+> Track the swap types already processed during this folio allocation and
+> check each candidate at most once per fallback search. An empty check
+> does not consume the I/O budget. Each swap type can complete at most one
+> synchronous cluster discard, bounding successful retries by MAX_SWAPFILES
+> even if membership changes. Do not keep discarding until this task wins
+> a free cluster from a peer.
+>
+> Large folios retain the existing same-priority retry and split boundary;
+> their reader-held cluster walk does not issue synchronous discard. The
+> budget bounds work count, not device I/O completion latency.
+>
+> Link: https://lore.kernel.org/all/CAMgjq7CsYhEjvtN85XGkrONYAJxve7gG593TFe=
+OGV-oax++kWA@mail.gmail.com/
+> Signed-off-by: Kairui Song <kasong@tencent.com>
+> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Co-developed-by: Lian Wang <lianux.mm@gmail.com>
+> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+> ---
+>  mm/swapfile.c | 175 ++++++++++++++++++++++++++++----------------------
+>  1 file changed, 100 insertions(+), 75 deletions(-)
+>
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 1f31a3ae75d6..d28dd10c92cc 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -6,6 +6,7 @@
+>   *  Swap reorganised 29.12.95, Stephen Tweedie
+>   */
+>
+> +#include <linux/bitmap.h>
+>  #include <linux/blkdev.h>
+>  #include <linux/mm.h>
+>  #include <linux/sched/mm.h>
+> @@ -583,6 +584,26 @@ static long swap_usage_in_pages(struct swap_info_str=
+uct *si)
+>         return atomic_long_read(&si->inuse_pages) & SWAP_USAGE_COUNTER_MA=
+SK;
+>  }
+>
+> +/*
+> + * Serialize the allocation on single CPU or globally to avoid
+> + * fragmentation and make the workflow easier to follow.
+> + */
+> +static void swap_alloc_lock_device(struct swap_info_struct *si)
+> +{
+> +       if (si->flags & SWP_SOLIDSTATE)
+> +               local_lock(&si->percpu_cluster->lock);
+> +       else
+> +               spin_lock(&si->global_cluster->lock);
+> +}
+> +
+> +static void swap_alloc_unlock_device(struct swap_info_struct *si)
+> +{
+> +       if (si->flags & SWP_SOLIDSTATE)
+> +               local_unlock(&si->percpu_cluster->lock);
+> +       else
+> +               spin_unlock(&si->global_cluster->lock);
+> +}
+> +
+>  /* Reclaim the swap entry anyway if possible */
+>  #define TTRS_ANYWAY            0x1
+>  /*
+> @@ -914,12 +935,8 @@ static int swap_cluster_alloc_table(struct swap_info=
+_struct *si,
+>
+>  lock:
+>         if (!locked) {
+> -               if (si) {
+> -                       if (si->flags & SWP_SOLIDSTATE)
+> -                               local_lock(&si->percpu_cluster->lock);
+> -                       else
+> -                               spin_lock(&si->global_cluster->lock);
+> -               }
+> +               if (si)
+> +                       swap_alloc_lock_device(si);
+>                 spin_lock(&ci->lock);
+>         }
+>         lockdep_assert_held(&ci->lock);
+> @@ -1022,10 +1039,7 @@ swap_cluster_populate(struct swap_info_struct *si,
+>          * which could give allocator hooks and failure cleanup reserve a=
+ccess.
+>          */
+>         spin_unlock(&ci->lock);
+> -       if (si->flags & SWP_SOLIDSTATE)
+> -               local_unlock(&si->percpu_cluster->lock);
+> -       else
+> -               spin_unlock(&si->global_cluster->lock);
+> +       swap_alloc_unlock_device(si);
+>
+>         gfp =3D (GFP_KERNEL | __GFP_HIGH | __GFP_NOMEMALLOC) &
+>                 ~__GFP_DIRECT_RECLAIM;
+> @@ -1132,44 +1146,40 @@ static struct swap_cluster_info *isolate_lock_clu=
+ster(
+>  }
+>
+>  /*
+> - * Doing discard actually. After a cluster discard is finished, the clus=
+ter
+> - * will be added to free cluster list. Discard cluster is a bit special =
+as
+> - * they don't participate in allocation or reclaim, so clusters marked a=
+s
+> - * CLUSTER_FLAG_DISCARD must remain off-list or on discard list.
+> + * Discard one cluster. After the discard is finished, the cluster will =
+be
+> + * added to the free cluster list. Discard clusters are special because =
+they
+> + * don't participate in allocation or reclaim, so CLUSTER_FLAG_DISCARD m=
+ust
+> + * remain set while a cluster is either queued or being discarded.
+>   */
+> -static bool swap_do_scheduled_discard(struct swap_info_struct *si)
+> +static bool swap_discard_one_cluster(struct swap_info_struct *si)
+>  {
+>         struct swap_cluster_info *ci;
+> -       bool ret =3D false;
+>         unsigned int idx;
+>
+>         spin_lock(&si->lock);
+> -       while (!list_empty(&si->discard_clusters)) {
+> -               ci =3D list_first_entry(&si->discard_clusters, struct swa=
+p_cluster_info, list);
+> -               /*
+> -                * Delete the cluster from list to prepare for discard, b=
+ut keep
+> -                * the CLUSTER_FLAG_DISCARD flag, there could be percpu_c=
+luster
+> -                * pointing to it, or ran into by relocate_cluster.
+> -                */
+> -               list_del(&ci->list);
+> -               idx =3D cluster_index(si, ci);
+From a review standpoint, moving the while loop body to a separate
+function doesn't add much value, as it results in a large diff output
+without significant real code change. Is there any technical benefit
+to moving the loop body into one function? If there is one, I prefer
+to see the move as two steps; step one is just a pure move with no
+functional change. That patch is very easy to review. Then the follow
+up one is the actual behavior change. Right now this loop body move is
+causing a lot of diff output; I need to carefully compare the original
+behavior.
 
-> Hi,
->
-> Other than the general discussion around how we should lay out the bits,
-> here's some quick code review.
->
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
-> [...]
->> ---
->>  include/linux/kho/abi/feature.h | 372 ++++++++++++++++++++++++++++++++
->>  1 file changed, 372 insertions(+)
->>  create mode 100644 include/linux/kho/abi/feature.h
->>
->> diff --git a/include/linux/kho/abi/feature.h b/include/linux/kho/abi/feature.h
->> new file mode 100644
->> index 000000000000..55ff1b9e9b73
->> --- /dev/null
->> +++ b/include/linux/kho/abi/feature.h
->> @@ -0,0 +1,372 @@
->> +/* SPDX-License-Identifier: GPL-2.0 */
->> +
->> +/**
->> + * DOC: KHO Serialization Feature Header ABI
->> + *
->> + * Generic feature header for serialized binary data structures preserved
->> + * across kexec via KHO or Live Update Orchestrator (LUO).
->> + *
->> + * Serialized structures start with an 8-byte base header (struct kho_ser_hdr)
->> + * containing the total structure size (size, including header, flags, and
->> + * payload) in bytes, the number of required features (nr_required), and the
->> + * number of optional features (nr_optional). Following the header is a
->> + * flexible array of 64-bit flags entries (flags[]) containing one bit per
->> + * feature.
->> + *
->> + * Feature bits:
->> + *   - Required feature N is at bit N of flags[].
->> + *   - Optional feature N is at bit (nr_required + N) of flags[].
->> + *   - The number of __u64 entries in flags[] is
->> + *     DIV_ROUND_UP(nr_required + nr_optional, 64).
->> + *   - When nr_required == 0 and nr_optional == 0, flags[] has zero entries
->> + *     and the header is exactly 8 bytes.
->> + *
->> + * A set bit indicates that the feature is present in the payload.
->> + *
->> + * Deserialization truth table:
->> + *
->> + *   Source bit       Target            Action
->> + *   ----------       ------            ------
->> + *   Not set          -                 Accept: feature absent
->> + *   Optional set     unknown or known  Accept: ignore or use the data
->> + *   Required set     known             Accept: use the feature data
->> + *   Required set     unknown           Reject: -EOPNOTSUPP
->> + *
->> + * Validation trusts the incoming header: only set required feature bits at or
->> + * beyond the target's known required feature count are rejected (-EOPNOTSUPP).
->> + * Optional feature bits are never validated.
->
-> I don't understand what this paragraph is supposed to mean.
->
->> + *
->> + * Defining features:
->> + *
->> + * A serialized structure defines its features using enums and registers with
->> + * DECLARE_KHO_SER()::
->> + *
->> + *   enum foo_ser_required {
->> + *           FOO_SER_REQ_BAR,
->> + *           __FOO_SER_NR_REQUIRED,
->> + *   };
->> + *
->> + *   enum foo_ser_optional {
->> + *           FOO_SER_OPT_BAZ,
->> + *           __FOO_SER_NR_OPTIONAL,
->> + *   };
->> + *
->> + *   struct foo_ser {
->> + *           __u64 base;     // base fields, always present
->> + *           __u64 bar;      // FOO_SER_REQ_BAR
->> + *           __u64 baz;      // FOO_SER_OPT_BAZ
->> + *   };
->> + *
->> + *   DECLARE_KHO_SER(foo_ser, 24,
->> + *                   __FOO_SER_NR_REQUIRED, __FOO_SER_NR_OPTIONAL);
->> + *
->> + *   // Serialize
->> + *   kho_ser_init(fhdr, foo_ser);
->> + *   ser = kho_ser_payload(fhdr, foo_ser);
->> + *   ser->bar = ...;
->> + *   kho_ser_set_required(fhdr, FOO_SER_REQ_BAR);
->> + *   ser->baz = ...;
->> + *   kho_ser_set_optional(fhdr, FOO_SER_OPT_BAZ);
->> + *
->> + *   // Restore
->> + *   err = kho_ser_validate(fhdr, foo_ser);
->> + *   ser = kho_ser_payload(fhdr, foo_ser);
->> + *   if (kho_ser_has_required(fhdr, FOO_SER_REQ_BAR))
->> + *           use ser->bar;
->> + *   if (kho_ser_has_optional(fhdr, FOO_SER_OPT_BAZ))
->> + *           use ser->baz;
->> + *
->> + * Rules:
->> + *   - Required and optional features each have their own enum, numbered
->> + *     independently from 0.
->> + *   - New features are only appended at the end of their enum, never
->> + *     reordered or reused.
->> + *   - The last entry of each enum (e.g. __FOO_SER_NR_REQUIRED) is the
->> + *     feature count passed to DECLARE_KHO_SER and stays last.
->
-> Why are these rules? They read more like design patterns to me. Is there
-> a reason for only using enums, and only using them in this form?
->
->> + *   - The fields of a new feature are appended at the end of the payload.
->> + *   - A reader accesses the fields of a feature only when its bit is set in
->> + *     the incoming header (kho_ser_has_required() or
->> + *     kho_ser_has_optional()), because an older source kernel does not
->> + *     serialize them.
->
-> Nit: newer source kernel might also not serialize them. No point in
-> saying that. It is enough to say that the field should not be used.
+Ah, I see the following place using the discard one from the swap
+queue. In that case, making two patches helps reduce the review
+overhead. Just Nitpicking.
 
-Right, Will update it. Thanks
+> +       if (list_empty(&si->discard_clusters)) {
+>                 spin_unlock(&si->lock);
+> -               discard_swap_cluster(si, idx * SWAPFILE_CLUSTER,
+> -                               SWAPFILE_CLUSTER);
+> -
+> -               spin_lock(&ci->lock);
+> -               /*
+> -                * Discard is done, clear its flags as it's off-list, the=
+n
+> -                * return the cluster to allocation list.
+> -                */
+> -               ci->flags =3D CLUSTER_FLAG_NONE;
+> -               __free_cluster(si, ci);
+> -               spin_unlock(&ci->lock);
+> -               ret =3D true;
+> -               spin_lock(&si->lock);
+> +               return false;
+>         }
+> +
+> +       ci =3D list_first_entry(&si->discard_clusters,
+> +                             struct swap_cluster_info, list);
+> +       /*
+> +        * Delete the cluster from the list, but keep CLUSTER_FLAG_DISCAR=
+D
+> +        * set while the discard is in flight. A percpu cluster may still
+> +        * point to it, or relocate_cluster() may encounter it.
+> +        */
+> +       list_del(&ci->list);
+> +       idx =3D cluster_index(si, ci);
+>         spin_unlock(&si->lock);
+> -       return ret;
+> +
+> +       discard_swap_cluster(si, idx * SWAPFILE_CLUSTER, SWAPFILE_CLUSTER=
+);
+> +
+> +       spin_lock(&ci->lock);
+> +       ci->flags =3D CLUSTER_FLAG_NONE;
+> +       __free_cluster(si, ci);
+> +       spin_unlock(&ci->lock);
+> +       return true;
+>  }
+>
+>  static void swap_discard_work(struct work_struct *work)
+> @@ -1178,7 +1188,8 @@ static void swap_discard_work(struct work_struct *w=
+ork)
+>
+>         si =3D container_of(work, struct swap_info_struct, discard_work);
+>
+> -       swap_do_scheduled_discard(si);
+> +       while (swap_discard_one_cluster(si))
+> +               cond_resched();
+>  }
+>
+>  static void swap_users_ref_free(struct percpu_ref *ref)
+> @@ -1607,15 +1618,11 @@ static unsigned long cluster_alloc_swap_entry(str=
+uct swap_info_struct *si,
+>         if (order && !(si->flags & SWP_BLKDEV))
+>                 return 0;
+>
+> -       if (si->flags & SWP_SOLIDSTATE) {
+> -               /* Fast path using per CPU cluster */
+> -               local_lock(&si->percpu_cluster->lock);
+> +       swap_alloc_lock_device(si);
+> +       if (si->flags & SWP_SOLIDSTATE)
+>                 offset =3D __this_cpu_read(si->percpu_cluster->next[order=
+]);
+> -       } else {
+> -               /* Serialize HDD SWAP allocation for each device. */
+> -               spin_lock(&si->global_cluster->lock);
+> +       else
+>                 offset =3D si->global_cluster->next[order];
+> -       }
+>
+>         if (offset !=3D SWAP_ENTRY_INVALID) {
+>                 ci =3D swap_cluster_lock(si, offset);
+> @@ -1683,10 +1690,7 @@ static unsigned long cluster_alloc_swap_entry(stru=
+ct swap_info_struct *si,
+>                         goto done;
+>         }
+>  done:
+> -       if (si->flags & SWP_SOLIDSTATE)
+> -               local_unlock(&si->percpu_cluster->lock);
+> -       else
+> -               spin_unlock(&si->global_cluster->lock);
+> +       swap_alloc_unlock_device(si);
+>
+>         return found;
+>  }
+> @@ -1881,33 +1885,50 @@ static int swap_alloc_entry(struct folio *folio)
+>  }
+>
+>  /*
+> - * Discard pending clusters in a synchronized way when under high pressu=
+re.
+> - * Return: true if any cluster is discarded.
+> + * Discard outside the topology reader, holding only the selected device=
+'s
+> + * live reference across I/O. Each successful retry starts a fresh queue=
+ walk.
+>   */
+> -static bool swap_sync_discard(void)
+> +static bool swap_discard_for_alloc(unsigned long *discarded)
 
+Again, please do not name the function from the caller's usage
+perspective. Name it after what the function does. Here it is just
+using the swap
+>  {
+> -       bool ret =3D false;
+> -       struct swap_info_struct *si, *next;
+> +       DECLARE_BITMAP(checked, MAX_SWAPFILES) =3D {};
+> +       struct swap_info_struct *si, *candidate;
+> +       unsigned int i, j;
+> +       bool done;
+> +       int type;
 >
->> + *   - Use required for data the target must understand to restore
->> + *     correctly, and optional for data it can safely ignore.
->> + *   - Variable length data that follows the payload, such as an array of
->> + *     entries, starts at fhdr->size, the size recorded by the source kernel,
->> + *     so it stays correct when a later feature appends fields to the
->> + *     payload.
->
-> I don't understand this line.
+> -       percpu_down_read(&swapon_rwsem);
+> -start_over:
+> -       plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+> -               percpu_up_read(&swapon_rwsem);
+> -               if (get_swap_device_info(si)) {
+> -                       if (si->flags & SWP_PAGE_DISCARD)
+> -                               ret =3D swap_do_scheduled_discard(si);
+> -                       put_swap_device(si);
+> +       for (;;) {
+> +               candidate =3D NULL;
+> +               percpu_down_read(&swapon_rwsem);
+> +               for (i =3D 0; i < swap_queue_len && !candidate; i++) {
+> +                       struct swap_prio_ring *ring =3D swap_queue[i];
+> +
+> +                       for (j =3D 0; j < ring->size; j++) {
+> +                               si =3D swap_device_unmask_ptr(READ_ONCE(r=
+ing->dev[j]));
+> +                               type =3D si->type;
+> +                               if (test_bit(type, discarded) || test_bit=
+(type, checked))
+> +                                       continue;
+> +                               __set_bit(type, checked);
+> +                               if ((READ_ONCE(si->flags) & (SWP_WRITEOK =
+| SWP_PAGE_DISCARD)) !=3D
+> +                                   (SWP_WRITEOK | SWP_PAGE_DISCARD))
+> +                                       continue;
+> +                               if (get_swap_device_info(si)) {
+> +                                       candidate =3D si;
+> +                                       break;
+This loop looks for a swap device that has something to discard. I
+notice the break here will cause the outer loop to retry and possibly
+overwrite the candidate pointer again. Is that the intended behavior?
 
-This is for the fields in the serialized structure like kho_vmalloc in
-memfd_luo_ser which also has feature header, So its length is variable.
-Hence it should be added as a pointer and should be allocated in the
-same area just after the parent ser structure which will be of
-fhdr->size size and this size is preserved across kexec which will be
-used during deserialization.
+> +                               }
+> +                       }
+>                 }
+> -               if (ret)
+> -                       return true;
+> +               percpu_up_read(&swapon_rwsem);
+> +               if (!candidate)
+> +                       return false;
+>
+> -               percpu_down_read(&swapon_rwsem);
+> -               if (plist_node_empty(&next->list))
+> -                       goto start_over;
+> +               type =3D candidate->type;
+> +               done =3D swap_discard_one_cluster(candidate);
 
+Ah, this is where it calls `swap_discard_one_cluster`.
 
+> +               if (done)
+> +                       __set_bit(type, discarded);
+> +               put_swap_device(candidate);
+> +               if (done)
+> +                       return true;
+>         }
+> -       percpu_up_read(&swapon_rwsem);
+> -
+> -       return false;
+>  }
+>
+>  static int swap_extend_table_alloc(struct swap_info_struct *si,
+> @@ -2211,12 +2232,16 @@ int folio_alloc_swap(struct folio *folio)
+>                 }
+>         }
+>
+> -again:
+>         swap_alloc_entry(folio);
+>
+>         if (!order && unlikely(!folio_test_swapcache(folio))) {
+> -               if (swap_sync_discard())
+> -                       goto again;
+> +               DECLARE_BITMAP(discarded, MAX_SWAPFILES) =3D {};
+> +
+> +               while (swap_discard_for_alloc(discarded)) {
+> +                       swap_alloc_entry(folio);
+> +                       if (folio_test_swapcache(folio))
+> +                               break;
+> +               }
 
->
->> + *
->> + * Writing and reading:
->> + *
->> + * kho_ser_size(), kho_ser_init(), kho_ser_set_required() and
->> + * kho_ser_set_optional() (and the clear variants) use the values this
->> + * kernel registered with DECLARE_KHO_SER(), so they describe this
->> + * kernel's layout and are used when serializing.
->> + *
->> + * A reader of handed-over data uses only the incoming header:
->> + * kho_ser_validate(), kho_ser_hdr_size(), kho_ser_payload(),
->> + * kho_ser_has_required(), kho_ser_has_optional() and fhdr->size, so
->> + * it follows the layout of the kernel that wrote the data. On data
->> + * this kernel serialized, these give the same result.
->> + *
->> + * Use DECLARE_KHO_SER_HDR(name, *fhdr) (or const
->> + * DECLARE_KHO_SER_HDR(name, *fhdr)) to document which registered
->> + * structure a feature header pointer belongs to while verifying at
->> + * compile time that the structure is registered with DECLARE_KHO_SER().
->> + */
->> +
->> +#ifndef _LINUX_KHO_ABI_FEATURE_H
->> +#define _LINUX_KHO_ABI_FEATURE_H
->> +
->> +#include <linux/build_bug.h>
->> +#include <linux/err.h>
->> +#include <linux/errno.h>
->> +#include <linux/math.h>
->> +#include <linux/string.h>
->> +#include <linux/types.h>
->> +
->> +/**
->> + * struct kho_ser_hdr - Header for serialized data structures in KHO.
->> + * @size:        Total size in bytes (header + flags + payload).
->> + * @nr_required: Number of required features known to the source kernel.
->> + * @nr_optional: Number of optional features known to the source kernel.
->> + * @flags:       Bitmask of present features (required, then optional).
->> + */
->> +struct kho_ser_hdr {
->> +	__u32 size;
->> +	__u16 nr_required;
->> +	__u16 nr_optional;
->> +	__aligned_u64 flags[];
->> +};
->
-> Nit: why __u32 and so on? This isn't a uAPI header.
+Do we need two different ways to discard? It would be  nice if we
+could unify the two some how. I haven't tried it myself.
 
-Yes, Received the same feedback by Pasha. I will update it. Thanks
-
+Chris
+>         }
 >
->> +
->> +static_assert(sizeof(struct kho_ser_hdr) == 8);
->> +static_assert(__alignof__(struct kho_ser_hdr) == 8);
->> +
->> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
->
-> That's not number of flags, that the number of bits in the bitmap.
-> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
-> + nr_optional.
-
-I could think three name
-
-KHO_SER_FLAGS_SIZE
-KHO_SER_FLAGS_LEN
-KHO_SER_FLAGS_WORDS
-
-which one is more clearer?
-
->
->> +
->> +/**
->> + * kho_ser_hdr_size - Calculate header size in bytes including flags.
->> + * @fhdr: Pointer to the serialization header.
->> + *
->> + * Return: Size of the header and flags array in bytes.
->> + */
->> +static inline size_t kho_ser_hdr_size(const struct kho_ser_hdr *fhdr)
->> +{
->> +	return sizeof(*fhdr) + sizeof(__u64) *
->> +		KHO_SER_NR_FLAGS(fhdr->nr_required, fhdr->nr_optional);
->> +}
->> +
->> +/**
->> + * kho_ser_set_required - Mark a required feature present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to set.
->> + */
->> +static inline void kho_ser_set_required(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_required)
->> +		fhdr->flags[feat / 64] |= 1ULL << (feat % 64);
->
-> fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
->
-> Is way more readable.
->
-> Also,
->
-> using the below avoids repeating this incantation multiple times.
->
-> static inline void __kho_ser_set_bit(struct kho_ser_hdr *fhdr, unsigned int bit)
-> {
-> 	fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
-> }
->
-> static inline bool __kho_ser_test_bit(const struct kho_ser_hdr *fhdr, unsigned int bit)
-> {
-> 	return fhdr->flags[BIT_ULL_WORD(bit)] & BIT_ULL_MASK(bit);
-> }
->
-
-Yes it is more clean, Will update it thanks.
-
->> +}
->> +
->> +/**
->> + * kho_ser_clear_required - Clear a required feature in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to clear.
->> + */
->> +static inline void kho_ser_clear_required(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_required)
->> +		fhdr->flags[feat / 64] &= ~(1ULL << (feat % 64));
->> +}
->> +
->> +/**
->> + * kho_ser_set_optional - Mark an optional feature present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to set.
->> + */
->> +static inline void kho_ser_set_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_optional) {
->> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
->> +
->> +		fhdr->flags[bit / 64] |= 1ULL << (bit % 64);
->> +	}
->> +}
->> +
->> +/**
->> + * kho_ser_clear_optional - Clear an optional feature in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to clear.
->> + */
->> +static inline void kho_ser_clear_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_optional) {
->> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
->> +
->> +		fhdr->flags[bit / 64] &= ~(1ULL << (bit % 64));
->> +	}
->> +}
->> +
->> +/**
->> + * kho_ser_has_required - Check if a required feature is present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to check.
->> + *
->> + * Return: True if the feature is present, false otherwise or if the index
->> + *         exceeds the header's known required feature count.
->> + */
->> +static inline bool kho_ser_has_required(const struct kho_ser_hdr *fhdr,
->> +					unsigned int feat)
->> +{
->> +	if (feat >= fhdr->nr_required)
->> +		return false;
->> +	return !!(fhdr->flags[feat / 64] & (1ULL << (feat % 64)));
->> +}
->> +
->> +/**
->> + * kho_ser_has_optional - Check if an optional feature is present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to check.
->> + *
->> + * Return: True if the feature is present, false otherwise or if the index
->> + *         exceeds the header's known optional feature count.
->> + */
->> +static inline bool kho_ser_has_optional(const struct kho_ser_hdr *fhdr,
->> +					unsigned int feat)
->> +{
->> +	unsigned int bit;
->> +
->> +	if (feat >= fhdr->nr_optional)
->> +		return false;
->> +	bit = (unsigned int)fhdr->nr_required + feat;
->> +	return !!(fhdr->flags[bit / 64] & (1ULL << (bit % 64)));
->> +}
->> +
->> +/**
->> + * __kho_ser_init - Initialize a serialization header and flags.
->> + * @fhdr:          Pointer to the memory for the serialization header.
->> + * @payload_size: Size of the payload structure in bytes.
->> + * @nr_required:  Number of required features known by the caller.
->> + * @nr_optional:  Number of optional features known by the caller.
->> + */
->> +static inline void __kho_ser_init(struct kho_ser_hdr *fhdr, __u32 payload_size,
->> +				  __u16 nr_required, __u16 nr_optional)
->
-> I really dislike all the __u32, __u16 and so on. This isn't uAPI code,
-> so should use plain u32, u16 and so on.
-
-Agreed and will update it.
-
->
->> +{
->> +	__u32 nr_flags = KHO_SER_NR_FLAGS(nr_required, nr_optional);
->
-> flags_size or something like that. nr_flags reads like number of
-> _actual_ flags.
-
-Yes, as mentioned above, I could think of flags_size, flags_len or
-flags_words.
-
-which one looks more clear?
-
->
->> +
->> +	fhdr->size = sizeof(*fhdr) + sizeof(__u64) * nr_flags + payload_size;
->> +	fhdr->nr_required = nr_required;
->> +	fhdr->nr_optional = nr_optional;
->> +	memset(fhdr->flags, 0, sizeof(__u64) * nr_flags);
->> +}
->> +
->> +/**
->> + * __kho_ser_payload - Return pointer to the payload following the header.
->> + * @fhdr: Pointer to the serialization header.
->> + *
->> + * Return: Pointer to payload memory immediately after the flags array.
->> + */
->> +static inline void *__kho_ser_payload(const struct kho_ser_hdr *fhdr)
->> +{
->> +	return (void *)((const char *)fhdr + kho_ser_hdr_size(fhdr));
->
-> return (void *)fhdr + kho_ser_hdr_size();
->
-> does the same thing and is simpler.
-Yeah, Will update it.
-
->
->> +}
->> +
->> +/**
->> + * __kho_ser_validate - Validate an incoming header against target capabilities.
->> + * @fhdr:                Pointer to the serialization header.
->> + * @target_nr_required: Number of required features supported by the target.
->> + *
->> + * Checks that the source did not set any required feature bits that the target
->> + * kernel does not support (index >= @target_nr_required).
->> + *
->> + * Return: 0 if all required features are supported, or -EOPNOTSUPP on failure.
->> + */
->> +static inline int __kho_ser_validate(const struct kho_ser_hdr *fhdr,
->> +				     __u16 target_nr_required)
->> +{
->> +	unsigned int i;
->> +
->> +	for (i = target_nr_required; i < fhdr->nr_required; i++) {
->> +		if (fhdr->flags[i / 64] & (1ULL << (i % 64)))
->
-> Same here, this incantation should go away.
-
-Yes, Agreed above. Thanks
-
->
->> +			return -EOPNOTSUPP;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +/**
->> + * DECLARE_KHO_SER - Register a serialized payload structure with KHO.
->> + * @name:         Structure tag name (e.g. luo_ser).
->> + * @payload_size: Compile-time expected size of struct @name in bytes.
->> + * @nr_required:  Total number of defined required features.
->> + * @nr_optional:  Total number of defined optional features.
->> + *
->> + * Size and 8-byte alignment are asserted under CONFIG_64BIT: KHO and LUO are
->> + * 64-bit only, while !CONFIG_KEXEC_HANDOVER stubs pull ABI headers into
->> + * 32-bit builds where u64 has 4-byte or 2-byte alignment.
->> + */
->> +#define DECLARE_KHO_SER(name, payload_size, nr_required, nr_optional)	\
->> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
->> +		      sizeof(struct name) == (payload_size),		\
->> +		      "struct " #name " size mismatch");		\
->> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
->> +		      __alignof__(struct name) == 8,			\
->> +		      "struct " #name " must be 8-byte aligned");	\
->> +	extern struct kho_ser_hdr __kho_ser_hdr_##name;			\
->> +	enum {								\
->> +		__KHO_SER_SIZE_##name = (payload_size),			\
->> +		__KHO_SER_NR_REQUIRED_##name = (nr_required),		\
->> +		__KHO_SER_NR_OPTIONAL_##name = (nr_optional),		\
->> +	}
->
-> Yeah, I agree with Pasha and Chris. Plain types are much better.
->
-Yes, agreed. Will remove it and use a proper variable name with a
-comment instead.
-
-
-Thanks for reviewing it.
-~Tarun
-
-> [...]
->
-> -- 
-> Regards,
-> Pratyush Yadav
+>         /* Need to call this even if allocation failed, for MEMCG_SWAP_FA=
+IL. */
