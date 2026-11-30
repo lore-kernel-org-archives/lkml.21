@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048914;
-	b=Q7wvch/LwptaMttI58vWFFti4OVMLPeYeoBX+Zq5tRyO8izm69asGcBaxtOlUHy+6HZR
-	 dKoW4KxPLhCOuoc7V32wXFMfFSST74MRcu4JjS3o3tmyiA4f3rM9ABjuMW9UQO2/wzevf
-	 /XCefE0bYM5oxQNy73iHt0p23T+v2ONTKKJbnNIbt7gX6tlWm7ksIKJLlh2l+mT0MWuxw
-	 da1NtskbShJaId38Mpw58C26FjT+47nF1kfBOXRKcfDiJYl+2gNSy9JFJ8H7q+JF8ifhl
-	 +UNDxIMSW4OfaOQb7T0h1rmIiq7PfAs2nDVeR3HAuF5mnHS0TY/N2+7FnfSbzZTDs6g==
+	t=1796048915;
+	b=5NkQclWFr/alasHhwrsXetaWF5pwH1zkXnUAzfHlEBu5MeDG6ewAUW6bQmK5P+Ft3yND
+	 r8ykrUGAmcwUvaSB29tvLcy8g7LuqdnTJ+z8uOGUFol8e/5q9gIDPsP3kNujwpiASBUff
+	 1VGABodlsdQeoBrRjg8Rb97rY8ktAsp7E2nvATWCTcMlZgDK1EP7pQ0FUygqR2VgsYMZU
+	 ys2eGiCbeU7woMZorVNfAbxboGIuGku4XCNPonAatzMNZLP93WRP1h4PzR6pt3Fkik6uY
+	 14iJw9bcK0OLJ9pPUaAzzchidjWZ+g5t4tGNAZ4gqsaK2JvJL830iJeGyHgOcWSQ39Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048915;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=QvMpBNnKTFpdOZUFpRu8p1F4ZLzqRGE8LkYnPnuvhRw=;
-	b=M3oUCESCqHm32QWhUsP1JpuuOMuFHsIoMAmFS0gOEDnAFUuzv/00vI8X8sByWl6syS3F
-	 mtpV3sz7s5V6VooUXton2HL/MNYZQvtAju0/uf0AqXOwU0J9uVqfH4MaziAYW46bwptar
-	 JHcpcTIbfW6GtJwTRAf2lQwej3gqMZ0LcgxJ8l4qcOgBTVuNbBDVfZCMx/hr9tH1tsy6d
-	 oeiLW3M1AYZ78m4CtpM2pDtGwJR5zS3jLK30tR4mPw1yqxMmOfhGKeCn6d9fbhcivDQjn
-	 ktkWYnIeWsXZAILM2zt+d7jyP9+XKmwrWZ3/VkISH2Je4ncOooG0oMwvNR8oKGkRw6A==
+	bh=SMGbKVNWVH94KZte8MWYqEeAj1Jaiz///jEzY3LU7Gw=;
+	b=d3GNRjN0FmWA+iwLIxWJ8j+u9Nnl29tdSm8AFoRfBXyZpx6viqNNY6d9c6qa77SSRdtR
+	 hx+ErHKZtG1N8H/i9CDj5YrlFCrre3bzldx6lzH+xjOuC3DFUAk5vvyrgQEkvvlNU7TP+
+	 OHPhh1ECC1l2kLTgzjXP5K9Wz9A+mFzHKFQZjlm4J8d/SMQeXdAE34e4cCsnNynCKVLff
+	 e3S6R8rbNki7bmVX9Mrw96C2vwtJilXhiuSh+1FUu2mL5D7hHYtySw0GZQEJOn1y9J0LW
+	 81bWPMCx+XWiSN3uHillKacLY5CzsW33XRPbvmp5Y9UKMsVnb2iSWnaOd+FNcTi+LaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RfBqKJrx;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UzRNyhsJ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B90606A6B2
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B90606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C6E606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C6E606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RfBqKJrx
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UzRNyhsJ
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7BF9F1A1891
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:28:32 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id A2EA14E4181E;
+	Mon, 30 Nov 2026 14:28:33 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 535586007C;
-	Mon, 30 Nov 2026 14:28:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AC6C911EA02D8;
-	Mon, 30 Nov 2026 15:28:29 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7067C6007C;
+	Mon, 30 Nov 2026 14:28:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6691B11EA057F;
+	Mon, 30 Nov 2026 15:28:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796048911; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796048912; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=QvMpBNnKTFpdOZUFpRu8p1F4ZLzqRGE8LkYnPnuvhRw=;
-	b=RfBqKJrx/H5pbpuvoRFgcEYQQJdrDwNbZcODmHZq0eskUVjn2y5PfECpteJ1FghOfJb1qz
-	8IEm7VnDEkSKlx3GzuDo1SPhiSGkLxmni5maen0Thl58VbPHaBGFwegTqfRW6K+WNQiCJU
-	UHPUQ+iRrA+OI0u9M2Zd/RPzA2zhlp4yOJGOiWzQVtH+jxSx1vKzkY0PkM8bEqU3Oxpaof
-	KWyQsCHaDkyLg/q/IqiZ6Swb2KSzkhRUH47SNeGMJBlAheQZDJTsBLKFOMKQgQ07eVfYB9
-	JcedTSCvXkHEH6UgjqEzRawRYawRJeVz+8wZG0Rrp3YJzjNaiW3yB5iG344AVw==
+	bh=SMGbKVNWVH94KZte8MWYqEeAj1Jaiz///jEzY3LU7Gw=;
+	b=UzRNyhsJCk8ZTOe4PhJDD2lj+mDjKC21mLs5pa2okCF/t3ZbgQ2rZHcKdb8rutOSLPqlhD
+	GjtLbIef6Y/rmksyDVLBoDQtM9gpf9xyJNfOP/HF63E/vEQ2BtQMl05CUKnTkHvPRy5Q6e
+	gtJdWabBNkAWD9X2RWybTtqM4Jodv8OhQjpr7Fi8NKWlWJIdLMI1yaKyYeDC67xfA+IdVp
+	iKYHHqkTjidsXLPCIgaRgFG87AZX5P7nPk4kGFEUbJUTM9Dfo1gjHlJc/WaRW4jVBjwhrO
+	BHzdCyJtkF1RS9x+L82WFT56eF0yLhWCTmPZrlyjLXq/hZPP5vLjWZ0wz8vPGw==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 30 Nov 2026 15:28:17 +0100
-Subject: [PATCH v8 09/11] mfd: cgbc: Add virtual storage devices on the
- virtual I2C bus
+Date: Mon, 30 Nov 2026 15:28:18 +0100
+Subject: [PATCH v8 10/11] i2c: cgbc: Register known I2C devices on the bus
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-9-83734a668a98@bootlin.com>
+Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-10-83734a668a98@bootlin.com>
 References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
@@ -77,205 +76,49 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Add support for virtual storage devices exposed by the Board Controller
-on its virtual I2C bus. There are two device types: EEPROM for persistent
-storage and RAM for non-persistent storage:
-- Secure Data EEPROM  (64 bytes, RO): static and dynamic board info
-- BIOS EEPROM         (32 bytes, RW): reserved for BIOS applications
-- BC EEPROM           (32 bytes, RO): Board Controller operational params
-- User EEPROM         (32 bytes, RW): user applications
-- BIOS RAM            (32 bytes, RW): reserved for BIOS applications
-- BC RAM               (8 bytes, RO): Board Controller operational params
-- User RAM            (16 bytes, RW): user applications
-
-Use the at24 driver with the 24c01 entry (the most generic one) for all
-virtual storage devices, customizing parameters via software_node
-properties (size, pagesize, read-only flag, label).
+Register any I2C devices defined for the bus at probe time.
 
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/mfd/cgbc-core.c  | 129 +++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/mfd/cgbc.h |   4 ++
- 2 files changed, 133 insertions(+)
+ drivers/i2c/busses/i2c-cgbc.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mfd/cgbc-core.c b/drivers/mfd/cgbc-core.c
-index db22674affbd..ce90d7315007 100644
---- a/drivers/mfd/cgbc-core.c
-+++ b/drivers/mfd/cgbc-core.c
-@@ -13,10 +13,12 @@
+diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
+index 5b39778cc11d..c936b650a2d7 100644
+--- a/drivers/i2c/busses/i2c-cgbc.c
++++ b/drivers/i2c/busses/i2c-cgbc.c
+@@ -363,7 +363,8 @@ static int cgbc_i2c_probe(struct platform_device *pdev)
+ 	struct cgbc_device_data *cgbc = dev_get_drvdata(dev->parent);
+ 	struct cgbc_i2c_platform_data *pdata;
+ 	struct cgbc_i2c_data *i2c;
+-	int ret;
++	struct i2c_client *client;
++	int ret, i;
  
- #include <linux/dmi.h>
- #include <linux/iopoll.h>
-+#include <linux/i2c.h>
- #include <linux/mfd/cgbc.h>
- #include <linux/mfd/core.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/sysfs.h>
+ 	i2c = devm_kzalloc_obj(dev, *i2c);
+ 	if (!i2c)
+@@ -392,7 +393,20 @@ static int cgbc_i2c_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return dev_err_probe(i2c->dev, ret, "Failed to get I2C bus frequency");
  
- #define CGBC_IO_SESSION_BASE	0x0E20
-@@ -55,6 +57,131 @@
- 
- static struct platform_device *cgbc_pdev;
- 
-+static const struct property_entry cgbc_secure_data_eeprom_props[] = {
-+	PROPERTY_ENTRY_U32("size", 64),
-+	PROPERTY_ENTRY_U32("pagesize", 1),
-+	PROPERTY_ENTRY_BOOL("read-only"),
-+	PROPERTY_ENTRY_STRING("label", "cgbc-secure-data-eeprom"),
-+	{ }
-+};
+-	return i2c_add_numbered_adapter(&i2c->adap);
++	ret = i2c_add_numbered_adapter(&i2c->adap);
++	if (ret)
++		return ret;
 +
-+static const struct software_node cgbc_secure_data_eeprom_node = {
-+	.properties = cgbc_secure_data_eeprom_props,
-+};
-+
-+static const struct property_entry cgbc_bc_eeprom_props[] = {
-+	PROPERTY_ENTRY_U32("size", 32),
-+	PROPERTY_ENTRY_U32("pagesize", 1),
-+	PROPERTY_ENTRY_BOOL("read-only"),
-+	PROPERTY_ENTRY_STRING("label", "cgbc-bc-eeprom"),
-+	{ }
-+};
-+
-+static const struct software_node cgbc_bc_eeprom_node = {
-+	.properties = cgbc_bc_eeprom_props,
-+};
-+
-+static const struct property_entry cgbc_user_eeprom_props[] = {
-+	PROPERTY_ENTRY_U32("size", 32),
-+	PROPERTY_ENTRY_U32("pagesize", 1),
-+	PROPERTY_ENTRY_STRING("label", "cgbc-user-eeprom"),
-+	{ }
-+};
-+
-+static const struct software_node cgbc_user_eeprom_node = {
-+	.properties = cgbc_user_eeprom_props,
-+};
-+
-+static const struct property_entry cgbc_bios_eeprom_props[] = {
-+	PROPERTY_ENTRY_U32("size", 32),
-+	PROPERTY_ENTRY_U32("pagesize", 1),
-+	PROPERTY_ENTRY_STRING("label", "cgbc-bios-eeprom"),
-+	{ }
-+};
-+
-+static const struct software_node cgbc_bios_eeprom_node = {
-+	.properties = cgbc_bios_eeprom_props,
-+};
-+
-+static const struct property_entry cgbc_bc_ram_props[] = {
-+	PROPERTY_ENTRY_U32("size", 8),
-+	PROPERTY_ENTRY_U32("pagesize", 1),
-+	PROPERTY_ENTRY_BOOL("read-only"),
-+	PROPERTY_ENTRY_STRING("label", "cgbc-bc-ram"),
-+	{ }
-+};
-+
-+static const struct software_node cgbc_bc_ram_node = {
-+	.properties = cgbc_bc_ram_props,
-+};
-+
-+static const struct property_entry cgbc_user_ram_props[] = {
-+	PROPERTY_ENTRY_U32("size", 16),
-+	PROPERTY_ENTRY_U32("pagesize", 1),
-+	PROPERTY_ENTRY_STRING("label", "cgbc-user-ram"),
-+	{ }
-+};
-+
-+static const struct software_node cgbc_user_ram_node = {
-+	.properties = cgbc_user_ram_props,
-+};
-+
-+static const struct property_entry cgbc_bios_ram_props[] = {
-+	PROPERTY_ENTRY_U32("size", 32),
-+	PROPERTY_ENTRY_U32("pagesize", 1),
-+	PROPERTY_ENTRY_STRING("label", "cgbc-bios-ram"),
-+	{ }
-+};
-+
-+static const struct software_node cgbc_bios_ram_node = {
-+	.properties = cgbc_bios_ram_props,
-+};
-+
-+static const struct i2c_board_info cgbc_i2c_i2cv_board_info[] = {
-+	{
-+		.type = "24c01",
-+		.addr = 0x40,
-+		.dev_name = "cgbc-secure-data-eeprom",
-+		.swnode = &cgbc_secure_data_eeprom_node,
-+	},
-+	{
-+		.type = "24c01",
-+		.addr = 0x48,
-+		.dev_name = "cgbc-bc-eeprom",
-+		.swnode = &cgbc_bc_eeprom_node,
-+	},
-+	{
-+		.type = "24c01",
-+		.addr = 0x50,
-+		.dev_name = "cgbc-user-eeprom",
-+		.swnode = &cgbc_user_eeprom_node,
-+	},
-+	{
-+		.type = "24c01",
-+		.addr = 0x58,
-+		.dev_name = "cgbc-bios-eeprom",
-+		.swnode = &cgbc_bios_eeprom_node,
-+	},
-+	{
-+		.type = "24c01",
-+		.addr = 0x60,
-+		.dev_name = "cgbc-bc-ram",
-+		.swnode = &cgbc_bc_ram_node,
-+	},
-+	{
-+		.type = "24c01",
-+		.addr = 0x68,
-+		.dev_name = "cgbc-user-ram",
-+		.swnode = &cgbc_user_ram_node,
-+	},
-+	{
-+		.type = "24c01",
-+		.addr = 0x70,
-+		.dev_name = "cgbc-bios-ram",
-+		.swnode = &cgbc_bios_ram_node,
++	/* Add known devices to the bus */
++	for (i = 0; i < pdata->nb_devices; i++) {
++		client = i2c_new_client_device(&i2c->adap, pdata->devices + i);
++		if (IS_ERR(client)) {
++			i2c_del_adapter(&i2c->adap);
++			return PTR_ERR(client);
++		}
 +	}
-+};
 +
- static const struct cgbc_i2c_platform_data cgbc_i2c_i2c0_pdata = {
- 	.name = "cgbc-i2c0",
- 	.cgbc_bus_id = 0,
-@@ -69,6 +196,8 @@ static const struct cgbc_i2c_platform_data cgbc_i2c_i2cv_pdata = {
- 	.name  = "cgbc-i2cv",
- 	.cgbc_bus_id = 3,
- 	.fixed_freq = true,
-+	.devices = cgbc_i2c_i2cv_board_info,
-+	.nb_devices = ARRAY_SIZE(cgbc_i2c_i2cv_board_info),
- };
++	return 0;
+ }
  
- static const struct mfd_cell cgbc_devs[] = {
-diff --git a/include/linux/mfd/cgbc.h b/include/linux/mfd/cgbc.h
-index 63fdf16fec95..46e8b583bdb8 100644
---- a/include/linux/mfd/cgbc.h
-+++ b/include/linux/mfd/cgbc.h
-@@ -46,11 +46,15 @@ int cgbc_command(struct cgbc_device_data *cgbc, void *cmd, unsigned int cmd_size
-  * @name:		I2C adapter name
-  * @cgbc_bus_id:	I2C bus ID (from Board Controller point of view)
-  * @fixed_freq:		I2C bus has a fixed frequency
-+ * @nb_devices:		number of devices to add when the driver is probed
-+ * @devices:		devices to add
-  */
- struct cgbc_i2c_platform_data {
- 	const char *name;
- 	int cgbc_bus_id;
- 	bool fixed_freq;
-+	int nb_devices;
-+	struct i2c_board_info const *devices;
- };
- 
- #endif /*_LINUX_MFD_CGBC_H_*/
+ static void cgbc_i2c_remove(struct platform_device *pdev)
 
 -- 
 2.53.0
