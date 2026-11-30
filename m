@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049546;
-	b=0gzmqxraqPRY3cR7H6LqkKATg/rAPbrKomJrJZ6Px5zF/65jY8K5RkVY6PLxLPwqkUkf
-	 0mPZlFbrHDUp5kCPRXpRmcTavpIzbguwtA13AYRv9PofA4f972uDBnbMKmfw7DBJ4dCuK
-	 jCSHy88TvZkwG1hPv0TWtJU8mL/QfuweFTAzLJ4n5OPPqbeFPwJ64WJnP43WeVrIr5xzU
-	 J9Ti+0Qp28ogq6TKOgSYrXIuIuV/KObzxiLvvnj9ha8AdrhT2T1SQjjLl4wYbUBCskq2G
-	 Bzkpfv+6Wnk+J6/QRuNP+cEVmPebmc17VKp8NCdD4R2lzgtyTKuEmaO1uounMO17eKA==
+	t=1796049622;
+	b=GErIQQZ5gjJobKphjoaWj6b/PRYizFExMBSLyqihro0TkNLAPf4TYLEj34PegBGyPbBU
+	 IqAJo0AxRPTE1y/Fl8rkExslKDOQSLq9e1EfKHtTtF+FYjg9vpwcw6RD/nBS3Ixf8bkbV
+	 ycyMu6dIrOP1o+f7aLJegD2+AJGtGH0eAKGk8/m2gpuhSSWDI7QDEIGd5wuaKG6e/b7wl
+	 9ZQFXC4S+lVxw6nE8yw24y1owjn/0OHUBM6JBx1iYereYLRk5tuq9QO86dAHc0Zj6ILVK
+	 3+jcs02vZ8UN96HvvINksuouR7gjRE5OvncFWAPTPxGDFOjVFPYg41iWOoWqSPQnaBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049546;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eaHaBtWDioHDFJBygw+YeYypM5mqzqQo/lVyTeRQmzM=;
-	b=LVuYMxIhfg78KQt2a2TsJ3LYMYIyBa5lI/DLXwQAvvkdaqm/275cxgAEig1kmbuvXWGL
-	 Cz4kL4kdWzDTtuLkZkwJHAjciLag20A4rYT9QswS31EYyDrxc5ui30mztjOMjinxnhIXy
-	 +I998dUUePHg60joSCWC5pJk61d2YkBMc3mC4fwuYL2S+c/31wpuQpTncZ3voyjAlVDgO
-	 CSCNI39nWehAuttFGRFmMvVgxScS+5j2FINgaDIyW2+MqnuZeEsI+SMC1oiMNnLPHLI78
-	 t8Wnvrqt0kisUmTnfcmTL/M/E/MgtBuOE/di258am8o294rUFU2uUL6k4Mk2EvwV24Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049622;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ikkeNYz3C+9mCbgvvS7OBKEYx9psbfP4mvPHYNwO2es=;
+	b=z0F3jyURhiIcPGNfXTzsRccnRMJgm2XnXrKtnMC6059adyOKpkuSLXF0+Yx39bXh+9nc
+	 qMcp/M9iAEpnbDxCk0ggDvnOMUNMIA+3sB2MtX0LONm5l6t9+yOwB5a9U2D6KYvH0puZ1
+	 kfXmC79vZ2npTjyMo30oG6uZBlv6k/zbn+/mTM3EYh+luR1huzeS+8xblU/zXrFZxfGQm
+	 fkbu5NiP2VPJ4TkBX6OQXQDMZsHaVDTCghiU8U9YDZO0bg7UJ0jNavNiZ8VMKC9qk8pal
+	 wgZz/ytOV3vCI3ZNi00nYHgYSSxvoqjDXE5LFVw2hWz97XFHW57sHytUIfh3JBabduA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbREN1YR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ow0w5InP;
+	arc=none smtp.remote-ip=91.218.175.81
+Received: from mta0.migadu.com (out-81.mta0.migadu.com [91.218.175.81])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38384606A33C;
-	Mon, 30 Nov 2026 14:39:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1AB606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D1AB606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbREN1YR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A8A11F0092A;
-	Mon, 30 Nov 2026 14:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049545;
-	bh=eaHaBtWDioHDFJBygw+YeYypM5mqzqQo/lVyTeRQmzM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JbREN1YRj8A6/9o9QAhd9YSEyGabliSmskN9wq4/mNguL7tu53RfyflrMtJEizh8K
-	 ozGGjH0TpyPx4JS8BScgkFRCtuv6D7Mfa/PS7VM/OgTAw4kY2NmaIvovbB0o0iV3+S
-	 GGsOt84/L1JGaAkT0QO+jpewIRyGIz9vnChSD7R7+c+5n2gPsBq+NV2f8a1RMLomto
-	 tT6wdKlwvXaiiFNNTjtpzCxg8BDP37KClwuWCigXeIZs7dx7quqnzRZj5pVkEKcbsk
-	 lAhsLhTE3OHfJO+OqjvTcnr3ci/gqnYeddsXjTdhmB2kW/W3CAMuZYxqqVs12Vfhm6
-	 zZPTKAD7BShAQ==
-Date: Mon, 30 Nov 2026 04:39:04 -1000
-From: Tejun Heo <tj@kernel.org>
-To: Kuba Piecuch <jpiecuch@google.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev,
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Ow0w5InP
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GiDLDqiuVc6u2VD5l9IPcYoSO+opSg1hIApysAkpiSI=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796049619; v=1; x=1796654419;
+ b=Ow0w5InPGBIxVVDJFoEaHPJwYSBnKdYOSUg9rKWQ07BN9rowZ5SSHn+fNgFEb0oRkR29/3Yt
+ FKrsdLg7bQB7/wVcXGV+3p8wx8jZDbn+WBZEja5eZKN6xFc6Q6JpDb7Il2j2UrccRmz8DrL4bym
+ eNVVkV6IOr9IB3fGHH/ZptRYpycWGF8f3gOCfj1c0fEL0hnYiB/8fp814QemAEHs7xbDrqfHozb
+ W1yepD3SPl/7/kNvbtLyvRKPQG71XAaqUg6FaQlQ8GXEFqyOSQcl3Q9deMn0F62Hnv9l/aMPYWc
+ Yf6HFQOOaz+r7dpg3sdjtSGlIc2AoocMoiys/6XtMB/JA==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5c742610d8159681;
+	Mon, 30 Nov 2026 14:40:17 +0000
+X-Mizu-Trace-ID: 5c742610d8159681
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 22:40:09 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Dongliang Mu <dzm91@hust.edu.cn>
+Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCHSET sched_ext/for-7.4-fixes] sched_ext: sub: Don't run
- ops.sub_caps_updated() in an SCX op context
-Message-ID: <aw2KiAUML23tN-L3@slm.duckdns.org>
-References: <20261125153353.1364467-1-jpiecuch@google.com>
- <8e4043f995e96c0d4642287bc5009000@kernel.org>
- <20261130125254.1864040-1-jpiecuch@google.com>
+Subject: Re: [PATCH v4 0/2] docs/zh_CN: cleanup headers
+Message-ID: <aw2KyTPrbWeCR02Q@wyuan.org>
+References: <20261130092246.922704000@wyuan.org>
+ <8de8ce4c-9bad-4730-bfd8-da8982958be3@hust.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,26 +70,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261130125254.1864040-1-jpiecuch@google.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <8de8ce4c-9bad-4730-bfd8-da8982958be3@hust.edu.cn>
 
-Hello, Kuba.
+On Mon, Nov 30, 2026 at 10:26:46PM +0800, Dongliang Mu wrote:
+> 
+> On 11/30/26 6:01 PM, Weijie Yuan wrote:
+> > As discussed in [*], the Translator field (and related ones) is
+> > repetitive, redundant and difficult to maintain.
+> > 
+> > Let's remove them to make our source clean.
+> > 
+> > [*] https://lore.kernel.org/linux-doc/87o6cvrs27.fsf@trenco.lwn.net/
+> > 
+> >   [1/2] docs/zh_CN: remove translator-related headers
+> >   [2/2] docs/zh_CN: remove Translator field in header template
+> 
+> One minor issue during b4 review:
+> 
+>   ✗ BADSIG: DKIM/wyuan.org
 
-On Mon, Nov 30, 2026 at 12:53:26PM +0000, Kuba Piecuch wrote:
+Yes. After I sent these out, I immediately tested it with b4 to ensure
+that it could be applied cleanly. And I noticed this.
+
+The output I received at that time was that there was one "good
+signature" and one "bad". But they sent it out just one or two minutes
+apart. I was still wondering why that was. Anyway, I suspect that this
+problem has been present in my email service for a long time.
+
 ...
-> I'll drop this RFC and send a doc patch clarifying @sub_caps_updated
-> (may run synchronously in the caller's locking context as well as
-> unlocked, intended only for tracking caps and propagating
-> grants/revokes, with cap-acting operations like scx_bpf_cidperf_set()
-> belonging in ops.sub_ecaps_updated()). Let me know if you'd also want
-> scx_kfunc_context_filter() to reject rq-lock-sensitive kfuncs from
-> ops.sub_caps_updated() at load time, or if updating the doc comment is
-> enough.
 
-Oh yeah, if we can reject them, that'd be better.
+Hmph, just now I tried again:
 
-Thanks.
+$ b4 shazam https://lore.kernel.org/linux-doc/20261130092246.922704000@wyuan.org/
+Looking up 20261130092246.922704000@wyuan.org
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 7 messages in the thread
+Checking attestation on all messages, may take a moment...
+---
+  ✓ [PATCH v4 1/2] docs/zh_CN: remove translator-related headers
+    + Reviewed-by: Dongliang Mu <dzm91@hust.edu.cn>
+  ✓ [PATCH v4 2/2] docs/zh_CN: remove Translator field in header template
+  ---
+  ✓ Signed: DKIM/wyuan.org
+---
+Total patches: 2
+---
+Applying: docs/zh_CN: remove translator-related headers
+Applying: docs/zh_CN: remove Translator field in header template
 
--- 
-tejun
+Interesting.
