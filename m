@@ -1,21 +1,22 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.19
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.31
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796059614;
-	b=4uHAHxStp3l3PtgUQQtXOplBf07YHZrcTbsL1um8RqNxTRkaqW7C9h7RZEr6ui5qMmsI
-	 yQ6gLLv/xlDmqaPKJEPMrQrMJpN/YsGC6hFtB61sZXifqI2FN8F8SUozrpTq2DFVoU5sJ
-	 ixFdtZ+1tVNNee5hs7wme5j64mwsvtuP+nmW+rSTYNCQ0wAABRpdg7u1J8jdvyjXdCiRM
-	 ACdyFt+mOG0jQ78dp+HmmyicLOkOwqGMMPVdawUT03X1a+RSeB3+OR7U525I39PLvCFmj
-	 eeE/IVNrEk5HemjcRhEIkIgz6Cj0Qr4jYvYXTev0Lv1efK9WbcsvjEqPrhCsocp1g/Q==
+	t=1796059617;
+	b=uVwzv/0PQjUkqN/+jyym1+i0AYP7ZEOQlKtGcoDft0NTGamW/gIKdw4SzW/rcAysJS6F
+	 pJE6rnaholV2t2cvErwik1sSwe6EFyacpsMJrzlZTyrmQR5K4Ott7cdsd5/iPxWQyllJw
+	 ROe9FbgAgoyvp+AyFplFBQE9wNnLPneq55z3JT+eagsb+Pvgb0m3wlxbvUMZHJSyPGBjA
+	 kZYly2QP5pQzLbvZ565ReGeeTW3bmu4xy7LHmJzRzQBgtS/h4jAMC+HkvKDgqk7xc0FtZ
+	 bAMkBOMQpNqhSds/1mjP6m8HNtuuUniktTLlPvRBJCVajcMcVs6dzcfc90Jq0IUmb4w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059617;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -25,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
-	b=Stv0eaeNRf0aJrqoodzpI0rDZNxd4q/uLCcaPyj0tWudLrmmXycDAgW7wBJ003zlzEdu
-	 RF/isEftYlN38j0bcwqmVo3PG3Jaep6XIm/rjMD9s+XhRycPkUW12tq5O8qLZNsBX9jyM
-	 roGtfG8o6fDBFpSU2g8FnlXMGafTUVNMXQcPykJjdAg+XKTt8J+9aDXfGdUwe3neTcdlN
-	 sNsTcAhdX3nuTTmRh55XCZNDzv9DCYMCH/ujz8o6aB9rtRxTxOw/52OOyoOToEg5gG6v3
-	 RLXZg4a0MSWCEl0l3Fuf1Wx8Ha14vjU689bBLBWXrh05mLGMwxGBIHwx8pHAE/vUQBw==
+	bh=doQwhD8OYmWJJq+vAfEhzsGKI8gNdbMYTSYNuQ+XL5w=;
+	b=bLxzk5cpvySnEeBlBWWgYPYs0zQXkYHELrPSJdUsbW3uZo3GAi0tQC6FexyQyXNiym3V
+	 AWfMgbSCE2H5V3tYsCIz6j2WGyOC/bcbP4zgtO9I1Oop4EZrfB6JlCtdWG8r1nMn6nP88
+	 7QgVUFYUR3Af4At34Y+qilXzDMBbTIL9YJuUV46a/ub9c5nIfDoRgC+FsV2InqVHq7gRY
+	 kXdJJYIBZur/Cw4KbTc1mflMSww35IojwKSmOeMwBvDGwTcmsxXd48KL0KFntvhzO/+bK
+	 yYdZeNDn0l9oVAiGcHzsxJlH3zcVUUj5d0Ajl2PS2HbgY9cx3Bi9DnVFqwMSo8BM79Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bl4ivkcz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.19
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011019.outbound.protection.outlook.com [52.101.52.19])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=efb7E+RQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.31
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012031.outbound.protection.outlook.com [40.93.195.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6556606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6556606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9E8606A33F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB9E8606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bl4ivkcz
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=efb7E+RQ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Zm+CozuqD58lkNChqzCbB19wifzSUe9vPyGKMXSCLTn9tkRxEoMXWYFHtiNROGzp3heA/fIWoZP/+wPfKs8Zo156rYxIv7UOWCxhvexvMoVNv7etkfc20Eg+QB1yP0pEFKCyFArmtKLZmpdA+TEFIms9axfirKarwuYj4nV0/MzXku8NDFoqrSuJRYTf6AMrPlZx5an0RYOpkp574aqM1cihkUFD6Wqd81X5djrIJmfYKQffR7sBfyAEw/zBcmcWJ2L0YvyYZDqV6NJtz5ubAB+V/916VYDaEhuYK7pWU75zPcILCfCFpY0d2/GKdOgBYLMhhve7Zb6JYr9dmw/d6Q==
+ b=yw1G4b0flmvAZxATJaLrvVd6xrhlpLHnheF59oYs9FSbPkvQdQSz/ZJ0njp7HX8Xy2Fa8EZ4/B23+cVjRfgPUkAPRE1iLQW1QHHc0mdpc+k07zDeIcOzic/a0yLZjzGhMkXyqz7naXwtqaI4b4VMKg4tCAdfycpCHGqNwGUnfnaABoKkJe9hx3ukBPXOTA21Ncrl788pp2Ihq/E0ASFlimeVMVzEf+9sTz8YTvS/u8JVhsR75zcxuOTdImAcIV29EltfieqpH/+lNdA5NaROGjdPDS7shnXdWN5VzyDPqw6nt0IVbQWnHuRCNpGuQpLH9hG9YbalaeDFnErFqpg/0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
- b=UShQwvWAUMylGybS2ytHT9xFQW1p8n4vMJu+WwK/ZML0LocC8o7Me78seXRKtqL9ik6ZFOwH7PR2BO7R2BKF5U9RAKb51ZWi6gcJ/K30K/vfN6Pxu0Me9hLuufHkTKhzP61fg91r7ZhHAlFulHpVnJBspOt3nnkro+gU4aJI8/7C3M0TrCMc+Bvh9JBE2HCCtbGYh7FroRCBky4ucgReuBpQPYp1iPxPuzeNEoLgtnQnwF6gizE/cI3VdJzmtEyF9XX5DoWLedwJ1o0zYUMOiTlket+z+5EROtsLwDijZuaHAOyC2LWb28jtILRb0QvxRx86P0EnqfFzTP2C14/z+A==
+ bh=doQwhD8OYmWJJq+vAfEhzsGKI8gNdbMYTSYNuQ+XL5w=;
+ b=GPzZpzsSrQCB84IMDSFD2yn9cACXW7kHAvSHri9KS4qo/Pg5YtR+bV2KO/CUapTVL29dFTc4dhyhow2NejtVgM7BIgjY4QBv1dDbfFf8HjmqTyprMTMivdmrGMy5NSBytc1fTkd/AIUqvDJoz3Q3TGB+Nk/3DH/xXlEpYOzWVPjVhbs0Pbrh4QnyJzn8emWQYBwgAuWWq1KdDqHp9FXjirf4UtkvOzCzGxYhRH7AXiF92mhfpmIj/qSwWgQ0bbItwCNMlpsFCBIURaqtT2V+V0cAtpsVOX6buCICzfr6OeV5wtqsvCbGJ//GG+/PY3bpuRQYetZRME/58mmysIwbTQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=linux-foundation.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sCUDMF9OomAMh+B2vL0wL2OxtoC0huRsL01rzU5O1QU=;
- b=bl4ivkczy2ti524RUW2vc/8bB+XaoB2Ha+HFzG5Y5GQIo4iKeQq8QYNwb6xt7oQYxRyfnZcnCV4LjO0Vf3r048/T1tuhrclRoLnKkZg67/0x1SE7zZj4JT0h68Z+luyi/2joi92S3ocwvfOmSWgE4cI69EpiqhjI/VQ9XXsIY6Q=
-Received: from DS7PR03CA0268.namprd03.prod.outlook.com (2603:10b6:5:3b3::33)
- by SN7PR12MB7131.namprd12.prod.outlook.com (2603:10b6:806:2a3::9) with
+ bh=doQwhD8OYmWJJq+vAfEhzsGKI8gNdbMYTSYNuQ+XL5w=;
+ b=efb7E+RQo5w5jxnCLV37uV/6F6vKNAAI6+IgJ/bPuCDV/mSaP9IK4kMZgsLsQvU21Ju8uxXpIABw6615Eu9Y/oaM7GkYY447Bv5BbmeO9YSZGPoYk8Q7n217j6MkcVtRsANERAbpSlPAxk184y8vbW7XrJ8QegYvaNNef1DLRTw=
+Received: from DS7PR03CA0246.namprd03.prod.outlook.com (2603:10b6:5:3b3::11)
+ by SA1PR12MB8986.namprd12.prod.outlook.com (2603:10b6:806:375::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Mon, 30 Nov
- 2026 17:26:47 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 17:26:50 +0000
 Received: from DS8PEPF000000DD.namprd05.prod.outlook.com
- (2603:10b6:5:3b3:cafe::42) by DS7PR03CA0268.outlook.office365.com
- (2603:10b6:5:3b3::33) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:5:3b3:cafe::72) by DS7PR03CA0246.outlook.office365.com
+ (2603:10b6:5:3b3::11) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 17:26:47 +0000
+ 30 Nov 2026 17:26:50 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -81,11 +82,15 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb08.amd.com (165.204.84.17) by
  DS8PEPF000000DD.mail.protection.outlook.com (10.167.23.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 17:26:47 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 17:26:50 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 11:26:46 -0600
+ 2026 11:26:47 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 11:26:47 -0600
 Received: from pankaj-M75q.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
  Transport; Mon, 30 Nov 2026 11:26:46 -0600
@@ -98,10 +103,12 @@ CC: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
  Chen" <farrah.chen@intel.com>, <linux-mm@kvack.org>,
 	<linux-kernel@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, Pankaj Gupta
 	<pankaj.gupta@amd.com>
-Subject: [PATCH 0/2] mm/page_alloc: fix lazy memory acceptance before watermarks are set
-Date: Mon, 30 Nov 2026 11:26:39 -0600
-Message-ID: <20261130172641.237214-1-pankaj.gupta@amd.com>
+Subject: [PATCH 1/2] mm/page_alloc: rename cond_accept_memory() to accept_memory_to_wmark()
+Date: Mon, 30 Nov 2026 11:26:40 -0600
+Message-ID: <20261130172641.237214-2-pankaj.gupta@amd.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130172641.237214-1-pankaj.gupta@amd.com>
+References: <20261130172641.237214-1-pankaj.gupta@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,62 +122,123 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000DD:EE_|SN7PR12MB7131:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02f28484-44a8-431e-6dec-08df4f071c94
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000DD:EE_|SA1PR12MB8986:EE_
+X-MS-Office365-Filtering-Correlation-Id: 21c639dc-2f79-493a-1197-08df4f071e6b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|7416014|376014|10067099003|261022075727099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|18002099003|56012099006|11063799006;
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102130727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261102123227099003|261021121427099003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	+i3VQvn1OOK4BXqIkjy50qKgPU+MYq7jekrEMOfwWhp3bIUmYRvIO9AACh+mbCfr0qegakuQxnf93ZJYsUHxVOYZiU1BuNd8Z+T1vWffkNFBAk59bJrZlqOvKE+zyz/Ygfhaa62bS+73Nn4kZL2jS9C433O2giiCRk/PaNLhnV0pYFilOdbpPnaFyETB77npNQGzQUNxG/hqFDnSk7W5YyOSLz+dujfYSo/BOme64FhWmR/elEft7PYSyBCdELIfL5LP7WGHvfHcSj1t8tNFA68IPCYreLZGt3NIwDsEFkMKqsuci41B8IstNW3LsotOFYHFDlt+2EztkCadxohWtg6LQGEQeTaVz7Cyf2d0TQXCSM4/VM6XK6yfU0Sub7lbSBw/W/ENcjCUVJ+X+TYwHOgZHAim0qfTlMOhBStDwffYvn9IoNkYo6VP5Y5pDmjfYDsbA3RcZm3VMfTtosVug/7WbgSD5jd6+zldllV2TwszVH+fIAtwUJseR87itPVK/JNKZwpo498uh4Jz1Mlz7OC76NNse3qKGULz96vRVMEMpcdVCgj1g63EF1wcnyrwH4gyyz6750Ho4ztB4ZbfP0L7ZgdKBYs1H6WgjIxv8wKpeaOAUjhHL2jm1qoy2UPCxmRnttlSP8ZNkviVEZknEnrsnXs5aiHwkUxnudecGmaPX1ru7VJng/7bhxyOusjmLetbdIXZWdpJITom8zR6+w==
+	1Exwj6X5q8v3FOg4IfH4KeYrCUUIsy3/vMFmpn5dFeXrGO5n/63MfjGnnukhtXdj3dsfvk4o+Er3RPpLTHg4McgMUdJJ54rwkf1d2V5dPhP0sWCMCbeCVwjlNPUInGo4uOiBznPhyBw3BfjsXl/BU+g+VMiACchqeavKlo67bbfm/hiPZlOx4nvhZbLF7i7rC1VmUh0X5R9nw4zsjtd0E0uxQFFdtG+5Py6TZGtKvfI+fj/fgHd8r7uGTZhgEJda09TIn/9+MVXZCV+6Tdzxgcru/BCFHvuvSbbU7iZDY8+tQyr+A5AbVRVOSjbDrZFZ3ftFEaDNhXGf0vSA+xTUo7D0JMhN8PKncNLDHqbEWR+JwbGpSzA9h/aCQSdCM4RjGl2GgviLtfHSs6BPeg4y0erhE5vhuEuT+kNS8xfk+ID/YkHoRcuA0uyDuR7q8gLxFSyoy8OmVQ4G3/Vc9hRyw9ySTmCQ6pOfronZUAeSrE3+Ua03XTQb9vdpsEqszxWp1A1yqCUqt3XfZX+U9apCVSDKJNVlwgzpd0h54zmK8PTLWu2exm7wbOtIf3IcFMprh4UAhyuj6qGSyobtas6WCAn2p5/XgYZXgbCm+9+XZraZ16McFDVaiSWIm+0K3oj+0DSn6rTKchzd+aH4vB0XnOFGViPgaZ0LOOKDM+j3M6uw39EW5Pu9igIh9M+fbW4GGXs3WH879LZ6Deo3Ombirw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(7416014)(376014)(10067099003)(261022075727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(18002099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102130727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	4prKufupPwqHRqFLT95nY3l0QJ8dSnLK9vcdBohln0rR29aHdHC2tJO0uGS45sflePlf1yOTGnCXmrJLvwbj63xIxCKtqfz8/NwGVxjkeeQOTjTMCLw/DM9mx9hlkv2PWAu8ZLvVIdTlKXMJhg5TqQv5HJnGa7QWT718y1JI0b+C3om7kVvakKiyZyAM8bRZPNft3doDIF0GU2uqJCwEwEanke8U2WjYuJudiEcOdJ/wcH+q3yG1I30tcZObDJbRVfweqJAxn4+PFHBL6txDPWtvBGAGXlWtFyfhW6W3qpHhw/Py0E2xDxm/SO2bmZgFAUrCv2N3LclocGsoy/DYM19lcXEg8HkeQWICSdjdgQbNJ2aOq5nLrjGmJeXdJGTEwsG3GE4QQ4llQwImIvX5AXdst8QP1O91KA2I55X/Sb7wXS8QS9Ym74F4xpSiwika
+	2C9in+3HeUswEamk2QMwMRckqyK89o0ePWokAk5+pqcjftXS8lCcTJ8XCASxOp/QzHihcnmnRCWqpYLE3RNGvwfSHG/lxzgvlwS1Kfs+lllMKQwQYpYc82NqzFOfPCxVh0SxDskXYpNF5e/qUwxeWjRC6jPIj4529mdCMLbgpFlRvn2+biS9F7wow5oR+2ZqK2nDXTVW/IoZmEWdr3t1Sau+pQ6pxjC329dBC2IAppo18PJBFHXD27xmxo15XdE8X0Oj33cDZ9hXSZq+Z2RECekULa3YBtZiK/UDa370GtgcPuCdosZsSCgHGYhJCbdKH12qgvuyxMhLOmftQ8vWGprDTW2lM39LCzFDt4q07GO6PG1IWjy+iLoA00GW1clDlyeiyKyS4IaDGShAizc0k0e1unJaqJuwvbwn66rCq4Lyu6Ke6xqWaYkO58Nwr8ZS
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:26:47.2001
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:26:50.2846
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02f28484-44a8-431e-6dec-08df4f071c94
+X-MS-Exchange-CrossTenant-Network-Message-Id: 21c639dc-2f79-493a-1197-08df4f071e6b
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	DS8PEPF000000DD.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7131
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8986
 
-Lazy memory acceptance should accept memory only when it is needed.
-Since commit 800f1059c99e ("mm/page_alloc: fix memory accept before
-watermarks gets initialized"), one MAX_PAGE_ORDER page is accepted on
-every page allocation until the zone watermarks are set. On a 19 GiB
-SEV-SNP guest this accepts about ~14 GiB during boot and hence reduce the
-boot time.
+cond_accept_memory() accepts memory until the zone is back at its promo
+watermark. Rename it to accept_memory_to_wmark() to say what it does.
 
-Patch 1 renames cond_accept_memory() to accept_memory_to_wmark().
+No functional change.
 
-Patch 2 accepts memory before the watermarks are set only when an
-allocation cannot be satisfied.
+Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+---
+ mm/page_alloc.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-SEV-SNP guest with 19 GiB of memory, memory left unaccepted after boot,
-before and after this change:
-
-             before      after
-  4 vCPUs    3.1 GiB     14.7 GiB
- 64 vCPUs    2.8 GiB     13.9 GiB
-
-This also reduces the boot time of the guest.
-
-Pankaj Gupta (2):
-  mm/page_alloc: rename cond_accept_memory() to accept_memory_to_wmark()
-  mm/page_alloc: do not accept memory proactively before watermarks are
-    set
-
- mm/page_alloc.c | 59 +++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 42 insertions(+), 17 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c913..adba323ba894 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -299,8 +299,8 @@ EXPORT_SYMBOL(nr_online_nodes);
+ static unsigned long alloc_stall_warn_jiffies = INITIAL_JIFFIES;
+ 
+ static bool page_contains_unaccepted(struct page *page, unsigned int order);
+-static bool cond_accept_memory(struct zone *zone, unsigned int order,
+-			       int alloc_flags);
++static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
++				   int alloc_flags);
+ static bool __free_unaccepted(struct page *page);
+ 
+ int page_group_by_mobility_disabled __read_mostly;
+@@ -3902,7 +3902,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 			continue;
+ 		}
+ 
+-		cond_accept_memory(zone, order, alloc_flags);
++		accept_memory_to_wmark(zone, order, alloc_flags);
+ 
+ 		/*
+ 		 * Detect whether the number of free pages is below high
+@@ -3927,7 +3927,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 		if (!zone_watermark_fast(zone, order, mark,
+ 				       ac->highest_zoneidx, alloc_flags,
+ 				       gfp_mask)) {
+-			if (cond_accept_memory(zone, order, alloc_flags))
++			if (accept_memory_to_wmark(zone, order, alloc_flags))
+ 				goto try_this_zone;
+ 
+ 			/*
+@@ -3964,7 +3964,7 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
+ 
+ 			return page;
+ 		} else {
+-			if (cond_accept_memory(zone, order, alloc_flags))
++			if (accept_memory_to_wmark(zone, order, alloc_flags))
+ 				goto try_this_zone;
+ 
+ 			/* Try again if zone has deferred pages */
+@@ -5286,7 +5286,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 			goto failed;
+ 		}
+ 
+-		cond_accept_memory(zone, 0, alloc_flags);
++		accept_memory_to_wmark(zone, 0, alloc_flags);
+ retry_this_zone:
+ 		mark = wmark_pages(zone, alloc_flags & ALLOC_WMARK_MASK) + nr_pages - nr_populated;
+ 		if (zone_watermark_fast(zone, 0,  mark,
+@@ -5295,7 +5295,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 			break;
+ 		}
+ 
+-		if (cond_accept_memory(zone, 0, alloc_flags))
++		if (accept_memory_to_wmark(zone, 0, alloc_flags))
+ 			goto retry_this_zone;
+ 
+ 		/* Try again if zone has deferred pages */
+@@ -8037,8 +8037,8 @@ static bool try_to_accept_memory_one(struct zone *zone)
+ 	return true;
+ }
+ 
+-static bool cond_accept_memory(struct zone *zone, unsigned int order,
+-			       int alloc_flags)
++static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
++				   int alloc_flags)
+ {
+ 	long to_accept, wmark;
+ 	bool ret = false;
+@@ -8101,8 +8101,8 @@ static bool page_contains_unaccepted(struct page *page, unsigned int order)
+ 	return false;
+ }
+ 
+-static bool cond_accept_memory(struct zone *zone, unsigned int order,
+-			       int alloc_flags)
++static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
++				   int alloc_flags)
+ {
+ 	return false;
+ }
 -- 
 2.34.1
 
