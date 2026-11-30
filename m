@@ -1,112 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010067;
-	b=JtN9Xnz/pOnzxmq2zLnpsHuFKHeKiWUUl9Obo/nZ5rCaIjCFRxEusaLb2Qim2LVGUmJi
-	 Ezx6XjJY2gH5e1BlwiCoxmUwt4KNJ8nzs6ahB8Rfh4Rvb3nehSlF1aomtiRCxfpQA+78i
-	 D/AKe7J/f9BLIRHuEHHQEYUONkdVVbPZ41Ss9dAvIO6pdhYmIa3ztTGvFj7tUC2i3+cy5
-	 lCvM7tMBxbxOCxyO/llMKvd4Mt1SpBxRSTl2uBNrbSQYW1JUkBBPCDcsVqBXZN14huyt3
-	 D6+ntV+7j/bWwZUaxq8DVfhqj52q5ZUnftXon1A+rQx8DGmny5ouVG4D4yEmxFMFsUg==
+	t=1796010065;
+	b=APwGT89b2X6AcoIdYUDhEo68/sRotwRXxkVfYytqjDWfF9mgH8/ukdCX8GjaumP8FHUM
+	 +VDrADjV6+KcduDwjmm8B6skdu+1c0TGv7ujIhOyAVsWCs0WXQxHWfmaUlUitfEwQn5NY
+	 6w4Aaw4vChElkGw22z9PLTN+37T0EQB12hHqVl543MAzCD1YNFlEF+DNUFe0Ha5QI1I4M
+	 WB6DzDcNo7AeR8oe7ykaZ1q9Xm+vzfYI38ys7zYf0Ox7gbGd/ba4e659Iz6mCZPPCCng9
+	 A5wIV1CrOk2SbQYXFdq+VzXy95O4O3/xFMc+lxHT4Hjbvz6woIDrMfjy7lMU9pAiWAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010067;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=;
-	b=UFk9+lmIQYgvOdVKhCGlB0CIKs1q2++Y12LyxfbkhV6qR5hSwp4eDZx1RLmcFULoSius
-	 xgfIqYSwOIP8kI/Lsma4L6InBbNZCfIjKizvpXIJfeHYzgIENLB6U4zelxcakfCwJ02t1
-	 OcyXfV/XW5rDF5pPDahSk+rR5Ug3Zf/NsVgWb6qnzh0LP8Qe8oYDOBA+l5HvvljkrZP2B
-	 vNQRZopSGbqqwsysDga4mswl9ofHKrn3bi4DqvnnY2PPhNNjFK9ZJDkaDjO3kEyPvPzUe
-	 feqkfJ5cSku3DbxQcsTTwWojen38Uw7xNHzmccmPRmhY2wQdJYv0hBN1QsUr2b3bhfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010065;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8/+0dUFmCYPYVHHPWnBr3gwydjkHMWBUzJV6+jsnzyA=;
+	b=pM2nx/r7nMCB25R1ptYzR8DYJD8e1Ekwzu97h3FJDKfQgbeE8Kllt7A1IhwcTlVdDaJg
+	 mIuvUYVKmhhg9cXcN0IBv8u6weFiz0Bp4eLcekh53CN8hijfHoYIogyiTjfYLrs3+Xjx/
+	 lCbKlcaL46snksK5oA5oCLyQsd6M9pqzTA25bBV/EGjjCDvsAb4fPGd4mQFmXBtR7wfnW
+	 qEKEFMtxo0gfnCGoXjy54sIFu0n4jrM4U1n3jEDAKyDE9mx9hEsgHmQA3saL3JgZpy4fG
+	 uRTFQfvaSog+j+sSUij231+FL4Jy9UB0Soyz2grw/eaYVR9r5j9PNSlDSglsRMyuyUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RpbG6+qx;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gIqGlEyp;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DbkknaEN;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A25606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A25606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC23B606A329;
+	Mon, 30 Nov 2026 03:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC23B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RpbG6+qx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gIqGlEyp
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU2QMXV3632287
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:41:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=; b=RpbG6+qx5AQ0QNxc
-	LSWLhzWmjENvBWoKuG+B8F5zYWYmVTrROToRjv3nSctj5VHHbBFkXDVfBMHmkZB1
-	t0TGOCxxX+kb4B1mQ6ToIxhlXAg/MaJ20CMv8tHZyfyO0XSCM3bS4OZTQNXUyP84
-	ygPBJ7D4DWMMNBHI7kgo/u7+5eHFmsLj0SAwFqc/z0pswJP6nGlvL5VPVPjH+yO+
-	t0HAEnSJPPY5sLSri6S9CRjePIVBJejHllenK+WNaECVw7SSHISrlj0EefU6VXv3
-	GvlxXgnFz+5ktHFe/fuLSwxtatJvuCDBSgMumF+pTFj6qeHYX33CaUvsL075W2iq
-	9+pmnw==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1r6n3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:41:05 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a0619b1fe5so8020785b3a.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:41:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796010064; x=1796614864; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=;
-        b=gIqGlEyp7Hjwg1izU5YAaph0ke0QTIeig8yt87d6hK+/TW/w4Yn+ZlQVyJ7snF4QLz
-         tXLbLlWRIUcNr/7j6ei6+rZY35RbJBoCXte/xdUX4oo4UPSQY2WC8yvTAJZNykEgNZXQ
-         vkk8cteRkJcBEdFGdt97mTWw63Y545slnBuOIvKsaumh2TH4IGF19EZYhnb69DJBwosT
-         OAjh6ZgUl4OGtRB1fcCxYcCQB1YRf7Twwtmesbtzvsn6w04+Uk4OtlPWmlkmoU0UdPUU
-         r16r4ACRYA9HD5Ik3EzGJkDXPWA5GCTHdrJRO8zgOQALTFpR9pkOzESLngCMfHMNcswV
-         kqDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796010064; x=1796614864;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mKEod3NywjmA360GuG2TSBZsafPGFU1/lmvqUrmhPYE=;
-        b=s4t9+TBhC5tpFwXrxL4iLUIk9h1i+hQ7Ibr3RstIeJ8U0stItZusfDARLZojlBS2Ul
-         i7Gh1tLrz3Ppd8CcdIlqj+efqwYYu/t9rI6EF7SqJfR/XjdROR+Dr33JmTJE4E/qf51c
-         74MbMiT/rPdoJp+LIgFifP4+K2Aoykf+xAHnrXo1GdMqtMDKkxIoLSq5szyIrT/WZ0hA
-         Y563n5pEwaUWKNb0rv9FqyBBpZMPtyIKdrHrTu5s35qeXO8StVdxoFVonUPQ2T6v4IJK
-         jAaoIghV9Bglk45BoIdAiuXkFSgXDx7fTvlIUo1ghh+QubnraaJAxT+8v18+Nszw5fyq
-         yNRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCB09DhYgHJYILQRhU9uO5lsQj3VJmrO/CVw2srZ13VIGEPt4dCH3K3F3O8NQoDkxIBRL7Ek3KxXWV5Io=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qnvVhSmBqRkHd2FK7CCdhVLtLauhP0twJHv0skUSKsrFGaxw0
-	YZlLEXnHwDmp0YbUpwIK573y70qqD2VI7BTgaaB0qi2xZoPZrjZA50BvsX3V7a0dKuzgJAAbmKO
-	4cPK05Df2ySXFdwISVFpLipi0yP98MCabxWBW1n9yJ4o35WJL6WE0CvWUjzjWC9aMO+Y=
-X-Gm-Gg: AZFdTZeqyC19Ygc1gDEGVa0aTBG0QY4XV4ZwSogaMVrIzbx4VMSeFzds7RH475yv1X1
-	novEsXpYvlKbYRf3HzGAcCif+bN2jg9gHJUBFHlx4nknYx/GzpYbNaSLkUHj0nzlUZtdwCfBAOo
-	at9er3UES5zsjWz+ha+GxHvRg1bk6w9GyxGxOLRHPU3HgHFqLXHSvx4KxCZxOOV1/iv61Kex17t
-	yfVs1nOwr/87VjtyKLil96X7jOo7xkXUJiUbvW1q1wcoyLTxIRJrxSG0dEEB8MOEcsqq1XfEeL6
-	l3wJ6W33ONnK1rkEx1ev+t+KCLLgacDkKaOeJFe4Av9tzYWfsyX8NfYhai+RStxj+hb7/KLnDEq
-	UOrA5+yNLIUd9wyIRGWC1lTJqwR4IqyCdiMBbWhvdBBvO6YWY82Fz+BuU9qggpU8sAQnrcKYDYq
-	SKS2VoAYmx88/ZGdCMwkOXD6qQ+ThOnskIWikUxcy4pixD
-X-Received: by 2002:a05:6a00:4299:b0:89e:9560:fc7a with SMTP id d2e1a72fcca58-8c87c38b456mr27619715b3a.29.1796010063994;
-        Sun, 29 Nov 2026 19:41:03 -0800 (PST)
-X-Received: by 2002:a05:6a00:4299:b0:89e:9560:fc7a with SMTP id d2e1a72fcca58-8c87c38b456mr27619684b3a.29.1796010063484;
-        Sun, 29 Nov 2026 19:41:03 -0800 (PST)
-Received: from [10.133.33.226] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c05fsm16908488b3a.17.2026.11.29.19.41.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 19:41:03 -0800 (PST)
-Message-ID: <4e89e29a-ac24-488d-bad8-782c12ffdf1c@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 11:40:59 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DbkknaEN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796010065; x=1827546065;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=Kw7qRSXz5TWbeYzsdNtIhBq/3PGC/ETWZTD1p0JoEvc=;
+  b=DbkknaENnIjRNhAAnW97h8crGLcV4fa63VbhKa8GaGC+60gp+a+e8V37
+   lvixV2FZ4VgBlOZj5rsMCoe0Cn3IOfyNgqpyDD527LR1DiqYEMNL2oWLB
+   5Ms8DEzAbT3dYC3lLefiG+WS58K45sg4kl+Jot12qI+HHOfoDeC2ulJIp
+   HFReDQgbU7XZ43O3anHx6i+LBFy8czj+xu8JJxJI8ckH2rgUDnuu24ZgK
+   yBAmdIiUzgJIv8i3aaY+iwWeNgkOy0GHnKBuUWaY99/0Kt/8fMr1hya1G
+   WWULJEhfHeLHCi6oZahZjda/9l8AlBrJqVtqQc0L8cR/tP+PTz0qorCKG
+   w==;
+X-CSE-ConnectionGUID: FntJ4z3kSu2n0JwjPEkQCg==
+X-CSE-MsgGUID: rKKmvFofQOKdvZ5wZhDPhg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848331"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4848331"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:41:04 -0800
+X-CSE-ConnectionGUID: bjQG7fLHQSKgBtox6b0QoQ==
+X-CSE-MsgGUID: olA5PuA6QAqgt9+XUpBgxw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12951073"
+Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
+  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:40:55 -0800
+From: Kris Pan <kris.pan@intel.com>
+To: tglx@kernel.org,
+	maz@kernel.org
+Cc: mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	x86@kernel.org,
+	peterz@infradead.org,
+	frederic@kernel.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	longman@redhat.com,
+	tj@kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	dwmw2@infradead.org,
+	baolu.lu@linux.intel.com,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	iommu@lists.linux.dev,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	linux-hyperv@vger.kernel.org,
+	bhelgaas@google.com,
+	lpieralisi@kernel.org,
+	linux-pci@vger.kernel.org,
+	steve.wahl@hpe.com,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	radu@rendec.net,
+	linux-kernel@vger.kernel.org,
+	Kris Pan <kris.pan@intel.com>
+Subject: [RFC PATCH 06/10] genirq: Align affinity notifiers and IRQ threads with isolation
+Date: Mon, 30 Nov 2026 11:37:04 +0800
+Message-ID: <20261130033709.2704805-7-kris.pan@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,122 +119,293 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] rust: cpufreq: mark Policy::data() as unsafe
-To: Bilal Hashim <AeeSec@126.com>, Viresh Kumar <viresh.kumar@linaro.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-        linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261128140253.1927-1-AeeSec@126.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261128140253.1927-1-AeeSec@126.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0cf051 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=gnbuhwpKAAAA:8 a=aqzBIk_FKxqTBtLDkqwA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22 a=HL_VsaX-4L8esMsM0cMV:22
-X-Proofpoint-ORIG-GUID: W5GFKPt9U5hP4vbw2HlC0xVMgjjP3U6L
-X-Proofpoint-GUID: W5GFKPt9U5hP4vbw2HlC0xVMgjjP3U6L
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxNCBTYWx0ZWRfXx0UINYLi4Xzm
- 7/R3MBIXnbfv60dGYPoUpeX6jSqe0hIzhLxLM2v7XPv4XacrCsOWrS/HpM7tdLJVdLD3Hp9G72A
- lEYjeF956uCXuxOFt5hv0juNHiMbceBZkzCnWaV0AGBb36vCo9XgpQpL2G9Fj8lukcDTGLt9nC2
- OInAg2Pe7mdGveMjn57FV3BZqazHEZQKLBRw94tkxEYlMzWdkfKirknPvyGr22sya3W3hPTvhd1
- TqCoEtnWic9i/MBT6OT2nZ0+GHDyYlfKZ+7tFL+/7XkxrGiem/Z7kYDO1nlYGsdgiT/UHtV0Wd5
- 9PWHbW/ctPh5dRn9tVIooggVnUvUUYivuKviz2UQTap1QPa9dJO7s++68DqtWWngt7h44Irnq1s
- J0MoghC8tzZo7UaZN+ORiXWClyRnyAveLYeImzN9+X0MqQP2pHFFnQmB403aE4OXO4s9Fx8Rk4s
- t4/Vv0ju1z3JvYEFBqA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxNCBTYWx0ZWRfX81cmF0Xi+SIv
- Z6NpHBni6gCgyjK9gLXpXc1vBWnYrNrMA6a069K0isvFuI8mLmofbcwxjNXubmZFmjs4z/nmaSZ
- i0kkybXI/A8n8+nBQNVCJE8ypPa0Tz0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300014
+Content-Transfer-Encoding: 8bit
 
-On 11/28/2026 10:02 PM, Bilal Hashim wrote:
-> Policy::data<T: ForeignOwnable>(&mut self) is currently a safe public
-> method that casts the untyped C pointer `policy->driver_data` via
-> `T::borrow(...)` for any caller-chosen type `T`.
-> 
-> Because `Policy` is not parameterized by `Driver::PData` and performs no
-> runtime type verification, any safe Rust caller with `&mut Policy` can
-> invoke `policy.data::<WrongType>()` and reinterpret `driver_data` as an
-> arbitrary `ForeignOwnable` type, causing type confusion and undefined
-> behavior in safe Rust.
-> 
-> Mark Policy::data() as `unsafe`, document the safety precondition that
-> `T` must match the exact `ForeignOwnable` type previously stored in the
-> policy's `driver_data`, and update the in-tree caller in
-> drivers/cpufreq/rcpufreq_dt.rs.
-> 
-> Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
-> ---
-> Changes in v2:
-> - Update caller in drivers/cpufreq/rcpufreq_dt.rs to wrap
->    policy.data::<Self::PData>() in an unsafe block with a SAFETY comment.
-> - Add Fixes: tag.
-> ---
-> --- a/drivers/cpufreq/rcpufreq_dt.rs
-> +++ b/drivers/cpufreq/rcpufreq_dt.rs
-> @@ -178,7 +178,9 @@ impl cpufreq::Driver for CPUFreqDTDriver {
->       }
+Filtering changes the mask which is programmed while the requested mask
+stays as the driver wrote it.  Consumers of the affinity notifier and
+threaded IRQ handlers have to follow the programmed mask, otherwise they
+keep steering work to a CPU which the partition just took away.
 
-The patch does not apply:
+Report the requested mask from irq_affinity_notify(), as upstream does;
+a pending move carries the newest request in the pending mask.  A
+consumer which spreads work over several CPUs asks for the mask the
+core would hand to the chip with irq_copy_programmed_affinity(): the
+request (or the pending request) with the runtime-isolated CPUs
+removed, or the automatic relocation.  The effective affinity is
+deliberately not used for that; it is a single target on chips with
+IRQD_SINGLE_TARGET and would collapse a multi-CPU queue map.  A
+consumer which stores the notified mask as the request (net/core does)
+must not be handed the filtered mask, or removing the partition later
+cannot restore the CPU.
 
-$ git apply 0001-...patch
-error: corrupt patch at line 43
+The notifier is queued when the affinity is requested, but a deferred
+move programs the pending mask only from interrupt context.  Schedule
+the notifier again from irq_move_masked_irq() once the pending mask was
+programmed, so that a consumer which follows the programmed mask
+converges on the new target.  Only do that while runtime isolation is
+active: without it the programmed mask always tracked the request, and
+the upstream single notification is kept.
 
-The first hunk header is wrong:
+A deferred move cannot program the mask synchronously: a chip which
+sets IRQCHIP_MOVE_DEFERRED queues it in the core, and the x86 vector
+code returns -EBUSY while a previous move is still in flight.  Mark the
+IRQ threads whenever a pending move is armed while runtime isolation is
+active: the -EBUSY fallback of irq_try_set_affinity(), the reapply
+branch, and irq_set_affinity_locked() when a user request cannot be
+programmed immediately.  A handler which is woken by an interrupt on
+the isolated CPU can then escape to the requested target instead of
+running there.  A pending move carries the newest request in the
+pending mask; irq_thread_check_affinity() uses it as the escape target,
+because the descriptor affinity is only updated when the move
+completes.  When that target is already free of runtime-isolated CPUs
+no filtering applies and the thread follows the pending target itself;
+falling back to the old effective CPU would keep it on the isolated CPU
+until the move completes, which is exactly the window the early mark is
+meant to cover.
 
-@@ -178,7 +178,9 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+Signed-off-by: Kris Pan <kris.pan@intel.com>
+---
+ include/linux/irq.h    |  7 ++++
+ kernel/irq/isolation.c | 40 ++++++++++++++++++
+ kernel/irq/manage.c    | 92 ++++++++++++++++++++++++++++++++++++++++--
+ kernel/irq/migration.c | 10 +++++
+ 4 files changed, 146 insertions(+), 3 deletions(-)
 
-This hunk removes one line and adds two, so the new side has 7 - 1 + 2 =
-8 lines, not 9.
-
-
->   
->       fn target_index(policy: &mut cpufreq::Policy, index: cpufreq::TableIndex) -> Result {
-> -        let Some(data) = policy.data::<Self::PData>() else {
-> +        // SAFETY: `policy`'s private data was initialized with `Self::PData` in `Self::init()`.
-> +        let Some(data) = (unsafe { policy.data::<Self::PData>() }) else {
->               return Err(ENOENT);
->           };
->   
-> --- a/rust/kernel/cpufreq.rs
-> +++ b/rust/kernel/cpufreq.rs
-> @@ -648,9 +648,15 @@ impl Policy {
->       /// Returns the [`Policy`]'s private data.
-> -    pub fn data<T: ForeignOwnable>(&mut self) -> Option<<T>::Borrowed<'_>> {
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The caller must ensure that `T` is the exact [`ForeignOwnable`] type previously stored in
-> +    /// this [`Policy`]'s `driver_data`.
-> +    pub unsafe fn data<T: ForeignOwnable>(&mut self) -> Option<<T>::Borrowed<'_>> {
->           if self.as_ref().driver_data.is_null() {
->               None
->           } else {
-> -            // SAFETY: The data is earlier set from [`set_data`].
-> +            // SAFETY: The caller guarantees that `T` matches the type previously stored via
-> +            // [`set_data`].
->               Some(unsafe { T::borrow(self.as_ref().driver_data.cast()) })
->           }
->       }
-> 
-> 
-
-
+diff --git a/include/linux/irq.h b/include/linux/irq.h
+index 382591da2038d..ffe2339ac6b6f 100644
+--- a/include/linux/irq.h
++++ b/include/linux/irq.h
+@@ -641,6 +641,7 @@ bool irq_isolation_can_filter(struct irq_data *data);
+ bool irq_isolation_select_mask(struct irq_data *data,
+ 			       const struct cpumask *src,
+ 			       struct cpumask *out);
++bool irq_copy_programmed_affinity(unsigned int irq, struct cpumask *mask);
+ 
+ #else
+ static inline bool irq_isolation_active(void) { return false; }
+@@ -656,6 +657,12 @@ static inline bool irq_isolation_select_mask(struct irq_data *data,
+ 	return false;
+ }
+ 
++static inline bool irq_copy_programmed_affinity(unsigned int irq,
++						struct cpumask *mask)
++{
++	return false;
++}
++
+ #endif
+ 
+ #if defined(CONFIG_SMP) && defined(CONFIG_GENERIC_IRQ_MIGRATION)
+diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
+index 4ff45da90f909..6307b7508057e 100644
+--- a/kernel/irq/isolation.c
++++ b/kernel/irq/isolation.c
+@@ -173,6 +173,46 @@ bool irq_isolation_select_mask(struct irq_data *data,
+ 	return true;
+ }
+ 
++/**
++ * irq_copy_programmed_affinity - Snapshot the mask the chip is asked to use
++ * @irq:	Interrupt number
++ * @mask:	Storage for the snapshot
++ *
++ * The affinity notifier reports the requested mask.  Runtime IRQ isolation
++ * may program a different mask for a filterable chip: the request with the
++ * runtime-isolated CPUs removed, or an automatic relocation when the request
++ * lost its last online target.  A consumer which spreads work over several
++ * CPUs, such as a reverse map, has to follow that mask.  The effective
++ * affinity is a single target on chips which only deliver to one CPU and is
++ * the wrong input for a multi-CPU map.
++ *
++ * Returns: true when the policy changed the requested mask.
++ * Must not be called with desc->lock held.
++ */
++bool irq_copy_programmed_affinity(unsigned int irq, struct cpumask *mask)
++{
++	struct irq_desc *desc = irq_to_desc(irq);
++	const struct cpumask *req;
++
++	if (!desc)
++		return false;
++
++	guard(raw_spinlock_irqsave)(&desc->lock);
++	/*
++	 * A deferred move keeps the newest request in the pending mask and
++	 * the notifier reports that mask; the descriptor affinity is only
++	 * updated when the move completes.
++	 */
++	if (irq_move_pending(&desc->irq_data))
++		req = irq_desc_get_pending_mask(desc);
++	else
++		req = desc->irq_common_data.affinity;
++	if (cpumask_empty(req))
++		return false;
++
++	return irq_isolation_select_mask(&desc->irq_data, req, mask);
++}
++
+ /**
+  * irq_isolation_widen_mask - Preferred emergency mask after the filtered
+  *			      placement failed
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index 76c8cb679f4cc..6e6fdae14bb07 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
+@@ -390,12 +390,25 @@ void irq_reapply_affinity(struct irq_desc *desc, const struct cpumask *changed)
+ 		return;
+ 
+ 	if (irq_can_move_pcntxt(data)) {
++		int ret;
++
+ #ifdef CONFIG_GENERIC_PENDING_IRQ
+ 		if (irqd_is_setaffinity_pending(data))
+ 			goto pending;
+ #endif
+-		irq_try_set_affinity(data, desc->irq_common_data.affinity,
+-				     false);
++		ret = irq_try_set_affinity(data,
++					   desc->irq_common_data.affinity,
++					   false);
++		/*
++		 * irq_try_set_affinity() turns -EBUSY into a pending move
++		 * and returns success; mark the IRQ threads like the
++		 * pending branch below, so they can escape while the
++		 * hardware still points at the isolated CPU.
++		 */
++		if (!ret && irqd_is_setaffinity_pending(data))
++			irq_set_thread_affinity(desc);
++		if (!ret && desc->affinity_notify)
++			irq_affinity_schedule_notify_work(desc);
+ 		return;
+ 	}
+ 
+@@ -410,6 +423,20 @@ void irq_reapply_affinity(struct irq_desc *desc, const struct cpumask *changed)
+ 		irqd_set_move_pending(data);
+ 		irq_copy_pending(desc, desc->irq_common_data.affinity);
+ 	}
++	/*
++	 * The hardware move is deferred, but the IRQ threads must not run
++	 * a handler on a CPU which is being isolated while the move is
++	 * pending.  Mark them so that they re-evaluate their affinity.
++	 */
++	irq_set_thread_affinity(desc);
++	/*
++	 * Report the queued move right away, like a pending user request.
++	 * The completion path reports again once the pending mask was
++	 * programmed, so a consumer which follows the programmed mask
++	 * converges on the new target.
++	 */
++	if (desc->affinity_notify)
++		irq_affinity_schedule_notify_work(desc);
+ #endif
+ }
+ #endif /* CONFIG_CPU_ISOLATION */
+@@ -473,6 +500,16 @@ int irq_set_affinity_locked(struct irq_data *data, const struct cpumask *mask,
+ 		irq_copy_pending(desc, mask);
+ 	}
+ 
++	/*
++	 * A pending move keeps the newest request in the pending mask.
++	 * Mark the threads so that a handler which is woken on an isolated
++	 * CPU can escape to it before the move completes; without runtime
++	 * isolation the upstream behaviour (mark on completion) is kept.
++	 */
++	if (!ret && irq_isolation_active() &&
++	    irqd_is_setaffinity_pending(data))
++		irq_set_thread_affinity(desc);
++
+ 	if (desc->affinity_notify)
+ 		irq_affinity_schedule_notify_work(desc);
+ 
+@@ -659,6 +696,11 @@ static void irq_affinity_notify(struct work_struct *work)
+ 	if (!desc || !alloc_cpumask_var(&cpumask, GFP_KERNEL))
+ 		goto out;
+ 
++	/*
++	 * Report the requested mask, not the programmed one.  A consumer
++	 * which steers hardware to a CPU uses irq_copy_programmed_affinity()
++	 * instead; runtime IRQ isolation may have filtered the request.
++	 */
+ 	scoped_guard(raw_spinlock_irqsave, &desc->lock) {
+ 		if (irq_move_pending(&desc->irq_data))
+ 			irq_get_pending(cpumask, desc);
+@@ -1187,10 +1229,54 @@ static void irq_thread_check_affinity(struct irq_desc *desc, struct irqaction *a
+ 	}
+ 
+ 	scoped_guard(raw_spinlock_irq, &desc->lock) {
++		const struct cpumask *target = desc->irq_common_data.affinity;
+ 		const struct cpumask *m;
++		bool pending, trapped;
+ 
+ 		m = irq_data_get_effective_affinity_mask(&desc->irq_data);
+-		cpumask_copy(mask, m);
++		/*
++		 * A pending move carries the newest request in the pending
++		 * mask; the descriptor affinity is only updated when the
++		 * move completes.  Use it as the escape target.
++		 */
++		pending = irq_move_pending(&desc->irq_data);
++		if (pending)
++			target = irq_desc_get_pending_mask(desc);
++		/*
++		 * Keep the upstream single-target convergence while the
++		 * hardware is not on a runtime-isolated CPU.  Only a delayed
++		 * move which still points there needs the requested mask as
++		 * the escape target.  The static key keeps the common
++		 * non-isolated case out of RCU and the CPU loop.
++		 */
++		trapped = false;
++		if (irq_isolation_active()) {
++			rcu_read_lock();
++			trapped = cpumask_empty(m) ||
++				  housekeeping_runtime_isolated_intersects(m);
++			rcu_read_unlock();
++		}
++		if (!trapped) {
++			cpumask_copy(mask, m);
++		} else if (!irq_isolation_select_mask(&desc->irq_data, target, mask)) {
++			/*
++			 * Nothing had to be filtered.  A pending move is the
++			 * newest request: when its target is already free of
++			 * runtime-isolated CPUs, the thread must follow it
++			 * instead of the old effective CPU, or it keeps
++			 * running on the isolated CPU until the move
++			 * completes.
++			 */
++			bool clean = false;
++
++			if (pending && irq_isolation_can_filter(&desc->irq_data)) {
++				rcu_read_lock();
++				clean = !housekeeping_runtime_isolated_intersects(target);
++				rcu_read_unlock();
++			}
++			if (!clean || !cpumask_and(mask, target, cpu_online_mask))
++				cpumask_copy(mask, m);
++		}
+ 	}
+ 
+ 	set_cpus_allowed_ptr(current, mask);
+diff --git a/kernel/irq/migration.c b/kernel/irq/migration.c
+index f2b2929986ffa..39d0e701af52e 100644
+--- a/kernel/irq/migration.c
++++ b/kernel/irq/migration.c
+@@ -97,6 +97,16 @@ void irq_move_masked_irq(struct irq_data *idata)
+ 			irqd_set_move_pending(data);
+ 			return;
+ 		}
++		/*
++		 * The notifier queued when the move was requested reports
++		 * the requested mask, but the mask a consumer follows only
++		 * changes here.  Report the completed move so that the
++		 * consumer converges on the new target.  Without runtime
++		 * isolation the programmed mask always tracked the request,
++		 * so keep the upstream single notification.
++		 */
++		if (!ret && irq_isolation_active() && desc->affinity_notify)
++			irq_affinity_schedule_notify_work(desc);
+ 	}
+ 	cpumask_clear(desc->pending_mask);
+ }
 -- 
-Thx and BRs,
-Zhongqiu Han
+2.43.0
+
