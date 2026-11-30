@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035108;
-	b=3o6vAVIymxhdAZgaxsQQAvDkimjloPaakk0zAbkhx+sISV4xyWiXn7TcK9JRvIAK45pV
-	 8Q1fF2fvCVIxFBVt2jKQt0ckojRUpQcXhwuWeTOXCKDFQmRrIHSDOe1A8PZJxdCWiuPyi
-	 o9n8IT8NUaeseg3nL2OmHfPONPlZSwMRoIOLqF04YLVwbitV/8QhVZWC43zdakGALa4SM
-	 wrPlmZ9I+9voyPdc7aKrfzvPENgGG3kV22u3cejJGA3Spr/UdrEkxdZgBdeAMelolK9qk
-	 m3i+ijpaytmVav0Lp6O7PqGNVSJULB0ZjSIBrp2F6DK1vRuFOo5addBKm3wqi/NWsSA==
+	t=1796035196;
+	b=bqOmmXu/cMT3cEiHMHZR2snYEzvvoFDO86CZf+WXyL+zhhQ0zLS3IchLtX6acZ5rInBk
+	 dQpPHBQPuHW2kaeoIZWuacgwOaGMrqZpglkThEatE+2rEImEQd9QMo4XNuQF1kvtVDi1S
+	 3nXqhoqXhoCaHZgoKKJLfQln9mTMK8zpvJh9YxDQYfqg+XkTt+JM2XWmZmJ/PH5HQsv6S
+	 hLy7GqEouBpNnpnkDPKzLr+2hMaawBi9CuOIYBoatC+F7Dxc7yxW7jRBVa/ljqqocAZiA
+	 TalUz2Hce41dHWWOPPoHO6VVlJO81K28ABSX/KytzuJzXHJPaHUQoO8pgUXHfEwpPzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035108;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035196;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=URdWf9lMux4nHBAr+YjhfDEeRmLRy7IUPGcUCfynUYM=;
-	b=vE77LWVTyuEyw64p/Yjg2jrLa23ZW3CcJ6ujZh5BuPInIXtXIAV4Hurwdus2zsk2wFNl
-	 /NVqTIIXc2FpWTGeBZkKuSB0iZztZKxlBTFxSh6UqWE0sxSfznhaAfGa6tTfUcN1eDmY8
-	 HmO2KoLzworuQYlIiXeMUwLxaak8haKE+1561xMrzM4ZmpJtPGPsRA6GGeouQ4j1PlarI
-	 I7zHUIqVelPM00+aSkUru5y0YpWkcKfxDhCzZgCkE6K+UdOoIIJ1LwnWUOlchtqM1Kswi
-	 28vCwMu/2BCI3Sz4n7D89kfNMlLv1NBLIecPDxU0F8KjF0YKs9EdOelJBNWJW5RuurQ==
+	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
+	b=yWa01Q2gIWpiETT2+gLgyllFB6W3O6ToqWVS2881YgqhhcKlF5YtVXWQTwTR1ymzGGOY
+	 T5wIhgxtZ9eiDWWX+Ab73xUY7NVhS7ZyZ8cN0u+SI9Gu1cXERbwEOp+FJdHSUG+09olam
+	 HGxhR0AdWb927qmVjr3gqAqkO5Nh+TK/odvDolSqtYEkbE+p+mBWueTbOIWGi94XHkHbg
+	 Q75fe8QP8G3Rgt4ziHltTKpKtOgEVcpOeorNkJraE8EC+Qieta9Cv6frAZFAsFJYxU1QD
+	 nazqph/T6PxCn5QTv4q6vR+xxqtJHFY4O0U43UU6Q9yXOgZrbZ6yTEAbIFQGFjv+5PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b="bRhq/dg7";
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D71D606A31C;
-	Mon, 30 Nov 2026 10:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D71D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0018C606A31C;
+	Mon, 30 Nov 2026 10:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=bRhq/dg7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
-	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=URdWf9lMux4nHBAr+YjhfDEeRmLRy7IUPGcUCfynUYM=; b=bRhq/dg79h7yAGElJaBEVyAKyd
-	lm9DlnBHXcHN6LheOO8SSRMSXG6Y3Ewj4PhVc8nTOu34RW/lViofUa1VaICjBgPRO5nWf20gM6QuI
-	AhzeVkBoLhbaPR9PYMlNj04l+9q4/ADKMr9pNlPnuikyOo2hPsIyOWUS8ynEEEul0Tw4=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xXym9-00000008aJe-0E4f;
-	Mon, 30 Nov 2026 13:38:26 +0300
-Message-ID: <3cabda58-7fdc-49c8-9d5a-cdbb43663f44@minlexx.ru>
-Date: Mon, 30 Nov 2026 13:38:24 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejwfhOxd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A792B1F00897;
+	Mon, 30 Nov 2026 10:39:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796035195;
+	bh=+vMrnjKfiDn6SlEgajKTXMFVekHEmGc1axDEo8Ewt/4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ejwfhOxd7AXFOOLaAYS/VTLGvCId1rWx1rZKl7eRO+wbS2U9CUfQ+R5JG+TnZClo8
+	 s1cZhwWqST5wXYjBAoYqRJ5zPTjWEtIsv1JonLZSX/8fZXDoU8k1svEQhv5x0b3smo
+	 yI9GUsAEJecXQZR7YU6lbKUNL8PZQqlzK6eznwA1D6WjSBH+U/L2cOYO9UsWTwmtxi
+	 +inZgAsRr461skY7ZQNEMs0rXI/XAUuWEYTrabO1EVf66ywZvlkhxxLW+BCFBRKlSf
+	 8vqhj7d5oYm7IhjI9UFUcSRknLwf4UAmCfxa5b/1sb/oejzTNeWvTuaBmhb+HhlQUD
+	 XACNrA4FsTs3Q==
+Message-ID: <fe03a116-276d-4871-9a0e-fa4e47f4ff53@kernel.org>
+Date: Mon, 30 Nov 2026 11:39:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,100 +52,104 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 9/9] arm64: dts: qcom: sdm660-xiaomi-lavender: Enable
- haptics
-To: david@ixit.cz, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-9-a64ecd72d3bb@ixit.cz>
+Subject: Re: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to
+ v7.3-rc1
+To: Hirotaka Yamagata <hiro@pisnp.net>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Chris Li <chrisl@kernel.org>,
+ Kairui Song <kasong@tencent.com>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+ Minchan Kim <minchan@kernel.org>,
+ Alexandre Marciano Gimenez <raging@google.com>,
+ Tatsuyuki Ishi <ishitatsuyuki@google.com>
+References: <20261130083407.2669584-1-hiro@pisnp.net>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-9-a64ecd72d3bb@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 03:13, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
-> 
-> The Xiaomi Redmi Note 7 (lavender) uses an ERM vibrator driven by the
-> PM660 haptics module with up to 3132 mV (the vendor's 3200 mV rounded
-> down to the 116 mV step of VMAX) in direct mode and a 6665 us sample play
-> rate (the vendor's 6667 us rounded down to the 5 us step of RATE_CFG).
-> 
-> The downstream lavender-base.dtsi also sets qcom,lra-resonance-sig-shape,
-> which the vendor qti-haptics driver ignores for ERM actuators.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->   arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts | 11 +++++++++++
->   1 file changed, 11 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts b/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts
-> index a9926ad6c6f9f..81d1289c98642 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts
-> @@ -6,16 +6,17 @@
->   
->   /dts-v1/;
->   
->   #include "sdm660.dtsi"
->   #include "pm660.dtsi"
->   #include "pm660l.dtsi"
->   #include <dt-bindings/input/input.h>
->   #include <dt-bindings/input/gpio-keys.h>
-> +#include <dt-bindings/input/qcom,haptics.h>
->   
->   / {
->   	model = "Xiaomi Redmi Note 7";
->   	compatible = "xiaomi,lavender", "qcom,sdm660";
->   	chassis-type = "handset";
->   
->   	aliases {
->   		serial0 = &blsp1_uart2;
-> @@ -88,16 +89,26 @@ extcon_usb: extcon-usb {
->   		id-gpios = <&tlmm 58 GPIO_ACTIVE_HIGH>;
->   	};
->   };
->   
->   &blsp1_uart2 {
->   	status = "okay";
->   };
->   
-> +&pm660_haptics {
-> +	qcom,actuator-type = <QCOM_HAPTICS_ACTUATOR_ERM>;
-> +	qcom,vmax-microvolt = <3132000>;
-> +	qcom,play-mode = <QCOM_HAPTICS_PLAY_MODE_DIRECT>;
-> +	qcom,play-rate-us = <6665>;
-> +	qcom,brake-pattern = <0x3 0x3 0x0 0x0>;
-> +
-> +	status = "okay";
-> +};
-> +
->   &pon_pwrkey {
->   	status = "okay";
->   };
->   
->   &pon_resin {
->   	status = "okay";
->   
->   	linux,code = <KEY_VOLUMEDOWN>;
-> 
+On 11/30/26 09:34, Hirotaka Yamagata wrote:
 
-It vibrates! Thanks.
+Hi,
 
-Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+> This RFC series revives and modernizes the volatile ranges patchset
+> originally proposed by John Stultz and Minchan Kim [1].
+> 
+> Volatile ranges allow userspace caches holding regenerable data (such as
+> decoded image bitmaps or other private caches) to mark private anonymous
+> memory as safe for the kernel to discard under memory pressure,
+> bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+> Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+> which unmarks the range and returns 1 if any pages in the range were
+> purged while volatile (or 0 if all pages remained intact).
 
---
-Regards,
-Alexey Minnekhanov
+We have MAP_DROPPABLE nowadays, I don't think we want more of that.
+
+> 
+> Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+> calling MADV_NONVOLATILE before reuse gives userspace deterministic
+> notification of whether cached data was lost without having to touch
+> every page.
+
+We do have userfaultfd missing faults + rwp (read-write-protection). Can't we
+build something based on that instead?
+
+We currently disable uffd with MAP_DROPPABLE, but maybe there could be a use
+case for it. Of course, you can also build it based on MADV_FREE instead.
+
+-- 
+Cheers,
+
+David
