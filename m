@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057025;
-	b=mtVXGpS9G9c2teC4+7P/mRqf+TvnnLue8eJSjDpDALpVf7E7Cz9j9DXVoENedKulq4z+
-	 tHMHY1ueh5xz3CKK9LeODJHe9FVVhS8PeRnvfJ6WxCn7pIi9GPlotl2MZ4WB4veV87fhF
-	 ZL8a8eYyMbSydOp5ap7sW9wu+y2DYzeuGCIW2KoPA4HKUDWLwLgvvPiqJy8vEWdDhn70B
-	 VLNV3CjhHtkFo7HzQ1Sl16FqdrU+3AUBrCMFCl6zz1qwxFOC3Be2qXGoS5FUTv6Z+lMjU
-	 W4ldxZfFRNR2iAW1UClpLyXNiLdigtDB2jpZMHPKMs8EFvOCSbxKmClhi41XRLbE7tA==
+	t=1796057020;
+	b=sAlps8pTuKR9mtttFixDLTXmk8excTjOqfBymBqgfhn/Yg5LI3OWRu7/sLEqxbRZ2aHD
+	 Ae3LHdFYFbjmqJlrgVeJB2h1QTnrQhE9AeggdD+l7DqAZn9LSkWIZTy03rkpvMhOX8MN/
+	 MRHn9VpW/50R7vWoX8LB2ZjeGw6SpNTB7BdK3NuNL/TxKTkNTJz68GgOsHvPifOMcR7PY
+	 nH4ZlFjM0S0L3zZsm6YbRrPqRN3/GulpOMjTlazvQMje7PEgugkIdWmNSxcjw1SatFhZG
+	 ly4CN3iSjljoc49x1bnAV1B87dkSP0PZsY58xZOIwQzXhtpuk54zWLmauaPU18jjbjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057020;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2KpMJUF8syap4cQdOJn+2bxsl/4mZi3dx9rTloFp7Qg=;
-	b=GEH68IB1XAVYVngfEueBdnjpB3lIdxghfjDN2i0fOlI1jChIfrOiVbGmzVdGrzPiZ/V+
-	 zMs6YFHshk/wvezNEREipAblJcqUtLGLavlAUOJJKI/K7ZH839NXIeC4i0rY8l2BOVkLi
-	 5YWapjUKivRXM4AfL6Locr9gJRIBIRa/T7WRBcToyAD450B6wc0Re8mDmtObOhBMBmZ1W
-	 L0vCAtmuyfsA3roJnvGSGmLYUIQFuj9N1W99Uernw+bi+EUby1gBAOzFHzzza6KO3KXCO
-	 +oNI2T0tSU0yCY800cE3C5meskPjxSiVMU/w/buWkM4GV7DAGkAqzadtTqboxJEgUPw==
+	bh=i22lKNDAWw9HnSByxO8ONsa7jAmpipJIFAoDWnMlWFY=;
+	b=1qNJ+avrhIpWR8ZMO8HTsKVsG4loWEWMrcBqDI5HEp2i/ovB9O0MVDnYyNFcXN4b3tD0
+	 feLNnyZT2B5kyDdC+ZofXnmhXAZoH/apCkl+IwfzoeP2295KLTb6fJfLQiJINXHdqj6GS
+	 joW3oCs+wbTiJbmBWLtofPDshLmE79qhu2cUsfttPsw0VjF3KNFdPn3L3exNps/phUsGT
+	 Ypj7O+SrnpP2gZp1aB6vawVVK5sw8m9JdjaPIT8jmckbOik/KSaMdFN+uADVwCs25jXSt
+	 OhRcj3t+inoZ1ynP/05fZMdA664vp0Gm9Nq8f7KreAw0AZUsuzI0k1Tua2Sb5KAJxvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="il/4k2Gp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biS2mcyB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C22A606A31C;
-	Mon, 30 Nov 2026 16:43:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=il/4k2Gp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E466F1F0092C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6849F606A330;
 	Mon, 30 Nov 2026 16:43:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biS2mcyB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DA81F00923;
+	Mon, 30 Nov 2026 16:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057024;
-	bh=2KpMJUF8syap4cQdOJn+2bxsl/4mZi3dx9rTloFp7Qg=;
+	s=k20260515; t=1796057020;
+	bh=i22lKNDAWw9HnSByxO8ONsa7jAmpipJIFAoDWnMlWFY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=il/4k2GpuU4TkMlvf/ahKq/GXScmCrkNR6O6geQ/GTjTuitgBNv39rh5bFRgA2T/F
-	 GyYO/GoKWBdrndYdeO1OMkUkh0dhDsmRgy8ajWt1KNneVJMk4Pmlttn9yKj7VpwzkB
-	 XEogpAysA7qPGeEdF5B/NvdoM0SNEt97W6r/fnAf86oxfwNPeeOFGk8BEYEEMeNWZp
-	 LBLb+mosgojPcnTLTcPE7ZRc6enBYzW7Phk4aDMZf3kT7UujOrWMvIImckvsQJ3mje
-	 ur+zcSEK3L65URg0rf23m6D9IC51ySIcQkQ4VdYPxOboYXv/MsPPfFjwvkr+xzGi1e
-	 /ZxI0aDIOSFGQ==
+	b=biS2mcyBBWRZneHHATwRq7GYn+Cg5y86/rrbYHlyjFFh1L8XiLwJl88fBoHpcyQ/y
+	 kU1N3J/hBs5qwccMWFbqkGBndoYNkoy1xFDJtNFwiubuogx1ZdH/sMPdEeaEyOSLW1
+	 ifFmg8UOq9uvINHoAT0iCxxaFXzXlv2yp+xhgK/ZjQsm5KTcOATtK7lVM9QqJqBBVu
+	 ErPWOv3MOOY07myHhKFB58QhhBa4lCz2r/368Et6c+gNaXaVgQ4nebM+UV1QvagNPC
+	 YtBYyGKObP4DzJ6IhuhEkNEJg9BtHvqHUNkltoN6nYZo1ODLjh4Dr9F5WjdNmMf+0G
+	 4rKvIyena6CIQ==
 From: Mark Brown <broonie@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:51 +0000
-Subject: [PATCH v22 10/16] KVM: arm64: Allow GCS to be enabled for guests
+Date: Mon, 30 Nov 2026 16:35:50 +0000
+Subject: [PATCH v22 09/16] KVM: arm64: Fully implement GCS in the stage-1
+ walker
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-arm64-gcs-v22-10-80454edf47ea@kernel.org>
+Message-Id: <20261130-arm64-gcs-v22-9-80454edf47ea@kernel.org>
 References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 In-Reply-To: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 To: Catalin Marinas <catalin.marinas@arm.com>, 
@@ -69,108 +70,55 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Mark Brown <broonie@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3409; i=broonie@kernel.org;
- h=from:subject:message-id; bh=gUqe3YmBTqUK4N4XE9AGPc8L9kpUMxRhs0xsm611KfY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7fbujzyiKr/LnHn3pUdZ1RE7Q4bTX9sYLE4YHaP1
- PdtPKcOdJSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiM2MY/pfu/Pd2yjKtpVa1
- mzcztjzUbGiauURdZuHyKQn7fI+nJ0swMnwyfnQ6bPbWv0FxEjqp4lorLOcFzD+0eMqbrNdBE86
- wGLMAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1739; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=KaY9oMJvFMJsXViTp9Ne7+frZDSR4+bs3TabqR39o+Q=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7dfYpIJkQjabbqseNntdaXeDhFf97/cwuYqczj4U
+ OLOaKYfHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI49kM/2y/KQRvdouM/h7A
+ 8GzZ9SMafvE/Lx150vRjzdwvaT031RoZGU7/61aZ8ydReqvINoaDOu/vBkYefFwbN++hbkuz6J3
+ J07gA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Now that required functionality for GCS is in place expose
-ID_AA64PFR1_EL1.GCS, allowing guests to be given the feature.
-Enforce the architectural dependency on S1PIE.
+When the VM exposes FEAT_GCS the GCS encoding 0b1001 grants read and
+GCS access.  In the EL1&0 and EL2&0 translation regimes, DDI0487 R_VFPJF
+removes all base permissions when privileged execute or GCS access
+coincides with unprivileged write or GCS access.  Include it on both
+sides of that check so software AT reports the same permission fault as
+hardware.
+
+Note that (as with the current code's handling of readability for GCS
+pages) we don't gate anything on the guest having FEAT_GCS, this matches
+the hardware behaviour if a guest uses this encoding on a host with GCS.
+A guest that does not see FEAT_GCS should not be creating any pages with
+GCS permissions and the effects are only visible within the guest.
 
 Signed-off-by: Mark Brown <broonie@kernel.org>
 ---
- arch/arm64/kvm/config.c   | 14 ++++++++++++++
- arch/arm64/kvm/nested.c   |  3 +--
- arch/arm64/kvm/sys_regs.c |  5 +++--
- 3 files changed, 18 insertions(+), 4 deletions(-)
+ arch/arm64/kvm/at.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-index 6f668148ccc1..4e9c4cbba9af 100644
---- a/arch/arm64/kvm/config.c
-+++ b/arch/arm64/kvm/config.c
-@@ -330,6 +330,12 @@ static bool feat_s1poe(struct kvm *kvm)
- 		kvm_has_feat(kvm, FEAT_HPDS));
- }
+diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
+index 30d8f062b2c2..42180f694093 100644
+--- a/arch/arm64/kvm/at.c
++++ b/arch/arm64/kvm/at.c
+@@ -1128,7 +1128,7 @@ static void compute_s1_hierarchical_permissions(struct kvm_vcpu *vcpu,
+ 		(wr)->uwxn = (v);	\
+ 	} while (0)
  
-+static bool feat_gcs(struct kvm *kvm)
-+{
-+	return (kvm_has_feat(kvm, FEAT_GCS) &&
-+		kvm_has_feat(kvm, FEAT_S1PIE));
-+}
-+
- static bool feat_sme_smps(struct kvm *kvm)
- {
- 	/*
-@@ -1442,6 +1448,13 @@ static const struct reg_bits_to_feat_map id_aa64mmfr3_el1_feat_map[] = {
- static const DECLARE_IDREG_FEAT_MAP(id_aa64mmfr3_el1_desc, ID_AA64MMFR3_EL1,
- 				    id_aa64mmfr3_el1_feat_map, FEAT_AA64EL1);
+-/* Similar to AArch64.S1IndirectBasePermissions(), without GCS  */
++/* Decode the read, write and execute bits of S1IndirectBasePermissions(). */
+ #define set_perms(w, wr, ip)						\
+ 	do {								\
+ 		/* R_LLZDZ */						\
+@@ -1222,7 +1222,7 @@ static void compute_s1_indirect_permissions(struct kvm_vcpu *vcpu,
+ 	wr->uov = wi->e0poe && !(up & BIT(3));
  
-+static const struct reg_bits_to_feat_map id_aa64pfr1_el1_feat_map[] = {
-+	NEEDS_FEAT(ID_AA64PFR1_EL1_GCS, feat_gcs),
-+};
-+
-+static const DECLARE_IDREG_FEAT_MAP(id_aa64pfr1_el1_desc, ID_AA64PFR1_EL1,
-+				    id_aa64pfr1_el1_feat_map, FEAT_AA64EL1);
-+
- static const struct reg_bits_to_feat_map ich_hfgrtr_feat_map[] = {
- 	NEEDS_FEAT(ICH_HFGRTR_EL2_ICC_APR_EL1 |
- 		   ICH_HFGRTR_EL2_ICC_IDRn_EL1 |
-@@ -1555,6 +1568,7 @@ void __init check_feature_map(void)
- 
- static const struct reg_feat_map_desc *idreg_feat_maps[] = {
- 	&id_aa64mmfr3_el1_desc,
-+	&id_aa64pfr1_el1_desc,
- };
- 
- static bool idreg_apply_deps(struct kvm *kvm, const struct reg_feat_map_desc *r)
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index ed10c8b41cc8..bea2816b6218 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -1857,11 +1857,10 @@ u64 limit_nv_id_reg(struct kvm *kvm, u32 reg, u64 val)
- 		break;
- 
- 	case SYS_ID_AA64PFR1_EL1:
--		/* Only support BTI, SSBS, CSV2_frac */
-+		/* Only support GCS, BTI, SSBS, CSV2_frac */
- 		val &= ~(ID_AA64PFR1_EL1_PFAR		|
- 			 ID_AA64PFR1_EL1_MTEX		|
- 			 ID_AA64PFR1_EL1_THE		|
--			 ID_AA64PFR1_EL1_GCS		|
- 			 ID_AA64PFR1_EL1_MTE_frac	|
- 			 ID_AA64PFR1_EL1_NMI		|
- 			 ID_AA64PFR1_EL1_SME		|
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 3fc9e47a3c39..16311d87661b 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2192,10 +2192,12 @@ static u64 sanitise_id_aa64pfr1_el1(const struct kvm_vcpu *vcpu, u64 val)
- 	      SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0) == ID_AA64PFR0_EL1_RAS_IMP))
- 		val &= ~ID_AA64PFR1_EL1_RAS_frac;
- 
-+	if (!system_supports_gcs())
-+		val &= ~ID_AA64PFR1_EL1_GCS;
-+
- 	val &= ~ID_AA64PFR1_EL1_SME;
- 	val &= ~ID_AA64PFR1_EL1_RNDR_trap;
- 	val &= ~ID_AA64PFR1_EL1_NMI;
--	val &= ~ID_AA64PFR1_EL1_GCS;
- 	val &= ~ID_AA64PFR1_EL1_THE;
- 	val &= ~ID_AA64PFR1_EL1_MTEX;
- 	val &= ~ID_AA64PFR1_EL1_PFAR;
-@@ -3403,7 +3405,6 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 				     ~(ID_AA64PFR1_EL1_PFAR |
- 				       ID_AA64PFR1_EL1_MTEX |
- 				       ID_AA64PFR1_EL1_THE |
--				       ID_AA64PFR1_EL1_GCS |
- 				       ID_AA64PFR1_EL1_MTE_frac |
- 				       ID_AA64PFR1_EL1_NMI |
- 				       ID_AA64PFR1_EL1_RNDR_trap |
+ 	/* R_VFPJF */
+-	if (wr->px && wr->uw) {
++	if ((wr->px || pp == PIE_GCS) && (wr->uw || up == PIE_GCS)) {
+ 		set_priv_perms(wr, false, false, false);
+ 		set_unpriv_perms(wr, false, false, false);
+ 	}
 
 -- 
 2.47.3
