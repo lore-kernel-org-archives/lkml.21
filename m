@@ -1,88 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054678;
-	b=XNmzBMdTRVZED5NrMw8i1DIrDu7vV94RVi1ago1mat+0QL2MaeG4F+6V6NUnOXwe8PlS
-	 X2N/F4lryqpzWh+wpRdm7SQadt418PavNflcLJt9fj4Eil1hp8osKqLHj3wLPQaX870Oj
-	 /5TDpQ0OoLbdvf0MeDADqsq8dCGZVOuZrD2Gv3AFBqDWlJugX8cueejFh8T8zOGU4fG+4
-	 J9+BrbW1IPL+yLMOLH18yku9kIc4kje2k/O4EKyvN9kr2+E/LEzDRn5VY5zvRWa3Fpykl
-	 X9L5xATTv0eVIVD6NxpKswtHAg+cBfPaImcFsudys7mctBLoxdOCG/gNNZKs+0kpnhg==
+	t=1796054696;
+	b=x9nCs7zvLLgDD/V4e75/qNGvZxW2etKLOMf/GuqTqafJqyThMpARLNoDKVD/94e3GosF
+	 KAbZK8QpnVPcIL4jR82V+jOTV2eV1f0WHL+0IUnnndVob4Fs+y1mDXFP3qVBMQDDGgXeG
+	 CFhzgFGlmheGxh//diisAvRM9PzcCNP2PdYHjPM/4oBuVQ2I7vbwIGMwgscKxGvPe8LrG
+	 jN43u0ISAd3b9CH67UX2PU5dnJEcWqVLDVeQL1eps2vN5hbCjwZOhvklOU90iPG0hjeMc
+	 omEYB800TWDmo0U1UXl/3zqhcK/kHe3uzMH/JVN/IYxzOTFMYrbkcE1WVukf/6PC+DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054678;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=KcKzVnz70p4P1A5puDuD1ROQz5Utf5Gd4ANiXs0QCXM=;
-	b=QF+2mtPPvEBftJ1ru078g43vOvivk3Wym9ABGvT+ImBdZoP1qkgkr8FV13gPa13CtiBV
-	 CnD3iizHbnhaZ7jUW7yjke3DdYK2+8Ek5fVxWsMdJh9z18IXwAF3ciWk3DOQjvjrCESDv
-	 yxpouAl2QZFiGDhYHypMoIjtNoJ1A20kouZV/BeX93Jra6v5vA4QD51g5o+HcVfVRkF0w
-	 enYMJglJr6/DjwhBiwOaq2qSJ/rCFoUya6b9ySUsg8GM0DYhN5QXXwd/vbdBNl3cKowCY
-	 U72rGAaRPPHhC1nD/iCw5buQVz11/DymmrFR6pFlz8TG1hkdMo/ArVuREAh2Xtfg+fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054696;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BJ7PUSmobJKH9KcYonnDmqXmADLp7xdQJMfttYZrmKg=;
+	b=TLFlpjX3feFufdjNiPYR+Fr+EYnXCUBCTtspxjIEwrL2W/G1eb2dQl/4uRQttuCLowXg
+	 kL9pXyldFFTbglJocAGxy5IzWiyl9Y280vFLeKQF98AYUn7Re74YKn62k9/buxEkk1z2i
+	 oTwGGOqYGHFrpO5YV+up2xyuGN/UQCLGQ0cW/h17ldHHrwQGQhC1K9KULHy49lptTMqTt
+	 xLVkbuJBh0XHBRzDDobwa/cg0nTDAc94EBD7RJBeP6l5Q1UBxiyRG4RLut5eg90Gr5gb4
+	 7YJjL2MsgMOgReRI0OH5Aenzi5vtrOHfuX+9YJZqx+fU3Hi1xY98B8XH5Zqr1QFQBrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J4Cp8w5N;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjyxUrQZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B92606A31C;
-	Mon, 30 Nov 2026 16:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B92606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0BF606A325;
+	Mon, 30 Nov 2026 16:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J4Cp8w5N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796054677; x=1827590677;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=KcKzVnz70p4P1A5puDuD1ROQz5Utf5Gd4ANiXs0QCXM=;
-  b=J4Cp8w5NUp6WbF4OF0GJo5LI19TonexxivFPnhW9Nj3TO9/u0AbE4WfU
-   QUyyOjqgoTsPLLJ5W94ELbZ/El1BaXoMc6WFIJDdbXQPVByjzHGkSuuZ0
-   ZNMOwDYe5sCwvV8tamcV8PuCtg7FvKUsvfagkRZ49JK3wAniCDUHSvtBj
-   uF34/UDhBEjzR13OuWmlCpUj9fmkiH2GAjt1aYGu13JKxc6yG0kh7jggl
-   Ws6TfN0mUCH00lDtApZt+Jjymqs8+mrB0ThigN90kZRBfgKmePBKRCDB8
-   3nFYza2f7Zrc1yxeJkiC2LbJ0ECuLaHIHgQO5r9nXib2CXMTOETXheQBW
-   w==;
-X-CSE-ConnectionGUID: 0YOMsnqoQzmqCd6CJi1FKw==
-X-CSE-MsgGUID: JjyFUi2hRiaUjdWdmetDrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4743276"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4743276"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:04:37 -0800
-X-CSE-ConnectionGUID: 0Y6/ya1RQZidXXTepRSW2w==
-X-CSE-MsgGUID: 0B16iPhOSRuUYWL8TaLnKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13479248"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:04:34 -0800
-Date: Mon, 30 Nov 2026 18:04:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: "Nagavarapu, Dileep Kumar" <dnagavar@amd.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Conall O'Griofa <conall.ogriofa@amd.com>, linux-iio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	git@amd.com, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-Subject: Re: [PATCH v5 14/16] iio: adc: xilinx-xadc: Split driver into core
- and platform files
-Message-ID: <aw2ekBzaSYsI7ZZW@ashevche-desk.local>
-References: <20261110050201.1850399-1-dileepkumar.nagavarapu@amd.com>
- <20261110050201.1850399-15-dileepkumar.nagavarapu@amd.com>
- <avNGcpcemoeE3J7O@ashevche-desk.local>
- <42949fe9-b336-40e7-8a8e-43f6d24da9bc@amd.com>
- <awVzDqxuwsOjoFCi@ashevche-desk.local>
- <f7273b47-0835-4afb-9e45-ddf729f05b8e@amd.com>
- <awXDzR6tSPHh64SZ@ashevche-desk.local>
- <20261129000410.40db836b@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjyxUrQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1970B1F00897;
+	Mon, 30 Nov 2026 16:04:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054695;
+	bh=BJ7PUSmobJKH9KcYonnDmqXmADLp7xdQJMfttYZrmKg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RjyxUrQZfqr1s2BYAfy5bfNRyCCcyAu6qysqYwR/Xz+mjhFRqJ0tWYmjS3i5RCFVk
+	 3HM04F4hLAELha+E6+jzvmxfZO84j2uPg5C0YqEeTO0/QDlVoGV+IaaSe+25l4lsaP
+	 lrpS1Ao0SFFWcpDSOhRSZSA9H1ofht6jJwrn6hchZc6Et6YIBx5GMuaZFOV0fHy3TT
+	 KANLaNb0bAJRwDEqX93uG9h8aj9pt2/3KQAffxrj9z6H9TQuo/0B9LJPfKTjFiJXOg
+	 LMnD0xFPYhe38c0JTWXUYbBvcO8Nya4Tlqc9ROGXbCkf7oFs8bnX4fjTeKPo2wVPSs
+	 Db0r9VR6ctvGA==
+Message-ID: <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
+Date: Mon, 30 Nov 2026 10:04:53 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,41 +51,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129000410.40db836b@jic23-hlaptop>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
+ is stuck
+Content-Language: en-US
+To: Y.Vossen@beckhoff.com, Jean Delvare <jdelvare@suse.com>,
+ Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, stable@vger.kernel.org
+References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 12:04:10AM +0000, Jonathan Cameron wrote:
-> On Tue, 24 Nov 2026 19:05:17 +0200
-> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> > On Tue, Nov 24, 2026 at 10:23:29PM +0530, Nagavarapu, Dileep Kumar wrote:
-> > > On 11/24/2026 4:50 PM, Andy Shevchenko wrote:  
-> > > > On Tue, Nov 24, 2026 at 04:33:59PM +0530, Nagavarapu, Dileep Kumar wrote:  
-> > > > > On 11/10/2026 9:59 PM, Andy Shevchenko wrote:  
-
-...
-
-> > > > > If I remove the 10% similarity threshold from the command,  
-> > > > 
-> > > > 10% is way too low threshold!  
-> > > 
-> > > Is it OK to use `-M -C --histogram` (default thresholds) instead?  
-> > 
-> > Yes.
+On 11/30/26 08:07, Yannick Voßen via B4 Relay wrote:
+> From: Yannick Voßen <Y.Vossen@beckhoff.com>
 > 
-> No.  This makes it very difficult to see what is actually moving.
+> On AMD KERNCZ FCH SMBus controllers, HOST_BUSY can remain set after a
+> transaction collided with another bus master. Clearing the status
+> register does not recover the controller, so all following
+> transactions fail with -EBUSY until the next reboot.
 > 
-> I found the result to be near unreviewable in patch form. I want to
-> see stuff disappear from one file and appear in another and -C destroys that.
-> So please don't use -C. 
+> The FCH host control register provides a controller reset in bit 7.
+> Use it when a transaction failed and HOST_BUSY is still set, while the
+> SMBus semaphore is held and the port is still selected. Restrict this
+> to the KERNCZ main SMBus controller, since bit 7 is reserved on PIIX4
+> and has a different meaning on the ASF controller. The reset is only
+> issued in this error case and holds the semaphore for at most 10 ms.
+> 
+> Tested on a Beckhoff CX20x3 (AMD Ryzen Embedded V1202B, FCH SMBus
+> [1022:790b] rev 0x61) with a second SMBus master on the same bus that
+> sends a transaction every few milliseconds. Without this patch, the
+> first collision (presumably arbitration loss) leaves HOST_BUSY set and
+> the bus unusable until reboot. With this patch the controller is
+> reset and subsequent transactions succeed.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yannick Voßen <Y.Vossen@beckhoff.com>
+> ---
+> On boards with an additional SMBus master on the same bus, the AMD FCH
+> host controller can end up with HOST_BUSY stuck after a collision. The
+> hang is sporadic: it may not show up for hours, or it may happen within
+> minutes. Once it does, the bus stays unusable until reboot, so Cc
+> stable for boards that already ship with such a setup.
+> 
 
-Hmm... My assumption was that -C with the default threshold in this case won't
-show anything as copied.
+I'll pose what I hope is the obvious question - why are there two 
+masters on the same bus in this design?  And do you have full control of 
+the second master?
 
--- 
-With Best Regards,
-Andy Shevchenko
+Is that master following the arbitration rules mentioned in the SMBUS 
+spec (https://www.smbus.org/specs/smbus20.pdf section 4.3.2)?
 
+
+> There is no Fixes: tag, as the driver never had a recovery path for
+> this condition.
+> 
+> It would be great if someone at AMD could confirm that bit 7 is a
+> full controller reset on KERNCZ FCH and whether it affects any other
+> SMBus/ASF state.
+> ---
+>   drivers/i2c/busses/i2c-piix4.c | 47 ++++++++++++++++++++++++++++++++++++++++++
+>   1 file changed, 47 insertions(+)
+> 
+> diff --git a/drivers/i2c/busses/i2c-piix4.c b/drivers/i2c/busses/i2c-piix4.c
+> index 7b6a4e201be4..f32f5ba8df22 100644
+> --- a/drivers/i2c/busses/i2c-piix4.c
+> +++ b/drivers/i2c/busses/i2c-piix4.c
+> @@ -34,6 +34,7 @@
+>   #include <linux/dmi.h>
+>   #include <linux/acpi.h>
+>   #include <linux/io.h>
+> +#include <linux/iopoll.h>
+>   #include <linux/platform_data/x86/amd-fch.h>
+>   
+>   #include "i2c-piix4.h"
+> @@ -153,6 +154,7 @@ struct i2c_piix4_adapdata {
+>   	/* SB800 */
+>   	bool sb800_main;
+>   	bool notify_imc;
+> +	bool fch_reset;
+>   	u8 port;		/* Port number, shifted */
+>   	struct sb800_mmio_cfg mmio_cfg;
+>   };
+> @@ -769,6 +771,43 @@ int piix4_sb800_port_sel(u8 port, struct sb800_mmio_cfg *mmio_cfg)
+>   }
+>   EXPORT_SYMBOL_NS_GPL(piix4_sb800_port_sel, "PIIX4_SMBUS");
+>   
+> +/*
+> + * HOST_BUSY can get stuck on AMD FCH SMBus controllers, e.g. after a
+> + * collision with another bus master. Clearing the status register does
+> + * not recover from this, only a controller reset does.
+> + */
+> +static void piix4_fch_reset(struct i2c_adapter *adap,
+> +			    unsigned short piix4_smba)
+> +{
+> +	int ret;
+> +	u8 sts;
+> +
+> +	dev_warn_ratelimited(&adap->dev,
+> +			     "SMBus host stuck busy, resetting controller\n");
+> +
+> +	/*
+> +	 * Bit 7 resets the controller. This is only valid on the AMD FCH main
+> +	 * SMBus controller: the bit is reserved on PIIX4 and means DataEn on
+> +	 * the AMD ASF controller.
+> +	 */
+> +	outb_p(0x80, SMBHSTCNT);
+> +
+> +	/*
+> +	 * The reset does not generate bus traffic and is expected to complete
+> +	 * within microseconds, no value is documented. 10 ms is a generous
+> +	 * upper bound that keeps the time the SMBus semaphore is held short.
+> +	 */
+> +	ret = read_poll_timeout(inb_p, sts, !(sts & 0x01),
+> +				100, 10 * USEC_PER_MSEC, false, SMBHSTSTS);
+> +	outb_p(0, SMBHSTCNT);
+> +	outb_p(inb_p(SMBHSTSTS), SMBHSTSTS);
+> +
+> +	if (ret)
+> +		dev_err_ratelimited(&adap->dev,
+> +				    "SMBus controller reset failed (%02x)\n",
+> +				    inb_p(SMBHSTSTS));
+> +}
+> +
+>   /*
+>    * Handles access to multiple SMBus ports on the SB800.
+>    * The port is selected by bits 2:1 of the smb_en register (0x2c).
+> @@ -850,6 +889,11 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
+>   	retval = piix4_access(adap, addr, flags, read_write,
+>   			      command, size, data);
+>   
+> +	/* Recover while we still own the semaphore and the port is selected */
+> +	if (retval && adapdata->fch_reset &&
+> +	    (inb_p(SMBHSTSTS) & 0x01))
+> +		piix4_fch_reset(adap, piix4_smba);
+> +
+>   	piix4_sb800_port_sel(prev_port, &adapdata->mmio_cfg);
+>   
+>   	/* Release the semaphore */
+> @@ -942,6 +986,9 @@ static int piix4_add_adapter(struct pci_dev *dev, unsigned short smba,
+>   	adapdata->sb800_main = sb800_main;
+>   	adapdata->port = port << piix4_port_shift_sb800;
+>   	adapdata->notify_imc = notify_imc;
+> +	adapdata->fch_reset = sb800_main &&
+> +			      dev->vendor == PCI_VENDOR_ID_AMD &&
+> +			      dev->device == PCI_DEVICE_ID_AMD_KERNCZ_SMBUS;
+>   
+>   	/* set up the sysfs linkage to our parent device */
+>   	adap->dev.parent = &dev->dev;
+> 
+> ---
+> base-commit: 04e9bf1648f846976b543e91c1838a712433772a
+> change-id: 20261130-piix4-fch-reset-6bc408e51c2a
+> 
+> Best regards,
+> --
+> Yannick Voßen <Y.Vossen@beckhoff.com>
 
