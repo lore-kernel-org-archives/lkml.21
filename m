@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040331;
-	b=Z5kVHhYZl8y2nMiPf3jUJ27bgwDzUNFvlIuuQIbph9VUcvLJ/25cm3VLp2kzSNFLl+Xp
-	 BY8R9KGHlaZgCQhMOsNP9JoBp1Qpobvq16XFUgnKVRMu4FE6MRCWe3H9PG34n2RotgtO3
-	 egr73yWYoRmY2b41AA5I5+hW06UmM35V03YnFwCDOK5gZWxTIoC9FCe3MJ5szEU80MT5K
-	 YjBr5vpzUIOjudYH7B8GxGkloNcuTVLatk2lMMHh3QTrzCp0FMpKgz0QcX5McckYq/2C4
-	 jIKEkYMijaBJJWHl9QM7L/uq10DSpfOjj//0wdghUawqQlHAj/ifwGbPhtku09dWPqQ==
+	t=1796040339;
+	b=zpN7vvYi0BBa3lIJJBfWANf7cvpRRfOBejStNM8t1cfkqzC2xXtz0KecPbxyYkWtK0RK
+	 DgoYpuDYp3qbTyPttzF5EUMKoc1yeZv9ZhbXY2AyluBcbVxLcSgECkT1aTfL0pkQfbeu0
+	 dkHcZWbe+bdg1Z5CTs1OrNmfpeBUxqKMasrc/lvV+JjGjLGn7/Vdg4Yb+XY7nrmuoAScl
+	 bntTM1meVe6hsPSSOmM0Zsc3MWVmFuxxpz6q0J1F/y7pV2/D+j4UQV0D3z/jo2z/Wu0zi
+	 wGDLtgxDee/jBNV2YHYk9T+nrbfs01y65AU3Y+NjvfRZqS3KICysYamwLt8SSOc5NWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040331;
-	h=DMARC-Filter:DKIM-Signature:Cc:X-Original-From:Mime-Version:
-	 Content-Type:To:From:Date:Message-Id:Subject:
-	 Content-Transfer-Encoding:X-Lms-Return-Path:X-Mailer;
-	bh=ML3zc8to2pG9ze4tqh9l3Hw+mJu/nae6GX9vy4iAbdo=;
-	b=HrUZN0fZfK3a8uvIKJp6Ck5VJ2p0ENEWqO8OFGBoxgEcPoXnZGBIVh5JKrdvDY/pVl8w
-	 jrdgzvqlt2bcDRyc7DJzQZz+pLXN6mctj5EWvQyPDmaxCpG+i1sHs7fUoC/8ADmoXq4xF
-	 j0DhTqysWjmbcdlOvy29kWndquJLJlZwUbC3KO8b8ibisxUefErF5vYHrN/HQ5ueAEZXo
-	 INrPP+DFk5WgbeRFGXiEHxgLH7K0RB/JUTh/S8QXOyTmFvUsFv87Y6NqWTseK0xBMKWLF
-	 anEqjqHnCyAOUTiaunYtmdeKdrzHVltKNYdNGGAoG7DDWPYl6OTJRBCcrVmooIBy2FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040339;
+	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:Mime-Version:Cc:
+	 In-Reply-To:X-Lms-Return-Path:X-Original-From:X-Mailer:To:From:
+	 Subject:Content-Transfer-Encoding:References:Content-Type;
+	bh=ksN4rYy3UATG5RtXWNhyImKxvH9L3B4WEgo31VZGxdg=;
+	b=NpkcdhV1prz3KWtPvZzFHPANVNb2SxKYdm+o0vPrWVkudS35euYKkcfhS/O/X0t7m7sM
+	 KE8c/9inAAFqddZn0eIgl/rYxBVMtE9LWRCdvLSPECk77Q1NoKdpfPeHI3mi54U6RbpUd
+	 Nar7jj7zE5oQJm1gd7qrKDi2CVh4MpnJjS2zoRpsDAEmMtm+a/12a2VeoObVF7kSAGrSd
+	 YdTqlrKIn2/8S1bqObIVhAyqRsg4JpAPflio8O/jNm41QVIYGmg69O8L+0o/JGZFSn8EQ
+	 C5Mfs9pbt2pO0l8ArQA5uf308mHt/qq5JLx1ZNCmGOQjEOZXrJZNZM0BtWASCxJMEcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=QD2OofPw;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=fwcpjuIh;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624C3606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 624C3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E814D606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E814D606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=QD2OofPw
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=fwcpjuIh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796040324; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796040334; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=ML3zc8to2pG9ze4tqh9l3Hw+mJu/nae6GX9vy4iAbdo=;
- b=QD2OofPwFqrX6AhAAonUjV++e3a9VEYD30mL/WgPea75k6lMSvDjTWePN7OBUmQkKc3LRZ
- /OSzo97PuJPrFXy1g9R+oNhtkzeHcxdnYYZ8aoUe1SE3PJobHiEbw6fGtST3XAN1NgFnsV
- PfXY5Ld9qu3AGGguYbfBpJanB9orS8jHCIi40HZN05Av/fgttbxzqXYd5Ij7RbdKwpeAQa
- CN5fYUBjF9yComLKKXAMJrbGAVPdED8qiHTuhg1YGTAMG8X15f3RVYyEIkv5pF4+djEFJO
- x0VT53/uSNnuE65WN1aM6EQc4KiGIIWIMAG4RhHArrt1YvMNf7aQdBk6CsKS9A==
-Cc: <linux-kernel@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+ bh=ksN4rYy3UATG5RtXWNhyImKxvH9L3B4WEgo31VZGxdg=;
+ b=fwcpjuIhS9c49nfu7aNRDww5drGm2+tLJxB47nEdfQwVUz5uWDeAnAlSUazgBxk+msWZXb
+ 2Bjvq+p+NFqX0id7PZmsL9KeTi0Z/AQcU60QqGDVQ+WIRZG036Q2o4Ch1xm8FjKbrMjr2n
+ SAxRfxLGBiGv90WHEBAjqGm2stSPOEMPSRbpDa5avc4VUxm2VPQV8S3dtwrYahaqjh5QN7
+ OFqcECEQbvyqkeESiS3LYMR4BZCe0+q7c8oWQ8ZHU6eZN5gMLWY6cYWfuwr9KziYSIipYL
+ fjl9zvqlMATXVF3dj9H77owMC+TjS9xHn6hnPrxWjtIf5VK2S+LwM09uwNPBYg==
+Date: Mon, 30 Nov 2026 20:04:48 +0800
+Message-Id: <5033dad1379435bbc1aa1610245df178b264a278.1796039668.git.zhouchuyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,73 +54,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Cc: <linux-kernel@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
+In-Reply-To: <cover.1796039668.git.zhouchuyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b0d668c+3b8f16+vger.kernel.org+zhouchuyi@bytedance.com>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+X-Mailer: git-send-email 2.20.1
 To: <longman@redhat.com>, <tj@kernel.org>, <hannes@cmpxchg.org>, 
 	<mkoutny@suse.com>, <ridong.chen@linux.dev>
 From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Date: Mon, 30 Nov 2026 20:04:47 +0800
-Message-Id: <cover.1796039668.git.zhouchuyi@bytedance.com>
-Subject: [PATCH v2 0/4] cgroup/cpuset: Speed up v2 mask updates and domain rebuilds
+Subject: [PATCH v2 1/4] cgroup/cpuset: Skip the sched domain attribute allocation on v2
 Content-Transfer-Encoding: 7bit
-X-Lms-Return-Path: <lba+26b0d6682+3fa6a9+vger.kernel.org+zhouchuyi@bytedance.com>
-X-Mailer: git-send-email 2.20.1
+References: <cover.1796039668.git.zhouchuyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 
-Changes in v2:
-  - Rebase onto cgroup/for-7.5.
-  - Patch 2: Name cpuset1_generate_sched_domains() as the remaining
-    caller of cpusets_overlap() in the helper comment (Ridong).
-  - New patch 3: Drop cpusets_overlap() and call cpumask_intersects()
-    directly in cpuset1_generate_sched_domains() (Ridong).
-    The sibling-scan optimization from v1 is now patch 4.
-  - Add Ridong's Reviewed-by to patches 1 and 2.
+Cgroup v2 cpusets use the default scheduling domain attributes for every
+partition. The scheduler treats a NULL attribute pointer as the default
+both when matching existing domains and when building new ones.
 
-v1: https://lore.kernel.org/lkml/cover.1795436486.git.zhouchuyi@bytedance.com/
+generate_sched_domains() allocates an attribute array for v2 and fills
+each entry with SD_ATTR_INIT, even in the single-partition case.
 
-We run high-density container workloads on large bare-metal hosts using
-cgroup v2. We may configure many root partitions on a single host.
-We resize them at runtime based on each partition's CPU PSI.
+Return NULL for the v2 attributes. For N > 0 partitions, this saves one
+memory allocation and N attribute initializations per rebuild.
 
-Changing a member's cpuset.cpus scans its siblings under cpuset_mutex,
-so the cost of a write grows with the number of children under the same
-parent. Creating or resizing a root partition can trigger a scheduling
-domain rebuild. The rebuild checks every pair of partition CPU masks for
-overlap, so the number of checks grows quadratically with the number of
-partitions.
+Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+---
+ kernel/cgroup/cpuset.c | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-This series speeds up cpuset.cpus updates and scheduling domain rebuilds
-on these hosts. The timings below are from a dual-socket Xeon Platinum
-8582C with 240 online CPUs.
-
-1. All v2 partitions use the default scheduling domain attributes.
-   Passing NULL saves one array allocation per rebuild and one attribute
-   initialization per partition.
-
-2. Check each partition's effective CPUs against the union of the masks
-   already seen to detect overlap in a single pass. With 128 root
-   partitions, median time in generate_sched_domains() fell from 42.9 us
-   to 3.14 us.
-
-3. Skip the sibling scan when a member's cpuset.cpus.exclusive stays
-   empty. With 2,048 children under one parent and one sleeping task in
-   the target cpuset, median write latency for cpuset.cpus fell from
-   24.1 us to 0.85 us.
-
-Thanks,
-Chuyi
-
-Chuyi Zhou (4):
-  cgroup/cpuset: Skip the sched domain attribute allocation on v2
-  cgroup/cpuset: Check v2 partition overlap in a single pass
-  cgroup/cpuset: Drop cpusets_overlap()
-  cgroup/cpuset: Skip sibling checks for v2 members without exclusive
-    CPUs
-
- kernel/cgroup/cpuset-internal.h |  9 ----
- kernel/cgroup/cpuset-v1.c       |  3 +-
- kernel/cgroup/cpuset.c          | 74 +++++++++++++++++----------------
- 3 files changed, 41 insertions(+), 45 deletions(-)
-
-
-base-commit: 3aeec6cbfda2c7e08ea465a346be28ee8d1fef58
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 45c6a2c99f20..23348b6b40f6 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -868,7 +868,6 @@ static int generate_sched_domains(cpumask_var_t **domains,
+ 	struct cpuset **csa;	/* array of all cpuset ptrs */
+ 	int i, j;		/* indices for partition finding loops */
+ 	cpumask_var_t *doms;	/* resulting partition; i.e. sched domains */
+-	struct sched_domain_attr *dattr;  /* attributes for custom domains */
+ 	int ndoms = 0;		/* number of sched domains in result */
+ 	struct cgroup_subsys_state *pos_css;
+ 
+@@ -876,7 +875,6 @@ static int generate_sched_domains(cpumask_var_t **domains,
+ 		return cpuset1_generate_sched_domains(domains, attributes);
+ 
+ 	doms = NULL;
+-	dattr = NULL;
+ 	csa = NULL;
+ 
+ 	/* Special case for the 99% of systems with one, full, sched domain */
+@@ -927,15 +925,8 @@ static int generate_sched_domains(cpumask_var_t **domains,
+ 		goto done;
+ 
+ 	/*
+-	 * The rest of the code, including the scheduler, can deal with
+-	 * dattr==NULL case. No need to abort if alloc fails.
+-	 */
+-	dattr = kmalloc_objs(struct sched_domain_attr, ndoms);
+-
+-	/*
+-	 * Cgroup v2 doesn't support domain attributes, just set all of them
+-	 * to SD_ATTR_INIT. Also non-isolating partition root CPUs are a
+-	 * subset of HK_TYPE_DOMAIN_BOOT housekeeping CPUs.
++	 * Non-isolating child partition root CPUs are a subset of
++	 * HK_TYPE_DOMAIN_BOOT housekeeping CPUs.
+ 	 */
+ 	for (i = 0; i < ndoms; i++) {
+ 		/*
+@@ -947,8 +938,6 @@ static int generate_sched_domains(cpumask_var_t **domains,
+ 				    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
+ 		else
+ 			cpumask_copy(doms[i], csa[i]->effective_cpus);
+-		if (dattr)
+-			dattr[i] = SD_ATTR_INIT;
+ 	}
+ 
+ done:
+@@ -961,8 +950,12 @@ static int generate_sched_domains(cpumask_var_t **domains,
+ 	if (doms == NULL)
+ 		ndoms = 1;
+ 
++	/*
++	 * Cgroup v2 uses the default domain attributes. The scheduler treats
++	 * a NULL attribute array as SD_ATTR_INIT for every partition.
++	 */
+ 	*domains    = doms;
+-	*attributes = dattr;
++	*attributes = NULL;
+ 	return ndoms;
+ }
+ 
 -- 
 2.20.1
