@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060139;
-	b=XfRAspK4fZfu21cMDdmhN8JHyGT8T/qdifmBcVXFO9FUq2561QRO6f7mAC40UgnkoIHJ
-	 bL/XUjU3+Vr9dbkxbXWzJRnWVYhPjcL+saHkKv/URfHiPnzmAnQ7SK0BlYoFIXUroAYld
-	 1uzJ+B7S2lne8CnSFSvfmQM6Pn28qGoS60TBRHiOplUAofrlytsnJv14COVsVKc5oPP0e
-	 dHSp7tZgckKVAia9Jl1/vnJG1QzNYUV3QTySvkelhZyRxJ+if/7vcpj4YAtbOrggdOaPG
-	 fd5mGAcKgjpdnrNJ4e6y7C7OLP+2vTOHnd+E8jaHl0DPx4/BknsN5nGqm+quFcPbaaQ==
+	t=1796060140;
+	b=vHROWqHt6029HsLH7lSlJjrDedJIslV5ZXVadU51qg4b2LjAB7s+YhzsMtH9WkNpB2Fq
+	 yf+ewT067iKiJ147Ur752dcmHaLmyOcvnTPFmSZDF6pTme7vSs9Fm0itl/YAXka0dt2sf
+	 vzgKP5wySmMfzmGs1szcvIjs0yZ1795/0nyJjBwsZRreDzxh+ix+Il3DIEgm97VqdJuH6
+	 Xxc4IgHHLVxPBBj8Aonl/dhhODuQEhr3c5YdcptSo6hv+zrcRG5i6qOAkshzUJXQ+OWqE
+	 MOvCMtQ1WCqEINlOaZ2p5ho/TJzhtDi3cTo0lFIdo8nPf65nf/hW94uT0WAhQmnJwjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060139;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KfY8dEJKRVHO6SQcGjyZq/Xdr/Cva/nCEL6bk6ncSxc=;
-	b=jTr+e63tXDx9O/ZyyXCx4oa795XSmvIxQ/zaLegGWAFpX+X6w9hYxmYnd1O0Mr79YyGV
-	 5aQiOEFHxWfiwd7vDkYRviGxgJ2D7LXIITfKkFGoTb0ji+HKyVmlvKhfK7suXR3LWQWpi
-	 +F67ZJhXni+K9v3WJJ+9VRelibt/bLPYd2PJfnzj7i5jb9hhkKvhUuN4l6wVpaRhrhVxm
-	 uJgNrKENIpWn20kjwalhC6F8uB1zwIT5BeXK7XNZmBFfTfjVA+HBdf2F7nUi/P8/zSPKm
-	 USRjxqHUhIIh0CZRo/XpiDcd+F3iJsucDJkx8Ik4CLgz6dWN7oI4NjPnuIMtaw+zGBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060140;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
+	b=lUo5Ji5ad8ij76T1z0k92AZR7osdZEKftagFsjvQ5UxMOUtqTPZYo+txISduRB2Ie34I
+	 L4oj8tDhFO0S19mlvD5pSEjF0M+sOQcRF9IlAci3Lbsdub9yoKpp4VJ6eQqvgXwAaYQam
+	 AAdHZm/w7Ak7bVSsMgzOABNOwOdGD2lnkVMdgqWNMfOweTd62VLQw61/ncszBSLaqQUx4
+	 0mDgMimqNxiMZjJ3O+9mOjy1kG0FrPk5gPeqyMvbVi+xO2kDBWdmi1sJXQDQdD+3Uo7AB
+	 9bf8o8iTWGp3wBCaxqVB+YpktoxDNe4kAv2QuvdluFFBrbLnue6hvuFbWnewOOKk6ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="otDOhxE/";
-	arc=none smtp.remote-ip=95.215.58.176
-Received: from mta1.migadu.com (out-176.mta1.migadu.com [95.215.58.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5ED606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5ED606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CBD606A334;
+	Mon, 30 Nov 2026 17:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=otDOhxE/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=E0scwvdw5nHS5ywnNfDCbUzMZ5lkJBl5B0rIKSa0+OI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796060137; v=1; x=1796664937;
- b=otDOhxE/vLeD6oDvTagCh34lQXUqMyr4dV1qWUyLcSk8iTEgWd1HWdVgcN7y1qQkCCyGaVcA
- q5wQyXEeNdOiT0sUIZN4iuTqVAnTgyKPOMykEXCZ+jzYDAvJEqLUT9SaqvSIVBwskLCdXn10ksl
- u2gvfPhAvSWLxZKPwOdZHA5g=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f8c80813df833a2b;
-	Mon, 30 Nov 2026 17:35:32 +0000
-X-Mizu-Trace-ID: f8c80813df833a2b
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 09/11] cgroup: factor out cgroup_kn_break_active() and cgroup_kn_unbreak_active()
-Date: Mon, 30 Nov 2026 09:34:23 -0800
-Message-ID: <20261130173425.4117363-10-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
-References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FDA1F00919;
+	Mon, 30 Nov 2026 17:35:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796060140;
+	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cnHKZmS0BMdw1EaMXUYDOFZtyvpXa/w+bFQCh18JA2kyb+Xgb/EYu0PagAT32NLWD
+	 mXYCFDjCrQUWoXu5F7M8Yy32Q5zIO6CqB5aizFR/tVKXFUC6xCiBHMDgyDMRjkSw0T
+	 cD6YGfPiXsfi+Rcwlnv0X6DXe/YoelpYb0EW0AXhlqfHQ3MMSEfL5Y3a5yhvsppbzV
+	 vPgWRHzwbC4plaCnkpU3GyP6YnBqMRwOBbyCAxtEkNrXvjUN0j21gqlzwP/sUetlo3
+	 iafrWhp+ydQexNGXs4Qv09gGMbWH1uFFJM/lvBwQaxrkjJSrgiukAR0TQxTmUgZWq8
+	 8wP3V6aDfrJgA==
+Message-ID: <5db262d9-37e0-4c43-9037-fcece96f82ba@kernel.org>
+Date: Mon, 30 Nov 2026 18:35:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,103 +51,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v2 0/5] lisp: add a LISP (RFC 9300) tunnel device
+Content-Language: fr
+To: vjardin@free.fr
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
+ <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>
+References: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Move the part of cgroup_kn_lock_live() that runs before cgroup_mutex into
-cgroup_kn_break_active(). It pins the cgroup and drops the node's active
-reference. cgroup_kn_unbreak_active() undoes it. Later patches use them in
-writes that don't take cgroup_mutex. No functional change.
+Hi Vincent,
 
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- kernel/cgroup/cgroup.c | 52 ++++++++++++++++++++++++++++++------------
- 1 file changed, 37 insertions(+), 15 deletions(-)
+On 28/11/2026 01:41, Vincent Jardin via B4 Relay wrote:
 
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 3972cf413797..bdc044ad21d3 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -1669,6 +1669,37 @@ static u32 cgroup_calc_subtree_ss_mask(u32 subtree_control, u32 this_ss_mask)
- 	return cur_ss_mask;
- }
- 
-+/*
-+ * Pin the cgroup of @kn and drop @kn's active reference, so that removing the
-+ * cgroup doesn't wait for the caller.  The cgroup stays accessible but can go
-+ * offline at any time: the caller checks cgroup_is_dead() under a lock that
-+ * removal also takes.  Undo with cgroup_kn_unbreak_active(), or
-+ * cgroup_kn_unlock() if cgroup_mutex is held.
-+ */
-+static struct cgroup *cgroup_kn_break_active(struct kernfs_node *kn)
-+{
-+	struct cgroup *cgrp;
-+
-+	if (kernfs_type(kn) == KERNFS_DIR)
-+		cgrp = kn->priv;
-+	else
-+		cgrp = kn_priv(kn);
-+
-+	/* ensure @cgrp stays accessible and break the active_ref protection */
-+	if (!cgroup_tryget(cgrp))
-+		return ERR_PTR(-ENODEV);
-+	kernfs_break_active_protection(kn);
-+	return cgrp;
-+}
-+
-+/* undo cgroup_kn_break_active() */
-+static void cgroup_kn_unbreak_active(struct kernfs_node *kn,
-+				     struct cgroup *cgrp)
-+{
-+	kernfs_unbreak_active_protection(kn);
-+	cgroup_put(cgrp);
-+}
-+
- /**
-  * cgroup_kn_unlock - unlocking helper for cgroup kernfs methods
-  * @kn: the kernfs_node being serviced
-@@ -1689,9 +1720,7 @@ void cgroup_kn_unlock(struct kernfs_node *kn)
- 		cgrp = kn_priv(kn);
- 
- 	cgroup_unlock();
--
--	kernfs_unbreak_active_protection(kn);
--	cgroup_put(cgrp);
-+	cgroup_kn_unbreak_active(kn, cgrp);
- }
- 
- /**
-@@ -1717,26 +1746,19 @@ struct cgroup *cgroup_kn_lock_live(struct kernfs_node *kn, bool drain_offline)
- 	struct cgroup *cgrp;
- 	int ret;
- 
--	if (kernfs_type(kn) == KERNFS_DIR)
--		cgrp = kn->priv;
--	else
--		cgrp = kn_priv(kn);
--
- 	/*
- 	 * We're gonna grab cgroup_mutex which nests outside kernfs
- 	 * active_ref.  cgroup liveliness check alone provides enough
--	 * protection against removal.  Ensure @cgrp stays accessible and
--	 * break the active_ref protection.
-+	 * protection against removal.
- 	 */
--	if (!cgroup_tryget(cgrp))
--		return ERR_PTR(-ENODEV);
--	kernfs_break_active_protection(kn);
-+	cgrp = cgroup_kn_break_active(kn);
-+	if (IS_ERR(cgrp))
-+		return cgrp;
- 
- 	if (drain_offline) {
- 		ret = cgroup_lock_and_drain_offline(cgrp);
- 		if (unlikely(ret)) {
--			kernfs_unbreak_active_protection(kn);
--			cgroup_put(cgrp);
-+			cgroup_kn_unbreak_active(kn, cgrp);
- 			return ERR_PTR(ret);
- 		}
- 	} else {
--- 
-2.53.1-Meta
+(...)
 
+> The lisp support of iproute2 is a separate series, for
+> iproute2-next. The tests are skipped without it:
+> 
+>   https://lore.kernel.org/all/20261127-iproute2-lisp-v1-0-df8ea175bc06@free.fr/
+
+@net maintainers: just added on the CI side, it CI should now stop
+skipping the new tests.
+
+I don't know if I can reset this series to "active", let's try:
+
+pw-bot: new
+
+Cheers,
+Matt
