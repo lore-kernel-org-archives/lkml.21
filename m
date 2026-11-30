@@ -1,66 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070997;
-	b=RnXfM8kjT0xad0Zm36pwvDo60GeLC9Sh2nkULovWIDP89nUvFYRStgBNIBli4pLwLvJN
-	 OBV4+JU6fetpp3N6/RN7ui/F/GePtRd4WImSIFlEuAtDifpwF+wiSwmL9txIPwSqnpa3L
-	 WEX0Y0toZWQLjwXxr0zO/VB5S/Tzn7SOtKTM61LvkdSxWg46xeKtnfqmh8rpwj/B2BL/8
-	 0YEO+spQG0KfEuloEUhL/KjkDQxZBwquBkI8Gdk6e82/HThIHgMtRHagkBaaB6uob4jS7
-	 5vj4oJ5+R3y7aRpQj/FLttlTD5lBskpHTydfChbwO/CbanMQydCYKoWwY7R0eCChOmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070997;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
-	b=13StjfE23TtDleejJ9oR0SH9oqG+ATEi6xslnVhI5zVpWp7+EQ+VapajNCRnlYyeeLQy
-	 FZV3tLro4OHRb1/7vwHxHJOvT/n33tNXRqyHTLmb/pw2Rva3XhmDntFMMpD7Q4r0m5Jcr
-	 lsJvKcMpVCR1EZB0YaY+w2V5HbK7klEbrcY3WWZMuqSgJrwanEJ+rjPrfoUGguSIccezX
-	 LegcIl1HGy7HKkyW3iHbpLoiPeGIgiaUQ1itSTAiIv/u/iRMmG/q+4dR7CfZmPEbXh0FG
-	 9bxQ6GpeSeD/qwPOv5lUHjrS8dTRmsD/E5lJT42bEjho7KK+b3RuaOlwTSNeWJylu/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796071064;
+	b=e4uk4OYMJML2OrEpouwV75f6XLINc0vG3dC+WsWNbigkEeWg13wNIYyi+U88hWwxaK32
+	 BRkFl+XwxMD4FYSfPxGNrsXiH3Hwg2/5C0ZJoo1yY67IXcETkphmUckimgno4GnAO8S2U
+	 va6lkkhVN40GbUBcFXWBuQCrl69hC9npuN9yHef00h1mb5tJDo/rlf8NFeIiCdnNikxpK
+	 z6JRrskNQhdCF8MdN5hn0IDpbJeRjw+SX+fPgETQHMY2ow/tvnL/3LD9GaiaTdCHzwYGO
+	 blYxDNE+lT2QNv9Vk3JsmfMa9RFN3RHpdW1ci7+7wnCiL6oDxUHZJw0yBgzkJoxOHkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071064;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yUMGe8QAAKxZPqNv8FX5Y3eXTq4ul5Q7UMhRJAg/zKs=;
+	b=SJ5jUY8rIyOnQxhLFJ/RBuoyg2rlXrO7EhWVqIPDabO1z+JfaQCBbWfY90YtqygJjPID
+	 TobEWoF4Uv+THbotciyuIso2xGiMGZYx4SWMf4fLacZkGwVMUURiA0RkImTLZ+arrDfpP
+	 nusIILuQGeYtZfCxn5gvQThXzB4ywrs7FgJfSAJQ+rlf9sel/YrGCtJZ03w5JX/O8M266
+	 cKhe2fRF7k17O4FuUci/hwK5JVufN15lObMDnunN5bagfloiBgWuZebFSnrl6PscYK79j
+	 UHTAFnXjen+b4IgXkuS+w2aFvmqkOz2dKbEAj6Z/hPBDUdP3j0C592SIscvNU0deZ3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n5OOvEY+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011066.outbound.protection.outlook.com [40.93.194.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEA8606A325;
-	Mon, 30 Nov 2026 20:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C83A606A31A;
+	Mon, 30 Nov 2026 20:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C83A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968111F000C1;
-	Mon, 30 Nov 2026 20:36:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070997;
-	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Mt8n8RA8ih9PkFiJASq6adaGp1uaKCuPJoisRv+JU1Wy0M2FMM72V53GSV7MoteUg
-	 lz/Ucaskp0obaEeKjiIRwgLM+q1K/7P/mkhFo/GumeSkzIZb/cHjKIaHERRXqIICa7
-	 UaX3aRCCivj5oxoP0afFk1feJzPM7TV6hDuRqu+r3cqAsiVZlg59i4VnSmTZXSXh6g
-	 bYpzF39cdtSaEdoFv6nY0o0v/GPc6n6KNy96gReJxTfXhZltZ1L8Asxx72NStBSMQ8
-	 yL8dpvwkBTtIc2WSQ8vVSHy0lMPM3FcInu2bNz+F4bYJ4Rffv38DQaSWyE/2Q28Atn
-	 Z9I8IdslHXaHA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Karl Mehltretter
- <kmehltretter@gmail.com>
-Cc: peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
- juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu,
- xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-In-Reply-To: <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
- <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13> <awyrCYBrJS-CuBE8@gmail.com>
- <87ecc2qs9i.ffs@fw13> <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
-Date: Mon, 30 Nov 2026 21:36:33 +0100
-Message-ID: <87bj76qcoe.ffs@fw13>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=n5OOvEY+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=f+8aOCZv8yq9ZhWF16SGBYhlcPBleMQoKkVCUNYeKaZEnKg+6mKSQmer6xj5TNURhodBLQL1OXnSO+/8NrRy+AqnDHxWN9aV5/SJ7hdeNbgFXNcyQznX+ZQd0bXmZd9TxKxEuTIw95hYj62QDnBQmW3c1HxbTxKguKRgb+mwQTk1ybDEs7ChiDoUac9GC2noNAdy3r+mYj1grSkVIIChqVTS6mWnMEjURXdEKEB2FTiP3MjVnh9bO1aotrw5ulYX71BMwpEy4Khu8pPJBhgwQ3a8TTXd/Dh/WwkLpWeVj8iXAR3NKrXkUusmR+HQjFFJFVPYYn0Ln0hSRm6Q5u2UcQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yUMGe8QAAKxZPqNv8FX5Y3eXTq4ul5Q7UMhRJAg/zKs=;
+ b=BRb7Exi0FducFNvoPskI3U3lCSdTrM9s6+yKFJhV0Eo6FAqMGM5fPdrZAzTdqw24LOzlobiyY1mO3LGvIXt0e5nIpAyjLMFXHDELwDZC3Suf3bHH/FiIJESf1CY6OQhAbXFOp1if5trPfUIqEcExL9DxgFafRMDu4vbbDqCa3hGFU3jC7Oj0pwIBL/k/XFuyla4zlQLfNBufYrXgd+sfyU2m9rNE/2yF3S3DW2ncHBko9lTNvKJzsVncHAhoWDmtAelNn0Ztp5sGO8Y9KVbdCMh9YmIYsq1KAy59wRVDMyWcIIEHyPabGciW6WLl5SK00ARU6BOp/qLLyWLk2zIFVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yUMGe8QAAKxZPqNv8FX5Y3eXTq4ul5Q7UMhRJAg/zKs=;
+ b=n5OOvEY+Djiiogqj0d8nx23P/0zKkZR8X6Sb/UFMYTORjNV6WpSeMcsooA5fWtdL9AsaV7vlybYQA6sBfS8Z+Cx+XJvwNzbvy7SlAifBeKguvKlBoz02SY06KRNylW1VRdtNxcbef/UvcXz5ZR/pW8YJuralIDyqBMIqws0z3mnlSg8o0hTe3DY6z4YJWdGQQAdRzDlxqqEoDPT8OIhdT/F62KvgOWRy9Zj0pcwP8MEwsTkKlClBcdSiqB/UXoedivgidx7X0L3EUyKmrI+Ez2K/4XNYBZcNKgafB4NU1QaolSFA22aoS3TNV3Bcv3W+g8NuQw+QkjajNN0tjMdIrA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by MW3PR12MB4396.namprd12.prod.outlook.com
+ (2603:10b6:303:59::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 20:37:39 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 20:37:39 +0000
+Date: Mon, 30 Nov 2026 16:37:38 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
+	sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <20261130203738.GC114472@nvidia.com>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <179573913907.519186.16798649738277789303.b4-review@b4>
+ <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
+X-ClientProxiedBy: YT4PR01CA0109.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d7::29) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,85 +111,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW3PR12MB4396:EE_
+X-MS-Office365-Filtering-Correlation-Id: 554fbcab-c445-4691-478c-08df4f21c6a6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|23010399003|376014|366016|1800799024|10067099003|56012099006|11063799006|261021121427099003|261026121527099003|261102123227099003|18002099003|22082099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	Syauu78etBCqqPTeghR+c9x9tQzOw+Rcvrwwoy1r2Oz3w85s/o9XuT6dXE8bPpgRv0xaHNO3uHcf0yAJio4HzCQQ7ni+o+lKZS7uOHIT7sgYuTpSnHDoNRmcdVrWxBtLYwXmeuoDhbTU2TUowAysgWJTPZT2q1fgHlwG+DAcGY/338JKa5MgZOdSBwTE397B55uYdPmnBu8hs3MQ9pa7TbcRw/YxT+krkDR0g0gJgKqSkckzzhREfIv0EIpnhO/2o02WCgaEyrLV99ZO8gnAlo922tylE/pZipBbP10ulbcjTqd/p+xzQECBXo2t4sMc3XqH/9/8Cw5kZ8O5JNU3WWG8WOyx/YNfgUrSBVgZNTtlZ6KiflEDhShqv8smhMjgDPsFvr0gK07veUYci8pcgThuogxKegz3RvIYycr0Tfg0AsVhoK59t5PuuWIj8rduWAke6nZdYFEw+/QNQCAG1aD55XyPw0gkl3TOEqurykqtC4T5f1UFqFBaPalKNiyxcI8DUPw0/otHQ0xYuBuPnRTgAUIHxB5+EZ1LGkSrBlqdBtO3wj2YIy7h4c2g3rCwdIchmYZsGEU8UT3b6FBgzIPvTUC7nf/Mp1elT1Kb6QxJGdwsBqZ1D31zsnl0/+xgz1iULBNScL2j7Eix/HfLxzxeUZveTPlHq3TWQQ9tM0w=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(366016)(1800799024)(10067099003)(56012099006)(11063799006)(261021121427099003)(261026121527099003)(261102123227099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?rll0yawy1klStB5kojECzU6j2OdojZQiwRHWqXezkiE0rg4S0/sLdMsee5rw?=
+ =?us-ascii?Q?w3R6JJhBKHoDToFgCE0XKVXFgu2xJb6sMRsDDs8bsUivXWP/EW5uPjj04f6n?=
+ =?us-ascii?Q?EHxl0o1cLVbbaP+Taasn0qOnU0KH2PXqmmZLeIlnlb/ZOQY5BzrmXX3eoMzy?=
+ =?us-ascii?Q?7+t9C+6oOBXX3Tbf+hLu6K7f8ZUmKAWYrQmDG3WNe6bZszPbiROWV6y7Do1g?=
+ =?us-ascii?Q?QSf6bWqGUL2DRNm/jpEgBa5+J2uIrDLojS+a5Vhc2pPl+hxZNtgiLNX3LmE1?=
+ =?us-ascii?Q?0PIF8ijjHK9EErU0kiCCpt4KicZdOdRXmcYwp6QgffnAa+zuHvtu7cQdvz1J?=
+ =?us-ascii?Q?zVJkVq1sE6/zJp91mo7G7V8m+IpfY9jLL5oZixZ4UYkcSWC6aM8HRKAy/pIA?=
+ =?us-ascii?Q?POuJkt2ChsVbnsEXpArIPOhCbHiLZ5ddfrinXctNR/CojoqPzjFxnfxoQreW?=
+ =?us-ascii?Q?V+ea1yqZXqSDYLzK2m/uxAHpwEZii4YkMqjOT+OqAgPv+J28KGozcTyogRlV?=
+ =?us-ascii?Q?ZaaqcIlTflOe4Vb/ZnWi8ySJmQs1wOQNdvsECojm+55VXndQY8e33BOOQSf4?=
+ =?us-ascii?Q?iauRY1mtldNNucWJat8aaCPMTBa7J5Tp8WEs/cAPH0S2x//sUpdkzMrILM48?=
+ =?us-ascii?Q?6WDXPgKvfo5z6KT0lLLUJk1VNh3b7OprJDOpPXGeP/769SEWC/m8198pij4C?=
+ =?us-ascii?Q?wmZW9/99qO49y5gilmMcPEO8Ud3Rfach6apyEys/JyOVVOV7TwFv0YhAa2S1?=
+ =?us-ascii?Q?vtpB+B6bbm0plA0mwT5jUaVPqjEfBlXPWlkpf6swpSnXKygfAY1NLC3DRSCd?=
+ =?us-ascii?Q?5M0ufMskkQn4NTiBX5C3FMlQ9SWTYS28PdyF+FWYwGXYIA+YWXljentCK0C7?=
+ =?us-ascii?Q?Djg63E6r2P0VLZbBJZ5XurAsmASv7VNQ91NHPV9a3oYDzgZMDBsPk+aXFlqr?=
+ =?us-ascii?Q?fhqEwK3gtvJ0g56T8XUoMhFYhK137wU5FIIiEzNaRfm8ByRvbp5js/KNhrdQ?=
+ =?us-ascii?Q?KmxiQgvHX9j1G6qsEx1e8xN9bL4imGOrPREIJaoy2Wj/c565mk9iu2HT/v8j?=
+ =?us-ascii?Q?D48kkEp44P7UBLDJ5KIkWhb16Wo+gxqjAIDYKrO8h3xqMqNXGDgM1gavVvYf?=
+ =?us-ascii?Q?uTQ9OvK0TP1aW39P0LSWEU8EJY9RFGTC0cgE8f6mopEbJhIB6lMSS9/HacP5?=
+ =?us-ascii?Q?1/QHnPFLKvKNXT5kvwItvJXAQJPfMBXAF8pC09LxlVCEbvXonT5wzCYaLEX+?=
+ =?us-ascii?Q?nIipmzeuxk+ia6qbWYneid+Ege16JuMpb0TGSFQnYJ81svE6JvMjMjloNZDM?=
+ =?us-ascii?Q?kfDz675b9oDbeNmkquQyDt70RO7LKMI7tgNDxvtDmkgjlK2Ejw5z3MJDOB/g?=
+ =?us-ascii?Q?Jtx7rJbLA8yjJRQ0w3iFM/qiXaC0esISdSKYtI0F2MjOfd93gP2Ux3AKvBgm?=
+ =?us-ascii?Q?4lhfIR0P6fhNHC/jLenWktYpTubzspfqsxi951yGK0fYc0PrvMzJcQQC2tTN?=
+ =?us-ascii?Q?GkdjIO589MrC4rMWftqwf4sweLkg0JbjdOUeV2aHRGUYVOaRokrl+JnqHP4z?=
+ =?us-ascii?Q?m9zB0YzF/hQ+hiJJMBGa5/T7wX7WkgypFxPwT3OI+JpO89JzmBzHI5inpUpP?=
+ =?us-ascii?Q?Z369I9T/myXiO8cooOXSH/wTo5LBgnwz7mNTc7aNtB0dOUpVdpFHCEsyu5Mn?=
+ =?us-ascii?Q?06vaSXL3G2pKDHcjEZUEo2nMNBAoB2IU7xmK+L6/vN+Ztmqc?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 554fbcab-c445-4691-478c-08df4f21c6a6
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 20:37:39.6408
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qoZmHUonlH7gZlS59SSi6tmlfBob/UG/DdoScajInS8Hmtj3ioBEJF+qV8jj8SxY
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4396
 
-On Mon, Nov 30 2026 at 13:59, Mathieu Desnoyers wrote:
-> Two small things:
->
->   - In the affinity patch, the !CONFIG_SCHED_MM_CID stub of
->     mm_update_cpus_allowed() has no body: "{ }" is missing. I added it
->     in my split.
->
->   - In this patch, the new comment in the last user branch of
->     sched_mm_cid_exit() says that sched_mm_cid_after_execve() handles
->     a stale transit. That function has no such code in this version.
->     It does not need it: with the hooks in exec_mmap(), a task never
->     rejoins the old mm. So the last sentence of the comment can go.
+On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
 
-Correct. I missed that one.
+> After IMA is work will be posted, I'll look at finding the instance
+> through the class device instead, so there is one ID and no limit on the
+> endpoints of a parent.
 
-> I also checked your two patches with the Spin model I mentioned in the
-> cover letter. It runs up to 3 tasks on 2 or 3 CPUs, with up to 6
-> possible CPUs. No run found a violation of these:
->
->   - The CIDs stay unique and below the number of possible CPUs.
->   - mm_get_cid() never waits.
->   - No affinity change is lost.
->   - The affinity update never reads a freed mm.
->
-> Without your patches, the model finds the known bugs, the 0x80000000
-> CID among them.
->
-> The model found one new case with your affinity patch. It needs 4
-> possible CPUs or more. The mm starts in per CPU mode, and pcpu_thrs
-> was computed for the allowed CPUs of its threads. Then:
->
->   - A new child gets more allowed CPUs before sched_post_fork().
->     Another task can do this with sched_setaffinity() on the new pid.
->     With CLONE_INTO_CGROUP, cpuset_fork() does it with the CPUs of the
->     target cpuset.
->   - mm_update_cpus_allowed() skips the child, which is not active yet.
->   - sched_mm_cid_add_user() adds the child's CPUs to the mm. It drops
->     the return value of __mm_update_cpus_allowed(), so pcpu_thrs is not
->     recomputed.
+Yeah that makes more sense and more broadly we should have some string
+based way to identify the ROT for IMA to use, somehow. I don't know
+what that will look like but it can come in a later series.
 
-> pcpu_thrs keeps the value of the smaller mask. So the mm stays in per
-> CPU mode when its user count drops below the threshold of the new
-> mask. Only an affinity change which adds a CPU to the mm recomputes
-> pcpu_thrs later. For example, a process left with 2 threads allowed on
-> 6 CPUs would use CIDs up to 5 instead of 0 and 1. The CIDs stay unique
-> and in bounds.
-
-Indeed.
-
-> This change on top of your affinity patch passes in the model. The
-> selftests give the same results with it:
->
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -11007,8 +11007,12 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
->  	/*
->  	 * Update allowed CPUs to take any affinity change, which happened
->  	 * before sched_mm_cid_fork() acquired the locks, into account.
-> +	 * Adjust the threshold to a wider set, as mm_update_cpus_allowed()
-> +	 * does.
->  	 */
-> -	__mm_update_cpus_allowed(mm, &t->cpus_mask);
-> +	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
-> +	    cid_on_cpu(mm->mm_cid.mode))
-> +		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
->  
->  	t->mm_cid.active = 1;
->  	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
->
-> How do you want to route your patches? You can take them yourself.
-> Or I can carry them in the next version of this series, if you give me
-> your Signed-off-by for them. The selftests would come on top.
-
-Sure, pick them up and fold the fixes in. Just add a Suggested-by: tglx
-tag. That's good enough.
-
-Thanks,
-
-        tglx
-
+Jason
