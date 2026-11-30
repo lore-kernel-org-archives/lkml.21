@@ -1,86 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006436;
-	b=Ngn5HQqRwkiJ2YppWLUElD4IinpVsRReFDOQB7VukNEkFQLdzZuw4v2DoiuvqIMKzBLW
-	 Ps1hBoQpmZkpWCO3ixszJJ4HMAxWeGn2eRkoPeitf5aq0wDRFevpb50Kbz8hSZ6AxPuoI
-	 JClB+0TlQAtZm3Yz2NuQWEwbIvPLYy8+vd4DJaQLqng8JNk8NryQ0fXZ4R05PxGx4/V3s
-	 hW7V4sMj7Tfk81CfdoIRJHOkUZkvzJkKNEd9SWzTfcLvEb6EifskC+jR7ru8qjCwLfYcr
-	 GMRBfdy4uwIvWbVVBzMUaCHuVBC9NvZp4mvyly3tYhZqx1DmHJB3CiOfhN2uPnxW6UA==
+	t=1796006440;
+	b=zRU4OxVbg8w5SelslaAYox7eswNAc2dlyvAlqSaMuG9eIP4JTLL8Fkr6YmjrmiC3HwLY
+	 J82t4mqj/Qp6nktGibOSy2cyYh6f727m7P2ieSz4G6TWncvpwjkSRf0p6x26RLSsJCMHW
+	 CYQP4ikcFkP/qeU4W2qkptlK1k+xo+og5ge8eczQ1EGFzXoNTzGgHZU0EM/Ois0iBkyPE
+	 x+P8w9643HpDqRzkBunV6ShV0UoDuk3tWn8ka56YIzrmRT1+WR+lc4gWvsAqKRMwAg5q5
+	 3nx2zNFzVGqFlvRWQIJu6AnHyQn/djowaAX4YUrCDjaltsHvOJ1Mehcn7ZWOz4MWbsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006436;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=jyLbjYLS+HapePZGwduEkpp6ccN3gTMuOyi1QOsnPUw=;
-	b=HUsuj63zycjYCZPIlvNeSv4WHdTmYB1D25BJGaHVJiyvNltSwzDftT/1wAHUvE5TA5WG
-	 gRFaOmehaBC1KdnHi8rE66qRTDpo3KQr9QMSszKZDAu/bF0UrlPua/Evvt+L6jvgYcibm
-	 FS4HGADoDsutIDcDIkbsWQ0NUE3XBbyDWm5AgVGtbhuQoZRgso57DTo8IvfMRGf0ygldJ
-	 /+upI40tEvUdL2GNH+Z3grU4R3dtmRBrrS95ja8+5An1oBvhjRjawYN/ehqc8BDx0W9a7
-	 Fy+Wzew+ilvDoqtVLEYBed3Ys/cv3xXMhgKUaJdwdGvXHAA5Dti+zfCAbb4xr6413Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006440;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=t+H8QtH9ZJNOAjgwkBzielCT8rWqWssR+nugFLgeNU0=;
+	b=mfYVwap/tIL4kfrxjJvtGS29IGCzxRGl4cmIkGZU3qAUAWk9L1EtXnZtmDda4bU/CmV2
+	 if/fpTjenVZPQxFLaBUN9Ybd/nookBkpEa9JcL5+9vblu05w+w55XcVe+8/zAgsROjklB
+	 i6k4z9CCUx4hOQezPtO9fNw2QdbeX4bjpNAfi7nyvTNwi+WxgeDdMRY6yWV5fVP8BRadj
+	 hJtgq5qdqDbycCdBUZpxvUw4qIirvCKkaA+qkzln3Po4GfxrtsospLfStVkm7Jxt13esN
+	 WZBdYEyXtl21jlAc0nxO9Zc2k7jGAthJ5JV6ikq3LUztCcbLQrnr4jmMj5malzElCiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A1jvoG68;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=JMcNEamY;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=ifYG9UJs;
+	arc=none smtp.remote-ip=148.163.158.9
+Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FDF606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22FDF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E376F606A33C;
+	Mon, 30 Nov 2026 02:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E376F606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A1jvoG68
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796006435; x=1827542435;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hY2NoTPP78LcTwbwzcY5e6dj4Qcc7unayiJ1wUkYj8E=;
-  b=A1jvoG68CxFIEwRrTtN8DBpCt/In4qaR7Q9MZS0PIL8bk6QYogBX1tO0
-   1xsTRmmWZMq2qkI44qCRtlWPunFAJKEAU8bIyHwyTRndz+Gw0H+N1WDKh
-   lTDKDxSMk7RCsZQMKkYHv9vSegHZHZU0bi0QroY/Qfcz7k3riYK5Uw49S
-   Y+3U5a/Ql/G7TFXb+c/mEN+oXeUVkJIoEeUKMMSudkphejVStxn28cH3X
-   W7epTjcS7nUEY5vOBQ8TCMVWHGMql77AoBWVJOsFMyktB4vddcKLYtsN0
-   xuDUVzPexjrYObZ9OMt7vymuL0vXPNwStuKMfp9h8E13W5xeXiw7gYP0y
-   Q==;
-X-CSE-ConnectionGUID: L+iiDQhiTS2tbSX1BN2Gyg==
-X-CSE-MsgGUID: XoDGNycyTwm/+oUH/LlOFg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4726475"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4726475"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:40:34 -0800
-X-CSE-ConnectionGUID: JkxYNMgFRqKLjumnwta6Mg==
-X-CSE-MsgGUID: cwI+HGvoSHOsRiZF4lIXSA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12812459"
-Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:40:30 -0800
-Date: Mon, 30 Nov 2026 10:40:23 +0800
-From: Zhenzhong Duan <zhenzhong.duan@intel.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Pranjal Shrivastava <praan@google.com>,
-	Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev, driver-core@lists.linux.dev,
-	Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v3 0/7] iommu/arm-smmu-v3: Support guest-level Realm
- VSMMU (Part-1)
-Message-ID: <awziF_D2giEfokE-@gnr-sp-2s-612>
-References: <cover.1794343501.git.nicolinc@nvidia.com>
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=JMcNEamY;
+	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=ifYG9UJs
+Received: from pps.filterd (m0098572.ppops.net [127.0.0.1])
+	by mx0b-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0iQMd2461065;
+	Sun, 29 Nov 2026 18:40:15 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pfptdkimsnps;
+	 bh=t+H8QtH9ZJNOAjgwkBzielCT8rWqWssR+nugFLgeNU0=; b=JMcNEamYaJCS
+	U4Fd5mq9woM9ucbhx7SNcGPrLTj+z8/xl/X/l/+mE6Ft4fco6fdFdfK9fqSiTHOd
+	qyfJxNJHlknMQQbYZ9im+aGtHty7ehSCeXoY1J+WU3NoE1hH0UFXJ1wjbZAUrEMI
+	PjO7O5XfdKBQ7Te1gow/OSF0axkfp9VgntLQMV/0oz4iMRdffPvLr4HpQlVpdUkq
+	UVzqWSYqi+lnkowEpP6+J0O9jnEWfcd6fTUneatE4NXxpI0AsLIbr+4docSXbT5D
+	zwRhhRVhSxzwpZFLG2I/A/WY2tPoPhe9uVd+F/Mjz+sVA2kNSpnHhxGAb0oTUutK
+	9JV0RBky5g==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.87.133])
+	by mx0b-00230701.pphosted.com (PPS) with ESMTPS id 4j7xfkukct-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 18:40:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1796006414; bh=velCAHU/3LiISTlhCGg4cpDaL5Y0uXsoD2iNG3CCkkc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=ifYG9UJs2zqXIx59vrvQCo5ucjs0yYfeWLK/1QVYUxbJ0YRRkkBiamfk0OxImwThF
+	 Jpvh9BMbZZPpqfs0qUolTakuNrLHCWKueKHs1F8Mj4FTajpAvfP7HtMQCLCCDSDjLZ
+	 2YSd8+SEbqrHcFoOzuxMJTjY4qowbAp8xkJTIS4YJaBykE2zwhdgHkCYrd1Oeut3Wv
+	 Qd894gGjjFG1DCkIJPCcnDNAItKeZEX+Llh2SM9R+9adqwwdcCXdv9aX9cE5bVyYON
+	 Qep1CTpsH8oY/jsCA3fRmYsFmaDPmLK8AU8/7EahiUTzDMmNAjUIX8x09pd6sQNCVn
+	 G3N6FumX0djUg==
+Received: from mailhost.synopsys.com (eudc-mailhost2.synopsys.com [10.213.161.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id EBF244024D;
+	Mon, 30 Nov 2026 02:40:13 +0000 (UTC)
+Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.11.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 7CBA2C1474;
+	Mon, 30 Nov 2026 02:40:08 +0000 (UTC)
+X-SNPS-Relay: synopsys.com
+From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+To: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org,
+        Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+        Jose Abreu <Jose.Abreu@synopsys.com>,
+        Nelson Costa <Nelson.Costa@synopsys.com>,
+        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: [PATCH v2 4/5] spi: dw-g2: Add support for SPI-NAND devices
+Date: Mon, 30 Nov 2026 08:09:38 +0530
+Message-Id: <5f3488118892b90457aeb5696b7a003e4cef274a.1795683279.git.prakriti@synopsys.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1795683279.git.prakriti@synopsys.com>
+References: <cover.1795683279.git.prakriti@synopsys.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,134 +103,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1794343501.git.nicolinc@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfX2nCyUeokTAES
+ ZeJNXHjDYuLIrtllWTigsm5E/5xCSr6bkkfWrxGbK6pldG57mBBNGA0PJeLVXop7Q0Sdthhjkuw
+ wmLzqViwhwEJzSwmK2iqyYTYD8IxwhOd9cS9pTChV8H2lH+7NIBqa8A/29fcA0FnzGrCN4Ynbmg
+ OKQOLapvrdTvbEdR115bRABSoPyBn/TWMJUT0RQ95ZNTp8ZVU0wGV6/P7GmdSu8f/O9GKN8DZJw
+ sov83Qd3rIAc9LczQ/6S/Frpvx1RD6OYE5bEQLTes4K9oaB3HBeyRBsCR4zG1yCyAjpdpVi/4Yv
+ A4BO7Y459P2k3UrRFDT42bK7fW5qHzrSdngB8yTkS4BvKHpCXo8+FfLBV15wk0avpoHhvRqzDJ3
+ RJyR9XcRDKtspEMG+LGWNhoIfxb9urdRrmEy8bLeKfxJELTvqVkffz29v8H5vwlXSNoKLD3cptX
+ TE6e6ToNg4yuep8KUaQ==
+X-Proofpoint-GUID: XpNPak5qmyv8o1YCXadlYnIBrHMJBZcB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxMCBTYWx0ZWRfX5jO9o4FBdmMc
+ cmaAkYXFKVUPpRvkXtrFiU5meQP/3vM5d5vS1JKA1+gQXAQCAsivm1zQPWxd97NnSp4ISPVu3hb
+ CPC/e3j/sizeVRoUaYEYuP4tkl22zTo=
+X-Proofpoint-ORIG-GUID: XpNPak5qmyv8o1YCXadlYnIBrHMJBZcB
+X-Authority-Analysis: v=2.4 cv=GtvXaU1C c=1 sm=1 tr=0 ts=6b0ce20e cx=c_pps
+ a=t4gDRyhI9k+KZ5gXRQysFQ==:117 a=t4gDRyhI9k+KZ5gXRQysFQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=qPHU084jO2kA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=jSPayVjLy6xbsuKauFBc:22
+ a=jIQo8A4GAAAA:8 a=vBOX6Ck3QPabtMX4QAQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 adultscore=0 priorityscore=1501
+ suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015 spamscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 classifier=typeunknown
+ authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2611040001 definitions=main-2611300010
 
-On Tue, Nov 10, 2026 at 12:50:05PM -0800, Nicolin Chen wrote:
-> This series prepares Realm guest IOMMU and DMA subsystems for devices that
-> are present but not yet inside the Realm trust boundary.
-> 
-> Inside a confidential guest, we expect that all the iommus are going to be
-> T=1 aware; there seems to be no interest in supporting IOMMUs that handle
-> T=0 only. This means they only work on devices that have been put into the
-> run state and issue T=1 transactions.
-> 
-> Today an iommu driver assumes it translates for every device behind it: it
-> probes the device, takes a translating default domain, and puts the DMA API
-> on its page tables. That assumption is wrong for T=0 devices, whose DMA the
-> hypervisor translates instead, so the mappings made by the guest are never
-> consulted and the device silently stops working.
-> 
-> To solve this problem, make TDISP T=0 the default for devices associated
-> with a confidential IOMMU. The tdisp_t1 flag records the future T=1 state.
-> 
-> While T=0, the device remains outside the Realm trust boundary. Its DMA is
-> translated by the host or hypervisor:
-> 
->     [device: T=0] ===> [hypervisor] ===> [memory]
->         |
->         +-- (guest association) --> [confidential IOMMU: blocking DMA]
-> 
->          Legend: ===> DMA path; --> guest topology and control
-> 
-> After reaching T=1, the device is inside the Realm trust boundary. Its DMA
-> may use the guest VSMMU after RMM binds the device to its virtual stream:
-> 
->     [device] ===> [VSMMU: S1] ===> [RMM/PSMMU: S2 + DPT] ===> [memory]
+Enable SPI-NAND aware sizing and operation routing in the DW-G2 SPI driver.
+SPI-NAND devices require precise chunk sizing for continuous reads without
+hidden chunking, and operation routing to handle device-specific timing.
+These changes allow proper operation with SPI-NAND while preserving
+compatibility with other SPI memory devices.
 
-Just curious, do we support other domains for a T=1 device, e.g., bypassing
-S1, I mean attaching it to an identity domain in guest, or VSMMU is forecly
-enabled for this device if T=1?
+Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
+---
+ drivers/spi/spi-dw-g2-core.c | 66 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 65 insertions(+), 1 deletion(-)
 
-Thanks
-Zhenzhong
+diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+index 88766706ef52..f50dcfe2d854 100644
+--- a/drivers/spi/spi-dw-g2-core.c
++++ b/drivers/spi/spi-dw-g2-core.c
+@@ -339,6 +339,12 @@ static inline bool dw_spi_g2_is_reg_op(struct dw_spi_g2 *dws,
+ 	       op->data.nbytes > 0 && total <= limit;
+ }
+ 
++static bool dw_spi_g2_spi_is_nand(struct spi_device *spi)
++{
++	return spi && spi->dev.of_node &&
++	       of_device_is_compatible(spi->dev.of_node, "spi-nand");
++}
++
+ /**
+  * dw_spi_g2_xfer_timeout_us - Timeout for clocking a number of bytes
+  * @dws: Driver state
+@@ -675,6 +681,15 @@ static int dw_spi_g2_reg_op(struct dw_spi_g2 *dws, const struct spi_mem_op *op)
+ 
+ 	dw_spi_g2_cs_assert(dws, dws->cs);
+ 
++	/*
++	 * SPI-NAND: short settle after CS before ID/feature reads.
++	 * Check the current device (not a sticky controller flag).
++	 */
++	if (dw_spi_g2_spi_is_nand(dws->curr_spi)) {
++		(void)dw_spi_g2_readl(dws->regs, DW_SPI_G2_SR);
++		usleep_range(10, 20);
++	}
++
+ 	if (op->data.dir == SPI_MEM_DATA_IN) {
+ 		/* TMOD=TR returns one byte per byte sent */
+ 		ret = dw_spi_g2_xfer_fifo(dws, NULL, 0, buf, len);
+@@ -1049,13 +1064,62 @@ static int dw_spi_g2_indirect_write(struct dw_spi_g2 *dws,
+ static bool dw_spi_g2_supports_mem_ops(struct spi_mem *mem,
+ 				       const struct spi_mem_op *op)
+ {
++	bool op_is_dtr =
++		op->cmd.dtr || op->addr.dtr || op->dummy.dtr || op->data.dtr;
++
++	if (op_is_dtr) {
++		/*
++		 * DTR requires enhanced SPI modes (Dual/Quad/Octal).
++		 * Reject standard-width DTR since it has no practical use
++		 * and the hardware doesn't support it meaningfully.
++		 */
++		if (op->data.nbytes && op->data.buswidth == 1)
++			return false;
++
++		/*
++		 * In DTR mode all phases must agree on DTR — reject
++		 * mixed STR/DTR within a single operation.
++		 */
++		if (op->addr.nbytes && op->addr.dtr != op->cmd.dtr)
++			return false;
++		if (op->data.nbytes && op->data.dtr != op->cmd.dtr)
++			return false;
++		if (op->dummy.nbytes && op->dummy.dtr != op->cmd.dtr)
++			return false;
++	}
++
++	/*
++	 * cmd_only / indirect_write stay FRF_STANDARD. Reject multi-wire
++	 * or DTR data-out and command-only so spi-mem falls back to 1-1-1.
++	 * Multi-wire reads use the enhanced RO path when get_tt() works.
++	 */
++	if (op->data.dir == SPI_MEM_DATA_OUT ||
++	    op->data.dir == SPI_MEM_NO_DATA) {
++		if (!dw_spi_g2_op_is_std_spi(op))
++			return false;
++	} else if (!dw_spi_g2_op_is_std_spi(op) &&
++		   dw_spi_g2_get_tt(op) < 0) {
++		return false;
++	}
++
+ 	return spi_mem_default_supports_op(mem, op);
+ }
+ 
+ int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem, struct spi_mem_op *op)
+ {
++	struct dw_spi_g2 *dws = spi_controller_get_devdata(mem->spi->controller);
++	u32 limit = DW_G2_MAX_CHUNK;
++
++	/*
++	 * Reads must fit one CS assertion (RX FIFO depth). Hidden
++	 * driver-side chunking would toggle CS and break SPI-NAND
++	 * continuous reads; let spi-mem / spinand advance the address.
++	 */
++	if (op->data.dir == SPI_MEM_DATA_IN && dws->fifo_len)
++		limit = min(limit, dws->fifo_len);
++
+ 	if (op->data.nbytes)
+-		op->data.nbytes = min_t(u32, op->data.nbytes, DW_G2_MAX_CHUNK);
++		op->data.nbytes = min_t(u32, op->data.nbytes, limit);
+ 
+ 	return 0;
+ }
+-- 
+2.34.1
 
-> 
-> As part 1 of Realm VSMMU support, implement enough core infrastructure to
-> manage a confidential vIOMMU:
->  - Detect and mark it as confidential in the core iommu structures
->  - Support devices in T=0 mode by keeping the DMA API in direct mode. The
->    iommu is up and running, but parks such a device in its blocking domain
->    and translates for nothing, as the core takes over what the device still
->    needs, which today is ATS
->  - Keep it parked: refuse a translating domain by every route in, whether
->    through the default domain, sysfs, group attach or replace, or PASID
-> 
-> Part 1 only adds the helpers required for T=0 setup and teardown. It does
-> not add iommu_tdisp_enter_t1() until part 2 has a transition to perform.
-> 
-> Then implement SMMUv3 support:
->  - Let a CPU-integrated IOMMU declare that its DMA can reach private
->    memory, so coherent allocations and streaming mappings avoid the SWIOTLB
->    shared pool
->  - Identify a T=1 VSMMU using trusted RSI because firmware does not
->    distinguish it from a normal T=0 SMMU
->  - Validate the firmware MMIO range against RSI before activating the VSMMU
->    and allocating its queues and tables from private memory
-> 
-> The series is on github:
-> https://github.com/nicolinc/iommufd/commits/smmuv3_realm_guest_p1-v3
-> 
-> Changelog
-> v3:
->  * Add Acked-by from Marek
->  * Disable and enable ATS for T=0 devices across a PCI reset
->  * Rename dma_require_decrypted() to dma_require_unencrypted()
->  * Explain the minimum STU used to enable ATS while TDISP is T=0
-> v2:
->  https://lore.kernel.org/all/cover.1793676742.git.nicolinc@nvidia.com/
->  * Rebase on v7.4-rc1
->  * Drop Assisted-by tags
->  * Drop Aneesh's firmware patch that was merged
->  * Skip Tegra CMDQV implementation in the realm world
->  * Use arm_smccc_1_2_smc() to zero inputs as RMM spec demands
->  * Add missing iommu_using_t0_stream() check in iommu_dma_prepare_msi()
-> v1:
->  https://lore.kernel.org/all/cover.1789010941.git.nicolinc@nvidia.com/
-> 
-> Future work
-> ===========
-> 
-> Part 2 will add the T=1 transition after validation through:
-> 
->   - TSM, whose guest-side interface remains under discussion
->   - RMM, using the Arm-specific RSI VDEV command
-> 
-> For a multi-device IOMMU group, the first device accepted into T=1 claims
-> the group. Part 2 will reject T=1 for every other member.
-> 
-> The current RSI binding validation returns one VSID, so part 2 must reject
-> a firmware specification containing multiple SIDs upon the T=1 transition.
-> 
-> Nicolin Chen (7):
->   firmware: arm_rmm: Add VSMMU commands and fields
->   dma-mapping: Let a device declare that it reaches private memory
->   dma-mapping: Keep DMA memory private for capable devices
->   iommu: Let a driver mark an IOMMU as confidential
->   iommu: Introduce TDISP T=0 state for confidential IOMMUs
->   iommu: Park TDISP T=0 devices in the blocking domain
->   iommu/arm-smmu-v3: Probe a guest-level Realm VSMMU via RSI commands
-> 
->  drivers/iommu/Makefile                      |   3 +
->  drivers/iommu/iommu-priv.h                  |  19 ++++
->  include/linux/arm-rsi-cmds.h                |  29 ++++++
->  include/linux/arm-smccc-rsi.h               |  20 ++++
->  include/linux/device.h                      |   4 +
->  include/linux/dma-direct.h                  |   7 +-
->  include/linux/dma-mapping.h                 |   4 +
->  include/linux/iommu.h                       |  14 +++
->  drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c |  64 +++++++++++-
->  drivers/iommu/iommu-cc.c                    |  63 ++++++++++++
->  drivers/iommu/iommu.c                       | 104 +++++++++++++++++++-
->  kernel/dma/direct.c                         |  21 ++--
->  kernel/dma/mapping.c                        |  23 ++++-
->  kernel/dma/swiotlb.c                        |   2 +-
->  14 files changed, 357 insertions(+), 20 deletions(-)
->  create mode 100644 drivers/iommu/iommu-cc.c
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> -- 
-> 2.43.0
-> 
