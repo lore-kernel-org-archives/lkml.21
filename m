@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063229;
-	b=rbpnAke4vyBImskQBlo0fpJbZLY43mbeZmne3ELXBO5VQPC2/rxdL6tm+p2P0ohcTn+A
-	 O1D2Q98YOMPpKv5DdsYOUustTt4Itlrcr9hrHVJ4940CicF9BVfaMjVXEjijxby0y2AY2
-	 SJ+fNf5uXMKV5lSRym+fK2a+WW445faoPz+rjzZl2MvV0SK/mZNkck/lkaL9JK1eqzw/I
-	 PL+z8dCudpwdva8+5zK22Es03n3pmsjRAEK9J8dnBqaEQ8IJb61bGbqihs78MjCZ6yLha
-	 9JGVXZjTrbekNVOdl7GvxQGCbcLAnrHc9U0SJ9d3TvEgoItox19UO7Xc+fRwvtEFBQA==
+	t=1796063230;
+	b=O/kMO+WmxRGIIKjMlS8bNsItusU1AX8XBntyT7m0k6hMwDtrqysd1vIAsB7kiIcsiar0
+	 BFqyYreY800DF0hZwlqxaCkGQgLd6lGFLaEYUbRzAZJAkOxvCZ/yY5NzjYHMbYXGgd6r1
+	 mq95guS1X02oxq062RStfFGi+6ppW0wPtN21lI/R5kXhcguAzODg3CRT/ItlbEDF46K82
+	 UonvqPVbebdFrIzbIwYSwiIoU+9qR9ngSJgDuck8v5wIPjMIQzQ3wupmgdqQ9dXBOf+eS
+	 8QzmQYWTlHOLOQAaccPWqQ7YKfHdd5LjvQifLbc5N5dan0MZTs4ewi4/ok/9SftDVIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063229;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=S4vKhDuhbgs0WvJv7mAigCY+pIuY/3BFhoSVxHcgnMs=;
-	b=fVHYDb4wyqRCYzpQXZpersTUWm2gc1BnRsc5lq3BpaMkONUdF8rzEQrqT/THKiKH7H0J
-	 1qE1Q1KP3Wv7K6GcSiE0a8svbM8IMsvULd3YbxSkSSBaW7nU6Hm289Luc9gDgH3ugd5+y
-	 NpcYdHWl689Y7TY+cam5qfPYXeGkUCjcWCPOd05dkEGkB3epXmULdwqCBBg5kYU8lnmVT
-	 t6+Dr9MueK4G4t38IKngiEmgDyzFEhlFNp5ExBfJ+fLcV2H88krHa4Sk7w7do8RjLm8r7
-	 qNaSmZ5O+7lI41BiPzfTrRzvhyP3C2vs18aZAbEMVlbGWM8q4vRjy2wWERgfV83uMbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063230;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=VE+LtEvmhEniRMtKOzcKiPYqTb3uiY0f0P+ONxgUKO0=;
+	b=QhxwS+VyAV7VDqqCFHxrGJFTtzZ8PS5r5oCFZYks9pVZpADSKvrOSZXrjwR2YcECfL5X
+	 7XF1MzQSJpm+7VBcg2Ae/R6JfPrX3vxUijd+xa99VqhlvhM6ccok9zKsP+u3rJddhGhgP
+	 1SYN9yjD0bal/vZDNHDMfi54inJW3Dzuv1KcFCcsugVvtAjTi5WdS3ikpfkKYR8KJocgb
+	 v/I5lQ6MlvFq4Buv0S8u7lDxYJgtSM62XP5u3q2MaY2m1WsLzXoDj5GptTFrVY8NxDU3r
+	 SIpJVSTZJXBx6emzIJr9yo8R41imzVUFMovq1fjzJvQ0bid4F5ukYtp7PZwPDWo1uPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openvz.org;
-	spf=pass smtp.mailfrom=openvz.org;
-	dkim=pass header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b="X/8JgMsd";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=listout.xyz;
+	spf=pass smtp.mailfrom=listout.xyz;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54084606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:27:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54084606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvz.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvz.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b=X/8JgMsd
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4aa5833c263so10489257f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:27:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvz.org; s=google; t=1796063228; x=1796668028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S4vKhDuhbgs0WvJv7mAigCY+pIuY/3BFhoSVxHcgnMs=;
-        b=X/8JgMsdo2U1bNUC63Y1RxyIm+YJTLyYLevW0UMCtJvd6bQaZoPPbFnbuW3a6HG/p4
-         IRsVuJmSgI+TO8wgenMjO3Er7ZGfFqHr23SeI2gQFikO4+VMiSy6tE1dolCwdkEnMore
-         j8V92DDZv5NjdesptvnqPXXBLtyVyl+6mVaDwvkwv1C8qpvypy41JwzxFCa13Bjzoaot
-         QtwAU+IVBlM7DNmtCD9Xms4Ar1M0q9c2IhaC/O5QFaHwWsy5wLL86tu2M1J1tXPWKBnJ
-         bP56iybcVJ4mRkc/t9354b71ZlBU80S/ScBIIdqNGFTXq4vN4GRj9Xg9BHQb12KZd9nE
-         GSGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063228; x=1796668028;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S4vKhDuhbgs0WvJv7mAigCY+pIuY/3BFhoSVxHcgnMs=;
-        b=VxQ8adVDb6xvwFnx1LGdURvNNKAVJFZBewwqqc9sgv8YgjLgv6p7+Iita8hfOx38Le
-         Vra29vpttgrlaos8PnmWsVPnGx6JsfOZp8nN4RIE6fOMVotYLKZ/j0qopuvqI90wX71u
-         Yba2KWQOcnRIFIkgT40Uh3nl3qIVPt6hvLOfqUhxVgJdMLTvtWYgB7Mk79dn77H/qToZ
-         gNkDmcGkwze23EyuNEDg1gaVQasvDGrHL2ZrMnsRBjkRXcZB3Biblk8epGF9C+Jg+o+Y
-         lWNf5Ybdu3if2n/1ubI8SsMjlR6CxiAxW9/kV/IW99+UHLWxMYpojX8QPySBqlV8MfwD
-         VlMA==
-X-Forwarded-Encrypted: i=1; AL+hErEZ4cVgeVreksIEL/3H094fi3MSM3K8F4tUn3j5Cao+doRgFrh2BBSxKR6wV0rHdP+2TYekaPYOYviYly0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9z3HLfpgcV7w8aJtB9DNEC/T/lXMq4F+4oKxcuRuGE+sjjPqgC
-	2tlKPweE+PLREsZtztmZAKE99uR/69W5leeZq8lOrdDPrfEjDJK9AF0+UW4N9nQ6R+8=
-X-Gm-Gg: AZFdTZevmRCG3y20XlDz5jjuE2SXJY2kL71xv25xNtQm+aP7zSi+NCF3YtDoPtPlIlQ
-	AGn1GwKapJ+iryhHgohzvroLp6wYHY/Mzj0WMxd4CoObZexukcPzetzFvDGp02NSEXhE8ScBtib
-	Kz5B6pKALGUdziEVnpNCUsI6JWaPXNJnGr5cKKb79HovgYnAbvZ5p6WmmHsL6/QVV5DLX+NwSA4
-	NWqOWpIZYiq6MSMs4ac14d6svLBlbNQnkBbksLaNUybbE3PKD86Bk5yBtHM+KICkb6Gz/hkn8Wg
-	ODzLoCsupf/9JjUUU4xQIK+O6DlWfb+5K0TS0rg6EmQWWqNCbWv0nUdagfr3ZEo/122qcDD7C9B
-	gNuY2gwV9RAj49zS8cRpcU7ALj3bFgRlnN98iY4XVtiAQIxdncJ/oKXw00IBkuvfw1Ag7h4XTK2
-	gNzNERoOP7Qpkp0tSGfh0iKU7fYaUo2ffx7rbUsS5KkCkkiFLoH3mwos0lrkX5XdYZkFprupCM3
-	URZor8tD6qAHn9ltyXioWvBT01oUlZMr2xAXi19boVkp0Al90cJEe+9df2Rn04hUE63LgIsY47O
-	krBHmJTwjRnPmSj+hzI08Sbbdb0=
-X-Received: by 2002:a5d:65c8:0:b0:492:ac00:b3b7 with SMTP id ffacd0b85a97d-4abb2ecfbabmr54153575f8f.27.1796063227702;
-        Mon, 30 Nov 2026 10:27:07 -0800 (PST)
-Received: from artemis.sw.ru ([2a06:5b06:b600:300:5748:a9a4:9c41:84f3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm63908482f8f.7.2026.11.30.10.27.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:27:07 -0800 (PST)
-From: "Denis V. Lunev" <den@openvz.org>
-To: agk@redhat.com,
-	snitzer@kernel.org,
-	mpatocka@redhat.com,
-	dm-devel@lists.linux.dev
-Cc: bmarzins@redhat.com,
-	thornber@redhat.com,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BB7606A334;
+	Mon, 30 Nov 2026 18:27:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BB7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jdXYC2pj5zKnsH;
+	Mon, 30 Nov 2026 19:26:55 +0100 (CET)
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=listout@listout.xyz
+From: Brahmajit Das <listout@listout.xyz>
+To: dsterba@suse.com,
+	linux-btrfs@vger.kernel.org
+Cc: clm@fb.com,
+	mason@kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	den@openvz.org
-Subject: [PATCH v3 1/3] dm persistent data: put back the reference a failed shadow dropped
-Date: Mon, 30 Nov 2026 19:27:01 +0100
-Message-ID: <20261130182704.2728591-2-den@openvz.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130182704.2728591-1-den@openvz.org>
-References: <20261130182704.2728591-1-den@openvz.org>
+	syzkaller-bugs@googlegroups.com,
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
+	Brahmajit Das <bdas@suse.de>
+Subject: [PATCH] btrfs: don't invalidate beyond-EOF folios without private in extent_writepage()
+Date: Mon, 30 Nov 2026 23:56:37 +0530
+Message-ID: <20261130182637.468143-1-listout@listout.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
+References: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,86 +64,97 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jdXYC2pj5zKnsH
 
-From: Denis V. Lunev <den@openvz.org>
+syzbot reported an assertion failure in wait_subpage_spinlock():
 
-__shadow_block() drops the original block's reference before it reads
-the block, and every error return after that leaves the caller pointing
-at a block the space map has given away. The block allocated for the
-copy is lost on those same paths.
+  assertion failed: folio_test_private(folio) && folio_get_private(folio),
+  in fs/btrfs/inode.c:7616
+  kernel BUG at fs/btrfs/inode.c:7616!
+  Call Trace:
+   btrfs_invalidate_folio+0x26e/0xc50
+   extent_writepage fs/btrfs/extent_io.c:2058 [inline]
+   extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
+   btrfs_writepages+0x129f/0x28c0
+   do_writepages+0x338/0x560
+   filemap_fdatawrite_range+0x1ef/0x2f0
+   btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
+   btrfs_page_mkwrite+0x856/0x1a40
+   ...
+   __gup_longterm_locked+0x1032/0x15c0
+   ...
+   blkdev_direct_IO+0x121d/0x17b0
+   aio_read+0x33a/0x4d0
 
-metadata_ll_commit() shows what the dropped reference costs. It stores
-the new block in ll->bitmap_root only when the shadow succeeds, so a
-failed read leaves the space map's index root at a block whose count
-has already reached zero. Every commit after that shadows the same
-block, fails to decrement it, and fails:
+The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
+file, while the same file is being truncated (creat() with O_TRUNC).
 
-  device-mapper: space map common: unable to decrement block
-  device-mapper: era: metadata_commit: pre commit failed
+extent_writepage() unconditionally calls folio_invalidate() on a dirty
+folio that is fully beyond EOF.  However such a folio can be dirty
+without folio::private: a pinned folio can lose its private once it is
+clean, and then be re-dirtied through btrfs_data_dirty_folio(), which
+intentionally does not touch any btrfs state for blocks beyond EOF.
 
-The metadata never recovers. dm-era reports "era Error" and fails the
-writes it was tracking, which takes the workload's filesystem
-read-only. A read of a metadata block can fail for a transient reason,
-and one failure is enough to get here.
+For the bs < folio size case (which includes large folios),
+btrfs_invalidate_folio() requires folio::private, both in
+wait_subpage_spinlock() and in the subpage bitmap helpers, so we hit the
+above ASSERT() (or a NULL pointer dereference without
+CONFIG_BTRFS_ASSERT).
 
-Take the reference back where the shadow fails and release the copy's
-block, the way dm_tm_new_block() above already does.
+The MM layer never calls ->invalidate_folio() for such folios, as
+truncate_cleanup_folio() only does so if folio_needs_release().  A folio
+without private has no btrfs per-folio state to tear down, and since
+try_release_extent_mapping() must have succeeded to detach it, there is
+no delalloc range for it either.
 
-The decrement of the original stays where it was. Moving it past the
-copy would hold the copy's write lock across dm_sm_dec_block(), which
-starts by shadowing a bitmap block of its own and so takes two more
-locks, and the targets size their dm-bufio reserve for the peak
-without them: commit 490ae017f54e ("dm thin metadata:
-THIN_MAX_CONCURRENT_LOCKS should be 6") set thin's budget to exactly
-what rebalance3() reaches today.
+So follow the same rule in extent_writepage(): only invalidate the
+beyond-EOF folio if it has private, otherwise just clear its dirty flag
+and dirty tag.
 
-Fixes: 3241b1d3e0aa ("dm: add persistent data library")
-Cc: stable@vger.kernel.org
-Signed-off-by: Denis V. Lunev <den@openvz.org>
+Note: syzbot has no reproducer for this issue.  The fix was only build
+tested, the race has not been reproduced locally.
+
+This patch was written with the help of an AI coding assistant (Claude),
+from the syzbot report and console log.
+
+Reported-by: syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d6f123d4060990f0f3ff
+Fixes: cc38d178ff33 ("btrfs: enable large data folio support under CONFIG_BTRFS_EXPERIMENTAL")
+Signed-off-by: Brahmajit Das <bdas@suse.de>
 ---
- drivers/md/persistent-data/dm-transaction-manager.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ fs/btrfs/extent_io.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/persistent-data/dm-transaction-manager.c b/drivers/md/persistent-data/dm-transaction-manager.c
-index 7401add01d12..90d0a95d940c 100644
---- a/drivers/md/persistent-data/dm-transaction-manager.c
-+++ b/drivers/md/persistent-data/dm-transaction-manager.c
-@@ -299,11 +299,11 @@ static int __shadow_block(struct dm_transaction_manager *tm, dm_block_t orig,
- 
- 	r = dm_sm_dec_block(tm->sm, orig);
- 	if (r < 0)
--		return r;
-+		goto out_free_new;
- 
- 	r = dm_bm_read_lock(tm->bm, orig, v, &orig_block);
- 	if (r < 0)
--		return r;
-+		goto out_inc_orig;
- 
- 	/*
- 	 * It would be tempting to use dm_bm_unlock_move here, but some
-@@ -315,13 +315,20 @@ static int __shadow_block(struct dm_transaction_manager *tm, dm_block_t orig,
- 	r = dm_bm_write_lock_zero(tm->bm, new, v, result);
- 	if (r) {
- 		dm_bm_unlock(orig_block);
--		return r;
-+		goto out_inc_orig;
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index b2739838c646..166034ec0c3b 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -2046,7 +2046,24 @@ static int extent_writepage(struct folio *folio, struct btrfs_bio_ctrl *bio_ctrl
+ 	pg_offset = offset_in_folio(folio, i_size);
+ 	if (folio->index > end_index ||
+ 	   (folio->index == end_index && !pg_offset)) {
+-		folio_invalidate(folio, 0, folio_size(folio));
++		/*
++		 * A folio beyond EOF can be dirtied without folio::private,
++		 * e.g. a pinned folio that lost its private and was then
++		 * re-dirtied by btrfs_data_dirty_folio(), which leaves blocks
++		 * beyond EOF alone.
++		 *
++		 * Such a folio has no btrfs state to tear down, and
++		 * btrfs_invalidate_folio() requires folio::private for the
++		 * bs < folio size case.  So just like truncate_cleanup_folio()
++		 * only invalidate the folio if it has private, otherwise just
++		 * clear the dirty flag and tag.
++		 */
++		if (folio_test_private(folio)) {
++			folio_invalidate(folio, 0, folio_size(folio));
++		} else {
++			folio_clear_dirty_for_io(folio);
++			btrfs_clear_folio_dirty_tag(folio);
++		}
+ 		folio_unlock(folio);
+ 		return 0;
  	}
- 
- 	memcpy(dm_block_data(*result), dm_block_data(orig_block),
- 	       dm_bm_block_size(tm->bm));
- 
- 	dm_bm_unlock(orig_block);
-+	return 0;
-+
-+out_inc_orig:
-+	/* The caller goes on using orig when the shadow fails. */
-+	dm_sm_inc_block(tm->sm, orig);
-+out_free_new:
-+	dm_sm_dec_block(tm->sm, new);
- 	return r;
- }
- 
 -- 
-2.55.0
+2.56.1
 
