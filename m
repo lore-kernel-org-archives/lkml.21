@@ -1,83 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053902;
-	b=setuqoW/vcGXlVWnggKMMlEKV6fErZrXvDoolskIJVcbxk15ebTKBkv/37aeJtrekpuG
-	 66JyuNREijP7+z8W157u1V1EIq7sWhaq2uHCGjKCQdFRmeOSrcu6C7GZuMdt0/o0KioD3
-	 uhxvE9ISDGLMqaQJlZT8Ky/muqgAT0mT4FtSlqSn/86+bMhAVas+uGOAuwkwgeExfwGRJ
-	 +csmk+NxjctQw2NX1qgLzPrAxrrpVqxzj3XVFH0RBvp6bAJMrHlWOE1/4jANTsY7C4m8k
-	 TbsM6ByF2sTyIV4h2W0iH6dczl/b9fUvPkLsIMH1t2SRzyIOP2inLh8Mwk8VLtryObg==
+	t=1796053915;
+	b=g48UtMPqcjzLYoc4pSfWzfh5LG/Q6NdGpipm20MIMYmUsCn6OWTwsv+1MUlYs+t3qg8r
+	 l6IMiQ7Nokew3aJp3CQRNGTtTzi+pWjOzHvBNI6W3wPcKiPGxRVZj3rNE/0x20LjLbpwv
+	 Bzjx5v3jNR1Q5djrN+DhuGdgSHcpoY6l4aVFLDRV/dCt99+ztGVe9Risr0opBHAiseQl5
+	 Rx8vNvQKJUuhsVztBUIrtsR0cWewNFj7hZYWhMgtwr4KbvfOrFk6OpIANtiJC6YtY00C8
+	 ddWr1VS0gWkuX+wIy5HCPKT2ARD4kCDOPifmpGHCRLGH3ppEzFY6yBFNm1IaiIcYWBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053902;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=SeDs2m9haJ7E7OUeh6l90FIX8IXf4He3wQm+lvA2iMw=;
-	b=Ej0tF3/llXW4RzM04RfYV0mZJ+SeamZYEqGkmIt4j3lVG0UiAb91qDuI19EpbPPjjQGn
-	 C2Kr6F6gnuPOXtFb1CO+/wdD0FtDCUaYTVtwXz0TCAA3hNKKaHpis4FSXJqQ1dvj0GZ4u
-	 AvugIk9pdxcqCCf68EkrG8ia7UB62QjsoMyJMOnYavWDBsrwCNupJR91T6GICdxCCaW5a
-	 tcbShqHq3G3Q2oHgrDH/bMibaQf6qH3mKyq6BXzKwRggR0s65p8mBld2TxyNkObLOh7+o
-	 EeL6Q4D1Cweq2putIhXL5GoeM+c+1W/Sjy2lcbYgDoz20ydChALapLoAi2wfBA91oiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053915;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8jrihXcDVOCzexP0oTMBPwUP2nut+QtLfLZJFa0HJes=;
+	b=N6eFgHRwfyGeL6vbSLZjoCwiJ6TcgIbPJp3oQ2HP3CwgbYgUIJrTmcFhbof791BxF9ZZ
+	 lpCeodo047+qun6MTAGjwHEirL3M01RSwVW4gn1/BB4/gnJRX6J2RGzi6Rt3jv+eZVfJ1
+	 Lk47+7eH8vzEVrYzuEDukwuBtHu2Y5cbKpGCpvDV7aApfXoib6yYMIJDa0v7VACgRk6OE
+	 MyLeNCKEw8wAXDffezMg4Ki9roJwUeNH6DNmPcXTPjuSvT92KOThkerzqX/4Ec53UXB2n
+	 DOuTxBTu0JtitXIX/+CGD8yASwcAGmPZtGYskIxUbO2Uv0UwmF/3oVf5ZdHKn2kmn0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JCWub8Ib;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D0E606A325;
-	Mon, 30 Nov 2026 15:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D0E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fbEvmeJ9;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F4F2606A31C;
+	Mon, 30 Nov 2026 15:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4F2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JCWub8Ib
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796053902; x=1827589902;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=SeDs2m9haJ7E7OUeh6l90FIX8IXf4He3wQm+lvA2iMw=;
-  b=JCWub8Ibme+WoH1kTmOs8bJ3DOgwWorO6sxU791qI20X4ndlkpnu08zC
-   4IFrOC6qZWSj7Ju5Wfam/VJJ3VYuUkrQp36gt9+vh0dfHD6294RcQdehA
-   apVzbGYCtsTAzMFEx5PqUvSxp87Rgm2Tgj85aOIFoYHZcGLVsKx3RhsEI
-   9j2p3j1JnXGEtB0UZLSNuIghPTWk94p8ccFuwI/YF3OqD9geHniJRShyz
-   6yx15f3/vzAy3wiedUYZ9sLfw5OMOYtBslCjh2T3h2oaKKe9oFuFUeN3G
-   +E36sG5hEM7n4kgt8wjOFbUQydFf6qtxbH9zwfMBIA51hTKbKiwaZylpy
-   w==;
-X-CSE-ConnectionGUID: dYj464SjRx+5pIVK98w5Kg==
-X-CSE-MsgGUID: Dc/wIMJRTP2+b19pdbW/EQ==
-X-IronPort-AV: E=Sophos;i="6.27,243,1787011200"; 
-   d="scan'208";a="35404759"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:51:40 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:1147]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.218:2525] with esmtp (Farcaster)
- id b2b7f45f-1a2b-4ed5-9545-11d7149d2589; Mon, 30 Nov 2026 15:51:39 +0000 (UTC)
-X-Farcaster-Flow-ID: b2b7f45f-1a2b-4ed5-9545-11d7149d2589
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 30 Nov 2026 15:51:39 +0000
-Received: from dev-dsk-farbere-1a-46ecabed.eu-west-1.amazon.com
- (172.19.116.181) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 30 Nov 2026
- 15:51:37 +0000
-From: Eliav Farber <farbere@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby
-	<jirislaby@kernel.org>
-CC: John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky
-	<senozhatsky@chromium.org>, <printk@lists.linux.dev>,
-	<linux-serial@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Eliav Farber
-	<farbere@amazon.com>
-Subject: [PATCH] serial: core: Don't spin for nbcon ownership with the port lock held
-Date: Mon, 30 Nov 2026 15:51:33 +0000
-Message-ID: <20261130155133.37435-1-farbere@amazon.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fbEvmeJ9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2580C1595;
+	Mon, 30 Nov 2026 07:51:51 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 85B3C3F86F;
+	Mon, 30 Nov 2026 07:51:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796053914; bh=5UTm91gIUApYbdWmAQ8KOVzlcRZScddCvW9pwh1h5TQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fbEvmeJ9tt10GMAOqN5fXdGet2XONTdUy++YIwGUHBLrq87PhI3Z8Azpr2tu0yJX0
+	 pogn0y7orlSs0sZ85g6awgc1zv8nPZrbUT9XmzN6aRPNUHT2rHWaF8WHp1vNI4tnAk
+	 lSUudPtPkwqJwIxQOYqdijlumcjwf4miY8Hykh/M=
+Date: Mon, 30 Nov 2026 15:51:51 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Amir Ayupov <aaupov@fb.com>
+Cc: James Clark <james.clark@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Daniel Pereira <danielmaraboo@gmail.com>,
+	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 2/4] coresight: etm4x: Skip features requiring
+ unavailable events
+Message-ID: <20261130155151.GM861809@e132581.arm.com>
+References: <cover.1795196854.git.aaupov@fb.com>
+ <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,143 +73,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
 
-uart_port_lock() and its variants take the port lock and then spin until
-they own the nbcon console context, which synchronizes port->lock users
-against the write_atomic() callback. The context is requested at
-NBCON_PRIO_NORMAL, and while another CPU is in panic that request is
-always refused, so the spin never ends.
+On Fri, Nov 20, 2026 at 10:54:32AM -0800, Amir Ayupov wrote:
 
-The CPU is left holding the port lock, and in the _irq and _irqsave
-cases it is left with interrupts disabled, so it stops answering the
-stop IPI from panic(). Triggering a panic from a shell on the serial
-console reproduces this: a CPU enters the wrapper while the tty is
-transmitting and never leaves it. On an 8250 console the panic output
-slows to tens of milliseconds per character and never reaches the
-reboot.
+[...]
 
-Fix this by retrying with the port lock released and interrupts
-restored. __uart_port_using_nbcon() is re-tested on each attempt because
-the console can be unregistered while the lock is dropped. A caller that
-already has interrupts disabled still spins, but no longer holds the
-port lock.
+> +static int etm4_cfg_check_eventctl0_support(const struct cscfg_regval_desc *reg_desc,
+> +					    unsigned int nr_event)
+> +{
+> +	u32 requested;
+> +
+> +	if (reg_desc->offset != TRCEVENTCTL0R)
+> +		return 0;
+> +
+> +	/* Parameters can change after loading, so check all writable fields. */
+> +	if (reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM)
+> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
+> +			    reg_desc->mask32 : U32_MAX;
+> +	else
+> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
+> +			    reg_desc->val32 & reg_desc->mask32 : reg_desc->val32;
+> +
+> +	/* Four events use the full register: do not shift a u32 by 32. */
+> +	if (nr_event < 4 && (requested >> (8 * nr_event)))
+> +		return -EOPNOTSUPP;
+> +	return 0;
+> +}
+> +
+>  /**
+>   * etm4_cfg_load_feature - load a feature into a device instance.
+>   *
+> @@ -149,6 +171,7 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
+>  	struct device *dev = csdev->dev.parent;
+>  	struct etmv4_drvdata *drvdata = dev_get_drvdata(dev);
+>  	const struct cscfg_feature_desc *feat_desc = feat_csdev->feat_desc;
+> +	const struct cscfg_regval_desc *reg_desc;
+>  	u32 offset;
+>  	int i = 0, err = 0;
+>  
+> @@ -162,12 +185,28 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
+>  	 */
+>  	feat_csdev->drv_spinlock = NULL;
+>  
+> -	/* process the register descriptions */
+> -	for (i = 0; i < feat_csdev->nr_regs && !err; i++) {
+> -		offset = feat_desc->regs_desc[i].offset;
+> +	/* Validate every description before deciding whether to skip a device. */
+> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
+> +		reg_desc = &feat_desc->regs_desc[i];
+> +		offset = reg_desc->offset;
+> +		if ((reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM) &&
+> +		    reg_desc->param_idx >= (u32)feat_csdev->nr_params)
+> +			return -EINVAL;
+> +		if (offset == TRCEVENTCTL0R &&
+> +		    (reg_desc->type & CS_CFG_REG_TYPE_VAL_64BIT))
+> +			return -EINVAL;
+>  		err = etm4_cfg_map_reg_offset(drvdata, &feat_csdev->regs_csdev[i], offset);
+> +		if (err)
+> +			return err;
+>  	}
+> -	return err;
+> +
+> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
+> +		err = etm4_cfg_check_eventctl0_support(&feat_desc->regs_desc[i],
+> +						       drvdata->caps.nr_event);
+> +		if (err)
+> +			return err;
+> +	}
+> +	return 0;
+>  }
 
-This message and change were written with the help of an AI coding
-assistant. I reviewed everything, corrected a few things, and tested
-the result on arm64 hardware with an 8250 console.
+Validating EVENTCTL0 here seems redundant, as built-in configs use
+fixed values.
 
-Fixes: 4126f149c48b ("serial: core: Acquire nbcon context in port->lock wrapper")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eliav Farber <farbere@amazon.com>
----
+For dynamically loaded configs, I still think the ETMv4 driver should
+handle resource allocation, validation and register programming in
+dedicated functions, such as etm4_pulse_config(). This would avoid the
+need for the validation above, which checks EVENTCTL0 alone and is
+insufficient for other configs.
 
-Not for the commit log:
+Since this patch should not depend on refactoring, I'm happy for it to
+be merged:
 
-- The spin is in the shared wrapper, so every nbcon console with a
-  write_atomic() callback is exposed, not only 8250. Tested on 8250. My pl011
-  boards panic normally, and I have no hardware for the other four drivers.
-
-- The IRQs-off caller named in the commit log is not hypothetical:
-  serial8250_handle_irq() takes the port lock through
-  guard(uart_port_lock_check_sysrq_irqsave), in hardirq context.
-
-- This may belong in printk instead. Letting a NORMAL requester give up, or
-  allowing direct acquires during panic, was discussed at
-  https://lore.kernel.org/all/84frgdcgug.fsf@jogness.linutronix.de/
-  Happy to drop this if you prefer that route.
-
-- Tested on arm64 with a 16550A console at 115200. The panic was triggered
-  by sysrq from a shell running on that console, so the tty was transmitting
-  as the panic started. Before, one record took 11.8 s and the board never
-  rebooted. After, 1.5 s from crash to "Rebooting in". A WARN that used to
-  kill the board now prints 1172 characters in 104 ms.
-
- include/linux/serial_core.h | 38 +++++++++++++++++++++++--------------
- 1 file changed, 24 insertions(+), 14 deletions(-)
-
-diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-index 4eeb8253752a..24d1e693d836 100644
---- a/include/linux/serial_core.h
-+++ b/include/linux/serial_core.h
-@@ -665,7 +665,15 @@ static inline bool __uart_port_using_nbcon(struct uart_port *up)
- 	return true;
- }
- 
--/* Only for internal port lock wrapper usage. */
-+/*
-+ * Only for internal port lock wrapper usage.
-+ *
-+ * The wrappers must not spin for ownership while holding the port lock. A
-+ * request at NBCON_PRIO_NORMAL is refused for as long as another CPU is in
-+ * panic, so the wait is unbounded. The wrappers drop the lock between
-+ * attempts, so re-test __uart_port_using_nbcon() each time. The console can
-+ * be unregistered while the lock is not held.
-+ */
- static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
- {
- 	if (!__uart_port_using_nbcon(up))
-@@ -674,16 +682,6 @@ static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
- 	return nbcon_device_try_acquire(up->cons);
- }
- 
--/* Only for internal port lock wrapper usage. */
--static inline void __uart_port_nbcon_acquire(struct uart_port *up)
--{
--	if (!__uart_port_using_nbcon(up))
--		return;
--
--	while (!nbcon_device_try_acquire(up->cons))
--		cpu_relax();
--}
--
- /* Only for internal port lock wrapper usage. */
- static inline void __uart_port_nbcon_release(struct uart_port *up)
- {
-@@ -700,7 +698,11 @@ static inline void __uart_port_nbcon_release(struct uart_port *up)
- static inline void uart_port_lock(struct uart_port *up)
- {
- 	spin_lock(&up->lock);
--	__uart_port_nbcon_acquire(up);
-+	while (!__uart_port_nbcon_try_acquire(up)) {
-+		spin_unlock(&up->lock);
-+		cpu_relax();
-+		spin_lock(&up->lock);
-+	}
- }
- 
- /**
-@@ -710,7 +712,11 @@ static inline void uart_port_lock(struct uart_port *up)
- static inline void uart_port_lock_irq(struct uart_port *up)
- {
- 	spin_lock_irq(&up->lock);
--	__uart_port_nbcon_acquire(up);
-+	while (!__uart_port_nbcon_try_acquire(up)) {
-+		spin_unlock_irq(&up->lock);
-+		cpu_relax();
-+		spin_lock_irq(&up->lock);
-+	}
- }
- 
- /**
-@@ -721,7 +727,11 @@ static inline void uart_port_lock_irq(struct uart_port *up)
- static inline void uart_port_lock_irqsave(struct uart_port *up, unsigned long *flags)
- {
- 	spin_lock_irqsave(&up->lock, *flags);
--	__uart_port_nbcon_acquire(up);
-+	while (!__uart_port_nbcon_try_acquire(up)) {
-+		spin_unlock_irqrestore(&up->lock, *flags);
-+		cpu_relax();
-+		spin_lock_irqsave(&up->lock, *flags);
-+	}
- }
- 
- /**
-
-base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
--- 
-2.47.3
-
+Reviewed-by: Leo Yan <leo.yan@arm.com>
