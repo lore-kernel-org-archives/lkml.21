@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042644;
-	b=cPgOOQdRjHwaNBqtl7RzvdYNqLxb+Th/A66Jr1KFeQHjlp3TFYAOOXRydwgSLTGgxOKW
-	 D+eFNMJxW+rL5ovy1iesyz8RDgKkFhqOpzKdldK0w2kg1qzqrckIe4lw+KhXsLMRLvVO9
-	 NxaCqZD5JsBLLg5MXBuhJtxmwCUfPWYg4fwYk4GAsAUCtME3X6HHhihymsvSPmC6c0hzE
-	 kPe1A5BwhudQ1REFDWAiWPE9fjD2+djQfqXZ/+hHxniGhejQq1Wfnc24AeOlWe2A2NrqG
-	 2DjZ3w/A5cfON43sGWoS93mkoB0l44eKBPerNDiWzbHHDogQb3ig797RYaI6tPLKCTA==
+	t=1796042686;
+	b=sTvTruxxUi2YwsUhMh9phD9ORBWFpJEimz/jeWDGe/sdm3nJJbwd7FxpLKNaXozhMGpQ
+	 7oQaPb81IoWWgAiEBtN2+ASeKZiHyZauFcQq1RbjzikyflxfCxHzsrnpfyRySa1lZcdkb
+	 XoEjG/j/sy/Kx6xHOTbjF3B6u+2KTKlXUpwzoZIHK+cx/aC1cDYhFV8GaasYCI8KE2nd+
+	 XJrj+VxOv5Q2mpeWyhcnjhIOxJE8h1opdgCqS22HHGiC4Pm93dFVvjltWrdxKDRP1aZwf
+	 T/LKbEYA29uFGtDoEWp9b9ARYCwGmebQonrRRKGbWDItRuZ4RA4rjXucgXRJptx5f4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042644;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IvNG0IVdh6a3p63fNsNNH7rvPStbJ9CnmHoEOkvfQG0=;
-	b=M0tOOTKJYNzT3DYMfrthPbxUmRrYtb9HQco/QKBsxbqSkgX1BRuvJHBAXNYJQNc4/7FV
-	 y6Lk3WyOVkrsFCJ8tstR8UeZPX/nWGz0XjaYJhiNaYNeiwCFKJAVqFieFrytzdkkzLSGT
-	 kwGThblTq0FM1+HMJLgzfCBtE9/0zs7x4vat3N2MdqRrgmHsjNWm4JRywIR0SE99u2Fuo
-	 23ssTtFVyZv1r8ZzQMfXkC90lvXjKZmK+rUIAye3kKpuWFZhq4n1hJTJyOXzXSDpmfNx0
-	 fQzg/fk0E8u8dQOmDjE/MfTgVD9OQm6LbIl06MyTM1H7j1laCrlPI22BnlivB8dGq+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042686;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:cc:Subject:
+	 In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
+	 X-Scanned-By;
+	bh=OEkDU4J9zDjGcmY2HR1fWE1BQuIBKRcLx713vjiE7pQ=;
+	b=O51WbSskS7xeK7Nmn7wwgfqr4tNXQQzx2HUr6vEdfIrkyv2RR7lMqNMaU1ZU6AAdNDXo
+	 p0VD8U5nez1xFK2ShaVHdGS6BHD490d4IsUtBbHkzMMXbjEbF4MM//WRjnJgBNeYd+BxI
+	 BlXux+t2DqIVkVIq8yBLe1duRiwTkamlGyk+X1uMWMvyqKgyhQKK4DspQ062bDpXcM8Jx
+	 Fm7YwU8B874SyFjUpurZDpzKyLJptGrv2CmHj3efgsfKZUv3t5DEWe5aLyDV0se78Kpth
+	 diH1DXBZbN5J0pW/nz1lRg6D/Aq+DBTIEZgkXJ2CCdU4tf82R+leTWuKWhki8uZ6jtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rjYqgAii;
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aNHdmurY;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F360B606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F360B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2ED606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:44:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D2ED606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rjYqgAii
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796042639; x=1796301839;
-	bh=IvNG0IVdh6a3p63fNsNNH7rvPStbJ9CnmHoEOkvfQG0=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=rjYqgAiiur3iy7jxP5qZZkeGpeiRUCQ9YqNfZrnZRchHw+Kv1xjzPtNHLqZrFfFHI
-	 BXjc6326vvMAz1OjLbrmvvykJn3jjiLXG6FE9vm6mKq/K5zGnH71hCyCOPNGSrgVq6
-	 UEbZR2uDGD2pbT/8ewixXdrVY36ARBNHsYMZVGwvkAfFSoZboW29h7WreW8UCkxAzg
-	 f3fAJ/vbJjao9ZJNNPnoNRdlt/me/VVGaqvNaVIs14UMkurw4OKVeE0LUhc0BfDjEi
-	 BEeRaDw5pSYDj1wZzHxUJzhan14hYwwBjoXHBOnWakuqhuhh3WquGWEmnZhI2FqRvJ
-	 evtQrc3x0eapg==
-Date: Mon, 30 Nov 2026 12:43:51 +0000
-To: Thorsten Blum <blum@kernel.org>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH v5] crypto: atmel-ecc - fix missing ECDH public key validation
-Message-ID: <20261130124327.200984-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 2cfc62e4326fb716bc122e61aabc4fbc56ec9d33
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aNHdmurY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796042684;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OEkDU4J9zDjGcmY2HR1fWE1BQuIBKRcLx713vjiE7pQ=;
+	b=aNHdmurYSc4I/4zpUTTMn3KoR7zb2ZQoEhtR0PrRLuNvr9SO87atoW+jzzVmk9qHLabB/c
+	B6kgvs4OqrQ1G9XFQ+rMfvKFNeoShXoPPMtaPaDa2SSaxlMJrQTFG7N6nMdlr9Wjjg1LW4
+	b7w6zbEU/OkDBmeG5YLTPVMzDuK3Mxs=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-465-OYowx5bxO42xdBr-Ned-cQ-1; Mon,
+ 30 Nov 2026 12:44:41 +0000
+X-MC-Unique: OYowx5bxO42xdBr-Ned-cQ-1
+X-Mimecast-MFC-AGG-ID: OYowx5bxO42xdBr-Ned-cQ_1796042679
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F334618004FF;
+	Mon, 30 Nov 2026 12:44:38 +0000 (UTC)
+Received: from mpatocka-thinkpadx1carbongen12.rmtcz.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 80F2418004FF;
+	Mon, 30 Nov 2026 12:44:35 +0000 (UTC)
+Date: Mon, 30 Nov 2026 13:44:33 +0100 (CET)
+From: Mikulas Patocka <mpatocka@redhat.com>
+To: nenkov2004@gmail.com
+cc: yukuai@fygo.io, linux-raid@vger.kernel.org, song@kernel.org, 
+    dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+    magiclinan@didiglobal.com, xiao@kernel.org, neil@brown.name, 
+    agk@redhat.com, snitzer@kernel.org, bmarzins@redhat.com, 
+    syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] dm raid: Clear MD_RECOVERY_WAIT on reshape setup
+ failure
+In-Reply-To: <CAO7_G+xnh4AGdYNM-a7dyYh6LmRtBoSGvgo_pKiZ76cDbP2ddA@mail.gmail.com>
+Message-ID: <a1585a96-b4be-ceac-af6d-692cd008aeb9@redhat.com>
+References: <4d13edef-f454-437b-8910-3a905697303e@fygo.io> <20261120111757.4705-1-nenkov2004@gmail.com> <20261120111757.4705-2-nenkov2004@gmail.com> <38e795e8-9c96-43b0-b1c7-d473f6519b83@fygo.io>
+ <CAO7_G+xnh4AGdYNM-a7dyYh6LmRtBoSGvgo_pKiZ76cDbP2ddA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,129 +82,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="-1463801984-66525651-1796042678=:2220361"
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-atmel_ecdh_compute_shared_secret() passes the peer's ECDH public point
-to the ATECC508A/608A/608B secure element without software validation;
-only req->src_len is checked.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Validate the point in software before it reaches the I2C command, the
-same check crypto_ecdh_shared_secret() performs for the generic
-"ecdh-nist-p256" implementation: call ecc_is_pubkey_valid_partial()
-and reject the request if it fails.
+---1463801984-66525651-1796042678=:2220361
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8BIT
 
-Fixes: 11105693fa05 ("crypto: atmel-ecc - introduce Microchip / Atmel ECC d=
-river")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-v5: Regenerated the diff and verified. Renamed
-atmel_ecdh_peer_pubkey_valid() to atmel_ecdh_validate_peer_pubkey(), since
-it isn't a predicate. Grouped the crypto/internal/* includes together
-before the other crypto/* includes, each group alphabetized. Removed
-personal validation claim that could be confused with the vulnerability
-having been verified on hardware. (Thorsten Blum)
+Applied, thanks.
 
-v4: Clarified that the missing check is software validation, since the
-device may still validate internally in hardware. Reordered the
-crypto/ includes alphabetically. Dropped the curve-NULL check
-(ecc_get_curve(ECC_CURVE_NIST_P256) never returns NULL) and the length
-check (the caller already validates req->src_len). Validate directly
-from the already-populated ECDH command buffer (work_data->cmd.data)
-instead of a second sg_copy_to_buffer() from the scatterlist, avoiding
-the extra copy. (Thorsten Blum)
+Mikulas
 
-v3: Shortened the commit message, moving supporting detail below
-this line. No functional change.
 
-Both implementations register as crypto_kpp "ecdh-nist-p256"; this
-driver's higher cra_priority (300 vs. the generic implementation's
-100) is why it's selected instead whenever an Atmel/Microchip ECC
-device is bound, so the generic validation never runs for this
-driver.
+On Sun, 29 Nov 2026, nenkov2004@gmail.com wrote:
 
-v2: Fixed the crypto/ecdh.c function names (ecdh_compute_value() is
-the registered callback; validation happens in
-crypto_ecdh_shared_secret()) and dropped the unsupported Bluetooth
-SMP reachability claim. (Thorsten Blum)
-
-This has not been tested on hardware. The ATECC608A-TFLXTLS datasheet
-(Microchip DS40002138A) describes the ECDH command (opcode 0x43)
-combining the stored private key with the input coordinates directly,
-with no on-curve or range check documented. Its "Public Key
-Validation Support" feature is the Verify command's
-Validate/ValidateExternal modes (AN8932), which validate a
-persistently stored key against a certificate chain at provisioning
-time, which is a different operation from validating the ephemeral
-peer public key given as live input here.
-
-Verified by applying this patch to an unmodified kernel tree and
-building drivers/crypto/atmel-ecc.o directly (make drivers/crypto/
-atmel-ecc.o), confirming it compiles cleanly with no new warnings or
-errors. The point validation reuses ecc_is_pubkey_valid_partial()
-unmodified, reading X and Y directly out of work_data->cmd.data, which
-atmel_i2c_init_ecdh_cmd() already documents and populates as
-big-endian X (32 bytes) || big-endian Y (32 bytes) -- the same layout
-crypto_ecdh_shared_secret() expects from req->src before this driver
-ever sees it.
-
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
-
- drivers/crypto/atmel-ecc.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
-diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
-index b538e818a26f..c0883ef5bf5a 100644
---- a/drivers/crypto/atmel-ecc.c
-+++ b/drivers/crypto/atmel-ecc.c
-@@ -18,7 +18,9 @@
- #include <linux/scatterlist.h>
- #include <linux/slab.h>
- #include <linux/workqueue.h>
-+#include <crypto/internal/ecc.h>
- #include <crypto/internal/kpp.h>
-+#include <crypto/ecc_curve.h>
- #include <crypto/ecdh.h>
- #include <crypto/kpp.h>
- #include "atmel-i2c.h"
-@@ -146,6 +148,20 @@ static int atmel_ecdh_generate_public_key(struct kpp_r=
-equest *req)
- =09return 0;
- }
-=20
-+static int atmel_ecdh_validate_peer_pubkey(const u8 *pubkey_buf)
-+{
-+=09const struct ecc_curve *curve =3D ecc_get_curve(ECC_CURVE_NIST_P256);
-+=09u64 x[ECC_CURVE_NIST_P256_DIGITS], y[ECC_CURVE_NIST_P256_DIGITS];
-+=09struct ecc_point pk;
-+
-+=09ecc_swap_digits(pubkey_buf, x, ECC_CURVE_NIST_P256_DIGITS);
-+=09ecc_swap_digits(pubkey_buf + ATMEL_ECC_NIST_P256_N_SIZE, y,
-+=09=09=09ECC_CURVE_NIST_P256_DIGITS);
-+=09pk =3D ECC_POINT_INIT(x, y, ECC_CURVE_NIST_P256_DIGITS);
-+
-+=09return ecc_is_pubkey_valid_partial(curve, &pk);
-+}
-+
- static int atmel_ecdh_compute_shared_secret(struct kpp_request *req)
- {
- =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
-@@ -182,6 +198,12 @@ static int atmel_ecdh_compute_shared_secret(struct kpp=
-_request *req)
- =09=09return ret;
- =09}
-=20
-+=09ret =3D atmel_ecdh_validate_peer_pubkey(work_data->cmd.data);
-+=09if (ret) {
-+=09=09kfree(work_data);
-+=09=09return ret;
-+=09}
-+
- =09atmel_i2c_enqueue(work_data, atmel_ecdh_done, req);
-=20
- =09return -EINPROGRESS;
---=20
-2.51.2
+> From: Hristos Nenkov <nenkov2004@gmail.com>
+> 
+> rs_start_reshape() sets MD_RECOVERY_WAIT to keep the sync thread
+> from running before the table reload. If setup, check_reshape() or
+> start_reshape() fails, raid_preresume() logs the error and continues
+> without a reshape. There is no reshape-related table reload to wait for.
+> 
+> Clear MD_RECOVERY_WAIT on those error paths. Keep the bit set when
+> reshape setup succeeds.
+> 
+> Fixes: 644e2537fdc7 ("dm raid: fix stripe adding reshape deadlock")
+> Suggested-by: Yu Kuai <yukuai@fygo.io>
+> Link: https://lore.kernel.org/r/4d13edef-f454-437b-8910-3a905697303e@fygo.io
+> Reviewed-by: Yu Kuai <yukuai@fygo.io>
+> Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+> ---
+> Changes in v3:
+> - Add the Fixes and Reviewed-by trailers from Yu Kuai's review.
+> - Resend only the dm-raid patch. Yu Kuai has applied the RAID10 patch.
+> 
+>  drivers/md/dm-raid.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+> index ac019a0f5..e132951f3 100644
+> --- a/drivers/md/dm-raid.c
+> +++ b/drivers/md/dm-raid.c
+> @@ -4004,7 +4004,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> 
+>  	r = rs_setup_reshape(rs);
+>  	if (r)
+> -		return r;
+> +		goto clear_recovery_wait;
+> 
+>  	/*
+>  	 * Check any reshape constraints enforced by the personalility
+> @@ -4014,7 +4014,7 @@ static int rs_start_reshape(struct raid_set *rs)
+>  	r = pers->check_reshape(mddev);
+>  	if (r) {
+>  		rs->ti->error = "pers->check_reshape() failed";
+> -		return r;
+> +		goto clear_recovery_wait;
+>  	}
+> 
+>  	/*
+> @@ -4025,7 +4025,7 @@ static int rs_start_reshape(struct raid_set *rs)
+>  		r = pers->start_reshape(mddev);
+>  		if (r) {
+>  			rs->ti->error = "pers->start_reshape() failed";
+> -			return r;
+> +			goto clear_recovery_wait;
+>  		}
+>  	}
+> 
+> @@ -4037,6 +4037,10 @@ static int rs_start_reshape(struct raid_set *rs)
+>  	rs_update_sbs(rs);
+> 
+>  	return 0;
+> +
+> +clear_recovery_wait:
+> +	clear_bit(MD_RECOVERY_WAIT, &mddev->recovery);
+> +	return r;
+>  }
+> 
+>  static int raid_preresume(struct dm_target *ti)
+> 
+> 
+> On Sun, 29 Nov 2026 15:15:54 +0800, yu kuai <yukuai@fygo.io> wrote:
+> > 在 2026/11/20 19:17, nenkov2004@gmail.com 写道:
+> >
+> > > From: Hristos Nenkov <nenkov2004@gmail.com>
+> > >
+> > > rs_start_reshape() sets MD_RECOVERY_WAIT to keep the sync thread
+> > > from running before the table reload. If setup, check_reshape() or
+> > > start_reshape() fails, raid_preresume() logs the error and continues
+> > > without a reshape. There is no reshape-related table reload to wait for.
+> > >
+> > > Clear MD_RECOVERY_WAIT on those error paths. Keep the bit set when
+> > > reshape setup succeeds.
+> > >
+> > > Suggested-by: Yu Kuai <yukuai@fygo.io>
+> > > Link: https://lore.kernel.org/r/4d13edef-f454-437b-8910-3a905697303e@fygo.io
+> > > Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
+> >
+> > With following tag:
+> > Fixes: 644e2537fdc7 ("dm raid: fix stripe adding reshape deadlock")
+> >
+> > Reviewed-by: Yu Kuai <yukuai@fygo.io>
+> >
+> > > ---
+> > >   drivers/md/dm-raid.c | 10 +++++++---
+> > >   1 file changed, 7 insertions(+), 3 deletions(-)
+> > >
+> > > diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+> > > index ac019a0f5..e132951f3 100644
+> > > --- a/drivers/md/dm-raid.c
+> > > +++ b/drivers/md/dm-raid.c
+> > > @@ -4004,7 +4004,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >
+> > >   	r = rs_setup_reshape(rs);
+> > >   	if (r)
+> > > -		return r;
+> > > +		goto clear_recovery_wait;
+> > >
+> > >   	/*
+> > >   	 * Check any reshape constraints enforced by the personalility
+> > > @@ -4014,7 +4014,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >   	r = pers->check_reshape(mddev);
+> > >   	if (r) {
+> > >   		rs->ti->error = "pers->check_reshape() failed";
+> > > -		return r;
+> > > +		goto clear_recovery_wait;
+> > >   	}
+> > >
+> > >   	/*
+> > > @@ -4025,7 +4025,7 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >   		r = pers->start_reshape(mddev);
+> > >   		if (r) {
+> > >   			rs->ti->error = "pers->start_reshape() failed";
+> > > -			return r;
+> > > +			goto clear_recovery_wait;
+> > >   		}
+> > >   	}
+> > >
+> > > @@ -4037,6 +4037,10 @@ static int rs_start_reshape(struct raid_set *rs)
+> > >   	rs_update_sbs(rs);
+> > >
+> > >   	return 0;
+> > > +
+> > > +clear_recovery_wait:
+> > > +	clear_bit(MD_RECOVERY_WAIT, &mddev->recovery);
+> > > +	return r;
+> > >   }
+> > >
+> > >   static int raid_preresume(struct dm_target *ti)
+> >
+> > --
+> > Thanks,
+> > Kuai
+> 
+---1463801984-66525651-1796042678=:2220361--
 
