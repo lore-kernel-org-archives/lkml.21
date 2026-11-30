@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068811;
-	b=bFtDGaA4aaqJ+30U6m2ggATjEcnuAm6iy1G/+CugaEq91gif1ZrIlP0iBLaQs0qMV9Gj
-	 APScmw5CeVuUnm401ffp4cha0CH1Vj0JfyfUW2fb111Qwff+y3VYeK4xEH0IQ80MRTS7F
-	 xFrvGIZwL/JVElg93k26N8WPtF3I8DUtsBdwpo/WGsHviIkf7sTQxWkYsI2WW2XzYv2Sq
-	 /bSqTJAV57/gJrbQupunesZR7jBfomFAJAcasiNa1f3fNt3rl9/C3Nr36wDy9iVuYKAVU
-	 LDPI9d8F+B95N+dDALYQ2lse/KnFrX+OecuU7pOGiGSJgM78ceh7vc5jufFAJ+WXwsw==
+	t=1796068812;
+	b=3paFvI8Ue+hi2ESHXbDTWzOTj3I/N0wI7K9FgkYEzdZjnNxp07jArhK9NjRv3/6T+cEi
+	 iv4L+Mjg3qUrx0Qe4w3/ZUVIgyJSb/6UMjqQWYSbBMTgQqrx9pKzpjKjve9XDPTgDUz5f
+	 ZSNQxDRKAX2965+Z6ucv6D6GwV5yQYT1/5nEXUQ7TJKD83gNbOZ1VE95V++J0DWSbqZSL
+	 Tdq+C/D12Z1NL6f8DXRjmQHz5NdoDRyi5YLM0QfQgcCQt1DRWv0F2QkPZpxV2Qg963RO3
+	 BQTl4pLNuUMydSnL3tyL6Wb8zr8n77r5fI9rA/z1njOgeNhs09ZJbTGq4m0jquRhhHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068811;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=S/jkwS3IFqUjkJ7GfTLl16eoMrO5CvnWnpH5VuX2wPI=;
-	b=qbiM7QSo/D52cStV6dwzGOYjF0qbw2b9I0SWwZ0Y0K2LT/VC9njpTcFf2X+ukNdimW9S
-	 +eCS9fY24/IWZ0KAqqblntSPrRtQXqEpSX45VmA72EnF+WfmERXkZWRCfsNcGpzHEDRPz
-	 mUIyb1uZfGAcJ42T0tkH2J4emn6pw7Zm2P1GqGy7BKdqctd6qcEunfhgnS3FDni/nQA7c
-	 H1xsVl93WC0KL4V547b/VlO0bog+J3O4BwJRnGCN+786BJZrJiFngqZ352hdQTSxY+tJY
-	 cVGtGvYT0I8MDp7URUjZbG8KRvXPN1gDYRLCSdPvIxnoL2aCOearKY9w7/nJjcBjMCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068812;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+	b=mBKvfS8NAdJDfuF9iLHIiZqjEZGw4j6QaYBEAz0K5b0QryW8H1ovgrO0I04xaPAnsUMa
+	 Zu+fOZDgynekGWmRFRfpGXXd0xBLMvvO1RYkyKBSJJ/EVvOkIUxzb+KMzljD4M3AA5s1M
+	 vVno1AusT7huTIkC+L2VBN0vuTBkfY/stY38KUpmuSMhxiqWy4iZ6fhv+taJ4QOKXBzca
+	 bkos9FjQWmhpfFdKElgMObIb4pfj0IjYKWeQjeRdL9vnMLxf/JgKanOkHT6Ms+YA8nYF4
+	 4e6ZCFIb35zUg8tsQya4sMGI7VAKadwlU6L74KoiDakN2M6xLUKK964ftZfbMDP87kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LILTiobu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqszEv56;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64EC606A330;
-	Mon, 30 Nov 2026 20:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7AC606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7AC606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LILTiobu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8B81F0093A;
-	Mon, 30 Nov 2026 20:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068810;
-	bh=S/jkwS3IFqUjkJ7GfTLl16eoMrO5CvnWnpH5VuX2wPI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LILTiobuKX23KZhfjj0t/iJNx38UYCSlOZ4zVB6pFLI4n0zLyFuRYe1HR8EMazCnv
-	 bJKQdpUcRrEXlsVPPm/u6vFpzrSCq0NIQfc+2O7WILBZk4DRHMfBK/XrZ80FQOMtJk
-	 3mPWlRlzntO39EcHa2jwGAjq2oceTt/n8fejdVoUE2KlOQzjsr37ksPocO45y5r1eN
-	 xktlXeDZzR17BEukHUG51PouDOLwQcSMj0B6jo2P3XZrtQc4jJxkrvHtRGVCRjZ3vq
-	 cA6ijCRCNFuvhFTqWXlbUcCZnUDg3zMfOcGkcBeCYtgZmaGZLrwPUIQ75lJuy4CTHJ
-	 IEeMxOWj6MF3g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7185039E8A71;
-	Mon, 30 Nov 2026 20:00:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqszEv56
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so8486039f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:00:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796068807; x=1796673607; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+        b=WqszEv566C638XE1zA/MQcLv2Fbf4JFxjWLKx7zXJtjLBZioMjr8SsJqQoZZRzoDRX
+         2ZhkNwHPCZecStVdgo2gFmUEU0zgmIOdAmNWGKNwcX/yxvRXZTRRhhjwGtw8N0ydziIx
+         Yv9o6fgjKbJbOxdBh245B6ovah5aLe22ThbxlCieCvcxSZkHoVP/RVPyFAOEwmujcR4q
+         X4Ojk1rbNuYzRN3hxMJ5cDD3YPLA7/u6VCJ8yPyhkHHniBySN5eK750oQQgm+1yRdIs8
+         n21RCQIhaHeFUTA7/YWnZmsw9jkXmgN/n0avZma2qQiXtJPdJ88IjDNdqkfbc6+riV3f
+         0HuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796068807; x=1796673607;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+        b=Y3AgYEyGtg5GIEDxQGs/jLrmP4PqlCiP8AvZqX3hrrkQMVZoNMgfs9wLUShXFDLn4Q
+         61jycbHbEMHHeglev9AlawR+2laqVVCMe8/ezJ3BBRZVVvwb8lb/y94wx36+AqQdlDtX
+         jU9QGsOmS2uK0DmaAUPk42UTKiSeX6JGeF+uVHL8WQDxk6jrJHGxEdo2zXOcUQ0lFL5p
+         HSXC+FOd5C7CxM6+7DV5xz4E8OeP++QInvcDl7AueGm8d71CROwXSgnh2RUQtKvpoYhv
+         kWJHuPKFjgzuHIOARLwu65GOsodbNVzOlwMkcUCRHcvoAOw8GkLbg28j7Y0qzsjm2RqD
+         M+OA==
+X-Forwarded-Encrypted: i=1; AL+hErE5RMAtV7RLMI8e46Pylj1DHxR2ZtxOrmCKIP7RLWD8mG37/fTCT0mnld3Js/Sn74ZtoYiI9qvmof7+0N0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qEIVSwkNZj/wHAeSWUQ3oppwGamOJFZp2ISKULAaHGWfDyTt3
+	x2C1mzIfGTBQNu4HVc6STLntmCeGxoSEuQGMw1yEpX0tMPzT5bliF2Ib
+X-Gm-Gg: AZFdTZdF0y/Nf92HffQWFoEtjC+j0CRGncTePvN22NmA8OF4SponTadPeukpnjJQwhs
+	lVc5c1/G3U8+LCV/iw0/LeTIR5UGnMJD+zOXq+WlFPe+B40RgUO0KysKIDGsGCqzDGyhryhNXt1
+	anLDd1J5nYoQAQk+QvxxrsHA2FNdvdofNKOOtZZYYGRJxomD3Fdt6gTe8n0CjSYTbWISX1tdRii
+	snQ5Hx07mvnXc8derP2IGr/7Z5q78Qq0JUtH7wjft+ypm/SY+/UjUNnjCUy2SUvmGdZZ8ESdjK1
+	M9ArPfVA22K1tzrctsnXEgBN/Zk9672nCn78E6Uj+0Fty/u2uGEI6uwGP5x1lLNL6yS2i9hyii8
+	lsf07p7wwU9po/eAUNXDj+cnStHlQAXkG2OfXG/280RQXpykffXInrLfbrHcsoic5KN4NAxanRo
+	uWz5YIY1SbfAz5Erp941WRpKD8k7ncmLDbsOUePSfBOOw1QTxNd71tPVGWm12rKOtfhxdhRzwVb
+	iH5KT2fWo5yMAn5TGKskETpB77bctELh83UPv4PEc+LQ/ZPzhPis4qMw4LnU9JsG+4VFRC3EG83
+	E+5u4Xvfx/0BjKACPx5WmaUftDSfHQ/Sj6IduoWSH/xR0bxJGrmA8UqsISROD/1BTW41UW9h9AW
+	+ssXsK9GzMavW74EpaUl3P3+73dL4SBnjc0OeKwenyODeuiiZcrwyT0n7jWk6mAotWD935+bA93
+	UXF8ob
+X-Received: by 2002:a05:6000:420b:b0:4a7:518f:bec2 with SMTP id ffacd0b85a97d-4abb2ce47d7mr68620413f8f.28.1796068806381;
+        Mon, 30 Nov 2026 12:00:06 -0800 (PST)
+Received: from kali (adsl-94.46.190.7.tellas.gr. [46.190.7.94])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm66626491f8f.51.2026.11.30.12.00.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:00:06 -0800 (PST)
+From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+To: linuxppc-dev@lists.ozlabs.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	sashiko-bot@kernel.org,
+	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v12 1/2] dt-bindings: vendor-prefixes: Add WatchGuard Technologies, Inc.
+Date: Mon, 30 Nov 2026 14:59:56 -0500
+Message-ID: <20261130195959.3425224-1-lefteris.koutrakis@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,45 +109,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] Bluetooth: btusb: free skb and setup packet of deferred
- TX
- URBs
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179606880899.3991376.17081504395699932788.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 20:00:08 +0000
-References: <20261130064751.50405-1-ahmetbilalyazicioglu@gmail.com>
-In-Reply-To: <20261130064751.50405-1-ahmetbilalyazicioglu@gmail.com>
-To: =?utf-8?q?Bilal_Yaz=C4=B1c=C4=B1o=C4=9Flu_=3Cahmetbilalyazicioglu=40gmail=2E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	=?utf-8?q?com=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org,
- luiz.dentz@gmail.com, linux-kernel@vger.kernel.org
 
-Hello:
+Add the vendor prefix for WatchGuard Technologies, Inc.
 
-This patch was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-On Mon, 30 Nov 2026 09:47:51 +0300 you wrote:
-> While the adapter is runtime suspended, submit_or_queue_tx_urb() does
-> not submit TX URBs but anchors them on data->deferred, so that
-> play_deferred() submits them on resume. Until then the driver owns the
-> skb in urb->context and the control request in urb->setup_packet,
-> which are normally freed by the completion handlers.
-> 
-> When these URBs are dropped instead of submitted, only the URB itself
-> is freed:
-> 
-> [...]
-
-Here is the summary with links:
-  - Bluetooth: btusb: free skb and setup packet of deferred TX URBs
-    https://git.kernel.org/bluetooth/bluetooth-next/c/0aed540213bb
-
-You are awesome, thank you!
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..898bb9396454 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1891,6 +1891,8 @@ patternProperties:
+     description: Wanchanglong Electronics Technology（SHENZHEN）Co.，Ltd.
+   "^wand,.*":
+     description: Wandbord (Technexion)
++  "^watchguard,.*":
++    description: WatchGuard Technologies, Inc.
+   "^waveshare,.*":
+     description: Waveshare Electronics
+   "^wd,.*":
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.53.0
 
