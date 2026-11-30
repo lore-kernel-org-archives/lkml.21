@@ -1,101 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796035019;
-	b=RKXor0nPEGBJjRXdMk1O/QKK5C/UO/NRCxNCtF5wcWhSJ1cfa2yK5J9rOVkmVyt9ukAR
-	 7XUWljp4oV0bTmyAiL1rNO482vo2RM9apWZQBjADwzxECbvIspbPHeeUVaD4XtloOK0Ud
-	 FRVoDa16rpNnSEYkIrjmidKIeyRrhCvCnhslJwM2ubUEjygYI24rZ4o6CT/GEiFTNSHRt
-	 XFVEpOyphTV7ATYmPtoCYkbkd5EwSw9qhp4de+siZutslJoo7AKiOsRFaPfvJMLsvIsyE
-	 jZsJ6RMpKYBXy3cv5295Cd/1rFvCndurnsXwT9qk5XRe0wLn8VUibgK4Poz5a6+mYTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035019;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=z7OxZIR9YV3gX6KyRXfsQNbpz9UM99cr34/2KhDvHNs=;
-	b=Mg+kNgNKbU8rdJwcVZceQzvPuY0c3lW51xzl7BDnpuwk7joHnfs5K0FfIng69rrNZZ55
-	 liTihb0CdO7GahHqSjID8cF19P1kbtZXwm0Jzjp53YnnUeQ4TdPIrYw6s+ya8/pkhakSX
-	 lIElUX3BXddZUF3Ig7zhj41Vram5BNz9Xes7kfrAQRlYIn7BF23zvzN1oksObQ4Ovt5jw
-	 ay/oCAfrQqpWj+y+81tboTzFVw6epbzNN68kkjdYnogShCC6pHf8FbwFyn8w854Ov1YH8
-	 A526RrBZ2In96T2Xj7bhmUxbEOJTCzMKgh7Xl8kjjgW4hHqy1Ob6oewSw/eMD5HCKVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EICoaZet;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.50
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012050.outbound.protection.outlook.com [40.107.209.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796035033;
+	b=itgZK80HHezQlLN9rttDw0br8lLZFtBni6b8S8nuLRThgotLlBBPJXkdiw/BALEPPTj4
+	 faNlstdpRSVVhu3x+rttvF8iwt+ZZ/qUzrp7/cJC4UQc08AAlPSi4jePYuDMhQjze1MiJ
+	 QwVdM1PGPEvcgGKkgL4I//6tB1jGhf+F/c1255gTeBNxWStAAppcKLWtwAj9/Da9Lwiau
+	 /cJ5TaGdHe4PNa6rPeEvAtr0O89h0DSxR//eawpJgej70UGYxz9bhRz3T78Lr+Lx8k9bt
+	 iHW3L2IXORIZRHHu5j3aVMN4gt4aBG5voK1epxzqiDv2wnWBPKgxcD7h2kEzXodhvIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035033;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=cwQqlvGFTcwdYx8qpqztpPmc8xfOMzWHPn20xqJOYqQ=;
+	b=y9gARbGezNLjvvzDoNGOdAr0d5abw6Quz2RtJqQHewIn3OdjgbI31tCOOn1N498GuWZ/
+	 f2N8jwiXpN2JfbY7SxSVvhqKXtzEFdUGcxbi0xRwguUv6UElaJSHaMI55+Xil7jHL8ONo
+	 lPr7LrOnTKjYAKonzTxQ+PX/R0J4coTgRJVJenm7MgDgGJpm/OsJUvs87jIj9XiI8/aWi
+	 lztvO0z7K/8Id9Cv0rZXY7Z1gMuqOuxaby0kA/mbVB1hgUqQU/AEb/4Mv83/JBBnVUSTP
+	 nF0WRA13EavLsb/VM5wD8zSvUK8IhS/Ue1w+OEKjqdFwLDI79AuwJcIxM7hicR86CJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VexWz45F;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bwXTytss;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F7D606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F7D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77750606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77750606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EICoaZet
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kONpK2w9fv5g5Y6aGcpG0TrUFNAHwzJrD1Vx7+PWsNmFHqkszhFjedVnw+elb0kw9mzo6+p9a/ANzg35kRTjqPahYgv41p4lvz3ZSal2/kVCfs4UaYGfvxolLTy8KgDAk8hndv9wz5UWIWmeHBHa3+3do/s8/XeNV7H5tg5YdxCcUEEgqUlov5m3Bp0pRCV1+kVeo6M1qZIUXpjVQzcMmzPo3MwbkB6aSby/7kQVIeAPlPko04gr27c7+FxNI1axje1eE9zmHGhLotseHb+dYcDZCnaG0L3wYhkefzDASgvJgG+0kGviw1gSyNzFNzpotq/PEjkmkEhDxVi1bJGyzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z7OxZIR9YV3gX6KyRXfsQNbpz9UM99cr34/2KhDvHNs=;
- b=vrvSnGTTUvNZppWdBhbf7TsILTmxqTkNv1Zc/eQdfOELW8/ubaQ/95+L3RqztESfB4Yjh2UhItE/T5Ovu332PIQH5vW2uP9s8Z2jSUKAMEODp6qu1kIoP3JnDhYyV2Ilnl2fFmDJftqmITjGkD1clrYRIKJXE7SBsKH36DRCd5WAdMlYRdsKNLrLe3YXa4uoTKx6XMdWrsCzOp4KIqnUCjUIlne3mddHU5NTKFmraLOQ+eDcv/9Nl/76ZRxXrVFKNuOjhO5puS1jCcCPbe1r9Joo1ZLXVFG3PocLETpKJ0ruuBzIs8wbXm8Za/M+si5VyLZfTqDsuUjQYJCXh0xsfQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=z7OxZIR9YV3gX6KyRXfsQNbpz9UM99cr34/2KhDvHNs=;
- b=EICoaZetjJbAxIjh7iOFQ55vI89hTw+PJ4eGifqLgCS4Rp++ZtOVo9cjP9UDcLFBu3sDxFOiXkm1PocsCDChMyBf4afxDsw2JqZN0bVdfF3etucwkcuG3rlcoEbA6zqYBUN+UFlp4Lk/hzdZhiX3Qls3g5M2QTlJMZHvqLpblKyDgya56gwCERL5uwjK3wMXoFcpqyUinFEx3IrQ+7ZiCcfz/wwJ1XItfAE04THMOnhYMbiZ5D8YTswm+v6js3L39REQe/BuQzvmkPM1hQHblrp13iYb59ZoK01XD8LEHzBu7oAWgKelwWhy+UMvd4P/t0GN82vbysQlpAF2A7yrCw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- SJ2PR12MB8064.namprd12.prod.outlook.com (2603:10b6:a03:4cc::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 10:36:55 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 10:36:54 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 19:36:50 +0900
-Message-Id: <DN8H9XKO2KLO.2WM4RX4XPW53R@nvidia.com>
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v3 05/11] gpu: nova-core: gsp: logbuffer: add
- LogBuffers::init_arguments()
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com>
- <20261130-nova-r000-staging-v3-5-55aceca8e958@nvidia.com>
-In-Reply-To: <20261130-nova-r000-staging-v3-5-55aceca8e958@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0253.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:456::11) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VexWz45F;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bwXTytss
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9V1lB2004107
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:37:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=cwQqlvGFTcwdYx8qpqztpP
+	mc8xfOMzWHPn20xqJOYqQ=; b=VexWz45FlxO8BC/62nODWfMUHTG+3jxZgqgjzJ
+	jK0EqqOA1mZHyWFY58W6Qfqct3Tx++RI2ANFpAz4He9o4aYaQXL0DqhEvuVrHEJ2
+	G890zerL9Tr6l99TeXYk0g8l4Izz95LIH7MqUpONQjZn8l8RKEGSo4KDc1Duyh+p
+	HkL6qiBrabZiokH3o+/Lv5VMk/xqcG9dWXVqsUZVJ4FT2bZbuFCf/Hbsx/yrXq0i
+	v6qTsFnENdyWqJzaebedOhLj9LjASYORfXROFTVUJTh/Uup9FxgujVdX41EIqQTa
+	Qv6gW7nQUyVjmaPnf5vnk9iqojZzFPkxRwDyHwPMCWucL/aQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9477gw2q-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:37:11 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f26dd2165so2498883785a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:37:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796035030; x=1796639830; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cwQqlvGFTcwdYx8qpqztpPmc8xfOMzWHPn20xqJOYqQ=;
+        b=bwXTytss8e+Jy8G4xRU3VWidzF/1kMN52HajuAhmHhSlXbq5eqxKxZaqJR79Wswaj4
+         A1J2FQILJAFYj0990XdHbOHuxMgIkOrJrdQ983TDSd8SJNID5B4mAOhtuZKgKSeZHxI5
+         jnp0cjCEWSokTqO2+S7Bif+v19dkSJS7dISqbJQbQY/oD0/KfFPSa1ETO2cOQm3pAPXn
+         5fkSj3TY9SLQ0esuGtTnRiiZFdAzEc94rJFVMDo1u/W9/rB/4mXG7wTJZJPZNtKXfEAZ
+         hmLUd1Kqiviin9O2P4F/fzmYbMZjreTgWTxTnSaUTXd6x2Cfge0lJUDf5IsFdrCVKVny
+         YvwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796035030; x=1796639830;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cwQqlvGFTcwdYx8qpqztpPmc8xfOMzWHPn20xqJOYqQ=;
+        b=18iY5zYq63a5qac+o8tz9RZywhcvWjvbcECR/Q+KsjJ0AxRruz/TvpdXC8RbDObOdZ
+         ch91KPmzOFJHOKvJ3evv8q2q/s6LHtfVlxE82jviB/9vRuiF89icXGdApKOIlunG5Ul/
+         kMhiib0OoUsjZG+oj02KxRgDClC389b2X6V/OOdlG9N1j9Evb/axDNpNETEOyno0lN6u
+         gU6Osd21Z+8kKlLUEIxi1/6GJeDIBzYViPUUCxkSWbi7wsvWA49KUqac9RS6wcnQr8uk
+         mT5fg4Zp8ToiN5eGbKJhKPtBj/4DOpUmNVjWRzJbsaN5oJTfl0Ipw5Xzz6kTsUjkjrS4
+         rvMw==
+X-Forwarded-Encrypted: i=1; AL+hErE+FwQ4jCdpllt240kkPE4ycoIxCFXiuDlfSrxDL8SPUCdaldOzJMU1kE1yRWWUQU1VYtVKFAb2ZZEtqvc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2WHhAJa5xIE2YMlk4ddj5jVRBnl64EHQ66SuxnCgku5rlZLBp
+	LOenSiYRJpJmK5FqvJV+cBPW8+uolIBzX5Rqs7l3NghtYWQsuXw6jeHAB4+5XtkRa+QWsk3Yw0z
+	Xa+HcC4uPKtqInEdn5ECk5sI523GV7wRjY/FZ7BGtrKyBgYoSDl1AWpAT0YigQYsHZk0=
+X-Gm-Gg: AZFdTZd4A97RQlvFX+xfVFjSwlLoOdARnsP8pQRdFCSA9ot4Ffe/zHFnx29n3Pbhf83
+	RtNe1fZX5pevnFHO/yQz9lSyR+WR28AbO3qI4dHr6BN2a1LuiAS/lqQmYysybd/6cIFasZM8rIs
+	aNUhmIWSLs9S/vO6aJRAQcmxY5UVyTxT5Ahv8VsZO/+WYDnEBUhtcAJO58cYAyC7czhPf5LMxHJ
+	gfyY9aeq5ZRgWiUOqvK81PXsoPEBgiAe7nv4HrdOgYg9i0k0LVNKKCqZ3gogPPQThFbAVPXqnC0
+	ktUCIzXrTZh9nCTRyRnmDqMsAdOLpqpamvrRSKnbFOqQunRAdwE/QnI/0KTDZcRT38SbsEsiqfF
+	wjYQINcHyM0jz5QhU3POoAZkOajHluyEkfP1Ijli6KRhDEiiqXEBo7kWMxJEERPNP7DxfsLyT+O
+	VyxL0A77ButNi7xzp96LmT6ntvih3x5qUM1JYFrr7MqJZuz3GP5ALjrSLblAEX1/bMsWMBuz1mA
+	PCWznERxA4DxqHN4e8LiaynLfFI
+X-Received: by 2002:a05:620a:4408:b0:949:9cf0:bae5 with SMTP id af79cd13be357-949bab3d2f2mr6075476985a.69.1796035030441;
+        Mon, 30 Nov 2026 02:37:10 -0800 (PST)
+X-Received: by 2002:a05:620a:4408:b0:949:9cf0:bae5 with SMTP id af79cd13be357-949bab3d2f2mr6075473685a.69.1796035029818;
+        Mon, 30 Nov 2026 02:37:09 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:6046:9c83:ea4b:ae9c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm486441005e9.7.2026.11.30.02.37.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:37:09 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: [PATCH v5 0/7] i2c: qcom-cci: Runtime capability detection and
+ improved read/write
+Date: Mon, 30 Nov 2026 11:36:56 +0100
+Message-Id: <20261130-cci-imp-v5-0-d2ac891f2bc6@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,88 +116,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SJ2PR12MB8064:EE_
-X-MS-Office365-Filtering-Correlation-Id: 24be2fa0-5899-46bf-7822-08df4ecdda1b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|10070799003|4143699003|22082099003|18002099003|11063799006|10067099003|56012099006|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	XGhxQLgiZRtc9BtmSBYa2QbvkMiwCGdAD+gTbTMieFqjxLY6imQK3Tju/KAoLE/HriBmJsP+Zp1K/i0WE4n99pdpYHEOoI8sElxFVp9PkftDsslqQTDjkOmdeCb+Alm2sZjTyTMKyrUKpBTc20BTzPhq7iefq23lvcqyVSHVx4dFF6PuG2PuaU9MM5LrQn6CD4iLsOnRz+AfII8kdyGRDPhcDsNmntXMtDg4kV4QzTZl3X8KtamAU+4TBsh72LhvRUASLhnchLRVhUj2uSeb+0YS+RFTGdjvSLZEYoZNyCLuJ5lE71UmdNQ7JeAgost3E89u2gInx5lC+AzQY4wiLUMnFxW7P5ctO0Zw6KaXZ7VC7u8E7rybr32z4QdvL9zxDePiEBbxhtzKq+QlP6A60gBOdoCYL6N05iljUU9WEY/TIJI/0wq+yxhUqyoqDu8HNGMnIZ1UAjDHXBF/DYbacknWmDjr9cgOtu4oUeY6CBkYQdVSTZt6VKnUdi1oNtI7fkq6erht7Jndja/uiSgh/hsm+G3TbBrFVvZGWDyZjIct6lSCUM2TcXGOb3sDZ8ZqeV6Msj63iIPVswCUMzPqYDYk9ySA7wDLp000v5sNbEvSBTj8ot5QVS0n9bZ3uq2GIdKlozVQHLdJU4qoEtT7FYXpCd0hPVBJB7oEKBQpA2g=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(10070799003)(4143699003)(22082099003)(18002099003)(11063799006)(10067099003)(56012099006)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NDRMRExYUlRzb3gvcEMzRktoYU9PN1RVNXRiSnVHL1hUL1BJZkE0SjNmQWVh?=
- =?utf-8?B?NjNPYTZIaGUvUDZQNEpJRnhGNGx0YnpERU9DcEs1Zm9McitROWhvbW5hQThi?=
- =?utf-8?B?WXNLMktoWVlYbWJJNFFSU0E5M2VHa1RzcXUzM1d1OXE2VVdod2Q5REx0bWNC?=
- =?utf-8?B?c2Z4ZjhmcCtCMFp6UHNZSDZmWEI1NTZUT2dXVE9ETGducldRZTVYL3BDMmgv?=
- =?utf-8?B?N3M2T1pERGhnTlRHMnMxUlJWbnRKNnRCeUJuUHQ4eUxqbmJFNHRzR043bUd1?=
- =?utf-8?B?UzQ4bE4ySUtLbUNXQXBTL3Z5Ym4zRUJic0NjakxDVFMvNHR3VzRscmlSQmJI?=
- =?utf-8?B?WjJ4ZVlBUXhoRVBrSHRsMk1WTDJaNHRZeWZDdk9FcnV2c1FYRGRURDFaV3ZF?=
- =?utf-8?B?SmhrQk1QbGJ0RWRIQ1M0NE5HYWo3ZHBkWDdGa3dPcXZ2a2hEVXVTNnlvbXht?=
- =?utf-8?B?Q0VJRXQzWFIvaGJmTEZLTk5LYWdIVGwzdWk0UlZJTFA3aVhaaG5qTlp2bzJu?=
- =?utf-8?B?RFo3QU94RHM3a3c1Q3FUUU5rdTZoTlhaMEFCL1ZhSXpPVlZFczhrY3dzclFO?=
- =?utf-8?B?QWFkUExRSEM3WUJtOFhuRGVCYWdPWENNWit0UkFYQjhpRnJvdGMxbUxQcHNU?=
- =?utf-8?B?cEJROVZCb3pLY3ZTc0RIcDJIcXRKLzRySHZhYkN6c25LUDBzTS8wTFVGTHNk?=
- =?utf-8?B?eUZ3SmhDSEE3WThSUmxzUi9abnh1NGZ5Vy9jdm1hL1MwV0FTZU9sMjMrR2J0?=
- =?utf-8?B?RkMyc01LTWNtNzBRMHp5NUVKRXVMVmpVV0dIYkRNYmwrc2tYeXhCNXdEcjRO?=
- =?utf-8?B?QWI0Y0JkUmJ1aHpGQkpscjZpcUsvdWlYb2F0dHErQWRIMVcvSW5EeTJadFB4?=
- =?utf-8?B?QTNEUTdGTnFUWVY5enNwWXR5cGNPNjMybzN4K0ZNZkkzaVBqd2tjN0E3RzUr?=
- =?utf-8?B?MVIrekxOV3ZzQk02N0NHZUZUVlZyNFFUYVJkWGV4aERGWWM0V2htendIN2xX?=
- =?utf-8?B?cDdiWURPbUVtMW9ZRXM2dTNmV2VCNkY4cW5tdkhhZC9ZUzJhUGJjT0w2RVc3?=
- =?utf-8?B?eDhJV0FOUGJjUUszRlNieE13K1BKTklsSEdoNDArSU5Zdk9sQVgzdzQ3Yk1G?=
- =?utf-8?B?MVRkQWlJd1NDejJEem15Qk96aFVNZDEzaGFUMkxZbWkwbVMzNmRpSFcyL3Ny?=
- =?utf-8?B?UkRZck5VT1MxN1h4TU8vTlYrdlhtb0dBenQ5ajlDSmJDRWs5dDROeEN0V1Zx?=
- =?utf-8?B?bHZBeUt3RnJlZEV2Ni9JVlQ0MWpkak5wMHBtK3B0SFdHaHBEWEROWU51bFhQ?=
- =?utf-8?B?QmIxbXl4K2d6NTZLazBsdUhxUXAvZ09panBrdWdsZHlpbTIvOG9QRk1sSVd0?=
- =?utf-8?B?eFJTY0ZIeDIzWkNxNCtid1hKZk9tWGFkbkwvb2lGbW1iUU8rbTh3QW1aT01P?=
- =?utf-8?B?KzhEcjVBVXFhV0lpNW1ldzF2S2RiUFVvRjRpdGV3NUl1eHQ1WGptREJDZ3RH?=
- =?utf-8?B?Y2RWbFJoYWc0Um1XYzRlTHJDUzFFODJMeENYVXBXUVFOKzU5dWhRVENXeEp4?=
- =?utf-8?B?S0hBdGZ4ajArWVRSWkJFUEdVS1k2c1VEU2xZTDhXeHREcWhyWUkwa3dJVDJR?=
- =?utf-8?B?c0I5OXF0bXVsYWJmNk5yRmYrcUtCWlZ5b0FmVkdUZmRGOEpYNGhCYWQ0dHRp?=
- =?utf-8?B?MmYzcS9yZjUveEUwMjRudGcvemNQV3Fwb01BRERiTTloK0NYNURoY0trNUd4?=
- =?utf-8?B?TDc5SzZVVkVkWmFnVElkYmxZaEdBTXAxeWFzbkhVTTQxV3pTaUZvejVaMFFB?=
- =?utf-8?B?bldtdjY3akFuRjBGd2czZHlYNzNvbTRaWHRLdmV3MW5rM2ordTNHRlFrWllp?=
- =?utf-8?B?Yisza3Iwa0ZmSWtIQWFPOC9jRnJyYm5uWS9sUEljRHJWTi9GTyt3Wm0vMjVz?=
- =?utf-8?B?RWRJTUh5Z3UwMHRaZkRZM2l1ajFyWll1ejhaUVVvRzdIcEJ5L2dienQ1Q1dj?=
- =?utf-8?B?ODdTMERDbHdaVTladlZ6ZnMzSmN1cWx1UDNVL0ZSRFZIU3RwVjJ0Y09QbUVO?=
- =?utf-8?B?b0lDUW9DM3ZUa3FvNEdtc3Yra3VOTGRzL1lqZDNvRmw0M1BjZm9TWDZNZ2lY?=
- =?utf-8?B?Q1lwRmU1QUlYQjBnYmRvOXlZbkJMWlNGR2sreWRJNDZqYVhkdUtDbVhpM3lq?=
- =?utf-8?B?WkF6Q1gvR3Q1S3pCN2xWQzN4ejM1ZmtNcWNyRVFwS01qaEZiRTZTNGZMN0Z2?=
- =?utf-8?B?NHMvZ0cyNEhjZmNWMHY4Zy9xTmc5TUZRY1FlT1Y0aUNCbWpDdy9Kb2VESlV5?=
- =?utf-8?B?aHpLRUV2bG5NK2tOQ2x3akNMdWJkUDdRWEFFVTd1dks0R3hDK0pjSGljVnFN?=
- =?utf-8?Q?TbJ4/Iv/we0OEGspTTDAjxawZzANdf+fHilNpPNu18YL9?=
-X-MS-Exchange-AntiSpam-MessageData-1: Up70IYRSaXRVRQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 24be2fa0-5899-46bf-7822-08df4ecdda1b
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:36:54.7518
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VEJ7VYPkS7PVyjQ+/tYqJ8Ghuw6yx6e9CR5N4Z70xR75+/20A+pSgNWmO/xOzuSXup+N4YwmLytrU7IYVPsooQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8064
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMlRDWsC/3XQz24CIRAG8FcxnMUMw+wfeup7ND2wMFUS11VQo
+ jH77sVtUjzoZZJvwu+bhLtIHAMn8bG6i8g5pDAdSmjWK+F29rBlGXzJAgFbMGikc0GG8Sj7weq
+ eNBhDKMrrY+SfcF2avr7/cuTTpRSe63IX0nmKt+VaVo/tUqwA6L84KwkSsfMK3UA9ms8ppc3pY
+ vduGsdNGeJRlfGJK105Ft72ndbYDkRWv+H6mbeV68Ib5o6dYqusesOpcgX1VzIVTt4RmMZ7aPA
+ Fn+f5F3IIqSt3AQAA
+X-Change-ID: 20260929-cci-imp-8ba384309942
+To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+X-Mailer: b4 0.14.2
+X-Proofpoint-ORIG-GUID: Eym7Md_zPcKW_weHlxI3lv5_glQsTwNf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfX12VckZ3xlg+8
+ /HK/zLc6xSZkEZUS07WTclFODVkHcZx8wTxZlUyy109O/GVijt0+nA+cRksdpFMYpSHDDtsT5RW
+ QaehxWKZnaCqF3WqqwwTOOXAIfUcXvo=
+X-Proofpoint-GUID: Eym7Md_zPcKW_weHlxI3lv5_glQsTwNf
+X-Authority-Analysis: v=2.4 cv=CN6/zhrD c=1 sm=1 tr=0 ts=6b0d51d7 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=GJYhxYVrF0PQDnaCLTQA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfXzZbR8Q6ROwWf
+ ob5f/J4QdgTg/k2taHnAIavSRO2cmdhGFIp7rh/u6OdKw28jKqTZEuqn+zZxeJ9k3+AEfMDvrPD
+ Of4mdDqkX/LWpAU2jjxE9cCfPuyKaoyA60ndKIq/NWgIZv6WsbHZA1mL6gRdxqn72Okm7PgRye1
+ giDcaX/JgRZmJ/a5XUAm1mOHpSxp6kYbb83wpRMZUxS6+bfuBp6kHWae15GmxxwNJtTTxX5dy94
+ VYZkOqaEdVY1fDMykPEfZVZqEhSMtVkAeam+1bzW3cQD9igaF/TDkkwaL3LfkdF1seR9W9uipxG
+ SW/bTHDjJe7xEKlGi+NGFsmLzJmqjLkxTZr4BNo2T3F7LsTbFKPFmnPlI1Klr7CbjMv5+yE75Cm
+ R9l0DVG90yn/2gKqIfG29ipkZkOm1FDHsDLFy1NtHN240LUTEGkD0o+A/no95/9xGFOXYUUGAz3
+ DGh2fFAJpTG8yORx0yw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 impostorscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ clxscore=1015 suspectscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300042
 
-On Mon Nov 30, 2026 at 5:42 PM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> `Gsp::new()` names each log buffer in the init argument array itself,
-> which requires the buffers to be visible outside of their module.
->
-> Move that code into `LogBuffers::init_arguments()`, using a new
-> `LibosInitArgs` writer type to fill the arguments while transparently
-> keeping track of the current position.
->
-> No functional change.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
+Improves the Qualcomm CCI I2C driver read/write in different ways:
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+- Capabilities (queue sizes, max transfer lengths, supported I2C mode)
+  are currently hardcoded per DT compatible string in a handful of
+  cci_data instances. Replace the static per-compatible structs with a
+  single version-sorted capability catalog resolved at runtime from
+  CCI_HW_VERSION.
+
+- The driver only supported single-command writes, capped at 11 bytes
+  regardless of how much space the command queue actually has. Factor
+  out the write-command queueing into a reusable helper and then add
+  burst-write support, chunking longer writes across the whole queue
+  instead of a single command's payload.
+
+- The FIFO read path hardcoded a fixed 12-byte limit unrelated to the
+  actual per-revision FIFO size, with a special-cased drain loop.
+  Simplify the FIFO read/drain loop and derive the read-side limits
+  from each revision's FIFO size.
+
+- Add burst-read support using threshold interrupts, allowing reads of
+  arbitrary size by draining the FIFO incrementally during the transfer.
+
+Also add overflow and underflow IRQ reporting, as queue/fifo limits are
+now derived from the hardware capabilities and exercised more
+aggressively.
+
+The first two patches are independent fixes for pre-existing runtime PM
+problems in probe and remove, found while reviewing this series.
+
+Unbounded writes, which refill the command queue while the transfer is
+still in flight and so lift the queue-depth limit on the write side,
+build on this series and will be posted separately.
+
+Reads up to 4 KiB and writes up to the full command queue depth (451
+bytes on this part) were exercised on an imx219 behind CCI v1.8
+(128-word queue, 400 kHz).
+
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+---
+Changes in v5:
+- Detect the hardware capabilities before requesting the interrupt,
+  cci_isr() dereferences cci->data and can run as soon as the handler is
+  registered (Sashiko)
+- Burst write: give a transfer its own 500 ms timeout, the fixed 100 ms
+  budget is shorter than the ~337 ms of wire time a maximum-size burst
+  needs at 100 kHz (Sashiko)
+- Burst read: strobe CCI_IRQ_GLOBAL_CLEAR_CMD after staging the clear of
+  a stale threshold event, the clear never took effect without it
+  (Sashiko)
+- Burst read: extend the spinlock to the whole interrupt acknowledge
+  sequence, which both masters share, and mask the one-shot threshold
+  from the handler itself rather than from a second clear and strobe
+  (Sashiko)
+- Burst read: ignore the status bits that latched while masked (Sashiko)
+- Burst read: latch the fifo depth on the first init only, re-deriving
+  the threshold from the register on every runtime resume kept halving
+  it (Sashiko)
+- Burst read: do not wait when the fifo already holds words, a threshold
+  crossed while the previous round was draining is discarded by the
+  re-arm and would otherwise stall until the fifo fills up (Sashiko)
+- Burst read: wait for an in-flight reset on the error exit, so a
+  pending RST_DONE_ACK cannot complete the following transfer (Sashiko)
+- Burst read: bound the drain loop by the remaining word count as well
+  (Sashiko)
+- Link to v4: https://lore.kernel.org/r/20261109-cci-imp-v4-0-4dc4095dd052@oss.qualcomm.com
+
+Changes in v4:
+- Reject an oversized write with -EINVAL instead of -EOPNOTSUPP (Konrad)
+- Burst read: terminate the drain loop on RD_DONE instead of on the
+  expected byte count, so the transfer is never left in flight when the
+  last bytes arrive on a threshold interrupt (Konrad)
+- Burst read: restore the short-read sanity check that was dropped,
+  now comparing bytes read against bytes expected so it covers the
+  threshold and the legacy path alike (Konrad)
+- Burst read: disable the RD_THRESHOLD interrupt on the error exits as
+  well, not only on completion (Konrad)
+- Burst read: bound the fifo drain loop by the expected word count, so
+  a bogus hardware fifo level cannot turn it into an unbounded loop
+- Link to v3: https://lore.kernel.org/r/20261016-cci-imp-v3-0-5ee7ec1ea1a1@oss.qualcomm.com
+
+Changes in v3:
+- Reject a write longer than the advertised limit with an error rather
+  than ignoring it. (Bryan)
+- Build the command words with FIELD_PREP() instead of open-coded
+  shifts, which also documents the per-opcode field widths (Konrad)
+- Actually program CCI_IRQ_MASK_1, the RD_PAUSE bits were being ORed
+  into the value written to CCI_IRQ_MASK_0 and so never took effect
+- Clear the per-transfer status on entry and stop reinitialising the
+  completion in the read drain loop, as RD_DONE can fire while the
+  fifo is being drained
+- Link to v2: https://lore.kernel.org/r/20261013-cci-imp-v2-0-6873326b44a3@oss.qualcomm.com
+
+Changes in v2:
+- Split the HALT_ACK reset fix out into its own patch (Andi)
+- Fix a typo in the "Detect capabilities from CCI_HW_VERSION" commit
+  message (Andi)
+- Use GENMASK()/FIELD_GET() to decode the CCI_HW_VERSION fields (Konrad)
+- Derive the number of masters from the DT i2c-bus subnodes instead of
+  encoding it per compatible string (Konrad)
+- Add burst read support via RD_THRESHOLD/RD_PAUSE IRQs
+- Link to v1: https://lore.kernel.org/r/20261004-cci-imp-v1-0-227d12cb4829@oss.qualcomm.com
+
+---
+Loic Poulain (7):
+      i2c: qcom-cci: Factor out write command queue programming
+      i2c: qcom-cci: Handle and report queue overflow/underflow interrupts
+      i2c: qcom-cci: Detect capabilities from CCI_HW_VERSION at runtime
+      i2c: qcom-cci: Add burst write support
+      i2c: qcom-cci: Extend i2c read limits based on CCI revision
+      i2c: qcom-cci: Add burst read support
+      i2c: qcom-cci: Build command words with FIELD_PREP()
+
+ drivers/i2c/busses/i2c-qcom-cci.c | 526 +++++++++++++++++++++++++++++---------
+ 1 file changed, 410 insertions(+), 116 deletions(-)
+---
+base-commit: ffe586343a3a012b3b4f3306e6f6de30f5bc5467
+change-id: 20260929-cci-imp-8ba384309942
+
+Best regards,
+-- 
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
