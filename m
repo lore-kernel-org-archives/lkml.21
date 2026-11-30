@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061867;
-	b=Iw4Ha+uYzb0grcqueNINd0y9BJ8qcsLbR2nAB32LQBHZ1zfkj2GCFmqqa838rQKaaXvi
-	 ZOL9cjnbwMH44js41jPryUP40iAYGJ6G0EYpjTgNvnR2qlPb67sqUPdEpea5Lm3miS7oI
-	 le184qVB7k+/kWsA2wadkbs6yCDMZJCuUUPImjdJfYQrzUNgatZYSL/QPBYpJLpv2Qc2O
-	 0i8L9AY6laHwPyVim/HDJ3kntCdk3OxybBjWs+T4HoPMzvGAf0MjLyRNH6vU9imV/JhU3
-	 kDW6XVskbKay1gsbO8rnbwKz1CMVE7k1t9mduwrs3SzZGm/nj4dfwW9Vs7Xi76am7YA==
+	t=1796061899;
+	b=BkJrr8DyzdMfDXCqQOyM48sV8te59r6icsQ12P9G1A/nbpMtQv9KXtHnDVBPCSM38dpX
+	 GI0c3iQNlRQS1MuuEG1mUkUrAE/koB0tiYtNRwgi9/6TmxBUEshvEXGViQLuYIzXPZuG8
+	 /cZdMcAj7OIz+z7nI7I0OrKurHDDsF46HIBwHIhAafVmWbOGLFOB1g+LL5aWhvG2lM2Dc
+	 Rs8ivwy5R8aC2h/mmE2freDrQLXDDA9RQd0N0czI/Vtqa1ts2OjYnQlnf9/TK0knuk4ur
+	 /xxgoc5U1+YIDpgqqOaoMdtm0kKD50qxrfBGXCf/zWnn0MdTXfvFUBTAj1rxQESnZIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061867;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=uIHGlyfpeX2tcPibtJUC9qq7G416tRDbf3FNTh/VZ9Q=;
-	b=cn6dBVkGTm5zwmzVWKTWfKd097Ghty1a4boGgte8AEMZDl64saPwE0PzYsVpg9JD5E0z
-	 a9u32rxuSdcRcbeYyvag+YEWsx9jJkHdewJ36/i0p1LE6MqL5GMFeqToSR5Hyst6suvu1
-	 8rMjx+5/cIvJwUHgqet79EzcIcRlV/rg83cPdB/6pJjGv4KgaK7yU8Nd3cebs2TIZdgXz
-	 JurCJ1lq0+6wjhZZbOtnQX5UUbD9T8cO59R6Be3ZiwdASehfa83jT2v2XkFr8AXhf8BH+
-	 lsabepMNZJcydeHGIkJbc26N7qVXU6W33sUdBfnWKvt/qhIU3Gss1L/4D6r0FNHHkkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061899;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=y+5xtDHZdGGd0L5RyrykzG0LIrZHrc+CZH/lAFaTmoM=;
+	b=icG8e8c0AaAWkj75ab/V7DVb5M2PNo1EYb9/mcqCi26zQJyQo6qM5EQ2ci45McOTwfEl
+	 dGW/4aB+SoBTOWk3Smgsnm4m3n+KA+L4mA4t4ZEsPKanKafZJYjp0ms4Tb8Coc9cXhCpZ
+	 tw5kTo6VGLxSTAy7l80XTHD2/BYQ3isqR0/jQElANJntk/EkEHToJX/ObHxX4F0Po3uxn
+	 ecxg/MP/TddG7HWJ+APoh65TfLfrQVG46OSHYNs7vb+WYQm1VGVvdPGkVyn7bp249G5S4
+	 DgoxIbX2XTPFsV9pg/iHmIecJGC8VZxdvXiG9ibmhviGop6jNLIlhaoLJqLBKT8ihiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTYMu71H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vwm+dXDN;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0374606A331;
-	Mon, 30 Nov 2026 18:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2B3606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:04:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C2B3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTYMu71H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1981F00897;
-	Mon, 30 Nov 2026 18:04:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796061866;
-	bh=uIHGlyfpeX2tcPibtJUC9qq7G416tRDbf3FNTh/VZ9Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iTYMu71HT68Erjnnm+gOapn9IDlvyoKfhaJgjpkCM83dh30ikTkiEzKEZuuYe6yXa
-	 dHQ0gu7+zP53HnICFdapBp1z8P92+XA51GD5UZsFTeeIYBViu01SO2kEYQYXhyDcCh
-	 mNVv7KjiJmAJLlRAcRtHhKWcIq/Ej3TldFWs3Q95xVxTbKnRFR4d7noXG1fiMOuFrT
-	 dr23E9e33ExWA5VCmJzynwyFyBoQoDNhwtSEiPS+g5DwKHZQg18WsgIkibsrjptuLk
-	 Lp8IvvJaim8u4UXHMg5zSaTGD+kTadA58aQSeNFoxtvp2C+fjGBDTL55yq8aHHhZqv
-	 eEaTOTDGvRCkg==
-Message-ID: <d15ff658-3c5d-4a3b-95f4-ec10d2e4007c@kernel.org>
-Date: Mon, 30 Nov 2026 12:04:24 -0600
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vwm+dXDN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796061898;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=y+5xtDHZdGGd0L5RyrykzG0LIrZHrc+CZH/lAFaTmoM=;
+	b=Vwm+dXDN2dIIPFkAbvP0D1nEZVxBFNBo9hcwjeUUlvTv6YKcsOCIwhqeK8VTFxnBNQ7MhU
+	Od7+W9LJGq7dYkDjkL4NqkTal2f3G8M72tlFMw1CxT4YmihbIERe1rtXefH/YGsHN25Ofx
+	5qQpVRxARPqJWD69W93Mn+2P2ngYA5U=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-83-HebVLdZ7NaSmgGnzOjED9g-1; Mon,
+ 30 Nov 2026 18:04:51 +0000
+X-MC-Unique: HebVLdZ7NaSmgGnzOjED9g-1
+X-Mimecast-MFC-AGG-ID: HebVLdZ7NaSmgGnzOjED9g_1796061889
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B8068180063B;
+	Mon, 30 Nov 2026 18:04:49 +0000 (UTC)
+Received: from [100.91.18.181] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8D2E01955F70;
+	Mon, 30 Nov 2026 18:04:48 +0000 (UTC)
+Message-ID: <cb29c37f-8a0a-4183-b2c8-87a6d3de9a42@redhat.com>
+Date: Mon, 30 Nov 2026 13:04:47 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,259 +72,167 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv4 3/4] EDAC/altera: Add support for Agilex5 ECC manager
+Subject: Re: [PATCH v2 2/4] cgroup/cpuset: Check v2 partition overlap in a
+ single pass
+From: Waiman Long <longman@redhat.com>
+To: Chuyi Zhou <zhouchuyi@bytedance.com>, tj@kernel.org, hannes@cmpxchg.org,
+ mkoutny@suse.com, ridong.chen@linux.dev
+Cc: linux-kernel@vger.kernel.org
+References: <cover.1796039668.git.zhouchuyi@bytedance.com>
+ <368f171e21da37609b8c1c3f1aee5461424b7a0b.1796039668.git.zhouchuyi@bytedance.com>
+ <92022370-93ee-4ae7-9afe-2af055f1772b@redhat.com>
 Content-Language: en-US
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
- niravkumar.l.rabara@altera.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-edac@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261116202854.3087673-1-dinguyen@kernel.org>
- <20261116202854.3087673-3-dinguyen@kernel.org>
- <20261125205503.GQ2156781@yaz-khff2.amd.com>
-From: Dinh Nguyen <dinguyen@kernel.org>
-In-Reply-To: <20261125205503.GQ2156781@yaz-khff2.amd.com>
+In-Reply-To: <92022370-93ee-4ae7-9afe-2af055f1772b@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-
-Hi Yazen,
-
-On 11/25/26 14:55, Yazen Ghannam wrote:
-> On Mon, Nov 16, 2026 at 02:28:53PM -0600, Dinh Nguyen wrote:
->> Add support for the Agilex5 ECC manager, unlike Stratix10/Agilex7,
->> Agilex5 exposes 7 named interrupts on its DT node:
+On 11/30/26 1:02 PM, Waiman Long wrote:
+> On 11/30/26 7:04 AM, Chuyi Zhou wrote:
+>> generate_sched_domains() checks that the effective CPU masks of cgroup
+>> v2 root partitions with load balancing enabled are disjoint. It compares
+>> every pair of nonempty masks and warns on overlap. For P masks, this
+>> takes P * (P - 1) / 2 intersection tests.
 >>
->>    global_sbe    - aggregate single-bit error (chained, drives IRQ domain)
->>    global_dbe    - aggregate double-bit error (chained; DBE is no longer
->>                    delivered exclusively through Asynchronous SError)
->>    io96b0        - IO96B0 DRAM controller ECC
->>    io96b1        - IO96B1 DRAM controller ECC
->>    sdm_qspi_sbe  - SDM QSPI single-bit error
->>    sdm_qspi_dbe  - SDM QSPI double-bit error
->>    sdm_seu       - SDM single-event-upset
+>> Copy the first mask into a scratch mask. Check each remaining mask for
+>> overlap with the scratch mask before adding its CPUs. This takes one
+>> intersection test and one union per remaining partition.
 >>
->> Place all seven interrupt's name in a new agilex5_irqs[] array on struct
->> altr_arria10_edac so subsequent peripheral support (IO96B, SDM QSPI, CRAM
->> SEU) can consume them without re-parsing the DT.
+>> Reuse the scratch mask allocated at boot for task attachment. Both
+>> users hold cpuset_mutex and overwrite the mask before reading it, so
+>> the check needs no additional allocation.
 >>
->> global_sbe is wired up as the chained SBE handler (replacing the legacy
->> index-0 lookup). global_dbe is hooked into the same
->> altr_edac_a10_irq_handler() so that the existing sb_irq/db_irq demux
->> routes DBE events through the manager's IRQ domain.
+>> On a dual-socket Xeon Platinum 8582C with 240 online CPUs, changing a
+>> child partition's cpuset.cpus triggered a domain rebuild. The table
+>> shows median time in generate_sched_domains() in microseconds. The
+>> partition count includes the top partition.
 >>
->> Legacy A10/S10 probe paths are unchanged.
+>>      Partitions      Before         After
+>>               2       0.524         0.520
+>>               8       0.775         0.657
+>>              32       3.734         1.222
+>>              64      11.875         1.797
+>>             128      42.936         3.138
+>>             192      93.781         4.700
+>>             238     142.305         5.424
 >>
->> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
+>> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+>> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
 >> ---
->> v4: The 7 named irqs for Agilex5 are all required properties
->> v3: Use irq_domain_remove() in error path of altr_edac_a10_probe() when
->>      irq names cannot be found.
->>      Return -EINVAL for when sbe irq is not found in
->>      altr_agilex5_get_named_irqs()
->> v2: Reorganize db_error so Agilex5 goes last to prevent going into
->>      default condition for A10
->>      Clean up the commit message to be less wordy
->> ---
->>   drivers/edac/altera_edac.c | 71 +++++++++++++++++++++++++++++++++++---
->>   drivers/edac/altera_edac.h | 28 +++++++++++++++
->>   2 files changed, 95 insertions(+), 4 deletions(-)
+>>   kernel/cgroup/cpuset-internal.h |  2 +-
+>>   kernel/cgroup/cpuset.c          | 41 +++++++++++++++++----------------
+>>   2 files changed, 22 insertions(+), 21 deletions(-)
 >>
->> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
->> index 78f4a1b0fc64a..c56413cb5c95c 100644
->> --- a/drivers/edac/altera_edac.c
->> +++ b/drivers/edac/altera_edac.c
->> @@ -2107,11 +2107,49 @@ static int s10_edac_dberr_handler(struct notifier_block *this,
->>   	return NOTIFY_DONE;
->>   }
->>   
->> +/*
->> + * Ordered table of named interrupts published by an
->> + * "altr,socfpga-agilex5-ecc-manager" device tree node. Indices match
->> + * enum altr_agilex5_irq_idx. Every name is required.
+>> diff --git a/kernel/cgroup/cpuset-internal.h 
+>> b/kernel/cgroup/cpuset-internal.h
+>> index 505682493d81..5c80f2798825 100644
+>> --- a/kernel/cgroup/cpuset-internal.h
+>> +++ b/kernel/cgroup/cpuset-internal.h
+>> @@ -258,7 +258,7 @@ static inline int is_spread_slab(const struct 
+>> cpuset *cs)
+>>   }
+>>     /*
+>> - * Helper routine for generate_sched_domains().
+>> + * Helper routine for cpuset1_generate_sched_domains().
+>>    * Do cpusets a, b have overlapping effective cpus_allowed masks?
+>>    */
+>>   static inline int cpusets_overlap(struct cpuset *a, struct cpuset *b)
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 23348b6b40f6..fb2c08b31b53 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -120,6 +120,12 @@ static const char * const perr_strings[] = {
+>>   static DEFINE_MUTEX(cpuset_top_mutex);
+>>   static DEFINE_MUTEX(cpuset_mutex);
+>>   +/*
+>> + * Scratch mask for task attachment and sched domain generation. 
+>> Each user
+>> + * must initialize the mask and hold cpuset_mutex for its entire use.
 >> + */
->> +static const char * const altr_agilex5_irq_names[ALTR_AGILEX5_NUM_IRQS] = {
->> +	[ALTR_AGILEX5_IRQ_GLOBAL_SBE]   = "global_sbe",
->> +	[ALTR_AGILEX5_IRQ_GLOBAL_DBE]   = "global_dbe",
->> +	[ALTR_AGILEX5_IRQ_IO96B0]       = "io96b0",
->> +	[ALTR_AGILEX5_IRQ_IO96B1]       = "io96b1",
->> +	[ALTR_AGILEX5_IRQ_SDM_QSPI_SBE] = "sdm_qspi_sbe",
->> +	[ALTR_AGILEX5_IRQ_SDM_QSPI_DBE] = "sdm_qspi_dbe",
->> +	[ALTR_AGILEX5_IRQ_SDM_SEU]      = "sdm_seu",
->> +};
+>> +static cpumask_var_t cpuset_scratch_mask;
 >> +
->> +/*
->> + * Populate edac->agilex5_irqs[] from the named interrupts on the manager
->> + * platform device. Every name is required. platform_get_irq_byname()
->> + * reports a missing interrupt and returns -EPROBE_DEFER when the parent
->> + * irqchip is not yet probed so probe can be retried.
->> + */
->> +static int altr_agilex5_get_named_irqs(struct platform_device *pdev,
->> +				       struct altr_arria10_edac *edac)
->> +{
->> +	int i, irq;
+>>   /*
+>>    * File level internal variables below follow one of the following 
+>> exclusion
+>>    * rules.
+>> @@ -866,10 +872,10 @@ static int generate_sched_domains(cpumask_var_t 
+>> **domains,
+>>   {
+>>       struct cpuset *cp;    /* top-down scan of cpusets */
+>>       struct cpuset **csa;    /* array of all cpuset ptrs */
+>> -    int i, j;        /* indices for partition finding loops */
+>>       cpumask_var_t *doms;    /* resulting partition; i.e. sched 
+>> domains */
+>>       int ndoms = 0;        /* number of sched domains in result */
+>>       struct cgroup_subsys_state *pos_css;
+>> +    int i;
+>>         if (!cpuset_v2())
+>>           return cpuset1_generate_sched_domains(domains, attributes);
+>> @@ -908,14 +914,16 @@ static int generate_sched_domains(cpumask_var_t 
+>> **domains,
+>>       }
+>>       rcu_read_unlock();
+>>   -    for (i = 0; i < ndoms; i++) {
+>> -        for (j = i + 1; j < ndoms; j++) {
+>> -            if (cpusets_overlap(csa[i], csa[j]))
+>> -                /*
+>> -                 * Cgroup v2 shouldn't pass down overlapping
+>> -                 * partition root cpusets.
+>> -                 */
+>> -                WARN_ON_ONCE(1);
+>> +    /* Each CPU can belong to only one load-balancing partition. */
+>> +    if (ndoms > 1) {
+>> +        struct cpumask *seen = cpuset_scratch_mask;
 >> +
->> +	for (i = 0; i < ALTR_AGILEX5_NUM_IRQS; i++) {
->> +		irq = platform_get_irq_byname(pdev, altr_agilex5_irq_names[i]);
->> +		if (irq < 0)
->> +			return irq;
+>> +        cpumask_copy(seen, csa[0]->effective_cpus);
+>> +        for (i = 1; i < ndoms; i++) {
+>> +            const struct cpumask *cpus = csa[i]->effective_cpus;
 >> +
->> +		edac->agilex5_irqs[i] = irq;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->>   /****************** Arria 10 EDAC Probe Function *********************/
->>   static int altr_edac_a10_probe(struct platform_device *pdev)
->>   {
->>   	struct altr_arria10_edac *edac;
->>   	struct device_node *child;
->> +	int rc;
->>   
->>   	edac = devm_kzalloc(&pdev->dev, sizeof(*edac), GFP_KERNEL);
->>   	if (!edac)
-> 
-> This hunk has a conflict with ras/edac-for-next due to this commit:
-> 4dd10fbbeb9c "treewide: Convert devm_kmalloc() family to the devm_kmalloc_obj() family"
-
-Have updated in v5.
-
-> 
->> @@ -2147,14 +2185,32 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
->>   		return -ENOMEM;
->>   	}
->>   
->> -	edac->sb_irq = platform_get_irq(pdev, 0);
->> -	if (edac->sb_irq < 0)
->> -		return edac->sb_irq;
->> +	if (edac->flag == SOCFPGA_AGILEX5) {
->> +		rc = altr_agilex5_get_named_irqs(pdev, edac);
->> +		if (rc) {
->> +			irq_domain_remove(edac->domain);
-> 
-> Why remove domain here but not in the failure below?
-> 
-> Seems like you would want to do the same in both places or have a common
-> failure path.
-> 
-
-Will update in v5.
->> +			return rc;
->> +		}
->> +
->> +		edac->sb_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_SBE];
->> +	} else {
->> +		edac->sb_irq = platform_get_irq(pdev, 0);
->> +		if (edac->sb_irq < 0)
->> +			return edac->sb_irq;
->> +	}
->>   
->>   	irq_set_chained_handler_and_data(edac->sb_irq,
->>   					 altr_edac_a10_irq_handler,
->>   					 edac);
->>   
->> +	/*
->> +	 * Unlike Stratix10/Agilex7 (which deliver uncorrectable errors as
->> +	 * Asynchronous SError), Agilex5 routes the global double-bit error
->> +	 * through a dedicated SPI ("global_dbe"). Hook it into the same
->> +	 * chained handler so the existing sb_irq/db_irq demux in
->> +	 * altr_edac_a10_irq_handler() routes DBE events through the manager's
->> +	 * IRQ domain.
->> +	 */
-> 
-> Is this comment in the correct place?
-> 
-
-Will place it in the line where Agilex5 is added.
-
->>   	if (edac->flag == SOCFPGA_S10) {
->>   		int dberror, err_addr;
->>   
->> @@ -2177,13 +2233,18 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
->>   			regmap_write(edac->ecc_mgr_map,
->>   				     S10_SYSMGR_UE_ADDR_OFST, 0);
->>   		}
->> -	} else {
->> +	} else if (edac->flag == SOCFPGA_A10) {
->>   		edac->db_irq = platform_get_irq(pdev, 1);
->>   		if (edac->db_irq < 0)
->>   			return edac->db_irq;
->>   
->>   		irq_set_chained_handler_and_data(edac->db_irq,
->>   						 altr_edac_a10_irq_handler, edac);
->> +	} else if (edac->flag == SOCFPGA_AGILEX5) {
->> +		edac->db_irq = edac->agilex5_irqs[ALTR_AGILEX5_IRQ_GLOBAL_DBE];
->> +		irq_set_chained_handler_and_data(edac->db_irq,
->> +						 altr_edac_a10_irq_handler,
->> +						 edac);
->>   	}
->>   
->>   	for_each_child_of_node(pdev->dev.of_node, child) {
->> @@ -2209,6 +2270,8 @@ static const struct of_device_id altr_edac_a10_of_match[] = {
->>   	  .data = (void *)SOCFPGA_A10 },
->>   	{ .compatible = "altr,socfpga-s10-ecc-manager",
->>   	  .data = (void *)SOCFPGA_S10 },
->> +	{ .compatible = "altr,socfpga-agilex5-ecc-manager",
->> +	  .data = (void *)SOCFPGA_AGILEX5 },
->>   	{},
->>   };
->>   MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
->> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
->> index 4a9da28fa96ba..b769cce6063cd 100644
->> --- a/drivers/edac/altera_edac.h
->> +++ b/drivers/edac/altera_edac.h
->> @@ -326,6 +326,27 @@ struct altr_sdram_mc_data {
->>   #define S10_DDR0_IRQ_MASK                 BIT(16)
->>   #define S10_DBE_IRQ_MASK                  0x3FFFE
->>   
->> +/************* Agilex5 Defines **************/
->> +/*
->> + * The Agilex5 ECC manager exposes 7 named interrupts on the manager
->> + * node. global_sbe and global_dbe are aggregate single/double-bit error
->> + * interrupts that fan-out through the manager's IRQ domain to the child
->> + * peripheral ECCs. The remaining named interrupts are routed directly from
->> + * dedicated controllers (IO96B memory controllers and Secure Device Manager)
->> + * to the GIC.
->> + */
->> +#define ALTR_AGILEX5_NUM_IRQS             7
->> +
->> +enum altr_agilex5_irq_idx {
->> +	ALTR_AGILEX5_IRQ_GLOBAL_SBE,
->> +	ALTR_AGILEX5_IRQ_GLOBAL_DBE,
->> +	ALTR_AGILEX5_IRQ_IO96B0,
->> +	ALTR_AGILEX5_IRQ_IO96B1,
->> +	ALTR_AGILEX5_IRQ_SDM_QSPI_SBE,
->> +	ALTR_AGILEX5_IRQ_SDM_QSPI_DBE,
->> +	ALTR_AGILEX5_IRQ_SDM_SEU,
->> +};
-> 
-> You could add "ALTR_AGILEX5_NUM_IRQS" as the last enum entry. This would
-> automatically match it to the number of valid entries.
-> 
-
-Will do.
-
->> +
->>   /* Define ECC Block Offsets for peripherals */
->>   #define ECC_BLK_ADDRESS_OFST              0x40
->>   #define ECC_BLK_RDATA0_OFST               0x44
->> @@ -401,6 +422,13 @@ struct altr_arria10_edac {
->>   	struct list_head	a10_ecc_devices;
->>   	struct notifier_block	panic_notifier;
->>   	unsigned long		flag;
->> +
->> +	/*
->> +	 * Agilex5 ECC manager supports up to 7 named interrupts. Entries
->> +	 * are indexed by the altr_agilex5_irq_idx enum and hold the virtual
->> +	 * IRQ number.
->> +	 */
-> 
-> This comment seems redundant.
-
-Will remove.
-
-Thanks for the review.
-
-Dinh
+>> +            WARN_ON_ONCE(cpumask_intersects(seen, cpus));
+>> +            cpumask_or(seen, seen, cpus);
+>>           }
+>>       }
+>>   @@ -3306,13 +3314,6 @@ static void cpuset_cancel_attach(struct 
+>> cgroup_taskset *tset)
+>>       mutex_unlock(&cpuset_mutex);
+>>   }
+>>   -/*
+>> - * Protected by cpuset_mutex. cpus_attach is used only by 
+>> cpuset_attach_task()
+>> - * but we can't allocate it dynamically there.  Define it global and
+>> - * allocate from cpuset_init().
+>> - */
+>> -static cpumask_var_t cpus_attach;
+>> -
+>>   static void cpuset_attach_task(struct cpuset *cs, struct 
+>> task_struct *task)
+>>   {
+>>       struct mm_struct *mm;
+>> @@ -3320,15 +3321,15 @@ static void cpuset_attach_task(struct cpuset 
+>> *cs, struct task_struct *task)
+>>       lockdep_assert_cpuset_lock_held();
+>>         if (cs != &top_cpuset)
+>> -        guarantee_active_cpus(task, cpus_attach);
+>> +        guarantee_active_cpus(task, cpuset_scratch_mask);
+>>       else
+>> -        cpumask_andnot(cpus_attach, task_cpu_possible_mask(task),
+>> +        cpumask_andnot(cpuset_scratch_mask, 
+>> task_cpu_possible_mask(task),
+>>                      subpartitions_cpus);
+>>       /*
+>>        * can_attach beforehand should guarantee that this doesn't
+>>        * fail.  TODO: have a better way to handle failure here
+>>        */
+>> -    WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
+>> +    WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpuset_scratch_mask));
+>>         if (cpuset_v2() && !attach_ctx.mems_updated)
+>>           return;
+>> @@ -3923,7 +3924,7 @@ int __init cpuset_init(void)
+>>         cpuset1_init(&top_cpuset);
+>>   -    BUG_ON(!alloc_cpumask_var(&cpus_attach, GFP_KERNEL));
+>> +    BUG_ON(!alloc_cpumask_var(&cpuset_scratch_mask, GFP_KERNEL));
+>>         if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT))
+>>           cpumask_andnot(isolated_cpus, cpu_possible_mask,
+> Waiman Long <longman@redhat.com>
+Reviewed-by: Waiman Long <longman@redhat.com>
 
