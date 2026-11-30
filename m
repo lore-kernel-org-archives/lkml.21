@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.216.61.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796020153;
-	b=W/9wKOHH2sfIYhD2OTDRaYR8+++3mCc6WlV156AfazVs/gVIE5t5JVNfp3DdrfhPyJeG
-	 TASLdMUm2Vay5hvj8Gg7ZjeTK3iZdkDKjh3uDxOw5I9gULVl5el003uRYUQmqeGGOhg/q
-	 S3xRfaI/x3bVNe0wSoOXvmZT8y7t5NfnZPOIo6ArVXHxAw2MRLyx4BsloBkVqFxkgxZvy
-	 TfKMoZDOVNS7PzH3QL/KAiVTJMs6OFBsopHASsx/EAFFlzJsyPbOb9hjmTtRYx61/6UHQ
-	 HvUFSuEZYCu3rvzMPqUHtKRZYMJTL5Pu3WwUhpG5by/0Lr5Z+knzeEce1yf3H7v0hSA==
+	b=fRZtTUujTuKKpgjcA7oj89F888oZ0DysDrMcvb8WHl2BNMmop7kMTp53/lIW4Eb86s5C
+	 ZTUmfHLREtQMe9PEpBlcDjSo9aD9c8nujBXcRTDH/XzqGZOmiV5DqxZn5fZ4NLUzlO5Xz
+	 TIeGQoAZdY6P2IN4IfecUcVO/Chao2WotaR5hHxKUcPvoh4RaFdqcG8zxvFSzaLH0ppqy
+	 yIZNYE2Z0gc4skgVL5GXDkQl504xj4gYX7hJdlWp2MOICg/xPLQhCOIBSs5OOxUXZz0uX
+	 LdI6vpdi7B9+re6gOPv+ds07hh8b5kmVK4YN+l+YUsO25DpzopUjEgDApskoAy+uOvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796020153;
 	h=DMARC-Filter:Received-SPF:Received:From:To:Cc:Subject:
 	 X-TERRACE-DUMMYSUBJECT:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
 	 X-TERRACE-SUPERWHITEIP:X-TERRACE-SID:X-TERRACE-CLASSID;
-	bh=/0mhPj01jYciMNIS3v4D8R62f4Kv27ZLnnjl8phcSXY=;
-	b=jR0Zo5oVCUBvM1S/kV6cnIJGY27iysuwyAjJc6c6BU/t/xprR7r9hNc431cm1dltkKUn
-	 6Z+2Cfcac8HinsebZGEkozgtFQEqewvqYxAMj1NVnpuspW/rYirBOeWaa1KTyRj2cxNUr
-	 HN7YBoc5rBIoCWEfU19p0t0Ga1d27HtMWu1ZvCQ8ECuqYUM6us9gdyu11QDhFFPVOvr0+
-	 7Ka9T7CW89AMyBLpIBWwxz0Z7Vn/s1wfb2YE2RD+GNS0geuM4UqHDsyHadi+zUZ9dJ8Fn
-	 8Wmyhm6zQSdsvc4BTrymBephfBT9j/IGn7Wmywl0NCjlWyitYwhof2BAbHxk+kmTyHQ==
+	bh=ldhpjrtx3U0xAWu+GOyDAC/UJnfMbMu0qTjbnjMH/IA=;
+	b=CQLUnqMD9cCt3l397yPmjc/MiF9h+DncpE1XSDY3mouQFDgKf7D23tJclUOoZDg9LFf6
+	 ib3Mvr65xxUgj2561cyFpPAOCxVqBgp4lwMM/XWU/Ex+7zk1yiWxASWqOrBdFvd/SV5Tz
+	 IEw6Pc3jMHqamkuqKru8z9uCjG/C70OGA7nf+2YEG0VFByoKlVTHFbgG/DT9BEFyrISn4
+	 1NQ1GOHcvxEHqsgwMo2gBn0nwNmzM8Xk7w9XrVfaGkrS7KnBMnp3ysnZnfdm0xZC/5Dqm
+	 M95ufZ+WJUA1nLoscIoW35uHm0vK77Iy20QcFq37otWSv4XVQ712Ne8DKUxX0F/Xulg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pribit.com;
 	spf=pass smtp.mailfrom=pribit.com;
@@ -26,16 +26,16 @@ Received: from prod-dose-smtp-1.daouoffice.com (prod-dose-smtp-1.daouoffice.com 
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C770606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6CE606A325;
 	Mon, 30 Nov 2026 06:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C770606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C6CE606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pribit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pribit.com
 Received-SPF: SoftFail 
 	client-ip="106.245.249.210" envelope-from="his1415@pribit.com" 
 Received: from [106.245.249.210] ([106.245.249.210]) 
           by prod-dose-smtp-1.daouoffice.com ([10.37.10.8]) 
-          with ESMTP id 1796020044.491963.139660747404864.prod-dose-smtp-1
+          with ESMTP id 1796020043.365186.139660747404864.prod-dose-smtp-1
           for <>; 
           Mon, 30 Nov 2026 15:27:22 +0900 (KST) 
 From: Hong In-su <his1415@pribit.com>
@@ -55,10 +55,10 @@ Cc: davem@davemloft.net,
 	ipsec@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	his1415@pribit.com
-Subject: [PATCH ipsec-next v4 4/4] xfrm: add ARIA GCM support
+Subject: [PATCH ipsec-next v4 1/4] nfp: reject unsupported IPsec encryption algorithms
 X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
-Date: Mon, 30 Nov 2026 06:27:22 +0000
-Message-ID: <20261130062722.7504-5-his1415@pribit.com>
+Date: Mon, 30 Nov 2026 06:27:19 +0000
+Message-ID: <20261130062722.7504-2-his1415@pribit.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130062722.7504-1-his1415@pribit.com>
 References: <20261130062722.7504-1-his1415@pribit.com>
@@ -72,73 +72,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TERRACE-SPAMMARK: NO       (SR:9.75)                     
+X-TERRACE-SPAMMARK: NO       (SR:9.36)                     
   (by Terrace)                                                   
 X-TERRACE-SUPERWHITEIP: pribit_com_packetgoOS
-X-TERRACE-SID: 1796020044.491963.139660747404864.prod-dose-smtp-1
+X-TERRACE-SID: 1796020043.365186.139660747404864.prod-dose-smtp-1
 X-TERRACE-CLASSID: Terrace Spam system                                      
 
-The kernel crypto API already supports rfc4106(gcm(aria)), but XFRM
-does not have the corresponding algorithm descriptors.
+The NFP IPsec offload driver uses SADB_EALG_NONE to identify
+ChaCha20-Poly1305 by its algorithm name. Other algorithms without
+a SADB algorithm ID fall through to the NULL cipher case.
 
-Add XFRM AEAD algorithm descriptors for ARIA GCM with 64-bit, 96-bit
-and 128-bit ICV lengths.
+Reject unrecognized encryption algorithms when an AEAD or encryption
+algorithm is present, while preserving the existing handling of AH
+and ChaCha20-Poly1305.
 
-Tested with strongSwan using 256-bit ARIA keys and all three
-supported ICV lengths.
+Return -EOPNOTSUPP to allow fallback to software crypto.
+
+Compile-tested only.
 
 Signed-off-by: Hong In-su <his1415@pribit.com>
 ---
- net/xfrm/xfrm_algo.c | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ drivers/net/ethernet/netronome/nfp/crypto/ipsec.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
-index 98ef2c48982a..d74f86d4e672 100644
---- a/net/xfrm/xfrm_algo.c
-+++ b/net/xfrm/xfrm_algo.c
-@@ -82,6 +82,42 @@ static struct xfrm_algo_desc aead_list[] = {
- 		.sadb_alg_maxbits = 256
- 	}
- },
-+{
-+	.name = "rfc4106(gcm(aria))",
-+
-+	.uinfo = {
-+		.aead = {
-+			.geniv = "seqiv",
-+			.icv_truncbits = 64,
+diff --git a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+index 960d7513aa8d..5d861e5c4665 100644
+--- a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
++++ b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+@@ -405,6 +405,11 @@ static int nfp_net_xfrm_add_state(struct net_device *dev,
+ 			cfg->ctrl_word.cipher = NFP_IPSEC_CIPHER_CHACHA20;
+ 			break;
+ 		}
++		if (x->aead || x->ealg) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Unsupported encryption algorithm for offload");
++			return -EOPNOTSUPP;
 +		}
-+	},
-+
-+	.pfkey_supported = 0,
-+},
-+{
-+	.name = "rfc4106(gcm(aria))",
-+
-+	.uinfo = {
-+		.aead = {
-+			.geniv = "seqiv",
-+			.icv_truncbits = 96,
-+		}
-+	},
-+
-+	.pfkey_supported = 0,
-+},
-+{
-+	.name = "rfc4106(gcm(aria))",
-+
-+	.uinfo = {
-+		.aead = {
-+			.geniv = "seqiv",
-+			.icv_truncbits = 128,
-+		}
-+	},
-+
-+	.pfkey_supported = 0,
-+},
- {
- 	.name = "rfc4309(ccm(aes))",
- 
+ 		fallthrough;
+ 	case SADB_EALG_NULL:
+ 		cfg->ctrl_word.cimode = NFP_IPSEC_CIMODE_CBC;
 -- 
 2.43.0
 
