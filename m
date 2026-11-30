@@ -1,62 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796067275;
-	b=UEkkQ7bWJAIkzeUwBO6qQSUBeDo+RY33Ug8n0Ow/7XB5ttb5Dcgz18LkT6ZyQLqB3Tan
-	 BIwK+Z+1UyaabBO2N+PDgXrCe6rTVqGeD9LTeRa0sIcO/sWq0TCJAWQqbqJF6xLgkq8+q
-	 MUiiAP2HfLI2zcJJRi6CbUC2Ur5oczBY0ari+bX+w4sa1R5++Ow8leuMGCM5BbijvgTY1
-	 1fjv7qb3QDAk0g2SjjXDvhWb+7lI3NM80gYnHHAM9ORcKn6oUjJzYtULbJxu7ZLsXbJbD
-	 W+Ee2qiOWtN9QktSW2mwS7yFE2HakcMUEhXSMg9Y1XGNLuwdCehjlTVTUm6ZTgrdoYg==
+	t=1796067302;
+	b=gC84VmPSE50hKAzw9P5/r4qyGQAxeBKDeF+FR6tGQ+2w/sHqBgkl988o2taZ17f+dbcw
+	 9Sqp5P7Fetc0nzKZ8/AToqHKAOASlJgm1TLayCyuP9FpCGTtztv85p1qaLazAeGLXHmbL
+	 Cu8wt6H51IWT2shxBTHAxu2TYap9a/kGq1I5aLfDFD7zUWLO2KKi1Yk9VSZP1oYTPmYvO
+	 +89cR+HlvLt0F0Szu34j/wDRDEZ19RJDYk8V+dUdDPhehKqQTWAwDbudP5GMM0TBOQvN5
+	 Dsb2DYvU1s/geYSPqUz/JxD4cwgdlFct+oeIWRCInmctBz9XLdO8AhHFDX/iJ/XR+GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067275;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Jj3IbrKLY1teEJF41KErspMy9v06Lmphx47EvnLjZtA=;
-	b=nhakrORZ0ceeo28uQDFNsPpY3SFp18dx7rN5y3H5c/W2FCFzhvF9UQQ5IR/WChWbnThI
-	 lVS31HcTtQFDIREH4yCySyyR8E3BAWkmwhQpApRsrPJr/cdjALzSjaw1lNlMK02ZzKhxX
-	 dlyy0glT8t5YpWkMSqGIWIjycRUPDk1Z5sbZrHcahBk3OXeLKow8NKVNOgwugO9dmco1L
-	 56UJ5KwKUELNMIH8Hzb20Tgov8ASJOG4R8DPCommhRnpFk3WMBBDrIBVf/Vzs6BCWI/KN
-	 +y6wjsgllBixr0eOveiiNw5nDgNgoKcsifWb/bMusC3MjJKMrc5lFQugoEuhPYRzIUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067302;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authenticated-Id;
+	bh=fKkTMHWWw6d3O8cX8at13YvWHInQdYS+TwnNuSN7XH4=;
+	b=5Ls0Mrstl8V3PsyGNkBk+3jYEVlmdER0GnJiPzr9O6i7FQggvy3cJ4PY/fMx1aSYKREL
+	 2M+VaAXYDcdHdBtsuO92rVjeuUeiVEyXPKxCrE8Hw4J1yE+NAWcBVCOi7MlnODIq1W40P
+	 I8LLwFWcSiIICqcO5k/pRLz3kQtsOufQEEsZhK4KZ2ccvschEWcGYE3mbypION5RhEq0k
+	 0yUrcBy5FxMwiHqz8Cy3KQ5hfcMEIgtoLSL5wkpYuw9xechFFRdZPT6MFBemVGo4VqoKT
+	 +mHfnLxTpwwNojGQprhNAr+6fuWIUFI1gR3+9Uoc2hbvS1tDoKt2/38SgizqWlIPZNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFGs+r9A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kubik.pl;
+	spf=pass smtp.mailfrom=kubik.pl;
+	arc=none smtp.remote-ip=213.239.133.37
+Received: from mail-e842.seohost-mail.eu (mail-e842.seohost-mail.eu [213.239.133.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BE4606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:34:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFGs+r9A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE0D1F00896;
-	Mon, 30 Nov 2026 19:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796067275;
-	bh=Jj3IbrKLY1teEJF41KErspMy9v06Lmphx47EvnLjZtA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BFGs+r9A/CRuWef/3O+RF4X2PhIAHLGFb0e08Q2hO7geykgElioWRG5eydU89yyeu
-	 0CLWg+VVLrxBFFqMXvi113j7M/r/5bg94gF5Cy0xDotdZFQlB9FVFaT1wA0tFaexIZ
-	 jAM6ttd7ncCPF3j4ALZePfMBkrrrWDTxAAFtyMC7ErGZRdRJvTpQDLroNx1pwHe66n
-	 CIAMlKUSuT9On0hSOyZtl7cKP+B6sr/xjypIHGxC5qmrY8E4o2gr4zkMWKwlxevzqU
-	 vdUwtQV1IdtC5ilEItDi2sVOgxUE4Kz152Enq9sXB3DLjxXVoXQ6j+veQ+G38g7VuJ
-	 74SPw8ir+A1mQ==
-Date: Mon, 30 Nov 2026 12:34:33 -0700
-From: Keith Busch <kbusch@kernel.org>
-To: Erwan Velu <erwanaliasr1@gmail.com>
-Cc: Erwan Velu <e.velu@criteo.com>, linux-nvme@lists.infradead.org,
-	axboe@kernel.dk, hch@lst.de, sagi@grimberg.me,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nvme: honor the volatile write cache enable state
-Message-ID: <aw3PyddKScCmV-Tv@kbusch-mbp>
-References: <CAL2Jzuz1qFwLSA=iivp5qLCTL6-4rvKmvFzJbOQzjPu6j_7Y2A@mail.gmail.com>
- <atJeazM_rJ0uj3vt@kbusch-mbp>
- <CAL2Jzux8v6zCxfcdd=MY5n0zQMVSa-_8Lki9z-fz7bFShNf7vw@mail.gmail.com>
- <atJk_2FmzjUZYO_Z@kbusch-mbp>
- <f665dc3e-fc5c-4352-8e41-a46b7ae97946@criteo.com>
- <CAL2JzuwuZp0gg1D7wSn7cdgpnhotnuLP6YpPd-SrdVyqhkeiJw@mail.gmail.com>
- <atqZmctbU0siYmVX@kbusch-mbp>
- <7fec6534-9e57-4041-8699-72c5950c7e2a@criteo.com>
- <auId5RuBhMFGirJ1@kbusch-mbp>
- <CAL2JzuzOWqTmNbvk_0NLNPBrTHVN51tXeZX=ktPKLbBbyPrgLg@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8465606A325;
+	Mon, 30 Nov 2026 19:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8465606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
+Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=[192.168.8.166])
+	by h84.seohost.pl with esmtpa (Exim 4.99.5)
+	(envelope-from <piotr@kubik.pl>)
+	id 1xY79P-0000000D57T-11x8;
+	Mon, 30 Nov 2026 20:34:59 +0100
+Message-ID: <76f74f5f-11c5-4a25-839e-f3c5f0273c68@kubik.pl>
+Date: Mon, 30 Nov 2026 20:34:39 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,53 +46,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAL2JzuzOWqTmNbvk_0NLNPBrTHVN51tXeZX=ktPKLbBbyPrgLg@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] USB: cdc-acm: restore the line coding after a
+ reset-resume
+To: Oliver Neukum <oneukum@suse.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Francesco Lavra <francescolavra@interfree.it>, stable@vger.kernel.org
+References: <20261120171809.1494779-1-piotr@kubik.pl>
+ <51674f53-673c-4115-af66-c0fae252fcd3@suse.com>
+Content-Language: en-US
+From: Piotr Kubik <piotr@kubik.pl>
+In-Reply-To: <51674f53-673c-4115-af66-c0fae252fcd3@suse.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Authenticated-Id: piotr@kubik.pl
 
-On Mon, Nov 30, 2026 at 06:10:14PM +0100, Erwan Velu wrote:
-> [...]
-> > There's just a gap with the multipath head: if you start up with WCE
-> > cleared, then turn it on, the head isn't updated to indicate flush
-> > limits. Let's get that fixed, then I'll queue this up.
-> Hi Keith,
-> 
-> Back to this, I'll work on a v2.
-> 
-> Before I do, I want to be sure I fix the right gap. With a single
-> controller, my understanding is that the head does pick up the change:
-> the Set Features triggers a rescan that we wait for, nvme_update_ns_info()
-> commits BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA on the path, then stacks it
-> on the head with queue_limits_stack_bdev(), and blk_stack_limits()
-> inherits both flags through BLK_FEAT_INHERIT_MASK.
-> 
-> The gap I can see is with several controllers in the subsystem: the
-> Set Features only refreshes the controller it was sent to. The other
-> controllers keep WCE cleared, so their paths stay write-through. The head
-> is write-back, but a flush or FUA write routed through one of those
-> paths has REQ_PREFLUSH/REQ_FUA stripped by submit_bio_noacct(), so it
-> never reaches the device.
-> 
-> There is also the opposite direction: since stacking only ORs the
-> inherited features, once the head is write-back it stays write-back
-> after WCE is cleared. It is harmless for data integrity, but the head
-> keeps reporting a write-back cache.
-> 
-> Is the multi-controller case what you had in mind? If so, for v2 I plan
-> to refresh the WCE state and rescan every controller of the subsystem
-> after a successful Set Features, waiting for the rescans when the cache
-> gets enabled. Should I also recompute the head write cache features from
-> all the paths, so that clearing WCE is reflected on the head as well?
+On 11/23/26 11:23, Oliver Neukum wrote:
+> On 20.11.26 18:18, Piotr Kubik wrote:
+>> +=C2=A0=C2=A0=C2=A0 if (last)
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 __acm_ctrl_msg(acm, USB_CD=
+C_REQ_SET_LINE_CODING, 0,
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 &acm->line, sizeof(acm->line));
+>
+> Thank you, I was a bit premature unfortunately. Could you use
+> the acm_set_line() macro, so that the driver stays consistent
+> in that regard?=20
 
-You're right about the single controller case for the off->on transtion,
-I was mistaken there. The on->off transition will show the wrong thing
-on the head, but I think that's mostly harmless.
+Hi Oliver,
 
-Your multi-controller question turned up an existing problem when WCE is
-turned on: the spec says a Flush only covers commands completed by the
-controller it's sent to, but multipath sends it down only one path.
-Writes completed through another controller path aren't necessarily made
-durable.
+acm_set_line() goes through acm_ctrl_msg(), which takes an autopm
+reference. reset_resume also runs in a runtime resume: for a device
+with USB_QUIRK_RESET_RESUME, and when finish_port_resume() retries a
+failed resume as a reset-resume. There, usb_autopm_get_interface()
+waits for the resume that called acm_reset_resume(), and it never
+returns.
 
-So sorry again, I think I really do have something to fix up ahead of
-your patch.
+I tested this in the same QEMU setup with the CH344, with
+usbcore.quirks=3D1a86:55d5:b. The ports are closed, the device
+autosuspends, and an open of the tty resumes it. With acm_set_line()
+in place of __acm_ctrl_msg(), the open stays in D state, and the
+runtime status of the device stays "resuming". SysRq-w shows:
+
+=C2=A0rpm_resume
+=C2=A0rpm_resume
+=C2=A0__pm_runtime_resume
+=C2=A0usb_autopm_get_interface
+=C2=A0acm_ctrl_msg
+=C2=A0acm_reset_resume
+=C2=A0usb_resume_interface
+=C2=A0usb_resume_both
+=C2=A0__rpm_callback
+=C2=A0rpm_callback
+=C2=A0rpm_resume
+=C2=A0rpm_resume
+=C2=A0__pm_runtime_resume
+=C2=A0usb_autopm_get_interface
+=C2=A0acm_port_activate
+=C2=A0tty_port_open
+=C2=A0tty_open
+
+With v2 the same open returns. After a system suspend with a power cut
+of the adapter, acm_set_line() works, because no runtime resume is
+involved there.
+
+To keep the driver consistent, I can add a macro next to
+acm_set_line(), something like:
+
+#define __acm_set_line(acm, line) \
+=C2=A0 =C2=A0 __acm_ctrl_msg(acm, USB_CDC_REQ_SET_LINE_CODING, 0, line, s=
+izeof *(line))
+
+and use it in acm_reset_resume(). Is that fine with you?
+
+Regards,
+/Piotr
+
+
+
