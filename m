@@ -1,107 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.100
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796056833;
-	b=zi7lBQKMw81VDVtDlj1ujY+b2oY/+2aD4fqrGPg6Rb7d3Kf0GpzBHv7PlFaj16uAh0VM
-	 k1yS/6clHiv7cKS4B8vHxhVdO8IEGDBEBH3XUaAbbpCimW/uZHmb7Og2FunRzlgpXdU/E
-	 I7JZUSwqQONR2f6XlvJ2TdkJpbOKAFTd16uIL0M4rrb5uc4MF1I63zehvtjDwxM1VZMGC
-	 3Sxb/x5GXsqfm5kJg6mIK6Fgisp4p3kV+hz9Bc5Nldx9zmI8UtcoW0Y8WOuFBgtXNaayR
-	 JG2SPb8LbDIjolM88kQ/UW3xRgnab9ZjwhQh+gF6o/+UUUzTVWr/4xm3CdA+eKPTl6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056833;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZagO5eMrFUCY2lm1xB/8e12PSS8NDe1hWt9tud/Pwpc=;
-	b=SQOfG6JKVaau6wMuVg+RDwPPSKQbMkOwXSQ/7Vi8wXz30s2IeWoQ0r76Pt0AxpStNy6N
-	 +c9/d5TB/14v2fynVoqNsLyy+RlkYu+0Ocg/7lLTX2ZGO5NA846Z9IJ5GFS4r/kxKn26y
-	 K8H14cgAVwyZ+8jRw7lWEPod2QtRUXshWDqY2L7jy/6SOfvt6V8pZw9ME1ADUa90rqogN
-	 LRug2eczkkyVqjn4G5D+7cPe4yuMdMUkHqcN933iyNeSCvjbNtbrDSz2oV3YD6UKtXtVA
-	 sBaJneSsOvRv1jGemiKAFiUdA+K8a+WvZXXAXnFXOmUU8eMFFjLAvBMxeX3S5YZa+mw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=aF9F3X0y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.100
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022100.outbound.protection.outlook.com [52.101.101.100])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796056869;
+	b=sNvb4akcHJvX0WCHaAjNHPPqomjw2YxGDApP62lu0Cg1tfWT1TklaHagtvY9zduj5c1f
+	 /jhWMsKh3c/VC4ensL00Gj5fTyMhi/Y7eb2GK2ix7o9VtlaMfCqI95/f5eSLOHinIt7us
+	 PXDnwAKOLDdz+y+NGPysHSS8M0TupYo8LyWMh9Sn5PFgwP2xGqASQ3NXcxgRrgIUDaMiO
+	 3DdhZPVFnlAM8HOh8/IA7bnBHqesOjy5DbLQmp1QE91tSeXGlgHMwjbiGi5AFtdurlcRa
+	 +ZwOLSiWLpoOM6RkGA/EDS+ugv0aEVN3ud0aitPcfD4mTnYAzzhYzUQbnmhcnHu4LMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056869;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
+	b=auaVLF0abdhYwViPbY7vHzoBStJWcj9vbWhagGE1R1rbSvtDkZigcrBd497/YwwlfbAR
+	 FHwZZhKVxPnLW77rxwjiiM0MSD3KjAMy286MXPDgmGAxCJY+Bk/O6CjVdGbGiB5LHGiFZ
+	 s9+gsnWyuGBD4tmEbmMRcCDyFFehzO+64ztdiOSotx0IvHobVJNHvDSihzqWC951CxTg9
+	 h/hAcOcejpRu6GTQVfufRxJ/gfLbH1O5X2+gBjf0fQ26/3idX49n1jL56fgpzHi3U999Q
+	 PIouHELfd8rOSR5NjR9n+8pZRBPkuFf63ST6B8awQhO7QSLrfkFWS0T+Ov0LiqIUxDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C01E606A31C;
-	Mon, 30 Nov 2026 16:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C01E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23E3606A31C;
+	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=aF9F3X0y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Gm/nxWXcwIOB6C5qvixCh6OrgAbyJHv34iAfUbTJ3qdTIJnBlRdPRimwMlu5rDtwF1JbjTaf67S/eM5GxBun5oDC5SUgv9szmrT6+q+3j1U0s3WPs4n/JPJNfOd+3gAOosiFJ5XjWPqr4YWhyUZjei23yWn3fySstLCd9Dny2iIGkCpIL6A9odr/O4z2R0qULybyDgO7A7WYUafkeDDnA8K+xHVbwbpolRgo+B2+E3i1WmnG9wABVbCan2v9ItewXVkiqJTxv4FD6ceE76adTbenNfKYj9VCf4knRVW5xTxHFN5VftrMzy3M1bY2ZIijIYZDdw9cKaz02j9Tr+iqnQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZagO5eMrFUCY2lm1xB/8e12PSS8NDe1hWt9tud/Pwpc=;
- b=AJXBArfnrKrAnge2HpD8+o3J+/vYN8klsBhhgefhu+mAzR8mT54ZbZ70Li+Pqx/v2Q1VwzNC5dBj+oXTY0KFBNfJ9iJ19T3+PlAiW9WiXog11Q36uRVto0ZOn4JkY8qQCOA+8AASuqrKsRPbmwKR3tJoEKAYP4tRcgwYxxkdDAaYqW+9Ghjf595n5YTv7SvkZFWh+kYNvDKNye+THs2h8ezKYPaR4WmAna/IV/RorC3NJWE/6FY49/C8Xt1Cx0tGv65S/cMo5mHUozkJ4hETLRSHnS0zm/vHQ4tcOXlktClatbT9LzeOzn4VtbHSSzwY1Rr8gMoGTVyM0e00g/yA8w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZagO5eMrFUCY2lm1xB/8e12PSS8NDe1hWt9tud/Pwpc=;
- b=aF9F3X0ygeCIGWnLNln3ylaGFH0XCJctjlhlSIPk9zEQ3b/2mCZKnzT3S1oRoL2IukM6ZuwRKV0+UtTQC1HK+TGG6DzNo8Q+aY5Ve5Q1N0QcaTFERaahGUljMvglv49t032OvbuQnt8TU/0oTGl48j9Fa5IBG86FiaUh7Cttw4o=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO0P265MB2652.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:14c::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 16:40:28 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 16:40:26 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 16:40:16 +0000
-Message-Id: <DN8P072XLL9K.1CC7EEJZSBI34@garyguo.net>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
- "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v2 2/3] rust: pci: return a bitfield type for dev_id
-From: "Gary Guo" <gary@garyguo.net>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Yury Norov"
- <yury.norov@gmail.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Bjorn Helgaas"
- <bhelgaas@google.com>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, "Alistair Popple" <apopple@nvidia.com>
-X-Mailer: aerc 0.22.0
-References: <20261130-nova-gsp-dbd-v2-0-63473d4c2bce@nvidia.com>
- <20261130-nova-gsp-dbd-v2-2-63473d4c2bce@nvidia.com>
-In-Reply-To: <20261130-nova-gsp-dbd-v2-2-63473d4c2bce@nvidia.com>
-X-ClientProxiedBy: DO2P289CA0004.QATP289.PROD.OUTLOOK.COM
- (2603:1096:790:6::10) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD6A1F00896;
+	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796056869;
+	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MGi4r1R3HWwQ+gipP3de2O/per2xFFbhCCZklrw55xuEiF7UgcuHCsu150JnNCwwN
+	 yXrYKhz/TA6d1a6PIWGDtvf5ecKXSmFjvd3H4dR4G3fHiI9icLtdcHw5+umJCxvyxz
+	 cc4qTALYvddLnvPw4FDhYy1D0S6vsIOXKA9jwBi1xfkzV8wFJgttHiUnQNND3D36zj
+	 b/W4ENUFtlFBR8RfYKIoAhyrMHFsU6+x76SLrJIninBfFmYChQcriL/FFYN50ul+5W
+	 KEFSzuR+Bw9yjQ+jKR8N1txNEd5vsV0By8RTj6OuTflym6FxConpuqN5GjzhUAxCXk
+	 TaLVZGCodLxsw==
+Date: Mon, 30 Nov 2026 10:41:06 -0600
+From: Rob Herring <robh@kernel.org>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org,
+	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+	Jose Abreu <Jose.Abreu@synopsys.com>,
+	Nelson Costa <Nelson.Costa@synopsys.com>
+Subject: Re: [PATCH v2 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI
+ v2.02a controller binding
+Message-ID: <20261130164106.GA872464-robh@kernel.org>
+References: <cover.1795683279.git.prakriti@synopsys.com>
+ <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,87 +64,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB2652:EE_
-X-MS-Office365-Filtering-Correlation-Id: 07693607-dd50-4850-aa6e-08df4f00a32d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|7416014|376014|921020|10067099003|56012099006|261102123227099003|261021121427099003|261021123027099003|261009223027099003|18002099003|22082099003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	SH7K3IiXX8bKhctX1hKHxK5Bk5rtE4Y5BoL93m6F2ObK55Lst7DyZr4mXD3Sa8UsiyIGkH073w7OEACgla1QVgj0yOBuTSroGBPRE0FOiDfJVCKT5Wn/jFVKdRo1tgQxf/JRPQGxJd62YidvW6pxx2XWKSDTILKuTdvS0SP353NEDfNr34DPAEk4Orv6qnoO6Slbyy9aNdyX7BmNM7ubYgGgQATpbQcE0QjTkGBi99VP1gJH5MR+7T5AnfOZR3yXUKJ64SSs0muL2Imu/04o45xwW2UmqqpepbvMUSVy77C/GnFuLNBSzUFAla0jhJl4br2WgPYvyr6GdnYiLl2KKTLVZAW1dW9QcxXm+FCH0sfsAcF6CcXanv+pXOsfZcZKRjJoc7mZLPkgK6i1LuMu3prFnIwBGiBAURhnS7slgbcvih+mR2+tOlE/K9hyWLAdxNggkz35JKhIKJ0JuYiws0UWDCneNYxeZceIJ2KnMYl/SLiUxcNJEJXsV2YBIrtIhmQtHIaP/jyirhUcG2u1mtFyBFUygyGN/2VC9V3vzpiz+KkYbZzwTDJULDWkPhaShEbN31AE9el/Sn13l5xldD+Z9it9zb3TzilxmrXacS5nytH5PYI5rrg5cSghcBzyveTcGfYYa39fVb7j0pxXn8Wsq2eX98axff5FZ9WlXA/V/r9KpyraysRQ5QzXeeQThsxF12tO/iaPlG7SKIX3HA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(7416014)(376014)(921020)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UVFkV0RNNkRlYmtic1N0cmJ3bG4waElWZzFlaW55YWl2RlhYM3Vtem00N1M4?=
- =?utf-8?B?UTZuK3AxK05iMjRtWkVyOU9JemZnaEdUWWFXb1gzK0JWSUpNdlFVbWtBcFcy?=
- =?utf-8?B?QWVmQUlBYStKZnNIS1FLVWlRek5wNjdlTDFoeVR4M2lENE93VFRFUlJqaGNx?=
- =?utf-8?B?a0VjeTVjZjJ4YlNjNStFRGY2UVlwS3ZrMzZSeFdsVVVjdDlYWE5zYWRJR2Uv?=
- =?utf-8?B?UlpyQjVHSjFjVTF4emxUa29DN0t3VHpCSEo1bzhadUNrdzlrLzFndUJJQzhj?=
- =?utf-8?B?T29HWFl2OUpLdzFHVUpwOE5RRTFEd2dsSzRqOTZkMWhQRHFyUGFaL2RkOVo2?=
- =?utf-8?B?OFNjSXZ4aTN3SzB2YTBPamcrdlRvSXg1Z3JCRis3bWFJTGNWcU1XdFVUZ1VX?=
- =?utf-8?B?N0F5UFYyd3RFYzYxTktiOXIzUnNWaWdzTEtFaVJQREhaMXpiaFF6R3V6MXl5?=
- =?utf-8?B?cVAyMUZmWEtrUUtxVVNWK2hXVXNaNnhJQ3ZUMWVhemNyWXQ2KzJCZThsNlB2?=
- =?utf-8?B?RHVDQ1JYQXVuQ3B5Rm52UVJYRWNSN293b0t6bTdTSlJGWlRDMElOZXBTM2VC?=
- =?utf-8?B?cFJGckV0WFlleU9UdkhzNnIvK3dmd1RrSjJCaExoMVVTRHE2d0xuOWtHVVlI?=
- =?utf-8?B?UklUbUdGb0JKRFJTS2xhT082bElRMnE3MjRiRm5jSk14aExzSFBScTAyaDIr?=
- =?utf-8?B?enRxUjBrbE1kajZ6RHkxVDVRTTIzdmc0SHpmSFlRVGsrV0ZOWUx2OHBlbGp3?=
- =?utf-8?B?NnNVSFV0dFloWkcvbCtIdnV1Vm96blhPVjJZT011Q3ZkMElRcXZBbldnRWNn?=
- =?utf-8?B?OUtxWkQyMzdiazRmZlhSVXE0S0l6T1ZMdFZLU3Y0NU82dSs2Z1B4eUpnZ0Yx?=
- =?utf-8?B?UXlkUnNTWEVQMkhRZTVBZDNuRkllSG1iTzVnZlZkV0tPMUVkbi9KRTBRNkty?=
- =?utf-8?B?M1BGSG16clJuMVNXSFVJaDM3Mmdsb0o0c2F4MDIrMFhBdVN1ak1VZUNzczJt?=
- =?utf-8?B?VGFxTFpZS0RYQmVZUUhBR1pQTGdEVTRqbGhoamY4T2dDZ0IyUDZYUUVsOU5P?=
- =?utf-8?B?ZkRrUDd2bDdtcVBSY0VGQ0ZoK2hMa1o1RHluKzlUZmpFZlNrZkxXYVF3eDIv?=
- =?utf-8?B?cVQ3SllvYTBVcWpLcWtwREluRzZNU0M0c3RBaDNyS0o2NkxmRUN5blo4d0tT?=
- =?utf-8?B?bkt5YUVqeUJxakw5LythME5RaWQwRzd4ZXphd05ibVU4WVkrcE41RWpNNjlq?=
- =?utf-8?B?WlRzZHRoRFBVYjllT3dtVlhyKzM0UmR4S3JyQStwZVQ5N2c3akxEeGZINDVD?=
- =?utf-8?B?dGdDQ1pDV1pUN0FPeld3cEtHT281aURBTUVJcTFyMHRPK0cvV1RUWjZETDlT?=
- =?utf-8?B?V3FtVnMzWElNNHlLUW9nNWkyYXRVcW9kUXgwMVpoMDdqMjNubjRVZE5pKzEv?=
- =?utf-8?B?R2FVd3d5OGZlZFNjTE9kVnJ3R3h3M0dnbnRyRzZ5WUFObVNGTUVYL2xLZ01U?=
- =?utf-8?B?NTV5NHZIT0luWjgzZEIyQWFycGZoN2FvNHRhTnJ6RmV0cmVWSVpjWXFkU1VH?=
- =?utf-8?B?NmJOOGxlUlRRbGxKRWhreXJVQXBhNzc3SDBYZTY2ZmVnbGhEQ0w2cmxwcW9U?=
- =?utf-8?B?RFFWZFhtSXdHVFFGdTA1VDk5TmMvN0pTbTJ0N2ZEKzlRY0dNaUM1NzFZNXZY?=
- =?utf-8?B?SDJLcHRENlgvaDVtS3VyZ1JMbGFlUDF2U29ranBOdFRvYTlqdUFuR1VHNkU2?=
- =?utf-8?B?a0daOHlPZTlBN21Fei9xVWN6V0orYzFTR3lGRWk1QjUzRnowMlV5dUk2RmJw?=
- =?utf-8?B?bEVtZGx6Rnd5Z1gxNWo1cEFmakdMZkVRVFB1d3dFRm9QRWQyRm95R3pRZzkw?=
- =?utf-8?B?bDBTNGpxbUVzd2F5REJLMkpyc3ZkaWRHaWd0V3RHYWU4THQ0YXpjZmw2aldS?=
- =?utf-8?B?TGZwaHJUN1Z0c0U1dUNLc1lpbW1tYVNFKzBOKy9lM0VkQWNveGFrVS9uTEpw?=
- =?utf-8?B?RlNwVkFzVTlMbnB5UExVaDRBT2UrbXVNOWJEUnUwcTdxMnRDdTljU1dIZTBL?=
- =?utf-8?B?TU5Sb1NZRnRBMFp6ak5OdU41OUpvNlM5LysvbGNwcWF3MVNBWFNHNkQ0R2tV?=
- =?utf-8?B?T1FaSWlKbWlwNGo0QlBoU1JYczI4cVRtWFBMYzJQVEw2UHkwRklRRFFGWTB4?=
- =?utf-8?B?QTB0Z0lPVzNQR25pblRSM2wvcy9zT3I5YTJOY21PK2tqYmxydzNIM1FJbEZI?=
- =?utf-8?B?NHpTVjNlbzZRdDNQT3lGVzhwYWE5UjYvbjd1S0lrZDlycXhZNUJLUDdDbXVV?=
- =?utf-8?B?Nm5ZVnhqVE51SDlrcjh0S3hjWWUyZzRHcEVPZGRROEhWbnIrRkh6QT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07693607-dd50-4850-aa6e-08df4f00a32d
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:40:26.8223
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jKc6/yIpFqCgOZwilDvDi7BXuKOJBU4d+10rVo/ti/OTeJahGiw3hBJoIkdZQ8167hi9duGk+2D0sn46Rwvjkg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB2652
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
 
-On Mon Nov 30, 2026 at 1:59 PM GMT, Alexandre Courbot wrote:
-> The return type of `dev_id` has a well-defined bit layout encoding
-> the bus, device and function IDs of the PCI device. Add a `Bdf` bitfield
-> defining that layout and make `dev_id` return it so users can benefit
-> from it and are not tempted to define their own BDF type.
->=20
-> Also update the current two users of `dev_id`.
->=20
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> Acked-by: Danilo Krummrich <dakr@kernel.org>
-
-Reviewed-by: Gary Guo <gary@garyguo.net>
-
+On Mon, Nov 30, 2026 at 08:09:35AM +0530, Prakriti Sharma wrote:
+> From: Siddhant Kumar <sidkumar@synopsys.com>
+> 
+> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
+> (DWC_ssi v2.02a) SPI controller to enable support for this hardware.
+> Describe the MMIO register region, the optional XIP memory-mapped region,
+> interrupt topology, and properties for XIP, continuous read, and prefetch
+> modes to guide SoC integrators and driver authors in describing hardware
+> properly in Device Tree.
+> 
+> This binding is required to support systems integrating the DWC SSI v2.02a
+> controller, which features per-chip-select register banks and advanced SPI
+> modes.
+> 
+> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
 > ---
->  drivers/gpu/nova-core/gsp/fw/commands.rs |  2 +-
->  rust/kernel/pci.rs                       | 34 ++++++++++++++++++++++++++=
-++++--
->  samples/rust/rust_driver_sriov/pf.rs     |  2 +-
->  3 files changed, 34 insertions(+), 4 deletions(-)
+>  .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 191 ++++++++++++++++++
+>  MAINTAINERS                                   |   7 +
+>  2 files changed, 198 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> new file mode 100644
+> index 000000000000..7294c9b2694b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> @@ -0,0 +1,191 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Synopsys DesignWare SSI Gen2 SPI Controller
+> +
+> +maintainers:
+> +  - Siddhant Kumar <sidkumar@synopsys.com>
+> +  - Prakriti Sharma <prakriti@synopsys.com>
+> +
+> +description: |
 
+No need for '|' here.
+
+> +  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
+> +  controller featuring per-chip-select register banks, dedicated CS control,
+> +  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
+> +
+> +properties:
+> +  compatible:
+> +    const: snps,dwc-ssi-2.02a
+
+Is that the only version of the IP?
+
+We generally don't allow only a IP compatible because there are 
+typically SoC specific quirks. If there's no SoC (or some FPGA 
+validation platform?) yet, you can do something like:
+
+compatible:
+  items:
+    - not: {}
+    - const: snps,dwc-ssi-2.02a
+
+> +
+> +  reg:
+> +    minItems: 1
+> +    items:
+> +      - description: SSI controller register space
+> +      - description: XIP memory-mapped window for direct flash access
+> +
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: ssi_base
+> +      - const: xip_mem
+> +
+> +  interrupts:
+> +    description: |
+
+Don't need '|'.
+
+> +      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside a
+> +      combined ssi_intr. SoC integrators may route either the combined line,
+> +      the individual lines, or any subset. Provide either a single combined
+> +      IRQ, or one entry per declared name in interrupt-names (matching order).
+> +    minItems: 1
+> +    maxItems: 4
+> +
+> +  interrupt-names:
+> +    description: |
+> +      Optional. Naming for each physical IRQ line when the SoC breaks the
+> +      controller's interrupt output into multiple wires. Each name is gated
+> +      by its corresponding ISR bit in the controller:
+> +        "rxf"  - RX FIFO threshold  (SSI_RXF_INTR, ISR.RXFI)
+> +        "txe"  - TX FIFO threshold  (SSI_TXE_INTR, ISR.TXEI)
+> +        "txaf" - TX FIFO almost full (ssi_txaf_intr, ISR.TXAFI)
+> +        "wsf"  - Write status fail   (spi_wr_status_fail_intr, ISR.SPIWSFI)
+> +      Omit this property if the SoC combines all sources onto one wire.
+> +    minItems: 1
+> +    maxItems: 4
+> +    items:
+> +      enum: [rxf, txe, txaf, wsf]
+
+I would assume it's either 1 combined or all 4 interrupts, so define the 
+order.
+
+items:
+  - const: rxf
+  - const: txe
+  - const: txaf
+  - const: wsf
+
+And drop minItems/maxItems.
+
+> +
+> +  clocks:
+> +    minItems: 1
+> +    items:
+> +      - description: SSI controller reference clock
+> +      - description: APB interface clock
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    items:
+> +      - const: ssi_clk
+> +      - const: pclk
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  num-cs:
+> +    minimum: 1
+> +    maximum: 4
+> +    description:
+> +      Number of chip selects supported by the controller.
+> +
+> +  dmas:
+> +    items:
+> +      - description: TX DMA Channel
+> +      - description: RX DMA Channel
+> +
+> +  dma-names:
+> +    items:
+> +      - const: tx
+> +      - const: rx
+> +
+> +  rx-sample-delay-ns:
+> +    default: 0
+> +    description: |
+> +      Default value of the rx-sample-delay-ns property.
+> +      This value will be used if the property is not explicitly defined
+> +      for a SPI slave device.
+> +
+> +      SPI Rx sample delay offset, unit is nanoseconds.
+> +      The delay from the default sample time before the actual sample of the
+> +      rxd input signal occurs. The "rx_sample_delay" is an optional feature
+> +      of the designware controller, and the upper limit is also subject to
+> +      controller configuration.
+
+Drop. If this is needed, then it goes in the child nodes.
+
+> +
+> +  snps,xip-enabled:
+> +    type: boolean
+> +    description: |
+> +      Enable the controller XIP engine for memory-mapped flash access through
+> +      the second reg window (xip_mem). Requires that window to be described.
+
+This should be dropped. OS policy as sashiko points out. And you can 
+determine XIP capable by presence of the 2nd reg entry.
+
+> +
+> +  snps,xip-continuous-mode:
+> +    type: boolean
+> +    description: |
+> +      Set XIP_CTRL continuous-transfer mode so the controller omits the
+> +      command byte on subsequent sequential reads while CS stays asserted.
+> +      The attached flash must support continuous read (for example Fast Read
+> +      Quad I/O with mode bits). Requires snps,xip-enabled.
+
+That's a property of the flash, not the controller.
+
+> +
+> +  snps,xip-prefetch-mode:
+> +    type: boolean
+> +    description: |
+> +      Set XIP_CTRL hardware prefetch so the controller may fetch the next
+> +      line after a completed XIP access. Requires snps,xip-enabled.
+
+Why would you not want this always?
+
+> +
+> +patternProperties:
+> +  "^.*@[0-9a-f]+$":
+> +    type: object
+> +    $ref: spi-peripheral-props.yaml
+
+This is not how this schema is used. Drop.
+
+> +    additionalProperties: true
+> +
+> +    properties:
+> +      reg:
+> +        minimum: 0
+> +        maximum: 3
+> +
+> +      rx-sample-delay-ns:
+> +        description:
+> +          Per-device Rx sample delay override, in nanoseconds.
+
+This property is already supported in spi-peripheral-props.yaml, so no 
+need to define it again here.
+
+Rob
