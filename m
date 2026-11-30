@@ -1,75 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045150;
-	b=r5o8Oai/KrJIabsL44h92kYLpVTAnvMhrHZOGblMz3mCW1uoJYEbsiiXZzaaZSrvfHTr
-	 cJWHDib9R8HuEvFM8y3ApMf8cS+uuN+6JWWo3PF8s3/Z4IWWCWEi2cRHDO9N3cdZLelTX
-	 yTlp+nq+vWsry4Uy+fhZAI3XiokrHQcQI1kAcTlARILWvy4LHlA2yx9AtlEtjAg/f8A4x
-	 mwMbO+mrkvRYspdVHz4GpDtJAhRH6bv44OSvubM6rQluEWXaBiuF6v+lg4Om13tWEtIo+
-	 YzTRfU77iOMoQBVK433CgJLw/a+U27XCAlPu7EXpKNu1qngOzMZO7EkLwvZ04qBnnwg==
+	t=1796045155;
+	b=lk76Vd7h2Jo87CPdxgQD++t9IA6KVVDeTf6JqTcaIs+xBQvLyIuKGSNoblmkT+J13kRQ
+	 9TolqyMOALvE4dUlPNusFYneSO1F55ClNs5HrOt2J2Ad8cJtZzTJ2f/ge4rQwokb8vYVh
+	 UKrX2ucWVZ23O1OIAaxsDGV8jwFneGiY2t7y2uiMq4VkhBQTHidaeZ/Yczm3Gmf96HEb2
+	 o2pAd/22bdinLpbdMDALeNfyuvARm2dNBa1KYZEsYYFxdAtVlJ8q8KBZz4++sd/AlqE1c
+	 MLgr5Jnc44pFpyGiFEL3mLwoY7YoF52+6WrEFABWHem7Vdc+yp/FA4XVz3qfSrsNdQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045150;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=Nh0oaPWCRJwQZr/2LgtnkzOguxpJkaaS51LB2v0G+04=;
-	b=p4mvsLB76+AKJEtOotu8xiuw8dRDMPLonlt2M/9cMuRt/emb7mX9VGiFZbTX8f93XZUa
-	 2HAPAFYtR+N+AAVuPhqKYzS/Mai0tzSNXM+Y7KT1m7DPWFazboEnJ2rh4EbS77v2R2IJU
-	 904AIKtkLx+hPuAZ08LIvB5grZswQCbqJkMyCWZnbvEt0MT/jiFpiaRMxImYCLozlwfOC
-	 AMaNvSB0du4s4UKyI0b+LReufAzbBwHnyWMLGtdfFE6P27TbYjpya670JCOLH+Qs5EnWx
-	 ohMdTfVyO59JSIWiEulkUkr5BzTqnQ7bWFm+sUvMGT7U33no9oJgvwRFfYtoXajdnsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045155;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pxBu8mantwYmerFO3QKkqqsHyAGFvbjpJVFwwydRdsg=;
+	b=JFqJJKTtVFXXxMLCKYxXwvsynRk2dE1cYzRQ8+a5IpEO3LXYs2Iy/J/7W0XTgkbeoOOO
+	 83vFMEgnx74m/sVvp3B+3Fu4okaA/Sfg/8wZn5eL949uAdVETGDuaU7aAj0Od//9mvVvp
+	 tWUP74B3GVhE9UX4AesiqduaTyKkvfsQIJ1HF5P06oWXmBJ67PCsTe6h4mbYOUFRjaavI
+	 b0ixqcTz84wyPsyKPo95HkKF8hhbkeEFlYBQ63aL9O6MWK7lYeyDWpvj//dJxC7q08XsA
+	 d0N6BZIkpeLMFF2cr/xG1l7v0zRgtqoTX4AlecJtHk5nmEKEJenhLOTTr8ff41RzC6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Xa8yyr0O;
-	arc=none smtp.remote-ip=217.72.192.78
-Received: from mout.web.de (mout.web.de [217.72.192.78])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B4ZMconc;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aFkuQrF7;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A56606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:25:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86A56606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FE4606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75FE4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Xa8yyr0O
-DKIM2-Signature:  i=1; m=1; t=1796045147;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:YFDH1yJ9lXVe+t+/glGN6AHT/l7Y
-   +elYeTWac1eaX/DQTWgXGn9/mt4q/kpTIM/8TYgXCA4aX+ONuflaEtjfLL68mm7EfXURZeJMuAI
-   3hIDRbjUlX87AEGsPn4mB4knZ3rI8fHSAAghH5jrO7kz9ZjZvph8iI3L7hpBGIJHI58zoBIUU0Q
-   h2w8p61HXSV8xu6kYOAdZMnSNPZmVp9q6kKsNzyyQhSH+y+1MtLbllBtum7APfGqTcmIfz2K+Ox
-   PU7Ii4DYLrMF0o7hUb8xLKb4mkq57EuAWwwvrMOqopq1QsOUMC3g6FgCzRieTV4L7BkPeTJLZLH
-   wClM3HHcH8HPeA==;
-Message-Instance:  m=1;
- h=sha256:
-   0QEdp5zIcwGmOWojM+pl0iBqsTyPWnRpkmxTlZ5bsKE=:
-   Nh0oaPWCRJwQZr/2LgtnkzOguxpJkaaS51LB2v0G+04=,
-  sha512:
-   KDmQvfJxM7ZjZ3jUyGyfBokDfPd5rUvppV0P4izgsnrZkdqVBDhYU1E/wT9QrGEoqdi6QVhxk9QFTCpt7TX+Ng==:
-   sFKIsQhvLKRwGCUV8pwPEE5uxRZENb/J2nR8Ev1SGU1VUFUy3FxJNqBxzfBgF/UjQbtQT7XLs36yre9+b1BJdw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796045117; x=1796649917; i=markus.elfring@web.de;
-	bh=Nh0oaPWCRJwQZr/2LgtnkzOguxpJkaaS51LB2v0G+04=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Xa8yyr0OsJLnVZGzRGAJmAWIKs0nfx+EDwUKjsu1ZKCn0cDbg1KXWezfYRJEPGoo
-	 D+db1Gov+9yz0+X53CznKgzARkY61k/wh386FEVuFBLlLCPp5aU1HhpeJNZPS4IW4
-	 5ttM4PzAH3HEk75mpVTzJkxxA2ejNYmhzM7WdiZUC6U3gr9jSL+1J9F20gDVutUz2
-	 Fz5lthGaaszIYD6ZrYlAuvBHUz6ucu2r6MbwL7SSFB4V4F5huw7hWY/ibKU4basT/
-	 iYtleDCw0QPEyl79ToN6nQ3rvsPe4F7w5yk7h3EdCYbt4PV9BEP6pZkJSCwLqrB2h
-	 rqQCZwiGoA8VtWR3HA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1N947J-1ybDPG1fp1-016vo2; Mon, 30
- Nov 2026 14:25:17 +0100
-Message-ID: <f5c0947d-7649-4255-a6d9-77a111feb2de@web.de>
-Date: Mon, 30 Nov 2026 14:25:15 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B4ZMconc;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aFkuQrF7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796045154;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pxBu8mantwYmerFO3QKkqqsHyAGFvbjpJVFwwydRdsg=;
+	b=B4ZMconc17PtOYydet0/s4VpD8S+tLM9kLxB7xJ8eMDB/9QjxacMbn1SP9kwsn6x/w21vX
+	3f1sZtZf62HwPjQ+TATWMqmBTPgUW8Tw1YGg+1rob/sJBZ695UE0Andi0TxNVgh0vUUSJK
+	DgAs+ZOrn1oUG7nqfb7fVv/Ke8IovlU=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-175-9NWm080zMrW0d22870dYUw-1; Mon, 30 Nov 2026 13:25:51 +0000
+X-MC-Unique: 9NWm080zMrW0d22870dYUw-1
+X-Mimecast-MFC-AGG-ID: 9NWm080zMrW0d22870dYUw_1796045150
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48fcb657f32so6209726f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:25:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796045150; x=1796649950; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pxBu8mantwYmerFO3QKkqqsHyAGFvbjpJVFwwydRdsg=;
+        b=aFkuQrF7YvnzRQSwOlw9Yi5EkR4IomWg4m2oSvRFZigLNurWrbtPo0vG9iZystrI6/
+         av1i+4PNHQES5eecvgdlLCu8wiCGRULLSskyaQMA4ZoJsYSQYhDRhUkEpt5o8qnIh2+y
+         ujnl35daEfcFleZahVgI7lhAvjhK/2YmAgFSj+b9R4kzb5ZXTMq6BS24qwc4tsUIR3//
+         m2OJyvnZQ09R8mG0q+GDjGZZMBuSMa1Q3A+p8+Wgl5ppmMNljsm+HBu8Rc69qcTs/8IK
+         YCuXPDptCTuxsx22+UPL/ABW1rOzPKlTPEHHMzFVgwH+umnDMT1ddgUQXc7k5sEz3lUT
+         UnhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045150; x=1796649950;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pxBu8mantwYmerFO3QKkqqsHyAGFvbjpJVFwwydRdsg=;
+        b=CAyAqfo1q6OAqiDeYouPZaD9NFYjxTtc5WDQsdmF/2oTW2suYHwxIkgDCfENWssFra
+         /am2Z0+tmUQlJFvr3SDIGSNX98Ig4ANg34798msZ+VP4L+i4MRLo7GNjDqRtrChhpYkn
+         86RKvpgQ9wjyoQ9EXtQICkCmRA9hH9jj3yJIC3Q62vX4hJg5jzNOSFfuKVQFJSD+AP6S
+         dQAlB6YTQQmRexWCwPBAXF+a9jgva/YdtXI+D6iVuD73avUrtSxrLN33YmPgGM5TEfri
+         5RE1rSIVK2s5ODP/xIq23z/SybfhpmRqm6oANezf8RL8OPObTyUS/6eR67XlXkaHx0Ik
+         JGkw==
+X-Forwarded-Encrypted: i=1; AL+hErEjPcvSRku2LtcAKlYt32rBTml7sF3Aa2uJKUnkh+IXzreop0g4mksHFcLQCx31yeIFPGuuz7V1j4b/uDI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8nw1c8jNS530EHBlNRG1C/ksRDVXHY5PXUPzs9o6iBo/JTI5vU
+	6lvJYUOOc7jf68n+GGDkq7Nmi/eA+5BGSkglqOWbVPehKuMBJ8gnUGLZlPUpYn8jJbN84eIG8wF
+	Uu1IXfAFBV4bKvduj+liW1C4g8GqWyodhcK/JvmKmOt95ii3fHtJtYOywr7Ue/G5yLg==
+X-Gm-Gg: AZFdTZf7mJ86e/TeLLitMG5qSbuHKJHePLstC3d189fyqsZ4HG3GdoUYJCyTifZ1HS3
+	84optIiB6ltdhy9WIrx1L2sSmY2CQa9N7n7kbn+/b6jhd3HKAIT5uegL+OOQ/UKJDIh7qOsQqet
+	bhU7A9W0Bm+03Oumrc5JQpspDKXZiJgecNa3Yp0Q5JyYbdECWTw4LACgBrR6eDLJXKNz9M78p8V
+	Ta3fRtl81cL8YDeSguwLvtjegM+cP95e1M8erM57obzRYPXCD1cB612Wmt7otMVVa2A44m1grSu
+	NCPswQ/kgSnGXaInpe+/X6+IhFHyLRxeoKej9aAvZKtmXOQrwQRx7fdOhxc9ZfI4DHq9XOS8qNY
+	wl5PJEg1E1eRAAgY2KQ2FAwRBv/iB/bjZgsUnPmEIW4DCfFBjOpnwPKa86zSxlXOM7RPrY19v4w
+	xoWRVe93qKbiE9EHO9ZpyK
+X-Received: by 2002:a05:600c:6298:b0:4bb:6375:aa41 with SMTP id 5b1f17b1804b1-4bb88934652mr654159775e9.27.1796045150245;
+        Mon, 30 Nov 2026 05:25:50 -0800 (PST)
+X-Received: by 2002:a05:600c:6298:b0:4bb:6375:aa41 with SMTP id 5b1f17b1804b1-4bb88934652mr654159215e9.27.1796045149780;
+        Mon, 30 Nov 2026 05:25:49 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9? ([2a01:e0a:11aa:87f0:ea69:b2b0:2dae:5ef9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm65197185f8f.2.2026.11.30.05.25.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 05:25:49 -0800 (PST)
+Message-ID: <30d29eb2-310c-42e8-a3aa-302b878b093f@redhat.com>
+Date: Mon, 30 Nov 2026 14:25:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,143 +112,160 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Julia Lawall <julia.lawall@inria.fr>, cocci@inria.fr
-Cc: kernel-janitors@vger.kernel.org, linux-kernel@vger.kernel.org,
- tools@kernel.org
-References: <3241c2f-7d9-f7e-d2f5-1e7980340c4@inria.fr>
-Subject: Re: [cocci] [RFC] Detecting unchecked return values (with SmPL)?
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <3241c2f-7d9-f7e-d2f5-1e7980340c4@inria.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:wUcd996VSNKjNd7L2rVpJEAurl4WSbcxLePngRbcMGHr37+DYwt
- wrtfYXawPLB+HbBd08fHCEvDab9ar5a0Sv29A58h3xhZyVxa3dhL0lyFsIeK8RgXd49Seib
- MYvKjJmF82NB1EOtfOKCfNI1y70uLPBcEZNLwKMzZVKOb7wI0cJVCssaooQ/YetaSXyXR4D
- +u9SaxhV5E/X761KnKCGw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:d82QRTmBw8I=;PWiphgIbwI2HbdyNwTAK1udOfna
- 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
- kMePjEojHBDtfmeQWA==
+Subject: Re: [PATCH] drm/log: Add an automatic integer scaling
+To: Thomas Zimmermann <tzimmermann@suse.de>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261124224408.728354-1-jfalempe@redhat.com>
+ <0b2ba699-e686-46cf-a392-220946452963@suse.de>
+Content-Language: en-US, fr
+From: Jocelyn Falempe <jfalempe@redhat.com>
+In-Reply-To: <0b2ba699-e686-46cf-a392-220946452963@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> > Macro and function calls for which a return value is not assigned to a=
- variable
-> > can be found also by a script (like the following) for the semantic pa=
-tch language.
-> >
-> > @display@
-> > identifier i;
-> > statement s;
-> > @@
-> > (
-> > *i(...);
-> > &s
->=20
-> &s seems totally unnecessary.
+On 11/26/26 10:56, Thomas Zimmermann wrote:
+> 
+> 
+> Am 24.11.26 um 23:42 schrieb Jocelyn Falempe:
+>> On HiDPI screen, the default font might be too small, so if no
+>> scaling is specified, try to upscale reasonably.
+>> The auto scaling is computed for each display.
+>>
+>> Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
+> 
+> Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+> 
+> I think this change could be merged, but please see my thoughts on 
+> picking the optimal sizes.
 
-Can the code for the SmPL asterisk alone represent also a source code sear=
-ch
-for a call where a variable assignment would be attempted?
+Thanks, I think that's close to what is implemented (scaling is the same 
+for x and y).
+I just pushed it to drm-misc-next. I fixed a checkpatch warning, that 
+scale is static and doesn't need to be explicitly set to 0.
 
-Or:
-Do you expect to specify the variable assignment exclusion in any other wa=
-ys?
+Best regards,
 
-Regards,
-Markus
+-- 
+
+Jocelyn
+
+> 
+> 
+>> ---
+>>   drivers/gpu/drm/clients/drm_log.c | 36 ++++++++++++++++++++-----------
+>>   1 file changed, 24 insertions(+), 12 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/clients/drm_log.c b/drivers/gpu/drm/ 
+>> clients/drm_log.c
+>> index 4654091fe11a..7a0db2690b55 100644
+>> --- a/drivers/gpu/drm/clients/drm_log.c
+>> +++ b/drivers/gpu/drm/clients/drm_log.c
+>> @@ -25,9 +25,9 @@ MODULE_AUTHOR("Jocelyn Falempe");
+>>   MODULE_DESCRIPTION("DRM boot logger");
+>>   MODULE_LICENSE("GPL");
+>> -static unsigned int scale = 1;
+>> +static unsigned int scale = 0;
+>>   module_param(scale, uint, 0444);
+>> -MODULE_PARM_DESC(scale, "Integer scaling factor for drm_log, default 
+>> is 1");
+>> +MODULE_PARM_DESC(scale, "Integer scaling factor for drm_log, default 
+>> is 0 (auto)");
+>>   /**
+>>    * DOC: overview
+>> @@ -42,6 +42,7 @@ struct drm_log_scanout {
+>>       const struct font_desc *font;
+>>       u32 rows;
+>>       u32 columns;
+>> +    u32 scale;
+>>       u32 scaled_font_h;
+>>       u32 scaled_font_w;
+>>       u32 line;
+>> @@ -72,17 +73,17 @@ static struct drm_log *console_to_drm_log(struct 
+>> console *con)
+>>   static void drm_log_blit(struct iosys_map *dst, unsigned int dst_pitch,
+>>                const u8 *src, unsigned int src_pitch,
+>> -             u32 height, u32 width, u32 px_width, u32 color)
+>> +             u32 height, u32 width, u32 blit_scale, u32 px_width, u32 
+>> color)
+>>   {
+>>       switch (px_width) {
+>>       case 2:
+>> -        drm_draw_blit16(dst, dst_pitch, src, src_pitch, height, 
+>> width, scale, color);
+>> +        drm_draw_blit16(dst, dst_pitch, src, src_pitch, height, 
+>> width, blit_scale, color);
+>>           break;
+>>       case 3:
+>> -        drm_draw_blit24(dst, dst_pitch, src, src_pitch, height, 
+>> width, scale, color);
+>> +        drm_draw_blit24(dst, dst_pitch, src, src_pitch, height, 
+>> width, blit_scale, color);
+>>           break;
+>>       case 4:
+>> -        drm_draw_blit32(dst, dst_pitch, src, src_pitch, height, 
+>> width, scale, color);
+>> +        drm_draw_blit32(dst, dst_pitch, src, src_pitch, height, 
+>> width, blit_scale, color);
+>>           break;
+>>       default:
+>>           WARN_ONCE(1, "Can't blit with pixel width %d\n", px_width);
+>> @@ -122,7 +123,7 @@ static void drm_log_draw_line(struct 
+>> drm_log_scanout *scanout, const char *s,
+>>           if (src)
+>>               drm_log_blit(&map, fb->pitches[0], src, font_pitch,
+>>                        scanout->scaled_font_h, scanout->scaled_font_w,
+>> -                     px_width, color);
+>> +                     scanout->scale, px_width, color);
+>>           iosys_map_incr(&map, scanout->scaled_font_w * px_width);
+>>       }
+>> @@ -206,6 +207,15 @@ static u32 drm_log_find_usable_format(struct 
+>> drm_plane *plane)
+>>       return DRM_FORMAT_INVALID;
+>>   }
+>> +/* Find the biggest integer scaling to get about 120x50 chars on the 
+>> screen */
+>> +static int auto_scale(unsigned int cols, unsigned int rows)
+>> +{
+>> +    unsigned int scale_w = DIV_ROUND_CLOSEST(cols, 120);
+>> +    unsigned int scale_h = DIV_ROUND_CLOSEST(rows, 50);
+>> +
+>> +    return max(min(scale_w, scale_h), 1);
+>> +}
+>> +
+>>   static int drm_log_setup_modeset(struct drm_client_dev *client,
+>>                    struct drm_mode_set *mode_set,
+>>                    struct drm_log_scanout *scanout)
+>> @@ -230,8 +240,13 @@ static int drm_log_setup_modeset(struct 
+>> drm_client_dev *client,
+>>           return -ENOMEM;
+>>       }
+>>       mode_set->fb = scanout->buffer->fb;
+>> -    scanout->scaled_font_h = scanout->font->height * scale;
+>> -    scanout->scaled_font_w = scanout->font->width * scale;
+>> +    if (scale)
+>> +        scanout->scale = scale;
+>> +    else
+>> +        scanout->scale = auto_scale(width / scanout->font->width,
+>> +                                height / scanout->font->height);
+>> +    scanout->scaled_font_h = scanout->font->height * scanout->scale;
+>> +    scanout->scaled_font_w = scanout->font->width * scanout->scale;
+>>       scanout->rows = height / scanout->scaled_font_h;
+>>       scanout->columns = width / scanout->scaled_font_w;
+>>       if (!scanout->rows || !scanout->columns) {
+>> @@ -444,9 +459,6 @@ void drm_log_register(struct drm_device *dev)
+>>   {
+>>       struct drm_log *new;
+>> -    if (!scale)
+>> -        scale = 1;
+>> -
+>>       new = kzalloc_obj(*new);
+>>       if (!new)
+>>           goto err_warn;
+>>
+>> base-commit: bcf5c42d6ed136cc407cea896f131d6893c830af
+> 
+
