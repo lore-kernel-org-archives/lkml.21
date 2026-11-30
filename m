@@ -1,91 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998334;
-	b=MG8m3QJfXu/b+jP/3ChQL80Mb0otB3uPhkVWrdAM296/90luiOJEN/kfknx4syXalmEY
-	 pqpLjZj+Sf31rSpMChqGNSA6jYuDtUSFIEWYy+lKoysv1WSXYfUwmCZBFi/iskeLenyyH
-	 LfxNHynyP1wiTdKXlzraJJw32hw12J+J9NlHBtMIvP6nSsZ3OB98B/igXHAnU2/+Uj+6A
-	 xQr1M70oGGvUieON/mZ1bjz6jqSAY9j99Nl3OjhhJMTcdFODup/N1397fdlcKC4AjjC0a
-	 JhHzEcfCUBvC+L7B2IqE772KMSp4XE5gfY/y0MSYSM6EuBTIfIDc3WodWSS39E5z4UA==
+	t=1795998352;
+	b=0ULwgzrCsvXIcsVZ4+4DgSONfH+vqBuOffUAGyqukBRjY5/dLX1hw9zam8A91BmdwbF+
+	 FQVTBUYnP480OlqyZpRinG0U0gw4xhPasfLvGrj2UlMNla4+Iq1O0PABdA9Cg+L5Kde74
+	 dsfVMgiUGCyt9sQx2WANZhuJ9vcEffwnAx4cX5rukf5BT4cf+d6rlsMdtpHwH5EX1fyY8
+	 rCdZEyYpnFz9C7MLDqXb5GzjPZjNLMk9AFr9/fnPT44YOSoLS8Np6cHIviioNLOrG67wG
+	 xf7+ZBwv2+n+a41emuYyhonC44AAoDC9kxCfZ6KrcsSEwQf72iLWvi4m5G0G6uG1+1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2aA35lbYSiTLrtlMmAZ4musEl/fx/3vavrfcrdCa0AA=;
-	b=zhm01NqgwhLtp65eOVPviV3mt+8jnJFhT6XWdEShUBGGjOW1HHwDQz5+vBZ53hql7qUv
-	 LNFtrMEahhOQbbrXdVvPShUsUqzCfUfzF/rWlEVvRzt57CAxiXqT2AVvt55o0MuEEAfFA
-	 PuYK5LJmFvcwuVXoqEiLw5NM6FGhpu2l2yPVyHCZDE/Z7nqJS98bOTWqBzxl3Q1j1H1yK
-	 EcHTIeWNXByDSDWTWhaS5BkQYMAbt7wwBnxuWFRze/XKt873kSpfHuCspyH7+J5FF16Rh
-	 0YO5viYriSTtLQZLVbp+PFSTUQW20vIbZYZTVCA3V3baIBlWcj1mlfVeViTlpz1lgDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998352;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	b=pQZx1rWXYENHdycp+iOREZ60RiwW80wFNvLKLZi1rwqgHi3ZUqCA+5SOjIECFaN6ao17
+	 +b98fVCy7LgigtZd0wbvTKB0oIg/pagl7Oe0tExnAPaAyxT7f9uopSk0Txef1/3gnUAgS
+	 u85waXJ2vIcdM94NQPN1l3Rofv3SQeBJYYJrbycwVUc/LxOBc73JaU+eJxf4D8mi7o5Hf
+	 Kh3xLO6NWnn88LC4ad+dwhxCMwJLic5TMdEH+8B7ASJdpLRos46qNyXPyc8uiPAh0+qc1
+	 A4R2XdOOrU3vPNPFEPF3FKUYpPdm7EyP6XKSuIGCC/ifLwbDYR+rCD+DjiPDsR+0ssA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CXsYXXE5;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzWg0cq5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B2E606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:25:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B2E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDCCE606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CXsYXXE5
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386ab9ab619so14493412eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:25:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1795998333; x=1796603133; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2aA35lbYSiTLrtlMmAZ4musEl/fx/3vavrfcrdCa0AA=;
-        b=CXsYXXE5mjoJNGNbHgBAJREVC9njmuFmlE8gdyYdlq2iuCQYrNJ5S8qIihSIidiYwi
-         FtL8BKOIr7pESclwFaGeTJ9ZOy4XuJz3dRVFRjN1XSu6CHof7r7+LdYHMRUn8nQCgoW/
-         CivSR5yiaMAtArBgxZpkktHqMtgtdfKEydLLH99DeGKXHs5ijtLVRF8s2T70RDhPMyck
-         0IKdmU2hP/WTR/U9Gqiu+a3ipcBHMpCWHMOeH/u/NLAbTcSIq510TziiRq3pXmJvDo0D
-         XZH4KZPtXJbpRk9XE6ConkqStz5ch8mc0EcDSn1vc3DfU5I39dtiPXu58W6QJKL2eokk
-         FTQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795998333; x=1796603133;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2aA35lbYSiTLrtlMmAZ4musEl/fx/3vavrfcrdCa0AA=;
-        b=eq1xcLs6YIDQIHY+XAXKmEE40qiKvuRx7czdgmeFtIT9NoaCvsEYUpXuX1AkRRD7JI
-         PMRWpGXgM+ldEKeD08Q148UH0gOf6ytf7EtpxF+U+lIor07HUys1a3/DfsvdHEulhnTs
-         bcKJd1ZkuW0t0IIgLx6sNP/KUT8NBUsfRsrGO1uVjCG6NL1mpxJh/+MvMQVYz5v+dxGc
-         2bfCT16oZmjMlYeGc2bli2BzdwwZmdvbgtf5G0Jq9FiOjlDeZfcQKDfkXMglatQkn2ts
-         nJ1EtaMkbCD184td4+XDyYolRB1PBJSbxeMc4ElkMLMNenprgsTH+e+M+cCW5kTVdtd8
-         MDtQ==
-X-Gm-Message-State: APuU4Z+NgXaIUa6ovSMM2sGAmZMJhx9lHQv2uKos+deX7UxqXQq1hr36
-	+nWlcObGZv0eOzdpOpgyDi9H9HpyW10v0Q2J0/eDdmGF/43U80CL+d2eUVO4++2pGA==
-X-Gm-Gg: AZFdTZe6aVRkOBqnfOjh5eMcVY6O2l48GGsYBJ9LPqCtBNjF9U1/Y2B4llUANqmuEva
-	cgyeeAOdiwpgvUo4twDzMqW+tKdGq9TPvI+NNhnr9Y8JGPbS7fXMCEmYKWuEBstsLQp5whahrKG
-	8tDqDkORddz/p5DWsmcYQiwwwQteXDjNk8BiMAAOp0vnF7m9v+fsbm8PuntDHLYJepO2gbwaNgR
-	VIDhi+4i1TOqoN9IoXbExYLzTBm3BnZy4f33MxpktMqYMNpTJelxF2l+VOFISvVK0A73pjJlCIm
-	gpr20V6oRLxx271/pCJhYINGZ525rEEOjXw96vQYFWFAg9DGdkEQb94fkESv1aKknAwRy0gc25a
-	KiN/TexRF9+hTDRNIcDgr4uNOwCG8dl8lA9KYJL4o0ozfbj29a5Mf5hO5XPJ/l0j5FfeZAN9/dw
-	0YYmSe3dOVx7aQBXQyEcDwN3v6p4GvZ0bkzcEdRrpLcGur3XRCn/hKkvqqk23iKSlxPb1oj1rgp
-	dv1eQyazg9i+0nZ3CweE9ggUpLdlXQhM/7p29Kq5elFsu4LuEs6SjhwXxt0IwBN1SwPCkKmo/QJ
-	go9G4kHUj4F2aUDrsUkHU+sc1MmHQQixhxn+I/xjxtxlJWTyDI14iS0nIa7Dqg3cdEDgymgSd9X
-	OQlBTyM6pgfkeqA==
-X-Received: by 2002:a05:7301:7e07:b0:36f:9d8:4a33 with SMTP id 5a478bee46e88-38570e21c39mr32986612eec.31.1795998332505;
-        Sun, 29 Nov 2026 16:25:32 -0800 (PST)
-Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm85746689eec.20.2026.11.29.16.25.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:25:32 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-kernel@vger.kernel.org,
-	co+1911453fabc95dcf@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH] udf: clear s_partitions when freeing the partition maps
-Date: Sun, 29 Nov 2026 17:25:30 -0700
-Message-ID: <20261130002530.444258-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzWg0cq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 686E11F0089B
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:25:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795998352;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=EzWg0cq5sp/P3kMxWfFFZ4iI+lus3CS3b45qYVwPYcd9jEWxG8K6sAQF6gb/Qe5Ra
+	 v+2wOG7xBKouBkfsMISMeYwnHrecqG3amwBo3qBMUde4XBnPcmptxrph+jl97Tk8S8
+	 J5JUuXbj+ZKJetah9hiC2P7A6iTBkmXZFFUe4BugN4Z6IZPKT+ePSAml0ew6ECHmIt
+	 FS91w1B8Ey0B/nGWUUJFKagxrPE7o6dRBbydl5uyKcVZaywiA+RTp0YTxQrdYcxfXF
+	 G7H02H2+ifBOxTYrS0JFTtL4cRzzLE2Z7njfOIk7ilagd3wqcmamGqadYWpki/u5to
+	 r2sbtTMectiEA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4398091e87.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:25:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEiXFBatXFcuBJFdpwvazZ2ur/VZZL9wpKMBCA7LOK9QLWBsTRVq6TazxmHkUueRFFXCu1+CoK1SV8IV98=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wK3GjUxPjMU/pe2Q0sbAA7S2/oVoko+D/8tdJTwWSYpcSPYpx
+	SDqxTokL32QM+j6OsFWGMqd2mTCmFUina/a0uaNpWSc19gu31OaAQfx7yxqE63Xodm+K7BImtGC
+	bza+4Q2EWo1bAV3Y2Qtc91IxsPJ27G4U=
+X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee9 with SMTP id
+ 2adb3069b0e04-5c3282d4f55mr5429579e87.48.1795998349836; Sun, 29 Nov 2026
+ 16:25:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,54 +59,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+In-Reply-To: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 01:25:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ozV4kMo1J7VtYrlzDggA1CUr1VdoqjrnoVzCJUDm0WakBPQGzWS0HfFNw
+Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+Subject: Re: [PATCH] irqchip: Convert chained handlers to guard_chained_irq()
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Tan Siewert <tan.siewert@9elements.com>, Eddie James <eajames@linux.ibm.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Caleb James DeLisle <cjd@cjdns.fr>, 
+	Marc Zyngier <maz@kernel.org>, Miodrag Dinic <miodrag.dinic@mips.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Vladimir Zapolskiy <vz@mleia.com>, 
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, Anup Patel <anup@brainfault.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Samuel Holland <samuel.holland@sifive.com>, 
+	Qin Jian <qinjian@cqplus1.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Nishanth Menon <nm@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Michal Simek <michal.simek@amd.com>, Anirudha Sarangi <anirudha.sarangi@amd.com>, 
+	Tushar Nimkar <tushar.nimkar@amd.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, 
+	linux-aspeed@lists.ozlabs.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, imx@lists.linux.dev, loongarch@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, git@amd.com, linux-arm-msm@vger.kernel.org, 
+	Peng Fan <peng.fan@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-udf_sb_free_partitions() frees and NULLs sbi->s_partmaps but leaves
-sbi->s_partitions at its old count. udf_fill_super() retries
-udf_load_vrs() at several block sizes without resetting the partition
-state, so a crafted image can allocate the maps in one pass and fail,
-then in a later pass make udf_load_sequence() free them before parsing
-a reserve sequence that carries no Logical Volume Descriptor. The mount
-then continues with s_partmaps == NULL and a non-zero s_partitions, the
-"No partition found (2)" check passes, and the next statement
-dereferences the NULL array (udf_load_partdesc() walks the same pair):
+On Sat, Nov 14, 2026 at 4:06=E2=80=AFPM Peng Fan <peng.fan@linux.dev> wrote=
+:
 
-  Oops: general protection fault, probably for non-canonical address ...
-  KASAN: null-ptr-deref in range [0x0000000000000050-0x0000000000000057]
-  RIP: 0010:udf_fill_super (fs/udf/super.c:2383)
-  Call Trace:
-   get_tree_bdev_flags (fs/super.c:1821)
-   vfs_get_tree (fs/super.c:1881)
-   fc_mount (fs/namespace.c:1282)
-   path_mount (fs/namespace.c:3910 fs/namespace.c:3986 fs/namespace.c:4337)
-   __x64_sys_mount (fs/namespace.c:4350 fs/namespace.c:4563 ...)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 ...)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception
+> From: Peng Fan <peng.fan@nxp.com>
+>
+> Use the scope-based guard_chained_irq() helper in all chained handlers
+> under drivers/irqchip/ so that chained_irq_exit() is always invoked when
+> the handler returns. Handlers that duplicated the exit call on an error
+> path or jumped to a common exit label simply return now and rely on the
+> guard.
+>
+> No functional changes.
+>
+> Signed-off-by: Peng Fan <peng.fan@nxp.com>
 
-Reset s_partitions together with s_partmaps so the array and its count
-are always released as a pair.
+Nice.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Cc: stable@vger.kernel.org
-Fixes: bff943af6fe3 ("udf: Fix memory leak when mounting")
-Reported-by: co+1911453fabc95dcf@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
- fs/udf/super.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/fs/udf/super.c b/fs/udf/super.c
-index a81a8509524a..670b665880d6 100644
---- a/fs/udf/super.c
-+++ b/fs/udf/super.c
-@@ -380,6 +380,7 @@ static void udf_sb_free_partitions(struct super_block *sb)
- 		udf_free_partition(&sbi->s_partmaps[i]);
- 	kfree(sbi->s_partmaps);
- 	sbi->s_partmaps = NULL;
-+	sbi->s_partitions = 0;
- }
- 
- static int udf_show_options(struct seq_file *seq, struct dentry *root)
--- 
-2.43.0
-
+Yours,
+Linus Walleij
