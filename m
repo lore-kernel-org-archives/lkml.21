@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008731;
-	b=2q+lkKlzShXbQI4W/cVcrVzarQgU1nX+NYfd6T1r59KMxMdojksgc7n//hQcbZi0UKK1
-	 FhIWtfDfFm8bykNDppODZKK4VCcUC9YYeLftnNNQwsql8sMBQ24o0V3Ccg4Pxk312mhuq
-	 TaPm+LjOaLYByWCEwCFHrcEdHu2UgvjyByHQ9C9oG6PJTA/J/HQwLou+vBrD7unggS2vZ
-	 Ylay4z1lpKKGkghqSHw6cUz6xCXhbTAwToGX1i0XRWeDY0ge+4DutA2hww+E6/TODs786
-	 PCPJkFy8Z2Gq5nRepct9lWRLp1p1gedTMQUMwzQyugs4M+Hr02M9SNlOsmCumgJrdLg==
+	t=1796008736;
+	b=2Rzo4H9IeZ2QODZBCREUs2lAe6YF+T9fgq+aABrCqNiNIcd06c58qR9T72VHZc5XJdet
+	 2grM7np9mY7z0Bz5GAmMl/Bb7l59M84Z4U0fKkVLccOpdMqZ2pkBvV8EXoeReZ3GsStAq
+	 AzqdUwLcvtzQKhu7hD1c654k/QTZExVk4mOKMBiy9CaLQs8wWxteWAtjxtWiZE298kyH5
+	 OO3qJM+qbyeo3TYD0WT/g+Th8v9ukDWI1lq0dFHfJgxSiijfDdA4lePpm45R9e3Q+QQUk
+	 ExKGAr5NM07FIVSGCAhTUyxGsgK33tK9hZ59/grnC6gAuJJp5MpS9VenTIcHXRfBytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008736;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/Gd3kVyGADwpRVrcOUw263bXDXpl+ydwwNYIvg/dwgo=;
-	b=RaL88plN5ePmX/+uUV5y0h5p/mI5NhqFnsc2RRfzq5yYCTS725mx8rdU+tvt4bK7nzQr
-	 VYL8B6gtGWVes2Rb7GNhbMsyYwfHyGCzYq2FQLFQ6lEOMR/yUds0kpGsIGN+aIlrx2MFF
-	 GdjmygukX8vQCiKm0Wd1CK7uD0piqD0HC/aImuNSKJ9zMhJpGq+bCPaSAUHWcO6muH14s
-	 W7D+sn1xtXipvErO3EfPP6MWqL3WSuGMn7/97cacavAeei7DyFSxcca43C2Kp7a81VLUm
-	 xo4u6Ll39WtzuFFCxqUr/ZD7u4bK/OtLqd1K+O0owSb6UUyGaIQZbeXG1+oYMCndJwg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2LLg220lQYiNyzA8Vhx4nX1Z/DLIRAE0pXwVHuyCs38=;
+	b=sLKxTmkTtHBHs5daIjMJVTTaloYS9DnqUgR7z5lpAhJnLSC3/E/iMGj7+KJSeC/qL6k9
+	 9yuwtnW2E4rKC2hXcFnYKcE9pdagzFMNvqlu1ZX4jvYYPFMoGEJmtWPtJ5l+1ivDcTEHe
+	 cW8OuoshJP1VQna8pgRvmPDqbkW+xxja6pwWVn3H22IHtwAt+AIf6YR7f3fVDKY19XSnx
+	 d5C1pYz6sEk+TeiqZ1+V4DrA/P+lleIprVw44bmxhtbLS7ATYkiWxc6z4I4ufL5lzCxl2
+	 nkvylRqKbMCQ4ikLq1QFbrrfEdPWlB8QOmybcW+eW3VO6RGzZFBpdnxYnMdpDE8UOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=T2oCPYBX;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=FHL6r96F;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79989606A33A;
-	Mon, 30 Nov 2026 03:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79989606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FF0606A33B;
+	Mon, 30 Nov 2026 03:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FF0606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=T2oCPYBX
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=FHL6r96F
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D8981411A9;
-	Mon, 30 Nov 2026 14:18:40 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id A91B045857;
+	Mon, 30 Nov 2026 14:18:48 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796008720;
+	t=1796008728;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/Gd3kVyGADwpRVrcOUw263bXDXpl+ydwwNYIvg/dwgo=;
-	b=T2oCPYBX/VaZ+yYgmB5QlAjToBXQPVU5JvOJJOPnjzPvH5iLuhhGYGaUZz3uNjRijm7y+/
-	5UpomAQy42aDJBKOBsQ9x385kj53twfZdde87gYdJzGb7occo/WzCEzptYmvpwam508V3a
-	3GI4J7o3Il2LY7Hy5Bny2E91Lv5+v76OYYw+LM091kv81qaP8r4QWWkmJ64yOXDU6S9Kk5
-	Ut6ipTzQB0X7FtvFsrJ5Ro59lAvQ3F75GecYpEeyPyM7uwjgA0jGhejkwktkEjJfPq89iz
-	v+RAYAIxSz0VPhbigVoPOydZvPa3lIgCAQWNUd+9F5i5gwOfH39bJ7yQCsx2+w==
-X-GPT-Reason: legitimate; this is a technical software development
-	email containing a Linux kernel patch for Allwinner A733 hardware;
-	the content matches the sender's domain (alastair@d-silva.org)
-	and the intended mailbox (alastair@d-silva.org); the presence of
-	technical details like "dts: allwinner," "SPI0 NOR flash," and
-	"kernel.org" URLs confirms it is a standard developer communication;
-	there are no signs of phishing, urgency, or marketing.
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2LLg220lQYiNyzA8Vhx4nX1Z/DLIRAE0pXwVHuyCs38=;
+	b=FHL6r96FJdK7hWK3O2n98e0cOBkHo2O8Zk8Gc/zzHVaXwOKKt8+zjR+GIw8Eq2Bolp9jBz
+	wfBId3MzZ2ou2XcDa8r6Hu6n5A4d5rS8MmbjqEb5gcnsy2T/DGpqbdJ2/xFS5VkiPOvyBe
+	mn1Bu6mU3zIP8Yg2uXpKkdUHHJmj/l9NyKY72DBBVZte4cZkwSOUgeDHiVSiNENUH7tca9
+	E0U6z+i8SwcMfuGzVn265oTGw7QZnXCy5J6CJ28CQcn5DXEDLJoUvcrIYuJDzbdKvSeo3/
+	mcDlcjNbCsqGWF44pAOMnSo5E9Dm/iaIszCxcKX+b+LXhoWAjCySgdYwYnMFPQ==
+X-GPT-Reason: This is a legitimate technical communication. The
+	message is a standard Linux kernel-style patch submission with
+	a technical subject line ("arm64: dts: allwinner...") and a relevant
+	body describing a specific hardware configuration change. The
+	sender's domain (d-silva.org) matches the "From" address and the
+	"Signed-off-by" signature, and the content is highly specific to
+	technical development rather than marketing or phishing.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -67,10 +69,12 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 0/3] arm64: dts: allwinner: Enable A733 SPI0 NOR flash
-Date: Mon, 30 Nov 2026 14:18:37 +1100
-Message-ID: <20261130031840.3709230-1-alastair@d-silva.org>
+Subject: [PATCH v3 1/3] arm64: dts: allwinner: sun60i-a733: Add SPI0 node
+Date: Mon, 30 Nov 2026 14:18:38 +1100
+Message-ID: <20261130031840.3709230-2-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130031840.3709230-1-alastair@d-silva.org>
+References: <20261130031840.3709230-1-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,61 +86,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the SPI0 controller on Allwinner A733 and the onboard SPI NOR
-flash on the Xunlong Orange Pi 4 Pro (XMC XM25QU128C, 16 MiB) and
-Radxa Cubie A7A (Winbond W25Q64FWZPIG, 8 MiB).
+Add the SPI0 controller and PC pinmux nodes to sun60i-a733.dtsi.
+Omit dmas and spi1..spi4 until the DMA controller is added and other
+buses are tested.
 
-Dependencies:
-This series depends on:
-- "[PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support"
-  by Enzo Adriano <enzo.adriano.code@gmail.com>
-  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
-- "[PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support"
-  by Alastair D'Silva <alastair@d-silva.org>
-  https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
-
-Changes in v3:
-- Rebase onto next-20261125 with the A733 v6 SoC/Cubie A7 and OrangePi 4
-  Pro v2 prerequisite series (4-cell GICv3 interrupts).
-- Enable SPI0 NOR flash on Radxa Cubie A7A (compile/dtbs_check tested).
-
-Tested on Orange Pi 4 Pro:
-- SPI0 probes at 50 MHz max and registers /dev/mtd0 (16 MiB, SFDP).
-- Verified non-destructive read of the eGON.BT0 header at offset 0x0.
-
-Alastair D'Silva (3):
-  arm64: dts: allwinner: sun60i-a733: Add SPI0 node
-  arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable SPI0 NOR
-    flash
-  arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable SPI0 NOR flash
-
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 13 +++++++++
- .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 24 +++++++++++++++++
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 27 +++++++++++++++++++
- 3 files changed, 64 insertions(+)
+ 1 file changed, 27 insertions(+)
 
-
-base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
-prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
-prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
-prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
-prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
-prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
-prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
-prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
-prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
-prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
-prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
-prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
-prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
-prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
-prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
-prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
-prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
-prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
-prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
-prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
-prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e062b08006da..a749dade0ce2 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -197,6 +197,20 @@ mmc2_pins: mmc2-pins {
+ 				bias-pull-up;
+ 			};
+ 
++			/omit-if-no-ref/
++			spi0_pc_pins: spi0-pc-pins {
++				pins = "PC2", "PC4", "PC12";
++				function = "spi0";
++				allwinner,pinmux = <5>;
++			};
++
++			/omit-if-no-ref/
++			spi0_cs0_pc_pin: spi0-cs0-pc-pin {
++				pins = "PC3";
++				function = "spi0";
++				allwinner,pinmux = <5>;
++			};
++
+ 			uart0_pb_pins: uart0-pb-pins {
+ 				pins = "PB9", "PB10";
+ 				function = "uart0";
+@@ -467,6 +481,19 @@ i2c12: i2c@251c000 {
+ 			status = "disabled";
+ 		};
+ 
++		spi0: spi@2540000 {
++			compatible = "allwinner,sun60i-a733-spi",
++				     "allwinner,sun55i-a523-spi";
++			reg = <0x02540000 0x1000>;
++			interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_BUS_SPI0>, <&ccu CLK_SPI0>;
++			clock-names = "ahb", "mod";
++			resets = <&ccu RST_BUS_SPI0>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
++
+ 		gic: interrupt-controller@3400000 {
+ 			compatible = "arm,gic-v3";
+ 			reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
 -- 
 2.53.0
 
