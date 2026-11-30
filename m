@@ -1,52 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059339;
-	b=BgOHPoh8ODGkc/jLBX+8zpFgEIiY3x9Ov1Lzr5W2Rw4hBHKXwHa8n2b1E7Ta3rTZFkyA
-	 mVX5mHPX0TQw7QM0Nc8tO1FGisdezd2WbPwUb8JLdIr4kXJbsnaCPlbf8cpu7S7ma6Gr1
-	 Ouk5g1cuoKd47oAEUKGuYMKwhzAFGaAVkjrh9Te5EwP8bc1+lg1aCi0H4XaLHjTmGSs0Z
-	 6TGBC7218q1ydFLM4gSEWiGaGYCEMoiuNFGnO9mk0WbYjJ8GldJthVVRdHwJj1P0QezvY
-	 rKS4kWxj016ek10311nbJyEiy5Jqw6oGWjV4HFXsSHT//cK2IKoydYghralqpIIqudg==
+	t=1796059332;
+	b=ED5UIAsyla73xYZkMCm+N8wOv3Jy3HQg0cvlhaYKQ/om3TNn9ajzGUdg2ioL1rTOhSQE
+	 eSswOYRBQFB/KqxwH48KUNjSldWE/kgqIIgpmPAIR9O7ZGOTpII7+GwymrsjWG5W01H8s
+	 xZBl3+2atPTpjmnstQRUUmHRWz3OSFnYjtnYh5rTEpvjR+/jVHlQb/5yZ0wwaXIF0snX9
+	 KcPIvb3k4MZMebR8pYiLotKDKN1qC/xtfEP8jxfPFGnZ0kebIPIEK0IU901s/Is50+VnE
+	 r2SWDALf+bTZpoZYvHnXgFb/AoUyDl1C8TU7iTTjQnd5YIKHF7DSn78PaCEzDPwMLhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059339;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=5o7BRqvZemOy4I3F9webe1p/ouSg2QH1C9yt6t24z0o=;
-	b=CIeBxoIgMC8qOiDWX6PAxy4L5ZRC6p8AoH8Fe4H1AE+piayma4D9dAUUUaw2QxgikgZ5
-	 WVOKqUi0nTHrhi92EuBnTkITNKdWyN16fpL/Oc0laFm78rv0VDYiEXcolHXhf02uyflI0
-	 2UAzitMp7IDm47CBQocsR6HKacw3ckxl7Jmd/+f8ylzPx4jk8UpQT1O5uvFHq56VoxJpC
-	 L+c9TbYaP+7CoDXg/grZNQZCw8qed3+k6m/jb53pdSeKBuTNvLDu71KjTBBbwO3YLJbUC
-	 X4dLRUomXCkkzZ/KNM5YS8NR0/TExMje8n8kE4lK0JB9QBljac7OaIRfRg/NalMcEDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059332;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AhsYTqRyEmlddsWfPrVeZsDXeRnCsktKeN5GfFh1H5o=;
+	b=MDVHewoykwgoytNAPXSGvOFjDc8Sft10vQft/kHeJijiJhrRiIBZ9tZ/RjQ68yf08x/R
+	 ZJuZ+nqDrOOpRonC03VONY62p+sQWd5Xpr73ZMfwQDorFPtEF9x8pRBGiopxsYKH0SSky
+	 fQvSUZ1NfCYcCd8vd01PuS0YT6TvAcHkP+4TPMym9WEDscI5w2XlXoxz9FU8UjY/C1eFb
+	 ZZ0lf9SVFNTmn4OCY6F0HHth0blN5/1O8/pGRIjHBX/UvJ7bQdscZqzMe/wYqC3TxaAXZ
+	 DsJDtxBEFsupGFBRJViB3fiwLjL5GZzlQH6QNEhvYBmRxwb3tI0zL0qUZluZci6w8kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fdW8HEKe;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EB8460A3807;
-	Mon, 30 Nov 2026 17:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB8460A3807
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dxqAUm4P;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F3B0LGql;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CC2606A6AC
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CC2606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fdW8HEKe
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F19B21650;
-	Mon, 30 Nov 2026 09:22:15 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0324C3F86F;
-	Mon, 30 Nov 2026 09:22:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059338; bh=Q9JupG6Ga9Yd5poWoXsf1ojyKybY/JhVHRMS9+yuENk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=fdW8HEKemfJ0L44NPOnorGxoKnjTw35r3KyaDzcOSIBLpLg/jgc4wGK+ef1KpfWN7
-	 FinbRTJ9XOyt/AfQ+wkm1UIfcd3mz/qPNTxBiD4goMpqQG7CP7Gm5X5lQxrnGaDdPv
-	 EdIaH7OYP7Ji4KI32z8D9lfQcDcqxX4TgEPh3ExY=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:52 +0000
-Subject: [PATCH v3 19/20] mm/pgtable: disallow calling folded
- set_pgd/set_p4d/set_pud with dummy
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dxqAUm4P;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F3B0LGql
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796059331;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AhsYTqRyEmlddsWfPrVeZsDXeRnCsktKeN5GfFh1H5o=;
+	b=dxqAUm4P0kgawBimQlaaiZPFABZdeKVXrVwtHCH2/2wTAHL6gNTumrfNwzrvpmmOeX3G6r
+	cA88VxSArbHRPiCQ3g8T9YxOqw9qXJ1BFLz7O+6au2IEkN6zdsJoetSJh+uoaLgJoFbX4d
+	mD2UojJgv2U0kuycqZ2dV1lCV+ewSYU=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-696-9Qi4VpYQP9m7NmUQVjvXww-1; Mon, 30 Nov 2026 17:22:09 +0000
+X-MC-Unique: 9Qi4VpYQP9m7NmUQVjvXww-1
+X-Mimecast-MFC-AGG-ID: 9Qi4VpYQP9m7NmUQVjvXww_1796059328
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb8da397aaso71530945e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:22:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796059328; x=1796664128; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AhsYTqRyEmlddsWfPrVeZsDXeRnCsktKeN5GfFh1H5o=;
+        b=F3B0LGqlcP+avttesoB9Dq1JGKMhCqTRLBx2/cS4i6oI3wcm8Q/AwD12D878KV4qHh
+         pCibRELjRopuU5qqlpiRCSktvbND+LDBSpx5qQZIzgNEmESqj9fzATmLBo5vfasytf14
+         IKYv2WRkVwH9kMHHjbDW4wVCaJAIVPrH+Fh0tI58ZH+SpVSg+FhhcEYwi7HxQxceGQyr
+         8rbyedZ5Dz6n6tzP21RsN5KzeUTIpexZK8qrZW6Y/EBtR+NO2BIMQ4F1UwgDsJIGHDu1
+         pT0KpeJr1qSr6DmVkmaDw3ICZXEwtGNZxG9ZuAxPZNotucP8zm85rOTiiUmmyTDCncRO
+         siuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796059328; x=1796664128;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AhsYTqRyEmlddsWfPrVeZsDXeRnCsktKeN5GfFh1H5o=;
+        b=uvYzEMsBoLt+nhznEdA0XH/LFB5HiN+R1VZcA4lAKzn0sxNmWbb/PkOGvrCN+QGKEL
+         oB6fjuLJ/zEwk9WfSeXFb6VG64mWGKCjUAdmUYRT+XWB+OPYnhGIV6pd61LUBDk2tDlB
+         OmvXVYJiK8fSpPGNKQafCvK2xHDyuduUx1y96aLRZcMMqXcxtvOzNlW2RZWOm56Fg18G
+         qDBhS1AXL8c8Q4Gx3TSek91XYxgPXYenU4lNsj6DeSQAHm5mqAPDPv3J9qtT0QcX4sX5
+         DaGxwwXm8CAuYCe5KtTe0oNDQOkvVz9WBgB5MHv0BZ8JzMwmFUY9ShX6e0abLjcuUI9h
+         wTKg==
+X-Forwarded-Encrypted: i=1; AL+hErGhBq/2j9cJJhHI6+00ecBLo8xJPWp9nOgVU+z5J7+BdGAH05OW0auF0eV6H77p39mjH/tdW2uCg4ueGWU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9wh8Vji15/gc37DunyVZH/+6M7oGik8YKdGEVIEqrBE3WCN0XQ
+	PCn7AYhQXEHSz+GmbKHLV/5K8XcsSGKG5xP8YcR5swDs72pEDpkTIYnSaYNxYD8+RZt9FMCfv34
+	bvxX3b0NaWd+8fJa8WJuVdQXRxaxAW973SsqU0m+e0vFgvgbdqv/F+xTtLpqd/hiWXg==
+X-Gm-Gg: AZFdTZdSOFPp4Z+bNbFoUxqqrrz18Z+wRLTKQGxa3cpF2oOdRa+ohiTn/+/JleilsdD
+	9slAR+1rV6mjz52F1uTdo8C2P7KFIXzfu6Ht/AeWkOrYrNW1qpCYbpxpu+A3flHkEp5VYDRCG1D
+	m2IPNdbVjG8TRR5a5GixuaxjUzUZJBdZJPmoQd4UD3+kaVQU0m45Zx+/LcWFlB41b/B4oABSfTN
+	Oa3e66zrGqM2P0Q13dKpLtUoOhPufinkPdc69ModvDIQXgpd0IdL5VYiBlzMWkRdDE9iCjyaRbf
+	z+2VFEassiRWp9RGDisWVPIgpHPipu0u6fDCB8AZN5mQ2N6cknvJefZMBwP1TRo1nKhPqs7vA/s
+	KexKR7O9E44VMVR9uyC69JOUg1D7mHCx4s/Je8tp3UMwhIFHmpAbbhuSO1szhk8QbiAf6aO5zHl
+	uyhTKwz+bXIlI49aE35y3EQK9WahX3jd3zosLq1Bn1sXU9
+X-Received: by 2002:a05:600c:8b6b:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbba61a187mr184162765e9.7.1796059328252;
+        Mon, 30 Nov 2026 09:22:08 -0800 (PST)
+X-Received: by 2002:a05:600c:8b6b:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbba61a187mr184162215e9.7.1796059327890;
+        Mon, 30 Nov 2026 09:22:07 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a1e8bsm771075905e9.9.2026.11.30.09.22.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 09:22:07 -0800 (PST)
+Message-ID: <7ecbb59e-d985-4b75-9240-ce83bcd87175@redhat.com>
+Date: Mon, 30 Nov 2026 18:22:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,146 +112,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 net] net/sched: sch_qfq: bound backward slot rotation
+To: jhs@mojatatu.com, jiri@resnulli.us, netdev@vger.kernel.org,
+ Lin Jiapeng <ljp1205831794@gmail.com>
+Cc: Lin Jiapeng <jiapenglin@tencent.com>,
+ TencentOS Corvus AI <corvus@tencent.com>, kuba@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, paolo.valente@unimore.it,
+ linux-kernel@vger.kernel.org, horms@kernel.org
+References: <20261124040208.13282-1-ljp1205831794@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261124040208.13282-1-ljp1205831794@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-19-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3423; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=wn+xbNqkdezctD1uOfR77s9+bFTC1HhX6zz+en43LNA=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/+henpwdzUmwF43FPak350DNbIfuIDt2vTq
- qEjGt2A2w2JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v/gAKCRBt1cPRWsUx
- M3z9C/9dbByMRyTcZCxr0UU2sNuT175ySSMA+MjBhlA+iSDoV9LUpE08RioKhqKEDIK8RCP6xKs
- /1Qxk/qMY57PtpxjKZ+KRwhwQc1Spxm6bUUZsnyh9pTYm6VjLf4GRUeAaCEsa7i120HenJiOAYY
- qq01YoLXySbYKjI3rvhQ496ZUWwalIilAMQL0YBa60gSGsInjQEyHWzdtTPf+iVs5psrMgk6YHn
- lYMnmsnRmhJ0TBR3TAyJveHOXWgY/cpCmn4aT9xoEAMf6OTeJx7AyJtMbIB5xuKWHmlRr4Q7swV
- DVe78rYkxcTPjDNY4ySLNLIQTg3ibmya442sE474K2FAjtK4eJi9He7ECzk292/tTZgVxbTCT80
- n64Pc6cY0QLe8LsMzQ0CRqzwuIDq2WuVOKw+fVwsujzM6hwrb33zGzrr4Es6J6PF/C5QktTi4u8
- /CWXwxzYdWDQ1CrKBKVcv03uSidaZ4b2kKcYDdVZmE3i6zIguoVrFoJ7FXfWbdQVKmCwY=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+On 11/24/26 05:01, Lin Jiapeng wrote:
+> From: Lin Jiapeng <jiapenglin@tencent.com>
+> 
+> QFQ+ keeps aggregates in timestamp-ordered slots and rotates the
+> occupied-slot bitmap when a group's start time decreases, avoiding the
+> need to move the aggregates themselves. Insertions are capped so that
+> occupied slots leave room for a later backward adjustment.
+> 
+> A stale aggregate can make the decrease larger than the slots can
+> represent. Rotation can then drop occupied bits or alias distinct logical
+> slots onto one physical hlist, and a later removal can clear bits in the
+> following slot-list pointers or leave stale bits. KASAN reports a
+> slab-use-after-free read of size 8 in qfq_choose_next_agg+0xd04/0xd90 by
+> task repro/92 after the corrupted group is selected, followed by a panic.
+> 
+> Limit backward rotation using the highest occupied bit so every occupied
+> offset remains below QFQ_MAX_SLOTS. If the decrease exceeds that limit,
+> move the activating aggregate's S/F and rounded start time forward by the
+> same slot-aligned delta before rotating. This preserves its service
+> interval and the logical-to-physical slot mapping, including repeated
+> rotations, while leaving representable rotations unchanged.
+> 
+> Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR cost")
+> Reported-by: TencentOS Corvus AI <corvus@tencent.com>
+> Link: https://lore.kernel.org/all/20261116121710.77403-1-ljp1205831794@gmail.com/
+> Signed-off-by: Lin Jiapeng <jiapenglin@tencent.com>
+@Jamal: could you please have a look?
 
-pXdp_get() could return a dummy value for a page-table level folded at
-compile time. Passing this value to set_pXd() could cause unexpected
-behavior.
+It's totally unclear to me how the aggregates become state and if
+the issue could/should be addressed flushing such stale entries
+earlier.
 
-Prevent this at compile time by ensuring that all calls to
-set_pgd()/set_p4d()/set_pud() are compiled out for folded page-table
-levels. Make the compiler complain if these helpers are called with
-dummy values.
-
-Since there are places where set_pXd() is called even when
-the corresponding page-table level is folded at compile time,
-drop the incorrect comments for set_pXd().
-
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
----
- include/asm-generic/pgtable-nop4d.h | 11 ++++++-----
- include/asm-generic/pgtable-nopmd.h | 10 +++++-----
- include/asm-generic/pgtable-nopud.h | 12 +++++++-----
- 3 files changed, 18 insertions(+), 15 deletions(-)
-
-diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-index d2dccf7542da5..12b01768134b5 100644
---- a/include/asm-generic/pgtable-nop4d.h
-+++ b/include/asm-generic/pgtable-nop4d.h
-@@ -28,11 +28,12 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
- 
- #define pgd_populate(mm, pgd, p4d)		do { } while (0)
- #define pgd_populate_safe(mm, pgd, p4d)		do { } while (0)
--/*
-- * (p4ds are folded into pgds so this doesn't get actually called,
-- * but the define is needed for a generic inline function.)
-- */
--#define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
-+
-+#define set_pgd(pgdptr, pgdval)						\
-+({									\
-+	pgd_check_dummy(pgdval);					\
-+	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval });			\
-+})
- 
- static __always_inline pgd_t pgdp_get(pgd_t *pgdp)
- {
-diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-index 2afbf2d8659dc..11b04c1071295 100644
---- a/include/asm-generic/pgtable-nopmd.h
-+++ b/include/asm-generic/pgtable-nopmd.h
-@@ -37,11 +37,11 @@ static inline void pud_clear(pud_t *pud)	{ }
- 
- #define pud_populate(mm, pmd, pte)		do { } while (0)
- 
--/*
-- * (pmds are folded into puds so this doesn't get actually called,
-- * but the define is needed for a generic inline function.)
-- */
--#define set_pud(pudptr, pudval)			set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval })
-+#define set_pud(pudptr, pudval)						\
-+({									\
-+	pud_check_dummy(pudval);					\
-+	set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval });			\
-+})
- 
- static __always_inline pud_t pudp_get(pud_t *pudp)
- {
-diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-index 3264673c0c386..5ee8f1852cd8c 100644
---- a/include/asm-generic/pgtable-nopud.h
-+++ b/include/asm-generic/pgtable-nopud.h
-@@ -35,11 +35,13 @@ static inline bool p4d_leaf(p4d_t p4d)		{ return false; }
- 
- #define p4d_populate(mm, p4d, pud)		do { } while (0)
- #define p4d_populate_safe(mm, p4d, pud)		do { } while (0)
--/*
-- * (puds are folded into p4ds so this doesn't get actually called,
-- * but the define is needed for a generic inline function.)
-- */
--#define set_p4d(p4dptr, p4dval)	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval })
-+
-+#define set_p4d(p4dptr, p4dval)						\
-+({									\
-+	p4d_check_dummy(p4dval);					\
-+	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval });			\
-+})
-+
- 
- static __always_inline p4d_t p4dp_get(p4d_t *p4dp)
- {
-
--- 
-2.43.0
-
+/P
