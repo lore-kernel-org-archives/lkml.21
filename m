@@ -1,65 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074164;
-	b=QPDCe0yVkCj6s3Vz0QbqQw2egaJgYpYjD6d3UXJX8Eziwn+svoUyRT+HLhi0VWd8T6+X
-	 +pS6tbYfxWTp/KPHtP3aV4zmGLTGCWpyxWdDt5QbqwmCHECQNZ/D7hnlX8+sjj5VN1OzX
-	 y49GCdSpbTGsXYxhv97ghVzWsBX+BbO4GzEVUhKocPcZ5UTe6yhrgKAPSiIwGEc35vkNE
-	 FO5gx7egB3hEr+zjfLsa/QCxUaDbuHJj/U0DNMH/f4tp8uh10n1ghdN1Cq/tjbnzHXE8/
-	 7MouJgPMT1vjwa77YUamj3c8zznCmRdaMp1242B8j9TAvUjs8hjgclOX1o+VsZyPFIA==
+	t=1796074197;
+	b=tE4LKsgkNrGRufDww3PPWSYWHa4OVqhOhDSH10Nk21OKPytekeZn3FYtwaJqHVED6V49
+	 kVJD+5D7oV/klnX0UdJUR4SnPUdE2diFmNaL8HMDqE1KQcXLwrk6e2N60IZbjS0OM/gdw
+	 DjNElUqC8YiP+E/Oe8a/yNHGhgL5iEK4J/HXbOTE0I7+1xtvqHbnon+GQrBvE0W1fWcVw
+	 XDCUQH31fAUEUF0T+94oyc9CUeKkZ0JTe+M3KfJKdiy1XtKsVt2gUZF4NuB0+xLRi3AFs
+	 qVpgr5ccyt96g4k24JxgsMk4NITXa4Vib2yv7elUb/u/L+e9TECFSEDTmvtZVCzJNYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074164;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PWxKk2mQZ5zizL/R7ORMYsxtLDXRNw0GQdxZUl0azfE=;
-	b=BZhVfHCg6CISQU3JhnP3RuA//MKkqbjSAeV1E/6emN+WHXYIE4f1P0PDYcjTafDltG52
-	 Uf+BESsitmjpBDx0A6hN6Dl9hbHtlGeHWKRM3CiTs4yw6WGr1TvENSoeFUWun7meNKN7j
-	 czzaQmFX1s5T/3sTNIjQR2e/2CY8Htt9DS/iyUZsKQhxR8nGRXFDXNUdvexiQcizwPs/o
-	 SYpFW0Wm2xFIk/EeYvebPSniTnFi7ZVad9aw/J2GXN6rXPgPyam1eZVxS3RS8x+BdAHg4
-	 B1CRYUIV0BZFwVHfE7fvg8gLWndMtFFuGuQz3gP76P7Ygubjvro1E78EvJukym5vFlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074197;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=ELdu0tIbceH2hQHUWA6MuuCcRL8va1xdMKP5y2i2fIY=;
+	b=gwHKKnfrt4lOWQPa11Ev3mEyrwjbgQhhEtMhs3PVDC2C8cwPTc9fD7IgEjl7NpdZiL+m
+	 iF4AzjCIjWWzlGxDL1pS6abq684o2A/v4rAwtX90HWVjJJY7Kkdm3egBsaRcL+bSqZLek
+	 zOU8HZ6uTup98sxk6OL7jMxdEfd2MxCMGVldBfGePHHvqdCz3WIIN5ptL03TZmZxZcX4/
+	 7utxRMcLJc43hZmYs58FSwB9puSb07oKNDiQLVIx+rhU/I27N4RrAeD30HocZDR3THbjk
+	 pM7c44/U9mVTf+bAUo1nj9nO8RhjjUMm6cHQdBtVuIhE6cBvBbCwlKIqEcRhhCciTxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6jWNDGl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=lZrLdczj;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b="0T9Crk/e";
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548AD606A320;
-	Mon, 30 Nov 2026 21:29:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD92C606A33E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD92C606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6jWNDGl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 933D01F00925;
-	Mon, 30 Nov 2026 21:29:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074163;
-	bh=PWxKk2mQZ5zizL/R7ORMYsxtLDXRNw0GQdxZUl0azfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a6jWNDGlgzMz2dCOfWSERA3+OAeYRXJTqfVHyBBaaBgyknvSYFVbDh9d16F1nFBGc
-	 Tkc/dZ+zfvruEV2CboHeIjxNqdtNBTgo4j98y+CntxIcMSUMGaY2w117CQNSnGkPNN
-	 AQn9B9F5v1aym51dOxgdRQPcQPCnFuDR7lGoiYzguBX99/fgliQTJQvjZJInEZJRCr
-	 R+KXgh+Ck9gouBawaH3VgaH0t2MSxv/PLXmWY8kbjzH6PCF3DlFRF02R4kbHMvU0fs
-	 ur17HLu2rZgxnriy+juBNETdXJUaw0vEJnGszkaW+u6KRyhbjqtde3pUqELLYta+Ec
-	 A7ZWLjPdgAAow==
-Date: Mon, 30 Nov 2026 15:29:22 -0600
-From: Rob Herring <robh@kernel.org>
-To: xiaoning.wang@oss.nxp.com
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
-	daniel.baluta@oss.nxp.com, frieder.schrempf@kontron.de,
-	Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Wei Fang <wei.fang@nxp.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Clark Wang <xiaoning.wang@nxp.com>
-Subject: Re: [PATCH net-next V2 1/7] dt-bindings: net: netc-blk-ctrl: add
- compatible string for i.MX952 platforms
-Message-ID: <20261130212922.GA2479070-robh@kernel.org>
-References: <20261127094729.1061755-1-xiaoning.wang@oss.nxp.com>
- <20261127094729.1061755-2-xiaoning.wang@oss.nxp.com>
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=lZrLdczj;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=0T9Crk/e
+DKIM-Signature: a=rsa-sha256; b=lZrLdczj2QoghE1rDozXLCeJ4ZF/VEd2bOD9rIhORjoOa9UZzikhzd8THj7ujC9XKT35aWnY2Abzq0epdHPg2eBR5EybT8UgNHXxwIJS87GWSu0QdHyoPH4r1ojDcFKIWXQUHYZtdzC6W/T75W5Jn0FlHpsYrMS2ekfzvP94R9KUjHbQumxhmJ01pkd9cetpBUjzV5lOQ3KJyjjAaRP79PT5m7paqPoXqE983wDX0XIHGwrd8ICLp+kXwW6kqini60X7MrFQ7OTVjKt3YqGbaY7IIVd/R3Mxu7tYmRnCnLQUVF2x7cmm57nqpv0816EuKvcU7pCbkKDwVEo8hlt6vg==; s=purelymail3; d=atomlin.com; v=1; bh=ELdu0tIbceH2hQHUWA6MuuCcRL8va1xdMKP5y2i2fIY=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=0T9Crk/e/eyt/Gc/BTSmMmoZJvrwvhYMlf7JbAsNlHFZ7HCJ4Ldaiu+1eNZaZAsHrolnwUiF6aNWfF1aWsYbqsS3nAGygONCWORfpiP0ajzPVAh9oht26ubeT/06FOEmEanWLNglq6rZZKRkUf8/lNsk1a+5bl0MswyKuaudfoP+572AYIbj5iY6EOhaGeioFllrh/Pt9vwEVsZGBbvvvbfThLH/aRpgnCBr9dG61RpTvZkmQOjRLfHkl+6lVV0/y4vfN0w0CD/qToB9NRqq2IaCzI88y6VoJc0F5N7rPse7Vf16TJawZY193+9/RdVzB0kcYjs4J5KQygJ0lk3hLQ==; s=purelymail3; d=purelymail.com; v=1; bh=ELdu0tIbceH2hQHUWA6MuuCcRL8va1xdMKP5y2i2fIY=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 908475924;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 30 Nov 2026 21:28:32 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v18 2/9] lib/group_cpus: remove dead !SMP code
+Date: Mon, 30 Nov 2026 16:28:05 -0500
+Message-ID: <20261130212830.373057-3-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,16 +97,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127094729.1061755-2-xiaoning.wang@oss.nxp.com>
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-On Fri, Nov 27, 2026 at 05:47:23PM +0800, xiaoning.wang@oss.nxp.com wrote:
-> From: Clark Wang <xiaoning.wang@nxp.com>
-> 
-> Add the compatible string "nxp,imx952-netc-blk-ctrl" for i.MX952
-> platforms.
-> 
-> Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+From: Daniel Wagner <wagi@kernel.org>
 
-Missing Conor's ack.
+The core scheduler recently transitioned to compiling SMP data
+structures unconditionally to reduce code complexity - see commit
+cac5cefbade9 ("sched/smp: Make SMP unconditional").
+
+In alignment with this philosophy of reducing dual-path maintenance,
+this patch removes the #ifdef CONFIG_SMP guards and the dedicated !SMP
+fallback logic here.
+
+While the !SMP path provided a slightly simpler execution flow for
+uniprocessor kernels (avoiding SMP-specific overhead), maintaining these
+separate code paths adds unnecessary complexity and testing burden.
+Removing these guards simplifies the codebase by standardizing entirely
+on the SMP logic, which safely resolves to single-CPU operations on UP
+configurations.
+
+Signed-off-by: Daniel Wagner <wagi@kernel.org>
+Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
+Reviewed-by: Hannes Reinecke <hare@suse.de>
+Acked-by: Frederic Weisbecker <frederic@kernel.org>
+Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ lib/group_cpus.c | 20 --------------------
+ 1 file changed, 20 deletions(-)
+
+diff --git a/lib/group_cpus.c b/lib/group_cpus.c
+index e6e18d7a49bb..b8d54398f88a 100644
+--- a/lib/group_cpus.c
++++ b/lib/group_cpus.c
+@@ -9,8 +9,6 @@
+ #include <linux/sort.h>
+ #include <linux/group_cpus.h>
+=20
+-#ifdef CONFIG_SMP
+-
+ static void grp_spread_init_one(struct cpumask *irqmsk, struct cpumask *nm=
+sk,
+ =09=09=09=09unsigned int cpus_per_grp)
+ {
+@@ -564,22 +562,4 @@ struct cpumask *group_cpus_evenly(unsigned int numgrps=
+, unsigned int *nummasks)
+ =09*nummasks =3D min(nr_present + nr_others, numgrps);
+ =09return masks;
+ }
+-#else /* CONFIG_SMP */
+-struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks)
+-{
+-=09struct cpumask *masks;
+-
+-=09if (numgrps =3D=3D 0)
+-=09=09return NULL;
+-
+-=09masks =3D kzalloc_objs(*masks, numgrps);
+-=09if (!masks)
+-=09=09return NULL;
+-
+-=09/* assign all CPUs(cpu 0) to the 1st group only */
+-=09cpumask_copy(&masks[0], cpu_possible_mask);
+-=09*nummasks =3D 1;
+-=09return masks;
+-}
+-#endif /* CONFIG_SMP */
+ EXPORT_SYMBOL_GPL(group_cpus_evenly);
+--=20
+2.55.0
+
