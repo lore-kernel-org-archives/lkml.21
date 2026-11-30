@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036176;
-	b=S4dZ30xybpIVah7g37YF0aiSBklmUZon7RpsSxm/nx3ilaihURfooNG4IxEmjL2yUb+5
-	 hzc/2SlLCKnNwL6tIWiggN2StoAnSKL9B152Pf4sO/3H47QQidqn9RoTTtD7qN7DYnCig
-	 SlOLElqbVcv0EIMuFRAQvBAEU7UYxECm4z0zrBJ+qAlN1VaecnYbmItDwcKqDaxm5cWEg
-	 iiOKs7owMMJWpt6rxJksihVtmChernESI0Zcnk49J+Dt2iPrCt9q/hqYovL1FVJTWsy+9
-	 MbmZl2mWNNWsA/q6viTnNljP1zAyzjJ2zGo4EV3wL/2RrcPUA9i5WiwoZyTQAhnIkkA==
+	t=1796036193;
+	b=BmBgbmWY1aRNe6MKbxomcxnqYqVp5HNew/2c143CQP35c3ZVzzJZ3HE8uH1KNayusgGM
+	 IwfynHyqI26qkiZcJyA3urBl77YxVor1VFU2Wplm8ZI/UdraEWxGGeMiud/jLO4TKSliy
+	 jRj40vHdbN9s/vbBj/G5Jg3DS0YZWTfSmmSy4lEI+KMmFWlcifpaHSKxFWSjwSl4lIn9n
+	 7Go8SJGMmNyfJSKfP53ScsVh7VXybcpUnqoaLvuNqfyzbjeBHyoyH12z0ZwnD3xiCnyGG
+	 VjIWQLPFaR+3Ug/wUNh9LxrVhfQn6KopCFvUT4N3Oxa6oCwgsYh915CYf7ph1asdPKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036176;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=T802uOvhUJiiddyWWOvCQLtPHSY3E7/pFrV3qefeez4=;
-	b=Nd9cJE3+YVahJV0VLIUj53M25QKBayN3g3Qc2qk0LJAEHEZOqAqg+1qcPBTDwbDKEN0c
-	 SfaTTyvFSdNQeyxn51mJo3IK7Ly8alTVj0tmyElzBj8MaEiiwMMz+TxcU27k0ludFaBvJ
-	 8ttCNbRMjpWQ/uc6Zwm/tnIOC2GHHnZcUr29g1Xe3FYQNELXJcYQe+ua8MEWYh1ZRCSBL
-	 IhW2ZJuZ2eX9m61cGT0S2wmIH1/42VHGUX9nK+JNrXyiNETkMApoMUZaze3cMWUxF3w4T
-	 DLsAu6vZha1WrXOXa/T66lOsb/ixsyx6kp5NUtMt4RLawTK4+jXw06khtH5TU2rPCBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036193;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=mSMWpxcfuA1K8OzwYasdPDH7ZOGuONs3LG3Y+iQKNA4=;
+	b=xkNVCxsxo8Tx53RexOwR3EKpZLphu/tU+87b31BGQ/MmvqQ/z6dg0Fg7021WM/5U9ANd
+	 Yd+1H5bC0e/GwheQFyMgl3oareDe3EBwHQgAOgHvhSeOlfsseJxyA6vyBBh85kOpOClXW
+	 bOsPEBV2StRUKgoywrnKHdyW99VWE7kPweW1io5VU9qG6roSgIsoDjaJap8pZrn+H1nX3
+	 zwj1qMWBZgra6vFW+DB4VUQ6SKi/P7qN1aL/2X5lExMYRDBCPS68qtQOwMZE1wsq2jFF5
+	 gf30eB0JlqPz+5NhWPQ3pKL26vg5ijrcQ3uluhT0KnSVGvT3QLO+9bsWULpsB+D9R4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XU2XS+GT;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7FF7606A33A;
-	Mon, 30 Nov 2026 10:56:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FF7606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUWrNbiC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C975606A320;
+	Mon, 30 Nov 2026 10:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XU2XS+GT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4630E1570;
-	Mon, 30 Nov 2026 02:56:12 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABDBC3F86F;
-	Mon, 30 Nov 2026 02:56:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796036175; bh=WUYUlS4AC5dQawdVfGd4+ziNIyQxnIIlY0NaxLGdOpo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=XU2XS+GTwQ4Nk0UjarCg6I6or9qVQEJXb6a5pu3fkqu+nT8w7nSLV1v3mfiK7UXaI
-	 c7t5Ydlpim3ndgllPjwCuGw5gCo7YqyERUMKs6sKXJoqzugFwkF2CqFHmCNPbUAoml
-	 gY4mvEQQ2rCbYLbn6jMQBxg69M0dYl0L4O2FxMJ4=
-Date: Mon, 30 Nov 2026 10:56:12 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Ping Li <leeonion.muyu@gmail.com>, robh@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	will@kernel.org, mark.rutland@arm.com
-Subject: Re: [PATCH v2 1/2] perf: arm_spe: Validate the inverse event filter
- against PMSNEVFR_EL1
-Message-ID: <20261130105612.GK861809@e132581.arm.com>
-References: <20261130061331.90095-1-leeonion.muyu@gmail.com>
- <20261130061331.90095-2-leeonion.muyu@gmail.com>
- <da259d87-6b50-4598-9c7b-8f2aa978d8a1@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUWrNbiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79ED01F008A0;
+	Mon, 30 Nov 2026 10:56:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036192;
+	bh=mSMWpxcfuA1K8OzwYasdPDH7ZOGuONs3LG3Y+iQKNA4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=QUWrNbiCZMWKJmtbGYThe31/69d4iJmBgzQuWi+BZEYtHZpU2W1YKWwzaTUkHj1n6
+	 zsBj0oXSBdo5ONiTOOmyDL0o5ebOu1VQVrQKPQdvliwP84VV9lYIMXOitxIoYHf6J8
+	 KVUffmk6jVuVvl3HU+i/xjIQNPkJ8Xf5Uwv096C6FfSaY6FHQsy6c8/JE7oqyqhIpf
+	 4SdozBKOcwh9QxhKI9NSYov/RvvbpTW7QOLYqBDwLZ9Xuw4LIZQH+JrxX6hO0Skya4
+	 tJlZ97p9i1agQLNcMvu4d/SkASZOXj9+SVxVuq+Xfs/iHKh44NGf0hheC3c63As7Zr
+	 tEmg89RbeZsrA==
+From: David Hildenbrand <david@kernel.org>
+To: David Hildenbrand <david@kernel.org>, 
+ Oscar Salvador <osalvador@suse.de>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261130-feat-memhp-try-online-node-v1-1-b65dd4a9af92@linux.dev>
+References: <20261130-feat-memhp-try-online-node-v1-1-b65dd4a9af92@linux.dev>
+Subject: Re: [PATCH] mm/memory_hotplug: return early from try_online_node()
+ for online nodes
+Message-Id: <179603619019.5163.7031883770685052728.b4-ty@b4>
+Date: Mon, 30 Nov 2026 11:56:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,45 +62,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <da259d87-6b50-4598-9c7b-8f2aa978d8a1@linaro.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On Mon, Nov 30, 2026 at 10:42:48AM +0000, James Clark wrote:
-> On 30/11/2026 06:13, Ping Li wrote:
-
-> > config3 is validated against the mask probed from PMSEVFR_EL1, even
-> > though it is written verbatim to PMSNEVFR_EL1. Implementations are
-> > expected to use the same bit positions for the two registers, but the
-> > borrowed mask also lets an invalid config pass the early check when
-> > FEAT_INV_FILT_EVT is absent, deferring the error to the later
-> > PMSFCR_EL1.FnE feature check.
-
-When read v1, I thought pmsnevfr_res0 could prevent the inverse
-event filter from being configured when FEAT_INV_FILT_EVT is not
-supported.
-
-However, the current driver already prevents this in event init:
-
-  if ((FIELD_GET(PMSFCR_EL1_FnE, reg)) &&
-      !(spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT))
-        return -EOPNOTSUPP;
-
-> > Probe the supported filter bits of PMSNEVFR_EL1 separately and
-> > validate config3 against its own mask. Keep a full mask when the
-> > feature is not implemented so that any attempt to use the inverse
-> > event filter is rejected at the earliest opportunity.
-> > 
-> > Fixes: 8d9190f00a975 ("perf: arm_spe: Add support for SPEv1.2 inverted event filtering")
+On Mon, 30 Nov 2026 01:37:51 -0500, Qiliang Yuan wrote:
+> cpu_up() calls try_online_node() for the node of every CPU it brings up,
+> so that a CPU on a memoryless node that is not online yet gets its node
+> onlined first. try_online_node() takes mem_hotplug_lock for write with
+> mem_hotplug_begin() before it checks whether the node is online.
 > 
-> I don't think this actually fixes anything or is required. The ARM states
-> that the availability of filters are based on the existence of the same
-> events and features for both inverted and non inverted filters. The pseudo
-> code also uses a single mask variable to define both filters.
+> mem_hotplug_lock is a percpu rwsem, and taking it for write waits for an
+> RCU grace period unless another writer released it shortly before.
+> Bringing a CPU online through sysfs, as done when hot-adding vCPUs to a
+> VM, therefore waits for a grace period although the node of the CPU is
+> almost always online already.
 > 
-> Unless you can show some specific exception?
+> [...]
 
-Based on above, I agreed this patch is not quite useful.
+Applied, thanks!
 
-Thanks,
-Leo
+tree: mm/core.git
+branch: memhp-7.5.misc
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[1/1] mm/memory_hotplug: return early from try_online_node() for online nodes
+      https://git.kernel.org/mm/core/c/1a4211ca
+
+-- 
+Cheers,
+
+David
+
