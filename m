@@ -1,69 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001417;
-	b=q0pWnHgd+nhQ0HnkzWGlbNWYhA6jnRFPZvd94xLpHV2F9jrzAnFaNr72iN0rHfTm1ke/
-	 hCprNo6cpduUT9mfe51ybsmr68gZharJs/73sp9V+6Qrf3b36PhMmE0Mq/Mu5sttaBgPM
-	 mxQSIIb+hZ/8OnyG4TbcW2k36bnj96gUmrZrX6mEJj5mPEgP7qefoSZDKzrH3K+O5IhCl
-	 e+HkeKX1QEORi0M1dRZln3tCxq+RBCNTN1tGMFfr3M/LNhhc6iXfOABHq/YrcId74G8Y5
-	 4vmBy9mgxeQAZOUCT/U2A/1jXZ7+Imf6HdpwMk3y4BVVESemdrjtGXPPCC/kFibcsxw==
+	t=1796001425;
+	b=cXlMEwTLdfh5cyLLhOXjXUPtsuaSANZu5XQcxTv1JiaqRer1+zV9OygeAk2iutcs7lWP
+	 Z8xGArgN/HAm84g055SzXrbkotbphM+NiUZtQq5/VaoTsXJNmn61mkFVDp7CZElNKpamd
+	 dzgLm5ubnmazyRCY8k5K91pwzzXk6JfrnvWJrKLoqfMabptGEHWygj/DdPx/ky+trBMSZ
+	 Of3JbUC2ZbDAtcJs6XmGui+b3Jjvs66+vgwI3wt6hTvJF98S+TSr8SU+CJ1Pfv7R+ToR/
+	 xuNWw3fS7ZILvWWjwTsnU8BRIuNcjaFgcLWSB0j+3kJQcXUnXQiLf0DKCEZQL2pcjmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001417;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a1HIv/j0pV213WzPa7wQMtMfiBB5Cl1Nqm5pXvp3FAY=;
-	b=kwtOhMWnT8cVv4tnqYF3420IxBW6eOYffh1gREVfGfwU1elmX87I5rJnOU/VvK3reTyb
-	 invvxI+AqNewdvFuVDxHQuyLLUwEI2B1K++509Uwb1gfPe3dmUGa6SD9SkoznScOYlEyY
-	 i4tsQ2bs6tmH2S+tycnmxubP2KIH9KRgLhA51g5/LcG7CsW2kHfYTCJYy3EvayX6LybNW
-	 19/AuI/foxv4FdBtHSFspimJ6SW/tvF+sgqHm6s5AX6pcVvir285G2tBE2Ni2bmh8yJ2/
-	 o7DCZp0k/KQzDJn2eRA71gcRPjIrQ2fNmsUYJYPw4teIq70Jc4e9a5g0SPHn4xXa4mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001425;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=yYTUbK5GDfsONpyBpkE5GdAVRjU0ENYS5GG6MbRMisw=;
+	b=guRJZjzf9K1aNED65jNrgPAIlHqNlT80UWACg+6RpAyUqYk+HWCE6lgarK1OQxCtGfIk
+	 QYC69MSXZUru4IiKatoWzBENX65s9Oq4XyPWm49e6vKXNjsRulZNgPmhZUiXZwNEMcRBV
+	 9ZwLfgIrkeV7PYUpYkM6+82bkxmqZjSwJVDgwZsYbvCDRcwocuczQ0Hk+2QTPKiJAkZat
+	 OlUi/yPo7zfCXTwcCTYYvs8+pIhwFKVmpdd/q8fj7GQOGfOChWmuzAA17jNfKLeIykKlq
+	 P3DYIfEVu/YqflSdYVIETnvhMMnqAB+Z6PLLrBVOOJeOIvu24kDg31KMAU8cl6VhTPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXpxWneY;
+	arc=none smtp.remote-ip=74.125.225.64
+Received: from mail-wr2-f0.google.com (mail-wr2-f0.google.com [74.125.225.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1425606A338;
-	Mon, 30 Nov 2026 01:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1425606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: b29160fcec5b11f19a56ed5b684f684d-20261130
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:0362f70c-99cf-48b1-8460-24fe9c2b0530,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:1f85270fea3b40e67d57c7cb537118aa,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: b29160fcec5b11f19a56ed5b684f684d-20261130
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 107909476; Mon, 30 Nov 2026 09:16:40 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/6] ntfs: roll back the size update when the attribute lookup fails
-Date: Mon, 30 Nov 2026 09:16:31 +0800
-Message-Id: <20261130011635.18589-3-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261130011635.18589-1-zenghongling@kylinos.cn>
-References: <20261130011635.18589-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DDB606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:17:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1DDB606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXpxWneY
+Received: by mail-wr2-f0.google.com with SMTP id ffacd0b85a97d-4a435d8cdaaso2183994f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:17:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796001423; x=1796606223; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yYTUbK5GDfsONpyBpkE5GdAVRjU0ENYS5GG6MbRMisw=;
+        b=iXpxWneY7NWzDfM3Y6gD3HHAWz0NGUKohFNkaJdB/5Zq7UEwxKSqfHJ4f854Je7yVs
+         Bp5vmDkFkYJw3zbCHLJQ+28q1mZ6VDLzhMZVIVrPIokqkWm6rcxxtAGDHs0N5UKUm/kc
+         J8NSErxusjnr2gfeo9jDe/hJ0J/ESkjtaZowmXxbBdADjAk/LERF2mi8miUxrQh3Io80
+         AEBE2OTuDEG1k4K/VAEobTHPX+x/2Y3Nf+TrA8nCitj/c618f1zYz+xtTmtVNgvDR8Xh
+         44mUpAeaSyoJ9k+HsqAKh29UWNf+hH76NrWMFMlsZQgHzdT+fzWNC9HoWF96xv69zbr6
+         Oziw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796001423; x=1796606223;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yYTUbK5GDfsONpyBpkE5GdAVRjU0ENYS5GG6MbRMisw=;
+        b=H73f1VuV0XpHhepeal9Oq4xRbD4rDx5DOOszwqC1BKarOuCt/NVRVK5/cmkgz33JB5
+         Xubg4tBri1lDMe3FuqhyKXPG22LeBzozCRc1otQcLrsmA4iXkytCopY+gJxGlAajPpMV
+         qMEhIAo3eRhnuxxjpEJoPl6Mikz5EgERvzQ6e8TdxVTHSv4J9oi9l+XM67xn6CDSt1Mn
+         q/wOy49LAjrPoBivNq3COy7LnekytMdHqbbdDzn6Ew8X1hTstHUWgpmKfR1wbV7hCXrD
+         gZR3QIH0E8w9Ie4ZwCkql2vym3/1coWTBCJJM/4vnob9zU/ADO0yqzSdrC7JgF9nJp2g
+         b2FQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9yh/CwWlj9mM6hSINz5SORCrgxIr8kh+aFTBqrHV8jOZK1yboupA5nfao8TohHdhILWW/Z3nR1bpGmxo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qzCWd+3FFsNCnsIplcw2WhpD2fWtMBJfZ908toOcMihdQrQTF
+	JLu8am+ogmeZmrBnxUBHNhOxt6txNc2K20zsOdmMtb/r53L3z1OK1ipSPJTEFBLcFrA=
+X-Gm-Gg: AZFdTZcnZpz2vmlqOcU0nSdYeBjg2CmiNFEbqjZic+axmAHDZebRnLloFLLeRtkmeol
+	HLzyIMpwyhHaOINak34u0zow3U5WlmM3785wErlCzWYFppvl3K5JntQDXXI8Fw0EVaDExUrjQmL
+	OZ3X6vLJa2uvEWDs7XTJAznOkHGhhQyL3Joo9DQFQEu7QtuHJvYOhFNfAFHGqukDWr8Nm/cCdp2
+	+6oyKiq8fIXsYjpaIQtFCm7NL8X8w4HnmBUxS03VFUp9S6RTYq9uhokluxcSiHe6jYaA3CjmRHm
+	HT+7MBxYnA/k0M1+zd6xdoUXNdyPkwsFO1ef4rFVa1nM4REowV/hd4zW2zto/Iyz9joOYY4tvwd
+	hiJxKPsr3xgJulT9pCI/CVKIG/RhcLCykJrBzhGnzsBez4MM8rBrXbPYlxsnnvJS63hg+HBpSFO
+	FrvOp/qcfKsbkco6cfiYtFs/L14VoZCxTkaxAjWW5E9gV4nfOvYAvjopRD/zk+2uZhNyCU8SYLf
+	Ju5jSLtT9dYUE5R63pnG9rZ5HqvJgBLMyR6mapvFHUpQUMw5qD46Ka9/9n4gBwFlioweExm4KVB
+	fxtqMkZaQYvPPpfrwjP2/IZdLWtgcvGOfwm6
+X-Received: by 2002:a05:600c:5303:b0:4a2:1a:a11d with SMTP id 5b1f17b1804b1-4bb88785d24mr624462305e9.0.1796001423099;
+        Sun, 29 Nov 2026 17:17:03 -0800 (PST)
+Received: from [192.168.1.11] ([31.94.68.154])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm67144745e9.1.2026.11.29.17.17.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 17:17:02 -0800 (PST)
+Message-ID: <dd25c767-190d-4ba7-aa67-0f537099c391@gmail.com>
+Date: Mon, 30 Nov 2026 01:17:01 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,219 +90,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Richard Lane <richardlanedev@gmail.com>
+From: Richard Lane <richardlanedev@gmail.com>
+Subject: [PATCH v5 3/3] drm/amd/display: report synced displays to PowerPlay
+ on DCE <= 10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ntfs_enlarge_attribute() truncates the attribute to the end of the
-write before looking it up again, because the truncation can move the
-attribute to a different mft record. If the lookup fails, the write
-fails but the attribute stays extended.
+On DCE 11.0 and 11.2, bw_calcs() computes all_displays_in_sync via
+resource_are_streams_timing_synchronizable(), and
+dce11_pplib_apply_display_requirements() copies it to
+pp_display_cfg->all_displays_in_sync.
 
-Undo the truncation before returning the error. A resident resize
-shrinks the value in place without sleeping on a folio, so it is
-safe under mrec_lock. A non-resident shrink has to drop the folios
-beyond the old EOF, which cannot happen under mrec_lock: writeback
-locks a folio and waits for mrec_lock in
-ntfs_write_iomap_begin_non_resident(). Defer it to
-ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
-ntfs_setattr_size(): truncate_setsize() outside the lock, then
-__ntfs_attr_truncate_vfs() under it, after re-checking that no
-concurrent write took over the extension. If the rollback fails,
-mark the volume and sync i_size with data_size.
+However, DCE 6, 8, and 10 (including iMac15,1 on DCE 8 and iMac17,1 on
+DCE 10) use dce100_validate_bandwidth()—which does not call
+bw_calcs()—and dce_pplib_apply_display_requirements() in
+dce_clk_mgr.c, leaving pp_display_cfg->all_displays_in_sync unset
+(false). Because PowerPlay is not informed that the streams have
+synchronized vertical blanking intervals, SMU7 prevents MCLK switching
+at idle or causes modeset underflows.
 
-Fixes: af0db57d4293 ("ntfs: update inode operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Set context->bw_ctx.bw.dce.all_displays_in_sync in
+dce100_validate_bandwidth() using
+resource_are_streams_timing_synchronizable() and copy it to
+pp_display_cfg->all_displays_in_sync in
+dce_pplib_apply_display_requirements(), matching the existing DCE 11
+flow.
+
+Signed-off-by: Richard Lane <richardlanedev@gmail.com>
 ---
- fs/ntfs/inode.c | 129 ++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 125 insertions(+), 4 deletions(-)
+ .../gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c  | 3 +++
+ .../drm/amd/display/dc/resource/dce100/dce100_resource.c | 9 +++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 4fbdcd459652..1eda23c387bc 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3838,12 +3838,24 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
- }
- 
- static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
--					 struct ntfs_attr_search_ctx *ctx)
-+					 struct ntfs_attr_search_ctx *ctx,
-+					 bool *deferred_rollback)
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c
+index d891b3bfe2a1..1dd302ad19aa 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c
+@@ -320,6 +320,9 @@ static void dce_pplib_apply_display_requirements(
  {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct super_block *sb = vi->i_sb;
-+	unsigned long flags;
-+	s64 old_data_size;
- 	int ret;
+ 	struct dm_pp_display_configuration *pp_display_cfg = &context->pp_display_cfg;
  
-+	/*
-+	 * Snapshot the old data_size under size_lock: it is the rollback
-+	 * target, the other sizes are updated by ntfs_attr_truncate()
-+	 * itself
-+	 */
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	old_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
++	pp_display_cfg->all_displays_in_sync =
++		context->bw_ctx.bw.dce.all_displays_in_sync;
 +
- 	if (pos + count <= ni->initialized_size)
- 		return 0;
+ 	dce110_fill_display_configs(context, pp_display_cfg);
  
-@@ -3853,7 +3865,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 	if (NInoCompressed(ni))
- 		return -EOPNOTSUPP;
- 
--	if (pos + count > ni->data_size) {
-+	if (pos + count > old_data_size) {
- 		ret = ntfs_attr_truncate(ni, pos + count);
- 		if (ret) {
- 			ntfs_debug("Failed to truncate attribute");
-@@ -3865,7 +3877,56 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 				       CASE_SENSITIVE,
- 				       0, NULL, 0, ctx);
- 		if (ret) {
--			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
-+			int rollback_err;
-+
-+			/*
-+			 * The truncation already happened, so undo it
-+			 * before returning the error.  A resident resize
-+			 * shrinks the value in place, and the conversion
-+			 * to non-resident uses FGP_NOWAIT, so it never
-+			 * sleeps on a folio under mrec_lock.
-+			 */
-+			if (NInoNonResident(ni)) {
-+				/*
-+				 * Dropping the folios beyond the old EOF
-+				 * cannot happen under mrec_lock: writeback
-+				 * locks a folio and waits for mrec_lock in
-+				 * ntfs_write_iomap_begin_non_resident().
-+				 * Let the caller roll back with the lock
-+				 * released.
-+				 */
-+				*deferred_rollback = true;
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					 ni->type);
-+				return ret;
+ 	if (memcmp(&dc->current_state->pp_display_cfg, pp_display_cfg, sizeof(*pp_display_cfg)) !=  0)
+diff --git a/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c
+index 97ea22af5d2b..0c4b51c46f64 100644
+--- a/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c
++++ b/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c
+@@ -888,6 +888,14 @@ enum dc_status dce100_validate_bandwidth(
+ 		/* TODO implement when needed but for now hardcode max value*/
+ 		context->bw_ctx.bw.dce.dispclk_khz = 681000;
+ 		context->bw_ctx.bw.dce.yclk_khz = 250000 * MEMORY_TYPE_MULTIPLIER_CZ;
++		context->bw_ctx.bw.dce.all_displays_in_sync = context->stream_count > 1;
++		for (i = 1; i < context->stream_count; i++) {
++			if (!resource_are_streams_timing_synchronizable(context->streams[0],
++									context->streams[i])) {
++				context->bw_ctx.bw.dce.all_displays_in_sync = false;
++				break;
 +			}
-+			rollback_err = ntfs_attr_truncate(ni, old_data_size);
-+			if (rollback_err) {
-+				s64 current_data_size;
-+
-+				/*
-+				 * The sizes may be inconsistent now.
-+				 * Mark the volume and sync i_size with
-+				 * data_size.
-+				 */
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				current_data_size = ni->data_size;
-+				read_unlock_irqrestore(&ni->size_lock, flags);
-+
-+				i_size_write(vi, current_data_size);
-+				NVolSetErrors(ni->vol);
-+				ntfs_error(sb,
-+					"Failed to look up attr %#x and "
-+					"roll back the size update: %d",
-+					ni->type, rollback_err);
-+			} else {
-+				/*
-+				 * Rollback succeeded, the sizes were updated
-+				 * by ntfs_attr_truncate() itself
-+				 */
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					ni->type);
-+			}
- 			return ret;
- 		}
++		}
+ 	} else {
+ 		/* On DCE 6.0 and 6.4 the PLL0 is both the display engine clock and
+ 		 * the DP clock, and shouldn't be turned off. Just select the display
+@@ -900,6 +908,7 @@ enum dc_status dce100_validate_bandwidth(
+ 			context->bw_ctx.bw.dce.dispclk_khz = 0;
+ 
+ 		context->bw_ctx.bw.dce.yclk_khz = 0;
++		context->bw_ctx.bw.dce.all_displays_in_sync = false;
  	}
-@@ -4085,6 +4146,61 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
- 	return ret ? ret : written;
- }
  
-+/*
-+ * ntfs_inode_rollback_enlarge - undo the size update that
-+ * ntfs_enlarge_attribute() deferred
-+ *
-+ * Like ntfs_setattr_size(): truncate_setsize() drops the folios
-+ * beyond the old EOF with mrec_lock released, then
-+ * __ntfs_attr_truncate_vfs() shrinks the attribute under mrec_lock.
-+ * The stream ioctl already holds the invalidate lock, so only the
-+ * internal attributes take it here.
-+ */
-+static void ntfs_inode_rollback_enlarge(struct inode *vi,
-+		struct ntfs_inode *mrec_ni, s64 new_data_size,
-+		s64 old_data_size)
-+{
-+	struct ntfs_inode *ni = NTFS_I(vi);
-+	bool stream = ntfs_inode_is_named_stream(ni);
-+	unsigned long flags;
-+	s64 current_data_size;
-+	int rollback_err = 0;
-+
-+	if (!stream)
-+		filemap_invalidate_lock(vi->i_mapping);
-+
-+	truncate_setsize(vi, old_data_size);
-+
-+	mutex_lock(&mrec_ni->mrec_lock);
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	current_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	if (current_data_size == new_data_size)
-+		rollback_err = __ntfs_attr_truncate_vfs(ni, old_data_size,
-+				old_data_size);
-+	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (rollback_err) {
-+		/*
-+		 * The sizes may be inconsistent now.
-+		 * Mark the volume and sync i_size with
-+		 * data_size.
-+		 */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		current_data_size = ni->data_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		i_size_write(vi, current_data_size);
-+		NVolSetErrors(ni->vol);
-+		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
-+				rollback_err);
-+	} else if (current_data_size != new_data_size) {
-+		/* A concurrent write took over the extension. */
-+		i_size_write(vi, current_data_size);
-+	}
-+
-+	if (!stream)
-+		filemap_invalidate_unlock(vi->i_mapping);
-+}
-+
- s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
-@@ -4095,6 +4211,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	loff_t old_data_size, old_init_size;
- 	s64 ret;
- 	bool modified = false;
-+	bool deferred_rollback = false;
- 
- 	WARN_ON(!NInoAttr(ni));
- 
-@@ -4141,7 +4258,8 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 
- 	old_data_size = ni->data_size;
- 	old_init_size = ni->initialized_size;
--	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
-+	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
-+				      &deferred_rollback);
- 	modified = ni->data_size != old_data_size ||
- 		   ni->initialized_size != old_init_size;
- 	if (ret)
-@@ -4184,6 +4302,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	ntfs_attr_put_search_ctx(ctx);
- out_unlock:
- 	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (deferred_rollback)
-+		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
-+					  old_data_size);
- 	if (modified && ntfs_inode_is_named_stream(ni))
- 		ntfs_stream_update_base_time(base_ni);
- 	return ret;
+ 	return DC_OK;
 -- 
-2.25.1
-
+2.55.0
