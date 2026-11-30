@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.208.142.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033870;
-	b=DK1yCTyHYYc6/8Qcw0+Bu9Ws7R+eNCjE9+8T0cGU9xLM9sMayRtyFNYuxzxhDn+wQt61
-	 /QzJgLqg3qSjhnORnCaHyEWoA2eZPhzOmdS3875EBqfxZf8gOZ51N5D+gsMkHK39JKEUe
-	 D766iHL2jKBEch4/54aeFbuuK8vYZ75bdDD3ZaoiuTzbzKLVB8MjIYKfeXyNpEy1gfelT
-	 EMK28FMX9paiEiivUAl3uZcZEWd3n/fBRQDaElkxCjBk0SM53xcl8tdWVxYgmc4Ho/kVQ
-	 u0FG6foX3+pE4UGrD3XOs+gRLLadDphQ6cMTtGtss/jZN2ZaYWbKuUwyZ0t2IdNJGVA==
+	t=1796033869;
+	b=1NtKKO7JtcA++QgpTvq2CZajHvuoT/dXjHTlhreoTC2zHn+ZqKVoKam11HHMYF09oeWv
+	 4lWvG3DnLEzdp9R54b2uxSkijaaUgqL6+taZf64gNSiKLoAau8Y2LJsOsJizDqdvtRxTB
+	 zxRTBlrVnxSf0ASRLyDniL0g/cDcIiUAVUzTcpkwTgcHIL3vYwch5Yot7mixTjIQtV+qz
+	 p0FMmsvalKMX9HeiwINI2lv9GHP2UEBbXOXBjHD2aBaWZmNlFWB+R6caIPYUkj0cX9GXX
+	 GqdJrXL5kcdm7jNnwfvn723JeWR8g8MBom+8cWXi3rbM4saxeFlKju79bqBF0TaS5QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033869;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H7prNxydPw1xNNIbEusOfbprjO508j1MYgNnK2vAVBk=;
-	b=dl/fCQPhGuY5y5f1FLsFJs7s6THmtStfcDCXg1AgQykk899Bei/jdTfz44pKEtpjNLLC
-	 oKMbLO8ebQIrcU2a/8tNLO9IBqutyoDyDjPMg97N8yooq3hJkAoJaLAeP85gKzPD5AKjE
-	 dEMkq6qOvqEV1yW9YxAeuXLcX5v6p+OjbFXhmAo/x+Io2Cde3+Wt8CB/jnJdkPG9igE+E
-	 PfF9955VpLHg2xOVGzdFrzYuq3RRxYX6PkShVgCfW4DzohGQR6fBffsilwVcmqJ3L5kLl
-	 8WII1wMVsQpr+exdz0xbXvA5SX5eWwkY1d4gp4sfWYH5SSpJFA+QfNcTQ/nYyr/IQMA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=q1JIeXCTH0KxC22RX9I7Svj+e9uEawyim/eHh5JlV54=;
+	b=lZRjHwY594CjXxro6V6q4cKn6vhGkRI/3oMZHOTcZU6R9NCzpGwxTSjpRgpx+bFOV2Fm
+	 my2XyZSZi209f11YaEsClsvSr9cos0dugS8djNLRFxiVTdGaFRrPX6y6+GRpkxjqceFDF
+	 IU/leT+Uiy/FRh8BI45FP0+g7whvmZD/sTPEvp2zCRK6sTQc9cCdO1UDdugOooB1BbR9F
+	 84OifEbvTT2355rnansNSUtVcZAmPi8ll4rZuezQx6bj9HCUwW28GLjA5la5xk4socv+H
+	 F1yW++HnZejqzkRq0iEXcWY/pTd8YwDndP//5+C3fLV5NIVxRhzWESznavLLWNn7EDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernelriot.com;
 	spf=pass smtp.mailfrom=kernelriot.com;
-	dkim=pass header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=cvlCPaN7;
+	dkim=pass header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=BHPMNR+e;
 	arc=none smtp.remote-ip=74.208.142.49
 Received: from mail.kernelriot.com (mail.kernelriot.com [74.208.142.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2425606A339;
-	Mon, 30 Nov 2026 10:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2425606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1622606A32A;
+	Mon, 30 Nov 2026 10:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1622606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kernelriot.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelriot.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=cvlCPaN7
+	dkim=pass (2048-bit key, unprotected) header.d=kernelriot.com header.i=@kernelriot.com header.a=rsa-sha256 header.s=kr2026 header.b=BHPMNR+e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernelriot.com;
-	s=kr2026; t=1796033863;
-	bh=d7ain5kp4/FsfYLhATY2geFCF5JIWSERlsMk/j1GLOY=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:From;
-	b=cvlCPaN7IJkuIT2nRefKCIZGjsEZVyQS+l3IBVGu7RD64xlKrQV1Bj6cHnJN4ow7Z
-	 f/eg4VPPaCjNkUvzlWhPo92UIvj3L1R09NsWnTwYMp9Ase4l+YByjhGCR08BzUvFjq
-	 F3jJ+22yMtxgpY7G7UBs3YjC8Af8rj1DpiDVJ4Bwhmtb6C8JwFv6jDg76qgE2R8L5d
-	 g/cOpmCZzNP0dEBxzRwjyHF5BeRGepTmmB3VjAaZ9RGsvueg/AmqD+cyAhaCJwf38N
-	 iz9Id5ZaD2g7V483s05+Cjyxy38pzgzES7XrzQ3Dd1C9ah+7AYD+mKI87Ls23SqUXN
-	 atGNtf0BZAxhg==
+	s=kr2026; t=1796033862;
+	bh=oRreBuFzyNXCHmScsDDF4V3YlQRUduSSNPkU9Ol3Sko=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=BHPMNR+eHEqV8BMUWrcyMJ4ZXvjj0ev0noDvyp/WC5Kubj+uvOaPcvn9MfVdv/k/I
+	 W7NcCiNzGSKEO76fhB1g82+oWdZejajv1dtt5wXH9Ijzgavg18KnX6lC3oaqq2Jtkz
+	 SkgFVWiWAompyxjQy0QbEebPtoYxzA1yH3sQgWAram79lEBYlX68IG7P2/VG/QmnFj
+	 rfLawkMFO74j05IVK8NU5+ORKwsKmmuXy+bMP8bwR6EislaeDZZFiLDlasWb/ILmRD
+	 zqLGoRoSFA2bvhnti3Y1E2vevbkbW018k0Yk9Q6+WAE3/p61axqGAYCVhx0ouD0cSz
+	 FxJoOk9t3juLA==
 Received: by mail.kernelriot.com (Postfix, from userid 995)
-	id 5C2A981B0D; Mon, 30 Nov 2026 10:17:43 +0000 (UTC)
+	id 5A02681B0C; Mon, 30 Nov 2026 10:17:42 +0000 (UTC)
 From: Magnus Leatti <magnusleatti@kernelriot.com>
 To: Yao Zi <me@ziyao.cc>,
 	Maxime Chevallier <maxime.chevallier@bootlin.com>,
@@ -62,12 +61,10 @@ Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 1/2] net: stmmac: dwmac-motorcomm: remove the device at shutdown
-Date: Mon, 30 Nov 2026 07:16:59 -0300
-Message-ID: <20261130101700.1715598-2-magnusleatti@kernelriot.com>
+Subject: [PATCH net-next v3 0/2] net: stmmac: dwmac-motorcomm: shutdown hook and Wake-on-LAN from S5
+Date: Mon, 30 Nov 2026 07:16:58 -0300
+Message-ID: <20261130101700.1715598-1-magnusleatti@kernelriot.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130101700.1715598-1-magnusleatti@kernelriot.com>
-References: <20261130101700.1715598-1-magnusleatti@kernelriot.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,33 +76,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-No .shutdown here, so reboot, kexec and power-off leave the MAC and
-DMA running. This chip keeps its registers through S5 too.
+YT6801 accepts "ethtool -s eth0 wol g" today, but ignores magic packets.
+This series makes S5 Wake-on-LAN work. My patches here touches only the
+glue.
 
-Hook .shutdown to stmmac_dvr_remove(): interface closed, DMA and MAC
-stopped, PHY dropped.
+v1 called stmmac_suspend() from .shutdown and Yao rejected that [1].
+This is the design proposed by Yao, remove the device at shutdown, reset
+the chip and let it arm itself.
 
-Fixes: 02ff155ea281 ("net: stmmac: Add glue driver for Motorcomm YT6801 ethernet controller")
-Suggested-by: Yao Zi <me@ziyao.cc>
-Signed-off-by: Magnus Leatti <magnusleatti@kernelriot.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Tested-by: Giuseppe Nespolino <g.nespolino@gmail.com>
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c | 1 +
- 1 file changed, 1 insertion(+)
+Patch 1 just wires .shutdown to the existing remove.
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-index 42f0b11a7b60..63ce2301a0f6 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-@@ -374,6 +374,7 @@ static struct pci_driver dwmac_motorcomm_pci_driver = {
- 	.id_table = dwmac_motorcomm_pci_id_table,
- 	.probe = motorcomm_probe,
- 	.remove = motorcomm_remove,
-+	.shutdown = motorcomm_remove,
- 	.driver = {
- 		.pm = &stmmac_simple_pm_ops,
- 	},
+Patch 2 arms WoL: after remove, it resets the chip, restores the cleared
+packet-wake bit, enables PME and drops to D3hot.
+
+Tested on a Celeron N3350 mini pc, NIC soldered, net-next at
+6964ff21c5d8 with storm fix [2].
+
+  net-next  wol g                   no wake, 3 of 3
+  patched   wol g                   no wake on the address in use,
+                                    wake on the eFuse address, 5 of 5
+  patched   wol g, 15 min off       same, 1 of 1
+  patched   wol ug                  same, 1 of 1
+  patched   wol u, unicast frames   no wake, 1 of 1
+  patched   wol d                   no wake, 1 of 1
+  patched   wol g, interface down   no wake, 1 of 1
+  patched   wol g, wakeup disabled  no wake, 1 of 1
+  patched   wol g, reboot           reboots, link back, 3 of 3
+  patched   wol g, kexec            new kernel, link back, 1 of 1
+  patched   wol g, hibernate        same, resumes, link back, 2 of 2
+  patched   wol g, cable out, in    no wake, 2 of 2
+
+19 patched shutdowns, all clean.
+
+Hibernate on this box ends in a normal power-off (S4 is off in the
+BIOS), so it goes through .shutdown and arms the same way.
+
+The last row is a true power loss: So if power drops, it just won't
+wake. Meaning: It needs to be shut down cleanly through the driver
+again. FWIW the vendor driver does the same: wakes after a normal
+power-off, sleeps through everything after a power loss. So its a
+hardware thing and not something a driver can fix.
+
+BTW stmmac has an old bug here: if a resume fails, NAPI stays off, and
+then closing the interface just hangs in napi_disable().
+
+Changes in v3:
+ - Patch 1: added the Fixes tag (Yao).
+ - Patch 2: dropped the test numbers from the commit message and two
+   comments (Yao).
+ - No code change.
+ - Collected Reviewed-by from Maxime and Yao, Tested-by from Giuseppe.
+
+Changes in v2:
+ - .shutdown no longer calls stmmac_suspend(). It removes the device.
+ - A reset arms the chip, no more OOB WoL or MAC address writes.
+ - D3hot at power-off, v1 stayed in D0.
+ - Magic packet only, on the eFuse address.
+ - The wake condition is read under RTNL.
+ - Added Suggested-by Yao on both patches.
+
+v2: https://lore.kernel.org/netdev/20261120102754.778283-1-magnusleatti@kernelriot.com/
+v1: https://lore.kernel.org/netdev/20261116091757.1656602-1-magnusleatti@kernelriot.com/
+
+[1] https://lore.kernel.org/netdev/avsTEglKKD_wl_Fi@pie/
+[2] https://lore.kernel.org/netdev/20261113103236.2184751-1-maxime.chevallier@bootlin.com/
+
+Magnus Leatti (2):
+  net: stmmac: dwmac-motorcomm: remove the device at shutdown
+  net: stmmac: dwmac-motorcomm: support Wake-on-LAN from S5
+
+ .../ethernet/stmicro/stmmac/dwmac-motorcomm.c | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+
+base-commit: 81159a672c331993566a12ad8e07532b38355cba
 -- 
 2.56.1
 
