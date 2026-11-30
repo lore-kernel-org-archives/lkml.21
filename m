@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055973;
-	b=kYx2lm7uOGR9IuwuniccOzZDs2d9IwyeawgKUT0wXbKf47Uj3xCDyS5v0p7dP2fGXbUq
-	 +yMjgcsTGOjOK7nQSJDy/F6zbOGo5n0ByQhr9K5foBYlW5f1SvMWpmEpjDDzYoUoH0Fzp
-	 KiRfdKi8FevlhDHRq56UPvOwNiXW8OQI2723Ho6snbEut5IQKh7CwprIM/rQghjxfft2x
-	 ehXRPLDvpOUSEB24bjrnrC38iGmonhg5MPVC6xbPQg8Dc/Y/v8RQHP57Y1OtiCpRFvPVh
-	 n2YxoTcURbJM3rGSD5Oa0J5pxTvlOsKVVDrwNDAbqvoEejL9gDqD9Lw4hfhn02DvzSA==
+	t=1796055980;
+	b=Tnua2/kCBg3JzuVinl8y6UL51d0plmJIsDhy1PxzLF1XkPfAHDx39YZxNFIjuxQGc+n/
+	 6SjjJtGrdM/cCVm+3jD+Ut3QxNojhu8y4Kl9uUB/GZAMOco2DsXvcUZh0jSERNwScOL8e
+	 J9+ZiVPvZ2HGX/fdRmCZ0DLlxVF6lYX+SlWfYWVJuFpWkFRRRQ006hfZk1xOgIXGTyMMj
+	 0wPDfxghANQfwMi9H01EOMxvy2cAC8xSIQ09q/Phomp0O7sApjN3IK9+Ebg0HJfURxGWd
+	 BKbETtIJ7CJtR3XLbBKenkvwdMFdbQtMQaMZeFvpiuWk0UiOzRcHyMaPB0cTLFMqhmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=dKUwnWnpzGb+NNyQ7Cu/0QULtfofcdyrmzqBQRvxd40=;
-	b=js0EM1ir1EmE0rIvXCp6DAgocgMtZ3D91ttKxqx7X49Kfchzz9nyuMiANWDr0aPiuQc6
-	 +zGA2N8QrIURObMVUODeJNJgSWoaQ/YPuaB9ez883hAsnS3TYbMu9yFK1Cqjg9nUveH/k
-	 zzyl4QOh6SCfOl4HtUpZGJmnjgvX8koOeaLyCwgMv68SunwagdFHAeE9D4z86g1yv3UQk
-	 pJzutuCi1vnqjgpXll1+CeeGoozyunP3jdMiDuCot/2YdgGbeXFImzX1aDN+FGMGiRr1V
-	 /+6egPEgUD/z+YbG/ak5oVPhU/jN1oobvOoFGbL0qUjeG2xLMsO4JsZqOpwHTEDz6Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055980;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nEyjzLaVwQdc0UnXptUUxCEypQTqVUAC58jidGR8RM4=;
+	b=UsR/lsf3sjMKS+AQ22kfQqDKiogEtP8L/QNAZv8b9+4uDcXoJSeN/XcD4AdMfVHc1Qz1
+	 ZOGtwyIU+FO4QvgPFb03ClTi+QooYDyKF9j1ePLGS17GCTgOIUcLJuaAG97SS9GXQYdPq
+	 igOIljqEpofvC960/wLhDGYXYzzyqeC3D5Gzb2IKK5Fdv90sGKOyqwGaZsT2x5E2FqBXY
+	 xTSzP2D34VDXGABHTwQGYlaRSiMOYfhD4VF5aCbKjy1SvHUKDByBJeWOlQRMwv4wERPqU
+	 R0tTI4gn4CP8LrwFTPf3xpVplCBFL0ht+BYrCNTSMzthD7AIBCFqR5zl5OUQi3iEs7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BHEdMkZi;
-	arc=none smtp.remote-ip=209.85.208.70
-Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com [209.85.208.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215B0606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215B0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Muycqba2;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A652606A31C;
+	Mon, 30 Nov 2026 16:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A652606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BHEdMkZi
-Received: by mail-ed1-f70.google.com with SMTP id 4fb4d7f45d1cf-6ba4be5f951so7674566a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:26:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796055971; x=1796660771; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dKUwnWnpzGb+NNyQ7Cu/0QULtfofcdyrmzqBQRvxd40=;
-        b=BHEdMkZiPJvYG3MJQV6mWU+3kJAAXFoae2xOBW703rrb6q7A6WhGBX8A95KdS5fqpU
-         7OCVbBYf1IjZdCKFUXJL64PUpFynt64Pk7LpV/r8a4nmpd1JFOTXuGpDZJTtwh0IuiWp
-         hIUNfyoxO2hVNw0wDRmLHpvYF+LEPbQmN+NBX6xQjEvYqJsE2Z/aZa5icK40PpRvI1s0
-         E5D7ldnf9+QoQfMmDutcvP0Pt57RxRgYtPqdv18X39oXYfMkQFG34Gc4ESXOs6B7rHOH
-         J45L9EcgYUfp/XVlBsSZi5JWxdjQXj24geHD+GSiYivdLHWwE4exFb7MCXw60mv0ly63
-         szcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796055971; x=1796660771;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dKUwnWnpzGb+NNyQ7Cu/0QULtfofcdyrmzqBQRvxd40=;
-        b=ks9w97ycF8PRQPSTAhZf2duI6NpXBwob16LMyDHjTTMmimgIl9aRuaNvBNzXtPtHXF
-         KFfcqmow3vbAGd/eY+bw3s7mzjBN6MMcmLFbtEvfOfRAXWDSFb4fDtIqDBUgQsAAZ4GP
-         4uHKsGiZs+6X2Kn1DmZlguU+jE0F2pgTndSqezo4M7pQGZD2J5cPqGyWMP4LIIDkwDN3
-         EZbyc3qd+8IPTLyXAh2wjLXuJD8Yp7runAb1MSsFUxruZerSqZSk+E+hYIipHeE472SB
-         63+9oKzBYTSejwdwydd9FTozk3SGlboLXVLRMv5RF77iKR+bCBh4HJ7ycqxMj3Ef9so1
-         rNkQ==
-X-Forwarded-Encrypted: i=1; AL+hErE51dI9T9oLAsJx5O/cv8X+ylMw+GeciF+jP7AlansPnDfbvUgcflq7Xh1iP8qD1edLoFgIGf2N/KQtr+A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FYgvDpjQ9QZEB1qIDc0AYnd9S/1iyj2X7mper35O1RrMcMd8q
-	zYEAWo8tSasgRXKjBh04fYJdL9sQ8TCpgv6c1GXZ17KnfSp3tuHJ92seS2DA9EvxWSrZ+CXHPbh
-	HOVGvDQupPYvKZA==
-X-Received: from edb21.prod.google.com ([2002:a05:6402:2395:b0:6bb:6fc1:476f])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:280e:b0:6b7:d55:87d3 with SMTP id 4fb4d7f45d1cf-6ba37ea7696mr21361437a12.36.1796055970981;
- Mon, 30 Nov 2026 08:26:10 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:26:10 +0000
-In-Reply-To: <2c4bde68cd5b1ad1bbb7a3cc7d3e3139@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Muycqba2
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DDF5114BF;
+	Mon, 30 Nov 2026 08:26:15 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 166423F7D8;
+	Mon, 30 Nov 2026 08:26:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796055978; bh=NLRb1B4slCiMBDUylhq+nyaT8xD+a7zztKKlUmjtbXg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Muycqba24Sa7Xcr+0kZ+23BDEfd7bjS2Opfc8/lumvj1p0B5RbdCPjtjwu9OW95ZR
+	 v3GfOjf/7Hvw1Oa56GRn7oAkPJ7jAUtCiEG1YJpCv2nvBevq45c4U+UX2oiUZxN26g
+	 BzzmePAeVrX2vnvo9KnTXWGzQ8Wy0+8FnHO+r9DE=
+Message-ID: <26ad8d62-502d-489b-ab97-8924035d4aff@arm.com>
+Date: Mon, 30 Nov 2026 17:26:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,80 +52,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261125114932.3198836-1-jpiecuch@google.com> <20261125114932.3198836-2-jpiecuch@google.com>
- <df1075443b0ae279117917df4bf50425@kernel.org> <20261130111711.2673199-1-jpiecuch@google.com>
- <2c4bde68cd5b1ad1bbb7a3cc7d3e3139@kernel.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130162540.3997064-1-jpiecuch@google.com>
-Subject: Re: [RFC PATCH 1/2] sched_ext: Reenqueue IMMED tasks when a higher
- class wins the pick
-From: Kuba Piecuch <jpiecuch@google.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, David Vernet <void@manifault.com>, 
-	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
+To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
+ Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
+References: <20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com>
+ <20261119191607.GC70182@joneslee-macbookpro.roam.internal>
+ <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Tejun,
+Hi Broonie, Lee,
 
-On Mon, 30 Nov 2026 15:11, Tejun Heo wrote:
-> This is just from reading the code and I could be wrong, but AFAICS there
-> are three cases where wakeup_preempt_scx() finds an IMMED task on the
-> local DSQ which doesn't already have a reenqueue scheduled:
->
-> 1. The CPU is idle and hasn't picked the task which was just inserted.
->
-> 2. The CPU is in dispatch.
->
-> 3. The task was inserted with SCX_ENQ_PREEMPT or SCX_ENQ_PREEMPT_LAZY and
->    curr hasn't scheduled out yet.
->
-> In the first two, the CPU looks to be already on its way to the pick, so
-> I don't think there's much difference. In the last one, triggering from
-> wakeup_preempt_scx() may be a bit sooner, but that doesn't seem that
-> significant to me, especially given that the task was already waiting for
-> curr to schedule out, which is the latency the preempt path already
-> accepts. Am I missing something?
+On 11/19/26 20:27, Mark Brown wrote:
+> On Thu, Nov 19, 2026 at 07:16:07PM +0000, Lee Jones wrote:
+>>> This patch series adds support for the X-Powers AXP318W PMIC, which is
+>>> used recently on new boards with Allwinner SoCs (the A733).
+>>
+>> Okay, this looks good enough.
+>>
+>> Mark, do you need a PR?
+> 
+> Please.
 
-I think you're right. Put as an invariant: an IMMED task on a local DSQ
-either has a reenqueue scheduled, or its CPU is in the pick or has a
-resched pending. rq_is_open() only keeps a lone IMMED task in your three
-cases, and rq_owned_post_enq() provides the resched for them: through
-wakeup_preempt() when next_class is below ext, and through the slice
-reset and resched_curr() for PREEMPT. So when a higher class task wakes
-up, the CPU is going through __schedule() anyway, and scx_settle_pick()
-catches the IMMED tasks there if the pick lands above ext. If the pick
-lands on ext (the ext dl_server still has budget, or the woken task got
-pushed away), the IMMED task can run right after the pick.
+Is there anything we can help with to push this series forward?
+This seems to be the sole remaining blocker for the basic Allwinner 
+A733+first boards DT series, and we need the PMIC bindings ( + driver 
+support) for that to merge.
 
-There are two exceptions I know of:
+Cheers,
+Andre
 
-- A forced idle pick consumes the resched and leaves the IMMED task
-  queued with next_class at idle. That's intended (AFAIK), and a higher
-  class wakeup goes through wakeup_preempt_idle() there anyway, so we
-  don't lose anything by removing the reenqueue from
-  wakeup_preempt_scx().
-
-- Under core scheduling, the core-wide pick can dispatch on a sibling
-  that has an RT task current. It gets to do_pick_task_scx() on the
-  sibling through the ext dl_server, which lowers the sibling's
-  next_class to ext and runs dispatch with SCX_RQ_IN_DISPATCH set, so
-  rq_owned_post_enq() skips the resched. If the core pick then hands the
-  sibling its current task, nothing reschedules it, and the IMMED task
-  stays behind the RT task with next_class stuck at ext. That's the case
-  Sashiko reported, and I'll fix it in v2.
-
-  Dropping the reenqueue from wakeup_preempt_scx() doesn't make this case
-  worse. That reenqueue only runs when a task of a class above ext wakes
-  up on the sibling: because of the stale next_class, wakeup_preempt()
-  calls wakeup_preempt_scx(), and then resched_curr(). The sibling then
-  goes through __schedule(), which resets next_class from its pick, and
-  scx_settle_pick() reenqueues the IMMED task if that pick lands above
-  ext. All that's lost is the time until the sibling reschedules.
-
-So I'll drop the reenqueue from wakeup_preempt_scx() in v2, so that
-scx_settle_pick() is the only place.
-
-Thanks,
-Kuba
