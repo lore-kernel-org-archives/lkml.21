@@ -1,97 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036459;
-	b=l7XJSbHpefCbLTd3UIUUJfTlxl7Mds68BVsfmIuvr/+fbIItJBKFcTlk1wmX1Cm8VcAf
-	 0pVT2d82y2nojVmsMMFkS9vFNa8WbpNQNVSYo5iHmJyEhoyYRxRyGsgWKVIBe7xF+lvit
-	 LUNLe3y/l2HIgB5OBuTvjmzxFUf4yGBAdnt3IORY6EmohNAzh09pFjS0owRGyY8s+k7tW
-	 hXoCVirfkadl+QpXl2mR/EPfwc3UFRH2sdkBqaxCpZkzN3YqDkgGx+L1JrPMfw5Eo4gVD
-	 k45dzpFMBNRyM80ejvqgL3sQgAbSUwcHsjYS6L28ebXOoBcYM5lMd0eBMJLWg83OXqQ==
+	t=1796036466;
+	b=xLUZGt/w7fK4C1JdIzVY5sgqmEr0k+GcSTyans2fbqvR75G9a3GJUGzpZAOVWq9zb8AD
+	 cCo/luAp02Y8mOAmhOuuVkdkq1zev2kv/slJwCZoia+W8rpKa0Z5DwxvmOYSHa8Zp/bVX
+	 lYnrkOK8Xb+L0CiZZ3mgFBk07BR63XOYi5+6ahutj+AeogfmvdSL1X03XS+ds+xBbJUAS
+	 v+PQvo6JQt9nFlH6ACga0GkdNlsboaOIGy1LiZLEwvR3W14sSuBWY86tgWQV794S+Dd2F
+	 noLDH8OBzxMNW5K2NKSwzKhUaWROOVDF6Ma2T4LHN3P9ehLXyZgQ9q/cIIXR1P26ekw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036459;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=nFdwc1hrNJ327DUKaadwN8aJls0YWkZdQrRC8z9iCZo=;
-	b=dxB1D4dtT0FMwp6YxhKHx4J3aupkyN4ZR6Dt8v0bpBsywGs7Po6SB8aPueIb/+E/kyBq
-	 fqvAnLnmIuRhJwJrtx7j6ideOZJBxUzV6UW1SBYshl9Piztltrlb+C+BtC2XMQyVStsOU
-	 nG+pFvAlyLDsbcVEbwGbeec5h0sgxVwrmnou8fOl/rZGl4rhRMc0q8ufF0XgN3T+Edzz4
-	 Z4Sxhl90/+hJGUY3/DAZ8ZjV2IApAzVOYoIIW3PPlhCH6uVaUspohzqUiJWEkAuyBrigy
-	 3MJLb32+wQKXuFKxGdxZ+O/xik+7nFv6RdkFPnxvREtQp2LTziq5QUVSD6LA7iyfprA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036466;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=;
+	b=fx6IwIYz/1/SB8QMVNu200dihRKnnxudwHO/YwM5Y72335VdIVnQhvTLdCUiBt4TXnaX
+	 DCUvlddr60KqsHNUtotVBGFRDZaTSNIYUqCOFSVEle9aGh4szdqepPsUckWo00Tf8jq6K
+	 ML9DAxIxH8WUaSPC0Ld2d8r59vjgUkIppZSOg1Lj93Ujh3iNCX2O59Cr8EN4MuFabWD6d
+	 SHNCGe+1Ysg4AT1ymf0MCHcFqf6KzeJtHNYBb/JoiiRhpW/0m6UKNqPpF+mcrGc75V84z
+	 TJ9/AljR+ol/G5MyjzvmEkUxNlrlU3ErZ483zDTZZJ1dQLsJ/zlbdzBqUaiPjujekYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R0H1C3gX;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k2MKXolz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GvIw3izY;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E932606A33E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:00:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E932606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F728606A33A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F728606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R0H1C3gX
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k2MKXolz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GvIw3izY
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9UwrM2375833
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:01:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=; b=k2MKXolzck+hAVfw
+	k3f88XXYSyPSmNK84P1Bom74vPEzWo1T0Y3w8PH+z2AQH4mUJNs8+BUXj+DMnzEm
+	1QL8PDN51JlI7i4wfML5mZZBykTebJZSxWIgvNzf+rhE32gnvNOIxQxSDGkH1fY/
+	reqNu06cjjFepQ+RwtvBaBwLfpepmc/6tJDuqHn00Om0crpmUzfoeHcjCNC1WNzX
+	LLl0FXbnR1e6BolhldpIxuWs0N2qsKgbLKD3XllwkmCVamM2eMKnq4UC2M+x6fLo
+	MhDOaiRtxmhFdc4KOVMMPX78lKFmXaIiFc2RSwb+uqAYeGOszJg7YcSpVkwmkRZ6
+	hl8GUw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0rdqn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:01:01 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so13138763a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:01:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796036458; x=1827572458;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nFdwc1hrNJ327DUKaadwN8aJls0YWkZdQrRC8z9iCZo=;
-  b=R0H1C3gXeDBzU/LMPj2HYoTCwuWazCbY2U8gmUu0J0bVo+pmoyUubVtm
-   hpRoYTU2c0uyyiqCczbb/9egVdZ+PwOBPzWspvoZcswwy/nrPlTnzWVpn
-   m0sqBjLgXkHzXwXnfa5+G7IBdxilAM/mkCe/Ndmsi52fNiI07EzrsqrGN
-   Gd0oC9IFbwSvgqO5/3YmHLkTW2+T6Lu4XRPlVeBqVmMcdrVCuFVovkKEz
-   7BXCHiZHrT+4SIly/f4MfeoIVn8CYJDaJOcDVwgbfXAzK6OzQs+SwIE+a
-   Lbjl873FW7+kJhfaowQ/b6atP48SJivKtSZICHrqJQSt+HFbx+xxZyj3H
-   w==;
-X-CSE-ConnectionGUID: n6YuXJOAQAyatWZs7QA6xQ==
-X-CSE-MsgGUID: 14IsGHq7R+WoTROhJOQpwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4850577"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4850577"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:00:58 -0800
-X-CSE-ConnectionGUID: W2y9AgZxS5WoPDRSuTaBug==
-X-CSE-MsgGUID: nwTZzRIqQCKDtjF+iveuYg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13035894"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 03:00:52 -0800
-Date: Mon, 30 Nov 2026 18:50:14 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"bp@alien8.de" <bp@alien8.de>, "hpa@zytor.com" <hpa@zytor.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"jgg@nvidia.com" <jgg@nvidia.com>,
-	"nicolinc@nvidia.com" <nicolinc@nvidia.com>,
-	"aik@amd.com" <aik@amd.com>,
-	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
-	"Verma, Vishal L" <vishal.l.verma@intel.com>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"Peng, Chao P" <chao.p.peng@intel.com>
-Subject: Re: [RFC PATCH 00/15] PCI/TSM: coco/tdx-guest: Implement TDX-Connect
- PCIe TDISP (phase2)
-Message-ID: <aw1U5ujSeVQr0XbJ@yilunxu-OptiPlex-7050>
-References: <20260924041032.1096569-1-zhenzhong.duan@intel.com>
- <de1262f3-4097-4aa0-bcee-0dad05ec5538@intel.com>
- <IA3PR11MB9136465096B2B1D5152C1E1C92422@IA3PR11MB9136.namprd11.prod.outlook.com>
- <f8102f9d-118a-4255-a332-11aabd47b7fe@intel.com>
+        d=oss.qualcomm.com; s=google; t=1796036460; x=1796641260; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=;
+        b=GvIw3izYebOnY3RRnYmyibJrn3NfLWT3imh+4zwVGv8Te3DbfvYyGOtz1YmdeSmO5u
+         VYEBI+cq+yy0Y16uuQCtz5NXR/PQKYcnS6FP8A2Eaf/pDZTXhqoXHpOVmTT0NLH0XwVt
+         wfBW3+YgevWWSKA9ZitYrhRYCwNB6XDAdJKiY6Khw3YiFCJKy3cDLCeMOsXSh1uGyKib
+         HiHYB1hwkuKGo12srEK7s3i1IsBL0XjoYN4gvK4wBQya1qXqH0MmxAguJH7P63tm1X7Y
+         eFic31/opPDO1RgELtv9azCFt9Dj96WhVJdKS3lI4epThSn+sofVWXLsRRzMbuiZt+Sr
+         59oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796036460; x=1796641260;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1uRIJNWtxP5KLEVLzwh1iCi1r0+MOKlC4ZfYmiQTOKk=;
+        b=MRBHCiWcC/J9LU7vXi3IapeWxHkXJkWtIGlBkfiLJQq5O425lj8ZymXQxitGoIGmaj
+         skDo+QXRDv4MxuJRskdPdWiTK1SEQfw+3DrMFC/9JEIq9edivsuWhS66k1r4wYUhYEIB
+         nQwqpmoKJVLmn3SKFCjbPJ9ns2E3KkWhSWtTs8imRSoKQbbZ5hZV2wj/p/2Vl2l/7ijj
+         OVG3i2zTy8pZ5/ouQW5FSobOtjc8HskOauWh1f2hFb4zZRJXoX9xx7BLFDuE7epyc9w2
+         kK2+PX6HpJl3REGzzXpMXmibY2GxPdKPGR3XaDGf2vu2FCCLqpP1kRl9jzSKTFicibD2
+         OssQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjas1q8Fa1C3szFTaxIXNYW8rlTYTR70CxUGlqvikqV56m3EWi7SD+rhr9Gl9nLwTpvCGWbqnVOpL5heE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gZrNHDwodYS38zXCcR8l0TyD4ec281gALcBbfOu8S542JvTqf
+	KM/OPb3NLorVg9dsGCWs8YPnPAicdH0qpcfEYsNaPvgvoVm93ggzeG8cIsTLoZaVjds+RuQaN24
+	Timp4DtMl16b6aMeAan572mM3+6tai76iJPWCfnAJwH2hQcLYBJLLUl5Ll1qwFkDrRXo=
+X-Gm-Gg: AZFdTZf/1iEJawgfmm3EFzUQjLsf9pi6CaxoAvtkCer2xv6OA7Rgs8H4jwxDM1uCNw8
+	QgN4qfMhOy6AmN2Sk7YxXKPEY6dqmh6yoFcB48DAEVQ6bpmkhytytXMUXfjrqGnIfri96SR+074
+	ZWOnU/CJLYbEeHCCS7ihjo+hVyAy+r4xJvW2/m3gqST/KWzKOA6Kb82Wu8SXj9LSoxZ2At69qYV
+	Lwi9mfSzamXb0jlUB7Sea3FIgzSEGEUhhlklhvQVFG9MefMzV9xzCLmbZ1bL/6CLj6JlL4DX0PD
+	6PHf5RBuHu+En1ghG4IRJS5KEufH8WeJi9lTCJnsuLpVMAp008YyKa/AE9gjQqYACuNxZTgCZnx
+	OLfIqzbW99GQUvttKR0X956Iepvj17XypWcTIY1Ujnc3C0EdESGHodW2+aE+SraWdpU7c2/Vm0f
+	cGHA==
+X-Received: by 2002:a17:90b:4fcf:b0:3b5:728d:2d18 with SMTP id 98e67ed59e1d1-3b5728d2e6amr4725259a91.2.1796036460323;
+        Mon, 30 Nov 2026 03:01:00 -0800 (PST)
+X-Received: by 2002:a17:90b:4fcf:b0:3b5:728d:2d18 with SMTP id 98e67ed59e1d1-3b5728d2e6amr4725132a91.2.1796036459197;
+        Mon, 30 Nov 2026 03:00:59 -0800 (PST)
+Received: from [10.218.10.142] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm51923149a91.4.2026.11.30.03.00.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 03:00:58 -0800 (PST)
+Message-ID: <1cfd168f-325a-4d2d-b79f-3f79d14a03de@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:30:54 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,79 +116,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f8102f9d-118a-4255-a332-11aabd47b7fe@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] phy: qcom: qmp-combo: Add PM suspend/resume
+ callbacks
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Kishon Vijay Abraham I
+ <kishon@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+References: <20261113103111.156476-1-prashanth.k@oss.qualcomm.com>
+ <20261113103111.156476-3-prashanth.k@oss.qualcomm.com>
+ <179578690105.13164.10122053052435645688.b4-reply@b4>
+Content-Language: en-US
+From: Prashanth K <prashanth.k@oss.qualcomm.com>
+In-Reply-To: <179578690105.13164.10122053052435645688.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: goLuZMqPKPAI26lgbB0DCrqIIqxRHdyB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfXwOdb2Gvt64m9
+ 49L58Oc3lAGrjBAbRJTyHlbQMR/PbyEHaq0a+CAy3qASjyIxQVuCy9HNzbGDiXKfdGvD/+o+RbW
+ xjaVezwjnQGLzIOR6XTsCLy4ORt5j7Q=
+X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0d576d cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=aUfI303XAKCfRJQOB4MA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX3SoAUQhBWjRj
+ 4p0ABXLKLNZ+U80c+AzUy/0exUzxcLyzoJM/z06U3UydQ2ZEDCA8cMLDGD2TH0htaaf1kvXehZ0
+ 0lANKUAXpuRA0xFlIFUxyTW7dZBozZdFpJzZCMajpNfS2qclwi5uRWullERDh0reClFMxmqzK/Q
+ ODHpXH4hRnU7BZNKBJ8ct8TDHagtsPICbkGNT2Ht++nsI9syTONo3I+JwzcERzwUiIaAmn6T5Bi
+ k1laDmuV00oRzkhZpFFXZFzX5rcE49CY8+sYVxbKHYqnV7JI8sb41G7Ufi/pSYuey71/SbSJWjc
+ zwpER6aWZXUTjEoiiQahD6fhlVwgOPGFH/ZvkFxDV+ruB4Zxjcyr4Tr/sZ+9IYnIe4LRZ90vudP
+ p6ft7G+3X1EZUVCAzP1okoCBjVL/mjSOzyrwiYmghHaHTW9Z0nHtIZOnEz9ak/CzmcetgT9eX5T
+ KWzd/NdwvlAdwy2s4NA==
+X-Proofpoint-ORIG-GUID: goLuZMqPKPAI26lgbB0DCrqIIqxRHdyB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
+ lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300043
 
-On Thu, Nov 26, 2026 at 04:15:03PM +0800, Xiaoyao Li wrote:
-> On 11/26/2026 11:11 AM, Duan, Zhenzhong wrote:
-> >> 3. TDG.TDI.MMIO.ACCEPT requires TDI to be in the ASSIGNED/ACCEPTED/RUN
-> >> state.
-> >>   After TDI is bound by host via TDH.TDI.BIND, the state is BOUND. It
-> >> requires
-> >>   guest to call TDG.TDI.RD read the TDI_GET_BIND_SESSION_ID, which changes
-> >> TDI
-> >>   from BOUND state to ASSIGNED.
-> >>
-> >>   This is a hard dependency for TDG.TDI.MMIO.ACCEPT not to fail and it's
-> >> not
-> >>   mentioned in patch 12 where the call to read TDI_GET_BIND_SESSION_ID is
-> >>   added.
-> >>
-> >>   The SESSION_ID is used to ensure the host doesn't bind a new TDI after
-> >>   guest attests the TDI without guest's awareness because the SESSION_ID
-> >> is
-> >>   verified in the following TDG.TDI.START. And making the read of
-> >>   TDI_GET_BIND_SESSION_ID to change the state machine of TDI from BOUND to
-> >>   ASSIGNED, make it mandatory for the implementation.
-> >>
-> >>   But it doesn't make sense to assign additional semantic to a metadata
-> >> reading
-> >>   behavior in a specific phase. Instead, we want to propose introducing a
-> >> new
-> >>   dedicated TDG call, e.g., TDG.TDI.LOCK, which needs to be called by the
-> >> guest
-> >>   to lock the TDI after it's bound by the host, and it returns
-> >>   TDI_GET_BIND_SESSION_ID on success.
-> > What TDG.TDI.LOCK locks? 
-> > Or is it essentially a renaming of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
-> > to make the state transition(BOUND -> ASSIGNED) explicit?
+
+
+On 11/27/2026 7:11 PM, Manivannan Sadhasivam wrote:
+> On 2026-11-13 16:01 +0530, Prashanth K wrote:
+>> Currently when we perform system suspend, the phy clocks aren't
+>> turned off leading to power leakage. Prevent this by adding PM
+>> suspend/resume callbacks for the qmp-combo-phy which toggles
+>> clocks on/off correspondingly.
+>>
+>> While at it, add mutex guard in runtime_suspend/resume in order
+>> to prevent any race between RT operations and phy_init/exit(),
+>> as it can lead to unclocked register access crash, underflowing
+>> the clock enable counts.
+>>
 > 
-> It's not a rename of TDG.TDI.RD(TDI_GET_BIND_SESSION_ID), but a replacement of
-> the semantic of transitioning the TDI from BOUND to ASSIGNED.
+> I don't see how this race can happen.
 
-I have concern that we need to explicitly expose TDX module internal
-state to the guest, though without the proposal the internal state can
-still impact the guest if it doesn't do attestation as expected: The
-evidence hash verification fails if TDG.TDI.RD(TDI_GET_BIND_SESSION_ID)
-is not executed.
+https://sashiko.dev/#/patchset/20261022104321.306679-1-prashanth.k@oss.qualcomm.com?part=1
 
-To the guest, the correct way is to get the bind session id (like an epoch)
-first, then retrieve evidences. Otherwise, the guest can't tell if the
-host unbinds & rebinds the TDI during/after attestation and finally accepts
-a different TDI from what is attested. So the internal state doesn't
-impact the happy path and the guest can pretent it doesn't exists.
-
-But now we want explicit the BOUND to ASSIGNED state, I have to wonder
-if the ASSIGNED state is really necessary. The TDX module uses it to
-ensure that the evidence matches the bind session, but I don't see it
-fully reaches the goal. It prevents rebind before attestation, but it
-can't prevent rebind during/after attestation. And it doesn't have to,
-the final TDH.TDI.START catches all the rebind attempt.
-
-So could we just drop the ASSIGNED state, a sane guest knows what to do
-to prevent attack. It can also choose to be lazy to do no attestation
-and just accept, the TDX module can't prevent that.
+This was suggested by sashiko, and later Konrad also suggested to throw
+a mutex guard for safety. Its true that we havent seen any issues for
+now, but it would be safter to have a mutex to avoid concurrency.
 
 > 
-> TDG.TDI.RD(TDI_GET_BIND_SESSION_ID) is still supported, and can be called
-> anytime. When TDI has valid BIND_SESSION_ID, it returns the session ID.
-> Otherewise return error.
+>> Signed-off-by: Prashanth K <prashanth.k@oss.qualcomm.com>
+>> ---
+>>  drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 7 ++++++-
+>>  1 file changed, 6 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> index 187f0cd11f6c..65d280f45db1 100644
+>> --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> @@ -4717,6 +4717,8 @@ static int __maybe_unused qmp_combo_runtime_suspend(struct device *dev)
+>>  
+>>  	dev_vdbg(dev, "Suspending QMP phy, mode:%d\n", qmp->phy_mode);
+>>  
+>> +	guard(mutex)(&qmp->phy_mutex);
+>> +
+>>  	if (!qmp->init_count) {
+>>  		dev_vdbg(dev, "PHY not initialized, bailing out\n");
+>>  		return 0;
+>> @@ -4737,6 +4739,8 @@ static int __maybe_unused qmp_combo_runtime_resume(struct device *dev)
+>>  
+>>  	dev_vdbg(dev, "Resuming QMP phy, mode:%d\n", qmp->phy_mode);
+>>  
+>> +	guard(mutex)(&qmp->phy_mutex);
+>> +
+>>  	if (!qmp->init_count) {
+>>  		dev_vdbg(dev, "PHY not initialized, bailing out\n");
+>>  		return 0;
+>> @@ -4761,6 +4765,7 @@ static int __maybe_unused qmp_combo_runtime_resume(struct device *dev)
+>>  static const struct dev_pm_ops qmp_combo_pm_ops = {
+>>  	SET_RUNTIME_PM_OPS(qmp_combo_runtime_suspend,
+>>  			   qmp_combo_runtime_resume, NULL)
+>> +	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
 > 
-> > Clarifying this will help determine whether "LOCK" or something like
-> > "ACCEPT_BIND" / "ASSIGN" better reflects the underlying operation.
+> Same comment as patch 1.
 > 
-> Yeah. It looks "LOCK" doesn't sound good. Because guest cannot lock anything,
-> and the host can still unbind the current TDI and bind a new one.
-> 
-> TDG.TDI.ACCEPT_BIND or just TDG.TDI.ACCEPT?
+> - Mani
+
+Yea, that sounds better, will do that.
+
+- Prashanth K
+
