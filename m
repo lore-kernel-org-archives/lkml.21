@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061344;
-	b=pFktPFg+kbIQuwMCglg237RjXKcdYtAAUhcDr3k+hBM/PWatPOYwlfie0RTRgrfkSzHD
-	 Syxp28t3aaj/h6c6vZ+fVUOHojHiDBId5SfuIlBUmdGyUBZ8+XsV/cFEABvdtC1cmun46
-	 LOVWqEzDgOXPdtgeRfcwHPo7nS+17sUgOEwXM//EDY5SL8ZMLspYAbNThUwv6tj2ut+/x
-	 GAXug1MIiYMXsCvmmnK/8Lonnxhr1vmMmANW3o/aQV+UdNWWc3JHzmPu2iIz+8Lgf1SvQ
-	 hxv3LpR3FFNjPSKbhfSM3pm2S4YHWhE1lHNCKLsxACIfLA/52Dlyv/LDlUdumpUuLRQ==
+	t=1796061501;
+	b=DMKwInPJZTbKieqxLmYqeLJ6vKmCiINadrpDhvfmbWQMo9ZlsgKQdTg6/IbaXrW0e06T
+	 mA4yO4ylWZOM8x4yGi2hzgiovXso+PS6D2AF5u3IRHGL8pT8Vy4HeszCmAQdWth29l1Dy
+	 es+B7dUbyiXOyfWGlRtSSMqQpd4sR+CuWb15akX6xfgqrbv+uAA7XDddNplsfvBB3Fb67
+	 q1xpEbtQuoJ0U02XOPDDzf4d8ji9yqNgl6c+a4+t1ifewCt1qKuRq/QYALeBZZBnaAAhS
+	 6gcXcXh6qaLkssOlCH3CC2jxVvY/WDsGk6OUcdIXbDbNWYP4O2wN3LUjvJTkEym19JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061344;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=l9w3IkGRE6QWDtVt2TOlld4XtELXHHkW2cSK3udSUXM=;
-	b=QAZr3upyuW90sMzk0UjpawHrh7BJVwezaTCwmXkU7sQ7nXHQP1CPb+MVFKJSX2wOOlgH
-	 lBxSb+ITs+fUalMdVsx7FCPajtC1ojwJ9L8LY39uAGwIdqpOPsF1vK55/wRm6JkgZQ0F7
-	 jkXw7a1oxVFC1AB5j+Q8k1+WBYhEgSNta1nOPULAt/kGr6IBf9zrO3MyaM7u4YQIl8zdU
-	 HW+CimmuhfXiWFNA26ZUn4xPmS3ttBE8CIjiAUwTa2WHf5lRHr28afXCc21iu9oBitX9R
-	 O5KWRMkHRl9FRQQBWrgnusJE1WfjSi6UqQQc1XOkBUqpHbB+cATnyY/GmWEHb+p1p/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061501;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SutIdhMJ6LWmZlLrsLpRnOgZQErK3NS9u6EWac18GSU=;
+	b=SzJqVXMzkVIE3HJyq9lTKSAS7sPFhj01NnZMckWo/r2p5pKkqWgeFaYh38EomsJ3N+7S
+	 5PM3qt0ad0abqCFYBuDKJZUk9Si4hMC+1lpZUa2k2iQIU6W71QsKjMiQgXdVYAsrMfdIR
+	 mSoRsDthOmtxeKjJEiMayMTzhRuAOQA3aMSEKuQbN90EoIlXRuhhETCPkvwxswZhiXFE8
+	 qUtScVjXSIGZQZ3RDc77kEZPUYa+iJtT0X0uGi6AQQcn+af35mTAMgwAbgqZ9IOwwA3NX
+	 A9bKV792bdUlLhEKLMyJE/w/iZagRHd9wB4ocGvBI0hZ1h0FYR4Uq/5cKrwFIxavuzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n0EqLt4w;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSK5adSz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589AB606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:55:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589AB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C146F606A33A;
+	Mon, 30 Nov 2026 17:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n0EqLt4w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796061343; x=1827597343;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=l9w3IkGRE6QWDtVt2TOlld4XtELXHHkW2cSK3udSUXM=;
-  b=n0EqLt4wgkxVGrzIOAJ1oYLvWerIDiPFdtDVdSv1eOtioUA4JBem4x/z
-   K905fl1CCKsiVJcVaJj4M2RyhmuUDOTIfxdtQhFypz1+L7Y74TWw7ukym
-   R1eAtwW6fx4FsSV2JCfICKbFs0vdvI0mI0LFS2NgB5kfqF0xBZHYSiXWF
-   hJIIp0dMj4hdC4hY9nJPF1WELeznVR7GHMcls9Tphpwwt53cHxgwa+Es0
-   m/BsayqaG0XvxG3YzVmJrDMrw7FUPa4jm2Qe1O1LSekeTF9YCyBf6Ygth
-   9svQVSlx2VjJkNovyh3sh52/rCdyaSQwA8u//XTZq4MEGKs2Nt451+/Vs
-   Q==;
-X-CSE-ConnectionGUID: h+zWS6v7TEqtVNDQUe43Wg==
-X-CSE-MsgGUID: YKIPVjuJSMmcrZjPJB5Efw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4905359"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4905359"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:55:42 -0800
-X-CSE-ConnectionGUID: vWDROGbfS3iFP1TAdDsscQ==
-X-CSE-MsgGUID: WAkMmn2WR7SkZS1uochLOw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13415455"
-Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:55:38 -0800
-Message-ID: <75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
-Date: Mon, 30 Nov 2026 09:55:32 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSK5adSz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B1C1F000C1;
+	Mon, 30 Nov 2026 17:58:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796061500;
+	bh=SutIdhMJ6LWmZlLrsLpRnOgZQErK3NS9u6EWac18GSU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GSK5adSzFiU1ocuzs8DGICXFDs4QjkTnVPQ/1K9j7zs/0vjPT4vPHyxjECoeTa5NB
+	 G4rRI4gQ6P+C3PCBQpLY66ZpSMiFmA0dNw64rAVK8MiYSNFR0Mo/dssiVKvXU2WoZx
+	 3cwEKNvQYMvODex37gAKbF/axpKd+qxNhgmN4Xba2n8T+gVGyX5xGhY0Jo+4TsQmQp
+	 ef7LGgmG1myzLGUhlN4WKEfkfrl4MX+jZ9kez1VVIg4a5OrkK/kjYQzL8sjdassYgz
+	 XgovE/zrXQOBiBtn/ZUkYi1Tb8B3qtnJgufyOrBEYlGtLQ++2aGI8vhPYLbobBii1S
+	 oKl4qB9BdxjzQ==
+Message-ID: <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+Date: Mon, 30 Nov 2026 18:58:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,112 +52,241 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Josh Poimboeuf <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Arnd Bergmann <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>,
- Ard Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
- "David S. Miller" <davem@davemloft.net>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett
- <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
- Uladzislau Rezki <urezki@gmail.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Mel Gorman <mgorman@suse.de>, Andrew Morton <akpm@linux-foundation.org>,
- Masahiro Yamada <masahiroy@kernel.org>, Han Shen <shenhan@google.com>,
- Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>,
- Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov <oleg@redhat.com>,
- Juri Lelli <juri.lelli@redhat.com>, Clark Williams <williams@redhat.com>,
- Tomas Glozar <tglozar@redhat.com>, Yair Podemsky <ypodemsk@redhat.com>,
- Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner <dwagner@suse.de>,
- Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
- Dan Beimborn <Dan.Beimborn@qube-rt.com>,
- Pak Hung Vincent Chiu <pak-hung.chiu@qube-rt.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
- <bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
- <20261130124446.72136a89@gandalf.local.home>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261130124446.72136a89@gandalf.local.home>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
+ Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+ <20261125174035.1412724-2-nysal@linux.ibm.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261125174035.1412724-2-nysal@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 09:44, Steven Rostedt wrote:
-> On Mon, 30 Nov 2026 09:31:55 -0800  Dave Hansen <dave.hansen@intel.com> wrote:
->> On 11/27/26 12:12, Valentin Schneider wrote:
->>> So yeah, thoughts welcome here!  
->> My first thought is that it's not worth it. Want to skip text patching
->> IPIs? Get a Meltdown-free CPU.
-> Hmm, how does that help?
 
-I honestly don't mean to be dismissive about it. There are natural
-limits to how far we're willing to push the kernel to achieve a given
-goal. Think of the 4G/4G kernel patches [1] for example.
 
-There were two ways to get 64GB of RAM on x86 in those days: Run the
-4G/4G patches or get an x86_64 CPU. The upstream kernel path was "get an
-x86_64 CPU".
+Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
+> Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
+> little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
+> instructions.
+> 
+> This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
+> __update_freelist_fast() path and provides kmalloc_nolock() required by
+> BPF task-local storage and arena allocations.
+> Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
+> page as required by quadword load/store instructions.
+> 
+> The lqarx and stqcx. instructions require a consecutive even/odd
+> register pair, with the most significant 64 bits in the even register
+> and the least significant 64 bits in the odd register. Leverage GCC's
+> PTI mode variable attribute to allow the compiler to allocate suitable
+> register pairs. On little-endian, the halves are swapped to match the
+> memory layout.
+> 
+> Link: https://github.com/linuxppc/issues/issues/463
+> Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
+> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
+> ---
+>   arch/powerpc/Kconfig                   |  8 ++++
+>   arch/powerpc/include/asm/cmpxchg.h     | 60 ++++++++++++++++++++++++++
+>   arch/powerpc/platforms/Kconfig.cputype |  3 ++
+>   3 files changed, 71 insertions(+)
+> 
+> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+> index c3b6cd655606..79cda056dfc4 100644
+> --- a/arch/powerpc/Kconfig
+> +++ b/arch/powerpc/Kconfig
+> @@ -15,6 +15,9 @@ config CC_HAS_PCREL
+>   	# do pcrel yet.
+>   	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=power10 -mpcrel)
+>   
+> +config CC_HAS_PTI_MODE_VAR_ATTR
+> +	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __attribute__((__mode__(PTI))); }' | $(CC) -x c - -c -o /dev/null)
+> +
+>   config 32BIT
+>   	bool
+>   	default y if PPC32
+> @@ -214,6 +217,7 @@ config PPC
+>   	select GENERIC_PCI_IOMAP		if PCI
+>   	select GENERIC_SMP_IDLE_THREAD
+>   	select HAS_IOPORT			if PCI
+> +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>   	select HAVE_ARCH_AUDITSYSCALL
+>   	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
+>   	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
+> @@ -234,6 +238,7 @@ config PPC
+>   	select HAVE_ARCH_SECCOMP_FILTER
+>   	select HAVE_ARCH_TRACEHOOK
+>   	select HAVE_ASM_MODVERSIONS
+> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
+>   	select HAVE_CONTEXT_TRACKING_USER
+>   	select HAVE_C_RECORDMCOUNT
+>   	select HAVE_DEBUG_KMEMLEAK
+> @@ -341,6 +346,9 @@ config PPC_BARRIER_NOSPEC
+>   config PPC_HAS_LBARX_LHARX
+>   	bool
+>   
+> +config PPC_HAS_LQARX
+> +	bool
+> +
+>   config EARLY_PRINTK
+>   	bool
+>   	default y
+> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
+> index dbb50c06f0bf..b3164c3c0b81 100644
+> --- a/arch/powerpc/include/asm/cmpxchg.h
+> +++ b/arch/powerpc/include/asm/cmpxchg.h
+> @@ -6,6 +6,7 @@
+>   #include <linux/compiler.h>
+>   #include <asm/synch.h>
+>   #include <linux/bug.h>
+> +#include <linux/types.h>
+>   
+>   #ifdef __BIG_ENDIAN
+>   #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_BYTE)
+> @@ -617,6 +618,65 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
+>   }
+>   #endif
+>   
+> +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> +union __u128_halves {
+> +	u128 full __mode(PTI);
+> +	struct {
+> +		u64 low, high;
+> +	};
+> +};
+> +
+> +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
+> +static __always_inline u128					\
+> +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
+> +{								\
+> +	union __u128_halves tmp, r, o = { .full = (old) };	\
+> +								\
+> +	__asm__ __volatile__ (					\
+> +	entry_mb						\
+> +"1:     lqarx   %[r],0,%[ptr]\n"				\
+> +"       xor     %L[t],%L[r],%[ol]\n"				\
+> +"       xor     %[t],%[r],%[oh]\n"				\
+> +"       or.     %[t],%[t],%L[t]\n"				\
+> +"       bne-    2f\n"						\
+> +"       mr      %L[t],%[n]\n"					\
+> +"       mr      %[t],%L[n]\n"					\
+> +"       stqcx.  %[t],0,%[ptr]\n"				\
+> +"       bne-    1b\n"						\
+> +	exit_mb							\
+> +"2:     mr      %[t],%[r]\n"					\
+> +"       mr      %[r],%L[r]\n"					\
+> +"       mr      %L[r],%[t]\n"					\
+> +	: [r] "=&r" (r.full),					\
+> +	  [t] "=&r" (tmp.full), "+m" (*p)			\
+> +	: [ptr] "r" (p),					\
+> +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> +	  [n] "r" (new)						\
+> +	: "cc", "memory");					\
 
-So, how do we avoid text_poke() IPIs? There are two paths I see:
+Why a memory clobber ? Is it to get a barrier ? Otherwise I see no 
+direct hidden memory modification in the sequence.
 
-A. Get a Meltdown-free CPU.
-   Pro: Simpler kernel maintenance forever
-   Con: Lots of otherwise-fine CPUs can't avoid the IPIs
-B. Merge something like this series
-   Pro: Old CPUs are free of text_poke() IPIs
-   Con: A harder to maintain kernel forever
+> +								\
+> +	return r.full;						\
+> +}
 
-So, how does it help to just throw out all the old CPUs? It makes
-maintaining this chunk of the kernel easier forever.
+You get much better code if you leave the last three 'mr' to the 
+compiler, something like the following IIUC:
 
-1. https://lwn.net/Articles/39283/
+diff --git a/arch/powerpc/include/asm/cmpxchg.h 
+b/arch/powerpc/include/asm/cmpxchg.h
+index efd7261a4a53..1770d48a11b9 100644
+--- a/arch/powerpc/include/asm/cmpxchg.h
++++ b/arch/powerpc/include/asm/cmpxchg.h
+@@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, 
+u128 new)	\
+  "       stqcx.  %[t],0,%[ptr]\n"				\
+  "       bne-    1b\n"						\
+  	exit_mb							\
+-"2:     mr      %[t],%[r]\n"					\
+-"       mr      %[r],%L[r]\n"					\
+-"       mr      %L[r],%[t]\n"					\
++"2:\n"								\
+  	: [r] "=&r" (r.full),					\
+  	  [t] "=&r" (tmp.full), "+m" (*p)			\
+  	: [ptr] "r" (p),					\
+@@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, 
+u128 new)	\
+  	  [n] "r" (new)						\
+  	: "cc", "memory");					\
+  								\
++	tmp.low = r.low;					\
++	r.low = r.high;						\
++	r.high = tmp.low;					\
++								\
+  	return r.full;						\
+  }
+  #else
+
+
+> +
+> +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+> +__CMPXCHG128(_local, ,)
+> +
+> +#undef __CMPXCHG128
+> +
+> +#define system_has_cmpxchg128() 1
+> +
+> +#define arch_cmpxchg128(ptr, o, n)				\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128((ptr), (o), (n));			\
+> +})
+> +
+> +#define arch_cmpxchg128_local(ptr, o, n)			\
+> +({								\
+> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> +	__cmpxchg_u128_local((ptr), (o), (n));			\
+> +})
+> +#endif
+> +
+>   static __always_inline unsigned long
+>   __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
+>   	  unsigned int size)
+> diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
+> index f0adbf7ecb7f..a42fd4c64159 100644
+> --- a/arch/powerpc/platforms/Kconfig.cputype
+> +++ b/arch/powerpc/platforms/Kconfig.cputype
+> @@ -163,12 +163,14 @@ config POWER8_CPU
+>   	select ARCH_HAS_FAST_MULTIPLIER
+>   	select PPC_64S_HASH_MMU
+>   	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>   
+>   config POWER9_CPU
+>   	bool "POWER9"
+>   	depends on PPC_BOOK3S_64
+>   	select ARCH_HAS_FAST_MULTIPLIER
+>   	select PPC_HAS_LBARX_LHARX
+> +	select PPC_HAS_LQARX
+>   
+>   config POWER10_CPU
+>   	bool "POWER10"
+> @@ -176,6 +178,7 @@ config POWER10_CPU
+>   	select ARCH_HAS_FAST_MULTIPLIER
+>   	select PPC_HAVE_PREFIXED_SUPPORT
+>   	select PPC_HAVE_PCREL_SUPPORT
+> +	select PPC_HAS_LQARX
+>   
+>   config E5500_CPU
+>   	bool "Freescale e5500"
+
