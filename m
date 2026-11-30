@@ -1,81 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063435;
-	b=dbNKxcqhD+qrr47/EJtdVwVRJnAaapCQV8AX4A6U6lbFZinI4rsoeFN92+tLaVj6bC8Q
-	 WrC6SpVsO/GUws2upDE+eaBpFSM255qXb7jk0t0SmjfSzlZVz6Sy0fbsYD2fmIkue+N5x
-	 z7xwwOEdObAZicW1dizZPpS9zWopSc2H8204KGd8yTAZks/70onXCVU2OZwyDWQLpJ/vX
-	 JIwb0780fY5Q1cpIzPVLx//IUuNQZmzpwUAHRl+xpPAJXTc62Jtc3vqRhT8oWivuDrDiU
-	 rg0TpZ757rYsjJaZTkGj8moAjZwmtDEEF7O2OMnxcD4Eerm8Nqd/fcNNdC3wrMNFIow==
+	t=1796063440;
+	b=RABGzDz5uXDQu4emyn0LhnuLIP8nZzE9fRB4mdVRlNd0qWAJIFXMJuqjl1yv8ZeUDW4b
+	 7XEHHAZn3gtNUYCDbLefN0xbLXsJnvaz1tDwEm1eNuBUxdKxwSy4U0vZt9wWPpz4QqrrB
+	 nMQ6UCx87KmBczgReTSZfs1lnTupLKtMr2QmQQIfjQ1/IcnoZSPvdJnMiYdoxP3pT6gjp
+	 VG9cWYySZz4v+hXokbyabCRuCEDTOLIGCfzdYcDw5kfRF2Xy23ULCKzUa+nGl6kw+SKRD
+	 YJGVWLAH6apyXKadNBGtyLYj+ylf3WplZPbhbWkhRh3YkjaLT+wqwtmSjjyURXF+CtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063440;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=y30x6b8KMDTofCF/cJKClDKNoGN7octOqm32JLM25Hc=;
-	b=yYXihQ1MIqr+p4Ox1F2YdJFhJkGy5mN845No1mXguZ/UCzZU1p/+0j4SA/JXuJwW177W
-	 y9xHnfSUqP84T5hJiwNSxs0OX8nKQG2TzPcpoMiGB6LxnhtzvQNUiURRYSbUcLKbTs94c
-	 Ae7UnqSOJMgEhmCFHkGeIe9yavW+OwZHLN+2dQ2KpdKXidEnuSuxMzRHoIVeLMCV+vvOa
-	 e2y7GW4iMQsQUohFgQAgfZYnw3vTuPyb54tJQjhcQIf90kFcVcJhtfXgHbxN63gHQRdIH
-	 tJIk1vkx1d7BZWNvU9QYx7EIDOBnL0U/UgMtenGeiMH8fVnygiNLSOtvPYC1MxyertQ==
+	bh=6Pc2dWECgFNEXcOT+84LabR4fHyv1zBy76lB5u0ewLA=;
+	b=Noi+axE5mvnV64+TWKA2fWaCIgXww+eZeu/pVY04ZzpnSplWMQoshd3KnePArYosoqpu
+	 ULve2hDwdbYe/VngVXCmHhytKlOwmXayCS6HpJJUF8ljGT1oeFaSWjvPSYN6UV8/umj1j
+	 H1+bqqzcay+m7fcAO2kQzRR8HNUWGk5n0OsWTjkzq3gvIqmwXK9618oAQca1qdr16hpR4
+	 +cph6MH1+w6r46BsP5pU/o934OwTRf/NGDl9gvVY7wJDJC0ReRsF0wpDipiIl7LsdQaDw
+	 Zs8jRNg4MwUU+SepVf0D6esOmeD6hoKjkSXiMngHcdnTM3Z6Hm9CT69H9LyMf/MVnIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZY67atgd;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB7C606A6B7;
-	Mon, 30 Nov 2026 18:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB7C606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497E0606A33E;
+	Mon, 30 Nov 2026 18:30:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497E0606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZY67atgd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063433;
-	bh=95BM9BMUFqHRUER81wT5jxZ80zFQbpw4B2ou+FuKekw=;
+	s=mail; t=1796063438;
+	bh=rUlmZyjLKAHL8Zm3JbcuuCEdbqPI6ciO5/nYcObKEn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=X8HpqyGHkpGy+jlK9y7oxVkdE3WtKYKbCfhLIinWiEoT6YLP/NkpJ2399XXRl7AAx
-	 QwkPPRTbUBamO4K6DKWmkk6Q4ZN9Jyl0Jyhp1WkONDQmPRzKb98eINRgQ+Gd+qIG7t
-	 00XFudq3eQEITZa7tmjAxr9+il6FYIknXSuD2dhf7iAh0IHUl/qL5a79A7HkuLUnXZ
-	 DBucTNOy47TNU+Pug9QRk5Fr/2k9n8K+rKKIaF6FgCTKWTQvO0MdC6sbMEfWfZwBzY
-	 NUrxp5qGeVcsk84/IjF07ch6ZXcUMvMGepNLbae8Br1HmbOtLYEcN1C0iEWiUXWUcQ
-	 4zkZ1TEZZzERg==
+	b=ZY67atgdflu15v3PWTufGLVYFVUDrUCo86pFOSHViVajIJ9WzA3/yjP/fawn8fczB
+	 88HmXQrrV0AkZ61j37FTiFTE0xsdktSaDvMUg4MkODBjtCqqesJUIMpPFNwdxB1y59
+	 HU4hHQYMZx6AhJLNtLOTtUi1xkOL/FcGrmPno1PkLD30d3wvZtS9jAQYVCEMGsIaMP
+	 trdbOILyNakeR1NO92W7OyIwD+C/wI+wWstniPwJUbNP8mXMx2WuDVxo+FC2afkkiC
+	 T7wF7N5mvod7EBdfPKCQMgLmybJ6zzn4Huc029hj6M/Q4EeVUU0E3Yayee7LKc4u9o
+	 AZ//qxQwlEUUw==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082117E0E34;
-	Mon, 30 Nov 2026 19:30:30 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E894017E09D8;
+	Mon, 30 Nov 2026 19:30:35 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: p.zabel@pengutronix.de,
+To: mripard@kernel.org,
+	paulk@sys-base.io,
 	mchehab@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	conor@kernel.org,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+	Caio Vinicius Ferreira <contatocaio.ferreira7@gmail.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	gregkh@linuxfoundation.org,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
+	linux-staging@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	kernel@collabora.com
-Subject: Re: [PATCH v6 0/3] media: verisilicon: remove unused variant and code clean up
-Date: Mon, 30 Nov 2026 13:29:30 -0500
-Message-ID: <179606297689.348956.13164210369115973770.b4-ty@collabora.com>
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: cedrus: fix typo in comment
+Date: Mon, 30 Nov 2026 13:29:32 -0500
+Message-ID: <179606297695.348956.2056656718467032384.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
-References: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
+In-Reply-To: <20261007140056.7447-1-contatocaio.ferreira7@gmail.com>
+References: <20261007140056.7447-1-contatocaio.ferreira7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,25 +84,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 30 Sep 2026 17:12:38 +0200, Benjamin Gaignard wrote:
-> "nxp,imx8mq-vpu" variant has been tagged as deprecated since 4 years
-> now. This series remove it and make some context's fields useless so
-> remove them too.
+On Wed, 07 Oct 2026 11:00:56 -0300, Caio Vinicius Ferreira wrote:
+> Fix a spelling mistake in a comment: Neightbor -> Neighbor.
 > 
-> changes in v6:
-> - rework patch 1 commit message
-> - remove pw-bot tag from commit messsage 2
 > 
-> [...]
 
 Applied, thanks!
 
-[1/3] media: verisilicon: Remove deprecated nxp,imx8mp-vpu variant
-      commit: c2860fc0edcd999990564464b518fbada705967d
-[2/3] media: dt-bindings: media: nxp, imx8mq-vpu: Remove nxp,imx8mq-vpu
-      commit: bc38ad1e92786ca21bb26d6d774521184881dc05
-[3/3] media: verisilicon: Remove useless internal fields
-      commit: de3be265186f52f0e3abd8de87b579fa4286731c
+[1/1] media: cedrus: fix typo in comment
+      commit: 82299b4d48a365fabfa9deedb8a9e85427a24d3f
 
 Best regards,
 -- 
