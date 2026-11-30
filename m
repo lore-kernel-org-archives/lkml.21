@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039584;
-	b=L2nsTGrKzKfHr4abzkMDAvcT0WYskomg8tNftDygguVEUcgkqTeHgL/gSmLk0rXV/IfC
-	 ggODUJsr/OmQYLOVEtS5FHJrK0Iwmh3hYDs7yEypyJbQScWLwsLapeE3R+BYIP5GtXGbF
-	 Ig6EQvbAuDhywHih3j8UZJ5iDegope4iG0RbvZXIb8ATrMBV1WbB3O9RNWwyZIfngJ9gD
-	 Z0HmRgloT/9UHaJdk3tub8D1hDl117s79zh5XRnJpXzx2Y5UUcm0YTUhE7gR7NIskECsk
-	 wGvjZRlVgz8A9AKXWIStFoY/m6T75+rNAchl6CQ2iR/DkDky/VsDWGns8NW20xFLNSA==
+	t=1796039586;
+	b=AwN8EUk2ovkVUYDF3/mYMY64ury3gXfpY67dQhCTWNAWioY0ezEuU9yDGMLnJBh1TuI3
+	 kkz0iRVbWzbLs7CE/ZrP5SIbDE+nGi3+vQ6qxeI1l68JRzEZn46vXRKyFB0X6mE3ZeGGE
+	 2fD6ix+re/shp3eO8Voj8T8Y8wEEjqynQSYFoIrpPHlnzBDWPaF1sxnOoUKz+uYH70T6t
+	 vDjo8/TK4ZE+0XpeGQJueIsXo0zR2kjg9kfbWdQ5jtqjhKfd4jQ2JQ2P0r8ccjZbFv/Cn
+	 EbV79i+2ibNoEAmAoIWrFcjy/ysp444yXsLDt2vH1SXrykiUzh5wfabjMP7vsGDGGAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039586;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=KB2UOnA2/AVxrvyPRngGKJQSFTHCDi7Mco+n8BMKsyE=;
-	b=M6sc9DGyP1KZMbR6Ge29i7IqCeZFn55KFhMTKlzt8PAdOJI788z7u85CzXhE79YD9tuv
-	 87CiLV8nwTj70Gw1DUBQb5Xn0PI9bVzYhZjwXX6AmWJdPFsTFE7GTFHTif4L0E43EGf1G
-	 v6MSJ01efNwpDV3V9Il1yU4x1H2dB6vnU42dHcBqNphuSpU1aMNV2R1PsOYfFevwEjamf
-	 uL6ahy0GowPLq6qW3hBHioIEzdT7l3kdyQTXf6USkR8AWqFBkfESLrYr2HTJk+63WFi1T
-	 bp1mqhKAYQEs6w9L78CBYJSq6lZdWBc6EWtmR6ZlLjEki+g02SNwKbxGalSEllXl2hA==
+	bh=9gfkujI1bgMddtDA9DI2Vvf9r8Cs98nr0wks1hBJnJQ=;
+	b=rcLmq/to/EbpRJvwaEDxcLbQXpKIxh6iuTwKbmrSeiV098ZmYHJ8ClWsjLKsr+2llX8a
+	 co88tafbcwvV0njtGp53KhGyF97RI/GLYYzIGmvPO/lnGGZysGIhivdqZz0swwwlLApSV
+	 cbbNBlX1NlrYdoS0Mzh2CfDFMT3A4GoGGyZaO+fnbiFuPtrY1FsyRcE8wQvepUTo4+IJ2
+	 YSHUbbN+9nwxdge7kB+7QyZWcgnoXZ186HhUJsfsXQoCbrErPL1rklztILSHLgB/6+ih5
+	 0Gzic5m+3UHPlVcc9GZMkENYRBgzqzjz/e40eyevi2HLgtNzkf0PRy3YtnhcubpI35Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VZrxT5af;
-	arc=none smtp.remote-ip=210.79.60.116
-Received: from mail-m60116.netease.com (mail-m60116.netease.com [210.79.60.116])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NNyvpSxz;
+	arc=none smtp.remote-ip=103.209.128.113
+Received: from mail-m128113.netease.com (mail-m128113.netease.com [103.209.128.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FA1606A6B2;
-	Mon, 30 Nov 2026 11:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58FA1606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4206360A2634;
+	Mon, 30 Nov 2026 11:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4206360A2634
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VZrxT5af
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NNyvpSxz
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e33;
-	Mon, 30 Nov 2026 19:52:51 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e40;
+	Mon, 30 Nov 2026 19:52:54 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -67,11 +67,10 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v8 07/20] drm/bridge: analogix_dp: Check all negative return values for &analogix_dp_device.irq
-Date: Mon, 30 Nov 2026 19:51:39 +0800
-Message-Id: <20261130115152.1797928-8-damon.ding@rock-chips.com>
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v8 09/20] drm/bridge: analogix_dp: Extend clear_hotplug_interrupts to accept IRQ bitmask
+Date: Mon, 30 Nov 2026 19:51:41 +0800
+Message-Id: <20261130115152.1797928-10-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
@@ -85,75 +84,133 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4cf81803a8kunm7cbe3259a5184b
+X-HM-Tid: 0aa22c4d026703a8kunm7cbe3259a5185b
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU8dVh9NTh5PT0IaGB5OGlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHktNVhodGUpMQhlDTUMeSVYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=VZrxT5afoqEQqOxqh6OvaROOgWJ1Q+EfyDQr3th/bcUGloth0IBTzBILcfkAdAryrCN0hYGb05/jBUjM0gyKGTQCZtcQ++73BFXnSqWhHJgnUCT9tuiRZQ6+LF1yrqEpdRC2UNPQRa8wwZ6ByMyaqOaXTBZTTY6i+4hELJZ7D0U=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=KB2UOnA2/AVxrvyPRngGKJQSFTHCDi7Mco+n8BMKsyE=;
+	b=NNyvpSxzh1l8lVbss7YZptAj2brZi8sEDCOYTB8nPp3y6tuhybJIwVE3HpO5GxpKsqiuz/+pC88Z85NAH1cyC+MSjke6lZqBR8jLyyCqk0mMpJ6uXe/mUhwie99iYeA2Wz/lKrp5M4fKSWwVna8wiUfxUwelnZPa34ZkBwOoMZs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=9gfkujI1bgMddtDA9DI2Vvf9r8Cs98nr0wks1hBJnJQ=;
 	h=date:mime-version:subject:message-id:from;
 
-Currently only -ENXIO is checked for dp->irq from gpiod_to_irq(),
-which ignores other possible error codes like -EPROBE_DEFER, -ENOENT.
+Update analogix_dp_clear_hotplug_interrupts() to take an irq_type
+bitmask argument. Instead of clearing all hotplug interrupt bits
+unconditionally, only clear the interrupt flags corresponding to the
+triggered events.
 
-Check for any negative value instead, and propagate the actual error
-code rather than hardcoding -ENODEV.
+Pass the detected IRQ bitmask from the irq thread handler, and use the
+full HPD_IRQ_ALL mask during HPD initialization.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/20260804083307.84ECA1F000E9@smtp.kernel.org/
 Tested-by: Heiko Stuebner <heiko@sntech.de>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
 
+Changes in v2:
+- Add separate patch for IRQF_ONESHOT to resolve interrupt mask issues
+  triggered by interrupt preemption. (Sashiko)
+
+Changes in v3:
+- Rename newly added macro HPD_IRQ to HPD_IRQ_ALL.
+
 Changes in v4:
 - Add Tested-by tag.
-
-Changes in v5:
-- Change the type of &analogix_dp_device.irq from unsigned int to int
-  to fix the dead dp->irq < 0 check, which broke the probe deferral
-  for the HPD GPIO. (Sashiko)
 
 Changes in v6:
 - Add Tested-by tag.
 ---
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 4 ++--
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.h | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../drm/bridge/analogix/analogix_dp_core.c    |  2 +-
+ .../drm/bridge/analogix/analogix_dp_core.h    |  2 +-
+ .../gpu/drm/bridge/analogix/analogix_dp_reg.c | 28 +++++++++++++------
+ 3 files changed, 22 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 3ab1cf6b51d1..749d63e55d2a 100644
+index ecc10a01cb48..44ccdf496bac 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -1514,9 +1514,9 @@ analogix_dp_probe(struct device *dev, struct analogix_dp_plat_data *plat_data)
- 		irq_flags = IRQF_NO_AUTOEN;
- 	}
+@@ -720,7 +720,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
  
--	if (dp->irq == -ENXIO) {
-+	if (dp->irq < 0) {
- 		dev_err(&pdev->dev, "failed to get irq\n");
--		return ERR_PTR(-ENODEV);
-+		return ERR_PTR(dp->irq);
- 	}
+ 	irq_type = analogix_dp_get_irq_type(dp);
+ 	if (irq_type)
+-		analogix_dp_clear_hotplug_interrupts(dp);
++		analogix_dp_clear_hotplug_interrupts(dp, irq_type);
  
- 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
+ 	if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN ||
+ 	    irq_type & DP_IRQ_TYPE_HP_CABLE_OUT) {
 diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
-index dc189f0b7a19..cc3466304531 100644
+index cc3466304531..068be3464521 100644
 --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
 +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
-@@ -159,7 +159,7 @@ struct analogix_dp_device {
- 	struct drm_bridge	bridge;
- 	struct drm_dp_aux	aux;
- 	struct clk		*clock;
--	unsigned int		irq;
-+	int			irq;
- 	void __iomem		*reg_base;
+@@ -197,7 +197,7 @@ int analogix_dp_init_analog_func(struct analogix_dp_device *dp);
+ void analogix_dp_init_hpd(struct analogix_dp_device *dp);
+ void analogix_dp_force_hpd(struct analogix_dp_device *dp);
+ u32 analogix_dp_get_irq_type(struct analogix_dp_device *dp);
+-void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp);
++void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp, u32 irq_type);
+ void analogix_dp_reset_aux(struct analogix_dp_device *dp);
+ void analogix_dp_init_aux(struct analogix_dp_device *dp);
+ int analogix_dp_get_plug_in_status(struct analogix_dp_device *dp);
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+index 8c5feb0c9b7d..d8abe795858a 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+@@ -24,6 +24,11 @@
+ #define COMMON_INT_MASK_4	(HOTPLUG_CHG | HPD_LOST | PLUG)
+ #define INT_STA_MASK		INT_HPD
  
- 	struct video_info	video_info;
++#define HPD_IRQ_ALL		(DP_IRQ_TYPE_HP_CABLE_IN | DP_IRQ_TYPE_HP_CABLE_OUT | \
++				 DP_IRQ_TYPE_HP_CHANGE | DP_IRQ_TYPE_IRQ_HPD)
++#define COMMON_INT_4_HPD_IRQ	(DP_IRQ_TYPE_HP_CABLE_IN | DP_IRQ_TYPE_HP_CABLE_OUT | \
++				 DP_IRQ_TYPE_HP_CHANGE)
++
+ void analogix_dp_enable_video_mute(struct analogix_dp_device *dp, bool enable)
+ {
+ 	u32 reg;
+@@ -375,18 +380,25 @@ int analogix_dp_init_analog_func(struct analogix_dp_device *dp)
+ 	return 0;
+ }
+ 
+-void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp)
++void analogix_dp_clear_hotplug_interrupts(struct analogix_dp_device *dp, u32 irq_type)
+ {
+-	u32 reg;
++	u32 reg = 0;
+ 
+-	if (dp->hpd_gpiod)
++	if (dp->hpd_gpiod || !irq_type)
+ 		return;
+ 
+-	reg = HOTPLUG_CHG | HPD_LOST | PLUG;
+-	writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_STA_4);
++	if (irq_type & COMMON_INT_4_HPD_IRQ) {
++		if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN)
++			reg |= PLUG;
++		if (irq_type & DP_IRQ_TYPE_HP_CABLE_OUT)
++			reg |= HPD_LOST;
++		if (irq_type & DP_IRQ_TYPE_HP_CHANGE)
++			reg |= HOTPLUG_CHG;
++		writel(reg, dp->reg_base + ANALOGIX_DP_COMMON_INT_STA_4);
++	}
+ 
+-	reg = INT_HPD;
+-	writel(reg, dp->reg_base + ANALOGIX_DP_INT_STA);
++	if (irq_type & DP_IRQ_TYPE_IRQ_HPD)
++		writel(INT_HPD, dp->reg_base + ANALOGIX_DP_INT_STA);
+ }
+ 
+ void analogix_dp_init_hpd(struct analogix_dp_device *dp)
+@@ -396,7 +408,7 @@ void analogix_dp_init_hpd(struct analogix_dp_device *dp)
+ 	if (dp->hpd_gpiod)
+ 		return;
+ 
+-	analogix_dp_clear_hotplug_interrupts(dp);
++	analogix_dp_clear_hotplug_interrupts(dp, HPD_IRQ_ALL);
+ 
+ 	reg = readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+ 	reg &= ~(F_HPD | HPD_CTRL);
 -- 
 2.34.1
 
