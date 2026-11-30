@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029707;
-	b=znS8w2Kz5z/rQFnRceEGGt1NnC9y8M7CvnzOvQHXBZ8VusArY/IZGqoQmmJDKVtonbaU
-	 UB5JBmAnf/dq9pJ/n4Ciey2FKutTjaFVwHhCzxYnttMKWG9LbYA3fcSCIhAUUE1QOAfin
-	 7ErX1dl4IQySgaXCaJAbeXQv82sRCGtE8dyWLJSp+GwTDOSFR9pt3PATHf7l+czyorcXo
-	 gEVva17fF9DkJpcqi6QpFUwJ83z80dGj2ojqlLSPE3xncOM25MwJnhxqvzwMztq0dutQ8
-	 FzAJCmhrIVmldUdS1Pl0I2cIXHyYjA2s2nFEZJPTJmHHkZeBLNYfk3CUjsrbAYU7YiA==
+	t=1796029709;
+	b=MZSnC/9amhV3TXHntYXE0uYvPkADFwKPQ0dmOyXgP+4FN5qtuxbCPWuWjZ2jOq1yF5Y8
+	 /bRolv9M80Mee4T6gE7Z/bsaTel/GhdKATZ1JExLxlP4pjgNSRBRi5W5iRij6A4r7/3Eh
+	 KD6MdDZ6UZaGsALIhBWW6H4syW5XU7JDbMrUIw2ovcFik9R7iG+uzetDhcd1llPnmcfN+
+	 wwiJeT5qEF3aUFVbxcLRnj5MoGAKZi8qKPnzbqDlZMgqBl1TXpt/+6Wdi/qyekK2HJo12
+	 z69isDayze9X7Xd9C2Ec2gGnToJtQ52uNOlnHp7UknHz9/3WaSocLguPWCuZmf3klIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=3TqvHxSuzXFaoWrU4mfoxPSQoErYdX10ksWbzvmFRaY=;
-	b=iD6oS/xiBuldZ3VsWKTV9aimINq5WY31fl1NXpkP40sDt82YdpepWjp1VBzW7lZ7qZM+
-	 xb8vNFkCGxU40EIeq1UZlkF5zquWbXG2sWckLYP/6MnVYSPB62F4lHSiUEigCs4NrwF2Q
-	 84pq/zHhe9mFbACSbLiM9Saa6hGGSby0EcKrOLaFD0+YF07MdkQZLglp7T1HHW3GZlER4
-	 5rqsv7WQzR7/nF9yWTLvO6djG+b5sFSRehqqTfLJcdSvHYhcqiCFSZaf2+ubU4yjKKnTf
-	 NGecq+WuqYvHXnw7gI8LPSRKmC1j8jgXyhGxt8bCpXzrpgiMx4ubdirxlnni9MCW8qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029709;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=11ash5/WRLSy0/9O5a/kSF9F1RYKbG07Pcze10hweoo=;
+	b=xq60Kzrp2g0L9hGX798F0BtYxodNNg2Q39JihtBS95NNTacrJS7YP0aZBab/YqVzEsSf
+	 oVvNDAQk2YId4zE6h95muec/tn/DiqgGqjNdn1z6dobbm1lESOuwfKcQHKbEYAXUPxiLL
+	 u8Hu6AHP9v49WzgiPSIuF8UgmkqWFpe4u+cVwE29G+JbC3BSXKSwLQLizVeSN1JNX0WL4
+	 eN1tr+biHAF0HhUmiXVYz0HnnVnG1JphVYeWG6BF5tAYW68fwJQzV/jObwNoxZfkbWBRO
+	 s6Atq3ObANhc9IgI1mA2Ua+NXm6S8Hkr/0qIn0rdX6bg1FbfUp1tIkBpUQYtbo7tkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A0V0ZgSS;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mCurjkJE;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2211E606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2211E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB55606A325;
+	Mon, 30 Nov 2026 09:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB55606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A0V0ZgSS
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48e0fc747a7so6533399f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:08:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796029705; x=1796634505; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3TqvHxSuzXFaoWrU4mfoxPSQoErYdX10ksWbzvmFRaY=;
-        b=A0V0ZgSSJnQoHCpkHENAiWeiNu0pCbPOrMiEVhszcL4NX7N/SQK09LoQmOEYCjBecs
-         qCdWsapdhUbAVDnsGxaeKAzn3vdaq25N8hLJlzK1IJJFGSxhmddv5yTwySOTXy/O93hC
-         igTY8k2lXUTeM1eerbnCrf/OTWEWs33gKPwRQKcymblvb0n0R+Rqi5GvZ2k63i9vuRpJ
-         +zFLKScrLwDC0K3TPsgJYPpMFQle+PdICvoEHMRGfbGGbsXQCl5lrMDcZK+Sfpnhu8de
-         SLoPhcGvyuWk+Yk4sMHmIXpsYEgbbD6EJb86tdu5yev0dNm8B1QxHR9Xz/29omyNZ6Zh
-         DfFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796029705; x=1796634505;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3TqvHxSuzXFaoWrU4mfoxPSQoErYdX10ksWbzvmFRaY=;
-        b=W721XfbrdpdugsztDI3seDAcgsmrcaqxB/e5Q3wV4EkqW0jinPqYXhEZn82Hs7i/zQ
-         nAFx6ATBRl6Vek1IMz0cSWSAXbQpjbOuIjVbf9NhfGfqotkNJ2GmD7kyLs9tBECb0fVh
-         UsiQGsZgewU/cCnBro74IeeJJPUqIXZYIpLQ/0JZtcbIezjBzzFi2Sjg2GzQEetG15Dn
-         lqaFSPBuNQcc+HybxaXQwe2WUrcChbm6tSYVnXJiF1WieGxD7qgBSjDwHpklkuYt0ZLS
-         zBY3Y0q7SZp0jZYPu+1y7zOgMfeZl+dlvkT5bBpaadhhVBYm/9NP+x9YOp9bBMj7+Lh7
-         Uraw==
-X-Forwarded-Encrypted: i=1; AL+hErEnJakUa8qVthrfYDaZumGgjg6xXTB2Cy0p+klEbddVtbF4QUhyWKrB6b9zEJZ6TbrsRZb5VYkNFyXtAQo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IJ5phZ0catWUDMuo8p14RB1XWi6Sv0VTxwNB0XLXaja4gxltz
-	AmWEigPaJMsyvogW69goag8wcSkvDlsl3V9csXJrRY54XpVzfSMP2FpWppyU+A/2yTS/PmbEloJ
-	A6kwaQ8402ZuBhTNQxQ==
-X-Received: from wmfo3.prod.google.com ([2002:a05:600c:2e03:b0:4a2:8ef:a5af])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8184:b0:4a3:5a7b:6002 with SMTP id 5b1f17b1804b1-4bb8881e969mr635533825e9.28.1796029705080;
- Mon, 30 Nov 2026 01:08:25 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:08:24 +0000
-In-Reply-To: <tencent_1A58B9876E7CB92D87222EF73098C40AAF05@qq.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mCurjkJE
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 393611A1868;
+	Mon, 30 Nov 2026 09:08:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0B5B36007C;
+	Mon, 30 Nov 2026 09:08:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 24A8A11EA0D69;
+	Mon, 30 Nov 2026 10:08:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796029705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=11ash5/WRLSy0/9O5a/kSF9F1RYKbG07Pcze10hweoo=;
+	b=mCurjkJEuLrv4aRkwWVJXNRnwXI7hcoVCgbKL4APAhhFbpMn2fuXvYWyurf9NUCw/j0M7S
+	Li+r5H+mmadkejrDs8iPu1hxSB8xYfHjnFACaADWUiP9vZuSDD6dGibyxVEFIU+y+MSebn
+	58SYDNr/TxGldC9u+Wg+PL9VfR+A7V7He40+R++qoZZ1HFUA7vdY0EhW3sCAnlQXIlfMGJ
+	IpR3xHBkrhJygmny2RuoseAE62PuQ1NDWwWeFa7gy1ME01jUDm8orSCe5ebjpp2SzzpmZn
+	w9zg7LxV5oHSBf74M77Cptwn8JZLrb9/OXPZw/hV0OQGQSWnF+XLShyjFqQv8w==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Orgad Shaneh <orgads@gmail.com>,  richard@nod.at,  vigneshr@ti.com,
+  tsbogend@alpha.franken.de,  linux-mtd@lists.infradead.org,
+  linux-mips@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  kaloz@kernel.org,  ulli.kroll@googlemail.com,  john@phrozen.org,
+  nico@fluxnic.net,  dwmw2@infradead.org,  corbet@lwn.net,
+  linux-doc@vger.kernel.org
+Subject: Re: [PATCH v4 0/4] mtd: point() for cfi_cmdset_0002, on simple maps
+ only
+In-Reply-To: <CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
+	(Linus Walleij's message of "Mon, 30 Nov 2026 01:09:46 +0100")
+References: <20261117214141.3826637-1-orgads@gmail.com>
+	<CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 30 Nov 2026 10:08:20 +0100
+Message-ID: <87mrqq3cvv.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,30 +76,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <2026112915-cyclic-cadet-1924@gregkh> <tencent_1A58B9876E7CB92D87222EF73098C40AAF05@qq.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130090824.2980912-1-aliceryhl@google.com>
-Subject: Re: [PATCH v5] rust_binder: free minor on binder-control creation failure
-From: Alice Ryhl <aliceryhl@google.com>
-To: Chao Huang <958028483@qq.com>, Chao Huang <huangchao@kylinos.cn>
-Cc: Alice Ryhl <aliceryhl@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Carlos Llamas <cmllamas@google.com>, 
-	"=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
-	Christian Brauner <brauner@kernel.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Nov 29, 2026 at 10:45:19PM +0800, Chao Huang wrote:
-> The binderfs_binder_ctl_create() implementation in rust_binderfs.c
-> allocates a minor before creating the binder-control dentry. If
-> d_alloc_name() fails, the error path frees the device and drops the
-> inode, but leaves the minor allocated in binderfs_minors. Repeated
-> failures can therefore exhaust the global minor IDA.
+On 30/11/2026 at 01:09:46 +01, Linus Walleij <linusw@kernel.org> wrote:
 
-Thanks for the v5, though this fix has already been picked up into
-char-misc-next via commit 16ecdcab15fb ("rust_binderfs: fix minor number
-leak on binder-control creation failure") [1].
+> On Tue, Nov 17, 2026 at 10:41=E2=80=AFPM Orgad Shaneh <orgads@gmail.com> =
+wrote:
+>
+>> jffs2 scans a flash in place through mtd_point() when the chip driver
+>> offers it, and copies every used eraseblock otherwise. cfi_cmdset_0002
+>> has no point(), so an Octeon CN6635 board with a 100 MB jffs2
+>> partition on an 8-bit M29EW spends 15-30 s mounting it at every boot.
+>>
+>> 1/4 lets point() through only for maps read through the simple
+>> accessors; cfi_cmdset_0001, lpddr, map_ram and map_rom point today at
+>> maps whose own accessors swap bytes, switch pins or lock the bus.
+>> 2/4 adds point() to cfi_cmdset_0002 behind that gate.
+>> 3/4 gives each Octeon flash device its own map.
+>> 4/4 lets that map use the simple accessors when no eMMC shares the
+>> boot bus. 3/4 and 4/4 build alone, but 4/4 only pays off with 1/4 and
+>> 2/4, so taking all four through mtd with an ack from Thomas seems
+>> simplest.
+>
+> I guess I should test this on the ixp4xx but don't have time right
+> now, the patches seem sound so:
+> Acked-by: Linus Walleij <linusw@kernel.org>
 
-[1] https://lore.kernel.org/r/20261102144532.123432-1-adhyanshverma2010@gmail.com
+Great, thanks for the feedback. I'll wait a bit for Vignesh to give his
+feedback as well, but otherwise I'll eventually take it then.
 
-Alice
+Thanks,
+Miqu=C3=A8l
