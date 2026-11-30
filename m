@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064177;
-	b=httU6nvdA1Qrm/K8IEIiasx++0F8sjl4lnoxo12NAXeHpLFI20ejJJ+4DqyjBQ79nATg
-	 lNjZnCU4FASWoIxaXQP9UdetV0BWsIylshhgTZjHCq0p6sUJSy9A4JwsoTEYWw3/OAPpq
-	 DAIfn3+2jMrnCtF9VuCX+S58nMwIqfxnXmjygbtBGMJA+I2S2cNwdrBddjEQwSSaLpNF9
-	 bXNTh9qdZ2BfbYOY1/Es7G+u7zM8Xfuf91+h6H0GRHi2etL9UZABLsf+8zV9+vLFIhrCs
-	 p7aFkiRFSvwWWisms9NjhnPHnV05GNmbZhwDFTAnY7jpl6zGro4zsSgvmlPJFhK0R5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064177;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Content-Transfer-Encoding;
-	bh=S1/yefOREAG1wZwPJDqaShnqpcEYWfveAjAtcrMnUHg=;
-	b=po4+gKuT/lJidgzFlmUk05n31/3Hpgb0MlY/7LVv1Yay+xtiuPe5oGB6Dgmqg+XYsHTe
-	 WokHz9h0w9LFGHOcN9xofwR8KjLzHMriWAZU2ENxmKFQlMle363FSgWjNU5EbKJmE/naB
-	 oM+jAi2dHfCFXdoWieFb2Hbh2buwd3GCIgEVUCwqiNK6lks9m31xJwpqOppzGcopnzIyC
-	 H9kcIerGALDy6nitrQjmhXWp3HAtWvelRSs3gg5HLunxSDIghfVN92Jz8xH3tcazD7R2T
-	 CIdjtO/YNxwPKbaaI7irQr77hzwmtoa+RCuT9HdH/Zb8bBXTpOYfhprtbb/SvRdoMcQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796064189;
+	b=Ote55tIRZgwztQF/BFzbHrX+ah5NpIiMN+GD9C0Qbs5O/wJyPg17BiScG0LhdhfBRBE0
+	 e6KjhIUADFxSNkr2ptZsR/tFTfPUQzfJI+4PJ858sYyoVRzh9oE63unY2WxTVA9hj8GIV
+	 AyZ3GdO7sSK2L/Cb55eLdZ/W/OuHyIAYXYV5CctxclWOxjytrA5bGDuTi0XH2b8l6mHoS
+	 7l+dAtrUari1EU0/rRh6V9lU37hBX8Cc3u146JVRcXJcsFAtWJI5v82GGiXe3UaJSsucv
+	 vsf2sWeqftQFGvrKUJ73+qy9MMJSUu4dCoqmHrb0QQDr3ICaZxSKB2V3TNV1YG1ZiAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064189;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tGswOtodanwel2IDBIAfqg5vEy4MYkqoElkDuX/jHEQ=;
+	b=upDEPjTvgCX99Z+hxtfk+CB2u+4t1yqCkmxgbs0vrQH0s5wnVy84ylWt9GbMPm6dcrt/
+	 ulZbrX/Z6kgSrRwEFBrgekshsMslPDOX+6Vx5KKWT25ZkmmEGmcz7ph60b2/XV66LJaqR
+	 DiVAam1tSKPUb4HYzFY6yw+mk05aIuAMDHToXqHup5Xoowwj/A6T93vgWKeYsaHhJWUDS
+	 FvNGKwisWYQlv7FqOMEO5LZYgzZ4VQ2fwfGoQlWp3WnK9fkM+YPjN4eOlAzbFaanL3DHL
+	 a+1NiqC1TDMEV/ARX3qb44MqwwE/S6/0BlMW+PNXy7Dh+fqq6d4aOy+Tt3Wa7hb88Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pu3PqnPD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CA2606A31C;
-	Mon, 30 Nov 2026 18:42:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CA2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 754ED40E0140;
-	Mon, 30 Nov 2026 18:42:54 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id UuphyEuxAfwq; Mon, 30 Nov 2026 18:42:49 +0000 (UTC)
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id D2D8840E0218;
-	Mon, 30 Nov 2026 18:42:35 +0000 (UTC)
-Date: Mon, 30 Nov 2026 10:42:32 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Qunqin Zhao <zhaoqunqin@loongson.cn>
-Cc: Qunqin Zhao <zhaoqunqin@163.com>, tony.luck@intel.com,
-	linux-edac@vger.kernel.org, chenhuacai@kernel.org,
-	linux-kernel@vger.kernel.org, Wu sheng <wusheng@loongson.cn>,
-	Wang Jinwei <wangjinwei@loongson.cn>
-Subject: Re: [PATCH v8 4/4] EDAC/loongson: Add CS4-7 timeout filter for
- cross-node access
-Message-ID: <20261130184232.GCaw3DmLel3MXp5qrr@fat_crate.local>
-References: <20261118030330.25779-1-zhaoqunqin@163.com>
- <20261118030330.25779-5-zhaoqunqin@163.com>
- <20261127232542.GRawoRdgSyv0fBqyXb@fat_crate.local>
- <3e501ed9-799f-4542-b4e0-923ee7ad3de7@loongson.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E629606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:43:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E629606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pu3PqnPD
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55c7445cf85so2350341cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:43:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796064188; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dil/r0JYB2NqzEXRrp8tT/7fZhubKxHaosfSFhvJrAZVKSBrJ4QheWFIMxfZs4rl1Q
+         w4F2DLDmeLWi3tgRADiCp9pSVyRZHpmpJIAvyM/NNxvIBuX4L7vmHl1YaqG7k8Xm+Cpk
+         IjdnsDgqiyK2Pfpdnb/VxgseFFpLcpAtlKCoIYMY8EMk3YsrSlfialjWzGPEboCJFVyz
+         1ST2BWRpet3iznrLurQScOYl2XK58yUJBvHtKhD4rCgiVLTb6QaXTPST2If9IGImCX/W
+         VSC79TVzcewxr7AcERb/b4GRn1FzyeSXTKgazx4ky0rofZV55ADY0A1gZQbXjcQV1V+C
+         1UUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tGswOtodanwel2IDBIAfqg5vEy4MYkqoElkDuX/jHEQ=;
+        fh=Die7gK+7Wbxo8Ld1vYdTgJfaG0DGXl6dUuisw5ZTQoE=;
+        b=E40bkw6R9XrPMcSfahF1EN+BsqCzoMJkLjfilQthajZXRhncKqY69YBq9a+2hrUWhI
+         sl6Yyrkx9o2NHaNMO5YE/HUT0uRc14DUBARAJt40GeGGfTNXFqjtuXIoIq0D5WacR4W/
+         kODirz0iBQy5W2uJozw9Kbzma5h98Yk8i4V/UXmU57sHx5PJi5ombSgx9UX36GprTc7e
+         KGyzTrsDRxRg87qYCdKb751krB8qRolERKsz0SDj+dIrPkfVErh3ds9cDCYq5POgmZjE
+         /wo6qORxtjP4Bvmlw+Yz+k+V/tq8wpA39Ye82Je7NFKZjPIxQNGslim0A634epVKklW9
+         3aZQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796064188; x=1796668988; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tGswOtodanwel2IDBIAfqg5vEy4MYkqoElkDuX/jHEQ=;
+        b=pu3PqnPDufcGJ9IhiY8Sgd5WlpGhf4GeoFgEzTEkYncQC6zWryYzN5Ime7tTI6lEa9
+         7wEOTHdg/JZV98Lwllv9yRVklGhK/+a+IQBYEIE1lRkg7OuyPspo2OEhx1hN+kiPBHW3
+         TM+KtykIIFHUMzevJKT8Q3qGV3+7QS1TqUhkMQrUo5Hn96enteOBcn3zVNUCvFv4qCtM
+         Y8HLv5qoBH/Gfk9JUXZzuYO635ApXLVbQBemSRTqcyh/N0bhGu+CQ8vHL3WEGR3MSzTn
+         vNd7DmAV1EsAT60tKwMNbtImkJaHSRrPaZubcc18V3hzd3IWugnzX4dLjuUlMP+RhWAw
+         IJ5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064188; x=1796668988;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tGswOtodanwel2IDBIAfqg5vEy4MYkqoElkDuX/jHEQ=;
+        b=zDt0PDsGfVNnPh/FQJMl3EFOGgXoENAhmhg1mGXa1F9ePhu92NlxvJifKbvB3d2zdV
+         0iwvZoz06DR87d0PCHvQQJRI76H1Jj4ME5EEun05Oehb6RffGjrwmAMECUU0Ry6VIc3R
+         rifePzxa42DPyEFYrRvRmFTfhnb4g/ZpxVHICifgr/uLD41tnhyOQuCk0PKbdOi3MwcY
+         XAMNFd2+mLCh/MmEzdMBehGjq+n1mC8BnfGUwQgaLDUSAB2XTojxngzL0p2cQgwXtvAX
+         AXLozMdypVDXMTJfs8gU/9FUZ0IVV9ZABD5ee+PH4EY5EBFVFCSgIVJN0tjxoGGTa2GE
+         y50w==
+X-Forwarded-Encrypted: i=1; AL+hErGeW3Hf6tbT4ryG52XR/nnRjrwdFvJzkXdMytfy1koBsxhLbhFNfTSidmcQpDT2U78ajW6bdpDMV6U+ZvA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kyt8JY08imLRn7uRjvEOL4dVoKR7T4cHK6AoXdNaNhrLLeNlk
+	0ySkvKVXlQ6hr3qeBIPdzTl1p7expDSn/gk2S7FZk3KYFSMYAXJewkL42pf0QS8jamE2aDLxAZe
+	ZtIkaLyXBZP+7Y3+fErav2BnarxLq3vm1KEPny0c+
+X-Gm-Gg: AZFdTZdZq8TRQmC3hQAGNlhE988MVcqT9VM+hZVDPnEg/nBSdlhb8alxsHsybTQtNQy
+	8wjSJ76CldOxdK1HKbSxemIo4faF9ug4liZWTMdiA0syWQ8JphsvWCISaObtjJ0SOCuZS7VNPay
+	tPCRgv5EZn7eaVTgb8droJI9KhvdJgxPgjlH5Me+4KT7Mvu2zAGtR1dGgLcjNQJv/Shpi1y2pS1
+	z/i0Kve3a9tPjsd/ijZye+oS2lUhxi7dnRQ/ZVGDzXd4Gth1EWggFQl+3iAcOWpnX9ahZOC9nt6
+	3Dibql2/IATVU4bodhyrY/iq7+qScqxITYsdcIq59XCz/Yq7RNKcWA2Ia7SiNdEtGZZitOIHbFE
+	J2LZOSAnFVarUSUbZo1Iv9oFAx7fojQXndhhP4EDwirAA4RuWD5YQqK71VX84QNsbgBo=
+X-Received: by 2002:a05:622a:4d0a:b0:535:9aa3:5ebb with SMTP id
+ d75a77b69052e-55d88ff9c22mr72589031cf.8.1796064187232; Mon, 30 Nov 2026
+ 10:43:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,44 +104,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <3e501ed9-799f-4542-b4e0-923ee7ad3de7@loongson.cn>
+References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
+ <20261125123712.GP1813469@noisy.programming.kicks-ass.net> <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
+From: Ian Rogers <irogers@google.com>
+Date: Mon, 30 Nov 2026 10:42:55 -0800
+X-Gm-Features: Aa3M54rELbr61-VroTBlQXoFK-r82fVLP-R66Tc93SRMpxm0tVbU_yevbpTi4BU
+Message-ID: <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix filtered
+ event enabled time
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Andi Kleen <ak@linux.intel.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
+	Kan Liang <kan.liang@linux.intel.com>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Stephane Eranian <eranian@google.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 11:25:50AM +0800, Qunqin Zhao wrote:
-> "Any further SoBs (Signed-off-by:=E2=80=99s) following the author=E2=80=
-=99s SoB are from people=C2=A0
->=20
-> handling and transporting the patch, but were not involved in its devel=
-opment. SoB=C2=A0
+On Wed, Nov 25, 2026 at 5:02=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
+g> wrote:
+>
+> On Wed, Nov 25, 2026 at 01:37:12PM +0100, Peter Zijlstra wrote:
+> > On Tue, Nov 24, 2026 at 10:52:28PM -0800, Ian Rogers wrote:
+> > > @@ -4134,6 +4154,21 @@ struct merge_sched_data {
+> > >     enum event_type_t event_type;
+> > >  };
+> > >
+> > > +static void group_set_inactive(struct perf_event *group_event)
+> > > +{
+> > > +   struct perf_event *sibling;
+> > > +
+> > > +   perf_event_set_state(group_event, PERF_EVENT_STATE_INACTIVE);
+> > > +
+> > > +   for_each_sibling_event(sibling, group_event) {
+> > > +           if (sibling->state =3D=3D PERF_EVENT_STATE_ON)
+> > > +                   perf_event_set_state(sibling, PERF_EVENT_STATE_IN=
+ACTIVE);
+> > > +   }
+> > > +
+> > > +   list_add_tail(&group_event->active_list,
+> > > +                 &group_event->pmu_ctx->flexible_inactive);
+> > > +}
+>
+> This whole thing looks dodgy as well. This feels like
+> __perf_effective_state() needs an update or something.
 
-This says "NOT involved in its development" - "not" capitalized by me.
 
-> chains should reflect the real route a patch took as it was propagated =
-to the maintainers=C2=A0
->=20
-> and ultimately to Linus, with the first SoB entry signalling primary au=
-thorship of a=C2=A0
->=20
-> single author."
->=20
-> Perhaps I should do it this way:
->=20
-> Co-developed-by: Wu sheng <wusheng@loongson.cn> Signed-off-by: Wu sheng=
- <wusheng@loongson.cn>
-> Co-developed-by: Wang Jinwei <wangjinwei@loongson.cn> Signed-off-by: Wa=
-ng Jinwei <wangjinwei@loongson.cn>
-> Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+Thanks for the review, Peter! I've sent v4 addressing all of these:
+https://lore.kernel.org/linux-perf-users/8b61be11e09ae7f663253cde769eff5456=
+ebc263.1796063587.git.irogers@google.com/
 
-However, you're marking Sheng and Jinwei as co-authors and you're the mai=
-n
-author.
+- Took your state diagram and comment cleanup in perf_event.h.
+- Updated __perf_effective_state() and perf_event_set_state() so enabled
+  (ON) siblings inherit INACTIVE from their group leader, removing
+  group_set_inactive() (while promoting ON siblings to INACTIVE on
+  flexible_inactive if an INACTIVE leader is detached).
+- De-duplicated the pending_disable path in event_sched_out().
+- Updated merge_sched_in() to branch directly on group_can_go_on() and
+  group_sched_in() rather than testing event->state =3D=3D ON. In
+  event_sched_in(), reverting the speculative ACTIVE back to ON keeps
+  siblings in ON and matches group_error: rollback so merge_sched_in()
+  remains the single place transitioning ON -> {ERROR, INACTIVE}.
 
-Does that accurately represent how this patch came to be?
-
---=20
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Thanks,
+Ian
