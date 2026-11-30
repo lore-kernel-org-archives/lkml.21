@@ -1,53 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052399;
-	b=TGCK74FsxOk/idwJK7REuGRYxrh0XUFfOQPgLApBgZv2/kYnSBHxhJDnM4ue/dBDDqly
-	 WlAQ4zCOU2y24/cDTZ4fHawaENBvMfLfHvHaxDlQSBLDukyj/2XAxvI5fjPUDa4PP27vy
-	 tyHNd17OLOq94BG3lJt3Eq6rYEyfYzb2QPbsM6SiXDpCiHyIJ0dLQlVeE4Zpolxlxt15A
-	 TtvYKY54TxBOouBAuR8Y1uBj4hgNDsDCadxeEDWNRL/tyFkM814ZZOhOtEFDg+SjLzLlx
-	 RwzqjyfepvU21dt7/l4byW+a9VkLaS3syc3MJyjX2gdN8dmPvCvnvdxX4id9/82t57A==
+	t=1796052406;
+	b=eJih8mcM6G4N3Q7Y+1sqTKeugqmgtt8VFVYcyIYUYIGMSTZ8GMBJb6dSxpH8CTMeFfAM
+	 OqyMDccTARx1tPx6amMky7FySn4PElpHNuW/S9yRuKaHspMz+R11VCPB6PYbjwdiJprOf
+	 bKAdE8Ood6tPTqzH8FwBwtsyaP8/uvplXMZ9A2n00vWDmGDeDLZaeYxPtqtuHUcTbLRQA
+	 sR0uneyAlXcf7nHBzn7DuBh8/MFLmgmb9sgSrYA5CKOa2DiNsaKcPZCLqd+huhEBG6v4z
+	 /Ui3zVUAKoSoxfaRmtl34U6M5J7O1cr9dHvrp2KjvJZSo7n+kGJwsVR9/4wGuVLejbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052399;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IRcAeF2R7+st7H0yk8eC+m61CodBZD1xs2fWgazWdOk=;
-	b=lfP8pbcbYfLFmBL/RsFkBdq1S44U+9IIGZ9OMK81R8VquKy8afeHQR8HVBAn/3+9Mlj0
-	 R2bzl9tfuBhLP83dRt9LYxCsspWMeFsW9KL+ayJ/oSOstj/myi8XO+9qBqLFq0B3+jUYl
-	 Kem99j1B8FrTdN4UzBleIDIyFZVi5jZj8xtWaUZuJ2+W+54dCD4b+4/PF6LNzSFKG8buL
-	 NsI3/gzf+fbu5gx0co078JRihAGhNWeCQ3HrRjLjG12uHWnzhBKC9nV+3jSdLXlIvl/58
-	 PWwhv8R1cvHCaA+jHD9Euogs/Hdpf878Yg/h9QKKPJTbmqyhx0JsXUCFEzwGP4JsMeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052406;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=830wE5EZ6tlFaYaz5gwWoNm1csSD8Ac/+2pKQOIHuYs=;
+	b=PproxDRJrxkntY16Jvb42t1BZH2ne3P7+XstWvoTL5L4K8BDmM14guz3HPoFTrHEJJj4
+	 NsQxuwANEp6pzzbq1qOmnpo9G/SKGFVmkywvJxexF2j6hxcG/QXnEH80Pa9As2mS3D84T
+	 oeMLOXssqAAJmQZS9ng37l8Lgm0HbifvA1mJJzrhHdBXjK1Kls97JVgH4jBIjvBo4XyZO
+	 BRsvsRW2zEGE2UgGRZ+P9dB2paKxXs8RXxTm053OLiOsucaK0mrVfr8/Xf2VoTYd8FXhs
+	 1cZ1aniEF/RXYBMGbzDKc+irPegqnPBT3fp38cxp2GJosAzj2aVqBGaNAa1RFlYXL5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/3Rt3rE";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E57A606A320;
-	Mon, 30 Nov 2026 15:26:39 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=m+S1XPSS;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E832F606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E832F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/3Rt3rE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E621F000C1;
-	Mon, 30 Nov 2026 15:26:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052398;
-	bh=IRcAeF2R7+st7H0yk8eC+m61CodBZD1xs2fWgazWdOk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=A/3Rt3rE6MpUsmJsLbsl7bb3TcW78oZYnRYHvjd945ZWFg6izYPCKLRDPwOKPS3Rx
-	 8HSgyaSMLYKQTPpaiuGenOsKOCcHgSLpdvPgxXvsUVRyhAhoL7BQfZuer7Oi+5GD+Y
-	 5RuKgQ2BQem1NgIXnfuLM+LpumIbO+Nbgts914GJz256PoIfr79MdDTdAN6ykf3RHW
-	 WUzMyISKRGWpG+wYrQVcx73K0K/UvEWVN6dr/1S4zpW6Fnsk2CZL4g5OrqkRYtxQfw
-	 CGBnbjEEpTapmyOmJnTGg2tPjymyBo88tnoY9Xrsj22KkVoDOEJzmhsQ71mm1EvGlt
-	 2dizEIUDNJ7xA==
-Date: Mon, 30 Nov 2026 05:26:37 -1000
-Message-ID: <3ff50fc71138b619629bf83af9618cbe@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Kuba Piecuch <jpiecuch@google.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Clarify ops.sub_caps_updated() context and intended use
-In-Reply-To: <20261130125422.3895514-1-jpiecuch@google.com>
-References: <20261130125422.3895514-1-jpiecuch@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=m+S1XPSS
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5EAF9152B;
+	Mon, 30 Nov 2026 07:26:42 -0800 (PST)
+Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7BE303F86F;
+	Mon, 30 Nov 2026 07:26:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796052405; bh=c+7YKOcm8Ccuoe0wkhSLtdM5mWLyQ+qf4YPbareK+/U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=m+S1XPSS5r1D1qQFViM70kQ+ZdWeoRZYGvXZGthURItGA3kNThwkE4dMD40C8HRrB
+	 HShbb8lG5aN44NAyFVBZB3WyamEYW1SZDWDZ9cVF5FEv9fegpGJU2a0DzS0btnKFhe
+	 eJNTM+W9H2Q2NTxWiZStzrkpD8nxxssiODR/Fl48=
+From: Leonardo Bras <leo.bras@arm.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Leonardo Bras <leo.bras@arm.com>,
+	ljs@kernel.org,
+	maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
+Date: Mon, 30 Nov 2026 15:26:32 +0000
+Message-ID: <aw2VqAAs4yhdeqY7@LeoBrasDK>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130143039.867874-1-usama.arif@linux.dev>
+References: <20261130143039.867874-1-usama.arif@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,41 +81,163 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hello, Kuba.
+On Mon, Nov 30, 2026 at 06:30:39AM -0800, Usama Arif wrote:
+> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+> fault that may need new tables refills the vCPU's memcache to
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
+> one table per level below the preallocated root, which is
+> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
+> frees the memcache, so whatever a refill leaves unused stays allocated:
+> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
+> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
+> 25 MiB of stage-2 tables in use.
+> 
+> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
+> VM's stage-2s instead,
 
-On Mon, Nov 30, 2026 at 12:55:09PM +0000, Kuba Piecuch wrote:
-> +	 * Delivered synchronously from the parent's scx_bpf_sub_grant() /
-> +	 * scx_bpf_sub_revoke() after the shard lock is released, or unlocked
-> +	 * from scx_sub_seed_caps() when seeding caps granted during
-> +	 * ops.sub_attach(). It therefore inherits whatever locking context
-> +	 * the parent holds (e.g. an rq lock, or unlocked from an unlocked
-> +	 * caller) and may run before the change takes effect on any given cpu.
+Why 2? New heuristic to replace the current one? :P
 
-AFAICS, this doesn't hold when a delivery for the shard is already in
-flight. caps_updated_record() then only folds the change into the buffer
-and the kfunc returns without delivering it. The caller which is already
-delivering reports the change from its own context, possibly after the
-kfunc that made the change has returned. This can only happen when updates
-to the same shard race each other. Maybe we can figure out something
-better in the future but, for now, can you document the condition? The
-same goes for the struct scx_caps_updated comment and the two kfunc
-comments.
+But really, do you have any performance numbers for 1, 2 and 4+ worst-case 
+block split maps? That would be good to have as a reason for picking a 
+multiplier.
 
-Also, scx_bpf_sub_revoke() walks the whole subtree, so the caller can be
-any ancestor, not only the parent.
+> so that each refill covers at least two
+> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
+> stage-2s, and a memcache's capacity can't change once used, so record
+> the largest value as each stage-2 is initialised. The VM's stage-2 is
+> set up at VM creation and the first shadow stage-2s by the first
+> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
+> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
+> the same capacity, so arm64 no longer uses the value of
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
+> 
+> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
+> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
+> host above and on a production host also running 101 VMs with 4 vCPUs
+> each, both with 64 KiB pages and 48-bit IPA VMs:
+> 
+>                      memcaches                saved
+>                      before      after
+>   host above         986 MiB     81 MiB       905 MiB
+>   production host    869 MiB     <= 101 MiB   >= 768 MiB
+> 
+> A memcache now refills at most once every two tables, as a capacity of
+> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
+> for the median vCPU, one VM at a time:	
+> 
+>                                         40           4
+>   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
+>   1G block split, then refaulted        2.7-2.8 us   2.8 us
+>   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
+> 
 
-> + * Any resulting ops.sub_caps_updated() callbacks are delivered synchronously
-> + * after the shard locks are released (inheriting the caller's locking context),
-> + * except when called from ops.sub_attach(), where scx_sub_seed_caps() delivers
-> + * them unlocked once the child's ops are ready.
+Would be nice to have numbers for 16k and 64k as well, as longer tables 
+may just in case longer tables have different impact. If you run them, 
+please share the numbers for the whole operation, instead of a per-fault 
+version, as well as which code you used to test this, so people can 
+reproduce if they want. 
 
-Leaving the delivery to scx_sub_seed_caps() isn't specific to
-ops.sub_attach(). It happens for any grant or revoke made before the
-child's ops are ready.
+> Suggested-by: Marc Zyngier <maz@kernel.org>
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  arch/arm64/include/asm/kvm_host.h |  2 ++
+>  arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
+>  2 files changed, 17 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 97332ffcb1300e..e96c6208686240 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
+>  
+>  struct kvm_arch {
+>  	struct kvm_s2_mmu mmu;
+> +	/* Capacity of the vCPU stage-2 memcaches */
+> +	int mmu_page_cache_capacity;
 
-Thanks.
+Why add a new struct member here, if you could instead use your 
+(MULTIPLIER * kvm_mmu_cache_min_pages(mmu) when you need it?
 
---
-tejun
+You are already calculating kvm_mmu_cache_min_pages() anyway, so it's just 
+one extra operation, see below...
+
+>  	const struct kvm_vm_s2_ops *vm_s2_ops;
+>  
+>  	enum kvm_arm_vm_flavor vm_flavor;
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 042dc53267cb36..cd0605cce45d2a 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1045,7 +1045,7 @@ static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
+>   */
+>  int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type)
+>  {
+> -	int cpu, err;
+> +	int cpu, err, capacity;
+>  	struct kvm_pgtable *pgt;
+>  
+>  	/* Initialize the VM ops for the VM instance for the first time */
+> @@ -1086,6 +1086,15 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+>  		goto out_free_pgtable;
+>  
+>  	mmu->pgt = pgt;
+> +
+> +	/*
+> +	 * The vCPU memcaches serve all of the VM's stage-2s and can't be
+> +	 * resized once used, so make them cover two maps on the deepest one.
+> +	 */
+> +	capacity = 2 * kvm_mmu_cache_min_pages(mmu);
+> +	if (capacity > kvm->arch.mmu_page_cache_capacity)
+> +		kvm->arch.mmu_page_cache_capacity = capacity;
+> +
+
+This would not be needed
+
+>  	if (is_protected_kvm_enabled())
+>  		return 0;
+>  
+> @@ -1317,8 +1326,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+>  	guest_ipa &= PAGE_MASK;
+>  
+>  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+> -		ret = kvm_mmu_topup_memory_cache(&cache,
+> -						 kvm_mmu_cache_min_pages(mmu));
+> +		ret = __kvm_mmu_topup_memory_cache(&cache,
+> +						   kvm->arch.mmu_page_cache_capacity,
+> +						   kvm_mmu_cache_min_pages(mmu));
+
+This neither
+
+>  		if (ret)
+>  			break;
+>  
+> @@ -1669,10 +1679,11 @@ static void *get_mmu_memcache(struct kvm_vcpu *vcpu)
+>  
+>  static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
+>  {
+> +	int capacity = kvm_s2_mmu_to_kvm(mmu)->arch.mmu_page_cache_capacity;
+
+You could have, instead:
+
+  	int min_pages = kvm_mmu_cache_min_pages(mmu);
++	int capacity = MULTIPLIER * min_pages;
+
+Which would even make it more clear to the reader that you are using a 
+multiple instead.
+
+>  
+>  	if (!is_protected_kvm_enabled())
+> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
+> +		return __kvm_mmu_topup_memory_cache(memcache, capacity, min_pages);
+>  
+>  	return topup_hyp_memcache(memcache, min_pages);
+
+
+It could even be an one-line change if you want :)
+
+Thanks!
+Leo
+
