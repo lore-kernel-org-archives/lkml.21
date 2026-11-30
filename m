@@ -1,51 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059186;
-	b=sZ4YFWgoTD5dfGKZ1OD3rJr70fRoNUQIFlDixdnsuZf3HwPcVJlzEcCPLVAdb4qZYEut
-	 r2num/oEWHFFRIdcqBIiWRP0vYbq4Ppv5KgCv8Gc9hbVbuSDAHa5VcbVAl85EFndbdfjF
-	 4Y2czGC1h9V+SajDrBRKN6kxoKe94SnLXJC6Te9XmgA/bZiPbbxH59eI1EPlf/rq/3ZSu
-	 I08pTLWYj8hbt+MWHEVRqamK7BuUFbD9HwiEy87NaUclH9EV1b+/EmqNlu9ty4N6BKDIH
-	 z6PeoUSw0PALfuy+1MbbpNCZS+zoW5Waj/egE/h9u1PxRu1dJIZU5GdDoPCj/MDybTw==
+	t=1796059195;
+	b=pJiGS5QPtrErmzZmEeh6LQekd85SEwwGTCItZ0+yMFSHwwZ1pPdfJmEOAxUdFncQ5Shw
+	 wdP72MEaeY7YKiduJ2lX8GRU7K75TkYsV8deE/i6FsyG5vfI5N6IUb2oEeEC2CQ6nqlrA
+	 VFu7WI7a2qXbllV4djktqjYJorcHIAXYg0p41jsTOsxid0XfYcB6Yy80gk/2GNLoPw6Yx
+	 caHj0hKH7CRttoGdgHZXeY5v8SaeMHdgxXVFyEbdmTcf7ShcQwWwBD/MkQB65VjrCGAbj
+	 Qw7k80nawF3ZU7x4CF22lPRnxiMDFLKBX7uG9Jr8QaB48vkd9XN5//qsU0cNbvfS8dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059186;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=Kp/z3MU7YGBqtXkYJdrZFPtXjtQiMfjPy6zAGRI75f8=;
-	b=iA/5K7FWPG97cbxnw4kPJdMtf0aJQXdiANLPQxEkSg48ZEhlrssh3AiSd58rhYicWmmj
-	 xLiT9LWkDO+qU3djOWjo2vY+B7lpTnWRCo290ZpIMUhjl0Hv0BxI6D7ksJt778oa25uyR
-	 1W0LZ/rB+GcrfrTOoaae3IvjYIT0sTQYGUcd11dDAAWbhXuTW19PT25aPvMuJGeqX/kNM
-	 55MLezIgwj3TfYjDcRFoIOLF/C6fAb3JhF9FqAlw/418JJIWJyQLOevrwiuXMDzZl5MC6
-	 DTwnCH6E6uMPcMsAo/Q+imfxg90aBFsnx3RVifo7osyN3asG2ewtEW0ltKsLMuP8DxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059195;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=KGsqd3virVWcuaapsP0xN0CE1QXcMUWe8JXt2Jj2Y9M=;
+	b=H6+qpItopRyxJKF+nUhm1i5kUMuT4t8dMPPj8jU8yBLqP/g9pdRtjaub+0oc3ZB8pvhE
+	 d3q9CsCj7EBlgMjbrhdNOQj/1NFfYjYW982c3H3Ck8Cinv7VcqTaT3AJ+MNQCbz85G43h
+	 ocj4klUoN/sk2Uc0K76Oe74G1LeLfS81BUiAF7CUmB/7sF8fkvG8YPLM7mRvv4faOZ1jZ
+	 DanMk5JDsgP4h5+FsU5pqjwAvurtOAZQfx6enE0e6YhLI2vtAOrpEj1/mCS2oU/d2UFjd
+	 IvqzeJYrEqDNzIZK8SFox1lwhzlLJWL4vnZnJEA9aka/iVfIM+mq+8JVGvqSd4hpD2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AhbE9mUY;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C6DF606A32A;
-	Mon, 30 Nov 2026 17:19:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C6DF606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ONkXa6EH;
+	arc=none smtp.remote-ip=209.85.221.227
+Received: from mail-vk1-f227.google.com (mail-vk1-f227.google.com [209.85.221.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B710606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:19:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B710606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AhbE9mUY
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C34031650;
-	Mon, 30 Nov 2026 09:19:41 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4799A3F86F;
-	Mon, 30 Nov 2026 09:19:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059184; bh=vEzrqCWaH6sVkcTMp6OI/QOpWZT9yXWBiNbXxiv6lmA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=AhbE9mUYvXO1zBNmWDYn71ng1vhE5NpWemPvTvERcAFwZSfASc0tOoPoJvnVmVnR2
-	 JFQ1mPXwKCm0NZVx1Y0RJBJLHlfSXqUO4mh2pT3dMoOd3QJf2FMRcIOc/0qIw7yCS4
-	 8DRoMzRZCmNiO6+Sit2fzdSUKG2uJuKh3JRuf3RU=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:35 +0000
-Subject: [PATCH v3 02/20] ARM: mm: make nommu pgd_t a scalar
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ONkXa6EH
+Received: by mail-vk1-f227.google.com with SMTP id 71dfb90a1353d-5eadadf23e5so7472372e0c.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:19:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796059194; x=1796663994;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KGsqd3virVWcuaapsP0xN0CE1QXcMUWe8JXt2Jj2Y9M=;
+        b=pDxT99FHNHw+xTcuyWsikd+BbryoIdahwYLrYZdYb8U4TRUvGW+JJlB1aQl/avl3Ic
+         QRJzUzh4tyenzIvWh9Ow6ckYIUzw8tFsZBNNpTS655e9rvO0R3dbckT1MaxxzeP5ecNg
+         J+okzDeJFLs5L6y75vvP5BvtYZ3XwztbO8OK13G74IRcKCiJXbSRie9y/ynPF/RnsbxE
+         VkjfRxNxuq4qRkee6T99WOw/sUVOI09oqhIzbzNuJC0QNl6HVTQRRuWQQ1yvjSx7TYgy
+         Et18SgHTeyGTBA7qGPkulRWzvCSLN0BU0WHLd8Ef34km3Mh5jg2HZF1QrgFx0ahPoo1x
+         2qBw==
+X-Forwarded-Encrypted: i=1; AL+hErHj9Sv8qSOnsSEoH8wBTA4s9gLT6+bOoA5VUxj0f8Gse32he1g79KJJy3pDhIPAP/6+Ed+N0EoQTPLVzik=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lbULAmYyec2b7SVKhUNQZAAUBqXYHSh5V0yA+jeG9PamOU0Xf
+	+axmlw6yUQxJnhaDQAp39/tBoSIaHC40EFUh+QjDdVF+poJ23rkmAo2cQUH7uGm0v/jG4RApdOV
+	V07YLJ7NbCFGGIPxNjKSt+FVH7KxeHh+l5817SeOAOsg9+nJ4xF1tv5jhbcSX9YW4P0FXuXMHSM
+	7HSws1jPU4EE7voV7VdiWdhmKTlatCgQwa8y8ryQ9oN/teT8GnLS5BsPsQ9B/mxItQg+piMxmB5
+	4YX/EeC/vfQlJJE
+X-Gm-Gg: AZFdTZeePKyaKcNqVpS6Gf3koLt4G7Of4qThgvXr0iBF2ax72wC4UE3djiqZrkVA+3g
+	elbPZaZf6P4JovwUzPrB8KBDldQmmPXKWUyi3m86Z8VJjB85vIeTWY+oFMTHwfqs5Kqbzi2spfN
+	WS9X32XtwlO9m9ua2l4WBdaUTMjpLAc7RTPQ6zZR9elQ6NwiVDv5kI536ugM8wWknCMDoxv+mxX
+	csCRUHqAtznXaW/24ClcLnxqOaELg0d+vZitYseGWFGT2MJGOMB+sj6+2BOz+uvPJev6sBXOx/R
+	9nIzhe+9JMMfNZJj6YivDciNwyuMcIu+94uG1gmsXbA72S5VpILTTg8JyRT+Z+kAVnjVr4k/NKY
+	evV8PizUl6vT+vDZcnLxO5nal8y7Utub2hq3CUqFrrYn2HWfvivkBVSGZgdQEJ4w6h1eLdxz6LR
+	IfZzVZD/zNqzKfn7RakOeTPjVK67xWlWX9ijk=
+X-Received: by 2002:a05:6122:4687:b0:5d0:1207:b693 with SMTP id 71dfb90a1353d-5ee8adf6ba3mr23663569e0c.1.1796059194015;
+        Mon, 30 Nov 2026 09:19:54 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-99e6e18453bsm2665687241.17.2026.11.30.09.19.53
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Nov 2026 09:19:54 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5c159755becso459431e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:19:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796059192; x=1796663992; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KGsqd3virVWcuaapsP0xN0CE1QXcMUWe8JXt2Jj2Y9M=;
+        b=ONkXa6EH42KIHY1qMBfkF8qXA2ozJf2zJ+Sif/WlSD2++mD9ZNuZ3n8TWnlxArFeSV
+         u0c+2VlSmfCcIWpEteAD+wwAHufj8jg1B7U1jJpVlseq8YShn5T827XbQU80huA8sBRq
+         gt1lFSxKkhVe0gwL0sAGGnCrsxOKiknOdCV7s=
+X-Forwarded-Encrypted: i=1; AL+hErH9wswZgwQPesEhzgX4ALPLL0m8125mbHNAuKuDPUlULw0P21KwzNAdu+bc7s9zKWeR0xjjHEG0Ph6LDww=@vger.kernel.org
+X-Received: by 2002:a05:6512:3c8e:b0:5c0:c5e:3ca with SMTP id 2adb3069b0e04-5c1bc7f974bmr10582146e87.37.1796059192240;
+        Mon, 30 Nov 2026 09:19:52 -0800 (PST)
+X-Received: by 2002:a05:6512:3c8e:b0:5c0:c5e:3ca with SMTP id
+ 2adb3069b0e04-5c1bc7f974bmr10582140e87.37.1796059191771; Mon, 30 Nov 2026
+ 09:19:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,91 +98,192 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-2-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1081; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=ODmKgHrv0SlU2okc3grPddikJ1BO4DLAINSWVDYQruI=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/2xjm5MAIK2dj+1Xjwv6T6EIkmyNlwzeThr
- NRX0gWWoNWJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9gAKCRBt1cPRWsUx
- M+5JC/9/Xu5K+xhLi7eAWh9ftOjmLBQKb9NCZKHRLQCOLHB2F0OfQAdfg04XsxGaXiRc3/T2Dqy
- Kersf/gV/wWRNYUq9eqY+stCRfSpF9/vY23891WibaZDdi0W0trMXrmbPSxkLoUShHxCRvMTmLo
- rx+dY/6jDzk0mMs3sJHoilALgaWMQOMHU/18SAreM2OuHjnAI1usPccwSyhiwb4XsXISexPWXMy
- tXhaL3DmUAUTKbZFmIGqaYSm60HJMGcoXYqFJ8bO5Y7Fe/5dVLgBVYwQTtOR43bnR0Wt4FfqQWb
- O0/+VSjNP4ytKRIPsWVTw4s15vDTxny2dtklh+oG/nM2BjTknjZM+3rxV5iwh/8H+VtHkwHZ8xn
- N4PeMRKDAk5lm0BJF8YBM1TDMwmDtDjb5Kpnsj5oO2y21RkIYZltGCxwYSInUASlQBK+aYad0Ol
- XQYy2yTK2u/gpi24QE48FHlNaO+D5JZ6dFuZF7csIHjmdm1x+reu4w7NXu9eeMQwZBq1o=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
+References: <20261127152730.99319-1-dwmw2@infradead.org>
+In-Reply-To: <20261127152730.99319-1-dwmw2@infradead.org>
+From: Zack Rusin <zack.rusin@broadcom.com>
+Date: Mon, 30 Nov 2026 12:19:37 -0500
+X-Gm-Features: Aa3M54olYykNFaPAH6Av5uX9AW7ilQw7L1-WosYB32YxQ3V-NSxjvgq7P-RR32E
+Message-ID: <CABQX2QO40gGGqQEPCqaUmtR=Rv4yyXiMVwYvuHKVTn7Fx1rb0A@mail.gmail.com>
+Subject: Re: [PATCH v3 00/15] KVM: x86: Exit handling for Hyper-V hcalls,
+ register intercept
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Marcelo Tosatti <mtosatti@redhat.com>, Joerg Roedel <joro@8bytes.org>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Thara Gopinath <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+	Michael Kelley <mhklinux@outlook.com>, Nicolas Saenz Julienne <nsaenz@amazon.com>, 
+	Nikolas Wipper <nik.wipper@gmx.de>, Mushahid Hussain <hmushi@amazon.co.uk>, 
+	Sriram Nambakam <snambakam@linux.microsoft.com>, Doug Covelli <doug.covelli@broadcom.com>, 
+	Jim Mattson <jmattson@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H . Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Paul Durrant <paul@xen.org>, Xin Li <xin@zytor.com>, 
+	Francesco Lavra <flavra@baylibre.com>, =?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <rkrcmar@ventanamicro.com>, 
+	Liran Alon <liran.alon@oracle.com>, Arbel Moshe <arbel.moshe@oracle.com>, 
+	David Woodhouse <dwmw@amazon.co.uk>
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="0000000000002b2d1f0661819e3b"
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+--0000000000002b2d1f0661819e3b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-As pgd_t is returned  from a function, like pgdp_get(). pgd_t shouldn't be
-an array.
+On Fri, Nov 27, 2026 at 10:27=E2=80=AFAM David Woodhouse <dwmw2@infradead.o=
+rg> wrote:
+>
+> From: David Woodhouse <dwmw@amazon.co.uk>
+>
+> Add KVM_CAP_HYPERV_FORWARD_HCALL. As with KVM_CAP_XEN_HVM and
+> KVM_CAP_EXIT_HYPERCALL, KVM_CHECK_EXTENSION returns a bitmask of
+> features and KVM_ENABLE_CAP takes the subset to enable. The first
+> feature, KVM_HYPERV_HCALL_FORWARD_UNKNOWN, surfaces unknown hypercalls
+> to userspace through the existing KVM_EXIT_HYPERV_HCALL exit.
+>
+> A second feature, KVM_HYPERV_HCALL_RET, allows userspace to choose
+> whether/how the kernel should complete the hypercall, populating a
+> 'ret' field with one of:
+>
+>   KVM_INSN_COMPLETE   finish the instruction, as now
+>   KVM_INSN_GP         inject #GP(0) at it
+>   KVM_INSN_UD         inject #UD at it
+>   KVM_INSN_RESUME     do nothing; resume the guest as userspace left it
+>
+> Hyper-V needs to do this in some cases, for example HvCallVtlCall and
+> HvCallVtlReturn are supposed to raise #UD when they are refused.
+>
+> Further features will follow for HvCallVtlCall and HvCallVtlReturn on
+> VMs with planes, so that KVM can handle VTL transitions in the kernel.
+>
+> Also add KVM_CAP_X86_REG_WRITE_FILTER for trapping control register
+> writes (CR0, CR4, XCR0, IDTR, LDTR, etc.).
+>
+> Add KVM_CAP_X86_MSR_EXIT_INSN to allow MSR exits to gain the same
+> ability to COMPLETE/GP/UD/RESUME so that they can be handled by
+> another plane too. The existing 'error' field was already a u8 there,
+> so userspace can just opt in to using the new KVM_INSN_xxx values in
+> place of the existing 'non-zero means #GP' behaviour.
+>
+> The VMware hypercall series=C2=B9 needs to fault its instruction too, and
+> with more than #GP. As posted, it has its exit carry a vector, an
+> error code and a fault address for KVM to inject. It can use the same
+> model, and the complex faults can be injected with KVM_SET_VCPU_EVENTS
+> followed by a ret of KVM_INSN_RESUME.
 
-There is no need to match the actual arm page tables, because with nommu
-there are no page tables. It's all just in place to make the compiler
-happy. Making it a scalar will make the compiler happy.
+My unposted v4 drops the exception fields and any non-zero ret leaves
+the instruction alone.  I think with your numbering, that would give 1
+and 2 a different meaning for VMware.
 
-So let's just use an u32.
+Could VMware take just 0 (complete if the linear RIP still matches)
+and 3 (resume as userspace left it)?  KVM_RUN could fail with -EINVAL
+for anything else, leaving 1 and 2 available for #GP(0) and #UD.
 
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- arch/arm/include/asm/page-nommu.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+z
 
-diff --git a/arch/arm/include/asm/page-nommu.h b/arch/arm/include/asm/page-nommu.h
-index e74415c959bea..88659b38e2364 100644
---- a/arch/arm/include/asm/page-nommu.h
-+++ b/arch/arm/include/asm/page-nommu.h
-@@ -18,12 +18,12 @@
-  */
- typedef unsigned long pte_t;
- typedef unsigned long pmd_t;
--typedef unsigned long pgd_t[2];
-+typedef unsigned long pgd_t;
- typedef unsigned long pgprot_t;
- 
- #define pte_val(x)      (x)
- #define pmd_val(x)      (x)
--#define pgd_val(x)	((x)[0])
-+#define pgd_val(x)      (x)
- #define pgprot_val(x)   (x)
- 
- #define __pte(x)        (x)
+--0000000000002b2d1f0661819e3b
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
--- 
-2.43.0
-
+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
+xdExxGNLq9uxbP924CHmyEC4CbxC51I9mrAXPS9lHdlU6xAddGvOsgF70Bl9qdvgqAzj1EpTpjqu
+U64W+0sU72yqJX/gmuisptReYZIRQz6Pycuv0o1F6x8Q1ZABN/MYRSNGjuoNo4dwWnjiLlAUUBBs
+/2Rq/kW1NPtxWyYb2m/6a9T+JXOO4EG9g65Va3bk1hg6QDZhrL1jSlov0AjpAl3PYyONtYcNPfvS
+QOAqrLQIhWcCl/shEIMZ1qxZlnYGH4cCAwEAAaOCAdswggHXMA4GA1UdDwEB/wQEAwIFoDAMBgNV
+HRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3VyZS5n
+bG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcwAYYt
+aHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIAReMFww
+CQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZodHRw
+czovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBodHRw
+Oi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIgYDVR0RBBswGYEX
+emFjay5ydXNpbkBicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQwHwYDVR0jBBgwFoAU
+ACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFI+Az1XxL634aylecqemNI8B3e1QMA0GCSqG
+SIb3DQEBCwUAA4ICAQCnVvUwRitxjbMAX/hy7ILE7exPOp91wk6BPgeQ33wyzdNUH87fGgWfp9e5
+QseH4a6v+1k/d/UfSZnAmaQ02+/l9iqVqPxU8UN+DCcajAOXFUUDgT/04Klk+ZyaaK9XP+I/qdeC
+0vOrZoBIOeVrjknPk+H3Vibtgz5TZgf1VVkzYVSbtxzgFmb+qnuGX3uF5gCxLpUzveLjzVxUcQRi
+140uDh2gT6r7wD85MiSP4NWzwyBoCiGoecapUSOGBmIH8OLPeFNSu0tm9oMTdmP9pRd1U8vJ8KXi
+HEK2s+G90bCBWKbDUYIPtNEGaNbYHR+39bfkhKh5MW7QcjY8Lps1AMg6o57ZpUzKoBaQvJDSapDE
+CxGWyl+LhwqayNSyN2YJ9xdfJ/px9KWz5aQck3pcn6Btf2knvlsBwup/Bd4U1WGPtvaalI6EqTlB
+5PjUxGUky8Z9HPhrAxmgC7RVpUQfyCeUboYBlq/w+ZF+bW0R65ITuJ9FLcpfvS78Byfe4k0bBnJl
+SNd/GwH7Eum7lKVRYQfV6r6kBfOCH1KcOboYxFZzGGvijaPBSZK5tajkpnccTtuYB+rAqwhcSHJG
+acn3OxGYi9WPM3V3cyH7C54e0tCDhade9Igbt9wJiaoGF8lUxa7fi13bsQXD2DXxoKNDBLD1skfa
+ud69Jmnvttt7sZyhhzGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2Jh
+bFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDCqU
+2SIMuM8/fjS+izANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgdYaDUh6RPRBQW08W
+gyuXnVJqm793TQgXoijGJ3zcOtgwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
+CQUxDxcNMjYxMTMwMTcxOTUyWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
+ZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEw
+DQYJKoZIhvcNAQEBBQAEggEAC5aBshBnjvj3MZhJY7FxIzWI60gNohOpKsbNAnhn4RkaZ5wXhOf0
+3sfYr1PbTezRmU9Bc7KUMuduI7L/WuuZpiyfcoQT0Z+Sfw1+HyWfEyoSSdvamonv1Qz/oTcEOHIf
+bXNwMY+AZeX0CB2yVw+vgrvRRMUw53l66vXRJibJlN0xzaSsF26uITQ+dfiHFgWcFf/s7v135Bfo
+xmY3e6BA/DDmWFfA7aMx/lMfihc4n3FZ2xJ/on6bDFzxzWMNbo8Z58D98Av6VW+h2CocwKTb9qgR
+qjroJ71TvhvYKXtTKQPeHXYLglm4AnohdklNYy7YziCBc8x5NQS33Ej6Wv+2DQ==
+--0000000000002b2d1f0661819e3b--
