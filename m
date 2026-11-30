@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009176;
-	b=D5lklqAumjXvzikEaTVmBmjILA3njjBvcmHsdAKkSr3GRDddDQ8R2Qed6Z0vH4NxHgYW
-	 ig6Y2K5LPDtQprdgvXFkRNY7XgwVab4jFsTlanQ3Wu+GvuT66e4bY4DZhw17lqa7DsCY+
-	 WPmOMnGhvRq/gh2gmr8M8Mr8A0o9DPnICeaU73K4Q+I++Q4StUVONrXjyHFq4ogbvjSty
-	 Q2OVYQwzjuKZwuyCrCP5GXQ4+254Onz7oRSlqBhMp9+SqEJzG2uh34cJ8P+j8XKsGQrTd
-	 w098b4GNgKuvbSMiN6enIln4KZN78sAGXNYS59+1PfkU3Hass6QXEgg7kf/sXscuIWQ==
+	t=1796009223;
+	b=2gRLQ7YNgfWgCo6XeGz3lqzQNO/2gH375viRKK4rdIhYL6ILdtbdPwBgoAtV5DIoWR+x
+	 QXBUzd3Xl6zopEthmdwVvevGhrfKRapHWM1l3XkPclll8qr2kw5KT9ssrNWOPqNWx0Hmc
+	 Nz6vHDQh9wI6w3kIHoeJAGPdTaTtbfwgmaE7b6BO17gxtA5ZAx57WgwMqytpABLJrlmAA
+	 dg6SU8v4VwjFej6QmnPwQLC0bVqe2OWjKn1cRo9LZU7cYKFEaYkDTjzDPXdq/QyeFtwVQ
+	 JXG4Fj60U8dZMLHYhQoFpcUdT3Ap5jUronqyLKFPMSvRsy1IwwBHEtZQkiswo6GZIMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009176;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-	b=2VcwMbfptzA8nw1uJ79gVkRjtTNaJjQQ4lBl3b5oHnPpP1g49klVktkfDuA06YlmZkzn
-	 sMuOswUb15KsInK/jhkWNTCE+GXMjGBx/UKl7wHniWZTq3jRF9rZ1ptY2UXNgHdN8rAE4
-	 iGNTE9qf1bD2WkfSlrU4Rp3YTqfE47rMGlPagF2p86vYE7YVVjXq0V4iOiWNoM0lkgZ//
-	 pfa7j9M/jABI5RM+tKPIH53Bm7jTCGYHQXlqabz2Zvq5maRSLdmJheB3Y42XYNjN1nH5a
-	 9SGD/E/eEKImDiyYnm12kmF8jWk+1oH1xr51kOmAnuGAmZ9BHD6l7tbEEzgX/+n55qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009223;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c+y5YbuHh+l83CfPuP+XAmT+DB2dHCr6aa6p9dtz8zI=;
+	b=tc1QFowGZt+AqP6BltCkIKbb2XrsknzavWN9OnRcVvcQxa4OVEaBDMSRzGXNfqwqeQTy
+	 x1J9ElrYYTpr/XoJsQURdFs6DE5TNLnZ7ouwVDdFBCM6N398jawWsCrQpPv1Un5+pjAbo
+	 NX9udjv+6t2D0PTy32SrNkieBIQaW9YS9JPoZH+9PZMZhL1Hj09r/CX//1QKof8Ut0XX+
+	 SgFEukZj1v9pYBuzlR4HTKX71qzBZ1ROG82HFOxFXkHSKUs8JyDhm+bSJSn9wmyPatZbl
+	 O0xjqo5075GKe3T6wg9Rulg/GAILIjp/q6+4wkPe2gJNqZlH4TXA/AYBIgc4l1zlVWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=archive.org;
-	spf=pass smtp.mailfrom=archive.org;
-	dkim=pass header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=ejrVgToI;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdhzuNut;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9D1606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9D1606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=archive.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=archive.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC83606A31C;
+	Mon, 30 Nov 2026 03:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=ejrVgToI
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-18818daa3e7so4833296c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:26:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=archive.org; s=google; t=1796009174; x=1796613974; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-        b=ejrVgToIPiSd+fgHl+N5z2j1/KCdl5olyc/l4RCdrG9vvojteP+8jWpd6ZK+Pl42JQ
-         PWjtYF3Ry02F3LTyL9byCKNF03VN2Byyhy9JTsmd5XvRnEZbw+tKFND0ukMjPtgulxxP
-         Ni1EuI0aIDooNnMIYdy2FQuP/E72u0dJCmhYdikbqoXxTfY6C7wKG/3xK/+evnoEDYJs
-         wap8ZQi2I+XJGNZGvvRofiWTg4n1jOKxufUCPQlwLV3dIYL/DHsgisq412KfXsfZ7q2l
-         SPWCV3T1Tutc43PBF89IeZJW7B28O4pmPc1XtAj0zQId8Y6feiu90Szy0h2eW9S6lcyv
-         yG6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009174; x=1796613974;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-        b=xXlYNY4OK9cn/e2tPwuoCqX2hoc9gjXeJhqViqsJWjevqhhuK6DQBmil2LIcYoM6H4
-         6Cqr6Ty120bYCLcvHz2srZYX8wiuvlzt4KNxT9EkwR9A/kmR6fuUqs59GVRAoALK5lpE
-         JCvM1oo0U9SsVsm/p1QVWra/8alqRuz00GSiCakeqgBCd48LtHcarFdUWkA4mhPE0HJL
-         tLCM4dSLRN/P8eGgUbItHEv/ndpA6Ovk9Ry+bgq25kuLrgzJuPpBqvMHo0y4K+fpG+n+
-         ON7qxfhy4ajz4/qAnlSg8OZvZoaF6jITG21fpeOzhNwx5M/uzAZ0AI0yqYGQpYp/Pedp
-         fqsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHkDUj4W1ylOzBV07X1I4RwH2zq8Rr7uS3ACpjpMmeh/XnOenahKdXNHpYF/bRThfc9DclmiWzxxD7S6M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ILEDWYMr8XoST2+Kmc0LoF5Tf3udWZ+j6TTPMPQ5Yuw88KJh0
-	Wz2YKMFlDvEBUzCEe/PzfAkFE8tyda29vnvjN5OQGlpFbPS8qBC54/nNpZ96sO48D+0=
-X-Gm-Gg: AZFdTZfdS4kL+gahLvSRy7NBGc4Ujv1yVVmUaS5WK86jFkNZWENb49ebso9zxrtXqHh
-	QTi99fDg0iIFCfHK5etAtmrgfn3n/M39wv9JfoQzjnFqq8g7sf3f/Oi3Z+4rLNKxQ2GZvO1KWok
-	w2uCICUAcz9ls5bBkO+CPnkjLLH9MOAuehlSQY8TZjrpnTgfLJqh8dSyhP7d9oJi5QJhBq41Isw
-	VUanBLTKQNeyGMV1Ddx3MkdlOEhPXlew9cjgzXmap1Cm5bgkkb+3VhBVJc4fqnX+kd25iP/N6Ra
-	DQAN+XUYKZ4m/sB5TVDez5OJjgP8TldJ5qneLa9JETv3L1ny/z352iWqJ0XBcSKsEucCaEL71PC
-	Ta1ZNKefGBnB9qeuVx2OMJNLD74fEAVoU+PZdb+7MknKjbkxGoSlINndyK2Dg91zYWVSQylB+jz
-	gfizUJLpD2jTcw34GX9KzRu+jhJFv4HoTC9mWRLs3QHpkKoTPORS2QTM5DXXVysGZTew8NTDG3r
-	nBPQSB7dVbGVcH1VUYt7efCetdwk4ayNn19z4nl+hIUjKyBjjCVMK3GIzxq3Fj349NfO/6ouB9D
-	AIrv33AFNaANwqH/3KVBaEtj
-X-Received: by 2002:a05:7022:4181:b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b5568abf0bmr43579250c88.4.1796009174316;
-        Sun, 29 Nov 2026 19:26:14 -0800 (PST)
-Received: from omarchy ([98.47.114.6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm66048806c88.11.2026.11.29.19.26.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:26:13 -0800 (PST)
-From: Raymond Berger <ray.berger@archive.org>
-To: dev@deq.rocks
-Cc: Sven Peter <sven@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
-Date: Sun, 29 Nov 2026 19:25:06 -0800
-Message-ID: <20261130032506.27039-1-ray.berger@archive.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127132501.262651-4-dev@deq.rocks>
-References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-4-dev@deq.rocks>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdhzuNut
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC72E1F000C1;
+	Mon, 30 Nov 2026 03:27:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796009222;
+	bh=c+y5YbuHh+l83CfPuP+XAmT+DB2dHCr6aa6p9dtz8zI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GdhzuNutwT2CXsUiwFDOuQxFD7KfEvHQvHIklFZbVBmvj5lds7wArKWS9qIXXht44
+	 G+DHqIx2un8+Ktl3rVW/B9omA8U/RCWQDhsg1EHhrnA09kWQjjvdyLQyABu4zKyzq3
+	 n5v9rYDxVT+yVIv9FtXzDL7n4GkFMrV3TJUUaR2YAmtkYbkalyK0YzBeXl4b7K03Wf
+	 kbsCN9msTLltoW3VfJShtWkQM5EwIzu/T+bJY/MHwqB7E4Jgih5vjetmevBR6uZtwJ
+	 b407hzaWDbaT4FJ8UlPADk3LPLCRZMWbWBpRIhkQ5nLcNKIEraD7YNKZZyZtfwHSlW
+	 9vI7x3WlGMiZA==
+Date: Sun, 29 Nov 2026 19:26:58 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: "GUO Ren (XuanTie)" <guoren@kernel.org>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Inochi Amaoto <inochiama@gmail.com>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Arnd Bergmann <arnd@arndb.de>, Chen Wang <chen.wang@linux.dev>,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org, sophgo@lists.linux.dev,
+	Alexandre Ghiti <alexghiti@rivosinc.com>,
+	Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+Subject: Re: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
+Message-ID: <awztAhy5Kj-EhUUe@thelio>
+References: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,69 +64,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org>
 
-On Fri, Nov 27, 2026 at 02:25:01PM +0100, Andre Eikmeyer wrote:
->  static void bcm4377_disable_aspm(struct bcm4377_data *bcm4377)
->  {
-[...]
-> +	pcie_capability_read_word(bcm4377->pdev, PCI_EXP_LNKCTL,
-> +				  &bcm4377->link_ctl);
->  	pcie_capability_clear_word(bcm4377->pdev, PCI_EXP_LNKCTL,
->  				   PCI_EXP_LNKCTL_ASPMC);
->  }
-[...]
-> @@ -2425,6 +2436,9 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
->  	if (ret)
->  		return ret;
->
-> +	if (bcm4377->hw->disable_aspm)
-> +		bcm4377_restore_aspm(bcm4377);
-> +
+On Mon, Nov 30, 2026 at 01:58:35AM +0000, GUO Ren (XuanTie) wrote:
+> The early version of C-SKY C910 core has a store merge buffer
 
-I think ASPM can end up off for good when a probe fails between these
-two. Any error return between bcm4377_disable_aspm() and
-bcm4377_restore_aspm() (enabling the device, BAR mapping, OTP read,
-IRQ setup, firmware boot, RTI setup) leaves ASPM cleared in LNKCTL.
-The next probe, after a rebind or a reload, saves that cleared value
-and later "restores" it, so ASPM stays off until reboot. Restoring the
-saved value on the error paths, for example with a devm action
-registered right after bcm4377_disable_aspm(), would avoid that. I
-haven't written or tested such a change.
+It is confusing to me that this now says C-SKY. If it is going to be
+changed from the previous revision, then I think there needs to be an
+explanation. It is not clear what the difference is between T-HEAD and
+C-SKY.
 
-Failed probes do happen on this MacBookAir9,1. With all three patches,
-Bluetooth hung during setup on most boots, and on the rebinds that
-followed, probes often failed with -110 (firmware boot timeout) before
-one succeeded. On those boots lspci showed ASPM disabled on the
-Bluetooth function afterwards; after a clean probe it shows L1
-enabled. The timeouts themselves came from outside this series:
-brcmfmac's probe reset the whole chip while hci_bcm4377 was still
-starting, because my distribution loads hci_bcm4377 first. Loading it
-after Wi-Fi is up fixed that (50 of 50 clean boots, 10 of them with
-all three patches).
+> delay problem. The store merge buffer could improve the store queue
+> performance by merging multi-store requests, but when there are not
+> continued store requests, the prior single store request would be
+> waiting in the store queue for a long time. That would cause
+> significant problems for communication between multi-cores. This
+> problem was found on sg2042 platform with the qspinlock lock torture
+> test.
+> 
+> So appending a fence w.o could immediately flush the store merge
+> buffer and let other cores see the write result.
+> 
+> This will apply the WRITE_ONCE errata to handle the non-standard
+> behavior via appending a fence w.o instruction for WRITE_ONCE().
+> 
+> This problem is only observed on the sg2042 hardware platform: it
+> takes hours of locktorture stress testing to trigger the livelock
+> once, and an interrupt can break the livelock. No user space
+> application has been observed to hit this problem, so there is no
+> need to modify user space WRITE_ONCE(). The vDSO code runs in user
+> space context as well, so its WRITE_ONCE() does not need the errata
+> fence either.
+> 
+> Acked-by: Arnd Bergmann <arnd@arndb.de>
+> Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
+> Reviewed-by: Leonardo Bras <leobras@redhat.com>
+> Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+> Tested-by: Han Gao <gaohan@iscas.ac.cn>
+> Tested-by: Yao Zi <me@ziyao.cc>
+> Cc: Chen Wang <unicorn_wang@outlook.com>
+> Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+> Cc: Paul Walmsley <pjw@kernel.org>
+> Cc: Drew Fustini <fustini@kernel.org>
+> Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> Reviewed-by: Drew Fustini <fustini@kernel.org>
+> Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+[..]
+> diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
+> index 4f77b3c6d7fd..dfa99f1cfd4e 100644
+> --- a/arch/riscv/Kconfig.errata
+> +++ b/arch/riscv/Kconfig.errata
+> @@ -179,4 +179,22 @@ config ERRATA_THEAD_GHOSTWRITE
+>  
+>  	  If you don't know what to do here, say "Y".
+>  
+> +config ERRATA_THEAD_WRITE_ONCE
+> +	bool "Apply C-SKY WRITE_ONCE errata"
 
-ASPM on the Bluetooth function is what moves the package C-state here.
-Idle, with its ASPM bits cleared by hand (setpci) and then restored to
-what 3/3 leaves, each pair measured back to back in one boot:
+Also, here it is ERRATA_THEAD_WRITE_ONCE but "C-SKY WRITE_ONCE"
 
-  AC, screen on:       PC3 28%, 2.49 W  ->  PC6 22%, 1.97 W  (package)
-  AC, screen off:      PC3 55%, 1.51 W  ->  PC6 54%, 0.90 W  (package)
-  battery, screen off: PC3 54%, 1.45 W  ->  PC6 53%, 0.93 W  (package)
-                       3.35 W  ->  2.67 W  (whole system, discharge)
+Thanks,
+Drew
 
-Your commit message says this model reaches PC8; here it stops at PC6
-(PC7 to PC10 stayed at 0 where I logged them). Did your PC8 run
-include other changes?
-
-With ASPM actually on (after a clean probe; in my earlier runs failed
-probes had left it off), resumes with all three patches were fine
-apart from the rtcwake one in my 2/3 reply: 7 of 7 with Bluetooth
-unbound around suspend from userspace (ASPM on again after each), and
-8 of 8 that went through the re-probe from 2/3, alternating ASPM on
-and off before suspend. That's too few to rule ASPM out, but it
-doesn't seem to trigger that failure by itself.
-
-Tested-by: Raymond Berger <ray.berger@archive.org>
-
-I used Claude Opus 5.5 to help run these tests. It spotted this issue
-while going through the code.
