@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045373;
-	b=wd9UqtW3yaSzC8agfpKc8BHS0+XDa4i0z+dfG0Mr7DrJ7uv1Uq+eZU8cuRbVyPNqXWHi
-	 YONVbZ+9rC1ccwcUhTDMPUD8uRrzBcp/vxwNW69pWsP9Kz5ezgvUdgbW43qVzNNv6WF/3
-	 3zLlZ74o4HCl2POaqRUHvOfJU7IXZ6dqswdZyCE8QqS4BBlTJGbiAM23MNGnFuno34Yal
-	 bNTTEX2TGO1FQeTcs77HiE93mcv7d4z3GqtjOtNFap+nw4Yc6FLkjUFniIFedRMVNrHdY
-	 wZqS9YJd/dHn1wEFaxhpNQAajhlu/A8XZs/m8nlrZ1Ge+fokxE6kJU523TStre4+zVQ==
+	t=1796045417;
+	b=Lz6xz3uOmSSgo+AdzLt53IjgdhSySlA6rq4dKPLoyVTqVQrDjVN6b8O5tah2onvO6p0N
+	 1LRVCsB6Nh7p18ipbQvomP21NjOcGAiBWhcENq+GakX46zFkmXs1jsP+y5DY06K0RzGqQ
+	 C15QnkBs1l0fpV7ya5qze5yuIglGuyqX8RDjhrKhJjIbyLAv/qRxR7xwGpO6L3fLAUBEq
+	 H7jnhd6jmpb8B7iivTIh/v382a92V7zRSyUk9hNjvByRI25ZXdb7pD78Lno5PRhvI96ij
+	 +VKfJs8rU1CN6YfztBHAsqVTq4g+5Y/bQfJryfFRGQF/AU0rO25AHcn5MW3KpPc986Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045373;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wuwKyZf9RwFqliuVaeladWcS9KT8NRcppeSxPeIgI6Q=;
-	b=phhSBJy5boUem7h4FQ8nWDC73D2+JxZCMsSEvJfevol81CpEIooOnWrGAtYHiu9rrVVI
-	 lQdJxlcaKAKj5p2BqEKg6j8nv8AhMABjPGra4NAyG7U0iczPrQuWPL70PrM3OY1w+kpHU
-	 8ORUZ2C7RgM5npwJ1Y9iS8IVm4eO57494DDF1+zwLAOf/4eI3i8r5koL98JOpP3X90Lcj
-	 Je8BZmhHDtzC3lnMtWYXJOp+zU4xRN0WAuYg6c79s/iyhGrcE23sEQ8t5KUjtoNSKS7Cu
-	 tkWiSQt0KIiz9lwNMXGBCkM0kvt/K5l/1RdE2mdCm1Ngfqs9P6YHBFXcqkOo72rMiOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045417;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=BSSKPAZKIE0SdyXNVNbbA9LfKalhKrGBKhuqZNaysfc=;
+	b=Hu6glSq2qJ3ymzrfu01AJcVhgZNx3pQJ0GUV/GRxFjE7D9QqBBZXR8/tAVnM4b5E9djV
+	 i3zv43fi/DInSX1P+0BD7vrqh3P/uRxS+ddbnDoTpEEK7oSQg03+ZHTwaPVLBPrETDd2K
+	 uuMdlPn5gBoRILiUprsX1E5fM7Iy0x4Cth8Uhqdq1nur+Arf7mut3pB97u6pBUzPhXZLC
+	 HKtwjr+Z1njVROFFoIDYy1mETHqpHQSRqROLVVYGTtk98+2/fvUOOJhrfWvWrrIaehDjC
+	 cXiuGDDkEPRe9ILbeipUI0Wy2GvZReHDBYq6+/aHWjvlmzyI9X7XNJUd/uMnZMujnBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WJYInqR2;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GzrvHION;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E36606A31C;
-	Mon, 30 Nov 2026 13:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E36606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0632F606A32A;
+	Mon, 30 Nov 2026 13:30:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0632F606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WJYInqR2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796045372; x=1827581372;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wuwKyZf9RwFqliuVaeladWcS9KT8NRcppeSxPeIgI6Q=;
-  b=WJYInqR2/y81jr08vLyRb7aW4Hn9GN2DdbhZv1Way9beAcmmlMbTCYx/
-   UpSfZr/s4Rp/peiwLinIoTDlKC3RFYeOQMqHktG4nFjOd695MJlHi/0jK
-   zWhXjf2K4lwnixzDy9/1LQtc54R1lyu3zGaU2tmHXbEQ50TkXKg1tuy9j
-   3Z6QcKTvqcUWw7vWGwEJArAcVVBzmXu351iZ5wUMkHsrm6vX8ZN4bPDPY
-   oKBDCrwNnKyK2fgP/dUpDnxgi9+oxgbN2eUMPcnIT77QaV/SghfBeVfzF
-   FAmf1W6qQoY+B5VV0ecnt5mmxL4dvl3ZRhYhDt7vjFhEzDfHv6XLvAcCw
-   w==;
-X-CSE-ConnectionGUID: cRkXdH09R82YEP1PMnMa1g==
-X-CSE-MsgGUID: +CWzw0dNSYGBR2pQxydq0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4838288"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4838288"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:29:32 -0800
-X-CSE-ConnectionGUID: N8mS9Px+RFeyeOtaxtV5ZQ==
-X-CSE-MsgGUID: EMdLlqzMQAyct0KiuuwAxQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13246181"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 05:29:30 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 3A2A899; Mon, 30 Nov 2026 14:29:29 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:29:29 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Lee Youngjoon <getfeus@gmail.com>
-Cc: Pengyu Luo <mitltlatltl@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 1/2] usb: typec: ucsi: gaokun: Distinguish empty
- updates from EC errors
-Message-ID: <aw16OaCGA0UL2oGC@black.igk.intel.com>
-References: <CA+m4KrA14J-3ovbau1EGjvwc1R4Maya3wzqD+n-_khotDhcRFQ@mail.gmail.com>
- <CA+m4KrCZLr77+p4afs28pKy11GOVTbLmKyqHmPOpD38Lvodsmw@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GzrvHION
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=BS
+	SKPAZKIE0SdyXNVNbbA9LfKalhKrGBKhuqZNaysfc=; b=GzrvHIONHbNlsxqAoj
+	Du/gT9kPdbx0hgM3uNFpikteOPd8TrgQk0tcfDvwCKKwf01Jx7FJe/5VMCU+FeLN
+	Fzau50Lr5SP66vMmVb3yVp7abhQJexbAkwSylI/smGKqUaTe+2NC2/vBPdn3WU9R
+	bjxjVI8rdAuOo8mdenuRx8hwc=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3HyQ9eg1r36RsLQ--.55873S2;
+	Mon, 30 Nov 2026 21:29:35 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: mchehab@kernel.org
+Cc: p.zabel@pengutronix.de,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	linux-media@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] media: imx-pxp: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:29:31 +0800
+Message-ID: <20261130132932.84604-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,152 +67,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+m4KrCZLr77+p4afs28pKy11GOVTbLmKyqHmPOpD38Lvodsmw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3HyQ9eg1r36RsLQ--.55873S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cry8Jr4kGF4fCw4rWF18AFb_yoW8JF4fpr
+	WxKa4xAr97G3yFya10y3WxuFW5uwn2gFWUGFna93yv9F98ZFsI9w109a1aq34DArs7AFy2
+	qry0g3WfAFWjvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUOyCLUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7h-LlGsNej8w+AAA3F
 
-On Thu, Nov 26, 2026 at 02:31:51AM -0500, Lee Youngjoon wrote:
-> A failed port-register read returns the same sentinel as an empty update
-> mask. The USB notification handler then acknowledges an update even
-> though it has no valid register contents. Refresh also overwrites the
-> port count that bounds the array allocated at probe.
-> 
-> Check the initial port count against the register layout and retain that
-> count for the lifetime of the device. Reject inconsistent counts and
-> out-of-range mask bits before updating a port. Return a connector number
-> for a valid update, zero for an empty mask, or a negative error.
-> 
-> Keep the empty acknowledgment for a genuine USB event. When handling a
-> connector timeout, consume an update only if it belongs to that connector.
-> 
-> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
-> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
+imx-pxp.c initializes an MMIO regmap using devm_regmap_init_mmio(),
+but VIDEO_IMX_PXP does not select REGMAP_MMIO. The driver can
+therefore be enabled without the required register-transport
+implementation and fail to build.
 
-Please add CC stable:
-https://docs.kernel.org/process/5.Posting.html#sending-the-patch
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Thanks,
+The issue was found by our static-analysis tool and manually reviewed.
 
-> ---
->  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 55 +++++++++++++--------
->  1 file changed, 35 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> index 56f8bbab9..d4c66de48 100644
-> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-> @@ -273,23 +273,29 @@ static void gaokun_ucsi_port_update(struct
-> gaokun_ucsi_port *port,
->  	spin_unlock_irqrestore(&port->lock, flags);
->  }
-> 
-> -static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec)
-> +/* Return a one-based connector number, zero for an empty mask, or an errno. */
-> +static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec, int expected)
->  {
-> -	struct gaokun_ucsi_reg ureg;
-> +	struct gaokun_ucsi_reg reg;
->  	int ret, idx;
-> 
-> -	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-> +	ret = gaokun_ec_ucsi_get_reg(uec->ec, &reg);
->  	if (ret)
-> -		return GAOKUN_UCSI_NO_PORT_UPDATE;
-> +		return ret < 0 ? ret : -EIO;
-> +	if (reg.num_ports != uec->num_ports)
-> +		return -EIO;
-> 
-> -	uec->num_ports = ureg.num_ports;
-> -	idx = GET_IDX(ureg.port_updt);
-> +	if (!reg.port_updt)
-> +		return 0;
-> +	if (reg.port_updt & ~(BIT(reg.num_ports) - 1))
-> +		return -EPROTO;
-> 
-> -	if (idx < 0 || idx >= ureg.num_ports)
-> -		return GAOKUN_UCSI_NO_PORT_UPDATE;
-> +	idx = expected >= 0 ? expected : GET_IDX(reg.port_updt);
-> +	if (idx < 0 || idx >= uec->num_ports || !(reg.port_updt & BIT(idx)))
-> +		return -ENODATA;
-> 
-> -	gaokun_ucsi_port_update(&uec->ports[idx], ureg.port_data);
-> -	return idx;
-> +	gaokun_ucsi_port_update(&uec->ports[idx], reg.port_data);
-> +	return idx + 1;
->  }
-> 
->  static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
-> @@ -324,20 +330,20 @@ static void gaokun_ucsi_handle_usb_mode(struct
-> gaokun_ucsi_port *port)
->  	gaokun_ec_ucsi_pan_ack(uec->ec, port->idx);
->  }
-> 
-> -static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec)
-> +static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expected)
->  {
-> -	int idx;
-> +	int num;
-> 
->  	if (!uec->ucsi->connector) { /* slow to register */
->  		dev_err_ratelimited(uec->dev, "ucsi connector is not initialized yet\n");
->  		return;
->  	}
-> 
-> -	idx = gaokun_ucsi_refresh(uec);
-> -	if (idx == GAOKUN_UCSI_NO_PORT_UPDATE)
-> -		gaokun_ec_ucsi_pan_ack(uec->ec, idx); /* ack directly if no update */
-> -	else
-> -		gaokun_ucsi_handle_usb_mode(&uec->ports[idx]);
-> +	num = gaokun_ucsi_refresh(uec, expected);
-> +	if (!num && expected == GAOKUN_UCSI_NO_PORT_UPDATE)
-> +		gaokun_ec_ucsi_pan_ack(uec->ec, GAOKUN_UCSI_NO_PORT_UPDATE);
-> +	else if (num > 0)
-> +		gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
->  }
-> 
->  /*
-> @@ -366,10 +372,13 @@ static void
-> gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
->  {
->  	struct gaokun_ucsi_port *port;
-> 
-> +	if (idx < 0 || idx >= uec->num_ports)
-> +		return;
-> +
->  	port = &uec->ports[idx];
->  	if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
->  		dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT");
-> -		gaokun_ucsi_usb_notify_ind(uec);
-> +		gaokun_ucsi_usb_notify_ind(uec, idx);
->  	}
->  }
-> 
-> @@ -383,7 +392,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
->  	switch (action) {
->  	case EC_EVENT_USB:
->  		gaokun_ucsi_complete_usb_ack(uec);
-> -		gaokun_ucsi_usb_notify_ind(uec);
-> +		gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_NO_PORT_UPDATE);
->  		return NOTIFY_OK;
-> 
->  	case EC_EVENT_UCSI:
-> @@ -411,8 +420,14 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi *uec)
->  	int i, ret, num_ports;
->  	u32 port;
-> 
-> -	gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-> +	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-> +	if (ret)
-> +		return ret < 0 ? ret : -EIO;
->  	num_ports = ureg.num_ports;
-> +	if (!num_ports || num_ports > ARRAY_SIZE(ureg.port_data) / 2)
-> +		return -EINVAL;
-> +	uec->num_ports = num_ports;
-> +
->  	uec->ports = devm_kzalloc_objs(dev, *uec->ports, num_ports);
->  	if (!uec->ports)
->  		return -ENOMEM;
+Fixes: 4e5bd3fdbeb3 ("media: imx-pxp: convert to regmap")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
--- 
-heikki
+ drivers/media/platform/nxp/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/media/platform/nxp/Kconfig b/drivers/media/platform/nxp/Kconfig
+index 5ff263f..63685c1 100644
+--- a/drivers/media/platform/nxp/Kconfig
++++ b/drivers/media/platform/nxp/Kconfig
+@@ -65,6 +65,7 @@ config VIDEO_IMX_PXP
+ 	depends on VIDEO_DEV && (ARCH_MXC || COMPILE_TEST)
+ 	select VIDEOBUF2_DMA_CONTIG
+ 	select V4L2_MEM2MEM_DEV
++	select REGMAP_MMIO
+ 	help
+ 	  The i.MX Pixel Pipeline is a memory-to-memory engine for scaling,
+ 	  color space conversion, and rotation.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
