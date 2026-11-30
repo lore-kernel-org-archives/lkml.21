@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047431;
-	b=Ec47upuJUBMo4TsNzjpBRB5xLLGPon8LaRl9tyoNsb+Uo61pWf3yz+pe8rH8FcruZb7P
-	 dkFWi0ww0VBTBqmh/FxdpMwCRqYeWeoqf1mprOzDO/SuOGCD9qV063i/8TLC5WPgmFFwQ
-	 CsQFFuMfz4LhxGySOA93AjKfOKd8WaCdJMvFUS7f2CXxBi171Uh01uOe3m3mrR2j2t3He
-	 zpvk56eWQl3bR0iLk2eZiISxur9+pYIOK8Jz0U7gp9ioTsEZGn9EfWeIBFD9Vnx4/N2w1
-	 bXL2TLbRgZkvEBJBeItHJt6Iik1Fq7hJ5YrLsJo7hRHyny16x9x3VRzB/F+fV0jP9KQ==
+	t=1796047461;
+	b=oohM2zxtSRwsXdQrlIk2KwLgk14crYGJo+DKxMXsHijGaj6SHkTrJf3kyvXwE1eSmq2J
+	 rS92xnlcSt4rRbcsLkFIWWpfVVj54yChkE3CglMAS0UdIzxkRO3HRoPh7gLKWf9OeikTU
+	 RBtiNfCCuoc0bp9XbHCFVWbJZ+1pfJcwxflYdhGb375BQsIZtWwvZQPsapAnAMdMwm3oB
+	 Mj4+9vjtLWF/HvyYPzHPu/5SjOH8nSg3yAgS6of7gxJ0ehpLEtygkl0voZl0o8DrTt2Gm
+	 8m5STzyUECJQT7SQvfmGFTBgWAXNzrzHIuLgazUerixOcMTwMwGYILCQlbd4h6DF6FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047431;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=U0FdGm1EvNU9FIN1hUENLGDarB+ibtotUk3IyxHG7Nvrl5LjNHgybgorWxA6rvThB4ki
-	 SkeP/W/deXz1jnPDCIX8nqEYwAk+0GvLernp66fk4JGggvGlcWYYioiqmHLqIXe3Zlnva
-	 dtKMzm8OY2t7AwNaHh6dfXeTwc7mDlTjThm/tjSQuzAfpTxr46eXibzZS2EDURt9Cye5A
-	 70LpGaktSkJTj/2hZNeFkHI64RCmb7bSwMTxcSnPIkFaEwwt2gK3KGzyXbucfuoUj7H5A
-	 mJ5SRvFTXPywXPUNCABU0dvAA1sTOGscQjLlsQYrkToCasEcekydYd1pag0D1dByRqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047461;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w2byh1vTGwsKp4zk0fUMYm29yoZJXnr4f/j++92DCoI=;
+	b=dWmDzXDxnEfjSVBPfdqhADDVu/sV9H8ZVMqYpMcyVH1XDO+XfwlsmqpfyuQSXwWzeIoZ
+	 LgkMYknFID6L4VI4FpI8A10yvxFyfyxNL5WzoFemopD+KOtDTuSIJsLyA4rKOxRnf91hp
+	 eSNYJCRoLrEpdNmuAeIRiTaZXwTp0TbU9pdfa9crW6osfpXu2AoLLtojE6gxRDwGFdTu8
+	 UDMLJPqMzQGfvd64kC4OTdVpbPq+vwPeXHbdG+AJhmEUk3j8Z5UM0JKFuLL0HqdJ+Mg72
+	 FhgCxFHoEspjPdguKQaP2pj203E2WibfDNfyFg+Z8YYmhDIVg4mH+tIzxkWgXmUbSaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCxUDR7Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=2Pbnonyx;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E382606A327;
-	Mon, 30 Nov 2026 14:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90585606A327;
+	Mon, 30 Nov 2026 14:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90585606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCxUDR7Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E0A1F00898;
-	Mon, 30 Nov 2026 14:03:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047430;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RCxUDR7YwkWTmRYj537h++lzA7h3I7aX/HfQIkeCHFjkWQmQbIv+jVFHJZrERszde
-	 +g7nA4jsfhyjNs2Pv0hRS9au9rZYREva9GjrQVp0WGKXHrGtkCdJe2Rdgzu0FYUy4c
-	 K2RKebfLaXTGiiOEd38SMWZwAOSGBDQVeqj3EmIn7pIsLar7T63teQf9+aftAJz1Vk
-	 TWaEbZ12tZUOeQzWtIN+EdiAb6o7onyDZ20IJyptb1eXNgiVZEZVNPZt59pOJyM4Ba
-	 n56MWEFJBc7U2L7jILGnC1Dti5VDMEcbhrWkYgPXCu0MI9GqkboFGyvVdjjrmBcolT
-	 RVPe3YxhOX2RA==
-From: netdev-bot+sinfo@kernel.org
-To: Ziyu Zhang <ziyuzhang201@gmail.com>
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, roid@nvidia.com,
- baijiaju1990@gmail.com
-Subject: 
- Re: [PATCH net v3] net/mlx5e: Wait for flow setup outside encap_tbl_lock
-Date: Mon, 30 Nov 2026 14:03:49 +0000
-Message-ID: <179604742955.3305.14806519989220505727@kernel.org>
-In-Reply-To: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-References: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=2Pbnonyx
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jdQk60hSkzlfvq8;
+	Mon, 30 Nov 2026 14:04:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796047452; x=1798639453; bh=w2byh1vTGwsKp4zk0fUMYm29
+	yoZJXnr4f/j++92DCoI=; b=2PbnonyxedD9QUpByGY5BWOoG2t8oNh4AgG2nDU2
+	DgY1yE5KgHhMviiax7ooOD1Lgqll3gmtIstgXiYcgpjI+V1v2q4S2od9R7KKIQD6
+	VXfbmh/qE71X3uTn/0zEOoPOjmYNvD4Z82z23hklLhNBrAOpv/6SjpyV9/4dxpsN
+	c+siGQiVScHk7WwAD2KRrEgYQ2+Y7sDfDNkVJGqA9nYbnbrCwGOiyxKgtZHhuNOd
+	N1oOCJck1OCVx1b/JmW0YDighhDRHJVVpZyEp+cPn86HQFsziQVqIEoo1Lk3ZdwQ
+	s26lcgGcWaIpc3i6htfA5N8FEysxKBWsGZRXA3axUPPCXQ==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id xhJh2_fs9YUv; Mon, 30 Nov 2026 14:04:12 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jdQk35p4rzlfvpb;
+	Mon, 30 Nov 2026 14:04:11 +0000 (UTC)
+Message-ID: <6eed3fd1-3c0e-42ac-8d86-634522516f05@acm.org>
+Date: Mon, 30 Nov 2026 06:04:09 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,22 +70,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9] loop: defer the queue limits clear to a workqueue
+To: Tao Cui <cui.tao@linux.dev>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn
+References: <20261126054223.176824-1-cui.tao@linux.dev>
+ <20261126135628.495497-1-cui.tao@linux.dev>
+ <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
+ <0523850b-2049-41ff-8dfa-ca3a8f055a5f@linux.dev>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <0523850b-2049-41ff-8dfa-ca3a8f055a5f@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi!
+On 11/30/26 2:20 AM, Tao Cui wrote:
+> I'm planning to send this as v10 unless you see a problem with the
+> design.
+Are there any lo_fallocate() callers that expect that
+loop_clear_limits() has completed by the time lo_fallocate() returns?
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Thanks,
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Bart.
