@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059843;
-	b=ha2RDdXn2kU56rovWKl08sjgHrLFilFyAD2FX/Zz51BSADgYnS6KgBYWdgBwi1TVzVRW
-	 Sv5jlbXtzFbtAIduauUjVaXIVfZ+7Vvzm9dA6z7OYi/2c/dke87+ihbuO9pEoPEEmg3HY
-	 rN5wzmMXzh47DDdcYwW7QJt4P6Mlxt8ARizSPlO9KoWLUYdCNAfDylrBtLjYzwvpQTuJB
-	 hW9OdAlUkr4l3Z5vUNM4z7rSpGdUYX2Mk2ZXPNGm+aX6At+Ccg/CS+W7wQ1Bc1gtqRyIO
-	 e+0LFKtPl4sbwoBG6F64iHgkQTYBUqqMCfzdtiIfX6Ws5TdhOegurvXJhSHqRzdC7nQ==
+	t=1796059882;
+	b=Qk5RTp4bkcGeb8P4l7+htdHSd+ERaOIOFjlW88HcAlkQcG5hR4/jp5E9bYa7u6vkAyxg
+	 Sph8pfn0q3Ta83hxlYQOPbCjP7ONUDs4p0Fkwatd5uvZPEEP+MwpUvL+G5xUVruncPUq3
+	 /zWRr+dxJOeF6/FcrEc7XgmT6zqCjldfFMwItzpw0oISCXp5pQUqRHzmi49/0Amk4oR4C
+	 AK/BWUes15SIzE+dhOx1yUtiM4NKbo4QYE97ozGmsoL/Dyvx55aQkk9eQ1AXsld1PWWbh
+	 vCZApt+QIBPNPoMkJDD8CkSnXbuAbtbidYXefFnWRAxJ22TTg4QDwsYhDfp+bIRvQWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059843;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=8ildEHKLk37jxdu4vVwe/0MNzTIJIzywbvPX9fZCG0A=;
-	b=K14u9UUELA6Yq/GA4GyVu1G/f30dOrfos/fT9mi4aY3CMFRfWr/eQpF4YcIutmdHNWgq
-	 cVSDV/Dr3ErzMTSQ2YNUAsCNq9D1agpaIhWYuaHW3XZYraPyr6ghnOZfaktids+Seb8sO
-	 Uq32RbtJGdSTH2oAye0kF9frnjiFB8jnWRgBTbz/DrXkpRZBGuaF7sZw+E/pnzXUQTBsM
-	 FmDgHZ3CooX5lnkg14FXyTBsO6x7/HM6Vn/fnuRxtHSakuVJ4jTm0/kqhObtC9qooZ9xg
-	 XXp2nGZNkI4K6DbMkfUPKP4ZJ7rP1Rl6pWeLXUczFNzrqbMJUmhgXRswew0SVo2otXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059882;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-Id:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
+	bh=M+BnakbgY5rzoPTWu5hDQT7QyV/s7WnaU7P8D/PlAyc=;
+	b=bjYubu+n6sEbng3rJ+MqgxsFwJFk1eP9/N8/ycxqywmpUI+r/LULP0OWsC1yORxVxXfm
+	 ab7O0dm1yg6wr/c4N6+aXN7DCBjUKfSAK8O8hDzbW8Nidf+UAumwVjn8nfhHyx7VTsXT7
+	 VIJc3tEoWAkgDUaixIIWKOrV8Z4PrccsLKlOI8q0SiU9BtCBsP9dTOQm/8DdCAbE+JdMc
+	 5X6T7drviBFDcFxdyJFKENJf/LV2l+qyYSd2TtWMuhwq1NUYbL4YMul1CqyLYPRaJXJn8
+	 QUCYlLgFBuSfMNKmz7lq4TXxz/TvT/kRt8kQfhRYq1BzWym/n8El7Fj0n7gttZghRyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zPHIxnHY;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=michael.haener@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=fZ66gBGY;
+	arc=none smtp.remote-ip=185.136.64.226
+Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40BC606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:30:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40BC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A52E606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:31:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A52E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zPHIxnHY
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 4E9DFC2AC70;
-	Mon, 30 Nov 2026 17:30:51 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 257C06007C;
-	Mon, 30 Nov 2026 17:30:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A935311EA03E0;
-	Mon, 30 Nov 2026 18:30:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796059835; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=8ildEHKLk37jxdu4vVwe/0MNzTIJIzywbvPX9fZCG0A=;
-	b=zPHIxnHYfj6lr39VmLYxqSsaDDfHSajAX3PuK20+/2+XYrLEG9j4u7xBZ3+NjHK3ltkW+d
-	3eycpG7Q1vuXZV6QkipnLxA5oYXefwVJPvYRS2V5VCJvR+jt6XnIXCLzyluNfqDHyWQbeZ
-	5q1X3qXAcUdAR2mWdDdsy/3GD+FzLJMhzfKKHKUNNsnRH1Q5VrR5lDYS45nkZ78MUb2QWg
-	byHItUyyJscYZagt+y3lIzRunQbgh0526dmphuNHoRL8H3Muj6hqELy7xjWv0sRzivMlS2
-	MK6i6Za8hwIsfKV7VixJ2HCncOxY86CjpWE+EMBx0GF5oVQT8ibIN84AbMRpIA==
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=michael.haener@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=fZ66gBGY
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 2026113017311887da7e83510002070b
+        for <linux-kernel@vger.kernel.org>;
+        Mon, 30 Nov 2026 18:31:18 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=michael.haener@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=M+BnakbgY5rzoPTWu5hDQT7QyV/s7WnaU7P8D/PlAyc=;
+ b=fZ66gBGYYKW4+VK/NOjUbNRC3bB1yAjddw8GjRWx3FjeLw0VaoY3Ureou4F3I0rDCe2nA7
+ 42Z/btMhd3EU9Hv9opYuQmXrx7/A7fB9QdVGajgmE5GjxFUyUM1IIP4F6eW4xzfxlFoSnBX4
+ QgjrWiHm79YivERsva3OGy5M13GIyFsz9wbj7boxiDSItwzwZ60a8LHqCVcfqjwS6NPVTXVl
+ yJtcgh7+sY2HBwGSrJgk7Z/8MyYALekpsy6BPvySc4jeD/oRG7j/it7u94PWLkJ5aWKkApmI
+ kRO7B0SJmBiulhTZQD4pZxVY6UhXeKiA1B3ddUONGkgfrNFmgYaQOcSA==;
+From: Michael Haener <michael.haener@siemens.com>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Michael Haener <michael.haener@siemens.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Avri Altman <avri.altman@sandisk.com>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH 0/2] mmc: speed up secure erase on ISSI IS22TF128G eMMC
+Date: Mon, 30 Nov 2026 18:30:39 +0100
+Message-Id: <20261130173039.129024-1-michael.haener@siemens.com>
+In-Reply-To: <CAPx+jO_KCQutNC7wj5a4ZKtqmA6BKTYhzD3_s1p7a8Q=aVKPWg@mail.gmail.com>
+References: <20261111120759.100830-1-michael.haener@siemens.com> <CAPx+jO_KCQutNC7wj5a4ZKtqmA6BKTYhzD3_s1p7a8Q=aVKPWg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,68 +66,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 2/2] drm/komeda: Use drmm_mode_config_init()
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Luo Liu <Luo.Liu@cixtech.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Liviu Dudau <liviu.dudau@arm.com>, Russell King <linux@armlinux.org.uk>, 
- dri-devel@lists.freedesktop.org, Ayan Halder <Ayan.Halder@arm.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Kory Maincent <kory.maincent@bootlin.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, 
- cix-kernel-upstream@cixtech.com, Wuyi.Shen@cixtech.com
-In-Reply-To: <20261130115213.843515-3-Luo.Liu@cixtech.com>
-References: <20261130115213.843515-1-Luo.Liu@cixtech.com>
- <20261130115213.843515-3-Luo.Liu@cixtech.com>
-Date: Mon, 30 Nov 2026 18:30:14 +0100
-Message-Id: <179605981489.15431.6597478078060426403.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-664519:519-21489:flowmailer
 
-> drm_bridge_connector_init() creates the connector with
-> drmm_connector_init(), which does not allow a ->destroy hook and registers
-> its own cleanup action instead. Calling drm_mode_config_cleanup()
-> explicitly drops the connector's last reference, so drm_connector_free()
-> ends up calling a NULL ->destroy pointer. That happens on the
-> komeda_kms_attach() error paths, and on unbind as soon as no other
-> component holds a connector reference.
+On Mon, Nov 30, 2026 at 5:15 PM Ulf Hansson <ulf.hansson@oss.qualcomm.com> wrote:
+> Even if we don't have a card at this point that needs patch2, I think
+> it's better to tag them both for stable.
 >
-> Let DRM release the mode configuration: switch to drmm_mode_config_init()
-> and drop the explicit drm_mode_config_cleanup() calls. The managed cleanup
-> is registered before the connectors are created, so it runs after the
-> connector cleanup actions and finds an empty connector list.
->
-> The mode configuration teardown now happens after komeda_kms_detach() has
-> returned, so komeda can no longer rely on drm_mode_config_cleanup()
-> detaching the encoders' bridges before komeda_kms_cleanup_private_objs()
-> walks mode_config.privobj_list - the bridges are private objects there as
-> well, and finalizing them a second time when the encoders are cleaned up
-> would corrupt the list and free their state twice. Since the komeda
-> private objects belong to the pipeline components, finalize them by
-> walking the pipelines instead of the shared list.
->
-> Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
+> Otherwise we would need to keep track of this, when there is another
+> quirk added for another card in the future.
 
-Based on your description, it looks like patch 1 breaks something and this
-patch fixes it. Shouldn't the two patches be swapped, with this one first
-as a preparation step before switching to the bridge connector?
+Makes sense, thanks for adding the tag.
 
-Also, this patch does not apply due to a trivial conflict. Please ensure
-you rebase on top of drm-misc/drm-misc-next before sending feature patches.
+> The above said, both patches applied for fixes and by adding a stable
+> for patch2, thanks!
 
-Otherwise looks OK.
+Thanks for applying!
 
-Luca
-
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+Kind regards
+Michael
