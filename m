@@ -1,80 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057482;
-	b=dGMTz2TQAWsnzBYr0eV4X8rcWtZHa7VkpxoKbKfRdukAQzyBkZtn76aLN74yOJtG2OFN
-	 RuyybUkqHRhwuKRfbACqt0l6JPGsoReXoZ+qh5kHnnfNBnJsZSNfxOpmvnZcwYKmxYpqD
-	 VAmNF5h/OPhcZxylDWJUS7xhHBsgfchXk6ekEmEIDHneDJRYTyYUag3LjiTjcuuNSEOHs
-	 hWtOcBnydPDhrooe6v0BmvL+zFKVwLJl5MKhMsToRRhmyZJ6bj8IyHWecFqgo9q6gGDs2
-	 F+MAt/aMM2xFeXGtt8A98oZ8HT/AjyEHdG9vR1EzBvG0t7TTMGv3JbS/Vj9RqG7tcnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057482;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=6QFs1pkmzlO4En1S/WCsEIRhxCbPkWIUfNikZc16lXE=;
-	b=jcEfbxg/zUp9LZONpg07ZhIlznTVqDups072aPK/abOvyBMAv8+7qL94bZn8xluKfhI0
-	 ydCnYqr02VCYytL/mhYyDjbjkNgutgYLfVUXZ282tAN1v25lBmXAJwRjHy3XxazsUpB96
-	 +1lYPqKOuNSwjuESvqAWafj3EHQmZ4BpaUzxGvZBHoF4ab6oJQIqYnspOLe2/NXcEBiSs
-	 2YG3jmjyivvI6iJ/2MMnTdxtd1pEdh1IpkzNG0OCUSNzQ8Lzb0n4GAXa9yr6SCZyc0Kpt
-	 q8Z/5qyuoBTQdmfZllX7TplBXEEYwt5VMfRkLXrenJqqotRQ+SHkDGexXYarzxPxHYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=a7dAKuj8;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796057520;
+	b=ZGp0FdCs3oojLJHUPtpJsvfkx6IMrOSnFK4xWBIS4nUwBybqfzxf9JXBoIV+/lG+5YWF
+	 dtxkL/kPS2cIhJIkDgLeShVIuuDnrk+w4HmtS2XyHkjypz2VhoScWrVM3R7Mn1iXKXi4d
+	 b76+Bi9n+FtyZ3/KP52k5HSdSYmZOSUnZCI8j/QFGeNDu3rm1/u+Qpdk6Wd/2N/BK/2W4
+	 lWiFffnWBO+zTc/elUALh+Kz1N6oMX2g+9N69tBK8XoQo27dwO5KpwA83D8VUtGbLxbpB
+	 kUhEeaNwhaL9F4pgq9oV/zdO4qu93tWUWDn7U4Eawadom9nxnuN+TMMmKwH5h7UPFtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+	b=HA1Bc6Pw9TD6bqVCNgNTwKgsxDTkJqIKA1u6f7cwS8da117m0NWFw/RbcL4mTlJxIENV
+	 KlKpA3sx1/XCt5vBrnCICgCrcL1kcUNq7JwhsutljjO1tHOKZkeQPkKUthq4zRRtW31Y4
+	 GoEC4sNy3j/vLtk0qSKuGOcJTni/YgwI8m8vHgjM1pfnEeudJ/K2sQbjueeky+BUemXS4
+	 ZbPdmnniPGebi7bo4aymFhxjIqUZi2KIdx2+zGH2EOFj1gwfcVuYL3REt/23qW0oXH3l3
+	 xgxv2U/RLj15APCsqHsXsuGU1u668X/IKIt90er/UqWCAihzt97ky1afhHlSPK0Ib2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y16hQOnj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE36606A320;
-	Mon, 30 Nov 2026 16:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE36606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BC0606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6BC0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=a7dAKuj8
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jdVQk3sdtz3wYl;
-	Mon, 30 Nov 2026 17:51:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796057470;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6QFs1pkmzlO4En1S/WCsEIRhxCbPkWIUfNikZc16lXE=;
-	b=a7dAKuj8fgZJY7xgPx1y4vDpZV41XiVEKwOVEZ9vaUC1ivonq73zcgH5rMLPxq7F+EjCq6
-	CHIJ0bhsUXqe2xyqutheqOnIvZ1mR6Y7yoC3rBHaICohPMlyqx3TbaAIZZovq58+TfUt3P
-	HPq+Ul+gBi+Ph7esjGS/JTIxKcygmL07LZ+53Wu5UuaXQhoPUhA7fyIMHbOKyyWh3laJ86
-	r/4C3+JVcXusQyEHxsKT8fDdYhB+4LF3TGJB5tycFIDMuKG5jhihW0Rbd+la5stnGq2mmK
-	9IO5XX6QJCA6VAH+nN/zpmebqwowYgDQozmS1k2MenGokamcjLoJF73s3y7oUQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: nicolas.dichtel@6wind.com
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ipsec v2 1/2] xfrm: advance the route generation when policies are removed
-Date: Mon, 30 Nov 2026 17:51:02 +0100
-Message-ID: <20261130165103.526794-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2027ff78-c342-4ab2-a289-c343f0c4a457@6wind.com>
-References: <cover.1795797791.git.ralf@mandelbit.com> <3c91d1fc49e074fea1e87a7fdb8d4157fc42b342.1795797791.git.ralf@mandelbit.com> <2027ff78-c342-4ab2-a289-c343f0c4a457@6wind.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y16hQOnj
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c506a231b88so1417098966b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:51:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796057518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HVyrcEudk5Cj2YrfDSgsQlVLaenKxohyZPTWulTeGtVsRRUr8QhyiKh9j8fo37MT4c
+         6LpVgeU9sV1lPRllmiWzEoR88M66AL3q3F8zGqkqrECPz4qmoSw1eudDpJJldY/b6nK0
+         j1Fx+fJQzBWSGvH0V/PvBXOqdy3ZwBjm0qCSPnm9hwMQdvc1pTcI77iPE8A0GnaLARfP
+         4wGU0UpcBOBrzmtRhDBuqsBjenNlEqYQ5ztFbxntIaPlkwxqm01T17RPQoZh9FSvAgkA
+         Y3tDmd9dI/G9jdDgN7Lit+E8j4H5ab99WdLBh77l1Wclie6cxvRqaoZJf/H492sGBNXo
+         6IdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+        fh=ATboB8jwCoO2m8YMJwJ9ZpWvue8FSv3SO+gc89JmRlU=;
+        b=IQH4Kijzr3t46LjRZnEfCJn9PNsWPXDZe4fAoBn+69Zv1nByHg9BosaCeTal/FQJcf
+         2x3UDRE1u5DCuOeJxqSzWZpCPbuRBlj9EQSPSPXARZVQ8WS1BIcwrzPRln22Dfc4q3Na
+         kN7xVJcrZcC5D7ZMwTGrAqTHYpPLs0P8nDgA9TX4v3yU+Ngqk9MhEYvN/Mr5GjKOm8c4
+         ybeTBu2OH7jTpINy1zd3/AZpyTL6L16iDQkSEULvdaQysDFdNPXoRoAdr+sawXhour+Q
+         O2YaXZZSDHIIYonwHjYqqNWdvO7XiYePDGh+2yqBzUZf+rwj+uhxtgK3QvMRuVXZZhej
+         BWGg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796057518; x=1796662318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+        b=y16hQOnjpKfWg2/jI2FqUnAhE5vy8sN55hHWdYZaG21OHsIiObwrvyPOQDYj3Hs1Dh
+         97Nf6QyrBQn4ZQnPwAa1RryBdGUsm3Rs7oz5mjRpjDZ3K+NzUWamw/2tBTOqlo718CFT
+         FzowRLAtUs31dWuxqL91xfhmfXMg3YA5T2/KCszEAIJqX/peaRbSKO0KR1nnbOXzSQA3
+         LnCY6rYtCYhct0oe1NPCB//jrhPP37jkNKfIl6x5Iwt0U7RaGO5DT9w8wg7CWEh3g0rA
+         m/QmShn/54xQRO1zpVFu4LsmwGHz1MASBX+DFycrhdlPVKMDJ53fMneVu8LrzPHgFnN/
+         Vu9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057518; x=1796662318;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+        b=nlecVfVHNYELPZkqnKBvpxT1D655+wdKRGjg4YCOx69z6x32dKfLn10s31HmftqXBy
+         3vfgKwR8fqN7DI2M66MMY8X7dIJmi5/dVrW9hQvI6GfGCjkZgJQqbSB8Xsisa6e6L5es
+         l7XAZhApEFEXAy7gOge5ZeBr8C9ZrHGZZV7R7R8DqlUEMmXSoo+Ddt86yUMRUt/KDXMy
+         d5cwV66lw3Teq3xf1zuGbebn1mooDYjCqmNIhowZyAFxFZkhdH0rG/3RlViDJp7sNLF0
+         Ku8UfvR4qLD47NHIDnZ/c3knwxoRz6E+IVg8w3r10pYYTgbexwT+KCYEm0aVirlKYhlr
+         EQVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFMy1uq0ONI04E5dkDAB+wlfCm+lFy5FKYxfWr9f57OsxxdoByqIU69+qR5bB0s1xZhNNv2asBzkEIuYcA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lzAEcpIxBD3ifJUo+p6CrUFeal7VDnA8ELmGh5zA0ZdPFHd/q
+	v8FkNbAeEmgN1BntMTPNMjcw1EuF88CUNRbKNRsRqVTsjJ5bPQu6+IzH8cB9ba1OmLZC8iX9Bcg
+	uyH+Aa1+oDwLn/bvU/VX6KTOQ8Gb/QxQ=
+X-Gm-Gg: AZFdTZfXYMDirGP0cUYPlUTVj3KTOzxWJKep9/u5is9lwALF6D44fF0m9FZUHmKurBm
+	jXGJJAew27FtgOg5t/XF/bef4kZ60yDFsCxSgjC0Ne/dEZp/7Uacpm15QTneDM9K26dcsztJ8qM
+	4yUJK+fcu2+pwWGs8r8/q5XlalU2IP7q7PgpHma2inzPCdy6znckOIkHeaNBw9XPDEc2sPKi9pH
+	xyYo7FdzjMuXwR+1Sn7dPXVjhos4m1Yq/fl0Wg35qXsmrNkFezJ9X1ILbU6+GapJ7dDd59nxXGk
+	d2UilG4NEFRxE73BUPwIWbjrFEsBEN8cRdE/03Q+pjojcjULnHqTNX7ubhJ8HawOgmzI171E2vN
+	NN3riY+/JzJikig1kh8luys1tOb9rBrnirlv5Lshk5wPU+F2yxsG5SLHipGJn6H2igBQkuxgoIk
+	VSiDI7pKNsoYGhd71LHijXL/h12VNq6D4NwO71o+Eg50DDhrfP0mAtgA==
+X-Received: by 2002:a17:906:9d04:b0:c44:9a32:b27 with SMTP id
+ a640c23a62f3a-c513a846655mr2093343666b.25.1796057518010; Mon, 30 Nov 2026
+ 08:51:58 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,68 +105,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jdVQk3sdtz3wYl
+References: <20261120-add-i2c-support-for-lp5860-v2-1-bcb2ce00a7f5@gmail.com> <179568570057.32537.6911328929277957458@kernel.org>
+In-Reply-To: <179568570057.32537.6911328929277957458@kernel.org>
+From: Peter LaDow <pladow@gmail.com>
+Date: Mon, 30 Nov 2026 08:51:46 -0800
+X-Gm-Features: Aa3M54oudQN5UnMmh6YnyeVvQ2LdbNpenXrrgyjDBLloywPSkG5JVfIqIqCE3AI
+Message-ID: <CAN8Q1EfnpvQfun_o0khp+v8BScXi=3fho+AKXxtsq3W38jds3w@mail.gmail.com>
+Subject: Re: [PATCH v2] leds: lp5860: Add I2C interface support
+To: Lee Jones <lee@kernel.org>
+Cc: Nam Tran <trannamatk@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, linux-kernel@vger.kernel.org, 
+	linux-leds@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 11:08:21 +0100, Nicolas Dichtel <nicolas.dichtel@6wind.com> wrote:
-> Le 27/11/2026 à 17:48, Ralf Lici a écrit :> Only xfrm_policy_insert and
-> xfrm_set_default advance the IPv4 and IPv6
-> > route generations. Deleting, flushing or expiring a policy does not, so
-> > a route that a socket cached while an allow policy without templates
-> > matched its flow keeps validating after that policy is removed, and the
-> > socket keeps sending in plaintext although a policy requiring IPsec now
-> > matches. xfrm_policy_insert also advances the generation before
-> > unlinking the policy that the new one replaces, which can still be
-> > matched until then, since the new policy can be linked behind it.
-> > 
-> > Advance the generation once a policy is unlinked by a delete or by its
-> > expiry, once after all policies are unlinked by a flush, and after the
-> > replaced policy is unlinked by an insert. Socket policies only apply to
-> > their own socket and are left out.
-> > 
-> > Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
-> > Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+Before submitting an updated patch, I have some questions on the feedback.
+
+On Fri, Nov 27, 2026 at 6:30=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+> On Fri, 20 Nov 2026, Peter LaDow via B4 Relay wrote:
+
+> > Changes include:
+> > - Adding the leds-lp5860-i2c bus driver module to handle the LP5860's
+> >   10-bit register addressing scheme over I2C.
+> > - Updating Kconfig and Makefile so I2C and SPI bus support can be built
+> >   independently or together.
 >
-> Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+> This is also not expected / wanted.
+
+This is unclear.  What is expected?  What is wanted?  This device can
+operate in either SPI or I2C mode.  And it is possible to have both in
+the same system.  Or are you thinking it better to do so through the
+device tree?  That is, the driver would support both SPI _and_ I2C
+mode simultaneously?
+
+> Take a look at the Git history to see how we usually describe changes.
+
+Or is this a commenting issue?
+
+> > +static int lp5860_i2c_reg_read(void *context, unsigned int reg, unsign=
+ed int *val)
+> > +{
+> > +     struct lp5860_i2c *i2c =3D context;
+> > +     int ret;
+> > +
+> > +     ret =3D i2c_smbus_read_byte_data(i2c->clients[reg >> 8], reg & 0x=
+ff);
 >
+> What prevents 'reg >> 8' from exceeding 'LP5860_I2C_NUM_PAGES - 1' if a c=
+aller
+> or debugfs passes an out-of-range register?  Setting 'max_register' in
+> 'lp5860_i2c_regmap_config' bounds normal regmap accesses as long as
+> 'LP5860_MAX_REG' is strictly less than 0x400, but guarding or masking the=
+ page
+> index (or checking 'LP5860_MAX_REG') makes the invariant explicit.
+>
+> Also, no magic numbers.  You should define these.
 
-Thanks Nicolas.
+I went too far here.  I was debugging things through debugfs and left
+this in.  I will remove it as it is not necessary.
 
-Sashiko raised three points on this patch [1]:
+> > +     if (ret < 0)
+> > +             return ret;
+> > +
+> > +     *val =3D ret;
+> > +     return 0;
+> > +}
+> > +
+> > +static int lp5860_i2c_reg_write(void *context, unsigned int reg, unsig=
+ned int val)
+> > +{
+> > +     struct lp5860_i2c *i2c =3D context;
+> > +
+> > +     return i2c_smbus_write_byte_data(i2c->clients[reg >> 8], reg & 0x=
+ff, val);
+> > +}
+> > +
+> > +static const struct regmap_bus lp5860_i2c_regmap_bus =3D {
+> > +     .reg_read =3D lp5860_i2c_reg_read,
+> > +     .reg_write =3D lp5860_i2c_reg_write,
+> > +};
+> > +
+> > +static const struct regmap_config lp5860_i2c_regmap_config =3D {
+> > +     .name =3D "lp5860",
+> > +     .reg_bits =3D 16,
+> > +     .val_bits =3D 8,
+> > +     .max_register =3D LP5860_MAX_REG,
+> > +};
+> > +
+> > +static int lp5860_i2c_probe(struct i2c_client *client)
+> > +{
+> > +     struct device *dev =3D &client->dev;
+> > +     struct lp5860_i2c *i2c;
+>
+> 'i2c' makes this sound like it's part of the I2C API, and it only
+> contains an array of i2c_clients, making the whole thing superfluous.
+>
+> Why not just:
+>
+>         clients =3D devm_kcalloc(dev, LP5860_I2C_NUM_PAGES, sizeof(*clien=
+ts), GFP_KERNEL);
+>
+> > +     struct lp5860 *lp5860;
+> > +     unsigned int multi_leds;
+> > +     unsigned int page;
+> > +     int ret;
+> > +
+> > +     if ((client->flags & I2C_CLIENT_TEN) ||
+> > +         client->addr < 0x40 || client->addr > 0x4c || (client->addr &=
+ 0x03))
+>
+> Please define the magic numbers.
+>
+> Use tabs not spaces - and they are 8 not 4.
+>
+> > +             return dev_err_probe(dev, -EINVAL,
+> > +                                  "Use the page-zero I2C address (0x40=
+, 0x44, 0x48 or 0x4c).\n");
+>
+> Don't list out raw values in user-facing documentation like this.
+>
+> > +     if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_BYTE=
+_DATA))
+> > +             return dev_err_probe(dev, -EOPNOTSUPP,
+> > +                                  "SMBus byte-data transactions are no=
+t supported.\n");
+> > +
+> > +     multi_leds =3D device_get_child_node_count(dev);
+> > +     if (!multi_leds)
+> > +             return dev_err_probe(dev, -ENODEV, "LEDs are not defined =
+in Device Tree!\n");
+> > +
+> > +     if (multi_leds > LP5860_MAX_LED)
+> > +             return dev_err_probe(dev, -EINVAL, "Too many LEDs specifi=
+ed.\n");
+> > +
+> > +     lp5860 =3D devm_kzalloc(dev, struct_size(lp5860, leds, multi_leds=
+), GFP_KERNEL);
+> > +     if (!lp5860)
+> > +             return -ENOMEM;
+> > +
+> > +     i2c =3D devm_kzalloc(dev, sizeof(*i2c), GFP_KERNEL);
+> > +     if (!i2c)
+> > +             return -ENOMEM;
+> > +
+> > +     i2c->clients[0] =3D client;
+> > +     for (page =3D 1; page < LP5860_I2C_NUM_PAGES; page++) {
+>
+> for (int page =3D 1; ...
+>
+> > +             i2c->clients[page] =3D devm_i2c_new_dummy_device(dev, cli=
+ent->adapter,
+> > +                                                            client->ad=
+dr | page);
+>
+> This last part needs a comment.
+>
+> > +             if (IS_ERR(i2c->clients[page]))
+> > +                     return dev_err_probe(dev, PTR_ERR(i2c->clients[pa=
+ge]),
+> > +                                          "Failed to reserve I2C regis=
+ter page %u.\n", page);
+> > +     }
+> > +
+> > +     lp5860->regmap =3D devm_regmap_init(dev, &lp5860_i2c_regmap_bus, =
+i2c,
+> > +                                       &lp5860_i2c_regmap_config);
+> > +     if (IS_ERR(lp5860->regmap))
+> > +             return dev_err_probe(dev, PTR_ERR(lp5860->regmap),
+> > +                                  "Failed to initialise Regmap.\n");
+> > +
+> > +     lp5860->dev =3D dev;
+> > +
+> > +     ret =3D devm_mutex_init(dev, &lp5860->lock);
+> > +     if (ret)
+> > +             return ret;
+> > +
+> > +     i2c_set_clientdata(client, lp5860);
+> > +
+> > +     return lp5860_device_init(dev);
+> > +}
+> > +
+> > +static void lp5860_i2c_remove(struct i2c_client *client)
+> > +{
+> > +     lp5860_device_remove(&client->dev);
+> > +}
+> > +
+> > +static const struct of_device_id lp5860_i2c_of_match[] =3D {
+> > +     { .compatible =3D "ti,lp5860" },
+> > +     {}
+> > +};
+> > +MODULE_DEVICE_TABLE(of, lp5860_i2c_of_match);
+> > +
+> > +static const struct i2c_device_id lp5860_i2c_ids[] =3D {
+> > +     { .name =3D "lp5860" },
+> > +     {}
+> > +};
+> > +MODULE_DEVICE_TABLE(i2c, lp5860_i2c_ids);
+> > +
+> > +static struct i2c_driver lp5860_i2c_driver =3D {
+> > +     .driver =3D {
+> > +             .name =3D "lp5860-i2c",
+> > +             .of_match_table =3D lp5860_i2c_of_match,
+> > +     },
+> > +     .probe =3D lp5860_i2c_probe,
+> > +     .remove =3D lp5860_i2c_remove,
+> > +     .id_table =3D lp5860_i2c_ids,
+> > +};
+> > +module_i2c_driver(lp5860_i2c_driver);
+> > +
+> > +MODULE_DESCRIPTION("TI LP5860 RGB LED I2C driver");
+> > +MODULE_LICENSE("GPL");
+> >
+> > ---
+> > base-commit: c016466c8c8b01af27ac66d97b64fa9c9e431a3d
+> > change-id: 20261120-add-i2c-support-for-lp5860-97f38b2ebe1c
+> >
+> > Best regards,
+> > --
+> > Peter LaDow <pladow@gmail.com>
+> >
+> >
+>
+> --
+> Lee Jones
 
-- The IPv6 cookie is still read after the policy lookup, so a lookup
-  that matched the allow policy before the unlink can store the new
-  serial. That is the late cookie sampling race in general, which the
-  writer side cannot close. "ipv6: validate cached dsts against the
-  netns route generation" [2] closes it by sampling the generation
-  before the lookup.
 
-- rt_genid_bump_ipv4 is a plain atomic_inc, so the unlink is not
-  ordered before it on weakly ordered architectures. I'll add
-  smp_mb__before_atomic in v3.
 
-- xfrm_policy_delete also runs from the policy timer, in softirq
-  context, and for IPv6 the bump is fib6_flush_trees, a walk of every
-  route. Policies that expire together would walk the FIB once each in a
-  single softirq, and both policies and routes only need CAP_NET_ADMIN
-  in the netns. [2] turns the IPv6 bump into a counter increment, but
-  that is net-next.
-
-For the last one I see three options for net:
-
-a) defer the bump in xfrm_policy_delete to a per-netns work item, like
-   policy_hash_work, so that expiries coalesce into one walk in process
-   context;
-b) keep the bump synchronous, as in this version; or
-c) leave expiry out of this fix.
-
-The first option seems the right fix to me but let me know if you prefer
-a more "minimalistic" approach for a bugfix commit.
-
-[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1795797791.git.ralf%40mandelbit.com
-[2] https://lore.kernel.org/netdev/cover.1795642432.git.dahern@nvidia.com/
-
--- 
-Ralf Lici
-Mandelbit Srl
+--
+To love for the sake of being loved is human, but to love for the sake
+of loving is angelic. -- Alphonse de Lamartine.
