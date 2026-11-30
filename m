@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796072425;
-	b=pzMAzCWFG4wntqwE/tUgzU+LfpPe2VPR5boo5aQyIRufIuTlu68rJLjCWjMv58fKhApc
-	 rh4yNZD6KSCi9oC5CtwdPrGpHM8SjhQI693B+fDEtUx3cRdOPyNftVV2gzdRIA4T+CU6i
-	 Nc+POdXOKEtbSogPlfndIq+png03AbXhXIWwrPf5UVinpMjoJtNujDb3XqvuejcC62ZLC
-	 ihxTVTOXYnva5H2BgJVPAhlU9LAJJv8H4PYQMdTKQiPpC7HKnz0KOsdL3i9NOqS0yCnxQ
-	 VAkz9T8eOjoIech4hNVJdPFtFnSkCQ4XSd7rumFyt72IwKF3XUV8yC92JbQkYbH5dJg==
+	t=1796072427;
+	b=RfBVm4hSB64r/SaCZ9mt025DgJUgboMp4GL7lLr3QBFyJk0r9Al2RQhlGP2sGfDZCD6V
+	 S3UscrMLK9vB+hZiaUhS7K+Db7Y41qrJZhHySH9apjufF1DaprTEDvNEzHTwz/r5asEV4
+	 T99dcJ7QmFSJlYMSV21gmtjiUf1d8OKD2OwsjCdMVfqJpXKZK2KMlYYfTzRiF7QEJntJq
+	 ZXPeKpt0C/la0CfZd4rF0uX5eRz+yv0a6bh75DHSypOSSdWJslt7K6EHBYZE7Jf5fQUWy
+	 DXuzU3cDL1QKTqN4QOW+FZXeoyChAxCLLZka2lDJFjcxBAoMuse8qdvSz4FVD+2OERw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072427;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tVNJOytWifN6I1+y0Luo515A/FqN5Ih9GKjanGVd58c=;
-	b=Qw8frUFuW/Oxkt72kGGHlEXiiemPXv/rnc0aKj8uspcUkhG3rXScbQkgm3ILUvrp6hhR
-	 6ODj71BdnlZtIKS7GR+lRvB23pP/ei1a1J8rbLTUB5salEY4KayJwqSYxL7LISKM/K9tc
-	 ByeZWUjLqJo+doq965vcion/B1z9UxWO0HWUOXbZaDRNGMmaMJczQkOi0f8iQ3DQ32eHC
-	 hEJ/511PblWSukqG/Es09hN8Uo5ChYqEuJ/aEiNmxlSxCKY1PVt7kbVoN+8wxzrTo3gOY
-	 chOcjNg602OTNhH9js1epahb+zsLeukkKfRw0MbHD8olGQWuJoLgJXz3rYEJBuR0PJA==
+	bh=ZrUfi/4xE4yRryePc8zCC+fsB3eBluZlSWJBRvtH1vY=;
+	b=mIrXGL39KD9oeQFQloAmf+8BYa6lqOgD0tuRpbAZdr8DJj9ol4SqkGbUOV+z2TeXNPMD
+	 Bhs5BQL94H4M1lSubwwRF4kTP1DKCYUXughv+ZQqAY1Eg46FOvWC8wKPxT7livHW0ov8I
+	 nxTtVuj5CwK4MFmZlMlAVjyGKT3cQi9eAzE587rZXA9qbRxUZUsjNs+zIDynTHanuLuWy
+	 HTVN1N2vJB6rRCg8uS2kyhbvBQZa/Pzs/V8WzphyAQOtvKJXBlus3Sjg6pyRfKlkPGrHG
+	 yYpAyf7+zRD0n2hcdK+FbQS25MmLgbn8gFeF/jDnTpPhFNzoXkpptTI1TvvHAIxqHfg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oujJ3AJY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jft9HKR0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C943D606A32A;
-	Mon, 30 Nov 2026 21:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6A0606A32E;
+	Mon, 30 Nov 2026 21:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oujJ3AJY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jft9HKR0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796072425;
-	b=DRqpM12ZVPI1SRBXUz1wHCuHvopCB5Yt2rctemV71MsogkTR5RKqub2C9benDmyUGI/p
-	 v4jwGbnM5CwJmXTI+nRdkn0mAXmyfM1rBB/x50Kl7MM4xbEKYrJoBq7uSoQvna9eEndzM
-	 HlvCgkpaVJLDEHpZ+m08dL5vhkFdtCGbE7RhVFLjd7F8tJsey024+XDRhXeaF1vFQrMsP
-	 +RqDxhZaM4v8LhqT3T84GzzRUr4XWg/qvhxgxAMpx2GfQ8/YgrcYmMkULgjss9KqZF+Po
-	 +h//1D8lP2gKojbTP+jSG6deqSxEV/avGp6FEMMVdvzS5/SN5dGGdYSXXK6ikfBdMlg==
+	t=1796072426;
+	b=cWWBC0x9yJnYma+lB47ly17HqkT2tHRBpLWnRL6dCXMRtWpq+e/yyBbgoMpcBnDn1TEa
+	 58PgIyxER9SOTWWxoA/yPZwIJMB1rZ5SH1O7vUyVyWn4C9J4L1FQoTXrnE3gAs8AjbTtT
+	 eGEs1NMxdkvChvLc0W3KauOIpUm1HcjhDTmEfU26b0XFhrcwO3tFwmWOUNHJneXSER+KR
+	 dF+Gv4aWxawpIPhaRiEkA/DmbuZ9DyiPvJZ+a0nYa+cvv/qNWm3+r2vOem9WOxbaXFmXn
+	 /iKECh+7qhv1pZO0VDx/6sclkWiZLqfQLPdbIDIQOb4bgw/wNRI9fkUP2mu0HzqiK+g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796072425;
+	c=relaxed/relaxed; t=1796072426;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tVNJOytWifN6I1+y0Luo515A/FqN5Ih9GKjanGVd58c=;
-	b=Anu8cH6ISB9vvKQ+lOWjcnLe9aDjrVqn62g8DE7la5THMfsmZpD1g3d0rPutNWsjAYaN
-	 DbicdBPMjXRKt7qo8VU8dpmniGhbtmtkPzw9e1E56dy+jyH4IKqe3TjWc76bdvZHYQt3z
-	 KnPQ9kYgNqQv110UFJ+dYLPcCVnEdur/dyUvYG9H0iDL7O76di3vKgtvzagpTxkaFsUSr
-	 hRSw12ZnCut/K7wpt9QDox5EeWrQlJpJYzqo/rHez3AjtLgyAcwTmCBGxwFQ9LiADcMZ4
-	 njZKRl9v4oR4eYlpYj2ZEJ5FF6sS4Cbez51sPghQrR8IE9inmsVWxSvjA9T+dIk7dsw==
+	bh=ZrUfi/4xE4yRryePc8zCC+fsB3eBluZlSWJBRvtH1vY=;
+	b=HyKUpmWZt20gUol7bllngbQ+O1a2V6BAP+8JJ3ifqGf27Auv2YRSBL1J7zcL/15l7kr4
+	 peiB9EigaisaAEze6QNhOzLHXagx3ZEa7yZy5xOPcEQNSau2D+ohtJboL+yuhV28kJk7Z
+	 elYUN8bpszhHQZLqcgvyYW97gdPTNceiMNFRAg0pp4Jb641iesJHDVS1IEeyqPcchXm+W
+	 9LCqHrp0ZjAmoY9zwyAs0BP7Urpd3SgTX3Sq7Qhwj8eRNQGwWODnG4Z08NA4R8ndfUsMF
+	 6jM0Cy7FeZQiKBBbX9HQMq0Ncz1xvAI6v4KE+/mDIhZjgaD1NtWlyGBF6WoV2TkrOkg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 392041F00919;
-	Mon, 30 Nov 2026 21:00:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B06C91F00A1D;
+	Mon, 30 Nov 2026 21:00:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072425;
-	bh=tVNJOytWifN6I1+y0Luo515A/FqN5Ih9GKjanGVd58c=;
+	s=k20260515; t=1796072426;
+	bh=ZrUfi/4xE4yRryePc8zCC+fsB3eBluZlSWJBRvtH1vY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oujJ3AJYrC+WxcpWoyLct7qP89Gaaj8gSEYNqbZ6pccgrq6svlFy1IgQ9Greq3XFc
-	 FzLpdDXzRq+WRPTsr3Ufun8ijGTLYMku5x2r/AjXNRcIZrd/ipjwyRuVs135i1PgV7
-	 yOHoChs2DGJJbWvhPo9revFOv8+9i5jtsCrFerOPehM48KiuSADX4pHz6z36MqU3ZW
-	 v0tZdLQ6V3ZUmiEInj6yDTFdpg4D6+uenHpaJP+TJUCHvV73mq7mmT87VlXcaJtnHu
-	 xsQ+h6/XB45ix97kWNRo395+o50lP6lS+jQpgRRF4/AqwQHPOldbf8CrtBhgeOmoHx
-	 vWUH3I2srDAIw==
+	b=jft9HKR0Cq8zj7GhD/nXPX3Gmt7WfF+pD4EwKbHETd6cK3le436TzPOEPl2L7hl8c
+	 wXFU0k7r67FdDnitJaRrYAJ6qo5JbtoLcLjr9UFQLuJjfTDHtYiAiNZtKyyu78m2l6
+	 ncwFvB08J/gM5KOcWkXAYru5DAAGmAM8AYQ1xTgR0G56QVPnEF9wmQ7Q2NFEAvlyPf
+	 hAdqtGpAUzI5Bterb3mSCpR/Midl+nnaHJodGrdTHBtehgfcuolzvn/prohwcwfnUt
+	 MDalwvdViy6AZlDxM+8bNTeLvd36UdlsbmX4qPOMYI3s98ON7jmpvpZKXEoEj2cRox
+	 vKf+vJA+nSj9g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 43B1C4EA0E;
+	by lkml.kernel.org (Postfix) with ESMTP id A8B944EA1A;
 	Mon, 30 Nov 2026 21:00:05 +0000 (UTC)
 From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
-Date: Mon, 30 Nov 2026 15:00:09 -0600
-Subject: [PATCH v20 08/13] scsi: ibmvfc: add FPIN extended flag and async
- sub-CRQ queue handle
+Date: Mon, 30 Nov 2026 15:00:12 -0600
+Subject: [PATCH v20 11/13] scsi: ibmvfc: extend channel registration for
+ async sub-CRQ
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ibmvfc-fpin-support-v20-8-50beb6e4b62a@linux.ibm.com>
+Message-Id: <20261130-ibmvfc-fpin-support-v20-11-50beb6e4b62a@linux.ibm.com>
 References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
 In-Reply-To: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
@@ -97,11 +97,11 @@ To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796072403; l=1878;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796072403; l=4601;
  i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
- bh=ExqixlvvA86lyXEcBnXxlhcM+a5JReZNm1VDambrNMU=;
- b=g1hKWV5/pJnbjFVESU3UJvv/vYwu7E3PwwKoa6XCXdnMB5dxa3rVSgD//jnWnmo1w2J5Nsu9e
- N4BNpQIDZtJA4o2b8gqM/+a1AqT9EqRJ4c5+zn9e0FqPiKKsQrib+HJ
+ bh=ZxuONs3mfa9hV/g9VClPHCsCpHjcPivaU4Joobpcqwg=;
+ b=Q0Gxv4abn85aCLZo29v7HWtPl64rJedun7nmFr9tjKhbyRZGJq3bDzXxuT2CsC3Yc1wVdB7eP
+ 8vOiMpwiS9VAW4YNagaXaoBubV4GjiBHoudFKU9I5EOb4f4HY+KqSql
 X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
  pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
 X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
@@ -112,60 +112,127 @@ Content-Transfer-Encoding: 7bit
 
 From: Dave Marquardt <davemarq@linux.ibm.com>
 
-Add IBMVFC_ASYNC_IS_FPIN_EXT flag bit (0x02) to ibmvfc_async_sub_crq.flags
-to distinguish extended FPIN events from standard ones.
+ibmvfc_register_channel() previously only handled SCSI and NVMe
+sub-CRQ channels identified by the channel protocol (IBMVFC_PROTO_SCSI,
+IBMVFC_PROTO_NVME). The async sub-CRQ had no registration path through
+this helper, requiring separate handling.
 
-Add async_scrqs field of type ibmvfc_channels to ibmvfc_host to hold the
-channel set for the asynchronous sub-CRQ, alongside the existing scsi_scrqs
-and nvme_scrqs channels. This uses the same ibmvfc_channels infrastructure
-as the SCSI and NVMe channel queues.
+Add a new IBMVFC_PROTO_ASYNC protocol value to enum ibmvfc_protocol and
+handle it in ibmvfc_register_channel(): the IRQ is named
+"ibmvfc-<addr>-async<index>" and the handler is set to
+ibmvfc_interrupt_async_subq rather than the per-protocol
+ibmvfc_interrupt_mq handler.
 
-Add IBMVFC_ASYNC_SUB_CRQ_FMT to enum ibmvfc_msg_fmt and a corresponding
-async_scrq pointer to union ibmvfc_msgs to support the new async sub-CRQ
-message format.
+ibmvfc_deregister_channel() does not depend on the channel protocol, so
+it needs no change to handle async sub-CRQs.
+
+Remove the __maybe_unused annotation from ibmvfc_interrupt_async_subq
+now that it is referenced in ibmvfc_register_channel().
+
+Include the channel protocol in the IRQ mapping and request_irq()
+error messages in ibmvfc_register_channel() to distinguish async
+sub-CRQ failures from SCSI/NVMe sub-CRQ failures. Add a kernel-doc
+header to ibmvfc_register_channel().
+
+Set scrq->hwq_id before calling request_irq() rather than after it
+succeeds. The handler can run as soon as the IRQ is requested, and
+ibmvfc_toggle_scrq_irq() reports hwq_id in its error message. The
+failure path does not use hwq_id, so no cleanup is affected.
 
 Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
 Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
 ---
- drivers/scsi/ibmvscsi/ibmvfc.h | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/scsi/ibmvscsi/ibmvfc-core.c | 30 +++++++++++++++++++++++++-----
+ drivers/scsi/ibmvscsi/ibmvfc.h      |  1 +
+ 2 files changed, 26 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+index 50c225b22b8b..5e8b25673ff5 100644
+--- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
++++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+@@ -4551,7 +4551,7 @@ static void ibmvfc_drain_async_subq(struct ibmvfc_queue *scrq)
+  * @scrq_instance: async subq
+  *
+  **/
+-static irqreturn_t __maybe_unused ibmvfc_interrupt_async_subq(int irq, void *scrq_instance)
++static irqreturn_t ibmvfc_interrupt_async_subq(int irq, void *scrq_instance)
+ {
+ 	struct ibmvfc_queue *scrq = (struct ibmvfc_queue *)scrq_instance;
+ 
+@@ -6944,6 +6944,19 @@ static int ibmvfc_init_crq(struct ibmvfc_host *vhost)
+ 	return retrc;
+ }
+ 
++/**
++ * ibmvfc_register_channel - Register a sub-CRQ channel with the hypervisor
++ * @vhost:	ibmvfc host struct
++ * @channels:	ibmvfc channels struct containing the channel array and protocol
++ * @index:	index into the channels array for the queue to register
++ *
++ * Register a sub-CRQ with the hypervisor via h_reg_sub_crq, map its hardware
++ * IRQ to a Linux IRQ, and bind an interrupt handler to it. The handler is
++ * selected based on the channel protocol.
++ *
++ * Return value:
++ *	0 on success / non-zero on failure
++ **/
+ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 				   struct ibmvfc_channels *channels,
+ 				   int index)
+@@ -6971,7 +6984,8 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 
+ 	if (!scrq->irq) {
+ 		rc = -EINVAL;
+-		dev_err(dev, "Error mapping sub-crq[%d] irq\n", index);
++		dev_err(dev, "Error mapping protocol (%d) sub-crq[%d] irq\n",
++			channels->protocol, index);
+ 		goto irq_failed;
+ 	}
+ 
+@@ -6986,6 +7000,11 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 			 vdev->unit_address, index);
+ 		scrq->handler = ibmvfc_interrupt_mq;
+ 		break;
++	case IBMVFC_PROTO_ASYNC:
++		snprintf(scrq->name, sizeof(scrq->name), "ibmvfc-%x-async%d",
++			 vdev->unit_address, index);
++		scrq->handler = ibmvfc_interrupt_async_subq;
++		break;
+ 	default:
+ 		dev_err(dev, "Unknown channel protocol (%d)\n",
+ 			channels->protocol);
+@@ -6993,15 +7012,16 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 		goto irq_mapping_failed;
+ 	}
+ 
++	scrq->hwq_id = index;
++
+ 	rc = request_irq(scrq->irq, scrq->handler, 0, scrq->name, scrq);
+ 
+ 	if (rc) {
+-		dev_err(dev, "Couldn't register sub-crq[%d] irq\n", index);
++		dev_err(dev, "Couldn't register protocol (%d) sub-crq[%d] irq\n",
++			channels->protocol, index);
+ 		goto irq_mapping_failed;
+ 	}
+ 
+-	scrq->hwq_id = index;
+-
+ 	LEAVE;
+ 	return 0;
+ 
 diff --git a/drivers/scsi/ibmvscsi/ibmvfc.h b/drivers/scsi/ibmvscsi/ibmvfc.h
-index 3fffd2db8ef5..2ecd60138d58 100644
+index 86b600ec57c7..f77966c85b0e 100644
 --- a/drivers/scsi/ibmvscsi/ibmvfc.h
 +++ b/drivers/scsi/ibmvscsi/ibmvfc.h
-@@ -773,6 +773,7 @@ struct ibmvfc_async_sub_crq {
- 	volatile u8 valid;
- 	u8 flags;
- #define IBMVFC_ASYNC_ID_IS_ASSOC_ID	0x01
-+#define IBMVFC_ASYNC_IS_FPIN_EXT	0x02
- 	u8 link_state;
- 	u8 fpin_status;
- 	__be16 event;
-@@ -893,6 +894,7 @@ enum ibmvfc_msg_fmt {
- 	IBMVFC_CRQ_FMT = 0,
- 	IBMVFC_ASYNC_FMT,
- 	IBMVFC_SUB_CRQ_FMT,
-+	IBMVFC_ASYNC_SUB_CRQ_FMT,
+@@ -839,6 +839,7 @@ enum ibmvfc_target_action {
+ enum ibmvfc_protocol {
+ 	IBMVFC_PROTO_SCSI = 0,
+ 	IBMVFC_PROTO_NVME = 1,
++	IBMVFC_PROTO_ASYNC = 2,
  };
  
- union ibmvfc_msgs {
-@@ -900,6 +902,7 @@ union ibmvfc_msgs {
- 	struct ibmvfc_crq *crq;
- 	struct ibmvfc_async_crq *async;
- 	struct ibmvfc_sub_crq *scrq;
-+	struct ibmvfc_async_sub_crq *async_scrq;
- };
- 
- struct ibmvfc_queue {
-@@ -992,6 +995,7 @@ struct ibmvfc_host {
- 	struct ibmvfc_queue async_crq;
- 	struct ibmvfc_channels scsi_scrqs;
- 	struct ibmvfc_channels nvme_scrqs;
-+	struct ibmvfc_channels async_scrqs;
- 	struct ibmvfc_npiv_login login_info;
- 	union ibmvfc_npiv_login_data *login_buf;
- 	dma_addr_t login_buf_dma;
+ struct ibmvfc_target {
 
 -- 
 2.56.1
