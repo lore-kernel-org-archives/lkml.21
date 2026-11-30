@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796062256;
-	b=HwERoNJnxSztV1D+8zm+Z1a8/nmJJwOVCKTkND+bKn+CeC2li0qY/tKw4mfnZeyjMnqC
-	 PmYbHCSAxfRH6nkeEk52h65kR0FLsGjs1x0yxDtvrwDn4CwJD7adzO3h7iPcqBbHtCq2o
-	 IIav5mcSZJTEm7znCRX4IieqJ+yP+xonjh3mKQZkLCCx51fS2vedwkCt0ddzFGvjJ2LTL
-	 Z9PS4QYfqGRV14mCyUFppeEFF4grAoA4VdfsgZPKncd1NK5Tb2m3GAxZnu0ijFFfumOfo
-	 sFU3Uyln0FgdQNl8f0aWJlhwtfYTXm/4BvqMMx2KGA+0+LWumiw8yrFCWKQYkZjIx+g==
+	t=1796062271;
+	b=lyDNL6+a8LRCmv6sjuohdmaIjhXd4OWIBDgk0CsPIUa1RBgy0kZ8+mOlzIYD3x4gzwxZ
+	 xFDdQu7A+7wteDsH5kBnik79yLhlQ0ZVlsmztBWkRJJSA48taz6k0fsV9g4KdQpT11wg9
+	 OjP/F0drQ/TtMotN1V7MOd9ncLT/0diJRmx7oD07k0JU1qOa9qDoUQso3Z0HpFPmGCc7E
+	 TL9orGsN/Gh2Z291jCjs3dTMwCryMohRWkmE74LkhvWOmepvUroIDZBgzpm5F1dPNR7jL
+	 LY0QgrFfLsnHiRc7DM36vzdzEgkh7mBDMdh3y5XZqMvvDfYqoPXItPQATI8sFU14FdQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062256;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xCLfF0C83rbfmPcOkggOY80XGEu11TIDA55rQbMvMc4=;
-	b=s0a4HZhVhZXQIwE3eLonuc250AcLJBrIusjYoCm7S7E+CSSYMyTaxXYsXhrcxZnLHWHb
-	 oi34/K+TmoVIZd8AYC8aKk6nDoCJPjktEdWS5VtOGaxymSa71iavEb/7Q2uoI8JPKNjbx
-	 Ze0MuBMjk6sTo/dxorRsX3fPqXQ27/ofBbiqC3AHR6DJexSnAm2GJ64tRCSXIAsZihilu
-	 EGEr5/ePYMy6Ft2V+SIBNn7b39R38pIYbC1Qe0P7x8A/8mpBKliA1iMeMBkXXmNZ4IhcA
-	 nfgb8ekzaXRdREVoA6kR6m3rS2ctRddo88kr8GudDguVYltEURg3RDSSec+8FlbF1Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062271;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=;
+	b=s5asihOzGw4KVCrVM0yAi3i2kvS1XTkCNeUdSrmxffoNDbInuHf9wiQjx0q2oAjFWwft
+	 wzbd6AdbQDXTgWaHG0LCUlBECDLvFYU84qE+ItH62dWzUbBsjk7Vnf/uGkptfuHSoonOg
+	 pirlS54cG1Drjyoj+COmyIgUrE+XbwtGBZyvmFb3ezyFVzXBofF2S2XlGembrfxFqGauF
+	 adA1hpQmm6YcxBT6l0JSW+b64im5vHleYbC2O9fQaUi1gPmN8Da8oj/SpdjBH1iYUwsmM
+	 rl6LlivIbcAoTFCNg0YzdIkBaQaJ1Wr2AtEcl/je09wWTavVZd//PbtwtisLVqih17w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phxWZROX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEnI0E2N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B252606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:10:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B252606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616BE606A31C;
+	Mon, 30 Nov 2026 18:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 616BE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phxWZROX
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so1824305666b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:10:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796062255; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ko7xcuZzyMdqvuGyO5leXs4JmuWKVPqiXF9CknwaTgm1mNRWt7a87i0OYfkqm+Xf8P
-         9i5632nmvIGo/lmSF9idxllEBP+pBzjMo1BNp7v+TZbrosgFE5XZbaNLVNrrZ4C9GNgJ
-         S4myN7XA5hS75cgurdkUaZ3HUWEcTbijZyyzRz8WjFNo3/yCOLEDffBcckrffvpuwuRp
-         stTJXokB9j/li93s/okTR7UwNKH3SHAUWNmebjhGzzLZ1Pe5MmgsQ2hKTBvN2ENUvIkH
-         MQZqbyRGwKImt5SvMuvyU5GZqbRuMbTaaaIviyPdyQKpKpW/+G8aEcBSWKvBLYB7oTWM
-         zmUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xCLfF0C83rbfmPcOkggOY80XGEu11TIDA55rQbMvMc4=;
-        fh=r20/SAnD1pDQDT2j9Efz/P5H8+PH/NrO1tnNYyPEQNY=;
-        b=D06+Mc1SJAwARICKsnDHAC402Mo3zly+tbd0MbZ47cu47AEohSlqdnQwA2DZ8l1PXj
-         h9m/rDJ6zPpZaODbNeLYt/kkpP0l4wv038GLxX1vQD5rZoXxVsNtHwPPBLMhYOWUFGMJ
-         IxUqc+RDY2fA9AMqGIfTOGYpZIhyCZcCRWaHwjC7fF188787xvjCJFor2Xu43hxUPA6I
-         Ampy48EhuBWY3lUF4Yzr8PTYBRKfSTLva7XLni/xe2BbKp2Xb06U1oT3o2BtEjPa7vxm
-         AY8cu/CdgZemSJctk2BuIO62rbySFGHmY28wGqRD1gN+yXOL/4yi3G5RZVAX7FZZ7Qeh
-         Sj+A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796062255; x=1796667055; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xCLfF0C83rbfmPcOkggOY80XGEu11TIDA55rQbMvMc4=;
-        b=phxWZROXvg7SukroOB8IITrvaDpIMUlo/QMVOyGAiCOuQ/WDmAfqGubIzELNcUQwyC
-         6srIiiaGQTgSJ3lhRBRm4HlhRcqsQHYRHP3zl4xcgrWzP+Zaaocm4dc2qBUDKw7X9pAy
-         i47ROB4NOu0DX/he+q/igtSDe53auvuwFByRAHuhNKpclZobPM8SRugIQTZcWyiIM60U
-         YNGKpYG1w3kjsHxWThvH+C5GRmaT9dZLgFK8z1O6KI1YNmsBKWx59lhJivSamGZNoEjx
-         EP3FbT/6MTyjYBILe6hex8CvOsGXt2fyJVet6RwO0GksChMwJeiGxX8kxuDGw8YRwC1T
-         NWVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062255; x=1796667055;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xCLfF0C83rbfmPcOkggOY80XGEu11TIDA55rQbMvMc4=;
-        b=vvSlAQh892lumMpQh0FGqZYDPyJYztcfvBAy0pNWRedmEzTTMQ+Ml9FXkMCv+goOqT
-         hTrcidM1WyM25PADx7EHeyAVS+7MOAdK8xDJZfknbp6YDdwLPjt0hPF9J1a8ao3Q0htt
-         zjWdYI/hSKFe06rkq0CvGXKHo8bgZkWI7a+6c2UfZBEfOBkOsM5aEYae5OMDQfkOzUeh
-         VHhRe3+cgCQ+BYMtlCQm+lD2SeK0hGm1CFk6DQVv+kNI5k5GE4vRZ+TfEA3HY7HmaMC4
-         58rtZmW4bl1mnmF/yPYOBg1B1kiYA0UXWQuMujyhiIkDnHBPPugvOPpG19wEQzlM296u
-         XFJg==
-X-Forwarded-Encrypted: i=1; AL+hErHUDtLz2Lne/tUS/+UMLI2R1TjysKRSlnuEOS7eXyXqyrKxrPfClpahqijA7+Zut82hE+43gniVH24hSw0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aZphCly235F91r5opWWd8ZvBWsVqXA9qUN1K+sZBFj68wcqLY
-	B4dPRA6V5ZDqRfoKOBP+Ha5Y68a0LCph0LweTKrfmUO97ycgATnGxgQKGNcZHqwdVSai0e6wZ+u
-	CMKWD38dS8nQqPb6igJtUhsg6deG0CLk=
-X-Gm-Gg: AZFdTZeA7cE40YggfQ+tGoJtMpDGbFgHZuZxjByEet/L6YrXhGxoSnTX28cELPG1OrY
-	3j9TNZhJXFgGFAG+HfDvkGcMr/lSKucGZKuvXonLmXiUNJszLOA8e98zNnRNkl+gJqpH70YHDqX
-	vemyZJE4bRGVqjupxFRx6yrjte/AAHepnzxe2HDI4M3EzlXp0L4vBObU0wESbllCCzy2Ql+NpwV
-	MwSzWhkkJ7J8n0PsHJoXUqu14ZGZTxlk4Uq0q8/armV70InMrdxQs7qdilmWdSyoUuyWL81IH1q
-	40aNB1xgij8Wk8k4W0+gMx5mjzOnLKnWdBDnE/PMtReXE6lcIBOy4MTLd4qUSiSGsq6pkvrReCQ
-	kWssKHM/+SGWT6hp6X0s1mwe33WSdKFaFoVx+SDw/zO9bI+NO9bMOlxUc+avYHKWzvzBgeSBx0F
-	dAIOQ+a/3oMcnM24hccezpKVWhKizWWxbcPiq35DQ04omqO5izgYqLJQ==
-X-Received: by 2002:a17:906:2b0c:b0:c51:22b1:e797 with SMTP id
- a640c23a62f3a-c513a5e20f4mr2291098166b.10.1796062254682; Mon, 30 Nov 2026
- 10:10:54 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEnI0E2N
+ARC-Seal: i=1; a=rsa-sha256; t=1796062234; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=H9Lr6YaNF8y94lnLKAIDrJpc9stxQrpio3aHIV3MExLKTTyY1j0DWcF5fhAsE/AMPvmGBs0Rad83GPdEoHzkeLlrx+yh1WgGemhW/zS/xmP+Qv+owYJggs/0xgkQPisLIEassit679Oq3jvBRuA4BX5O53lOIyFj33xu1QfCrsw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796062234; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=; 
+	b=gxY7lGnV064PQOklOQ578zz8hoHjn/IJCxk2tqTcpKFgbEsT/vhlPexfAAkXmQexEEEEP90Iihk1JH8y7012jwZqw0JTM6buxcN3C79Im/lCCSiQEEuYZhWQEc7/i0E8xS690f+ByfUn2tjRAHxzfnEAPNOWxnk/n1zIx5049U0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=EEnI0E2NFYzWiwUCKn7cXjiVRgWy6ECJzBC8GOJmZUuaFtsY1cJZrpLqYRmExyYPD7qpGJwKKPPfCoqDx2G1bC3+7fDMynS8em6BuRYhrpST5ZBhnCKofifLGcl2dh4drDjup70CT2gvBcX2ECsOWV76iSrqjEgbO6EVz3Z/8IY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179606223281673.03778216551359;
+	Mon, 30 Nov 2026 10:10:32 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id CFB91180BA6; Mon, 30 Nov 2026 19:10:28 +0100 (CET)
+Date: Mon, 30 Nov 2026 19:10:28 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, bifangknt@qq.com, 
+	nicokessler@icloud.com, linux-pm@vger.kernel.org, wse@tuxedocomputers.com
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+Message-ID: <aw279RWhAA-Qbh8l@venus>
+References: <20261110165318.631010-1-W_Armin@gmx.de>
+ <20261110165318.631010-2-W_Armin@gmx.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,85 +70,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120-fix-lp5860-dotonoff-register-offset-calculation-v1-1-ec1e78842380@gmail.com>
- <179568568416.32537.15684051697969054731@kernel.org> <CAN8Q1Ed697+gdNPdb4i2-p5NG-BkRTQv7GR-vnEbvGcoSbRM9w@mail.gmail.com>
-In-Reply-To: <CAN8Q1Ed697+gdNPdb4i2-p5NG-BkRTQv7GR-vnEbvGcoSbRM9w@mail.gmail.com>
-From: Peter LaDow <pladow@gmail.com>
-Date: Mon, 30 Nov 2026 10:10:43 -0800
-X-Gm-Features: Aa3M54qdiq6wgnI9Z6rn9VQaZ-hxEXIYkOfBrFd7RiXc64rIgYHBSh0ov0biNfQ
-Message-ID: <CAN8Q1EfFPgKnfEKp0OhTrU9BYDZ41G3jFGZep=L0sHQ0ts4S2A@mail.gmail.com>
-Subject: Re: [PATCH] leds: lp5860: Fix DOTONOFF register offsets
-To: Lee Jones <lee@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-	Steffen Trumtrar <s.trumtrar@pengutronix.de>, linux-leds@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qx7w34nbzubzqsao"
+Content-Disposition: inline
+In-Reply-To: <20261110165318.631010-2-W_Armin@gmx.de>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.42.99
+X-ZohoMailClient: External
+
+
+--qx7w34nbzubzqsao
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+MIME-Version: 1.0
 
-Also here, before I submit the updated patch, I have just one real
-question on the last comment.
+Hi,
 
-On Fri, Nov 27, 2026 at 1:57=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
-> > From: Peter LaDow <pladow@gmail.com>
->
-> Also, please keep lines within the 100-character limit and consider
-> making this comment block much more concise - we don't need to duplicate
-> the entire datasheet register table and repeat the C arithmetic in
-> prose.
+On Tue, Nov 10, 2026 at 05:50:02PM +0100, Armin Wolf wrote:
+> Providers of power supply extensions might want to check if a given
+> power supply supports a given property in order to select a suitable
+> extension to load.
+>=20
+> Add power_supply_has_property_direct() to enable such use cases.
+>=20
+> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
+> ---
 
-Fair enough.  I was quite verbose.  I've removed the block comment.
-and corrected the C++ style comments.
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-> If you must provide this level of documentation, put it in Documentation.
+Greetings,
 
-I don't think it necessary other than to explain the math for the
-patch reviewers.  Perhaps better to put into the cover letter on why
-the original code was problematic?
+-- Sebastian
 
-> >  static int lp5860_set_dot_onoff(struct lp5860_led *led, unsigned int d=
-ot, bool enable)
-> > >  {
-> > -     unsigned int offset =3D dot / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
-> > -     unsigned int mask =3D BIT(dot % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
-> > +     unsigned int line =3D dot / LP5860_MAX_LED_CONSTANT;
-> > +     unsigned int channel =3D dot % LP5860_MAX_LED_CONSTANT;
->
-> What's the difference between a line and a channel?
+>  drivers/power/supply/power_supply_core.c | 26 ++++++++++++++++++++----
+>  include/linux/power_supply.h             |  1 +
+>  2 files changed, 23 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/sup=
+ply/power_supply_core.c
+> index 1cc203f2780b..75b53aec5db4 100644
+> --- a/drivers/power/supply/power_supply_core.c
+> +++ b/drivers/power/supply/power_supply_core.c
+> @@ -1367,17 +1367,35 @@ bool power_supply_ext_has_property(const struct p=
+ower_supply_ext *psy_ext,
+>  	return false;
+>  }
+> =20
+> -bool power_supply_has_property(struct power_supply *psy,
+> -			       enum power_supply_property psp)
+> +/**
+> + * power_supply_has_property_direct - Check if a power supply property e=
+xists without checking
+> + *				      for extensions
+> + * @psy: The power supply
+> + * @psp: The power supply property to check
+> + *
+> + * Check if a given power supply support a given power supply property w=
+ithout taking into account
+> + * any power supply extesions registered on said power supply. This is m=
+ostly useful for determining
+> + * if a power supply extension should be registered for the power supply=
+ or not.
+> + */
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp)
+>  {
+> -	struct power_supply_ext_registration *reg;
+> -
+>  	if (psy_desc_has_property(psy->desc, psp))
+>  		return true;
+> =20
+>  	if (power_supply_battery_info_has_prop(psy->battery_info, psp))
+>  		return true;
+> =20
+> +	return false;
+> +}
+> +EXPORT_SYMBOL_GPL(power_supply_has_property_direct);
+> +
+> +bool power_supply_has_property(struct power_supply *psy, enum power_supp=
+ly_property psp)
+> +{
+> +	struct power_supply_ext_registration *reg;
+> +
+> +	if (power_supply_has_property_direct(psy, psp))
+> +		return true;
+> +
+>  	power_supply_for_each_extension(reg, psy) {
+>  		if (power_supply_ext_has_property(reg->ext, psp))
+>  			return true;
+> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+> index cce61137aef4..73bcb127d0fc 100644
+> --- a/include/linux/power_supply.h
+> +++ b/include/linux/power_supply.h
+> @@ -934,6 +934,7 @@ extern int power_supply_is_system_supplied(void);
+>  static inline int power_supply_is_system_supplied(void) { return -ENOSYS=
+; }
+>  #endif
+> =20
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp);
+>  extern int power_supply_get_property(struct power_supply *psy,
+>  			    enum power_supply_property psp,
+>  			    union power_supply_propval *val);
+> --=20
+> 2.56.0
+>=20
+>=20
 
-For the LP5860 there are 11 scanlines (line) each made of 18 channels
-(current sinks).  The original code called these channels dots.
+--qx7w34nbzubzqsao
+Content-Type: application/pgp-signature; name="signature.asc"
 
->
-> > +
-> > +     // Calculate the register offset.
-> > +     unsigned int offset =3D line * DIV_ROUND_UP(LP5860_MAX_LED_CONSTA=
-NT, LP5860_MAX_DOT_ONOFF_GROUP_NUM) +
-> > +             channel / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
-> > +
-> > +     // The bit within the register.
-> > +     unsigned int mask =3D BIT(channel % LP5860_MAX_DOT_ONOFF_GROUP_NU=
-M);
-> >
-> These comments merely state the obvious from the variable names and can
-> be dropped.  Please also keep all variable declarations together at the
-> top of the function without blank lines in between, and wrap lines at
-> 100 characters.
+-----BEGIN PGP SIGNATURE-----
 
-Done.
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsNvAwACgkQ2O7X88g7
++pqK5Q/8DCvRd3eIXp71z0ja4Y8281ICDLpJkSCP+/O+5Raxk1PsvgXwkoYwN47r
+WC+PwPNrgIwyy2lnQuh4sTSSwASxnwXkuLCmzk51+4qYVCEYKoteSX/U6gr+VTVR
+6QZQl+NrVNCK/09vL1+c2kN5J1VA/eg2y/qQv5LPLRPvGr4l4nC2oVSqXW1tjpX0
+zijQ0jRhwxQUzuBhfcJy4ymjJpvWK+Iivk9BqvauY7/++vVSHXQEM3Y4jjtotxpz
+kOTDvMBhYGlIvXMClq2w8uSihqk+HnEtmb5bsVQAefG4IA7nSh6eEp/ef08FMNfh
+6+9zfPIX7LGVIcvs3B701Yc1o9qHW6cTK8UFt1D/NY/HDQTD2cPNWVHwlX3L72Ln
+VRScioW6v7RB8dTqc5BeO+7GTtyXO7rfjlaqMRaxuycP1V2KyL1j07GP1Qf4/zWM
+EOebP282fMTB139EoqlbvLc3bQM8EXbCJsSCKZKL8xtIxFkq5Bzo6TLulR1WfEpY
+TzgtBCirQsc7tojBDFFu/hMQztULIpd2odVDiv0lqZkVpxgmp21/mVV9CVQ6CHMO
+Oy5tMkkMd7qkhU3OgMPAV+5MtMcpwFbpWIC7ZKYLW1NmdOygYnHxdcXJiqvt+0HF
+gRviecTguIBH8UE0vnXgy0LVvzhSmerp4Gf1kgN6/CU8H9DzVI0=
+=oPYS
+-----END PGP SIGNATURE-----
 
-> >       if (dot > LP5860_MAX_LED)
-> >               return -EINVAL;
->
-> If you used AI to draft this patch, you need to teach it about the
-> kernel coding guidelines.  Did you / it run checkpatch.pl?
-
-Is this in regard to the code above? This code is already present in
-the kernel (see drivers/leds/rgb/leds-lp5860-core.c#L27-L28).
-
-I did run checkpatch.pl, it only complained about the long lines for
-the comments.  Which is why I mentioned in cover letter about
-exceeding the line lengths for the comments.
-
---=20
-To love for the sake of being loved is human, but to love for the sake
-of loving is angelic. -- Alphonse de Lamartine.
+--qx7w34nbzubzqsao--
