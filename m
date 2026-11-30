@@ -1,67 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047919;
-	b=MopnuY1MUmRF2IOcBV61pbbJvQdr/6PnQMTEdEoPgPES1RPQ1a3VW/Bs+0VOyl2ubrbR
-	 IxWMYOI1kSGzbcnVAZIhbB6q+z7nw/NRNTtrK9P6tKpTi6DO9woyLWsuvZt52BAf6q1kT
-	 8TF1AEIihj3mQU8gOThH/UCTDdPhl3y97b4RlNouO/mqk2mMdxQQhI6eyagZ2o3GZq8Pd
-	 FUVfuRwf73NQ9kPvxGEgWZgY7Sf4D7S/KhABVnzTrg91VSH+RbuAYSAe0X9VJb8Q6qXUF
-	 fLAH1aderS7IbF0KWoC2NsmyS6Aky0eYPd5qMYI+87pldb98ihCIXppoYJEeyCzfPbw==
+	t=1796047907;
+	b=tl2Xy3p2CXP03TSMU3J9Ystq1lgeKrB0gdvLq+Tb/pN44uHRL93TXd1X6QdXtq02jT5C
+	 KzrL2QehjenmnNK4gN+IHfQnrd8AQ/y3G5VZ/Ls/blQZ8QhGkT0q+YmRPt/M9SEyMlbTK
+	 uZhkQdCNMsk/VtvZSjOJwNyK33cH3YcprEvrVN2E3CEjWy0uM+BT9hXDtrZ5KAf1Jjp/B
+	 5lAvgq/AyW//UlHqgZKkCtbD53XDhSgLDD2C85kCLuECIkgHuKpKpCFOnVAKcvo/XElTW
+	 WZnIXYIW+4LDt6wXKCJ0uwQv5ZVWpuTKrfwsI5rLKiFnVB5jC/KXCqpl/nvZdXUmhPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047919;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gd/oqILBjQTuElbBpaDTu11XwSihCXWgqdZ39P7ZvVY=;
-	b=TQdFJrqNQ0f+1mto2Ng55geySIOF9dES1R9WKrdYI30WI2cjFklFs01qkxiHdHZs8dih
-	 Nf8MEq140V2e9M4d3czgjz3DzD+rHwrlziYDlDuNvPDlJMW2/pAuGyi9JNYw4SXzhDCw2
-	 phLfJPCrQQ6akl4PUNvadtGlHFSiN9cPtKyylhHwCUGjbRgem6gxezNG9ugY/B+/l8Kvf
-	 PAXuAPjw8obk9BA+AoE8ODyVlYjgGzxFIpBEcrvhPJ7umsgHquAaeBYBh0SVxMOJcwJQ1
-	 Ryi/Moz/NiAPD0En/oo6H5YlTTF00Us927f0wYYXQ76SYzqzQ9zijMlG99fUo6LxsxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047907;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=A9M1mqTGycbZ5I/dEldTw7ku4tSxjWJ27DKChh9oBsM=;
+	b=Pgfr8ax2Ys+wh273/IJw1YWAA8CGi+OSKbNzdcAP0Zbtz4OJdrS5Q/HqnuvIulpRmYk7
+	 AiPql7HbnG/Oj72clOyAuSy84gIYbWk4fboFp0dWibHXZ8phRMX+gT5kXFr7BXsFaKK03
+	 9CfKfXuHbK+S6+RnKYrGtYh4My8sjk5jpPslDfH6i/Sufp9akTOmhLQIUZq3a0aQLwd5N
+	 DVe+kCiAQrRDzdv+JdfzXyFqRzMen6NUFD5pBEZbNEwlPPR75dNqRQmYjyj9lNzecwt2V
+	 93L9kMK6P+S1DlchM/VEJfhWRli0ll22/yN8rUIgSLDCqju2PSHC/ZLhA/QmWzsM49g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wk8jS5jk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBC1zVPM;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9AA606A32E;
-	Mon, 30 Nov 2026 14:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452F7606A31C;
+	Mon, 30 Nov 2026 14:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 452F7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wk8jS5jk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2991F00925;
-	Mon, 30 Nov 2026 14:11:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047918;
-	bh=gd/oqILBjQTuElbBpaDTu11XwSihCXWgqdZ39P7ZvVY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wk8jS5jk6VeuUyi67pinIASSRkzMKHCfgz75dgmuD9ZvPXEXXc6lKoUEirmsyRb/Y
-	 18GtSP23AlXYJTniwEcqO4eKv/wXHH5DwC14cROx4hgp1huYTcjP4W6RJxsZhSE9qL
-	 3l7n2bKKbPbwlXBo0zK6oIgibk9YuuqaFsNB/lhgCBq7V+aBr4bE3iW7M8810r1B5U
-	 sQYzAVXWSYqub9FgG54IQXqHbMOwKfFbmfrfndxb/4/t8Y5wYLB4JBCyqoj0bX0sNf
-	 41uhBykKjoeCUY4yNQE5rFT6h2suaM8NKydH+srgJ1FkIK/q9u8Hv7uUZ0F9NAXNzQ
-	 Q7FvDqe8ZXn8g==
-Date: Mon, 30 Nov 2026 14:11:48 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Pedro Falcato <pfalcato@suse.de>
-Cc: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Andrew Morton <akpm@linux-foundation.org>, David Rheinsberg <david@readahead.eu>, 
-	Hugh Dickins <hughd@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, David Rientjes <rientjes@google.com>, 
-	Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
-	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
-	codalist@coda.cs.cmu.edu, linux-mm@kvack.org, Andrei Vagin <avagin@gmail.com>, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
- container's mapping
-Message-ID: <aw2EBtiCDYL1G5d1@gremlin>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
- <awn9Qfo5LfDb5aN7@pedro-suse.tail5790ac.ts.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBC1zVPM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796047907; x=1827583907;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=A9M1mqTGycbZ5I/dEldTw7ku4tSxjWJ27DKChh9oBsM=;
+  b=kBC1zVPM9/Ja8V7+7qp43Ij9o/out+ECKkgAq0XUS7UtO9DEdLBmlCce
+   HaoQjLZ3T0utffEVW7gmR5aesicWdAELixytpbnqK2skgUftqz49M9+mg
+   +kf6BEjQwU8XuyS6+wuwFEiaASF8O56S2tuVGQGDb3GDLwm0lYLIMxLt8
+   ombE2Hul7ob0BbtUp7IMxLTQGF8KjPEUAuP6hdNRtkmDksCp20/828s1S
+   xt+iUBPc223eTCwV5PH1AcUzGVrHIm7ZfCD1yuYyHUd6hM+pQb/k5sb20
+   llFIeqO4+0TcxhEK6dkT5lkECxg6P6TOVuk21wGsBvhgZBDKPwy/SASLi
+   g==;
+X-CSE-ConnectionGUID: G/BgFHd6QuyUF1teuhAalw==
+X-CSE-MsgGUID: K3MXwkNCQky+2RgjXR60BA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4785533"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4785533"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:11:46 -0800
+X-CSE-ConnectionGUID: QPBJ0o2iRcumyDzVE7aNSw==
+X-CSE-MsgGUID: WK9bKnXZS526p1VElODAJw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12940762"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa007.jf.intel.com with ESMTP; 30 Nov 2026 06:11:45 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id DFD0999; Mon, 30 Nov 2026 15:11:43 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:11:43 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Ajit Singh <blfizzyy@gmail.com>
+Cc: romain.gantois@bootlin.com, gregkh@linuxfoundation.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] usb: typec: mux: tusb1046: Support no-hpd
+Message-ID: <aw2EHy86Nl261uQ9@black.igk.intel.com>
+References: <20261127132449.89081-1-blfizzyy@gmail.com>
+ <20261127132449.89081-3-blfizzyy@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,90 +84,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awn9Qfo5LfDb5aN7@pedro-suse.tail5790ac.ts.net>
+In-Reply-To: <20261127132449.89081-3-blfizzyy@gmail.com>
 
-On Fri, Nov 27, 2026 at 10:01:32PM +0000, Pedro Falcato wrote:
-> On Fri, Nov 27, 2026 at 07:45:40PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > Coda file systems stack differently from other stacked file systems.
-> >
-> > On mmap(), coda_file_mmap() switches both the Coda inode's i_mapping and
-> > the Coda file's f_mapping for the mapping of the container file. This
-> > causes two problems.
-> >
-> > Firstly, the container file may not remain pinned, at which point this may
-> > result in a dangling reference in coda_file->f_mapping, and so a
-> > use-after-free in mmap() or lseek().
-> >
-> > This can happen when you open the same inode across two files, mmap()'ing
-> > in one, which assigns the i_mapping, and open()'ing another, which assigns
-> > that i_mapping to the file's f_mapping, if the cache manager gave the two
-> > files different containers. Each file pins only its own container.
-> >
-> > Consider (A, B = separate open files of the same inode):
-> >
-> >     A, with container C1            B, with container C2
-> >     ====================            ====================
-> >     mmap()
-> >       coda_file_mmap()
-> >         i_mapping = C1's mapping
-> >                                     open()
-> >                                       do_dentry_open()
-> >                                         f_mapping = i_mapping
-> >                                         coda_open()
-> >                                           cfi_container = C2
-> >     munmap()
-> >     close()
-> >       coda_release()
-> >         i_mapping = &i_data
-> >         fput(C1), the last one
-> >                                     mmap()
-> >                                       mmap_region()
-> >                                         mapping_map_writable(f_mapping)
-> >
-> > Secondly, mmap_region() takes a temporary i_mmap_writable count on
-> > file->f_mapping ahead of the mmap hook, and drops it on file->f_mapping
-> > afterwards. As the hook changes f_mapping in between, the count is dropped
-> > on the container's mapping rather than on the mapping it was taken on:
-> >
-> >     i_mmap_writable of                          Coda  container
-> >     mmap_region()
-> >       mapping_map_writable(file->f_mapping)       1       0
-> >       __mmap_region()
-> >         coda_file_mmap()
-> >           coda_file->f_mapping = host_file->f_mapping
-> >           vma->vm_file = get_file(host_file)
-> >         vma_link_file()
-> >           mapping_allow_writable()                1       1
-> >       mapping_unmap_writable(file->f_mapping)     1       0
-> >     munmap()
-> >       mapping_unmap_writable()                    1      -1
-> >
-> > The container's count is negative after munmap(), so the next shared
-> > mapping of that Coda file, if it is open for writing, fails with -EPERM.
-> >
-> > Fix both issues by no longer updating coda_file->f_mapping in
-> > coda_file_mmap(), and by having coda_open() always assign the canonical
-> > mapping of the inode, as do_dentry_open() may have propagated an i_mapping
-> > which coda_file_mmap() redirected.
->
-> This might be the most confusing thing I've read this year?
+On Fri, Nov 27, 2026 at 06:54:49PM +0530, Ajit Singh wrote:
+> When HPD_IN has no usable hardware signal, set HPDIN_OVERRIDE over
+> I2C in DisplayPort Alt Mode so the device treats HPD_IN as asserted.
+> Clear the override when leaving DisplayPort mode, and preserve the
+> existing register value on boards without no-hpd.
+> 
+> Reviewed-by: Romain Gantois <romain.gantois@bootlin.com>
+> Signed-off-by: Ajit Singh <blfizzyy@gmail.com>
 
-I completely rewrote it, you should have seen what it originally said :)
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-Unfortunately it is _just_ confusing this.
+> ---
+>  drivers/usb/typec/mux/tusb1046.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+> 
+> diff --git a/drivers/usb/typec/mux/tusb1046.c b/drivers/usb/typec/mux/tusb1046.c
+> index 34ef81f75693..50a856c8245d 100644
+> --- a/drivers/usb/typec/mux/tusb1046.c
+> +++ b/drivers/usb/typec/mux/tusb1046.c
+> @@ -21,6 +21,7 @@
+>  /* General register bits */
+>  #define TUSB1046_GENERAL_FLIPSEL BIT(2)
+>  #define TUSB1046_GENERAL_CTLSEL  GENMASK(1, 0)
+> +#define TUSB1046_GENERAL_HPDIN_OVERRIDE BIT(3)
+>  
+>  /* Mux modes */
+>  #define TUSB1046_CTLSEL_DISABLED          0x0
+> @@ -32,6 +33,7 @@ struct tusb1046_priv {
+>  	struct i2c_client *client;
+>  	struct typec_switch_dev *sw;
+>  	struct typec_mux_dev *mux;
+> +	bool no_hpd;
+>  
+>  	/* Lock General register during accesses */
+>  	struct mutex general_reg_lock;
+> @@ -44,6 +46,7 @@ static int tusb1046_mux_set(struct typec_mux_dev *mux,
+>  	struct i2c_client *client = priv->client;
+>  	struct device *dev = &client->dev;
+>  	int mode, val, ret = 0;
+> +	bool dp_active = false;
+>  
+>  	if (state->mode >= TYPEC_STATE_MODAL &&
+>  	    state->alt->svid != USB_TYPEC_DP_SID)
+> @@ -67,9 +70,11 @@ static int tusb1046_mux_set(struct typec_mux_dev *mux,
+>  	case TYPEC_DP_STATE_C:
+>  	case TYPEC_DP_STATE_E:
+>  		mode = TUSB1046_CTLSEL_4LANE_DP;
+> +		dp_active = true;
+>  		break;
+>  	case TYPEC_DP_STATE_D:
+>  		mode = TUSB1046_CTLSEL_USB3_AND_2LANE_DP;
+> +		dp_active = true;
+>  		break;
+>  	case TYPEC_STATE_SAFE:
+>  	default:
+> @@ -80,6 +85,13 @@ static int tusb1046_mux_set(struct typec_mux_dev *mux,
+>  	val &= ~TUSB1046_GENERAL_CTLSEL;
+>  	val |= mode;
+>  
+> +	if (priv->no_hpd) {
+> +		if (dp_active)
+> +			val |= TUSB1046_GENERAL_HPDIN_OVERRIDE;
+> +		else
+> +			val &= ~TUSB1046_GENERAL_HPDIN_OVERRIDE;
+> +	}
+> +
+>  	ret = i2c_smbus_write_byte_data(client, TUSB1046_REG_GENERAL, val);
+>  
+>  out_unlock:
+> @@ -131,6 +143,7 @@ static int tusb1046_i2c_probe(struct i2c_client *client)
+>  		return -ENOMEM;
+>  
+>  	priv->client = client;
+> +	priv->no_hpd = device_property_read_bool(dev, "no-hpd");
+>  
+>  	mutex_init(&priv->general_reg_lock);
+>  
+> -- 
+> 2.50.1 (Apple Git-155)
+> 
 
->
-> Anyway, in the sense that filesystems definitely shouldn't be poking f_mapping
-> after open:
->
-> Acked-by: Pedro Falcato <pfalcato@suse.de>
-
-Thanks!
-
->
->
-> --
-> Pedro
-
---
-Cheers, Lorenzo
+-- 
+heikki
