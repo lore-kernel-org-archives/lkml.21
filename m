@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041761;
-	b=bqqFYCr7BE8J1KJG/id/92AFpeg1PI11koqj6eXvSjsEvl/s40RjOA1NRbdMUiLpxi7I
-	 d7YqcjrkFR8zZJrzTYe9TlhZ+sPzznHxwrMbkGHFdfSKw6oCICWgoN7LSXw92yi95gp4p
-	 Z8qS4JV2WImh7S/p3ryItQ81PYTQCALH9UE5EUvpTphVMKwSG+R27gaFqtn+RNJrdSjmI
-	 ZoyIeJTo3e0Sd7m6VlbXzlnCbfYYUSkVIgwtl873sNxRPwOQK0/NMWe9ym6jDtWqoT0MA
-	 nXTrxHJbjvJZ0Ns5jDBYFVKM5jbSmE5M3PBl0/3s1bog8IvaKZfN9c9WxNKFQRpdJKg==
+	t=1796041780;
+	b=KV7j8PWUIum58D69eYMiba+MSnTS9UigxYqLNWLVwdn70xt5dXLOsbo5rl9b5UZtp/Vr
+	 FAFYqP4xcLiw0+wH7bFG49ad7lCDsQR3890BuYQH1dei220NXvXKkkeVZGfmDr3Jvxfqz
+	 IDfGg82ZjFXuPZvP/tkvUutlHxg4ra5qez2S7kjnpEg/MH+ei583IG/ZZT3MIpo9V7xDX
+	 YMuLk+ubpkzmLY3OaQg7iZ9tOitHUBklUIjIzY5ww48v3VrJ17Pfuc7p9TMGYv/UkzUMv
+	 NBkVjUFr1gpo/QbcaWo+KjKxeEWGvoGP6sJ2pdEl5faWQ50VPG6phP16V6QBqv8QhSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041761;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BYN83Wq7hPHpjXw539uz+zt2HEqXlPyw9lWJvRYAxrY=;
-	b=XKnLbpjCxeWXAJz6BY84HuorFiQ+HHVywta82ItEEmbMudKdIE0yWw20CK9xmSSC0gIs
-	 ehH+/m0mLyVRW1BZW/E8OhAJAe1paOff7xYQrJvQqaNzdaYA1SOPnUZhsI0P52svBrI5k
-	 TG0UJ1IXTWDiW/h7UWgQzG0FWCjPHjHi3rge3HlXSXqmbMDO8lwY4R3i6nofd6Hc7y84w
-	 BuVwd9dqMxv2Ku88lEx816XwIDOPBCrarA484Bl6nUGlGNorqaaQKMHcGgWgK12EoLZbJ
-	 iH8hTWz5dCMqaXpZuSgotnp2DTBoVgf9/+ii8q9EEAH69jWlIivCvxjv4aVrA1uvWuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041780;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kAvUfOfb2na3Vz3XGFAPdeBJ/sBhcEp7kwlFxm+WsB8=;
+	b=dDXxvR/rPEU2Koyqv8lKvKQtMcMfaOJVl2NYIaLAt3auoH6DGQiY1QTtNr8iq+fdBy+X
+	 S0BcpjBqaQRPy8yLGJYdvgzusD5TrneqpjqkbV9cpmsp5bmg1lB3+wuRNjVyKz6M2vj1t
+	 ib7bDHGmydg8Gtlpd/Da5WuIufyj/bNZ2V1ot2v7B1ja2MsfQ0SrCbAPKQgobcN5GPimK
+	 8ylGKqBzKMW+deRTR5H+DBImetPaSdzK/PjFiM9eEjVeClMICjEjZ9pVzdHvu/jk8m1/c
+	 h6InjNySni7R1uPjVO3qUSEQmGD8ALIHhQqRWV99RNh2pntPdkeCvfMHd/jQT4zunwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GW0DX8qA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9302E606A31C;
-	Mon, 30 Nov 2026 12:29:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GW0DX8qA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1034C1F00919;
-	Mon, 30 Nov 2026 12:29:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041760;
-	bh=BYN83Wq7hPHpjXw539uz+zt2HEqXlPyw9lWJvRYAxrY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=GW0DX8qA8jUXDDvCVmHswX2D2UJVI4hKp5/S46I9wxmjYwRaI7wYZRBaPu4cCYn7w
-	 rU49tAhK6EljamDXkrfbSRuDOu7ftgZhuYuYJb0fUmerN1rna4stHO2nkZ5OyLtbxy
-	 IFbwTCFktoKfkBRZ8k2WEPVwtkxN7gpWvcGn7h+eVKWbpB9MB2WRFa1sQ0v2WESTYp
-	 8DG/4KxkHAdWhenImzHUdzFWhsy5b8WZDrhNWqkIfpGNlD34FRMQrFm5bM7USavZWv
-	 tltRvtY56eK33uQjIyhqN/t7qsKbUayOmFkCtghnBFxDOO4WWIw9Bl95tXAWcReCPR
-	 XFlackenmD2OA==
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9966C606A31C;
+	Mon, 30 Nov 2026 12:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9966C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=kAvUfOfb2na3Vz3XGFAPd
+	eBJ/sBhcEp7kwlFxm+WsB8=; b=1M6uBO6xYxEXLwPvv4059xXcH9WTEVH908YRk
+	vLwgNlcY/sWhHwwH7yr+nYAO4EndevRk3PywT/HQaDxitg15VFiiYGr/z0u2viec
+	Ui5ZAzF9voSOfmboZ3Zn/i/1Reuqu6Tw7ZpgQJ8jcc6L6Hz67WbHumX0eh9NEOrK
+	iKy7IY=
+Received: from [169.254.33.71] (unknown [113.200.174.31])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBWnwQjbA1rREJpAg--.4556S2;
+	Mon, 30 Nov 2026 20:29:24 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v3 0/3] USB: serial: kobil_sct: fix write path races
+Date: Mon, 30 Nov 2026 20:29:24 +0800
+Message-ID: <179604176488.26296.7937793293657282632@stu.xidian.edu.cn>
+In-Reply-To: <aw1pXPpznn7xBScv@hovoldconsulting.com>
+References: <20261130120548.8509-1-25031212351@stu.xidian.edu.cn>
+ <aw1pXPpznn7xBScv@hovoldconsulting.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,64 +61,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/3] media: qcom: iris: venc: detect scaling against
- the visible resolution
-From: bod@kernel.org
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Wangao Wang <wangao.wang@oss.qualcomm.com>, 
- Hans Verkuil <hverkuil+cisco@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261117-iris-fixes-v2-2-0b21201ab137@oss.qualcomm.com>
-References: <20261117-iris-fixes-v2-0-0b21201ab137@oss.qualcomm.com>
- <20261117-iris-fixes-v2-2-0b21201ab137@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 12:29:15 +0000
-Message-Id: <179604175599.1329975.6250887736707032540.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1179; i=bod@kernel.org;
- h=from:subject:message-id; bh=aGgAYieF0ohjsAoxdD60DsVcpg8AwKQh3FYBSNTiR0c=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDWwcmhUrbEeyUDQbDiIIRyudzH8NOCy7SLvMB
- C/DR8r+0yWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw1sHAAKCRAicTuzoY3I
- OtpqD/9EojVWT3KQlGjUeweZWH32PZU5TvWl3jbZu6b1tFG/qtv5Upijcpts0UzAvNFZNayR+Nh
- 6ZeGpNOF9N2ReW03r6wD2pERDL4g0nmrkqM5VK4yo5qU3gkjSBxOj2/tz6GCJ3MlbI3221fn2PK
- nfBH3aw5peTtylL67LCIvryhmH0TI2P7yW3qI8bMnV1W1+kAPxzG4tgd9Kx9/g2Y2u0QNPVJmx/
- VymlfmVYNefg22OuaSIfgaRnkvihRKPZhPUBpDF1yZRHfNlKArx/xoX3sZxT7N0nOuTfagLiy7d
- yo8hANiHu16oqnJZAXGPKUt9A5bx2cYfRCIgkzDRUmMoaYnN5pAG0LpD8kJ4jBM+AXsVjRSUmFf
- mxWfgke2oyvrkp0XPjSR9Zggw5aqS9Dgv93//UQfWjTjV+/XEP/Dz9OMstPhb9jyk2IO2q/qtLB
- zTikd5T9Z+/07KtMnAQN1EJ13ot7MurC2pcHchaUJa0iQbwMQ8AGh20sSfQTwM4ZvxOdg/fKaRh
- QOjfTqqjK+PKgIe8vwIcICxDNEyFTvYWGvvAYbbqFeetUWy4tJJnMqhdjvKkwC7voVEh6BjwL8A
- E9BMYz0RNlaiv0sldIKkwFq3klOoy39sFBGBH7ru6htftOxdn74pwo8GMdOQB+AmBfJ6QJLNtt3
- I45uvPvANUJrcAA==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+X-CM-TRANSID:BLQMCkBWnwQjbA1rREJpAg--.4556S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7GF1UKrWDGFyrXFWkCFWxJFb_yoWfKrg_ua
+	97WFyDGwn7uFy0gF13GFWDurWDJa4qq397Zw4UW3s3tryUAa9rXFs5Wrn2v3WrX3ySgrsx
+	Kwn0qw47ArnFgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
+	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY
+	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xr1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU2Ma0DUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9q4AAAAs8
 
-On 2026-11-17 11:46 +0100, Loic Poulain wrote:
-> iris_venc_s_fmt_output() decides whether the session scales by comparing
-> the requested coded size against inst->fmt_src, the padded buffer
-> geometry, while enc_scale_* is relative to the visible resolution in
-> enc_raw_*. A 1280x720 session that sets the same 1280x720 on the CAPTURE
-> queue is therefore taken for a 736 -> 720 downscale.
-> 
-> Compare against enc_raw_* instead. iris_venc_s_fmt_input() has to seed
-> fmt_dst from the visible size too, otherwise the internal S_FMT it issues
-> on the CAPTURE queue hits the same mismatch. The encoder does not use
-> fmt_dst for stride programming.
-> 
-> Seeding fmt_dst from the visible size also means the codec alignment has
-> to be applied on every path and not only when scaling, so that the
-> CAPTURE queue keeps reporting the coded size. For 1920x1080 that is 1088,
-> and the firmware signals the visible 1080 with SPS frame cropping.
-> 
-> Fixes: d9967fa37ca9 ("media: qcom: iris: Improve format alignment for encoder")
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Hi Johan,
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
----
-bod
+I'll stop. No more revisions; I'll leave v3 as the last one.
+
+You're right about the provenance and testing. The warning was found
+with a USB fuzzing setup that drives the port through an emulated
+device capable of delaying or failing transfers; kobil_write()
+resubmitted the interrupt-out URB while it was still active there. The
+series is compile-tested only: checkpatch is clean, it applies with git
+am on v7.3.5, and kobil_sct.o builds with
+CONFIG_USB_SERIAL_KOBIL_SCT=y. I have no KOBIL hardware, so none of the
+behavioral changes have been run on a real device.
+
+You're also right that the analysis and patch text were prepared with an
+LLM assistant; I reviewed the result, but clearly did not slow down
+enough.
+
+I will not send anything further unless you ask. If you would rather
+drop the series, just say so and I'll leave it alone. Future submissions
+will state up front how the problem was found and how it was tested.
+
+Thanks,
+YuanZhe
 
