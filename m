@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.116.240.228
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070011;
-	b=AGgsm92jSx9yIvMV6gdoBUF2xsiaqFlgZP6A63LK8setUSvL7a+6CmM8CQ20oWZLOPNl
-	 wzrwFTjGFB6bdIF6MZXB0HmzVbeDLyfzisdqy0tYtFmcuKtoRSzxGxQistcm5vp5nZYHI
-	 jpdB8jJhmf/fQH6U3ZRaLP4PwmmaQ8IMrKNF2hzPmtnPYPI08JpGTmkRnwrVqXRX1nO6+
-	 jIJvgts+5xIJPjT88DOOlKdnXlzf+1NzCd0gt22YOVB26oAXyG6toixRzeiLgUTZ8l+hg
-	 TRUFUW+iJhdsmSqf4H1PmzGupLiO8JXRpm62OjZ2o2nUWOXog7gxlO3SEDeDaxiSx8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070011;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=zIV25w+w90+GCaPlEPWU0luxAg6FSrk7JrogvL28Amw=;
-	b=O8502UPldec6EMHZSHiEkxvTHKM9Ll+zbezi+bMKVa/5Ub8VLH+cH47+zcQbWna4OwOs
-	 PzlJaGVhHcrFp8cbCZm9KRqLmJdW/YNbf08gFwgaiMvRa6aGwsaddafy9DKjo1cICJ27a
-	 14hInQiC3w/l2snf15VL3G9ruNPE5HZDfVWxlW0cK5lZBAVlOBXwikMQZGpZj5dUO7Rrj
-	 RRx1bdJbYa5hW4hpnIPPDpKLvhMrs+Q10Aohs1mroIhf5PSI1UIkQZ8CJoXZ6P0ZUTNrK
-	 D9SCyBiRdGDINDatkjcgUQ+tGWeCMYs/22CVtPbqYdkaD58IzC3oCYysCPCVgXnTWwQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arkamax.eu;
-	spf=pass smtp.mailfrom=arkamax.eu;
-	dkim=pass header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=LULUzh7T;
-	arc=none smtp.remote-ip=128.116.240.228
-Received: from arkamax.eu (128-116-240-228.dyn.eolo.it [128.116.240.228])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796070029;
+	b=dNtFjXLiy0m+BvaoyurhnlNvEgj+V2iL64mQrj+ngk9mVdUWxTxa0NUhGYBc+EFPMXhf
+	 zTXSrLlZ6jzUlkrNdBpYkRxF4mQ5issXw+KN+DO5JiLs2/qXDo2EeWyjhLKGXNE5BvOJM
+	 8taKeWHi8FDTO8jWDu+svtfiTLTmSSMKs6YoFnW50YbQbbNO0oT35Cm9wtmhhlvk78qmG
+	 L2dhhCR0TAW/R5Q0rMl9jBUERUzuGIJaPCCB17GWRK9fb++eqede9AWJeDw10zXBrIKyJ
+	 gYGJcg7yYs2evMX6wCNXt4XGFpeJhzrCNdGpblxQ8n8fSO9NQt9Vsc7K5f51ICclfMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070029;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=acm/26kD7YbVOIpZVNupQQoLLmNcwvMdWvcrcKEaWnA=;
+	b=wSKTOIBR0r2lL0SKY6mDXMnw+FQSWKTbtJNNf8ah02snFeEdRQe554PjmtbnaiWG3nsf
+	 PflqvvBb6BNAjzdrwvX8PcGZHiRtXSEIZkFwcmSBC5COVtn6Zj50FcZlu5ATDPIhEKwKy
+	 /saIneG0B+txe8fqGU86NcsDMdK2CrhlD7fUAxwUITxwXPpjJWS9l2oZsl/P1+gu7rM36
+	 T33ByMBvqQTCFXhoA7x6qr+S8igpl7iFyH2nGzHVRuwMLdM2xBW8F3ZA0+zc9POVArjNU
+	 ArpYcswqWq30tw/uOMLiOhraGfM4rFH6V26xdJ8SoX/zLDWBpaWWACtmZ/dP7g79XqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8CPuUUv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F0B606A31A;
+	Mon, 30 Nov 2026 20:20:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8CPuUUv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796070028;
+	b=X6Uw0lwgRj5P7H4pnZNAvzhcO1TFTod82NlI1kvKxYOprAbDSAhsgOL6irH97N3Vhd9d
+	 dWsI63JDtktazTuYl2ojQ+sw8dBd9tPB7Q+Cv2a53u8td5OM3gH06izML4IfsGD+lUsbz
+	 uWdnjorW6off7UjDtqMjmlTX7BEI9/qOIaj9JYzpIV2Q9mSMO/haHvUHWzuPXuugO3PR9
+	 7gF1gSKmUsJdlG8LuGCl7v/k50e7EbdKrlaORn5+4E/y+lhjpWM43oTsocMKO0OolXJKH
+	 KN4IXbte8yBr5gbuIN5RwbBsJAjCqnD1kb8O3ShEeUSJnQBmvsZmF6ofgsaMlI46D2A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796070028;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=acm/26kD7YbVOIpZVNupQQoLLmNcwvMdWvcrcKEaWnA=;
+	b=QT289allkX2fVs+zBqvXpW8TDsHKIAZ6Zs9yoBrNJXtZkVftwvKAC+DNVYhobu6omacC
+	 IuNFLa3GthU7rFU11uiVj+m1OyxCqRE8B4NIPDMNNFV1y8CHV+oKdNeuOilidoRPCnTj5
+	 jWhPnGZvQ8opt3fZoZs96iUTQKuxb8r9usUvfZQPlOXZVfdAPtORjWpEGPDZjiQNCL1cQ
+	 E6vvM79OOYTkw47pjG3ESA3N3TK1spKioUsYrr7/NbdQ2m3tRwPI6ieqBLKPDz9wYdsJl
+	 4Sg5h3sCK0si9lQwsktmz5dAgPtW8zrKODex2e8EUcBnJxCCnr9pYdCb/9SObjBHwwg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA8D606A31A;
-	Mon, 30 Nov 2026 20:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA8D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arkamax.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arkamax.eu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=LULUzh7T
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; s=mail1; bh=zIV25w+w90+GCa
-	PlEPWU0luxAg6FSrk7JrogvL28Amw=; h=in-reply-to:references:to:from:
-	subject:cc:date; d=arkamax.eu; b=LULUzh7Tptq1SVE2Z1qXc9QyUVHt4ULrlEQiI
-	y318WvoeiYR6kzltczEDCHrSMeEpHxj3D5gKDmgzY3kT/zFjvw3i5bVBU/XAD2w0mHKToe
-	+j10XVfhfzNjDRDw5MKxzdvqbmtzLlkaveYMeA8MBDqfacCm+EeaZj/d2m7g5nknd+/gyC
-	cW303MVpfpcrEVnyrr8VKWxqIDtO1q+OZzbLaf7InJwnjRfm8XS03VBFP4z3E5WfTyoEAi
-	GXzuRs3X376P6BywawPo0qt/WRy61SVfKpl/el3IJgBcEMTM6uSVH0CO7BExdSi8FdgtPX
-	8A0LfodooyobcefhwtpfVcpeg==
-Received: from localhost (128-116-240-228.dyn.eolo.it [128.116.240.228])
-	by arkamax.eu (OpenSMTPD) with ESMTPSA id 283373f1 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Mon, 30 Nov 2026 21:20:01 +0100 (CET)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1BF341F00896;
+	Mon, 30 Nov 2026 20:20:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070028;
+	bh=acm/26kD7YbVOIpZVNupQQoLLmNcwvMdWvcrcKEaWnA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Y8CPuUUvbXZ5w4507XhQdjBgOjGi5Ip5mTKs+UwHbA1ASQIlVf8ZncQLEHq/D8Xnf
+	 lpd/aEn1hzCHVvOoU/CiEood9/sU+hZHkGXpKPS+pDO9VmZXQb33Kw8CpYTYpXYFFA
+	 bzeREu1tJuFfZAJ/TOdSDWcM/Q/D9h04DgX79BBKX/40/5bIz/aWjZwfVUPdXEP/Gn
+	 avShRmHDI+VvpDbjzdMPZ4qAxV7Ijx6mHCN2iAXCbwpI6l+YvXfy3/ODF9CQRgE4IA
+	 9+vLpXJQZlhhiwwon24WKp16RR80F487dBmhEYFLVvVA3sjnykmPgfS0J96Q08og2P
+	 nRvNLUxzg6kgw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A21574E99F;
+	Mon, 30 Nov 2026 20:20:18 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 20:20:19 +0000
+Subject: [PATCH] gpio: sysfs: free the chip attribute group name on
+ unexport
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,38 +82,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 21:20:00 +0100
-Message-Id: <DN8TOFOLBW82.259HLJERIO93K@arkamax.eu>
-Cc: "Ming Lei" <ming.lei@redhat.com>, "Surabhi Gogte"
- <sgogte@purestorage.com>, "Hannes Reinecke" <hare@kernel.org>, "Nilay
- Shroff" <nilay@linux.ibm.com>, "Frederic Weisbecker" <frederic@kernel.org>,
- "Aaron Tomlin" <atomlin@atomlin.com>, "Maurizio Lombardi"
- <mlombard@redhat.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>,
- <linux-block@vger.kernel.org>, <linux-nvme@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] blk-mq: use a housekeeping CPU for passthrough
- requests on isolated hctxs
-From: "Maurizio Lombardi" <mlombard@arkamax.eu>
-To: "Maurizio Lombardi" <mlombard@arkamax.eu>, "Daniel Wagner"
- <dwagner@suse.de>, "Keith Busch" <kbusch@kernel.org>, "Jens Axboe"
- <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>, "Sagi Grimberg"
- <sagi@grimberg.me>
-X-Mailer: aerc 0.22.0
-References: <20261103-nvme-fabrics-isolcpu-v2-1-95ec70d58254@suse.de>
- <a979c78b-40f9-4777-b76f-fb257120a93c@flourine.local>
- <DMZZ2434KSYI.25CV1W4LPLQ6@arkamax.eu>
-In-Reply-To: <DMZZ2434KSYI.25CV1W4LPLQ6@arkamax.eu>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-gpio-sysfs-unexport-leak-v1-1-cbee5951fb00@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTuJrQRSr2JctGXAAdM2HSAYw
+ t2tsnyL/3cQykwC92qHTCsLx1CgLhX4lw0DIXfFoK+6UUobHBJHlI/0gkugLcU845vshDU5f3P
+ Gtqo1UPKUqeftv348T8viRvLz7wfH8QUA2pwwfAAAAA==
+X-Change-ID: 20261129-gpio-sysfs-unexport-leak-4ebc3b9a7179
+To: Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070018; l=1239;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=AMMLckPDs4vIkE2bddDeBmcic6F+b2Cd9B8WNU8B8gQ=;
+ b=JEP00bDupVp+xDqRABgXN1om6KFLu56eLdj3o1KXJYLtPCVYbRv9GF53OcQ5SVLE/J4o2xaoj
+ 4ZQ9Hb1ipBRCmuQpU1Cioj1QAkgr+dPOUsCenRRhaMbA2JPVPblqZYN
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri Nov 20, 2026 at 11:38 AM CET, Maurizio Lombardi wrote:
-> On Thu Nov 12, 2026 at 10:09 AM CET, Daniel Wagner wrote:
->>
->> Keith, Jens: any chance to get this one picked up?
->
-> Hello, gentle ping: any reason why this has not been picked up yet?
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Keith? Could you pick up this patch please?
+gpiod_export() allocates chip_attr_group.name but gpiod_unexport()
+never frees it, leaking it on every unexport.
 
-Maurizio
+Fixes: 4fa93223e03e ("gpio: sysfs: export the GPIO directory locally in the gpiochip<id> directory")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Found with kmemleak on an Orange Pi 5. 1000 sysfs export/unexport
+cycles: 809 leaked names before, 0 after.
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+message. I reviewed the change.
+---
+ drivers/gpio/gpiolib-sysfs.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpio/gpiolib-sysfs.c b/drivers/gpio/gpiolib-sysfs.c
+index 08f514992569..d0798b3f5383 100644
+--- a/drivers/gpio/gpiolib-sysfs.c
++++ b/drivers/gpio/gpiolib-sysfs.c
+@@ -958,6 +958,7 @@ static void gpiod_unexport_unlocked(struct gpio_desc *desc)
+ 
+ 	sysfs_remove_groups(desc_data->parent,
+ 			    desc_data->chip_attr_groups);
++	kfree(desc_data->chip_attr_group.name);
+ 
+ 	mutex_destroy(&desc_data->mutex);
+ 	kfree(desc_data);
+
+---
+base-commit: 838e2af4fde3f180abdd0e4755be078be7e132a1
+change-id: 20261129-gpio-sysfs-unexport-leak-4ebc3b9a7179
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
