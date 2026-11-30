@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045896;
-	b=mqm10VflbXyeKbjCXBmOeeFvmOR8+j8KBxfx2NlvUoJScbJG8PadCElCYtXoimfWAX8+
-	 esDan+Rj2VUMhKVA9tNoYCEiRSuw46R3A7pLH8kRovIWhhe2DuCEaEk86YfcMfkOPLjCe
-	 pS4+vo2E/n8slsAjUcoVpqFflR3okp+Drr7bQowDZ39TpPshAV7m2igSL+JzYTEy0NHKv
-	 0e6LcUrOnLtq6xDsGJePBtXncdS33iEx7CnVRziqOBIFojmUMv2/ICETA4ACgz1rfAi5b
-	 KYR97DBoYAVzEKxePJpQbc+M0GWM1g+MPXPXFZqGs69KKiO9w0wEziLt0HvlD07Xzhw==
+	t=1796045912;
+	b=bOQMvSNtcl8zZHCAyT1sKqdm10pdA0Pg12OyCeF5JJSAZSgJlpw6klgfOISDIyr+nkKo
+	 SYrnUYejVKOOqmjoO6aLjNIY1yQnG/9UTU0RneCEkT8Q9oZm2mPLVoc3TwfRnZkmlvrxy
+	 mTFUGoW5z1HZEm0O4iwWKXkT/hD2qZJIsVtqEEz8vP5TDVe2vEZ4yGmAqbrLvK2AMNZqf
+	 AySj+564uzKvfV7fKcDcTm4zfd+odRDzgCnTN5/mN1NFoOhsvW3xQa04ktWIGpfvAyOZg
+	 dBNeEBFl3EH5D8BbAmDhBcMxEStog3XAzGYZ7ju3HIAXe3BeAJkcLQepYspYwNoL1xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045896;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=IDJNjyreawOb/QOVewntdUhcnFO2qIPvt9ll/bleZis=;
-	b=bB0rlj9WbV5M6mD6yzf8xamf/sdRJn9R6BRQw/++sNm8xjm3THhMhJgk15UgmhHtxlHN
-	 /t79Z2ectM52uQdsBvEHfcYEk2puPTwyedkG5oDHQ5sOTuXs3E8bdEyclP2s3zXUejUFx
-	 EyuVi5Fc9X2feBHya1vdok6+gdRTSlT73i7Uzj9Po09KNykx/8tCOx6LEnYYDqzwfObgO
-	 cCEtaEtnuejEmvjYTmzXJglCnG8DQxDfiZ8QPxKHRQAXKxjnZQELhvKTdWbrXpqxo49TY
-	 a6aACPLuKjbPqGUtMaN8JLE29V1qwjMlTfa9fjYWhJlsMccWRDyOL4Qhmqtc4Fo9i5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045912;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Cu6L036C4GeOK5Qri1TbEPnIbRYShU/Wk7xAnoCLxSE=;
+	b=3ydr66nROhlnCL9Guc/C+1pe9ch7F33hjKaMASzWxKbnBC1vwTal/Cls1b5oT5sdQFuh
+	 sceH0wjivOcB7JX8luHZMGw34QUKTD3TLZOpCntvzEOLKQl/XIL3XL61OqRnwriFluHTq
+	 lGsonZ62zYHbTj/DDXIieurbdMWabo9PVk0sgcXdzODYzNtINJjtrIehCryE/2eWd1x0R
+	 HpGDRvevNmYYMBItVqumJCf1XOrkt3OhC07Hhy1tVzt3a5eKB/STvfZw2JpwkxZi6iQgk
+	 R0j0wsPJAOVpAJGsU7GR79XLp61lx8ulufDcU3xiw316XtbqqC5kgFMoW5gQTjQ0OEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UbsDeOeJ;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="DA3nXjo/";
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D475A606A327;
-	Mon, 30 Nov 2026 13:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D475A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B304606A31C;
+	Mon, 30 Nov 2026 13:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B304606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UbsDeOeJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ID
-	JNjyreawOb/QOVewntdUhcnFO2qIPvt9ll/bleZis=; b=UbsDeOeJSRMGXrfbML
-	xYprmfLLU5ITeksVGAzhHcn6/P+t9xtvc6Q1TXAL2a+3+3pEGJR+jnKxTi8v38/Z
-	JeUSMUHCuhyx+AEBR0X204KG/5BqdRX/NmFKHW//rOR34C5oTo8tl2qXIzrafNkx
-	SZIOk2EhgqojITvlmWWoOxInQ=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wC3E2wffA1rYssoLg--.19777S2;
-	Mon, 30 Nov 2026 21:37:36 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: kwliu@nuvoton.com
-Cc: kflin@nuvoton.com,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
-	openbmc@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] media: nuvoton: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:37:33 +0800
-Message-ID: <20261130133733.86797-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=DA3nXjo/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Cu6L036C4GeOK5Qri1TbEPnIbRYShU/Wk7xAnoCLxSE=; b=DA3nXjo/9igx1JXydxJCOYl909
+	veybckTMM0oTXRCdLtyC6CuPC74QQZvJ055Gz4JNB5lsQOLT0uRzi52o4MJ0U/xZTXhafLs++CUqM
+	AAvHTFHAihxtg+rOF1Z6RYdJ3DHDaS7lV9LfeI6vODnCW35JWTyYDNp4INQ+q6wp+X1ezod5R4AyI
+	7FoibbgTjKT+prb3U11pmjhQgtRllMN6AqKgWrf4JD7BPsa3T7i7kg+og3OBAVgX7oVjyvuidM9hS
+	Y8mwz+M4VV6wAWZyKsI8RysCTJtJlCdslb/OilFgxIKFXWBkKiJdSDh7p1tx45t1apFqWcqQmVJoV
+	uC5iaVKA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY1aK-0000000EPeb-0PdZ;
+	Mon, 30 Nov 2026 13:38:24 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id E2D733011E4; Mon, 30 Nov 2026 14:38:22 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:38:22 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Tejun Heo <tj@kernel.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>, bsegall@google.com,
+	cgroups@vger.kernel.org, dietmar.eggemann@arm.com,
+	hannes@cmpxchg.org, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, mgorman@suse.de, mingo@redhat.com,
+	mkoutny@suse.com, rostedt@goodmis.org, vincent.guittot@linaro.org,
+	vschneid@redhat.com, yuri.andriaccio@santannapisa.it
+Subject: Re: [RFC PATCH v7 00/29] Hierarchical Constant Bandwidth Server
+Message-ID: <20261130133822.GE2668564@noisy.programming.kicks-ass.net>
+References: <471bf8d446becabfca00041fb2a78067@kernel.org>
+ <20261120120659.2e902463@linux.fritz.box>
+ <6fef47e08a37079c08806b3c57994778@kernel.org>
+ <20261120212418.10221f2e@linux.fritz.box>
+ <06f4c157677f99fc5386dba4c9d68cd2@kernel.org>
+ <20261123084345.4e24e3ca@luca64>
+ <awQTy09VbrDn9RpA@jlelli-thinkpadt14gen4.remote.csb>
+ <20261127114828.GS49833@noisy.programming.kicks-ass.net>
+ <awmVSkc4T0AuFntw@jlelli-thinkpadt14gen4.remote.csb>
+ <4f3afbc84c522f9477d62a35ad01d5a5@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,44 +81,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3E2wffA1rYssoLg--.19777S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFy5ZFy8tr1xCF4fuF1fXrb_yoW8JFyDpF
-	W5Ka4xAFyxGa1jya1UJa4xuFW5Aws3XrW7Wr129w409as3AFW293yjyay5t34DArnrJa4a
-	g3sY93WfAF4YvFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRmZX5UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QBFDmsNfCDIkQAA3F
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4f3afbc84c522f9477d62a35ad01d5a5@kernel.org>
 
-The NPCM video driver creates MMIO regmaps for both its VCD and ECE
-register blocks, but VIDEO_NPCM_VCD_ECE does not select REGMAP_MMIO.
-The driver can therefore be enabled without the required backend and
-fail to build.
+On Fri, Nov 27, 2026 at 09:22:27PM -1000, Tejun Heo wrote:
+> Hello, Juri.
+> 
+> On Fri, Nov 27, 2026 at 03:35:54PM +0100, Juri Lelli wrote:
+> ...
+> > Either the entry's bandwidth
+> > stays claimed while its CPU is unreachable, so cpuset changes never
+> > fail but that bandwidth sits unused, or it's released and claimed again
+> > when the CPU becomes reachable, which means growing a cpuset can fail
+> > because of the cpu controller. Tejun, Peter, does either work for both
+> > of you?
+> 
+> My preference is the former. I'd like to avoid intertwining the two
+> controllers as much as possible, so an entry would keep its bandwidth
+> claimed whatever cpuset says and a cpuset change wouldn't fail because
+> of cpu.rt.max.
 
-Select REGMAP_MMIO to provide the backend for both initialization
-paths.
+I don't see how we can avoid failing extending the cpumask. At all times
+the bandwidth allocated must be less or equal to 1.
 
-The issue was found by our static-analysis tool and manually reviewed.
+If we have 4 CPUs, and 2 disjoint cpusets: A, B; then both A and B can
+claim up to full bandwidth for each of their CPUs. The moment we want to
+extend the cpumask of either group to overlap with the other, we must
+guarantee the bandwidth allocation remains valid.
 
-Fixes: 46c15a4ff1f4 ("media: nuvoton: Add driver for NPCM video capture and encoding engine")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+Example; let A have cpus 0,1 and B 2,3. Have them all have 0.8 bandwidth
+for all CPUs. Then if we try and extend A to include CPU 2, that CPU
+would end up with 1.6, which is not valid and must therefore be
+rejected.
 
- drivers/media/platform/nuvoton/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/media/platform/nuvoton/Kconfig b/drivers/media/platform/nuvoton/Kconfig
-index 40b36d1..490e9d5 100644
---- a/drivers/media/platform/nuvoton/Kconfig
-+++ b/drivers/media/platform/nuvoton/Kconfig
-@@ -7,6 +7,7 @@ config VIDEO_NPCM_VCD_ECE
- 	depends on V4L_PLATFORM_DRIVERS && VIDEO_DEV
- 	depends on ARCH_NPCM || COMPILE_TEST
- 	select VIDEOBUF2_DMA_CONTIG
-+	select REGMAP_MMIO
- 	help
- 	  Support for the Video Capture/Differentiation Engine (VCD) and
- 	  Encoding Compression Engine (ECE) present on Nuvoton NPCM SoCs.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+It is very simple, extending the cpumask adds bandwidth demand (the new
+CPU(s) will need start their server for this cgroup), if this bandwidth
+is not available, it cannot happen.
 
