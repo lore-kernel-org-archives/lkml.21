@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062303;
-	b=mA9g4P03UyB/5DvxrSzdseizqIxTOzeRWC6hTgplr8ksJM8YozhJEmj9RKXquqRbSlFQ
-	 gyB3cInO9vjt7KtrSXcicBxow0xlINt5RW2CLERYtAVh5sxJFsT1Cs0bh5smNljXHuUax
-	 Hxw44xs1gRjj3dmJRsnu1Q7VQX0p5BQHtY+k9W0eN3EzFA77YtfB6zY9uGLPLUOEm3LYw
-	 EN9Ze61erQvMZ0mWJhSBX9pV4Hq320BEwiAsQghhUG35WvD0tV7ypQdiW7SLp8CGSzy+2
-	 SqsiS3rHzRcqw07RxsvoQrCPENXjJBCjc1xGvO9r7M9NI54vPRRF8QVpyNqm0oDhAXQ==
+	t=1796062317;
+	b=4kIV6UrjETSEVFU2FVpLhqn6vQD+uE3IzxbQA+wjAZmvb0dAdXbKHAp1IVprAJ2/eimT
+	 dRT3S5k60tomemn7Kl76klF91Sa2sfsqc21zgVquUYiTjz5cVq5Eqbgb9cSM70pmGhR2X
+	 CCSCrXyrqFixAYR7SS2hlGDsQpfh9BzyPOef35GLt7MM+7h39wM3e10+IjgbfoBEgXHT8
+	 rx0rdhBmzDAliLB689+aqz2NwTGmn2iuMRm1nvYXPgP4dma1un81oqpKqlHxIh8VsQtCj
+	 b4vy10kfWoMjndhWeh7XWYbxLBVrlb11JjDtR7QWIM8YdrAs+pwGzQF1Zks1M/h1tSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062303;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=cX0cK3QDdNbjukTAAoGnZ252cv88j4T0zP9IQcz950s=;
-	b=qX8Frbl0IDnHXcvGwy/Koow2cm3umeJ1HC7xuHSZdppV4ROB+4AkgI2JIeJfZ7YgvoAl
-	 erSBOXjaAlwzdg3r8i41U5vmxo8Ez7ks3W4S9sVVqNG535gg7QDAJSyY/fVQbrYVveBFD
-	 eyBK4HkJ6Zst/3xzbheylZDjZ1uSSGH1WdOO4+dUPNrhLd9ME2lWyl67K6RT9rw76SInB
-	 LG4b+uHkxW2G9yMfHARd0Di8P1aQOkn44g9YxoKMNNHvchbBrfSpnz9Hr8Dlw5AQI8VYP
-	 7aR5aDfHmXTF/vcIOohniaxDTGYuC/UatXGHtWibnr5kHkF1KP/2Xwdu7hUJYGcykUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062317;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=+pHzR3MefIVKBIgxqoM+mh2p6DAHd8neZqlhujpYY7Q=;
+	b=MqUtdx3/D4YU/vP2ymQ/xfXgK8MczhOtbhEFNxLaaArIDtqKfCQPR7TViXdi186s1V0G
+	 dPbvRTG+AI8rsbHEanwP4hno8rZyehdDkoBJGMgIJfAvRGDMXJen3uKHsiAQeJfWXiN9I
+	 5xTkgR/NFqIe7wrp+qnPzmh4FxrHvjAFDcIWJE4VD9DmmVWivCmZYetT976IjRme9VpWA
+	 f6K7k5rCRcAPzvccIWbvVpAfrbr/fmazKtMeN4B3UpjqrTIhIoikWBIncH8jVlMraVbrt
+	 oBmrgwi7ZIIqj/0Rk8VCzaFEzTiSfdD9XBp3vEbplJLefOXQyZQO+iNX6YlHfEZK5yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qndhL2Af;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAF4606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:11:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAF4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86320da67fdso11910630a34.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:11:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062302; x=1796667102;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cX0cK3QDdNbjukTAAoGnZ252cv88j4T0zP9IQcz950s=;
-        b=ofMLZ4J5lHNHhNxmG6igTatEzN/PdSkl0eROFHkTfayIoW189JGw3rVO+gEolEv4ax
-         Uhjp25XAwpK1O9x7TlAxUty2KGhfdfXkRDRftlLQ/lE4wLKMahZlI1AXJt0gWBofqemm
-         eBuckHcF4Pn03T6LBr5Xysos53siII+H6yNPwaxoVMor6u/ICZOjnKD8RJ+gKHiCuxWz
-         08S1Ao791oIyZV04KvvsWIlS0eB8C+lMY5x0HCjyQEFRjCHAbAkB+Urc3VfPzq8oRY/N
-         3sEqfFHQZTk/PclqV+MXXS1/MXkSDDPd4XpTTdXxECpS7r7VyDCEt1qmfTNAcZFd0pNg
-         HWrQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2kgeSNMFdyx4iyZxR/GNB2WbkimtgxSTkrDeHS/ELjBvL0hfFiB6oIKt0n2vyE6seHMMDw+GmWUVxU4M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2Q+HTRs2bvsDx5uDfIupB4oErzto/fJLqn5OYdhIFWpywNIf/
-	b7LezxF0kobCeJ/+j0+0CCDT8GoxVgsHddWZ649NECklKQZlE0epeMeIztCZThf9gW12xQjl0h4
-	BIfKb/MTB2aMxyD2wPMnIKcIe+2Tgi7VHPv0jgcz6W06svfPpYFvqu38Y0e8=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EBF606A320;
+	Mon, 30 Nov 2026 18:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2EBF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qndhL2Af
+Received: from omf13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1453CA0BDA;
+	Mon, 30 Nov 2026 18:11:55 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf13.hostedemail.com (Postfix) with ESMTPA id 0F5A420011;
+	Mon, 30 Nov 2026 18:11:52 +0000 (UTC)
+Date: Mon, 30 Nov 2026 13:11:51 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ live-patching@vger.kernel.org, mhiramat@kernel.org, mark.rutland@arm.com,
+ kernel-team@meta.com
+Subject: Re: [PATCH v2 07/16] tracepoint: Mark __do_trace_##name() notrace
+Message-ID: <20261130131151.1f2bbae6@gandalf.local.home>
+In-Reply-To: <20261130131001.4ad016a9@gandalf.local.home>
+References: <20261023011049.1164625-1-song@kernel.org>
+	<20261023011049.1164625-8-song@kernel.org>
+	<20261023093256.20d3e300@gandalf.local.home>
+	<CAPhsuW78w86tV3gwRWQMOdWUK7Rcc8dSsp==XypKdB5BMP6QiQ@mail.gmail.com>
+	<20261028210844.105c431f@fedora>
+	<CAPhsuW54Tco1Y_khWHeomq_ZTxvDoHFuX77w9cqojuXCrhGKWg@mail.gmail.com>
+	<20261029134721.66bb584c@gandalf.local.home>
+	<CAPhsuW5t2OqERqVm5LDCGDjae17LNpijqRgB3mbi8Mmv41P2RQ@mail.gmail.com>
+	<20261116103450.4575d61b@gandalf.local.home>
+	<CAPhsuW6p79QFdHUg6RBprTbOVPuhFmd9mNrQqFBJuadMX-bKzQ@mail.gmail.com>
+	<20261130131001.4ad016a9@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +70,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:199b:b0:4f9:bc36:fc5d with SMTP id
- 5614622812f47-57a0ab2f5eemr39891828b6e.35.1796062302017; Mon, 30 Nov 2026
- 10:11:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:11:41 -0800
-In-Reply-To: <20261130180937.506544-1-deaner92@yahoo.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0dbc5d.8ccee5ca.1045fd.02ef.GAE@google.com>
-Subject: Re: [syzbot] [bluetooth?] WARNING in hci_conn_timeout (2)
-From: syzbot <syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com>
-To: deaner92@yahoo.com
-Cc: deaner92@yahoo.com, syzkaller-bugs@googlegroups.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 0F5A420011
+X-Stat-Signature: t77tnenn1erctsx7j6m3f5bn48oxp4gr
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19SL5f3/ZrRqSgXcnDsJVc69SEOdLzBRsw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=+pHzR3MefIVKBIgxqoM+mh2p6DAHd8neZqlhujpYY7Q=; b=qndhL2AfpyETi44HpyRBwRMOrm9nD8bYLHCnAF36YnWAd6+3aoexyMENXmSAh8cAFmPbJBojN2fINg4aEZjCVzCbJ1LhpwAE5Y++KJi4gGrzR29nmj7Jf3b+9nV5+kAypnbL/sKDRdIVTo4judP6ApZCr4BQkV9oFOnnxaN3lz4=
+X-HE-Tag: 1796062312-536820
+X-HE-Meta: U2FsdGVkX18tx5N+AGOVPFpGBl5UAqcn37LFRLDAo3lWsqlN5BkkpFTzirWmoIMgbduGQ232d3l2Mqe9Kc90NShPgzzL72PsDVnJor+ZXHfPkG1qoSYfmx9hLiwOP+K2s8JyZMFKyRa438dtwuQ4fgpW/J9B8h63dGpzE+hA8qB7II4pD+DzX/8BCa2QdgMwQRsk+FpUCXVFAEsrOlJ+AX6x7KooYqNgns1GyAkfUNaR0SIHKM3KViyiCgpoyfjljQ3Jv8JY4svdNyWY9ygy/G1NFtzrW3M5St4LyjQqAd/eDF2XSfOzSiCQ9RPp6IxIqZ0r5BUubvIOFNtwjWdfEWZkj0VyLo03At0J8pZMd69L2V9j1AMrf+FQD+THZqmdAAp+qAEJQPVx85Ls0GXjJg==
 
-> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git master
+On Mon, 30 Nov 2026 13:10:01 -0500
+Steven Rostedt <rostedt@goodmis.org> wrote:
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+> Ah, I never updated Patchwork to delegate these patches to me and was still
+> thinking they were going through the BPF tree.
+> 
+> I'll pull them into a separate branch and start testing them.
 
->
-> diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-> index 419a7e6..11ea358 100644
-> --- a/net/bluetooth/hci_event.c
-> +++ b/net/bluetooth/hci_event.c
-> @@ -3682,6 +3682,17 @@ static void hci_auth_complete_evt(struct hci_dev *hdev, void *data,
->  	if (!conn)
->  		goto unlock;
->  
-> +	/* Authentication Complete is only defined for BR/EDR links. An LE
-> +	 * link in BT_CONFIG has not taken the reference that the BT_CONFIG
-> +	 * branch below drops, so letting a misbehaving controller report it
-> +	 * for an LE handle makes conn->refcnt go negative.
-> +	 */
-> +	if (conn->type != ACL_LINK) {
-> +		bt_dev_err_ratelimited(hdev, "Ignoring Authentication Complete for non-ACL handle 0x%4.4x",
-> +				       __le16_to_cpu(ev->handle));
-> +		goto unlock;
-> +	}
-> +
->  	if (!ev->status) {
->  		clear_bit(HCI_CONN_AUTH_FAILURE, conn->flags);
->  		set_bit(HCI_CONN_AUTH, conn->flags);
+They no longer apply to mainline. Can you send another version and rebase
+on either rc4 or rc5?
+
+Thanks,
+
+-- Steve
