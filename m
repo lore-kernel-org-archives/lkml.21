@@ -1,73 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075305;
-	b=2UkTtJHE1mzswMSqeJzykiFbuiplEcOlBILjh5vynW/AgwuzdL8hKgpN9vIQdHe3cNL7
-	 ibGYUwt0pK2/9XFlMXwCq9d5T0CHMtKfuuyhaXlcXAVTNSrrQRInJ3dtZBNyEJakHfGFF
-	 w8TPzrXN67j/fyjiudWUMKbLnuKSHA8HAIhoTNAkK2XeHxucYczL4NN41JjnDWNERgtsa
-	 Ce3toCxXxdjuuAG3NkRUwceijcRs6x9S+W51O6cfCDbADta1c80/+wFaPNPeZj9IvNj6m
-	 oMH1PpXFnudcZv13PC8Dt64O/FDvGry0GR47UKgSBS/O/RSnC0Y8/KNQTTHOtqucIsw==
+	t=1796075394;
+	b=jUF+RNL9ZAHHxjVtu9lw7QSQOMxQXUIi257Yd2zT/h+MX8oX3ez4A40Yug9hPlUmZ/rT
+	 1BzbYk6vMku/meTfkvD+86I4BS+afWlr5J4vcP/kVVT5mevhOwjCgIAAAN3gcAtN2WfXo
+	 zSdHAH4CILnZGbF6xX2HcKDo2/Czty2pyFx8uMUCJVbTThUyie5Chuvp94XiCLiJAdflC
+	 jkHQCmw3y3GQpGOJMdOdg/0Wi9rl2HSIRZINynTKd6MLXAQ3V37kuBVKCCVMOm48tnavr
+	 S3HT7Qbf8Wd7Gh7JcRYdlORkGzDXps7uZkHyUI1sutwZWfXLc9mN+HNBYQ5fnusnzGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075305;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=iUCpB5JmOy3d6GxjVwA/c9q94zrg6y1GnZGX2I0UX3s=;
-	b=FjiGcs0K7/Xot0quCcGFz5Um5WU7F+VvurDaxv9XhrKyJ3YGEP1mgX8ArgNDF9XozV/j
-	 sgTJH6qB/5qJ/em9OCV0icPLiALQ7301KJIbP7GewsvHUqxDxcJIy4SBYB1S+L9vT2Q81
-	 OKQqMd4YAd+Qbfklv4OCnQiwgIzMuxgIlH5qqnv+RRSzLLsxx2TdZP5oRIxze36PxTAI2
-	 ncSpPgKAJzPoR6vrAwV9155OuE0bhtsgp+R0vC+16Wwk5JOkgogc3a3Rjvx2isw7eysgO
-	 1KFLKSdiKZ7VwMX8L1QQ4DfMjugxwwfk4qZ6WVZpCcOHX5EhjSBs8cvCL71ElN1NrgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075394;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pg1osQ1RPVWXTIYL5ndaDRegII/Qi3uok3GKh2+zXgo=;
+	b=EHXxQxt7lPbMDnC2mxlaZlgFMqRfSRMn/SjRHxQFcI73KGguXADXq/EESxfNgmCPko2O
+	 nB79R5xqpNMuQn7sPL4Jnt/g7DPKVmb6wWKFwT18OQVinWGIQfyPq18Bf5oy7KpveEei8
+	 EBVNGiQo3Y0D22fkZZejt7+2+G1wzgmocqW+gdYDogawUJaW/tcM4VQhsrrSuFLeRLoqj
+	 TXhDUFluT8VFM85mtl7Iiph+hhkHogqsJwyCgZG0OE5PIOh7qvnc0Vh3nneRQtah0ignd
+	 bksdbYQicAC+YcvnL7ngG9N3G2ob1stNOuMmUosfZk95qXjL8nhIux8kS/Wla8qDQEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTnQlBow;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EicqLrKE;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7A0606A331
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B25606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B25606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTnQlBow
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01EE31F00899;
-	Mon, 30 Nov 2026 21:48:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075305;
-	bh=iUCpB5JmOy3d6GxjVwA/c9q94zrg6y1GnZGX2I0UX3s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=GTnQlBow/tzQkToDDp1cAKEF/8ievCyjFMktp+kL9s0LAElxsYZpDms/Ij/cvg4QX
-	 ZL4kXaCLYT3HqbVxJeyYKnFrJrcjbtctmGbNoH4uODVTD6jsemwhXpiCLUIf0Kojrl
-	 8D3Jgm4SQl6jNMuMAmdO0Yq/BBMc8XvgwzzTf3JguJrlTYDHPNaz4vytrLXdeeDoDx
-	 uynvF1LR39+o37mDtjFULGWZrBokkJAxfmbWPbvbNJ+Iy4YQY8rgqPfKYpL7eJS2ZA
-	 BJPVAHP/9aaorgh8tQSxZaINtevaL16/++hR41pXRM8SliTbWaVUwna17cWZfSoYPY
-	 hb3RPhcqcRhLg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 346B11980047;
-	Mon, 30 Nov 2026 16:48:22 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 16:48:22 -0500
-X-ME-Sender: <xms:I-8Na7REpW6MJrKc3lDIH0TFKphjjm5ZNrQIUzfng9KXXMncTrfpdA>
-    <xme:I-8Na3nMluGHtKKQvV09VxPo8pWAtaoMl5PRsoCaLM4Nac9LUS41WjP08oSzhRnvn
-    Ml2NjDukNOsKl9ycjsWMsJb5vqxzm90vKgD7IRFjRdVY024rfFIdrE->
-X-ME-Proxy-Cause: dmFkZTEaqBb/5j+fiucv4EghdJinb+rt3ytnT74tYxCh0qqY0Ohsfq2pL0kbBUz1fDp1A2
-    zHsUzyYwWg8CTqiR8Bo25RGF3ALzHpPkT+RnuOipj4oEaPAP2h1ldvPxDUE4b6swDE3BXn
-    aZ6PNx4dqFNUsAuosF1uvkEn0Ru7ku791YpoqgkiUti9TFm1GrOXAYZ5FZrdoRWSsFIPKE
-    Pyj7UODDUL+/VNZFtOT8iLbszwj70p9j8MI/Xx93Um3NFpZj2QzM9tVNmPMVlyu1Zbp+96
-    ElPpi1y0K6LXoo9j3OE9tZp96h/ShQ9mnazSn/GT++IgJqS1uc8zI97TREJrndYpMCHeCM
-    wi2zbGMPOlNJJjfTZGwmjUMKIhtpHcaUlHD2qjNTnf6jRaWb3RFoX7t2LdWL+F9HwpEIl6
-    +sw5ZmYx5hD6fKA1B4ql2p039IpUKh/rZEYC/Oyxwun9yUliERJ58j8xsSlv705iwjqqVX
-    hM6K8LHrp/BEwNbLXgQ5+bvOffqKyRLvwNNKI+gEENfsXQFSgx9t7/hj6ojmLb3irVDL4X
-    aQq2jKxrwZ2nhjkn3E1wID2/iPSiqPv3CQciv/ijpHjnDOAHWV767hsh+fjRu49Ha07ojR
-    DNNHtjRPmxxGKaoQHdaRMjDiFxdr0zHSHlunk1QeI+zApKb7aZpIa7krTvDA
-X-ME-Proxy: <xmx:Ju8Na80JFSkgmdMX1zhV5tmmtTK4HBZbQUSmLjOE98HW8sgdnmUU6w>
-    <xmx:Ju8NawemJQU26JiW7eIJ4ielJgftEQJ8fLSsOy3G44xa3XpdWEJ-Vg>
-    <xmx:Ju8Na9Y4pfS5QrIkUXzt2nLFmjJrkMEQa90BPB4IVBPXuwqrD7BegQ>
-    <xmx:Ju8Na1X16dDLVknWjSOhOYkXkO_Np1wtIPueTMFL08YC308dKTpNtw>
-    <xmx:Ju8NawTZEOXN-pK9FF80BBDIs6nEjL0WmeB8FSkNN4lZ45kSkwg2fjIG>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CB25432A0099; Mon, 30 Nov 2026 16:48:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EicqLrKE
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f2f2edb19so911784985a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:49:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796075392; x=1796680192; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pg1osQ1RPVWXTIYL5ndaDRegII/Qi3uok3GKh2+zXgo=;
+        b=EicqLrKEaLv0WmKjSgzepiEWGTsAebS0Uk/ZuNiim9AeQXj7Afj2Oh8LJubsoP+Cdg
+         jF+zZQkD6TbGDvRS//9VhTS7KSTyJ2GvSZv2iY5uE3bOFGHgVgd/bHa339u3cotkhxLq
+         /GZfj8qorMnw0NlQshfum6km3E0C0TX2aJJmvjwCusJQaE8wfL/nfif9u3uIUzPQvDo2
+         GtR7gkeJSwo1PIRjJ0dlbX1XshLg7g6/LMWjkRXLG+BQfQoifm2yMic6vJpkcfPzE9Bh
+         cOrkYAtvzOAPbIKH748i62xfbCxaXQb3fdHaU6vnsmkCJlEynbRpfXBEuRa62Av8jV//
+         eltw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075392; x=1796680192;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pg1osQ1RPVWXTIYL5ndaDRegII/Qi3uok3GKh2+zXgo=;
+        b=1sq5kg4mchGC0oko3ZayyIiGuHg7oc7m2QpAOFRkeJ439gj1anGIbe+az0x2X//EZB
+         qEa5S8cKA1RwIijLeNxfMdMCrORKcHmPTjcVT0Q5vZ80MdAedSeHE2wOukREP98Y5IEW
+         gMbyEFesBQRBQidXlWO/DiM1MnioqoRxPOn67Kin2LC7KaCkDv3jfBwnZryX6NUVWH1X
+         LuOeR1odNRSJyKjHQfvgpzw6z3056DyFfFvRZXt/qN3M0Cwx2m9A0qLyQ1rYCYZ1dgNJ
+         xns2WQIGXbNlFae690hLmETgSfoaq0VecbDLAXDsbXfMpb9UaxPdEienbCvTByOzg0cE
+         9ZBA==
+X-Forwarded-Encrypted: i=1; AL+hErEfGtzEwPFS9xgb1ynAs1hc8jnbwzQzZc03YuLkY3B53on7aU/TElrWcCbreNLyoWgemYdtmmrT+kL+flk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z97+XQKe/FJHui41a+f+Ps4IavIyr+D/dIAiWPpUpNIe5PsN/0S
+	aWRDv6wgmWIubsuSl9nve+2Gx4tsgU1qh7GjRInvaq6Gpalbscv8soin
+X-Gm-Gg: AZFdTZdl5H32hyZlDQjywD1fI0oUxRAY7tysGujlYxr05xITTMmvIpDIjlRYue02Ef/
+	Z6i0TYrPLQ3Kp+st669N0uPkOQ+O5h/lPehu+sQcm6pkC0KiFT6LHsg6bU5R1Rj23QYqW7m2NbQ
+	2R88MBSpHKtTZ+BL5hMkuHqjo+sQ04QwEohXN2z4dhQPmoynL+/T36mSqH/Xo8fbQdPLJJRbY4e
+	mqBRIrtnopARZPh4yaa65te5k/vZfU8ncjSq1erpaEth/VjhMhL4pm6lN1VGxiIxorX7q112Jqd
+	Xi2OS2yEdgvvNxKQBVSheqIP8Q4WIY0yfe0lhOe5VP1LUUkBaoxsYr5hycyLF6EaUDIgyRrd1R3
+	zckMyvFDf2rTYvV3jKoAU1JyqC3Pssb62Elr7eiu31cIWVQo0UdsgWvulBlLS6995A9vdwpVCg2
+	liXxzgxyoegSPKXK/ixYfShEzeofkxZQqdHHu/EjF/D5NFp7VNnm7Zi0zbyOdio+0wFSlom4PHI
+	hCt6/rsdEuO3bmxNr54jM+FSBVVOIsNt6kXA8jHSZQDzWUzbUIaDyiyjBVZqzS+L6BGNlT0pfPT
+	5wdINVnfZFcCR9/w/atzrmJuRNpD1LP3jy8F5gA436Mq/toaqVnaOK3j
+X-Received: by 2002:a05:620a:4625:b0:93e:c12c:43fa with SMTP id af79cd13be357-949bab78b0bmr6277510085a.71.1796075391168;
+        Mon, 30 Nov 2026 13:49:51 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm2650032185a.36.2026.11.30.13.49.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 13:49:50 -0800 (PST)
+Message-ID: <cfce362a-174d-4b5f-81e8-2106dd4fa97a@gmail.com>
+Date: Mon, 30 Nov 2026 13:49:47 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,115 +92,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ALll4xLUewT-
-Date: Mon, 30 Nov 2026 22:47:34 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: TriplEight <pisarevden@gmail.com>
-Cc: "Lee Jones" <lee@kernel.org>, "Mark Brown" <broonie@kernel.org>,
- "Shengjiu Wang" <shengjiu.wang@gmail.com>,
- "Shengjiu Wang" <shengjiu.wang@nxp.com>,
- "Hans Verkuil" <hverkuil+cisco@kernel.org>,
- "Linus Walleij" <linusw@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, mfd@lists.linux.dev,
- linux-media@vger.kernel.org, linux-sound@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Message-Id: <5b779bb2-cfcc-4fad-a06a-576012bfd7e9@app.fastmail.com>
-In-Reply-To: <20261130132847.2982114-1-pisarevden@gmail.com>
-References: <20260909132153.1596191-4-arnd@kernel.org>
- <20261130132847.2982114-1-pisarevden@gmail.com>
-Subject: Re: [PATCH 03/14] mfd: remove unused si476x driver
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5.10 000/264] 5.10.276-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261127052100.671985356@linuxfoundation.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <20261127052100.671985356@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026, at 14:28, TriplEight wrote:
-> From: Denis Pisarev<pisarevden@gmail.com>
->
-> On Wed, Sep 09, 2026 at 03:21:40PM +0200, Arnd Bergmann wrote:
->> The si476x driver was added in linux-3.9 without devicetree
->> support, and has always failed the probe function in the
->> absence of a si476x_platform_data definition.
->
-> I tried to disprove this and could not for mainline, but I found an
-> out-of-tree user that I think should be on Cc before this goes in.
->
-> Mainline: on mfd/for-mfd-next (5a9a62afea20) si476x_core_probe()
-> still returns -EINVAL when dev_get_platdata() is NULL. There is no
-> of_match_table or fwnode parsing. A DT node with compatible "si4761"
-> would still bind through the i2c_device_id fallback, but probe then
-> fails on the missing platform data. No board file, .dts or defconfig
-> in the tree instantiates the device.
->
-> Out of tree: NXP's BSP kernel still ships it on the i.MX6 SABRE Auto
-> board, in both lf-6.12.y and lf-6.18.y of github.com/nxp-imx/linux-imx:
->
->   - drivers/mfd/si476x-i2c.c is patched to log "Using default platform
->     data." and fill in defaults instead of returning -EINVAL, and to
->     set of_compatible = "si476x-codec" on the codec cell;
->   - imx6qdl-sabreauto.dtsi has si4763@63 (compatible = "si4761") with
->     a si476x-codec child, and a sound-fm node using
->     "fsl,imx-audio-si476x";
->   - imx_v7_defconfig has CONFIG_MFD_SI476X_CORE=y and
->     CONFIG_RADIO_SI476X=y.
+On 11/26/26 21:25, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 5.10.276 release.
+> There are 264 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 29 Nov 2026 05:20:35 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v5.x/stable-review/patch-5.10.276-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-5.10.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-Thanks for taking a closer look at this!
+On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels build tested on 
+BMIPS_GENERIC:
 
-I suspect that the patches to use this driver have been forward-ported
-for many years without actually being tested.
-
-The oldest branch I could find in the imx git tree that references
-this driver is imx_3.10.53_1.1.0_ga_caf and it has the exact same bug
-of requiring but failing to define the platform data.
-
-Obviously if someone is actually using this driver, we can fix it
-using whatever patches they have, but it does seem quite unlikely.
-
-> The fsl-asoc-card support that this patch removes was added for that
-> board (77f1ff751037, "The si476x codec is used for FM radio function
-> on i.MX6 auto board"). Shengjiu, does NXP still need FM radio on SABRE
-> Auto, and would you upstream the DT support? If not, I see no
-> technical reason to keep the driver in mainline, and NXP would carry
-> it downstream.
->
-> Two small things for the next revision:
->
->   - Documentation/.renames.txt still has
->     "media/v4l-drivers/si476x admin-guide/media/si476x". With the .rst
->     gone, tools/docs/gen-redirects.py warns "target does not exist" on
->     every docs build. a3fb9a5bf660 (smc91c92 removal) deleted its line
->     in the same commit.
-
-ok, fixed
-
->   - fsl,imx-audio-si476x remains in
->     Documentation/devicetree/bindings/sound/fsl-asoc-card.yaml (the
->     sashiko report). No in-tree .dts uses it, but the NXP BSP does.
->     Do you want to drop it in this patch or in a follow-up, depending
->     on the answer above?
-
-Not sure, I tend to leave those untouched normally but I suspect this
-also trips up scripts that check for removed users of bindings.
-
-> The patch no longer applies to for-mfd-next because of f06fa446a04c
-> ("mfd: si476x-i2c: Cancel RDS drainer work before freeing RDS FIFO")
-> and mainline changes since v7.3-rc2. The only conflicts are
-> modify/delete in radio-si476x.c, si476x-i2c.c, si476x-core.h and
-> sound/soc/codecs/si476x.c, and deleting the files resolves them.
->
-> The driver keeps getting fixes while this is pending, which will also
-> cause cross-tree conflicts:
->
->   - broonie/sound for-7.5 has 7b2c273dbadf ("ASoC: codecs: si476x:
->     Handle hw_params return value"). git merge-tree of the rebased
->     removal with sound/for-7.5 (0dc77105b79d) gives one modify/delete
->     conflict in sound/soc/codecs/si476x.c; fsl-asoc-card.c merges
->     cleanly.
->   - Uwe's "mfd: Use named initializers for arrays of *_device_data" v5
->     and Jiale Yao's "mfd: si476x: queue polling work on freezable
->     workqueue" (no reply yet) both touch si476x-i2c.c.
->   - The docs/zh_CN media translation series (v4) adds "si476x" to its
->     driver todo list.
-
-Those are usually no problem.
-
-      Arnd
+Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
+-- 
+Florian
