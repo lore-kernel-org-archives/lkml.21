@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001954;
-	b=dU4z0ik7JY8pAqzGvaU2hhWNxpZ4I1Pnh+L8yMROc+tt8tDhv5XpP0KZk7ns0Svn8TNz
-	 didQWOfcipKXYrarVBjo6G2fs9RvWWKgCFrpyouaQSW23CmMFMsQh8bQvWjjiWkaFWaXW
-	 QOLXQNRbMihy6uvbpWKuVMI64i2s40Q+0PpPJrssyCxKJW9Jkk1Qpc1anlFUyDbNgPNan
-	 AV5xo/TF0nfC82TjXE6UUN/6OK1prY8Rn172mc8eA7Q+CYNZgcksdWsL76yStBTFJpJSz
-	 k+eyx97R0wIt9zgoEe60Jem+JnOkfvrTZLk+/apmWWiJFDLlKfE5OFRvzMWNvFlnMPw==
+	t=1796001956;
+	b=rBYtfHgm1evDqciHqsfHaVNTbGRKwIf1Xc4VF84lhSNEFzVCwYUQqgoJp7UA+c/sllMc
+	 Buj0OyhMOXWlUotq+e7d/fZjriUJt+zCy8e7OkY/2yuL7ZAkq3Jo53NQYdXJmz7P/Ffh3
+	 akT5c64pcqWdjLYzfewUnMKAK1qXh/L4M2ZA8Z3nK7FS7nKaNcl56y7Q/CcAAd1fdmJhR
+	 8dCXct9MEx8o99Dj6aIZBP/stEKyzTdUFkfP2C3AGbTo2z5ANCK0HLP+T15JwPSW+Ng1C
+	 3FJtaAhLBJts59hqb6VsmhafEr++H2x7iC5g9mNtZhBXTHtUxMRsMXKk3h5LY8a0vBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001956;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3Mk5lgYDGq3CZ5mntCFL58ccV3wMnr9DHoh44Yk/QXc=;
-	b=MXAyg8iYxvCgl4OxRcGoolX6E9fA6Zt1XUfPeJ6cQeqx0RnQvMZWrvlBMvQ/H/o/Qk/E
-	 cZCHbDg20UuKoSAnposQuB9Eb8YKufbvSKaXWwBFmBz2WeajOmyTF3FLxEoQx6VA97Z5u
-	 Dk+sl7nJzF/s72EAr/BaTxKwqyjr5TPqHO7ycUQb81yqNf2/76eM/SVD5D54HS6lHppKM
-	 SyI7vueOIFlP5eGSOON4xlnCNCgreCfYaoPE2xToKyrRdm0zJAO3GL4ovk/PyD1FtxjXi
-	 rIZ6+zdKpMsfuLBbVHuwgMc0DkF4+VoBmYOfP2LDOLP/TOY9bRqCesfojT9Iwtuk5MA==
+	bh=d7oYC3ronuwKE3I44AJd8ReU8uQ1UUHDhKEuu1jF0Nw=;
+	b=CxY2DDNd7paILp+/G35JOAFupK2bq9Wy/CajHKkbMSSi+rgmOBVXvq7EtqhlzFoi54Y5
+	 FZASr6qQR6THwb32IADxXSAUtry9UBH1OkLUZYIL5d9ZO8WOpL3Vji9E41tL4ndNhPVBw
+	 E1HzxrQlpZDIw4mWbGHl3qcUpwwBQ3lCd3GtQHN9jbnviYh7skGjphAcTBMImvWqVE1AY
+	 e0RltguAhX7IUN+aNbFJ6s72I4ljic5TbW2igd2d9Lze2p9rV3JaOffHGUc06DQ/207wJ
+	 y6cs6EBmD3OKnM9Fl+Hc+uab/+1RDNNnKkjSqn0PyMg55t/eUlWLJ78mxKVjRsV+OXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uEEsxL8s;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZeMXalj;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90498606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90498606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13281606A339
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13281606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uEEsxL8s
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb61185057so62572115e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:25:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZeMXalj
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a9be758734so6242624f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:25:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796001952; x=1796606752; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796001954; x=1796606754; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Mk5lgYDGq3CZ5mntCFL58ccV3wMnr9DHoh44Yk/QXc=;
-        b=uEEsxL8sF1XqfuZEgVojUt7btxVMj1otg8o9xTBE9zke1d22e2Pj4xz7FGaEB0VVtX
-         /hbG8JJgcF0Uuj6svWr+BqMAYaLAT2eGpMVECczopTUjHzQacRYXCtP5lwq/oqGguFnv
-         k+2fFMXVJFcGJai+i3SBeoFwWfySfcPdB3FXx2tEHOdj8Ln+Gk3fzLzWowwJc1rZW7IY
-         +BSpWY6VtcsbajT/px+2OThhSp6KeZGbR6X3fcUNMWPSh/7si1xFG0EAZMMCIgYYkBr3
-         c5gMaplQRhhLIYBKCtnVbWYVskyr667fxjezHqFGe7p4RYFiCQn5BeJHr7eihzDyAQjc
-         Okow==
+        bh=d7oYC3ronuwKE3I44AJd8ReU8uQ1UUHDhKEuu1jF0Nw=;
+        b=XZeMXalj0Gq/vxRg5y1vhLUPAhaPQ1FcYXLdhsrPQFGg/9UBShGQh5iS/mKSkSOEO+
+         ME8X1PTuofyYOQIrLOrZhBT4yR5C7Pu3tXDmdz54V4xaWz8jt801JpJLgE4PTq7wq9Yf
+         NnkVJUGRijL1C8AtThV8Il7fd9/lM+zPc43ovOvZ3gdPL4p4oDLgdQdxZNnVZKclZk0W
+         e6LUF9YnrVqF9XW0PGvcedAPMhgwbZ1DUZ8oXxdCU2tsMum18849DKZu19ACxQfam34V
+         bFF2I2hac/CPkngPLVmNzCRJj1AmdXAS/dkmzUlRiZWynW9U8B4vB0vC1SEYmldygND+
+         wMHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001952; x=1796606752;
+        d=1e100.net; s=20260707; t=1796001954; x=1796606754;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Mk5lgYDGq3CZ5mntCFL58ccV3wMnr9DHoh44Yk/QXc=;
-        b=2jn5fBLuEEn/S3SP1mTXCu288FOwuCRsTi+4Q9yl74t8D1uFNl0BMfW6CEM894PSYZ
-         ZHNjc+mxtZJiOZkmo5OM841PD2oiVcv2X0wEH2+87+rM3osOoTOsV7+n+ZhBGlj/lu2Y
-         0H6UF++P5kkaGWw+WXD6zcS0WyQyxrncjFRvaSI+3Gf4du7GHuNSRX0/PW905nZyxNlD
-         l04sgoNLXMAo5dfjEjVuxbf6QTiT+ElSP9ErKjIEq6dDafyj71C1noUWn480upSzLsVl
-         uK/sM/LDvdFzq7W4T0mmuQwUHeRCmRkQ+rEBHfbpSbmx1e9KUuHVeXyvgNzteYBukLbR
-         75zw==
-X-Forwarded-Encrypted: i=1; AL+hErE+T3HPqiQv4UDHqBFvtWC0rYsyRaciujB4nwwc+OaXROMwA2U++zVgWcDVPTDTxbY8xhkS4Sc9DOScAuo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+oBmoawQwj+BjWuBj+aj1JbqpXh6bJXjfc3H2vZEVE/W3306RD
-	UuGXlklFz4o+tHTJRY8i/NLNpvHO4eorEfGQfiZ5fnddK9szdu4z//WD
-X-Gm-Gg: AZFdTZd/fYVBc03luGW7ItKfK5zd8m/45jsghJUMiaR42TB2/S6FL/Lf9kVTmWOoqbg
-	oRat2WGfmim015uDPoAg/UnJjiWqe27cHr3u/NCLOEiXyZljlNZLUyg/4bUZVdXi0JurqtGDu96
-	zsQa9XwPiGGLMGoo0sv5J6FCoQCLZhT0RSlqTQuVuZPdes+CZ9EYuZolzB2lHp5ix/UAa07bXwl
-	/4gnEjeJIUEbGnmDd10x7liV9BERQZcdPjJCjMPEE0ilMDJwRWtVIP3YHxq1HaSwS4aHNKX+CVU
-	tFWrlHDkQaXzUACHIbzg6M8wMSsmAVasJheJP3AEP37BBW6MQU7zIzshsd71Czqe/YJmQlFmg+e
-	o60FuWBHDn2VXq2+syABaQ4WnrF5/8uMu7J2nrUXNdfzxCfAUERKlic3yJ3jNJGe0uYhc7eJ01R
-	5jm+sfv1bOV2CzhWok9bKr94t/pWei++5ZwrDuLOtn1v56cT7A9YFEI8ZJn1R1bsCaM640P+8Kh
-	MsO9BQRH/eFMf0HauSY80/GvO6pfGAOg5oDQh9au81A3FJNHM2sorMdR1G9YvHdH7vU78flYfyi
-	sL1CCsclwZOT48X72JpIEAAsGJ5NxPmafo3+vWTYqCXMDl2vo3cxrwrt9uNZ8MhcOsE2TRAbK/a
-	ob97wc9tRvi8MBFnW0w==
-X-Received: by 2002:a05:600c:1d29:b0:4a9:2a92:231f with SMTP id 5b1f17b1804b1-4bb88804d4dmr666901595e9.7.1796001951907;
-        Sun, 29 Nov 2026 17:25:51 -0800 (PST)
+        bh=d7oYC3ronuwKE3I44AJd8ReU8uQ1UUHDhKEuu1jF0Nw=;
+        b=hjBOKd+yRSB0J+yEgJ1BOpKwo0z4pVpTY/KXgfGVXOw9YuMXzIxB5YsAs13WZS0v4W
+         IKh5f//Bhb7kb4I/CzvLut8kYhSSbimQ7NTp2Oapqfb0eNJJ2jQAljOZIba47xR7ldOF
+         wfPX1Y1AJkxrXPOXm5EXiZ9ulbzRQvG0jNP3zi9H3fZ7WKpq4byRP1Py3Hz7B3pfgrOY
+         xspXE05zxk+gQbHCrGxA5B+2CuiROkCL0iBxq7C6VN0tMv8mHXhyZxwEkjYBOTWw/KGp
+         vd3K1/XlK8fJAJlVz4NCYnYuF0RI6UtGXT4mJUyW4XxzLBFhenQE5Tzz5MaMsTby+4F7
+         aQ6w==
+X-Forwarded-Encrypted: i=1; AL+hErG3ZkU9XEsr07IUNRBMc1JMZVueEN74RssnWBm6HDEK7hSLpSEwFr5yByCtb4s2n9D3tnYQoUmwdAeloN4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VAp/kdHsDk1ihHLOdHFC9DK0mSAZM3Jn4zzsdCGy1xgvhqEmo
+	OTLm/k1x1KdxzOIGffU8yLkGcPdm3YmZnk6ef8+i594oUOyvxlmUYCuw
+X-Gm-Gg: AZFdTZeOR7yCnDaGACNkb1ydc6J8Mc0WhzY2v3qibXo/aLuLdtHU92gRBLaXnjmKr+c
+	g7Gz53f4rFF4UENjuSDdYuJdvlxMkSiN36Q0Xi+hHSQMrOG6Ep4RoHnS2Y4Cx5yDsDIkwwM86iC
+	03e6uKNfcY0iR0bAo+mc7sxjpTM2STRSsM2kASBcrAwtuaY/uCixfPkaiYUS50u5/u8f1a9LhZi
+	DxeZ8HfN9RRA0lV8QirA1m90UHPUQZR670sQAibE9t6oYoE7f+jvvvb6tYS4OWm3rnEH3tY+nV3
+	Hz8f1RF3dUuG00fbUbqiffdqnnbKKlxTuUcMDsJZoC4AWwyN+cLqXMEImnhT41Cjk1D/KhXWmFP
+	Nz6LYplfx6ETH8iAfMqENZDS2W34bL6rxsSJL7Gvaj9t58ebNbyCRgzevfPnhKs4MhIHWR3K3Sv
+	LwO99gzrraDCktrVets5aSDnlfFEJ+G2w/NU9O6JEoWl2hYqUh7mSo0edTHtEthQiQGD9qS9N0M
+	5N2X7oU33h6Ib5AmhH6kqJWXxXeICTRCKpnBwpp/SCDibgt7rSiZL0aWuuLzdppZEAq0myUxq5M
+	QKM9ucKxT+C0qIvjm3EjNBsuhD4NqiagpOBA7o0/sKTKp2OkioF7z5DXizrJFXwjuSixNz+HoUR
+	KMMh1y76yGA15d6OQrA==
+X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr60387621f8f.2.1796001954438;
+        Sun, 29 Nov 2026 17:25:54 -0800 (PST)
 Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm36833570f8f.54.2026.11.29.17.25.50
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm36833570f8f.54.2026.11.29.17.25.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:25:51 -0800 (PST)
+        Sun, 29 Nov 2026 17:25:53 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
@@ -92,9 +92,9 @@ To: Stephen Boyd <sboyd@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: Christian Marangi <ansuelsmth@gmail.com>
-Subject: [PATCH v16 5/8] clk: en7523: convert to full clk_hw implementation for en7581
-Date: Mon, 30 Nov 2026 02:25:03 +0100
-Message-ID: <20261130012507.660547-6-ansuelsmth@gmail.com>
+Subject: [PATCH v16 6/8] clk: en7523: add support for .set_rate for en7581
+Date: Mon, 30 Nov 2026 02:25:04 +0100
+Message-ID: <20261130012507.660547-7-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130012507.660547-1-ansuelsmth@gmail.com>
 References: <20261130012507.660547-1-ansuelsmth@gmail.com>
@@ -109,195 +109,511 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In preparation for support of .set_rate, convert the clock register
-logic from fixed clock implementation to full clk_hw implementation with
-dedicated OPs for Airoha EN7581 SoC.
+Add support for EN7523 driver to configure rate for Airoha EN7581 SoC.
+The SoC expose both base clock selector and clock divisor hence it's
+possible to change the rate.
 
-While at it also rework the en7581_register_clocks() and
-en7523_register_pcie_clk() function to return error on clock register
-fail or on allocating dynamic memory.
+This will be especially needed for new SoC AN7583 that require changes
+for the MDIO and the eMMC.
+
+The clock were assumed correctly configured by the bootloader but this
+goes against the rule of "kernel should not depend on external
+configuration".
+
+To support the use of standard clock divider API, clock_div_table are added
+where needed (BUS, SPI and SLIC) in additionl to the previous info to
+derive and simulate the clock from the divisor registers.
+
+Recalc rate for Airoha EN7581 is updated to use the divider_recalc_rate API
+for consistency with .set_rate and .determine_rate.
+
+en7523_get_div() is updated to use the div table to drop redundant values.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/clk/clk-en7523.c | 105 +++++++++++++++++++++++++++------------
- 1 file changed, 74 insertions(+), 31 deletions(-)
+ drivers/clk/clk-en7523.c | 344 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 310 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-index 6c522dca51e0..20b387bd4e64 100644
+index 20b387bd4e64..59eb41f9fa80 100644
 --- a/drivers/clk/clk-en7523.c
 +++ b/drivers/clk/clk-en7523.c
-@@ -126,6 +126,12 @@ struct en_clk_gate {
- 	struct clk_hw hw;
+@@ -116,9 +116,7 @@ struct en_clk_desc {
+ 	u16 div_reg;
+ 	u8 div_bits;
+ 	u8 div_shift;
+-	u16 div_val0;
+-	u8 div_step;
+-	u8 div_offset;
++	const struct clk_div_table *div_table;
  };
  
-+struct en_clk {
-+	struct regmap *map;
-+	const struct en_clk_desc *desc;
-+	struct clk_hw hw;
+ struct en_clk_gate {
+@@ -162,7 +160,88 @@ struct en_clk_soc_data {
+ static const u32 gsw_base[] = { 400000000, 500000000 };
+ static const u32 emi_base[] = { 333000000, 400000000 };
+ static const u32 bus_base[] = { 500000000, 540000000 };
++/* From documentation divisor 1 is n/a */
++static const struct clk_div_table bus_div[] = {
++	{ .val = 1, .div = 2 },
++	{ .val = 2, .div = 3 },
++	{ .val = 3, .div = 4 },
++	{ .val = 4, .div = 5 },
++	{ .val = 5, .div = 6 },
++	{ .val = 6, .div = 7 },
++	{ .val = 7, .div = 8 },
++	{ /* sentinel */ }
 +};
+ static const u32 slic_base[] = { 100000000, 3125000 };
++static const struct clk_div_table slic_div[] = {
++	{ .val = 0, .div = 20 },
++	{ .val = 1, .div = 2 },
++	{ .val = 2, .div = 4 },
++	{ .val = 3, .div = 6 },
++	{ .val = 4, .div = 8 },
++	{ .val = 5, .div = 10 },
++	{ .val = 6, .div = 12 },
++	{ .val = 7, .div = 14 },
++	{ .val = 8, .div = 16 },
++	{ .val = 9, .div = 18 },
++	{ .val = 10, .div = 20 },
++	{ .val = 11, .div = 22 },
++	{ .val = 12, .div = 24 },
++	{ .val = 13, .div = 26 },
++	{ .val = 14, .div = 28 },
++	{ .val = 15, .div = 30 },
++	{ .val = 16, .div = 32 },
++	{ .val = 17, .div = 34 },
++	{ .val = 18, .div = 36 },
++	{ .val = 19, .div = 38 },
++	{ .val = 20, .div = 40 },
++	{ .val = 21, .div = 42 },
++	{ .val = 22, .div = 44 },
++	{ .val = 23, .div = 46 },
++	{ .val = 24, .div = 48 },
++	{ .val = 25, .div = 50 },
++	{ .val = 26, .div = 52 },
++	{ .val = 27, .div = 54 },
++	{ .val = 28, .div = 56 },
++	{ .val = 29, .div = 58 },
++	{ .val = 30, .div = 60 },
++	{ .val = 31, .div = 62 },
++	{ /* sentinel */ }
++};
++static const struct clk_div_table spi_div[] = {
++	{ .val = 0, .div = 40 },
++	{ .val = 1, .div = 2 },
++	{ .val = 2, .div = 4 },
++	{ .val = 3, .div = 6 },
++	{ .val = 4, .div = 8 },
++	{ .val = 5, .div = 10 },
++	{ .val = 6, .div = 12 },
++	{ .val = 7, .div = 14 },
++	{ .val = 8, .div = 16 },
++	{ .val = 9, .div = 18 },
++	{ .val = 10, .div = 20 },
++	{ .val = 11, .div = 22 },
++	{ .val = 12, .div = 24 },
++	{ .val = 13, .div = 26 },
++	{ .val = 14, .div = 28 },
++	{ .val = 15, .div = 30 },
++	{ .val = 16, .div = 32 },
++	{ .val = 17, .div = 34 },
++	{ .val = 18, .div = 36 },
++	{ .val = 19, .div = 38 },
++	{ .val = 20, .div = 40 },
++	{ .val = 21, .div = 42 },
++	{ .val = 22, .div = 44 },
++	{ .val = 23, .div = 46 },
++	{ .val = 24, .div = 48 },
++	{ .val = 25, .div = 50 },
++	{ .val = 26, .div = 52 },
++	{ .val = 27, .div = 54 },
++	{ .val = 28, .div = 56 },
++	{ .val = 29, .div = 58 },
++	{ .val = 30, .div = 60 },
++	{ .val = 31, .div = 62 },
++	{ /* sentinel */ }
++};
+ static const u32 npu_base[] = { 333000000, 400000000, 500000000 };
+ /* EN7581 */
+ static const u32 emi7581_base[] = { 540000000, 480000000, 400000000, 300000000 };
+@@ -186,8 +265,6 @@ static const struct en_clk_desc en7523_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
+ 	}, {
+ 		.id = EN7523_CLK_EMI,
+ 		.name = "emi",
+@@ -200,8 +277,6 @@ static const struct en_clk_desc en7523_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
+ 	}, {
+ 		.id = EN7523_CLK_BUS,
+ 		.name = "bus",
+@@ -214,8 +289,7 @@ static const struct en_clk_desc en7523_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
++		.div_table = bus_div,
+ 	}, {
+ 		.id = EN7523_CLK_SLIC,
+ 		.name = "slic",
+@@ -229,8 +303,7 @@ static const struct en_clk_desc en7523_base_clks[] = {
+ 		.div_reg = REG_SPI_CLK_DIV_SEL,
+ 		.div_bits = 5,
+ 		.div_shift = 24,
+-		.div_val0 = 20,
+-		.div_step = 2,
++		.div_table = slic_div,
+ 	}, {
+ 		.id = EN7523_CLK_SPI,
+ 		.name = "spi",
+@@ -241,8 +314,7 @@ static const struct en_clk_desc en7523_base_clks[] = {
+ 
+ 		.div_bits = 5,
+ 		.div_shift = 8,
+-		.div_val0 = 40,
+-		.div_step = 2,
++		.div_table = spi_div,
+ 	}, {
+ 		.id = EN7523_CLK_NPU,
+ 		.name = "npu",
+@@ -255,8 +327,6 @@ static const struct en_clk_desc en7523_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
+ 	}, {
+ 		.id = EN7523_CLK_CRYPTO,
+ 		.name = "crypto",
+@@ -282,8 +352,6 @@ static const struct en_clk_desc en7581_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
+ 	}, {
+ 		.id = EN7523_CLK_EMI,
+ 		.name = "emi",
+@@ -296,8 +364,6 @@ static const struct en_clk_desc en7581_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
+ 	}, {
+ 		.id = EN7523_CLK_BUS,
+ 		.name = "bus",
+@@ -310,8 +376,7 @@ static const struct en_clk_desc en7581_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
++		.div_table = bus_div,
+ 	}, {
+ 		.id = EN7523_CLK_SLIC,
+ 		.name = "slic",
+@@ -325,8 +390,7 @@ static const struct en_clk_desc en7581_base_clks[] = {
+ 		.div_reg = REG_SPI_CLK_DIV_SEL,
+ 		.div_bits = 5,
+ 		.div_shift = 24,
+-		.div_val0 = 20,
+-		.div_step = 2,
++		.div_table = slic_div,
+ 	}, {
+ 		.id = EN7523_CLK_SPI,
+ 		.name = "spi",
+@@ -337,8 +401,7 @@ static const struct en_clk_desc en7581_base_clks[] = {
+ 
+ 		.div_bits = 5,
+ 		.div_shift = 8,
+-		.div_val0 = 40,
+-		.div_step = 2,
++		.div_table = spi_div,
+ 	}, {
+ 		.id = EN7523_CLK_NPU,
+ 		.name = "npu",
+@@ -351,8 +414,6 @@ static const struct en_clk_desc en7581_base_clks[] = {
+ 
+ 		.div_bits = 3,
+ 		.div_shift = 0,
+-		.div_step = 1,
+-		.div_offset = 1,
+ 	}, {
+ 		.id = EN7523_CLK_CRYPTO,
+ 		.name = "crypto",
+@@ -569,16 +630,20 @@ static u32 en7523_get_base_rate(const struct en_clk_desc *desc, u32 val)
+ 
+ static u32 en7523_get_div(const struct en_clk_desc *desc, u32 val)
+ {
+-	if (!desc->div_bits)
+-		return 1;
++	const struct clk_div_table *clkt;
+ 
+ 	val >>= desc->div_shift;
+ 	val &= (1 << desc->div_bits) - 1;
+ 
+-	if (!val && desc->div_val0)
+-		return desc->div_val0;
++	if (desc->div_table) {
++		for (clkt = desc->div_table; clkt->div; clkt++)
++			if (clkt->val == val)
++				return clkt->div;
+ 
+-	return (val + desc->div_offset) * desc->div_step;
++		return 0;
++	}
 +
- struct en_rst_data {
- 	const u16 *bank_ofs;
- 	const u16 *idx_map;
-@@ -683,10 +689,11 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
- 		.ops = &soc_data->pcie_ops,
- 	};
- 	struct en_clk_gate *cg;
-+	int ret;
- 
- 	cg = devm_kzalloc_obj(dev, *cg);
- 	if (!cg)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	cg->base = np_base;
- 	cg->hw.init = &init;
-@@ -694,8 +701,9 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
- 	if (soc_data->pci_unprepare)
- 		soc_data->pci_unprepare(dev, cg);
- 
--	if (devm_clk_hw_register(dev, &cg->hw))
--		return NULL;
-+	ret = devm_clk_hw_register(dev, &cg->hw);
-+	if (ret)
-+		return ERR_PTR(ret);
- 
- 	return &cg->hw;
++	return val + 1;
  }
-@@ -773,7 +781,8 @@ static void en7523_register_clocks(struct device *dev, struct clk_hw_onecell_dat
+ 
+ static int en7523_pci_is_enabled(struct clk_hw *hw)
+@@ -765,10 +830,21 @@ static void en7523_register_clocks(struct device *dev, struct clk_hw_onecell_dat
+ 		const struct en_clk_desc *desc = &en7523_base_clks[i];
+ 		u32 reg = desc->div_reg ? desc->div_reg : desc->base_reg;
+ 		u32 val = readl(base + desc->base_reg);
++		u32 div;
+ 
+ 		rate = en7523_get_base_rate(desc, val);
++
+ 		val = readl(base + reg);
+-		rate /= en7523_get_div(desc, val);
++		if (desc->div_bits) {
++			div = en7523_get_div(desc, val);
++			if (!div) {
++				dev_err(dev, "Invalid div val for clk %s: %x\n",
++					desc->name, val);
++				continue;
++			}
++
++			rate /= div;
++		}
+ 
+ 		hw = devm_clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
+ 		if (IS_ERR(hw)) {
+@@ -831,11 +907,211 @@ static unsigned long en7581_recalc_rate(struct clk_hw *hw,
+ 		return 0;
  	}
  
- 	hw = en7523_register_pcie_clk(dev, np_base);
--	clk_data->hws[EN7523_CLK_PCIE] = hw;
-+	if (!IS_ERR(hw))
-+		clk_data->hws[EN7523_CLK_PCIE] = hw;
- }
- 
- static int en7523_clk_hw_init(struct platform_device *pdev,
-@@ -796,46 +805,77 @@ static int en7523_clk_hw_init(struct platform_device *pdev,
- 				     en7581_rst_ofs);
- }
- 
--static void en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
--				   struct regmap *map, void __iomem *base)
-+static unsigned long en7581_recalc_rate(struct clk_hw *hw,
-+					unsigned long parent_rate)
-+{
-+	struct en_clk *c = container_of(hw, struct en_clk, hw);
-+	const struct en_clk_desc *desc = c->desc;
-+	struct device *dev = clk_hw_get_dev(hw);
-+	struct regmap *map = c->map;
-+	u32 val, reg, rate;
-+	int err;
+-	return rate / en7523_get_div(desc, val);
++	if (desc->div_bits) {
++		val >>= desc->div_shift;
++		val &= (1 << desc->div_bits) - 1;
 +
-+	err = regmap_read(map, desc->base_reg, &val);
-+	if (err) {
-+		dev_dbg(dev, "Failed reading fixed clk rate %s: %d\n",
-+			desc->name, err);
-+		return 0;
-+	}
-+	rate = en7523_get_base_rate(desc, val);
-+
-+	reg = desc->div_reg ? desc->div_reg : desc->base_reg;
-+	err = regmap_read(map, reg, &val);
-+	if (err) {
-+		dev_dbg(dev, "Failed reading fixed clk div %s: %d\n",
-+			desc->name, err);
-+		return 0;
++		rate = divider_recalc_rate(hw, rate, val, desc->div_table,
++					   0, desc->div_bits);
 +	}
 +
-+	return rate / en7523_get_div(desc, val);
++	return rate;
 +}
 +
-+static const struct clk_ops en7581_clk_ops = {
-+	.recalc_rate = en7581_recalc_rate,
-+};
++/*
++ * Simulate rate with every divisor supported
++ * 1. Search the divisor for the requested rate
++ * 2. Simulate the final rate with the new divisor
++ */
++static unsigned long en7581_get_div_for_rate(struct clk_hw *hw,
++					     unsigned long rate,
++					     unsigned long parent_rate,
++					     const struct en_clk_desc *desc,
++					     int *div_val)
++{
++	*div_val = divider_get_val(rate, parent_rate, desc->div_table,
++				   desc->div_bits, 0);
++	if (*div_val < 0)
++		return 0;
 +
-+static int en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
-+				  struct regmap *map, void __iomem *base)
- {
- 	struct clk_hw *hw;
--	u32 rate;
- 	int i;
- 
- 	for (i = 0; i < ARRAY_SIZE(en7581_base_clks); i++) {
- 		const struct en_clk_desc *desc = &en7581_base_clks[i];
--		u32 val, reg = desc->div_reg ? desc->div_reg : desc->base_reg;
-+		struct clk_init_data init = {
-+			.ops = &en7581_clk_ops,
-+		};
-+		struct en_clk *en_clk;
- 		int err;
- 
--		err = regmap_read(map, desc->base_reg, &val);
--		if (err) {
--			dev_err(dev, "Failed reading fixed clk rate %s: %d\n",
--				desc->name, err);
--			continue;
--		}
--		rate = en7523_get_base_rate(desc, val);
-+		en_clk = devm_kzalloc_obj(dev, *en_clk);
-+		if (!en_clk)
-+			return -ENOMEM;
- 
--		err = regmap_read(map, reg, &val);
--		if (err) {
--			dev_err(dev, "Failed reading fixed clk div %s: %d\n",
--				desc->name, err);
--			continue;
--		}
--		rate /= en7523_get_div(desc, val);
-+		init.name = desc->name;
-+		en_clk->map = map;
-+		en_clk->desc = desc;
-+		en_clk->hw.init = &init;
- 
--		hw = devm_clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
--		if (IS_ERR(hw)) {
--			dev_err(dev, "Failed to register clk %s: %ld\n",
--				desc->name, PTR_ERR(hw));
--			continue;
--		}
-+		err = devm_clk_hw_register(dev, &en_clk->hw);
-+		if (err)
-+			return dev_err_probe(dev, err, "Failed to register clk %s\n",
-+					     desc->name);
- 
--		clk_data->hws[desc->id] = hw;
-+		clk_data->hws[desc->id] = &en_clk->hw;
- 	}
- 
- 	hw = en7523_register_pcie_clk(dev, base);
-+	if (IS_ERR(hw))
-+		return PTR_ERR(hw);
++	return divider_recalc_rate(hw, parent_rate, *div_val,
++				   desc->div_table, 0,
++				   desc->div_bits);
++}
 +
- 	clk_data->hws[EN7523_CLK_PCIE] = hw;
++static int en7581_get_vals_for_rate(struct clk_hw *hw,
++				    const struct en_clk_desc *desc,
++				    unsigned long rate,
++				    u32 *base_val, u32 *div_val)
++{
++	struct device *dev = clk_hw_get_dev(hw);
++	int tmp_base_val = 0, tmp_div_val = 0;
++	unsigned long parent_rate, tmp_rate;
++
++	if (!rate || (!desc->base_bits && !desc->div_bits))
++		return -EINVAL;
++
++	if (!desc->base_bits) {
++		parent_rate = desc->base_value;
++
++		tmp_rate = en7581_get_div_for_rate(hw, rate, parent_rate,
++						   desc, &tmp_div_val);
++
++		/* Matching clock found */
++		if (tmp_rate == rate)
++			goto exit;
++	}
++
++	/* Search requested rate with every matching base rate + divisor */
++	for (; tmp_base_val < desc->n_base_values; tmp_base_val++) {
++		parent_rate = desc->base_values[tmp_base_val];
++		tmp_rate = parent_rate;
++
++		if (desc->div_bits)
++			tmp_rate = en7581_get_div_for_rate(hw, rate, parent_rate,
++							   desc, &tmp_div_val);
++
++		/* Matching clock found */
++		if (tmp_rate == rate)
++			break;
++	}
++
++	/* Impossible, should be validated by determine rate */
++	if (tmp_base_val >= desc->n_base_values) {
++		dev_dbg(dev, "Invalid rate for clock %s\n",
++			desc->name);
++		return -EINVAL;
++	}
++
++exit:
++	*base_val = tmp_base_val;
++	*div_val = tmp_div_val;
++
++	return 0;
++}
++
++static void en7581_update_best_rate(struct clk_rate_request *req,
++				    unsigned long requested_rate,
++				    unsigned long tmp_rate,
++				    unsigned long *best_diff)
++{
++	unsigned long diff;
++
++	if (!tmp_rate || tmp_rate < req->min_rate ||
++	    tmp_rate > req->max_rate)
++		return;
++
++	diff = abs_diff(requested_rate, tmp_rate);
++	if (diff < *best_diff) {
++		*best_diff = diff;
++		req->rate = tmp_rate;
++	}
++}
++
++static void en7581_find_best_rate(struct clk_hw *hw,
++				  struct clk_rate_request *req,
++				  const struct en_clk_desc *desc,
++				  unsigned long parent_rate,
++				  unsigned long requested_rate,
++				  unsigned long *best_diff)
++{
++	struct clk_rate_request div_req = *req;
++	int ret;
++
++	if (!desc->div_bits) {
++		en7581_update_best_rate(req, requested_rate, parent_rate,
++					best_diff);
++		return;
++	}
++
++	/* Treat each internal base rate as a fixed parent for the divider. */
++	div_req.rate = clamp(requested_rate, req->min_rate, req->max_rate);
++	div_req.rate = min(div_req.rate, parent_rate);
++	div_req.best_parent_rate = parent_rate;
++	ret = divider_determine_rate(hw, &div_req, desc->div_table,
++				     desc->div_bits,
++				     CLK_DIVIDER_ROUND_CLOSEST);
++	if (ret)
++		return;
++
++	en7581_update_best_rate(req, requested_rate, div_req.rate, best_diff);
++}
++
++static int en7581_determine_rate(struct clk_hw *hw,
++				 struct clk_rate_request *req)
++{
++	struct en_clk *en_clk = container_of(hw, struct en_clk, hw);
++	const struct en_clk_desc *desc = en_clk->desc;
++	unsigned long best_diff = ULONG_MAX;
++	unsigned long rate = req->rate;
++	int tmp_base_val = 0;
++
++	if (!rate || (!desc->base_bits && !desc->div_bits))
++		return -EINVAL;
++
++	if (!desc->base_bits) {
++		en7581_find_best_rate(hw, req, desc, desc->base_value,
++				      rate, &best_diff);
++		goto exit;
++	}
++
++	for (; tmp_base_val < desc->n_base_values; tmp_base_val++)
++		en7581_find_best_rate(hw, req, desc,
++				      desc->base_values[tmp_base_val],
++				      rate, &best_diff);
++
++exit:
++	return best_diff == ULONG_MAX ? -EINVAL : 0;
++}
++
++static int en7581_set_rate(struct clk_hw *hw, unsigned long rate,
++			   unsigned long parent_rate)
++{
++	struct en_clk *en_clk = container_of(hw, struct en_clk, hw);
++	const struct en_clk_desc *desc = en_clk->desc;
++	struct device *dev = clk_hw_get_dev(hw);
++	u32 base_val, div_val, reg, val, mask;
++	struct regmap *map = en_clk->map;
++	int err;
++
++	err = en7581_get_vals_for_rate(hw, en_clk->desc, rate,
++				       &base_val, &div_val);
++	if (err)
++		return err;
++
++	if (desc->div_bits) {
++		reg = desc->div_reg ? desc->div_reg : desc->base_reg;
++
++		mask = (BIT(desc->div_bits) - 1) << desc->div_shift;
++		val = div_val << desc->div_shift;
++
++		err = regmap_update_bits(map, reg, mask, val);
++		if (err) {
++			dev_dbg(dev, "Failed to update div reg for clock %s\n",
++				desc->name);
++			return err;
++		}
++	}
++
++	if (desc->base_bits) {
++		mask = (BIT(desc->base_bits) - 1) << desc->base_shift;
++		val = base_val << desc->base_shift;
++
++		err = regmap_update_bits(map, desc->base_reg, mask, val);
++		if (err) {
++			dev_dbg(dev, "Failed to update reg for clock %s\n",
++				desc->name);
++			return err;
++		}
++	}
 +
 +	return 0;
  }
  
- static int en7523_reset_update(struct reset_controller_dev *rcdev,
-@@ -1117,7 +1157,9 @@ static int en7581_clk_hw_init(struct platform_device *pdev,
+ static const struct clk_ops en7581_clk_ops = {
+ 	.recalc_rate = en7581_recalc_rate,
++	.determine_rate = en7581_determine_rate,
++	.set_rate = en7581_set_rate,
+ };
  
- 	priv->base = base;
- 
--	en7581_register_clocks(&pdev->dev, clk_data, map, base);
-+	ret = en7581_register_clocks(&pdev->dev, clk_data, map, base);
-+	if (ret)
-+		return ret;
- 
- 	val = readl(base + REG_NP_SCU_SSTR);
- 	val &= ~(REG_PCIE_XSI0_SEL_MASK | REG_PCIE_XSI1_SEL_MASK);
-@@ -1179,7 +1221,8 @@ static void en751221_register_clocks(struct device *dev,
- 
- 	/* PCI */
- 	hw = en7523_register_pcie_clk(dev, np_base);
--	clk_data->hws[EN751221_CLK_PCIE] = hw;
-+	if (!IS_ERR(hw))
-+		clk_data->hws[EN751221_CLK_PCIE] = hw;
- 
- 	/* SPI */
- 	rate = EN751221_SPI_BASE;
+ static int en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
 -- 
 2.55.0
 
