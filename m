@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049803;
-	b=K6XJxHN0Ivg0JVvLF3Zso2ZnZ9u7H16B+JkaJoP/mIeaej4I5rP8k6uLvfchKSA43F6w
-	 C1fx22DvRu6GnbctCOjvl+BpiI16OT+eyhxhmJ2EuIPlsJJe6dN/K3H+dexccuusIiKQC
-	 BOjX1Bxgo+5MgtnQb3jMDKIiGXl6jz2mnWNklROidrqOslcb0yOh01JhyIdimSdKcjt/r
-	 YsTJUe5PeOTeAUBJLHiirT0/rIiefu01ukRyDMBxWtTI1ZqNeZNBtwDI8XHSR7h8B5uhv
-	 ze4rmydi3NhjAnUz/1g+4fSpE77rLWGeZ1A41fNeu06LWbuVtW0xB5B1VKAJQIt3IcA==
+	t=1796049845;
+	b=BFInc1klor/1zns4k9y/tBZFeyUSzo2Wo3PySx0BkRfa4I3vbl2+q5HowR2YpQGZcFRj
+	 hwPJxpzYV7VkY7q5aEU0W4+w2YeUlBc0J74wU9NIEbi6wwhtP4eb28pyEiKL1hW8XIMgZ
+	 YH1OBLQjRzYb4ZRvozGsoQ0v7xlKZ2M16TGssGY0xzsTApLNsiLkIG3x3egXiaa5yfQ3f
+	 PlV07UfkwNNGTFDtgcB5wvK+9e2AoHvXj3gsY94JI2KGjTeOS/NeSdP8GijxCUdPVXu7O
+	 lAkrk8UcFQHXApM8BknvOVzRzetrxWxtKztgj83FGmibbyh7GD/k0d+S6MP8JNL6Big==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049803;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=+pizEyKjCG4c1NJ/CmI/jMxNVpapR2EtOjs+8hEPUSM=;
-	b=U9IBjn7SApkq5Vti+AgASPmpcxWezZ0PSIjIfth2O5FYcMN8ZpOiMnXvbp1/ZB8IPkqG
-	 awjZjN+8bsPOVI9k7A/4ZRSJdNaB+ht84SZmNMka8eQHtqIHiL7CKMYE5ueZSkVw2ipls
-	 2QKd+3HNyi1Es4lN/jY/X32in7O8kv6kd+zwYoPTLxyQ+VpOBu+6/FC/olyviM5mBklLG
-	 2PmSwhSE4FOR48HZ0s59dH+IWmogMaUkgR/l4Uu1VWSrelO+wInGsCYrPtl6U3+ht8D9/
-	 9DbSWhnijXKIJxhDBjWe8lOt1Ns6Qeh43/VI8JYzAZdHAoIs/yVNwDh937aReYIq/+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049845;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=62xBaG44Bzsz6UcKk3k9s6OrVtRdKzvCwtWB5ixYgHA=;
+	b=c82+7T/ErwTiN/DYnkc69p/droZKi/hEm9D3neuo3jQ5y1/LQLNazGtn4LSg3vrKsy2q
+	 2X5a+alEpeJbBuuezyjEwYI3eAuqYD2dXbhM3AgQPhRD7h2aErkf4upRN+fiM/BPj9BHt
+	 RjFujFQofQO0nBSnqVGaXpNpsY6Vx1XvUhqzrKbkbJC46QqBh4KN5NYsky27SzkN7d30E
+	 Xr/QJnL7AKon6RqBw7Da8GFzgHIZpheB/cWFS0+9jXj2BoWZ9lJpr/FXcEM+CTwwIz04t
+	 mnthL/0r4JG71qe/d//ixEA8L0zRJLq2APzo4cWedVUw2n2G+Gry00ZEO+YuzX/ETkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P1kJ2pGV;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Wj8uY8r7;
+	arc=none smtp.remote-ip=95.215.58.228
+Received: from mta1.migadu.com (out-228.mta1.migadu.com [95.215.58.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07287606A335;
-	Mon, 30 Nov 2026 14:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07287606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEBE606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEBE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P1kJ2pGV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796049803; x=1827585803;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+pizEyKjCG4c1NJ/CmI/jMxNVpapR2EtOjs+8hEPUSM=;
-  b=P1kJ2pGVJ6uCRv0KDi/i0Kc14MbpA30TfQ8RCHu24inaBKTab5B3MwXX
-   20Rmnf3qhktXrqwMd6MX3G+87u6fVhcOxZskenyGSYk+/EtK87j42McWC
-   HAvYYwAJKHEsDSqqmP/91bJQ94IHI4xzghbfbwDQtpnhkcSy4WLPAYovh
-   j4AMfnN1OMQn+GCNw8D+O6es8147fRwf2yaFmPZeWxRnLHqSkBjAB1/Co
-   wdWJl/W4NX2E+dx7euBf9L8n+HyEXEaDHsxqbCmeyb3We4C1cCg8QIDm/
-   mxz8aXeXYzoaIrt77SmzQTKKdwrxUwFnlLIxo6SitSv3nmKFB/n4774/P
-   A==;
-X-CSE-ConnectionGUID: svDv+7G6TUa4QnSa5xNbhw==
-X-CSE-MsgGUID: /SmtxtbZRs2vO+V1hLmC1A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4815654"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4815654"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:43:23 -0800
-X-CSE-ConnectionGUID: 4QPd+J+4R9qZJyGHn36MAQ==
-X-CSE-MsgGUID: wOPHGYSqTUyaAVlfDF+hFA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12748342"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:43:20 -0800
-Date: Mon, 30 Nov 2026 16:43:18 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Arnav Kapoor <kapoorarnav43@gmail.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=Wj8uY8r7
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SbgTtWbytG8t9/U/qd13FCCNDKECpjaZ0Ls8oRLVekA=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796049843; v=1; x=1796654643;
+ b=Wj8uY8r7D/9QYTQEIZSUqICRKtONV+xHgx/Q7duiZKtoBOKJFC24Re0MJ9EWHrCn5sNRYVA0
+ w/WFRoxs4ImJrTD8mQKNkU6FfPNuE1Do7aboOh+qKlpChs6Meg+x7OcJnfcRpwGGQ1tAwiQWqmF
+ cuev5/AmV+LOv1P5DWgQZSONflIiambIVPUtyCKD5TppIQKURmoyMULCLKuQBCpemuB3YAZhJk1
+ k8rydXmMf2RvkkUEstFV5WT1TM8Lny29horLYYuG303nmsx4PP4AyQWaDCdx2zoxxyIPd8x4Yac
+ 9u3xcE8ahuouTdS8k1b7Ns3oDxaao2A5Ru9aEds4IgBgQ==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a486a01b3af250d1;
+	Mon, 30 Nov 2026 14:44:03 +0000
+X-Mizu-Trace-ID: a486a01b3af250d1
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 22:44:00 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Dongliang Mu <dzm91@hust.edu.cn>
+Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] iio: proximity: aw96103: fix diff sign, missing
- config, async config lifetime and event values
-Message-ID: <aw2LhoyHkIwbU3nO@ashevche-desk.local>
-References: <20261128115144.557411-1-kapoorarnav43@gmail.com>
- <20261130003429.56d9f42f@jic23-hlaptop>
+Subject: Re: [PATCH v4 0/2] docs/zh_CN: cleanup headers
+Message-ID: <aw2LsPqSjlCzy_yk@wyuan.org>
+References: <20261130092246.922704000@wyuan.org>
+ <a0dde413-48a1-4c4b-a2a7-c87c55672d8b@hust.edu.cn>
+ <aw2IyyEt1Lg42feA@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,33 +72,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130003429.56d9f42f@jic23-hlaptop>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <aw2IyyEt1Lg42feA@wyuan.org>
 
-On Mon, Nov 30, 2026 at 12:34:29AM +0000, Jonathan Cameron wrote:
+On Mon, Nov 30, 2026 at 10:31:45PM +0800, Weijie Yuan wrote:
+> On Mon, Nov 30, 2026 at 10:25:37PM +0800, Dongliang Mu wrote:
+> > 
+> > On 11/30/26 6:01 PM, Weijie Yuan wrote:
+> > > As discussed in [*], the Translator field (and related ones) is
+> > > repetitive, redundant and difficult to maintain.
+> > > 
+> > > Let's remove them to make our source clean.
+> > > 
+> > > [*] https://lore.kernel.org/linux-doc/87o6cvrs27.fsf@trenco.lwn.net/
+> > > 
+> > >   [1/2] docs/zh_CN: remove translator-related headers
+> > >   [2/2] docs/zh_CN: remove Translator field in header template
+> > 
+> > @Alex, this patchset is ready to merge.
+> > 
+> > Dongliang Mu
 > 
-> > - 4: kept the explicit range check rather than FIELD_FIT() (Jonathan):
-> >   on 32-bit, FIELD_FIT() shifts the value in a 32-bit unsigned long, so
-> >   high bits fall off and e.g. 16777216 or INT_MIN pass as fitting the
-> >   OUTDEB field and are written as 0 (1020 such int values for
-> >   GENMASK(9, 8), 16380 for GENMASK(13, 12)); on 64-bit it is exact.
+> Thanks!
 > 
-> Interesting point. I'd never looked at it closely.
+> As mentioned below, please consider giving priority to applying this
+> patchset just on top of fb8372eaeae0b first. Otherwise, I'm afraid
+                          ^
+Ouch, it should be b8372eaeae0b (docs/zh_CN: add clang-format guide
+translation, 2026-11-08)
+
+Sorry for the noise.
+
+> conflicts are expected to occur again ;-).
 > 
-> I wonder if their is appetite to fix that?
-> Would simply shifting the the mask right instead of the value left when checking
-> the fit do the job?  That might end up more expensive if the aim is simply to
-> avoid overwriting other fields as the compiler might figure out how to combine
-> the guts of FIELD_FIT with other necessary steps.  Perhaps have a play around
-> and see if it manages that or not?
+> > > Changes in v4:
+> > > - Rebase onto commit b8372eaeae0b ("docs/zh_CN: add clang-format guide
+> > >    translation").
+> > >    [ It is possible that not applying these changes on this specific
+> > >    commit is likely to result in failure or conflicts. ]
+> > > - Still remove "Copyright Chucheng Luo 2020" thanks to the ack from him.
+> > > - Remove newly added ones in recent commits.
 > 
-> What do others think?
-
-Sounds like a bug in FIELD_FIT() to me that calls to be fixed.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> [...]
