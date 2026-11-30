@@ -1,47 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796072553;
-	b=Wj83Lz8RFzkZ60oX1/UsVOnSReQf25jDvucyH9s0RpMxhHj/z+UFVAq1KxMH4NF3Lh9k
-	 aD0/6JtYY+5BeddSkOwqio1os24NcTKQp7JIaMkTQi4Wj/Udu+EvAYOWnsSYGcJWUDkab
-	 YZFvf3wj3r3NXfwbNbUdy3o5LYUnYjRshgQeMSemp4vVbvrEQ4nXZaCn0LqXcnQa+zFGa
-	 v+TmMpvKY2RI8EtDySsD6T2XJgUDoT2HiA12bncmrJyUKbTHmU+tIh/GGfbgGCS7zCWfh
-	 RbAx7zEolNRDV+gHJVCyQZlznNkz7pzBrWbJuSGlUv4/3Ov/zw9mFo41s5H/Ul83pYg==
+	t=1796072594;
+	b=xg3FoFQ8gvibSpmzxuJ+JP7tDRoJEGAKuyq6hxYcuxMt/YEUGfS8qeRAfZJJvo5ZWHrP
+	 yORShmxBxanMW2ZXnHt4MJ6d7I2ZqWUGk9hYljcGpoSwtXAPZ9l03E+NatKOmNlkKczF7
+	 5yUwuA7HDSS8cnCPBscPLC4xAVvCOxPeqaK5twYRXgHDMZOD03o9AbO3DoC6sZYIT+9+8
+	 a5rCii5aAQCTf/3UTpWECA0oqZXoMOwKigiOwmrN/WzwTDJmPR4lyI46Fi5ayU9RKVNZ6
+	 oWTDOJbIr0WKpQzJE6nHyk5kgMJKRvIgiebeo36j0AMOcYR5CSjrOxQbKInQ4AvGlyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072553;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=GZktuYac9cWISpebJqyzwHmKIgynDVyd+0aRtRvLRKg=;
-	b=Z3lOYQizanM573IKMlyjuKqfmVjh0Y2prP6pLzpMwCQcSBrvbfMwKymL2TWAD451757g
-	 ZxQ8Pxgs2ImRxs/zDdCKcMswXhKKOcANAPr3IGI1Eo6e6wv/ytQOJZoLMsjnj6wpJZ7vY
-	 YSyJJHtjyrQhI/ytK/PIxEY5+K6witrVkTak6NgiRGuJnDyCVSGcg43VgmutX49gRjShU
-	 VdCquqPmPx76bsEFqAxTfb0l/Mnvar05+ChbBzoYWpq5w4MLJftzgbU7cPe4RGs8qqW4w
-	 5e+eDSRUlfRPNv691ADuP8LIYizd2hUq2ru5B1dwVonUOXcxRnySW24IC3EMTx7H17A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072594;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GU3m9AVguxT5hUiMwb7VNkpkH0DBd0rKeo1ZtiOsyyE=;
+	b=kdcpkr89yUiIfKR/ouK4EErsUEdFStTg+Z4TlAukiRxDjyHynsQbkGjfwMyGiVauPZWz
+	 NUnSuRVAkyFUcLDliRqSYdvJl+TIHobvXepXNewhGoih7jOO6X/Oq8x9l7e+su+suNe7/
+	 tXKkhXgDhy44KmewNCH8w7XoEaNPFRPZo+kblitpyOTmLqRXZwkpYBiLW9nJjcq1yx+ao
+	 5O5DWOVuMq08OpgNfTa3xA7Lc6kn0YJwdSUoCjk8k2C0AQxRXqFJyAPlQ77G2TM94XMFG
+	 l43GRyERyrKSn6da3AnoDXOqoehoqLlA2zfsny7Xg5M7lkBvjXLTywXScl/gG+7OM2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=RkshQJBK;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WXwx7OvU;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B548606A31A;
-	Mon, 30 Nov 2026 21:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B548606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 912B7606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 912B7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=RkshQJBK
-Received: from [192.168.0.21] (ip-095-090-242-213.vkd79.pools.vodafone-ip.de [95.90.242.213])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 518044C442F92B;
-	Mon, 30 Nov 2026 22:01:59 +0100 (CET)
-Message-ID: <5aad4885-a069-4b80-b8d8-87d8518c3060@molgen.mpg.de>
-Date: Mon, 30 Nov 2026 22:01:56 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WXwx7OvU
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f03eeda984so59614045ad.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:03:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796072593; x=1796677393; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GU3m9AVguxT5hUiMwb7VNkpkH0DBd0rKeo1ZtiOsyyE=;
+        b=WXwx7OvUxaiMIijX5DJXd7CL9wLtDUv9ZgLMFqeK/PArz/Wr1K5oUk3FaFpTdYBxZd
+         CHfdwM3Acn154rvBJC33mU1HaOljs9V/eFsx4LE5s+FcpQ8e/RWLCDwzSGJ4LyTnlDMZ
+         1kbZvwzaUdAvJIqgBpmVl+YmEghjjR/WcUSCfxB/eUWqbB8tjZaBx9TbQsZAfozI7yAZ
+         GGBZKvrbCuJI8aT+PVg067TwOQIcLggGZPM64lXMU5Rqwt5V6XkVwDEc2p6weBQ+wCbU
+         tRcoaq+yjy3/81fVrhmHtmBf8DFX1N1LgX9nIm1ozMJSyA4P0ekpKCvaxqcqsSaYzmn5
+         2xwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796072593; x=1796677393;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GU3m9AVguxT5hUiMwb7VNkpkH0DBd0rKeo1ZtiOsyyE=;
+        b=ULrz6EgdpOjCawa3+6kmAl6YvJf51gW5XHjvNo/pnYwcR2MJNQMoK74DQ7tzpokx86
+         MwigO0tcvYgvSV24zTGazx/XGOVfs7W1za9YKYjroGlRx6Cu4N7qJWSHeqLB4MMGYbdD
+         nX6kd/GX2OzPUvuEW1uM3EBsAqIjcafxqFzLcJs+oOK2sarlg2A+eB5qd9oUhQMYw4L5
+         0VXoBUmsRdkF8zh3Zd79/7cblsIeavsndCpYqqTSxU3UwMsypKiaugVhclQQAHV+HEUo
+         4IBvWCyLrDGfJaDLbQwXnJCdpmODEWLfu69UC9xef10Au/g6Sa4s+w0lL4rjhZau/c1/
+         dN8g==
+X-Forwarded-Encrypted: i=1; AL+hErGIG8itbcDh7hND8XunaB4VNk7+FdMbEgec7YOgufGKncc0k3Pdgb3bKPAwz2hJ3b+Atrg0h7bI6AQJBYo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Pbsc0LX5dKjALRmUzCg0vBF3mt4foTjNHm+LoU5AFVQU8zNmc
+	fYoBxgpmi9/U0Qth+y+KbYR74+mW3UruPSSCK+SwPjqBim5kC7CMMO+oyDaI/E/qM7o=
+X-Gm-Gg: AZFdTZfTpIaPuUVxcUAj8+PC1LiC/RISMg6qexAJmAdO8tJTnOrME0D5HhPqddtBkES
+	3INS/kLG1uH/HcRwKySq39TWM91buq+xZ+JSXxNRhBd9QE/DA6NdNrQrITFF4HyUHkTwUXRU0pL
+	+WGlMTBe+sTmoj7Ed1hVyz5uX5Mivj5FNxy9lVSpFg/HZpF9iq/FK4PgkKrd82hYhoF3WC14uoG
+	0xD7ezNyfP4kgGUR5aH2OYwb86/KGnCzibCbga741fIWHJX4KXYLCR8cY5jtI5aJleEQJ6fsUiK
+	r9lRHmZTf3yKq+JZQMW/4ZxzdQ2rlVa0PSp28gjlEnAlu2whiFKjcuwqAI83925AD+iKFyrP+f/
+	x7EXWaXTKfOvm8oFOACkm2OSPBW/qqfFD5BsaRS5XIm3IXqkBoMLOaZexMuMpjMVTP5QsG6uVW+
+	YCokfbBlAkmq6TWWM8YWFTrb54oDp8hZXwaRZCc1Fr6LwYW/ATsr3SEtoGpP4nHaKFx4XuDbj7g
+	3iR6sVdPIuzDyBqNPH0TyrebkzjXtLvSRLPBBIvdJqQ8EPb48ic876fGk5Z2NHuWbJluSX3XPIk
+	Nh0dwzXNnR5C7bCB72RJFKgEVHZeNkCnaFwn8WQPUg==
+X-Received: by 2002:a17:903:22c8:b0:2e2:dd98:59e8 with SMTP id d9443c01a7336-2f03ef59ce4mr343398005ad.3.1796072592564;
+        Mon, 30 Nov 2026 13:03:12 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:3::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84027sm170541655ad.7.2026.11.30.13.03.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 13:03:11 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:03:11 -0800
+From: Joe Damato <joe@dama.to>
+To: michael.chan@broadcom.com
+Cc: Narcisa Vasile <narcisav.kernel@gmail.com>,
+	netdev-bot+sashiko@kernel.org, kuba@kernel.org,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] eth: bnxt: report TX HW GSO queue stats
+Message-ID: <aw3kj/qRbgjuNIRA@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>, michael.chan@broadcom.com,
+	Narcisa Vasile <narcisav.kernel@gmail.com>,
+	netdev-bot+sashiko@kernel.org, kuba@kernel.org,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261116204313.23023-1-narcisav.kernel@gmail.com>
+ <179499144094.3136.198428718668517773@kernel.org>
+ <av/RAwaDfiQnPmbF@gmail.com>
+ <20261120154835.0f56c410@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,52 +108,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] media: ipu6: use-after-free in v4l2_release() after
- unbinding intel_ipu6_isys
-To: Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Antti Laakso <antti.laakso@linux.intel.com>,
- Sarang Sapre <sarang.sapre@intel.com>,
- Divyamani Tripathi <divyamani.tripathi@intel.com>,
- Manik Bajpai <manik.bajpai@intel.com>, Hans Verkuil <hverkuil@kernel.org>,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <abcc474a-bd58-45da-8551-d7925ca18d52@molgen.mpg.de>
- <aw1-SbVhPQW-eVlh@kekkonen.localdomain>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <aw1-SbVhPQW-eVlh@kekkonen.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796072520; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=GZktuYac9cWISpebJqyzwHmKIgynDVyd+0aRtRvLRKg=; 
-	b=RkshQJBKnbI8Hrt1+UlWZH+cZXsefnyV8r0NsMHQNCJtboR91Cp61W1w9uMaN6g0lVDRpGNlCMlY
-	g5AwT9W1/TMxu0ySdM+nZDktcQVpzXIXfx3FcikJQNz8Q9i2Pe94ojlUdZ+olMIYjze5+8HMFvccV8
-	NQYL7wDQBr0DjE8e3xDOfpjB7QNx5TGUU3FjMLRdQnL0JH8TQ+FTX9OiUf2fbJh3T7D/ZzGeD2LwGR
-	dTnhQNHHcDbTx8MCzEXgpUhj5zRv6gPKhd1HU/bV5p22GJpPSKY851gUnfR0tU1AY4zgvR+vzwmL8+
-	VbS7G6/OQRj8I/ct2Az840S1s1E/5mYg==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120154835.0f56c410@kernel.org>
 
-Dear Sakari,
-
-
-Thank you for the quick reply.
-
-Am 30.11.26 um 14:46 schrieb Sakari Ailus:
-
-> On Mon, Nov 30, 2026 at 02:04:11PM +0100, Paul Menzel wrote:
-
->> On a Dell XPS 9315 (Alder Lake, IPU6 8086:465d, BIOS 1.26.0), unbinding
->> intel_ipu6_isys while a video or subdevice node is open and then closing
->> that node accesses freed memory. With Debian’s 7.3.5 this hung the
+On Fri, Nov 20, 2026 at 03:48:35PM -0800, Jakub Kicinski wrote:
+> On Thu, 19 Nov 2026 20:48:03 -0800 Narcisa Vasile wrote:
+> > > [Severity: Medium]
+> > > Can this over-count wire packets for GSO skbs that were sent through the
+> > > TX push path?
+> > > 
+> > > This block runs before the is_push early-out. It treats every completed
+> > > skb with skb_is_gso() && !is_sw_gso as segmented by the hardware.
+> > > However, the push path gate in bnxt_start_xmit() does not exclude GSO
+> > > skbs:
+> > > 
+> > > 	if (free_size == bp->tx_ring_size && length <= bp->tx_push_thresh &&
+> > > 	    skb_frags_readable(skb) && !lflags) {
+> > > 
+> > > The push BDs never set TX_BD_FLAGS_LSO or tx_bd_mss, so the NIC sends
+> > > the skb as a single frame.
+> > > 
+> > > Take an idle ring with tx_push_thresh at 164 and a GSO skb of 164 bytes
+> > > or less. Two examples are TCP with a peer-advertised MSS of 48 and 96
+> > > bytes of payload, or UDP_SEGMENT with gso_size=8 and 80 bytes of
+> > > payload. Either skb would be counted as 1 hw_gso_packet plus gso_segs
+> > > hw_gso_wire_packets, even though only one frame went on the wire.
+> > > 
+> > > tso.py reads these counters, so could this give misleading results
+> > > there? Fixing the push path issue described below would also fix this.
+> > 
+> > This couldn't give misleading results there, since no GSO skb in tso.py
+> > can be 164 bytes or less, so none can take the push path.
 > 
-> Unfortunately you can't do that at the moment. You'll have to drop all file
-> handles to the device nodes related to the media device complex if you want
-> to unbind related devices (relatively) safely.
+> Fair, but UDP segmentation may sneak in there. I will check with Joe.
+> Either way, I agree that this is orthogonal.
 
-Interesting. Does Intel plan to fix it, and, if yes, when?
+OK, so with the small mss USO tests that were just applied [1] I ran the test
+on both a thor1 with SW USO and a thor2 with HW USO and the test passed in
+both cases.
+
+It seems like the FW on both devices do not advertise TX push.
+
+@Michael, do any devices with recent FW support the push path? If so, I think
+HW USO might need a patch to avoid the issue mentioned above, maybe something
+like:
+
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -606,7 +606,7 @@ static netdev_tx_t bnxt_start_xmit(struc
+                lflags |= cpu_to_le32(TX_BD_FLAGS_NO_CRC);
+
+        if (free_size == bp->tx_ring_size && length <= bp->tx_push_thresh &&
+-           skb_frags_readable(skb) && !lflags) {
++           !skb_is_gso(skb) && skb_frags_readable(skb) && !lflags) {
 
 
-Kind regards,
 
-Paul
+It looks to me that the SW USO path is unaffected, so this could only affect
+HW USO (I think).
+
+Are there any devices which support HW USO and also TX push? If not, then no
+reason to submit a patch for this.
+
+[1]: https://lore.kernel.org/netdev/20261125013838.3823834-1-joe@dama.to/
