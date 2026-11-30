@@ -1,85 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062449;
-	b=w5odYYYo4PWjE2sPNIou0JuXp9E6G38ygcEQFdPRYMYUemkDUOlQVlGq8HNBn0OuW3Ar
-	 tQxEGV/eVbYCW23wwerKgVY1u4FsrFyLTxZXRNb5aLoanF2jTnT59kYC2HQPNELvypVkG
-	 riHma3wYg+N0gV3QSq4v6JaAv5zeqV6JVesnJcRXdb456P4XwlAgDkyNcMCixwNHyAwPI
-	 ZRLxriq5J7IntIRJAbAGtGwcTSyCTgANLjZT1eNTbZsG/ygrNLFCj/3aUKK4aANhVJm4x
-	 /K8mFnJQV00EsD8t++rwFMrJpkyh64d9pHxjn50hhRrP17SiRdul75d8tjFZQT2MI4g==
+	t=1796062482;
+	b=SNYHk+/cQ7FX0+F9BWdIjgUraYmHBgAcyOrbXeaF/+yG/7yOhkG1EXVhjT7cBYa0cHM7
+	 Z36Iq7n+occNVype/9hJaORRE+yHiXsu7kZ4omHbFmBwPdOHfTsKiudU7jCvHBdAHsXgu
+	 USMYN6HYpLRsvN+0SDd5MeHCPMRj2/q3Hal9MtydclGePX06dHEaGuM6lHYDalXN0PgrX
+	 8FR2oZyL2s0keNPFP01SjFxuxFvSuPRBcme9O1wv4uK1mtsmOaL51Nm5f/wicRuuWXl8Y
+	 GpOj5dYN+iR0tjxSkZtgVZ9g04DoIOSB+CeYN+giPOswQFnt4vAIVba0pKfiHNFdmAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=vJIYckdDX3+h/32Lg6ZgofafJlFz0D8myHQvf+tGp8I=;
-	b=fvCPVpqVkq/U21BFdxhsVpQQOXZqh4tAl7U39d0ZfaCLU498q/CS5jUnpsqeoLuB8YW9
-	 UNEFGS/IfZTXCKFmA20zvt9oVHy+kfxccmezeVdCqobPuGphiAC6SSpIy3AUqFS9b1A9o
-	 uzvmxBCy5ubxnZ1dOMn+ZpCkv2EZqXG/PhHmypnfcfBq6wbJKyyJXVJj3gC4fTnOi6aYg
-	 CseLqDX2vsff6kEsh8iLk+ISsXOg82oc3xN2xy/kzgDkm5rk8YFwwMPC69tZ6X4iaRtqe
-	 oR14g/xH/TMHTVsQ0DN1HwwvnTRPiiuPm+DORsVKZZ6UeUtlAbbACW6JR1Geu2tNMTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062482;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=NG8TvweEkvOSdDgczIy4cIeH7ODN5gu+8bOfbEQpkX0=;
+	b=svtNI0CTNK8EmaXTxKGojyKqtjRvGn43D+f/V6nTD5TMUwq1VPzdfb81Yzr6NvjJyjPq
+	 NPve82qN3TvoIh3bGP0DzVzsibEV3cFDWs6cZMKzBoLkII7Mu+a3W+mggL4FHP/H4LXFh
+	 AyZ+th33v63EoxSekLIAXVK7Hk0I1lvJZ6RlvjkBGY9x3D3OVE3EZPYQTOqoL8Az79qLE
+	 jYfGsR8GylFhb2ZmTCvBx+x6+VADnyuKKY6CXlUwaPa4T147h8dlLuB137RrI8hYKvMMn
+	 X6lHy5Xw6Mnac1FyM/D5xt0W8Z5Tfpjp+F8N1A+qQ/JgA2mrWRHC7RkpTEu7TP6uLfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ZnepTiZn;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUtxCC4Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABE7606A33D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABE7606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB74606A31C;
+	Mon, 30 Nov 2026 18:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ZnepTiZn
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92125687442so105766696d6.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:14:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796062447; x=1796667247; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vJIYckdDX3+h/32Lg6ZgofafJlFz0D8myHQvf+tGp8I=;
-        b=ZnepTiZnZ1XTJfHfmMfonDmnK8HSdprGzm+sY+dn0BMotiBDqpuWo91yI6j7ztOxGN
-         cB/z1ZFlYnUvLaQOYhxcqV0F/0vpeVTEfc/2nZZcRdSplqIQ7XhL0KywNntPCo4za58A
-         vV+YOvtFluIvZfejp+dqItLm8qAEiQ619Ga9ElGccrAKYerD1LTOiiESuYGxvjSvgyft
-         NF8DLx/5vXLmnebaPwBvgVYKYFPeLgqP6v42QX3WAkfc1FpIG9ddGNYUr18/Prul0gBn
-         YColCb4L6GqqnAOyhi+ZU3lniVeGPzqN0dSDb9APl+Fy0+L2Ak66a8aVe66PDtdMGCfm
-         Fcsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062447; x=1796667247;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vJIYckdDX3+h/32Lg6ZgofafJlFz0D8myHQvf+tGp8I=;
-        b=QFi3ycijNp77+kn3D9ko9Gf65c3bTYvlAzJIGEe+o4obn71WFBfSo91uLQ1vaO/9sf
-         0cm0sB7gI9Y0aqcE/Ij6frVB1YZ3GuPWWX8VNmWdb0BEJ7WKQplSamXwWjGMuecFPIfu
-         tDbzC/CLBiHAtLdTOy4FQRwIiQdCZKCgyKMvzM3lvIWHp+mrBsCFyzy2lUFu6Bq7Z9ZW
-         28d0bDmbY/lt2l04C+UrgpvrgGPhaEeirjGpSAr5cRnfaUFD1zICJ+BTtC6LT5f7b66b
-         NsD49evHnMZxQp40aPZI0D74Bf/2FfxcOVAVQuvojlPIVcSSb4CkQgeDyFPuzF9TpKs0
-         VB2w==
-X-Forwarded-Encrypted: i=1; AL+hErEUmGVEwCzVP91RSafI6oPt6GDhHtC1Xeb1PG1QgnJwtwCZCSi96J1CyzU+PxVY5hjqMhE0g3MiUxD5JXs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CCL/OfsRGqEraEQnX0b6Wphg7+wdzJKnY4jxv5mXAgK2Agf5Q
-	/zGK2nC5BL481oC0Xa8LJgasIBYolUIh9BuJ+27WivekFQe2kPseP90njTxcENIwXy8=
-X-Gm-Gg: AZFdTZf4B0p4sAGBXVQS1sDd0U2MCLKtAcl10rfWvIcvqTfntNYZqnbQVMDjy3UjKou
-	aFurljeUG0rK3XpIYrxvias9n6baTizvTdfdJ4O4lo8wCbZa1W42betFFkMYCQafoRxusbbKnnM
-	MIXp1XtwTo0R/TtGAgrcfSnb7YAO9DksEPCpxAtd8QCvXwEsqE8r0rCd1z3mVLEGkls2mtnB+BZ
-	DFK955aDbkSEf8vAcRp00SW+IOI+Md0uVZ8dx1OLZ+C1JaqJDUpN1QgauWAzzLH6s4KEYs2QNI+
-	u+yc4AXlKUdF9s/7wKKrmp4AJ3yWkBXQZnax++XSKdPfmMSV3Wq6Ia9NfZrhj8g0UrwdPO+LuBw
-	beRegKlyp4YDpw7zOtORL0wHnKO9TM9r1H405M/c1sFupDlabWf+yttkkGVFp7U23wL/UEjhN1W
-	3kT+u3JDuLe5IRggkSUWLPIvEEuXnGiNQDqp8HjVeSCPcs4RvsaEMbvNswFUBpVyBXnpFNNSXIY
-	dP54rQtEDew85z1LsVH+5AFz+RuHkbr7SptyJBOpChQLCipOODkJi7Dz1NkKPdnp9RYtq4kB/r1
-	CTTQ71qj/gFkBy8YPhLL+JzRR/IVjUdwSOYRDFqwLg9vZ+Ts3aCsoFOA5QYXWRtZYTkZ/rVlRBA
-	gi12c1knbi9224PEZpPEsPOHIKjn9og==
-X-Received: by 2002:a05:6214:8622:b0:921:7b03:3fa2 with SMTP id 6a1803df08f44-9217b0344e2mr331996596d6.55.1796062446965;
-        Mon, 30 Nov 2026 10:14:06 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bfe82dsm298696636d6.0.2026.11.30.10.14.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:14:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUtxCC4Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5138F1F00898;
+	Mon, 30 Nov 2026 18:14:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796062481;
+	bh=NG8TvweEkvOSdDgczIy4cIeH7ODN5gu+8bOfbEQpkX0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=dUtxCC4Z2kfMibNXjo7TSke8kbKqz/j+OCDn9C/qj117ig2kndpzJ9uTfPz9tsS0B
+	 18fvfRgWQ+arfYx9w5pUhAzUmjCJSgf6awA3nyoQevKSsejPGJECpXM0/++ExPiQhB
+	 q2iCiT12L5zl/aFEJy9SFAO5YPC40xqkm0G0JNzh+037ehqdYf1OpVCystTApmbdpt
+	 tx7Oilb9ey92NDC3nGDMw0o+SBdsLlY0POXLkDasMSQDdSQqBImR2vecOrdwAzniCC
+	 yCY25l2LR0MexsHcH+yCltvSA23LOCliy+rbi193UKGUJcvx4ASy6uUC0USvO2+bnK
+	 2Pg9KZtkeREWw==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 927A3F40066;
+	Mon, 30 Nov 2026 13:14:40 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 13:14:40 -0500
+X-ME-Sender: <xms:EL0Naw3kHh_qeYfk-I3AS7gzavIP8CoWllH5udsuQaZqkuoXnE1kPQ>
+    <xme:EL0Na16blV6mXl8J9kDyfLx8rby20ic3xCu6cWLyxiVvMF5KVFFypluACA1pGjFtm
+    cyabm5JzQVVMT8Bnv2T-49OG3YbTk5PLmg1ONvkzbEnVrOFA0M3t1w>
+X-ME-Proxy-Cause: dmFkZTGXIxoMfgfRscDx5zSXV4wVioFPHHUYJnr0SZX48ocK6Noi+Iw3WfN9bQXhtBe3Hd
+    BUqZG57MeIwZFTTELfLWawMi3wQYmCHwM6Qs+xD8INJnpqeMDH+VZu5MiPbhlwp8X2FAuH
+    YhxJnig49KJ/b/F7nEffJmIbrW1WhHDV7Ja5VBMph8G9+aYoAaZWhPFcsMMaAGDQDM1rBn
+    4XEA2ehMnTTEputoLMJLMeuWyfUjw872XX+W9+8HTnumrwX7UTGFrEDhX30zCMfpt/YqDV
+    90xecCIWqGbdflkdwc9nVpB0IIf5yLzTq1wNLB4UPd2Za1Gq4r8fvsuYUEXbAScJifRbiY
+    N7oilZ8S9SHA274xpVXLyw56n1/eTrsA08B3YsfFcbzf7SV+BONcsZ7YXl3O8/JOq6YVk0
+    URrDR01TUlzlyBWjv08UOxpEdyJ9RFImJjeT+w9UBpsBsQ2Lg6E/BaU5+wHQm/yZAsU0OI
+    n0r8yKq84UmwxNoYMZZDAua3TYPSEadIeHsIHNQZESxoVLrWWRmPYRt1r0qcc+0OJzQrNg
+    fHeyguAdNyTFKtKMljDS/U1pSTYe0iXJFHNKRwE3qLVChmMbBH38+WGHqXpV5JsEMLgbeB
+    YQ7jckXFIVeUMtyZtXQ7z7sJUzlSwcc7VHbU7yfVDZMpJcv86UsyqRLy615A
+X-ME-Proxy: <xmx:EL0Na_836ZkIeY0fPwQz2xJLiku_azC_jB5iCjuUaUwQMfrH57hULg>
+    <xmx:EL0Na3hc4Y7lxuJbL9sPgH-eFWbfGrvcPOcjmd--K2mkenD2AYjDgQ>
+    <xmx:EL0Na4Zo-WWkUzW-JbNFE5NiNjOVNWE5DFTWd6CdQAo1lVin1Smzjw>
+    <xmx:EL0Na08iUEHd5y6O0_XpSQh-ZW-0iFSHF7J0s-_Fi3iFgtfAYv8C4A>
+    <xmx:EL0NayMsUDfvvrUtNDIcF1edrvfMvgyfjXT8IIJIZA5f1hW1uRY3zukc>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 6D97C780070; Mon, 30 Nov 2026 13:14:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,108 +77,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AhEMZep2xdyZ
+Date: Mon, 30 Nov 2026 13:14:20 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Ziheng Wei" <zihengw03@163.com>
+Cc: "Trond Myklebust" <trondmy@kernel.org>,
+ "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Message-Id: <570eea50-ec04-4c3d-a834-0a052981b02e@slotpi15m67>
+In-Reply-To: <20261130134320.1412254-1-zihengw03@163.com>
+References: <20261130134320.1412254-1-zihengw03@163.com>
+Subject: Re: [PATCH v2] lockd: serialize server host->h_rpcclnt across rebind, async
+ submit, and shutdown
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 23/32] mm/mempolicy: check access under
- exec_update_lock
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-In-Reply-To: <20261129-fixes_core_3-v1-23-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-23-f66094116801@kernel.org>
-Date: Mon, 30 Nov 2026 13:14:04 -0500
-Message-Id: <179606244459.412063.15223256711330589043.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> The access check in migrate_pages() can race with concurrent execve(): if
-> the target task execs a setuid binary, migrate_pages() can migrate the
-> pages of the new mm, which the checks would otherwise deny. The impact
-> is limited, but we should just handle it consistently.
-> 
-> kernel_migrate_pages() calls ptrace_may_access() on the target and takes
-> its mm with get_task_mm() later, so the credentials that the check sees
-> have to belong to that mm. execve() replaces the mm in exec_mmap() and
-> the credentials in commit_creds(), and holds signal->exec_update_lock
-> for writing across both.
-> 
-> Let's fix it by holding the target's exec_update_lock for reading until
-> we have grabbed the mm, as move_pages() does ever since
-> commit 13f77972b94c ("mm/migrate: find_mm_struct: fix race between
-> security checks and suid exec").
-> 
-> Regarding dropping the RCU read lock earlier, as explained by Oleg:
-> 
->   "kernel_migrate_pages() calls ptrace_may_access() under rcu_read_lock()
->   for no reason. This is a leftover from before the commit 313674661925
->   ("Unify migrate_pages and move_pages access checks"), where
->   rcu_read_lock() was needed to protect __task_cred(task).
-> 
->   So we can drop the RCU lock right after get_task_struct()."
-> 
-> Waiting for concurrent execve() is not really relevant, and move_pages()
-> already does the same.
-> 
-> This has low urgency, as the impact is limited. No need to CC stable.
-> 
-> Fixes: 313674661925 ("Unify migrate_pages and move_pages access checks")
-> Reported-by: Oleg Nesterov <oleg@redhat.com>
-> Closes: https://lore.kernel.org/r/ahMt6xyUNnacZU8-@redhat.com
-> Suggested-by: Oleg Nesterov <oleg@redhat.com>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify description and comment ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> lockd: serialize server host->h_rpcclnt across rebind, async submit, and shutdown
+>
+> lockd_down() -> lockd_down_net() calls nlm_shutdown_hosts_net(net) while
+> the lockd kthread is still running. nlm_shutdown_hosts_net() shuts down
+> and clears host->h_rpcclnt without holding host->h_mutex, racing with
+> server-side callers:
+> - nlmsvc_grant_blocked() calls nlm_rebind_host() without h_mutex, passing
+>   a freed or cleared h_rpcclnt to rpc_force_rebind().
+> - __nlm_async_call() drops h_mutex inside nlm_bind_host() before reading
+>   clnt->cl_procinfo and calling rpc_run_task(), allowing a concurrent
+>   shutdown to free clnt or allowing a new async task to be queued after
+>   rpc_shutdown_client() has already drained cl_tasks.
+>
+> Add bool h_shutdown to struct nlm_host (initialized in nlm_alloc_host(),
+> set under h_mutex in nlm_shutdown_hosts_net() while detaching h_rpcclnt
+> before rpc_shutdown_client(), and cleared by nlm_reopen_hosts_net() in
+> lockd_up_net() before opening new sockets so any surviving cached host
+> can bind again after a service restart in the same netns). Factor out
+> nlm_bind_host_locked() so __nlm_async_call() pins the server host and
+> holds host->h_mutex across nlm_bind_host_locked() and the non-blocking
+> async rpc_run_task() call, guaranteeing rpc_shutdown_client() sees and
+> drains every submitted task. Also serialize nlm_rebind_host() in
+> nlmsvc_grant_blocked() with h_mutex.
+>
+> Found by LLM-assisted static analysis; the original rebind/shutdown race
+> was reproduced in QEMU+KASAN (slab-use-after-free in rpc_force_rebind())
+> and v2 was compile-tested on x86_64.
+>
+> Fixes: 3b64739fb928 ("Lockd: shutdown NLM hosts in network namespace context")
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-Acked-by: Gregory Price (Meta) <gourry@gourry.net>
+> diff --git a/fs/lockd/host.c b/fs/lockd/host.c
+> index d572cb27533f..06a3734ad2ac 100644
+> --- a/fs/lockd/host.c
+> +++ b/fs/lockd/host.c
+> @@ -146,6 +146,7 @@ static struct nlm_host *nlm_alloc_host(struct nlm_lookup_host_info *ni,
+>  	host->h_server     = ni->server;
+>  	host->h_noresvport = ni->noresvport;
+>  	host->h_inuse      = 0;
+> +	host->h_shutdown   = false;
 
--- 
-~Gregory
+Can a server host created after nlm_shutdown_hosts_net() returns still
+bind a new client? lockd_down_net() shuts down the hosts before it
+closes the net's transports:
 
+fs/lockd/svc.c:lockd_down_net() {
+    ...
+		if (--ln->nlmsvc_users == 0) {
+			nlm_shutdown_hosts_net(net);
+			cancel_delayed_work_sync(&ln->grace_period_end);
+			locks_end_grace(&ln->lockd_manager);
+			svc_xprt_destroy_all(serv, net, true);
+		}
+    ...
+}
+
+nlm_shutdown_hosts_net() drops nlm_host_mutex before
+svc_xprt_destroy_all() runs. A request that arrives on a still-open
+transport in that window reaches nlmsvc_lookup_host(), which can
+allocate a new host here with h_shutdown false. That host can then
+create an h_rpcclnt and queue async replies after the shutdown walk has
+finished. No later step in lockd_down_net() shuts that rpc_clnt down.
+
+The window predates this patch. Still, the commit message promises that
+rpc_shutdown_client() drains every submitted task, and that promise
+holds only for hosts that exist when the walk runs.
+
+Might a flag in struct lockd_net work better than a per-host flag?
+nlm_shutdown_hosts_net() could set it before the walk, and
+nlm_bind_host_locked() could check it under h_mutex. Hosts created
+after the walk would then be covered too, and lockd_up_net() would
+clear one flag instead of walking nlm_server_hosts. Alternatively,
+could lockd_down_net() call svc_xprt_destroy_all() before
+nlm_shutdown_hosts_net()?
+
+
+> @@ -638,6 +651,23 @@ static void nlm_complain_hosts(struct net *net)
+>  	}
+>  }
+>
+> +void
+> +nlm_reopen_hosts_net(struct net *net)
+> +{
+> +	struct hlist_head *chain;
+> +	struct nlm_host *host;
+> +
+> +	mutex_lock(&nlm_host_mutex);
+> +	for_each_host(host, chain, nlm_server_hosts) {
+> +		if (net && host->net != net)
+> +			continue;
+
+The only caller, lockd_up_net(), always passes a non-NULL net. Maybe
+the "net &&" test isn't needed here?
+
+
+> diff --git a/fs/lockd/lockd.h b/fs/lockd/lockd.h
+> index 55958e490ee4..68d10d0aa48f 100644
+> --- a/fs/lockd/lockd.h
+> +++ b/fs/lockd/lockd.h
+> @@ -93,6 +93,7 @@ struct nlm_host {
+>  				h_server     : 1, /* server side, not client side */
+>  				h_noresvport : 1,
+>  				h_inuse      : 1;
+> +	bool			h_shutdown;
+
+
+Nit: the neighboring fields carry a short comment and h_shutdown does
+not. A few lines further down, the h_mutex comment still reads "mutex
+for pmap binding". After this patch, h_mutex also protects h_rpcclnt
+and h_shutdown for server hosts. Could h_shutdown get a comment, and
+could the h_mutex comment be updated to match? If h_shutdown stays in
+struct nlm_host, could it also sit next to h_mutex, which protects it?
+
+
+> diff --git a/fs/lockd/svc.c b/fs/lockd/svc.c
+> index 8e1b1735acaf..c467b61de03b 100644
+> --- a/fs/lockd/svc.c
+> +++ b/fs/lockd/svc.c
+> @@ -231,13 +231,17 @@ static int lockd_up_net(struct svc_serv *serv, struct net *net,
+>  	if (error)
+>  		goto err_bind;
+>
+> +	nlm_reopen_hosts_net(net);
+> +
+>  	error = make_socks(serv, net, cred);
+>  	if (error < 0)
+> -		goto err_bind;
+> +		goto err_socks;
+>  	set_grace_period(net);
+>  	dprintk("%s: per-net data created; net=%x\n", __func__, net->ns.inum);
+>  	return 0;
+>
+> +err_socks:
+> +	nlm_shutdown_hosts_net(net);
+>  err_bind:
+
+nlm_shutdown_hosts_net() does much more than undo
+nlm_reopen_hosts_net(). It expires every server host in the net, frees
+their lock resources, runs a GC pass, and calls nlm_complain_hosts(),
+which logs "couldn't shutdown host module" if any host is still
+referenced. Is that full teardown wanted on a make_socks() failure?
+
+With a flag in struct lockd_net, this error path would only need to
+set the flag again.
+
+
+--
+Chuck Lever
