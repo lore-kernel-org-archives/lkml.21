@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062327;
-	b=vagBwpvTWY8exg6L3J/BdupBIg/ue2uH7/8eIzmKOVPJcEDAlvEZRiANxXooXxU0iYFC
-	 WTmk9ceganq4F4SOWHi2WTIxhx+KY/A6GN5PS6r+PEghvXqz0LBiPB37A0z3bh5SfO/c/
-	 WxKkMhWqjy0LMWUmTFKYEOfUzOgtc6UGAGpR07i/9eJJdgzNxZ0fcqMg51BkJmsqyEOmV
-	 2heAZI99lIlKHZ+s6+WDJpN3yIXCGX7NxSOv3v5IKPi240Jpyvki2NiaA5T4WiEzjnBeD
-	 MAU2wPkH49odBrC5XG+IG9vIZlkULljtF5cWPYg6+nv3wgHz8+8r3IkngqtCmmhxG9w==
+	t=1796062328;
+	b=SIZpb1MSNQJ4JqjGJbe6ULmv+GenItqYAykNkpDoqI/NvGbZ+ED4bHx/UsMYN1KWQR2h
+	 DXGK3fE64qBNoBpF9lapqwGzEGl/4ivb7IdXNy6YE/WJJ7cW1hoLUaUN/L0fkJPIKh0Gf
+	 ZZ/TvCYoYORkjJJvsOtqD1zXFX0XNOnOQWHEXm+F/GPggtjGVxZlyuEuhvtLsw9MOTat+
+	 6F2Z/NJZFf1Fio+rMGawKmgsn6I6AkA3WPp9idPqaSDg0qka9/qTyeEiC6xTFcrbJgMhq
+	 tR1trmuv9lYXZQIV0eNqUHoA23JN1li/NXudMOnGDo4C+Z+/A8MplyVlqfDP+MkdSFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062328;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AL6rLL8DM8EGKvX98NxOg2UC+t/F4dFYqlO0U21iIaY=;
-	b=iGhKylSowtnOyktspnU58Tt0HiH1hQsvc1pu6BxOkTR8Ih/70QuuiYH0NtnB3RHzNJGi
-	 919uh2aDj4/GKn43whueGERYlJLPZbSretGQsZzCgxIDBZDIlPWoBF988NfQ/8ARHfMKx
-	 8rewc66sAhfYD0P+XdWkY6ypnU8iqcewdBb9Fox7gyk65kZXAEoX7N2B1NZHw2u/PVNUs
-	 0+XxHQD96w4wUiAqscx5r/90Z5S3QsHqXfN1+36I+Z+loD1wxsLiWhqRYPWT927IRclmK
-	 qA3+ZROlr+4fAWtfYap8uPeOqoO4h71TRh1mdkgpkqGjSe8T9g3+hlsdWa2LQulIe1A==
+	bh=xVvJN78gf5leuEre76VxkHpwr7zERsg9jqwkqWrr1tg=;
+	b=hWvMS0TK+eMciSomwdsf498iJXeZ45lfZ2qJ3ck4k/q7Kdlv7+T+GxUlESOrGH5ynGKR
+	 M6xxSU2D++rWbqiaR4OPWgCCWtaOSA7TLdCwq/jSWG1zzbgdC7Xtwrj0SD718Ws6SfTmf
+	 piXpyj2cv4zD00wdY4U5IQ/S7GJxS3RI/S26azoFujXqybjehhKZFCgEWVcy3501raNYh
+	 6pZuWIQMO5YxjEcKJIjQJAFxu3P5H3QMv3Hsb7p8NF2lY1s0Lhny9z23gH7l3JFonY4kr
+	 LyPAV1SWIKura6Tj5+btUVBQCJH9FqdqAukLCtzf2o7g7hIRLryLM5tRgslDMxKSOSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyaCQ+wh;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kv+VB6ew;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F41606A680
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F41606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ADC8606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:12:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ADC8606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyaCQ+wh
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso7133877a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:12:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kv+VB6ew
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso4677194a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:12:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796062326; x=1796667126; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796062327; x=1796667127; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AL6rLL8DM8EGKvX98NxOg2UC+t/F4dFYqlO0U21iIaY=;
-        b=cyaCQ+whbKZpeY0CI67tIbWFST0yyWyuZj+djqsFjXYDfFunRGNNdH84ooAUcGv7a8
-         5n+uYOEFEwGalmnMj7GjyLcdaLS1RgLDySqhPSTpYkxg+ytH/5rkFNFg7ofGXksAY0R8
-         qFGikE/rBEU3vSl0ShRQ/msZOEqTcXVdmOYDlXSFeGlVdwWsqRq9zzJvO33U5reEVMJh
-         vIJT4PsmAbqomgpRXIzGOaqgcyo3J5qTF2nxaKxL6A56nz6Ks+x92UZvbq9tlYfkMUsx
-         G+cDKJfdWKlYl+NQRSfqrt1GkdesNJ42eMBjgEpfXS+lg+Vx88jqu26zjFZfMAU1wPg4
-         NZsQ==
+        bh=xVvJN78gf5leuEre76VxkHpwr7zERsg9jqwkqWrr1tg=;
+        b=Kv+VB6ewefuOjJFhY9GA+cRGfDQVWaDn0s3C20W+LllNmAIH/seZ4fGeRN45v+S88F
+         WRvQmqgjPO9ITrxt6ByoizvCI+II1PEHjyzKyEUGRe2S/SOgz/dTxp/VzK+2rlO/Cgun
+         NmCvNBNIiTqMa/k/RrTepwAep1KY+CC6VynxpbOjiWBGuc8Wdsriv6WbnB/cYCaS6k1g
+         1gjkLXFAHfvvXmIaYVMFPMflj19fji8kr5BHtlc49coW/IfCZiglgo7Qgt/O8gKVThXZ
+         r8cTe+gEmvRehJZzAq+1/fXoEUDTzj2udBAd/Ah001EFXSgJePovFPX0sLNX6CdUuF5b
+         bSlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062326; x=1796667126;
+        d=1e100.net; s=20260707; t=1796062327; x=1796667127;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AL6rLL8DM8EGKvX98NxOg2UC+t/F4dFYqlO0U21iIaY=;
-        b=i5Wn9PQULJjTeUC0c8SHFu5/sM4dpNAnX+lHBfhJZOBaa9daT8k/945FcghjLQh17w
-         +JIJla2ZUZdiq4Fx72FTCkViy6uknzZlXBAaPgf3BjiK8MrbZjLtaB3kLZsvdeXTEbXK
-         FqDmyonGaF2vIZtOjIVQGF+vpQhvbrg5s8UpMLb691sAkGAxbI0njgdOeoYEp4Z7iB3T
-         EDLElJSnS84vsZTsR7CD0Lmr1cdU6PU/sgAYHPIx8LJe/R8Rg1BODB+on9CDVG/4XK4H
-         YOswGCEhzWVJkDHM0jbuPeglOq1Ku+hIabz02sdXZqDo4oDKgeRzp0x/xB0nTaYU2apH
-         l7yQ==
-X-Forwarded-Encrypted: i=1; AL+hErE98fu9ur9eyl70z3jfdPgHigdKYQzrFt6kYaytrmqPfGcIkbdWe7bKkMNXm9Xye/BS1a2kJkcndnpwCDE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/qHN6cTQ07MhdXYmXyI1aICEGtiM8EPsgzfrpzlv4WOOKh4XV
-	lxTV2P9h9o2/kAgweGhDWtO9KDiF1VviUV4h2poG67LoRmuzeQhDuOSh
-X-Gm-Gg: AZFdTZeDF+8dRckXYao8lJ2p1A9khYJ1QcUFmoe3ARFBem4WDYdmGfIehYKpQMI3xbB
-	YME0RWRugynI5duNUPAcPYJtsDNrsnkLxsDglP+lvL7837ABkRBkU9iWXbom2sXkZRd0Ug+iSIV
-	KBfZnXBqpmc4SvWFnkJEWpwkVwn8lMBJ+Gc60F8ZUegyCgul5dk7JuGht2XX7Q8/BF0j2eJxJVe
-	j17XXBSTtuRt0/4W6ltzmKHLXP9lPHaRpLsjRNGE+uE+PEsRIEh6vFXsG2XhwDCmTf5MZt7sDdp
-	DO8iIHUQsRT1b1SUvD2m4KNY7HUBSWEErqPxMsezRpOMp8H83JAJpmnfmMGmamZHhP5CI3HqmZw
-	Rv2hnoFMJ1GEhn83vJgk+JAFknx4WAKwYiP6JCu7KJH5Wse+YJuNqFsMcf+n2TfsbfHfmcm0mRE
-	+6Itbq9MBPp0BBEsd+T0wF1x45ofmeCqxvq5VuXROSwCnaIw61K7LUIvtZf/6VehLcpM3yLhSsR
-	G6PmrV774SsvLUtP0lq/Ge3MFgbNvAzq5e6o5OSiAABdVLGk/bpzmysoRcfPoP+j1RJoK4WRh/I
-	zmjSRtxAwfvla0G0uLg9VHYOw+aVikbl3YEiEWyrKv3wmJwdH0dMiK0V+DT6StZIsoPquo6caWG
-	93jPHLkPNtavzYOtNADi+rUO/diOY5Hr1F4ERzqJxn5422IwmbBO3Wre6Ng0vcWVDySXH94/iQ0
-	xPgIElwezUoi2YCyhTp2SrlemmsHzBImaSEDCT7JsJRA==
-X-Received: by 2002:a17:90b:2f8c:b0:3b0:b556:ba9b with SMTP id 98e67ed59e1d1-3b41c9b227fmr32312078a91.23.1796062326311;
-        Mon, 30 Nov 2026 10:12:06 -0800 (PST)
+        bh=xVvJN78gf5leuEre76VxkHpwr7zERsg9jqwkqWrr1tg=;
+        b=lvCKL337hM6QdppbI4nYS5lNlujg/k8AC27IVg+neJsSif/1CGDTgOrwAdehhpnFlV
+         vTAvBnYihpMLuMRBpKuO/oEKs4kG7Q866iOOZXxHtdSzol+nKDmFEpdWDKCtMuC0pyxb
+         ui86/htPV6LCX2GErw+N/BWVR1IGC5d74TxgDw9i3aC4Np0AGu6Z264eQhSmPT4fn9Ji
+         vVLmt/U0BY9sd6lXT8F+a5qVLNJov4Ta0OI/ozVTXJT3ALmRj8x7CC4gIQJDJyR5oV66
+         iqIvZGoh6XkI4o1B4NnTTAWm1WG16zs++hiMsVyfHkUD82Am1+ywRjLvYOtzAfuTjo/t
+         yYYw==
+X-Forwarded-Encrypted: i=1; AL+hErEjirnzfSTar3HFLxBUfE11fjyVeMEAbb6foBppL2rmchnJRRSWg3BQkikQoXXaiSWxfVDAJhHh0c4SGJY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fqw7ZOnLyy+hTKIkZHVQ1etOJn+KGwfnwAUhnresYCWc+YlbX
+	4HQc3fcr8ixoWqHJ+SiqHeygUTEliWaBcxhz72+Vhos3pMawlZDH5LFl
+X-Gm-Gg: AZFdTZcrK/sr3OCSHhkQ0dQ1tF2uoqT1bFs7Xe8UZJBRaULM6ufUg3Nsxhu9aSg2WBD
+	t0u1iKB7VNZh1fkG0UBiQ6uNA6za6XYrUInD53yhIDSvAFXTM9IMB3d2LyXywPGK5u0iFS29Vk6
+	txtm/ESwvOJ65wPX96MAYOoY7hgEwxgksheKOK+CPvQRRLMQLJaXyG/+ntLEFY8u+y4MhxlvGtD
+	zmD2sKgSEMsOFS64/j5ik8ooClffLZcNQRyQIy0kwvcaqRzkV+OpPYfwzfSevgF/ye2m15XZPGo
+	1Sm6/veay/QY3dlkYFMfcraQFqfyxYAPpFVTKa8XoZ3RPv9i4v+PIdbZhl1HpeKdN0kUBazviH6
+	BdbkGc2NgwerOZFqmb9kFWv9Krn9aOB7qJoRoQRdxMWT7A+WFi+0IWzuJchfpVBbRzpAv037/u8
+	AiUcXt0tM7/Eximia45pMhZpcbEYA13FRRnRDy2xePjPcn6dr87sWYBSW7QnzxDY6BplcdORjwO
+	Pr8zCNB9urcwkxDLSU925WHZc9KI9vnpbEMJcGqE2FrClrzgD+B+ne8/zxdYZZNksMp0W7U2Dnf
+	lrae+edSEE0CG1xqW6WCIUqxjEnOXrNN5gGJrUx/u0tGF4TlkA7xnwdsQJwXDHRIMk+HK0LLUxw
+	zr5ZtRgMao7teKLLFUskNf+eQfHHGGwFoxibAvzAc7TDsE27SdxNBY/H4jrI/X7lYD+jmvJF3nH
+	i+eDCCaH5C9MU3FA70bQeK+BJ/guxGFFTkDMKaWfoa
+X-Received: by 2002:a17:90a:e7d0:b0:3ab:e588:c275 with SMTP id 98e67ed59e1d1-3b41c8d4881mr31287467a91.20.1796062327002;
+        Mon, 30 Nov 2026 10:12:07 -0800 (PST)
 Received: from sid-dev-env.cgrhrlrrq2nuffriizdlnb1x4b.xx.internal.cloudapp.net ([4.155.54.158])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm37919254a91.5.2026.11.30.10.12.05
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm37919254a91.5.2026.11.30.10.12.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:12:05 -0800 (PST)
+        Mon, 30 Nov 2026 10:12:06 -0800 (PST)
 From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 To: Paulo Alcantara <pc@manguebit.org>
 Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
@@ -93,9 +93,9 @@ Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
 	Gillian Laming <glaming@microsoft.com>,
 	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] smb: client: drop dentries for dying cached dirs during unmount
-Date: Mon, 30 Nov 2026 18:11:58 +0000
-Message-ID: <20261130181159.93456-2-sidchintamaneni@gmail.com>
+Subject: [PATCH v2 2/2] smb: client: fix busy dentry on unmount from cancelled deferred close
+Date: Mon, 30 Nov 2026 18:11:59 +0000
+Message-ID: <20261130181159.93456-3-sidchintamaneni@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130181159.93456-1-sidchintamaneni@gmail.com>
 References: <20261130181159.93456-1-sidchintamaneni@gmail.com>
@@ -110,143 +110,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During unmount, cifs_kill_sb() calls close_all_cached_dirs() to release
-all cached directory dentries and flush cfid_put_wq before calling
-kill_anon_super(). Three races allow a cached_fid's dentry reference to
-outlive close_all_cached_dirs() and trigger a busy-dentry panic in
-generic_shutdown_super():
+When cifs_close_deferred_file(), cifs_close_all_deferred_files(), or
+cifs_close_deferred_file_under_dentry() cancels a pending deferred close
+via cancel_delayed_work(&cfile->deferred), the cifsFileInfo is moved to
+a thread-local stack list (file_head) before open_file_lock is dropped
+and _cifsFileInfo_put() is called outside the lock.
 
-1. When invalidate_all_cached_dirs() or cfids_laundromat_worker() runs
-   concurrently, it moves cached_fid entries from cfids->entries onto
-   cfids->dying under cfids->cfid_list_lock, then drops cfid_list_lock
-   before laundromat_work runs on cfid_put_wq. If close_all_cached_dirs()
-   runs in that window, it only walks cfids->entries (missing
-   cfids->dying) and flushes cfid_put_wq before laundromat_work is
-   queued, leaving cfid->dentry held:
+Because tcon->openFileList is shared across superblocks using the same
+tree connection, a concurrent operation or unmount on a sibling mount
+sharing the tcon can cancel a deferred close work item belonging to a
+superblock that is concurrently unmounting. Once cancel_delayed_work()
+removes the work from deferredclose_wq, cifs_kill_sb() observes neither
+a pending delayed work item on deferredclose_wq nor a non-zero
+outstanding_rreq counter, and proceeds to kill_anon_super() before
+_cifsFileInfo_put() drops cfile->dentry:
 
-  Thread 1 (umount)               Thread 2 (reconnect / open_dirs)
-  -----------------               --------------------------------
-                                  invalidate_all_cached_dirs()
-                                    spin_lock(&cfid_list_lock)
-                                    list_move(&cfid->entry, &cfids->dying)
-                                    spin_unlock(&cfid_list_lock)
-  cifs_kill_sb()
-    close_all_cached_dirs()
-      spin_lock(&cfid_list_lock)
-      walks cfids->entries (empty)
-      spin_unlock(&cfid_list_lock)
-      flush_workqueue(cfid_put_wq)
-    kill_anon_super(sb)
+  Thread 1 (umount sb1)            Thread 2 (sibling mount / rename)
+  ---------------------            ---------------------------------
+                                   cifs_close_all_deferred_files(tcon)
+                                     spin_lock(&tcon->open_file_lock)
+                                     cancel_delayed_work(&cfile->deferred)
+                                     list_add_tail(..., &file_head)
+                                     spin_unlock(&tcon->open_file_lock)
+  cifs_kill_sb(sb1)
+    cifs_close_all_deferred_files_sb()
+      [delayed_work_pending == false]
+    flush(cifsoplockd_wq)
+    flush(deferredclose_wq)
+    wait(outstanding_rreq == 0)
+    flush(serverclose_wq)
+    flush(fileinfo_put_wq)
+    kill_anon_super(sb1)
       -> generic_shutdown_super()
          BUG: Dentry still in use (1)
          VFS: Busy inodes after unmount!
-                                    mod_delayed_work(cfid_put_wq,
-                                                     &cfids->laundromat_work, 0)
-                                    dput(cfid->dentry) [too late]
+                                     _cifsFileInfo_put(cfile, true, false)
+                                       dput(cfile->dentry) [too late]
 
-2. When two mounts share a cifs_tcon, close_all_cached_dirs() detaches
-   cfid->dentry from cfids->entries without checking whether the dentry
-   belongs to the unmounting superblock. This both clears cfid->dentry
-   on live cached directories belonging to the sibling mount and allows
-   cifs_sb1 to steal a dentry belonging to a concurrently unmounting
-   cifs_sb2, letting cifs_sb2 reach kill_anon_super() before cifs_sb1
-   calls dput().
+Fix this by incrementing cifs_sb->outstanding_rreq while still holding
+open_file_lock whenever cancel_delayed_work(&cfile->deferred) succeeds,
+and decrementing it (waking any waiter in cifs_kill_sb()) after
+_cifsFileInfo_put() completes.
 
-3. When two mounts share a cifs_tcon and drop_cached_dir_by_name() (for
-   example via rmdir on the sibling mount) drops the final reference in
-   close_cached_dir() -> smb2_close_cached_fid(), it deletes cfid from
-   cfids->entries under cfids->cfid_list_lock, unlocks cfid_list_lock,
-   and calls dput(cfid->dentry) synchronously outside cfid_put_wq. A
-   concurrent unmount of the superblock owning cfid->dentry can finish
-   close_all_cached_dirs() and reach kill_anon_super() before that
-   dput() completes.
-
-Fix these by walking both cfids->entries and cfids->dying under
-cfids->cfid_list_lock in close_all_cached_dirs() while filtering for
-dentries belonging to cifs_sb, and by detaching cfid->dentry under
-cfids->cfid_list_lock in smb2_close_cached_fid() while holding
-cifs_sb->outstanding_rreq across dput(dentry).
-
-Fixes: 3fa640d035e5 ("smb: During unmount, ensure all cached dir instances drop their dentry")
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
 Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 ---
 Changes in v2:
-- Filter cfids->entries and cfids->dying in close_all_cached_dirs() for
-  dentries belonging to cifs_sb.
-- Fix function name in commit description.
+- Update Fixes: tag to 340cea84f691 ("cifs: open files should not hold
+  ref on superblock").
 
- fs/smb/client/cached_dir.c | 35 +++++++++++++++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+ fs/smb/client/misc.c | 32 +++++++++++++++++++++++++++++---
+ 1 file changed, 29 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
-index 50217f47a0ed1..2c6243cbe10e4 100644
---- a/fs/smb/client/cached_dir.c
-+++ b/fs/smb/client/cached_dir.c
-@@ -467,6 +467,8 @@ __releases(&cfid->cfids->cfid_list_lock)
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index 72a986bfaefc4..5072efd0ea568 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -502,15 +502,19 @@ cifs_close_deferred_file(struct cifsInodeInfo *cifs_inode)
  {
- 	struct cached_fid *cfid = container_of(ref, struct cached_fid,
- 					       refcount);
-+	struct cifs_sb_info *cifs_sb = NULL;
-+	struct dentry *dentry;
- 	int rc;
+ 	struct cifsFileInfo *cfile = NULL, *failed_cfile = NULL;
+ 	struct file_list *tmp_list, *tmp_next_list;
++	struct cifs_sb_info *cifs_sb;
+ 	LIST_HEAD(file_head);
  
- 	lockdep_assert_held(&cfid->cfids->cfid_list_lock);
-@@ -476,10 +478,19 @@ __releases(&cfid->cfids->cfid_list_lock)
- 		cfid->on_list = false;
- 		cfid->cfids->num_entries--;
+ 	if (cifs_inode == NULL)
+ 		return;
+ 
++	cifs_sb = CIFS_SB(cifs_inode->netfs.inode.i_sb);
++
+ 	spin_lock(&cifs_inode->open_file_lock);
+ 	list_for_each_entry(cfile, &cifs_inode->openFileList, flist) {
+ 		if (delayed_work_pending(&cfile->deferred)) {
+ 			if (cancel_delayed_work(&cfile->deferred)) {
++				atomic_inc(&cifs_sb->outstanding_rreq);
+ 				spin_lock(&cifs_inode->deferred_lock);
+ 				cifs_del_deferred_close(cfile);
+ 				spin_unlock(&cifs_inode->deferred_lock);
+@@ -528,11 +532,16 @@ cifs_close_deferred_file(struct cifsInodeInfo *cifs_inode)
  	}
-+	dentry = cfid->dentry;
-+	cfid->dentry = NULL;
-+	if (dentry) {
-+		cifs_sb = CIFS_SB(dentry->d_sb);
-+		atomic_inc(&cifs_sb->outstanding_rreq);
-+	}
- 	spin_unlock(&cfid->cfids->cfid_list_lock);
+ 	spin_unlock(&cifs_inode->open_file_lock);
  
--	dput(cfid->dentry);
--	cfid->dentry = NULL;
-+	if (dentry) {
-+		dput(dentry);
+-	if (failed_cfile)
++	if (failed_cfile) {
+ 		_cifsFileInfo_put(failed_cfile, false, false);
 +		if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
 +			wake_up_var(&cifs_sb->outstanding_rreq);
 +	}
  
- 	if (cfid->is_open) {
- 		rc = SMB2_close(0, cfid->tcon, cfid->fid.persistent_fid,
-@@ -576,6 +587,9 @@ void close_all_cached_dirs(struct cifs_sb_info *cifs_sb)
- 			continue;
- 		spin_lock(&cfids->cfid_list_lock);
- 		list_for_each_entry(cfid, &cfids->entries, entry) {
-+			if (!cfid->dentry ||
-+			    CIFS_SB(cfid->dentry->d_sb) != cifs_sb)
-+				continue;
- 			tmp_list = kmalloc_obj(*tmp_list, GFP_ATOMIC);
- 			if (tmp_list == NULL) {
- 				/*
-@@ -594,6 +608,23 @@ void close_all_cached_dirs(struct cifs_sb_info *cifs_sb)
- 
- 			list_add_tail(&tmp_list->entry, &entry);
- 		}
-+		list_for_each_entry(cfid, &cfids->dying, entry) {
-+			if (!cfid->dentry ||
-+			    CIFS_SB(cfid->dentry->d_sb) != cifs_sb)
-+				continue;
-+			tmp_list = kmalloc_obj(*tmp_list, GFP_ATOMIC);
-+			if (!tmp_list) {
-+				cifs_tcon_dbg(VFS, "Out of memory while dropping dentries\n");
-+				spin_unlock(&cfids->cfid_list_lock);
-+				spin_unlock(&cifs_sb->tlink_tree_lock);
-+				goto done;
-+			}
-+
-+			tmp_list->dentry = cfid->dentry;
-+			cfid->dentry = NULL;
-+
-+			list_add_tail(&tmp_list->entry, &entry);
-+		}
- 		spin_unlock(&cfids->cfid_list_lock);
+ 	list_for_each_entry_safe(tmp_list, tmp_next_list, &file_head, list) {
+ 		_cifsFileInfo_put(tmp_list->cfile, false, false);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
++			wake_up_var(&cifs_sb->outstanding_rreq);
+ 		list_del(&tmp_list->list);
+ 		kfree(tmp_list);
  	}
- 	spin_unlock(&cifs_sb->tlink_tree_lock);
+@@ -543,12 +552,15 @@ cifs_close_all_deferred_files(struct cifs_tcon *tcon)
+ {
+ 	struct cifsFileInfo *cfile, *failed_cfile = NULL;
+ 	struct file_list *tmp_list, *tmp_next_list;
++	struct cifs_sb_info *cifs_sb;
+ 	LIST_HEAD(file_head);
+ 
+ 	spin_lock(&tcon->open_file_lock);
+ 	list_for_each_entry(cfile, &tcon->openFileList, tlist) {
+ 		if (delayed_work_pending(&cfile->deferred)) {
+ 			if (cancel_delayed_work(&cfile->deferred)) {
++				cifs_sb = CIFS_SB(d_inode(cfile->dentry)->i_sb);
++				atomic_inc(&cifs_sb->outstanding_rreq);
+ 				spin_lock(&CIFS_I(d_inode(cfile->dentry))->deferred_lock);
+ 				cifs_del_deferred_close(cfile);
+ 				spin_unlock(&CIFS_I(d_inode(cfile->dentry))->deferred_lock);
+@@ -566,11 +578,18 @@ cifs_close_all_deferred_files(struct cifs_tcon *tcon)
+ 	}
+ 	spin_unlock(&tcon->open_file_lock);
+ 
+-	if (failed_cfile)
++	if (failed_cfile) {
++		cifs_sb = CIFS_SB(d_inode(failed_cfile->dentry)->i_sb);
+ 		_cifsFileInfo_put(failed_cfile, true, false);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
++			wake_up_var(&cifs_sb->outstanding_rreq);
++	}
+ 
+ 	list_for_each_entry_safe(tmp_list, tmp_next_list, &file_head, list) {
++		cifs_sb = CIFS_SB(d_inode(tmp_list->cfile->dentry)->i_sb);
+ 		_cifsFileInfo_put(tmp_list->cfile, true, false);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
++			wake_up_var(&cifs_sb->outstanding_rreq);
+ 		list_del(&tmp_list->list);
+ 		kfree(tmp_list);
+ 	}
+@@ -618,6 +637,7 @@ void cifs_close_deferred_file_under_dentry(struct cifs_tcon *tcon,
+ {
+ 	struct file_list *tmp_list, *tmp_next_list;
+ 	struct cifsFileInfo *cfile, *failed_cfile = NULL;
++	struct cifs_sb_info *cifs_sb = CIFS_SB(dentry->d_sb);
+ 	LIST_HEAD(file_head);
+ 
+ 	spin_lock(&tcon->open_file_lock);
+@@ -625,6 +645,7 @@ void cifs_close_deferred_file_under_dentry(struct cifs_tcon *tcon,
+ 		if ((cfile->dentry == dentry) &&
+ 		    delayed_work_pending(&cfile->deferred) &&
+ 		    cancel_delayed_work(&cfile->deferred)) {
++			atomic_inc(&cifs_sb->outstanding_rreq);
+ 			spin_lock(&CIFS_I(d_inode(cfile->dentry))->deferred_lock);
+ 			cifs_del_deferred_close(cfile);
+ 			spin_unlock(&CIFS_I(d_inode(cfile->dentry))->deferred_lock);
+@@ -640,11 +661,16 @@ void cifs_close_deferred_file_under_dentry(struct cifs_tcon *tcon,
+ 	}
+ 	spin_unlock(&tcon->open_file_lock);
+ 
+-	if (failed_cfile)
++	if (failed_cfile) {
+ 		_cifsFileInfo_put(failed_cfile, true, false);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
++			wake_up_var(&cifs_sb->outstanding_rreq);
++	}
+ 
+ 	list_for_each_entry_safe(tmp_list, tmp_next_list, &file_head, list) {
+ 		_cifsFileInfo_put(tmp_list->cfile, true, false);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
++			wake_up_var(&cifs_sb->outstanding_rreq);
+ 		list_del(&tmp_list->list);
+ 		kfree(tmp_list);
+ 	}
 -- 
 2.43.0
 
