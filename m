@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052223;
-	b=SpI8UpVEggDnbNV4nJ9zIlPa1NaqMk2Qazr9dMGpwGOyT301TUfaXKjIviy8XI9JTozH
-	 JUxM2UDMzDgivkOGVDRTx1KAnIm3Cj+9cmk2v8krucxqMvyPbte9YyP5R0h/niSZr7zQN
-	 CjN3WWNvbqjSm5/XaB77ZDmS0t5LIQBV5jo32ek6xPrlScIs+9RZTm7mRfHJLZ7Ie5GS0
-	 Oj/QsL1mxcZ9LOiYRCXX3n9HH+TjEQTE2rhrRpHFfVmuo/9I6krV76bDxbHv2aGviWoFJ
-	 80BDSDrzFhV10auXSmEjzcaH4Y1EdHXU2T103QBZfHkzWyWWWeGtJglpGsjiKCuiwJw==
+	t=1796052234;
+	b=5gisLCg4cv+QjhnweUHAz4ViVRCJy60XoEG3M3qus1dOEiwHQchIBFpvOsjlZ4RhgG7j
+	 NULGTJREatWm/OY2OEDqk5eimJEGeYn5qmxzrNWbYOuwLSRe6Bb/3M2QvCU7AN59iKnHS
+	 Zxif2ElxErwj54A1N9g5SNy/Q3V1do8PujsE0Cqzk4uTxMiRHPUzwA5omZ5PcKNPTRB1K
+	 qkkvjo3MFoqRVq+wSEuWOeBeupQwmZu5OhbrH+ndbTFe73IQqgeNRFrr6JeGi+yiXyhjD
+	 /1xxIO/7BnuNxdOKhVZIdVEHXOPmY+wsvopz7ZjJjfPFJrkIxIUnBEN8VP8/Qk3EzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052223;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=0FXpIDKYGUp1xIOj/pKJ+gHVVvoTNkLiawUzkoaxX2A=;
-	b=CZysvNEvq4qpCLzLImG6gAhX4tNEatCMrNDRyGUghXswq57x49+Iws4AyFaTAZhH0w1H
-	 LiIyjesDZaeAYl/+BK6bjq8e9i/eh+RH9RWjI8+xnp3xHa1IYRnpT/0YqOElYBAH2WwjJ
-	 bn51gCoNPE50DC1beTGSa7j5VW/BxbqftxmLhf4V3CBGVGhdOPajrCzc9DpObm0uyVodF
-	 8fU5oDdXx0N0R/7pJ23LAI4MV1GbIF0GdL0aiUxbzLPE4S1/6oFZNXSbL9boQplwgDqtM
-	 DcIXFig0H05JUIzanlSZG0bmPWxMr5fX+KqF/oB9mCCcczqjkdNjRT7mg/apZ8LhELA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052234;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
+	b=RRRMvz/nLBvTpiKXK/dagzecSTzTa1gF4nfH9m73oL3N1/i1g92/2UTZUAKehe+1fQLq
+	 njfRRxNd+Wn+eQ9MvCaPoHXKHaOmorIz6invKaio55knY5OOuqDiWl7MMERWi7XREw7b2
+	 XptQiJOopG3eGINthPbIhryB98JOdCOmqTbGNGKHeBwQfY9M+oiNntZW1ftG+Q39Naw6n
+	 Qn63EQ2NDSJ3IdELRLWItKYXTUW4ukHRxvoJuwao5j4rfEhczkt7681+TQUZf6mPS8SsP
+	 lUjNL3HCBkUneeXijo51qI5j7ocSmnet33iSagLj0cNWSZ8gyNbbT2/0mS72I0xkJ9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WpXb33CK;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0tvWkfiu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cSYVDreS;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81DB606A33C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:23:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81DB606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D561606A325;
+	Mon, 30 Nov 2026 15:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D561606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WpXb33CK
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4ba01393800so29130505e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:23:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796052221; x=1796657021; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0FXpIDKYGUp1xIOj/pKJ+gHVVvoTNkLiawUzkoaxX2A=;
-        b=WpXb33CKAnXA0YmHj1LbKD7b5/Ea57WOPBdGWyXx1HlpzMRuHtzEIOkYtHggW0g6u4
-         Cu3iAAk8fX5MEaAOSaOjtAZb4CdHhpFX2cemlMpJzYaKgXi/TakeOEtl6AhqlR6QVcKw
-         HvcsnU3oe6aM0h9kbmsf9NTE9uX4eVWjzUjftOYWj43LLBURg4DSK7PVHTabsScKnysg
-         ljpKuzFamoKdMVqC99C2kuacwcuAOVeL3v3Jzuqtqo1KKlg+auiI/Xp77+Ln2p9ejnp1
-         DZEBpDiEkX91cYMqzd7T5Nn5zMtNuSks1vFqdyFcC+s78mpE9nRnzVs6kAtPQzjpkWVr
-         O/bQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052221; x=1796657021;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0FXpIDKYGUp1xIOj/pKJ+gHVVvoTNkLiawUzkoaxX2A=;
-        b=EAOw8VZAPtRTI0jiY7wHVAOqEonR+okVOy5n8ohIKJjZ/4qKQKyvyX85YiTcTUjWho
-         awRCN/cTOgK1z3CxJdrsd4JChFndnxf/VU3/jelsF5Pf5tEIrMlSg/ZwBcTyXclomGjF
-         4OZYiM4lLRGSR4czaVL9Q1LQIdRrz0IGz9YGJlvyO0qajfsQyl5Ch7umy308fiwR7YwZ
-         LvkA5LK59s9ujulG7bnmtXjShTG5Jh98znDlfpG0XmmCKeYKQJm7fWP4Fko4iJHZQ0sV
-         luEeUQAiMqEUbTPWB0+brpxtv1+dy3JcckLAiaDrPEJH7vKkyAmPkk8Mi+c7OuWDkggg
-         c00g==
-X-Forwarded-Encrypted: i=1; AL+hErH4clPhqU584q96VLrT5iMlxuosBltFyhNfGrdjYcO3fxYidc5SC0MDKjacVXElVOK3LjkS92AUk00VmnU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+r2aCKT/Wae+fx5CPynTBH7QMX60k0i7BfSr2dcpEssUVTA0V0
-	cr3cyxIwcx7nCqIifxjA3ntCrOdEtkGt51UffOTZ3dOcVs/G8TMRa6eElfJaJCoZTbBIm3X2skZ
-	m7DzlRx0ff174WXiLBWNZ8Q==
-X-Received: from wmg25.prod.google.com ([2002:a05:600c:22d9:b0:4b6:4096:72ad])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a08e:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bb887c3afamr722564415e9.3.1796052220856;
- Mon, 30 Nov 2026 07:23:40 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:23:35 +0000
-In-Reply-To: <20261130152335.2304881-1-vdonnefort@google.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0tvWkfiu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cSYVDreS
+Date: Mon, 30 Nov 2026 16:23:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796052232;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
+	b=0tvWkfiulDXE6T8fN8A4NFIjTNPS1ZMaUy4QB8P7lze6tjjaosdb5JlrK9pZpDV9HMBFsg
+	RIhlXe+euSJ5hH3/OV4dnQHOpjCobhNKtj+bn8e1EEP7KnWh5ygTb/4GSY3o0oBfaeV+Ct
+	eo0EzqaHIm1zye7U+4tr6EqxKvH9flCdKqGBG6/DhT6fcEfolywrZ4dV5zxCwZffQzLDiF
+	aT/wn++J4PRaQG5ca5CZ8XkDelxJbNrOaYIGdT/XDsfawzdHXtf1kcohKWedcFMJPllEte
+	NL4OlFJnTjpJc+W9byRsF53wyPQVQeqj5iXXrlPU8Phmbqr+/lz+Hzx1m3J+eQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796052232;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
+	b=cSYVDreSpmF5/kpu5trlMxT6Q1HqmPuQMynHMTAJ/sRv2bCP8fr1bH+52szIvnLb8hDLQC
+	1HgYGmUZ1S+f1LBw==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: Zixin Wang <w1355457260@gmail.com>
+Cc: linux-doc@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	bigeasy@linutronix.de, frederic@kernel.org,
+	john.ogness@linutronix.de, clrkwllms@kernel.org,
+	rostedt@goodmis.org, corbet@lwn.net, wagi@monom.org,
+	atomlin@atomlin.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7] Documentation: real-time: Add runtime tuning guide
+Message-ID: <aw2VBdwgmYWvwnN5@lx-t490>
+References: <20261126114102.615558-1-w1355457260@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,53 +73,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130152335.2304881-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130152335.2304881-3-vdonnefort@google.com>
-Subject: [PATCH v1 2/2] ring-buffer: Avoid reader_lock deadlock during panic
-From: Vincent Donnefort <vdonnefort@google.com>
-To: rostedt@goodmis.org, mhiramat@kernel.org, 
-	linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>, 
-	Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126114102.615558-1-w1355457260@gmail.com>
 
-Although reader_lock is taken with IRQs disabled, panic shutdown can
-stop CPUs with NMIs (most likely if the first attempt with maskable
-interrupts failed). Those NMIs may stop a CPU while it holds the
-reader_lock. Use trylock when panic_on_this_cpu() just like in_nmi().
+Hi Zixin,
 
-Fixes: 289a5a25c5d0 ("ring-buffer: Give NMIs a chance to lock the reader_lock")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-trace-kernel/20260924151509.23AEE1F000FF@smtp.kernel.org/
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- kernel/trace/ring_buffer.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+On Thu, 26 Nov 2026, Zixin Wang wrote:
+> +
+> +CPU isolation
+> +=============
+> +
+> +CPU isolation and the parameters that control it, including
+> +``isolcpus=``, ``nohz_full=``, and ``irqaffinity=``, are documented in
+> +Documentation/admin-guide/cpu-isolation.rst.  That guide covers the
+> +housekeeping model, managed interrupts, and the limitations of CPU
+> +isolation; use it together with the build-time options in
+> +Documentation/core-api/real-time/kernel-configuration.rst.
+> +
 
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 9a268361762a..59ea54990d93 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -22,6 +22,7 @@
- #include <linux/kthread.h>	/* for self test */
- #include <linux/module.h>
- #include <linux/percpu.h>
-+#include <linux/panic.h>
- #include <linux/mutex.h>
- #include <linux/delay.h>
- #include <linux/slab.h>
-@@ -6323,7 +6324,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_iter_peek);
- 
- static inline bool rb_reader_lock(struct ring_buffer_per_cpu *cpu_buffer)
- {
--	if (likely(!in_nmi())) {
-+	if (likely(!in_nmi() && !panic_on_this_cpu())) {
- 		raw_spin_lock(&cpu_buffer->reader_lock);
- 		return true;
- 	}
--- 
-2.56.1.839.g22a8290db9-goog
+It's nice that we're linking to the official docs.  I would also advise
+adding a small real-world example related to PREEMPT_RT.
 
+That is, mention that on a system with 4 CPU cores, a common PREEMPT_RT
+setup would be to set CPU #0 as the housekeeping CPU, and CPUs 1-3 as the
+"isolated" CPUs intended for real-time tasks.  Then the kernel parameters
+for such a system would be something like:
+
+    isolcpus=1-3 rcu_nocbs=1-3 irqaffinity=0
+
+Users who are new to all this can then get a feeling of what to do, and
+consult cpu-isolation.rst in a more targeted way.
+
+Thanks!
+Ahmed
