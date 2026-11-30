@@ -1,111 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027680;
-	b=k/O9U3zv3RtrR8xPsDMls9dCDQfcFTUsANQ72eHToRb14UStNbUqh7YthvDLryZz2rMG
-	 s6wHqKBQ1hkydBJhiutEMa/6+MUMEYRCt7iA+CAuxjI5d2vtko/RzDkPtgm4fvn1e94iL
-	 S96dXGGB6HbFV7JEBrOPtp9w5Ozfo8D2Xjc1nPZw8w6RdqBVKYdUF6SKdMClZ5H4vi2ER
-	 uMqIG7zfqhqFeZHvuLvUzl46Huf/XHcv+BkCxiF+jk8ie33Q0vgONMJX9+Q0QxZZ6niT+
-	 ZEhZoTqjuGKBfsim83hTkqhN/20UUX7eLVeSSEt3u9RoftARFzUISBqq9escAlDjTWA==
+	t=1796027724;
+	b=dddznzKeCg5YfdlHv5Ow1H8L/bRQeUONPFd4ByRsR8uxeyQkY2CPtPpCESAk/BnjXDdY
+	 BZpnC7D8vDO0/Cyd/SB4jlMKWbKQciSItuxN72vBJpAe/cdOsD4Oq9FWP61QtLeZXp1bb
+	 cyHsLBVcDLGVyw+fidonogWmWVYCuh6T/3C1SrvvxjBiV/++S0U4uIWd97cyQ2q3+jt+S
+	 kCIg5yF5HqB4vIf80P1IMRQ8fZGFHrnnmcCy6zahufalt4xQYcAJ7TUnnrCAJN5jJoig9
+	 amDs7u8zJoZjPFeLB0+PIGkllqxg4vRLMY6ui32BNvmKD5XXYbb6msMYPOYYJfH7PWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027680;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027724;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=4V48ah8iMzWqB7agejiV4psQEFvyu0a7kLzIuTe6ryY=;
-	b=xAAueIMY+EVo8GsDstXmQj2Om28uyjJzaKtOLlRtLqlTq9ARWyuCt0w8DdQxcHpLsqiH
-	 xxYmGzsY9yKhW4l0TcvIEJUg2L6t8aq3vXnCiClfwi/s5wImjigDoxMrSkUmchv2x05u/
-	 2gM2Be/o43OyAQT38NVja2EgKqIJY1zEdcjCZE17W54LgsY9pL5xN2PJCo17gedSrk7Sv
-	 OB10zlFP+sVAevAezXg6R+bVJRZwt2Baw+dVSb9KowVL4iSLdyfYBqE7/+KNIdHY98/YO
-	 Poz/emPCGufAN6PEH4yW8La7/C/BL9TqAqLhNetFK6DAQkiaFV0rMkk9kB8Ursaa6tA==
+	bh=gEtqLJ1QKHhDbpFUfSML2u/2YwpXnxONnxy6Q9dAZP8=;
+	b=1JRRWCTyDqPk1GdPDxdFyZHhGd7s4PJP/agr7gYczYLlzWc88ANqlKNd5EOdRzKCBdp5
+	 aoG7PX0DLLsxbeKmCmxGA7u4+gu0ShQSuSd8xaYXT2tORALjiW40TCKNpkL6rlfjCH+op
+	 pPa+oeJzOxvm3hYyChDVubtvTjhATY83FnlVIxFuKEHFifUEFt4Iql/MyIoTtgEucob9h
+	 bCrSunPL8TQb2kSLNNzN5L6BN4bSgPRKiJVeUYe/urVfYLPsbcvitivStm63fQ0jMCjR/
+	 d07Z2NFdM1mi/cpkSvv7ktN14A1kTkveCBtNybJRSY7/46Qcwe9PDbjutlbboVzFjUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JVNrvsKf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Fpp/hbSr";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ue9x5lJ1;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C24606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:34:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C24606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC5A606A332;
+	Mon, 30 Nov 2026 08:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DC5A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JVNrvsKf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fpp/hbSr
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU7DgVB265140
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:34:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4V48ah8iMzWqB7agejiV4psQEFvyu0a7kLzIuTe6ryY=; b=JVNrvsKfVwzqnX0a
-	WEvmO0Grzdz+grCStR5f2OuMBbDPbMmHxffuFz+YKdo/+CrI7yarZ5niRJLidR7S
-	TzCz6aMXqSfcHDcXr9rwl5kOJZggVshq4C1qURUHBws7Cf1MNTCUB/vzFo+UU28r
-	OfD7E1aiKxeN+/Xan81Eq+oAmZbkFocPHB3jgMStexyGRW7XnATjyr++paUaqze4
-	TG6ijGuSv9kDt4Kk7FaNAPPBgDS3w95cjzh0dRqWJY3Wm+QDcJB7gYH5TVetrtPu
-	3ncaVcsgfVdJ+bmrfyVEBE/syRnsXaXyMe5aspiCD0jEWKOwmR/P7AZiXNkSfCHi
-	kCZLDA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrg9ef-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:34:38 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94965dfec53so90793185a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:34:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796027678; x=1796632478; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4V48ah8iMzWqB7agejiV4psQEFvyu0a7kLzIuTe6ryY=;
-        b=Fpp/hbSr1a5mxeO7AKeBhieJEjRWpWaqoo5M91BWDhdluKIt6kT5H/jnXwoTZiC1t5
-         K9Eic8QC4pNxn2Lzpi9VqqzwdlnnaXOBcrtyh2Z5Ct0rsG/tWRkmGKHmPv5elth53AS+
-         rZcxwPpDe9S3Ig7BtkTp4EMNWxa60jPdE8vZHrjfZLNdbN0PpObOpDiqAW8dmsKJB7rC
-         AarCGvBPRVPHNhWv6dfUqLetoi4ZbL9W5LBpUTOq+7cWi9ZkAyPhGmB/cy4NGqVmKytO
-         Do9XyW8ZxJf1CoGknbA2jEp7/hbIYVVKOTUVcMyBCKySn5HG3mqgAOHPvs129OQufSTb
-         peYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027678; x=1796632478;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4V48ah8iMzWqB7agejiV4psQEFvyu0a7kLzIuTe6ryY=;
-        b=zo4d6zL00Aq1JUhyVQ0y6Xyh+uijoqzTLnl6y+oXqR1Nn1NR3BX8N0JVYh1egMkP/r
-         XcVSasUKQEBXYS5ciDU0Iv2sz1dCGrTo0+w7Z9VdK7BqRT1bhQqqf5Wvlh6egCsOefX3
-         f/E3FELTL31FAu/TCo9KAwAA24/AIZMp2RtYF96itauOsoeVJiNuFWgpUefq51YVAH6V
-         iEE6ou2tC6Edq9BSGj7WP/o3OAbk+F3la5qm/YsDpY7sUSSNnkeRefRoM4XJ9wiEATYJ
-         G3f0NdBJKI42NeEFG6Z6wtEesx280K7DgY/VbeSTRSu6OxieuVbbJ96FdlAzm8Q+5dvx
-         mvVQ==
-X-Forwarded-Encrypted: i=1; AL+hErFND5hz6iv+O3ZWIQBePVo54bczxcpK7zqlfCjURvZpDwpgxTByykHgIdX3XL7IiOzyIWjtlVeXquBN+iw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5fAjdFVQzL+Y9WelyAkuE/yyoFmB3Tiq3dRNs2fairJtybGkI
-	L2Ykt5m0gxstf2Y2v8r0V6fGqvItNN+ZauuQgSo6yxVz8hOOF4IgD1jX7lm+YrzesjIBu6ob7ud
-	hTRejMPBkW8N5WJQzI7+YL+JnzdgWBFct+GZvIjF7Xi/FoeADrruI6AXFrjGqSYjxzsA=
-X-Gm-Gg: AZFdTZcoQRRFOdtlg978RbN738ESlyPUxwHdCZbuFD4EjZJ0DpFEIu4wanrSxSMOzO3
-	nLAedQflpev9iXH1N1XoqKQVya+CmLDUWHXu+9lP28OPpzUr8GZRqE/GzXUqmZLvy+VTv9RXSYn
-	8Wp9ivWzckTCGz3mcz6Lv4UtEDcXSIb9T1p0JqN/HnGTcwp5DsK/a1RAR/c90x5tGS3KqpZjora
-	Ce0rt0KQg2OuYzSMLCB3zDHd+BNnwRbwJpqEmSTohqG+qtsorvMYTq52gLfKiLjBTQeT7eh3c7+
-	v0pOLvoJAK379c59+1ygvlauXdSvtQdb0W9Bi7V3LJhA3RCVSIZhTxBV/I9EFzk1yyHCPw4+3JZ
-	2UDRErCoa9uybbnMrVP1BFOCWxFOXfZp7lH4KlFQfBaUvVhv1buUe9QKxqgrBJx3+cKSHrxE=
-X-Received: by 2002:a05:620a:6e93:10b0:949:7fd2:6758 with SMTP id af79cd13be357-949ba68c353mr5511796885a.0.1796027677817;
-        Mon, 30 Nov 2026 00:34:37 -0800 (PST)
-X-Received: by 2002:a05:620a:6e93:10b0:949:7fd2:6758 with SMTP id af79cd13be357-949ba68c353mr5511793485a.0.1796027677372;
-        Mon, 30 Nov 2026 00:34:37 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb07844211sm7817733a12.6.2026.11.30.00.34.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 00:34:36 -0800 (PST)
-Message-ID: <d657a8e6-6929-429b-a112-4c7330dbdae6@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 09:34:33 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ue9x5lJ1
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5ZOEq2283006;
+	Mon, 30 Nov 2026 08:35:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=gEtqLJ
+	1QKHhDbpFUfSML2u/2YwpXnxONnxy6Q9dAZP8=; b=Ue9x5lJ1E6qkCanI3wwjL7
+	H96tIbFZ+rjWuFqVXv4wa9QtvZSvK5mVQmcY1RziOYP39wXyKO6c5BnRmLIuBZWD
+	HT8sITr4+8OFsFlgK1+ZJa3xvPOkrIKYlpygZs5sem1h5rcAuQR3w32XzcXPbfqB
+	Wdz2yN64sEXFEwA065hZX6tliqLWuHLqgQAaxkyilVdFQ2ORHmzy0is1IAP7UmxL
+	slPNQpevrdG4jE8i6dSFwG78yg0dYCUD9QjowvFqYECnfJQ9tfbmXZRtogX5KIHu
+	oGY1yl03NqICzfbVK1xXKtH6qj9VzebOlIiZlMll0pfI55bAvM0k4n8n5rAQ1z2A
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mck6uc5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 08:34:59 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JUUn3769562;
+	Mon, 30 Nov 2026 08:34:59 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxux7p-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 08:34:59 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU8Yv8b30409338
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 08:34:57 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A8EBC5805A;
+	Mon, 30 Nov 2026 08:34:57 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7D7F758054;
+	Mon, 30 Nov 2026 08:34:52 +0000 (GMT)
+Received: from [9.39.21.33] (unknown [9.39.21.33])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 08:34:52 +0000 (GMT)
+Message-ID: <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
+Date: Mon, 30 Nov 2026 14:04:50 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,85 +87,108 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] soundwire: qcom: force runtime suspend across
- system sleep
-To: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261130-qcom-swr-system-sleep-v2-0-4f65a868813d@oss.qualcomm.com>
- <20261130-qcom-swr-system-sleep-v2-2-4f65a868813d@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130-qcom-swr-system-sleep-v2-2-4f65a868813d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfXxA/aSaSjGkTR
- z8ufTgYLj7aAmqM2P2837I4s//nJDWKYaIuW5o6k8Rs+MwPNYEIgRpxz3rdAA0MLXFP26+qwzd9
- Rg281sNJTnsGyJMmYVu4H4FsGXJ5PUodzs1lnQn2nq0KfnRLfG+otrGbJylU/lp0uhi7C3TPij/
- 1IDM67ZtkpC8sv5KW7jdABs5Vu2iFxYulF4hqR/VLUaLkz0n264Jpo/ymlA/9NElI09ecVs9QRw
- kdh036W9JLr0iQyXcEXaV1FCLRTa1sAhQE3OAixeWF8OAOtHBxFyrrPl7jtrTY5nS7DHGsGfkOa
- bZdUd8Uh6Dsj9FhfV2awWqiMywGrQJcEPyBrnmLotET39tY6/uc1je6uJWdMbX8vddtEfK6nkPk
- IFiUGU66de3VBGWWdTYm4tFmh4dp51NoV5Uoiowth6a3HzJL04IxVmki7IcFJh8vV5T+QGewKO7
- CUaKxDzHklsDwTAvXJA==
-X-Proofpoint-ORIG-GUID: Y_7phsk4ZXXocFOLChIWo1F5vyI3s1jL
-X-Proofpoint-GUID: Y_7phsk4ZXXocFOLChIWo1F5vyI3s1jL
-X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0d351e cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=XvTqUEmhFClUwQV5t9YA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX6vxzRrK4mf6x
- 1Qbssa/n4qzyt0DbP+GrF72lutMQIUVHWPkL0BrJWiiTB/oCwZ3XT+2o8CqBMSjxJVIn0jzs4lR
- 2cALO+HUgbIgDo3WCrP1vTL0KlapVBQ=
+Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Thorsten Winkler <twinkler@linux.ibm.com>,
+        Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
+        linux-s390@vger.kernel.org
+References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
+Content-Language: en-GB
+From: Hidayath Khan <hidayath@linux.ibm.com>
+In-Reply-To: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX4tO58WZiFtll
+ CDcZ8xIDefzlyaCjD3Iw64Edj+uAvJo8fI/GWZd7b4db8R/KK51i2pjrnST8kwN9uR4s63hNCEy
+ VTGMrmK/mLDT9pg2b26W0bQ5TZ74DOI=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0d3534 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=sPZjN-opspOW5t5DyPEA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX6MqD01wFHBCF
+ UVqoB09cBawyLikjS2u3FjcTHjDwjdEs4BuaZsoKdxqB00R+tAQJrCYnWVDKQVwWmOUZv4r5RPU
+ QILVpfk1zicxbpMePDmTbBMrpBrolIBNmy83N0uvVRQioi4Zz7d8nWDGFvTGbY5lk2jOTVB0ezI
+ V9lyhcSzek2Z7V2BfVZY7NWPGeSxhJ4RQTz7JBb5pQHWnYTOrHZXb1txspbDKpa84g6Z5igV0Um
+ ugXNyEDFVAsyjeyNZYONc3uIORr7sSOx6vCtBZ1Lqv5I9XzHV17lON8briD1BX/kzfo8q3HpAEK
+ Wx83aIijH0rt1X1Uag8twmp4MeUsNkyVSeCZ/6E5b5rJl/MnO3rcQsDb4QCDoEJ8KAKaeZoVDSC
+ C9pLCL07br1LvbBdhqXLtdJMrhz43YDVzwLalgmW3LnClqEM3u36PH90F1V0df9KVAAqY3WNi0J
+ 6dSQQiyOt7Df+LKCwSA==
+X-Proofpoint-GUID: nKmCgNe-sLRKogEGzjdqtwAJi8Mbrgb6
+X-Proofpoint-ORIG-GUID: nKmCgNe-sLRKogEGzjdqtwAJi8Mbrgb6
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
- priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300033
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300034
 
-On 11/30/26 8:10 AM, Gopi Chandra Sekhar Reddy Kanala wrote:
-> The controller only implements runtime PM callbacks and relies on
-> runtime suspend to stop the bus clock, gate hclk and arm the wake IRQ.
-> That is not enough across system suspend: from the prepare phase until
-> the complete phase the PM core holds a runtime PM usage count on every
-> device, so a controller that is runtime active at that point stays
-> active until the system resumes. This happens when suspend is entered
-> within the 3 second autosuspend delay after bus activity, or when a
-> peripheral driver resumes its device from its own system suspend
-> callback, as the SDCA class function driver does to quiesce its
-> interrupts.
-> 
-> The bus clock then keeps running and hclk stays enabled for the whole
-> suspend. On Qualcomm platforms the LPASS clock votes behind it are held
-> as well, which keeps CX and DDR from collapsing in s2idle.
-> 
-> Add system sleep callbacks that force the controller into runtime
-> suspend and undo it on resume. Only do this when it is safe to run the
-> runtime suspend path with the peripherals still attached:
-> 
->  - The bus supports clock stop. Without it, runtime resume resets the
->    bus and only re-initializes the peripherals it saw detach, which
->    peripherals that were never runtime suspended have not done.
-> 
->  - No stream is set up on the bus. A set up stream stays prepared and
->    enabled across system sleep, and nothing programs its ports again
->    on resume. Forcing the suspend during playback left the speakers
->    silent after resume on Glymur CRD.
-> 
-> A controller that is already runtime suspended is left alone, so runtime
-> PM is not disabled for it any earlier than before.
-> 
-> Signed-off-by: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
-> ---
+Hi Bryam,
 
-Sashiko has seemingly valid feedback
+Here are the Stage 1 v4 patch series results from the z/VM machine.
 
-Konrad
+One z/VM guest with two HiperSockets, 7.4.0-rc4+, 4 CPUs, 
+afiucv_test_locking_hs.
+Baselines in brackets are my v1 run on net-next.
+
+   sk_shutdown      0 misses / 97678 cycles     (565 / 7281)
+   shut_rd          0 misses / 148 cycles       (32 / 212)
+   recvrecv         0 backwards / 4.2M words    (3917 backwards)
+   rxclose          0 of 127 races              (51 / 906)
+   fin_wake         32086 EOF, 0 ENOTCONN       (ENOTCONN 13627 / 13627)
+   msglimit_bound   0 lost / 16470 cycles       (1 lost / 6297)
+   backlog          0 lost over 312602 windows  (guard)
+
+msglimit_bound also ran three times for 300 s: 41234, 41393 and 41226 
+cycles,
+no data lost in any of them.
+
+KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP: no report from any scenario. 
+That
+is the control I expected rather than a result, since stage 1's defects are
+missing locks and show up as lost data or a wrong errno, not as bad memory.
+
+KCSAN: no af_iucv report left that this series owns. In a v3 run I did not
+post I had 19 reports between afiucv_hs_dispatch and iucv_send_ctrl, and 
+they
+are gone, so 2/8 does what it says on the z/VM machine too.
+
+Note: KCSAN has one af_iucv pair left, 22 reports: __iucv_sock_close against
+afiucv_hs_rcv on hs_dev, read from the NAPI receive path and written from
+close(). 1/2 of the two net fixes covers it, as your cover letter says.
+
+I went through the series as well. Two questions on 6/8, neither of which
+should change behaviour.
+
+In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays NULL and
+tracker is never set, and the netdev_put() at the end still runs. Harmless,
+since netdev_put() tests dev first, but should it be under if (dev) rather
+than passing the address of an uninitialised local? The rest of that 
+function
+looks right to me, including copying dev and the tracker out before the
+dispatch consumes the skb.
+
+afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in softirq, 
+while
+iucv_sock_listen() writes it plainly under lock_sock(). sk_acceptq_is_full()
+uses READ_ONCE(), and v2 had a WRITE_ONCE() in listen() that v3 dropped.
+Should both be marked again? KCSAN did not report it here and a stale read
+costs one frame of budget, so this looks like annotation rather than a bug.
+
+On your question about 2/8, and on the stable tags and which tree the later
+patches belong in: Alexandra and I will come back to you on those together.
+
+Thanks,
+Hidayath
+
