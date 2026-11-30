@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796047219;
-	b=Tu3FNa3ZaC3sr0fmxb2Wi3ed5EEwhYAFR0V3aAp5Y20mi4wz3uO1/w3M2YgNii4Tb1Ms
-	 XvswI8/Ti6EkdYq0QKEXDK15pKOA/8EVXL3t6n0cQlq1Ivs3nmlwM5PX4BTEun+dHODh5
-	 L19dUGle2fZO4xdWe49jKRHCcLyYbQiRs6ob8C6lHSQhEfLOa16fbX7T9Pfa4vl39wz3P
-	 3pbLDlIi0SMFG0l26TwFb/aNNdvuVt9A6yewCynZ3HEL7n5AHxBXm37R2u+IC74HDAext
-	 o9sbZPAjfh5IbCcEvZ9mZvA+BBpAdOBEUffMENsa3auOOsEjCIKgKCwuOPInawvv0UQ==
+	b=wkMS2iS+MCjC399ReD5L0QehTslV1eOtOd2i7c5COsMF793yKnV2mJ9TjTcCDUJRYMWJ
+	 m2mOM5xPpbRDOfccUqNUpvqRF4hu4rQCcIyHgt8Ety9zrnBiWmHEe966JQLoe4xmnbxBd
+	 oM2YrVmCdRTuH8LVGJXYK19Un0805pWqy7rm15p6tGlGPalsrtE1jBTGu0IQjaoFqXK10
+	 VaY4G+UoW6wRiI+CUrYE1xQzubw46285eKtsCWw+VNqXNQu1MTnebOR+8H1FE36uVhRmp
+	 MIpdwzgzlCb6jLI9LzSCCIuRRFQFuSe7cur/7SLNgS/bjZfjwdsYDEXbkyUSsRtXzeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796047219;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=plhRM+FkgTYXLfpnzQqlGnSmev8kWTgza6yP/JcpasI=;
-	b=ui4u6A+PQn6NwOIyJu7QygGGCQTqfZaouIHMAyjceiUV/rx5sg9qpPEAHZiLDpidPqxy
-	 eZ63PVA95ESN+9W32mLgjwFXYdJLTjxaNxPyyuyJ8D1LrHL3E1A4A5qy10r5TIp2WhhA7
-	 QkeoLjrWU4voqa1ViPAGW1uI+EVwR+800XJkNFHfGdCOGiY9T8k0sWibJTmgM9ixMxOh1
-	 PLdfcLOBVv2kp6BMUcQYiyOuxyz0CmZGWf6wu7yeaaXYNWzLJf5CHZmnnlo2wiXYuISNK
-	 yzix71imoRPAiPPCgDoIv1j26ipqdvAjhlJw88yunC8SqKc+Wugoc7sVxiXfEOizMtg==
+	bh=GKuV8RVMeWl6Jl+4wkjwYrX0DYjR0m8f9F1tD4uK/Qc=;
+	b=SztFgZZST0kvadK2EQ8VDIGgef+/h6rhBORb8gR2jF6CjnMxF+7vrON3iemrMZg2C1dM
+	 qqbK4PvBaktulybBOJDdFcTeAAx7QeSHtEd+iravGJ/9IVEa4NkoKhCGNwvYOzibZY7Zq
+	 OnNd+P3byw+nCpGMBT7z3DPKSTdlqq78PGM+RfVv/1AgMSFXF5Ew4YG1YeWDWxLzreXCF
+	 5yp9EnM1GnO1scSOMGf+1mNZoNb9ZXik3+KsprCaaX/WGrFoB87xBygOgdPo+co2h90lS
+	 giZKbJ9bDiCiTkq0bzVVB08xAoKRBYxs+dBv+CKpl2VMF5usZcUBVN1/3BackDnGr1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FICtftKU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WX5e86dc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC23606A68F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185B8606A339;
+	Mon, 30 Nov 2026 14:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FICtftKU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937F51F00939;
-	Mon, 30 Nov 2026 14:00:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WX5e86dc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14C91F0092A;
+	Mon, 30 Nov 2026 14:00:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047219;
-	bh=plhRM+FkgTYXLfpnzQqlGnSmev8kWTgza6yP/JcpasI=;
+	s=k20260515; t=1796047218;
+	bh=GKuV8RVMeWl6Jl+4wkjwYrX0DYjR0m8f9F1tD4uK/Qc=;
 	h=Date:From:To:Cc:Subject:References;
-	b=FICtftKUcPL9jB1vEGgNLRc5b1pM/8S49UMGbJEbJKfD/BVs2/c2a2GUCemJYqrBl
-	 gMs1BdJAicN/vJ0txwR/cdHusTrkOWs8li5cP7NuqCYthiGnMARzo8UqlFZKD8vUSx
-	 KtCpC0png8zPJ0BhOTRSw9e5zKgIQwTXrKeThqktJvOOc/kwp6GTOUS8Jce85GnmUR
-	 uBUNRH0qs/moi2DaXKvQEk4z+cURUe4u3L+wUWpjFBdWW9fMptuRX+9f1EqbPqdAgp
-	 0/db5UrOpZRkZOb4ubDH7qxf3bgjUz5a2Un0CBqVuFOmcx+muB2l4N00DD1hJRby4b
-	 mgJxwyU6r9aXw==
+	b=WX5e86dcdo0xOwAgp28XBClS4W2+rONMo0K2YZZs3aaz7/CJFR976xkunybrzRDcr
+	 HriWu+NjhQljuajVw3zlXB/Azc7tbzhWI0oqAoh8our54K8ci7B5CtxDpKfL5R4raw
+	 MPJJr1CjeJ7hGULtGoBcOkP5pzkejc+fD+xWs1oj5eulNOgpBEa9famLEtgOzv/Bug
+	 DZiDVqmCw7JSKpqzIWwbr5KSCJqZ3UIusMjO1O9lXAWuGxJCGp1sAnNsBKpUgIMw5J
+	 5ubArS7qEQC2F1ehmT+F41L8eP+LW7JiP/3CyGZiafDI6AiqNdBnrmapVTl3pMIXev
+	 BkUI5aBIYdkyw==
 Received: from rostedt by gandalf with local (Exim 4.100.1)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xY1vW-00000009Id6-3jP1;
+	id 1xY1vW-00000009Iat-04ej;
 	Mon, 30 Nov 2026 09:00:18 -0500
-Message-ID: <20261130140018.710833301@kernel.org>
+Message-ID: <20261130140017.823497528@kernel.org>
 User-Agent: quilt/0.69
-Date: Mon, 30 Nov 2026 08:59:54 -0500
+Date: Mon, 30 Nov 2026 08:59:50 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Beau Belgrave <beaub@linux.microsoft.com>,
- Jeff Barnes <jeffbarnes@linux.microsoft.com>
-Subject: [for-next][PATCH 5/5] selftests/user_events: Test registration from existing threads
+ stable@vger.kernel.org,
+ Danish Khateeb <danishkhateeb03@gmail.com>
+Subject: [for-next][PATCH 1/5] tracing/user_events: Handle ioctls from 32-bit tasks
 References: <20261130135949.755499997@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -65,169 +66,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+From: Danish Khateeb <danishkhateeb03@gmail.com>
 
-Create two threads before either registers a user event. Have the first
-thread register an event using a shared enable address and bit while it
-remains alive, then have the second thread register a different event
-using the same address and bit.
+The DIAG_IOCSREG, DIAG_IOCSDEL and DIAG_IOCSUNREG ioctl numbers are
+defined with pointer types, so their size field is 4 for 32-bit
+userspace and 8 for 64-bit userspace. user_events_data has no
+compat_ioctl handler, so on a 64-bit kernel every one of these ioctls
+from a 32-bit task fails with -ENOTTY and such a task cannot register
+any user events.
 
-The second registration should fail with EADDRINUSE because both threads
-share the same address space.
+struct user_reg and struct user_unreg are packed and only use fixed-size
+fields, so they have the same layout for 32-bit and 64-bit tasks. Add a
+compat_ioctl handler that maps the 32-bit ioctl numbers to the native
+ones and passes the argument through compat_ptr().
 
-This test fails without the accompanying kernel fix because each thread
-can create a separate user_event_mm with an independent enabler list.
-
-Link: https://patch.msgid.link/20261006164720.3940272-4-jeffbarnes@linux.microsoft.com
-Reviewed-by: Beau Belgrave <beaub@linux.microsoft.com>
-Signed-off-by: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+Cc: stable@vger.kernel.org
+Fixes: 7f5a08c79df3 ("user_events: Add minimal support for trace_event into ftrace")
+Link: https://patch.msgid.link/20260928171424.199202-1-danishkhateeb03@gmail.com
+Assisted-by: LLM
+Acked-by: Beau Belgrave <beaub@linux.microsoft.com>
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- .../testing/selftests/user_events/abi_test.c  | 125 ++++++++++++++++++
- 1 file changed, 125 insertions(+)
+ kernel/trace/trace_events_user.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/tools/testing/selftests/user_events/abi_test.c b/tools/testing/selftests/user_events/abi_test.c
-index 21e1e3cca197..79bb6f2fcb8f 100644
---- a/tools/testing/selftests/user_events/abi_test.c
-+++ b/tools/testing/selftests/user_events/abi_test.c
-@@ -11,6 +11,7 @@
- #include <errno.h>
- #include <linux/user_events.h>
- #include <stdio.h>
-+#include <pthread.h>
- #include <stdlib.h>
- #include <fcntl.h>
- #include <sys/ioctl.h>
-@@ -258,6 +259,130 @@ FIXTURE_TEARDOWN(user) {
- 	USER_EVENT_FIXTURE_TEARDOWN(self->umount);
+diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
+index e29e1c772aa7..9cf786a422c5 100644
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/bitmap.h>
+ #include <linux/cdev.h>
++#include <linux/compat.h>
+ #include <linux/hashtable.h>
+ #include <linux/list.h>
+ #include <linux/io.h>
+@@ -2749,6 +2750,36 @@ static long user_events_ioctl(struct file *file, unsigned int cmd,
+ 	return ret;
  }
  
-+struct thread_registration {
-+	pthread_mutex_t lock;
-+	pthread_cond_t cond;
-+	__u32 enable;
-+	bool start;
-+	bool first_done;
-+	bool second_done;
-+	int first_ret;
-+	int first_errno;
-+	int first_unreg_ret;
-+	int second_ret;
-+	int second_errno;
-+};
++#ifdef CONFIG_COMPAT
++/*
++ * These IOCTLs encode the size of a pointer and thus change their numbers
++ * between 32 and 64 bits. The structs they point to have the same layout.
++ */
++#define DIAG_IOCSREG_COMPAT	_IOWR(DIAG_IOC_MAGIC, 0, compat_uptr_t)
++#define DIAG_IOCSDEL_COMPAT	_IOW(DIAG_IOC_MAGIC, 1, compat_uptr_t)
++#define DIAG_IOCSUNREG_COMPAT	_IOW(DIAG_IOC_MAGIC, 2, compat_uptr_t)
 +
-+static int reg_enable_name(void *enable, const char *name, int *saved_errno)
++static long user_events_compat_ioctl(struct file *file, unsigned int cmd,
++				     unsigned long uarg)
 +{
-+	struct user_reg reg = {0};
-+	int fd = open(data_file, O_RDWR);
-+	int ret;
-+
-+	if (fd < 0) {
-+		*saved_errno = errno;
-+		return -1;
++	switch (cmd) {
++	case DIAG_IOCSREG_COMPAT:
++		cmd = DIAG_IOCSREG;
++		break;
++	case DIAG_IOCSDEL_COMPAT:
++		cmd = DIAG_IOCSDEL;
++		break;
++	case DIAG_IOCSUNREG_COMPAT:
++		cmd = DIAG_IOCSUNREG;
++		break;
 +	}
 +
-+	reg.size = sizeof(reg);
-+	reg.name_args = (__u64)name;
-+	reg.enable_bit = 0;
-+	reg.enable_addr = (__u64)enable;
-+	reg.enable_size = sizeof(__u32);
-+
-+	errno = 0;
-+	ret = ioctl(fd, DIAG_IOCSREG, &reg);
-+	*saved_errno = errno;
-+
-+	close(fd);
-+
-+	return ret;
++	return user_events_ioctl(file, cmd, (unsigned long)compat_ptr(uarg));
 +}
++#else
++#define user_events_compat_ioctl NULL
++#endif
 +
-+static void *register_first(void *arg)
-+{
-+	struct thread_registration *registration = arg;
-+
-+	pthread_mutex_lock(&registration->lock);
-+	while (!registration->start)
-+		pthread_cond_wait(&registration->cond, &registration->lock);
-+	pthread_mutex_unlock(&registration->lock);
-+
-+	registration->first_ret = reg_enable_name(&registration->enable,
-+						  "__abi_event_thread_a",
-+						  &registration->first_errno);
-+
-+	pthread_mutex_lock(&registration->lock);
-+	registration->first_done = true;
-+	pthread_cond_broadcast(&registration->cond);
-+
-+	while (!registration->second_done)
-+		pthread_cond_wait(&registration->cond, &registration->lock);
-+	pthread_mutex_unlock(&registration->lock);
-+
-+	if (!registration->first_ret)
-+		registration->first_unreg_ret =
-+			reg_disable(&registration->enable, 0);
-+
-+	return NULL;
-+}
-+
-+static void *register_second(void *arg)
-+{
-+	struct thread_registration *registration = arg;
-+
-+	pthread_mutex_lock(&registration->lock);
-+	while (!registration->start)
-+		pthread_cond_wait(&registration->cond, &registration->lock);
-+	while (!registration->first_done)
-+		pthread_cond_wait(&registration->cond, &registration->lock);
-+	pthread_mutex_unlock(&registration->lock);
-+
-+	registration->second_ret = reg_enable_name(&registration->enable,
-+						   "__abi_event_thread_b",
-+						   &registration->second_errno);
-+
-+	pthread_mutex_lock(&registration->lock);
-+	registration->second_done = true;
-+	pthread_cond_broadcast(&registration->cond);
-+	pthread_mutex_unlock(&registration->lock);
-+
-+	if (!registration->second_ret)
-+		reg_disable(&registration->enable, 0);
-+
-+	return NULL;
-+}
-+
-+TEST_F(user, preexisting_threads_same_address) {
-+	struct thread_registration registration = {
-+		.lock = PTHREAD_MUTEX_INITIALIZER,
-+		.cond = PTHREAD_COND_INITIALIZER,
-+	};
-+	pthread_t first;
-+	pthread_t second;
-+
-+	ASSERT_EQ(0, pthread_create(&first, NULL, register_first, &registration));
-+	ASSERT_EQ(0, pthread_create(&second, NULL, register_second, &registration));
-+
-+	pthread_mutex_lock(&registration.lock);
-+	registration.start = true;
-+	pthread_cond_broadcast(&registration.cond);
-+	pthread_mutex_unlock(&registration.lock);
-+
-+	ASSERT_EQ(0, pthread_join(first, NULL));
-+	ASSERT_EQ(0, pthread_join(second, NULL));
-+
-+	pthread_cond_destroy(&registration.cond);
-+	pthread_mutex_destroy(&registration.lock);
-+
-+	ASSERT_EQ(0, registration.first_ret);
-+	ASSERT_EQ(0, registration.first_errno);
-+	ASSERT_EQ(0, registration.first_unreg_ret);
-+
-+	ASSERT_EQ(-1, registration.second_ret);
-+	ASSERT_EQ(EADDRINUSE, registration.second_errno);
-+}
-+
- TEST_F(user, enablement) {
- 	/* Changes should be reflected immediately */
- 	ASSERT_EQ(0, self->check);
+ /*
+  * Handles the final close of the file from user mode.
+  */
+@@ -2799,6 +2830,7 @@ static const struct file_operations user_data_fops = {
+ 	.write		= user_events_write,
+ 	.write_iter	= user_events_write_iter,
+ 	.unlocked_ioctl	= user_events_ioctl,
++	.compat_ioctl	= user_events_compat_ioctl,
+ 	.release	= user_events_release,
+ };
+ 
 -- 
 2.53.0
