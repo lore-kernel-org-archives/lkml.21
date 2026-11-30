@@ -1,102 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998729;
-	b=4Khz/oW9uS3xIfE+JZE9PLRWHxdKwXh6fFRjLizlSZQ6ZODWDNQ2PYHH0/BKNWeGntB5
-	 rLnhR2o8FxSDDbKcGJrDc+9Kag6g8u4VJrRb17Mo1mxAaCr6Juvs8bNTZWExbce9Q1zCM
-	 VkgogKs2P8ClfVRlwfjsxWiZghM0+i3yo+dfYKIVNUCcn1YXDVwP+nSutvgUWlAMM6Wbl
-	 LUchmw/pXIvv+kJi5S5mPKrebfAaftlpIGp5yBZ7Hd9ZU6LkYrBnkBosS2MDGEGF21WBe
-	 PQvGGsM+fH1VqRcXn6biT5R/6bJHzPbq2xuxjVsmDIFNUjiWiDqpdzAHDie963fwkZQ==
+	t=1795998731;
+	b=EOE9qZ0q3I4YFRKgMzOUJxgtML+7Q5UqdrMmSesXzW6i04P2lZIXYkKlKrUjtvQowSUb
+	 oVN9roiHKLnRbCClmVbZ/esDmEYTHRAFFF5p46Dg9S7j2myMCspXTLfMygg/b3C1YuQgn
+	 88rHq3WRPe1g7BahYSNu7dE5P7mXxgJRft3yQ0RiumJag6cnaqZH/uOTlVDyMQo9UcdLK
+	 LGNlVb3zUhfMFeMWHsmi/nVCofVYFHX92kugxj7BAhCLkXDTk5/9xFy/vlGfJSlYcn1aY
+	 ZdGWlHZdeJPdIIxsyIizL3Jb/oYyHLGLEZf7/zwmxzS9pNRREsjHHulOCBlr94c02BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998729;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h61+6NXfVzfmubiopTJKKbuKAljTVR7CN8a6TVBpqnc=;
-	b=HZW7jsOtwslrzMRirJnKl7WA6SZXDInlTMLsf9Cs+e7b8AWHj3iWlzB2U7ocEPOr0ygR
-	 3Qz+JKgxeotJotMyUuxAl/RTTuQiagUZib2alN9Ltc2FjYQkfzIZHd2UaW5nsTGTGk++L
-	 dLiKYsx1NOjBX642+pJoYjtte83h86znh8fdqi5lK8nM9T10tcoGbdhS8c22jmWJDy25v
-	 a3JYNkgmwda+eQsbM+Hxn50kZ2nas7J2vtOXNVprjaQxBGbZNvnudLbyS+6vw+gp4PD5t
-	 43oGLO/kKz+taZ0U7SnSNSudvR9P1ITRA5r2CQ0vFxGOZO+JEvlplRBvU0vk4YvYXvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998731;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZKu1HJA3C/LgM8n2whsl7OGplyr1t4YY9RfZQX+XHXI=;
+	b=qAYlL4heJPcEo+wllvytEzSu3fhKcxo41g+S7fdk/nupLPVr/GwF2h2Z+gvP4rLkW2Np
+	 xYwKVLxmeONM0lNmeO4pjwxAXBNBdZ1j69ae7m8a6KmL1RkD5Uh4VtmkfjzwdcNcZG801
+	 pRpBMBkGBPg40EZ0Nt0mU6vuCm/oIkH2vozF+D+dgpcQh2VbfYAk9zJtR42Y9jKo51RXe
+	 5HgJD8MlPH3+XJVN05MhZGJHNYfnU/6gHWkg2n3VlYgtB3O7E/ADSs8NcWaQ08AhczASp
+	 Pof1uWaTX4uQ6ufCZrm0PXSeLfQWIm5kiis4a5hdyNx0x2M/enToY7uv2N5Dpz7AKlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1pHJM+L;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FuCkA46V;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0777C606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0777C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C046B606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:32:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C046B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1pHJM+L
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4aa5833c263so9575849f8f.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:32:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795998726; x=1796603526; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h61+6NXfVzfmubiopTJKKbuKAljTVR7CN8a6TVBpqnc=;
-        b=e1pHJM+LwqXZJlKjIobsJielQpgTlT7n/SX5vqnqWg17kK7I4kkoYob8QHuVAi2jSG
-         IQ8NFk9ki2KPgrOmK4wZGoB7KzuI+ccCLPdiEj53XtBZ8UMoMyiZk1JEG5dyfBgYUavk
-         /6pi2DFuI+1CB/mxSltJJqB+fViuTV2KE3/3OgCTowU722+SiCkyZ6ZTjBWtcmKec/Jp
-         Rs8U2ObbiNvHm+a7OssV1+h0wWKKi07z9gsqTqE721dB2pzdz9mPR2sTsKD99dkbuN8B
-         lTpHKH2r4d5gnrn6hbe1/wtNFhSAxvo93sJQPV7foZINJCNRLSenZbTOFQZYXscFT6AW
-         +faw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795998726; x=1796603526;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h61+6NXfVzfmubiopTJKKbuKAljTVR7CN8a6TVBpqnc=;
-        b=kJQSKJ48yiXX61cYF8Gd06d4lv/mQQS0HijT8aCPrO1jpuCZb1Dan3ZspBUrkkUnGk
-         x/nC7WrGitFppA927LozvTfHuOL4Jzbv2bcBkZU0dSvxcZ9ItHD+6fL126D2CCVmmS6L
-         RYhSqi5M2MuN3lS2sinJrRhAYklyXJMDP1VE2QlR3ccjtP0NngV9Yr4K57y+KZvuUM7i
-         IabAvw9WhYF4tHCGQZ2C9wU29EpZNTC4FIpCJygDWVUlrLl5g6rq+mvMJj7S59rhfKtd
-         gp20Gh8sdTBmWxYJI1PeLtx8Eb76QK7LV11Lf+zJD2+2Cf1y5FZA0IHTuc53tjmn+3vo
-         8DBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGEBKiN0QdBpFo2hRsN/mKqeUDAkSvVAvIvcC/j5pE/Mt2gpAluk5glP990hf2Koq5VFiWrAldABpx8pY4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AKutZji6371RzN91Aio6GGmA0MPAdWqbei4yqnaglgu5XZzfz
-	QFnPGLhG1MwEbE15uiJ9hpc4rpFvh7+zR+XqIJOUSuqAYjICy8ZKhTGe
-X-Gm-Gg: AZFdTZf8CbetpT1VSxveuqQmbaRFiE6adVu+B/KxZjRt+I6tKLOMIonNIJt4+ULOlRK
-	7rQVlIlcO1txGjmpUB3vgCkE6M7wNwWAGFDqjo1nfBQJIIxxQHeQ4G52XUxGkUcYoGGmOJ5Ot2B
-	7JUNBUNqQsuydjZl6o3gy+IeWr7rSh8eKYL0W7H/wzuXx4qT1wHP4+0ZT279sxAWq9rgIdKc7eh
-	71TW/c8+f79zTwrMO9GY9q2/0uEz3Bhm7vjNZb8Lu0HbocXJJKA97gWnv+VlHN+WG9rGBZDOOiM
-	Dy+aMU4Mttek85gHN37d9B8BUYRb4IiWEPipO1g9j20nMJOJ19vr2vg865zXJKm9z427PV8BqX2
-	zQT+rn+hr4AFR0g2/YwPdTYTnRiZd2TpBoWAfvVAuvnRehXwEUM9uaS8E4lziujlOteIhlbApR8
-	tEkGafAYl/w92hJ19J4potO+MQmQrBO2vSBlz0LL95EM6OM8a0/1NTf+we3B3AecnRjxzdIwMRo
-	LD03Vu8OILTb6VdP1oOJZVREYr1Ts/mywSaibDIQX5CJy+7x1SNfxEvRLdQ2Q8FwfeFnVt2TXQd
-	jqqsXKBWCZHPZKiX5FfscipZebJora5DSvDlANg4TiN5PrHqloRmRRKdAEqIeRRMywCyLXwdM7y
-	ahbtlRCpTYRXJlzfv
-X-Received: by 2002:a05:6000:27c9:10b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4abb30b85e2mr45905761f8f.30.1795998726215;
-        Sun, 29 Nov 2026 16:32:06 -0800 (PST)
-Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm67021140f8f.59.2026.11.29.16.32.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:32:05 -0800 (PST)
-Message-ID: <6b0cc405.f0979b8b.82d75.69b8@mx.google.com>
-X-Google-Original-Message-ID: <awzD87BFOExzRHre@Ansuel-XPS.>
-Date: Mon, 30 Nov 2026 01:31:47 +0100
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 4/5] clk: en7523: generalize register clocks function
-References: <20261121212738.170775-1-ansuelsmth@gmail.com>
- <20261121212738.170775-5-ansuelsmth@gmail.com>
- <179599621643.201962.10048110742781718297.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FuCkA46V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795998730; x=1827534730;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=ZKu1HJA3C/LgM8n2whsl7OGplyr1t4YY9RfZQX+XHXI=;
+  b=FuCkA46Vcy71EITSm5D7WEsSK1O6oTErAnzpLCbyCNv6jIlHN2PsugGn
+   OceuV3YkJYTLKItgwWBCr2hCZw5gFmHS875pYDQk0SszgjKgIRyHkCt1g
+   setACmV8K86A4k5pH3Ip0X9qPZmx5aiKwhgQ1ZYRNAUKGDLEpscciJC5D
+   hebX6h1nYl3KPw3LAozqkJ7SElHY9+N+/1V2isbebHQ4apwNdQM+sW/cN
+   mDp8VJ1r+RZhZ7N6uAZS4oArlHJMpLzGHXjXarI85b9z+1xEiAh3R/9WK
+   OE5U4vPK0nFaiAWQQtw6t047zsCXvDj7IyIwjxv8jV/BxK8RzIurAxBcU
+   w==;
+X-CSE-ConnectionGUID: C+qHIouIQZ25kMaliEgoAg==
+X-CSE-MsgGUID: GQ5FnVbITtqYTDeI6clkZw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4720578"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4720578"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 16:32:10 -0800
+X-CSE-ConnectionGUID: 0jnemTW/TpiM+RWolg4EpA==
+X-CSE-MsgGUID: tD7KzEw2Qn2/OarFFULOeA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12672837"
+Received: from schen9-mobl4.amr.corp.intel.com (HELO [10.125.110.198]) ([10.125.110.198])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 16:32:09 -0800
+Message-ID: <15614368-0087-4177-9a1d-249c9f9cfcd1@intel.com>
+Date: Sun, 29 Nov 2026 16:32:08 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,137 +73,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179599621643.201962.10048110742781718297.b4-review@b4>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/27] x86/shstk: More shadow stack enablement and
+ path to IDT support
+To: K Prateek Nayak <kprateek.nayak@amd.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, the arch/x86 maintainers <x86@kernel.org>,
+ linux-kernel@vger.kernel.org
+Cc: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Andrew Cooper <andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>,
+ Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
+References: <20261129222953.9124-1-kprateek.nayak@amd.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 06:50:16PM -0500, Brian Masney wrote:
-> Hi Christian,
-> 
-> > Airoha AN7583 SoC will use the same logic used by Airoha EN7581 SoC to
-> > register clocks. Generalize it to register clocks defined in soc_data.
-> > 
-> > Add the clocks definition in EN7581 SoC to support this new implementation.
-> > 
-> > Rework the .num_clocks value to declare the number of base clocks and
-> > increase internally if PCIe OPs is_enabled is defined.
-> > 
-> > EN751221 is updated to address the new num_clocks meaning.
-> > 
-> > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-> > ---
-> >  drivers/clk/clk-en7523.c | 29 +++++++++++++++++++----------
-> >  1 file changed, 19 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
-> > index 280918ec25e3..d2cc25f30561 100644
-> > --- a/drivers/clk/clk-en7523.c
-> > +++ b/drivers/clk/clk-en7523.c
-> > @@ -147,6 +147,7 @@ struct en_clk_priv {
-> >  
-> >  struct en_clk_soc_data {
-> >  	u32 num_clocks;
-> > +	const struct en_clk_desc *base_clks;
-> >  	const struct clk_ops pcie_ops;
-> >  	int (*hw_init)(struct platform_device *pdev,
-> >  		       struct clk_hw_onecell_data *clk_data);
-> > @@ -799,12 +800,15 @@ static int en7523_clk_hw_init(struct platform_device *pdev,
-> >  static void en7581_register_clocks(struct device *dev, struct clk_hw_onecell_data *clk_data,
-> >  				   struct regmap *map, void __iomem *base)
-> >  {
-> > +	const struct en_clk_soc_data *soc_data;
-> >  	struct clk_hw *hw;
-> >  	u32 rate;
-> >  	int i;
-> >  
-> > -	for (i = 0; i < ARRAY_SIZE(en7581_base_clks); i++) {
-> > -		const struct en_clk_desc *desc = &en7581_base_clks[i];
-> > +	soc_data = device_get_match_data(dev);
-> > +
-> > +	for (i = 0; i < soc_data->num_clocks; i++) {
-> > +		const struct en_clk_desc *desc = &soc_data->base_clks[i];
-> >  		u32 val, reg = desc->div_reg ? desc->div_reg : desc->base_reg;
-> >  		int err;
-> >  
-> > @@ -1246,7 +1250,7 @@ static int en7523_clk_probe(struct platform_device *pdev)
-> >  	const struct en_clk_soc_data *soc_data;
-> >  	struct clk_hw_onecell_data *clk_data;
-> >  	struct en_clk_priv *priv;
-> > -	int r;
-> > +	int num_clocks, r;
-> >  
-> >  	soc_data = device_get_match_data(&pdev->dev);
-> >  
-> > @@ -1256,15 +1260,18 @@ static int en7523_clk_probe(struct platform_device *pdev)
-> >  
-> >  	spin_lock_init(&priv->lock);
-> >  
-> > -	clk_data = devm_kzalloc(&pdev->dev,
-> > -				struct_size(clk_data, hws, soc_data->num_clocks),
-> > -				GFP_KERNEL);
-> > +	num_clocks = soc_data->num_clocks;
-> > +	/* Num clocks are incremented by 1 if PCIe clock is supported */
-> > +	if (soc_data->pcie_ops.is_enabled)
-> > +		num_clocks++;
-> 
-> Why can't soc_data->num_clocks store the actual count? Or in a different
-> variable? Below you have to subtract one, and this is very fragile.
-> 
+On 11/29/26 14:29, K Prateek Nayak wrote:
+> Disclaimer: A large part of my understanding of shadow stack and some
+> parts of this series are from interactions with AI agents. Please
+> forgive any slop.
 
-I agree it's very fragile.
+Honestly, I don't think I can even look at a series that comes with a
+disclaimer like this up front. This doesn't sound like code that you're
+confident in and proud of putting *your* name on it.
 
-> > +
-> > +	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, hws, num_clocks);
-> >  	if (!clk_data)
-> >  		return -ENOMEM;
-> >  
-> >  	platform_set_drvdata(pdev, priv);
-> >  
-> > -	clk_data->num = soc_data->num_clocks;
-> > +	clk_data->num = num_clocks;
-> >  	r = soc_data->hw_init(pdev, clk_data);
-> >  	if (r)
-> >  		return r;
-> > @@ -1273,7 +1280,7 @@ static int en7523_clk_probe(struct platform_device *pdev)
-> >  }
-> >  
-> >  static const struct en_clk_soc_data en7523_data = {
-> > -	.num_clocks = ARRAY_SIZE(en7523_base_clks) + 1,
-> > +	.num_clocks = ARRAY_SIZE(en7523_base_clks),
-> >  	.pcie_ops = {
-> >  		.is_enabled = en7523_pci_is_enabled,
-> >  		.prepare = en7523_pci_prepare,
-> > @@ -1284,8 +1291,8 @@ static const struct en_clk_soc_data en7523_data = {
-> >  };
-> >  
-> >  static const struct en_clk_soc_data en7581_data = {
-> > -	/* We increment num_clocks by 1 to account for additional PCIe clock */
-> > -	.num_clocks = ARRAY_SIZE(en7581_base_clks) + 1,
-> > +	.base_clks = en7581_base_clks,
-> > +	.num_clocks = ARRAY_SIZE(en7581_base_clks),
-> >  	.pcie_ops = {
-> >  		.is_enabled = en7581_pci_is_enabled,
-> >  		.enable = en7581_pci_enable,
-> > @@ -1295,7 +1302,8 @@ static const struct en_clk_soc_data en7581_data = {
-> >  };
-> >  
-> >  static const struct en_clk_soc_data en751221_data = {
-> > -	.num_clocks = EN751221_MAX_CLKS,
-> > +	/* Decrease of one as PCIe is incremented internally with PCIe OPs */
-> > +	.num_clocks = EN751221_MAX_CLKS - 1,
-> 
-> Here's where it's decremented again.
-> 
+Instead of trying to add thousands of lines of potential slop on top of
+basic functionality, how about we all focus our brainpower and token
+budgets on getting _some_ kernel shadow stack support in the kernel first?
 
-Maybe you can also help here... the main problem is that there is this
-special handling for the PCIe clock that is handled outside all the other
-clocks... but for EN751221 it's included in the define... it was to not
-change the resto of the code to align to the new define meaning...
-
-Seems wasteful to introduce a dedicated variable for all the clocks and one
-for only the SCU one.
-
-But up to you what you prefer.
-
--- 
-	Ansuel
+For instance, should I be spending time on reviewing this? Or should I
+go spend time on trying to get the FRED-only series in shape to be merged?
