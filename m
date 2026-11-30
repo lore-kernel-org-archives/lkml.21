@@ -1,61 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041800;
-	b=Sn0ePWvV6L9woKZnxwqstIjAI0OJFzvU7bdU4dgeCMhqnLWZa0itD8mx3CHFdT7G39a/
-	 JJt7eenRoJDq/52sOH2VTt9xd1owVIc5XDTHTsJJ3/aoYALxm7oahFANO2CSM9wzOrP72
-	 30QNvf88Cv0Vc14wqgthTyyqZOyMWvn7K0TjE6y2m/8AbDA0zDGHflSdDGwt67fS+SKuy
-	 1W4o6nZ5Shv+dQvTACObSXP6fWcXLZj+TnpeGn54dVzc7xaCqTT0hOpaN9UXFAtdiXe+4
-	 1e05p9p0mw/zrQG6z4LTOpXibgYTZuJXW5q2/yztM9XocdyRp6EGMgnGjPpLm/HaD0A==
+	t=1796041814;
+	b=vsIzp/4ZEf9NUL+lj5rK6cHwqkSvIaop8aBXqUNfQCcHJmFLoPi0R0leht5SLSliYo2a
+	 WmeW9wTMPRzkTnLZyoo1zI8+S2iwkcFc17Ls9RqW5R/NnlOrM5rPrO+H47giY1j3zzWSP
+	 Z88UFc0M3zUJYA+yKqeEx3e9kRlWsaNZ7twlO9hIqj8KT3m6Slak94xnEeEMjOPfA8oDh
+	 jMVgH55bDimIixyADbyy+fbYA7qfwykiAhXeGz8C0UayX+P8+TVy/RFQ5x+NIiLMemD7h
+	 d09KODTk1y3r8pExf2fohpie/xX25OkpajdpDHaswgrVOsktw6DDE7O9FrnCknwYMoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041800;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=sGwvt5xnkSr0Zw4xSvdT6wDCmKa5TgJa1vJXtBEIf9s=;
-	b=WnJU6gO2H+hRpx1dFGdPKCzsgPYEGMaQpyTEqDPAM7L0wRQ+JNcEbrpAv7jNgsz76oAf
-	 NZp1PdeFceI5rk/3mEp90YA1UN0/9HanKV7XHp+q1MHRp9LJJbuEjEPRhQsiNL/Sx2hzC
-	 6yOJF2Fl0AEAJJKOcSWCSuPmcH5h0kHg+JvBa/aIYLqVwtX5Taj5Vqut46VFlxwuR6SxP
-	 BCzI4RlofM2jGwQ7toFn+fIADjfSZ6obCj4Dui9AvGW/9j0stfF7pMvs06lT/8H7IeG3M
-	 Vy32RTCMlnqqA9/0uj5Ursvz6nUtAQq6/y6fF2+YrN3svc+F0U5TQU2ZsYwoPtE+geQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041814;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=nn4wzI+D4hTPeBSyRCnFzgK+ji7UEbtE6LNyELjo/iI=;
+	b=NEH7THQArlwIhtlst16c534rpMNVzVVY9fcLCoZV1Gh8Z+sYK+/2JJRDfZdD/0JaBdpP
+	 glkpu/Lf5Y2TAwGv7aRmSSDkyNodeeUlgHhXiK47KBlNqePdYAEqDdnITekEQF8j5C0XA
+	 PGpQZRYenMSTSegCFVjqOfpxOFESYWevn30L4kxXyxzCwoBViTzS45gZMwGkjA6EUUZhU
+	 nvfe6mC3pt6zIqZjquakQYLwbjoZvjwaz3lCmHaTGKSlQ+sDSb/HJ9+hlU++ZeVQr3WBj
+	 KgEZDwPlhNXcdAqkVlL2ykTLc0FFSF1GI89AHcorAIQqVRfoze9GwElY8m6vh2mRV3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=df6O7IXf;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZN5jXMxh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173C3606A327;
-	Mon, 30 Nov 2026 12:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173C3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A736606A32E;
+	Mon, 30 Nov 2026 12:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=df6O7IXf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sG
-	wvt5xnkSr0Zw4xSvdT6wDCmKa5TgJa1vJXtBEIf9s=; b=df6O7IXfFhERq6DFFu
-	1N4a8bzMA7gc1jcY1btwx8EX+ZDIjnYtiZ23nl37j8zKNa2f0chJqEElsfsMx27H
-	uEHHpf/Ht9ImfDzpr2C3Fr0VGtlL1AmEscNu2Bd2OOHOdljUr1Hvi0beW9Dn/XVK
-	HSlwhQhUclKzH6VZp16m7B1T0=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3l38ibA1rj2YdLg--.18842S2;
-	Mon, 30 Nov 2026 20:29:22 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	linux-sound@vger.kernel.org,
-	broonie@kernel.org,
-	arnd@arndb.de,
-	peter.ujfalusi@linux.intel.com,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] soundwire: intel: constrain the optional BPT dependency
-Date: Mon, 30 Nov 2026 20:29:19 +0800
-Message-ID: <20261130122919.71184-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZN5jXMxh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6508B1F00896;
+	Mon, 30 Nov 2026 12:30:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796041813;
+	bh=nn4wzI+D4hTPeBSyRCnFzgK+ji7UEbtE6LNyELjo/iI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ZN5jXMxhRkQby+r1JspTq7OhaplxuMF33xYTppz141zWBjIpXZwMCqjw9GCjITmfc
+	 ILxUicFdDso/Hc5Kj/Fbd1EmYWT51Q2e7UjcqrSprsUwdrxoWbQ6Jwu2bHeaUNXH1u
+	 Gan7GGT6sd7kJe57TQdH88tebk1yCINRX86CFpT6bv9w+rJCU6mXF1rM6I7Asrc+lc
+	 FJb8jfdIoF4d7i4wzcDejuAtQ5M+iC7Hy9EbG7kA2UUNxOC1cQ+yfsHy2lUuXTJNIM
+	 RBM3T7qxNdQIe/iUykoOV+Eyfyrb/Ce3295PjlvL9+ax9XDlO7c7AaljcEBD/2h/aa
+	 RLcX3n/9nGWjg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,50 +49,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3l38ibA1rj2YdLg--.18842S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFyfZFy5GryxJFy7Ww43trb_yoW8Ww4UpF
-	s2gFW8ur9rJF1jyr4DAa4I9FyrJ39IyrW29ry2gw1UZF4YvFy8X3yqqr1UKFyDAFs5Crya
-	gF95Ww4DZan8ZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUUnYrUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gJBCmsNbCLaOAAA3t
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 3/3] media: qcom: iris: venc: reject encoder crop
+ rectangles larger than the source
+From: bod@kernel.org
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Wangao Wang <wangao.wang@oss.qualcomm.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261117-iris-fixes-v2-3-0b21201ab137@oss.qualcomm.com>
+References: <20261117-iris-fixes-v2-0-0b21201ab137@oss.qualcomm.com>
+ <20261117-iris-fixes-v2-3-0b21201ab137@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:30:09 +0000
+Message-Id: <179604180937.1329975.12935689655746250118.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1374; i=bod@kernel.org;
+ h=from:subject:message-id; bh=Q2Zo8Lmeack51OfV/UQTOQdiVTyPtni2dxxL8yVAcHo=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDWxRKjdbxty+Ac/YJQv7G6AnkJl/lRDVVawkW
+ Yfj3TSheLWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw1sUQAKCRAicTuzoY3I
+ Osk+D/42WNvhb4NpZ1HHorz0NUyq8hom/13kTN1l014SbG1Q8bOwK8dV3w8sLdUWVuSVAnXdM5z
+ qxyufx0XvAtvuSSVBIYI+kdeMbQh620CtizTJMmyEhicgC0TON6R1Y44TepXTakwLAQRYPXfYSS
+ S5RmtU8bal9rl/nMogFuN3PIsGHgUoFcsRvFqjcheHnlF16/0HaR8ZxpBgF6AUrY09u+gjjEQDs
+ IcgFPxvGvxA6+mqCYmlInNrbCCHWCv1Ov0fUSSPzGwhlAA85paPpjdn5WnpFCAFW+focL+Z9vmG
+ eAmzy79v0cg6tfQm/NCOPGJi+iNrWA2kLY8NhUg0ibSRxuVLiWCjONpT8qlMsfVA3MKVbU5JPIY
+ f3cEiSjbotVYOb79cYjpqCO7Fo2hhZcgAxMLTYT9Wo4iJZMqBZvP9WkZxLsO4umOiZxwOPJr7SR
+ GEXD9BJj2awCvqfyGKR+mj0A2RXQFEWMVH+BBUgNl4ZujWTXnY++rsAft6/8L6ZLFccEz46y16K
+ gs24PtyBe2tWiqEo4TkZfR4Gy90x8Bm2l2gFhxBXlQ5fIAAgs7rLORV/q0HkIbs3bCMQL+edmlY
+ MLnKSuQMafag48VbBJAsgV5SEs8lTrMqrsGITaVHkBXkNvZptNg3C81RztJd3+uORSG8nukPZZZ
+ ksQPnjNpWUW1iWw==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-intel_ace2x.c calls the HDA SoundWire BPT helpers when the BPT
-provider is enabled. SOUNDWIRE_INTEL can be selected independently
-of the SOF platform drivers, so SOUNDWIRE_INTEL=y with
-SND_SOC_SOF_HDA_GENERIC=m can still leave SND_SOF_SOF_HDA_SDW_BPT=m.
-The IS_ENABLED() declarations then produce unresolved hda_sdw_bpt_*
-references from built-in code.
+On 2026-11-17 11:46 +0100, Loic Poulain wrote:
+> iris_venc_s_selection() bounded the V4L2_SEL_TGT_CROP rectangle by
+> inst->fmt_src, the padded buffer geometry, instead of the visible
+> resolution in enc_raw_width and enc_raw_height. fmt_src is rounded up, so
+> userspace could set a crop larger than the frame it submits.
+> 
+> iris_hfi_gen2_set_crop_offsets() then underflows
+> 
+> 	bottom_offset = inst->enc_raw_height - inst->crop.height;
+> 
+> and the encode fails silently. All ioctls succeed and the EOS event is
+> delivered, but the encoder produces no data and nothing is logged.
+> 
+> Bound the rectangle by enc_raw_* instead.
+> 
+>   v4l2-ctl -d /dev/video1 \
+>       --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+>       --set-selection-output=target=crop,width=1280,height=730 \
+>       --stream-mmap --stream-out-mmap --stream-count=30 \
+>       --stream-to=out.h264
+> 
+> Before, 1280x730 is accepted because fmt_src is 1280x736, and out.h264 is
+> 0 bytes. After:
+> 
+>   VIDIOC_S_SELECTION: failed: Invalid argument
+> 
+> Rectangles within the source, like 1280x704 and 640x360, are still
+> accepted.
+> 
+> Fixes: d9967fa37ca9 ("media: qcom: iris: Improve format alignment for encoder")
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-The existing SOF selections handle their own selection paths but do
-not constrain an independently enabled SoundWire driver. Add the
-optional dependency on the BPT provider, as already done for HDA
-MLINK. Leave the BPT-disabled configuration using the existing
-stubs.
-
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 4c1ce9f37d8a ("soundwire: intel_ace2x: add BPT send_async/wait callbacks")
-Link: https://lore.kernel.org/all/20260611132310.137688-2-arnd@kernel.org/
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 ---
-AI assistance: gpt 5 (patch preparation and review).
-
- drivers/soundwire/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/soundwire/Kconfig b/drivers/soundwire/Kconfig
-index 196a7da..99f23b4 100644
---- a/drivers/soundwire/Kconfig
-+++ b/drivers/soundwire/Kconfig
-@@ -41,6 +41,7 @@ config SOUNDWIRE_INTEL
- 	depends on ACPI && SND_SOC
- 	depends on SND_SOC_SOF_HDA_MLINK || !SND_SOC_SOF_HDA_MLINK
- 	depends on SND_HDA_CORE || !SND_HDA_ALIGNED_MMIO
-+	depends on SND_SOF_SOF_HDA_SDW_BPT || !SND_SOF_SOF_HDA_SDW_BPT
- 	help
- 	  SoundWire Intel Master driver.
- 	  If you have an Intel platform which has a SoundWire Master then
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+bod
 
