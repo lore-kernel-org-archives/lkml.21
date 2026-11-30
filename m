@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048174;
-	b=Nczf4ROXy0SuVMobiuFtesKqTNfLFAMJmUj60LQJTLMSCCm9/IrCSCa+pkrH2KNv9/Xp
-	 tRFLXMpNA5D10rAzN1zXuQm7GD/VRIY8c/yHM0Sg+YJvqcJ2C8mN1e7C/9oC8Fv4NXR/b
-	 KVHIuIFFmPcIS/JwC7Uf5TTsAv/mqDtr7sodTD9I3kjwtbxivGZsvlIGUnDmgDDLdFTMV
-	 zKh0Esj+nIwIeoRTlFGx6nDOnGXsn1Ntzu2jkTXymA1w2+peP1zR752U5bupZZWu//whp
-	 wqq5G3zZvkjqaghHnc0BNrVlfQiWjZaCif9WJzIqw9dS9rV90LWXJjoxqa1XWkxbtPg==
+	t=1796048184;
+	b=LPIWENUAUP6EKQeetR1Y6QLxwfHxX8p48VZLws8rw/AtKUtvBaqu96R8+Zw4WanFVtHF
+	 63lROnGTHYDVZPKmosk3/fK1TU5f/c4GQZNwWRRazhCdttCD2yND8+4xNZb4BfgJi57jt
+	 iNq8mW3pt6x3UowPib13pT4FLDQP1rryki29h0LtkHGKKd/cJMH3SktPrpKVSYLwg2srG
+	 zdJl2nj2auWwVXynZWgZ+CYY6OJp/DCD0hYeqKMTlyp0hWSVQCByxyrl2V7d/g2SHydY1
+	 f/w+wM2rxjAImP9wzUDJxomJXvxBAZrgrvc4Kspcr9gfnKlWbXyB93zG0SU7/FHs77Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048174;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=w5JpH/Uk8xdjdlixTU2h6qvqF3wUUbO4X4WTzlanac4=;
-	b=AQ9oeC6Jcy75C3lPeaCM+C765KoBRbGaraMcboEAfHvJdLtMMdJJKTOStCP5o2yNbcY8
-	 YB0oW4bZJEmrZ99k63XqVnP0D0jR9EBcPZdDJLerWjXHm31kDSSyDYJxAkix+Znb/Hmsn
-	 V495RknPqI3eW2II5c3I8zGglgFftGHZYAa/to73pvVd31VSMUur7H7+1P7juH6BTzfvq
-	 eMmx5syskhnMv2lb4KOScHbcYbmAOqM7oNqBsgo3mjMca0a4wdB4KP6uMnIMAw2+EvCD0
-	 040wQY0oPQdg7pNOMvyCw9ajc/1+Gx8XQdOjah9x5fLvj+LGHAvZUZ9CS4rE/TuM1Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048184;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=VihrkhNlqC4AdHtPmWcKs+Nb8ujHu/eqXaVGoUktiE8=;
+	b=fqpQToKrUoxyJ66JIppjLTM9M6vOiMlbqt9vZzNCoOqEMyNJwcq4ZV9hf3FDgVT6d+oc
+	 MF3COlSwZTSxafUoCUpFGar4HjBPMyoxnpSGyAkMcyB3P6HJ1MvMDYMU6i+L6xjnqmy1q
+	 L+NXLiNJeeakrI/rY5fmS6u/Fsz4M/sMyE1OmBJLR3UdiO2HNclG+Tbyac6sdhJ9CyOyG
+	 SBJQEE4Ua3ODqmyljOqt6XcVyq/RGtv0iiPjcCX4EBt61tWM96ONwNYLzAVKdocXbzPzd
+	 9xKRH16NvSpCNrJi09vJDE5S1KxNU5tADTTHX5QJSprcFLaPdu54Vi73EUVyaldb4bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=f3vDGhle;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4614606A327;
-	Mon, 30 Nov 2026 14:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4614606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=f3vDGhle
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id C56C5A8426;
-	Mon, 30 Nov 2026 14:16:06 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id B406B6000F;
-	Mon, 30 Nov 2026 14:16:04 +0000 (UTC)
-Date: Mon, 30 Nov 2026 09:16:03 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-Cc: Martin King <martin3kx@gmail.com>, Peter Zijlstra
- <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Thorsten
- Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-rt-users@vger.kernel.org
-Subject: Re: [PATCH] sched/rt: push a queued task when its priority is
- boosted
-Message-ID: <20261130091603.51ee966b@gandalf.local.home>
-In-Reply-To: <179526068763.97100.12205093734161349836@gmail.com>
-References: <CAEB5A_91hob8ddOhW=PrO1=O7GrFmSxY3r1-_Ard6x8KHHuJGA@mail.gmail.com>
-	<20260814183652.611e7ecf@gandalf.local.home>
-	<6db9c47f-a1f8-49dd-9e80-f9014d75f9e8@leemhuis.info>
-	<20260903092037.5b739980@gandalf.local.home>
-	<20261015061915.126442-1-chaosheng.qu.linux@gmail.com>
-	<20261015084615.05957ae3@gandalf.local.home>
-	<179526068763.97100.12205093734161349836@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8531B606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8531B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71ad06319caso9576730eaf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:16:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048183; x=1796652983;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VihrkhNlqC4AdHtPmWcKs+Nb8ujHu/eqXaVGoUktiE8=;
+        b=mh+jGwXLkBzp3LJmteZoWgKnIK3Wauaj/xh8CbLwniO/dFm/ScTWQRACkhk3D1I6vE
+         O3tgYzFZGF3uHg9E9q+hRmb7b5kSiLDs2Q6Ak2PmTGK9UJyuAWCcSUldutVTqS+YYOf7
+         SXNubzhvCakNLIayRbtxqUQ857yNibhPv83MQsraJzL0sil6Yiz0TWlHun8rPmdI6oBl
+         nBlBRA6tsxXX9+ZZTjCCf+RtZ89WFwH8HuCmSBbkTf3vzju+MYslW9c0ZkVZQfJcs9Oq
+         jSQM/DTT9nbbyNlJ201j2Gb/CCPa3taXejd7pqLI67YGjAHSc3l269RT9C0mYfjQTGLd
+         CSCA==
+X-Forwarded-Encrypted: i=1; AL+hErGLpTlI99ipvyXgUKE8f3X7+TTzl2nuuSvKr3p0waxqS1B8fK6NzV1UynO5hkRlrZOI6cyHEBRoGf/QXNs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LuxRqs7/R8TYrZHmyK0DyYF9K+cKz9xwDByZZTkPoOqFbzJi2
+	WEWb3GT+7+LRVvr5+x0on6SIoskvzesFig0lPeQYNgptS27S/1SwaZjSiRTitCJIJdfgnwEro1O
+	0seYvkJ8XVEvc7zNz3aNmdT0aw+ERPGOKl2WJ0hv9IYsjUhM5RghIHmqKtEA=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,55 +58,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 7ndbo71er68wnhbz7n6f3gtsc9tsk5ye
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: B406B6000F
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18JJXlJP/WgbXYwOgNswq3RsSqcmMWPXpk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=w5JpH/Uk8xdjdlixTU2h6qvqF3wUUbO4X4WTzlanac4=; b=f3vDGhlewVAkcMaP3zEvYTbyxJGi5CvzWPj+/vj54DhpfE2GYCgTkv/JJIc/ciEOVykVa6vqvpz7hGgxhPIprfDiuKkspt3PO4+UBIsnrmUoBCG91gw0MkVVaedEj3zaAyynNI3sSskwd01I6R9zBj06SnSrZa03QPRp8/PzNdE=
-X-HE-Tag: 1796048164-847616
-X-HE-Meta: U2FsdGVkX1+pc8zMrTBI9j4aXw5fgKIv/qW42SevGtDApl6ofpKg8Mbyl9VXc/uuqEem2IwrBRkWIMnXz5OpctfvRMu0qg713zF0yQ3FgSoY7Lz3D2gibB3rhImjAAdPQ4BktfcfcXFpKT7tFLqoezwA3M47KNuxT9T0HTVHGC95bWgwX3+Cf1nUF2GvgU680FXG5Hv1A9kK13j1t+/Uq7C7k5VEiu4HOKaLMmX1VHMDs4S+tG6Ntu8BTBnzJTpAkUmkbUeC42kHDibgfLAEtxDAXjycLv8EQJciJ32MtPjxpHnzq5QDvV0qnZLUmcdFQwUl7QsVXtinvbrMErEhdkaIPP4OQIp5
+X-Received: by 2002:a05:6820:f026:b0:716:c0d5:2cfb with SMTP id
+ 006d021491bc7-71b39298da1mr26818950eaf.6.1796048183241; Mon, 30 Nov 2026
+ 06:16:23 -0800 (PST)
+Date: Mon, 30 Nov 2026 06:16:23 -0800
+In-Reply-To: <20261125034543.4084039-1-neilb@ownmail.net>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0d8537.3ba11d86.1c9c77.000f.GAE@google.com>
+Subject: [syzbot ci] Re: multiple-filesystems: prepare for changes to VFS locking
+From: syzbot ci <syzbot+ci3daedbf6bd424b1a@syzkaller.appspotmail.com>
+To: amir73il@gmail.com, anton.ivanov@cambridgegreys.com, brauner@kernel.org, 
+	coda@cs.cmu.edu, codalist@coda.cs.cmu.edu, dhowells@redhat.com, jack@suse.cz, 
+	jaharkes@cs.cmu.edu, jlayton@kernel.org, johannes@sipsolutions.net, 
+	linux-afs@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-um@lists.infradead.org, 
+	marc.dionne@auristor.com, neilb@ownmail.net, richard@nod.at, 
+	viro@zeniv.linux.org.uk
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 21 Nov 2026 19:31:27 +0800
-Chaosheng Qu <chaosheng.qu.linux@gmail.com> wrote:
+syzbot ci has tested the following series
 
-> diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-> index 85303add7..db93bfff7 100644
-> --- a/kernel/sched/rt.c
-> +++ b/kernel/sched/rt.c
-> @@ -2499,6 +2499,19 @@ prio_changed_rt(struct rq *rq, struct task_struct *p, u64 oldprio)
->  		 */
->  		if (p->prio < rq->donor->prio)
->  			resched_curr(rq);
-> +
-> +		/*
-> +		 * A (PI) boost can make @p the highest priority
-> +		 * pushable task on this rq while it still cannot run
-> +		 * here, because the running task is of equal or higher
-> +		 * priority. If @p's affinity excludes the CPUs that
-> +		 * become idle, the pull side cannot pick it and it may
-> +		 * stay queued until the current task schedules out.
-> +		 * Trigger a push for the new priority.
-> +		 */
-> +		if (oldprio > p->prio && p->nr_cpus_allowed > 1 &&
-> +		    p->prio >= rq->donor->prio)
-> +			rt_queue_push_tasks(rq);
->  	}
->  }
+[v3] multiple-filesystems: prepare for changes to VFS locking
+https://lore.kernel.org/all/20261125034543.4084039-1-neilb@ownmail.net
+* [PATCH v3 01/11] coda: don't d_drop() early.
+* [PATCH v3 02/11] hostfs: don't d_drop() before d_splice_alias() in hostfs_mkdir()
+* [PATCH v3 03/11] afs: don't unhash/rehash dentries during unlink/rename
+* [PATCH v3 04/11] afs: use d_splice_alias() in afs_vnode_new_inode()
+* [PATCH v3 05/11] afs: use d_alloc_trylock in afs_sillyrename()
+* [PATCH v3 06/11] afs: use d_duplicate()
+* [PATCH v3 07/11] Revert "VFS: Add LOOKUP_SHARED flag."
+* [PATCH v3 08/11] VFS: use d_alloc_parallel() in lookup_one_qstr_excl().
+* [PATCH v3 09/11] VFS: drop parent lock across d_alloc_parallel() in d_add_ci()
+* [PATCH v3 10/11] procfs: drop parent lock for d_alloc_parallel() in iterate_shared()
+* [PATCH v3 11/11] afs: lookup_atsys to drop and reclaim lock.
 
-Nit, it should be an if/else statement:
+and found the following issue:
+WARNING in __d_instantiate
 
-	if (p->prio < rq->donor->prio) {
-		resched_curr(rq);
-	} else if (oldprio > p->prio && p->nr_cpus_allowed > 1) {
-		/*
-		 * The task priority increased but not more than the
-		 * current running task. There may be other CPUs that this
-		 * task can now run on. Let's check for that.
-		 */
-		rt_queue_push_tasks(rq);
-	}
+Full report is available here:
+https://ci.syzbot.org/series/40059ff9-f889-41eb-a302-2ab5cd7cd35d
 
--- Steve
+***
+
+WARNING in __d_instantiate
+
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/1d6773c5-8ff3-4a0a-b3eb-badd244c6084/config
+syz repro: https://ci.syzbot.org/findings/f0199f29-199e-4349-9992-9ba3c3f1f339/syz_repro
+
+EXT4-fs (loop0): mounted filesystem 00000000-0000-0000-0000-000000000000 r/w with ordered data mode. Quota mode: journalled.
+fscrypt: AES-256-CBC-CTS using implementation "cts-cbc-aes-lib"
+------------[ cut here ]------------
+d_in_lookup(dentry)
+WARNING: fs/dcache.c:2261 at __d_instantiate+0x3f4/0x700 fs/dcache.c:2261, CPU#0: syz.0.17/5910
+Modules linked in:
+CPU: 0 UID: 0 PID: 5910 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:__d_instantiate+0x3f4/0x700 fs/dcache.c:2261
+Code: 03 41 80 f6 01 41 0f b6 ce c1 e1 0d 09 c1 89 0b 48 83 c4 10 5b 41 5c 41 5d 41 5e 41 5f 5d e9 13 0b b2 09 cc e8 ed f8 6c ff 90 <0f> 0b 90 e9 7f fd ff ff e8 df f8 6c ff 41 81 cc 00 00 01 00 e9 34
+RSP: 0018:ffffc90003ae7bc0 EFLAGS: 00010293
+RAX: ffffffff825c4293 RBX: ffff888118881a00 RCX: ffff88816df90000
+RDX: 0000000000000000 RSI: 0000000001000000 RDI: 0000000000000000
+RBP: 0000000001000000 R08: 0000000000000003 R09: 0000000000000004
+R10: dffffc0000000000 R11: fffff5200075cf70 R12: 0000000000100000
+R13: dffffc0000000000 R14: ffff88811e3341b0 R15: ffff88811e3341b4
+FS:  00007ffa59ce46c0(0000) GS:ffff88818bdec000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000000000000000 CR3: 0000000118096000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ d_instantiate_new+0x8c/0x270 fs/dcache.c:2319
+ ext4_mkdir+0x92a/0xce0 fs/ext4/namei.c:3048
+ vfs_mkdir+0x452/0x6d0 fs/namei.c:5443
+ filename_mkdirat+0x284/0x5b0 fs/namei.c:5476
+ __do_sys_mkdirat fs/namei.c:5497 [inline]
+ __se_sys_mkdirat+0x35/0x150 fs/namei.c:5494
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7ffa58da89c7
+Code: 00 66 90 48 89 f2 b9 00 01 00 00 48 89 fe bf 9c ff ff ff e9 db f7 ff ff 66 2e 0f 1f 84 00 00 00 00 00 90 b8 02 01 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffa59ce3e58 EFLAGS: 00000246 ORIG_RAX: 0000000000000102
+RAX: ffffffffffffffda RBX: 00007ffa59ce3ee0 RCX: 00007ffa58da89c7
+RDX: 00000000000001ff RSI: 0000200000003740 RDI: 00000000ffffff9c
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000200000003740
+R13: 00007ffa59ce3ea0 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
