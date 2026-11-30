@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036282;
-	b=VyowiVIPbrfMafSWn+5+Pbk6PhJaIZ9sBSd9fBsjNPbc/1cy6sRCipeqMMicHTH6ZDTy
-	 DU941eBF8zS6eQ3WG8oEP8TJop8DkBxWfnazF3ZY6jAQu4IkW1GymUfvvDWr5GJdUWDiF
-	 opJS7GS8RJ50fbB47fpIQc59UdkzNFoqLw21HHxkrr6iqqWfT5ThwVkHWw+kuOmSaSt/d
-	 5ZCvo+kY89CRzeI53Uw0YEA75zM2rAURpQr//HaLMQXtCUjpdLIKNqgrg8TU1TCCDo0zU
-	 tfAjHjZXRA/tnqFhJNhs+CNWUcykndUDepYnixWCo8sy2+2ieQtLTV0fWlVjVkXQ5tA==
+	t=1796036294;
+	b=a80lbBLjyA9BffiyDTTAnJ75V9EraxKKp4bPSNP/msyH+GQyz6JyAohkvtGK8e6VCWQE
+	 JrTmmHxCeulRjARdXm/mtCzA19G/U8c5SKl5UKyJI3J6GxUCOUbTsm0cGqxppNtKUK4GQ
+	 5e/NrFmz8o4phU0s2y5zeMXTLoHxQ9e9yMreQtIqZyMtPrS6zpK315mxECseau+3+gpsn
+	 WpkrrGjhTJxtMjqbLpM3Zev0PdPcDi9VDj/oaGA0jXkb3a/e/yi38nCgAyQ+0/YtEnm3q
+	 kI41FZqYAlO/D4KmQXRsxhe0wVDY06kXPE1dlEvmiFXEg7mnEaOjUipCjQlw8+r+RJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036282;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iEse+yWjCBQojxbBybJTcvtb7x2IxaUpn0MG3yr1aDg=;
-	b=WlmFUMLK04Ir1ojYr2EeqDsUkjmoYinjUVYKszJgCRcJPrdiCegOJGebmvk2evH15w8d
-	 x/tI3JL196xAHJqWNOLBSjPwjdx/BXi0pSQaFzoT79b7C1onRVID9khbrdY1FwOrs3LOE
-	 meF0AFX7TpbHQspCSuUz9DrdMl3pEz+7YBVYYOhdLExxR/qOS+vUSLVp4DAtCEWmEcwQh
-	 4iaKP0ghxoGnyyfPJx53FyVb/fIuYhXiDZUR7sJ4+RKbCm/qGGhrIcT60TZj94/OuSy8e
-	 9itkAoCnocRBDLcsL6U/gVbxiakZBk3sm+BiZvdto/wjBy9oaESlDvz9uI0oq93Gt0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036294;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c5F8YxCTjYt9ycz8chPRdGhPC8EjLYJonRNYkOxDJVQ=;
+	b=Sirn2nKjFKAvm0zHX8l7nxBfTqnB4LXkN7t2lhf0jsVnOlrSNLRd1OCI3YMC84RgGa65
+	 x+W6JZg9aNmUb6EIrjZz7ZTZD27BpT8vtc33xJ5Q3jg+jzY+To4dONmpZcecHdJZeVC8l
+	 Y7b6urew1Wem0uRDikPAYdB0mGhFVepzyzau84Aid4U29EkmbQPxYrlTOZ/ZdRLMEDpgq
+	 o3+m2W3I+ZFKOY92YoQb7BWjPukkMbIIhWO+5mpOTUhJVER/M4mFx3n3fBnwgPlgwxf/s
+	 Fzb+D9pSc5PBxRiPwJz29TjOc3o47ROKYLfxXXwXrT7JSnh0162DLfnmfFp2Y+r4tSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=o7NjyJQ+;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4207A606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:58:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4207A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkBzB8g3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D9B14606A320;
+	Mon, 30 Nov 2026 10:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=o7NjyJQ+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C22F41570;
-	Mon, 30 Nov 2026 02:57:58 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B22C73F86F;
-	Mon, 30 Nov 2026 02:58:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796036281; bh=3lFmPoTaWQk5yYTMpTnvdouSWdJHNfW739vHEhJK5aA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=o7NjyJQ+HTNBuiea929Yzk5htvQpLbxZuFMyrJM1jWdV4+NFVFy//ko6y00+jFLle
-	 BV/zM7xGkTvNNs2vMDELKUjno0DG5ijh/pZTS/q6KhefxoYFG8Ig4HVNKi8PoIf1yY
-	 QQm7E1zJ3N1BBIkDBoACOpYISJfBqgjUYbL5WfMg=
-Date: Mon, 30 Nov 2026 10:57:57 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] arm64: cpufeature: Document BBML3 exclusions
-Message-ID: <aw1WtSI5iwsXqZN4@arm.com>
-References: <20261127151157.406111-1-ryan.roberts@arm.com>
- <20261127151157.406111-3-ryan.roberts@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkBzB8g3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BE5211F000C1;
+	Mon, 30 Nov 2026 10:58:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036294;
+	bh=c5F8YxCTjYt9ycz8chPRdGhPC8EjLYJonRNYkOxDJVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OkBzB8g3fy9QZIwfqswFgqKBi2wnQCXYrKrZ7Dp0sjySu1G/0H9hp3qs3lJ4r+8e2
+	 gdx+ax+kgmsP9oGePfshXUOgkMEoUj4z0eC8nCC1qkRQaV4HYThp8SEAt8hUkwKw1M
+	 yRDKivNKgAOE5yo91DOB0Ax8vpZgYNYzphpGviYgQAjNt9OGqtlgzGjyftQ+a/pnbS
+	 kEBBUL8SclDdkc8UWIJQhJgPhpCbyR9K8VQndvxcprECp/Ahsn3cYofCxzlxHbHLGH
+	 sNvYbMRuuth+4XWvpoWun5dnuc4GUzg7tRNK2vBSJttuiUE4fnMG6MwMUPxHzWng5I
+	 7tLLcrp7Ju4wg==
+Date: Mon, 30 Nov 2026 11:58:12 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Changhuang Liang <changhuang.liang@starfivetech.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, Hal Feng <hal.feng@starfivetech.com>
+Subject: Re: [PATCH v1 2/2] pwm: ocores: Add support for StarFive JHB100 PWM
+ polarity
+Message-ID: <aw1VmgUFapOeuVfL@monoceros>
+References: <20261019110855.52420-1-changhuang.liang@starfivetech.com>
+ <20261019110855.52420-3-changhuang.liang@starfivetech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,46 +59,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="k72cvuq2gyxmdoo5"
 Content-Disposition: inline
-In-Reply-To: <20261127151157.406111-3-ryan.roberts@arm.com>
+In-Reply-To: <20261019110855.52420-3-changhuang.liang@starfivetech.com>
 
-On Fri, Nov 27, 2026 at 03:11:55PM +0000, Ryan Roberts wrote:
-> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-> index a8a1a73ba1b8..710d44a30d29 100644
-> --- a/arch/arm64/kernel/cpufeature.c
-> +++ b/arch/arm64/kernel/cpufeature.c
-> @@ -2010,7 +2010,28 @@ static bool hvhe_possible(const struct arm64_cpu_capabilities *entry,
->  
->  bool cpu_supports_bbml3(void)
->  {
-> -	/* CPUs that support BBML3 but dont advertise through ID_AA64MMFR2_EL1 */
-> +	/*
-> +	 * CPUs that support BBML3 but don't advertise through ID_AA64MMFR2_EL1.
-> +	 *
-> +	 * The following CPUs advertise BBML2 and are known not to raise
-> +	 * conflict aborts, but are excluded because of errata that can cause a
-> +	 * load or store to livelock when changing mapping size without
-> +	 * break-before-make:
-> +	 *
-> +	 *   3043240: Cortex-X925
-> +	 *   3043263: Cortex-X4
-> +	 *   3053180: Neoverse-V3 and Neoverse-V3AE
-> +	 *   3683289: C1-Ultra and C1-Premium (before r1p1)
-> +	 *   3696239: Cortex-X3
-> +	 *   3696242: Neoverse-V2
-> +	 *   3696244: Cortex-A710 and Cortex-X2
-> +	 *   3696250: Neoverse-N2
-> +	 *   3696285: Neoverse-V1
-> +	 *   4196850: C2-Ultra
-> +	 *
-> +	 * Cortex-A510 also advertises BBML2 but can generate conflict aborts,
-> +	 * independently of errata, so it does not meet the BBML3 requirements.
-> +	 */
->  	static const struct midr_range supports_bbml3_list[] = {
->  		MIDR_ALL_VERSIONS(MIDR_NVIDIA_OLYMPUS),
->  		MIDR_ALL_VERSIONS(MIDR_NVIDIA_RIGEL),
 
-This works for me. Thanks.
+--k72cvuq2gyxmdoo5
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 2/2] pwm: ocores: Add support for StarFive JHB100 PWM
+ polarity
+MIME-Version: 1.0
 
-Acked-by: Catalin Marinas <catalin.marinas@arm.com>
+On Mon, Oct 19, 2026 at 04:08:55AM -0700, Changhuang Liang wrote:
+> The StarFive JHB100 PWM is based on the OpenCores PWM v1 controller,
+> but its polarity has been changed from inverted to normal. The generic
+> opencores,pwm-v1 hardware only supports inverted polarity, so the
+> driver currently hardcodes PWM_POLARITY_INVERSED and rejects any other
+> polarity, which makes the JHB100 unusable.
+>=20
+> Add a per-device OCPWM_FLAG_POLARITY_NORMAL flag to describe the
+> polarity capability of the hardware. Devices without this flag keep
+> the existing inverted-polarity behavior.
+>=20
+> Use the flag in ocores_pwm_get_state() to report the polarity actually
+> supported by the device, and in ocores_pwm_apply() to validate the
+> requested polarity accordingly.
+>=20
+> Finally, add the "starfive,jhb100-pwm" compatible with the normal
+> polarity flag set.
+>=20
+> Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
+> ---
+>  drivers/pwm/pwm-ocores.c | 24 +++++++++++++++++++++---
+>  1 file changed, 21 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/drivers/pwm/pwm-ocores.c b/drivers/pwm/pwm-ocores.c
+> index 4c7e87cb009f..1c69b856bd80 100644
+> --- a/drivers/pwm/pwm-ocores.c
+> +++ b/drivers/pwm/pwm-ocores.c
+> @@ -18,6 +18,7 @@
+>  #include <linux/module.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+> +#include <linux/property.h>
+
+The driver compiles fine without that addition (on arm64), why do you
+think you need it?
+
+>  #include <linux/pwm.h>
+>  #include <linux/reset.h>
+> =20
+> @@ -31,12 +32,15 @@
+> =20
+>  #define OCPWM_NUM_SAVED_REGS	3
+> =20
+> +#define OCPWM_FLAG_POLARITY_NORMAL	BIT(0)
+> +
+>  struct ocores_pwm_device {
+>  	void __iomem *base;
+>  	struct clk *clk;
+>  	unsigned long clk_rate;
+>  	struct reset_control *rst;
+>  	u32 saved_regs[OCPWM_NUM_SAVED_REGS];
+> +	unsigned long flags;
+>  };
+> =20
+>  static int ocores_pwm_get_state(struct pwm_chip *chip,
+> @@ -60,7 +64,11 @@ static int ocores_pwm_get_state(struct pwm_chip *chip,
+>  	if (state->duty_cycle > state->period)
+>  		state->duty_cycle =3D state->period;
+> =20
+> -	state->polarity =3D PWM_POLARITY_INVERSED;
+> +	if (ddata->flags & OCPWM_FLAG_POLARITY_NORMAL)
+> +		state->polarity =3D PWM_POLARITY_NORMAL;
+> +	else
+> +		state->polarity =3D PWM_POLARITY_INVERSED;
+> +
+>  	state->enabled =3D (ctrl_data & OCPWM_CTRL_EN) ? true : false;
+> =20
+>  	pm_runtime_put(pwmchip_parent(chip));
+> @@ -85,8 +93,13 @@ static int ocores_pwm_apply(struct pwm_chip *chip,
+>  		return 0;
+>  	}
+> =20
+> -	if (state->polarity !=3D PWM_POLARITY_INVERSED)
+> -		return -EINVAL;
+> +	if (ddata->flags & OCPWM_FLAG_POLARITY_NORMAL) {
+> +		if (state->polarity !=3D PWM_POLARITY_NORMAL)
+> +			return -EINVAL;
+> +	} else {
+> +		if (state->polarity !=3D PWM_POLARITY_INVERSED)
+> +			return -EINVAL;
+> +	}
+
+This could be simplified using something along the lines of:
+
+	enum pwm_polarity polarity =3D
+		ddata->flags & OCPWM_FLAG_POLARITY_NORMAL ?
+		PWM_POLARITY_NORMAL : PWM_POLARITY_INVERSED;
+
+	if (state->polarity !=3D polarity)
+		return -EINVAL;
+
+>  	period_data =3D mul_u64_u32_div(state->period, ddata->clk_rate, NSEC_PE=
+R_SEC);
+>  	if (period_data > U32_MAX)
+> @@ -218,6 +231,7 @@ static int ocores_pwm_probe(struct platform_device *p=
+dev)
+> =20
+>  	chip->ops =3D &ocores_pwm_ops;
+>  	ddata =3D pwmchip_get_drvdata(chip);
+> +	ddata->flags =3D (unsigned long)device_get_match_data(dev);
+> =20
+>  	ddata->base =3D devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(ddata->base))
+> @@ -279,6 +293,10 @@ static int ocores_pwm_probe(struct platform_device *=
+pdev)
+> =20
+>  static const struct of_device_id ocores_pwm_of_match[] =3D {
+>  	{ .compatible =3D "opencores,pwm-v1" },
+> +	{
+> +		.compatible =3D "starfive,jhb100-pwm",
+> +		.data =3D (void *)OCPWM_FLAG_POLARITY_NORMAL
+> +	},
+
+Please also set .data =3D (void *)0; for opencores,pwm-v1 to make the
+reader not wonder if that entry was forgotten to be added.
+
+>  	{ /* sentinel */ }
+>  };
+>  MODULE_DEVICE_TABLE(of, ocores_pwm_of_match);
+
+Best regards
+Uwe
+
+--k72cvuq2gyxmdoo5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNVsAACgkQj4D7WH0S
+/k4HHAf8DV5cOxZENu6cRgQ20LMpA6P12GPtjpN62u+85Ct3eODTZo/P+RRlCcG/
+JpCdZV+h0QCdCBA5aic7gndlzhdZhrP15qq/W2JWwf00Y2+XjFP4by0KJifxrz1x
+ptn89U/mc8YSLCVtL3Y/1E6OW9+sbkbhXxs1h2PpIKcgzZgLczcZKHlF2C1Uqy8u
+SCFHrItAUJJVTOoC0fYaG623WeHBHUI7zjqDv2x9uLhkJe2GaFPaQiMFGB01U0zA
+y54jyYMzgUI6cYACTOTDHqjx+6B6putfkwDzUoc4+baC+qKZRqoR5G1FB+CLa3qX
+pWWh3+3bwPpfRpexSxIvygtLyRfd5g==
+=8cmF
+-----END PGP SIGNATURE-----
+
+--k72cvuq2gyxmdoo5--
