@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043788;
-	b=QWOmfDbOtskQ6a/eWxCibTPEGg8iJ19Ccowv2nZw8/DEko4OHq1r/VkyOnP5Y1uuX0vW
-	 YE27ddHDElw5rYnJ0Y0BcwKFj9sGkcMTuwBkxxax+XcZ0Qut7SDQDrai6/KHRQl2RHPmq
-	 pvdEcwmCy44aiy13ej38HDITO68HABEZtnzRmSXze1K3azNXdvkXxlWUFKUVD5KCg0LMS
-	 IelvRpCzuEeRDnTxHbk9C6Y//CeAIojUB0xMsg6onDLzn2rxfRfJA5V7Lgrj3maOfjvaB
-	 f4JVj/WJHGebPG6LHenetb0y8ti4YIkFd3Nj6r1p3cw/WFxeyfrY6iTaoiruz6rMYvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043788;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c76O/j3rxkYk5RgrInOt/ow2rfNPBHFRNUOLuglsFyE=;
-	b=glXMUzstWDHppvtudDd1Fw/BqXyysGbe3Xf5cYhkq+7D9KxOZaOwc9tDRwSi5dm1HOoz
-	 hQ038wbfjIEI8dpAmnfFZV3vBMXKvRBWP3xH6u+AjJSwSXuYNv7hJF7Kl40vJ7NDKJVwB
-	 TZigKeFXJK/2VZQNpkB5ZcoZ5J/fkbTeSCrsj2dLMW2pBb2QH9mnq8fe0bOGogyxUglvV
-	 72zruVpJu9uWnNdaeakRMTNHW1xDXtbg7yRA4sz0RhmqUdrW3Bq9yJO2XKD42cyAvMru9
-	 BxW5OPZwbZ3Ldl3QPUIOjdpI4mhFOZ1lu4rXR7hYzXQRCKtH/MfPb1CPhgmAmeXo4rw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QnfhyKT/";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796043799;
+	b=Hj0YqrzeNHMxB27MH4GlLXPMHwf75WzJW2q6+5fKWkLXBg/MsNT3F3EC5B5c/YaUMZyD
+	 XcWq9QiFOdSMfiONEb5fnyhDNjky5ZmqdXfmqJX1MZj7ivOZD3S5D0BtxMiaXaQSMrs+J
+	 57eCH6v6AodeCYZgZ4+ai/dzeDHESKQskTc2bi8fmQSlJLBlzJjm+XZrIdRxQMQVkn6JF
+	 4/yQKzBdXlyDj28urnqX8Lp+nt7TdsKlXpT/pXMHQ4Y8UytcmouIL/FLzY4bDXPLbwGEK
+	 8ZN1O2j6Cmp3D12LvfaNhA0q7+jkUl50Eks/m5dV+5ImNWMf3Q9MClUSNrojPzmZYRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043799;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/vTCcmP8wlqHRKwSDALKXGxW75R2Auc8I8S9wPTbcrU=;
+	b=vBvwCw6bnlg66VMd8QE30kuzTyRKlgc59xr+ILlZ0IAgIbo0EF7brjSzewzYT7zGPQ54
+	 iuMLi4nYvnxexVKY65RJdjFcqfWJR9/yKnynOxx2zmSP+T82lIFbaQsaJSsAtPerJN14L
+	 Abxp/6YSCI6PID1gKLZDfdQXI+VQ/EFVIFLWcYRSy6XsA6We0t0nZTTDOK+61tQwCf1fW
+	 uR7+1JtElz2/Rgi1gnJm2lzNrKh3ep/CGZbQ9GK/stkpvq6Y6Wb3PfAdgqJetT7Riwplu
+	 G4ITu625WNMzqSnOrYQ8wIg4v4L+qWZnrlS7M5hKgVF9ZPFbpRK6mafzZbpfKqx/OJQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwijRsy7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C290606A31C;
-	Mon, 30 Nov 2026 13:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A712A606A320;
+	Mon, 30 Nov 2026 13:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnfhyKT/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95ECF1F00899;
-	Mon, 30 Nov 2026 13:03:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwijRsy7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796043799;
+	b=nSUE8S/STjXW6V3I9DBioZf7WbGokQjS7F0N6Q334tfK8nSSvD+KUF6i9woyFwcfndcR
+	 oqltebMFE9S3SZkPPkPtNNp9rHC3Lj9fGf9MdNJ5vYGV1xPUpQGz3ccnp1JyrNTGDGuU3
+	 LSJgK0HDOeIEtCiT4L06N4XL+jcz03pfTofZ6rWTp2SLRczB+enxPsX0Gcd6/+B5iT3nB
+	 LZRMD2cuyjd+b0svucLOnZVGSTvO2D+qihojp358MubtKritslu4aPT5i66hKr0OJwUUO
+	 EXy37pXM2eSnUppLLek8GU9Zw38qgDo3/jmSr1yR3gsSK4LZr4MM2sMvlKewc4Tsuxw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796043799;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/vTCcmP8wlqHRKwSDALKXGxW75R2Auc8I8S9wPTbcrU=;
+	b=dNqWNZqbepHpUYtZfE9g/vEr/h6jNFRrZtdObPaFzpZsNEIlP6bv4gzjAXpyY7oCVUJn
+	 VrjVmbuLQAKpgUIfZLlL8Tk10lxoBUmzyt9XkjUJ2++E05W14F7BtvBym5jAvlrEuVVOI
+	 MgrwAyDOzO2yRxJaFXQJfH3tLa6LreH4lXHNJZB9qfqqc0bAXo23nNH3pxtZr8uzJ+a9I
+	 9j5Y2GmENPMh4GV1Eu9yyPyisV+1f82eUD1PkbQdmkZzUQBIafDMfVfWXyDTv0DNut8tl
+	 d1rS9F1ptWskX4uOnZ+l9mtHt0ykcrtsDFN7B5QakXWxMl9de6XBPS/KmJK+1zncbHA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C17CF1F00924;
+	Mon, 30 Nov 2026 13:03:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043787;
-	bh=c76O/j3rxkYk5RgrInOt/ow2rfNPBHFRNUOLuglsFyE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QnfhyKT/q83KTGIVnrRdMenMuBqWf/+iRx8YRQONeDIP2q3x+r0qTiSsMAFihmqX8
-	 +Io+BB7mUfnbqpHTU1j6VSo9Mkxb5wsO7rSVrjxkDMedsEcn7eeGNAPoETOUGQXOc1
-	 kVp17M7lVbF/RU+Y+9NYG6WDAFtrEDCw4660Pq5ji8aduyMOphx1uU2JTfxa3cwJ1Q
-	 9RqfOGQzk2Xk4QQp6MsGVzCPOFahD6CzqoEfhW40BZaZlg/RcDQdf9XUGAYtzEVoq1
-	 HVYwAP7NdBD83mzxdOBP8dCQixwAOogJTcrIL59Au4TzvEgTbuOdiyT8wrAg/kilsX
-	 qsw20ICdQ8imA==
-Date: Mon, 30 Nov 2026 13:03:39 +0000
-From: Jean-Philippe Brucker <jpb@kernel.org>
-To: Cam Miller <cam@linux.ibm.com>
-Cc: joro@8bytes.org, will@kernel.org, robin.murphy@arm.com,
-	iommu@lists.linux.dev, virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org, schnelle@linux.ibm.com,
-	mjrosato@linux.ibm.com
-Subject: Re: [RFC linux v2 0/3] iommu/virtio: Fix remove
-Message-ID: <20261130130339.GA2216821@myrica>
-References: <20261129164704.279261-1-cam@linux.ibm.com>
+	s=k20260515; t=1796043799;
+	bh=/vTCcmP8wlqHRKwSDALKXGxW75R2Auc8I8S9wPTbcrU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TwijRsy7Z6JULPY8Tna7CkvAP8pN431XjkKMzkk0Af+DdqfhSzPRtg89CnnDscXkA
+	 M5kKUran9fmMUxmezQMMzutlT1pSokhag0iCTWYY8TFuBUC/MGByAh6OGZOMrkeI0M
+	 GGQ2gYgrXRwEdk6u0vktLbukn2vUhVGjJ8E2moDU2nBlZYifylpFTNu6naMF5kcMCw
+	 qTtOnTPAN8YsoSrgrqTahRkuFErv8fo4F71qVjxQAlg5n+/6l7T1YE2HFzVafP5EKP
+	 9qNkYe0+sxpfBZkcj+WgRKXBkTQgwzFG8RMK+T3qJFBx3C6odRFN9q6JAb0GnGqx3H
+	 vWpUsweoa1DuQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4E1914E884;
+	Mon, 30 Nov 2026 13:03:07 +0000 (UTC)
+From: Shigeaki Asai via B4 Relay <devnull+y-asai.0816.docomonet.jp@kernel.org>
+Date: Mon, 30 Nov 2026 22:02:34 +0900
+Subject: [PATCH 3/7] media: s5p-mfc: report the supported H.264 decoder
+ profiles
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,215 +83,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129164704.279261-1-cam@linux.ibm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-s5p-mfc-seek-v1-3-6787e278c1d1@docomonet.jp>
+References: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
+In-Reply-To: <20261130-s5p-mfc-seek-v1-0-6787e278c1d1@docomonet.jp>
+To: Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Kyngmin Park <kyungmin.park@samsung.com>, 
+ Kamil Debski <k.debski@samsung.com>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Shigeaki Asai <y-asai.0816@docomonet.jp>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796043786; l=2526;
+ i=y-asai.0816@docomonet.jp; s=20261004; h=from:subject:message-id;
+ bh=k0JXthK8mv97YjWggSNsfoq/jkECuD6rbERXzQk686c=;
+ b=kwwhY7BC0zivxCXw4B1JRKi/Ed750DV/YopDrob5BxwP/b+//m8hanzFl/fu7+iaIybBnP398
+ 9H3p1FLOM9ACygOiFG+7v2CHqAOBU+H+IylarkoQZ7hQeh4b5IIEyXt
+X-Developer-Key: i=y-asai.0816@docomonet.jp; a=ed25519;
+ pk=jkd95ViSn8i/X3oPMHYG1A8mae8IOwOKGE64kzLqC5c=
+X-Endpoint-Received: by B4 Relay for y-asai.0816@docomonet.jp/20261004 with
+ auth_id=1110
+X-Original-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+Reply-To: y-asai.0816@docomonet.jp
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 11:47:01AM -0500, Cam Miller wrote:
-> This series allows for hot-removing a virtio-iommu device via sysfs to
-> succeed, by fixing 2 separate day 1 bugs.
-> 
-> Patch 1 addresses a NULL pointer dereference due to a pair of
-> out-of-order calls. Patch 2 prevents driver unbind via
-> suppress_bind_attrs. Patch 3 unbinds IOMMU endpoint drivers before
-> removing the IOMMU.
+From: Shigeaki Asai <y-asai.0816@docomonet.jp>
 
-Reviewed-by: Jean-Philippe Brucker <jpb@kernel.org>
+The MFC decodes H.264 up to the High profile only: it supports neither
+more than 8 bits nor other chroma formats than 4:2:0. The firmware does
+not reject such streams (e.g. High 10) either, but outputs corrupted
+frames, so applications have no way to know that they should use
+another decoder.
 
-Thank you!
+Add a read-only V4L2_CID_MPEG_VIDEO_H264_PROFILE menu control to the
+decoder, listing the profiles that can be decoded (Baseline,
+Constrained Baseline, Main and High), as other stateful decoders do.
+The stateful decoder interface lets clients query the supported
+profiles with this control.
 
-> 
-> 
-> Change log
-> ==========
-> 
-> v1 -> v2
-> --------
-> - Failed device_link_add() call will now lead to return on -ENODEV.
-> 
-> 
-> Bugs
-> ====
-> 
-> Before patch 1, attempting a removal caused the following kernel crash
-> on x86.
-> 
->   BUG: kernel NULL pointer dereference, address: 0000000000000030
->   --- snip ---
->   RIP: 0010:sysfs_remove_link_from_group+0x10/0x40
->   --- snip ---
->   Call Trace:
->    <TASK>
->   --- snip ---
->    ? sysfs_remove_link_from_group+0x10/0x40
->    iommu_deinit_device+0x2a/0xe0
->    __iommu_group_remove_device+0xb0/0xe0
->    ? __pfx_remove_iommu_group+0x10/0x10
->    remove_iommu_group+0x35/0x60
->    bus_for_each_dev+0x83/0xd0
->    iommu_device_unregister+0x3d/0xb0
->    viommu_remove+0x25/0x60
->    virtio_dev_remove+0x3c/0x90
->   --- snip ---
-> 
-> After resolving this bug with patch 1, a 2nd bug was exposed. Live
-> endpoints remain active after unregistering the IOMMU. All their IOVAs
-> become stale, causing page faults.
-> 
-> The following warning catches this case.
-> 
->   WARNING: drivers/iommu/iommu.c:743 at __iommu_group_free_device.constprop.0+0xb9/0xe0, CPU#1:
-> bash/1250
->   --- snip ---
->   Call Trace:
->    <TASK>
->    __iommu_group_remove_device+0x95/0xe0
->    ? __pfx_remove_iommu_group+0x10/0x10
->    remove_iommu_group+0x39/0x60
->    bus_for_each_dev+0x85/0xd0
->    iommu_device_unregister+0x3d/0xb0
->    viommu_remove+0x1d/0x60
->   --- snip ---
-> 
-> As a consequence, endpoint drivers attempting IO hang.
-> 
->   igb 0000:01:00.0 enp1s0: NETDEV WATCHDOG: CPU: 5: transmit queue 2 timed out 5120 ms
->   igb 0000:01:00.0 enp1s0: Reset adapter
->   igb 0000:01:00.0 enp1s0: igb: enp1s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
->   clocksource: Watchdog remote CPU 7 read timed out
->   igb 0000:01:00.0: Detected Tx Unit Hang
-> 
-> Shutting down the system at this point leads to a kernel panic.
-> 
->   BUG: unable to handle page fault for address: ffffee9903ffffc0
->   --- snip ---
->   RIP: 0010:dma_free_contiguous+0x59/0xb0
->   --- snip ---
->   Call Trace:
->    <TASK>
->    __igb_close.isra.0+0xb0/0x1c0 [igb]
->    __igb_shutdown.isra.0+0x27a/0x310 [igb]
->    igb_shutdown+0x2f/0x90 [igb]
->    pci_device_shutdown+0x35/0x60
->    device_shutdown+0x118/0x1b0
->    kernel_power_off+0x35/0x80
->    __do_sys_reboot+0x1d4/0x240
->    do_syscall_64+0xbe/0x470
->    ? vfs_writev+0xe8/0x3c0
->    ? do_writev+0x7f/0x110
->    ? do_writev+0x7f/0x110
->    ? do_syscall_64+0xfa/0x470
->    ? do_user_addr_fault+0x2ae/0x7b0
->    ? irqentry_exit+0x40/0x730
->    ? do_syscall_64+0x37/0x470
->    ? __irq_exit_rcu+0x4c/0x110
->    entry_SYSCALL_64_after_hwframe+0x76/0x7e
->   --- snip ---
-> 
-> Patch 3 resolves this bug using device links. These links ensure that
-> the IOMMU endpoints get unbound before viommu_remove() runs.
-> 
-> 
-> Testing
-> =======
-> 
-> I tested this patch using a libvirt-managed q35 qemu machine (i.e. x86 guest).
-> 
-> I used default-bus-bypass-iommu=true and placed root disk (as well as
-> other devices) on the default bus. This way, access to the root
-> filesystem was not affected by the IOMMU removal.
-> 
-> Libvirt domain XML:
-> 
->   <domain type='kvm'
->     xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
->     <os><type arch='x86_64' machine='pc-q35-9.2'>hvm</type></os>
->     ...
->     <!-- second host bridge, not bypassed -->
->     <controller type='pci' index='15' model='pcie-expander-bus'>
->       <target busNr='32'/>
->     </controller>
->     <controller type='pci' index='16' model='pcie-root-port'>
->       <address type='pci' bus='0x0f' slot='0x00' function='0x0'/>
->     </controller>
->     <!-- test endpoint, behind the root port -->
->     <interface type='user'>
->       <model type='igb'/>
->       <address type='pci' bus='0x10' slot='0x00' function='0x0'/>
->     </interface>
->     <iommu model='virtio'>
->       <address type='pci' bus='0x00' slot='0x04' function='0x0'/>
->     </iommu>
->     <qemu:commandline>
->       <qemu:arg value='-machine'/>
->       <qemu:arg value='default-bus-bypass-iommu=true'/>
->     </qemu:commandline>
->   </domain>
-> 
-> Guest topology (abridged `lspci -tv`):
-> 
->   -+-[0000:00]-+-00.0  Intel Corporation 82G33/G31/P35/P31 Express DRAM Controller
->    |           +-01.0  Red Hat, Inc. QEMU PCIe Expander bridge
->    |           +-02.3-[04]----00.0  Red Hat, Inc. Virtio 1.0 block device   <- root disk
->    |           +-04.0  Red Hat, Inc. Virtio 1.0 IOMMU
->    |           ...
->    \-[0000:20]---00.0-[21]----00.0  Intel Corporation 82576 Gigabit Network Connection
-> 
-> Device links created:
-> 
->   # ls /sys/class/devlink/ | grep virtio0
->   virtio:virtio0--pci:0000:20:00.0
->   virtio:virtio0--pci:0000:21:00.0
->   # cat /sys/class/devlink/virtio:virtio0--pci:0000:21:00.0/status
->   active
-> 
-> Removal:
-> 
->   # echo 1 > /sys/bus/pci/devices/0000:00:04.0/remove
->   [  146.791872] igb 0000:21:00.0: removed PHC on enp33s0
->   [  147.538710] virtio_iommu virtio0: device removed
-> 
-> I also tested removal with DMA in-flight.  I removed the IOMMU while running
-> iperf3 from the guest to the host (SLIRP backend).
-> 
->   # iperf3 -c 10.0.2.2 -t 120 -i 5 &
->   ...
->   [  5]  10.01-15.01  sec   109 MBytes   183 Mbits/sec    0   68.4 KBytes
->   [  5]  15.01-20.01  sec   110 MBytes   184 Mbits/sec    0   68.4 KBytes
->   # echo 1 > /sys/bus/pci/devices/0000:00:04.0/remove
->   [  5]  30.00-35.01  sec  65.1 MBytes   109 Mbits/sec    1   1.43 KBytes
->   [  5]  35.01-40.01  sec  0.00 Bytes  0.00 bits/sec    0   1.43 KBytes
->   ...
->   # dmesg | tail -n4
->   [  234.227669] clocksource: Watchdog remote CPU 15 read timed out
->   [  260.920027] igb 0000:21:00.0: removed PHC on enp33s0
->   [  261.578453] virtio_iommu virtio0: device removed
-> 
-> The transfer stops because the NIC is unbound, as expected.
-> 
-> Rebinding an endpoint after the removal succeeds.
-> 
->   # echo 0000:21:00.0 > /sys/bus/pci/drivers/igb/bind
->   igb 0000:21:00.0: deferred probe timeout, ignoring dependency
->   igb 0000:21:00.0: added PHC on eth0
->   igb 0000:21:00.0 enp33s0: igb: enp33s0 NIC Link is Up 1000 Mbps Full Duplex
-> 
-> Rebooting after removal completes cleanly, resolving the oops. After
-> reboot, the links are active again and everything works.
-> 
-> 
-> Thank you
-> =========
-> 
-> 
-> Cam Miller (3):
->   iommu/virtio: Fix out-of-order teardown in viommu_remove()
->   iommu/virtio: Prevent driver unbind via sysfs
->   iommu/virtio: Add device links for endpoints
-> 
->  drivers/iommu/virtio-iommu.c | 13 +++++++++++--
->  1 file changed, 11 insertions(+), 2 deletions(-)
-> 
-> -- 
-> 2.54.0
-> 
+Tested on an ODROID-XU4 (Exynos5422) with Kodi/FFmpeg on a 7.3.4
+kernel (LibreELEC).
+
+The problem was investigated and this patch was prepared with the help
+of Claude (AI).
+
+Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+---
+ drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c
+index b46ccc0d9f3d..281bb733ffa8 100644
+--- a/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c
++++ b/drivers/media/platform/samsung/s5p-mfc/s5p_mfc_dec.c
+@@ -1207,6 +1207,7 @@ const struct v4l2_ioctl_ops *get_dec_v4l2_ioctl_ops(void)
+ int s5p_mfc_dec_ctrls_setup(struct s5p_mfc_ctx *ctx)
+ {
+ 	struct v4l2_ctrl_config cfg;
++	struct v4l2_ctrl *ctrl;
+ 	int i;
+ 
+ 	v4l2_ctrl_handler_init(&ctx->ctrl_handler, NUM_CTRLS);
+@@ -1245,6 +1246,25 @@ int s5p_mfc_dec_ctrls_setup(struct s5p_mfc_ctx *ctx)
+ 		if (controls[i].is_volatile && ctx->ctrls[i])
+ 			ctx->ctrls[i]->flags |= V4L2_CTRL_FLAG_VOLATILE;
+ 	}
++
++	/*
++	 * Report the H.264 profiles that can be decoded, so that applications
++	 * can use another decoder for the others: there is no support for
++	 * more than 8 bits or for other chroma formats than 4:2:0 (High 10,
++	 * High 4:2:2, High 4:4:4), and the firmware does not reject such
++	 * streams but outputs corrupted frames.
++	 */
++	ctrl = v4l2_ctrl_new_std_menu(&ctx->ctrl_handler, &s5p_mfc_dec_ctrl_ops,
++				      V4L2_CID_MPEG_VIDEO_H264_PROFILE,
++				      V4L2_MPEG_VIDEO_H264_PROFILE_HIGH,
++				      BIT(V4L2_MPEG_VIDEO_H264_PROFILE_EXTENDED),
++				      V4L2_MPEG_VIDEO_H264_PROFILE_HIGH);
++	if (ctx->ctrl_handler.error) {
++		mfc_err("Adding H264 profile control failed\n");
++		return ctx->ctrl_handler.error;
++	}
++	ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++
+ 	return 0;
+ }
+ 
+
+-- 
+2.43.0
+
+
