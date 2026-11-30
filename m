@@ -1,41 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024491;
-	b=QYmE6B4TfrR86aibvGy6QZHOUnULznlIxoStyGobixd35NAcvX2vZiBqo5xWn1ez2ZCd
-	 E6mgKaCxPb2ADSrzafFDAIheakKTMEaGV2VKWlF5mo3gUM5NduRHgRme7TafPUOa74Aau
-	 l96L7GhabJJZiPXOp1CGAkICSs81rseI6kZXcScsw9+Bvs11LRuJjruzozZ9KrvXDaxmV
-	 1MoPPgcUbY2lsyLNiG12h2Yp7rdJnz338GjS+N3umVi7mDultuOCuH39UWD3593PEEhuD
-	 YeC+J8zGEwsztdYPhPOTI/9RdSaaor4/XU17ce0kMsqpyiFakX5ABb9U0Hm97BhtuGQ==
+	t=1796024517;
+	b=LhRnUV++eG4D1F5VyKUSk2x2pribC7gh+CMMX1WO4MetCyDbD8sO2YYC5Swp/HTAJqW2
+	 RzLZkuDgO/xfPevh/GJnXNdj5r7z9I4L2n7zjLJOIYrEXIOPJKZVLzGwD5nI4Ujnb7n8Y
+	 vZ6myVLcy37CdabUYQ/jjqFJT25tfM45+c7cmS0t032eTyvxECCTlzGAHQZkR6ienTAOU
+	 CLfoBy8RwEmw9EEqj5wYY6nEvpkH9m5x/N0rt0jr32uga+Ins5Qd4sMRnT3ej0Ze8xcUH
+	 ws1zNb8uGYdJqAfAxj2kMVXr+ns9ulWBWVBrFPYeQcttWp2plSiW4e9aTJtBtwOvIcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024491;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KYumLtZellP5/ADLGWQvYONqf5THx+kr7FH4Ab6BtDg=;
-	b=ZvmhPdWrbTYPtCejNx29egRHskGP69EP+MIfIrLG3517Ufej+jrvQ6YbZvb4skDMm0m3
-	 /y1Nsc3Ns9yVjIrrpJhr9/nMtpGCfEOh3lkdm3RgaFMamacV+gQajInZxu9qKzwuKUiXk
-	 FLZGbwIVeqKFAnRviTKVvMBat1FOXozth2lahvsQFgBSVj3Il22BaKKGSRimLMNyyG7Vu
-	 Y6iOV6glwszAWNfNBVAP+J2GVXpTl0Y0WimZInS/cas6KEYZLAuSKM+OYQN++HgHZjOv2
-	 zTqLAbpaPUUX0BICJsDfXWMhM2Npj/srABXDsvDwsDkq23znMnLZkmfgZ2V2Hgwsu7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024517;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7UlboD2pYr+xyLC4QDI4/9VA4BQKAj2L/BcPINwQR0g=;
+	b=q6Lv9tDiV90wM+Gsw3dCaDqLslX1bVjshiKkiLXMCQmGnt4siPtnxXhacVyZA5DUtP9R
+	 bqyFv6tEu40frCZ3r+929ebo0BzBYOfWKO7pmneGdtmW0sEp8Ecz5yZhM7IKRgx1w4YHs
+	 sbRB9Xoi3046u+IpNPCHcd0969+LBLL++QdnIYmdSoty4ZWOYUCClsUO06/Zr2vuHT5Wr
+	 XQzV5KJXJyh1eTs5K3kdCRBGfwuJ15ULQOKO7bnURb7/B1Tdm3pV3g7GhYOUICTKmP2Py
+	 aqlB1qAGFWf4Be/ZRZc7CjD7qeB8PEjAGVtooOtTG+tGPAuo5UYo2KFZ/zjMP9rX+NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.101
-Received: from out28-101.mail.aliyun.com (out28-101.mail.aliyun.com [115.124.28.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mr6zFL5e;
+	arc=none smtp.remote-ip=95.215.58.61
+Received: from mta1.migadu.com (out-61.mta1.migadu.com [95.215.58.61])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6824E606A31C;
-	Mon, 30 Nov 2026 07:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6824E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08957169|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0211978-0.00277384-0.976028;FP=7139077156879111710|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033040092104;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kD3nPcW_1796024477;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kD3nPcW_1796024477 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 15:41:20 +0800
-Message-ID: <f94be95a-8c48-4f63-90cd-aef9967caaa4@motor-comm.com>
-Date: Mon, 30 Nov 2026 15:41:17 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE500606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE500606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Mr6zFL5e
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cRFgDkyPEjZIPT+p0Xtf/OD6PS0Fc561F1mVPTB5tSE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796024514; v=1; x=1796629314;
+ b=Mr6zFL5e6GyTRT+6UNNjnALWWvccgSBORkpSCVZ4j6O8gQSM899YP3OKRu2pj9DWDK/lLxz3
+ +TOdKVgxbqjlEqVrJn6CREVSAkRT9ae/WwJI7jrKC2xfkN1SCQReUxiQNJmr11yxbI7fx8zacOp
+ t+rf8VsAeZ8tyDaPUMHulrdo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 12098f572db6d5cb;
+	Mon, 30 Nov 2026 07:41:54 +0000
+X-Mizu-Trace-ID: 12098f572db6d5cb
+X-Migadu-Flow: FLOW_OUT
+From: Hao Ge <hao.ge@linux.dev>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hao Ge <hao.ge@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: pcm: derive the audio timestamp for the DEFAULT type
+Date: Mon, 30 Nov 2026 15:41:44 +0800
+Message-Id: <20261130074144.120573-1-hao.ge@linux.dev>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,50 +66,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v17 5/5] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-To: David Yang <mmyangfl@gmail.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
- jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, sijia.huang@gl-inet.com
-References: <20261105031442.4164960-1-kyle.switch@motor-comm.com>
- <20261105031442.4164960-6-kyle.switch@motor-comm.com>
- <CAAXyoMM+HYhnZ_pV1wvjP3zEBbjNrWT6ry5bKQABiLqmHNn_iw@mail.gmail.com>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <CAAXyoMM+HYhnZ_pV1wvjP3zEBbjNrWT6ry5bKQABiLqmHNn_iw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
+audio_tstamp_config.type_requested is not DEFAULT, while
+update_audio_tstamp() derives the timestamp from the buffer position
+only when audio_tstamp_report.actual_type is DEFAULT. The two
+conditions do not line up for a stream that requests the DEFAULT
+type. The callback is never called for such a stream, so actual_type
+stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
+kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
+local audio_tstamp that was never written. This path never reaches a
+driver, so it cannot be fixed driver-side.
 
-On 11/12/26 00:57, David Yang wrote:
-> On Thu, Nov 5, 2026 at 11:14 AM Kyle Switch <kyle.switch@motor-comm.com> wrote:
->> @@ -2608,15 +3104,13 @@ static int yt92xx_register_switch(struct dsa_switch *ds)
->>          mutex_lock(&priv->reg_lock);
->>          res = yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid);
->>          mutex_unlock(&priv->reg_lock);
->> -       if (res) {
->> -               dev_err(dev, "Unexpected chipid 0x%x\n", chipid);
->> +       if (res)
->>                  return res;
->> -       }
->>
->>          major = FIELD_GET(YT921X_CHIP_ID_MAJOR, chipid);
->>          series = yt92xx_series_lookup(major);
->>          if (!series) {
->> -               dev_err(dev, "Undefined series info for the corresponding major\n");
->> +               dev_err(dev, "Chip ID: 0x%x, and Unknown major.\n", chipid);
->>                  return -ENODEV;
->>          }
->>          priv->series = series;
-> You are fixing your own code in the same series. Is there any
-> particular reason for this?
+  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
+   update_audio_tstamp+0x728/0x880 [snd_pcm]
+   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
+   snd_pcm_delay+0x258/0x890 [snd_pcm]
+   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
+   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
+   __se_sys_ioctl+0x1be/0x340
+   do_syscall_64+0x138/0x4b0
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  Local variable audio_tstamp created at:
+   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
 
-Sorry for late response. No particular reason — I'll fold this change 
-into the
+The reports come from a PipeWire stream querying
+SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
+period elapsed interrupt.
 
-same patch in the next version, so each commit stands on its own.
+Also take the requested type into account in
+update_audio_tstamp(), and derive the timestamp from the buffer
+position when the caller asked for DEFAULT, which is what the type
+means.
+
+Fixes: 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hao Ge <hao.ge@linux.dev>
+---
+ sound/core/pcm_lib.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
+index bb16738bb591..a243a91f9489 100644
+--- a/sound/core/pcm_lib.c
++++ b/sound/core/pcm_lib.c
+@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct snd_pcm_substream *substream,
+ 		return;
+ 
+ 	if (!(substream->ops->get_time_info) ||
++		(runtime->audio_tstamp_config.type_requested ==
++			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
+ 		(runtime->audio_tstamp_report.actual_type ==
+ 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
+ 
+-- 
+2.25.1
 
