@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039557;
-	b=2Wl1s5fZ7ezlpOcodg9MHxVhjK3F+KPz2H6YsuuHTjctE7rGpv81NkSLgzu+4hXmUBGW
-	 VDDgkqsFCqq9hTMADh8gNt8hNsRtPQZ26fwzNW8OOScybyD9R8nPKuHVLXJRYgr+eKg9y
-	 3uG4FB+u3SCJdd9WJbn5J2fZCyJQbQqQUBXNsd7JytE21kgX9kE2WSNKSTZCu9z5MtW3O
-	 izYRAC+uc+INsCorre1U0jCTNTWI7r1Z7FZcAhcx7LwdxFoMg4KZxYnutQd8NaDU3b3cR
-	 vv3BkfHwtBuiaug7Cag/4z0jetXSmq8KeOOz6LnPtG+mrOF+1+f1xaAAjVfXW9FOvBQ==
+	t=1796039580;
+	b=XWpHs3iCyCwXUorJouXF5xQLWozjLg0G2zxh00yoGILaK5Qobonve62i2DI/K5tpe7tF
+	 jBqoWVVUMRiFr0GepcjVMQiA6N9s7SNKgS9uOQGmDPpBnIrdmB7svlFwASnbKkcyWsB6j
+	 Lm3LdiQkItwimq0kd+10L0h/jLYci6IffWjWDuRoksessM1FPSU4LKZX5F+iIKurKUr6J
+	 4PEjUYBbKoPOemSc5Jf2Fbh7Ulb9i3crSGVzsQf32KlyGZ7Vkxy2aQqBowf+BB+tBEA9N
+	 DZIoxV4I2fC/g6yZwHghKNlJPpWRKc8M7mvMrl3q+IqqJhQbWFJapzImGPMLbSiiddg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039557;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
-	b=c3EYVEsThGWDMFhquKba9xqsYwTwsNIw/ofnIz4d/93BZ0kOElzq4x+YgMXYH/rsq88Y
-	 +6BbLCi374mZ69Q1sUlYdBwt4c91iFcJV7dYHOv9dpVHxhLH4PzEneW7OGhVco9m4SQ7s
-	 mmzjftznG+v9fI8lt5waIBO5l7UKC902J8Yzt+6Q2iI9qts2DJ7meH7ypR+sjDmhJs2IS
-	 Q31XvrRFTQsceysZdu90zLyFh1UK/datBgxws/lkxLyhcd/OxiBFD4sxsW3sts4KX8x+E
-	 1c+5H6Kab+lcXkK3Rvil4Wj4vo63WC7rDCyTOfgTp6TjSJ34Bo72ocilJROnqQN/spg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039580;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=8OvgXfV5RW6MUZS7JD0F5QsbBBUeIDq2o+22mmfeqcQ=;
+	b=w+KJqjUa0RXpdRmWPeRa3gFppnJpmhTwWM4VlUd0XHTz+japYC6jBK8QWz3W6J9U33IT
+	 ErzrlnyrpBHn0Lg4f34nB5GC4IHVh2Dcyq9Lrm/4jWlEKEPZ29H5UJZvSOWPWvXGe1noN
+	 /i21NzVe+vXZ2tsstXsgY7b/rxx1ERJpdEGSbKWXxYi6Jux+C0M1LU916M43b1YPqTKj0
+	 v+9olA3Eu6Ck+lGID8T6nwdgr99CVxckM6g17E3aLHeQ/EhOAf9sGDn3+rfIy4Z/ddPJo
+	 JZXlxTDDQ3FntsU2qIgZOguQE2e8v0wCZt97vTUc+HZTRVj/kGNMFAE2GGfNUAzSuYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2bMKYz9;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ObYgwyLX;
+	arc=none smtp.remote-ip=156.224.83.202
+Received: from mail-m83202.xmail.ntesmail.com (mail-m83202.xmail.ntesmail.com [156.224.83.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E521606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E521606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27527606A696;
+	Mon, 30 Nov 2026 11:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27527606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2bMKYz9
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdec1c95fa2so459113a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:52:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796039557; x=1796644357; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
-        b=A2bMKYz9ns5o+LXXJSZ53VknRWjSG7tYagEkKEjGrGRHB+t1CC0Lo1QtJ72FUHp/L0
-         XoQPfGOSP9BTxyy/i/YsnW3anZXwuy33RapMDF6o5BSADyysJsVMfYYu9o3ShPKiAPU1
-         FuOSdKvpYa6POSb6GvRK/Z+laCVuICciuxoLW4bo2EQRznyAOBI4gx6eVLxnfz2y9LIb
-         jqhzpYj24ZGdiReWRfUMd1WXz0+8RPPZ15xL0dkE85Fbze97OZzgXQTEoDhS0XhZO/DZ
-         a/Cmtb1lpeLCNyaI2iBc2qIKChEzSFID1EXIcG6CHVIN5gQFOUDi2DuCncqbmmohluBx
-         Wwog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796039557; x=1796644357;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
-        b=0nXE7IQMXkWGd9Dbe+dcIypvmPprN/uJ8+4FqFiU5z3EXHffJ4c+7Z6vUxqf5gz+9H
-         n6+ri6qrEfUScHkaHf9asHiOHpDcx14l+9hLcLyrAt8pMhHTyZFFygCMB+MmBhZHdEK2
-         E7dRzM2RWE/eev0H3Wc23TUGOUBTDaOnO2LIIqtWgT5vGaWDm5WHNCckUoK/mQG+//It
-         QuwEDif7gUH8/87N88sfMUe7fH0r1klrpREiVVG33TcyTTlHOCzRYe2SuaepaomkN385
-         r/eLXHi3KX1rc7SGBT/bpYGDfq65mPZP3xLUDtPRaFHUgOLZjrJiyYhgBxr2uio+bvLg
-         IbnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGVwb/J/OQHmgJVDPLt8hVRvIHsaAeBWSHWge3UB5KDYXbHUcDzH3JqPKvYyJu9V5WbPLZaZ0Pt35GK7E8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q5jsnmfgwBmpMemXUCM0xGM8UV1wImtpsPEZG97N+Im7F4gim
-	I4NBaW/Hs3t0qPxJg7PVjo5UCHPl0qpVdtTIIbnaSdNbSH71Xbkj+H1b
-X-Gm-Gg: AZFdTZeBih9aED0rz/qp0UGo1sNwlzicI8dFXRnc4AMQcVmmRT2WPUWoPNv9L7fmR/p
-	zYU1Iq4Wfx13NnltNCdKpJLgVJjGM/pUreXKG1B7474NBog+rNXYxvXxj11uC2QUeyqGBIRYvvM
-	1cPChyPIuE76YwmCRY/G+4mlfmjOC9onELtS4H1jW3rSfROLDqBdVJWZBdHSmBPc1neTQS0AxqL
-	jnEL/OY87mLpnMY26tNMbIVhvdTpmyNL9koJf6h/aLZYMMrwecv6gLcZLeFB492Bo6SDQ2Ls/U+
-	wPV77TsBvfZ9hsUKnIO0ocQZ7KtEf36OUErRNvvXiuKtLYXvvKv6xzoNBwK0Ev2aCVo0QOi3OWS
-	r3a6TcrQYuqJ2cUbjh2rtJT8DJjY0JJQPircBaaXJFqOI8Sk62YfyN8VLAeYBFVQ2hqVrpo9T3t
-	+QN8wRJhZXEg1SKxznqIN2J50Tbuux80eX7GC6TO+zt27DVOZ2et2B1KnbIBkCZMsH+2ukhL7rt
-	Czy/hNqjgnKZUPsrRbko7QJTOPgNJ25fboRRCBFs3PZpQfCTW9KIoGgbkLnnqFcR8Ed8qz09/dh
-	Fy9vAaGzzafILCX60Re+Xn840bWTftmxRm9cD9SiERXBG1v+VIOsLN1deNeXbj1FaeCQ21U=
-X-Received: by 2002:a05:6a21:6e4a:b0:3f6:5137:c3ee with SMTP id adf61e73a8af0-40145f24282mr51990451637.0.1796039556682;
-        Mon, 30 Nov 2026 03:52:36 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077fe3fsm18102619b3a.4.2026.11.30.03.52.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:52:36 -0800 (PST)
-From: Yu Junzhe <junzheyu1@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: linux-block@vger.kernel.org,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] blk_update_request: NULL integrity complete_fn on loop via dm-crypt integrity:none
-Date: Mon, 30 Nov 2026 11:52:22 +0000
-Message-ID: <20261130115222.174-1-junzheyu1@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ObYgwyLX
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e23;
+	Mon, 30 Nov 2026 19:52:47 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v8 04/20] drm/bridge: analogix_dp: Restrict forced connected status to panel endpoints
+Date: Mon, 30 Nov 2026 19:51:36 +0800
+Message-Id: <20261130115152.1797928-5-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,72 +83,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22c4ce85403a8kunm7cbe3259a5182f
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGBkeVh4YTBpIGUMYGE8YSlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=ObYgwyLXExysL+7hNYOmBcLv3Qfjs/OfJdS5POAZxsAs9wQp61xAxbddiBxLU/FDmhPVHGuvZ452btdya9D0nF/XHTUpuzVJozMLwD+FwcceXjVw2IfGXqpfqzfamosVp1G16yjxHFUn68M3bVVRLqZXGpVRzrL0TH2qs0EPCjc=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=8OvgXfV5RW6MUZS7JD0F5QsbBBUeIDq2o+22mmfeqcQ=;
+	h=date:mime-version:subject:message-id:from;
 
-Hello,
+Limit the forced connected status so that it only applies when the
+bridge chain ends with a panel and no downstream bridge supports
+DRM_BRIDGE_OP_DETECT, which is tracked by the new
+&analogix_dp_device.force_connected_mode.  For all the other cases,
+rely on analogix_dp_detect_hpd() to report the accurate hotplug
+state.
 
-I am reporting a NULL-pointer dereference in blk_update_request() on a
-successful REQ_INTEGRITY read. The request flag is set by dm-crypt
-"integrity:<bytes>:none" and the request completes on a loop queue that
-never registered an integrity profile.
+Background for the special handling:
+- If the chain ends with a DP connector bridge, the connector relies
+  on Analogix DP to perform detection. We must avoid hardcoding
+  connected status here.
+- For intermediate bridges such as PS8625 / PTN3460 without detect
+  support [1], historically the bridge connector defaults to connected
+  via drm_helper_probe_detect() when no per-bridge detect callback
+  exists.
 
-Summary
-=======
+[1] https://lore.kernel.org/all/4939d55e-b560-4235-8295-adf8e48d9b74@samsung.com/
 
-On 6.6, blk_update_request() does:
+Reported-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://lore.kernel.org/all/5209243.oAaWjsssbx@diego/
+Tested-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
-  if (blk_integrity_rq(req) && req_op(req) == REQ_OP_READ &&
-      error == BLK_STS_OK)
-          req->q->integrity.profile->complete_fn(req, nr_bytes);
+---
 
-blk_integrity_rq() tests only rq->cmd_flags & REQ_INTEGRITY. The same
-unguarded call is in blk_complete_request().
+Changes in v3:
+- Add missing drm_bridge_put() after drm_bridge_chain_get_last_bridge()
+  to fix a reference count leak. (Sashiko)
+- Report panel endpoints as always connected from
+  analogix_dp_get_plug_in_status() via newly added
+  &analogix_dp_device.force_connected_mode.
 
-dm-crypt "integrity:16:none" sets on_disk_tag_size. crypt_integrity_ctr(),
-which requires an underlying DM-DIF-EXT-TAG profile, runs only for AEAD
-or an integrity IV, so "none" loads on a plain loop device. On a read,
-kcryptd_io_read() clones the bio onto that loop device and
-dm_crypt_integrity_io_alloc() calls bio_integrity_alloc(), which sets
-REQ_INTEGRITY. Loop never calls blk_integrity_register(), so
-q->integrity.profile is NULL and the completion faults at offset 0x18.
+Changes in v4:
+- Add Tested-by tag.
 
-Affected
-========
+Changes in v5:
+- Move the force_connected_mode check from
+  analogix_dp_get_plug_in_status() to analogix_dp_bridge_detect(), as
+  the hardware status reader is also used by the force HPD fallback
+  and the AUX HPD waiting paths. (Sashiko)
+- Hold a runtime PM reference in analogix_dp_bridge_detect(), since
+  analogix_dp_detect_hpd() may access the registers while the device
+  is runtime suspended. (Sashiko)
 
-Same PoC (loop + dm-crypt integrity:16:none + read), KASAN, 2026-11-30:
+Changes in v6:
+- Add Tested-by tag.
 
-- Crashes: 6.6.163, 6.1.193, 5.15.226, 5.10.275
-  (RIP in blk_update_request, KASAN range [0x18-0x1f], profile pointer 0)
-- Does not crash: 7.4-rc5, 6.18.65, 6.12.119
-  (crypt table loads, 32 reads return, no oops)
-- First seen on 6.6.144 (campaign crash 7b701911f170e96193541cff13ccd4729c7fc5b6)
-- v6.11 removed struct blk_integrity_profile
-  (e9f5f44ad372 "block: remove the blk_integrity_profile structure").
-  On 6.12 and later, integrity:N:none also leaves tuple_size at 0, so
-  the read is not tagged REQ_INTEGRITY.
-- Files: block/blk-mq.c, drivers/md/dm-crypt.c
-- Config: CONFIG_BLK_DEV_INTEGRITY=y, CONFIG_DM_CRYPT=y, CONFIG_BLK_DEV_LOOP=y
-- Needs CAP_SYS_ADMIN
+Changes in v7:
+- Move the runtime PM reference handling in analogix_dp_bridge_detect()
+  to a separate patch.
+---
+ .../drm/bridge/analogix/analogix_dp_core.c    | 29 ++++++++++++++++++-
+ .../drm/bridge/analogix/analogix_dp_core.h    |  1 +
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
-Crash excerpt (packaged PoC, Linux 6.6.163 #1, ksoftirqd)
-==========================================================
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index af7fc5afb8ec..46d4dd9d7cd7 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -905,7 +905,7 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	struct analogix_dp_device *dp = to_dp(bridge);
+ 	enum drm_connector_status status = connector_status_disconnected;
+ 
+-	if (dp->bridge.next_bridge)
++	if (dp->force_connected_mode)
+ 		return connector_status_connected;
+ 
+ 	if (!analogix_dp_detect_hpd(dp))
+@@ -914,6 +914,24 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
+ 	return status;
+ }
+ 
++static bool analogix_dp_bridge_force_connected(struct analogix_dp_device *dp)
++{
++	struct drm_bridge *last_bridge;
++	bool force_connected = false;
++
++	drm_for_each_bridge_in_chain_from(dp->bridge.next_bridge, bridge) {
++		if (bridge->ops & DRM_BRIDGE_OP_DETECT)
++			return false;
++	}
++
++	last_bridge = drm_bridge_chain_get_last_bridge(dp->encoder);
++	if (last_bridge)
++		force_connected = drm_bridge_is_panel(last_bridge);
++	drm_bridge_put(last_bridge);
++
++	return force_connected;
++}
++
+ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 				     struct drm_encoder *encoder,
+ 				     enum drm_bridge_attach_flags flags)
+@@ -933,6 +951,15 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
+ 			dev_err(dp->dev, "failed to attach following panel or bridge (%d)\n", ret);
+ 			return ret;
+ 		}
++
++		/*
++		 * Only assume connected when the bridge chain ends with a panel.
++		 * Panel bridges lack a detect callback and historically rely on
++		 * this shortcut. For other next bridge types (e.g., DP connector
++		 * bridges), fall back to analogix_dp_detect_hpd() to report
++		 * accurate hotplug state.
++		 */
++		dp->force_connected_mode = analogix_dp_bridge_force_connected(dp);
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+index 4560597604ad..64aaba67e669 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
+@@ -170,6 +170,7 @@ struct analogix_dp_device {
+ 	bool			force_hpd;
+ 	bool			fast_train_enable;
+ 	bool			psr_supported;
++	bool			force_connected_mode;
+ 
+ 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+ 
+-- 
+2.34.1
 
-KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-CPU: 1 PID: 21 Comm: ksoftirqd/1 Not tainted 6.6.163 #1
-RIP: 0010:blk_update_request+0xa5d/0x1190
-Call Trace:
- <TASK>
-  blk_mq_end_request
-  blk_complete_reqs
-  handle_softirqs
-  run_ksoftirqd
- </TASK>
-
-A self-contained reproducer creates a loop device, loads one dm-crypt
-table ("aes-cbc-plain … integrity:16:none") over it, and preads the
-mapped device. I can send the Docker/QEMU package or test a patch.
-
-Thanks,
-Yu Junzhe
-FuzzAnything <fuzzanything@gmail.com>
