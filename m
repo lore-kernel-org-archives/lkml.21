@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028499;
-	b=qCxym3NIjjDH7iltsfP9AKu12b+s+mis5subya+YaZ0pEXyw+QJbv/7badqu2T6i0ebT
-	 TWXIWnQzDGL5faEE7bK9QaCWp487ewMKae1LM/GrcPBXXxCNLhZC5X56RJB8v7CkXZbDQ
-	 YJguGYV9WOmp0KVJeMd3cFf8mftD9qpykxJm7Rt2s9F/hVDKuKpCNUnafTtM/q3JqZoJB
-	 dONA6ANfsr0ALqYrGF4cjLtINV4rK4piZF7w56djXOTaF+ihcfBKOvOZAGPoCstk2chJ9
-	 fzFZlHzYc5q9TxXTA2klwZ/9f/V6M35qZPG1f4L5VcpcsRuf+lE/LFr3cO5BvBJ6wSg==
+	t=1796028508;
+	b=r4h91Gtrdg5VfMWyR/mdQKUBC29oHEpq5zXaL/bd3qZtlzsJmo56Q6lWi6Ag7gWFc+7P
+	 VnA+z/6lWZpX5KsP3Rt4tTTKD+3TYsdY/2tkcuic6bujIiNvAdkNl0ufUlm8inC//EAUP
+	 oFbKCrNlToQEkdTkmDNG1VaSR61T20J7lbKg/xg1fBRtsMhSkMeYVAXnmp8xq/Eo1Reyv
+	 YT6iWsL8JAoAEYHQeKdgylMf88AP2CGRgSPeMSUIL8tm0Aov0GFVMFzbEwILkYC4w9WIW
+	 +GH2eNzLKeQDtRYJ+kQrW7fsVkeFeOnz+Bn6yc6CLJlNdnRvU2MlGla82+Hqyr4FrMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028499;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=onHsg3QZkc5yt54a2Asy82M2VbUQvVu1ImTBn3nAazE=;
-	b=CyOzT7GOG1HpCiSNr8e5+DlA+gZpVnONPRQTYRymFBrX6APFvu8VLvZxT0E9BP6Kxuq6
-	 SCZ6Vh1TgcXqOjrNLBLDZj0454KDoNkwhqUM7laqox10qwZ264lNbdCUREqCmG8RhBOmz
-	 bj8yl68y3hVnMER5HW5irHUk+o/3RsOzq9M41GmTCze6TJcTavD6kzFwv83ZapsxaCfvQ
-	 +YubBzgSzifzyyPLTm0CqtObKmEwT3rphPzHUXD0LlpP1f8zx5tkOGyQfpgNIH+GxR99k
-	 zLAre+ImvYfVQuucRi4l1gSlobbMVFHB1528FOq2OK51s8Skc0KLDU/qvmgGbKbPobQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028508;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=au4cTEZ9XKJJeizw3eA0KgON7drUVuM5+kK0VA/8BvI=;
+	b=SJE7Z8MPnSVKpktqwKVaEeSdkfa8q+ZWvluOFuoAzTAZuUfo3G+pplsgReCJNiBT11B7
+	 bD8b8rmFLeKBrw26wmhK3wVIMsMG5OvVcB6g+ZsQ1Tu2U1AD6ccsBxqU37xb55i3JthRO
+	 6CN3yG8VA6bHZ3UlDermoEkn7fItcVULRO+PfdGImcZ6xyHqXsKhzSp60ahJ8Pu7AwWXM
+	 enlmoMk2A7w49cWaEjY4z3d2n1faCQlKlR6rGylSZxxYEvNXSmPtRvaj0wAN2LYn+3TNC
+	 N4gkNsLAxui+XWQy1RZESwezp5o+rgzq+TRZZKlBHzA6vkt9Ua7cx6Y8UZlt0FS5Ynw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnQdydcZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b="g8ZA2md/";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EA24F606A33B;
-	Mon, 30 Nov 2026 08:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C05606A687
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C05606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnQdydcZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BDC331F000C1;
-	Mon, 30 Nov 2026 08:48:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796028498;
-	bh=onHsg3QZkc5yt54a2Asy82M2VbUQvVu1ImTBn3nAazE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RnQdydcZ1la1lskNt7WnzXZVYziGsQoD3wYGnAvForkjUIQCmN6ZFhFYtCgINWvW5
-	 SnSFqGmh5KLNwMqwggt0tFZyawGJD0ve9IsA0kh0bHMBXImqNf6N3Q++oiz5yJPz45
-	 7v41K661LshgPj60F14e7kiLDh5xKpyEa4QcvSiKDQt9THGBDOJ9Hbhhej4B3PyFXQ
-	 +IJhd3pA0rQDrTdD2n1zmo4u03yiB5q0137SRrF65/tm/aatpF1rAnp4YYDkU/nYub
-	 4tkB1Qv+wkTlklwTav8/jZBNZIw1R8I9W2WkWnkWb1SftHTA8q3eOvomJK2fHbh7O1
-	 5+7OBvZnt4r4A==
-Date: Mon, 30 Nov 2026 09:48:14 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>, Andrew Halaney <ahalaney@redhat.com>, 
-	Richard Cochran <richardcochran@gmail.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v4 1/2] arm64: dts: qcom: lemans: fix iommus SID mask for
- ethernet nodes
-Message-ID: <qdqdv7nghqiij4lo3fgzfpwyj3ecdtrjdpaladwu72gvtq7b6m@cmw77sohwdrc>
-References: <20261127-sa8255p-emac-dts-v4-0-f0c5a95cc6c0@oss.qualcomm.com>
- <20261127-sa8255p-emac-dts-v4-1-f0c5a95cc6c0@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=g8ZA2md/
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a357b1c649so5788760f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:48:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1796028504; x=1796633304; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=au4cTEZ9XKJJeizw3eA0KgON7drUVuM5+kK0VA/8BvI=;
+        b=g8ZA2md/lx2Hp6y2FNkqvcBmT+kyXYjd/2fSGqgGupuzj5OBv5Uy219n3fADgcPu8Q
+         xbN3PTGW7FgSz80sqkdYmpnxgTdWX2DCzwZBjdxC5rN/FNMuMOCYDgJt+Yzhbg+3GsK0
+         M5QguSBYSGXiPhDWnwmVo7RGuvgQch5weZs/1/H3y8xJ8DFJbJuyN4H4OGCjafscRIgp
+         RFI0xp08w61CgsNg39E1+J+II+uOXcsFNHm01nBUnDrznjZslQSNlWsp3Z1j1QaR9nxv
+         B2DSX5kKto+akrZRazHEtW0Ndn4Qw0Y4BNZQ2hA8OljaZvtF5iLxdQYbvAbYvGHRYLy7
+         OK8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028504; x=1796633304;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=au4cTEZ9XKJJeizw3eA0KgON7drUVuM5+kK0VA/8BvI=;
+        b=RrQT8dHD1GBSWQ9FCgCFtZZkGKqBvcG9XVKQtbTkigMw5E8RzFko5gWlQ+qIjUaZ+G
+         6QqchrTs+uG/qxEXTUaF1r0tcDfQQDZuGHox0CIWhBgOxmc+byBGB1p37v6WvZ8ZToIH
+         /nJL4UF5ya5Eob/3NXaXroJykCwGQXfE57jXgIkoYjEvXrK+OyVLdKU8nuCWpa059QpY
+         7nDHZZ7VZE5/FFTQnoeFzrFhWWEwF9i85HHtR8q+SXMKYuRo5uqbF/DvKiTti4q2Dp44
+         zFkq4+6CHeutNI2LzjElFjHV0wRqRSREShpQ1MkxiT81G0yECngs5s060ERhmZFdxYNP
+         k0zQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+EzdMOblIpw0Pzt9f46cdgNFjAz1C7pewike5m9bLOcRjmNxbmHsf0mYh9rFuPuN4LkV0YMCcHRhXQAU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jMdkzqS3wHfuQ876JL7DmuNgP+81g5LsSHS4AuNp4/8nJIXDc
+	Qn2QzFJCRobJsG2mWEXWsEwbFrQIPvXRx84n13jKdv5qe3bMHLfycum8Hl/egJWJ7DY=
+X-Gm-Gg: AZFdTZcIg5Y2GmtDeqAlffkMXoCsw1VBUntdG5mDUO32VHkAEcQl4j1iPE3ZpkiGjPQ
+	Fk4mgNxqbKIbbfRDk/vCnKEY/m30gtXCFL1hNsBUsDRx6/ap5a74bpoKVJhOwtGn6R/L8Q/Nz6h
+	HlBqxpBa+4KeaAUa2KqUZ92VADuLDAO4H0jfYrIfyZzHkj60hMy6Qb1//ZSA3QAWP6wgSnUpBwk
+	/569N2586XpF/Pj/NvT5lqTbz1boUBs1tmPGNZO8OflIFutlcVEfOrvbEzXKHTPy8lWvOuyvn5o
+	V5LFO1y95RAjDoPu/x+L/KSQSBbw8oGD1xWIDiloK2oVUOL9kZq++3A0cGxU7t2SkcVBLwRGDJw
+	/s9dlzMYN+2tAxu4+ZgxX725LJzx0N7ett+Rtt4ZMFcfyQFFc5vdHueLMhjlLs+l/379TFMO4Ko
+	hZzLRGwYq+QZp3/ui6421bLZqKqTBEDOFA8l66f8ltXXkmvh/iiIeJ0ZaSaHx/imN/YiV7Enipj
+	hzjz2XewBvLaXuda4QnCJ3M1l9Suk39HyM3fUQ4uC/S/bH9Pc2XiZ42Lf7O4vmYtr95Jyx81T2B
+	qiPc/9qQmSOvlzEyY33h
+X-Received: by 2002:a5d:64c9:0:b0:4a7:69c3:94d5 with SMTP id ffacd0b85a97d-4abb0e469cfmr61609724f8f.28.1796028503750;
+        Mon, 30 Nov 2026 00:48:23 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm61761810f8f.30.2026.11.30.00.48.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:48:23 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH v3 0/9] KVM: arm64: Fix kvm_reset_vcpu() and SError
+ handling for nested virt
+Date: Mon, 30 Nov 2026 11:48:12 +0300
+Message-Id: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,24 +92,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-sa8255p-emac-dts-v4-1-f0c5a95cc6c0@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MQQqDMBREryJ/3YAmKrRXKUWS71hTSpR8FUG8e
+ 5N22+Ub3ryDBNFD6FYcFLF58VNIYC4F8WjDE8r3iUmXuq0qU6p+Wt0bHXbGvCS524yyVz1wg7p
+ pXU3pOUcMfv9W748fy+pe4CWnsuGsQLloA495+hfNCp3nB+o0QXuiAAAA
+X-Change-ID: 20261130-double_exception_v3-a92fc5e456b4
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Rusty Russell <rusty@rustcorp.com.au>, 
+ Marcelo Tosatti <mtosatti@redhat.com>, James Morse <james.morse@arm.com>, 
+ Sebastian Ott <sebott@redhat.com>, Eric Auger <eric.auger@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: Dan Carpenter <dan@pereq.eu>, Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On Fri, Nov 27, 2026 at 05:07:37PM +0100, Bartosz Golaszewski wrote:
-> The iommus mask for ethernet nodes is wrong, it makes the SMMU mask 16
-> stream IDs per MAC. We should actually only use 8 SIDs. This has
-> triggered a crash on sa8255p after a boot firmware update. Use the
-> correct value of 0x7.
-> 
-> Fixes: e952348a7cc7 ("arm64: dts: qcom: sa8775p: add a node for EMAC1")
-> Fixes: ff499a0fbb23 ("arm64: dts: qcom: sa8775p: add the first 1Gb ethernet interface")
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
+Our formal proof work at Pereq found a way to trigger a WARN() by
+injecting two SErrors.  That single patch evolved into 8 fixes and
+a self test.
 
-Bjorn, can you queue this for fixes please? This bug makes it impossible
-to boot sa8255p with more recent boot firmware.
+Changes in v3:
+  PATCH 1: KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+  This is a new patch.  Sashiko found a sleeping in atomic bug.  Move
+  kvm_pmu_nested_transition() to a vCPU request to fix this as Oliver
+  Upton suggested.
 
-Thanks,
-Bartosz
+  PATCH 3: KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+  Do this in kvm_reset_vcpu_core() which is the shared helper with s390
+  as Suzuki Poulose suggested.
+
+  PATCH 6: KVM: arm64: nv: Replace a pending SError when injecting a new one
+  Improve the commit message as Oliver requested
+
+Changes in v2:
+  Added 7 new bug fixes and a selftest.
+- Link to v2: https://lore.kernel.org/all/20261125-double_exception-v2-0-224689d8a764@pereq.eu/
+
+Included in v1:
+  [PATCH v2 7/8] KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+- Link to v1: https://patch.msgid.link/20261123-double_exception-v1-1-cd82b59a232d@pereq.eu
+
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+To: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+To: Joey Gouly <joey.gouly@arm.com>
+To: Steffen Eiden <seiden@linux.ibm.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+To: Zenghui Yu <yuzenghui@huawei.com>
+To: Catalin Marinas <catalin.marinas@arm.com>
+To: Will Deacon <will@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+To: Rusty Russell <rusty@rustcorp.com.au>
+To: Marcelo Tosatti <mtosatti@redhat.com>
+To: James Morse <james.morse@arm.com>
+To: Sebastian Ott <sebott@redhat.com>
+To: Eric Auger <eric.auger@redhat.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+To: Sean Christopherson <seanjc@google.com>
+To: Shuah Khan <shuah@kernel.org>
+Cc: Karthik Bhargavan <karthik@pereq.eu>
+Cc: Clément Blaudeau <clement@cryspen.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: kvmarm@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Cc: kvm@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+
+---
+Dan Carpenter (9):
+      KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+      KVM: arm64: Drop an incomplete MMIO access when resetting a vcpu
+      KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+      KVM: arm64: Discard a pending SError when resetting a vcpu
+      KVM: arm64: nv: Discard nested SError in kvm_reset_vcpu()
+      KVM: arm64: nv: Replace a pending SError when injecting a new one
+      KVM: arm64: nv: Don't deliver a pending SError to the wrong guest
+      KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+      KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
+
+ arch/arm64/include/asm/kvm_emulate.h           |   9 ++
+ arch/arm64/include/asm/kvm_host.h              |   1 +
+ arch/arm64/kvm/arm.c                           |   4 +
+ arch/arm64/kvm/emulate-nested.c                |  18 ++-
+ arch/arm64/kvm/inject_fault.c                  |  10 ++
+ arch/arm64/kvm/nested.c                        |  16 +-
+ arch/arm64/kvm/reset.c                         |   5 +
+ tools/testing/selftests/kvm/Makefile.kvm       |   1 +
+ tools/testing/selftests/kvm/arm64/vcpu_reset.c | 210 +++++++++++++++++++++++++
+ 9 files changed, 262 insertions(+), 12 deletions(-)
+---
+base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
+change-id: 20261130-double_exception_v3-a92fc5e456b4
+
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
+
