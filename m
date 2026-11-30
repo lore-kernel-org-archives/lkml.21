@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009831;
-	b=gmgqUSKHthWUWHvZ+JavI3NJCfJjgsaTc3vVTfgrSzlW00vMQzlJANH3zKNBsvd9kWxk
-	 7Fa/6NUUh9hIIl2k8CEytJBKSgrztqS7z387ttdcVqERfbECfeg8NtBDpv3MYR+Pnjlfo
-	 3DCPtTrSEw5f04EDQng1rwTmJy81lBaqkmUiLGe8wu4azzxc9JseCdTWiYZHDwjBs//dS
-	 93OQTOxT+tIAiLZ17t6E7qYdlMuUphRlGkb5zDEuYi7oVJ3t9RuhC7lxQifAleTEwTQ9X
-	 FbJ4GI3DDrRFAzFc7xznAdto+sr6cKp0/QGstYIxFkM+utpwRqAQrxumxTIBAuPJURA==
+	t=1796009860;
+	b=cZGnETTgJRK6F0BdXBSqFzLs6CcqCHownYzP86P6d6NMHPHTv3zz3Yd5SJ4BpNWLO0aV
+	 IoF/Qdn4eZwXsj4Sy3sO7S+HvwuLC2Pfs5MNk/WaRHkvg4uf2amdoLcTMTId4i3W2Mp0t
+	 6AAmJ4fxCsqMQX4pQOlgrV0e9BZnK1RgfiYG7Rj/90qlm1o2371+dGUJuqJZqQLH3Wjz/
+	 vsXjJW4ftsGnVrz/B4u9ONkz/3pzlEH4SlVN/xCNqXaq9I2st934bXk1pQ2LTBJ5IsHyT
+	 fKWxrgsrOv//v/BcqPYZIqM9BO2CkZ2IF1ZPfljGEELFOIEMrWCDvaEYlhkkZMd6xLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009831;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=VpNM+D8+ypXneGf9ksskoLaFUoO0ctYWOVVQdJS5sXs=;
-	b=a0bOHN9K1P+j1ugvnQ2G0b+WP9pkxJoB6qjcSj0uQOpAOyckwh8wjbRnqsr6YqTyUdkE
-	 Eo2nXB/W8AvbpAxMWgXtcy7Ktkqr6xFMcM+MNdODsxDOXrSWcu5h9CILHUpkjPOe0M1DE
-	 2CDXXHwglITCZsZfz5h2vRZChN/ih7xWxfqiEw6q1ly/VmoRmKeqC9TEwsF6ffSaYtQ8d
-	 tEoKb4Hr9OPjrgv8EV8s0zk/TxzbzR+tlFITGEvzw0XygjpcMR54ANTTzrEJxUvaw3cwW
-	 xDBemTCJKWBRwn48b/JckDWXdyzv4rXOCFmHgLYe5kNU/0RyCQ6tAn8YwySRtMlCk/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009860;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=rEB/SvnEikyewY/98mQIEPHdWi6wbH0+SaEsBi0HiNM=;
+	b=Mpf/+cKk9cnwt/WjB8QpXMAHINxph9JBgIuCyuLeTfynFSfQUDnGAsWrE4PZqGJiDc7Y
+	 4HMoR2HcJ4STdZ/qsbmdutJ+NvT929ci4AQgXKZ0V7WRm2+5z5gtvFBFG3RPGDME59lyj
+	 YqRJRy0eQR4RcKNDmw8KRKBBbxWofIpjKOylLx1SkUvAjt28dHL7+jUHgCb9E55lgYX/8
+	 KmHRnR+VpbnsAFCT5t5SFOFkeb5mF8UU8GXbjZIQ3ESMrhJpKsj7XCVqDSqz9r1sF6Lms
+	 5Df5E9DSC4kbavKHif7eKZXHXrFuX5ON6KZtUO6eMOvIBHf5c8souA19AUg1/KTMWeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=ET29753K;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41592606A31C;
-	Mon, 30 Nov 2026 03:37:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41592606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=ET29753K
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6AU3ZXhL43024735, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1796009734;
-	bh=VpNM+D8+ypXneGf9ksskoLaFUoO0ctYWOVVQdJS5sXs=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=ET29753KuvF4ACMSVN9BvykHO8ZPHD6bgvEbkzKa7yxuLxo4yfMRFcJYQL2tbYY8u
-	 URuwqati6rA7N+V8OHcm4ksz/4qGNxk6wY/GSPQgj7TAQT2c+VmLVt1TvJRwAvTWQ0
-	 yYbxNWHlSNbCe8IwE2DYvfjmYiNyFENuo+IfHPJ3j5iH1Txs6p9w1LP81tpFsEJZSO
-	 NJ5Rv1Z4slSC08yGL4CLnRDQEQPcEjmmkzTxldAmf0O91WSxuhPmrntLKAjY3KX3Et
-	 TvOQzonxPldUz4dMd+2BP2IoVGqSRO56zYRwKcW4YnPwnZLbL+qFzEXV6I2pf07IfU
-	 Xy+kPMaZyeXJw==
-Received: from RS-EX-MBS4.realsil.com.cn ([172.29.17.104])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6AU3ZXhL43024735
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 30 Nov 2026 11:35:34 +0800
-Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
- RS-EX-MBS4.realsil.com.cn (172.29.17.104) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 11:35:34 +0800
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
- RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Mon,
- 30 Nov 2026 11:35:34 +0800
-From: Javen <javen_xu@realsil.com.cn>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: Vladimir Oltean <vladimir.oltean@nxp.com>, "hkallweit1@gmail.com"
-	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
-	<edumazet@google.com>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>
-Subject: RE: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
- timestamping for RTL8127a
-Thread-Topic: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
- timestamping for RTL8127a
-Thread-Index: AQHdfLusREI69QMHwUie9alKwtUlK7c+iZ7RgAFTcXCAAAKPgIAGGtww
-Date: Mon, 30 Nov 2026 03:35:34 +0000
-Message-ID: <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
-References: <20261125090217.1198-1-javen_xu@realsil.com.cn>
- <20261125090217.1198-1-javen_xu@realsil.com.cn>
- <20261125090217.1198-4-javen_xu@realsil.com.cn>
- <20261125090217.1198-4-javen_xu@realsil.com.cn>
- <awathfkR13ZQH6g9@lxl00025.wbi.nxp.com>
- <15f473435a41440da45c6d070edc1128@realsil.com.cn>
- <07ddc9e6-2604-47d4-9e68-eedfaa4ee142@lunn.ch>
-In-Reply-To: <07ddc9e6-2604-47d4-9e68-eedfaa4ee142@lunn.ch>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749D8606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 749D8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5713cd0fb42so11743018b6e.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:37:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796009859; x=1796614659;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rEB/SvnEikyewY/98mQIEPHdWi6wbH0+SaEsBi0HiNM=;
+        b=INu22SPb//EgrbvhNRAW5Goh6KluMy5H6JekF0xDdSgjaPccT1G6kkWda50CvDK/LL
+         YxnY6SA5YUIbmvGdHUhnoEGtD0ETHZoddIm0Xw2nPbfmYc2OOs1r6wMQnGwyOhmKYKZF
+         T83ms3UP7Matfm4eFCuFM2ZCby0Z3ecHvzSz999TFzkWuyxt1Tc052eS4SZsahQu46m+
+         ZAxh2ZWJ0aZWRdVuoV48jIzkJ4QMXwfVpXTpI6LQwgzO/bOuQS02pSUSj1aQ7+X4tZQL
+         kOkPikBdju1V0S4qjoOeVTOK/JE7A8Mjae7KLdrJHfMlHDh0x3HGFnQsIrj107vcSsQc
+         gpcQ==
+X-Forwarded-Encrypted: i=1; AL+hErGk5o8CRck2k4Zl7RlMpJm7jTMedzISGvlTXt9hgCo2WSri3jwjAE1IXsmdVwDVaEjodB96jgWJDehWUko=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8THTvRx+Zu5P18joCqgsEHeO18jwWaJ7Cjjz2ng0zY92l8Q9jU
+	G8HuxGT4UjnpzQ7mSh3YCjPpE/rU32jru9aGWK2LEk+TN87kmuTuGOSYTNJcylE5LswY1T/wVTu
+	9MzfUyuxy98PKF/Cw+ZFzVWcP5XWPzl7OKjVjwNvwk25hludB5AlASVHoYWI=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,206 +58,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:2447:b0:4b8:4703:db90 with SMTP id
+ 5614622812f47-5797cabc79emr25216711b6e.25.1796009859502; Sun, 29 Nov 2026
+ 19:37:39 -0800 (PST)
+Date: Sun, 29 Nov 2026 19:37:39 -0800
+In-Reply-To: <6b0bce4f.417e6985.1597c7.009f.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0cef83.3ba11d86.1c9c77.0006.GAE@google.com>
+Subject: Re: [syzbot] [f2fs?] kernel BUG in f2fs_put_super (6)
+From: syzbot <syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com>
+To: chao@kernel.org, jaegeuk@kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
->
->On Thu, Nov 26, 2026 at 06:13:55AM +0000, Javen wrote:
->> >
->> >
->> >On Wed, Nov 25, 2026 at 05:02:16PM +0800, javen wrote:
->> >> +     phydev->default_timestamp =3D true;
->> >
->> >Enabling new instances of phydev->default_timestamp is not an option
->> >that you have. Did you research why it exists?
->>
->> Hi Vladimir,
->>
->
->> Thanks for review. I understand that phydev->default_timestamp was
->> introduced to preserve legacy behavior. However, RTL8127A doesn't
->> support mac ptp. The PHY is the only hardware timestamping block
->> available on this link. Without setting default_timestamp =3D true, the
->> current core framework simply breaks for this PHY-only chip.
->> How would you prefer handling such hardware without mac ptp? Any
->> suggestion would be great helpful.
->
->That sounds like something is broken somewhere. This should only come into
->effect when there are two stampers available, e.g. a Marvell PHY connected=
- to
->a Marvell Switch. As far as i remember, the PHY one is partially broken, s=
-o you
->want to use the MAC one, if available.
->
->However, if there is no choice, i would not expect default_timestamp to do
->anything.
->
->Please spend some time to understand what is going on here.
+syzbot has found a reproducer for the following issue on:
 
-Hi Andrew,
+HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=1141707e580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
+dashboard link: https://syzkaller.appspot.com/bug?extid=467d56faa7809a907f05
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=13f858cd580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=17f858cd580000
 
-I think the problem is in how the core picks the default timestamp.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/66ff8e791620/disk-4f069ab1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/35a2aede79e4/vmlinux-4f069ab1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/408f236d215b/bzImage-4f069ab1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/d914a2a47804/mount_0.gz
+  fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=11f858cd580000)
 
-When both mac and phy support ptp timestamp, and the user has not selected =
-a provider(dev->hwprov is NULL), the core uses the mac. It uses the phy onl=
-y if the phy driver sets default_timestamp, which is kept for the old behav=
-iour.
+The issue was bisected by AI to:
 
-static inline bool phy_is_default_hwtstamp(struct phy_device *phydev)
-{
-	return phy_has_hwtstamp(phydev) && phydev->default_timestamp;
-}
+commit 2c8a4a28233482ad697db92d86da10fcb498eaf7
+Author: Jaegeuk Kim <jaegeuk@kernel.org>
+Date:   Tue Nov 14 01:46:38 2017 +0000
 
-But this does not check if the MAC support timestamp. RTL8127 is the PHY on=
-ly. Without default_timestamp, the core still picks the MAC, and the hardwa=
-re timestamping does not work.
+    f2fs: expose quota information in debugfs
 
-   - skb_clone_tx_timestamp() and skb_defer_rx_timestamp() return early,
-     so no packet reaches the PHY
-   - ethtool -T reports software timestamping only
-   - SIOCSHWTSTAMP and SIOCGHWTSTAMP return -EOPNOTSUPP
-   - tsconfig-set also returns -EOPNOTSUPP, so the user cannot select
-     the PHY by hand either
+reasoning:      https://syzkaller.appspot.com/ai_job?id=afdc04f1-1f8f-4df0-b173-64508745fa2f
 
-I think that when mac cannot support timestamp but phy support, phy should =
-be the default timestamp. I have prepared patch below. If the mac has hwtst=
-amp NDOs, nothing changes.
+AI-generated root cause summary:
+In f2fs, sbi->nr_caches[F2FS_DIRTY_QDATA] is incremented in
+inode_inc_dirty_pages() and decremented in inode_dec_dirty_pages() conditionally
+on IS_NOQUOTA(inode) (S_NOQUOTA), which assumes S_NOQUOTA cannot change while an
+inode has dirty folios. However, f2fs_quota_on() flushes dirty pages via
+filemap_fdatawrite()/filemap_fdatawait() without holding inode_lock,
+filemap_invalidate_lock, or denying concurrent writes/mmap faults before
+dquot_quota_on() -> vfs_setup_quota_inode() sets S_NOQUOTA on the inode. A folio
+dirtied during that window increments F2FS_DIRTY_DATA without incrementing
+F2FS_DIRTY_QDATA, and when subsequently written back or invalidated (including
+by sync_filesystem() inside dquot_load_quota_sb()) after S_NOQUOTA is set,
+inode_dec_dirty_pages() decrements both F2FS_DIRTY_DATA and F2FS_DIRTY_QDATA,
+driving F2FS_DIRTY_QDATA to -1 and triggering f2fs_bug_on(sbi, 1) in
+f2fs_put_super().
 
-diff --git a/net/core/dev.h b/net/core/dev.h
-index 4e9e8cd15697..7bc3c65c249d 100644
---- a/net/core/dev.h
-+++ b/net/core/dev.h
-@@ -418,5 +418,6 @@ int dev_set_hwtstamp_phylib(struct net_device *dev,
- int dev_get_hwtstamp_phylib(struct net_device *dev,
- 			    struct kernel_hwtstamp_config *cfg);
- int net_hwtstamp_validate(const struct kernel_hwtstamp_config *cfg);
-+bool dev_phy_is_default_hwtstamp(struct net_device *dev);
-=20
- #endif
-diff --git a/net/core/dev_ioctl.c b/net/core/dev_ioctl.c
-index f6029f60c1dc..db345fe13744 100644
---- a/net/core/dev_ioctl.c
-+++ b/net/core/dev_ioctl.c
-@@ -32,6 +32,16 @@ static int dev_ifname(struct net *net, struct ifreq *ifr=
-)
- 	return netdev_get_name(net, ifr->ifr_name, ifr->ifr_ifindex);
- }
-=20
-+bool dev_phy_is_default_hwtstamp(struct net_device *dev)
-+{
-+	struct phy_device *phydev =3D dev->phydev;
-+
-+	if (phy_is_default_hwtstamp(phydev))
-+		return true;
-+
-+	return phy_has_hwtstamp(phydev) && !dev->netdev_ops->ndo_hwtstamp_set;
-+}
-+
- /*
-  *	Perform a SIOCGIFCONF call. This structure will change
-  *	size eventually, and there is nothing I can do about it.
-@@ -274,7 +284,7 @@ int dev_get_hwtstamp_phylib(struct net_device *dev,
- 		return -EOPNOTSUPP;
- 	}
-=20
--	if (phy_is_default_hwtstamp(dev->phydev))
-+	if (dev_phy_is_default_hwtstamp(dev))
- 		return phy_hwtstamp_get(dev->phydev, cfg);
-=20
- 	if (!dev->netdev_ops->ndo_hwtstamp_get)
-@@ -351,7 +361,7 @@ int dev_set_hwtstamp_phylib(struct net_device *dev,
-=20
- 		cfg->qualifier =3D hwprov->desc.qualifier;
- 	} else {
--		phy_ts =3D phy_is_default_hwtstamp(dev->phydev);
-+		phy_ts =3D dev_phy_is_default_hwtstamp(dev);
- 		if (phy_ts)
- 			phydev =3D dev->phydev;
- 	}
-diff --git a/net/core/timestamping.c b/net/core/timestamping.c
-index a50a7ef49ae8..4dcf803b0bb3 100644
---- a/net/core/timestamping.c
-+++ b/net/core/timestamping.c
-@@ -10,6 +10,7 @@
- #include <linux/skbuff.h>
- #include <linux/export.h>
- #include <linux/ptp_clock_kernel.h>
-+#include "dev.h"
-=20
- static unsigned int classify(const struct sk_buff *skb)
- {
-@@ -43,7 +44,7 @@ void skb_clone_tx_timestamp(struct sk_buff *skb)
- 		phydev =3D hwprov->phydev;
- 	} else {
- 		phydev =3D skb->dev->phydev;
--		if (!phy_is_default_hwtstamp(phydev)) {
-+		if (!dev_phy_is_default_hwtstamp(skb->dev)) {
- 			rcu_read_unlock();
- 			return;
- 		}
-@@ -86,7 +87,7 @@ bool skb_defer_rx_timestamp(struct sk_buff *skb)
- 		phydev =3D hwprov->phydev;
- 	} else {
- 		phydev =3D skb->dev->phydev;
--		if (!phy_is_default_hwtstamp(phydev)) {
-+		if (!dev_phy_is_default_hwtstamp(skb->dev)) {
- 			rcu_read_unlock();
- 			return false;
- 		}
-diff --git a/net/ethtool/common.c b/net/ethtool/common.c
-index ec67fbd6bb86..b15446daef58 100644
---- a/net/ethtool/common.c
-+++ b/net/ethtool/common.c
-@@ -1089,7 +1089,7 @@ int __ethtool_get_ts_info(struct net_device *dev,
- 		struct phy_device *phydev =3D dev->phydev;
-=20
- 		ethtool_init_tsinfo(info);
--		if (phy_is_default_hwtstamp(phydev) &&
-+		if (dev_phy_is_default_hwtstamp(dev) &&
- 		    phy_has_tsinfo(phydev)) {
- 			err =3D phy_ts_info(phydev, info);
- 			/* Report the phc source only if we have a real
-diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
-index 2db0e7ba8b9f..b099329ada06 100644
---- a/net/ethtool/tsconfig.c
-+++ b/net/ethtool/tsconfig.c
-@@ -44,7 +44,7 @@ static int tsconfig_prepare_data(const struct ethnl_req_i=
-nfo *req_base,
- 	int ret;
-=20
- 	if (!dev->netdev_ops->ndo_hwtstamp_get &&
--	    !phy_is_default_hwtstamp(dev->phydev) &&
-+	    !dev_phy_is_default_hwtstamp(dev) &&
- 	    !netdev_ops_lock_dereference(dev->hwprov, dev))
- 		return -EOPNOTSUPP;
-=20
-@@ -306,7 +306,7 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *re=
-q_base,
- 		return -ENODEV;
-=20
- 	if (!dev->netdev_ops->ndo_hwtstamp_set &&
--	    !phy_is_default_hwtstamp(dev->phydev) &&
-+	    !dev_phy_is_default_hwtstamp(dev) &&
- 	    !netdev_ops_lock_dereference(dev->hwprov, dev))
- 		return -EOPNOTSUPP;
-=20
---=20
-2.43.0
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=467d56faa7809a907f05
 
-I tested it on RTL8127A with net-next. With this patch, and with default_ti=
-mestamp removed from the Realtek PHY driver, ptp4l works with PHY hardware =
-timestamps.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com
 
-I also have a question about the approach. Would you prefer:
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 2c8a4a282334 ("f2fs: expose quota information in debugfs")
 
-   1) a new helper in net/core, as in the patch above, or
-   2) changing phy_is_default_hwtstamp() itself?
-
-For 2), phy_is_default_hwtstamp() only gets the phydev, so it would have to=
- check the MAC through phydev->attached_dev. Then include/linux/phy.h would=
- need to include linux/netdevice.h, which it does not do today.
-
-Any advice would be appreciated.
-
-Thanks,
-Javen
->
->       Andrew
+F2FS-fs (loop3): detect filesystem reference count leak during umount, type: 2, count: -1, err: -5, cp_err: 1
+------------[ cut here ]------------
+kernel BUG at fs/f2fs/super.c:2084!
+Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+CPU: 1 UID: 0 PID: 5626 Comm: syz-executor204 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:f2fs_put_super+0x145a/0x1460 fs/f2fs/super.c:2084
+Code: c1 e8 03 83 e0 01 48 8b 7c 24 18 31 f6 48 c7 c2 60 54 df 8b 44 89 f9 4d 89 f0 44 8b 4c 24 28 50 e8 fb 21 fd ff 48 83 c4 08 90 <0f> 0b 0f 1f 40 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+RSP: 0018:ffffc90004ce7800 EFLAGS: 00010296
+RAX: 4b622689e1bfa200 RBX: dffffc0000000000 RCX: 4b622689e1bfa200
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc90004ce7a78 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: fffff5200099ce89 R12: ffff88803621c084
+R13: ffff88803621c087 R14: ffffffffffffffff R15: 0000000000000002
+FS:  000055558cad3400(0000) GS:ffff8881247fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffd8e1178fc CR3: 000000004635a000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ generic_shutdown_super+0x140/0x2d0 fs/super.c:723
+ kill_block_super+0x44/0xa0 fs/super.c:1852
+ kill_f2fs_super+0x3b5/0x700 fs/f2fs/super.c:5788
+ deactivate_locked_super+0xbe/0x110 fs/super.c:558
+ cleanup_mnt+0x204/0x2a0 fs/namespace.c:1396
+ task_work_run+0x1d9/0x260 kernel/task_work.c:233
+ ptrace_notify+0x258/0x290 kernel/signal.c:2598
+ ptrace_report_syscall include/linux/ptrace.h:416 [inline]
+ ptrace_report_syscall_exit+0x2d/0x50 include/linux/ptrace.h:477
+ arch_ptrace_report_syscall_exit include/linux/entry-common.h:240 [inline]
+ syscall_exit_work include/linux/entry-common.h:273 [inline]
+ syscall_exit_to_user_mode_work include/linux/entry-common.h:304 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:341 [inline]
+ do_syscall_64+0x4c4/0x540 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f13496c5717
+Code: bf 41 4d 56 53 b8 9d 00 00 00 0f 05 83 f8 ea 75 a2 c7 05 b8 a3 0a 00 00 00 00 00 eb 96 e8 31 06 00 00 90 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d0 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007ffd8e1178e8 EFLAGS: 00000206 ORIG_RAX: 00000000000000a6
+RAX: 0000000000000000 RBX: 0000000000018830 RCX: 00007f13496c5717
+RDX: 0000000000000000 RSI: 0000000000000009 RDI: 00007ffd8e1179a0
+RBP: 00007ffd8e1179a0 R08: 00007ffd8e1189a0 R09: 00000000ffffffff
+R10: 0000000000000000 R11: 0000000000000206 R12: 00007ffd8e118a50
+R13: 000055558cad4760 R14: 431bde82d7b634db R15: 00007ffd8e1189f4
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:f2fs_put_super+0x145a/0x1460 fs/f2fs/super.c:2084
+Code: c1 e8 03 83 e0 01 48 8b 7c 24 18 31 f6 48 c7 c2 60 54 df 8b 44 89 f9 4d 89 f0 44 8b 4c 24 28 50 e8 fb 21 fd ff 48 83 c4 08 90 <0f> 0b 0f 1f 40 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+RSP: 0018:ffffc90004ce7800 EFLAGS: 00010296
+RAX: 4b622689e1bfa200 RBX: dffffc0000000000 RCX: 4b622689e1bfa200
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc90004ce7a78 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: fffff5200099ce89 R12: ffff88803621c084
+R13: ffff88803621c087 R14: ffffffffffffffff R15: 0000000000000002
+FS:  000055558cad3400(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000055558cadc798 CR3: 000000004635a000 CR4: 00000000003526f0
