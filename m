@@ -1,57 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035760;
-	b=5h0GbsP9prHOGbDgAXKPr5DsDIlKakGrfxlERY6moCEzCFCtAguob0E6s0HTb97zBk52
-	 jpf4QpWaasSX7QeNe3l+d5rBHSPWgqcHgmM4TqassBFYSwnbSVKJ7PlNlrL9JZD92FLbU
-	 AqOfkjryyKX1ovacfDv7bLRNT5trDfRtXpCinmN3IRXE5swC1v5RH/Eb9R830j1GEoCqD
-	 gNItAJG0IsTytObyhTyIPkqEkUROseMdq75s4Qf/YUzzs0NXulCY1JRo8eqMUgxTLEWaL
-	 5nhrkv0JAiTuc8ekUZOuOj3lltlLlQhaxm6FiHKJnGMzZ8T4Rkjegi2Z64ogy7BVeyg==
+	t=1796035800;
+	b=oFFjrf82CWlSMc1pOHH2vn69v1q2x3hFSo1j7bg2qH9vHRqTv4FBR6oHU3wDFgJsdb21
+	 2wjsgGov8PZt+JzyYbT9mngCA1FNBxhDJwMX1nwSf4qBQyHVuy9gFrin0ANRnH1sqXaMm
+	 5o5hj/V5gGIQ5/pa4JhDO1rN9nraox1D/6aKmZM7pIF6KpHRPETzAPGzRNNnbUlhSFXJ7
+	 TAdewGrXFXgTnnhYwf0XeLIo9+et76hbireatY8iAvKYBL6R6Clq2uTHFxo1T2IoGzHgH
+	 bxrkM3gGvBjHxCIiWeHsHZ8IYdYtdcpcojo2vLOZlO9rorLdkR7U4aKA7qOTpFgEvMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035760;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=d3GtDylxmkwl8QATRWZrzJueth9eCQ3TMjzfaAtXKHo=;
-	b=BNWjeR6U9x8FL78ccEVVTFro0jkR3FvLBEPhD29qtT03LBtEioy51/aibo9vKJrqjYKM
-	 +oCK4uUKcw4ua+HRSQoVJOyEYTHutSACJaKRwY2WR9ReR+gd+QJUWqZ0GJAXHuEX4guQF
-	 sd6SI1JfW5N/Q3w46r2QPilI5XnOo0IynAnVv7snfGF8vtFkdJKmhSm47hTb8Y9YZEEV+
-	 GGW2aQJ2WWagn/FgVTLx44HqSuPn0xVuFaohbFrBJUkEPcWAgmuh7he2hMwBj2KSnk7LS
-	 gy9d2mPuGGplG2RsvctMbzioF+708N/NuAJeCqV/62Qn10Kwi60CrnkGF7e8gMmysNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035800;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMAmNjt03NA=;
+	b=eieTLPcH6i1MHdgZJyigAhIo8xWECODyeIsBoYnQvekaj3IDcBeOKiBiweRiG6MH8PEA
+	 EC4I9XjM7gqE0Ox8Gzu4BbpgBS2QF5ezZfUzcoxIlrbBlLleptBZJ5jlTnbN7pkHxiKuS
+	 72yWZGR6E1N8fTkV94wHy9OFX4ngWCkKIt9R5f0WPFdxyA3ikfFp19q7jWP1OAPUkixNz
+	 cVisvWE9IeEbVgWb9PX154oi67pEJ9IiRcGS2p3X4+gIFheEk2RF6N3rm7gBDzahev8DJ
+	 e2eiggK1+On1YvR5V8fZLT8KsbOz3V4cCE+inFCsR+ieXlSg0lcIRefvOZlxVSW8KcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=Xn+x3D8y;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="eW/CCSgU";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f37ggM+1;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7BE606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E7BE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9CA606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:49:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9CA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=Xn+x3D8y
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id 80B1E82EBF;
-	Mon, 30 Nov 2026 11:49:11 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ixQVEw7ZCNp2; Mon, 30 Nov 2026 11:49:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1796035750; bh=kGL2FCi5wI20zuKlTWqGRLEMSns2MIPF3SIqp9N6STM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Xn+x3D8yL5TUXYBaZ7Yt+duHi/oP6IXUh/VsTDnDuWvNyRRG6sWYaNIuEcSX5DM2F
-	 t/LXKckxRzXtNQyURkwPRDF6abozGFFUM3hQNI+uP397aFXbfemZMaAIO27wxuj3Ot
-	 Peh+hFncnjUrpf+fJNhh5BsRcJ0FFRb9twWkmJgRWYux2uQDA4ZgZO3a4q+AWrDUVV
-	 CKnDZb3rCUnM6yXYeSH7IjoBy2RcyH/bBPA2aGYVH5mwUw0vY/XVu4R2C2SMcOfdjF
-	 q/E30zXrb3TzrizRGRm6tdmDCvaLDyjJWTE8rjcV8MwL5wMNQsbkGUhX6ExnzRJnug
-	 fVWU/hZENO7xQ==
-Message-ID: <ee0ac918-ff18-486b-91de-2b8770cbe4dd@disroot.org>
-Date: Mon, 30 Nov 2026 10:49:04 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eW/CCSgU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f37ggM+1
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9V1sh3220008
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:49:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMA
+	mNjt03NA=; b=eW/CCSgU9620wJoWMVMCB6HDdtKkKfb9o9PNoE4KIrE6ETBaKba
+	yrw9s+Nh+kM2cg0YP+kl4udymZ2d+SuFUG/SAgKfa4XdtSQkl7V9myWCSHL1YOy7
+	rSmsKhxqrpapfMsdHWJSkr2X0u9nDwsiO5Pj1JIi0Y4nA/C1WUAOEIiQUzwfOjW0
+	hhxVN4kKEpCwYs+Ui1AIt4zrfDSEK3Dt4YZb5EP4R/nGi1aMRuKjT40YGixzsN2i
+	ChoIX++QVyVjXSl6cQDj8kHycNRfaA4KtZ+RXE4TndYRXAjSbbWc8+AfcH03dPG+
+	k4VeUNX1HtP1vOzB33wG4TzmCUZYV5yMLkQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7mnep8up-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:49:58 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f37c94ceeso1759090685a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:49:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796035798; x=1796640598; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMAmNjt03NA=;
+        b=f37ggM+1+wTIk72C28wAqc3sDeewaGfeQbAb3rnKxI2/JLl9/vZjmCoPF6EwrQoSsn
+         6Wnj21WCPpPIKQbs1uE48YKQj50+ia3YhKldjU+Z+og5ZOZj8NH2N1E0WB6x191LZZtM
+         h/ZLvCwja6DBLDaFVcGQOUefSglzhBOIZbN7X3Q7BO4mGQnn7ZMuD3beQaYp8R/N1Wsq
+         D9FZ5AcgABWAvW4nXeXj8mgQf0rFyhRkkS7Y+/s3U9d0XYfYYDbM4LJRAeanbIb8eGx4
+         ex5/oOiN7lEMYCUwaYm99qz0JAnHxB+i3+oZu3wzFdraBd8kcx/V8aHaPqMPSyr2sOe6
+         S/AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796035798; x=1796640598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ej6PCgJE3ZhJBnOfI8XODB8g92rd6+eHiMAmNjt03NA=;
+        b=P7ADUoR2Q/dAMzCQ0zpsCpPw5CXNkXnPmdz1Vnf4PnL0VYXLMLrUdqOi9RxtX/xFnW
+         YfeB3F6Aor6jJwP9rV30lodH+JujQ/CL25o1376doVVd4V9ueFWWkscm+hJwLTdtJEad
+         amH2u6Xx/I4lHKS9SE2y4dK0Q0LsYdc6W5hYRJMHFGWvBW27HcyQXZqPokDO3zJjTnT5
+         62gsTC91Syl0GTyY7ZLrZ3EtOUGdDcyszPPpsLkKQkfUV1G+9A5fQCteISNkVCAmL9+m
+         mkVHCjIU5VajA95T7REk4DPNfaZzkOVnTsn0OY9xJLV25Pcplhp3Ov6neNBOS10a8rpO
+         mjBQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4VDLEF+ULsmokkxrWq5ngV96ktnK9Q9rJ4Nbc3zBc1abrifoPHYd47Qle2EoX5kEvu14FBZlgyn4j7tk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82d2KX4YAmB1gTzWqZbx+LqT0iri68Y8gBrsDMU/gocgIFeYh+
+	oC0Mna6nRbvyeO7UYGpw6HmRo3nwoBzns4o6iIL0qXYtHuM1AiZ8YEPXgKRj9QYRy32UHbbZJtg
+	EqKKVu18KF3VX+ZCZz69TzIvig7szv++lxpuP+2sX4nFAj69efR68ZSASCOsty5127Uk=
+X-Gm-Gg: AZFdTZdApc1eogH6ikZDfc9aiwyWENcdjgDjubiNcgESoZa6bZ//QyZ8XP51Ta+ySrI
+	VyDHCJDoVvyDabiHeM3su/eR22iFCWQy6apK5CBoy77grXfkwkjUMQPDRsRt6IZedqjAjc4aQHG
+	rFAAHHHq7E8nJlzIRDmlPyTMbneA4SWs4fhMNuIfLbbwTevthUmM3biRUUN++U88RlX9TnqszgJ
+	6m4D0U7J6/53nmEUU15rJogiqfQEI8ROWTUH6dcmnUAI8E5O1oP0UM2ncnSwOGMIUsOwAPC7nRx
+	tPD9oh6kVs+N51HN+NXk08XsJH/YEv0Fq2i8df+stoOyJawc4OGXZXfqIq9tCHsg2gN/B19wSeN
+	QIMZ8i+/H3xo0jAmF8dmt/h8Ufv68brnS50mWc5fmbap/MRF4SGFpo+B2wx1lMIUBJCI6ib1Rsw
+	==
+X-Received: by 2002:a05:620a:408b:b0:949:3cfa:8592 with SMTP id af79cd13be357-949b35acb46mr5790683085a.17.1796035797836;
+        Mon, 30 Nov 2026 02:49:57 -0800 (PST)
+X-Received: by 2002:a05:620a:408b:b0:949:3cfa:8592 with SMTP id af79cd13be357-949b35acb46mr5790681685a.17.1796035797412;
+        Mon, 30 Nov 2026 02:49:57 -0800 (PST)
+Received: from lin-0772.qualcomm.com ([212.136.9.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm845401435e9.1.2026.11.30.02.49.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:49:56 -0800 (PST)
+From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+To: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org,
+        linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>,
+        Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+Subject: [PATCH 00/10] Add the Qualcomm Titan camera NoC interconnect provider
+Date: Mon, 30 Nov 2026 12:49:45 +0200
+Message-Id: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,228 +126,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix unbounded format
- string reads in the bstr kfuncs
-To: Andrea Righi <arighi@nvidia.com>, Tejun Heo <tj@kernel.org>,
- David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>
-Cc: sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261130075303.1261456-1-arighi@nvidia.com>
-Content-Language: en-US
-From: Masoud Aghasi <maghasi@disroot.org>
-In-Reply-To: <20261130075303.1261456-1-arighi@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: nyUU1QnpL8J_WR_PCsmxN90AJUQVgtgN
+X-Authority-Analysis: v=2.4 cv=Rf8FmFtv c=1 sm=1 tr=0 ts=6b0d54d7 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=-eNaMT1IT4K17V96HlYA:9
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfXxal/1uBU0EaO
+ 8+gCCXiYgkLsrQ9mm+mLm5oYsxD1uG6nLPBKtpos3n0VTMnSNkCrDT6/QFuP0g+854KVPwNQv7D
+ vvGLTmo7huTuo4p5MMlFQUziF8uTmkdqbXyDW2zI5rCUsOJGcmlEkt6MxKQwVufP12GS1mPhlEz
+ /NTHh6AIQMjxRUulj5D4j/capoRPWrJqHFFGdBFYJZdFGzbd3sfgJt0NfScDX+Rwx01jXumdE5c
+ aolpqSrfzEgZthTcxhQo/M1RY2+TYnc9h7mjQqWVavm0ggrr44Shap+YLWgo3P18zcoNFJ+wr1i
+ kyaVX7GcG0fXnFfSFBSuU0nKTl2PV/oT91yGWz3LH3TJD80eP4znnBsUnU1jnkhVlZ5JDwZOr6f
+ 63kJGXu0iLWDxkI5e+nxs38jJqO9hod+vmnoOvZMUV6pQvPKXpvrwPgJYdc5D1wNaJIFhvNhYvO
+ f6jth6wkGpRE756FPiQ==
+X-Proofpoint-GUID: nyUU1QnpL8J_WR_PCsmxN90AJUQVgtgN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MiBTYWx0ZWRfXxFFwxyJ4H0vu
+ Q+bXOG4nytkjHJDSVnIglyIu9GA1i70lkixr7GQ/aFBDfoqqxaDdMlYq8455REpWXgUzrFetEU7
+ b7ELF54Zr/VjV9ib7uZNTnCq4GKyecI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
+ priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300042
 
-Hi Andrea,
+Camera drivers can set a minimum rate on the shared camera NoC
+clocks. The interconnect provider lets clients request bandwidth on
+their camera NoC ports and on the camera AHB path. It uses those votes
+to set the AXI and AHB clock rates and select a power rail level.
 
-On 30/11/2026 07:53, Andrea Righi wrote:
-> The format string arguments of the sched_ext bstr kfuncs
-> (scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr() and
-> scx_bpf_sub_kill_bstr()) are passed to bpf_bprintf_prepare() with a
-> UINT_MAX length. The verifier only checks that the pointer is readable
-> for a single byte, so an unterminated format makes strnchr() scan past
-> the end of the BPF object, possibly into unmapped memory. If the scan
-> covers more than INT_MAX bytes before finding a NUL, it can also
-> overflow the int index of the parsing loop.
-> 
-> Moreover, the format usually lives in a writable .data map, so it can be
-> modified by the BPF program between bpf_bprintf_prepare() and
-> bstr_printf(), making the latter interpret arguments that have not been
-> validated and prepared.
-> 
-> Fix this by taking a snapshot of the format into a private kernel buffer
-> using a bounded, fault-safe read and using only the snapshot for both
-> preparation and formatting. Formats of SCX_BSTR_FMT_LEN (1024) bytes or
-> more, including the NUL, are rejected with -E2BIG, which doesn't affect
-> any realistic format, as messages are already limited to
-> SCX_EXIT_MSG_LEN.
-> 
-> The snapshot is too large for the stack (these kfuncs can run in NMI),
-> so store it next to the existing output buffers, which already have a
-> single user at any time: scx_exit_info (per scheduler, written only by
-> the winner of scx_claim_exit()) for the exit path, and scx_bstr_buf
-> (serialized by scx_dump_lock) for the dump path.
-> 
-> Note that the bounded read may still access memory beyond the BPF object
-> up to SCX_BSTR_FMT_LEN bytes. This is not a concern, since loading a
-> struct_ops program requires CAP_PERFMON, which already allows reading
-> arbitrary kernel memory via bpf_probe_read_kernel_str().
-> 
-> The kfunc prototypes and the BPF-side wrappers are unchanged, so
-> existing BPF schedulers keep working on fixed kernels and newly built
-> ones keep working on older kernels.
-> 
-> Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-> Cc: stable@vger.kernel.org # v6.12+
-> Reported-by: Masoud Aghasi <maghasi@disroot.org>
-> Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
-> Signed-off-by: Andrea Righi <arighi@nvidia.com>
-> ---
->  kernel/sched/ext/ext.c      | 50 ++++++++++++++++++++++++++-----------
->  kernel/sched/ext/internal.h |  4 +++
->  kernel/sched/ext/types.h    |  1 +
->  3 files changed, 41 insertions(+), 14 deletions(-)
-> 
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index a4a93ed97f7b6..e06bd464dbd28 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
-> @@ -7389,6 +7389,7 @@ void scx_bypass(struct scx_sched *sch, bool bypass)
->  static void free_exit_info(struct scx_exit_info *ei)
->  {
->  	kvfree(ei->dump);
-> +	kfree(ei->fmt);
->  	kfree(ei->msg);
->  	kfree(ei->bt);
->  	kfree(ei);
-> @@ -7405,9 +7406,10 @@ static struct scx_exit_info *alloc_exit_info(size_t exit_dump_len)
->  	ei->exit_cpu = -1;
->  	ei->bt = kzalloc_objs(ei->bt[0], SCX_EXIT_BT_LEN);
->  	ei->msg = kzalloc(SCX_EXIT_MSG_LEN, GFP_KERNEL);
-> +	ei->fmt = kzalloc(SCX_BSTR_FMT_LEN, GFP_KERNEL);
->  	ei->dump = kvzalloc(exit_dump_len, GFP_KERNEL);
->  
-> -	if (!ei->bt || !ei->msg || !ei->dump) {
-> +	if (!ei->bt || !ei->msg || !ei->fmt || !ei->dump) {
->  		free_exit_info(ei);
->  		return NULL;
->  	}
-> @@ -11355,14 +11357,35 @@ __bpf_kfunc void scx_bpf_reenqueue_local___v2(const struct bpf_prog_aux *aux)
->  
->  __bpf_kfunc_end_defs();
->  
-> -__printf(5, 0)
-> -static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
-> -			 size_t line_size, char *fmt, unsigned long long *data,
-> -			 u32 data__sz)
-> +/*
-> + * @fmt may be unterminated and writable by BPF, use only the bounded copy in
-> + * @dst to prepare and format the string.
-> + */
-> +static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
-> +{
-> +	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
-> +
-> +	if (ret < 0)
-> +		return ret;
-> +	/* @size means truncated or NUL in the last byte, reject both */
-> +	if (ret == size)
-> +		return -E2BIG;
-> +	return 0;
-> +}
-> +
+The series supports SM8250, SC7280 and SA8775P. The AXI rate follows
+the largest bandwidth request across the rate nodes, with a margin and
+a minimum rate. The AHB rate uses fixed levels. The provider uses OPPs
+to vote for MMCX on SM8250, CX on SC7280, and MMCX and MXC on SA8775P.
 
-Thanks for the fix. I see 2 potential limitations with this approach:
-1- as you mentioned, the bounded nofault read does not establish
-   the actual readable object boundary.
+The provider programs static QoS settings on runtime resume. It logs
+and clears camera NoC errors. A client can use qcom_cam_icc_link() to
+resume the provider before it resumes.
 
-2- couldn't the source be modified concurrently while the snapshot is
-   being copied? (e.g. through updating the writable array value
-   from userspace)
+This series adds the provider. CAMSS and JPEG client conversion will
+follow in separate series.
 
-> +static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *fmt_buf,
-> +			 char *line_buf, size_t line_size, const char *fmt,
-> +			 unsigned long long *data, u32 data__sz)
->  {
->  	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
->  	s32 ret;
->  
-> +	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
-> +	if (ret < 0) {
-> +		scx_error(sch, "failed to read format string (%d)", ret);
-> +		return ret;
-> +	}
-> +
->  	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
->  	    (data__sz && !data)) {
->  		scx_error(sch, "invalid data=%p and data__sz=%u", (void *)data, data__sz);
-> @@ -11375,18 +11398,17 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
->  		return ret;
->  	}
->  
-> -	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
-> -				  &bprintf_data);
-> +	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
-> +				  data__sz / 8, &bprintf_data);
->  	if (ret < 0) {
->  		scx_error(sch, "format preparation failed (%d)", ret);
->  		return ret;
->  	}
->  
-> -	ret = bstr_printf(line_buf, line_size, fmt,
-> -			  bprintf_data.bin_args);
-> +	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
->  	bpf_bprintf_cleanup(&bprintf_data);
->  	if (ret < 0) {
-> -		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt, data, data__sz);
-> +		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt_buf, data, data__sz);
->  		return ret;
->  	}
->  
-> @@ -11417,8 +11439,8 @@ bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
->  	if (!scx_claim_exit(sch, kind))
->  		return false;
->  
-> -	ret = __bstr_format(fmt_blame, data_buf, ei->msg, SCX_EXIT_MSG_LEN,
-> -			    fmt, data, data__sz);
-> +	ret = __bstr_format(fmt_blame, data_buf, ei->fmt, ei->msg,
-> +			    SCX_EXIT_MSG_LEN, fmt, data, data__sz);
->  	if (ret < 0)
->  		scnprintf(ei->msg, SCX_EXIT_MSG_LEN,
->  			  "exit message formatting failed (%d)", ret);
-> @@ -11513,11 +11535,11 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
->  	}
->  
->  	/* append the formatted string to the line buf */
-> -	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
-> +	ret = __bstr_format(sch, buf->data, buf->fmt, buf->line + dd->cursor,
->  			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
->  	if (ret < 0) {
->  		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
-> -			      dd->prefix, fmt, data, data__sz, ret);
-> +			      dd->prefix, buf->fmt, data, data__sz, ret);
->  		return;
->  	}
->  
-> diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-> index c77f62cd7bc9a..9fa3bc0913beb 100644
-> --- a/kernel/sched/ext/internal.h
-> +++ b/kernel/sched/ext/internal.h
-> @@ -124,6 +124,9 @@ struct scx_exit_info {
->  	/* informational message */
->  	char			*msg;
->  
-> +	/* snapshot of the BPF-supplied format string for @msg */
-> +	char			*fmt;
-> +
->  	/* debug dump */
->  	char			*dump;
->  };
-> @@ -2251,6 +2254,7 @@ struct scx_enable_cmd {
->  /* string formatting from BPF */
->  struct scx_bstr_buf {
->  	u64			data[MAX_BPRINTF_VARARGS];
-> +	char			fmt[SCX_BSTR_FMT_LEN];
->  	char			line[SCX_EXIT_MSG_LEN];
->  };
->  
-> diff --git a/kernel/sched/ext/types.h b/kernel/sched/ext/types.h
-> index 38514d6bf1495..6450e94cc8405 100644
-> --- a/kernel/sched/ext/types.h
-> +++ b/kernel/sched/ext/types.h
-> @@ -36,6 +36,7 @@ enum scx_consts {
->  
->  	SCX_EXIT_BT_LEN			= 64,
->  	SCX_EXIT_MSG_LEN		= 1024,
-> +	SCX_BSTR_FMT_LEN		= 1024,
->  	SCX_EXIT_DUMP_DFL_LEN		= 32768,
->  
->  	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
+Validation:
+- Built this series with W=1 for RB5, RB3 Gen2 and RB8.
+- Checked all three bindings and the RB5, RB3 Gen2, Lemans EVK and
+  SA8255P Ride DTBs against the camera NoC schemas.
+- Ran sparse on arm64 and x86 and checkpatch with codespell on all
+  patches. There were no camera NoC diagnostics apart from the
+  checkpatch notice about MAINTAINERS.
+- Earlier hardware tests used separate CAMSS client patches. CAMSS
+  capture ran on RB5, RB3 Gen2 and RB8. On RB5, a forced IOMMU fault
+  produced a camera NoC slave error and the next capture worked.
+  Hardware testing of this series is pending.
 
-That said, I agree the compatibility concern is real. I trust your
-judgement in weighing the benefit of keeping existing schedulers
-working more heavily than these rare potential consequences.
+Atanas Filipov (10):
+  dt-bindings: interconnect: add the Qualcomm SM8250 Titan camera NoC
+  dt-bindings: interconnect: add the Qualcomm SC7280 Titan camera NoC
+  dt-bindings: interconnect: add the Qualcomm SA8775P Titan camera NoC
+  media: qcom: cam-icc: add the Titan camera NoC driver
+  media: qcom: cam-icc: add the SM8250 data
+  media: qcom: cam-icc: add the SC7280 data
+  media: qcom: cam-icc: add the SA8775P data
+  arm64: dts: qcom: sm8250: add the Titan camera NoC node
+  arm64: dts: qcom: sc7280: add the Titan camera NoC node
+  arm64: dts: qcom: sa8775p: add the Titan camera NoC node
 
-The INT_MAX overflow issue that could lead to out-of-bounds accesses
-through negative offsets is resolved anyway.
+ .../interconnect/qcom,sa8775p-cam-icc.yaml    | 163 +++++
+ .../interconnect/qcom,sc7280-cam-icc.yaml     | 160 +++++
+ .../interconnect/qcom,sm8250-cam-icc.yaml     | 149 ++++
+ arch/arm64/boot/dts/qcom/kodiak.dtsi          |  62 ++
+ arch/arm64/boot/dts/qcom/lemans-gearvm.dtsi   |   6 +
+ arch/arm64/boot/dts/qcom/lemans.dtsi          |  58 ++
+ arch/arm64/boot/dts/qcom/sm8250.dtsi          |  49 ++
+ drivers/media/platform/qcom/Kconfig           |   1 +
+ drivers/media/platform/qcom/Makefile          |   1 +
+ drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
+ drivers/media/platform/qcom/cam-icc/Makefile  |   5 +
+ .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 638 ++++++++++++++++++
+ .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 146 ++++
+ .../qcom/cam-icc/qcom-cam-icc-sa8775p.c       | 116 ++++
+ .../qcom/cam-icc/qcom-cam-icc-sc7280.c        | 143 ++++
+ .../qcom/cam-icc/qcom-cam-icc-sm8250.c        | 136 ++++
+ .../interconnect/qcom,sa8775p-cam-icc.h       |  17 +
+ .../interconnect/qcom,sc7280-cam-icc.h        |  21 +
+ .../interconnect/qcom,sm8250-cam-icc.h        |  21 +
+ include/media/qcom-cam-icc.h                  |  26 +
+ 20 files changed, 1932 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sa8775p-cam-icc.yaml
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam-icc.yaml
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
+ create mode 100644 drivers/media/platform/qcom/cam-icc/Kconfig
+ create mode 100644 drivers/media/platform/qcom/cam-icc/Makefile
+ create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.c
+ create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.h
+ create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sa8775p.c
+ create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sc7280.c
+ create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sm8250.c
+ create mode 100644 include/dt-bindings/interconnect/qcom,sa8775p-cam-icc.h
+ create mode 100644 include/dt-bindings/interconnect/qcom,sc7280-cam-icc.h
+ create mode 100644 include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
+ create mode 100644 include/media/qcom-cam-icc.h
+
+
+base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
+-- 
+2.25.1
+
