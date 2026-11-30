@@ -1,114 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074506;
-	b=eGJVt7dOe13/4zVV/lNSRZu2TW9QdbnpUmpPh3n+w9NRPREVm1f2eHhwv57G38TOFdAk
-	 cse3dsI0vaKay8Okppge/rfbT7grLJ3z768rXxBXxItExOfnMm02GAgfw0P74tFOBnTuw
-	 vww9I//W15uJIYXahSP1HEgiQltgGu6duPXinaXK56nL5pfV2lhIa2Cp0RwceP2pgb5z/
-	 yxBMdbhRaYefmBKYruFIrUkk374+aIFEDQdlYjmhgebzbY0fnHXompkgUytNPfVbT+VIU
-	 /A6uvuN8AdPu8drOtIfDJgo+L3iGLYMZ1nX7FI7ss7RKiD3bsw+zmmtIU27Zv21Zezg==
+	t=1796074519;
+	b=tXdOv4RCFG7YX5tKd2r2P6I7aacgF2HNLn86iGf9ktlUvQYwdvbc671rVVLXu+uAQzko
+	 oukBoCCvK70W15mmdzP3Y1nioxAaucg/dI4jbY4M//5EfFw35faXW5vr89oLK2U0dJeur
+	 ZxlHy+w+LC0Wlxn7XE78XQABNMuk9o+EmKsNzH7sLHi56qQ3gdYdVCUuVJOEwjXbiUyzc
+	 FuIG8SS4wKy+xQ3MKzBEGQZvZ8bET9cH3K9sMzFDYkauc4MuKBxITOJ+cK744Cwa2taFG
+	 gejI3syYaZRjYw5OafWAKNwuxzQ32JzUfresJVIT1Mls/aIDYxrOL64YUyBTJ7xzVOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074519;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=;
-	b=4w94+5vrCXV7UN5fo7kZZ9HONENoUYm24iUcCPrz5qmifnFHexnbXDBq56fg+EJoLKfb
-	 WstFZ1PpN0cGHIyNu7fxNrc2hWEQ9mtbbK8yabhwPlfJiDQc1qbi+Iv1xnZiCHwvFWnH4
-	 NCQyT58GPrrDuTgPmFqFn+gXLxCR1AAlkjT3VK40enfPcQP20YT5IqpCqr3v+9IQ/JIA+
-	 gYbsPgEsPDtUmVZKAKNpTsMdx6wl4nvC5ikzTf68wBxc+AT1eW8ErCuwxwU9d81+PIpui
-	 hJ0W28PV8YrXDypaw54PkrJgpEDP24z5qAKg+NwF+wjBH/VvhzxNiaOlXrR7ZBzAc2g==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=UrlWggm/tmdKeogVgNStFvq8hMF7HwwNJc6Nu3pwPGo=;
+	b=iTXx1OiXpVCdEBDbWWj1p39SMGRJY8JFhp3u8tBNy/iU8rxuSd0TT4SUIQmPiAxwAHzQ
+	 b57glyREt4t/Q8pwbXhijW+Jcc1Ur1xrsgZNJ9NpzsXXKZQfwq4QlqiyL/QzlZ4IJMYX4
+	 NfXfw+y58LF0nxwr4DTFtPMrAW8liSI97ygarYszcdGLuibt5Pog69RBc74ksVJr3f3Mz
+	 wY/6izw8x3U9kgCVpWMC2rxZPHavevxhoqyd7RlWOZKcSh3j2R17vOOA6OLKYy19rtqgw
+	 qp8KyeYdeUaVC2g8YGG7v5zWTxMHDTcjf/DhG8vZfiv2R3iLupHTIQNAW32xn4gGF4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Pnn9bae/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IjnOn+iD;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lYh3Mzlm;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kj51ybUg;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270C7606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:35:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270C7606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD987606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD987606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pnn9bae/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IjnOn+iD
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQZ0S1193338
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:35:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lYh3Mzlm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kj51ybUg
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQ9L63467224
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:35:18 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=; b=Pnn9bae/8IeIBo+x
-	Y+9ThtfByeYZXAejTOdrdaWP59mVDlp2yl+MJDqK+VZy70Ht7VfcKeS03C3DkSrO
-	xLCXPUrbedudexhWMt95IOuEzRzAZiXtsqB7O+6ghd3StdFdw8SD6v7v2ehBwPPf
-	5MnAr4wzexTECCwtRv2iz+BMKFlHL6NDfF1bTvTN7QYDcrUYBaMqMhPUzDc1fO2k
-	6M/enHtB0v6uICxHoS8TyuUW3fWEHWIoI72C1EZNoxjiPqp14bl2Ya07Ip7y3JjU
-	TR0gKoTDVpgXM25mwPY+adt6KX++xITF+vRxA2Ddbqq1qnPSyZVLMMS/2qc/E1Zl
-	jfReFQ==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cphs6cn-1
+	UrlWggm/tmdKeogVgNStFvq8hMF7HwwNJc6Nu3pwPGo=; b=lYh3Mzlm4H5kPqR9
+	D7JFWgSWLs6rwYHV4iPy9ne5qNcgFnkeNnFr+29L4/BH9D0Ba3RoYS5l8bOIX2lj
+	1tq5pZYUGmXqSYMXOa4J7+8CDYtA6xd1IQaZX76fAu6MTWXHT+EMr0W2rzgeqqoR
+	iCHJrnEi1pWgrpIjwzbinF/vJERI6/ISl224DyoeZNQbH517Yb6V8jVxwFkrWu7s
+	a5xRsKa1QP3HoMzkaHJxhjhzWRV6rkCtMXwlst7Sh5UVSmnszQOg2J0U/qqyTPOp
+	h7QtfOyjuaBrxnabRchgPENsW+6sHUFddYxRa0eTjH1x9FRN0RDTDjSU5ouyPyKP
+	0wys+Q==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ffgrcua-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:35:05 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so15990946eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:35:04 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:35:17 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3425098ae4bso10859653eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:35:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796074504; x=1796679304; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796074517; x=1796679317; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=;
-        b=IjnOn+iDihH/kcbyQ2vqHiuoDDiRyVKcswGDG4wiEqMrWbpzU9Ln3G00aPUGPwmXZX
-         3OeflzDI8karFHJzap3v9epAxlRWZ2Xi3ADtSt4H328vlv4FjZOzNpRmk5uWEiRoJ8fn
-         pYrn0Ev0Oi2NNAAWp2xKiY6Tk8Dr7k/69qXBErjYap1g2nMbaz5VAY2n2HPLalxcjJrR
-         1Upy4mjxmNG1JpnA2db2L00/yhmyKTbuVq9QoJuDS7CwKV11H4y3JEvp+44YSAg6iev3
-         q6LnnQ9v5G028HT90YLpM5dPUMNxYEe4zkEajfkJ+l036Vzt9KGp+4bPuUk0f53VsWKm
-         j7dw==
+        bh=UrlWggm/tmdKeogVgNStFvq8hMF7HwwNJc6Nu3pwPGo=;
+        b=Kj51ybUgbxafsEmUsnr2fkELpZbj0bch7W3pXD4pFa8UbDShGx8MeaFT+2S5GupnpI
+         8mqE0/eYxVe8XRufKvP9gZkLaxcl0hZ8RHQJ9kfe3Z7DkUF0K/ZmW1SrIeKSuG14S14M
+         dnuAAdUuDt7KG0Yek3pQX+iD33Xj61tEIxO8fGP14i5wPGA+HNbQ4eGBXP+05FEAxvMb
+         NXU33F2RP01H3o54mB/vzzFB1iy7SvPsvGhedV4WGjXDB+aof94h8NjwXIIpWsvO6VRJ
+         4H/v4X1mNLZ1uutDG3WEMYCUS7xy4DBmdSKtFjW+mKWchO3ZI6f8vXcSdShpunbIZJBJ
+         3LEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074504; x=1796679304;
+        d=1e100.net; s=20260707; t=1796074517; x=1796679317;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zUBD7QEBEb1bquA+JcIWqNTuJk+jlunuTPJk1zc3j8E=;
-        b=M87MctvIHcOpbVg6uhjSC3BS9sTTeQEbRGyVScYDHPImSV52XxO5Fn16Mx6FkdqaNO
-         H0q4WWvtqjdAtT/iKaN8mC/CjfSfLK/EOuHFhvO11+lySpatMAme8PmLEJcmOVTMD4bb
-         hf+UbopXP0g3ZITJfclNjNUHbhhm4DiMJuAv4Z1V6u7T8yBoiIUpTc1rDlPBZffTI81D
-         6uvIDancxFMhz5MxGgZcMgH31KgXJ/QI6ztSiTkiIGf3kC7iTgZ5iv5jeykVX8mvO14m
-         DgIibGDtyLmssAQOyG8MCWlCxKKQGCnoZ8GQ3Z4CmBzFB4ugrY7Kqj1DfOGmLmL7vW1K
-         A0Ng==
-X-Forwarded-Encrypted: i=1; AL+hErG8leVouuLWcYqQP/iCY+I3cO4uFHqEM5kVkmV3Tyxtt3WmTn1Z/T+y6730KrAEfpO0t828ydn1ykHgBVE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NDlEpc+7t6JMg8DMSNAm0rBQJZn4ux6UbCkUs3SMJgKW+sW+i
-	2uVR5Xul8bl8WPNOjPRr00/ars/kT4ZQUgJaTZJ+JmMGcBJrunQZMdrUrmrf4HVLABJ8o4urDxa
-	b7rN7IPzQv+O9RJPEURKad+zTbRa3nwy4yVaF/sh4V2rxGb4/u1jAMXYPdD1NxwziXD40Z5o3bu
-	8=
-X-Gm-Gg: AZFdTZeZ/9lOhSCBP1VkEYls/2twMShMpkTCAuwYdNDqSoAUZFRg0JP864ZVR0UlQzA
-	sH36uj9ZC74Pjn4HYAoL6gXEX70GoYS1rHH6ASPqM2ZThBk5gdu6hi0c8PXigrjXtUr8895VTjJ
-	sZch8VqYL2KL30y/pV9bQJVMJT3S52isAdc4Gs9j4d9mSnepsUpabst516du1trlVJpJQb9y/cn
-	CLCyMz+lgJ2Zxm70kl6+bd2SXoJL+mui+ezvtniLUriAcg+cfGY784jICa7WfOdTXaWjCslJ9gH
-	0vCZDqL5jZFa6w/5ilMk5TLWIz5sXCzlTT9PxuN2aMc5ky1S+SYdcrs6QrmGB4MdEAySfqeM386
-	k3vtvHfwPbztFWNGaDPAXJTy6RwSlBIcOXstWTyg/TbrEZUfPeW4kk1vsG+H5S7fqdTfGTb4nau
-	2dYPJ+0Xzi4g==
-X-Received: by 2002:a05:7301:d816:10b0:386:aa60:d560 with SMTP id 5a478bee46e88-386aa60de28mr26452025eec.8.1796074504093;
-        Mon, 30 Nov 2026 13:35:04 -0800 (PST)
-X-Received: by 2002:a05:7301:d816:10b0:386:aa60:d560 with SMTP id 5a478bee46e88-386aa60de28mr26451999eec.8.1796074503501;
-        Mon, 30 Nov 2026 13:35:03 -0800 (PST)
+        bh=UrlWggm/tmdKeogVgNStFvq8hMF7HwwNJc6Nu3pwPGo=;
+        b=qonGOUbW6RE4IOEuADzebqnz7cZeQ9fPWwa5UEqY5kJ7s7MWfx/2F+OBmV03j/CH2V
+         7McU6XLG0U+SrNP2PgcByqVCpoggBbnnrZK4G7NalZIdLrHlvbfEXzTQHE1fTcz7cisy
+         PWIeE0GzB9IfWWopU6Tv80PsgOjPAXH260Hs3EmLlp4GZFnst1M4T6H6kEZViLYCyoEl
+         4jAsoyoldZt6As6rt2ztW+u+zyrPlN7MlIcObhEbshSc1Zel7F/eYp3xv4mp3N7VWmD0
+         IAecmu8ZTjAnrbxrynJS1MGHUqggo/LcoN92G3kxThhWbmVaLcxp3vUCWeelKFkGpsrR
+         gN7Q==
+X-Forwarded-Encrypted: i=1; AL+hErEbRLDMSiHBzHidMqp8Okvvj+8wMVrA+GHAnwVN+bNOzJi3CMeSGmPZeHIkBnfmEC4aI9XLSmaIq/GJ1BI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9o4lHBrDiv5MOEGhZiPrAqSnpybZ+WQLQfCZu6NBZdBcvLY+U1
+	Vbg4C6JMV8AX2SAzxi5qMJgR/eIe1BR9d0Dv5S61CTGMjwue+6vr0WFCc8Q5MM/aJCjVK8ORrBR
+	0pVKtW1p8AhPoyvHo3nLFzeHKHfWE7KLxltAat9fjXw4Pc7U7rc/j8UwiRWi275ctBHQ=
+X-Gm-Gg: AZFdTZdVbnAwTuWI3Iw07KGUT3TZZh9fIQ4pAw/J0rcP96SJZV+wiyRs9YNjGoDElpl
+	5+h/CzO9bwqGjwzhlYQG0IMeTjbI1iCzVOzsNlh/tm9YEjuxYSBKslgsTPDHzDUT6jmz61bt0vk
+	uXMWQYSI+M8+V/eV+WXbzn2w0nTCbdPYJBCcsH73gkGTwiJeXvgqUs4cY2Ij6UWxyaBFFvQJ1xJ
+	KT1f3qOfrRWHtrL7hh69M2pMJ/ETqjRV8w7Kbk2z30X7ZOrSB72ALJ7a40i2Npt9Y7WjGKXj2ki
+	rQXkug4aizeZ+SNKctX7wWJBs02rKGlgU1m/c4AcdShYw/97Otz5eWCA1yGovA9EvdtK+2RO4in
+	UnZzsSyyuNc5vP42j0PbjK6AkKNC4Xq+MUABhmYnjy74llW3LvVo0cGRs+ZfX8DtIAp5V4Xkuc9
+	oRCLJ89SNjiw==
+X-Received: by 2002:a05:7301:d18b:b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-386b4f1e04fmr25979170eec.1.1796074516603;
+        Mon, 30 Nov 2026 13:35:16 -0800 (PST)
+X-Received: by 2002:a05:7301:d18b:b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-386b4f1e04fmr25979139eec.1.1796074515810;
+        Mon, 30 Nov 2026 13:35:15 -0800 (PST)
 Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.34.57
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.35.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:35:03 -0800 (PST)
+        Mon, 30 Nov 2026 13:35:15 -0800 (PST)
 From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 03:04:02 +0530
-Subject: [PATCH v8 7/9] ASoC: dt-bindings: qcom: Add Maili LPASS macro
- codecs
+Date: Tue, 01 Dec 2026 03:04:04 +0530
+Subject: [PATCH v8 9/9] ASoC: qcom: lpass: Add support for Hawi
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add_shikra_support-v8-7-5e56d0ad3810@oss.qualcomm.com>
+Message-Id: <20261201-add_shikra_support-v8-9-5e56d0ad3810@oss.qualcomm.com>
 References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
 In-Reply-To: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
 To: Srinivas Kandagatla <srini@kernel.org>,
@@ -133,107 +131,214 @@ Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
         linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=2957;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=5925;
  i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
- h=from:subject:message-id; bh=8z4jDFFMyb4I1aeAr6lrqIYKnAN7/mjtiuKq2xf6AqM=;
- b=9xTKsh8ZwFP5sOBk7yE2YEJryYuxdx3J6nh+kVx1ZcHjEEZ2A69/HS/AWkxSBEos3su9riFAl
- wiA/TMnNetfDWWM/MmcfML9k73K3n9ftwyUaRHKgW7LwqeOuQvCnUN7
+ h=from:subject:message-id; bh=3hUljeQRRNYiEGPFDQ8FRYP7waGVhPcOEHmhMzAn+BU=;
+ b=ec0uGNG5oy/TBUxXSZZwJwKP0CqQkFvLoVbunH1eKBGGRrKE+c7T2EihUeNcK+Rdl0lTftb5g
+ c4Xqd8/YNMmAeCd+tYb5Uxzha1WeXxGv5Ghz6e0o8zTVqDAu15jDySQ
 X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
  pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
-X-Authority-Analysis: v=2.4 cv=Op/aWC/t c=1 sm=1 tr=0 ts=6b0dec09 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX4H+huu9dtW5C
+ 0G0N0LYMRQ4OYYOJX4uDk/djd7eLTzkW96Lg0u8TVY1tfJd4d6l+uvpmCznv1AaDrRu5IN07ysD
+ fRqKwGArIhXJ4nhYaCAM7MkKEIcGf575EtSXfB4+OU7oMaNTlRUfZwvrorDmtQBG3yvSSrgBFqk
+ dNgwLHyZX0q15elVI3MaVArwk6HHM+RGlhGOSEK9m2KPNpxnE4iAetZ+BjCfy23++JOs0+U1Agz
+ yUuoWp83SQ7foa9rbC7o8gFkp8OOKPEQ/Vf+uKq5Dz5qmVXbqiO4rE4VST/IRFDq4jp/Hbb6owf
+ KnhpE4YJ9WSxEsfzeRbx/f3w9zg/zHUxyjAfb1Ydy42cDqDbSjfnZJsDVQejXw5gwNmLwVzKns0
+ bexxLAa60C0iVjLSHTzOQ95jN+a2UMhwhD3cB6ch4MCqBtLwnWjtKf3vx8QXnbMulfE7hNV8yKK
+ hROCvXv1Jytc3J1HdhQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX/w56iUoWl+zm
+ Il+utBpdySnjnZsL4Hv9xa1x4qx5sHhnsgpWiw2czgupMN6+PXiTOC/Bawekv/oLybZ2LgFlZAV
+ jGR8IsAt3wt1bGkW5XjNplsF2tCTVbE=
+X-Proofpoint-GUID: f1qIH2Cs4OgwMQxkWLU9RhfLx1l-vZDW
+X-Authority-Analysis: v=2.4 cv=dvpOmFg4 c=1 sm=1 tr=0 ts=6b0dec15 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=WGZyT7xzyh4_t1xe9HgA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: nUFLHCFAXOl-5ZW5UDgyGrngqaGe0qUG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX+fT+bN/BtveO
- fRmMB6wzIt4eTr5aJ1LX4P0rMD9WvAAo4ZOLPNDfSifHtU+uFRrWc1IcN1dMr3ozQJW9ZzVJT2j
- jurbCkTZWasSxJ10QDCTb/k8zWcFIIw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX1DBIsmzUhIFg
- 0IYmVOOb6H2thPWJqp8iCFDSaWDauFmjkQhyBIhXp/g8GLoq81eg2EuIQNNV3Y3dFwonId9droa
- ETLbKtFycDul5BQIc6D+bOHVK+SloEwPc9b6iBqQ8R/TQGTaQpRkRPTyrDRx86/QIZk6E5TWTtZ
- qC2iVRGtjSppnGk6hiK6GToHemvMdDPkjFKQIcisY+l3miZ9CckmNv5pPH3P8k4iXrfSaKQ4Kve
- u3LsP92QjdTKW3odD/xznK4oUn2shIp82uGQbcsFboPP1Q2g4CSJVLZtZuzCNr/51tyipZhVIKf
- tlZn7YzPLG9WNQmKZI+u3IC7Kmh39CDaZ7bABG/axvmcHQSF5KEr/nJYsDTFdrGUVXsiHNzJ49T
- pf7cWv14PHOnTghvFNQEGlmhv3yIuZmR98ITajaChUCztGmRZDkhfKhZGvmNJwH3VeS7fbO8PWW
- XryhBt9OU8ns6vOhlKg==
-X-Proofpoint-ORIG-GUID: nUFLHCFAXOl-5ZW5UDgyGrngqaGe0qUG
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=zKpKYew1M8ZmoBANItAA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: f1qIH2Cs4OgwMQxkWLU9RhfLx1l-vZDW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 lowpriorityscore=0 adultscore=0
- priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ malwarescore=0 spamscore=0 bulkscore=0 clxscore=1015 suspectscore=0
+ adultscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2611300086
 
 From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-Add compatibles for the RX, TX and VA macro codecs found in the Low
-Power Audio SubSystem (LPASS) of the Qualcomm Maili SoC.
+Hawi and Maili use the LPASS codec v4.0, RX macro register layout
+of LPASS codec v4.0 matches the v2.5+ layout, so reuse the existing
+v2.5 register access helpers, controls, widgets and register defaults
+for it. Unlike Shikra, Hawi does not require FS counter bypass or
+adaptive filter blocks.
 
-The Maili RX, TX and VA macros are identical to their Hawi counterparts,
-so document them with the corresponding Hawi compatible as fallback.
+Add the "qcom,hawi-lpass-rx-macro" and "qcom,hawi-lpass-va-macro"
+compatibles, both pointing at the sm8550 match data, so the version is
+read back from the hardware at probe.
+
+Enable the VA macro heartbeat pulse and the RX/VA macro LPR clocks on Hawi.
 
 Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml | 4 ++++
- Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml | 4 ++++
- Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml | 4 ++++
- 3 files changed, 12 insertions(+)
+ sound/soc/codecs/lpass-rx-macro.c | 14 ++++++++++++++
+ sound/soc/codecs/lpass-va-macro.c | 25 +++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-index 3cf1ddecc7e5..e851731ee76d 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-@@ -21,6 +21,10 @@ properties:
-           - qcom,sm8450-lpass-rx-macro
-           - qcom,sm8550-lpass-rx-macro
-           - qcom,sc8280xp-lpass-rx-macro
-+      - items:
-+          - enum:
-+              - qcom,maili-lpass-rx-macro
-+          - const: qcom,hawi-lpass-rx-macro
-       - items:
-           - const: qcom,sm8350-lpass-rx-macro
-           - const: qcom,sm8250-lpass-rx-macro
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-index 5198d3bfe110..5fcd351a73ca 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-@@ -20,6 +20,10 @@ properties:
-           - qcom,sm8450-lpass-tx-macro
-           - qcom,sm8550-lpass-tx-macro
-           - qcom,sc8280xp-lpass-tx-macro
-+      - items:
-+          - enum:
-+              - qcom,maili-lpass-tx-macro
-+          - const: qcom,hawi-lpass-tx-macro
-       - items:
-           - const: qcom,sm8350-lpass-tx-macro
-           - const: qcom,sm8450-lpass-tx-macro
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-index c8392bf7c31f..e77221b5e229 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-@@ -21,6 +21,10 @@ properties:
-           - qcom,sm8450-lpass-va-macro
-           - qcom,sm8550-lpass-va-macro
-           - qcom,sc8280xp-lpass-va-macro
-+      - items:
-+          - enum:
-+              - qcom,maili-lpass-va-macro
-+          - const: qcom,hawi-lpass-va-macro
-       - items:
-           - const: qcom,sm8350-lpass-va-macro
-           - const: qcom,sc7280-lpass-va-macro
+diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-rx-macro.c
+index ada88e5f3b1a..dd5223013574 100644
+--- a/sound/soc/codecs/lpass-rx-macro.c
++++ b/sound/soc/codecs/lpass-rx-macro.c
+@@ -665,6 +665,7 @@ struct rx_macro {
+ 	struct clk *mclk;
+ 	struct clk *npl;
+ 	struct clk *macro;
++	struct clk *lpr;
+ 	struct clk *dcodec;
+ 	struct clk *fsgen;
+ 	struct clk_hw hw;
+@@ -677,6 +678,7 @@ static void rx_macro_disable_clocks(struct rx_macro *rx)
+ 	clk_disable_unprepare(rx->npl);
+ 	clk_disable_unprepare(rx->mclk);
+ 	clk_disable_unprepare(rx->dcodec);
++	clk_disable_unprepare(rx->lpr);
+ 	clk_disable_unprepare(rx->macro);
+ }
+ 
+@@ -688,6 +690,10 @@ static int rx_macro_enable_clocks(struct rx_macro *rx)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = clk_prepare_enable(rx->lpr);
++	if (ret)
++		goto err_lpr;
++
+ 	ret = clk_prepare_enable(rx->dcodec);
+ 	if (ret)
+ 		goto err_dcodec;
+@@ -713,6 +719,8 @@ static int rx_macro_enable_clocks(struct rx_macro *rx)
+ err_mclk:
+ 	clk_disable_unprepare(rx->dcodec);
+ err_dcodec:
++	clk_disable_unprepare(rx->lpr);
++err_lpr:
+ 	clk_disable_unprepare(rx->macro);
+ 
+ 	return ret;
+@@ -3841,6 +3849,10 @@ static int rx_macro_probe(struct platform_device *pdev)
+ 	if (IS_ERR(rx->macro))
+ 		return dev_err_probe(dev, PTR_ERR(rx->macro), "unable to get macro clock\n");
+ 
++	rx->lpr = devm_clk_get_optional(dev, "lpr");
++	if (IS_ERR(rx->lpr))
++		return dev_err_probe(dev, PTR_ERR(rx->lpr), "unable to get lpr clock\n");
++
+ 	rx->dcodec = devm_clk_get_optional(dev, "dcodec");
+ 	if (IS_ERR(rx->dcodec))
+ 		return dev_err_probe(dev, PTR_ERR(rx->dcodec), "unable to get dcodec clock\n");
+@@ -3998,6 +4010,8 @@ static const struct of_device_id rx_macro_dt_match[] = {
+ 		.data = (void *)LPASS_MACRO_FLAG_HAS_NPL_CLOCK,
+ 	}, {
+ 		.compatible = "qcom,sm8550-lpass-rx-macro",
++	}, {
++		.compatible = "qcom,hawi-lpass-rx-macro",
+ 	}, {
+ 		.compatible = "qcom,sc8280xp-lpass-rx-macro",
+ 		.data = (void *)LPASS_MACRO_FLAG_HAS_NPL_CLOCK,
+diff --git a/sound/soc/codecs/lpass-va-macro.c b/sound/soc/codecs/lpass-va-macro.c
+index 87532e4da5d2..1e785a5ad82e 100644
+--- a/sound/soc/codecs/lpass-va-macro.c
++++ b/sound/soc/codecs/lpass-va-macro.c
+@@ -266,7 +266,9 @@ struct va_macro {
+ 	struct clk *mclk;
+ 	struct clk *npl;
+ 	struct clk *macro;
++	struct clk *lpr;
+ 	struct clk *dcodec;
++	struct clk *hb;
+ 	struct clk *fsgen;
+ 	struct clk_hw hw;
+ 	struct lpass_macro *pds;
+@@ -315,8 +317,10 @@ static const struct va_macro_data sm8550_va_data = {
+ static void va_macro_disable_clocks(struct va_macro *va)
+ {
+ 	clk_disable_unprepare(va->npl);
++	clk_disable_unprepare(va->hb);
+ 	clk_disable_unprepare(va->mclk);
+ 	clk_disable_unprepare(va->dcodec);
++	clk_disable_unprepare(va->lpr);
+ 	clk_disable_unprepare(va->macro);
+ }
+ 
+@@ -328,6 +332,10 @@ static int va_macro_enable_clocks(struct va_macro *va)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = clk_prepare_enable(va->lpr);
++	if (ret)
++		goto err_lpr;
++
+ 	ret = clk_prepare_enable(va->dcodec);
+ 	if (ret)
+ 		goto err_dcodec;
+@@ -336,6 +344,10 @@ static int va_macro_enable_clocks(struct va_macro *va)
+ 	if (ret)
+ 		goto err_mclk;
+ 
++	ret = clk_prepare_enable(va->hb);
++	if (ret)
++		goto err_hb;
++
+ 	ret = clk_prepare_enable(va->npl);
+ 	if (ret)
+ 		goto err_npl;
+@@ -343,10 +355,14 @@ static int va_macro_enable_clocks(struct va_macro *va)
+ 	return 0;
+ 
+ err_npl:
++	clk_disable_unprepare(va->hb);
++err_hb:
+ 	clk_disable_unprepare(va->mclk);
+ err_mclk:
+ 	clk_disable_unprepare(va->dcodec);
+ err_dcodec:
++	clk_disable_unprepare(va->lpr);
++err_lpr:
+ 	clk_disable_unprepare(va->macro);
+ 
+ 	return ret;
+@@ -1973,10 +1989,18 @@ static int va_macro_probe(struct platform_device *pdev)
+ 	if (IS_ERR(va->macro))
+ 		return dev_err_probe(dev, PTR_ERR(va->macro), "unable to get macro clock\n");
+ 
++	va->lpr = devm_clk_get_optional(dev, "lpr");
++	if (IS_ERR(va->lpr))
++		return dev_err_probe(dev, PTR_ERR(va->lpr), "unable to get lpr clock\n");
++
+ 	va->dcodec = devm_clk_get_optional(dev, "dcodec");
+ 	if (IS_ERR(va->dcodec))
+ 		return dev_err_probe(dev, PTR_ERR(va->dcodec), "unable to get dcodec clock\n");
+ 
++	va->hb = devm_clk_get_optional(dev, "heartbeatpulse");
++	if (IS_ERR(va->hb))
++		return dev_err_probe(dev, PTR_ERR(va->hb), "unable to get heartbeatpulse clock\n");
++
+ 	va->mclk = devm_clk_get(dev, "mclk");
+ 	if (IS_ERR(va->mclk))
+ 		return dev_err_probe(dev, PTR_ERR(va->mclk), "unable to get mclk clock\n");
+@@ -2188,6 +2212,7 @@ static const struct of_device_id va_macro_dt_match[] = {
+ 	{ .compatible = "qcom,sm8250-lpass-va-macro", .data = &sm8250_va_data },
+ 	{ .compatible = "qcom,sm8450-lpass-va-macro", .data = &sm8450_va_data },
+ 	{ .compatible = "qcom,sm8550-lpass-va-macro", .data = &sm8550_va_data },
++	{ .compatible = "qcom,hawi-lpass-va-macro", .data = &sm8550_va_data },
+ 	{ .compatible = "qcom,sc8280xp-lpass-va-macro", .data = &sm8450_va_data },
+ 	{ .compatible = "qcom,shikra-lpass-va-macro", .data = &shikra_va_data },
+ 	{}
 
 -- 
 2.34.1
