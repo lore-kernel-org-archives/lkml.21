@@ -1,72 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053062;
-	b=U2jc990bEg2pb8vVUzpRu5iJE8XIc6AQB/I2PXuS2xaorp5V28iDcq2uTlc2rumQY69F
-	 Uqh3IO9nTSKIVUbmlAeryWdoqwe1fFlHcf26vgo6iSzYDtJkennduzin9oDxEkGMf70Ix
-	 ZH6g5W8clOv+de72hhAGNP8kyhwKSLB+nm8+d9Nbaay37xTWtl+JwFnoZQtOHgemkvLjG
-	 vJok40zbdSiphdTt/qG5kQsFzclbEUYPpVWU+TCWClHCQkJiuQNQsaTcVe0I2aok5IbQ3
-	 nUBttSDNTkE7mrsVjwp4TlSts6vJ31rqAe3aR/mLSizSsitdHWFnqFK99vAo5rgMXoQ==
+	t=1796053066;
+	b=of1eqhpsWkRshFuK6zsP7DPMpRYob7xXq4DgolwR0Yw3dXh5FBNqIfUpeCJP/f9fgv0l
+	 DjadqVAxof7Ix1WOjSOgb8B7cgFQxerfvX3MMdHk47qsGKEd+KQ3JYduxFBqIttQpafEv
+	 1XAv7XuiGvPp0BURWgBkgz9v+fTYjcpj3s5njDHYAXRhqMCO2O2Q5R/aaHvUwf8aaafXd
+	 DS047/mG3hs76QjyHGuSpJX7p7ckKNj3LugsN8h6owTchuzOf2aCTY6R3pXs0i1UEKwrd
+	 Tdr4tIptjjwqsCafdPJw/e5bydLuiPRed3oTBQBGP6WTGx40nJX4nSNtljo7TmJvjRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053066;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lM81wyMInOCzZFY/dqrtesruYlPI6nNy4FWCg/YhlNg=;
-	b=K05d4a/PXIhhxySFLZTykonpc9YylE3k9pgePuSGcdXtbHMrNzP+5BrH+J0a9GkBCJ2H
-	 lEcnVV6U5EPvRNCzwF2a0aDPVqOqCLMKuxeEWZiH0+nUD82J37mpI8CpEGQvNNAsuEbuL
-	 rfrgXyD+UnJgknxa1pcXg9HJbUPe7P3oKJnLWWpunSPluL27jl9WVcn4K3xwfY013vRbh
-	 86+5r4dyxEv/yiHy48gwk5dVy1TR+ouGADEVdfoT6UK2K6QMPhjipnGsZQL5IbsWJNtTP
-	 csdcmWN6bElR9PMrXe4alXP/bX5Fr8Dk32ujzpFGHPMjwfuLfXJ4NE3nrgtHgYXWy9g==
+	bh=PLOv28RbrZGzf0kEBaS6TflTHC/Zmvuv6BvqLS3NT8A=;
+	b=b7nOQbigCsGbnY+Ndd1QOdho1zclcUOXUn2C9tXoA1Vq4wCtMMopbDgz1T0p1ijoKC9h
+	 YAWEjr4HvbFeLBOsDXoFRtsy6GvyJ1YlySGyTXJ2FH/h+eoeJMVWz174DuJ585gcGnx09
+	 EjtlMm3vTp1UrD03ZcCgKdBZnGy8+a+F1E866YnHED+tfwymCUmyIsA1Em22Ro8yg7x2s
+	 rZYopKRW+6vgWxq6PVVYY80mLelaX0Qs16qGlSxbXD1bXuGGIRAIpYuoHNHaP9uy2PTWz
+	 Tfajnwfy5Kjmxo/i0eEjnZeqd4X5Or/q933B3XSpqu9RtYBh7YMFlePhhxuhCk0JgVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i60xuSf6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QuawFH5r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2333D606A31C;
-	Mon, 30 Nov 2026 15:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C25606A329;
+	Mon, 30 Nov 2026 15:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i60xuSf6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3E11F0092F;
-	Mon, 30 Nov 2026 15:37:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053061;
-	bh=lM81wyMInOCzZFY/dqrtesruYlPI6nNy4FWCg/YhlNg=;
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QuawFH5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503661F00932;
+	Mon, 30 Nov 2026 15:37:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796053065;
+	bh=PLOv28RbrZGzf0kEBaS6TflTHC/Zmvuv6BvqLS3NT8A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i60xuSf6/Wg6pV0Fh1gbVkWBD4RFpeE8i03uqAReP5bIf+9Luo98tUIHu5q7sdBz3
-	 ztPynlHOLK+av4MaBb0j347x5IudcQ5RciLjQ6Jgz56+gJjggPzMF3otM5P4mZ53Gi
-	 GVje7kFRaM0HoGCcyU0kWq75Zbg7whxehzGorlgyzvxtlemnJA61AGI+LKddGqeVG6
-	 7EDkDdxmRKsv2e+TZxY+mNosoORVuQzJwr5com5l9GuaD4HA8n9DaadoeYf1sP/LcS
-	 huVE/ROQsmhKr2crOCPDmdERpPKiq/xIn1xWpyWpLLdflgZfgQYaoRyTo5MB88gkkU
-	 CsbhmWNkw6d6g==
-Date: Mon, 30 Nov 2026 15:37:33 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Sasha Levin <sashal@kernel.org>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Leon Romanovsky <leon@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>, 
-	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-	Jonathan Cameron <jic23@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Theodore Ts'o <tytso@mit.edu>, Security Officers <security@kernel.org>, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <aw2XZmRzF4rMXdUM@gremlin>
-References: <awlNYsu1y8EhYgor@1wt.eu>
- <33c6cf3a-6b18-4e09-bd5c-68ed2c34de56@kernel.org>
- <awlR9pQUjodcLjZK@gremlin>
- <20261127133756.455469-1-sashal@kernel.org>
- <awmJ2c87NSDjtSwp@gremlin>
- <20261127143124.1039470-1-sashal@kernel.org>
- <awmU4L01OH9kWEVv@gremlin>
- <20261127153902.1320179-1-sashal@kernel.org>
- <awmrvCPm6ZI7Yd7_@gremlin>
- <20261127110851.ce0b89df5ad254c9f2125801@linux-foundation.org>
+	b=QuawFH5rp09FFodxuidRQhs+BcH50jfzC8pKaOzf3QfRPwVbsvv6YXBbWWz80qZ8B
+	 LBeY6p3LZvuMJ+bvLGNE5F4LH/Ln+iTkPaQiYWwXypmdVE3hHN4bZ8PXFXP2Kn0ysW
+	 oxz4K9lXC1MARKIo222XGeZ2UQJyobTOxU0pqs0I=
+Date: Mon, 30 Nov 2026 16:37:43 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Johan Hovold <johan@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH] tty: port: fix hangup of a reopened tty
+Message-ID: <2026113039-untangled-headsman-e0cf@gregkh>
+References: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,48 +57,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127110851.ce0b89df5ad254c9f2125801@linux-foundation.org>
+In-Reply-To: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
 
-On Fri, Nov 27, 2026 at 11:08:51AM -0800, Andrew Morton wrote:
-> On Fri, 27 Nov 2026 16:46:58 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
->
-> > I've got the distinct impression my views are not welcome on this topic,
-> > rather had that feeling from the start
->
-> I agree with everything Lorenzo has written!
+On Mon, Nov 30, 2026 at 10:14:13PM +0800, YuanZhe Liu wrote:
+> Drivers rely on tty_port_tty_vhangup() to synchronously hang up their
+> port before releasing port resources at deregistration (e.g. on physical
+> disconnect).
+> 
+> tty_vhangup() does nothing if the tty has already been hung up.  If the
+> tty is reopened while still being referenced by another process, the new
+> open may reactivate the port, but TTY_HUPPED is only cleared once the
+> open has completed.  A hangup request during that window is therefore
+> dropped and the port remains initialised while the driver tears down its
+> port data.
+> 
+> A blocking open then ends up calling into the driver (e.g. dtr_rts() or
+> carrier_raised()) with the port data already gone.
+> 
+> Make sure the port is shut down after tty_vhangup() also when the tty has
+> already been hung up.
+> 
+> This was found while analysing a NULL-pointer dereference in
+> pl2303_dtr_rts() on disconnect.
+> 
+> Fixes: b48820de8c1a ("tty: port: fix tty_port_tty_vhangup() race")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+> ---
+>  drivers/tty/tty_port.c | 21 +++++++++++++++++----
+>  1 file changed, 17 insertions(+), 4 deletions(-)
 
-Thanks :)
+How was this found and tested?  And are you sure this isn't fixed in
+newer kernel releases?  Johan did some work on the hangup path here, so
+verifying if that fixed this or not would be good.
 
-Questionably, I decided to re-engage here.
+Also note that the pl2303 driver might have different issues than all
+tty drivers due to them being on the usb bus...
 
->
->
-> I dunno Sasha, everything here seems rather .... wordy.
->
-> Has anyone tried this:
->
-> - find some tens of *good* changelogs
->
-> - get it to crunch on those in order to
->   generate how-to-write-changelogs.md
->
-> - argue with it for an hour, as always
->
-> - add how-to-write-changelogs.md to Linux
->
-> ?
+thanks,
 
-In general I think running a bunch of different models at different levels and
-figuring out _what works best_ to achieve that goal is probably a really good
-idea!
-
-Then you could say:
-
-"I fed in X AI-generated patches to Y models (<brief list>) and found that this
-reducing commit message size by Z% on average, I manually spot checked and the
-content remained reasonable <or whatever else here about it> etc."
-
-I think some experimental data is tractable here.
-
---
-Cheers, Lorenzo
+greg k-h
