@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023499;
-	b=x2S1rtwimx5gtIx2wvsKo+woNAuZmnYnoUsg2yVHeYLpRVf0ZmT4V9LhKeZyOjf5qzb5
-	 835Q75icHQmHdg/S7X7L8AuRkwbLUQGFTqcIjL2P9PqjsUKfwokr3B/lPr2GoRq8scYdo
-	 5UvFnah1iOcxbMoXS8kifmr4+SDMFutujmt5gZP635swLyFfMr86mKWRWJKucAyx3KGpX
-	 rOsfGY95aHgDm/OBV7mvV75DjQ81wWDp5GcxuCeO0ssaUo583h6zmPNlZ9Vydw6iZJoAe
-	 5y7g5wXRdAkaKSxaQnHCjgr6BDP8a9lfdCAYgFG4M0O583PaETjeezpabyuyKG8fsFA==
+	t=1796023500;
+	b=U4igi/qAvMqluEGo6lTJGFypWzMIjAuWPtoMM8ahrPMkH0Q2xYT9RHX15PDybUgtmKMq
+	 HUXcpU+CBhDxWqNmvl4km7+6Mzb487wGrA29Il+wFs+LTFZw1ACQSrzSRDhAzfg4STpXE
+	 mCISvFouX1/X2GVcnINqkOxGkpvoEXkdhilLaynRi9SBOnfZvA9wwqwqSStzPDyj5LFhn
+	 R5gw/wbboiAVH3pq//YdWDJFxrh/x46Q9D+ZyUN4dtFAqGseiCcvfXgM1zFWGIoYxAGrZ
+	 8jaexOqrc5lb+JXXNOMn5MOJQpOF0Zr4n20Wcw4XbFZRjnFEoguzsXZFMdG8c9y6YuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023500;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=woFkNG5tR29flWTLOAXGrm5xyIuukL/1oI0ceYrH8fE=;
-	b=vu711bYboMeVFvxetkYUGQ9fpVBcQM8pYYZOJ77zRzZAHWP0nQi9vb+7fdcScmmE80kE
-	 nVOFHnMo5ixm1fPMv5yF15PiDxft4e21aROp8J28bQ0k+ZOBAWQ0kv6IwUh6jXyZlpyd+
-	 b2cVb17nElt573ZgnXm4zhh9z/jNxE+PE3CNhrarQth6Yq+v0pfKuP8hS1dmULG+tuP9A
-	 F5f9FvecFKLuxxAcmqmZchbICuGCbzjBkp2p39Uw4Wdw82NqPYZWcQHwHNwXb0Yr84gnA
-	 uRQpSrj/N1tBbJyhkE2xdQW88GJ7Oskbw9i9Rn6/5JXCb3E0FxI/e6ioG4Vfty+Wx2A==
+	bh=dsSwCYujyA8z23lcGW/Nn6BreS5Xja7ZFoXRahTtxYc=;
+	b=ZJUDRJSc0VXXCzCj7bc+6dsvpRFcBAHRbRyEIg8SVmbyaPZM7hHGwhRq4SLkg+BZpojQ
+	 mO2cxS2nHtMNXjdvyri+LEMX9RgA1n27Je/1MPQoCvEIlQSF6fmvvlhL0HPFEKj8VwVMe
+	 5H4mz0Q5fek9SCrOhXk/J6k1RnES1IQxQ83yAQoCYzJ0RAu8VgsJ4CBAcgCQxnswE+cNT
+	 mp4yHKb5HdXGzfwmaeUK/lilcbRBOKc2zO4yvwa0kHNyTFJtJi0T5oGN/RviQ5GAMJRP/
+	 CTQUcZgOUHzdlf+usblzXGuPzVObgJ/ErtF2D+q2umhebcvQeVcyRqD1U/iFrfQNWFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,9 +24,9 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA03606A336;
-	Mon, 30 Nov 2026 07:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA03606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF18606A6B3;
+	Mon, 30 Nov 2026 07:25:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EF18606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
@@ -37,9 +37,9 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Mon, 30 Nov 2026 15:24:47 +0800
 From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Mon, 30 Nov 2026 15:24:32 +0800
-Subject: [PATCH v7 05/10] EDAC/aspeed: Let each chip provide its own
- interrupt handling
+Date: Mon, 30 Nov 2026 15:24:33 +0800
+Subject: [PATCH v7 06/10] EDAC/aspeed: Allow reporting an error without an
+ address
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261130-edac-v7-5-3aaf6d243f07@aspeedtech.com>
+Message-ID: <20261130-edac-v7-6-3aaf6d243f07@aspeedtech.com>
 References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
 In-Reply-To: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
 To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
@@ -63,105 +63,115 @@ CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=2907;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=3801;
  i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=vuCXZYBXYJGMyphzLISqOPlBhVUp/gMvm8g48yVrYo8=;
- b=LWfGupLouAQDjQ6mWi3jUXXr0W3PB6IzTAl0W8XizdZ/A9oHNY5T28iclXyjvBhM9hcFUNows
- M/Qj0Va4PKuDgXG3Tn8FxyhKxuoqRQuU6ZdpqqsCTG9Ru8DxDT1zxV9
+ bh=xKh4pCqRyuTVC4t17whUjaK51bmIysKhKdtUMddSZDk=;
+ b=KBe8lKett4TgilDXshrzGxsyrvb1Bt4VSdFmUneRFD8cyA2ClouH6XVwiweEow3WFU1R4xC7C
+ t9cX6vR68BBDXeIKMJVhsHFFRBcpIrujQwOH2P25IfQLdqXWjZ8omiv
 X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
  pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-Prepare for the AST2700, which has separate registers to read, clear
-and mask its interrupts, so it can't share the interrupt handler or the
-code that enables the interrupt with the older chips.
+Prepare for the AST2700, which has only one failure address register
+for both corrected and uncorrected errors. When both happen at once,
+one of them has to be reported without an address.
 
 Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/edac/aspeed_edac.c | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ drivers/edac/aspeed_edac.c | 38 +++++++++++++++++++++++---------------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
-index e3158265dde8..5858a15ddfac 100644
+index 5858a15ddfac..85179e229543 100644
 --- a/drivers/edac/aspeed_edac.c
 +++ b/drivers/edac/aspeed_edac.c
-@@ -30,6 +30,8 @@
- #define ASPEED_MCR_INTR_CTRL_CNT_UNREC  GENMASK(15, 12)
- #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
- 
-+struct aspeed_edac;
-+
- struct aspeed_edac_chip {
- 	u32 conf_reg;
- 	u32 conf_ecc;
-@@ -37,6 +39,8 @@ struct aspeed_edac_chip {
- 	enum mem_type dram_type[2];
- 	unsigned long mtype_cap;
- 	bool intr_ctrl_locked;
-+	irqreturn_t (*isr)(int irq, void *arg);
-+	void (*set_irq)(struct aspeed_edac *priv, bool enable);
- };
- 
- struct aspeed_edac {
-@@ -180,6 +184,12 @@ static irqreturn_t mcr_isr(int irq, void *arg)
- 	return IRQ_HANDLED;
+@@ -75,7 +75,8 @@ static void mcr_update_bits(struct aspeed_edac *priv, u32 reg, u32 mask,
+ 	spin_unlock_irqrestore(&priv->lock, flags);
  }
  
-+static void mcr_set_irq(struct aspeed_edac *priv, bool enable)
-+{
-+	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL, ASPEED_MCR_INTR_CTRL_ENABLE,
-+			enable ? ASPEED_MCR_INTR_CTRL_ENABLE : 0);
-+}
-+
- static int config_irq(void *ctx, struct platform_device *pdev)
+-static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
++static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr,
++		      bool have_addr)
  {
- 	struct mem_ctl_info *mci = ctx;
-@@ -193,15 +203,15 @@ static int config_irq(void *ctx, struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
+ 	struct csrow_info *csrow = mci->csrows[0];
+ 	u32 page, offset, syndrome;
+@@ -85,16 +86,20 @@ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
  
--	rc = request_irq(irq, mcr_isr, IRQF_TRIGGER_HIGH, DRV_NAME, ctx);
-+	rc = request_irq(irq, priv->chip->isr, IRQF_TRIGGER_HIGH, DRV_NAME,
-+			 ctx);
- 	if (rc)
- 		return rc;
+ 	/* report first few errors (if there are) */
+ 	/* note: no addresses are recorded */
+-	if (rec_cnt > 1) {
++	if (rec_cnt > 1 || !have_addr) {
+ 		/* page, offset and syndrome are not available */
+ 		page = 0;
+ 		offset = 0;
+ 		syndrome = 0;
+-		edac_mc_handle_error(HW_EVENT_ERR_CORRECTED, mci, rec_cnt-1,
++		edac_mc_handle_error(HW_EVENT_ERR_CORRECTED, mci,
++				     have_addr ? rec_cnt - 1 : rec_cnt,
+ 				     page, offset, syndrome, 0, 0, -1,
+ 				     "address(es) not available", "");
+ 	}
  
- 	priv->irq = irq;
- 
- 	/* enable interrupts */
--	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL, ASPEED_MCR_INTR_CTRL_ENABLE,
--			ASPEED_MCR_INTR_CTRL_ENABLE);
-+	priv->chip->set_irq(priv, true);
- 
- 	return 0;
++	if (!have_addr)
++		return;
++
+ 	/* report last error */
+ 	/* note: rec_addr is the last recoverable error addr */
+ 	page = rec_addr >> PAGE_SHIFT;
+@@ -107,7 +112,7 @@ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
  }
-@@ -347,8 +357,7 @@ static void aspeed_remove(struct platform_device *pdev)
- 	struct aspeed_edac *priv = mci->pvt_info;
  
- 	/* disable interrupts */
--	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
--			ASPEED_MCR_INTR_CTRL_ENABLE, 0);
-+	priv->chip->set_irq(priv, false);
+ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
+-			 u32 un_rec_addr)
++			 u32 un_rec_addr, bool have_addr)
+ {
+ 	struct csrow_info *csrow = mci->csrows[0];
+ 	u32 page, offset, syndrome;
+@@ -117,22 +122,25 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
  
- 	free_irq(priv->irq, mci);
+ 	/* report 1. error */
+ 	/* note: un_rec_addr is the first unrecoverable error addr */
+-	page = un_rec_addr >> PAGE_SHIFT;
+-	offset = un_rec_addr & ~PAGE_MASK;
+-	/* syndrome is not available */
+-	syndrome = 0;
+-	edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, 1,
+-			     csrow->first_page + page, offset, syndrome,
+-			     0, 0, -1, "", "");
++	if (have_addr) {
++		page = un_rec_addr >> PAGE_SHIFT;
++		offset = un_rec_addr & ~PAGE_MASK;
++		/* syndrome is not available */
++		syndrome = 0;
++		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, 1,
++				     csrow->first_page + page, offset, syndrome,
++				     0, 0, -1, "", "");
++	}
  
-@@ -364,6 +373,8 @@ static const struct aspeed_edac_chip ast2400_edac = {
- 	.dram_type = { MEM_DDR3, MEM_DDR4 },
- 	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
- 	.intr_ctrl_locked = true,
-+	.isr = mcr_isr,
-+	.set_irq = mcr_set_irq,
- };
+ 	/* report further errors (if there are) */
+ 	/* note: no addresses are recorded */
+-	if (un_rec_cnt > 1) {
++	if (un_rec_cnt > 1 || !have_addr) {
+ 		/* page, offset and syndrome are not available */
+ 		page = 0;
+ 		offset = 0;
+ 		syndrome = 0;
+-		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, un_rec_cnt-1,
++		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci,
++				     have_addr ? un_rec_cnt - 1 : un_rec_cnt,
+ 				     page, offset, syndrome, 0, 0, -1,
+ 				     "address(es) not available", "");
+ 	}
+@@ -171,8 +179,8 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 			ASPEED_MCR_INTR_CTRL_CLEAR, 0);
  
- static const struct aspeed_edac_chip ast2600_edac = {
-@@ -372,6 +383,8 @@ static const struct aspeed_edac_chip ast2600_edac = {
- 	.conf_dram_type = ASPEED_MCR_CONF_DRAM_TYPE,
- 	.dram_type = { MEM_DDR3, MEM_DDR4 },
- 	.mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4,
-+	.isr = mcr_isr,
-+	.set_irq = mcr_set_irq,
- };
+ 	/* process recoverable and unrecoverable errors */
+-	count_rec(mci, rec_cnt, rec_addr);
+-	count_un_rec(mci, un_rec_cnt, un_rec_addr);
++	count_rec(mci, rec_cnt, rec_addr, true);
++	count_un_rec(mci, un_rec_cnt, un_rec_addr, true);
  
- static const struct of_device_id aspeed_of_match[] = {
+ 	if (!rec_cnt && !un_rec_cnt)
+ 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
 
 -- 
 2.34.1
