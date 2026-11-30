@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040254;
-	b=drWnz/W8x4d63DZji/HAV00S61/Ee2tkyDj4iv3CvdDAwrbe+Tavv9He3qNNwoNMwzcI
-	 buHr1qoPtTk6OAg1zPyqip6ZbJm4WyWskJaW/GA+EOMThrfwtYuIvTJ+yczYe65rntlL7
-	 PS0qhknvLMw9+s8BOB8VHC04X2PDHCRN0s5AR6PPLqfHm/8jGfB1DA4usU8i44kMLsJxa
-	 DInyr3Ul3WxeU4iJcPvhesZKLi1Tq3yF/doOHFFmtd6h5AE8j1SvRTQzYox+qfbBB+Zb4
-	 A/S38JS4B20XXBoL4YtV6mOB4VnaZ19cHYb1uJkPbPw6D9Pq2wKgCtboTlO0cRNuUnQ==
+	t=1796040298;
+	b=2tvSSseOHm4M8L12JnDcZ5BLR8/VThWBmpATzoDCK9lG8c/3ml05s8tJrmuJ4Wg2enSq
+	 hTX+Y5BCtGnxDim5C3vJdKerOqqJ250ywzO0KI+JXgNGvn7kQUG3RT7BC5sWORwhhxLCZ
+	 dTVP7apcN/w2WiVm3UJE3+BdcQKfpLYzKBDCx+uP0hHFrJx9qa6j02ywyzOUHg+ZXjf42
+	 aFfg5bVXqihogSWV456HsturdTx+frZIi6eoCMBM1BIy7riL1lF4NfRoVS9yXy2FdbVbK
+	 ov4Hu1XbHUXGBkxJ6Ymz68zrNLyL2RtBAM4C6SzLf/sOMj4W6u2SGtYQwHfc9yNtY1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040254;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CxTEu/tlAAnJ9SN0JmVYPbwW8rIWM8aiENlC4y+rcwc=;
-	b=zFkWL+RLfyeBtS9jga2QBgJeD/yrWT7b8zyhQAl7LGb9kAGz4vYlndfMgAQQM+d0gIml
-	 Capkl3/4DtXgDrmN3djoL6I/NL7jOc7t9ySGitVIBLN/2Hkcts3LTyw9WUJmZt8Tkn35g
-	 O/df124B5MqsLpbHFCA54rsh+uLOvLclCL03DZ7lg/nuXybcHwPb7zn/ZOdBVEY4w66UB
-	 rmDNlXmojfib22HrvB0TGwSJlZCYfqwXS+A8Rw+THlVMzU72Ky4R+aWgVqSZ2aUh2kyQF
-	 yCf4AEeld88ndIo21B+X0k4GnqwK5DItVTzeNKXL5auoqH6iXtNyRAfRlroT0e81B0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040298;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=BiTiM0m4ZdsJNoV0Sc0pVfI/QHqBHPjT+J21mk38reU=;
+	b=A0AOtIkPVZ1seZnVh2x5Hnry/BjhNsLx7Xibts4091dzrnRZVj6SNsJkDiY5FDaVnvyI
+	 aJCW1m8k92Ldgl5zW62CVyZyVkDQdaKqOg+FhgN9leFz+5M3AGiHwYDb2cfOBFEf+PrB/
+	 EAZIw27oxU4SpZCCnlhEFK/EjJJKZtLeAZL9R4jX/XioabrYf5gJ1/Lj0kVcBpH4wK11O
+	 Fz6BADHMIymHs07pey83m8SgZD5wWZPsGrHXZyUgaeQLMHoVCZzAbaBjpalYXUBHBYuM3
+	 R9+KVLqpZq0ueMWGAbCqDaEMqnJuhNDvQ2Lss9ScedRJnDC0p55wLULZFbU7DGv02cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=i01EK2pg;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GbS8i53x;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C100A606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C100A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D594B606A31C;
+	Mon, 30 Nov 2026 12:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D594B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=i01EK2pg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=CxTEu/tlAAnJ9SN0JmVYPbwW8rIWM8aiENlC4y+rcwc=; b=i01EK2pgDwcYVwo9zeKAgnaFrW
-	J7zhenIhVxZ3tf4ZkELD4/NaCFgoxFL+i1P3+d1uQsQ4g+Onl7sSXlpuycrJBM63waGdCHxdJV8kw
-	7gmTFfVi6o7EmGczI1hhOGyffIrAehGQ9rkl99d+X5q+ICf3U6qp5ql1uq2R8JzUxiOF5MpFAiCf9
-	CB24FPn9K/F0Eb7rD74kWwXNqCQzpBvUSYJIBtBQyw4E4NM1YxhXkWOylNslQEw3cYXYW5MU+2p1l
-	D7HuB/tAKQdM+2tRDaUa5J/mcoGg4zfrcXUQo/1dbbU5x/sQv7vUlqeZ0iFp3TAkABi/7AuTJn8Zu
-	tArDB+cg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY06q-0000000CDyn-0Nl2;
-	Mon, 30 Nov 2026 12:03:52 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id F33733011E4; Mon, 30 Nov 2026 13:03:50 +0100 (CET)
-Date: Mon, 30 Nov 2026 13:03:50 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Li kunyu <likunyu@open-hieco.net>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/fair: Use atomic_long_sub() in clear_tg_load_avg()
-Message-ID: <20261130120350.GM2668804@noisy.programming.kicks-ass.net>
-References: <20261130083500.5131-1-likunyu@open-hieco.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GbS8i53x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796040298; x=1827576298;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=BiTiM0m4ZdsJNoV0Sc0pVfI/QHqBHPjT+J21mk38reU=;
+  b=GbS8i53xMOsQAStO7rY0skj0x4b5FXBlWy4h13RtC8EHSU8qgIVFDsyX
+   l/7skfstAxxVWmeKT7XiXs/x58V0mZ3dIYmFeKaE+A/k5Dfb23tSJv4Fq
+   DBdrIpA1rrfPNqUGV8l1vAhqLxg+UVJ2BJdMBlISlQU/Dxp+pass0Bzbc
+   naJFJwZPAXPXcVkrhXkHMj++9tIyCrRX+Taty1CLqnADbzhsHVoybQfeV
+   PahY1vYUF2pJ9yMzrbuYbhGkAVddre0n3535K0ElrFgIlW1C8a4xwiVHm
+   xtmoXroH2DVdim0GgMw+rOLHsyBAjNAfl3W10+yHw/J3/i3g4X8cxxIMC
+   g==;
+X-CSE-ConnectionGUID: MkzVgwq2TMKt9QZC9VAdvg==
+X-CSE-MsgGUID: mJn/H5hNSvS4Lz8fFPE67g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4830574"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4830574"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:04:57 -0800
+X-CSE-ConnectionGUID: BqhDncttQIiRUROYf2yOEQ==
+X-CSE-MsgGUID: LJwMYNClRYelVef3lqzMrg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12812081"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:04:55 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 30 Nov 2026 14:04:52 +0200 (EET)
+To: Bozhen Peng <bozhenpeng93@gmail.com>
+cc: Mingyou Chen <qby140326@gmail.com>, 
+    Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+    Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
+    Randy Dunlap <rdunlap@infradead.org>, Jonathan Corbet <corbet@lwn.net>, 
+    platform-driver-x86@vger.kernel.org, linux-doc@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3] platform/x86: bitland-mifs-wmi: Support WUJIE15 PRO
+ HPT
+In-Reply-To: <eb0668d7-7332-4280-92e7-eceb3ed89a01@gmail.com>
+Message-ID: <95d745e7-4156-a8c0-718b-dde79837b5ad@linux.intel.com>
+References: <eb0668d7-7332-4280-92e7-eceb3ed89a01@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,48 +83,293 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130083500.5131-1-likunyu@open-hieco.net>
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, Nov 30, 2026 at 04:34:59PM +0800, Li kunyu wrote:
-> clear_tg_load_avg() currently builds negative deltas with temporary
-> variables dl and dr, then calls atomic_long_add() to subtract the
-> cfs_rq's load and runnable contributions from the task group's shared
-> load_avg and runnable_avg.
+On Sun, 29 Nov 2026, Bozhen Peng wrote:
+
+> My WUJIE15 PRO HPT uses performance (0), balanced (1) and low-power (2),
+> which differ from the default mapping.
 > 
-> Use atomic_long_sub() directly instead. This makes the subtraction
-> explicit and drops the temporary variables.
+> USB-C is its only external power input. I use the ACPI adapter's _PSR to
+> check power because the USB-C supply's cached ONLINE value can be stale
+> after unplugging during suspend. Failed or invalid queries return an error.
 > 
-> Signed-off-by: Li kunyu <likunyu@open-hieco.net>
+> HPT reports two fans, in Fan 2/Fan 1 order, and no CPU temperature. I hide
+> the unsupported GPU mode, keyboard RGB mode and fan-boost controls, while
+> keeping keyboard backlight brightness available.
+> 
+> Link: https://lkml.iu.edu/hypermail/linux/kernel/2611.2/17183.html
+> Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
 > ---
->  kernel/sched/fair.c | 7 ++-----
->  1 file changed, 2 insertions(+), 5 deletions(-)
+> Thanks everyone for your work, and Mingyou for the reminder! I've ported
+> the WUJIE15 PRO HPT support to the new quirks framework.
 > 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index da0d9e19c457..5338ae9b5565 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -5370,7 +5370,6 @@ static inline void update_tg_load_avg(struct cfs_rq *cfs_rq)
+> Changes in v3:
+> - Use the existing quirks table on the post-merge pdx86/for-next base,
+>   as Mingyou suggested.
+> - Drop the redmi-wmi change now that the drivers have been merged.
+> - Drop the model-specific documentation section.
+> 
+> I built the x86-64 kernel and modules and booted the matching 7.4.0-rc2
+> kernel on my WUJIE15 PRO HPT. I checked that the Bitland profile choices
+> are low-power, balanced and performance.
+> 
+> I tested s2idle resume. It kept performance with the charger connected
+> and restored balanced after I unplugged the charger during sleep.
+> 
+>  drivers/platform/x86/bitland-mifs-wmi.c | 134 +++++++++++++++++++++++++++++---
+>  1 file changed, 124 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index 7bad8942249d43bd378d7adf8da26261fd684df7..88b35afe02a3ce65d53433387e23b848e4e64d29 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -94,10 +94,24 @@ struct bitland_profile_entry {
+>  	bool battery;	/* Set in place of the AC entry while on battery */
+>  };
 >  
->  static inline void clear_tg_load_avg(struct cfs_rq *cfs_rq)
->  {
-> -	long dl, dr;
->  	u64 now;
->  
->  	/*
-> @@ -5380,10 +5379,8 @@ static inline void clear_tg_load_avg(struct cfs_rq *cfs_rq)
->  		return;
->  
->  	now = rq_clock(rq_of(cfs_rq));
-> -	dl = 0 - cfs_rq->tg_load_avg_contrib;
-> -	dr = 0 - cfs_rq->tg_runnable_avg_contrib;
-> -	atomic_long_add(dl, &cfs_rq->tg->load_avg);
-> -	atomic_long_add(dr, &cfs_rq->tg->runnable_avg);
-> +	atomic_long_sub(cfs_rq->tg_load_avg_contrib, &cfs_rq->tg->load_avg);
-> +	atomic_long_sub(cfs_rq->tg_runnable_avg_contrib, &cfs_rq->tg->runnable_avg);
->  	cfs_rq->tg_load_avg_contrib = 0;
->  	cfs_rq->tg_runnable_avg_contrib = 0;
->  	cfs_rq->last_update_tg_load_avg = now;
+> +struct bitland_hwmon_config {
+> +	const struct hwmon_chip_info *chip_info;
+> +	const char * const *fan_labels;
+> +	size_t num_fans;
+> +};
+> +
+> +static const struct bitland_hwmon_config default_hwmon_config;
+> +static const struct bitland_hwmon_config hpt_hwmon_config;
 
-Yeah, no. This way the code has the same form as the function above.
+It's bit annoying we need to do forward declarations so it would be nice 
+to reorganize things so it wouldn't be necessary but given we've influx of 
+new devices I'd not do major code rearrangement at this point.
+
+> +
+> +static int bitland_hpt_check_performance_capability(void);
+> +
+>  struct bitland_mifs_quirks {
+>  	const struct bitland_profile_entry *profile_entries;
+>  	size_t num_profile_entries;
+> +	int (*check_performance_capability)(void);
+> +	const struct bitland_hwmon_config *hwmon;
+
+The hwmon refactoring should be in a separate change so please make this a 
+series. Also see if you can move some other parts into own patches 
+preceeding the add support to X device change.
+
+It will be easier to review when you split things logically into smaller 
+chunks.
+
+-- 
+ i.
+
+>  
+> +	bool disable_extra_controls;
+>  	bool return_code_at_end;
+>  	bool skip_ac_type_check;
+>  };
+> @@ -140,6 +154,20 @@ static const struct bitland_mifs_quirks tm2424_quirks = {
+>  	.skip_ac_type_check = true,
+>  };
+>  
+> +static const struct bitland_profile_entry hpt_profile_entries[] = {
+> +	{ PLATFORM_PROFILE_LOW_POWER,   0x02 },
+> +	{ PLATFORM_PROFILE_BALANCED,    0x01 },
+> +	{ PLATFORM_PROFILE_PERFORMANCE, 0x00 },
+> +};
+> +
+> +static const struct bitland_mifs_quirks hpt_quirks = {
+> +	.profile_entries = hpt_profile_entries,
+> +	.num_profile_entries = ARRAY_SIZE(hpt_profile_entries),
+> +	.check_performance_capability = bitland_hpt_check_performance_capability,
+> +	.hwmon = &hpt_hwmon_config,
+> +	.disable_extra_controls = true,
+> +};
+> +
+>  static const struct dmi_system_id bitland_mifs_dmi_table[] = {
+>  	{
+>  		.matches = {
+> @@ -155,6 +183,14 @@ static const struct dmi_system_id bitland_mifs_dmi_table[] = {
+>  		},
+>  		.driver_data = (void *)&tm2424_quirks,
+>  	},
+> +	{
+> +		.matches = {
+> +			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "WUJIE15 PRO"),
+> +			DMI_EXACT_MATCH(DMI_BOARD_NAME, "WUJIE15 Series-HPT"),
+> +		},
+> +		.driver_data = (void *)&hpt_quirks,
+> +	},
+>  	{}
+>  };
+>  
+> @@ -344,6 +380,25 @@ static int laptop_profile_get(struct device *dev,
+>  	return -EINVAL;
+>  }
+>  
+> +static int bitland_hpt_check_performance_capability(void)
+> +{
+> +	struct acpi_device *adapter;
+> +	unsigned long long online;
+> +	acpi_status status;
+> +
+> +	adapter = acpi_dev_get_first_match_dev("ACPI0003", NULL, -1);
+> +	if (!adapter)
+> +		return -ENODEV;
+> +
+> +	/* USB-C ONLINE may be stale on resume; _PSR reads current EC state. */
+> +	status = acpi_evaluate_integer(adapter->handle, "_PSR", NULL, &online);
+> +	acpi_dev_put(adapter);
+> +	if (ACPI_FAILURE(status) || online > 1)
+> +		return -EIO;
+> +
+> +	return online ? 0 : -EOPNOTSUPP;
+> +}
+> +
+>  static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
+>  {
+>  	struct bitland_mifs_input input = {
+> @@ -353,6 +408,9 @@ static int bitland_pp_check_capability(struct bitland_mifs_wmi_data *data)
+>  	struct bitland_mifs_output_head_rc output;
+>  	int ret;
+>  
+> +	if (data->quirks->check_performance_capability)
+> +		return data->quirks->check_performance_capability();
+> +
+>  	if (data->quirks->skip_ac_type_check)
+>  		return power_supply_is_system_supplied() > 0 ? 0 : -EOPNOTSUPP;
+>  
+> @@ -552,12 +610,21 @@ static const struct platform_profile_ops laptop_profile_ops = {
+>  	.profile_set = laptop_profile_set,
+>  };
+>  
+> -static const char *const fan_labels[] = {
+> +static const char * const default_fan_labels[] = {
+>  	"CPU", /* 0 */
+>  	"GPU", /* 1 */
+>  	"SYS", /* 2 */
+>  };
+>  
+> +/* The HPT firmware returns Fan 2 before Fan 1. */
+> +static const char * const hpt_fan_labels[] = { "Fan 2", "Fan 1" };
+> +
+> +static const struct bitland_hwmon_config *
+> +bitland_hwmon_config(const struct bitland_mifs_wmi_data *data)
+> +{
+> +	return data->quirks->hwmon ?: &default_hwmon_config;
+> +}
+> +
+>  static int laptop_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+>  			     u32 attr, int channel, long *val)
+>  {
+> @@ -603,13 +670,15 @@ static int laptop_hwmon_read_string(struct device *dev,
+>  				    enum hwmon_sensor_types type, u32 attr,
+>  				    int channel, const char **str)
+>  {
+> -	if (type == hwmon_fan && attr == hwmon_fan_label) {
+> -		if (channel >= 0 && channel < ARRAY_SIZE(fan_labels)) {
+> -			*str = fan_labels[channel];
+> -			return 0;
+> -		}
+> -	}
+> -	return -EINVAL;
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(dev);
+> +	const struct bitland_hwmon_config *config = bitland_hwmon_config(data);
+> +
+> +	if (type != hwmon_fan || attr != hwmon_fan_label ||
+> +	    channel < 0 || channel >= config->num_fans)
+> +		return -EINVAL;
+> +
+> +	*str = config->fan_labels[channel];
+> +	return 0;
+>  }
+>  
+>  static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+> @@ -620,6 +689,12 @@ static const struct hwmon_channel_info *laptop_hwmon_info[] = {
+>  	NULL
+>  };
+>  
+> +static const struct hwmon_channel_info *hpt_hwmon_info[] = {
+> +	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_LABEL,
+> +			   HWMON_F_INPUT | HWMON_F_LABEL),
+> +	NULL
+> +};
+> +
+>  static const struct hwmon_ops laptop_hwmon_ops = {
+>  	.visible = 0444,
+>  	.read = laptop_hwmon_read,
+> @@ -631,6 +706,23 @@ static const struct hwmon_chip_info laptop_chip_info = {
+>  	.info = laptop_hwmon_info,
+>  };
+>  
+> +static const struct hwmon_chip_info hpt_chip_info = {
+> +	.ops = &laptop_hwmon_ops,
+> +	.info = hpt_hwmon_info,
+> +};
+> +
+> +static const struct bitland_hwmon_config default_hwmon_config = {
+> +	.chip_info = &laptop_chip_info,
+> +	.fan_labels = default_fan_labels,
+> +	.num_fans = ARRAY_SIZE(default_fan_labels),
+> +};
+> +
+> +static const struct bitland_hwmon_config hpt_hwmon_config = {
+> +	.chip_info = &hpt_chip_info,
+> +	.fan_labels = hpt_fan_labels,
+> +	.num_fans = ARRAY_SIZE(hpt_fan_labels),
+> +};
+> +
+>  static int laptop_kbd_led_set(struct led_classdev *led_cdev,
+>  			      enum led_brightness value)
+>  {
+> @@ -809,7 +901,27 @@ static const struct attribute *const laptop_attrs[] = {
+>  	&dev_attr_fan_boost.attr,
+>  	NULL,
+>  };
+> -ATTRIBUTE_GROUPS(laptop);
+> +
+> +static umode_t laptop_attr_is_visible(struct kobject *kobj,
+> +				      const struct attribute *attr, int n)
+> +{
+> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(kobj_to_dev(kobj));
+> +
+> +	if (data->quirks->disable_extra_controls)
+> +		return 0;
+> +
+> +	return attr->mode;
+> +}
+> +
+> +static const struct attribute_group laptop_group = {
+> +	.attrs_const = laptop_attrs,
+> +	.is_visible_const = laptop_attr_is_visible,
+> +};
+> +
+> +static const struct attribute_group *laptop_groups[] = {
+> +	&laptop_group,
+> +	NULL
+> +};
+>  
+>  static const struct key_entry bitland_mifs_wmi_keymap[] = {
+>  	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
+> @@ -900,6 +1012,7 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+>  
+>  static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  {
+> +	const struct bitland_hwmon_config *hwmon;
+>  	struct bitland_mifs_wmi_data *drv_data;
+>  	enum bitland_wmi_device_type dev_type =
+>  		(enum bitland_wmi_device_type)(unsigned long)context;
+> @@ -971,10 +1084,11 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  	}
+>  
+>  	/* Register hwmon */
+> +	hwmon = bitland_hwmon_config(drv_data);
+>  	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+>  								   "bitland_mifs",
+>  								   drv_data,
+> -								   &laptop_chip_info,
+> +								   hwmon->chip_info,
+>  								   NULL);
+>  	if (IS_ERR(drv_data->hwmon_dev))
+>  		return PTR_ERR(drv_data->hwmon_dev);
+> 
+> base-commit: 9c82959c37bf69c2ace8a0f975cf2129ec1fd982
+> 
