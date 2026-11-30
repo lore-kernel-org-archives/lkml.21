@@ -1,55 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042562;
-	b=HZVNxXcLYUs5z4tvnm+kprKXg65JaWQnVtRTCndyHAevBsTB27RguOwa9LstmBmsHfk+
-	 iS3OyZXvNGIWRRiE9FI5C29AzsxjA07zxsQDkS5oIFIQ19gXpwrMZXLwh8P9gq7Ul+SFE
-	 TQOrBxIdTDBxnK59RZhxOLe5QqaB3y8QFq+OI5g2aFRHCwuHXVivUPBfC64BZCTJFaJPx
-	 6TNO5EnOajyzyN2TvtMm3l0tC2vLos2clrMLxdQPEsR2u32R3jpcyUyayM+tjhg49klT6
-	 aB3FIAq0mNkTOA2f7W5MXHKbu8XhmQmyJOZWfsEenNXcrAw3KjJvBG49/FeCAOuzXhg==
+	t=1796042564;
+	b=oGkCxPfPU+zMrkf6J6Sm1mdau5WkaDCeitgx2siRDMNqbJYfBA9uwWD96eNyNRsftTSO
+	 k5/zOew1Mf3kM/DOYu/4z53VxfJnl12Fg/j215mhPGoJXXtniOR7VMhMNRKIgHpURtKjM
+	 scrcdmKWivGeY1teQ4mthisetXEWxj2f2jEULA5m++AWh75MC3E6FKZAMGVbLWior1iew
+	 6r6xLsAB8a0Ws3PZpackEG6Va8AVthXYrgppJ7AyT7S1R5vMCVN9deYyDEuIhKLsfqQsU
+	 M+51GG6NLhclL+BcFfDfIUYdMVBb2FLYNiZeSkg01BXD4tDOPHV6q+GUeUvxBln6PoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042562;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0nC/jkqGjF1uYIwK0kXRqr2FfL+GIxYjVnH1Ytvw2ok=;
-	b=yiGjE1pa1vHSiBW8UCNev442shiXLoer7K+KW1bAmcNkhoBUzfS+q/BKHeiXGYkCI/Qv
-	 g0DK2zyQ+cmJxlV5i5hPjI0o4wWCXlv1AMyTVV9eFnh8vKLkmO421oT6kw1xTwMTnNseF
-	 Z7XjV8s3oAeL3+iQwrdK0Oc32YyU48vD6+8CPzZGqypfq2eA9cc6fyyu0OKPk7bRjCwCh
-	 zxhxaeifoRCjy4BhviP5ZJU8VIG8uKwVlV9ZLJlzssZ3rZpCsQs3fY/Zxis1bvCjaLIal
-	 tfUsfmTqr13bUH0g2sq9YkVANlEYB+tIUezJSb5zGYTlDAnZKLjzARK0IaWZYYDAu1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042564;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=RQu3pm8pt1qH13i42fAAE82db1u5hqmqIeqxhQqNY0s=;
+	b=2JyjwnoMe8N+NVjZm7yLOrKsKfYl66cPdFm7O0vDnlYU+JsE3U8hEYJ+BoM1OH3DxQ2W
+	 u6Goh0k9gFQnYmsEIoGvddZOm2FGrYS8eqdU+8seonP0S75jJRmqQiXiMCLLLgLGce84m
+	 HJEwN/A9lu97mI4RnrUTzh8RMSG6Bb6m+nk/x41kal2utqdC5b8+yfDeOSk5aQidkPyL0
+	 QExMBdQbIZ4NaBnEAsgfa2rfJxv9Tw3cslff/StZSUbAoxWYmyWJ7uvGJCoBCE3g0auN9
+	 x7NIt4c5jPhPbYqWhom4LyUctKMhKtVWWRKjgglMRlrzmefNPWVg5szHup/pm+3WE4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJOrTptv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gZCPe5aw;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E2C606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A856606A31C;
+	Mon, 30 Nov 2026 12:42:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A856606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJOrTptv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD071F00897
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:42:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796042562;
-	bh=0nC/jkqGjF1uYIwK0kXRqr2FfL+GIxYjVnH1Ytvw2ok=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KJOrTptvz2dyQWCHv0wBBWv+pz597Am5nMadaKFvYs2jRYuWxO827tKg/WfwsJcI+
-	 dnndmtsK5GeS8bHmfLYPKhbaaqEaQu6HUPau8W4iHZeUAKBKk1LQhTAh1UgUHzESii
-	 OW89XImdf3aBKi8ki5WfCxbPjFjYxlsx9ZqmQrSFwIfqZTrTMNZwBtYU87nJdCMHe2
-	 wh44XxPrg7DeYoGCMAMLsgk6/6IHKBModMgyas0ML7f0NK7BWQrHZRDgwGK0zrxx/N
-	 sWUaMXgcQwBa3l/sLbaMObELVrZYpJWEgW1hG/XMhTzToOt/evHC1oX5winA52GxTQ
-	 bRC+bHRS14EQA==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c51d016c75dso493332866b.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:42:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE0Yx5ksMjp7+5ScXq+qJR7YWB7nNRemjbxoJh7JWaxaXqIzPJw4aDpJZwrCiXf7j8ic6KqMVwPP6gladg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Y660dOtISp6lxYhkdNH8dLcqJEQE41iKhWCNdRN8WZQUO18je
-	ELEtch/PNsd0TH8FsZWJ9E6aKmfz8a+4hDIevC4bBNMi05EZKLt4uZZSJBkuTyGuS9jjL+DFCyO
-	SNWoEhT17uTbV/SeV4WRHvK5JEhUgp04=
-X-Received: by 2002:a17:907:d8b:b0:c51:1d9a:1510 with SMTP id
- a640c23a62f3a-c513a420152mr2932756266b.6.1796042561058; Mon, 30 Nov 2026
- 04:42:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gZCPe5aw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=RQ
+	u3pm8pt1qH13i42fAAE82db1u5hqmqIeqxhQqNY0s=; b=gZCPe5awIYNm6Q+hH4
+	26UwVAQ9AIeteiuLaopIE0fzKyw3jdDKYgOpt9lPhPo5AyYlUJP17/zu8EaGrQY3
+	DeJmf//AXRD6ekiSZlHjZq9Z+v7a5VE1Alc7JygXR9TkdfgawDLOLFSu2nHtZRDV
+	cY/wZA6+mWfghUH3/+/jT2mSg=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgDnph0cbw1rwLkhIg--.36958S2;
+	Mon, 30 Nov 2026 20:42:05 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: detlev.casanova@collabora.com
+Cc: ezequiel@vanguardiasur.com.ar,
+	mchehab@kernel.org,
+	heiko@sntech.de,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] media: rkvdec: select GENERIC_ALLOCATOR
+Date: Mon, 30 Nov 2026 20:42:03 +0800
+Message-ID: <20261130124203.74167-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,58 +65,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796015315.git.icb@fastmail.org>
-In-Reply-To: <cover.1796015315.git.icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 30 Nov 2026 21:42:29 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_KiX1usoE5zQoV0PKCoJgEu0SkFVUFMjrtPER_ZbMA9w@mail.gmail.com>
-X-Gm-Features: Aa3M54pu3Zp0bUwwJkVjvsW2kM7uIhABR2jU0Cl1e4sAicAciVDPPgBcjE2pm_E
-Message-ID: <CAKYAXd_KiX1usoE5zQoV0PKCoJgEu0SkFVUFMjrtPER_ZbMA9w@mail.gmail.com>
-Subject: Re: [PATCH 0/4] ksmbd: fix the checks on an open of an existing file
-To: Ian Bridges <icb@fastmail.org>
-Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgDnph0cbw1rwLkhIg--.36958S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cry3Jw43tF1DAr43ZFWxtFb_yoW8JFyDpF
+	s8K34xAF4kWw4jqr4DXw1fWayFyanYvFWUGr4vq3W8Zr93ury7C3sY9F1fAr9rArn7Z3y3
+	G34FgFWUAF4YvrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7h0ByWsNbx1RmgAA3k
 
-On Mon, Nov 30, 2026 at 2:14=E2=80=AFPM Ian Bridges <icb@fastmail.org> wrot=
-e:
->
-> These patches fix four bugs in an open of an existing file.
->
-> Patch 1 stops a delete-on-close open from deleting a read-only file on a
-> share that does not store DOS attributes. Patch 2 fails an overwrite or
-> supersede of a directory, which ksmbd lets succeed. Patch 3 fails an
-> overwrite of a hidden or system file that leaves the attribute out,
-> which ksmbd lets empty the file. Patch 4 refuses write access to a
-> read-only file.
->
-> Patch 1 adds the attribute read used by patches 3 and 4. Patch 2 adds
-> the disposition check used by patch 3. The patches apply in the order
-> shown.
->
-> Tests
-> =3D=3D=3D=3D=3D
->
-> I tested the series on ksmbd-for-next b572ec503ef0, on x86_64 with
-> KASAN.
->
-> - Each patch builds with W=3D1 and sparse. The series adds no smatch
->   warning.
-> - A script sent one request for each changed rule to the base and to
->   the tree at each patch. Each request got the status that its patch
->   describes. The requests that are not meant to change, POSIX opens
->   among them, gave the same results as on the base.
-> - smbtorture gives the same results at each patch as on the base.
->   KASAN reported nothing.
->
-> This series was developed with LLM assistance.
->
-> Ian Bridges (4):
->   ksmbd: check the cached read-only attribute for delete-on-close
->   ksmbd: fail an overwrite or supersede of a directory
->   ksmbd: fail an overwrite that would clear the hidden or system
->     attribute
->   ksmbd: refuse write access to a read-only file at open
-Applied it to #ksmbd-for-next.
-Thanks!
+The RKVDEC RCB/SRAM implementation calls gen_pool allocation and
+free helpers, but VIDEO_ROCKCHIP_VDEC does not select
+GENERIC_ALLOCATOR. Cross-platform compile-test configurations need
+not enable genalloc via the Rockchip platform and can therefore fail
+to link the decoder.
+
+Select GENERIC_ALLOCATOR from the driver that uses these helpers.
+
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: e5640dbb991c ("media: rkvdec: Add RCB and SRAM support")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
+
+ drivers/media/platform/rockchip/rkvdec/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/media/platform/rockchip/rkvdec/Kconfig b/drivers/media/platform/rockchip/rkvdec/Kconfig
+index 5f3bdd8..1617012 100644
+--- a/drivers/media/platform/rockchip/rkvdec/Kconfig
++++ b/drivers/media/platform/rockchip/rkvdec/Kconfig
+@@ -9,6 +9,7 @@ config VIDEO_ROCKCHIP_VDEC
+ 	select V4L2_MEM2MEM_DEV
+ 	select V4L2_H264
+ 	select V4L2_VP9
++	select GENERIC_ALLOCATOR
+ 	help
+ 	  Support for the Rockchip Video Decoder IP present on Rockchip SoCs,
+ 	  which accelerates video decoding.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
