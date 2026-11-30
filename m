@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047827;
-	b=fR3/ZTUEN7ywowcQCWwa4VbKqCeMyYv9tfg/JK98jKkgqr2ODPt4LTiQKgCgWjw4P1xj
-	 rPKLayTMkxS3BjoBIKG/NOgBK8X4zUb4p+U8/HaIKVzNevZ2lEEIVg0gC9+CCxMADrFyH
-	 QzV4+E3tJhRBQAUE+ga4EwKOGkOsMz4m7Vlmrc5Q4jR7kAdW1Ozswrkn+4wnwl3A8oZOR
-	 ffXATMgbHtFtr1BTE5oCvMVIQSyLHJkTv6HIrZJEO3dBM7FPM7DGPpFcedJ/D19p5p4OI
-	 iM8CEA5XmbfeAx4mNSes9L3/PaQFk2LH2u5iuDHBMqXBEi/+0snL0EyKiqqHlWYgV9w==
+	t=1796047829;
+	b=UFugdWXbmctNxlVkHq25ZyDl5PyaaUgGcAMIwisbFKr+HMrusHttvvrCYG0zCWkO9Xlm
+	 m3SHEIVAKcNIpTxdJwKhwXjc6imjyJx1JENZz9vX+kzgXuijZnLN7z5k+xzhnsuG0+AB6
+	 EZlDvBblWARbiZQY0D7v2Va4znOd8/qXfkMtNbUfFZVsTaP0ZwMElc5OJtF8eHLgWf+9t
+	 dJ5ust2YFTjYA+LENPCexozGzPz99wy1udUgNRpjjURI03X3FU+eDLWUVCCvbv99fk9An
+	 e7RYMpN61NXlNMwvL8LrkitAYEZzXS9ewO1rg/dWWnorOZ7kkUlLjkBKiVG9wvF/c9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047827;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
-	b=JrFhHIaKcJu5BAzdBh3M1XmaDuDcyUYS2DtK1B4AvWhtYd2z/ibL4vVw7up5yuorV70P
-	 a2ERFHjlZu4RTtrXXbzw7XuSywVee4gBWfh1dIlyMTnvTcfxAHjASQ0gZRaDPOTnRzb97
-	 9FuVzNAOC/pWl9X/FZbxciIEA8Byg4ZKQPSGIx7pH+pBgvn6e9mYcaTUn8mL+qHIS7CAp
-	 k/GTW410C6v3uQcO9TKT6wPz8bYmEUwSMRcXkbr/raxy1vk16u/NCxGCMrKGiwxiGJU04
-	 Dh/gCrn07O2VZcTWOtZRDmtVKYh+nj6wdgGh+zqN03dt/YTuzD/Cy674yj79BFqv5fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047829;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=/UV+OQF5bl6qGUoRDKrt6hQOnPRDL6xgV9CLwhv/ZFU=;
+	b=IO/6XmfgihTnd4sTSAJ9peLS37xdniyUcwpOkOWZ2t+4ouXRPlQjHpwBWCE88YdhKaVE
+	 fjIsmzPmYtZGRnpN34lt1NLouVPvLvE3BBY3ee4smQKgR3gJGSKnOk6u+ZSVjpSlXMnKW
+	 Ikvwg582MZTY4R5sGggJsgKem0ISOLFJV656eqkxJQPMu67scgnBk8OSX+nUqESqWJvWi
+	 Gqo7oMjBofUyAvflcugqNAhWSKNqMUUWprQit1BwzODEIL5pQcUBCSAI1suZlA1KuuQz2
+	 XYhKGgpdNbzh2oNTTiO8LTpusITVPOP6r61HHJGxySOzAgBAhSAxIGd8PkL9TSrWFlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FAvU8/my";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayuPNHVi;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C15C606A327;
-	Mon, 30 Nov 2026 14:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEEC606A33F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BEEC606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAvU8/my
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0231F008A0;
-	Mon, 30 Nov 2026 14:10:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047826;
-	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FAvU8/myAkz9yN6t+U9o4LqqJhsBJ3WwplD57ZOEkD0NxPiTzSXXC9TKv+ycTO772
-	 /bEDZqBLAV0sgrRSB51rbhbzvmqTfdS5zUCLdn2IkBFgzK+JESZYRbdAuhaWyQlJDz
-	 YEoj5ZsVCJHA4DszkYTNPexqxvUUzJ1ZhwqLYLpWou85IgDlxawxQ9hBF2MzdGPjjF
-	 3n0A+XVdQ4Mu4AiB5gfZDlFwsN5FVFmjeEjqnqNcuyXTKZVZ2UednsI2Pu+p5HuRLH
-	 dXaZQyK9p64cRaK2cxktAFqLyEKaIIFMHfyneLj6CZUJLAxb5J/rCkQEAW9Vy4M+Kl
-	 fNIESz2ByR4Pg==
-Date: Mon, 30 Nov 2026 14:10:24 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] mm/slab: drop __GFP_NOFAIL when refilling sheaves
-Message-ID: <aw2Ah-_g0LGyRXpo@thinkstation>
-References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
- <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ayuPNHVi
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so91035565e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:10:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796047828; x=1796652628; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/UV+OQF5bl6qGUoRDKrt6hQOnPRDL6xgV9CLwhv/ZFU=;
+        b=ayuPNHViY77iGy+bbqG8xD/QsnQPEsdaYUb1FIu3tcK0uBNubSgW8mPLY0qQ6sPVle
+         jIwKsTq21T7uOsrt2D3tYqt+082tfelFVhA/eeEtb5PK4YhO/MZXpNXPdxMrFGzL2jze
+         OtrK1V366SY96wlcMfBwFNzcV0+rkk2AM3ThPpmAgSKlLMelqFiG6ETvcdjuIPUA4NEH
+         jQCwZgbGPRC6/YoOHtkatELJY+PMReFw6Y75TLDjgLvzRLZcb5DmtLV6t2eV4b6mQy73
+         CC+39lXUYgm/WSpojlBDDZd7+XZCafrWvlsyRH2W59jumwG978Rj6q7TAIdZFjz2ri2K
+         2b/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796047828; x=1796652628;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/UV+OQF5bl6qGUoRDKrt6hQOnPRDL6xgV9CLwhv/ZFU=;
+        b=ouIBgsE91BcFaZyyKd7cAgVfF2x6CGK/i1HVZtEtNud5ZZsD7qIxLrJp+ke4alsNLZ
+         wx/DT/4wnJDsk8VhWLv65FvFR/XwmO2B8MqrhPfzxFgKomfgm8in8MxAYQLzFKxbfRNV
+         7RptKMF7lK6Xhfz/Iio0TWWLkPKBYaYVl8SUwhVj7obSTxU/6HkVU4smRu9GXRI7hzOR
+         zhr8ENygj0B77HG6outFaAemWmnZrCFahgEa8yrY1LI7Hn/1B0jD/c/18yARJcJAQbGe
+         VaSW89muv/JDH7sqSuwZnMDpJh9WVyGM4XJrhyYR1jUcdY6T8RqTZrPpIjWmg5AFRGNN
+         ERCA==
+X-Forwarded-Encrypted: i=1; AL+hErHHn/BS/CkQHGAxGCzUVTSg70rX8YBuZgWZxqP6j231TD0U45ITq1mZMF60R37FoleKCT/Sy8PsouKbqfM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fbmLrI94BPiUZXTz0ufh45g9iID4RfXO9HUhYV+vWmMvHJutM
+	7bSlP8mKnFJyhnR2GBB6tr9K6T8tHxFiH/uqw2LrTS96HjvtkuREu7fv
+X-Gm-Gg: AZFdTZfEs1rkuBvKkcIplKlxNYi4k+BsQwZi0c5zyvCrhytrvkbY7DSTzCkhXjeqMF1
+	E6twKX0llo5j24A8VnI8XEotmx3VUqIksRleE0RW6kF8do03ClXbWIcjJE6fueZX+TDxxkC9e1c
+	SJQCs3PWnUgRGsrgNqNwT5YXyAzyn/tIiADogqvDbClrrogcPDPl5LdaR4JTGRpWU47FoOM/vDE
+	/FgQUcZE0gwVC81qLSnH/RpSTmHw+9oROeiM4iYqcqFgoGHNwAYNjqyjITb79u7bfMBTtKaD8wu
+	BpMjPdxlyJ02TK/nT5SaH9S01s/lZbKLlvpd3fcOO32o0VLLh1mtMts+EsITsRxNqGscPunOOMW
+	+QTm1uZWBY5xCrqoEYmUGQGFOULQ+a0R6cd1rHgshzgEMqMl3c2ZRx6IeTowc/mQLn8WJqnwIQZ
+	Oudx7iMrLk0MWA1FOsqdt/hp3sbiXCwRPAuyIbx+p6T/bdZ1Axa42Aqe18DChAyMlf7nGwtPq0/
+	2+kgeMcrTSQVA4PRty3KTHp9ROXyZx2+3HjURj2BX4JbL1kZsJ6fEmzuyZc0HOdAhSW6KToXbB3
+	OAiCIjpK3z9GdeaaJskxWPBE4Q==
+X-Received: by 2002:a05:600c:4e02:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bb88811c82mr640811685e9.12.1796047827717;
+        Mon, 30 Nov 2026 06:10:27 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm64856455f8f.42.2026.11.30.06.10.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 06:10:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,100 +86,111 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 15:10:22 +0100
+Message-Id: <DN8LTF94TLFK.1NGER7L964334@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
+ <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, "Lauri
+ Gates" <lauri.gates@gmail.com>, "Christoph Hellwig" <hch@infradead.org>,
+ "Dave Chinner" <dgc@kernel.org>, <linux-btrfs@vger.kernel.org>,
+ <linux-xfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <ntfs@lists.linux.dev>,
+ <linux-nfs@vger.kernel.org>, <linux-api@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v3 5/5] docs: add fileattr API documentation
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Andrey Albershteyn" <aalbersh@redhat.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+ <20261129024233.2361718-6-koray.fra@gmail.com>
+ <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+In-Reply-To: <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 
-On Fri, Nov 27, 2026 at 09:12:30PM +0100, Vlastimil Babka (SUSE) wrote:
-> A __GFP_NOFAIL slab allocation in a low memory situation may end up
-> refilling a whole sheaf from slabs (possibly newly allocated), passing
-> the __GFP_NOFAIL to all underlying allocations. This can make the low
-> memory condition worse and it's unnecessary, given there's a fallback.
-> 
-> Given how we use __GFP_MEMALLOC for the refill, there are also some
+--40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-s/__GFP_MEMALLOC/__GFP_NOMEMALLOC/
+On Mon Nov 30, 2026 at 2:33 PM CET, Andrey Albershteyn wrote:
+> On 2026-11-29 03:42:33, koraynilay wrote:
+>> Add documentation for the fileattr API.
+>>=20
+>> Signed-off-by: koraynilay <koray.fra@gmail.com>
+>> ---
+>>  Documentation/filesystems/fileattr.rst | 530 +++++++++++++++++++++++++
+>>  Documentation/filesystems/index.rst    |   1 +
+>>  Documentation/filesystems/vfs.rst      |  19 +-
+>>  include/uapi/linux/fs.h                |  28 +-
+>>  4 files changed, 568 insertions(+), 10 deletions(-)
+>>  create mode 100644 Documentation/filesystems/fileattr.rst
+>>=20
+>> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/file=
+systems/fileattr.rst
+>> new file mode 100644
+>> index 000000000000..9e3515dc4517
+>> --- /dev/null
+>> +++ b/Documentation/filesystems/fileattr.rst
+>> @@ -0,0 +1,530 @@
+>> +.. SPDX-License-Identifier: GPL-2.0
+>> +
+>> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>> +Fileattr API
+>> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>> +
+>> +Overview
+>> +=3D=3D=3D=3D=3D=3D=3D=3D
+>> +
+>> +The fileattr API provides a modern way (instead of the older
+>> +``FS_IOC_[GS]ETFLAGS`` and ``FS_IOC_FS[GS]ETXATTR`` ioctls) to query an=
+d modify inode
+>> +flags (like immutable and append-only).
+>
+> Note, there're man-pages for file_getattr()/file_setattr() merged
+> for a next release [1] and [2]. The `struct file_attr` man page is
+> already merged in 6.20 [3].
 
-> undesirable corner cases, as reported by Chris Mason. If the allocation
-> happens in a PF_MEMALLOC task (which it should not in the first place,
-> but there's no guarantee), the following can occur:
-> 
->     refill_sheaf(gfp | __GFP_NOMEMALLOC)
->       __alloc_pages_slowpath()
-> 	WARN_ON_ONCE(nofail && PF_MEMALLOC)
->         retry:
->         reserve_flags = 0           /* __GFP_NOMEMALLOC */
->         goto nopage                 /* PF_MEMALLOC */
->         goto retry                  /* __GFP_NOFAIL */
-> 
-> The allocation will loop without reclaim and no access to memory
-> reserves.
-> 
-> Additionally the slab page may be marked pfmemalloc, which the sheaf
-> refill does not expect and handle:
-> 
->     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
->       new_slab()
->         __alloc_pages_may_oom()
->           if (gfp_mask & __GFP_NOFAIL)
->             ALLOC_NO_WATERMARKS   the slab is then pfmemalloc
->       alloc_from_new_slab()       its objects go into the sheaf
-> 
-> Improve or prevent all of the above by dropping __GFP_NOFAIL for the
-> sheaf refill. Also perform all adjustments before potentially calling
-> alloc_empty_sheaf(). While that one already clears __GFP_NOFAIL, it
-> should also get the __GFP_NOMEMALLOC | __GFP_NOWARN flags, since a
-> fallback exists.
-> 
-> One consequence is that the WARN_ON_ONCE(nofail && PF_MEMALLOC) in the
-> page allocator will now only be reachable from the fallback and thus in
-> case such a caller is introduced, might lurk undetected for a while. If
-> people think it's an issue, we can duplicate the warning here as well.
-> 
-> Reported-by: Chris Mason <mason@kernel.org>
-> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
+Ah yes thanks, I was indeed modifying those files to add the masks.
+(But I'll probably finish those after having the actual code and doc
+finished)
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+> I think it worth referencing these and maybe focus this doc more on
+> internals?
 
->  mm/slub.c | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 145a32c334cb..5fd148f11efd 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4807,13 +4807,20 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  	if (!allow_spin)
->  		return NULL;
->  
-> +	/*
-> +	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
-> +	 * succeed, nor to warn on failure. Leave that to the fallback.
-> +	 */
-> +	gfp &= ~__GFP_NOFAIL;
-> +	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
-> +
->  	if (!empty) {
->  		empty = alloc_empty_sheaf(s, gfp, alloc_flags);
->  		if (!empty)
->  			return NULL;
->  	}
->  
-> -	if (refill_sheaf(s, empty, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
-> +	if (refill_sheaf(s, empty, gfp)) {
->  		/*
->  		 * we must be very low on memory so don't bother
->  		 * with the barn
-> 
-> -- 
-> 2.56.1
-> 
+Yes, I'll update the doc to reference these.
+Should I keep the doc with only stuff that isn't/won't be in the
+manpages or have *some* things duplicated?
 
--- 
-Cheers,
-Harry / Hyeonggon
+Thanks,
+koraynilay
+
+> 1: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=
+=3Df73700438c6cdbe80a28619dbc3f41708e339247
+> 2: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=
+=3De5a0a8c70331002298f070920e18ee0ffbcdad32
+> 3: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/commit/?id=
+=3D8afa46e2ada9331c44d91026f1214b8ad4c1cfaf
+
+--40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw2DzgAKCRDmj22qf5IG
+XPkKAQCcjdasfVEIB4YKnWlcoM315VQODERaJHEjPQkkB8ZEnQD/XtOjeyiq/+XB
+6HfbsLKfJybMfcGcOb0wAQEWdqTx+QE=
+=98qi
+-----END PGP SIGNATURE-----
+
+--40e550140d2796a40bf64b7eaf0271d142da0b3f91106c73716195513c34--
