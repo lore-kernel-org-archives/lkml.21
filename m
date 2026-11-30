@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035951;
-	b=SeB7ZD0U0hU9d745sU0mfT9V8KRG3qsXT9oF25V1aBJ7imWDPTh8u+g9Qt/edxpQA4af
-	 a9bOGNnwcgDSCbm+zv8ztWuroNxNA2VyFonQSmqAuwufCJlp4wk/gyk5YYHGTL88JINgm
-	 9pEkseITnH70aKqRhJ3zB/04FKMBXtI+w8ZYyLPBw8Xz/aiT/W5gtVBN1kg1HRuzL4Tx6
-	 ph2fUH1O7iR7sHPcfYXEyT+Y7f2otSLkRqj0TC8AEV/pEmePCxT28Gd0Jf6kt5vD+L2O3
-	 yO1euaN6guJEKlcYIrO4GkWRtXWcVeHHgh5L6JKj0SPWgJ5d+sN/Li3b4n6BBajWWRQ==
+	t=1796035959;
+	b=VwmVC01Hgm/hs8BmrX7KgpwvI+TLP/IuHMxthfni42zdIT71/BwdRLOyerkOPjrM+7S1
+	 EQxxmG1K1q+guhcdfw+5EMh3lXytI3U8275JH8cxKorXhDqSMq72iESAQTTneVGNs0sCD
+	 Il61KBJQduFD+/9K8ui5dK0FObQ7MUpPmP2WtoBfahWmbyL0HnszLtDYNDxeK5IX0JQif
+	 uZOTr3LJdq7ssl6UFta0QGPMC/TDRP+TfX4t7YYK2fjhiw4w06IDq7vmiiTlFvdje7w0U
+	 8+W8t+VakBiHwP/3+viS2aaRB90HABSpLfCR2tctbaeCyCta/JQBH7aAD+00K1BF1iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035951;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ligrsKgNxg+W2ErTF6AI6YTjtI+CRwBWWo0C8ucXxi0=;
-	b=4tpunm57wnYH5ak0agtAmEHeIc+3MIo0U8sxsMXfrhvSIxCwlCUjpaqjjiMC3CwW7M0P
-	 eMlqW/vDOaz6WbbQEu9TAVJPWMmTwBKcrq7Mqaj+2n5R1GD0aAZbRZkJpRvqU2w0+u31V
-	 81SyVKOsQdi5/k2ALvGTfzT7wQBz0SmI7r2dUz3Ctxa16NYTvqKNiCkPQHMd9rjStPvsd
-	 1g+mD74mh/pBKNi/r7YaX4KYyuIgAI8NqU1AUCqxxTke/ZfE4q4DR69j/rnTGCSJa7M8V
-	 07VqpkMIb84DEB9c5H0Bgdte4jZL8gYdFrdMBAdt9q7s2xVA7uVtjW1l18D9xn+sHwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035959;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6QQ0DZYuIRw6EZBxd2mk/d5igN6l4XKLz7TJAL7X4f4=;
+	b=tMX5GP3GObeB0caWJyR5ki7ZInaaEQ/W52LspESXsi0DG9xlgtIX6Ek54o+OE+0APCzH
+	 W9ZBsLmEs41tufkIKvO1oiDplnpKV48lzN82J4WdDlVmw+oe4nI9HNqGySjNkSnEWqDvK
+	 qEF5o/SnZfeLqXKFmGlohbk4x7LV197M31WjsfMNGzF8Pwhj3k1E4OgNGzrsKbhZxPrLV
+	 dV9ugtdmLzU8NWLn6eicIf3UxHMTSzRgKLPWC77Sejc1MVyd2q9Bkruyw4nD0CjK42EW+
+	 hRvQ5mKpVI9RmVqqrh+JyiVS8I6my+89epXiQJ1wtey/NcMIVJ8setOrxEyO4iTlVJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsCKm3LW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hsMv1Mel;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 775CD606A31C;
-	Mon, 30 Nov 2026 10:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B98606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B98606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsCKm3LW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9990E1F00897;
-	Mon, 30 Nov 2026 10:52:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035951;
-	bh=ligrsKgNxg+W2ErTF6AI6YTjtI+CRwBWWo0C8ucXxi0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DsCKm3LWVGfggVLIhjeAeYEU5xO3XpVWprtMUC92k48KzbNn+r3N5aglEjrwGT839
-	 sB7U6tBKrMixIkpmXODFGLeDIhlua8VPB0mLqoaXtNH3Kt4SQkI7KcdDW68QZkww3p
-	 Yy4htCnxBogjBqzPMcFn2ROTHfRWtzP+INTVc128R5ZkkDlLB19u/jxvbnq8PNULEo
-	 pGsNqfALxHxinQdCeNA8tGtjv5Bqj0x1LXwbWoMvTT9YVICtu/xMm9yoiVpjd1mCMV
-	 2/X7xtvxIEAgAC51+KH4UZRvWoPXzit/DEG0zXLBmsxatwK1IQR0cQvXyIMOxW/uCp
-	 8juNC758f0g0Q==
-Date: Mon, 30 Nov 2026 11:52:28 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Changhuang Liang <changhuang.liang@starfivetech.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, Hal Feng <hal.feng@starfivetech.com>
-Subject: Re: [PATCH v1 1/2] dt-bindings: pwm: opencores: Add
- starfive,jhb100-pwm
-Message-ID: <aw1VPSldR06tJRZL@monoceros>
-References: <20261019110855.52420-1-changhuang.liang@starfivetech.com>
- <20261019110855.52420-2-changhuang.liang@starfivetech.com>
- <aw1RZa1FClc26M3j@monoceros>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hsMv1Mel
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so44552125e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:52:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796035957; x=1796640757; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6QQ0DZYuIRw6EZBxd2mk/d5igN6l4XKLz7TJAL7X4f4=;
+        b=hsMv1Mel2h25iZAriRhV+y06CVQF77qA84zKuKGTJ20964WJ4gkyR0sEytlDEB70nE
+         zxG9FzB79NStwswDTiBviOq+oIBCbP/qzAucA69yGUpIx8TpZjRgt6Gl1Vd4ovL+qHTR
+         J805rc6Uy582JZYDRXB8FWEUVNvZ3R8Pl303ZFNNJFvsvo6e28J1yYmqAUZeKMm3LQ62
+         EkbGfSPaZ7p/NLb2FT3g8zhthqOdJxxYdYR/99yNPj8Kw5KDWM+cFU3maK1Y32g3VIVJ
+         cXcQX8QnK0/vXWmQLSHi3eWMnCfCuNp4Pl8kIX5AFbkwhlhoRPUW54KO4lUOr3RDzJmp
+         tS3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796035957; x=1796640757;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6QQ0DZYuIRw6EZBxd2mk/d5igN6l4XKLz7TJAL7X4f4=;
+        b=LpUA7xVNECAeIAURZTEsfdmc1YJPZ1P4wxQDc6CA/fa19Sfc3n30wV7xzUSIQxLFj4
+         opeq69HuNjIsv6mwF5VOTmPDr2ooAM58LbHClXq24+Gmr4/bXT4ok1B9m45Wsa8DTyGe
+         3AYwh3oImcqu2PS96Nq1Ad0CAFnyr9abOKSAxrfePqhwzOtWsgycSxAu9HGR7nmqR0ad
+         OAKGqOlEwa92nMJps4f7S4BDKrZ7UoCvcRbUNgnPMWwOaaLeSs99BZpmTpuKUELqDEgH
+         xGd4biweT/2ekBoy5F29NUh6A/uXWmWiQNN0yPKqGfLTI3zhj5/9XDoFEDfnMna9imtJ
+         vydA==
+X-Forwarded-Encrypted: i=1; AL+hErEj97Vw56t0YNnR9ymaDHmFcsZRnJrhVHCPhkrY43BfS6K8wSVVOuQcK1e27z4Z7AoRdQy3hsalkLh5dFc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8a1nI3D1sEXoh2DzUGsYe1i1l2C8BXnctZvi1o+7CpBvsdJCfy
+	LBRpK/MDhssvWuRspPcCbg5602EpViyfBZ7jd/HJVe3gkXEnpKWxxxtq
+X-Gm-Gg: AZFdTZf2EZgeC2Jplmb0As6BRsY1j6Vb+onSDR2NTgCvQJwk9HAGNkEADIt3Jj7pVCA
+	pBQB7WRYaTMwX6G9SNh+zId6JHTVmfh/Sr+koOfrmZlyVjvnB76QHiek6aXiCgh9K7Ns4+QWnQR
+	l4W7KXMccPwtJ2I+rJiqU+gdQ8/zTM033YNS7oOlD/GxIsXRcXLiBY15CjWeOr6U++4kAaKmHNZ
+	6T4jDykbpEqSbj3ste/QGRM/LXWgENLh+MLFcOkPYXfPEAmQKx8CDtafBNNdOIrjxP75WcG/XqJ
+	Y+89nkX4zJlaGU0XEp4hHLy0gG4Jdx8L/2WJX57eRcJ4vNVaVJ43yKqgGAl6kvDuOccXk6TVNbs
+	CQ7iNc5S8WKlBTfI+hRlGSkXqv636vW8oT4IRLw6jXSchWED7rROO06QX1FxllBxwc4TZ0Nb0VJ
+	r7UoWA94u34ISMlXsqT85SW5EaDfJ6XaHABqWY6wSH5C2SKvOZYLcjbOvGyF+9+zpmQj4MlekGf
+	OPw5s/pOwsJc1/U3HGxF+Zg1cNo3MByrEs1EH0VmiwCO1KOjNum2SY5PK9VIDzkY51dwDz+IOdQ
+	kxyukezaigHBlWDioWLJfUBZl1M0PlV+Srqguxy1SxDq1xuVhkDsZt2haOSZG1cDQQ==
+X-Received: by 2002:a05:600c:3555:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bb8881da76mr662871115e9.34.1796035957243;
+        Mon, 30 Nov 2026 02:52:37 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm487627885e9.7.2026.11.30.02.52.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:52:36 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:52:35 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: kyle.switch@motor-comm.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ mmyangfl@gmail.com, horms@kernel.org, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, sijia.huang@gl-inet.com
+Subject: Re: [PATCH net-next v17 3/5] net: dsa: motorcomm: use fixed-width
+ GENMASK_U*() helpers
+Message-ID: <20261130105235.1a1b4b4d@pumpkin>
+In-Reply-To: <20261110232652.2437155-1-kuba@kernel.org>
+References: <20261105031442.4164960-4-kyle.switch@motor-comm.com>
+	<20261110232652.2437155-1-kuba@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,77 +104,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cdxf4ccjz3hmum4y"
-Content-Disposition: inline
-In-Reply-To: <aw1RZa1FClc26M3j@monoceros>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Tue, 10 Nov 2026 15:26:52 -0800
+Jakub Kicinski <kuba@kernel.org> wrote:
 
---cdxf4ccjz3hmum4y
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 1/2] dt-bindings: pwm: opencores: Add
- starfive,jhb100-pwm
-MIME-Version: 1.0
+> This is an AI-generated review of your patch. The human sending this
+> email has considered the AI review valid, or at least plausible.
+> ---
+> net: dsa: motorcomm: use fixed-width GENMASK_U*() helpers
+> 
+> This patch replaces two GENMASK() uses in the motorcomm DSA driver with
+> GENMASK_U32(). One is in yt921x_chip_setup_dsa() in chip.c and the other
+> is in yt921x_mbus_int_init() in mdio_bus.c. It is described as a type
+> cleanup with no functional change.
+> 
+> > Some masks assigned to u16 and u32 fields are defined with
+> > GENMASK(),which is an unsigned long constant and wider than
+> > the field type on 64-bit builds. Convert the YT921X_MBUS_CTRL_*
+> > masks used by mdio_bus.c to fixed-width helpers.
+> >
+> > This is a type cleanup only, with no functional change. Other
+> > GENMASK() uses in the driver are intentionally left untouched.  
+> 
+> [Severity: Medium]
+> Does this description match the diff? The patch doesn't seem to touch
+> the YT921X_MBUS_CTRL_* masks at all. After this patch they are still
+> plain GENMASK() in drivers/net/dsa/motorcomm/mdio_bus.h:
+> 
+> #define  YT921X_MBUS_CTRL_PORT_M		GENMASK(25, 21)
+> #define  YT921X_MBUS_CTRL_REG_M			GENMASK(20, 16)
+> #define  YT921X_MBUS_CTRL_TYPE_M		GENMASK(11, 8)  /* wild guess */
+> #define  YT921X_MBUS_CTRL_OP_M			GENMASK(3, 2)  /* wild guess */
+> 
+> They still feed the u32 mask variables in yt921x_intif_read(),
+> yt921x_intif_write(), yt921x_extif_read() and yt921x_extif_write(),
+> for example:
+> 
+> 	mask = YT921X_MBUS_CTRL_PORT_M | YT921X_MBUS_CTRL_REG_M |
+> 	       YT921X_MBUS_CTRL_OP_M;
+> 
+> No later patch in the series converts them either.
+> 
+> The two lines the patch does change are not MBUS_CTRL masks. In
+> yt921x_chip_setup_dsa(), the mask written to YT921X_FILTER_UNK_UCAST
+> and YT921X_FILTER_UNK_MCAST is changed:
+> 
+> 	ctrl = GENMASK_U32(10, 0);
+> 
+> That seems to contradict "Other GENMASK() uses in the driver are
+> intentionally left untouched".
+> 
+> The other change is the phy_mask calculation in yt921x_mbus_int_init():
+> 
+> 	mbus->phy_mask = ~GENMASK_U32(max_ports - 1, 0);
+> 
+> Also, the message refers to "masks assigned to u16 and u32 fields",
+> but none of the changed lines involve a u16 field.
 
-On Mon, Nov 30, 2026 at 11:42:42AM +0100, Uwe Kleine-K=F6nig wrote:
-> On Mon, Oct 19, 2026 at 04:08:54AM -0700, Changhuang Liang wrote:
-> > Add a new compatible string "starfive,jhb100-pwm" for the PWM
-> > controller found on the StarFive JHB100 SoC.
-> >=20
-> > The StarFive JHB100 PWM is based on the OpenCores PWM v1 controller
-> > but with a modification: the polarity has been changed from inverted
-> > to normal. The generic opencores,pwm-v1 hardware only supports
-> > inverted polarity, so the JHB100 variant cannot reuse the
-> > "opencores,pwm-v1" fallback and must be described with a standalone
-> > compatible string.
-> >=20
-> > Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
-> > ---
-> >  .../devicetree/bindings/pwm/opencores,pwm.yaml       | 12 +++++++-----
-> >  1 file changed, 7 insertions(+), 5 deletions(-)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml b=
-/Documentation/devicetree/bindings/pwm/opencores,pwm.yaml
-> > index b15468f97b59..a7798310d350 100644
->=20
-> I tried to `git am` this patch series, but it fails to apply and git
-> wails:
->=20
-> 	error: sha1 information is lacking or useless (Documentation/devicetree/=
-bindings/pwm/opencores,pwm.yaml).
->=20
-> Indeed I don't have b15468f97b59 in my linux.git.
->=20
-> Please use a known tree as base for your changes and ideally use the
-> --base option for format-patch to document that.
+The u16 variants are also pretty dubious.
+The result is always promoted to 'signed int' when used; which can
+have unforeseen consequences, eg ~(GENMASK_U16(15, 15) << 16).
 
-Ah, I missed
+David
 
-	This series depends on series:
-	https://lore.kernel.org/all/20261014110429.52762-1-hal.feng@starfivetech.c=
-om/
+> 
+> Both changed lines give the same values as before, so runtime behaviour
+> does not change. Only the description is off.
+> 
+> Could the message be reworded to describe the FILTER_UNK and phy_mask
+> changes, with the "left untouched" sentence dropped? The other option
+> is to convert the YT921X_MBUS_CTRL_* masks in mdio_bus.h as the
+> message says.
+> 
 
-in the cover letter. So that's fine (though using --base would still be
-awesome).
-
-Best regards
-Uwe
-
---cdxf4ccjz3hmum4y
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNVWoACgkQj4D7WH0S
-/k6InwgAqht1LODEa81teQ9QsTPe9skN+25RFaGmc52+MgnT2wWxNwiyIrYgsOYp
-DghWYbrJ5ijOJVPOQ70MTQTVscnNeprB3hSSZ8GnquMiyzzS0qgoI6ckpmGgEy0c
-f5ny1NqZIJkgxh7M7aBjOsSpZOvB1ScVqK2Lx7PJcnFsL3tDVHltTV/SoUSOzIZ4
-ylujwXStEu74GgXjzKAbXglfTraivhf9/XwQ2e+F7S0f/QIkcbrPYU2G8Fu4TIQ4
-MIvBmdISREmiUrsavs4k1KuHGYNPyJ3tfjNwG+wy9VA+sopT3s397durU5jyX56G
-ZEYgWz2GNdfwII9FQKOuStfNPJNa8g==
-=2x62
------END PGP SIGNATURE-----
-
---cdxf4ccjz3hmum4y--
