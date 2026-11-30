@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796067097;
-	b=vB2GH0cJakhidt7IuttZ1xc/VKrLqvrbekZjFUMjT6b50KbjksPjrc97yhyvp/LQzUwo
-	 OikgqpwhY+CnbbygVtJz3QeprH5YLXooLco4mApjjVTHou0EbV+RucTF5YjX5QRqg/WbM
-	 9BJB3mhJkAlQeggHXIasK4tUqhRsS6E6NKINWENHIBnaWcmT2cxPZSWVDQgrBKDobvGAF
-	 rEx5UUlkyeazNrEncEUYVOyUlrHSVm5z3nuz1oLRsQVoUIspyg4fHWwjHZgxeEnnYoud/
-	 JGDxr8ZXy8qMDFfxwLFrG60ZYXdCI8UXnCk9ctokZCwgZa13L0RsLU7dsVru/JRMXkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067097;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067173;
+	b=iQe84zbh/rl3jUOM1zTedEztd4gX0EQJlIRgbFsJr3TlImygK9lNrZzFsa551ymtcjmG
+	 cEWWD3hVLDx9d16Th6yZO17ZAkMUBTzR3UqCn8PCxAeMPrFt8sz8WkHZRHQc8gpakKlgl
+	 b+I10L78Lc3nbAdrNECKYVrS9kEi5U+L26Km7qg7NMHv2yVvVPqbCOFEgelZcNgWKw4vb
+	 DXEHNa6yc/cJSJYrbJSjXcTKzU3aYrw+GrYfLlbc887dXxehE6ngB6DLIeNfGV+NjRo6J
+	 lcS15q74xa0DFMonHEVOp5wm5QEu8Oxo17s78VUfWcTWECIjw2+Hrdwb1OZm8tfS9Ow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-	b=p91GzRrYTar/+vBq7o+kkGUcwQN6t2ongEYzJ2Ad4AMQ26ifjei1Jo3uX4HTuR3NhP1d
-	 KZHDpdpRV822hDFOaATThMWOODzVyMyvJT/dMBWkexyBc3lgQV5RLI5jb7ViogK+u5Dso
-	 +qCJrxWeDnBo5BBq7cDmYfkrhFTv8i/dOfdG+auWHCvUhe6KtG+ZRwGGb6w+UiAO8Wdim
-	 9l6ojXMtE204NaLqGmDFVD2zKrx1l0W8v4Av1XO5X1W6F5A7ZUTV0H/Gjr3exAzLbXyWR
-	 sUoZU3Ho4+3QWCof+6vOiUFkDWYOgrjyk5qp6RV5RT8IrRgnSdc//IBoe3hH+VDcYDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=bIkf2a1YClCjVcNrv0nJWlD1UQVq2Lnt/JFCet4xaj0=;
+	b=gk3U+dcdQZe76cec+KX4KFXeLsVHeb/7z8Gfdn3ot7WFOsbYeZ2r9FXTw/BtGSDpfJza
+	 GReKOx6ZcJ0JYCNj2sEbruqPtlmPOxXkpqliHe2Z7KiZIqSbCmn/Anghh5nLZDok1YGOX
+	 8rhPrHMRAsHS+BU33r2RZQ8eHGUEJAHUVIkSDrZ1zlfwgXS+kdnss2tKH14/yj6IQQjHT
+	 1JaPQrYql5aB4vnyK3grH9nhma5oNL07FEpkrwNeVDH/A2kwj7aQJD42dVsPXhuSv7KYG
+	 B+Zk39p0qfsX1deglsCaGiCSj19O1aTdQkD3XjZDaji5YVm9nlWjE3fDHbh3ySVftHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OGxlrLI4;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B6C606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:31:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B6C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08724606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08724606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso12919282d50.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:31:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796067096; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lZRLRijXH00sOWnBxnfGh5/WYMfy0q9EJ0sazqDrKFOE9N6olw7TxR/WuNCZBENZUF
-         fOqytvr2lx6tKuvuoApjTBGyBTHR5ddcQoJBCRhvaZ3HR+gWzQ5D3BDRnXKfiQ5r6eOR
-         Mm4ejXruEp6TcyVtJwA1hsqnLSJIU++vB0JTxBsYdXOvvC4H/7ajv5fNHCAL6iEmJmme
-         Vc7JBAWsJ8X7tvXl7bkZZ8f+U0fXTNYBUhP366RtxnOPlDtAh+1tEDz2kXWMoRWDfEXy
-         aOxtExwoDoZoVFpuBtzNqXptqmmi3GkwvK974qUGtCmvBpNYbATr9GI6GkKjV0BSz8s+
-         xx1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-        fh=olxlFqKqPX+YEtHhvjmS5/r9yc7YIp2mOPIj/2jat0w=;
-        b=nadEArgze8BKPsMIBC83OXyCdK4Ipijg2D/ikcenBhh69yfEWIp5cwZZKAC1LX4bdZ
-         u7NyqHlt/uorg2zwgjljOK4JpLmm+1Jt8lWiHwl2G83IKdDYNqqjORp+ZgO2KJvFWieW
-         +UBArVGxXY5j6ggquLxsEQ6Y4aOPMENGkEEpL1XuY2zDnkXLLCi+x4FrNiOtBFTAni9H
-         ZGDa+Uqh/ortuP0xNg9eKZrAlwcbiWeLQ52e2s4Ydne2k3tk+CKzOPHoxkho4RHOZwUE
-         FCXePoN8UIVsyFGTbwLK9z0tpjwG/G2ta4R6dakSJ2oxzUexo4godupIK5kXMHSWgtYP
-         XJ9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OGxlrLI4
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386ad819860so5231455eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796067096; x=1796671896; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796067172; x=1796671972; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-        b=PEuEelGyXhdRAar8PDfzmPiPpttUiLyIHdESDupTaUaL5FSCegYgYm2BXuecJnMctm
-         19aIV3rP4VzftmgFgClKDsH4WZUzlmNdQgdj4xR8ehwuNNAhdIoEBES162etW3e8+N8f
-         X75z/JYcBT6QlRW+LcSjPkKatHc+u8TYj7dqjZ9A/1llGxLN/9jzDbxb2ttnvIpDQxc3
-         DyAnJKlxFjB4tk+NtX+j8ayDn+nSSjLA1SDTRfcUA0Pqz8NdjKrvBxKeCtsp4S0YXcKF
-         D4q3rkRrj8mLH2ph3PSjS++d0ANH8jzgBRxF5+Tj5uNGlMZUiXOBHxHxRI7yR9MfunPG
-         KRMQ==
+        bh=bIkf2a1YClCjVcNrv0nJWlD1UQVq2Lnt/JFCet4xaj0=;
+        b=OGxlrLI4sHyXtKCzxrd0TRSFvYZJWLnan2MGsbmtYgiWzNarOu9g0fWGvtkZlylJFb
+         175IaHzkoJ6lAg3qp3KAUuR/e+awu6vw8KaxC5nDhLnakKZY8x8C19ubDm29h2rramKi
+         KFtzVIUOMHvOZh5lASisbi24NPXPyAhHc6hR/NmqWM0C6PdaupNlWjM3xxo+x3Y12+hb
+         bPgKZ/Gj7I5eFsbTndMBTQg2GcafYPmRBPQd+g5Bu/z5res66V/lGsb5SEWVPQpny7ZF
+         Qb/H10sv9Ryjh/aEr1v1M8YRibkhxpb3k8zV9u+M2zIqK8XUCUZdYPbPHlQye32FR5GZ
+         tgnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796067096; x=1796671896;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
-        b=1K4gFsb1HsRN6AJ4/DxKsMCTWh8tOo72g8G1ND1/SMUR8KkZQntem8EkqVvdg19HNz
-         btVcSAq1mbOUb0ZGrrx0tup8oslUwqk9K4o0tKy5jS3SIHGnykeaFowG9DyaHSnCJOGU
-         spcwnSC5ay8x5QYkKSaXmanOJwtWX1ysrdSqcrRXvJOEtYU6y49XJN4XErYgArYdJ0QG
-         CGEEyYKilWKS9AzgYoSaJ3X3lrRg7f8o0qNBkeEeuXs3AtUi/licCuvnpyMqxZ6VrF1Y
-         7ZRMc4oolPaUI1rAMGhsDlNuID3/5qSlhIU8NFP3vfXKluTeqPnj1hXhgpa1SYLBdRAB
-         j3rA==
-X-Forwarded-Encrypted: i=1; AL+hErF1dhyUi/OI2g4xHZa3BDiFIN0w7pPhof7iR5ODmdfH0VU4PxR0+vs5Sogfve/Qndwx8GlxG+eE2EUDxvw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1yDNHvnwTpVGPx0xzEz+I4m9TOxvZKR9QE6hAm1rHg/kppoR0
-	YZ+sgVc5xxLg8z07sksHkoRLrYDfOP2q+Xsn66VWwR2wyxEVk3XYHR7mcGLdp8oNtXQ/Cdjghd2
-	/Gve7w3OduJ5hhpxOOcSA8/uxEoBKuuOFGcBZTA5R
-X-Gm-Gg: AZFdTZeCjT11R6Y4V2yisf3+QPc/LELbinF3dXRZtrcAp0lL0Syc/IGxSP6uq//jVe7
-	GAqc7WWNV6QLhxkZqBuMKc1QsOPobno8NFKrk4VrhGS4D/NevoC1ul1zdqBnRuzab9Qz11dHlfl
-	rCjMSsT56EzlALa/hrFS6ODHwZpy0EQ8bqjBdIzHLraDS4/ltOkSrKng0xkDmsPeMIAOU9MM9XK
-	5tGHUlsp2Jf0fki0FUnK0UPiW2J2NMmaCU+A99IEkSTq0zWW1Yt6H4eLb3+rSi2ObklVmxwtr2Q
-	x6cbpZ6heyA+r1MUiaOtbH1dbYLI0XXLgZGsXAr6QJ1B97n/3ozdDJKW4PadGNf30hH2FNuOplT
-	YCk2pr+LnOGcP8pSNfJpMGI7XtekCbhlpjlKO
-X-Received: by 2002:a05:690e:1444:b0:67d:b8a9:2575 with SMTP id
- 956f58d0204a3-67df43f279cmr12117246d50.30.1796067096469; Mon, 30 Nov 2026
- 11:31:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796067172; x=1796671972;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bIkf2a1YClCjVcNrv0nJWlD1UQVq2Lnt/JFCet4xaj0=;
+        b=ybDlK2yB8kk5c2Ow1gb2MBeNwCQX8Uy7iP2W8WtN3oFmSLjUJ+KNXXZgdMrxeabjY4
+         Kx0HsQnDq0ktXnSUDCwe/iPqQHjqU38LKByRH1JbEFEJLD3l6SwBAF9NJ8UlYaYBs0OQ
+         6U2GzmP04b8gGMwa1Rp7MMW76vxrHfS1Y5FVXZYSTfRDOoJ1ahaXJvuvWS3utj416ESU
+         PzQ9k2A7bZUVIXB596e+TpiDcz2AUXTGkl1Ix7oSRrR0xv1I8EBJcVp0LgTTEG2dr15Z
+         llOymYy7dAFkbt9C5FfHsVUKer0U1dKAQnkBeVkHLwOx02PuzoZXmqOnmWZgvwBAYbt/
+         E8Ag==
+X-Forwarded-Encrypted: i=1; AL+hErH+A+syZZ6LvQ75Oi6FFkTySPCAvnWpxL0g8x6q0t3/miN7SKizsCMJAeEb33xAMNihjgDo3itiHt1uiNw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8s6aa+thPqitPCf7SwDNxa2EjWHfJyNhyIg/SXHBaQJqMb/Raj
+	FTkIzmx/i2I0fhLiKoAC5iKhec/5vEe9pSnwjrY0FM4hYQwuXn0eCJ6oqjekwktTHAoCUaYYkPx
+	LVX+/fJrruw==
+X-Received: from dybou2.prod.google.com ([2002:a05:7300:e5c2:b0:384:c70c:3c65])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:269e:b0:376:5b99:a816
+ with SMTP id 5a478bee46e88-3856c2c3fb4mr33170224eec.3.1796067171665; Mon, 30
+ Nov 2026 11:32:51 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:32:48 -0800
+In-Reply-To: <B9100586-CCA8-4A7B-B72C-40566CD32DB5@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,106 +78,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Mon, 30 Nov 2026 11:31:23 -0800
-X-Gm-Features: Aa3M54rj6RGojO49SgiXSP_2-zkb2g5ubFsZHJUbtaW9Pa2HF2zEsbJU30zucG0
-Message-ID: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
-Subject: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Christian Brauner <brauner@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com
-Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Mime-Version: 1.0
+References: <20261116074414.3174737-1-irogers@google.com> <20261116074414.3174737-4-irogers@google.com>
+ <6F41ABBE-16A3-4B1F-96C0-D6369D5A5A55@linux.ibm.com> <CAP-5=fU-tWJM7brF=YJGfX0fbdivH-oFDo0s=PCt-UcQcqEEfA@mail.gmail.com>
+ <awdaOldoL7p1Y_Sz@google.com> <B9100586-CCA8-4A7B-B72C-40566CD32DB5@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130193248.3573249-1-irogers@google.com>
+Subject: Re: [PATCH v3 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to UAPI
+From: Ian Rogers <irogers@google.com>
+To: Athira Rajeev <atrajeev@linux.ibm.com>, Namhyung Kim <namhyung@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>, 
+	"Steinar H . Gunderson" <sesse@google.com>, Stephen Brennan <stephen.s.brennan@oracle.com>, 
+	Thomas Falcon <thomas.falcon@intel.com>, linux-perf-users@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 5:39=E2=80=AFAM Christian Brauner <brauner@kernel.o=
-rg> wrote:
->
-> But I really really want to merge CLONE_NO_NNP. But please call it
-> CLONE_CLEAR_NNP from the other thread. I merged CLONE_NNP for v7.1 and
-> it sets no_new_privs on the child, so CLONE_NO_NNP right next to it is
-> going to be confusing.
+On Thu, Nov 26, 2026 at 02:06:57PM +0530, Athira Rajeev wrote:
+> Thanks Ian, Namhyung, that clears up the non-resolved cases. One follow-up on the callchain form:
+> 
+> Where does the build-ID table live: per sample, or per event?
+> 
+>     * If it is per sample, the same binary appearing in many samples gets a table entry in each one.
+> Is that duplication acceptable, and is it how the format is meant to work?
+> 
+>     * If it is per event, so that common addresses and binaries across samples share one table,
+> how does a reader find the table for a given sample? Does the 8-bit index mean at most 255 distinct build-IDs per event?  What happens when the table exceeds 255 entries, or when a file offset needs more than 56 bits?
+> Do those entries fall back to the unresolved form (raw IP, 0x00 top byte), or does the event fail?
 
-I agree on the name.
+In v3/v4 the build-ID table is per sample (or per
+PERF_RECORD_CALLCHAIN_DEFERRED record), so each record is completely
+self-contained and can be decoded independently without cross-sample
+state. Within a single sample it deduplicates frames from the same
+binary, while separate samples do repeat the build IDs they reference.
 
-I looked at the code.  I think that the core functionality would be
-quite straightforward (like ten minutes total writing the patch and
-some more to test it a bit).  But there are two messes:
+Because it is per sample, the limit is 254 distinct build IDs per
+sample (indices 1..254; 0x00 is unresolved user IP and 0xff is reserved
+for PERF_CONTEXT_* markers), which is well above the default
+perf_event_max_stack of 127. If a sample exceeds 254 unique build IDs
+(or a file offset exceeds 56 bits), the frame falls back to the
+unresolved raw user virtual address (0x00 top byte) rather than failing
+the event (note: perf inject currently checks offset >> 56 == 0, and
+the kernel path should do the same rather than masking).
 
-- apparmor has this thing:
+That said, Peter Zijlstra just pushed back on the per-sample bit-packed
+table on the v4 03/19 thread, and Namhyung also raised the idea of a
+global/per-session table there -- so this callchain encoding is
+actively under discussion on v4 and may change for v5 depending on
+where that lands.
 
-commit 9fcf78cca198600b27c44b4e50f00f8af3927f17
-Author: John Johansen <john.johansen@canonical.com>
-Date:   Sun Oct 8 18:26:19 2017 -0700
-
-    apparmor: update domain transitions that are subsets of confinement at =
-nnp
-
-    Domain transition so far have been largely blocked by no new privs,
-    unless the transition has been provably a subset of the previous
-    confinement. There was a couple problems with the previous
-    implementations,
-
-I'm concerned that the whole mechanism is unsound with CLONE_CLEAR_NNP:
-
-1. ctx->nnp is a single label, but in a CLONE_CLEAR_NNP world it's
-possible for a task to set nnp more than once and to have labels that
-are not logically subsets of each other at the times of both
-enablements.
-
-2. As noted by the comments in the code, it fails to actually capture
-the enablement of nnp -- it captures the first exec after enabling
-nnp.  But one could set nnp, then set a malicious seccomp policy, then
-CLONE_CLEAR_NNP, and then exec and change labels, thus compromising
-the new label (but only scoped to a new userns).
-
-I'm honestly not convinced that #1 is an actual problem.  #2 is,
-although it's arguably a fixable bug in the code.
-
-One solution to both would be to disallow CLONE_CLEAR_NNP by an
-apparmor-confined task.  Maybe this is a good enough solution to make
-CLONE_CLEAR_NNP useful.
-
-
-selinux: The logic seems to all be in check_nnp_nosuid and its call
-sites in selinux_bprm_creds_for_exec.  This has a similar issue to
-apparmor's but without the exec complication.  A malicious confined
-task can set nnp, set a malicious seccomp policy, unshare and clear
-nnp, and then compromise a label where the policy did not intend to
-grant permission to transition to that label under nnp conditions.
-
-
-The problem is that my proposed apparmor solution doesn't apply
-cleanly to selinux, as there is no kernel-level concept of an
-"unconfined" domain as far as I know.  There is a "permissive" domain,
-but I don't think existing policies use it for the unconfined domain.
-
-
-Anyway, here's a concrete proposal:
-
-We add a new LSM hook clear_nnp.  The logic that one may only use it
-when unsharing userns goes outside LSM (because there is nothing in
-the hook that indicates that userns is being unshared, so it can't go
-in commoncap).  Apparmor implements it by only allowing unconfined
-tasks to do it (and apparmor devs are welcome to change this policy if
-it becomes useful).  selinux adds an actual new policy
-PROCESS2__CLEAR_NNP.
-
-Open question for selinux experts: does this need a policycap at all
-or is the handle_unknown mechanism adequate? Should the existing
-selinux_policycap_nnp_nosuid_transition be checked?
-
---Andy
+Thanks,
+Ian
