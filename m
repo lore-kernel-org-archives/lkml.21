@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027517;
-	b=CeRH8tGcaFtSceJ0ZMjLAaFZB0x1um/GlVMEu95aMVRgj7i4Ak/12NTHWVAg2hR6UtiC
-	 TsU/kbcbAD/glmnz9AIPgYgPYYbWguZrdW8iNtwegOxcIkRer4DEzTtbM3vgs6O2PGaap
-	 fCGb8rtBpAm2jKpTJFsgVMcmdX6Zs+foKehsTRG3D2K/ez3rORfDqTBl9dOPvVel9QOY9
-	 xhhBs2ubqC7KTWH7VrFjCa/anvNkA1a6Q1mMBHmnppph4KlzUuua+mbZ1R4uhJddSGo/L
-	 aGa3AIg9boeWcWrnjTnIk/8bT3ULU9rmLsGzkNRQpui8SrFohEWHnomiW4ZAN7uFjkw==
+	t=1796027586;
+	b=1xQRFmcxeml1fO5hXsI2c7CixXV56ar2bCIoouDtkVvOGj7fauJaDxt1K27a9xawUR90
+	 xeHOXMMezxNrDLqmBgBtSA1Pa3OjoB9ZDZiADuvAm1S/x3R3H5Dj3zU9b6MNDWh7Vl/05
+	 M/W3XxfsNJt89Os6hsu9++otWBirVnVRja290s9HNh6QymPFMPoymJAb0iGOUQZ8kVMPY
+	 uF+ngRAU8yE7Z+sgkh/x7Zg/43/tDl/W9SBhSLJ423EdwiP9fHNLLyKVVDhbLue+hJInn
+	 RoTD30YhRoPxPgZf/pV82SXV8UMeTPEabl2KNfdrGvDRva1EZS3QzK8GFIGpuaJNWXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027517;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dBDTrSu1bON7E5polBISf5sDmmAUjP2+MYUoYpbtU2g=;
-	b=ZvgWC7QYu7b3nSUWmM45DJUpbaTcsSZR/+dy0l+dzcZvMjjWPCY739HpjHFddalb58Wk
-	 84l39ilgVeYPQdPh6fUtuyl0GR/c4gbnMLpaw9u30kfwDxKUC0uONB0xLuIToGrktc4m6
-	 KJmEvz6l6E+VlvkU7tMyNVO3ApjAAIOqcIvVOl8kDl7lC/+qdwKZ3FAIFhi9xGKmYC4X/
-	 GXJ2+UzMfgE65NC9wBFBxwEZgna3LUBCgtgYUuwTRLclHLGnpZHHNw3JpXuQrFqrEwrhO
-	 gmrBYbQaF3vpbFGzrrl/rGWXM6UM9SIH4LggvFnuXwtnUpnvIqZvwtEuVH88FCQPkgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027586;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
+	b=HfxJMcn1P6Fhru8zo38LKR1ogddP/zMCyPueJJM1t+iRLU71PNQ1VqnyBScp8iX7slPq
+	 BEdiMM+xPjmXUCIdjZ7nN5XSXynpOOLHowS4DYs33GG/5zXn+zMpVUsssU6gK0jYVM4MN
+	 uvFy/GdOLSUe8CKL2VpaSJ4KZnJHVjsfytRiQx1to4ywJA4Mr4Sacqqh+nSs6hN1Anb3Q
+	 6NqQFdSX5ceMOUQH9QGmedL3DqP0xtjBBkiXcYsRRXiVcTgI/4THBGg1iIQqjjPTgpysi
+	 cZXXo3vslMX77+gH9sZhLUGTjbKlHpYxLXTUOpUl71ioFDtSggFopIf+GVYCIF3DMjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cz7d9vm0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b="eA/D7s+6";
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98F5606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:31:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B93606A329;
+	Mon, 30 Nov 2026 08:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B93606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cz7d9vm0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41BE1F00897;
-	Mon, 30 Nov 2026 08:31:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027517;
-	bh=dBDTrSu1bON7E5polBISf5sDmmAUjP2+MYUoYpbtU2g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Cz7d9vm00b5vuwWWiKPPSbaUDTBy7HSEZfLFkETnGXW7Ex717Bd/O27EgpkPDhCBN
-	 JVuO5LDbdYJ9nhyPlXud59ty1O9MPR9GRi8bBCYpxXMuRy97GGXP1SF3o7A+uVBNYa
-	 fqAr5rPR6TwmbQdOiied12XZNy0VM38Iq5iJB21cTBg9gIwisMl658se/s2A10vxMQ
-	 DYLdhB0IqP/nZE0eK1B9Usfbzn0BBzLbLNzqYASO9UtUmTZs3fYe5/SeDJBscFrcY8
-	 9zhlK23OaQEkd1XMv3PeNU7YJESMgMdh3BS6EFNVLKf8AeYBPBC+5FrpVhTkgwZvte
-	 tXHmdthmwxoLw==
-Message-ID: <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
-Date: Mon, 30 Nov 2026 09:31:53 +0100
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=eA/D7s+6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796027539;
+	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=eA/D7s+60v7it4m9I2S6CXHwUP25aMQwso2LvQV+KvpeAVuG9PoljbgQbfnwydOTW
+	 hkpNVchz6auwvu82QsCMUuLEZGmnZZVxFoc02rd45PvV2f+Bx5HSUnNFbcBCZUNteZ
+	 TutWyUULoUiWMYqJLEhPf7oMESa61V7eNoQ5G7tE=
+X-QQ-mid: esmtpsz18t1796027533t21bb1fc5
+X-QQ-Originating-IP: xnjZiofelt77CHbWlUsZLH5cxetF7kItdqixiBJASwA=
+Received: from = ( [183.48.246.22])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 16:32:11 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 3211602318136116084
+EX-QQ-RecipientCnt: 19
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,99 +58,87 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] mm/slab: add own entry points for
- kmem_buckets_alloc() family
-To: Hao Li <hao.li@linux.dev>
-Cc: Harry Yoo <harry@kernel.org>, Chris Down <chris@chrisdown.name>,
- Kees Cook <kees@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org>
- <20261124-kmalloc-entry-rework-v1-2-37b1631a67b5@kernel.org>
- <awzs9-yvJGGPHQwO@fedora>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <awzs9-yvJGGPHQwO@fedora>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 08:32:09 +0000
+Message-Id: <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
+Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
+ "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
+ <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
+ <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
+ <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/9] dt-bindings: embedded-controller: Add SpacemiT K3
+ EC window
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Wang Yang" <yang.wang@deepcomputing.io>
+In-Reply-To: <20261118085742.1817536-3-yang.wang@deepcomputing.io>
+References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
+	<20261118085742.1817536-3-yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MLS+ZzjmY4bhWdjKJ4u65dCAEFOQcG87b7QEm9FpD4xFK+Aj+NwcAfU4
+	or/ciXNj5KI9RM1hZSXytfhCLALHJgGd9Eb6nNvx+2nrrhJMI/QlozU73d0Hm/4FUfuVePX
+	zXNxViKgiYbwmwdPEXJJyPEhfCagS83O2tM5Mp/mpMCyRLtRG2+s8pSoxBjWJEG1RGo0Y1o
+	rwKLBtoxTLCJFCuWgUtJ/p0rCWQPm1ufTKXzfhLabH9+8hasdanw/AJl2p7mj2qDNnCvrXm
+	+inJGBUIEsuPmYY/5pTCxRFKuw8yxpo4HcYua/uA2rzXmau7nw3caPLy5dOVAOEI/r/tn/h
+	4Hp0mSK2PZHjHnuL76K8kOu1o2skAHlhf0wd2enso6zgCigh6opfqig4zysWkZH/QW5+uB/
+	ulCI4H3cJRvurge2Yaj8ZB0QMl+AJFdmwutJ6WIjXbQ8eVoFK7XY78f/7+IJD/x0JhmlBmj
+	go1V4x4Yl0o6S2R6/Fbdl8/SH6Hp+ty74jnW2sozFKzEWK3tf+oH2YZ463o0rtr7fWBcEJ8
+	OgO6+Cdvvw0BWpmUdV9ntqzXMPINTzJzrL+XlVjyOOUkgum9gMYjXVe44ubSLiseQndcKZY
+	P7s+yzkkQHsHcxt/qnBsIxKHD7KBFDO6HLEzbnMJnWU3cf3SdfcviE0zoIH9ll9Pxw0iAkC
+	sPNn2oaeGBsPaEXXRH9xfEwLv83nuW88mz/Amatp3nywSQ9MMRh3KvQiCaoCFbBPLafKItV
+	pN+jJ74iLqk/xwC9cohpTuVl3IzwoC2V3a4jXR0VeK0Bj2QaS8my2UV3ROYHEbM5IwX6G9D
+	Ltxo5KCqrpmZI17vssKT0w94qUspgZ6C0Q47anqcm/FMu6lua9Hhnnxss3g29+u62Vy7bUo
+	QPjpVyXDNVzmS5nCijm+3Qi808CdzWLl6C9/K6SHI90c6CnFD/B+kkIRlXG130UPNryheBK
+	gKR6Pj/2dN1Tejx7t9ctWSAt1Cy+NytzPUpZ//KffuikZ6xWzF2soDG1OOBNTYueMl4t+PP
+	RgWgbd1wFqXMEPMu77vvE9gg2+tkmn1fe+djAKBQh7uaPgaDUxHQdPpzogDoNT8yQzDb+Eu
+	w==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
+
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 11/30/26 04:34, Hao Li wrote:
-> On Tue, Nov 24, 2026 at 05:30:03PM +0100, Vlastimil Babka (SUSE) wrote:
->>  
->> +void *__kmem_buckets_valloc_noprof(kmem_buckets *b, size_t size,
->> +		unsigned long align, gfp_t flags, int node)
->> +{
->> +	void *ret;
->> +	const struct slab_alloc_context ac = {
->> +		.caller_addr = _RET_IP_,
->> +		.orig_size = size,
->> +		.alloc_flags = SLAB_ALLOC_DEFAULT,
->> +	};
->> +
->> +	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
->> +		b = NULL;
->> +
->> +	/*
->> +	 * It doesn't really make sense to fallback to vmalloc for sub page
->> +	 * requests
->> +	 */
->> +	ret = __do_kmalloc_node(b, kmalloc_gfp_adjust(flags, size),
->> +				node, (kmalloc_token_t){}, &ac);
->> +	if (ret || size <= PAGE_SIZE)
->> +		return ret;
->> +
->> +	return __kvmalloc_fallback(size, align, flags, node,
->> +				__builtin_return_address(0));
->> +}
-> 
-> It looks like __kmalloc_node_noprof, __kmalloc_node_track_caller_noprof, and
-> __kvmalloc_node_noprof are exported without any module users.
-> 
-> Could we unexport them, or do we need to export their counterparts as well for
-> consistency?
+On Wed, 18 Nov 2026 16:57:35 +0800, Wang Yang wrote:
+> Describe the K3-specific non-linear peripheral window in a vendor
+> binding. Reuse the existing EC keyboard schema and keep the Google EC
+> binding unchanged. Point the vendor controller child schema at this
+> binding.
+>
+[...]
+>  patternProperties:
+>    '^ec@[0-9a-f]+$':
+> -    $ref: /schemas/embedded-controller/google,cros-ec.yaml#
+> +    $ref: /schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
 
-We must unexport them before hch notices.
+Patch 1 points the ec@ child at google,cros-ec.yaml, which does not
+accept spacemit,k3-cros-ec, and this patch rewrites that line right
+away. Please add the EC binding first and have the controller binding
+reference it from the start, so no intermediate commit describes the
+child wrongly.
 
+--=20
+Troy Mitchell
 
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw00iSEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+dlAEAu+SXX+lkUv3g
+n6WTX44fk/BIAqrC0Fv9b25RS6QzIGEA/jg8kzBLZdSsqPT0VRqBBZA+/8V7XT/T
+KP1bb0BNgQED
+=gM7v
+-----END PGP SIGNATURE-----
+
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4--
