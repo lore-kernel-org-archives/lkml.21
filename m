@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046332;
-	b=NRvy/UqOnuRWR5Cc1q5RTZ5tNFA/5PpP424VjPlZ7qYT0eLBgm3MAALsVtdDBxp8TrWJ
-	 Ut8JB5KX76LXVloBlJ4q8HZ3mvR43k32mmVVZvehYy6UL3T6CYpfqmFP9MmmmVFerTlq9
-	 IEXcdAV/pYJbjT3p+jge47CERaMYe3iH/kOkJ+RYj1U9YIlgmfxJ6Xk5DiuxqbqKxleJS
-	 t5ndXKlhe1i2ES8elEQp1GdNkS6jiLIdGUisBZymnfjOFVH7UBglBPLSn/dA3GM2wuc8t
-	 d7oDMF64CIA13R6plucGCIL31LtOXp1TK/1dA7wv4EdGdG6M6pdx7MFlYlT0VD6RoHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046332;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=c8aUjdYWp53I8EejhyiUDkwoyjGpWFCtnoL3OGG8zZI=;
-	b=hsf3gUsXbx64VwO4+ZbRXaylVlH1kYo5iqu++aqkwcQ93gyRvP3CfuFkfM1LiiVoHxyj
-	 +JViqKX1p2uUhMx6GIh+1HJVbiUTpLfxQ/3ygeWSlJB3TDQDuyideN+G7KgqPNSdJzFAD
-	 xBiIZxpL2O58Dmtn+QyG5KBeJxIF3WRCCsyiBanzXy2PW9K7z1gjXmvsT/7fkmt3mz2Zd
-	 D8wfYIKJm3ck7z+EZnXrBBhkyCyQvNHczk9lo2BenEQZ5reWogKtXhDUabmAz+X3hTBU8
-	 LzcMsMRBa3uKwQ44edDgi8j9QV/5ZpeI7HTU5IsIG+q2w1+d5SaU0phOt5NyeKPjNoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYrCQ54r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796046337;
+	b=zj9y5meOCH4wSliqFVBnje5A4n6nBPHcgEBcLi7ovRG0AJ32IlknuC1wudyW83ffYWFy
+	 WNSX368o9nz9jA/rr3Jvsz77WjSgAb8T49QT7jPmzqpmgq5nbhvDkthFJy0MyPi8R6EfY
+	 1H291hNyrwQYg19asLoM5pk8mKd3URQbQScAWWRFjHGJ2lPUYeJnFiInt/KWaEzhxwWJE
+	 ZWYZD57HWMap7Mpl/Eq8imcIZG2m95ue8fWywoV/YwzwUa0tjxOxVT+dlGSTm4+T5tmke
+	 ST6buX/T4zQ5xfeSy6OOwjZjVLB1RufeJiixYoNrUtBVb49zZ4hlYoc9yv2tJb41WFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
+	b=p3TdGOXVzo66eO1AGo0HHJxRbcbbwdPSS1QNTXmaCBQa8M2l47oP8RzwLu+NHq9HDjCM
+	 6d053fvQ5q2hiVA7naAwN2D24a678LSw7PcsjvHw7kUWOPFqNdIQbs4CJlnw8A0RiV2z2
+	 aRETfkjUTsPEa5XTIBM28nLm2LXTNRVVmqY4UGh5hZqNbGtrVTObjyu0fZ9GIcc+eJw90
+	 NYhGovBQbe/loRyj79+wwILs+IsZSelxH6CYvkqjUERxEIHkx/KuYd4f9Zx232llSSOSv
+	 rmKEjwloHp/o7SBvhZb6IUFHCEz02m4fvuBb/CBfcRD9NDgbojEKGuxXrmM59zn2oDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=STqhrjGF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34975606A320;
-	Mon, 30 Nov 2026 13:45:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEF3606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DEF3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYrCQ54r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5975B1F008A0;
-	Mon, 30 Nov 2026 13:45:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046331;
-	bh=c8aUjdYWp53I8EejhyiUDkwoyjGpWFCtnoL3OGG8zZI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VYrCQ54r7F2iwSKxjrpuABvUFQ6DW0TzjrigqcXf3yYFhSoVGWhTKV/Cdo/Fjs3md
-	 MxE5I7p+Q7s0u08U4PtMRY8a8K8wtNH8JxRWNOMMsHbDHWELehbsjWLKC9m4z7icI7
-	 LJH3vYBtFoloKmCMKmyPN+VpLmF02pmARo3+VhzTvkTJx8eqoODLJcoDptnFAKOiPs
-	 cqYoQe+4YngOrjdGGRY7fMk2AXgLCrBOc0gRuraIshTOzraCg/bQXGjY2fT911x09j
-	 A5pzP2SRkiVvxYo+XHbnd+rf4hJq9h0zxgJH1OmFR/CfI/r2pwWLOQW9aJOVL0+XyA
-	 aw+Mh8Tmbvc+A==
-Subject: Re: [PATCH net v2] r8169: recheck the TX descriptor after a
- vector-map interrupt
-From: netdev-bot+sashiko@kernel.org
-To: montrealtango@gmail.com
-Cc: netdev@vger.kernel.org, hkallweit1@gmail.com, javen_xu@realsil.com.cn,
- nic_swsd@realtek.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 13:45:30 +0000
-Message-ID: <179604633086.3146.5693012654455711524@kernel.org>
-In-Reply-To: <20261129134257.2722047-1-montrealtango@gmail.com>
-References: <20261129134257.2722047-1-montrealtango@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=STqhrjGF
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c506a231b88so1381041566b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:45:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796046336; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GGfuAkFFzVEbdV9z9Rdl4Quy5/pZwJcgzGrNftuUGepz5C5Oq7iVFsAhUp5EmH6a6k
+         qZyrdLxvstpj2hv/X77VKBvMQTrQ2zIlGmYOLJDXoeQlmwhak3be+4P0+tIp4E732Umb
+         mgss77AyMa6y9Z157/ZSg5av6aUwNrhoRTVyJYuMz5kDJhxxKkxx9htOjmAKSiv5Qfd3
+         hxxSNfwB/WHS2y+HseGYLLysMRFxHbzyVHMXSCRQssyTy3vJ6vh5tD0f+j9cLPRNCsP5
+         mORbrYzbUK5YumV2DVm+NNtz6n1RA9XLVVamubMyVog9Te4f4H/bIub9CoGDG7V7qJqB
+         3vKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
+        fh=hgHglFoTrL3P3dwPd5gLG4Ke0ewbAImJts2ccJ0QMgY=;
+        b=ZeRQLbHFd58V42WtCZLufSPeKnrGkvUMSy2/0vuUAE9pEM5kKT0+xM3nBwva/j62GL
+         7kn7H0p7d9qBiEcAeIA/LmVImSTziq+zWHAJbOEUb5Vzm4MfEF098+/8K+1xgKcCSi9z
+         /eIpiwQkwsdlAbVwitIYnZLhWHuVyxyrv6COaytad1eAe15dta2wZQzteRhw9woBTMU8
+         I+6XeqNK8ff+buuNIx+rOVTnfREq0lle6vlFAlZSMcgN9rl3HGO3MMvAH+iA4YvlcMhe
+         IoH/YxjKt1l+qa58JOvCwtNg2f0Pjq6TpyoluWfq2F53BcPQJrGAVyHFhoNGdxurNexQ
+         MCjA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796046336; x=1796651136; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
+        b=STqhrjGFbC4sUILxrQHMrUoAAmx7t9Kihunp4hrfiYzuB8Wfcy/AsXr06eQt10dc21
+         ZgmYuqw6BjYWgLutfo83N+9LSVIRf56Y53wgtZWy+KpYv7NiLJbtQKY3AEAHPAzFVBOw
+         IUM6zOqmFy7lxF0wyN+/ybVRE6LbSuf0J1TBCeMNdeXNa73gp1d+2G8OsqMq6gy8Uxlf
+         X7wIugsTt9yI0KMT1v5OaNnO0OAPt8zOQbr1065+BKhRbpTbB4i7fJ2L646UVxXqsmiW
+         u2Pblot+fnLqz8nHJEo7WeSAWiCNf8mEeeO4ZMQyMK9sDaPQwV2Edfb6Lo0JtkFQ90sn
+         x78A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796046336; x=1796651136;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OwJlq+ETTtwaKtGudHR2KwYewepFowN5etZUzVUTe6M=;
+        b=dJJX1Y6FsEob8YAHbh5StEEYBM2zjFDuDfP7CS+Ve/i9aVV4AkFpIu9MK5atBvNq7G
+         lVRMtODGujq+1zFYsL/XYIKVT/VOF/PjbDpVVy4jZ1onX5N213OK0JR81oWYiDgnUN9y
+         D4Bt9LRHv+JASyoC6v8aJnIE4zJCWfq9LlQAn6eW1uah/ogkINmerM7Ha527i5yP2RQS
+         pRF3NL3srL4jMgTcE7esTwG+LbIRIyDSG1EiZ/xGGAZ3MIRodCGZjNheGOkw0SBXUApp
+         SZcxMcrufqky4GduVo+AakGRerlgLSjInbkEArQ+yfntup7WlOijRRYOUkWxtvv++xK0
+         BynQ==
+X-Forwarded-Encrypted: i=1; AL+hErGM40C/+FZHEXNdOtBCDldFfjhypoCy8RlwAiavgd5f7HrOWXJ6mc1S5JiGKN5DgW+w9cNv5/s0bctskhA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ThWUryjgv+biQX+ZWiOM5wp05JNY8gZhB1epvEt7wDl0IuQYu
+	NFcE0XxrnSIdtF1uzvY0zOGr4w+0hfUs+IsjAHAKsMLt2L7Hvx7nwM5zuISSuRZ2TWdcabz2Zvd
+	hYvOFlRh2B8yNF+EQKd/SwOcD5edejtE=
+X-Gm-Gg: AZFdTZe+EFMW/x6ckADQV4UBai39xccd/XFF8vQv25o1UL4kakINkj5ypvJtcnOAzZc
+	pnsaKApDjG4CL72z+00jnNbGqNDcebbyhw1Kmtfb5nsa44fSXJgfoERfFp1PTHRzuvqGIdyZZwd
+	pmnI/KI7lSeVcUZAC1o0XtAiVobqzB9ic/sef0LoxxtZ6Z8LWsvHi7xVAb/HbzeN7lzjiftzqum
+	uLxOMECmAA8YPGdWBZCIrIqxJtzS55Vur3HT126ubAKf8Y1Km4k59ada61WIJzewXTeVqsRgXxe
+	7UASUUrcUF5W14Qn0naslsXuZbzfv8PJkRu6gKKaKvQc5xpqPPduw3CNeLPGgoOnomThzKepMfY
+	EPvqiQBezL4xMcFUFymUl4pHxMDTJ4J2Zvd8/0tCUVpNZ8KLmAaoLiec4pqC8aNPvvtp5
+X-Received: by 2002:a17:906:c114:b0:c51:baf0:f9a with SMTP id
+ a640c23a62f3a-c51baf010eemr1200846566b.15.1796046335553; Mon, 30 Nov 2026
+ 05:45:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,101 +103,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261129101955.939-1-rohithmatham@gmail.com>
+In-Reply-To: <20261129101955.939-1-rohithmatham@gmail.com>
+From: hyeonjun hong <hyeonjunhong330@gmail.com>
+Date: Mon, 30 Nov 2026 22:45:23 +0900
+X-Gm-Features: Aa3M54oHpktybik951vfQU2rTxmoSuePAhQnSAYYeESmbNux1IZNZ8aINao7vD8
+Message-ID: <CAJSoZ=YRO+RaCRxQN=47eEPB_n1asFdqanmkMqQfuEQ2+GWhBA@mail.gmail.com>
+Subject: Re: [PATCH v7] media: siano: fix URB work teardown
+To: Rohithmatham12 <rohithmatham@gmail.com>
+Cc: mchehab@kernel.org, hverkuil+cisco@kernel.org, duoming@zju.edu.cn, 
+	akpm@linux-foundation.org, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+0d6ef2b7ceb6014d756c@syzkaller.appspotmail.com, 
+	syzbot+9fe09db3795456e0b442@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Sun, Nov 29, 2026 at 02:19:55AM -0800, Rohith Matam wrote:
+> Fixes: ebad8e731c1c ("media: usb: siano: Fix use after free bugs caused by do_submit_urb")
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+The URB_FREE_BUFFER line removed here was added by 564246fd3ff4
+("media: siano: Fix coherent memory allocation failure on arm64"),
+which is in v4.17, so that part is older than ebad8e731c1c. It is
+also the part the 9fe09db3795456e0b442 reproducer hits (see below).
+Should the patch carry a second Fixes tag for it?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> -     wake_up_interruptible(&coredev->buffer_mng_waitq);
+>       list_add_locked(&cb->entry, &coredev->buffers, &coredev->bufferslock);
+> +     wake_up(&coredev->buffer_mng_waitq);
 
-- [Medium] The fix may not close the TX stall it targets.
+The v3 and v4 changelogs explained this change, v7 no longer mentions
+it. Since it also affects smssdio, a sentence in the commit message
+would help.
 
---
+I tested this with the syz reproducer from the 9fe09db3795456e0b442
+report, converted with syz-prog2c (procs=1), 90 seconds under QEMU with
+dummy_hcd, raw-gadget, KASAN and DEBUG_OBJECTS_WORK.
 
-r8169: recheck the TX descriptor after a vector-map interrupt
+On the base commit b4e3c4b6a36f:
 
-With the vector-map interrupt model, the TX MSI-X interrupt can arrive
-before the descriptor write-back is visible to the CPU. In that case
-rtl_tx() stops at a descriptor that still looks owned by the chip. When
-irq_nvecs > 1, this patch reads ISR_VEC_MAP_REG once to flush the
-write-back and then checks the first pending descriptor once more.
+  WARNING: mm/slub.c:6855 at free_large_kmalloc+0x10a/0x160
+   kfree
+   usb_free_urb
+   smsusb_term_device
+   smsusb_init_device
 
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index f151ab6813932..844c48119028f 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+  WARNING: kernel/workqueue.c:4691 at enable_work+0x242/0x2a0
+   __cancel_work_sync
+   cancel_work_sync
+   smsusb_stop_streaming
+   smsusb_term_device
+   smsusb_init_device
 
-[ ... ]
+  ODEBUG: free active (active state 0) object type: work_struct
+  hint: do_submit_urb+0x0/0x60
 
-> @@ -5237,8 +5238,18 @@ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
->  		u32 status;
->  
->  		status = le32_to_cpu(READ_ONCE(tp->TxDescArray[entry].opts1));
-> -		if (status & DescOwn)
-> -			break;
-> +		if (status & DescOwn) {
-> +			/* The vector-map TX interrupt can arrive before the
-> +			 * descriptor write-back is visible. Reading the
-> +			 * interrupt status register makes it visible, as in
-> +			 * the legacy handler; look once more.
-> +			 */
-> +			if (!recheck)
-> +				break;
-> +			recheck = false;
-> +			RTL_R32(tp, ISR_VEC_MAP_REG);
-> +			continue;
-> +		}
+  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave
+   smsusb_submit_urb
+   do_submit_urb
+   process_one_work
 
-[Severity: Medium]
-Does this fully close the TX stall it targets, or only make it less likely?
+With this patch applied, the same run shows none of these (76 probes).
 
-A non-posted MMIO read only orders posted writes that the device has
-already queued ahead of the read completion. It does not stop the chip
-from answering the ISR_VEC_MAP_REG read before it has queued the
-descriptor write-back.
+The reproducer only reaches the probe failure path
+(smscore_start_device() fails), so a disconnect while streaming and
+the abortable wait were not exercised.
 
-The commit message says the TX MSI-X can arrive before the write-back is
-visible. Both of those are posted writes from the chip, so the chip can
-evidently signal completion before the write-back is ordered.
-
-Is there a Realtek guarantee that the ISR_VEC_MAP_REG read completion is
-ordered behind the TX write-back in vector-map mode? The comparison with
-the legacy handler looks empirical. The legacy handler also does its read
-in hard IRQ context, not from NAPI.
-
-If the second look still sees DescOwn, the loop breaks and nothing
-revisits the descriptor. The vector's ISR bit was already cleared in
-hard IRQ:
-
-rtl8169_interrupt_msix()
-    rtl8169_disable_hw_interrupt_msix(tp, message_id);
-    rtl8169_clear_hw_isr(tp, message_id);
-    napi_schedule(napi);
-
-and rtl8169_poll_msix_tx() then re-arms without checking the ring again:
-
-    rtl_tx(dev, tp, budget);
-
-    if (budget && napi_complete_done(napi, 0))
-        rtl8169_enable_hw_interrupt_msix(tp, (int)(napi - tp->rtl8169_napi));
-
-Suppose that descriptor was the last one in flight, for example after BQL
-stopped the queue. Then no later TOK interrupt would arrive, the
-completion would stay unreaped, and the netdev watchdog would reset the
-chip. That is the failure the commit message describes.
-
-Would a fallback make sense if the single flush is not enough? Options
-include a bounded retry, rescheduling NAPI, or rechecking the ring after
-re-arming the interrupt.
-
->  
->  		skb = tp->tx_skb[entry].skb;
->  		rtl8169_unmap_tx_skb(tp, entry);
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129134257.2722047-1-montrealtango%40gmail.com
+Tested-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
