@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796050023;
-	b=ORnYEla9vsUFXAFWQFvAU5SX5KVsEegfYFAF+ZBiMonc0LhWpI+ZN4xJ7dYI6/YA3h2j
-	 7CikMYNxs87HRgnuU/iG1ds2Y4Gj625UJ+uqg3+IBnZNKvQT/RnsUvI17XkmWcCG4Lg2S
-	 cFYytImy56xzmRUNAK6urjdXVajF2+OPO4pUrlgqa34RcTJMXq4xGVxiQiLyu3hnYR7Li
-	 tnVRSCkJ0NOYjr5fh+s029LIZUdHuQdNMDaak2xH2AWsRfHDs5jrgcF15baPin2yXznXt
-	 cvKNt5UXNUIGebWUEr6JRD7d4wc5HNM0maVbhRWFT07V7kW9TbPSIoYZVkYCVIvpjow==
+	b=BGrsBrhGVcBBdZXOIWY+K5xrcQuXLuHKL9/MbJ/Mwdl/pCZBDygphsdJ24VRDKS4fzVR
+	 wh5s+M/DFzMXJO0YvH78UE7YmQWEqqeSb+OcjwnewniEiIVBcSc/ZA/RUYerey+QbbEFt
+	 /HMr29EoW5lBpg+zNPJzae1Low10ymrsrryNEZaUmGEvIxjW50o1WiGmaGOsbmHhEp5f4
+	 DcynfxUBcjnqFAC/+1u1Q1gWLTJYyzQQ6WaBzBC40HofLPRcXvVBAYjHZt5dQ9Odqc04g
+	 vRlFhnlpQ7FuSwSc25TjcDema/Epgrf8ScklMg8urcZMVVBLoZPvQZ7oJWDuQv8qVXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796050023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=nAXhxuF3iuYOj21znzZpaLIZWu1+8LH+o+BUIhvL8lg=;
-	b=IQoGJ1YMX4APxXY7+i1Tc4Ka6oDCu50FMpS1r9IVt4cQC+XzDRzkB48Wm+TApYI92qnP
-	 XrjIdZrTrCEfyyn9+fZgN4XYAm2a/RJJ6RIAHAPZVuvuyef6LcwWmDq8bwJqSaiD3Qhn9
-	 0fzgFXi/kEpij9jo+0JRn4vGHDqjrb/EbrLRdF/K6PpiXxag2pYY1t6M/WUf6a+OAdbmN
-	 XPYtvgYEDou5pLqnaU4pS5r11D2Q9lryxZX4uqyv5TPYStFnSYUnPRaxoYfYgXYcojj5P
-	 q5sSUHTlpfXrn+paForidLnRgbL06fuU+/Cmg3daxGdRfrhe3O7WN980/5xoiK2k4eQ==
+	bh=S3HMur2SWOKMUUx8eJ+nL36quG6ONca1hqadQWlMOWU=;
+	b=FHHruZ5mVi3VzgFfx6wgF1V/HJfq5fc3V9UBcFHL8ZIp5KbP7eOHSuW9Azv218j4+mKY
+	 0agdJEnbUGzna6owzBqcKWuj5g5PhoHPZknemR9EEFIXdXj28gFChhBILqx4myEpjEF3Y
+	 ZDOOrsvhtvWkc1iijwTBY00jovozN3S+/tYGPQdXN6nBEs/RSn1vlIe8BwTBn3TW501Ik
+	 cGAsjIV85+4yzQGhSqHiHlwfH+QqK/sFLhvsczbeP42C1fA0lVUZTDLw+oLVN7N6wJlve
+	 y4zwuLX0Y7t3OzkrtQ0rIrSQym/zfRjEWiPGK0S/5lGAe98sQxCa3se8kOlEuHkCg6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Hy86arRN;
-	arc=none smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=AMpsEcEG;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A1A606A688
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:47:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A1A606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5AFA606A33D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5AFA606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Hy86arRN
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so84499751fa.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:47:02 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=AMpsEcEG
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3adfc004920so102408911fa.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:47:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796050021; x=1796654821; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1796050020; x=1796654820; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nAXhxuF3iuYOj21znzZpaLIZWu1+8LH+o+BUIhvL8lg=;
-        b=Hy86arRN5kvzyM7xVm/7sUaEHaSnfD2EQVT51PsJSQSzXnGVxqBCHzGGTHNz8th0kv
-         +26CpFGnrVrRXQySLMvtUam3q/Jdp0wbykmMcqO10+wnmWZhUF8iomy7eX6hbTthijPk
-         hGbZWTcc+9J+sUk2EKBy75EWC7Jk597viN/dw=
+        bh=S3HMur2SWOKMUUx8eJ+nL36quG6ONca1hqadQWlMOWU=;
+        b=AMpsEcEG6CzfZyeAigzcJt5Dqxw1+9zo8NDQQ72qkj0UJD1GAr6u2vpHy/7bsovJuN
+         YT34P3/Nn4HtMh0H4+LKo5LudZe6Zjd1aRJVCbPzwZJ9rLg1sBg+7gsf6ozpzySJxN4I
+         NJsEm2Vm93OFNB/w8b+DC4+7G9qcMUEKzHx+4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050021; x=1796654821;
+        d=1e100.net; s=20260707; t=1796050020; x=1796654820;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nAXhxuF3iuYOj21znzZpaLIZWu1+8LH+o+BUIhvL8lg=;
-        b=eo1BnSvZk0uWFaCxK/2ZnRawYh4HfSli/Dx2lIsP9EjNbs4snNgbvP4VyOjE/nuwBm
-         qBcfVMeKvT3EVbg+OoGPq+lCwLId2g2UeO2E6aFUcLTxJQ6Lo4ZFEiFd8eLx19+oXVho
-         3hz+gzZShaif69WoVNJgOU6/mYKwyb5wZw4NVcHlSBBe4/SYu0YG1KlJyJ3QHbFepJEk
-         eL4V/qVsjdABuw48eWwrEAPq6aHfZI+acndoM/qpqWRjP/AxaieO28qvskKNLv+5H19K
-         O24tMsJpgAQ8uq11OrEsU7XErnW5Ew1CAcNM0GoE57FUMaeXdQEVMj2Jm/URRShp8eSO
-         DuEw==
-X-Forwarded-Encrypted: i=1; AL+hErFTXylGiaLMnyzv4t6LBVhcnhL0DiefpoRRnoDrcrU1fJHozyoeGfEQ0iu7CQU1/uwH/YB7fQbrVa6GHhE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CVtdRCub3nGuq4FnB6oyXJC3roDsSiKS6QwKp0t3xpb8IeHO2
-	MIX63p5tHRN5mv6OpqFmTetS1Zq3HaqLdsYEVPC0L3Q6dv8MpwaYxm8xISpQCtuafw==
-X-Gm-Gg: AZFdTZdGG3NUML3Q765FIjNkTy4q3C72GEhYqsoRHnSzxwyzwYN9eVwtx9D1RXBbduR
-	jdG6oIFUnI+oE+IOfWb0TK6oq6gJYEQo6DVr/IQ7WqMLxpUgJJjmc7BdtZeeHNQhehpYv8r7TNI
-	ZvnrqAaAH6N4oh176cmekIfTV5eK/wN73RB8DYEqQO/+wWNaUGMGj7UazNzo1PxCATTGiKvUy1I
-	cxI40F3VeLBathX9Tv6s2VJvuytJAU2VGCvVXdE7Ghv42+fVhxTSHuk+zXCG5zVtDYg6Y5KQEGi
-	1HDwXgj7s/koVcYufpwxJzCPytqntZJpI4ndoSXXmvqqkc7cdolghuPqYvHzL/nENG58GXwvcrV
-	JMPt/9dY2vVxP3++FtNGy4f/AV2nQ3xR/OTdTGFMU96hq0za52KI1r2TcL0aGQi7wrpsuPYfKln
-	7gLHhUp4x7Z2QIkBJdICL+zT/f7l46Ch65dzHjiO0Ba2ISWlfkAy85C5yHeqUFEeudE/lXNXWkU
-	8uaSUHEZJlQ2WxjXQh2PI8wRBhVIPCcY9LovRUUuB4YRI30XxRr1NL0nzZTPvshE66s8cBFln5b
-	Uv7PHtaV+gsUpSNhqf8QqDs9L0g8HW9BCYJvLuzhYrKV6Ph0VSI7qiE6PYRgcCnT/LnAylj0T/H
-	cElIkyPYm9w==
-X-Received: by 2002:a2e:a815:0:b0:3ac:e25f:3082 with SMTP id 38308e7fff4ca-3ae7fa41d39mr90333431fa.23.1796050021091;
-        Mon, 30 Nov 2026 06:47:01 -0800 (PST)
-Received: from ribalda.c.googlers.com (214.118.88.34.bc.googleusercontent.com. [34.88.118.214])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8056b207sm87121081fa.37.2026.11.30.06.47.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        bh=S3HMur2SWOKMUUx8eJ+nL36quG6ONca1hqadQWlMOWU=;
+        b=zwax9hpkidDnufdEinfhhxrtjkmBuAcZhtA8Je2bMLEUW8ICWVfbhg2FDhyK/8OfjB
+         xEZbkiL7G8LsgfHdGYYbiyJWAlf/dcYAyw/i0tX57qXGA5V3pJcUX/iukWDSnc/iNHWC
+         8onuyviCVp6fbPJDcwxWkcG8Z3vVwSJu/nLqGM8+HbfqFAtxwXGoKXi0KVTH8MlXxjSP
+         q9QgaFd6hVcZPXanxJrc9WqUrU7cd5UYSGdUKfJ75EDO6d/yqdE8Oy8nTXgq3wllyKZd
+         BOGVKYEEUeZUQEFH40K6VRcVtyHpL9QMTN20ZKGJ5fRru6AEoDS24iT598kz7abrRD6y
+         4F2A==
+X-Forwarded-Encrypted: i=1; AL+hErG0kzR0F+IBXYEC+gDF0S20kkP13+7gRov4OpFP1M1Qfa+CkOAoyS8sgSDwxEyNPRMTicvPBSICl8F+8pk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pbgrP3NEqlQZTHImQAQO5mKibzF4+3exWY3C/E4OZgrTGIgKL
+	9QEjsQ/R6YtJneTSa1MWkXyBd1hqabgvKBXkaP+WdQys/wzeHKC9wvTyhQ1mDstJ1A==
+X-Gm-Gg: AZFdTZebZiTt0oQlk5q/bA4Z/uFBB/PV/XgXa4y8IogAKbpGy+i8GCBZIKlcqxBBi/L
+	oldoxjHL57WwJ8Ed1WIlCifALHLz/GhLKjfmpQ9GC4TPR+ef3Geh+X6m8qUEHNIlaUsIhT7RhlI
+	XIWeY0QSJ+NC4z8CGkm7QrIMKTsU/64fGwD11fENIzyE0aaFihFzCug6F8MZo895Vd4L2ohKtwt
+	a2V10GjFROl6bfcg+tr7hrrqnkBhpn6KWh3ohtZM6LJq+QoSjL8chLn36Ofw3ZQM03QeU5W6WlX
+	N+Z8KtjD33WD8Vr/IyauCyMKaOUntav2XypT1WynqW66B1SFmeeACXXcFVe7xPODudvccCxqb9n
+	ZvBjtKO8n1YM0zOQzVHRjY26sFfY9C4Z7xhXiI/skYz+PzO+zBMbkt8MGLfQvyWssx7giN173W1
+	6ZuyCyThC4TiWl6PhhgVg3TYBvuzbZIOlz3wswgk/KixH2SmdGzqbd4C/1MJf6fr7hRKKuMtKLk
+	2qkvBRpV/6zuyVhEVkX8UPVTRfV96KRSDnCg28FVei0R4LeOmo6ne3Lby277G8TM2AMeibbAbtb
+	lIs5d9tci3HaePg6R11+FVWEYELaxbRrf+rW2xw7PZEQ7MX8lzip5JcX+JmAIzW8+0bxhNSyKGP
+	ZlUBw0thL8Q==
+X-Received: by 2002:a05:651c:41c6:b0:3ae:262f:2fa2 with SMTP id 38308e7fff4ca-3ae7fa699efmr94400781fa.27.1796050020196;
         Mon, 30 Nov 2026 06:47:00 -0800 (PST)
+Received: from ribalda.c.googlers.com (214.118.88.34.bc.googleusercontent.com. [34.88.118.214])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8056b207sm87121081fa.37.2026.11.30.06.46.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:46:59 -0800 (PST)
 From: Ricardo Ribalda <ribalda@chromium.org>
-Date: Mon, 30 Nov 2026 14:46:57 +0000
-Subject: [PATCH v2 3/3] media: uvcvideo: Sort all the uvc_ids quirks
+Date: Mon, 30 Nov 2026 14:46:56 +0000
+Subject: [PATCH v2 2/3] media: uvcvideo: Relax the 80 columns rules for the
+ quirk db
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,7 +92,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-uvc-sorted-v2-3-795f47fbb703@chromium.org>
+Message-Id: <20261130-uvc-sorted-v2-2-795f47fbb703@chromium.org>
 References: <20261130-uvc-sorted-v2-0-795f47fbb703@chromium.org>
 In-Reply-To: <20261130-uvc-sorted-v2-0-795f47fbb703@chromium.org>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
@@ -101,119 +102,140 @@ Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
  Ricardo Ribalda <ribalda@chromium.org>
 X-Mailer: b4 0.14.3
 
-Create two sections of quirks, one that can use
-USB_DEVICE_AND_INTERFACE_INFO() and the other that cannot.
-
-We seemed to have some devices out of order. Fix them.
-
-Also, add keep-sorted comments to help the CI identify what parts
-need to be sorted.
+The listing could be a bit nicer if we relaxed a bit the rule here. This
+patch shows how it would look like.
 
 Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 ---
- drivers/media/usb/uvc/uvc_driver.c | 59 ++++++++++++++++++++++----------------
- 1 file changed, 35 insertions(+), 24 deletions(-)
+ drivers/media/usb/uvc/uvc_driver.c | 48 ++++++++++++++------------------------
+ 1 file changed, 17 insertions(+), 31 deletions(-)
 
 diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-index 530fe51522dc..5ae56da7388e 100644
+index b789bc55e02b..530fe51522dc 100644
 --- a/drivers/media/usb/uvc/uvc_driver.c
 +++ b/drivers/media/usb/uvc/uvc_driver.c
-@@ -2547,9 +2547,14 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
-  * VENDOR_SPEC because they don't announce themselves as UVC devices, even
-  * though they are compliant.
-  *
-- * Sort these by vendor/product ID.
-+ * Use USB_DEVICE_AND_INTERFACE_INFO() instead of open-coded matching whenever
-+ * possible. Sort the entries by vendor/product ID, grouped into:
-+ * - Devices matched with USB_DEVICE_AND_INTERFACE_INFO()
-+ * - Devices that require open-coded matching
-+ * - Generic USB Video Class entries
-  */
- static const struct usb_device_id uvc_ids[] = {
-+	/* keep-sorted start block=yes */
- 	/* HP Webcam HD 2300 */
+@@ -2554,12 +2554,10 @@ static const struct usb_device_id uvc_ids[] = {
  	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
-@@ -2580,18 +2585,6 @@ static const struct usb_device_id uvc_ids[] = {
- 	/* Logitech, Webcam B910 */
+ 	/* Quanta ACER HD User Facing */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1,
+-					UVC_PC_PROTOCOL_15),
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+ 	  .driver_info		= UVC_INFO_VERSION(0x010a) },
+ 	/* Quanta ACER HD User Facing */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1,
+-					UVC_PC_PROTOCOL_15),
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+ 	  .driver_info		= UVC_INFO_VERSION(0x010a) },
+ 	/* LogiLink Wireless Webcam */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x0416, 0xa91a, USB_CLASS_VIDEO, 1, 0),
+@@ -2583,27 +2581,21 @@ static const struct usb_device_id uvc_ids[] = {
  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
--	/* Logitech Quickcam Fusion */
--	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC, 1, 0) },
--	/* Logitech Quickcam Orbit MP */
--	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC, 1, 0) },
--	/* Logitech Quickcam Pro for Notebook */
--	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC, 1, 0) },
--	/* Logitech Quickcam Pro 5000 */
--	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC, 1, 0) },
--	/* Logitech Quickcam OEM Dell Notebook */
--	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC, 1, 0) },
--	/* Logitech Quickcam OEM Cisco VT Camera II */
--	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech Quickcam Fusion */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech Quickcam Orbit MP */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech Quickcam Pro for Notebook */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech Quickcam Pro 5000 */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech Quickcam OEM Dell Notebook */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech Quickcam OEM Cisco VT Camera II */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC, 1, 0) },
  	/* Logitech HD Pro Webcam C920 */
  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
-@@ -2608,6 +2601,18 @@ static const struct usb_device_id uvc_ids[] = {
- 	/* Logitech Rally Bar */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
- 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-+	/* Logitech Quickcam Fusion */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC, 1, 0) },
-+	/* Logitech Quickcam Orbit MP */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC, 1, 0) },
-+	/* Logitech Quickcam Pro for Notebook */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC, 1, 0) },
-+	/* Logitech Quickcam Pro 5000 */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC, 1, 0) },
-+	/* Logitech Quickcam OEM Dell Notebook */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC, 1, 0) },
-+	/* Logitech Quickcam OEM Cisco VT Camera II */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC, 1, 0) },
- 	/* Logitech Rally Bar Mini */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
- 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-@@ -2729,17 +2734,6 @@ static const struct usb_device_id uvc_ids[] = {
+-					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
++						| UVC_QUIRK_INVALID_DEVICE_SOF) },
+ 	/* Logitech HD Pro Webcam C925e */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+@@ -2660,8 +2652,7 @@ static const struct usb_device_id uvc_ids[] = {
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x06f8, 0x300c, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
+ 	/* Avermedia GC515 */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1,
+-					UVC_PC_PROTOCOL_15),
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+ 	  .driver_info		= UVC_INFO_VERSION(0x0110) },
+ 	/* AVerMedia Live Gamer HD 2 capture card */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1570, USB_CLASS_VIDEO, 1, 0),
+@@ -2721,10 +2712,9 @@ static const struct usb_device_id uvc_ids[] = {
+ 	/* Aveo Technology USB 2.0 Camera */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0306, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+-					| UVC_QUIRK_PROBE_EXTRAFIELDS) },
++						| UVC_QUIRK_PROBE_EXTRAFIELDS) },
+ 	/* Aveo Technology USB 2.0 Camera (Tasco USB Microscope) */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Ecamm Pico iMage */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x18cd, 0xcafe, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_EXTRAFIELDS) },
+@@ -2738,8 +2728,7 @@ static const struct usb_device_id uvc_ids[] = {
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3290, USB_CLASS_VIDEO, 1, 0),
  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
  	/* The Imaging Source USB CCD cameras */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC, 1, 0) },
--	/* Bodelin ProScopeHR */
--	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
--				| USB_DEVICE_ID_MATCH_DEV_HI
--				| USB_DEVICE_ID_MATCH_INT_INFO,
--	  .idVendor		= 0x19ab,
--	  .idProduct		= 0x1000,
--	  .bcdDevice_hi		= 0x0126,
--	  .bInterfaceClass	= USB_CLASS_VIDEO,
--	  .bInterfaceSubClass	= 1,
--	  .bInterfaceProtocol	= 0,
--	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
- 	/* MSI StarCam 370i */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
- 	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
-@@ -2807,6 +2801,23 @@ static const struct usb_device_id uvc_ids[] = {
- 	/* Intel Realsense D436 Camera */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1, 0),
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
+-					1, 0) },
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Bodelin ProScopeHR */
+ 	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+ 				| USB_DEVICE_ID_MATCH_DEV_HI
+@@ -2763,7 +2752,7 @@ static const struct usb_device_id uvc_ids[] = {
+ 	/* SiGma Micro USB Web Camera */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x1c4f, 0x3000, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+-					| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
++						| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
+ 	/* Actions Microelectronics Co. Display capture-UVC05 */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x1de1, 0xf105, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
+@@ -2774,8 +2763,7 @@ static const struct usb_device_id uvc_ids[] = {
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0201, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
+ 	/* Oculus VR Rift Sensor */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC,
+-					1, 0),
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC, 1, 0),
+ 	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
+ 	/* GEO Semiconductor GC6500 */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x29fe, 0x4d53, USB_CLASS_VIDEO, 1, 0),
+@@ -2805,8 +2793,7 @@ static const struct usb_device_id uvc_ids[] = {
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b3a, USB_CLASS_VIDEO, 1, 0),
  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
-+	/* keep-sorted end */
-+
-+	/* Devices that cannot use USB_DEVICE_AND_INTERFACE_INFO() */
-+	/* keep-sorted start block=yes by_regex=\.idVendor\s*=\s*(\w+),\.idProduct\s*=\s*(\w+) */
-+	/* Bodelin ProScopeHR */
-+	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-+				| USB_DEVICE_ID_MATCH_DEV_HI
-+				| USB_DEVICE_ID_MATCH_INT_INFO,
-+	  .idVendor		= 0x19ab,
-+	  .idProduct		= 0x1000,
-+	  .bcdDevice_hi		= 0x0126,
-+	  .bInterfaceClass	= USB_CLASS_VIDEO,
-+	  .bInterfaceSubClass	= 1,
-+	  .bInterfaceProtocol	= 0,
-+	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
-+	/* keep-sorted end */
-+
+ 	/* Intel Realsense D555 Depth Camera */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1,
+-					UVC_PC_PROTOCOL_15),
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+ 	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+ 	/* Intel Realsense D405 Depth Camera */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b5b, USB_CLASS_VIDEO, 1, 0),
+@@ -2818,8 +2805,7 @@ static const struct usb_device_id uvc_ids[] = {
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1155, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+ 	/* Intel Realsense D436 Camera */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
+-					UVC_PC_PROTOCOL_UNDEFINED),
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
  	/* Generic USB Video Class */
  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
- 	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15) },
 
 -- 
 2.56.1.839.g22a8290db9-goog
