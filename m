@@ -1,66 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058171;
-	b=OUbLUWq2s3W8tlE1Fl6cwp2lvG2O3I96URL4z0kR3pE0vu3GBJ3cYaU69CGopsQAzNCE
-	 7Qjpj1jQCrXLRpqv7pBigLZJJZMPEhtowcFykQng6i51H77V/fmMC3Dcpp3bol4UqJIp6
-	 3Gkc4blz4isq/ip5QLrazkone0hIrgNHPSc7KrSFUo0nZGQuRhpHKClUp1TZ+5QTfvmQ3
-	 24gxtPB3q8sMJuH5ToFy29nsf3y3gJDJ9knfx5NWAcRPROooTSxz6lsNptVBrb26BFMnO
-	 7FH+FQFoei0S+A2YfpvPw9dSPm72pJMu0xiPJPMEa9BuSduNrIQQR2dpxi/Ms67WxeQ==
+	t=1796058191;
+	b=h1aeQo2/5a11F1MWdqZCrfSgzaP6f8CnvntaDA6J9cUpiQneMeD9QQCb8RN66o3hXoRt
+	 mDmWFBRdokCeYETcoJ3L/1zYFqd27iC8tsE/uj5sCGV0s8pYhP72T5ouFszO7GMsi0tWm
+	 cEZ3n0jseAhzhSOpO+gNuOGI9M0tJupL4IwSw75dU1jgKUdyCocjkf3/nnzm/0RUDtYlp
+	 JhCSaldm435oFcTlDwuyogLNX+fy4ts4W4n0jA1J4UlBUJ/JxQHmdUziZ5n2l9ProfwBs
+	 BJHPmLZaaxNv3sC41k+1GeeWHwJx9pqN7v/eEmaWOcaBnEygWYanlkg/sK8UO2Dk9bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058171;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
-	bh=H7c5rPXN2TPoVkcFwMVpvmRgIxVqBZNfz633GbsdAsM=;
-	b=A+5K2J28/QJDyPd8fEPzBzWOYxNzjPmY9hYHYFdK6IYuqAOyOCs7DLwrEelVOtlQLR/A
-	 P2XH3cD2FQMsY1Kpg/yT9nRzQt6scgj3wfqRUYLyDqiy6uLWhyr2bU4NvjmSfsJkkWUk9
-	 UbJZXb8FdrY8goHaMgR6iV4nsyq8INbGOQHXEkkBp6e7AVa7fcprOMWbyCfG+bq7Vusoh
-	 Qu+NRNU0k2v9+Bt/iF1hOs0BRjzf++cupMjoU3/Tj/B6Wo5zIdfJlzbX1/6def71y65em
-	 she/vv9IoIK+ULYPgDPtVmlS+ms5CSZ1YSYPEp7CTMcWrY4nhgmeZH4Ttd9nN8BvxMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058191;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=MC7PHNi667dQIEey5zMl0upNfTsvDmZJJre1UG3Yrcs=;
+	b=pRekwZG1xHAfzUNRa/5Cb/eXAGQyxe/iCihxaf9nwuqt455fmdTOeGYAdrno06vO/+bh
+	 mfPzK2ZCt/asayk8lu8cD9dVr6mwL4srLKk9JZfzpEBKxLDwmhDSxbXKvTOq17A1Bb5AE
+	 nxkcm+m96HUBldAoSFRKtSJQ1uxLdun6lY6NLNv+YDI+I+Y9zE48bbU8g+NDloIRkyFLv
+	 QSTuj1FtW5R/kfcKgBmoMVrXOSE7CEAgBKCvraws2LtN7gM8OU5aDFPkNXWLM/yy/Wb2o
+	 YNI/YEuCSy22HTuCUAXmsR9tqtrQlDs/qMKtjyD/60kA23ccl5zm1LE56NKG56GJGAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=hxmAv9Zd;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=kv+oDWAU;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C3D606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:02:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C3D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=KZOaJ+12;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1818606A31C;
+	Mon, 30 Nov 2026 17:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1818606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=hxmAv9Zd;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=kv+oDWAU
-DKIM-Signature: a=rsa-sha256; b=hxmAv9ZdnrYHMaeYrUTC9Z1PA/Klxb1PrkparjSjJFusohSVbelVPSr62rqTWshLWkTnbmpSbCG7WIn7FqyCsvcHZYQdn0wBx7dQqNiPBcWNjpmCj1MlSeIJjAxUrys3e2lx4kDtWDeUx04mqjuOBjgGsbOFJ5FDA/K7R3j/eST3Sri8QttAHcokUWNVG4SUm++0INBXEWwvpqmwJH174y56MK8MYKAFxX4SpTXkrb9yK14sW5K9QTpYTPMuVR3z3PbZQddcIaIfhPHkreVeA3zNutD23YSpoNfMjZG2K657E+1EZIULcgLpLDVdyieq3N7oAGOOMxpvasYOKQir5Q==; s=purelymail3; d=atomlin.com; v=1; bh=l0oOO3dC4ZtpfS/7LkhVFGPtXJTMoaPAqNTg9qFViT4=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=kv+oDWAUCJmAajUct0iJsHg7jdddZyXa+h4yASMkvjeJzj54+DQD2AMtY47cAqT12EKohTNeFM+YdqQeZ5S0+MWZSMkr/POtL9TYId0Ud7oCWerGcZSZuikCKIoWMxFnBrkNV4Cd/EP07112YoiSp5ItxRgcY7LyTHJexXasTt5PMNouyUT5MA0P16YM9J7ow4SUCQ57aQQEufy0hpLIwzWd52+XR6oxuP8iLq3ARfEGqzZshhRmj8gnPPQ1/5ISGrab0dpzLNY0bUC5yP7kfloNsv5zwUvTOqPTecrmlFfHrO4KTU/88nJVQcz59Q9Rn+iXuer97uojTbQ27PRUkg==; s=purelymail3; d=purelymail.com; v=1; bh=l0oOO3dC4ZtpfS/7LkhVFGPtXJTMoaPAqNTg9qFViT4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 223663431;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 17:00:13 +0000 (UTC)
-Date: Mon, 30 Nov 2026 12:00:09 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Marco Crivellari <marco.crivellari@suse.com>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de, 
-	gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu, 
-	dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com, 
-	ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
-	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
-	nick.lange@gmail.com, rishil1999@outlook.com, linux-doc@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Message-ID: <hzd7pw7wpspc5tqmrrke3j2gwonfikeo64maafnfuzmwazwuz6@3w5sruukme46>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <CAAofZF4mDp=3_AVNktzaKQhqk67Vy5FO6U8QhisPzZ9eSM+tXw@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=KZOaJ+12
+Received: from [192.168.166.159] (unknown [4.194.122.144])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 0BCD120B7166;
+	Mon, 30 Nov 2026 09:02:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 0BCD120B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796058182;
+	bh=MC7PHNi667dQIEey5zMl0upNfTsvDmZJJre1UG3Yrcs=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=KZOaJ+12SIOu/1x8iqL4koSSbjmHm/MkHQ2B41/VBmxhv1NZqKbkbM6CK28ErHdoP
+	 H/zM96F6b6qKUk50yTnGdl8dq9wbcZfT7oqEsHoyUFvtazlBkzgRU4B8q5hJy/Jtau
+	 TNKtSFvFdmSbwYalO6+wzisHEolPFa2ClbOdyP+U=
+Message-ID: <e0151b45-88b8-46b6-931c-15db5d2112c7@linux.microsoft.com>
+Date: Mon, 30 Nov 2026 09:03:02 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,47 +53,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <CAAofZF4mDp=3_AVNktzaKQhqk67Vy5FO6U8QhisPzZ9eSM+tXw@mail.gmail.com>
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+User-Agent: Mozilla Thunderbird
+From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+Subject: Re: [PATCH] MAINTAINERS: Add dedicated entry for Hyper-V IOMMU
+To: Yu Zhang <zhangyu1@linux.microsoft.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ easwar.hariharan@linux.microsoft.com, Robin Murphy <robin.murphy@arm.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, Jacob Pan <jacob.pan@linux.microsoft.com>,
+ Tianyu Lan <Tianyu.Lan@microsoft.com>, Mukesh R
+ <mrathor@linux.microsoft.com>, Thara Gopinath
+ <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Dexuan Cui <decui@microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>, iommu@lists.linux.dev,
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261125074331.25190-1-zhangyu1@linux.microsoft.com>
+Content-Language: en-US
+In-Reply-To: <20261125074331.25190-1-zhangyu1@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 10:53:36AM +0100, Marco Crivellari wrote:
-> Hi Aaron,
->=20
-> On Sun, Nov 29, 2026 at 5:56=E2=80=AFAM Aaron Tomlin <atomlin@atomlin.com=
-> wrote:
-> >
-> > Aaron Tomlin (3):
-> >   sched/isolation: Prevent out-of-bounds read in isolcpus=3D boot
-> >     parameter parser
-> >   virtio-fs: honour isolcpus=3Dmanaged_irq in queue mapping
-> >   genirq/affinity: Restrict managed IRQ affinity to housekeeping CPUs
-> >
-> > Daniel Wagner (6):
-> >   scsi: aacraid: use block layer helpers to calculate num of queues
-> >   lib/group_cpus: remove dead !SMP code
-> >   lib/group_cpus: Add group_mask_cpus_evenly()
-> >   blk-mq: use hk cpus only when isolcpus=3Dmanaged_irq is enabled
-> >   blk-mq: prevent offlining hk CPUs with associated online isolated CPU=
-s
-> >   docs: update isolcpus=3Dmanaged_irq documentation
-> >
-> > Ionut Nechita (1):
-> >   genirq/affinity: Confine pre and post vectors to housekeeping CPUs
->=20
-> Feel free to add my Ack in your next version:
->=20
-> Acked-by: Marco Crivellari <marco.crivellari@suse.com>
->=20
-> Thanks!
-> --=20
+On 11/24/2026 23:43, Yu Zhang wrote:
+> Changes under drivers/iommu/hyperv/ are merged through the IOMMU
+> subsystem tree, while MAINTAINERS currently lists the directory under
+> "Hyper-V/Azure CORE AND DRIVERS" pointing to the Hyper-V tree.
+> 
+> Move drivers/iommu/hyperv/ into a dedicated "HYPER-V IOMMU DRIVER"
+> entry pointing to the IOMMU tree, with Yu Zhang as maintainer and Jacob
+> Pan, Easwar Hariharan, and Tianyu Lan as reviewers. Keep
+> linux-hyperv@vger.kernel.org on the mailing list entries so the Hyper-V
+> community stays copied on patches.
+> 
+> Suggested-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> Signed-off-by: Yu Zhang <zhangyu1@linux.microsoft.com>
+> ---
+> Easwar, Tianyu: please let me know if you have any other thoughts or
+> suggestions.
+> 
+> Wei, Haiyang, Dexuan: feel free to chime in if you have any feedback on
+> moving drivers/iommu/hyperv/ out of the Hyper-V core section.
+> 
+>  MAINTAINERS | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 44540a1eb2b8..dcdc73e9ce6d 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12448,6 +12448,17 @@ L:	linux-media@vger.kernel.org
+>  S:	Maintained
+>  F:	drivers/media/i2c/hi847.c
+>  
+> +HYPER-V IOMMU DRIVER
+> +M:	Yu Zhang <zhangyu1@linux.microsoft.com>
+> +R:	Jacob Pan <jacob.pan@linux.microsoft.com>
+> +R:	Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+> +R:	Tianyu Lan <Tianyu.Lan@microsoft.com>
+> +L:	iommu@lists.linux.dev
+> +L:	linux-hyperv@vger.kernel.org
+> +S:	Supported
+> +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
+> +F:	drivers/iommu/hyperv/
+> +
+>  Hyper-V/Azure CORE AND DRIVERS
+>  M:	Haiyang Zhang <haiyangz@microsoft.com>
+>  M:	Wei Liu <wei.liu@kernel.org>
+> @@ -12470,7 +12481,6 @@ F:	drivers/clocksource/hyperv_timer.c
+>  F:	drivers/hid/hid-hyperv.c
+>  F:	drivers/hv/
+>  F:	drivers/input/serio/hyperv-keyboard.c
+> -F:	drivers/iommu/hyperv/
+>  F:	drivers/net/ethernet/microsoft/
+>  F:	drivers/net/hyperv/
+>  F:	drivers/pci/controller/pci-hyperv-intf.c
 
-Hi Marco,
-
-Thank you!
-
-Kind regards,
---=20
-Aaron Tomlin
+Acked-by: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
