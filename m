@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796022052;
-	b=ziWjAa+pGkInxgmZgGkyYSMG5j/TY1owyMpxvp9dLcb7SbUzzagn5BXyB4nPvHglNUpn
-	 muJCs8G6XeYRW15xG8ZaUjVCnqckQ7dOErQNI3WuLJs9oXblK4z+fOhbsaM3T4awOIqli
-	 Nt1oEi8AKlD/WVzeVz6Y9QFs/B5y2CL7QQe1kz0ZPc58p3wHAc33hAUz/cQjcauzpCaY0
-	 12Bw44acKbjbEghqTtHy/vjDfSV2LDRRVRWJT7pZk7ukAh+lGbAep2OS+xj/Nu21lgLaf
-	 3S0AU7xp4JabnKoPYTj99PjCC8rjleKCm9EvZEIxULwnAHBxLEsrbqM9vOE3qWKVzQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022052;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=t5U2fWCXh1d9lTojfSJQAZXZwsxGgDk2I/SJgtF+r5o=;
-	b=wB592qirCq4JcTwQjRU3cI0GHFmn5Iaa/Rm9uw9McI6mt/ThuFBt6C95f8XQCKG5RJuY
-	 338ZgvlFQCOXMVwqBVO7NYBXoBkRfLQmHCycDBn9V7+qFj/2binaiH7r/Ce85EzmUN3eo
-	 9urYR9ccNQ4SaPYevfL5GfWE9dYj11NYAITcGnVdsVYRIa9QrQcATv/lhR6FGBoz3ufLG
-	 DV3+ENHqWPq13QAdn45Frqgkx6+lvxoGRTDu5xnYd86Sy+EJ130Us4r8cXBSlxd3A8ewx
-	 9E5PhkYHVlSK/v6kLEBnBPdKg2HxYdOYrMfXxrk/dp2pCkxE/4TP06bVhVhG3SXcdLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FqNMLAYx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.7
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012007.outbound.protection.outlook.com [52.101.66.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796022071;
+	b=bwK/GZJiQy1fAZbRg2jz6P4XZA1u08k060LJuu9/WfOgshHvBmbTVTCieBMeXnRhxipv
+	 74cO1FQKn/i51v4p409DtAaU/fgPvqq/ep2m4AnY+5fV/pcRM2YS/KlxxK0GSvY8Lj1Nr
+	 ThDiSkKNax9RqwftPdRB8zHU7GcHNRSKq2kJW5SegX/65TLs+Bg2lZsan0ZNs5b1nP1YW
+	 YfbOi0vsDmt34UsWJPKemYe3hCVgipXG9tTINfUBlB3qvzHOLGBysdQrFnX9xq059cExN
+	 4C0NuVN5Wj/OHhHnQTFg1AmnNeUdM/5/fRtuNSSfuNvDm3dQjig7cyxStn0VwegJ7IQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=teKRb9U1JQXYl35YntRr9laucD/h2Ph7KLVdmsCzk9g=;
+	b=I6vSn0HdAsW60LjBtAzkMCd7c2IvLsVeAridz2VsdieAz0qUAHsEmZzdZBRaLdiNNb8w
+	 rBJvOD2oz8m0rbQ09UJZ+1Cub9NDC2FeN4WcdBxBvgaUOigN5ksz2DJ7XkI11f1rEldRI
+	 SkFaHNOrkRtXwDRn6b8Pv0/C5DsQPsGGAvaRexWzuqkBdL3Wdm1P4Jtv3PtKU1WVN/Qpd
+	 1B8yyNfbbZOqIoOBOC4v9hijlxn8YwcYu3pTwrNmFA7SUIQ+URmIfDkqnAr1Aa6HcnqNb
+	 XVTxHVup0TBpqq0nMvk4fHwi4d8T5mutUVsy5GNmzYp5wo93333kb5ftBAxw0qMIbLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yx2iz99S;
+	arc=none smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1063C606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1063C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB50606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB50606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FqNMLAYx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qyfod0UH0kNjdjrIcaRZti1/jdQbiAG2JxNfqbIOORURR+ifCdLRrhx26qyKJywfks2mKGe6qZw+FvBTxLBVRZLdLBE/cIRAsaSjtf+vgG9ZQiA1y3cvrDeQLERXk4CAe5O7Gifyq4RfEN/0ojU2G28kA7yEwZ59O82pQF+tFiMseqvJO89iKLlTI+l4a7EmHWGvU5CRG+/JK4YkRPF3dUmovNL2Tld90i//WhZwJd4hasQpbIJye7Nh6E+X4aO0GBDsbwYTL4lWEY6FNmnOM8lI/DGhdjZYoG7Bq8y4dFo1r/eaCMrxYZZ0MnypusknmGQfaS7kN9wQtr+CqqgPpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t5U2fWCXh1d9lTojfSJQAZXZwsxGgDk2I/SJgtF+r5o=;
- b=dWX5VQ1eKWsUSUD+MPvOIqtUYzQcscoiRq9QFcVGaauIwppk7hBUcwuSvklwsfgY5R/u/hxFagtcrfK6fPwPQeTVtNjo4JyoKovysCSP4AkOyexSCT1IP9armE0wxoSNQk484gjB1aImuYUVsaBd1kqesPoHLDCGDpj6KYxpu+LOF7VugHmhQ7IioWHN8Tbx1FyApAAaXCJ86Aj5w+dbHF+hRRL2/rhY6nWelYDK2lcWzTwadxHPmLDQFkMsMyTr4SLI7ta7Rs6gZYikiXgKS21Vwa7bs8WyXRGjVzuRxN2mdkdr6vg8zDgG7tG69DOFPKbGBb6Zp1jgPWH1FjJFjA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=qq.com smtp.mailfrom=foss.st.com; dmarc=fail
- (p=none sp=none pct=100) action=none header.from=foss.st.com; dkim=none
- (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=t5U2fWCXh1d9lTojfSJQAZXZwsxGgDk2I/SJgtF+r5o=;
- b=FqNMLAYxKQ2QcTH5clxegSHJ52U5to1qGf2JVI2vL9YCCkRu5Sy5mZEBAEvNpiXnSSvLaL/qPaUdeU2Kg2GmG2swLNepoWkGgd3LLI8ZWp289QB98Nk5vsKbtqmr4LNJTSDgYzNVAXq1LHFVQ5o8WhasCImqxlrPZ6o8BwAC9yriRelF0DROL3yfmt5irlNvo/WM9WXDeJhiHxx9Lkwagzpd8zJVpAMLTakq/Yn+oZx5leP2EtKVahuIRFI3m5+ZpBCGJqRpA1CqUbUMgiHeXQQ7AL427g0oGaLye9iqQrqbGZWrZcWkldhVeiGSrmnN0l57LM3nX8smU712zUZncg==
-Received: from VIZP296CA0008.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:2a1::8)
- by DU0PR10MB6273.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:3ec::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
- 2026 07:00:46 +0000
-Received: from MI3PEPF00008488.eurprd02.prod.outlook.com
- (2603:10a6:800:2a1:cafe::1c) by VIZP296CA0008.outlook.office365.com
- (2603:10a6:800:2a1::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 07:00:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MI3PEPF00008488.mail.protection.outlook.com (10.167.240.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 07:00:44 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
- 2026 08:01:49 +0100
-Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
- 2026 08:00:43 +0100
-Message-ID: <e7790eb1-d7e6-4556-8087-cc6aa9f6608f@foss.st.com>
-Date: Mon, 30 Nov 2026 08:00:36 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yx2iz99S
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so9640199e87.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:01:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796022069; x=1796626869; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=teKRb9U1JQXYl35YntRr9laucD/h2Ph7KLVdmsCzk9g=;
+        b=yx2iz99SU7GlQ+bbVGet8U8yThjMeu56E9Gd9X0dqUEkJtH7P4UC+eVyKMHfW7g/gK
+         Uek50fu7cD01FrDH0m3QC8ReTPR8WmO83w2rI+UKlnTPEz03SACrWT7dZJ6Ej1oxHMaF
+         5W9cmcX33siWVNElZkMTsVkpKULzp4/tlwsgJ++MVAM6XsOPpMeMiFsy1D/W17PNjBRE
+         xAh8mmHpgCbYr0Dr64K/ej/jyFc85dFUzWPvveTmaqeat9TXvr2akXSvL/zJInwH5ct8
+         4FVXf2rl3ZEXAueGn6b96rbEZTUmGk4tAz6nYQfzWDPaofFdZ05Dp0miFNL4UFNmIalU
+         6K0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796022069; x=1796626869;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=teKRb9U1JQXYl35YntRr9laucD/h2Ph7KLVdmsCzk9g=;
+        b=KialMxmAJ5ZwkdHoOUErqjNfiBO0qVz6w5DOY8s8z8RJwgjMhFoEDUUW/vU5U/YARx
+         R2sx0xD1U41V0QTSxbtqYtHrco1bgU8gQqbKZbjILwLYFUXTwPtaUzLZaDr3YyQMZ0aH
+         ZtTYjRJL8tVKKBFXNg0hsJJU6JFkinduhqDdnseEXLDQi68XqgriuSfDp/qWvKV+NzAC
+         ooxWQUpVa1iC7h8xGZqzMzuSBnj0/sUBC7xz+9+w7UpFyJ78B2laqz55B/JNkGyC+6dk
+         10ptFt4IgDqFjTuZKlftTk6uC5Li08TcwEA78aRRUQ6p3SRAC2gOBlcAUJeRAi6NXE+A
+         n60g==
+X-Forwarded-Encrypted: i=1; AL+hErEjXdXZtamtgh1xh61ycFoP99O9zps/hDKcOqcpoW8MrYVzMmsh/OxiZiwUui3lu4f/v92+yZgWawoVki0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95huBP8ssB7FamLyeVjPUfJmB2rKaM+FXbZGjDMIZSJyT/zi3i
+	RFhN9qxM1N3S8oJzECkrTmvp+sRx9UCkH+K2qRXMLEFdO6KcnEdW0RJFrstrK21d
+X-Gm-Gg: AZFdTZf5ewbs9CWukiZKCLMFQEM4z0P97PfyEjBL44teY+Gk9f+qEIFfwU+4BV9OipM
+	fOSqC2uzfOy6VQbB9eivq9fiTLqoEZEUHaEv8ecIzJq6/Jn+seqYpn4yh+4bBSPfuBcdWjHvCwN
+	WM5d8b/PnkHQii09aNAO94dWOWqA1CnR25PDkoYZ1oz+YBePgi2uiVM8burCw3skUKKzg7Ed/1H
+	7dD1f+1SW+GFoXwnHo6lkWSwb8G8nZwclcR4oa78mcqObH+Ml6jKsGXX+wIB38IIoj12yHCBjSz
+	cHkZtQn4eWpR9QouVWUAP+m0C+ogwqb3uflOHQS//btJb/s7ivrYcc1nXzn1whalTWDV0iY81nF
+	QUb3B/bchEPhskY/JoDrV9RdoIgIR9PgTuZxYiNpCKUDVFpUNZ5fTJNR4l7BWm3pXhMLP5NXNJr
+	JW2+U60Sg+maE5kjjjWWd1SE+/3HtJyrsyB3U77InFF4lGPiUidLXJUf0Ks/AwMr1vFA4wxPqZg
+	MB5nKNvd+RxwBEvdH6Hp3+OVg0ee1ufLx3i0bRzEPvNBv19pdkmDRYJQf/3ZBNC09l7wFaR1gBe
+	4ac+Whm2SYht+zFEBfhgLrd92N5M9dXaOkqvcCIXAc+Kvp4Z3dBrfxQpI9DekM8GYhJD8gXALvV
+	G2oTEeduj1g==
+X-Received: by 2002:a05:6512:2314:b0:5c0:160:6dae with SMTP id 2adb3069b0e04-5c1bc7fb288mr9241806e87.24.1796022068951;
+        Sun, 29 Nov 2026 23:01:08 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd04fdafsm7979302e87.61.2026.11.29.23.01.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 23:01:08 -0800 (PST)
+Message-ID: <bd689775-92b2-4d56-be01-9a00c061709f@gmail.com>
+Date: Mon, 30 Nov 2026 09:01:07 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,84 +94,181 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] memory: stm32-omm: fail probe if runtime PM setup fails
-To: Jiawen Liu <1298662399@qq.com>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>
-CC: <linux-kernel@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>
-References: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
-Content-Language: en-US
-From: Patrice CHOTARD <patrice.chotard@foss.st.com>
-In-Reply-To: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [PATCH] iio: dac: rohm-bd79703: Fix full-scale voltages
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Joshua Crofts <crofts@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <0723d51fa973f0204e1c436c08a784b7b1cca795.1795699121.git.mazziesaccount@gmail.com>
+ <3ec029d6-d53d-4cd9-8582-a15cfd3eb4d1@kernel.org>
+ <036d044a-67ef-4716-aa0a-cdf3108c12e4@gmail.com>
+ <awljZLpARRVUFqbI@ashevche-desk.local>
+ <9291049f-987e-4402-b32c-12c33c7aaa33@gmail.com>
+ <awly0_hYZ07aeRYV@ashevche-desk.local>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <awly0_hYZ07aeRYV@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008488:EE_|DU0PR10MB6273:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8ea649b2-4557-415a-f4da-08df4eafa7c2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|261009223027099003|22082099003|18002099003|260925021911599003|260925022911599003|260925021311599003|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	bgkGpngoow6ZUn80WHXeFroCYhL8lprfcr0j+uNrVIhDAZT2/OYk3eqo0s/tMQxvBWln4R6Mik5zPqQXT+Hb0r6QRm8VLN1Bf21Ln1FgPlQ5JCSJm769X5l//87NVY/rA7kLYyhxUhh5NWpLq9MI6Qc2hcEtziZSlkjhFgdJQ+6V54xQJFbPZAEIj5QnqGtG3dMqlVwEt4YprloL2pKnc6w/B4m/IURl4856lWTSmVJreAUEqnWTaZnfo6IncDSKustK4gFRc/yGRQC2osgulK7pNlGMBzkWbcxj6XCa+d0l4Tx4KbouHYo+ZI/+FTuzLpWm2KgCd2Pb95D4k3gw7DXmTLJGewULVvLMNJqCFvqkQe+92a8yMXgDboiP0hkGa4mnHQKMS1rULhAgoh9Ql/1TCjK/JusFAGqG4t7QX6ll3TPxYDhItfvtF0THzmMr6DYvXwFIYULrQKV2s+8+8cH/JzQe9D3hAZAEBZ2eNVIA/vuPnWJXZL9Bh5HR5unowG8GVCFUAbyyyIUFhmeF0L5f39boRec5OrK/GpXRrNmJnoLWQrW25tAQl9RCoD18bODitcz+g6uTnJrLeBbR+k3ZZBExFHRA1Jban2be6khOSoe1F9eJb6MdpwIHg2NcjZ7cksmwmyCrX7mpuGJFCcCkt0+iJUtM08TD1TBOa/XpGtiPVJlV1VDiM/pJeKnmyCvJlmBCfYirEKDDVnzC6A==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	tsO5SpSYHi37IDz4BOgeLrkOZbBhreuIbK8r8qBs3t6a5Xg0TqPa7QEedUnt54MUNyi4pHml4AlDGQa0nuNRT2wKoIZhu45wU7qpgFdJd4sq+DPwQMybLyxQi+CjowSjf3IxANyuoKgucE+tFDXAx0K7I/MQmCDMQxK/NQPY9e0jTgtSYd78IBC34xz1/AAPkY8vSXzihxfEGbNUpFuV+pa7NxUpyUgAgDMI2yro3cUxpsd95FujBbeAF1ytJZzEyTn2a7fmBgm+5091IQ96164CNT9FuQKO/O8P6tgtRxZFpuBbv4kqKcU9GNnrZpeZ2gwskoQOwV7+ZJyQvzA7SflHRsBpTsb6gKsAoNaj4emKwADwJu/WRfETMIgqioZ+CgY0naDLb9hR4Kl58mu3MtYhYfZPg2jDayZjUvcFgzFnv8pk3MTHWk/ohtJfn0BS
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:00:44.9370
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8ea649b2-4557-415a-f4da-08df4eafa7c2
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008488.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB6273
 
-
-
-On 11/29/26 14:44, Jiawen Liu wrote:
-> stm32_omm_probe() ignored a failure from devm_pm_runtime_enable(). The
-> helper rolls runtime PM back when action registration fails, but probe
-> could continue and later require runtime resume while runtime PM was
-> disabled.
+On 27/11/2026 14:08, Andy Shevchenko wrote:
+> On Fri, Nov 27, 2026 at 01:46:12PM +0200, Matti Vaittinen wrote:
+>> On 27/11/2026 13:03, Andy Shevchenko wrote:
+>>> On Fri, Nov 27, 2026 at 08:34:22AM +0200, Matti Vaittinen wrote:
+>>>> On 26/11/2026 15:31, Joshua Crofts wrote:
+>>>>> On 26-Nov-26 14:23, Matti Vaittinen wrote:
 > 
-> Propagate the setup error before configuring the OMM or populating its
-> children.
+> ...
 > 
-> Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-> Signed-off-by: Jiawen Liu <1298662399@qq.com>
-> ---
->  drivers/memory/stm32_omm.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+>>>>>> +	int vcc_mv;
+>>>>>
+>>>>> _mV is the preferred style to denote SI unit variables.
+>>>>
+>>>> I have discussed this before, and I disagree. Regular variables have been
+>>>> lower case since forever. Capitals have been used to scream "Note me, here
+>>>> is something unusal you need to pay attention for" (like macros). In my,
+>>>> admittably not always humble enough, opinion, the whole "denote SI units" is
+>>>> stupid. I haven't yet seen an engineer who wouldn't understand the meaning
+>>>> of vcc_mv in this context. And, to be very blunt, if I saw such an engineer,
+>>>> I would rather him stay away from the driver code. On the other hand, I have
+>>>> seen engineers who have spent long time with kernel code, stop reading to
+>>>> wonder "Hey, we have capitals here, what's special with this
+>>>> variable/member". So for me a change from vcc_mv to vcc_mV makes this worse.
+>>>
+>>> And I disagree with your argumentation because the scope of discussion here is
+>>> more than just millivolts. We have (in practice!) already a problem with mHz
+>>> versus MHz. Yes, in real life.
+>>
+>> I see no mHz or MHz here.
 > 
-> diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-> index e5d646e0a13cf..2d0c8fe7625be 100644
-> --- a/drivers/memory/stm32_omm.c
-> +++ b/drivers/memory/stm32_omm.c
-> @@ -337,7 +337,9 @@ static int stm32_omm_probe(struct platform_device *pdev)
->  
->  	platform_set_drvdata(pdev, omm);
->  
-> -	devm_pm_runtime_enable(dev);
-> +	ret = devm_pm_runtime_enable(dev);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to enable runtime PM\n");
->  
->  	/* check if OMM's resource access is granted */
->  	ret = stm32_omm_check_access(dev->of_node);
+> That's why I pointed that the issue is broader than just millivolts _here_.
+> FWIW, mHz is in drivers/iio/imu/st_lsm6dsx/.
 
-Hi Jiawen
+If the problem is with the mHz vs MHz - why adding weird variables 
+elsewhere? In my opinion, we should avoid blindly following general 
+"rules of thumb". And we definitely shouldn't invent such out of very 
+specific cases.
 
-Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+>>> So, that's why it's better to follow SI for all
+>>> SI registered units and stop messing with the multipliers.
+>>
+>> No. There is zero reason to use capitals in variable/member names when
+>> intent is clear. It only hurts reading with zero real benefits.
+> 
+> It's clear for *you* or somebody else who is not the first day in IIO
+> development, always put yourself into the position of unprepared reader.
 
-Thanks
-Patrice
+If you consider someone coming outside of IIO (but someone who has spent 
+time in-kernel) - it is likely seeing upper-case variable makes them 
+rise their eyebrows. And no, VCC is not used only in IIO. VCC is pretty 
+much used with a wide variety of electronics. Besides, I don't buy your 
+claim that "vcc_mV" would make the meaning of variable any more known 
+for someone who does not come from IIO than vcc_mv does. To me this 
+claim sounds just plain silly. If you know vcc is a voltage, then mv 
+-suffix is really obvious. If you don't know it is voltage, then mV - 
+suffix won't help. I really have a feeling this is very made-up solution 
+to a made-up problem.
+
+To me, (I don't claim this is how things are, this is how it seems to 
+me) comments like this are a symptom of: "I want to show I am a Very 
+Capable Experienced Kernel Developer and I want to feel important" 
+attitude, rather than "I genuinely believe this is an important 
+improvement to the contribution, and I want to help the author to 
+improve". Please note, this does not mean I didn't appreciate your 
+reviews. I do value many of your findings, you tend to add also some 
+very valuable comments.
+
+> SI is known for much longer than computer even exist.
+> 
+>>>>>> +	int vfs_mv;
+> 
+> ...
+> 
+>>>>>> +	data->vcc_mv = ret / 1000;
+>>>>>
+>>>>> Better to do ret / (MICRO / MILLI).
+>>>>
+>>>> This is another thing I've discussed also in the past. If you genuinely stop
+>>>> to think this, why would MICRO / MILLI be better than 1000? Which one brings
+>>>> smaller cognitional load, huh? And assigning the result to variable vcc_mv
+>>>> makes units explicit in any case. And speaking of SI units and scientific
+>>>> accuracy, what actually is MICRO? What is MILLI?
+>>>
+>>> Then what prevents you from adding a new multiplier to units.h?
+> 
+> No answer?
+
+I think I've said it also earlier. In my opinion, we should not 
+obfuscate 1000 with a define. To me, 1000 is as clear as it gets. If we 
+have a define, then there is always a chance it means something else - 
+unless we go and see the define. Like in case of MILLI and KILO, MICRO 
+and MEGA.
+
+> ...
+> 
+>>>> Micro is 10^-6! Milli is 10^-3. So, this becomes "ret / (10^-6 / 10^-3)",
+>>>> which is plain incorrect. So, instead of making things better, this
+>>>> obfuscates stuff even further. So please, let's not spread this madness any
+>>>> further.
+>>>
+>>> Because kernel does not work in float, it works in integer space.
+>>
+>> This does not mean Milli is same as Kilo. You were the one who ask for
+>> accuracy above (even though it really just breaks the known convention), and
+>> here you demand obfuscation.
+> 
+> Yeah, it would be nice to have the stricter rules about this, but I see the
+> problems it may lead to. For the given case we transform the value in MICRO
+> volts to a MILLI volts using a ratio MICRO / MILLI. I consider that much easier
+> to read in the code and _understand_ what's going on.
+
+I understand the intention of explaining the transformation from micro 
+to milli, but I genuinely think this is a very failed attempt. We are 
+reading code, not documentation, and if code says:
+
+ret / (MICRO / MILLI);
+
+it says we are dividing ret by a value, which is MICRO / MILLI. In order 
+to understand what resulting ret is going to be, one must dig out what 
+the MICRO and MILLI are. This is extra step for anyone who does not know 
+what they are, and also an unnecessary (although simple) computation for 
+anyone who know what they are. It really is not a documentation but 
+obfuscation. For unit conversion, one would logically expect to see 
+_multiplication_ by the ratio (which, of course, would not work here as 
+MICRO and MILLI aren't what they are supposed to be). This is just 
+obfuscation to ... Somebody else, who is the first day in IIO 
+development. Please, always put yourself into the position of unprepared 
+reader.
+
+In my opinion, if the transformation really requires documentation, use 
+real values and add a comment.
+
+vcc_mv = ret / 1000; /* uV to mV */
+
+Do NOT add some strange inverse unit division with bad defines.
+
+Now, when one considers if a comment would be needed in above code, 
+seeing the 'ret' value comes from regulator API and goes into vcc_mv ... 
+In  my opinion, this really is not something that would need a comment.
+
+>>> We don't have fractions without keeping a multiplier in mind. I do not
+>>> consider this a madness.
+>>
+>> swapping 1000 to (MICRO / MILLI) - where micro and milli arent what they are
+>> supposed to be - is madeness to me.
+> 
+> And opposite to me as we may admit.
+
+I admit :)
+
+Yours,
+	-- Matti
+
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
