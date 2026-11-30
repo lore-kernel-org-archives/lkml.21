@@ -1,74 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063429;
-	b=rr0AXEUGe3/VMq+aodInsEjMkkMMBDBBKyMqA0ajiNV06nUc3neDZyrF7RbrLNqmHdMH
-	 4einsUfJN95AiBzqWc4osmbkUn+O7mD0ay2W+yHWzWy2B3MuOaCVM1x1aGBwwSd//wrb/
-	 XT5O3s8aMwtT/+GZVl9beiyDCSl7tZNVnC7omBukoY7AeEbw0XuvGfJsdmVKH8+yCsxo3
-	 xfW8fWA1v9lI39VjiP6LQrvfgH+0sGng6/jqYtxJNkc4fp6kYqLHdCzre74ZjwNFX3Jtx
-	 je3NZcolVZwExn5mnBaCuQkPIvY+BNv4/P0QRZyPfkU14FpQ0Tk4BhRzIBeBGYP847Q==
+	t=1796063435;
+	b=dbNKxcqhD+qrr47/EJtdVwVRJnAaapCQV8AX4A6U6lbFZinI4rsoeFN92+tLaVj6bC8Q
+	 WrC6SpVsO/GUws2upDE+eaBpFSM255qXb7jk0t0SmjfSzlZVz6Sy0fbsYD2fmIkue+N5x
+	 z7xwwOEdObAZicW1dizZPpS9zWopSc2H8204KGd8yTAZks/70onXCVU2OZwyDWQLpJ/vX
+	 JIwb0780fY5Q1cpIzPVLx//IUuNQZmzpwUAHRl+xpPAJXTc62Jtc3vqRhT8oWivuDrDiU
+	 rg0TpZ757rYsjJaZTkGj8moAjZwmtDEEF7O2OMnxcD4Eerm8Nqd/fcNNdC3wrMNFIow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063435;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pr7jBE97Ia0ZDEf015RpWg1d1nYTvHzCbOWpsVlGlL8=;
-	b=uAnunxbiGfpc22K9fLCiy0HHDwt73oaiTEIjFqpOx/pfuCORxW0qGIavZbxMF4h3065+
-	 S0/46rKSfzT2uv21LpVKQIQKfE5HAqAj7FNmlrbJP7i/CxGKNwzgjJWNT2b0zzXqRcH3I
-	 fvIMe6vf7GdaZSfa2/h1LQbIg8i8EjATNqpU/sLpoqJUoS7QrjcLde795mxkTx1R4zmMe
-	 jkhiaQjfF61xf//MWTo6xMhU3JoJzDuPOw/6YUQLtdws+vUAi9hr0jP7RGITJNwtOfC3S
-	 yPuy4cSIdqJWZCvnCY2wfhHb/v0OXqrhhMF27hqoj4VTGxISQ9pllQRtNpl6z2mfx9g==
+	bh=y30x6b8KMDTofCF/cJKClDKNoGN7octOqm32JLM25Hc=;
+	b=yYXihQ1MIqr+p4Ox1F2YdJFhJkGy5mN845No1mXguZ/UCzZU1p/+0j4SA/JXuJwW177W
+	 y9xHnfSUqP84T5hJiwNSxs0OX8nKQG2TzPcpoMiGB6LxnhtzvQNUiURRYSbUcLKbTs94c
+	 Ae7UnqSOJMgEhmCFHkGeIe9yavW+OwZHLN+2dQ2KpdKXidEnuSuxMzRHoIVeLMCV+vvOa
+	 e2y7GW4iMQsQUohFgQAgfZYnw3vTuPyb54tJQjhcQIf90kFcVcJhtfXgHbxN63gHQRdIH
+	 tJIk1vkx1d7BZWNvU9QYx7EIDOBnL0U/UgMtenGeiMH8fVnygiNLSOtvPYC1MxyertQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lAcX7nMs;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B31606A330;
-	Mon, 30 Nov 2026 18:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B31606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB7C606A6B7;
+	Mon, 30 Nov 2026 18:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB7C606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lAcX7nMs
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X8HpqyGH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063426;
-	bh=I2ZvzbNQ1AUbxhUolKoCgsj7D+pwPmnaxm6GcdlIncw=;
+	s=mail; t=1796063433;
+	bh=95BM9BMUFqHRUER81wT5jxZ80zFQbpw4B2ou+FuKekw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=lAcX7nMsVe5qwk3zvFErDIV/rfSLz5pJHARmbH/SIxkS62MA+F8CJYOO/2YPeTuJn
-	 SVKUBFQGz9yZMZskIitWvmjyYM49drrkiIIE0eWBA84PrDEkff9Fc+XxjUNzY275A3
-	 Aeo4NqNqwb9iAOw6Difc31DmOHiWHgV/1CCA2lxmSVM9QqC4s/ANY6GyPH8XIqORR/
-	 7SWjccLWNDmWBwfsQhWWgwetyPF+Hb5Tcwbnc+kK3B9La2/OzR1bpSmqyLHyZOQaWN
-	 0LCRYGjcFjsLvhEnf1VtrBpHoF7xWmlgUzfNVp1alFhvnISEi0Rv3/5J2rvh3yBbcl
-	 HgIcdZ1g5ahug==
+	b=X8HpqyGHkpGy+jlK9y7oxVkdE3WtKYKbCfhLIinWiEoT6YLP/NkpJ2399XXRl7AAx
+	 QwkPPRTbUBamO4K6DKWmkk6Q4ZN9Jyl0Jyhp1WkONDQmPRzKb98eINRgQ+Gd+qIG7t
+	 00XFudq3eQEITZa7tmjAxr9+il6FYIknXSuD2dhf7iAh0IHUl/qL5a79A7HkuLUnXZ
+	 DBucTNOy47TNU+Pug9QRk5Fr/2k9n8K+rKKIaF6FgCTKWTQvO0MdC6sbMEfWfZwBzY
+	 NUrxp5qGeVcsk84/IjF07ch6ZXcUMvMGepNLbae8Br1HmbOtLYEcN1C0iEWiUXWUcQ
+	 4zkZ1TEZZzERg==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id EFA4117E0B36;
-	Mon, 30 Nov 2026 19:30:24 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C082117E0E34;
+	Mon, 30 Nov 2026 19:30:30 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: nas.chung@chipsnmedia.com,
-	jackson.lee@chipsnmedia.com,
+To: p.zabel@pengutronix.de,
 	mchehab@kernel.org,
-	hverkuil@kernel.org,
-	heiko@sntech.de,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Brandon Brnich <b-brnich@ti.com>
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	conor@kernel.org,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	devarsht@ti.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: chips-media: wave5: Account for sizeimage 0 case
-Date: Mon, 30 Nov 2026 13:29:27 -0500
-Message-ID: <179606297695.348956.3807904301438209645.b4-ty@collabora.com>
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	kernel@collabora.com
+Subject: Re: [PATCH v6 0/3] media: verisilicon: remove unused variant and code clean up
+Date: Mon, 30 Nov 2026 13:29:30 -0500
+Message-ID: <179606297689.348956.13164210369115973770.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019160003.2375198-1-b-brnich@ti.com>
-References: <20261019160003.2375198-1-b-brnich@ti.com>
+In-Reply-To: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
+References: <20260930151241.58233-1-benjamin.gaignard@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,20 +89,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 19 Oct 2026 11:00:03 -0500, Brandon Brnich wrote:
-> V4L2 uAPI states that sizeimage can be set to 0 in struct
-> v4l2_pix_format_mplane if client wants the driver to configure a proper
-> sizeimage. If client leaves this field unset and configures an encode with
-> high bitrate, low QP, or any other parameters resulting in high quality
-> encode, then the driver-calculated bitstream buffer size (MIN_BS_SIZE) will
-> be too small resulting in undetermined behavior.
+On Wed, 30 Sep 2026 17:12:38 +0200, Benjamin Gaignard wrote:
+> "nxp,imx8mq-vpu" variant has been tagged as deprecated since 4 years
+> now. This series remove it and make some context's fields useless so
+> remove them too.
+> 
+> changes in v6:
+> - rework patch 1 commit message
+> - remove pw-bot tag from commit messsage 2
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: chips-media: wave5: Account for sizeimage 0 case
-      commit: d82b6e16ded96fed680eb0bf511891e3aee3bed5
+[1/3] media: verisilicon: Remove deprecated nxp,imx8mp-vpu variant
+      commit: c2860fc0edcd999990564464b518fbada705967d
+[2/3] media: dt-bindings: media: nxp, imx8mq-vpu: Remove nxp,imx8mq-vpu
+      commit: bc38ad1e92786ca21bb26d6d774521184881dc05
+[3/3] media: verisilicon: Remove useless internal fields
+      commit: de3be265186f52f0e3abd8de87b579fa4286731c
 
 Best regards,
 -- 
