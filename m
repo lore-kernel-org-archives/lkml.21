@@ -1,101 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796051590;
-	b=wDNX1pAOZlcz8d3ROmA/vSRaJwEEqtCke/SVC4fN5zpB4I2jqa7IKDnc4srUslal61m5
-	 UQ+1xQhRlwIZmutjxPyRCED9S3CS0duftgs8A6OFNkEbxbg6urXToL9raXb+Qwjwl/9ol
-	 l5KbpY+uYPgJSwfBOJ03kYfl2BTVcluO/itZ5IyJmNyYQUptqQF64Yfn7S8vAcRT6jEFj
-	 WY7RCJXVBZxn3+uDw0Wn9TTNPrSsq5CinTun880P3CeMcz24KiLxKN7zWreLe+yBJsPEd
-	 8hsn2OMMiRBTxk44ibUB5Kq/IclgQJTPJldSz++xpSfzy++5EoNGOlvsWl3gGoJgT1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051590;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796051609;
+	b=CEcs6xgjyDtTRmeqR30mWWqWzh+MCS0iPlwyHnSOgHQEy1YwcpOFJqSEPtz6Y197Irxc
+	 0WwteCP6+uk5izggfcONnDoL2HfRl1SNN7rnq4MM9+QKFBdcMIPTrirAOTdpqXuVQ4apP
+	 Vxf9SODXlk9JXMEqSPTbPCRa1MkOvGbCvKzWQn7sTfS5FH8htmwj0r2+HiHnJnxE/sowa
+	 N+JCKUxnPUwCtW6s2D/tY7LxZ0PHygkms7FfphmlhOOp3XkBeIC6fWRQ966l3WYPDHZTO
+	 SV+fsZz+gAKGD4yGRbGzI7jIAfXADqph/6bE8FSJp4UM01VGUWZDM3fnKDdPJR67qSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051609;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
-	b=3PFgbKC+sWwSoo4NHAN3fUJGzCbdY+1gUQww/mwrmdD0d0yWvjJ6d6b9NdKwAyErrdmv
-	 Ay/i0EgDSdREYJGe7yhFgEA+6NnXYukAtOYYfzJhiPT/rIwV4PfrfOZliZNVuI4UBj5YF
-	 Idvv9gWPm0JJenBVNoMatb6ltSbW6UdBFPZW4dQ9t0RjyQnKUvIyaqa8D88VutnlAg0pn
-	 tr7jtoXAVaCgOd2QWJWjAcTqrg6F7/yvJnq53bMxVaCYrwLLm4L2q1PDL67oRRfmMDdzw
-	 a4rv4Lzf2itaVAex8syfL3gO60Uen1gZpSXI3lTtZf0TSEjzrH8nNvuIJz8EvXOwD8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=;
+	b=4bmfHL9VfTWjOzLSJL4yyBMe0UxDg1+Ay5CK83NPs9+xT4ohPsW2mXvkARcnP3zca485
+	 5Y6FEnXSn5hNWUBNVpoxN3AvSi5/e7d5v1b1L8CJFURBHSoKwOpVVCY56zkPfbkosd8mn
+	 5XvKogvO6OlntyMSy2pHeJO8MDh8idtqN2WANARYvo22WGtPyxyxSq2JaEqFTR71WNXU5
+	 2R6gTFdrXf3WJLzE4t8YdEd2ruXNAiVvRGW1mP6Pg+u/qBldiDoIxqYImXVCccS8ZIq8B
+	 VPPFdpwKDgWs0KPi6C4B9W7tmJuZyhRzFsZeztkAUcTbt/G2qb7lgx8LKARaF/JHarg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqo+uqKO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qqky2nHi;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB97606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EB97606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D5D606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D5D606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqo+uqKO
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71ac798b8bbso6314264eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:13:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796051589; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Cu7zRFNJzDhmgDZgwhnk8Ib/HIsVGFWSX4bY3Hns6etNfThBzx9K73i1JzVjzsXnYr
-         APrfv9i6SBedixTE89qqSQExX25RfSWtqXm+j36PlPc8cpV3RIVAEC7QmtKFjhzZYut8
-         dJsy1/jrBTdwBAbT6HHZeU0TN/D/u3pv3x7F/BEaxjFC2mZVwynoeTr723pPoRPR7hrZ
-         ff8IUuDElJosdSgtosdaQ0OkmHTwTrNILZR+gtNfVabeGirSSzsiNF+6s7+yp+DoaFPH
-         O3G5hkS4zfJJN3I8CN6yoQbkjxctBkQyKoacLakPy6x0y6J45pXEj2k5ZTe/lVQ4qZIS
-         3f/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
-        fh=KOZmM8H9gmJs5cRPzxuk2NIqKXfqfQ0w+JnG+bHDSKo=;
-        b=AIlZeWoV3YVfT9Gv0kR99TYzTBsQBETik4U6n5EbhH7mkkacfXbmpBc3Fo0c8E9aqe
-         1NJnsYx0WpNlHlgRHRTvR6R/JF7whL/NciZ4eY64aT2GHqu66vyLyUS/VvEZmFV3+EAY
-         RhwGa1ai5FOocC3DlYS2zy5DcbXDaofxt53Nc7zFGlGxiepCX+Ois+bGXILHCuieyRiL
-         GxiDnMgXF8uwrwjAvJzWr/1SeuTc/Sk4Yzfuu3biEpuHg7JYxwZp2Wm3rfvXWW4YxJN2
-         Wq5BrZpJhR9dkz8tGzhloEeVRjlrST5tYLT3cKgrCIxvI7nIfWY+dQ7lUMHy7YOUbDjX
-         5z4g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qqky2nHi
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso81416875e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:13:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796051589; x=1796656389; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796051608; x=1796656408; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
-        b=Lqo+uqKOs/MUQV1hC+a38JG1qcUKML98A3a4TXbeh2lYDKYeOe1uz5HQI3gKrfZt/0
-         G0DLGWWzhovpKdMJWLDPLTQ+DtY2sASMu+LZ8kvSGj9Uw0+7zJIGXrFb6FjcACIMfCAT
-         8UBMcxv2Y7+gLVPPfDZlF7GGSAcSYX8nd4hbhFL6uf5ELqt0e9DWLC4pEfNdWhiehcQI
-         sXxJWquf7wlCJW8PbhN3NrXFrmECXb/+IEnKi4AtirZgLYEGiL7Hmg8Sfd5FYgBI4lif
-         O7gTcaHjc90ebynKRvtU/zPKDTACW/+pV7cUsXXKh34uTJbg6NhGvRoynMhDyp5i1C4a
-         7Y7w==
+        bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=;
+        b=Qqky2nHitikAiR7L5b0tyVHZUcjg6tVQLg63ip9PyZz6KhIJDRlm9hDA3oKr9xFstl
+         /pcQOalLwDM8dSOkquvx0eKvgmd0D3O5HpeQYQHYoBz+ZtkTVtx0Hr4HfCi24H8Q+P7V
+         gMj7KF5U6wISxnN0tgesdJ1aG0ioJzTWINlfg5Rpt8ggtRdzywbgQ8ign7pvTNXlvD4o
+         6DkBwmSHd+CHy5guwasMsiDtTzn3K62gd/pHT4Z7WQpv+WZ11SIWoeDza5CDWIqh5gRj
+         xxO4QHCAHqHAaZqYyBmyD6mDHKQn1jKBqiaWyvMVMw64Co8r9/a1yKJJpKwg91FmHnFc
+         Ytyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051589; x=1796656389;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796051608; x=1796656408;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
-        b=h/Gdo2oIgQwPEJEHClgk+h1WeOZXSmwYZqlJqvMmTEsetWWAfhrrtekKBgUJrYeOaE
-         TCRR29zENWT7zsQ4ct3/sKs6Tx5jd/XLqg1UC7Y3kU95bLPPUZTYUlO4pkMQeOrGI35R
-         dlhT2ZyCLsObt0gQdlxkwNVy9dQ5ieN7KGl+TB3WSvKKEp4fdR2sh5FYyWmyQ/EeqxbV
-         Bx2iIoWov872kGjCC4tH5tmHpsSa43V11fCgUgjsYd05ZaeIT94wQvbE9oGdBhZEMVeU
-         jxMWy3zvGWQGPNmNsIvGY0ehevNGP9exlNr3GSwdont5CD/gTErEavFWCnE0D73mQduN
-         mL0w==
-X-Forwarded-Encrypted: i=1; AL+hErFfzRXnxbNMxRwMIiYlLAa5M5nRAW43erTgi8R5ezZnuuU97Zv4O0MKyoFGBdwWVrnLBH7plzYfpTX3cG0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95jKT7qtZUzEK5iWpUfsUNtV36XnFOrpJk4xUxyuA0mF10dLC3
-	QEfcgUfjqgvEzzoegniEecwU3PVoSPNoK4YYXyN4myJGux05DNtIcuIgTepWgUXyyushCLcb6m1
-	gOv+5uBviKwoA1Ffz0oVmhGBmDb047yE=
-X-Gm-Gg: AZFdTZdZ657ZE9zrEMMwwhuZzCa13Dr5gqjDHIH/UuGacYIqn6jJHxkUW6WgTUg8+pq
-	cQ50NmCOGLbJyq9mFArokbQNUhpcN1P3MmXsiD0RluOPRageyNqNwf8Ne7miGywMpvKipnOQU+J
-	kglgjlMT/T0FeGaNt/dclxA5x76tNlIPMURmiAooaNgMY/bCZGrCTu1p7qJO7i2ANvXUJvbDNTP
-	OMk0MwUqg9xgn8goZaoC30o2re9KYwVgmy1liVkaVmNdmPSDMaYDZqeb+r1lpnTxQjSd8LMsYwt
-	y9LS5j5X1SWUmflfLTVIpXYu8mt0dtwgwZfoAdqvsHL0aTDLl4+wEhzg/VLUMktrcD/kQ/pagGD
-	hLoZi8H5IxDbwNEWI8y7jmYXoqkc4VgrXIjc8w7dmvyjseBCcIRs/lV450XAZS/upU++ePDVzQ1
-	SQYxcVOs0n/dQiZ280CmRG/h+amhs9AnA=
-X-Received: by 2002:a05:6820:828:b0:716:e9e0:5440 with SMTP id
- 006d021491bc7-71b865f73c2mr13943870eaf.63.1796051587260; Mon, 30 Nov 2026
- 07:13:07 -0800 (PST)
+        bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=;
+        b=HfMbSMkg+D/vQs1qm1KdTaY5DYcC/B0qvniLltlseOsH4JR1dRWN4TnPbU6r9doqIi
+         cg0vLV1QxaYwuhyAwR4srAkGIrZBV/FWOQ50nfFcZfH1Ct2zlny+QwBG6nm1jDz2m0jg
+         Y9Zx42S0VIbamXlpw1e2R1FQv4k325sbc/K1lJRZ4+4E7uLYORJtH8AUKBHyYCXizlt2
+         eHAvb87UC+lIQ0/afHldaWNjX6uFEA0amhEluljHG6c/SToSn8W2w+zVQ2az6MjzhhNO
+         sfeZILK5DRN/vevbYzmX8dQqH8D+lTp+2vaYARGjx92QGTeVgyAb5cYWYKD04ng/nxur
+         nSAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKWcLf/lVC0b99EphX0EivSp8/g3EAI6Quazyj6qvZNQ/HfOvAyQ7bEzE/t62lVWw3rYMP3phFoZbWaVI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CnxPtpqUR4pfcne0KB4ZLXtlwKw5jPy9KsfpzTqnwimm0M1nZ
+	POsjMkXenu9Kx+A4VRsVFjNMiMRHmBlp0bLJyj1rJpBNUe/mPhJXqJe/
+X-Gm-Gg: AZFdTZfy3G5HeN+lw8u2joUUgf0W5+bR98GHkpuJAt3oBYrG3YjBzRcJo4INhMw0R9u
+	VjQza21dFa3IL35gGLOdMs6c/OHrASrToe0NTOlOx7rtq+gxjZ6iGqYFNOskt0gwsnuON1NHrf0
+	9z6W7M3tqgeEQ6IiO9y96id6HYH+kCjrEpv4+9kL7IRdNUGqgKftN9q95D2sMPHx5x9BbSGEUlY
+	PGJ4UklHEOvG+uZZS4F9sRJOdQwOcSz2quo4lw6K9Zr4q32lsQFYhlRRySKU0ey35KLASw1Jdoh
+	TswOmfOC8a0YG3cVE9aR4pYvIRj4SVQlLs0OcOzdj5tWpvVXzYh+2o12+rjhW9/gE7IOGjt/qS6
+	u3IiJcUS37f+Qbidk+0rKz3ldlJEwRBpRpmAZjS5yQxsuCy4vJN+o8YT1UZSu5FAmwqncEA/nSb
+	Ey4yrDoO8vkchUiPG2U1WtGLMiN9/4gvagwQXCKBp1gRajJawY9C6jve5Ns7P9F0yqBBH3vYKlZ
+	BW4et22BTUROu6bZtqwq8oS18m/Lyi1D2nk/+eXiXSdugEPSq7+6oZIQGxJXph+Z+xa3Ds8+oK0
+	1qtzsZO5QsYzXh9uVez2BdG7cHkl2lbvPNqThIXLlnECYx8ZA+t7YZaUOAX+ybyFqyLv314QBTb
+	S1RJGcHLyRpDVpE+e3+0QWvmB3KWHxDj1psFdlWjdX0qlnAklg6/lLihQrIi54lbfdZCgO0mSTl
+	wgFigsIUMI5Pc306muRS2cybJSHuq3/Xs6oSV0s2aXcvI3+0E4lOEwsis4xC4ZxnpY2NxX2K2uD
+	gUq0eCHuWvUwpaMB2azwVWgMTKCCM4KbbRHF2LY0N2F2LXdqtvjnA==
+X-Received: by 2002:a05:600c:46d3:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bb888097b0mr708062025e9.9.1796051607473;
+        Mon, 30 Nov 2026 07:13:27 -0800 (PST)
+Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fec7sm62344830f8f.26.2026.11.30.07.13.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:13:26 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ Maxime Ripard <mripard@kernel.org>, Daniel Golle <daniel@makrotopia.org>,
+ Alastair D'Silva <alastair@d-silva.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alastair D'Silva <alastair@d-silva.org>
+Subject:
+ Re: [RFC PATCH 00/13] drm/sun4i: Add Allwinner A733 DE3.5 and DW-HDMI 2.0
+ support
+Date: Mon, 30 Nov 2026 16:13:25 +0100
+Message-ID: <GqsRZPNfSYSCQ0c3lKWUbQ@gmail.com>
+In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
+References: <20261130020758.3593663-1-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,186 +114,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123142203.3860616-1-hjf3108@gmail.com> <20261123142203.3860616-3-hjf3108@gmail.com>
- <CAD++jLmHRkL7Zmw7VrV-UFo14nwgMTLB3UVA15vn9JWsvrXQfw@mail.gmail.com>
- <CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com> <CAHi4H7H+=WiAXhDQPRP9epDtzOWFZ+UcMLPVO9L=9E6F6bpNWg@mail.gmail.com>
-In-Reply-To: <CAHi4H7H+=WiAXhDQPRP9epDtzOWFZ+UcMLPVO9L=9E6F6bpNWg@mail.gmail.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Mon, 30 Nov 2026 23:12:29 +0800
-X-Gm-Features: Aa3M54pvNCjgTofCJOjc_lGjhiDexG9GHhuDdRG6Rnqk6E4ynn8Un0o1zT2HxKc
-Message-ID: <CABOQOSVJjKyQWWFEhNrL+pmPbHknSb88DCoeWBSXrOG7u1fOzA@mail.gmail.com>
-Subject: Re: [PATCH 2/2] ARM: bcm: support more than two CPUs on BCMBCA
-To: William Zhang <william.zhang@broadcom.com>
-Cc: Linus Walleij <linusw@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Hi William,
+Dne ponedeljek, 30. november 2026 ob 03:07:45 Srednjeevropski standardni =
+=C4=8Das je Alastair D'Silva napisal(a):
+> This RFC series adds Allwinner A733 (sun60i-a733) HDMI display support:
+> - DE3.5 RCQ DMA commit helper, planes, and mixer support
+> - TCON TOP1 and TCON TV0 support with runtime PM
+> - DW-HDMI 2.0 and TOP PHY support with system-control RESCAL calibration
+> - Device tree bindings, SoC pipeline, and board HDMI enablement for
+>   Xunlong OrangePi 4 Pro, Radxa Cubie A7A, and Radxa Cubie A7Z
+>=20
+> I am posting this early as an RFC because Daniel Golle expressed
+> interest in collaborating on A733 display support, and we want to do
+> that work in the open. There is no rush for maintainer review while the
+> existing A733 patch queue clears.
 
-On Fri, 27 Nov 2026 at 10:49, William Zhang <william.zhang@broadcom.com> wr=
-ote:
->
-> Hi Jie,
->
-> On Wed, Nov 25, 2026 at 7:06=E2=80=AFPM Jie Feng <hjf3108@gmail.com> wrot=
-e:
-> >
-> > Hi Linus,
-> >
-> > On Thu, 26 Nov 2026 at 05:01, Linus Walleij <linusw@kernel.org> wrote:
-> > >
-> > > Hi Ho Jie,
-> > >
-> > > thanks for your patch! It's nice to see others building on this
-> > > idea, for a while I thought I was the only person in the world
-> > > who care about BCMBCA upstream.
-> > I'm also trying to boot OpenWrt on a BCMBCA router and already got
-> > many things working. Going to send the dts upstream soon.
-> >
-> > > On Mon, Nov 23, 2026 at 3:22=E2=80=AFPM Ho Jie Feng <hjf3108@gmail.co=
-m> wrote:
-> > >
-> > > > +++ b/arch/arm/mach-bcm/bcmbca_headsmp.S
-> > >
-> > > > +#include <linux/linkage.h>
-> > > > +#include <asm/assembler.h>
-> > > > +
-> > > > +       .arm
-> > > > +ENTRY(bcmbca_secondary_startup)
-> > > > + ARM_BE8(setend        be)
-> > >
-> > > Are you aware about any people booting these platforms
-> > > in big endian? I don't think that works, just skip this.
-> > >
-> > > > + THUMB(        badr    r9, 1f          )
-> > > > + THUMB(        bx      r9              )
-> > > > + THUMB(        .thumb                  )
-> > > > + THUMB(1:                      )
-> > >
-> > > This code is for the CPU to switch from thumb mode to
-> > > ARM mode if it was booting in thumb mode. Does this
-> > > actually happen in practice? Else you can skip this too.
-> > > It just looks overly cautious.
-> > I am not very familiar with how bcmbca is used. Since these kernels
-> > can be booted by CFE and I do not know what kinds of CFEs or
-> > bootloaders are there, I left that in.
-> Neither CFE nor u-boot bootloader on these chips use thumb mode.
-W
-> >
-> > > Also the ordinary secondary_startup_arm does the same things already!
-> > >
-> > > > +       mrc     p15, 0, r0, c0, c0, 5
-> > > > +       bic     r0, #0xff000000
-> > > > +       adr_l   r6, bcmbca_cpu_release
-> > > > +pen:   ldr     r7, [r6]
-> > > > +       cmp     r7, r0
-> > > > +       bne     pen
-> > > > +
-> > > > +       b       secondary_startup
-> > >
-> > > And why are you first spinning on the GPIO address
-> > > and then spinning again in this "pen" (as a place for
-> > > livestock, such as CPUs ;) it was added to mach-versatile
-> > > to work around a CPU bug in early silicon.
-> > >
-> > > As Russell King writes in 2018:
-> > > https://lore.kernel.org/linux-arm-kernel/20181213175952.GC26090@n2100=
-.armlinux.org.uk/
-> > >
-> > > > The "pen_release" thing was created for ARM Ltd development platfor=
-ms
-> > > > where there was no way to individually control secondary CPUs leavi=
-ng
-> > > > the boot loader - they all jumped to whatever physical code address
-> > > > was supplied at the same time.  This made it necessary for _these_
-> > > > platforms to have a "holding pen" for the CPUs while the kernel
-> > > > initialised.
-> > >
-> BCMBCA SoC is not subject to this silicon bug.
->
-> > > The "pen" is only needed if all CPUs jump to that address at the same
-> > > time. I don't think the BCMBCA platforms do that because you send
-> > > one IPI to each CPU?
-> > I can experiment with that.
-> >
-> > > So I would skip this assembly completely...
-> > > I don't understand why you're doing this other
-> > > than copy/paste?
-> > >
-> > This is obtained from the vendor source code where there is also a hold=
-ing pen:
-> > https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/s=
-rc-rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/platsmp.c
-> > https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/s=
-rc-rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/plat-ca9mp-hea=
-dsmp.S
-> >
-> >
-> > > > @@ -58,17 +76,27 @@ static int bcmbca_boot_secondary(unsigned int c=
-pu, struct task_struct *idle)
-> > > >         /*
-> > > >          * The CFE stub reads GPIO GeneralPurpose after an interrup=
-t and
-> > > >          * branches to it in ARM state. Clear any Thumb function po=
-inter
-> > > > -        * tag and complete the MMIO write before sending the wakeu=
-p IPI.
-> > > > +        * tag and complete the MMIO write before opening the pen a=
-nd
-> > > > +        * sending the wakeup IPI.
-> > > >          */
-> > > > -       writel(__pa_symbol(secondary_startup_arm) & ~1, mailbox);
-> > > > +       writel(__pa_symbol(bcmbca_secondary_startup) & ~1, mailbox)=
-;
-> > > >         dsb(sy);
-> > > > -       arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-> > >
-> > > Have you actually tested *not* changing this code and see if
-> > > all CPUs just come up? It should just send each CPU in order to
-> > > secondary_startup_arm like we want?
-> > I traced the code to drivers/irqchip/irq-gic.c, since
-> > arch_send_wakeup_ipi_mask will eventually end up there.
-> >
-> > - Line 1248-1253 every gic_cpu_map[] entry is set to 0xff
-> > https://elixir.bootlin.com/linux/v7.4-rc1/source/drivers/irqchip/irq-gi=
-c.c#L1253
-> > - Line 836, 845 the driver ORs the map, so IPI get sent to all secondar=
-y CPUs
-> > https://elixir.bootlin.com/linux/v7.4-rc1/source/drivers/irqchip/irq-gi=
-c.c#L836
-> >
-> > Since this platform is booted by the CFE and not using PSCI, I decided
-> > to use the vendor source code since it looks like the safest option.
-> >
-> The Asus-Merlin code you referenced is not too old and it supports
-> PSCI by default with u-boot instead of CFE. See psci node in this dts:
-> https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/src=
--rt-5.04axhnd.675x/kernel/dts/ip/bcm_cortexA7_quad.dtsi
->
-> If  Asus-Merlin still uses CFE, it is fine but the
-> plat-ca9mp-headsmp.S code for non-PSCI CFE boot is bit out of date,
-> although it still works. However, we don't use it in our production
-> which uses PSCI.
-> It should be replaced by kernel existing secondary_startup_arm
-> function as Linus suggested and should work. And you correctly pointed
-> out that it also covers the l1 cache invalid.
-The router I have uses CFE as the bootloader and there is no PSCI in
-there. The CFE wakes all of the secondary CPUs and parks them, and
-sending an IPI will get them out of it. Calling
-arch_send_wakeup_ipi_mask will wake up all the secondary CPUs, due to
-the cpu map being 0xff.
-Sending individual IPIs does work, but requires bypassing irq-gic and
-probing registers directly. I didn't think that would be accepted
-upstream.
-Vendor source includes source code to power up CPUs from reset in the
-bootloader, but those registers are not accessible, probably only
-available to the CFE before it drops down to the non secure level.
-I am not sure how to solve this without a holding pen.
+Stop. Just stop for a moment. This is getting ridiculous, with all the
+patches you sent in a few days. Some of them v2, with possibly no human
+reviewer saying any word. This is a good way to become ignored.
 
-Best regards,
-Jie Feng
+sun4i-drm driver for DE2 and onwards needs architecture fix in order to
+clear up technical debt accumulated over the years, when we didn't know
+better.
+
+Throwing AI task to add support for newer hardware only adds technical
+debt. It just adds new code while keeping original as-is as much as
+possible. Such approach just makes spaghetti code which is getting worse
+and worse.
+
+I actually have patches prepared, but of course, wide testing needs a lot
+of time. Every detail have to be checked, on DE2, DE3 and DE33 devices.
+It's comming close to the end. And of course, it will be splitted into 4
+series. Main fix is to program registers at the right time, avoiding all
+glitches which can be triggered in some cases. With that in, you'll see
+that RCQ support becomes just opmitization, not a requirement.
+
+When this series become relevant, e.g. when all prerequisite patches are
+actually merged, my arch fix will be long posted. At that time, you will ha=
+ve to
+do just minor adjustments and new compatibles.
+
+Jernej
+
+>=20
+> Tested on Xunlong OrangePi 4 Pro:
+> - Cold-boot HDMI console (1920x1080)
+> - X11 modesetting driver (/dev/dri/card0)
+> - 60 Hz VSync page-flipping (modetest -v)
+> - Multi-plane hardware overlays, alpha, zpos, and 10-bit RGB (AR30)
+> - Dynamic mode switching (1920x1080, 1280x720, 1024x768)
+>=20
+> Radxa Cubie A7A and Cubie A7Z HDMI enablement is schema- and
+> compile-tested only.
+>=20
+> Prerequisites (not yet merged in linux-next):
+>   [PATCH 0/3] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+>   https://lore.kernel.org/r/20261125124407.4098345-1-alastair@d-silva.org
+>=20
+>   [PATCH] pmdomain: sunxi: pck600: Initialize pd->pck in probe
+>   https://lore.kernel.org/r/20261127080625.1982574-1-alastair@d-silva.org
+>=20
+>   [PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain=
+ controller
+>   https://lore.kernel.org/r/20261130005242.3366676-1-alastair@d-silva.org
+>=20
+> Alastair D'Silva (13):
+>   dt-bindings: sram: sunxi: Add A733 system-control compatible
+>   dt-bindings: display: sun4i: Document A733 DE3.5 display pipeline
+>   dt-bindings: display: sun4i: Document A733 TCON TOP, TCON TV, and HDMI
+>   soc: sunxi: sram: Add A733 system-control RESCAL support
+>   drm/sun4i: Add A733 TCON TOP1 and TCON TV0 support
+>   drm/bridge: dw-hdmi: Export dw_hdmi_phy_enable_svsret()
+>   drm/sun4i: Add A733 DW-HDMI 2.0 and TOP PHY support
+>   drm/sun4i: Add A733 DE3.5 RCQ helper
+>   drm/sun4i: Add A733 DE3.5 planes and mixer support
+>   arm64: dts: allwinner: sun60i-a733: Add DE3.5 and HDMI display
+>     pipeline
+>   arm64: dts: allwinner: orangepi-4-pro: Enable HDMI output
+>   arm64: dts: allwinner: cubie-a7a: Enable HDMI output
+>   arm64: dts: allwinner: cubie-a7z: Enable HDMI output
+>=20
+>  .../allwinner,sun4i-a10-display-engine.yaml   |   1 +
+>  .../display/allwinner,sun4i-a10-tcon.yaml     |  19 +
+>  .../allwinner,sun50i-h616-de33-planes.yaml    |  13 +-
+>  .../allwinner,sun8i-a83t-de2-mixer.yaml       |  46 ++-
+>  .../display/allwinner,sun8i-a83t-dw-hdmi.yaml | 142 +++++---
+>  .../allwinner,sun8i-a83t-hdmi-phy.yaml        | 148 +++++---
+>  .../display/allwinner,sun8i-r40-tcon-top.yaml |  44 ++-
+>  .../allwinner,sun4i-a10-system-control.yaml   |   1 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  26 ++
+>  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  26 ++
+>  .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  32 ++
+>  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 186 ++++++++++
+>  drivers/gpu/drm/bridge/synopsys/dw-hdmi.c     |   3 +-
+>  drivers/gpu/drm/sun4i/Makefile                |   2 +-
+>  drivers/gpu/drm/sun4i/sun4i_drv.c             |  10 +-
+>  drivers/gpu/drm/sun4i/sun4i_tcon.c            |  74 +++-
+>  drivers/gpu/drm/sun4i/sun4i_tcon.h            |   8 +
+>  drivers/gpu/drm/sun4i/sun50i_planes.c         |  98 ++++--
+>  drivers/gpu/drm/sun4i/sun50i_planes.h         |   5 +
+>  drivers/gpu/drm/sun4i/sun60i_de35_rcq.c       | 220 ++++++++++++
+>  drivers/gpu/drm/sun4i/sun60i_de35_rcq.h       |  44 +++
+>  drivers/gpu/drm/sun4i/sun8i_csc.c             |   3 +-
+>  drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c         | 114 +++++-
+>  drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h         |   7 +
+>  drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c        | 333 ++++++++++++++++++
+>  drivers/gpu/drm/sun4i/sun8i_mixer.c           | 200 +++++++++--
+>  drivers/gpu/drm/sun4i/sun8i_mixer.h           |  31 +-
+>  drivers/gpu/drm/sun4i/sun8i_tcon_top.c        |  61 +++-
+>  drivers/gpu/drm/sun4i/sun8i_tcon_top.h        |   3 +
+>  drivers/gpu/drm/sun4i/sun8i_ui_layer.c        |  12 +-
+>  drivers/gpu/drm/sun4i/sun8i_vi_layer.c        |   6 +
+>  drivers/gpu/drm/sun4i/sun8i_vi_layer.h        |   2 +
+>  drivers/gpu/drm/sun4i/sun8i_vi_scaler.c       |   3 +-
+>  drivers/soc/sunxi/sunxi_sram.c                |  18 +-
+>  include/drm/bridge/dw_hdmi.h                  |   2 +
+>  35 files changed, 1736 insertions(+), 207 deletions(-)
+>  create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.c
+>  create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.h
+>=20
+>=20
+> base-commit: 3ce19e522a53b81f208b340b30534515f7f12b9c
+> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+> prerequisite-patch-id: 4a4aed175e3d69b1962a9225cd0eb47cdad600fc
+> prerequisite-patch-id: b302709123a938272f5ddc8f88e269c0ef3e7cf3
+>=20
+
+
+
+
