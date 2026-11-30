@@ -1,111 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796022462;
-	b=VuZs63Js10JbkF1Pm7m/8hnEjk/wm2Yt67sbnfFJcntT67a2BJ7VTwGc3DlA71lu2Nge
-	 p4HShI9W7cJdEhz4/HSTNuGa8qKygGmFKUbfbpiTOSC5n/rfr2P+iqJHinqzSdJhsSMec
-	 Zy/znfXTnwZvg6SB7XQDl2SARqLJtEapL/vRSJnexpcWuMVzNgaG/ivGZIupOVY8wd7Lv
-	 wWjvMHoV2FMBvndft2QRKbd0/lE6u9h6k2Utxtn7wEV1diQOv8PnTwc2mx3xqW1yHtAm6
-	 iIVf+cqB6/qMqtS0y6EzpXP8HlTuKeds/xeJTsCYiF/VKBb0hHXrKOyDKrkKBKQ0/rQ==
+	b=XMFngi3JsiReiDLIDQUBFX3KC3MJy4/IO2vPtLZHgtn0QL2dPrHGmZAwY2+yf5/gsqEX
+	 jQavVYvWJ/GOLIzy19DjZCjlB5jj+jbzZErEUjqVKzmfVIWH5v3+3g068Hb/B0UwklpH/
+	 jyGPVYk9E6LiAfQgpO1wQK4To29cssyEmV1pD4MfuEbvmPofiV+hrmJeE2kpIwO+0maUw
+	 REpr2Y8KAL2rB70wVOGl6QhPq2Zub66EtKXGSKlgieLZS9yIgEApU6RVpP4GhoY17ZWmY
+	 wzW1VCHXteOv2JjNgqVqDkEACR8lUGNKBnsTDUfMVMA82fOQlNdi3wvsNX++ETvx3iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796022462;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=bm6kxFdQY7pXxt2ZtAbN2BRx6SAWjyjsBdwICM9Vgbc=;
-	b=bgpm8dnyEIWChd2SrM2IWnFyRc4EuNn2Vc5ToNsOKD5kRotj+jypXuM/2/RZWku8TTpe
-	 MjRST2qMDGeNqpLJA4Fi1du2z2iE0AEr73Wu6gNvz2jUkdnnUeGGVjkugkLaAchPg1sVJ
-	 AX5daHRB2Y4EvUf1r71Il7d3U8U41Moh85BFu9xOCvBDyjBPR4FVDky5MCWIhsbIB3IWg
-	 CzT/Ue57lctIhmWPb3CtbxTGQjLL6Qkj/D3VYox92tjmjbVdPlzJUZd3pyBecFVaY/TzQ
-	 js1y0YsDSHULtrKViu82e5Mu6SZdmQoE2fH07V4YpCJ9dqK6c4vW2jx4RXPcv2b3Y1w==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6khFW4MeSnffWnXbKo+agNMNpLEDZlmRpZCCe6JqCNw=;
+	b=Z2H6ApQmZmhZQnI56TYoXq277Cbf3MqEFs6dnJqNSUZZiFS/zE4V609gTODXas7YHOeG
+	 Dl7yqFKSoUN38HXSPrsx6N7BuMMoKNL0P5k/dJF39ceuFxFe8fD4GKqQAs5wK71KdHPmg
+	 aUfKYW3j8NwqDKBVBvTJUhvE3YXqFgv1dar0nfanyS4BMlAnucUfGgrCGxaXZSMbjRjWY
+	 5EXE566bfbOgOeUrRj3cUwgQt8QraqKUe3VZqSaw3XJ7Zwh9VO3lZhzklVqkjoEAh6NXq
+	 aTmX7qiVbHeHNFJCCTwhyzhMYyZeYXo4OpbzIXrT4sFT0jlUq1AnnLLlO4c+Lio9QsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=goFfSDxm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=TVX1DIuf;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jztj7ZwB;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D68A606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D68A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B995606A327;
+	Mon, 30 Nov 2026 07:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B995606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=goFfSDxm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=TVX1DIuf
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 007F9EC3C80
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:07:38 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 02:07:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796022454;
-	 x=1796108854; bh=bm6kxFdQY7pXxt2ZtAbN2BRx6SAWjyjsBdwICM9Vgbc=; b=
-	goFfSDxmpYtRQ6FtS8rkJLIc7HN06uLmPe8Xb6+jQGorUlRfbFhaSgZzOKAlkNfA
-	lxoReQOPNCRTo/35FCrmh2QJK2aG2Bf4h5Skiutgz8SxvGhgdpEqrIc4ymp0G9sY
-	EQS0WAOcTOrGwzI6MHgbO2SauIxFn2J5ZznkU1tPJEXo9zBdsC2lUJhLbraRd8H+
-	Yi8Z75q8vTonlweoLn8o7PpwmZo6ewD0y+ltboWD7N5eOJ+dXM7/ozZC0IoTGS3G
-	NgxGyGBRKB6JFARKXjn/bzFvV+Vdq4SFwSDSkgJ+aYUOizq2cAS2b/k/xuwfXNte
-	dPhzEASE/0rcfhTqOIeAaw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796022454; x=
-	1796108854; bh=bm6kxFdQY7pXxt2ZtAbN2BRx6SAWjyjsBdwICM9Vgbc=; b=T
-	VX1DIuf2JUoHQgENdLHtlES/RAyYxTpqcKTjIvS8fTnKRV7KZsyJeYx0GO54hTNa
-	ENnCr8XPf6oPi8Fkx0dCkGANXptApOxEnFnYkzgqwDI8ybVjVFS9n7rL6ckxvd62
-	VbS3vDoX57fnFh7lqL7rZ2Iv5abeuk28yPJ8gGkl6AOs0zHswN2RxZyNpBdQCbI5
-	TSB4CxO115qvTfTsDgZvy1pia7UxYoeZ8bYMBzfPesVuOY0o6lR24iymqcmZyyeA
-	I3yU9MlhIJLJx3jOs0FJ7f9+d0wpozpwI4hpgwd7EVAf6HE7NUoBvlHQR6Eb/Wzj
-	96yPvkmNg9MoTz38cXNWw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796022454; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:L6A3HRebZM1GudKTsvUgMdfh1BfQXnNFv+1yZge+o3eu8cP
-	1nQRdPY22jxpsjt2PHL9hP4tWwr4UUXSGFOeFfI7cBB14bIxTMCykYWW+vuLwGHw
-	/4DR89HU9doT122ehVesw7jqzGAqcnnRs8TveSfV6hcA3D2aIm9sGycnMfzXT4Gh
-	Ekb502uyDOrqGCNZZQVv+S0Rj8H0TLfwYFM8ofACxtuZ33Nn45zV7v25arjTlcm9
-	Z0deu+s5TnekjwXmxie3M9jFEXKBHamV3H4phluA6OixpflMew4rDQBFpnSIpVSa
-	uFBPewDCzN+cWnFl1AGEzDp1o/gu+VtnVkGffOw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:CAm+alnlnDKheKnJusQhalGPElcothnmsb2kpjQiMow=:C2XLUW8sS9ks5MUYyTprK6Anetm1NonR7NhboYtUO2w=;
-X-ME-Sender: <xms:syANawd6-fEwR7W8u6LS6c8Th1nhT4k2Q0GRJSeu0PT0FXD9w7TIzQ>
-    <xme:syANa9AS3pb9k47cFuz45bm57OyrqaOf1MRjmjzuNNh5DUEg9GNmBFaunmBmi42NB
-    qfGDcGqfn19xZiXv-o4AjLzoEJiNjepbMp5lgKi9lByUh_Z5d2q6APiOw>
-X-ME-Proxy-Cause: dmFkZTFTjwXLYehHN4woois77DKxwLExj29gLo8ISTeejV/dR2OfYJAqMfY7Y119HCZ8oR
-    YrppI+0knsCkNDck0orntybmszRjL/9VA/FH4JvcOtr2Ku/glbXVdKokQx4NhDpnEJymxZ
-    OR7lWH1gh7jfHp2N/jFDkKJQEKWQbvhnTKmpBr1QBFLHjE9yr3z1hH7tC3JLcVgPVZLKjV
-    WnvPeQ19aPFCmrI3gt2piIT+7lXel+wy4ofDnOEXlCJitN/me9rQH5Jm6XH2cDYafPpgXS
-    JY6ck1ErLrPDpXQlAy7bBXr6ltquuSOC7N5mzo7AxYb7Q5M+NDzriYWWHWB6iwl8d91KYZ
-    Ys8VMcwi34iWiUKXJtTDRuwAEePleDTmPIZAqF5yiKvN6ur+HtXpttbo453Ze/KOxa3eg8
-    7kzA+PKKjvhL74UXvqB5uBMntkGMFOorbFoei2XyYkm6KJknD+0Ss/P923cGYvl31DTvLc
-    rCT9/RzIyDqJ/vOEJazlpCzkaO3wHQct3kPehHXKsFOSfc/za1qAW6BFzqZEB12xv/OLkJ
-    XdS3Lc8Z8bspCuGl+7susj3kUxVmuUyebDpKTkaImT6TofszkBqpk7foM4tPVGaNDo2kjo
-    UNmYijKYVj6SzDBLBYG3PcEcxtdOGnaIX0cE1O+6nHkkyIW1TiK6/0O1kT0Q
-X-ME-Proxy: <xmx:tCANa9PT3OVRwCTgQ0--g1GZStHJRCR1KHuhcN_po9n6Gvq2j2lBtg>
-    <xmx:tCANayijjbi3wa8VEHRZABaoXILNkhcpkxGU4fAGAtmaMOpbwZHpGw>
-    <xmx:tCANa_484nSLBglCpwHE-Dw3-1qZUwlYbD0JDdu9IDhqyznd-iRkYA>
-    <xmx:tCANa53h1JKahsUFGMvNs83aNoz_cD4URI-CDdxMVa2T4ub9Yr9ixw>
-    <xmx:tiANa0mMGVQC2XULJ6HnkR8RFMbtR--wOV44AubHwmZ5TSFaFYygwNrr>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1E1BF32A0099; Mon, 30 Nov 2026 02:07:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jztj7ZwB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796022462; x=1827558462;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=6khFW4MeSnffWnXbKo+agNMNpLEDZlmRpZCCe6JqCNw=;
+  b=jztj7ZwB3ZAgvIdUbKKuPpyuFztCdbanYUH55aOUflYuWtjFGjJ1q/YR
+   434Qv1qPe7lCIaHutaUMSCKuia6hcTobIKGPYeb3TX9YYktqbI9ZbNNAT
+   CjWThLaUDkTLaVRvvYAydPKY5pdaszQpR/jfqmzh8n1D36CFqfr+1lGsF
+   eF6n9S/oLNd7+ySlJUo/xwADU/NedwJKhcNq6MrXTPPgYiTacT2yJAapS
+   chiShpJA8e01u3zquHWrgt4KySWzXyD5/4D/UzdNr/vHyKiCFUeJh00PA
+   FsFKyEy+Sdc4LhjIWveyXi88uIuiKRJA+0I29/qmTxKGyFUEidWy+lMFf
+   w==;
+X-CSE-ConnectionGUID: y7/wPPCBR5S8L+t5Qa+h7Q==
+X-CSE-MsgGUID: 99DkPgvTT8SMRvGE/9tisg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4743303"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4743303"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:07:42 -0800
+X-CSE-ConnectionGUID: emTQ1yHhT4SYfHpVba709Q==
+X-CSE-MsgGUID: +wJXJ+t/Tp+AGXvyDHVd8Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13465759"
+Received: from yufei-super-server.sh.intel.com ([10.239.92.104])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:07:39 -0800
+From: Fei Yu <fei.yu@intel.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: Kristen Accardi <kristen.c.accardi@intel.com>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] crypto: iaa - Only set cache control when the device supports it
+Date: Mon, 30 Nov 2026 15:13:27 +0800
+Message-ID: <20261130071327.3120126-1-fei.yu@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,53 +82,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AANMShwy9RWs
-Date: Mon, 30 Nov 2026 08:07:09 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: =?UTF-8?Q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>,
- "Russell King" <linux@armlinux.org.uk>,
- "Agustin Santiago Isasmendi" <isasmendi.agus@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- "Rob Herring" <robh@kernel.org>,
- "Navid Ghahremani" <ghahramani.navid@gmail.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>
-Message-Id: <d5b589f6-3f2d-4ba4-adf1-e90e3c0e6204@app.fastmail.com>
-In-Reply-To: <WL7WQU0STBiX270NzP56bw@gmail.com>
-References: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
- <WL7WQU0STBiX270NzP56bw@gmail.com>
-Subject: Re: [PATCH v3] ARM: l2c: honour status = "disabled" on the L2 cache node
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026, at 22:55, Stefan D=C3=B6singer wrote:
-> Am Donnerstag, 19. November 2026, 13:09:22 Ostafrikanische Zeit schrie=
-b=20
-> Agustin Santiago Isasmendi:
->> l2x0_of_init() looks the L2 cache node up by compatible and enables t=
-he
->> cache whatever its status property says, so a device tree cannot keep
->> the L2 cache off.
->>=20
->> On the ZTE ZX279128S (dual Cortex-A9, L2C-310 r3p3) a PCIe read on one
->> CPU deadlocks against an L2C-310 line operation by physical address o=
-r a
->> Cache Sync on the other CPU, and the board hangs within seconds of Wi=
-Fi
->> traffic.  Running with the L2 cache off avoids the deadlock, so a boa=
-rd
->> needs a way to say so.
->
-> To give this patch a nudge, and in case someone was waiting for me:
->
-> Acked-by: Stefan D=C3=B6singer <stefandoesinger@gmail.com> # as ZTE ZX=
- maintainer
->
-> I can't say too much as my ZTE ZX SoC has no PCI at all, but the expla=
-nation=20
-> of the hardware problem and choice of workaround makes sense to me.
+iaa_crypto sets IDXD_OP_FLAG_CC in every compress, decompress and
+verify descriptor. Cache control is optional: GENCAP bit 2 (Cache
+Control Support (Memory), cache_control_mem) tells whether the device
+accepts CC=1. The IAA on Nova Lake does not advertise it (GENCAP
+0x671f00801f1411), and fails each descriptor with status 0x11 (invalid
+flags) and invalid_flags 0x100, so no request is ever offloaded:
 
-Agustin, please follow the instructions at
-https://www.arm.linux.org.uk/developer/patches/info.php to add your
-patch to Russell's patch tracker for 7.5.
+  total_comp_calls: 654612
+  total_completion_einval_errors: 654612
 
-      Arnd
+zswap then stores every page uncompressed, which hides the failure
+apart from the error counter and a "cmp-rec" dump per request.
+
+Set IDXD_OP_FLAG_CC only when the device advertises Cache Control
+Support (Memory). The capability is read once when the IAA device is
+added, and stored in struct iaa_device. Devices that support it, such
+as the Sapphire Rapids IAA (GENCAP 0x71f10901f0105), keep the current
+behavior.
+
+Fixes: 2ec6761df889 ("crypto: iaa - Add support for deflate-iaa compression algorithm")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fei Yu <fei.yu@intel.com>
+---
+Tested on Nova Lake (v7.3.4 based kernel, iaa_crypto and idxd built
+out of tree with this patch): 7 rounds of 512 MB swapped out and in
+through zswap with deflate-iaa, data checked with SHA-256 each round:
+915727 HW compressions, 858471 HW decompressions, 0 einval or timeout
+errors, 0 software decompressions. Without the patch, all 654612
+compressions of the same test failed as shown above.
+
+Tested on Sapphire Rapids (Ubuntu 6.17.0-42 kernel, iaa_crypto of
+v6.17.13 with and without this patch, built out of tree): GENCAP
+0x71f10901f0105 on all 8 IAAs, so CC stays set. An fprobe on
+idxd_submit_desc() shows the same descriptor flags with and without
+the patch (compress 0x1010c, decompress 0x10c, CC included). zswap with
+deflate-iaa, 3 rounds of 512 MB each, data checked with SHA-256: no
+einval or timeout errors, the same as without the patch.
+
+ drivers/crypto/intel/iaa/iaa_crypto.h      |  3 +++
+ drivers/crypto/intel/iaa/iaa_crypto_main.c | 16 +++++++++++++---
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/crypto/intel/iaa/iaa_crypto.h b/drivers/crypto/intel/iaa/iaa_crypto.h
+index 56985e395263..172f28aeb279 100644
+--- a/drivers/crypto/intel/iaa/iaa_crypto.h
++++ b/drivers/crypto/intel/iaa/iaa_crypto.h
+@@ -68,6 +68,9 @@ struct iaa_device {
+ 	struct list_head		list;
+ 	struct idxd_device		*idxd;
+ 
++	/* IDXD_OP_FLAG_CC if the device supports cache control, else 0 */
++	u32				cache_control;
++
+ 	struct iaa_device_compression_mode	*compression_modes[IAA_COMP_MODES_MAX];
+ 
+ 	int				n_wq;
+diff --git a/drivers/crypto/intel/iaa/iaa_crypto_main.c b/drivers/crypto/intel/iaa/iaa_crypto_main.c
+index c9ab4b83ae02..3824b2240311 100644
+--- a/drivers/crypto/intel/iaa/iaa_crypto_main.c
++++ b/drivers/crypto/intel/iaa/iaa_crypto_main.c
+@@ -545,6 +545,14 @@ static struct iaa_device *add_iaa_device(struct idxd_device *idxd)
+ 		return NULL;
+ 
+ 	iaa_device->idxd = idxd;
++	/*
++	 * Cache control (CC=1) hints the device to allocate its writes in the
++	 * cache. It is optional: a device that does not advertise Cache Control
++	 * Support (Memory) in GENCAP fails each descriptor with CC=1 with an
++	 * invalid flags error.
++	 */
++	if (idxd->hw.gen_cap.cache_control_mem)
++		iaa_device->cache_control = IDXD_OP_FLAG_CC;
+ 
+ 	list_add_tail(&iaa_device->list, &iaa_devices);
+ 
+@@ -1194,7 +1202,7 @@ static int iaa_compress(struct crypto_tfm *tfm,	struct acomp_req *req,
+ 	desc = idxd_desc->iax_hw;
+ 
+ 	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
+-		IDXD_OP_FLAG_RD_SRC2_AECS | IDXD_OP_FLAG_CC;
++		IDXD_OP_FLAG_RD_SRC2_AECS | iaa_device->cache_control;
+ 	desc->opcode = IAX_OPCODE_COMPRESS;
+ 	desc->compr_flags = IAA_COMP_FLAGS;
+ 	desc->priv = 0;
+@@ -1347,7 +1355,8 @@ static int iaa_compress_verify(struct crypto_tfm *tfm, struct acomp_req *req,
+ 
+ 	/* Verify (optional) - decompress and check crc, suppress dest write */
+ 
+-	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
++	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
++		      iaa_device->cache_control;
+ 	desc->opcode = IAX_OPCODE_DECOMPRESS;
+ 	desc->decompr_flags = IAA_DECOMP_FLAGS | IAA_DECOMP_SUPPRESS_OUTPUT;
+ 	desc->priv = 0;
+@@ -1431,7 +1440,8 @@ static int iaa_decompress(struct crypto_tfm *tfm, struct acomp_req *req,
+ 	}
+ 	desc = idxd_desc->iax_hw;
+ 
+-	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR | IDXD_OP_FLAG_CC;
++	desc->flags = IDXD_OP_FLAG_CRAV | IDXD_OP_FLAG_RCR |
++		      iaa_device->cache_control;
+ 	desc->opcode = IAX_OPCODE_DECOMPRESS;
+ 	desc->max_dst_size = PAGE_SIZE;
+ 	desc->decompr_flags = IAA_DECOMP_FLAGS;
+
+base-commit: 9fb9278d13dca54ce7ecd3254c7df8839e59f03d
+-- 
+2.53.0
+
