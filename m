@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027764;
-	b=aSsVGkFgtsMoSDNvxZ/er4k0XW6MXqB/z3yMRd21jxIYEZaZm+mE4riIM1A306znQQyu
-	 acoS5GEMLJilgI5bc/0Le3v9//F4Uo/MwDT0qlI5t+Wcsge+pz+HTb+TmZv0Car9iLbRu
-	 av8qxX9We2bQZ2V3kz3M90D2/4KYbtHp5o4yA95NsMgorN/WJeISmfq/dUntAQ403Qgw9
-	 G8M6Vl8PZ8YiivxlPgJ6I4t+WTBN+GHBgfUsdIRXePw0b+nHx00kI2BItQEydCj+UwR1R
-	 Qja/gqGN+/ebgyPiJNW5Flv+XbAvTxTuskwpftkytyV2zGHDOSu3+j/Mdsr57cjmtGw==
+	t=1796027853;
+	b=MVGpFIdI1DQyM+IBGlNm7I6lKbCAq43oSpoMKiRVHo+p/q0BRoDLP1fpcYDrpWFAKQt0
+	 HEkPHvex2k5vL83Akm5CtpppUtXUUo2MvUha09BsG1iWQqDcXL8KWc7MGbfct7wr5elpK
+	 6OzdsTs8dn8i0hTb3eVefPP+//1WVEI+tpqcVLPVdFYyRVfoIjnnrZfPC8NqQOU2rtyGq
+	 zTMDMKrqOVADv33x9OonQPuFFmK1jUurnxhkimgiKL69xyC35CNeCMNBB/8nfwxUWOmeX
+	 GubbuyAi59k5GTR7kPr0bmxkzF0q7kOis0I9RP0C04Lq2fPcC3wMmQ99Ver4rPHq//Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027764;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
-	bh=k5VF6Dx6kF9NMtF+Y5ZOkYab5HOIl1FL41ZyO9m9Evk=;
-	b=kmxmGstx5EVk/oB9D1EURrEtGzHi5W2tIJG5lpLswoQrS5I5ThYXKZ9udKilNiZLtotN
-	 faxX8VOTumBjoQDaZD8V0a1hbWAa62cIm97IHZmCb/NY10fCwLnzjZFsMWJUwNWXt8J9/
-	 hSCW2FohBBUxYCURiK5QL8zukSW3/6tgKvaUmSOtdGpiPLarso4gtKx5Dz8RPac4WKzcV
-	 62Abc1Hmsq9l4Gs7NeVavYrxDL9BJomsmMyYCNrW/JSBcYfcf3H9j1YQppXexLUkK9yWh
-	 u9Q/Ia/HGaYDFsjpN7ske/UXF25V0thKcldIA52fKR5gWWZx6f0xdFiB/E9oEoX80tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027853;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=3PKF9zLjK1ei6TadSCuL6gnBy4/qQ30Ce+1luqlrT+o=;
+	b=u03oHKYbebGElHX3gPVv7xi4bt63jgtU9NjAAzA5yq4RDG50mfkCdohjNl1tn5F3LAgF
+	 AK2k2iFpdhuWvciV6DJNJbG5wBMI0HrVMw90gcSdpnXxRA5NywuYAcQ9m2UTRQ+aI300X
+	 2vPQFCXskbP2JsfPWxSxO4NnbB7zX3yN11vYGpSdmw9UfJLbjmoxpwpi/2mfNa5WbgOOW
+	 lQCWT+u0tddN4NnwsZk6wfmTxBAzZsfhPhWA85bq0yb55F9TxYBkhXZ6G07cePDQdMHV/
+	 5u8qA4nB5C23xMfkGKNK/ajIYbc2U/D/gUyaDiWG//EJFxiPDWEIWXWgxVexkpqymGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pisnp.net;
-	spf=pass smtp.mailfrom=pisnp.net;
-	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=YmdJlsHf;
-	arc=none smtp.remote-ip=49.212.243.145
-Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XJZARPNG;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0BA606A681;
-	Mon, 30 Nov 2026 08:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0BA606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6FD8606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6FD8606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=YmdJlsHf
-Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YpF6026348;
-	Mon, 30 Nov 2026 17:34:51 +0900 (JST)
-	(envelope-from hiro@pisnp.net)
-Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
-	(authenticated bits=0)
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfO026202
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Mon, 30 Nov 2026 17:34:50 +0900 (JST)
-	(envelope-from hiro@pisnp.net)
-DKIM-Signature: a=rsa-sha256; bh=k5VF6Dx6kF9NMtF+Y5ZOkYab5HOIl1FL41ZyO9m9Evk=;
-        c=relaxed/relaxed; d=pisnp.net;
-        h=From:Message-ID:To:Subject:Date;
-        s=rs20260908; t=1796027691; v=1;
-        b=YmdJlsHf3OpkXWkYgk6icl/WLOXnztTKXa+jlmQTaUrO8Dw9A7tFZVkB+TYb8VvX
-         a84T7we9HvPAvDSVRph56UQiPaNc2byRFjUaXL3BXylZq8Pnqcg/Ia2EnlwhYzIV
-         iSkCmvHt+LkuXUUdL7b3Df+izuWhyCatYcVdXTEgL33U3PzVGgYJOpjWqONmxVH+
-         v6KoRulv1JBhQPhqY7lfSRJmlJFDYCR1YEpG8zrT+ONzllZzAiPwWpF9wVgJS6yA
-         xun+sDD+cpWZmasOaNdSTWHbMHz9ZcxpBJKtJF4iFsNLyCz+iKd5M2W6C02Cd0pD
-         4DSAvw3xHTdHs4qRggzzHg==
-From: Hirotaka Yamagata <hiro@pisnp.net>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
-        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
-        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
-        Roman Gushchin <roman.gushchin@linux.dev>,
-        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
-        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
-        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
-        Minchan Kim <minchan@kernel.org>,
-        Alexandre Marciano Gimenez <raging@google.com>,
-        Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA handling
-Date: Mon, 30 Nov 2026 17:34:04 +0900
-Message-ID: <20261130083407.2669584-2-hiro@pisnp.net>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261130083407.2669584-1-hiro@pisnp.net>
-References: <20261130083407.2669584-1-hiro@pisnp.net>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XJZARPNG
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso93422285e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:37:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796027851; x=1796632651; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3PKF9zLjK1ei6TadSCuL6gnBy4/qQ30Ce+1luqlrT+o=;
+        b=XJZARPNGW6PHHU7JWTjL2/ikK0xo+pe8MrLRG2yTt7WZkMGM+A7IaFT0LjZbq88B1h
+         W7KOSKiXsEUA2N0xoCSEu6aE2bVAStK69LwQz1HDWGG1MneBUVsTy4fQ4iS/ZF3AfhE1
+         AvNgebw7zC0kNj34iAopISo0leo79baEqbu69EL6kAJUCZR5sOK/qrvaf2Ei1qvA1kl5
+         YArM9NCfbgohoWV8p5S3wp8/FheYX6iq9jTgZrhj/5l0kNBzvXa8+4ll3I3SriB1xaPC
+         R/oWU0dld8EuaQKPJ2n+T2ZRxdZjotG2pkYqtlTPNJgQR17wEhwJojRtDe5MwtNUHmZz
+         ifIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027851; x=1796632651;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3PKF9zLjK1ei6TadSCuL6gnBy4/qQ30Ce+1luqlrT+o=;
+        b=pZ35CxSbVrQjj4kLLDSYNuYCdRYao2I1PWdIVD5rsL/Qz3HvNHa9c5lHEMvGTODfET
+         ZhqHjEMW/bRlxFD4QAMra3eHr4MOIksW8e+vUAqk6SdZpfFjHxVkTPPwSy6UnohsYhBX
+         WNgZEVpyjzYu5R3EhEEjp9c2K4dqZ9gNJk/OGrfmcxP7Sjskh4WMttiRhcgrC7+Tix6C
+         MuoMHoB7e+rV10hfv5g/RGXl9m4XFU0Nt+aNeWf3/IeJdbMzhkkTbXHz3KikFje5enir
+         J9dzb9zR5Tvi3JS0k4oWY0kAdjwp6fhRQ3nADlZyM2s6NgDW39buw9X3B59iTCn7rR2p
+         Dq3A==
+X-Forwarded-Encrypted: i=1; AL+hErEa6+zdA1Q56qvN8D/tzMI6dEy9eOnBbQR1gfYbolKCSqSVSKo+x2nHAwyEAu1nT1EP6+GEYL3pxUyuPS0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QnlPtxY9Fw1M9Dl6p5MwNngQ/siD0aJe0nCh/dxHIlnQiG2gg
+	HqqeSoriF128/zMeNhQ+iggYhRDt96OEnd9ysEmEdYGRm/pae9wwK8NDIOwvIV8bpkQ=
+X-Gm-Gg: AZFdTZfBOPULG9ML8ZOj8xhLUqOnqTHUIGJDfRQMiYzjH5krn9i5SP83/Ro2GMwxAob
+	SfZautjKPXkXqaLc1XFHPnIEtCK3JhJ6h2LRlEmtTHhTmYppTPVrfxoILNWTnx2ig4ftxMkf5gq
+	RbY2V6CxDhCZebVkWt98hViYHks2NffxDDaDY5p8NZvk6iGjJI/Q1bVuUD0jmr35Ch0zq3QUID0
+	esh04ulsUwTIbfiJbz6sWejZvSeZFdzU2T4kI1qxQ8/Pb6hx6ALlS1empf79McMmhZex/lngP0U
+	8ZKwQI+EqSgg24zN8JrP8NP6j8M5a+ge/Daoa6o0WOnWeDltqKbA3IAIw6PjJM8xbUu3s76mPTW
+	7A/r3cxK1zVfDPvyG0dCTdRD0J7+lzSHXOMEYGXf017uwYatOPuZoytNKRfS9NTDdWUibeAml5R
+	aBGo3yRrma7RxqNn1KijWPTD4C7V0Wq3gKfpCNj0ka1Qa9x4ZKvJjyNNjfb9r27bJsqoh9HSyGx
+	dXl5u9nS3paeMbnKgy/UeKpDeNFSvrEWc5bLowf/SqI9Ix+bBgQeK230C4iVgo9sI2fioo/fx+m
+	At8tqYBX9Vi0LNUkoSW9Mybu3OAyp9RB7BNbQP7iJEe5ta3KmvQ=
+X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bb88804d58mr749435125e9.9.1796027850962;
+        Mon, 30 Nov 2026 00:37:30 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm752977225e9.0.2026.11.30.00.37.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:37:30 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jianxin Pan <jianxin.pan@amlogic.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org
+In-Reply-To: <20260722-a9-pm-v1-0-1fe20a44bf2d@amlogic.com>
+References: <20260722-a9-pm-v1-0-1fe20a44bf2d@amlogic.com>
+Subject: Re: (subset) [PATCH 0/3] Power: Add power domain for A9
+Message-Id: <179602785027.1116420.12436969011085611399.b4-ty@b4>
+Date: Mon, 30 Nov 2026 09:37:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,466 +103,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Anti-Virus-Server: fsav312.rs.sakura.ne.jp
-X-Virus-Status: clean
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Userspace caches that hold regenerable data (such as decoded images or
-compiled assets) need a way to let the kernel discard cached pages under
-memory pressure without swap I/O, while being notified whether any pages
-were discarded when the range is marked active again.
+Hi,
 
-Introduce the MADV_VOLATILE (26) and MADV_NONVOLATILE (27) madvise()
-behaviors and the corresponding VM_VOLATILE (VMA_VOLATILE_BIT) VMA flag
-on 64-bit architectures.
+On Wed, 22 Jul 2026 08:39:30 +0000, Xianwei Zhao wrote:
+> Add power controller driver support for Amlogic A9 SoC.
 
-Check the whole range in check_volatile_range() before changing any VMA.
-Unmapped holes fail with -ENOMEM. File-backed, hugetlb, mixedmap and
-special VMAs fail with -EINVAL. MADV_VOLATILE additionally fails on
-mlocked VMAs (-EINVAL), because mlocked memory is not purged, and on
-mseal()ed VMAs (-EPERM), because sealed memory must not be discarded.
-MADV_NONVOLATILE stays allowed on mlocked and sealed VMAs. Conversely,
-mseal() fails with -EBUSY and seals nothing if its range contains a
-volatile page: MADV_NONVOLATILE first, then retry.
+Thanks, Applied to https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git (v7.5/arm64-dt)
 
-The check also fails with -ENOMEM up front if the boundary splits would
-exceed max_map_count, so the usual failures change nothing. Only an
-allocation failure inside a split or merge can leave a prefix of the
-range changed. The start address is untagged, as for the other
-behaviors.
+[3/3] arm64: dts: amlogic: a9: Add power domain controller node
+      https://git.kernel.org/amlogic/c/c12d57bbfb3b1e15bdf31f1f7eb931251eec1e1e
 
-Disallow MADV_VOLATILE and MADV_NONVOLATILE in process_madvise()
-(vector_madvise()), as its byte-count return value cannot unambiguously
-represent the positive purge status (1) returned by MADV_NONVOLATILE.
+These changes has been applied on the intermediate git tree [1].
 
-Also expose the "vo" mnemonic in /proc/<pid>/smaps and mmflags
-tracepoints.
+The v7.5/arm64-dt branch will then be sent via a formal Pull Request to the Linux SoC maintainers
+for inclusion in their intermediate git branches in order to be sent to Linus during
+the next merge window, or sooner if it's a set of fixes.
 
-Based on the earlier volatile ranges series by John Stultz and Minchan
-Kim.
+In the cases of fixes, those will be merged in the current release candidate
+kernel and as soon they appear on the Linux master branch they will be
+backported to the previous Stable and Long-Stable kernels [2].
 
-Link: https://lore.kernel.org/1398806483-19122-1-git-send-email-john.stultz@linaro.org
-Cc: John Stultz <jstultz@google.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Alexandre Marciano Gimenez <raging@google.com>
-Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
----
- MAINTAINERS                            |   2 +
- fs/proc/task_mmu.c                     |   1 +
- include/linux/mm.h                     |  12 +++
- include/linux/mvolatile.h              |  18 ++++
- include/trace/events/mmflags.h         |   7 ++
- include/uapi/asm-generic/mman-common.h |   3 +
- mm/Makefile                            |   2 +-
- mm/madvise.c                           |  29 +++++
- mm/mseal.c                             |  20 ++++
- mm/mvolatile.c                         | 143 +++++++++++++++++++++++++
- 10 files changed, 236 insertions(+), 1 deletion(-)
- create mode 100644 include/linux/mvolatile.h
- create mode 100644 mm/mvolatile.c
+The intermediate git branches are merged daily in the linux-next tree [3],
+people are encouraged testing these pre-release kernels and report issues on the
+relevant mailing-lists.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3a19da74d00c..390c2197b3d8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17528,8 +17528,10 @@ L:	linux-mm@kvack.org
- S:	Maintained
- W:	http://www.linux-mm.org
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-+F:	include/linux/mvolatile.h
- F:	include/uapi/asm-generic/mman-common.h
- F:	mm/madvise.c
-+F:	mm/mvolatile.c
- 
- MEMORY TECHNOLOGY DEVICES (MTD)
- M:	Miquel Raynal <miquel.raynal@bootlin.com>
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 5c54aebe2118..4bd0085f008a 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1248,6 +1248,7 @@ static void show_smap_vma_flags(struct seq_file *m, struct vm_area_struct *vma)
- #endif
- #ifdef CONFIG_64BIT
- 		[ilog2(VM_SEALED)] = "sl",
-+		[ilog2(VM_VOLATILE)] = "vo",
- #endif
- 	};
- 	size_t i;
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index dd09c438fa23..0f9373c40274 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -355,6 +355,9 @@ enum {
- 	DECLARE_VMA_BIT(UFFD_MINOR, 41),
- 	DECLARE_VMA_BIT(SEALED, 42),
- 	DECLARE_VMA_BIT(UFFD_RWP, 43),
-+#ifdef CONFIG_64BIT
-+	DECLARE_VMA_BIT(VOLATILE, 44),
-+#endif
- 	/* Flags that reuse flags above. */
- 	DECLARE_VMA_BIT_ALIAS(PKEY_BIT0, HIGH_ARCH_0),
- 	DECLARE_VMA_BIT_ALIAS(PKEY_BIT1, HIGH_ARCH_1),
-@@ -532,9 +535,13 @@ enum {
- #ifdef CONFIG_64BIT
- #define VM_ALLOW_ANY_UNCACHED	INIT_VM_FLAG(ALLOW_ANY_UNCACHED)
- #define VM_SEALED		INIT_VM_FLAG(SEALED)
-+#define VM_VOLATILE		INIT_VM_FLAG(VOLATILE)
-+#define VMA_VOLATILE		mk_vma_flags(VMA_VOLATILE_BIT)
- #else
- #define VM_ALLOW_ANY_UNCACHED	VM_NONE
- #define VM_SEALED		VM_NONE
-+#define VM_VOLATILE		VM_NONE
-+#define VMA_VOLATILE		EMPTY_VMA_FLAGS
- #endif
- #if defined(CONFIG_64BIT) || defined(CONFIG_PPC32)
- #define VM_DROPPABLE		INIT_VM_FLAG(DROPPABLE)
-@@ -1561,6 +1568,11 @@ static inline bool vma_is_anonymous(const struct vm_area_struct *vma)
- 	return !vma->vm_ops;
- }
- 
-+static inline bool vma_is_volatile(const struct vm_area_struct *vma)
-+{
-+	return vma_test_single_mask(vma, VMA_VOLATILE);
-+}
-+
- /*
-  * Indicate if the VMA is a heap for the given task; for
-  * /proc/PID/maps that is the heap of the main task.
-diff --git a/include/linux/mvolatile.h b/include/linux/mvolatile.h
-new file mode 100644
-index 000000000000..bc8828c8e6c4
---- /dev/null
-+++ b/include/linux/mvolatile.h
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_MVOLATILE_H
-+#define _LINUX_MVOLATILE_H
-+
-+#include <linux/mm_types.h>
-+
-+#ifdef CONFIG_64BIT
-+int madvise_volatile(struct mm_struct *mm, unsigned long start,
-+		     unsigned long end, int behavior);
-+#else
-+static inline int madvise_volatile(struct mm_struct *mm, unsigned long start,
-+				   unsigned long end, int behavior)
-+{
-+	return -EINVAL;
-+}
-+#endif
-+
-+#endif /* _LINUX_MVOLATILE_H */
-diff --git a/include/trace/events/mmflags.h b/include/trace/events/mmflags.h
-index 935893e5ea53..cda8b8ec7b53 100644
---- a/include/trace/events/mmflags.h
-+++ b/include/trace/events/mmflags.h
-@@ -198,6 +198,12 @@ IF_HAVE_PG_ARCH_3(arch_3)
- # define IF_HAVE_VM_DROPPABLE(flag, name)
- #endif
- 
-+#ifdef CONFIG_64BIT
-+# define IF_HAVE_VM_VOLATILE(flag, name) {flag, name},
-+#else
-+# define IF_HAVE_VM_VOLATILE(flag, name)
-+#endif
-+
- #define __def_vmaflag_names						\
- 	{VM_READ,			"read"		},		\
- 	{VM_WRITE,			"write"		},		\
-@@ -233,6 +239,7 @@ IF_HAVE_VM_SOFTDIRTY(VM_SOFTDIRTY,	"softdirty"	)		\
- 	{VM_HUGEPAGE,			"hugepage"	},		\
- 	{VM_NOHUGEPAGE,			"nohugepage"	},		\
- IF_HAVE_VM_DROPPABLE(VM_DROPPABLE,	"droppable"	)		\
-+IF_HAVE_VM_VOLATILE(VM_VOLATILE,	"volatile")			\
- 	{VM_MERGEABLE,			"mergeable"	}		\
- 
- #define show_vma_flags(flags)						\
-diff --git a/include/uapi/asm-generic/mman-common.h b/include/uapi/asm-generic/mman-common.h
-index ef1c27fa3c57..cfaa94aea62a 100644
---- a/include/uapi/asm-generic/mman-common.h
-+++ b/include/uapi/asm-generic/mman-common.h
-@@ -79,6 +79,9 @@
- 
- #define MADV_COLLAPSE	25		/* Synchronous hugepage collapse */
- 
-+#define MADV_VOLATILE	26		/* Mark pages as volatile */
-+#define MADV_NONVOLATILE 27		/* Mark pages non-volatile, report if purged */
-+
- #define MADV_GUARD_INSTALL 102		/* fatal signal on access to range */
- #define MADV_GUARD_REMOVE 103		/* unguard range */
- 
-diff --git a/mm/Makefile b/mm/Makefile
-index e7245cb88c66..b4811b6e7a15 100644
---- a/mm/Makefile
-+++ b/mm/Makefile
-@@ -45,7 +45,7 @@ mmu-$(CONFIG_MMU)	+= process_vm_access.o
- endif
- 
- ifdef CONFIG_64BIT
--mmu-$(CONFIG_MMU)	+= mseal.o
-+mmu-$(CONFIG_MMU)	+= mseal.o mvolatile.o
- endif
- 
- obj-y			:= filemap.o mempool.o oom_kill.o fadvise.o \
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 96f2387b2f46..d9d9d5a7221f 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -33,6 +33,7 @@
- #include <linux/shmem_fs.h>
- #include <linux/mmu_notifier.h>
- #include <linux/swap_ops.h>
-+#include <linux/mvolatile.h>
- 
- #include <asm/tlb.h>
- 
-@@ -1548,6 +1549,8 @@ madvise_behavior_valid(int behavior)
- 	case MADV_KEEPONFORK:
- 	case MADV_GUARD_INSTALL:
- 	case MADV_GUARD_REMOVE:
-+	case MADV_VOLATILE:
-+	case MADV_NONVOLATILE:
- #ifdef CONFIG_MEMORY_FAILURE
- 	case MADV_SOFT_OFFLINE:
- 	case MADV_HWPOISON:
-@@ -1967,9 +1970,15 @@ static int madvise_do_behavior(unsigned long start, size_t len_in,
-  *		triggering read faults if required
-  *  MADV_POPULATE_WRITE - populate (prefault) page tables writable by
-  *		triggering write faults if required
-+ *  MADV_VOLATILE - mark pages in the given range as volatile, allowing
-+ *		the kernel to purge them under memory pressure.
-+ *  MADV_NONVOLATILE - mark pages in the given range as non-volatile and
-+ *		report if any pages in the range were purged.
-  *
-  * return values:
-  *  zero    - success
-+ *  1       - success, and at least one page in the range was purged
-+ *		(MADV_NONVOLATILE only).
-  *  -EINVAL - start + len < 0, start is not page-aligned,
-  *		"behavior" is not a valid value, or application
-  *		is attempting to release locked or shared pages,
-@@ -1999,6 +2008,18 @@ int do_madvise(struct mm_struct *mm, unsigned long start, size_t len_in, int beh
- 	if (error || !len_in)
- 		return error;
- 
-+	/*
-+	 * The volatile behaviors validate the whole range before changing any
-+	 * VMA, and MADV_NONVOLATILE can return 1, so they do not use the
-+	 * per-VMA walk below.
-+	 */
-+	if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE) {
-+		if (!PAGE_ALIGNED(len_in))
-+			return -EINVAL;
-+		start = get_untagged_addr(mm, start);
-+		return madvise_volatile(mm, start, start + len_in, behavior);
-+	}
-+
- 	error = madvise_lock(&madv_behavior);
- 	if (error)
- 		return error;
-@@ -2028,6 +2049,14 @@ static ssize_t vector_madvise(struct mm_struct *mm, struct iov_iter *iter,
- 		.tlb = &tlb,
- 	};
- 
-+	/*
-+	 * process_madvise() returns a byte count, which cannot carry the purge
-+	 * report of MADV_NONVOLATILE. Reject MADV_VOLATILE as well, it is of no
-+	 * use without its counterpart.
-+	 */
-+	if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE)
-+		return -EINVAL;
-+
- 	total_len = iov_iter_count(iter);
- 
- 	ret = madvise_lock(&madv_behavior);
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..058b2194fb1b 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -32,6 +32,24 @@ static bool range_contains_unmapped(unsigned long start, unsigned long end)
- 	return prev_end < end;
- }
- 
-+/*
-+ * Sealed memory must not be discarded, so refuse to seal volatile memory that
-+ * reclaim may purge: madvise(MADV_NONVOLATILE) first, then retry. Check every
-+ * VMA before sealing any, so that a refused mseal() changes nothing.
-+ */
-+static bool range_contains_volatile(unsigned long start, unsigned long end)
-+{
-+	VMA_ITERATOR(vmi, current->mm, start);
-+	struct vm_area_struct *vma;
-+
-+	for_each_vma_range(vmi, vma, end) {
-+		if (vma_is_volatile(vma))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int __mseal_range(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-@@ -75,6 +93,8 @@ static int mseal_range(unsigned long start, unsigned long end)
- 		return err;
- 	if (range_contains_unmapped(start, end))
- 		err = -ENOMEM;
-+	else if (range_contains_volatile(start, end))
-+		err = -EBUSY;
- 	else
- 		err = __mseal_range(start, end);
- 	mmap_write_unlock(current->mm);
-diff --git a/mm/mvolatile.c b/mm/mvolatile.c
-new file mode 100644
-index 000000000000..fbe1028aaf5c
---- /dev/null
-+++ b/mm/mvolatile.c
-@@ -0,0 +1,143 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2014, LG Electronics, Minchan Kim <minchan@kernel.org>
-+ * Copyright (C) 2014 Linaro Ltd., John Stultz <john.stultz@linaro.org>
-+ */
-+#include <linux/syscalls.h>
-+#include <linux/mvolatile.h>
-+#include <linux/mm_inline.h>
-+#include <linux/pagemap.h>
-+#include <linux/rmap.h>
-+#include <linux/hugetlb.h>
-+#include <linux/mmu_notifier.h>
-+#include <linux/pgtable.h>
-+#include <linux/mman.h>
-+#include <linux/swap.h>
-+#include <linux/swapops.h>
-+#include <linux/pagewalk.h>
-+#include "internal.h"
-+#include "vma.h"
-+
-+static int check_volatile_range(struct mm_struct *mm, unsigned long start,
-+				unsigned long end, int behavior)
-+{
-+	VMA_ITERATOR(vmi, mm, start);
-+	unsigned long prev_end = start;
-+	struct vm_area_struct *vma;
-+	bool make_volatile = behavior == MADV_VOLATILE;
-+	int splits = 0;
-+
-+	for_each_vma_range(vmi, vma, end) {
-+		if (vma->vm_start > prev_end)
-+			return -ENOMEM;
-+
-+		if (vma_test_any_mask(vma, VMA_SPECIAL_FLAGS) ||
-+		    vma_test_any(vma, VMA_MIXEDMAP_BIT, VMA_HUGETLB_BIT))
-+			return -EINVAL;
-+
-+		if (vma->vm_file)
-+			return -EINVAL;
-+
-+		/*
-+		 * Mlocked memory is not purged and sealed memory must not be
-+		 * discarded, so neither may become volatile. MADV_NONVOLATILE
-+		 * stays allowed.
-+		 */
-+		if (make_volatile && vma_test(vma, VMA_LOCKED_BIT))
-+			return -EINVAL;
-+		if (make_volatile && vma_is_sealed(vma))
-+			return -EPERM;
-+
-+		/* Only the first and last VMA can need a split. */
-+		if (vma_is_volatile(vma) != make_volatile)
-+			splits += (vma->vm_start < start) + (vma->vm_end > end);
-+
-+		prev_end = vma->vm_end;
-+	}
-+
-+	if (prev_end < end)
-+		return -ENOMEM;
-+
-+	/*
-+	 * Fail before changing any VMA if the splits would exceed
-+	 * max_map_count, rather than in split_vma() after earlier VMAs have
-+	 * been changed.
-+	 */
-+	if (splits && mm->map_count + splits > get_sysctl_max_map_count())
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+/**
-+ * madvise_volatile() - Mark or unmark the VMAs in [start, end) volatile
-+ * @mm: target mm_struct
-+ * @start: start address, page aligned
-+ * @end: end address (exclusive), page aligned
-+ * @behavior: %MADV_VOLATILE or %MADV_NONVOLATILE
-+ *
-+ * The whole range is checked before any VMA is changed, so unmapped holes,
-+ * unsupported VMAs and VMA splits beyond max_map_count fail with nothing
-+ * changed. Only an allocation failure while splitting or merging a VMA can
-+ * leave a prefix of the range changed.
-+ *
-+ * Return: 0 on success or a negative errno.
-+ */
-+int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long end, int behavior)
-+{
-+	VMA_ITERATOR(vmi, mm, start);
-+	struct vm_area_struct *vma, *prev;
-+	int ret = 0;
-+
-+	if (start >= TASK_SIZE || end > TASK_SIZE)
-+		return -EINVAL;
-+
-+	if (mmap_write_lock_killable(mm))
-+		return -EINTR;
-+
-+	ret = check_volatile_range(mm, start, end, behavior);
-+	if (ret)
-+		goto out;
-+
-+	vma = vma_iter_load(&vmi);
-+	prev = vma_prev(&vmi);
-+	if (start > vma->vm_start)
-+		prev = vma;
-+
-+	for_each_vma_range(vmi, vma, end) {
-+		const unsigned long curr_start = max(vma->vm_start, start);
-+		const unsigned long curr_end = min(vma->vm_end, end);
-+		vma_flags_t vma_flags = vma->flags;
-+
-+		if (behavior == MADV_VOLATILE) {
-+			if (!vma_is_volatile(vma)) {
-+				vma_flags_set(&vma_flags, VMA_VOLATILE_BIT);
-+				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-+						       curr_end, &vma_flags);
-+				if (IS_ERR(vma)) {
-+					ret = PTR_ERR(vma);
-+					goto out;
-+				}
-+				vma_start_write(vma);
-+				vma_set_flags(vma, VMA_VOLATILE_BIT);
-+			}
-+		} else { /* MADV_NONVOLATILE */
-+			if (vma_is_volatile(vma)) {
-+				vma_flags_clear(&vma_flags, VMA_VOLATILE_BIT);
-+				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-+						       curr_end, &vma_flags);
-+				if (IS_ERR(vma)) {
-+					ret = PTR_ERR(vma);
-+					goto out;
-+				}
-+				vma_start_write(vma);
-+				vma_clear_flags(vma, VMA_VOLATILE_BIT);
-+			}
-+		}
-+		prev = vma;
-+	}
-+
-+out:
-+	mmap_write_unlock(mm);
-+	return ret;
-+}
+If problems are discovered on those changes, please submit a signed-off-by revert
+patch followed by a corrective changeset.
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git
+[2] https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+
 -- 
-2.56.1.839.g22a8290db9-goog
+Neil
 
