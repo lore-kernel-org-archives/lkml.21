@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075148;
-	b=RV97sQrgZEfcPZKv0hfXkuwy/PTrKCEshw8LksrfMRipR15EmM2zwJFPzGHIRtO+njwm
-	 kJ5YU4n4nC62lHA9/ljJTtY+p0srV330IhoktEQc+/x6/4o6J3DDBa5ZfCd7chTWcrpXh
-	 pyTmfJBWp5r/Vrwk21ws1Njn0TfPZYPoc0Ux3KyRb9y+a92xlX9/V0hUVbklFhBOEH9FF
-	 4/z7pPQV27lu1YgMvhg8ZPGzCHyvM6FxaVFguzAU1vQa4J9fcD10Yr51vHOTpetb74eRk
-	 msjf88Afd+ojocAN5sAfTFoOjUdbCT76GejzWbhYU6NXUGdHiIKj7VEbbRu75X0TjQg==
+	t=1796075164;
+	b=oaV5XOcuSC6yoGiM5Iuay7V9SXy0zG5AiYcjEw45Qsk0AJ/qpRzvO+Dxb2JX7jSWmfCF
+	 Mnf9ALfHBLCKnnCkPto0cbIELahk3+opall+PqU6mLiVr+An49zM0XjX/VhRIup0DWm1V
+	 peOdrVQxv3P7+vTnXb9WAd2zgwdi6SSPeM0MCgnpgTQmiyBnSxzVX2Kdbv1+gvggSALIl
+	 4kxKMyNQCtBbJ99qdSKHf/XU6rVAWexMsrf6pk3+LFlrRh8Uhm87BBrNA6EM/glHq3+JK
+	 sG2QuTtsHu7mLc7XV0KIK6dayK8rL5e/MbirlKtTWbHkJKVxtjA+3hAvBfUamzoycvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075148;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=G9whLGxaLrENj5h9Vz3HxbdgE83Ci0ydQPuR0aOX9u4=;
-	b=t9Re69M/OPxFv0mtTM2nKLdkWE0CxzTAtZvBPumaw2ekmWon6IQR9H+BeuVw6cRy46tW
-	 rHtWjl55ddlVYsNXvDaXhybIYI+HqbqOnbCL/c0QQWn/2d6ZydlHM20ylidP0hPfcwafK
-	 cf0QJn/MINswJW66y91PKwbtvxysaEJ8KwgVEdL234jeXSJy1X6UImi+10WtwO6Ne+42x
-	 EDj05FVC618ky74ZNc4O+fhcMmZ+6RQN7r6Ma45JSEQEPoyCW2NTdNaDZqPxmmdljWExp
-	 RW6YL+j7EI8efLLdsl0SM4EkCL3n9JsPwaSbT0YZ/qbXT7mplUrsdvbVaIJBDHwYWSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075164;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
+	b=fHz1gb/v+wr9YnfubBmi9L2UYHoGS2+QHmmrIDJgppupfLbUzQPfuKtd0bPk4IXQsZXH
+	 w6b6KG4bOcojqRVTDeZUb1b3ymTN56RyiI5LViutEg+i60tyzVHPeKbbe0DUWyBjsXZet
+	 lvYKKkG/Ko6vHoORV5cGhdzdx3+ZbccIrAhguThdHjGaIN46lejH17uziWzsVDUcJfRE0
+	 LVSXJv9rGURgSj3sTolnpej9kJQ2cj0hs/pQD4Zo/7zRoWKAIVBbNDVlX11I4uK17srqq
+	 OzPnsFQ7yAUH9AxkGqosUPYntCAFi8MvarDIUd9RG6LeEymYfEj92B07I0+Ji7tLkew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hivP1+Wy;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D82606A6A2
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D82606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E567F606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:46:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hivP1+Wy
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f37c94ceeso1863000985a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:45:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796075147; x=1796679947; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G9whLGxaLrENj5h9Vz3HxbdgE83Ci0ydQPuR0aOX9u4=;
-        b=hivP1+WyshgFRI9i0sttLS/TQmUPb/zBXWVrPoKXXcX2oh3EUHEzdL9woYD7L9jugr
-         rdmQHd3orbIamy8vtinwhAE4ma5UKQfcm7aKY3RuRtZrWOWIAZOA9o04PoDW8s0aS5Sf
-         LuueAqO+2+B3QOyVi8w1Ql0e3H3/q4UKr6PSB7zLQi+Dj7+arpV3ewTANZ/DmG0zL6wR
-         oU1BmElImgRIMHOdty32Gudp4KZVvQkryWEuoljpSlKoi+H6pAGIyvuSE4GT+DKvXWnJ
-         cWu9HAd6fC1/5trtpT+mQX/RE1eYq15MbtCGj39II8E/4yIgy4kO62AfIrrjj0WvuS6J
-         vDIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796075147; x=1796679947;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G9whLGxaLrENj5h9Vz3HxbdgE83Ci0ydQPuR0aOX9u4=;
-        b=E8atLTvjSXolG3swnYDqljbPOzE2NRQFqVSqBN/2RO8CZFIphHSyYMGjJyU/oFWvWP
-         2/Dgv9ln4GsNqfsbfRjtS2vP7ejTFK4yNKX/uDtjflXJ8/OY/wwIv3QFohvoy+fwz4GE
-         v4y655/7zfOMK4KPkLJeE6JpkPOKzl4MUcFmIvQ1Knlkf3Hy7C+zZIezx32rdNmz4OSR
-         XHfuu8MJu+gRMGQ8y8ATPCRlNfRsVwt1OMl7T2Ue7c7bJGbIU+6f/Pwoqv7UjWpDEXeD
-         ZzufQScTIBAM0YsvwjAYzTcmKQfVyKOYUYJt7y1GZeakATi32CPDupz2OZaaFjO3fM+H
-         K9sw==
-X-Forwarded-Encrypted: i=1; AL+hErEfDLahuQDvwRBRWwmRG/3Ek8bA94r0GFGkLORo/3tajXF02sdNwSZx5oZc3cwpAkIsrcWj/6TyMayIYk0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9d4VVxwXh8ltaQdIGlK892CAOmvqOBhdvNZTALvGEVFzEDz6cg
-	rtVIw1tN9ChalU5g8ucAZ+dNFYGwGGSwKPOUm6uAmodPmWr7mJX6zZMGQ8vfk69osX5/R1N5vmw
-	u2xtnwaWg5zk1Yb5h/Q==
-X-Received: from qkak15-n1.prod.google.com ([2002:a05:620a:a0cf:10b0:949:3f0b:4cf2])
- (user=sidnayyar job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:130f:b0:93e:95ce:5394 with SMTP id af79cd13be357-949ba81953fmr6166909885a.2.1796075146816;
- Mon, 30 Nov 2026 13:45:46 -0800 (PST)
-Date: Mon, 30 Nov 2026 21:44:49 +0000
-In-Reply-To: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7B41F00898
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:46:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796075163;
+	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hP7GjmRwxcJ89BgV9XfAKbnVqOOA6b6vP0VENWhrLUkMn6eOsP+LuNgAOf33XAlSD
+	 joVbdKTAnhGTC8cMu29J0rhwQGUWY5JBAn4/LYrt7dOXgK8+A3dsaB2FYbgbw3Bbv+
+	 w/zphtFv6sEaLYiWhYAopFd5y8ma1D7KlkPFyWBBQ2UBwH5GfCDH+pAJmN+OkZUzYj
+	 TYaEMxRlyBnOg/0KNgrdq8E0XPDshmEOpm8cOsai60HJSSMnPJOdvOrAjAYsXMmKnf
+	 QsDjoQIZmYHSiK9AY65OsPZCAsA9I8X8KUUCp9ZpBlPgtnSXf+rA0DwY/MP56bQxeL
+	 rqMko4Rb5Y0DQ==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ae2ab35d82so91052501fa.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:46:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFg2nn9uVzKdfDIGwouyDItKC4L8XPlypJz2DjmUmDZRA+KN+voEMcx7qN/F2+rqdMy05de7gAbX6anB3A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9WNiwDBgt8mcTrCRjLL+bzxy8vr7wOcXkLfzxq54sxInGIkxyT
+	3065CwgU8n9LhrrkWBJMrsju3q5PdB9Q8BknC4Rmy8uOHq1U5XUA50wL4mATEHrNa/2pMAb+3gi
+	VjxF8xVQf0lY2UG3wKlxOUsa9e1AxhKw=
+X-Received: by 2002:a05:6512:31d3:b0:5c3:3e18:a7c2 with SMTP id
+ 2adb3069b0e04-5c33e18ada6mr3674903e87.37.1796075162540; Mon, 30 Nov 2026
+ 13:46:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,296 +58,69 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261130-lskel-struct-ops-v2-4-8b76e65073ab@google.com>
-Subject: [PATCH bpf-next v2 4/4] selftests/bpf: Add light skeleton struct_ops tests
-From: Siddharth Nayyar <sidnayyar@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Quentin Monnet <qmo@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Anton Protopopov <a.s.protopopov@gmail.com>, 
-	Giuliano Procida <gprocida@google.com>, Neill Kapron <nkapron@google.com>, 
-	"=?utf-8?q?Thi=C3=A9baud_Weksteen?=" <tweek@google.com>, Maxime Ripard <mripard@kernel.org>, 
-	Siddharth Nayyar <sidnayyar@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com> <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
+In-Reply-To: <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 22:45:47 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o_4SzMuiBCn1VJh3lIa0PKaz0unaLNTLM4Y4JrpF99D0ZgFe0OVL6dTqw
+Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 06/13] clocksource/drivers/timer-at550: add SiRF
+ AT550 counter and match timer
+To: yogo.0917.sabu@gmail.com
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Drew Fustini <fustini@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
+	linux-doc@vger.kernel.org, soc@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add selftests exercising BPF_MAP_TYPE_STRUCT_OPS support in light
-skeletons across both vmlinux and kernel module BTF targets:
+Hi Yuugo,
 
-- struct_ops_vmlinux.c defines a SEC(".struct_ops.link")
-  tcp_congestion_ops map in vmlinux BTF, testing open/load, link
-  attachment, callback invocation over a loopback TCP connection,
-  and unregistration upon detach.
-- struct_ops_mod.c defines two SEC(".struct_ops.link") maps targeting
-  bpf_testmod_ops in module BTF (including a reordered struct
-  bpf_testmod_ops___v2 with a zeroed field absent from the kernel and a
-  shared callback), testing kernel-side object-BTF resolution, scalar
-  member copying, detach, and per-map re-attachment.
+thanks for your patch!
 
-Signed-off-by: Siddharth Nayyar <sidnayyar@google.com>
----
- tools/testing/selftests/bpf/Makefile.skel          |   3 +-
- .../selftests/bpf/prog_tests/struct_ops_lskel.c    | 122 +++++++++++++++++++++
- tools/testing/selftests/bpf/progs/struct_ops_mod.c |  52 +++++++++
- .../selftests/bpf/progs/struct_ops_vmlinux.c       |  42 +++++++
- 4 files changed, 218 insertions(+), 1 deletion(-)
+On Sat, Nov 21, 2026 at 1:43=E2=80=AFPM Yuugo Yoneda via B4 Relay
+<devnull+yogo.0917.sabu.gmail.com@kernel.org> wrote:
 
-diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
-index 45e4ce5dca4d..334342928d01 100644
---- a/tools/testing/selftests/bpf/Makefile.skel
-+++ b/tools/testing/selftests/bpf/Makefile.skel
-@@ -34,7 +34,8 @@ LINKED_SKELS := test_static_linked.skel.h linked_funcs.skel.h		\
- LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
- 	core_kern.c core_kern_overflow.c test_ringbuf.c			\
- 	test_ringbuf_n.c test_ringbuf_map_key.c test_ringbuf_write.c    \
--	test_ringbuf_overwrite.c callx_rodata.c many_progs.c
-+	test_ringbuf_overwrite.c callx_rodata.c many_progs.c		\
-+	struct_ops_vmlinux.c struct_ops_mod.c
- 
- LSKELS_SIGNED := fentry_test.c fexit_test.c atomics.c
- 
-diff --git a/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c b/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c
-new file mode 100644
-index 000000000000..588d9223bf81
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c
-@@ -0,0 +1,122 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <test_progs.h>
-+#include "network_helpers.h"
-+#include "struct_ops_vmlinux.lskel.h"
-+#include "struct_ops_mod.lskel.h"
-+
-+static int set_tcp_ca_cb(int fd, void *opts)
-+{
-+	const char *tcp_ca = opts;
-+
-+	if (!ASSERT_OK(setsockopt(fd, IPPROTO_TCP, TCP_CONGESTION,
-+				  tcp_ca, strlen(tcp_ca)), "setsockopt"))
-+		return -1;
-+	return 0;
-+}
-+
-+static void test_vmlinux(void)
-+{
-+	char tcp_ca[] = "bpf_lskel_ca";
-+	struct network_helper_opts opts = {
-+		.post_socket_cb	= set_tcp_ca_cb,
-+		.cb_opts	= tcp_ca,
-+	};
-+	struct struct_ops_vmlinux_lskel *skel;
-+	int srv_fd = -1, cli_fd = -1, sock_fd = -1;
-+	int err;
-+
-+	skel = struct_ops_vmlinux_lskel__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	err = struct_ops_vmlinux_lskel__attach(skel);
-+	if (!ASSERT_OK(err, "attach"))
-+		goto cleanup;
-+
-+	srv_fd = start_server_str(AF_INET6, SOCK_STREAM, NULL, 0, &opts);
-+	if (!ASSERT_NEQ(srv_fd, -1, "start_server_str"))
-+		goto cleanup;
-+
-+	cli_fd = connect_to_fd_opts(srv_fd, &opts);
-+	if (!ASSERT_NEQ(cli_fd, -1, "connect_to_fd_opts"))
-+		goto cleanup;
-+
-+	ASSERT_GT(skel->bss->ca_init_cnt, 0, "ca_init_cnt");
-+
-+	close(cli_fd);
-+	cli_fd = -1;
-+	close(srv_fd);
-+	srv_fd = -1;
-+
-+	struct_ops_vmlinux_lskel__detach(skel);
-+	ASSERT_EQ(skel->links.lskel_ca_fd, 0, "lskel_ca_fd_detached");
-+
-+	/* Verify congestion control was unregistered on detach */
-+	sock_fd = socket(AF_INET6, SOCK_STREAM, 0);
-+	if (!ASSERT_GE(sock_fd, 0, "socket"))
-+		goto cleanup;
-+
-+	err = setsockopt(sock_fd, IPPROTO_TCP, TCP_CONGESTION,
-+			 tcp_ca, strlen(tcp_ca));
-+	ASSERT_EQ(err, -1, "setsockopt_after_detach");
-+	ASSERT_EQ(errno, ENOENT, "errno_after_detach");
-+
-+cleanup:
-+	if (sock_fd != -1)
-+		close(sock_fd);
-+	if (cli_fd != -1)
-+		close(cli_fd);
-+	if (srv_fd != -1)
-+		close(srv_fd);
-+	struct_ops_vmlinux_lskel__destroy(skel);
-+}
-+
-+static void test_module(void)
-+{
-+	struct struct_ops_mod_lskel *skel;
-+	int err, link_fd;
-+
-+	if (!env.has_testmod) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = struct_ops_mod_lskel__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	err = struct_ops_mod_lskel__attach(skel);
-+	if (!ASSERT_OK(err, "attach"))
-+		goto cleanup;
-+
-+	ASSERT_GT(skel->links.testmod_1_fd, 0, "testmod_1_fd");
-+	ASSERT_GT(skel->links.testmod_2_fd, 0, "testmod_2_fd");
-+	ASSERT_EQ(skel->bss->test_1_cnt, 2, "test_1_cnt");
-+	ASSERT_EQ(skel->bss->testmod_1_result, 17, "testmod_1_result");
-+	ASSERT_EQ(skel->bss->testmod_2_result, 28, "testmod_2_result");
-+
-+	struct_ops_mod_lskel__detach(skel);
-+	ASSERT_EQ(skel->links.testmod_1_fd, 0, "testmod_1_fd_detached");
-+	ASSERT_EQ(skel->links.testmod_2_fd, 0, "testmod_2_fd_detached");
-+	memset(skel->bss, 0, sizeof(*skel->bss));
-+
-+	link_fd = struct_ops_mod_lskel__testmod_1__attach(skel);
-+	if (!ASSERT_GT(link_fd, 0, "testmod_1_attach"))
-+		goto cleanup;
-+
-+	ASSERT_EQ(skel->bss->test_1_cnt, 1, "reattach_test_1_cnt");
-+	ASSERT_EQ(skel->bss->testmod_1_result, 17, "reattach_testmod_1_result");
-+	ASSERT_EQ(skel->bss->testmod_2_result, 0, "reattach_testmod_2_result");
-+
-+cleanup:
-+	struct_ops_mod_lskel__destroy(skel);
-+}
-+
-+void test_struct_ops_lskel(void)
-+{
-+	if (test__start_subtest("vmlinux"))
-+		test_vmlinux();
-+	if (test__start_subtest("module"))
-+		test_module();
-+}
-diff --git a/tools/testing/selftests/bpf/progs/struct_ops_mod.c b/tools/testing/selftests/bpf/progs/struct_ops_mod.c
-new file mode 100644
-index 000000000000..1d22267baa6b
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/struct_ops_mod.c
-@@ -0,0 +1,52 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "../test_kmods/bpf_testmod.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+int test_1_cnt = 0;
-+int testmod_1_result = 0;
-+int testmod_2_result = 0;
-+
-+SEC("struct_ops/test_1")
-+int BPF_PROG(test_1)
-+{
-+	test_1_cnt++;
-+	return 0;
-+}
-+
-+SEC("struct_ops/test_2")
-+void BPF_PROG(test_2, int a, int b)
-+{
-+	testmod_1_result = a + b;
-+}
-+
-+SEC("struct_ops/test_2_v2")
-+void BPF_PROG(test_2_v2, int a, int b)
-+{
-+	testmod_2_result = a * b;
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_testmod_ops testmod_1 = {
-+	.test_1 = (void *)test_1,
-+	.test_2 = (void *)test_2,
-+	.data = 13,
-+};
-+
-+struct bpf_testmod_ops___v2 {
-+	int data;
-+	int zeroed_missing;
-+	void (*test_2)(int a, int b);
-+	int (*test_1)(void);
-+};
-+
-+SEC(".struct_ops.link")
-+struct bpf_testmod_ops___v2 testmod_2 = {
-+	.data = 7,
-+	.test_2 = (void *)test_2_v2,
-+	.test_1 = (void *)test_1,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/struct_ops_vmlinux.c b/tools/testing/selftests/bpf/progs/struct_ops_vmlinux.c
-new file mode 100644
-index 000000000000..1d8b573ad799
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/struct_ops_vmlinux.c
-@@ -0,0 +1,42 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "bpf_tracing_net.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+int ca_init_cnt = 0;
-+
-+SEC("struct_ops/ca_lskel_init")
-+void BPF_PROG(ca_lskel_init, struct sock *sk)
-+{
-+	ca_init_cnt++;
-+}
-+
-+SEC("struct_ops/ca_lskel_cong_control")
-+void BPF_PROG(ca_lskel_cong_control, struct sock *sk, __u32 ack, int flag,
-+	      const struct rate_sample *rs)
-+{
-+}
-+
-+SEC("struct_ops/ca_lskel_ssthresh")
-+__u32 BPF_PROG(ca_lskel_ssthresh, struct sock *sk)
-+{
-+	return tcp_sk(sk)->snd_ssthresh;
-+}
-+
-+SEC("struct_ops/ca_lskel_undo_cwnd")
-+__u32 BPF_PROG(ca_lskel_undo_cwnd, struct sock *sk)
-+{
-+	return tcp_sk(sk)->snd_cwnd;
-+}
-+
-+SEC(".struct_ops.link")
-+struct tcp_congestion_ops lskel_ca = {
-+	.init = (void *)ca_lskel_init,
-+	.cong_control = (void *)ca_lskel_cong_control,
-+	.ssthresh = (void *)ca_lskel_ssthresh,
-+	.undo_cwnd = (void *)ca_lskel_undo_cwnd,
-+	.name = "bpf_lskel_ca",
-+};
+> +static int at550_next_event(unsigned long delta,
+> +                           struct clock_event_device *event)
+> +{
+> +       u32 target;
+> +
+> +       writel(0, at550_timer + AT550_ENABLE);
+> +       target =3D readl(at550_timer) + delta;
+> +       writel(target, at550_timer + AT550_MATCH0);
+> +       writel(1, at550_timer + AT550_STATUS);
+> +       writel(1, at550_timer + AT550_ENABLE);
+> +       if ((s32)(target - readl(at550_timer)) <=3D 0) {
 
--- 
-2.56.1.839.g22a8290db9-goog
+When would this happen? If this ever happens then
+minimum time should be bumped.
 
+I think this is overzealous. Do other drivers do this?
+
+> +static irqreturn_t at550_timer_interrupt(int irq, void *data)
+> +{
+> +       struct clock_event_device *event =3D data;
+> +
+> +       if (!(readl(at550_timer + AT550_STATUS) & 1))
+
+Define bits in the header such as:
+
+#include <linus/bits.h>
+
+#define AT550_STATUS_IRQ_RAISED BIT(0)
+
+if (!(readl(at550_timer + AT550_STATUS) & IRQ_RAISED))
+...
+
+Yours,
+Linus Walleij
