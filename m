@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.67
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796053411;
-	b=ca5nO1Gv2wPXdjVdo+nZ9qvK8MyITQXXajlh3meLmFNgb7NFIhucFkQ+40FaF6oKnTPL
-	 wZqeH7xP66CS5w2Yadrg5ZNctvLu2nX8DfN4PWHETt6EPz+WsDAe1P3eNUV2WvyKkTP9O
-	 9Brv3qRtTYPozdLrwvDWdKyKbJONHSUaLvsU1X3l49LTAlULZMX5tv4SSNF663t53WINN
-	 gWnMT0t8A8O+TH2lAokm4z4Cetu3Rr8TSfIGgs8UlUF0Y9SbxyxLbd9jaNfqel9a6D60n
-	 no/bhXpll24fl7v4lASnK4DHJy3v1BRXgJ2ki0HdcXq3zqzL9Gw0QqTTy00FrcfpuBA==
+	t=1796053435;
+	b=5dVQFUn7csNDh4AoV04vk4GO09UeUodZGPBbJzHEXsvrzg6LiRIdmbDipDTV9iB5hYkw
+	 lqdjR/cM2sw2fxXErCphJO0rmvGHyC2f6m/Mgcxy/7OkiPYGIdcw2S8S2NMRzQVcXo++J
+	 T1w10lbD+tyncPMeqO9TfIhplEY4DgEGtHzqu1p7gsD8+ScMoKRbr/5XpAUPlNEREhRwv
+	 AUngqZSGzpiC+pjalk/lfAyUzHPEqzt0jarbDwE4cF8dghGYQSbczbYMbqjzLC0BUch4l
+	 yTp4zrwUOdM//fnKLWs8AopFI0AlbrtMIOrAaNke6LNZkGguChezBZskkQnNc3y3VDg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053411;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-	b=jBmHtnbJHsB2d1tXS+eTk+NCWlsu8cJ8kMheDTxDJESm7hG/Ms4oEftJbYw+XGmUZZZV
-	 JDnS/eEusr2F548vmzPoRWv84eRggSAKVt0vH1M3ccrCDDsv+dzwYytotluC1kblcYIjV
-	 xSqgrV7APVZ7B9s1ozNUz+4wbwMJQErQX1y8eqEqrpa8YhAm2vMK89iWBq/zvE7/YIBBF
-	 7vkuT8F53Ew2sa3qz3TqHPHksNK94qacc7xsrg9UsTgQvbvNnhZHq7Uy1NpET6Ch59hPb
-	 G3dofLvGZB+q7knfp37JsSgwLwPAM6hzDz/AIjV/yc/srx9flkHTr/aB2u7eT2AzdkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053435;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=O6m08RYJYf6hGdCzrdP56LXFy3wyTc2RXqciIZ8u0T8=;
+	b=HwrQJdsZ3rOauNhBx4MCG0fkPwts7emekAkKs71PGgvV9K0XT5h1gVlWwrJV39hNfI0E
+	 VTnOw+m/NOEIs4S6dBgYigJOIVTkg+fPiH2sNF/GPqx7QOxSUIwMf1Pcw4Q333NtzhcMm
+	 IIg88HKKwFESjE4um3UXfrv6Hk6wnKWgGGjK7e3/oq37rjUYGlZpK2qdKn+YqMLRmvCMN
+	 gGULfs4J3GhkfbN3pfaYIPwly39Fk6dIaDNo67k3X+Emo5dSVYApZHJkgag/Q8c9dbUWi
+	 ps4oMjbcKTPzeV05x5u9jAXMb0H1Uimxjx2uBL92f/xhvuy2Wrf+6FUlTWTuxC4RnVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raspberrypi.com;
-	spf=pass smtp.mailfrom=raspberrypi.com;
-	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b="WwVXt/ap";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=v5NGF4zG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.67
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011067.outbound.protection.outlook.com [52.101.70.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A621606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A621606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349D6606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:43:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 349D6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=WwVXt/ap
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-843cf077f10so14596164a34.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:43:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796053409; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BEDw7xaVNAd1n1rebx9fWHDQf5+7hoZdlBzUgHoFCiEuXMuUpXrkHDXcSB+z/ptnjy
-         ysTl2srC4BjLhwQhYrpWhwR7HQrpf6W5HbNl8gP04ZffDmIq3V0BpFkK9IMHl4Hu7Hwr
-         QfUN6RNuIRBY/ho+ndNJCgdFQZIuFl1IjeGw6cSvi88/Xa3MkM4O3F/AD47EBjOq9BoO
-         abhWlVkXhZme/DfVPq4Aj75MmUvq6AG/r424P4VWWz1WkLcdUqyhX0x43CUmea5SwKSf
-         44gI45tpiUY1biXEZ5+uFYV02YRUERjhn66FIK09Sq6/1aVjDCAElkP9qB9SFSLq43yi
-         3kRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-        fh=iHSkV2b2cskwxLXwoCsQ5WGrq0EvRaFSFOzy7npNd0E=;
-        b=hhwUHOmRiGkKnTKZmRThys8b+CE66H4rXSldPPQMyOCMU7PcjRPAbGiF/RGR0tAXBg
-         FOYFZP/C1nja0WPvMT4T6JC2pnXuG4q3eO6c9YXmY4NijvPm+F2GEm9+uoNrNOtBuaD5
-         7QwkYrWPA0KmAqXJOmJqgM6v8osjPxWyvgogrjUGbrEPiHS8AqDmTxrpGpAVkvD8av/x
-         c/t3HdQZJC9Bn5Hvu/RsB7lbEEmOCEXQ0JJI5XMDczD5aW97kfgucX/LwXQ5EmJstVl5
-         blHQONsJ1ADSciCUG15DEHp5cK2k+7LM0Vzml5pG4DqgrAOTKmSj1PNBLBRmPZvwLCRR
-         se9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1796053409; x=1796658209; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-        b=WwVXt/apXm2Wbd9qPpOcNLnfKgXF1CvOD+ioeGcY3Feo9wKuXV5FYx0FQl8BvtW0F+
-         eiGOhouUnnNxAFqPYcnlMKJ/WoBoiy+W8WnrPZpw4a7/XCsUWSlvnJ9DxdPuJoNWdIXU
-         Q3w32f95nnSDoqRmGm1fYkIfVdIlOZxk2kGRwaGkO/qDvChs+rKuRNeuvP47Q2GJ+v2c
-         OjDX8mumq01f70Iom2y6k1Zfn8ZPmvAuxZN2zAry6cspzIQkUfohLzzEh/YmmXS+FGyB
-         kdKcw/jTL9y0qMPWkeVld0HYG3nirbwViZXsMlGt+rbYcU+cR3GacP1cPZ1tohof7D1A
-         6lVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053409; x=1796658209;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Li8m+kAaQxAFu8e9ELWrkWPhK2evLUZVzcXTz0Tggd8=;
-        b=W67BCrkuQ5i4B7BAedLyYL0cvzmxTo7bej5c0j7+EgIkgzCD6SKr/7u452wimb2uNx
-         HAxOF2Bq3iQ2gsGLq4OOS+kQxYr1m09cGtotZNFsN9uyuvdBC3V/aKJAD6Sscgnx6UMP
-         WrJp50EeQ6rklH0p7nB9MjdXoC16yziYEP9UovQ25KAlLpWseEoDpS3t4G0N9o2FZRn0
-         in3Nc93Az4S5uBmRBEeZY8MhRof8fEiuoSh5aqe535CfzTX398HfexIlX9gZgq7KYda7
-         CJwnw+kmjOqNAmsJnKjWjZnqjy1bXv8jjwIye+GLP6t5BRyGEIT9wW9m82Cl19HO0ytw
-         eVuA==
-X-Forwarded-Encrypted: i=1; AL+hErGFoyKIuncvxj0Rbh/PDrRxwBT85LqO9ThVIUcV1qBiY0uXHKQpjKSsoOMdI6spBBnsHsLXxRTBNhQembI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9g0qehP7zhseI+3u+AiSow4ynIQxGvSkh2Y07nAnRTZUmHx+36
-	cIymkSMXjRJZ98BCs37rpy478SdrTa7q82eUp+t1TMgZvmk0jM2AkLGENDPE4jJFiVDeQ2FkAaK
-	WZuRYTMKoOopSCXHGdFPQOmte8taea27DBN9Jk4YRIw==
-X-Gm-Gg: AZFdTZfufzU2HkvsixRurTBCmLDpMF8fNBmGdo138SZ6uDRlf6KAmPV+XOlAqPfNjpz
-	KgdyzLP3hp7dkhHC8F9WIlNrPpTHFHSssyS59NKbeys1LIJscwkezeFcjdfMl9/+HVA9ME1hQpF
-	Y0rWCtn/C84hJ5VlPzvG1cmJplR9neSf5bQIYEEPoMk2C98DCwCaqYqI3MuAlGP7vHZJ9ICSU9H
-	z5BUzN+EmpaUPK9iFr/DAY2DDrGjQXRxrqW5qd6S/abZUl/lz8OUhA9IEta1b/Pd3r08aXcr3AB
-	V7zcUKdNLRSFmsKPWvaD4BmpMY987cpNOCBNitseq12p7gjzvHi6cMAQ4EU73WY6mpi4PKIULJs
-	FVbULVrpLTnA80ajZdY2OPT/95APIRaRIHpW3gblnLkKxrwIIgFjDbxUo0owNl1TcwDW1EP+7xW
-	/wDV6V+m63KUdwc389yRgeaDZ0MUYapP2f1jHxlJLRWCdc7G0pFu05Pw==
-X-Received: by 2002:a05:6820:81e:b0:71b:b200:2697 with SMTP id
- 006d021491bc7-71bb20027acmr3861491eaf.24.1796053408953; Mon, 30 Nov 2026
- 07:43:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=v5NGF4zG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IOVQu7fNp9zg23dolCD2taBHGdmYMS467x0T1oyMKpyBlZFlh2OqQEb7Z1Dp0l+6zf5OnW6oX8ay5MCuKrvLs+AwZMUrz/MT/6EBw15mm11PjvKnmEJ0FGF62/tRv3L6SXLF9gxX+7X6vIISHTs3hNlrpAuD/JjEffNDosCc04lCSdmXSMyS5qYvjfUh+BOfXXJEERQhAiRVEMZIV3LNQgqX+/JW03ypej8ykg6wIgsc3EWNRdzJ0TvWuUIeiBSH1LX/jnTblw6lVem0oLhcxnba8IY9puAn1TgsI32TodL1RRxhRoHaJPT0mKSjtyPMEmr8/yRI3ekJaF5haTdVpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O6m08RYJYf6hGdCzrdP56LXFy3wyTc2RXqciIZ8u0T8=;
+ b=qFJVvaKwvuLpGAyjbX+cZ0bR7WbR3TEb48dMmYU82P107fixrT+dnvnevZ+LkBxyaj14crFk2DoBiAlCYJbfog7CkHQcfQnM5sRoWJjBkiRGnO8vklvLJwonQbfZqmPTJhVFO+dk23hChd5FU7MvLe9ewfIlilzoIfN8KdulU+1tLR74q561BqkcqpxqlAXVzJUkDdPWhZEt/CVW/22ygUSfFzoZ/fF3BJqfiZqI1V7m2VyTv6ymHi7n2bCFafa0alRgPUcMSAPZTap0gZdY1OEhaaIkYtLRW6BmFc89HPJHMS5CUvto6AlGATDd/haI6zCIplmJkUYDwloQofgepQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O6m08RYJYf6hGdCzrdP56LXFy3wyTc2RXqciIZ8u0T8=;
+ b=v5NGF4zGVXgnBCVyHrSuKmyBXeNQa8/lBeHy6XwW3bRk/CcYBaun8mHIpHEPRTD3oVEI/ycD+kssofODK5woS7S8hrILkkSAdHO1+yQH/AdWeSa5s2M3WnGcc6knczMFd3pG2O1jvyvS/65jFJjEYf/oWCJBqO+85nYSp33Y+yZ5OguEPZ5HQPtFLyLCqu5w24ZjW8RUWKezitWY5psqijo0wKleZcAj185/WUiWUs/8TkvkkFX9Ba2K9+Eb67ie+1vKmtAc6zMjltRnBx9cESCFd/e9cV+p6BDKt2dLvIBW3vWzvveawuhIv4ZpI7ci8qtMvNH7G+VB6VnlL3A+iQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21) by PAXPR04MB9572.eurprd04.prod.outlook.com
+ (2603:10a6:102:24f::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 15:43:51 +0000
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06]) by AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:43:51 +0000
+Date: Mon, 30 Nov 2026 10:43:43 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Niklas Cassel <cassel@kernel.org>,
+	"open list:NVM EXPRESS TARGET DRIVER" <linux-nvme@lists.infradead.org>,
+	open list <linux-kernel@vger.kernel.org>
+Cc: imx@lists.linux.dev, vkoul@kernel.org, Frank Li <Frank.Li@nxp.com>
+Subject: Re: [PATCH 1/1] nvme: replace chan->device->dev with
+ dmaengine_get_provider_device()
+Message-ID: <aw2Zr1YzmKyheP0v@lizhi-Precision-Tower-5810>
+References: <20261103212837.1777874-1-Frank.Li@oss.nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261103212837.1777874-1-Frank.Li@oss.nxp.com>
+X-ClientProxiedBy: PH1PEPF000132E5.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:518:1::25) To AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,267 +99,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com> <20261130040811.GF4286@killaraus.ideasonboard.com>
-In-Reply-To: <20261130040811.GF4286@killaraus.ideasonboard.com>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Mon, 30 Nov 2026 15:43:12 +0000
-X-Gm-Features: Aa3M54pjj-0O8NN_tDEZJrIZPsdoGQMK8iLTxpkk6oU62ATcPDZGcFIg9NTmS9M
-Message-ID: <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
-Subject: Re: [PATCH v7 11/18] media: sony-starvis2: Add support for IMX662
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMBPR04MB12445:EE_|PAXPR04MB9572:EE_
+X-MS-Office365-Filtering-Correlation-Id: e3dcabe6-44ba-4263-c0db-08df4ef8bb74
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|19092799006|1800799024|366016|23010399003|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	OZrebEI/gAQmnXf0ULSOrFKK9P3rbuTbQ2La7CwagbrwmO7kUj2rYY+3OuwaRrjbaDZrwCmO+a8Rj5LEyhsFDBSXzmkL5iU66OE42vxHdPR3+wqs8W5RmS0HI0U2SATKGSPfMhbYoxPjtjIrKRQU5Ja8ka6SP8j5+IC/IlRqbv+aEzp6SO28NnBet4SZPNjX8XN0bG7SZToUZTR5vJ+ePWFJDSd9XhbUDTa49VyhkNKtWorKPLgNAq+9Jqh24gHQO9P+nBXFP8ke8nyTr+XjKnP2zwx47v3KFc0J7gBb3IuPYqUL50+mAWfnaj3ZAj24STnIqUl7fNNph19Do1jsymAUfFhIUr+3gGq62YpA7qbGi2CfZ3uUdmEkmgZQwj3do1g1sNF11M/jbWQgTkWaVMfwo41I8xPOZVX6UGk8n5gjxp/Ed/bCNkeqwoootQBzljcgLmc7zdouAmvfED6NSYojrYtfjWubROzTMD87R2ct+NaPfsQfEdcfs/BzIJalMbhZZV5lCAdmN9t4wdgQtn2BtS5n8SV1LgJ7FcQIkH8Z80rDNqkOPUuNaBEfUGcvef4Yu1rq0CvpaJu4Mo/T1tM+LEPBd5dcqrsg7xi8HnOyaJVekZTBfaZ8ajS8lNxwrQMVqBRf6LTi/Y/cMP+TmaqZQSKc6v60ZraXR/Gwo/M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMBPR04MB12445.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?BMEYnvV2MhYDMfB1VHDBy5/c3Su1jBB87x7sYMSbkM4aMlZEn+yqrboTbgXS?=
+ =?us-ascii?Q?75wEQ5Y+xoPTnTZVZf3Xznig+cASKsNJZ7mX0EYa7jTaGGH0OCpfiG1lOzoz?=
+ =?us-ascii?Q?QKjcZFG1gVQv+MpkuoxCzZTDD5q27nzCh/FB+BZi1It2lB3ssVlqCifexZYT?=
+ =?us-ascii?Q?dJKtLeH5tc64wZhSICwuIbZIQ3YREwrmqxTLKVnRZe5uMuafhM4QGZn1E4E2?=
+ =?us-ascii?Q?QHxgzq4JrIrE3Gf5zi0D7T5LYu+s9/HoQL3RBatI0JcxUwga6AX73xHClwWX?=
+ =?us-ascii?Q?7BH0n/GwMXgxc9ZDSskqMVUp2Uw6ZeXMgpIZZ/T6GQdPBmtg7G85xRUcUaAA?=
+ =?us-ascii?Q?p7YdxVxsycxXhRIrdMDwbdC31QGJV0jmUHm0/y2LCS8UJijcFULmPif3xmcP?=
+ =?us-ascii?Q?VAbpA7xoQaeZ8cuZWuQ3B3ELOdxgWArYKYwAfnZRzfYk0ogKe5yhQwSS0b6I?=
+ =?us-ascii?Q?sGg+PD7uNzFXTL154jbzy8iCsq+8CFSM1yFpn3My/+yldU/1BVB421266cYs?=
+ =?us-ascii?Q?p3S2ho85aTVET4PiL4RMrxizTbw9lRBgARQ9d4vauUiN9+nzYYSKawrndyQa?=
+ =?us-ascii?Q?vxJWygjk7LXCRPbauNau0ayzG1rNW2n21gtVbamExg8RKlm8RNS6hm0U8D4q?=
+ =?us-ascii?Q?jwDH6ZqrheyvIdDiSO1IaUDva78w4U051k7ykWVJqueLVAzikDHUbx29fFAo?=
+ =?us-ascii?Q?8gzoeF1jAUd6buqGLGKF+VnQxBS9bn+pzR3318sYxxgp8j0C9/dr1dyiVFRa?=
+ =?us-ascii?Q?MIGx0PCqgxjCzjDSlXrW1qwklgYxgi/k3VERTYCuup42v9lxRdTzkOmIhEzp?=
+ =?us-ascii?Q?D+0zbquBVhL2zvhhBPRmQ1ueQiYK+fuqOHMXuVe2yy2XWX+xaCN7kPKDmxuS?=
+ =?us-ascii?Q?QwrhlrJIHAMhuXqxoIOwXhFPjQquYSOkQscDLLHffdgwI8Z2Ug75NWUJbitp?=
+ =?us-ascii?Q?f70UnnoXnQBbGMat2KuYdFDAWQL5xc0DJxUhe7yn7HmTmgc7aRiD3388+gLG?=
+ =?us-ascii?Q?ciNkp+c/YXqHTY11yCjBgzCcPjho8Dwzc4IWAQxcX1slGX4m8/8Hwgd/A+d3?=
+ =?us-ascii?Q?YboyuwUuCpSGCe+q4nl4U1e7IEVdQisFHz/NH+p0FBuIa1ro0LNPssldtBu8?=
+ =?us-ascii?Q?qWhwZDGCzDKzUHoc1QvaK172gfQyXtRg48WQ3iictpsookAN6/YNtaW0c5e+?=
+ =?us-ascii?Q?MCsf8RuJrT7lVvT+DAOi9J9YyEamFJAAgUcFnNruK4JjBdxGdVN8dAPRNsCA?=
+ =?us-ascii?Q?PLHm5mJPMWZGJSmzFTuTQo7IWYaoeYuNudgMw92f38rQKm1mJTo/gS3FOcJH?=
+ =?us-ascii?Q?F8Y0CvFaMfipfscYSj00aBy79J8wPmHvtup/BSqXaRpuwQYAC4dcajibOgyU?=
+ =?us-ascii?Q?qvrPrAj/BimowwcQOuFVukRPvHHZTQGm0BbqOydrgow1L9m+ztVy7Cayed6o?=
+ =?us-ascii?Q?8SGku/Z4767M3DHP1ZFayp8XrQN9GodR2kuXvrDt/YfxvjJ+2mNPhhE/I5Jh?=
+ =?us-ascii?Q?J7g0jsLMflLoEwD0qVc6SEcWVJl/LoeM27qS3FC9fm3Y+5uf+8NlzGWsilvH?=
+ =?us-ascii?Q?Ktwfv9qeCYmMyt4aTR/jNXAlENkP+iXzHGUfE/eGPPbpNimVaZbA3e9Lg4GY?=
+ =?us-ascii?Q?virqu5x8qpQyJlAs1ys9VhwKNIRPYhvv6TbUwhLQSfOrgv1bZNzxW7/d7nP7?=
+ =?us-ascii?Q?mMRA33Lbe8yVgph+lojtyDckpJWiSm+AVZG9RNDGIBCuHWrMBOr12AI1G6EM?=
+ =?us-ascii?Q?qAeT+z+NMJ1+EIJnL8d+O2dlNlKg3zLmYHhSQq012ln9pxpXRULb?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e3dcabe6-44ba-4263-c0db-08df4ef8bb74
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB12445.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:43:51.4781
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xe5oHhAyTe/XyDv5E5T5mIOFzK9g+/rcWXz6bguFgjbhodypzwvYHu1jpV/9DPDoU73AR6xytl8cAE2XSnMPZkmeNij7iimVD28oyatT0FRvkz9qfEgr+uf5az+/Qdwc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9572
 
-Hi Laurent
+On Tue, Nov 03, 2026 at 04:28:37PM -0500, Frank.Li@oss.nxp.com wrote:
+> From: Frank Li <Frank.Li@nxp.com>
+>
+> Use the dmaengine_get_provider_device() API instead of directly
+> accessing chan->device->dev to get the DMA provider device.
+>
+> No functional change intended. Prepare make to struct dma_device private
+> to the DMA engine.
+>
+> Assisted-by: LLM
+> Signed-off-by: Frank Li <Frank.Li@nxp.com>
+> ---
 
-On Mon, 30 Nov 2026 at 04:08, Laurent Pinchart
-<laurent.pinchart@ideasonboard.com> wrote:
->
-> On Thu, Oct 29, 2026 at 02:18:32PM +0000, Dave Stevenson wrote:
-> > IMX662 is a 1080p Starvis 2 sensor that follows the same programming
-> > pattern as IMX678, so add it to the newly parameterised common
-> > driver.
-> >
-> > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > ---
-> >  drivers/media/i2c/sony-starvis2.c | 155 ++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 155 insertions(+)
-> >
-> > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> > index 27357cc293be..2db9ac28308a 100644
-> > --- a/drivers/media/i2c/sony-starvis2.c
-> > +++ b/drivers/media/i2c/sony-starvis2.c
-> > @@ -8,6 +8,8 @@
-> >   * Currently supported are:
-> >   * IMX678: Diagonal 8.86 mm (Type 1/1.8) CMOS image sensor with 8.40 M effective
-> >   *         pixels.
-> > + * IMX662: Diagonal 6.45mm (Type 1/2.8) CMOS image sensor with 2.12 M effective
-> > + *         pixels.
->
-> Let's sort entries alphabetically, here and everywhere below.
->
-> >   *
-> >   * Copyright (C) 2026 Ideas On Board Oy.
-> >   * Copyright (C) 2026 Raspberry Pi
-> > @@ -663,6 +665,136 @@ static const struct starvis2_variant imx678_variant_def = {
-> >       .hmax_min_pixel_array = 550,
-> >  };
-> >
-> > +static const struct cci_reg_sequence imx662_common_regs[] = {
-> > +     { CCI_REG8(0x3444), 0xac },
-> > +     { CCI_REG8(0x3492), 0x08 },
-> > +     { CCI_REG8(0x3b00), 0x39 },
-> > +     { CCI_REG8(0x3b23), 0x2d },
-> > +     { CCI_REG8(0x3b45), 0x04 },
-> > +     { CCI_REG8(0x3c0a), 0x1f },
-> > +     { CCI_REG8(0x3c0b), 0x1e },
-> > +     { CCI_REG8(0x3c38), 0x21 },
-> > +     { CCI_REG8(0x3c44), 0x00 },
-> > +     { CCI_REG8(0x3cb6), 0xd8 },
-> > +     { CCI_REG8(0x3cc4), 0xda },
-> > +     { CCI_REG8(0x3e24), 0x79 },
-> > +     { CCI_REG8(0x3e2c), 0x15 },
-> > +     { CCI_REG8(0x3edc), 0x2d },
-> > +     { CCI_REG8(0x4498), 0x05 },
-> > +     { CCI_REG8(0x449c), 0x19 },
-> > +     { CCI_REG8(0x449d), 0x00 },
-> > +     { CCI_REG8(0x449e), 0x32 },
-> > +     { CCI_REG8(0x449f), 0x01 },
-> > +     { CCI_REG8(0x44a0), 0x92 },
-> > +     { CCI_REG8(0x44a2), 0x91 },
-> > +     { CCI_REG8(0x44a4), 0x8c },
-> > +     { CCI_REG8(0x44a6), 0x87 },
-> > +     { CCI_REG8(0x44a8), 0x82 },
-> > +     { CCI_REG8(0x44aa), 0x78 },
-> > +     { CCI_REG8(0x44ac), 0x6e },
-> > +     { CCI_REG8(0x44ae), 0x69 },
-> > +     { CCI_REG8(0x44b0), 0x92 },
-> > +     { CCI_REG8(0x44b2), 0x91 },
-> > +     { CCI_REG8(0x44b4), 0x8c },
-> > +     { CCI_REG8(0x44b6), 0x87 },
-> > +     { CCI_REG8(0x44b8), 0x82 },
-> > +     { CCI_REG8(0x44ba), 0x78 },
-> > +     { CCI_REG8(0x44bc), 0x6e },
-> > +     { CCI_REG8(0x44be), 0x69 },
-> > +     { CCI_REG8(0x44c0), 0x7f },
-> > +     { CCI_REG8(0x44c1), 0x01 },
-> > +     { CCI_REG8(0x44c2), 0x7f },
-> > +     { CCI_REG8(0x44c3), 0x01 },
-> > +     { CCI_REG8(0x44c4), 0x7a },
-> > +     { CCI_REG8(0x44c5), 0x01 },
-> > +     { CCI_REG8(0x44c6), 0x7a },
-> > +     { CCI_REG8(0x44c7), 0x01 },
-> > +     { CCI_REG8(0x44c8), 0x70 },
-> > +     { CCI_REG8(0x44c9), 0x01 },
-> > +     { CCI_REG8(0x44ca), 0x6b },
-> > +     { CCI_REG8(0x44cb), 0x01 },
-> > +     { CCI_REG8(0x44cc), 0x6b },
-> > +     { CCI_REG8(0x44cd), 0x01 },
-> > +     { CCI_REG8(0x44ce), 0x5c },
-> > +     { CCI_REG8(0x44cf), 0x01 },
-> > +     { CCI_REG8(0x44d0), 0x7f },
-> > +     { CCI_REG8(0x44d1), 0x01 },
-> > +     { CCI_REG8(0x44d2), 0x7f },
-> > +     { CCI_REG8(0x44d3), 0x01 },
-> > +     { CCI_REG8(0x44d4), 0x7a },
-> > +     { CCI_REG8(0x44d5), 0x01 },
-> > +     { CCI_REG8(0x44d6), 0x7a },
-> > +     { CCI_REG8(0x44d7), 0x01 },
-> > +     { CCI_REG8(0x44d8), 0x70 },
-> > +     { CCI_REG8(0x44d9), 0x01 },
-> > +     { CCI_REG8(0x44da), 0x6b },
-> > +     { CCI_REG8(0x44db), 0x01 },
-> > +     { CCI_REG8(0x44dc), 0x6b },
-> > +     { CCI_REG8(0x44dd), 0x01 },
-> > +     { CCI_REG8(0x44de), 0x5c },
-> > +     { CCI_REG8(0x44df), 0x01 },
-> > +     { CCI_REG8(0x4534), 0x1c },
-> > +     { CCI_REG8(0x4535), 0x03 },
-> > +     { CCI_REG8(0x4538), 0x1c },
-> > +     { CCI_REG8(0x4539), 0x1c },
-> > +     { CCI_REG8(0x453a), 0x1c },
-> > +     { CCI_REG8(0x453b), 0x1c },
-> > +     { CCI_REG8(0x453c), 0x1c },
-> > +     { CCI_REG8(0x453d), 0x1c },
-> > +     { CCI_REG8(0x453e), 0x1c },
-> > +     { CCI_REG8(0x453f), 0x1c },
-> > +     { CCI_REG8(0x4540), 0x1c },
-> > +     { CCI_REG8(0x4541), 0x03 },
-> > +     { CCI_REG8(0x4542), 0x03 },
-> > +     { CCI_REG8(0x4543), 0x03 },
-> > +     { CCI_REG8(0x4544), 0x03 },
-> > +     { CCI_REG8(0x4545), 0x03 },
-> > +     { CCI_REG8(0x4546), 0x03 },
-> > +     { CCI_REG8(0x4547), 0x03 },
-> > +     { CCI_REG8(0x4548), 0x03 },
-> > +     { CCI_REG8(0x4549), 0x03 },
-> > +     { STARVIS2_REG_WDMODE, 0x00 },
-> > +     { STARVIS2_REG_MDBIT, 0x01 },
-> > +     { STARVIS2_REG_XXS_DRV, 0x00 },
-> > +};
-> > +
-> > +static const u16 imx662_min_hmax_2lane[] = {
-> > +     [STARVIS2_LINK_FREQ_297MHZ] = 1980,
-> > +     [STARVIS2_LINK_FREQ_360MHZ] = 1980,
-> > +     [STARVIS2_LINK_FREQ_445MHZ] = 1188,
-> > +     [STARVIS2_LINK_FREQ_594MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_720MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_891MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_1039MHZ] = 990,
-> > +     [STARVIS2_LINK_FREQ_1188MHZ] = 990,
-> > +};
-> > +
-> > +static const struct starvis2_variant imx662_variant_def = {
->
-> There are no variants other than this one, so you can call it
-> imx662_variant (or starvis2_variant_imx662). Same for all other models.
->
-> > +     .name = "imx662",
-> > +     .id_reg = CCI_REG16_LE(0x4d1c),
-> > +     .id_mask = 0x3ff,
-> > +     .id_value = 0x296,
-> > +     .native_area = {
-> > +             .top = 0,
-> > +             .left = 0,
-> > +             .width = 1937,
-> > +             .height = 1101,
-> > +     },
-> > +     .active_area = {
-> > +             .top = 0,
-> > +             .left = 0,
-> > +             .width = 1936,
-> > +             .height = 1096,
-> > +     },
-> > +     .pixel_rate = 222750000,
-> > +     .pix_per_clk = 3,
->
-> 3 is a fairly strange value. Where does it come from ?
+Add Niklas Cassel and ping, just trivial one line change.
 
-See your request to reinstate the comment
--/*
-- * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
-- * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
-- */
-It's the number of pixels per 74.25MHz clock that the sensor reads out.
-IMX678 reads out 8. IMX662 reads out 3. HMAX is programmed in units of
-74.25MHz clock.
+Frank
 
-Same on IMX908 where it reads 16 pixels per 74.25MHz clock cycle.
-
-(More likely there's a PLL multiplying by that factor rather than it
-actually actioning multiple pixels per clock cycle, but that's
-semantics)
-
-> > +     .common_regs = imx662_common_regs,
-> > +     .num_common_regs = ARRAY_SIZE(imx662_common_regs),
-> > +     .vmax_default = 1136,
-> > +     .hmax_min_link_freq = imx662_min_hmax_2lane,
-> > +     .hmax_min_pixel_array = 990,
-> > +};
-> > +
-> >  struct starvis2_model_info {
-> >       enum starvis2_type type;
-> >       const u32 *codes;
-> > @@ -693,6 +825,26 @@ static const struct starvis2_model_info imx678_autodetect_info = {
-> >       .auto_detect_mono = &imx678_aamr_info,
-> >  };
-> >
-> > +static const struct starvis2_model_info imx662_aaqr_info = {
-> > +     .type = STARVIS2_COLOR,
-> > +     .codes = codes_bayer,
-> > +     .num_codes = ARRAY_SIZE(codes_bayer),
-> > +     .variant = &imx662_variant_def,
-> > +};
-> > +
-> > +static const struct starvis2_model_info imx662_aamr_info = {
-> > +     .type = STARVIS2_MONOCHROME,
-> > +     .codes = codes_monochrome,
-> > +     .num_codes = ARRAY_SIZE(codes_monochrome),
-> > +     .variant = &imx662_variant_def,
-> > +};
+>  drivers/nvme/target/pci-epf.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> Given that the media bus codes are the same across all variants, it
-> could be nice not to store them in starvis2_model_info structure.
-
-Agreed, and I've just made the same comment on 4/12.
-It was keeping the code in the same style as the original imx678,
-although it was largely redundant there too.
-
-  Dave
-
-> > +
-> > +static const struct starvis2_model_info imx662_autodetect_info = {
-> > +     .variant = &imx662_variant_def,
-> > +     .auto_detect_colour = &imx662_aaqr_info,
-> > +     .auto_detect_mono = &imx662_aamr_info,
-> > +};
-> > +
-> >  static const char * const starvis2_supply_name[] = {
-> >       "avdd",  /* Analog (3.3V) supply */
-> >       "dvdd",  /* Digital Core (1.1V) supply */
-> > @@ -1528,9 +1680,12 @@ static const struct dev_pm_ops starvis2_pm_ops = {
-> >  };
-> >
-> >  static const struct of_device_id starvis2_of_match[] = {
-> > +     { .compatible = "sony,imx662-aamr", .data = &imx662_aamr_info },
-> > +     { .compatible = "sony,imx662-aaqr", .data = &imx662_aaqr_info },
-> >       { .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
-> >       { .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
-> >       /* for non-conforming DTs that rely on runtime check */
-> > +     { .compatible = "sony,imx662", .data = &imx662_autodetect_info },
+> diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
+> index a8df176c1a574..4a2def0b7cc3a 100644
+> --- a/drivers/nvme/target/pci-epf.c
+> +++ b/drivers/nvme/target/pci-epf.c
+> @@ -281,7 +281,7 @@ static bool nvmet_pci_epf_dma_filter(struct dma_chan *chan, void *arg)
+>  	memset(&caps, 0, sizeof(caps));
+>  	dma_get_slave_caps(chan, &caps);
 >
-> See my comment in 04/18.
->
-> >       { .compatible = "sony,imx678", .data = &imx678_autodetect_info },
-> >       { /* sentinel */ }
-> >  };
+> -	return chan->device->dev == filter->dev &&
+> +	return dmaengine_get_provider_device(chan) == filter->dev &&
+>  		(filter->dma_mask & caps.directions);
+>  }
 >
 > --
-> Regards,
+> 2.43.0
 >
-> Laurent Pinchart
