@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043359;
-	b=ftRjuaRkPR9GWdTFgJ5c5kpHcB+nMlTwMqmqjtCL5ITHdhiqTSUj8BWKX7S3TrVGyY1B
-	 3noM25SP/ml2X7Kh1Ud86R2bnzJxRLlDLiZFkXAb4hRLd9AO+6VYE1j3+g0qm346ru0Xc
-	 DKeIQcfd9EclYNH/K53j78+tgWdQvtslMvqWSamwW562rf1SrBW+lBm2W2j+gr6mpoU3f
-	 7InCYrJcm1xG01Kc1GpLLgCNyZ9+I4b4Pqqng7qRvPzg5/VbExnNu9GxSGzXFWb/2xdkp
-	 3OGkrKIQdZGfwQv8GjMXs37a8PRFoa3JDHRKJ4zpw7QznKwqgbGQaKW6oCd6P/icNUA==
+	t=1796043360;
+	b=CULTacsF7FK6H/nnGWj9ppfvsdI3daX306GZwkXs7poGp4AyuBcAJnJ/sk0xxooPhxkA
+	 FTW3nNEoUrQvgqSuvp4B/DizZDdRHgqpeb4kaNQPhOTf83e3aARkcI9YiVSedN17wGlqM
+	 8y2bZ3rL7J4qtN9byFurP/F8myEIYoQd6+HtAMhIR2LrrBIaiBcilijGswdndvRg7LAdZ
+	 5Twet9lMdiYbYGxj1pgYG5z/WxvO1vZqbc+FQqSBAtH1Ml9xGVUxPag19IoqOxyLA3tmh
+	 c7+nJ7mYgLAS6vLIXv3OUEWFKAON0eWkYiyw2j/th8OFldVmZPSTFoA8Dmm5sX0EWSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043360;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=9xyj9iqsh+u67HHnguTGNbkx/Szy3ErZ9okVZ/kpqcY=;
-	b=Xcn3BbRCAIO7xHapk2JEQqIAvIeY72rqDwgdaUcqZA9bsBsgLgPt5ybQl1Kle1Is7K0j
-	 E6M4Swb+RJLuFLNosSVrmUzeIAiiUQulJrkIR2JikB3n+Lm3ORMeOxO4/UK1LtV0jIR2P
-	 2Q8iV5TBF1UWHNrhW2Mep1VICHMYL8PLU21imC6s0TeTc6KE0vNVSNA9OFv8hVUiXJxOD
-	 BxYRbjr6kfYBWJQWasj1WwySoUV93N2vLIg0IzIMJsVhziPj/vJqmoK8RapjMgpuFTVf8
-	 nAJw5gwqXYeoohtGCAGv8Te3Wj27p3WE4mvssL0WOw8w+uWo722TV/0X4BW8et2EhTw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=5VpZmLsY0AR9D5+9nolz44ebXrVtzXazwol1LfNDNM0=;
+	b=ohMp9irx4qMFQOLv0Z8aOnl3R6kHsS2C2NRfkCjQ8ZGtkSyHbsBdSorLQ2oJntmHuvlF
+	 dZe7o7wNIio8+0Y4B+mjX0bJccZGNw02E15VB0ezJBfW7idm8b7nAc5bJ+ANc0KqE6yqD
+	 zhYtwpmu19BcSjqFyZkO1bQv43+ml9W5xJ1wKqsumsgPA7N2AOSL3uAuYhVKM6k9pMK8+
+	 P7ASpX2fCYcEMqFlhjsLwJ5sRPsKzyuT10OblTiZjLaU32h8cLHgxA5FjQ01sVywrIdj1
+	 z1d9lWQYpck1P7LhG4Rvvh9rs531p230XOyoVLbYtpBXSRNvM/N0GDLIIOrMiaQhgpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mnAe1EQ0;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U7GxRsD3;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D654606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D654606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80518606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:56:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80518606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mnAe1EQ0
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso47073575e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:55:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U7GxRsD3
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so81746315e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:56:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043358; x=1796648158; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9xyj9iqsh+u67HHnguTGNbkx/Szy3ErZ9okVZ/kpqcY=;
-        b=mnAe1EQ0ZsKqo3zjdSVo0jQYE8Xx66riGy/N8w6NlOKgQjrP5AaVNUHkNWpM3QStyV
-         40HtO6cnd9l0VugMQu61zxTeLOkBWxtJchTTbnumqNG5tL/Mevw88rH+dPbxjhcORzvL
-         NYhrBB4eOTch0lXHkAiNPrSaKldY31zMUazuSqqxPF+Ce4jMB/MxlNviYpMpFHCL67rN
-         Wnp5CldPkYjIUTOXbDhVE9c6+alGBLc86vvi6g20LL7ECgQ5uGIZ24HFaeKB197n9pN7
-         cTirLQo52IoE36wAXH3pXBw9JZggzeDqeATGsarb+yp9ojB74l7pivInRAeoiHq2yLES
-         bGxg==
+        d=linaro.org; s=google; t=1796043359; x=1796648159; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5VpZmLsY0AR9D5+9nolz44ebXrVtzXazwol1LfNDNM0=;
+        b=U7GxRsD37Y4q87nzeoiHcfPpbFDoP4YLn62d4w9xGDX5d4gJc9Jc+MqquJPoRgBw/h
+         CrUKUM1StONv99ObtVFqeXjKQBW2N0mjxhWicd9y4FE77/C/1SCylP+cDCKcHDBRLZjO
+         oUfg3PgIc7ohR/ONHszfrThPk2QaGUzad5P4ThsmTUA0blfzSCX/19hq6HBE1v2WAE+u
+         +mJbKC124cAv84ChggNTlAxYSadBXkQtkyVk+tNAzrunoRMuBPiGhgQjsK+RudmjjWrY
+         7ti7PXs/UseEMTuLG13VtWYX5ZKsf97Ehub0J2d4wmvSxtLb+s8aPIJ37Fdi1AriYa1b
+         19NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043358; x=1796648158;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9xyj9iqsh+u67HHnguTGNbkx/Szy3ErZ9okVZ/kpqcY=;
-        b=W08YbGZZNqP4lN0fr3wtCSpG1crTmg0LVyXAth98pWftsS/llqLHHTuyDhxx3kohKD
-         7kLzFW84zTOUp4mNUu0o/TbSrRd1d+lmqmaWgcErf/SY4PUI6CEu88DqWZbT+TO6wDhN
-         Kb3PLI13Z+zSDZhUD0yEF/YxysbJzTrpC2ug8qdRpVj5QQ0/ChJqx59U4AdIkN12OhT9
-         rLr0smJAYtBJF9VuNYCW6MjETE+3BHLFLymL/MriC5Sug4TK4/OY35fCxpjQt8sVE+sY
-         1kp3jsZOtYBZbMNHq4Gu6ZJpwfyQhGsItFc1TTzPUzzeBZ2BwOgX+Pd9jSKY6MUHyvhd
-         gFrw==
-X-Forwarded-Encrypted: i=1; AL+hErEO4Sb5BcjFs8QM7W+dHD3mRIfVhG2oT2JagDS5qT951s8+Ek1IvLUI6vlbSFmZuEQURT2nRWRi1hg5Z1c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tBBCcHEGhXVTGzhTDYu29/BHhYCL0m9lNaPY47+v3kloxWLlu
-	bh344gt3S8Z6jqmVE/xGO96l06KdAeeiaoflcXKqgdfJ51aeEpP0hH0enT7q0+PjrGs=
-X-Gm-Gg: AZFdTZcUnbUyK6r8WzCqmoRXOrcmzqtc4+hbc6E2kGfw9ipOCo13PEOeetB1lP/jY84
-	gJ/E6XQBiRp1mtoZklboESLFGV7frsY054E0sVyE2ITnePeMzs+74K/AR3rvqjcFv0oxiQnkFpd
-	NEL/vMbURBHRm/eQ59Sgf/RwI4lqrrgvHXxpVWDdxg+NIYZR64yWZ6/tI6XLVeycth0ZW4GpvuB
-	nYi/NqUcExy3H/tFvfs/ZK55wa6yL7qS2xWVrSm2TMqgaXTCvwj3eFI4rh8iAXKi80zAk7qBZzt
-	uz9TqB/O5hF2cXy/LWofRK4GsfFszWTTgZsZW5iJ5faZfe4g0R5NllkrdABSc81rJO4+jOtpgMH
-	syL8Rk0pA9pnUq/8OZIN6RMdaKaXF105tK2qWGJIdy/wHrf25Us2yBEHCGUSS5zJVNbZUryu9hc
-	MWkBhtYZLKeaKceIMjRQ0AStRfTFdBxECqA7vWllgBQl8L1Zz/yvwCCLDQMrCBpdCs4GQnseQQi
-	hO4SBO9aStxQQ3b7rzCyA/uDWbOSfY1XeTCH2Rbt6a4cH+TmD5JIh60RXSyANg8T7nZx6U3/46+
-	Lp0AywDPVEWpul0fZlEaaVc5kTGswXeASQSm6lWhIl8ggCEdHXPJew==
-X-Received: by 2002:a05:600c:1d8c:b0:4a1:c5eb:b445 with SMTP id 5b1f17b1804b1-4bb88820436mr685374465e9.35.1796043357753;
-        Mon, 30 Nov 2026 04:55:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796043359; x=1796648159;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5VpZmLsY0AR9D5+9nolz44ebXrVtzXazwol1LfNDNM0=;
+        b=se7DeeXYzGRgyOXskSGfnchW7awyvFnkVXlJyKQQLvVxh4/UOEubNfv7i/eNDM6Tan
+         zCTuZlalyPqLBMnhJmM8Qgq98PrrecxiLBVfJeGeStK/ySKkcTfax6l1U/iy/BFNMUDC
+         hCEztqCBue+/ZWvVmyO69xx6WIxlcaSlDxBcDILTVK589fowUm3Jtk3AR7Q7LbyxPotT
+         g5U3A+OC7FR6pmIixyLV9mS5V6CVm2ydw6NRfkEw3ZtnjTezyb+velybuvxgfyFycmIy
+         ccLdn07TTZJrfy1GqT8o9qurK295+OQgun3A7W1686+VqlgNlANlcj1xyve4M043TM/F
+         yxsg==
+X-Forwarded-Encrypted: i=1; AL+hErHBvVYKpAhbaBsfvXZ+hHwdbKsBSJz0XC9iXhdCrcD6sfGhnITLi2FDuhd/WDp1Rw/tE6FNkeEen147rug=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QHiR2OhQlQ6612JPbA4igsebA2j8MX2MJFPj2L7k9BA8pVI5f
+	XNqAgLLKptMBTorO692oa26HgRw6DCLTkblg5Q0dunsmpVWlOh+YolLGtLcWFWgZFLM=
+X-Gm-Gg: AZFdTZcPHGLV4VaefQMNFIUy7/GIeDPQR/STOTI/2D6ntTRdB/Wfn4H3f9Hrld2RhGY
+	315rOCQMLLabWnXCLT4mCWinO8EOhnvTxcivsJW7b3VsgQKMhbG4DThDntF16T78OezYgcUpUo+
+	WJjduk3bcf8mwJS9s6a6XnQHK1qyx3iG/dJr7Lgefdw8KG8rjk+CljgvQAvcWm8m3MxrFuByIo1
+	zi6GGtWG3qrzubS04aVfIhzEy3N8L6MqcZDAVTsIhbZkf6eq0Czbju9nmlURJFpNn52uh4ev+Nz
+	2YZ9Grp6nqlvJ94LqK0RD607hQ18kk2s4P7vwBeCgPZVvVddAetCet3Qk6MrD1Kjr9ecA61bxCb
+	1h1jZ4o2Am1SW69EEJMMqdsQEHrLlWI+Vc/Vo2xEHd8F/jMdszfQmjwKMvxGJu7aNTWFRLylM9i
+	y9FPFUuyYud/jvv/wRyfylfTFJyduSWYHWisgAYKLioaGTukEU/5yPejSyD1E6Get5Bchkdi5gT
+	dTj4i6w5pZ1LPyVhcrEGC7cLIacOOVG6njro3R07eY5OruykS3d5UTdY5hR/RJjZuitOfPt/K4S
+	COJFg07aHlbR9m0Y+++HhAql2AtB/rPI
+X-Received: by 2002:a05:600c:5246:b0:4bb:6de4:2f7c with SMTP id 5b1f17b1804b1-4bb8881c5bdmr681726105e9.20.1796043358993;
+        Mon, 30 Nov 2026 04:55:58 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.55.56
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.55.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:55:57 -0800 (PST)
+        Mon, 30 Nov 2026 04:55:58 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Subject: [PATCH v5 00/19] perf cs-etm: Per-thread mode fixes and snapshot
- wrap support
-Date: Mon, 30 Nov 2026 12:55:12 +0000
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
+Date: Mon, 30 Nov 2026 12:55:13 +0000
+Subject: [PATCH v5 01/19] perf cs-etm: Fix nVHE per-thread decoding
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,12 +93,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADFyDWsC/43RTW7DIBAF4KtErEs1YDB2Vr1H1QU/Q0zVmBQIS
- hT57iVJVaXKxss3i+9Jby4kYwqYyXZzIQlryCHOLciXDbGTnndIg2uZcOA99CDpp95jpjbT4+x
- j2utS0NEDJlqmhNpRH05UAireaa08IGnSIWE731reP1qeQi4xnW+llV2vd39gbJVfGQU6guxlx
- wYv/fD2FWad4mtMO3ItqPwB5StR3lAAK7wDBcyIJ7T7QxkDvg7tGuqMNWD5wMxonlDxiK6bt4q
- GKiVHBItciPEfutwHT/h9bN8sv6svyw/03jNQ6wEAAA==
-X-Change-ID: 20260605-james-cs-unformatted-per-thread-fix-50e723aa7f0e
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-1-f1bcc4d18c9b@linaro.org>
+References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
+In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
 Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
  Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>, 
@@ -117,100 +113,50 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 
-Fix a few issues with per-thread mode:
-  - On nVHE, everything looks like guest trace instead of host
-  - Tracing multiple threads didn't really work
+pid_fmt is unset in per-thread mode because we don't need PIDs, so we
+can't use it as a hint to determine which EL the host is running at.
+That results in falling though to the next part where EL1 is treated as
+guest, which is wrong for nVHE.
 
-After adding a tests for those, it turns out there were some snapshot
-bugs not picked up by the other snapshot tests. That showed that the
-different snapshot searches for Intel BTS and Arm SPE were inconsistent
-and I think all tracers can benefit from using the same pointer fixup
-logic, so that gets refactored into the common auxtrace.c. Then SPE can
-just share the Intel BTS search as it was obviously copied from it
-originally. IntelPT keeps the more advanced duplicate data search, but
-in the future that could probably be made the common one and all tracers
-would benefit from using it (except maybe BTS if it always has a very
-small buffer, but I doubt the overhead of the duplicate search would be
-an issue). For now this is more of a refactor rather than behavioral
-change so don't do that yet.
+Fix it by only returning a guest machine when run from perf kvm where a
+guest image would be provided, which matches existing behavior in other
+parts of Perf. The exception is when pid_fmt shows that the host is
+running at EL2 (VHE). Then EL1 is always a guest, so keep using the guest
+machine rather than decoding guest trace with the host kernel maps.
 
+Reviewed-by: Leo Yan <leo.yan@arm.com>
+Tested-by: Leo Yan <leo.yan@arm.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
-Changes in v5:
-- Rebase onto tmp.perf-tools-next to resolve conflict with commit
-  e48155a1bbf1 ("perf intel-bts: Free the old snapshot reference array
-  after growing it"). The new shared snapshot search also has the fix.
-- Drop dependency that has already been applied.
-- Link to v4: https://patch.msgid.link/20261105-james-cs-unformatted-per-thread-fix-v4-0-7759e0ce2449@linaro.org
+ tools/perf/util/cs-etm.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Changes in v4:
-- Change test snapshot size to 128K for 64K machines
-- Put patchset depencency in cover letter text
-- Link to v3: https://patch.msgid.link/20261102-james-cs-unformatted-per-thread-fix-v3-0-dbcb0c281b9b@linaro.org
+diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+index 303e16a54445..6f981ea53ca2 100644
+--- a/tools/perf/util/cs-etm.c
++++ b/tools/perf/util/cs-etm.c
+@@ -1102,6 +1102,20 @@ static struct machine *cs_etm__get_machine(struct cs_etm_queue *etmq,
+ 	if (pid_fmt == CS_ETM_PIDFMT_CTXTID)
+ 		return &etmq->etm->session->machines.host;
+ 
++	/*
++	 * If guest processing hasn't been enabled, also assume everything is
++	 * the host, unless the host is known to be running at EL2 (VHE).
++	 *
++	 * This matches Perf's guest handling in machines__find_for_cpumode()
++	 * etc where guest machines are only created and used when perf_guest is
++	 * set. This also guards against accidentally using guest machines when
++	 * pid_fmt can't be used as a hint (per-thread mode). With VHE, EL1 is
++	 * always a guest so keep using the guest machine to avoid decoding guest
++	 * trace with the host kernel maps.
++	 */
++	if (!perf_guest && pid_fmt != CS_ETM_PIDFMT_CTXTID2)
++		return &etmq->etm->session->machines.host;
++
+ 	/*
+ 	 * Not perfect, but otherwise assume anything in EL1 is the default
+ 	 * guest, and everything else is the host. Distinguishing between guest
 
-Changes in v3:
-- Keep the find_snapshot() callback instead of adding
-  snapshot_has_wrapped() and monotonic_snapshot_head boolean (Adrian)
-- Add auxtrace_record__default_find_snapshot() for the simple search for
-  BTS and SPE (Adrian)
-- Add auxtrace_record__snapshot_fixup() for any snapshot search
-  implementation to use to update the pointers (Adrian)
-- Reword UINT64_MAX timestamp comment (Leo)
-- Fix disassembly test after rebasing onto exception sample fixes
-- Only take 'perf_guest' into account if there is no PIDFMT_CTXTID2
-- Improve decoding of old files by hard coding queue 0 for per-thread
-- Link to v2: https://patch.msgid.link/20260821-james-cs-unformatted-per-thread-fix-v2-0-00c4fd0701b4@linaro.org
-
-Changes in v2:
-- Remove stale "may be reset to -1 in per-thread mode" comment
-- Set CPU when queueing auxtrace fragments otherwise
-  auxtrace_queues__add_event() overwrites the queue's CPU
-- Link to v1: https://patch.msgid.link/20260811-james-cs-unformatted-per-thread-fix-v1-0-90565318f5f8@linaro.org
-
----
-James Clark (19):
-      perf cs-etm: Fix nVHE per-thread decoding
-      perf cs-etm: Warn for invalid timestamp option
-      perf cs-etm: Turn on context packet timestamps in per-thread mode
-      perf cs-etm: Use per-CPU queues for per-thread mode
-      perf test: cs-etm: Increase window size in disassembly test
-      perf cs-etm: Don't drop previous target for kernel samples
-      perf python: Expose sample instruction length
-      perf cs-etm: Use instruction length in disassembly script
-      perf cs-etm: Increase default timestamp generation period
-      perf auxtrace: Turn Intel BTS snapshot search into a generic one
-      perf arm-spe: Use generic snapshot search
-      perf auxtrace: intel-pt: Use common snapshot pointer fixup
-      perf cs-etm: Queue partial AUX records
-      perf cs-etm: Don't print missing buffers in snapshot mode
-      perf auxtrace: cs-etm: Capture wrapped snapshots
-      perf test: Allow infinite named_thread loops
-      perf test: cs-etm: Add test for per-thread mode
-      perf test: cs-etm: Test multiple per-thread threads
-      perf test: cs-etm: Increase snapshot size
-
- tools/perf/Documentation/perf-test.txt             |   2 +-
- tools/perf/arch/arm/util/cs-etm.c                  |  34 ++++-
- tools/perf/arch/arm64/util/arm-spe.c               | 147 +--------------------
- tools/perf/arch/x86/util/intel-bts.c               | 116 +---------------
- tools/perf/arch/x86/util/intel-pt.c                |  21 +--
- tools/perf/python/arm-cs-trace-disasm.py           |  22 +--
- tools/perf/python/perf.pyi                         |   1 +
- .../perf/tests/shell/coresight/per-thread-multi.sh |  76 +++++++++++
- tools/perf/tests/shell/coresight/per-thread.sh     |  48 +++++++
- .../perf/tests/shell/coresight/raw_dump_stress.sh  |   5 -
- .../shell/coresight/test_arm_coresight_disasm.sh   |   8 +-
- tools/perf/tests/workloads/named_threads.c         |   7 +-
- tools/perf/util/auxtrace.c                         | 145 +++++++++++++++++++-
- tools/perf/util/auxtrace.h                         |  18 +++
- tools/perf/util/cs-etm.c                           | 113 +++++++++++-----
- tools/perf/util/python.c                           |   1 +
- 16 files changed, 420 insertions(+), 344 deletions(-)
----
-base-commit: 4a7008f739a30ee4c22d9f21af362a5128f2628d
-change-id: 20260605-james-cs-unformatted-per-thread-fix-50e723aa7f0e
-
-Best regards,
---  
-James Clark <james.clark@linaro.org>
+-- 
+2.43.0
 
