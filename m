@@ -1,101 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076969;
-	b=KfCoXjbGx5xT6OyrZFopM62UYioQeziaCtSk0UCi3Jc81xhQb9vhV466dcT/SHpbvkRn
-	 es7WnGtjobKg7sByeO8zWtEFk6E3TUWjT4wzalpjJyVQp9+oPVFR77WO4vI3PkXldNp3Y
-	 0QyZ4TmtriOpSXKfBManL/PrK1Z/2DOHPJ2v2Sv9JD5boLRNRjOukV69LZAn4xfRJH/S1
-	 77yrvuipgJkfDG/XeUaN9ibT3gZoBCz5fzllk7WlTOmum9U8j08vFWiOnGTqYhu1gczZ+
-	 Y36SZAyJrcdYqVGcWd2CyaFmoYNkxWmMCq02/0weCWFoitv7OxRumnGfVLqg9b5juKQ==
+	t=1796077010;
+	b=xaDmHMx08NiF18wz8hTPy0bPiX5ARymFCaf0C7ThzvsHMXrWSJiWpulSmUWCr57NN7cS
+	 IYSiqKacpM89/VuubhPv59avbs//rSbwhTIasE8F+OeJ0/WTUoGlP6tDHJi5K4L8dDhug
+	 Wcb5/iOlFuX5QXeUO4qfDDz2O0JcgnI+KJWsD4ofG1ArqgERxlzqDcvmd49kI2feTb5GX
+	 +Enc0JsFynRYFkjgcX4zp4V1PIiNxxooWGwwgcy3zqEvAnkHF4ZVPqFe0nbVGhe7HCQf5
+	 xmdjo+cBHyUB1XU/gCo1+j526EfI7+M2jE1qnNrHBNLtRw6oHP6i5OpcXekGeI5R0+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077010;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zVkti88LXOvF/K1bvp0asd0Y1FkiPYUub1s78SUkABY=;
-	b=ZwwWFxaOsYuPaHJkiZiuek9Cn4GMJDr7KZcOgGqi7yUfO9H9/MFfEMZpVVCdR34ch3jt
-	 wfbher4vksP7/Nco3oQ2eiKrSNOrzu+DrVXSdWQxj1eTWs0ZFcE6qD/Qs4Gj+B6M4jWIw
-	 eAbBn50KF7AbGXAyWMDznSYy2eXMqg3uizbBEAY5VmGyPMLgjy4ezwxeSGdS3jBW4+24f
-	 2wRs6c/KY9JpvNmuS0Ivo7WkCX91mdUdJbQezO/EhEmTMyZ23OQ89icODQEJNlEYpnRtr
-	 gsUDrKAPPxL9MRASCAAXoR6LDByF7TeY4VcuJkIuwj1zGYYuA5hagzNXjQ2rv4xAxww==
+	bh=/qMJn7f4GNKXxy9p7DkUy6uRMfy150kv3I57ycUgeeU=;
+	b=1WkDDdm4TgnSLe7vqJDlScSizrAMQqHPdpQjqjPC28ih38JGJRdzHnXvwps2o12OwEBd
+	 TRgaokzSWdSt9FVPFfMtfZqP5lOhx4/jBI7TfD/Zu+m4mQWIoBTL/fLUr+mbUEC58elgf
+	 9mfBhI1lmUmSnN8bw4kDI2yYIGYfYQDdy4GlpohSdJmX4XvFfHSw9BxLkZKdLZ5ZeKM1g
+	 uc6Bswb6y/vnVQ3jbDdsi5bBYvgDU2phPvZxAPHM46xjwbbAbfID0u59zgPrET88y4XKZ
+	 N66eLrwC7/EJlmcs/wJ/9gxnfFa8Ej25yVuU59As+0OtE1YgcZzkrf5p5vJwXbp/ibA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=asIAHYCS;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dmarc=none header.from=aashishsharma.net;
+	spf=pass smtp.mailfrom=aashishsharma.net;
+	dkim=pass header.d=aashishsharma.net header.i=@aashishsharma.net header.a=rsa-sha256 header.s=google header.b=AVUHiERW;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8303606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8303606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DCB606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9DCB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aashishsharma.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aashishsharma.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=asIAHYCS
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2761c69fbso18311020c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:16:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=aashishsharma.net header.i=@aashishsharma.net header.a=rsa-sha256 header.s=google header.b=AVUHiERW
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso10527825eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:16:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1796076968; x=1796681768; darn=vger.kernel.org;
+        d=aashishsharma.net; s=google; t=1796077008; x=1796681808; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zVkti88LXOvF/K1bvp0asd0Y1FkiPYUub1s78SUkABY=;
-        b=asIAHYCS6HJgwJSr0/cOdzjmr9CZ6TdAnMDl3RaCwN6MJI8pnJ8r9MkoB8/rmcFUEL
-         Pw7zTD8crLLVJTIsSuLJYIRBUkYnIWTz/807nPR0k/pd73x7yoM1BUzgZ4V3NpLnOv+8
-         kvq12t5yOnAWWUMCRvMFDxcsnpzXaHF/25JAJgqQDRbrvRZL9Xr6lvVP8PrSD9qlU6NQ
-         0dOrfyWNACA7PJdQZa2fMSEFGvyq0Fd4J4YSLlWUJtGzq3aktQLHUijyVoD3vy4GX13m
-         PjhrlHzNriSctAHUSHgPwd4svVf8wAWFmQ4y9vyHTKBfNt1kA1JbSXw9AyFG7NJ/1Ghc
-         KKvA==
+        bh=/qMJn7f4GNKXxy9p7DkUy6uRMfy150kv3I57ycUgeeU=;
+        b=AVUHiERWL6eS3BGZqDQB93OnDnfypViE6x8CBdkKjmt4nAvTaoORlVVhJ/AEL2OoD9
+         cvLakqP13LAPQqgrtr3EoEIE4NffA9gpqqRXahW0YJpTuT8ADcM8AjcI0rtGqTwSqs7h
+         fsDzzM0L8S4bzn3NbZMtnGBeIqOzc7AYN2N6pZvRxBRIxuNUO2fyN8Yucz336CYbgC1U
+         p66ZBjg6vGX+zIWzakWeSnk5N5bJ25FcCp5BdK/SkY8eYntCCYhRMReclUZwS9kqQw9a
+         0rXxkbfnfWrxPfxj/ZCqJ2Ilx9xpdxdCTcXqyNyMQAggPUyl/m/89P3xkyAwT3uZDFvR
+         ywuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076968; x=1796681768;
+        d=1e100.net; s=20260707; t=1796077008; x=1796681808;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zVkti88LXOvF/K1bvp0asd0Y1FkiPYUub1s78SUkABY=;
-        b=dgbYClxkFRb4+S0S1Cp3y0zFc3xiU5dhPN6+vLzDl97816lEMYTePh4LNnGyaRQ4Fw
-         BrOY7kXd/g8m8i2dFb+Ea4obmFz2rRdAg+uJVd7g+J/N5Z/mlxaY5KFP37khLHiuPnJT
-         Xi7O5FTWRhCoW7lW4G/Vbc2QVb3vOIG5CfHfGB4BLDhjrZiGah3DjiD5sUHJVcraXUZz
-         N06/B0vvdnWJjRlLkquTkQJoiwMsYCoHPM0oG0BvkJfR386rdzfbaAMYWRMDSD26KZYt
-         g4OULEwMid7qcr26KodL5NvbkJVOxDgcj8THAS6Y5D1xb3poJNbtQ7BhPe+K+3Y0F41f
-         zXiw==
-X-Forwarded-Encrypted: i=1; AL+hErFtvqedal5YMNgkSHSc9krR2nbvTnQMbp4LQgUGC34079NF07ARetUblxJiA0idRo5Zz7CA7WQsVm6TPqo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cibTiQII9RH3hwzxcX6L7WnIKgOViGzaEqAvwhgdDkGh+XFuV
-	lL1B0krmAA++LCU/8s1Z7+s6rQdONwYe8oMJixUX05PqYhoDijCz56hz3k9voqNmtA==
-X-Gm-Gg: AZFdTZfm2sFzFCRjczCe5oA9Sr00Jwm0SAuy0SH4n9kofvBh7bn2goKjlEi7EGWyfmU
-	+HWx3bDqfTAuV2K707kmtSsDrhxbfEaV5APH5fKIb+EsQ5GtBsVvOemOPmcAH/6DQ6XM33SEvj1
-	HE6OaeRuuqM1Py47/8SR8S5GJD/TPNZocfHipWmjGWtFD07rYZwi3mOVJGN+MTgMS2C8lqlU/RF
-	33aq81EmXvLOYv2lT3s0wMPapQOKyHUpS5QeGwQ6OcQ8CAwBUTeasZ4rqqOfjIFxvxljRQa9SH9
-	Qinag2WSED/IoEy/j/Mj5nC6VYAu+4AaH7N+6X+4akM301ATDLjvUwDTH4eDVkKS4NWTyyDp7zm
-	SWFYL9wYSuM2aZwgwS4r0SCDU2xybcmuXh5/yrodC5Whsyn2FoypyO81/kuB+QsIgDRIpo2oplR
-	CKrNKPMAb8xYeguxIFrRlg2kk1wZc6yzNjMnBP/xu+VOmzgLjiipgkKXBMxKfjqXmjctjsV+d1h
-	pkqbEdUI0uTtr5TPjxrdh33mc0ShJhNayswaDl22tJ3RrXf5fnR6zB+1JEgKa1b2m3RiPEz/dpk
-	LsVbO763V7rfdYSF4Vm2MkHLFoYGkLXyg9DFMdD2Xh19Jo6YthOf0BiEDjwz/UNzGy2G
-X-Received: by 2002:a05:701a:c972:b0:195:c6c2:c6b with SMTP id a92af1059eb24-1b556916d9amr34271623c88.35.1796076967830;
-        Mon, 30 Nov 2026 14:16:07 -0800 (PST)
-Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm118747879eec.5.2026.11.30.14.16.07
+        bh=/qMJn7f4GNKXxy9p7DkUy6uRMfy150kv3I57ycUgeeU=;
+        b=pvOQpfXWoYDedFRRw1/hPNtLHIZtIba3np0PQE0z/AGKQefaC56TXO8jPllRB2LYsC
+         LVbZtD3/lIquMSyC6r5Kom0O8TYjmVFd6/gJjoQabsxuHLTYa00MkWDJAlPttaJeeivX
+         txah6Vt9YEQcNOP31HyB8hWWUkUIJhWsY5ZZRH2w3GTfwGUF7Hyes0YTn/yF9EMPIXR3
+         gYgWQtxODu/XpTk7gJQehMlam/sCs3SRyWfv7C2aaO/qW2LRjMrFwAcHZrQtUna69lre
+         VecpnDUIqj/NNLeP6TsnmMMl8svPME3Lmh5O5gx98YdQJhoD0Eu+cP2zOykX/k9bUKQe
+         1ihA==
+X-Forwarded-Encrypted: i=1; AL+hErG6969y4LB7d1woSc3D7j1ghSPHvWE+OFVR0jRjxPbt5ZiHcF9nFFYiCsk5u1nmyb+AOhxv5QiwhS0eBFc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2IENVnMT29GTODQuf/rGxKDOv0WY8W/K1vgpfebIlGW00/rI5
+	aYnefrOWRagJx5Dx+R6ws06MJrnlbyWGKDSlvTxkit1NcEiYSQ+NARUfU/oVo//zjgE=
+X-Gm-Gg: AZFdTZdnIFS/JzfevNPunI8fxSJ4k6N1O8TMaCkjcgvQUT8jvs8yINtzB+oZmsQOOIS
+	e4eHIrvYYcUiWpqyKY3ISxqQRVWe0JS/Obk3STL8fW4Pbjpz0I0US1OTegIwAmgEy6numeplVGW
+	CD+hTTpRfr9sPEOKz98lW0QQZVOFGyUA+KsIwexsS8PJ9rZaZ07do+PmHtZoLgvGvXnB2f8klXO
+	sVH3rvBxCnt96/zhL1VTs9pnq6BOK+yRDjaOddOQs8IZR1D0WfLDUtp+Rm34Nc4sQT94RI0Iv7F
+	LdrBEnPN56hq4JlNyMWmUE2WvEqTvGjvljJNv8lMBMfOu6XDhHUySh2Y2T0kMiHjkZwkjhhizBd
+	Vt9jS8eAdcIfpBkkssj01uVV0o9xIXHoOzXywJGGjjvTWjg9M+6nLv64c5p11lvmPlhE0PZN+Qd
+	QoQV83reQ8g9G4CjGuVbwDaSlTiQ1TQmwGLbu4lEaFW8cIRJh/ohZuv84PBirdTkd794Vep1hu8
+	I51AGAZQCAGQfMHYe6uQ3kyRsNi4Jx8Q3zEBLKXdtVQhLF+9TmlR4e5Fk9FOt1sqg8/VG6uYCOS
+	J0djVI5mAW5s6SrGeUgjK9hIqiDrDM8gTQsTivOrpSP+sp5m8aJT4BGM+d5jPcozTboizmvbozs
+	ujuw7t2sNuDY3jZ1zWg==
+X-Received: by 2002:a05:7301:c089:b0:372:14fb:2573 with SMTP id 5a478bee46e88-3856fd5bf76mr33988410eec.20.1796077008177;
+        Mon, 30 Nov 2026 14:16:48 -0800 (PST)
+Received: from shraash.sjc.corp.google.com ([2a00:79e0:2ebe:8:f95b:a166:96e2:f1d2])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm115404203eec.24.2026.11.30.14.16.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:16:07 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
+        Mon, 30 Nov 2026 14:16:47 -0800 (PST)
+From: Aashish Sharma <aashish@aashishsharma.net>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ricardo Koller <ricarkol@google.com>,
+	Shaoqin Huang <shahuang@redhat.com>,
+	Gavin Shan <gshan@redhat.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	co+b1976ad70cba359d@bugs.sh,
-	stable@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>
-Subject: [PATCH ipsec] xfrm: delete the offloaded state on the xfrm_state_construct() error path
-Date: Mon, 30 Nov 2026 15:16:05 -0700
-Message-ID: <20261130221605.663236-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	Aashish Sharma <aashish@aashishsharma.net>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
+Date: Mon, 30 Nov 2026 14:16:38 -0800
+Message-ID: <20261130221638.3810805-1-aashish@aashishsharma.net>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,66 +113,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfrm_state_construct() runs the mode's ->user_init() after
-xfrm_dev_state_add() has handed the driver a raw pointer to the state
-(netdevsim's ipsec->sa[i].xs, mlx5e's sadb entry). When ->user_init()
-fails, the error: label just drops the last reference and the gc worker
-frees the state via xfrm_dev_state_free(), which never calls
-xdo_dev_state_delete. The driver keeps a dangling pointer and the
-hardware SA is never retired. iptfs_user_init() returns -EINVAL for a
-non-zero XFRMA_IPTFS_PKT_SIZE no larger than header_len, so a single
-XFRM_MSG_NEWSA with XFRMA_OFFLOAD_DEV and XFRMA_IPTFS_PKT_SIZE=1 is
-enough; netdevsim's ipsec debugfs file then reads the freed state:
+kvm_arch_flush_shadow_all() is called from the MMU notifier ->release()
+callback, which can run concurrently from __mmu_notifier_release() and
+mmu_notifier_unregister() when the last mm and KVM fd references are
+dropped at the same time. Calling kvm_uninit_stage2_mmu() there invokes
+kvm_mmu_free_memory_cache() without locking, which is not thread-safe
+and can double-free split_page_cache.
 
-  BUG: KASAN: slab-use-after-free in nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
-  Read of size 2 at addr ffff888010e31b42 by task exploit/146
-  Call Trace:
-   nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
-   full_proxy_read (fs/debugfs/file.c:379)
-   vfs_read (fs/read_write.c:552)
-   ksys_read (fs/read_write.c:696)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+Remove kvm_uninit_stage2_mmu() and call kvm_free_stage2_pgd() directly
+in kvm_arch_flush_shadow_all() and on the kvm_arch_init_vm() error path
+(where split_page_cache is still empty). Keep freeing both the stage-2
+PGD and split_page_cache in kvm_arch_destroy_vm(), which runs once after
+mmu_notifier_unregister() completes and all VM references are gone (see
+commit a3ca3bfd01b7 ("KVM: arm64: Destroy stage-2 page-table in
+kvm_arch_destroy_vm()")).
 
-  Allocated by task 146:
-   ...
-   xfrm_state_alloc (net/xfrm/xfrm_state.c:738)
-   xfrm_add_sa (net/xfrm/xfrm_user.c:933 net/xfrm/xfrm_user.c:1072)
-   xfrm_user_rcv_msg (net/xfrm/xfrm_user.c:3934)
-   netlink_rcv_skb (net/netlink/af_netlink.c:2585)
-   ...
-
-  Freed by task 48:
-   ...
-   kmem_cache_free (mm/slub.c:6764)
-   xfrm_state_gc_task (net/xfrm/xfrm_state.c:621 net/xfrm/xfrm_state.c:638)
-   process_one_work (kernel/workqueue.c:3495)
-   ...
-
-Call xfrm_dev_state_delete() before dropping the reference, as the
-xfrm_add_sa() failure path already does. It is a no-op when no offload
-was installed, since xfrm_dev_state_add() clears xso->dev on failure.
-
-Cc: stable@vger.kernel.org
-Fixes: 7ac64f4598b4 ("xfrm: add mode_cbs module functionality")
-Reported-by: co+b1976ad70cba359d@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Fixes: e7bf7a490c68 ("KVM: arm64: Split huge pages when dirty logging is enabled")
+Cc: <stable@vger.kernel.org> # 6.6.x: a3ca3bfd01b7: KVM: arm64: Destroy stage-2 page-table in kvm_arch_destroy_vm()
+Cc: <stable@vger.kernel.org> # 6.6.x
+Suggested-by: Wei-Lin Chang <weilin.chang@arm.com>
+Signed-off-by: Aashish Sharma <aashish@aashishsharma.net>
 ---
- net/xfrm/xfrm_user.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Remove kvm_uninit_stage2_mmu() completely (including its prototype in
+  kvm_mmu.h) and inline its remaining callers, as suggested by Wei-Lin
+  Chang.
+- Drop the inaccurate claim in the commit message that VM ioctls can
+  race with ->release() (pointed out by Wei-Lin Chang).
+- Link to v1: https://lore.kernel.org/all/20261124224959.685002-1-aashish@aashishsharma.net/
 
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index a5fbe38839c4..d680de14ee4a 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -1050,6 +1050,7 @@ static struct xfrm_state *xfrm_state_construct(struct net *net,
+ arch/arm64/include/asm/kvm_mmu.h | 1 -
+ arch/arm64/kvm/arm.c             | 5 +++--
+ arch/arm64/kvm/mmu.c             | 6 ------
+ arch/arm64/kvm/nested.c          | 2 +-
+ 4 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
+index 32392abf2e21..69de28228c7f 100644
+--- a/arch/arm64/include/asm/kvm_mmu.h
++++ b/arch/arm64/include/asm/kvm_mmu.h
+@@ -189,7 +189,6 @@ void kvm_stage2_wp_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t e
  
- error:
- 	x->km.state = XFRM_STATE_DEAD;
-+	xfrm_dev_state_delete(x);
- 	xfrm_state_put(x);
- error_no_put:
- 	*errp = err;
+ void stage2_unmap_vm(struct kvm *kvm);
+ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type);
+-void kvm_uninit_stage2_mmu(struct kvm *kvm);
+ void kvm_free_stage2_pgd(struct kvm_s2_mmu *mmu);
+ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+ 			  phys_addr_t pa, unsigned long size, bool writable);
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 157bf4b81202..9dfa1a81e5c2 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -303,7 +303,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+ 	return 0;
+ 
+ err_uninit_mmu:
+-	kvm_uninit_stage2_mmu(kvm);
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
+ 	kvm_destroy_nested(kvm);
+ err_free_cpumask:
+ 	free_cpumask_var(kvm->arch.supported_cpus);
+@@ -354,7 +354,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+ 	if (is_protected_kvm_enabled())
+ 		pkvm_destroy_hyp_vm(kvm);
+ 
+-	kvm_uninit_stage2_mmu(kvm);
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
++	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+ 	kvm_destroy_mpidr_data(kvm);
+ 
+ 	kfree(kvm->arch.sysreg_masks);
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 1db10d8d6db7..8610c9d091c1 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1117,12 +1117,6 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+ 	return err;
+ }
+ 
+-void kvm_uninit_stage2_mmu(struct kvm *kvm)
+-{
+-	kvm_free_stage2_pgd(&kvm->arch.mmu);
+-	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+-}
+-
+ static void stage2_unmap_memslot(struct kvm *kvm,
+ 				 struct kvm_memory_slot *memslot)
+ {
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 4d83281a7a28..2440ad9fed87 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -1472,7 +1472,7 @@ void kvm_arch_flush_shadow_all(struct kvm *kvm)
+ 		if (!WARN_ON(atomic_read(&mmu->refcnt)))
+ 			kvm_free_stage2_pgd(mmu);
+ 	}
+-	kvm_uninit_stage2_mmu(kvm);
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
+ }
+ 
+ /*
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-2.43.0
+2.56.1.911.g883d8bcb20-goog
 
