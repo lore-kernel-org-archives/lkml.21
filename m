@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013658;
-	b=o/ZNuOibWGAQ54Zu1Mhj1wkaMqdkA5iLEncbExeDsHE+GfTcQ6fhScund8w+IkVqKPGi
-	 Kxfv22m0ZEIV/GO0j0MYHM/Bq426Ih+QzXiK0oskXkKb5AilGDdW/GGkDnfb2kgAnOKS4
-	 Tpwp9IuoWp8b81OH9hMqXiYjnhlFSMtx0fmQQApQO6zqPZom/O7qCb3XDDwBP5/bh4afx
-	 fB73sa58R5Y4DJW5CDIphzZnwesg7a8FId3ihJgnHwK5w6oPEZGnVILFAgf10bEutiv0/
-	 8BWXSuhomh4uQkY9oLjBpXNNUML9CiyKPMq55gIOaqWLecuNyyL/YJsPXDYtC3bRqkQ==
+	t=1796013805;
+	b=d3AP1t5MBMf2UzT6NZh62yBwg4sm3HbFdVYncRcJ8tc8xXV6RaqU99wKVJXHR5uKxKgY
+	 OX5ehuGF0nrieOr/dT+8OlZQazmgGzAWkC3+6sQujdc/LXqAfG0Ttxl/g0CNNvm6Ng3P3
+	 ImqT/iGIKBNC2Eo5Lx57dEDS17z01tHVfpOcCvkAO4kMdJUmWN5dGW9wc3X+mZNnJ9SXZ
+	 RBb1+8+UenhHqZGBqbmEc+yr1jeLsdaMUV0D5ainBxiLSD9sqdbpj5woCwFx/DZtvaOL6
+	 OwmdR0b9RPoe2bDjE/sh+n8Ct+N+sFdY06QSJsm9ENEpDMCxZnOTw/t8y0CZANPUInQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013658;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1Ep+ZNnVU+ERyZD8xzPmPW++F1Sb1A9EU5Y3w5xZBJM=;
-	b=cGhu4pnsWCxMN1HYcMhuvQp3WeNwMSaKKyfun9kLx1p9l/UUvGhP0AoRvxdDp7laCbne
-	 GqrhBnX19xXOMGyBpfEq4/a35aa0l8yPw6wU2h3J4Ca3xDyKp8887sXw8NTIqEeczzK2Q
-	 LvOd+RCPIViC8iFFF9UxPaj2jOsXPXv4vEJFKu6hdlb23zl1LskhJ/tXWE7T6iHmQ0h14
-	 6DfYcBv6CvMkt2IDBKpdQ/rzKvFybYtwLa9ETTYd3CzFYH+8tFpg1+d2fLAd+Z4QcZZSe
-	 NsPb88TvOv0LMkksbmjLoKUxItMsdS7YatWzpUt/YlaydNqs//w7eXZc4nyvAUHV0OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013805;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Xu8beRFCgySojCCbcnVHrc4W2s7QAVX77GsOS75g6Cg=;
+	b=dkKXhPw4vlQhgZUJbzT/0XXW5lE9qjFh/S+blbVU/x7cDFGFR1X1W5uy0pMsEMkJAEcw
+	 76L0Z7TnF+Vs8ED+ivOT7O9NUrCOi9v1kM1141vlNBV2UMPlKQQVGM7T+XAXSsTltWBW9
+	 6VwOLl5ldrLxmi4amOWMPicAWtOHVQ6y4hj73F77/rSSSlrWaXhKl29fNXwPzwiKPc53B
+	 ZoJ6Tkdh2UR8IzVXoMYpt/7ziak+t6vbuKJysvsPgiUCfdaKzfwYv3Q15VVcOWJLoOni8
+	 wGDZdlvoaxwnEBouXKciUt+CwTKpphPOguWP7P55JZFQNRVw16HrEJ5ImO8kq94NaiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Kfy58YxX;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15955606A31C;
-	Mon, 30 Nov 2026 04:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15955606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qecXtzmf;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0067606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:43:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0067606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Kfy58YxX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=Kfy58YxXABTwJDlyCwKMb+NJpHZayZ8xHP2VABqTCpiUqQNhrGU4k8uES6RVJP5HrvabK8ek4U5RI
-	 S6j8v7GOUeGT7pmx/0KP7l3RMDfV9yoohkrVpMfevfy6MwvyRMW/TWUABtqiVVi+V2Pk8IJnttiF7i
-	 4X8x4AHd1FB2eAXs=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b0cfe560d9-74243;
-	Mon, 30 Nov 2026 12:40:54 +0800 (CST)
-X-RM-TRANSID:2ee56b0cfe560d9-74243
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from Z04181456177947 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b0cfe544d0-6ef6e;
-	Mon, 30 Nov 2026 12:40:54 +0800 (CST)
-X-RM-TRANSID:2ee36b0cfe544d0-6ef6e
-From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
-	netdev@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qecXtzmf
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C931B1575;
+	Sun, 29 Nov 2026 20:43:19 -0800 (PST)
+Received: from localhost (a085714.arm.com [10.164.19.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DFC743F7D8;
+	Sun, 29 Nov 2026 20:43:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796013802; bh=8W61PpKghoKe3VY+hgUdMXB0rTHigLbi2PnusNrfRg4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=qecXtzmf3frOBWqZNvx29cEjlCvHUtpaHXOFo/kME5/KOQkV+Lw+p7OisQMn850/O
+	 N3G5ZSULnye1jyJEQT4tbawcDaN1PLAxrNKELI5BOD0wm2FsIVcf0sZwvII1sZc6SF
+	 JBBs5f17k6tQ1h0JUw9Hi+P9ksUXFIBwEDmY+5Yc=
+Date: Mon, 30 Nov 2026 10:13:19 +0530
+From: Anshuman Khandual <anshuman.khandual@arm.com>
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Daniel Cashman <dcashman@google.com>, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
-Date: Mon, 30 Nov 2026 12:40:52 +0800
-Message-ID: <20261130044053.2022-1-zhaofeng2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <179585308901.3135.3807804002976380282@kernel.org>
-References: <179585308901.3135.3807804002976380282@kernel.org>
+Subject: Re: [PATCH] arm64/mm: Limit ARCH_MMAP_RND_BITS_MAX to 24 for 42-bit
+ VA
+Message-ID: <gedlae3zajr2zxq2q5llklbukyudrupz3nnvxrtpqvrhyxlyar@76cqk5bdcpy3>
+References: <20261111042027.1541604-1-anshuman.khandual@arm.com>
+ <awhyxoPzCmO0grrN@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,26 +63,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awhyxoPzCmO0grrN@arm.com>
 
-From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+On Thu, Nov 26, 2026 at 05:56:22PM +0000, Catalin Marinas wrote:
+> On Wed, Nov 11, 2026 at 09:50:27AM +0530, Anshuman Khandual wrote:
+> > diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+> > index 1075bc661833..8d8b1331178a 100644
+> > --- a/arch/arm64/Kconfig
+> > +++ b/arch/arm64/Kconfig
+> > @@ -300,7 +300,7 @@ config ARCH_MMAP_RND_BITS_MIN
+> >  config ARCH_MMAP_RND_BITS_MAX
+> >  	default 19 if ARM64_VA_BITS=36
+> >  	default 24 if ARM64_VA_BITS=39
+> > -	default 27 if ARM64_VA_BITS=42
+> > +	default 24 if ARM64_VA_BITS=42
+> 
+> Why not 23? The comment above this config entry was meant say it's
+> calculated as VA_BITS - PAGE_SHIFT - 3 since commit 8f0d3aa9de57
+> ("arm64: mm: support ARCH_MMAP_RND_BITS"). However, you changed it to
+> "... + 3" with commit 51ecb29f7a65 ("arm64/mm: Define PTDESC_ORDER"), so
+> you may want to fix the comment as well with this patch.
+> 
 
-Hi,
+Sure - will make it as 23 instead and also revert back the original
+comment although as VA_BITS - PAGE_SHIFT - PTDESC_ORDER.
 
-Thanks for the review.  All three points are legitimate:
-
-- [High] Correct - v1 only covered the normal loop exit.  v2 also
-  drops the reference on the three in-loop "goto out_unregister_dev"
-  paths, and the commit message now describes the actual coverage.
-- [Low] Fixes tag added (fd3040b9394c).
-- [Low] The diffstat was indeed written by hand; v2 carries the
-  correct file name (spl2sw_driver.c) and counts.
-
-v2 respin sent.
-
-pw-bot: cr
-
-Thanks,
-Zhao Feng
-
-
+> -- 
+> Catalin
