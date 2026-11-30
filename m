@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047145;
-	b=D9p0u/6PrczsfVKK/fZaD2ocIPrSgOQX3B9GhNzLjiBVMpMCXe/qefowA1H9znjP8vUm
-	 sggCGSrlCMnUgYmpA20biXfiqFiKk1oSCyiCTQqjzRIA2vkkwg4qLL6y1v3mVXEG0JLHi
-	 dM1kUErXhBiQZT2IYtLvupKr4cJwtgbaM0touZhHhjnZi+KrnSMSR8NRNSI51ICPxFXiU
-	 M1NtZfPjWl8KMCLqD77XZxd7Ylnqt9wDL3AnxIgW07mB8GjZrfzpTQZE14gFDA+6fiEjm
-	 UEVhd0QVJlohX7kzMeHLbUqh1AmoxF6CBpT6jYY3dvzhEXFngKijyfpIzxVAigPjO4g==
+	t=1796047156;
+	b=DacQeJvbhcPG9wzwBi5d8U9m6JJDiXQ/8kaVGRZKPbfyTO+iJTKbq5X7XwqVhw/DRFcU
+	 F7GUe91kRc4i0QlWpzdfy5iyZbMPyoIHDd2I6Zv7pC1FU4z6T4kQwnwnYQBteXIlstiIv
+	 Vd82R6Ajnl0Dyg9cLt9h5piU0/WgPIAbHuPVApkIm2ORsmvyBgnh2yjgogmNdwsh7Y0pz
+	 KvkTsDJeyKaq6n9o9rMGz0jkpOLEE7SqiSehBkXbrqNTLEPiPF7l2NoMTffRr+Cyza4TJ
+	 D7YYBcJdy1aa5KyPtnANtIBMS37iSFx40BRrdq5+Gs0n78bbvRxwRbhw8uG343XHZNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047145;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
-	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Outbound-Client-TLS:
-	 X-Outbound-SMTP-Client:X-Outbound-Node;
-	bh=9ss0edCIKnU9zgS4Wbak/rgJrnTFVTwvAREDRMKwQQ0=;
-	b=eKBKxlaFsm85z/4IrQF2HGyl8ylPmAIjfIdbEmer6S93Q5MO6xMf8HqupohYsj2g1nLp
-	 l6s9WidtHCV/IQTOVXl2Fkf04PL7BP2ON2N1gMUATYPuQiJRQAumAK7dVCWPkNNuFXM1z
-	 qRtejxWK8bRxJuGvD4VmtFmbMEU1FJrrvwiFnzR1HJQghWqvdCmWmUViDHsDU/tEmSa47
-	 IWh2MgAJFwpckRBZRkIZwMOMsh6NPRY1xqJr33yxeRjvgSFVpBEXnuiEyBLrI/dnygVmt
-	 69VCLn0MLeIoXk8/yvMEUEGRvL98BLo+Z1ChBzq96MWeoEkXMNf63w6BxZ3XLDeYAEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047156;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=wVx6GVXsaG+fZjD697++s2DDgAwBGhYXP2SCBNoXniI=;
+	b=TpF8EClMghV5iUB3QidDGb9iQerBEtY3IRLeMx0IG3XLvKtp8123HuAQejSQrr/lJeSg
+	 gdGTIVjilSrjRpdrMPz0qP1qxFFMQHoB5WHyzBheWAbqSTKUVXY0JkqX8uHNdq9VOaEAu
+	 ZxiN8cVhz8zCn7tbvEY8hgeRR6LMdOK50eTP9WjgbVuFRBAHeRXPebzWHM+pISvTvFgLR
+	 oIyelKlpBchYv2D18U7L+EnjC6HIZ/mLyFWVIwzMgGBtNCnG+SyNqiVsEbFcaULvvCrLx
+	 TeG+vqrY3SN5UOYYfQHbMHVqk8+s8Hv7VYSc/ZPcxPAlaXb1s1H3il3NNnRtnNvN0Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cisco.com;
-	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=X0R4U3jp;
-	arc=none smtp.remote-ip=173.37.86.74
-Received: from rcdn-iport-3.cisco.com (rcdn-iport-3.cisco.com [173.37.86.74])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKvCvW8F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0933606A327;
-	Mon, 30 Nov 2026 13:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0933606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675F5606A690;
+	Mon, 30 Nov 2026 13:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=X0R4U3jp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=2729; q=dns/txt;
-  s=iport01; t=1796047144; x=1797256744;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=9ss0edCIKnU9zgS4Wbak/rgJrnTFVTwvAREDRMKwQQ0=;
-  b=X0R4U3jp+HIz5m/85stHnK2GS9xbySqt9y1V4SdTxvXfoYaGK/0M/Tls
-   oZKxHSQfjLVuRoffg7K4xuvD0JUMswipgT1hYpeJPLlDyUlIC0gw/JJfX
-   t1/rP0C/0UkV1Mfyqdi76LGa6CS4mChM0sMnFeZnvjwITCKQ0iwuHmd0p
-   qAWhBnITDk8AwUJFotxZUs7iUVYzhHV4r/WXYnKO+P7MgduPqHOXh9Nr9
-   qgmGMsPzN+89lBIkgrSAeDqkNTwqqYrTDhuUPq2yd3ZCSLKAJJRSw4gPq
-   h7AbxslQs5ztCJI+A4ndHY3z8RJQw7ojpYPxIuaFGTTHFErdnHllGVi00
-   g==;
-X-CSE-ConnectionGUID: S8Wh+k7fRDe13a1oVsV2sw==
-X-CSE-MsgGUID: tlVBkUtNTS+0vd4KhnmTnQ==
-X-IPAS-Result: =?us-ascii?q?A0BGAgDLgA1r/47/Ja1aglmCGD+BVUNJhFePU4IhmEqFY?=
- =?us-ascii?q?hSBag8BAQEPUQQBAYUFAo4jAiY0CQ4BAgQDAgMBAQEBAQEBAQEBAQEKAQEFA?=
- =?us-ascii?q?QEBAgEHBYEOE4ZckBMCAQMjVhAlAiYCAkYQBgESgwKCdQO5TXqBMoEBhH7ZS?=
- =?us-ascii?q?4FoAQsUAYEKLoV0gm4BgXGECTuEQycbgUlEgRWDaoQqg3WCagSDHBKCVpYwC?=
- =?us-ascii?q?T+BAhwDWSwBVRMNCgsHBWNSMwMgCgsSEhgVAhQdEg8EFjIdcAwnEikXL1gbB?=
- =?us-ascii?q?gWBHHMUBBOBEoEDW4ErJl0BIYEGToEoAgaCS4IAAgFGQQ4HRVMJJUMSRyQiC?=
- =?us-ascii?q?BIJARMaLAqBGjU8CSY/FQxnCAMaBUACHwgCDQxyORAwHCQvBRcmPBsHgQwnH?=
- =?us-ascii?q?RsXDgIoBhUhC0MYDUgRLDcGDxkEPQFuB5QSgipgAhCBDyVagRRVk0KDWo1da?=
- =?us-ascii?q?6ERhCuBaKAQM4QEk2aTCS6HZpB0I4I2oSpZhGqBaDyBWTMaCBsVO4JnUxkPj?=
- =?us-ascii?q?i4WgRQBAZIHAb52JjI+AQcCBw8CgXORfgEB?=
-IronPort-Data: A9a23:6SL7CKmudZBNqj+uoyevSDjo5gxvJ0RdPkR7XQ2eYbSJt1+Wr1Gzt
- xJKXGuCO/2KNGPwLtp/OY7gpkgHuMPSn4JjSwM5/n81EltH+JHPbTi7wugcHM8zwunrFh8PA
- xA2M4GYRCwMZiaC4Errav6x9yQUOZigHtLUEPTDNj16WThqQSIgjQMLs+Mii+aEu/Dha++2k
- Y20+ZK31GONgWYubDtNsPrb8XuDgdyr0N8mlg1mDRx0lAe2e0k9VPo3Oay3Jn3kdYhYdsbSb
- /rD1ryw4lTC9B4rDN6/+p6jGqHdauePVeQmoiM+t5mK2nCulARrukoIHKZ0hXNsttm8t4sZJ
- OOhGnCHYVxB0qXkwIzxWvTDes10FfUuFLTveRBTvSEPpqHLWyOE/hlgMK05FbZIxeY0Aj5Az
- 9AVcWsENxe9nNzs263uH4GAhux7RCXqFJkUtnclyXTSCuwrBMieBa7L/tRfmjw3g6iiH96HO
- JFfMmUpNkmdJUQTYD/7C7pm9AusrmL2bzxDqFGVjaE2+GPUigd21dABNfKIJ4XaHp4FxRnwS
- mTu42DHKBInKPqj8nnd7H7wpe/JmB/9YddHfFG/3rsw6LGJ/UQfAQMbUHO3qOe0j0q5Vc4ZL
- UEIkgIxrKw2+UmhZtb6WBK8rTiPuRt0c9dcDugz+gyR4qnZ+QCUAi4DVDEpQNwhrsotbT8nz
- FmEm5XuHzMHmL6IQ3u19bqOqz62fy8PIgcqbCkIVwYaoN/uvI0+kDrLU9BlVqW15vXtEDv9x
- TGitiUyh7wPy8UM0s2T+VHBniLppZXTSAMxzhvYU3jj7Q5jYoOhIYuy5jDz6/tcIIuHZkeOs
- WJCmMWE6u0KS5aXm0SwrP4lBrql4bOBdTbbm1MqR8Rn/DW28HnldodViN1jGHpU3g8/UWeBS
- CfuVcl5vve/4FPCgXdLXr+M
-IronPort-HdrOrdr: A9a23:qtpPkKoefPb67FSdB23BqFwaV5rdeYIsimQD101hICG9vPbo8/
- xG+8576faUslgssR4b9OxoVJPrfZqYz+8W3WBzB9iftXfd2FdARbsKheDfKn/bak7DH4VmuZ
- uIHZIObeHYPBxWgdn35Q+gH81l4tWWmZrY/Nv2/jNBQR5nbqd44xw8MAaUFUVqWBJLbKBJcq
- Z0nvA3wAaISDAwctmxAGUDUqzoot3Gk4+jXDs9biRXkDVnSViTmcTH+9/y5GZkbw9y
-X-Talos-CUID: 9a23:TQNXPm5Hj6hwRQ/NJtsszx4rGoMmLXPn4HqJeEbhDlhydueOVgrF
-X-Talos-MUID: =?us-ascii?q?9a23=3ADPacxAxYVpPEvIJe11XmE5hP9DqaqLiqNmoOrIk?=
- =?us-ascii?q?gh/LHbTJ8ZxSdijGLRLZyfw=3D=3D?=
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.27,242,1787011200"; 
-   d="scan'208";a="551833837"
-Received: from rcdn-l-core-05.cisco.com ([173.37.255.142])
-  by rcdn-iport-3.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 30 Nov 2026 13:58:44 +0000
-Received: from [127.0.0.1] (unknown [10.25.129.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by rcdn-l-core-05.cisco.com (Postfix) with ESMTPS id E5E0018000347;
-	Mon, 30 Nov 2026 13:58:43 +0000 (GMT)
-From: Satish Kharat <satishkh@cisco.com>
-Date: Mon, 30 Nov 2026 05:58:26 -0800
-Subject: [PATCH net-next v4 1/6] net: add netif_rx_mode_schedule_update()
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKvCvW8F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D9D1F00A3F;
+	Mon, 30 Nov 2026 13:59:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047156;
+	bh=wVx6GVXsaG+fZjD697++s2DDgAwBGhYXP2SCBNoXniI=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=dKvCvW8FQd4h1yB1GBSuzyWiTxlY6sfZfV49byoEQB8EBoLvXaaBXDTyhV1vE6Ku0
+	 FHt8S2cRbspc8WeQEDKJSfuUZEz67CUveK/cJlzS+txxhcCO+QDKY/AmtEoI9ebgir
+	 4ni7FSoH94BTIzgMKg/nmi/Ul+C+Zo0PjMrX/sQUaLuJg4EK53GVQJ3RFkYzYZhHeO
+	 dWawOKahLb5f1i1aFpKs51fzEcBvACn+4mvJTwK+LFu/+KOgWrNxFRRs43bduePV6x
+	 f8njnirZTbqyPZyw5VBQ/3M9Lyab/Ts7yo0DK8n34B6HvJAK5eUTTAWaEtlmMxCFCl
+	 dBwYxzHFokSpA==
+Date: Mon, 30 Nov 2026 07:59:14 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,95 +51,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-1-5858d5a9ecb1@cisco.com>
-References: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-0-5858d5a9ecb1@cisco.com>
-In-Reply-To: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-0-5858d5a9ecb1@cisco.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Sesidhar Baddela <sebaddel@cisco.com>, 
- Aravind Dhanasekaran <aradhana@cisco.com>, 
- Reese Faucette <rfaucett@cisco.com>, Satish Kharat <satishkh@cisco.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796047122; l=2735;
- i=satishkh@cisco.com; h=from:subject:message-id;
- bh=RY6N2BL+n1de0KhGw6a8y6n0uiIt1YEx+0WA7t5lyLw=;
- b=Gib0JMg0hmblvGekxk45bq5yPQrqx0+DuUg8CQ/y/hIFHJ4m/DBwFSRXUcC/9p82Y1w9f5/wP
- CnHbs9XD5qlCE99NrBCz3PVh2E8Mr8UhzMq7y/ZhCu58xFub2L7R/ui
-X-Developer-Key: i=satishkh@cisco.com; a=ed25519;
- pk=4BxbLoCGvHeIMH/PbpiNVx8/2IcTjFvqcr0AD8K6WLY=
-X-Outbound-Client-TLS: ANONYMOUS;unknown [10.25.129.52];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 10.25.129.52, [10.25.129.52]
-X-Outbound-Node: rcdn-l-core-05.cisco.com
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Siddhant Kumar <Siddhant.Kumar@synopsys.com>, 
+ Jose Abreu <Jose.Abreu@synopsys.com>, 
+ Nelson Costa <Nelson.Costa@synopsys.com>, Mark Brown <broonie@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-spi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Zabel <p.zabel@pengutronix.de>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+In-Reply-To: <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+References: <cover.1795683279.git.prakriti@synopsys.com>
+ <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+Message-Id: <179604700387.3823158.13881837132457286271.robh@kernel.org>
+Subject: Re: [PATCH v2 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC
+ SSI v2.02a controller binding
 
-Add a receive-mode scheduling helper for callers which start a new update
-after a state transition. Cancel a pending retry and reset its backoff
-before queueing the immediate update so the preceding operation's retry
-state cannot shorten the new operation's bounded retry sequence.
 
-The helper preserves address-list synchronization state. Callers which
-need to replay configuration lost by the device must unsynchronize the
-affected address lists before scheduling the update.
+On Mon, 30 Nov 2026 08:09:35 +0530, Prakriti Sharma wrote:
+> From: Siddhant Kumar <sidkumar@synopsys.com>
+> 
+> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
+> (DWC_ssi v2.02a) SPI controller to enable support for this hardware.
+> Describe the MMIO register region, the optional XIP memory-mapped region,
+> interrupt topology, and properties for XIP, continuous read, and prefetch
+> modes to guide SoC integrators and driver authors in describing hardware
+> properly in Device Tree.
+> 
+> This binding is required to support systems integrating the DWC SSI v2.02a
+> controller, which features per-chip-select register banks and advanced SPI
+> modes.
+> 
+> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
+> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
+> ---
+>  .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 191 ++++++++++++++++++
+>  MAINTAINERS                                   |   7 +
+>  2 files changed, 198 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+> 
 
-The first callers are added by the enic V2 VF patches later in this
-series: the administrative-MAC notification, the V2 VF set-MAC path, and
-the _enic_change_mtu(), soft-reset and hang-reset reopen paths.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Signed-off-by: Satish Kharat <satishkh@cisco.com>
----
- include/linux/netdevice.h |  1 +
- net/core/dev_addr_lists.c | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+yamllint warnings/errors:
+./Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml:148:36: [warning] too few spaces after comma (commas)
+./Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml:149:34: [warning] too few spaces after comma (commas)
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 0325c6f2a7d1..4ff3523f9474 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -5232,6 +5232,7 @@ static inline void __dev_mc_unsync(struct net_device *dev,
- 
- /* Functions used for secondary unicast and multicast support */
- void dev_set_rx_mode(struct net_device *dev);
-+void netif_rx_mode_schedule_update(struct net_device *dev);
- void netif_rx_mode_schedule_retry(struct net_device *dev);
- int netif_set_promiscuity(struct net_device *dev, int inc);
- int dev_set_promiscuity(struct net_device *dev, int inc);
-diff --git a/net/core/dev_addr_lists.c b/net/core/dev_addr_lists.c
-index b6f25e487984..89ae77360a0b 100644
---- a/net/core/dev_addr_lists.c
-+++ b/net/core/dev_addr_lists.c
-@@ -1568,6 +1568,27 @@ static void netif_rx_mode_queue(struct net_device *dev)
- 	__netdev_work_core_sched(dev, NETDEV_WORK_RX_MODE);
- }
- 
-+/**
-+ * netif_rx_mode_schedule_update() - schedule a new receive-mode update
-+ * @dev: network device
-+ *
-+ * Cancel any pending retry and reset its backoff before scheduling an
-+ * immediate receive-mode update. This does not reset address-list
-+ * synchronization state. Callers which need to replay lost device state must
-+ * unsynchronize the affected address lists before scheduling the update.
-+ *
-+ * Context: sleepable. The caller must hold the device operations lock, or
-+ * RTNL for a device which still uses RTNL-compatible operations.
-+ */
-+void netif_rx_mode_schedule_update(struct net_device *dev)
-+{
-+	might_sleep();
-+	netdev_assert_locked_ops_compat(dev);
-+	netif_rx_mode_cancel_retry(dev);
-+	netif_rx_mode_queue(dev);
-+}
-+EXPORT_SYMBOL_GPL(netif_rx_mode_schedule_update);
-+
- static void netif_rx_mode_retry(struct timer_list *t)
- {
- 	struct net_device *dev =
+dtschema/dtc warnings/errors:
 
--- 
-2.43.0
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
