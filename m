@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013851;
-	b=mKTe69vwhX7vvqSs/PeA19HiKA0RgZ/f0625om4u20lgcMcd5bw90WIEZ6CP8qOeSJqc
-	 LM6mNsmJbGn8q9S9ZBD3ksUQgOWwPyimWGzh3UpbuIWLvI2xKOPlTLKFsOkCCLt0EGIeL
-	 5fcaCi/Q3T5r0Cp5GGxGWinlrPJiTDicMveLVi6oGYiVbKqWXJjNydhOBAOd2QNBkBwvZ
-	 elsEmspPW35tAaBNbC6DpmRkS1sC6rXTHBt2sYUt8ohKj8J48L8fFTsHobYNdDEV65HJ4
-	 BqlFLs1Pl5MmZhzjSmJmWbHbZn7qU4fK6jyunVz0DThjR9jeoHGCdZ7DtrmRtovfm0Q==
+	t=1796013900;
+	b=vzjkrI/zegVB6yYxKuKkT9DtYV088eOvvTktZ8VC3MZH7MX33OVszUEG4K3voAzjYM0Z
+	 8zr/ReKbqXlOrKXSiBQolE4Q4/D+8FHwnJJDEfqL/vTa5IwVuQ04xAQ+Yx0OoTslbJHJH
+	 DO6ODW66QBMdLmW/o1kb8IuRM8/s5BklSJruR8ykOmuqlVrpkmtWE53bqGhcCjcfmnOi5
+	 aryyHEK+k9Sn2pfuWQAbHBDnW+OKEOmKTIWZZBULGpKIcFEInwNPKblzXBuyFJy5aa6xK
+	 VW3rh/78BuqH69lCSsZvBfEXjQa7kSxjDwXM8vXC8iMf6xUCZs1PB6Ta58wgAXHAICQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013851;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=ISRoO5ENrhr7vo+Vf3L107XjJlsgbN2smFiGHEo4dZ8=;
-	b=pVDq7pV1JpAo9njvTS4/HI1ln5I9Eiyza3YIL4QhsHN8FnGq4xjin4y9ke3NGqCXcrD3
-	 sg2obLO/lPaXR5O2EcaloaOrpnzzokup9LJ236GyzhYVA+qSPLsIetml/hwunPFQ0EhgD
-	 zwW4wZxQeV+sQ53iJtgYou7zShOmO11k7XEcqOqxByChzI/NPr0zKxtOev6ntOHQ6FFZX
-	 +xVeHWP8O9XNXgElR7EQxU6w/7RU0jImRm86cFBwzMqo7WQxKSJMTZFnWsbFkaTlLtCMA
-	 QOgx/ihdhC9guM+5B/tMuoVVTeuDUv/zILmjAEsrsOs+suqBmqoacs+US49E0+PsBwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ld7xvKeNjR/i49M/WewOVzAGIvmhgAm1S3yDUtYuP6g=;
+	b=CFUR4lM1k8rCQRE7yZVYsE/cXL5n4xeYMAsDQ4c/0WF76mXA7ngpYyIgABZrtlvShSft
+	 vA+0wi5Zj+zMTyx48G5OwAZKrHt6KhcntxsbyZoW4lvetooTFnaP6e/aWq+qIDPhWTCpm
+	 1EAkSi8W6Fit2cHY4rGYsqjHSPkl80TcZiMZa3pgrmIBR3g36lmtaWHIt+3nrI/TT1NIg
+	 U2KK1tnDXtB+0aJ5ZvKmvOL62QV/KUixkDghc6kJViq1L21x0Ro9QFeKhr1Fn9iSjsFdA
+	 4NMrBpyArGGgx8oQbg1H+cU4ogGSlNs0RNYNVT/ism6FFSe7GjI5A1oyrq9lOe7KeKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=oSbcLtwc;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 614B1606A31C;
-	Mon, 30 Nov 2026 04:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614B1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cke3RXzi;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BA0606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26BA0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=oSbcLtwc
-Received: from [10.95.64.116] (unknown [52.172.102.219])
-	by linux.microsoft.com (Postfix) with ESMTPSA id D1DAF20B7166;
-	Sun, 29 Nov 2026 20:43:59 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D1DAF20B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796013843;
-	bh=ISRoO5ENrhr7vo+Vf3L107XjJlsgbN2smFiGHEo4dZ8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oSbcLtwcG7Fksz1vR1hSFk/+oKi67d5fzsAHDAuW8mees2kqEYmkLBzAzv0AQ0WwQ
-	 1ccqVzjVTPcmRm46s/O33CUKsj/q5jmRl4FOz9S/1owdx9uwuqmyn/beVHxG3Pn3VB
-	 snPiPx/OT+/1s06ROHeUlDmQXF/FZJiMLJO6beCk=
-Message-ID: <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
-Date: Mon, 30 Nov 2026 10:14:03 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cke3RXzi
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4b467581b98so93272525e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:44:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796013898; x=1796618698; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ld7xvKeNjR/i49M/WewOVzAGIvmhgAm1S3yDUtYuP6g=;
+        b=cke3RXziBv5G3A+3KqKmiHHDtBWKstM6FPL5VoBS9LriO0dg/cNM4gPTiUb1Bekjp8
+         cOW6uqoK2BruQnxW8yth6uVjx0TL+vkB7/HnAYSMEYODAigPbjOFKwY6LLICQNhtyNCc
+         dGy2U3s9C/CK5lCYF1PT9g9ilyc3D14c3o8gdFAjf8yOqg0yKCrnOkZzCvCm9KD+q9xU
+         uFquj3AdMgIOc/tZoo1DRH9OvC95+XjRd1bLnI+swOmveGqUx2PxgCtuZjVURj6Imjaq
+         7Xd+CqwSeJkMDiYGMNT/2xxyfsFosOkIIdWRtyJV1Nht/I1JHn5vAXX/JMn/it1bz1FO
+         7lvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796013898; x=1796618698;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ld7xvKeNjR/i49M/WewOVzAGIvmhgAm1S3yDUtYuP6g=;
+        b=qTu3p50B3iFq5CSgYY0jwmGPvNLxIuApVZXDd3TTskBuRsWanUrYlcQuGFg4ivM7n5
+         /0Q4ZAaQqM/MSZHWPghuU+hzdDNFNymX3ZK+hSKAz2nEpOGrOMG5Pk9rJx6lP7dz8FO6
+         u2g1Df2qdn0GstlJ5shRBMj8UkBxNM2P90DLMd739U47tPt/FsIn3Y1qJsJg2rhka11c
+         Gt2O0QclFD4y2EsheZYdlCwIymoaVgu4zNyZRG1C6fQ0OwQ/0ADIRahEyOb7A0y18thF
+         kFeTtPoKD1CUN++lRyQsr6YOR02MxhnotdeYSYTi3u/Z18F2Tv+PQOB6J7LuwrUqJQ0H
+         QtnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcP2O6VX7ol5UESikPtQy6wmOUC6HxfdSzUyYE22LCwnRmMDPLhOI5LnTrRvUz3aLCWrybefnXoCsR7OE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GOiHwKARdzm7XqZV29uhXGOWyeGPEfB0mWWGlaJE4991PBbhQ
+	SvyopgNg58+Za4pumkB0KdjtpgL8pgpMe03XedTMQTv/eTmHrOIu6w/P
+X-Gm-Gg: AZFdTZfOY6HWWYy1JK/Hx8mMcV3bFO8izh+Kg997BPs8ivtC7gjvRAq4lajSPn4iFUW
+	RVk22Ju8ToMCEeBXoFU3aSOJUv3Lte9ANJcbEuzGvd/TqRpNKl8zGzA17lffqi7L7ApwK42x/tn
+	nyzUcRKSjl++qmNJrgindeQLRFAxoO7hpPM30Vej9CY6A9E1FHPVdlQHqhAd6z9cMa5mJePTq1/
+	KoiPR8fp+6tb32ywap+QEFslclLApowScH/tWtpetLMwL4SgNQ1N50vq4QRYEyyNi5sqhoicmzZ
+	UHSeoDGA2zqp2FL1gtg4JXIwxb50PWQojiFyvSlBzAZI5oTTp1kywL9l2ge0fqt1W85OqHNX1rY
+	eIiItx8u0Z+dFVsScuEMpWENgg5Ar/sTnNiJ4Gy2QYRkb/wQLQOvMuUo7jM/qTEc/yZ85pXrGPU
+	odD+82Yglz49m4HMw78+9X3cdWF1o/+Yk7Xm53sLN7NjEgb4o4fk0cWdOzWquzj7eaxFR5O2S69
+	gptDcPQbaRjY06UmMZCEcVb1/vbYR5uOwp0k2Q3q+KVtxX/CQVDAf+gv856LHCLPy1Viyx/CM0c
+	yyBqIZ5dBcerkaVpRYjnJUBg6mv/qJq1rLZRqvkohoJStTtISQWq3FoZZVNatpkJxK6nkRl9ofA
+	CkFW1RgYOw4ir99DfIChh6UbfmiVA/heykl7prG454/88dJyBYw63fEmBDPHV42nkhd2UyUg=
+X-Received: by 2002:a05:600d:82e4:b0:4bb:6847:7927 with SMTP id 5b1f17b1804b1-4bb8882677cmr668706655e9.7.1796013898375;
+        Sun, 29 Nov 2026 20:44:58 -0800 (PST)
+Received: from localhost.localdomain (dynamic-095-114-224-004.95.114.pool.telefonica.de. [95.114.224.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8960068fsm362875235e9.4.2026.11.29.20.44.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 20:44:57 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Wen Yang <wen.yang@linux.dev>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Gabriele Monaco <gmonaco@redhat.com>,
+	Nam Cao <namcao@linutronix.de>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 04/14] rv: Disarm HA timers on the storage free path
+Date: Mon, 30 Nov 2026 05:43:35 +0100
+Message-Id: <20261130044335.31832-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <0ab3632933008e028855e158b4b978881a2715dc.1793900349.git.wen.yang@linux.dev>
+References: <cover.1793900349.git.wen.yang@linux.dev> <0ab3632933008e028855e158b4b978881a2715dc.1793900349.git.wen.yang@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,157 +101,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
- <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
- Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On Fri, 6 Nov 2026 01:49:04 +0800, Wen Yang wrote:
+> @@ -607,6 +631,7 @@ static inline void da_monitor_destroy(void)
+>  	 * pending, we can safely assume no concurrent user.
+>  	 */
+>  	hash_for_each_safe(da_monitor_ht, bkt, tmp, mon_storage, node) {
+> +		da_monitor_free_hook(&mon_storage->rv.da_mon);
+>  		hash_del_rcu(&mon_storage->node);
+>  		kfree(mon_storage);
+>  	}
 
+da_monitor_destroy() also needs rcu_barrier() after this loop so
+in-flight da_kfree_cb() callbacks finish before teardown returns.
 
-On 11/29/2026 4:02 PM, David Hildenbrand (Arm) wrote:
-> On 11/27/26 05:05, Naman Jain wrote:
->>
->>
->> On 11/26/2026 6:42 PM, David Hildenbrand (Arm) wrote:
->>> On 11/26/26 06:34, Naman Jain wrote:
->>>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
->>>> in a single bio") made bio_add_page() reject pages from different
->>>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
->>>> with compatible DMA mapping requirements.
->>>>
->>>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
->>>> compatible zone device pages") allows these pages in separate bvecs.
->>>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
->>>> prevents physically contiguous bvecs from different pgmaps from being
->>>> merged into one segment.
->>>>
->>>> But direct I/O now fills a bio using iov_iter_extract_bvecs(), which
->>>> retained the original restriction and bypasses bio_add_page().
->>>> For a non-atomic request handled by a single bio, only the data before
->>>> the pgmap boundary is submitted. The rest is not transferred, and the
->>>> request completes with fewer bytes than requested.
->>>>
->>>> Fix this by moving zone_device_pages_compatible() from blk.h to
->>>> memremap.h and using it in iov_iter_extract_bvecs(). This allows
->>>> compatible pages to be added as separate bvecs without relaxing the
->>>> same-pgmap requirement for PCI P2PDMA.
->>>>
->>>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
->>>> Cc: stable@vger.kernel.org
->>>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
->>>> ---
->>>>    block/blk.h              | 19 -------------------
->>>>    include/linux/memremap.h | 19 +++++++++++++++++++
->>>>    lib/iov_iter.c           |  3 ++-
->>>>    3 files changed, 21 insertions(+), 20 deletions(-)
->>>>
->>>> diff --git a/block/blk.h b/block/blk.h
->>>> index 50abfd9328861..460c064f1d1b0 100644
->>>> --- a/block/blk.h
->>>> +++ b/block/blk.h
->>>> @@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
->>>>    	return true;
->>>>    }
->>>>    
->>>> -/*
->>>> - * Check if two pages from potentially different zone device pgmaps can
->>>> - * coexist as separate bvec entries in the same bio.
->>>> - *
->>>> - * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>>> - * state from the first segment and applies it to all subsequent segments, so
->>>> - * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>>> - *
->>>> - * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>>> - * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>>> - */
->>>> -static inline bool zone_device_pages_compatible(const struct page *a,
->>>> -						const struct page *b)
->>>> -{
->>>> -	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
->>>> -		return zone_device_pages_have_same_pgmap(a, b);
->>>> -	return true;
->>>> -}
->>>> -
->>>>    static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
->>>>    		struct bio_vec *bprv, unsigned int offset)
->>>>    {
->>>> diff --git a/include/linux/memremap.h b/include/linux/memremap.h
->>>> index c8a4979d4c780..a1d447a847990 100644
->>>> --- a/include/linux/memremap.h
->>>> +++ b/include/linux/memremap.h
->>>> @@ -202,6 +202,25 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
->>>>    		folio_is_pci_p2pdma(page_folio(page));
->>>>    }
->>>>    
->>>> +/*
->>>> + * Check if two pages from potentially different zone device pgmaps can
->>>> + * coexist as separate bvec entries in the same bio.
->>>> + *
->>>> + * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
->>>> + * state from the first segment and applies it to all subsequent segments, so
->>>> + * P2PDMA pages from different pgmaps must not be mixed in the same bio.
->>>> + *
->>>> + * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
->>>> + * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>>> + */
->>>>
->>>
->>> Can you convert this to proper kernel doc while at it?
->>>
->>> Also this should all be working on folios instead of pages. But that will need a
->>> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
->>>
->>
->> IIUC, you want me to change this comment to kernel doc, something like this.
->>
->> /**
->>    * zone_device_pages_compatible() - Check if pages can share a bio
->>    * @a: First page
->>    * @b: Second page
->>    *
->>    * Check if two pages from potentially different zone device pgmaps can
->>    * coexist as separate bvec entries in the same bio.
->>    *
->>    * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
->>    * mapping state from the first segment and applies it to all subsequent
->>    * segments, so P2PDMA pages from different pgmaps must not be mixed in
->>    * the same bio.
->>    *
->>    * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
->>    * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
->>    *
->>    * Return: %true if the pages can coexist as separate bvec entries in the
->>    * same bio, otherwise %false.
->>    */
->>
->> I can do that in next version. Thanks.
-> 
-> 
-> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
-> quite clear. In memremap.h it's a bit weird.
-> 
-> If this is all about bios, I'd squeeze that into the filename and make it
-> clearer for *what* they are compatible.
-> 
+> @@ -551,6 +553,12 @@ static inline bool ha_cancel_timer(struct ha_monitor *ha_mon)
+>  static inline void ha_cancel_timer_sync(struct ha_monitor *ha_mon) { }
+>  #endif
+>
+> +static inline void ha_monitor_free_env(struct da_monitor *da_mon)
+> +{
+> +	if (da_monitoring(da_mon))
+> +		ha_cancel_timer_sync(to_ha_monitor(da_mon));
+> +}
 
-zone_device_pages_bio_compatible() is an alternative. Please let me know
-if this looks good.
+A handler that already passed da_monitoring() can rearm the timer after
+da_destroy_storage() clears monitoring and cancels it. The RCU callback
+then sees monitoring disabled, skips the final cancel, and frees the
+storage with the timer still pending.
 
-Regards,
-Naman
+A local stress test with 800 deadline tasks hit "ODEBUG: free active"
+three times in each of two runs with a 300 us delay around reset and
+once without it. I tested v8 patches 1, 2 and 4 on 7.4-rc5 with KASAN
+and DEBUG_OBJECTS_TIMERS (up to five debugobjects reports per run).
+
+Could we initialize the timer at storage creation and cancel it
+unconditionally before freeing storage?
+
+Thanks,
+Karl
