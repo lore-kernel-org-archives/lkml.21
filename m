@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009696;
-	b=dbydk0GZLwF0H2IxwRosBvwd+Dc+dxAhMDbKMZS57rOGYdFY4nNyH5GIdUM8sQHosuil
-	 z8ucthWXVoQFnbSn+7TkjE3TJK2OqbDS82y2P2Bwpb3kdnTeL8TtJA7CkqXdMEO6maR5x
-	 G7NyzNOrZMjXGTix0jhq7OuOa6sIN3JO1pIiddMDql9LHxTCFaO4/n2+5oMZdpHns8gUl
-	 j+/XZIoIw3QE5VI7tFwrz7OJvQw6n9PMzeJaprUxYzRA9NNMITzT5HzwG+XtUcs7sFF2t
-	 q+RAKWG1U7XZjOYr/r685+88eu6RRMF885anXT9NgIEJN7Ik3atNfj87UDvMtWEmvXQ==
+	t=1796009719;
+	b=lO/ZYYmw4UcQpCjSAZ5xpT1E0Tc/48phny9w00vBfAn/TYUvCFkx1AU6E31biQ8QZNw4
+	 7lBTPRuIpOA6q2cc7qI28shaKY/G7ppSsD5VtmsNGRDsGB2k/Ee/Ug0XKj2pmvcbstRY0
+	 lBbC1ZCoX+5Nb87vM7JB0PUXVjv3sFNDkpq+V7yhirabbJ27E3uzv2prTtT1SntRYHWZ4
+	 sWdGdw4WpYUW5cFAj30BMTj1kTHdvGbKj5JsdCC5M8cLw+v4hFYjaZi88aDoYNWmzfySi
+	 7GIhcT8aeLDDsk8QZNxfFM8YyClIW7cxALfnO3GgvljDDwRbPSocNr3PyCffyXXYoeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009696;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/fcdf0ppOktnAYVM8ko6FCIw+wImmSIYvggQtL2ywAE=;
-	b=RoR/BnJMJ43PifnJtoz7Se5nKxndArDQtswd5UoPY6KcJiwOonlWKPLJULGdDji0NxBo
-	 eCOvjcjEHfCX7ddkOjY0UIv8/YyiZOgWEraP2dk+s/ppiyrZ4z99hgNa0MoUQaTog3ZC6
-	 SqPiquObU3JvOV7B5aF5C9bXrQABiT0EfY/rdL6etakXBVP2pNBG82gh0g0N/488lpNoX
-	 d6zmvPlahSuWUPDMDysZbzsWILcwfdnbcTG1ZwJnrRLFPCaWzsTXUodUxppxG+xBhts3L
-	 Bbev/RHlu3nEWydaxG46OgmDQtnc+sEZ3dmhnOF9ybdx02Q+USH0nDdULrBCALFnYyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009719;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=s24QVB7qXncpXg+DDKWDbZ3KNq0jw7OEU2tcfRFtblQ=;
+	b=V2MD8EFnefgCFHJDKMYq843JpBGCnRaLzcnw75CkqAfVlURhplCYtys3fE2iKY+c3EmU
+	 RLbtJA7SqLLkMznpLbNoyfiUjFwgBf/V6MXXg/nEGju31GE+fEWmx4BcYPPXsyF1wKyWx
+	 tea1SoqDlxUMPX5818bltQh2gZKtyk2NMTAulgtL8mxYPCEAxTIWxuaCvFnv32UmvV/51
+	 jpT+PQhi+hDStRyfxHveXTFBT+JobaFVBMS7MY7lNiaeCuTq3t+4U+xWw2wzj7FVKzPTC
+	 OTRPZmtUfKO+DbJQmZQNNf52nZteG9v5Y+v7Uk8l2tke+AcfXJqOS8yzcl0OmIkemag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=OSmJoHEH;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=scXP8BDP;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB62606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:34:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB62606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2041606A31C;
+	Mon, 30 Nov 2026 03:35:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2041606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=OSmJoHEH
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so3153533a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:34:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796009695; x=1796614495; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/fcdf0ppOktnAYVM8ko6FCIw+wImmSIYvggQtL2ywAE=;
-        b=OSmJoHEHDsr2UJkeA9mIJqiJtqCaNd1GO1iaijuWiH5ZDkRVpwW2o2FzBRXpQxp8n8
-         toK1kgtq3nidJcN1pvqI9sLhqh8ZgP5RIDZh7oe9Ubq3sZu4L7GnIBCTGbd41OejCkPu
-         MFEcGsOYXqK2+0g5fGHTAwEBRWEQBGP71betI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009695; x=1796614495;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/fcdf0ppOktnAYVM8ko6FCIw+wImmSIYvggQtL2ywAE=;
-        b=HhNzZP5BC2AQC9vzmcDOB0RwTRt8ev5CAox7bQehjFCa/QPep1IZlMmRwr61D/fnx3
-         OVh6z6wMbm3vxfiLRFWggwAoWsRgg5dyAe87riT0awYuZddy7LaRRB+pTSpEkb0G6coI
-         bRiY0UVQf5Ndw52pVJjWoYz1VKYwM59trGKnzVsi0glA0K9iBWoSohrK/whApWRUhj41
-         ZVRc1alv8jHpOYz0fbY9k89/9ONn3eRLwePbF6WRawAf95vFYh/8lvPObU4hSIGXMxA1
-         ktsmstxVU/ndfaMp9pu9qZ7w6FrFfrNMK1F0R4EiU5oU89DmShjYrai+W8TnTnmUHw8O
-         GjpQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSUo70M6lPnXj1U9PFixV2aYQGta5jKEAfFtSipNibFUCp031YBz2teBjdbbuKDQZoIJ0i4EGXJIBW4wY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+w3bI96XEtUm59x/+z9nChPnsKKhg0jDC6aYkGpYEBDY3eATJ+
-	IgoP/bLdTBqB9lVYeVCGjL3glbZjI9AX4Cc7Q/3hf9LOEfCcU/LVoavvZv45GXb3NYM=
-X-Gm-Gg: AZFdTZd5LDKsuwU+00qiZn99zbhblv+r23L1S41Wgi2tOTKWpNqVO4T7G39DEFS8D27
-	4KM5ZtUs7avU6BlunFPoN97M9XsjYmDJtdton8Dd9WvqvGEiTTj77GSeOmVtGeDwors1Bsw16w4
-	FUzFgSm2zwKn0EvV40f/bsaoF8fTgymoUPMRXj8YI0KMulGHyzX1F257ybXspYduOCW71ddx7QP
-	eOoxMoMcK/+I7FFM8nYlXjPm7CdzfvHD8y+oNzZ1RvlMKxaICKEDmIzMOj36ubitJm7wNuZJKbj
-	uZ5bteif4U6gqR/sLaJmnSEj7IqfvIplPDk9toILW8CANEXmw103XUagYbQLKsz+jmSB4O+MjZa
-	E4ZdSXh/5o77NHxSHnJnjdf2qbnHTvIRfZ9LJM3dNm4OjLDCsWBfrQkU2zGBH55wPcdCAK3YwI2
-	4AseA4ziddNXHPe65rkD8sArIdMDpd0tbF/Phb1eDY6OC0xuodjG9gQrXBTJYBQRSWRsev6ULUz
-	/vA8oFuBGD9sFke1FVYsc4cd2NLc8cw3WcVjLwiqvozAZU7ihCRhLvxe6BII6m3FZUegIcHF58i
-	L57tDzM6ZMZetUnqWeMKqxsBweWgOZoA87sSBiLrESB0MoqGsX9xiT82dyFSkeqBxFQUb3IHwLV
-	HkaQ7stbNsmutpZMZ9OfT0AiPtzvBlYbwc1cAAhmllp8e0A90TerZ4TXEp4zxZ+Lm
-X-Received: by 2002:a17:90a:e705:b0:3a7:f4d:b23d with SMTP id 98e67ed59e1d1-3b41c97ca8fmr29509733a91.52.1796009695245;
-        Sun, 29 Nov 2026 19:34:55 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4efb59622sm13182666a91.4.2026.11.29.19.34.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:34:54 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Robin van der Gracht <robin@protonic.nl>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	linux-can@vger.kernel.org
-Cc: kernel@pengutronix.de,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: Re: [PATCH net v2] can: j1939: reject an out-of-range data packet offset
-Date: Mon, 30 Nov 2026 09:04:49 +0530
-Message-Id: <20261130033449.2143866-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <awxMr_bAtgqEwbrf@pengutronix.de>
-References: <20261124181757.638280-1-piyus@iiitd.ac.in> <awxMr_bAtgqEwbrf@pengutronix.de>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=scXP8BDP
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=s24QVB7qXncpXg+DDKWDbZ3KNq0jw7OEU2tcfRFtblQ=;
+	b=scXP8BDPqlu/SpLg2RNbJjpiWlfX9FnbS1f1veAHkc5jm5N5GArOX9oVGshDJWWhte/iUQTEb
+	Gd2RADqxpcmWOSWkC+c+SFyuOKxsM15hXBE405Pdi2ABhYLXMHDaf+1so9n4ec1dAd9VgGZQ6mg
+	6ZAdpp5BdTRUD83HxPrx4Ms=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jd8lw2crJzRhsR;
+	Mon, 30 Nov 2026 11:34:52 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id D1D7740561;
+	Mon, 30 Nov 2026 11:35:13 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 11:35:12 +0800
+Message-ID: <a10363a6-a5a5-4ba6-b0f1-0ef641f83518@huawei.com>
+Date: Mon, 30 Nov 2026 11:35:12 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,74 +62,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] arm64: entry: sdei: save and restore PMR for
+ pseudo-NMI
+To: Ada Couprie Diaz <ada.coupriediaz@arm.com>,
+	<linux-arm-kernel@lists.infradead.org>
+CC: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>, Vladimir Murzin
+	<vladimir.murzin@arm.com>, James Morse <james.morse@arm.com>, Usama Arif
+	<usama.arif@linux.dev>, Marc Zyngier <maz@kernel.org>, Kiryl Shutsemau
+	<kas@kernel.org>, Breno Leitao <leitao@debian.org>, Doug Anderson
+	<dianders@chromium.org>, Linus Walleij <linusw@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>, Thomas Huth <thuth@redhat.com>, Dawei Li
+	<dawei.li@linux.dev>, mrigendrachaubey <mrigendra.chaubey@gmail.com>,
+	<kernel-team@meta.com>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261123171557.140944-1-ada.coupriediaz@arm.com>
+ <20261123171557.140944-3-ada.coupriediaz@arm.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261123171557.140944-3-ada.coupriediaz@arm.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Hi Oleksij,
 
-Thanks - splitting it that way is right, and 1/2 is your hunk, with only
-the netdev_warn() rewrapped to fit.
 
-  the series: https://lore.kernel.org/all/20261130033422.2143435-1-piyus@iiitd.ac.in/
-  1/2 the NULL check, the one for stable:
-    https://lore.kernel.org/all/20261130033422.2143435-2-piyus@iiitd.ac.in/
-  2/2 the DPO range check:
-    https://lore.kernel.org/all/20261130033422.2143435-3-piyus@iiitd.ac.in/
+在 2026/11/24 1:15, Ada Couprie Diaz 写道:
+> When using pseudo-NMIs, the PMR affects if IRQs are disabled
+> and is not updated by the CPU on exception entry/exit. It must be saved
+> and restored to/from pt_regs, as the DAIF bits are, so that
+> `regs_irqs_disabled()` can reliably work with pseudo-NMIs.
+> 
+> We do so in the regular entry path, and set it to a known value
+> reflecting that DAIF is masking all interrupts.
+> Do the same for SDEI, as it can interrupt the kernel at any point
+> and does not mandate firmware to touch PMR, but does mandate masking DAIF.
+> 
+> This makes `regs_irqs_disabled()` reliable in the SDEI handler with
+> pseudo-NMIs enabled, which is critical as the return path to the kernel
+> depends on if the interrupted task had IRQs disabled or not.
+> This also avoids returning to the interrupted task with a different PMR
+> and a possible DAIF/PMR mismatch, as expected by the rest of the kernel.
+> 
+> Fixes: 133d05186325 ("arm64: Make PMR part of task context")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
+> ---
+>  arch/arm64/kernel/entry-common.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+> 
+> diff --git a/arch/arm64/kernel/entry-common.c b/arch/arm64/kernel/entry-common.c
+> index cb122163a68d..91afd1a36ec6 100644
+> --- a/arch/arm64/kernel/entry-common.c
+> +++ b/arch/arm64/kernel/entry-common.c
+> @@ -1067,6 +1067,16 @@ __sdei_handler(struct pt_regs *regs, struct sdei_registered_event *arg)
+>  	else if (cpu_has_pan())
+>  		set_pstate_pan(0);
+>  
+> +	/*
+> +	 * Regular kernel entry saves and resets the PMR to align with DAIF,
+> +	 * but __sdei_asm_handler() does not ; do it now.
+> +	 */
+> +	if (system_uses_irq_prio_masking()) {
+> +		regs->pmr = read_sysreg_s(SYS_ICC_PMR_EL1);
+> +		write_sysreg_s(GIC_PRIO_IRQON | GIC_PRIO_PSR_I_SET,
+> +				SYS_ICC_PMR_EL1);
+> +	}
 
-I posted them as a series rather than as two independent patches because 2/2
-does not apply without 1/2 - sent separately, the second one fails to apply
-for you and for the bots. Stable still takes only 1/2, which carries the one
-Cc: stable. If you would rather have 1/2 on its own first and 2/2 after it
-lands, say so and I will resend that way.
+Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
 
-I checked the two things in your version that I could have got wrong by
-copying it, and both hold: EPROTO as a positive value is right, because
-socket.c assigns serr->ee.ee_errno = session->err and
-j1939_session_destroy() turns a non-zero err on a receive session into
-J1939_ERRQUEUE_RX_ABORT; and net_ratelimit() needs no new include in
-transport.c. No locking added around session->err, as you said.
+> +
+>  	/*
+>  	 * Nothing saved the interrupted context's exception registers on the
+>  	 * way in, and it may be in the middle of exception entry or return
+> @@ -1110,6 +1120,9 @@ __sdei_handler(struct pt_regs *regs, struct sdei_registered_event *arg)
+>  	write_sysreg(far, far_el1);
+>  	write_sysreg(vbar, vbar_el1);
+>  
+> +	if (system_uses_irq_prio_masking())
+> +		write_sysreg_s(regs->pmr, SYS_ICC_PMR_EL1);
+> +
+>  	return ret;
+>  }
+>  #endif /* CONFIG_ARM_SDE_INTERFACE */
 
-Testing, on net.git main 9437ee8b6cf6 with KASAN and kasan_multi_shot=1,
-one vcan pair, the same reproducer each time:
-
-  unpatched    BUG: KASAN: null-ptr-deref in j1939_sk_recv+0xd4/0x3c0, then
-               "Kernel panic - not syncing: Fatal exception in interrupt".
-               The deref is in softirq context, so the machine dies rather
-               than surviving the report - which is also why only one report
-               prints despite kasan_multi_shot.
-  1/2 only     0 KASAN reports, no panic, and the new warning four times,
-               once per round of the reproducer - so the path is still being
-               reached and is now handled rather than not triggered.
-  1/2 + 2/2    0 KASAN reports, no panic, and the offset is refused when it
-               arrives - "data packet offset 16777215 is not below the 1171
-               packet(s) of this session".  1/2's warning then never fires at
-               all, which is the layering you asked for: 2/2 stops the
-               NULL skb existing and 1/2 is the backstop.  The EOMA
-               guard below fired twice in that run, so it is not
-               speculative.
-
-You were right that the range check needs more in the session code. Two
-things 2/2 had to add:
-
- - an EOMA can still arrive for a session already waiting for its abort to
-   go out. Completing it then hands its data to the receiving sockets and
-   queues a second RX_ABORT, so j1939_xtp_rx_eoma_one() now leaves a
-   cancelled session to the abort path.
- - j1939_session_cancel() is a no-op once the state is WAITING_ABORT, so on
-   a second out-of-range DPO it would not restart the timeout the range
-   check had just cancelled. I deactivate the session instead, the way
-   j1939_xtp_rx_rts_session_active() does; otherwise it stays on the active
-   list with no timers and keeps its skb and netdev references.
-
-Recipients are now scripts/get_maintainer.pl for net/can/j1939/transport.c -
-linux-can and the CAN maintainers, no netdev. I also dropped
-stable@vger.kernel.org from the recipient list; the Cc: stable tag on 1/2 is
-what the stable rules ask for.
-
-> Several other people have sent fixes for the same crash.
-
-If one of those is further along, say so and we will drop ours rather than
-add noise.
-
-Thanks and regards,
-Piyus Kedia
-Kapil Vaswani
