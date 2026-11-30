@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036261;
-	b=un+OUzg4znFim4GTwbODnwYER3UWj3YT5pKJvOhMPrKOjjI44+yjU6tgSFabIkctV66m
-	 tchRRv7j6TJ/IJAuTr0SihaI5eb1PoOOOLTP9MzEBJIPRk5aDw9+kdyvwBK8Jg5rnUY48
-	 aVglPamqaarKAiEhfVKiDSfxzk/yFyi35URjGXkbpOYeUV+3iVRiCFw7Mnji+TqVbWZX+
-	 aJoGlfWLawH1uQjPcRsAm34yAOgEgVMLkpjBZ/a818/xQAXnDsNGEUaF8XIBwZGHDXLpm
-	 S8/7lEpD/sZP+M1j1i5nUJd6s03unWZUALn3t/X3wYcBZrDs2mL2nv68PGt3Pi3C7xQ==
+	t=1796036267;
+	b=uySv6pPNnnaAMRW53XvLidGDy0hjvKXd2uJmiw+Fff2y6KBfcPav1rtrD9i1VoXvVHZa
+	 5j3I6tnRFuFnsl5bpw7hVqs1JG6qtkVVILwQ68bnLPygHvagnP0HyAthZTSyNToG1YiKh
+	 8omhMJ5ByL3aT+lWu8pNJBulDI5rMQ9bw67W/SkV1TNuBgVV/gOQj3RMTdyZZQ+NyHkm8
+	 +d111r+QCSfB+oZGpyHTODNgTcxsf23nQ3/tnbHMwPlrvSuHxrjT1dVZnWYKprextYtt7
+	 sPiZvulWIgNq8NgoODlwJ0s0OQ+YfDUiEjj2iq4h5rZgN9pefdloY2ZrEAyGOO61oVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036261;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=z9nlXbsQq2hDItDSlly1dP7CTknra3LMvbUbCPn3GBY=;
-	b=YXXvG8D3uvh5+tthnVfC6eCmFgJLsPCKjUkuug5i/QRRp848gNKs5TpJXTLplyve6jwT
-	 JdBi8pnkuSONEhYwQqFJDpuLNpGQlQyUtoY5nAv+DuI2dx5OEvD1oXrnGJPsydpEspEb4
-	 xf54a1IdBoQII72up0BSTjsULYRzEr+Z4q+A6XIc0I5e+ngIPVC3W8Ksct4ZKks+gOjhs
-	 7GHvYSt8Lq7cFM/BMoHpkx6LvYNlvcEgbgaquBOFnvspxd31qAj80y/3/aPi9u4GlNuJF
-	 9gpEVvkIVhwLFCFSEYK0uynYRUhlvwpTumWzPwYhoN65UIhDNLPuWYfqi5t9QI3bFZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036267;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qSzA1I+G1w38RYiMpHbXj1otXNOlAtuFKdNmWNGupWc=;
+	b=vhtbG8OFSq4+i2hXNAHxNw4rb3l98OiuEUQJPs/w5bIy0yUjDajGe0r0DoboxC+dopGp
+	 DP51XUVIpkKuXTu4iOs50L43OaNKyvOnhKawgIMS3vkXd5ysBHl3BNiKLiWbkjXWBDsQH
+	 vVcHnYHU93dMZLY84P0efo3h5zU+mHwuNMJhklziqLbAP1fEMAGUZhlWlaPcUmpovzwVC
+	 79FShrH6ugVyoTOAvIQfFPHnirn5g5TWtMjVR2ZmRo6JDwK+mJ89d8Ng+QAG9PmqLKz7G
+	 VYAkX3LqoIJ8Fju6oP8FnMcqzO3Qf24iqSAeg75AafxMpxVEU+rk6No2sr5D7dGn4ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCIdMryS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcKsI9mB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5581606A31C;
-	Mon, 30 Nov 2026 10:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9916C606A331;
+	Mon, 30 Nov 2026 10:57:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCIdMryS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9FE1F0089A;
-	Mon, 30 Nov 2026 10:57:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcKsI9mB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2AB31F00A29;
+	Mon, 30 Nov 2026 10:57:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036261;
-	bh=z9nlXbsQq2hDItDSlly1dP7CTknra3LMvbUbCPn3GBY=;
-	h=From:Subject:Date:To:Cc;
-	b=SCIdMrySC2vAh2krYoK+F4MpwKYjmlMdVscCTacXFgKu90EgQk94/WG7kJNdorhen
-	 5V2vYQsk4SXTiMADYSdLXT9UGg/vrrCroebNC8ILlXAXRLbsCc9zE5VeBGZtevFBA4
-	 nfP+HsVsOL2DGFmuc0zW5lB8hyGFL3NJ52zbM/Nb6yMYits+5bKyHKnQN1A8hFx3Cr
-	 xGPnxbAY3PZdPUsd8x9fi6TybCQluXvlypZ+0/L5/89P+3l/EghBcqQZDZVgqaHIiC
-	 yWmEtwF4BYim9Y3ongiccXMMNuwoP2YIRvdu/cx8+73aMouPsw0kAYQnPzizYq7skp
-	 eWzeAfQi2Hb5A==
+	s=k20260515; t=1796036266;
+	bh=qSzA1I+G1w38RYiMpHbXj1otXNOlAtuFKdNmWNGupWc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=AcKsI9mBikpVaO3AlvKNKtYxHzcWG9Edd1DGPe/9Zw4nFW1ijpqPQ70/ANbO083bn
+	 uMtkKyJLGcceUbOrQ58DizttfnFos97U3ddhbMUJAnqHNOocTN12ZjLXbsr+nqlr1c
+	 aTFhwv/JnEsC3p08dHaaDEJ9a43pM9y9eC4k29q/zBe5jhQouD5xt4SY8qZsipnPra
+	 jpdCDW9IFvu+IcoztKX8ZcNHuAbtophw38gu/v70uZvg4hH+sU6eBe5pQcq66ewDux
+	 GrPy4mLrSVU9nexN2ybEyuyuCiT0eqi2c7pHahzNgbRnqdn1ozw4cgP9PYiS2ybkRB
+	 YN4x+LG0JvYgg==
 From: Joshua Crofts <crofts@kernel.org>
-Subject: [PATCH v4 0/2] PM: runtime: add new runtime metrics and summary
-Date: Mon, 30 Nov 2026 11:57:36 +0100
-Message-Id: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
+Date: Mon, 30 Nov 2026 11:57:38 +0100
+Subject: [PATCH v4 2/2] PM: runtime: add debugfs entry for
+ pm_runtime_summary
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,11 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKBWDWsC/33NQQ6CMBCF4auQrq1hWqjFlfcwLgodoFEKaYFIC
- He3sMJIXP4vmW9m4tEZ9OQazcThaLxpbYjkFJGiVrZCanRowmImACCmXUPdYHvTIPVD0yg3Uak
- 1yxRwyfOChMPOYWneG3p/hK6N71s3bT9GWNe/3Ag0psAwL5nkOr/I2xOdxde5dRVZvZHtDXFos
- GAorqVIk1yVsvwx+M5g/NDgwZCgMiGylCsJX8ayLB9AJ5tXPQEAAA==
-X-Change-ID: 20261110-pm-runtime-summary-8dd29a1383bc
+Message-Id: <20261130-pm-runtime-summary-v4-2-154a4c079ea7@kernel.org>
+References: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
+In-Reply-To: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
  Pavel Machek <pavel@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -68,103 +66,124 @@ To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
 Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
  linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=4394;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=3387;
  i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=FCYz4szPOD/ziHIMyfD7Kj0BrPY3pX6BUlfav6ropIA=;
- b=3umLv34uSJKytmMyT9JUJN6RqmsLZIt0tnyc15pkqfXo6n6135evL3Xt0HsZOeWaCLb9RmitZ
- a2KQ9mmcpglBChm6/m21Fo4RIuIoOY2+z0VZ/fXVb54SnkBudjk48FH
+ bh=T84dSMHu6qChOVgVNukZ2I3By8UNsT6vNc+zEF1Xw5E=;
+ b=YISc660vhK3EHV6cZM+nHV0aYRfU9hSD2kmMlHRkpzUb5kwG61B/ForzNveaVDCl3TCz/yTqa
+ /DLR6MO00WFDznqdNGPfmV7zgfZB9UckSidHX24GygT8SImZv/4f7Ny
 X-Developer-Key: i=crofts@kernel.org; a=ed25519;
  pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-Add a new set additional PM runtime metrics to improve power management
-debugging and reporting (these metrics may be useful to userspace utilities
-such as Powertop).
-
-MOTIVATION:
-The current implementation only measures the duration a device spends in
-suspended or active mode, which is very limiting. We can't find out how many
-times a device changed state or what its shortest suspend cycle was.
-
-This overview would be useful for detecting power "thrashing" and tuning
-autosuspend delays. Currently, sysfs only shows the total time a device spent
-in active and suspended mode; from an energy standpoint, a continuous 50
-second suspension is different from a device cycling 1000 times for 50ms each
-(these transitions can be pretty power-hungry). This could help userspace
-utilities like PowerTOP to more effectively determine what is causing an
-increased power consumption.
-
-NEW FEATURES:
-This series introduces the following new metrics:
-- resume_count : number of successful transitions to active
-- suspend_count: number of successful transitions to suspended
-- last_suspended_time: duration of the most recent sleep cycle (ns)
-- min_suspended_time / max_suspended_time: shortest and longest sleep
-  cycle durations to help detect power thrashing (ns)
-
-By reading the debugfs file /sys/kernel/debug/pm_runtime_summary, you get
-the following table describing the power stats of each device with
-runtime PM enabled:
-
-Device                           Status        Resumes Suspends   Active(ms)  Suspend(ms)   Last(ms)    Min(ms)    Max(ms)
---------------------------------------------------------------------------------------------------------------------------
-0000:00:02.0                     active              1        0        45688            0          0          0          0
-0000:00:1f.0                     active              1        0        45687            0          0          0          0
-0000:00:1f.2                     active              1        0        45686            0          0          0          0
-0000:00:1f.3                     suspended           1        1         1658        44028          0          0          0
-00:03:0                          active             15       14        19627        25899         42          5      14811
-00:03:0.0                        active             14       13        19626        25900         42          5      14811
-
-TESTING:
-Tested with an x86_64 defconfig kernel and QEMU.
-
-AI ASSISTANCE:
-Gemini was used to prepare this series.
+Add a debugfs entry for showing the runtime statistics for devices with
+PM runtime enabled.
 
 Signed-off-by: Joshua Crofts <crofts@kernel.org>
 ---
-Changes in v4:
-- Extract #ifdef CONFIG_DEBUG_FS guarded logic into new functions and
-  add their stubs if debugfs isn't enabled (Rafael)
-- Fix timestamp calculations as pointed out by Sashiko
-- Link to v3: https://patch.msgid.link/20261123-pm-runtime-summary-v3-0-81a966953a81@kernel.org
+ drivers/base/power/runtime.c | 86 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
-Changes in v3:
-- Guard new metrics with #ifdef CONFIG_DEBUG_FS to reduce overhead on
-  non-debugfs enabled systems (Rafael)
-- Fix runtime status transition fixes flagged by Sashiko
-- Link to v2: https://lore.kernel.org/r/20261116-pm-runtime-summary-v2-0-a3d8654baf8f@kernel.org
+diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
+index 5b010abede5d..ae475da01e03 100644
+--- a/drivers/base/power/runtime.c
++++ b/drivers/base/power/runtime.c
+@@ -12,6 +12,8 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/pm_wakeirq.h>
+ #include <linux/rculist.h>
++#include <linux/debugfs.h>
++#include <linux/seq_file.h>
+ #include <trace/events/rpm.h>
+ 
+ #include "../base.h"
+@@ -2205,3 +2207,87 @@ bool pm_runtime_need_not_resume(struct device *dev)
+ }
+ 
+ #endif /* CONFIG_PM_SLEEP */
++
++#if defined(CONFIG_DEBUG_FS) && defined(CONFIG_PM_SLEEP)
++static void rpm_summary_show_dev(struct device *dev, void *data)
++{
++	struct seq_file *s = data;
++	unsigned long flags;
++	u64 active_time, suspended_time;
++	u64 last_sleep, min_sleep, max_sleep;
++	u64 resumes, suspends;
++	const char *status_str;
++	bool enabled;
++
++	spin_lock_irqsave(&dev->power.lock, flags);
++
++	enabled = pm_runtime_enabled(dev);
++	if (!enabled && !dev->power.resume_count && !dev->power.suspend_count) {
++		spin_unlock_irqrestore(&dev->power.lock, flags);
++		return;
++	}
++
++	update_pm_runtime_accounting(dev);
++
++	switch (dev->power.runtime_status) {
++	case RPM_ACTIVE:
++		status_str = "active";
++		break;
++	case RPM_SUSPENDED:
++		status_str = "suspended";
++		break;
++	case RPM_SUSPENDING:
++		status_str = "suspending";
++		break;
++	case RPM_RESUMING:
++		status_str = "resuming";
++		break;
++	default:
++		status_str = "unknown";
++		break;
++	}
++
++	active_time = dev->power.active_time;
++	suspended_time = dev->power.suspended_time;
++	resumes = dev->power.resume_count;
++	suspends = dev->power.suspend_count;
++	last_sleep = dev->power.last_suspended_time;
++	min_sleep = dev->power.min_suspended_time;
++	max_sleep = dev->power.max_suspended_time;
++
++	spin_unlock_irqrestore(&dev->power.lock, flags);
++
++	do_div(active_time, NSEC_PER_MSEC);
++	do_div(suspended_time, NSEC_PER_MSEC);
++	do_div(last_sleep, NSEC_PER_MSEC);
++	do_div(min_sleep, NSEC_PER_MSEC);
++	do_div(max_sleep, NSEC_PER_MSEC);
++
++	seq_printf(s, "%-32s %-12s %8llu %8llu %12llu %12llu %10llu %10llu %10llu\n",
++		   dev_name(dev), enabled ? status_str : "disabled",
++		   resumes, suspends, active_time, suspended_time,
++		   last_sleep, min_sleep, max_sleep);
++}
++
++static int pm_runtime_summary_show(struct seq_file *s, void *unused)
++{
++	seq_printf(s, "%-32s %-12s %8s %8s %12s %12s %10s %10s %10s\n",
++		   "Device", "Status", "Resumes", "Suspends",
++		   "Active(ms)", "Suspend(ms)", "Last(ms)", "Min(ms)", "Max(ms)");
++	seq_puts(s, "--------------------------------------------------------------------------------------------------------------------------\n");
++
++	dpm_for_each_dev(s, rpm_summary_show_dev);
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(pm_runtime_summary);
++
++static int __init pm_runtime_debugfs_init(void)
++{
++	debugfs_create_file("pm_runtime_summary", 0444, NULL, NULL,
++			    &pm_runtime_summary_fops);
++
++	return 0;
++}
++late_initcall(pm_runtime_debugfs_init);
++#endif /* defined(CONFIG_DEBUG_FS) && defined(CONFIG_PM_SLEEP) */
 
-Changes in v2:
-- Drop sysfs patch as it would have a non-negligible impact on boot times and
-  the debugfs summary is enough (Samuel Wu)
-- Expand cover letter
-- Fix Sashiko findings - typo in commit message, race condition, duplicate
-  function call
-- Link to v1: https://lore.kernel.org/r/20261110-pm-runtime-summary-v1-0-12ebf283db78@kernel.org
-
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Pavel Machek <pavel@kernel.org>
-To: Len Brown <lenb@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Danilo Krummrich <dakr@kernel.org>
-To: Johan Hovold <johan@kernel.org>
-Cc: linux-pm@vger.kernel.org
-Cc: driver-core@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org
-
----
-Joshua Crofts (2):
-      PM: runtime: add additional suspend/resume metrics
-      PM: runtime: add debugfs entry for pm_runtime_summary
-
- drivers/base/power/runtime.c | 151 +++++++++++++++++++++++++++++++++++++++++++
- include/linux/pm.h           |  18 +++++-
- 2 files changed, 168 insertions(+), 1 deletion(-)
----
-base-commit: d40cb8a12ed25789f39404c5f7968a65e98d89c3
-change-id: 20261110-pm-runtime-summary-8dd29a1383bc
-
-Best regards,
---  
-Joshua Crofts <crofts@kernel.org>
+-- 
+2.47.3
 
