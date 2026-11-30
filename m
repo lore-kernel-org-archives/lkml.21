@@ -1,87 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055728;
-	b=Pfmp4AFdBY4/lBB1eqCJfmiDc1XXVJPhIq6N0RBOQRxIl3sPwfZqQ4yBcJdIYZDEivOT
-	 NgtjoIV8VtA8fxiemrm9FznrO62RNouBsRdWjxs27ohIgvrc1NkMx0TwulGf5lvWX+YEC
-	 oHMm2jbYiIdN5++6EIDI0h+XrDkKIga4+/ERSr2PMJYiE0BiWhEOkmql9X7OrZLZbR90S
-	 9a1mtjyQ9+U/RepuwTNv5ig26XsV+31JFpnSPs83AeqPEKMrRbm+aLoqWW2Zw+Y72cez+
-	 S2/AGCSkDB6Un6XFKedUCxdrar3II6kwYVF+umaL2v7WtQbCAZmFEyrqBilgJSJmtlg==
+	t=1796055799;
+	b=c0sY4WvYdOYhlitpXweRWnh6s3s5fQSNyOHM2UoSx0tUV40e6E8MTIIND/LpA7zhh+SN
+	 t83fnyC1ePILOnwDbGVRGkbtV0qpDMoKJupsXMs8P0Z1A7Qh2okU2MCnzI5TSpC8fzvrV
+	 NCPhap6KHxrwwnAI0QAimEmAT1ma+43DvtYN4GJ4qEd/jitq+ZbZbQ1HzPje0VSMnnhsV
+	 XXTMPApizKwNG+OOcGvBiOthqafNOuq6sg+jWINTBzq3X4ZhmW7k+B2y6OA8BckqZSmr6
+	 afHM8efqdauBhw1DTvn8s1CMWm2F2OX+kQf6lCIiRbE2KjTmdpfHfNAvmubxyMQ1m8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055728;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Originating-IP:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=x3yQhg+68gnVXAJ39y26xNJ4eZhoK8YFOqEs4dcEa2o=;
-	b=r3+GQiFKCX3RRxj80xynCp/GtMXwY4YmIm3pc9+kj0Yiv7UrcrFqxnd01T8fAduOK9gA
-	 fc9dQktmPhvWXaaeI3x4vMu/uM+9qcYhNpqLXZ7NFbpXyy77uFkIyQNyszSNevt/jTOD+
-	 l+iHV2ez2PdnAkiRmpNx+VVr7x23LIP+ufoB3Q5UzPqRW1mx8Tq71Yiz46YaT90cTP+U2
-	 HHmUmdHFbaw0d/hBGE3HAlKt8qHzU2Lanad2gqM8PK9WgVhNzY7HwpVX5o6a00kXX4pH5
-	 IgiubmkvID/en6hBb4NV49RfSJnIBFmpZa/K7TBlQBcQbiC0/rXHJh0leS7G1Tgo/Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055799;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=1PPwEhYxEzYd2A+kVzkit13Z4W/Fq1FjgWe00g4urvM=;
+	b=41/zZCVvpltmuo+ZVmysubr24pApCeKSrfmuOE9JUFALXBzJfAo39YqCI3w+LR4WFF0H
+	 2byCCSrGN95CRO+e+fKHLCNWB6+8i9ltZw8RmOUqsNZXb4jwObQLM56x4dPa9SmpYDhQU
+	 YMMuqVJT+GJ22MxPmO7cdI23JdtDRitxBEezt0WJ6BPo6ThH7BAhDQrVVfOX8ViCr73fv
+	 3a0d0PmdnPbGXK+aCuAdi0KctKrnK+fFSBsqowlHRK4gPfaaX+jbfOseBdP88oe9ZATWm
+	 BiG6lwFoS3v7ec8a452pUMOeOJ5Dp6Qe2drqcIiCFYqnTTTVatV+oVlxXr8mD1vmNOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WRPj1lQn;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Mo4WIusP;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECFA606A31C;
-	Mon, 30 Nov 2026 16:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BECFA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF07C606A684;
+	Mon, 30 Nov 2026 16:23:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF07C606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WRPj1lQn
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG1RT64130594;
-	Mon, 30 Nov 2026 08:21:51 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=x3yQhg+68gnVXAJ39y26xNJ4eZhoK8YFOqEs4
-	dcEa2o=; b=WRPj1lQnw7X4u8CS3AhNaK63A0K2gOhqlK8vXwZ2FRQp/I95WTat1
-	FqyRGZkqUU+f9uGMKaix78eBc41bCwvQ4Arz3JfLqmLnX8SowBPlRT5hUgKSbLC1
-	fGkskYovDyvUTPc5wMDNKkXS6NfMCIwK8wXekKiVutNfVJ4rgSbQdRrxy0QTQbLO
-	HA22Kqv5imFnNs8VNGdPilYHfvzN7NeVBXtrwspNSipERzsmuNbmcpGYNEBauRnr
-	ITLlYXF3POySkMdhayxEvUa9ZMG778iY3yrOEfVMgyQhNhw/8sDBEUfGNaQBMoF1
-	V5dE20aDo3nlAYxdhtNtt1HpPsMvTqEwg==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8hdnps08-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 30 Nov 2026 08:21:51 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Mon, 30 Nov
- 2026 16:21:50 +0000
-Date: Mon, 30 Nov 2026 08:21:49 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: Paolo Abeni <pabeni@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang <jasowangio@gmail.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Xuan Zhuo
-	<xuanzhuo@linux.alibaba.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Simon Horman
-	<horms@kernel.org>, <kvm@vger.kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] vsock: only deliver taps to namespaces that can
- reach the device
-Message-ID: <aw2inSmHEoVac0nx@devvm29614.prn0.facebook.com>
-References: <20261116-vsock-tap-net-v1-1-7e24f45adad3@meta.com>
- <awQJo8WE5Gn4nYHp@sgarzare-redhat>
- <12a2b44d-3d24-4b77-9dd5-24361d5fe910@redhat.com>
- <awQ5xzF8P0NJiCsv@sgarzare-redhat>
- <awRnZ9S+3B996VqJ@devvm29614.prn0.facebook.com>
- <awVNJ4gXA7ZxvZcb@sgarzare-redhat>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Mo4WIusP
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id F1334140AF5;
+	Mon, 30 Nov 2026 16:23:08 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id 9C7BD20027;
+	Mon, 30 Nov 2026 16:23:03 +0000 (UTC)
+Date: Mon, 30 Nov 2026 11:23:02 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, paulmck@kernel.org,
+ boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, oleg@redhat.com,
+ bestswngs@gmail.com, xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 02/17] sched/mmcid: Give no concurrency ID to user
+ workers
+Message-ID: <20261130112302.163361f9@gandalf.local.home>
+In-Reply-To: <87y0abqp5f.ffs@fw13>
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
+	<11039c504295ef6ee0eef55981993d8f5d1f40ce.1794932121.git.mathieu.desnoyers@efficios.com>
+	<87y0abqp5f.ffs@fw13>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,99 +70,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <awVNJ4gXA7ZxvZcb@sgarzare-redhat>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX96AZzt2Ryrtt
- UJV2QTaHrWrJYR4APyvvm+6a0opoPA3Xaj/avHZV/UWFfMndkFnjfS88J/8X3bn8Z6hugPrFjyD
- wCg7nAPB3KHF+xkSPUUulAWJhR6Mqro=
-X-Proofpoint-ORIG-GUID: vo6qV3yvIhYrcIvy7bEWZfJ5AznVInV8
-X-Proofpoint-GUID: vo6qV3yvIhYrcIvy7bEWZfJ5AznVInV8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX7LiZHp7H8MGz
- QlHMp+kCdJOjlAOvoNSraQPjuqNCamORLpmuvFo7nvroN8R8NUL9RLxfY/empGqPJ8zZLGGKzK6
- H16osjTojMEas1cADXl5LKuvLmoYAykodZrl6katgIda1SLE3MAEbfZfVGifVGbYd7icephR29/
- VpOzC042U/qFpuVToLLuQZ1L73y7YdGCScsxcb0Na9K/dUbrQXN3CDq5BmJ72+gHlB7iYtD3b2v
- 7t1FHmBX1vq6ztRU1WlacVo48UY7/WfoeNROjLMsqJxeonCXsheOmVzKjL+fQcObMJlIg7RJDEd
- riQQYZgziBimnOryubyDdzqqpfKusOcTf0D+1G+UJtefcDmydakOyOTYZWXScbPXKwIor6AynaG
- QtZDvBNjh6aGXJLXvPFTitqCWqiqElNJ59ux03VUgs1+0j+UXFLItNh78etU5hpV8z6ghM6/tom
- SeJDoTMDujCCtBvYnHg==
-X-Authority-Analysis: v=2.4 cv=PoQG/AM3 c=1 sm=1 tr=0 ts=6b0da29f cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=20KFwNOVAAAA:8
- a=Jax_4MWVcr7jocre7u4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 9C7BD20027
+X-Stat-Signature: rchr94h5iwy1br8yh5cnsxmhnffiszrc
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/f7X7Zj6Ghv4XR5L2UWHJCJb3vYy9CsqI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=1PPwEhYxEzYd2A+kVzkit13Z4W/Fq1FjgWe00g4urvM=; b=Mo4WIusP7+AtaW1p+itS56J+isaKykw0xwEoaEpJFL9+9uED07LhafvBhRKMKscjuFULFbih9phM+A0WM/m9EzJOhlkqLTbhF2MoT7hwM8VGBrXcXS8USnPwpx+eTeuxIJ53B3ODHpURby15lejs49QgRT4eKFfSqP3G4YvTWkg=
+X-HE-Tag: 1796055783-860768
+X-HE-Meta: U2FsdGVkX18bPD9DRvVasPu8franoTJOinUWNiPgv2QMA+Njv3AUpV6stbCQQRCcSDbwsPyai2XRjrLKOuRUiyhpH7MBP2aJ2s0KBfU6b1CVPPHm5aSiWy2kARStutsoDKg4WH4ELrfBEcwbyHLMw/hsnEexR/RbPivJC97dok+yOr3/zOWaBxMvvjGg0m98lYqg5sxipSjrtkI1b7a6EIMkFyIJ75qKxegZ4ToIpmh/uk3qsCdscflzEvF4F23SAYIzRgPUNCjqLgYwHdestjDCPVgnhMVRlzEg2XfGKZQ1WAAw83Enn1F/Mj2cqz1/sKC2mTUHkrBVN/QIQPafHL+SBdYgmqNQ
 
-On Tue, Nov 24, 2026 at 09:43:46AM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 23, 2026 at 08:18:47AM -0800, Bobby Eshleman wrote:
-> > On Mon, Nov 23, 2026 at 02:17:54PM +0100, Stefano Garzarella wrote:
-> > > On Mon, Nov 23, 2026 at 12:58:38PM +0100, Paolo Abeni wrote:
-> > > > On 11/23/26 10:43, Stefano Garzarella wrote:
-> > > > > On Mon, Nov 16, 2026 at 03:46:49PM -0800, Bobby Eshleman wrote:
-> > > > > > vsock_deliver_tap() clones every packet to every vsockmon device on the
-> > > > > > system. Creating one needs only CAP_NET_ADMIN in the owning user
-> > > > > > namespace, so an unprivileged user can capture the traffic of local mode
-> > > > > > namespaces.
-> > > > > >
-> > > > > > Pass the packet's netns to vsock_deliver_tap() and only deliver to
-> > > > > > devices that pass vsock_net_check_mode(), the same rule socket lookups
-> > > > > > use. vhost passes the vhost_vsock netns, loopback the sending socket's
-> > > > > > netns, and virtio-vsock NULL (global mode).
-> > > > >
-> > > > > For local namespaces I think we are fine, but what about global?
-> > > > >
-> > > > > Is it okay that a namespace with global can capture all the packets of other global namespaces?
-> > > > >
-> > > > > Asking because at this point the CAP_NET_ADMIN is useless, since an user on a global namespace, without CAP_NET_ADMIN, can just create a namespace to have CAP_NET_ADMIN and access all the traffic. Should we fix also that?
-> > > > My take is that the above question is quite orthogonal to the current patch
-> > > > and may impact old applications relying on the legacy behavior.
-> > > 
-> > > True, but I'm not sure that behavior was correct since the beginning.
-> > > E.g., what is the point of having CAP_NET_ADMIN requirement if an
-> > > unprivileged user can just crate a new namespace and get it?
-> > > 
-> > > Anyway, it's eventually pre-existing netns support in vsock, so it should be
-> > > fixed with a followup.
-> > > 
-> > > 
-> > > Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-> > > 
-> > > Thanks,
-> > > Stefano
-> > > 
-> > 
-> > Its a fair point and I agree we should take it up in a follow up. My
-> > current instinct is that CAP_NET_ADMIN probably shouldn't be enforced
-> > for some (all?) of these global-mode paths.
-> 
-> Why not?
+On Sun, 29 Nov 2026 22:54:52 +0100
+Thomas Gleixner <tglx@kernel.org> wrote:
 
-What I mean to say is we should probably only be doing those checks if
-it was required prior to all of the netns work to have cap net admin. I
-don't think we we were intending to change the permissions model for
-global namespaces... though without checking I'm not 100% confident yet
-which permissions a user would need to a) setup a vsock tap or b) read
-from it. I'll have to give it a deeper look.
+> > Fix this by not making a user worker a user of the CIDs. Kernel threads
+> > are already left out, as they have no mm.
+> >
+> > Fixes: af7f588d8f73 ("sched: Introduce per-memory-map concurrency ID")  
+> 
+> That's not a fix. That's an optimization and has zero impact on
+> correctness.
 
-> 
-> I should take a closer look at what’s going on with the NICs, what
-> permissions does someone intercepting traffic need to have?
-> 
-> Ideally, even though the addressing is global, maybe we should set it up so
-> that within a namespace, you can only observe traffic generated by that
-> namespace or its children.
-> 
-> But honestly, I don’t know how complicated that is. In fact, if you want
-> isolation, you have to enable “local,” and at that point, with this patch,
-> we’re all set.
-> 
-> Thanks,
-> Stefano
+I wonder if we should have a new tag called "Optimizes:" for those cases
+where a patch just makes something faster but not "more correct".
 
-Let's consider it. Worth giving this all a second look.
+I feel a lot of people add "Fixes" whenever they find a better
+implementation to do the same thing. This can be misleading, because the
+new implementation may actually introduce bugs.
 
-Best,
-Bobby
+Having a way to differentiate updates that actually fix the behavior from
+those that make things faster would be good to know. If you are interested
+in a more stable kernel, you just backport the Fixes tags. If you are
+interested in a particular part of the kernel working faster (or just want
+the fastest kernel where you may sacrifice stability), then you can
+backport all the "Optimizes" tags.
+
+Hmm.
+
+-- Steve
