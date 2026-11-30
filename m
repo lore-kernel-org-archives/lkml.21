@@ -1,113 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074499;
-	b=BjfdXW2bbun178Vd1+KzAUB++vahOhGghsLYcQMhh3oeGpzCEC8h0m6ze4HeDuMH6IK0
-	 JIG2KntNc2mYV3U/r7GHKPV4hlKaB7+bRi4fH0mSj7sRs50xPKZlRPx2aSJxu4g5X5xlY
-	 PWPh72Z/C+BPIqsY9A+QlGUoHqhXw14RyxCVG/O6jHh6MveDrHqW8II6HaC9e91u5ILbO
-	 HtgKzkzY8VzI30PXemd6CORWexE/JPZBigkdvnE1JJD9exxmgNKxDMTRtLPvcXFDCZ2Gb
-	 C93kWCaQH5kYV/zzqZjN7/jExSiwY1UgQUoJ+rG6FEPwWZtmikAORGRgIGImCArtN6Q==
+	t=1796074503;
+	b=18O5siwXjoTn2L/JVKiyU/9NUf2+HMWS+B0kZ6/ufOx7AtmZliJ7tNBnpB3vWFR46mAd
+	 ofVMB8M1AmnRoH4u0d2V1uWtLTTNaIycRqwRc+Vs3D8OCvT3gWnC73lAX0HWYHIaeLios
+	 ISz+2lzqcqgFXph3GkMhq/SiONYrOkK2v9tqW3/M8kgs5flDEGCF5Xp7XRsS1M9dgzgyC
+	 p/JLwselK/OEAFqL5MD+8cSf8HXX9Uwd/VStxUUuwrjgYgVKcsp3Xbb9v5TfjZGMD7tlH
+	 1NlnqUK7PlQn0yOgqihNIfU9ee1raQ1GNlBFkdWaOzfObhTNQ5h9Lw7ySROrH5ZNGaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074499;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=;
-	b=bhIGNvBhErAoEWkqPBymkW8sbcx1blhgLVL6rJY5IBX3qoX9ImOIZpQ6R6WdhQBxGDwU
-	 eBqxzdF7FEDRJq5ErzIdVdxZPcguP1eOBIaBaCp2ClSsLxNtapG+QL+DaUxV09VUeAVB7
-	 BUTZujpD53o1Qe4WKlHY61T89xvvXS8YIZRToMXVj7KUsM6Ukbi2DHkpkSeZlLUCpAunz
-	 MNFNKYCgN1e1wYlGITEYG150bhirTi42sqtXVazIMhX2O4erf+MEPHFmp5Wehwnd7tGnn
-	 jJ/S3lZbl8toXWHw4GxblUlXteI4bmqXRqZfMRMTiS/iQB6kRJ835oxuoecD+xG+GLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074503;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=JycEzyxQQVrk4aoDI0iib1OiqusWZxuJv9gzl245oik=;
+	b=HeSxaJCDMAmjTaeUjIcGxN8sbg4la+HYN3tllZa7C6s/+vpRXn5twGTPuq7Kgzm4UxI6
+	 +L8OZlAm5H+NMb0Xm9PUkaSz8Xp5OOMK+kup/u0wvnyyfpfoxSKn9u719M5xixSLp3Daz
+	 AGNiHpCuCYxgvN0sNkYuoh5WdldaTMQkV8QAcI6ZD07aD8FS1PmAT0E5lhoCHxdBcmK5m
+	 sC746jzI9bEpxklbzNN78cwSFpXcQmKC/Ja0CYXtQ6hiEsHt6vGueyfiBNlg/hMcemLSM
+	 61JKQa9/9C1fHQBMQ9o7YIhCAEsWopyQ6LwL5iIs6YYnBAA8H3oi8bxftsZK/T0a2rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RFdx952F;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IrrwCIgL;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D48606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46D48606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RFdx952F;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IrrwCIgL
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKwV7d3812116
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=; b=RFdx952Fd6+rB4VG
-	qBBouI1yAF2I8x1/3PJcIubCtTgNFfjuY4/xlcuuJmkhMRqGV6gnpl/XEB1sk3Aw
-	OYtYH66eYKwEANwFDJp7DjPXtJTcNkz3nCUNlBRjzMvc65UXJlH4ro8zBpeEQ6bB
-	FVMJJ0lByIeV/5oUWkcr4wW8wixm5JEK55HzDrFDUazlfgWCqhYzFuJYq9enT49a
-	nNJ8YZLBJ+FCEcL7NPRxdVy4YMjx4IlUlX2nJxuqFYREZKxtRosN1OqXSVT1SVqe
-	tb3AbaDwLs82cnzWe9d4Pa0J89euDUwOd/SGTE72BmE7gGbxcO/GYM8I8PYz9Bzx
-	0XvZ9Q==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbg3up-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:58 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so8289265eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:34:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796074498; x=1796679298; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=;
-        b=IrrwCIgL9gFQlcbMs7VwF2tu5tWs9gwshrC4C7LhRjMkTCr4+Vr/8U/0y8Lv5vSj5i
-         pYfQ+CYcVwoBZq/En2V0Ed7MQ3+qut4pieOUdL3hkzqZgXLxp2XMtVHJZXMU2RO8HB0i
-         aVjJv4B59xP8ni93zE7mEvGMvbMvxnh1lBHpr7upi22DA3fJAPKL9JUIailTSP5iF3JG
-         EDAGVi5DEJZq4K9unzpMuTgnKT5kdyP9x8i8EBHCLLOFwHvISFb25JLibFhBzUbWrSNN
-         NWv6leFkeNFJj7NlNtbWELZN7VXMLKhX7xbUDl6ueXNgJchfZ1DlzYPmYAaqKATJACRd
-         stSg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35863606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35863606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57eb946e261so1858372b6e.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:35:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074498; x=1796679298;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796074502; x=1796679302;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=krb7fmuUodjiJSG3ATYhY+MaKfXPOyJBny5/yJ1tdG4=;
-        b=ZWcqPhe/9HsQcRElILu3o+pv87cxfHNByZTQzhvHALy9FBC94SYGhpdJYBr8Z1bVKs
-         4aatHwKg4XC/2WX238fnm1codhzZ6MY8nOSAWZFZbb1IxFP+f6Sm0gFbLK7u8+98Qlvd
-         bXSjS9Zd0GPT5PxedBn6szEHaLEUvu+zfNR6VLnqk+bjM6hTlq7VXC7rCWVFDtU6zp9J
-         YIe+wMjPBiecMIDZD5KEeSKLdkM05oxD8umt7w6SKivBu8gJZCoWTiDU1jv2LxIvqCec
-         ZlfwYuCrfz0nGMaEHBszuTiU+lrYvZBmUD/ihTIS+Sbtvn/c5W93mhmNLIrxAlPMxsze
-         4HZA==
-X-Forwarded-Encrypted: i=1; AL+hErFJ3AS8GdrxkQzA8O+g/YECmNqisKT6LBtzu0+t3h2kE48cmCLWCFKis1WvgSNqmSKvdUHefjTdVEdKp10=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/spNisshCX09rPWiz0UqsrDoj0AA/Rfw2wbfkWmTUxIDXdAyU0
-	DXOqLVUoO+t81uGEbqS6xT+Ep2X5lni/M2tae/1SBcYYhgd3l42QJ+nbrSb0jkCOGUimaMgRqoT
-	G1+dDFuW52L0XtN7ZtLUWb3bqcFPL18PrCmr8C1E+F6s3lc/ihTr13reewqM4VipUfyM=
-X-Gm-Gg: AZFdTZfo+yn5URhFSp9dBkTrIGfLmdxSUYW6s8AjyDUda//HLWkHvsJwiC874ATEqrS
-	fn4x5z3RDPhJGGEVV4CoAfXJsjeAY4J3tD9AGhddxZfLDGXnueJwatcg7VdkcxxaIFz/pDiqQBT
-	C7koKmu85/eP939dt9W+akyXNv1X7uuCENuNhfP9271JVNSd4gDj2vh3FfjCJPU6mj3bNQL1YOC
-	wFPqV9ll93dQ67gvJTnCVUKOgZ8lLVUALFrGVZAHIEX/oeU1cqJKgtZ1yNEONWiO0ByxRAy2+Vq
-	yacX+Lt0JCDCKO8VYBZEF3tlBymHXHyb/W9GAgNXjynjS4wKK/mAq5Ed1ew/bMc0hxXVJpFqYrc
-	tV9YdGB50vr3Ev8qIFGgs5B0LAmGLNzgiACanEjE6s9GgCJl6VGN/NhHKHvMtntGvXJzQjwG8hU
-	zSnZUxQeIk6w==
-X-Received: by 2002:a05:7301:4d11:b0:386:c666:ec45 with SMTP id 5a478bee46e88-386c666eeb2mr17952676eec.12.1796074497863;
-        Mon, 30 Nov 2026 13:34:57 -0800 (PST)
-X-Received: by 2002:a05:7301:4d11:b0:386:c666:ec45 with SMTP id 5a478bee46e88-386c666eeb2mr17952663eec.12.1796074497381;
-        Mon, 30 Nov 2026 13:34:57 -0800 (PST)
-Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.34.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:34:56 -0800 (PST)
-From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 03:04:01 +0530
-Subject: [PATCH v8 6/9] ASoC: dt-bindings: qcom: Add Hawi LPASS macro
- codecs
+        bh=JycEzyxQQVrk4aoDI0iib1OiqusWZxuJv9gzl245oik=;
+        b=PKPBF2EunIZt70fTZdnhb2ltHCgWx8G0LvKPujSC/HkEie781HB4WoKH7SQy4xg4vy
+         HPP0TrDFbCksWuVZkFPsyPv9z4QteLYrSTBzevw5C/xYNpV0y95ya2jEDTy/F5hOVX85
+         bd1hb97DfV5Ua/T2/GMN5BlRK1d48/M69bY3w9yDs0GYQBIYXUNQnQmvtBgX6/0B0Wxf
+         ymS2+DNbuyfKcJdRWKzepFIt3ajhq7Efn51VK4GcVie15xg0kQFq722//mag/jffW7x8
+         /0WzJC43z1TJ5JmD7s3gcHT0fMfvXd51Rt7My/XeW/c1TftcQ0oOKmByeuiNenCCRRTM
+         e0Ew==
+X-Forwarded-Encrypted: i=1; AL+hErFMSww3Lg7fSZ8ouYa8PTtYb+T2JpYl2pRgrHtAY0zNLz1XBWvO7ZndjzrxskATS14hC1g875bFFFkVv5c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z955omkvQ60nsGnMHJ9/tF8huEoWqEch+1BX2djom9lV3wOu4i8
+	2PQb+/O7hO5F0KVXuzgtnJDqfJtDVQo4c62Uw26w1CCzP+ie/twdCjkIcA86E7uvnhzjzQzK+rc
+	u/kY4Bagw4LDzhicTG7oSRJpg8lehqftbux9BEViGEKkF37HYxlSqjoVLVZo=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,197 +58,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add_shikra_support-v8-6-5e56d0ad3810@oss.qualcomm.com>
-References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
-In-Reply-To: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=4456;
- i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
- h=from:subject:message-id; bh=Yb1guXo0ANkaEl0ZdR4vtuSrFrOJA6BMksXgtuJBYOg=;
- b=UdNfBzcj5cSAz9khilRj3fz4P9qh1e4M3EPHZbJg1KsOsM5QdHjYsjP8KiKKLwNu/rwEgBI00
- 3bGp3t5B4nQDYRrmEfHynTHv22BzKa02/rAbfQC5Iz87zMJuGTRKNM9
-X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
- pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
-X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0dec02 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=QKLxUzbeBypczxc0BNYA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX8WzWyxNdiXEv
- OGyzHSU041fvIEIQ1rVZqlI1U6W6tgGvsZiuuGSQGK8mAclXH0XE6aRf/cbDcGQSsmlX3Sctw5K
- k5eOcIKO4S/eJtsTOCf9II1NxVjawPw=
-X-Proofpoint-GUID: xYHwvlaNcBWLUdFpVys26dafLKNp1sqU
-X-Proofpoint-ORIG-GUID: xYHwvlaNcBWLUdFpVys26dafLKNp1sqU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX24oBDy/hqwP0
- l1VHtxUmpKfAZmvyPuMp6ivf4A1ysZPxAWU/e2Kxw5orReP0koIEfbtTD4J6PUsaJCbMtI4JHUU
- 0XbunKPGNusNbyow6bjA1vjyo1oGO0+rN9bmwGhcPDJvoy6fFi2O3JyB2llL7E99hbgwl7waDO5
- UmUPRlASuey6NRlVol4AjmG7I+MXWpGJgaA/eLIoXoGDzMP89HdX9dOZJhNt56MnDnL6NbAiQWf
- 7KAty+yoAL84uOTJclG9lTrZm1Mhb+0cWWsF9PSVW5OlQvT3zaL6QLcWN/hU5JqTf+E9PP8WVt9
- zcYxAHcSjrMGCkjhxrzTLwmfDSl9XcqPgR/Zp+hdQuzOTzAsNBEiEY/21e2if2wl7mQmhMgV9Rz
- OPzLduf+mSSjfI6CzAKdy927ktZUeIbnO3fyWQBwYnhj6gHTkhS0KEMkbJ4DJ+LwV9kTzM4dqBf
- +rDEHQ3hHdxNhzhP8mA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300086
+X-Received: by 2002:a05:6808:4fe3:b0:572:a102:ad54 with SMTP id
+ 5614622812f47-57a0bb79bdemr40599707b6e.40.1796074502329; Mon, 30 Nov 2026
+ 13:35:02 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:35:02 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0dec06.8ccee5ca.1045fd.031e.GAE@google.com>
+Subject: [syzbot] [jffs2?] kernel BUG in __jffs2_dbg_acct_sanity_check_nolock
+From: syzbot <syzbot+93e9646c481467ffdf33@syzkaller.appspotmail.com>
+To: dwmw2@infradead.org, linux-kernel@vger.kernel.org, 
+	linux-mtd@lists.infradead.org, richard@nod.at, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Hello,
 
-Document the RX, TX and VA macro codecs on the Qualcomm Hawi SoC as
-standalone compatibles rather than using the SM8550 fallback, as their
-clock inputs differ.
+syzbot found the following issue on:
 
-On Hawi, all three macros use an "lpr" vote instead of SM8550's
-"macro" vote. "lpr" is the consumer-side vote name for the
-LPASS_HW_LPR_VOTE and is distinct from the LPASS_HW_MACRO_VOTE used
-by SM8550. The LPR vote is shared by all LPASS macros on Hawi and
-Maili. LPR is the vote to put the LPASS block into sleep-disable
-before accessing the LPAIF registers
+HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=15eb98cd580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d101084bd46d029c
+dashboard link: https://syzkaller.appspot.com/bug?extid=93e9646c481467ffdf33
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
 
-The VA macro takes an additional "heartbeatpulse" clock sourced
-from the LPASS VA CSR rate generator.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/67ba0886e1c6/disk-4f069ab1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/32b7a2fbdce1/vmlinux-4f069ab1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/5c78c8a5f337/bzImage-4f069ab1.xz
+
+The issue was bisected by AI to:
+
+commit 7807ef7ba2a41c05f6197381f572dd38baa6c1ce
+Author: David Woodhouse <dwmw2@infradead.org>
+Date:   Sun May 21 02:45:27 2006 +0000
+
+    [JFFS2] Fix summary handling of unknown but compatible nodes.
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=53e8b2ef-21fa-41ad-819f-e75603353fed
+
+AI-generated root cause summary:
+In `jffs2_sum_process_sum_data()` (`fs/jffs2/summary.c`), when an eraseblock
+summary contains `REF_UNCHECKED` entries followed by an unsupported compatible
+node type (`default:` branch), the fallback-to-full-scan rollback restores
+`c->free_size` by `c->sector_size - jeb->free_size` and subtracts
+`jeb->wasted_size`, `jeb->used_size`, and `jeb->dirty_size` from the superblock
+counters, but forgets to subtract `jeb->unchecked_size` from `c->unchecked_size`
+or reset `jeb->unchecked_size = 0`. This leaves both `c->unchecked_size` and
+`jeb->unchecked_size` inflated by the previously scanned unchecked nodes
+(`0x0b60` bytes in this report, making the superblock sum `0x020b60 !=
+0x020000`). Because `jffs2_dbg_acct_paranoia_check_nolock()` is disabled when
+`CONFIG_JFFS2_FS_DEBUG=0`, scanning completes silently until
+`jffs2_build_xattr_subsystem()` later finds a corrupted xref node in another
+eraseblock and calls `jffs2_mark_node_obsolete()`, which invokes
+`__jffs2_dbg_acct_sanity_check_nolock()` (`fs/jffs2/debug.c:47`) and hits
+`BUG()`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=93e9646c481467ffdf33
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+93e9646c481467ffdf33@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 7807ef7ba2a4 ("[JFFS2] Fix summary handling of unknown but compatible nodes.")
+
+jffs2: error: (10291) verify_xattr_ref: node CRC failed at 0x014c90, read=0xf5b51bf7, calc=0xc505f375
+jffs2: error: (10291) __jffs2_dbg_acct_sanity_check_nolock: eeep, space accounting superblock info is screwed.
+jffs2: error: (10291) __jffs2_dbg_acct_sanity_check_nolock: free 0x003b9c + dirty 0x009000 + used 0x003828 + erasing 0x000000 + bad 0x000000 + wasted 0x00001c + unchecked 0x010780 != total 0x020000.
+------------[ cut here ]------------
+kernel BUG at fs/jffs2/debug.c:47!
+Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+CPU: 0 UID: 0 PID: 10291 Comm: syz.0.954 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:__jffs2_dbg_acct_sanity_check_nolock.cold+0x409/0x540 fs/jffs2/debug.c:47
+Code: 00 42 54 8c 8b 44 24 08 48 c7 c7 40 41 54 8c 50 8b 44 24 18 50 8b 44 24 38 50 8b 44 24 38 50 44 8b 4c 24 38 e8 1f ad f8 ff 90 <0f> 0b e8 b7 c1 5f 01 e9 1d fc ff ff 4c 89 e7 89 4c 24 20 e8 a6 c1
+RSP: 0018:ffffc900052df7f8 EFLAGS: 00010282
+RAX: 00000000000000c6 RBX: ffff888038134000 RCX: 0000000000000000
+RDX: 00000000000000c6 RSI: ffffffff81ec5519 RDI: fffff52000a5bef0
+RBP: ffff88803813416c R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000200 R11: 0000000000000001 R12: 0000000000009000
+R13: ffff88803560abc0 R14: ffff88803560a580 R15: 0000000000020000
+FS:  00007f906e8176c0(0000) GS:ffff88812245c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa593cade14 CR3: 00000000764eb000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ jffs2_mark_node_obsolete+0x37b/0x1330 fs/jffs2/nodemgmt.c:682
+ jffs2_build_xattr_subsystem.cold+0xcf/0x229 fs/jffs2/xattr.c:800
+ jffs2_build_filesystem fs/jffs2/build.c:214 [inline]
+ jffs2_do_mount_fs+0x16a8/0x22f0 fs/jffs2/build.c:416
+ jffs2_do_fill_super+0x3d4/0xa60 fs/jffs2/fs.c:574
+ jffs2_fill_super+0x283/0x370 fs/jffs2/super.c:290
+ mtd_get_sb+0x2f9/0x4d0 drivers/mtd/mtdsuper.c:59
+ mtd_get_sb_by_nr drivers/mtd/mtdsuper.c:90 [inline]
+ get_tree_mtd+0x6f9/0x8a0 drivers/mtd/mtdsuper.c:143
+ vfs_get_tree+0x92/0x320 fs/super.c:1881
+ fc_mount fs/namespace.c:1282 [inline]
+ do_new_mount_fc fs/namespace.c:3910 [inline]
+ do_new_mount fs/namespace.c:3986 [inline]
+ path_mount+0x7d0/0x2850 fs/namespace.c:4337
+ do_mount fs/namespace.c:4350 [inline]
+ __do_sys_mount fs/namespace.c:4563 [inline]
+ __se_sys_mount fs/namespace.c:4540 [inline]
+ __x64_sys_mount+0x293/0x310 fs/namespace.c:4540
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f906d9a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f906e817028 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+RAX: ffffffffffffffda RBX: 00007f906dc35fa0 RCX: 00007f906d9a9b59
+RDX: 0000200000000600 RSI: 00002000000005c0 RDI: 0000200000000580
+RBP: 00007f906da3a18b R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000800000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f906dc36038 R14: 00007f906dc35fa0 R15: 00007ffedc9d04a8
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:__jffs2_dbg_acct_sanity_check_nolock.cold+0x409/0x540 fs/jffs2/debug.c:47
+Code: 00 42 54 8c 8b 44 24 08 48 c7 c7 40 41 54 8c 50 8b 44 24 18 50 8b 44 24 38 50 8b 44 24 38 50 44 8b 4c 24 38 e8 1f ad f8 ff 90 <0f> 0b e8 b7 c1 5f 01 e9 1d fc ff ff 4c 89 e7 89 4c 24 20 e8 a6 c1
+RSP: 0018:ffffc900052df7f8 EFLAGS: 00010282
+RAX: 00000000000000c6 RBX: ffff888038134000 RCX: 0000000000000000
+RDX: 00000000000000c6 RSI: ffffffff81ec5519 RDI: fffff52000a5bef0
+RBP: ffff88803813416c R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000200 R11: 0000000000000001 R12: 0000000000009000
+R13: ffff88803560abc0 R14: ffff88803560a580 R15: 0000000000020000
+FS:  00007f906e8176c0(0000) GS:ffff88812245c000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa593cade14 CR3: 00000000764eb000 CR4: 00000000003526f0
+
+
 ---
- .../bindings/sound/qcom,lpass-rx-macro.yaml           | 19 +++++++++++++++++++
- .../bindings/sound/qcom,lpass-tx-macro.yaml           | 19 +++++++++++++++++++
- .../bindings/sound/qcom,lpass-va-macro.yaml           | 19 +++++++++++++++++++
- 3 files changed, 57 insertions(+)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-index 4dd3e4be8051..3cf1ddecc7e5 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml
-@@ -13,6 +13,7 @@ properties:
-   compatible:
-     oneOf:
-       - enum:
-+          - qcom,hawi-lpass-rx-macro
-           - qcom,sc7280-lpass-rx-macro
-           - qcom,shikra-lpass-rx-macro
-           - qcom,sm6115-lpass-rx-macro
-@@ -159,6 +160,24 @@ allOf:
-             - const: npl
-             - const: fsgen
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,hawi-lpass-rx-macro
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+          maxItems: 4
-+        clock-names:
-+          items:
-+            - const: mclk
-+            - const: lpr
-+            - const: dcodec
-+            - const: fsgen
-+
- unevaluatedProperties: false
- 
- examples:
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-index 6f5648a973cd..5198d3bfe110 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml
-@@ -13,6 +13,7 @@ properties:
-   compatible:
-     oneOf:
-       - enum:
-+          - qcom,hawi-lpass-tx-macro
-           - qcom,sc7280-lpass-tx-macro
-           - qcom,sm6115-lpass-tx-macro
-           - qcom,sm8250-lpass-tx-macro
-@@ -147,6 +148,24 @@ allOf:
-             - const: dcodec
-             - const: fsgen
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,hawi-lpass-tx-macro
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+          maxItems: 4
-+        clock-names:
-+          items:
-+            - const: mclk
-+            - const: lpr
-+            - const: dcodec
-+            - const: fsgen
-+
- unevaluatedProperties: false
- 
- examples:
-diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-index eeefe2171c57..c8392bf7c31f 100644
---- a/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,lpass-va-macro.yaml
-@@ -13,6 +13,7 @@ properties:
-   compatible:
-     oneOf:
-       - enum:
-+          - qcom,hawi-lpass-va-macro
-           - qcom,sc7280-lpass-va-macro
-           - qcom,shikra-lpass-va-macro
-           - qcom,sm6115-lpass-va-macro
-@@ -188,6 +189,24 @@ allOf:
-             - const: mclk
-             - const: npl
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,hawi-lpass-va-macro
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+          maxItems: 4
-+        clock-names:
-+          items:
-+            - const: mclk
-+            - const: lpr
-+            - const: dcodec
-+            - const: heartbeatpulse
-+
- unevaluatedProperties: false
- 
- examples:
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
--- 
-2.34.1
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
