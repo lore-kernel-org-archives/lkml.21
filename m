@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052359;
-	b=g2VlMIthoKlie4bSuCqWBZ6Ej3Fa0faPWIM8oibbYxfYRpGklHrGgk0TRJ4yOEAvzs86
-	 VxzqEqAx8f+zNjynv0eMooCjs3F8MOG8RAH7bj6+D0L2N32/JWOP+aAuEonIj08hMpCVz
-	 KIyHkSPlQWRit9CZII4DXdKy2bTJd09mLdRnhqYtc9cwv32MXXEzReY2yv+RdmRJQbuCz
-	 lDZcSvlJ/VPu6ycXvE6ekoEBrIWrLgR7IDVBOoFkDrUKST2f1AzkpK+8u1UMA+YMlvvbB
-	 a/CwkoltajE2P3SRgveZ8wS4FmswubbCnk7PZF4OnyekXiMdbYzQbhF3vTg/CbN4sZw==
+	t=1796052362;
+	b=E9ac96Fu7PRjgy2qIx/7r3IOoeDD7r50QXxMEcVtG9P0Y16VlC6A6q6zNjy3sdAlaDJH
+	 xom37wy0XagNhUIxlf6DlWIgUW+CSwNps4KjO3HtGi0XJIXjL5mjPW2DS7uB7A/aMSefW
+	 3AXQKtYoF/iIBA2LHnyS1U2MnRI/PfA97kL0AlzfRMIApqvHosSoeWuFENBLzsgh/I4mC
+	 o3IqkcqEMIQVIHJDlqS/pTj9q/9X+kJF7Q/ZP0YbdJPjglU6zin5MDb0ULjzn1Ldg9M4y
+	 UM41iKMdFAgvwQOYBLw5WrnAThDR6bofJoTjPb8Gt8l0WgBDOvMLNISxydk3VmHOErA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052359;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=d6w8CiJ0mk3BsaNeuCmoWgTzyYSmplJ/b6KODG6TB+U=;
-	b=Fney5aoqXpXDXW2aUDlmimaHsn0XGMWNHakqKjq7Xq9r+9mBitF+KbN0Pt+Ztyv3OMKT
-	 ZAuLIwsUNsPp2w+BU6bdw/F8ygqTSWzN0aqnhjQxDLn8XYC1dK8iCziP7XzK3nEABaMoj
-	 TVK+Havtvf6wSYywyZB06RXf2BiY9SRbA4u+SrGKcgonVVm56s1oYYLfCWNdpkSzjz14r
-	 tntgGbfj5mKJoGenwzc4SNuC7gz7to+ihMnPpicDlv1mqVzNLkPhaLabWJIES8WaLc2w1
-	 k6cH2X1tLMPeK72IlILl0FehrwD4YxA99PShwA770fkgy1kJfPwqIUkn+TENl8p4vYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052362;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rVF7PiKZ2j7PLuzbaxKez9WM5PqqgHnz2m76FNd1p5I=;
+	b=IjZiUpCAnd8tr9gbirkTHCm4NZuq9UAKMexjS78quD+j6u+v+R4PnUVpgYO6hIJJ98VQ
+	 l/eRc01tcdzX3x6Z0FlQ+Aqjz8UxV4OBrFOq4g+4OVlZNqNSZMl4Q/Ba1sM3XG8HKpFfp
+	 XWJVc/lZ4UhfczNWIMAVob3vpncFp1DqlgRiWRRt96DtVAeEJDL7bKRkEhpNWqqR4uddJ
+	 /Uik3/6puSAQu2c5kfXrCzfKX3B6/T/a5BghddLmsGVtTzxn1c/mVd3yjhJfkZpP/YkQv
+	 CTB90L6mgqhi3O8aSuzIqcG//dl3VmQNWm+B9Jh7IZTwE9HSQMY0hbG/U2YG1Z+E7eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFiz8Efy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2CD606A332
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB2CD606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-574ae6cc614so9103030b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:25:58 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052358; x=1796657158;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=d6w8CiJ0mk3BsaNeuCmoWgTzyYSmplJ/b6KODG6TB+U=;
-        b=ZkTAPEVPEV2pI2dyznnf9Q9J3qLAYzFwJUykZd0HIwAszXNtBjZijynovxEdHW6xIu
-         Ga/MAticiO5YFEhbAMmorL3S2foVkP3KtnbLjt5gv61J/JcXJ5LbWczZ6wDNUpDhPZZn
-         R/w0WN6CPcsKZx0zNfT2kYu7gpBPYamuBJC+ZBBbiKHkL7qLozsC4qzRlmk78cdEVtpZ
-         ztlzPDsyfsiuGdDKkUonJ5bk2Cnk7r8lF2fxKApxndKVpm/HYHkUa1VHIEadd8Wj5bt3
-         urH6v65HEiI4rcqFoqo7n2eNeqYU8ojaAXSx0Uzer+7Psz9ojLshGPNUAz6k6vRvRtdy
-         8M8Q==
-X-Forwarded-Encrypted: i=1; AL+hErHqQfSmJVRQOcelDF02nrJCVa/Vzgq+KyS1GAE3tjE83q4bZihTaMTek4WbFS9j/wJHFXBMDCL2NWbA9cQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+N8yUv2GoVKZrN7x5z004LnjdUibFKybAD6SPejOwWpWKaPs8N
-	Yi6A9D7a7t06nFKR/XJANI3ky9/qnNAWqQjf7L9u/RYHeZkO4TAgqn5Nxdzm25KNEv7NQoAFXEW
-	QVKh+rYkat0fiCmPj+q0fNtcV/gN7/91uOtaA+VGbnf2TsgHfoKiuqEAmPQk=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD371606A31C;
+	Mon, 30 Nov 2026 15:26:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFiz8Efy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97461F00A22;
+	Mon, 30 Nov 2026 15:26:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052362;
+	bh=rVF7PiKZ2j7PLuzbaxKez9WM5PqqgHnz2m76FNd1p5I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mFiz8EfyGbp0uIPpYHf5yR9rQJPSqlW3HD06cM6aHQe7v59BPlHQWoM6fzU/Xq8w3
+	 k92306rum2UDNKkTjtqA3hrYBPsWJU+QFRqvvUvSjT87/mMMg1u0/zKssE0wKtAwd2
+	 6IDmUfU+EFKbPR+qoE/iSqEqyeLjw5b0zt9pA7HPERfGEi2KNsSGEQmrenk9ryjPFg
+	 xiRAr66z1yY1G1h80QJfn0PpIoHn37zmct62IPbhMEf6alBeJ/ZTpo+kF82B9+a1AX
+	 sqHmEemKIe/+fWpibUxgvnhsOUb1J5d7kW+xloMgtcQjrsz00IiOXXaBpUDplMeH1b
+	 d0tiwGYQTwRHQ==
+Date: Mon, 30 Nov 2026 15:26:00 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 4/4] mm/slab: clear stale layout values in
+ calculate_sizes()
+Message-ID: <aw2UiK1TKQ4YTP4g@thinkstation>
+References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
+ <20261127-slab-ai-fixes-v1-4-cf13b6be6692@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,430 +60,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:179b:b0:495:ca1b:7865 with SMTP id
- 5614622812f47-5797bb9e23cmr27556406b6e.11.1796052357952; Mon, 30 Nov 2026
- 07:25:57 -0800 (PST)
-Date: Mon, 30 Nov 2026 07:25:57 -0800
-In-Reply-To: <20261125061523.1540234-1-irogers@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0d9585.3ba11d86.1c9c77.0011.GAE@google.com>
-Subject: [syzbot ci] Re: unwind: Minimal DWARF CFI unwinding for user and
- kernel space
-From: syzbot ci <syzbot+ci03d055af6dd4e81e@syzkaller.appspotmail.com>
-To: acme@kernel.org, alex@ghiti.fr, andrii@kernel.org, aou@eecs.berkeley.edu, 
-	ardb@kernel.org, ast@kernel.org, bp@alien8.de, bpf@vger.kernel.org, 
-	catalin.marinas@arm.com, daniel@iogearbox.net, dave.hansen@linux.intel.com, 
-	dylanbhatch@google.com, indu.bhagat@oracle.com, irogers@google.com, 
-	jpoimboe@kernel.org, jremus@linux.ibm.com, kvmarm@lists.linux.dev, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-efi@vger.kernel.org, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	linux-trace-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	mark.rutland@arm.com, maz@kernel.org, mhiramat@kernel.org, mingo@redhat.com, 
-	namhyung@kernel.org, nathan@kernel.org, nsc@kernel.org, ojeda@kernel.org, 
-	oupton@kernel.org, palmer@dabbelt.com, peterz@infradead.org, pjw@kernel.org, 
-	rostedt@goodmis.org, rust-for-linux@vger.kernel.org, shuah@kernel.org, 
-	tglx@kernel.org, will@kernel.org, wnliu@google.com, x86@kernel.org
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-slab-ai-fixes-v1-4-cf13b6be6692@kernel.org>
 
-syzbot ci has tested the following series
+On Fri, Nov 27, 2026 at 09:12:33PM +0100, Vlastimil Babka (SUSE) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> With O in slab_debug, SLUB can place the slabobj_ext of an object out
+> of bounds: in another object, or past the end of the slab.
+> 
+> If debug metadata raises the minimum order of a cache,
+> do_kmem_cache_create() drops the metadata flags and runs
+> calculate_sizes() again, which has to recompute the whole layout. But
+> calculate_sizes() only ever sets SLAB_OBJ_EXT_IN_OBJ and s->red_left_pad
+> when they apply and never resets, so the values of the first run stay,
+> and alloc_slab_obj_exts_early() uses both. For kmalloc-cg-4k with
+> slab_debug=FZPUO, 4K pages and no KASAN:
+> 
+>                               first run    second run
+>                               =========    ==========
+>     s->size                   12288        4096
+>     alignment padding         yes          none
+>     SLAB_OBJ_EXT_IN_OBJ       set          still set
+>     s->red_left_pad           4096         still 4096
+> 
+>     slabobj_ext of object i
+>         = slab + s->red_left_pad + s->inuse + i * s->size
+>         = object i + 2
+> 
+> The fix used here is to reset both values before the second run. The
+> s->offset is already reset that way.
+> 
+> [vbabka: consolidate the resets in the caller]
+> 
+> Fixes: a77d6d338685 ("mm/slab: place slabobj_ext metadata in unused space within s->size")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Co-developed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
 
-[v2] unwind: Minimal DWARF CFI unwinding for user and kernel space
-https://lore.kernel.org/all/20261125061523.1540234-1-irogers@google.com
-* [RFC PATCH v2 01/30] unwind: Add Minimal DWARF CFI bytecode interpreter
-* [RFC PATCH v2 02/30] unwind: Add KUnit tests for Minimal DWARF CFI interpreter
-* [RFC PATCH v2 03/30] unwind_user: Support Minimal DWARF CFI user-space unwinding
-* [RFC PATCH v2 04/30] x86: unwind_user: Support Minimal DWARF CFI user unwinding
-* [RFC PATCH v2 05/30] scripts: Add min_eh_frame build-time .eh_frame minifier
-* [RFC PATCH v2 06/30] kbuild: Wire up CONFIG_UNWINDER_DWARF_CFI_MINIFY object pass
-* [RFC PATCH v2 07/30] objtool/ibt: Ignore .eh_frame relocations during ENDBR validation
-* [RFC PATCH v2 08/30] vmlinux.lds.h: Allow architectures to emit custom RO_DATA sections
-* [RFC PATCH v2 09/30] efi/libstub: Disable unwind tables in x86 and RISC-V EFI stubs
-* [RFC PATCH v2 10/30] tracing: Skip internal ftrace frames under CONFIG_UNWINDER_DWARF_CFI
-* [RFC PATCH v2 11/30] x86: Add DWARF CFI annotations to entry, ftrace, frame, and rethook
-* [RFC PATCH v2 12/30] x86/unwind: Add Minimal DWARF CFI kernel unwinder
-* [RFC PATCH v2 13/30] lib/Kconfig.debug: Allow LATENCYTOP and fault-injection filter with DWARF CFI
-* [RFC PATCH v2 14/30] arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
-* [RFC PATCH v2 15/30] arm64: Add DWARF CFI annotations to entry, ftrace, EFI, BPF, and KASAN
-* [RFC PATCH v2 16/30] arm64/unwind: Add Minimal DWARF CFI kernel unwinder
-* [RFC PATCH v2 17/30] riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
-* [RFC PATCH v2 18/30] riscv: Add DWARF CFI annotations to entry, ftrace, rethook, and BPF JIT
-* [RFC PATCH v2 19/30] riscv/unwind: Add Minimal DWARF CFI kernel unwinder
-* [RFC PATCH v2 20/30] selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
-* [RFC PATCH v2 21/30] scripts: Add eh_frame_min.py .eh_frame coverage and size analyzer
-* [RFC PATCH v2 22/30] tools headers: Add linux/kmsan-checks.h copy from the kernel sources
-* [RFC PATCH v2 23/30] tools headers: Add linux/nospec.h copy from the kernel sources
-* [RFC PATCH v2 24/30] tools headers: Add linux/unwind_dwarf_cfi.h copy from the kernel sources
-* [RFC PATCH v2 25/30] tools include: Add linux/uaccess.h stub for userspace tools
-* [RFC PATCH v2 26/30] tools/unwind: Add standalone libLLVM Minimal DWARF CFI verifier
-* [RFC PATCH v2 27/30] tools/unwind: Add multi-arch symbolic instruction lifters for verify_cfi
-* [RFC PATCH v2 28/30] tools/unwind: Add CFG instruction abstract execution oracle to verify_cfi
-* [RFC PATCH v2 29/30] tools/unwind: Add x86-64 ORC cross-check oracle to verify_cfi
-* [RFC PATCH v2 30/30] MAINTAINERS: Add DWARF CFI stack unwinding entry
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-and found the following issue:
-BUG: using __this_cpu_read() in preemptible code in get_stack_info_noinstr
-
-Full report is available here:
-https://ci.syzbot.org/series/21f90faa-adfc-458d-898d-a34f6ecd4fbe
-
-***
-
-BUG: using __this_cpu_read() in preemptible code in get_stack_info_noinstr
-
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/67a74083-5801-4aec-a6a2-681c945a93bd/config
-
-check_preemption_disabled: 878 callbacks suppressed
-BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is get_stack_info_noinstr+0x45/0x130
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- get_stack_info_noinstr+0x45/0x130
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- save_stack+0x122/0x230
- __set_page_owner+0x8d/0x4c0
- post_alloc_hook+0x1f9/0x250
- prep_new_page+0x22/0xb0
- get_page_from_freelist+0x22a1/0x22e0
- __alloc_frozen_pages_noprof+0x211/0x450
- alloc_pages_mpol+0x21e/0x390
- alloc_pages_noprof+0xb1/0x2b0
- __pud_alloc+0x3a/0x460
- handle_mm_fault+0x203b/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is in_entry_stack+0x12/0x60
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- in_entry_stack+0x12/0x60
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- save_stack+0x122/0x230
- __set_page_owner+0x8d/0x4c0
- post_alloc_hook+0x1f9/0x250
- prep_new_page+0x22/0xb0
- get_page_from_freelist+0x22a1/0x22e0
- __alloc_frozen_pages_noprof+0x211/0x450
- alloc_pages_mpol+0x21e/0x390
- alloc_pages_noprof+0xb1/0x2b0
- __pud_alloc+0x3a/0x460
- handle_mm_fault+0x203b/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is get_stack_info_noinstr+0x45/0x130
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- get_stack_info_noinstr+0x45/0x130
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- save_stack+0x122/0x230
- __set_page_owner+0x8d/0x4c0
- post_alloc_hook+0x1f9/0x250
- prep_new_page+0x22/0xb0
- get_page_from_freelist+0x22a1/0x22e0
- __alloc_frozen_pages_noprof+0x211/0x450
- alloc_pages_mpol+0x21e/0x390
- alloc_pages_noprof+0xb1/0x2b0
- __pmd_alloc+0x3a/0x630
- handle_mm_fault+0xe8b/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is in_entry_stack+0x12/0x60
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- in_entry_stack+0x12/0x60
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- save_stack+0x122/0x230
- __set_page_owner+0x8d/0x4c0
- post_alloc_hook+0x1f9/0x250
- prep_new_page+0x22/0xb0
- get_page_from_freelist+0x22a1/0x22e0
- __alloc_frozen_pages_noprof+0x211/0x450
- alloc_pages_mpol+0x21e/0x390
- alloc_pages_noprof+0xb1/0x2b0
- __pmd_alloc+0x3a/0x630
- handle_mm_fault+0xe8b/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is get_stack_info_noinstr+0x45/0x130
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- get_stack_info_noinstr+0x45/0x130
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- kasan_save_track+0x3f/0x90
- __kasan_slab_alloc+0x6c/0x80
- kmem_cache_alloc_noprof+0x2b4/0x600
- __pmd_alloc+0xc1/0x630
- handle_mm_fault+0xe8b/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is in_entry_stack+0x12/0x60
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- in_entry_stack+0x12/0x60
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- kasan_save_track+0x3f/0x90
- __kasan_slab_alloc+0x6c/0x80
- kmem_cache_alloc_noprof+0x2b4/0x600
- __pmd_alloc+0xc1/0x630
- handle_mm_fault+0xe8b/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is get_stack_info_noinstr+0x45/0x130
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- get_stack_info_noinstr+0x45/0x130
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- kasan_save_track+0x3f/0x90
- __kasan_slab_alloc+0x6c/0x80
- kmem_cache_alloc_noprof+0x2b4/0x600
- __anon_vma_prepare+0xbe/0x4a0
- do_pte_missing+0x30a2/0x3570
- handle_mm_fault+0x1807/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is in_entry_stack+0x12/0x60
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- in_entry_stack+0x12/0x60
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- kasan_save_track+0x3f/0x90
- __kasan_slab_alloc+0x6c/0x80
- kmem_cache_alloc_noprof+0x2b4/0x600
- __anon_vma_prepare+0xbe/0x4a0
- do_pte_missing+0x30a2/0x3570
- handle_mm_fault+0x1807/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using __this_cpu_read() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is get_stack_info_noinstr+0x45/0x130
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- get_stack_info_noinstr+0x45/0x130
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- kasan_save_track+0x3f/0x90
- __kasan_slab_alloc+0x6c/0x80
- kmem_cache_alloc_noprof+0x2b4/0x600
- __anon_vma_prepare+0x109/0x4a0
- do_pte_missing+0x30a2/0x3570
- handle_mm_fault+0x1807/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-BUG: using smp_processor_id() in preemptible [00000000] code: dhcpcd-run-hook/5566
-caller is in_entry_stack+0x12/0x60
-CPU: 1 UID: 0 PID: 5566 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- check_preemption_disabled+0xcd/0xd0
- in_entry_stack+0x12/0x60
- get_stack_info+0x3a/0xf0
- deref_stack_reg+0x5b/0xc0
- unwind_next_frame+0x3ea/0x5a0
- arch_stack_walk+0x11b/0x150
- stack_trace_save+0xa9/0x100
- kasan_save_track+0x3f/0x90
- __kasan_slab_alloc+0x6c/0x80
- kmem_cache_alloc_noprof+0x2b4/0x600
- __anon_vma_prepare+0x109/0x4a0
- do_pte_missing+0x30a2/0x3570
- handle_mm_fault+0x1807/0x2f80
- do_user_addr_fault+0x7f6/0x1480
- exc_page_fault+0x6a/0xc0
- asm_exc_page_fault+0x2b/0x30
-RIP: 0010:rep_stos_alternative+0x40/0x80
-Code: c9 75 f6 e9 82 e0 04 00 48 89 07 48 83 c7 08 83 e9 08 74 ef 83 f9 08 73 ef eb de 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 <48> 89 07 48 89 47 08 48 89 47 10 48 89 47 18 48 89 47 20 48 89 47
-RSP: 0018:ffffc900040afa80 EFLAGS: 00010206
-RAX: 0000000000000000 RBX: 000055e35e899018 RCX: 0000000000000ff8
-RDX: 000000000851d6bd RSI: ffffffff8e937422 RDI: 000055e35e899008
-RBP: dffffc0000000000 R08: ffffffff8227b6bf R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed102e7a0b41 R12: 000055e35e899008
-R13: 0000000000000008 R14: 0000000000000ff8 R15: ffff8881bd4cb918
- </TASK>
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+-- 
+Cheers,
+Harry / Hyeonggon
