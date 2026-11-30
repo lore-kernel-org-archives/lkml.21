@@ -1,61 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.77.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043109;
-	b=E6etdIbapTTfg/YrJHxEI2hsKihxVdx/rBGg4XoXb5I5N2Xj74KVpGBZ5sTmMGivj4Nw
-	 wimfMgYpvxjLaL2UU2GbVHXh7BpAvdU9s2fcvlUSs41AoCHyFeiB5+wiC1AYlK0UeDWXZ
-	 GDOT4QjM+cnyOcEszd8fPiZskBj0BH5ZhHvnF+j3JIqOGXcpquKKmNwoD4/eP8Rvj7vRg
-	 6410ir0XJtmYkXLkuz+a8c1o+b6iSZMoPLzxYXIJBRxPozebWgTcpN8FaFdDeR+6pShDh
-	 YJMYirHPWlgFa19fOVPL9kF/t4DLsLKyqVoMk+svZmhkJv55L0EAePiDtwTczVArK1w==
+	t=1796043117;
+	b=vWScLgIOjY79ygnrQpz9BN1lRnkyvA/hO2t2vOq/W4OvKo2qjO+lvYHKuSFPbq0iHzKV
+	 O/9x9b2P52z5RyZ9rjSY94vdexHjyfiNQiv9nvYTiQuSLeau9I3QM18bBW5riwHCxIw8x
+	 73TS1AXfniYzFYMAAjRHD1EgMyEhE1Ebcc0qnTdVpuE3oBHMJDhXxdJHZxfagy+gWjUr0
+	 7EWLUmN0Ks3xrhXtkRA8YG6obhzvgASQp5PpVGW4hNkTsCfJx2fXrCxOtrX9bwpe4V0Ft
+	 h78Ux1traU/UOehjyxJMqfaDdOuR0qfJO1wjJ3FnboPqHmVSKNnRLJ7NJyEiuX8HAfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043109;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-Amp-Result:X-Amp-File-Uploaded:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=RQ2zwB+aj+uH7bhc73spA6Pa3mS8UjJOX06BJwtDsbk=;
-	b=5bb5jWrsHDBZE2LdriqnnEUbcBCgwua/EO0bFbTpugfJvY+tRkmk+067X/UQUwCPC2vn
-	 /DhVFiybrYkL/a6iuZ9kKy6uAtWJOXo9ICMOzvk0DMrOjKNMvAnY7c1d9vA+aXRhEg35t
-	 gWP8sw/I3ubspwVW0epeCn+Y4wmkj8pR9ZmrUi4zshdvrxATW1oot+hEWF77nI9SHloJQ
-	 9Q/CQH+zmmFtlGGdXnJSJQ5vVeunNNQ5Nfp4VizklJyGLq0HGQbByoqdbV1JvAeqqKemL
-	 aFF2AzLo1ACIQ/OJ0PLd8wgrP7Fz4/zrkS3KxSc7KFacDiYceQWd9PEIQPtth52jFqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043117;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=OzkCKS0Cqq+TKcDuiRSB6O1CWcf2A4uDrwFibbgQH14=;
+	b=H0snipsBnK4TAUXIH867mten6USQi9udxekTninLoO7vWR23ssOpwnARjkbwxtkwb381
+	 X3GNTCOFB0QIDdpZf9e1g3MvYAhlA1DnvazaVxw9Ca4VWoB+gXURBqm6bA4JKK+KFo3sr
+	 anXpn4JquUpaW1C2nr//CG9blZJji1keut6HKbN1fW2CnojScdhDLJzD8DYya1dlQXxYx
+	 inBQkBv+ZOVnbkwxs0WYxLbVctVQX125suUGxYFHN8kmX23Y6OU+lwZMTBMsAY708838M
+	 qtdxlFW67gNIwljquzIhZ7qdXrS6Nd6PnNy+HIDAyNCejpQoDPx5q/c3PqSfFrnRLFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mobileye.com;
-	spf=pass smtp.mailfrom=mobileye.com;
-	arc=none smtp.remote-ip=207.54.77.171
-Received: from esa4.hc555-34.eu.iphmx.com (esa4.hc555-34.eu.iphmx.com [207.54.77.171])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE05F606A32F;
-	Mon, 30 Nov 2026 12:51:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE05F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
-  t=1796043108; x=1827579108;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=YuUpOaIPqPoyHCsBvad2OpSgMWMdnfx6SiWMy34hEgA=;
-  b=Azlnx2eDQ/EgYCF0A3zvv++k/GtdMpgfOVUtp0xp2HdhUKXz8m1JtSF3
-   BTLFeEalHfuW6G8gu+xmC/g+WUAHFOue7Uxf3QLOLqOqPoxGIhjvQ1Wp8
-   Z/4Sa+GQzQufsUDaqsFV6JkhdwUdIvmfh45wWZBm9t4vHL4G9ZDRp7Nbp
-   rsKivdp10kEQHS83EfCa5qqfpJoD2yyZ5szg0c3uS4pWQNjVBdGMX6j5l
-   68RJIhZx5qgYC99JsxYoalVKMAAO8syLKs5fEiW/ygQLpI+1+Novaf/St
-   nzOXzguI35JBdQfpM6KuGx95EC/YYFvspuBD8jlBFC9T5LuD/1me3Cd0h
-   g==;
-X-CSE-ConnectionGUID: n75nbirkS6mcPF6Lr2/opg==
-X-CSE-MsgGUID: Gdg3q7X5Tr6g7j2mhB9H3A==
-X-Amp-Result: SKIPPED(no attachment in message)
-X-Amp-File-Uploaded: False
-Received: from unknown (HELO ces02_data.me-corp.lan) ([146.255.191.134])
-  by esa4.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:51:38 +0200
-X-CSE-ConnectionGUID: 7OJiireUShSOD/i6sUPZ7Q==
-X-CSE-MsgGUID: KwdGbyMQT2eAYPQfyGbxXQ==
-Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.2])
-  by ces02_data.me-corp.lan with SMTP; 30 Nov 2026 15:00:06 +0200
-Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Mon, 30 Nov 2026 14:51:36 +0200
-From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Date: Mon, 30 Nov 2026 14:51:13 +0200
-Subject: [PATCH 5/6] mips: dts: eyeq6h: Add FlexNoC interconnects
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1cnBMxE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05133606A33E;
+	Mon, 30 Nov 2026 12:51:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1cnBMxE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9B91F00936;
+	Mon, 30 Nov 2026 12:51:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796043116;
+	bh=OzkCKS0Cqq+TKcDuiRSB6O1CWcf2A4uDrwFibbgQH14=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=g1cnBMxEkyIt2HS9rnfJKOmVYKxgPyJBf6akLNhZlXtM5+AENxJHIc4XvJsBdac6a
+	 snjlolhT751bK27YS8C2CsD7d6d9ZbTUT8MQNd0hrBPbpt+tkAyUuzLtBznnQjZTnH
+	 ch8aP36iumhgVVGOplCrOXuhNKbUeASOfJMVX9qXJwD+4kSRra32D6F+2q4TLbxJCm
+	 D6KDQJjJgp0uCm1csaji0lh5oagPY6dbBi/xhVc/KvQlRwxVWOTGcnHBq7oGTk1etz
+	 835JjJmFfRobsiLDG/0QPHn/cY2zwAx5z0+Y/WDvSJtVeI/YKvyhYHrC3AAm0TOX7U
+	 c3gj9WeVKRImw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,65 +51,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-flexnoc-pmu-v1-5-76c1ecf6f188@mobileye.com>
-References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
-In-Reply-To: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
-To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-mips@vger.kernel.org, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-X-Mailer: b4 0.16.0
+Subject: Re: [PATCH v3 2/4] media: iris: Disable the system error work on
+ removal
+From: bod@kernel.org
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
+In-Reply-To: <20261119-iris-handle-unbind-v3-2-52d467a13907@oss.qualcomm.com>
+References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
+ <20261119-iris-handle-unbind-v3-2-52d467a13907@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:51:50 +0000
+Message-Id: <179604311084.1329975.2425990508110024419.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1495; i=bod@kernel.org;
+ h=from:subject:message-id; bh=P9kE9BDmRQiqiJkrWoKkX34w+zv7+iIIlZ0rcwkn2r4=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDXFnxDtfFnE2SyvWkOXhztLk+M+cOTGgiXk0q
+ 4hT14lxIoWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw1xZwAKCRAicTuzoY3I
+ OoCyD/0Zm4jEeyXtnfLCbOBxD6XxXc8XeRV/z3B6sJJ6WDrbK5Jf1wJgLN/P1Ja3fBCvYxtNow5
+ 6VAyyoey2k+LoCuOM/qeKPwJ5JBFSYFxQlxPIrXISCpd2C8Vh1LMCVr+gqyrADUF3RsyKmvCAzt
+ Qh99WRCEM75iEQ6ClTOMTUhiCWA+g2YxRoJKyOCYQBo6X7KVCO2uY+4d6L6ngx2jwtg9TlstUE6
+ o0fa6yypsJIT3imXBGR8zXIBSOkRgONGETlXFiZRx8wPCJv+tYFExtVhedqo8tq7QPP7ryo+PV2
+ TLmy0JKVUd8JCUsYCHngLygMuHiqxp2P/tQNcLRQxwdq5/2X1MIt1aHzlx9aICVVdZ+41COzeTZ
+ EtYMgjoCWLIzgyPrFNm4Um47B2v5iBbG2J1ZKVdjQhTZUM/FAi8luIfdnJFf5LGld6cpAHjkEZm
+ I0ktBrcf4+OfN+5y1YjULdKus0yRJA1vKoXr3gj6kflqHUmeZgrqSFzVV5YTtTKF42Ard+RZijD
+ 8uSj8RKl9V8UodPaXKOjYk6mUbmt7IpTNKU2W1qLwswmL7WAcyK8lDQ9Xg8hLFG4FidGkIAfPO/
+ eFNA8Q4NxPiGP+EWnupCUNjXz5b/IkeRmGF6kbMtsCq9EFBkzMBZHMp9GYxKENf695JWtr8VfGj
+ zYT0wzreuNdLn9g==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-Add FlexNoC interconnect nodes for the Mobileye EyeQ6H SoC so the perf
-PMU driver can discover packet probes. Set "label" on each node to give
-its PMUs predictable names (such as flexnoc_ccti_0 and
-flexnoc_interleaver_0)
+On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
+> iris_remove() calls cancel_delayed_work_sync() to stop the system error
+> work. This cancels a pending work and waits for a running one. It does
+> not stop the work from being queued again afterwards.
+> 
+> A system error interrupt can still arrive after that call. The
+> interrupt handler queues the work again. The work then runs after the
+> removal and uses resources that are already freed.
+> 
+> Use disable_delayed_work_sync() instead. Once it returns no new work
+> can be queued. The work cannot run again during or after the removal.
+> 
+> Fixes: 452480931648 ("media: iris: cancel sys error work on driver removal")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_probe.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+> index 343e44c6b9c4..6f02bb629867 100644
+> --- a/drivers/media/platform/qcom/iris/iris_probe.c
+> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
+> @@ -251,7 +251,7 @@ static void iris_remove(struct platform_device *pdev)
+>  	if (!core)
+>  		return;
+> 
 
-Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Wouldn't it make sense to devm_free_irq() here before disabling the
+work-queue so the interrupt handler can't run for the rest of this routine
+?
 ---
- arch/mips/boot/dts/mobileye/eyeq6h.dtsi | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/arch/mips/boot/dts/mobileye/eyeq6h.dtsi b/arch/mips/boot/dts/mobileye/eyeq6h.dtsi
-index 5ae939d25ea8..fe01612e4f9d 100644
---- a/arch/mips/boot/dts/mobileye/eyeq6h.dtsi
-+++ b/arch/mips/boot/dts/mobileye/eyeq6h.dtsi
-@@ -48,6 +48,12 @@ soc: soc {
- 		#size-cells = <2>;
- 		ranges;
- 
-+		noc_ncore_ccti: interconnect@d1d00000 {
-+			compatible = "mobileye,eyeq6h-flexnoc", "arteris,flexnoc";
-+			reg = <0 0xd1d00000 0 0x1000>;
-+			label = "flexnoc_ccti";
-+		};
-+
- 		olb_acc: system-controller@d2003000 {
- 			compatible = "mobileye,eyeq6h-acc-olb", "syscon";
- 			reg = <0x0 0xd2003000 0x0 0x1000>;
-@@ -57,6 +63,12 @@ olb_acc: system-controller@d2003000 {
- 			clock-names = "ref";
- 		};
- 
-+		noc_interleaver: interconnect@d2010000 {
-+			compatible = "mobileye,eyeq6h-flexnoc", "arteris,flexnoc";
-+			reg = <0 0xd2010000 0 0x1000>;
-+			label = "flexnoc_interleaver";
-+		};
-+
- 		olb_central: system-controller@d3100000 {
- 			compatible = "mobileye,eyeq6h-central-olb", "syscon";
- 			reg = <0x0 0xd3100000 0x0 0x1000>;
-
--- 
-2.43.0
+bod
 
