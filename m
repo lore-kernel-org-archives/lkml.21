@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027747;
-	b=QFEymnJTa95giwDtLh92Y/WKYQHj8xMZXo/m9m/mx8xzMczPcIvKhaHQukGdo1tbTbKx
-	 6ZJSx9+9Q+BpV+W0pWb9C3UHSLhKKBoeXq/QumqnZbg34hVJRZpmMeuPtmEnOIMcU3M/6
-	 Ivz/3nQ3izh73pz2UgZCMOB2b9GRhcp9wMN8qOgcwSYNtVcGVjIxMbMUaE4x9Dhvs4IoS
-	 URGuWaftqHAep0zklOTHELkpZEaz3DycuR+x3QegGv4GZ5heiygBVYZ7JgyiCZ2mPE6U2
-	 qFKmh2z2932si6NAGNbXwkDM77VYmWxWM7xb/cbpDXveMbxmLWk0PNjneWXVLQ+p99w==
+	t=1796027763;
+	b=bG4ZxkuuWeIwd7TOEEr1zRRHv3lePJLfqqgVc8jO1O8/J0RNyib1ujDI9iil7jTD274S
+	 cpTFZIHSycEmmSwrE8eCi4ToeDmmALPpC+NoyD0N26r7jt+rOwaLdjvtI8cv0KN7r79WY
+	 Od+dROWXcmbKbybLIUh9jASvxaIu39eCCVCfMAN7lWN3TrKS1MOS3+cfmwix1vHs3ohpC
+	 oX/stg1etTKLJit0StEa7PHU3fDaO2tfO0TEjqfMExVsi3DW3HmcaYcoM1kavrn5TpRTY
+	 5t9WquXuwn8yiWRHjSk73UQeVlnZJOLtLI4yf2+tdIea9TZOYJOtTQyHhSzgl+0U16w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027747;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ihFR+2yiGy4+VFu8DlVKPGx85a/RvgWrWHhuzjAqHiE=;
-	b=z0FO8GfTcBFtjZEKlfzSLj3i+3LvUYb/vRfvKwJXtgm9L69LCPdMQvxbvn6MI1FhPD76
-	 7dd4ed1DIRBa+TFlJIajRZfRFYm0GxL/QCbXraSMyL4CfwkKxWVofFf9Icok3Bz+RQXH4
-	 xtboOT2vqAeV0Aiqgq1M4B7NPuvJBPook/GeaR96MUuqukv2HswlSR2VH3gc1yAD/1RKP
-	 ZtCCa/xa0TP+xSv0l40XRVw/Cxxi7gSrg/j5FLPOqO/PbxVl2F4NP+IhlCzon5UN9Dp7n
-	 ApS1DBpuckrmCfM8hmLR1Zbf4QudvhXJioQughyhVSG+bND+0f7+1qzrBiesCPAYSQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027763;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Status:X-Anti-Virus-Server;
+	bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
+	b=LzCkUT9oFGSdldzyIiPbt0gZkE4OhDfP1UKjy7DnY/x4oSZq3nuMZGYW7br5wDOxInYd
+	 zg2uCZKGdYq08zwfahgzTDeZMOlDYTIoSAbbX5vIRZHab0Y0QJdiZA5VKUoO5xZLhxbbT
+	 0EUx6eX5MySD7aWE8yvpBLjQoMqcM/G4qpZ1SN/CJOEUiHtZR/5HUhtYvrO+Lm6Gsm6cS
+	 G5gLH8Y/vqiHLSicNrcTu5uVEikJ5/SekaAqmJOdE/QWuBaqNmzopfrKbrXtcs2OU3gUs
+	 Jo36uYRTBL+XQ8eof/G96LBClPRYWTQUCh8/5OCl9qHHD1rglD3fh7yHazp96HLLqJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.75
-Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pisnp.net;
+	spf=pass smtp.mailfrom=pisnp.net;
+	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=PyqJPP0z;
+	arc=none smtp.remote-ip=49.212.243.145
+Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C7B606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C7B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07651866|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0112176-0.0354486-0.953334;FP=13610541338250220968|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kDGZmYe_1796027734;
-Received: from localhost.localdomain(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kDGZmYe_1796027734 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 16:35:35 +0800
-From: Li kunyu <likunyu@open-hieco.net>
-To: mingo@redhat.com,
-	peterz@infradead.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com
-Cc: linux-kernel@vger.kernel.org,
-	Li kunyu <likunyu@open-hieco.net>
-Subject: [PATCH] sched/fair: Use atomic_long_sub() in clear_tg_load_avg()
-Date: Mon, 30 Nov 2026 16:34:59 +0800
-Message-ID: <20261130083500.5131-1-likunyu@open-hieco.net>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC6F606A320;
+	Mon, 30 Nov 2026 08:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC6F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=PyqJPP0z
+Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6AU8YoM6026340;
+	Mon, 30 Nov 2026 17:34:50 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+Received: from hirotakay.c.googlers.com.com (57.134.185.35.bc.googleusercontent.com [35.185.134.57])
+	(authenticated bits=0)
+	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6AU8YbfN026202
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+	Mon, 30 Nov 2026 17:34:49 +0900 (JST)
+	(envelope-from hiro@pisnp.net)
+DKIM-Signature: a=rsa-sha256; bh=Q9+bjDiuHNX3IcNYIt7ZESkiPTh36T3+ySKdplcSBLE=;
+        c=relaxed/relaxed; d=pisnp.net;
+        h=From:Message-ID:To:Subject:Date;
+        s=rs20260908; t=1796027690; v=1;
+        b=PyqJPP0zqwsOergsVkqEzlC8vae6iWPzHogSRQF/rARdehVuVS2PdWqJn3pzBC8n
+         LN6EKo17JxUPi6nqp4G4k+w3ax7so1cmQXsUYC/4JrABLLJQscGhPPBX2SdytS35
+         /73yplUChq0dEhcXVoN/nXb5v2vREhYNDy7ZUMYBuDS2cKEs738/DskNI2mmquH/
+         gbI5Slvq0U+GVRxZvxZ33ILh6SeNHaKKHPWDZiQnStMvHq/5tjNjF48/BVaKpAwH
+         G3Cub3d0FljpcLxQWY+A4g0IfC6jF38FNnSQDysax0g0dxGwcDmWvNOMSWxVPaee
+         JQz8ACCqzCYkEwI1ujQ6JA==
+From: Hirotaka Yamagata <hiro@pisnp.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
+        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+        Roman Gushchin <roman.gushchin@linux.dev>,
+        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
+        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
+        Minchan Kim <minchan@kernel.org>,
+        Alexandre Marciano Gimenez <raging@google.com>,
+        Tatsuyuki Ishi <ishitatsuyuki@google.com>
+Subject: [RFC PATCH v1 0/4] mm: port MADV_VOLATILE and MADV_NONVOLATILE to v7.3-rc1
+Date: Mon, 30 Nov 2026 17:34:03 +0900
+Message-ID: <20261130083407.2669584-1-hiro@pisnp.net>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,47 +82,108 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Virus-Status: clean
+X-Anti-Virus-Server: fsav415.rs.sakura.ne.jp
 
-clear_tg_load_avg() currently builds negative deltas with temporary
-variables dl and dr, then calls atomic_long_add() to subtract the
-cfs_rq's load and runnable contributions from the task group's shared
-load_avg and runnable_avg.
+This RFC series revives and modernizes the volatile ranges patchset
+originally proposed by John Stultz and Minchan Kim [1].
 
-Use atomic_long_sub() directly instead. This makes the subtraction
-explicit and drops the temporary variables.
+Volatile ranges allow userspace caches holding regenerable data (such as
+decoded image bitmaps or other private caches) to mark private anonymous
+memory as safe for the kernel to discard under memory pressure,
+bypassing swap. Such ranges are marked via madvise(MADV_VOLATILE).
+Before reusing the buffer, userspace calls madvise(MADV_NONVOLATILE),
+which unmarks the range and returns 1 if any pages in the range were
+purged while volatile (or 0 if all pages remained intact).
 
-Signed-off-by: Li kunyu <likunyu@open-hieco.net>
----
- kernel/sched/fair.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Unlike MADV_FREE, which silently zero-fills dropped pages on re-access,
+calling MADV_NONVOLATILE before reuse gives userspace deterministic
+notification of whether cached data was lost without having to touch
+every page.
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index da0d9e19c457..5338ae9b5565 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -5370,7 +5370,6 @@ static inline void update_tg_load_avg(struct cfs_rq *cfs_rq)
- 
- static inline void clear_tg_load_avg(struct cfs_rq *cfs_rq)
- {
--	long dl, dr;
- 	u64 now;
- 
- 	/*
-@@ -5380,10 +5379,8 @@ static inline void clear_tg_load_avg(struct cfs_rq *cfs_rq)
- 		return;
- 
- 	now = rq_clock(rq_of(cfs_rq));
--	dl = 0 - cfs_rq->tg_load_avg_contrib;
--	dr = 0 - cfs_rq->tg_runnable_avg_contrib;
--	atomic_long_add(dl, &cfs_rq->tg->load_avg);
--	atomic_long_add(dr, &cfs_rq->tg->runnable_avg);
-+	atomic_long_sub(cfs_rq->tg_load_avg_contrib, &cfs_rq->tg->load_avg);
-+	atomic_long_sub(cfs_rq->tg_runnable_avg_contrib, &cfs_rq->tg->runnable_avg);
- 	cfs_rq->tg_load_avg_contrib = 0;
- 	cfs_rq->tg_runnable_avg_contrib = 0;
- 	cfs_rq->last_update_tg_load_avg = now;
+If userspace instead accesses a purged page while the range is still
+volatile, the fault raises SIGBUS; after MADV_NONVOLATILE, the next
+access to it maps a zero page. Zero-filling on fault was considered,
+but this series chooses SIGBUS to catch missing MADV_NONVOLATILE calls
+and partially purged reads instead of silently seeing zeros, and to
+keep the optimistic read model from earlier series possible so readers
+can skip per-access MADV_NONVOLATILE/MADV_VOLATILE calls.
 
-base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
+Volatile pages share the regular anon LRU, so currently they are not
+purged when swap is disabled or full. Two alternatives were considered,
+but neither was satisfactory:
+- Keeping volatile pages on a separate LRU: changes eviction order and
+  creates balancing issues against page cache and swap.
+- Keeping a linked list of volatile pages only, in addition to the anon
+  LRU: allows scanning for volatile pages cheaply when swap is full, but
+  making pages volatile then requires scanning, which is expensive.
+
+As a future extension, finer-grained purge reporting could avoid
+regenerating an entire large buffer when only part of it was purged.
+Within madvise(2), up to 31 bits of a positive int return value could
+encode a coarse mask over N equal sub-ranges; configurable granularity
+or an arbitrary-length bitmap would instead call for a dedicated syscall
+taking an output bitmap pointer (similar to mincore(2)).
+
+Key changes from the earlier v14 series [1]:
+- Use PTE markers (PTE_MARKER_PURGED) instead of consuming a swap type.
+- Defer purging in shrink_folio_list() until after checking references
+  (immediately before folio_alloc_swap()), allowing frequently accessed
+  volatile pages to age normally via LRU/MGLRU.
+- Port VMA handling to Maple Tree and modern folio APIs.
+- Add a PGPURGE vmstat/memcg counter and a tracepoint.
+
+This series was evaluated with Chromium patched to back discardable
+memory with MADV_VOLATILE/MADV_NONVOLATILE, running the
+multiwindow-memory-stress benchmark from chromium/web-tests (30 tabs
+across 5 windows alongside 4 background Chromium instances in an 8 GiB
+VM with 8 GiB swap). Backing decoded image caches with volatile ranges
+reduced the software image decode count per run by 18.0% and total
+software image decode time per run by 24.9%
+(Renderer4.ImageDecodeTaskDurationUs.Software). Under slab_nomerge,
+VMA-related slab overhead (vm_area_struct, anon_vma_chain, anon_vma,
+maple_node) was +228 KiB mean (+1.55%, ~0.003% of ~7.2 GiB total
+Chromium PSS) and +76 KiB peak (+0.42%).
+
+[1] https://lore.kernel.org/lkml/1398806483-19122-1-git-send-email-john.stultz@linaro.org/
+    ("[PATCH 0/4] Volatile Ranges (v14 - madvise reborn edition!)")
+
+Hirotaka Yamagata (4):
+  mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA
+    handling
+  mm: add PTE_MARKER_PURGED and TTU_PURGE for purged volatile pages
+  mm/volatile: purge volatile anonymous folios during reclaim
+  mm/volatile: add PGPURGE vmstat counter and purge tracepoint
+
+ MAINTAINERS                            |   2 +
+ fs/proc/task_mmu.c                     |   1 +
+ include/linux/leafops.h                |  14 ++
+ include/linux/mm.h                     |  12 +
+ include/linux/mm_inline.h              |   5 +-
+ include/linux/mvolatile.h              |  48 ++++
+ include/linux/rmap.h                   |   1 +
+ include/linux/swapops.h                |  18 +-
+ include/linux/vm_event_item.h          |   1 +
+ include/trace/events/mmflags.h         |   7 +
+ include/trace/events/vmscan.h          |  24 ++
+ include/uapi/asm-generic/mman-common.h |   3 +
+ mm/Makefile                            |   2 +-
+ mm/khugepaged.c                        |  17 ++
+ mm/madvise.c                           |  29 +++
+ mm/memcontrol.c                        |   1 +
+ mm/memory.c                            |   5 +
+ mm/mprotect.c                          |   6 +-
+ mm/mseal.c                             |  20 ++
+ mm/mvolatile.c                         | 311 +++++++++++++++++++++++++
+ mm/rmap.c                              |  14 ++
+ mm/vmscan.c                            |  14 ++
+ mm/vmstat.c                            |   1 +
+ 23 files changed, 550 insertions(+), 6 deletions(-)
+ create mode 100644 include/linux/mvolatile.h
+ create mode 100644 mm/mvolatile.c
+
+
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
 -- 
-2.47.3
+2.56.0.611.g1030f0b940-goog
 
