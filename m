@@ -1,73 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030669;
-	b=JKfb8wJTOVTjdA/GVJ+Gta2+QX9elJ73DFqBJNedYaTbEeStBZY/HuQK26cotjVgHz3h
-	 tZg6YLOMgRfNhyPYDFmZmyJj5OW2HkZESIdoDN3zoODgqOZwtFGq1f403HCtz0+Clarbp
-	 tLu2FJYYxS+j6VRs+YfJYAHPeuqaIHTg09tVuzSeUgi5+V6v7QjcxiVs73/Hln5s4A4yY
-	 IRScQSltaq4Hwi7h9juTGCbhlnO0jnJN+lsqMYMC+igYqcGSfUrnNsCwmOf5EWZRS9peP
-	 t6HUvNBr64foiuuhVcAh/Rdl41HPZl4x2zLB0iZi90gvnGz+uSdgiUHHy/Ikwpw3fHQ==
+	t=1796030679;
+	b=AXW0r7dAYktzeFx8IsCKaVr4o5SXfYu+UWKKJM+2t7bne2qIDIEcgJCh9Fm9ExsKvUD7
+	 JsOL9o3S7uZ6TLJvx3OMBwytT1RqcTgP7CAMitEZGjeFofJXU9pTgb0N9J+aZfb4+ZHsD
+	 2oSIoBvm81Huel+r3shZhNq33gEOIW02nGB64oef/RXn/9qs2zENi2YLnYJ+gkshIy28X
+	 WwmfKQhWuFsmQ/YuyVwm6214QSlAxhj7HfIvKmbaR60UsGCvrezoSNlXGrlLvcmUS+e+H
+	 /cl8MWcX+IgHIdRc9SiAUrqf4r4dOg6rq2IRQwB1lzztH7aYonkq7dKusj68VMr9tNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030669;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CC6OG2JUGE9FfGT2ftbvkZwCgijXRvUsATlzGjAbHio=;
-	b=NS2wbBFFc2fwIvo2VtCgh4c5CWUIypTqRtjRE8DezxHjP1RvKgkU7QvEb7PCwtFTn7ZU
-	 ctRHZv3lwPICaSJuRnyjJurNPy9lEBfQQHDr6vW80zGA/T+r0osp6JKOfcJRcf11I0rGX
-	 pEa6SgPnSRhH5EERrIuKUugGePo3XbB2oWky3V89vhtZkxKuQz0EfIS5bkbBtJNdaKYZl
-	 BS9nAe/6Zgym44QniO2NzXfe26UKjhlbKkjzgspuxsSn4/F68t5KL4ayWdAK9g1COs2aV
-	 Md8mNEJnVje2vuX3vuS9Bz4YfOggSwfv8BiYRlgzemvldWKC3NrLOJwIZ33Qv7Nt/mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030679;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xjCSHAAkLKJaEB2Gg+8AZI8YU1vk1RDGQX60X0jFLKY=;
+	b=f7RN5WCblgsb43O7dfpegLdd7iVS6fJVhKYUv8uMLhY682aaSGvq387/m1Swh6Xm5/Aa
+	 4jI15RNaALNWM295BskztzkjijDm1ERIpmquFcMW9PINQWrITadZMoBgTtIV4yJoBEJpH
+	 EhWQFSllaPzMFy7CghIg9bNxdaeclLi7DDsgN+BnASColBhiDEsrxyJJMS1LvuV4jUk8p
+	 vL/2fqD5geAhrzQPmDW7lH67mrfghIJPeDQBGbKB+2H0ivTqPcfVXFYJvX1tgGiAgpLab
+	 lqPKZ7EC0nBveWjPIehJwLnaxEjKkMAIiGYYM4EFosU3Ohr4keIkDv3bnxVuDa9cSmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gH26lpJh;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947BB606A31C;
-	Mon, 30 Nov 2026 09:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947BB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39FBF606A320;
+	Mon, 30 Nov 2026 09:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FBF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gH26lpJh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796030666;
-	bh=QGiukGp7ThVyXf+A2yhpqHTSb37rpmp2nZ8+fv0q1wk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=gH26lpJh7Yb2c1md6yN0/vmXQy5tvlGAxS0lkbof59amI6GGkIRB02DVgByNx2Vut
-	 jDZ+oWD8KXGJ7O0oO1+ljt+cZyvAoblhZnA9TcMU4Ir01gjehRzLk3eVQhCEbMDKBU
-	 IwIU916u3qmVbHfqvDST2Yk8h6sowSYZ/CJ5kpJlev+i77b9S2gZcCGPmkxfipHfGK
-	 TQt6qaOQu477PH4m4DYVZwG+A1Y/GmFE3O0iBB+95vUX0WZ9/Rq+bkhOUbCryAHDvj
-	 CdJIj0KqPzbMxl4oXskMS+TITku1AqAP8tdk22Ks4yJuP+HTt1A6eGrHO/tN4JYS9P
-	 Wyg04jxxGLKUA==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D312F17E0883;
-	Mon, 30 Nov 2026 10:24:25 +0100 (CET)
-Date: Mon, 30 Nov 2026 10:24:18 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Cc: Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich
- <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, Christian
- =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Luben Tuikov <luben.tuikov@amd.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- kernel@collabora.com, stable@vger.kernel.org
-Subject: Re: [PATCH] drm/sched: Sanitise wqueue_start/wqueue_stop/is_stopped
- interleavings
-Message-ID: <20261130102418.68ed62fd@fedora1.home>
-In-Reply-To: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
-References: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5941916F2;
+	Mon, 30 Nov 2026 01:24:34 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B29483F7D8;
+	Mon, 30 Nov 2026 01:24:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796030677; bh=HCA4yE+LMsZ57xUyWdEZlfGUWpiZA6iNg+H1Y5tZilc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Qr2HI0A24+YJM0AH7TblJV4bFPhRhP+2YF9faODLXzhDXpYGfwmkG7Vm4YeW51HEX
+	 00nhHDXu2cp6eZm5dlNAdZbvNKiUgxFYn7JVqt4tpjiseAZqC5OPdc3CsVCnh2uVfW
+	 dXUc5mqxxO64NCfwR/x4ESGNtsassOD/YCZ/qNXc=
+Date: Mon, 30 Nov 2026 09:24:28 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Message-ID: <aw1AzFgKKoBU6X2u@e129823.arm.com>
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,238 +97,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 
-Hi Nicolas,
+Hi David,
 
-On Sat, 28 Nov 2026 09:27:07 +0100
-Nicolas Frattaroli <nicolas.frattaroli@collabora.com> wrote:
-
-> drm_sched_wqueue_stop() will WRITE_ONCE 1 to the sched's pause_submit
-> member. This member is checked (with READ_ONCE) in every
-> drm_sched_run_job_queue() and drm_sched_run_free_queue() invocation,
-> which is how the two work items drm_sched_wqueue_stop() cancels would
-> usually get re-armed.
+> On 11/2/26 12:21, Yeoreum Yun wrote:
+> > From: "David Hildenbrand (Arm)" <david@kernel.org>
+> > 
+> > The default helpers fallback to pud_offset(), passing a pointer to the
+> > stack value.
+> > 
+> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> > pointer to the stack value like the default handlers would.
+> > 
+> > With this patch, Drop the arm64 custom variant that did that. As it documents:
+> > 
+> > 	Note: reusing the original pointer means that it may be
+> > 	dereferenced the same (live) page-table entry multiple times.
+> > 	This is safe because it is still only loaded once in the
+> > 	context of each level and the CPU guarantees same-address
+> > 	read-after-read ordering.
+> > 
+> > Do not document this, as the double read will be removed in the next patch.
+> > 
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > ---
+> >  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
+> >  include/asm-generic/pgtable-nop4d.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopmd.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopud.h |  7 +++++++
+> >  4 files changed, 21 insertions(+), 23 deletions(-)
+> > 
+> > diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> > index 763c5a411d64e..b391f325670f8 100644
+> > --- a/arch/arm64/include/asm/pgtable.h
+> > +++ b/arch/arm64/include/asm/pgtable.h
+> > @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
+> >  #define p4d_clear_fixmap()
+> >  
+> >  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
+> > -
+> > -static inline
+> > -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
+> > -{
+> > -	/*
+> > -	 * With runtime folding of the pud, pud_offset_lockless() passes
+> > -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
+> > -	 * will offset the pointer assuming that it points into
+> > -	 * a page-table page. However, the fast GUP path passes us a
+> > -	 * pgd_t allocated on the stack and so we must use the original
+> > -	 * pointer in 'pgdp' to construct the p4d pointer instead of
+> > -	 * using the generic p4d_offset_lockless() implementation.
+> > -	 *
+> > -	 * Note: reusing the original pointer means that we may
+> > -	 * dereference the same (live) page-table entry multiple times.
+> > -	 * This is safe because it is still only loaded once in the
+> > -	 * context of each level and the CPU guarantees same-address
+> > -	 * read-after-read ordering.
+> > -	 */
+> > -	return p4d_offset(pgdp, addr);
+> > -}
+> > -#define p4d_offset_lockless p4d_offset_lockless_folded
+> > -
+> >  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
+> >  
+> >  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
+> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> > index c6a5a43899b50..019c3f074b771 100644
+> > --- a/include/asm-generic/pgtable-nop4d.h
+> > +++ b/include/asm-generic/pgtable-nop4d.h
+> > @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+> >  	return (p4d_t *)pgd;
+> >  }
+> >  
+> > +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+> > +		unsigned long address)
+> > +{
+> > +	return (p4d_t *)pgdp;
+> > +}
+> > +#define p4d_offset_lockless p4d_offset_lockless
+> > +
+> >  #define p4d_val(x)				(pgd_val((x).pgd))
+> >  #define __p4d(x)				((p4d_t) { __pgd(x) })
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> > index 4e5aaf253b6a5..1dd5b165234be 100644
+> > --- a/include/asm-generic/pgtable-nopmd.h
+> > +++ b/include/asm-generic/pgtable-nopmd.h
+> > @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+> >  }
+> >  #define pmd_offset pmd_offset
+> >  
+> > +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
+> > +		unsigned long address)
+> > +{
+> > +	return (pmd_t *)pudp;
+> > +}
+> > +#define pmd_offset_lockless pmd_offset_lockless
+> > +
+> >  #define pmd_val(x)				(pud_val((x).pud))
+> >  #define __pmd(x)				((pmd_t) { __pud(x) } )
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> > index 6c9bca78047c4..5a2b0a81ae197 100644
+> > --- a/include/asm-generic/pgtable-nopud.h
+> > +++ b/include/asm-generic/pgtable-nopud.h
+> > @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+> >  }
+> >  #define pud_offset pud_offset
+> >  
+> > +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
+> > +		unsigned long address)
+> > +{
+> > +	return (pud_t *)p4dp;
+> > +}
+> > +#define pud_offset_lockless pud_offset_lockless
+> > +
+> >  #define pud_val(x)				(p4d_val((x).p4d))
+> >  #define __pud(x)				((pud_t) { __p4d(x) })
+> >  
+> > 
 > 
-> However, this is of little consequence on SMP systems, where the effect
-> of WRITE_ONCE is not guaranteed to be ordered with READ_ONCE calls on
-> other CPUs. As a consequence, during drm_sched_fini(), a work item may
-> become re-armed after its call to drm_sched_wqueue_stop(), and run into
-> a sched->sched_rq that is now NULL, dereferencing a NULL pointer.
+> This commit seems to fix a real issue as reported by sashiko.
 > 
-> To fix this, add a pause_lock mutex which prevents queue starts and
-> stops from interleaving. This lock also guarantees that the wqueue
-> remains stopped during the drm_sched_fini() teardown.
+> @Levi, can you identify the correct Fixes: tag?
 > 
-> Additionally, use disable_work_sync during wqueue stopping to ensure
-> that no previously stopped work item can be re-queued during the process
-> of stopping the wqueue. work_tdr in drm_sched_fini() is also disabled
-> rather than cancelled, so that no stray work timeouts can trigger
-> anything of concern during teardown.
 > 
-> Finally, use the smp stores/loads to set and read the pause_submit
-> member, so that drm_sched_is_stopped() will observe the results of a
-> start or stop operation in a properly ordered fashion, so that drivers
-> which use this function don't need to worry about unexpected
-> interleavings.
-> 
-> The drm_sched_run_job_queue() and drm_sched_run_free_queue() functions
-> consequently no longer need the (racey) drm_sched_is_stopped() check, as
-> the work disabling achieves this in an atomic manner immune to TOCTOU
-> bugs.
-> 
-> Fixes: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> ---
-> We've been told of a NULL pointer deref stack trace in
-> drm_sched_run_job_work() on systems running panthor during teardown of a
-> GPU context. The affected customer reported that by disabling the work
-> items in drm_sched_fini(), rather than cancelling them through
-> drm_sched_wqueue_stop(), the crash would go away. The reason was that a
-> job could persist beyond the wqueue_stop, since they can be re-armed by
-> one of the other work items being processed on a different CPU.
-> 
-> Upon looking at the code I realised that drm_sched_wqueue_stop() was
-> actually broken in several subtle ways that go beyond just changing
-> which function of the workqueue APIs should be used.
-> 
-> While I was tempted to get rid of drm_sched_is_stopped(), several
-> drivers do use it. I think it's a potential TOCTOU footgun unless the
-> driver itself makes sure that no start/stop is issued between the check
-> and the code that is subsequently run to act on its result. But now it's
-> at least sequentially consistent as well.
-> ---
->  drivers/gpu/drm/scheduler/sched_main.c | 52 +++++++++++++++++++++++++++-------
->  include/drm/gpu_scheduler.h            |  1 +
->  2 files changed, 42 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-> index 99252674e266..4662f024ad88 100644
-> --- a/drivers/gpu/drm/scheduler/sched_main.c
-> +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> @@ -138,8 +138,7 @@ bool drm_sched_can_queue(struct drm_gpu_scheduler *sched,
->   */
->  static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
->  {
-> -	if (!drm_sched_is_stopped(sched))
-> -		queue_work(sched->submit_wq, &sched->work_run_job);
-> +	queue_work(sched->submit_wq, &sched->work_run_job);
->  }
->  
->  /**
-> @@ -148,8 +147,7 @@ static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
->   */
->  static void drm_sched_run_free_queue(struct drm_gpu_scheduler *sched)
->  {
-> -	if (!drm_sched_is_stopped(sched))
-> -		queue_work(sched->submit_wq, &sched->work_free_job);
-> +	queue_work(sched->submit_wq, &sched->work_free_job);
->  }
->  
->  /**
-> @@ -1153,6 +1151,7 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
->  	init_waitqueue_head(&sched->job_scheduled);
->  	INIT_LIST_HEAD(&sched->pending_list);
->  	spin_lock_init(&sched->job_list_lock);
-> +	mutex_init(&sched->pause_lock);
->  	atomic_set(&sched->credit_count, 0);
->  	INIT_DELAYED_WORK(&sched->work_tdr, drm_sched_job_timedout);
->  	INIT_WORK(&sched->work_run_job, drm_sched_run_job_work);
-> @@ -1190,6 +1189,20 @@ static void drm_sched_cancel_remaining_jobs(struct drm_gpu_scheduler *sched)
->  	}
->  }
->  
-> +static void drm_sched_wqueue_stop_locked(struct drm_gpu_scheduler *sched)
-> +{
-> +	lockdep_assert_held(&sched->pause_lock);
-> +
+> "On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
+> CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
+> pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
+> check into a no-op.
+> arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
+> CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
+> p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
+> pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
+> pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
+> evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
+> stack of gup_fast_pud_range() rather than the live page table entry.
+> CPU0                                  CPU1
+> gup_fast_pud_range()
+>   pudp = pud_offset_lockless(p4dp, p4d, addr)
+>     /* pudp = (pud_t *)&p4d */
+>   pud = pudp_get(pudp)
+>   gup_fast_pud_leaf(pud, pudp, ...)
+>                                       munmap() / mprotect()
+>                                         /* zaps or write-protects
+>                                            live PUD entry */
+>     folio = try_grab_folio_fast(...)
+>     pud_val(orig) != pud_val(pudp_get(pudp))
+>       /* reads stack p4d; always false */
+> When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
+> DAX PUD page) races with munmap(), mprotect(), COW fork() or
+> __split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
+> instead of the live entry and fails to detect that the PUD changed before
+> try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
+> or write to an unmapped or write-protected 1GB folio, causing memory or
+> data corruption."
 
-	/* Queue is already stopped, bail out so we don't mess up with
-	 * the disable_cnt on the work items.
-	 */
-	if (sched->pause_submit)
-		return;
+Thanks. I'll add with
 
-See below for more details as to why I think it'd be preferable to do
-that here.
+  Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
 
-> +	disable_work_sync(&sched->work_run_job);
-> +	disable_work_sync(&sched->work_free_job);
-> +
-> +	/*
-> +	 * Anything that observes pause_submit will also want to see the effects
-> +	 * of any of the previous memory operations.
-> +	 */
-> +	smp_store_release(&sched->pause_submit, true);
+where applied pXd_offset_lockless() with stack value in the generic implemenation.
 
-This feels clunky given the newly introduced lock is taken in the
-stop/start helpers. I get that drm_sched_is_stopped() is the reason you
-have to enforce ordering with smp_store_release(), but mixing a lock
-for write accesses and lockless mechanism for read accesses feels odd.
-
-> +}
-> +
->  /**
->   * drm_sched_fini - Destroy a gpu scheduler
->   *
-> @@ -1212,13 +1225,15 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
->  {
->  	int i;
->  
-> -	drm_sched_wqueue_stop(sched);
-> +	/* Guarantee queue is paused for the entirety of the teardown */
-> +	guard(mutex)(&sched->pause_lock);
-> +	drm_sched_wqueue_stop_locked(sched);
->  
->  	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
->  	wake_up_all(&sched->job_scheduled);
->  
->  	/* Confirm no work left behind accessing device structures */
-> -	cancel_delayed_work_sync(&sched->work_tdr);
-> +	disable_delayed_work_sync(&sched->work_tdr);
->  
->  	/* Avoid memory leaks if supported by the driver. */
->  	if (sched->ops->cancel_job)
-> @@ -1303,9 +1318,9 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
->   */
->  void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
->  {
-> -	WRITE_ONCE(sched->pause_submit, true);
-> -	cancel_work_sync(&sched->work_run_job);
-> -	cancel_work_sync(&sched->work_free_job);
-> +	guard(mutex)(&sched->pause_lock);
-> +
-> +	drm_sched_wqueue_stop_locked(sched);
->  }
->  EXPORT_SYMBOL(drm_sched_wqueue_stop);
->  
-> @@ -1320,9 +1335,19 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
->   */
->  void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
->  {
-> -	WRITE_ONCE(sched->pause_submit, false);
-> +	guard(mutex)(&sched->pause_lock);
-> +
-
-Similarly, I'd add:
-
-	if (!sched->pause_submit)
-		return;
-
-> +	enable_work(&sched->work_run_job);
-> +	enable_work(&sched->work_free_job);
-> +
->  	queue_work(sched->submit_wq, &sched->work_run_job);
->  	queue_work(sched->submit_wq, &sched->work_free_job);
-> +
-> +	/*
-> +	 * Anything that observes pause_submit will also want to see the effects
-> +	 * of any of the previous memory operations.
-> +	 */
-> +	smp_store_release(&sched->pause_submit, false);
->  }
->  EXPORT_SYMBOL(drm_sched_wqueue_start);
->  
-> @@ -1334,7 +1359,12 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
->   */
->  bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
->  {
-> -	return READ_ONCE(sched->pause_submit);
-> +	/*
-> +	 * Ensure drm_sched_wqueue_{stop,start}() && drm_sched_is_stopped()
-> +	 * gives a consistent view to any observer that ensures no concurrent
-> +	 * starting or stopping operation is ongoing.
-> +	 */
-> +	return smp_load_acquire(&sched->pause_submit);
-
-This is all super fragile IMHO, because it relies on the fact the state
-of the scheduler doesn't change between the moment this helper is called
-and the moment the caller decides to do something with the result.
-Acquiring the newly introduced pause_lock doesn't help unless we turn
-drm_sched_is_stopped() into drm_sched_is_stopped_locked() and force the
-caller to check the pause_submit state and do the associated action
-with the pause_lock held, but that's likely to cause nasty lock
-ordering issues because drivers probably have their own locking to
-enforce serialization of pause/unpause sequences of the component
-embedding the drm_gpu_scheduler being paused.
-
-My gut feeling is that we should find a way to kill
-drm_sched_is_stopped() altogether and try to find a replacement for all
-the current users. As things stand, all users in the core gpu scheduler
-code are gone. That leaves us with Xe and AMD. The
-drm_sched_is_stopped_locked() calls in AMD could go away if we move
-the is_stopped check in drm_sched_wqueue_{stop,start}_locked() and bail
-out when the queue is already stopped/started. Those in
-xe_gpu_scheduler.c can go away if we use the same disable_work_sync()
-mechanism for the work_process_msg work. This would leave the one in
-xe_guc_submit.c, which I'm sure how to addres. Christian, Marteen,
-what's your take on that?
-
->  }
->  EXPORT_SYMBOL(drm_sched_is_stopped);
-
-Regards,
-
-Boris
+-- 
+Sincerely,
+Yeoreum Yun
