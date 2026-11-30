@@ -1,72 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057378;
-	b=f4rXZOPpdp7Xrf34cULExOJQ7D89vyzJDd5JabjXwnfLTdyLy47NZHhy7VlcD7fbkH9H
-	 1EU78mJJ2DW/5upCHPxo8y9EcpzlG+8h8QnAUvLVSMfdJk1FHTwzHXRxG1Wx68nFaalFX
-	 nLWy+LKS4IcGCMgFE2xWjolF0ZrRYdEoozA+bgdSGfwKquZSNaxOpWXSCcqZngHH5/lbx
-	 N6dNoWtlo9qFqGMvi6JA/95EjVqXEtYtKYKOy6X//1tVLhpkhug5ah5Q+otF+eXMimib8
-	 kfzKWouMi6G6ZL91Qzw8e2xwYf45ec5JerjARvd5LoOKIEzncXX6K0Adu1DcA/8iDGg==
+	t=1796057389;
+	b=DI3wNdVTc0rGIXjXtwrzLOERCHoUhWmYRIr+Z42ykpLkV7V4kpPuPbqW9OuC4Ak+wXRY
+	 wkuPapHbdTWpQuTYrI4dIydf1z4FPTuAvMf/3khE9gfLA2KILf3SN1/PfmIrJp2qz7iiN
+	 RnhKGOagqawksyCZj89WpMuzO/AY3fSkkpiRLEbe01xy8xkTYFlY7OnRCRyI14vQulKTE
+	 O2njZCgIcHea548olVJijmsV5IpqRfSeWqjbhLIvZdZ+ZWjQIU3FOe9FRxC6vXiin6gJ4
+	 5K5Eb57ZOfrPR9SoEUo1i3JmiKTaPneNHdPWrDhxLGFiAEeeHCG8t8Pe3wa2tnnupDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=5uHPzLUg/fPvxtGICtW4IDm/eeFz0McI4aMZ/pdyjOw=;
-	b=M/bSd7owUpzfcjmynasvj3DKeAKSnsHjczTOWLZy5xAfLyjiMjsTf2Xm6shgg4Rvo2zh
-	 uXtLoR/JfoPU/N1qdmZnHPBM37J/liI33PwqHDeCIpHNgo1qEm21NvDNwZzXCQFdZUWKJ
-	 iTzB8AYeIo8KSCVpcSXOyR0mgaonUQgjRRBRp/yFGRYt4orBCX5kHYjfiRgz7RIt4QVsP
-	 hz9JpUvuq0YXqxq/bw8ust/ughMxdSY04KNbfEKWpvn8Z4sphYkIgY4A5GcV/iYW/Yr9N
-	 nKdqPlRFIbgb3EdT9uj3wj89ijt4KQ1W+T6gf5S8M50pITJEYOc3iXPf/2C/gsajR8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057389;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=;
+	b=01KXrgEDTkBA9/iuUAFp5d9I37tXHJ3qPLovhj9yfhdkdBSWC+MztFeT7fdleo8QzngN
+	 MwtPTIjiAoVTg5gMsHRP/vcqzbrA6jjbntzgP0lt5XwYSj5kHyywUPUyHKyo/LldSYScC
+	 8WawKcFH0VEFOjmYQFMX8J+2CN1owe+5x8GTPnebh0+l3tGRpqqpaudVSuQwZPEjlRzsh
+	 Vvh4Bsp8/9UBzAXqESQb9khuk+8tOyq7liiFN1X8Mh/I1VRcck2djM0wy9LhX2HeTdSvj
+	 flDzzNAYrpYwJ38mtAjL6Aoqyf8NJDtIgVeGK2Hla+DHRw4ctScqIOhf2HJdu4GG7GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="AHLiT9b/";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13B6A606A320;
-	Mon, 30 Nov 2026 16:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B6A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337DB606A325;
+	Mon, 30 Nov 2026 16:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337DB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AHLiT9b/
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 82F1D1575;
-	Mon, 30 Nov 2026 08:49:34 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D0CF73F632;
-	Mon, 30 Nov 2026 08:49:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796057377; bh=0dvtg0IWRe5DzM53vZlBCRgx2JXs8KIggXkla52Pdhk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AHLiT9b/PMzSSzzXqgJkKu1TKcDmNiDACdFUyes+hlL1DQ26H92j2t83cTFugUZ5R
-	 r5ik294tcnJ54buErKItOiQPvBb5835bBDtY0sazKQC6txBG5u/14TvpUEAbMgzjky
-	 ZjBHuHUVBEjaQZc/9FzkhUM/aUo9gqm4ayyS+Vmw=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Peter Maydell <peter.maydell@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v22 03/16] KVM: arm64: Manage GCS access and registers for guests
-Date: Mon, 30 Nov 2026 16:49:24 +0000
-Message-ID: <aw2pE1a1aIPOD4RY@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130-arm64-gcs-v22-3-80454edf47ea@kernel.org>
-References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org> <20261130-arm64-gcs-v22-3-80454edf47ea@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E8B6DC0B51;
+	Mon, 30 Nov 2026 16:49:40 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id EE1B98000E;
+	Mon, 30 Nov 2026 16:49:38 +0000 (UTC)
+Date: Mon, 30 Nov 2026 11:49:37 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Wenwu Hou <hwenwur@gmail.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>, mhiramat@kernel.org,
+ mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/hwlat: Bind the sampler kthread instead of
+ setting its affinity
+Message-ID: <20261130114937.3e19c325@gandalf.local.home>
+In-Reply-To: <awzbcmIfEDN9843p@gmail.com>
+References: <20261125084600.2306377-1-hwenwur@gmail.com>
+	<awbklFE66PIMKFop@localhost.localdomain>
+	<20261125103822.2129a7ec@gandalf.local.home>
+	<awcLwio_qyE3d1bL@localhost.localdomain>
+	<awf4-hjPFkBxPUev@gmail.com>
+	<20261127110037.6ab35dae@gandalf.local.home>
+	<awzbcmIfEDN9843p@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,30 +67,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: tetmsu6fp8bkpi7bc99q13j6h3nmj51s
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: EE1B98000E
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+lPMonyAJenk1RPbEDk8d+217+OaUnqWI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=; b=Wn65deuTjnHI3/DUa3Q/spN/rE3D/fBpdg/Jk3bJc1R1gKaRdZ5jth/pIGZ/hFKs9Hai52jII2S3/iOMiYTxO30B1hhEvNaJX72g8R5+GPUel4cYTUkKlXyt7v6ZY57NL4JccoisbQQEMiJK4lBg083rwK7vw6JC3eqLBUMKjgI=
+X-HE-Tag: 1796057378-572896
+X-HE-Meta: U2FsdGVkX1+jmhicKPGaorgR1ik+A0+6rFwQj6cIWrhmIDu46EOo3BsKUENj0bAP2JlEEMbIhNbx5yY6cksI5fsFR4wdzOtDIZt5u0XMf7KEI/jb746Wa4AZmM1bilOvQAuVYevNb1r0kbTCEmgjX8OxVhHJjE2N9lT3N5TaUfG3zwU8f945a+QV3fUnjtxalHtvRCxXHYZ3vZXebclChVPTi6te343w/F4lsmc0rrwDu8SGJ2pGF58DlbVyNDQt/UJ1TZSi7MKHvwucqZoEMYZaFs8QR6USHO+w+4jQFUyqeHh/6EyX1KeKrhQ2nTlXMoyzkaGuKgqLpaXxVLtYsRynLKOFxTIo
 
-On Mon, Nov 30, 2026 at 04:35:44PM +0000, Mark Brown wrote:
-> GCS introduces a number of system registers, on systems with GCS we need
-> to context switch them and expose them to VMMs to allow guests to use
-> GCS, including forwarding of traps for the EL2 registers with nested
-> guests.
+On Mon, 30 Nov 2026 10:12:02 +0800
+Wenwu Hou <hwenwur@gmail.com> wrote:
+
+> On Fri, Nov 27, 2026 at 11:00:37AM -0500, Steven Rostedt wrote:
+> > On Thu, 26 Nov 2026 17:16:42 +0800
+> > Wenwu Hou <hwenwur@gmail.com> wrote:
+> >   
+> > > > 
+> > > > Right, the affinity should only be changed by the kernel if tracing_cpumask is
+> > > > written. Otherwise it doesn't seem to make sense to let the user play with the
+> > > > affinity.    
+> > > 
+> > > I agree. Perhaps v1 is better.  
+> > 
+> > A version of it. It needs to remove and prevent user space from modifying
+> > the tasks affinity.  
 > 
-> Since the effects of GCSCR_ELx.EXLOCKEN are not controlled by
-> HCRX_EL2.GCSEn we always load GCSCR_EL1 for guests, even if they are not
-> using GCS.
+> v1 already leaves PF_NO_SETAFFINITY set for hwlatd via
+> kthread_bind_mask(), which prevents userspace from changing the task's
+> affinity. Is there anything else you would like removed or changed?
 > 
-> In order to allow guests to use GCS we also need to configure
-> HCRX_EL2.GCSEn, if this is not set GCS instructions will be noops and
-> CHKFEAT will report GCS as disabled.
-> 
-> Signed-off-by: Mark Brown <broonie@kernel.org>
 
+Yes, remove the code that Sashiko mentioned is useless with this change.
 
-As per [1], feel free to add my R-b.
-
-Thx,
-Leo
-
-[1]https://lore.kernel.org/all/aphSYqKrgUq5Qycu@LeoBrasDK/
+-- Steve
