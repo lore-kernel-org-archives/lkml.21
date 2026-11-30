@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058561;
-	b=Bp9I/rqLQw5G1ug9t36Cy1ShM1cpOR1N3usA4lJK16Ye+G0X5pxx5X9iOGyg81lM7ujj
-	 lLKuKin11DA0bO9A9n8UGivX7iupQrt5EHpkW8+Idzaj8IbO4wkxfnYpId/Vp9Yub8GtG
-	 XQGr39Bo52CyVypnJtk7Mf8nDz8WH3ZDf2o3lA+iwbdMbIj/4Ca+SfPGxbLN7ucM6Zoe9
-	 59YSqHZhW1ro7aXltOoMA/oKP/4QH6t3fBfErTvLOHaOIy9BFwJFDF0Orayxz+rdF2xFy
-	 SR2JExcl0cXBwextka0ZkUPu8dgc6wlgNR1I8QxzM41qoEGvRwn2BdUdN5pQkGlpLVA==
+	t=1796058573;
+	b=49utRQiatQZB73wfZLERL7aoD3kBBRoojBk/UFWUmBMGpl8BEyXRanspeINlIOPl2U7T
+	 CvgvW0wXTQg9q8NBY1h7xfl+7RIax0topITYLcXQnDKZGI11+Wh5b1cUjaeufIjNwsV95
+	 4nYnzgcdPLl7ceBD5NE/5JXw57PK6JLjBK/fSNKDx2DInu9hgFOwFMJYVBLDYTC2Jzm/q
+	 MatTXCwT47MD2f+d3VbY2XRhx7omKnmQhHHf3vaMn5lIqG7bFEWkZOb18HvO7IWNgvyZi
+	 97kxYzGg5qpWMR/Ae7UqrDNp9v9vfdAiube515Yydv7QaNW8bNffOrbAcpDdBTceOTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058561;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c+On2Dly6EFiJXqTYJO8yGE1lRBTzL5N1H6wGagbdGY=;
-	b=t8l/MNiwDlEEuVa1hdXn73jpHktzrFnfFgieTJ6kAEBZqqeKpk4uV7tVYeV5yURZesQr
-	 9VZa1JKxT1sPR4Sw8gTuubK9AEGl+2lOgdLDaQ84JCnAgOfKtK7eSXaXSR7fIwgc5Mb8O
-	 ZV9dTZrsvNVzB1aGiOkBIMUgqh+8LyKK4qLuOLVAhfw9qZlEX3nyKo9hKOk5ugj/P9X3i
-	 KohdYJwA5qfh1EMIrNA/UwXe1D4gh0rYCAsf+I8Owjof2945tOronoFLF3bKr+ESTWXDI
-	 vNhKqOjqSOcDWdogVcxrAPLas1jKUg+ohbMu525xdvqpBAoIP6a/Lj6oRdy9AAs85ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058573;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P6iLAo4lx13rO1rQIKl/aPtln2dwKxwiC5BiwOebVE4=;
+	b=rbOeJWoII+7m4x8Neb2tq+YX1EA/64l27Ur7KNY8m8+kLCn8fnZYAvwTOlQoKMB4TBce
+	 WIVYO0+BpREW2pqUydW7V1lFWQV5Oy6lhBIgvQJu0or7+vLS4ogMK4fcAmWFuqYwlP5FW
+	 4wdb1MRyVrZBS/5NxVnIWxMYBec2WcxpBQITk3j9iNXHJPSn9ZACo5tSu7CYDg66pjLBF
+	 oaRnGFco6xqoHvT+aNKWnWnYtXDflY8G0/TG7NsHUJDuC3fJgxr1fUxBp8TmJ4oVrcBqu
+	 lsgV+DNfkTCcLsmKcNpzBU6A1x7K91bPmagIizF7ETzJoxFByJHYzSJlAiJMijGfgrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7tkZ0GK;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429D8606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:09:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 429D8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oUA+Spbb;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32898606A32C;
+	Mon, 30 Nov 2026 17:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32898606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7tkZ0GK
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so8355271f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:09:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058559; x=1796663359; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c+On2Dly6EFiJXqTYJO8yGE1lRBTzL5N1H6wGagbdGY=;
-        b=a7tkZ0GKWroHYGs030VEDd7PdK3RvN6r6oJ7Tnfz4V6jf10W51ePKxNMhfjroaphxf
-         NRLivnnwxtnmAf98uhx3PhuxQEQp2Nd6NklAx0JTj8IFCL7/j9/eyysw5Z850Q2pm1kG
-         QEKq2dvSpshs3Kh9kR9uZUejzKpCbOrXiHY3624rQKtLYNSUM5n+0gas8BFlZ2g1xlF2
-         IVykhcSnZz/JgFfSt93tBfNZi/8GIRBSjBxcr9sLGv6BNMcCpMjJiL4f2VfeifgHLtSJ
-         KM/dCtS5lzMWW60sc1iGscFs+MbMBaB64//qIMop44X2yqhZynM9MmWk+c409VbEGiTz
-         mBBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058559; x=1796663359;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c+On2Dly6EFiJXqTYJO8yGE1lRBTzL5N1H6wGagbdGY=;
-        b=AGn+zXyrxQ2ehlIzBZuOOT0Ni+zUfp24RIsxstlmdqTEb+F/GQJPJSBBhIHOSxayfA
-         43Pz6h6Thp0jOQUXKF8FvNiHlAuOjwZ2FFzuxsE/290IbhcYCkrFBFPwMScBncb1DLv1
-         lYW1FJ7nQMvC/e07nJ7RmUYY5HZcffKKK4ze+yo2nyN5qtwETxJZSFBdmGpCDXCaSSB5
-         GPBaE3SRJT5YeaTqKs/DzlhGPS/Z80Hu626gR63hvEsIw3uIaYNz6/RkaiGdpMsWexxL
-         3Cnt+ZU0vOsTQR9tnmL5Jl1PMKrsCtMBBx2NeAz1ImVZ1VFqyC8Uy00AQDe1pERVqMeX
-         JGyg==
-X-Forwarded-Encrypted: i=1; AL+hErEL/UzO/HD7QOQiIJY0XafrLeZOfUfZXKVH/GCCSijHTStqxd2ksP6+RjNN86HED4mZEuebm2TQQzdinWc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99Kc77HTbfx6urYRUyW29rW+r84r90MwG6/t8Bek2a0W5vxYnw
-	tHOsficIRZvM6VmZsCxptI/+M+PACSH38WFKVJ8I6Eom1zWiwJYugFaa
-X-Gm-Gg: AZFdTZfK1bF4mYGounltFYqIM8ubUIDcQ05djQsEpALtLkKaaPRu9Gdli5xXPn75mtf
-	8AP2Mbcw1E3gH3cot3UELBD1p3W9CMMYUW1dJ2/DKMCwGSTgKDGuHMKZqx35fNHP9C3qYZ1s5R3
-	jVkdmn0vSFliPHuQloIsJ/zM1ZoiBIynkOMhl6DCB07LCblPLVBf4AsICOgHO8mgq7dl50U10H+
-	G/xPkqyM0rtR8SvCQZwjS2qoaIIYytEDGfouqM1gZcn4+heJB+XBz3X7xP0cUlmGsdz9QiEVJPl
-	fEddBfuKVnsYPgxj4FfwfQ2fDJIoWQEcTtS0GrsfjjLLiv/XrGfZuinkmJUQTo1sz72zwzfBNLp
-	zcEiOqy/QxFEUh1PO8p6k8Y9mqdvYZHFPjMywoIUNkGLkgPLxHUwm8FKivKOoXQm0Togon9F3C/
-	ozp2H7Io1ClGVkUcWUdHIlXl22qxdfLResYyCAxRHG05eJDXnlvSege+LJw3PrdfZHnrVDHMdTy
-	vik8fg58DmIXPGJW1wjHnr2xk5WYGe7/VjO7Snn5vmA2RtQNn2Eia+9l0mlVq+FO1IVXS7RdHqt
-	fp7gvQxFGU3xo+AU03Wf27RNItFX5O5JfqnRhtzV9cXOZUmFnS9EvMTx1vMuAxcgCDYEOjjqyQY
-	aruriWuhfRHv6XYgZFjhFg1lV
-X-Received: by 2002:a05:600c:1911:b0:4ba:38a9:85e3 with SMTP id 5b1f17b1804b1-4bb8880eecbmr721174105e9.12.1796058559544;
-        Mon, 30 Nov 2026 09:09:19 -0800 (PST)
-Received: from grig.fritz.box (2001-4dd7-b726-0-868b-9925-e1cb-3b72.ipv6dyn.netcologne.de. [2001:4dd7:b726:0:868b:9925:e1cb:3b72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1009436075e9.12.2026.11.30.09.09.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:09:19 -0800 (PST)
-From: Vladimir Kanishchev <grenudi@gmail.com>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: Vladimir Kanishchev <grenudi@gmail.com>,
-	Georgi Djakov <djakov@kernel.org>,
-	Evan Green <evgreen@chromium.org>,
-	Yassine Oudjana <y.oudjana@protonmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Adam Skladowski <a39.skl@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/6] Assorted fixes for icc-rpm
-Date: Mon, 30 Nov 2026 18:08:52 +0100
-Message-ID: <20261130170855.3784416-3-grenudi@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260909-topic-icc_rpm_smd_qol-v1-0-6dc5b5e97626@oss.qualcomm.com>
-References: <20260909-topic-icc_rpm_smd_qol-v1-0-6dc5b5e97626@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oUA+Spbb
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B6D8B16F2;
+	Mon, 30 Nov 2026 09:09:28 -0800 (PST)
+Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DE6AD3F86F;
+	Mon, 30 Nov 2026 09:09:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796058571; bh=tO8vt8tkmr2hJUk6ZgHk53iMRoF1h5zLqBX1f/cslpg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=oUA+Spbb/VB8Q8PuplDHABF6rnu/ofcDcI1+VnRRw5FcMP5BNN5AAd8qsaBC9JPRS
+	 Nfyz+/ekO8uBOsRPoclULgTgOCjtRjcdSldYQeJZ2bG3BEOGYk7UBbQTQ2ak5Vxury
+	 OojO3ytJFPFtWtNqh+0MMCFW3OogxgsM1SKEwaoU=
+From: Pierre Gondois <pierre.gondois@arm.com>
+To: linux-kernel@vger.kernel.org
+Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
+	James Morse <james.morse@arm.com>,
+	Mark Brown <broonie@kernel.org>,
+	Pierre Gondois <pierre.gondois@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+	Breno Leitao <leitao@debian.org>,
+	Terry Bowman <terry.bowman@amd.com>,
+	Dan Williams <djbw@kernel.org>,
+	Morduan Zang <zhangdandan@uniontech.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	acpica-devel@lists.linux.dev
+Subject: [PATCH v5 08/13] efi/cper: Increase memory error record buffer size
+Date: Mon, 30 Nov 2026 18:03:17 +0100
+Message-ID: <20261130170438.323355-9-pierre.gondois@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
+References: <20261130170438.323355-1-pierre.gondois@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,14 +85,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
+Memory Error Section 2 descriptions can exceed the 256-byte CPER
+record buffer. cper_mem_err2_location() needs about 263 characters
+when all location fields are valid, for example:
 
-Tested on a Google Pixel 2 (walleye, MSM8998) with all 6 patches applied
-on v7.3 (b4 shazam --merge-base v7.3 of this thread), as the prerequisite
-of Dmitry's MSM8998 interconnect series, whose driver sets
-.qos.aux_qos_port, added by patch 4.
+    node:65535 card:65535 module:65535 rank:4294967295 bank_group:255
+    bank_address:255 device:4294967295 row:4294967295 column:4294967295
+    bit_position:4294967295 requestor_id:0xffffffffffffffff
+    responder_id:0xffffffffffffffff target_id:0xffffffffffffffff
+    chip_id:255
 
-Booted from RAM with that series on top: the MSM8998 interconnect
-providers probed with no error in dmesg and no oops, and the display and
-USB consumers resolved their interconnect paths. This exercises the
-series only through that one platform's providers.
+cper_dimm_err2_location() needs 17 + strlen(bank) + strlen(device)
+characters for a DIMM name, or about 51 characters for the fallback:
+
+    DIMM location: not present. DMI handle: 0xffffffff
+
+Increase CPER_REC_LEN to 512 to hold either helper's output.
+
+Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
+---
+ include/linux/cper.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/cper.h b/include/linux/cper.h
+index ada7819447d8..d65b8ad2f8c6 100644
+--- a/include/linux/cper.h
++++ b/include/linux/cper.h
+@@ -29,9 +29,9 @@
+  * CPER record length contains the CPER fields which are relevant for further
+  * handling of a memory error in userspace (we don't carry all the fields
+  * defined in the UEFI spec because some of them don't make any sense.)
+- * Currently, a length of 256 should be more than enough.
++ * Allow room for the wider fields in Memory Error Section 2.
+  */
+-#define CPER_REC_LEN					256
++#define CPER_REC_LEN					512
+ /*
+  * Severity definition for error_severity in struct cper_record_header
+  * and section_severity in struct cper_section_descriptor
+-- 
+2.43.0
+
