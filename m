@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079292;
-	b=0DFF/MKSvHEsb4JcXInGz+fOZ5oIklBbjZ607nower2Px/yubEKqahnlcnWrzdVKNx8a
-	 eOYvN+YSLqE8s03TFMDwsD+VBY9OoD4x21Rdc0RqlkANsJD0uBILRMBjRCy8cU+s17Bau
-	 SAUWLC8dWECGuaGCPd27owFCAwbjuD4uia+D2TCk/oRnfp8lN868HAiaVsDTlSY+VnVk2
-	 PqjgrAFlJkPSSnTaEmfgVv7xNfAWh2YEfCPkUGHBhRwmulN8BW6hRf6cRvvfgyR+Ox5NN
-	 PRk23k1rjDfVB5G/pbmYDRdsw0d/ebeLLb4EO1INcCE+Nmwxr4xwTSaONmM1kLqFucQ==
+	t=1796079293;
+	b=Et6g/WFkT4PVCYoFjkF6Bj5xW66Nzs59FmYsnhsgJEjROkqp8XHpEBvCIbXzqn9ZV0D5
+	 Ls+LhqreJxMqVc/pbZlKJcVvKy1dYh59Y/Q7/of+VLvSJZbiYx380ScUBWeuRPcxyLo8v
+	 8PirkJQrXZeKZGHqLNDMU9kIRsmSaOwJRnmen8TKtLXL+LTtpZXaK8R1z2kEFJ9WHHA7W
+	 l+bvVZq5z8sDSab1F2LDF9k2lKwnFxC230XK3WXlCoqOpUOd/wXKFX1x1Z2aG3bIsOUaU
+	 0irC2rRoEzmgHYA5HdBtN1LAAm7/IWlbLzMg9O0B5doTIEwb+eFjJrrn8g97p57LjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=sG051382ioT5HtlTMptSOVf8d1qOSEco0Hvbb/hVCAE=;
-	b=fhh/btDF6OHEM8DNa/o68P8GpC0F/DifgM55OTuXzNNoYo468wGL5WXIXduzoVUcSsvh
-	 yjXS4K1F6vwqp+NGMAFqpkVITWRZEtqkk/+iJBEPOcnYb69n98q1++pmV5p6vDRtUW+Kr
-	 pLdPklJfsJAOtD7dpASp/fzqq2uGq9oRYJJ9SOGMrtiwIwZGY6iFsZAeQb2d5ghzFs52r
-	 mOr1XJBXUjgb6sySrEKD/ObY8JwRLv5WPhikEL0KMyE1lZDSDb/5T3Dx187HfGoXnLx/p
-	 tNMajG0wXHDzFHiYtCIeWjT2fCXz8i9lhf8HfnY45Y+2K/vdUHh03Xerj//eMb86sPw==
+	bh=KbICkevpfedwMtmTY6AZtjvmDW2M4FZ2Ai+xfVfunyU=;
+	b=uW7IgOgqyYeUSBKng9ziDGRgd/9Vp32AC0OjmdhIHe/8RDLeAXsLHndRsSF/VEbDcMQK
+	 An126JoprpqYnVrzN2O7n77c7uXYK22zDkDlh7UEafMe6ACvqM7wwVAzLyYlYEQN8WJ9w
+	 EbsSmaxAE+BWFKdPjMA+yPB6agZn4zJvfq5FSGMTWmaWri29RSBCfkWJb0fbsch7xJhPW
+	 7E+5C7lIfWOPchKXLTbOzxHOeigph2cMzvNVFDDSJU4o8+Lt+HJekg4tcQ/xihHCi1lRH
+	 DWKuvVn2lrNfyNIBKWjkGDWS2tHRvZJ7q/VaGEKw9glUK5mY+3QqbcDeHvmfceunThw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hpVkNP3x;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=abl869oG;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B745C606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:54:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B745C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A40606A331
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:54:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A40606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hpVkNP3x
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71ade13044aso11065010eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:54:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=abl869oG
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a65fca25so10593790eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:54:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079289; x=1796684089; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796079292; x=1796684092; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sG051382ioT5HtlTMptSOVf8d1qOSEco0Hvbb/hVCAE=;
-        b=hpVkNP3xec4QnCjs4nAzZ8wUOfuDO13ed68l3zIjNkDCxjN29CwPHsglDqplxvj6GP
-         qU8d5Cm0TYIgG378GtWq6Jpzlk+7TTP5hbpIRpP12OvZE6HdTwOwCNfjt8Y2KRfytALu
-         OxxKltFOu7LBdWAuXzyD0OQmCIF82IBCM685nU0sne1gqUOvWITksa+5ZKVEe6Wzmo+J
-         dx+T9EvNYtWgmO3io35iZjkxeAtQdMwEiydjfoBXrKF+cJpOwTD/Fm5KGbjaJ64u+sPl
-         UhOtxYVbrhavYsrL0/Nzx2x9LOCnqpa6WXlt1bTdqOccWuauFXsafRIrBB67w2sUi64n
-         tDuQ==
+        bh=KbICkevpfedwMtmTY6AZtjvmDW2M4FZ2Ai+xfVfunyU=;
+        b=abl869oGlHbfhg0lLDf16fAPsTjVp7oeWfMRrpfh/WG1M7pW0BL5g+pwa/DSdwD7YZ
+         PUfTYQo8nU8kiH+1Fr4tNKI6BLc04kFjeNmtQ6lsZiwUCvyStkM5js9slEvQDBP3jUvN
+         8ablJUDLBpe8wMYt5k2iAMp6D3Wzfx8qEI2qbH6RNOlI93brncVFNxSqVbLzgrIqhFUn
+         J9QRzM1GnbtDELYwxul7RSqbFC6VZz3foB/iaxgyWaBqtFzOfDAwzZdwL0BUnaq3eHtA
+         NBdpduC3OLRNxrulUfxWmDqjPnJhxqJ656TwsFgmzQOQbBQHUCC6GFUK14H7jM8AfXDL
+         9Fsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079289; x=1796684089;
+        d=1e100.net; s=20260707; t=1796079292; x=1796684092;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sG051382ioT5HtlTMptSOVf8d1qOSEco0Hvbb/hVCAE=;
-        b=ZHLljtdyWLhicYHI3RyqD40YCqd49kga0B8z8rHgWbuwGvm1jm8rqAWRuCCJYDeReI
-         aLS+vOIvnitGJeo2d8j0TX5z6gTTS/3nnmzct9IwD3eS18mHC11H0+Cubw+DKR4kAf4b
-         fROdnxNczEwCc3Ab9wJWNA9BxMMhALR7KtAB6Q3JrhmGXgwqBJo+BkDJsV1+9lFdCkZg
-         VndBJP8rYxc0ACw2F1ik2Vh3gMySvWBeeLMNbIfCC2dbi6aXCARJeLef47NRj7thT5lf
-         hin9+AmPUPuoNU97mmW5RqBtLdUNTbSRJ+mnMecWOr8EbTyp13bJGd+TTLjGR/OYL43t
-         c4tQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUe5+hZaKo9TYDB4zlfFTvuinKhbmu9NFrsZtcHug1ZA6AzBZoSbjhMWYizuXKF/JZTpmL1CcmPniLNRs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9riALqya/nlmvS1LOBLuck8LDbd8M6gpZk3I5ojAY+P8HwCpaA
-	z5SE4dTstNh2WaKbsW59hwJzhqkf1R7sHQul3X7u9vThP8GLR5duaFiltTt56uTkQLxIBTkGJwO
-	j/nFf8q/QgQ==
-X-Received: from oarb10-n2.prod.google.com ([2002:a05:6870:c04a:20b0:495:bb4d:1619])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:4088:b0:708:f388:af75
- with SMTP id 006d021491bc7-71b39576de0mr25807647eaf.46.1796079289357; Mon, 30
- Nov 2026 14:54:49 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:24 -0800
+        bh=KbICkevpfedwMtmTY6AZtjvmDW2M4FZ2Ai+xfVfunyU=;
+        b=WrSMmqX2r6N3zgLAAV2g1/i26qgdE/IyxAO261VrXiCA1wXDOufBpbQt4dhCc4mlBK
+         K1zq7jhaGTRVVksd1eKjIl+F+gH8gqg9UfKSTnVR9KCwfRnC+fZX4QniEMUBapsdmFZe
+         jbXgGm7ibeWhi93CmDfBZo8f3fceHDrCvAg8slJv4u5Q2iCTtWZu1AJSLPsfW8ux6bF4
+         zL87NvTA2gZ0/bNVLZdfnpTGb3G6++ILs/26Yy2cPY+3I0V/lCizKwMhuR3x2etyaiKY
+         ga4GeJL+L+P7eVK/K4onfbsQYjiimJW0kVLkBVyUQWUp2zZAAl/ZgCIZHx2NhEf6fqj0
+         AkiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGtkwzXOx/6sqkHYK55bJgovqHfE93W3O27c9v4dmCwuU5s8/l9eRnbhpYt9ThZnSCVNwjyqDoLHrvR4AY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SIznzITHOQZvLIQmddh1sR96zc/8OJKXrY3HQ1+vQecMihFeD
+	vAp9twbAIbrt85yTQWsUmADggW6QMu373YxF/j1dT4HgzpRQN7pdIHR9Xx5beOFUSiz6XqabLnc
+	N4TM/umCmog==
+X-Received: from dyvj19-n1.prod.google.com ([2002:a05:693c:87d3:10b0:386:9d73:d06d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:714:b0:379:730d:db52
+ with SMTP id 5a478bee46e88-3857045098amr32399035eec.32.1796079291511; Mon, 30
+ Nov 2026 14:54:51 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:25 -0800
 In-Reply-To: <20261130225428.99361-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,16 +81,14 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130225428.99361-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225428.99361-9-irogers@google.com>
-Subject: [PATCH 08/10] phy: starfive: jh7110-dphy-rx: Set .owner = THIS_MODULE
+Message-ID: <20261130225428.99361-10-irogers@google.com>
+Subject: [PATCH 09/10] phy: sunplus: usb2: Set .owner = THIS_MODULE
 From: Ian Rogers <irogers@google.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
 	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Jack Zhu <jack.zhu@starfivetech.com>, 
-	Changhuang Liang <changhuang.liang@starfivetech.com>, 
-	Minda Chen <minda.chen@starfivetech.com>
+	Vincent Shih <vincent.sunplus@gmail.com>, linux-usb@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
@@ -100,27 +98,27 @@ phy_create() cannot populate ops->owner at runtime, and
 try_module_get(NULL) returns true without incrementing the module
 reference count.
 
-Set .owner = THIS_MODULE in stf_dphy_ops, found with Clang's
+Set .owner = THIS_MODULE in sp_uphy_ops, found with Clang's
 require_explicit_initialization attribute.
 
-Fixes: f8aa660841bc ("phy: starfive: Add mipi dphy rx support")
+Fixes: 99d9ccd97385 ("phy: usb: Add USB2.0 phy driver for Sunplus SP7021")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/phy/starfive/phy-jh7110-dphy-rx.c | 1 +
+ drivers/phy/sunplus/phy-sunplus-usb2.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/phy/starfive/phy-jh7110-dphy-rx.c b/drivers/phy/starfive/phy-jh7110-dphy-rx.c
-index 043a7e11d187..895a9ff5ca0d 100644
---- a/drivers/phy/starfive/phy-jh7110-dphy-rx.c
-+++ b/drivers/phy/starfive/phy-jh7110-dphy-rx.c
-@@ -144,6 +144,7 @@ static const struct phy_ops stf_dphy_ops = {
- 	.configure = stf_dphy_configure,
- 	.power_on  = stf_dphy_power_on,
- 	.power_off = stf_dphy_power_off,
-+	.owner     = THIS_MODULE,
+diff --git a/drivers/phy/sunplus/phy-sunplus-usb2.c b/drivers/phy/sunplus/phy-sunplus-usb2.c
+index 6fe096ff1e43..15c068ae48c1 100644
+--- a/drivers/phy/sunplus/phy-sunplus-usb2.c
++++ b/drivers/phy/sunplus/phy-sunplus-usb2.c
+@@ -227,6 +227,7 @@ static const struct phy_ops sp_uphy_ops = {
+ 	.power_on	= sp_uphy_power_on,
+ 	.power_off	= sp_uphy_power_off,
+ 	.exit		= sp_uphy_exit,
++	.owner		= THIS_MODULE,
  };
  
- static int stf_dphy_probe(struct platform_device *pdev)
+ static const struct of_device_id sp_uphy_dt_ids[] = {
 -- 
 2.56.1.839.g22a8290db9-goog
 
