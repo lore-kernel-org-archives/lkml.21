@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.132.42.103
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024805;
-	b=dTLO64Li4qm/SVuCKG2wXXEkp/VLslx0wcxfHLAR0j1AuJaqeZspIhNTFz6uN1dfV9Nz
-	 LnhEgEifo+55Lhd9POBuVEJAhebYvaQQF4xIFbPh1e/V1SryEbwJnQK9kIs2gK+dgku/W
-	 8yTOSPYIagQRaauHh8a+0VsesgOdy6vlio8T+oKT4VUjkAFxmlMyPBpxh+L8FJQU4jtN7
-	 /LFtprg3pf/TbFmi9QvbOVqiwYUfteNbEoZeOC6pM51KLE/UwJj5Zm+d2r50kAFVSPrYK
-	 Zqr4Q35Asg3y2uhnbyila3uOqULZj2MZM8dhvMADx5DCCmztqOASlborIwjaRkstsKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024805;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=V/82+t43zo0JlkjDbseeDp2YRXsxOC3V7bAbpd3rk5k=;
-	b=Tl8t9SILP/BP/1shwkWf9EbD11F58M/IqTa4I6KmDRg7Zz9D69HppX1PeD6WQL+43qwl
-	 DuJIP/WibqRanFmvCkY+iOBlM6/n9YaHaN5Rl+KaGe9FLvHGo+2FeOCCiAv8+ySjsuze2
-	 sY5fbnx3d8YJrp6rYbLzZCL7FTc6GxAd72BmN6RvITXMY0epB/0u11Vv8U4ufNVxD0D4Y
-	 OOUhThSTHahtTotGETtwg+QkLtA1CFH7Us3GkqPyWnnjRtNHfgtbRK5xwi8QOHRWRjZn6
-	 /xQdBYcttUnG5okSAY5QDJtc3IzI0t76dsssT4RMSCKvs/rsDSzyn99VIEmCY3YDWZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=phenome.org;
-	spf=none smtp.mailfrom=hal.phenome.org;
-	arc=none smtp.remote-ip=91.132.42.103
-Received: from hal.phenome.org (hal.connected.by.freedominter.net [91.132.42.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796024856;
+	b=GggGvtd5hwdG2lkL4DvOacXoeJPfMvH06A69FGntdrO4NobQ7plu/9vDo0hx26pGB21l
+	 /pBhA5pHDXg4hzF/nLmk5/Q6ZcTp9cobl6BPyFMoQ1XZ2nINN2eF6lDC1Y6cPDXzfHQ2g
+	 ZYqEq8BPXi65Gnmj3VPVuyu9J+UB4Bp3R5ZsFObOndwxSI01tYNiypNgTLAksDIaXcj8H
+	 dVB0LMW6NwP/Iul1gDc/tZ8trSpMRkfCdvFWWfb57pCmYJh2mHiJ+F2AmC0+VuwsuvsHL
+	 HwttUgKRttuet2eIyQnQvKFYqQ811yYRshT/vi8PMrP+8UGaRZgZqLBkzSLNGWRB5IA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
+	b=0pst0NFMPfd4WkiGloIA9pxIuTsuonTUB+0DupxWhJufWmepZnNoqQ1TEeQMwkHYgSqN
+	 9qMNx0WHQPyWZ6tl36xneJ8K5uaJXFV4g/2nsF3CDfSurkvF3OjLhNHK1d90TanrgWK46
+	 p2eM6duNmNrsvcY6fhhHj3CyctZ6VGnNL+VmUZMh6gQrV8Tp8z59aL36bb9lGbMxNxZpX
+	 hMJNebc7710O8aKlMG+t2H9POFjhlUGOYNWWvgpGaR7tj63VgLefTonz2F5JJEpPs8ezh
+	 TZUa080fyq1qBmsd0m0f1t1c+pA4dV2joOvSI8s0e0Yg18VyE1GvrU8lvFbuGFz/cQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1nlPPfI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FF8606A320;
-	Mon, 30 Nov 2026 07:46:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FF8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=phenome.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=hal.phenome.org
-Received: by hal.phenome.org (Postfix, from userid 0)
-	id 7C6BB1011AC; Mon, 30 Nov 2026 08:46:35 +0100 (CET)
-Date: Mon, 30 Nov 2026 08:46:35 +0100
-From: Antony Antony <antony@phenome.org>
-To: Hong In-su <his1415@pribit.com>
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, sd@queasysnail.net,
-	andrew+netdev@lunn.ch, csh0052@gmail.com, oss-drivers@corigine.com,
-	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Antony Antony <antony@phenome.org>
-Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-Message-ID: <aw0p2zjsQtSZeCyG@bern>
-References: <20261130062722.7504-1-his1415@pribit.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD292606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD292606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1nlPPfI
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-7190d9bdb2cso6146201eaf.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:47:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796024855; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XUUv5b/fJrIx+G9IgOsyrXSX53LON9H0hKooBcxN3pQ5aMTB16xmepPPgem5pBNz4L
+         DEnmqJKm+BAiJs7sqp5h/dd/hp6Fw+AYp+k0jQ+fdiNH9LRZZVJ84N2RBhmg0fR4M5ms
+         8wGK1LIq+xf7SFHvF9O6iNltRovGs+9BRvH0TdISZBp+VRfHBPp/6+VX8Yd/pObW5XP5
+         HWeaMyok/SRlVdfHK7GjMYtA8fiyTkoYJ2Ku7FZkfzfs2VvpoDvdzWaW6QkTc58Q9xR9
+         72O/tfv5sd08O4So7BwNdYAND4y+Ib89nkv9rzJIyke3fmkS2RgWqnHSzepN7Nhpp4q5
+         ZaUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
+        fh=CWw9i3oIHhhjrgfkk6PfhA+QOuL6EQl9OcP+q9xmh/4=;
+        b=YFvBvVt8dEqjWgahxxJiGDVUTQKW08xpqhtiDiBrTBg/J4ITk8EQfpcotGntoKJnvo
+         VfE/WNFEeAafKRWNgrBXi1Xuqrx466L+RbkI14+bBCA4a30DkCTmzv1iAVe7OGZpmkdS
+         2nL37Cm+9vjrmDVUaIcn3iSiEcNPHF5ks7Tmol148k8dcaj5c2OJN5xwAezZad5XIjbf
+         UBwgcgkqsFT79fwnsvqj4H78Lo55fM0hkqG99A4vIfB2lzNdkYc1XS6CLST/eb3vTcN9
+         vhvQ/iHGmVm9aW4VevqM6m8vsfJt/QgffzVDV472rOa+XXKeoTgEWpKVpcdySsiORyqu
+         yoMA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796024855; x=1796629655; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
+        b=M1nlPPfI7A5nhgUrcRKlTH36//6qWLm+EuMOxvAjufDGbkpBAi6YoCn+LHh8rKqXD4
+         uMReWKFRjsfuN/2lS9dk9Yh452iBKwcGSnbRu+R4iFRxumZLw/EiV79EfbXRHbLElVyK
+         l/14wBNPqVpfdMTt4pGrvBc61+5Ud6Yd+dvU8wKvLrPR1Qw7/npsodc/bXnkC0paDwzv
+         JwKNNQEGuI6N7DfzYGZNCzjXSYEKHRrX5hbzjFVo26E8S6Rcqaj0ZmTnY3ECZLugns1c
+         iAXENuDdlA1Yu9RyXx1jucekiUaDCAC00V1Oia/i8dbMPRiLU4DtOU1TF4ADDfnWZXQI
+         CYFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796024855; x=1796629655;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1flkrq4et9lyeX7jf21imbjpt7LViw+hdO3fVIwQ4ZY=;
+        b=O7atcUMvDrPXijyg0U6EyV+azntscbQjQHdYiGEtV6ZXnuYb1Or6C/Z8HeCwBYl1ag
+         neL1jd1F3cyo4iaSPxyhwqMsjItmEnDYUXNDm24mIZQItCyXNzOYaA72H8ilTILBKlNM
+         DuxnXtlEJScURTj9sQnOlGv/rsZLzpfb8TUd2iZMM2G0n6zEnKhAg3pw6PaIloh1Zxwf
+         lLtHT5KYrp9YCHAA3Ya6+EJ6oYSSSwzPDbKwPg+w6kC2xjCXa63WwpIcnqVbmXafGSLa
+         iazlF862I1Mym3wMGXyjj8HMj01sM9sAZjcpIqM49bfzgitV6OyPktAcPMT+A9FFJV+Q
+         hBzA==
+X-Forwarded-Encrypted: i=1; AL+hErEaGyVFoyN3bs2WWAt5PfxkVxnuzVaHCGPd/Ldt/xou3XmuHy5VAfiVrH0G6tJBKxR/dqpNgWhp2i4+rSs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+U9CuC1Lfn4t6hP1PbdKzOxKtowxb8o7V3y9jot8G9KPaHNxin
+	RQcoVqflGZFeIuOgCz6Hb3thgvhwltd3xwJ2Yz/a6G2lWyq7ahbrSOE7kiO21kRRCi9OiK+ti31
+	LY5p+zH5bDnNwfyUSuPvzcTZdr2EnUC3Zi43i
+X-Gm-Gg: AZFdTZc7mYyl67UaPI4dWGg31No+aDeBpdEWeFrZvMBX0+aCuYMDxVuV6piFaz/qAuH
+	gxlMXAm1M2gqXsljfWLhw0c+4OX57nQQ5t4ito7sz968qz8uu595QUl/l0kTp9QB+naQA8vpRaX
+	FQqbHvg4Q92RMADyQEGsapT5B7s3KRgHUgfyEpmrpURZo1/KYr6CsdS48I/E29xVhYtPwEROFB0
+	PRpuw7QqfHoF13cNdgENUnGI6qPhKeNnnfwjpiEBZmDZ3ckBIlp3NuQHaENYnbYogJHtlebNKsA
+	q1iHV1bdDSGfqmcATHhS/Xf2wCCNdxhQum7dHWtrQOiHWVyw1c7xMQ4C03atdHeiZ5yurM1WPp4
+	IsXp68gGbc+EGGx167gQunalqeL4HVHoXm2e034fiF1Em1o1BbV5xn6Gy6f69/9pVakZ5
+X-Received: by 2002:a05:6820:338c:10b0:71a:e4a8:beaa with SMTP id
+ 006d021491bc7-71b395d8614mr20437837eaf.77.1796024854672; Sun, 29 Nov 2026
+ 23:47:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,93 +101,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130062722.7504-1-his1415@pribit.com>
+From: Forest Huang <foresthuang3@gmail.com>
+Date: Mon, 30 Nov 2026 15:47:02 +0800
+X-Gm-Features: Aa3M54p6X3UaOJMQZGLC7q9qn3p_QcVKE_hRiN9Szhyjm-crIFdZstocAyFArTg
+Message-ID: <CA+_=DuQ1TnUum1jwK-WTOekUc+hxDDetOrjRGSpGSZrbsRbW3g@mail.gmail.com>
+Subject: [PATCH] affs: bound directory hash-chain walks
+To: David Sterba <dsterba@suse.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 06:27:18AM +0000, Hong In-su wrote:
-> This series adds ARIA CBC, CTR and GCM support to XFRM, allowing
-> the existing crypto API implementations to be used for IPsec ESP.
-> 
-> Following the Sashiko review of v3, this revision adds two
-> preparatory patches before the XFRM changes.
-> 
-> The first patch prevents the NFP IPsec offload driver from treating
-> unrecognized encryption algorithms without a SADB algorithm ID as
-> the NULL cipher. It returns -EOPNOTSUPP to allow fallback to
-> software crypto.
-> 
-> The second patch adds crypto API test vectors for
-> rfc3686(ctr(aria)) and rfc4106(gcm(aria)).
-> 
-> The XFRM changes in patches 3 and 4 are unchanged from v3.
-> 
-> Testing:
-> - CBC and CTR were previously tested with strongSwan.
-> - GCM was previously tested with strongSwan using 256-bit ARIA
+Hello,
 
-Is ARIA supported in upstream strongSwan? I couldn't find it.
+affs_find_entry() follows the on-disk hash_chain field in an unbounded
+for (;;) loop.  A crafted AFFS image whose bucket entry points at a
+header block with hash_chain equal to its own block number makes a
+lookup of an absent name repeat forever in kernel mode.  The task
+stays in state R and consumes CPU; the loop holds the directory
+i_hash_lock, so a second lookup of the same name blocks behind it.
+The test config has CONFIG_SOFTLOCKUP_DETECTOR disabled, so watchdog
+escalation was not tested.
 
-Also, where are the IKEv2 Code Points to negotiate ARIA in IKEv2?
-I have only seen an expired Informational draft
-(draft-nsri-ipsecme-aria-ipsec-00), and no push to make it a standard
-RFC or get IANA IKEv2 Code Point?
+The trigger is a crafted 64 KiB AFFS image mounted read-only; stat()
+of an absent name enters the loop.  A close control with
+hash_chain == 0 returns ENOENT immediately, and a matching-name image
+resolves the entry.  Mounting the image requires the privilege to
+mount a filesystem; this is a local denial of service, not privilege
+escalation or memory corruption.
 
-Also noticed the ARIA AEAD is not part of TLS 1.3; it is defined only for
-TLS 1.2 (RFC 6209). I wonder why it is being extended to IPsec now?
+The same unbounded hash-chain walk exists in affs_insert_hash(),
+affs_remove_hash(), and the chain loop in affs_readdir().  This patch
+bounds all four hash-chain walkers.
 
-Without an IETF-assigned IKEv2 code point, interoperation would be
-hard. Are you planning to get a code point? 
+A valid AFFS hash chain is acyclic and uses distinct blocks in the
+s_partition_size - s_reserved range, and the directory header block
+cannot be a node in its own chain.  A walk that visits that many nodes
+is therefore corrupt.  affs_hash_chain_max() returns that bound; each
+walker returns -EIO when the bound is exhausted.  affs_find_entry()
+keeps the existing NULL/ENOENT result for an empty bucket, and
+affs_readdir() keeps the remaining count in struct affs_dir_data so it
+survives across calls.
 
 
->   keys and 64-bit, 96-bit and 128-bit ICVs.
-> - The new RFC3686 and RFC4106 test vectors cover all three ARIA
->   key lengths (128, 192 and 256 bits) and all three supported
->   ICV lengths for GCM.
-> - Both algorithms passed the crypto API self-tests under QEMU
->   x86_64 with CONFIG_CRYPTO_SELFTESTS and
->   CONFIG_CRYPTO_SELFTESTS_FULL enabled.
-> - The complete v4 series was build-tested and boot-tested.
-> - The NFP change was compile-tested only, as I do not have
->   access to NFP hardware.
-> - All four patches passed checkpatch.pl --strict.
-> 
-> Changes in v4:
-> - Add a preparatory NFP offload fix.
-> - Add RFC3686 and RFC4106 ARIA test vectors.
-> - No changes to the XFRM patches.
-> 
-> Changes in v3:
-> - Change the target tree from net-next to ipsec-next.
-> - Remove the CBC compatibility alias.
-> - Add ARIA GCM support in a separate patch.
-> 
-> Changes in v2:
-> - Remove the CTR compatibility alias.
-> - Change the CBC default key length to 128 bits.
-> - Clarify that the CTR key length includes the 32-bit nonce.
-> 
-> Previous versions:
-> v3: https://lore.kernel.org/netdev/20261127020448.55891-1-his1415@pribit.com/
-> v2: https://lore.kernel.org/netdev/20260916023135.26043-1-his1415@pribit.com/
-> v1: https://lore.kernel.org/netdev/20260909054530.7861-1-his1415@pribit.com/
-> 
-> Hong In-su (4):
->   nfp: reject unsupported IPsec encryption algorithms
->   crypto: testmgr - add ARIA RFC3686 and RFC4106 test vectors
->   xfrm: add ARIA CBC and CTR support
->   xfrm: add ARIA GCM support
-> 
->  crypto/testmgr.c                              |  17 ++
->  crypto/testmgr.h                              | 266 ++++++++++++++++++
->  .../net/ethernet/netronome/nfp/crypto/ipsec.c |   5 +
->  net/xfrm/xfrm_algo.c                          |  62 ++++
->  4 files changed, 350 insertions(+)
-> 
-> 
-> base-commit: 4d12fa4df5c15cebc587644e84b8f972874e66f1
-> --
-> 2.43.0
-> 
-> 
-> 
+HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+source version: Linux 7.4.0-rc4
+compiler:       gcc 11.4.0, GNU ld 2.38
+QEMU:           6.2.0, x86-64 TCG
+
+Console output:
+https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/console-output.txt
+Kernel config:
+https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/kernel-config.txt
+PoC source:
+https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/poc.c
+Init harness:
+https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/init.c
+Lookup-bound fixed-kernel console:
+https://gist.githubusercontent.com/ForestHYS/3e8e00523f1bf2658cbf06ff51a3952d/raw/e74177a1c18e952a00900a1e2ea55e9b1ec92fe0/fixed-console-output.txt
+
+To reproduce, build the test kernel from the commit above with the
+attached config:
+
+    mkdir -p build
+    cp kernel-config.txt build/.config
+    make O=build olddefconfig
+    make O=build -j"$(nproc)" bzImage
+
+Compile the PoC and the PID 1 wrapper, then create an initramfs:
+
+    gcc -static -O2 -Wall -Wextra -Werror -o affs-poc poc.c
+    gcc -static -O2 -Wall -Wextra -o init init.c
+    mkdir -p rootfs/dev rootfs/proc rootfs/tmp rootfs/mnt/affs
+    cp affs-poc init rootfs/
+    chmod 0755 rootfs/init rootfs/affs-poc
+    (cd rootfs && find . -print0 | cpio --null -o -H newc | \
+        gzip -9) > initramfs.cpio.gz
+
+Boot the guest:
+
+    qemu-system-x86_64 -machine q35 -cpu max -smp 2 -m 2048 \
+        -kernel build/arch/x86/boot/bzImage \
+        -initrd initramfs.cpio.gz \
+        -append 'console=ttyS0 loglevel=7 rdinit=/init panic=1 oops=panic' \
+        -nographic -no-reboot -monitor none -display none
+
+The PoC creates the image in guest RAM and mounts it through
+/dev/loop0.  The default run is the cyclic lookup.  For the close
+controls, add an empty /mode-terminate or /mode-match file to the
+initramfs root before packing it.
+
+On the unmodified kernel the positive run stayed in state R with stime
+growing from 100 to 302 to 605 ticks; SIGKILL did not stop the lookup,
+and the SysRq NMI backtrace shows affs_lookup.
+
+With this patch thensame cyclic image returned: the lookup child was a
+zombie with stime
+unchanged (POSITIVE_FAIL), and the terminating and matching-name
+controls passed (CONTROL_PASS and MATCH_PASS).
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: ForestHYS <foresthuang3@gmail.com>
+---
+
+Validation: scripts/checkpatch.pl --no-tree --strict reports no errors
+or warnings, and git apply --check succeeds.  The patched kernel was
+built and booted in QEMU; the cyclic image returned and the terminating
+and matching-name controls passed.  The insert/remove/readdir paths
+were similar and thus not separately exercised.
+
+diff --git a/fs/affs/affs.h b/fs/affs/affs.h
+index 64c5bae92..8662f9a07 100644
+--- a/fs/affs/affs.h
++++ b/fs/affs/affs.h
+@@ -225,6 +225,16 @@ static inline bool affs_validblock(struct
+super_block *sb, int block)
+        block < AFFS_SB(sb)->s_partition_size);
+ }
+
++/*
++ * A valid directory hash chain is acyclic and uses distinct blocks in the
++ * s_partition_size - s_reserved range, so a chain that visits this many
++ * nodes is corrupt.
++ */
++static inline int affs_hash_chain_max(struct super_block *sb)
++{
++ return AFFS_SB(sb)->s_partition_size - AFFS_SB(sb)->s_reserved;
++}
++
+ static inline struct buffer_head *
+ affs_bread(struct super_block *sb, int block)
+ {
+diff --git a/fs/affs/amigaffs.c b/fs/affs/amigaffs.c
+index affa20d2b..e4f0dc6f8 100644
+--- a/fs/affs/amigaffs.c
++++ b/fs/affs/amigaffs.c
+@@ -29,6 +29,7 @@ affs_insert_hash(struct inode *dir, struct buffer_head *bh)
+  struct buffer_head *dir_bh;
+  u32 ino, hash_ino;
+  int offset;
++ int limit;
+
+  ino = bh->b_blocknr;
+  offset = affs_hash_name(sb, AFFS_TAIL(sb, bh)->name + 1,
+AFFS_TAIL(sb, bh)->name[0]);
+@@ -40,7 +41,12 @@ affs_insert_hash(struct inode *dir, struct buffer_head *bh)
+  return -EIO;
+
+  hash_ino = be32_to_cpu(AFFS_HEAD(dir_bh)->table[offset]);
++ limit = affs_hash_chain_max(sb);
+  while (hash_ino) {
++ if (--limit <= 0) {
++ affs_brelse(dir_bh);
++ return -EIO;
++ }
+  affs_brelse(dir_bh);
+  dir_bh = affs_bread(sb, hash_ino);
+  if (!dir_bh)
+@@ -79,6 +85,7 @@ affs_remove_hash(struct inode *dir, struct
+buffer_head *rem_bh)
+  u32 rem_ino, hash_ino;
+  __be32 ino;
+  int offset, retval;
++ int limit;
+
+  sb = dir->i_sb;
+  rem_ino = rem_bh->b_blocknr;
+@@ -92,6 +99,7 @@ affs_remove_hash(struct inode *dir, struct
+buffer_head *rem_bh)
+
+  retval = -ENOENT;
+  hash_ino = be32_to_cpu(AFFS_HEAD(bh)->table[offset]);
++ limit = affs_hash_chain_max(sb);
+  while (hash_ino) {
+  if (hash_ino == rem_ino) {
+  ino = AFFS_TAIL(sb, rem_bh)->hash_chain;
+@@ -105,6 +113,10 @@ affs_remove_hash(struct inode *dir, struct
+buffer_head *rem_bh)
+  retval = 0;
+  break;
+  }
++ if (--limit <= 0) {
++ affs_brelse(bh);
++ return -EIO;
++ }
+  affs_brelse(bh);
+  bh = affs_bread(sb, hash_ino);
+  if (!bh)
+diff --git a/fs/affs/dir.c b/fs/affs/dir.c
+index d2b897ebb..bee86528e 100644
+--- a/fs/affs/dir.c
++++ b/fs/affs/dir.c
+@@ -21,6 +21,7 @@
+ struct affs_dir_data {
+  unsigned long ino;
+  u64 cookie;
++ int chain_remaining;
+ };
+
+ static int affs_readdir(struct file *, struct dir_context *);
+@@ -89,6 +90,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
+  int chain_pos;
+  u32 ino;
+  int error = 0;
++ int limit;
+
+  pr_debug("%s(ino=%llu,f_pos=%llx)\n", __func__, inode->i_ino, ctx->pos);
+
+@@ -99,6 +101,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
+  }
+
+  affs_lock_dir(inode);
++ limit = affs_hash_chain_max(sb);
+  chain_pos = (ctx->pos - 2) & 0xffff;
+  hash_pos  = (ctx->pos - 2) >> 16;
+  if (chain_pos == 0xffff) {
+@@ -123,7 +126,15 @@ affs_readdir(struct file *file, struct dir_context *ctx)
+  goto done;
+
+  ino = be32_to_cpu(AFFS_HEAD(dir_bh)->table[hash_pos]);
++ data->chain_remaining = limit;
+  for (i = 0; ino && i < chain_pos; i++) {
++ if (data->chain_remaining <= 0) {
++ affs_error(sb, "readdir",
++   "hash chain cycle in directory %llu",
++   inode->i_ino);
++ error = -EIO;
++ goto out_brelse_dir;
++ }
+  fh_bh = affs_bread(sb, ino);
+  if (!fh_bh) {
+  affs_error(sb, "readdir","Cannot read block %d", i);
+@@ -133,6 +144,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
+  ino = be32_to_cpu(AFFS_TAIL(sb, fh_bh)->hash_chain);
+  affs_brelse(fh_bh);
+  fh_bh = NULL;
++ data->chain_remaining--;
+  }
+  if (ino)
+  goto inside;
+@@ -143,8 +155,16 @@ affs_readdir(struct file *file, struct dir_context *ctx)
+  if (!ino)
+  continue;
+  ctx->pos = (hash_pos << 16) + 2;
++ data->chain_remaining = limit;
+ inside:
+  do {
++ if (data->chain_remaining <= 0) {
++ affs_error(sb, "readdir",
++   "hash chain cycle in directory %llu",
++   inode->i_ino);
++ error = -EIO;
++ goto out_brelse_dir;
++ }
+  fh_bh = affs_bread(sb, ino);
+  if (!fh_bh) {
+  affs_error(sb, "readdir",
+@@ -164,6 +184,7 @@ affs_readdir(struct file *file, struct dir_context *ctx)
+  ino = be32_to_cpu(AFFS_TAIL(sb, fh_bh)->hash_chain);
+  affs_brelse(fh_bh);
+  fh_bh = NULL;
++ data->chain_remaining--;
+  } while (ino);
+  }
+ done:
+diff --git a/fs/affs/namei.c b/fs/affs/namei.c
+index 2e32899a3..cea5ce2fa 100644
+--- a/fs/affs/namei.c
++++ b/fs/affs/namei.c
+@@ -173,6 +173,7 @@ affs_find_entry(struct inode *dir, struct dentry *dentry)
+  struct buffer_head *bh;
+  toupper_t fn = affs_get_toupper(sb);
+  u32 key;
++ int limit;
+
+  pr_debug("%s(\"%pd\")\n", __func__, dentry);
+
+@@ -181,11 +182,14 @@ affs_find_entry(struct inode *dir, struct dentry *dentry)
+  return ERR_PTR(-EIO);
+
+  key = be32_to_cpu(AFFS_HEAD(bh)->table[affs_hash_name(sb,
+dentry->d_name.name, dentry->d_name.len)]);
++ limit = affs_hash_chain_max(sb);
+
+- for (;;) {
++ while (key) {
++ if (--limit <= 0) {
++ affs_brelse(bh);
++ return ERR_PTR(-EIO);
++ }
+  affs_brelse(bh);
+- if (key == 0)
+- return NULL;
+  bh = affs_bread(sb, key);
+  if (!bh)
+  return ERR_PTR(-EIO);
+@@ -193,6 +197,8 @@ affs_find_entry(struct inode *dir, struct dentry *dentry)
+  return bh;
+  key = be32_to_cpu(AFFS_TAIL(sb, bh)->hash_chain);
+  }
++ affs_brelse(bh);
++ return NULL;
+ }
+
+ struct dentry *
+
+Thanks,
+
+Forest Huang
