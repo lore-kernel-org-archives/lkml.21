@@ -1,149 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796042057;
-	b=sbQAEXWV59SlJZ4U6D7XWauAqce7xM8HJ5ulc3BnZ+KPY00Y8b4lDTRmDrWQdR0MuCwW
-	 sIf8v8z0KwKn8g/er681DezR1hHLOUbR+D8HJ+NCknUJpY5urhdkC+ENrq4Us0ROMXgdx
-	 ojd7BBWaEVKQdBAFhhY3UPUKVlWz6YHv4lvQdTvkd6xWwoATGWMPf1tNzVoz+gvkbVwAp
-	 2BUHWEkuN93jUngHAyekk7ZSlDqlRZSWtRIC13OHiTNXKqzsZ6dBlwc2zi/qzVMmOL2yO
-	 aF8yQPCA65laZFZmnvKL3MnO0NjdivRNHAXg9sNcNO0LbBcQMxczOIwwfzYiD6L/MTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042057;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Mi8VKIe4WStZtSub1bnoSpzLjL7EMeYbLBlqAYpYtHg=;
-	b=IIh1MjmklGFeAc9l7OfPfSA7aexFmMNppmD6T9iLxiTCO83cvJOrFbz9B2+u6txIjLM8
-	 s9T5nXOhMXoLzNrxfNIGM5fIz1ymevXUrXUj8pZ8REYP0uuz6a4Lpr8PDxTmTlLUtbuo2
-	 fkQ//k03Hmwh9GymjPUuUgHdO3+0yvpcsF0mQMA3AgpEL8xa0brKC8Pfi9TC5AEne4R1n
-	 hJE4LmjyiThQpKaMepruTbNLAmdEGegkLQuyrch4KOGDsXNuHqBHcbgO6vIe9jrZigiAU
-	 sKSCkhltyQxJb6CTLFPih7p8zNRN6/64qDH/hRpaIWt+YtM5ZH3PXySuNDtMP/6lpbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ph65d8U7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.28
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010028.outbound.protection.outlook.com [52.101.229.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796042072;
+	b=beYzYcf1tRlVu7L+Za7E3jhlGsnoiJUrhhcEG6plt51JPIR+8uoQbRfWUREtVm5maKMw
+	 /5RytT7Mx/g5aNLHz3tgu3o9QZUzZR6Y+3zgsQrTHHN/M+dyYnzjel7w0c9zAUVs+GNs1
+	 +iH+I4u5y7esB4FiVOlDMo4UnLMIP5Iy0rsHkXyURKEJBRIyvFqx3JZvCgpmBJdKrKhJv
+	 FGTBnUM8sA364CoUAbIf+UoSFH4mt35t6sZTJnl/OkPHr+BE/03q95BIsohhrMnhqzJfA
+	 2JCrHj1eD4eDNPuIlul+pbxjVpuI0jNoaZS664Tt3thYWSNf7pX5Ww/OJXg6G4CDRFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042072;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=TnTaEQSSOBSF4P+YgdosdfutyD7/zU+CiA2UldXHESo=;
+	b=Q/Oqac1JlY6KkjDyc6JwXyPI98RO0lCMfRdnd37SIA8hRGgfg/0JaNQnCIgfTtOuVKQ1
+	 lwKaRIzf08j8DgK72PVhw556fT+j6FjU1bL9rB9+z59t5P7uohoLAIe7b3tehTD1jUJGw
+	 SpevPsseT0kUVOdxZ1MpxlXdf+64C8X1sPBZTgc4JOuBDabaD3yzaPp8Bg5Ghm9nJNUIO
+	 j6qduSZ95uG0sJnCn76Y5bkuUIRrNmNTAXR/Kyw0gjoIm+nmnUuEHWZEbknjxs81W0+kH
+	 iYPnSEpjtf4RJJeHmrW77u+pTuvOnebf1hQDp+0OAO9ebQ00Z8hwsp64bkuLTG4OD8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MxVHam70;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C96606A31C;
-	Mon, 30 Nov 2026 12:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C96606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11039606A31C;
+	Mon, 30 Nov 2026 12:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11039606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ph65d8U7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hwVH7AridAC0HrSYY3j/fIGO/bKNeej5+Wjsg93k6AwwPOOEtjVE6BsU4F4xmy7rf/zdeANv+GGRhsp/pPBMr4wyht9Y15FFjC3NNecs9Xs+87XvR/K1tmzswWJTwO+KwrmiE8F/LYdYewdMJ4gjJkjvIg5pceVjvqdg+F2fKGvmxpxriU5b/w/n4S0cDpkVijKsISdZP92jSXYYKuXoQIgCQh5VmmvANwFVsngE4NZu5LqVTw4ylsD/KPkiNZlUvDxSx1I9XgDp9lu1Aenx1h8RU3oB/xXkL316mggrjGtIeTVNktQorI9Don7fWnRTX8CcGAJcJ+GNROeFTaKgaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Mi8VKIe4WStZtSub1bnoSpzLjL7EMeYbLBlqAYpYtHg=;
- b=FVPiIXby5LoaoDkjlE5JNmcLOm/+WBMu5DbclgBX95FKGiTkvM8DDT974j5ZW0dZtaA5kgtRh/xhrHQ484VnlfwIFrt47zzZta+vt3SBq/QEquCbKGYbDKg7jWPhcoNwILqxKC/9lfA+MarcufpBwLySwHdqsNI4gGYMS/MQC34IGz7r65r1/Xm2aavcCsjz7FrT88nlV4GklwEr00/Hcck39I6HN9VrleXHsUUKDR3cZgahGgGP/YWPKI1xYWX+gX0fDIkO/1S7XolwPzfKhYBAxd/dJwJztbizPPWwjnDxv3AjIZ1BWJ3drNrs23ZdavwLlhCxKhj7YRwTEVXacQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Mi8VKIe4WStZtSub1bnoSpzLjL7EMeYbLBlqAYpYtHg=;
- b=ph65d8U7zsMJA+XPiePjm2z5a58ctYlL/Pw+wN4/On5wdU3aLw3L9pPMj6H8F+b86YJfua6etcgflkb1KROTsun2Tjl9M6yCEu+vphD5naVSJSIXIpQId1SVqSb7br1P2e6Gg0S88IlnwmjKWhB0phbqGuLG78zIZ4+nFRtsGe4=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TY6PR01MB17547.jpnprd01.prod.outlook.com (2603:1096:405:346::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 12:34:12 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 12:34:11 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: "phucduc.bui@gmail.com" <phucduc.bui@gmail.com>, "laurent.pinchart"
-	<laurent.pinchart@ideasonboard.com>, Geert Uytterhoeven
-	<geert+renesas@glider.be>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>
-CC: Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann
-	<tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v4] drm: shmobile: Fix white screen after resume when LCDC
- is stopped
-Thread-Topic: [PATCH v4] drm: shmobile: Fix white screen after resume when
- LCDC is stopped
-Thread-Index: AQHdDfRzwMbKhIEuxkWYHCaY+WuqnLdHch6w
-Date: Mon, 30 Nov 2026 12:34:11 +0000
-Message-ID:
- <TYYPR01MB66037C880744AAB6F6EA875A864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20260707093004.987846-1-phucduc.bui@gmail.com>
-In-Reply-To: <20260707093004.987846-1-phucduc.bui@gmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TY6PR01MB17547:EE_
-x-ms-office365-filtering-correlation-id: 63b131a3-a563-4669-0444-08df4ede3cca
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|6133799003|18002099003|22082099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|38070700021;
-x-microsoft-antispam-message-info:
- S+jlqYfb/W3kmsvd+B/FkZi5kWEmBrpcDsjQs+OOFfq2nFYruMXuXe3BmmRNQKLG1aKzH1GA1hcee4AGNgz9KR1JwazT0sGUrLPaiI11Wh/gFsQHkCXEFONhhT/8K8NKOPbktazV+Npwhb1FuAuxTcStav1HiDHvyuKWNvx1PYeSeijA7ZA0SyXlfVudAwAnwE3tOJ0YaUNJuuDTGImql3YRHnfpyVODj6twJp+VoKXjSnDy6h9v316IIvFYxcJZAJP/i1okQYgHP1TmhZAywekG9jDd35Ik5hrivqnvi2mZJcQ+LUgyJqxB2DenzLp/g5PNYIT1ujypAOXc2QeLjht2eTUq2/Y2GR2BU2XczFoC+Oc/RGsj+lMXFMVyBTSIOeR8KQNs3RbBTLZcgmz5Qp1fp1RBvd2xOrOqZsK5afqc+2mNZhLsowDBbgbdB1wlQhHiuOP1YLIk2hF+q1qdDW1f+Lpdbx7a6Yy//woyyJkU/lowdIYZY+djgbUw2R53nd2DPKjc+iO5kXvTFMAjKMq9tGk49jLVSjyR6Z12W+WfGyvLwgC1Ix8YSB0UhKt47SXfha08l4RLmHrHjBKuqN9PTn9Unrii6niiMohidDx3NJvYIkHZeJoJ99Bh/BZ1f0HBFo2LsCS5kNf9R8HiA+z8tU7u9AiR5pMFQKwSlqSzsFEE4GJa+pOe0Id5HD8iKQmJ6fh2SlVnzU1asK48GnJ2mOZIb3yzfbNycS+NAtc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(6133799003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?fkq14+C3Xtnngvo/S0pT8L754d2bNzN0k7ClLqSq1+WnglYVoVsz/JeLZweN?=
- =?us-ascii?Q?oqJ68A2h7eUjLyqDqyafwtBpzVp5pQ+r8EF4fNSMDR6ixbg0E6mEX5hpdfQG?=
- =?us-ascii?Q?hvxP6j2yjC1YwxV2xrCuP7aeH8SIgNMoQhQMHgmdNnlIcsildEexjhhQCSnU?=
- =?us-ascii?Q?ve7/kNv/2sTeTqpb5S9wryT8nGokk6kekq78Qyhf6CVqGXDeL4icbJb5wJhL?=
- =?us-ascii?Q?aMUy+vq5OcJjwnRhQwApCllZ9imsIxoinbtteooM9++igOuLwgYpd0kArLFq?=
- =?us-ascii?Q?sGdVcMkL88tWQtIOg6RbOROGw/jzue/j5+xggc/L5YrXOLK+gFwHWzJKKVxF?=
- =?us-ascii?Q?HyD39J4gHCCI8VXh221izJW5eLYXj03y1xtGeAir/p/AzhICo3nrx5n+K0BR?=
- =?us-ascii?Q?wnTsAjKDhVxAXH/Q5HoI8axKX8BGmFFWJDWKOFAVEcAVzUnd1QpebtaTsMtn?=
- =?us-ascii?Q?DHDYTSlkGwTI5LGwpnyGCGCzP0pwuCsQp65q3BpdIwVPl8k3nrVSVP3CQFJ5?=
- =?us-ascii?Q?pdBfdMIQLc6znp8eC1XQ18ybaVGwcZ/EKhNum6C7J++/p2druZvSE2O4QoG4?=
- =?us-ascii?Q?zEWGAFNX45UEANrwu6FtvJboy3Twfz92x1GedQux9o28kyq0ilASMbGvAFZk?=
- =?us-ascii?Q?j8ccDOEBvMU/1+VU20P4NsJCBIb67BYLJA3n1FeCLSBn4pH/VNq76HCcTpp1?=
- =?us-ascii?Q?Iv8DxrscfHjHJ5uLcd+5dWJhcSfCCaPfuPrH3NNYpijeyIyqDvetAQU1e6m5?=
- =?us-ascii?Q?pKtN4lrrxCFayNn7yjt8RCTDzTRt1KusAeipfr1ZoEuo7uUV0D8cFIC+mYXC?=
- =?us-ascii?Q?BH+pus/GmwdZyiLYasiCd3NL2jlOU/qG2O+YbQ/VpVWFTftjTmUspCVS3OYY?=
- =?us-ascii?Q?JbwjSY+FX9ZpfLzXZmtpmpGttZ9kqdh6r++L7FimU97ZmE6lbKMfq2Fx++Ae?=
- =?us-ascii?Q?fO5vt3lYtQmXxt6XRZY3MyHXkn2CvuCEKgNjDJ3G46ISjKqHX4o4YPRGhXJE?=
- =?us-ascii?Q?jz68nwnvZ5j4z7L499Ku9CSE5u9HLJ6QqaLhWj/bneWWomTTNRWHsEju5IEw?=
- =?us-ascii?Q?rqidsPONoA5ceSqMZ8cUayTq1VtYnIagW4RPi9sQl1tP6kXqcYlj9U0SvVwK?=
- =?us-ascii?Q?X2oN6VgZC9ntHitilckipE6g7QwicAnS+I+Vl7BAkL5U4t46xOAjuKLItGK4?=
- =?us-ascii?Q?nzVwFMak9NSymleImcP+NAFfiKtlsUDCatGGxDrrdCb4EVGCHhflUuWQ+2WA?=
- =?us-ascii?Q?gYEmU3YpVigajxjhP+GMUe4vaoji24vBzX9cwgAPnweOti0VH6dhMuLRPEmr?=
- =?us-ascii?Q?fJgOkhPkc1zc/uJLJQQUarmmuETMxvJ5BLFe7xeCNDw31PqVmD6djVWkcefD?=
- =?us-ascii?Q?4GW0AsJd/BzFYaUXC2kBTysDkj1Ecf4oYiksWC7Bz255E5f5J2JpwrPN6OBp?=
- =?us-ascii?Q?6kGHdnZUjKawu4U/OdnKFijWJ7nhvZv3ZfO6NXnOfkjAiG+7pjQI3zs1QjIb?=
- =?us-ascii?Q?nK97gwwZJYfjJsbVxw0UfCOQkE4JPvgqjtm3WBobemr8dkEfkJVIUdGOmrG/?=
- =?us-ascii?Q?48fEEjSPaYH+x+yN+nKw1tiv78KVcUm54pEJBNxpC4wpCCuUDnKqR7FAEsyx?=
- =?us-ascii?Q?SHp16Bt7VH7Qhgyx0d/v7xjwDUmVqtG7/TgReC47ude5IFr6S4mTMdl77yZA?=
- =?us-ascii?Q?1MlPW3PXJVWWeBoA5Eau+cHmrXQV+sQEZ7S9FjczKiuh9qXaZFuSaAw7Hbmg?=
- =?us-ascii?Q?cIdPC1bTfA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MxVHam70
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Tn
+	TaEQSSOBSF4P+YgdosdfutyD7/zU+CiA2UldXHESo=; b=MxVHam70UDEurspFnZ
+	Fv9rDYE4p3wrc3wbpF3TJOeSYfIsFx4WOAm8/LqpUHIy0UDjflucbi/vHIHkC1bX
+	+o6Hz79LDgRVeOJAuURPnG+iyhMCs0gVqE/RVbwr5f5yO3XTTbrhSj1FhBMqFSvg
+	1lzkcEt3T0hYbQaj3IYLxgYYE=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgD3wTYbbQ1rCAmtJA--.44769S2;
+	Mon, 30 Nov 2026 20:33:31 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: gcherian@marvell.com
+Cc: herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] crypto: cavium/cpt - select the skcipher API
+Date: Mon, 30 Nov 2026 20:33:29 +0800
+Message-ID: <20261130123329.72253-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -153,63 +62,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63b131a3-a563-4669-0444-08df4ede3cca
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 12:34:11.9223
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: fMtN/t6eG0cimlFOpipnx8WqdNUQ9OPpRBivSPrchpvNBgKuWCGZ31bqgbX6e1vXhmwTiyGAiUIwQ263Nvbj6RidZxUSiUoaTtvjereD6PA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY6PR01MB17547
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgD3wTYbbQ1rCAmtJA--.44769S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKryrZF17GFWDJFWxur18uFg_yoWkurbE9a
+	y8uw17XF10kr9rG3WqvFW5ur1Fva4YgF9rAr10qF1SqryfWrs2ga42gF1kZryUAay7WF9r
+	Zws29r1Ikw17GjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRRbyCDUUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7ht-SGsNbRsCmAAA3I
 
-Hi All,
+The CPT virtual-function driver registers skcipher algorithms with
+crypto_register_skciphers(), but CAVIUM_CPT does not select the
+skcipher API. A built-in CPT driver can consequently reference a
+modular skcipher provider and fail to link.
 
-> -----Original Message-----
-> From: phucduc.bui@gmail.com <phucduc.bui@gmail.com>
-> Sent: 07 July 2026 10:30
-> Subject: [PATCH v4] drm: shmobile: Fix white screen after resume when LCD=
-C is stopped
->=20
-> From: bui duc phuc <phucduc.bui@gmail.com>
->=20
-> The LCDC on R8A7740 may show a completely white screen after resuming fro=
-m suspend (s2idle or s2ram).
->=20
-> After resume, both Set A and Set B registers are reset to 0. As the Frame=
- End interrupt is not
-> generated while the controller is stopped (DO=3D0), the hardware register=
- switching mechanism is not
-> triggered.
-> Consequently, Set A remains at 0x00000000 even though a valid Start Addre=
-ss is written to Set B,
-> resulting in a white screen.
->=20
-> This is a timing-dependent race condition. In some configurations, debug =
-options slow down the resume
-> path enough for a Frame End interrupt to occur, which can mask the issue.
->=20
-> Fix this by priming both register sets with the Start Address while the c=
-ontroller is stopped,
-> ensuring a valid base address is available immediately after resume.
->=20
-> Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-> ---
->=20
-> Note:
-> It was originally posted in March and has already received both Reviewed-=
-by and Tested-by tags. I'm
-> resending it to bring it back to attention in case it was overlooked.
->=20
-> Changes in v4:
->  - No functional changes.
->  - Resend.
+Select CRYPTO_SKCIPHER from the driver that registers those
+algorithms.
 
-Applied to next.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Cheers,
-Biju
+Fixes: ac0d3d130f90 ("crypto: cavium/cpt - switch to skcipher API")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
+
+ drivers/crypto/cavium/cpt/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/crypto/cavium/cpt/Kconfig b/drivers/crypto/cavium/cpt/Kconfig
+index b987405..5add6bc 100644
+--- a/drivers/crypto/cavium/cpt/Kconfig
++++ b/drivers/crypto/cavium/cpt/Kconfig
+@@ -11,6 +11,7 @@ config CAVIUM_CPT
+ 	depends on ARCH_THUNDER || COMPILE_TEST
+ 	depends on PCI_MSI && 64BIT
+ 	select CRYPTO_DEV_CPT
++	select CRYPTO_SKCIPHER
+ 	help
+ 	  Support for Cavium CPT block found in octeon-tx series of
+ 	  processors.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
