@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045225;
-	b=GdE6UhQn7pFHBV1buDY068G5mFrvWuw7B4Hro5wytMjKF6gmuIxzvg7Hrds7XM/yEm5P
-	 PpDUvAb0cA37RNmwFo16OEVkVpttf6cqCs45YBxhaCr87ACUqpSrn1WZrjtv7ZGDpf2GO
-	 faj8wKPoWdNZtwVTuNkwxbxWu1y2zHsFtyCJTMVm7ztV7qxl9UVz/AXh3ESbTo9JdGpof
-	 hdJP72XPu7LWHqDEJUFz8piXq+o6PFs4STXOOnB50BJYFYnmM5nSbCBdPsBzM8ucRzTMg
-	 YLFR0cXrc7Ujt4plFBbbWuvvF6S/pPmQkULxzZj726wlVeVsBNNMlCWmvatZ2zS+x5g==
+	t=1796045247;
+	b=Z9JxKbfzOau7O5fLS/oZNY40Jw9+WG7heY+xBKj8r3w7CLqno2A6wBhMSooqiJOqe2+c
+	 QYsj4o1KKEHOhgtrxitafKSrFKEYTsmgZd6YefUlzRdhmC0OqRuyRCLdZ2fGhyYWjQXsF
+	 soxayY4wSIoIRQmoBGOaMvkMOD6uviUxjbXCiOxEWTpmwF5iFW0GEo2DoMNQlXWoRepjP
+	 LT+5v4fKHfyW2Vrc99iMKf6/+dlzaF+H0zVJHNSh4w2fCgr+r4T3SHq0XyZpXzCMYOf0b
+	 C6nOLJZS1wxir0smr0qThuS10SyhtDaeIGRvPgVrRfysqLzRLKvwrNZqHPctw1q1jNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045225;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
-	b=n+dFZ8BB/jlElTdorix9IiYgY90M0hDqW1k0xjjWYq0pyvzn514qeN03DN7Dk+d6dnNe
-	 BfxRyPl3rGbpVOvPCnlGdGT6g8a6OvccEair8FV+mEfcZX9c4kZVzPThYnapMbxNsv7Rt
-	 8Xn4vs7GzUAlmS+gnux30Bkw1kVwTCt+Jdcynkde2b/xfFabWob3dnHKTDH0SYICUl+/g
-	 C5CDQs92A2wFJjZY9B8XvM04omwsqNdxXLeYbouTwgCj4mnTCCeCP3bGfN1KwQGK6/OED
-	 vAzh3hpbUvWE5wyoRFTe741bYRv4+lDaY6ESecyPUfh8FT+GCdnKNsREIMAFJYPFztw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045247;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=VZBJ22aRkzNrzQN6Z0LogRA/f88wP6LwLIR5KXtVJ4I=;
+	b=FpmJnhbU2hsllvRr+SfJjU8j+wtJ3eU0pBHkYA1RvoS7ZUHuZpSGgJ87rwMQS6ETzcvy
+	 4VWezSMMUEeUIN+eSW+xXVQDd0sbH9/1eIN8bv7EgSgkVCTGxmri9qGKD5HaUhY5zgZ5u
+	 gLuY2g6PmQJboAEN5YNzu4slfsxB0r3nzMfKqs9TiYeXAPNtbaYkEg82AafaJ/JgQeDka
+	 WsdO8xkKLY7Hf9H1udWDHdFHpKxtbcibCUuzgpJ6BcDf8383eIJtfVhHhIc+H8AmnVZ/h
+	 Y12AEXyaaOJRdD9zrrlgJXqQNq1IDWx8LqAoq111AJJD2iXDFs//uyR7Z2n/9FciJTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YkH7jD/O";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NKbQzaGn;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70888606A31C;
-	Mon, 30 Nov 2026 13:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59757606A320;
+	Mon, 30 Nov 2026 13:27:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59757606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkH7jD/O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E1E1F000C1;
-	Mon, 30 Nov 2026 13:27:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796045224;
-	bh=cTHV2saN7uLld3h1c7S5YfHR901rXFMIgH7LHKkHmcM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YkH7jD/O33RA6Xj6fF8uHseiX44nvR76XcqoZ99L2zwRcc2RB3gwnpsQesm8TofbJ
-	 ZNcCKfwVYKrs0c9NK59bRRIzFymk1OdOUfEu7cMMoIlZmH4f6XDVAr2OoZWAqqIcJN
-	 kqwQQB2PCpuJTngYiKvyS0lluL/7rbLoGj99qBPjxIqXAMScv5rxdHopSGV5jUyUvg
-	 XNF/6KJJGTo2kK+1wFTuQF48fpzZ7xbfbXXQUQc4lXw7OcNWs8QHmfYdj6lAr1f3q8
-	 TIwjGkGQYXajpzF44lTDGKWSbKxx1TpdU0eaFTRi0ju2N0EhZeZkpjZrUS81UMN2+B
-	 QOx8QIGEDDpCw==
-Date: Mon, 30 Nov 2026 13:27:02 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Salvatore Dipietro <dipiets@amazon.it>
-Cc: linux-kernel@vger.kernel.org, hch@infradead.org, abuehaze@amazon.com, 
-	akpm@linux-foundation.org, alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, 
-	dgc@kernel.org, dipietro.salvatore@gmail.com, djwong@kernel.org, 
-	hannes@cmpxchg.org, jackmanb@google.com, linux-fsdevel@vger.kernel.org, 
-	linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
-	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
-	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
-	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev, kas@kernel.org
-Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
- for costly __GFP_NORETRY allocations
-Message-ID: <aw12ZA6QugnWNSnX@thinkstation>
-References: <20261001082152.2879289-1-dipiets@amazon.it>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NKbQzaGn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=VZ
+	BJ22aRkzNrzQN6Z0LogRA/f88wP6LwLIR5KXtVJ4I=; b=NKbQzaGn1bwiFvVBA0
+	G8vZ7T+8ChWP6i1nPwNYQwJNfaGmMx+1LRtslawFx9Jb1GB0t1GOwBEObKobhyV9
+	tf/KDLqLEF+6p1jjf05cLzgxUBKlTcaQJGhHFYyu+RFkhh1wNmCH7Vx0Y3XnavOB
+	w4EKx8acLB6xNAnLfHMtQlIcU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3X9SQeQ1rm5RpLA--.61143S2;
+	Mon, 30 Nov 2026 21:26:41 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: sboyd@kernel.org
+Cc: bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] clk: sunxi-ng: r40: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:26:38 +0800
+Message-ID: <20261130132638.83998-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,161 +67,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261001082152.2879289-1-dipiets@amazon.it>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X9SQeQ1rm5RpLA--.61143S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrKryxWr15GF4UJFyfKFyxAFb_yoW8Jr4kpr
+	ZrG3W8AFn7WFWYy3W2yFyfCFWrW3ZIqFWUCr9Iqws093Z8ZFyS9wsYga9Fg3s8Ars7Jr45
+	t34q9ayfJF4DAa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU5HUhUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RGgaWsNeZFG6QAA3U
 
-On Thu, Oct 01, 2026 at 08:21:51AM +0000, Salvatore Dipietro wrote:
-> Commit 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
-> introduced high-order folio allocations in the iomap buffered write
-> path.  When memory is fragmented, each failed costly-order allocation
-> enters __alloc_pages_slowpath() which runs direct reclaim, direct
-> compaction and drain_all_pages(), causing a 0.38x throughput drop on
-> PostgreSQL pgbench (simple-update) with 1024 clients on a 96-vCPU arm64
-> system.
-> 
-> The root issue is that direct reclaim and direct compaction are too
-> expensive for hot allocation paths that have fallbacks to smaller
-> allocations.  __filemap_get_folio_mpol() already marks higher-order
-> allocations with __GFP_NORETRY | __GFP_NOWARN, signalling that the
-> caller can handle failure.  However, the page allocator still enters the
-> full blocking slowpath for costly orders with __GFP_NORETRY, which is
-> unnecessarily aggressive when the caller will simply retry at a lower
-> order.
-> 
-> For costly-order allocations with __GFP_NORETRY, clear
-> __GFP_DIRECT_RECLAIM at the very start of the slowpath, before
-> can_direct_reclaim, can_compact and the nofail checks are evaluated.
-> This makes the entire slowpath treat the request as non-blocking: no
-> direct reclaim, no direct compaction and no drain_all_pages() IPI
-> across every CPU.  Reclaim and compaction move to the background
-> instead: kswapd is still woken for reclaim, and it wakes kcompactd for
-> defragmentation.  The system keeps its long-term health while the
-> latency-critical direct allocation path no longer stalls.
-> 
-> Allocations that also request __GFP_THISNODE are exempted.  That flag
-> pairing identifies the local-node-first THP attempt issued by
-> alloc_pages_mpol() (mempolicy.c), which relies on direct compaction to
-> form transparent huge pages.
-> 
-> Clearing __GFP_DIRECT_RECLAIM makes these allocations reach the
-> !can_direct_reclaim bailout, which since commit 4c0ed883e051
-> ("mm/page_alloc: fix defrag_mode for non-reclaimable allocations") drops
-> ALLOC_NOFRAGMENT and retries instead of failing when defrag_mode is on.
-> With vm.defrag_mode=1 a __GFP_NORETRY allocation could therefore succeed
-> by fragmenting another migratetype's pageblock.  That is the wrong trade
-> for a caller that has already communicated it can handle failure and has
-> a cheap lower-order fallback, so exclude __GFP_NORETRY from the
-> relaxation.  The exclusion is not restricted to costly orders: any
-> __GFP_NORETRY caller has said it can cope with failure, so failing is
-> preferable to fragmenting for all of them.
-> 
-> Test environment:
->   Hardware:  AWS EC2 m8g.24xlarge (96 vCPU, arm64)
->              12x 1TB IO2 32000 IOPS RAID0 XFS
->   OS:        AL2023
->   Kernel:    v7.3-rc1
->   Database:  PostgreSQL 18.4
->   Workload:  pgbench simple-update, 1024 clients, 96 threads, 1200s
-> 
-> Results (average of 3 runs, TPS):
-> 
->   Config                                       Avg TPS   % vs baseline
->   v7.3-rc1 baseline (vm.defrag_mode=0)          58,602               -
->   v7.3-rc1 + this patch (vm.defrag_mode=0)     157,246         +168.3%
->   v7.3-rc1 baseline (vm.defrag_mode=1)         109,012               -
->   v7.3-rc1 + this patch (vm.defrag_mode=1)     157,778          +44.7%
-> 
-> Link: https://lore.kernel.org/all/20260403193535.9970-1-dipiets@amazon.it/T/#t [v1]
-> Link: https://lore.kernel.org/linux-mm/20260420161404.642-1-dipiets@amazon.it/T/#u [v2]
-> Link: https://lore.kernel.org/all/20260710143437.12379-1-dipiets@amazon.it/T/#u [v3]
-> Link: https://lore.kernel.org/all/20260904115629.3993331-1-dipiets@amazon.it/T/#u [v4]
-> Link: https://lore.kernel.org/all/20260911142102.2294202-1-dipiets@amazon.it/T/#u [v5]
-> Fixes: 5d8edfb900d5 ("iomap: Copy larger chunks from userspace")
-> Cc: stable@vger.kernel.org
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: David Hildenbrand <david@redhat.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Johannes Weiner <hannes@cmpxchg.org>
-> Cc: Matthew Wilcox <willy@infradead.org>
-> Cc: Christoph Hellwig <hch@lst.de>
-> Cc: Dave Chinner <dgc@kernel.org>
-> Cc: Ritesh Harjani <ritesh.list@gmail.com>
-> Cc: Zi Yan <ziy@nvidia.com>
-> Cc: Dmitry Ilvokhin <d@ilvokhin.com>
-> Cc: linux-mm@kvack.org
-> Cc: linux-fsdevel@vger.kernel.org
-> Cc: linux-xfs@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> Acked-by: Zi Yan <ziy@nvidia.com>
-> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> Signed-off-by: Salvatore Dipietro <dipiets@amazon.it>
-> ---
+ccu-sun8i-r40.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but SUN8I_R40_CCU does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Hi, just wondering...
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
->  mm/page_alloc.c | 21 ++++++++++++++++++---
->  1 file changed, 18 insertions(+), 3 deletions(-)
-> 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index 12fac9084c48..64d09964ca77 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -4784,10 +4784,10 @@ static inline struct page *
->  __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
->  						struct alloc_context *ac)
->  {
-> -	bool can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
-> -	bool can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
-> -	bool nofail = gfp_mask & __GFP_NOFAIL;
->  	const bool costly_order = order > PAGE_ALLOC_COSTLY_ORDER;
-> +	bool can_direct_reclaim;
-> +	bool can_compact;
-> +	bool nofail;
->  	struct page *page = NULL;
->  	unsigned int alloc_flags;
->  	unsigned long did_some_progress;
-> @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
->  	bool can_retry_reserves = true;
->  	unsigned long alloc_start_time = jiffies;
->  
-> +	/*
-> +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
-> +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
-> +	 */
-> +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
-> +	    !(gfp_mask & __GFP_THISNODE))
-> +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+The issue was found by our static-analysis tool and manually reviewed.
 
-Does this apply when the order is not costly but reclaim_compact_order
-is promoted to a costly order by defrag_mode?
+Fixes: 17de4c857b1f ("clk: sunxi-ng: r40: export a regmap to access the GMAC register")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-> +	can_direct_reclaim = gfp_mask & __GFP_DIRECT_RECLAIM;
-> +	can_compact = can_direct_reclaim && gfp_compaction_allowed(gfp_mask);
-> +	nofail = gfp_mask & __GFP_NOFAIL;
-> +
->  	if (unlikely(nofail)) {
->  		/*
->  		 * Also we don't support __GFP_NOFAIL without __GFP_DIRECT_RECLAIM,
-> @@ -4918,8 +4930,11 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
->  		 * Reclaim/compaction cannot run, so defrag_mode's strategy
->  		 * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. Allow
->  		 * fallbacks rather than failing the allocation outright.
-> +		 * Not for __GFP_NORETRY: those have a cheap lower order
-> +		 * fallback, so failing beats fragmenting.
->  		 */
->  		if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
-> +		    !(gfp_mask & __GFP_NORETRY) &&
->  		    (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
->  			alloc_flags &= ~ALLOC_NOFRAGMENT;
->  			goto retry;
-> 
-> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
-> -- 
+ drivers/clk/sunxi-ng/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
--- 
-Cheers,
-Harry / Hyeonggon
+diff --git a/drivers/clk/sunxi-ng/Kconfig b/drivers/clk/sunxi-ng/Kconfig
+index 6af2d02..82e7322 100644
+--- a/drivers/clk/sunxi-ng/Kconfig
++++ b/drivers/clk/sunxi-ng/Kconfig
+@@ -122,6 +122,7 @@ config SUN8I_R40_CCU
+ 	tristate "Support for the Allwinner R40 CCU"
+ 	default ARCH_SUNXI
+ 	depends on MACH_SUN8I || COMPILE_TEST
++	select REGMAP_MMIO
+ 
+ config SUN9I_A80_CCU
+ 	tristate "Support for the Allwinner A80 CCU"
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
