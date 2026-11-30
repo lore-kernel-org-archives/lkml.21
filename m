@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078520;
-	b=xI5S5n8xBt68nag3ltMb8ZjswVeDsfgd06kyNN4MouyP7QIlYQ4pHcM3VWujKeclVH52
-	 uzNnSwx3CiXa139ewwg3lYvMaI4+ta4l57k15ltNVU5Ey0/YDu0tR294Udi+mmiTxAEGK
-	 fNTxM3FvHq/hivL1+0GgC7krgp+EecCO7BawwxkhTYE43HS/J0jLWmiA9vI4/IAa2//Ly
-	 cQkzQ3D4f6sk2nJTrl7LZC6rr4SUroSiEZXm8a2rPFFsYo5A6rDxOoXg94uYZmfRS6kdc
-	 cmm9mC570iJ9mMcpclqlLeh+vsViNZDXrXJv9dWNo9RC0RQ3v5VZEwfbJT+MJOnVfGA==
+	t=1796078618;
+	b=dYkmJv3Rexi5yQRydaBw2z6aTFG6q2fWGJ+W/eom54ED7sHtQgmOpPLuaw5lGb3Qju9e
+	 gB/crwXPXCZG9Okn33FK++VKdU9kwEjzhkaxVSuskmB3J99VTuWWwPLbb9Ao2N+on0gPw
+	 7j+Q0Nc8nUH/tqgiJV9TLaSQTRPHkf6C6azdmMb1rqXyGdkER7Roh83lCZVh4o8vvUQq9
+	 2/mA0OZUN7MpA0nqIrWQ1wGAT1b/32wQdW7iSLB+wBzIil8x6Uc0h5neXUNqc0C/g6zMm
+	 NGz5FfPjETrXWDbku8l/1XRcS5kOLPzi7i7N0f4P1isyODSg32AVWhN834/oTumZ7vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078618;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
-	b=bAq0QbEEzNrteGdyCwLpe/+VTCfRdOI3VFPS1iSZgHvzVxRtpZGgKV36SnTZEced5sqj
-	 r128XcU3+9TivUhB/UNN6IUUM+tZuYl5I96VpLsILrct+nXXN/htIGkOKiFAhjXit7jpT
-	 KfFQsDh0iwj04q56D8IjrRZEAICH8zdr06jr3paMA+U7/ziap9CcEOsLLJcphDaEbWo/G
-	 8jvbm1/Pb6dvnIK+mmpJYZ3fBc9Y8+h9uvbB74JKZuUYxKXFqkGLf9CZL7jm/LFuEutDi
-	 yC3w2joYACuzfG3MNDO1k3pf9wqxj7Qfkn/Kf2WNqX7yl2c8tGgNzlaP4Uqug2liAXA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ljCwTfC5rDPBC0zSsr5kzXhc/Bzi0NThj91FwqUfTQc=;
+	b=nEJIa+Ep199lJXDQ1uQgDLkFSdNRjdEVrJykl1w7/Nh7BeVxSm1iwHXpu/7Bn/bYQrmw
+	 yWi4OCqQDByAHfjv8+JQpJ8d3KAmo8xrgV5DruAnFme6jGxW9AEHtcCVgEX+NfcQohmPl
+	 RsSyw9bdq+FmQ57PmmfzkzYjGgj7meZbD4c+qKHpX7ztrroOxUUdEVi4Bx6aDFspAzsod
+	 i+t+Nqu7uM4hM3hS0QgrxwMe9M2Av5SmkyugrqkX4pRYWUKPJ01IZgU26HtJYB+VR93g3
+	 BPOxJSgG1KQRAJI+tyhtzK4y8RnPnyc80hievoIVAzinXTBtYOjicrQCBSZghJGz8Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=W84Yp4vy;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gi41KAP4;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7069606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7069606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CC9606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:43:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CC9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=W84Yp4vy
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94960131b30so1002684385a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:41:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gi41KAP4
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso16455259eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:43:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796078518; x=1796683318; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
-        b=W84Yp4vye86SFhU6H/Vf4is25k9K+x5C1srqJFn4NnfJtVtLC3PP5qL8ibM9H2x5hp
-         uCzJBgYQe70GN+dDVBOSoBNyFLDQ3hNX653Tszy2WwZG8erP+E0INMQBM1tGqY/+Fjnl
-         IYzI9xl+vk/zZD2uKNLn4CYgbVBXYrm2PltieXevE29lPS74MlmZ9HacYdC7m1Y0ba5C
-         6Fg2S3iU2k0YqhvE4/5CC3J96i9nJAy/za378EVIckAN0XLRLq7LT8sCUMaGnDH+UUII
-         wD4/mxsZyvTHgH7NV4AVzSi8zqpbM/9rtWPy5A/i//T3QsoDSHLhY2yAA+j/Njs/jyiO
-         HgLg==
+        d=google.com; s=20260707; t=1796078618; x=1796683418; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ljCwTfC5rDPBC0zSsr5kzXhc/Bzi0NThj91FwqUfTQc=;
+        b=Gi41KAP4bgS/aMqopEhfLMIZ0nPesOWTJHcP4SEPNihfClEK/9aBUNnjCPSPPBfcm4
+         kDUqFpyWeb2ToOnxn/tfUb+C+oc7D4rAR5rWc3ae1oVN4SQtHVGOLifqrzIChlSK55d8
+         M9A+QEING9OxPCKjG1fWBOGXT5xAvsydqrrBHJM2aS5R5sCbiNh6gQE9ns5Ns1fHX4st
+         GZPrQ9RxeO+t1oW8LOHpS/i4BpDRU2d9RXUpOPy2hZVdAMaFUx8Q+TQfjfiuMu+H1jDV
+         R2FBUu6RZtn/DA70cM6P4mu373z0jGSRrw7PVjAgP4RLWsINzAbXNmI8jKl524PUZqZt
+         Wzdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078518; x=1796683318;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796078618; x=1796683418;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2Ti4oC34FwT9UyrsVvfSJW0F8NguvOmdJxqFC8bZEq0=;
-        b=pu8Mpqa5jy95FX+kmFa7fyu20DyYEL/SdauOCpxcwclJO7g+JCw90C8gQBQkBynqdl
-         Jaq50cB3ZLsdBug5jg4VZ89gdE16OarV5WKXBiTuA+wjtsIQGoIINVAWwhDeGKIHaL57
-         ciL5U0S9fp3aXJL4ddkW6+wOu5w3Xhh+EL9hmJ0o2/VocK8dXVjIklY2ed99bh4uzqX0
-         mG1QwAdFb3MAfu/K916lDLd7MjugmacMiof5G4Ui1E4rAjGkzmsFremBYEgdhU211AwM
-         IBofdGwyyr+eIZ325jkGRWFH1RAYTPvtvgcoi1ME2glorvdNWyHCsd/qjMKtuq+8Zu5i
-         7EqA==
-X-Forwarded-Encrypted: i=1; AL+hErF8tuwEkBB2alIqD5YFEC6UYeB8OH0c/QX1HdvAIh8pJsgjkYEu9eOuxI8GwQRkdBU/C3NPmdouQeXqa/I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/N4aL5IOob9eQbOjWPSYyM9ANWKYv7GblOj5cQpkIrih3siuM/
-	YxcJDn/cjWBxf085mbluPFKW5bCHtyRHJIE+7pZONLOvjWUoM5fL0Ms3S0EOPKGY7eA=
-X-Gm-Gg: AZFdTZd4gr3A0ALYl9e2ZfYNbV1LlJIEkw3tIB0UkX24Xmzg3Ux2OGvvRIFe2dHnAI0
-	Df5tjb+Ugv7Us4dzyIXEHZjmi54OHpf/pAx9DvnAsBYKere7SRc2UbunSOWd6LPYC4YY7MApQtN
-	qdkqI7sbdPWIddhPLSBqGMjNdNT8Ww4D02iJeJkUHlPeckuTezz8Yv2WO6wTxldiMFhzier6OMz
-	4OSFqgRsAyJJRCPsg0i2h0JEgLvoxBbdRHptpNIcWoPzjKWKJ97BYibv4me4tXZx7kiq31zKLh8
-	39vtlwU00my9pfY4O332WrWrTMHNmHLNsUqZdvkQ1msm1za98uj7n6dTrbWRfzOC2WAZhNotho5
-	gJ7Q+USQoJUxkAHuezCA6sDUKCxLXJCuJGzXzSWihITyeA6hR/upxVsPoFLAQjPXSoghv0dc6Wx
-	E+NyjDdFI0dnELgtrWAjxBbPqbOQw7uIMnHgPxbiFiu+73V03g/mz7LPrJYLr+n0CqF0ap1ErlQ
-	2/4iga6P2fooooN8ylnKCRs6bW8ilR61Pi1KFg3Bm9PKvGfYv0EM69410nDiwnPhQBNmgTLTO7q
-	7fL9hiupkAfJYrvn7Eu8MAzC2f7PEiJNAENLfqJnlc4+hUCmVV0eqXxEFnqYhknVfOFXboG2DnL
-	D0DEfRC6rH2exUhZ1/1iBmNQNntvN
-X-Received: by 2002:a05:620a:27ce:b0:949:9388:41db with SMTP id af79cd13be357-949ba9f1bcbmr6728232885a.58.1796078517821;
-        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca6a0693sm2422051385a.20.2026.11.30.14.41.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:41:57 -0800 (PST)
+        bh=ljCwTfC5rDPBC0zSsr5kzXhc/Bzi0NThj91FwqUfTQc=;
+        b=Fbs4cenoK4CYGOCAErfDu3PgdTEXQored1DXW1TvyurvUiaesNo0mXBBlEnqLx8GIP
+         D4tk9artNtwgntG4TYfM90UGAWoZfGLtTFJub41JqL4jR9jgsgWaNQCouhrC/P3mu4bm
+         Aa19PnwSEW5jzxDp6PBRbhXQ5JulX3MOm4foZwC35nJWiEDk0iXcZSnivCbAXBUiliZS
+         mapAbyHF++DeO/NOeY1D/PeGfNZ+XNFo9NwzeXLAztnS51/+SsB+lePyQJddJuh9o3MT
+         AmaLNU1vmBFumr3O6Q3NplvhZaSU8CIIrlA7xLZCzYI5efu2w79Z+BK2Hf1iMi57wZVx
+         NujQ==
+X-Forwarded-Encrypted: i=1; AL+hErG3ruD8Fi7LpVyMSsdCfXsTEaibhIz43x1FVG+1b2gEmBtjD9O9oAsUfV+2S3TZnfEk9QMQTlxP0DRH3k4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rMmigkBgwChJ8h8Kr23x+u0ADqdcjwavOrN8D6ez8oMpBgnXN
+	tPttUSrDcC7d3FCCAyaBzMIrP6lZfX2bLEZI8wKgIielLFlFBDWyUUvPEkpvnwMrzLp8CkJtx+B
+	IzCNcGI7XqQ==
+X-Received: from dybqf1.prod.google.com ([2002:a05:7301:6481:b0:386:a9a2:8031])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:4143:10b0:36a:1f4f:3e9
+ with SMTP id 5a478bee46e88-386b1067bf5mr28802405eec.20.1796078617235; Mon, 30
+ Nov 2026 14:43:37 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:43:28 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,112 +75,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
- files
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-Date: Mon, 30 Nov 2026 17:41:55 -0500
-Message-Id: <179607851565.412063.2683253406086915180.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130224332.79575-1-irogers@google.com>
+Subject: [PATCH v2 0/4] perf tools: Fix thread cache race, stat per-pkg delta
+ bug, and memory leaks
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Ian Rogers <irogers@google.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> A process can resize the underlying shmem file of a SysV shm segment or of
-> a shared anonymous mapping through /proc/<pid>/map_files.
-> 
-> We account these files by their size when creating them and unaccount
-> them by their size when destroying them, so resizing them can underflow
-> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-> that are charged to neither.
-> 
-> Consequently, an underflowed vm_committed_as lets the whole system commit
-> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-> underflow triggers a WARN_ON_ONCE().
-> 
-> Since commit 77142517990f ("shmem: update memory reservation on truncate")
-> we adjust the commit charge on truncation, but not when writing or
-> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
-> 
-> Let's fix it by sealing these files against growing and shrinking when
-> creating them instead, similar to what is being done for SysV segments on
-> hugetlbfs [1].
-> 
-> Truncating such files and writing or fallocating to them beyond EOF will
-> now fail with EPERM, and F_GET_SEALS will now report these two seals.
-> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-> shouldn't matter, as obtaining an fd for them requires
-> CAP_CHECKPOINT_RESTORE.
-> 
-> It's highly unlikely that any user would rely on this: e.g., CRIU only
-> maps and reads these files through /proc/<pid>/map_files, and only
-> resizes memfds. A search didn't reveal any other relevant cases.
-> 
-> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-> 
-> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-> 
-> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Four standalone bug fixes for pre-existing issues in perf tools uncovered
+during Sashiko review:
 
-reproduced the wrong seal reporting and that previously successful
-operations now fail with EPERM
+1. util/threads.c: Fix a race between threads__find() and
+   threads__remove() where dropping table->lock between lookup and
+   updating table->last_match could resurrect a removed thread in
+   last_match (and avoid taking down_write(&table->lock) on last_match
+   cache hits).
+2. util/stat.c: Fix process_counter_values() on skipped per-pkg secondary
+   CPUs: compute interval deltas before check_per_pkg() so prev_raw_counts
+   and interval ena/run are accurate, remove the static zero struct, and
+   return 0 when skip is true so non-global aggregation modes (such as
+   --per-socket and --per-die) do not mark ps_aggr failed (<not counted>)
+   or inflate ps_aggr->nr.
+3. util/metricgroup.c: Fix realloc() failure memory leaks of pending in
+   resolve_metric() and root_metric->metric_refs in __add_metric().
+4. util/pmu.c: Free alias on parse_double() and io__getline() error
+   returns in perf_pmu__new_alias().
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Changes in v2:
+- Rebase onto perf-tools-next (419442c00c66).
+- Patch 2: Return 0 immediately from process_counter_values() when skip
+  is true (after computing interval deltas before check_per_pkg()) instead
+  of falling through with a zeroed count struct, which caused
+  evsel__count_has_error() in non-global aggregation modes (e.g.
+  --per-socket, --per-die) to wipe out the primary CPU's package count,
+  mark ps_aggr->failed, and increment ps_aggr->nr (Sashiko).
 
+v1: https://lore.kernel.org/linux-perf-users/20261118075516.1278903-1-irogers@google.com/
+
+AI Assistance Disclosure (per Documentation/process/coding-assistants.rst
+and Documentation/process/generated-content.rst):
+- Tools used: Sashiko automated patch review (sashiko.dev) for bug
+  detection, and Google Antigravity / Jetski coding assistant for root
+  cause verification and patch drafting.
+- Summary of prompts and assistance: Verified pre-existing issues flagged
+  by Sashiko during review of the perf generic hashmap series and prepared
+  standalone fixes with Fixes tags against perf-tools-next.
+- Testing performed: Built on perf-tools-next (419442c00c66) with GCC
+  (-DREFCNT_CHECKING=1) and Clang (BUILD_NONDISTRO=1, including
+  -Wthread-safety context analysis); verified per-pkg aggregation and
+  interval deltas across AGGR_GLOBAL and AGGR_SOCKET; ran perf test and
+  scripts/checkpatch.pl.
+
+Ian Rogers (4):
+  perf threads: Don't resurrect removed threads in last_match
+  perf stat: Skip per-pkg secondary CPUs after computing deltas
+  perf metricgroup: Fix realloc() leaks in resolve_metric() and
+    __add_metric()
+  perf pmu: Free alias on error paths in perf_pmu__new_alias()
+
+ tools/perf/util/metricgroup.c | 19 +++++++++++++------
+ tools/perf/util/pmu.c         |  5 ++++-
+ tools/perf/util/stat.c        |  9 ++++-----
+ tools/perf/util/threads.c     | 16 +++++++++++-----
+ 4 files changed, 32 insertions(+), 17 deletions(-)
+
+
+base-commit: 419442c00c667d33e27db4fef9733fa966e6a149
 -- 
-~Gregory
+2.56.1.839.g22a8290db9-goog
 
