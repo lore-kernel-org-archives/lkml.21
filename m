@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043533;
-	b=SytxajkEpDMEqFxldFb+W+yTD2BBX3ADdUCVq8BKn0yllRMew9tz1VUWA+GO98i9hle1
-	 k16tCVsuimg+7Y/Mhi2T9Kks+CRev2LNdneGlhmEmYR+fA3QQXDF7BZhK8sSwqswbBYri
-	 r2RmT0m72IkBETyiUB1zDOZej7y5/59H3zZhlFIg6yhPLoTgIKGTpLrQZqiPmr0DcP9eP
-	 lMrXqMbYuom7ATZAyckXl9TvsGbQADzgNI6IvEp06gZlyeihLGyCve9y1e/p03IaHR9lo
-	 RQVllNxxTtM4uzdRDX6UNV8aKuJza8JcEaCl8JiVN0dK5c46x40LLqNIvsVHCVeuGEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043533;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=a2Ffas3bLeeCGSUnr0XQ4vHOK5iuvqsq87RRMDoP0wk=;
-	b=tTqZnP8CC0C5DTVKmZNSJ7tSWACgHewhf5nNtBK4iJRvGHK/pZE6SXAkcOBNfzxg5Auk
-	 SDZPNo4EUp3AvLiylTJXM69IWqI/R9JTUH390Fl36NosLGhIrQFTY7xEtiUhKkzW03nM5
-	 9rJE01OT96rwAuc0QvD0BnNl0dbKiuPN6E9Iuhw+rjX2C3RdzBqhkZcx1nfqoUErOaAgH
-	 ZWYXU2xQco+ZE1d643U3YaC74BIB6On2Fi9Yr7oGWkwVuLw7kczQZO35YRPY/+N//3sVM
-	 CvF2+ijw45xDtytna+bGksWmZYy51nB/trXXRXKW0tLWjTD1x4BaR7SM7/nDWhKYdpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXyZltoz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A11606A6AF;
-	Mon, 30 Nov 2026 12:58:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXyZltoz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796043532;
-	b=0mFK7m3c8piGp0RN5uel00Lnlr37TWVzdx5VhjtXHnk+tZxyEAif1mxvKhEnCyy+HUt4
-	 z2W/+IigFGg01taMxNGZrFEwPBgOnK/kAHQ4AhEiw1tDmCHhC3Dq7uPvzk9mzzqk8hCJW
-	 Oo+Ai7IrZ93B4XFZEEnrpP/Qh/sekl7lhvp6x2bZdzFygHTsfcHcHYrl15YP8TLaI3ikA
-	 ZU+YfBOsj1tuh3BqKvchDjKRrmIF7gLJOPknaEZZx9ThOb4Xepdqqdazh8S/bDAWY1gTX
-	 Vxe4ZYYpp+wJLTZ+/ZqJay1Q2ab0YKxJ8R5RoMIj3hZhM07jE0lyxyT1KeWtbluNgFQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796043532;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=a2Ffas3bLeeCGSUnr0XQ4vHOK5iuvqsq87RRMDoP0wk=;
-	b=oO1QFtWfFfDGwl9ohY73jIXGBs7LxV2UnP9Pf4KNhXt7K1kpJg/LQsDtWf+8UIH7jlNK
-	 de7CYBZ8Pxpt4rtNR05vwDVDlVK14Elk1fOGRu8WXJ9LD/i9MGVriEvRDxw5wU1HmPj8t
-	 HRtTTZwy7jfExmVp3k4E8DfJNfhsyqyXVV6n3l/ECDOg6tGT9H03VG4t0H+KEc9K/B7QF
-	 Uu5giIg3Q4UbzmepnHSkreYUw0OGHGBC1MrNQMzkgpUfeH3SMPc3pJCn7jqGXI6zTLeOr
-	 zbq99T3LmzxTeLiWCEB5NMi3Q21bjZomXcbBgc+bj8GBFilDNyuGbpN341yuLHzlPcQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796043571;
+	b=Gy95qFz1GJDMez7U3qIDNeiVHRvXxlESlORw2AOqnniSDQv48pfiYwSsTnXq2Sn0S/ah
+	 OldTtLGDe5kcKNaoJyoS3DZzl5YN57axAn5T9mp+MtjxvSfEzjB70XSBwbcmb4DYcmXy2
+	 Sxxvv6RyGat9EGAHzJIQPYikPuSPt+4Z088Xah5YeMUfVhfWvOMaXT/HQCkT1hsK9hUAE
+	 CBbI/nUM7zcd9manCP7i1LnATYrZDPtRWPm1+BKSYnjFJez6Uz+aeVwH6oebCJX99GkCM
+	 +CtBpWWv6f72uBVx8Yjs6wN6KF6nW5Mn5IELFPx8kABAk62GeoTYlbmV3QJNfJIV4hQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043571;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KxCkV07hchGUJAXSirxYk4ScpAjhJxZlxUlMG/uCLOU=;
+	b=dPam2uOjDMHwEe+cA0SlYfstJJTCpgvy8YQ8gz8V8WhNNsu07Vs2gqJS3dci4UXMWhq+
+	 xajDdq+J6rK6Tcs9QhsRardVvBx1m9QXIXRbyusLA0GQmgtSH0NI0MlZ59/Uwh/Cyd+GX
+	 cM5DsrFwihMBtpP6ZcIQBxb1RCZ/uNfNmBFaZUckWPWEP6s80T1TwAtwmoSHNZqjQ1hF0
+	 ty0FyZrj84Tg9i9wK42TQDT2GBcGXc7DvPTUNH183378fWcxUOqLx/nA1S3+aq6dQ6jCs
+	 d8aI209sPPL/ugbjEx/o9HfpYtsFfPDKwYZFA8jWeKUewQOhAUvVR9HKFPXbl5EsnYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JIgyH698;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R3oZpqbM;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B5431F00897;
-	Mon, 30 Nov 2026 12:58:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043532;
-	bh=a2Ffas3bLeeCGSUnr0XQ4vHOK5iuvqsq87RRMDoP0wk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SXyZltoz+ulOmbsjSXrry7VbJmYoL+42tK2qVFlP0O9yrwm6Blye28snV0dyirZhL
-	 KdhOmBt1xthhO6BXJwMIXsx6p80q1DvVw31n/NX07J0YXHl7blgu3r5eb9njACyUjg
-	 /HHZYQdHJqmj2KeYqYjEDyokE5QsyALOEEfQqfcSBrmfii8lZ6cRROopZt79D3xz+u
-	 nfIUX7j3mep2+UPl36yOcoS5otgPOPuIetsWiDfPiu9S1d87bTn5Q1YbnYER62/nue
-	 ivd7yqC0YFEljMegj9JxY6o+6pLsH0VYCQSdehScyb4BI26NFwlgI57oDjGiamtmFY
-	 QDc7rHGdIF/5Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF60E4E878;
-	Mon, 30 Nov 2026 12:58:27 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 30 Nov 2026 13:58:32 +0100
-Subject: [PATCH v3 09/11] ntfs: zero new delalloc clusters even when
- writeback allocates them
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2380606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2380606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JIgyH698;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R3oZpqbM
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUAHrC21969778
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:59:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	KxCkV07hchGUJAXSirxYk4ScpAjhJxZlxUlMG/uCLOU=; b=JIgyH698NOHuFUk2
+	Zgu8+bYMq6xvI9kxhR4UFwAti0HgZfKT7gg20WXMNlpEGJO9as+IMyQ/2uPiwXhk
+	GXwTDCLz0vNRSDlfmRrMm/+is9ew9FKegDelCSOc8wUgmdeYmocW/HbRI/QCo7Gf
+	3jrx/o7GvcnaPlxVQ1XLcE3UNSdIaTU5j10yq5Y4VQpSpLjkrsjRtd3j94M55hNe
+	hBnQx/L1w4RLXRlizEG3BaYg/Y4fO5Qfo0p/LqeS1eXHumWDP18areWQajVJ1EOT
+	kzrW82diLeobbB4DNPGybR5kcnIq2ainU3eNiPP021nwUwNssmL8pETZ6yy3Pbui
+	o/RfzQ==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9793gm12-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:59:29 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b0f1c06332so149354037b3.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:59:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796043569; x=1796648369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KxCkV07hchGUJAXSirxYk4ScpAjhJxZlxUlMG/uCLOU=;
+        b=R3oZpqbMg05SU+I7pH/CxgelG0Ok9hWDMlgEthoJgcoLHBkHzal1h66O6DPWLEDw1e
+         t0PFQtRV37uJlT4ItYK/9DQiQdAZncKDeyfdCyJviZUgxApg3a9SIy8HOuCME5jQWAUV
+         v6PydoBubCg/BPybKwzFbswgj3C/zDFK899Cn1jqDR9bsvkJ2COsg1Wfl0C0CJP7NHqy
+         MnMqT/D4+iThAR0doeV5yoQQdMHfsXtQTAzoBM5ouTHD10vTkaP7r7uGeI/XaVx6fGyB
+         uUdPfn63llFj2TyOCCc6NwZsJJaOS+VU2ePjy+ZbLsPKgci7CZi09sCMBTdh+un06xgu
+         ByGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796043569; x=1796648369;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KxCkV07hchGUJAXSirxYk4ScpAjhJxZlxUlMG/uCLOU=;
+        b=qmHVb8Ni9nXpp6E9EHEluKoBEjBHv784u6dX9KOAdNTnhBd6lQMbvHNuGF0sjR9Ckl
+         UqUbBgpDfIngI9HxvEjciulgk4s2UsTVhmSXlEe2fgECdfrpVAaf+Eq/lP/mxDRngjqs
+         x10IVvu2pJdGrHp/fWeGT0seYDVp9hmAjxGOsRmXZWXeOZEJX1FSqd5mNBHmJaLE/m+K
+         aJSjTuaCQN2eyuemCBrMjSYumtj0p3Gwdnt5/vO6+LCmI4U6Cd6vCOckBd94sBwAbOiJ
+         uAnoYD89BiETTjdHRM4UCTKEDrOMZnjLirLs+n6RcuRUyko/vPgdZgvDENapNH0gpDUt
+         dYsA==
+X-Forwarded-Encrypted: i=1; AL+hErEmjrIS1pps3/BLpL9fqMUCXPMMLZyty6Q3WTTLwHCCuWTw2FfjUID1siZanG5le5mUipJLLWvz293dlZo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/bR71pbo3XXKvrAWyK7y8vEX6smQy2mQ1pbETi05IoLYkyLgD
+	XB/4ARY+GUHu+Y8oXJe3BQHWwlziiNTjJ3ZPdLzi4pgnitazmQ9zp5YCY5+l8t7TKEeHYKHgMxq
+	qptbWk5o46Gdi3T9mtgEf6IVoQH45afw7aW+MJH5U4DyZNUf5rMbhffd5zUV5fzHZp/8=
+X-Gm-Gg: AZFdTZduqLldaJSyzdbRSiLB3i5EhZioR11MDb+yfz6cqPVUZl1IYSPUMHtAd1Gu0Zs
+	nmaNK7nT548E7++JHu7c1CH97sp/2hvCMKQ8IigCr44laBo6JC72/7NidZu8XEffvkqsvl25uVQ
+	bpJY2FUss5iJHlvtnY17/Nf04AbmVY5K24MvaGfy2yLViaPNj7w4zJAYrtYDmUP07K2s5sT46bZ
+	ycv4WhHcBWS4F/lfKhwwDeqYee+U1/Y0y6ePtChqxl23HQiwz9nBur4fEDPs+q2DeJq1WTKRwDW
+	ZVX8f02Uf+qVrJE0PGIoPhI0Rums4Gi/+TJOQOtJ9zJ3/cxx66voQU6xWao3+kbwMyUm2tC1gTf
+	Yyk8Yn6UJtbCbgudVgxkyZL80wf85rD4mab2lAdaY8FiHOF7IGr6/KSq908eZl6h3HRxTP4d9xl
+	quO251
+X-Received: by 2002:a05:690c:b86:b0:8b4:ed0e:7b11 with SMTP id 00721157ae682-8b52032939emr136783577b3.4.1796043569156;
+        Mon, 30 Nov 2026 04:59:29 -0800 (PST)
+X-Received: by 2002:a05:690c:b86:b0:8b4:ed0e:7b11 with SMTP id 00721157ae682-8b52032939emr136783397b3.4.1796043568695;
+        Mon, 30 Nov 2026 04:59:28 -0800 (PST)
+Received: from [192.168.1.73] ([92.247.57.178])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2050f1sm62914365f8f.38.2026.11.30.04.59.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 04:59:27 -0800 (PST)
+Message-ID: <890e6033-dc54-4025-8d08-b0eca8fd75c3@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:59:25 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,276 +116,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-b4-ntfs-delalloc-fixes-v3-9-874d34a6f1fe@proton.me>
-References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
-In-Reply-To: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9573;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=XEJQKTLIixRNBY3im1HoKIxgT03eHpIBNJyLu/JSGrU=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzeoo/rXv2rFWnIm7BUWyD9gVjburIpit+ETFN6L224F
- 2KrrfO4o5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABOpUWf4p/MifulZy2W3X3hu
- mFfPxmtSJrTZirnCXf1P++m43z8nazH8D83oeKNeb3fT/tZO5Zl2B19bPvsbtdhl2o2ayKC/zC4
- buQA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/10] media: qcom: cam-icc: add the Titan camera NoC
+ driver
+To: Bryan O'Donoghue <bod@kernel.org>, djakov@kernel.org,
+        linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
+ <LeF5wj9mAGV9qktTGcFFg-rJ34vOamHo8dhvBjPSZ0bwETp_iXk-wstd0s5nBq40ORj1Q_Jt7hMFeeIGL56xkg==@protonmail.internalid>
+ <20261130104955.1288089-5-atanas.filipov@oss.qualcomm.com>
+ <9669aac1-da2d-4125-899e-35f2d93bad03@kernel.org>
+Content-Language: en-US
+From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+In-Reply-To: <9669aac1-da2d-4125-899e-35f2d93bad03@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MSBTYWx0ZWRfX3JD+CCwVhUbe
+ deLpKUpiN44s15EQbBy+qmhX1/BadQaWi/9oeC8yMdaa3OI+znDHMzOinIyD1AVWgT2XVci2CIg
+ oK7fv0kdeoZ7I0pyaE4PYEvb3XkLfgc=
+X-Proofpoint-ORIG-GUID: PAgCzU_9qhHwpJHLgRIwBA3BrBLc-k6m
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MSBTYWx0ZWRfX5KjXU/De7Q4/
+ ZztFP9w/whAabSgk0qPomUh5nrk3KUYegkgmFQPocGXsWVQbx3Z5CZeaat/aADNpBfs1/jr8VNt
+ 8JRcohFaHE52A+fgacqfjT6Dp0UJL6Vjy3/tvz5BepV1Ln7+WVzdr8zXIXh61k2Y3+EYg7Ftp69
+ u6ZcAdRgUkSmDZHV4BNplefrcqGGavRvTK7Qwz97mu30UqhyqKxcVY0nAZ2wZmXXj0GQKATTMmV
+ 3MuD4al8H6qyvlm/PTdXs5bKpZn1c9bwQ4kVwP+FhqBJ0NFxdsLoIOel0rcXhAMNQ0mv0KN/684
+ ndOaeiWDAu5X9IK4Lf48r+qKOTS8r1tiCl+psOHX2HUo4ba+zcV0rls5Frxs5NRw7vlIWQktNv3
+ 5t498te5GZBY6YBts2F8UeTzc0aNv7ff/j1czEIflVhP1YOrl0Vx+Pz999aSrIvPP1dH1h0MZv1
+ eNYJE69ab58W3YC6Kyw==
+X-Proofpoint-GUID: PAgCzU_9qhHwpJHLgRIwBA3BrBLc-k6m
+X-Authority-Analysis: v=2.4 cv=GP2dgeNK c=1 sm=1 tr=0 ts=6b0d7331 cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=ybD9qRDIDfZaXNPQ7Ca20A==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=AE4ORiN3VHStGIZsChsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=kA6IBgd4cpdPkAWqgNAz:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
+ bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300051
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+On 11/30/2026 2:16 PM, Bryan O'Donoghue wrote:
+> On 30/11/2026 10:49, Atanas Filipov wrote:
+>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
+>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
+>> path. The driver sets the camera NoC AXI and AHB clock rates from the
+>> aggregated votes, and the rail level through an OPP table.
+>>
+>> On every runtime resume the driver writes the static QoS settings and
+>> enables the camera NoC error interrupt.
+>>
+>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> ---
+>>   drivers/media/platform/qcom/Kconfig           |   1 +
+>>   drivers/media/platform/qcom/Makefile          |   1 +
+>>   drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
+>>   drivers/media/platform/qcom/cam-icc/Makefile  |   4 +
+>>   .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 635 ++++++++++++++++++
+>>   .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 142 +++
+> Quick query on this design. I thought you Gjorgji and Dmitry had agreed 
+> on implementing this as part of CAMCC somehow ?
+> 
+> I guess the conclusion here is that's not possible / undesirable. That 
+> said looking at the volume of code here I don't think it should go into 
+> a clock controller.
+> 
+> ---
+> bod
 
-When a buffered write starts or ends inside a cluster that is a hole,
-ntfs_write_simple_iomap_begin_non_resident() turns the hole into an
-LCN_DELALLOC run and then zeroes the part of the first and last cluster
-that the write does not cover, in the page cache, so that writeback
-writes whole clusters.  initialized_size already covers that part, and
-the clusters writeback allocates are not zeroed on disk.
+I would say that mixing these things is probably not a good idea, at 
+least in my opinion. I created it based on the existing code, and I 
+think it's a good starting point. Of course, I'm open to hearing 
+different opinions and suggestions.
 
-The zeroing runs after mrec_lock and the runlist lock are dropped, and
-its ->iomap_valid() check, ntfs_iomap_valid(), calls the mapping stale
-as soon as the run is no longer delalloc.  Writeback that runs meanwhile
-(the background flusher, or FIEMAP_FLAG_SYNC and sync_file_range(),
-which do not take the inode lock) picks up the folios that were zeroed
-first, and ntfs_attr_map_cluster() allocates the whole delalloc run for
-them.  iomap_zero_range() then stops with -EPERM from
-ntfs_zero_read_iomap_end(), which the caller ignores.  The rest of the
-cluster is neither in the page cache nor on disk, so reads return what
-the reallocated clusters held before: data of deleted or truncated files.
-
-Reproducer: fill a file, fsync, truncate it to 0 and back up, then write
-small pieces at unaligned offsets into the holes while other threads
-call FIEMAP with FIEMAP_FLAG_SYNC.  With 4 KiB and 64 KiB clusters the
-old contents show up within seconds, also without the FIEMAP threads.
-
-The validity check was there to keep the zeroing from overwriting data
-that an mmap write put into the new cluster in that window.  Hold the
-invalidate lock across ->iomap_begin() of a buffered write instead,
-which keeps page faults out from the moment the hole becomes delalloc
-until it is zeroed, and zero with the plain seek mapping, which zeroes
-delalloc and mapped ranges alike, so that writeback allocating the run
-no longer matters.  The error path of ->iomap_begin() now runs with the
-invalidate lock held.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/iomap.c | 127 ++++++++++++++++++++++++--------------------------------
- 1 file changed, 55 insertions(+), 72 deletions(-)
-
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 1909824c30..fd94d4b34f 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -297,39 +297,6 @@ static int ntfs_read_iomap_end(struct inode *inode, loff_t pos, loff_t length,
- DEFINE_IOMAP_ITER_NEXT_END(ntfs_read_iomap_next, ntfs_read_iomap_begin,
- 		ntfs_read_iomap_end);
- 
--/*
-- * Check that the cached iomap still matches the NTFS runlist before
-- * iomap_zero_range() is called. if the runlist changes while iomap is
-- * iterating a cached iomap, iomap_zero_range() may overwrite folios
-- * that have been already written with valid data.
-- */
--static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *iomap)
--{
--	struct ntfs_inode *ni = NTFS_I(inode);
--	struct runlist_element *rl;
--	s64 vcn, lcn;
--
--	if (!NInoNonResident(ni))
--		return false;
--
--	vcn = iomap->offset >> ni->vol->cluster_size_bits;
--
--	down_read(&ni->runlist.lock);
--	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
--	if (IS_ERR(rl)) {
--		up_read(&ni->runlist.lock);
--		return false;
--	}
--	lcn = ntfs_rl_vcn_to_lcn(rl, vcn);
--	up_read(&ni->runlist.lock);
--	return lcn == LCN_DELALLOC;
--}
--
--static const struct iomap_write_ops ntfs_zero_iomap_folio_ops = {
--	.put_folio = ntfs_iomap_put_folio,
--	.iomap_valid = ntfs_iomap_valid,
--};
--
- static int ntfs_seek_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
- 		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
- {
-@@ -337,17 +304,6 @@ static int ntfs_seek_iomap_begin(struct inode *inode, loff_t offset, loff_t leng
- 			srcmap, false, false);
- }
- 
--static int ntfs_zero_read_iomap_end(struct inode *inode, loff_t pos, loff_t length,
--		ssize_t written, unsigned int flags, struct iomap *iomap)
--{
--	if ((flags & IOMAP_ZERO) && (iomap->flags & IOMAP_F_STALE))
--		return -EPERM;
--	return written;
--}
--
--static DEFINE_IOMAP_ITER_NEXT_END(ntfs_zero_read_iomap_next,
--		ntfs_seek_iomap_begin, ntfs_zero_read_iomap_end);
--
- DEFINE_IOMAP_ITER_NEXT(ntfs_seek_iomap_next, ntfs_seek_iomap_begin);
- 
- int ntfs_dio_zero_range(struct inode *inode, loff_t offset, loff_t length)
-@@ -362,19 +318,28 @@ int ntfs_dio_zero_range(struct inode *inode, loff_t offset, loff_t length)
- 				     BLKDEV_ZERO_NOUNMAP);
- }
- 
-+/*
-+ * Zero the part of a new delalloc cluster that the buffered write does not
-+ * cover, in the page cache, so that writeback writes the whole cluster.
-+ * Writeback can allocate the delalloc run while this runs (the folios
-+ * zeroed first are dirty), so the zeroing must not depend on the mapping
-+ * staying delalloc: iomap_zero_range() zeroes delalloc and mapped ranges
-+ * alike.  The caller holds the invalidate lock, which keeps page faults
-+ * from putting data into the cluster meanwhile.
-+ */
- static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
- {
--	return iomap_zero_range(inode,
--				offset, length,
--				NULL,
--				ntfs_zero_read_iomap_next,
--				&ntfs_zero_iomap_folio_ops,
-+	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-+
-+	return iomap_zero_range(inode, offset, length, NULL,
-+				ntfs_seek_iomap_next, &ntfs_iomap_folio_ops,
- 				NULL);
- }
- 
--static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
--					loff_t length, ssize_t written,
--					unsigned int flags, struct iomap *iomap);
-+static void __ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
-+					  loff_t length, ssize_t written,
-+					  unsigned int flags,
-+					  struct iomap *iomap);
- 
- static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
- 						      loff_t length, struct iomap *iomap)
-@@ -528,8 +493,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 							      z_start,
- 							      z_end - z_start);
- 			}
--			if ((!err || err == -EPERM) &&
--			    max_clu_count > 1 &&
-+			if (!err && max_clu_count > 1 &&
- 			    (iomap->length & vol->cluster_size_mask &&
- 			     end < ni->initialized_size)) {
- 				loff_t z_start, z_end;
-@@ -544,16 +508,15 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 							      z_end - z_start);
- 			}
- 
--			if (err == -EPERM)
--				err = 0;
- 			if (err) {
- 				/*
- 				 * Nothing will be copied: drop the delalloc
- 				 * clusters that no zeroed folio covers.
- 				 */
--				ntfs_write_delalloc_release(inode, offset,
--							    iomap->length, 0,
--							    IOMAP_WRITE, iomap);
-+				__ntfs_write_delalloc_release(inode, offset,
-+							      iomap->length, 0,
-+							      IOMAP_WRITE,
-+							      iomap);
- 				return err;
- 			}
- 		}
-@@ -721,16 +684,27 @@ static int ntfs_write_iomap_begin_non_resident(struct inode *inode, loff_t offse
- 	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
- 			ntfs_base_inode(ni) : ni;
- 
--	mutex_lock(&mrec_ni->mrec_lock);
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN) {
-+		int err;
- 
--	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_BEGIN)
--		return  ntfs_write_simple_iomap_begin_non_resident(inode, offset,
--								   length, iomap);
--	else
--		return ntfs_write_da_iomap_begin_non_resident(inode,
--							      offset, length,
--							      flags, iomap,
--							      ntfs_iomap_flags);
-+		/*
-+		 * A hole becomes delalloc here and the rest of its partial
-+		 * clusters is zeroed after the locks below are dropped: keep
-+		 * page faults, which could write into those clusters, out
-+		 * until then.
-+		 */
-+		filemap_invalidate_lock(inode->i_mapping);
-+		mutex_lock(&mrec_ni->mrec_lock);
-+		err = ntfs_write_simple_iomap_begin_non_resident(inode, offset,
-+								 length, iomap);
-+		filemap_invalidate_unlock(inode->i_mapping);
-+		return err;
-+	}
-+
-+	mutex_lock(&mrec_ni->mrec_lock);
-+	return ntfs_write_da_iomap_begin_non_resident(inode, offset, length,
-+						      flags, iomap,
-+						      ntfs_iomap_flags);
- }
- 
- static int __ntfs_write_iomap_begin(struct inode *inode, loff_t offset,
-@@ -802,9 +776,10 @@ static void ntfs_write_delalloc_punch(struct inode *inode, loff_t offset,
-  * Punch them out again, keeping every cluster that has dirty data in the
-  * page cache.
-  */
--static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
--					loff_t length, ssize_t written,
--					unsigned int flags, struct iomap *iomap)
-+static void __ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
-+					  loff_t length, ssize_t written,
-+					  unsigned int flags,
-+					  struct iomap *iomap)
- {
- 	struct ntfs_volume *vol = NTFS_I(inode)->vol;
- 	loff_t start_byte, end_byte;
-@@ -821,9 +796,17 @@ static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
- 	if (start_byte >= end_byte)
- 		return;
- 
--	filemap_invalidate_lock(inode->i_mapping);
- 	iomap_write_delalloc_release(inode, start_byte, end_byte, flags, iomap,
- 				     ntfs_write_delalloc_punch);
-+}
-+
-+static void ntfs_write_delalloc_release(struct inode *inode, loff_t pos,
-+					loff_t length, ssize_t written,
-+					unsigned int flags, struct iomap *iomap)
-+{
-+	filemap_invalidate_lock(inode->i_mapping);
-+	__ntfs_write_delalloc_release(inode, pos, length, written, flags,
-+				      iomap);
- 	filemap_invalidate_unlock(inode->i_mapping);
- }
- 
-
--- 
-2.56.1
-
-
+Regards,
+Atanas
