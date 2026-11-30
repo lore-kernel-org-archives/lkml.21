@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061501;
-	b=DMKwInPJZTbKieqxLmYqeLJ6vKmCiINadrpDhvfmbWQMo9ZlsgKQdTg6/IbaXrW0e06T
-	 mA4yO4ylWZOM8x4yGi2hzgiovXso+PS6D2AF5u3IRHGL8pT8Vy4HeszCmAQdWth29l1Dy
-	 es+B7dUbyiXOyfWGlRtSSMqQpd4sR+CuWb15akX6xfgqrbv+uAA7XDddNplsfvBB3Fb67
-	 q1xpEbtQuoJ0U02XOPDDzf4d8ji9yqNgl6c+a4+t1ifewCt1qKuRq/QYALeBZZBnaAAhS
-	 6gcXcXh6qaLkssOlCH3CC2jxVvY/WDsGk6OUcdIXbDbNWYP4O2wN3LUjvJTkEym19JA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061501;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SutIdhMJ6LWmZlLrsLpRnOgZQErK3NS9u6EWac18GSU=;
-	b=SzJqVXMzkVIE3HJyq9lTKSAS7sPFhj01NnZMckWo/r2p5pKkqWgeFaYh38EomsJ3N+7S
-	 5PM3qt0ad0abqCFYBuDKJZUk9Si4hMC+1lpZUa2k2iQIU6W71QsKjMiQgXdVYAsrMfdIR
-	 mSoRsDthOmtxeKjJEiMayMTzhRuAOQA3aMSEKuQbN90EoIlXRuhhETCPkvwxswZhiXFE8
-	 qUtScVjXSIGZQZ3RDc77kEZPUYa+iJtT0X0uGi6AQQcn+af35mTAMgwAbgqZ9IOwwA3NX
-	 A9bKV792bdUlLhEKLMyJE/w/iZagRHd9wB4ocGvBI0hZ1h0FYR4Uq/5cKrwFIxavuzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSK5adSz;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796061525;
+	b=OxORlk0DbkNhynqfW+JHiD6FOKGcKwnjFjI7VIa/8Trz9VjOhUguOSSDNlyx4+jLWZYf
+	 WCBxW5/49M4JCGp9rEaGroYFmjHilgRLIYZ2SZQnBOJH0vftJCezHAuj7s+QJ+VVcmrwy
+	 93GMMPERxpBvB7KjeHzufmjEfvak/2s5iqFpKkcRBpKqhBt/vgd5H0U+qf5j6XZBZz0MB
+	 nGTOIusF9YymiQhRPS1N3qEjnY5cM0qTA9x/0Nbvmze/YrfpBA/djGtZwf5qYel+Tegbb
+	 Y5QOULbb9xsQKsfUM5WeDVLoeYtEIPK/AqrjF0ebvau1HgvdvYSXZ4RIqfT4sRoOHmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061525;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vf/8fGRJcpcBeX4O4/qE6j1K7FoaiZUt0/B83gZzrTU=;
+	b=UAp9tL1s4EEvtJceXEIFMQHmOh1KujFTNRgW4mdy4khPExZWrIx/CFAosq29QceCS8Xk
+	 cNGdggV07kMbwCMJUcwcl1b7+ixixCSsD1zZ02W6SzROuvIopJdmBaDh8lBy/6Yt2Ql96
+	 JZjvrvOKMXBq0xbc7vnfgx7CkCq7uN6oopdHFvtJGwjsau8u2Npeb8g9ZbgPcCbtSWpQR
+	 GGczZa5p0mNzftqOyNsvjEi5yfoxkNTnisYinaGEBusgzXyAvWKGJcsKF9GL570RkcKBQ
+	 klUEqv08y00UPPuL4trLBm0EbFbH2IU4QWfHjqRsbLxyLN5fRrocsJUNP9wBnI4SHUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTVW5Y64;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C146F606A33A;
-	Mon, 30 Nov 2026 17:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5D6606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSK5adSz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B1C1F000C1;
-	Mon, 30 Nov 2026 17:58:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTVW5Y64
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796061524;
+	b=sFcdWnkb2f8VCXLGINFGuECJlxV5JsBbDALpm97nPtrT+T7pz86mFCkgmptwSV+xc4B+
+	 m/9OqmerVJTqUMWh7WBSTvCvVmGnkjz4NLhr1/dpLWHOtCIqwqVQaLQxomuEWtvj6C+zL
+	 rxF5upvrid0i45iyrLsANeLqvoqmiC8vLcUNQQcR4W0kIY8UQQERsRLEsXflNpQ3Gg8jo
+	 U/Y/gAqKN7e69YxMkQQa0JsKfEocFhnI496+eDG9twJkynzezooZ6IT5Jpmz0r2S908zy
+	 sCdq35lUDMv0CA6SnzH4dVYeZKdiLcr9Jsq7UE5QmN7X98OMzUPMqxtPpBDPqcZ1y3g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796061524;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=vf/8fGRJcpcBeX4O4/qE6j1K7FoaiZUt0/B83gZzrTU=;
+	b=PpIkXX6ghSxzoadzBcI+EWwUr0RV67U1T6aoTL6qFamYLgmedcrQ0aMkskssiRc/Npfh
+	 qD2Fd3r+cdXZoDnIokhiwgAkwtoK6sanmNDRS4xbpOVsgk4Wot87Woyec6w6bFj/HyA0s
+	 UE6J8W1aoi5j5TM19JZgytzy4IOtcai8uYdFuikG1W+aIchoQ+z39Z9YX7BI2jB3bgHDR
+	 MaLli8ZydlB7aU3OQlaiXa+o3Mqi8VxPR2HQd9c7utrJektu6MJwlHtyqVsedZ7ssZUC4
+	 6Ub2EirempXLnSIdTD8CU+Wys75Fz80UOfCwNQHcQ3lVkbpKDx/Zz6MBbyX6D3nxljQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 133CB1F000C1;
+	Mon, 30 Nov 2026 17:58:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796061500;
-	bh=SutIdhMJ6LWmZlLrsLpRnOgZQErK3NS9u6EWac18GSU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GSK5adSzFiU1ocuzs8DGICXFDs4QjkTnVPQ/1K9j7zs/0vjPT4vPHyxjECoeTa5NB
-	 G4rRI4gQ6P+C3PCBQpLY66ZpSMiFmA0dNw64rAVK8MiYSNFR0Mo/dssiVKvXU2WoZx
-	 3cwEKNvQYMvODex37gAKbF/axpKd+qxNhgmN4Xba2n8T+gVGyX5xGhY0Jo+4TsQmQp
-	 ef7LGgmG1myzLGUhlN4WKEfkfrl4MX+jZ9kez1VVIg4a5OrkK/kjYQzL8sjdassYgz
-	 XgovE/zrXQOBiBtn/ZUkYi1Tb8B3qtnJgufyOrBEYlGtLQ++2aGI8vhPYLbobBii1S
-	 oKl4qB9BdxjzQ==
-Message-ID: <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
-Date: Mon, 30 Nov 2026 18:58:11 +0100
+	s=k20260515; t=1796061524;
+	bh=vf/8fGRJcpcBeX4O4/qE6j1K7FoaiZUt0/B83gZzrTU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jTVW5Y64U2MljZCFcZFQHq+PhAvoLddui9Y4xv+ILIQjwwtASPL+ad3hd2pp4cSaw
+	 nXIHhz/tKl3BfjC9UBrl4r62OlmPMW3je7iwYVRoxLDGz9eQmOPFo0SBJd6DC7NbQ3
+	 a9M7/d2aWU4FuMUT5zrz2R+FqiABsk4mSRXR42h6pzrPk9g2Pc3z6P+eC4ZrlwcofM
+	 mEEyOau5fTy+Ontuv8dmD09f6C6hVjIR4mHFSowmp4FaO/SFLs3vYc42DMC8+72ewF
+	 cQ7r3p+TJQ4CtcRnEcRi5oooWwCvDKs7M7GPJOU3foRL9/lJefBzxg3y4DiNsJQW4W
+	 Av/aijcTY8jdA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 844A54E96B;
+	Mon, 30 Nov 2026 17:58:39 +0000 (UTC)
+From: Devin Armstrong via B4 Relay <devnull+darmstrong.tantalus.com@kernel.org>
+Date: Mon, 30 Nov 2026 10:58:31 -0700
+Subject: [PATCH v2] ubifs: Bound lpt_gc() retries when LPT GC makes no
+ progress
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,242 +83,188 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-To: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
- Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
- "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
- llvm@lists.linux.dev
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
- <20261125174035.1412724-2-nysal@linux.ibm.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261125174035.1412724-2-nysal@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-lpt-gc-send-v2-1-01849f3f5d29@tantalus.com>
+X-B4-Tracking: v=1; b=H4sIAEa5DWsC/23Myw6CMBCF4Vchs3ZMWy5VVr6HYVHLAE2wJZ1KN
+ IR3t7J2+Z/kfBswRUcMbbFBpNWxCz6HOhVgJ+NHQtfnBiVUI6WqcF4SjhaZfI8lGTFQqRrSAvJ
+ jiTS496Hdu9yT4xTi58BX+Vv/O6tEifS46rq6aNv09S0Zn8z84rMNT+j2ff8CNsjMQakAAAA=
+To: Richard Weinberger <richard@nod.at>, 
+ Zhihao Cheng <chengzhihao1@huawei.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ jpark@tantalus.com, Devin Armstrong <darmstrong@tantalus.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796061519; l=5604;
+ i=darmstrong@tantalus.com; s=20261124; h=from:subject:message-id;
+ bh=yUBqMZx3U77kiok7/yWMPo9hjv18OUHfGUotmzY4ioA=;
+ b=WDZXgE1eC+XZ0XNq6aL8L7gqyTDxYSLnCAQC5uIbbT8oZ/MjM9B81efhgXoaeX1mnBr18PReX
+ bbqoM99f6gdAwhqclNltaC8V8FlHmq87FZEquCaisLlh4sA7sQyIcOV
+X-Developer-Key: i=darmstrong@tantalus.com; a=ed25519;
+ pk=jD9P/SgqHx/uS8fXsiq6ZAlPE3b8spE6dAOF7r+On3Y=
+X-Endpoint-Received: by B4 Relay for darmstrong@tantalus.com/20261124 with
+ auth_id=1630
+X-Original-From: Devin Armstrong <darmstrong@tantalus.com>
+Reply-To: darmstrong@tantalus.com
+Content-Transfer-Encoding: 7bit
 
+From: Devin Armstrong <darmstrong@tantalus.com>
 
+ubifs_lpt_start_commit() and ubifs_lpt_post_commit() call lpt_gc() in a
+"while (need_write_all(c))" loop. If lpt_gc_lnum() cannot dirty every
+node of the LEB it was given, that LEB's free + dirty space never
+reaches leb_size, need_write_all() keeps returning 1, lpt_gc() keeps
+selecting the same LEB, and the loop never ends.
 
-Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
-> Implement arch_cmpxchg128() and arch_cmpxchg128_local() for 64-bit
-> little-endian PowerPC (POWER8 and later) using the lqarx and stqcx.
-> instructions.
-> 
-> This enables HAVE_CMPXCHG_DOUBLE, which allows SLUB to use the lockless
-> __update_freelist_fast() path and provides kmalloc_nolock() required by
-> BPF task-local storage and arena allocations.
-> Select HAVE_ALIGNED_STRUCT_PAGE to ensure 16-byte alignment for struct
-> page as required by quadword load/store instructions.
-> 
-> The lqarx and stqcx. instructions require a consecutive even/odd
-> register pair, with the most significant 64 bits in the even register
-> and the least significant 64 bits in the odd register. Leverage GCC's
-> PTI mode variable attribute to allow the compiler to allocate suitable
-> register pairs. On little-endian, the halves are swapped to match the
-> memory layout.
-> 
-> Link: https://github.com/linuxppc/issues/issues/463
-> Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
-> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
-> ---
->   arch/powerpc/Kconfig                   |  8 ++++
->   arch/powerpc/include/asm/cmpxchg.h     | 60 ++++++++++++++++++++++++++
->   arch/powerpc/platforms/Kconfig.cputype |  3 ++
->   3 files changed, 71 insertions(+)
-> 
-> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-> index c3b6cd655606..79cda056dfc4 100644
-> --- a/arch/powerpc/Kconfig
-> +++ b/arch/powerpc/Kconfig
-> @@ -15,6 +15,9 @@ config CC_HAS_PCREL
->   	# do pcrel yet.
->   	def_bool PPC64 && CC_IS_GCC && $(cc-option, -mcpu=power10 -mpcrel)
->   
-> +config CC_HAS_PTI_MODE_VAR_ATTR
-> +	def_bool $(success,echo 'void foo(void) { unsigned __int128 u128 __attribute__((__mode__(PTI))); }' | $(CC) -x c - -c -o /dev/null)
-> +
->   config 32BIT
->   	bool
->   	default y if PPC32
-> @@ -214,6 +217,7 @@ config PPC
->   	select GENERIC_PCI_IOMAP		if PCI
->   	select GENERIC_SMP_IDLE_THREAD
->   	select HAS_IOPORT			if PCI
-> +	select HAVE_ALIGNED_STRUCT_PAGE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
->   	select HAVE_ARCH_AUDITSYSCALL
->   	select HAVE_ARCH_HUGE_VMALLOC		if HAVE_ARCH_HUGE_VMAP
->   	select HAVE_ARCH_HUGE_VMAP		if PPC_RADIX_MMU || PPC_8xx
-> @@ -234,6 +238,7 @@ config PPC
->   	select HAVE_ARCH_SECCOMP_FILTER
->   	select HAVE_ARCH_TRACEHOOK
->   	select HAVE_ASM_MODVERSIONS
-> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC_HAS_PTI_MODE_VAR_ATTR
->   	select HAVE_CONTEXT_TRACKING_USER
->   	select HAVE_C_RECORDMCOUNT
->   	select HAVE_DEBUG_KMEMLEAK
-> @@ -341,6 +346,9 @@ config PPC_BARRIER_NOSPEC
->   config PPC_HAS_LBARX_LHARX
->   	bool
->   
-> +config PPC_HAS_LQARX
-> +	bool
-> +
->   config EARLY_PRINTK
->   	bool
->   	default y
-> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/asm/cmpxchg.h
-> index dbb50c06f0bf..b3164c3c0b81 100644
-> --- a/arch/powerpc/include/asm/cmpxchg.h
-> +++ b/arch/powerpc/include/asm/cmpxchg.h
-> @@ -6,6 +6,7 @@
->   #include <linux/compiler.h>
->   #include <asm/synch.h>
->   #include <linux/bug.h>
-> +#include <linux/types.h>
->   
->   #ifdef __BIG_ENDIAN
->   #define BITOFF_CAL(size, off)	((sizeof(u32) - size - off) * BITS_PER_BYTE)
-> @@ -617,6 +618,65 @@ __cmpxchg_u64_acquire(u64 *p, unsigned long old, unsigned long new)
->   }
->   #endif
->   
-> +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
-> +union __u128_halves {
-> +	u128 full __mode(PTI);
-> +	struct {
-> +		u64 low, high;
-> +	};
-> +};
-> +
-> +#define __CMPXCHG128(name, entry_mb, exit_mb)			\
-> +static __always_inline u128					\
-> +__cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
-> +{								\
-> +	union __u128_halves tmp, r, o = { .full = (old) };	\
-> +								\
-> +	__asm__ __volatile__ (					\
-> +	entry_mb						\
-> +"1:     lqarx   %[r],0,%[ptr]\n"				\
-> +"       xor     %L[t],%L[r],%[ol]\n"				\
-> +"       xor     %[t],%[r],%[oh]\n"				\
-> +"       or.     %[t],%[t],%L[t]\n"				\
-> +"       bne-    2f\n"						\
-> +"       mr      %L[t],%[n]\n"					\
-> +"       mr      %[t],%L[n]\n"					\
-> +"       stqcx.  %[t],0,%[ptr]\n"				\
-> +"       bne-    1b\n"						\
-> +	exit_mb							\
-> +"2:     mr      %[t],%[r]\n"					\
-> +"       mr      %[r],%L[r]\n"					\
-> +"       mr      %L[r],%[t]\n"					\
-> +	: [r] "=&r" (r.full),					\
-> +	  [t] "=&r" (tmp.full), "+m" (*p)			\
-> +	: [ptr] "r" (p),					\
-> +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
-> +	  [n] "r" (new)						\
-> +	: "cc", "memory");					\
+One way to get there is the LPT scanning problem reported in the link
+below: the 0xff padding at the end of an LPT commit followed by the
+first bytes of the next commit's lsave node can form a valid-looking
+node (the 16-bit CRC matches by chance). When this happens, a read-write
+mount or remount spins in the kernel at 100% CPU and can't be killed.
+Read-only mounts never commit, so they are not affected.
 
-Why a memory clobber ? Is it to get a barrier ? Otherwise I see no 
-direct hidden memory modification in the sequence.
+Track the LEB and its dirty space selected by lpt_gc() in the caller's
+loop. If the same LEB is selected UBIFS_LPT_GC_MAX_RETRIES times in a
+row with unchanged dirty space, return -EUCLEAN. Any pass that makes
+progress changes the dirty space and restarts the count, so the normal
+GC retry cycle is unaffected.
 
-> +								\
-> +	return r.full;						\
-> +}
+The error makes the commit fail, which puts UBIFS in read-only mode, so
+the mount or remount fails with an error instead of hanging. This does
+not repair the LPT, it only turns an endless loop into a failure.
 
-You get much better code if you leave the last three 'mr' to the 
-compiler, something like the following IIUC:
+Link: https://lore.kernel.org/linux-mtd/97ca7fe4-4ad4-edd1-e97a-1d540aeabe2d@huawei.com/
+Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
+Reviewed-by: Zhihao Cheng <chengzhihao1@huawei.com>
+Signed-off-by: Devin Armstrong <darmstrong@tantalus.com>
+---
+Tested on a v7.0 based kernel (out-of-tree ubifs.ko built with this patch).
+Remounting a volume with the linked issue as read-write now fails
+immediately with -EUCLEAN and UBIFS goes read-only, instead of spinning 
+in the kernel.
 
-diff --git a/arch/powerpc/include/asm/cmpxchg.h 
-b/arch/powerpc/include/asm/cmpxchg.h
-index efd7261a4a53..1770d48a11b9 100644
---- a/arch/powerpc/include/asm/cmpxchg.h
-+++ b/arch/powerpc/include/asm/cmpxchg.h
-@@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, 
-u128 new)	\
-  "       stqcx.  %[t],0,%[ptr]\n"				\
-  "       bne-    1b\n"						\
-  	exit_mb							\
--"2:     mr      %[t],%[r]\n"					\
--"       mr      %[r],%L[r]\n"					\
--"       mr      %L[r],%[t]\n"					\
-+"2:\n"								\
-  	: [r] "=&r" (r.full),					\
-  	  [t] "=&r" (tmp.full), "+m" (*p)			\
-  	: [ptr] "r" (p),					\
-@@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, 
-u128 new)	\
-  	  [n] "r" (new)						\
-  	: "cc", "memory");					\
-  								\
-+	tmp.low = r.low;					\
-+	r.low = r.high;						\
-+	r.high = tmp.low;					\
-+								\
-  	return r.full;						\
-  }
-  #else
+Also tested on a 4.19 based kernel on SPI NOR hardware with the same result.
 
+On a healthy volume, 2 million commits of mixed xattr/utime workload
+showed no change in behavior and no "LPT GC" errors.
+---
+Changes in v2:
+- Add Fixes: tag (suggested by Sashiko)
+- Reviewed-by from Zhihao Cheng
+- No code changes
+- Link to v1: https://lore.kernel.org/r/20261124-lpt-gc-send-v1-1-eb975487c6d5@tantalus.com
+---
+ fs/ubifs/lpt_commit.c | 51 +++++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 47 insertions(+), 4 deletions(-)
 
-> +
-> +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
-> +__CMPXCHG128(_local, ,)
-> +
-> +#undef __CMPXCHG128
-> +
-> +#define system_has_cmpxchg128() 1
-> +
-> +#define arch_cmpxchg128(ptr, o, n)				\
-> +({								\
-> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
-> +	__cmpxchg_u128((ptr), (o), (n));			\
-> +})
-> +
-> +#define arch_cmpxchg128_local(ptr, o, n)			\
-> +({								\
-> +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
-> +	__cmpxchg_u128_local((ptr), (o), (n));			\
-> +})
-> +#endif
-> +
->   static __always_inline unsigned long
->   __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
->   	  unsigned int size)
-> diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
-> index f0adbf7ecb7f..a42fd4c64159 100644
-> --- a/arch/powerpc/platforms/Kconfig.cputype
-> +++ b/arch/powerpc/platforms/Kconfig.cputype
-> @@ -163,12 +163,14 @@ config POWER8_CPU
->   	select ARCH_HAS_FAST_MULTIPLIER
->   	select PPC_64S_HASH_MMU
->   	select PPC_HAS_LBARX_LHARX
-> +	select PPC_HAS_LQARX
->   
->   config POWER9_CPU
->   	bool "POWER9"
->   	depends on PPC_BOOK3S_64
->   	select ARCH_HAS_FAST_MULTIPLIER
->   	select PPC_HAS_LBARX_LHARX
-> +	select PPC_HAS_LQARX
->   
->   config POWER10_CPU
->   	bool "POWER10"
-> @@ -176,6 +178,7 @@ config POWER10_CPU
->   	select ARCH_HAS_FAST_MULTIPLIER
->   	select PPC_HAVE_PREFIXED_SUPPORT
->   	select PPC_HAVE_PCREL_SUPPORT
-> +	select PPC_HAS_LQARX
->   
->   config E5500_CPU
->   	bool "Freescale e5500"
+diff --git a/fs/ubifs/lpt_commit.c b/fs/ubifs/lpt_commit.c
+index f2cb214581..1e583f070c 100644
+--- a/fs/ubifs/lpt_commit.c
++++ b/fs/ubifs/lpt_commit.c
+@@ -1140,14 +1140,39 @@ static int lpt_gc_lnum(struct ubifs_info *c, int lnum)
+ 	return 0;
+ }
+ 
++/*
++ * Maximum number of times in a row 'lpt_gc()' may select the same LPT LEB
++ * without its dirty space changing, before LPT GC is considered stuck.
++ */
++#define UBIFS_LPT_GC_MAX_RETRIES 10
++
++/**
++ * struct lpt_gc_leb_retry - state for detecting LPT GC that makes no progress.
++ * @lnum: LEB selected by the previous 'lpt_gc()' call (-1 if none)
++ * @dirty: dirty space of @lnum when it was selected
++ * @count: number of consecutive times @lnum was selected with @dirty unchanged
++ *
++ * The caller keeps this on its stack for the duration of its GC loop.
++ */
++struct lpt_gc_leb_retry {
++	int lnum;
++	int dirty;
++	int count;
++};
++
+ /**
+  * lpt_gc - LPT garbage collection.
+  * @c: UBIFS file-system description object
++ * @retry: LPT GC progress tracking, see 'struct lpt_gc_leb_retry'
+  *
+  * Select a LPT LEB for LPT garbage collection and call 'lpt_gc_lnum()'.
++ * If the same LEB keeps being selected and its dirty space does not change,
++ * the LPT is damaged and collecting it again cannot help, so give up instead
++ * of looping forever.
++ *
+  * Returns %0 on success and a negative error code on failure.
+  */
+-static int lpt_gc(struct ubifs_info *c)
++static int lpt_gc(struct ubifs_info *c, struct lpt_gc_leb_retry *retry)
+ {
+ 	int i, lnum = -1, dirty = 0;
+ 
+@@ -1165,6 +1190,19 @@ static int lpt_gc(struct ubifs_info *c)
+ 	mutex_unlock(&c->lp_mutex);
+ 	if (lnum == -1)
+ 		return -ENOSPC;
++
++	if (lnum == retry->lnum && dirty == retry->dirty) {
++		if (++retry->count >= UBIFS_LPT_GC_MAX_RETRIES) {
++			ubifs_err(c, "LPT GC of LEB %d made no progress after %d attempts",
++				  lnum, retry->count);
++			return -EUCLEAN;
++		}
++	} else {
++		retry->count = 0;
++	}
++	retry->lnum = lnum;
++	retry->dirty = dirty;
++
+ 	return lpt_gc_lnum(c, lnum);
+ }
+ 
+@@ -1193,6 +1231,8 @@ int ubifs_lpt_start_commit(struct ubifs_info *c)
+ 		goto out;
+ 
+ 	if (c->check_lpt_free) {
++		struct lpt_gc_leb_retry retry = { .lnum = -1 };
++
+ 		/*
+ 		 * We ensure there is enough free space in
+ 		 * ubifs_lpt_post_commit() by marking nodes dirty. That
+@@ -1202,7 +1242,7 @@ int ubifs_lpt_start_commit(struct ubifs_info *c)
+ 		c->check_lpt_free = 0;
+ 		while (need_write_all(c)) {
+ 			mutex_unlock(&c->lp_mutex);
+-			err = lpt_gc(c);
++			err = lpt_gc(c, &retry);
+ 			if (err)
+ 				return err;
+ 			mutex_lock(&c->lp_mutex);
+@@ -1315,14 +1355,17 @@ int ubifs_lpt_post_commit(struct ubifs_info *c)
+ 	err = lpt_tgc_end(c);
+ 	if (err)
+ 		goto out;
+-	if (c->big_lpt)
++	if (c->big_lpt) {
++		struct lpt_gc_leb_retry retry = { .lnum = -1 };
++
+ 		while (need_write_all(c)) {
+ 			mutex_unlock(&c->lp_mutex);
+-			err = lpt_gc(c);
++			err = lpt_gc(c, &retry);
+ 			if (err)
+ 				return err;
+ 			mutex_lock(&c->lp_mutex);
+ 		}
++	}
+ out:
+ 	mutex_unlock(&c->lp_mutex);
+ 	return err;
+
+---
+base-commit: a5e0055eac837a1168c781653943d4a0d9920af3
+change-id: 20261124-lpt-gc-send-3ea0fe326e70
+
+Best regards,
+-- 
+Devin Armstrong <darmstrong@tantalus.com>
+
 
