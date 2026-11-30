@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056073;
-	b=oTXS4Ad2mcQGeCHICLYtFdTW9p4KW0Y0/dysgOTTTFJGOw75POhOegOgYCRbboBO4hRG
-	 C3+WNk6X+7/aFfwigjITE3OgpaiZNUkaXCwp7zgL+Zh4a8MyrFqrxAaUB6Wv91hYHuNJU
-	 3nApZutUaMiG+kTQSilf/vosDEZpUNHTnB61Hu1e/M1LjwmVmioXOcFwOP0NscRSR5V8p
-	 UGalw64iFh/kax/8r2RVGP8mPMNjLkq595YdDG6q7no+fZdGs+kz8VnslVsZk8pMOWhP8
-	 +zDLnUouwfLqcYDUF8li5oE5Sgpl2WOAZ0EwWKP41y1jq27kc07W506s1uKVI6I85ew==
+	t=1796056079;
+	b=l77v1O9FiZqYplz3yEKz6d2BNDifJUybebbWXi/ICqInNYIyzGddbHj8qE9nKbIMzJGU
+	 jbXnlse7tArYcpUw4n2366D1vbqcpFUH4EXeqp+MF8nLbbbJHU+lGqoyjh8aYcrdq2xCd
+	 2CY4J+Tz69dtKoyzlZ1XTR1P7YP4s3e7Wxi1NDdhBj+mUzjElKeaJSWFR8wLjdcVu6I9y
+	 kAaf3OVR/lqys0m+y0LoMNLrkrZdRVCcdqZklzxSdti/gjN5l7f8s4I2rjBxjDmfxxde5
+	 S3ETVmz65Ighqp6l1E3vh1qGXmD8g+ka5SZT0BChoOE+qJ/no/OjTLXgMehLL5iAPKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056073;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=dV1MYd5cbhcxhmdWa85QwosfNayF+WvkvxlbaHHPpTI=;
-	b=k12TmN9vKiLUJNTsTEbPZ+KuYwJ3qZWrrxiIfSPgZnlq6iuTP1EifUkYC47zuLsVAIsF
-	 PAD8WurS5sco3rCjdpZdq9HQwg2Ob9e6aBzCJKxQQij10olwPqWBfgIX46D7Hv5j+XGGv
-	 jlAyvHibtd+4kEppLxRf9O6b4zgCu2g0skB5nRo68OmqPMlV14to8xv9V7gD5zEfQi82G
-	 nb9wDO28VTOWXNJOF1Xw1q/7h9AUb9eHio7DNisdHj+JVWgMucpDlW6i2HQ1IhNbKn8yv
-	 3LgUOYJpBU5iARoa2la7zjEBOfBowlucgwGsbh38iwuiNjx+8MYSgN7QtuGqGucSQXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056079;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Iitlsh8azwfDdFdprqhP7kwtckPuXCC/a3L/wY9CwsY=;
+	b=KV7cfGQAkMmA0nTdVPh9PAmAgmU1USXijs516CxMWDdjo4VEft+PP1+5LrSC4bkHbut7
+	 ZRwHbj5EFaGC3Kr7Jza4M58uCYnqknobipz4OQtLdZGQWr1ydMzws5sKjDVrbvTi6fQJl
+	 H76JwuCodhsCd3K1yZrdgFiOjl2OmWBLU+ucznq1IUqkPYKrWyurwMGWOmvYGgwrm5ZIe
+	 22weskThtfif6ccWXXLoSKR8BbGr4Xmu53Gl5UaPDjEHLf+SNGZVu9TWti60EyEHnLEV2
+	 L+nlB4cLxxT3taT7qh0vdvb9pmiPeniiozUtKKcmncZxM5fkp4Sp94oNljvJFag0IZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7sTV6qY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA54606A31C;
-	Mon, 30 Nov 2026 16:27:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7sTV6qY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27EA1F000C1;
-	Mon, 30 Nov 2026 16:27:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056072;
-	bh=dV1MYd5cbhcxhmdWa85QwosfNayF+WvkvxlbaHHPpTI=;
-	h=Date:From:To:Cc:Subject;
-	b=L7sTV6qYkLq85XG+f2CxZpfIam1iF8Cy9DuckHMyHnC1/crkDiNkkbzmUjaqmbd9M
-	 6AmHFcv++a4pmP+oHWTM18Ppgk+5IelPMbEvnydvNGhdRjyvqwzJBoxs53AkGF6B6y
-	 HIko+WrrQNpxAcO2uTz3JnQRSjG386V/m8uCh0VqpgeYMOFHW+NweTo0Yl1k86meLU
-	 fUCi+QvIUSmQGCIRya0wfwSj9KJD9DWx1BLihtbhOywpj+YTeelAdeyzZjD5hV0hTQ
-	 ixgZbX5IDeJAI9VB5dDihm3x5nSZweKr5N0VX1duoZPOcS7B2wzTX79F2181pscFU+
-	 ANNDR0hWxgF0Q==
-Date: Mon, 30 Nov 2026 16:27:48 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Rob Clark <robdclark@gmail.com>, Sean Paul <seanpaul@chromium.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Haitao Xu <haitao.xu@oss.qualcomm.com>, Kees Cook <kees@kernel.org>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: linux-next: manual merge of the drm-msm tree with the origin tree
-Message-ID: <aw2kBCVvGOTYyREU@sirena.org.uk>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0382D606A330;
+	Mon, 30 Nov 2026 16:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0382D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:In-Reply-To:References:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=Iitlsh8azwfDdFdprqhP7kwtckPuXCC/a3
+	L/wY9CwsY=; b=lGcp+NzRMJDwmZcVVHds7jD98tjMBkeBVYESKZwWn7YAMbE24B
+	QuoTQbcAGhT+/bBv4j8spdHojYTt5Ix8hmk9/7f24qUmNSReoUPNzROuWo764fZL
+	ylNjXpWvOmGQxwM8w26OByDsQlihV276TzcJI/kmze1g0bNCcihCbLTLg=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.11])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBWfwX9ow1rQ6pqAg--.53205S2;
+	Tue, 01 Dec 2026 00:27:43 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH] tty: port: fix hangup of a reopened tty
+Date: Tue,  1 Dec 2026 00:27:40 +0800
+Message-Id: <20261130162740.5539-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026113039-untangled-headsman-e0cf@gregkh>
+References: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn> <2026113039-untangled-headsman-e0cf@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,388 +62,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Hdu/xd6cw5mudSDM"
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkBWfwX9ow1rQ6pqAg--.53205S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuF4DWrWftFW5urW3tr13Arb_yoW5Zr1fpa
+	y5GFZ8KrWDCFy8KF4kCr15ZayFyanxAa43Gr1kJ347Wry5Kry2kF4I9ayY9w4DKrs3Jryj
+	vr4Uua98CasFvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUkl4iDUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sNk8wLtgAAsB
 
+On Mon, Nov 30, 2026 at 04:37:43PM +0100, Greg Kroah-Hartman wrote:
+> How was this found and tested?  And are you sure this isn't fixed in
+> newer kernel releases?  Johan did some work on the hangup path here, so
+> verifying if that fixed this or not would be good.
+>
+> Also note that the pl2303 driver might have different issues than all
+> tty drivers due to them being on the usb bus...
 
---Hdu/xd6cw5mudSDM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+It was found by syzkaller with a simulated PL2303 USB device.  The
+crash is a KASAN null-ptr-deref in pl2303_dtr_rts() when the device is
+disconnected while a blocking open is still sleeping in
+tty_port_block_til_ready() (kernel 7.3.6):
 
-Hi all,
+  BUG: KASAN: null-ptr-deref in _raw_spin_lock_irqsave+0x64/0xc0
+  Write of size 4 at addr 0000000000000000
+  Call Trace:
+   pl2303_dtr_rts+0x43/0x140 drivers/usb/serial/pl2303.c:1064
+   serial_port_dtr_rts+0x83/0xb0 drivers/usb/serial/usb-serial.c:822
+   tty_port_raise_dtr_rts
+   tty_port_block_til_ready+0x660/0x9a0 drivers/tty/tty_port.c:569
+   tty_port_open+0x190/0x200 drivers/tty/tty_port.c:806
+   tty_open+0x37d/0x12f0 drivers/tty/tty_io.c:2112
 
-Today's linux-next merge of the drm-msm tree got a conflict in:
+usb_get_serial_port_data() returns NULL because the port device has
+already been unbound; dev_set_drvdata() is cleared by
+device_unbind_cleanup() after device_del().
 
-  drivers/gpu/drm/msm/msm_drv.c
+The sequence is: the tty was hung up earlier (e.g. a session leader
+exiting) while another process still holds a reference; a blocking
+reopen then reuses the tty through tty_reopen() and reactivates the
+port, but TTY_HUPPED is only cleared once the open has returned.
+disconnect's tty_vhangup() sees TTY_HUPPED and returns without hanging
+up the port, so the port stays initialised while device_del() frees the
+driver data.  When the blocked open wakes up it re-raises DTR/RTS and
+dereferences the NULL private data.
 
-between commit:
+Testing so far: compile-tested only on x86_64; I do not have a runtime
+reproducer for the fix.
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+I checked v7.3.6 (where it was reported), v7.3.7 and tty-next as of
+7.4-rc5: the relevant code is unchanged there.  Johan's b48820de8c1a
+serialises tty_port_tty_vhangup() against tty_port_hangup(), but it does
+not cover the case above where TTY_HUPPED is already set from an earlier
+hangup and a reopen reactivates the port.
 
-=66rom the origin tree and commits:
+A v2 crossed with your reply:
 
-  c2747e9fb6234 ("drm/msm/gem: Add some cleanup.h")
-  3fd1cb78beef4 ("drm/msm: Consolidate msm_gpu_probe into msm_drv_probe")
-  bc6a4bde38573 ("drm/msm: Hold runpm ref in set_sysprof()")
+  https://lore.kernel.org/r/20261130161204.5003-1-25031212351@stu.xidian.edu.cn
 
-=66rom the drm-msm tree.
+sashiko-bot found problems in v1: forcing the hangup from
+tty_port_tty_vhangup() leaves the reopening filp and line discipline
+un-hung-up, and can desynchronise port->count for console ports.  Rather
+than leave a known-broken patch in your queue, I sent v2 to supersede it;
+it clears TTY_HUPPED in tty_reopen() instead, so a racing hangup runs to
+completion under a single tty lock hold, and it no longer touches
+tty_port_tty_vhangup().
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+You are right that the crash is in a USB serial driver, but the port data
+is freed by usb_serial_disconnect() only after tty_port_tty_vhangup()
+returns; the missed hangup is what lets the blocked open call back into
+the driver afterwards.  If you would prefer this to be handled in
+usb-serial instead, please let me know.
 
-diff --combined drivers/gpu/drm/msm/msm_drv.c
-index 3675df277f6a6,cd59daa02bf94..0000000000000
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@@ -5,6 -5,7 +5,7 @@@
-   * Author: Rob Clark <robdclark@gmail.com>
-   */
- =20
-+ #include <linux/cleanup.h>
-  #include <linux/dma-mapping.h>
-  #include <linux/fault-inject.h>
-  #include <linux/debugfs.h>
-@@@ -115,11 -116,11 +116,11 @@@ static bool msm_separate_gpu_kms_auto(v
-  	int gpus =3D msm_count_gpus();
-  	int display_subsystems =3D msm_count_mdss() + msm_count_mdp4();
- =20
-- 	if (gpus <=3D 0 || display_subsystems <=3D 0)
-+ 	/* Single card if there is exactly one GPU and one display subsystem */
-+ 	if (gpus =3D=3D 1 && display_subsystems =3D=3D 1)
-  		return false;
- =20
-- 	/* Single card if there is exactly one GPU and one display subsystem */
-- 	return gpus > 1 || display_subsystems > 1;
-+ 	return true;
-  }
- =20
-  bool msm_separate_gpu_kms_components(void)
-@@@ -137,10 -138,19 +138,19 @@@
-  	}
-  }
- =20
-- static int msm_drm_uninit(struct device *dev, const struct component_ops =
-*gpu_ops)
-+ static void msm_drm_priv_release(struct device *dev, void *res)
-  {
-- 	struct platform_device *pdev =3D to_platform_device(dev);
-- 	struct msm_drm_private *priv =3D platform_get_drvdata(pdev);
-+ 	/* The devres core frees the allocation after this callback. */
-+ }
-+=20
-+ struct msm_drm_private *msm_drm_get_priv(struct device *dev)
-+ {
-+ 	return devres_find(dev, msm_drm_priv_release, NULL, NULL);
-+ }
-+=20
-+ static int msm_drm_uninit(struct device *dev)
-+ {
-+ 	struct msm_drm_private *priv =3D msm_drm_get_priv(dev);
-  	struct drm_device *ddev =3D priv->dev;
- =20
-  	/*
-@@@ -163,10 -173,15 +173,15 @@@
-  	if (priv->kms)
-  		msm_drm_kms_uninit(dev);
- =20
-- 	if (gpu_ops)
-- 		gpu_ops->unbind(dev, dev, NULL);
-- 	else
-- 		component_unbind_all(dev, ddev);
-+ 	if (priv->gpu_pdev) {
-+ 		struct device *gpu_dev =3D &priv->gpu_pdev->dev;
-+=20
-+ 		if (pm_runtime_enabled(gpu_dev))
-+ 			WARN_ON_ONCE(adreno_system_suspend(gpu_dev));
-+ 		msm_devfreq_cleanup(dev_to_gpu(gpu_dev));
-+ 	}
-+=20
-+ 	component_unbind_all(dev, ddev);
- =20
-  	ddev->dev_private =3D NULL;
-  	drm_dev_put(ddev);
-@@@ -174,10 -189,9 +189,9 @@@
-  	return 0;
-  }
- =20
-- static int msm_drm_init(struct device *dev, const struct drm_driver *drv,
-- 			const struct component_ops *gpu_ops)
-+ static int msm_drm_init(struct device *dev, const struct drm_driver *drv)
-  {
-- 	struct msm_drm_private *priv =3D dev_get_drvdata(dev);
-+ 	struct msm_drm_private *priv =3D msm_drm_get_priv(dev);
-  	struct drm_device *ddev;
-  	int ret;
- =20
-@@@ -221,13 -235,14 +235,14 @@@
-  	dma_set_max_seg_size(dev, UINT_MAX);
- =20
-  	/* Bind all our sub-components: */
-- 	if (gpu_ops)
-- 		ret =3D gpu_ops->bind(dev, dev, NULL);
-- 	else
-- 		ret =3D component_bind_all(dev, ddev);
-+ 	ret =3D component_bind_all(dev, ddev);
-  	if (ret)
-  		goto err_put_dev;
- =20
-+ 	/* Devfreq callbacks require the GPU and GMU to be initialized. */
-+ 	if (priv->gpu_pdev)
-+ 		msm_devfreq_init(dev_to_gpu(&priv->gpu_pdev->dev));
-+=20
-  	ret =3D msm_gem_shrinker_init(ddev);
-  	if (ret)
-  		goto err_msm_uninit;
-@@@ -254,7 -269,7 +269,7 @@@
-  	return 0;
- =20
-  err_msm_uninit:
-- 	msm_drm_uninit(dev, gpu_ops);
-+ 	msm_drm_uninit(dev);
- =20
-  	return ret;
- =20
-@@@ -362,7 -377,7 +377,7 @@@ static void msm_postclose(struct drm_de
-  	 * It is not possible to set sysprof param to non-zero if gpu
-  	 * is not initialized:
-  	 */
-- 	if (priv->gpu)
-+ 	if (priv->gpu && ctx->sysprof)
-  		msm_context_set_sysprof(ctx, priv->gpu, 0);
- =20
-  	context_close(ctx);
-@@@ -550,7 -565,6 +565,6 @@@ static int msm_ioctl_gem_info_set_metad
-  {
-  	struct msm_gem_object *msm_obj =3D to_msm_bo(obj);
-  	void *new_metadata;
-- 	void *buf;
-  	int ret;
- =20
-  	/* Impose a moderate upper bound on metadata size: */
-@@@ -559,32 -573,25 +573,25 @@@
-  	}
- =20
-  	/* Use a temporary buf to keep copy_from_user() outside of gem obj lock:=
- */
-- 	buf =3D memdup_user(metadata, metadata_size);
-+ 	void *buf __free(kfree) =3D memdup_user(metadata, metadata_size);
-  	if (IS_ERR(buf))
-  		return PTR_ERR(buf);
- =20
-- 	ret =3D msm_gem_lock_interruptible(obj);
-- 	if (ret)
-- 		goto out;
-+ 	ACQUIRE(gem_lock_intr, lock)(obj);
-+ 	if ((ret =3D ACQUIRE_ERR(gem_lock_intr, &lock)))
-+ 		return ret;
- =20
-  	new_metadata =3D
-  		krealloc(msm_obj->metadata, metadata_size, GFP_KERNEL);
-  	if (!new_metadata) {
-- 		ret =3D -ENOMEM;
-- 		goto unlock;
-+ 		return -ENOMEM;
-  	}
- =20
-  	msm_obj->metadata =3D new_metadata;
-  	msm_obj->metadata_size =3D metadata_size;
-  	memcpy(msm_obj->metadata, buf, metadata_size);
- =20
-- unlock:
-- 	msm_gem_unlock(obj);
--=20
-- out:
-- 	kfree(buf);
--=20
-- 	return ret;
-+ 	return 0;
-  }
- =20
-  static int msm_ioctl_gem_info_get_metadata(struct drm_gem_object *obj,
-@@@ -608,26 -615,20 +615,20 @@@
-  		return 0;
-  	}
- =20
-- 	ret =3D msm_gem_lock_interruptible(obj);
-- 	if (ret)
-- 		return ret;
--=20
-- 	/* Avoid copy_to_user() under gem obj lock: */
-- 	len =3D msm_obj->metadata_size;
-- 	buf =3D kmemdup(msm_obj->metadata, len, GFP_KERNEL);
--=20
-- 	if (!buf) {
-- 		msm_gem_unlock(obj);
-- 		return -ENOMEM;
-+ 	scoped_cond_guard (gem_lock_intr, return -EINTR, obj) {
-+ 		/* Avoid copy_to_user() under gem obj lock by making a copy: */
-+ 		len =3D msm_obj->metadata_size;
-+ 		buf =3D kmemdup(msm_obj->metadata, len, GFP_KERNEL);
-+ 		if (!buf)
-+ 			return -ENOMEM;
-  	}
- =20
-- 	msm_gem_unlock(obj);
--=20
-  	if (*metadata_size < len) {
-  		ret =3D -ETOOSMALL;
-  	} else if (copy_to_user(metadata, buf, len)) {
-  		ret =3D -EFAULT;
-  	} else {
-+ 		ret =3D 0;
-  		*metadata_size =3D len;
-  	}
- =20
-@@@ -1095,34 -1096,42 +1096,42 @@@ static const struct of_device_id msm_gp
-  };
- =20
-  static int add_gpu_components(struct device *dev,
-+ 			      struct device_node *gpu_np,
-  			      struct component_match **matchptr)
-  {
-- 	struct device_node *np;
-+ 	struct device_node *np __free(device_node) =3D gpu_np ?
-+ 		of_node_get(gpu_np) : of_find_matching_node(NULL, msm_gpu_match);
- =20
-- 	np =3D of_find_matching_node(NULL, msm_gpu_match);
-- 	if (!np)
-+ 	if (!np || !msm_gpu_node_present(np))
-  		return 0;
- =20
-- 	if (msm_gpu_node_present(np))
-- 		drm_of_component_match_add(dev, matchptr, component_compare_of, np);
-+ 	drm_of_component_match_add(dev, matchptr, component_compare_of, np);
- =20
-- 	of_node_put(np);
-+ 	struct device_node *gmu_np __free(device_node) =3D of_parse_phandle(np, =
-"qcom,gmu", 0);
-+ 	if (of_device_is_available(gmu_np))
-+ 		drm_of_component_match_add(dev, matchptr, component_compare_of, gmu_np);
- =20
-  	return 0;
-  }
- =20
-  static int msm_drm_bind(struct device *dev)
-  {
-- 	return msm_drm_init(dev,
-- 			    msm_separate_gpu_kms_components() ?
-- 				    &msm_kms_driver :
-- 				    &msm_driver,
-- 			    NULL);
-+ 	struct msm_drm_private *priv =3D msm_drm_get_priv(dev);
-+ 	const struct drm_driver *drv;
-+=20
-+ 	if (!priv->kms_init)
-+ 		drv =3D &msm_gpu_driver;
-+ 	else if (msm_separate_gpu_kms_components())
-+ 		drv =3D &msm_kms_driver;
-+ 	else
-+ 		drv =3D &msm_driver;
-+=20
-+ 	return msm_drm_init(dev, drv);
-  }
- =20
-  static void msm_drm_unbind(struct device *dev)
-  {
-- 	msm_drm_uninit(dev, NULL);
-+ 	msm_drm_uninit(dev);
-  }
- =20
-  const struct component_master_ops msm_drm_ops =3D {
-@@@ -1131,6 -1140,7 +1140,7 @@@
-  };
- =20
-  int msm_drv_probe(struct device *master_dev,
-+ 	struct device_node *gpu_np,
-  	int (*kms_init)(struct drm_device *dev),
-  	struct msm_kms *kms)
-  {
-@@@ -1138,13 -1148,14 +1148,14 @@@
-  	struct component_match *match =3D NULL;
-  	int ret;
- =20
-- 	priv =3D devm_kzalloc_obj(master_dev, *priv);
-+ 	priv =3D devres_alloc(msm_drm_priv_release, sizeof(*priv), GFP_KERNEL);
-  	if (!priv)
-  		return -ENOMEM;
- =20
-  	priv->kms =3D kms;
-  	priv->kms_init =3D kms_init;
-- 	dev_set_drvdata(master_dev, priv);
-+ 	/* Register before component binding so priv survives unbind/rebind. */
-+ 	devres_add(master_dev, priv);
- =20
-  	/* Add mdp components if we have KMS. */
-  	if (kms_init) {
-@@@ -1153,8 -1164,8 +1164,8 @@@
-  			return ret;
-  	}
- =20
-- 	if (!msm_separate_gpu_kms_components()) {
-- 		ret =3D add_gpu_components(master_dev, &match);
-+ 	if (!kms_init || !msm_separate_gpu_kms_components()) {
-+ 		ret =3D add_gpu_components(master_dev, gpu_np, &match);
-  		if (ret)
-  			return ret;
-  	}
-@@@ -1173,32 -1184,14 +1184,14 @@@
-  	return 0;
-  }
- =20
-- int msm_gpu_probe(struct platform_device *pdev,
-- 		  const struct component_ops *ops)
-+ int msm_gpu_probe(struct platform_device *pdev)
-  {
-- 	struct msm_drm_private *priv;
-- 	int ret;
--=20
-- 	priv =3D devm_kzalloc_obj(&pdev->dev, *priv);
-- 	if (!priv)
-- 		return -ENOMEM;
--=20
-- 	platform_set_drvdata(pdev, priv);
--=20
-- 	/* on all devices that I am aware of, iommu's which can map
-- 	 * any address the cpu can see are used:
-- 	 */
-- 	ret =3D dma_set_mask_and_coherent(&pdev->dev, ~0);
-- 	if (ret)
-- 		return ret;
--=20
-- 	return msm_drm_init(&pdev->dev, &msm_gpu_driver, ops);
-+ 	return msm_drv_probe(&pdev->dev, pdev->dev.of_node, NULL, NULL);
-  }
- =20
-- void msm_gpu_remove(struct platform_device *pdev,
-- 		    const struct component_ops *ops)
-+ void msm_gpu_remove(struct platform_device *pdev)
-  {
-- 	msm_drm_uninit(&pdev->dev, ops);
-+ 	component_master_del(&pdev->dev, &msm_drm_ops);
-  }
- =20
-  static int __init msm_drm_register(void)
+thanks,
+YuanZhe
 
---Hdu/xd6cw5mudSDM
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNpAMACgkQJNaLcl1U
-h9C+lQf+KGQ0L3HykFasuhM2SjshrUYDvIuI8mMgzhFSQsJ+OHhuSackOwbXhLq6
-BI4mF2benyJKo6tHr97oqtXPltRtr6qIBKA1zJolu3AUrQc1F0zzcFv8Wjmc1/CJ
-kh0WoAEeZU1098EMt0d2K09hrCKPjKjMl/a1GNzoieOGTlIPJefjxcCWi1d8pwKH
-SQNUWTx+lzXxO/XKCIb2VqIQtwmZ9bUUgl5DS9MRGRWz1wd75cGjEl4vcF9fJ4Ge
-ParW8oTHEN6CqKwtbdJZXWTWAGgbCYhHTpYOYjztc7pIlMEbXW8DeakmSRWWwxFL
-pG+Ct60+z4ZXD6y2lcO0hEdXV5ocbw==
-=Px3d
------END PGP SIGNATURE-----
-
---Hdu/xd6cw5mudSDM--
