@@ -1,92 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044220;
-	b=s3LRE1npQQesoxaFjSpNCLHnYKWo/ChWkooedl8tMUCFVlufx2Wz5snsbBwGGqqpNXGX
-	 dmt+gX90u1BUKbYc5m22taKnMAMmUTS+G4F3RvbA7bc+cN3KRgjIp+fyI27nCbISh5WT8
-	 +DzeOARP6kUkee8ZZqvoGzXgN5Dm4W3ofkcq+QY+54Y6OQmJksPUhv72ztuMnogVhshlY
-	 PSndxXLnPYGov1bDJqV2pMgki+Bx/b+Xd3H3xRt0D6y5dMGnSA8JpqjcE8/nUwxkkJvAy
-	 bIa/IkaY9bquD8zPKArzaxp6zsgforCTZXYKQR9aX5ztvfosFF9sqONJldATlv5IadA==
+	t=1796044285;
+	b=IHmsTR6m6tw4JExjwkckaNCXjIRTOpsdQFGqUQEblGU0Qk8G8OCUl3j7lTXwVNTTM4X3
+	 m3/NaCTSQmpvxmAVwlpO259SvhG2xbD7O5I+8OP8Yx1wCeD/tdSyCAUodQHuW5qTIcZYS
+	 WduOJUBuV783s2GAZR0WaLcR2T2xo5IuwcUdlXV4QhXBn+3ka9bO1Wx3Sti0UQqUcVhOU
+	 l5ejUwj7lKPb9R4/U84zNuqFwBtTBlzRYUr4q3n7VbnRbsBnI5LqT3ZF7Oj4IgH+BBjPO
+	 AdydYChXCNF8w3NJ4K0c8bkMPxqzyXN9b1mI/mxg72Qq9Zl4/vcV6EstgTBCZJ16D4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PgJI4hzzrii7fRnnLf/gChO3TzQd3BifDUR/ENXnkeU=;
-	b=dZwF5iy1zRfX5eeuEA7ZPRKWj7dFgb0rUan0Hf5hwMRGxHiILYm9K2CI1qLNh1vg3jsH
-	 LNqs27nqOhGOZjm3LQmPBCn/DsdtChjTdEF0z7hj+LVry4rvEknY8RoX/Ih4wi/vnmQAt
-	 R8ns2QVI1GwlkYVLTMOPkkiru1IEpUzj82mtuABnRv85S2H6JoDcwuSCchtJy+apDtPkc
-	 eIgOek7b4VKkjH956McjH6qrpjypfc7iuVG0YX59ACTpU60oI+xYLE5AgTTESici1Yzbk
-	 KfGi1GY2t65tp/ER7OJKqRhXKNO/gM3cXNm4ss1SnQngNe5Jr8bRDbBDjb3YxizEnDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044285;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2d1hL77JYEvD0xO3v8A469JpnOodhTW+MZhU/WlcxIM=;
+	b=w9QiIDGH0d4sM6LQKQcZwsTXEnmyHVI0Bmg1xRzfl25/xYYjkJbxwzCmtl4CjRRbXGWK
+	 DogkfWRQsaj8j0tF4Xi4Hg3JDgCcYiCY8QSQWZdfeK5buAygmnDuNpEkZ+fFH58tWhyK7
+	 QuDwgl4C7Ygl+by5+N36X9yjSE3BAqQ3BwktHEKOkHim6vpVdWfTbLsLm9O4axIGUY592
+	 3Gz6oEqCjXpapbb42MMBqr5Fe2KYqUhnW2K/D4KbRV6GCwtKeKZKNkhpgX0TF8kD+FVL5
+	 Nnp7I1llUyJxedug/rs8DYPUHr3AnBHLARh/mwR6Afj9cn/XeQmB9btLBo9H0TgHRuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1bqdFqA;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEinVqq4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47383606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47383606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D43D606A31C;
+	Mon, 30 Nov 2026 13:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1bqdFqA
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b3b4944a0eso7561835c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:10:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044219; x=1796649019; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PgJI4hzzrii7fRnnLf/gChO3TzQd3BifDUR/ENXnkeU=;
-        b=B1bqdFqASML6oxJ62nX/F+8DBG9eIb8gAIUQFKF1o2g45PGwZ8Z6oPsYkA+ha9mgtf
-         F5wvwefG3FAL/ozzppIxte1LPOpOGrT/vVrCybVqBcAg+nHGXA8R2r4aK2RyV0C1D3JZ
-         83lL36G1e6ul8BtcJ2uhsALDa6QlOzDonvSFJbT+RNLS94aTztYjZWtbBDCMgRRcskJ+
-         2Y918YZzjqfNTnBGSE8X149TuQPRPcaCKsTBJ9ECUpqWOGPpFPfyVtAxBwpUVYzDXV3g
-         NQDYZpJcBqrgEZh6RqrVJgGgWCct4IiWCjk6fxqpbNfQPAH9HoPdYL86fT4UmxeIcMu4
-         ZenQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044219; x=1796649019;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PgJI4hzzrii7fRnnLf/gChO3TzQd3BifDUR/ENXnkeU=;
-        b=yuxgcLlqGsg++eMUlV8VfubwG7tjXXCQcv2N2YDpOj0atpCt0nN7cWcKvxNMO1vkLR
-         DFkLUzpVQEa0LpknLHJNPZ5KlHXQE07rZz3HLt4hv0wuitE8HEAyyCnK6iSE7iiB7uGh
-         Ro0bKet8svAj5D0TIt3AXtPW1Y1A/vaY9589I4RmKn1SKISTeZDgTYogqaYrly6cAR/O
-         eniQhD05brGYbWKks6aohCXdPQPCIIkQvi4Lzd+FRGRQDiciIjzQK2LTgJ1FapgrrcXi
-         94jmAW+hxBC+ZoBTpDhY606AsF8xDggspYBgnvPzS9/VC8U0NRzguyWAVUn7tHT+zrEp
-         OdzQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDNO486DkzMThNtuAByG7ad26AbR+jjO95Z2HtFH59IZVcYgAiz8T1OTGknrDG2T84Fct9iB8X4iH8hQ4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6junO/WKHbkXBOTZk8MuegMt7XjWJrZKFYC2FUr1vwe50Tr/D
-	mTo3hBMMOtZskKK6au8Vo934Z6gdQD3Ln1HxuP706zTYHz+mirPq8Uje
-X-Gm-Gg: AZFdTZcyNEQLrdLVqvfDNKI4LnUUxsSWIB+NWeeR+xfWKZn3rNueiOxQUC7kg02eovr
-	pYuNZXRSyg0B6hitayk//eWCc2H1xseOGMBFGeyv7K8TjUAPhVv4/SeaSAWOe/azrwGre1kOg4O
-	Cz/KmYHxsHXJw3hbJDKZZcWKaVWWkl/w6Jc+kT32tNOqony0G3WsclHSHXy2mD1KSj2goCD3Ppx
-	AOPElyPrkRstbmLLpom36e0rIO2nnUDNH3gg0KE4xmG0uqsi/Zj8jsgZN9t/1WMvXpmMHRSnHQ/
-	dpbWdQGww0HowdPMbUQS4ri8AgBBXXNHVn/9XlhXkad8Y6aU3AhcWXyeDhpGzczl7a8UrqvRIEk
-	Ns5OAViSGBnHdbLpMfq72fU98HSOEutnxkVHkWsNkpn8OGTnymEvneZSwvHpCkaJo99v2L/ZSj+
-	KsMzn7m34l/6k3wiPVmC5aUDdK1JHDPfr5pgHiOaU3meULTT5FhUM4mQGpZpnzVgeJrqqzLzeU8
-	tmDNJOJKzCaasB0YwGsUHZUuDkMGzP4fkhQ2QZzAQGWthZJC/+e5EVU03W7Tv0o3R6gyWT+gqLP
-	keTk18Fj+XB9A4V05hudj4FZ5AmG8lkmorn07CTNvWJCVt0=
-X-Received: by 2002:a05:7301:6405:b0:381:a3bb:f945 with SMTP id 5a478bee46e88-38570254ec3mr36560742eec.22.1796044218883;
-        Mon, 30 Nov 2026 05:10:18 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm170035534eec.3.2026.11.30.05.10.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:10:17 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: gadget: udc: renesas_usb3: disable runtime PM on probe error
-Date: Mon, 30 Nov 2026 20:10:12 +0700
-Message-Id: <20261130131012.2347007-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEinVqq4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B2D1F00896;
+	Mon, 30 Nov 2026 13:11:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796044284;
+	bh=2d1hL77JYEvD0xO3v8A469JpnOodhTW+MZhU/WlcxIM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=nEinVqq4lBfwIXa58WCe8rdfQOWcJ3XwSmmZ9h0xeku9SekvRgDnVZId0jy5doGTT
+	 zzsKe++HBwt0xzm/8ZqW/lOGeYe2xEzm0dTza2zDtVz3+WsTY0Cmq4izqK14bNKqAw
+	 Hfi/iojOuh4ivIL4PcOSpWAreGtREF9cLbS5xbZqyEdUhNPDIj4X731FsVNMZAtKF0
+	 ptQPxe7mAIEcJaklBsK0n6wLRpcRMEgiJebUy6EO5eFhGRAjF3zsFic4TMCnXxuNKi
+	 kaZvsV453VCDa5ZMHOFpqRca7Y+pl9BBgQiH+ydj0uML8cyeo+XlnHSaBgS7Z4qOBG
+	 xJiKhNgb4mcYQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,33 +49,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 3/4] media: iris: Fix use-after-free on unbind with
+ open sessions
+From: bod@kernel.org
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ sashiko-bot <sashiko-bot@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261119-iris-handle-unbind-v3-3-52d467a13907@oss.qualcomm.com>
+References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
+ <20261119-iris-handle-unbind-v3-3-52d467a13907@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 13:11:18 +0000
+Message-Id: <179604427888.1329975.5206765366800243564.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4353; i=bod@kernel.org;
+ h=from:subject:message-id; bh=hDUgbESjyjJP6NLv4YeP1LpP1DpX5Y+4/bHBph4LUKo=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDXX3Uc+UE7kTmPqJFfH7X5AUDE+kPq5AAHo4g
+ ZjkYvXN6GKJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw119wAKCRAicTuzoY3I
+ OiRWEACGMKakMBamAtcD8CIiejpxVNd91bHuiVNibj/ERIeTa7nRdgcmeHKFaVDURVwrfzAwyrC
+ HdVQqyn2kau8KlsbjcJIWvv73lyTADEUnq4mlRHq9CTsVLjak5e/K5LiLAcyxfgn1SZVgdytCI9
+ oIgABtQ0bj3ntQ0ZFr8IfAnC3YsJ5ZTaXRDpsFIjf+FzSrR50ff1cloReYCom9i29xxWPyvEfRP
+ XhaymFleyu0GGrAi7FKplYrNsvWnv6+1U7T7L8nGTEHg7sD0OXQTVbcwHQzEj09hfEmH+HWlUni
+ B67UiRmB+uRzoPkhwwaTVwqwPJ5FoLTzJrll/7E9UqiDW0AGmOBmX2uS+49lc6yDq/zQfmb+u5g
+ 9E6YF/WcNNyzny/Lffx2a214Rsi3JzSPkM3X3sv1mtyyFKW0lLpU1HE6DlQZWoHcUyTKDJRu5hT
+ C+h7HPbptWTfF1ydperzIkRYAacDOQKviPlh576jm4WFB3qGoq1yBTtHMtwlxHRetkaYUEIgYjY
+ G3xlnczsIshKDlLTpUNuVagS0MyrzGDAvKOzsSWmUiV7s66ctq9ozPoOFX/EmL06dx1QZSOhpNa
+ XZsrqxXqidR+ZXtu2wzlHEHv/OV7rmUxOb03E0vcMUKJIaczkWXyziO0AM+VRqfyYnsAhgZ6Xbv
+ OW721FWsPQF1bqg==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-renesas_usb3_probe() calls pm_runtime_enable() before
-usb_add_gadget_udc(). If usb_add_gadget_udc() or device_create_file()
-fails, probe returns without calling pm_runtime_disable(), so the
-enable stays unbalanced and a later probe of the device can warn.
+On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
+> The driver can be unbound through sysfs while a client has a video
+> session open. The core is devm allocated and freed when remove()
+> returns, so the open sessions then use freed memory.
+> 
+> Only the core structure needs to outlive remove(), because it is the
+> only thing the file operations of an open session still use. Allocate
+> it with kzalloc and tie it to the reference count of its v4l2_device,
+> which every registered video device holds. It is freed when the last
+> file descriptor is closed. The other devm resources (register mapping,
+> response packet, clocks, power domains, interconnects) are only used by
+> the power on/off sequence, the clock and bandwidth votes and the
+> interrupt handler. All of them are released with the unbind, after the
+> core is shut down.
+> 
+> To make sure nothing uses them afterwards, set a removing flag at the
+> start of iris_remove(). It makes core init, new sessions, command
+> writes and the clock and interconnect votes fail with -ENODEV, so a
+> client still holding a file descriptor cannot power the hardware on or
+> vote for resources that are gone. A client waiting for the firmware
+> only times out and returns an error without touching them. Runtime PM
+> is also disabled explicitly in iris_remove() instead of with devm,
+> because its callbacks use the core.
+> 
+> Callers that hold a runtime PM reference, such as iris_open(),
+> iris_hfi_queue_cmd_write() and iris_scale_power(), can still be running
+> when remove() starts, as video_unregister_device() does not wait for
+> them. Take an rw_semaphore for read around the reference and wait for
+> it in iris_remove(), so that the references are dropped before runtime
+> PM is disabled and the unbind releases the resources of the device.
+> 
+> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
+> Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/20260926064921.976721F000FF@smtp.kernel.org
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 
-Call pm_runtime_disable() at err_reset, as renesas_usb3_remove() does.
+A patch this size reworking object lifetimes ~ 102 insertions can't really
+be presented to stable. This is a rearch.
 
-Fixes: d998844016b2 ("usb: gadget: udc: renesas_usb3: should call pm_runtime_enable() before add udc")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+>  drivers/media/platform/qcom/iris/iris_core.c      |  5 +++
+>  drivers/media/platform/qcom/iris/iris_core.h      |  4 ++
+>  drivers/media/platform/qcom/iris/iris_hfi_queue.c | 18 ++++++++-
+>  drivers/media/platform/qcom/iris/iris_power.c     | 24 +++++++++++-
+>  drivers/media/platform/qcom/iris/iris_probe.c     | 48 ++++++++++++++++++-----
+>  drivers/media/platform/qcom/iris/iris_vidc.c      | 15 ++++++-
+>  6 files changed, 102 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
+> index d558475986ff0..9c0a9a2e4be07 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.c
+> +++ b/drivers/media/platform/qcom/iris/iris_core.c
+> @@ -56,6 +56,11 @@ int iris_core_init(struct iris_core *core)
+>  	int ret;
+>  
+>  	mutex_lock(&core->lock);
+> +	if (core->removing) {
+> +		ret = -ENODEV;
+> +		goto exit;
+> +	}
+> +
+
+This flag stuff in the code - another flag on top of an existing state
+screams hack.
+
+If there is an interdependence between allocations we roll by hand and
+allocations we let devm take care of then having to flag that to the driver
+ane expecting to maintain that flag long term is asking for bugs.
+
+To be honest, I'm already dubious about core->state so I just don't get why
+we need another meta state on top of our existing state.
+
+I think this needs to be looked at again. Are we manually allocating or
+devm'ing.
+
+Commit to one and the code will flow naturally from the design. Having two
+methods is more complexity to think about; having one method reduces the
+bugsurface.
+
+Is the thing to do here to drop the devm allocations and frees so you can
+fully control what you are taking partial control of with the hand
+allocations ?
+
+The LLM is babbling at me about specific things that go wrong in this code,
+rather than post that verbatim here, I think the overall conclusion is -
+don't mix and match - commit to one strategy.
+
+If devm can't support unbind, then either drop user-space initiated unbind
+or drop devm.
 ---
- drivers/usb/gadget/udc/renesas_usb3.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/usb/gadget/udc/renesas_usb3.c b/drivers/usb/gadget/udc/renesas_usb3.c
-index 0ebea52cbf2f..22d9839ce4cc 100644
---- a/drivers/usb/gadget/udc/renesas_usb3.c
-+++ b/drivers/usb/gadget/udc/renesas_usb3.c
-@@ -2966,6 +2966,7 @@ static int renesas_usb3_probe(struct platform_device *pdev)
- 	usb_del_gadget_udc(&usb3->gadget);
- 
- err_reset:
-+	pm_runtime_disable(&pdev->dev);
- 	reset_control_assert(usb3->usbp_rstc);
- 
- err_add_udc:
--- 
-2.25.1
+bod
 
