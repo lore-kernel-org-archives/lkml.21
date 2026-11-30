@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050514;
-	b=WZ3EfxgBclMaNeh/cT2uQ83qPROlTABcWObqM1WSou4Yh/jtmjApEf9aJXmGfaB51EAB
-	 MfVNnwy6DdX1M2pojCs5qf8PilXWErTZtr8OTEnBFdgHHLkTNvlOeBza2yPVlDKIJbjgC
-	 NpqRKJooWPdMUsttpoKOuBmICoFws/KY/nL8aypzS1nTtTN7e2FFn7qrBORtnc0p6DIsP
-	 hlF2XkzKl8iBqjYnRnPlYIc7HeKSOO5cI0CJbEdpNQYhuGc75XQoze/U4Llr0Qg3YYgYZ
-	 NHbzBt1FqnPfmug43ClmAJeWS0Mnoo4AkiGyFC33YQNsKrocnlXXcvnx5dnTp7AFh4A==
+	t=1796050521;
+	b=OJY5m8QWgXTnF5uCCOvjJGpwMa3SXXv1iwuAeqDiKG7bpGLbuKDbsCTxgPl69zT2AYIo
+	 cmHmJDSTX9KxrE9EaCQoXW88MGVfh+NNWFQDoyk5H9I/h19EMiZFNlVh7VAzXwOoydar1
+	 glpgIXWtZQr6DTQ7FNwCMHsNhn3f/3PG6LzV5SExwC/iSjNTlKvR522645HYA+DNgiOTE
+	 qKXEQ25ZaIhLaSz9TgL38TSJum5pDltXkQr2DJyf+BD9yEGn0glVbSxI8JuMUzLdYdObS
+	 fMHAEWstGxYqObinu59m4Be5Y26tFeKTA4k4Q+xBb/1Qgv0K74l6GIpecUhtXe4g5gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050514;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=eX4T2DtCyQH0vG1F2/FWFb9xadGSGMSKrAJQQsILnRU=;
-	b=w6W+ZEQiw8j5juZEXDtFWp2ASzdFlV/nYWushBPJDHLkzIvrn/mG+pbLF+Str4XRu2Dy
-	 dmSpJyMJpWN/eZnX5pLXTGIcwDsjua8ZgjTYVNCgLcFiUErJekNSj0pSnGgryVyVNIODr
-	 q/7o7p5K8obQ4QsDi+FBhsGvpoOiIlr/Px2MVfxrAGG2GCe2f9Puoo4+9RSrrhdG/+3AJ
-	 FpWKrWuHZ1rGNae02g+QkZQnpMdzpMla6+AB2jYebzz/Ilh8AeV1eOCgCzALrtj1VS2hh
-	 1Kn1enxKIC09TW+GuGCOn+EGJk6hgsj6L3abof031YpyhFHnrtct79wW0m+2BXw7Rhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050521;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CLSSqcUbImVvwEzxCvdTWUiUeNDvil7+dOSBUe6XdmY=;
+	b=5m0efqmPSrKcwSnh4qoHmtvMTMNMK2lvcJ31jz6qB0rZvs19T8IQEqg0KNfr7w5c+X4r
+	 6eZOTUOCSOa/7sh/7+zTz87ccasG2uCjgrX9lbdZ1IxSU0sKuYcMcqhSAuZWLYT8kEHwu
+	 dnXib2/wRHf7sjVMC4v6b5k7gFvGcK8W4ZllesPlLVLf4MTosEoongdScySqhZH46PcEf
+	 lirKTimz8ZZ3ZvtKt+HMEyaZQR9dy718bBJnxpmth+QfGjbaACbPjoYHBSUq8nEjiCvkG
+	 66aAX7JeEfLL+kC8WRkEy9T9AeCSW0Y2YBwtH2w42tUHax53QIl/Kg3456Zzlpl8B/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnT8wcgX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E77kYmTc;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF3D606A32A;
-	Mon, 30 Nov 2026 14:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D60D606A32C;
+	Mon, 30 Nov 2026 14:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D60D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnT8wcgX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2A21F00897;
-	Mon, 30 Nov 2026 14:55:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050514;
-	bh=eX4T2DtCyQH0vG1F2/FWFb9xadGSGMSKrAJQQsILnRU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JnT8wcgXUaHjSHti+PKaPCzhN7i3YE1rDGGayPeIub/OXQ2Co52yGkWJ14VyCbpRn
-	 pbBwPjRcjh1ia+pXzVOs5ZxtrNYSduCnTZtWwdmj2pq4aDAZJEWnIJt2PVY7Rz1w4B
-	 dbtVuPz/gpUxrphKyACtJeE8XqAIz5HcJe8UpispkVb3ezh/YuruSSMiqEUTUWV9x7
-	 qFQ2jtQEZje1FcWBycccaZ8vaUnyx23/cuaEfxsxrAIUtx28KPOstFd1tn+BRYVcx7
-	 AryfEBe7Q5/cfhYJN71ud/bVjiWq3anM9VF1CZKMOBXZqv9FoxmRXnS7qJ3ZCdQtWn
-	 pFRndySzaCVog==
-Date: Mon, 30 Nov 2026 14:55:05 +0000
-From: Lee Jones <lee@kernel.org>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-kernel@vger.kernel.org, "Rob Herring (Arm)" <robh@kernel.org>,
-	Sjur =?iso-8859-1?Q?Br=E6ndeland?= <sjur.brandeland@stericsson.com>,
-	Alex Elder <elder@kernel.org>, Andrew Davis <afd@ti.com>,
-	Beleswar Padhi <b-padhi@ti.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Brian Swetland <swetland@google.com>,
-	Clement Leger <cleger@kalray.eu>,
-	Daniel Baluta <daniel.baluta@nxp.com>, De Leon <x0095078@ti.com>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Guzman Lugo <fernando.lugo@ti.com>,
-	Hari Kanigeri <h-kanigeri2@ti.com>, Hari Nagalla <hnagalla@ti.com>,
-	HyeongJun An <sammiee5311@gmail.com>, imx@lists.linux.dev,
-	Iuliana Prodan <iuliana.prodan@nxp.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	Loic Pallardy <loic.pallardy@st.com>, Mark Grosen <mgrosen@ti.com>,
-	Ohad Ben-Cohen <ohad@wizery.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rishabh Bhatnagar <rishabhb@codeaurora.org>,
-	Robert Tivy <rtivy@ti.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Shengjiu Wang <shengjiu.wang@nxp.com>,
-	Siddharth Gupta <sidgup@codeaurora.org>, Suman Anna <s-anna@ti.com>,
-	Tero Kristo <t-kristo@ti.com>, Uday Khare <udaykhare77@gmail.com>
-Subject: Re: [PATCH 00/10] remoteproc: Assorted bug fixes across remoteproc
- core and drivers
-Message-ID: <20261130145505.GC90630@joneslee-mac.roam.internal>
-References: <20261123172140.3547896-1-lee@kernel.org>
- <awmyfo4HYoQ2dqKT@p14s>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E77kYmTc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796050519; x=1827586519;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CLSSqcUbImVvwEzxCvdTWUiUeNDvil7+dOSBUe6XdmY=;
+  b=E77kYmTci2hZh2cUo6dAb6QpFYbQ5MaJYetWf6KTcKX+3LjeJfvck7Il
+   aqKz6R4PzoWeJCs31dijeWnCQs/pdlR56wZdUzXX1K8Dzj/ot/bDIbfJn
+   slUxPwgDxqWXto/boqzn7WURPlK2t1hhqWWB0w04/kULJmvNAjbCyTLE2
+   apkjHQNOFyjcB5SFB/6fwMnfXyazjwc2xABKGo5xeqN8YwLbMHnnADzgZ
+   RgtMLHJgBn65hsMumHZqR3eDevzvZ95sz1qkEBbQSRMLXMt3eX8FuEerr
+   CO47qD4+GhYbqhKRhHorltFcXiV1K+1w2y6eECnELfduca/W5vS00Q+I3
+   A==;
+X-CSE-ConnectionGUID: 1bHy7j3ZRfChMtG8nDq6CQ==
+X-CSE-MsgGUID: jAQYk9tJQMuDKajVlt4gkw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4880785"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4880785"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:55:18 -0800
+X-CSE-ConnectionGUID: oMhDxMvwTFO6uoHFa3NUnQ==
+X-CSE-MsgGUID: QPMZba7uReGRs8KVaKvsEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12803844"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa005.jf.intel.com with ESMTP; 30 Nov 2026 06:55:18 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id AA81198; Mon, 30 Nov 2026 15:55:16 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:55:16 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	ChiYuan Huang <cy_huang@richtek.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: typec: rt1719: unregister the partner on remove
+Message-ID: <aw2OVNTrYtIq9a63@black.igk.intel.com>
+References: <20261130120521.2140921-1-congnt264@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,75 +81,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <awmyfo4HYoQ2dqKT@p14s>
+In-Reply-To: <20261130120521.2140921-1-congnt264@gmail.com>
 
-On Fri, 27 Nov 2026, Mathieu Poirier wrote:
-
-> Hi,
+On Mon, Nov 30, 2026 at 07:05:21PM +0700, Cong Nguyen wrote:
+> typec_unregister_port() does not unregister a partner registered by the
+> driver, so rt1719_remove() leaks it. The devm-managed IRQ is also still
+> live after remove() returns, and its handler can register a new partner
+> on the unregistered port.
 > 
-> On Mon, Nov 23, 2026 at 05:20:44PM +0000, Lee Jones wrote:
-> > These issues were reported by Sashiko.
-> > 
-> > None of these changes have been tested on physical hardware.
-> > 
-> > Cc: "Rob Herring (Arm)" <robh@kernel.org>
-> > Cc: "Sjur Brændeland" <sjur.brandeland@stericsson.com>
-> > Cc: Alex Elder <elder@kernel.org>
-> > Cc: Andrew Davis <afd@ti.com>
-> > Cc: Beleswar Padhi <b-padhi@ti.com>
-> > Cc: Bjorn Andersson <andersson@kernel.org>
-> > Cc: Brian Swetland <swetland@google.com>
-> > Cc: Clement Leger <cleger@kalray.eu>
-> > Cc: Daniel Baluta <daniel.baluta@nxp.com>
-> > Cc: De Leon <x0095078@ti.com>
-> > Cc: Fabio Estevam <festevam@gmail.com>
-> > Cc: Frank Li <Frank.Li@nxp.com>
-> > Cc: Guzman Lugo <fernando.lugo@ti.com>
-> > Cc: Hari Kanigeri <h-kanigeri2@ti.com>
-> > Cc: Hari Nagalla <hnagalla@ti.com>
-> > Cc: HyeongJun An <sammiee5311@gmail.com>
-> > Cc: imx@lists.linux.dev
-> > Cc: Iuliana Prodan <iuliana.prodan@nxp.com>
-> > Cc: linux-arm-kernel@lists.infradead.org
-> > Cc: linux-arm-msm@vger.kernel.org
-> > Cc: linux-remoteproc@vger.kernel.org
-> > Cc: Loic Pallardy <loic.pallardy@st.com>
-> > Cc: Mark Grosen <mgrosen@ti.com>
-> > Cc: Mathieu Poirier <mathieu.poirier@linaro.org>
-> > Cc: Ohad Ben-Cohen <ohad@wizery.com>
-> > Cc: Oleksij Rempel <o.rempel@pengutronix.de>
-> > Cc: Peng Fan <peng.fan@nxp.com>
-> > Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
-> > Cc: Rishabh Bhatnagar <rishabhb@codeaurora.org>
-> > Cc: Robert Tivy <rtivy@ti.com>
-> > Cc: Sascha Hauer <s.hauer@pengutronix.de>
-> > Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-> > Cc: Siddharth Gupta <sidgup@codeaurora.org>
-> > Cc: Suman Anna <s-anna@ti.com>
-> > Cc: Tero Kristo <t-kristo@ti.com>
-> > Cc: Uday Khare <udaykhare77@gmail.com>
-> > 
-> > Lee Jones (10):
-> >   remoteproc: core: Fix integer overflow in rproc_check_carveout_da()
-> >   remoteproc: k3: Fix integer overflow in k3_rproc_da_to_va()
-> >   remoteproc: omap: Fix integer overflow in omap_rproc_da_to_va()
-> >   remoteproc: elf_loader: Fix overflow in rproc_elf_load_segments()
-> >   remoteproc: imx_rproc: Avoid stale mailbox pointers on request failure
-> >   remoteproc: imx_rproc: Register SCU cleanup after resource acquisition
-> >   remoteproc: qcom: Clear glink->node on allocation failure
-> >   remoteproc: qcom: Skip unregistering uninitialised SSR subdevice
-> >   remoteproc: imx_dsp_rproc: Fix pointer stride in
-> >     imx_dsp_rproc_memset()
-> >   remoteproc: imx_dsp_rproc: Fix off-by-one bitmask for trailing bytes
-> >
+> Disable the IRQ and unregister the partner in remove().
 > 
-> Other than patches 7 and 8 that will be handled by Bjorn, I have applied this
-> set.
+> Fixes: 25d29b980912 ("usb: typec: rt1719: Add support for Richtek RT1719")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 
-Thank you Mathieu.  I hope that you are well.
+This is also a fix, so please CC stable:
+https://docs.kernel.org/process/5.Posting.html#sending-the-patch
+
+Thanks,
+
+> ---
+>  drivers/usb/typec/rt1719.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/usb/typec/rt1719.c b/drivers/usb/typec/rt1719.c
+> index 354ecb25e976..18693cdc55d3 100644
+> --- a/drivers/usb/typec/rt1719.c
+> +++ b/drivers/usb/typec/rt1719.c
+> @@ -929,6 +929,10 @@ static void rt1719_remove(struct i2c_client *i2c)
+>  {
+>  	struct rt1719_data *data = i2c_get_clientdata(i2c);
+>  
+> +	/* The devm-managed IRQ is only freed after remove() returns */
+> +	disable_irq(i2c->irq);
+> +
+> +	typec_unregister_partner(data->partner);
+>  	typec_unregister_port(data->port);
+>  	usb_role_switch_put(data->role_sw);
+>  }
+> -- 
+> 2.25.1
+> 
 
 -- 
-Lee Jones
+heikki
