@@ -1,53 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050949;
-	b=Z1+tjDo0dKhiOTS9s8nPHkFoITyOE9CIsWnlIL+Y5D4a6VJi0o+6O81CaUW++C12UjKP
-	 AMm3nfi6lKlzfL5peJEEHhSuD3VXyKh4llkO+xt7VIAp2RsGfJiFwRomcbz37b1P9orTN
-	 lrI+7dLc9dFR5Icfr/G6jEJGFMcAIg1/F5td452szt65nmQ27B8qQfJprQrwb2iLVXcss
-	 kMC9wQuAqFFPKZXGrq8cM/PeD5eFj1dWDuCPFE0jjEnmMliMvZQvOBxUTeLE+g9quxqEo
-	 BUupFKvQqWKRjUuEBzUlRpIVC4Z9omIvpVtKeYYgXhraBwSNTr3CqWV2Q3bYM3el90A==
+	t=1796050977;
+	b=h6p4w/YHVwuV5OukVkYTZxMF+gTNUiR6TGBvw8oaEuZmvIGOsNfXj0sQ5GfZvA847cAD
+	 JO9PsYgAMG5kRbAIN3LjFEcqYWlajjFVGAgET+oEJrBhUsmI1kLtWsZgSeF8uC1R47nkG
+	 xbH8atlbh86JD87iovlm4U31lGoW2kyvECqHTL99d6u3BdwFXDfN56juKQ7z2LSo21wpj
+	 OQOiEVhyeD8AkgT1u0veUVSJTYSmekp9o8uQTrHnFQfbCukmao7dVzhq+HIPZZvcCK7z8
+	 bdjuCFP0Bjkxw878wG8QlxgRyG3dX2ZGFIeklPdZeB/4XpOycUQCqFm3PKnbqxF/tBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050949;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=oGSd9RxjsZJl0F3w7dM7jX39bKeaHaco2rHgZjJon+8=;
-	b=mMKbTKJNimxSR/ABkatFjXVrQ10dvgbG4VGGr9TRC88AzD0wEQ+mousEWXAi6j1hVXYQ
-	 z1iHTTsBlAqXYsn1Ur5pUZSb/VmP7BYarM94KY0hrgMUb/CsV9piuiuCzJ2odzLLDNDhY
-	 5o/y1ub1SethptFwysyGGrWIh8FoGziAhsJPL3rKIdgvNOsjT1lQf9Xymzsjvm3Z8AQV4
-	 Ga37Cz6Z/JEC0J9GDLXS4zat5oQtJCa7ug/lf4yuM5lzsnM0kWfmCbr/OlShGO3ldmquX
-	 J+N1AQUDOVgNQW+A62jGYSWzMZUgaS0RSnAHU2HMvtbcYYnV7bf/sQ/GMy1hD4TIVSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050977;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+Tl5my0Q5RRsA5YTLPwms6v/bwHGA/+XPeMQxXWBICI=;
+	b=1gIExog1tUbHRdQ84FI6mv4MiWUL8p6bDbMwq5N/p+IARoX/HXr+MWNqOYoy0Qc2PNtK
+	 f8tvUgnERziYjkIif8eTijymW0OFkAhTGJqvlInAEk4Gh1RdCdD1kt6Wwe/QS/NZNBMaA
+	 rj5iaXfFh4BzkTyFWc0VePnWsfohkVDc39C9rWQBMkRmnHCFigSjMrkpcx+MKZSi0E6Qg
+	 WrrQnmcrf0CgcEyGeAIjhDPqZorHZna++DWnVbK1W74ft3k4HENbJWH8xJmzV8jkWpv//
+	 +6KMLTSDo7zbLWHzdbRtat9JdREUusxW3aQHucot0uDoPUIBDMKTWCgToOA/EfDdyOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NELujW04;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jDx0jscc;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37E9606A31C;
-	Mon, 30 Nov 2026 15:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3B5606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:02:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF3B5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NELujW04
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1D91F000C1;
-	Mon, 30 Nov 2026 15:02:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050949;
-	bh=oGSd9RxjsZJl0F3w7dM7jX39bKeaHaco2rHgZjJon+8=;
-	h=Date:From:To:Cc:Subject;
-	b=NELujW04VlnlB8PtY0gZNJ73BqrHZ11TLx1id4om10J/WUAoikAFTL/aVDIw9Jz0T
-	 FK+34++ilA54Q68+Ue1pujyeMWokNi7x96eFTAQH97Exjun0uPZELej0AvBVZtBnkE
-	 u7IzX8tVeVoxNcDtLPSGkVvq0lnZ7c1iIYzcq07I6nws6M/3Mjn2xr6Wioh+MrUBO9
-	 iodLqRAv6oaEeSKL/dkGbhktYPlcX1Ipr0KgUEQzcjFsjztDLJ1D9aNWFvOQyN7Hiu
-	 FUCFmmkF8/70xEhvGeP7nUu7uBFiwmk9uISOxQQ3P5xHxD4WtKR6QESESeE1shMnPa
-	 oZp19qq3NuxhQ==
-Date: Mon, 30 Nov 2026 15:02:25 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>
-Subject: linux-next: manual merge of the vfs-brauner tree with the
- vfs-brauner-fixes tree
-Message-ID: <aw2QAZctYUarWw-4@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jDx0jscc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796050976; x=1827586976;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=+Tl5my0Q5RRsA5YTLPwms6v/bwHGA/+XPeMQxXWBICI=;
+  b=jDx0jscckL377zuWnT3gY8GjaPWQXzxSRIoiTPzBIqNoSlREsZoYwMAo
+   S8FVWl8WDIjtJspPNoUJVRPmx7XQQzzED9bihzpYlExMEStG3IrbAQyHv
+   25kiD2A760zQ7sGnkFFNndpJM3uosIynPz7aLm4A3Ci+6KCZcQWKgK0Eg
+   yNYHVRJApZZSUBZTqALA95IIxqekRVsDZnIpEEyvRDpSWOc2csjcIbTqY
+   U1TzQovQGMfCLByJEdO2yqOD3536f8CDcdnLCOqwBC7HrS4Y2uirsI6Di
+   rRgiVv5SCDhYkfKZ5/7Hf9nNCXygburtsNjrr6oT7ZTH518U34/ZTkHVx
+   w==;
+X-CSE-ConnectionGUID: vPhxCICzSO6BFQx7XSJdqQ==
+X-CSE-MsgGUID: x3xuhJZoTWa9pKyQmm9YUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4850243"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4850243"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:02:56 -0800
+X-CSE-ConnectionGUID: P/RSkdqwSAKK2ADfEDEypQ==
+X-CSE-MsgGUID: xQ5e7uI2SQiN2n/O6wcJ7w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="14636724"
+Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:02:55 -0800
+Message-ID: <878a4116-b723-44a0-b73d-4e0b42656427@intel.com>
+Date: Mon, 30 Nov 2026 07:02:53 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,287 +73,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="KIdQO+oQt0KUF/CG"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86/mm: Allow clflush_cache_range() to flush large ranges
+To: Yang Wencheng <east.moutain.yang@gmail.com>, x86@kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Vishal Moola <vishal.moola@gmail.com>, "Lorenzo Stoakes (ARM)"
+ <ljs@kernel.org>, Coiby Xu <coiby.xu@gmail.com>,
+ Arjan van de Ven <arjan@linux.intel.com>, linux-kernel@vger.kernel.org
+References: <20261130065719.174405-1-east.moutain.yang@gmail.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261130065719.174405-1-east.moutain.yang@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 11/29/26 22:57, Yang Wencheng wrote:
+> clflush_cache_range() accepts an unsigned int size even though several
+> callers naturally pass size_t values. Ranges larger than UINT_MAX are
+> therefore truncated and only partially flushed.
+> 
+> Use size_t for the public interface and its internal helper so the
+> complete range is preserved.
 
---KIdQO+oQt0KUF/CG
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-Hi all,
-
-Today's linux-next merge of the vfs-brauner tree got a conflict in:
-
-  fs/kernfs/dir.c
-
-between commit:
-
-  67f4cae740d65 ("kernfs: clear i_nlink before deactivating removed nodes")
-
-=66rom the vfs-brauner-fixes tree and commits:
-
-  1602b6b565ad9 ("kernfs: clear i_nlink before deactivating removed nodes")
-  fe3a3f046eb16 ("kernfs: don't take kernfs_iattr_rwsem to publish KERNFS_R=
-EMOVING")
-  50d0569d69e09 ("kernfs: update a directory's times without kernfs_iattr_r=
-wsem")
-
-=66rom the vfs-brauner tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined fs/kernfs/dir.c
-index ecdcca3608bd5,b1015d3eb8f1c..0000000000000
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@@ -37,7 -37,7 +37,7 @@@ static bool __kernfs_active(struct kern
-  	return atomic_read(&kn->active) >=3D 0;
-  }
- =20
-- static bool kernfs_active(struct kernfs_node *kn)
-+ bool kernfs_active(struct kernfs_node *kn)
-  {
-  	lockdep_assert_held(&kernfs_root(kn)->kernfs_rwsem);
-  	return __kernfs_active(kn);
-@@@ -387,6 -387,8 +387,8 @@@ static int kernfs_link_sibling(struct k
-  	struct kernfs_node *kn_parent;
-  	struct rb_node **node;
- =20
-+ 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
-+=20
-  	kn_parent =3D kernfs_parent(kn);
-  	node =3D &kn_parent->dir.children.rb_node;
- =20
-@@@ -410,11 -412,9 +412,9 @@@
-  	rb_insert_color(&kn->rb, &kn_parent->dir.children);
- =20
-  	/* successfully added, account subdir number */
-- 	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
-  	if (kernfs_type(kn) =3D=3D KERNFS_DIR)
-- 		kn_parent->dir.subdirs++;
-+ 		WRITE_ONCE(kn_parent->dir.subdirs, kn_parent->dir.subdirs + 1);
-  	kernfs_inc_rev(kn_parent);
-- 	up_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
- =20
-  	return 0;
-  }
-@@@ -436,15 -436,15 +436,15 @@@ static bool kernfs_unlink_sibling(struc
-  {
-  	struct kernfs_node *kn_parent;
- =20
-+ 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
-+=20
-  	if (RB_EMPTY_NODE(&kn->rb))
-  		return false;
- =20
-  	kn_parent =3D kernfs_parent(kn);
-- 	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
-  	if (kernfs_type(kn) =3D=3D KERNFS_DIR)
-- 		kn_parent->dir.subdirs--;
-+ 		WRITE_ONCE(kn_parent->dir.subdirs, kn_parent->dir.subdirs - 1);
-  	kernfs_inc_rev(kn_parent);
-- 	up_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
- =20
-  	rb_erase(&kn->rb, &kn_parent->dir.children);
-  	RB_CLEAR_NODE(&kn->rb);
-@@@ -825,7 -825,6 +825,6 @@@ err_unlock
-  int kernfs_add_one(struct kernfs_node *kn)
-  {
-  	struct kernfs_root *root =3D kernfs_root(kn);
-- 	struct kernfs_iattrs *ps_iattr;
-  	struct kernfs_node *parent;
-  	bool has_ns;
-  	int ret;
-@@@ -853,16 -852,7 +852,7 @@@
-  	if (ret)
-  		goto out_unlock;
- =20
-- 	/* Update timestamps on the parent */
-- 	down_write(&root->kernfs_iattr_rwsem);
--=20
-- 	ps_iattr =3D parent->iattr;
-- 	if (ps_iattr) {
-- 		ktime_get_real_ts64(&ps_iattr->ia_ctime);
-- 		ps_iattr->ia_mtime =3D ps_iattr->ia_ctime;
-- 	}
--=20
-- 	up_write(&root->kernfs_iattr_rwsem);
-+ 	kernfs_dir_update_times(parent);
- =20
-  	/*
-  	 * Activate the new node unless CREATE_DEACTIVATED is requested.
-@@@ -1251,9 -1241,12 +1241,12 @@@ static struct dentry *kernfs_iop_lookup
-  	struct kernfs_node *parent =3D dir->i_private;
-  	struct kernfs_node *kn;
-  	struct kernfs_root *root;
-- 	struct inode *inode =3D NULL;
-+ 	struct inode *inode =3D NULL, *new;
-  	const struct ns_common *ns =3D NULL;
- =20
-+ 	/* allocate outside kernfs_rwsem, see kernfs_get_inode_locked() */
-+ 	new =3D new_inode(dir->i_sb);
-+=20
-  	root =3D kernfs_root(parent);
-  	down_read(&root->kernfs_rwsem);
-  	if (kernfs_ns_enabled(parent))
-@@@ -1267,9 -1260,13 +1260,13 @@@
-  		 */
-  		if (!kernfs_active(kn)) {
-  			up_read(&root->kernfs_rwsem);
-+ 			iput(new);
-  			return NULL;
-  		}
-- 		inode =3D kernfs_get_inode(dir->i_sb, kn);
-+ 		if (new) {
-+ 			inode =3D kernfs_get_inode_locked(new, kn);
-+ 			new =3D NULL;
-+ 		}
-  		if (!inode)
-  			inode =3D ERR_PTR(-ENOMEM);
-  	}
-@@@ -1282,6 -1279,7 +1279,7 @@@
-  	if (!IS_ERR(inode))
-  		kernfs_set_rev(parent, dentry);
-  	up_read(&root->kernfs_rwsem);
-+ 	iput(new);
- =20
-  	/* instantiate and hash (possibly negative) dentry */
-  	return d_splice_alias(inode, dentry);
-@@@ -1292,19 -1290,62 +1290,62 @@@ static struct dentry *kernfs_iop_mkdir(
-  				       umode_t mode)
-  {
-  	struct kernfs_node *parent =3D dir->i_private;
-- 	struct kernfs_syscall_ops *scops =3D kernfs_root(parent)->syscall_ops;
-+ 	struct kernfs_root *root =3D kernfs_root(parent);
-+ 	struct kernfs_syscall_ops *scops =3D root->syscall_ops;
-+ 	const struct ns_common *ns =3D NULL;
-+ 	struct kernfs_node *kn;
-+ 	struct inode *inode;
-  	int ret;
- =20
-  	if (!scops || !scops->mkdir)
-- 		return ERR_PTR(-EPERM);
-+ 		return ERR_PTR(-EOPNOTSUPP);
- =20
-- 	if (!kernfs_get_active(parent))
-+ 	/* allocated up front so that we never fail after creating the node */
-+ 	inode =3D new_inode(dir->i_sb);
-+ 	if (!inode)
-+ 		return ERR_PTR(-ENOMEM);
-+=20
-+ 	if (!kernfs_get_active(parent)) {
-+ 		iput(inode);
-  		return ERR_PTR(-ENODEV);
-+ 	}
- =20
-  	ret =3D scops->mkdir(parent, dentry->d_name.name, mode);
- =20
-  	kernfs_put_active(parent);
-- 	return ERR_PTR(ret);
-+ 	if (ret) {
-+ 		iput(inode);
-+ 		return ERR_PTR(ret);
-+ 	}
-+=20
-+ 	/*
-+ 	 * Find the node that ->mkdir() created.  The parent's i_rwsem is
-+ 	 * held, so only a removal from inside the kernel can make it go
-+ 	 * away again, and then the open fails like one of a removed
-+ 	 * directory.
-+ 	 */
-+ 	scoped_guard(rwsem_read, &root->kernfs_rwsem) {
-+ 		if (kernfs_ns_enabled(parent))
-+ 			ns =3D kernfs_info(dir->i_sb)->ns;
-+ 		kn =3D kernfs_find_ns(parent, dentry->d_name.name, ns);
-+ 		if (kn) {
-+ 			inode =3D kernfs_get_inode_locked(inode, kn);
-+ 		} else {
-+ 			iput(inode);
-+ 			inode =3D NULL;
-+ 		}
-+ 	}
-+ 	if (!inode)
-+ 		return ERR_PTR(-ESTALE);
-+=20
-+ 	/*
-+ 	 * We may race with kernfs_fh_to_dentry() which calls d_obtain_alias(),
-+ 	 * so the inode may already have a disconnected alias. Use
-+ 	 * d_splice_alias() to move it into place, which does not accept
-+ 	 * hashed dentries, so drop the negative dentry first.
-+ 	 */
-+ 	d_drop(dentry);
-+ 	return d_splice_alias(inode, dentry);
-  }
- =20
-  static int kernfs_iop_rmdir(struct inode *dir, struct dentry *dentry)
-@@@ -1555,21 -1596,21 +1596,21 @@@ static void __kernfs_remove(struct kern
- =20
-  	/*
-  	 * Prevent new usage by marking all nodes removing and deactivating.
-+ 	 * KERNFS_REMOVING is only set here, under kernfs_rwsem.
-+ 	 * kernfs_dir_nlink() reads it without that lock.
-  	 *
-  	 * Clear i_nlink before a node turns inactive.  From then on
-  	 * kernfs_dop_revalidate() fails and a lookup can kill the node's
-  	 * dentries, and only a dentry dying with i_nlink at 0 sends
-  	 * IN_DELETE_SELF.
-  	 */
-- 	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
-  	pos =3D NULL;
-  	while ((pos =3D kernfs_next_descendant_post(pos, kn))) {
-  		kernfs_clear_inode_nlink(pos);
-- 		pos->flags |=3D KERNFS_REMOVING;
-+ 		WRITE_ONCE(pos->flags, pos->flags | KERNFS_REMOVING);
-  		if (kernfs_active(pos))
-  			atomic_add(KN_DEACTIVATED_BIAS, &pos->active);
-  	}
-- 	up_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
- =20
-  	/* deactivate and unlink the subtree node-by-node */
-  	do {
-@@@ -1590,18 -1631,8 +1631,8 @@@
-  		 * to decide who's responsible for cleanups.
-  		 */
-  		if (!parent || kernfs_unlink_sibling(pos)) {
-- 			struct kernfs_iattrs *ps_iattr =3D
-- 				parent ? parent->iattr : NULL;
--=20
-- 			down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
--=20
-- 			/* update timestamps on the parent */
-- 			if (ps_iattr) {
-- 				ktime_get_real_ts64(&ps_iattr->ia_ctime);
-- 				ps_iattr->ia_mtime =3D ps_iattr->ia_ctime;
-- 			}
--=20
-- 			up_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
-+ 			if (parent)
-+ 				kernfs_dir_update_times(parent);
-  			kernfs_put(pos);
-  		}
- =20
-
---KIdQO+oQt0KUF/CG
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNkAAACgkQJNaLcl1U
-h9Cdowf/UN05UO7mtpozd4+HALGMYjsmnfC1sEM0ZvFl9uBL3EhEqx7lC7Gcu/FG
-8YVb0/N1Ox950QLN3REhMRrLlVjuSSFahRVYrx/MQOlfKELD28tfDucdtBp/K70T
-7+Lf+K189Jrep0zD1k8aapte3xVwgpEQ/rut/sKLnslOaScO7so3Jq9BN2KhYuun
-M3tVFCldGGadhSkxrLVU2DMj4L2hbDNb95q9O5BpWZGOM7nYNJu0kB9mpQ3BZwdc
-V8lxktUgDshSed9iUTOTzQ8jccEFg8LQnwJES7z/FFUenqruCZlilp9Huqk5NXEZ
-T8eU5hoaNJM2I0e5CWacN9Erf2mTdA==
-=Sh4r
------END PGP SIGNATURE-----
-
---KIdQO+oQt0KUF/CG--
+Does this cause any practical problems?
