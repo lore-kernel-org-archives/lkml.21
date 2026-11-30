@@ -1,108 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044096;
-	b=FpSFYUjjyeAKrxdPO0g41EaKuJzGIjQti3ywKxTpbzo1HSJPID+3gJdhNIfy76J9Y+qQ
-	 2KY0z0H0wy/Gvc/RH31VLhl0O5Yl/rIK62HSiv4I64avn/ah7bomYte1m7w0DbRDOnx0G
-	 VH/67Dg9wmf5XMIk3Hv1t5N0EFLVzN5tYGWDSqWWOkE98E5QK2rEx2cXet+zVwpnBlS8W
-	 cack71Z88WpkiWRuwwoOccQ+0uYnaNJFxY+K2yPs4VDybK5wcY1o4tXdvk8TY1aps3L2Y
-	 OkFrRDEqX3Scv2UXyE5ILVOr/9drIhTrMrMum5dxlLp6Bl5U77Hd7cxDRwKefv3EOZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044096;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
-	b=4GUxSD00AkuSyli8IFIDCykeLxWFDeT2mcikm8pPxM7BFlBAweIehhb4+/Ocfqm0qMDd
-	 ZlM52yjoQTHdkWx3+TeutK3SgEhLZLqosELdu2CvfFh1jeb57gAMDGoQGccSoWigO6OdR
-	 yk5Zm5vbNYTwpwpndgn9EMHe68shsxc5N+scVy8XPvjLDPMTqVWQWW7SYSCjnNNaEaecC
-	 oseA+Y+MPLnNOt+SDxP+bl7cYOSX+koA70Zcq+3sXYIO9AhTUyCNpq4WQ0NBIj7h1yx9Z
-	 EV4YkKbbr06XOxhXaOFKzJ+tbm/ZYE1MeRddWYX0XZIB3vKPrznydBtWn4MLhs13PHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.106
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796044125;
+	b=ZfxfntjdvFyUIRdN61M+TF9GnY1+6MOy3KAP/9TmHMGrRQ1IWQBGXVvq4IuskTx9IL8V
+	 O4aryO3XnjWDggg0fDpjUvOHnLmSZisd3px6tJc15ghd1sJwtQU12gi+Fv2k4ENjdZzi0
+	 xw32lS59qHJsxynp85GefAjRcrsxN4z753ACYT2cAX7Le7un89C3oob1GlMvKr0nS9MWE
+	 Y2LmNe90T8cteTR3CDPu0S6r8N60+8QrDeX1+9lnfm278R2sxDOw2Xm2qYToCNVEFP5i7
+	 qe0UMnGEvvDTmAJ3Wa2vKa9x0NBfgdOy/7Y8VmKLsw8gWX2OgyOfiOqReVZUAmOJsuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044125;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=M/ey8o7KKjMVVvzQkCvbfVgoeso74765HudRhXn/a8Q=;
+	b=SESkClh+rNqdUgwYrt08nbL7bwexFypNcLmqkpbBXuVu+OI4nZ7x+dvNPgq/Sb8//2Wz
+	 WoT3Hq5MmR09wegTPIDxQUS2+V+EdCgWVb84W/1e0un45s76jcReqGvoOtpuic4VyNxKy
+	 +g/JnzKN69y9VtYkweBHEY11YO+lADQWOF/18oJ+k1Qo9zCF6SyAJ2htJ+XLzWC7uBwjw
+	 V7RZ1DwYcG7V91WbyeJOXpHcUjaz2uoIDySnGH7vljTFIy8NJCKlOWAaJhiA359yscj9i
+	 lLTh3uMeAgQ2R0NX8CVEjFLe+wvKhbFUakgQrx1dpbU9QMN6BBlcEFitdpwBADnHoEg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=VmDkeSXA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.106
+Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022106.outbound.protection.outlook.com [52.101.101.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706C5606A327;
-	Mon, 30 Nov 2026 13:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 706C5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D54F606A320;
+	Mon, 30 Nov 2026 13:08:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D54F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 5EA6221F67;
-	Mon, 30 Nov 2026 13:08:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796044093; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
-	b=MfsM7yGkQq5HvNWzMVCaRXKkBLaL7hwARK7qbyT6sTeg+CziHv0TokhCv0dCphg9a55euk
-	gpNPY/o7NVab3O7YpL4yjL3NFjrPInTnnHJCmJ/s5vwonF2JnK1psDRQdVJXH0TPPczmx0
-	nEyvOsV3Bqc4h/gsb60N1tQZ5wSJvTs=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796044093;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
-	b=4ehNhAz76DNxEzAXE3BxRN6hIBwW22EhlXub064UhOYIKh46hXPDrCJ7z6A9GN7u1Md++2
-	ZstrGhQcARIVTVDg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=MfsM7yGk;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=4ehNhAz7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796044093; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
-	b=MfsM7yGkQq5HvNWzMVCaRXKkBLaL7hwARK7qbyT6sTeg+CziHv0TokhCv0dCphg9a55euk
-	gpNPY/o7NVab3O7YpL4yjL3NFjrPInTnnHJCmJ/s5vwonF2JnK1psDRQdVJXH0TPPczmx0
-	nEyvOsV3Bqc4h/gsb60N1tQZ5wSJvTs=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796044093;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
-	b=4ehNhAz76DNxEzAXE3BxRN6hIBwW22EhlXub064UhOYIKh46hXPDrCJ7z6A9GN7u1Md++2
-	ZstrGhQcARIVTVDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2C5F113326;
-	Mon, 30 Nov 2026 13:08:13 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 9+ZhAj11DWvZPAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:08:13 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 9688551366; Mon, 30 Nov 2026 14:08:03 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:08:03 +0100
-From: Jan Kara <jack@suse.cz>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>
-Subject: Re: [PATCH] nsfs: fix the ns_id_req kernel-doc prose
-Message-ID: <p72kirzp5bxxsnag4iwyj2ur5yf3xplhe5kzfxjc2cgli6qslf@pstra2x64gjh>
-References: <20261128140636.41-1-ndokutovich@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=VmDkeSXA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zVCAfRsmbvqs6b/NvtnjA6L1fq0i8m3c2y+QV3fyCwhk/OEWYW9osT83S+ko2DWY46dAvsGVAPK2YOc9rsH3O/llEfZb3PUgercxfi4eXSmzbkpSuzOwT+9WrISvtjeHh67J/rNOdu18XXxGYcdBmi/1bUiEvVKlqeEASaMpggUV0y/tCZh/V4kXjULPqXcVudR5sZcdPxhqwNIDjCEl8bR71BQ+D+6oOtPXIT5IbANqVbq0UuipnmSVl6HZQR2s4D9SBceKS91YnF6nAL5rM/6Edh/zzZdx5qQ077znUR0w2c+e45+YLm8U2P256/Wjh01lA0rhKce9RlR6Iyf5TA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=M/ey8o7KKjMVVvzQkCvbfVgoeso74765HudRhXn/a8Q=;
+ b=Jcs2cqgxm8NWa/Y+XZv4rdENPi9EdD71lpUxvtqC5hAlh62ZjLWLZzUIkLb1pzf+xOaNrnHiHF3rukcNQVyqQk1nG277MousayOzQ7Tqs2+pNyKQrs9d53z5LWq+BN8ItAJP0jY3MvFy1Ag6DRq4dTTHxdcffnp+bGROMGMEbXnIUBmD0wqKPK83ZX6adr72ay7XSt9qdopkox3QxZMgAB0z7p5AL5Cv1AezJfVwFkjwt1Nkb6/djqnxMQK7k2DZ9QpM9gjZ8jLvwGhomENw1P+g1Tk0zHPZso/sKO+T/6yYUaQtmhqA+DkNsszQMOSk8DOI5K6CRO4CmqanJ0Ys9w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=M/ey8o7KKjMVVvzQkCvbfVgoeso74765HudRhXn/a8Q=;
+ b=VmDkeSXAylAaYZ/ISr8EbnH4gjdfPiGP/wzDKTeqeqmg8LabMt+NPwyVfvvaGYR81HxgyFe1j2DOa20NUgxKvyqFm/vgEGdJ7HxtoRA2nJRbiq6TPMCgc2eD8IbN12QuzhvHRin2JC6M8LuPGhP4H3lpPezgYVf44AX3FDVd1vU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO7P265MB7799.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:410::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 13:08:38 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 13:08:38 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 13:08:37 +0000
+Message-Id: <DN8KI56NJVSQ.1JYCV5NL627VP@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Yury Norov"
+ <yury.norov@gmail.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
+ <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Bjorn Helgaas"
+ <bhelgaas@google.com>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, "Alistair Popple" <apopple@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
+ "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-pci@vger.kernel.org>
+Subject: Re: [PATCH 1/3] rust: bitfield: add missing doccomments for
+ associated constants
+X-Mailer: aerc 0.22.0
+References: <20261127-nova-gsp-dbd-v1-0-0fb5f7c2ce63@nvidia.com>
+ <20261127-nova-gsp-dbd-v1-1-0fb5f7c2ce63@nvidia.com>
+In-Reply-To: <20261127-nova-gsp-dbd-v1-1-0fb5f7c2ce63@nvidia.com>
+X-ClientProxiedBy: LO4P265CA0259.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:37c::9) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,95 +112,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128140636.41-1-ndokutovich@gmail.com>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email,suse.cz:email,suse.cz:dkim]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 5EA6221F67
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO7P265MB7799:EE_
+X-MS-Office365-Filtering-Correlation-Id: 26ec4bca-e9cd-4cc5-8f6e-08df4ee30c90
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|10070799003|366016|23010399003|1800799024|4143699003|6133799003|18002099003|22082099003|921020|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	LRnMH+pt8CFYdeJJHxcvlHCzf/ZLDuELtTpL0BnChfcWEPipaRunTIB7v2OEZBMB2oRKv1G1kH7tcaMaajnmRKnDcJZ3JC6Aaqs7PPMrJC2J3IJWm6W7bR32oQz6nsFRRcf6cxhBFIz4hl8hU/FTh9ZhbObebCc3fA36UUQEeUVOkgJ0AnFb7FvxaytkShjrOkP//09uqSm68AoNYF6r3jcsfS6kK6L5r6pO3/w3RWNWKC01p3haWzFFYnHxzEdwK1vpss03eTCZauPWnUgcjlV4oZupSjIl+FsJxNtbLPcxOhrACKl7OqEJuvsbzRZP+sHvpsCkmmYZFrFEF51+4Gc4rvP+LeectZ+1RXhK1ZLGXUbUDxKHbS7OO0XtYQ/DpPNULlNmjJX0JqAcJ01/O/Wp9CpVZg85AGtqI7yWHi2fMro4bVT3bh4MKn39MbKqoNI3Nn5A+Oj2CtIpqKOceQaeRtwH44xmzRtljNaBswFb4OAmofd6eX6MEfn7pTkwoAA32jssQ+ipQHlHOazINeKgqp7LBGBPkDhWqRR8msCD7q3Laq2ofYRg4tHpaI0EFPonsrLiPohycWPLiOWKqzT+U1Xiz2lS+g1BYlHyWlBNpkL/ZXhCBK0L/DZa5Ji63rlzCG9POPP6JAb3CPcG9wx5uAaEG9QOYxEmtTOnZlMsVUJXJbwTv1O7tJNplVMFa5fYMRPq/NQHXdkksjcjhg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(366016)(23010399003)(1800799024)(4143699003)(6133799003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VFlmdHJJMjd1cFdNYXNMNnUwd1RFL0NwTGhiOVZXMVNPWFpEdkFZK1A2L0Fl?=
+ =?utf-8?B?cnRYd0VibG1BRS9oTVloeXVDa3RhamJDNERLMVI0T2JRdXU3N2U3Z1V6cWZi?=
+ =?utf-8?B?OHl0akxwcXFjU0FleEtpdXdJTk5SeG14Q1c1T2QwZ2graEcvQjlDRklmdWx5?=
+ =?utf-8?B?bkcvZUFCYjZGODN4WjQrSklPbHlRQ1hjUjRZMHZrUE04elo3cTJSWkZJSFRI?=
+ =?utf-8?B?UTV3STNJaHR3czc5TWF1S0kzU2lSZWtmektJY3NwazdFV05nS1NPYWRsV2Jv?=
+ =?utf-8?B?ZjBtR3FKc3NjMllwenNZTG9rUUprUHRlTEFpbVFUOGNsVzBtVkhKemVmK1dF?=
+ =?utf-8?B?ME0zc2RYYlAwT0cvc0tieVlEYkk1cW4yQlUyck5rOWgxWmJaZTczQ3hheEMw?=
+ =?utf-8?B?cHhQWlhFdmVheC9VTWVvaWN4RVhWejJRUFVRY0w5WHhrYThUYytYbUwvakxm?=
+ =?utf-8?B?aElpMUpRM2tBOEtNMzg2RzlLTG9ma0o5aVJPSjUwNlBSUkRNUkVQNXF0RXhO?=
+ =?utf-8?B?aWVqeEI2ODREL21CdTZYUU8xUW0rOUpScjhydnNXbVZpT1B3SDNITEpLaXgx?=
+ =?utf-8?B?SHFTWHpqQnE0bHB6Q2wwM0FwTUFkcC9IWFNOYWFzam5vT2lkaEQ5a2tmWThR?=
+ =?utf-8?B?THkxUHFQKyszNzcvV0Ywd3hNUzJRaENOUW9FUmhWbkdMNEFQbUtRa0xKOWlj?=
+ =?utf-8?B?cW8rTmR1WkpFVktIS0s1U3R1enZwMFZtUlU0M05ldENHZWtldzVmTnk2dm45?=
+ =?utf-8?B?cmZmbzJwTDRuQVdjMnZrZHBXV0JPZHlyQnEvZjhuaGc0MStoKzRHWUdzbEpY?=
+ =?utf-8?B?RDc1MERZRk1BVm44K0xWQnBPbmtsYzJnL3dDd1lOeGhMM1Y4bmp2ZXFKMG5r?=
+ =?utf-8?B?Y1Jmd2NZcU9xUFYxZzN4NS91OTRjSHpUejNtL0pncFZQdW8yR0RqNnpIa0Vt?=
+ =?utf-8?B?VXNsUWN2OUJIQmJ4SzEyUXpRcFppVnlmVmtFS3ZseWl1dDlLUXlPT0hwcGxs?=
+ =?utf-8?B?Nko3WFRSMHRFdmd2U2xEbVJGd3JaUjBFVG4rbFczalBYZHNtbmFTTjd3TEVm?=
+ =?utf-8?B?ajE5UHNSQ3lFRGxJaHB2MExXb2lhNjU4bXR4VzlISnErcHVLeUdhNTczTHFW?=
+ =?utf-8?B?V2lheitFUU0wcU5SblAyWHBoV2x0dkNjVklPSnFEMzlvS2NOZHQyeUwxOEFk?=
+ =?utf-8?B?RjhqcG52Ym5YRlRqNkdmOXRBTEVvakxteHU4cnVhdG9xcjVQdkZwZHhUczRT?=
+ =?utf-8?B?cHZhRnhBWGJaOTF5VnZnYitqTEN0NXJHRmFQOW1rdVdVRGoxOWVKcnV1eEpa?=
+ =?utf-8?B?VEYxZEh2blMyNVRYbWJ4eFRpcXR4MVJxQXVqbkJqc2tkY2N6ckprb2EvbExH?=
+ =?utf-8?B?MGQ4NWRTc2xDeU5QcThwY3Z4U3dMK3B1TlJDemU4VHpQRHZWdWlVeU9RVldx?=
+ =?utf-8?B?ODB5TndrS1c2bnJ6Z1pLdVJYMEp4WkZkTVZNYWprRlFHNkltWDUzTm5HR0lv?=
+ =?utf-8?B?THh6T1pHR3pvNE1pUGhOeEJETGNJYlhRelJoRFN2WmhWWEVtaGZ0RU1UZnRy?=
+ =?utf-8?B?OEw4dnJSUFN1MFM5djkxS2l6Y0IzQythVkxsdVlhSzdiYTlXUXg3SFBrUTc3?=
+ =?utf-8?B?TURidnRWVGhqT1gxcFpLakduWnJ5TVVqWlJWWTlMRFNFSU5aYXBzSWFBeWRj?=
+ =?utf-8?B?ZTI0T2VZTDdJR1hVRDcvWlJheUJoeXBtZU9majlOeEhRcm1lYXpvWE9CMFA2?=
+ =?utf-8?B?TG1CYTRSaHFhNVNnOGlDY1ZOZFdtM0dtakJWbzJpK3I2Z25aRmpvc0haMW5l?=
+ =?utf-8?B?QWNTMFVwQzdGU1NzWklDMGFWRDFMdVYwYTN4MjFpL0dVRHE1NHJkYTFna3ZR?=
+ =?utf-8?B?V3NxK285b2l6MDJieTE4VlRUcjFuUTNPNGhjQzZ6V1c1ZFNuT0VycHVtd0Rl?=
+ =?utf-8?B?dmRxQk9HcmIrRzdsUEc5NldtWmxmZmIwRVM2L3lZb2t2SmhDTGVxWVhlSFly?=
+ =?utf-8?B?NDVjSzBsN0YrRjFYL2ZGZmNFa3d5Z0VCSU9TN0ZIcHJjTWh5dkcvN0xKcVhL?=
+ =?utf-8?B?dTQxUXZQa3pabXJuZE12bDhQbGVFZHNvY3ovQ1REWW4wN0sxT1RxZkQvdWRp?=
+ =?utf-8?B?MzBuOFVNekRwYnM1dlNQUTVQc05TOTdIQ29GejhsVWJSSzh2TE10L0pzOGlG?=
+ =?utf-8?B?SXVML29RNGVGc0dvVTJpOEFrenpiZlFDMGJ2WlRSd2x0bFNzTmxiUUYvM1RV?=
+ =?utf-8?B?Z3NORkR4V2NaMkxFQlRPNkg0dW84aWRHbkdlWFdzZFEvMzU1a0wvTnBMRy9V?=
+ =?utf-8?B?UmsvNjFRWEVTQzJVL3JsYlVvWVg5ZWlYcEhWazA2MGs2UitXYmFTUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26ec4bca-e9cd-4cc5-8f6e-08df4ee30c90
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:08:38.6245
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zdUPiTQmmJLP3JccDqr+bKkUNTrzIgrkt02pOYH8L3dvKyQr+vsKo50jxGqUdSrXx1favf5IwTGF0MGnuK7JZQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO7P265MB7799
 
-On Sat 28-11-26 17:06:35, Nikolai Dokutovich wrote:
-> The paragraphs describing struct ns_id_req were copied from struct
-> mnt_id_req: they mention statns(2), which does not exist, and a @param
-> member that struct ns_id_req does not have, and they describe the
-> listns(2) cursor as a mount ID although listns() lists namespace IDs.
-> 
-> The member descriptions were fixed earlier; describe the cursor that
-> actually exists.
-> 
-> Fixes: 76b6f5dfb3fd ("nstree: add listns()")
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+On Fri Nov 27, 2026 at 11:46 AM GMT, Alexandre Courbot wrote:
+> The associated constants describing the range, mask and shift of each
+> field do not carry any doccomment. This triggers the `missing_docs` lint
+> on bitfields declared with `pub` visibility.
+>=20
+> Add a simple doccomment to get rid of that warning.
+>=20
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 
-Looks good. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-								Honza
+Reviewed-by: Gary Guo <gary@garyguo.net>
 
 > ---
->  include/uapi/linux/nsfs.h | 13 +++++--------
->  1 file changed, 5 insertions(+), 8 deletions(-)
-> 
-> diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
-> index e5909266ec3f..0e7013d20d1f 100644
-> --- a/include/uapi/linux/nsfs.h
-> +++ b/include/uapi/linux/nsfs.h
-> @@ -97,16 +97,13 @@ enum ns_type {
->   * struct ns_id_req - namespace ID request structure
->   * @size: size of this structure
->   * @spare: reserved for future use
-> - * @ns_id: last namespace ID
-> - * @ns_type: bit mask of namespace types to include
-> + * @ns_id: last listed namespace ID (or 0 to start at the beginning)
-> + * @ns_type: bit mask of enum ns_type values to include (or 0 for all)
->   * @spare2: reserved for future use
-> - * @user_ns_id: filter on this user namespace ID (or 0)
-> + * @user_ns_id: owning user namespace ID to filter on (or 0 for all, or
-> + *              LISTNS_CURRENT_USER for the caller's user namespace)
->   *
-> - * Structure for passing namespace ID and miscellaneous parameters to
-> - * statns(2) and listns(2).
-> - *
-> - * For statns(2) @param represents the request mask.
-> - * For listns(2) @param represents the last listed mount id (or zero).
-> + * Structure for passing parameters to listns(2).
->   */
->  struct ns_id_req {
->  	__u32 size;
-> -- 
-> 2.43.0
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+>  rust/kernel/bitfield.rs | 3 +++
+>  1 file changed, 3 insertions(+)
+
