@@ -1,104 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043401;
-	b=rtn408GXpbQmAnIsiuSja1kjdH0VaGQtxc9WkGpIMaEKmrcuF7Cn7gE7SjlHkmyRX2uH
-	 PgvbxQRKnNTxiHCtdTQ1bCnFiKhKaWuAwYIYmRLCryKOU0HrBAACa9vG/IQY2pZKnzJHy
-	 zwiBv7ibFqrxXoaULgb7WFVMvvJf5WVOmH2SXclxSBB6+dHqG/YHBXb6mVTfczCklu54m
-	 6i8slA8JzLRWHbxoZ41vAuT8KCJoMjh8lH/b4gV/kuSmYlTrjd+B7WgaC1vWwIhbfN1HY
-	 IFpkcMip5Ye9HnpGNlLikH53V5MX/ANmDLDdTME64ONtYDfXQ1wBLQOcSpoV50wki8A==
+	t=1796043416;
+	b=RsCCO5cPmozXEZm4X102kIIaMSe90emJPf4C4lFHirn3rF8+BD2sKdZfTbZM4VGFB6oT
+	 VbqfZhrJP1omS7UXF9hnIPCfXLAd9XlFzrslj22jFQquR4KQDQOhQai4zhykLo1pwYElw
+	 H50cJpJ/yCn+0MHfkA/pmMwMpNrspCh9CgNw5iXWP/lBIlbxdJBcnBJVjJjmufOhMW8+x
+	 EefV0P+73VOBVkp26DGO6dZJzz8AdppSnFudq1rN7lRKzqBtjIl0FXiPwDTrFeCLgtShW
+	 Uo2eVH0JRHjBznDWNk/vBT+Sedi5eQ2E9So1Z62rk5WCreUBeLHOhziaU5P5+vlSwCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=J8Y7dF7CU+Md0iwchOU8iZZ8YOPt8mgWc97wQzSr2iY=;
-	b=GXvM0ThgvakWaZYa12nr+s1KQyDStKbB9bCGexKTIMbjowUxOsE+GpxCK55A2xtGLwQY
-	 hryoyYhk6Rrl7ZOeNG7G3D+s77jIwkAIGJcePsQyOXJkCsHQOL3Vvis3i9Oe2N7DIS+VC
-	 6B5G4lAS8+lSBP12SKFC+ppTB2nM4OqLROV7/79Lcjdj9S+0fpMvt1ieIzCsgsvfSpzIZ
-	 D+RAs9OowvSt07BKeYiIaux7kq+dRqbNHiivhlKCIAR6fV1pAXOE7Hza+/sn8zmXVLhQq
-	 EcOWs2mm9iTHzYhBwFAVhgdVto6E98HDKuLv+z5xuZ2nM+Sq8M7ylDZaoFV6mqgrEvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043416;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+	b=sVlVjunBh/DU0URh2xyjr/4MRA5PzrlkgTTy3wTuFGnQDx3hZG9SNY36jjfIRUOKH6zC
+	 qMIrZZsxSy53LfUeyXbjHpN0f+0jMDjf6a3ZmwmokfqfND9Oj3vl7tBPIM9WeFJSzRoIG
+	 /nF1GYxIUtZH0EoFAb89hjtfWzVVusaye640DeVkbIs3noPTnIEO/OPLTKSfBDl9XP1nA
+	 CPSCPUeIujwn+nIMN5n/SMChjMWsZ435ilvYbjyKYSdETBI+OKGhJofJ4CaKbbvuYNNd3
+	 XbgSH9wgLZKS7VnJcbEM2/q/SUhMIL8KF7dpXTRN3UkXe0iZDUU3XdQsWvsaJL8QUlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=IKBEf880;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WNq6liB0;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="cnrRS/SN";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BBF606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76BBF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB9D606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB9D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=IKBEf880
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so6450335f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:56:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WNq6liB0;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cnrRS/SN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796043414;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+	b=WNq6liB06A24Z8vlYrKBXqx9dBclAjJ8q+g8vQ9YE1EH4eI6HeGowOqcXSjJmvgewou632
+	L+w7jG/027vYi00wY3e2aLIytO6KyugQySIZABGin8kfA223GB83vXDr54+SCnDNE9pbMF
+	8i/2SiHeawTfz6u1liwaeoVZocJ8cuk=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-606-7Ihuhk2INKSr24G58qWfRQ-1; Mon, 30 Nov 2026 12:56:53 +0000
+X-MC-Unique: 7Ihuhk2INKSr24G58qWfRQ-1
+X-Mimecast-MFC-AGG-ID: 7Ihuhk2INKSr24G58qWfRQ_1796043412
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb67b2c00cso58304705e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:56:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796043399; x=1796648199; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796043412; x=1796648212; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=J8Y7dF7CU+Md0iwchOU8iZZ8YOPt8mgWc97wQzSr2iY=;
-        b=IKBEf880I7BUZxkDlzLi6e1JwN1V8sugVUJT8A2P7bNRuyWxVuuicdMcEMFw/6qRfF
-         vCYdiRGDuFDLK4m7rSWJ99WsgsJcf2jEP/IQYeHqTNaiv3EgOcwmHtYrHH4wxgm7Xb0E
-         MXePbXXXr1OXiKJH3J44aB5fTEh8D0q4Z5vi9gEQb+cwmDaqH8v2CJDszhBX8jwDlWz+
-         a1atZGfe9w5v+b5+81VN1mnyfCefI18rpGdxH8mTvXLpI8phCtza6/wlnPUl8zmxdXcf
-         29HyAGmYF9P+Cw+NovCf9S56/sJycz897STQGcbc5whnGoOrJhPpWsI42+REH8u6Tsvk
-         NxCA==
+        bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+        b=cnrRS/SNuIbh7y+dBB96T+tPu9nOb5YUkc++JHbSMcj96XTxX9CgFsGZZLluNLzM2B
+         6cCeltqVPyKMCuPfMQh1MAHNHvRkPa6RBxhgOfQhcBPo6pouM0TezSDgqNAgAj66qAUP
+         bTyXvzkesPyPeGNe0pqrwYL7jd0RNjZkIkH+RH9L/sgfLvQGbcCFcmSYygw9admaTB3K
+         P3Ssymvvn+W6siRQsRntxp21bZ/mv5H0wfAWPd+f8IHegiQt6TvISYZkBtKatrONvw6X
+         axSSVyQoJVvxXabbRqwt4VYCeBnCv1+i3JpXQGFiuyeJG3ck+Pb7F/stp2V865BgWsgJ
+         XZWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043399; x=1796648199;
+        d=1e100.net; s=20260707; t=1796043412; x=1796648212;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J8Y7dF7CU+Md0iwchOU8iZZ8YOPt8mgWc97wQzSr2iY=;
-        b=aeX8T9bMC4JV79RPLPTtxYJ7yvkH0MRIq6aqxzKUcnfoOqMDvRFD46jX2SCETGlDXw
-         DY0B6lW7NrQyS6LC5ZIeo3zGAa+4jcZGfo7T2g7FMiU6coDtfQ0J3OQ21imt0xWUEh7I
-         Hn9FjSU+AlR4HgzVqGUxVBgRG5uGa4qejc48gGPuS++/xm8BZlfbno4i48lXlhG+/F+q
-         jgnM+FBkugdl9on81yhY9exsc0EcQJXnRt0KcuIeJmg1fPaRv9wpMHhNKDavt93IeZAj
-         EoMIlfOAUu2gp3R77IWIpp0Dy2TzdvwNu6lZj3e+bGV8f/ebj/d47V/YOrAu9OONMe50
-         stPg==
-X-Forwarded-Encrypted: i=1; AL+hErGO08kKHFYEzahXp+93nevhfokBZmuNz55YBIqf4jAfJA4MQxVvzTa9LUaXeTFEqWdZdy6mbbHDN1ZbeM0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TTH/FWKSAy9ic1sXeS71rZBhGFtmQ5kOoSzrbfqfFctivndIO
-	XyxoDpBaPeYlZAD12yFdKOBc/FZlo9vIqONLXmkSpMb86ALN/PDjKogliE7EfDcTQNU=
-X-Gm-Gg: AZFdTZemwF/WH2IN2FEj/yg008IwBGuzrJsT1qqWa51j64rv5DVMAtnW+/Bz12CBD6X
-	R+mmltv+xsyScfWaawwEWNu2chy/6uYRGqvWQ2JBfWs7DxBxh6CRhghntA3k15HeS4FoHCOIOw1
-	b1x715/1TK1rCGeAwliKNST1dtwqtjbiw7ym6sIvH9W3FvRoB1fE9zaM/TqE4Yr6UdhU+4Zi4T3
-	SgBMIusq+6hC5g/mxn5pWlCLgEiooKo5dJfWTcEGVaSMlsCzz9kZ4U/fIeGPbJIbOjRVq+OAVX0
-	gT/0WbYjFnrwLqaVKcVo8klSQFnah8k3lZJpxtKs5g8Ge3wnluYbwjAZqwEori5E1aKtXtkgDhc
-	xAI9sQ9S0hVxraqV8+iCAz36Abiv1eMRRUacBYtRcbIaRn8ZkA7o4FxCx+4QXlB4Gwgq+wDodqs
-	khYtIqpY5DCuxROn7SNnQ+ttxH+CqBAdxKZxiv7DV/0650wSGi9kTpdt8K6Hn9FJ39p67V25uX2
-	7YGI363xLRxNaB4yx4QbnFITKboaAN9xhBYqcM+MPffhakIwgJsXOBVOPD6Im+rT1q/9vxuqVSz
-	i00IznU+ufDEFxZid8i9vZIJhi+L2zxQv8+I5JfI
-X-Received: by 2002:adf:f192:0:b0:491:e477:6820 with SMTP id ffacd0b85a97d-4abb3a4d388mr49508853f8f.20.1796043398552;
-        Mon, 30 Nov 2026 04:56:38 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989eesm64145566f8f.50.2026.11.30.04.56.37
+        bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
+        b=RrBAIjfwe6+c5tFGml+Lfd0tktBl9N2Q0atL9/vXlc3sJQMmyaQv5oaZT5lgKmIxxU
+         yO31a1hn7AJF3n/KmaXvo8zsll7VUG/jAo06shZpaiqApV9+Odgjp9cet3yf3fzD+d28
+         IF7pJENPLGWfVWHNoTuz4bsFZ8XQkf9uilyU2gda6ez79VDBVuwBz8HJ7vjgvtbXusSm
+         +FWRS/3oq130TP+xBJ/ObLo1craSvlvMDW3MkXhvZDhM39dZS5rkwprsaXQiXsb2XgM4
+         FwCYIDD8eoHsq1nHcdsAJnFDr2vZODKT5QL0Pa9CCoJsLH4cyX9Qj8PVJVYb59RKRTdZ
+         x/3g==
+X-Forwarded-Encrypted: i=1; AL+hErE2XCavRq96cUDtMf0hch1C2w+rG2PDkCQv+LPYCFFYSv7L2IFbwjc+LciKic5tmUGlb/wsTft6bbrnC9A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jzja0Gbq3mPOiCBilzg9/Akm/qaI4sZxfy98lUTuVn5FOt/a2
+	sirEAalo1S3QneL7RXVo/Jhh+IRsMmaLu6jMsgUnIKUKfX0HTcsgHrUROauXwmvaEAq6CKQqJCS
+	ZhB+mA7yYCWYBvRkfyk6W3J5DRfF6reURh7+gEpcpjRUOGRcmCoKSyoSmAl7GhzHYtg==
+X-Gm-Gg: AZFdTZdTAjvgf+tOkRQvwSZPoNEThavN6PnHhrBzMFIjLFhVMWm773+ZUA+wdD0AQPJ
+	RGUptMMLaxgaNQbdcBLLB3rm6z90P3ZXw0vv87jPo3of47xQ+OYy6atQwCNuIKboAxaFGb8bYZU
+	uCCfshy2LRz5HxfOxpIz5DI5cMUS65SBdEJTA55T5X1R9tVFlkl4CY/T52dWCmyOC2aqj3pd25S
+	khHw2or9endatq2IpbPERWbyiB3eAH3ILwes2AMknRVtpb+4B6GDnJUzBBG1zB4SVEIKNqGdwHf
+	s6+wn99/DE4Uu+tpxhEArLrLTOlG1pfUswf7vj3xEoHD793vVdlmiES/vB8dIZv+I9z8lk1pZ0N
+	fcp6IYfFG7JEgTmaiK/siSb2EKqCivUuaGLJgLDqHuWNpKeh8vhJuS+RDam+YsZGfVqcSPvPnNj
+	Vus6nz
+X-Received: by 2002:a05:600c:a085:b0:4bb:85d9:156e with SMTP id 5b1f17b1804b1-4bb8880fe46mr670972945e9.11.1796043411880;
+        Mon, 30 Nov 2026 04:56:51 -0800 (PST)
+X-Received: by 2002:a05:600c:a085:b0:4bb:85d9:156e with SMTP id 5b1f17b1804b1-4bb8880fe46mr670972425e9.11.1796043411522;
+        Mon, 30 Nov 2026 04:56:51 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1144497855e9.6.2026.11.30.04.56.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:38 -0800 (PST)
-Date: Mon, 30 Nov 2026 13:56:33 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Suzuki Poulose <suzuki.poulose@arm.com>, Steven Price <steven.price@arm.com>, 
-	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, Pawel Chmielewski <pawel.chmielewski@intel.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
- attestation provider
-Message-ID: <aw1vgdl1YYpVHana@FV6GYCPJ69>
-References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
- <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
- <20261127170722.GT246011@ziepe.ca>
+        Mon, 30 Nov 2026 04:56:50 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:56:48 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth to
+ 32 bits in __dl_add/sub()
+Message-ID: <aw1ykItMlv6n3cmV@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+ <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,252 +130,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127170722.GT246011@ziepe.ca>
+In-Reply-To: <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
 
-Fri, Nov 27, 2026 at 06:07:22PM +0100, jgg@ziepe.ca wrote:
->On Fri, Nov 27, 2026 at 03:33:02PM +0000, Yeoreum Yun wrote:
->> Introduce CCA Realm Guest attestation provider for retrieving:
->> 
->>   - RIM, REM0-REM3 measurement registers.
->>   - CCA attestation token
->>   - CCEL event log
->> 
->> used for CCA Realm Guest attestation.
->
->This is great to see positive proof that the API fits CCA!
->
->> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
->> ---
->>  drivers/attestation/Kconfig               |  10 +
->>  drivers/attestation/Makefile              |   5 +
->>  drivers/attestation/providers/cca_guest.c | 582 ++++++++++++++++++++++++++++++
->>  3 files changed, 597 insertions(+)
->
->But we need to do alot more work on this to make the drivers slimmer.
->
->First, we need to pull drivers/virt/coco/arm-cca-guest/main.c which is
->the evidence part of this driver into drivers/attestation and build
->the MR stuff on top of that.
->
->Second, things like CCEL need to be handled by core code. The driver
->should only indicate it "claims" the CCEL if the core code happens to
->find one. TDX and ARM shouldn't have any direct CCEL stuff beyond
->that.
->
->Similarly the TCG log should work the same way.
->
->I'm also wondering if too much code is leaking into to drivers to
->implement the uAPI. We should take a look at this vs the TDX one and
->make sure we have the right level of helpers and abstraction.
->
->I also can't help but notice there isn't a single comment in any of
->this, it should be a bit more descriptive why some of these things are
->in here.
->
->> +static enum hash_algo cca_guest_attestation_algorithms[] = {
->> +	HASH_ALGO_SHA512,
->> +};
->
->static const
->
->> +
->> +static const struct attestation_mr_props cca_guest_attestation_mrs[] = {
->> +	{
->> +		.id = 0,
->> +		.name = "rim",
->> +		.algorithms = cca_guest_attestation_algorithms,
->> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
->> +	},
->> +	{
->> +		.id = 1,
->> +		.name = "rem0",
->> +		.algorithms = cca_guest_attestation_algorithms,
->> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
->> +		.has_register_index = true,
->> +		.register_index = 0,
->> +		.extendable = true,
->> +	},
->> +	{
->> +		.id = 2,
->> +		.name = "rem1",
->> +		.algorithms = cca_guest_attestation_algorithms,
->> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
->> +		.has_register_index = true,
->> +		.register_index = 1,
->> +		.extendable = true,
->> +	},
->> +	{
->> +		.id = 3,
->> +		.name = "rem2",
->> +		.algorithms = cca_guest_attestation_algorithms,
->> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
->> +		.has_register_index = true,
->> +		.register_index = 2,
->> +		.extendable = true,
->> +	},
->> +	{
->> +		.id = 4,
->> +		.name = "rem3",
->> +		.algorithms = cca_guest_attestation_algorithms,
->> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
->> +		.has_register_index = true,
->> +		.register_index = 3,
->> +		.extendable = true,
->> +	},
->> +};
->
->Jiri this probably isn't going to scale when we get to 32 PCRs on a
->TPM.
+Hello,
 
-Perhaps we can have some groups, like:
+On 27/11/26 09:35, Mathieu Desnoyers wrote:
+> __dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
+> of the active CPUs of the root domain. Commit daec57983670
+> ("sched/deadline: Reclaim bandwidth not used by dl tasks") added this,
+> for the bandwidth of one task. That is at most 1 << 20, the bandwidth
+> of one CPU.
+> 
+> But cpuset_can_attach() reserves the sum of the bandwidths of all the
+> deadline tasks it moves, with dl_bw_alloc(). __dl_add() and __dl_sub()
+> cast the bandwidth to s32 before the division. Past S32_MAX, more than
+> 2048 CPUs of deadline bandwidth, the cast flips its sign. The extra_bw
+> of each CPU then moves the wrong way. GRUB lets reclaiming tasks run
+> more than the free bandwidth, or less. This was found by reading. It
+> needs a machine with more than 2048 CPUs, so no case tests it.
+> 
+> Fix this by dividing on 64 bits, with div_u64().
+> 
+> The Sashiko AI review of the first series found this.
+> 
+> Fixes: daec57983670 ("sched/deadline: Reclaim bandwidth not used by dl tasks")
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org
+> ---
 
-static const struct attestation_mr_props cca_guest_attestation_mrs[] = {
-	{
-		.first_id = 0,
-		.mrs_count = 1,
-		.name = "rim",
-		.algorithms = cca_guest_attestation_algorithms,
-		.algorithms_count =
-			ARRAY_SIZE(cca_guest_attestation_algorithms),
-	},
-	{
-		.first_id = 1,
-		.mrs_count = 4,
-		.name = "rem%u",
-		.algorithms = cca_guest_attestation_algorithms,
-		.algorithms_count =
-			ARRAY_SIZE(cca_guest_attestation_algorithms),
-		.has_register_index = true,
-		.first_register_index = 0,
-		.extendable = true,
-	},
-};
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
-?
-
->
->> +
->> +static const struct attestation_evidence_format cca_attestation_token_formats[] = {
->> +	{ .vendor = true, .value = CTLV_ATTESTATION_CCA_GUEST_EVIDENCE_VENDOR_FORMAT_CCA_ATTESTATION_TOKEN },
->> +};
->
->should be the generic EAT token type
->
->> +
->> +static const struct attestation_evidence_format cca_guest_attestation_log_formats[] = {
->> +	{ .value = CTLV_ATTESTATION_EVIDENCE_FORMAT_CCEL },
->> +};
->> +
->> +static const struct attestation_evidence_challenge_length
->> +cca_guest_attestation_challenge_lengths[] = {
->> +	{ .min = RSI_ATTEST_CHALLENGE_MIN_SIZE, .max = RSI_ATTEST_CHALLENGE_MAX_SIZE },
->> +};
->> +
->> +static struct attestation_evidence_supported_object
->> +cca_guest_attestation_evidence_objects[] = {
->> +	{
->> +		.evidence_class = ATTESTATION_EVIDENCE_SIGNED,
->> +		.formats = cca_attestation_token_formats,
->> +		.formats_count = ARRAY_SIZE(cca_attestation_token_formats),
->> +		.challenge_lengths = cca_guest_attestation_challenge_lengths,
->> +		.challenge_lengths_count =
->> +			ARRAY_SIZE(cca_guest_attestation_challenge_lengths),
->> +		.max_length = 0,
->> +		.binds_mrs = true,
->> +	},
->> +#ifdef CONFIG_ACPI
->> +	{
->> +		.evidence_class = ATTESTATION_EVIDENCE_EVENT_LOG,
->> +		.formats = cca_guest_attestation_log_formats,
->> +		.formats_count = ARRAY_SIZE(cca_guest_attestation_log_formats),
->> +		.max_length = 0,
->> +	},
->> +#endif
->
->Jiri, same scaling issue, CCEL should be handled by core code so it
->needs to be inserted dynamically into the evidence list.
-
-Yeah, I was thingking about it. We can build the evidence-object list
-during initialization, rather than treating the provider's array as the
-final list.
-
-Also. I think each object should have own callback.
-
-
->
->> +static long cca_guest_get_max_token_size(void)
->> +{
->> +	u8 dummy[RSI_ATTEST_CHALLENGE_MAX_SIZE] = { 0x00, };
->> +
->> +	return rsi_attestation_token_init(dummy, RSI_ATTEST_CHALLENGE_MAX_SIZE);
->> +}
->> +
->> +static int cca_guest_get_attest_tokens(const struct cca_guest_attestation *cca_guest_att,
->> +				       const void *challenge, size_t challenge_size,
->> +				       u8 *token, size_t *token_size)
->> +{
->> +	int ret;
->> +	long max_token_size;
->> +	void *buf;
->> +	unsigned long granule, offset, len, rsi_ret;
->> +
->> +	guard(migrate)();
->> +
->> +	max_token_size = rsi_attestation_token_init(challenge, challenge_size);
->> +	if (max_token_size <= 0)
->> +		return -EINVAL;
->> +
->> +	if (max_token_size != cca_guest_att->max_token_size)
->> +		return -ESTALE;
->
->What is this and the related work? That isn't making sense to
->me. If the token size is not absolutely fixed when the driver starts
->then it should be fully dynamic and this just streams the variable
->sized token.
->
->Ideally directly into user memory so we don't need to allocate a kvmalloc.
->
->> +static int
->> +cca_guest_attestation_evidence_get(struct attestation_dev *att,
->> +				   const struct attestation_evidence_request *request,
->> +				   struct attestation_evidence_result *result)
->> +{
->> +	struct cca_guest_attestation *cca_guest_att = to_cca_guest_attestation(att);
->> +	size_t i, length;
->> +	void *buffer;
->> +	int ret = 0, ccel_obj_idx;
->> +
->> +	ccel_obj_idx = cca_guest_att->ccel_obj_idx;
->> +
->> +	for (i = 0; !ret && i < request->objects_count; i++) {
->> +		const struct attestation_evidence_object_request *object =
->> +			&request->objects[i];
->> +		struct attestation_evidence_object_result *produced =
->> +			&result->objects[i];
->
->I feel like the core code should be doing more of this for the
->drivers... Drivers should have an op to return a single evidence, for
->an ID that they control. ie the core code should be returning the CCEL
->for its id, and when we get to SPDM other common code will handle ids
->too.
->
->Maybe the evidence itself needs an ops?
-
-Okay, makes sense the core may help a bit more. Perhaps just a simple
-change of evidence_get (or per object callback) being called per-object
-and core doing the iteration?
-
-
->
->> +static const struct arm_smccc_device_id cca_guest_attest_id_table[] = {
->> +	{ .func_id = SMC_RSI_ABI_VERSION, },
->> +	{ },
->> +};
->> +MODULE_DEVICE_TABLE(arm_smccc, cca_guest_attest_id_table);
->
->This isn't OK.. We only get one struct device per RSI and it gets to
->bind to only one driver. Given there are other drivers that will need
->to use the RSI, like the TSM and others, this needs some other
->solution?
->
->Jason
+Thanks,
+Juri
