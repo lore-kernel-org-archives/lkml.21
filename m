@@ -1,69 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053181;
-	b=sl4RlKOhlfhpWXOJTqj1pXrQATkEA2KiNHUXpZ2MWT+cw9K6KUi5cT7JItpp4Rctyp5l
-	 59g1lAxWrWb857xAblzS8wHMLaf/DIdvjMDi/iNFkYx8nd7sgXJI0kLjHZ8SFxM7PIHqf
-	 r1YRfpOMLqe6ETJUaWLXOwfDctSVUyn0T7L0R5AaOSH9QNbRxsfAWCnv1Lkoayb7r95Mb
-	 0he923cyI8BDtoNfWizP+U5qmOlrYlrJ4mALT0qTxHrs42QuIs3TCMmRuzuigoivkcz2U
-	 rhffPf6OqT06Lr8LfDlqJNR6AVKA465YZC41Niiekd0gBfWEleEZKDr5nrGtltkbUrw==
+	t=1796053225;
+	b=221KIY6SsaWc7M7HxTmYaqt8qFZ0zBppCt6xGVofK1F67Sx8tYByYZWmwzYTWyVJUQDe
+	 ze6OYTL1Gi8TI/PGIOVb3tpxyVanFNMtOZxO5+CT2sdbPGIjjVd17dhC0e8Hj8xlLsPsK
+	 DHgTNp6340cWbUBgHxM/B0lLKHdlA3J5pyjvxMJ/bLuaMFxZHHM3Po3iJe0aW0cCkjJIj
+	 C/wgpRvFunpr8AourzAKZk+R8P/23/NZ3NPgITCMJzzZNRN/xnWfN2jcXOtYwePRWQluc
+	 oSsQPROdrvbvpDa1ZRgpsMgl2YvBiG+OrjE9IXrwK5O/30EFOjdmNcRAZK3L/SJv05g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053181;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XwXdvxDvCv63AH3f5QG+f1nbYqXatamYWMcxrldcgz4=;
-	b=1nN0s/iL3G2bidmqytcgn/DZeSf7a5e6syUagPKjICKQzXwQcseiI9YLr6UpHtjbSOzT
-	 3gx5Lml/b7zcXQIOeAgy3fBA2qaLwzsjfRZ9yiHMPrUSf4u3X2o5HPAUc8ARdKiZRf778
-	 lkYWiY5VlpiUXAVMQLwFkBspVZwtX72tq+kI8rX9Kz54Z+nmY8dcetxiqux1+qo8WlZT/
-	 brUkBe5dmI7pNkQW1asT1bCFhqjPVApv2zVqBOMf33Tu/6FWCd4hWiUlL3mUdgQvfrhGQ
-	 xKDPhyIsqX6aSFvoH7IZxhP3+Gn96OskoVdVXVtkHUQwgS9qeu7veZZpyBNKaGlvq8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=BLILBBmpJ+iSWzrw4k8I6icaDh8AHrsWcShbzfHM+2k=;
+	b=XemGZ9macmcvTaaeE91RRJIJ84AmfqUOEwcmNbSfftZtKNmouJcWWc3WLauLd+YRh/jJ
+	 j1IxSbogNgDv2rk4VsLaK850OcYenhZDRsSOEdQiDENQHz3mrIVgLlFrF4L4ffSxCgCYI
+	 +hWA+Mw6VVWt25ApnVyn92qYf+ErZjvN6mJ2IWSvqCY94gVzE3BAxN7pIQw8ubp4ccx2R
+	 /7edSTQrxxe+Rw6RNUArkLqF7do76gI1hVf53kvn4iBTKzFsCmCfPBX5rwj3rF4KvzRVv
+	 I9cWvYV/b+XBYJexzDGAbvNprGkQN/xRsNW/t+efZ4MWrBg5wTReV+/Q5qxWeiNv8wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYe8Akhh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=a44uvX0B;
+	arc=none smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF1B606A320;
-	Mon, 30 Nov 2026 15:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC47606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC47606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYe8Akhh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F108B1F00896;
-	Mon, 30 Nov 2026 15:39:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053180;
-	bh=XwXdvxDvCv63AH3f5QG+f1nbYqXatamYWMcxrldcgz4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GYe8AkhhBaT9jnZM2UK0+pwVWx0uxq/8ytGpjv8AMQcbF4SaLe2qf3k+d26M22YIp
-	 VLm9hxtnOSWdHWuU66sMRfwtr9KvPsvQ4Y5IYtGxlICh9aYyAMKAqO4OHlLCHtBmS4
-	 LpF4AigPyTK75TfHzpcheaUpVa3mUOzEImGjifOIx3Bc9bPtYwSL/yJuSa4TEUpRZY
-	 nbSPT9wBohXZ9YUhLsXZhAGCqcnhEpY/C2jctbeNJIRjf1ERLenNSeYEG4uvJfX6ZQ
-	 F2PCLPW3yZSvvkKt84SV8hkr7rhxPIPCS4EFp7+HW2lUJv1AFXZLqA/iED6D1KeVKm
-	 oAkrOTrEfUcYg==
-Date: Mon, 30 Nov 2026 15:39:32 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Willy Tarreau <w@1wt.eu>, Leon Romanovsky <leon@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>, 
-	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-	Jonathan Cameron <jic23@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Theodore Ts'o <tytso@mit.edu>, 
-	David Hildenbrand <david@kernel.org>, Security Officers <security@kernel.org>, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <aw2YWSHyK_BUMTv5@gremlin>
-References: <20261126171926.2766137-1-sashal@kernel.org>
- <20261126171926.2766137-2-sashal@kernel.org>
- <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
- <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local>
- <awjopqoCJqwChwnF@laps>
- <awlCy3vDs0fKx1ku@gremlin>
- <df266692-7078-4313-8d03-6d0863077147@kernel.org>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=a44uvX0B
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67dc7eb1442so11391890d50.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:40:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796053223; x=1796658023; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BLILBBmpJ+iSWzrw4k8I6icaDh8AHrsWcShbzfHM+2k=;
+        b=a44uvX0B+op0mClUgmHQ+MIbWjy/LvT0VFLYU/kzYHDomjhM/mbr0gsm1+FDYlutlo
+         XiAYS7FW+m4wC9Xoyh1TOgSvZWeMumBn6L/4A9tNInvzv2bATCLPR/sQAA0i4CJobqH7
+         manCeuz11SRCLVolfPvdjRlhoD/cc/0AdvPk4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796053223; x=1796658023;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BLILBBmpJ+iSWzrw4k8I6icaDh8AHrsWcShbzfHM+2k=;
+        b=LozMJMJAJdiR7qiD+sVrLY0TiHM2q2QA72nIKuhl7a+KVVcXps5ZtHDEBL5cetRtzD
+         5rLCkhtvblbS1yHanJwyTkCqCDtKpPjjQ/tO21X9K7GXlKJH9l4acD17ypwBeL3U6ljS
+         mVNR4yL2v4RonGCOTSSEw6n1mpsxKqM8FoRY/hu9NQzKmRXBJ9GcJl7xAO0zvMqlqmNn
+         fUIKISNemF8egLg/YCE2oLURE27PfMFMdlnMpnoe24SWuPZ2pwkcSN/7nnXNvGkf1xMd
+         dlWudhc6LO3jrN8A2Pd5ho6a+wqsIvs5W42v90VyDnR/PQlvthQDvzWJ3VFg5+8ehwAt
+         3Lfg==
+X-Forwarded-Encrypted: i=1; AL+hErHgIhLXZ+L7d8m3RKUMJLmkXoeN6rjD5OjcV9PO/kAABWsEYQ16UE7c3awH2DxDTGzvDRD2acTzRIHxC1Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kbqncpLYGsddhFRAMK3BAl0k17+IeQga4gkFy6kIgUunjw6JC
+	eVfST9q9Y7kzKU9kEEvhr2rKKyFeLnlmXM4pXJnP4nVyOPqI2Vxyi6pscio8i8+oEOM=
+X-Gm-Gg: AZFdTZefy9/sMNaIAbK0lNqT5UYNqZI8KqC+ypKaZEbNnpsoFirLurDcN0UIgXkvVCp
+	O9lkntBpN2aF8KdrR3AvSXzXebXnQGRq5QqSGdM3Bts3bzTuk6X10SSWXGa/Ckz8R5YsyDA11oe
+	QtKKCUxI0/yDhKrTzLqGGiPtm+64JrFzBtFEwndNx/e5+bjajCSBnvRJU4mnum2HIeHFy0z2pv8
+	L8tS08isc5hTFU4cIQCxuRq0loFmBMpoYXH/QNI3TUCaXM7nzo8ZZn0Wpdsopy0hmdsWEiHPI1E
+	IPRY/9hEk0q8VvSkZU7tbV93+14VWLC6FuBNZ/LHAc2iyGcDv4xSFvrfy8WRDX8XOekyO6UvUcu
+	hw2nnan7R89v3ItIf1leCbAisE1m85OeoaETQZE2/PDEEpiuYaQpGUqzwvhglqPU8CLdyplFTpC
+	QWvWTSXK5aeL/BRIkj8JKXmstqMSVeUVPmrkp0FKAyAvtiVsf4gP7a/jX+oAA5f/gSwPbZT52Mp
+	M7qqaYrsibYpa+13omKFbi0Ai5UJfLzaaP18vI33GcZR6w6JmH2kztxYZD2eDUR9QeERqzbddft
+	sDxrRso+v2l3Vh8LxPDhK35YzeoBdXO0dPIbaceWVVkyT4ELXGY6R+WSjlP9S49DPYb6vicI2Xr
+	1aQRVa6RrS6Rb/JPpTiDmVyczCqeumXJL1IjyoGxvr7bRUQTgXQmvSI0K3BmN3X3A0+jJhUPrA3
+	RVn51JB2Dbo0XnNmKN3RV9ITiyhpS9eFQ1mE2DcSCURk7QRysR8CQCTZywc8e8ITdevXaEpfNbK
+	QOJY+z6w1WgwV+gHTmXy/4=
+X-Received: by 2002:a05:690e:4893:10b0:67d:d80e:bdd with SMTP id 956f58d0204a3-67df4439a23mr10664172d50.51.1796053223288;
+        Mon, 30 Nov 2026 07:40:23 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33b7502sm15404611d50.20.2026.11.30.07.40.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:40:22 -0800 (PST)
+Date: Mon, 30 Nov 2026 07:40:20 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Serge Hallyn <serge.hallyn@ubuntu.com>, Ingo Molnar <mingo@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, driver-core@lists.linux.dev,
+	cgroups@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] sched/debug: Drop the "..." suffix from truncated
+	group paths
+In-Reply-To: <20261130075842.GI2668804@noisy.programming.kicks-ass.net>
+References: <cover.1796009856.git.chris@chrisdown.name>
+	<e862fbf44f8775897fde00c76fcf111f4ab87857.1796009856.git.chris@chrisdown.name>
+	<20261130075842.GI2668804@noisy.programming.kicks-ass.net>
+Message-ID: <aw2Y5DfD5_AkM7Sl@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,34 +116,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <df266692-7078-4313-8d03-6d0863077147@kernel.org>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Sun, Nov 29, 2026 at 09:05:24AM +0100, Krzysztof Kozlowski wrote:
-> On 27/11/2026 10:18, Lorenzo Stoakes (ARM) wrote:
-> > +cc Laurent who is probably interested in this and AI policy stuff in general.
-> >
-> > On Thu, Nov 26, 2026 at 09:19:18PM -0500, Sasha Levin wrote:
-> >> 2. I'd argue that LLMs these days have the capability to write better
-> >> changelogs and most of our human authors. We just need to be better about
-> >> laying out our expectations of them.
-> >
-> > Strongly disagree with this, it doesn't match what I see in practice at all.
-> >
-> > I'd say that >50% of my review work is of AI-generated patches now, and the
-> > commit messages and comments are consistently appalling + seriously painful to
-> > deal with.
-> >
-> > It feels like something they are fundamentally bad at.
->
-> Yep, the commit msgs only look good on the first glimpse, pretend to be
-> good, long text, some code snippets, explanations referring to code
-> logic, but when you read them and actually try to understand what
-> message is saying, then they just suck.
+Hi Peter,
 
-Yeah, but if we can make it less text to read, we save reviewer's time
-significantly.
+Peter Zijlstra writes:
+>So truncated paths now look like: "...oo/bar", rather than "/foo/b..." ?
 
-To me that's the whole point of this.
+That's correct :-) Since the leaf is usually the part one cares about when
+differentiating long paths, this seemed the more useful end to keep
+(thanks, Tejun).
 
---
-Cheers, Lorenzo
+>Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+
+Thanks for the review!
+
+Chris
