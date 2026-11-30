@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796072002;
-	b=nlyLpJspmlDXFvtbXkEmw8pAW0DnQPhiVoM6zC7xqPE5Zt8p6aKsldZwpaWrzPBcrNs8
-	 JNFmZBv/LOvNG7//FYq0urdCiZY1VK2IGZdBRWGUardiUl1q2meE0ViLPLwAvgKbMGpKc
-	 6VfN+IHhMlmD7pZsA/bqB6iQZXcFVx+5tuG9FBEr97he9vAgTtwcHPFn8Kds/sLN9sn2A
-	 mtiuk+8L+dClBXhGmSjmcZg7V7N068DowAaUMx7XmetE4ed1083QxqJkVrecKfz7bQ7ov
-	 kJOhnUp6fgNkZZu/H6M0bM3odccvvoL5fvOPfA2iv1tePT0Jg8h+mwWsDP+7piv70rQ==
+	t=1796072082;
+	b=mQcIEX0J+ZAzNR8FUZDCtHkOQ93aoJKpAPkImidtf0KzMx6d2OGmxV0YLOWnW3FO0kbM
+	 ggWZduMk59hJKwA1V0dCNC+cQlDLfMrduIn0pugkW+p1FR+q+619u3FVMxduoMWYgtnUU
+	 etBf6fTS9YxIRu7L0u1208i64GSXEYt/aC1Jf/Cjbn2uQ6uG0L9SCsZqyrpD4MR673KmG
+	 ehgiXP9CIPvwIZ9bDhMMY+SCZeJJ0Wn8tKmQZ2hSZNlkh7hBRxTVeK7oPKBN45tVXcPxt
+	 pBLzsQVcMJe69KQatrREonbAJ4rJf11kXmWPLvmLtD3kXNFmb9OlZ+UY2G++Owj0m7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072002;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JdT4Pp9TGrNfRkylbHswL1MHP6GxrUYvbPhg5Io3gz4=;
-	b=Q6ZqpfUwMfS6rabIFVZOyRhnhX3H9Zce7SDnrXeNkX1mBuljs16bDMqyNg0r7B39cnkW
-	 eGuUtU81DP0Xv7iyBqt7id96Xah3CrRDWaPMYMgqx+K7hWgQ+9UNKL/XJyqHM+lwdBVYo
-	 ccrzxwVwFny05Ic3GCfuGE9MW5S00nXfu7MQ/MiHTEH4cWbN45pl5uSCZwrpXLjVmpkPb
-	 /GqKEo3S8S4argm+JK3ppjgB4MmmppCqWOKonJ7Vdj0gNuJw7kP2ygSZKD70KAykb94YZ
-	 Scj5OOvS8UIU9Nfhv0ABxJTdHpul89SixKtqAQZntbNrT/L/dZ2Gg1Uq/kks5GdxTMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072082;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=YG2WR0JaenJjit0F218E+WLAiB8s7pCWrOo8dQcgFJk=;
+	b=vutmUaQyGfRnvCyM9D+UDEcHMQTToio200NnBUHIIB8T/iDJQILArMsRJHUvKbY5/ymH
+	 U4KxOEWDcg+imjhyOBoNqup7vsaTCmTwHk9lGP2IGaHtd6dAb+EjcK3rDIjq39PbTHBE9
+	 b+zoBYWhWwS9SefDcifwHp3XkjIWjOQWqUVjfrrWVMmd6dM+Os1awgqtiQ6eCl5KACztr
+	 XrOp0dXgwcADzeOTkmJq7feEy6JWyGsQlIbin0cjoq5dtbmsFaKKFQVoItbkcdi2RPESG
+	 6v6AkSPshuBcFGxh5EtZuC/40ZK3WEIL9i6npnK69SXULa5gyHCxbEAi9AXWYp8MVdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NulA0Gi3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyRryuk+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCFB606A325;
-	Mon, 30 Nov 2026 20:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C659C606A31A;
+	Mon, 30 Nov 2026 20:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NulA0Gi3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7021F00898;
-	Mon, 30 Nov 2026 20:53:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyRryuk+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DC321F000C1;
+	Mon, 30 Nov 2026 20:54:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072002;
-	bh=JdT4Pp9TGrNfRkylbHswL1MHP6GxrUYvbPhg5Io3gz4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NulA0Gi34uL6pbD7URX8FIXjNN+kjueU4xIVqCKljPKBOpcwSUwqssz6K/t3em+eU
-	 plaY4PxDxHipIEd6c/efMy2vJ4ji0TTUl/pb/zFS60+ePwD4N+fwogFIjEXAfrtlkF
-	 JlljCSlRuEaqG8QojoFc3azMYGbbb1k1DbvuyAn/TqjRRwg+Oe/Gk7W+pUUVu5FgbZ
-	 jxFj6GEp6woeEqe8ph9xpONCPHMCKkjE91iDG5Vljnd0n09LJLGR5VG85sDUHAxpXc
-	 V2ofAiVzUmkbCucfRtUOGeoBZa1slqKao40bpBg/r7xtn8cT3XUq805V5u9lsi2yex
-	 f5DPxp+L0mJ9Q==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: David Windsor <dwindsor@gmail.com>
-Cc: peterz@infradead.org, oleg@redhat.com, x86@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, andrii@kernel.org, jolsa@kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] uprobes/x86: Recognize user ENDBR64 without kernel IBT
-Date: Tue, 01 Dec 2026 05:53:17 +0900
-Message-ID: <undine-1796071997131643212-cbb058cf60144679@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261130122035.1586780-1-dwindsor@gmail.com>
-References: <20261130122035.1586780-1-dwindsor@gmail.com>
+	s=k20260515; t=1796072082;
+	bh=YG2WR0JaenJjit0F218E+WLAiB8s7pCWrOo8dQcgFJk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=IyRryuk+uOXvDQoL9UcR6iYSZU+h8U6yuW3hR5dPG0xaCAtG7Z912e9njfjalLb0s
+	 D79UjluEZhtgAOt3nmvJEt44ihvXzpB9Ma4j670HN15UlSEbGCgNWCZYG0amgM2tky
+	 tlZwroyPeh+2IGTNTlzZNQ5uhZVEo22GUSlYIYP2FNWLzBVd3RDUb+NZQ58NKXuwdk
+	 azEiM4ctM/+Lk0ie95Mf+lOA5nloJLqJrqtaLmyZ3WthATPwE+C7mzO/PYaHW1VRsm
+	 5WdAR4xz+Kr6ngnD9TCUumqWiBb+5SqfZWhPmYZeQXA42lpieY4oxjkf3LqNAAYby8
+	 REM2/emLnNK2Q==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, mingo@redhat.com,
+ peterz@infradead.org
+Cc: linux-kernel@vger.kernel.org, dvhart@infradead.org, dave@stgolabs.net,
+ andrealmeid@igalia.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] selftests/futex: Retry the wake in futex_wait instead
+ of sleeping
+In-Reply-To: <7636700d-1aed-4e6f-adc6-720b1aa98501@efficios.com>
+References: <20261108142309.1527337-1-mathieu.desnoyers@efficios.com>
+ <7636700d-1aed-4e6f-adc6-720b1aa98501@efficios.com>
+Date: Mon, 30 Nov 2026 21:54:38 +0100
+Message-ID: <878q2aqbu9.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,136 +60,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Mon, 30 Nov 2026 07:20:35 -0500, David Windsor <dwindsor@gmail.com> wrote:
-> When a uprobe is placed at the start of a function, the prologue has not
-> run yet and the return address is still at *regs->sp. To capture the
-> caller, the unwinder checks is_uprobe_at_func_entry(), which looks at
-> the probed instruction for a push %rbp or an endbr64.
-> 
-> The endbr64 check uses is_endbr(). On a kernel built without
-> CONFIG_X86_KERNEL_IBT that is a stub returning false, so a uprobe on a
-> function starting with endbr64 is not treated as a function entry and
-> the caller is missing from the stack trace. Most binaries start their
-> functions with endbr64 since -fcf-protection=branch is on by default.
-> 
-> Whether the user binary contains endbr64 has nothing to do with whether
-> the kernel was built with IBT. Compare the probed instruction against
-> gen_endbr() instead, and move gen_endbr() out of the HAS_KERNEL_IBT
-> block so it is available without kernel IBT. is_endbr() is unchanged.
-> 
-> Fixes: cfa7f3d2c526 ("perf,x86: avoid missing caller address in stack traces captured in uprobe")
-> Signed-off-by: David Windsor <dwindsor@gmail.com>
+On Sun, Nov 08 2026 at 09:34, Mathieu Desnoyers wrote:
+> On 2026-11-08 09:23, Mathieu Desnoyers wrote:
+>> Each futex_wait test starts a waiter thread, which calls futex_wait()
+>> with a 30ms timeout. The main thread sleeps 10ms, then expects
+>> futex_wake() to wake one waiter. So the test assumes that the waiter
+>> reaches futex_wait() within 10ms, and that the main thread runs again
+>> within 30ms.
+>> 
+>> A busy machine breaks both. The built-in locktorture at times holds a
+>> spinlock for 100ms with preemption off. With it, private_futex failed in
+>> about 0.5% of the runs in 8-CPU VMs, on v7.4-rc1.
+>> Timestamps showed two cases. The waiter started up to 75ms late, after
+>> the wake. Or the main thread woke up to 105ms late, after the waiter
+>> had timed out.
+>> 
+>> Fix this by retrying futex_wake() every millisecond until it wakes the
+>> waiter, for up to 5s. Give the waiter a timeout of 10s, so that it
+>> outlasts the retries. The tests then wait for the waiter, instead of
+>> assuming when it runs.
+>> 
+>> With this patch, private_futex passed 6000 runs of 6000 in the same VMs,
+>> and the three tests 2000 runs of 2000.
+> Self-nack. That's flaky as well. A bounded retry can still fail. This
+> needs a proper synchronization flag. Will respin a v2.
 
-This looks good to me.
+See:
 
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
-Peter, can you pick this via tip tree?
-
-Thank you,
-
-> ---
->  arch/x86/include/asm/ibt.h | 39 +++++++++++++++++++++++---------------
->  arch/x86/kernel/uprobes.c  | 11 +++++++++--
->  2 files changed, 33 insertions(+), 17 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/ibt.h b/arch/x86/include/asm/ibt.h
-> index 5e45d6424722..c0cf481d50d5 100644
-> --- a/arch/x86/include/asm/ibt.h
-> +++ b/arch/x86/include/asm/ibt.h
-> @@ -17,6 +17,30 @@
->   *
->   * When all the above are satisfied, HAS_KERNEL_IBT will be 1, otherwise 0.
->   */
-> +
-> +#ifndef __ASSEMBLER__
-> +
-> +/*
-> + * Not dependent on HAS_KERNEL_IBT: userspace can contain ENDBR64 regardless
-> + * of whether the kernel itself is built with IBT.
-> + */
-> +static __always_inline __attribute_const__ u32 gen_endbr(void)
-> +{
-> +	u32 endbr;
-> +
-> +	/*
-> +	 * Generate ENDBR64 in a way that is sure to not result in
-> +	 * an ENDBR64 instruction as immediate.
-> +	 */
-> +	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
-> +	      "not %[endbr]\n\t"
-> +	       : [endbr] "=&r" (endbr) );
-> +
-> +	return endbr;
-> +}
-> +
-> +#endif /* __ASSEMBLER__ */
-> +
->  #if defined(CONFIG_X86_KERNEL_IBT) && !defined(__DISABLE_EXPORTS)
->  
->  #define HAS_KERNEL_IBT	1
-> @@ -41,21 +65,6 @@
->  	_ASM_PTR fname "\n\t"				\
->  	".popsection\n\t"
->  
-> -static __always_inline __attribute_const__ u32 gen_endbr(void)
-> -{
-> -	u32 endbr;
-> -
-> -	/*
-> -	 * Generate ENDBR64 in a way that is sure to not result in
-> -	 * an ENDBR64 instruction as immediate.
-> -	 */
-> -	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
-> -	      "not %[endbr]\n\t"
-> -	       : [endbr] "=&r" (endbr) );
-> -
-> -	return endbr;
-> -}
-> -
->  static __always_inline __attribute_const__ u32 gen_endbr_poison(void)
->  {
->  	/*
-> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-> index fc07bcd0f462..bbb71ec44c6a 100644
-> --- a/arch/x86/kernel/uprobes.c
-> +++ b/arch/x86/kernel/uprobes.c
-> @@ -15,9 +15,11 @@
->  #include <linux/syscalls.h>
->  
->  #include <linux/kdebug.h>
-> +#include <linux/unaligned.h>
->  #include <asm/processor.h>
->  #include <asm/insn.h>
->  #include <asm/insn-eval.h>
-> +#include <asm/ibt.h>
->  #include <asm/mmu_context.h>
->  #include <asm/nops.h>
->  
-> @@ -1928,8 +1930,13 @@ bool is_uprobe_at_func_entry(struct pt_regs *regs)
->  	if (auprobe->insn[0] == 0x55)
->  		return true;
->  
-> -	/* endbr64 (64-bit only) */
-> -	if (user_64bit_mode(regs) && is_endbr((u32 *)auprobe->insn))
-> +	/*
-> +	 * endbr64 (64-bit only). Compare against gen_endbr() rather than
-> +	 * is_endbr(): the latter is a stub when CONFIG_X86_KERNEL_IBT is
-> +	 * unset, but userspace can contain ENDBR64 regardless.
-> +	 */
-> +	if (user_64bit_mode(regs) &&
-> +	    get_unaligned((u32 *)auprobe->insn) == gen_endbr())
->  		return true;
->  
->  	return false;
-> -- 
-> 2.53.0
-> 
-> 
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+6c4a1b972643 ("selftests/futex: Provide thread creation and synchronization helpers")
+23dd3f884926 ("selftests/futex: Use thread synchronization helpers instead of usleep()")
