@@ -1,140 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796038873;
-	b=wA6JKNCu0jL484Ujs4G5Q/EzmhUarWMNDj0xTu4I9gYnfc43URhjO3SPM9MFxe7vnQBc
-	 ztmk/IzSsvDLMrS7GnhJ1FPS5wguMu/cixsB+M05beAtTh8Xe+bykuycT1QjrkrVKhaK7
-	 xDX+RYdTEAV24PQE9DDk4nnuqw8qB8mpeps+zt/rjjjL39CgZz5NbWrc9SSNe2V9pkaHl
-	 xwzr8tamDzDtAZOha0SltYEeJ6/yn8eze8SKUXDP4LOA2KZNzxGlx2VPqLEOvIHA5kZAL
-	 /T5yJJIvyVSBD6122D3HWSZ9jzfKPSPf3Wrdr1wK4cWHE9TsQHB4AbEuP5rVmpW4DYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038873;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Li0ELThyBNDk8x7QLI/ij5eGihcuRFl1byjJpFfj67w=;
-	b=jD2KSbGJcEfAN3WhuJEwnPG9QOFxbVVPfiKGaicNh3J9+qSUeJ3ov0c8Dd8XbJ3HYUpG
-	 nwp1G1h4lii4AgflqXORa1SSknjvdtp4whmHQvsNh4xWdWTpcDDHANZl5TtyLL5TDSbju
-	 rbH/Jo6G9BqZFZcwpfXlLfprEdmVaGY86LO4JAaSUAlRr4bPi74Da2eh42RrJhTM46L6z
-	 60klqbKKT7Y62HTx/ThTEq6+a+1rgRKX3UA42CGYWy76bvp2xU/XAw5erhFf/89Oqd/eg
-	 7Wq9IBu02ddTX5Npd0ZzXJ+4+fyIud0ohupvo+cDsThwoOYbexAZY7i7dNrPioa+WgA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kZTcwULW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796038939;
+	b=sN9U5tDFCCR+mGF8VIb6xAVaIc/f/BWH8DMrajDvqs7Xz6+HM3HwgnEv789hAdyMUg1F
+	 1u6/SukBvIrTBZH10YL0zE5qDWCyH34PssQikWafj7Y6KB7YbkGVkRJWavWfIdCrs0MXg
+	 QZBWPQ4u2+BIFXL0Mw8lUSFaMExPuhrSNgj5B0bwOV6IK6dEsa9nkrrP/5m3sYqhXnwhx
+	 6oFViKApFdu1pXkjoZG/RbMlaI+z/UHzTljMn/QAtG1qgR+SzGhJsgbwsotwy2vdJ2yza
+	 lV/HUCQ5AYOMgyM2sr4bWPvDjdTslKKnVwEiF3NYH41+blfmo4SX83XBHRwnVn2w6hQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038939;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hs4JbBakgyYDlq4CXvnrleLTPCKiDcmj9n945qMJG/E=;
+	b=hUZ0glpqtbPJXy3UBBln50SkQjWOHLz2l/sEEULrXSuU3ktl7AcdN+MP5KLEWeIuSELB
+	 n5JqfpfoDkWg0KGL9eZ1QiIBirbjtsshRy5XXKdqoA8dwQg2c/JbMC0rNlby+tA/e24ki
+	 WDuqpPsUubk9PbmaOl7IlhSQo5WSHEojL6uNvfFPnPI/fFMbJt08UscSLMxj8scOHc6uP
+	 uqn4aqzY7OaNhyOYpLfQPj7R/1UGJAvXqLTc20SmjL7vZryakxvGoDsbxPEopmscBGllZ
+	 BVpFbrxMnwUaMojdnoL6YnTLIYecrIU+yZW3pBjG/nLGgdtPCbgx4g7MW7XYDRG7ZJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E87lmd/l";
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D984606A320;
-	Mon, 30 Nov 2026 11:41:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D984606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C583606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:42:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C583606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kZTcwULW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E87lmd/l
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5198302d38so956144766b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:42:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796038872; x=1827574872;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=Li0ELThyBNDk8x7QLI/ij5eGihcuRFl1byjJpFfj67w=;
-  b=kZTcwULWFVTaSkkqtobjx3xfnjmJql8Lcu1tzE/aI//mCLt21cf0pqKU
-   7IZvL4eatQbsjmTNwWm9RR0Ul72no4/LJK85jf4JYnuvLffx+CvD2OyQ1
-   MCfnXYyqTsI9qBXozJTbu018W9ymTGFm/GfAlmcxd1Fkv7aWRWhJ0QR1e
-   n8i2rlNFKVFG7652K12do8LviWNgtJvdI7iYCv4Rcw+KazQuMATnYXQY8
-   VMJtZgQAqEdmwwE3mwYUpbVMgFLlr9UPYSrPHtRBRpzqeiGg2xbCZrH4z
-   wioC2plXFkSq4KOSWOM5ylwjif4+N3+9dsLo9ZRElooVy8aufxHOOufsP
-   w==;
-X-CSE-ConnectionGUID: u/TL3Zy/Q3GlXJXAFNFs1A==
-X-CSE-MsgGUID: DG8SUHr/TgO1F4seLsmKcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4961545"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4961545"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:41:12 -0800
-X-CSE-ConnectionGUID: +qpttxzERJCKOfyHzzbWkQ==
-X-CSE-MsgGUID: +MUA+J82STG+zCtnU8lm6A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12943030"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:41:12 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 03:41:11 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 03:41:11 -0800
-Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.11) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 03:41:05 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iw3I8oAMzn9ScJr2HZEPru8uCdFb/8+ydmVaQDy589oKqgFcZa6VER9fvr3uAK3POlxLAEHMjnsxKqcew7LpmMEMI173vlQssXsBTUM4dnTssU1ilSA0mZIsOurPL0hjXRiK/OM+ud0g9vhvo3eFqfqRW5GFS9XiYferFwUPaJF6ND+dMPay+AyZKEhTkNFRm1RZ1L6ipvGt8gYvXuFpMmoqyW9Jkntk3lvZuHrrBffeP12sdGWMBUaEqPMVAAkQXvLxCGZUC5zoB0XbsS8nfXOYcKt+SKPLkdlGL+qfNBox76fCDVlJwy1HZeJWLqlHbFT31lhpp2jnsMAixuyEbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Li0ELThyBNDk8x7QLI/ij5eGihcuRFl1byjJpFfj67w=;
- b=KDdAyhzqynq8wbjVjxwyKZ3o9AjH5+tONU76HG/MBzapaR++dQZCb+FzD3XNa+ogoEZ/1pLYVF7xSujDZeSVuEehVP3CKR3i5ACGnNzZCfx7d3aYuK5Pz6plD4YacqzQDdYaE9SbEwZRPbmCvFlTwvzmJjaVVsXk42RzXs2DIG2O8+z66vf+i+z/JlDW4dqK4x9MN/9HFE2kCik5FTz+Fm8QnIvLVFUMyfESJLUSY8zF5FgBtIlTXvKrU15SGjS9ztz8n1st2ogoPqhhkyNPpoIz4lM+zBT2NjvL8DLInkD0twud7vk8HoxQQiBPywGHXcdppoYoApD0fI+fwS2A1w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
- by SA3PR11MB318319.namprd11.prod.outlook.com (2603:10b6:806:588::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 11:41:03 +0000
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d]) by IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 11:41:02 +0000
-Date: Mon, 30 Nov 2026 19:40:50 +0800
-From: Chao Gao <chao.gao@intel.com>
-To: Xu Yilun <yilun.xu@linux.intel.com>
-CC: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "hpa@zytor.com"
-	<hpa@zytor.com>, "Xu, Yilun" <yilun.xu@intel.com>, "bp@alien8.de"
-	<bp@alien8.de>, "baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>, "Peng,
- Chao P" <chao.p.peng@intel.com>, "dave.hansen@linux.intel.com"
-	<dave.hansen@linux.intel.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "mingo@redhat.com" <mingo@redhat.com>,
-	"x86@kernel.org" <x86@kernel.org>, "kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>, "Tian, Kevin" <kevin.tian@intel.com>,
-	"tglx@kernel.org" <tglx@kernel.org>, "kas@kernel.org" <kas@kernel.org>
-Subject: Re: [RFC PATCH 2/7] coco/tdx-host: Establish an SPDM session with
- the device
-Message-ID: <aw1gwuu8pTf8qpjX@intel.com>
-References: <20261116111037.3478844-1-chao.gao@intel.com>
- <20261116111037.3478844-3-chao.gao@intel.com>
- <ac7befe5081a489172d87402e55355852a9e62ac.camel@intel.com>
- <awWKRJQ3_rIgxJVC@intel.com>
- <30852ad50fb3085de04145342aaf1caf145488fe.camel@intel.com>
- <awqd+kqYabFX3xO7@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awqd+kqYabFX3xO7@yilunxu-OptiPlex-7050>
-X-ClientProxiedBy: SG2P153CA0041.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::10)
- To IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
+        d=gmail.com; s=20260707; t=1796038937; x=1796643737; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hs4JbBakgyYDlq4CXvnrleLTPCKiDcmj9n945qMJG/E=;
+        b=E87lmd/lhuOVuioc08ojpj0kiZrzEX18ARphKUmBKy6W6kCTJ6OHMikms4uz9SxQiq
+         sAZCSVps95MMKXYrF770a48qaMQB574qCNXLW5NTdJKxehUmIqHSGvO0NWmPNWdlQLP/
+         YZr+GP+1da2S9VkYDSlGrN0oLuBMKo/ExcssJlvs85PSTtIRRY23ZuJ+YVwbDIozuoHa
+         s+s3g6VoN+aLYwx6VR22F7qq4nO1OK5nB7GlMTtjPdChu62a0lal2mMklrNjE4z+w7/z
+         xKq0gAkTq9qx0D/MTrKDb2S0sA2Pyg/Y4XcoMvTllj6jiMZbZ4xnlXLMON+hqST+7g+I
+         8EuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796038937; x=1796643737;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hs4JbBakgyYDlq4CXvnrleLTPCKiDcmj9n945qMJG/E=;
+        b=ANBsJauVOqASOshndPG/2CfdZH3IBfRkbUb1cmpOtHyGCvPQo5I1acdf0PK38dS5OK
+         GH1cydy/Ui1BPo0yXWiO/LhfblcdMSDtB4SyPIv/+ZCwlnH2FpHEB7sdxBbCEusua7dX
+         Cou7QmQDBWLe9Iy6tIM/X0kDMh5329DoeJCUl6BeLyqPly31R89rnuQNILKB1eq6p+zI
+         EUpQdPiCWVVF1ct7azvPQvstJrgaJHZXUxTo/VAkALQoscspqrJenVp/1yLyROKhMnie
+         BCGzcDxP8d4Ra2wfhGv4J9taQKqYQmWOZSrp2yHspg4Y7sunoRbl617a+9CXzWFrB5yu
+         dsDg==
+X-Forwarded-Encrypted: i=1; AL+hErEdUGQqtjELui6MoLR0mijlEyTqCXyadpMvwelFY7UOTppLdf69a3X0QIladZ40qsl29GlO+yOooSGZ6b4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fE+xoDIYz5AAtsk7FtHwGtv6vyUPO5hRGSHiyARf4rZIQeZqH
+	zTF/lbpf0VkRV2yrKEsnYxDdM2SUnkQH0p79sDp2NRsLOTpH+BOSItU2
+X-Gm-Gg: AZFdTZfqObumBvz8huXDRYC5YNUyaJo74TABu11f8jo5BVF1Wz0p6sMdPHePHjWSEHi
+	GNfKF8ls8N5RNKTm4pc+3iE7KxOglUQMMXOcTCRjSmwEVwwTntHe1xhN+9LiiELup1OmuE7r0Fg
+	7r6fdDnbuYyXovfEvzKmDTCGsJakqB6wY9Li5xKi1/utV/tTyl13tZqhjczT15y+uuV3wLELZO9
+	vxRVB8qKIF/A36j/tmB+xLNnPbUvhVYnDWQ6PFX57tO8rYGsn8EppZrazULECQV9C+yQTPC1K++
+	u+H3yp+UC1RbtEVRVmsXpETPgDrPPaSeBjeESTtV1EEY+VA9KJ1v94lc8vB7CnchD1uMvEfKs+X
+	PhntRzkHcZuWBj4gfvtgW4wd3xjY2vyWifXE/XKai8taqg22IvV9aBKjheNjMQRz5YcXgFd+WF0
+	l/ZGLPGp/SyI0PU52sJLL+/MH8ofEe3SAbVMkut1y5TTv2JdTOR8s9sMEChU7hZuPrCKd6EQQkZ
+	RDh/PKEOwzNE157l4vFxpXhN7R/ILKPWvSpjkYHA11NtM5+NAJQVADX4LkntEM/4T0GOGv0jZ2b
+	2bX8KTOe6a0spjJOtChvJYRMlW0Fxm6xsk4hNv7US6pNpPNZy/S6karKt34BN8aSXz91qXZCZej
+	pSKf4OvNRgA==
+X-Received: by 2002:a17:907:a890:b0:c50:9432:b7e3 with SMTP id a640c23a62f3a-c513aace654mr2938695366b.42.1796038936825;
+        Mon, 30 Nov 2026 03:42:16 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:42:16 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 00/13] drm/tegra: Add support for Tegra20/Tegra30 8-bit CPU interface
+Date: Mon, 30 Nov 2026 13:41:41 +0200
+Message-ID: <20261130114155.72920-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,83 +110,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR11MB8380:EE_|SA3PR11MB318319:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8b282f75-d162-4df2-c892-08df4ed6cfe2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|23010399003|366016|4143699003|6133799003|18002099003|22082099003|3023799007|10067099003|11063799006|56012099006|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: dbw44ZeR5qUORO33wlmpK8nO4VPVqA596gDvF+0AwnSxhmNeol2GqfL0vIlkOWdNhagusgbHTBpAfuEcivzmW7yp39tWH4qaBrjPcIitMNFgjI7RcOl/mMDbeylNpIaZs3SlTxaBbkHfjVLToow3xxl+W1PLVnbDuVWOJ915MpK3ZxV1w5bAiyQr+OXBs3gP7Sutud9ywPuuqglgK6TnQqRysY/dU2KzukYp6o53LzEPf4ja9d3NhOLHksX7d6iTKjRWAGkffIV1vMVmcueajFh4CECTTpAQ5KaFu/+JBJX+yN9kCdYrqDT+0uWcYTlVHGEZif2MbnUc0NvL5+emOSxyrK+Wc0N5awTf/4Q5tTs4aAu9zLzdwnqd2czpppPsFqRAD85ch4MJ+KXyiK1102GpayKtWHN84mWEavgtAa7YeYsn4mf4vTQlRjJ/upqQqBbGX72PRgleVxLj46pxPlF28BNBxfALN7WIYhjxcR1PSEaAZN6z9o+fjMaX3qxd7MZ4Zri5Cw5J7tAEhbGbYAiHao2AKelzwhZEUm4lynwLcj4bpjwynBKIQG85wM7E2YeIKmti0XVp+6kbxTuD7h25biCZ2lZri4hqSjgYsQs0S61P9uUbh3KH643XoqLD
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8380.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(23010399003)(366016)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(11063799006)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KA9I21afnOXpHNUYCyTzKIpRR74p9ji2RDDKMbr53kv7I7nmIAqijFSy8Wcp?=
- =?us-ascii?Q?ULSWjphT+ztsa5KwRWYfMEWZfLrPUONWy+7vq7UVC4c5vukoFhag2f23HxwS?=
- =?us-ascii?Q?RiyVkuJrpdbuaFsyV7jO187SFKvOO/RjojaHfB+BoB/OKbYyDjoc6ELUCU3e?=
- =?us-ascii?Q?704Xb4fJO7IHimxftImGKYVrJrD9aWnYBWoVoJj1O2byMDmseFenEtF6sEJ6?=
- =?us-ascii?Q?NaTwIwYwev0wwxOMuqhlARzNXmI3oj65gQuGZFYexf3lWys1Rrh7f0sYfcC8?=
- =?us-ascii?Q?jAKZK6XRlykmzqBY73XpKeWxUrCuvGVjO8B9X7/2ppfZ80WhJZGHSawwHVJV?=
- =?us-ascii?Q?HhNDXv4pJwxZv91UxMCD4zw1QGmVfB4Rj8xsCCINCr0vrpL9tQAiX3YrZFvq?=
- =?us-ascii?Q?LvZiwicEjNdb3oNzxhy4JwloAvKidJbxwLnXWlfU9aXFLgio5HWLunh6V0BM?=
- =?us-ascii?Q?rHF/xm39xoCNKBpkQYVOIh+tXNQvMzoeR2oWASqjGkGeGY0iWzLM5fKka9ld?=
- =?us-ascii?Q?pBMW4+5IUX5RKZT9fOVepCO/wuB2vJUrQlK6f8Eqg3HyT+kzsITNR0IGyXWU?=
- =?us-ascii?Q?FoSZ4bsB2yy7BpVKSF0lp/5hpGzOcGzra+pg0x3tR/6PMwmp4iX+fW0itF4L?=
- =?us-ascii?Q?47Un1o7aR+J6lJVGhFhkwQ9ld6Bbh6Ok37ZWXUQKf3DC1jURzkShR31L6u1Y?=
- =?us-ascii?Q?fBaOzQpy43zV0fwn/nP32hqrekoeAGYNpkFNEidlqUOTx4cDjCBzIEU7Yfzf?=
- =?us-ascii?Q?4DxKjVOdo9Hh0liM0klpnrJt38awyiGXBZQeD6vCM/njEyBUBKBbzz7KT8hq?=
- =?us-ascii?Q?fs3ZITkX4+iJNb/XG9iWEQEpiG61MiyiFRnlpuGL7G1mUfQ/JB/hqKvfelS5?=
- =?us-ascii?Q?Jg/shiR1oGAsJIdQypHfC+x/vbY0AymKD/WyWNsoA33XLq9igb+JXymJaEZV?=
- =?us-ascii?Q?OLcV1ykFdaBgEyEqRiDYRqol94tCnWL8QFDRVBo7/onHO2K+BvSJ6sAtf6ox?=
- =?us-ascii?Q?8qdWfmf3EfBB7wgVtmBkGzxvJordQ6CDUBY9xqTZelJY+aBd+3wLmBlEVZ4B?=
- =?us-ascii?Q?rQIL48ups3JHokpQfWE6Sdjdfy2oCfVLVKlalAANfxM/7Fchaw6WyTSCkFls?=
- =?us-ascii?Q?ZrP5WpHhc3/840qogVexBukeql/Nwvb1hEUwnYwgKbbW7SrazlGb0TR9DFu5?=
- =?us-ascii?Q?GFon8fUonCb9p8Jpol8u2e1gzPdqbaLe5zkEh107VOgaSd9b0ss3f3j+OGv3?=
- =?us-ascii?Q?MO3WcljuTMG551u4klx4AZpj23EptqD0u73CJSMvLL7lg0aqEWFP7UF8snFo?=
- =?us-ascii?Q?X3HrLpsZstFesdaxgNhLxrMor/RwuKZ8FlYU/5hrcQ9G9YCtEhLNfbplGaVY?=
- =?us-ascii?Q?9b+VXjFTbWcqc36JNhdCwCt4aNooeTj9y/SVmCRrJOwi3LKErfx/y+re+tpP?=
- =?us-ascii?Q?TWskkZ5r9dNgjTChsdmdzorMzU7iijUjOuNvjH6XkNdtYGjz+jmpr7VKeB2G?=
- =?us-ascii?Q?vSazMNcHUIi4gHwtR0BDlcJOlNWN+pFmiixMPIEAjgyf/Brrtz95zce13yEP?=
- =?us-ascii?Q?3jitr1ezgax9kAMLkLO4Q91gIHwThtp5CrV79DCVYtx6GxVAWETTnqrrdVwl?=
- =?us-ascii?Q?U2Xo9hFgfcnoiY511AtKFyA4D2B1EOq1znjSp7yaBuZ9HKiHmIg5TGQ94/6z?=
- =?us-ascii?Q?xYRK/mlv+mKXdZ6XP3TFU5tN01t50QN0yfcea0CVR7fq774jEywQUoBTSTAS?=
- =?us-ascii?Q?eD2lZGqMmQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: bpSviYtr7lAEOWe7TwHoOL5q4Yrp6ivZ8b8I6UidoNz4wHuLd41LYVqSVnDa+E1o26s3vvU+iF/jyQ1LsuDeSXjvPjdXCBvtIu2cUzpzZHx7gpGWAkWHBWpqHuq4LPl9ORJ1OeQG9rfkTjhOvK/KeQHZbTw5DT9sQcb63FJql84p7l8bvAzuLdtm4hAkf1eQVSvOQ0Vgxb/uj6moMcahtBDKZuWd+m7A7IbDFBu+GOlxJjFKB0kjeIgBrkmEoqemkSjKGibTwMkfO1uLDBGN+CfkV1JTMVVV2TQ0nJI4t+0BLJqeFmskRxpQg9cK6NHpyaMPYIM4UQ+iS83Lt/CHpQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b282f75-d162-4df2-c892-08df4ed6cfe2
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8380.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:41:02.8817
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XCN93ondZVI6VD73Nn8q1Zc+yZQzscbmsZrO7euPmqs7u/S9u9BYa0NAZbAcDBOAC0pWofrpCv4mG5Sg+nqgnQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB318319
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 05:25:14PM +0800, Xu Yilun wrote:
->> > > > Pass the messages through two pages per device, one for each direction.
->> > > > One pair is enough because PCI/TSM serializes operations on a device.
->> > > 
->> > > This probably needs more explanation.
->
->Though this is not the answer to Rick's concern...
+The display controller in Tegra20/30 SoCs features an 8-bit SPI interface
+that closely resembles the MIPI DBI Type B protocol and is referred to as
+'8-bit CPU'.
 
-Right, I misread Rick's comment as asking why one pair is enough.
+Add MIPI DBI bus support along with 2 DBI Type B panels used in
+LG Optimus 2X which work with the 8-bit CPU interface.
 
->> I mean there is a buffer for request and a separate buffer for the response.
->> Once the request is sent, why can't the same buffer be used to read back the
->> response? This may be a lack of understanding by me of DOE.
->
->I believe it is possible. The DOE protocol defines serialized
->request/response flow. And the pci_doe() code does so, the entire
->request payload must be sent before receiving any response payload.
->
->I didn't try on real TDX module if tdh_spdm_connect/disconnect/mng can
->work with one buffer, but don't see reason why it can't.
+Convert rgb, dsi, hdmi and sor to use atomic versions of
+drm_encoder_helper_funcs needed for bridge state requesting.
+Refactor and expand DC header. Add DC parametrization options
+needed for fine tuning by bridges. Make panel parsing by
+tegra_output_probe() optional and document optional DSI port. 
+Add 8-bit CPU interface in form of a bridge linking to RGB port.
 
-Using the same buffer may work, but I do not think it is worth doing
-now. Both pci_doe() and the TDX module's SPDM SEAMCALLs take separate
-request and response buffers, and neither says that the two may
-overlap. The saving would only be one page per device. And the AMD
-implementation and the upcoming Arm series [1] use two buffers as well.
+---
+Changes in v2:
+- convert enums in the dc header into definitions list
+- add check in RGB if bridge_state is not NULL, if yes, use default flags
+- inverted FLAG_PIXDATA_SAMPLE flag setup logic since default value is set to
+  be on NEGEDGE while v1 set default to be on POSEDGE
+- 8bit-cpu schema renamed to dbi, removed compaible and set as DC child
+- expanded list of required properties
+- 8bit-cpu bridge remodelled into dbi interface as DC child
+- improve gpio handling
+- rework attach to get drvdata from parent
+- add panel supplies description
+- split panel driver into per-panel drivers
+- get DBI interface from the patent directly
 
-[1]: https://lore.kernel.org/all/20260910140509.868402-4-aneesh.kumar@kernel.org/
+I have deliberately left GPIO parsing from device tree since it seems to
+be the most convenient and mainstream method of working with GPIOs.
+
+Changes in v3:
+- rgb: fix default bus_flags to match original behavior
+- dbi-schema: remove compatible from required props
+  remove dc@54200000 wrapper from example
+  restrict dbi nodes for tegra20/tegra30 only
+- dbi: remove unused idx from tegra_dbi_priv
+  wrap dbi registration in dc with devm_add_action_or_reset()
+  separate dbi into separate object
+  export tegra_dc_commit() and trace_dc_readl()/dc_readl()
+
+Changes in v4:
+- reorder patches to avoid errors on checking dbi schema
+- dbi schema renamed to nvidia,tegra20-dbi for consistency
+- fix DC_DISP_V_PULSE0_POSITION_* > DC_DISP_V_PULSE1_POSITION_*
+- add MODULE_ALIAS
+- swap width and height in panels
+- dropped use of init-sequence and gpios
+- dbi driver reworked to use only DC to operate pins
+
+Changes in v5:
+- added commit modelling DBI bus (suggested by Mikko Perttunen)
+- hitachi and lg panels converted to mipi_dbi_driver
+- dc header refactored and completed
+- added commit documenting DSI controller port
+- added commit which converts drm_encoder_helper_funcs to use atomic
+  enable/disable
+- added commit which makes panel parsing in tegra_output_probe() optional
+- dbi command/data converted to enum
+- dc com pins are now backed up into drivers private structure
+- magic numbers replaced with pin defines
+- dropped tegra_dc_readl() from tegra_dbi_pin_set
+- tegra_dbi_pin_set() accepts boolean third argument
+- tegra_dbi_write() second argument converted to use tegra_dbi_dc_signal enum
+- used field_get() to extract pin value
+- extended comment regarding init sequence
+- nvidia,index > generic reg property
+- adjusted tegra_dbi_atomic_enable() to properly handle shadowed registers
+- switched to use of_drm_get_bridge_by_endpoint() since panels are auto-wrapped
+  into bridge now
+- added support for mipi_dbi_host_ops
+- added resource managed helper to register DBI device and provided to DC via
+  header
+- dbi.o built with all other tegra drm files
+
+Changes in v6:
+- improved descriptions of new framework
+- mipi dbi bus commit authorship was changed with Mikko's permission
+- panel commits swapped with mipi dbi panel conversion commits
+- fixed tegra_output_probe() for hdmi
+- added CONFIG_DRM_MIPI_DBI select into CONFIG_DRM_TEGRA
+- devm_drm_bridge_add() moved into bridge probe to avoid possible issues with
+  deferred panel probing
+- setting LDC pin to V Pulse 1 moved before GPIO pin reconfiguration
+- DC_CMD_STATE_ACCESS is set to read and write in tegra_dbi_atomic_disable()
+- platform_driver_register() does not error out if driver is registered
+
+Changes in v7:
+- reduce changes in the panels when converting to mipi dbi
+- dropped of_node_get() in devm_mipi_dbi_device_register
+- remove enable()/disable() operations and add prep prev bridge flag
+- drop add DC header changes, add only strictly needed by the dbi
+- dropped tegra_dbi_iface and reg_entry enums
+- dropped reg from struct tegra_dbi_priv, com_pin_backup converted to u32
+- interface dropped from struct tegra_dbi_interface and init call added
+- BIT macro converted to PIN_UNMASK in the tegra_dbi_pin_set()
+- init functions and tegra_dbi_interface structure moved before probe
+- tegra_dbi_atomic_enable() split into pre_enable() and enable() phases
+  to squeeze interface into existing framework
+- DC_CMD_STATE_ACCESS and setting active true moved into init functions
+- reg reading moved before bridge allocation
+- reg renamed to nvidia,interface
+
+Changes in v8:
+- return of_node_get() in devm_mipi_dbi_device_register
+- add mipi_dbi_write_buffer_multi() and mipi_dbi_write_seq_multi()
+- remove return doc from void function
+- replace disable() removal in panel with mipi_dbi_write_seq_multi() conversion
+- removed of_node_get() in tegra_dc_dbi_probe() for dbi node
+- switch to drm_bridge_clear_and_put() in tegra_dbi_host_detach()
+- add check if DC is idle before reconfiguring pins
+- restored original tegra_dbi_atomic_disable() operation from v5
+
+Changes in v9:
+- store dbi node pointed in the driver's private structure
+- add tegra_dbi_stop_dc() helper
+- clarify "Set LDC pin to V Pulse 1" comment
+- add check for next_bridge != NULL in enable and disable 
+- add probe, remove and shutdown directly into mipi_dbi_device_pm_ops
+- removed match and uevent wrappers
+- fixed function documentation
+- switched to imroved PIN macros (suggested by Mikko Perttunen)
+- switched encoder->crtc into conn_state->crtc
+- switched struct tegra_dbi_pin to plain u32
+- added unified tegra_dbi_init_interface()
+- added and documented nvidia,contiguous-rgb-pins property
+---
+
+Svyatoslav Ryhel (13):
+  drm: Add MIPI DBI bus support for MIPI DBI Type A and B
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+  drm/panel: panel-hitachi-tx10d07vm0baa: Convert to
+    mipi_dbi_write_seq_multi()
+  drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
+  drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+  drm/tegra: dc: Add elements required by Tegra MIPI DBI
+  dt-bindings: display: tegra: Document Tegra20 DSI port
+  drm/tegra: output: Make panel parsing configurable
+  drm/tegra: Convert to use atomic versions of drm_encoder_helper_funcs
+  dt-bindings: display: tegra: Document nvidia,contiguous-rgb-pins
+    property
+  drm/tegra: rgb: Parameterize configuration based on bus flags and DT
+    property
+  dt-bindings: display: tegra: Document 8-bit CPU parallel interface
+  drm/tegra: Add support for 8-bit CPU interface
+
+ .../display/tegra/nvidia,tegra20-dbi.yaml     | 108 ++++
+ .../display/tegra/nvidia,tegra20-dc.yaml      |  27 +
+ .../display/tegra/nvidia,tegra20-dsi.yaml     |   6 +
+ drivers/gpu/drm/Makefile                      |   2 +-
+ drivers/gpu/drm/drm_mipi_dbi_bus.c            | 265 +++++++++
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 241 ++++----
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c     | 121 ++--
+ drivers/gpu/drm/tegra/Kconfig                 |   1 +
+ drivers/gpu/drm/tegra/Makefile                |   1 +
+ drivers/gpu/drm/tegra/dbi.c                   | 561 ++++++++++++++++++
+ drivers/gpu/drm/tegra/dc.c                    |   4 +
+ drivers/gpu/drm/tegra/dc.h                    | 129 +++-
+ drivers/gpu/drm/tegra/drm.h                   |   2 +-
+ drivers/gpu/drm/tegra/dsi.c                   |  57 +-
+ drivers/gpu/drm/tegra/hdmi.c                  |  33 +-
+ drivers/gpu/drm/tegra/output.c                |  52 +-
+ drivers/gpu/drm/tegra/rgb.c                   |  68 ++-
+ drivers/gpu/drm/tegra/sor.c                   |  64 +-
+ include/drm/drm_mipi_dbi_bus.h                | 148 +++++
+ 19 files changed, 1604 insertions(+), 286 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dbi.yaml
+ create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
+ create mode 100644 drivers/gpu/drm/tegra/dbi.c
+ create mode 100644 include/drm/drm_mipi_dbi_bus.h
+
+-- 
+2.53.0
+
