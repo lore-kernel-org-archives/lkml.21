@@ -1,69 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047766;
-	b=zE6yZRylWeC1UXBGUqRqvuZaKoncb+UpiWbmF51hlYbr1BWr1mrs1V+xm4mN+giz4f4g
-	 FlDnOZuA4ED3Qnu4DAbcuKv4AXlPq1usXANcuFdtAwA6g8PB455DU/UcylAykDTk6uFkj
-	 uJIyJ5EQBSFSQOuvjOq/a7oTBWrRJSEVjlQmS8ZEOJrsqEywFfTAFAJuZdS9lxNlNWoFJ
-	 HXGtRV2I1dfKpY7utelDEj4qpvnu46LrNFQ7MWnEM47MhZFaFVIxUc4Y/NeTJ4HfH1HLg
-	 +6QQQaFOGFO1x+gGmjECrEm8qiZFCYRkWC80dGWpNk4u/onMTE6vtV7znELTcU58LQg==
+	t=1796047767;
+	b=Sq/pjD4JMKOO1OUANXL5NGweoaZjN1zKqipYx/AEuUa8XKMhbqzIWwHF9u/7Ymt0tG8G
+	 SEoRqcoQ2yRj0DdryxAz6w526AHSJZa+FjJB9j+/nYTy3YxhL6QcmTvNvBCAhWOY7hopS
+	 4yOjoG3gyRPdncznSLdvpC78sPFD78WQpGKCLOMsQRpHG/BPfBIxVk4mBa+Jb2/iayfvM
+	 DNbeYkoh7L3skuVs7lXF+qrfEyF/7AHUauGEzEaQAUatNgEDnYB5RE/d5t5g/+KbJS/nA
+	 oWrJ0xHSqZInzEfLr8xr7T9HpAU0JFprAUyiKmY86w/tbKjQygz/rgVnUA0bWb7t8Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047766;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=AVkW90sfbmXnzbC6YDufU1jvtPiC1h1np8tCePR7LAU=;
-	b=4+qyDcjZ8LW4+95T4Q2/OGQaix9jpLlRmJ6NPcO9RTfkvGYqgUyOqBRNbyBMYHn4Zy34
-	 h40qFTe28fRincLGFn1XXj4Fufmc8vu9jERj9+DDhCsilbFrLgzG1wy616Z8OcNhPwCA/
-	 aDLKY4f5Fefi6Yk5TwXCvcytQ5eRWxr3IsdG/v9dw95/rKxDFN/zDdXo0/AMK/HcwtWL0
-	 JSqvUY/kffdTTrVJlT73twZ1Ql8ZF60DytREmQgQ4cHj5OqReuJ4F057a66xCWnM4CKgl
-	 EgDCK0wi9OaL8UVpXq4WzDcZFm0nQ+NqPdShX6JeHQMv/+v1cfiDTHxVsRdksTG9xTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zlgi0680ZgUmSrb0oah8nffvah9hPlAcylSxhosHp4Q=;
+	b=TgQdSZHMVhss2QPyQR6T4WVtEFiQiMEe5sycf1mYKswMyRTXUNOnfK4935Fvkk1rf7/T
+	 vTdWKF/QUKt2T8uPVIJ54Kb6i1xeocVufLMsx/cCzubfRBhHMsCze3wwp/fXPxO+MScJe
+	 K7kz5kNhxANSqnIgmJGznRTsIPgpNG6pnqdFA1afVgP9aglFUurzhqh68sD+fnUwmNxJ5
+	 Iu3aME011QD6eBGxKp1jTbvbISp1cSARFM5F+Gp4QjCI0Gj5NgPtQOdfKL8D3TyHGGSjQ
+	 tDXl90tICW/abmFaAE3LC0B7GLPLsSXmV3wtgezz9WJaYKlxNgHU1LKbgJUsb4QgLfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Q8B168zB;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDY+C7bv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98F6606A31C;
-	Mon, 30 Nov 2026 14:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B98F6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B221606A338;
+	Mon, 30 Nov 2026 14:09:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Q8B168zB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=AVkW90sfbmXnzbC6YDufU1jvtPiC1h1np8tCePR7LAU=; b=Q8B168zBNSTUB44XWUBKihww95
-	ZICOoDgeGvbr/HzeOv5khYm0VFbB/x5aema+SymHbkSUG5YBSgWWUc7kThrPn4IRNdZWXM0YPk+Vc
-	FOhzDOUl/uv+HkFM4Z1sWK915ryG/9xKfN0SMjGR6eySevVGv9aBLX5emL0b1rB6FPK0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xY23m-002Nnj-Lv; Mon, 30 Nov 2026 15:08:50 +0100
-Date: Mon, 30 Nov 2026 15:08:50 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rosen Penev <rosenp@gmail.com>,
-	Christian Lamparter <chunkeey@gmail.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	linux-kernel@vger.kernel.org, Linkui Xiao <xiaolinkui@kylinos.cn>
-Subject: Re: [PATCH net v4] net: ibm: emac: attach and start the fixed-link
- PHY
-Message-ID: <0bccf77f-6733-48ac-b7f3-ec9b9912a261@lunn.ch>
-References: <20261127014748.2908781-1-xiaolinkui@126.com>
- <a7773c81-a42d-4989-a0e3-68851226424a@lunn.ch>
- <27e11e9a-bff3-4f66-bac1-4cc3e10bca5a@126.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDY+C7bv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C8721F00898;
+	Mon, 30 Nov 2026 14:09:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047767;
+	bh=zlgi0680ZgUmSrb0oah8nffvah9hPlAcylSxhosHp4Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RDY+C7bv4qc6uvXEE5gXG0RkY6LOkmB6fn2Z6OAHKvQTMYLbu6OYiFsT3E6FQmVB0
+	 R/y1TLFYvfwIVcbtNZh1iIA1k611xVm58NJF1rsCgYPi4FACjoZUlq3H5Nil78NV0c
+	 X3sFrv0cNEExK8SfPQOXdxzud22j3u/R6qPUVZMVH3z7f6+DbTC/TVMhl0P3lUaojd
+	 jrJk+KdOO2VxNFiYPuyk1bYtJmVVZd6xZMftxiVuQF5YnoCnUUsE608WkVgeccCqjO
+	 lcyTTfxXGMuGzH7Fry/4kA/r0XlAOKTJrWmjkpqdsDqIo3OvaSwSMQSN51oX8tXUxH
+	 QOflWimr+erAg==
+Date: Mon, 30 Nov 2026 19:39:22 +0530
+From: Vinod Koul <vkoul@kernel.org>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+	linux-sound@vger.kernel.org, broonie@kernel.org, arnd@arndb.de,
+	peter.ujfalusi@linux.intel.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soundwire: intel: constrain the optional BPT dependency
+Message-ID: <aw2Dkt4IArvO2znQ@parshuram>
+References: <20261130122919.71184-1-hppiscas@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,21 +59,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <27e11e9a-bff3-4f66-bac1-4cc3e10bca5a@126.com>
+In-Reply-To: <20261130122919.71184-1-hppiscas@163.com>
 
-> [OPTIONAL, see notes: delete this paragraph if you do not want to
-> offer the alternative]
-> One much smaller option, in case it is of any use: the oops itself is
-> phy_prepare_data() in net/ethtool/phy.c doing xa_load() on a NULL
-> dev->link_topo. A two-line "if (!topo) return -EOPNOTSUPP;" there
-> would turn `ethtool --show-phys` on such a netdev into a clean error
-> instead of an oops, without touching emac at all. I will only send that
-> if you want it; otherwise I will leave the whole thing alone.
+On 30-11-26, 20:29, Pengpeng Hou wrote:
+> intel_ace2x.c calls the HDA SoundWire BPT helpers when the BPT
+> provider is enabled. SOUNDWIRE_INTEL can be selected independently
+> of the SOF platform drivers, so SOUNDWIRE_INTEL=y with
+> SND_SOC_SOF_HDA_GENERIC=m can still leave SND_SOF_SOF_HDA_SDW_BPT=m.
+> The IS_ENABLED() declarations then produce unresolved hda_sdw_bpt_*
+> references from built-in code.
+> 
+> The existing SOF selections handle their own selection paths but do
+> not constrain an independently enabled SoundWire driver. Add the
+> optional dependency on the BPT provider, as already done for HDA
+> MLINK. Leave the BPT-disabled configuration using the existing
+> stubs.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
 
-I say leave it alone. If anybody can trigger this, they have the
-hardware. We can then propose patches and get them tested. By adding
-such a test we are just hiding other broken drivers. The kernel
-opps'ing can be good, it makes it clear something is broken, and the
-stack trace often makes it clear where.
+It is a build issue, should be easy to repro right? Can you please do
+that and share the config and error log please
 
-      Andrew
+-- 
+~Vinod
