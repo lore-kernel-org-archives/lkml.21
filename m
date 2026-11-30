@@ -1,133 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796074301;
-	b=tKauTYzt9NmZN1fhu6n33BvgPyC/uoUHIOltufX4D10SO+DvwD6xktfKGtBsX4QAQH3/
-	 uYd/BGUQxthTkQY/pYZGOcSAg+FQMmOQthgKd2j+rFzRhw+7lmpzShUxSnz4rjldk4mTX
-	 SThGwtmTkQmemhvRKQNZNUT2wz2EfMyweMCVMl/w3u71sXGl2Bv0m0edeO+9RAOIKfvas
-	 ZQHonYAcWKC5QZOt0cs6RFj8FxweIUqiAg80XSaal/CpKY1Rp0xi2GqBdRnNoN7RXJeab
-	 UwjvfKJ265cf4Nl6aATO2hXFzf0+9/3D4RRJr2xL9nEAncu6q2Ajh2R3liGxxv1SasQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074301;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=9sQLijNJC+NhN761qN+vEGT6EVEYnU9uLNUCQeQjCCw=;
-	b=YvxK0tj/Q1VHp0QP4u8/jKoYQBTqohyrpmCrCm9Y7odM0P4lIz1pISmJVIyN/xDH69So
-	 IO+EMzOVoUXwWqdooUC1fZv7BcQnARHX+Z2hdlpEE9hfuLU6vcsFiZvAfxaRqyjJGypmR
-	 1t7r0HrosQhcZZNU282yY8SRhG+Pnhtzu3JwzuQFdsi/zxg8fUJ7zMiWJOn2d6hBn51O9
-	 ru+vVyUciIhwspjrTUrmxmzt873cBzO9cPFGlx7Y9zylynj9z+ejjEeslbQHX2/ss254W
-	 A7l4Yt35zZUVARzNVQVFlGoYu2oeHvJLRyJRo0SyhJDcGR8UHAqeweWbfN1mH2o7LvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=go4CdNP9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796074311;
+	b=DPGkhi59CYQ6sekxgCxAWV/d33XrETRgSQ4UZrKujzZC2k23EBPNZVwPitYL2K2attxM
+	 OlSNUu+AeWmTLJebxo3oev06frWNUleBsLD9y6tY7/0crZ6YjsMygA6lKa2du2LR5rq5Q
+	 32L5pAEQ16Wie84Qz2Q/bvLKf5UzOOsDlB3I9IBmy+s+c0aCjh2lyuuVn7AzShWJ4SvCa
+	 tVy0kHga/fxfaw6mD1ylhHEEDSn0S3bAav7ta3j3iwR7ngtH6EDx/zTLCyrxmJzhsx+6I
+	 a+uw71Wq87OUHQuhiLnzjoq8KlVFkjZNCz4IuxsDUeBta7ZmpWpD/yGvfWKAZnuP8pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LCwNoHM8jPJm6i8r74BABz6DXGAJUdkJa0EeiU9AWrE=;
+	b=yiaUzyHSDHa6FzbZtGBwnttZKu8ebo0abpKmjkcgjf4790CNZ0utLmhz1BlVRJh5RZlq
+	 ozIXJiH/Z5dF3VxxwZ8t1dOqyfd0ZATBuOEe8zJHKUvRjjCg/6T6ddbgBf7nkoEvCVT7r
+	 fOZQs54dZGmeGoLNBxp7/lHOAHF17lEkchbCFwQUIHOHrqK0r3Le5KQdEVzuw7eDpgKXj
+	 zb1B0APKkzWUYuPHundiYnFIwLy/2GDxc8yT/dh8el9OGc0ixVGo+R5lm2dOrbNSHczDa
+	 0WRh1jI/yJxeSutyXCbUzmvZD29PI/3dcTC56hoCVZTPpvQNRfWHAaurP4gxF0GArEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zp00ZdgB;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBF9606A325;
-	Mon, 30 Nov 2026 21:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBF9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E160606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E160606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=go4CdNP9
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zp00ZdgB
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so3826341b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:31:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796074301; x=1827610301;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=9sQLijNJC+NhN761qN+vEGT6EVEYnU9uLNUCQeQjCCw=;
-  b=go4CdNP9VBxjRQxlqTFyZ6CsL2xJGXRsYBt8xSKS0NY5DGZ2OmY3KPJ3
-   49elJq3ILLWrX1wbyNVZvYQhJd6n1q435t7cCNX4aMY7gYzFPf6KM2oNu
-   wBpYb7alkJAaJsMIiOsC84I+BAzlPTkv761H8hHkaMFvQP4sSjq8cRX7T
-   A4E94QQ0+YTVV5cW5bAjaollJ4WiS/IE1kygeu0ea5/dB4wDfFlY2xF5/
-   +VM9Gj9GueDRDlA4dOJE3fP/85XnZ8FhAJIgKHFveAQ+Qk/KJMAVZNhxS
-   waemAtRmiwkS1koKb6iXE3GIHYEXjwyrfZKn3224EC/dNxV4Hg3Xtcm6/
-   A==;
-X-CSE-ConnectionGUID: 88SF9C/BQjmenzaBinCyIw==
-X-CSE-MsgGUID: 2NRAAgswSZabHO8xYEAOLQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4814892"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4814892"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:31:40 -0800
-X-CSE-ConnectionGUID: J5rIBJH9QMSqh5gxhVVxzw==
-X-CSE-MsgGUID: wjk5g4K7TzurMOqto4augA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13344821"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:31:40 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 13:31:39 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 13:31:39 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.53) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 13:31:38 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E1IzfktvzKAwPxF9uscHpdng7mOEoQmVj+XXtmG+KxaOUNFE1fnJM/vt3JU7kIroMv8eN6Unw4bMdi67Se5l+JICpEXPDuYRNvyweYS0zjmb5AaNDSw3m9l1MwWKfmo6X2iBCbP5f2udVq884BeC/D30niIqwbKvDEDBtShEVl0p2/K5cfr7v99AizqWQRCO8pyof86kVM1YBpCiAPbOhSoc4jAg3c8YoPc0IqFeN76deOQtUVBgWTuU52ijocmS2KYd8im/t3IQ0iDtd3NlYy5j2yk7uREuKSxsEIzukGumaAxRkbEO2XKYZKzv3ZpVWsI0maWmoZO3HqIKo6Krtw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9sQLijNJC+NhN761qN+vEGT6EVEYnU9uLNUCQeQjCCw=;
- b=wRv6YovnAB6viHwft1x0xAxcB5llvIolxxgGkLTmSpmOVzs/UtKLrUeVzTkT0NZK+20UKMrzC+gC54PaR/3nAV8/d4Fggqn2WgvJABKav0V/x6kDKYLtguk2R8qE9fKx4CxcUfJEWk9D6iL1teU9FyT11R1HDoSbDQmdqMANMNP5uu2CyK306oNkHs1V9bYgBB8YijmcRLWamp6wwAJTA9caukmA2OJuEhQHhiycZYKW+ezK/jdCVXlXukGi9ZH/Bwbz4SIHfdRAwu4N8fFQXmCPglJaITZRH4OtmLJoIBMVRQQ3lYV30oY4W0KYtUnts0vKQ/wYURZD55/3OFrN2g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by PH7PR11MB7480.namprd11.prod.outlook.com (2603:10b6:510:268::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.10; Mon, 30 Nov
- 2026 21:31:35 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 21:31:35 +0000
-Date: Mon, 30 Nov 2026 13:31:24 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Anisa Su <anisa.su887@gmail.com>
-CC: <linux-cxl@vger.kernel.org>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Dave Jiang <dave.jiang@intel.com>, "Jonathan
- Cameron" <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny
-	<iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, Fan Ni
-	<nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>, Benjamin Cheatham
-	<benjamin.cheatham@amd.com>, Gregory Price <gourry@gourry.net>, Richard Cheng
-	<icheng@nvidia.com>, Anisa Su <anisa.su@samsung.com>
-Subject: Re: [PATCH v1 11/14] cxl/extent: Handle DC Release Capacity events
-Message-ID: <aw3rLA_9Edd97CxL@aschofie-mobl2.lan>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-12-anisa.su@samsung.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261104230445.66625-12-anisa.su@samsung.com>
-X-ClientProxiedBy: MW4PR03CA0268.namprd03.prod.outlook.com
- (2603:10b6:303:b4::33) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+        d=kernel.dk; s=google; t=1796074309; x=1796679109; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LCwNoHM8jPJm6i8r74BABz6DXGAJUdkJa0EeiU9AWrE=;
+        b=zp00ZdgBpTQCU1RoYfS1VV9Qwq8Be8egzICxQZCdFw5JZZ1H0PneDd1to0g9TUuftf
+         M/KnUr1BEx4un8IHWYO6cNKiGp8HSFMXZWlY1MMuJIO4MZiNl3eq1JRvoqDzkcdCbhLY
+         ZaZ5ljt1fbKVvTIgF+xdIxPhIwa6NIVJKbD1WqSqcsKWprcF8SF7wtCAIeKVegQwk9Ds
+         f6LAY91yUs+7oOPO1/p5hOvJWEAP7qjPEg/t6g9P/ieo09Mq5TO5oSOH/Xqx7ctaobw5
+         r6mxSv4qd7nr9Cs7mSpBtTnCK0+856eorR3OAeBOVlW/C+9TN7MGLtu8vhxV1dLt6tjT
+         kMiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796074309; x=1796679109;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LCwNoHM8jPJm6i8r74BABz6DXGAJUdkJa0EeiU9AWrE=;
+        b=ClpQ03pIgOjvxzrvQbGz7UyBLITUl3w6lOUwejT9nlukVjZindeaRUeRZW+CV2ABbq
+         45GiQB+ABB7vt/h3GqOXaIyTm3uTt/iuZsp0IcHASy1V9KzNGSg0xE+WH1rMkKseK1u2
+         YB2Fv1OC1QNoY+mQttDj/YJm4omcNF1BgMjSssjuLaX1MZ25alImSiz9vZS/KjY503sC
+         QMcpGOMQdE8ckg1c2n8qZo1pZyL4ikymhGyBOgg1Tla/bv8NI6+gRZuozJM8q/bML+ab
+         YYrrelJ05Pf6G4TkDvgu3lGxEv3CdJGTzbaIf6cPtLpWTjnYzt8roiqUGgGVA6Sg1dtF
+         3TeQ==
+X-Gm-Message-State: APuU4Z+YjbPlwQJO3vfoXmlsNgt0OT4OGsfsjAFVZiVrbhf7/ZBGez6Y
+	KiG4DAUPgEm+d/1EyroXLMgWyX8LrumojiDbxsdXUsIND+XfnNok6SF056botqocxVI0bZNL9Wg
+	5F5n/CdE=
+X-Gm-Gg: AZFdTZdoiqqyEK3HGs9XkmO2Uw2924CwN30gfuM5nXgtJUJY0flTWgmk+fPuQPDm/6+
+	MWS2mPnQTuEVO4QsDQRNw+CCgSVoDrk3ygjH2DdJJ9HUrM4/L9QNnsH3tiJZNDKmKPszwFsKJlo
+	g8KACttVzepPH54+pVcDL5uMPcxP2Oc+UT7m29sZRsyEAv4ReZR8Qjwr3nhkzwRsqL1vZ9YX+Vb
+	rRPF2Ve0JySSGS1ToOh8MRGotJtEd41veVzvSpc/ybX7vRMhuQZZ2o9QleRI8u/M2VAiBTvWzmS
+	xBmmpZHUj44zU09z35OeNrHOm/U35GLH7nBwO1tV2mjP1SjX/ekV7xnJsU16j29bNccNyDYsat2
+	oUeOTV6FovaEfyp9KUWNAPv4Sx5pMEA8yqN9TVnAl0tsPnzkv4f7skt3bVA52fQZz2RH6M6fgyl
+	kJHdzfq751pxHbeijAa9fL8sFPL1Oz5qorYXrcBeJZOt+kgNsh9p/h3+biVklhmdXoqhyM6i6cT
+	PWa2Jal1QLcNm6IB4YAk7O57fbRjw9FbqkkEzIgTM6rowWpOah2TWcHsuIi0w0qJOIqhAuS8zXS
+	ybV4AxNKpN+vrHT95cny4bfRHrL5TSodlQF72Pb9Ld7fh9jtwCcGXOA009EJyvl/78IKGqRIf3A
+	zlnU3aguRr8MXOaH3OwC4psDLPN04EX+gwRMTQQXuB0zIn0Po
+X-Received: by 2002:a05:6a00:4518:b0:89e:f2d2:1eab with SMTP id d2e1a72fcca58-8c87cf2a12amr30045138b3a.42.1796074309418;
+        Mon, 30 Nov 2026 13:31:49 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87420be40sm18201004b3a.57.2026.11.30.13.31.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 13:31:49 -0800 (PST)
+Message-ID: <ab85e3a6-712f-418b-b4e7-2d83dda1d61e@kernel.dk>
+Date: Mon, 30 Nov 2026 14:31:48 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,305 +92,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|PH7PR11MB7480:EE_
-X-MS-Office365-Filtering-Correlation-Id: b03e3e67-a864-4cb3-29e5-08df4f294eee
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|7416014|23010399003|3023799007|10067099003|261026140227099003|261028144727099003|261026121527099003|4143699003|11063799006|261009223027099003|261022105027099003|261021121427099003|261102123227099003|261022075727099003|56012099006|5023799004|6133799003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: y3u3jZOPIiDx1hont4n7i/9lPjm06XyL8LWANt5Q+dMsmeMvm2vMs38uJ+WTElUU+uw8NYld/6RHTgiIrz/+8qyCzTMS3WWWD8DAecnud8qDLwH9GALCti665Hzbt+xRhVG+vR1U0KoC2+upg1y2PxvfadTe3cNlTTxaIGONgDjtecAYellfyrW+sFoJ5pTcfnhmQDvyO/+xT3KCHG3oRD9jAR8dzMJjNnqVEx8jCXixclH26IOvVjmCyAxzXZlGd3xDJtDTxu8nEwyVJwm1+c7ETHyv1lN8yt0YdhdgYli6a6A9N6sYCwFBijBDz/ECDQsKgGvmlX3HMRKd7Sd5yVIJGRzb1PJDOCv7nnp5xY2PHGIMjkxlFW0QFjbdR99FAZ7asUACY/DP2puxNXYWD5NS28YqNeE4fRFzhbvbHG0cAL1wzT1fsVHz1MFD3W5Z7ZzZ3GCHRM4wrxseJwmjcdQy2ol7dDAPb+ZIDo7+EwduSNBpp/reJbu8npxo28AFuIlAAF6/IoUddwmbizxwcEa7NEuJtyTiuzjQ4TJ9jtkIWAnMCFlzTrCloeZzzmEymSyaFuOH4yOlaN9kHYQSdsg0jPjJQoRKtSaIbV40tKr9gqrPWchWZ2coV9zJWjH/osO21GCaQ7UQg/tyZmQH/5jicuPtlAxGHBdWbu6p1rs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(7416014)(23010399003)(3023799007)(10067099003)(261026140227099003)(261028144727099003)(261026121527099003)(4143699003)(11063799006)(261009223027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261022075727099003)(56012099006)(5023799004)(6133799003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?lAqgl6AfjmN5oAQPrrwGFioWNrwLaJB4uzuhVIapVWYTgRBUga54lvhtV3F2?=
- =?us-ascii?Q?L6rWVsWN+Gk/M3eloFlAnm+jWw1ozTrNX0IvLJ2Qg0FLGn/pwfMaAnVdkIuD?=
- =?us-ascii?Q?GWkpGv0/ZkwmlX1HMQFOad49dwZlTQQ1UwZqLeAyz3sCXPypYBaFAv5fOVSe?=
- =?us-ascii?Q?bVx2hdyvfg18bljHoDwT5BlMkfjOVxhj62hA0CTK4uyXBC5ZlbXd9pbbeQhM?=
- =?us-ascii?Q?uTfQby6sLW25ni6TviKA8R8Nm6DoaYYo0Eb7r5RDg1ju2nwPOcY7bjjmjwsK?=
- =?us-ascii?Q?mQVqapMHkbizj/tnyEB4+Ohs2FXhOChhIybg9M/ygFbZzwlR5XM7lbpWOdoE?=
- =?us-ascii?Q?33d630gCv+Pla4fyWc7jqLrYFlzQlelktkk/9LjolsKWfkqN6PTmDQFDEhOY?=
- =?us-ascii?Q?COIYXTz/l3fyE1x/e9rlUZjwDLcocNXxaIxdj27WkuLsT8Go1J174BmhWxiL?=
- =?us-ascii?Q?3a32ITKAGhnpiGwgg8BKbSZH/T8CwxIl+UN6g0my/DSrbBdIZLWmos6bWppX?=
- =?us-ascii?Q?nijtx1fyBWpif2twkVpGwllhSLMoEXaPK10G7UGGT7Vgg5jSfsVVAecuf0xQ?=
- =?us-ascii?Q?SoPuDNOGXWqjrFBrT7VBKJ8dTKSpJno1jqmLTH2Cgcau6XXKt92A0fmsbPj1?=
- =?us-ascii?Q?GAMSjAbOlHRhnG0mOCzy0gXF+U8sKQN3KApKmL9yzbJZWIDM1CYljyHqPsEO?=
- =?us-ascii?Q?6orr/HzLADyYYbSBryz/IGvLMVgCvNF/YkISAs/8lOJGoXBAul19XTZQF0JY?=
- =?us-ascii?Q?BswPMtT8+sbUx+lEn8pviMYAXTgWu2F4ABDFcZj166G0/r/EsRUTrDNSx0z4?=
- =?us-ascii?Q?TIfENEMBFa5fx1q0YQ4Umi8u/bReyX0DGuQDD3E7nKY9qm8+GrvnoeEfdy6Q?=
- =?us-ascii?Q?qc1bVgY4LDFInUk1DRKQpX6uCKXX0dt75z7vP99URYUok4tdu4fpW+ffueWs?=
- =?us-ascii?Q?rbGrCHqPfqwp6DtFuzUQVhwOgDNl/i9+PE818vds2QRG1hzVHcKw1Chrx0aK?=
- =?us-ascii?Q?1hE4qcDcEDVT7bwFpGMt90mAuJhNZkZv4xdhScz74AF1dQVE+KTY3KGLMU4F?=
- =?us-ascii?Q?QR4VeJ+X8HiMw8L2cxyU7JzlRNDZrhpQWEzns+Dm70AGtGC6Re44GY1U1JnS?=
- =?us-ascii?Q?+roHoBCIkZKnSEwi2zPKjl1rlYvDIQp7IoZU0xkf8ZC9E0n+W/YSYzXncO/e?=
- =?us-ascii?Q?DQrbSiS+09EXxlizsrFUCpLVnszK73NwWrWAPRaTx7j7REPV8NjwD4EzVaA1?=
- =?us-ascii?Q?p7IZzPT3dzoXxYCIlRAI842UBoxqgrpJus/jP9hMyH1e0+gA0BmLdOhTXiFD?=
- =?us-ascii?Q?mhfQyAQxufGL1/olnx0nvKiWMXpJcYVbD+zmTO5T29Q6D5srRqkG1ypztZtj?=
- =?us-ascii?Q?9dxWlwy8/KsYHUHxnwyEwkktHzK6ZoFiNq0gQbgJYXJuTdEGJ+DDXNxhW7aD?=
- =?us-ascii?Q?UFXQJlGeBuqUlepPW9xFSjFEtirY2iacIR3td82NggNwTgmergrv0COXXLQa?=
- =?us-ascii?Q?9iHWNyW8Rx0fRgkiMWUyeGfh1hNlT7ChYIBclGKhh6gVmn4pPclxKxgHblO/?=
- =?us-ascii?Q?QcAytBS5y6S80BI2gqReKXFSbsA9KdE36pDhfkH93NLdc0p3hcomDjA71qJ2?=
- =?us-ascii?Q?SZdICYFK5By8h2cirSHbpxvi0KuI98xIBWiSyeRV3fq61VSF11abXxqh0IKk?=
- =?us-ascii?Q?2a6swb4BJWOj8hajynyDinWHHALYlmo0vxc+JiJmPY9odV+QUydYXM86WapE?=
- =?us-ascii?Q?b+LzBJYPCcxAKPLKrTf0X4/vMQ/T4ZE=3D?=
-X-Exchange-RoutingPolicyChecked: G/PPRiOWfWL7M2Hm3AakYjFFcH1n9OqngIC9m6/0yBn4yYzvpyHcgyhZPmUINiq52+2IowEj3KveBbePFCYcUF+LRjcCakM86aRpcj7KQ+FxAAhnk9ootrQdrJusJ6bM9iuAsPID9MI0FB+cD2SmtW7iBfZ6o4P+dQBvqdTl+qhenvdSy2u9VU5jJRZe2U5bk2EeIplUnBGg6BNGL9kjxzTm4Nk5RX38bcL+w3qhVgcC91wc4nET9BdEXMnN5m8h5um2x5N2b8Bm9ao2ksO+QlwiLdIHBnVsqku9MX1Yy5TA5GwHHC43Sl7l30CQ+wvrMsrnuz/jQ2kWWsyYRSFpiw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b03e3e67-a864-4cb3-29e5-08df4f294eee
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 21:31:35.2331
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7PW2PM3pyT7q1WcDcuxyBhH3DOCFlLOuVAvQxviOhsXnuLUlfmo7MsHaYoxE+UdXPJHZe4joYaOtPONJYEFO8vwn3k1p8uhhcQ0ZLjPqfvs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7480
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing signoff in the block tree
+To: Mark Brown <broonie@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org,
+ Bart Van Assche <bvanassche@acm.org>
+References: <aw2P96WO6h2OxKj7@sirena.org.uk>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <aw2P96WO6h2OxKj7@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 05, 2026 at 08:02:35AM +0900, Anisa Su wrote:
-> From: Ira Weiny <iweiny@kernel.org>
+On 11/30/26 8:02 AM, Mark Brown wrote:
+> Commits
 > 
-> Replace the ack-all stub for Release Capacity chains with the real
-> teardown.
+>   a4e944437cc9c ("mtip32xx: abort commands in flight on surprise removal")
+>   6e6abd40417af ("mtip32xx: don't mark the disk dead in the irq handler")
 > 
-> Similar to add capacity events, Release Capacity records arrive as a
-> More-chain and are staged in mds->dc_chain until the chain closes;
-> a chain whose closing record never arrives is dropped by the 20s
-> watchdog without a response.
-> 
-> A tag group is one logical allocation, so a well-behaved fabric manager
-> is expected to release all members of a tag group together.  However,
-> CXL r4.0 Section 8.2.10.9.9.4 permits the host to issue an "unsolicited
-> release" of extents not corresponding to any event.  So as a generous
-> policy, the kernel releases all members of a tag group upon receiving a
-> Release Capacity record containing any member of the group.
-> 
-> Extents are matched to what the host owns by DPA range and tag.  An
-> extent not matching any host-owned extent is acknowledged for release
-> so the device knows the host is not using it.  An extent that overlaps
-> owned capacity without matching any host-owned extent by tag and DPA is
-> left out of the response so the device keeps the capacity for the host
-> and must retry.
+> are missing a Signed-off-by from their authors
 
-Should this also mention that an extent is left ouf of the response
-when the cache invalidation fails and if -EBUSY (dax_region's unbind
-already owns teardown).
+I've dropped them, Bart do you want to resend these properly?
 
-snip
-> diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-snip
+-- 
+Jens Axboe
 
-> +int cxl_resolve_extent(struct cxl_memdev_state *mds, struct cxl_extent *extent,
-> +		       struct cxl_region **cxlrp,
-> +		       struct cxl_dc_tag_group **groupp)
-> +{
-> +	u64 start_dpa = le64_to_cpu(extent->start_dpa);
-> +	struct cxl_memdev *cxlmd = mds->cxlds.cxlmd;
-> +	struct cxl_endpoint_decoder *cxled;
-> +	struct cxl_dax_region *cxlr_dax;
-> +	struct dc_extent *dc_extent;
-> +	struct cxl_region *cxlr;
-> +	struct range dpa_range;
-> +	unsigned long idx;
-> +	uuid_t tag;
-> +
-> +	*cxlrp = NULL;
-> +	*groupp = NULL;
-> +
-> +	dpa_range = (struct range) {
-> +		.start = start_dpa,
-> +		.end = start_dpa + le64_to_cpu(extent->length) - 1,
-> +	};
-
-
-Same as Sashiko here wrt a release record w length 0 or a wrapped end.
-
-
-> +
-> +	cxlr = cxl_dpa_to_region(cxlmd, start_dpa, &cxled);
-> +	if (!cxlr)
-> +		return -ENXIO;
-> +
-> +	cxlr_dax = cxlr->cxlr_dax;
-> +	if (!cxlr_dax)
-> +		return -ENXIO;
-
-
-Same as Sashiko and Richard here wrt releases acknowledged while the
-region is being torn down.
-
-
-> +
-> +	import_uuid(&tag, extent->uuid);
-> +
-> +	/* RCU keeps entries live during the walk; teardown happens later. */
-
-
-Is above comment accurate? The group is freed w kfree() so does RCU keep
-dc_extent->group live?  (I think) same as a Sashiko raised issue.
-
-
-> +	scoped_guard(rcu) {
-> +		xa_for_each(&cxlr_dax->dc_extents, idx, dc_extent) {
-> +			if (dc_extent->cxled != cxled)
-> +				continue;
-
-
-Can this lookup miss an extent whose tag group belongs to another
-region? W the 2-regino tag group raised in Patch 6, every member is
-stored in the first regions dc_extents.
-
-
-> +			if (!range_overlaps(&dc_extent->dpa_range, &dpa_range))
-> +				continue;
-> +			if (!range_contains(&dc_extent->dpa_range, &dpa_range))
-> +				return -EINVAL;
-> +			if (!uuid_equal(&dc_extent->group->uuid, &tag))
-> +				return -EINVAL;
-> +			*cxlrp = cxlr;
-> +			*groupp = dc_extent->group;
-> +			return 0;
-> +		}
-> +	}
-> +	return -ENXIO;
-> +}
-> +
-> +/**
-> + * cxl_release_tag_group() - tear a tag group down for a device release
-> + * @cxlr: region owning the group
-> + * @group: the group to release
-> + *
-> + * The caller acknowledges the group to the device as a whole; the group is
-> + * dropped without a Release DC of its own.
-> + *
-> + * Return: 0 when the group is gone, negative when the caller must leave it
-> + * intact and let the device retry.
-> + */
-> +int cxl_release_tag_group(struct cxl_region *cxlr,
-> +			  struct cxl_dc_tag_group *group)
-> +{
-> +	int rc;
-> +
-> +	/*
-> +	 * Invalidate CPU caches for the region before releasing the capacity
-> +	 * back to the device so it cannot reassign the range while stale
-> +	 * cached data lingers.  On failure do not release: leave the tag
-> +	 * group intact and let the device retry.
-> +	 */
-> +	rc = cxl_region_invalidate_memregion(cxlr);
-> +	if (rc)
-> +		return rc;
-
-
-On a host without cache invalidation support, like a guest without
-CONFIG_CXL_REGION_INVALIDATION_TEST, this always fails, so every
-device-initiated release is held forever and each Release Capacity chain
-WARNs. Teardown on the same host releases anyway, as raised on patch 6.
-
-What is the policy we want here?
-
-> +
-> +	/*
-> +	 * An unbinding dax region has already collected the group's devres
-> +	 * teardown; let that finish the release rather than race it.
-> +	 */
-> +	if (!rm_tag_group(group))
-> +		return -EBUSY;
-> +	return 0;
-> +}
-> +
->  /* The group's device may already be visible: readers walk the xarray under RCU */
->  static void cleanup_pending_dc_extent(struct dc_extent *dc_extent)
->  {
-> diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> index 0fa501f5800c..c3236fe9e7c5 100644
-> --- a/drivers/cxl/core/mbox.c
-> +++ b/drivers/cxl/core/mbox.c
-> @@ -1747,6 +1747,109 @@ static int cxl_add_pending(struct cxl_memdev_state *mds,
->  				    pending, total_accepted);
->  }
->  
-> +/*
-> + * Tear @group down and queue every member on @acks.  Members are queued
-> + * before rm_tag_group() frees them; on failure nothing is queued and the
-> + * group stays intact for the device to retry.  Returns the number queued.
-> + */
-> +static int cxl_release_group(struct cxl_region *cxlr,
-> +			     struct cxl_dc_tag_group *group,
-> +			     struct list_head *acks)
-
-
-Tidying up needed here. We've got several release group functions now
-that are not so crisp in what they actually do:
-
-memdev_release_group()   sends a Release DC for the group
-                         (maybe cxl_send_group_release())
-cxl_release_group()      tears the group down and queues its extents
-                         for the chain's Release DC
-                         (maybe cxl_queue_group_release())
-cxl_release_tag_group()  flushes caches, then tears the group down
-                         (maybe cxl_flush_rm_tag_group())
-rm_tag_group()           only tears the group down
-                         (maybe cxl_rm_tag_group())
-
-
-> +{
-> +	LIST_HEAD(members);
-> +	int cnt, rc;
-> +
-> +	cnt = stage_group_release(group, &members);
-> +	if (cnt < 0)
-> +		return cnt;
-> +
-> +	rc = cxl_release_tag_group(cxlr, group);
-> +	if (rc) {
-> +		drop_extent_group(&members);
-> +		return rc;
-> +	}
-> +
-> +	list_splice_tail(&members, acks);
-> +	return cnt;
-> +}
-> +
-> +/*
-> + * Flush a staged Release chain.
-> + *
-> + * A tag group is one logical allocation: naming any extent of a group
-> + * releases the whole group, and members the chain did not name go back as
-> + * an unsolicited release (CXL r4.0 9.13.3).  Each extent is decided on its
-> + * own, so a group that refuses teardown, or an extent that overlaps owned
-> + * capacity without naming an owned extent, is held for the device to retry
-> + * while the rest proceed.  Extents the host is not tracking at all (no
-> + * region, no dax region, or nothing owned in range) hold no capacity here
-> + * and are acknowledged as named.
-> + *
-> + * Everything released is acknowledged together in the Release DC response
-> + * once the chain is flushed (split across More-chained commands when the
-> + * list outgrows the mailbox payload), so a sharable tag is always returned
-> + * whole (CXL r4.0 8.2.10.9.9.4).
-> + */
-> +static int cxl_rm_pending(struct cxl_memdev_state *mds)
-> +{
-> +	struct list_head *pending = &mds->dc_chain.pending_extents;
-> +	struct device *dev = mds->cxlds.dev;
-> +	struct cxl_extent_list_node *pos, *tmp;
-> +	LIST_HEAD(acks);
-> +	int cnt = 0, rc;
-> +
-> +	/* cxl_resolve_extent() -> cxl_dpa_to_region() walks every decoder's dpa_res */
-> +	guard(rwsem_read)(&cxl_rwsem.region);
-> +	guard(rwsem_read)(&cxl_rwsem.dpa);
-> +
-> +	/* Untracked first, before a teardown below makes a sibling look untracked */
-> +	list_for_each_entry_safe(pos, tmp, pending, list) {
-> +		struct cxl_dc_tag_group *group;
-> +		struct cxl_region *cxlr;
-> +
-> +		if (cxl_resolve_extent(mds, pos->extent, &cxlr, &group) != -ENXIO)
-> +			continue;
-> +		list_move_tail(&pos->list, &acks);
-> +		cnt++;
-> +	}
-
-
-Should the owned groups get a Release DC of their own? That way a bad
-untracked entry can only cuase its own cmd to be rejected.
-
-snip to end
