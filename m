@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051587;
-	b=kxYCGT5zW6un5rJVDO/84aZb+RWdFwk5RaDKPbIJP/voqNHbTASzzfzqr2ZUibS78JCb
-	 NVqFrKJGrpv5JPHnnrP3qRQEGjC1Mr94fQfRE2XfOnMpXYG+v/9IDg7i1xAWGn7RGqm+s
-	 4HSpekANR0cFRysbFT5Ik9HOGsaOmGmg3og9lvquag65/hJn+0y39vqA/ndIaxyroQh5S
-	 olrceVq+6/ZhA8B+zY3R3vp6HuQSjACBlcyn8VDouNE3fcxmiQpLKLdEBjvpSVqBZXdCP
-	 Zotj3kR7xrpA/FCXUufvZbs13JZfd1tzoEv/dnxwXt5h4cDcjOAbKqu0E8DCqrth/xQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051587;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796051590;
+	b=wDNX1pAOZlcz8d3ROmA/vSRaJwEEqtCke/SVC4fN5zpB4I2jqa7IKDnc4srUslal61m5
+	 UQ+1xQhRlwIZmutjxPyRCED9S3CS0duftgs8A6OFNkEbxbg6urXToL9raXb+Qwjwl/9ol
+	 l5KbpY+uYPgJSwfBOJ03kYfl2BTVcluO/itZ5IyJmNyYQUptqQF64Yfn7S8vAcRT6jEFj
+	 WY7RCJXVBZxn3+uDw0Wn9TTNPrSsq5CinTun880P3CeMcz24KiLxKN7zWreLe+yBJsPEd
+	 8hsn2OMMiRBTxk44ibUB5Kq/IclgQJTPJldSz++xpSfzy++5EoNGOlvsWl3gGoJgT1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=55+oQhz4nCNrnLlABzf6T539hw+8Zcw007LXyCrPEao=;
-	b=IOetwP257QU4oJZRmx+r4cMGz45MkMX4TI2qGoyzqDN3Nj7zfN+prqboq0UWb3pNnrvJ
-	 ZHT+ni6+h2mWg9rgnJYL208XHR+KaY/bj7QpzD8q7Lp1Uk1x0XckjVOlwtAy+usaBHbHz
-	 63OLfFZVPJvYsgzn0B215gAMroq6z0qC/XkC99ork2Vhdq+GiJRFpd5u1flWHduoy8SSR
-	 0lTc829xXQbizOQFwsm0tx803h7uxu1J7VWRVCuIqU1xjkTJ7kP18nfBxH/WAB/wXT4yq
-	 foOddWmb9LwSEIPZOjf13fzADH7snDO6+FSBJ1whsqvUcCxPa3/pHn0qbw/Do4CBPlw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
+	b=3PFgbKC+sWwSoo4NHAN3fUJGzCbdY+1gUQww/mwrmdD0d0yWvjJ6d6b9NdKwAyErrdmv
+	 Ay/i0EgDSdREYJGe7yhFgEA+6NnXYukAtOYYfzJhiPT/rIwV4PfrfOZliZNVuI4UBj5YF
+	 Idvv9gWPm0JJenBVNoMatb6ltSbW6UdBFPZW4dQ9t0RjyQnKUvIyaqa8D88VutnlAg0pn
+	 tr7jtoXAVaCgOd2QWJWjAcTqrg6F7/yvJnq53bMxVaCYrwLLm4L2q1PDL67oRRfmMDdzw
+	 a4rv4Lzf2itaVAex8syfL3gO60Uen1gZpSXI3lTtZf0TSEjzrH8nNvuIJz8EvXOwD8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tpqe0Myn;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqo+uqKO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4AA606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A4AA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB97606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EB97606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tpqe0Myn
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1060586f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:13:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqo+uqKO
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71ac798b8bbso6314264eaf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:13:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796051589; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Cu7zRFNJzDhmgDZgwhnk8Ib/HIsVGFWSX4bY3Hns6etNfThBzx9K73i1JzVjzsXnYr
+         APrfv9i6SBedixTE89qqSQExX25RfSWtqXm+j36PlPc8cpV3RIVAEC7QmtKFjhzZYut8
+         dJsy1/jrBTdwBAbT6HHZeU0TN/D/u3pv3x7F/BEaxjFC2mZVwynoeTr723pPoRPR7hrZ
+         ff8IUuDElJosdSgtosdaQ0OkmHTwTrNILZR+gtNfVabeGirSSzsiNF+6s7+yp+DoaFPH
+         O3G5hkS4zfJJN3I8CN6yoQbkjxctBkQyKoacLakPy6x0y6J45pXEj2k5ZTe/lVQ4qZIS
+         3f/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
+        fh=KOZmM8H9gmJs5cRPzxuk2NIqKXfqfQ0w+JnG+bHDSKo=;
+        b=AIlZeWoV3YVfT9Gv0kR99TYzTBsQBETik4U6n5EbhH7mkkacfXbmpBc3Fo0c8E9aqe
+         1NJnsYx0WpNlHlgRHRTvR6R/JF7whL/NciZ4eY64aT2GHqu66vyLyUS/VvEZmFV3+EAY
+         RhwGa1ai5FOocC3DlYS2zy5DcbXDaofxt53Nc7zFGlGxiepCX+Ois+bGXILHCuieyRiL
+         GxiDnMgXF8uwrwjAvJzWr/1SeuTc/Sk4Yzfuu3biEpuHg7JYxwZp2Wm3rfvXWW4YxJN2
+         Wq5BrZpJhR9dkz8tGzhloEeVRjlrST5tYLT3cKgrCIxvI7nIfWY+dQ7lUMHy7YOUbDjX
+         5z4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796051585; x=1796656385; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=55+oQhz4nCNrnLlABzf6T539hw+8Zcw007LXyCrPEao=;
-        b=tpqe0MynJ0PclqscD3oHZE7sQKm6cRQ1OK3FNdfoB5dwsIqNQec14mcq8CTd624drW
-         Ab/FlurkOt1xFCzmgJSAF03lMv19homHwy7nhYFEkW1y0coX2z39iAKZmheBPW1QfNsk
-         ktQ4cQhIZ9nvAZAhCSVyO3j3kk6MIwvphbPvzPzGbGpvZxGoLA/qkHPimbrgrjWCTVeI
-         /xJqKd2gsd70GbENPfic+qYRe9OXKbGco40/0nUk0ajc769kZKGA75EA8AnUCWwJ1tZX
-         6Y+d2QkN8Qolj1p6MtoUNeo8c+nfbJcR7jvXqQ7UIpUqDwwikuLgpb57HD9Gho6xdA3Z
-         3LvQ==
+        d=gmail.com; s=20260707; t=1796051589; x=1796656389; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
+        b=Lqo+uqKOs/MUQV1hC+a38JG1qcUKML98A3a4TXbeh2lYDKYeOe1uz5HQI3gKrfZt/0
+         G0DLGWWzhovpKdMJWLDPLTQ+DtY2sASMu+LZ8kvSGj9Uw0+7zJIGXrFb6FjcACIMfCAT
+         8UBMcxv2Y7+gLVPPfDZlF7GGSAcSYX8nd4hbhFL6uf5ELqt0e9DWLC4pEfNdWhiehcQI
+         sXxJWquf7wlCJW8PbhN3NrXFrmECXb/+IEnKi4AtirZgLYEGiL7Hmg8Sfd5FYgBI4lif
+         O7gTcaHjc90ebynKRvtU/zPKDTACW/+pV7cUsXXKh34uTJbg6NhGvRoynMhDyp5i1C4a
+         7Y7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051585; x=1796656385;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=55+oQhz4nCNrnLlABzf6T539hw+8Zcw007LXyCrPEao=;
-        b=Vsi+poH499MPnNtuNAw3j2ADolggE4UjQ/jfJGqwn7opgeHLgURGcty/PAM3mndJ24
-         jBgUVFJ6KZLSz2BurBENE3JjLS9ng7bJ//YXU6NCvYq9OpjxMKCBbrie/WYZmQHWcEH4
-         WoAii3C7vyRueDwrz6vZ9rCNqpM/NhWixXH2tvJTm00cpCRTFNvzeAahwbct9X9tohTg
-         e+PAo0OqGnbj4spbD1zcwSrS/+ReyzjB4JiyGS+yUhDisp4wf2QKovuFL5qwyvwZ9OG+
-         h/5nJY8fbAWskZUAZg1zZRqEjJTtnVo7vX8qJfsEi+iZbMAz42pYdqzsnFEOD4yvKwUE
-         YI+w==
-X-Forwarded-Encrypted: i=1; AL+hErGuGWb/lcOXd7BKUTek0z+b1pQVUSyJ3EFIwRh7QqRfLTp33zmRs1rgzMniKuJO29Urd0amc8uCr0tbjsI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8xdaxQ0dcQ5psLEFGshvlHM9ny3/HGXRbkr2f7WzWNsbw81Ao
-	jjPef88iw+iXK+1DWe4OQ8tejR42yzqo5p6aoOghFXLgTXldJZTytTKB
-X-Gm-Gg: AZFdTZex36Cc3LbGCZx+m8axaFXHnTWCofcf6T7KRA4e3lHtysdbDTBIDDC/fPp+a5c
-	lVI9hinVFPnbQWEP1OjwZTwRckNl8CAnMah6EAh5np9jmgxOfOpkZROC93Vhqmtmrxtw+whIkwn
-	YNGz2/TaK/CF8dPvVBSrxBEowiW+MW+RPxfoK7dDfQ2Q7t4wGES3SHz8sueXf/6SU5e3JN0gb4O
-	OJLHNQy7C/mda9cJ/Q+CV04DA3bnUPxnhk9FGpuQ4A2rZ+byVRX4RRZ/Xfy4alM211vYTxzRKoS
-	K6Thb6YvGB2iEJMl5tG1FhZdPRm3v0O9et/mzQGIX1KVkzLwvp27h6wNAib1EW76wSxWHcc0fcm
-	ooZbKQQMh3HV1gnMEjadR132u00qFguzkmXU7cG9NKAh+MlZxNJlQQd+N+qubNLfIpB7jRftrhY
-	ZlLRei6m3DMNb0EcDOqPo1XmZbtYRpBa3k6jY3SNcaEmSphW3FMt8nDI9DKKXg4HOpdPxfoMdfD
-	Myw/oD9dRPlzJttpYsFDJ9lnuUt7a8xDmPJscPbGzHO29qYydyijnjXSTuCLJJ54+qWEk/VqETm
-	C5k8Y1ZB+TsK3mQl/EzTuy7KJyf5
-X-Received: by 2002:a5d:5e01:0:b0:492:2b36:a149 with SMTP id ffacd0b85a97d-4aa59ffe3c1mr78138341f8f.25.1796051585297;
-        Mon, 30 Nov 2026 07:13:05 -0800 (PST)
-Received: from runham-think ([141.5.46.228])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm67399534f8f.8.2026.11.30.07.13.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:13:04 -0800 (PST)
-From: MahnurA <s.mahnur.a@gmail.com>
-To: bpf@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Syeda Mahnur Asif <s.mahnur.a@gmail.com>
-Subject: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on sk_common_release
-Date: Mon, 30 Nov 2026 16:12:12 +0100
-Message-ID: <20261130151212.504961-1-s.mahnur.a@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796051589; x=1796656389;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LJ38aXV8b7/Lf681UmQTgZffh+9cBfI+OQxt7GRuMMI=;
+        b=h/Gdo2oIgQwPEJEHClgk+h1WeOZXSmwYZqlJqvMmTEsetWWAfhrrtekKBgUJrYeOaE
+         TCRR29zENWT7zsQ4ct3/sKs6Tx5jd/XLqg1UC7Y3kU95bLPPUZTYUlO4pkMQeOrGI35R
+         dlhT2ZyCLsObt0gQdlxkwNVy9dQ5ieN7KGl+TB3WSvKKEp4fdR2sh5FYyWmyQ/EeqxbV
+         Bx2iIoWov872kGjCC4tH5tmHpsSa43V11fCgUgjsYd05ZaeIT94wQvbE9oGdBhZEMVeU
+         jxMWy3zvGWQGPNmNsIvGY0ehevNGP9exlNr3GSwdont5CD/gTErEavFWCnE0D73mQduN
+         mL0w==
+X-Forwarded-Encrypted: i=1; AL+hErFfzRXnxbNMxRwMIiYlLAa5M5nRAW43erTgi8R5ezZnuuU97Zv4O0MKyoFGBdwWVrnLBH7plzYfpTX3cG0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95jKT7qtZUzEK5iWpUfsUNtV36XnFOrpJk4xUxyuA0mF10dLC3
+	QEfcgUfjqgvEzzoegniEecwU3PVoSPNoK4YYXyN4myJGux05DNtIcuIgTepWgUXyyushCLcb6m1
+	gOv+5uBviKwoA1Ffz0oVmhGBmDb047yE=
+X-Gm-Gg: AZFdTZdZ657ZE9zrEMMwwhuZzCa13Dr5gqjDHIH/UuGacYIqn6jJHxkUW6WgTUg8+pq
+	cQ50NmCOGLbJyq9mFArokbQNUhpcN1P3MmXsiD0RluOPRageyNqNwf8Ne7miGywMpvKipnOQU+J
+	kglgjlMT/T0FeGaNt/dclxA5x76tNlIPMURmiAooaNgMY/bCZGrCTu1p7qJO7i2ANvXUJvbDNTP
+	OMk0MwUqg9xgn8goZaoC30o2re9KYwVgmy1liVkaVmNdmPSDMaYDZqeb+r1lpnTxQjSd8LMsYwt
+	y9LS5j5X1SWUmflfLTVIpXYu8mt0dtwgwZfoAdqvsHL0aTDLl4+wEhzg/VLUMktrcD/kQ/pagGD
+	hLoZi8H5IxDbwNEWI8y7jmYXoqkc4VgrXIjc8w7dmvyjseBCcIRs/lV450XAZS/upU++ePDVzQ1
+	SQYxcVOs0n/dQiZ280CmRG/h+amhs9AnA=
+X-Received: by 2002:a05:6820:828:b0:716:e9e0:5440 with SMTP id
+ 006d021491bc7-71b865f73c2mr13943870eaf.63.1796051587260; Mon, 30 Nov 2026
+ 07:13:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,119 +105,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261123142203.3860616-1-hjf3108@gmail.com> <20261123142203.3860616-3-hjf3108@gmail.com>
+ <CAD++jLmHRkL7Zmw7VrV-UFo14nwgMTLB3UVA15vn9JWsvrXQfw@mail.gmail.com>
+ <CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com> <CAHi4H7H+=WiAXhDQPRP9epDtzOWFZ+UcMLPVO9L=9E6F6bpNWg@mail.gmail.com>
+In-Reply-To: <CAHi4H7H+=WiAXhDQPRP9epDtzOWFZ+UcMLPVO9L=9E6F6bpNWg@mail.gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Mon, 30 Nov 2026 23:12:29 +0800
+X-Gm-Features: Aa3M54pvNCjgTofCJOjc_lGjhiDexG9GHhuDdRG6Rnqk6E4ynn8Un0o1zT2HxKc
+Message-ID: <CABOQOSVJjKyQWWFEhNrL+pmPbHknSb88DCoeWBSXrOG7u1fOzA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ARM: bcm: support more than two CPUs on BCMBCA
+To: William Zhang <william.zhang@broadcom.com>
+Cc: Linus Walleij <linusw@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	Russell King <linux@armlinux.org.uk>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Syeda Mahnur Asif <s.mahnur.a@gmail.com>
+Hi William,
 
-Hi,
+On Fri, 27 Nov 2026 at 10:49, William Zhang <william.zhang@broadcom.com> wr=
+ote:
+>
+> Hi Jie,
+>
+> On Wed, Nov 25, 2026 at 7:06=E2=80=AFPM Jie Feng <hjf3108@gmail.com> wrot=
+e:
+> >
+> > Hi Linus,
+> >
+> > On Thu, 26 Nov 2026 at 05:01, Linus Walleij <linusw@kernel.org> wrote:
+> > >
+> > > Hi Ho Jie,
+> > >
+> > > thanks for your patch! It's nice to see others building on this
+> > > idea, for a while I thought I was the only person in the world
+> > > who care about BCMBCA upstream.
+> > I'm also trying to boot OpenWrt on a BCMBCA router and already got
+> > many things working. Going to send the dts upstream soon.
+> >
+> > > On Mon, Nov 23, 2026 at 3:22=E2=80=AFPM Ho Jie Feng <hjf3108@gmail.co=
+m> wrote:
+> > >
+> > > > +++ b/arch/arm/mach-bcm/bcmbca_headsmp.S
+> > >
+> > > > +#include <linux/linkage.h>
+> > > > +#include <asm/assembler.h>
+> > > > +
+> > > > +       .arm
+> > > > +ENTRY(bcmbca_secondary_startup)
+> > > > + ARM_BE8(setend        be)
+> > >
+> > > Are you aware about any people booting these platforms
+> > > in big endian? I don't think that works, just skip this.
+> > >
+> > > > + THUMB(        badr    r9, 1f          )
+> > > > + THUMB(        bx      r9              )
+> > > > + THUMB(        .thumb                  )
+> > > > + THUMB(1:                      )
+> > >
+> > > This code is for the CPU to switch from thumb mode to
+> > > ARM mode if it was booting in thumb mode. Does this
+> > > actually happen in practice? Else you can skip this too.
+> > > It just looks overly cautious.
+> > I am not very familiar with how bcmbca is used. Since these kernels
+> > can be booted by CFE and I do not know what kinds of CFEs or
+> > bootloaders are there, I left that in.
+> Neither CFE nor u-boot bootloader on these chips use thumb mode.
+W
+> >
+> > > Also the ordinary secondary_startup_arm does the same things already!
+> > >
+> > > > +       mrc     p15, 0, r0, c0, c0, 5
+> > > > +       bic     r0, #0xff000000
+> > > > +       adr_l   r6, bcmbca_cpu_release
+> > > > +pen:   ldr     r7, [r6]
+> > > > +       cmp     r7, r0
+> > > > +       bne     pen
+> > > > +
+> > > > +       b       secondary_startup
+> > >
+> > > And why are you first spinning on the GPIO address
+> > > and then spinning again in this "pen" (as a place for
+> > > livestock, such as CPUs ;) it was added to mach-versatile
+> > > to work around a CPU bug in early silicon.
+> > >
+> > > As Russell King writes in 2018:
+> > > https://lore.kernel.org/linux-arm-kernel/20181213175952.GC26090@n2100=
+.armlinux.org.uk/
+> > >
+> > > > The "pen_release" thing was created for ARM Ltd development platfor=
+ms
+> > > > where there was no way to individually control secondary CPUs leavi=
+ng
+> > > > the boot loader - they all jumped to whatever physical code address
+> > > > was supplied at the same time.  This made it necessary for _these_
+> > > > platforms to have a "holding pen" for the CPUs while the kernel
+> > > > initialised.
+> > >
+> BCMBCA SoC is not subject to this silicon bug.
+>
+> > > The "pen" is only needed if all CPUs jump to that address at the same
+> > > time. I don't think the BCMBCA platforms do that because you send
+> > > one IPI to each CPU?
+> > I can experiment with that.
+> >
+> > > So I would skip this assembly completely...
+> > > I don't understand why you're doing this other
+> > > than copy/paste?
+> > >
+> > This is obtained from the vendor source code where there is also a hold=
+ing pen:
+> > https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/s=
+rc-rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/platsmp.c
+> > https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/s=
+rc-rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/plat-ca9mp-hea=
+dsmp.S
+> >
+> >
+> > > > @@ -58,17 +76,27 @@ static int bcmbca_boot_secondary(unsigned int c=
+pu, struct task_struct *idle)
+> > > >         /*
+> > > >          * The CFE stub reads GPIO GeneralPurpose after an interrup=
+t and
+> > > >          * branches to it in ARM state. Clear any Thumb function po=
+inter
+> > > > -        * tag and complete the MMIO write before sending the wakeu=
+p IPI.
+> > > > +        * tag and complete the MMIO write before opening the pen a=
+nd
+> > > > +        * sending the wakeup IPI.
+> > > >          */
+> > > > -       writel(__pa_symbol(secondary_startup_arm) & ~1, mailbox);
+> > > > +       writel(__pa_symbol(bcmbca_secondary_startup) & ~1, mailbox)=
+;
+> > > >         dsb(sy);
+> > > > -       arch_send_wakeup_ipi_mask(cpumask_of(cpu));
+> > >
+> > > Have you actually tested *not* changing this code and see if
+> > > all CPUs just come up? It should just send each CPU in order to
+> > > secondary_startup_arm like we want?
+> > I traced the code to drivers/irqchip/irq-gic.c, since
+> > arch_send_wakeup_ipi_mask will eventually end up there.
+> >
+> > - Line 1248-1253 every gic_cpu_map[] entry is set to 0xff
+> > https://elixir.bootlin.com/linux/v7.4-rc1/source/drivers/irqchip/irq-gi=
+c.c#L1253
+> > - Line 836, 845 the driver ORs the map, so IPI get sent to all secondar=
+y CPUs
+> > https://elixir.bootlin.com/linux/v7.4-rc1/source/drivers/irqchip/irq-gi=
+c.c#L836
+> >
+> > Since this platform is booted by the CFE and not using PSCI, I decided
+> > to use the vendor source code since it looks like the safest option.
+> >
+> The Asus-Merlin code you referenced is not too old and it supports
+> PSCI by default with u-boot instead of CFE. See psci node in this dts:
+> https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/src=
+-rt-5.04axhnd.675x/kernel/dts/ip/bcm_cortexA7_quad.dtsi
+>
+> If  Asus-Merlin still uses CFE, it is fine but the
+> plat-ca9mp-headsmp.S code for non-PSCI CFE boot is bit out of date,
+> although it still works. However, we don't use it in our production
+> which uses PSCI.
+> It should be replaced by kernel existing secondary_startup_arm
+> function as Linus suggested and should work. And you correctly pointed
+> out that it also covers the l1 cache invalid.
+The router I have uses CFE as the bootloader and there is no PSCI in
+there. The CFE wakes all of the secondary CPUs and parks them, and
+sending an IPI will get them out of it. Calling
+arch_send_wakeup_ipi_mask will wake up all the secondary CPUs, due to
+the cpu map being 0xff.
+Sending individual IPIs does work, but requires bypassing irq-gic and
+probing registers directly. I didn't think that would be accepted
+upstream.
+Vendor source includes source code to power up CPUs from reset in the
+bootloader, but those registers are not accessible, probably only
+available to the CFE before it drops down to the non secure level.
+I am not sure how to solve this without a holding pen.
 
-While running an fexit BPF program on sk_common_release() that calls
-bpf_skc_to_tcp_sock(), my fuzzer hit a KASAN slab-use-after-free during network
-namespace teardown.
-
-Reproduced on Kernel: Kernel: 7.4.0-rc4 
-(built from the mainline v7.4-rc4 tarball)
-
-sk_common_release() drops the last reference to sk and frees it. The fexit
-program then runs on the freed pointer and bpf_skc_to_* helpers read
-sk->sk_state, tripping KASAN. The IGMP control socket created in
-igmp_net_init() has no other holders, so the free happens inside the traced
-function and netns teardown reproduces it reliably.
-
-Reproducer: 
-
-BPF program: Any bpf_skc_to_* helper taking the sk from the context as the argument
-
-Trigger: C program (any short-lived network namespace should trigger it)
-
-#define _GNU_SOURCE
-#include <sched.h>
-#include <unistd.h>
-
-int main(void)
-{
-    unshare(CLONE_NEWNET);
-    return 0;               
-}
-
-KASAN splat below. I can test patches. 
-
-
-[ 1983.388616] BUG: KASAN: slab-use-after-free in bpf_skc_to_tcp_sock (./include/net/sock.h:2295 net/core/filter.c:12345 net/core/filter.c:12343)
-[ 1983.388631] Read of size 1 at addr ffff888102f48912 by task kworker/u4:0/13
-[ 1983.388637]
-[ 1983.388643] CPU: 0 UID: 0 PID: 13 Comm: kworker/u4:0 Not tainted 7.4.0-rc4 #2 PREEMPT(full)
-[ 1983.388652] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[ 1983.388658] Workqueue: netns cleanup_net
-[ 1983.388671] Call Trace:
-[ 1983.388673]  <TASK>
-[ 1983.388678]  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-[ 1983.388687]  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
-[ 1983.388714]  kasan_report (mm/kasan/report.c:595)
-[ 1983.388766]  bpf_skc_to_tcp_sock (./include/net/sock.h:2295 net/core/filter.c:12345 net/core/filter.c:12343)
-[ 1983.388773]  bpf_prog_76aaea67dcf4f15b_bpf_prog4321+0x3b/0x3f
-[ 1983.388786]  bpf_trampoline_6442594000+0x64/0xd3
-[ 1983.388792]  ? ip_mc_drop_socket (net/ipv4/igmp.c:2898)
-[ 1983.388803]  udp_lib_close (./include/net/udp.h:322)
-[ 1983.388814]  inet_release (net/ipv4/af_inet.c:443)
-[ 1983.388824]  sock_release (net/socket.c:735 net/socket.c:763)
-[ 1983.388843]  igmp_net_exit (./include/net/inet_common.h:72 net/ipv4/igmp.c:3245)
-[ 1983.388851]  ops_undo_list (net/core/net_namespace.c:200 net/core/net_namespace.c:253)
-[ 1983.388885]  cleanup_net (net/core/net_namespace.c:713)
-[ 1983.388916]  process_one_work (kernel/workqueue.c:3495)
-[ 1983.388955]  worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
-[ 1983.388973]  kthread (kernel/kthread.c:436)
-[ 1983.388992]  ret_from_fork (arch/x86/kernel/process.c:158)
-[ 1983.389024]  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
-[ 1983.389042]  </TASK>
-[ 1983.389045]
-[ 1983.389048] Allocated by task 88:
-[ 1983.389052]  kasan_save_stack (mm/kasan/common.c:57)
-[ 1983.389062]  kasan_save_track (mm/kasan/common.c:79)
-[ 1983.389069]  kasan_save_alloc_info (mm/kasan/generic.c:585)
-[ 1983.389076]  __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
-[ 1983.389084]  kmem_cache_alloc_noprof (./include/linux/kasan.h:257 mm/slub.c:4720 mm/slub.c:5033 mm/slub.c:5047)
-[ 1983.389092]  sk_prot_alloc (net/core/sock.c:2275 (discriminator 2))
-[ 1983.389101]  sk_alloc (net/core/sock.c:2337)
-[ 1983.389107]  inet_create (net/ipv4/af_inet.c:334 net/ipv4/af_inet.c:260)
-[ 1983.389113]  __sock_create (net/socket.c:1679)
-[ 1983.389120]  sock_create_kern (net/socket.c:1755)
-[ 1983.389128]  inet_ctl_sock_create (net/ipv4/af_inet.c:1642)
-[ 1983.389135]  igmp_net_init (net/ipv4/igmp.c:3223)
-[ 1983.389143]  ops_init (net/core/net_namespace.c:137)
-[ 1983.389149]  setup_net (net/core/net_namespace.c:448)
-[ 1983.389164]  copy_net_ns (net/core/net_namespace.c:589)
-[ 1983.389171]  create_new_namespaces (kernel/nsproxy.c:132)
-[ 1983.389182]  unshare_nsproxy_namespaces (kernel/nsproxy.c:234 (discriminator 4))
-[ 1983.389190]  ksys_unshare (kernel/fork.c:3306)
-[ 1983.389190]  __x64_sys_unshare (kernel/fork.c:3372 kernel/fork.c:3370 kernel/fork.c:3370)
-[ 1983.389190]  x64_sys_call (./arch/x86/include/generated/asm/syscalls_64.h:273)
-[ 1983.389190]  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-[ 1983.389190]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-[ 1983.389190]
-[ 1983.389190] The buggy address belongs to the object at ffff888102f48900
-[ 1983.389190]  which belongs to the cache UDP of size 1984
-[ 1983.389190] The buggy address is located 18 bytes inside of
-[ 1983.389190]  freed 1984-byte region [ffff888102f48900, ffff888102f490c0)
-[ 1983.389190]
-[ 1983.389190] The buggy address belongs to the physical page:
-[ 1983.389190] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff888102f491c0 pfn:0x102f48
-[ 1983.389190] head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-[ 1983.389190] flags: 0x200000000000240(workingset|head|node=0|zone=2)
-[ 1983.389190] page_type: f5(slab)
-[ 1983.389190] raw: 0200000000000240 ffff888102d29040 ffff888102d28308 ffff888102d28308
-[ 1983.389190] raw: ffff888102f491c0 00000002000e0002 00000000f5000000 0000000000000000
-[ 1983.389190] head: 0200000000000240 ffff888102d29040 ffff888102d28308 ffff888102d28308
-[ 1983.389190] head: ffff888102f491c0 00000002000e0002 00000000f5000000 0000000000000000
-[ 1983.389190] head: 0200000000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-[ 1983.389190] head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
-[ 1983.389190] page dumped because: kasan: bad access detected
-[ 1983.389190]
-[ 1983.389190] Memory state around the buggy address:
-[ 1983.389190]  ffff888102f48800: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-[ 1983.389190]  ffff888102f48880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-[ 1983.389190] >ffff888102f48900: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-[ 1983.389190]                          ^
-[ 1983.389190]  ffff888102f48980: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-[ 1983.389190]  ffff888102f48a00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-[ 1983.389190] ==================================================================
+Best regards,
+Jie Feng
