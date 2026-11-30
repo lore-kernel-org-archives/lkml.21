@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796049053;
-	b=baQBF4Rt3OAGL5j8OPL94mq3R4uCrv7U1Y+eGKq4jKHR33gn6M/CJr/MZH4TjDmVU6VI
-	 m/xqzhNu0JgKSP7SZG4X7ymL4ISO4VaK0Oy8XneqHHvZdKQa7/jF0l84uOFe0eVFD870k
-	 js3iL52CDfBI+9G9S766WRDozP+kdYiiyWLEi92HiLX4fZ99iAVFVr+0kIVL2zP5q8jX6
-	 qsljFaY0DORf8z7xVxNLAqylwU6fSj716uKqbTteb6JIctA7ci0U+NjlhojL1I6lFe2u0
-	 5L7NQRtBtMcP1AJWAwk//y+QX2fF8mywXZSaetA2CN7ATUsLccyo4kFKCgWl1mJqdSw==
+	b=qcLWs2nyWTVHlW9bWdx6U5jPRLFy68nZNVcYNVfTKkkJT4ZgOaR1j4Up5pM4TAxDc4NC
+	 FL0uggbGt8oUIW9XUHGEI4JfjzHE1kKMNNbkoqVgL99iZWZU4Zwubw5LMgh4q/YDz6Pot
+	 Z8OsNbODI86aULP3IK2AGJKGoNy3E+ECk3owMoBISqvRfiPm7DBuyWGldwgklannCGwYs
+	 q4ELUAcJHgXVByNRVvN2/5/m/4PSY0Rd2ciYI7mrH0lteZN1cwP/TUj9UNNsyki1fY9pN
+	 QMIzZ5X31TsvbtEENEvbHdJ+RIY327HtF57nkDlLK/Sura1EP5uk8PXdYTp16b2IQ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796049053;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=j4KtcFFF9lipBhCOlSShMmRDg7t0dRGupsFQO9BNS6Q=;
-	b=gyzGrifHUBFGEq7NCG5Q0z1ZGDDo5PbTdVl4w8phPeP3PyhV5q4k4BMlP+czeLKHk0F3
-	 RcQEsnxNlIDyKq1vD9ZsyIdIwIjKN6BAgWEHEUH6RajG5zTZmo17jHoQkQpewIUcOfqdO
-	 ewSP1IfDpUBIR7vETn2nFWq1+gzQs+Q8mXQirR33QEaj0lj1cIPi8sOtVyL1ubAle/mQ+
-	 zu6M9pGaZ2NQG+hPJV3z8j6P9i4HcZf/XOk6k4XWalVkC7h/QDiHBgJij3+GD8S1voagF
-	 e0oiIXFMrdH4ohBJG5z2zMLFC5F1foVFd0J8AaX5TtBhtDquEUGFMoHRq9Co3triQTA==
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=jMCVu4DU6cKVA3+HhdpOlk/bG3HkufIEPptSCT8Fetg=;
+	b=H6cZSEt6Q02bq6DICeLLKAzUkYGk2+2G5tngcE7AJu7h71AMw1h1pyJBNcUcwmROpi57
+	 QEsMMY6RHHMn7B+3zT8EgEiTCJCxc4iqySbHPUBhmypPfu2+pBXgFWRssWSMny7vMuh5c
+	 ctYz5emb55ad+xOAEfs5l1vuUsvH3j/8ow69vF0TgEDbU9wMi5zPLrn80lfEZeHf8cYaK
+	 eI6WpeXhszEg/XY3UKa/5E+DCIp2i2PrTG3lDphidcgPpd/kWuvVLPMM25FvyQiEkYPZq
+	 z8JXMJLoWhnLTOy58mVT0j7yprWkf/SSBwWL27LQ0u7OsnM+jzMF40MI9GSv92/UgxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Eg9Gb6X9;
-	arc=none smtp.remote-ip=95.215.58.217
-Received: from mta1.migadu.com (out-217.mta1.migadu.com [95.215.58.217])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en7ax5gl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E83606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:30:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E83606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2487A606A325;
+	Mon, 30 Nov 2026 14:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Eg9Gb6X9
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MShWi3c5L/mmbsoFJlWmk9xfj3h1/tY+FJngTDk1C94=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796049050; v=1; x=1796653850;
- b=Eg9Gb6X9VVCb0H+Rwx1e78DACGHFGvTTdCuTQoT8sfhNg5BNieGxEQf9/UbQvq9KQp0kXNut
- l/T6rb4viYx8xq/NDled6MXcbaW/+5GWrxEm0pP2yjP3OJMSYYX97CE7ZFVWWklLR8+dVAZSJqH
- BOtiYLvGigoDFnQdomUDRUf4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 34d36efa2aae0cc1;
-	Mon, 30 Nov 2026 14:30:43 +0000
-X-Mizu-Trace-ID: 34d36efa2aae0cc1
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fdf0167e-4068-49c4-afbf-2130267ec61d@linux.dev>
-Date: Mon, 30 Nov 2026 11:18:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en7ax5gl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869461F00896;
+	Mon, 30 Nov 2026 14:30:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796049052;
+	bh=jMCVu4DU6cKVA3+HhdpOlk/bG3HkufIEPptSCT8Fetg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=en7ax5glWSUnmuyJ7N2HA5tgnKNRDkgbVPRvfM0AiahS7SwMucuMc+oY4kLVgf8OB
+	 KSqLxGbI3jnlVko5bnnkr04/Kj2NDKT85FChZFxqca6yt0e+H2M4rL0KlR0xU0BTCM
+	 eV1N6g2Vj2JIZkhmc3wL45pdMvzCMKf66Xg/ChOC4ZJrNriPHwV0VzRmiSsOgtfx9j
+	 ubJ3kDrmriEYDmXZ6MDefo8F2yggsVL3rteF4hwd/PZmTJbZJGU1XwDhTT8lSOpIfO
+	 WLvzYcErWqxVnJEjiaZCq3gAhU8X3DFdN1c26uOfp2o4/WxQcGI95/z/uN/QP8ngSp
+	 hFT7J16DVDVrA==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Cong Nguyen <congnt264@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261128164039.1831620-1-congnt264@gmail.com>
+References: <20261128164039.1831620-1-congnt264@gmail.com>
+Subject: Re: [PATCH] regulator: qcom-labibb: use the platform device in
+ dev_err_probe()
+Message-Id: <179604303634.253439.6911609186261922134.b4-ty@b4>
+Date: Mon, 30 Nov 2026 12:50:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,122 +58,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: fail slave probe if IRQ cleanup cannot be
- registered
-To: Jiawen Liu <1298662399@qq.com>, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>, Jizhou Tong <fqwqf@fqwqf.xyz>,
- Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <tencent_768BC420EF74999D8200877ECD2A1BEB0B09@qq.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <tencent_768BC420EF74999D8200877ECD2A1BEB0B09@qq.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1157; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=JZsP5eyrihyYrO+rL23vOnocfirDnzV2+su4LgmCkcM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5O2YqTvo2W/GU8KGA/tyrgrMW8bBwazYdaQvanDQ5q
+ +3bwkelHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIzFqGf0Y1jx3W/YwJCU3u
+ bDvgpzz7+TdtPoZkK+fbb7TOSt2W3crwh/O56zQd/YPP34c5bMi1DWHpPlm+dtXmhW9/feeNTph
+ 1nR8A
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 11/29/26 13:48, Jiawen Liu wrote:
-> sdw_irq_create_mapping() publishes the new virtual IRQ in slave->irq
-> before registering its devres cleanup action. If action registration
-> fails, the reset helper disposes the mapping but the cached IRQ remains
-> nonzero, so the peripheral driver probe receives an invalid IRQ number.
-> 
-> Keep the mapping local until cleanup registration succeeds, clear the
-> cached IRQ when the mapping is disposed, and return registration failures
-> to the bus probe path before invoking the peripheral driver.
-> 
-> Fixes: a5fef9baa87f ("soundwire: bus: Move irq mapping cleanup into devres")
-> Signed-off-by: Jiawen Liu <1298662399@qq.com>
+On Sat, 28 Nov 2026 23:40:39 +0700, Cong Nguyen wrote:
+> regulator: qcom-labibb: use the platform device in dev_err_probe()
 
-The changes look ok to me, so here's a
+Applied to
 
-Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-The only problem is that there was already a similar submission in "[RFC
-PATCH] soundwire: protect the slave IRQ mapping during alert dispatch",
-with additional locking suggested but no answer provided to my feedback.
-Adding the initial contributor and Charles in the To: list, not sure all
-the interrupt handling problems are solved.
+Thanks!
 
-> ---
->  drivers/soundwire/bus_type.c |  4 +++-
->  drivers/soundwire/irq.c      | 22 ++++++++++++++++++----
->  drivers/soundwire/irq.h      |  5 +++--
->  3 files changed, 24 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/soundwire/bus_type.c b/drivers/soundwire/bus_type.c
-> index fea15107cd9b9..f832065745981 100644
-> --- a/drivers/soundwire/bus_type.c
-> +++ b/drivers/soundwire/bus_type.c
-> @@ -116,7 +116,9 @@ static int sdw_bus_probe(struct device *dev)
->  		return ret;
->  
->  	/* Create IRQ mapping now so the driver can get it in probe() */
-> -	sdw_irq_create_mapping(slave);
-> +	ret = sdw_irq_create_mapping(slave);
-> +	if (ret)
-> +		return ret;
->  
->  	ret = drv->probe(slave, id);
->  	if (ret)
-> diff --git a/drivers/soundwire/irq.c b/drivers/soundwire/irq.c
-> index f18be37efef8e..9618c10ddacca 100644
-> --- a/drivers/soundwire/irq.c
-> +++ b/drivers/soundwire/irq.c
-> @@ -51,13 +51,27 @@ static void sdw_irq_dispose_mapping(void *data)
->  	struct sdw_slave *slave = data;
->  
->  	irq_dispose_mapping(slave->irq);
-> +	slave->irq = 0;
->  }
->  
-> -void sdw_irq_create_mapping(struct sdw_slave *slave)
-> +int sdw_irq_create_mapping(struct sdw_slave *slave)
->  {
-> -	slave->irq = irq_create_mapping(slave->bus->domain, slave->index);
-> -	if (!slave->irq)
-> +	unsigned int irq;
-> +	int ret;
-> +
-> +	irq = irq_create_mapping(slave->bus->domain, slave->index);
-> +	if (!irq) {
->  		dev_warn(&slave->dev, "Failed to map IRQ\n");
-> +		return 0;
-> +	}
-> +
-> +	ret = devm_add_action(&slave->dev, sdw_irq_dispose_mapping, slave);
-> +	if (ret) {
-> +		irq_dispose_mapping(irq);
-> +		return ret;
-> +	}
-> +
-> +	slave->irq = irq;
->  
-> -	devm_add_action_or_reset(&slave->dev, sdw_irq_dispose_mapping, slave);
-> +	return 0;
->  }
-> diff --git a/drivers/soundwire/irq.h b/drivers/soundwire/irq.h
-> index 86e2318409dab..224c5aad22817 100644
-> --- a/drivers/soundwire/irq.h
-> +++ b/drivers/soundwire/irq.h
-> @@ -15,7 +15,7 @@
->  int sdw_irq_create(struct sdw_bus *bus,
->  		   struct fwnode_handle *fwnode);
->  void sdw_irq_delete(struct sdw_bus *bus);
-> -void sdw_irq_create_mapping(struct sdw_slave *slave);
-> +int sdw_irq_create_mapping(struct sdw_slave *slave);
->  
->  #else /* CONFIG_IRQ_DOMAIN */
->  
-> @@ -29,8 +29,9 @@ static inline void sdw_irq_delete(struct sdw_bus *bus)
->  {
->  }
->  
-> -static inline void sdw_irq_create_mapping(struct sdw_slave *slave)
-> +static inline int sdw_irq_create_mapping(struct sdw_slave *slave)
->  {
-> +	return 0;
->  }
->  
->  #endif /* CONFIG_IRQ_DOMAIN */
+[1/1] regulator: qcom-labibb: use the platform device in dev_err_probe()
+      https://git.kernel.org/broonie/regulator/c/21cff6dd85cb
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
