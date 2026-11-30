@@ -1,115 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005921;
-	b=3SQbxeb2GDDRYtQwZI0yQUvQdDh9MXk4MFARzNgnxYYQwrWSg91tSapT5Flm7S8zwEsn
-	 eMCJocEnNC4etx4nbauWNjplkazhy9ta0PlV0Hs5E7kKPcWtLv+SSR6TM84h6ZZgLkem5
-	 bPZ+aMPRXXoQlFq0fEwXPi4OMQLDauWLdXOIBGVF0CNv2k3/uum7xfnIknXaqprv15Cpi
-	 attg7Kj4JO3DxU9BuAkfnanzSsXONjpUEOUyhyvnyqFWGy0hOzEl89UvjjslSSaR8Vyln
-	 sI1SNj0mAmBLPOeNrwe3YTuf1bxpbT2ASrI01P1BrtUnL/s5Pbw0u3vkFnOrSxBlDsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-	b=evWAC3WfABwch4u4a+cj8phuuKa0jqH/3ZBnG6e1B6OceakN6kbBDXHbl4MU4Bd1JTq1
-	 g3tD9neYPyhXd54N3DUiLIhSeCYNM6XSnRzYJK6oh6+49yAbWIiYcm7YdF1fuCy7OAH2n
-	 elCUb6H/95jnTQ/G66bKKSvjwOXBZchO5b2XYdVMXSBprp4cbirJ+di1mvV5n/M7PfMda
-	 AnFa6wNi1yAPOyHUzkrsVrWW9ani5HE1ni5VGuTwDgiwQtzz5Z1JTipmixdEgio4pxPFq
-	 LaefjmVT3+nBDfVJzADbC3X805X909tNIhqeQul5l6fUa6EfqpQ+sFKr3SAv8u/tXVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KIeWvy7q;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796005938;
+	b=Jiz1TN2aUg3KMXgQIvOpGYnxSsPpYgHtnQfPnmxPSbiBTufSryrmyqL3/TIEkvN219sf
+	 f8wg7Qtkc1Rsv1at6vvkxzZCjFe3R6seld/gBGAboOzNspsKLZl2FTLJQKTtsHcnrtn6V
+	 thk0pPaG2L8HOYKoIOBfT6a2rqM6gP+3jufpetlXljbPNdNJqyRiHLb6zbw64yPCNV/GB
+	 nyUVjPIvhvT7XDVhratkB8yoVhsGd4AZ6JJOS7U3TKKyPA/e9XVAGh0yNaKiXRnR/9+Fu
+	 nSmpjLc2zbuF3wWzrK/PxcVFxvrWJnQkTaoKMj+G2LaNHBsYxLhRonU1RrqFDK2563Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005938;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=O4aGSFezOWgFXaXjyH6zk8OPhqlttNQ+9DI77wi7MBE=;
+	b=1280YIvlEPFFyaxca2TlDBsUfbCwG3wnmpLg4UJX/6WxB4L1lkLCoJfJIDgiXilOsaop
+	 6r3Gwk2De6Ghx2wr2ggjh4BI6w/egn+xyLAkvvH1+liZzLkN+46JraJ10qjTiyYQ05tsD
+	 j2rwiSxxc8wGNN/qLOl159WkGzoT/0RxsRXViHdV7DaSRVNMBeGdV86Ea5YEJQbjW8ScH
+	 dT7l90uCLqAHrUkNcya3kjGpl7sqwX8NhH+IyeJV7N8isisFS/HjNsV6yIexuqZjDaMau
+	 qkn1ofwcqPO84QFc4T+RpwrNcII/rc/QnOLXqG+1167eOdPXzADN1fSOjGvZqjnZ2Jg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gx1xyC79;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.55
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010055.outbound.protection.outlook.com [52.101.85.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072F6606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 072F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F15606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KIeWvy7q
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1366047a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005920; x=1796610720; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=KIeWvy7qQ3hORSTt+6GFEq45zTcRO6nWJVj04i+rWw3Uv1OjEWaL+wvmbuhhae9/af
-         cb0ADzouWREfpfDVBe9rLUXZ91Ja+NFs3i8Hsiokb5l/s9Pacv7vxN47tj+69sDHVwZE
-         KXhl6PsedRZoGnnyb4Ls7of2gYnouT3NLwP5GmMpTFO0F3F5HsoayUxhxLM29bWzGD5J
-         7hsIozjjpVToTqPAn24Bt6v1A0S7MV/IKG1NIZ7cdhY5gLXRLBsHQ0tmF8ijM5le29yu
-         33jqSICq0mGg9ILeBaTIQGLEWSrcWNb0QucZZKql1eM9yP+KSEHuwPIHK85urOtCvDah
-         hIIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005920; x=1796610720;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=TP9+JbImkSGEYN8nLqa008xtEMTGWHGq6VjqmvS7qPEWvfFdUzCcKTc5aaWdhLRrUw
-         RaBYeSHHivrfhp1ubL1s19bs1hiXpddfwwWqhZKeTBwT/QqMJ+ORdXsENW4kPnPGKDbw
-         2dvc0HRThtdZtmZNZqHvjHZhw6ShLpPWzoY9BmkQ7tB6PZBjMlPygZH8Y6h/hycVZaTM
-         5E/FonIYFz5q9hsIjp7PKMyiGvUd/1ezAL+6uDQGFCl7X6fyb6TzWqXnY730kgYYwOFR
-         RxfV4Gam4gotmKehmR+mTdoexAuTxmanvsrtiqQMtlJU+BDKntsuZcYPeNRl5bEiClB5
-         Ws+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHW+CGwzfdD3kMt33fEKCQhEB3D0L/Vux0M9TjTjfTw+Lq5NcBeccOvVl50XpX3+T/6jkokDB54RChMLOQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZeunTuzo917GiJnei/xdt61HRxztEJkIuOUWjfLupYJnIDCIy
-	+zYEr4+kXpb+8NFEJPrv6mlQ5o0VJJRGeBpFvi0qx3JQC7WrR4FP3sLLzqE1GWCILck=
-X-Gm-Gg: AZFdTZeUMwnQ64Bev3sVrvOPoZHozZ5HBA+KG+h8iX76RifV4R9ip+ofGzY3NLofQgc
-	cR1dVPUzSr1EwFPdkAbR5vyI7UHJjCrvNjYioc8KQVwXGB6Z9KzdbLH+nW65yd6ctPoI9ZBw8NP
-	B08Rsi4ezVT0afrnwkCpf2nOK0saXbJge1ohsrLjPow6gIxSVFIR05Zvv6LNl8iOo+YCtvbrDzZ
-	0G8SmN5+tXDSuv33l104HWHCwwU/A4aW2ssZ39dpkgHQv8woLEnz/btyxu28cjtRouBpxywy8Lo
-	UPAtuAsLcOYBxNAQARXWzzRJtKDY5k2fklfLOCQMdYWnEKrV394AIGzttoW16F5EOjnmisPftBp
-	p9IxqLR86NOxSppK/V8j+WjwG4hOUCg/+R0BIYNsJALbrf29GTyj8D3s95boD/PkiLjEz1lN7h5
-	SxYkdbW//gW9WiZMjAI41R2BI0Flr/U77ZgskiB9viPXs/St8PKaVlYeuARq3p8D4C1Fw7QIAE7
-	miijUYYfdAxB+xcgWPTcEu/p6GC52Xao6Yv49ONmcVHFyHULF41loGH3604CcJwQr9jAF19WSiN
-	XDpHfvDkD2HPiATWqkbrQPApfzDEwR4TiOi8/+hIWXcT1rQvArAasR9rkMKY7OuI5NKLGQ==
-X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31687756a91.32.1796005920236;
-        Sun, 29 Nov 2026 18:32:00 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.52
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:31:59 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	Dave.Martin@arm.com,
-	james.morse@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 13/13] docs/resctrl: Document logical control IDs and hardware entries
-Date: Mon, 30 Nov 2026 10:29:29 +0800
-Message-Id: <20261130022929.71748-14-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gx1xyC79
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dZx5ZAjQ7YHIAEuK8yUpQu/HdtHjwSu4+vZLF9mvgZC5A1msvt3iLgvi1t5Fn422PHkPaP7KxAFmRu+3/uPicwXxukDaIk9UiTW2OJHR5NYMvbDifwJUjc0EONAdRJvgjRlsXh5B3Ftk+vaUsGG6h/TBrHfYD7CCfVmu1o5OdzvSPdhYdqC0tiIMIGX3XDP4OM2S4CnSQGUUhvo5A/dK4Y8O5e04LjnRGqO4jG3USnEiwXEnnSy0Iz7SC0E9RK/wHxjk0asOxNMKd2TiBjZEZQoZwrfmsZlYbp+sVth3FCmHz/kgRfQuIBqHDgO5iTiKOOR4Cw7S9R18rqHBqqKPEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O4aGSFezOWgFXaXjyH6zk8OPhqlttNQ+9DI77wi7MBE=;
+ b=kHa1SCEGVXS3tgWMoJLPZzriWa98xkePT57xN5MjZNOnviDsXN4FVQyeDwVbyMim7UnZvAXPPd3ZefywJpHsgpb14+hzopKFvSyG7rRIIKQ+7LxOTB3Wj2cmb/r5zt5lINL6BrBQhnscJD655RwS9XQ5mVQe7ArFwKZO4FqwxNSUCwWI0fXBdLlcu06NBQ0S9x8Jfw7wxlx14uBzou7jLhk498SfbozdeHr6zxYTUjTmmtbO4OZOwicLiq7iWXujT8YoJOf5wpMkbmn1vD0oF/z/uc2oqL/PkGSXzR6QRQy4GzM54xBN3ou6SOfwTMsjig0tWA5nrmZpFaR2UIce+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O4aGSFezOWgFXaXjyH6zk8OPhqlttNQ+9DI77wi7MBE=;
+ b=Gx1xyC792+nD2bSOmGESh4ycldU/k/iAhrbg7avHwNc7wHoHWV9EZeYsf6tmnPUxeqUg2zUop+Y4fO93V4VhhVCn+1la7Z/G5vMQDYSNaHqV8LlXT/NRslPxgxT9jcVeOB9T/D2MMqKC6tsWrim2nIPN2XOMxnJfPzazv+Gz5eoi8pWdudVcQRMAvv6oXWG7/rGPvhR04iNsvbrjVUivIkitwk3KLfj5DnCStIk2pL8tRxS9FCyBf9yO42No2ZqIp0aX2d1sJwcbwLpWe8PextK2XxvunKwrz4e1TonMOF2SrURdo+X+prtKpbmoQj1JZ/V7Sc2eWa3b/+YX8W2z9w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ EAYPR12MB999157.namprd12.prod.outlook.com (2603:10b6:303:2bf::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.14; Mon, 30 Nov
+ 2026 02:32:15 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 02:32:15 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 11:32:11 +0900
+Message-Id: <DN86YUSG9C4A.16RR6CDWIJ7NR@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH v2 07/11] gpu: nova-core: gsp: logbuffer: add
+ RetainedLogBuffers::is_empty()
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com>
+ <20261130-nova-r000-staging-v2-7-afd079026a61@nvidia.com>
+In-Reply-To: <20261130-nova-r000-staging-v2-7-afd079026a61@nvidia.com>
+X-ClientProxiedBy: TYWP286CA0003.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:178::22) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,114 +105,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|EAYPR12MB999157:EE_
+X-MS-Office365-Filtering-Correlation-Id: 715c4671-dd66-4509-9ede-08df4e8a2548
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|10070799003|376014|1800799024|261028144727099003|261022105027099003|261102123227099003|261026140227099003|11063799006|10067099003|4143699003|261021121427099003|56012099006|261021123027099003|22082099003|18002099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	l8lYTy8QsLf7oQoqpnAC0niTXR5jhO/bZfR91cNOmyD52q/nqzxbCb4Vg9fbBU8Rvyoj1S24YrIiXPLiFoynyAvXgQAo08/aDvLJHIiJBKNrAH4GjhEOkCQ1BnzeeEOWNGcPRvZ5gWHB/M/dHQCBNEyEInzoxVpVrG8PREVO2O0QEdLH2PE2ZeRWBS+W4eHhIffKW/obRktHfBq4tnkPFYgiDrHh86b4jvoZWowOMmxCjAyL8KufguUeZO0Lmqh6qTxsc+Kh/ejNhIoZ7OoqKFyAQGc+TIH5QjclgKMuL5NpuOpKCUv6lYuaCBvpWvznBWhd3lEJyTOeCBvIY43sMPxBZhTVleaFcmVLJ1C0eWKK83vMWZVLrF4ofo7mdHCHQY/vZtSDyJzi4JQkSg7LFFP6QcweVTnIzX6pQCY1AKhrTOU8I4jbY65vrn2xfm05rFHnvqIJoGJ5TJgeSmxsnSf+oa1Z7aWhI87lA1tY/veBQw4oyfzUFBeR93zna+nNf4PaIkXTBP7d7j5ed19i3GNUF0GvHGrfJt1IqTWoeEqXVFpv0KLQUR4V3GNHTT1n0k9tKBXGjuD+VyEor7N+3fJUGwLshjraGOfOLakeqKgglzfarAmUcSGe69xSRs/ZBETg57KNQXjVHOaaPTZUaYREvg80E5hBX79P/gOQjyg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(10070799003)(376014)(1800799024)(261028144727099003)(261022105027099003)(261102123227099003)(261026140227099003)(11063799006)(10067099003)(4143699003)(261021121427099003)(56012099006)(261021123027099003)(22082099003)(18002099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Q2ozdGZLWHMrK2lKL3QralhoOGlnYjFDVmtvbWpzaHBFUWJNYTNYa2IrNTFy?=
+ =?utf-8?B?RFh4T2lNOWk4TWZXcmZ4eHo1aXFEUGo2NGlEY1lMZGtvS1VDelQzc2lXNE1x?=
+ =?utf-8?B?dWdZWkRqOTdzK3Z6R2h0Rk9TMFp1eUt3dVgwNlgyOC9LZml1QUZxL2pickMx?=
+ =?utf-8?B?QTJNYU0yWGxSVXhFYU1oQ29CeStzbmxBWGU4eTluWjV3UG1ZTXBjNVNDczlK?=
+ =?utf-8?B?VWFSOFRxa0p5ZEJXTFFPcGxOZlZCK09XcWg1eDVXb1VpeGtwY2lybmdaaUVG?=
+ =?utf-8?B?WWpLblI4Y0lVMjV0UnFrR0lxVlNTdDNxVnhMTUYrYzJ6TjNBdGgxNlBLV1BB?=
+ =?utf-8?B?U3U2SzRVdWhTdkMxTFQ2RTRiU0lEWnovdHBvVGtFbEZqV2ZocWlac0VWdmRz?=
+ =?utf-8?B?TWNkRG03dStocmJTaEtSZXVpQnRmcE9HWVl3VU45Ry9UdFptc1pCRUpTZktl?=
+ =?utf-8?B?SG5YQ3NISnB6MGxySWlrZHFLQmtUNWxpbTdDblZvMEpENWY5VXFLUXlnSitO?=
+ =?utf-8?B?SURwMzhwWmpCM091MnRwOXN5b1UyMGZRS3o4dVQ0c0JwelhYa2ZOM3hQOWlL?=
+ =?utf-8?B?QTQwYzl0NjZVWUhGcytRWkxydnhWd1p3RGE4cGN2aDFvNlNlelhVYjlkSFZr?=
+ =?utf-8?B?VHE2MDRWb2Z1TmRuMk8yWnZPL2k1WTc0cEo3dXFXdy80a2dDTFdqWHozcXUx?=
+ =?utf-8?B?U0dzN2RYVGdJY0RGYnY5L2R4ejFqcmRPaUxOT0JaODhLZVhWV2VKemhEcUJk?=
+ =?utf-8?B?bVUxeEJxb1FYRHIxVll0YkoxTmgzMXJJMFNIbzNaS0gzc3gzZlhtSENjQUNW?=
+ =?utf-8?B?ZnVMaXNPUzZ4cmNaV0RBYjJsR0VHLzNYeERDU1FBQXNBd2h5bFpGMG4zV2Rz?=
+ =?utf-8?B?bXA2RlNpVUZ3RExIcXRsTnFQSjNwRjJGZndwN1hxTzJYNWZ6TTNuam9mWHNn?=
+ =?utf-8?B?YkNieU9vY2hUWFNGbjFrL1B1ZzNOVEt1WlFmbVhpT0lBcEpuTS8zWlU5dWFB?=
+ =?utf-8?B?Z0dTLy92SUdnWHBGckhZYXVuczNvUWNmVmNDZnFheENscTgzYnRPSFpQSW5K?=
+ =?utf-8?B?MGxtODZrT2NQanNOMWkyVmRacHdFK1BFU2hzN0hxbEZxUTc0dnNqVFdNMUI2?=
+ =?utf-8?B?VVVXYUFSVHp6RkI2cTc3MDhsT2ovSm9qbXpFbUtXWFdhcWJyZ2h5RzNja2pB?=
+ =?utf-8?B?RlZGQ0lvd09ZV01SYVUvSlpDNm5DVHlLNTBLR21rRndDdG9STkl6YjZpWVVp?=
+ =?utf-8?B?UEN1cG1tN2kwS0dXSU1XWVlrQ1VDVHA5cE91UXZ3Vlk3MmovSFg2UnQ4WTFJ?=
+ =?utf-8?B?ZVA2TUJiZG5zNEJtOVBTdVFSQVZSSnBSb3RGQTU5UEN5UUVkdE1wMVZ1NmtR?=
+ =?utf-8?B?eFlLUS9SeTJJN0R5OFB3d2xUcVh0dTdJV3NDMWZSTGNKSHFXSk9TRTZ4Zmky?=
+ =?utf-8?B?ZkRLaW1BU3p3QnowUEEyY0I4OXkreUFNNWJ2ekM5MVRXUHI2U1lVWW5zK2Nu?=
+ =?utf-8?B?enErMHFLVkNta1NpWnJBaXpHQld3Uk13K1JPcVJ4bWlHelJuOVZvSEs3dGpu?=
+ =?utf-8?B?UnQ2aUZhZ1VyeWxhZ0VXMm42L0pOemFXaVFxK2JLeEIzKzNKS1hXRkhWWUty?=
+ =?utf-8?B?bXhhMkIvU3NZbXRvQnVOV3JKRVRabGlZMGZiUEJPZmFJSDQwS3J6UWtUQVVn?=
+ =?utf-8?B?WXhTNjRLVkVGTkUzWTdVa3U2eUs3S1ZKMnRwelNIQWtXMVRUcHBEQUR0NXBP?=
+ =?utf-8?B?dTFxRFUzeWZHNzBEeHRpNTBITXVDbTlCZkVZdVJRTnNEbm44TVR5Q0pETkJj?=
+ =?utf-8?B?eWMzeXVibjJ5TVBqaFRSN203alhPdFJaQm9DNkdLVXNOQXV0QkFmTU4rWFBO?=
+ =?utf-8?B?TFlTbGtqTXE0dnl5Y2RCdTdHZkxCUWpMN2dNU1o5MWRBTnc3UFRSL0ErUFls?=
+ =?utf-8?B?aCtGRlMyT0dwKyt1SDJUQlRlNHpteWduTC96VUJPenlPb05GeXZuZ3hOeUU4?=
+ =?utf-8?B?SGl2dmZhaW50cExLQUFjMmRwSUxwUEJqcTdHSmYySjRqdlQzQ05lY09Qd2pH?=
+ =?utf-8?B?T1B3TXlEWnVpdFBUTXlzYlN2dU5UcnBOSEhBaU1uSzdVeVlkdWZqVklsUzZZ?=
+ =?utf-8?B?TzUwTmZoQnBxRGlRMkZGa0ZjNU51VktFMmFmazhYeS9iYzhNcTVVTHo2WHpP?=
+ =?utf-8?B?K3dnVXhPZ1Q3bmVCSC8vV3pwdUJzR1VsRHBNOFhDNWlSZnNkRW9Wd1AyR056?=
+ =?utf-8?B?ZTN4VnArMTNkSm1FSjhzSXFONyt2Ykc4Wk1oY09jc0RqY1Nxc2M3Y2I3NXNh?=
+ =?utf-8?B?dUpFK0gxZlB4RCs3TkFzZ1ZmK0xtVDdpaTd0bkhpUFg4V25NaDEweGZnQTli?=
+ =?utf-8?Q?d6RmzWDcFzzbHJm5tKaeQRuuucK6VOIoK4rFBgheSRIYD?=
+X-MS-Exchange-AntiSpam-MessageData-1: 727+eE8YnbiB6A==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 715c4671-dd66-4509-9ede-08df4e8a2548
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:32:14.9592
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Q1uufIbI40jq0QJRLraYIVDkM3temBP/rpMuiAoG1U7XIn+9ws5OR68NsFpPmOp5WrC8X522F2C3YQ5en100Tw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR12MB999157
 
-Document how logical control IDs map to controller-local hardware entries.
+On Mon Nov 30, 2026 at 12:11 AM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> Move the check for retained logs that the GSP never wrote to into a
+> helper, so that it stays in one place when buffers are added.
+>
+> No functional change.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/gsp/logbuffer.rs | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/nova-core/gsp/logbuffer.rs b/drivers/gpu/nova-co=
+re/gsp/logbuffer.rs
+> index 40fb6682d83d..bfc1712ea458 100644
+> --- a/drivers/gpu/nova-core/gsp/logbuffer.rs
+> +++ b/drivers/gpu/nova-core/gsp/logbuffer.rs
+> @@ -175,7 +175,7 @@ fn retain(&self) -> Result {
+>              logrm: self.logrm.snapshot()?,
+>          };
+> =20
+> -        if logs.loginit.is_empty() && logs.logintr.is_empty() && logs.lo=
+grm.is_empty() {
+> +        if logs.is_empty() {
+>              return Ok(());
+>          }
+> =20
+> @@ -221,6 +221,13 @@ struct RetainedLogBuffers {
+>      logrm: VVec<u8>,
+>  }
+> =20
+> +impl RetainedLogBuffers {
+> +    /// Returns `true` if the GSP never wrote to any of the buffers.
+> +    fn is_empty(&self) -> bool {
+> +        self.loginit.is_empty() && self.logintr.is_empty() && self.logrm=
+.is_empty()
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- Documentation/filesystems/resctrl.rst | 88 +++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
+optional nit: destructure &self (specifying all fields), e.g.:
+```
+fn is_empty(&self) -> bool {
+    let Self {
+        name: _,
+        loginit,
+        logintr,
+        logrm,
+    } =3D self;
 
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index 2750f2eabf70e..64c207d17e214 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -541,6 +541,94 @@ conveyed in the error returns from file operations. E.g.
- 	# cat info/last_cmd_status
- 	mask f7 has non-consecutive 1-bits
- 
-+Logical control IDs and hardware entries
-+========================================
-+
-+With direct indexing, a control group's CLOSID also selects its hardware
-+allocation entry. The smallest controller table therefore limits the number
-+of groups, even when most groups only need a private policy on another
-+resource.
-+
-+Controllers with request-ID mapping can accept more identifiers than they
-+have hardware entries. Separating the logical control ID from these entries
-+allows one group to have a private policy in one mapping table while sharing
-+the root policy in another. Each independent mapping table allocates its
-+entries separately::
-+
-+                         generic resctrl
-+                        logical control ID
-+                                |
-+             +------------------+------------------+
-+             |                  |                  |
-+            x86             arm64 MPAM       RISC-V CBQRI
-+        direct index        MSC mapping     mapping (proposed)
-+             |                  |                  |
-+       hardware entry     internal PARTID    controller entry
-+
-+Direct-index controllers retain their existing behavior. For MPAM, all RIS
-+in an MSC share one PARTID mapping table. A component uses narrowing only if
-+every MSC serving it supports PARTID narrowing. Components that
-+share an MSC cannot mix narrowing and direct indexing; if one requires direct
-+indexing, all components connected to that MSC retain direct indexing and its
-+safe limits. The proposed CBQRI mapping extension can use the same model, but
-+its RISC-V backend is outside this patchset.
-+
-+The logical ID range remains bounded by the identifiers that all requesters
-+and controllers can accept. ``num_closids`` does not guarantee enough
-+hardware entries for every group to have a private policy in every mapping
-+table.
-+
-+Group policy lifetime
-+---------------------
-+
-+Creating a group assigns a logical control ID but does not allocate private
-+entries in mapped controllers. Until a policy using a mapping table is
-+written, the group's requests use that table's root entry and follow the root
-+policy.
-+
-+The first policy written for a mapped controller allocates a private entry in
-+its mapping table, even if the policy equals the root policy. resctrl
-+initializes the entry for every controller sharing that table, then maps the
-+logical control ID to it. The configured controller receives the group's
-+policy; the others are initialized from their corresponding root policies.
-+Controllers backed by other mapping tables continue using their root entries.
-+
-+For example, if controllers A and B use independent mapping tables, ``g1`` may
-+configure only A while ``g2`` configures only B. A maps ``g1`` to a private
-+entry and ``g2`` to its root entry; B maps ``g2`` to a private entry and
-+``g1`` to its root entry. A therefore needs entries only for the root group
-+and ``g1``, while B needs entries only for the root group and ``g2``.
-+
-+This arrangement requires hardware support for controller-local request-ID
-+mapping. Without it, a request ID directly selects the same-numbered entry in
-+A and B, so ``g1`` cannot select its private entry in A and B's root entry,
-+nor can ``g2`` make the opposite selection. Both groups then require private
-+entries in both controllers.
-+
-+Direct-index controllers retain their existing group initialization; later
-+root updates do not change those groups' policies. A mapped controller that
-+shares a newly allocated entry with a configured controller also stops
-+following later root updates because both use the same mapping table.
-+
-+If an entry is unavailable, the write returns ``ENOSPC``. The group keeps its
-+logical ID, and the write can be retried after another group releases an
-+entry. Exhausting logical IDs instead causes group creation to fail.
-+
-+Mappings are published only after their entries have been configured. Tasks
-+and CPUs return to the default group before entries are retired and logical
-+IDs become reusable. A failed removal retains the group and ID for retry;
-+entries whose state cannot be recovered must remain unavailable.
-+
-+CDP uses separate request PARTIDs and default entries for data and code. An
-+explicitly configured data or code policy consumes its own entry on a mapped
-+controller. Monitoring ID limits are unchanged; RMID exhaustion can also
-+prevent group creation.
-+
-+Updates across controllers are not globally atomic. In-place updates to
-+existing entries do not guarantee rollback of all controls on a hardware
-+failure.
-+
-+
- Resource alloc and monitor groups
- =================================
- 
--- 
-2.39.2 (Apple Git-143)
+    loginit.is_empty() && logintr.is_empty() && logrm.is_empty()
+}
+```
 
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
