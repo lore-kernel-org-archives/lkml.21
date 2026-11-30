@@ -1,92 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077632;
-	b=3ocMj+4AWPpZGJ+RcsTctKouZMeJ6PvkdC1BWJGEOemXtEfAMEEpjo1o1yuagS+q2F4+
-	 d+Za/ZEPBs58YgrXaX82YyGM5Bo6jRLPoyi5sOT9KeuLXg6Gicm9vRDk5D87OpUeCwuLB
-	 J0JYuDSMf7nSkitol6Kh82XvOyBBIFL9jNE+LrSBZAnqkBdyNyiBw5Q5OQjztF5rxygi6
-	 Pf6QsABYIuJMiB30+jr3PryEsnn4JEwaRW75jzGoifuVgFFyTK+sQ8COuztrhkA3UXruQ
-	 DIbJQFFzqdLhNL4Qq2AY+WuG7apOX6qZvDwcPERJre2l1j/502Fe99m5pI+HRbtQxRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077632;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796077633;
+	b=KkoQS3b18B9XwR1fTMkVltQYxBOJIjmaAKMOYjUOkH7jn+9CM32XZ2Yo7NSzmoiLYyak
+	 nfjHHad/hKNreBmE6vWLhPvLn6S2J7xhYyUpE1oZsdJGWWcH1+vP51/oklg55fYD9Xfst
+	 ROrxRw17Op4dFMaD516zrh7CS/vdhWsIf2G9VOzmlB4gqfiEZ6T0ZMvoeu2K7vtvQFJfN
+	 AMmhgjCHcPMrU+qdMRnrl/8ViwtAQAPI9UTUNLvtNkPNaZ97elqszCUrcDUQ6OajFujVf
+	 WPs5JuMf8HB5KpPs6swa0pcZaskaCk+LcnxgX3bEYriytMQi/9qKWOEkpxxjXNmxJcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077633;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-	b=3qtQrVKyBZ8cIN8CqNi+zDNc1imt8QEBerPO7oYEBHorLypFDlcfh+U7dPwQuDVa81z2
-	 BFt/kIIn2ZaWshj1kUvfg/VK96DTiHxQi4ngLWwTzDWKXTFSJML5sVZEtSG9bUgaxwfbW
-	 R/RG7dJ9jQVvDeWW3hSPXaP0O6V8dRyw9SeJObOw6PeWin42a82zL8SuToD4EfGpXxpdo
-	 m2pe0bXwRXpybeYExhHrffDa84Q0EmSjcPUqV5cPLA5vLXGWx+RiekykL7xHIjlvRnMgB
-	 b40ngQCsKB7aNFD2nO5OlLDFPPSaWD90/GaaQAPwGvfDjDXApWMTAlHFr26+jevyGvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ59CedZ;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
+	b=HRQxAeEV/eiNBZEgNCTp9JY/t8NtDEUYT76ow/ugpWPWg9Z1duPzVlFcHaQEv70NDtIc
+	 OnDrzgzPmKSptqDN/yA61rn+rzt0Y8z0Gu57uvhzWYlDyubJqj70ilF+VItK7Qbt/3Gfv
+	 9f1d9ZjFOq05QucYci4FkD+plkeR/pZsZI18sL+ZB3nez67fDwdxX1uUZOYjZ5srNj8w/
+	 HTEbHS19ciDvjYG+tLAgNyxT59hLZf2CZ8rqaiBg6gRF/Fc7ljAoKiorL0/tczgOtival
+	 fJqQzCSsa98gU0x4TBFBy+G+z2ofKlSV0AOsFYD1rSBwutVhytxxmeMOZd70VnYho8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe5EkThd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAFD606A336;
+	Mon, 30 Nov 2026 22:27:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fe5EkThd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796077632;
+	b=l1KSxo+w4D5Nvs4zvqQYj98F/tQ2YbAYJGfg2X9YA9DWcUYr/AClpdXLUVKX7KCUFu+D
+	 vxdrrR/mG/gwsVYnQuaao1SZOXaO5eKJM5P1WvasqZq94ZwRJYtYvoTe+XylpNOjYKObc
+	 j45C4EFCyE2gBRGIFZ9mQUFYL+IOpJnD7G4MCNHLZlc61rRgLUwQTBrZzKplhG+CCdiBh
+	 Fr1aTw0+j5A59zgJUXwBjXDlsnGJBNamwFdWoljs02lUUdCZmvh2iIpV/X4+4CCYytKXs
+	 UN7T+79/P1SKLUwRK42S2omSXY7ikDCoCFPDhG/1/W4X/0ZJ/KBBlGHqH/udz0zBm8g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796077632;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
+	b=cGsHIe9KhGl6QeXHFe40pdN88GsUQOhjTre8ksOObc2LNYuDWeEmGsqG3ovh+yBxKhl/
+	 BZDrDahH75dGq6o96xy5+XrBDspwbLSJfs+QURmhdW9xjw7WZBrIncxEdshQsAhUrM79O
+	 0GH+m4tOAaty+bc0s9ypnD2/jarUZXpzfeSBqNkdyE/a1L9LfwmBiAFh28hgA2CLnR2vr
+	 iybHASTTSMXZ5phm/1Tk+ZjrFpo4XUF2GsHg553uUHzK2xcGjPxkLHWa+UZQnw4u1Q8sh
+	 KfE6SD5WgFSmWLGjECTDacjZADPS0DcD7totxAWdkpvQs4RvXmLbBBxSFtajCLD9EMQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5E5606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D5E5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ59CedZ
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48dee593f18so10552599f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:27:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796077630; x=1796682430; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=ZQ59CedZyeNtFgHnG7o5nvvQ9QtsBQ30v3VnKpJRklZNuepr9EmZkmsj23EshQ+SJ7
-         2YItlaAcoetxCn6gonXzObFpUNRFwpxIqsnVnWozwFrqqhdjHIg3OXyWEl8Z/hHWGoWo
-         t4z8UWIZG8sBmSqWkaMoRzdwD5cU2ARijkkdzL3h67M39j5aX/L4spPV0ivsbf7u7YcF
-         RQuWmnCxz/2IoTCir7A8+67JiJv3nBpp1j9UiDhaZDV+MpTHtKe2CNSoubPhUYJ3fvdM
-         jlZLz7r3QkLpBjTLzN50NthVJpt4YFZPm2LDuqd1traYUnJpqZZMBh8l9xomyixp8pcT
-         wvYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796077630; x=1796682430;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=fbkqgkcemHu9AiXsi7mutXP/XstJxMkHkYMg+2bwBqjwyvWGNefILES3NMosxKFFLW
-         jHpZMX2DhF0IJGh5h/ZZ+mbEvEri4A1R6TDsMD8B+eyNgK9mHQGbY3JpqwKE2YznMjv7
-         wbFI3OP1O4VgpjiX4XQ9N2xh1aA7+5koClZ/ks7y4MDp3EevW4hVqOqoODRkdjTdxC+z
-         3i80unizlJSI1WSAaPJnMKUFHPZNogeJMMOWPpnAJ3vwr0pQ7mE9j7SmNKNRNccKVUJe
-         BpWmsbB2uU6FNMPjT7CEbQgO9+pZrSTpSnubdYPp1kCRCX7M2u8VhuNhY56TU8V1Cb59
-         jPzw==
-X-Forwarded-Encrypted: i=1; AL+hErHeD5imP87iNWEJql1E+QWpusYHsmBrqtVQRB8YtwP1OfJ1Fu+N8UsNjH4ONRclahH+YF4IfvJJOcK7ETs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Pz73BVvp1K8OGQtPn6ELT/Qb6wNoXeQStmqPVJeKfxOOS9J1F
-	iFPgfCDhniUVDXyn0IaezFQsFYkhmzQ6NHBYMT0lq7XsOKLMA8eSolZV
-X-Gm-Gg: AZFdTZfZrohsSN7V5+7N3m7D5gFRMV+Hxj+NlZasdotarcvXoRYzLm6XwBRcKYCn8bX
-	GjMtk1R63iAUvO0reGaoG4+UsWOn+fFShk254/UZFO7M2ALL5jgEHi+MBgF2T0URygBqz78FUoG
-	5YrxEeFvVQNxdFxBT0BgTAQJADDsvTz+1/8FBpGoivrl5v/B8JJROH2+kH9uCAt/3246VAfsauU
-	LRpkgox/f3fR8LwcZ/emRGJCYj+ClkM6Nu4IA1AR0DH1PQyiONvpTWa9QWJ5/Htm/IMjGX6gCzH
-	Iy3fFGkuWWufetYo94BZjb8q1xaVpU7qSIDzo984Qra1uxR5uybbihc7LR+ADMK4eyh6vXQ1VbO
-	vlg393bXNTY0FpPWMCtQlhKfhpqRjdrs6n9SK/VvKxuE7X4rpqStazisAAOfj5arEYLfg2O9DYD
-	CCSNe8b0LM9MxeSZDd6HQ+NFDggpSPRkx2RUcWoI7/h55ISJPgQgED7uI2SSEAGRw8HP0oXMutc
-	bRG/xLC0g4sOzX+89vQ736JfNovTsCY7du8c7uOQPLraqYcBlfS5REQhxshddUiFk7x9lNL5wN6
-	UhFJy+kymUxs/udFScM=
-X-Received: by 2002:a05:6000:1847:b0:4ad:d65:ab13 with SMTP id ffacd0b85a97d-4ad0d65aed2mr66151066f8f.51.1796077630287;
-        Mon, 30 Nov 2026 14:27:10 -0800 (PST)
-Received: from x1 ([2a01:e0a:12fb:32a0:a63b:c9c2:dc71:80b7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm19541661f8f.53.2026.11.30.14.27.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:27:09 -0800 (PST)
-From: Pierre MORVAN <ryarnyah@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Pierre MORVAN <ryarnyah@gmail.com>
-Subject: [PATCH v3] media: gspca: sonixj: Add illuminator control to the webcam 06f8:3008
-Date: Mon, 30 Nov 2026 23:26:47 +0100
-Message-ID: <20261130222706.28783-1-ryarnyah@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 7281B1F0089B;
+	Mon, 30 Nov 2026 22:27:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796077632;
+	bh=nX1XaJ/MZdHiwxueZNmwVU0tfBKIlu6euKoQ3y+HQVQ=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=fe5EkThdfKNgDxP26Xoop74pEQHOuAQo7Z2jUPgPdL20quRH05PKWw8/Su91mRL+F
+	 PmYvFjugHnMC5oF4dDvUC8DQY4/DbHD0I7Ra9FgRKeDJuA5AuaH0thHP+Gce98oz+5
+	 4QK5wnStyPGIGOxRbfj5zTv+j5J8NMDtKEGDe5xfTmSyPD12maowEO9vWGHQvBRgtv
+	 6baVOJIagYouailhuVt91cTpLW7KjPeHtuACqcTfb0CE/PQwX19kPuQe+xvQ1QrUUX
+	 a538BxT0IVYEvO7F+lUtokRZJfyZpnKqZhcaQgXixvStYjiYj42NPGu3CnJitYFtWB
+	 h5gvXxn+IwVWA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05BA24EA0E;
+	Mon, 30 Nov 2026 22:27:00 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org, 
+ linux@roeck-us.net
+Cc: badhri@google.com, shufan_lee@richtek.com, linux-usb@vger.kernel.org, 
+ phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] usb: typec: tcpm: restart DRP toggling on Ra/Open in
+ TOGGLING
+Date: Mon, 30 Nov 2026 22:26:59 +0000
+Message-Id: <20261130222659.37286-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,36 +88,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796077619; l=4051;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=9Z8nBwuB1zW4ozK+k2wk3A0sClbSTvQ1HSrJdcMNBjs=;
+ b=KcOHes/v53ASlZxtQry+gvbOGB6jSGrUfLtQHsFKK7U3Kp+v4WU1BP4ZhWGHmzzYSKKFWz8uj
+ aH7dNNsBDRdAlqONEorKTIEJa8I+57kTyyxxdlXPTrKgUuofrASGhMH
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add hercules deluxe optical glass illuminator support.
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Signed-off-by: Pierre MORVAN <ryarnyah@gmail.com>
+When a DRP port using a TCPCI controller such as RT1711H/RT1715 or its
+ETEK ET7303/ET7304 compatible silicon is connected via an e-marked
+USB-C cable (for example to a USB-C PD charger whose own port is
+temporarily open), the TCPC can stop DRP toggling during its Rp phase
+upon detecting a single Ra pull-down, reporting CC_STATUS with
+LOOKING4CONNECTION=0, CONNECTRESULT=0 (Rp), and (Ra, Open) or (Open, Ra).
+
+In _tcpm_cc_change(), case TOGGLING only transitions out of TOGGLING
+for source (Rd), sink (Rp), audio accessory (Ra+Ra), and debug accessory
+(Rd+Rd / Rp+Rp) states. (Ra, Open) and (Open, Ra) fall through with no
+state change and no call to tcpm_start_toggling(). Because the TCPC has
+already exited hardware toggling, the port remains stuck presenting
+static Rp: PD chargers never see Rd and never source VBUS, and
+subsequent USB host connections fail to enumerate until another
+TCPC_CMD_LOOK4CONNECTION command is issued. (fusb302 already avoids this
+internally by restarting toggling in fusb302_handle_togdone_src() on
+unexpected CC states.)
+
+In _tcpm_cc_change(), under port->lock, when port->state is TOGGLING
+on a TYPEC_PORT_DRP port and the reported CC state is (Ra, Open) or
+(Open, Ra), restart DRP toggling starting in Rd via
+tcpm_start_toggling(port, TYPEC_CC_RD). Starting the next cycle in Rd
+lets an attached PD source detect Rd and apply VBUS instead of
+immediately re-triggering Rp+Ra. If tcpm_start_toggling() fails (for
+example on a transient bus error), fall back to SNK_UNATTACHED so the
+state machine does not remain stuck in TOGGLING with hardware toggling
+stopped.
+
+Per TCPCI Rev 2.0 Table 4-15, while LOOKING4CONNECTION=1 the CC1/CC2
+fields report Open/Open (00b), never Ra, so (Ra, Open) and (Open, Ra)
+cannot false-trigger while a TCPCI controller is still toggling.
+
+The wedged (Ra, Open) failure mode was observed on an MT6789 smartphone
+using an ETEK ET7303 TCPC (RT1711H/RT1715 compatible) with Anker and
+Apple USB-C PD chargers over e-marked C-to-C cables.
+
+Fixes: f0690a25a140 ("staging: typec: USB Type-C Port Manager (tcpm)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 ---
- drivers/media/usb/gspca/sonixj.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- Move recovery from rt1711h_irq() in tcpci_rt1711h.c into
+  _tcpm_cc_change() case TOGGLING in tcpm.c, serializing all TCPC writes
+  under port->lock via tcpm_start_toggling(port, TYPEC_CC_RD).
+- Fall back to SNK_UNATTACHED if tcpm_start_toggling() fails.
+- Update Fixes tag to f0690a25a140 and add stable@vger.kernel.org to Cc
+  (per Heikki Krogerus).
 
-diff --git a/drivers/media/usb/gspca/sonixj.c b/drivers/media/usb/gspca/sonixj.c
-index 2e1bd2df8304..83dd99114ab8 100644
---- a/drivers/media/usb/gspca/sonixj.c
-+++ b/drivers/media/usb/gspca/sonixj.c
-@@ -2057,6 +2057,7 @@ static void setillum(struct gspca_dev *gspca_dev)
- 		reg_w1(gspca_dev, 0x02,				/* gpio */
- 			sd->illum->val ? 0x64 : 0x60);
+v1 (withdrawn):
+https://lore.kernel.org/r/20261126003308.48940-1-iasnezhkov@gmail.com
+
+Testing note:
+- Regression-tested on an MT6789 smartphone with ETEK ET7303/RT1715
+  (tcpci_rt1711h without driver-local recovery) across 10 USB-C
+  PD/PPS, Type-C, and USB host attach/detach cycles in both
+  orientations with no regressions.
+- The wedged CC_STATUS=0x01 (LOOKING4CONNECTION=0, Rp, Ra/Open)
+  failure mode was directly captured in ET7303 I2C registers on the
+  same board.
+
+Found and drafted with an AI coding assistant.
+
+ drivers/usb/typec/tcpm/tcpm.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+index bf7fd63..91a7296 100644
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -6624,6 +6624,14 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
+ 			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
+ 		else if (tcpm_port_is_debug_sink(port) || tcpm_port_is_sink(port))
+ 			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
++		else if (port->port_type == TYPEC_PORT_DRP &&
++			 ((port->cc1 == TYPEC_CC_RA &&
++			   port->cc2 == TYPEC_CC_OPEN) ||
++			  (port->cc1 == TYPEC_CC_OPEN &&
++			   port->cc2 == TYPEC_CC_RA))) {
++			if (!tcpm_start_toggling(port, TYPEC_CC_RD))
++				tcpm_set_state(port, SNK_UNATTACHED, 0);
++		}
  		break;
-+	case SENSOR_OV7660:
- 	case SENSOR_MT9V111:
- 		reg_w1(gspca_dev, 0x02,
- 			sd->illum->val ? 0x77 : 0x74);
-@@ -2903,7 +2904,7 @@ static const struct usb_device_id device_table[] = {
- 	{USB_DEVICE(0x0471, 0x0328), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x0471, 0x0330), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x06f8, 0x3004), BS(SN9C105, OV7660)},
--	{USB_DEVICE(0x06f8, 0x3008), BS(SN9C105, OV7660)},
-+	{USB_DEVICE(0x06f8, 0x3008), BSF(SN9C105, OV7660, F_ILLUM)},
- /*	{USB_DEVICE(0x0c45, 0x603a), BS(SN9C102P, OV7648)}, */
- 	{USB_DEVICE(0x0c45, 0x6040), BS(SN9C102P, HV7131R)},
- /*	{USB_DEVICE(0x0c45, 0x607a), BS(SN9C102P, OV7648)}, */
+ 	case CHECK_CONTAMINANT:
+ 		/* Wait for Toggling to be resumed */
 -- 
-2.53.0
+2.54.0 (Apple Git-157)
+
 
