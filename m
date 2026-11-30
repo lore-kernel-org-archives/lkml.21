@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060404;
-	b=ccNY5xZjsH9Uz3TydUM6u5hgcGKSmn2sYAYbFXKAjQ53B2ce1UgKSuXS36aanRDkzQqW
-	 wDzt+uqJnwg4Pv7G9fnJb/+cauP/gEsVZLVwNJ/9UiN2CWn2j5iS9Z/xPEmLPXZRzNmgq
-	 ql7k1Qf7gf/0uK8NooPndhFQbmEvcqt/EDBktYXeXpnaOLnmdYiMlGBSX8KvFbutzPFBX
-	 C0aOO1LjoFuEjjWt2eovCJTa40D9N2tGUAY2gWWsTBAOinOxp3igeC+BDf01actbo3N+L
-	 bCOFIefuTGmDejid/1sj/vziNIzeh74zC5qSaBoCQ3MRRYYgcvRnLrEqsSptVEvg1ug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060404;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796060408;
+	b=wMbZYem91zG8XepKNJnw3Kt02WVzQgFFeA+ktENRyfGnrtxGQ3UZjPlbS3n6xMAlbfGQ
+	 N8U/Oqgh0ddGlGVtm8kKr36/lcpLry3ZM5z8ddiuvE5Kb6hDKoWq2ZE8lBNWtGKS4GcZe
+	 1UpU7IFsDdANNULrX9MBflK5DM5SHfVczbN2VFCOUWMXjPCO6T/XVZvx+k4gNkKPt7ILz
+	 JbnCV/CXbniusnj4GfkdjNfW5BAmi4KAJoJz4aAcRVQXn4sCuvIndJUVN8t54Ef9v1pM1
+	 xCWsEeTUNoVMScO20r+DYikV2DhnfheXxPS0kAKHqjuuKJJHjDlYc7Al7MB/D36+7XQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060408;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=h8L4jR1TJz5C3sqUScklV8VY/z0LvNlBnaN7cCh6T6g=;
-	b=GADQHN7/eH2D4VHJZLn2rFh3BmbMqRfAQzEP/iSYuoESkmnbG2AVw15BdY3TxtMn6cr8
-	 pILnWdwH946kafm/+O3dB+E0thlZnH4Uw44x50zDCFTMnAYxU/MD2EEB/cO7JT6iXHxi1
-	 R8qpCmuZvnyCCFJi4BjBFOrGSBpjZGhz1aC4Mrdowz5vfYNd75pMIiiUWFnKIMLbD9e8K
-	 gQEKFn7Nfm8oyd3F1FeJ9TZyko/9ycBQ0H9iKjC5bkkLbpbKFavE0LJTJK7p9Iv+MWhMm
-	 G2Uung+I+2H0t4WXlqZd2iKA7eUwEChfEhWVMb9gPeJoSnc9AQPLZlO8zmiCpTHOMnA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDnSVLku;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=kmf49ltegSquNYm5xCXY0zHsTu2ZB51rPhI9ItqXi5I=;
+	b=htQdiQOSV9IIl5hnzZGnkwptm6H4q6z14Zrf9sj/2nTqejfgSTQxI90ehCMjstpHvupD
+	 MmJ5G++5Ig426tAh6accRXwzN02lTfBIG59gOWW0akRmKRVV4N2haRESd5I7MFYUEuMTj
+	 xIDdPbifQcW1hxDqOZ8khIxhbUB4x39RUWxwFOD9E5uBnk9HU6243LAKt8aax589DebPF
+	 a8mupH5rPlkcC0MczELqlG9L1MaWUBANKn5aFHz/2HENhf/RGr0K7UZIbMC/Zae27ohah
+	 SJcrKeTZVIc1b+cRoIIYUZpVZ6VajoOtmrJI6CZ2jxI8G4fSqgxoN3OHFSZbYF5F4Iw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=M+em7rFG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.51
+Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B4E606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:40:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B4E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B2F606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B2F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDnSVLku
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9497a167a6aso1355686185a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:40:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=M+em7rFG
+Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7cc2bb73cd9so4006792137.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:40:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796060407; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nLtHYU0wgFx/Ri4fXdNfC2gBOjDpa3JXJC01xY8fxxZWYoxmrDT8Eoa1uKoT3HyG/h
+         A057irqQ2mh+wU8h7HW28QxHg1drru4h8+3X0QGjq3AoQzsIV7rFPQe77mYmBwimpRXC
+         HkHpcXrSFn0Tr4bzPYG4jgS8OjZUfH1SClbximHBLt5deldJXZxZTstWaT+t+/DhZBKA
+         mY6KxvlLRvxcJd7scCoScYBqRj3wixznt3DyTBem5++HD7uVluTWigQTcZNriFuZ+8lG
+         U8fI78R6hqfSa6/kBxemHZ8yZtfqRJ8Z06xOJB2COfGxgxgXNs3N30LjNf8LyskbGK/F
+         KbcQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=kmf49ltegSquNYm5xCXY0zHsTu2ZB51rPhI9ItqXi5I=;
+        fh=Lljo2OHJAdGZuFZOlQXXVIENqwi/C8apo3xyGClLeZo=;
+        b=Dlr/HAjlP4YwkF0Or905hyAqVAFt2TMi0mEuQzp5v3IKC1YCI7n/TJnFHnhSpLkogV
+         sNdgf3yo1nhkwFx4J5+Vp+2DBUdMVFwYT9DUymjYH/Um1ONxujNWzKMrIdMPDY+PW8LJ
+         NUdrxSiPa6sfzGEtqbd+FJtqM/6AhcjLSuVRTk2fv+7Qf5Dkjzlsbiw/nqBDWcOlLl7X
+         l70vmZvqZlvu/XQPLlmL3t5g76cGYTSfrjpvBUc6Z22ckLFPBZiqKlvkSySiAHvssp7v
+         AWie4L/vBC2ZxKi064+d5xDj56SoEBErxg6ByLureuDtwMCv/0VR4XXXX4UcT+8CWxDl
+         t2Cg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060403; x=1796665203; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h8L4jR1TJz5C3sqUScklV8VY/z0LvNlBnaN7cCh6T6g=;
-        b=uDnSVLkuc8If232M1qMk5xo57cNxsveeE9BnwiKKPywIpDmsFk4w1pfJ61x+CNIZ3N
-         QnkRwVWDuFQtyldJr5h623WBAsC5gU+UW4UBysMNfbhSubAO04mFsKr/bpMhuJn10AMq
-         rstHlxkwt6+99TeUcC3AG2KTuvc7HtkkUDcZ1xwyPoR9/u4wcKf+iXdTub2m75MdBm8N
-         qtjkwiCakITkJpLaPrigExuI1X3nQBPbxHTnV6bcRTOgL5lAuFPVh5fKG8gk7xkTm71p
-         egasr62EQkfXFsmJ4eFFOyCPrBzJu3blGLAxfggGUSWOmN9ioeeE/J1tzECsWl64hvbm
-         NiAQ==
+        d=chromium.org; s=google; t=1796060407; x=1796665207; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kmf49ltegSquNYm5xCXY0zHsTu2ZB51rPhI9ItqXi5I=;
+        b=M+em7rFGRTKhPONY/fahD2RvDHBoqkO3BFCE7xjMHYZJRmckDsfCvNfof7EsnkE3Ph
+         1s1YWJoLU1tNnBgtDiZJTFfuZbVoVA8ZHTxsAhXNCVrhr5nHmZahQmq56Zqh7G3vc0gB
+         Q3mllZecwzDPkCTFk6oxk1CdwgBbyDX2TKZlQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060403; x=1796665203;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h8L4jR1TJz5C3sqUScklV8VY/z0LvNlBnaN7cCh6T6g=;
-        b=A1ntgN0/zu/Gv4HR52QLCfrJu/M0VqkYGcr3Bcga7AdX/huaM9/NYpf7QDtmH296b8
-         KEuK8s6ITdlGM89tBpWvj/EUSRxRUs9CoBt4FT3cls34eqtRDewF6XaW4RB5Pmt3f+/p
-         wHflJZhlcLG9suxTobenfEZNmj9mcKETv5aN1uIHy/kDz7YXZOrly7cWwW/VqaWj1gke
-         gsco09rU2M7RH6G35Aw3UCV1XsM0I+ky6cuG0WRGCcLjFwbjCQilTo1FxbbS4kUIFS5Y
-         biIUh19sM0/iUAnF5iBtQNzYhyeRXFi1X1UOJtoHYGcS0kxMO8PnPlXpAttY6yIyfgXJ
-         e8Cg==
-X-Forwarded-Encrypted: i=1; AL+hErGtfFAex0m8UOzUlf7p3lLJang5H/i3fjcIwGWCQHYjZnVwbqGeeKfIgNrLRVliVr81njuOyTUt0uGkxeM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tlM6kb32HA8WRQmlv6DKQZ8m7m3XjB821F3OpEdz3U0p5HviC
-	aAw/UMNlxrh66XgwquwzXGt2Yo5U5mwKSeD2R7ZJW7OT7fFpkyV9Px6K
-X-Gm-Gg: AZFdTZe8Pykzg7p6ah7CP14HkPtXAeIfDNKbeU/k4GARmkRFMsPhYEWVcd0145mljiC
-	CoPkOpi6fdRuUdtVEvVJ7z1jnqmea0NWg7aBvkENy7ds65YqhGbJ2UwzptyA7BFsGz4mQFqmBvJ
-	CrtaFmPd38uAH9pDQcFRBa+wk3c9+2POEZc3wSrXhmXyqzUznRuDfpSnq6CdsLQ5RbOBo2cNHGj
-	GS7CTVHJYLrT7QjelTOgidcAWWNbX2OPqyVvbfdzlssOadA+8ej+rdmqxKkh5+BCNhmkF9QZJUR
-	CFmQenMmmSLuVK+dUyHppaSoys9cUAidrb09yTAJg/VkriYs+ugr5XYRSz5oaWm9kmQRDqTtxYH
-	uag6Xr8ddD7R2Dab7+pxmsxTgGRS8uUlTdOeY70Ljkx/VVmAYiQhkh+St7HJ5kIQnTzhJ55ASzD
-	RQFEtvIR1vyWxFuBM+tXLSp8Ie3eOTBTuEYeD4Ta+9qLWoYTvNdbabvBP9Yf8bZVuZNEjFSXDBq
-	xkbRr8ylrLULggG0QHbM49g6kLYI8Z6vpHBHakEZjtVwe1Bp6FR12zyflPFwsoAPhXHi5Tty6XB
-	j8UCsACSzDd8fdFVrUH0suwy4p+qTeUdeGn2t/EsmwCjuUs8K1/uyDtospyff+AhG9Pf5mP4Y1H
-	66YDT
-X-Received: by 2002:a05:620a:199d:b0:93e:7ddb:4ee1 with SMTP id af79cd13be357-949baa03cf9mr5857862085a.31.1796060402934;
-        Mon, 30 Nov 2026 09:40:02 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0189dbcesm1551811485a.13.2026.11.30.09.40.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:40:02 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v3 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-Date: Mon, 30 Nov 2026 20:39:50 +0300
-Message-ID: <20261130173950.41003-4-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130173950.41003-1-ndokutovich@gmail.com>
-References: <20261130173950.41003-1-ndokutovich@gmail.com>
+        d=1e100.net; s=20260707; t=1796060407; x=1796665207;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kmf49ltegSquNYm5xCXY0zHsTu2ZB51rPhI9ItqXi5I=;
+        b=V794TKue8LayvXMDhSJ7KIvr0gE6kEBmnRYD7ixd6RRHR3SF5nX5FbHohdXuPa+0jZ
+         N6wR2eHfgJ2s3lVozpNbBccYW1uDpDPEhGkRjP+HCK9O6zim6HXTRTHjUF/GYFOtGvGh
+         pppAxDvEbCTknSbLTWuzB+Dp2Lpi/MF4EPNMuE/dg2wM7nF7SsN9KYdZIKou8dxuNUAf
+         EgAGMK9ZxpITe9pRdxcHiZB3kGN6lffDx5j1F+vgT1Xtat4m93SL2acDKEVw9zkQPa30
+         UMYduN9FnFEolxh/0+LoiD4D0rSiI5ee0slYkwujg0PF2e3U4pBtfLe/9wDF/t8bJCLu
+         yn4g==
+X-Forwarded-Encrypted: i=1; AL+hErHrpKnLuBbl0KZKZoHkvK4EUl+tquCqtb3W2zQD/6eiAlme+//zn5s3CQH8xF8mFWVUWEznVi5yaNYeFG0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/n/q1BneALmSl19g7gQ+a4W8ja+6fXnnfit7u9FgiE5rOaK+Dp
+	njJi5UF2R78NqnteHVjoX8NPT0GN6ILYWbpM9SJZ/MYDC+sXicWTPg/5fFV/h/gVQ2b2WcddaqW
+	IOhEou8S4Po193/gbYfm8nZDbpul7/Een47QO4Kq8
+X-Gm-Gg: AZFdTZfqoYH/+NjSLy31ea1dKYbdNOMEzZgLuT8F1Ka70nvvKd08dY7dgtGaox6KMqn
+	XwY5tMPrOW3bihl9QLLLxmSJMd/z2J3EkGyJNhsd0ydOYJ56nAdGudToL7NG7nfWueu/oB+CHpW
+	aUG1puR/vG/f2AUfV2J3tYOnIpNm7VYkk/Xk5Xsp0/WdqPGQWsuIevDlJ+3Usx3fjkU7Hvyn+mJ
+	jO+K0XOskwt7W72TdZ4R9AwcqjXQ9AWrtxVB7nfaEIyOyC+CSOdd0Rus4KyaD5WfrPTtqwCPu/q
+	yA8zOWtGsbOtdVF2nNYzeKpP3J06RHVoIRA/D347m0uVmbXjReEt16tudAoxpRCZRFwCA7m5xgv
+	GJEh0bGH+CEkvarSX9y8atA6GHLbgoijdGVqB8B8nkowXuOL7OGP5wIyiU9HAxqL3eoFwqkdo/M
+	GMQIboV6SkCYaYWlQ=
+X-Received: by 2002:a05:6102:3314:b0:7cf:61e7:e789 with SMTP id
+ ada2fe7eead31-7d7395e3237mr19492765137.24.1796060406529; Mon, 30 Nov 2026
+ 09:40:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,44 +101,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1791023194.git.tjdqudcks0424@naver.com> <d7e10b50556ab3b79c7132018249f6f7c608411b.1791023194.git.tjdqudcks0424@naver.com>
+ <asLNxHYQ/xQ6KaWy@hallyn.com> <CAHC9VhRMCfahvx89HjSoHfyKR27swLdt2HZuM1enmoi_gxRyRg@mail.gmail.com>
+ <CAJ-EccMjtVkvM5bZzUKDAPcOAKZbd1Lc59oNrW0U8m=s+4R9eg@mail.gmail.com> <CAHC9VhSZVo-TMR7Z9xM=ECVB5xFZhdnHK-OHpE_i=1g4dhTfNw@mail.gmail.com>
+In-Reply-To: <CAHC9VhSZVo-TMR7Z9xM=ECVB5xFZhdnHK-OHpE_i=1g4dhTfNw@mail.gmail.com>
+From: Micah Morton <mortonm@chromium.org>
+Date: Mon, 30 Nov 2026 09:39:54 -0800
+X-Gm-Features: Aa3M54pUd_lcmrJsx9b0eNXQA1RJ1dPWTsTqrj-1_--vUmlydv9wxgM9s3ZN1qI
+Message-ID: <CAJ-EccMqBPQatR1m_cKikB1K-b+XTLb75zGANFk6z+rzbp3Spw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] security: safesetid: use real GID for GID policy lookup
+To: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, tjdqudcks0424@naver.com, 
+	linux-security-module@vger.kernel.org, James Morris <jmorris@namei.org>, 
+	Thomas Cedeno <thomascedeno@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Christian Brauner <brauner@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, security@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-test_prot_none() stores a unique value in every page of a PROT_NONE mapping
-through /proc/self/mem, which is a forced write.  With the default
-CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
+> I guess it's up to you Micah.  If you want an excuse to get current on
+> merging patches and sending pull requests to Linus this would be a
+> good one.  However, I also understand that it can be a non-trivial
+> amount of work for one patch (which is why I made the offer).
+>
+> Let me know what you would like to do; both options are fine with me.
+> If you need some help on the administrative side, e.g. sending stuff
+> to Linus, let me know and I'll do my best to help you out.  If you
+> would prefer me to include this in the LSM tree, please reply with an
+> ACK tag so I can include that in the merge.
 
-    not ok 5 ptrace write failed
+Thank you! Yes, let's include it through the LSM tree this time and if people
+continue to poke around the SafeSetID code base and send patches I'll
+resurrect my GitHub SafeSetID repo and start handling the pull requests myself.
 
-instead of skipping.  Check the permission at the start of the test and
-skip when it is denied.
+Acked-by: Micah Morton <mortonm@chromium.org>
 
-Commit a3907a3169d0 ("selftests/mm: specify requirement for
-PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-mm/config, which applies once that fragment is merged into the kernel
-configuration; this skip additionally keeps an installed binary from
-failing on a kernel that was not built that way.
-
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index 31c06c72203f..ffb25b250d2f 100644
---- a/tools/testing/selftests/mm/ksm_functional_tests.c
-+++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -629,6 +629,11 @@ static void test_prot_none(void)
- 
- 	ksft_print_msg("[RUN] %s\n", __func__);
- 
-+	if (!proc_mem_force_write_allowed()) {
-+		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
-+		return;
-+	}
-+
- 	map = mmap_and_merge_range(0x11, size, PROT_NONE, KSM_MERGE_MADVISE);
- 	if (map == MAP_FAILED)
- 		goto unmap;
--- 
-2.43.0
-
+>
+> Thanks!
+>
+> --
+> paul-moore.com
