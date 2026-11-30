@@ -1,47 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041994;
-	b=OKhZfWgKATOT/Ssxp9cG5t7RRPPuXKA9gB5p6vATxabr+MTfjCQBVt59m0L2FK/lRPw5
-	 uGb7N9gIJwZlqYhUgFk26XIYgPPuy/cPhkP5RKhpr+JFYDTo+4a/K06fIpgiirD0pqT3V
-	 XQjJ+a4YvfX+eLfA4RrmB6cV2VTHkmP/qdGAg9gHrDK7MreSyi/C+E4Mb7A7vzRXjX1So
-	 3ZYLu6W4KTQlhweBFSg1NYDDFnYk3j55FxXN7N+zDDIzrty5qjPuCrdJkWgtMg8uGZgOZ
-	 gP3xUgFrflj6LNSmbHiDlrjESwiRlEi8VNglq5cVuewk83aQ7kKkzCLn9LQMOvOegdA==
+	t=1796042003;
+	b=EVky71C7H68GdnpeJVfhjGc4vy984FZVPSvRWjPy1McYoaoWgdgX2v1YMZgu81AghJc5
+	 MUMuG6Vq7BGQzNWvKatLqPYTMESIufiBKZGPYAsrLkpS6+VlBPMXO4DFUGulFDCWTUwkK
+	 buat1C8ph80vhxuqZOjRZaNi4OmlN6BYzRj+9bBZvGKfnymKiY8MGOV3vAue46eDZ6406
+	 bxq8lV+m7T5PoPg70Q5YmyksdrKFp1B5gpsPJT+zvyPw32eT74KzSMzd4IXC+lyC0SPjh
+	 W1Q14GZT/Su/PR19XdYFWkn+9xs0yM57UNCGJVqwUFr3iBKFV2SeFplu7vAxS0T39dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041994;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:To:Cc:
-	 References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wpcNWUOmyOSrH71dW6p4x17B9V8nrsLbfnkoS1kC5Y8=;
-	b=J+Y1sM5+cza/rTQCSMUiP4CCsY4vt68W7vHl83eykPX89Wbu3LYfmCKGjKpWC8oV4jHh
-	 AjFu5YnFO/DSR7sbY27IsYkng34Lrmsbqd1h09Pwswsq6wf+1WH9AUUz+MEonTanlHjG+
-	 6ahSIVkz1mFleuDXtzekVJ26PQD/taSggbwguHyGJbxEeAyrOyXoTuiacjzAlHYip1TrH
-	 P6KyokXnqSt0KcDEnVpOfo07GP3w8xQFZ7iZJasUSogmDZAZwHbVW1aohH+NLZgg6r9Ks
-	 nGQCx3z4zZpHFV8B7LIZQ9mU/DctuWIQVdrnJdDVonYO7GBgNrmkF5Z4ppNGGyK+kDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042003;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LBCRDkhvQ8XiKZ9I4Jun6PZxL5b4OS4JaQP9sIbsDo4=;
+	b=T7kYrDtBTboKJlHvPdvRZndxTYZSBsWJ3D30BsPd/KP38shv4j7P5ZnsKhZ83n3c/WqH
+	 RLPlHgT1hHGbkKdYY8KB9yeJoQB1idf136Hbu3ZFPZ0trwzYjheO1I4avtlA8xdFSTduK
+	 PbLuxHfNqn2uGl8cGaX/bCYtVx/7ULM/zUGMuHRYH614fKMhl932+Rsz7FPOsjXxNoeos
+	 37JuepZu8tOvdke0/ABM8CBsdck8G6utdr4FS1LhTLl0doBN2bRIugmOOFW/z6JLAcLtn
+	 TRDY/K7Z8NeCqp0ELYE4Db0lU7pB+uFm9mGp6LUozhPPjwE7nnnXm9Lks6or5pv5aVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmboXxl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BHhMHwxH;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB72606A330;
-	Mon, 30 Nov 2026 12:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2404606A325;
+	Mon, 30 Nov 2026 12:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2404606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmboXxl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914261F008A0;
-	Mon, 30 Nov 2026 12:33:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041993;
-	bh=wpcNWUOmyOSrH71dW6p4x17B9V8nrsLbfnkoS1kC5Y8=;
-	h=Date:To:Cc:References:Subject:From:In-Reply-To;
-	b=LTmboXxlLJ/eTcNt7OHcQv6DBXPgHpnXA6Gye/GqFzPvzVjSw1xqwc01KobjiQ6Rk
-	 xGfTehag3nl1kjn9jEpTyYURoKLSKlTpvy50j8pukEaeim0DQ+T0ZiRHgWNDhhsSvh
-	 8ZuCRGAVTtaQUbkBxBeWoq0BNBld3NGQUFCYq0qGcYB0uhadq9nDVVtmI4Z7aiM0yQ
-	 wvBm0g7DFA58HLcFPBv19vrczpWKAtUsRsZy7AdizHUL0bKbQ69/GkjRJi6fGp3eFn
-	 Aq7J4SgALXHYvvQdgvfMroSNYzbh4Rhc3rjSFjxNX/iL4K/5/DwUkCXQr6FFcEc2v8
-	 TfMtkKoqnp6nQ==
-Message-ID: <f9b77868-64ed-4dc9-a0ac-17dae43d4041@kernel.org>
-Date: Mon, 30 Nov 2026 13:33:08 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BHhMHwxH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=LB
+	CRDkhvQ8XiKZ9I4Jun6PZxL5b4OS4JaQP9sIbsDo4=; b=BHhMHwxHz7acwcmaMe
+	k54aaOqiXkh1bJnd7ulxQWoyWASEFnXCwJ6jYySqUPQjbqYI7GLjq3lOHgEJZi/3
+	0Zm92VhkMH3teyq17bAGtS4JEwggJnWIcHC8DNqLGCeuJCOg+amAMQoU8Q+hz+rQ
+	/BsP7lKeZ7KWVLnbyQtki66As=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgC31aStbA1rEOUgJA--.11779S2;
+	Mon, 30 Nov 2026 20:31:42 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: herbert@gondor.apana.org.au
+Cc: davem@davemloft.net,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	ebiggers@kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] crypto: x86/aegis128 - select the skcipher API
+Date: Mon, 30 Nov 2026 20:31:39 +0800
+Message-ID: <20261130123139.71764-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,55 +68,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: ukleinek@kernel.org
-Cc: ed.blake@sondrel.com, lgs201920130244@gmail.com,
- linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org, rafael@kernel.org,
- stable@vger.kernel.org, thierry.reding@gmail.com
-References: <aw1glnQQMZoul459@monoceros>
-Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <aw1glnQQMZoul459@monoceros>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgC31aStbA1rEOUgJA--.11779S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr1DZrWfKryruF4fCF45ZFb_yoWkXwb_Ga
+	y0k3yUX3WS93sruF4UuFWfXF1Sv3Z7uFn3GrW0qFZIyFy3WFsxWa9F9w4Iqw17K3yUAryF
+	gwsayFsIqw1UKjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUU8nYUUUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7g5kLWsNbK7wYgAA3f
 
-On Fri, Sep 18, 2026 at 11:30:17AM +0800, Guangshuo Li wrote:
-> img_pwm_probe() enables runtime PM autosuspend with
-> pm_runtime_use_autosuspend(). The probe failure path disables
-> autosuspend again, but the remove path only disables runtime PM.
-> 
-> As a result, the runtime PM autosuspend setting is left enabled after
-> the driver is unbound.
-> 
-> Call pm_runtime_dont_use_autosuspend() from img_pwm_remove() to undo
-> the setting established during probe, matching the probe error path
-> and the runtime PM API requirements.
-> 
-> This issue was found by manual code inspection.
-> 
-> Fixes: e690ae526216 ("pwm: img: Add runtime PM")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-> ---
->  drivers/pwm/pwm-img.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
-> index 91e0b19f0c08..c0747f5e0020 100644
-> --- a/drivers/pwm/pwm-img.c
-> +++ b/drivers/pwm/pwm-img.c
-> @@ -339,6 +339,7 @@ static void img_pwm_remove(struct platform_device *pdev)
->  	struct pwm_chip *chip = platform_get_drvdata(pdev);
->  
->  	pm_runtime_disable(&pdev->dev);
-> +	pm_runtime_dont_use_autosuspend(&pdev->dev);
+The AES-NI AEGIS-128 implementation calls the skcipher_walk_aead_*()
+helpers and skcipher_walk_done(). Selecting CRYPTO_AEAD does not
+ensure that the skcipher implementation is built at the linkage
+level required by the AEGIS driver.
 
-No need to add this as I added a change [1] that causes dont_use_autosuspend() to
-be called on driver exit.
+Select CRYPTO_SKCIPHER so built-in AES-NI AEGIS-128 does not
+reference a modular skcipher implementation.
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=d1706f9da9f40dffe8621cc0ee03b847f41f1d6d
+The issue was found by our static-analysis tool and manually reviewed.
 
--- 
-Kind regards,
-Joshua Crofts
+Fixes: 3a7dfdbbe333 ("crypto: x86/aegis - stop using the SIMD helper")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
+
+ arch/x86/crypto/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/x86/crypto/Kconfig b/arch/x86/crypto/Kconfig
+index 20f5e2a..39384fa 100644
+--- a/arch/x86/crypto/Kconfig
++++ b/arch/x86/crypto/Kconfig
+@@ -318,6 +318,7 @@ config CRYPTO_AEGIS128_AESNI_SSE2
+ 	tristate "AEAD ciphers: AEGIS-128 (AES-NI/SSE4.1)"
+ 	depends on 64BIT
+ 	select CRYPTO_AEAD
++	select CRYPTO_SKCIPHER
+ 	help
+ 	  AEGIS-128 AEAD algorithm
+ 
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
