@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052782;
-	b=KvjTE8PnmPb+B3Y7tbIhSaVjREo1LLbMBQBQDWxqoV8MCwRWmgLwyduyIGRSMY6bJzAI
-	 CdtUTVIN14N0Z8ROhLAvJLbp33kjVa5OrQCX+KPZ269SLAEurxWrNJk8id3M46YaYccj5
-	 rSCa8x/UVguKOIgcgIwnS842KqHfCcCsRWpuyGEnVoug5+BmMB3ix9Jk2P1YuTZ25TrJ5
-	 nAyZDnVpyfvpXgbPvKkTMKc3Rnx/ge3gGifcC7cV80ijHu1s/kAkk4qPienKavtEtBnM7
-	 rnaLqxEjLXfJv+sF5gG+TqqsoZaZC+7RiFA0Q7I1GfhmK3UW397oDYwAwl0jY0i5cKQ==
+	t=1796052821;
+	b=fhS82xedRA5JKYdL4AAdE+IJWT0h46U/TKfxgvn3+yIilEAr45uKEyH7zH5cMYhVvP6f
+	 rIpYOo+sdbrzuqtqcesYlTDmFIkjOApmAlJ8aVChYjBm6CBvQWvCUcX4MZYmK3+UPUIzo
+	 iRTTwKmCPh50l877DbqfDU1gv2Q/FPeAs6h0S/vDXlUwuCCwLR/oGSYXEiidUBzJS3/Xq
+	 cfA+P0FiowkxYaD7MVNCbskrja008+urBazY5gekixAi++WIe2mI1lXYAzR7nQuHV2kXp
+	 W7A5E+oWVMP8ONiy4McDy3oh0eO0FgO5hbqQBscMK0c26mliogZNqAiRnWwV/KWqrcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052782;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=zBY7Lw7z+1xjInserW5a9LKU1qdqOWC5Tb1SgAlvCuc=;
-	b=w/eiBHKPT8/eVW9dn1vnmGCXL62LWnmWyaix+XpQIrGhe1KQBfwzmKDHAiDzoGlF18Ht
-	 LOorkWsqkXtoUN2EL9rqHsll63EixdXTtfPNNx7xSfJt61KE986RKhbC22RqDHER5umZL
-	 YxFpDsj97QOchLfkMatK4kzWQyopyhsdlVQW55fRC4Ww9gsp4bneXVClpmM9cLvP7Suim
-	 53ByquAFpRSqsweOUtmOAoHsvzFYw+7umjkjbOdV65mSJ+dliEm6GDQBlsX1tTfD1EVfx
-	 EgcLXEF/dv3HqvfDr8v+3rnI1elZ/q0eyzf/LKyUrEe5sPcimepFv6t4wHTrJI+pGJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052821;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=edXd2X6Um7CMnBu5GwioJy1JSgLM7470nJhHxyCv+XY=;
+	b=o0djMQC8qazoWnUwmClml5JoJ7t4GlpT8fW1UF0n+/KwCBp6jdhFxviFOvs8IYlJ7o7N
+	 uXVMhbNtBPDmv4MXBNWjyvWjyfKd3OP/ZLVHhff3x2Oa0KFDo6APyq5WoJAfoBURnWTIt
+	 XrNhqy7h4DfBDyl8UnKGPUl3jTdnUC+dCuFT/94N/qdfqKQieK4pYsgKPmkTCZAzp2+sm
+	 VHaAXunqj47YSShRLCHpxvb8pyJujUVe04axr6IZLqoyFKEX0HzN4QfjZFiZdnpMMH7iM
+	 YXa99WNOA+ZJIL4w3Hb/++YS4kIBIK5xEXyIErMfW79aYzulx2HbtZiAtwDBoMIoNGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxGLgCtk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C36F606A68D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C36F606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-01 (Coremail) with SMTP id qwCowADXA_4Nlw1rTCwHAg--.12502S2;
-	Mon, 30 Nov 2026 23:32:31 +0800 (CST)
-Message-ID: <f18cf9cee3d2a4bc106bf0f9b0623e7fd0568c4e.camel@iscas.ac.cn>
-Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
- hcomponent lbcc
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Romain TISSERAND <romain.tisserand@gmail.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
- <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
- Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
- <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
- <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
- Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 23:32:29 +0800
-In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
-References: <20261101143031.880389-1-romain.tisserand@gmail.com>
-	 <20261127095556.1794628-1-romain.tisserand@gmail.com>
-	 <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
-	 <20261128162913.2534854-1-romain.tisserand@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE98606A31C;
+	Mon, 30 Nov 2026 15:33:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxGLgCtk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7428B1F00923;
+	Mon, 30 Nov 2026 15:33:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052820;
+	bh=edXd2X6Um7CMnBu5GwioJy1JSgLM7470nJhHxyCv+XY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fxGLgCtklUY4g5F/elcZemt8YZ4JhLJboKEImb3YdUpx7SzyoksuuZeZvuql/B/eY
+	 JSFk/zeFLfZIAQzFiqrSx9jZkhk9JoKG80M+0fBnk0/j5dRxVCEoH7smM7a5CZfa6r
+	 Bn/g3VSBYMf42as/9GLrdarbfxG47ez8mwbitfr0msZI+TVw24rnw5s6eAMHLnJDa0
+	 qsNCw+XaDqHVheIAsB8EUn4q/BPoTTyruaDAFM4j5j/YN9adA9iAndhMNMzfUmNHpY
+	 VImLxeobrGF518SFm10FHEU1Jf/Zn2TlfImQgyWwcRnjBfEVmW8h3jefq6/bO25J/n
+	 VaUquimcUi0QA==
+Message-ID: <30dbe37c-005a-481c-aaef-90a7ee0a288e@kernel.org>
+Date: Mon, 30 Nov 2026 09:33:38 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,58 +51,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:qwCowADXA_4Nlw1rTCwHAg--.12502S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurX_u3
-	W5ZasFyw18WanrJF4fKF1rZrWfKFWDur1xZw1rWryUC3s5CFs8tFykXayxZFySyrWfZFyY
-	9F4Ygrs7K3sFgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbs8YjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF
-	7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI
-	8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AK
-	xVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
-	aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43
-	ZEXa7IUYsSdPUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ASoC: amd: acp: add RT766 SoundWire machine entries for
+ ACP7.F
+Content-Language: en-US
+To: npoojith@amd.com, broonie@kernel.org
+Cc: alsa-devel@alsa-project.org, lgirdwood@gmail.com, perex@perex.cz,
+ tiwai@suse.com, pierre-louis.bossart@linux.dev,
+ yung-chuan.liao@linux.intel.com, Basavaraj.Hiregoudar@amd.com,
+ Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
+ Syed.SabaKareem@amd.com, Richard.Gong@amd.com, Vijendar.Mukunda@amd.com,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Poojitha N <Poojitha.N@amd.com>
+References: <20261130152104.3803413-1-npoojith@amd.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261130152104.3803413-1-npoojith@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-=E5=9C=A8 2026-11-28=E5=85=AD=E7=9A=84 17:29 +0100=EF=BC=8CRomain TISSERAND=
-=E5=86=99=E9=81=93=EF=BC=9A
-> Hi Icenowy,
->=20
-> > I have to copy the ugly extra lane bandwidth logic from the rockchip
-> > glue to make my panel work.
->=20
-> Then the callback should help you too: with it, the TH1520 glue can
-> return its own lbcc from its lane rate instead of the core guessing it
-> from the pixel clock. If you try it on the Lichee Console 4A, a
-> Tested-by or a comment on whether the hook fits your glue would be very
-> welcome.
->=20
-> On the GPD XD panel burst mode is not an option: the ILI9881C on it
-> gives a black screen in burst mode, it has to run non-burst with sync
-> pulses, which is where the lbcc mismatch shows up.
 
-I wonder where is the panel driver available now.
 
-I only found Miyoo/PocketGo things when filtering your name on dri-devel.
+On 11/30/26 09:19, npoojith@amd.com wrote:
+> From: Poojitha N <Poojitha.N@amd.com>
+> 
+> Add RT766 SDCA codec support to the ACP7.F SoundWire machine table.
+> The codec sits on link 0 and exposes jack, amp and DMIC endpoints.
+> Add adr_device and link_adr descriptors for the two supported RT766
+> revisions, which differ only in the version field of the SoundWire
+> device address:
+> 
+>    rt766_VA0_l0 -> 0x000030025d076601 (version 3)
+>    rt766_VA1_l0 -> 0x000040025d076601 (version 4)
+> 
+> Select SND_SOC_RT766_SDCA_SDW from the AMD SOF SoundWire machine
+> driver option when SND_SOC_SDCA_CLASS is enabled, since the codec
+> driver depends on it and a plain select would not satisfy that.
+> 
+> Signed-off-by: Poojitha N <Poojitha.N@amd.com>
 
-Thanks,
-Icenowy
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
 
->=20
-> > BTW is it worth to get a GPD XD for $50-?
->=20
-> For mainline hacking, I'd say yes: RK3288, 2 GB, 5" 1280x720 ILI9881C
-> DSI panel, RT5631 codec, ESP8089 Wi-Fi. Display, sound, pad, Wi-Fi,
-> touch, accelerometer, LEDs and suspend work on a mainline-based kernel
-> (6.18 + a few patches); headphones and HDMI are still open. Boot is
-> from SD with the vendor RK loader.
->=20
-> Thanks,
-> Romain
+> ---
+>   sound/soc/amd/acp/Kconfig                |  1 +
+>   sound/soc/amd/acp/amd-acp7x-acpi-match.c | 52 ++++++++++++++++++++++++
+>   2 files changed, 53 insertions(+)
+> 
+> diff --git a/sound/soc/amd/acp/Kconfig b/sound/soc/amd/acp/Kconfig
+> index 1b492a9ab582..23ce610eabce 100644
+> --- a/sound/soc/amd/acp/Kconfig
+> +++ b/sound/soc/amd/acp/Kconfig
+> @@ -158,6 +158,7 @@ config SND_SOC_AMD_SOF_SDW_MACH
+>   	select SND_SOC_RT715_SDW
+>   	select SND_SOC_RT715_SDCA_SDW
+>   	select SND_SOC_RT722_SDCA_SDW
+> +	select SND_SOC_RT766_SDCA_SDW if SND_SOC_SDCA_CLASS
+>   	help
+>   	  This option enables SOF sound card support for SoundWire enabled
+>   	  AMD platforms along with ACP PDM controller.
+> diff --git a/sound/soc/amd/acp/amd-acp7x-acpi-match.c b/sound/soc/amd/acp/amd-acp7x-acpi-match.c
+> index b71060c9ecb0..a71f8a792996 100644
+> --- a/sound/soc/amd/acp/amd-acp7x-acpi-match.c
+> +++ b/sound/soc/amd/acp/amd-acp7x-acpi-match.c
+> @@ -131,6 +131,42 @@ static const struct snd_soc_acpi_link_adr acp7x_rt722_only[] = {
+>   	{}
+>   };
+>   
+> +static const struct snd_soc_acpi_adr_device rt766_VA0_l0[] = {
+> +	{
+> +		.adr = 0x000030025d076601ull,
+> +		.num_endpoints = ARRAY_SIZE(jack_amp_dmic_endpoints),
+> +		.endpoints = jack_amp_dmic_endpoints,
+> +		.name_prefix = "rt766"
+> +	}
+> +};
+> +
+> +static const struct snd_soc_acpi_link_adr acp7x_rt766_VA0_l0[] = {
+> +	{
+> +		.mask = BIT(0),
+> +		.num_adr = ARRAY_SIZE(rt766_VA0_l0),
+> +		.adr_d = rt766_VA0_l0,
+> +	},
+> +	{}
+> +};
+> +
+> +static const struct snd_soc_acpi_adr_device rt766_VA1_l0[] = {
+> +	{
+> +		.adr = 0x000040025d076601ull,
+> +		.num_endpoints = ARRAY_SIZE(jack_amp_dmic_endpoints),
+> +		.endpoints = jack_amp_dmic_endpoints,
+> +		.name_prefix = "rt766"
+> +	}
+> +};
+> +
+> +static const struct snd_soc_acpi_link_adr acp7x_rt766_VA1_l0[] = {
+> +	{
+> +		.mask = BIT(0),
+> +		.num_adr = ARRAY_SIZE(rt766_VA1_l0),
+> +		.adr_d = rt766_VA1_l0,
+> +	},
+> +	{}
+> +};
+> +
+>   static const struct snd_soc_acpi_adr_device rt1320_l1_single_adr[] = {
+>   	{
+>   		.adr = 0x000130025d132001ull,
+> @@ -553,6 +589,22 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp7f_sof_sdw_machines[] = {
+>   		.fw_filename = "sof-acp7f.ri",
+>   		.get_function_tplg_files = amd_sof_sdw_get_tplg_files,
+>   	},
+> +	{
+> +		.link_mask = BIT(0),
+> +		.links = acp7x_rt766_VA0_l0,
+> +		.drv_name = "amd_sof_sdw",
+> +		.sof_tplg_filename = "sof-acp7f-rt766-l0.tplg",
+
+I'm sure you're already aware, but just to make sure it's noted to 
+anyone that comes across this patch this topology still needs to be 
+upstreamed too.
+
+> +		.fw_filename = "sof-acp7f.ri",
+> +		.get_function_tplg_files = amd_sof_sdw_get_tplg_files,
+> +	},
+> +	{
+> +		.link_mask = BIT(0),
+> +		.links = acp7x_rt766_VA1_l0,
+> +		.drv_name = "amd_sof_sdw",
+> +		.sof_tplg_filename = "sof-acp7f-rt766-l0.tplg",
+> +		.fw_filename = "sof-acp7f.ri",
+> +		.get_function_tplg_files = amd_sof_sdw_get_tplg_files,
+> +	},
+>   	{
+>   		.link_mask = BIT(0) | BIT(1),
+>   		.links = acp7x_cs42l43_l0u0_cs35l56x4_l1u3210,
 
