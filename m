@@ -1,53 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013231;
-	b=HTAhRedVUyi7X5PyM4uZjrjQEadMkqvrZFlSLLvYeecU7D0BUiaedROVd1oOoVS72YM+
-	 pmIQ7a+WbU1Z7aDHW1HZ8U/QMRd5O9StzrODlM9QhfAm7srdrbDS/RVoPTzUpnvsZ5ZHq
-	 5avsOO5TJS5vDBpJgcxXZfme0lphouvLhDBfTUmJE87ikCrYHeNfrQGy5LAg1sgaxKNU5
-	 PLy7R1JR1nN0PCSULIZ5ZFJLCv/jg1Ac5gltNyBQZ5W+FCSFs1yttcDwg0a/5sErdcOhv
-	 ZkOHVtyal3Iiu+5owsWjXXLBD6OiJl8bmzXt/vJmPGt7KCD+cvEJwH4X+Xo60y3890g==
+	t=1796013280;
+	b=dIdnEUUV8mb8dxmoXYLYkbqRoepL5Kuy88Fxp3HhZKGZLmlrqJ70S/YAdZMIR1pzsxo0
+	 uGYHRoUS+inkW7ODD6rOTKAH/9VOlv5Mti1gGKIHTIFtBML52+VB4/TRsIaPMUiT4s/z/
+	 DMauVO4b5/6HSSzM3cXaxWpfdTX8J1Lrj5agSXFlA/XkOBFoUl0bX4sqkOzBYhwoZ4fuk
+	 q3/9xAoRA7r9yFTOzKqF88Uz4S8Rjsir67aD1kP6qnxNc4MUiWeV2++nzAnyb2jfoLJRp
+	 4lwTbCFhUMsO0j5cuFCb74GjiyK9y17fF6rheYoECyrgBD2+fN2li8mF1Wx73b64hqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013231;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=KvpC+IQ5sEQgZ7IdE1D6ETtpWCji5IriyhwGp+3AYRQ=;
-	b=JJmkzxziah+lkRkoocTcIglDz2MLYe38oP11KGQNEVloONLCIGrjvqpgB+ns9YJ6/SUg
-	 xPf45+SEHGIIpLguMCpooOeQHLWyOmZl90JEVCcvNduHQ2DyRMT1afn4iWDfW1BiqD+Dm
-	 wLFWaTzu9Q0sRCKLhgy4sj5lJM/rxDAxSYUDvLVd8rVS4QGLmZb2GpvtwH7jbudaCh7ek
-	 60AHSjttirEH6tnXLH4vzYe3qpL4RcrCa3zofVOUuajvSiHayECoL7gp96NQElQOcxuVy
-	 4y+PXkfwF/qEFJN4v8bHkfuFrH2Aj6q0yvPkl/ZeMQsY307SH7w+K0dRKPmDaTSoN0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013280;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3UYm6L97WiG4/sOrCa38d1+XzZbLjtCMJh8nv2u4zeE=;
+	b=DDKuO4OKmpb4JrPr7XGipA76LUDupqtk2SOUGXxXBjOo1ZBbahxmD9dE4STE98o21K3g
+	 boo1c7nlPquzVKPx0M1MktpWFcJo54sGYNiPeRI3pSkKlbhXFdYSYNI0vECs+mdf7OJ+b
+	 k8WMJbrfIBsfnbIZ0v0tNVz2AumrIUWiK9lkADjcD0nEDd8K3xUK0D/Q+fXLu8W/5lvyf
+	 e3nMSt/lbEPwwcV3ZUz5BqWi12Qu6GUdmVXKDHlIXwM19wMQi4OohSR2/6yrR4mVtTVKE
+	 KheenJisJjhH4LYN5mIBjRpxZ/9N4xAO6t2xKj+cXcVBCi6SMcFjW5ORNg10judSN4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu;
+	arc=none smtp.remote-ip=91.218.175.15
+Received: from mta0.migadu.com (out-15.mta0.migadu.com [91.218.175.15])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F775606A68B
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F775606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-862b2e1885cso10522111a34.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:33:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796013226; x=1796618026;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KvpC+IQ5sEQgZ7IdE1D6ETtpWCji5IriyhwGp+3AYRQ=;
-        b=QD8cGIZlqGilTAdc00DdMFg01Bbb//MtYwohBN0gU8J4DS7UE6tbk80ooaq+dK87Nn
-         ARCPvqWCqZ0kx5SPDEtKfABubC6E6ruI9AYQozTAvI1RFFih9yjfoWPBpzcsUWr3msq6
-         n28GXgY6eb6mwQB+EqfN2ZTmafKFuc4pdlDp76vriVPLTheCVmxs6SSorzDqQNQBuPEp
-         b9OKtfAzn6kI12EYZhvM1aj8rBo0mptsu6lQyvzC8xEtI3lwmKMfADZrwp7k1ym7o1Qf
-         Y+4RWS/ciftFOKOoaFeVXSlIOE0gv14nhsEzLK8rUmlIbe6Qx6cSThOD3e4xc+y4Ovxl
-         BlUA==
-X-Gm-Message-State: APuU4Z+bEApa9qTuZxTCftmSOAp98g1FwNaMgptq9cnY/3rcUdtLwNWB
-	9Hb8OAbgKO0CTcj7wNp4PFvq+8brsJ42gpQrBtIIA73pTHZlD+kAJbatcWs2MgS/GOagm9VmISn
-	s1wi+JIxfJFi4UxG1tVzQx0wDfQSKePLYxBx6566Fuql/4dzL6QETirT8zhc=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA04606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA04606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BwwYiFebuwXuIZ/ovDQDKB4z/tfliAStAKvMVoKvF4Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796013276; v=1; x=1796618076;
+ b=mdoFcVRu/j/8Wv38wbAu1So+Ovfhxre4QDXWIE2fMyQ7nhBkFklQO2uscpD2yDrXN3gjn649
+ 7WJYTmV/oLeYuwjeACJX/rwYM8vr4Ld1NAAU7ect4DZc7WakxWhvN3ZoXN/rHBoF/RynT58aicH
+ HGwg2f4YVrVbvupHJbRWcU0I=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 3a63024b67896a95;
+	Mon, 30 Nov 2026 04:34:36 +0000
+X-Mizu-Trace-ID: 3a63024b67896a95
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 12:34:27 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Nikolay Aleksandrov <razor@blackwall.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net-next v2] bonding: check XDP support before enslaving
+ changes state
+Message-ID: <awz80xvZeZK1PQpN@fedora>
+References: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,48 +73,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6711:b0:4f5:4eb5:1cd3 with SMTP id
- 5614622812f47-57a0cdde540mr32889174b6e.61.1796013226168; Sun, 29 Nov 2026
- 20:33:46 -0800 (PST)
-Date: Sun, 29 Nov 2026 20:33:46 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0cfcaa.3ba11d86.1c9c77.0009.GAE@google.com>
-Subject: [syzbot] Monthly nfs report (Nov 2026)
-From: syzbot <syzbot+list1b67bcfb5b820fc8b60c@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
 
-Hello nfs maintainers/developers,
+On Fri, Nov 27, 2026 at 02:37:28PM +0800, Hangbin Liu wrote:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+> The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
+> presence and whether the slave already runs an XDP program - run only
+> after the slave has been opened, linked and published to the
+> datapath. On failure the slave may already be bond->curr_active_slave
+> or reachable through bond->slave_cnt and the upper device list, so a
+> lot of state has to be undone, and bond_xdp_xmit() can observe the
+> slave before its capability was ever verified.
+> 
+> Move both checks into the validation section at the top of
+> bond_enslave(), before the first state change, so a rejected slave
+> returns directly with nothing mutated. bond_xdp_set() repeats the
+> same two checks for every slave, so factor them into a common
+> bond_slave_xdp_check() helper used by both paths.
+> 
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> ---
+> For Sashiko:
+> 
+> please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
+> when xdp setup failed. It will be addressed in another patch.
+> 
+> please ignore the no unwind for bond_3ad_bind_slave if
+> dev_xdp_propagate failed. It will be addressed in another patch.
+> ---
+> Changes in v2:
+> - move the duplicate checking in bond_xdp_set to the new check function.
+> - Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
+> - Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
+> ---
 
-This is a 31-day syzbot report for the nfs subsystem.
-All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/nfs
-
-During the period, 1 new issues were detected and 0 were fixed.
-In total, 13 issues are still open and 24 have already been fixed.
-There are also 12 low-priority issues.
-
-Some of the still happening issues:
-
-Ref Crashes Repro Title
-<1> 8       Yes   KASAN: slab-out-of-bounds Read in nfsd
-                  https://syzkaller.appspot.com/bug?extid=561b859d032c8bf2fb53
-<2> 128     No    INFO: task hung in nfsd_nl_unlock_filesystem_doit
-                  https://syzkaller.appspot.com/bug?extid=0093d3ab8d8eb2fdde82
-<3> 4       Yes   WARNING in svc_destroy
-                  https://syzkaller.appspot.com/bug?extid=8cbdf9aa6c281a4e6bbe
-
+Patch doesn't apply to latest net-next due to recent 802.3ad update.
+I will rebase the code and repost a new version.
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-To disable reminders for individual bugs, reply with the following command:
-#syz set <Ref> no-reminders
-
-To change bug's subsystems, reply with:
-#syz set <Ref> subsystems: new-subsystem
-
-You may send multiple commands in a single email message.
+pw-bot: cr
