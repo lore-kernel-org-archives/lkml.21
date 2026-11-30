@@ -1,95 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044075;
-	b=d/fmqImh9sLx/yApE+qMW3uHyqCKRWHwW5NsRNp7oDtucLcI6hRqYJUw6uIZ6i42srZR
-	 wHNPRFI6tA0h7kA0S+hAjY8rnTfm9DLM1xb80eGY1VI3XskaHYCZkNFPZ4EaytSs2bfLd
-	 0ZYwyI225xUZzvXNM+Y9eC4LW4IyAIYTSEZcaZAO08o7TPFzJAznBkLIBAlloBuAh3smQ
-	 Sw559v5OaRgoXyHvWeCoI1a0Iij6/EFJwj1GZHnZjogzBMzA79JmhLS6Xs1cfhz0nMUoe
-	 baKoelMSZNWXxW5ltok67FLERQTAEYQjbU7AsqEgQHxsVuZY52X8+16BpUfzu6JlOng==
+	t=1796044096;
+	b=FpSFYUjjyeAKrxdPO0g41EaKuJzGIjQti3ywKxTpbzo1HSJPID+3gJdhNIfy76J9Y+qQ
+	 2KY0z0H0wy/Gvc/RH31VLhl0O5Yl/rIK62HSiv4I64avn/ah7bomYte1m7w0DbRDOnx0G
+	 VH/67Dg9wmf5XMIk3Hv1t5N0EFLVzN5tYGWDSqWWOkE98E5QK2rEx2cXet+zVwpnBlS8W
+	 cack71Z88WpkiWRuwwoOccQ+0uYnaNJFxY+K2yPs4VDybK5wcY1o4tXdvk8TY1aps3L2Y
+	 OkFrRDEqX3Scv2UXyE5ILVOr/9drIhTrMrMum5dxlLp6Bl5U77Hd7cxDRwKefv3EOZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044075;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=AWxXeFUPulNh7X/kiGNhPetONcLM37g61mTiP8qMVrg=;
-	b=BxiHoND15XNDJtu4H1ezUs9UwvFmq5sA27GX4qQaAppe5TV32kIZGCFXi8u/oXwVDINM
-	 fp4KoHoklCZGuazR7Eltb2193aqBiegSWQCIKKcdEgjyOlsZPJ7shtjGJAEDpmm9+0TFn
-	 oEIsdH+7cS+7MuuyLPiAo7VC1qtq15Z77WJ1fNPQm/YYZgFtNYP4LVxn91dGdGnVWIrcr
-	 ihb3vDD1KSbKnQoloMw7KtU51jMytMb5AULfCVWucGQJpQIQKtkysrJqjOO4MXllg3Kom
-	 b9g2ubezEtqEg+wjD5Wbd4oDgaL0CSMOXcoJ29Ii1LbwGWy8eEuf2kpmydrS0/Qn/cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044096;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
+	b=4GUxSD00AkuSyli8IFIDCykeLxWFDeT2mcikm8pPxM7BFlBAweIehhb4+/Ocfqm0qMDd
+	 ZlM52yjoQTHdkWx3+TeutK3SgEhLZLqosELdu2CvfFh1jeb57gAMDGoQGccSoWigO6OdR
+	 yk5Zm5vbNYTwpwpndgn9EMHe68shsxc5N+scVy8XPvjLDPMTqVWQWW7SYSCjnNNaEaecC
+	 oseA+Y+MPLnNOt+SDxP+bl7cYOSX+koA70Zcq+3sXYIO9AhTUyCNpq4WQ0NBIj7h1yx9Z
+	 EV4YkKbbr06XOxhXaOFKzJ+tbm/ZYE1MeRddWYX0XZIB3vKPrznydBtWn4MLhs13PHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FDYUxuec;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCE5606A31C;
-	Mon, 30 Nov 2026 13:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BCE5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706C5606A327;
+	Mon, 30 Nov 2026 13:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 706C5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FDYUxuec
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Yafm2796779;
-	Mon, 30 Nov 2026 13:07:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=AWxXeF
-	UPulNh7X/kiGNhPetONcLM37g61mTiP8qMVrg=; b=FDYUxueclhmVPcgpITMhuG
-	bTqrCwAyzC+SzAwqvc83ZgxCKjapRWO6bQXTsITFo5OXKPLMtQFZh43VeaEdqBuu
-	LKIqZ73SOmqi1jtgzk487qzzkWIQ3mXlbsM9pFNiozVh2PDzF+DGUTN3UY9QsLgx
-	85Uy4USvSHrdlRAM0rJV7Fi7nIJLc0Av7Ruaor6OR//7HJGFAOGie/vu6P3U97zd
-	weIrIqmqItL3gPE8YI7yNhHqOWba/ql85WXjHXeKybqHtKT+Xr9yq8cwDM8sPYIg
-	CF/xLIjdgpX7bpzV2RvSKUiR37ziPce7oNgrKiZSp/QW4hnSXP78mBpEVewAXzQw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pktyfhw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 13:07:31 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YGC93927071;
-	Mon, 30 Nov 2026 13:07:31 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s54xs-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 13:07:31 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUD7Up262063086
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 13:07:30 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 473B75805F;
-	Mon, 30 Nov 2026 13:07:30 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 18E0A58054;
-	Mon, 30 Nov 2026 13:07:29 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.1.114])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 13:07:28 +0000 (GMT)
-Message-ID: <f565208e83ccca0f27ee62bee9716096ce078829.camel@linux.ibm.com>
-Subject: Re: [PATCH RESEND v2] ima: initialize the real inode attributes of
- the iint cache
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Cai Xinchen <caixinchen1@huawei.com>, roberto.sassu@huawei.com,
-        dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
-        paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
-        amir73il@gmail.com
-Cc: linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        lujialin4@huawei.com
-In-Reply-To: <20261127072129.2162668-1-caixinchen1@huawei.com>
-References: <20261127072129.2162668-1-caixinchen1@huawei.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 08:07:28 -0500
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MfsM7yGk;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4ehNhAz7
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5EA6221F67;
+	Mon, 30 Nov 2026 13:08:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796044093; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
+	b=MfsM7yGkQq5HvNWzMVCaRXKkBLaL7hwARK7qbyT6sTeg+CziHv0TokhCv0dCphg9a55euk
+	gpNPY/o7NVab3O7YpL4yjL3NFjrPInTnnHJCmJ/s5vwonF2JnK1psDRQdVJXH0TPPczmx0
+	nEyvOsV3Bqc4h/gsb60N1tQZ5wSJvTs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796044093;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
+	b=4ehNhAz76DNxEzAXE3BxRN6hIBwW22EhlXub064UhOYIKh46hXPDrCJ7z6A9GN7u1Md++2
+	ZstrGhQcARIVTVDg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=MfsM7yGk;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=4ehNhAz7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796044093; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
+	b=MfsM7yGkQq5HvNWzMVCaRXKkBLaL7hwARK7qbyT6sTeg+CziHv0TokhCv0dCphg9a55euk
+	gpNPY/o7NVab3O7YpL4yjL3NFjrPInTnnHJCmJ/s5vwonF2JnK1psDRQdVJXH0TPPczmx0
+	nEyvOsV3Bqc4h/gsb60N1tQZ5wSJvTs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796044093;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MR7AhTDUP1G84kZaQHehIdJUQub+Zi3Trs3a7pLDeww=;
+	b=4ehNhAz76DNxEzAXE3BxRN6hIBwW22EhlXub064UhOYIKh46hXPDrCJ7z6A9GN7u1Md++2
+	ZstrGhQcARIVTVDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2C5F113326;
+	Mon, 30 Nov 2026 13:08:13 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 9+ZhAj11DWvZPAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:08:13 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 9688551366; Mon, 30 Nov 2026 14:08:03 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:08:03 +0100
+From: Jan Kara <jack@suse.cz>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>
+Subject: Re: [PATCH] nsfs: fix the ns_id_req kernel-doc prose
+Message-ID: <p72kirzp5bxxsnag4iwyj2ur5yf3xplhe5kzfxjc2cgli6qslf@pstra2x64gjh>
+References: <20261128140636.41-1-ndokutovich@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,68 +112,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0d7514 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=i0EeH86SAAAA:8 a=IVVy8AlUIB0KSHSTvWEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MiBTYWx0ZWRfX4VH0d53R1ACV
- 8Ipi0aAuOJ9iB0+D09548dUB3nJznQWmT+5k3ZgXmi6J5bj1gSwUidOCX6vFYfScFY4fyn10WuL
- DiHMiAzNy4XtEBDSeqJafnV7lAQUlPFSZbM4pz2DEvkhLcU6FV+lumIA+qm81jhdEM9ymF1QIQf
- vN22jLbAN+wWXSQ0mRYdCLDYiof+n0w1bHqiba0vxI8jIq2w76sywNQZMwRSHzfG39rJmKEUpi/
- ekZ1GwY/FFjbT7Fbv5m2NHiYl+tNCzpGhba2n24ak7d2b969tUUBO/NOa3j6DVZlF+b3t9EcxbN
- 5UyBGBEbYMHeT6h4yoNM1LBBlWGMKt4skS2/7p5M7diBB9wXP3hAZuPyiqb3hkDOUE8jhhQGTEI
- K7MUKPy4RD2GiCkUYvdcNRY7QVV2C6Jp7ZwhYpUhs0QGQCtisDFCmahU/DbecLDgYLWnDxON5xK
- ozAQGYXjWh8Zqy5elwA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MiBTYWx0ZWRfXwCQ3fAknIn4Z
- pBm1S8d1O9tm+CtW6bCP/jJMhOd8pEwR+26DwF3HFh8J67ihAQT1mReIDvM6h/RgxhGA33sqOKE
- mOfSgasbGXfbr5CZ38gDV0593SSdNfQ=
-X-Proofpoint-ORIG-GUID: oQPhUwNBVzxTdWbpwsttkXVLicIq7HGU
-X-Proofpoint-GUID: 6Yc6E58hPcPVWBMUELdEikLwQksxi5Mm
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300052
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128140636.41-1-ndokutovich@gmail.com>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email,suse.cz:email,suse.cz:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 5EA6221F67
 
-On Fri, 2026-11-27 at 15:21 +0800, Cai Xinchen wrote:
-> ima_iint_cache objects are allocated with kmem_cache_alloc() from a
-> dedicated slab whose constructor only runs once, when the slab is first
-> created; the constructor does not run again when a freed object is
-> reallocated.  ima_iint_init_always() resets all iint fields except
-> real_inode.ino and real_inode.dev, which therefore keep the values of
-> the previously freed iint.
->=20
-> integrity_inode_attrs_changed() reads those fields in
-> process_measurement() to detect changes to the backing file on stacked
-> filesystems.  The fields are normally written by
-> integrity_inode_attrs_store() from ima_collect_measurement(), but the
-> IMA_HASH path sets IMA_HASHED without calling it, so on the next file
-> open the stale, uninitialized ino and dev are read.  Depending on the
-> residual values, IMA may skip re-evaluating a file whose backing data
-> or metadata changed, or needlessly re-evaluate it.
->=20
-> At allocation time there are no valid real-inode attributes yet, so
-> clear the entire real_inode structure.  On stacked filesystems the
-> first comparison against the underlying real inode will then fail until
-> ima_collect_measurement() stores the real inode's attributes, which is
-> the safe, conservative direction.
->=20
-> Fixes: b836c4d29f27 ("ima: detect changes to the backing overlay file")
-> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+On Sat 28-11-26 17:06:35, Nikolai Dokutovich wrote:
+> The paragraphs describing struct ns_id_req were copied from struct
+> mnt_id_req: they mention statns(2), which does not exist, and a @param
+> member that struct ns_id_req does not have, and they describe the
+> listns(2) cursor as a mount ID although listns() lists namespace IDs.
+> 
+> The member descriptions were fixed earlier; describe the cursor that
+> actually exists.
+> 
+> Fixes: 76b6f5dfb3fd ("nstree: add listns()")
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-Thanks, Cai.  The patch is already queued in the next-integrity branch of l=
-inux-
-integrity.
+Looks good. Feel free to add:
 
-https://git.kernel.org/pub/scm/linux/kernel/git/zohar/linux-integrity.git/l=
-og/?h=3Dnext-integrity
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Mimi
+								Honza
+
+> ---
+>  include/uapi/linux/nsfs.h | 13 +++++--------
+>  1 file changed, 5 insertions(+), 8 deletions(-)
+> 
+> diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
+> index e5909266ec3f..0e7013d20d1f 100644
+> --- a/include/uapi/linux/nsfs.h
+> +++ b/include/uapi/linux/nsfs.h
+> @@ -97,16 +97,13 @@ enum ns_type {
+>   * struct ns_id_req - namespace ID request structure
+>   * @size: size of this structure
+>   * @spare: reserved for future use
+> - * @ns_id: last namespace ID
+> - * @ns_type: bit mask of namespace types to include
+> + * @ns_id: last listed namespace ID (or 0 to start at the beginning)
+> + * @ns_type: bit mask of enum ns_type values to include (or 0 for all)
+>   * @spare2: reserved for future use
+> - * @user_ns_id: filter on this user namespace ID (or 0)
+> + * @user_ns_id: owning user namespace ID to filter on (or 0 for all, or
+> + *              LISTNS_CURRENT_USER for the caller's user namespace)
+>   *
+> - * Structure for passing namespace ID and miscellaneous parameters to
+> - * statns(2) and listns(2).
+> - *
+> - * For statns(2) @param represents the request mask.
+> - * For listns(2) @param represents the last listed mount id (or zero).
+> + * Structure for passing parameters to listns(2).
+>   */
+>  struct ns_id_req {
+>  	__u32 size;
+> -- 
+> 2.43.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
