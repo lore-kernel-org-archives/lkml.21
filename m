@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047952;
-	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
-	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
-	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
-	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
-	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
+	t=1796048002;
+	b=Y3/0tghF32XV0puHlD6Om3e+yhQ9mf/JubRKcZc3O9G62yLl3EulgBzKReMgPI4BZvIZ
+	 MztHtUCBl0AuNIiL3iGDo6+6VHc2p2KoaDcFWb9dgvrDcKRpM6SDpOt7KOnNPnuPEPEtM
+	 nk0oC+HX/zH7Y0OSLsNO3WzHeS1pSgA0eT/7RHy+1GtSlQB6l5nEH0d5rp8uSWcf4xss+
+	 lf5QAzS8nt2rcu2EYWvw7+O/SBDpcqA89WEcNwRM/VQDx8iDo+u7E9wjj3G52xzSIOUOX
+	 GeymUorqVPGuqwC96JUoWZUfNYmg2UNKR1YZ5+GcwNjLDHgGp9bIXxbleguZnm3N6vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
-	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
-	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
-	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
-	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048002;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=KwaFNkv4zfkNZ0ikMLoKdnxEpGH7Ia3s26MIsR5QRVc=;
+	b=EjTB9Y3PLNN27SCRRQLAaxd2Y5k5CCuWmVCP0AZPWlYXhpVMe34BwumMqbjHk2RIKgaV
+	 8TmRV1YUnGLorZx6RHLbl+bNOO6LzYUQDEDY73EzXMd4Mek+30/AHeJLRGeNcEq9oABP6
+	 mQdtb2kQ6pMMciIgBJQCLdDsE+Kfl6Ow8jkEYt5KNg8jmHWgowv+jvjF1XEWe+JthPusI
+	 WhTe/IiAZz8INwyVNzLH7hLoY9kFQ1S5E8qdbjTD8rHqeLGRs/y0hbPmJuTWntwDT736I
+	 Ghc08kQeIq5qjKsZE73Huv39HLdTIagn6COjoDYyBjCHzutPh1cDL3ARfQLAeO+Ab+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
-	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
-	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047951;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
-	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
-	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
-	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
-	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
-	 WRqtpf8Cy0MBA==
-Date: Mon, 30 Nov 2026 15:12:24 +0100
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
-	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
-	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-ID: <aw2D9rP-d63n4PcK@beelink>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
- <179603667800.328104.9375209355503748002.b4-ty@b4>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEF1606A31C;
+	Mon, 30 Nov 2026 14:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CEF1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jdQwG20c2z1c0YX;
+	Mon, 30 Nov 2026 22:13:02 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 7C9AD40574;
+	Mon, 30 Nov 2026 22:13:16 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAnZPN6hA1rFYmlGQ--.58007S3;
+	Mon, 30 Nov 2026 22:13:16 +0800 (CST)
+Message-ID: <457b3f3a-f4c3-48ba-a3b9-fdc560883684@huaweicloud.com>
+Date: Mon, 30 Nov 2026 22:13:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,56 +51,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] md/raid0: don't BUG() on a bio that lands off the end of
+ the array
+To: Palla Raghunath <raghunathpalla.0209@gmail.com>, yukuai@fygo.io,
+ linux-kernel@vger.kernel.org
+Cc: shuah@kernel.org, me@brighamcampbell.com,
+ linux-kernel-mentees@lists.linux.dev,
+ syzbot+422b372cabfbaa528725@syzkaller.appspotmail.com, song@kernel.org,
+ magiclinan@didiglobal.com, xiao@kernel.org, neil@brown.name,
+ Maciej.Trela@intel.com, linux-raid@vger.kernel.org, chengzhihao1@huawei.com,
+ yangerkun@huawei.com
+References: <20260923161729.122240-1-raghunathpalla.0209@gmail.com>
+ <7f55f471-867b-47a9-8f02-f65adaf6cd29@fygo.io>
+ <b7fd32d5-ae6f-4eb4-b02f-ba27db86ab5d@huaweicloud.com>
+ <20261130140553.8067-1-raghunathpalla.0209@gmail.com>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <20261130140553.8067-1-raghunathpalla.0209@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:gCh0CgAnZPN6hA1rFYmlGQ--.58007S3
+X-Coremail-Antispam: 1UD129KBjvdXoW7GFyfKFW3Kry8urykWw45ZFb_yoWkGrb_uF
+	Z09a4kJan8Jr47tFsrKF4avFWvga1agry7JFyUXwsFk34rXF4rXr4jg39avryrWw4IyrnF
+	vrsrZa13Crs3ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbxxYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E6xAIw20E
+	Y4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwV
+	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x02
+	67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUF1
+	v3UUUUU
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-On Nov 30 2026, Benjamin Tissoires wrote:
-> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> > Add spi-hid transport driver
-> > 
-> > This series picks up the spi-hid driver work originally started by
-> > Microsoft. The patch breakdown has been modified and the implementation
-> > has been refactored to address upstream feedback and testing issues. We
-> > are submitting this as a new series while keeping the original sign-off
-> > chain to reflect the history.
-> > 
-> > [...]
-> 
-> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
 
-I've temporarily dropped the series from for-next. We are missing SoB
-from Jarrett in patches 1, 2, and 9.
 
-Cheers,
-Benjamin
+在 2026/11/30 22:05, Palla Raghunath 写道:
+> On 14/10/2026 07:31, Zizhi Wo wrote:
+>> We've recently hit the same takeover issue on our side, so this is
+>> definitely a real problem that still needs fixing.
+>>
+>> I noticed the thread has been quiet for a while. If you haven't had the
+>> bandwidth to follow up, I'd be happy to pick this up and send a patch
+>> along the lines Yu Kuai suggested.
+>>
+>> Please let me know if that works for you, or if someone is already
+>> working on it so we don't duplicate effort.
+> 
+> Hi Zizhi,
+> 
+> Sorry for the slow reply. I haven't had time to do the level_store()
+> rework, so please go ahead and take it. Feel free to Cc me and I'll
+> test it against the syzbot reproducer if that helps.
+> 
+> Thanks,
+> Palla
 
-> 
-> [01/11] Documentation: Correction in HID output_report callback description.
->         https://git.kernel.org/hid/hid/c/13e66e46f131
-> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
->         https://git.kernel.org/hid/hid/c/5650fa1193f2
-> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
->         https://git.kernel.org/hid/hid/c/228adae75caa
-> [04/11] HID: spi-hid: add spi-hid driver HID layer
->         https://git.kernel.org/hid/hid/c/198270c33dc0
-> [05/11] HID: spi-hid: add HID SPI protocol implementation
->         https://git.kernel.org/hid/hid/c/bfa737d083ac
-> [06/11] HID: spi-hid: add spi_hid traces
->         https://git.kernel.org/hid/hid/c/10e0ca21496a
-> [07/11] HID: spi-hid: add ACPI support for HID over SPI
->         https://git.kernel.org/hid/hid/c/53a73eb282b9
-> [08/11] dt-bindings: input: Document hid-over-spi DT schema
->         https://git.kernel.org/hid/hid/c/373cb0928cbe
-> [09/11] HID: spi-hid: add device tree support for HID over SPI
->         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-> [10/11] HID: spi-hid: add power management implementation
->         https://git.kernel.org/hid/hid/c/547efcd26b57
-> [11/11] HID: spi-hid: add panel follower support
->         https://git.kernel.org/hid/hid/c/b0515d0016cb
-> 
-> Cheers,
-> -- 
-> Benjamin Tissoires <bentiss@kernel.org>
-> 
-> 
+Hi Palla,
+
+No worries at all, and thanks for letting me know :)
+
+I've been a bit swamped with work lately as well, so I may not get to it
+immediately, but it's on my pending list and I'll carve out time for it
+as soon as I can. I'll definitely Cc you when I send the patches —
+really appreciate the offer to test against the syzbot reproducer, that
+will be very helpful.
+
+Thanks,
+Zizhi Wo
+
+
