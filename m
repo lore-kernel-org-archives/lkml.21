@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027862;
-	b=uzyomHssz/EXeeaySf2J+6FBCAs7SJ7TMC+viTRlzeA1Rgshhs/TA5QGhOQe7MiY9L/Z
-	 s5ItbcINpKpbmQAZxSi0xnvpu+dWiFhZL40g9MwMuqxYn8i+7gabLQ/W8HUJtcG8Ni2yf
-	 WA/vB8279/78SoYyQVh9zf1pKrG7SRZgmj6SpXZR6lFM23CJwQEg/zsI5jMHkW7cIwV/y
-	 lOP+ow8wLTcXYybBJ7+/CaEWJGK+HflzD9yxYnREZIC5+yLZCo/e61oJRwMH5JmefyIEO
-	 CkHaMLhIEnxwTGczJ7MnYWwglmVr2Ujcg3S0qwprK9lAmMdeXUIXd6NWUPm1BLed9uA==
+	t=1796027888;
+	b=xTHp9BgdOlMSxuD+Y9CDqASX26509Vc4rkiRyA/XWMV6b92H5PvYCunqaje8htzk8hac
+	 sI5Bxyk2WYGAvsFKVqXAzAqaKODJS9LSox95LvVmM+eIRNJTrADmAGBlabdGI3iDN9Z0Q
+	 4tGqC+9RBYh6Rr3JkrCCt8y3DNnpkEsj6scSiQoxJDBthTem9QN3U179RZXe557G//Fab
+	 aPRhNYtxrbayqPXq2bxxpOEDvtfoF58r2LO2AKFjcFlThq3boJJd9M2SMnre604tqN24M
+	 bhHxBAXnHVuFA216UCFvDAL0wvQIsdZnj7xHfaERKJtyr9Vhgb5A8O4zBq9F0bdtLTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027862;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=dpkmdNp3w8dsQTtd3NoodacnIYVHGa1hVu50JU/tiVw=;
-	b=kQrmFRwh5pAiZzNnVCCaGtElMkoey+BFoaQCymj4Hzw9+1rKegCYD9/Tm7L9fNpNXmNO
-	 RgrMIePqf4j9+pMgyJu0N4HaLem+cz6bRK8OBqpYbZOXYtEQeJ1oxx9bYxd67PCF22EvW
-	 zyT3c4d5epmAGfo+e8kOeaC5s/m3OmJi9/J/QfdJQkhzK88CQJjVQ40rhedNbCS+mbKX+
-	 n3+x3VcvcJBcqcARmjB0gFjIRNQ8UJFqt9vZqx0fEIEcZxsCNSeqdE6Y3Yyz+uX79R4dk
-	 L57PClQBVFR6dOiqvOP6oVSaFt7RTVWcB9Ixn+1acbPdT3LVPSADLkjcdkdL3X7Npgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027888;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rY3lRM1or6BFKx8HwbtuBejPa3MpMuDAYlzBwaquICA=;
+	b=h+Sd+ki3J2zk1PGyZuLFEg/FcY+Lb0OYSu3SuUCnXjpdGpvCpDdatqOUVbKLXeUtsuHb
+	 PxGKlGEhnLdYkbsEXFx9cOX6jrhV0qwLxg96xlW8ccGzHWiowc70CRyf4JyWTPzOUpiJH
+	 p+dHO7M16OmQZY8Z7GdFQ43nC2Tl3UZv/FUQW3yn92UFAHn7g7dPQ6uzom8CGFItHyySg
+	 rYl8FdE0Ece2EEL646SJNQePwsAwN3RL87/7pBaYJoBX8BT7c4csM5rwqz88bij4q7SYf
+	 7XV4KzYBkPrnW5CfPRpfOeLzt1JFWTQ1rwKObbAzs81kBpN22JcZ8bizqWT352YgBFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=W0iww+jQ;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9Yr9+Qs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E92F606A332;
-	Mon, 30 Nov 2026 08:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E92F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071D6606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:38:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=W0iww+jQ
-Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id DE47DC31;
-	Mon, 30 Nov 2026 09:35:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796027702;
-	bh=ZfP+9FBBP2n8yu3euf6cBaBXG1hNaM9+fbNu4t+dVV0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=W0iww+jQae/JhUh4v1Jjaqy7rBmLYKTFaZ9s4KskYug5jwIhpqp+3qq3TKi1RKzkp
-	 wXaNXoL74PPZUOlHtsDLNlHxdGVtrvDgrqF0YK8hwwXUcRyn2xaMhAa+6mkJWnFnAd
-	 ncF/WABV/qYcF/rBs6IAiEfweYqP6x8L7U/rwFl8=
-Date: Mon, 30 Nov 2026 17:37:35 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Bui Duc Phuc <phucduc.bui@gmail.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when
- LCDC is stopped
-Message-ID: <20261130083735.GA57763@killaraus.ideasonboard.com>
-References: <20260707093004.987846-1-phucduc.bui@gmail.com>
- <avRbEGoPh3bqR93f@ninjato>
- <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
- <20261130063940.GC24781@killaraus.ideasonboard.com>
- <abd85121-a4bc-4180-a9c4-fcd9ed0a8b3a@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9Yr9+Qs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3051F0089C;
+	Mon, 30 Nov 2026 08:38:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027887;
+	bh=rY3lRM1or6BFKx8HwbtuBejPa3MpMuDAYlzBwaquICA=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=R9Yr9+QsVq3U9YiPf8RzT3oeJ6nAmZXgnuC+KY8Z/x88LvLRgnW3XBx3TLLKEShhk
+	 bjkPzYMYnxpmwjGKMaMs1VeoTJ9zemV67+UT7HEOKLzO2IVRGZ2zH4MRynlM1E/hXW
+	 c+0aTKvNGLhz9GEmQctcbMgaJgPSMzLTOlEvEmZLLhiskrqOynHdO+73LwvPTe4Cds
+	 F5W/1O+qjipTKX6NpqTy+69o/6HzR0TSbjttFUdUPHEKObG2xrQr/4f9rqyTFirOU7
+	 v8nQHQVa/MZ+Zd+3D4+f0Vjos/O6sqobRUjqD9CpPPWgYlb8TLwbtSMnvtnc7b2AoH
+	 AToDc250Uf7ZQ==
+Message-ID: <6f13cfd3-29a5-473e-af36-8f7b8ea635f3@kernel.org>
+Date: Mon, 30 Nov 2026 09:38:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,73 +51,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <abd85121-a4bc-4180-a9c4-fcd9ed0a8b3a@app.fastmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] mm/slab: add own entry points for
+ kmem_buckets_alloc() family
+Content-Language: en-US
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+To: Hao Li <hao.li@linux.dev>
+Cc: Harry Yoo <harry@kernel.org>, Chris Down <chris@chrisdown.name>,
+ Kees Cook <kees@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ David Rientjes <rientjes@google.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org>
+ <20261124-kmalloc-entry-rework-v1-2-37b1631a67b5@kernel.org>
+ <awzs9-yvJGGPHQwO@fedora> <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 09:30:19AM +0100, Geert Uytterhoeven wrote:
-> On Mon, Nov 30, 2026, at 07:39, Laurent Pinchart wrote:
-> > On Sat, Nov 28, 2026 at 10:27:05AM +0700, Bui Duc Phuc wrote:
-> >> On Wed, Nov 11, 2026 at 7:09 PM Wolfram Sang wrote:
-> >> > On Tue, Jul 07, 2026 at 04:30:04PM +0700, phucduc.bui@gmail.com wrote:
-> >> > > From: bui duc phuc <phucduc.bui@gmail.com>
-> >> > >
-> >> > > The LCDC on R8A7740 may show a completely white screen after resuming
-> >> > > from suspend (s2idle or s2ram).
-> >> > >
-> >> > > After resume, both Set A and Set B registers are reset to 0. As the
-> >> > > Frame End interrupt is not generated while the controller is stopped
-> >> > > (DO=0), the hardware register switching mechanism is not triggered.
-> >> > > Consequently, Set A remains at 0x00000000 even though a valid Start
-> >> > > Address is written to Set B, resulting in a white screen.
-> >> > >
-> >> > > This is a timing-dependent race condition. In some configurations,
-> >> > > debug options slow down the resume path enough for a Frame End
-> >> > > interrupt to occur, which can mask the issue.
-> >> > >
-> >> > > Fix this by priming both register sets with the Start Address while the
-> >> > > controller is stopped, ensuring a valid base address is available
-> >> > > immediately after resume.
-> >> > >
-> >> > > Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> >> > > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> >> > > Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-> >> > > ---
-> >> > >
-> >> > > Note:
-> >> > > It was originally posted in March and has already received both
-> >> > > Reviewed-by and Tested-by tags. I'm resending it to bring it back
-> >> > > to attention in case it was overlooked.
-> >> > >
-> >> > > Changes in v4:
-> >> > >  - No functional changes.
-> >> > >  - Resend.
-> >> >
-> >> > Still not upstream? Who is the person to pick this up? This is a
-> >> > valuable fix we surely want to have.
-> >> 
-> >> This issue had been around for over 10 years, and it took me two
-> >> weeks to track it down and fix it. It's also been about eight months
-> >> since I sent the v1 patch in March.
-> >> Hopefully, the relevant maintainer will consider picking it up.
-> >
-> > Geert, I've assumed you would push the patch, was that an incorrect
-> > assumption ?
+On 11/30/26 09:31, Vlastimil Babka (SUSE) wrote:
+> On 11/30/26 04:34, Hao Li wrote:
+>> On Tue, Nov 24, 2026 at 05:30:03PM +0100, Vlastimil Babka (SUSE) wrote:
+>>>  
+>>> +void *__kmem_buckets_valloc_noprof(kmem_buckets *b, size_t size,
+>>> +		unsigned long align, gfp_t flags, int node)
+>>> +{
+>>> +	void *ret;
+>>> +	const struct slab_alloc_context ac = {
+>>> +		.caller_addr = _RET_IP_,
+>>> +		.orig_size = size,
+>>> +		.alloc_flags = SLAB_ALLOC_DEFAULT,
+>>> +	};
+>>> +
+>>> +	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
+>>> +		b = NULL;
+>>> +
+>>> +	/*
+>>> +	 * It doesn't really make sense to fallback to vmalloc for sub page
+>>> +	 * requests
+>>> +	 */
+>>> +	ret = __do_kmalloc_node(b, kmalloc_gfp_adjust(flags, size),
+>>> +				node, (kmalloc_token_t){}, &ac);
+>>> +	if (ret || size <= PAGE_SIZE)
+>>> +		return ret;
+>>> +
+>>> +	return __kvmalloc_fallback(size, align, flags, node,
+>>> +				__builtin_return_address(0));
+>>> +}
+>> 
+>> It looks like __kmalloc_node_noprof, __kmalloc_node_track_caller_noprof, and
+>> __kvmalloc_node_noprof are exported without any module users.
+>> 
+>> Could we unexport them, or do we need to export their counterparts as well for
+>> consistency?
 > 
-> Yes it was, I don't have DRM git write access (and don't envy that).
+> We must unexport them before hch notices.
 
-How do you get your other shmobile-lcdc patches merged in drm ? Through
-pull requests ?
+But seriously, also we should be careful. How confident are you e.g. in the
+case of __kmalloc_node_noprof? It can end up called by anything doing
+kmalloc_node() if the size isn't constant, or the compiler fails to
+recognize it as such. But I think there are actually many callers that are
+not constant?
 
-> > I've just noticed I'm still listed as maintainer for the shmobile-lcdc
-> > driver. As I haven't worked on it for a long while (and I'm not even
-> > sure if I have functional hardware to test it), I'd like to retire and
-> > leave you as sole maintainer. Would that be OK ?
-> 
-> That would be fine for me. Thanks!
 
--- 
-Regards,
 
-Laurent Pinchart
