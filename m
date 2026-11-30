@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.202.70.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007555;
-	b=C/FuvZKywBXcQWte6Be8USGptYJdLykBrZuqSuMPcBdG0tsfE0k7DBU0hviXMJNfSGUz
-	 GFCo61ItEeHHRwMs5pwNk6fnGu5l8fykz067yDkRvNdxdya/vDNNMLagkqBvJv4waHTne
-	 SVmTOWl3HHyxu2D3cy66hxtRkLdfp7cjkfBmPqlM5zUXKgUGHXPFkVYPIMkbgY0/wRzEW
-	 OTzXXaUpU8DiP76a9jyKfPpX7WdkMkCmTB/2B2+gDaPPWzpNpgKiUUiPywu/f4Hbq2D6c
-	 BD22RaMIFInILfPcesz7n8CjQ5bdQyPXUDsPhlgv35gNGN7zj+/YOPuMCmaIPEHAvgQ==
+	t=1796007607;
+	b=0lSqA541iuJa5Efen90vIquQtRVgl1ymHKw8yMansTSXugIUVWbYhuJeuaAyZduqOqOY
+	 G/455IgExRZS/OvXnLUvqqQYjv5fyRtDEODxtdiu1sNdfZQJIUCE/clLrD/PmD7lhBZph
+	 8lReLlLRXjfBs6LhMl1ydXYkjc5DKhwsrtOJP13K7qwpUJUqortiF1alHFRkqv9fFGLJF
+	 bZOYFwiP1ZHxk5jZe9+y6vFryB/ZXJQoz8wa8s5MokszFDO1uAVgvBj8DCKeZ3OohWIbt
+	 eDDxVnbFzQq0XOszGr8cdjT+8xjn52RLgDiy3a8YLvHICibRwRdgoXsVmQaPYC2g5Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007555;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=nyuq1WVa4NzIULKh5e51YTikq/xwnfSdmqYGTrgg8EAXiRzeO5gyMF82rsyeWH8gFcK9
-	 9JSL/nfn5wxmxbpxn4YuAJjQWIe4pxydfj0mGNSlN67EtkPgo0skIVjbe9k1rFHzad9u5
-	 QXr4Ev1+V69drcDZHzMO1olwpfeEUgYPIEgbtltL+mBToXIqz55+p1RBHiElaNxmCnkwC
-	 t7iRU339uR6kXOw4kYweCWd7u8fo8zEqDADXRjuS9F1fn2/bYLDqfEQYMi0DWVIbcEdVT
-	 heO+cWaERlFX3HZ4mtnQkR5em2ZAWi5G2Fx9wW7/vaRrZLzerTIszG0KKJon3VKSddg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007607;
+	h=DMARC-Filter:Received:Received:Received:Date:X-MD-Sfrom:X-MD-SrcIP:
+	 From:To:Subject:Message-ID:Mail-Followup-To:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:User-Agent:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=/hdzc04HJiN01/oMmFl2Zhlis46k05+178yAr0v9OXE=;
+	b=r9T8UvXHiioovnxOa/Usi2xRi3h+aUgT9QYKzZcHZSyEcD/BLcEI4vdn9eTmBJ4WAunD
+	 n2hxobUMI/TsVUq37cBGM6jfcABHy49k44w6fMyovqiT4pScnNt5NdSLoQuTsQhMRUW3u
+	 JBNJvbkiwkZHtrvaRGwoW6Pj+xOogzG2pzwKKyi3oYn+bifz4AIKj+H+FGpRyw3v5YDSJ
+	 +qNnACSI1NaxMP4VVumEEj4FXpyiUZ2oWxgJMfErz6OpDUYSgc5dj42hocqcQp421WoQo
+	 npRfbcjf6xZ4xwCc31DRxxSkVgu1yHsPHy3aJ51sSa6bm9onjNVI2NCtWa7DLZXrfDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN5FVbPu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDB2606A329;
-	Mon, 30 Nov 2026 02:59:15 +0000 (UTC)
+	dmarc=pass header.from=didiglobal.com;
+	spf=pass smtp.mailfrom=didiglobal.com;
+	dkim=pass header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=oOtpdtEy;
+	arc=none smtp.remote-ip=111.202.70.125
+Received: from mx10.didiglobal.com (mx10.didiglobal.com [111.202.70.125])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 491D5606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491D5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=didiglobal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=didiglobal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN5FVbPu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52CD1F00919;
-	Mon, 30 Nov 2026 02:59:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796007555;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fN5FVbPuLYvv6omPnYT8Lx4ITEdEmf1p0F3nXPfymoLS7d64BlHZS4VGTxwMCCAg3
-	 tNiDJN+uKPAhjrRdK30a1+fU0z2Mtc6nPA2WJq0TsOwdYWly6xeQwUgFQXhUk3jJhC
-	 +DgIGDQUh+iKO0o4WW29lgQ2/d3dUXpkUs1iZH0s51BsR2cwU3mKwdXpGdaYwKCRAc
-	 gk9ZsyGv7UhI/t5km6U9hnB42chkTmSw22t29/svkc+RHTskccOJLN2cWEePXNp6DV
-	 /wpGRR/GIBdBFSBHGae08HKB60LJjGS/fOBj0Wf5/g6j6efq8irsHWdlnSyr9b0sfe
-	 c41xFjSFrNATQ==
-From: netdev-bot+sinfo@kernel.org
-To: Hu Xinyao <huxinyao@kylinsec.com.cn>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] netfilter: nft_set_rbtree: clear stale rbe_end on
- unexpired start element
-Date: Mon, 30 Nov 2026 02:59:14 +0000
-Message-ID: <179600755431.3305.2560932631899691797@kernel.org>
-In-Reply-To: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn>
-References: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=oOtpdtEy
+Received: from mail.didiglobal.com (unknown [10.79.71.37])
+	by mx10.didiglobal.com (MailData Gateway V2.8.8) with ESMTPS id CC26218A085B80;
+	Mon, 30 Nov 2026 10:59:48 +0800 (CST)
+Received: from BJ01-ACTMBX-04.didichuxing.com (10.79.64.12) by
+ BJ03-ACTMBX-01.didichuxing.com (10.79.71.37) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Mon, 30 Nov 2026 10:59:48 +0800
+Received: from didi-ThinkCentre-M920t-N000 (10.79.64.102) by
+ BJ01-ACTMBX-04.didichuxing.com (10.79.64.12) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.45; Mon, 30 Nov 2026 10:59:48 +0800
+Date: Mon, 30 Nov 2026 10:59:38 +0800
+X-MD-Sfrom: jinkehan@didiglobal.com
+X-MD-SrcIP: 10.79.71.37
+From: Jinke Han <jinkehan@didiglobal.com>
+To: <linux-kernel@vger.kernel.org>, <mhiramat@redhat.com>,
+	<dave.hansen@linux.intel.com>, <tglx@kernel.org>, <mingo@redhat.com>,
+	<bp@alien8.de>, <x86@kernel.org>, <hpa@zytor.com>, <peterz@infradead.org>,
+	<nik.borisov@suse.com>, <jinkehan@didiglobal.com>, <rppt@kernel.org>
+Subject: Re: [PATCH v2] x86/kprobes: Fix boundary check in
+ insn_jump_into_range()
+Message-ID: <20261130025938.GA8258@didi-ThinkCentre-M920t-N000>
+Mail-Followup-To: linux-kernel@vger.kernel.org, mhiramat@redhat.com,
+	dave.hansen@linux.intel.com, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, x86@kernel.org, hpa@zytor.com, peterz@infradead.org,
+	nik.borisov@suse.com, rppt@kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,26 +66,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261120055423.GA15683@didi-ThinkCentre-M920t-N000>
+User-Agent: Mutt/1.9.4 (2018-02-28)
+X-ClientProxiedBy: BJ02-PUBMBX-01.didichuxing.com (10.79.65.22) To
+ BJ01-ACTMBX-04.didichuxing.com (10.79.64.12)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=didiglobal.com;
+	s=2026; t=1796007592;
+	bh=/hdzc04HJiN01/oMmFl2Zhlis46k05+178yAr0v9OXE=;
+	h=Date:From:To:Subject:Message-ID:Content-Type;
+	b=oOtpdtEyz+oqbUrqbbUGrTimwRGwwlHSn7GG5rTJJ4GSSe+V3SZsIVclPmDOhcdSW
+	 JILSgDlUvzpfFC3ORgCBFzkba5nxbO4yA1VLx6vP+NNaMwViiQuJvjjRu0LfasCG8P
+	 pQuf2gZv8sgIITR0gjptuWzozDceWaxrNXz66Epw=
 
-Hi!
+Hi Masami and Dave,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Gentle ping on this patch. It has been about 10 days since v2 was
+posted, and I have not seen any review comments yet.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Do you have any comments or suggestions for corrections?
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Jinke
