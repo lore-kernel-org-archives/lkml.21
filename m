@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028674;
-	b=14FrTCyTKv2Db4sXhJ9cmJYzAZmkrgpcdpPiuIdtfuewXqxjO3zUT0bEdNE/9ioQ4Yl1
-	 LxX/S2mWqHJ6nhyV+ltXXdoEgCb3UfMJ/ddtiKHWlvPJf1qbyichqeYHMIKg7Ctc+/BoJ
-	 3mrxZSVB0DXJNpuK4qukvWuupJEP13QFbJPMLu4Q09iVEEpQacOhjsggEVDaP/s3uRXws
-	 JPGT2fFdExNqR3ZxRX8P3f1ZFZn2qMWy8pgCQsJXdtcqQeaM6RihYA9cPnO1XBmiFVo3F
-	 WWXBWExlZsuaEPjUX3Oa1/MxERw2gn3uWVNuI5V0707aVhCVQXyTO0r2mV/fdyJx/oQ==
+	t=1796028701;
+	b=LHrjeS8JafXLoX5wx5oWJuzUU/o6N6h8/AD2kocDHgw8UtIcgPtGc99IEg7vQZ8EdmjT
+	 QDiAOpwzbwi5/iNB5iyvzDFame35Wi2YUEuGrSNh5+/z/oo9j5xFaj8YQqYwOUsu8x7n7
+	 LefBYeA0DxsDhTWjfXLr9PSXKDX2LtiHxg9TALPdARH9i7GGeV1ebQ4juXxkBX+BGnh5p
+	 a+sWoNdIC6k19/maAI4B4ZAliqimngmKn0Y0cSFy8UR9ZQZherH39XTAimISDuizffUNx
+	 mADhb4zyNRAAHoZ4lZiedlFXVPaDr0JNc5DIeI/hFz9vxo4zLeXHu8rsbcd/o91uZAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028674;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
-	b=b/nOvdbqNKcRW8HKamt38bHI4pnWJgz0ZhLGKCiGB8aP1e8WYN6TRK7nL1oO6HZ3OBhP
-	 xoKQIDgKlScKkIpXjcT1bXWjcuaz5N0L6FepcfHSkZcgmhTF7ZtugfjOv+XVcMY4RCisx
-	 SUAaLE4nr5jxixomCAZOfgAUhxzSlXyclDN5yQ/uoXuVeMMr30eCpXmv/ltdg9non7ECB
-	 NBLdPAaEy0AIpMV712FSheYuxAM+yOdT9mCJbDgKeMJF5lPDPCbsgnMhyOLZFSxXVNkHj
-	 tgZHZHpDFieylM1MWSbP2IPgam2aF4hA8z9RfKzhdsuWK9t2/Gr7BSZ7kDNZlzGFTVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028701;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=G/yjw3s2i5TWr4G+ikbvKSWmZXY2NCvMFvoQAXt6xL0=;
+	b=xZ4YDW46wd3j0D0bidwjUBMpyeV804g8nKj3GhkZPDMTLoqzOeWcztEi1nIPvuB3rlrd
+	 r4Id2AgkaFwmVMqGFWY5F3JnzH8VZ/U2Lwm+VxUV7UNaCBLQY+Y+M/DDQ4rXj1dNMHqJo
+	 +jh57FH0OCY1TK9vQb7/QRZUcgiHOMMhgcluWQr8F1dX0RaaLGimiWKjmOr1m5PUsXbvc
+	 G0TcvPLhm8U8j/dbY/7Vs4pwO6w3giiDdcEZtECTCEZUyQFP48zed3e8AygWlACJw2gtP
+	 hDa6v0114rXaSzMYnRE+uaHnVPxScwf2+7YbxV/EZjN2HHtZBf8ZT/0KV6hBgn/JsmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M4skCcGH;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75C5606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:51:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75C5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M4skCcGH
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5786e099cso9706110c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:51:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028673; x=1796633473; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
-        b=M4skCcGHHdainF7PbVJhjZs3yXldPTDSVvi4IPEkZlbWNnNQhjZFJVQCtdK8b0WS9f
-         fJ+5+Cs7E50DsnqiwngOrCIIv/ywyrd6lPc8FpPQypq73vB4KruQkCA7psBzQMmdNvhk
-         qeG2cjZtHXLbLFdcN9E1ojGgFDRg+AxOpFHBeBnqbYmBA4vnMvQvRWY71m/K8tZnE9kV
-         a1CVUxCnNG318yAnYZWZr8vpVPsm69WfR4KU55BCViy/8B/U/5Qu7al68orYiFb5GDau
-         /7F1L+LE7n2qPZv++kKpreulM6PkUpG2mVrTHCLvrFK/G1avgLiju5S2rDvQB9UxAEB9
-         uxig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028673; x=1796633473;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
-        b=25VCjx9ZlMzNRk5YKaHKPLWFwQ3hMddB+E+zuOh/6JDZPAQp77NehaJTU0vXctHiln
-         pxNyu+qCAcOKPVK5DW64G/v22VCaTl8VljPZIGN6UT8vJNXYVkcEP0rQ2zadiZQ8etwJ
-         PpR59oP4mcsKIsUU7NI7+cpiuygprM2bUrQ48zkx+Xm8W5PC6aZg7bxW2p2Ic8TxwCk2
-         8hRcApkWqX5C2cQMQKDYsq2oFapc7KUdhCfo6+WD6uOUhLYIQ+sfrMOcMqVA57STViZq
-         VzE7pkUYExAwzOofXI2tWYojgXC5nQxfp59cteozUt+hF4KWJ9eHmjjaDJ3U5dtFwsGl
-         n/yQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhbcj8RVdC2YyLOUpJyWBtzSd/6Yp7pX16N/3b1McIXEkgrTfYrqD0QbE3eejlyphUXAxhV9Wne2te9js=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8O40qEJ8JfiSa9XChWls5VQj3dBxNCiQWnAR/1KITa1WX+wHGv
-	+1QJ/qjjySyQd6G4M6LQ94LyH8YCghB/vzCrT8SLmkjRnlpzzbW8SYc2AUn+Q0o=
-X-Gm-Gg: AZFdTZe2rBrPFUs1dEGoj9oR/WVZbCP+nSpaSJc2IPIgyo/FtpWMx46DKUUo045HDjd
-	840v1NGhTo0mTecO2IXW3MQX4sBA7posiq16IHMhN4yIUEySSU02TskukfLU3j195pop8yr/jcE
-	rHcvhHulsjOPRKaGMTlOUUl8lWeAverNqFe9vZtYhOSrWa7X0tHLB53FiWxbVZiPyZNjl4q8QV+
-	/l4uaHQHT0qxV88TvdmPBDhm9hwUY0L3PStjp8scJ7ahlxC3LCjBxI9IXfu1aXTztPYXDOZIHJW
-	CxLUgTodkWxq/ChBTZ+o3eXOxihNgXNzllAIdHBlUXID1eDhiHXvdmXxgcDjfpcpuJJNubvGA1H
-	B0KdYq8i7URPgv/4Cj4lL6nRFiV9lfYoYQtVBJjlW3qAF0ugLN1IyL/2yopQRk4M4LfMwiaPAyu
-	ewWfC77G6HKn7KAQVupSS4HdlhzWmq0ggrqKos7S+CylozWFp7yXFDm8YA4qwJiEu3f8/WGvL3P
-	4REjXNCD1JsmqNSyv9tupxBVFcXXI3IaK05mTFl+Oqd/MeTKZhyr6Pim3ml8+J7N1DpwuJayJQe
-	vfOdFCFZh+qqdzgYY5cG/ILerTmzRcpxFpoHj1T5A8zt/6CaTAdcrqVlrwQq1yVYoUE1jqiGL/1
-	xD4/x2jUoNw==
-X-Received: by 2002:a05:7300:c00e:20b0:386:c3ab:ab7d with SMTP id 5a478bee46e88-386c3abaf3dmr4503551eec.3.1796028672778;
-        Mon, 30 Nov 2026 00:51:12 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.64.11])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm122418163eec.11.2026.11.30.00.51.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:51:12 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: atharvatiwarilinuxdev@gmail.com
-Cc: airlied@gmail.com,
-	alexander.deucher@amd.com,
-	amd-gfx@lists.freedesktop.org,
-	christian.koenig@amd.com,
-	dev@deq.rocks,
-	diainquiries@protonmail.com,
-	dri-devel@lists.freedesktop.org,
-	ed@aicharmers.com,
-	harry.wentland@amd.com,
-	linux-kernel@vger.kernel.org,
-	simona@ffwll.ch,
-	siqueira@igalia.com,
-	sunpeng.li@amd.com
-Subject: Re: [PATCH v3] drm/amd/amdgpu: Add 5K Support for iMac20,1 and iMac20,2
-Date: Mon, 30 Nov 2026 03:51:02 -0500
-Message-ID: <20261130085102.1205-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261123102740.1389-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261123102740.1389-1-atharvatiwarilinuxdev@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2160606A31C;
+	Mon, 30 Nov 2026 08:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2160606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id EAB3368BEB; Mon, 30 Nov 2026 09:51:35 +0100 (CET)
+Date: Mon, 30 Nov 2026 09:51:35 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: moncef.mechri@gmail.com
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH] nvme-pci: Exclude Intel 760p on Dell XPS 13 7390 from
+ simple suspend
+Message-ID: <20261130085135.GA11399@lst.de>
+References: <20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,11 +51,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Hi,
+It feels like we should just ignore the StorageD3Enable for this model
+entirely.  It obviously is safe as we do that for various SSDs.
 
-Can I get an update on this, please?
-
-Thanks,
-Atharva
+On Mon, Nov 30, 2026 at 01:45:50AM -0300, Moncef Mechri via B4 Relay wrote:
+> From: Moncef Mechri <moncef.mechri@gmail.com>
+> 
+> The Dell XPS 13 7390 (Comet Lake) firmware sets StorageD3Enable for
+> the NVMe drive, so the driver applies NVME_QUIRK_SIMPLE_SUSPEND and
+> puts the drive into D3hot during s2idle. With an Intel 760p/Pro 7600p
+> (8086:f1a6) in D3hot, the PCH never enters S0ix: the package is in C10
+> for nearly all of the suspend, but the SLP_S0 residency counter does
+> not move. With intel_pmc_core.warn_on_s0ix_failures=1, a resume from
+> such a suspend logs, for example:
+> 
+>   intel_pmc_core INT33A1:00: CPU did not enter SLP_S0!!! (S0ix cnt=0)
+> 
+> and the SLP_S0 debug status shows, among others, PCIE_LOW_POWER,
+> USB2_SUS_GATED and MPHY_CORE_GATED as not met. Over several overnight
+> suspends, the battery charge dropped by 1.5-1.6 percentage points per
+> hour, roughly 0.8 W based on the battery's design capacity.
+> 
+> The platform does reach S0ix in runtime idle with the display off,
+> with the drive in D0. Keeping the drive in D0 during s2idle, so that
+> the driver sets an NVMe power state instead, restores S0ix:
+> 
+>   - nvme.noacpi=1: 556.8 s of S0ix in a 596.7 s suspend
+>   - this patch, all devices enabled in the BIOS: 556.5 s of S0ix in a
+>     596.5 s suspend
+> 
+> In both cases about 40 s of the suspend is spent outside S0ix. Over a
+> 20,995 s (5.8-hour) suspend with this patch, the battery charge dropped
+> by 153 mAh, about 0.38 percentage points of the design capacity per
+> hour, or roughly 0.2 W.
+> 
+> Add this drive and laptop to the combinations that ignore
+> StorageD3Enable, as is already done for some Kingston and Samsung
+> drives. The XPS 13 7390 also shipped with other SSDs, which were not
+> tested, so the quirk is limited to this drive.
+> 
+> Tested on a Dell XPS 13 7390 (i7-10710U, BIOS 1.29.0) with an Intel
+> SSDPEMKF512G8 (firmware 7002), on 7.3.6 with this change applied.
+> 
+> The analysis that led to this change, the patch and this changelog were
+> produced with the help of an AI coding assistant (Claude, by Anthropic),
+> working from intel_pmc_core debug output, suspend traces and battery
+> measurements collected on the affected laptop. OpenAI Codex reviewed
+> the analysis and the patch.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
+> ---
+>  drivers/nvme/host/pci.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+> index 076603df0..1bb88898b 100644
+> --- a/drivers/nvme/host/pci.c
+> +++ b/drivers/nvme/host/pci.c
+> @@ -3874,6 +3874,16 @@ static unsigned long check_vendor_combination_bug(struct pci_dev *pdev)
+>  		    dmi_match(DMI_BOARD_NAME, "PH4PRX1_PH6PRX1") ||
+>  		    dmi_match(DMI_BOARD_NAME, "PH6PG01_PH6PG71"))
+>  			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+> +	} else if (pdev->vendor == 0x8086 && pdev->device == 0xf1a6) {
+> +		/*
+> +		 * Exclude Intel 760p/Pro 7600p from NVME_QUIRK_SIMPLE_SUSPEND
+> +		 * on the Dell XPS 13 7390. With the drive in D3hot the PCH
+> +		 * never enters S0ix in s2idle sleep, which more than doubles
+> +		 * the battery drain while suspended.
+> +		 */
+> +		if (dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
+> +		    dmi_match(DMI_PRODUCT_NAME, "XPS 13 7390"))
+> +			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+>  	}
+>  
+>  	/*
+> 
+> ---
+> base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+> change-id: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
+> 
+> Best regards,
+> -- 
+> Moncef Mechri <moncef.mechri@gmail.com>
+> 
+---end quoted text---
