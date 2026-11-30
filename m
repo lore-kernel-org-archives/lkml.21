@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033702;
-	b=Qr15gBpmlckldvJBvCkN6nqIPrsBJKE65YyVGuwSBSmHw6O3faP22XQVsooH62olNqyo
-	 0KwTmV7F9/MFelLAWj/rsQx35kFXGwvnIJ8rFQw48QU+JvAMMavciOlQxLacQsevgAixP
-	 zToZN9Fci1BgUAX+TGEMX63URwH/CUnfakl+U4IJnDnvALDa/Om0RpdqE4K5xHMIAnPwA
-	 uKILNbb2W9VV2sqUEuRivzEakzPRE2t9m0lNpVtM1oVvaz1TbcNXlbtCARIzCFCble4wL
-	 vV9xDwOd6vkx9pKgCWb8inI+ectmiawK+cl5HTAVBGqGuHjtUYAxfV0PTr1yvkxcxcA==
+	t=1796033744;
+	b=w8/7/yhqLEub0yD5zERogyV4yDxNIff0x8NL6l6CXeAlQzAe54QhuyIfkQpu5Psot++m
+	 E3jZf8PX3Iw2YZPrKbg98YjzlNnr1vaC6UHcH5+ica+2GsQa3/EXNs+u3sCF9g9AzVSll
+	 jYCp3yh6jzsT0HvDf6eUriU81Hq+O0ZDcmkIZ9QN+Wo2n1GJgoEHui45ldtJhqMMzpG9f
+	 Au2+cE1M42GjWyKvTiF/lv/BLXkgkUM8CDd8z2u6ua2J8OX1qKBhWz/pcNktlfu5D/qGZ
+	 IXMe7uXanin9xf2GtgX+9E1Sd3HODy5JSV3I/sv+sf5a2Su5MB1+hpDi9nsYRWAKneQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033702;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=m1hPDoVfOgk6A0kTR1UDbxiEdNexoAUfiznW0Lk4J/A=;
-	b=2FLEfXy+ui6ej59FCy44oQ6utV8KgIBnuhBLqmZCJBx7YH30zt05ZzW0+VwXnOfj+N7T
-	 YBl21xBCMtLBy77I4ZWf/yRbOn8tUfYf5btO5KzXlfgiUsbe2AJTjkmTh5evXIwTDHSRF
-	 4HJnCMVJnWcum9QtRiPcwd/9i6MHRQqt75qxu80lnmutBBngLS3rubaLXQyqGVodfNi8M
-	 0pw+hX2XWLlWgWrft0fo5CSGGIxqaLVgqM4AlAQRplyVop9awfT2ack8WhyTewFeSkmr1
-	 57SjerqFSPA8H4J5vmk42WDaRgkGai7P19n6Xf0ZjhIW7eUEq0P+oEjDqRSMoo1AZUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033744;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=L4XN97MWScRHUJmEQ1JgIluTlif1W4b1EvwWjPbbOTM=;
+	b=NoT6VhVB+Xv1lwmjaiuark5qY3wuelKMx4KOSMcYofuy0MyjzL4eO/IMc1nmASRAPIgc
+	 dN9lnW6hH1r7nt4cY5wrvV3R3DCFIn3/HR0JqojDoI9mgWJ4kOwJbjTgVj7+oXohZUJju
+	 MR0B4/Urq/tOM+t/B9YEPWwOONIdq6Mj9TYzVAt48umuMCx6SJCz9dyEOiGLwJ6iQSLyU
+	 u4JySt1bR8rCoKSKZFb9BAnhYvYuT3ex/RB7T8ShQKqShDrWJlxyAk1lM9JHmej6mfHt8
+	 J/bbe4rJQdVGhYPIJOKbR9z/OOKfsbrC3Z5AoylfpeHysbVqztphBlxGatN8FT29UQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RHTM1eMd;
-	arc=none smtp.remote-ip=95.215.58.42
-Received: from mta1.migadu.com (out-42.mta1.migadu.com [95.215.58.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB53606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:15:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AB53606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tB8LDjWU;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EA8C606A31C;
+	Mon, 30 Nov 2026 10:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA8C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RHTM1eMd
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mdPk67+4B7Ko390QW98fYNYmOBbWIm1qyfD2nZ8wODc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796033699; v=1; x=1796638499;
- b=RHTM1eMd7DAesugZD+c/LQunM8xQ8zjwSNPAKrMJgFlWmjmngAvRItawI0JQBeGzLT0fKcyL
- enlAkP0tPaohx8KKq/TCa8do594xrEuoC5sld3+V8jAjvG3msZrHBIEpGudlki9aMNjMdoMvY0R
- i2CfDLDl4Fq9CrgJArGuhZzY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a032312720cf9849;
-	Mon, 30 Nov 2026 10:14:59 +0000
-X-Mizu-Trace-ID: a032312720cf9849
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <88713b2f-180a-4ed0-9626-53f1ae4af9f5@linux.dev>
-Date: Mon, 30 Nov 2026 18:14:53 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tB8LDjWU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BA4C41595;
+	Mon, 30 Nov 2026 02:15:39 -0800 (PST)
+Received: from [10.57.63.145] (unknown [10.57.63.145])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BAE853F86F;
+	Mon, 30 Nov 2026 02:15:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796033742; bh=Sr9YulUeTNerVEB7XaNfy1UUPPzICXKS+08QagY6Zh0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tB8LDjWUwZtFAF9VKiN9M5JAso5fUWsE4mWRS1B36hAawHHobZNUIcG95Xtyv9csJ
+	 er/FcW1lZMU8k10K1XhCNLCa5SpAQuXNIQMimD0+YuRVnC4unppVmhpI2KdsYL1R3u
+	 GhgqfHzWkbcV7WaNHqA3BTZ3Edj7qRXDuWKSZobA=
+Message-ID: <a0a93b99-6703-4397-9c4d-286299bf3a91@arm.com>
+Date: Mon, 30 Nov 2026 10:15:33 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,131 +54,54 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, josef@toxicopanda.com, axboe@kernel.dk,
- ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com,
- daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn,
- ameryhung@gmail.com
-Subject: Re: [RFC PATCH v14 1/4] blk-iocost: add BPF struct_ops cost model
- support
-To: Tejun Heo <tj@kernel.org>
-References: <20261118131029.797007-1-cui.tao@linux.dev>
- <20261118131029.797007-2-cui.tao@linux.dev>
- <e7400e9857d370843a5e9f099ca470fb@kernel.org>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <e7400e9857d370843a5e9f099ca470fb@kernel.org>
+Subject: Re: [PATCH v4 08/11] KVM: Allow architectures to reject memslot
+ changes before invalidation
+To: Fuad Tabba <tabba@google.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261123104233.95710-1-steven.price@arm.com>
+ <20261123104233.95710-9-steven.price@arm.com>
+ <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hello, Tejun,
+On 30/11/2026 09:05, Fuad Tabba wrote:
+> Hi Suzuki,
+> 
+> On Mon, 23 Nov 2026 10:42:28 +0000, Steven Price <steven.price@arm.com> wrote:
+>> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+>>
+>> The next patch needs to reject changes to a realm guest_memfd memslot
+>> before invalidation. KVM currently invalidates the slot and calls
+> [...]
+>> Move arm64's existing pVM checks into the new hook as part of early
+>> validation. pVM invalidation uses no_stage2_unmap_range(), so the realm
+>> case motivates this hook. Keep resource preparation after invalidation,
+> 
+> With the Realm memslot restrictions in patch 9 being dropped in the
+> next version, is this hook still needed? pVM invalidation doesn't
+> touch stage-2, so the pVM checks could stay in
+> kvm_arch_prepare_memory_region().
 
-在 2026/11/30 03:10, Tejun Heo 写道:
-> Hello, Tao.
-> 
-> On Wed, Nov 18, 2026 at 09:10:26PM +0800, Tao Cui wrote:
->> +	const struct iocost_model_ops	*attached;
->> +	struct bpf_link			*attached_link;
->> +	/* either NULL (linear) or ->attached */
->> +	const struct iocost_model_ops __rcu *bpf_model;
-> 
-> Can you put these inside #ifdef CONFIG_BLK_CGROUP_IOCOST_BPF and go through
-> helpers with stubs where they're used outside the struct_ops code, e.g. in
-> ioc_cost_model_write()?
-> 
-Makes sense. I'll put the three fields under the ifdef and use helpers
-for accesses outside the struct_ops code, with ioc_bpf_attached()
-returning NULL and ioc_bpf_model_set() being a no-op when BPF support
-is disabled.
-
->> @@ -2657,6 +2723,41 @@ static u64 calc_vtime_cost(struct bio *bio, struct ioc_gq *iocg, bool is_merge)
-> ...
->> +			cost = model->calc_cost(bio, is_merge ? IOCOST_CALC_MERGE : 0);
->> +			return min(cost, VTIME_PER_SEC);
-> 
-> Maybe calc_vtime_cost() and calc_vtime_cost_builtin() can take IOCOST_CALC_
-> flags from the callers instead of the is_merge bool?
-> 
-Agreed. I'll have both helpers take IOCOST_CALC_* flags directly, with
-callers passing either 0 or IOCOST_CALC_MERGE. This keeps the builtin
-behavior unchanged and aligns the helper interface with the BPF
-callback.
-> Also, what's the justification for capping the cost at VTIME_PER_SEC?
-> 
-The intent was to protect the downstream accounting arithmetic from
-unexpectedly large costs returned by a BPF model. For example,
-abs_cost_to_cost() multiplies the absolute cost by WEIGHT_ONE, which
-can overflow with an arbitrary u64 return value.
-
-However, VTIME_PER_SEC was chosen as a conservative per-bio bound
-rather than one derived from the accounting arithmetic. I'll revisit
-the bound and check what limit is actually needed.
-
->> @@ -3535,11 +3680,12 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
-> ...
->> -	seq_printf(sf, "%s ctrl=%s model=linear "
->> +	seq_printf(sf, "%s ctrl=%s model=%s "
->>  		   "rbps=%llu rseqiops=%llu rrandiops=%llu "
->>  		   "wbps=%llu wseqiops=%llu wrandiops=%llu "
->>  		   "flushiops=%llu\n",
-> 
-> ctrl and the coefficients describe the linear model and don't mean anything
-> while a BPF model is selected. Can you add a name[] member to
-> iocost_model_ops and print that instead when the model is bpf? Something
-> like:
-> 
->   252:1 model=bpf name=<name>
-> 
-Yes. I'll add a name member to iocost_model_ops, validate it
-during initialization, and print only
-
-  252:1 model=bpf name=<name>
-
-when a BPF model is selected. The existing output format will remain
-unchanged for the linear model.
->> +static void ioc_bpf_unreg(void *kdata, struct bpf_link *link)
->> +{
-> ...
->> +	/* del_gendisk() is in progress or done. ioc_rqos_exit() detaches. */
->> +	bdev = blkdev_get_no_open(new_decode_dev(ops->dev), false);
->> +	if (!bdev)
->> +		return;
-> 
-> Looking the device up by dev_t again here is what makes iocost hold its own
-> reference on the map and handle the window after the bdev is unhashed. I
-> wonder whether it'd be simpler to make .unreg the only detach path:
-> 
-> - .reg keeps the device reference it already has and stores the pointer in
->   a private member of iocost_model_ops, like hid_bpf_ops->hdev. .unreg
->   reaches the queue through it and drops the reference.
-> 
-> - ioc_rqos_exit() runs under rq_qos_mutex and can't detach the link
->   directly, but it can queue a work item which calls link->ops->detach()
->   so that the usual .unreg runs. It'd need to hold the link for that,
->   maybe with bpf_link_inc_not_zero().
-> 
-> The link holds the map until .unreg has run, so iocost wouldn't need its
-> own reference on it. The device reference would be there only for .unreg
-> calls which run after rq_qos_exit(), from the work item or from a link
-> close racing the removal. Can you add a comment explaining that?
-> 
-I implemented the workqueue-based approach locally, and it passed the
-same validation as the current implementation.
-
-This avoids the dev_t lookup in .unreg() and allows the link to hold
-the map reference until .unreg() runs, removing the need for iocost to
-hold an additional map reference.
-
-I'll adopt this approach in the next revision and add a comment
-explaining why the bdev reference is retained until .unreg(), including
-the case where it runs after ioc_rqos_exit().
+Indeed with the memslot restrictions gone this hook isn't needed.
 
 Thanks,
-Tao
-
-
-> Thanks.
-> 
-> --
-> tejun
+Steve
 
