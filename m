@@ -1,130 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038998;
-	b=ykiBUGPYwHmpdzTPNA1IWGPtIZNkHhJbPBzAI7rEkYpZT0w+gZGhQGpJH9ajewIfNqIr
-	 X14coZoJKizfjKRG9r4GDdDcBNHZhr59QytDlFARhX3Wg2+0WeaYEBgEUTmxMjKFjuAwD
-	 s3UUycihyl+m+c2sRdJI/aiZ9T++8//HZBX+mgaycP6udOYVDS94OdfYCqVL0PhuXKSm2
-	 IvsVMVzIczPTBk7+8Mj4j4ZhlPjwnPM/Auc30Kh3mLdKOo52fuUK0RFT86CMEyt6gP2zO
-	 2gcO5/7ni1Ukv/24+BsOwlUzd5GFZLr7Cik7KA8GpQovRKUtcNh5uYwJrsWbhArtQrA==
+	t=1796039068;
+	b=nMrADLHZLOtngUsKdWu/2Vfqp/xxj5ThgpGYJ993SE52HrSYlKYHB3q/JlP73SuZUC9x
+	 6plKAuPNms/bR68o1fxq3D0CJi597jQ6+5ojAun1XvasM3dh+9VeeiJjjCFhmiQDchQCu
+	 +tZzhFB9fYtovyDrQXHB9DWupIoGW5VXgbCDLFYIa4rG3U4J+Lkr4jUegqStmZcXQP7uC
+	 +qkAEBeQlAFPduRdNpqG/WychxvAbHnYhzixy/LP6QMv4ncw2MehV8LzoZ8iGTwrb1gpw
+	 8w+skzMufHskLi6RDNtGamyM5XvSAbeIsgSrMmS/jNRMwETnxd4OoF0wYT2zVNZulMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038998;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=M2zBNGFzV6efolhQaBOJuOdJsq5jt+kB41pQ/FZ79+4=;
-	b=Z9OW4axgXg4egUFd2kAoe6U0cmdvrBhNx3PXg8BGTd9cVDW9mbQKRTzdePPtXL/nMVID
-	 Q5RRKKYyZETxRoFPG2UA6vuRCJOty6U01l9CYDKKxk+Hgo3+JI6NxpIF9KKBqyK2Xe85j
-	 tHyx4IaKSSL2r8ouWJFxgU0fdouMp/sebXc37D2unLOQk+XsC286gJwC7cTf6alhxpjI1
-	 Y02rW+GZNHd+rBrSa2eR5NlDv53GoDo2Fx24N6Ct22rlgYkJqAByj0Mq4xMUoKQBOIIzi
-	 G13Ewvim1TtNHtq8jeqjxOhFiGERLLcuYlNnqr9HHTRc3YUjyAN7FDFxsb0DeVJ++sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039068;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CCl1oySNtuNK0FtHZD3qe3FLhdLCVQW8vJndi9F5Bv0=;
+	b=dnMgANNH8591VrnoThMAR86sKZYPout9CrZGMaP3dqEBNs8igzyjAd95O0Br6pqsI8PW
+	 OPam9f+/qlr3b84gCK3twSpJFEDNZSa3wO3AXu99mjwoqo4tfMB71xt4sXhs6QrzxB5SY
+	 ZwrzsRtKNqB0hjl69imLVxzk4eSlSB5qGkFzuT86MuOHaFALRE/J7A6tunCwX+JMhGIm2
+	 Nz6q0eYV+zDh2X0ohx0swP8wKtvSe023GV4zUhtOSlvV9YQi1hFkK2N4yp05buvzA6Esp
+	 trETqEqfSiv4JdmssKA07m6AFymhm31vH0EfUCRoiZk9u4OY/FcQDa6Xphr/RSufvHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=qrxTbMzz;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=lnmgE3QI;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvUEm4s9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD89606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD89606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C8AAC606A31C;
+	Mon, 30 Nov 2026 11:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=qrxTbMzz;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=lnmgE3QI
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 851211402D6C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:43:16 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 06:43:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796038996; x=1796125396; bh=M2zBNGFzV6
-	efolhQaBOJuOdJsq5jt+kB41pQ/FZ79+4=; b=qrxTbMzzh3qkZiKSvmNUjd+jNe
-	z2JJ0mtwbpv+w9/n9MXEh7N3vmmV8jj8snI5WloGesFgvJbhd5ognFFS67BXGyNd
-	6SryZXQvS7SNcXC5plKzI6AmQjKESEGKJya5L+v8tywkaQw9+PsV+M2OdznoBoOR
-	PPqFzaMf677qyvpGNHkQUo/eV3IXBGOQ6g7bmAwFl8Zefo/ceBQWe0aMBVmnwSSw
-	tB293cyJbc0dp69vUSwuB/wsip4lMGksNS8JAyEFjlnUXPlPG4jfD+7Yp9NsbbmU
-	9H9FECjAvAy/gyskc9WhqIRwDhQk8JJ76tvvX1jrdDVMNE32ier1vedNmUWw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796038996; x=1796125396; bh=M2zBNGFzV6efolhQaBOJuOdJsq5jt+kB41p
-	Q/FZ79+4=; b=lnmgE3QIkkHV4gZQ2N4f6YyWlf17fYd2MgQkMXb8Mbt9/b5K7OR
-	UmWWmZvY4FMuGI6x3vaQ8Jv5rjyWIUPmRG5hJLTpUiTyNr4sc4vd4ckV4Jn7orLc
-	gbL+j/nbzXaItayCm6n8CHyMGPc3HP/G0KabUOxHpYBd3+wRHh3komlSQylGHQBL
-	UVJxAu4aWIaQqq9KB7Sk7/fxZj61WR3+RlpCU4YjgR3NKKKSPfYGpiywELiUeNUH
-	X36S06+MuT/hUjhoEWvF3KFm3TjCYa9E6lWl8Fy+FDQUD3aKlIZsv8ofobwYnQc2
-	q9SAflw3l7IfrUt3+8ZgNUd9qCVtuTF/JZw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796038996; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:B1JGPOD2u/JCtMS+lpXsEx7Qckt1pj48XenwVjtt6VsCa2i
-	KBtt9/KD4vUswkh+BsOdSoKl2U0Go2TtNTWejCQlCyJTawSaT9rA7dICYDyP+jfH
-	KmCPdScq5BTAWtlMrNKem0C2qX1r5/w2gsChc3aOTMEoo7m5QJetsTBPNVJcHYCe
-	ylq4lFWHJWRB24Tc5VDe0KxQHUMO1/YjP3/l/4Ov1ZEjRRP5WAhhgW/f7Qd0V8vT
-	S096pbcVefgIJ66dh8/kS1eCy37UM2PDUpn59URmTWgRgfv9bWwIeM3VMwAg60S3
-	iZDXbYb8Z6tUHGxzvzjgmZFlhOhl4WCN9kQRM5g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:cLdFQTU7VFt4TWebOHq8hNo5kAyYBhLmpfpdsdQzAGg=:J6cPdX+5x9Rn/fzohPRd8dofuHAam1Ijf34e93i38+I=;
-X-ME-Sender: <xms:VGENa9rEtrVfHz30Pggtc29Z9fMPqCa_gB4yEpV6qWV1pCmhW9Eu-w>
-    <xme:VGENa792J8Z2aT6M5ezrESrB1UYnGr1GbUoFnCGQ_d1LfB3Ay-y9mITQgLgw08H7A
-    bXDrC4Ewls12WMp_kpq41Ad7FMR76FGzCCj8xOS_-A6ZASOFA77eW1F>
-X-ME-Received: <xmr:VGENa73LhqcDLyXrsYcm-QRwD1kUFJPs4f5G80Cfbl66rgWjPhVtOr3tyCU9yyr-fs8NCGx2QIyUCeOnYmOPckTfhTxYOZUwZNo>
-X-ME-Proxy-Cause: dmFkZTGGD/IAmoYS9AVYiUP4XxDm3FdNDQ2qODwnu5+rUGe78rnzT8DLagS0oHcT16yyet
-    +xq6BxMcTxvSrgqcZplgVjKEbHlzQEClFwC0kmK5lFCajBO930dJm5eh3yH7gn6DD5tL5c
-    ooSBEQBCFrV/vwJigiWFeacZyfE11jqF9ll9OP/VW59QEbjsi4INO/PJHjVsu2xi2+puh2
-    lau0uK35kjunOEBKbh40TxIiGF+hTsU7RUsDit3SONBau/Dr/+j7Oy2jIR0ZKFdgRxrul6
-    BuvcuEJZS1CoagLjx2enlqRoOACUVyFQ/vxLMDe2sKJfGA6BE6HtpC8NM0K/oWCll2I9Qu
-    WELPvhLVBRUrkxPm4sQCGw7rVo9euUtIDICh5ygmimyM+TtmlaZTU//QaivZdAva8L3Tzs
-    bM9rRnozFI2MAhSPNBh/B9CeN6jIfdWmhib0SEJAp8tQa8EzFkOS4UDVqaZ5L3qOUdOYNK
-    lDnYIU8tl1DGBdYvWj5JE2eh0EwFU69sk7YdLdSj+0cZhBMscVzj4dGi7JkKICDZKkm0Kj
-    lkI8JNE5UThg6MWLNhNpwyxJG8NpLQfZWrHlFmU5DuyvdQ3w+nwUCvMWMMeG3+6vgKSx/t
-    BsyFcZJ1MOGzl4Me+0b/SUjm6MzVQfUia0ohJJ/k85hLd8PUMVlxkSltULsA
-X-ME-Proxy: <xmx:VGENa2BM8XAPZtp5RN0WJBQ6L1TtR5h7i_O2GgkarYnyWplr1qWtgA>
-    <xmx:VGENayBhvUws44J1GhC5OAOrTgz7X5l9mGvi5wLTB8XHUo7tKoGJKw>
-    <xmx:VGENa3PzCj4Cit-L-FOSeoCfILuwWWO8iGwQp0sxRBy_3MikbS2JjA>
-    <xmx:VGENa8OsJnaqbRvaZLidBHnNfb2vmxJPzkpB8QTzLrOLPg4_aKlMbw>
-    <xmx:VGENa5g1PTzSUqWRrfvd-Vqg47kt1lf0MtTXaayLDWNiVJveQzh2AjZo>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 06:43:15 -0500 (EST)
-Date: Mon, 30 Nov 2026 12:43:13 +0100
-From: Janne Grunau <j@jannau.net>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
- handlers
-Message-ID: <20261130114313.GA41778@robin.jannau.net>
-References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
- <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvUEm4s9
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B6ACF1F00898;
+	Mon, 30 Nov 2026 11:44:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796039068;
+	bh=CCl1oySNtuNK0FtHZD3qe3FLhdLCVQW8vJndi9F5Bv0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OvUEm4s9jtjIFABdmxi2K20/qFmi7coCl+B6D9b+gQjeU0fcHg+mRBz2iU7Oy4N70
+	 qN73kPkMpzRUFy0sl3y51y8IYtc7IAUYnCO4u3rz7s/6Q4yypFocyNgHlc9ShwGKYk
+	 CMDArR+WKHUoez3Pm5jvWoUcg4k9Bgq/JXh0qvszBH6leoQNGIzoN3S+HbJEkouBXX
+	 gBkjWpkrsAx8GHxSkFU0LHSttpXtzA1d45xt/EF7e8DwvHZywEKv96u3h6X/Ddgaj/
+	 MPMfchKaRcP8PGHBLwWVv8QGgeh2psfA/9zm03Sj7nMl/q8SlkV8dzQVe8fQXenEvE
+	 djI7xpAyLEJ9A==
+Date: Mon, 30 Nov 2026 12:44:26 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Guangshuo Li <lgs201920130244@gmail.com>
+Cc: Thierry Reding <thierry.reding@gmail.com>, 
+	Ed Blake <ed.blake@sondrel.com>, linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, "Rafael J. Wysocki" <rafael@kernel.org>
+Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
+Message-ID: <aw1glnQQMZoul459@monoceros>
+References: <20260918033017.3441183-1-lgs201920130244@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,35 +57,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="v5emhtygp57xahn7"
 Content-Disposition: inline
-In-Reply-To: <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
+In-Reply-To: <20260918033017.3441183-1-lgs201920130244@gmail.com>
 
-On Mon, Nov 30, 2026 at 10:17:44AM +0000, Alice Ryhl wrote:
-> Currently drm ioctl handlers return a Result<u32> where errors are
-> translated to negative numbers and values are converted to a
-> non-negative i32. The values above i32::MAX are considered erroronous
-> and mapped to -ERANGE.
-> 
-> While teaching the Rust for Linux course, we ended up discussing the
-> above after a student found it confusing and asked about this return
-> value. Of course, the students knew that the C side returns a signed
-> integer, so it's not clear what values about i32::MAX would mean.
-> 
-> Based on this discussion, I'm suggesting here that we change the return
-> value to Result<i32>. This means that there are two ways of returning a
-> negative value to userspace (either Err(err) or Ok(-x)), and that
-> userspace cannot distinguish whether the driver did one or the other.
 
-I'd argue that userspace is not the main problem but allowing more
-sutle variants of `Ok(EINVAL.to_errno())` in the driver may hide bugs.
-I'm not sure what happens if the the ioctl returns a random negative
-number and not a defined error. If that ends up in userspace's errno it
-is probably confusing as well.
+--v5emhtygp57xahn7
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
+MIME-Version: 1.0
 
-Would be using `Bounded::<u32, 31>` as return value an option? Do we
-even have DRM ioctls that return a different value than `0` on success?
-If not and we don't foresee ever adding them we could simplify the
-return value to a plain Result.
+Hello,
 
-Janne
+[adding Rafael as expert on runtime PM]
+
+On Fri, Sep 18, 2026 at 11:30:17AM +0800, Guangshuo Li wrote:
+> img_pwm_probe() enables runtime PM autosuspend with
+> pm_runtime_use_autosuspend(). The probe failure path disables
+> autosuspend again, but the remove path only disables runtime PM.
+>=20
+> As a result, the runtime PM autosuspend setting is left enabled after
+> the driver is unbound.
+>=20
+> Call pm_runtime_dont_use_autosuspend() from img_pwm_remove() to undo
+> the setting established during probe, matching the probe error path
+> and the runtime PM API requirements.
+>=20
+> This issue was found by manual code inspection.
+>=20
+> Fixes: e690ae526216 ("pwm: img: Add runtime PM")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+> ---
+>  drivers/pwm/pwm-img.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
+> index 91e0b19f0c08..c0747f5e0020 100644
+> --- a/drivers/pwm/pwm-img.c
+> +++ b/drivers/pwm/pwm-img.c
+> @@ -339,6 +339,7 @@ static void img_pwm_remove(struct platform_device *pd=
+ev)
+>  	struct pwm_chip *chip =3D platform_get_drvdata(pdev);
+> =20
+>  	pm_runtime_disable(&pdev->dev);
+> +	pm_runtime_dont_use_autosuspend(&pdev->dev);
+
+What is the effect of not having that? It that relevant at all with
+runtime PM disabled? If the worst effect is that the device will have
+autosuspend enabled when it's probed the next time, I think it's fine to
+fix, but I'd drop the Cc: stable then.
+
+Would it make sense to let pm_runtime_disable() call
+pm_runtime_dont_use_autosuspend()?
+
+Best regards
+Uwe
+
+--v5emhtygp57xahn7
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNYZcACgkQj4D7WH0S
+/k4FfQf/U1QUeSwysflQXloOcRtlg74jZ+N0pZq9nUTtzEstoMvOBUVMlyu3/PQ0
+W0okfPxV8Oi5d31N/CTH3sbf7XMDR014qUKhrjeRS+wAvisZPf39+fy66JpjWfxQ
+O+VUbZVFIke7E4Qf8hQ3BQWfF6kO7w/pbZfCgkVO3PK7ouduz7T9tilvoLzKXzWD
+iWJweujY2Vmlw6praBv4ywMl/GW3MkFilUsRRkELd8PASzQ/lyJwDrngK+Tlukjj
+0tGzDgqhVBvx4O5Xrjhf4Itwa6Xc1rkrGCxRg+0M3x0j7HbO/IO0+MFfYqj0nUOM
++lJQTLybVD/mKWKrQHXAkkpzawSC9A==
+=EPp2
+-----END PGP SIGNATURE-----
+
+--v5emhtygp57xahn7--
