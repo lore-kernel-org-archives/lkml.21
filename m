@@ -1,88 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.135.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077168;
-	b=urBtRMD7GcHfiDs0EXJe5aUJbamyEIFXFlK3EIxbmduxBpolTOJCKcS3/jERR+ThcRTz
-	 28yY/+dBiFSauyPTzRJFnZbQIVaZ9eGqutVtuFtgh9Kas2RcVEpwpUvwL4oJtrC6qq7Vv
-	 bsBByKpk41TVh1bQGUaS7omkqLFeFbmVvO0fjZdFqcdjSkDnS0RgYt+rslXDoseqskCmg
-	 ZVsP0va8xnX+6WzBtyPquEiRUpdoKM2xh2x9TwHBtKiTsq7pCUFL4UaZM6i4iDm3gjjDH
-	 wuFmtvO3YSsRDFFKflPboPJJpzfgxYjF1ovEgiMOtClgSL81XKaG53v7CSjJBKdtPig==
+	t=1796077171;
+	b=vp8VwXWz86P1MHV0xc9a+tqtMP2QiPHjVdgZNA+k3N9bQQlddGSVOZzmtAXxkPbkp1Xo
+	 ZDjZAlYf84G/4fnF6MDcn1DKhaUZdQPKEBEtJTgw8eulK3VdiC8LROwD01r3OSx2U5VvO
+	 EUYx9lzzJnUo/5cZ2igld+CMPboviPmehSoEr5H0m+qLjPIggGn2XgffiZSznItYaw8g7
+	 gFPhEORP45TQ2kakJlOVedX3JzCkYikFPPtEstMsuXMKEl19SzJ7+hKeOP42BxKWnBqBk
+	 8TbsQoa6GRW+UNF646cD9UkBIyNf36p23ygu21snjsFgjCnT+sCVuXPktT+jJhW0R9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077168;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
-	bh=l+8WGSlI9mfSEu4i7akS7NW8kSf3CMa+9ljz0SpnjPQ=;
-	b=2lxQnlQ+YoX+OXOeL8VQD6j78wlQ/EMcqpIokjDb7ZBYLqzVoxp8J4y8vIn/roQceVAv
-	 ys5vMDeDQAAN3tm0JNVWHGFNw+cWs1AbG9d0Q43BD6kdgzITsY3ql5jjJo0YfTvnoBeQF
-	 GS7D2+B3OD928dnDR9iphl/Uksn60XU4n5IK6B/K2oabgnYVKe5s0fLpn095OkCs5AzY+
-	 PZXxYh6DEJzZOefDQkus7T8BpwkcQiqS5XZXfUCHxwfqau4aWLXoUXPaQuz2Uyx0gV8Kr
-	 BHGBhsMlDurE6dbxlNa94K1/8GiNtmDbXJQ70KK+9TINycgnbSgGnB9tPfw6sZQfI7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077171;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wTd5f3r26FTWB/mMxboPGaAGJF+mYFccplt1hMP9x8c=;
+	b=aeCXCF9vJeJ8yR84znxaHBf7jxM+n0kg5pAHiTxsDs4f/fqzju6sFTRia7AExPyDYbee
+	 D4d9AYIhW5jXHtHwSh74VQlYbBKWV8WnFomxDdjjn6re/j3Y+zQ+gSb/CTcbcTz+AKbl+
+	 mmLkeaWLUMFlhiR5rPKo/S3gXL8M1MCMkv/VkoXHfP3wLcrd+izY6kqxdV1tyya7FG9Pu
+	 mrddW/g1xslfbHociBE/xJFAxZ1wXS4bcR5q1XyHmONEJT6foXOWCtv7RP78xkKhpu/hh
+	 AQ4xE2WwK88UEc7cRZqtmYuhD86xfEjZ5Rkpf7v4/3qBRgL3zX9y1MuB66uQwRjyJWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Pff3e22G;
-	arc=none smtp.remote-ip=74.6.135.218
-Received: from sonic310-44.consmr.mail.bf2.yahoo.com (sonic310-44.consmr.mail.bf2.yahoo.com [74.6.135.218])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SNko5wZt;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB04F606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB04F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCAE606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCAE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Pff3e22G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796077166; bh=l+8WGSlI9mfSEu4i7akS7NW8kSf3CMa+9ljz0SpnjPQ=; h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=Pff3e22GmAVPo0qLPo7KrbfLQWk79n83FjDTgMRdhDOJCgoXzL/kpTyK7dqbF9tdBRx+5s2bcPOfEWoTDA31ILRJ6lL3rupvp1YuHj5KtnDDhPL2ZMFAZ2W1R2XmEbRDRdklUghQm8I5NJattbMChjqX3ZJNrhE2nVxJPJ+Hqib2PZsb8arb6/rZXS63JOqQG8KPm3hvU83FkuVg8q6wFsW1wysPK0EMV2EN5R7TTzalS4AejMxrqOP47peeOpf6hy4X1dz+24hdrPEqxLl/Yt1VWAKivgYRr0t8ZmYwRKmuy6pXonpESQ0lKIpuIGkX7oAn996MbEyyU9qU8kK8Fw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796077166; bh=EaOzod9RGyOxpOEs5yKhtWBlwbqrrAY7XnGOx9o7os9=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=uRMK+X2kkEk3IFemBoqpkMAzZU+flmubpRKZEHMhbj35UfZjGgOd9XTgxK4tknoliBPMGfVWEqZ625iqN39+3PYjUo5kQ6n6nvt+gGKZq7BYsnGTE2A+2bIDe7f/JYisrW8hR6ERVg4W839NQe9nfYb0Bj8+b0ipo52/wnZsYiIfkBXVUDHWkEQ0Zyj/69lMWMn8syQOXP4fqzNbx/8GT9W/YzPh0YjBhJV42MSyb2Sw2S9lK9iLaBwFIneE+ltml2wXAQyj7j1XtjbD0PQWquacpDxhNRpYP1Gl8Pu8o/gkOCipM6dJPfeUeea73wlaxs4MujTQsvfwRrA/sXLoww==
-X-YMail-OSG: NLeAFuwVM1kGeD4I4ebU4AWRHs7dlaXLu3QN_MzmgfLx6jhs3XFziJGcWVU.yHm
- JMqio3u9nhrDpLnDwkN9hoFdo4U0luF7zEoxxFdYEYd8b1KSrU4kAhQ9F9THMXJyWQD_VfTtQg1p
- Vquca2nfSWH4rrZdMLTUVWmcMsqY4i37RtIwJknWqkvt.7bdDLNW6PK5vpInyHsnlh1fg18QFkzs
- .gEPgXyt_B7YDMw.RTTYWbfz6G6TFrmhd1wxbqpJYsAhLqxhJTi6etTf9sBV1lt8fKcMpfG3fMPE
- 7fUSskmP3oUkVXMBMhGTKyeB6QD5L1y4R7IGxn1FCJ1WLEDiiuMiLv_gq.bx4zuKcJ0MJ0s7MnTE
- SGOoJhFXVSBxyjSXYMNlFLNR8tYhpZHXDWMYaXE6RdzhzUEi3Tz8TvlEjfoxJBNv_U5lwvuhEmwo
- ZerN5oYs.7fLdoREL_aVJLcUuxVwaKbjq0GJA8nzLdhT.4ndd_CO9FjVzlvFMjh7FzqckpYJzwVg
- tFYlY3_aBfwTxdNOgBA5y9MBg0MoXiTKMdnwjk1.QagUDTZZ5TnEo3.fO1CTZButyQzY5ch4Slfv
- JzPM1vJPCPInxoWCrDHYMSzPCkjs.sAa8Q7poq7C8TfbgDVVnZ_AKkZqe.15LcSdrRgRX9S1HOlz
- 5JvsQ4kMAu2705lGPnOtVAHEX.quPRf9kZ1yR81w50.ES_AY7ELNCOS8jBh_TqKNnTB6SiZKR98i
- LzIo9awmREGvzd4Pd9h3zlksor2c4xAXq7o2hknc3LZJH8xtw4WHXGdcgC.YLApzk8OjdsTIvvb1
- GZZMk5EISryxCNo3_FY9Acwf8CzOkMziL633w2OfZI2372PIyySCzUSnfIXuH3mq4lEmAt0Rttxw
- mNMT.jqTsi0dld1bHRfneeLoQvv35rGoJQ7uTT5Z4iQoMOzqvlHuKv.2cwxEpxo.OccCplbegu5_
- s2qS4.StFu64cB9.32z6p.7hLxTV5OD3GcMS_kURXEf45figcBgarDS7_KgREv9SmM5ihZVUeGGm
- i6cfXy2nxpKHpTkZcebfH1KYOVuJnmFnzOjJOaiCgYUR3PV6moXZQgUIW_ZBsKtvR1bWgr4UVl5R
- _409UumVf4J1vb8xbGcwHBicRBVkMS4NSsu3g8J0WrVm_Gbl4sLIDdMf6g8rY3SjEAJPdb7iuhGD
- Um6t6aJnhlt5BptdzDkFH.3Rw_t_Bk1iqw2Ged16Sy6uuyTbyp6XD8YOGpFtP1TQVtORoFsTBnvH
- eeJG9qzU6A2BzxXH6_WYgZ3oHo9UZG65yuqDDOvbzp3LQkhDSsKDOJOD3MbVkcy3yqI7Dx2t5TKI
- 31blDIGVcP3ARVjlgwTePzlmjj3ekyq8IgEBnMDhq5xzXbUw519eAtUyclk6mlo2H_gAmFYKJNyj
- pB7Jp4EQD4ngiHF7idYrP9HU76fg2nOjRbIZRURt.S3Bp01Ml1OrMFDShGB9YnMQmkiA0KxYBxOV
- 9xdWoKdt8ERGKiBJEIxq.L4vFWjF1UdCpAvVvIE_ng6uwuTnDLxQ0f_ghsWD9ZACfqhu8NOWqU9U
- v222I.VRd4hd3CFSaFCA703CdHJndAaINbWmrdsgGmCkCagZ8DqwMgoRPjwVQcBfzMWerxZx1iPi
- 3aECCSJK.tsIMUq9vMh_cnzcyVpwG1U8H3LLt13UJOMuzTjwldbJs820qnLN0y3aYWKen6E1MbjX
- nBontwRIVI0FGm3gm8IXYT8H.CQnF8s_0ZalKOpRrPcn2BFyx_5U1J39U7M99yBGXJPqlBh4sCed
- Ba4gxyRzljFIZd.yKPN2gWZQFBUoeqDRCliFfVErNQ6.N5MVuHpg6.oca1wKGMdTCIdfJDL_PRL.
- 33wpBA2zH93aXe3YnyxnnhTZEpxLEArh4_QY8t8AZBcj3HhqntdOj3_gP5_LGJ6XPu6WJa3znBGu
- 3TM8InNMEyxso9Okiuv3bgJhtMVfoqL0ueeCsZTdeWQk9sYGL7JU4gX6A986h8Yixl7rHogvzN12
- KKFV7k2H.26RfoTbXs0gRRPF5M5DoAp3MBCh7.AZLd2HDQHCT9d1Mm3yAwgkjTPIO2WwMvOCc816
- HjLFq3SxiItXVQofLaOH6MCiFwjUIg.A.gKjq1hfK4abrkiSYVRdcQTbvztL8khePqpTwjtuLCHM
- zTmF6A98axCPFTqxnpFvcrqIU_NelOTe0Fi10gUIh4asJG2fZ7aqPsKBAf3YRvlJOjW9vWHpAezw
- xTo6qf44bXwWhEZ25zlDL1XWeanrhaQCcxpvTaVAVRru9XvB.8V.SrWnVZiQ5g8e6v1dP4lCvCP8
- 3zIJwhlobElEBYPtX.488VgK3KZjncxq25WhjObN9EqGcrjWQGAdefjDfCFo-
-X-Sonic-MF: <deaner92@yahoo.com>
-X-Sonic-ID: d8f7e53e-0909-44f8-a503-d995589fac00
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.bf2.yahoo.com with HTTP; Mon, 30 Nov 2026 22:19:26 +0000
-Received: by hermes--production-ne1-768f77cf86-gkh7p (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ec03205d60477dd70c69400a92f24405;
-          Mon, 30 Nov 2026 22:17:25 +0000 (UTC)
-From: Jeremy Dean Clifton <deaner92@yahoo.com>
-To: marcel@holtmann.org,
-	luiz.dentz@gmail.com
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeremy Dean Clifton <deaner92@yahoo.com>,
-	syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
-Subject: [PATCH] Bluetooth: hci_event: Ignore Authentication Complete for non-ACL links
-Date: Mon, 30 Nov 2026 22:17:22 +0000
-Message-ID: <20261130221722.530577-1-deaner92@yahoo.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SNko5wZt
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso9138441e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:19:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796077169; x=1796681969; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wTd5f3r26FTWB/mMxboPGaAGJF+mYFccplt1hMP9x8c=;
+        b=SNko5wZtzs3eKdu+axPgKBHe1TWZHSBJFjbcUBkvx8Yf1qhIaHV4YavVSy0tln3/D6
+         k4b8dOL4RHy611HZKa4t3E1KxeQb2szOgUyhyZ/35VYWLJq5subC+J3+zNS7qDo16Edv
+         NlR+xtUpRnHR24sCXnA6EZi7iA59lS6Y81qyA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796077169; x=1796681969;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wTd5f3r26FTWB/mMxboPGaAGJF+mYFccplt1hMP9x8c=;
+        b=cqDyXg0bkuuhbm4apKvlWGM0NNMEbZsFjcaUjr1Z6VPfMppEbN0yyuJBlDqE3Q/2aG
+         bPVCt0YouZAWFr2+yNEqsZcE5nfBRrtdOaOxpJ1fiCKxNWSBD2em8DkMxBUfvSsxP7Oc
+         2Ox7Y9Phev2VUhK2qVNZbQ9IC8VxpdAyaTFT0RwdhOz1M0XktromIGhs7GkPh8M0liHV
+         QwpWDwqvPycIm3hFdMh378E/HYO1p3YhXGeHF9J7vGjtcG8cY59lM2hanwW4uUDS6zOZ
+         u6fJDwQmdaYeGdI37QiQhGR9H45jnxEkedDRlvq3xATC7EYifVnaL2eQbBT6fEgLuqEd
+         Mrfg==
+X-Forwarded-Encrypted: i=1; AL+hErGlJVi586tPWlxKDct7+xYSkR0Xos2aD3RD1B9lsWuT0j7ksYjz1fwPo+58EpurN7qRhNQsaA09z9LpnLc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gKOPU+MEs2HHXNh+/LZVrrTvPA/1K4dCnFc8cwa/ZbPlo4B2u
+	VdXWxNAIZURkQEE6Nzwa4336PP0vbtYlL2TxWnAAwi2jv3EjHsGWcp7GtYCQ/dmT0kyB/uhPvsA
+	BflhFzOGI
+X-Gm-Gg: AZFdTZdNGEYFuX6J/umvlS7AxSr1bEYiX/vUcaaD3PWCCqW//pW3kHSH3IaaWQ6sfut
+	KMlvYlRgbLmkbNNl9BYpXVge3ks1LrliVMKC25KoDj1BY3dNfI6L1jY8sBBdtWDnDmeFcUfEIEs
+	MATiZX9roAbBNQ7vS+sHjz3l2zdVk8KBfnomXsv5CQ/nyWgcFcqsX8OotOd+lfpvi7X3dn3QjE3
+	RSWMQdqj4rJvpaw45j8XtyR5Sv3iH+VDl1Ex6FVyWlSMZ0YJhQK8xr4RAYu2tUWzlqt2UjDM0r+
+	1Hvkd8s0zoGzrsAtZtdpnjSc1p2eKaAqmQOiXCvgqaH43nikz2pUeBWIOSX9vqIFG/OnVktClZG
+	6hKXMb96Q7E+d5KuPV08qC6RGtdmzQbA5j38CS/hqONRzpv5AsF4mdC6hlMImAbMhLCym2FRi0k
+	+rtsce7/tvkBCDe5++ietUgLAAOoMOM2wHxMqfi3d4DLwnfNzAxXfJsG899v8gj/IQpjwk4zOVk
+	lnUbAmebRO3bgOU2f/MUkhV0T3ynYZjmNy5egoAg5ivzJGO1xoi3Npm0QM8aPUbxysvDIDBYc2J
+	gzp7kccCVm8m5X01XbzfLn0HQKNCl8+WYdjibIBT9mBxqN1v/QxJSIyHdk8DD8SVkW55/w==
+X-Received: by 2002:a05:6512:132a:b0:5c1:acf1:337c with SMTP id 2adb3069b0e04-5c1bc884041mr8788991e87.36.1796077169566;
+        Mon, 30 Nov 2026 14:19:29 -0800 (PST)
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com. [209.85.167.46])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c348444b98sm2161838e87.74.2026.11.30.14.19.27
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 14:19:28 -0800 (PST)
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso9138423e87.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:19:27 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFdEsJs+CAl7o9ef+6br99qKcLI/LlyHzAK/LUokLq+7iGRGBSU91NjyJOtfG/Z3r30xkfMKuzVy8O80cc=@vger.kernel.org
+X-Received: by 2002:a05:6512:3056:b0:5c1:ac31:b13b with SMTP id
+ 2adb3069b0e04-5c1bc866c06mr10698774e87.32.1796077166840; Mon, 30 Nov 2026
+ 14:19:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,82 +94,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-References: <20261130221722.530577-1-deaner92.ref@yahoo.com>
+References: <20261130124711.75164-1-hppiscas@163.com>
+In-Reply-To: <20261130124711.75164-1-hppiscas@163.com>
+From: Doug Anderson <dianders@chromium.org>
+Date: Mon, 30 Nov 2026 14:19:14 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=Wr4nT5Md8Tz_DSCwJRB7cK7XDr0937ivDDxBvMWdK3Tw@mail.gmail.com>
+X-Gm-Features: Aa3M54oiHaWJlF6C9Ihl54MynQp-v51WyeIAWSUdj_dSq2voxpKYYSiA3r4dtR4
+Message-ID: <CAD=FV=Wr4nT5Md8Tz_DSCwJRB7cK7XDr0937ivDDxBvMWdK3Tw@mail.gmail.com>
+Subject: Re: [PATCH] drm/bridge: parade-ps8640: select REGMAP_I2C
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: neil.armstrong@linaro.org, lumag@kernel.org, rfoss@kernel.org, 
+	Laurent.pinchart@ideasonboard.com, jernej.skrabec@gmail.com, 
+	luca.ceresoli@bootlin.com, maarten.lankhorst@linux.intel.com, 
+	mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Authentication Complete is only defined for BR/EDR (ACL) links, but
-hci_auth_complete_evt() looks the connection up by handle and does not
-check its type. If a controller sends the event with the handle of an
-LE link, the ACL completion code runs on the LE link.
+Hi,
 
-For an ACL link still in BT_CONFIG, that code drops the reference
-hci_conn_complete_evt() took when setup started. An LE link in
-BT_CONFIG never took that reference; the one that keeps it alive
-during setup belongs to the remote features request started by
-hci_le_read_remote_features() and is dropped by
-le_read_features_complete(). The event therefore drops a reference the
-LE link does not have, and refcnt stays one below the number of
-holders. If it reaches zero early, disc_work is queued, and once the
-last holder drops its reference, whether le_read_features_complete()
-or another user such as an L2CAP channel added by __l2cap_chan_add(),
-refcnt goes to -1 and hci_conn_timeout() warns:
+On Mon, Nov 30, 2026 at 4:47=E2=80=AFAM Pengpeng Hou <hppiscas@163.com> wro=
+te:
+>
+> parade-ps8640.c initializes an I2C regmap using
+> devm_regmap_init_i2c(), but DRM_PARADE_PS8640 does not select
+> REGMAP_I2C. The driver can therefore be enabled without the required
+> register-transport implementation and fail to build.
+>
+> Select REGMAP_I2C so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: 692d8db0a5ca ("drm/bridge: parade-ps8640: Use regmap APIs")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> ---
+> AI assistance: gpt 5 (patch preparation and review).
+>
+>  drivers/gpu/drm/bridge/Kconfig | 1 +
+>  1 file changed, 1 insertion(+)
 
-  WARNING: net/bluetooth/hci_conn.c:631 at hci_conn_timeout+0x16a/0x230
-  Workqueue: hci0 hci_conn_timeout
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
 
-Before commit a106e50be74b ("Bluetooth: HCI: Add support for LL
-Extended Feature Set"), the LE reference was dropped by the LE Read
-Remote Features command status and completion handlers, and only while
-the link was still in BT_CONFIG, which this event had already cleared,
-so the extra drop did not make refcnt negative. That commit moved the
-drop to le_read_features_complete(), which drops it unconditionally.
+Unless something else comes up (or someone else feels like landing it
+sooner), I'll plan to apply this to drm-misc-next next week. This
+doesn't feel important enough to land in drm-misc-fixes.
 
-A controller that follows the specification never sends this event
-for an LE handle, but the kernel should not corrupt its own state when
-one does. Ignore the event for any link type other than ACL before it
-changes the connection's state or references. ACL handling is
-unchanged.
-
-Tested on arm64 under QEMU with the syzbot C reproducer on
-bluetooth-next, with a temporary WARN in hci_conn_drop() when refcnt
-goes negative. Without this patch it fired within the first second
-(337 times, all on an LE link with handle 0 in BT_CONFIG); with it, it
-did not fire in 300 seconds, and the ignored events were logged. The
-reproducer sends the event every few milliseconds, and each
-hci_conn_hold() cancels disc_work, so the hci_conn_timeout() warning
-itself was not seen locally.
-
-Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature Set")
-Reported-by: syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=fc4b5b2477d4ca272907
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
----
- net/bluetooth/hci_event.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index a9b6a6ccaa03..55aa714c4d39 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -3684,6 +3684,17 @@ static void hci_auth_complete_evt(struct hci_dev *hdev, void *data,
- 	if (!conn)
- 		goto unlock;
- 
-+	/* Authentication Complete is only defined for BR/EDR links. An LE
-+	 * link in BT_CONFIG has not taken the reference that the BT_CONFIG
-+	 * branch below drops, so letting a misbehaving controller report it
-+	 * for an LE handle makes conn->refcnt go negative.
-+	 */
-+	if (conn->type != ACL_LINK) {
-+		bt_dev_err_ratelimited(hdev, "Ignoring Authentication Complete for non-ACL handle 0x%4.4x",
-+				       __le16_to_cpu(ev->handle));
-+		goto unlock;
-+	}
-+
- 	if (!ev->status) {
- 		clear_bit(HCI_CONN_AUTH_FAILURE, conn->flags);
- 		set_bit(HCI_CONN_AUTH, conn->flags);
--- 
-2.43.0
-
+-Doug
