@@ -1,70 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052234;
-	b=5gisLCg4cv+QjhnweUHAz4ViVRCJy60XoEG3M3qus1dOEiwHQchIBFpvOsjlZ4RhgG7j
-	 NULGTJREatWm/OY2OEDqk5eimJEGeYn5qmxzrNWbYOuwLSRe6Bb/3M2QvCU7AN59iKnHS
-	 Zxif2ElxErwj54A1N9g5SNy/Q3V1do8PujsE0Cqzk4uTxMiRHPUzwA5omZ5PcKNPTRB1K
-	 qkkvjo3MFoqRVq+wSEuWOeBeupQwmZu5OhbrH+ndbTFe73IQqgeNRFrr6JeGi+yiXyhjD
-	 /1xxIO/7BnuNxdOKhVZIdVEHXOPmY+wsvopz7ZjJjfPFJrkIxIUnBEN8VP8/Qk3EzpQ==
+	t=1796052243;
+	b=cPR0YYOgJ31e//I/6PQSzDdl0Ks1JOlYJIVPVKUc1sgNSih7n7rAaxT75ALrgeQq1oUs
+	 Elj+fLeLQGiYxfw/VF7pevSnb71XpAEq4Klp84Uhmhh7MINqKhDHX8JBwCSxxicnC3S0J
+	 2C8HVv+NRnWu9x9FU5ZU8L5m3oerhsEghpR9E0c9+ebuH2CaBXnsCgR8weZwDQK8htPzp
+	 PmuplOi/EzMLO1NFaokkmTNxbEac19EnD4AtPZaeozTLsPk6zzonJpYUGpfZTHo14735C
+	 qPyfn9lmK1CyCLBAPO4LdR77CyEJdQ3068Ft6FnaWeXiy7SU186FAl42bxQ0wrfloXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052234;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
-	b=RRRMvz/nLBvTpiKXK/dagzecSTzTa1gF4nfH9m73oL3N1/i1g92/2UTZUAKehe+1fQLq
-	 njfRRxNd+Wn+eQ9MvCaPoHXKHaOmorIz6invKaio55knY5OOuqDiWl7MMERWi7XREw7b2
-	 XptQiJOopG3eGINthPbIhryB98JOdCOmqTbGNGKHeBwQfY9M+oiNntZW1ftG+Q39Naw6n
-	 Qn63EQ2NDSJ3IdELRLWItKYXTUW4ukHRxvoJuwao5j4rfEhczkt7681+TQUZf6mPS8SsP
-	 lUjNL3HCBkUneeXijo51qI5j7ocSmnet33iSagLj0cNWSZ8gyNbbT2/0mS72I0xkJ9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052243;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vMnXIgoZrif8JLI+fCwqVFBOnYm6Ruqyd3XgNP4E4YI=;
+	b=DbngweQVlKvYfucAakeDOVIwessW5gcnUC+6o20FdP2lU8LHbu2jbhUdpXOBHEnLM2on
+	 7bArAuag3gSyXMavEie8Y5+NWpT/ZcxOMRWM8re6mm2NWb66kAGh/6/h1FsfrR1zb3Ri/
+	 lsP9o++sYpuyHJNipmNALhFaz4UAnpkAf2+AAMBlEEU/bynx+0PHdqacJe3Mmliq++xLK
+	 m4F2XTePK4etUd0HWOH1DXrbXi8meP7J9hTyhXLV6s8eCBgUzyC+m7LJ/rJ8S6vFYO5J0
+	 JWm48DD7FasTYg7I/jCTLm3oFC1EEMUdySpvSDDruB8dcdOvXh5nJJbVoMECSmFRbQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0tvWkfiu;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cSYVDreS;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMCciqEz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D561606A325;
-	Mon, 30 Nov 2026 15:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D561606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EC9606A31C;
+	Mon, 30 Nov 2026 15:24:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0tvWkfiu;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cSYVDreS
-Date: Mon, 30 Nov 2026 16:23:49 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796052232;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
-	b=0tvWkfiulDXE6T8fN8A4NFIjTNPS1ZMaUy4QB8P7lze6tjjaosdb5JlrK9pZpDV9HMBFsg
-	RIhlXe+euSJ5hH3/OV4dnQHOpjCobhNKtj+bn8e1EEP7KnWh5ygTb/4GSY3o0oBfaeV+Ct
-	eo0EzqaHIm1zye7U+4tr6EqxKvH9flCdKqGBG6/DhT6fcEfolywrZ4dV5zxCwZffQzLDiF
-	aT/wn++J4PRaQG5ca5CZ8XkDelxJbNrOaYIGdT/XDsfawzdHXtf1kcohKWedcFMJPllEte
-	NL4OlFJnTjpJc+W9byRsF53wyPQVQeqj5iXXrlPU8Phmbqr+/lz+Hzx1m3J+eQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796052232;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B1qBNyw/FlKm7o7oAYTCu0sssFQ3N/EbRH9X9FwAUuc=;
-	b=cSYVDreSpmF5/kpu5trlMxT6Q1HqmPuQMynHMTAJ/sRv2bCP8fr1bH+52szIvnLb8hDLQC
-	1HgYGmUZ1S+f1LBw==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: Zixin Wang <w1355457260@gmail.com>
-Cc: linux-doc@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	bigeasy@linutronix.de, frederic@kernel.org,
-	john.ogness@linutronix.de, clrkwllms@kernel.org,
-	rostedt@goodmis.org, corbet@lwn.net, wagi@monom.org,
-	atomlin@atomlin.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7] Documentation: real-time: Add runtime tuning guide
-Message-ID: <aw2VBdwgmYWvwnN5@lx-t490>
-References: <20261126114102.615558-1-w1355457260@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMCciqEz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7231B1F0089F;
+	Mon, 30 Nov 2026 15:24:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052242;
+	bh=vMnXIgoZrif8JLI+fCwqVFBOnYm6Ruqyd3XgNP4E4YI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=VMCciqEzZw0jR+Ub5c3ThkNCMWGuLQevr/GOgkJdEGn0CE+cVZFPD7C0mMhxP8UbP
+	 4Q5bE/GPLS7porF6lpPKlphe4W3W22dC+Bf6MIOday++jhZuisSpWGR+bR6/IYaONv
+	 +lWYg/daYmbROY+SBhZ75a1L0D2Un2rkBPiNc/5iwEAQlAb5asnHAyCPdUC7Q7TuAg
+	 0jnxg7p094xq3JXudO8xRbYC0N0b+Pon72wR0NFKRETGKePMZPQcijlPQy6TRv4Vws
+	 2i9wHMgNZi99ZdwWyVBLg3mD8grouQvDkp6P10c0WyKJ+4fLqOLqXoVK1Xh+XHpH1I
+	 KXEHOo4KkZuaA==
+Message-ID: <e5d14722-3ff8-4419-a9ab-8c23c0f6b599@kernel.org>
+Date: Mon, 30 Nov 2026 16:23:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,37 +51,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126114102.615558-1-w1355457260@gmail.com>
+Subject: Re: [PATCH] iio: adc: ti-ads112c14: select triggered buffer support
+To: Pengpeng Hou <hppiscas@163.com>, jic23@kernel.org
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130123754.73282-1-hppiscas@163.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261130123754.73282-1-hppiscas@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Zixin,
+On 30-Nov-26 13:37, Pengpeng Hou wrote:
+> The ADS112C14 buffered-read path uses the IIO triggered-buffer
+> helpers. Continuous mode also registers and polls an IIO trigger.
+> TI_ADS112C14 does not select either buffer support or the
+> triggered-buffer provider, so configurations without another IIO
+> driver enabling them cannot build the driver.
+> 
+> Select IIO_BUFFER and IIO_TRIGGERED_BUFFER. The latter also selects
+> the trigger and kfifo support used by these paths.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: 31640de34d5a ("iio: adc: ti-ads112c14: add support for buffered read")
+> Fixes: 3e274d73aada ("iio: adc: ti-ads112c14: add continuous mode support")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> ---
 
-On Thu, 26 Nov 2026, Zixin Wang wrote:
-> +
-> +CPU isolation
-> +=============
-> +
-> +CPU isolation and the parameters that control it, including
-> +``isolcpus=``, ``nohz_full=``, and ``irqaffinity=``, are documented in
-> +Documentation/admin-guide/cpu-isolation.rst.  That guide covers the
-> +housekeeping model, managed interrupts, and the limitations of CPU
-> +isolation; use it together with the build-time options in
-> +Documentation/core-api/real-time/kernel-configuration.rst.
-> +
+Tested-by: Joshua Crofts <crofts@kernel.org>
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
 
-It's nice that we're linking to the official docs.  I would also advise
-adding a small real-world example related to PREEMPT_RT.
+-- 
+Kind regards,
+Joshua Crofts
 
-That is, mention that on a system with 4 CPU cores, a common PREEMPT_RT
-setup would be to set CPU #0 as the housekeeping CPU, and CPUs 1-3 as the
-"isolated" CPUs intended for real-time tasks.  Then the kernel parameters
-for such a system would be something like:
-
-    isolcpus=1-3 rcu_nocbs=1-3 irqaffinity=0
-
-Users who are new to all this can then get a feeling of what to do, and
-consult cpu-isolation.rst in a more targeted way.
-
-Thanks!
-Ahmed
