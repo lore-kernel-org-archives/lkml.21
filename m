@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999318;
-	b=FSXsoh/XrwQOXF1ZblcW1N655Pn4eT5Rcd3Em0qd8g42C7bqqRN21T3mUEH559d2aJPm
-	 h4aXM2EA1oVC16xSpY/a5+anLSlXQoObFS4pmBt9iOtIzd4iWad3OWxcUit3ZkH1bpCfJ
-	 GDtHbT7t62EsWnJ735YbiRmBVyDZTjn4JRRI3BU0fnABkbycgGqL4qK+CmgjmvPOgXR/y
-	 56ooKBJgocIi6M7P1nkIFf0Bdkc32wZN2BiPqN6VwtqVIMtJUHbrP6F5gUuqe8u1LT/wl
-	 x/GDiHFmeQfX/ZWijiD2gsgrtvvvYifvt+r7KlpQIEMRMyK9kw/2JIJ96o281rrStig==
+	t=1795999404;
+	b=vUrz2GyrntuzV6jp6RDbra9EBD5d6vHDeDDiUtQkPzepUWNju0Jl++S4p66FDn0Uijrj
+	 5gMLJQR9idStxoNLLgwHyoKm7IbxDpz0PANOQcE5pc7XwFhcNYIgnpOyiGPXURyHLtvAJ
+	 G2SmPXctYLzPABPK5r94APk2tyvA8xw7Ksl15GxcrpddnU95UutO4g/4CZ73UjgzoBQpA
+	 BbXrI9QsUId654cSYKqL54jXg1NIKuSSKwDeD5wYmisybdaHIY6Cw2M784QnVplz0gc9p
+	 awTHP2I8BKu+wtaCZFebJRr+LTmz1STFcK8BaC8jne0tBX2xo3V0bOiqMSdQQVs7Ypg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999318;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=xjO+u+ETbuFWSoW0PWDZIsphdiJFuOYkcLTjDuzeuiE=;
-	b=Dcqm+OP4CvaQlBYv7fL5VP5Y3Y+M+eaHdDpsoAlK6MELaYO20GQqisMfw7LpomS9qOj5
-	 AcBBQXNg5tvyC9FPvHapjYeJVdLL6nboGGS7EqPzyjj7pFqSE4VI986xzp31CmqGIS1L2
-	 D2zeqYFncRM5LvEJEu9b5QGP/tIvchBCxJd4u2BptKvFYXxYzQH0T9u7q811NnhadClkS
-	 64eGc+favr+nazMNhIlaO6BxuVCWSW5xHkGzsQXMRgSFNzUFfB3x4hcpaJ76/q9PG+6AP
-	 RtRzwX2AxKK89CcQhSKCw/KTuXaOwhymL6NaA27MRK3yrtH5cvEC18rtZCYbO2PV7og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999404;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AcMoryYGvEVyjFMCGb7YQdY6GGLPYVu5PnNVavKGtcE=;
+	b=m8Brb525vYmiiL8CdP692k0OQsfpitTpXyi/56MnGmpgMaG5nl2WyZJWiJg+ZU/YI6rP
+	 Ud/IJ0cB59F3UV5upmTjv77/JX+6brqxFxfeIfkYICs2TPrDRTEVi2lxcmKH8imTS40uG
+	 G1f+A1j7guMrX+bkbw0fgOyC4LRFX1qGvd9V96Q5hDrTS4PZCspQnCpj5Ghf8WqSckwrC
+	 0GAidKR1kQOKAJYb6DV8tm7+N7CYDsUIySR5wtURcgZd7f9KkbxIkQo/wp8NExiX8NRaJ
+	 6W0DSPCNHPHxTJ3WcntLBiRoWEDZT3aRjQm53i3YuKXWFBNM/EsxRLF0mfCjjcWE5RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fSy9LGxE;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rxPBtIs2;
+	arc=none smtp.remote-ip=95.215.58.178
+Received: from mta1.migadu.com (out-178.mta1.migadu.com [95.215.58.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E59606A31C;
-	Mon, 30 Nov 2026 00:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E59606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36536606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36536606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fSy9LGxE
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6AU0fEerD2932055, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1795999274; bh=xjO+u+ETbuFWSoW0PWDZIsphdiJFuOYkcLTjDuzeuiE=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=fSy9LGxEyiOvydPxMlaCrPC8I0wBVQiuOXEbw4C+Mv+/2Kbcag8pHAGreHukC8Pqr
-	 cRgtax9KZE8wCzngms9mf28BE5snq2eebkl4PWXLh3v7do1OzbjIEWuR2zoWF/Klh4
-	 mJmhTzGFb6EyIQuh91d+y34623oNufTU/l0ZPHSPK7tUeVfu601+9Xuna9ZSe9yat0
-	 WHoNRpwFk+avYvxSumjpIb16Xz+eHPKuq9RlwdeuvsVlR8sG3Mgo1hFjjhFpKlY4Y/
-	 dsg6ijbgCVlZtCbyt6xc127rM7TQaMzSIW5GeLCnlWyLjIXcNTWL1mci54cHJDjnTK
-	 gRvql5ZULO1gg==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6AU0fEerD2932055
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 30 Nov 2026 08:41:14 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 08:41:15 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 08:41:15 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Mon, 30 Nov 2026 08:41:15 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Enver Ikromov <owner@ph4ntom-rev.uz>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "Ahmet
- Zeren" <niko3x@proton.me>, Luka Gejak <luka.gejak@linux.dev>, "Bitterblue
- Smith" <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH rtw-next 1/2] wifi: rtw89: fix retry limit and NO_ACK
- status for injected frames
-Thread-Topic: [PATCH rtw-next 1/2] wifi: rtw89: fix retry limit and NO_ACK
- status for injected frames
-Thread-Index: AQHdfYDfe0tgBtSsfEy+aX+JF/+RGLdBgwoA//+rkICABJsXQA==
-Date: Mon, 30 Nov 2026 00:41:15 +0000
-Message-ID: <72f64aa30acf4d7ab879cf20cd3cee6e@realtek.com>
-References: <20261126083141.1470-1-owner@ph4ntom-rev.uz>
- <20261126083141.1470-2-owner@ph4ntom-rev.uz>
- <06298e2d51ca45e482165b9c7bdbfdf3@realtek.com>
- <20261127101251.1850-1-owner@ph4ntom-rev.uz>
-In-Reply-To: <20261127101251.1850-1-owner@ph4ntom-rev.uz>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rxPBtIs2
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hOVuh+qkizzRy+rRaI/b90rElEWu6+c5TvsCoUaxxWM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795999400; v=1; x=1796604200;
+ b=rxPBtIs2wFFCmPkcHiycQyAImCWLM0kKW0LUbYMFmAPEBBvt8QXVB0tAeXDGe5NOneG4b249
+ pjH/KuwjRlAL1fw+QdiWEKZrO2+bMT7qH4ktTrFXPqIH+dVZI75uH3M1fbkss9WABe1lZ1o9fZf
+ mvp5I40dUuUQ1pSiJK7l60Ng=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0e8d0ca8adc11d5e;
+	Mon, 30 Nov 2026 00:43:19 +0000
+X-Mizu-Trace-ID: 0e8d0ca8adc11d5e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <bf549398-4d4b-4944-8cb5-8f62c9939c85@linux.dev>
+Date: Mon, 30 Nov 2026 08:43:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,27 +58,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@linux.dev, Shawn Lin <shawn.lin@rock-chips.com>,
+ Ulf Hansson <ulfh@kernel.org>, Jaehoon Chung <jh80.chung@samsung.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, linux-mmc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: [PATCH 1/4] mmc: dw_mmc: add central watchdog and convert CTO
+ onto it
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+References: <1787817486-137277-1-git-send-email-shawn.lin@rock-chips.com>
+ <1787817486-137277-2-git-send-email-shawn.lin@rock-chips.com>
+ <awRdY6Xw5scc5V7-@venus> <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
+ <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
+From: Shawn Lin <shawn.lin@linux.dev>
+In-Reply-To: <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-RW52ZXIgSWtyb21vdiA8b3duZXJAcGg0bnRvbS1yZXYudXo+IHdyb3RlOg0KPiBPbiBGcmksIE5v
-diAyNywgMjAyNiBhdCAwNzoyNzoxMkFNICswMDAwLCBQaW5nLUtlIFNoaWggd3JvdGU6DQo+ID4g
-PiBDb21taXQgOTI2MDhiYjVmMTRmICgid2lmaTogcnR3ODk6IGhvbm9yIEFTU0lHTl9TRVEsIHJl
-dHJpZXMsIGFuZA0KPiA+ID4gTk9fQUNLIGZvciBpbmplY3RlZCBmcmFtZXMiKSBoYXMgdGhyZWUg
-aXNzdWVzOg0KPiA+DQo+ID4gWW91ciBGaXhlcyB0YWcgaGFzIHNhaWQgdGhpcy4NCj4gWy4uLl0N
-Cj4gPiA+IDMuIHJ0dzg5X3R4X3JwdF90eF9zdGF0dXMoKSBzZXRzIElFRUU4MDIxMV9UWF9TVEFU
-X05PQUNLX1RSQU5TTUlUVEVEDQo+ID4gPiAgICB1bmNvbmRpdGlvbmFsbHkgZm9yIE5PX0FDSyBm
-cmFtZXMgKGluY2x1ZGluZyBSVFc4OV9UWF9NQUNJRF9EUk9QIGFuZA0KPiA+ID4gICAgUlRXODlf
-VFhfTElGRV9USU1FKQ0KPiA+DQo+ID4gSSBkb24ndCBrbm93IHdoeSB0aGVyZSBpcyBhIHByb2Js
-ZW0/DQo+IA0KPiBJbiBtYWM4MDIxMSAoc3RhdHVzLmMpLCBJRUVFODAyMTFfVFhfU1RBVF9OT0FD
-S19UUkFOU01JVFRFRCBzZXRzDQo+IG5vYWNrX3N1Y2Nlc3MgPSB0cnVlLCBzbyBhIGRyb3BwZWQg
-c2tiIGdldHMgY291bnRlZCBpbg0KPiBkb3QxMVRyYW5zbWl0dGVkRnJhbWVDb3VudCAoYW5kIHNr
-aXBzIHJldHJ5X2ZhaWxlZCAvIGxvc3RfcGFja2V0IHdoZW4NCj4gc3RhIGlzIHByZXNlbnQpIGV2
-ZW4gdGhvdWdoIGl0IHdhcyBuZXZlciBzZW50Lg0KDQpBcyBJIHNlZSwgaXQgYWZmZWN0cyB0aGUg
-Y291bnRlciBvbmx5LCByaWdodD8gDQoNCnN0YS0+ZGVmbGluay5zdGF0dXNfc3RhdHMubXNkdV9m
-YWlsZWRbdGlkXSsrOw0KDQo+IA0KPiBbLi4uXQ0KPiA+IEdlbmVyYXRlZCBieSBMTE0/IENhbiB5
-b3UgcmV3b3JkIGNvbW1pdCBtZXNzYWdlIHlvdXJzZWxmPw0KPiANCj4gWWVzLCBzb3JyeSBmb3Ig
-dGhlIG5vaXNlLiBFbmdsaXNoIGlzbid0IG15IGZpcnN0IGxhbmd1YWdlIHNvIEkgdXNlZCBhbg0K
-PiBMTE0gdG8gcG9saXNoIHRoZSBjb21taXQgbG9nIGFuZCBpdCBjYW1lIG91dCB3YXkgdG9vIHZl
-cmJvc2UuIEknbGwNCj4gcmV3cml0ZSBpdCBwbGFpbmx5IG15c2VsZiBpbiB2MiBhbmQgZHJvcCB0
-aGUgcmVkdW5kYW50IEZpeGVzIHNlbnRlbmNlLg0KDQpOb3QgbWluZSBmaXJzdCBsYW5ndWFnZSBl
-aXRoZXIuIEkgdGhpbmsgeW91IGNhbiB0ZWxsIExMTSB0byBleHBsYWluDQp3aHkgYXQgZmlyc3Qg
-cGFyYWdyYXBoIG9mIGNvbW1pdCBtZXNzYWdlLg0KDQoNCg==
+Hi Francesco,
+
+在 2026/11/29 星期日 17:41, Francesco Saverio Pavone 写道:
+> Hi Shawn,
+> 
+> Same warning here on a ROCK 5B+ (RK3588, fe2c0000.mmc, SDR104 at
+> 198 MHz), once or twice per boot, with plain v7.4-rc4 too.
+> 
+> The rest is from a tree with Collabora's rockchip-devel and local
+> patches on top; dw_mmc.c there is the mainline file.
+> 
+> I had a trace on one of these, in case the detail is useful. In the
+> one boot I traced, the CRC error comes 10 ms after the command, the
+> watchdog is re-armed and fires 15 ms later with MINTSTS empty, and
+> data-over shows up a few microseconds after the driver stops the DMA.
+> So it looks held back until the teardown, not lost.
+> 
+> As a local experiment I sent CMD19 through PIO instead of IDMAC, tuning
+> only. In two boots data-over arrived for all 284 tuning commands,
+> including the four that failed, and the watchdog never fired. PIO
+> changes the order of events too, so I would not read a cause into it.
+> 
+> I can test a patch if you send one.
+> 
+
+The CRC error case may come from the abort command which didn't
+disarm the watchdog. Could you help test the patch below:
+
+https://lore.kernel.org/linux-mmc/20261123191703.179283-12-lee@kernel.org/
+
+> LLM agents (OpenAI Codex and Hermes) wrote the trace code and ran the
+> boots on my board, and Claude helped write this mail. I checked the
+> numbers against the logs.
+> 
+> Francesco
+
