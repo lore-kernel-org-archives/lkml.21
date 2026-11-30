@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010614;
-	b=ZY9LTchkTNJBmlw15eG6bw7Ec/b0BxaO/BFaxzT/cLMwt6MIu1mijtu9xV+aP1Dv1qtT
-	 aNju4RL/6pEdWMWfCCU0cDIJu+ftCrbsFzCxDUw1CEC7XWDsB+DRsiRmV5Nw4DqKna6Mp
-	 TeX0zJyjxzaVt5t9VMuqGZEKPHI7QitbW8fOBbfSd02WQuXQR6UQclKUTAVFXCXGHCk+y
-	 b9QIDG3pDfZ9UJhO7J8n0cZEWOYqVWunI0hp0RlFdDQPceh2iJjtAN/IxO8T2hFsJ8p81
-	 qA+M1da0vS5n3N73sqD0pxN1IDgnc2Ih5mJiDWLrCkbhStFb3wn1jWacGWIQiSCIhWg==
+	t=1796010619;
+	b=LdYBKdl7PsYykm5QYGcpwcPPNkv0TOr2JfpMSQgZ1Ctnj/3MNx7v7SRzdcjQrP/Wp990
+	 edbv/DMfUs0G25aiz/sYpFpCphYy6bRDAIzIstBq5HecR/xTMwqmAx00k2AWuWSFFS0jH
+	 kp+i2LCjvvcTHN0JsFwoUeICi1w+VG2RV7LL5j1llxPzPl7Ie0qDHbHkFEzX8kF4ni03G
+	 EWYBPZ0Ot+zntbXYMeCgbojo8JSU7AibgdsqiGE8mZVw2U99xHrQ/3FPlIPBnJVw9cNDN
+	 X4ZZvKGG3t3OVkV8rfciiu7iuifAdZgQ1ONOXIrnvYDcBA8/AFfVW66msgtejAGtxIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010614;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1kK5uc4SvADfMbCdm/dFEy+G59PfzrQa6H1v3nNw/KQ=;
-	b=NVm0d4+FU4EAc8nO3Lcq882KaNXuw5Vp5AA/XPJQAN3Ax3oJis6E20Ch8T3TTDul4Ubc
-	 fwztED06OO6rzpp/o8qu7H8KtlUf5aa15qvo2SNCwQPhBkoRtfeZ7F8kLe7p+Z/8K5dFD
-	 oNNaDt6JiBZtvvYtiK5iRuer69JvTgpXXUxqCV9fc6GnmN+mLGD7SgXqQZuzHYSpTFPIo
-	 KVa8SPD1wm2ZuF1L17V86NKiLBIuNJ2HQQzRLVc+SI0lAxRaM7UAPM4ANQwfIrm0ammGC
-	 nGS/YcbvfHbIhvyxDx6vuqHyemkPx+5gnYxDg757ApGRbtkccLk33CWqOK9s4Vl///A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010619;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=l+n+ndjelkRSQVw3vRkTKykIee8NZ+PU4K3HPysa7yI=;
+	b=f9r8IGzucA8QOoXLBliR+LJFJNhFSSYTVrv1XGIOdEl0KBy/843WfUG3aJVofeVeQPMM
+	 h2hHOoNSM/OmWbbOyKOYiYY3Awvw4QDmTMzeDPuTv3OQXW6W50Qvs3YEmmUNuy+Q7y3GA
+	 AgLJtew2h8ZmmD5yphho1eik6bfZo6VskPmdQj/56IWh3gCTjQDwOfD+D5f6ink4vnoeF
+	 7MW5YRvvrwZ1k2jYOVmsAXXAWEKu3pDC7pDZ6HtR1eEZh1dCwLGQ7tEbdriGunsF0kwWQ
+	 G7BQqW9EDUMTwKJuIGtjUYFx77+n8MY/g6mTEz4z7yLVWzSpuiwhWosaVyd1+Vrfokg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJsLSz7q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mmS/foWb";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57184606A682;
-	Mon, 30 Nov 2026 03:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4156E606A325;
+	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4156E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJsLSz7q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65041F00898;
-	Mon, 30 Nov 2026 03:50:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010613;
-	bh=1kK5uc4SvADfMbCdm/dFEy+G59PfzrQa6H1v3nNw/KQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KJsLSz7qgh0MGbeEpvGL/GZzUg3zkDKa9lnvxXnc2VXa4k5F9O2bEuISmGx7kB0Df
-	 I0G2/reSnZEo4gbv1XMKzTAoQNm0SUORViP8HHBDoP0z9Wgmyx3ymSnUF5BgyEJzy2
-	 zkeACewLNEahAf+skWt2ISb9YPqN249D9BNssZ0Ai207cng/qOke1PU9MbU1d4JaoV
-	 7CjtVu6o/8+lkBlrpDTxBUJ6OSX2i1n1u6QRqjNjULxiHCc/tO+AkNgL2zL9jbmN5u
-	 npzYrfiGrLiFMIJnNpHyTpr3DAbkL2/LQpUA3S14Q9w0huyRmuFydmKKA0CmInHAi6
-	 OngYw+7P0Tzuw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE756392EA7F;
-	Mon, 30 Nov 2026 03:50:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mmS/foWb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=l+n+ndjelkRSQVw3vRkTKykIee8NZ+PU4K3HPysa7yI=;
+	b=mmS/foWbIDBiVnKXeL84hBqU+auAVHEtg8csO2KpAb5tVhZYXO2HPAVVXJx9N7
+	fv32Qur1dPn9/Z0Yn8vJZzaAFqkSgVrd5QOwCwgjQ78S0g13yb3mERAZRZPoy0qa
+	j88i1BsTr8UZWBv24LQiLQXqnV03Zvc95itKF1z4ZsKX0=
+Received: from [IPV6:2409:8900:6ae:3295:bdf5:7149:7d26:d2ca] (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wCnj6Rq8gxrqunVKw--.17147S2;
+	Mon, 30 Nov 2026 11:50:02 +0800 (CST)
+Message-ID: <88cb4d00-243d-4c6a-be99-e7153cee6d6f@163.com>
+Date: Mon, 30 Nov 2026 11:50:02 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,44 +54,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 6/6] ntfs: read initialized_size under size_lock in the
+ mmap prepare path
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+References: <20261130030708.59798-1-zenghongling@kylinos.cn>
+ <20261130030708.59798-7-zenghongling@kylinos.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261130030708.59798-7-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: pse-pd: tps23881: Fix reported power class
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179601061224.3033121.12642207634131929954.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:12 +0000
-References: <20261123133420.708557-1-kory.maincent@bootlin.com>
-In-Reply-To: <20261123133420.708557-1-kory.maincent@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: pabeni@redhat.com, o.rempel@pengutronix.de, kuba@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- thomas.petazzoni@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org
+X-CM-TRANSID:_____wCnj6Rq8gxrqunVKw--.17147S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KryfZFW8uFWfZw1kXr1UZFb_yoW8CF4kpr
+	Zxu3W5C3ykZryjkwn3Kw45XFWFgw1xGw4UWw1a9w47ZrZ5GFnYgF1YyrWrWa18trsaya10
+	vF1DAw1xu3WDAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrGYLUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gu0f2sM8mv38AAA3T
 
-Hello:
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 14:34:16 +0100 you wrote:
-> The driver reports an incorrect class for values above 4.
+在 2026/11/30 11:07, Hongling Zeng 写道:
+> ntfs_file_mmap_prepare() reads ni->initialized_size without the
+> size lock when deciding whether a shared writable mapping needs
+> its initialized size extended before the faults start. The field
+> is published under size_lock, so the read is a data race on the
+> protocol the other readers follow: a stale low value causes a
+> redundant call that __ntfs_extend_initialized_size() re-checks
+> under the lock, and a stale high value skips the extension and
+> leaves it to the write faults.
 > 
-> The power class read from the classification register is not 1:1
-> aligned with the IEEE 802.3 class value. Add a lookup table to report
-> the correct class.
+> Take the snapshot under size_lock like the other readers.
 > 
-> Fixes: 7f076ce3f1733 ("net: pse-pd: tps23881: Add support for power limit and measurement features")
-> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+> Fixes: 9c87959601e8 ("ntfs: update file operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> ---
+>   fs/ntfs/file.c | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
 > 
-> [...]
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 956aad92cc72..d6b2fd186b92 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1048,14 +1048,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+>   
+>   	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+>   		struct inode *inode = file_inode(file);
+> +		struct ntfs_inode *ni = NTFS_I(inode);
+>   		loff_t from, to;
+> +		loff_t initialized_size;
+> +		unsigned long flags;
+>   		int err;
+>   
+>   		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+>   		to = min_t(loff_t, i_size_read(inode),
+>   			   from + desc->end - desc->start);
+>   
+> -		if (NTFS_I(inode)->initialized_size < to) {
+> +		read_lock_irqsave(&ni->size_lock, flags);
+> +		initialized_size = ni->initialized_size;
+> +		read_unlock_irqrestore(&ni->size_lock, flags);
+> +		if (initialized_size < to) {
+>   			err = ntfs_extend_initialized_size(inode, to, to);
+>   			if (err)
+>   				return err;
 
-Here is the summary with links:
-  - [net,v2] net: pse-pd: tps23881: Fix reported power class
-    https://git.kernel.org/netdev/net/c/239610a7f309
+Looks good to me.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
