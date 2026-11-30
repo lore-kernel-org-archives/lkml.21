@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796001837;
-	b=yasa4bGvxuAJSS4/hVkt7djflzzYkYhxsHLZJS+bX0WmwwkysygR5XylVadA1f5IoTEZ
-	 J5miaxRI9/nwUw7MyCt4Bxj08aSGIvF+nul+92RzYsMJwdb3Cniglpl+pvsVUJKkXNEoo
-	 5tFJpB6/fSltvTo9npfMhtLBsMfPei0GsPRwW005Vvr7khdbjb9t09+w1jz28eMuZ9zv4
-	 EHC2QjqBWAFaUUf7/usX9WeUfnZXPlyHUzjB7CeqcRMtfLSMAfjwMZZPYJjZNYT1Ex/av
-	 VqjFEHgmUIbGQER4jQJsne+XMAgg6WuwzQkTcGEexFE2hUyi60vkcptKQR8mwvLb7aA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=H26RkMX0te7xnzZWoy5+//aBc74REwo1zeBUXLogSvjOITeKJMsYGu/Q0V0ma7PUsfCH
+	 PK3p7TFiE3qD7Z8cAsLmtJv2udOBKKTEkzj/F3sMVFUcVW+PE/OccAWRrELjMOIrA/nop
+	 yFii9V3BtbQGBaV2Zc6QvHzk7Lq4iVR0jbcv7ORWZ30dBZITTtWgLKBDKiipDG9TFB9gQ
+	 OieB5jSE+aJhLPOTBavlvEvaNE1Z9ZM2rMflvV2v9oAJ23UsUXIQHJCHaSBVY3gYgW7Go
+	 OnGGfxOimXyYfzC4HOWEKS/gQknw8hsXqnC+Zi0PcN2jNnme3ExyGX2Ix2jqta/zRwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796001837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hIhahw+B+xcrHclWGex0lHAw9Wtwu1Nt0m3rW1fvJ7U=;
-	b=cJQ4uKah6+6bR48Vf4Uy5lZfEH6fTdkdgAPsU7xYng6NC3re9Exsd7Btj9jVItEtlOeo
-	 Zt68j0D8jUyQJWZGjf4JnhCqeqYzPKS60yxIK9xGZTCYXnfyoccdb0NOzH0f56eap3v+m
-	 BNoMzr12V3JrpM06BFhrQ7pB7PqZtzIm7h+up14jc48/eH6TlWTj3xcG9rp/K91MOZKdz
-	 wIPp/UHJqeYZYqlTvEYD5NQAF/DQHIvvAVpQwm6ZXgqx/46sZwaYVP74sOOYjpQu2VKul
-	 1iOJ40hwQc5e468/J1pU1o1awhweFPqVAeZeaDD8sHKcKWzAxVRMi0s5esGYXbxGW5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JD/tcQsz";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=AI7OA3R/b+0ihzuydEAYO/16ywaFcZfLh4xvpwCrpVY=;
+	b=QtSlL3g35ex7HeDAgPMN81el+ieC877N9FZP+r10X7c2fGX5Tgwsi85lfw7idAj0qGmo
+	 m1ExNEDqa8VKU7d9FnK91JoVnqZG1k0uO5oWhscz2ACFp4t8IRRw/jQnsEhPnjhZ7bzTr
+	 aTweVrKJxSGYWNH5ZkYUUc61OY7UaxxFuRrwAjg9JVVav+xDPsTooLQq+PNErgqlFoR8m
+	 fzOSFt1xwAS9mAj5WPyI3N3JhW8lqyLQrzCAISo9pKhPZ/IMPVvK3XMaqNX6KveKGQl5K
+	 6FpwvDZ9YTEDL9OlDtI9o//C5eytmFpbOxPYrMtrWfKb9fDphAn1W42vYJEAF1x+IOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PAyTzcvs;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C8D606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBD2606A32C
 	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C8D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DBD2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JD/tcQsz
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae6a0ffb55so95134541fa.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:23:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796001835; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G9glhEL5zZU1P99COLdA2zAOXV2x426dQWqysG36x0ijKva1yTUrZwLHEt7aUztWek
-         SFRsKsZrwDi9tIzOFXVnVtE7zKgbwhB9Wpecnj/DYrbrwBQk29pgXXNxUacsoMNb+7r3
-         +VSlna/Etk3t50TqWabSh8nPBlihQ8bwAaliENhPvqXnpRkzPbEKeSttq2QF/fBf/9VE
-         trFI0l0LvabEs7nYb2D8uDKmd7F0/yhpRLIC1GGC4BTkk23eEiqCR0KCA0w/onb9BHvV
-         hIbMEJ0XKIftD8Zmyb0cGUYmsoWGGsl1/iN1Ie+A0zdWUezqXXTWerwLU3mR9muHI+g6
-         cSXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hIhahw+B+xcrHclWGex0lHAw9Wtwu1Nt0m3rW1fvJ7U=;
-        fh=Q97diJKXuzhEz/jmvc2I1mle4NoaxRx0KKp6mZUpBH0=;
-        b=cw4xjGqvsuf0k2zQT0tM7EpxCjeqkoob+uPSzAfrGufxGa5gMB8+9JAk7UmUtSQSOS
-         TNa7FIDaqFlOBbc9t1Sn6ojyqGiwJgZ9jdd+Y+EzKZpw1eIlp6H06G+ii4rEUcZ3zd60
-         /HEKYA5vw5Hfwl40Qy2bWC9tSWFmjQV7ulzlej2zZOutziM0699J3fpo2DTZgNcKTfDf
-         z60G77CUO+64GVo+lEJbApk1eU+7TSNPqePDl4ro/X0OTJ5c4ejqDnglY7e7dr1mUAvv
-         L9ijG2UEYpTkXQCbnktChMNjr3MTKHhtbz8hK+oIXTstd6hOJxlwo9Im47+V4m3GGXn6
-         EBEQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PAyTzcvs
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd66551e02cso9052166a12.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:23:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796001835; x=1796606635; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hIhahw+B+xcrHclWGex0lHAw9Wtwu1Nt0m3rW1fvJ7U=;
-        b=JD/tcQszOZr0kb/ZAnVghv4CKD4YPSpGuycrO8xiFlKi/OKuRWeUwb86IA06y3nE+R
-         N7mj0tQu54LINh/cuJFT/w1bfUDiLJeIg9zTsOKCxcblZbPkUNE4y+cSJhsZjVy83MTR
-         bnU3199N8691VtNrMRgx2zrEETlcPKqtfl974QOxjYJnD9Wbd2nQ61xVvvcvo0WkEOxs
-         azdn4PuAGHUpitv3KLeQ9XffXhxW/btnrX9AJmCt7roKom6sjP2todCegSRWpCt6d0jA
-         smIY8hKmbKUrxlEfFt5CYMVQuqfkvn4fjv6QFGtZVnymtkXd6UokhlKTA2w9RwqKm0wP
-         csqg==
+        d=google.com; s=20260707; t=1796001837; x=1796606637; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AI7OA3R/b+0ihzuydEAYO/16ywaFcZfLh4xvpwCrpVY=;
+        b=PAyTzcvsA8B977RWwxeLCOd4VvYZTDVEeI23cKiKS8j7l3aakyQMxoA4v8P+RGTXfB
+         qEu1k+Xav6koMtQcFbCh/9GJpWAwEasdU0Bn9vg/XDRP0n/xZ/+X5lI7VEbrHAjvuwUZ
+         Ucm/a8jPaa+qhM++sAg8n8YtP0N5VckGnFEGIYUIPcMxgDp8BeZMHKxqcrdEvCZxgoL9
+         bhQnhGzlac4spgZyyzaCoMoFBSUcLmLHSk4M+rPSoEpYflKK0vLxvei5yz/8I1N00M5y
+         SjGYvHjjrpBHcKctP969cVqCFVnkxBXzRv+LSjdP4K6x2p2+06lyal6+HOFK07n9JfMf
+         SDyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796001835; x=1796606635;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796001837; x=1796606637;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hIhahw+B+xcrHclWGex0lHAw9Wtwu1Nt0m3rW1fvJ7U=;
-        b=cXWxDqFZ7FAbWf4PE0VretUtizvOG7nGLdBS3M9IIdLc6bOXtqj3cVSpP4oexSwtSi
-         OSAOu5R/n/AYOEWzvO/9Hg20BvIHZCV3SZOHjUB4KzW5C0drWhZwIPG1KJ75fqidD0qx
-         SF3Qa89D62HlNf9h8jO5X28Mz4r6YAWBqbpurXVr7KqCTE3Fs7HBxO/TVQMk53YoC8cL
-         08mDB3CI4owBY9cXF+30o3j061VuzDZzvZc1DWTFulOE92i1/aU8QC+CiEY451RgL/mf
-         bmQTrVirpqzroqdNMk5yPkru+SjzMlu4zhaotGCKGDVWqUPslXUN3OTTy4uCZkk2S77V
-         GeBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHmmI6j7CUPAauAtGLmLrMl5VBOAcenHPneY4eaJiWdYZFTrys7IrOL/TAs9Mth4IoMMc5HPEl9Y3Blp3U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/agqnr0bcytrkQm0sAXYQBJCeM6JN+nE3JN8nPXE5mkdEwXdt
-	CTgLeBx335RALQCObSs+522ar/tr5SFnYhI8MisVwTy8pxhxdKvJL4oW++tFPSk46NfZyhaMhsh
-	wzMSfcntybaCE3vT1D1j9Ci0F4x+qlUk=
-X-Gm-Gg: AZFdTZfVzvGI33DgmDAVsmTUKZ/G0AUsspr91NWrsOw6n87uGvgF9bZMuWP8dsMVpj6
-	oKuip9K0Gm/YgLXr/W9mNkYJujI1fSdYGjz6xYOr3eIt/nC8XCfUgL/5A94kUyvFsiHI83WOKtg
-	EKoJnkgjRLDIMZHaLWv+JsrNNckBg/n70aD4zjeocUoS/zgyE6FflBQAHGUIG9AoXRUDUUjpixy
-	LpJ0uc5hj5CtJDYwCowH4sfHmMqL15w33V/pnczqqMic5aAiGl9cwodH3pUL/qxu0dguW6UsGoQ
-	aCfTWXXQ9HUth/vaXQwVHk7ZSkXg2Mf9XhPdqZqFuHey/jmYNlgKzKNmhsOPlBl7bBEvO/68EEi
-	MrPCc0/kQUKjY1ZSKyhCrGGa4fOA42bH7qZmJARKcg8+b6YPaYZvz6shxro1LmMYnIquqXjHrKn
-	IRwmZ1Lu+iI2TmrNdd5KagUG+M
-X-Received: by 2002:a05:651c:1604:b0:3a9:bb20:27ca with SMTP id
- 38308e7fff4ca-3ae7fa71a20mr98581791fa.27.1796001835039; Sun, 29 Nov 2026
- 17:23:55 -0800 (PST)
+        bh=AI7OA3R/b+0ihzuydEAYO/16ywaFcZfLh4xvpwCrpVY=;
+        b=V3h1A1bXdxoKCz+9vI9aRRPZNbe/8q6xbtCdwa9AkWktjs7KljisdSIz50skoicPJ0
+         rvWhK37mBOR8Q3Uich4CzSXyKJyXgHKkXdvxsqkGphyfwIVXNLFlJO3Syat++DWRiOMo
+         LC4DkaZd+1nkV+uDlMtWaBgjWMp/x3iedkZvFzvKPN/mkV/SQDkh9fzBLkyTligxzcr4
+         hL/7Ss39XqEQLOMO2xI9UQK96Leq4wB/n4IneJ++80b2r8mnrscjUn8S+nCsF3TQ49V5
+         8YxPX3Zs8EUhBZfkS7qBq7dEO/jmZ9vpJZadyykgjquA0c68/88QUgD2w5n3sIQQqwIy
+         Il9w==
+X-Forwarded-Encrypted: i=1; AL+hErETth/xF3p7usTJTWCAHiQUKPINmeNV62tlxM1XQ1EJJk6cvZQtjNIOOfOf2JHiouog0I0p0PlBtJFZQjA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ua8ayR5yzQi/lG/d3gPNrBgNsiCiiuTXJ69ZNtpM4jjjT6G2n
+	hMRtJGJTWblYylZwj+CCufbsPnQvlK0Po8CVOzfYbSJN6LiLtuxNfb6S+srYWWN2jWtORAMJoxu
+	CB1CuOwwYZjA56yggICwV69kVaA==
+X-Received: from pjbkb13.prod.google.com ([2002:a17:90a:e7cd:b0:3b4:1351:6103])
+ (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3d90:b0:3ab:b39f:41b9 with SMTP id 98e67ed59e1d1-3b41cb42c13mr27929606a91.61.1796001836478;
+ Sun, 29 Nov 2026 17:23:56 -0800 (PST)
+Date: Mon, 30 Nov 2026 01:23:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,135 +75,122 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20260727-icna35xx-pps-v1-1-691d79d13ee4@gmail.com>
- <36c73363-faa0-458b-92f3-31096ebc6139@linaro.org> <CALHNRZ9CJAY3cfVqcujG+LW91DXQe4UDdXMp=r3+fBMDB3rS4w@mail.gmail.com>
-In-Reply-To: <CALHNRZ9CJAY3cfVqcujG+LW91DXQe4UDdXMp=r3+fBMDB3rS4w@mail.gmail.com>
-From: Aaron Kling <webgeek1234@gmail.com>
-Date: Sun, 29 Nov 2026 19:23:43 -0600
-X-Gm-Features: Aa3M54ps9En02ZTO4Glyr-XeoIQ4Bm330jkuyHWs6qhPik52A2JpZnoq_zpfLD4
-Message-ID: <CALHNRZ-WkBYhxco7VGz52YMA38gLap-sBLWL1UFJqU5Jcau6iQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/panel: chipone-icna35xx: Fix picture parameter set
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130012354.1894611-1-souravpanda@google.com>
+Subject: [RFC PATCH 0/5] virtio-pmem & device-dax: host-backed range discard
+ via fallocate() / MADV_REMOVE
+From: Sourav Panda <souravpanda@google.com>
+To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Jul 29, 2026 at 12:26=E2=80=AFAM Aaron Kling <webgeek1234@gmail.com=
-> wrote:
->
-> On Tue, Jul 28, 2026 at 10:33=E2=80=AFAM Neil Armstrong
-> <neil.armstrong@linaro.org> wrote:
-> >
-> > On 7/28/26 03:02, Aaron Kling via B4 Relay wrote:
-> > > From: Aaron Kling <webgeek1234@gmail.com>
-> > >
-> > > These ddic's do not handle the standard mipi dsi command for pps.
-> > > Instead, there are per chip vendor commands to write the packed struc=
-t
-> > > directly to manufacturer registers.
-> > >
-> > > Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
-> >
-> > Any Fixes tag ?
->
-> Ah oops, I did forget that.
->
-> Fixes: f747473a838ec ("drm/panel: Add panel driver for Chipone
-> ICNA35XX based panels")
+Device-dax on top of virtio-pmem is a cheap way to give an application
+in a guest a large heap.  With 1G alignment the guest spends about 4K
+of struct page per GiB instead of 16M, the mappings are PUD entries, and
+the guest physical layout never changes.  What it cannot do is give
+memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+application has touched a page the host backs it until the device goes
+away.
 
-Do I need to send a new revision to add the fixes tag? Or is there
-another reason this hasn't been picked up yet?
+This series lets userspace punch holes in a device-dax instance, with
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+madvise(MADV_REMOVE), and passes them to the host through a new
+virtio-pmem discard request.  The host frees the backing, for example by
+punching a hole in the backing file, and the range reads back as zeroes.
 
-Aaron
+  Guest
+  userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+       |
+       v
+  vfs           vfs_fallocate()                              [patch 3]
+       |
+       v
+  device-dax    dax_fallocate()                              [patch 4]
+       |          1. block page faults on the device
+       |          2. zap the align-sized mappings covering the range
+       |          3. -EBUSY if any page is still referenced
+       v
+  libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+       |
+       v
+  virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 2]
+  =====|==============================================================
+       v
+  Host VMM      punch a hole in the backing file
 
-> >
-> > > ---
-> > > This patch results in no change at runtime because the ddic defaults =
-to
-> > > the config being set by the existing mode. The issue was found while
-> > > doing testing running the panel in a 10-bit mode. But since it is a r=
-eal
-> > > problem, better to fix it early.
-> > > ---
-> > >   drivers/gpu/drm/panel/panel-chipone-icna35xx.c | 20 +++++++++++++++=
-+++--
-> > >   1 file changed, 18 insertions(+), 2 deletions(-)
-> > >
-> > > diff --git a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c b/drivers=
-/gpu/drm/panel/panel-chipone-icna35xx.c
-> > > index 2cc16494a4cef..b2422ffc1d1c5 100644
-> > > --- a/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
-> > > +++ b/drivers/gpu/drm/panel/panel-chipone-icna35xx.c
-> > > @@ -69,6 +69,7 @@ static int icna3512_init_sequence(struct panel_info=
- *pinfo)
-> > >   {
-> > >       struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D pinfo->dsi=
- };
-> > >       struct drm_dsc_picture_parameter_set pps;
-> > > +     u8 *pps_ptr =3D (u8 *)&pps;
-> > >
-> > >       pinfo->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-> > >
-> > > @@ -91,7 +92,14 @@ static int icna3512_init_sequence(struct panel_inf=
-o *pinfo)
-> > >       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x48, 0x20);
-> > >
-> > >       drm_dsc_pps_payload_pack(&pps, &pinfo->desc->dsc);
-> > > -     mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-> > > +     mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x9F, 0x01);
-> > > +     mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xC6, 0x11, 0x88);
-> > > +
-> > > +     mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC7, pps_ptr, 32);
-> > > +     mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC8, pps_ptr + 32, 32);
-> > > +     mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC9, pps_ptr + 64, 24);
-> > > +
-> > > +     mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xFD, 0xA5, 0xA5);
-> > >
-> > >       mipi_dsi_msleep(&dsi_ctx, 20);
-> > >
-> > > @@ -104,6 +112,7 @@ static int icna3520_init_sequence(struct panel_in=
-fo *pinfo)
-> > >   {
-> > >       struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D pinfo->dsi=
- };
-> > >       struct drm_dsc_picture_parameter_set pps;
-> > > +     u8 *pps_ptr =3D (u8 *)&pps;
-> > >
-> > >       pinfo->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-> > >
-> > > @@ -133,7 +142,14 @@ static int icna3520_init_sequence(struct panel_i=
-nfo *pinfo)
-> > >       mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xB2, 0x24);
-> > >
-> > >       drm_dsc_pps_payload_pack(&pps, &pinfo->desc->dsc);
-> > > -     mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-> > > +     mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0x9F, 0x01);
-> > > +     mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xC0, 0x1A, 0x71);
-> > > +
-> > > +     mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC1, pps_ptr, 32);
-> > > +     mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC2, pps_ptr + 32, 32);
-> > > +     mipi_dsi_dcs_write(dsi_ctx.dsi, 0xC3, pps_ptr + 64, 24);
-> > > +
-> > > +     mipi_dsi_generic_write_seq_multi(&dsi_ctx, 0xFD, 0xA5, 0xA5);
-> > >
-> > >       mipi_dsi_msleep(&dsi_ctx, 20);
-> > >
-> >
-> > Otherwise it looks good.
-> >
-> > Thanks,
-> > Neil
-> >
-> > >
-> > > ---
-> > > base-commit: 0d33d21e47d9dc66f91e44da3fc9220c74d93df7
-> > > change-id: 20260727-icna35xx-pps-bdd353e188cc
-> > >
-> > > Best regards,
-> >
->
-> Aaron
+The granularity of a discard is whatever the host can free, 2M for a
+hugetlbfs-backed region say, and has nothing to do with the size of the
+guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+discard zaps the entries that cover it and lets them fault back in at
+full size.  Guest mappings are never split:
+
+  guest mapping   |<------------------ 1 GiB ----------------->|
+  host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+                                        ^^
+                    released to the host; zero-filled on next touch
+
+Patch 1 fixes an existing bug in the mmap() offset check.  Patch 2 adds
+the virtio-pmem request and a ->discard() hook on the nd_region, patch 3
+lets a character device implement ->fallocate(), patch 4 is the
+device-dax side and patch 5 a selftest.
+
+Things I would like opinions on:
+
+ - The virtio side needs a spec change, which I will send separately.
+   The request guarantees zeroes on the next read, which virtio-blk
+   DISCARD does not, so "discard" may be the wrong name for it.
+
+ - virtio-mem solves a related problem, but it resizes kernel-managed
+   RAM at the host's request.  Here the application owns the region and
+   decides which ranges to release, without hot(un)plug and without
+   giving up the 1G mappings.
+
+ - On devices that can discard, page faults take a per-device percpu
+   rwsem for read.  Patch 4 has the numbers behind that choice.
+
+ - Nothing wipes a device when its last user exits.  A supervisor that
+   hands a device to a new user is expected to punch out the whole range
+   first.
+
+Sourav Panda (5):
+  dax/device: validate mmap offset alignment against dev_dax->align
+  virtio_pmem: add VIRTIO_PMEM_F_DISCARD and region discard hook
+  vfs: allow fallocate() on character devices implementing ->fallocate()
+  dax/device: add fallocate() discard support
+  selftests/dax: add devdax_discard tests
+
+ Documentation/ABI/testing/sysfs-bus-dax      |  11 +
+ drivers/dax/bus.c                            |  40 +++
+ drivers/dax/bus.h                            |   5 +
+ drivers/dax/dax-private.h                    |  39 +++
+ drivers/dax/device.c                         | 211 +++++++++++++++-
+ drivers/dax/pmem.c                           |  16 ++
+ drivers/nvdimm/nd.h                          |   3 +
+ drivers/nvdimm/nd_virtio.c                   | 170 +++++++++++--
+ drivers/nvdimm/region_devs.c                 |  61 +++++
+ drivers/nvdimm/virtio_pmem.c                 |  44 ++++
+ drivers/nvdimm/virtio_pmem.h                 |  10 +-
+ fs/open.c                                    |   8 +-
+ include/linux/libnvdimm.h                    |  20 ++
+ include/uapi/linux/virtio_pmem.h             |  49 +++-
+ tools/testing/selftests/dax/.gitignore       |   2 +
+ tools/testing/selftests/dax/Makefile         |   3 +-
+ tools/testing/selftests/dax/devdax_discard.c | 250 +++++++++++++++++++
+ 17 files changed, 905 insertions(+), 37 deletions(-)
+ create mode 100644 tools/testing/selftests/dax/.gitignore
+ create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+
+
+base-commit: ebb7a8dc1e74c705daffe11c2faf38ec2628f838
+-- 
+2.56.1.839.g22a8290db9-goog
+
