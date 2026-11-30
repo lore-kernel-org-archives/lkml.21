@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058560;
-	b=E32Rvk5NRjWmFcDXvW7o2HkLIpabATZtMNgUJl2d2m/FKScQq+1jr68ysENYT9HIpbZk
-	 ful8mNnlToBlQih1jyw0mYPHwwtnzFQTawHZQge6lzFulCVjnKBDTTPOQF7QvI/1DuRc3
-	 UN7fAB13SVXjwoxaz2BVXfUiuCnfdoPFf1eWNnBMo2mJwnMJIWFULPePktE0u8/oERsv1
-	 XQ1KCpPRwlOJRfD3sToSidt3xEX8+aJH+bgrMI4k2Z3/ZuBDf9VrXGHVbRO3fhmk3w7FF
-	 tY1g3oHf2FXPX/FYZDK5ggLJ+HP2ugRsP9L0isVvKJQpNU1bSbNIh+WOGpqSo8EYtyA==
+	t=1796058562;
+	b=OxzNovfE7WwxpXberU+lnieZNZm/jPo35oPoV24bfyzeBQ9ROwzwdYRQ7QS9OvFjVDBq
+	 MRfgJ62XpdD2c9uaSECvTgrtS6FiUwjZRCux7b27V+qFd7xVOA0ueIG6lxmii7ENDwCgX
+	 fLfveBd5X72g7a7J2vUBU2wS/vx+nVIboO3Abtu97/915KPWI+4yqnqL1326yHPYArXUF
+	 C2uJAdV9SRxzcBnINuGHUnzCMyPECDJ16jSWrKhueBuoAVQTBr36phpqx2ZV4WCP0DEAB
+	 DNqrMMUF05hSPFLusorvYJ5Zzlt5i2NTiCVXymnaWJg9t0Fx84cwtbuKz6XPa9nA0Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6O+haZYhzMmxUF/z3qPXXLrpiL6BiFf21rr9nO1HHNA=;
-	b=CrpXK0toimQngPmqoFHdoTFoW62zEmDdNBYx+Qkj0vA1QTQU7PDEw0MCtNQ6p9u8swoQ
-	 1T1/6+B/37w95tTFk3Vdcsu9mLGq2dkqcupTW7o5f7VYTgnh4O9RQFTbyecBuBq8yf32j
-	 Go6684A53FH3EK/BJ3OV9/H1EsoK9R8NXqsUw7uQrpUSfBO1IUo2Wn/Acx/HzGcvTzQ/1
-	 7v7pPirBSK9ncifdE7hU/Dp/3Nv/1kwl7CwpYtzhQBolY2s5bfRZW7ddwP0O6F9/u8N+Z
-	 kghc4BIipbuB7lDWfNTIm2Xhf+cfTMtozp2iTlJHQ8rgbEoCFllS6US9CMii2K1/XEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058562;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P4QacJf5M0r51sDF0Wg3mjbhkS5es7AeUS73B4INb6o=;
+	b=OKlprR+TtxKWELcUlc8KwAZIKIztSaKXH+XIvjvFIbnbG6E5gu9nCKWx9lpeQc5puUye
+	 3bT999r1qKCoRHYKrlgJgkhx5iVFQXcsCRQIzxhPpH6JP4USIAgEQfVKxyLSbFBTMJm1S
+	 JxSm9SKKg6MPMw/w7SoektucC8r7/E2qjPlki/bc1hCcxOEbxxApQONDZLGHGgG4IgaK7
+	 zjTajx8dG7QQD8Ihf6ai9FeDc5Xe+Vg4t+D/6PD8iCWWw5JphwRFhl1hH2xFdCWIqrGm6
+	 6s4wE4AEPyyeW6kH+BQEvjRyjaaxjOmi4FUUaI6P5Jc2lujZtwvn+uxAcEkhHOv28tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaIYadAE;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B404606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B404606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GyWz2Fdw;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28351606A69D;
+	Mon, 30 Nov 2026 17:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28351606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaIYadAE
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so137222345e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:09:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058559; x=1796663359; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6O+haZYhzMmxUF/z3qPXXLrpiL6BiFf21rr9nO1HHNA=;
-        b=LaIYadAEL2DK/bDd8Kf/HcCDBCjuR7OB3wt+tRVHbDl+mO/OPeSRWS5tFpoD3emvFi
-         TytQGEUZDBv180grtYzyX5djf2QUqKv1cTmeCB51YrG46hRAQcJO0jQUe1971XGKkGbj
-         gjBomzJAAFRRYTL0jG9o/Bx83idv0LakoyI72liWQr2T1XxkZzyplxsNVmWRv95gIm1y
-         c0+hjKPcD2Gn8eydzOpcw61KTWChoLt3KKqbCIiULBmosu/auR5i10iNeQNPLMH2v1Ry
-         V93NywIAVMFFEY3ZNU5VxFp1xLd+pcrnaNkgfgidXC19iyddcASoze4abQqQQ3oMUjW0
-         T2GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058559; x=1796663359;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6O+haZYhzMmxUF/z3qPXXLrpiL6BiFf21rr9nO1HHNA=;
-        b=dVlcPmpOhTUUFxlwU5tQ7me9wAbQ7mPv3hOkpgFG/6/7AjSMtsT2lfVw95QAHKQC32
-         yDnM/quCQTkxKzJ4qssG3vYuhi/xtgIt67qkvlK+s6RVFtrtqYE8o49l2/6xc4lGwtgm
-         Wl+SO9UVa+V+Boy7ddgmg2LUOdfABWxUcjUBXgncxytf087JVfQGx/3/g7Xoy638krTs
-         VxWlvwP/rbUj1zTefkr/AEPYTjZVBNW9pGla5ExOdiL3MDfR0JqK1HC+54vWo0FHTn+6
-         98vp4Rhb4zNBFQw2AOycUPmJnuSgtx+6yxEYYNtsaPgrai/RJKSPVBoU+rwWSNCcWaIt
-         wPCw==
-X-Forwarded-Encrypted: i=1; AL+hErHzWPWNlJvgIYCriInR6bqCORewvWYoGRzLlrk7WcY20vJGwVQP0795psizzPV3Y3rxJYMlwVOKXsrwCgw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uCPue+j6sXU88lhXOscfWWgdfXef1aSymfFp/2NHDyfeLdRKC
-	itCp6hGA4fH8L36ZkSgHgGK0n6E2+49jmd6XpJxcuSMaWW4DhjN7U5gg
-X-Gm-Gg: AZFdTZfL+HrLWG3kG5Q/w0ZRJQ9bqjJiBtMQJORhM6kMMaiWljHOs+3alBb868wNTgS
-	kFEonYuxrfebVlX7mrnYm8YOPGtpMibQjtkySbLqI9fvjNSIOhYWfDnXBLVoArtCD8e7EUiQvgT
-	GLPMI4EXcP/9cJ6yYVXFJS6PHhR3+u6DaaFogO9v3VjlrOjhti/3eVTTGLEFBL155tKp5TS4387
-	g57knAR4c2DHBm2qJQcWjUfgd17mefQk1q9XFFSFkAC/q41FhtHbKu4SnwnbRa+C6PypEJOGxYF
-	+XYATOzozdVyRpXa0rEXfNuuVlPSL+jWcM3xeFOonTVa/tWAeNS6Gfl7aJT7DlnsasG1fH0J4hh
-	U2hQdwo/ZTF324mzEe6a3NYapGkncoRAlSUwRyucf/kkp3tUNVMtdw3E6oH2NZjumodBL+DwwFz
-	MqTn0QiCWNMFSpcyCVLD0y4O2xPmd6YoY0Gbs/bN0XWoYYrx9XnXWNhcOlqwz+a72usyewbr6vl
-	VSwjdWF06QwYW8l3wdXMQyvN8dmK82WE1L5CYAtzZQpwKjL4pGN4/Pcp5Me3pbuwxVihLbJStid
-	ZICEp7r3so5q4Sk8ezguTmxLzupcvHtV+WTg9PonntRhaic0F5layR7jnGchPn8GzZG9Vd6+Nfh
-	2B0D9q6fl9HeOlrnTRKOBFcROeg==
-X-Received: by 2002:a05:600c:4e94:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bbb79667d8mr227528085e9.6.1796058558574;
-        Mon, 30 Nov 2026 09:09:18 -0800 (PST)
-Received: from grig.fritz.box (2001-4dd7-b726-0-868b-9925-e1cb-3b72.ipv6dyn.netcologne.de. [2001:4dd7:b726:0:868b:9925:e1cb:3b72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1009436075e9.12.2026.11.30.09.09.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:09:18 -0800 (PST)
-From: Vladimir Kanishchev <grenudi@gmail.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Vladimir Kanishchev <grenudi@gmail.com>,
-	Georgi Djakov <djakov@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/8] interconnect: qcom: implement support for MSM8998
-Date: Mon, 30 Nov 2026 18:08:51 +0100
-Message-ID: <20261130170855.3784416-2-grenudi@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019-msm8998-icc-v1-0-c2da3934b6c8@oss.qualcomm.com>
-References: <20261019-msm8998-icc-v1-0-c2da3934b6c8@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GyWz2Fdw
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 95E3416F3;
+	Mon, 30 Nov 2026 09:09:18 -0800 (PST)
+Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id BF6D73F86F;
+	Mon, 30 Nov 2026 09:09:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796058561; bh=oj8yq//H3uUl0OUdOdPUYHo9Ktn99pt99E+Q1CEy/Bg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=GyWz2Fdw5u9QObzLR3zINboa18tVOjNQJSrsnue8SkBuEvJGS9nrQmY5XKIZ53Lfh
+	 fMeeXRz3qSGiNOCHU/gVVai9HuVeMgVWk4Iz71cZiTeoRLATxaZT4rJdCYRuWZf7Iv
+	 VnZDaPoWN6uUyNwU/8UKizoQz86/aCty1+obUtJs=
+From: Pierre Gondois <pierre.gondois@arm.com>
+To: linux-kernel@vger.kernel.org
+Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
+	James Morse <james.morse@arm.com>,
+	Mark Brown <broonie@kernel.org>,
+	Pierre Gondois <pierre.gondois@arm.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Breno Leitao <leitao@debian.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+	Terry Bowman <terry.bowman@amd.com>,
+	Dan Williams <djbw@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Morduan Zang <zhangdandan@uniontech.com>,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	acpica-devel@lists.linux.dev
+Subject: [PATCH v5 07/13] efi/cper: Add Memory Error Section 2 structures
+Date: Mon, 30 Nov 2026 18:03:16 +0100
+Message-ID: <20261130170438.323355-8-pierre.gondois@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
+References: <20261130170438.323355-1-pierre.gondois@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,18 +85,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
+Add CPER Memory Error Section 2 definitions to the CPER headers.
 
-Tested on a Google Pixel 2 (walleye, MSM8998) with all 8 patches applied on
-v7.3 (b4 shazam of this thread), together with Konrad's "Assorted fixes for
-icc-rpm" v1, which the driver needs: msm8998.c sets .qos.aux_qos_port and
-does not build on v7.3 without patch 4 of that series.
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Breno Leitao <leitao@debian.org>
+Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
+---
+ include/linux/cper.h | 54 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-Booted from RAM. The providers probed with no error in dmesg, no oops,
-and interconnect_summary lists the NoC provider nodes with
-c900000.display-subsystem and a8f8800.usb holding paths: neither MDSS nor
-USB deferred on their interconnects.
+diff --git a/include/linux/cper.h b/include/linux/cper.h
+index d5e402412e5e..ada7819447d8 100644
+--- a/include/linux/cper.h
++++ b/include/linux/cper.h
+@@ -199,6 +199,10 @@ enum {
+ #define CPER_SEC_PLATFORM_MEM						\
+ 	GUID_INIT(0xA5BC1114, 0x6F64, 0x4EDE, 0xB8, 0x63, 0x3E, 0x83,	\
+ 		  0xED, 0x7C, 0x83, 0xB1)
++/* Platform Memory 2 */
++#define CPER_SEC_PLATFORM_MEM2						\
++	GUID_INIT(0x61EC04FC, 0x48E6, 0xD813, 0x25, 0xC9, 0x8D, 0xAA,	\
++		  0x44, 0x75, 0x0B, 0x12)
+ #define CPER_SEC_PCIE							\
+ 	GUID_INIT(0xD995E954, 0xBBC1, 0x430F, 0xAD, 0x91, 0xB4, 0x4D,	\
+ 		  0xCB, 0x3C, 0x6F, 0x35)
+@@ -263,6 +267,30 @@ enum {
+ #define CPER_MEM_VALID_BANK_ADDRESS		BIT_ULL(20)
+ #define CPER_MEM_VALID_CHIP_ID			BIT_ULL(21)
+ 
++/* Memory Error Section 2 validation bits, UEFI v2.11 sec N.2.6. */
++#define CPER_MEM2_VALID_ERROR_STATUS		BIT_ULL(0)
++#define CPER_MEM2_VALID_PA			BIT_ULL(1)
++#define CPER_MEM2_VALID_PA_MASK			BIT_ULL(2)
++#define CPER_MEM2_VALID_NODE			BIT_ULL(3)
++#define CPER_MEM2_VALID_CARD			BIT_ULL(4)
++#define CPER_MEM2_VALID_MODULE			BIT_ULL(5)
++#define CPER_MEM2_VALID_BANK			BIT_ULL(6)
++#define CPER_MEM2_VALID_DEVICE			BIT_ULL(7)
++#define CPER_MEM2_VALID_ROW			BIT_ULL(8)
++#define CPER_MEM2_VALID_COLUMN			BIT_ULL(9)
++#define CPER_MEM2_VALID_RANK_NUMBER		BIT_ULL(10)
++#define CPER_MEM2_VALID_BIT_POSITION		BIT_ULL(11)
++#define CPER_MEM2_VALID_CHIP_ID			BIT_ULL(12)
++#define CPER_MEM2_VALID_ERROR_TYPE		BIT_ULL(13)
++#define CPER_MEM2_VALID_STATUS			BIT_ULL(14)
++#define CPER_MEM2_VALID_REQUESTOR_ID		BIT_ULL(15)
++#define CPER_MEM2_VALID_RESPONDER_ID		BIT_ULL(16)
++#define CPER_MEM2_VALID_TARGET_ID		BIT_ULL(17)
++#define CPER_MEM2_VALID_CARD_HANDLE		BIT_ULL(18)
++#define CPER_MEM2_VALID_MODULE_HANDLE		BIT_ULL(19)
++#define CPER_MEM2_VALID_BANK_GROUP		BIT_ULL(20)
++#define CPER_MEM2_VALID_BANK_ADDRESS		BIT_ULL(21)
++
+ #define CPER_MEM_EXT_ROW_MASK			0x3
+ #define CPER_MEM_EXT_ROW_SHIFT			16
+ 
+@@ -507,6 +535,32 @@ struct cper_sec_mem_err {
+ 	u16	mem_dev_handle;		/* "module handle" in UEFI 2.4 */
+ };
+ 
++/* Memory Error Section 2, UEFI v2.11 sec N.2.6 */
++struct cper_sec_mem_err2 {
++	u64	validation_bits;
++	u64	error_status;
++	u64	physical_addr;
++	u64	physical_addr_mask;
++	u16	node;
++	u16	card;
++	u16	module;
++	u16	bank;
++	u32	device;
++	u32	row;
++	u32	column;
++	u32	rank;
++	u32	bit_pos;
++	u8	chip_id;
++	u8	error_type;
++	u8	status;
++	u8	reserved;
++	u64	requestor_id;
++	u64	responder_id;
++	u64	target_id;
++	u32	mem_array_handle;	/* "card handle" */
++	u32	mem_dev_handle;		/* "module handle" */
++};
++
+ struct cper_mem_err_compact {
+ 	u64	validation_bits;
+ 	u16	node;
+-- 
+2.43.0
 
-That is all this shows. Only the display and USB consumers were exercised;
-gpu, sdhc, ufs and venus have interconnects in the dts but were not
-measured, and no bandwidth or performance was measured.
