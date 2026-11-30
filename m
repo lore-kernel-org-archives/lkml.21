@@ -1,93 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074229;
-	b=JDnuEJS6/WgaNZWbkYDYaZn/79q1oe6SS4MsrZkS9LN3xzz+mELbdwHRJ+svYyVExHDb
-	 m56HEqWHRk+4dsnxNCzSa7WMKm3IB/BnuT9LS/nPCdLlYdie6tEAc8gIr5Z13nHSN7nq5
-	 kcRa6u1LAssKHbn0qSxMvzrdDayCYgvIy5rqOCxutGNcfRqKOmoLNX8TY9J5uT1kjD8Gr
-	 57AvX6uJVwH5VKDsIQAcM6/99r6UJ6GKn3iCc6KXBXgfDefJa4xfiN66QPPoxSupRrX4e
-	 4jhp0vxDgLajX1C8qXl/+V80ohe2SOFQ8mdVofVf9IBGO4tlVx19uJYQtFUgNQJwzyg==
+	t=1796074268;
+	b=fNgrTAIKU5vAxkvW1LZvQIyvy4HWOwSraqPQa6f+KaRde23IHSuqwjUHTECslqxJCAYr
+	 tgP+QAg8vYLIseLcwzdIoKEhAFgVLeiCUpbLVMphbxuxfrpnhCDxHF72w0wFCu3pXfJQp
+	 Ojz5+ir0S7Eod9d7ZsvH+dpYz1QgEtw9DbcJrvZrltduOv4P8chAjwYaKT6oA+aL5patv
+	 x2FBLdWsziv4S5ghkGnNux40CrUvSJejpd+qN5HvDH75luDLqIZhRAp4KUE+n1MUvjddO
+	 8IRd/iiZDCfj3ePL/ak+dqSROMXc2d7qoY6qTWuJLLalDPt3PhRi5jQeYPfDQuEMALA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074229;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=EHAsswohxbd/5bIpVuBZLOmIZBbHJ6Q9RVJDNhX2ssE=;
-	b=na7DSPDjYqwLDUQSio9jlCP4dLOtXiDTlK6OrsBEbsWDAybXKmkkrO9c8mwJotOWY69b
-	 drqALgnw0ssds9ySNvRhmBjY9wMb2D8p3Ky8jQD5Zh2vxJIbfmnK1HCP7S0pmPlsR28/Y
-	 qCnzU6vrTU9UkO4/FsTL+f/mK0YkdBNFj9lgf2NCLjbQz68s9yAqDZ9YfXBFb4Y3IdNt7
-	 F7HK3pIFSinMTs71w+o5rEqGFzqaeFdLgxew8p8SEXm/S9qu8lKfe/DQ65OD7VbuJuQUB
-	 dJRNpHxKVXmUBfmsXWRn1yCtpjG9bEqBcWU/vkwgKNKgw/4M9KU01gdazsq9SZzVFrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074268;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=yc045bsb0ARpDvnuw7dc0pQqaYYWLglq/FFF/oj2YxU=;
+	b=G0zSDHAHvs4MNEuDDfL2lSZrWrAG43WiYqp9IXq0RLk+zHdh8ym5ZSPU9g8lwzSNL6KW
+	 JAS/z2a3HuVyrFmZfmaRY4mAx+s0EWKzVnYM5wW+3Y/1MuNdKqi6sRYM1bb6Cdxo02XnE
+	 aMwFb7kLYEhiy4+b97rutXNdtCZOwvWqRYNgN4PeHvc7MhRydUyjFW2O9m6Rpi000hyVE
+	 4Ux7HMpvX3LTnko52EVAi6jw1i8zgJyqTKxA0b7jSiWifCg7H3w5tf5zoR/qx8QIGUaBp
+	 VvCQ90XFmJOnCzoXPIaqUazPlin7vwAYLsCUYpdYPmvMTDKzKSnNNxIBGykU0tDtz6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fsaXNvNj;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lOfZtot0;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NaYD5Rw4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lk1QrifI;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784B1606A339
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 784B1606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F87606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F87606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fsaXNvNj;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lOfZtot0
-DKIM-Signature: a=rsa-sha256; b=fsaXNvNjvTn/5qNlihy30Jy7AIrkua1z8sTkfe+jrY27l0s6xGcxXPv3WG8euYrTAiRj+eO9tswj1xuhjAObGYc0NmZjvwZ+AnhJrMBTKlkyzCpN4gtVGEZEzGZfDTJWSwHhNnnGhY4GwyUNLUFFFbYlslatI7pOVo/Nnk24mTw9BTL8Q9TqMy+7ELnbfwaKvkhX9hEHU9OlTzJWamF+dfUnlGqLV8KrVnGTZZgJlH+IVy+AYzXtTbfUp7jgZjRZ/lcv3vWjJ2cMTNzphi4WHcQZXfNjICpqUMSfsPB2vXYkNFMOQwCkT8Gan3Bs+6HvIilE3n/WkWglRzlwF5KUlA==; s=purelymail3; d=atomlin.com; v=1; bh=2ca+dxoeQ0bTy28x52c5KX/oCW4QVFT4RzX4OvESqnQ=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=lOfZtot0gQOK/pFb3dv18l4UTTGGcYvS0+Cbw2nW01oFCvHUarXCGLfZXzFp14KKHOW0COazOOETs70HO32xOf/yEEeu7wGyJiApPpKth7QyuMi8HUdvc4Di5PkCbbyac/Hr1VX2B7fWBTjEiq1qCy723SbtPFss0nNFsBowFOKmH6SxTm6Wblx5D2kWghv/OKZEiddTdn3zfcEKEMX8nPdv1Ph1n5gMBVVOXJdP9pWd6/oEZ18ZKnQLp6VE8JnO8uhAtrSgiALqaMhlWBt/g5K1Ij4WBNRZyb6Ue7tJtJJeEXzfo4igLM9aqc0vOnPjW6zbo+O1pKNbVCAvgIiksQ==; s=purelymail3; d=purelymail.com; v=1; bh=2ca+dxoeQ0bTy28x52c5KX/oCW4QVFT4RzX4OvESqnQ=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1854005215;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 21:28:33 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v18 4/9] blk-mq: use hk cpus only when isolcpus=managed_irq is enabled
-Date: Mon, 30 Nov 2026 16:28:07 -0500
-Message-ID: <20261130212830.373057-5-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
-References: <20261130212830.373057-1-atomlin@atomlin.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NaYD5Rw4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lk1QrifI
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQD8M2820221
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:31:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=yc045bsb0ARpDvnuw7dc0p
+	QqaYYWLglq/FFF/oj2YxU=; b=NaYD5Rw4f8SOVavCTGMHZwwMHwC6gHsbp3Mmq3
+	IHILo973xwSHEzRzNMetf8bMcxlofXCYZD6x0EvSNvFMfEWOvsIT73guEzZEoUFp
+	r0H1BxRbsV3P3vveteNa+HpBIpRscB7oFINUY8Uo8S5iZrCvGfczjyQnoiWeFH68
+	5xpnAoEtxI1kL1o9wbV7CLK1n257OkzCztNwiJmFdyinQ/hTrpMuOxkmf+pYUtUo
+	UTY1a61illqnHWrzF9j9ta67Fxr6iIEP316N03zd4f4sxSYogouZOX/LECLTapLz
+	tGX9OMkBpCMGlF+8iNBAv30oxtXDo3pdyQsxxZUNHFQfHAGg==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972dtqb2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:31:06 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso12695562eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:31:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796074266; x=1796679066; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yc045bsb0ARpDvnuw7dc0pQqaYYWLglq/FFF/oj2YxU=;
+        b=Lk1QrifISQh64VGoTN12U2N9ODGiF3zB6v1g4JPfznl0sd8gaI0LRIP8cnhgPxKyvi
+         JEks351V0SPuSImnsQoCOUw7YYvGXuFhU7gIbCMMwjCtR5KHuWIgVsegKvoGYtqtJK42
+         wB90SPLaSnRRHdqroXMK6MAhoWyUao6TeQRCckjXxPGy6llU+1mDQUNcntL6mBEGQLHQ
+         KNNJ8RbX+jt+73sUBTb6BZkg2pTUZXAhozsVEE+DZrfJZHbAmdGbKwx5TwMqmKTTzIMi
+         B9uFsVBrmsJiOPnB9oG5K0w9CeMStscdSHex5CL+1vOVr9GnflabzF7BnNGxp1jufCnS
+         XRTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796074266; x=1796679066;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yc045bsb0ARpDvnuw7dc0pQqaYYWLglq/FFF/oj2YxU=;
+        b=pb/x4uLwd9GQMGCVmze44z7dXwfruEqr1sGoPqAwG7mgQNlkH2prVESq/Ua8nOdRbj
+         +rWyjU90esQXTrhd2m67TVh5aFU/0aN5Vi7ckrcO9Oj+mCOkA2wQLM5O3EPJtQCEoMQE
+         vdVMBbTZfuAWZ2yTYqlsqCn4eQoPNyVCS00lbQ+hlHAKUFF+anUeWjnbTddYxdm5hA0T
+         wQeDNjLlgm7d3md0jd2Fo9SW4JmVIJpRA+KR00rqPeVIuOhh/37ExXyFj1n0R/OtBxLC
+         uT78KDRyPo53EySMq4tHba8/DC1n6h3rYKk5FZNWNDJIA/5D005LQn8XEElCAgw/A6bp
+         cPeA==
+X-Forwarded-Encrypted: i=1; AL+hErGU7dRhSNo73L7I1eUt7TWLtlFJJNR9ida1JRuuigsnkoCMmxvbZdQWy1MiOCSs1zV1Y47JWntobuTuLyc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/I7nHLo88CN2ruDDFCGehQmfnb4g/roDrzta35vAsZsWcdJK3h
+	cvThzTf5jPVUudqZNOAfEsxz9PhwcwcpTusDc/G8Tey3eAbErc5Vz4u6W14LMstwvC5JadsvRgM
+	Psme2k2ET+N5Ikh0eEe86Mr84OGeujHsVa09pgT6WiUNZ/3d5RdBGubdn7QahWqNHTOk=
+X-Gm-Gg: AZFdTZdV/e+tdvvduw6cYY1gOOZIZPy7sBDZtvmRwIMHtWrvViVzhLdV4vxlWco+5DB
+	dJz90xKVMxjgbfvCoRGyjuhh00VX+DPScoTmjm7gzu/1dpy7kr7QVZg4YSL7rjr1tgjry3v5V7n
+	vzyIaUBXHKup0lLgPFfeZL/YFg+GWucSa+NgQNWG8163dP12PoylFmCKw9THZvNxJ2bCEt74VWD
+	gGcNMvY366qn7bsPi5g3G2F9QCkcgv1j8d0fmqd0IU3zargxDqbxNnz3tCXVCx7l8D6kZhdtMPR
+	OrUaiVrqPgMjodl2phT8MaM9odaryGBCuat3j7+z8zpAj0wmfnB5gzprxKnOvu8IEqGaKHgeUnf
+	7UPZnipUmsNY5FJp+6lc9rGz+gm5BgiKT2usYQ9un3o1ReARIk5Bubr7t49/sOXdBPb21Zfrmvc
+	4Ax5RflqPS
+X-Received: by 2002:a05:7300:1486:b0:383:6eb6:5730 with SMTP id 5a478bee46e88-38570e24c0fmr41355372eec.32.1796074265684;
+        Mon, 30 Nov 2026 13:31:05 -0800 (PST)
+X-Received: by 2002:a05:7300:1486:b0:383:6eb6:5730 with SMTP id 5a478bee46e88-38570e24c0fmr41355338eec.32.1796074264912;
+        Mon, 30 Nov 2026 13:31:04 -0800 (PST)
+Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm128672289eec.11.2026.11.30.13.30.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 13:31:04 -0800 (PST)
+From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Subject: [PATCH v4 0/5] ASoC: qcom: Shikra machine driver and DT binding
+ support
+Date: Tue, 01 Dec 2026 03:00:33 +0530
+Message-Id: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,384 +116,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPnqDWsC/6XOwQ7CIAwG4FcxnGVhwObmyfcwHhh0grqhsBHNs
+ ncXZuLB6MmkafIn7ddOyIMz4NF2NSEHwXhj+xj4eoWkFv0RsFExI0pomeeUYa/N2QncCalND1j
+ JugAmq1K0DMWlq4PW3Bdwf3hlPzYnkENS0oQ2frDusVwMeZpbcFLn5BMPNBXBddOWjVBFVatqZ
+ 73PbqO4SNt1WWwonQnsDX37MrCoQKHIhtOSc/pL4X8r8zw/AUbgaq5UAQAA
+X-Change-ID: 20261123-shikra-machine-dc95e3c86af3
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>
+Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074259; l=2882;
+ i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
+ h=from:subject:message-id; bh=qjjWt8wQPtWUzZC+B8VPeyhFgqXRcwjSMGsFSQa+fPg=;
+ b=tby4AtwKzQ3aZoNszFAp+Y6/fLTchlDrbjaI+wy4nv1vhNY8fq2tzcuKvkjaBqR137SPtLTat
+ Nn+a8FeKQutAmPlt4pUhtFPSUZr27o5JedGfaTvPRnJDyV9+x3IHrP2
+X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
+ pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
+X-Proofpoint-ORIG-GUID: mRZaMXQ0rrLT8w4COHA8W7jXYgTHf7tv
+X-Proofpoint-GUID: mRZaMXQ0rrLT8w4COHA8W7jXYgTHf7tv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX4dNKv2D3DDEt
+ 5QGdUjIxOBIxEyF593DcqHMvnNpn3epU94elhtqO7OVu5meUUwiQXStQnvVtNUs/z6jjDuU65mC
+ bfKvdux3/jVerVi0ix9BSpUeDdZVhdlOQQoemIT+ihSPgYL7wBFix4uZ98cIEZED4s/lIyVhMdC
+ tlqsHscXzQYS/xY5pJRG5RLN1Y9ekPARiAGsI4RDMiY5w8vrsY0AFOWDt4tvFIPZuc/v89GxMAc
+ 0Amrbkdu6f5eWIBXxLXF5VU+Wi2vbtvMKSPqk8Z5a4ZZPqCr3eYDY91r30dl98wPuRaeWmB6roS
+ y+jcS7/k+AzAhpkCUHQJD8fPao+JRgR6nlNaDS/6k9Vr7D2aOWzJvqEjiMmZsHmZvAsijtt0S3T
+ gxzQdMyK33I7pSdREBHXV9S74QItv3eK8iSVMriDgAjBFGu7DnH++T5zSc0/HyBfTMB71ry9foH
+ 1vEjwYqdB3LehopSaCw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX0PKZ1/COcKfh
+ l7kEU5gu5YNkeOYZ3pA9fQk+vgqsX4G7z6YsjlvwzZBC1euC/oJZRR/zC7nC+V3ysv/BuDsM852
+ JcJq1ZxP4J0Ci76J9e1i26n4/iw3yUE=
+X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0deb1a cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
+ a=iox4zFpeAAAA:8 a=UqAno8i6ua-NXsc-kb8A:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22 a=FO4_E8m0qiDe52t0p3_H:22 a=WzC6qhA0u3u7Ye7llzcV:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300086
 
-From: Daniel Wagner <wagi@kernel.org>
+This series adds Qualcomm Shikra sound-card variant support in DT
+bindings and in the sc8280xp machine driver.
 
-Extend the capabilities of the generic CPU to hardware queue (hctx)
-mapping code, so it maps housekeeping CPUs and isolated CPUs to the
-hardware queues evenly.
+Shikra EVK variants use different audio components and processing
+architectures:
+- CQM/CQS use an I2S-based path with WSA885x amplifiers and
+  PM4125 + Rouleur codec components.
+- CQS uses modem-DSP based audio processing.
+- IQS uses a third-party MAX98091 codec with modem-DSP support.
 
-Example mapping result:
-
-    16 online CPUs
-
-    isolcpus=3Dmanaged_irq,2-3,6-7,12-13
-
-        Queue mapping:
-                hctx0: default 0 2
-                hctx1: default 1 3
-                hctx2: default 4 6
-                hctx3: default 5 7
-                hctx4: default 8 12
-                hctx5: default 9 13
-                hctx6: default 10
-                hctx7: default 11
-                hctx8: default 14
-                hctx9: default 15
-
-        IRQ mapping:
-                irq 42 affinity 0 effective 0  nvme0q0
-                irq 43 affinity 0 effective 0  nvme0q1
-                irq 44 affinity 1 effective 1  nvme0q2
-                irq 45 affinity 4 effective 4  nvme0q3
-                irq 46 affinity 5 effective 5  nvme0q4
-                irq 47 affinity 8 effective 8  nvme0q5
-                irq 48 affinity 9 effective 9  nvme0q6
-                irq 49 affinity 10 effective 10  nvme0q7
-                irq 50 affinity 11 effective 11  nvme0q8
-                irq 51 affinity 14 effective 14  nvme0q9
-                irq 52 affinity 15 effective 15  nvme0q10
-
-In this scenario, the system has 16 online CPUs with 6 isolated cores
-(2, 3, 6, 7, 12, and 13) and 10 housekeeping cores (0, 1, 4, 5, 8, 9,
-10, 11, 14, and 15):
-
-    1.  Queue allocation and ownership
-
-        Rather than allocating 16 hardware queues, the block layer
-        allocates only 10 hardware contexts (hctx0 to hctx9),
-        corresponding strictly to the 10 housekeeping CPUs. The 6
-        isolated CPUs do not own dedicated hardware queues; instead,
-        they are mapped across the existing active housekeeping queues
-        (e.g. isolated CPU 2 shares hctx0 with CPU 0). This ensures
-        tasks running on isolated CPUs can still issue I/O without
-        restriction.
-
-    2.  Interrupt routing
-
-        All device interrupts, including the NVMe admin queue (irq 42)
-        and the 10 I/O completion queues (irq 43 to 52), target
-        housekeeping CPUs exclusively. When a task on isolated CPU 2
-        issues I/O via hctx0, the resulting completion interrupt (irq
-        43) fires on housekeeping CPU 0. Consequently, isolated CPUs are
-        never interrupted by device hardware, guaranteeing zero latency
-        disturbance for isolated workloads.
-
-A corner case is when the number of online CPUs and present CPUs
-differ and the driver asks for less queues than online CPUs, e.g.
-
-    8 online CPUs, 16 possible CPUs
-
-    isolcpus=3Dmanaged_irq,2-3,6-7,12-13
-    virtio_blk.num_request_queues=3D2
-
-        Queue mapping:
-                hctx0: default 0 1 2 3 4 5 6 7 8 12 13
-                hctx1: default 9 10 11 14 15
-
-        IRQ mapping
-                irq 27 affinity 0 effective 0 virtio0-config
-                irq 28 affinity 0-1,4-5,8 effective 5 virtio0-req.0
-                irq 29 affinity 9-11,14-15 effective 0 virtio0-req.1
-
-This corner case demonstrates behaviour when hardware queue counts are
-constrained (only 2 request queues) on a system with CPU hotplug (8
-CPUs online out of 16 possible):
-
-    1.  Coarse queue grouping
-
-        Because the driver requests only 2 queues, the 10 possible
-        housekeeping CPUs are partitioned into two groups: hctx0
-        receives CPUs 0-1, 4-5, and 8, while hctx1 receives CPUs 9-11
-        and 14-15. All isolated CPUs (both online cores 2-3, 6-7 and
-        offline cores 12-13) are mapped to hctx0 to share submission
-        capacity without allocating excess queues.
-
-    2.  Isolation and hotplug protection in interrupt affinity
-
-        Although hctx0 serves both housekeeping and isolated CPUs, the
-        resulting interrupt affinity mask for irq 28 (affinity
-        0-1,4-5,8) strictly includes only the housekeeping cores,
-        completely excluding isolated cores 2-3, 6-7, and 12-13.
-        Furthermore, for hctx1 (irq 29), whose assigned housekeeping
-        CPUs (9-11, 14-15) are currently offline, the kernel routes the
-        effective interrupt to an available online housekeeping core
-        (CPU 0), guaranteeing that interrupts never spill onto isolated
-        cores under any hotplug state.
-
-Signed-off-by: Daniel Wagner <wagi@kernel.org>
-Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
-Acked-by: Frederic Weisbecker <frederic@kernel.org>
-Acked-by: Marco Crivellari <marco.crivellari@suse.com>
-Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
-Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 ---
- block/blk-mq-cpumap.c | 185 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 167 insertions(+), 18 deletions(-)
+Changes in v4:
+- Fixed the issues reported on Sashiko.
+- Dropped the codec_link_be_ops flag.
+- Link to v3: https://patch.msgid.link/20261123-shikra-machine-v3-0-e5d074264428@oss.qualcomm.com
 
-diff --git a/block/blk-mq-cpumap.c b/block/blk-mq-cpumap.c
-index 705da074ad6c..985e46adbfa6 100644
---- a/block/blk-mq-cpumap.c
-+++ b/block/blk-mq-cpumap.c
-@@ -17,13 +17,32 @@
- #include "blk.h"
- #include "blk-mq.h"
-=20
-+/**
-+ * blk_mq_num_queues - Calculate number of queues for multiqueue devices
-+ * @mask:=09CPUs to consider for the queue count
-+ * @max_queues:=09The maximum number of queues the hardware/driver
-+ *=09=09supports. If max_queues is 0, the argument is
-+ *=09=09ignored.
-+ *
-+ * Calculates the number of queues to allocate from @mask, restricting the
-+ * count to housekeeping CPUs when isolcpus=3Dmanaged_irq is enabled.
-+ *
-+ * Return: Number of queues to allocate (at least 1).
-+ */
- static unsigned int blk_mq_num_queues(const struct cpumask *mask,
- =09=09=09=09      unsigned int max_queues)
- {
- =09unsigned int num;
-=20
--=09num =3D cpumask_weight(mask);
--=09return min_not_zero(num, max_queues);
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09num =3D cpumask_weight_and(mask, housekeeping_cpumask(HK_TYPE_MANAGE=
-D_IRQ));
-+=09else
-+=09=09num =3D cpumask_weight(mask);
-+=09/*
-+=09 * Ensure that a count of zero does not inadvertently result in
-+=09 * allocating the maximum number of queues.
-+=09 */
-+=09return min_not_zero(num ?: 1U, max_queues);
- }
-=20
- /**
-@@ -33,7 +52,8 @@ static unsigned int blk_mq_num_queues(const struct cpumas=
-k *mask,
-  *=09=09ignored.
-  *
-  * Calculates the number of queues to be used for a multiqueue
-- * device based on the number of possible CPUs.
-+ * device based on the number of possible CPUs. This helper
-+ * takes isolcpus settings into account.
-  */
- unsigned int blk_mq_num_possible_queues(unsigned int max_queues)
- {
-@@ -48,7 +68,8 @@ EXPORT_SYMBOL_GPL(blk_mq_num_possible_queues);
-  *=09=09ignored.
-  *
-  * Calculates the number of queues to be used for a multiqueue
-- * device based on the number of online CPUs.
-+ * device based on the number of online CPUs. This helper
-+ * takes isolcpus settings into account.
-  */
- unsigned int blk_mq_num_online_queues(unsigned int max_queues)
- {
-@@ -56,23 +77,93 @@ unsigned int blk_mq_num_online_queues(unsigned int max_=
-queues)
- }
- EXPORT_SYMBOL_GPL(blk_mq_num_online_queues);
-=20
-+/**
-+ * blk_mq_map_fallback - Map all possible CPUs to the first queue of @qmap
-+ * @qmap:=09CPU to hardware queue map
-+ *
-+ * Map all possible CPUs to the first hardware context of @qmap, respectin=
-g
-+ * @qmap->queue_offset so secondary maps do not route into the default map=
-.
-+ */
-+static void blk_mq_map_fallback(struct blk_mq_queue_map *qmap)
-+{
-+=09unsigned int cpu;
-+
-+=09for_each_possible_cpu(cpu)
-+=09=09qmap->mq_map[cpu] =3D qmap->queue_offset;
-+}
-+
-+/**
-+ * blk_mq_map_queues - Create default CPU to hardware queue mapping
-+ * @qmap:=09CPU to hardware queue map
-+ *
-+ * Distribute housekeeping CPUs across @qmap->nr_queues according to NUMA
-+ * and CPU locality, and spread any remaining isolated CPUs evenly across
-+ * the active hardware queues.
-+ */
- void blk_mq_map_queues(struct blk_mq_queue_map *qmap)
- {
--=09const struct cpumask *masks;
-+=09struct cpumask *masks;
-+=09const struct cpumask *constraint;
- =09unsigned int queue, cpu, nr_masks;
-+=09unsigned long *active_hctx;
-=20
--=09masks =3D group_cpus_evenly(qmap->nr_queues, &nr_masks);
--=09if (!masks) {
--=09=09for_each_possible_cpu(cpu)
--=09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset;
--=09=09return;
--=09}
-+=09active_hctx =3D bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
-+=09if (!active_hctx)
-+=09=09goto fallback;
-=20
--=09for (queue =3D 0; queue < qmap->nr_queues; queue++) {
--=09=09for_each_cpu(cpu, &masks[queue % nr_masks])
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-+=09else
-+=09=09constraint =3D cpu_possible_mask;
-+
-+=09/* Map CPUs to the hardware contexts (hctx) */
-+=09masks =3D group_mask_cpus_evenly(qmap->nr_queues, constraint, &nr_masks=
-);
-+=09if (!masks)
-+=09=09goto free_fallback_hctx;
-+
-+=09/*
-+=09 * Iterate directly over the generated CPU masks.
-+=09 * Calculate the final, highest hardware queue index that maps to this
-+=09 * mask. This skips all intermediate overwrites and safely evaluates
-+=09 * active_hctx only for queues that survive the mapping.
-+=09 */
-+=09for (unsigned int idx =3D 0; idx < nr_masks; idx++) {
-+=09=09queue =3D qmap->nr_queues - 1 -
-+=09=09=09((qmap->nr_queues - 1 - idx) % nr_masks);
-+
-+=09=09for_each_cpu(cpu, &masks[idx]) {
- =09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09=09if (cpu_online(cpu))
-+=09=09=09=09__set_bit(queue, active_hctx);
-+=09=09}
- =09}
-+
-+=09/*
-+=09 * If the active_hctx bitmap is empty, attempting to route unassigned
-+=09 * CPUs will map them out-of-bounds. Fall back instead.
-+=09 */
-+=09if (bitmap_empty(active_hctx, qmap->nr_queues))
-+=09=09goto free_fallback;
-+
-+=09/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-+=09queue =3D find_first_bit(active_hctx, qmap->nr_queues);
-+=09for_each_cpu_andnot(cpu, cpu_possible_mask, constraint) {
-+=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1=
-);
-+=09}
-+
- =09kfree(masks);
-+=09bitmap_free(active_hctx);
-+
-+=09return;
-+
-+free_fallback:
-+=09kfree(masks);
-+free_fallback_hctx:
-+=09bitmap_free(active_hctx);
-+
-+fallback:
-+=09blk_mq_map_fallback(qmap);
- }
- EXPORT_SYMBOL_GPL(blk_mq_map_queues);
-=20
-@@ -109,24 +200,82 @@ void blk_mq_map_hw_queues(struct blk_mq_queue_map *qm=
-ap,
- =09=09=09  struct device *dev, unsigned int offset)
-=20
- {
--=09const struct cpumask *mask;
-+=09cpumask_var_t mask;
-+=09const struct cpumask *constraint;
-+=09unsigned long *active_hctx;
- =09unsigned int queue, cpu;
-=20
- =09if (!dev->bus->irq_get_affinity)
-+=09=09goto map_software;
-+
-+=09active_hctx =3D bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
-+=09if (!active_hctx)
- =09=09goto fallback;
-=20
-+=09if (!zalloc_cpumask_var(&mask, GFP_KERNEL)) {
-+=09=09bitmap_free(active_hctx);
-+=09=09goto fallback;
-+=09}
-+
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-+=09else
-+=09=09constraint =3D cpu_possible_mask;
-+
-+=09/* Map CPUs to the hardware contexts (hctx) */
- =09for (queue =3D 0; queue < qmap->nr_queues; queue++) {
--=09=09mask =3D dev->bus->irq_get_affinity(dev, queue + offset);
--=09=09if (!mask)
--=09=09=09goto fallback;
-+=09=09const struct cpumask *affinity_mask;
-+
-+=09=09affinity_mask =3D dev->bus->irq_get_affinity(dev, offset + queue);
-+=09=09if (!affinity_mask)
-+=09=09=09goto free_map_software;
-=20
--=09=09for_each_cpu(cpu, mask)
-+=09=09for_each_cpu_and(cpu, affinity_mask, constraint) {
- =09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09=09cpumask_set_cpu(cpu, mask);
-+=09=09}
-+=09}
-+
-+=09/*
-+=09 * Evaluate active_hctx after mapping to handle overlapping masks.
-+=09 * This ensures queues that were overwritten do not falsely pass valida=
-tion.
-+=09 */
-+=09for_each_cpu_and(cpu, mask, cpu_online_mask) {
-+=09=09queue =3D qmap->mq_map[cpu] - qmap->queue_offset;
-+=09=09__set_bit(queue, active_hctx);
-+=09}
-+
-+=09/*
-+=09 * If no assigned CPU matches the constraint, the active_hctx
-+=09 * bitmap will be empty. Fall back instead of routing out of bounds.
-+=09 */
-+=09if (bitmap_empty(active_hctx, qmap->nr_queues))
-+=09=09goto free_fallback;
-+
-+=09/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-+=09queue =3D find_first_bit(active_hctx, qmap->nr_queues);
-+=09for_each_cpu_andnot(cpu, cpu_possible_mask, mask) {
-+=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
-+=09=09queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1=
-);
- =09}
-=20
-+=09bitmap_free(active_hctx);
-+=09free_cpumask_var(mask);
-+
- =09return;
-=20
-+free_fallback:
-+=09bitmap_free(active_hctx);
-+=09free_cpumask_var(mask);
-+
- fallback:
-+=09blk_mq_map_fallback(qmap);
-+=09return;
-+
-+free_map_software:
-+=09free_cpumask_var(mask);
-+=09bitmap_free(active_hctx);
-+map_software:
- =09blk_mq_map_queues(qmap);
- }
- EXPORT_SYMBOL_GPL(blk_mq_map_hw_queues);
---=20
-2.55.0
+Changes in v3:
+- Fixed the dummy codec backend ops issue reported by Prasad.
+- Fixed the issues reported on Sashiko.
+- Reused the existing DAPM widgets.
+- Link to v2: https://lore.kernel.org/all/20260910-shikra-machine-v2-v2-0-9bf6bad589d8@oss.qualcomm.com/
+
+Changes in v2:
+- Split the single machine-driver patch into four separate patches
+  as requested by Srinivas and Dmitry:
+  - Patch 2/5: extend hw_params for QAIF MI2S/TDM DAI ranges,
+    add cpu_dai_fmt, VA_CODEC_DMA_TX_1 and be_ops filter changes
+  - Patch 3/5: CQM variant support
+  - Patch 4/5: CQS variant support
+  - Patch 5/5: IQS variant support
+- Carry forward Reviewed-by from Krzysztof on the DT binding patch
+- Use correct struct type (qcom_snd_soc_common) for all priv_data
+- Link to v1: https://lore.kernel.org/all/20260611112946.954172-1-ajay.nandam@oss.qualcomm.com/
+
+To: Srinivas Kandagatla <srini@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>
+To: Mark Brown <broonie@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Ajay Kumar Nandam (5):
+      ASoC: dt-bindings: qcom,sm8250: add Shikra sound card compatibles
+      ASoC: qcom: sc8280xp: add backend handling for Shikra sound cards
+      ASoC: qcom: sc8280xp: Add shikra-cqm-evk compatible support
+      ASoC: qcom: sc8280xp: Add shikra-cqs-evk compatible support
+      ASoC: qcom: sc8280xp: Add shikra-iqs-evk compatible support
+
+ .../devicetree/bindings/sound/qcom,sm8250.yaml     |  3 +
+ sound/soc/qcom/common.c                            |  1 +
+ sound/soc/qcom/sc8280xp.c                          | 76 +++++++++++++++++++++-
+ sound/soc/qcom/sdw.c                               |  1 +
+ 4 files changed, 78 insertions(+), 3 deletions(-)
+---
+base-commit: 8cb402ec2c746f32b17e1aab14e900e7e45cb025
+change-id: 20261123-shikra-machine-dc95e3c86af3
+
+Best regards,
+--  
+Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
