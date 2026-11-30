@@ -1,95 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039237;
-	b=I8+PZNXejP8WP3l4UfAO/jODMf3/k6rJzxzreHQ5vKoGHHVFXMoDm5GXWyzobWvaTkr9
-	 5PNTuMa+H19v3DE5QuJ21c6Mj/L8D2CK3CAa78bgO7OSoDeC2NNMVZLiT54yIizRy55eu
-	 hEkYEC/I3G6lwDN5hh0YgJvq+ghuZ593BLStDP824CVVM0ggfNf5fRM974w6yFKKBKbkF
-	 /8KTKQE5yNko/RnqspUQa7uLc3kg4Tsa5WeWPTCbIhQaUaCcLNdoMNRLBSpqsWZinJzp5
-	 q7dfU55fJZqGbYe8zihQLKhHEdyTN5aglAJ12F8+7RR4/87ALBORN+nYJL9Y29Mr2tA==
+	t=1796039294;
+	b=SYzR5+2mi8Y4RclyEm6Z0jTkShAErdMekJZwrBL6CvDMATJTOimr8hxCq6Z7ft0qUGlw
+	 dTNtpjuo4ezG5AXy5EHR0HBZsX1ofGECcYT3Dczu007TZ+hbFV2z/C3Yh3HMgwzXSr4SZ
+	 +6k7QekzxOwVu5mzC8KlfZXS4TYZEUB3xBcTZmd4e2DPXCTfiXPtE8eBntVjQpKq1PSmy
+	 dx4osUmso5vL46uMOwpjf+PfNKYBrXjA+gCnrogTYoMsmgHsBhgoT1rJPLm3BrlwHvDnc
+	 Swn9kbArb7qenMRrBkyLI325aP+LeG1dM7HRySBlPCEUF75iNwJUqydKiWI3bzi4N7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039237;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
-	b=gk5EYA9EXFy6vPHYxIbVQnlHWXTM7vXY2VNnuWpYZy4/c3KHRXT2mfG4PePPHzXovoPP
-	 Td3LacIV+IlNrVhJpjqS5UI4PfDfOg++Pmj4IqJP74ZlQ1YyuVgpv9vs4dYflosGZhZL1
-	 5I2ua3fjf/EgBD4LLuu/6WMGvge7VCpYAPQCBZNiJK/AVjgHSBTpqB/NIMAh66mQSfqLi
-	 l3tVcB3cL0rOxlUHEm4Ylb4pisimP/5/4R+xJHUvMmglousmTsv8eEB8GueuMVKTVDjlY
-	 juF4p2RnTxgtPfnK5RE4tt+RhxPn/adIRzdnADMR5oaXrAVCFY+6g37HiXaEN/VVBXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039294;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=2h0EeiKQJ4FtQHuyABcPacYvHHK8At6ckj816AI0fR8=;
+	b=SsstsBmncWAgDr9P7cpzdtJR14AQlCSn5DdFFLFlEzRVB/SHJEJb8BUiy2pkCokYKOOz
+	 dwiqox8DI6H76eqpcC7GvWDUXyLUQW4iHskQzAzKow0gYyvozLa81HeLsXcWeh4iKW7me
+	 gmcKfxKoiV/mBWyhPE8QRdG2Me2RaV+sQmwEHTQL3N5Z3Z8K5buQbARO/D1+IQmjEgxii
+	 ct7fmd8HoNrZd+pXFoemS9VEP6Axg8U1hA2tfDEG1HFXaez9+19rOu27KyWVMxsA4X+mU
+	 yHR/31DqhP9Jy/wUcV3SEQfqsngtRX/unr4huRUmYHZsI+UIVsIhuM4wX5tdgmZ8djQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxMLESZi;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=iJzDAsOh;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535AB606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535AB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 210BB606A31C;
+	Mon, 30 Nov 2026 11:48:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210BB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxMLESZi
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so4989539b3a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:47:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796039237; x=1796644037; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
-        b=lxMLESZimfGroil7kRo2PeKMAc5r0C+vNw51IfnjnEnNw6wSoVilG1pZT8FD/7M9n+
-         NJ7aAe3PyBEaVW6Q5jnYGc/sAZFdj3cQrfprP8mWWf8pk+efS2g1n5JXLaVE6QgsU9RU
-         Hp/GEaBS2MiX0+xf7AzQ/iYxJikUcZ50jYefl4NVagde2zdOMaC04NfmaFKpovZZooui
-         JPuByCYfx9Fs8ftHuzsWFl/HT1jZWPNBFGEAtAJtPuzGzSPv1VWKBbSK/yjQK+DyfC4t
-         zqvxRt9qvXCD4e9Ot2ofgbd8YIVnNLrQzRPoUUrVV1Sq9qAx/sbyXByQmH9XGbAxYipX
-         bt2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796039237; x=1796644037;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Bp4nIm3AF6eSNOaUX28bguF1AM4JfSf9i+htq85hIRI=;
-        b=nCuzprA7ppl+tslCO//OLHC4fT/NcclrgpuIejfiJNPr/RtOyNqyBAZiJoVgJVL8Ai
-         q25+w9EIUeiGDyzH0X4XTVujtLi0p2sK8qZdBH1iAQ3DVDf6JO8jvLiyfqXyNpdjWWoZ
-         JBIpds6zacDtu3OoiuwKsqIg2BNaPm4QDNg7U8NM3KFnbBXUDcBZf4J4haWABu25Awnn
-         wDSEYSa9MNRWHpYldw5dHCgN5QDRY5p7Vhm+NYTII7YgBi86h7zFRrhcJ5Nx28CaSEnu
-         HobaR1vIg0qeOBtfZ3OxJbOf+FQPxkqlY+yC5b6x1X9r+c8YnuVmKR7UaUjNA+uOHpix
-         CUgQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2gmYA5ZHPRMyK6xxub3W7PtOrbDBELzUe3f3LPaceXMmp79q2Ofzkhlwr9PAttD7iTAOvxWpkMlLA6q8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+s8gC/01rWRz/uS8xAyLdhWdXGtdx6Nb2XBzLcKrFsxuc02VOC
-	SW6v7l1LpPwqKExTK1eUdFx96QFouJuxeqgGM/xEzAsHP7HiPWbtNgGX
-X-Gm-Gg: AZFdTZfgY6yRzEv2/+q7Sn2bcm6dBSJLRImUzuPV35qUM26RTCFPhSU0g1iopRIO6Jw
-	jwjL5B/d2igeNC8mekrVGlSCCnksOaAtiiWQ0HUX91uPCrSV9tXqrO1UGfEZYLzeZxodW8TOUNJ
-	L0C7SOrHT1lN4mLfMVePSNEVrAY0Y8Q5BcUnV60Rzv8hM03fMTAnUNclpEp7A33aaYwOxaGdgOL
-	9AM4UqeNJIrq8mf4udqVNlQSGBLYFtCK38hrbR22/8JXrQBrCZk02EKp36vvwmkI0wTsL4L3uyw
-	EA+5jZk+d6Zya3Uv2lfEQ91em9kNiwxNNM7rIvWlI1sKkRazmBm+R+oU2jremtRjDKHVUuMtmMA
-	UlKImtXs5ysK/+rc/R9jNHwfZjPvujUDZgf/1dmCXFkWINHSuva1Vsv39JM/EYNBG5oH5lRazhy
-	QNGTtmG5cm9Q8YcUo5dYvIpJR2cPsXb3dZ12onxofOeeg1/R/S7+u1qLgvF8KXhduX0lOHGYYgM
-	+udUfUgv1hs0wSR02hPZCZKGvx35BrUtH9Y5PawmG9cTPpfdNsFukJIOpaUfLwpGk78OtBAqPPI
-	7xiscouHnDgsCVeNlNW4/kuz8R22ddTSxv8RrYkAoLBybbYvFEeJuNS1daK3UDktoPQX3dw90oZ
-	bbWueGqU=
-X-Received: by 2002:a05:6a00:2d06:b0:8a9:95d6:31f4 with SMTP id d2e1a72fcca58-8c87c8605d3mr30421801b3a.32.1796039236302;
-        Mon, 30 Nov 2026 03:47:16 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8706844a0sm17782030b3a.1.2026.11.30.03.47.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:47:15 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvmet: fix one-byte overflow in configfs string show callbacks
-Date: Mon, 30 Nov 2026 19:47:11 +0800
-Message-ID: <20261130114711.842577-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=iJzDAsOh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796039291;
+	bh=2h0EeiKQJ4FtQHuyABcPacYvHHK8At6ckj816AI0fR8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=iJzDAsOhZY3iDds9L3JksVbQ6l2HXjQUUaPJgsIyLMGAHPzNclt336lRnWqHQNWnb
+	 MExlwPv6aIHTIT3shAcXDxZMGQpe1jUNBQGqLGW4c/aU+VUt6g4rsy5s4JiK3fGQhy
+	 Yl4R4F4Nd9+4NjADX5jTb2yIAMf4dnsjuAb9VL49pUuVEmG1J+gSzRR6vXp+ElZJAj
+	 8jpr/7BZ8HIT8psJFcCNyU3Wzy0UGO7N0hS8IhKySI56USC8ZwAvyN/EJNLIclZGpm
+	 UNWIDpEUGgcZPdnnyeEQW5xwyPI2CHmN76xOZdDYlljsKLHfv0bAeDk1+Y/Mtyoi5P
+	 DK07gwpM8ANEw==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 739C16005E;
+	Mon, 30 Nov 2026 12:48:11 +0100 (CET)
+Date: Mon, 30 Nov 2026 12:48:08 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
+	co+685321905e91e206@bugs.sh,
+	Nikolay Aleksandrov <razor@blackwall.org>
+Subject: Re: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie
+ request sockets
+Message-ID: <aw1ieNBG88kMLaob@chamomile>
+References: <20261129161228.4185092-2-bestswngs@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,87 +71,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261129161228.4185092-2-bestswngs@gmail.com>
 
-The show callbacks for the namespace attribute device_path and the
-host attributes dhchap_key and dhchap_ctrl_key print the stored string
-with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
-store, and the store side keeps them all, so with a 4095-byte value the
-show writes the string, the newline and the terminating NUL, one byte
-past the PAGE_SIZE buffer.
+On Sun, Nov 29, 2026 at 08:12:29AM -0800, Weiming Shi wrote:
+> bpf_sk_assign_tcp_reqsk() allocates a request socket with
+> inet_reqsk_alloc(ops, sk, false), stores the listener in
+> req->rsk_listener without taking a reference, and attaches it to the
+> skb with skb->destructor = sock_pfree.  Because neither the request
+> socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
+> listener pointer is only valid within the ingress RCU read-side
+> critical section.
+> 
+> __nf_queue() lets the skb outlive that critical section while waiting
+> for a userspace verdict.  Its prefetched-socket check only handles
+> !sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
+> sk_fullsock() is false for request sockets, and
+> nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
+> If the listener is closed and its RCU grace period elapses while the
+> packet is queued, reinjection returns the freed req->rsk_listener from
+> skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
+> 
+>   BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
+>    include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
+>    net/ipv4/tcp_ipv4.c:2121)
+>   Read of size 1 at addr ffff888025542812 by task exploit/194
+>   Call Trace:
+>    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
+>    ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
+>    ip_local_deliver_finish (net/ipv4/ip_input.c:241)
+>    ip_local_deliver (net/ipv4/ip_input.c:262)
+>    ip_rcv_finish (net/ipv4/ip_input.c:492)
+>    nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
+>    nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
+>    ...
+>    __x64_sys_sendto (net/socket.c:2286)
+> 
+> Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
+> __nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
+> nf_queue() drops the skb.  Calling skb_orphan() instead would discard
+> the validated request socket and cause tcp_v[46]_rcv() to fail
+> cookie_tcp_check() and send a spurious RST on reinjection.  Matching
+> on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
+> also avoids a data race against reqsk_timer_handler() updating
+> num_timeout in the same bitfield byte on hashed request sockets.
 
-KASAN in a QEMU arm64 guest, after writing 4095 bytes to
-namespaces/1/device_path and reading it back:
+Cc: Nikolay.
 
-  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
-  Write of size 1 at addr ffff0000127cf000 by task cat/4329
-   vsnprintf+0xdd8/0xdfc
-   sprintf+0xb0/0xec
-   nvmet_ns_device_path_show+0x44/0x68
-   configfs_read_iter+0x284/0x46c
-  The buggy address is located 0 bytes to the right of
-   allocated 4096-byte region
+I have seen working on this. I am not sure if this will require more
+checks in more spots (and more follow up incremental patches), which
+would be better to avoid.
 
-dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
-bytes give the same report.
-
-Use scnprintf() with PAGE_SIZE, as the passthru device_path show
-already does. A value that does not fit loses its trailing newline
-instead of overflowing the buffer.
-
-Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-Tested on configfs-next 2e0fad9d2eae in a QEMU/KVM arm64 guest with
-KASAN and kasan_multi_shot. Writing 4095 bytes to each of the three
-attributes and reading it back gave one KASAN report per attribute
-before the patch, and none after; reads return 4095 bytes. Normal
-values such as /dev/nullb0 and DHHC-1:00:abcd: still read back with
-their newline, and enabling the namespace still works. Build-tested
-with W=1 on nvme-7.4.
-
-Found by writing boundary values to every nvmet configfs attribute.
-
-This patch was written with the help of an AI coding assistant
-(Claude). I ran the tests above and reviewed the change.
-
- drivers/nvme/target/configfs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index 27c50fa533..f88a295bc1 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -531,7 +531,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
-  */
- static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
- {
--	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
-+	return scnprintf(page, PAGE_SIZE, "%s\n",
-+			 to_nvmet_ns(item)->device_path);
- }
- 
- static ssize_t nvmet_ns_device_path_store(struct config_item *item,
-@@ -2242,7 +2243,7 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
- 	if (!dhchap_secret)
- 		ret = sprintf(page, "\n");
- 	else
--		ret = sprintf(page, "%s\n", dhchap_secret);
-+		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
- 	up_read(&nvmet_config_sem);
- 	return ret;
- }
-@@ -2275,7 +2276,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
- 	if (!dhchap_secret)
- 		ret = sprintf(page, "\n");
- 	else
--		ret = sprintf(page, "%s\n", dhchap_secret);
-+		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
- 	up_read(&nvmet_config_sem);
- 	return ret;
- }
--- 
-2.47.3
-
+> Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
+> Reported-by: <co+685321905e91e206@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> Assisted-by: LLM
+> ---
+> Note: this conflicts with "[PATCH RFC bpf-next 1/4] net: track references
+> owned by prefetched socket assignments"
+> (20261124151244.1423343-2-razor@blackwall.org), which rewrites the
+> skb_sk_is_prefetched() block in __nf_queue() (patch 2/4 of that series,
+> 20261124151244.1423343-3-razor@blackwall.org, addresses the sibling
+> skb_do_redirect() escape).  This check needs to stay outside the
+> !sk_is_refcounted(skb->sk) branch.  If pinning req->rsk_listener on
+> struct nf_queue_entry is preferred over dropping these packets, happy
+> to send a v2 with that approach instead.
+> 
+>  net/netfilter/nf_queue.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
+> index 166d05e994ac..ee9d2ee49855 100644
+> --- a/net/netfilter/nf_queue.c
+> +++ b/net/netfilter/nf_queue.c
+> @@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
+>  	if (skb_sk_is_prefetched(skb)) {
+>  		struct sock *sk = skb->sk;
+>  
+> +		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
+> +		    !refcount_read(&sk->sk_refcnt))
+> +			return -ENOTCONN;
+> +
+>  		if (!sk_is_refcounted(sk)) {
+>  			if (!refcount_inc_not_zero(&sk->sk_refcnt))
+>  				return -ENOTCONN;
+> -- 
+> 2.56.1
+> 
