@@ -1,69 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008042;
-	b=X4uWuPciL/sGNR3MhYuFdPSXB1lCB2sZnGptFLjyTl8af7XFRjsHybIuxawPYSnBKyda
-	 3tYw7GgRIt2fHQQjH2AJk0yIw1V0+tsyxqUjl/46DMmAGcoTcFBb2Icpuv3CYhYS4l641
-	 A1rRDxVClGrPI17LbhD+QTS4+zx00DGpGihtUKwt/eVpGIf1SrelGNAfiaWCjoaHWxmfV
-	 VZ2SaDitywJVYPc8xdS37iAsGOamHAYBnXfVCHhDmy1EMSAzPzc8YbQCJupIYz8SD1KpI
-	 jdCVl9TCo2WPg+qfZUhHSrlk02lYVD9NTD31yxdJIiLmQHBE76iUwVzWCIUNn7Qi/uQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008042;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rjJryfZOqiTuR0VNKkixiDce8X1ZB9BAOr29Wl9BR0Q=;
-	b=0FqekFLYr/7lFQSwqwhzdSFdfXz3EH33VoVTMPVgjLHsOGYc5Ok37n0J1QrqbJpvPVwD
-	 5d3/s489opmlCxtlR8G7Tmkar6dII9z/LkbpYTXJ2eNXM9JULaRsi7vcxoxhEcvFoPV2u
-	 aQBrJy+IDoufjfKNv9Wqd/r5gCUKEAxxodN0SpcvcuUhlgn6SNHZDAPfRg41Oq2NHmnjb
-	 qyUm0qGntB+LBCBj52r1zFGuNc1/GVevxzbda+9zrBsNwdzlGx6Te0LHtoAYsIr8/6UFy
-	 0EhnRHLS89G/KcnLN/sfMZHgSWFcZLh3HEvhrGlEmF/p7d7JLTZla6ai6NW8sRM4b8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796008086;
+	b=Co+dNcaPwhUF0Y/6bwJ0xNakdBGPYcmNPoqz1WGpOkD5U+vc8YsnLoZJ6e1AgVs8C+Fq
+	 k/Szn6j6X0i4lGgvInoyPslEUTH5PqpDwVzuYJ8Zv2sm5K+47FYSbVOGgDEs9du7Cxi5/
+	 O53Ar/mJWVgnPi2RB3N7PFzecLo3qrsJ8egeSF1n+rO3kK6wb5bMkzj5HpxvveTPrILTM
+	 y551SOBozf6G6qYUWSRSiUHO9yk/Ym3uA+GAKvQ5K3ZgWsMygt0igACXn+Yje9phBqycu
+	 UIVjwNtIq2qgzh0twbBSB5VIwwR8t+pEu5L5eyKHy4ndBDtBYqwIDi2w44W/jSsl1HA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008086;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=NsHNQvsgw99Gx5N6ApzrdAhjVIGB1fRn52v+Mj6ADJI=;
+	b=gjFgLXeODzlEnAb4eiwOGaS5y4rX2K9hx/dvU8ARw+IiTzfJoOSKjX6iUtXpwJgxDnAh
+	 6ZUvjHSovNgSuknoWH1dGFgdueV8hUpZrPeDnvx2ycIzVM8hYQYAzgbEAgRMsdpTJM3WA
+	 av2j3mHc/NMbLwnDtPZZ9wTtXaBOFEC372U8GaVl37InTgcTJjMzvcm6Y+8MMX5BiGbgj
+	 RqzLgTtM39585R5waGT3PEMhPHc1gI5gaL2qaIIT5K6Ko4FVmBEX/PwSykk2IRbBIoOKw
+	 P4ux5VZTD+ngJ0022HrV7lxVMY3idjPZ3NoN/6qwJdvSxM3kQl3dWp2Tk82heJ3n6sQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=permerror header.from=djacu.dev;
+	spf=none smtp.mailfrom=djacu.dev;
+	dkim=temperror header.d=djacu.dev header.i=@djacu.dev header.a=rsa-sha256 header.s=zmail header.b=PufLtetq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.16
+Received: from sender5-op-o16.zoho.com (sender5-op-o16.zoho.com [165.173.182.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DFA606A330;
-	Mon, 30 Nov 2026 03:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29DFA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 23c28fd0ec6b11f19a56ed5b684f684d-20261130
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:ecb2cad4-f8ea-4718-85c1-fa1e5a1966af,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:a6e1f23e53a929be4ac7539d6653f530,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 23c28fd0ec6b11f19a56ed5b684f684d-20261130
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1321531050; Mon, 30 Nov 2026 11:07:13 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E1B606A69B;
+	Mon, 30 Nov 2026 03:08:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=djacu.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=djacu.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=temperror header.d=djacu.dev header.i=@djacu.dev header.a=rsa-sha256 header.s=zmail header.b=PufLtetq
+ARC-Seal: i=1; a=rsa-sha256; t=1796008061; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=M/5MIADvM4uxdJH3/ZMPbOaaneeBlttVAuoukLWIbgwNNlp43MzuDuxPaV1ne+zTBA0NcbD3V4Jb8yyrqlQoY6XSAeMnalW3TmPyZdh8qkLnTr8OL32tF65s+7oprScU5LDNnIGAnJfyIFgmbadDaFCWr5zaxpPHvEEqjuldTXE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796008061; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=NsHNQvsgw99Gx5N6ApzrdAhjVIGB1fRn52v+Mj6ADJI=; 
+	b=TkSLbhweZGZvhDe9KRCAkUiyNIuyet86//oj3TkjUegOuCQ6r7d/gAcSv717TU3rFgiisZhxk3N+AQhTYGtJwplSPSdfo8zCLJt1Bx/gdkACRlIdiLo09+8/xqSamAuY7s25+/oVqLUfGKyFLlTwwZLFtsjTfqv84STkIfWFfxc=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=djacu.dev;
+	spf=pass  smtp.mailfrom=dan@djacu.dev;
+	dmarc=pass header.from=<dan@djacu.dev>
+DKIM-Signature: a=rsa-sha256; b=PufLtetqUjWS5BwHSHDzCp4+sWzTgAd+gPp4XQdLQlHmUuMOjfTceMdISYx3YGF1QGAgVAR6ljA/RGNO/vt8LrgSsJumg50LzAflZAkBK/83zmGluelHjZ8MltBmXw8AL4d2fo5cqGGBJd9EjypGRvK1MR18VcpHGwyQKC5Agsk=; c=relaxed/relaxed; s=zmail; d=djacu.dev; v=1; bh=NsHNQvsgw99Gx5N6ApzrdAhjVIGB1fRn52v+Mj6ADJI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796008058516856.9263566627681;
+	Sun, 29 Nov 2026 19:07:38 -0800 (PST)
+From: Daniel Baker <dan@djacu.dev>
+To: an.wu@canonical.com
+Cc: chandrashekar.devegowda@intel.com,
+	kiran.k@intel.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/6] ntfs: roll back the size update when the attribute lookup fails
-Date: Mon, 30 Nov 2026 11:07:04 +0800
-Message-Id: <20261130030708.59798-3-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261130030708.59798-1-zenghongling@kylinos.cn>
-References: <20261130030708.59798-1-zenghongling@kylinos.cn>
+	luiz.dentz@gmail.com,
+	marcel@holtmann.org,
+	stable@vger.kernel.org,
+	Daniel Baker <dan@djacu.dev>
+Subject: Re: [PATCH v2] Bluetooth: btintel_pcie: guard debug dump before hdev setup
+Date: Sun, 29 Nov 2026 19:07:10 -0800
+Message-ID: <20261130030710.1124364-1-dan@djacu.dev>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261013125241.1230408-1-an.wu@canonical.com>
+References: <20261013125241.1230408-1-an.wu@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,218 +72,109 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-ntfs_enlarge_attribute() truncates the attribute to the end of the
-write before looking it up again, because the truncation can move the
-attribute to a different mft record. If the lookup fails, the write
-fails but the attribute stays extended.
+On Tue, Oct 13, 2026 at 08:52:41PM +0800, ChunAn Wu wrote:
+> An MSI-X interrupt can reach the debug-dump helper before
+> btintel_pcie_setup_hdev() initializes data->hdev. The helper then
+> passes NULL to hci_get_drvdata() and crashes the interrupt thread.
 
-Undo the truncation before returning the error. A resident resize
-shrinks the value in place without sleeping on a folio, so it is
-safe under mrec_lock. A non-resident shrink has to drop the folios
-beyond the old EOF, which cannot happen under mrec_lock: writeback
-locks a folio and waits for mrec_lock in
-ntfs_write_iomap_begin_non_resident(). Defer it to
-ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
-ntfs_setattr_size(): truncate_setsize() outside the lock, then
-__ntfs_attr_truncate_vfs() under it, after re-checking that no
-concurrent write took over the extension. If the rollback fails,
-mark the volume and sync i_size with data_size.
+I hit this on 6.18.y and tested the patch there. The report and the
+test follow.
 
-Fixes: af0db57d4293 ("ntfs: update inode operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
----
- fs/ntfs/inode.c | 129 ++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 125 insertions(+), 4 deletions(-)
+Setup
 
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 3aac1d7d310f..1fd3e5a72076 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3849,12 +3849,24 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
- }
- 
- static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
--					 struct ntfs_attr_search_ctx *ctx)
-+					 struct ntfs_attr_search_ctx *ctx,
-+					 bool *deferred_rollback)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct super_block *sb = vi->i_sb;
-+	unsigned long flags;
-+	s64 old_data_size;
- 	int ret;
- 
-+	/*
-+	 * Snapshot the old data_size under size_lock: it is the rollback
-+	 * target, the other sizes are updated by ntfs_attr_truncate()
-+	 * itself
-+	 */
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	old_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+
- 	if (pos + count <= ni->initialized_size)
- 		return 0;
- 
-@@ -3864,7 +3876,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 	if (NInoCompressed(ni))
- 		return -EOPNOTSUPP;
- 
--	if (pos + count > ni->data_size) {
-+	if (pos + count > old_data_size) {
- 		ret = ntfs_attr_truncate(ni, pos + count);
- 		if (ret) {
- 			ntfs_debug("Failed to truncate attribute");
-@@ -3876,7 +3888,56 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 				       CASE_SENSITIVE,
- 				       0, NULL, 0, ctx);
- 		if (ret) {
--			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
-+			int rollback_err;
-+
-+			/*
-+			 * The truncation already happened, so undo it
-+			 * before returning the error.  A resident resize
-+			 * shrinks the value in place, and the conversion
-+			 * to non-resident uses FGP_NOWAIT, so it never
-+			 * sleeps on a folio under mrec_lock.
-+			 */
-+			if (NInoNonResident(ni)) {
-+				/*
-+				 * Dropping the folios beyond the old EOF
-+				 * cannot happen under mrec_lock: writeback
-+				 * locks a folio and waits for mrec_lock in
-+				 * ntfs_write_iomap_begin_non_resident().
-+				 * Let the caller roll back with the lock
-+				 * released.
-+				 */
-+				*deferred_rollback = true;
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					 ni->type);
-+				return ret;
-+			}
-+			rollback_err = ntfs_attr_truncate(ni, old_data_size);
-+			if (rollback_err) {
-+				s64 current_data_size;
-+
-+				/*
-+				 * The sizes may be inconsistent now.
-+				 * Mark the volume and sync i_size with
-+				 * data_size.
-+				 */
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				current_data_size = ni->data_size;
-+				read_unlock_irqrestore(&ni->size_lock, flags);
-+
-+				i_size_write(vi, current_data_size);
-+				NVolSetErrors(ni->vol);
-+				ntfs_error(sb,
-+					"Failed to look up attr %#x and "
-+					"roll back the size update: %d",
-+					ni->type, rollback_err);
-+			} else {
-+				/*
-+				 * Rollback succeeded, the sizes were updated
-+				 * by ntfs_attr_truncate() itself
-+				 */
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					ni->type);
-+			}
- 			return ret;
- 		}
- 	}
-@@ -4096,6 +4157,61 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
- 	return ret ? ret : written;
- }
- 
-+/*
-+ * ntfs_inode_rollback_enlarge - undo the size update that
-+ * ntfs_enlarge_attribute() deferred
-+ *
-+ * Like ntfs_setattr_size(): truncate_setsize() drops the folios
-+ * beyond the old EOF with mrec_lock released, then
-+ * __ntfs_attr_truncate_vfs() shrinks the attribute under mrec_lock.
-+ * The stream ioctl already holds the invalidate lock, so only the
-+ * internal attributes take it here.
-+ */
-+static void ntfs_inode_rollback_enlarge(struct inode *vi,
-+		struct ntfs_inode *mrec_ni, s64 new_data_size,
-+		s64 old_data_size)
-+{
-+	struct ntfs_inode *ni = NTFS_I(vi);
-+	bool stream = ntfs_inode_is_named_stream(ni);
-+	unsigned long flags;
-+	s64 current_data_size;
-+	int rollback_err = 0;
-+
-+	if (!stream)
-+		filemap_invalidate_lock(vi->i_mapping);
-+
-+	truncate_setsize(vi, old_data_size);
-+
-+	mutex_lock(&mrec_ni->mrec_lock);
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	current_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	if (current_data_size == new_data_size)
-+		rollback_err = __ntfs_attr_truncate_vfs(ni, old_data_size,
-+				old_data_size);
-+	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (rollback_err) {
-+		/*
-+		 * The sizes may be inconsistent now.
-+		 * Mark the volume and sync i_size with
-+		 * data_size.
-+		 */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		current_data_size = ni->data_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		i_size_write(vi, current_data_size);
-+		NVolSetErrors(ni->vol);
-+		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
-+				rollback_err);
-+	} else if (current_data_size != new_data_size) {
-+		/* A concurrent write took over the extension. */
-+		i_size_write(vi, current_data_size);
-+	}
-+
-+	if (!stream)
-+		filemap_invalidate_unlock(vi->i_mapping);
-+}
-+
- s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
-@@ -4106,6 +4222,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	loff_t old_data_size, old_init_size;
- 	s64 ret;
- 	bool modified = false;
-+	bool deferred_rollback = false;
- 
- 	WARN_ON(!NInoAttr(ni));
- 
-@@ -4152,7 +4269,8 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 
- 	old_data_size = ni->data_size;
- 	old_init_size = ni->initialized_size;
--	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
-+	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
-+				      &deferred_rollback);
- 	modified = ni->data_size != old_data_size ||
- 		   ni->initialized_size != old_init_size;
- 	if (ret)
-@@ -4195,6 +4313,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	ntfs_attr_put_search_ctx(ctx);
- out_unlock:
- 	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (deferred_rollback)
-+		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
-+					  old_data_size);
- 	if (modified && ntfs_inode_is_named_stream(ni))
- 		ntfs_stream_update_base_time(base_ni);
- 	return ret;
--- 
-2.25.1
+  Framework Laptop 13 Pro (Intel Core Ultra Series 3), board FRANMJCP07
+  Bluetooth controller 8086:e476 at 0000:00:14.7
+  NixOS, kernels 6.18.49 and 6.18.64, tainted P and O by the
+  out-of-tree ZFS module
 
+The machine unloads btintel_pcie before every suspend and loads it again
+after resume, to work around a suspend failure in the driver's sleep
+callbacks. That is why the module is loaded so often.
+
+Failure (2026-11-16, 6.18.49, BIOS 03.02, Bluetooth firmware 42-26.26)
+
+Between 2026-10-04 and 2026-11-28 the module was loaded this way 175
+times, 94 times on 6.18.49 and 81 times on 6.18.64. One load failed. It
+came right after a resume from s2idle. About 0.5 s after modprobe
+started, the kernel logged:
+
+  Bluetooth: null: Received gp1 mailbox interrupt
+  BUG: kernel NULL pointer dereference, address: 0000000000000cb8
+  RIP: 0010:btintel_pcie_dump_debug_registers+0x1d/0x800 [btintel_pcie]
+  Call Trace:
+   btintel_pcie_irq_msix_handler+0x17d/0x4d0 [btintel_pcie]
+   irq_thread_fn+0x25/0x70
+   irq_thread+0x181/0x2a0
+  note: irq/206-btintel[534802] exited with irqs disabled
+
+About 3 s after modprobe started, which matches the wait for the alive
+interrupt in btintel_pcie_enable_bt():
+
+  btintel_pcie 0000:00:14.7: probe with driver btintel_pcie failed with error -62
+
+The module load then never returned. modprobe stayed in D state and
+SIGKILL did not end it:
+
+  task:modprobe        state:D
+   __synchronize_irq+0x96/0xd0
+   free_irq+0x13c/0x310
+   release_nodes+0x38/0xb0
+   devres_release_all+0x94/0xd0
+   device_unbind_cleanup+0xe/0x80
+   really_probe+0x221/0x340
+
+The next suspend attempt, 13 minutes later, and another one the next
+morning both failed with "Freezing user space processes failed after
+20.001 seconds (1 tasks refusing to freeze, wq_busy=0)" (20.004 seconds
+the second time). The task listed was that modprobe. The machine needed
+a reboot.
+
+Test of v2 (2026-11-29, 6.18.64, BIOS 03.04, Bluetooth firmware 19-36.26)
+
+1. I applied v2 to drivers/bluetooth/btintel_pcie.c from v6.18.64. It
+   applies with an offset of -40 lines.
+
+2. I cannot trigger the early interrupt, so I added a test-only call
+   that runs the GP1 handler in btintel_pcie_probe() while data->hdev is
+   still NULL:
+
+ 	err = btintel_pcie_start_rx(data);
+ 	if (err)
+ 		goto exit_error;
+
++	btintel_pcie_msix_gp1_handler(data);
++
+ 	err = btintel_pcie_setup_hdev(data);
+
+   In 6.18.y that handler logs the message above and then calls
+   btintel_pcie_dump_debug_registers(data->hdev).
+
+3. I built btintel_pcie.ko with both changes against the running 6.18.64
+   kernel, ran "rmmod btintel_pcie" and loaded the new module with
+   insmod. I did this once.
+
+Result: the kernel logged
+
+  Bluetooth: null: Received gp1 mailbox interrupt
+  Bluetooth: hci0: Device revision is 0
+
+followed by the usual firmware download messages. There was no oops,
+probe completed, and "bluetoothctl show" lists the controller as
+powered.
+
+Not tested: the patch on mainline; the test call without the patch,
+which I expect to oops and hang the module load as above; and a real
+early GP1 interrupt.
+
+Tested-by: Daniel Baker <dan@djacu.dev> # 6.18.64
+
+ChunAn, patchwork lists this patch as archived in state New, so it may
+need a resend:
+https://patchwork.kernel.org/project/bluetooth/patch/20261013125241.1230408-1-an.wu@canonical.com/
+
+I used Claude Code (claude-fable-5-2) for the log analysis, the test
+change and the draft of this mail.
+
+Daniel
