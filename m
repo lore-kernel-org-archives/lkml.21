@@ -1,66 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000245;
-	b=APwlCToQgJBTi+wwqcwNwRMcn2u58LaA/6uCtwov5TQvVUYXSKGyD8fIXN11bUn2BsQl
-	 hhRy2RayJoQ6T//11co5dYauDCcWN3HHO7TagbQX+nGGXy7fLo12WeGRzXS9ZLtpkE9tJ
-	 1WtjduKU3ssf2jNXF45iWN4NkLUqFx8TS54VdJ4aGhYr+e+Ewmu+LIO25jMyc8g4XV4Pp
-	 HFvSrgXtsUfHMCYaYuxYHgs3EMTrUgC3cXuKR7W10VPPTZDgLyyuTv/u7ho/1cpAfmXmQ
-	 qWrjOX9ZpWD24otTamuzjDpo3pBJQ0S7pqiutnlYbCDAB0DnqHJyksiTVL75ZyCuq7w==
+	t=1796000406;
+	b=C6VwIVzmbM3SmKQy46GBy5JenKwHX41HHQeVYUDTF19VEf0EOayuTya2Fk2TNWvcraRK
+	 XNKwyrxJtala45QQjNUP/mVm++O9MtQ2otEQwu+CsidU9zAenFwkBECMh7PbPRqVUzIjT
+	 1avfLWQ2bKzHr3BKcxiN2sS9BmszXB6fFSkyTKy0vvJggyoK6U4NufoGGYSKSTt+EL+5a
+	 JkZX6lz99720gCug58TKOPsnLYBFDAIHDIIb1PJHTom1jMY0Mbe8TVUXU9SFHaxnGb++z
+	 duuusfWdHrIYvu4MQoLMewtJmKQqWbOpMBqgdXN0ib19Wo3YB6pft/nZ3vzRn9OrIog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000245;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qBEvfyqyNem9aj5u87PCwnFHR7+gQr+ijWvO9gj74M0=;
-	b=NBy0ZmdDBFZUoY2ZB8Qqnn8aa8y00bUcWaKGP7IsedObzLQ3kB2aYV4DYJMQLQHkVcT7
-	 1yI6yKMOA1KEH0kwNEkgPKTPQETvoMWCL518lbSBcLkwz4hQ5CxcrTllAb0bZONWCjJMv
-	 j0lzed/jaAcyyfxmjzO3FP4ZDLnZ/g3vfV7Lw3cCDc4YvT4/RvZAeNYk21BahQdda+Lin
-	 WTABUPrdFyTzp/v+hYxaYuYKeug58y+g8kuqOW8TEQv5nB0agPuKorDVUXiy3P/GyexN7
-	 PPAfitKYad+r8BgpbhdU7tpxtq3lWWBDHk765Vk4byHVqp3Zyc8Yg4Dml+SJ/f4bd8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=OpcEqzJDSJW8NV132V9l+JBv+ZPD/rBb1i31KeBbEXk=;
+	b=MCDnHIuIqN5uGOU1ctBChm5BXK6uAvj8ODuIAofF0awWvXSG9ZRdf8Y57YTBRaMpp0FK
+	 Gs7n+LWziNGdWNYld2Mb7r/oksJvbF7w4raVJBQkEgfgXBmSLM7Gw/oI/47kYT3jq54R8
+	 0z75wNDzUcaBgygoxAPZ9bwhIXHpaOmvqn45qdwlq3ScyzczFKiXT5ElNChS+3itHF+FF
+	 JGgNCaotO/bE+w7dUSFn3EVhHhdEslZGQRUHyyE0MlST5VGj0vXlfnbt2tKRkwOuTwOXa
+	 k9Db5zf8JO06nykuT7DPtCRphix+7WeTsXMCby/8V6Xq6QViRDoS+8iU5zkEWOe/tNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLJfV02J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C95Li8fa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BBA606A31C;
-	Mon, 30 Nov 2026 00:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA98606A31C;
+	Mon, 30 Nov 2026 01:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLJfV02J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7483D1F000C1;
-	Mon, 30 Nov 2026 00:57:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C95Li8fa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070881F00896;
+	Mon, 30 Nov 2026 01:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796000245;
-	bh=qBEvfyqyNem9aj5u87PCwnFHR7+gQr+ijWvO9gj74M0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bLJfV02JfTBjvsv8iY1yXJ0ptJbRluzaNlpgNn3t5x7KljETjiUMkVsfIS1auCW5l
-	 pTTPZ4c4ecmgV4Mpp7oSpGfnIHB6OIm7jZJ7K0JuzO3aEhfuWeKh2Y3lklQ2n56pBF
-	 8uXflCEqM6gywhtM+HYrWMxoIVWd4nGdqCQhK+gD44QjYYAKtCtlV+wcR4KwiDUoKg
-	 YE4vvyuWEHZ66TtdxnsY0PIsGTQonzyKp2NH4CiRMm6iixohZ0QEraEtqqe2WUjD+9
-	 rDryU02jjTg8+d/Xrx6KA8JhtZyqWqSYYAWglb4Mmbw75T4dqjFXChD+43g5dX+6MP
-	 ntSLl00/rg4Bw==
-Date: Mon, 30 Nov 2026 00:57:20 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, linux-pm@vger.kernel.org, Ulf
- Hansson <ulfh@kernel.org>, linux-kernel@vger.kernel.org, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- David Lechner <dlechner@baylibre.com>, Geert Uytterhoeven
- <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, Marek Vasut
- <marek.vasut+renesas@mailbox.org>, Rui Miguel Silva <rmfrfs@gmail.com>,
- linux-iio@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH 03/13] iio: Discard pm_runtime_put_autosuspend() return
- values
-Message-ID: <20261130005720.4749fbb4@jic23-hlaptop>
-In-Reply-To: <atlSbgGb0kEEYhao@google.com>
-References: <20261006231900.3230373-1-briannorris@chromium.org>
-	<20261006161337.3.If2263e6ae9eaa4493881b72922dcde031ce9d81d@changeid>
-	<20261018211807.66bfea0d@jic23-hlaptop>
-	<ataTYER7XM_MEYKL@google.com>
-	<20261021194951.7b65c2eb@jic23-hlaptop>
-	<atlSbgGb0kEEYhao@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796000406;
+	bh=OpcEqzJDSJW8NV132V9l+JBv+ZPD/rBb1i31KeBbEXk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=C95Li8faG2ntzjoNgzVT05uEgm8Dz073GEo+uz0pjkeZUbWzda/FBXCsmEg8r6rjr
+	 ChAgN+RbL6eJmj09Mv/BM1NHWDzg2gEYoPxJbqlbX/EdXTh4MLcfXhmughfDpvuR8J
+	 brZG/nBqrNmG1p+DDEmN3AcCFhF8+to4kizMdpsp6QzlvNTaykUJvcVxuVGB/QhUyv
+	 jlkjvnO2iLclTpQ78xJn2SuvAGY+hO8BkcWpnETO0DympVkwHuhcjZImpNQO0fBPyB
+	 8rB/teFzWLIIb1Sd6EfETl5yLYtb+nEqwYMxShATLzWVjbpQWhKoDEW2aRZ4KuWuy4
+	 ZFAp0cKGQ+2PQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A0392E9F0;
+	Mon, 30 Nov 2026 01:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,43 +53,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v3] bpf,
+ arm32: build constants inline instead of using a literal pool
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179600040476.2970245.18262885729694409406.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 01:00:04 +0000
+References: <20261122195600.2573516-1-ramin.moussavi@yacoub.de>
+In-Reply-To: <20261122195600.2573516-1-ramin.moussavi@yacoub.de>
+To: Ramin Moussavi <ramin.moussavi@yacoub.de>
+Cc: linux@armlinux.org.uk, puranjay@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, nschichan@freebox.fr,
+ bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
 
-On Wed, 21 Oct 2026 17:01:50 -0700
-Brian Norris <briannorris@chromium.org> wrote:
+Hello:
 
-> On Wed, Oct 21, 2026 at 07:49:51PM +0100, Jonathan Cameron wrote:
-> > On Mon, 19 Oct 2026 15:02:08 -0700
-> > Brian Norris <briannorris@chromium.org> wrote:  
-> > > Also, unless you'd prefer otherwise, I plan to wait a bit more to send
-> > > v2, since the merge window only just opened, and some of this series
-> > > will just be a RESEND. I'd prefer maximizing the chance that the
-> > > recipients will actually notice the patches, by submitting outside that
-> > > window.
-> > > 
-> > > (OTOH, the bulk of these changes are in IIO, so I can just make IIO its
-> > > own series if that helps things along.)  
-> > 
-> > I'd split out an IIO series but take your time as no particular rush
-> > given these won't merge until next time around.  
+This patch was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
+
+On Sun, 22 Nov 2026 20:56:00 +0100 you wrote:
+> Below __LINUX_ARM_ARCH__ 7, where MOVW/MOVT cannot be assumed,
+> emit_mov_i_no8m() put every constant that is not an imm8m into a literal
+> pool behind the epilogue and loaded it with LDR rX, [pc, #off].  That
+> offset field is 12 bits and the pool sits at the end of the image, so
+> from roughly 4 KB of JITed code on, the load no longer reaches it.
 > 
-> OK, I've sent out an IIO-specific v2. I'll resend non-IIO separately
-> later on.
+> Commit 0b59d8806a31 ("ARM: net: delegate filter to kernel interpreter
+> when imm_offset() return value can't fit into 12bits.") handles that by
+> setting FLAG_IMM_OVERFLOW and dropping the whole program to the
+> interpreter, and already noted that multiple pools "would better be done
+> as a feature instead of fix".  That check does not catch every case: imm
+> is a u16 in imm_offset(), so
 > 
-> Brian
+> [...]
 
-As the remaining v2 patches needed more review and discussion + potentially
-alternative solutions I've done as I said in another thread and applied
-the remaining parts of this minimal patch so that IIO isn't blocking
-your more general progress.
+Here is the summary with links:
+  - [bpf-next,v3] bpf, arm32: build constants inline instead of using a literal pool
+    https://git.kernel.org/bpf/bpf-next/c/b7a509bd4470
 
-I'll leave the others as needing review in patch work and hopefully build
-the much needed cleanup on top of these!
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Not ideal, but for me at least some other stuff is taking higher priority
-for the rest of this cycle.
 
-Thanks,
-
-Jonathan
