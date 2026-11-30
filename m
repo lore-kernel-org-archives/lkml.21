@@ -1,106 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052513;
-	b=LLpr+AV1x9Vo8DoMRcyatpq4gKfFh0jfO0xB119VGLHGYYIp5SgcG7iO2k8sIK0erHKN
-	 kQTKCSmAyWOXM2AjCs82v+cWfp/EaQAh6zyyQ78X+VcUoMBnLP/ivyIYVbF0djCYfav5D
-	 3M6RtGaC8SWpVUfN/Cx/MTT8uVxbO3a7wKkDgGwRAWAnDLfG49Bxl2U/K/P9xafX/iea8
-	 5hHdB9yNbXoPfROkSTHkFFab9oHSD8SV1h4Zm2o/oUSDKCtDRzD924LKHIJI51321Ycyy
-	 poyBb8jWuM7yu8Vvw2QawDZKKLRnbB1VqsclM6PH3ZpFQAUUshKkbX1P5wuupodmqIA==
+	t=1796052546;
+	b=R0L28ACSUHMbPrbmGqypagY2Gjk7MHqjxJkix5CqtPA02RxU64vmMxNHp4+B1UTSrB0I
+	 fpV+U5UIw0x+P/6KXvDiEGLjuSSV63YN44NSpREnXYX7kwco6cSxjBB5HwQVx9AEDn2Xg
+	 ZudfJ/cBjhkzQ5AarGITJ9QqLNd6kIZ8nlrWcY33jM4PqkOp1rFExPm4+FNmrmnXAvvn4
+	 bM1NntjDydIAXwTKHgy0L553JRbzuuFtxznjxuQQrZC4SVFaHDzKDzoNtba/qAPy0Kj0b
+	 k6ZDwNEAKAHdxQWgNS+5KbQlGPqY+6m2B5YXROVbCjoS9p0mbnzQPqsWhL+mPA6ve5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
-	b=oMPfNXlMCM5iGYRHLL6BYgEDRn8CQiTRmvGZFWpto0sLeVT9k3jNU/E0s1i36Y/9cr+5
-	 bsfywOzs6TY56fMWxSvv2Pwe0aIkMECIZQBHRRCSXdryweJ/kTQ/X3GJmc4VMHAJf+Vct
-	 yukq9+KgD6GSKuXoAJf2/wfgUL4c/CsBLrlOiny0KGoTwNBErbEMQsJHvKUTpfSTbl3la
-	 SijYkSxXemj+EBowTeyND5OwIoqIJRdbiEMwbEtas3+8+KaT0qOUA/NRFFd5CLtle1LK0
-	 2dDWA35ummOkd4DlIIVvA1tuwHRscEmkrBbzMcz9nNEaUKC7iF36/pTvgHXHlSqLNnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052546;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=zU2026L6Ei7EZLKiwfJO2Y0xK5MljAo7mWO0fGrq+Qc=;
+	b=a1Qy6SKOCIS2gEdkQTdj87TPTTME2VKFFRT9/9APYa3UAQGAxww0CiOsnp3Il45z7XMM
+	 DIz243dYILjuVT712Fhg79yM0kcONPR/vcdyvTwa6ukuh2boIt3uUoRJ9Cwdtdy4W8gfz
+	 TC6JLLjZsTLC0eTjDB1mLLBxakQKUqn57B5jf5uJqQZUKQrrA3WW5/XtT0etZ+3ZmWxOf
+	 AKKRp6xJ4wvghKZj2Ts4azCPoM1Bbqi7KBxXTooAzHP77lDxSRW7IoLRjERxjbQTTq84N
+	 Ypym4hZ9civFjUeG4B5lSztoaXKkvUgMOX8eHkQnbJ+2mvkWgRt0tVUARxsWfvuxJfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JH5oQ6dC;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F61606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F61606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SwkDBItP;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78379606A31C;
+	Mon, 30 Nov 2026 15:29:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78379606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JH5oQ6dC
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0afdb97abso446945ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:28:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SwkDBItP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796052513; x=1796657313; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
-        b=JH5oQ6dCX7cxRLoOuo3fa3mCUGXjB/ztNYi5E5h5Gjb1LjyRQdNiBzFUUKVHkjVPeY
-         gaKMir1g50GfMTYvic1RaahY2w2+saGXVeuHsoOBqf9ZqFPYdDxSMG0EAIXMyL41zxGY
-         BFp4oQ4mvnwDAi96zH+vKviC2+EMaHKra4xH1awpwPH2yvGLZ/TxfMJWJ2j+p4RABw/b
-         Wn5Po8YLs3g5dk42laJZK7lGY48T/gbavni6Yrv78cnIOAuT61FNpTY0Y5cuMzhuhcZ3
-         NodnTwBjKddI7CX+MwpUGR0Y4WxFjVQgrj4Wg5G8DTPFSrpCtiZQqTNN8oaO5MYO+gx6
-         DXmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052513; x=1796657313;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
-        b=AtJ2zUmrT8LrKJkVyiv6FzghIqqMBtXvFITGCKpkD1cZsA1o1ADnprUR6oWlEtHkvB
-         J1LyrAbVgUmQEweZokXlK+idIUEGSVOX3NaGX/JBtIc0ML7qvRU77V8TRG6dABKUWaOt
-         i4KJabAsLIxIbxidP/ZHqYRmdH/1+5k/6qbxlaQaoHyUT/ntn7YyZbdWmClARrAVM9Pr
-         rqJT3mRsZCxXy3TJWpDDHUwuECf/72+ajlGZBtlWKcUvkdrtThHF5Lgk+HiJ2KQBuX4Y
-         PC8ViwY4DW1OMO77OCdC3h4mMEUFduOKUdzcvrF6Drs8wiN/8gW0F1DZ1fnJ0Oyx7bD0
-         1ueg==
-X-Forwarded-Encrypted: i=1; AL+hErH1xSNpJZRHb2XfgKbUSPLTozbWo8p0bPaWAJD8p0pIkHwlxS2FZPTY8oeHF8lNlBzqPtkLH5A1Kchz82Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xVrvXrYMTF7ev+3KvzoGcCxEBdnBq5PW9t6bR0tVuEA+8j8EJ
-	uxYSCpoc8mTt8oFlVcwejRstKb/wEBnXYoqV/CkfdFGymgFndjVAVjHdQBlmFwtsHg==
-X-Gm-Gg: AZFdTZd1uiXg3Zj31jTxaNdWfxLWu57JiABKR6w5buwINGfowsW9oJPGMSbpAh1uRLh
-	nuS5ukS1xlyUMi4Jz9DkK+CqY1KDxTO9QEMMzLSZhtb8ReIkSsfWv4APcjx7yiLGkhnDIAwV9yp
-	bUTSUD6M25O5/+yVzCwwluqH4TBo1K7OEFweWfGgjTKHakshuZxDxIv2C/nPmB1AWG70hV3YK6g
-	YtEX9XPHBYFi2IlMpxSmBJrBFbHfM8CKzMyRLZgUiYiNeYw98Lh0WCUc3lcwkvvnAuLJ2hhO/v5
-	5jkFFpz7YzfWeodEk5mgtv6bNj58i8KGTXvDkUWSAIssQImIkEdVU7aOkwD7d0w2+QVr07WeBZq
-	gKfHgEFxnwYvX3VkFOWjzFz7JybEr+C89zLOJVwEnxQRYvH/Q/i8iYcMFDvgPBJZlMYDuV39Y2S
-	I+9fdscA7eM3MevAbwDZntMFlCuc53gBzzGQV9Q1IRkdQ+v5Y5oCBqlkO1z/PMfyLAdAG9GE6DL
-	L/g3NK1Iik5Y5Og/Nb375uYbOaAf+58+t3uGAQ+5DOZkscPRGbtdGymMajsT0HKZck0mogp8kXj
-	l4VZExiRSZtgd1GhPzVLxmHNiWoLT0tPOoTM+Ra3F/97qEIStO22DF5e/JULGPJ8eNw=
-X-Received: by 2002:a17:902:cf42:b0:2eb:19f0:6e2a with SMTP id d9443c01a7336-2f066571064mr29044095ad.8.1796052512113;
-        Mon, 30 Nov 2026 07:28:32 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm167915035ad.64.2026.11.30.07.28.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:28:30 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:28:22 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Daniel Mentz <danielmentz@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>, iommu@lists.linux.dev,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, Logan Odell <loganodell@google.com>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 7/7] vfio/selftests: Add observability test for IO
- page table usage
-Message-ID: <aw2WFpzpwJFF0r_m@google.com>
-References: <20261001224531.765278-1-praan@google.com>
- <20261001224531.765278-8-praan@google.com>
- <DN4PXTY768YS.3I99BQYLC8VXI@google.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=zU2026L6Ei7EZLKiwfJO2Y0xK5MljAo7mW
+	O0fGrq+Qc=; b=SwkDBItPa6UMJu84FDT5MQl8b07/lduZqNsllNuyCoANuQxPll
+	8P6b3qtYQyqPz2Rec8hea4eG6sIjtU557AfqBmGzImG4wtx0cIk98JXJtTcnKonA
+	27pnXMSh65EDGhSXBF+3ak6YIAqbhiAN6XK/TZmQb106XcLWuMh4WaXEc=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHSD0mlg1rbRQSAQ--.1304S3;
+	Mon, 30 Nov 2026 23:28:46 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wangweidong.a@awinic.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
+Date: Mon, 30 Nov 2026 23:28:37 +0800
+Message-ID: <20261130152838.979263-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261130152838.979263-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,39 +69,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DN4PXTY768YS.3I99BQYLC8VXI@google.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDHSD0mlg1rbRQSAQ--.1304S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7CF4kAF17XrWDKr1rZF18Zrb_yoW8Xr4UpF
+	s8Gan7tFW0qF47A393ta48Ca1xZFyDGFy5CFy7u3W0qr95JasYvr1DKw1UZr4UuFn7Xayf
+	GFWvgr95GF4rtF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
+	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
+	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
+	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
+	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
+	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
+	yTuYvjxUx5EfUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREGB2sLZCEIpAAwso
 
-On Wed, Nov 25, 2026 at 04:33:32PM -0800, David Matlack wrote:
-> On Thu Oct 1, 2026 at 3:45 PM PDT, Pranjal Shrivastava wrote:
-> > Add a new selftest, vfio_nr_pages_test, to validate the iommu-nr-pages
-> > fdinfo metric across all IOMMU backends (Type 1 and IOMMUFD native/compat).
-> 
-> What's the status of this series? Should we expect another version
-> (e.g. after the discussion on the shrinker RFC and at LPC)?
-> 
-> nit: Please use "vfio: selftests:" as the shortlog prefix for VFIO
-> selftests (see Documentation/driver-api/vfio-selftests.rst).
-> 
+The AW88461 belongs to the same Awinic amplifier family as the AW88395 but
+is always wired to a reset GPIO and always needs an ACF firmware image, so
+those two properties are made mandatory for this compatible only.  The part
+has no phase-sync input, so awinic,sync-flag is rejected for it.
 
-Yes. Following the discussion at LPC, Jason would prefer to expose this
-only through iommufd rather than VFIO type1, so I'm reworking the series
-along those lines and plan to post it soon. That drops the type1 fdinfo
-patch and this VFIO selftest.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ .../devicetree/bindings/sound/awinic,aw88395.yaml     | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-> I gave this a try in QEMU with an emulated Intel IOMMU (which uses
-> generic_pt, so it reports iommu-nr-pages), on top of this series. It
-> fails in every mode except iommufd, which skips. Details below.
-> 
-> [...]
-> 
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 
-Thanks a lot for testing this, and you're right about both the fd
-selection and the PROT_NONE mapping. Your point about the final
-assertion carries over though: I'll make the iommufd selftest check that
-the count goes back down after a full-table unmap, rather than asserting
-that it stays up.
+diff --git a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+index b9abb10..20a74e9 100644
+--- a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
++++ b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+@@ -23,6 +23,7 @@ properties:
+       - awinic,aw88261
+       - awinic,aw88395
+       - awinic,aw88399
++      - awinic,aw88461
+ 
+   reg:
+     maxItems: 1
+@@ -60,6 +61,16 @@ required:
+ 
+ allOf:
+   - $ref: dai-common.yaml#
++  - if:
++      properties:
++        compatible:
++          const: awinic,aw88461
++    then:
++      required:
++        - reset-gpios
++        - firmware-name
++      properties:
++        awinic,sync-flag: false
+   - if:
+       properties:
+         compatible:
 
-Thanks,
-Praan
