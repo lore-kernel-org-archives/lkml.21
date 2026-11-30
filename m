@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796041209;
-	b=AuphJhWM+U7ZHHXo5YapZwGKDjZog7nFjgDjfpcT2VyblKDnMhc1Ok2lovO0SJejDFZV
-	 b9qCm35rXKnaV91PDstL2pMYYq126JZDZMONxgtAxX0GPB8Z9d3SBFI7FeUG4++/ixsZd
-	 6uAw5Kpb0jabiZRe+XPjSji9mjdFewyvh+LqfOyauJkpFj+/pr1JDSYUhQUDcLNzw82uG
-	 QRGYRqtQSKz9DBpgA3ez4aqPowYOhOmOA0FmWYiiEGyAXZijHt82+TFB+q040E6EXXRlm
-	 LN6UOgVSn+fsTtGvILi2q60XZiJGgh2Hia+6WyuwjC7TowA1FQhoJQ7qZbEjZxhs+/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041209;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E7/nSa+gx/P9R6I7EzQuWN79bAtE5F8PD1MABkuUIcw=;
-	b=Rm5RqC5TIuXNlY1yYnGrl64gFnmjJeteXZJzUStTVlLliWI+PJxRQJEbUG8swoox0O5l
-	 ZTRdg+KZT05iuf8vTwK1RDlaoki3SEVao2/eTSu8MgJHjPibIMa3viZtP6+SNwTD1UOeJ
-	 9pjcuweYZSnO3tkBFVEnVwwyIHyQF4pLn3Bn5fQgDPC6f+fxnRA15fRowBoLnkils1K9c
-	 6OqqDcBexqG0xCxFC2yY7sa0thW4y3yAxw4iQg7QAPDd0/Gv4ogFmaUFPtrLanxOpBK1y
-	 iQNu258PqHgtEMZT1NO+63uqEJybiVJsLy02Ca0JkqsjxVlZX6QP0eQns/lmLX0v50w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIO37n87;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D21606A336;
-	Mon, 30 Nov 2026 12:20:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIO37n87
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796041209;
-	b=i4ZnM1GkXB3F9r8tSI5FTn7Pc5JutRfbi6J/eZm9rTREx3TAz139MOTW2kpguckj02Cj
-	 5Yv16jEaBSP4+mdBOTi7x0AsAHxT4aNcu3ltQPt9M/dD7BZ0D787ihMaZMQJ8hJu4FoQU
-	 S9Q/x/1E3A9fAPKhEEuQvLU4OE3q4u0mg2uSoJUNW6kyw9DtItKGBJEgsRMnRrGkUkAxv
-	 zXqRFPavxEBEH/nRCARLqG96eeHgT+qLIYmsTdnaMWIMdtRVyrCPwpF8FBfX52U/M0bO0
-	 hXwLG2j6YYny91POcnkqrKZR+Vbfgsx9pReQT1i5BHoF+xI0nlhTLUjayMCpcqXPxfQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796041209;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E7/nSa+gx/P9R6I7EzQuWN79bAtE5F8PD1MABkuUIcw=;
-	b=U2rcePMDZMiwRyaEMxeCFB1BBhiamcOB08jKDynwrkpjtxdOSWTKSqGI/6+88iAfLlBl
-	 ezJ6Y6czklrfsKyFbZqGcbN7tqJpl3+/hWb8B/CtLwxzt6yk6+zWmnZlFH7tG6+d0VAmc
-	 CYVTv1m8TYy8vg+Gy2Ir0/xDNMNSknXwjO6IG2vdcHT0UC1blei3aGxMA5xZfBXd+Eq6Z
-	 R0SYxx4PfWp+uzTDHtVJ+5d/j6e8djhrLhaVafCfCjaquaGc3Cf7Igi9QM7o0ZQd2Js4h
-	 sysdc7EB4U8jHIr8N8liFHtOCKoAC4Y9U5rwHQYK1/Hhzcf/RJClmuiJB6ZSk3GP8YA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796041240;
+	b=jgOJ9wMoGjZAEjRponRyypWDBL7r5APRgH2rDn3cDgmTB5X/J2Z3Bkg8Zw7GIAA3JFta
+	 SXlgbJ7wcI5N1H2OW6E+LqP7hVkJrwQpPJ3qD65ty7kjxZzE5wASm2Ivw5GReMM5TIMDy
+	 0TNAj962i1SZnKkD7Bbg5Rs+lB54ImirSwsfeObNtSp9tIvAvTKmffPtntnLKor0/gUmu
+	 PP5cAHHVxB+khSVCQougSUQ6X7IWXGz1nrPE69eywKuns81bx2/o1VNM5S8OUl8r2ULuL
+	 OAbIjIT6Dwo/Bl0xjTtC6OBk3JUW2PKw24DMoDyTe8qMQYFc1ipj/wdXWRYBg5jmHvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041240;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uRkdS2Eo3zk51tlM8N/W0AYSysXgnvpTiHeSgoQ30bc=;
+	b=pFcV+7KjSQPgtCvnJcRq6zzU5dlnDBZA24uGQzWf/OEweWdzoX+FDi360jIbgudQKA6S
+	 VyTfoDANMNG/D04uklhxK+Zf8Cx+lajp0K4Fc5YZZrArsQhMpB4X23FSRt3iusGxnhejy
+	 9Y8Bnh87pdEx4ApeyGYhGB6XrSXHC4tCCnVxW2tl7BACuMJ5lljOR8KEA7VvdrV6mF/WY
+	 IqKLw8uT6thL3YDZPjRh0zq9wnnuUMm4gUOPvSaP6HysZkAGVsb18GNAHmybwamkE9fId
+	 25sM1BPoeLPEx7EW9C2VHqi2rTT2GaWaIoe/nHJb86J+xi6dQCLFBCPP5H9mddvc2PQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p19kigJs;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE4E81F0089C;
-	Mon, 30 Nov 2026 12:19:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041209;
-	bh=E7/nSa+gx/P9R6I7EzQuWN79bAtE5F8PD1MABkuUIcw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aIO37n87Af4cup1Wh6lIcS0QeNaxIwM1ef+CH0OlZGTp3k4a0QyBzTl7/DGS4AUzb
-	 ekar9UADzk/naY8u0lDTmzC+wnsNR5iYiEc0Po5HIykUYam1uRDEP/XBV0IBPpE2tE
-	 RrbOQaV8Y/v7M79F1HujDGM95vvOZXKhj+5fEorFHobh0ULCMUoSGKsPV9ZuWsKLqQ
-	 3eZwmJffCpdZKwTdRiELZt1MPq+NF7MA5iVvc8TI8Rz7eoy5lrXbuhdEg08Aywlo8Y
-	 wE+5g/4FAOS6e4YMc0xeQOpBOEJsM9SngM+8kol3aQkRhVZeSp+2VW9SPlmxgMZo5/
-	 px7N36ErvKxDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FE7D4E82F;
-	Mon, 30 Nov 2026 12:19:47 +0000 (UTC)
-From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Mon, 30 Nov 2026 17:49:41 +0530
-Subject: [PATCH v2 2/5] Bluetooth: btnxpuart: Add auxiliary driver for PCIe
- M.2 modules
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F74606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:20:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52F74606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p19kigJs
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9497a167a6aso1321871185a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:20:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796041238; x=1796646038; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uRkdS2Eo3zk51tlM8N/W0AYSysXgnvpTiHeSgoQ30bc=;
+        b=p19kigJs6BRxm7sdYAjKLtV0c84t1ZkZx7XZtflmfShA580Soa5uCWgeECkrPmoONd
+         d3SI4gLETPd5MsFezUveSEKq7s+37HJmcLNX5ILYO8KFdlEuCy2MFf3yqFrsB8lxC7ii
+         eVO8QvGlwh4Y+y/kTATTEJJ8l2ImIxjfJhPmFLElXz403+NatKCXcuoPnTxmX4X0PzvG
+         X55+eFFgdMD+z6wywrtrh3lz2F+/wpJYKD58O7KuBkp4GkWKb/klIv5QSTbDC06nkVHt
+         b6nwsTLe/b9XUzlrhEcJhhbl0WQb95MNy5VmRS2U0zwApLS2mwwwV0kShq97rd1y2Ez5
+         PcCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796041238; x=1796646038;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uRkdS2Eo3zk51tlM8N/W0AYSysXgnvpTiHeSgoQ30bc=;
+        b=T79u/d7XvEmaxZP4r/QUfolhbOtCWbmV2gFYFCt4fejAyznQxpmZnPuzwq32oOVi5c
+         YytbLv1/BL+IsTLxPebGDoiSXNOx8LrpfW0vzZrgLT967lm5VvCkseG7UeRHgHZNsTDb
+         dT7GQ89ZSe5ufh82nSPmw3GlJaR11ROjNLIM7UTUPAT+vS3UQquD9je2yoZ6xAkpOFjG
+         +xNgwZIYOYFMuI0kFIgImxzBLvuZc3eGCw/q2m44dWsljTH1LPPRa4vvrW1dAtjmhDNl
+         kXgERSCh+qk/O4kIVYHb0juE9DWKY22NXrLLyMPsrk54dqhqgqumzUH1f7FAItHSRJ/+
+         DUZg==
+X-Forwarded-Encrypted: i=1; AL+hErGhBFJdNIR++Kqk2xMpHd9tkyc06Q1TGQOqhtLIDfIFNlybogX0hpNk+c/GXgigs+d2uZPfmuSdpUpVP2U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VPlsTuDnyAdxct/y+VuQ/q/3GlxBXdPCinq4O+cFBBhKiaRp7
+	jPi6DQ1iAHaxTaCfLAYZRbEbIrEcajp0os2lptlrKGRMAgmDB+ieK0VvMJhQpC26a2k=
+X-Gm-Gg: AZFdTZdl0Dsi2a0piaJk6UKY0VLL7uHLtuHMQ4cJZyji9q5K5GCRKQrjs80LNZIjvod
+	7nHme4zLppw8aYvwXAxzMb0b4qHd0ns5MWf/gxz/0oG5uqG0Y2UcZA2Gz8qxLAaa/KEhu1U30/U
+	Gc89RAN78PfkGIeQXsmA8ca0kNXUtl7B5QG1Fbj+U9F1hdDAmH5eOU0uiZjNJmRoxRKDreaWtJq
+	ZhqPK9OGI1Inf7PFypqrklQGwgVLfxHbd5DaWwiSLwl0scZHZKdi0lF2r3wYlOsb8+WdPnroljk
+	GWi+LIbN7wGcEnc1yFdQIRFp23JwpMMIH76a3o3GnE3lUYeHHW5n6KDd+5+XO+WO4QxGGzfiW16
+	qW0E5bzratyPVeLkwTOKNUcbXdjQwiV8svQo2LnpopjWd/wO2PM8wSl40oowmMCBgrRdaIXlroo
+	cgn0n+WtN9BBJOVDp1xMPQJa5ZSSZB/Pf374HN4b3N/40ZY/pXJrjz+2tqcp/3ADaRJImr6N1+d
+	J0MHfwny6EiIxHhdTm0ulo8PR+RYn6b0Dpul1wKnm4mNRwqrNni3ljntmRSNT5GAvFSppl0E4bm
+	Qfu2ptf98mVE276KlJtQu4/rSvgICTW9EIom9bgpQzlK3hw7yG+1gBwFCpUBPlXvjvXl5JcnwV1
+	9g1lMf0MQ3ScGR0sUgIM84/5li2Og
+X-Received: by 2002:a05:620a:258b:b0:93e:6e6a:b686 with SMTP id af79cd13be357-949b36034f8mr6129938085a.29.1796041238168;
+        Mon, 30 Nov 2026 04:20:38 -0800 (PST)
+Received: from battery.lan (pool-138-88-31-60.washdc.fios.verizon.net. [138.88.31.60])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb418241sm2499296185a.38.2026.11.30.04.20.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:20:37 -0800 (PST)
+From: David Windsor <dwindsor@gmail.com>
+To: peterz@infradead.org,
+	oleg@redhat.com,
+	mhiramat@kernel.org,
+	x86@kernel.org
+Cc: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	andrii@kernel.org,
+	jolsa@kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Windsor <dwindsor@gmail.com>
+Subject: [PATCH] uprobes/x86: Recognize user ENDBR64 without kernel IBT
+Date: Mon, 30 Nov 2026 07:20:35 -0500
+Message-ID: <20261130122035.1586780-1-dwindsor@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,399 +107,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-pci-m2-bt-rework-v2-2-922fcad88987@oss.qualcomm.com>
-References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
-In-Reply-To: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, 
- Alex Zhou <alex.zhou@nxp.com>, Amitkumar Karwar <amitkumar.karwar@nxp.com>, 
- Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, Wei Deng <wei.deng@oss.qualcomm.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Rahul Samana <rahul.samana@oss.qualcomm.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Sherry Sun <sherry.sun@nxp.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10724;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=N6f1BxJhcnFsWcqT45rUAyoepgWtgP5vTq0ohCFr7EU=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDWnfe9L+0kwh2aiGLtb/iPoevBe/71pCgUA9d
- BxImUYVexOJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw1p3wAKCRBVnxHm/pHO
- 9Qz8B/95Te95dmMNZcJOp9YJZjUBLfDReeOUDGU6IMZdp9whCyAhJhw6rZs1cWjsS8Dj4vhs8ep
- Fhwqf/fdBQ/eVbDxYmnksBwHJET9UV1TiYB7p/xmAzzJ0vSBFQv02bPbG0e5l1IuSQAfRFDqUkS
- aGXkTXM+ua7h/HCo2JaNhQEk+b1IHH0OuiM7DR9ocoywpSDK1pMUw1ao6uG9fzVfNgj5Axi858g
- RSQy9wqRuLWWEPffv4C34bi+MCcro8TD5RBmSbTvIbdzpjDezbJyQb9XJINglchpYtnOBu3lkjw
- Ev4IgqTQ8j9LzhNmC5FcxI1SVoXhx246FyGZD3uYl+/1Zm8g
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for
- manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
-X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reply-To: manivannan.sadhasivam@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+When a uprobe is placed at the start of a function, the prologue has not
+run yet and the return address is still at *regs->sp. To capture the
+caller, the unwinder checks is_uprobe_at_func_entry(), which looks at
+the probed instruction for a push %rbp or an endbr64.
 
-The 88W8987 combo module exposes Bluetooth over UART. Since this module is
-attached over PCIe, it is not described in firmware like devicetree. So it
-is discovered at runtime over PCIe by the power sequencing driver, which
-allocates the UART serdev and creates an auxiliary device carrying that
-transport and the power sequencing target to power up the Bluetooth
-function.
+The endbr64 check uses is_endbr(). On a kernel built without
+CONFIG_X86_KERNEL_IBT that is a stub returning false, so a uprobe on a
+function starting with endbr64 is not treated as a function entry and
+the caller is missing from the stack trace. Most binaries start their
+functions with endbr64 since -fcf-protection=branch is on by default.
 
-Add an auxiliary driver that binds to this device. It reuses the serdev
-provided by the producer, brings up the controller through the existing
-UART transport with nxp_register_dev() and drives power through the
-sequencer obtained with pwrseq_get().
+Whether the user binary contains endbr64 has nothing to do with whether
+the kernel was built with IBT. Compare the probed instruction against
+gen_endbr() instead, and move gen_endbr() out of the HAS_KERNEL_IBT
+block so it is available without kernel IBT. is_endbr() is unchanged.
 
-Factor the HCI device setup and teardown shared with the serdev probe into
-helpers so both paths register the same controller.
-
-Tested-by: Sherry Sun <sherry.sun@nxp.com>
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Fixes: cfa7f3d2c526 ("perf,x86: avoid missing caller address in stack traces captured in uprobe")
+Signed-off-by: David Windsor <dwindsor@gmail.com>
 ---
- drivers/bluetooth/Kconfig     |   1 +
- drivers/bluetooth/btnxpuart.c | 209 ++++++++++++++++++++++++++++++++----------
- 2 files changed, 161 insertions(+), 49 deletions(-)
+ arch/x86/include/asm/ibt.h | 39 +++++++++++++++++++++++---------------
+ arch/x86/kernel/uprobes.c  | 11 +++++++++--
+ 2 files changed, 33 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/bluetooth/Kconfig b/drivers/bluetooth/Kconfig
-index c77f526495e5..7bf159ca4cf6 100644
---- a/drivers/bluetooth/Kconfig
-+++ b/drivers/bluetooth/Kconfig
-@@ -468,6 +468,7 @@ config BT_NXPUART
- 	select BT_HCIUART_H4
- 	select CRC32
- 	select CRC8
-+	select AUXILIARY_BUS
- 	help
- 	  NXP is serial driver required for NXP Bluetooth
- 	  devices with UART interface.
-diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
-index 5c730e336114..c7209b3b59aa 100644
---- a/drivers/bluetooth/btnxpuart.c
-+++ b/drivers/bluetooth/btnxpuart.c
-@@ -7,10 +7,12 @@
- #include <linux/module.h>
- #include <linux/kernel.h>
+diff --git a/arch/x86/include/asm/ibt.h b/arch/x86/include/asm/ibt.h
+index 5e45d6424722..c0cf481d50d5 100644
+--- a/arch/x86/include/asm/ibt.h
++++ b/arch/x86/include/asm/ibt.h
+@@ -17,6 +17,30 @@
+  *
+  * When all the above are satisfied, HAS_KERNEL_IBT will be 1, otherwise 0.
+  */
++
++#ifndef __ASSEMBLER__
++
++/*
++ * Not dependent on HAS_KERNEL_IBT: userspace can contain ENDBR64 regardless
++ * of whether the kernel itself is built with IBT.
++ */
++static __always_inline __attribute_const__ u32 gen_endbr(void)
++{
++	u32 endbr;
++
++	/*
++	 * Generate ENDBR64 in a way that is sure to not result in
++	 * an ENDBR64 instruction as immediate.
++	 */
++	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
++	      "not %[endbr]\n\t"
++	       : [endbr] "=&r" (endbr) );
++
++	return endbr;
++}
++
++#endif /* __ASSEMBLER__ */
++
+ #if defined(CONFIG_X86_KERNEL_IBT) && !defined(__DISABLE_EXPORTS)
  
-+#include <linux/auxiliary_bus.h>
- #include <linux/serdev.h>
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/pwrseq/consumer.h>
-+#include <linux/pwrseq/pcie-m2-bt.h>
- #include <linux/skbuff.h>
- #include <linux/unaligned.h>
- #include <linux/firmware.h>
-@@ -212,7 +214,7 @@ struct btnxpuart_dev {
- 	bool helper_downloaded;
+ #define HAS_KERNEL_IBT	1
+@@ -41,21 +65,6 @@
+ 	_ASM_PTR fname "\n\t"				\
+ 	".popsection\n\t"
  
- 	struct ps_data psdata;
--	struct btnxpuart_data *nxp_data;
-+	const struct btnxpuart_data *nxp_data;
- 	struct pwrseq_desc *pwrseq;
- 	struct reset_control *pdn;
- 	struct hci_uart hu;
-@@ -961,7 +963,7 @@ static int nxp_recv_chip_ver_v1(struct hci_dev *hdev, struct sk_buff *skb)
- static int nxp_recv_fw_req_v1(struct hci_dev *hdev, struct sk_buff *skb)
+-static __always_inline __attribute_const__ u32 gen_endbr(void)
+-{
+-	u32 endbr;
+-
+-	/*
+-	 * Generate ENDBR64 in a way that is sure to not result in
+-	 * an ENDBR64 instruction as immediate.
+-	 */
+-	asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
+-	      "not %[endbr]\n\t"
+-	       : [endbr] "=&r" (endbr) );
+-
+-	return endbr;
+-}
+-
+ static __always_inline __attribute_const__ u32 gen_endbr_poison(void)
  {
- 	struct btnxpuart_dev *nxpdev = hci_get_drvdata(hdev);
--	struct btnxpuart_data *nxp_data = nxpdev->nxp_data;
-+	const struct btnxpuart_data *nxp_data = nxpdev->nxp_data;
- 	struct v1_data_req *req;
- 	__u16 len;
+ 	/*
+diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+index fc07bcd0f462..bbb71ec44c6a 100644
+--- a/arch/x86/kernel/uprobes.c
++++ b/arch/x86/kernel/uprobes.c
+@@ -15,9 +15,11 @@
+ #include <linux/syscalls.h>
  
-@@ -1840,20 +1842,14 @@ static bool nxp_m2_connector_is_available(struct device *dev)
- 	return remote && of_device_is_available(remote);
- }
+ #include <linux/kdebug.h>
++#include <linux/unaligned.h>
+ #include <asm/processor.h>
+ #include <asm/insn.h>
+ #include <asm/insn-eval.h>
++#include <asm/ibt.h>
+ #include <asm/mmu_context.h>
+ #include <asm/nops.h>
  
--static int nxp_serdev_probe(struct serdev_device *serdev)
-+static int nxp_register_dev(struct btnxpuart_dev *nxpdev)
- {
-+	struct serdev_device *serdev = nxpdev->serdev;
-+	struct device *dev = &serdev->dev;
- 	struct hci_dev *hdev;
--	struct btnxpuart_dev *nxpdev;
- 	bdaddr_t ba = {0};
- 	int err;
+@@ -1928,8 +1930,13 @@ bool is_uprobe_at_func_entry(struct pt_regs *regs)
+ 	if (auprobe->insn[0] == 0x55)
+ 		return true;
  
--	nxpdev = devm_kzalloc(&serdev->dev, sizeof(*nxpdev), GFP_KERNEL);
--	if (!nxpdev)
--		return -ENOMEM;
--
--	nxpdev->nxp_data = (struct btnxpuart_data *)device_get_match_data(&serdev->dev);
--
--	nxpdev->serdev = serdev;
- 	serdev_device_set_drvdata(serdev, nxpdev);
+-	/* endbr64 (64-bit only) */
+-	if (user_64bit_mode(regs) && is_endbr((u32 *)auprobe->insn))
++	/*
++	 * endbr64 (64-bit only). Compare against gen_endbr() rather than
++	 * is_endbr(): the latter is a stub when CONFIG_X86_KERNEL_IBT is
++	 * unset, but userspace can contain ENDBR64 regardless.
++	 */
++	if (user_64bit_mode(regs) &&
++	    get_unaligned((u32 *)auprobe->insn) == gen_endbr())
+ 		return true;
  
- 	serdev_device_set_client_ops(serdev, &btnxpuart_client_ops);
-@@ -1864,18 +1860,17 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 	init_waitqueue_head(&nxpdev->fw_dnld_done_wait_q);
- 	init_waitqueue_head(&nxpdev->check_boot_sign_wait_q);
- 
--	device_property_read_u32(&nxpdev->serdev->dev, "fw-init-baudrate",
-+	device_property_read_u32(dev, "fw-init-baudrate",
- 				 &nxpdev->fw_init_baudrate);
- 	if (!nxpdev->fw_init_baudrate)
- 		nxpdev->fw_init_baudrate = FW_INIT_BAUDRATE;
- 
--	device_property_read_u32(&nxpdev->serdev->dev, "max-speed",
--				 &nxpdev->secondary_baudrate);
-+	device_property_read_u32(dev, "max-speed", &nxpdev->secondary_baudrate);
- 	if (!nxpdev->secondary_baudrate ||
- 	    (nxpdev->secondary_baudrate != HCI_NXP_SEC_BAUDRATE_3M &&
- 	     nxpdev->secondary_baudrate != HCI_NXP_SEC_BAUDRATE_4M)) {
- 		if (nxpdev->secondary_baudrate)
--			dev_err(&serdev->dev,
-+			dev_err(dev,
- 				"Invalid max-speed. Using default 3000000.");
- 		nxpdev->secondary_baudrate = HCI_NXP_SEC_BAUDRATE_3M;
- 	}
-@@ -1884,36 +1879,11 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 
- 	crc8_populate_msb(crc8_table, POLYNOMIAL8);
- 
--	nxpdev->pdn = devm_reset_control_get_optional_shared(&serdev->dev, NULL);
--	if (IS_ERR(nxpdev->pdn))
--		return PTR_ERR(nxpdev->pdn);
--
--	err = devm_regulator_get_enable(&serdev->dev, "vcc");
--	if (err) {
--		dev_err(&serdev->dev, "Failed to enable vcc regulator\n");
--		return err;
--	}
--
--	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
--		struct pwrseq_desc *pwrseq;
--
--		pwrseq = pwrseq_get(&serdev->ctrl->dev, "uart");
--		if (IS_ERR(pwrseq))
--			return dev_err_probe(&serdev->dev, PTR_ERR(pwrseq),
--					     "failed to get pwrseq\n");
--
--		nxpdev->pwrseq = pwrseq;
--		err = pwrseq_enable(pwrseq);
--		if (err)
--			goto err_pwrseq_put;
--	}
--
- 	/* Initialize and register HCI device */
- 	hdev = hci_alloc_dev();
- 	if (!hdev) {
--		dev_err(&serdev->dev, "Can't allocate HCI device\n");
--		err = -ENOMEM;
--		goto err_pwrseq_put;
-+		dev_err(dev, "Can't allocate HCI device\n");
-+		return -ENOMEM;
- 	}
- 
- 	reset_control_deassert(nxpdev->pdn);
-@@ -1936,17 +1906,16 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 	hdev->wakeup = nxp_wakeup;
- 	hdev->reset = nxp_reset;
- 	hdev->set_bdaddr = nxp_set_bdaddr;
--	SET_HCIDEV_DEV(hdev, &serdev->dev);
-+	SET_HCIDEV_DEV(hdev, dev);
- 
--	device_property_read_u8_array(&nxpdev->serdev->dev,
--				      "local-bd-address",
-+	device_property_read_u8_array(dev, "local-bd-address",
- 				      (u8 *)&ba, sizeof(ba));
- 	if (bacmp(&ba, BDADDR_ANY))
- 		hci_set_quirk(hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
- 
- 	err = hci_register_dev(hdev);
- 	if (err < 0) {
--		dev_err(&serdev->dev, "Can't register HCI device\n");
-+		dev_err(dev, "Can't register HCI device\n");
- 		goto probe_fail;
- 	}
- 
-@@ -1965,15 +1934,64 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- probe_fail:
- 	reset_control_assert(nxpdev->pdn);
- 	hci_free_dev(hdev);
-+
-+	return err;
-+}
-+
-+static int nxp_serdev_probe(struct serdev_device *serdev)
-+{
-+	struct device *dev = &serdev->dev;
-+	struct btnxpuart_dev *nxpdev;
-+	int err;
-+
-+	nxpdev = devm_kzalloc_obj(dev, *nxpdev);
-+	if (!nxpdev)
-+		return -ENOMEM;
-+
-+	nxpdev->nxp_data = device_get_match_data(dev);
-+	if (!nxpdev->nxp_data)
-+		return -ENODATA;
-+
-+	nxpdev->serdev = serdev;
-+
-+	nxpdev->pdn = devm_reset_control_get_optional_shared(dev, NULL);
-+	if (IS_ERR(nxpdev->pdn))
-+		return PTR_ERR(nxpdev->pdn);
-+
-+	err = devm_regulator_get_enable(dev, "vcc");
-+	if (err) {
-+		dev_err(dev, "Failed to enable vcc regulator\n");
-+		return err;
-+	}
-+
-+	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
-+		struct pwrseq_desc *pwrseq;
-+
-+		pwrseq = pwrseq_get(&serdev->ctrl->dev, "uart");
-+		if (IS_ERR(pwrseq))
-+			return dev_err_probe(&serdev->dev, PTR_ERR(pwrseq),
-+					     "failed to get pwrseq\n");
-+
-+		nxpdev->pwrseq = pwrseq;
-+		err = pwrseq_enable(pwrseq);
-+		if (err)
-+			goto err_pwrseq_put;
-+	}
-+
-+	err = nxp_register_dev(nxpdev);
-+	if (err)
-+		goto err_pwrseq_put;
-+
-+	return 0;
-+
- err_pwrseq_put:
- 	if (nxpdev->pwrseq)
- 		pwrseq_put(nxpdev->pwrseq);
- 	return err;
- }
- 
--static void nxp_serdev_remove(struct serdev_device *serdev)
-+static void __nxp_remove(struct btnxpuart_dev *nxpdev)
- {
--	struct btnxpuart_dev *nxpdev = serdev_device_get_drvdata(serdev);
- 	struct hci_dev *hdev = nxpdev->hdev;
- 
- 	if (is_fw_downloading(nxpdev)) {
-@@ -2000,6 +2018,62 @@ static void nxp_serdev_remove(struct serdev_device *serdev)
- 	hci_free_dev(hdev);
- }
- 
-+static void nxp_serdev_remove(struct serdev_device *serdev)
-+{
-+	struct btnxpuart_dev *nxpdev = serdev_device_get_drvdata(serdev);
-+
-+	__nxp_remove(nxpdev);
-+}
-+
-+static int nxp_bt_aux_probe(struct auxiliary_device *adev,
-+			    const struct auxiliary_device_id *id)
-+{
-+	struct pcie_m2_bt_auxdev *bt_auxdev = to_pcie_m2_bt_auxdev(adev);
-+	struct device *dev = &adev->dev;
-+	struct btnxpuart_dev *nxpdev;
-+	struct pwrseq_desc *pwrseq;
-+	int err;
-+
-+	nxpdev = devm_kzalloc_obj(dev, *nxpdev);
-+	if (!nxpdev)
-+		return -ENOMEM;
-+
-+	nxpdev->nxp_data = (const struct btnxpuart_data *)id->driver_data;
-+	if (!nxpdev->nxp_data)
-+		return -ENODATA;
-+
-+	nxpdev->serdev = bt_auxdev->serdev;
-+
-+	pwrseq = pwrseq_get(dev, bt_auxdev->pwrseq_target);
-+	if (IS_ERR(pwrseq))
-+		return dev_err_probe(dev, PTR_ERR(pwrseq),
-+				     "failed to get pwrseq\n");
-+
-+	nxpdev->pwrseq = pwrseq;
-+	err = pwrseq_enable(pwrseq);
-+	if (err)
-+		goto err_pwrseq_put;
-+
-+	err = nxp_register_dev(nxpdev);
-+	if (err)
-+		goto err_pwrseq_put;
-+
-+	auxiliary_set_drvdata(adev, nxpdev);
-+
-+	return 0;
-+
-+err_pwrseq_put:
-+	pwrseq_put(nxpdev->pwrseq);
-+	return err;
-+}
-+
-+static void nxp_bt_aux_remove(struct auxiliary_device *adev)
-+{
-+	struct btnxpuart_dev *nxpdev = auxiliary_get_drvdata(adev);
-+
-+	__nxp_remove(nxpdev);
-+}
-+
- static int __maybe_unused nxp_serdev_suspend(struct device *dev)
- {
- 	struct btnxpuart_dev *nxpdev = dev_get_drvdata(dev);
-@@ -2075,7 +2149,44 @@ static struct serdev_device_driver nxp_serdev_driver = {
- 	},
- };
- 
--module_serdev_device_driver(nxp_serdev_driver);
-+static const struct auxiliary_device_id nxp_bt_aux_id_table[] = {
-+	{
-+		.name = "pwrseq_pcie_m2.88w8987-bt",
-+		.driver_data = (kernel_ulong_t)&w8987_data,
-+	},
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(auxiliary, nxp_bt_aux_id_table);
-+
-+static struct auxiliary_driver nxp_bt_aux_driver = {
-+	.name = "nxp_bt",
-+	.probe = nxp_bt_aux_probe,
-+	.remove = nxp_bt_aux_remove,
-+	.id_table = nxp_bt_aux_id_table,
-+};
-+
-+static int __init nxp_bt_init(void)
-+{
-+	int err;
-+
-+	err = serdev_device_driver_register(&nxp_serdev_driver);
-+	if (err)
-+		return err;
-+
-+	err = auxiliary_driver_register(&nxp_bt_aux_driver);
-+	if (err)
-+		serdev_device_driver_unregister(&nxp_serdev_driver);
-+
-+	return err;
-+}
-+module_init(nxp_bt_init);
-+
-+static void __exit nxp_bt_exit(void)
-+{
-+	auxiliary_driver_unregister(&nxp_bt_aux_driver);
-+	serdev_device_driver_unregister(&nxp_serdev_driver);
-+}
-+module_exit(nxp_bt_exit);
- 
- MODULE_AUTHOR("Neeraj Sanjay Kale <neeraj.sanjaykale@nxp.com>");
- MODULE_DESCRIPTION("NXP Bluetooth Serial driver");
-
+ 	return false;
 -- 
 2.53.0
-
 
