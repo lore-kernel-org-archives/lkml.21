@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064012;
-	b=Ho6aKPMxTxgfTjCereoSalg1kkHlRwuhXXEb16VPzDoSCNps8xqMKAhqAHJjUMFalMdD
-	 zOCFBnR9c/vVkH58JU1Tpc0RZJyLqkhPlXRZDOSWgEQEOmBgeIAsRjHpEPZJWWRa/Pm+y
-	 HTYHMAr6/R/rSVLfAcCc8Rdqxrh3DyrdqSczJFXZIiK8JCvF0yS8+bSPby/T833jAU67x
-	 os0KdQTWgt4tZ7Zh9wUDLtDOpwdZVy0KVywoxATY1x2QufFTfH2f0lP+ZfSzplXY6Nba+
-	 KpjkjOfHZq23w9d0R2drv6Ff3y167g9aB7K1uxNFykX+AJrBXNpa+TNZDM4fm8jB4PA==
+	t=1796064072;
+	b=K09bEKzBc0gU88AxUSw1UCYOVirpDruk3jYUGyxdGM4+1Rdladgacy9Gzki/TU5FVzVb
+	 ge9ySvLRdw6L0wg7h2JubR0tEklszcPtC4yTaywDPjxl72ikEXLNQArE6yM88nQ2HjPgv
+	 MVfMkAZEptCpgWiiKzwImX+xZq1Ytw9tb+zVE7hTcChmW7NDohcTv1rTMvujWMTd040J5
+	 2Qqv4ecAgCfaun4QalhSZWq2M14FyodZ5B7JvYnqlR2SBXfIhHkYUKUywduBq5nUY+Qw7
+	 ghD2LGJF54herxN672FQb8OjUh0kN1mXZd1Hl2cZhCXOXWtCl2cM9iGtQNrgPLVNFgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YWJ/SVVy2ZrlWNGcYqlitUU+YYVA4+tL7JKQsuCaE0M=;
-	b=36DpButvah0wl+1reov/Kzf8N7pk867U+cFJxmaGWWHKHiQ5NsFxEgvV1skClIVyRGOB
-	 s88lFVBSNUreyQ8y03iTH71Us1oU2hQEQ74rsNkpw/FczGdbABUO45xdpq23leLZveFbr
-	 pRENheheuwNJxff58viBQduZ5l4uHaqH3kGYWymjgTOJPybZ1uRYhnogTDAO+xkaJk5xv
-	 BznFKiZzXUalqeWF+iZ3JncntKJRZLmnJuzlC2Uo8lViHFhH/GtqsXy8oeow7nDji6Twg
-	 Ri+VGaCb2PjaE+yj1ke4A6O8bYHT0Is4H5ItwrLA0xg9s+FcV94r2FjHVg5Ft3cEjhA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=OCTibf+d1kUvKxojnWaC/3mhLm3S9ucJSeot0ysMo/8=;
+	b=Hn/uDiOqWM+IY/83aKQkf9q5MptnPQwSx2BQ+Sd/F+MjYDhyNV/ois3urF7EuiiNyWvj
+	 n1Cu3A4GxGz5Jpn6kwFWlAoUpgpueF+l4Pddojh+RiFIvq7l5fUjB4yOhTpzV0xPHCpxU
+	 pSe6IE7NcKGk+5wUwhWRKJ4h8mtXRdeER6S1WKGkcAvkFKKxX/OYqoO88PZC3oYy+uBfy
+	 ng+R/3Fe94U+LECCovy4K6yOMbRstIEozvtR3PfsULgjzIemI5gvFgKZhVzxM41IYaUfM
+	 q/SFj9Pekv0RQ4FTtm0n2WqjaAv+Zv3OOhuziFieZp5q+zSYwpg0tNVVRVUOhyg/fcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYjMkpTT;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KHXSHUvc;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F422F606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:40:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F422F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401DD606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:41:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401DD606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYjMkpTT
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so256165ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:40:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KHXSHUvc
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386b8624cf7so4816936eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:41:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796064011; x=1796668811; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YWJ/SVVy2ZrlWNGcYqlitUU+YYVA4+tL7JKQsuCaE0M=;
-        b=eYjMkpTTvZzYqiHf077ctfeINNC1w9oQ25M5u/7Dhv1HtBRyyC8ETsWQS49yg1c+55
-         zjfF98tCvCmtVzScoPQqS45k+XO5UjCkCDF2pd+AD+8xirU5SC9pFOjqq9Kp3J5JuIWr
-         5Kd3XmNGO6Eve8jmg7y6I3uXSAW+GFOpUJTgmfSvSiqzjgmX+CR3WqnIeUHqvNQwQvFw
-         5CyMPiSMCcLEEXpwpHsIRL8DN4OEp0/KnnY0fgn046rxsJg2ysY/B14VnyzuE7Zjn5xu
-         6hwsVc6Y+c5vd2VWwdDtAbtITINSFgzmP4YAgPnCN4ypOG3N7edlWpxAfogGR3Bzf/Oo
-         ptyw==
+        d=google.com; s=20260707; t=1796064070; x=1796668870; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OCTibf+d1kUvKxojnWaC/3mhLm3S9ucJSeot0ysMo/8=;
+        b=KHXSHUvccl8rRjjCHVDGK7g9WT3rbf2RMwcAFTUmYqIeEJtB7BQJCYn1g4a8tLcZuB
+         YIVStqUTE/PEcWHbM84AXxtuFrCjKTDKzNwDtCg0LJ36NKx+vgfKTpn6GyK8dUmhSNO5
+         M/JgSYAJ0oNsx1DVLxxt0QTfmvKzFxzzffwmW1UzQrNUGgSOgGJr0muAN3Z3fDCiCA/V
+         i4EjAzweb/TONq4+5S0NC3jXl6NqQ1y6ePUoX2U45dOkCJfdHo0NzcJ/H40HkTjCm7N0
+         zpY7V0e5uHW8PYkQQzzbOqJBcvzPjqLaURXRXEtawn3zEbD1yNUIhcXPG3GOF7Wv5fNB
+         Jp7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064011; x=1796668811;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796064070; x=1796668870;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YWJ/SVVy2ZrlWNGcYqlitUU+YYVA4+tL7JKQsuCaE0M=;
-        b=KH9e6azntcW85+x6CRw2NUedGctHloAj2ASu68Pn8jm6/NB7fbGsJwzrsdL3aggMyc
-         Cszjic89l0aNrDPEgK5idfb968ram9Jybtrr3A+uT7muwecCNhRcpf1e/9oTLnicr0+X
-         KGBLLfx6SEnR3WzcO642ZYPR0y6kA16XtY0BeP7PkL9oxV6axOfxQgvkp4XqhDF5odVN
-         CzWGPSAipGj+LwXVkzZLjaCOH7Jyb/f4wVpVoogIi/LNr81ZTfWAQUfJdWPwxrCNvrBJ
-         DsiqI1nOLhxSaFWyHHGMqUX4x/NLR8pKuX9/qd3RlEF+lrNwsquv32TkXJzJPkiDgHX0
-         /bIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgbI/znuOquJPR25shACpb+aZONSgDfF3MERnnSCRUwpar62oSgAL22aUA/7AluInfFUYbCQavGbQDroM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6b9bRLBftFReh6Df69gH8yDH/w2CqMCToFDSAfwA4j8W/JcSd
-	R6xkh8pqQoUmlxUQXgwMEmI77PQ6BlSQAb5ZKG1qd8cpxdhNuxbcCWGXQ8x+2flSHg==
-X-Gm-Gg: AZFdTZdRFboNh5HHcNYmdPVvzsF6+H+veV1m9vL0pgqjX4WpwacCoitB42epcSNdn9R
-	s//m71+b/G2xhFNfZBLeqGLEtG728wBFxN5wS5iDelB1IHQ5fg0vlLQsaz83wmXZHx38HoWa5qX
-	+ONkypNykhjRcd5o9PHvquTLtFcxTWtj7pdzOxpASiHTUMxlVNVfG2rwlc13XJ0fnHCVRuX28+E
-	g8yn49mjsei1XSq8OCA3KeNivHanKuTIs9k6Rt325ot7zgX/ZSF83qNMBBXwaRsqYQbDT92ZFYk
-	S4jcNPOveJduXdRtm5jEBUdne8qVgJbcfH379el6kHN3D8mWx/8FwqXNwP6RyAm1w1OCH5qAYpE
-	1LwhT6XLw1WjSiNTJJSOowiefnY47BejgRxFMb65ufeEM3I9AARk0+P6fNCNXR2AcTULz+2usku
-	Zym1sCav05CT2IQQ7KqVc+BDle1PRG1TGpY4WSz15R8oN4kR+YTXiTKrwTSTLiSPj7ZS1wUUXpr
-	rpV8iWpPPQeGD2gRcMYdVD8K13z1SfmS5slLC+jGqLrPYHxV1Gx7FA0ahb5rdVAreLGCJ5U8yni
-	T7Y4XRTRrb0ZYNsaiCBuEYRLZyecp9XjXPWMKe8LXlWH8lkTs+84hmKg0dh9oRJi+5XsjqJr1k3
-	PmURdTemoSpmQ
-X-Received: by 2002:a17:903:ace:b0:2f0:18e:8fe4 with SMTP id d9443c01a7336-2f0666f7f86mr29627745ad.15.1796064010512;
-        Mon, 30 Nov 2026 10:40:10 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077944bsm18482352b3a.2.2026.11.30.10.40.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:40:09 -0800 (PST)
-Date: Mon, 30 Nov 2026 18:40:01 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	David Matlack <dmatlack@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>,
-	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 02/18] iommu: Implement IOMMU Live update FLB callbacks
-Message-ID: <aw3DAewDOvnhTHmB@google.com>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-3-skhawaja@google.com>
+        bh=OCTibf+d1kUvKxojnWaC/3mhLm3S9ucJSeot0ysMo/8=;
+        b=CTCfOC9DDxDPuBy0thKnSgtZAdCBvdBw/RfGSBgpJ+R7SSLMrPKTpSfE1Jv9ZStVeD
+         EMCaqZmGCZ9CKD6jTs4e4qJCJkdfaDJpz9lpS5IJKtGtA7KKFcea/HG08X3OkRktVsfN
+         rhIr+OGePiB6p3bb2yTP7aNuFaGt2M1pqFJ71bP2yF+0hcrX1/gGR2HsiJvQgtEUbOjD
+         3VXpjPu0AaRZEM0CYJVYR7sYJeVQz6ZnS0YubiI6wSBpDvPq6ZWBkTSP+jVjsGPtSP6u
+         Cv0I7IrY4gxJLMzcUUlyKlgo8v/reuzI3Hoz7GpS0FeFWo+KY50LXeZWrf4klsC9Vbeg
+         9z3w==
+X-Forwarded-Encrypted: i=1; AL+hErHS7YsMlgrYTw9Hr4SAM5QoKka7gYywjBnlfvtc6NUCkaOk6M9EeNLGMBzC4+A4dVGMmEADbdrrQGtoaMM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/aE35ZZ/ZOsRu/mtrn6MUqlA3VtGBQgmQtGezV1tRsmimgbWmi
+	5om9CzihaIRfXWKmrADwDdljISiZywAk3qHnfKnnceU6O/C9XApsmX3Jm+VqjJ3A3xeWaZeCaLp
+	2DatTb/JKMg==
+X-Received: from dya19.prod.google.com ([2002:a05:693c:6213:b0:381:1c8c:a899])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:182f:b0:385:cf42:9b9b
+ with SMTP id 5a478bee46e88-385cf429e7amr33224033eec.8.1796064069703; Mon, 30
+ Nov 2026 10:41:09 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:41:05 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,594 +75,723 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123044949.3610702-3-skhawaja@google.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <8b61be11e09ae7f663253cde769eff5456ebc263.1796063587.git.irogers@google.com>
+Subject: [PATCH v4 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix filtered
+ event enabled time
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Andi Kleen <ak@linux.intel.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
+	Kan Liang <kan.liang@linux.intel.com>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Stephane Eranian <eranian@google.com>, Ian Rogers <irogers@google.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 23, 2026 at 04:49:33AM +0000, Samiullah Khawaja wrote:
-> Add liveupdate FLB for IOMMU state preservation. Use KHO preserve memory
-> alloc/free helper functions to allocate memory for the IOMMU Live update
-> FLB object and the serialization structs for device, domain and iommu.
-> 
-> During retrieve, walk through the preserved obj array headers and
-> restore each folio. Also recreate the FLB obj.
-> 
+Perf events that are filtered out during sched_in (via pmu->filter() on
+hybrid/heterogeneous systems, or event_filter_match() for task+CPU and
+cgroup events) remain unscheduled while the context is active. Because
+enabled events previously rested in PERF_EVENT_STATE_INACTIVE, context
+time accrued into total_time_enabled even when the event could not be
+scheduled on the current CPU or PMU, while total_time_running did not
+increase. Tools assume total_time_enabled > total_time_running implies
+counter multiplexing and scale counts by enabled / running, producing
+severely inaccurate counts:
+https://lore.kernel.org/lkml/20250627192417.1157736-13-irogers@google.com/
 
-Minor nit: This still describes the pre-v6 array scheme. Now, retrieve
-doesn't restore each folio, block folios are restored at teardown via
-kho_restore_free(). The FLB obj itself is kzalloc'd. Let's refresh it?
+For example:
+- A task+CPU event opened on 1 CPU of a 128-CPU system accrues enabled
+  time whenever the task runs on the other 127 CPUs, potentially scaling
+  the count 128x.
+- On hybrid systems, unpinned task events accrue enabled time while the
+  task runs on a different core type, causing bogus multiplexing scaling
+  (such as the 28.05% / 96.79% scaling on cpu_atom and cpu_core seen in
+  commit d9db9c8db56c ("perf test: Fix perf stat --bpf-counters on
+  hybrid machines"), which caused count mismatches until
+  commit b02027776ac5 ("perf tests: Fix flakiness in BPF counters test
+  on hybrid systems") pinned the workload to a single CPU) and
+  preventing perf stat from accurately merging common hybrid events
+  across core types.
 
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> ---
->  MAINTAINERS                      |   9 ++
->  drivers/iommu/Kconfig            |  12 ++
->  drivers/iommu/Makefile           |   1 +
->  drivers/iommu/liveupdate.c       | 241 +++++++++++++++++++++++++++++++
->  include/linux/iommu-liveupdate.h |  28 ++++
->  include/linux/kho/abi/iommu.h    | 190 ++++++++++++++++++++++++
->  6 files changed, 481 insertions(+)
->  create mode 100644 drivers/iommu/liveupdate.c
->  create mode 100644 include/linux/iommu-liveupdate.h
->  create mode 100644 include/linux/kho/abi/iommu.h
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index c00d3612c9ac..96ac907af0d6 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -14139,6 +14139,15 @@ F:	include/linux/iova.h
->  F:	include/linux/of_iommu.h
->  F:	rust/kernel/iommu/
->  
-> +IOMMU LIVEUPDATE
-> +M:	Samiullah Khawaja <skhawaja@google.com>
-> +R:	Pranjal Shrivastava <praan@google.com>
-> +L:	iommu@lists.linux.dev
-> +S:	Maintained
-> +F:	drivers/iommu/liveupdate.c
-> +F:	include/linux/iommu-liveupdate.h
-> +F:	include/linux/kho/abi/iommu.h
-> +
->  IOMMUFD
->  M:	Jason Gunthorpe <jgg@nvidia.com>
->  M:	Kevin Tian <kevin.tian@intel.com>
-> diff --git a/drivers/iommu/Kconfig b/drivers/iommu/Kconfig
-> index 85a8d7fdfa30..13d4759c3f4c 100644
-> --- a/drivers/iommu/Kconfig
-> +++ b/drivers/iommu/Kconfig
-> @@ -421,6 +421,18 @@ config IOMMU_DEBUG_PAGEALLOC
->  	  line to activate the runtime checks.
->  
->  	  If unsure, say N.
-> +
-> +config IOMMU_LIVEUPDATE
-> +	bool "IOMMU live update state preservation support"
-> +	depends on LIVEUPDATE && IOMMUFD && 64BIT
-> +	help
-> +	  Enable support for preserving IOMMU state across a kexec live update.
-> +
-> +	  This allows devices managed by iommufd to maintain their DMA mappings
-> +	  during kexec base kernel update.
-> +
-> +	  If unsure, say N.
-> +
->  endif # IOMMU_SUPPORT
->  
->  source "drivers/iommu/generic_pt/Kconfig"
-> diff --git a/drivers/iommu/Makefile b/drivers/iommu/Makefile
-> index 29a26d2a3af1..248adfabd1bc 100644
-> --- a/drivers/iommu/Makefile
-> +++ b/drivers/iommu/Makefile
-> @@ -17,6 +17,7 @@ obj-$(CONFIG_IOMMU_IO_PGTABLE_LPAE) += io-pgtable-arm.o
->  obj-$(CONFIG_IOMMU_IO_PGTABLE_LPAE_KUNIT_TEST) += io-pgtable-arm-selftests.o
->  obj-$(CONFIG_IOMMU_IO_PGTABLE_DART) += io-pgtable-dart.o
->  obj-$(CONFIG_IOMMU_IOVA) += iova.o
-> +obj-$(CONFIG_IOMMU_LIVEUPDATE) += liveupdate.o
->  obj-$(CONFIG_OF_IOMMU)	+= of_iommu.o
->  obj-$(CONFIG_MSM_IOMMU) += msm_iommu.o
->  obj-$(CONFIG_IPMMU_VMSA) += ipmmu-vmsa.o
-> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
-> new file mode 100644
-> index 000000000000..a1f40e242d93
-> --- /dev/null
-> +++ b/drivers/iommu/liveupdate.c
-> @@ -0,0 +1,241 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +
-> +/*
-> + * Copyright (C) 2026, Google LLC
-> + * Author: Samiullah Khawaja <skhawaja@google.com>
-> + */
-> +
-> +/**
-> + * DOC: IOMMU Live Update
-> + *
-> + * The IOMMU subsystem participates in the Live Update process to preserve its
-> + * IOMMU domains and IOMMU specific state of preserved devices.
-> + *
-> + * File-Lifecycle-Bound (FLB) Data
-> + * ===============================
-> + *
-> + * Preserved state of IOMMU HW needs to be restored during boot when the IOMMU is
-> + * initialized and registered. The preserved IOMMU domains also need to be
-> + * restored and associated with the preserved devices early during boot. For
-> + * this reason, IOMMU subsystem uses LUO File-Lifecycle-Bound Data to store some
-> + * state globally.
-> + *
-> + * During preservation of IOMMUFD into LUO, some of the state is stored in the
-> + * IOMMU FLB so it can be restored during boot. Once the FDs are retrieved from LUO
-> + * the restored state can be reassociated with the relevant IOMMUFDs.
-> + *
-> + * The FLB also contains the state of IOMMU HW that might be shared between
-> + * multiple devices, domains and iommufds. This is restored early during boot
-> + * and no re-association of this state is needed later.
-> + *
-> + * As the state is preserved using KHO, the FLB handler callbacks are called by
-> + * LUO only when the KHO is enabled. So there is no need to check whether KHO is
-> + * enabled in the callback implementation.
-> + *
-> + */
-> +
-> +#define pr_fmt(fmt)    "iommu: liveupdate: " fmt
-> +
-> +#include <linux/errno.h>
-> +#include <linux/iommu-liveupdate.h>
-> +#include <linux/iommu.h>
-> +#include <linux/kexec_handover.h>
-> +#include <linux/kho_block.h>
-> +#include <linux/liveupdate.h>
-> +
-> +/**
-> + * struct iommu_ser_set - Set of serialized objects of one type
-> + * @bs: KHO block set holding the serialized objects
-> + * @it: Iterator used to reserve new objects at the end of @bs
-> + * @count: Number of reserved objects, including the deleted ones
-> + * @head_pa: Field of struct iommu_flb_ser that records the head of @bs
-> + */
-> +struct iommu_ser_set {
-> +	struct kho_block_set bs;
-> +	struct kho_block_set_it it;
-> +	u64 count;
-> +	u64 *head_pa;
-> +};
-> +
-> +struct iommu_flb_obj {
-> +	/* Protects the serialized state and the object sets */
-> +	struct mutex lock;
-> +	struct iommu_flb_ser *ser;
-> +
-> +	struct iommu_ser_set iommu_set;
-> +	struct iommu_ser_set domain_set;
-> +	struct iommu_ser_set device_set;
-> +};
-> +
-> +/*
-> + * Restore a set of serialized objects from the previous kernel. The objects
-> + * are read using the size recorded by the previous kernel in their header.
-> + *
-> + * Failure to restore preserved IOMMU state is considered fatal. This is
-> + * because the IOMMU translations for preserved IOMMUs were kept enabled in the
-> + * previous kernel and the preserved devices have their IOMMU domains still
-> + * present. Not being able to restore means that the memory mapped into
-> + * preserved domains might be already corrupted by the preserved devices.
-> + */
-> +static void iommu_ser_set_restore(struct iommu_ser_set *set, u64 head_pa)
-> +{
-> +	size_t entry_size = sizeof(struct iommu_hdr_ser);
-> +
-> +	if (head_pa) {
-> +		struct kho_block_header_ser *block = phys_to_virt(head_pa);
-> +		struct iommu_hdr_ser *hdr = (void *)(block + 1);
-> +
-> +		entry_size = hdr->size;
-> +	}
-> +
-> +	if (entry_size < sizeof(struct iommu_hdr_ser) ||
-> +	    entry_size > KHO_BLOCK_SIZE - sizeof(struct kho_block_header_ser))
-> +		goto err_fatal;
-> +
+Introduce PERF_EVENT_STATE_ON (0) for events that are enabled and not
+scheduled, reserving PERF_EVENT_STATE_INACTIVE (1) for flexible events
+that matched filters during merge_sched_in() but failed to go onto the
+PMU due to insufficient counters or exclusivity constraints:
 
-With the callers passing sizeof(struct iommu_domain_ser) etc. Or, if
-every layout change is supposed to bump IOMMU_LUO_FLB_VERSION (see the
-comment on the ABI doc below), simply require that entry_size matches
-sizeof() of the struct.
+- total_time_enabled only accrues in PERF_EVENT_STATE_INACTIVE and
+  PERF_EVENT_STATE_ACTIVE; filtered-out events stay in
+  PERF_EVENT_STATE_ON and accrue neither enabled nor running time.
+- Track INACTIVE flexible group leaders on epc->flexible_inactive (via
+  event->active_list) so __pmu_ctx_sched_out() transitions them back to
+  PERF_EVENT_STATE_ON without touching filtered ON events, preserving
+  the context-switch scalability of state-based timekeeping.
+- Extend __perf_effective_state() so ON siblings of an INACTIVE group
+  leader inherit INACTIVE timekeeping, and update sibling times in
+  perf_event_set_state() when a leader enters or leaves INACTIVE.
+- Handle PERF_EVENT_STATE_INACTIVE in event_sched_out() without calling
+  pmu->del() or decrementing active_oncpu, and serialize perf_event_read()
+  on ctx->lock for both ON and INACTIVE events.
 
-> +	kho_block_set_init(&set->bs, entry_size);
-> +	if (kho_block_set_restore(&set->bs, head_pa))
-> +		goto err_fatal;
-> +
-> +	return;
-> +
-> +err_fatal:
-> +	panic("Failed to restore IOMMU Live Update FLB\n");
-> +}
-> +
-> +static void iommu_liveupdate_flb_free(struct iommu_flb_obj *obj)
-> +{
-> +	kho_block_set_destroy(&obj->domain_set.bs);
-> +	kho_block_set_destroy(&obj->device_set.bs);
-> +	kho_block_set_destroy(&obj->iommu_set.bs);
-> +
-> +	kho_unpreserve_free(obj->ser);
-> +	mutex_destroy(&obj->lock);
-> +	kfree(obj);
-> +}
-> +
+Fixes: 0d3d73aac2ff ("perf/core: Rewrite event timekeeping")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Resending as a non-RFC v2 following Namhyung Kim's agreement on adding a
+separate state for filtered events and Ingo Molnar's suggestion to
+re-send:
+https://lore.kernel.org/lkml/CAP-5=fV5gtSQOPkOLaAauBcwjgs1ohADs5O3GF+bJOx2tSynwQ@mail.gmail.com/
+https://lore.kernel.org/lkml/aS3WXn4nz9GE87bM@gmail.com/
 
-[...]
+v4: Address review feedback from Peter Zijlstra on v3:
+    https://lore.kernel.org/all/20261125123712.GP1813469@noisy.programming.kicks-ass.net/
+    https://lore.kernel.org/all/20261125130233.GO2669272@noisy.programming.kicks-ass.net/
+  - Update the state diagram and comments in perf_event.h as suggested.
+  - Extend __perf_effective_state() and perf_event_set_state() so enabled
+    (ON) siblings inherit INACTIVE from their group leader, removing
+    group_set_inactive() and the INACTIVE special case in
+    __perf_event_enable(), while promoting ON siblings of a detached
+    INACTIVE leader directly to INACTIVE on flexible_inactive.
+  - De-duplicate pending_disable handling in event_sched_out() and update
+    group userpages when scheduling out an INACTIVE leader.
+  - Make merge_sched_in() branch directly on group_can_go_on() and
+    group_sched_in() rather than testing event->state == ON, and document
+    the speculative ACTIVE rollback in event_sched_in().
 
-> +static void iommu_liveupdate_flb_finish(struct liveupdate_flb_op_args *argp)
-> +{
-> +	struct iommu_flb_obj *obj = argp->obj;
-> +
-> +	kho_block_set_destroy(&obj->domain_set.bs);
-> +	kho_block_set_destroy(&obj->device_set.bs);
-> +	kho_block_set_destroy(&obj->iommu_set.bs);
-> +
-> +	folio_put(virt_to_folio(obj->ser));
-> +	mutex_destroy(&obj->lock);
-> +	kfree(obj);
-> +}
+v3: No changes.
 
-Nit: these two differ only in how ser is released. Could they share a
-common helper?
+v2: Make the untested RFC v1 functional, tested, and handle all state
+    transitions:
+    https://lore.kernel.org/lkml/20250716223924.825772-1-irogers@google.com/
+  - Add epc->flexible_inactive (and handle sibling promotion on group
+    detach) so __pmu_ctx_sched_out() resets INACTIVE flexible groups
+    back to PERF_EVENT_STATE_ON on context switch / rotation.
+  - Transition flexible groups that fail to schedule in merge_sched_in()
+    (including after can_add_hw == 0 or partial group rollback) to
+    PERF_EVENT_STATE_INACTIVE, while pinned groups still enter
+    PERF_EVENT_STATE_ERROR.
+  - Handle PERF_EVENT_STATE_INACTIVE in event_sched_out() without
+    calling pmu->del() or decrementing active_oncpu/nr_freq, and update
+    the userpage.
+  - Drop premature PERF_EVENT_STATE_ACTIVE in __perf_event_enable(),
+    match INACTIVE leader state when enabling a sibling, serialize
+    perf_event_read() on ctx->lock for both ON and INACTIVE, and drop
+    invalid ERROR -> OFF disable() edge from the state diagram comment.
+---
+ include/linux/perf_event.h |  61 ++++++----
+ kernel/events/core.c       | 242 ++++++++++++++++++++++---------------
+ 2 files changed, 184 insertions(+), 119 deletions(-)
 
-> +
-> +static int iommu_liveupdate_flb_retrieve(struct liveupdate_flb_op_args *argp)
-> +{
-> +	struct iommu_flb_obj *obj;
-> +	struct iommu_flb_ser *ser;
-> +
-> +	obj = kzalloc_obj(*obj, GFP_KERNEL);
-> +	if (!obj) {
-> +		/*
-> +		 * If retrieve fails, the finish path won't be called as
-> +		 * can_finish() will fail, preventing the restore.
-> +		 */
-> +		return -ENOMEM;
-> +	}
-> +
-> +	/* Data must be present and valid from the previous kernel */
-> +	if (!kho_restore_folio(argp->data))
-> +		panic("Failed to restore IOMMU Live Update FLB\n");
-> +
-> +	ser = phys_to_virt(argp->data);
-> +
-> +	/*
-> +	 * FLB version mismatch is considered fatal for security reasons for
-> +	 * now. Check it before restoring the arrays, as their layout depends
-> +	 * on the version.
-> +	 */
-> +	if (ser->version != IOMMU_LUO_FLB_VERSION)
-> +		panic("Incoming IOMMU FLB version (v%llu) is incompatible with this kernel (v%d)\n",
-> +		      ser->version, IOMMU_LUO_FLB_VERSION);
-> +
-> +	mutex_init(&obj->lock);
-> +	obj->ser = ser;
-> +
-> +	iommu_ser_set_restore(&obj->domain_set, ser->domain_block_phys);
-> +	iommu_ser_set_restore(&obj->device_set, ser->device_block_phys);
-> +	iommu_ser_set_restore(&obj->iommu_set, ser->iommu_block_phys);
-> +	argp->obj = obj;
-> +	return 0;
-> +}
-> +
-> +static struct liveupdate_flb_ops iommu_flb_ops = {
-> +	.preserve = iommu_liveupdate_flb_preserve,
-> +	.unpreserve = iommu_liveupdate_flb_unpreserve,
-> +	.retrieve = iommu_liveupdate_flb_retrieve,
-> +	.finish = iommu_liveupdate_flb_finish,
-> +};
-> +
-> +static struct liveupdate_flb iommu_flb = {
-> +	.compatible = IOMMU_LUO_FLB_COMPATIBLE,
-> +	.ops = &iommu_flb_ops,
-> +};
-> +
-> +/**
-> + * iommu_liveupdate_register_flb() - Register IOMMU Live Update FLB
-> + * @handler: Live Update file handler to associate FLB with
-> + *
-> + * Register a Live Update FLB for IOMMU state preservation with the file
-> + * handler.
-> + *
-> + * Return: 0 on success, or negative error code.
-> + */
-> +int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler)
-> +{
-> +	return liveupdate_register_flb(handler, &iommu_flb);
-> +}
-> +EXPORT_SYMBOL_GPL(iommu_liveupdate_register_flb);
-> +
-> +/**
-> + * iommu_liveupdate_unregister_flb() - Unregister IOMMU Live Update FLB
-> + * @handler: Live Update file handler to associate FLB with
-> + */
-> +void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler)
-> +{
-> +	liveupdate_unregister_flb(handler, &iommu_flb);
-> +}
-> +EXPORT_SYMBOL_GPL(iommu_liveupdate_unregister_flb);
-> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
-> new file mode 100644
-> index 000000000000..4755ab3cd67a
-> --- /dev/null
-> +++ b/include/linux/iommu-liveupdate.h
-> @@ -0,0 +1,28 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +
-> +/*
-> + * Copyright (C) 2026, Google LLC
-> + * Author: Samiullah Khawaja <skhawaja@google.com>
-> + */
-> +
-> +#ifndef _LINUX_IOMMU_LIVEUPDATE_H
-> +#define _LINUX_IOMMU_LIVEUPDATE_H
-> +
-> +#include <linux/iommu.h>
-> +#include <linux/liveupdate.h>
-> +#include <linux/kho/abi/iommu.h>
-> +
-> +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
-> +void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
-> +#else
-> +static inline int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler)
-> +{
-> +	return 0;
-> +}
-> +
-> +static inline void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler)
-> +{
-> +}
-> +#endif
-> +#endif /* _LINUX_IOMMU_LIVEUPDATE_H */
-> diff --git a/include/linux/kho/abi/iommu.h b/include/linux/kho/abi/iommu.h
-> new file mode 100644
-> index 000000000000..a36b498941b0
-> --- /dev/null
-> +++ b/include/linux/kho/abi/iommu.h
-> @@ -0,0 +1,190 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +
-> +/*
-> + * Copyright (C) 2026, Google LLC
-> + * Author: Samiullah Khawaja <skhawaja@google.com>
-> + */
-> +
-> +#ifndef _LINUX_KHO_ABI_IOMMU_H
-> +#define _LINUX_KHO_ABI_IOMMU_H
-> +
-> +#include <linux/mutex_types.h>
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index e1e11500df09..ed6b9eec2024 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -639,28 +639,45 @@ struct perf_addr_filter_range {
+ /*
+  * The normal states are:
+  *
+- *            ACTIVE    --.
+- *               ^        |
+- *               |        |
+- *       sched_{in,out}() |
+- *               |        |
+- *               v        |
+- *      ,---> INACTIVE  --+ <-.
+- *      |                 |   |
+- *      |                {dis,en}able()
+- *   sched_in()           |   |
+- *      |       OFF    <--' --+
+- *      |                     |
+- *      `--->  ERROR    ------'
++ *                 OFF <----disable()---.
++ *                  |         |         |
++ *    .----------enable()     |         |
++ *    |             |  .------'         |
++ *    |             v /                 |
++ *  ERROR           ON <----------.     |
++ *    ^             |             |     |
++ *    |         sched_in()  sched_out() |
++ *    |             |             |     |
++ *    +-(no space)--+             |     |
++ *    |             |             |     |
++ *    v             v             |     |
++ *  INACTIVE      ACTIVE          |     |
++ *    |             |             |     |
++ *    '-------------+-------------+-----'
+  *
+  * That is:
+  *
+- * sched_in:       INACTIVE          -> {ACTIVE,ERROR}
+- * sched_out:      ACTIVE            -> INACTIVE
+- * disable:        {ACTIVE,INACTIVE} -> OFF
+- * enable:         {OFF,ERROR}       -> INACTIVE
++ * sched_in:       ON                   -> {ERROR,INACTIVE,ACTIVE}
++ * sched_out:      {INACTIVE,ACTIVE}    -> ON
++ * disable:        {ON,INACTIVE,ACTIVE} -> OFF
++ * enable:         {OFF,ERROR}          -> ON
+  *
+- * Where {OFF,ERROR} are disabled states.
++ * Where {ON,INACTIVE,ACTIVE} are enabled states and {OFF,ERROR} are disabled
++ * states.
++ *
++ * ON differs from INACTIVE as enabled time only increases for INACTIVE and
++ * ACTIVE events, running time only increases for ACTIVE events. A filter,
++ * such as the task, cgroup, CPU, or PMU an event should be scheduled on, can
++ * cause an event during sched_in to remain in the ON state, while lack of
++ * counters or exclusivity constraints move pinned events to ERROR and
++ * flexible events to INACTIVE.
++ *
++ * Additional special-case transitions not shown above:
++ *
++ *  - sched_out() with pending_disable moves {INACTIVE,ACTIVE} directly to OFF;
++ *
++ *  - detaching a group sibling that requires a group leader (such as
++ *    aux_output or PERF_EV_CAP_SIBLING) disables it into ERROR.
+  *
+  * Then we have the {EXIT,REVOKED,DEAD} states which are various shades of
+  * defunct events:
+@@ -682,9 +699,10 @@ enum perf_event_state {
+ 	PERF_EVENT_STATE_REVOKED	= -4, /* pmu gone, must not touch */
+ 	PERF_EVENT_STATE_EXIT		= -3, /* task died, still inherit */
+ 	PERF_EVENT_STATE_ERROR		= -2, /* scheduling error, can enable */
+-	PERF_EVENT_STATE_OFF		= -1,
+-	PERF_EVENT_STATE_INACTIVE	=  0,
+-	PERF_EVENT_STATE_ACTIVE		=  1,
++	PERF_EVENT_STATE_OFF		= -1, /* regular disabled event */
++	PERF_EVENT_STATE_ON		=  0, /* enabled but not scheduled */
++	PERF_EVENT_STATE_INACTIVE	=  1, /* not scheduled due to lack of counters */
++	PERF_EVENT_STATE_ACTIVE		=  2, /* scheduled and counting */
+ };
+ 
+ struct file;
+@@ -969,6 +987,7 @@ struct perf_event_pmu_context {
+ 
+ 	struct list_head		pinned_active;
+ 	struct list_head		flexible_active;
++	struct list_head		flexible_inactive;
+ 
+ 	/* Used to identify the per-cpu perf_event_pmu_context */
+ 	unsigned int			embedded : 1;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 366fca000ff0..3e9d70cfa4ba 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -718,11 +718,12 @@ static inline u64 perf_event_clock(struct perf_event *event)
+  *
+  * Event groups make things a little more complicated, but not terribly so. The
+  * rules for a group are that if the group leader is OFF the entire group is
+- * OFF, irrespective of what the group member states are. This results in
+- * __perf_effective_state().
++ * OFF, irrespective of what the group member states are. Similarly, if the
++ * group leader is INACTIVE, enabled (ON) siblings are effectively INACTIVE.
++ * This results in __perf_effective_state().
+  *
+  * A further ramification is that when a group leader flips between OFF and
+- * !OFF, we need to update all group member times.
++ * !OFF, or enters/leaves INACTIVE, we need to update all group member times.
+  *
+  *
+  * NOTE: perf_event_time() is based on the (cgroup) context time, and thus we
+@@ -733,12 +734,17 @@ static inline u64 perf_event_clock(struct perf_event *event)
+ static __always_inline enum perf_event_state
+ __perf_effective_state(struct perf_event *event)
+ {
+-	struct perf_event *leader = event->group_leader;
++	enum perf_event_state leader_state = READ_ONCE(event->group_leader->state);
++	enum perf_event_state state = READ_ONCE(event->state);
+ 
+-	if (leader->state <= PERF_EVENT_STATE_OFF)
+-		return leader->state;
++	if (leader_state <= PERF_EVENT_STATE_OFF)
++		return leader_state;
+ 
+-	return event->state;
++	if (leader_state == PERF_EVENT_STATE_INACTIVE &&
++	    state == PERF_EVENT_STATE_ON)
++		return PERF_EVENT_STATE_INACTIVE;
++
++	return state;
+ }
+ 
+ static __always_inline void
+@@ -781,10 +787,12 @@ perf_event_set_state(struct perf_event *event, enum perf_event_state state)
+ 
+ 	perf_event_update_time(event);
+ 	/*
+-	 * If a group leader gets enabled/disabled all its siblings
+-	 * are affected too.
++	 * If a group leader gets enabled/disabled or enters/leaves INACTIVE,
++	 * all its siblings are affected too.
+ 	 */
+-	if ((event->state < 0) ^ (state < 0))
++	if (((event->state < 0) ^ (state < 0)) ||
++	    ((event->state == PERF_EVENT_STATE_INACTIVE) ^
++	     (state == PERF_EVENT_STATE_INACTIVE)))
+ 		perf_event_update_sibling_time(event);
+ 
+ 	WRITE_ONCE(event->state, state);
+@@ -2023,7 +2031,7 @@ list_add_event(struct perf_event *event, struct perf_event_context *ctx)
+ static inline void perf_event__state_init(struct perf_event *event)
+ {
+ 	event->state = event->attr.disabled ? PERF_EVENT_STATE_OFF :
+-					      PERF_EVENT_STATE_INACTIVE;
++					      PERF_EVENT_STATE_ON;
+ }
+ 
+ static int __perf_event_read_size(u64 read_format, int nr_siblings)
+@@ -2354,7 +2362,7 @@ static inline struct list_head *get_event_list(struct perf_event *event)
+ /* @sibling must already be unlinked from its old leader's sibling_list. */
+ static void perf_promote_sibling_to_leader(struct perf_event *sibling,
+ 					   struct perf_event_context *ctx,
+-					   int group_caps)
++					   int group_caps, bool inactive)
+ {
+ 	/*
+ 	 * Events that have PERF_EV_CAP_SIBLING require being part of
+@@ -2372,14 +2380,19 @@ static void perf_promote_sibling_to_leader(struct perf_event *sibling,
+ 	if (sibling->attach_state & PERF_ATTACH_CONTEXT) {
+ 		add_event_to_groups(sibling, ctx);
+ 
+-		if (sibling->state == PERF_EVENT_STATE_ACTIVE)
++		if (sibling->state == PERF_EVENT_STATE_ACTIVE) {
+ 			list_add_tail(&sibling->active_list, get_event_list(sibling));
++		} else if (inactive && sibling->state == PERF_EVENT_STATE_ON) {
++			perf_event_set_state(sibling, PERF_EVENT_STATE_INACTIVE);
++			list_add_tail(&sibling->active_list,
++				      &sibling->pmu_ctx->flexible_inactive);
++		}
+ 	}
+ 
+ 	perf_event__header_size(sibling);
+ }
+ 
+-static void perf_group_detach(struct perf_event *event)
++static void perf_group_detach(struct perf_event *event, bool inactive)
+ {
+ 	struct perf_event *leader = event->group_leader;
+ 	struct perf_event *sibling, *tmp;
+@@ -2404,7 +2417,7 @@ static void perf_group_detach(struct perf_event *event)
+ 		list_del_init(&event->sibling_list);
+ 		leader->nr_siblings--;
+ 		leader->group_generation++;
+-		perf_promote_sibling_to_leader(event, ctx, event->event_caps);
++		perf_promote_sibling_to_leader(event, ctx, event->event_caps, false);
+ 		goto out;
+ 	}
+ 
+@@ -2417,7 +2430,7 @@ static void perf_group_detach(struct perf_event *event)
+ 		list_del_init(&sibling->sibling_list);
+ 
+ 		/* Inherit group flags from the previous leader */
+-		perf_promote_sibling_to_leader(sibling, ctx, event->group_caps);
++		perf_promote_sibling_to_leader(sibling, ctx, event->group_caps, inactive);
+ 
+ 		WARN_ON_ONCE(sibling->ctx != event->ctx);
+ 	}
+@@ -2468,19 +2481,49 @@ static inline bool is_event_in_freq_mode(struct perf_event *event)
+ 	return event->attr.freq && event->attr.sample_freq;
+ }
+ 
++/*
++ * Because the userpage is strictly per-event (there is no concept of context,
++ * so there cannot be a context indirection), every userpage must be updated
++ * when context time starts :-(
++ *
++ * IOW, we must not miss EVENT_TIME edges.
++ */
++static inline bool event_update_userpage(struct perf_event *event)
++{
++	if (likely(!refcount_read(&event->mmap_count)))
++		return false;
++
++	perf_event_update_time(event);
++	perf_event_update_userpage(event);
++
++	return true;
++}
++
++static inline void group_update_userpage(struct perf_event *group_event)
++{
++	struct perf_event *event;
++
++	if (!event_update_userpage(group_event))
++		return;
++
++	for_each_sibling_event(event, group_event)
++		event_update_userpage(event);
++}
++
+ static void
+ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+ {
+ 	struct perf_event_pmu_context *epc = event->pmu_ctx;
+ 	struct perf_cpu_pmu_context *cpc = this_cpc(epc->pmu);
+-	enum perf_event_state state = PERF_EVENT_STATE_INACTIVE;
++	enum perf_event_state state = PERF_EVENT_STATE_ON;
++	bool active = (event->state == PERF_EVENT_STATE_ACTIVE);
+ 
+ 	// XXX cpc serialization, probably per-cpu IRQ disabled
+ 
+ 	WARN_ON_ONCE(event->ctx != ctx);
+ 	lockdep_assert_held(&ctx->lock);
+ 
+-	if (event->state != PERF_EVENT_STATE_ACTIVE)
++	if (event->state < PERF_EVENT_STATE_INACTIVE)
+ 		return;
+ 
+ 	/*
+@@ -2490,10 +2533,11 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+ 	 */
+ 	list_del_init(&event->active_list);
+ 
+-	perf_pmu_disable(event->pmu);
+-
+-	event->pmu->del(event, 0);
+-	event->oncpu = -1;
++	if (active) {
++		perf_pmu_disable(event->pmu);
++		event->pmu->del(event, 0);
++		event->oncpu = -1;
++	}
+ 
+ 	if (event->pending_disable) {
+ 		event->pending_disable = 0;
+@@ -2503,30 +2547,38 @@ event_sched_out(struct perf_event *event, struct perf_event_context *ctx)
+ 
+ 	perf_event_set_state(event, state);
+ 
+-	if (!is_software_event(event))
+-		cpc->active_oncpu--;
+-	if (is_event_in_freq_mode(event)) {
+-		ctx->nr_freq--;
+-		epc->nr_freq--;
+-	}
+-	if (event->attr.exclusive || !cpc->active_oncpu)
+-		cpc->exclusive = 0;
++	if (active) {
++		if (!is_software_event(event))
++			cpc->active_oncpu--;
++		if (is_event_in_freq_mode(event)) {
++			ctx->nr_freq--;
++			epc->nr_freq--;
++		}
++		if (event->attr.exclusive || !cpc->active_oncpu)
++			cpc->exclusive = 0;
+ 
+-	perf_pmu_enable(event->pmu);
++		perf_pmu_enable(event->pmu);
++	} else {
++		group_update_userpage(event);
++	}
+ }
+ 
+ static void
+ group_sched_out(struct perf_event *group_event, struct perf_event_context *ctx)
+ {
+ 	struct perf_event *event;
++	bool active = (group_event->state == PERF_EVENT_STATE_ACTIVE);
+ 
+-	if (group_event->state != PERF_EVENT_STATE_ACTIVE)
++	if (group_event->state < PERF_EVENT_STATE_INACTIVE)
+ 		return;
+ 
+ 	perf_assert_pmu_disabled(group_event->pmu_ctx->pmu);
+ 
+ 	event_sched_out(group_event, ctx);
+ 
++	if (!active)
++		return;
++
+ 	/*
+ 	 * Schedule out siblings (if any):
+ 	 */
+@@ -2597,6 +2649,7 @@ __perf_remove_from_context(struct perf_event *event,
+ 	struct perf_event_pmu_context *pmu_ctx = event->pmu_ctx;
+ 	enum perf_event_state state = PERF_EVENT_STATE_OFF;
+ 	unsigned long flags = (unsigned long)info;
++	bool inactive;
+ 
+ 	perf_pmu_disable(pmu_ctx->pmu);
+ 	ctx_time_update(cpuctx, ctx);
+@@ -2619,10 +2672,13 @@ __perf_remove_from_context(struct perf_event *event,
+ 	if (!(flags & DETACH_GROUP) && event == event->group_leader)
+ 		group_sched_out(event, ctx);
+ 
++	inactive = (event == event->group_leader &&
++		    event->state == PERF_EVENT_STATE_INACTIVE);
++
+ 	__event_disable(event, ctx, state);
+ 
+ 	if (flags & DETACH_GROUP)
+-		perf_group_detach(event);
++		perf_group_detach(event, inactive);
+ 	if (flags & DETACH_CHILD)
+ 		perf_child_detach(event);
+ 	list_del_event(event, ctx);
+@@ -2702,7 +2758,7 @@ static void __perf_event_disable(struct perf_event *event,
+ 				 struct perf_event_context *ctx,
+ 				 void *info)
+ {
+-	if (event->state < PERF_EVENT_STATE_INACTIVE)
++	if (event->state < PERF_EVENT_STATE_ON)
+ 		return;
+ 
+ 	perf_pmu_disable(event->pmu_ctx->pmu);
+@@ -2717,7 +2773,7 @@ static void __perf_event_disable(struct perf_event *event,
+ 
+ 	/*
+ 	 * But only mark the leader OFF; the siblings will remain
+-	 * INACTIVE.
++	 * ON.
+ 	 */
+ 	__event_disable(event, ctx, PERF_EVENT_STATE_OFF);
+ 
+@@ -2859,7 +2915,11 @@ event_sched_in(struct perf_event *event, struct perf_event_context *ctx)
+ 	perf_log_itrace_start(event);
+ 
+ 	if (event->pmu->add(event, PERF_EF_START)) {
+-		perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++		/*
++		 * Undo the speculative ACTIVE transition; siblings remain ON
++		 * and merge_sched_in() moves the leader to ERROR or INACTIVE.
++		 */
++		perf_event_set_state(event, PERF_EVENT_STATE_ON);
+ 		event->oncpu = -1;
+ 		ret = -EAGAIN;
+ 		goto out;
+@@ -2886,7 +2946,7 @@ group_sched_in(struct perf_event *group_event, struct perf_event_context *ctx)
+ 	struct perf_event *event, *partial_group = NULL;
+ 	struct pmu *pmu = group_event->pmu_ctx->pmu;
+ 
+-	if (group_event->state == PERF_EVENT_STATE_OFF)
++	if (group_event->state <= PERF_EVENT_STATE_OFF)
+ 		return 0;
+ 
+ 	pmu->start_txn(pmu, PERF_PMU_TXN_ADD);
+@@ -3261,13 +3321,13 @@ static void __perf_event_enable(struct perf_event *event,
+ 	struct perf_event *leader = event->group_leader;
+ 	struct perf_event_context *task_ctx;
+ 
+-	if (event->state >= PERF_EVENT_STATE_INACTIVE ||
++	if (event->state >= PERF_EVENT_STATE_ON ||
+ 	    event->state <= PERF_EVENT_STATE_ERROR)
+ 		return;
+ 
+ 	ctx_time_freeze(cpuctx, ctx);
+ 
+-	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++	perf_event_set_state(event, PERF_EVENT_STATE_ON);
+ 	perf_cgroup_event_enable(event, ctx);
+ 
+ 	if (!ctx->is_active)
+@@ -3304,7 +3364,7 @@ static void _perf_event_enable(struct perf_event *event)
+ 	struct perf_event_context *ctx = event->ctx;
+ 
+ 	raw_spin_lock_irq(&ctx->lock);
+-	if (event->state >= PERF_EVENT_STATE_INACTIVE ||
++	if (event->state >= PERF_EVENT_STATE_ON ||
+ 	    event->state <  PERF_EVENT_STATE_ERROR) {
+ out:
+ 		raw_spin_unlock_irq(&ctx->lock);
+@@ -3578,6 +3638,10 @@ static void __pmu_ctx_sched_out(struct perf_event_pmu_context *pmu_ctx,
+ 					 &pmu_ctx->flexible_active,
+ 					 active_list)
+ 			group_sched_out(event, ctx);
++		list_for_each_entry_safe(event, tmp,
++					 &pmu_ctx->flexible_inactive,
++					 active_list)
++			group_sched_out(event, ctx);
+ 		/*
+ 		 * Since we cleared EVENT_FLEXIBLE, also clear
+ 		 * rotate_necessary, is will be reset by
+@@ -4100,35 +4164,6 @@ static noinline int visit_groups_merge(struct perf_event_context *ctx,
+ 	return 0;
+ }
+ 
+-/*
+- * Because the userpage is strictly per-event (there is no concept of context,
+- * so there cannot be a context indirection), every userpage must be updated
+- * when context time starts :-(
+- *
+- * IOW, we must not miss EVENT_TIME edges.
+- */
+-static inline bool event_update_userpage(struct perf_event *event)
+-{
+-	if (likely(!refcount_read(&event->mmap_count)))
+-		return false;
+-
+-	perf_event_update_time(event);
+-	perf_event_update_userpage(event);
+-
+-	return true;
+-}
+-
+-static inline void group_update_userpage(struct perf_event *group_event)
+-{
+-	struct perf_event *event;
+-
+-	if (!event_update_userpage(group_event))
+-		return;
+-
+-	for_each_sibling_event(event, group_event)
+-		event_update_userpage(event);
+-}
+-
+ struct merge_sched_data {
+ 	int can_add_hw;
+ 	enum event_type_t event_type;
+@@ -4154,29 +4189,38 @@ static int merge_sched_in(struct perf_event *event, void *data)
+ 	    !(msd->event_type & EVENT_GUEST))
+ 		return 0;
+ 
+-	if (group_can_go_on(event, msd->can_add_hw)) {
+-		if (!group_sched_in(event, ctx))
+-			list_add_tail(&event->active_list, get_event_list(event));
++	if (group_can_go_on(event, msd->can_add_hw) &&
++	    !group_sched_in(event, ctx)) {
++		list_add_tail(&event->active_list, get_event_list(event));
++		return 0;
+ 	}
+ 
+-	if (event->state == PERF_EVENT_STATE_INACTIVE) {
+-		msd->can_add_hw = 0;
+-		if (event->attr.pinned) {
+-			perf_cgroup_event_disable(event, ctx);
+-			perf_event_set_state(event, PERF_EVENT_STATE_ERROR);
++	/*
++	 * Partial group rollback in group_sched_in() may have consumed
++	 * pending_disable and moved the event to OFF.
++	 */
++	if (event->state <= PERF_EVENT_STATE_OFF)
++		return 0;
+ 
+-			if (*perf_event_fasync(event))
+-				event->pending_kill = POLL_ERR;
++	msd->can_add_hw = 0;
++	if (event->attr.pinned) {
++		perf_cgroup_event_disable(event, ctx);
++		perf_event_set_state(event, PERF_EVENT_STATE_ERROR);
+ 
+-			event->pending_wakeup = 1;
+-			irq_work_queue(&event->pending_irq);
+-		} else {
+-			struct perf_cpu_pmu_context *cpc = this_cpc(event->pmu_ctx->pmu);
++		if (*perf_event_fasync(event))
++			event->pending_kill = POLL_ERR;
+ 
+-			event->pmu_ctx->rotate_necessary = 1;
+-			perf_mux_hrtimer_restart(cpc);
+-			group_update_userpage(event);
+-		}
++		event->pending_wakeup = 1;
++		irq_work_queue(&event->pending_irq);
++	} else {
++		struct perf_cpu_pmu_context *cpc = this_cpc(event->pmu_ctx->pmu);
++
++		perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++		list_add_tail(&event->active_list,
++			      &event->pmu_ctx->flexible_inactive);
++		event->pmu_ctx->rotate_necessary = 1;
++		perf_mux_hrtimer_restart(cpc);
++		group_update_userpage(event);
+ 	}
+ 
+ 	return 0;
+@@ -4702,10 +4746,10 @@ static int event_enable_on_exec(struct perf_event *event,
+ 		return 0;
+ 
+ 	event->attr.enable_on_exec = 0;
+-	if (event->state >= PERF_EVENT_STATE_INACTIVE)
++	if (event->state >= PERF_EVENT_STATE_ON)
+ 		return 0;
+ 
+-	perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);
++	perf_event_set_state(event, PERF_EVENT_STATE_ON);
+ 
+ 	return 1;
+ }
+@@ -5032,13 +5076,13 @@ static int perf_event_read(struct perf_event *event, bool group)
+ 		preempt_enable();
+ 		ret = data.ret;
+ 
+-	} else if (state == PERF_EVENT_STATE_INACTIVE) {
++	} else if (state >= PERF_EVENT_STATE_ON) {
+ 		struct perf_event_context *ctx = event->ctx;
+ 		unsigned long flags;
+ 
+ 		raw_spin_lock_irqsave(&ctx->lock, flags);
+-		state = event->state;
+-		if (state != PERF_EVENT_STATE_INACTIVE) {
++		if (event->state != state) {
++			state = event->state;
+ 			raw_spin_unlock_irqrestore(&ctx->lock, flags);
+ 			goto again;
+ 		}
+@@ -5079,6 +5123,7 @@ __perf_init_event_pmu_context(struct perf_event_pmu_context *epc, struct pmu *pm
+ 	INIT_LIST_HEAD(&epc->pmu_ctx_entry);
+ 	INIT_LIST_HEAD(&epc->pinned_active);
+ 	INIT_LIST_HEAD(&epc->flexible_active);
++	INIT_LIST_HEAD(&epc->flexible_inactive);
+ 	atomic_set(&epc->refcount, 1);
+ }
+ 
+@@ -5314,6 +5359,7 @@ static void put_pmu_ctx(struct perf_event_pmu_context *epc)
+ 
+ 	WARN_ON_ONCE(!list_empty(&epc->pinned_active));
+ 	WARN_ON_ONCE(!list_empty(&epc->flexible_active));
++	WARN_ON_ONCE(!list_empty(&epc->flexible_inactive));
+ 
+ 	raw_spin_unlock_irqrestore(&ctx->lock, flags);
+ 
+@@ -9155,7 +9201,7 @@ perf_iterate_ctx(struct perf_event_context *ctx,
+ 
+ 	list_for_each_entry_rcu(event, &ctx->event_list, event_entry) {
+ 		if (!all) {
+-			if (event->state < PERF_EVENT_STATE_INACTIVE)
++			if (event->state < PERF_EVENT_STATE_ON)
+ 				continue;
+ 			if (!event_filter_match(event))
+ 				continue;
+@@ -9179,7 +9225,7 @@ static void perf_iterate_sb_cpu(perf_iterate_f output, void *data)
+ 		if (!smp_load_acquire(&event->ctx))
+ 			continue;
+ 
+-		if (event->state < PERF_EVENT_STATE_INACTIVE)
++		if (event->state < PERF_EVENT_STATE_ON)
+ 			continue;
+ 		if (!event_filter_match(event))
+ 			continue;
+@@ -13554,7 +13600,7 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
+ 	event->ns		= get_pid_ns(task_active_pid_ns(current));
+ 	event->id		= atomic64_inc_return(&perf_event_id);
+ 
+-	event->state		= PERF_EVENT_STATE_INACTIVE;
++	event->state		= PERF_EVENT_STATE_ON;
+ 
+ 	if (parent_event)
+ 		event->event_caps = parent_event->event_caps;
+@@ -14600,7 +14646,7 @@ static void __perf_pmu_install_event(struct pmu *pmu,
+ 	event->pmu_ctx = epc;
+ 
+ 	if (event->state >= PERF_EVENT_STATE_OFF)
+-		event->state = PERF_EVENT_STATE_INACTIVE;
++		event->state = PERF_EVENT_STATE_ON;
+ 	perf_install_in_context(ctx, event, cpu);
+ 
+ 	/*
+@@ -15038,8 +15084,8 @@ inherit_event(struct perf_event *parent_event,
+ 	 * not its attr.disabled bit.  We hold the parent's mutex,
+ 	 * so we won't race with perf_event_{en, dis}able_family.
+ 	 */
+-	if (parent_state >= PERF_EVENT_STATE_INACTIVE)
+-		child_event->state = PERF_EVENT_STATE_INACTIVE;
++	if (parent_state >= PERF_EVENT_STATE_ON)
++		child_event->state = PERF_EVENT_STATE_ON;
+ 	else
+ 		child_event->state = PERF_EVENT_STATE_OFF;
+ 
+-- 
+2.56.1.839.g22a8290db9-goog
 
-Nit: This seems to be unused now? Can we remove this?
-
-> +#include <linux/bits.h>
-> +#include <linux/compiler.h>
-> +#include <linux/kho/abi/block.h>
-> +#include <linux/types.h>
-> +
-> +/**
-> + * DOC: IOMMU File-Lifecycle Bound (FLB) Live Update ABI
-> + *
-> + * This header defines the ABI for preserving IOMMU state across kexec using
-> + * Live Update File-Lifecycle Bound (FLB) data.
-> + *
-> + * This interface is a contract. Any modification to any of the serialization
-> + * structs defined here constitutes a breaking change. Such changes require
-> + * incrementing the version number in IOMMU_LUO_FLB_VERSION.
-> + *
-> + * Memory Layout of Serialization Structures:
-> + * ==========================================
-> + *
-> + * Each serialized type (IOMMU, Domain, Device) is stored in a set of KHO
-> + * serialization blocks (see include/linux/kho/abi/block.h). Each block starts
-> + * with a struct kho_block_header_ser, followed by the serialized objects of
-> + * the respective type. Blocks are linked through the next field of the header.
-> + *
-
-These two paragraphs seem to contradict each other. If every change to
-the structs bumps IOMMU_LUO_FLB_VERSION, and retrieve panics on a
-version mismatch, then two kernels that successfully hand over state
-always have identical layouts. The object size can then never change,
-and hdr.size (and hdr.features) carry no information.
-
-If instead size/features are meant to allow compatible changes (e.g.
-appending a field) without a version bump, the restore side needs to
-handle that: require entry_size >= sizeof() of the struct being read
-(see iommu_ser_set_restore() above) and reject unknown feature bits
-(see below).
-
-Let's clarify the policy and update the doc accordingly?
-
-> + * Top Level (struct iommu_flb_ser):
-> + * +---------------------------+
-> + * | - iommu_block_phys        |
-> + * | - domain_block_phys       |
-> + * | - device_block_phys       |
-> + * +---------------------------+
-> + *
-> + * For example see below the representation of the domain blocks.
-> + *
-> + * +---------------------------+   +---------------------------+
-> + * | kho_block_header_ser      |-->| kho_block_header_ser      |--> NULL
-> + * | - next                    |   | - next                    |
-> + * | - count                   |   | - count                   |
-> + * |                           |   |                           |
-> + * | [ iommu_domain_ser ]      |   | [ iommu_domain_ser ]      |
-> + * | [ iommu_domain_ser ]      |   | [ iommu_domain_ser ]      |
-> + * | ...                       |   | ...                       |
-> + * +---------------------------+   +---------------------------+
-> + *
-> + * Each object in a block starts with a common header (iommu_hdr_ser). The
-> + * size in the header is the size of each object in the block, so the next
-> + * kernel can read the objects even if their size has changed.
-> + * For example, the layout of struct iommu_domain_ser is:
-> + *
-> + *   +-----------------------------+
-> + *   | iommu_domain_ser            |
-> + *   | +-------------------------+ |
-> + *   | | hdr (iommu_hdr_ser)     | |
-> + *   | | - ref_count             | |
-> + *   | | - deleted / incoming    | |
-> + *   | +-------------------------+ |
-> + *   | - top_table_phys          | |
-> + *   | - top_level               | |
-> + *   | - restored_domain         | |
-> + *   +-----------------------------+
-> + *
-
-This diagram seems to be out of date now, for e.g. hdr_ser now has
-ref_count, flags, size, features AND iommu_domain_ser also has
-max_vasz_lg2 and sign_extend which are missing from the diagram.
-
-> + * This pattern applies identically to iommu_device_ser and iommu_hw_ser.
-> + */
-> +
-> +#define IOMMU_LUO_FLB_COMPATIBLE "iommu-liveupdate"
-> +#define IOMMU_LUO_FLB_VERSION 1
-> +
-> +/**
-> + * enum iommu_type_ser - Type of the IOMMU being preserved
-> + * @IOMMU_SER_TYPE_INVALID: Invalid type of IOMMU
-> + *
-> + * IOMMU type is stored in the IOMMU HW state to differentiate between various
-> + * IOMMU HWs.
-> + */
-> +enum iommu_type_ser {
-> +	IOMMU_SER_TYPE_INVALID,
-> +};
-> +
-> +#define IOMMU_SER_FLAG_DELETED	BIT(0)
-> +#define IOMMU_SER_FLAG_INCOMING	BIT(1)
-> +
-> +/**
-> + * struct iommu_hdr_ser - Common header for all serialized IOMMU objects
-> + * @ref_count: Reference count for the object
-> + * @flags: Bitmask of IOMMU_SER_FLAG_* flags indicating object state
-> + * @size: Size of the serialized object
-> + * @features: Bitmask of object specific features used by the preserved state
-> + */
-> +struct iommu_hdr_ser {
-> +	u32 ref_count;
-> +	u32 flags;
-> +	u32 size;
-> +	u32 features;
-> +} __packed;
-> +
-
-
-I'm wondering if we should reject unknown feature bits on restore?
-
-IIUC, features (along with size and reserved) was added in v6 to manage
-compatibility, but it's always written as 0 and never checked on
-restore (same for the driver specific features fields later in the
-series). If a feature bit can be added later without bumping
-IOMMU_LUO_FLB_VERSION, a kernel that doesn't know about it (e.g. after
-a rollback to this kernel) would silently restore the state without
-it, unless it rejects unknown bits from the start.
-
-Also, this looks like a per-object version of the generic KHO feature
-header being worked on in [1] (struct kho_ser_hdr, which rejects
-unknown required features), and also records the entry size in the
-KHO block header. Would it make sense to move to that once it lands,
-rather than carrying a separate size/features scheme in the IOMMU ABI?
-
-Alternatively, we could cross that bridge when we get to it..
-
-> +/**
-> + * struct iommu_domain_ser - Serialized state of an IOMMU domain
-> + * @hdr: Common object header
-> + * @top_table_phys: Physical address of the top-level page table
-> + * @top_level: Level of the top-level page table
-> + * @max_vasz_lg2: Maximum number of bits the VA can contain
-> + * @sign_extend: FEAT_SIGN_EXTEND is enabled for this domain
-> + * @padding: Padding
-> + * @restored_domain: Pointer to the restored domain (valid only after restore)
-> + */
-> +struct iommu_domain_ser {
-> +	struct iommu_hdr_ser hdr;
-> +	u64 top_table_phys;
-> +	u64 top_level;
-> +	u32 max_vasz_lg2;
-> +	u8 sign_extend;
-> +	u8 padding[3];
-> +	struct iommu_domain *restored_domain;
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_attachment_ser - Serialized attachment between device and domain.
-> + * @attachment_id: ID of the attachment between device and domain.
-> + * @domain_phys: Physical address of the domain
-> + * @pasid: PASID of the attachment
-> + * @padding: Padding
-> + */
-> +struct iommu_attachment_ser {
-> +	u64 attachment_id;
-> +	u64 domain_phys;
-> +	u32 pasid;
-> +	u32 padding;
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_device_ser - Serialized state of a device
-> + * @hdr: Common object header
-> + * @devid: Device ID
-> + * @pci_domain_nr: PCI domain number
-> + * @dma_owner_token: Token to identify the DMA owner of this device
-> + * @iommu_phys: Physical address of the serialized IOMMU the device is behind
-> + * @attachment: Attachment of the device to its domain
-> + * @reserved: Reserved for future common fields.
-> + */
-> +struct iommu_device_ser {
-> +	struct iommu_hdr_ser hdr;
-> +	u32 devid;
-> +	u32 pci_domain_nr;
-> +	u64 dma_owner_token;
-> +	u64 iommu_phys;
-> +	struct iommu_attachment_ser attachment;
-> +	u64 reserved[2];
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_hw_ser - Serialized state of an IOMMU instance
-> + * @hdr: Common object header
-> + * @token: Unique token to identify the IOMMU instance
-> + * @type: IOMMU type serialized state belongs to
-> + * @reserved: Reserved for future common fields.
-> + */
-> +struct iommu_hw_ser {
-> +	struct iommu_hdr_ser hdr;
-> +	u64 token;
-> +	u64 type;
-> +	u64 reserved[2];
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_flb_ser - Top-level serialization structure
-> + * @version: Version of the serialized data, IOMMU_LUO_FLB_VERSION
-> + * @iommu_block_phys: Physical address of the first KHO block of IOMMU HWs, or
-> + *                    0 if none
-> + * @domain_block_phys: Physical address of the first KHO block of domains, or
-> + *                     0 if none
-> + * @device_block_phys: Physical address of the first KHO block of devices, or 0
-> + *                     if none
-> + */
-> +struct iommu_flb_ser {
-> +	u64 version;
-> +	u64 iommu_block_phys;
-> +	u64 domain_block_phys;
-> +	u64 device_block_phys;
-> +} __packed;
-> +
-> +#endif /* _LINUX_KHO_ABI_IOMMU_H */
-> -- 
-
-Apart from those nits:
-
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
-
-Thanks,
-Praan
-
-[1] https://lore.kernel.org/all/20261110050202.529473-1-tarunsahu@google.com/
