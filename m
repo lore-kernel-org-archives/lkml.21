@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004573;
-	b=V9hWdBGtn+HKzC9mkK5Yj5XEB6QjbQv0Sd9YtB2d9uaduZVRnDkDOrvimRaQdAfVpK8Q
-	 xVlGVzmiZ6hPznBxFCE0SYt57rBfYXAhjiEwKLfFB6viRQXQLQTir5l4wsPqGzGjnHXQR
-	 J4BGHIhzgP3DEH8FRFfLEMb5YZKiIdsBxbCoq+woqN99ySve5IJJcjNbQZEM1wjACJHIS
-	 incMCmZMb20y46rGjXmwIL1+dFB7WlKIZ6V9hFBG8pWozDgfLkeeYnURlG71LNPkn2dTh
-	 QeKfwi6yK4PbuW6bqyXaXEa2eS92Nse7HoNTsVmUAUKJ+U3lXZF2f9Ip9Rc/6sRbKAA==
+	t=1796004579;
+	b=EAyk8rJJORR0ighzRO8paHXfDdMZ2w50mFefYAaX18AjlNNZGeRPoxAypQh0HaG9MOIa
+	 ZxJKFJ9TzJ+ZX3r59lcwKDlaB6WC5bfOzA1mXamhpRdH/d86OWfNPV3f+KuHzaqnmyzLa
+	 g2hH9v/2CC1HpgUOnEIEIBnFF/s0wbo+2NoVun7nEnp0a6y3299phhB+rpG917RLScrju
+	 FjP4Ckr/tGrAbgavfaVuYj1PPvJahYFUl93xe6Js7X8VnrPSo4Za0rolPWY0R1TqALDop
+	 yawm2X3ISSekHV8DeltQb4Ta1tIqmWSzS+EeR6xOrgdDo5QucyiTH+VXXfAs+h8/ZSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tWoZRflpl9lCtpUtyGiviF9nYfuPgBZhpG+TqAT3dMo=;
-	b=4ziEfnCqPAyDqYqU3mAWKEdrhkYGcyTWUCkLV0eiBnTsLdoh/mI+XAKcnXiXtUOMgNb+
-	 at9DHt1nSLtky+Ssblcv991abmNpBYjVDSB0PSWWC758/s0/+EbnJl5DtPNJODvhqxm8T
-	 hsGYrhJ9HFoSqlPl4LFP/U/GIjyLFMcVoH+gKwaTNmdMQk59ewZfruNjm0q81Ck3vhEKM
-	 tJVmQvNTooSg4aWS7UvPoU0+HwyK44U3KejhAXGFhdCx5PSIHUdHBkDy1JlrQ3CHbI9sj
-	 qSRiNgK1+QC7gt6JrUQ/7Mht+v5J+/lS1+AJs7XhEo4NXzOSBinYa+yIdSICWn0hT2w==
+	bh=0/mOQyXafZKjb2zImPTBytiZ/1Wl/V1Jud7ooGqE0rQ=;
+	b=Cen8RaJ/5kE+lCEfoSFlUkrFMzQ5wZQq4FGuUsUDN/5DcLhZgqpKHkU43CxX9o2qpDL3
+	 DNzaEEm4Te+nKuvopFwv+0rYMgPaJ197lmhDrybYEGVnQ1e7wa4e0vo4IRIwqOjs8nHMD
+	 1wpeqgBDoux6qkHRDJHWAMvJQ9zNt6nHhdEr6zHjXvDmbiIs3n5ydwxe4+cXjW7xxJLhN
+	 lz0VGGyqJqHUq+4rwrXl+hrbwZblK+Nxkh5XbhwdyDt1BPbvXOasi0i8bZntTbvEOKPdv
+	 4F02RbkgVeJoPCuVRsYdiQXryevlgocrCyZgvRzPalcO5I61iP83/0e78iyJEEIb+nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=yWL6Q19v;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Dljx8XhF;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B72606A32D;
-	Mon, 30 Nov 2026 02:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B72606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9B6606A31C;
+	Mon, 30 Nov 2026 02:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9B6606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=yWL6Q19v
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Dljx8XhF
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 9033244BB3;
-	Mon, 30 Nov 2026 13:09:24 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 330A845867;
+	Mon, 30 Nov 2026 13:09:31 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004564;
+	t=1796004571;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tWoZRflpl9lCtpUtyGiviF9nYfuPgBZhpG+TqAT3dMo=;
-	b=yWL6Q19vKcvoHsMvfA0+Ocaal1jvpoPUadvWK22Ph5EBtB9KBKozPvRXwhbY/sQnAU8t13
-	ATOmijIY0W4DJcU8l/zN5AZwRslttzs8ROvCefp9rVPl6mJsl4ejwvwSsTKfNfiySjaMJL
-	eCAlspSMEaGDoU2yFZcuBIDXz1Bc0r71M7xXKSDUSSV+LL+I9ua2Gr7w4bkUwSdEQHAUZ3
-	n2qGUxVARpZF1d0hRhnifR+sqgsoHMWEQ7M0qJ1Fu84VYAtF7p3UkNCkRV0herdjRXfliM
-	zo+JmdhdnlHA0wibEQDdV9Er4mff26c7KcKl8PjC6JkQcQFpgC5kSIzHZ0IgWw==
-X-GPT-Reason: legitimate; the email is a technical patch submission
-	(RFC PATCH) consistent with the personal mailbox of alastair@d-silva.org,
-	the sender From domain matches the recipient's organization (d-silva.org),
-	and the content is a specific technical instruction regarding
-	a "Cubie A7A" hardware configuration with no marketing, phishing,
-	or scam indicators.
+	bh=0/mOQyXafZKjb2zImPTBytiZ/1Wl/V1Jud7ooGqE0rQ=;
+	b=Dljx8XhFPCx/R4dWhIpVec+F1ay4xp+Gws7v7/7yRKu7CXuqZ2TJF8PiekyzbgiV0VnRVc
+	wfkOEp05prLt8jTSmQ+6ANdGktk+/y5PojBE+NqR3Al3u+Hd/xo8kPdPFQ96Lvj0+H+/ka
+	4rctyk6D3psdAtx6atJoI0fy4otAQ6obgAm+I71xdeDd0DikDfu7EiLlbPjJYrw9TQ0uq4
+	iE9ClAz+heQEhpctZdVD4qvFYrwe6xuNviA+Wignn7mlSeEghWyDfxhokP9kYtdTDdl3Mh
+	TI3IvP2dIY1k4iKyCCur25cF83VzajEaaXkTS4noGuaIZ2NWU2Piv86vw8DoTg==
+X-GPT-Reason: legitimate_personal_business; the email content is
+	a technical "RFC PATCH" for a Linux kernel/device tree (arm64:
+	dts), which is highly specific and matches the sender's identity;
+	the sender (alastair@d-silva.org) perfectly aligns with the recipient's
+	domain (alastair@d-silva.org); there are no marketing elements,
+	phishing links, or scare tactics present, and the subject line clearly
+	describes the technical contribution.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -79,9 +80,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [RFC PATCH 12/13] arm64: dts: allwinner: cubie-a7a: Enable HDMI output
-Date: Mon, 30 Nov 2026 13:07:57 +1100
-Message-ID: <20261130020758.3593663-13-alastair@d-silva.org>
+Subject: [RFC PATCH 13/13] arm64: dts: allwinner: cubie-a7z: Enable HDMI output
+Date: Mon, 30 Nov 2026 13:07:58 +1100
+Message-ID: <20261130020758.3593663-14-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
 References: <20261130020758.3593663-1-alastair@d-silva.org>
@@ -96,25 +97,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the DW-HDMI controller on the Radxa Cubie A7A. Add the HDMI Type-A
-connector node and connect reg_cldo2 as the HDMI 1.8V supply.
+Enable the DW-HDMI controller on the Radxa Cubie A7Z. Add the Micro-HDMI
+Type-D connector node and connect reg_cldo2 as the HDMI 1.8V supply.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 26 +++++++++++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 26 +++++++++++++++++++
  1 file changed, 26 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index 9017cadf6c6a..eff71aa824be 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -22,6 +22,17 @@ chosen {
- 		stdout-path = "serial0:115200n8";
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 049e6b67c23a..1ba0542ba347 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -25,6 +25,17 @@ osc32k: clock-osc32k {
+ 		clock-frequency = <32768>;
  	};
  
 +	hdmi-connector {
 +		compatible = "hdmi-connector";
-+		type = "a";
++		type = "d";
 +
 +		port {
 +			hdmi_con_in: endpoint {
@@ -126,7 +127,7 @@ index 9017cadf6c6a..eff71aa824be 100644
  	leds {
  		compatible = "gpio-leds";
  
-@@ -103,6 +114,21 @@ &cpu7 {
+@@ -102,6 +113,21 @@ &cpu7 {
  	cpu-supply = <&reg_dcdc3>;
  };
  
@@ -145,9 +146,9 @@ index 9017cadf6c6a..eff71aa824be 100644
 +	};
 +};
 +
- &i2c0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&i2c0_pg_pins>;
+ &hosc {
+ 	clock-frequency = <26000000>;
+ };
 -- 
 2.53.0
 
