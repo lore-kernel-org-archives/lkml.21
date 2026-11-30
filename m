@@ -1,83 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076154;
-	b=1VRzIM868WaKmxbaTFgsl4ImEyAiSjk5f6H9ffaaWxQSemU0UKYbcYc4kkFfEbGT2Djt
-	 EwsvaXh0Es9igM1vR2FixeUkLr3mG5e4tpQIGXyMqqrdShWi6lvMsxTOyZNn3PCNkyQzS
-	 uW2hQzQ59YkxGbuL2WF8CTs9SY1afNuIhGqeZLRm4tB36CRJl6Hmk2xbwHnx8tQhaNO65
-	 neTuAyi0t2JZk1NLXOZs/sXi8dBgkEQWLwOoQGNmfQZKAnqVpQ4AxzRq8V+c0QKrmZWog
-	 8k4dY88319j+GCSK/7gYa4ooaIM9Hn0axlKuXJnk9rfpNbOwF3nsbw1CjWeVh0aPfvw==
+	t=1796076200;
+	b=vmWm6DRxKRdmBev52Ij7IwFTi4TpOw/WlskRqJQZL6wqV+87xU/bZ8n6QH9Q+hgro0KY
+	 3byUvysuY6Uas1gtKoHZ8tXGNejZ8ItOLFCcZxIZqGxu8w9hDSf0K/IZpyuUKyKgRFgP2
+	 EV6b6wyLah6yg9iIjTozJuoJXR5/XOAA1vUaDKLQU555uh5YiaurEzz8l79nDo91q+vDU
+	 Ybzw6KRDBPSKFF+1VgWWzUt9WM5PTGV7sYQc/MPPYDYxAjrEE4lkdBiEw9SJsT5wmCFVL
+	 tXS/b7jwNga7FnbcKCNDG46tUuvGesAbSFky051xJCx1ATZmWrdhoQ8/JFYt+pQOY7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076200;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-	b=T/iQs7vgVBBeez9mnf5d0Ek6VrxSmpLpsTCcQeh4ZbY52gXl2KxXryWNZy+8GT0OHlMc
-	 fUBrg6gXUluaF66e2DFtRAjEc56kSz8BIvHdaENljH38H7Rye6KgWY2zgzAymFWPuXoAV
-	 j2+SOmbaNa3GJ24OeURO8sqVJDnZrn5nWUfe5YCdG6kvjYL2HgqAmZu7W6yeD0J0HFC9V
-	 3kiQ695kLNE3igyED/JWbw4eqeagHRx6Nj2QtJs1jfFWAhFl7Q/vsfGbcAi8TenIGa7Xs
-	 99te3G+jmV7LSMu0NAQHtOdRMh1d7UluJxef5oKHy+FxrVHTBjujKSgHs8OeTaCaubQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=v5FXVpJqXfI5a6DlowpSgsLYkK96wGTwLURZc5jr1hA=;
+	b=Pz4PezOOW+1Ug4bzHKEk/Yz8chrAWq2Ty2Qw9qj0k5kykCjyGRQK1sKsBv+Nd28sYqDf
+	 IpNxZMVE1sb4+QDXhbDDUB8eE8TwsEOeKSByWQDvtni4rcUkCr/q7PBgEz/+25NPMKqbP
+	 /rnjq0mmXpeQzevvS3lgKEpLbjqSce88lCA7G8Mdq5NoRi5cVnPXdC8/IyK4FU+ltxt7l
+	 PdgXTUg3m4TOR32s6jbnWuf99fxahOM6pb+QDuEMHYTE8AGj05TpV9KjKfpXlwRdcKaU1
+	 SnmgTY6kqqXKlc8Tkkz9hGeBn9gSyXM/LVS0So6d0K6KhRqOfz19oZ7rdQG/XjlR1Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WxYV+r5A;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=fNid3cDY;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17727606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17727606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747EB606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:03:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 747EB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WxYV+r5A
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6476618f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:02:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=fNid3cDY
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so14973801eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:03:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796076152; x=1796680952; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-        b=WxYV+r5Akh1UgFcPEPH3AJe87Kk5EBKZZf0mZrZ54AxDyIAThcHOBGrRgI0DKPZFio
-         yLJ+pjt1VO36RsUInUXZqMa8CYlpYAqiSyJMWq3osb3VnCja1psi46QpfWVv1uB9tA3y
-         ZCb9HABhSY8cVbz/WZKMbk/H9OYjL/gMI8Dy0goV4yuGENep+Bnmr5TFDIssoFPWhKPn
-         b5HBuSqfNnRArg7DCV0CREtZtV8GXsA7726vPJujxyreGWpkoeZNItUgAToojkc6YI8y
-         HFZ6L7za97t8bozwQE/rxeCrYZBQRn1BJQS6jrA88Fw1Pck/StGHhWyiASKZ2hr7fBm/
-         TzEQ==
+        d=asu.edu; s=google; t=1796076198; x=1796680998; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v5FXVpJqXfI5a6DlowpSgsLYkK96wGTwLURZc5jr1hA=;
+        b=fNid3cDYKvLjRNlssKuLj/6dUenYFl6XLp/PCbi80yER8egDniBCPLt4r+rXAZhbwC
+         TGA7ntZf0LNUNXL8C+3nb+yt7QF3YqsSs+kSEGX6alkkRyzJKTLa1MzMmoWB0kjSjYDF
+         WcJeYiz4UVVdhKypA0r8xV8qnbvHSMqPdXnW7EIB7mgaALC46fy6d2n+DOCoopgbLsxb
+         7egL8R2Ene0tU3QBlRSu0s9JCNP/5UogKd2cGPPD2vgxf8h/oCrimXn8dWLQ2x/oD4XZ
+         rzL3tsFjhI+xM9ExzkwWQ0Nu0GoVLV41SNCXtKEzUvWGcAd27kO15wgx/1baaCh2s6lt
+         7ziw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076152; x=1796680952;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OXE3rkBbIvHLnxJ+C8YCSIDbP4pCkS2siPdUTpu3Nnw=;
-        b=VE+NUFxT/MDzDyC3Puw82nMvKq/pOgqECNqZJeCp3glgIexArprpq+JuS07UNqLtIe
-         K4IXzrcCZOdFXmwjvXsWf2j4TbDypE50LOpmVrLF7kLS3JvepAsa3CEvo4b105D4q/cZ
-         dBBpsxiDSXggC/mj8H9BpXFIafe+A40ApiRqZOQRPFdn9rmtsWCKRe9G2Aw4qSbdL19J
-         KPffa3NU5b04XQn/N2UYy5JBoR9eVNDPWSLs/y0HGAeDy4V3s/IfgiisZ5hllPpy9cGJ
-         TKP9GnzllrnrypVFHH66Q78dyidXyJ7+w8ViekLIrQQqmVrq00pheiM/iSEPH/HMdvAr
-         CP7w==
-X-Forwarded-Encrypted: i=1; AL+hErE813lDwHqG67sIAQCtSo9KRP7uUPzmEvyGuT2U5IKir+Le0AETWNTq6GE5VRlxJxVcfOl8YbnJylbPdME=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ix09UVdt28yLHe4kQYGTXeRvVVIhbAkw/sIg4kSN+TQMbjCsy
-	hToD4Su3iI+yMuatMqyqYGm5Vmc+QnGPDpPUHLzhswtCOaebq3Ji89Uj
-X-Gm-Gg: AZFdTZebmVvM0AJn0B85B3eQhzswlbAoVILs7r1ZRTzWAWYL3WdiTA7Eq3nnJOiALLM
-	74/Up8bxyjE1hqrdyqGGFlv4LtQZYlkw/bH1tYsPot7PcQbphuFMhgN1iFhGqXuG6BetWl5wO/1
-	zOPQ45I5bbE4fJ5BADaCXIvmKci0KdKdhBTyW+6OxiAfg7HF+LTa0VS8wsbCh2GO61fWInQ1b6B
-	/MiuMXZcROZ6+W98ys4pwlSdAVPSc52anGDGMlDrIaH8r2g7Ks/RGQi+llwuq7Zf2rB5UdhZxuZ
-	Xdv4JYmgpJbhQZ9UolyY5qBHzozbdEXnygJ9CJcBrp0cImlvgfkaqQhJEDDO7iCkTo7BcpwCiKu
-	lhP5uD8JUyKRYTQw6Dl9IMbwKWyfy/AI4VWlgAsTPz16R/C24i+XDgLoqKqISyclWS9AErDCB85
-	+tpWEKzA0F5RpSmfXF5R/nYFsW7p5SUnBiCAjFUsPWaV7rILPKgyhbdqFKOCuo9luIhOJAQSW1G
-	OEs2xYSXfk1eYufPTUsA4mntGdwflkXP+AvWv89TqahuSRkGIN67xjQxwOidRBih70h56tkjbMh
-	hW7YCCRHC+MQlkw1AdzBwkOvPA==
-X-Received: by 2002:adf:e189:0:b0:4b7:6a63:89b2 with SMTP id ffacd0b85a97d-4b76a638a20mr45411239f8f.20.1796076152234;
-        Mon, 30 Nov 2026 14:02:32 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm67690706f8f.48.2026.11.30.14.02.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:02:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796076198; x=1796680998;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v5FXVpJqXfI5a6DlowpSgsLYkK96wGTwLURZc5jr1hA=;
+        b=Hffw/85cOrMoOjhbm1Qrl8AujGHcpKfqwsXiI5C0yfA0kGbxGeeK4ESR0eVPlC46oA
+         835v30KYKzVm3TokRRWFOFVfUY2H4fZpak1SSenH/uCC7AaEPcZIZk+a58DtJLfS5GL/
+         cND9d/yN1HOHL/aFFrHU9xxWd1secCqg1D3FOkTKRCl9o3AcQPEPGGqFV1v8beO7QDqR
+         6Nzae5w+RUkJOeLUcRq4eS/1+6goRQAaGrumuom61/C+GyzGASvtbqBfV7NboY6MZkWN
+         X+4fGcZ8bF1JYKURYa2YtFD72NsdOBduMHtlXtUm2MS7u/0JUzP2JCOYnO6t0vCbOCf+
+         H9/Q==
+X-Forwarded-Encrypted: i=1; AL+hErF7RS7L6q1hF+slWXL2aeld5jRT3NNP7EAE5wZlaKNYzKxJjmpqMSxG4Tzi3U0A+EFHMeEwhwZvvLfRdBs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1UyyMhenBXBBW75v1VXSDcymBf+QG6/77Ip+BNDlxGQtC93Xy
+	w+qZbDybJCH1JH6eXXfZpqbzi+Gc65TRlsdOSHQdY5XZi8kMSxGaUl11nQz66BheJQ==
+X-Gm-Gg: AZFdTZfzEgd4j/61JC57AXNU7vN8OJuL+2jXE5WaE2+qBhwdMMW+X4o3+ad+IfsbPYh
+	HOTgQF3VxUJV0hgFHSGvZOe3782lLvG/6ofpec9JLj2j12Opc1l79vgcAYalfqLY18OGw/vNccp
+	HBwwy5o/bP+CMZwOJ7SXc87u/voNoxM7RuEDY8uaXG+jt2Srt4O1FnqWwLqLJXKd8DFiPaR+zq7
+	1lHXsMl+FolzvalcFUwl/s5hhjW2G3PemCrzyMxyyn7nlmyEZ2tThzMj2BkpcSNVw3PwF+3dJaL
+	juCyPvcM2YIFtrFkT8UhsPHiYMV/P+YYR8VPQUMtjZuG6rH1xg3EE6TIKImWt1kaYMTXv5IFhS5
+	ST561eoznlYUhDXjPzNVao+bitUL+knElIbDL8JPLyYYswKrgX1801vP3LS5OtzvlEVxVImcadi
+	LLRUQBert214zBhlL6feH+n8Syk7aqvBzO8LBcB1gybhRiU5GBNUSdUOlnJgxH5da90OB4+XE88
+	wuLof/6A7OqSAttgm+Im4mIjKmTittCLC+av4t8ZkESLXsbIe/0iXpZ++KK8SH8Y1rl/2MIIHi/
+	6CG75x4y3GvfsTKk0I1w04ftQrL8TtgQNTE2RRb+8w3E24JWxhT4PL4P9zP99iHFA+YXDA==
+X-Received: by 2002:a05:7300:1c95:b0:385:8851:fa4a with SMTP id 5a478bee46e88-385885211c2mr33894469eec.6.1796076198403;
+        Mon, 30 Nov 2026 14:03:18 -0800 (PST)
+Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm28885641eec.27.2026.11.30.14.03.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:03:18 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>,
+	co+86678873d3803945@bugs.sh,
+	co+9a1ebd50dd939705@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>
+Subject: [PATCH 0/2] HID: bpf: fix stale device_event buffer reuse
+Date: Mon, 30 Nov 2026 15:03:13 -0700
+Message-ID: <20261130220315.659533-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,102 +99,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 23:02:27 +0100
-Message-Id: <DN8VUVEJQ98V.76UKE5S7N78E@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi"
- <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
- "Christoph Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Lauri Gates" <lauri.gates@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com>
- <20261130194435.61572-1-lauri.gates@gmail.com>
-In-Reply-To: <20261130194435.61572-1-lauri.gates@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+hdev->bpf.device_data is allocated once, sized from the report descriptor
+parsed at that moment, and then reused: hid_bpf_allocate_event_data()
+returns early whenever the pointer is already set.  If the buffer
+outlives the descriptor it was sized for, the next probe binds with a
+larger descriptor and dispatch_hid_bpf_device_event() copies a full
+report into the stale buffer.
 
-On Mon Nov 30, 2026 at 8:44 PM CET, Lauri Gates wrote:
-> On Mon, Nov 30, 2026 at 07:43:54PM +0100, koraynilay wrote:
->> Hi, can you try with this diff and setting both get_only_masks and
->> has_masks to true in ocfs2's code?
->
-> Tested. With your diff, FS_IOC_SETFLAGS sets and clears all six ocfs2
-> flags again, so the may-share series can drop its VFS patch.
->
-> One case broke: on a reflinked ocfs2 file, file_setattr() with
-> AT_FILEATTR_MASKS now fails with EOPNOTSUPP, setting or clearing
-> NOATIME. fileattr_set_mask_to_rmw() fills the unrequested xflags from
-> old_ma->fsx_xflags, which then include the read-only may-share bit. That
-> bit is not in FS_XFLAG_RDONLY_MASK, so it reaches ocfs2_fileattr_set(),
-> where fileattr_has_fsx() rejects the request.
->
-> Could you fold something like this into v4?
->
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ static int fileattr_set_mask_to_rmw(struct file_kattr *fa,
->  	/* RMW filesystems expect to not have any globally read-only flag. */
->  	new_xflags &=3D ~FS_XFLAG_RDONLY_MASK;
-> +	/* Nor xflags FS_IOC_FSSETXATTR lacks, e.g. MAYSHARE. */
-> +	new_xflags &=3D FS_XFLAGS_MASK | FS_XFLAG_PROJID;
-> =20
->  	new_flags =3D xflags_to_flags(new_xflags);
->
-> PROJID stays because the code below reads it before stripping it.
+Two paths leave such a buffer behind:
 
-Right, that can even be folded in the previous line when using the new
-FS_XFLAGS_FSXATTR_RW_MASK (or FS_XFLAGS_NOMASK_RW) by just clamping
-new_flags to that macro.
+ 1/2  hid_connect()'s "no listeners" exit returns without freeing the
+      buffer it just allocated (KASAN slab-out-of-bounds write of 1024
+      bytes into kmalloc-64).  The leak was also pointed out by the
+      sashiko review in [1].
 
-We could actually also remove PROJID there, since the if below checks it
-against fa->fsx_xflags and not new_flags, but semantically it's not the
-best.
+ 2/2  hid_bpf_reg() allocates for an unbound device, whose report enums
+      are empty, so the buffer is ZERO_SIZE_PTR with allocated_data 0
+      (NULL-pointer write at 0x10).
 
-> With that line added, all my checks pass on xfs, ocfs2, overlayfs
-> metacopy files and ext4. Tree: v7.4-rc1, v3 1-3, your diff (zero
-> rw_mask returning -EINVAL as in your tree), the may-share series
-> without its VFS patch; x86_64 under QEMU.
+Both are reachable from userspace with a uhid device and HID-BPF
+struct_ops programs using ->hid_rdesc_fixup and ->hid_device_event.
+Each patch was tested against its own reproducer on a KASAN kernel: the
+crash fires without the patch and does not with it.
 
-Thanks,
-koraynilay
+These fix the buffer lifetime and are independent of the pending
+change that bounds the memcpy() itself [2]; that one is still needed
+for uhid reports larger than the descriptor allows.
 
->
-> Thanks,
-> Lauri
+[1] https://lore.kernel.org/all/20260908202056.698371F00A3A@smtp.kernel.org/
+[2] https://lore.kernel.org/all/20261102112630.53400-1-alon@botanica.software/
 
+Xiang Mei (2):
+  HID: core: release the HID-BPF event buffer on hid_connect()'s
+    no-listeners exit
+  HID: bpf: don't allocate the event buffer for an unbound device
 
+ drivers/hid/bpf/hid_bpf_struct_ops.c | 2 +-
+ drivers/hid/hid-core.c               | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54
-Content-Type: application/pgp-signature; name="signature.asc"
+-- 
+2.43.0
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaw3ycwAKCRDmj22qf5IG
-XCDwAQCawhmQb9wokKU2YhXgBRuRWN6CMAo6ZWyio553HzU5DgEA3127OOeNtVXi
-Vq461+7bbvacx+20C/0RHLM5icY06Ac=
-=2lYE
------END PGP SIGNATURE-----
-
---c348fa0987ca80cddb39361e7cb788f86b963402a8960419a6c31dbecf54--
