@@ -1,91 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004579;
-	b=EAyk8rJJORR0ighzRO8paHXfDdMZ2w50mFefYAaX18AjlNNZGeRPoxAypQh0HaG9MOIa
-	 ZxJKFJ9TzJ+ZX3r59lcwKDlaB6WC5bfOzA1mXamhpRdH/d86OWfNPV3f+KuHzaqnmyzLa
-	 g2hH9v/2CC1HpgUOnEIEIBnFF/s0wbo+2NoVun7nEnp0a6y3299phhB+rpG917RLScrju
-	 FjP4Ckr/tGrAbgavfaVuYj1PPvJahYFUl93xe6Js7X8VnrPSo4Za0rolPWY0R1TqALDop
-	 yawm2X3ISSekHV8DeltQb4Ta1tIqmWSzS+EeR6xOrgdDo5QucyiTH+VXXfAs+h8/ZSQ==
+	t=1796004712;
+	b=E3EJ8j8hW9Hpvxd1wVnUi6edgpTCHt+WQ7W5Cb4HoQoZriYi9m0cgnfOaGvwa5+5m9yx
+	 NvIMNXrUlchV0VoKwWlz4hlpH1hku1EjDAQmT3eb3gH18Xs2IGJw53dLjHNBQLvCrvIdy
+	 g6VrtWV+KdDgrD0o8lt5U9EadphOsZi+L4j9n5hpW1FCVkh758myd90Kzbxh1xboLGapx
+	 USQUfbZm2bFnuIL9yDLqG9KnRRzMo9RUrpVldrFK+7+prQjir28l9Oodb/4s6h/Kyzkmt
+	 7wo5NaITpIn6T+3fOEAfushakWI7gPkXNyNHoOPvttdOlr2oJGFXoFjaxlmE3SzPJaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0/mOQyXafZKjb2zImPTBytiZ/1Wl/V1Jud7ooGqE0rQ=;
-	b=Cen8RaJ/5kE+lCEfoSFlUkrFMzQ5wZQq4FGuUsUDN/5DcLhZgqpKHkU43CxX9o2qpDL3
-	 DNzaEEm4Te+nKuvopFwv+0rYMgPaJ197lmhDrybYEGVnQ1e7wa4e0vo4IRIwqOjs8nHMD
-	 1wpeqgBDoux6qkHRDJHWAMvJQ9zNt6nHhdEr6zHjXvDmbiIs3n5ydwxe4+cXjW7xxJLhN
-	 lz0VGGyqJqHUq+4rwrXl+hrbwZblK+Nxkh5XbhwdyDt1BPbvXOasi0i8bZntTbvEOKPdv
-	 4F02RbkgVeJoPCuVRsYdiQXryevlgocrCyZgvRzPalcO5I61iP83/0e78iyJEEIb+nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qajtql+73OlkKxUzfSnvGfGCajhJUnlovo316p1Uk+8=;
+	b=MRqiUQ7OW/O1cOb7MMDpjE4mgkLLxV0ETlwptwML29utojH3zHjFdIsGs5I2GWU0lb9V
+	 F+O/bNPUWMLtY5Bac/EOpQZss8ElgWNx8ekuh84bA8ddDdMb+DNf/5ikqOacsJYiPImFm
+	 LY9iMpZ6wWIuZig4kzwhL7PBr/JQM06HqqpV9ubUiw8A3ePYWclK8UtX4ry2gQxV6cMDI
+	 atdfNKgQwL2CfO2tQ5JgUmhLY3Oo+tpWkVwEIIEVjGsZi1Ll02pdAf0gYJBWmVCi2Cxvr
+	 NFdWHTYq0MUL+3iPRmoep/XM8V6CXoAT37uVtARK4kKmR107k58legUv/dX+ew8Pwyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Dljx8XhF;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0dVb1I4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9B6606A31C;
-	Mon, 30 Nov 2026 02:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9B6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A0E606A335;
+	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Dljx8XhF
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 330A845867;
-	Mon, 30 Nov 2026 13:09:31 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004571;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0/mOQyXafZKjb2zImPTBytiZ/1Wl/V1Jud7ooGqE0rQ=;
-	b=Dljx8XhFPCx/R4dWhIpVec+F1ay4xp+Gws7v7/7yRKu7CXuqZ2TJF8PiekyzbgiV0VnRVc
-	wfkOEp05prLt8jTSmQ+6ANdGktk+/y5PojBE+NqR3Al3u+Hd/xo8kPdPFQ96Lvj0+H+/ka
-	4rctyk6D3psdAtx6atJoI0fy4otAQ6obgAm+I71xdeDd0DikDfu7EiLlbPjJYrw9TQ0uq4
-	iE9ClAz+heQEhpctZdVD4qvFYrwe6xuNviA+Wignn7mlSeEghWyDfxhokP9kYtdTDdl3Mh
-	TI3IvP2dIY1k4iKyCCur25cF83VzajEaaXkTS4noGuaIZ2NWU2Piv86vw8DoTg==
-X-GPT-Reason: legitimate_personal_business; the email content is
-	a technical "RFC PATCH" for a Linux kernel/device tree (arm64:
-	dts), which is highly specific and matches the sender's identity;
-	the sender (alastair@d-silva.org) perfectly aligns with the recipient's
-	domain (alastair@d-silva.org); there are no marketing elements,
-	phishing links, or scare tactics present, and the subject line clearly
-	describes the technical contribution.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [RFC PATCH 13/13] arm64: dts: allwinner: cubie-a7z: Enable HDMI output
-Date: Mon, 30 Nov 2026 13:07:58 +1100
-Message-ID: <20261130020758.3593663-14-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
-References: <20261130020758.3593663-1-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0dVb1I4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4521F00896;
+	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796004712;
+	bh=Qajtql+73OlkKxUzfSnvGfGCajhJUnlovo316p1Uk+8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I0dVb1I4i8NXHPBW3oaScFjxk77pG8KwzuZ+vbmLGDP0v8qZH9cn6osw9PHkFOBos
+	 U2jMLypFItNuWoHS/+Lwn/TWWxA8p1UXqTa27PFSrHuPtzcYp/y48a0V5UB2i9aO6M
+	 1QxVylKuy0X77m/kC7VM90H+LvxXSYhYsueSZwIe/xiQKDsqBGSGcHVg+D0PqY7dIz
+	 7tujzquRADJFF1vc+o7MXK/QNckX6Slym5vTrhsx3rBK9dgRE6Y4wE4RAthErswOJ1
+	 iCDIDjfyKj5ZRP2Ull1JzlCovN1R9cgB6Ar9wR3RbBKhZ1Vhecq9mhbf4uPTBy52Zj
+	 RHGF1ocKtTFaw==
+Date: Mon, 30 Nov 2026 03:11:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-serial@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH] serial: 8250_omap: Abort probe on runtime resume failure
+Message-ID: <20261130-stoic-golden-squirrel-dc7a9c@quoll>
+References: <179598033550.2.3869535799399729825.pattern-ext-056.4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,60 +56,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179598033550.2.3869535799399729825.pattern-ext-056.4@gmail.com>
 
-Enable the DW-HDMI controller on the Radxa Cubie A7Z. Add the Micro-HDMI
-Type-D connector node and connect reg_cldo2 as the HDMI 1.8V supply.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
+> On AM335x, a TI sysc module clock timeout can leave the UART's
+> parent suspended and cause pm_runtime_get_sync() to fail during
+> probe. The driver ignores the error and reads UART_OMAP_MVER while
+> the UART is still suspended, which can lead to incorrect
+> revision-dependent setup.
+> 
+> Return negative resume errors through the existing unwind, which
+> balances the usage reference acquired by pm_runtime_get_sync().
+> Disable runtime PM before flushing QoS work so PM callbacks cannot
+> queue more work after the flush. Undo wakeup setup on probe failure.
+> 
+> Source review, x86-64 driver
+> object builds with CONFIG_PM enabled and disabled, checkpatch, and
+>  git diff --check passed. No runtime or hardware reproduction was
+> performed.
+> 
+> Fixes: 61929cf0169d ("tty: serial: Add 8250-core based omap driver")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+> ---
+>  drivers/tty/serial/8250/8250_omap.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..1ba0542ba347 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -25,6 +25,17 @@ osc32k: clock-osc32k {
- 		clock-frequency = <32768>;
- 	};
- 
-+	hdmi-connector {
-+		compatible = "hdmi-connector";
-+		type = "d";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
-+			};
-+		};
-+	};
-+
- 	leds {
- 		compatible = "gpio-leds";
- 
-@@ -102,6 +113,21 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&de {
-+	status = "okay";
-+};
-+
-+&hdmi {
-+	hvcc-supply = <&reg_cldo2>;
-+	status = "okay";
-+};
-+
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint = <&hdmi_con_in>;
-+	};
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
--- 
-2.53.0
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
+
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
+
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+Best regards,
+Krzysztof
+
+
+
 
