@@ -1,90 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001455;
-	b=rJGyHbA2cTS96Jwwqg121Kpa9YAKrvzhrJ7Up+hF0pkQHsQ1g84Iq4PQ3zHxuTnUiR31
-	 YpEbjcORdqo5FEfX6owUos/4hxegwTlgRKTmlJnscvm74pT5SowcXXxlFQjBpPOk1W5rk
-	 wusI6LYEMHaNtXcahLS4vIr3T0WK8Bejed/RLY/aBNzjMSmY+i9cRbw1rxszvdnvv+b8u
-	 vLSzaIRL46HLtA759ZapbvyUk1hCn+QkA58QxragmRipZCCcRjRE0dTZjEnASoDwAypW0
-	 QgCKjKbnYPb/9VroeGncpR2AtNosV2JjdKmSiqRgSr3rPutli+rt84RWQxQTdU5i0Sg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eII4VEZd1DBzTvl/ECZlU9GtaeX0+mdZLvF2NPQgbdw=;
-	b=VTVf0zvKYGykj19DW860vk3dXUqf+MvovCZ7p0D26pbpv03HQ/4LdbpOlHWpLnEoMmuE
-	 qyFeYqn43qkWJP3YWWgGQi5muSW84/H6bQRH+u3S4c0OwPXj+fBAmQcnjevsXzJNeyp0R
-	 NRaA8EChNWZT/vm8zgv+iuro1UOXwGw4EuRddzQ/3an+jYL8MqmzgiC0kMBZBlM+1HLo6
-	 at9b8j/4PgxmznglC6T/7E/AFi88IYGBGRVeoDye7aD8I44NIxtmwlS1/PaYrM1Wm1vWy
-	 GRS22oS7FiyY64qkp+e1qFvPUl7jIA8ohZjsS5nyi4Q30XjomK/hpkO8gsLXDIfSHYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=MjCFQwxX;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796001473;
+	b=zPyuV8r1Cij+Tbv2L/oOPh0dUAPSIWXxYJVipyYelgku+ZZOaPZ3kz+7cWM+0ATsoykd
+	 v8p+bVhqbEs7GrD3ripE3XPFtpcbNwXuNf9orp7id55sLaBTuvkMnRLGk0Wa9YJ4bFhRl
+	 mG1DuMiDCMmsF3iC4keCk7G2Wd9arGXhFWx+vv8JNwY4DJAyNeFBETybrD9Tc5hyEjVPU
+	 7UrtiTLjriZ4/2UvsyZuHOzCi61re0igpR5x6uXiuC8b2mAgeBpX7+uAgk8bNnY5qomvr
+	 5bXzHonPlkTMD4DANZelYoMWjiNK8r8Zrqhc4SCW5Lu+BXI58AUwU7nbNsjEQSyBz7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=jTlXxLpKapxJdfEZbwHlTzOhuOlV2iarZYhB2ps+JTM=;
+	b=harCnbn1NR5/IRLEK6KVos6i8vbiaZ2c/6cqUakrLoWMnzZphVuRkE05P43lPEk89PoV
+	 LhTrUmRYpormObTYn8Lohu7B5kr6F9I22QSEtJzKzFBmi9xWdoPqaYOfkklY515gjOaoL
+	 KizPrRWDe5V8caJs1NfUXK8jDRYtWyAI7qgH7lO8TjtxY9bHbVpAVgzv7z3ec1/vHdp52
+	 SQJSEePOCX2A93R5cjFwEHDFd3WjtFpXPEdgr3C3bYthK/25zxzs7FtBt99gz5emAY9Oz
+	 W8VgI3SeFij99/VRrM0DeBwwqLoabXa6k1GEPxs6yHZ+pZfzNZhtcxGqf5bQHb82fzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1yADAUC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810F3606A32F;
-	Mon, 30 Nov 2026 01:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 810F3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2954606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:17:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2954606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=MjCFQwxX
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 5546444BB3;
-	Mon, 30 Nov 2026 12:17:24 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796001444;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eII4VEZd1DBzTvl/ECZlU9GtaeX0+mdZLvF2NPQgbdw=;
-	b=MjCFQwxX1bg/ikXAlyzUEBj/jdqcy5gyIbnnpkF8Ym87fFrIPR0Oq2AKAJcKwDf1jdRHYm
-	iTmySSxmKnyV3DVXK3sfOyIzNCog99wboNAlOc1APuFfAYBJmOZ0QGY+hm45Ixl9vBK31I
-	bvGL6UnZ6PNN/Ah60zhnHvPG0HV0OcuoCoqbCqr0DbVOYaJjwJ7jihtxvpOmAD2xkbHvn9
-	PE510XSTfNUABcblVfv7FwommyFKOFPpqNpfBmXVK4BxFfgQ0djZ2yvhVabQxIRcoYH8cr
-	kG3sMgP07Ph1SITtch7QzxJ5TDh0jGOkLZnrua2Dp43yUOZrzZnF+Zk8nln4Mg==
-X-GPT-Reason: legitimate; the email is a technical patch submission
-	for a Linux kernel (arm64: dts: allwinner) which aligns perfectly
-	with the personal/professional mailbox of alastair@d-silva.org;
-	the sender domain (d-silva.org) matches the recipient domain, indicating
-	a trusted internal or personal communication; there are no phishing
-	indicators, no malicious URLs, and the content is a standard technical
-	"Signed-off-by" contribution.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 9/9] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
-Date: Mon, 30 Nov 2026 12:16:23 +1100
-Message-ID: <20261130011623.3475209-10-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1yADAUC
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7cc3eb09dd2so3134828137.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:17:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796001472; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k1+zenR2dfIGUehlw8k5B53Lnzoo2sz1MhqvDoRQtDMo1JKiXCVun4cWsKmXMRph9Z
+         n+kVUDgIV5oItme8THCehMTdo+w/0n0jc3AVNsFmk0Ui8XFH7twYAyTNAnp1yp4iEqEx
+         9ib7UqnZZIzSP70uLcXSJ0eB753qxzyMBixf19Vzq/OF9dYO68YONe+K0h+RzwK9Jh2M
+         EJ9KM/DceVdlHGtDYDTMx3QtcvY5yPLt00mNALlvX/eTExaq8cgEfaRKxgl8SJnYMjgL
+         HbwGoMIJr1a7ZaJMcScN9sUC3l5aV+463v2K4zcLrFiTxKxTXus2yhhSA0XW2bQ9UGAl
+         3dBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=jTlXxLpKapxJdfEZbwHlTzOhuOlV2iarZYhB2ps+JTM=;
+        fh=rkJsF7Bjf/wQ66oJnpIxiwtOMbTevcE18Q0ej4Gy45c=;
+        b=bUjoARiHJnogCZMR/7X79WtL9OcvOXW7KGsdrSIkFjcBruZ/+B+FU5MoC9ekI6gTWk
+         qEbWV2P+wqgSCGr/fiN6/Yq61qK4GrIaqB9tFVFjjQtungtgElkQelyDZlolnz3L9d3/
+         KdX9wHwb6aY26ItYW6MSRjdQsjgt2Wyj5lNGU1geGdbUChdCj2q5FOD3IsLDCW+9POJa
+         l8FpD4FeRQfhP/NGCKAi6RnYBKNQrBZKKmcNs+xkdAh3KcJx8YvgWJHiqjgIT9EdVYj6
+         EPRMcMjz6eDIFPqCwXlEkKXcUrvZDyk9Gtt1kGX2QrG99aqb7IAfodqJogoTgU92szfo
+         1W9g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796001472; x=1796606272; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jTlXxLpKapxJdfEZbwHlTzOhuOlV2iarZYhB2ps+JTM=;
+        b=P1yADAUC/fSYOikAa0ZAgCBOhqeA2inDFzSdhp2Hca3I7oVnR+ornkl54Tik+3Hvmv
+         yKzUHZR4nF8PzC8R0UMNjpNP+9T9M3ZKD/I1APmReiJgI8FfSMlFrlD3BGsoTBLp+dav
+         ox/rur6s7vaDIMz2wqxlP7EHyNT4SMlnlqjimmiLqlwdT3zvLCCaivM5Gnvw2dhMxjKm
+         uvQxmeiMj3fpcEm+49iw9kPiso+uuOZVVWn7T8Ui3Mnf6/IMt8Vv4nzCaJYiAEiAnYaq
+         6VUAdkRmAKm48Lc87oHVnXMrFcAAoZAJX0iOYpP+o6mtnoVMx7EFcNnaq3Jz6tCc1PSd
+         c5dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796001472; x=1796606272;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jTlXxLpKapxJdfEZbwHlTzOhuOlV2iarZYhB2ps+JTM=;
+        b=PgvQRdQM8xt/bM3huHILTGdxb5kypcBD8G1HXZpS5j6KOeg9Z9Nq+t/RNzAoyfVUMc
+         wCYtPSkirK4/j3UU0SX8etDlKC/SSsu9VMHR/r4yV3H2qTpvOYWYHYz4zttjrYsqeqwz
+         yaadwykoDqV2+0avG9ZkhNl0/74H/xn/i5gvQ+RPB+6wGYRlBwll6D8AjkWQM+RUB+Wx
+         tXVMm34PHQXF+bkbn35LEmjFxLTXWHAE9Xjcl9HiUERTsHvxZ2mxP36KLshFN2H/ZrAY
+         BUYvUOqHkE+djiWXE/yKxTsIXZ7y5oa7P1QL8RpknNOBGdvBpdDnV8tEw0E/dadSxvb5
+         emVg==
+X-Forwarded-Encrypted: i=1; AL+hErHoJAcfF1rnghHmjIi+DombXyf9NG1TNDubr6QI1HOFUfACcs2ua2451kBaio+5yidiDUzSOJcxSbnOQXg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ck19KrFtDoj0BWts5DnMyF1O1yI3tMccvjhBJv8LzGFcKSRFk
+	pmPY00PVjCZqiyhSfAnB3mx6gyuQrar8pPCO5ApXwTn70AWcRSgdHVd7Ebscb4FnegbRhcvtBAc
+	30dXXHyVl1cVCzGsOl9LZYSIMd3Rf2LA=
+X-Gm-Gg: AZFdTZciU1/d56cSnXxZKXF0PXbr5VyOEEOElj0UdjkwDfTs38zYHr1W5tk6iEb4KPo
+	qMTTNNWPqLzYYY3VjCoZDyWOTq3JVGQrPyqR/HDfs2EDyT0HS9DgOx56H/QQi910fpR0ZMBklJI
+	s9aOleM00kMMdU+3zbr2Stze/ZEapxQSkrpHPSs53pq06jhFZDw5D+xJugtarpe3u9wd2NT920k
+	D7wg/0FAFj9p/CLmTP/eXds10mgUfUREfUPW0F5opfdp/K+cxF1L2wLldli10AEtnk1WtBOmaMy
+	K0XycMR0nuolnr2w6xZ8hUK6ODTAyG+OohDPiOsci8hADAUnSzDMxy++b3gG7YMFB+IUuhnySLK
+	G8Qlw0OTPN6V7/u1o7VvkjlOpJHNIciIEcreP1ZuK3ODvB6/diqxGla9NLhWT7/snsT0csvLkaS
+	Y9/Aj13hKO3ZZZ0+l2/w==
+X-Received: by 2002:a05:6102:3712:b0:7cc:32ce:4c51 with SMTP id
+ ada2fe7eead31-7d739696e39mr16361732137.8.1796001471841; Sun, 29 Nov 2026
+ 17:17:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,50 +102,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Christopher Griffin <christophergriffin05@gmail.com>
+Date: Sun, 29 Nov 2026 19:17:40 -0600
+X-Gm-Features: Aa3M54pHBX-qmPVoHMrb4OvXOa9LeidpQiYQFXmaN_T11KKDMWeOGaPaW4_q2Oc
+Message-ID: <CAKobHXBorjJH5n9T+Jh+5tF-fDbB-QUJ-yKRbW1AnN2znrdNOQ@mail.gmail.com>
+Subject: Re: [PATCH ath-next 4/5] wifi: ath11k: set the 6 GHz transmit power
+ limits of an AP
+To: me@andrei-z.com
+Cc: Jeff Johnson <jjohnson@kernel.org>, s.gottschall@dd-wrt.com, 
+	ath11k@lists.infradead.org, linux-wireless@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
-Radxa Cubie A7Z.
+In reply to <2ad58e6455d8e1416a6d32b088297d606deade47.1791111135.git.me@andrei-z.com>
+https://patchwork.kernel.org/project/linux-wireless/patch/2ad58e6455d8e1416a6d32b088297d606deade47.1791111135.git.me@andrei-z.com/
+(not threaded: the original is not in my mailbox)
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+I tested this patch alone, on top of ath11k from backports 7.2 (Linux
+6.18, OpenWrt), on an Arista W-318. Its 6 GHz radio is a QCN9072 that
+ath11k drives as a QCN9074, running as an AP on channel 197 at 160 MHz.
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..b5dd25981a5f 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -102,6 +102,10 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&ehci1 {
-+	status = "okay";
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -117,6 +121,10 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&ohci1 {
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
-@@ -347,3 +355,7 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pb_pins>;
- 	status = "okay";
- };
-+
-+&usbphy {
-+	status = "okay";
-+};
--- 
-2.53.0
+Without the patch the firmware's TX power for the AP was 0 from the
+first start. With it the firmware reported a channel TX power of 40
+(20 dBm), and iw 20.00 dBm, at a clean start, after "wifi up" of the
+radio and after "wifi down" and "wifi up". A QCN9074 radio a few metres
+away heard the BSS at -51, -51 and -52 dBm in those three states,
+against -65 dBm at power 0.
 
+Not tested: a restart after heavy traffic, and station vdevs.
+
+Sebastian Gottschall's "wifi: ath11k: fix txpower in ap mode for 6 Ghz"
+(v3, 2026-05-14) is aimed at the same fault. A related ath12k fault, 0 dBm
+after a channel switch, is on the list as "[PATCH ath-next v2] wifi:
+ath12k: don't zero the 6 GHz TX power on a vdev restart".
+
+The test and this reply were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9074 hw1.0 PCI WLAN.HK.2.9.0.1-02175-QCAHKSWPL_SILICONZ-2
+
+Tested-by: Christopher Griffin <christophergriffin05@gmail.com>
