@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060579;
-	b=ri2N7ZNNHNlbJgkuk1gDKYEdm2A6nklUVKnsw/fJa/KkNDIkzxx366TvxpExV3s/V44v
-	 JLsnsLnljnNTsu3vb3D/ZsXGw05pqtAufFtibxxiva34ti4zOM8NzOPrYfH1SLZq7jyGM
-	 UkRhQXjOFVxVEek8CsZQnZ1opsxt+L0kOFPJhEDGaNluLgxAZdOdzenR7Gyym6npCP9n3
-	 g4BK460dcfMi9vJKGLZVnNYyeu04JPYT9DJOc7mYrDQNd2+CopPdSAXjdjuqqe9Owp/WG
-	 s8PSQrsr0hwq/SZFCbyBvYh9ly0RuIHYAZWAh608eMHvx9MR4FRwDAajDqcjaKsPIJQ==
+	t=1796060711;
+	b=M3W+BizJqY+WCBIqsE604vNQf36yDh5JCBLPGlTiu80d+qTqaOSW+hkIbzGkSbUvxEa6
+	 zBVy82ETgc+IMIgOiOFf/+5wjhKY5AwB0b12cfrR0fFlRl3xHZ3lk68Vr2pXv3ecQ6nd7
+	 wheMzzKJUgmRwlI40BOQ1/8h55rLGxEJI2+bFUq60Ntbawrx48WbeF54WqNwPs7dmxEtl
+	 5hSJGBOFmqXH3IdAvcZlOMnZTehjwrH7lZuAC2/wEHJQd51//JoWIB0RT0EvNRBr9saAM
+	 0PXCF1pQBqy+JhxY60VX78xfJDdEj1oDxie2W3/YgvGXOcmRrYRKGr8iXjd5POlPGyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060579;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Pz81qynx9vT+zB+dFu8Gfaz3BPgCuO1ZTjgXZbanPBE=;
-	b=H8vdfZ6Y3UulFvYEq682/rVXgt7mapDmMvo2x6uJFCM60vUcl09tWU4yJgHGr8dJ0Sze
-	 MI66f6eDs9yoNhNKLMW5q19F4yn5d7oDA6rLU9WMqNA5sfm6VtxnjKQy+PKQ4wvurJkin
-	 0/VRx+6Bg5MTWgx+gOaNuxeo72ZUMthrGv3xmBG2LBRPWzaWiauSB8ocIhP/5g+n6nNUs
-	 bRVLEyHbo6RxcoOUVRhuIX2bDnJ6ZCPd3pCUiNQxbQaf4QI9mJ7cjRZO4MpLOnUZsOhN9
-	 EKoxubCHSqSIBPnTddU/OJvz3ffnRWow/3Y2VzPhNu0emEtpJVXlqPmGt0s1j9Agh8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060711;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=EhevmirBERAw7KsfNHUFOCu8CzAjD+giDaMMHWb8eJ4=;
+	b=VUWw+9uuJFJ3Rcs/mk4mDGXOvvcBg04aHFXfB0IlucZwBF2ioPA8r8GL/6xsvtLkpmcs
+	 Oo0tQ69nDVnCJNKnxhiqEk4Pruj83IWryo9liUBrgZxQKPRj897XWrIAr1yfLatCb1tIf
+	 e2fQ752UAMF1S6iikjomjy1Mrfni9W5xMKavrsYdG1NSOdw02Jr14lyX+/5s2hFLW42BP
+	 SgV5NlrTdiWqnGc3zvY49qdRAs2+U9wCAoBwyNSMH0+k6GY3s75uzNpTuxynz7p1Dvl0K
+	 C5dRVuRVh9ICZ7NCY/3qW6m5x9bzQ3ngYQlqyIYmhEbDC+HVHDXo6KR/uw4RNRcmU7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4GRWlLD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RDThhsDd;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89167606A31C;
-	Mon, 30 Nov 2026 17:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CC0606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:45:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04CC0606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4GRWlLD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0946F1F000C1;
-	Mon, 30 Nov 2026 17:42:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060579;
-	bh=Pz81qynx9vT+zB+dFu8Gfaz3BPgCuO1ZTjgXZbanPBE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=O4GRWlLDix8isHTPU4RNtkVXyCi5JJUas1A4tgXF7fNut8nhNxfSE87FACvwYjVCa
-	 LV7CxW3ZSmAyk87tprAM3/QbLb7C45iQhE3RyYrgFDw0DFu+JGW6k5JOy3sSpKDU0d
-	 AaWCrFn9Gh5MjXE6f86XDZpDgvAVYl4NYCPTLZuA1P7NRWq3CcSGmHp4ylL903p3pe
-	 yUN7UTKfGvBqmt3/IZZYUMY5FVvxWgqfnNc/J5B1eXfy0fKPCTODIQcrYnMgtA91yV
-	 LLj+0yxRvBipB5nK1XOARsgXsSl614SAzVuqc4p3+q2oCokBmaOtp75Yvj/JibUIcS
-	 Fby/PtJOZaIrw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id BCD5BCE1678; Mon, 30 Nov 2026 09:42:58 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:42:58 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: binoy@vt.edu
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Ingo Molnar <mingo@kernel.org>, Jiri Kosina <jikos@kernel.org>,
-	rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org, Yafang Shao <laoar.shao@gmail.com>,
-	Jaidev Shastri <jaidevshastri@vt.edu>
-Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Message-ID: <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
- <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RDThhsDd
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id F380D160B8A;
+	Mon, 30 Nov 2026 17:44:59 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 2AEFC2000F;
+	Mon, 30 Nov 2026 17:44:48 +0000 (UTC)
+Date: Mon, 30 Nov 2026 12:44:46 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Andy
+ Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Josh Poimboeuf
+ <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Arnd Bergmann
+ <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>, "Paul E.
+ McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>, Ard
+ Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Neeraj Upadhyay
+ <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
+ Triplett <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
+ Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Mel Gorman <mgorman@suse.de>, Andrew
+ Morton <akpm@linux-foundation.org>, Masahiro Yamada <masahiroy@kernel.org>,
+ Han Shen <shenhan@google.com>, Rik van Riel <riel@surriel.com>, Jann Horn
+ <jannh@google.com>, Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov
+ <oleg@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Clark Williams
+ <williams@redhat.com>, Tomas Glozar <tglozar@redhat.com>, Yair Podemsky
+ <ypodemsk@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner
+ <dwagner@suse.de>, Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde
+ <sshegde@linux.ibm.com>, Dan Beimborn <Dan.Beimborn@qube-rt.com>, Pak Hung
+ Vincent Chiu <pak-hung.chiu@qube-rt.com>
+Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
+Message-ID: <20261130124446.72136a89@gandalf.local.home>
+In-Reply-To: <bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+	<bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,183 +82,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: yx4xaomqrd4psdbmca43oxqk14pap8r4
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: 2AEFC2000F
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/MQwgt+HGu83HOqUabO4h9qL9JzH7m7aw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=EhevmirBERAw7KsfNHUFOCu8CzAjD+giDaMMHWb8eJ4=; b=RDThhsDdfC3q/P/Dc/XukxkQZgM/TXP0MQYaPQ/KmzHArPpO9KXLHKZ/fBVFH+1tbRuT+xyII3JvUrCNWiiYbVg0yWCS4MeTPv2S6ShtqHIVi3YUJVPbyvqyQ+vP2dRQPB515/x09AA4cefFOV/sKCLSLq0WxuxebAfrf1gNDfw=
+X-HE-Tag: 1796060688-604276
+X-HE-Meta: U2FsdGVkX1/5LRc6e2cNqiTpED1ZQCnHf65bHi9RbnJfaKHgqR3ZrFvLsNZgphiPSGk5vS+JbQrgMAWnxhMkBcBVDcSQooXK1voFjjXSjB2uHCbh5Ee8ijhnmVL8J94ix5aP7ODi2egk7UqssHl39mzVsIe0IF6Q3S2PqDu3AYp/wYbtyJWGMVh/cURiUJnbo4JUsvDPrwOvrbmJS1XlzH8Utswgf4khxd0h0zQBdTrCkg/glOPqVjWsouM1j3Y7+1pWCFGSaP0t7b79iy61cKvd65AnMrxVbgq9B0RYlA0IcKhTfY4PeaoI15fXEemQxI0xEtxeM1wnFQ5/relPqrBgHTRwA30A
 
-On Thu, Nov 26, 2026 at 11:41:32AM -0500, Binoy Ravindran via B4 Relay wrote:
-> From: Binoy Ravindran <binoy@vt.edu>
-> 
-> A task joins its CPU's RCU-tasks exit list in exit_tasks_rcu_start(),
-> before exit_notify() unhashes it from the task list, and leaves it in
-> exit_tasks_rcu_finish(), after do_exit() has disabled preemption for the
-> final switch. Once exit_notify() has unhashed it, the task is no longer
-> found by for_each_process_thread(), but it still runs do_exit() and may
-> sleep there. Code that must reach every task that can still be
-> descheduled, such as the livepatch transition, has no way to find it.
-> 
-> Add two helpers. rcu_tasks_visit_exiting() calls a function on each
-> task on the exit lists under the list locks, without allocating.
-> rcu_tasks_snapshot_exiting() copies the tasks into a caller-supplied
-> array with a reference held on each, for callers that must sleep or take
-> other locks while examining them. Without CONFIG_TASKS_RCU there are no
-> exit lists, and the helpers do nothing.
-> 
-> rcu_tasks_postscan() keeps its place in an exit list with a bare
-> list_head while it drops the lock to reschedule, relying on nobody else
-> traversing the list. Move that cursor into struct rcu_tasks_percpu,
-> next to the list it marks, so that the new helpers can recognize and
-> skip it. Only the grace-period kthread runs postscan, one CPU's list at
-> a time, so one cursor per CPU suffices.
-> 
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Binoy Ravindran <binoy@vt.edu>
+On Mon, 30 Nov 2026 09:31:55 -0800
+Dave Hansen <dave.hansen@intel.com> wrote:
 
-OK, I will bite...
+> On 11/27/26 12:12, Valentin Schneider wrote:
+> > So yeah, thoughts welcome here!  
+> 
+> My first thought is that it's not worth it. Want to skip text patching
+> IPIs? Get a Meltdown-free CPU.
 
-Why not simply invoke synchronize_rcu_tasks(), after which any of the
-tasks that were missed will have already exited?
+Hmm, how does that help?
 
-							Thanx, Paul
-
-> ---
->  include/linux/rcupdate.h |  9 +++++++
->  kernel/rcu/tasks.h       | 69 +++++++++++++++++++++++++++++++++++++++++++-----
->  2 files changed, 72 insertions(+), 6 deletions(-)
-> 
-> diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-> index 3f74ae6d6e1f..55b8b4a0fa94 100644
-> --- a/include/linux/rcupdate.h
-> +++ b/include/linux/rcupdate.h
-> @@ -214,6 +214,15 @@ static inline void exit_tasks_rcu_start(void) { }
->  static inline void exit_tasks_rcu_finish(void) { }
->  #endif /* #else #ifdef CONFIG_TASKS_RCU_GENERIC */
->  
-> +typedef void (*rcu_tasks_exiting_fn_t)(struct task_struct *t, void *arg);
-> +#ifdef CONFIG_TASKS_RCU
-> +void rcu_tasks_visit_exiting(rcu_tasks_exiting_fn_t fn, void *arg);
-> +int rcu_tasks_snapshot_exiting(struct task_struct **buf, int max);
-> +#else
-> +static inline void rcu_tasks_visit_exiting(rcu_tasks_exiting_fn_t fn, void *arg) { }
-> +static inline int rcu_tasks_snapshot_exiting(struct task_struct **buf, int max) { return 0; }
-> +#endif
-> +
->  /**
->   * cond_resched_tasks_rcu_qs - Report potential quiescent states to RCU
->   *
-> diff --git a/kernel/rcu/tasks.h b/kernel/rcu/tasks.h
-> index fcac7361ec51..b5fa5a3a8503 100644
-> --- a/kernel/rcu/tasks.h
-> +++ b/kernel/rcu/tasks.h
-> @@ -33,6 +33,8 @@ typedef void (*postgp_func_t)(struct rcu_tasks *rtp);
->   * @barrier_q_head: RCU callback for barrier operation.
->   * @rtp_blkd_tasks: List of tasks blocked as readers.
->   * @rtp_exit_list: List of tasks in the latter portion of do_exit().
-> + * @rtp_exit_cursor: Placeholder that rcu_tasks_postscan() parks on @rtp_exit_list
-> + *	while it drops the lock, so that exit-list walkers can skip it.
->   * @cpu: CPU number corresponding to this entry.
->   * @index: Index of this CPU in rtpcp_array of the rcu_tasks structure.
->   * @rtpp: Pointer to the rcu_tasks structure.
-> @@ -49,6 +51,7 @@ struct rcu_tasks_percpu {
->  	struct rcu_head barrier_q_head;
->  	struct list_head rtp_blkd_tasks;
->  	struct list_head rtp_exit_list;
-> +	struct list_head rtp_exit_cursor;
->  	int cpu;
->  	int index;
->  	struct rcu_tasks *rtpp;
-> @@ -1068,7 +1071,6 @@ static void rcu_tasks_postscan(struct list_head *hop)
->  		struct rcu_tasks_percpu *rtpcp = per_cpu_ptr(rcu_tasks.rtpcpu, cpu);
->  		struct task_struct *t;
->  		struct task_struct *t1;
-> -		struct list_head tmp;
->  
->  		raw_spin_lock_irq_rcu_node(rtpcp);
->  		list_for_each_entry_safe(t, t1, &rtpcp->rtp_exit_list, rcu_tasks_exit_list) {
-> @@ -1081,14 +1083,15 @@ static void rcu_tasks_postscan(struct list_head *hop)
->  				continue;
->  
->  			// Keep our place in the list while pausing.
-> -			// Nothing else traverses this list, so adding a
-> -			// bare list_head is OK.
-> -			list_add(&tmp, &t->rcu_tasks_exit_list);
-> +			// The cursor lives in rtpcp so that the exit-list
-> +			// visitors can recognize and skip it.
-> +			list_add(&rtpcp->rtp_exit_cursor, &t->rcu_tasks_exit_list);
->  			raw_spin_unlock_irq_rcu_node(rtpcp);
->  			cond_resched(); // For CONFIG_PREEMPT=n kernels
->  			raw_spin_lock_irq_rcu_node(rtpcp);
-> -			t1 = list_entry(tmp.next, struct task_struct, rcu_tasks_exit_list);
-> -			list_del(&tmp);
-> +			t1 = list_entry(rtpcp->rtp_exit_cursor.next, struct task_struct,
-> +					rcu_tasks_exit_list);
-> +			list_del(&rtpcp->rtp_exit_cursor);
->  			j = jiffies + 1;
->  		}
->  		raw_spin_unlock_irq_rcu_node(rtpcp);
-> @@ -1332,6 +1335,60 @@ void exit_tasks_rcu_finish(void)
->  	raw_spin_unlock_irqrestore_rcu_node(rtpcp, flags);
->  }
->  
-> +/*
-> + * Call fn on every task on the exit lists, in place, with the per-CPU list
-> + * lock held and interrupts disabled. fn must not sleep. Does not allocate.
-> + * These are the tasks that have passed exit_tasks_rcu_start() but not
-> + * exit_tasks_rcu_finish(). Once exit_notify() has run they are no longer on
-> + * the task list, but they still run do_exit() and may sleep there.
-> + */
-> +void rcu_tasks_visit_exiting(rcu_tasks_exiting_fn_t fn, void *arg)
-> +{
-> +	int cpu;
-> +	unsigned long flags;
-> +	struct task_struct *t;
-> +
-> +	for_each_possible_cpu(cpu) {
-> +		struct rcu_tasks_percpu *rtpcp = per_cpu_ptr(rcu_tasks.rtpcpu, cpu);
-> +
-> +		raw_spin_lock_irqsave_rcu_node(rtpcp, flags);
-> +		list_for_each_entry(t, &rtpcp->rtp_exit_list, rcu_tasks_exit_list) {
-> +			if (&t->rcu_tasks_exit_list == &rtpcp->rtp_exit_cursor)
-> +				continue;
-> +			fn(t, arg);
-> +		}
-> +		raw_spin_unlock_irqrestore_rcu_node(rtpcp, flags);
-> +	}
-> +}
-> +
-> +/*
-> + * Copy up to max tasks on the exit lists into buf, taking a reference on
-> + * each. Returns the number of tasks on the lists, which may exceed max.
-> + */
-> +int rcu_tasks_snapshot_exiting(struct task_struct **buf, int max)
-> +{
-> +	int cpu, n = 0;
-> +	unsigned long flags;
-> +	struct task_struct *t;
-> +
-> +	for_each_possible_cpu(cpu) {
-> +		struct rcu_tasks_percpu *rtpcp = per_cpu_ptr(rcu_tasks.rtpcpu, cpu);
-> +
-> +		raw_spin_lock_irqsave_rcu_node(rtpcp, flags);
-> +		list_for_each_entry(t, &rtpcp->rtp_exit_list, rcu_tasks_exit_list) {
-> +			if (&t->rcu_tasks_exit_list == &rtpcp->rtp_exit_cursor)
-> +				continue;
-> +			if (n < max) {
-> +				get_task_struct(t);
-> +				buf[n] = t;
-> +			}
-> +			n++;
-> +		}
-> +		raw_spin_unlock_irqrestore_rcu_node(rtpcp, flags);
-> +	}
-> +	return n;
-> +}
-> +
->  #else /* #ifdef CONFIG_TASKS_RCU */
->  void exit_tasks_rcu_start(void) { }
->  void exit_tasks_rcu_finish(void) { }
-> 
-> -- 
-> 2.39.5
-> 
-> 
+-- Steve
