@@ -1,67 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044554;
-	b=fnc6zv9/KyHyFuxauuCEHOXBmS+dezMuW86MizZyDJauD+Dryy47+GPtzrxdvfB0O8Hm
-	 pdm02uwTMpyfAEi8DTu43khTHVGzJsFI3dl8Usg6AfyGNUPBfa8Ir1ZwG+101mGgBOh8f
-	 WMu7lULuz1FAave6DvB80SP4nvbOZ2NcYpauzAdKUwL1Agpee+L0Zm1zE2pxQIR0Q96O4
-	 oDXk13gY+bF14IUDqFEnfdxpgf1u83swp2QBB8JpwsT0FOLlZKf+wAQRaZwHo7BD2r8k6
-	 OmhoSxLZ0Ji+LqGadB7VJBaqtL6cNTt/zFWlq6VUXG66pdTF6LiRySz8UTnWZYElOUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044554;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:In-Reply-To:References:Message-ID:X-Sender:
-	 User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
-	 X-purgate-ID:X-purgate-type;
-	bh=NTa0sm/pZnr6f7oENFThuR1y4JLWu8Y3taVxE70Bdgc=;
-	b=Zzu7gxTDaimacx0uk9m/gk42+m1Jt5og64AWma/1bn1wet1xBhfAVrjcEu20hpT77S1V
-	 htqQaLR+XSE54q1pemM1dT8aGozzDNW9BUwyCCKmbdV+OPEnPNn2U0iJ7FM8IGMdMzgSJ
-	 jpNGHUdtmdHwWXnPbkp3chtL9X+ZWd+0JPPwGRuO3EhSlynfX3jtqh3r7i8sIyhnGJE4C
-	 5tuPG8fgkqhIvh0on6MYup6tEwmYaMUqYvCH5lvoXBRbjwHzG4+QfO7qDvtM3LY2f7O0+
-	 eEVcor2LYsWCX4pgofX5YbCEG1rVRPmZM/XKiZEh9llsp6bzztOv7KsqF1R8vgarSJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=GGvBceVM;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.96
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796044556;
+	b=jimKbgdGdLN/zfDAQzA7PFPeZc3zQDeHuB0UIpxeaLl1zJspMAdvOvBNqrsIqnmWyCWR
+	 FzagBxiBz0xZXThkqJfTsGiJBUZOAUn41/BPW8WggyyHTsbnhW0z1UIuGAmk2OqHwbUyM
+	 2n9GnmPhGP6M6Kbz4hxPrgM//5r+hotrNtFmNomZF2V0RxkP6G23EN+y7+8vYKMO5ifkh
+	 EDDhm4c7DtMKUkSztF2TmCmZj+shhiaOeatixliHw2sBSWGYOvw5dQw9imjVBxgLGAT6L
+	 cFsAkdRxpMTT36fBqCkR43g6qSLcMMfKggpcGmXxGtFFUFasLlZOMFyq8ycWq90p90A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044556;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=l9Hj70TR3dg73cwdCEgShAVMasV2Am03+jwpUwULCX4=;
+	b=pNmZoecTxmGWidQ8KE35J2O7CLX1n8n+ctnMbS2m8U3otRwdZ7D17SKd51Spz/pSbwX6
+	 pk7oQlNP3MjI82pa1hHin/ffSVLLQ7jreKFBA7RWhzycLFWmMbXses9/790i4s2JPlDqo
+	 zrp6tT6TM1SUR6jnbUJPgyWAXGVaL3Jj3MXtxl3n0pFRRa/BBlV8sC+YaiYxshq2BzRR8
+	 Nd6KlqzYX2FwLn/FT/8pMMSTs4EbKaRte/MCdAxcjtwoXLloXXCWBbptIkCyHOM9bi2Dn
+	 UuOP66GDX257VK1eTXYxUthfLN6grA4FByI2Z0ydcb+1v37Leq3eaOyzlo/hJlg822g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=a6M4mxJJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.96
+Received: from LO0P265CU003.outbound.protection.outlook.com (mail-uksouthazon11022096.outbound.protection.outlook.com [52.101.96.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEB8606A31C;
-	Mon, 30 Nov 2026 13:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FEB8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8D4606A338;
+	Mon, 30 Nov 2026 13:15:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA8D4606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=GGvBceVM
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6808fbbbb6=fe@dev.tdt.de>)
-	id 1xY1ER-00AhN2-8k; Mon, 30 Nov 2026 14:15:47 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <fe@dev.tdt.de>)
-	id 1xY1EP-00FfQF-5B; Mon, 30 Nov 2026 14:15:45 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796044544;
-	bh=NTa0sm/pZnr6f7oENFThuR1y4JLWu8Y3taVxE70Bdgc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=GGvBceVMyMjn7PKGDLwqzN7GxdagoFqgr9+YStmFbX0Yq/fnbImhq4WXxR1lKiaXz
-	 sk3IYhs/5EswMR+dtEHsMXSy+O9YhyJR5WeloG1BwbNfFj1tIabkeT61sPi8ODoK27
-	 NDM57EowM7+KoGHMOcmaIW7q9B9pPYL+SBBIFlOfeQml5LD44+I2FR2d8uTOxWkiCk
-	 pG66wBHk/pljnRo0T2QaC+H3ZVyEBn7DxE8XpWNmgjZxV4KnjjIyJonKfeUHDiWSmK
-	 aG9uqbowZQ4nQsRlI88uRgMka2Q5KjA2iYsozwdIRB0dbJuIw040irHKF7t/KmIVtx
-	 1vrVhn16wkqfg==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 7969C240040;
-	Mon, 30 Nov 2026 14:15:44 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 68BA5240036;
-	Mon, 30 Nov 2026 14:15:44 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 180342A88C;
-	Mon, 30 Nov 2026 14:15:44 +0100 (CET)
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=a6M4mxJJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q9W53dpqfOLwmMmavkUYMsvdMPtDAUN9krPoWRBezQVWcNx80kSarWZp+78rSZN+zVaIC/FR0qXzujVzodwNB5wrkgSmTmy+KBC+irG7rStwggsMbpF5ooJWedL5L92Ff1+vMOdvjTljtDrmU3AU3Uzjv8qtJw1KkqzyxmxJxon2NA0HhzgHHw5IKkaaEY4soYdUBaGb3wT9ZtMYU8ZGBzeM52NTpwtNoOPF/B/+REfgahfqW7c2PdHL++bifMk6MfK2JSxELEYvFoNKsemJKGSxWk2+UVh/WVxKADtZHddYLp+9QuYh2J4p7c61IorJ6TPhRuRo14tsiF6AL6PQxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=l9Hj70TR3dg73cwdCEgShAVMasV2Am03+jwpUwULCX4=;
+ b=gBS+wA0oiXyD6HbCfTg35G8Z+h+N4eN+lPa6XkGkTOZs0trv7j8FpxUWkH3kTuAiU5yrFmfZkaLn30eE7u7MF6lr1qV4sU0p+C6Pj3YJs+6JvJzZuHpUGvYpyDXk/+VlMqcTkadNmv6DEDAi+mfJ3Xzimt5BO+OiNHR1Jb729jSxCqXN2GKBCh28+jhdyYje/lrAZgIJ045OvoIq7i5AyHRG8OINEN+OhMKa7EVA1c/OH+Cb1EvBDhrIp7J+UZcZkgap+JzV4e0bYu3E1yQ59VFzJdjUxcrD3ZJ8W5qBPgXg4J4U1eUofUwmiHY/lutK0YZWkS8/LtGHSa5SAhs/dg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=l9Hj70TR3dg73cwdCEgShAVMasV2Am03+jwpUwULCX4=;
+ b=a6M4mxJJs3XNCam4/1CJKYOZMzfltVNbkmImlmnHfdLHrzy7oJHG/T/QfQ3TIWdGc4FyPr0ZHnlJZQd5o5J0SECLY+lJS4RYwy4G32O44xgzEq54RKOm+WHdlYx140wyPNUhHjVMxOLLKrqpKpDOL7m7v18hHCaTfIVCqCFhyLY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CW1P265MB7819.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:213::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 13:15:50 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 13:15:50 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 13:15:49 +0000
+Message-Id: <DN8KNNO02144.2THNNXT8PHD31@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>, "Alice Ryhl"
+ <aliceryhl@google.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
+ handlers
+X-Mailer: aerc 0.22.0
+References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
+ <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
+ <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
+In-Reply-To: <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
+X-ClientProxiedBy: LO6P123CA0010.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:338::14) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,60 +108,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Date: Mon, 30 Nov 2026 14:15:44 +0100 (CET)
-From: Florian Eckert <fe@dev.tdt.de>
-To: Priyanka Mani <priyankamani2100@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] leds: ledtrig-tty: Fix memory leak in ttyname_store()
- on timeout
-In-Reply-To: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
-References: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
-Message-ID: <e211ea988a757788ba073f88c7999464@dev.tdt.de>
-X-Sender: fe@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate: clean
-X-purgate-ID: 151534::1796044545-534B212C-87C0633B/0/0
-X-purgate-type: clean
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB7819:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7d5c9ecf-7220-4186-12ef-08df4ee40e0e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|7416014|10067099003|56012099006|261026121527099003|18002099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	p1RiYw1tZknnno9jh290Ng6gZ0Qg8ce4ipMpjpETQZ9dhG7ltO4Ei0ez03NcacXxsh9C4jOtAY/0rslbQXjQWexMWyjWh8VgeH2fhGST+IzeF175GSPXCi7JuVQS4HX4p9iH6fbTB5M88j943OQfP7p3mxMSBRznnPB0rmXBcykv4+jAdzcDencTjWNi5HihSkLJ6pXrhTt35GCm8SaefFANLSrSx1pf4o+RDioRWj7AIAZzeOffoB5hE4MVHcUE/tguONT1hgcbIa4nyPdGBpiDQfXkANb+vxm+eTQpmRiMdfSQiwbs+kUyJujr6JYTq89cv93+72vTtcQxDzWEKvQalnXMdMuIT73ZY6gNMnalp2Kz1B4BxqMQ4Rqg9eQu5EWF/TazG0AUFjfC6Ev5QYQ1peKmceoiXRBWGKMoF8yd7KDaSItbrdZqcOR0mWV2c5Fy1ACoEeNYwOJ7Bx8hT/3IuxnCVMoedjDM8jzbLQk6BdkAvXGZVsTxTnea87UilvsRucyqjZFG5gXoUiCjfGFYgHFQopBNFqvKbyQeNUyS0y1B8hcqJumQp2KJJPIV4uv1eI7Sbs3m9C+mwkI+//FDKO56CtN++HAcKjkkyhKZPWQ/wPtyUqjNjlGWbDBgC8kt3Qhk0UpWf1RgWrX675j//7pC/aP2dNtOOZ4n3LA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WXBYek1mR2hZNUFYcDFYZkZSb3IrVVpBbGFrdXNFRndRQTYzTmpJV0JzaElN?=
+ =?utf-8?B?NnJueUgyMGo0RjJzZkZNUmU0NzZ1eWd4czZTTmxoRStMckVWRk1HNG84NUJt?=
+ =?utf-8?B?UWMrVE5pTmJPcEZMQmxWWkZZY0UzcFBOQlo0QUtRZkQzZWszQ2pNZkQ0cjEw?=
+ =?utf-8?B?Ui9oTFViaGljckgwVkVKeTJmcm9oUW1mRjh1N2h4aUJFM2dzaGoycFRFWHFR?=
+ =?utf-8?B?Q3kzZWlrSmZPdUJoY0RraG5vejFHdjY1U242a3JCUythWmUwcGY4ZkFzTlg5?=
+ =?utf-8?B?dkNCREdQakxLZEIyeElYNjBKbmdZdFphVEVDdG0xM3FoeS9NSUJrOHhWdHNp?=
+ =?utf-8?B?L0ZlN1NTOWp5Vmd5R2YrRVBQcnUwRnBxUjFtclBTZ0NvMjVwTFQwMzMveWxo?=
+ =?utf-8?B?ejBPdjVtUVdkTXJMMWU5cEx3VE84MU41RHF4UFo4b1Qyb1RyV2xBMCtaWnQx?=
+ =?utf-8?B?dEltaGxuYkR3REl3OURyV0xlWC9BZUVCeTBpaFdZQXZNeUo4YUJ0VkNJUEpB?=
+ =?utf-8?B?NWJocXliQ1B1UWd6L3VjdEZsMEdsK2RMczBtK3FWQXhvN3ZVMS94Y2E1N1dD?=
+ =?utf-8?B?YXFMWFRYd2trMGdRNmFpQjdlVE53L0pGeCtVNnQ0ODREbDJ4NG53K2pTaHBD?=
+ =?utf-8?B?Z3ZqZ011aDRzdUJ1dHVRWm9jMm1qakFJamtHR3l4czhzeFBWN3VDaG5qMmZF?=
+ =?utf-8?B?enRrZWRYa0pPZDUrZ0t4V2FmbGVLSE0yWk1hdHJRNE15QzNOdXFyWDJBaG03?=
+ =?utf-8?B?a2p4RUtjVzYydFZsbysrZStKVkMwc05HQ3hJZ1NSR1ZTK1BwckZGcDl3UTI0?=
+ =?utf-8?B?Q0JSSGd3ZXczeERiM1pqdkNhamxoYVF2d2ZGN0xQdG16K21iRGdYNGovUTBy?=
+ =?utf-8?B?ajJPa0VrWlFQRGpWd1g0a2RQSitZYjU1S09ZYXlab0hSaEVKSEg3b0Y0NU5W?=
+ =?utf-8?B?K1FaSGpHcHZYT3RsR2hxSHhHL1NVczdHSGZsS3ZreG9mTDVTK0xMRVRQOFFT?=
+ =?utf-8?B?dEVyNGFkaW5KK3AwVEl4M09DQ2dVWi8xREsveXkwRUhZZzBLc3l2dGVNQzBE?=
+ =?utf-8?B?T2JPZjZTN1YvZ1dKSEk5Z0ZiNysxN3BqMHJRVWFGMnRrTjd4OHlRQTNOS2du?=
+ =?utf-8?B?UVExb09ESXZDS1JEOFhhWjJaMFRQNlBpd25VdFIrWFBic2VkNFRSZDg2L3Vt?=
+ =?utf-8?B?YnF0S3RrMGh5WDdoekw4VlJqcEhrdGdUTzdabnRCQTBSbUZHVER0YTJaL3lz?=
+ =?utf-8?B?NVEzdGRSWCtBM1lMc0xpUTdya3FzL3R5c0tkcCtaZ3VPTXdlT0ltbHNqdm9r?=
+ =?utf-8?B?Z0RzWGtTVVN5QU1FL1VZN1lRVGFrZWdGMkZSOUpLUlNJK2ZUelJqUFd1YWk3?=
+ =?utf-8?B?OVdxWWJNSEw5R1ExOU9ZUVpnK1RWbHJOWlg4UXlqa01IZTRTYkU1R0J6QXFT?=
+ =?utf-8?B?amcrcXZJaVBBQkk1ZWk5UUNsQ0IwaU9ZZG1uc2Fmbnh1WXdxY3hXUllXNXNR?=
+ =?utf-8?B?dU1WWEdON29GdHFQcVVSYkRCaWdDZUwvYnpiZWNJWmpzTFZJNEd3UDhoM0wz?=
+ =?utf-8?B?am5vUk55UXZPRVJHTVZpUE9uYmg1dXlhWHNScnJPNEM4SmZyOHNIaWIxSS96?=
+ =?utf-8?B?RFJsSk51M1FnMllwSDlIM3FsK25SanJ0L2tHRmdybjFNNDIxSEtzalNxVjNz?=
+ =?utf-8?B?cGgwbUVzMWFlRDFLMlBiSDM5T0t3SWVmcndqYnhxenNvUS8wWU0xN1hHZEFp?=
+ =?utf-8?B?cXN1RTRpRGNFbU5sVnVPR3hVNm5pNHhDbDFRL3c2Ymd5dm4vWG90eXV4aG80?=
+ =?utf-8?B?V1BaNXdrQ2t0ZmhsZjNVYmJKSEhxWStLekZUdGc5RTBVSmsySzNBZzZoVm1Q?=
+ =?utf-8?B?RUphRFRQck5XWDAxV2pWMmNmM1U3eC9HM21vWHFVRmpiSGlzMVRlUS8za25z?=
+ =?utf-8?B?S2NIOE9oYzU1VmppTHJGN3RnOS9wQU1UOVd5RWdtNVdOSlBSZUJJNElTMkhJ?=
+ =?utf-8?B?N1RKalRCdnRmYUkyL3B2VSt0eUw4VHVRVmFIdUIxY2pWU1hVOTRCR0JDR2kw?=
+ =?utf-8?B?VkxHMzJSdDhYY3dHYkF1YUxrdGRsRkptNU54dFhkU0NjRkNRazhpbU95VHlz?=
+ =?utf-8?B?UzhpdlZiQVptZGZoVzljOG1DTVNVRkZMNWlHcVY3NFBzWXRnNGJnZk1TbHFN?=
+ =?utf-8?B?alRYUGRVeE5TczFJTTBWSkd3L004V1A0bGNicUhrWXpCRW9HYmNoRG9ZUVpP?=
+ =?utf-8?B?cDhGc2RsWm10YmRVNXJvRWY2b2J5UUJoMWwzS3pWQWJaT3NuUHpRVUlJRzg1?=
+ =?utf-8?B?WWFHdDdVNGcxRE1ZV1Q5YkQyZkhlZE0rWG4xU2FlNlZDYWZzRFkrdz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7d5c9ecf-7220-4186-12ef-08df4ee40e0e
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:15:50.6947
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: e22ZZMUIflCbnSHxH3pcX9QWhBF6p+V+BSVQ8ktJn5BdU7P3hoaq3JGGbYEusO+Sn6S13Dwi4LcRTMz2C1aabQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB7819
 
+On Mon Nov 30, 2026 at 11:48 AM GMT, Miguel Ojeda wrote:
+> On Mon, Nov 30, 2026 at 11:18=E2=80=AFAM Alice Ryhl <aliceryhl@google.com=
+> wrote:
+>>
+>> While teaching the Rust for Linux course,
+>
+> Without context, people will not know what course it means. Maybe add
+> the company name?
+>
+>> integer, so it's not clear what values about i32::MAX would mean.
+>
+> "above"
+>
+>> This means that there are two ways of returning a
+>> negative value to userspace (either Err(err) or Ok(-x)), and that
+>> userspace cannot distinguish whether the driver did one or the other.
+>
+> Yeah, I am not thrilled about having two ways that look different but
+> do the same.
 
+Yeah I agree, I think the EB of overflowing return turned to ERANGE is bett=
+er
+than two ways of returning an errno.
 
-On 2026-11-30 08:59, Priyanka Mani wrote:
-> ttyname_store() duplicates the user supplied name with kmemdup_nul()
-> before waiting for the trigger work to complete. If the wait times out,
-> the function returns -ETIMEDOUT without freeing the duplicated name, so
-> every timed out write to the ttyname attribute leaks that buffer.
-> 
-> Free the buffer before returning on the error path.
-> 
-> Fixes: 76675f69bed5 ("leds: ledtrig-tty: Replace mutex with completion")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
+Best,
+Gary
 
-Reviewed-by: Florian Eckert <fe@dev.tdt.de>
-
-> ---
->  drivers/leds/trigger/ledtrig-tty.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/leds/trigger/ledtrig-tty.c b/drivers/leds/trigger/ledtrig-tty.c
-> index 3725571144d9..dde0d4172301 100644
-> --- a/drivers/leds/trigger/ledtrig-tty.c
-> +++ b/drivers/leds/trigger/ledtrig-tty.c
-> @@ -94,8 +94,10 @@ static ssize_t ttyname_store(struct device *dev,
->  
->  	reinit_completion(&trigger_data->sysfs);
->  	completion = ledtrig_tty_wait_for_completion(dev);
-> -	if (completion < 0)
-> +	if (completion < 0) {
-> +		kfree(ttyname);
->  		return completion;
-> +	}
->  
->  	kfree(trigger_data->ttyname);
->  	tty_kref_put(trigger_data->tty);
