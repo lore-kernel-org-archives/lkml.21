@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069075;
-	b=BJtwxR4ix9WhCM+Qt7Jqu/I4fUV2N+OI99JG4XuPvD24bmA+t6dOuwacqOEnhs2HlyxH
-	 EShsSwjnS+FmW/Ufqx1ASnFsgvCxBLN2zRrPMSAv+PU5ks6WPM5j5TH7H+2ykh+S4g7q2
-	 rqqz9rkVmblVoFPMOd/MBBO3lMBZp1E0miGrJ7j993sl/ffyKkOUecXSfR4gM0IDY4eU7
-	 puuBz28QyfaxjGB6zm2vAFE/OhlUgSh1CZGnhK4NjqpsKwxqpMb7hpO+DmVBOAp72HMw+
-	 qGFNR+5xKkmCtiRPQb+FCHN/IRr/e0EAVmQzdEtS0EuQK3rWHJbo8qQHULn9djdO+mQ==
+	t=1796069144;
+	b=beTxX8yoAk4Ztpp2jX2NVs1OxS/ifEZCnVJZm4I/k4vX7POeMt/4DjAqSohmESJUAxq9
+	 XTE5AdX+VePUHdZd1/reJ8ezoAj3N5DFDHK6wcbTKo9kHz9AhEIb5y2zZcACxgJ13NXQ6
+	 46CfRdJwNqCcWtYB9FEWmadcrfqHp8ociuZXH5Kiyg+lM25Qvyxk7gJEM/R+62wgvKCtF
+	 9cR89tck2tP7J1gVlW/RiQJMagcZHxe6u+QgB6Ef1AbZrwWAHzYeOhZIo7qAHOICk5Oj8
+	 KS5WN6aqgEFbaE2EUtx3expXR4eqUiUqr7kZn8ZhfiD+/4jXsdTIQGrcmo1ldWTxZMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069075;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=Bz0uvCqIw7oZ4oP0as5LW5YHv5SpHbYz+gwmBfVL+LU=;
-	b=Bdsj7tZCqSpoTPlootv3/SkA5CMXs19sR2Mmznw8O/7U99BCaLfb4jX05CETMVL4cpAD
-	 4BXR/cM72m6+zIqcl4I0ITAmEBhjdS3b24rWBG36w3mv0DjjO3xMyxv07QN/M3JO68zy4
-	 +39t1Ekm98neQAqBsRJbKSlhLHa3R54HAqRgEQiaoPwn0huvCp9qAvgqCAYEThWsa1P1n
-	 iPqsEObG2hCvk+ZLBt2Oo6ZmZ5c3I2Cxnm5w6RYsbcRx7WoWFQeCB2506bUlgnxyMTUJl
-	 6/JHg0YDa8Cb+TjATpd6mUU/FU0pBM+nm0MC4t8axIpA+966/2QP9EGUICMzYHz7dAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069144;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jMB+m3DDrnNthyn5KkDikAG8QnaIax1ytkSmr/UdZzE=;
+	b=w2KKBIlvqmOTPhWFhjzyKPRYoT7LuVCiAv+85FBk8EvPfbF6JN3AtrGmq/d6KNrSwbEm
+	 GJ2UgxBOLUdgd7zl7KqtQ/xHu4hmFhUhZWOrw0wAnB8qaAbtzJJtNN0cTj1jNfunRsn+2
+	 eZbdLzbDATv1xacUl+qzQR8YeL9xxS2BZsRQk1LoR0KPHKSd6EGaoqwsgezXBqTpgf2xZ
+	 NoDCfrR7w5DAwqEdCwizzUtgDKTN3vIZdKzyV8lmyLEzsZf7vkWwt+HcwYvQu3iVxbfRW
+	 i1Ko6Y7STA/0SuCxQlprfwyaAnPGdD5J6e3KGIktlivY0hjhhpbk8feacD4mwkyGpuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rcpassos.me;
-	spf=pass smtp.mailfrom=rcpassos.me;
-	dkim=pass header.d=rcpassos.me header.i=@rcpassos.me header.a=rsa-sha256 header.s=purelymail3 header.b=zbkoB1h6;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=gEG1rh2s;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fYFKqbpL;
+	arc=none smtp.remote-ip=95.215.58.60
+Received: from mta1.migadu.com (out-60.mta1.migadu.com [95.215.58.60])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF2F606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BF2F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rcpassos.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rcpassos.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB6E606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB6E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rcpassos.me header.i=@rcpassos.me header.a=rsa-sha256 header.s=purelymail3 header.b=zbkoB1h6;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=gEG1rh2s
-DKIM-Signature: a=rsa-sha256; b=zbkoB1h6EwU01061mGmkN52njbGbIXF+3XY8yq6rOWU2LJq02w6xp6QEvA39uR6ZRKZeu/5rpEwwwgr0kY/oLiGA/dJD9xguAELgujU3hVZ0lZORe4uxme245997IHu2EX8wtouZqSszVBKxaJwp/CySLsH1Bxeba0nPJyqydeAVbosv5ssWJdQl6tDDyDMiPnkOUCf8kY62W3QElWLxLzPQatJvWymaenWpGI8A6pqmmvBqPLo2g6ePbakevdAoIIgmb1obp1guHjC3N8Vsf00gjwsbE9Zqwqs4z55cgz4Fn0/IclOH45ePOMfpVEV3ozEZUroD/a8m7Pc/i4fkPg==; s=purelymail3; d=rcpassos.me; v=1; bh=PkVHUwabahAjq1xJT0uaPWDlw2bXUM5djaZB+/2zdPo=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=gEG1rh2s1uT1Btwli+1gJLJxivcCvsiHauK22n0YC5Kg3rEPyBnPbRZfY4T4eTW3NU2qK09CruFIiksY+2/XOVmzh54utzZeXwMVC4CjLKjy8EoEQIkYIkLnPobk47/P7jshE2CGa0sWkc2yVL5RlWwW01dCnP6HTVzdACmSAAaVcW898YzjdzVrpmWBqCW+L0WWrdyNTBKd41JudvLgBIhJ0TQDRNGs82jnQjBk2bnFuIMfm56OYrQ/zusn/v08/s9hLyh5cNZG2x+9Xet8GXZNgA+C+MJ+e/QB1WrtghTfILohNr/RV68bcmBA/5ZpkxFIk18oo5DEGhxraECSdQ==; s=purelymail3; d=purelymail.com; v=1; bh=PkVHUwabahAjq1xJT0uaPWDlw2bXUM5djaZB+/2zdPo=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 45355:7809:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1122443260;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 20:03:32 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fYFKqbpL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cWEnYVSHbvdmQu86yvcwqqPsPiR/WIJmhDne9jebVPE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796069140; v=1; x=1796673940;
+ b=fYFKqbpLgpeaJXxJzlEU4HbKuGpeDAtXofeRMNTxycdT69Ah6kQVExOwbk58I8I9H9r6rRl5
+ VdqF3YCGLaErFvLknqCW8AG6u4Oq5FJZW0+0fuXtU2KLFS8WmWP831jgtxwBTVscNfaV1Z3mZzp
+ 9eVb24tQ38R+P1beyWzhkU6g=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3475e92e0927e5d4;
+	Mon, 30 Nov 2026 20:05:33 +0000
+X-Mizu-Trace-ID: 3475e92e0927e5d4
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev>
+Date: Mon, 30 Nov 2026 20:05:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,96 +57,307 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from
+ kvm_mmu_cache_min_pages()
+To: Leonardo Bras <leo.bras@arm.com>
+Cc: ljs@kernel.org, maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
+ joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
+ yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org,
+ mark.rutland@arm.com, kvmarm@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com,
+ rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
+References: <20261130143039.867874-1-usama.arif@linux.dev>
+ <aw2VqAAs4yhdeqY7@LeoBrasDK> <73b7f0a4-9cee-4fad-ae61-667dafd035f9@linux.dev>
+ <aw3AnC5-mg-do28R@LeoBrasDK>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <aw3AnC5-mg-do28R@LeoBrasDK>
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 17:04:11 -0300
-Message-Id: <DN8TCBLIWD2B.1P74O5469HOL5@rcpassos.me>
-Subject: Re: [PATCH RFC 0/4] HID: logitech: add Bolt support with HID++
- input handling
-Cc: "Rafael Passos" <rafael@rcpassos.me>, =?utf-8?q?Gr=C3=A9goire_Stein?=
- <greyxor@protonmail.com>, "Alexey Zagorodnikov" <xglooom@gmail.com>,
- "Oleksandr Natalenko" <oleksandr@natalenko.name>, "Roman Stingler"
- <roman.stingler@gmail.com>, "Lovekesh Solanki"
- <lovekeshsolanki00@gmail.com>,
- =?utf-8?q?Kate=C5=99ina_Medv=C4=9Bdov=C3=A1?= <k8ie@mcld.eu>,
- <linux-input@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-From: "Rafael Passos" <rafael@rcpassos.me>
-To: =?utf-8?q?Erik_H=C3=A5kansson?= <erikhakan@gmail.com>,
- =?utf-8?q?Filipe_La=C3=ADns?= <lains@riseup.net>, "Jiri Kosina"
- <jikos@kernel.org>, "Benjamin Tissoires" <bentiss@kernel.org>, "Bastien
- Nocera" <hadess@hadess.net>
-X-Mailer: aerc 0.22.0
-References: <20261002-bolt-input-rfc-v1-0-333e1f350586@gmail.com>
-In-Reply-To: <20261002-bolt-input-rfc-v1-0-333e1f350586@gmail.com>
-
-Hi !
-
-I'm happy to say this patchset it working great with my MX Master 3S.
-On Bolt, and on Bluethooth.
-I run it "raw", without extra software (like OpenLogi or Solaar).
-
-Tested-By: Rafael Passos <rafael@rcpassos.me>
-
-On Thu Oct 1, 2026 at 7:23 PM -03, Erik H=C3=A5kansson wrote:
-> ...
-> Finally, thanks to Rafael Passos for the original Bolt HID++ wheel-event
-> work. The related Magnetar-OS patches were also used as inspiration:
-> https://github.com/Magnetar-OS/logitech-bolt-hidpp-dkms/tree/main/patches
-
-Sorry it took so long for me to test it again.
-I was so busy with new work and life, that I lost your RFC email.
-I'll keep an eye for future revisions and keep re-testing it.
-
-> Signed-off-by: Erik H=C3=A5kansson <erikhakan@gmail.com>
-> ---
-> Erik H=C3=A5kansson (4):
->       HID: logitech: add Bolt receiver support
->       HID: logitech: handle HID++ thumbwheel reports
->       HID: logitech: divert M650 side buttons over Bolt
->       HID: logitech-hidpp: support ratchet wheel
->
->  drivers/hid/hid-logitech-dj.c    |  33 ++-
->  drivers/hid/hid-logitech-hidpp.c | 471 +++++++++++++++++++++++++++++++++=
-+++---
->  2 files changed, 464 insertions(+), 40 deletions(-)
-> ---
-> base-commit: d72f75f1d9c038ead2588b42de6c2531e3b80bea
-> change-id: 20261001-bolt-input-rfc-9748607cc6b2
->
-> Best regards,
-
-And if it helps, this is the kernel logs when I plug the Bolt:
-
-[  823.168566] usb 1-4: new full-speed USB device number 16 using xhci_hcd
-[  823.506680] usb 1-4: New USB device found: idVendor=3D046d, idProduct=3D=
-c548, bcdDevice=3D5.03
-[  823.548412] usb 1-4: New USB device strings: Mfr=3D1, Product=3D2, Seria=
-lNumber=3D0
-[  823.548415] usb 1-4: Product: USB Receiver
-[  823.548416] usb 1-4: Manufacturer: Logitech
-[  823.588321] logitech-djreceiver 0003:046D:C548.0014: hidraw1: USB HID v1=
-.11 Keyboard [Logitech USB Receiver] on usb-0000:0d:00.0-4/input0
-[  823.598311] logitech-djreceiver 0003:046D:C548.0015: hiddev0,hidraw2: US=
-B HID v1.11 Mouse [Logitech USB Receiver] on usb-0000:0d:00.0-4/input1
-[  823.603277] logitech-djreceiver 0003:046D:C548.0016: hiddev1,hidraw3: US=
-B HID v1.11 Device [Logitech USB Receiver] on usb-0000:0d:00.0-4/input2
-[  823.610160] logitech-djreceiver 0003:046D:C548.0016: device of type Bolt=
- (0x10) connected on slot 2
-[  823.614224] input: Logitech Wireless Mouse PID:b034 as /devices/pci0000:=
-00/0000:00:02.1/0000:04:00.0/0000:05:0c.0/0000:0d:00.0/usb1/1-4/1-4:1.2/000=
-3:046D:C548.0016/0003:046D:B034.0017/input/input50
-[  823.614276] logitech-hidpp-device 0003:046D:B034.0017: input,hidraw4: US=
-B HID v1.11 Mouse [Logitech Wireless Mouse PID:b034] on usb-0000:0d:00.0-4/=
-input2:2
-[  823.623319] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:=
-02.1/0000:04:00.0/0000:05:0c.0/0000:0d:00.0/usb1/1-4/1-4:1.3/0003:046D:C548=
-.0018/input/input51
-[  823.623367] logitech-djreceiver 0003:046D:C548.0018: input,hidraw5: USB =
-HID v1.11 Device [Logitech USB Receiver] on usb-0000:0d:00.0-4/input3
-[  824.257135] logitech-hidpp-device 0003:046D:B034.0017: HID++ 4.5 device =
-connected.
+Content-Transfer-Encoding: 7bit
 
 
-Thanks,
-Rafael Passos
+
+On 30/11/2026 10:29, Leonardo Bras wrote:
+> On Mon, Nov 30, 2026 at 05:31:19PM +0000, Usama Arif wrote:
+>>
+>>
+>> On 30/11/2026 07:26, Leonardo Bras wrote:
+>>> On Mon, Nov 30, 2026 at 06:30:39AM -0800, Usama Arif wrote:
+>>>> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+>>>> fault that may need new tables refills the vCPU's memcache to
+>>>> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
+>>>> one table per level below the preallocated root, which is
+>>>> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
+>>>> frees the memcache, so whatever a refill leaves unused stays allocated:
+>>>> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
+>>>> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
+>>>> 25 MiB of stage-2 tables in use.
+>>>>
+>>>> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
+>>>> VM's stage-2s instead,
+>>>
+>>> Why 2? New heuristic to replace the current one? :P
+>>>
+>>> But really, do you have any performance numbers for 1, 2 and 4+ worst-case 
+>>> block split maps? That would be good to have as a reason for picking a 
+>>> multiplier.
+>>>
+>>
+>> 2 is the smallest multiple that does what Marc asked for on v1, a
+>> capacity that covers more than one mapping per top-up [1].
+>>
+>> I put numbers in the commit message below and in [2] for using 
+>> a fixed value of 40 vs 2 x kvm_mmu_cache_min_pages() and didnt see a
+>> regression so didnt see a reason to test other multipliers, as that would
+>> just be wasting memory without any performance benefits?
+> 
+> You tested for 2x, I asked if you also tested 1x, 2x, 4x, and so on.
+
+Ah sorry, maybe I am confused.
+
+So the reason I am saying I only did 2x is because Marc asked for a capacity
+that covers more than one map per top-up (so that ruled out 1x),
+and using 2x didnt show any regression for block splitting and faults,
+so I didnt see a reason to test for 4x as thats just allocating more memory
+without any benefits.
+
+> 
+> I am not 100% sure Marc asked for a multiple like that, but even if it was, 
+
+Ah no not at all, Marc just said he wants more than one map per top-up.
+
+2x was something I did. I asked if 2x made sense in [1].
+
+
+> he seems to be worried about performance on block splitting and re-faulting 
+> (as you tested). Having 1x, 2x and 4x at least would help us better 
+> understand the kind of impact that would have.
+> 
+
+Sure! I have attached it below.
+
+>>
+>>>> so that each refill covers at least two
+>>>> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
+>>>> stage-2s, and a memcache's capacity can't change once used, so record
+>>>> the largest value as each stage-2 is initialised. The VM's stage-2 is
+>>>> set up at VM creation and the first shadow stage-2s by the first
+>>>> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
+>>>> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
+>>>> the same capacity, so arm64 no longer uses the value of
+>>>> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
+>>>>
+>>>> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
+>>>> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
+>>>> host above and on a production host also running 101 VMs with 4 vCPUs
+>>>> each, both with 64 KiB pages and 48-bit IPA VMs:
+>>>>
+>>>>                      memcaches                saved
+>>>>                      before      after
+>>>>   host above         986 MiB     81 MiB       905 MiB
+>>>>   production host    869 MiB     <= 101 MiB   >= 768 MiB
+>>>>
+>>>> A memcache now refills at most once every two tables, as a capacity of
+>>>> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
+>>>> for the median vCPU, one VM at a time:	
+>>>>
+>>>>                                         40           4
+>>>>   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
+>>>>   1G block split, then refaulted        2.7-2.8 us   2.8 us
+>>>>   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
+>>>>
+>>>
+>>> Would be nice to have numbers for 16k and 64k as well, as longer tables 
+>>> may just in case longer tables have different impact. If you run them, 
+>>> please share the numbers for the whole operation, instead of a per-fault 
+>>> version, as well as which code you used to test this, so people can 
+>>> reproduce if they want. 
+>>>
+>>
+>> I tested above with 4K, 16K and 64K base pages and the numbers are
+>> similar, i.e. no regression found.
+>>
+>> Full disclosure, the benchmark was generated by LLM and I didn't
+>> want to put LLM crap in reply, but I can share the raw results and
+>> benchmark if you would like.
+> 
+> I think it's now even more important that we see the tests, as the 
+> LLM-generated one could be measuring stuff wrong.
+> 
+> Also, the results are important, mainly if they are composed with the 
+> multiplier in the previous comment.  
+> 
+
+Sure, the tests are at [2] and [3]. You need [4] if you want to iterate
+quickly.
+
+I ran them on one Grace host (72 CPU). The minimum is the 3 pages with
+4K and 2 with 16K and 64K, so the capacities are:
+
+               40    4x    2x    1x
+  4K           40    12     6     3
+  16K, 64K     40     8     4     2
+
+Each run creates 16 VMs with 4 vCPUs, one VM at a time. Each vCPU times
+its KVM_RUN with CLOCK_MONOTONIC until the guest exits through MMIO at
+the end of the phase, and the programs check that every store landed.
+Each cell is the median of the 16 VMs, given as the range over 3 rounds.
+
+  split   kvmsplit. Each vCPU writes one page of every huge page in its
+          1 GiB share, so stage-2 maps them as blocks. Then dirty
+          logging is enabled (no eager splitting) and each vCPU writes
+          another page of every block, so each write splits a block and
+          allocates a table: 512 2M blocks per vCPU with 4K, 32 32M
+          blocks with 16K, 2 512M blocks with 64K. Time per VM: the
+          slowest vCPU's split.
+  sparse  kvmsparse. 8000 one-page memslots per vCPU, one last-level
+          table span apart, so every fault takes a table and the
+          memcache refills as often as it can. Time per VM: from the
+          first KVM_RUN to the last vCPU's exit.
+
+  ms per VM          40           4x           2x           1x
+  4K   split         2.59-2.82    2.60-2.68    2.60-2.66    2.65-2.68
+       sparse        31.4-32.5    30.4-31.5    30.2-31.9    30.3-32.1
+  16K  split         0.157-0.184  0.197-0.205  0.198-0.206  0.197-0.205
+       sparse        36.1-37.4    36.0-36.6    35.6-37.9    35.6-36.5
+  64K  split         0.025-0.026  0.026        0.026-0.027  0.028-0.029
+       sparse        51.9-52.3    50.2-51.6    49.8-50.8    50.4-52.4
+
+The capacity makes no difference beyond the noise, down to 1x.
+
+
+>>
+>>>> Suggested-by: Marc Zyngier <maz@kernel.org>
+>>>> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+>>>> ---
+>>>>  arch/arm64/include/asm/kvm_host.h |  2 ++
+>>>>  arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
+>>>>  2 files changed, 17 insertions(+), 4 deletions(-)
+>>>>
+>>>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+>>>> index 97332ffcb1300e..e96c6208686240 100644
+>>>> --- a/arch/arm64/include/asm/kvm_host.h
+>>>> +++ b/arch/arm64/include/asm/kvm_host.h
+>>>> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
+>>>>  
+>>>>  struct kvm_arch {
+>>>>  	struct kvm_s2_mmu mmu;
+>>>> +	/* Capacity of the vCPU stage-2 memcaches */
+>>>> +	int mmu_page_cache_capacity;
+>>>
+>>> Why add a new struct member here, if you could instead use your 
+>>> (MULTIPLIER * kvm_mmu_cache_min_pages(mmu) when you need it?
+>>>
+>>> You are already calculating kvm_mmu_cache_min_pages() anyway, so it's just 
+>>> one extra operation, see below...
+>>
+>> Because a memcache has to be topped up with the same capacity every
+>> time, and with NV the vCPU's memcache is topped up for more than one
+>> stage-2.
+> 
+> Ah, I see, the cache is the same based on a vcpu, and the S2_mmu depend on 
+> it being either the canonical mmu or a nested one. I had previously misread 
+> and thought that you were saving the capacity at the s2_mmu instead of 
+> kvm_arch.
+> 
+> I still think there is a better way of doing this, maybe calculating the 
+> maximum levels a current pagesize could have.
+> 
+> Somethink like:
+> 	capacity = VTCR_EL2_SL0_TO_LVLS(0b10);
+> 
+> Since a guest never have a smaller pagesize, this could be safe, and ends 
+> up being compile-time as well.
+> 
+
+Agree that a host-wide value would be nicer: it drops the struct member
+and the reasoning about when the shadow stage-2s are initialised, and
+it can be compile-time. SL0 = 0b10 isn't the deepest stage-2 with 16K
+pages, though: with LPA2 and a 52-bit IPA it has 4 levels (SL0 =
+0b11).
+
+How about we size the cache for the deepest stage-2 KVM can
+create, the one for a 52-bit IPA? No stage-2 can be deeper: neither a
+VM's IPA nor the shadow stage-2s' can exceed kvm_ipa_limit, and
+kvm_ipa_limit is at most 52 bits.
+
+Something like below maybe?
+
+diff -urN a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+--- a/arch/arm64/kvm/mmu.c	2026-11-17 16:28:54.000000000 -0800
++++ b/arch/arm64/kvm/mmu.c	2026-11-30 11:39:13.490652336 -0800
+@@ -1289,6 +1289,9 @@
+ 				    kvm_host_pa, mc);
+ }
+ 
++/* Two maps on the deepest stage-2, which has a 52-bit IPA */
++#define KVM_MMU_CACHE_CAPACITY	(2 * (stage2_pgtable_levels(52) - 1))
++
+ /**
+  * kvm_phys_addr_ioremap - map a device range to guest IPA
+  *
+@@ -1317,8 +1320,8 @@
+ 	guest_ipa &= PAGE_MASK;
+ 
+ 	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+-		ret = kvm_mmu_topup_memory_cache(&cache,
+-						 kvm_mmu_cache_min_pages(mmu));
++		ret = __kvm_mmu_topup_memory_cache(&cache, KVM_MMU_CACHE_CAPACITY,
++						   kvm_mmu_cache_min_pages(mmu));
+ 		if (ret)
+ 			break;
+ 
+@@ -1672,7 +1675,7 @@
+ 	int min_pages = kvm_mmu_cache_min_pages(mmu);
+ 
+ 	if (!is_protected_kvm_enabled())
+-		return kvm_mmu_topup_memory_cache(memcache, min_pages);
++		return __kvm_mmu_topup_memory_cache(memcache, KVM_MMU_CACHE_CAPACITY, min_pages);
+ 
+ 	return topup_hyp_memcache(memcache, min_pages);
+ }
+
+That's 6 with 4K and 16K pages and 4 with 64K. VMs whose stage-2 has
+fewer levels keep a few more pages per vCPU than this current revision
+though.
+
+
+> [...]
+>>
+>> I tried your MULTIPLIER * min_pages version under QEMU with
+>> kvm-arm.mode=nested: 4K pages, an IPA limit of 52 bits, and a 40-bit
+>> IPA VM whose L1 runs an L2. In all six runs, across two tests, L2's
+>> first fault that needs a refill hits that WARN_ON_ONCE() and KVM_RUN
+>> fails with EIO.
+> 
+> Out of curiosity, is it fully KVM, or are you using QEMU to emulate a 
+> 4k-pagesize host?
+
+
+QEMU emulates the host. I don't have hardware with FEAT_NV2, so L0 is a
+4K kernel booted with kvm-arm.mode=nested in qemu-system-aarch64 with
+TCG (-cpu max, virtualization=on). Only the NV tests ran that way,
+the numbers above are from the Grace host.
+
+> 
+> Is it hitting with which value for MULTIPLIER?
+> Ah, you mean based in the version that multiplies  
+> kvm_mmu_cache_min_pages(), yeah, as I mentioned above, you were right in 
+> not using the min for that.
+
+Any multiplier hits it, because the VM's stage-2 and the
+shadow ones have different kvm_mmu_cache_min_pages(), 2 and 3 there.
+
+> 
+> Thanks!
+> Leo
+
+
+[1] https://lore.kernel.org/all/d2b6e735-a685-4e79-bb39-2fb75ebecd09@linux.dev/
+[2] https://gist.github.com/uarif1/8c52fd4c1fc6f82e8fb5eb1a1ff25411
+[3] https://gist.github.com/uarif1/43164a1c3767aefff38ab5ed558919e6
+[4] https://gist.github.com/uarif1/ca0edf254a28ca1b246a6054c40016e6
+
