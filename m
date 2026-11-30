@@ -1,120 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796049007;
-	b=yRfST1ufF591Mmutkp4sjQfN9ERX86sUNC3oorcmXpeR3trsfcIf1KOPnc7rjxb0YD91
-	 ZABXDOhHdMuJ0hj8qjn2NykCwi3bhZ3PJFLy3Kwps2F4m436ze89DsFi0Xgy3lUJgeQg/
-	 aLkZSHAAp9Ut2zSMF2bwvAm0RrmrIrgVNVbSQQ0ATaOpoxX0Xm0GLDjV1gV4P0FNnrGOs
-	 VpX9QuQXqQ1LjD708y3sqkLU4Rv4WLLe1doQJxIqjne2PzPkUdBlCmgiKQJNqSfLXBLuE
-	 a9/u3lZKgD8Rt1TJG436GAJW3v1x9tsMjKEO/eaIbdGVzg58KYFuSE3fxcMBB6L5ExQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049007;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-	b=fP4qorq6gEqnF7hv1NK046HDv/lffFpkMz6eOMwB2oG4ycrU+E6Fylw+NWL0KhS+iV66
-	 wMsDWN1/yLFsee/zRgFWyuy9wTUduA5sRgu3DUjPrdO5dyeIJncWvm2dARLirI+uT72Fe
-	 UFFI1UL9UJ2tHCvYcvORc94kcsg+MRoSXq+KqDICzMYPIXJDUK/vu7Pdfa8RJjhXx4pwC
-	 M9Hln3fbVW1MOlkOiyjYFWQDcKXsNpakCkewLe9IYMkUpixHjdQNy46ERVPkpf2m9upSL
-	 aCsNMUhQ0cntEuV8U4tMQMC/hyAUbwl6J7iSyuU1KRnBr8mdtHOzmxYCkFrigGJnP/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XWrYtrHs;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VJ6R5enp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796049003;
+	b=ifuzeY/qYMuSGEnZRqIUfrkxTnpq8KBPp5orfjXdsncxgKct2fWZ9Maz5TqnBcSA8MVD
+	 /X6V+A34wnnoiyB41TgUARNYrUd5Lflht2r5GF+HnG4Jjh1ZlCvS7mEnVE+PolauB0X14
+	 wENC4lSUBh09MFWVTp3i0JR7w8eOne9CoKOknegFgISuRgIKqOq6k23AXvcAXpWElW56e
+	 iAC1yims0yQ5v3QysUMjT5QmurUmNNiNuHoKWcdmtk7/25/v52bYJjFIQPGiPiZKfXcYA
+	 f+vkkmG04DA9gYisBXV0bafq8Oa1htq69Acm7leysVP5xL29N2ZOPqOFrxu2d75PPuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049003;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=CVNM6uJNISPVS+TObfzfoEOuDNDBCtZgpTiGOVySUPo=;
+	b=RPyN1riOiegpBygE/2PhXsIZMeI+3XcSOnOAwBy4q36o47wt8ojU3aTFsl226R4G71rx
+	 FIbeQ24ctUj0eMJzkHKzyrNal0KuvHulvW+MSntuavCG+ic9vEOvvSBUjyjmJEQLZhKbv
+	 rixh/nLbqIVYnZtPepK0l9SXKGNwRqMvDzYtId2Rr6spNlSFSimDEc0Oa0qX2gAxVWHnU
+	 +VTk/MrU2wYHxMDRJwWsF1W4tHKBgT4Gv8SOH1u3n35K/Yq4QlYEhn5ubi07/UJPDynKK
+	 sJvEndNd8PvOgGsSbjtnaSoD4QiEldxnWiJcqwJXwHClZ6V1Hi0DHRsw/FboZbZyY+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ofs4cH4v;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC972606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC972606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572A8606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:30:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572A8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XWrYtrHs;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VJ6R5enp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796049005;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-	b=XWrYtrHsYUTwFYOkQEIy+uRDpzPV3oHSn47r7sJ4xYax2mb3457Jp//6+iXpB8X/d6Ab2W
-	mE89yhMGB74Fledf48XIJBY4hdTYFudZQGJ3ZBSqskS8MAfi/ZE1d6KMkiqwoMBh2/fZIP
-	RChxDdX6MgxTnJtTBTxg8Djkm2YDUCM=
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com
- [209.85.215.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-9-Ft4M5angPO6bCOr6xDGZHg-1; Mon, 30 Nov 2026 14:30:03 +0000
-X-MC-Unique: Ft4M5angPO6bCOr6xDGZHg-1
-X-Mimecast-MFC-AGG-ID: Ft4M5angPO6bCOr6xDGZHg_1796049002
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cddc4bde4adso6042571a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:30:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796049002; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CUzO51zfih/TkdqIbXi25CX4mhOpA/EWSa/8wCWQxJXZjWI97EGmfeBiUaNge8d6vq
-         dlbpOQmyvnFwaInBmR/7TU5ircbEYagcUN3p7q7VOSfMepznOw2FRi/BysM0l1kDxqPD
-         BNLdyGbIp/rEz9wdASZ6kvjoE4IDP6ylkLfy3mrvtANRKDho4cT2LB/ydRIKML+MAIRl
-         fcaV/cn0jhwphg5kTZFvF7bAtwRQ7UK4NyO/IO6FljL+G3jf788QdB0cVMOV84JIPgxG
-         pI9lXI8ZHDUyuoyxGqFwW1KGr48vEL4U17dlRqSRpG1B9whNxs99bq04joXVcxB/zRR2
-         FExQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-        fh=7FDceBhq8IGvalqMbC9kkDK3czxwOvKkdYY22zqd5ok=;
-        b=JhEO8Yp4QusJsv/uzW4ZVC1YS5LGIVr8D4HM+agcm2fQ/xXxDoC+Ui6ZW5sAvrknT8
-         /zrek37FxtLwy0zUciaxcNW0mJ3jMQCddbBEYYIZCJNEjwpYyTgi8dxTVU8g0VwDdhLv
-         toTMvZW0E9UE0uZyNRp++Y9T4LPrhePqWiLbEZm4yWxwrG6vwd+3Cx2trDl0JlqyTuIy
-         d93mV/VB4xZH0XZh7sNDzTXKZI5CLJpKAZtWXDEXW5BHhRzcCTXxpZt+mBTVnyxVrUm6
-         81l2qt/srZnF4L+jPQWzEGyDia5c5mojsByBpkN+UcC82VMl7VN5bPi8wAcEhNuDaWrm
-         gWow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ofs4cH4v
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so2107698a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:30:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796049002; x=1796653802; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-        b=VJ6R5enpWBZoJ2XXX4bgOU9HniLV1D2amV1cpMM738/Qh9v36bsBlg+10A8U7pe2+7
-         78rif89IpzpCmuCTwYSM+WAgS9TwUiZB+15Xcrnt/WPNg2/N0KuRtYr20lxghoxp9hl6
-         DvfIDNos5IAmcDU74Iffa7NGleLl7N+tpnVF+aGq+aeBunUZf5LRzgPGfGHH9A+usXqm
-         UhLujC4vUqpmWp32u0wszUg+LtxEwMzp3vgpeeiS7+mhMdd0cJ3SrKo6T5uTzCYx9egP
-         SJonMbuJZMg/3NCsx2xldiF8SWK54AspdnY6WtfUiNz7Y4OSlWZY/qO56g+3+2+168Ud
-         wxgA==
+        d=gmail.com; s=20260707; t=1796049003; x=1796653803; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CVNM6uJNISPVS+TObfzfoEOuDNDBCtZgpTiGOVySUPo=;
+        b=ofs4cH4vcG9zVjXejDxnfBYv3MdOG2PBCb7qU13wiglqHHVcHuEll1TZ7GJGkWk2II
+         QHN0PQVMLsGmB/3eUiIucnsypCeFDy5rYt2LP/DgxRnQqlLlqU8rX39BgyWe5K+4KfDn
+         nmt3sVm/Jyk195LujuB1+FqLCjv08WTGBw4I6SLajIWAmFDhuhu9nnb02+5Z95kGcbkO
+         7fJJUx8hnM19N27IZn61/5dEpK8nYA9KGI/kAETeW9qDk1if6Wofp8tm4wdmCKhgGGcc
+         4xnHBNdoJD++h+VKr4CJvAMgS12Il6fWMDdDK7bU0vSOYPg3hAxMVaiF1uPuWc4uuNJw
+         JGYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049002; x=1796653802;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796049003; x=1796653803;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nfukAfd2TyapQHlS93oQ6FdJHvYmJBVEG++i/BLqMzs=;
-        b=rW6f5/YWj7Q5VS9eLpudlM2gaTWWChHAYjGqvu0A8ELU33ADv+P32kAjKcunMTF42g
-         c/rG5KZTT0RToP7XFX2ufxaVg8nipqn4g2QybeD5is2Q7roqn058eBjBY8Nyy0/oIsh0
-         FIHlhtZSjtWs/cuSiKHia5fEBtdWDHnBxoaOrC/muy9o96GTW0ERC7YaV+MCKKDzjiJq
-         UCiLWQbY/HD8jzJA3ezJ9TGPMP0ZzqB2oGZMtm87hIKHFBfNjcW+MVHOoc9oTAq/D1FF
-         bKI8k0G2wijOHeAaLmqTXmVWZfAteq8glNiIAtUHZYLf9B9AXgBPXuMXaiZoMAB+S25w
-         qAxA==
-X-Forwarded-Encrypted: i=1; AL+hErFiOXoeNETwLZJicBZNtpF6J4qTjCM9fDvmfp4LN502TQ27LGmIH6n5284rP71gOsTJZCd+1qE5jpUZeas=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UuyQsfJ+b+92ieA53tb8Bg8f92YWdgzS4KIcJT+U3QBntcEnL
-	A/CHG++ZdGfp52v+TqBZ6VvbyZiB2p4REXtCT/QPjlDmyEMSO2IQqtYhX925zhkwwXSq+YhZn9B
-	nCKGooA7X7qXlE3HiolyaF0mQF8yFNiuU6gbWlGFqJojdbWltRBYF0s1abt7iTj1XmtKWYu77Mo
-	vwupruLRkTx03G8eoYNzj8omm3fhOyQIVCI8zJMYYJ
-X-Gm-Gg: AZFdTZccVGyIvU/2J98QszJZv9FcKF2yATNMR9pLdjWSi2yrqgBKiO3bFVr923qzI3e
-	4oaP61oKgBjVcy4qZce6NcNeuwV4cIjNMsknH5z9R2/0k2sGEG0xgENwf0EkUJ8vHmnY52RrgQ7
-	NejlmqGOq+AVBZMUZ7C1LanM4wKzI3C+1ssufo39EBoZFbCE90ElVHDwdX
-X-Received: by 2002:a05:6a20:6a06:b0:3f8:443c:4ce1 with SMTP id adf61e73a8af0-4014db57950mr39594538637.29.1796049001746;
-        Mon, 30 Nov 2026 06:30:01 -0800 (PST)
-X-Received: by 2002:a05:6a20:6a06:b0:3f8:443c:4ce1 with SMTP id
- adf61e73a8af0-4014db57950mr39594492637.29.1796049001255; Mon, 30 Nov 2026
- 06:30:01 -0800 (PST)
+        bh=CVNM6uJNISPVS+TObfzfoEOuDNDBCtZgpTiGOVySUPo=;
+        b=QpAQhJCKPOdpkQFOUrQPSK+WzXPDUYPmQYjlus/8fdT1mseIO9EMJjawumNjBTZaW/
+         B4zQYZOZD6i9IxGQIMNlLYVMPC63ws+mNome16EH6I1PFDCxdWn3R0yByWeHZ13k6I/h
+         dwJCdFflGyNwPu915dyMxvlP8wMKDeOQfw5BjR9VJbSHjEndY/vPLe/X+OHpR303avY8
+         lKqX92hu2D8MD1hHIniSIt/yB1u+oTV49PiH6k1gRuuSasZwcIfqLODpvqfR5i//8xSu
+         am3HcDkh27cmSfbHBntb6Dl4xcPR8ZUtP4yrFyTfW9fB2F/mBIeH3Hp/AtEdH6pOnFpw
+         wqkA==
+X-Forwarded-Encrypted: i=1; AL+hErEwq7iEPB/Q9rr6Mug+82yGo+TbvlQDWvz1CRq/CA5YMxR0AfHjfEIXgXC3Kd/Wz09jmw2AHywZ/8X//ZQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zRHJ6YcJEf0WVqm34DadRLw1kpIZOs8+z4lXP3azl4ui4L/qp
+	gOspskuitgtdIaVoF57G9ERxcSJaGLVjOguwi5IIcp7NgOMuFWpP7BQb
+X-Gm-Gg: AZFdTZdYot2WsdjKhZHrD7t+lH3E7A96CxuPy9EH/xaPWfNP0shsQoue5dFjfpIWHP0
+	cqxoODXgEPOdlDTF/V8s0kYLTuS/6quMZch/f4RK2J5LF4MrGwy1saXAJYPyJsXVCQumcB0ymXZ
+	xd6TS8Mh4j9pva1tjuDbwQa2wvXOiMAJgzynTlCW0P0kKM276EGxZCZ+3GabVXrt3esexabV/uW
+	WujtWR6HYypHEjlUYumsJXOvRDjXUeGUlle64IRP9faQuIwm/Gayrve3rEtoVHC3FSM4SGiKzRc
+	wHuwe0SkxtZps/QbJFdKzSlT7b0/dkgSydLSf5hBiRA7h1gF2FRYI2uUfJenbAkBQ3fJh9zVcc2
+	yxCl1jq3Xot9mq4hZ71ayaTPFN28F7zACs7n2E2+YHJFikhvhVez9tuUwGRJyiIWg89Z+bKQ9jP
+	Y8NEDdL3xhfdY2I340I3Cyh5/BJyt0PJNMkEYhJITf63kNP6Tz8BqifEysJpEHSdPfz2wNHFGVs
+	79WEb0p7BX0wfbv5OgGB7FqiiDb4CgQSVdvxwik4mkSOCLso0Df8TbwzkYL5W3kFozyjryj98Fo
+	gFWEAUf2fRHwKB5Sc03M+rGoQG4Aio2hR5DWpH5K1Rinj7VdbBFvN6eetZdkXGoBj7QaVso=
+X-Received: by 2002:a17:90b:2496:b0:3b4:fea3:180 with SMTP id 98e67ed59e1d1-3b4fea305f7mr10073688a91.11.1796049002617;
+        Mon, 30 Nov 2026 06:30:02 -0800 (PST)
+Received: from localhost (61-245-143-184.3df58f.per.nbn.aussiebb.net. [61.245.143.184])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5624d0b07sm10893157a91.15.2026.11.30.06.29.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 06:30:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,68 +87,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <cover.1795262546.git.chaosheng.qu.linux@gmail.com>
- <328ecfadb98649f317985124b6b49bae2d356bcf.1795262546.git.chaosheng.qu.linux@gmail.com>
- <CAP4=nvSFE95SAvysnn2ay880DgFUrqQgUY1A3pTcSTXagdiDNg@mail.gmail.com> <1795844918.22303.278378463762271@163.com>
-In-Reply-To: <1795844918.22303.278378463762271@163.com>
-From: Tomas Glozar <tglozar@redhat.com>
-Date: Mon, 30 Nov 2026 15:29:41 +0100
-X-Gm-Features: Aa3M54rNnDLEDkPC4Qhe2Wi0Uy0g-cPphWi9u7H6eenxGJDZHAVxEzQ0C7Y7tMk
-Message-ID: <CAP4=nvRGiK1Riz3uhcROOrnnkfqqdqzsTsVBbi_2gQ5oPicmRw@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] rtla: handle SIGTERM during a run
-To: Chaosheng Qu <quchaosheng000406@163.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 22:29:54 +0800
+Message-Id: <DN8M8DCCA7OQ.3V4Q71NFH4DOM@gmail.com>
+Subject: Re: [PATCH 1/4] platform/x86: clevo-laptop: add minimal WMI driver
+ skeleton and Kbuild plumbing
+From: "Nick Dowsett" <nick42d@gmail.com>
+To: =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: "Hans de Goede" <hansg@kernel.org>, "Miguel Ojeda" <ojeda@kernel.org>,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Armin Wolf" <W_Armin@gmx.de>, "Werner Sembach"
+ <wse@tuxedocomputers.com>, "LKML" <linux-kernel@vger.kernel.org>,
+ <platform-driver-x86@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261122-clevo-laptop-v1-0-881debf4d4b0@gmail.com>
+ <20261122-clevo-laptop-v1-1-881debf4d4b0@gmail.com>
+ <96a85228-50fc-1670-63f4-4234c7bf9177@linux.intel.com>
+In-Reply-To: <96a85228-50fc-1670-63f4-4234c7bf9177@linux.intel.com>
 
-On Sat, Nov 28, 2026 at 6:49=E2=80=AFAM Chaosheng Qu <quchaosheng000406@163=
-.com> wrote:
+On Mon Nov 30, 2026 at 5:56 PM AWST, Ilpo J=C3=A4rvinen wrote:
+> On Sun, 22 Nov 2026, Nick Dowsett via B4 Relay wrote:
 >
-> That matches what the tree does now.  osnoise_enable() starts the trace
-> instances first and calls osn_set_stop() afterwards (osnoise.c; timerlat.=
-c
-> does the same before its own osn_set_stop()), so a stop_tracing_us left
-> behind by an earlier run is already in effect when tracing starts.  The n=
-ew
-> value is written too late to protect the run, which is the reset-on-start
-> regression you described.
+>> From: Nick Dowsett <nick42d@gmail.com>
+>>=20
+>> - Add `drivers/platform/x86/clevo-laptop.rs` with module implementation,
+>>   DMI board check, and Driver registration.
 >
-> So I agree on both counts: the SIGTERM part is not the fix for that, and =
-the
-> Fixes: tag goes.  I would rather not send a v5 for a tag alone -- drop it
-> when you apply the patch, or say the word and I will send v5 with the tag
-> removed and the changelog pointing at c219d4ee1d6.
+> Mostly, don't use bullet lists to describe kernel changes. Only if there'=
+s=20
+> a small part of the change that clearly is a list bullets may be=20
+> warranted. LLMs in particular tend to overuse bullet lists for things=20
+> that clearly aren't lists so don't fall into that trap.
 >
-
-No problem, I will pick your patch just with the tag dropped :)
-
-Note: for future patches, rtla should also use the tracing subsystem
-convention of starting with an uppercase letter in the commit ("rtla:
-Handle SIGTERM during a run"). I'll correct that for the current
-patches as well.
-
-> 2/2 is independent of that and can land on its own.  If you want, I can a=
-dd
-> a case to it later that presets stop_tracing_us before the run and checks
-> that rtla overrides it -- but that test only makes sense once your reset =
-fix
-> is in, so it would come after it.
+> And definitely do not to describe algoritms using bullets like you do=20
+> in the subsequent patches.
 >
-
-I think it makes sense for me to include testing the stop_tracing_us
-reset in the same patchset as the fix.
-
-Regarding 2/2, I still need to review that properly. I'm thinking
-about how to simplify the patch. I have in mind two things: for the
-option cleanup, the existing helper reset_osnoise() might be reusable.
-For the SIGTERM sending, the existing check() function might be
-usable, with no duration and a timeout of e.g. 5 seconds, then
-re-check (for dangling instances and restored options) afterward.
-
-> Thanks,
-> Chaosheng
+>> - Add Kconfig and MAINTAINERS entries and Makefile wiring.
 >
+> You're expected to add Kconfig and MAINTAINERS so mentioning those seems=
+=20
+> useless detail for experienced kernel developers. We can see that you do=
+=20
+> from the diff so stating the same adds zero value.
 
-Tomas
+Hi Ilpo,
+
+Thanks for the feedback, its much appreciated. I'll improve on these for
+v2, which I'm aiming to send in a couple of days to reflect a change to
+the Rust bindings.
+
+Note on LLM use - I do use LLMs as a tool but I take all responsibility
+for any poor quality code or comments, and unlike an LLM, I will learn
+from my experiences :-).
+
+Cheers Nick
