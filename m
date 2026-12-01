@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118706;
-	b=JShxSVK/TB1oVcR5n41pANdJzOykdJ8X7hOdjJqCJ5rtw6DhouWSsYiAdnkGeRbPPTTx
-	 X8DJGXaKSyivtGLqrAdBG7Un/UjAByLeNYIw/U6gXkHzMVjBGZZgpgu4L0h72M18fhzJT
-	 M3TXvjt2UvuCXXGd8fTBFaEOjwQt6fH7VtnHE1oIX+Snj4P7DAyGoRtDK3RHo5MsTLWDK
-	 gMBRnpuGf5UmCNIVnOHxJs2HaKTh9293ujof989vMw4S94hM2L91MlWSBOu31yTyDm8V9
-	 nLVa7ZLqMdQ5mQ/UPWR6zb8gbILfauaagfB6ncIadz2G2Scehw0rXCL4qOW7T8GWaqQ==
+	t=1796118748;
+	b=UTk2g1tyF1yNuKKHkNNiWauooP08bQ9fcKoC32+eLEO3Bdykfx2RryjmcFongqKuslVR
+	 hTFoH2zsybcqg4g/2gLGxJz+1WO9n+SzTx/IPrQrc8YuMU0/ltHdd65S74a5vPj0k1EYQ
+	 Odpv5OlwDOIroAEBj33c8VNQG4u0/oyy/8f/gt5mgbZUXm40C92D0Jr5nQsAtDaoS2TqE
+	 Lz3Mnq3EgGHwI5ChPkYqL+T2au2Nb+qjRPhDZNqdIdQswBhskN1B+TpUSrluu61eOpkCm
+	 soLLmThKnGq3xiWJ2o0+P99qDTMXHteQGlK8NuOp9eN6mYq1dNBQgqlgVsAQbHcF1XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118706;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PJIQ+HmyRt+CMh1avnNkh3eAVpP+i7HOi6rEdFBVBXU=;
-	b=ym7Ujp7ibw1U+Q6WxXrMnJWj8mEYlWCpD9b/I9/n7Q0jLT9UACFL0432Z9HsM54uf9x/
-	 /GMbusJGtiGuN9syJxBWHZrj52xSTk6/W/q2ZXAIwgkE0b/RxojNatS6ChU3UQLzxfZ2T
-	 ahvzwkQ+xEsQgkJXv1wsYF50KC1hAYbxqqW8A/V8hvv8GELzUcjhejjw6kBda8DG4FU0E
-	 KgM7E2X8A+PeaUzWFEBdoUa+JqEb4FmpzyrBg3FHQzt6iB7LUtey+dgwN/zLYEblG+9ZB
-	 HSaY+M1opcTbJIuAuUvBGV1QAdtfITRBV9VGWxnPwEmZO3fSUykdtdR5BS6AqdNtKRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118748;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=X5Ckk/KkqcubrPAK754RCx40fuV6w6DCtqkN+wzLvdw=;
+	b=vD9RmNiR5kQBSUBX/OnGpi3RCFe1YVktybJ/HIY/w65yhR06eFqW8A+MlsyRrqmDPsCy
+	 RWmi9v09Bjy28Wz8M6Eumqx7kXGqavOBmA+31VU4YEduZC8UjILwzdytSTiYO1+8WOvoK
+	 F8v4c1SlWpN/n9UUCW8HeDpDbgCl4ti+kEYBdiGj75HVfey7C6u7o7+aXqTKv5b/p6Xu9
+	 f5uE8+f5Xg/azwXiVM62ZKTwY9Ankr5oJHj1KpxuPO10D1ii0wNnex3IDqh/y9v+/hP4B
+	 kfqY6pO2sRvkAKOX31razdJ2OBdCw81UwJwNRwKuwGaWU3OZWOBPYv0bfrqw65IMyEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WqCzYDmj;
-	arc=none smtp.remote-ip=95.215.58.4
-Received: from mta1.migadu.com (out-4.mta1.migadu.com [95.215.58.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnCpV83w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5C1606A68E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5C1606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3AD606A338
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WqCzYDmj
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ttyZBbh094EEhWxq20Z6G/p9ROESZbXJXQjaK0+AvIE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796118704; v=1; x=1796723504;
- b=WqCzYDmjrdRRS0aYktT6FupMsl5ybzbTe4g7nw+SlBJFUSYgpkKv9ufCufkP7f3jZFciXzQc
- vU0LkRW13ApY5HpfprDJGayktfj2kSFTO7IFNMoSfC045BRlSJiE6xOw5TyBHoAHgjZV/M6dMyv
- /xo3kHZPhGlU0MTJ2lcyxXtk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d59dce8c49dcaa91;
-	Tue, 01 Dec 2026 09:51:43 +0000
-X-Mizu-Trace-ID: d59dce8c49dcaa91
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: hengqi.chen@gmail.com,
-	guodongtai@kylinos.cn,
-	bpf@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 6/6] LoongArch: BPF: Add support for arena atomics
-Date: Tue,  1 Dec 2026 01:51:06 -0800
-Message-ID: <20261201095106.468000-7-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201095106.468000-1-dongtai.guo@linux.dev>
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnCpV83w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F95E1F0089F;
+	Tue,  1 Dec 2026 09:52:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118747;
+	bh=X5Ckk/KkqcubrPAK754RCx40fuV6w6DCtqkN+wzLvdw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fnCpV83wc+/lApWut05IAaY7S/vZ7yuObfyxOS65ricx30hCmpLFLT67GyegGbqP0
+	 JDb1jINY2xfebbTsqvGldAY6VOPy0NGAD8nDPFuxETSAd/aoHpoQjoc8rjrJxEiTdJ
+	 iq3XTX9LaiYe7ZKNrcATRbeF8ygr2xVP3dxY1c+xsDtC2WJzQ5006bRR6KpWGcPleo
+	 PLDsX5cpFAAFheIFk18zc119FYsjGAn0ktzH8ngADnJdU88O2ScmgdPzkNsGQ2RITD
+	 Mu5pO+j4LfG2bodm9FYWFRTck/aM4Aw+16SkvyF/YHGUItiXR00up3avoapsT6CcZD
+	 F8M8ZCAHqijnw==
+Date: Tue, 1 Dec 2026 10:52:23 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Louis Chauvet <louis.chauvet@bootlin.com>, Haneen Mohammed <hamohammed.sa@gmail.com>, 
+	Melissa Wen <melissa.srw@gmail.com>, Daniel Stone <daniels@collabora.com>, 
+	Harry Wentland <harry.wentland@amd.com>, Jocelyn Falempe <jfalempe@redhat.com>, 
+	Jonas =?utf-8?B?w4VkYWhs?= <jadahl@redhat.com>, Michel =?utf-8?Q?D=C3=A4nzer?= <mdaenzer@redhat.com>, 
+	Pekka Paalanen <pekka.paalanen@collabora.com>, Sebastian Wick <sebastian.wick@redhat.com>, 
+	Simon Ser <contact@emersion.fr>, Victoria Brekenfeld <victoria@system76.com>, 
+	Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v12 3/9] drm/atomic: Allow filling a commit with pristine
+ object states
+Message-ID: <aw6YZBvLsPiFp3Y3@houat>
+References: <20261120-drm-reset-state-flag-v12-0-42d63d7417fc@kernel.org>
+ <20261120-drm-reset-state-flag-v12-3-42d63d7417fc@kernel.org>
+ <4653f381-cee3-4407-b393-5fc3352b3a39@suse.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,266 +66,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="x24axwucisn6hawg"
+Content-Disposition: inline
+In-Reply-To: <4653f381-cee3-4407-b393-5fc3352b3a39@suse.de>
 
-From: George Guo <guodongtai@kylinos.cn>
 
-In order to support the atomic instructions on arena pointers
-(BPF_PROBE_ATOMIC), add the arena base held in REG_ARENA to the address
-and add an exception table entry for the memory access instruction of
-read-modify-write, fetch, xchg, cmpxchg, load-acquire and store-release.
+--x24axwucisn6hawg
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v12 3/9] drm/atomic: Allow filling a commit with pristine
+ object states
+MIME-Version: 1.0
 
-If the memory access faults, clear the register that the instruction
-loads into, as the verifier expects: dst_reg for load-acquire, r0 for
-cmpxchg and src_reg for the fetch instructions. The zero-extension of
-the 32-bit fetch instructions is emitted after the memory access, so the
-cleared register remains zero.
+On Tue, Dec 01, 2026 at 10:08:13AM +0100, Thomas Zimmermann wrote:
+> Hi
+>=20
+> Am 20.11.26 um 14:10 schrieb Maxime Ripard:
+> > The upcoming DRM_MODE_ATOMIC_RESET flag will need to create an atomic
+> > commit that brings the entire device back to a pristine state, as if
+> > no configuration had ever been applied.
+> >=20
+> > Create drm_atomic_commit_fill_with_defaults() which iterates over all
+> > CRTCs, planes, connectors, and color operations in the device and
+> > inserts a fresh default state for each one into the commit. This uses
+> > the atomic_create_state() hooks rather than atomic_duplicate_state(),
+> > since atomic_create_state() provides exactly this pristine state on a
+> > per-object basis.
+> >=20
+> > A lessee only gets the objects of its lease reset, the other ones
+> > keeping their current state. Partial pipelines aren't supported
+> > though: detaching a plane or a connector from its CRTC, and disabling
+> > a CRTC driving them, both need the two sides in the commit, so a lease
+> > that splits a pipeline is rejected with -ENOENT. validate_lease() is
+>=20
+> I returning -ENOENT consistent with other places in the lease code? I'm
+> asking because the code usually means "no such file or directory".
 
-The ll/sc loop of cmpxchg is not suitable for arena: both ll and sc can
-fault if another CPU frees the page between them, but the verifier only
-reserves one exception table entry for each instruction. So emit a
-single amcas_db.{w/d} instruction for cmpxchg on arena, and make
-bpf_jit_supports_insn() return cpu_has_lamcas for it, just like RISC-V
-does with Zacas.
+The rest of the code is inconsistent, we have EACCESS [1] and EFAULT [2].
 
-This is similar to commit fb7cefabae81 ("riscv, bpf: Add support arena
-atomics for RV64") and commit 1519f488e8ce ("bpf, riscv: Clear fetch
-destination on faulting arena atomic").
+I used ENOENT here because we were asked to reset an entity that isn't
+part of the lease, but EACCESS would work too I guess.
 
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- arch/loongarch/include/asm/inst.h |   4 +
- arch/loongarch/net/bpf_jit.c      | 123 ++++++++++++++++++++++++++++--
- 2 files changed, 122 insertions(+), 5 deletions(-)
+Maxime
 
-diff --git a/arch/loongarch/include/asm/inst.h b/arch/loongarch/include/asm/inst.h
-index e061f966f7d1..1fc99b7d70be 100644
---- a/arch/loongarch/include/asm/inst.h
-+++ b/arch/loongarch/include/asm/inst.h
-@@ -198,6 +198,8 @@ enum reg3_op {
- 	fstxs_op	= 0x7070,
- 	fstxd_op	= 0x7078,
- 	scq_op		= 0x70ae,
-+	amcasdbw_op	= 0x70b6,
-+	amcasdbd_op	= 0x70b7,
- 	amswapb_op	= 0x70b8,
- 	amswaph_op	= 0x70b9,
- 	amaddb_op	= 0x70ba,
-@@ -817,6 +819,8 @@ DEF_EMIT_REG3_FORMAT(amorw, amorw_op)
- DEF_EMIT_REG3_FORMAT(amord, amord_op)
- DEF_EMIT_REG3_FORMAT(amxorw, amxorw_op)
- DEF_EMIT_REG3_FORMAT(amxord, amxord_op)
-+DEF_EMIT_REG3_FORMAT(amcasdbw, amcasdbw_op)
-+DEF_EMIT_REG3_FORMAT(amcasdbd, amcasdbd_op)
- DEF_EMIT_REG3_FORMAT(amswapb, amswapb_op)
- DEF_EMIT_REG3_FORMAT(amswaph, amswaph_op)
- DEF_EMIT_REG3_FORMAT(amswapw, amswapw_op)
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index b78d38559598..abf96ed6cd64 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -450,6 +450,13 @@ static void emit_store_stack_imm64(struct jit_ctx *ctx, int reg, int stack_off,
- 	emit_insn(ctx, std, reg, LOONGARCH_GPR_FP, stack_off);
- }
- 
-+#define BPF_FIXUP_REG_MASK	GENMASK(31, 27)
-+#define BPF_FIXUP_OFFSET_MASK	GENMASK(26, 0)
-+#define REG_DONT_CLEAR_MARKER	0
-+
-+static int add_exception_handler(const struct bpf_insn *insn,
-+				 struct jit_ctx *ctx, int dst_reg);
-+
- static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
- {
- 	const u8 t1 = LOONGARCH_GPR_T1;
-@@ -461,10 +468,15 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 	const s16 off = insn->off;
- 	const s32 imm = insn->imm;
- 	const bool isdw = BPF_SIZE(insn->code) == BPF_DW;
-+	const bool arena = BPF_MODE(insn->code) == BPF_PROBE_ATOMIC;
- 	bool zext = false;
-+	u8 zext_reg = src;
-+	int ret;
- 
- 	move_imm(ctx, t1, off);
- 	emit_insn(ctx, addd, t1, dst, t1);
-+	if (arena)
-+		emit_insn(ctx, addd, t1, t1, REG_ARENA);
- 	move_reg(ctx, t3, src);
- 
- 	switch (imm) {
-@@ -589,6 +601,26 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 		break;
- 	/* r0 = atomic_cmpxchg(dst + off, r0, src); */
- 	case BPF_CMPXCHG:
-+		if (arena) {
-+			/*
-+			 * Another CPU can free the arena page between the ll and
-+			 * the sc of an ll/sc loop, so both can fault, but the
-+			 * verifier reserves a single exception table entry per
-+			 * instruction. Use amcas, which bpf_jit_supports_insn()
-+			 * requires for cmpxchg on arena.
-+			 */
-+			if (!cpu_has_lamcas) {
-+				pr_err_once("bpf-jit: amcas instruction is not supported\n");
-+				return -EINVAL;
-+			}
-+			if (isdw)
-+				emit_insn(ctx, amcasdbd, r0, t1, t3);
-+			else
-+				emit_insn(ctx, amcasdbw, r0, t1, t3);
-+			zext = !isdw;
-+			zext_reg = r0;
-+			break;
-+		}
- 		move_reg(ctx, t2, r0);
- 		if (isdw) {
- 			emit_insn(ctx, lld, r0, t1, 0);
-@@ -613,8 +645,23 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * On arena, the memory access is the last instruction emitted so far.
-+	 * If it faults, clear the register it loads into, as the verifier
-+	 * expects, and resume at the next instruction: zero-extending the
-+	 * cleared register keeps it zero.
-+	 */
-+	if (arena) {
-+		int load_reg = bpf_atomic_load_reg(insn);
-+
-+		ret = add_exception_handler(insn, ctx, load_reg < 0 ?
-+					    REG_DONT_CLEAR_MARKER : regmap[load_reg]);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (zext)
--		emit_insn(ctx, bstrpickd, src, src, 31, 0);
-+		emit_insn(ctx, bstrpickd, zext_reg, zext_reg, 31, 0);
- 
- 	return 0;
- }
-@@ -626,10 +673,37 @@ static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 	const u8 dst = regmap[insn->dst_reg];
- 	const s16 off = insn->off;
- 	const s32 imm = insn->imm;
-+	const bool arena = BPF_MODE(insn->code) == BPF_PROBE_ATOMIC;
-+	int ret;
- 
- 	switch (imm) {
- 	/* dst_reg = load_acquire(src_reg + off16) */
- 	case BPF_LOAD_ACQ:
-+		if (arena) {
-+			/* t1 = src + off + arena_vm_start; load from [t1]. */
-+			move_imm(ctx, t1, off);
-+			emit_insn(ctx, addd, t1, src, t1);
-+			emit_insn(ctx, addd, t1, t1, REG_ARENA);
-+			switch (BPF_SIZE(insn->code)) {
-+			case BPF_B:
-+				emit_insn(ctx, ldbu, dst, t1, 0);
-+				break;
-+			case BPF_H:
-+				emit_insn(ctx, ldhu, dst, t1, 0);
-+				break;
-+			case BPF_W:
-+				emit_insn(ctx, ldwu, dst, t1, 0);
-+				break;
-+			case BPF_DW:
-+				emit_insn(ctx, ldd, dst, t1, 0);
-+				break;
-+			}
-+			ret = add_exception_handler(insn, ctx, dst);
-+			if (ret)
-+				return ret;
-+			emit_insn(ctx, dbar, 0b10100);
-+			break;
-+		}
- 		switch (BPF_SIZE(insn->code)) {
- 		case BPF_B:
- 			if (is_signed_imm12(off)) {
-@@ -668,6 +742,31 @@ static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 		break;
- 	/* store_release(dst_reg + off16, src_reg) */
- 	case BPF_STORE_REL:
-+		if (arena) {
-+			/* t1 = dst + off + arena_vm_start; store to [t1]. */
-+			emit_insn(ctx, dbar, 0b10010);
-+			move_imm(ctx, t1, off);
-+			emit_insn(ctx, addd, t1, dst, t1);
-+			emit_insn(ctx, addd, t1, t1, REG_ARENA);
-+			switch (BPF_SIZE(insn->code)) {
-+			case BPF_B:
-+				emit_insn(ctx, stb, src, t1, 0);
-+				break;
-+			case BPF_H:
-+				emit_insn(ctx, sth, src, t1, 0);
-+				break;
-+			case BPF_W:
-+				emit_insn(ctx, stw, src, t1, 0);
-+				break;
-+			case BPF_DW:
-+				emit_insn(ctx, std, src, t1, 0);
-+				break;
-+			}
-+			ret = add_exception_handler(insn, ctx, REG_DONT_CLEAR_MARKER);
-+			if (ret)
-+				return ret;
-+			break;
-+		}
- 		emit_insn(ctx, dbar, 0b10010);
- 		switch (BPF_SIZE(insn->code)) {
- 		case BPF_B:
-@@ -712,9 +811,6 @@ static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 	return 0;
- }
- 
--#define BPF_FIXUP_REG_MASK	GENMASK(31, 27)
--#define BPF_FIXUP_OFFSET_MASK	GENMASK(26, 0)
--#define REG_DONT_CLEAR_MARKER	0
- 
- bool ex_handler_bpf(const struct exception_table_entry *ex,
- 		    struct pt_regs *regs)
-@@ -744,7 +840,8 @@ static int add_exception_handler(const struct bpf_insn *insn,
- 	if (BPF_MODE(insn->code) != BPF_PROBE_MEM &&
- 	    BPF_MODE(insn->code) != BPF_PROBE_MEMSX &&
- 	    BPF_MODE(insn->code) != BPF_PROBE_MEM32 &&
--	    BPF_MODE(insn->code) != BPF_PROBE_MEM32SX)
-+	    BPF_MODE(insn->code) != BPF_PROBE_MEM32SX &&
-+	    BPF_MODE(insn->code) != BPF_PROBE_ATOMIC)
- 		return 0;
- 
- 	if (WARN_ON_ONCE(ctx->num_exentries >= ctx->prog->aux->num_exentries))
-@@ -1625,6 +1722,10 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 	case BPF_STX | BPF_ATOMIC | BPF_H:
- 	case BPF_STX | BPF_ATOMIC | BPF_W:
- 	case BPF_STX | BPF_ATOMIC | BPF_DW:
-+	case BPF_STX | BPF_PROBE_ATOMIC | BPF_B:
-+	case BPF_STX | BPF_PROBE_ATOMIC | BPF_H:
-+	case BPF_STX | BPF_PROBE_ATOMIC | BPF_W:
-+	case BPF_STX | BPF_PROBE_ATOMIC | BPF_DW:
- 		if (!bpf_atomic_is_load_store(insn))
- 			ret = emit_atomic_rmw(insn, ctx);
- 		else
-@@ -2719,6 +2820,18 @@ bool bpf_jit_supports_arena(void)
- 
- bool bpf_jit_supports_insn(struct bpf_insn *insn, bool in_arena)
- {
-+	if (!in_arena)
-+		return true;
-+
-+	switch (insn->code) {
-+	case BPF_STX | BPF_ATOMIC | BPF_W:
-+	case BPF_STX | BPF_ATOMIC | BPF_DW:
-+		/* cmpxchg on arena is emitted as amcas, see emit_atomic_rmw() */
-+		if (insn->imm == BPF_CMPXCHG)
-+			return cpu_has_lamcas;
-+		break;
-+	}
-+
- 	return true;
- }
- 
--- 
-2.53.0
+1: https://elixir.bootlin.com/linux/v7.3.4/source/drivers/gpu/drm/drm_crtc.=
+c#L744
+2: https://elixir.bootlin.com/linux/v7.3.4/source/drivers/gpu/drm/drm_plane=
+=2Ec#L841
 
+--x24axwucisn6hawg
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaw6Y1wAKCRAnX84Zoj2+
+dth4AYC30Ak7J7WCkKb4nwJWu0Anf8KBj2fZniHGgsMUYaiEgv1ugfxjIW/ieFnM
+p2iMNbwBfjhSXR+vTfvCWaRBo4dxO0OaxSFp4wOiJz53HhEFY3X4PCpYzxaY3Nca
+a24YADdT4g==
+=cRrP
+-----END PGP SIGNATURE-----
+
+--x24axwucisn6hawg--
