@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083656;
-	b=bmE0qOJEUVhhNMvpB2kWIYdOatbwhfB+RRaJhacSNhJBchgizNUh5xrytiizDd9/hDSa
-	 FQuwngZHc70e0Kn/JVkIz9E9YeevK938i9yTHHAdlfi2rjSh3Gv4f5/toWbACoTBqjiUn
-	 e0ks6CwS9mR4G51zAiFBNteukUjw2Lvm4zu0/ZsWsOzaSDSBORomJnn4gouDW4r00lPr7
-	 giVyE3xKe0TC7nqtn7Pif3kEmWdh+uthB4/4cTUtWsLd8bcjO2w+r7AM3B9tdXYC0ISMU
-	 BcOVOYb2vzCv92ff/Lxl6LQz0TgT/cQIIhejwSiaaPyzDuaUXN1GGpbdTT0S6EMiEMg==
+	t=1796083667;
+	b=sjRRmbl15Vz6SOnUA+E57p11nIBKQoGPt8hqGkwD/DVHk+mUkatrN+rZqlbyWJCSieMY
+	 40Vu7TVgv979rAApiYlUgAjU5kpdGVrXUliLIi+yC5z9jVmAd7W23/z/+Dwsxfwgjj2oz
+	 XbKlHkXdBllGbg38muLlfaHqGq21hBi2Fs3fD3EcO/tmm77L48Q7UOoycJYRZqRI6gFN4
+	 CTvTxQgzX2qSfOdnyeIVmnrEt5Q3dsC77J2+IbRg9ORH096nS5oJkZSvUaPhvMU5505up
+	 CWRw9mrZrwbqVpv9jXsMkRh65hb89vZ8Fjt8UXU80vrGIw4PaVlPGI1Iu7WvNAOe+yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083656;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:CC:
-	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
-	b=4o5X23X1JBFEt7da9lKR1SlCfjmbwUuukNhRGADarG5bRVEweIvizuF84ED2rMu4P8aj
-	 dp9aiZhLUuEslsO7NqRvjRBofzEI3qfZrmnoIbvrJiX7MOCxhukGVFmIyruRFpWyrcjMB
-	 UyZlUj9ip4bsl7ye8rIJWop3fFwvvgZw7N5l/97JfycT3ZlLUgt6ROAiwzM7YqmtgHupw
-	 t/wE6pZNbV+vCZmScfNLyxxEzKA20nuLD5O97sZivxEmKd97gS/KTgCwEJhXs+0os5WxH
-	 4OUAlfreABWTcvV6t9IOEhVaAaS+UdhF20cWCKoP22xMcrqMuiJancbhR/StHl9/0/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083667;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=P5N0JEP5ejcvC7nFlE0Zn8HSzONrn/YAOlThtpbyJMQ=;
+	b=KKV5zWowOSrZ0b4vrBtx6+2jjMqW/B1HX6EEbKIfbvNL39TcAtgT1Iva0e9xCX4isRUS
+	 utagsdS19+047Ck1iFXa1b7ht/on20gHrQn7MX72/CW2D2h1IgQk1lwDGah8azXj7OTa1
+	 pp255TVwfUtqDudVvdCZwLw/OeRJVwK4IyY6SL2EW2EOddXHvPByIbIxmvj9Q+oZQY7em
+	 OQB64perNSD8iUpqkpgwXD0MT6fT2KaaNhKJPbHjkYHGcM4+gXICt2aWVco/k5wuZUoyS
+	 NJ+dCY+szTZl/4HEAogmzRHZwDmnVq0qRt+iwnXor5vouGNPX0RIldL5tIb+6lnzKXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zytor.com;
-	spf=pass smtp.mailfrom=zytor.com;
-	dkim=pass header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf;
-	arc=none smtp.remote-ip=198.137.202.136
-Received: from mail.zytor.com (terminus.zytor.com [198.137.202.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.48
+Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D631606A31A;
-	Tue,  1 Dec 2026 00:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D631606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zytor.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zytor.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf
-Received: from ehlo.thunderbird.net (c-76-133-66-138.hsd1.ca.comcast.net [76.133.66.138])
-	(authenticated bits=0)
-	by mail.zytor.com (8.18.1/8.17.1) with ESMTPSA id 6B106nZZ2886540
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
-	Mon, 30 Nov 2026 16:06:50 -0800
-DKIM-Filter: OpenDKIM Filter v2.11.0 mail.zytor.com 6B106nZZ2886540
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zytor.com;
-	s=2026112801; t=1796083611;
-	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
-	b=PcByBoyfywJbkjAgHtcLqJm2EfaenQbL5eLUExBk5AURN8ckkYulRzFt2doDHuRW/
-	 60YwXVEdpBkKttNbeQhjeuVNc0XSKpOWoMXBNIGTdoimsvpmnLI0rTCxa5bRrJmeW3
-	 nwGWXjW5n9tfPIkHz9u4OtnD9Ks89zSGQVPIpiQVxkeJ+WJgHirQpw//px/pjcP+gw
-	 qyGmy99bCxnc27o1zKB6LSm66fhwkMSw3v7A8QoDJa3ge7SbKHSljorFah8LjKk7eC
-	 SYUXTxb7zAwQ1aQr1QpUeaJHmlT2YzXu4+4VpmRqRmnCiIMnigow2kx0uIYiMWQJu0
-	 NcJLRRgHVbBYw==
-Date: Mon, 30 Nov 2026 16:06:43 -0800
-From: "H. Peter Anvin" <hpa@zytor.com>
-To: Sohil Mehta <sohil.mehta@intel.com>, Dave Hansen <dave.hansen@intel.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        Borislav Petkov <bp@alien8.de>
-CC: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-        x86@kernel.org, Xin Li <xin@zytor.com>,
-        Andy Lutomirski <luto@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Binbin Wu <binbin.wu@linux.intel.com>,
-        Tom Lendacky <thomas.lendacky@amd.com>,
-        "Chang S . Bae" <chang.seok.bae@intel.com>,
-        Chao Gao <chao.gao@intel.com>, Sean Christopherson <seanjc@google.com>,
-        Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_x86/fred=3A_Consolidat?=
- =?US-ASCII?Q?e_the_FRED_stack_pointer_assignments?=
-User-Agent: K-9 Mail for Android
-In-Reply-To: <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
-References: <20261124200659.471685-1-sohil.mehta@intel.com> <8525439b-5b3e-4eed-a09f-f387d8377013@intel.com> <6F472667-8E3B-4CA7-BC38-27C55B8354AA@zytor.com> <1a3ebcfc-dbb0-48eb-9674-7c34e5fdcb2d@intel.com> <e618f284-c9ab-4655-a80c-0acc915dc275@intel.com> <af9593ed-7ff4-4194-80cf-278acc8d5093@intel.com> <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
-Message-ID: <712DC603-0E37-4B39-AE44-3446A198B40A@zytor.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6955606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6955606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-99e156fe905so7521233241.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:07:46 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796083666; x=1796688466;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P5N0JEP5ejcvC7nFlE0Zn8HSzONrn/YAOlThtpbyJMQ=;
+        b=BT4H6mivCRPgJJUCYNYNdo5KSzK32J1txoGHntdI6WfIvJF3L+kTZOwL69AMwLK1Gq
+         aYrqtGUGCGWHvv1XMjmJg7jTMhJBVpXlrCDHKTAyoB8dM+FhH9LbVhM6Ig/VAec4dwv6
+         FeZAKx9A4Z9y2rT/eND4TQ6w8k5v/1Yg33mpoJ0170DnGq/QVPCUHiWtrVD02TPyLflR
+         AM1GKJPsXQmD2w6eerlVrDsJ7VKPG24F8G+i8mGfA3yj6EvbHuq1+WWUPUo4cnVNoHlA
+         pUOD5v1O1h2kxn/MAT2jGoLYxOdL0Dqn2h+NpG36HBHoRMVpoaWL+56NXqJ/JdmDoQxv
+         mi6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFZJ3mLwfedDgIt/+eSJs+SCFZQKETxtSEmp/1aN+WRY7MMgL0ycm16Or5kdTDqsurXhbga9Ide5/Hjg78=@vger.kernel.org
+X-Gm-Message-State: APuU4Z83gTmAmAaQxCytxgXiVBTk3dH7l1rRR5FhlAPRft1rvE10z5LZ
+	0nPTQ2hDB02EKShrIpadMmJzVA8PGbfMGUEwvg2m8eRBMeOmprXIr4tVQ5n0g9Jp/nU=
+X-Gm-Gg: AZFdTZfaDBxCP4lN1phFPPd3qTlyaTeDaM/tT+2YqEJEzDrRavq3qPByEsH+SpknmyS
+	1NK9DumhZQqnYciB3ZqI3GD36P7sAxf82tJ8iELJBLfZzFPiH7SMVsqICz70Ov2Rzpao3Sg7aPe
+	3N7InLL3ztAws7pZX3qN/RI6sK8ltT7K5dWHLjH6i4ygi9Neq6qe5+Ub9RJ9wfPXGYFobK0zVGT
+	stmZ2tv5zDCfQQpYYQfj1F21viXSu0y6zqD1qlY46x1/BpDKZ14dIKfRNWR8nQsisgUFiwbQdh4
+	khv3u95yCrJe7H7+3PDvqtLB5UXJJN5927Fmhi/+SfcrsHKek/0DCGNmioU8EfG3ZENGWXTBEv3
+	yxpSAE2tbNo663jaFd7jCz01hzc5UJ5nsA4AKNa1F9e9KQuIf7rnpUUNOFM/dECNviYKqIT+Pab
+	mH5SA1y21KWbaLoxcQw+2w51pDgwSnv2iZP27bPpms6+JJ2k3Bs5WqEx/dEcEEs1WRo4RReeovk
+	7JkIxyHW3OFz53Yq+vhZJqt1KGjiktQvuWN9FPCPyab6qAukG1z5smPpPD4cGghdm1KA705qS2q
+	w97zUtq2uYH3QoxrumKKI1gespkoTZc0LAPtJ8B4AA+wkx8tqLIOVIDko6U4ppYaRCF7g60JFFV
+	KbfZEJ+WwcE5RGlviZMtR72435fXSuzUJO0Of/DUzGSSCTaTAjdu6figC0rR0o/MmPP/RiHqA/K
+	i+8136T1qWWgXjvYzCS+Fosu8=
+X-Received: by 2002:a05:690c:593:b0:8b0:6722:6734 with SMTP id 00721157ae682-8b52051c958mr131110657b3.34.1796083263688;
+        Mon, 30 Nov 2026 16:01:03 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202bef08sm137743917b3.20.2026.11.30.16.01.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 16:01:03 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Mon, 30 Nov 2026 19:00:59 -0500
+Subject: [PATCH v3 1/2] ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,39 +78,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-omap-mcbsp-tdm-slot-v3-1-f2ab4752fb03@telaak.dev>
+References: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
+In-Reply-To: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
+To: Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-On November 30, 2026 4:02:52 PM PST, Sohil Mehta <sohil=2Emehta@intel=2Ecom=
-> wrote:
->On 11/30/2026 3:48 PM, Dave Hansen wrote:
->> On 11/30/26 15:43, Sohil Mehta wrote:
->>> KVM doesn't write to the same MSR as the kernel=2E KVM reads the value=
- and
->>> writes to the VMCS field HOST_IA32_FRED_RSP1=2E
->>=20
->> This is all optimization, right? How about the series just does rdmsr()
->> for now=2E It's the smallest amount of code=2E Start there=2E Optimize =
-later=2E
->
->Yes, we could do the optimization later=2E
->
->Sean's request originated here:
->https://lore=2Ekernel=2Eorg/all/aahchI7oiFrjFAmb@google=2Ecom/
->
->"The simplest approach would be to read the actual MSR=2E  _If_ using a
->per-CPU read provides meaningful performance benefits over RDMSR, =2E=2E=
-=2E
->then have the kernel provide a dedicated accessor=2E"
->
->So, I am assuming he is still okay with deferring the optimization=2E
->
->FWIW, I measured the cycle difference between the per-CPU read and the
->MSR read=2E It was ~6x more with the MSR read but with all the things
->happening during vCPU load 3 MSR reads shouldn't matter much=2E
->
->
+CLKGDV is bits 7:0 of SRGR1, as its comment says and as set_clkdiv()
+intends with CLKGDV(0xff), but the macro masks the value with 0x7f, so
+a divider above 128 is programmed 128 lower.
 
-The one reason I see to avoid rdmsr is the idea of "frustrate an attacker"=
- by resetting fixed-value control registers when convenient=2E
+Mask with 0xff. The only set_clkdiv() user, omap3pandora, divides by 8,
+so nothing changes for it; this lets the set_tdm_slot() support that
+follows use dividers up to 256.
+
+Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ sound/soc/ti/omap-mcbsp-priv.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/ti/omap-mcbsp-priv.h b/sound/soc/ti/omap-mcbsp-priv.h
+index da519ea1f303..324c5d7d431d 100644
+--- a/sound/soc/ti/omap-mcbsp-priv.h
++++ b/sound/soc/ti/omap-mcbsp-priv.h
+@@ -136,7 +136,7 @@ enum {
+ #define XPHASE			BIT(15)
+ 
+ /************************* McBSP SRGR1 bit definitions ************************/
+-#define CLKGDV(value)		((value) & 0x7f)		/* Bits 0:7 */
++#define CLKGDV(value)		((value) & 0xff)		/* Bits 0:7 */
+ #define FWID(value)		(((value) & 0xff) << 8)	/* Bits 8:15 */
+ 
+ /************************* McBSP SRGR2 bit definitions ************************/
+
+-- 
+Git-155)
+
