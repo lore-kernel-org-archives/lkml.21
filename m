@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157303;
-	b=J8NXjX3giqMQfXTCz0W+2YKhooZcP4FMCtgUViAV0Sn8neoDxwu2Ai1DWfCHCk0a/pRs
-	 T3f2wOyCA2HeB/z9xllczMkQPX7mqrntkUDqxZbFnclFGvdCPqVos58/fsZk0HaB8sJ7h
-	 M7m4Gd9VPq3i9vuWxrsb8JEZJyJqJK2wnCmyBkZoRWWwZSzmJ0fuILIdMkAzbMtlJj+W6
-	 jyTThDFFHEyFjk39vzgyGdIH4Unk0Q7J/1HSsW1n0OOkef7A8S5prrHM/d2Kxo3FpdjUZ
-	 rQtz6UdzuQpFe7nh4nlI2qRY5fbFL28ZiwR3sTURYpTuIXsQHIbZ9kL5g638e7aYqdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157303;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6rRPmgfUR1Q2vAbJzOXkOenzqbnrUxWE6GI2xf0MYBA=;
-	b=ihBuUQ4wlYdh5ps6K/MoWAQvdYIZ7F2YjGmEBdZubbxltNkqDvK2G9+nre95tGn3+Igl
-	 e1PO1qRnzXwHCEjKIksMCtuoLNHTYVnNS0FWa1Zt/v4J5oYPWYAaAvte5pPhtORruTLRQ
-	 D/Lukc/30vCnPXWn/kn8wAoDcTZ+cT/Q1FVSiTYUQd51qvJvhY9MeY3gVJD0EteNGkiYA
-	 eT7B3frhQdrPUsCu+0FbAhAWmgd++iXxrvocPEf7fKgSR0xJ2OcfsCa1w+1d+utGQ48WD
-	 2L/opQvKsfkshb0CHAuPlVFbMrQaF/pxrf4kUVahOweFUjmk2ag9HdIaSrZQOo+nyOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ob94Wx9l;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A151A606A320;
-	Tue,  1 Dec 2026 20:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A151A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796157393;
+	b=pEWRlAkjAxDOJW2hbLnJlaY/skiTi58fSXbJ4ALlw/m0pn/hvG5pvVJSDdYfaNZ+xVZQ
+	 QkBkp42eU7dCMJkAyjJ7F1Ob7bx8hn6cIw1NN21AfOJFcEAZZSQyIseIXNy4MEsgi6ii3
+	 pDrTEpxroIpw+SpbHYAFKrv+kJfDOCvwc7gWNaEPqfYXO0/t5624bFBomtjZ26cqoK/nq
+	 zRZjajcGukwr5cV8X/rX23Mz4aU3dK53AgrAcV9iBm+NMo/CNrCbmz8jjdHZ4mlRsf7VS
+	 vsSY8H8IE+Nto45Os3Uqw6iERaCOGZ/Yrlk+GRNbAvv/MfEsf5vVSwZ8Av7rSK6UXHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=uZKB9+92J6XLes9W/DM5Ec8KhrAqKkWE6ZPIYMk2DLY=;
+	b=mFo7HF5S1363Mhu0i7hqcRu0eKhOdk3PyNt8o3nzLgZe4E4ZMgadTBUVmV8Idk13p36m
+	 OF+18gpKOJ/Z+aIrXdnYFvRu1lgrXRnHs71mJtpcg5KQlhXKbBZywBd56cJQivUa8Fp7O
+	 M8y+snlDbXGZMv2cdsIUSG2ZSovpD/BvgD1eAjjEYYDAGUWOb9yUC06zK8kgfR9OY/B/O
+	 3tgzbemj2hGAelAaJ0OhrLjECVWIxzz1Rrbf+UpNbz5qbmXf/urIhZEv/xC3rbIViXX+T
+	 ktHkHFoKIuUm1iLVpooJC+vCjDBAQuRtK6kM00ejlRwHUnGKwXpokE5rZBw+v6o1nBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=berkeley.edu;
+	spf=pass smtp.mailfrom=berkeley.edu;
+	dkim=pass header.d=berkeley.edu header.i=@berkeley.edu header.a=rsa-sha256 header.s=google header.b=pogH211y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62027606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62027606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=berkeley.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=berkeley.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ob94Wx9l
-Received: by linux.microsoft.com (Postfix, from userid 1249)
-	id E249520B7166; Tue,  1 Dec 2026 12:35:01 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E249520B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796157301;
-	bh=6rRPmgfUR1Q2vAbJzOXkOenzqbnrUxWE6GI2xf0MYBA=;
-	h=From:To:Cc:Subject:Date:From;
-	b=ob94Wx9lCk9tYMNnObnLfbctF87mmiQVRQlWICMHZW8rVRCfzPXL8V/WK/eDs5Yu1
-	 hpiQE4T3U10RfSXDRol+XyKOjyeFoQmdF38EeaYM/XDKriXoEslScwUtbtWU95HVHi
-	 EF34sfy5JpS3RDZTXFUElwTQIwNdgW4uxTwko3D4=
-From: Snehal Sanghvi <snsanghvi@linux.microsoft.com>
-To: kotaranov@microsoft.com,
-	snsanghvi@microsoft.com,
-	jgg@ziepe.ca,
-	leon@kernel.org
-Cc: linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH rdma-next v2] RDMA/mana_ib: support enhanced connection establishment
-Date: Tue,  1 Dec 2026 12:34:32 -0800
-Message-ID: <20261201203432.136760-1-snsanghvi@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key, unprotected) header.d=berkeley.edu header.i=@berkeley.edu header.a=rsa-sha256 header.s=google header.b=pogH211y
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f066274caeso61927225ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:36:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796157391; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XtZMdDHDurEjrF1QgCszKrkn7kApc7Z3uM55eW/z+/FljxTdIlbguGZNVrpx1BvCiI
+         O28HkrnN63YeCa+Y7mF+To3asVCPa9VnixHaHYTcDl4/y2WJY3NayRORZXtOow7n1bPL
+         OJO6L5ppGHqKzEwlfD6YZB/4D+iyPxt+MDuXyV22VoO/FZrXW106/n9QoJSLw7BovK9j
+         1ECtj4ds6n8YqO0Gi2dPgYyCg/k6IShXzqT0SI8Nc2SxqZPoYeLoTkmb7by5IfnzFG5n
+         3++U/Y7dq0OesZir5Q3fvzPV6QzNSZ1LoSjqflwGuICc/uPFWFVVRbpqA5RGAQGmAd0e
+         H1uQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=uZKB9+92J6XLes9W/DM5Ec8KhrAqKkWE6ZPIYMk2DLY=;
+        fh=uQ5LtwzHntH21oP+KBBcgALM58I2+EnPs207SHQDyFw=;
+        b=R8xpobAHKuR2zQ4qi/qIR+A8XuHcbxEG0jW+aKEnY0mUuGnccTtw7RO9MHjKnGWwL0
+         NiMDkL0P8fdbb05sihmTIY34Kj6HLO8KON7Q5lFiX4pcgqAz3MjOEYvXWOKo+rxDWYal
+         jn3wYzYpEMorQUf3T0T9+cp5pYeBWMY6pRfjeEpl3gKVXFiW68PYWidSCf7WcVNSuSOj
+         CXmTYpwCl70/P8ob6STuzZXCVg/IZf/J5PtiReNseVIX4/sXBdOwJtzQv2MFFX48LmBp
+         4iZYE4ozACH/nUnek2hyHT2u0LSYdLedotBRw1EOXqejEeL6g8yE63Byj1kmnG/J5SUv
+         HdmQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=berkeley.edu; s=google; t=1796157391; x=1796762191; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uZKB9+92J6XLes9W/DM5Ec8KhrAqKkWE6ZPIYMk2DLY=;
+        b=pogH211yoQcDOAimCx0wkjiA6JW+WJO5d6NRJBThso2AK+r4rGpKE0qDQZ9AW2NTHk
+         A2VYhXer067k9/U0fC4+8PyBdEI92jRgmK6Chqp8Z3o3NOPMci98FobxtxvMrX+enznD
+         mgx4qlwnr5/62ngggosGkyW3faLC5z0N+MQp/hMAz7HqlNEdAhZkMOsz3QGp0u4CMmib
+         IBonT8LuwUl9krA7nd4KsqPpGg55HUTwu+jAvsGlEGdvn+5nhX51IPDxueBTnYe7dJh2
+         pfdGE/e5vIUCXQ61NUTssUnqXE8DpeKyj9suTGmp50rYPu8I3Ns1/hfatzvF43aUc/lb
+         iZaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796157391; x=1796762191;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uZKB9+92J6XLes9W/DM5Ec8KhrAqKkWE6ZPIYMk2DLY=;
+        b=V2MPk06saJOcN5aZtPmDl29BLq6Ox39AUxxhR5GaOCv4HZUywOzNo7Dw3nIarOLbX4
+         5ng/ZVgc43H+tJFldIHmMKaR54U54pDry0KkeZhwgd9t0D9kQ9IenONjbNGBcRhK08tv
+         vmvvattf8/50/ejxvecPzU7t6cGK3un91jU+wrCpjgsHr74476bifP7/0JY5aBpZ+ZJG
+         XmaXMLKDKDnhaovvZJAPUk4lWz4Yt80X71LP7+/y2rC/TpdBnL1r8H4/CGa5KMrv8vj5
+         BjEvd/yKUxlfHWs89RuuoGrP1I/G+WCBxwz5rDyCHWgBbQs+whWam5WXn0hJVlWXupjJ
+         OZBw==
+X-Forwarded-Encrypted: i=1; AL+hErHXw12XK0LIk6o5YQmyxBQSC5DRKEBnHPG3/8qzGfxRLeCerRTWFLNg3Idw6tKVGSRQOw+ebCQ9bjI3V14=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pSI1WKp482QXCl2DUAuOgEIJtBO7/DJJqgwoUFyb9JLxrQJon
+	T3M+qP12VdPpjlMZ1kiXCuaxSlVSYn3MAs5wWuuFmpH4Y3qLZAerWmWUvzrMtOP3FCuQ8PwpszG
+	vajC9JGcSnA0LUewL+HJbNQdBbGg2nVh/f91L697H34ly4nVmGM4burKJ
+X-Gm-Gg: AZFdTZfQ8tRtt0YThTzLGp6UuwfpVLoJvNz6wgDjYoe/jqBXrzCXWx7N4NrZySI64uF
+	NAalinVTFqg9BZGst/5wN0B7O9V5OKi1CeCaaKp5TdDSj4zDQSGCEQ6ztTohtz4EzFbZ74++Q+S
+	o2usf3GbCoNcL4MgVshFdMdvEBirqfA0PU7NTe34nHpsB4jXueKTlzzOrDe6MstWECY4smUh78q
+	gf7jzznrW91xoUqCpIf6YUWtAHd4P/ipV42tFXtVNIBjIDbLNjV73KC7oaQGyb5MKiHb5G9VCTa
+	IzxZ1kwCVXiYgb1rHZpKiIkg8niWVP3KRjwloHjSui72lBOxJPJEq5scfVdzMVGUrG0STprdGIk
+	ZseZPX2tsPaKYXY4ZLzV1uNnL+oeHbAxlBigyihC+BSgsNuTjni91nrTcap/l5gAr5eTC6GEZSC
+	ynNpclBWArCl5aYUT/tO8=
+X-Received: by 2002:a17:902:d506:b0:2f0:41c7:9a2a with SMTP id
+ d9443c01a7336-2f041c7b181mr385202265ad.33.1796157390101; Tue, 01 Dec 2026
+ 12:36:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,287 +102,255 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Farhad Alemi <farhad.alemi@berkeley.edu>
+Date: Tue, 1 Dec 2026 13:36:18 -0700
+X-Gm-Features: Aa3M54pnsL5hMe-CUtkUsxrL7QW55Yd13IEiaTP5GPB9LemSxaRtJAYsxpQSKLk
+Message-ID: <CA+0ovCgd==7FPfWkG24+rdqw=VVhi0q3tbQvvCThXC39oL_y9Q@mail.gmail.com>
+Subject: [BUG] general protection fault in device_create
+To: Mike Isely <isely@pobox.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: multipart/mixed; boundary="0000000000003400910661987b91"
 
-From: Snehal Sanghvi <snsanghvi@microsoft.com>
+--0000000000003400910661987b91
+Content-Type: text/plain; charset="UTF-8"
 
-Expose ECE when the firmware supports it. Return the firmware ECE offer
-for RC and UC QPs, and use the RNIC set-state V4 layout for every modify
-so that user ECE options reach the firmware and its current options are
-returned; 0 means no update, and option bits are interpreted by the
-firmware. Without firmware support, requests keep their legacy layout.
+Hello,
 
-Preserve legacy validation and output clearing for inputs shorter than
-the original ECE request, including short zero-filled provider buffers.
+We are reporting the following crash (reproducer attached):
+Linux version 7.4.0-rc5-00048-g693c2e04e3f1
+Build Config: UpstreamAppArmorKASAN (KASAN + UBSAN, panic_on_warn=1)
 
-Reviewed-by: Konstantin Taranov <kotaranov@microsoft.com>
-Signed-off-by: Snehal Sanghvi <snsanghvi@microsoft.com>
----
-v2:
-- Preserve acceptance of short zero-filled modify-QP udata and legacy
-  output clearing. Parse and respond with ECE data only when the input
-  reaches the original ece_options boundary.
+[   29.611598][   T10] usb 1-1: new high-speed USB device number 2
+using dummy_hcd
+[   29.762349][   T10] usb 1-1: New USB device found: idVendor=2040,
+idProduct=7510, bcdDevice=0.00
+[   29.763520][   T10] usb 1-1: New USB device strings: Mfr=0,
+Product=0, SerialNumber=0
+[   29.775920][   T10] pvrusb2: Hardware description: WinTV HVR-1975
+Model 160000
+[   29.781524][ T2418] pvrusb2: Binding ir_z8f0811_haup to i2c address 0x71.
+[   29.781694][ T2418] pvr2_hdw_setup_low(): resetting 160xxx demod
+[   29.814391][ T2418] cx25840 2-0044: cx25848-4 found @ 0x88 (pvrusb2_a)
+[   29.820329][ T2418] pvrusb2: Attached sub-driver cx25840
+[   29.828269][   T13] cx25840 2-0044: Direct firmware load for
+v4l-cx25840.fw failed with error -2
+[   29.828282][   T13] cx25840 2-0044: Falling back to sysfs fallback
+for: v4l-cx25840.fw
+[   29.831489][   T13] cx25840 2-0044: unable to open firmware v4l-cx25840.fw
+[   29.870069][ T2418] tveeprom: Ran out of data!
+[   29.870081][ T2418] pvrus
+** replaying previous printk message **
+[   29.870081][ T2418] pvrusb2: Supported video standard(s) reported
+available in hardware:
+[   29.870086][ T2418] pvrusb2: Expanding supported video standards to
+include: NTSC-M
+[   29.870091][ T2418] pvrusb2: Initial video standard (determined by
+device type): NTSC-M
+[   29.870137][ T2418] pvrusb2: Device initialization completed successfully.
+[   29.870969][ T9487] pvrusb2: Device being rendered inoperable
+[   29.872036][   T11] usb 1-1: USB disconnect, device number 2
+[   29.874425][ T2418] pvrusb2: registered device video103 [mpeg]
+[   29.874445][ T2418] dvbdev: DVB: registering new adapter (pvrusb2-dvb)
+[   29.875500][ T2418] Oops: general protection fault, probably for
+non-canonical address 0xdffffc000000001d: 0000 [#1] SMP KASAN NOPTI
+[   29.882667][ T2418] KASAN: null-ptr-deref in range
+[0x00000000000000e8-0x00000000000000ef]
+[   29.883502][ T2418] CPU: 0 UID: 0 PID: 2418 Comm: pvrusb2-context
+Not tainted 7.4.0-rc5-00048-g693c2e04e3f1 #1 PREEMPT(full)
+[   29.884613][ T2418] Hardware name: QEMU Standard PC (Q35 + ICH9,
+2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+[   29.885650][ T2418] RIP: 0010:kobject_get+0x2c/0x120
+[   29.886178][ T2418] Code: 1e fa 55 41 57 41 56 53 48 89 fb e8 ee 33
+24 f6 48 85 db 74 69 49 bf 00 00 00 00 00 fc ff df 4c 8d 73 3c 4c 89
+f0 48 c1 e8 03 <42> 0f b6 04 38 84 c0 0f 85 c3 00 00 00 41 0f b6 2e 89
+ee 83 e6 01
+[   29.888035][ T2418] RSP: 0018:ffffc900081b7988 EFLAGS: 00010207
+[   29.888630][ T2418] RAX: 000000000000001d RBX: 00000000000000b0
+RCX: ffff88810b630000
+[   29.889415][ T2418] RDX: 0000000000000000 RSI: ffffffff861475d0
+RDI: 00000000000000b0
+[   29.890198][ T2418] RBP: dffffc0000000000 R08: ffffffff8233fa6f
+R09: ffffffff8233fa6f
+[   29.891075][ T2418] R10: ffffffff8228e8b4 R11: ffffffff823401c3
+R12: 0000000000000000
+[   29.892095][ T2418] R13: 1ffff1100494170a R14: 00000000000000ec
+R15: dffffc0000000000
+[   29.893114][ T2418] FS:  0000000000000000(0000)
+GS:ffff8880d898d000(0000) knlGS:0000000000000000
+[   29.894220][ T2418] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   29.895035][ T2418] CR2: 00007f76e399b660 CR3: 00000001126dc000
+CR4: 0000000000752ef0
+[   29.896025][ T2418] PKRU: 55555554
+[   29.896486][ T2418] Call Trace:
+[   29.896913][ T2418]  <TASK>
+[   29.897304][ T2418]  device_add+0x22d/0xb80
+[   29.897861][ T2418]  device_create+0x269/0x300
+[   29.898454][ T2418]  ? __pfx_device_create+0x10/0x10
+[   29.899106][ T2418]  ? down_write+0xef/0x150
+[   29.899666][ T2418]  ? __pfx_down_write+0x10/0x10
+[   29.900283][ T2418]  ? dvb_register_device+0x2fb/0x21d0
+[   29.900959][ T2418]  ? dvb_register_device+0x2fb/0x21d0
+[   29.901725][ T2418]  dvb_register_device+0x13d1/0x21d0
+[   29.902433][ T2418]  dvb_dmxdev_init+0x2d0/0x450
+[   29.903043][ T2418]  pvr2_dvb_create+0x3b9/0x1310
+[   29.903670][ T2418]  pvr_setup_attach+0x1d/0x30
+[   29.904274][ T2418]  ? __pfx_pvr_setup_attach+0x10/0x10
+[   29.904948][ T2418]  pvr2_context_thread_func+0x502/0xae0
+[   29.905653][ T2418]  ? __pfx_pvr2_context_thread_func+0x10/0x10
+[   29.906423][ T2418]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   29.907196][ T2418]  ? __pfx__raw_spin_lock_irqsave+0x10/0x10
+[   29.907937][ T2418]  ? kthread_affine_node+0x2b0/0x360
+[   29.908610][ T2418]  ? __pfx_kthread_affine_node+0x10/0x10
+[   29.909326][ T2418]  ? __kthread_parkme+0x148/0x1a0
+[   29.909961][ T2418]  kthread+0x335/0x420
+[   29.910489][ T2418]  ? __pfx_pvr2_context_thread_func+0x10/0x10
+[   29.911258][ T2418]  ? __pfx_kthread+0x10/0x10
+[   29.911845][ T2418]  ret_from_fork+0x351/0x940
+[   29.912468][ T2418]  ? __pfx_ret_from_fork+0x10/0x10
+[   29.913123][ T2418]  ? __switch_to+0xbe8/0x11f0
+[   29.913721][ T2418]  ? __pfx_kthread+0x10/0x10
+[   29.914318][ T2418]  ret_from_fork_asm+0x1a/0x30
+[   29.914926][ T2418]  </TASK>
+[   29.915333][ T2418] Modules linked in:
+[   29.916049][ T2418] ---[ end trace 0000000000000000 ]---
+[   29.925821][ T2418] RIP: 0010:kobject_get+0x2c/0x120
+[   29.929737][ T2418] Code: 1e fa 55 41 57 41 56 53 48 89 fb e8 ee 33
+24 f6 48 85 db 74 69 49 bf 00 00 00 00 00 fc ff df 4c 8d 73 3c 4c 89
+f0 48 c1 e8 03 <42> 0f b6 04 38 84 c0 0f 85 c3 00 00 00 41 0f b6 2e 89
+ee 83 e6 01
+[   29.929748][ T2418] RSP: 0018:ffffc900081b7988 EFLAGS: 00010207
+[   29.929768][ T2418] RAX: 000000000000001d RBX: 00000000000000b0
+RCX: ffff88810b630000
+[   29.929775][ T2418] RDX: 0000000000000000 RSI: ffffffff861475d0
+RDI: 00000000000000b0
+[   29.929780][ T2418] RBP: dffffc0000000000 R08: ffffffff8233fa6f
+R09: ffffffff8233fa6f
+[   29.929787][ T2418] R10: ffffffff8228e8b4 R11: ffffffff823401c3
+R12: 0000000000000000
+[   29.929793][ T2418] R13: 1ffff1100494170a R14: 00000000000000ec
+R15: dffffc0000000000
+[   29.929799][ T2418] FS:  0000000000000000(0000)
+GS:ffff8880d898d000(0000) knlGS:0000000000000000
+[   29.929807][ T2418] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   29.929813][ T2418] CR2: 0000558e8410d6c0 CR3: 00000001126dc000
+CR4: 0000000000752ef0
+[   29.929822][ T2418] PKRU: 55555554
+[   29.929832][ T2418] Kernel panic - not syncing: Fatal exception
+[   29.943477][ T2418] Kernel Offset: disabled
+[   29.944033][ T2418] Rebooting in 86400 seconds..
 
-v1: https://lore.kernel.org/linux-rdma/20261120010851.616472-1-snsanghvi@linux.microsoft.com/
 
-Matching rdma-core userspace implementation:
-https://github.com/linux-rdma/rdma-core/pull/1866
+Regards,
 
- drivers/infiniband/hw/mana/main.c    | 12 +++++++--
- drivers/infiniband/hw/mana/mana_ib.h | 20 +++++++++++---
- drivers/infiniband/hw/mana/qp.c      | 40 +++++++++++++++++++++-------
- include/uapi/rdma/mana-abi.h         | 15 +++++++++--
- 4 files changed, 69 insertions(+), 18 deletions(-)
+--0000000000003400910661987b91
+Content-Type: application/octet-stream; name="reproducer.c"
+Content-Disposition: attachment; filename="reproducer.c"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mx55pu2p0>
+X-Attachment-Id: f_mx55pu2p0
 
-diff --git a/drivers/infiniband/hw/mana/main.c b/drivers/infiniband/hw/mana/main.c
-index 8181b0cecd..75403e6bdf 100644
---- a/drivers/infiniband/hw/mana/main.c
-+++ b/drivers/infiniband/hw/mana/main.c
-@@ -250,6 +250,8 @@ int mana_ib_alloc_ucontext(struct ib_ucontext *ibcontext,
- 	ucmd_resp.comp_mask |= MANA_IB_UCNTX_RC_EXT_SUPPORT;
- 	if (mdev->adapter_caps.feature_flags & MANA_IB_FEATURE_RC_QP_SQ_POW2_SUPPORT)
- 		ucmd_resp.comp_mask |= MANA_IB_UCNTX_RC_SQ_POW2_SUPPORT;
-+	if (mana_ib_ece_supported(mdev))
-+		ucmd_resp.comp_mask |= MANA_IB_UCNTX_ECE_SUPPORT;
- 	ret = ib_respond_udata(udata, ucmd_resp);
- 	if (ret)
- 		return ret;
-@@ -1054,7 +1056,8 @@ int mana_ib_gd_destroy_cq(struct mana_ib_dev *mdev, struct mana_ib_cq *cq)
- }
- 
- int mana_ib_gd_create_rc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
--			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags)
-+			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
-+			    u32 *ece_options)
- {
- 	struct mana_ib_cq *send_cq = container_of(qp->ibqp.send_cq, struct mana_ib_cq, ibcq);
- 	struct mana_ib_cq *recv_cq = container_of(qp->ibqp.recv_cq, struct mana_ib_cq, ibcq);
-@@ -1092,11 +1095,14 @@ int mana_ib_gd_create_rc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
- 		/* The GDMA regions are now owned by the RNIC QP handle */
- 		qp->rc_qp.queues[i].gdma_region = GDMA_INVALID_DMA_REGION;
- 	}
-+	if (ece_options && mana_ib_ece_supported(mdev))
-+		*ece_options = resp.ece_options;
- 	return 0;
- }
- 
- int mana_ib_gd_create_uc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
--			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags)
-+			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
-+			    u32 *ece_options)
- {
- 	struct mana_ib_cq *send_cq = container_of(qp->ibqp.send_cq, struct mana_ib_cq, ibcq);
- 	struct mana_ib_cq *recv_cq = container_of(qp->ibqp.recv_cq, struct mana_ib_cq, ibcq);
-@@ -1131,6 +1137,8 @@ int mana_ib_gd_create_uc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
- 		/* The GDMA regions are now owned by the RNIC QP handle */
- 		qp->uc_qp.queues[i].gdma_region = GDMA_INVALID_DMA_REGION;
- 	}
-+	if (mana_ib_ece_supported(mdev))
-+		*ece_options = resp.ece_options;
- 	return 0;
- }
- 
-diff --git a/drivers/infiniband/hw/mana/mana_ib.h b/drivers/infiniband/hw/mana/mana_ib.h
-index b7079af5d1..90e767d323 100644
---- a/drivers/infiniband/hw/mana/mana_ib.h
-+++ b/drivers/infiniband/hw/mana/mana_ib.h
-@@ -339,6 +339,7 @@ enum mana_ib_adapter_features {
- 	MANA_IB_FEATURE_EXTENDED_WQE_FORMAT = BIT(9),
- 	MANA_IB_FEATURE_RC_QP_SQ_POW2_SUPPORT = BIT(14),
- 	MANA_IB_FEATURE_MULTI_PORT_GSI_SUPPORT = BIT(15),
-+	MANA_IB_FEATURE_ECE_SUPPORT = BIT(19),
- };
- 
- struct mana_ib_query_adapter_caps_resp {
-@@ -476,7 +477,7 @@ struct mana_rnic_create_qp_resp {
- 	struct gdma_resp_hdr hdr;
- 	mana_handle_t rc_qp_handle;
- 	u32 queue_ids[MANA_RC_QUEUE_TYPE_MAX];
--	u32 reserved;
-+	u32 ece_options;
- }; /* HW Data*/
- 
- struct mana_rnic_destroy_rnic_qp_req {
-@@ -509,7 +510,7 @@ struct mana_rnic_create_uc_qp_resp {
- 	struct gdma_resp_hdr hdr;
- 	mana_handle_t qp_handle;
- 	u32 queue_ids[MANA_UC_QUEUE_TYPE_MAX];
--	u32 reserved;
-+	u32 ece_options;
- }; /* HW Data*/
- 
- struct mana_rnic_create_udqp_req {
-@@ -585,11 +586,15 @@ struct mana_rnic_set_qp_state_req {
- 	u8 local_ack_timeout;
- 	u8 max_rd_atomic;
- 	u16 reserved2;
-+	u32 mana_attr_mask;
-+	u32 ece_options;
- 	u32 reserved3;
- }; /* HW Data */
- 
- struct mana_rnic_set_qp_state_resp {
- 	struct gdma_resp_hdr hdr;
-+	u32 ece_options;
-+	u32 reserved;
- }; /* HW Data */
- 
- enum WQE_OPCODE_TYPES {
-@@ -913,6 +918,11 @@ static inline bool mana_ib_is_rnic(struct mana_ib_dev *mdev)
- 	return mdev->gdma_dev->dev_id.type == GDMA_DEVICE_MANA_IB;
- }
- 
-+static inline bool mana_ib_ece_supported(struct mana_ib_dev *mdev)
-+{
-+	return mdev->adapter_caps.feature_flags & MANA_IB_FEATURE_ECE_SUPPORT;
-+}
-+
- static inline struct net_device *mana_ib_get_netdev(struct ib_device *ibdev, u32 port)
- {
- 	struct mana_ib_dev *mdev = container_of(ibdev, struct mana_ib_dev, ib_dev);
-@@ -1046,10 +1056,12 @@ int mana_ib_gd_create_cq(struct mana_ib_dev *mdev, struct mana_ib_cq *cq, u32 do
- int mana_ib_gd_destroy_cq(struct mana_ib_dev *mdev, struct mana_ib_cq *cq);
- 
- int mana_ib_gd_create_rc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
--			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags);
-+			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
-+			    u32 *ece_options);
- int mana_ib_gd_destroy_rnic_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp);
- int mana_ib_gd_create_uc_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
--			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags);
-+			    struct ib_qp_init_attr *attr, u32 doorbell, u64 flags,
-+			    u32 *ece_options);
- int mana_ib_gd_create_ud_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp,
- 			    struct ib_qp_init_attr *attr, u32 doorbell, u32 type);
- int mana_ib_gd_destroy_ud_qp(struct mana_ib_dev *mdev, struct mana_ib_qp *qp);
-diff --git a/drivers/infiniband/hw/mana/qp.c b/drivers/infiniband/hw/mana/qp.c
-index 62980e0762..ae61bc3883 100644
---- a/drivers/infiniband/hw/mana/qp.c
-+++ b/drivers/infiniband/hw/mana/qp.c
-@@ -656,7 +656,7 @@ static int mana_ib_create_rc_qp(struct ib_qp *ibqp, struct ib_pd *ibpd,
- 		qp->rc_qp.wqe_size_in_bu = wqe_size / GDMA_WQE_BU_SIZE;
- 	}
- 
--	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags);
-+	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags, &resp.ece_options);
- 	if (err) {
- 		ibdev_err(&mdev->ib_dev, "Failed to create rc qp  %d\n", err);
- 		goto destroy_queues;
-@@ -720,7 +720,7 @@ static int mana_ib_create_uc_qp(struct ib_qp *ibqp, struct ib_pd *ibpd,
- 			goto destroy_queues;
- 	}
- 
--	err = mana_ib_gd_create_uc_qp(mdev, qp, attr, doorbell, flags);
-+	err = mana_ib_gd_create_uc_qp(mdev, qp, attr, doorbell, flags, &resp.ece_options);
- 	if (err)
- 		goto destroy_queues;
- 
-@@ -920,7 +920,7 @@ static int mana_ib_create_rc_qp_kernel(struct ib_qp *ibqp, struct ib_pd *ibpd,
- 	if (err)
- 		goto destroy_queues;
- 
--	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags);
-+	err = mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags, NULL);
- 	if (err)
- 		goto deinit_queues;
- 
-@@ -996,18 +996,35 @@ static int mana_ib_gd_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr,
- 	struct mana_ib_qp *qp = container_of(ibqp, struct mana_ib_qp, ibqp);
- 	struct mana_rnic_set_qp_state_resp resp = {};
- 	struct mana_rnic_set_qp_state_req req = {};
-+	struct mana_ib_modify_qp_resp uresp = {};
-+	struct mana_ib_modify_qp ucmd = {};
- 	struct gdma_context *gc = mdev_to_gc(mdev);
- 	struct mana_port_context *mpc;
- 	struct net_device *ndev;
-+	bool ece = mana_ib_ece_supported(mdev);
-+	bool has_ece_udata = udata &&
-+		udata->inlen >= offsetofend(typeof(ucmd), ece_options);
- 	int err;
- 
--	err = ib_no_udata_io(udata);
--	if (err)
--		return err;
-+	if (has_ece_udata) {
-+		err = ib_copy_validate_udata_in_cm(udata, ucmd, ece_options, 0);
-+		if (err)
-+			return err;
-+	} else {
-+		err = ib_no_udata_io(udata);
-+		if (err)
-+			return err;
-+	}
- 
--	mana_gd_init_req_hdr(&req.hdr, MANA_IB_SET_QP_STATE, sizeof(req), sizeof(resp));
-+	/* ece_options 0 means no ECE update; only firmware with ECE gets V4. */
-+	req.ece_options = ucmd.ece_options;
-+	mana_gd_init_req_hdr(&req.hdr, MANA_IB_SET_QP_STATE,
-+			     ece ? sizeof(req) : offsetofend(typeof(req), mana_attr_mask),
-+			     ece ? sizeof(resp) : sizeof(resp.hdr));
- 
--	req.hdr.req.msg_version = GDMA_MESSAGE_V3;
-+	req.hdr.req.msg_version = ece ? GDMA_MESSAGE_V4 : GDMA_MESSAGE_V3;
-+	if (ece)
-+		req.hdr.resp.msg_version = GDMA_MESSAGE_V2;
- 	req.hdr.dev_id = mdev->gdma_dev->dev_id;
- 	req.adapter = mdev->adapter_handle;
- 	req.qp_handle = qp->qp_handle;
-@@ -1056,11 +1073,14 @@ static int mana_ib_gd_modify_qp(struct ib_qp *ibqp, struct ib_qp_attr *attr,
- 		req.ah_attr.flow_label = attr->ah_attr.grh.flow_label;
- 	}
- 
--	err = mana_gd_send_request(gc, sizeof(req), &req, sizeof(resp), &resp);
-+	err = mana_gd_send_request(gc, req.hdr.req.msg_size, &req, req.hdr.resp.msg_size, &resp);
- 	if (err)
- 		return err;
- 
--	return 0;
-+	if (!has_ece_udata)
-+		return 0;
-+	uresp.ece_options = resp.ece_options;
-+	return ib_respond_udata(udata, uresp);
- }
- 
- static bool mana_ib_modify_qp_state(struct ib_qp *ibqp, struct ib_qp_attr *attr,
-diff --git a/include/uapi/rdma/mana-abi.h b/include/uapi/rdma/mana-abi.h
-index ebc9a655b8..5149bd45ba 100644
---- a/include/uapi/rdma/mana-abi.h
-+++ b/include/uapi/rdma/mana-abi.h
-@@ -64,7 +64,17 @@ struct mana_ib_create_rc_qp {
- struct mana_ib_create_rc_qp_resp {
- 	__u32 queue_id[4];
- 	__u32 mmq_id;
--	__u32 reserved;
-+	__u32 ece_options;
-+};
-+
-+struct mana_ib_modify_qp {
-+	__u32 comp_mask;
-+	__u32 ece_options;
-+};
-+
-+struct mana_ib_modify_qp_resp {
-+	__u32 comp_mask;
-+	__u32 ece_options;
- };
- 
- struct mana_ib_create_uc_qp {
-@@ -75,7 +85,7 @@ struct mana_ib_create_uc_qp {
- 
- struct mana_ib_create_uc_qp_resp {
- 	__u32 queue_id[3];
--	__u32 reserved;
-+	__u32 ece_options;
- };
- 
- struct mana_ib_create_wq {
-@@ -112,6 +122,7 @@ enum mana_ib_ucontext_support {
- 	MANA_IB_UCNTX_ALLOC_PDN_SUPPORT = 1 << 0,
- 	MANA_IB_UCNTX_RC_EXT_SUPPORT = 1 << 1,
- 	MANA_IB_UCNTX_RC_SQ_POW2_SUPPORT = 1 << 2,
-+	MANA_IB_UCNTX_ECE_SUPPORT = 1 << 3,
- };
- 
- struct mana_ib_alloc_ucontext_resp {
-
-base-commit: 7404c82cbf1246e0e84e2ec21834d23c26f9a8ed
+I2RlZmluZSBfR05VX1NPVVJDRQojaW5jbHVkZSA8ZGlyZW50Lmg+CiNpbmNsdWRlIDxmY250bC5o
+PgojaW5jbHVkZSA8c2NoZWQuaD4KI2luY2x1ZGUgPHN0ZGlvLmg+CiNpbmNsdWRlIDxzdGRsaWIu
+aD4KI2luY2x1ZGUgPHN0cmluZy5oPgojaW5jbHVkZSA8dW5pc3RkLmg+CiNpbmNsdWRlIDxzeXMv
+aW9jdGwuaD4KI2luY2x1ZGUgPGxpbnV4L3VzYi9jaDkuaD4KI2luY2x1ZGUgPGxpbnV4L3VzYi9y
+YXdfZ2FkZ2V0Lmg+CgojZGVmaW5lIEZYMkNNRF9JMkNfV1JJVEUJCTB4MDgKI2RlZmluZSBGWDJD
+TURfSTJDX1JFQUQJCQkweDA5CiNkZWZpbmUgRlgyQ01EX0dFVF9FRVBST01fQUREUgkJMHhlYgoK
+I2RlZmluZSBGWDJfQUNLX0FORF9FRVBST01fSTJDX0FERFJFU1MJMHgwOAojZGVmaW5lIENYMjU4
+NFhfUkVWSVNJT05fQllURQkJMHg4NAojZGVmaW5lIExBU1RfRUVQUk9NX0NIVU5LX09GRlNFVAkw
+eGYwCiNkZWZpbmUgUFZSVVNCMl9JTlRFUkZBQ0VfT05fRFVNTVlfVURDXzAJIjEtMToxLjAiCgpz
+dGF0aWMgY29uc3Qgc3RydWN0IHVzYl9kZXZpY2VfZGVzY3JpcHRvciBkZXZpY2VfZGVzY3JpcHRv
+ciA9IHsKCS5iTGVuZ3RoID0gVVNCX0RUX0RFVklDRV9TSVpFLAoJLmJEZXNjcmlwdG9yVHlwZSA9
+IFVTQl9EVF9ERVZJQ0UsCgkuYmNkVVNCID0gMHgwMjAwLAoJLmJNYXhQYWNrZXRTaXplMCA9IDY0
+LAoJLmlkVmVuZG9yID0gMHgyMDQwLAoJLmlkUHJvZHVjdCA9IDB4NzUxMCwKCS5iTnVtQ29uZmln
+dXJhdGlvbnMgPSAxLAp9OwoKI2RlZmluZSBGWDJfQ09NTUFORF9FTkRQT0lOVF9ERVNDUklQVE9S
+X09GRlNFVAkxOAojZGVmaW5lIEZYMl9SRVBMWV9FTkRQT0lOVF9ERVNDUklQVE9SX09GRlNFVAky
+NQojZGVmaW5lIFZJREVPX0VORFBPSU5UX0RFU0NSSVBUT1JfT0ZGU0VUCTMyCiNkZWZpbmUgRVBf
+RU5BQkxFX0NPUElFU185X0JZVEVfREVTQ1JJUFRPUl9QQURESU5HCTIKc3RhdGljIGNvbnN0IHVu
+c2lnbmVkIGNoYXIgY29uZmlndXJhdGlvbl9kZXNjcmlwdG9yWzkgKyA5ICsgNyArIDcgKyA3ICsK
+CQkJCQkJICAgICBFUF9FTkFCTEVfQ09QSUVTXzlfQllURV9ERVNDUklQVE9SX1BBRERJTkddID0g
+ewoJOSwgVVNCX0RUX0NPTkZJRywgOSArIDkgKyA3ICsgNyArIDcsIDAsIDEsIDEsIDAsIDB4ODAs
+IDB4MzIsCgk5LCBVU0JfRFRfSU5URVJGQUNFLCAwLCAwLCAzLCAweGZmLCAwLCAwLCAwLAoJNywg
+VVNCX0RUX0VORFBPSU5ULCAweDAxLCBVU0JfRU5EUE9JTlRfWEZFUl9CVUxLLCAweDAwLCAweDAy
+LCAwLAoJNywgVVNCX0RUX0VORFBPSU5ULCAweDgxLCBVU0JfRU5EUE9JTlRfWEZFUl9CVUxLLCAw
+eDAwLCAweDAyLCAwLAoJNywgVVNCX0RUX0VORFBPSU5ULCAweDg0LCBVU0JfRU5EUE9JTlRfWEZF
+Ul9CVUxLLCAweDAwLCAweDAyLCAwLAp9OwoKc3RydWN0IHRyYW5zZmVyIHsKCXN0cnVjdCB1c2Jf
+cmF3X2VwX2lvIGlvOwoJdW5zaWduZWQgY2hhciBkYXRhWzY0XTsKfTsKCnN0YXRpYyBpbnQgcmF3
+X2dhZGdldF9mZCwgZngyX2NvbW1hbmRfZW5kcG9pbnQsIGZ4Ml9yZXBseV9lbmRwb2ludDsKCnN0
+YXRpYyB2b2lkIHNoYXJlX2NwdTBfd2l0aF9wdnJ1c2IyX2NvbnRleHRfdGhyZWFkKHZvaWQpCnsK
+CXN0cnVjdCBzY2hlZF9wYXJhbSBmaWZvID0geyAuc2NoZWRfcHJpb3JpdHkgPSAxIH07CglESVIg
+KnByb2MgPSBvcGVuZGlyKCIvcHJvYyIpOwoJc3RydWN0IGRpcmVudCAqcHJvY2VzczsKCWNoYXIg
+Y29tbV9wYXRoWzMwMF0sIGNvbW1bMTZdOwoJY3B1X3NldF90IGNwdTA7CgoJQ1BVX1pFUk8oJmNw
+dTApOwoJQ1BVX1NFVCgwLCAmY3B1MCk7Cgl3aGlsZSAoKHByb2Nlc3MgPSByZWFkZGlyKHByb2Mp
+KSkgewoJCWludCBjb21tX2ZkOwoKCQlzbnByaW50Zihjb21tX3BhdGgsIHNpemVvZihjb21tX3Bh
+dGgpLCAiL3Byb2MvJXMvY29tbSIsIHByb2Nlc3MtPmRfbmFtZSk7CgkJY29tbV9mZCA9IG9wZW4o
+Y29tbV9wYXRoLCBPX1JET05MWSk7CgkJaWYgKGNvbW1fZmQgPj0gMCAmJiByZWFkKGNvbW1fZmQs
+IGNvbW0sIDE2KSA9PSAxNiAmJgoJCSAgICAhbWVtY21wKGNvbW0sICJwdnJ1c2IyLWNvbnRleHRc
+biIsIDE2KSkKCQkJc2NoZWRfc2V0YWZmaW5pdHkoYXRvaShwcm9jZXNzLT5kX25hbWUpLCBzaXpl
+b2YoY3B1MCksICZjcHUwKTsKCQljbG9zZShjb21tX2ZkKTsKCX0KCXNjaGVkX3NldGFmZmluaXR5
+KDAsIHNpemVvZihjcHUwKSwgJmNwdTApOwoJc2NoZWRfc2V0c2NoZWR1bGVyKDAsIFNDSEVEX0ZJ
+Rk8sICZmaWZvKTsKfQoKc3RhdGljIHZvaWQgYW5zd2VyX2VudW1lcmF0aW9uKHZvaWQpCnsKCXVu
+c2lnbmVkIGNoYXIgZXZlbnRfYnVmZmVyW3NpemVvZihzdHJ1Y3QgdXNiX3Jhd19ldmVudCkgKwoJ
+CQkJICAgc2l6ZW9mKHN0cnVjdCB1c2JfY3RybHJlcXVlc3QpXTsKCXN0cnVjdCB1c2JfcmF3X2V2
+ZW50ICpldmVudCA9ICh2b2lkICopZXZlbnRfYnVmZmVyOwoJc3RydWN0IHVzYl9jdHJscmVxdWVz
+dCAqcmVxdWVzdCA9ICh2b2lkICopZXZlbnQtPmRhdGE7CglzdHJ1Y3QgdHJhbnNmZXIgcmVwbHks
+IHJlcXVlc3RfcGFya2VkX2luX2R1bW15X2hjZF9pbl9maWZvID0geyAwIH07CgoJZm9yICg7Oykg
+ewoJCWV2ZW50LT50eXBlID0gMDsKCQlldmVudC0+bGVuZ3RoID0gc2l6ZW9mKCpyZXF1ZXN0KTsK
+CQlpb2N0bChyYXdfZ2FkZ2V0X2ZkLCBVU0JfUkFXX0lPQ1RMX0VWRU5UX0ZFVENILCBldmVudCk7
+CgkJaWYgKGV2ZW50LT50eXBlICE9IFVTQl9SQVdfRVZFTlRfQ09OVFJPTCkKCQkJY29udGludWU7
+CgkJcmVwbHkuaW8uZXAgPSAwOwoJCXJlcGx5LmlvLmZsYWdzID0gMDsKCQlyZXBseS5pby5sZW5n
+dGggPSAwOwoJCWlmIChyZXF1ZXN0LT5iUmVxdWVzdCA9PSBVU0JfUkVRX0dFVF9ERVNDUklQVE9S
+ICYmCgkJICAgIHJlcXVlc3QtPndWYWx1ZSA+PiA4ID09IFVTQl9EVF9ERVZJQ0UpIHsKCQkJcmVw
+bHkuaW8ubGVuZ3RoID0gc2l6ZW9mKGRldmljZV9kZXNjcmlwdG9yKTsKCQkJbWVtY3B5KHJlcGx5
+LmRhdGEsICZkZXZpY2VfZGVzY3JpcHRvciwgcmVwbHkuaW8ubGVuZ3RoKTsKCQl9IGVsc2UgaWYg
+KHJlcXVlc3QtPmJSZXF1ZXN0ID09IFVTQl9SRVFfR0VUX0RFU0NSSVBUT1IgJiYKCQkJICAgcmVx
+dWVzdC0+d1ZhbHVlID4+IDggPT0gVVNCX0RUX0NPTkZJRykgewoJCQlyZXBseS5pby5sZW5ndGgg
+PSBzaXplb2YoY29uZmlndXJhdGlvbl9kZXNjcmlwdG9yKTsKCQkJbWVtY3B5KHJlcGx5LmRhdGEs
+IGNvbmZpZ3VyYXRpb25fZGVzY3JpcHRvciwgcmVwbHkuaW8ubGVuZ3RoKTsKCQl9IGVsc2UgaWYg
+KHJlcXVlc3QtPmJSZXF1ZXN0ID09IFVTQl9SRVFfU0VUX0NPTkZJR1VSQVRJT04pIHsKCQkJZngy
+X2NvbW1hbmRfZW5kcG9pbnQgPSBpb2N0bChyYXdfZ2FkZ2V0X2ZkLCBVU0JfUkFXX0lPQ1RMX0VQ
+X0VOQUJMRSwKCQkJCQkJICAgICBjb25maWd1cmF0aW9uX2Rlc2NyaXB0b3IgKyBGWDJfQ09NTUFO
+RF9FTkRQT0lOVF9ERVNDUklQVE9SX09GRlNFVCk7CgkJCWZ4Ml9yZXBseV9lbmRwb2ludCA9IGlv
+Y3RsKHJhd19nYWRnZXRfZmQsIFVTQl9SQVdfSU9DVExfRVBfRU5BQkxFLAoJCQkJCQkgICBjb25m
+aWd1cmF0aW9uX2Rlc2NyaXB0b3IgKyBGWDJfUkVQTFlfRU5EUE9JTlRfREVTQ1JJUFRPUl9PRkZT
+RVQpOwoJCQlyZXF1ZXN0X3BhcmtlZF9pbl9kdW1teV9oY2RfaW5fZmlmby5pby5lcCA9CgkJCQlp
+b2N0bChyYXdfZ2FkZ2V0X2ZkLCBVU0JfUkFXX0lPQ1RMX0VQX0VOQUJMRSwKCQkJCSAgICAgIGNv
+bmZpZ3VyYXRpb25fZGVzY3JpcHRvciArIFZJREVPX0VORFBPSU5UX0RFU0NSSVBUT1JfT0ZGU0VU
+KTsKCQkJcmVxdWVzdF9wYXJrZWRfaW5fZHVtbXlfaGNkX2luX2ZpZm8uaW8ubGVuZ3RoID0gMTsK
+CQkJaW9jdGwocmF3X2dhZGdldF9mZCwgVVNCX1JBV19JT0NUTF9FUF9XUklURSwKCQkJICAgICAg
+JnJlcXVlc3RfcGFya2VkX2luX2R1bW15X2hjZF9pbl9maWZvKTsKCQkJaW9jdGwocmF3X2dhZGdl
+dF9mZCwgVVNCX1JBV19JT0NUTF9DT05GSUdVUkUsIDApOwoJCX0gZWxzZSBpZiAocmVxdWVzdC0+
+YlJlcXVlc3QgIT0gVVNCX1JFUV9TRVRfSU5URVJGQUNFKSB7CgkJCWlvY3RsKHJhd19nYWRnZXRf
+ZmQsIFVTQl9SQVdfSU9DVExfRVAwX1NUQUxMLCAwKTsKCQkJY29udGludWU7CgkJfQoJCWlmIChy
+ZXBseS5pby5sZW5ndGggPiByZXF1ZXN0LT53TGVuZ3RoKQoJCQlyZXBseS5pby5sZW5ndGggPSBy
+ZXF1ZXN0LT53TGVuZ3RoOwoJCWlvY3RsKHJhd19nYWRnZXRfZmQsIHJlcXVlc3QtPmJSZXF1ZXN0
+VHlwZSAmIFVTQl9ESVJfSU4gPwoJCSAgICAgIFVTQl9SQVdfSU9DVExfRVAwX1dSSVRFIDogVVNC
+X1JBV19JT0NUTF9FUDBfUkVBRCwgJnJlcGx5KTsKCQlpZiAocmVxdWVzdC0+YlJlcXVlc3QgPT0g
+VVNCX1JFUV9TRVRfSU5URVJGQUNFKQoJCQlyZXR1cm47Cgl9Cn0KCnN0YXRpYyB2b2lkIGFuc3dl
+cl9meDJfY29tbWFuZHNfdW50aWxfaW5pdGlhbGl6YXRpb25faXNfZG9uZSh2b2lkKQp7CglzdHJ1
+Y3QgdHJhbnNmZXIgY29tbWFuZCwgcmVwbHk7CgoJbWVtc2V0KHJlcGx5LmRhdGEsIENYMjU4NFhf
+UkVWSVNJT05fQllURSwgc2l6ZW9mKHJlcGx5LmRhdGEpKTsKCXJlcGx5LmRhdGFbMF0gPSBGWDJf
+QUNLX0FORF9FRVBST01fSTJDX0FERFJFU1M7Cglmb3IgKDs7KSB7CgkJY29tbWFuZC5pby5lcCA9
+IGZ4Ml9jb21tYW5kX2VuZHBvaW50OwoJCWNvbW1hbmQuaW8uZmxhZ3MgPSAwOwoJCWNvbW1hbmQu
+aW8ubGVuZ3RoID0gc2l6ZW9mKGNvbW1hbmQuZGF0YSk7CgkJaW9jdGwocmF3X2dhZGdldF9mZCwg
+VVNCX1JBV19JT0NUTF9FUF9SRUFELCAmY29tbWFuZCk7CgkJcmVwbHkuaW8uZXAgPSBmeDJfcmVw
+bHlfZW5kcG9pbnQ7CgkJcmVwbHkuaW8uZmxhZ3MgPSAwOwoJCXJlcGx5LmlvLmxlbmd0aCA9IDA7
+CgkJaWYgKGNvbW1hbmQuZGF0YVswXSA9PSBGWDJDTURfSTJDX1JFQUQpCgkJCXJlcGx5LmlvLmxl
+bmd0aCA9IDEgKyBjb21tYW5kLmRhdGFbMl07CgkJZWxzZSBpZiAoY29tbWFuZC5kYXRhWzBdID09
+IEZYMkNNRF9JMkNfV1JJVEUgfHwKCQkJIGNvbW1hbmQuZGF0YVswXSA9PSBGWDJDTURfR0VUX0VF
+UFJPTV9BRERSKQoJCQlyZXBseS5pby5sZW5ndGggPSAxOwoJCWlmIChyZXBseS5pby5sZW5ndGgp
+CgkJCWlvY3RsKHJhd19nYWRnZXRfZmQsIFVTQl9SQVdfSU9DVExfRVBfV1JJVEUsICZyZXBseSk7
+CgkJaWYgKGNvbW1hbmQuZGF0YVswXSA9PSBGWDJDTURfSTJDX1JFQUQgJiYKCQkgICAgY29tbWFu
+ZC5kYXRhWzNdID09IEZYMl9BQ0tfQU5EX0VFUFJPTV9JMkNfQUREUkVTUyAmJgoJCSAgICBjb21t
+YW5kLmRhdGFbNF0gPT0gTEFTVF9FRVBST01fQ0hVTktfT0ZGU0VUKQoJCQlyZXR1cm47Cgl9Cn0K
+CmludCBtYWluKHZvaWQpCnsKCXN0cnVjdCB1c2JfcmF3X2luaXQgaW5pdCA9IHsKCQkuZHJpdmVy
+X25hbWUgPSAiZHVtbXlfdWRjIiwKCQkuZGV2aWNlX25hbWUgPSAiZHVtbXlfdWRjLjAiLAoJCS5z
+cGVlZCA9IFVTQl9TUEVFRF9ISUdILAoJfTsKCWludCB1bmJpbmRfZmQgPSBvcGVuKCIvc3lzL2J1
+cy91c2IvZHJpdmVycy9wdnJ1c2IyL3VuYmluZCIsIE9fV1JPTkxZKTsKCglzaGFyZV9jcHUwX3dp
+dGhfcHZydXNiMl9jb250ZXh0X3RocmVhZCgpOwoJcmF3X2dhZGdldF9mZCA9IG9wZW4oIi9kZXYv
+cmF3LWdhZGdldCIsIE9fUkRXUik7Cglpb2N0bChyYXdfZ2FkZ2V0X2ZkLCBVU0JfUkFXX0lPQ1RM
+X0lOSVQsICZpbml0KTsKCWlvY3RsKHJhd19nYWRnZXRfZmQsIFVTQl9SQVdfSU9DVExfUlVOLCAw
+KTsKCWFuc3dlcl9lbnVtZXJhdGlvbigpOwoJYW5zd2VyX2Z4Ml9jb21tYW5kc191bnRpbF9pbml0
+aWFsaXphdGlvbl9pc19kb25lKCk7Cgl3cml0ZSh1bmJpbmRfZmQsIFBWUlVTQjJfSU5URVJGQUNF
+X09OX0RVTU1ZX1VEQ18wLCBzdHJsZW4oUFZSVVNCMl9JTlRFUkZBQ0VfT05fRFVNTVlfVURDXzAp
+KTsKCXJldHVybiAwOwp9Cg==
+--0000000000003400910661987b91--
