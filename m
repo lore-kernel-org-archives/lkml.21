@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120616;
-	b=0vKd5o5LfBnF57FNeneFX/iGjxshwoBCifxqcy2I/n5U3Ou9BW2vbWkEjEgvkxJWjMiU
-	 aDrVgvlyzzlDU6R7mae2fjORAkcLyBuL7o7EzBlLrhrwkwPx/WyyDsl4yHRSgLuOlez30
-	 1cOSg9POEFh/k1v8HFFPtFm1c1zmBtoYqVVDSzU6geLGTTfN8kucmMaDGoO5XD5vgmE0m
-	 kaCRsk5PQ2Jz/yVFaSmZwXFS1JFwhuk639e96Ux+hDAvZHFaEBbFc6J66qk04YjbvAixF
-	 RKorjIQIOX7uE4ALQPNtAc3r/9p3BwN9WtZJ/ofZkDeKCUljau55+RCeavWfgyHhD/A==
+	t=1796120626;
+	b=ePfz5JaHPpaMgyyW8XYJOPyTh5kpAnIK3mrafTFx2u4b0mDxOVjnwG0xq48NFGwoj7wk
+	 kCUWSjKDBZ7kFZExNICfsi+VAsLgSNJXDvkp7VGp80oZbiJ/T9uNqd63iQIYBT3Oe9M2/
+	 3csEW3fL6Al4IqElXyYQN+vs3X7qWSpESDQEGGZZKwxgEodTzLpTcsTIJ/tOA3ArNkhGO
+	 D80OaGk83t9rdS88z4Z7aEkF5HNtku+wqRkog5336BsjOqYySgTPgdcq3feYmTlsMhvgE
+	 QoSRdHQFzqNKHOk25syJ5z0eBqMcfgNqhs6XBLXspIKdYYw4fbiyVe9HCpG4Nadvshw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120616;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=mZ0dZnf7C9r++aNYM7fmKvg9INBHwxzc1QI44jgAwpg=;
-	b=isOX0RKnYYG+75A6FLN02pkgv8Y0k1ix1OUFSSUSbkaIHRioviRv9DeP/oGVYnonFwbG
-	 X+T2xYRbzKZpaIIXLibtnbJ+wCjHp4Ckr/tuRXciMT94nudcoMuns/PI0WsK+uVJuL61y
-	 8GiX20EzjKSGNiPh2uD1qWThruYEV874HD5tXgitF6O2c+xTWZa4thLjHSfsW7GpRybV1
-	 H99e/MWuroaxcS/3WA4fgjos+BVM4c+o0EpZVSPoIaVwfTfabAdGSDCZ2w34rH4ucFebF
-	 OatHDQBDh7xEOmXundqFcCvNehyr5OABnZb5+wYuKBt60peHsyphM1u6O5S7dnuWafg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120626;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=J/64ydrVQbJ2/XZX7izjxvw/wFSQmzAo5Z1ZiI18BRA=;
+	b=psdCGhWbbGcMvP7h5JC2siP4cOewWG6gCqQjWL6DaMYzLG2XtxQHj3olWkvnTcyvcnYR
+	 PeA6ls6iynWibk8fUtcxEGDr58phgqgV9/D8RjWxle63v6VQq0GgaZBOa7lswrzWcnVFy
+	 4+hVn3iPLAFvmVvHdAIks1xNoe50uPIcG1GljnT4KX+bbCXIrdLHWb+nzoWnCuCN4BBGX
+	 ICe8P6+ErtqMUFQK2wzTpP8drs+ivuiVHY3spwAhgCVzBPiHrrLEUOBw11ChOv8ozkOyL
+	 5jNZk4NUwd3nhgBl1geehcm6BiP79l1Qo3j6kSwStI5FzN6fWohRgRiNAScnpAVAiHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=taLVqyop;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJc5F32q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2032D606A31A;
-	Tue,  1 Dec 2026 10:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2032D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F44606A320;
+	Tue,  1 Dec 2026 10:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=taLVqyop
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6B1F1A157F;
-	Tue, 01 Dec 2026 11:23:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796120613; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=mZ0dZnf7C9r++aNYM7fmKvg9INBHwxzc1QI44jgAwpg=;
-	b=taLVqyopSP7ZrmCEZVmL2AFFz2jfeDhszMN/5e8ily3ec/bBoYXZ5Vi/PPwdjWqx+hTKRi
-	FMXAYW7JSzMdDG2lyEWdEWuDXVjzi9mXozqlLluGB6X58QNdgPR+l+5XYNXxt90KhfkAo2
-	071mlaoc/qphC/4RZ8w9xG5BwkS66ASSD9G9MZnoAMEZcAwkALhAtvUkl8L3yMChxfMUOL
-	Fl/RfUNRZxG9dh8fLmuyhLi6AZ+G2zRDluUtyWd55kerow4QgeqOMnITnFkuAp5amWgqbl
-	5Iq5WOIHlsm4BJzc+N/s3o+N9DglFJpQvszvMToc7mRPElKVo+zK0k8boQ5XQw==
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJc5F32q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99561F000C1;
+	Tue,  1 Dec 2026 10:23:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120626;
+	bh=J/64ydrVQbJ2/XZX7izjxvw/wFSQmzAo5Z1ZiI18BRA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bJc5F32q8X6zDTUipra7eKrInBqdmfHcUxcAOVzbCysDeRDJuysiPM+Wllg/eH8fv
+	 hgsqHCd3fvpCz3UOpxaZfhvlcM6xESapkeLQhVyoT1BH0PUu/FGQVQdduEeMCfNqqr
+	 7h9gSukcKkrSUZSgO1cm0m0y0lN2yR7Gtqs1MxtyI68kRHR/2GiBKWtRjfaVGAOuNw
+	 i0Nm0E/Jw0jFwgCetQzwk3tiPL5D0KvHZgf1w1OVxwv0CmzD7I72RyERpxKDdNFqpZ
+	 8Mh0KxYSCyPO8PInOhGbdOHXWKJgZLV/tSH1aR0YEg2K3SDhZvJJ+RiZV8xks1srjS
+	 R/U9VDnVSeSHg==
+Date: Tue, 1 Dec 2026 10:23:40 +0000
+From: Simon Horman <horms@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: f.fainelli@gmail.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
+	shaojijie@huawei.com, runyu.xiao@seu.edu.cn, mmyangfl@gmail.com,
+	hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
+	sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
+	manuel.lauss@gmail.com
+Subject: Re: [PATCH net v4 09/10] net: au1000: keep the MAC stopped until the
+ PHY link is ready
+Message-ID: <20261201102340.GN804035@horms.kernel.org>
+References: <20261121004809.1690280-10-f.fainelli@gmail.com>
+ <179557011468.3135.5568658065903608607@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,119 +64,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 11:23:32 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: javen <javen_xu@realsil.com.cn>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Subject: Re: [PATCH net-next v5 3/4] net: phy: realtek: add PTP clock support
- for RTL8127a
-In-Reply-To: <20261201094454.1150-4-javen_xu@realsil.com.cn>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-4-javen_xu@realsil.com.cn>
-Message-ID: <f3abdf1bd4bb98dba9c3a4e4861b4f65@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179557011468.3135.5568658065903608607@kernel.org>
 
-Hi Javen
-
-On 1.12.2026 10:44, javen wrote:
-> From: Javen Xu <javen_xu@realsil.com.cn>
+On Wed, Nov 25, 2026 at 01:28:34AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
 > 
-> The internal PHY of RTL8127A (RTL8261C, PHY ID 0x001cc890) contains a
-> PTP block with a free running clock that can be read, set, stepped and
-> frequency adjusted through vendor MMD registers.
+> Critical: 0 · High: 1 · Medium: 2 · Low: 0
 > 
-> Register a PTP hardware clock for it. All register accesses go through
-> the normal blocking MDIO path, multi register sequences are serialized
-> by a driver mutex. The frequency adjustment is cleared at probe. The
-> clock is set from the system time when the link comes up for the first
-> time after a PHY init or link loss.
-
-The code doesn't do this anymore, and time_set is unused. Please drop
-both.
-
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
-> Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
-> ---
-> Changes in v3:
->  - Keep the clock running across PHY re-initializations, only start it
->    from the system time if the counter has been reset
->  - Only bracket the latching EXEC write with the system timestamps in
->    gettimex64()
->  - Clear phydev->priv in remove()
->  - Add defines for the PHY reset register
->  - Depend on NETWORK_PHY_TIMESTAMPING from this patch on
-> 
-> Changes in v4:
->  - Set the clock from the system time on link up, after a PHY init or
->    link loss
->  - Don't fail the PHY probe if PTP setup fails
-> 
-> Changes in v5:
->  - Don't set the clock from the system time on link up, leave the time
->    to userspace.
-> ---
+> - [High] net: au1000: unattached PHYs on aup->mii_bus lack mac_managed_pm
+> - [Medium] Setting `phydev->mac_managed_pm = true` in au1000_mii_probe()
+>   turns off phylib's MDIO-bus system-sleep handling.
+> - [Medium] When au1000_resume() fails, the interface is left in a state
+>   it cannot leave once it is closed.
 
-> [...]
+Hi Florian,
 
-> +static int rtl8127a_ptp_poll(struct rtl8127a_ptp *ptp, u16 reg, u16 
-> mask,
-> +			     bool set)
-> +{
-> +	int ret, val;
-> +
-> +	ret = read_poll_timeout(rtl8127a_ptp_read, val,
-> +				val < 0 || !!(val & mask) == set, 1, 1000,
-> +				false, ptp, reg);
+I understand that v4 included some design changes in response to the
+Sashiko review of v3. However, this Sashiko review of v4 does seem to raise
+some correctness questions. I'd appreciate it if you could respond to them.
 
-Could use phy_read_mmd_poll_timeout() ?
+Thanks!
 
-> [...]
 
-> +static int rtl8127a_ptp_hwtstamp_enable(struct rtl8127a_ptp *ptp, bool 
-> enable)
-> +{
-> +	int ret;
-> +
-> +	mutex_lock(&ptp->lock);
-> +
-> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_SYNCE_CTL,
-> +				  RTL8127A_PTP_SYNCE_EN, 0);
-> +	if (ret)
-> +		goto out;
-> +
-> +	if (enable) {
-
-Unused until 4/4, maybe move it there ?
-
-> [...]
-
-> +static int rtl8127a_ptp_adjfine(struct ptp_clock_info *info, long 
-> scaled_ppm)
-> +{
-> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, 
-> info);
-> +	s32 ppb = scaled_ppm_to_ppb(scaled_ppm);
-
-diff_by_scaled_ppm() would keep the full resolution.
-
-> [...]
-
-> +static int rtl8127a_ptp_gettimex64(struct ptp_clock_info *info,
-> +				   struct timespec64 *ts,
-> +				   struct ptp_system_timestamp *sts)
-> +{
-
-What happens when r8169 is runtime suspended? Nothing on this path
-resumes it.
-
-> [...]
-
-Thanks,
-Nicolai
