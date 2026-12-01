@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796143001;
-	b=PySutlx+CoZZ55rap/WziVfELSgawTDh1hsirWQZerpotqNkUpbQqdWl5WSXwBrqu/i+
-	 PtDXDLrzz2kAKuKZBFcndDlU5gYfVMut2N4Ki4SmZure+rZC8RZoqNlyaKEGLSOFyS2k3
-	 lorD81sr1ptx6+AS7OLzF12TgbaY8IHD577Grw5mrLAV0lESQjM30YLJ/vzczsrUhnZz7
-	 WdvmTvR9ZbXePTthh/QyZ1TDWo9wxbWdrwjhseSuPZsxjSB9/EF8LJz3wLCxP36ucCI/W
-	 GfEsCGh7pQMEF2HE3cL94apyxnLmPMS7Fw/JLrDv20J5gA2bjw01igGdgHdFknsG5kA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-	b=GU06pVIPecQgUmQKEtRjZMUh/3hQJNTMErWbewEwp/lgCk/aWQ7x7Ukui9sSzp18cff9
-	 +ZM3/ussreAsyB1zAzDTXAZooGPyLWyyMdPoC4VbsYwXd+JvIPjZu4HNz71tFY2ksgzFJ
-	 kzEnbjTa8MSv/Nlbe3cFicnP/gMhN0f4uv6JLXsw/9M8jhej0yFmDzmnWMMVHkEBM9drI
-	 iGtSMzz7saTUZT1vFXWfh8udPWdkuakocyd8aIpXBvQsxY1S3agJJ1hN7JB5nluDp9m5T
-	 QSHwZ/rZlt1Aod43SQ+Euuz0r8ThKabFSo5qHVxhwGRiEaUQ5QOYpEJPs+f+pxcaeNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hwbfzKid;
-	arc=fail smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796143024;
+	b=pCw58PyXGb4AcsNKoqJzzCIBmLiiaQuwxr7TzzOSmF4SEpfICN4F4ps9pC5Cxc86vuNq
+	 Y2WNnAT14QvBWlmFsZsMwCT6yp1igNCok6GWkEHMd7BcGZJRXd0LkhaPupGuqZgTDcfR5
+	 kiPsrEs0UP7IhY+6Ip4Ye+YKyKSnZCJ1ZjVn1IZwR7WCUlBnkxearCLMS/rd8Y+I3cdxz
+	 bsGUrWifLkXqt+TW4Q2cKtANKpS1r21RdKlbMAg5W+Ri1kvNcvI61dPYqNbbVKgk9O3XF
+	 fcVzK519JG9tp3U3NXolmv9bk0A2nS2jF5+F5CCrjEQPgJPpFSiy/BlO1xdsuzNGbYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143024;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=1Q7GzFouniF7QJHCkO31zk1h9zxXpyODSb/imxcB6Sk=;
+	b=SIWIkGkRdOn6kb/40JkArHs+jw6mr0ZvRaIGsnbVbKBM5ep2R8qlpM41yLsUy1R9olIN
+	 5SR/d65vnQdLn2guM7vu9E/5c4oQgR8clIrxJ/FOnDImgYYraKiC6z+UNeikGRWZI/K5B
+	 aQDDFMoU6aOToaUeaduz19a54IiLilDD0Qpn5cyltOCNWzNENt3nlT/9H/IQE94eeIvtc
+	 TxZDfPRNauxZjcKKpfstYNfbZ4nVKI8pegbS1IxDqT79tWBcIgJRl4bi6IvI/qeohcnMk
+	 8SzV0TAeKjdOy3onTZ5RirvzudUZgtmaogJU2qDnSKETMpimDJrQ1t3ZFOsCrVrbQGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SFWOJjYI;
+	arc=none smtp.remote-ip=198.54.127.71
+Received: from out-zbxj-a71.jellyfish.systems (out-zbxj-a71.jellyfish.systems [198.54.127.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2CF606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDA1606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDA1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hwbfzKid
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55df91cf1e0so569501cf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:36:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796143000; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TqW8Z+1fjZ3qOySdqxgokX5FdA6DhvxyUX4tBnYIjnQxh2FRzU+c/KpjSDGJidDob7
-         htdU3QLuvgpK6PzQ9OgMNmgF9cJUxwwcqQiZz2+ACBbTBQBx1Te+Ki/qh7sNXDTg9rYX
-         H58V5XhfPvn63f8sGNN9jeptdNbaRXFq8uNAqOhNiC3VA8kVd6JaX107w+0qX0apadpf
-         0WQ11N9lpiCqjF9uKrk6yXiOLxp/OzVwaWibS2GhWmaz5vJaaDTEivQrzfierHdDCsiM
-         qc80A/Dxs2d/gIdARfTsxwwXo9ajrvv2J/Idw1faqhyFBLIKju/+22GSVqk3Zf6rMuUP
-         IurA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-        fh=RIdTTeOIHAJnKSqwr3qXJWMA75FFzvGaidDgDfGfp6k=;
-        b=fjxPZvPvkvmpMl/q/EWKhc3dLISzJSFjxfPly/v1VfwQjE6kBTUghvMGTemXSzH1KC
-         3DL1c4KInrJdElj70pz48uqkVainCWYD5CcgKSmQnGcxklD8xJfTC7MaMpwkvt+CQFmg
-         5vgXSQ/rLBrSUMkh4jM/CibbcSdZEkm48C76MQWV0aY5NN6KFcKRfWm1P/NjdPTJ0it/
-         4BMNX0vR0PLkhP5gSvd9EvLLQkyeKAnZ6BvM1pGUINw2oZvrqq+an9O6BM4CbQhDaMvP
-         Uvikwxf3D/Dsb9x/jZkTIANVg/DNqNOLhxSqNumgF2ynpW1iTjcfCPVtCfWYlm8Jo30l
-         epig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796143000; x=1796747800; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-        b=hwbfzKidSX36yJjFIOmTRUrZKysDdBDFhd70Qt3CuI/Rm4H0VJ7FQCOHqESVhAYPV8
-         BE1SGnONpT2rBD97eyBJsK6VvlVTWYEoHVMyjECbo1CDUAtSNo7qV4EImlBEOg6rhhad
-         DsGOEDw2iJY/LzFBpBUR2Mm6F309ZCqUtgokkJ4mWXSFfxwOZ6gBZRuy4CnzpuJuxbu0
-         VP0bxSPc/sAKeW/FS3JsrGJg5XgPaz2AmTlk96nRJ4+2eQZAeH416JxqJVl3Yd5IUZgZ
-         s6ic0EF5ZYyJt4BpvGc0P5WadiXQEfhcIPPV8LBam3VovrudzDwc++qn97mSQPvXg3s7
-         Ekxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143000; x=1796747800;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-        b=qDVW/09FcfNX9thWzNSu+/nhiJSXwxt9fESreNsyTKQgiWBTD1e6AQDgYyk8L0YM5U
-         0ktUo3aocyKGEQYENrZ2Yf9HRwxr60pDPKh12WSgeMt1jlN2VW7bk3Nk1dOY9972zM26
-         R4rxc5GiLdBe3oNrvenBQQyMvLEyP50CCbXxOraGQdjyCkd1uj4apI8F7LyDtzQ4NGdM
-         cbl2zvVq61Q4zWt9+VXqVW1N6RAHwCSMRFMlX4slciNIAcdv40dJYdfIKbk6WFkV/HLN
-         ZSycbQ95Zzq2kQ0uFehr4NLce4DblJSkd8xAA+HoSsrgxeacmzx+nC4wfxgfAkdGtuuA
-         fSpQ==
-X-Forwarded-Encrypted: i=1; AL+hErH2l7LW8GAoPGk2G4u/Y/HZI+o0yNr3d1k80mX62hygCICerkk1drZYtdPeRuY4h3NDLDJ3Uzso8kCd5ig=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ibeqL6roQhlTNfTwDWHFiAEjjqlOQotqirfUH5cJDCopDkBS3
-	L8igoGjtm0BgvKQ6zZvZIrqeP3T1EzJrMvwy6OLsJ9Ap7jivDX5nmnPWj+mzx5g5hHV9DcyKrIl
-	0mzQ/F5K1UA+cpExPHDl4xSQrL8PIExSkvi0ngL1f
-X-Gm-Gg: AZFdTZfQ3gF+e/fat5MlkZHi9X44KABIguK0g/VQ/tIk3OTPZIh4bCoE7R1lc/kIBPV
-	Xv+zNQPIIKdYqqhkFiYF56pFbBJhbqsr3iadXqgqCLw6xmm1uiLdmRJI68hEohfPtR2w3ZbTzfi
-	hKoPt8RQdQhmPBFegmCG+LYlDl55lZmZXqa+Iob9mzP/sgTlph0X+A1G/Fq0/49YRP/goWbxZMY
-	KUr1NbTDHujCu0c626VP+URDMciJ3WD1YX4GpvG/XancCBaJtNVUIGRkyPX6bo+v4O9hErl9Awd
-	pFQpaJ6qNrJj/pDa/Tc9YUN/rEi8KiKlCZIqtih3ny8jSthqVvc5XFa93NVmig57lWxloXBnTSx
-	GHvDhAqvbohMW30odMRQdtnc7PDmeHNXrgxkpF8vvEYf3KDyI+jWFZXyx39lUupMtSAU=
-X-Received: by 2002:ac8:6107:0:b0:55c:1ea6:e5e7 with SMTP id
- d75a77b69052e-55d89075aeemr88932621cf.13.1796142999547; Tue, 01 Dec 2026
- 08:36:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SFWOJjYI
+Received: from fedora (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jf63f55FXz8sWP;
+	Tue, 01 Dec 2026 16:36:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1796143010;
+	bh=1Q7GzFouniF7QJHCkO31zk1h9zxXpyODSb/imxcB6Sk=;
+	h=From:To:Cc:Subject:Date:From;
+	b=SFWOJjYIDlKAKVPYR1StetKNqpOLmtC+ofiPg7a5bEdEtXXtD/WaJzL3ldx/mwxKa
+	 hNArFNSN7C8hvGkLGsMQ2vmEGpXi2h2JyjCEjgKuWVBjye5fE8sStqRn97UBawVCfP
+	 smXctNWri36H/5Zz7qKLFnMMw2nUQLVCCU1XfQ4imLnx2fioehdrusCtLbCmkrM/6z
+	 dThECqLyQsBUWDBlQG84Df81To1/AIKa2qwSCpqnWPJYOH2COhFgdeeP6beXNlU/+x
+	 cR0eixv0VIYX4uoP7EVWfiB2Pi0qPlvzBQdgzl2XPGqrFXNLkyzYIZbhikuRkO+YMP
+	 uF+33FSKK4Igg==
+From: Tianyi Chen <hi@tychen.cc>
+To: Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Alexander Aring <alex.aring@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hi@tychen.cc
+Subject: [RFC PATCH] filelock: trace the conflicting lock when a request is refused or deferred
+Date: Wed,  2 Dec 2026 01:36:02 +0900
+Message-ID: <20261201163611.467129-1-hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,75 +75,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130225340.96859-1-irogers@google.com> <20261130225340.96859-2-irogers@google.com>
- <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
-In-Reply-To: <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
-From: Ian Rogers <irogers@google.com>
-Date: Tue, 1 Dec 2026 08:36:26 -0800
-X-Gm-Features: Aa3M54pueIRCPMHI04XmYYPCRUitSxVOFlNkll_7epai4FkslnSODhpyYvkybGo
-Message-ID: <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
-Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of class
- and bus_type name
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Dave Ertman <david.m.ertman@intel.com>, Ira Weiny <iweiny@kernel.org>, 
-	Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Assisted-by: LLM
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-On Tue, Dec 1, 2026 at 12:26=E2=80=AFAM Johan Hovold <johan@kernel.org> wro=
-te:
->
-> On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
-> > class_register() and bus_register() pass .name to kobject_set_name() to
-> > register the subsystem kset in sysfs, which fails with -ENOMEM if .name
-> > is NULL.
-> >
-> > Annotate .name on struct class and struct bus_type with __must_init so
-> > missing names are caught at compile time.
->
-> I don't see the point in doing this as any superficial testing
-> (i.e. registering the bus or class) will catch this.
+A SQLite writer retrying F_SETLK never joins the kernel wait queue.
+When a frozen process held the conflicting lock in my test, the writer
+got EAGAIN but /proc/locks showed no waiter. The new event identified
+the blocker on byte 120. A later F_GETLK can only describe a conflict
+at query time, not the one that caused the refusal.
 
-Hi Johan,
+Trace the request and conflicting lock together while fs/locks.c still
+holds the file-lock context lock. This also records blocking requests
+that are deferred and POSIX deadlock refusals; it does not change lock
+or freezer policy. For OFD and flock locks, blocker_pid is the recorded
+PID, not the identity of every task that can release the lock.
 
-You are right. The hope is to push a run time problem into a compile
-time failure. If we have good run time test coverage a compile time
-attribute won't catch anything new.
+This patch was developed with coding-assistant help.
 
-For context, I gave this presentation at LPC:
-https://lpc.events/event/20/contributions/2392/
-And the series adding the attribute is here, with the first user being
-kobject::release:
-https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+---
 
-The patches here come from a desire to try to capture this __must_init
-behavior as much as possible. kobject::release showed issues with
-users not initializing kobjects properly, these changes did not. I
-think there are 3 things I can do:
+Would you prefer to limit this event to non-blocking refusals?
 
-1) try to adopt __must_init widely based on inspecting runtime code to
-try to make runtime problems compile time ones (the approach here),
-2) adopt __must_init only when bugs were encountered and __must_init
-would have prevented them,
-3) just avoiding __must_init altogether.
+Built and tested on mainline 19cc08c1a6a6 in one KVM boot (no dmesg
+warnings): no event on uncontended acquisition and release; the expected
+conflicts appeared for POSIX, OFD and flock refusals, deferred POSIX
+and flock requests, a POSIX deadlock, and the frozen SQLite writer case.
 
-For (2) it is also evidence that we can add runtime checks. For (3)
-the feedback from people like Kees and Greg was that the attributes
-were useful and we should add them.
+ fs/locks.c                      | 16 +++++++---
+ include/trace/events/filelock.h | 55 +++++++++++++++++++++++++++++++++
+ 2 files changed, 66 insertions(+), 5 deletions(-)
 
-I feel this change doesn't introduce much noise. There are advantages
-in terms of documentation and for new users, so overall, I prefer the
-change (and approach 1 in general).
+diff --git a/fs/locks.c b/fs/locks.c
+index 6e4ff7fce..5c3ab48c3 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -1178,10 +1178,12 @@ static int flock_lock_inode(struct inode *inode, struct file_lock *request)
+ 		if (!flock_locks_conflict(&request->c, &fl->c))
+ 			continue;
+ 		error = -EAGAIN;
+-		if (!(request->c.flc_flags & FL_SLEEP))
+-			goto out;
+-		error = FILE_LOCK_DEFERRED;
+-		locks_insert_block(&fl->c, &request->c, flock_locks_conflict);
++		if (request->c.flc_flags & FL_SLEEP) {
++			error = FILE_LOCK_DEFERRED;
++			locks_insert_block(&fl->c, &request->c,
++					   flock_locks_conflict);
++		}
++		trace_filelock_conflict(inode, request, fl, error);
+ 		goto out;
+ 	}
+ 	if (request->c.flc_flags & FL_ACCESS)
+@@ -1260,8 +1262,11 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 			if (conflock)
+ 				locks_copy_conflock(conflock, fl);
+ 			error = -EAGAIN;
+-			if (!(request->c.flc_flags & FL_SLEEP))
++			if (!(request->c.flc_flags & FL_SLEEP)) {
++				trace_filelock_conflict(inode, request, fl,
++							error);
+ 				goto out;
++			}
+ 			/*
+ 			 * Deadlock detection and insertion into the blocked
+ 			 * locks list must be done while holding the same lock!
+@@ -1279,6 +1284,7 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ 						     posix_locks_conflict);
+ 			}
+ 			spin_unlock(&blocked_lock_lock);
++			trace_filelock_conflict(inode, request, fl, error);
+ 			goto out;
+ 		}
+ 	}
+diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
+index f11284be0..93a1f064b 100644
+--- a/include/trace/events/filelock.h
++++ b/include/trace/events/filelock.h
+@@ -120,6 +120,61 @@ DEFINE_EVENT(filelock_lock, flock_lock_inode,
+ 		TP_PROTO(struct inode *inode, struct file_lock *fl, int ret),
+ 		TP_ARGS(inode, fl, ret));
+ 
++TRACE_EVENT(filelock_conflict,
++	TP_PROTO(struct inode *inode, struct file_lock *req,
++		 struct file_lock *blocker, int ret),
++
++	TP_ARGS(inode, req, blocker, ret),
++
++	TP_STRUCT__entry(
++		__field(u64, i_ino)
++		__field(loff_t, req_start)
++		__field(loff_t, req_end)
++		__field(loff_t, blocker_start)
++		__field(loff_t, blocker_end)
++		__field(fl_owner_t, req_owner)
++		__field(fl_owner_t, blocker_owner)
++		__field(dev_t, s_dev)
++		__field(pid_t, req_pid)
++		__field(pid_t, blocker_pid)
++		__field(unsigned int, req_flags)
++		__field(unsigned int, blocker_flags)
++		__field(int, ret)
++		__field(unsigned char, req_type)
++		__field(unsigned char, blocker_type)
++	),
++
++	TP_fast_assign(
++		__entry->s_dev = inode->i_sb->s_dev;
++		__entry->i_ino = inode->i_ino;
++		__entry->req_owner = req->c.flc_owner;
++		__entry->req_pid = req->c.flc_pid;
++		__entry->req_flags = req->c.flc_flags;
++		__entry->req_type = req->c.flc_type;
++		__entry->req_start = req->fl_start;
++		__entry->req_end = req->fl_end;
++		__entry->blocker_owner = blocker->c.flc_owner;
++		__entry->blocker_pid = blocker->c.flc_pid;
++		__entry->blocker_flags = blocker->c.flc_flags;
++		__entry->blocker_type = blocker->c.flc_type;
++		__entry->blocker_start = blocker->fl_start;
++		__entry->blocker_end = blocker->fl_end;
++		__entry->ret = ret;
++	),
++
++	TP_printk("dev=0x%x:0x%x ino=0x%llx req_owner=%p req_pid=%d req_flags=%s req_type=%s req_start=%lld req_end=%lld blocker_owner=%p blocker_pid=%d blocker_flags=%s blocker_type=%s blocker_start=%lld blocker_end=%lld ret=%d",
++		MAJOR(__entry->s_dev), MINOR(__entry->s_dev), __entry->i_ino,
++		__entry->req_owner, __entry->req_pid,
++		show_fl_flags(__entry->req_flags),
++		show_fl_type(__entry->req_type),
++		__entry->req_start, __entry->req_end,
++		__entry->blocker_owner, __entry->blocker_pid,
++		show_fl_flags(__entry->blocker_flags),
++		show_fl_type(__entry->blocker_type),
++		__entry->blocker_start, __entry->blocker_end,
++		__entry->ret)
++);
++
+ #define show_lease_break_flags(val)					\
+ 	__print_flags(val, "|",						\
+ 		{ LEASE_BREAK_LEASE,		"LEASE" },		\
 
-Do you feel the change is excessively noisy and creates churn, so you
-don't want to see it land or are you just kind of meh on the
-__must_init attribute idea?
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.56.1
 
-Thanks for the feedback,
-Ian
-
-> Johan
