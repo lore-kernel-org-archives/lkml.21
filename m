@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122552;
-	b=kdEFn3MRhElE/Kt9kT/rcTUXcCtlDnIjXjfy2UVSmEqkrDH1zM4Z74npamfEY0sCKiWh
-	 eNcJefuXFtjDCl0ipsCk/FVWMdgMjUR7f5+x74+YnKUpWK6nEH3AyHknsRER5eSLSDMpt
-	 C8xeamLomqyKObHNyGamAkAYewexl8blL8OVRBNCQl2nJINyFE18H7GTMeIUY0d6yoBW1
-	 +3xYAEdgGM2WbJZmceVrGIbNppSxd6Ud2LgqhUENo1Wna+Y8xFxTMFlL+UKZirR+JqSED
-	 oWZr8/cci1hjwU0DZZ1XuVqX5Wh0aed6q5cWcd+OhNoQrXEwj11rD8Z4dIfK/czcMDQ==
+	t=1796122559;
+	b=UEhHImM/XOH/WuURNuByZ6Qf9mfUYuT3E+5SS74b0P9sd9xH/WfhFSt1ebhvZGmio92t
+	 pVYqlJTfhpxS2sOYevwMmOEp4+vXM6qctObKVlc1La7Qwt9dEMrH6BMT2rCvRyuNEVIoT
+	 5cnJGlESz/FMZkVmp8pi30QMLLU4w6c0DIWVcX9HtIpxIkHJCUcgS/C4ribP/DQm/sFZ8
+	 iRSv48+qE/hkHLKKOWLeAFlfWnSdCWusK1T/1Q2oTw2VmAGZfzp3Q5IE8dT3fJ6sTZhe5
+	 zd2i2g6hu9/+lUYnKrvn+IDteMYUKV0lHehYVOqlte33+spXTjqZZTcYffZffg7CkNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122559;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CgPusSp6bcuOiib2JGEnxpXJAb/dvMBPPNmtjzcdoI0=;
-	b=doRGeSZTxPioDuXq5bhPQCiJ67lCFBPorx2pWcKq5SS47kArdzQoRokAtkZsnkMVg99r
-	 TTjkqqFXa1J5RphfYOkI3gNZDNn2eGetqq/MBYuBAvqBK1yPTZUfL8Ck8tCcScUsRc8ev
-	 1PmfSos9baQVMn1+N4z1MDxgWg01ei6yPpy40SnEsEfvrUB8dUwjolTUbq4nuj1YTtSp6
-	 a7uTK931FvhnVf9WUFI+8r2Ruic08XU91XKHuBsJf83Mb8zUT47K0e0dheGSmmS6sSXAP
-	 UGl8nRxTRdT7bLJdAS3rXT06GbFczIpsQbwdMsl4tKi3MFJpxXOZZQiuPOZLcomYiWA==
+	bh=IaO3wxijy5H6uk34LSBWCZz3rMSvoG+kTEjiW0ZI7T4=;
+	b=IC6X3A+6DqUQRSb83TCQYZIYtO2LGko1sjRWRI6oI5DwgOpe30a3uONGDPai9FfUIlkv
+	 3w7k/palpPXt+JxE2fpgsICJCJYIK1wax3DP5ko3dAv68Afo6tE711JJVX6euWR6nIieK
+	 yM5K3hqR7bGCqQhmb+L1m+t+M5nOyEdDWlNv/OF9/EcUz0JlrxCagABxhQ4Q5ZBwhI4I/
+	 coH6qKO/eo8KL9db3R8aA2BbgHzIqLevqLsNP/nAbxvEamCSGTLKt20uiuSp2StFhrFSd
+	 KYeGoMhLk2slpvfPNu/S9WB1kLW1sGZ9gnGZ0VMt5Qg6lR56f/PpLnu6osenItlpCWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4XCicNL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXZGabR6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CAE606A681;
-	Tue,  1 Dec 2026 10:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AD9606A320;
+	Tue,  1 Dec 2026 10:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4XCicNL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFBE01F00893;
-	Tue,  1 Dec 2026 10:55:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXZGabR6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7DB1F00925;
+	Tue,  1 Dec 2026 10:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122551;
-	bh=CgPusSp6bcuOiib2JGEnxpXJAb/dvMBPPNmtjzcdoI0=;
+	s=k20260515; t=1796122559;
+	bh=IaO3wxijy5H6uk34LSBWCZz3rMSvoG+kTEjiW0ZI7T4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=W4XCicNLLZMbZT3GMx+GGqcguQQnOewdvZP0gsr3X0AWGyFJ0cqJahgpby4a2TOSB
-	 /DGKMK1WFm4XUSlzOtA38x03LkEwJ7Hyh02+oO3nM6P5b5eIHWyWf8rTwhyZxdIZze
-	 91asAL6zR4H9ccUeRcbn01oNLu+cPkMz/CNdJ5A/mOaiSONdVbtBCc/GXIwneBbk2t
-	 g1OuAxxESCQYAwCCo4l/DGORDAQttQhp73KzNjN0GMq+niiP4T682VEMPt/nR8h3wM
-	 50dOTPoBp9Bn+xf5PcDb1e4HX3qVxyU7Tpie8q/2P1TvG7pMaHb0nOrzD3hV+Qm4eY
-	 pji8Hl8nG9K3A==
+	b=CXZGabR6cEzwYFVSQSq4YdktYkBpndqY4rnsBvbIgO/M23mFv9ocyfXySDt9v+OFX
+	 GSFPD9bKxsyVb9FfqJnqMIeVlq7a0DJikjmSkWFY5z9fEGjgbSSjFHJRLTj0w9l09b
+	 qtJMni0CiUuOqPBD0vnS/jSnUhPoZCaOHTjWuKkvRB8+5Hm9DFI2FSJ7Sr8hHSJGHf
+	 VDgUz83olSH1Z0SVqwMdRJTvEMLNd6I7K9mWlpu54iSf4yxcFUVX4x8cgHG55zOxtN
+	 oItC+M7HLTzjs342/SQIt4bl18bhxu+4Yj6s5/ODR/U6hiBT/cz4Qmmpv57B5QhilX
+	 +LB4dgNwFygdg==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:45 +0000
-Subject: [PATCH RESEND v2 6/8] mmc: sdhci-of-k1: Use finest delay
- granularity for RX tuning
+Date: Tue, 01 Dec 2026 10:54:47 +0000
+Subject: [PATCH RESEND v2 8/8] mmc: sdhci-of-k1: Implement SD clock gating
+ for voltage switch
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-6-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-8-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
@@ -69,51 +69,142 @@ Cc: Long Wan <long.wan@linux.spacemit.com>,
  linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
  Yixun Lan <dlan@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=956; i=dlan@kernel.org;
- h=from:subject:message-id; bh=9SIRsP3GiG07Lhl+yM3Wnl5vHNOolK0h74aY2XDXOgQ=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeQSIlr+JFSL2DU4AZIInIrd33SCY7a42623
- xtYJx1Bcz+JAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nkBsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4567; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=UopBhX6Q1RXGnqvLn2YFeFl8w4uPe5G7UAouRTpLxt0=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeXQnU717jnMrUu4geKQdDYXzhlM+wbK2u0c
+ cUonTKFm2eJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nlxsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+1KcQ/+ICHPKNbgYr8FIHLn6xL7E1fJ1KNfxfmLQTp8YoIIb18ipuKKwqvF+
- XafcFmSP98ZFIcPf3JGwMoTLjc0MfvvwEHuCT9KiYK2rlFIQH1EXItN9ZD3pyh90rWP0YOu2ccD
- z8BiRWGWSSaDD3fu9CjnwfK/8196QiGMu8tRkPojyeAbPKxZq2AUm/XUIiVIRTbcWlx4/U7aNiP
- XicfZyV4nSV2wgy0n2xTguJiQ0YTRhzMVCMSxW2OfaobnYJYZZDrHW5jZK7g06FVw20loVRCWbN
- L4KlYeirQSQNtUGXIyF53WhBb1tdoNgtq+D1qdEg+fheeashW18UoYR/sxukF8IkOcxjI2ZoSb3
- Xv3QeUR/Fy6gDp2FJDSxKwwfjgsQUPmkrhiwlkOBJIEjjHis0Z2EL8GWoA0KSOGyltJzW8QlDb4
- nyT+9amrzxJjYRfE36WwtaZqAePSkEUbQxISNv6Yz4Xqykxj1khJzjXevbbG79OvmUSs6fCQxmr
- rbp4HUxv5r/jFCDmO0RXiI866ZnRNV8nKn590xaWTak2XufSCyQZEoo64AhKgo9sUArcqgw4a2m
- Sf8+eZV7fqdbbx/IH1VVmJJmrHnxK22/fHMp5MwSiR/E8e7jVOaPUYXc277EKVcRaYlTpqdNq3i
- A58+Bc5gr9sj3h13PyJ/QwNzZH3KI8=
+ QACgkQMarqR1lNu+3rDg//b6dfMNJbakaj6+ikA5F7M5FyJjN+kKSdIfRPZ0vsZMg9hby4f/Ni0
+ 1YGYeilJq/4LQWEXewxoabrbzUl82/OTDdc35pDbBnvhbge08rnhX3/p3AHmVXj8jgRp7j5t8G3
+ mFVKOHsUqHUlpIyEicFsgd3HP0PIghEG4U7uGQVPVvbS+eDC/hb6fbl6cunsl8a9QCZcjS5E9sE
+ ZTXsQOkQtZk0QnIMmwgUmM1HT2mUvDZzRgvSqe9TDHWWWYSpCwYF6MJjJOR/ztBw1N7lbOgFUU0
+ azZfytX4IxQjWWun25I1uvsCeNyP9birq+beoW2FdywHPr8aCO8uoAK0dcgFA8BDTwAO6ynKVrO
+ dmaecwwKNCTwwYQGmcL1KAuoBnIZhCd3hGrYEtpImGOWSsgXCbKSkryOcKcLNEZAgg9x4lFr7XV
+ zq3VozOvhijUAjk446T7EkuW75xWEO7QW3RYL5FpeoidETVAlPMygQlq1SK61cy9KyZ2bqdDaov
+ Gz/bAo+FgP1g3ZFJfbSFlRBgbrQFgySzodAKt5bXiEYBg+Y3GOlpVeDALnSgLexFGpYMYlGcmX4
+ Ws06uJHsodbuP6UCJ9Jv0nMyCH3ZNAbgtyh1i/Nf/O8VmY5Dqv828t4A4PQ5QpJ4gT53JDI/gLU
+ 5/9QryG7AQGLfUVQnruy+f0PESYt94=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
 From: Long Wan <long.wan@linux.spacemit.com>
 
-Initialize the RX delay line to 0 (finest step size) instead of 9.
-This improves tuning precision by allowing smaller delay increments
-when searching for the optimal sampling point.
+reset() permanently set OVRRD_CLK_OEN and FORCE_CLK_ON for SD/SDIO hosts
+and never cleared them, so the SD clock was forced on for the lifetime of
+the controller and hardware auto gating never took effect.
 
-Fixes: e9cb83c10071 ("mmc: sdhci-of-k1: add comprehensive SDR tuning support")
+These bits are only needed during the CMD11 1.8V voltage switch, where
+the clock has to keep running so DAT[3:0] can be sampled after the
+switch. Add a set_clk_gate() helper, force the clock on from set_clock()
+when CMD11 is in flight, and restore auto gating from card_busy() once
+the switch completes.
+
+card_busy() is registered for all card types since the CMD11 sequence is
+an SD/SDIO path and the DAT[0] level check is generic.
+
 Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mmc/host/sdhci-of-k1.c | 49 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 45 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 01bc0f4bd6de..ba01434284eb 100644
+index 9f15cc6a4a8c..e99e972f006b 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -84,7 +84,7 @@
- #define  SDHC_RX_DLINE_GAIN             BIT(8)
- #define  SDHC_TX_DLINE_REG_MASK         GENMASK(23, 16)
+@@ -12,6 +12,7 @@
+ #include <linux/mmc/card.h>
+ #include <linux/mmc/host.h>
+ #include <linux/mmc/mmc.h>
++#include <linux/mmc/sd.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
+@@ -163,6 +164,16 @@ static void spacemit_sdhci_prepare_tuning(struct sdhci_host *host)
+ 		spacemit_sdhci_setbits(host, SDHC_HS200_USE_RFIFO, SPACEMIT_SDHC_PHY_FUNC_REG);
+ }
  
--#define SPACEMIT_RX_DLINE_REG		9
-+#define SPACEMIT_RX_DLINE_REG		0
- #define SPACEMIT_RX_TUNE_DELAY_MIN	0x0
- #define SPACEMIT_RX_TUNE_DELAY_MAX	0xFF
++static void spacemit_sdhci_set_clk_gate(struct sdhci_host *host, unsigned int auto_gate)
++{
++	if (auto_gate)
++		spacemit_sdhci_clrbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
++				       SPACEMIT_SDHC_OP_EXT_REG);
++	else
++		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
++				       SPACEMIT_SDHC_OP_EXT_REG);
++}
++
+ static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
+ {
+ 	sdhci_reset(host, mask);
+@@ -173,9 +184,6 @@ static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
+ 	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
+ 		/* SD/SDIO: bypass PHY, use TX internal clock */
+ 		spacemit_sdhci_setbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
+-
+-		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
+-				       SPACEMIT_SDHC_OP_EXT_REG);
+ 	} else {
+ 		/* eMMC: use PHY function mode */
+ 		spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
+@@ -212,6 +220,20 @@ static void spacemit_sdhci_set_clock(struct sdhci_host *host, unsigned int clock
+ 		spacemit_sdhci_clrbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
  
+ 	sdhci_set_clock(host, clock);
++
++	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
++		/*
++		 * During CMD11 voltage switch to 1.8V, temporarily force the
++		 * clock on to ensure DAT[3:0] can be sampled correctly after
++		 * the switch. Auto gating is restored in card_busy() once the
++		 * switch completes.
++		 */
++		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
++		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180) {
++			if (clock)
++				spacemit_sdhci_set_clk_gate(host, 0);
++		}
++	}
+ };
+ 
+ static void spacemit_sdhci_phy_dll_init(struct sdhci_host *host)
+@@ -497,6 +519,23 @@ static inline void spacemit_sdhci_get_pins(struct device *dev,
+ 		sdhst->pinctrl_default, sdhst->pinctrl_uhs);
+ }
+ 
++static int spacemit_sdhci_card_busy(struct mmc_host *mmc)
++{
++	struct sdhci_host *host = mmc_priv(mmc);
++	u32 present_state;
++
++	present_state = sdhci_readl(host, SDHCI_PRESENT_STATE);
++
++	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
++		if ((SDHCI_GET_CMD(sdhci_readw(host, SDHCI_COMMAND)) == SD_SWITCH_VOLTAGE) &&
++		    host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180)
++			/* Recover auto clock after voltage switch */
++			spacemit_sdhci_set_clk_gate(host, 1);
++	}
++
++	return !(present_state & SDHCI_DATA_0_LVL_MASK);
++}
++
+ static const struct sdhci_ops spacemit_sdhci_ops = {
+ 	.get_max_clock		= spacemit_sdhci_clk_get_max_clock,
+ 	.reset			= spacemit_sdhci_reset,
+@@ -561,8 +600,10 @@ static int spacemit_sdhci_probe(struct platform_device *pdev)
+ 
+ 	sdhci_get_of_property(pdev);
+ 
++	mops = &host->mmc_host_ops;
++	mops->card_busy = spacemit_sdhci_card_busy;
++
+ 	if (!(host->mmc->caps2 & MMC_CAP2_NO_MMC)) {
+-		mops = &host->mmc_host_ops;
+ 		mops->hs400_prepare_ddr	= spacemit_sdhci_pre_select_hs400;
+ 		mops->hs400_complete	= spacemit_sdhci_post_select_hs400;
+ 		mops->hs400_downgrade	= spacemit_sdhci_pre_hs400_to_hs200;
 
 -- 
 2.56.0
