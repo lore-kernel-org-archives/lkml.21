@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137698;
-	b=wINb3krNHRI1AUlLPziWk/RD7elzhT4jxYvmi3ZBy1pbmNwirUOCsR8WVkX3xMJsE3cF
-	 3VbS/MvvF7KHA/Og9SsYbMq+OFIdrzKq1viQTZJJZCnh9I2/yusNTtS9hJqoMjbamGINS
-	 W8xP1MxEAlQg5k85Ri+vX1KMH8T1fQNZcCEQ/XME++iOLmouZtquVI6iOy1ajYrfQUuj6
-	 lOQT5BAp7nr53N2bHldyfF1cE2G4P9/uxjf8dlJH/VAaUBHlX5Bg2DAQ0A7U+ZHDSdTYM
-	 0tqF8YJUzUrHbuS9Xq58FXOoD7SRIuSIq4nP46KQxdXyUTxykRQ6uEMLt0sPl5ycMQg==
+	t=1796137704;
+	b=lUh8AUo3qYBc9sU+8/Xbz+iQASboEfhdyIwWzD2DCUsTaSf9n5soYNLLIbxzLmLPk+uT
+	 9nMV4PnKDpTS0kyTwlPO5sUyJoKHi1CL9uYyapU5tR8qPpRMcv0KHC3utEy0CAuZHAozQ
+	 IdE2qqQA/RKKRmPjA/YoyzGyRN4N41KUwC980c8AfDl73ZFfPGPAuA/3RDlYeH8OldiKH
+	 l3o/UD2JY4Zvd25AHE/gQQEHyjZkko5Pq9tzAzxlCI9BH2JXJdF6XYQsr276bYSFA3rP0
+	 KDMgKRmQcF24bLKxPEtD5nXeZSndDdlq8AiXD/8HMpMAOYr7Rnhd5Ee9JahIihFagSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=lzqRfGJF6L+GLZP/cq02Yvms4a/cPKqaoMdRu1x+FIo=;
-	b=sEmIReEvkyBAnsDeCY1HP0benJQmNOJ/2NpZT5HaAvdzuYi0JZUvdqutDICdcOP9iakl
-	 U23+RBEUwNJOLs51brs5g59nqaiPa5gmSl4K7Eq+sAmKGst+nQpR2mOMZDTsRauE62ctN
-	 tCdT898fhU3aslbPO++cCKye1cX/oYrhq8tb8cfXtfsRGXF40hOlXEgeHKQI50qmAaFhl
-	 UED60LFIrLtPTbWSCPArWOhklSlKYWnm7vglvT6uzTZ4KFOOedX/2F8FRDc7qAuLqhwvd
-	 IqAc/p3z8QWF12jNHVaPANzGjOUm7nVVDgRTcbwyr9kiBvgNtUVs8hefjWLo+o3K8Dg==
+	bh=ZrCJGZFxbXU9jvLFVeACOYLkv/eU1ESZCXNIzm92cUw=;
+	b=CzCGECK9tpzi9RjgxWDqUqEKaQIVNdJOZXnA867AodLJbHn4UwP4AedlVPMrrX0/UxGm
+	 CBQlBau91aLJGTGGZrmY7+KfqWwZV/4O32ywLkg+jtLBhn8D7PYGMs1AvE5DwA6MsjRMm
+	 e9uII4KHvqYPBKmh8Bw+N0WjlC9oz6aINjntYR7ckfHdUk2YIUD5RRSsGVNNJp6TRtct8
+	 dok4JdLbVmFfbBSSjW1cecsgZFnbhJcnUj9kUSxO9WJcYaIUnoBiNT+CmKrTE8KeaONTv
+	 dqVJ/vKe6isW+CVEzdNEbLGjZL8KndSUQZ/oac8wWJ4qEjsPRjRRsQ3eBRImNlJ7OqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="mB1tJTP/";
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gPOElh7w;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA7D606A6A1
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA7D606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDABA606A6BE
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDABA606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mB1tJTP/
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2efa9aea3c0so159500525ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gPOElh7w
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8b930598cf0so22867013b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796137697; x=1796742497; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796137703; x=1796742503; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lzqRfGJF6L+GLZP/cq02Yvms4a/cPKqaoMdRu1x+FIo=;
-        b=mB1tJTP/wgTkJmWBplHjcGic7yU7EVTF68Dn3gB/B8eB0+/ysJSS75Ur0ur9YdMdfG
-         4x6eXQwDsPicmYV97BALX5KO6OKkak5SdstYqDiVydKNWg/dACSfTzAiqDnGPB9qblul
-         eND9pvH/SsRJ7wNHWx4TaFDmLozRX6uNVbLFstfqgUz62j7KEIRexhp8kRNJXFyhw/md
-         hsjiUzhGHLAYrjKCk+XTH+ohrXp3mfBOMDzA+t22FHF62Tswj0wLR8GVgc1bzxW+796Z
-         Vo12CuXtIfM/+THLvb7bps2knEt9QQMmY9/H/YH5gJkdtIX+CJs9l0BqQOxJDRc2Qu3a
-         K8Yg==
+        bh=ZrCJGZFxbXU9jvLFVeACOYLkv/eU1ESZCXNIzm92cUw=;
+        b=gPOElh7wyAyrYojRHxJAhriDoiO/1R+GfcbxHwpJatghasEzP764WyA9pg8bpDPsou
+         e/rsC/cRxL7vIXT8dBO2E4s/WVNoUPBRz0ZESQqELKO4jkB0A23at8KsO3wYfVIYmi/F
+         JyGLRvSQX+RfJ52/GEgKcvsRaChBMpGvsMYNrlR/98TjxM4tiinlOK1jDoYqIxDNqxeB
+         hyLPjR4Qo/QWsxGlsgHOGV5RsfnSv06a8756c8488dtwS+mxQhRpvN67GHjIEveb4FSb
+         zw6B+2NEqUFPo2YJqx5Tmjq2m6KI2tTKrmDH1TeqJdo4RpTiLPaGTCIgWs3o2p7Qg9/0
+         vVKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137697; x=1796742497;
+        d=1e100.net; s=20260707; t=1796137703; x=1796742503;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lzqRfGJF6L+GLZP/cq02Yvms4a/cPKqaoMdRu1x+FIo=;
-        b=DduQbyIdTRmh7DFLi0Qwtxa21o5i34hKrpNzuIXGAeM8nf7YaaSpq2FcYWyc0vMOaX
-         fsEz+h3WO9WdKrVd0hve8+wpvkRa9jwBIw1a4Ljy1GJPIOom+iAsPXQ57VthlDKxSuvm
-         jk0YVdAKfgfl4S2Eq30UqYRacyw5Q8l/zs2y5yr9wP2VX4GrJAdq42/xIIGP8oV5U0p1
-         HILkFuuSya8KGj+iUNzyoxkffr0MRtqCMsHX/dzv7iLIR2V8RlHUp1mUTBAGW4YIv1qI
-         n5fIGk3z6uHI1IXjWBUw8JykhPrg+KUdrQrV1tqk99SnX5JFvVLaWjKzfPzvq/gt2oMH
-         AMnQ==
-X-Forwarded-Encrypted: i=1; AL+hErHoH2I2JVNz+W8Twau9Igvgyj0JWQv7hJ0gyZZKwpn0TkHs5ZPS/8dk3u7XsjHnq0coSTi4t+78Y81T2So=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/eFkVQ9QKi6TW4mAKlAsKL4/S9eZbZwgLjIZLeo66KgqDCNqNr
-	YmcBB+pJEwhYCJj5PqKwyKgoRV+F1Y5ScsAzOsmVtKnxXt1b01J7Pz38daqDd/kUjH7Fuloz4nI
-	IOHwXDhLfmByHQBUUecDH8A==
-X-Received: from plri16.prod.google.com ([2002:a17:903:32d0:b0:2ed:de1d:fc13])
+        bh=ZrCJGZFxbXU9jvLFVeACOYLkv/eU1ESZCXNIzm92cUw=;
+        b=yqannJS8+rNnLdp2DmvgRIbF9igPiKUskQruNPlgXowiDreHwnfJvm3QkhSVJc18d8
+         NIow9mI2LNSgudiGqfcLhFkg2OjMw26b9S4zNw7dw7f7uUnh3ns5m44IY2dFpwjnKKdq
+         SY77qapMCvLKo9wbODbNknZ6OEaKGrfvDJDgWBHFx0bloIGEf8ccUEAzFRwV1qgG4rAo
+         /0WhCl6MZmdZkRn9VxY03BFtQuarY3wQ9CeoFIUeFSqRIsYhy/njuUP2wjpD5e1n41AV
+         u2IfIeKGHTt2fwup9CSKPOYPOFHvgf29P/p3ug53+Y5DcXSfiSW96eo3ro3+yzjAdUyF
+         FbPw==
+X-Forwarded-Encrypted: i=1; AL+hErH7txTNddSuYrcRTjDZa5ZJri4tpS6E7koRMX/BFQc3V0tsh+wqQ0w9z58pNyIE6SxA/+HV+HrlvMSXjqg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9B1HcnX2u+AAXjgL9j3QQ+vYVvBZdehQ20jH5jGHbWwActbDdo
+	4OzS6xK/c/P0IkF/sT0o+URsy+ye9bis/7PUjkNsjzjHl6MNXJL8H9wgHEtv9HD9qu9q1aBsBiB
+	CoXoY2MhWJHQ3QPaH2ihPwA==
+X-Received: from pfbmy11-n2.prod.google.com ([2002:a05:6a00:6d4b:20b0:8be:87fe:7950])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:e845:b0:2ed:379:159f with SMTP id d9443c01a7336-2f03f0fcd59mr355256815ad.20.1796137696969;
- Tue, 01 Dec 2026 07:08:16 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:07:53 +0000
+ 2002:a05:6a00:1a8b:b0:8a0:3072:ee9 with SMTP id d2e1a72fcca58-8c87b4f01e1mr39422296b3a.13.1796137702764;
+ Tue, 01 Dec 2026 07:08:22 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:08:00 +0000
 In-Reply-To: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201150801.2239894-12-jthoughton@google.com>
-Subject: [PATCH v4 11/18] arm64: Support hugetlb vmemmap optimization
+Message-ID: <20261201150801.2239894-19-jthoughton@google.com>
+Subject: [RFC PATCH v4 18/18] selftests/mm: Add HVO pmd-split fault injection tests
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -96,86 +96,57 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 
-Support HVO if HW AF and BBML3 are supported. These are the required
-features for the vmemmap to be modified in place: HW AF is needed to
-remap in-use vmemmap PTEs with the AF trick in vmemmap_update_pte(), and
-BBML3 is needed because HVO shatters in-use vmemmap PMD block mappings
-into PTE tables (see vmemmap_split_pmd()). BBML3 allows this block ->
-table transition without break-before-make.
-
-On arm64 systems that do not have the required hardware features to
-support HVO, the HVO sysctl will not appear, and any attempts to enable
-HVO (either via the command line or via
-CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=y) will have no effect.
-
-Because HVO support is only known after the vmemmap has been populated,
-disable the section-based vmemmap optimization in vmemmap_populate(), as
-LoongArch and powerpc do. Boot-time HugeTLB folios are then optimized
-when they are gathered.
+Run the stress test with PMD splitting failure injection enabled (if
+supported). Keep in mind that vmemmap PMDs are only ever split, never
+collapsed back to PMDs, so run this step first, before the main stress
+test.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/Kconfig               | 1 +
- arch/arm64/include/asm/pgtable.h | 6 ++++++
- arch/arm64/mm/mmu.c              | 9 +++++++++
- 3 files changed, 16 insertions(+)
+ tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 4cce60c2de66..b13618f0ace5 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -95,6 +95,7 @@ config ARM64
- 	select ARCH_WANT_FRAME_POINTERS
- 	select ARCH_WANT_HUGE_PMD_SHARE if ARM64_4K_PAGES || (ARM64_16K_PAGES && !ARM64_VA_BITS_36)
- 	select ARCH_WANT_LD_ORPHAN_WARN
-+	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP if ARM64_HW_AFDBM
- 	select ARCH_WANTS_EXECMEM_LATE
- 	select ARCH_WANTS_NO_INSTR
- 	select ARCH_WANTS_THP_SWAP if ARM64_4K_PAGES
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 199ca086b430..b7bf3d5c0855 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -1931,6 +1931,12 @@ static inline void clear_young_dirty_ptes(struct vm_area_struct *vma,
+diff --git a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+index 61b7fecb1141..0bb8c264c25a 100755
+--- a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
++++ b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+@@ -4,13 +4,16 @@
+ # Stress test for HugeTLB vmemmap optimization (HVO).
+ #
+ # Phases:
+-#   1. accounting: allocate N hugepages, check that nr_memmap_pages +
++#   1. pmd-inject: churn the pool with fail_hugetlb_vmemmap_pmd enabled.
++#      Runs first because vmemmap PMDs are only split once, so later phases
++#      would leave few PMD splits to fail.
++#   2. accounting: allocate N hugepages, check that nr_memmap_pages +
+ #      nr_memmap_boot_pages drops by exactly N * (vmemmap pages per folio - 1),
+ #      then free them and check it returns to the baseline.
+-#   2. stress: churn the pool (optimize/restore) while concurrently reading
++#   3. stress: churn the pool (optimize/restore) while concurrently reading
+ #      struct pages (/proc/kpageflags, /proc/kpagecount), compacting memory,
+ #      and optionally reading page_owner and offlining/onlining memory.
+-#   3. pte-inject: like 2, with fail_hugetlb_vmemmap_pte enabled; this hits
++#   4. pte-inject: like 2, with fail_hugetlb_vmemmap_pte enabled; this hits
+ #      both the optimize rollback and the restore (partial HVO) paths.
+ #
+ # After each phase the pool is drained back to its original size, memmap
+@@ -296,7 +299,7 @@ cleanup() {
+ 	local t
  
- #endif /* CONFIG_ARM64_CONTPTE */
+ 	stop_workers
+-	for t in fail_hugetlb_vmemmap_pte; do
++	for t in fail_hugetlb_vmemmap_pte fail_hugetlb_vmemmap_pmd; do
+ 		[ -d "$(fa_dir $t)" ] && fa_disable $t > /dev/null
+ 	done
+ 	reonline_blocks
+@@ -374,6 +377,7 @@ accounting_phase() {
  
-+#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
-+static inline bool arch_supports_vmemmap_remap(void)
-+{
-+	return system_supports_bbm_through_af();
-+}
-+
- #define vmemmap_update_pte vmemmap_update_pte
- static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
- 				     const pte_t pte)
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index a61464cf7367..ac89c8438df7 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -30,6 +30,7 @@
- #include <linux/mm_inline.h>
- #include <linux/pagewalk.h>
- #include <linux/stop_machine.h>
-+#include <linux/vmemmap-optimization.h>
+ echo "$marker" > /dev/kmsg
  
- #include <asm/barrier.h>
- #include <asm/cputype.h>
-@@ -1843,6 +1844,14 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
- 	/* [start, end] should be within one section */
- 	WARN_ON_ONCE(end - start > PAGES_PER_SECTION * sizeof(struct page));
- 
-+	/*
-+	 * Whether HVO is supported is only known once the system-wide CPU
-+	 * features have been finalized, which is after the vmemmap has been
-+	 * populated, so the section-based vmemmap optimization is not
-+	 * supported. Boot-time HugeTLB folios are optimized later instead.
-+	 */
-+	section_vmemmap_optimization_disable(start, end);
-+
- 	if (!IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
- 	    (end - start < PAGES_PER_SECTION * sizeof(struct page)))
- 		return vmemmap_populate_basepages(start, end, node, altmap);
++stress_phase pmd-inject fail_hugetlb_vmemmap_pmd
+ accounting_phase
+ stress_phase stress ""
+ stress_phase pte-inject fail_hugetlb_vmemmap_pte
 -- 
 2.56.1.839.g22a8290db9-goog
 
