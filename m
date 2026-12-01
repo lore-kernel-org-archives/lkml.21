@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796169068;
-	b=mDzN5TLL8OxxUhMCiPKCyp119kXYQh5lYOaJkw+Fbg87+hLs+0KA/FCfNJnGt/ajKhfe
-	 gOu/Bm+2o2641oYktiJM70U6Vj2SV4TfO1GzGZ0ZlOmV/VCtOS/nVmQNkziOy91rgCynu
-	 I945TDF+NglEruljY8oBdbTqIolMSaC7TssLTm1bwXOio93hn7K8crwiAaUCOkVYPH6E3
-	 TxZxAkALfNqXJeygmHcM/cvKja4paqVGBEVgBu/XbD6crTT+lJYTM1tHUv6iNBSAqSDEG
-	 lTIQyW9DYCL58V/MbcrsFI+u9T1wpV2X7+Kqi0yDuE+6XzCcyVmPLmMKmIpV7ljkFcw==
+	t=1796169078;
+	b=GLdRprd9Jm0ecqD7+dZpJlm9mV4GIv30D6tOX/mlBmwcQWgTXP1DIic/NmeEfMcaQ4vb
+	 NuOITDBrG4zWXg2pn5dqQQ1eFg+BXdQf7KE8QKN29NcsvNRw6fI3lyfkfMiBiaFx9/zVP
+	 wQG5t/5jum4P7txC8nWWxsUQ4RiT1+ANzoayNqRG/YWA/WXQOhmYBbzNK1Dy/zrshLFrw
+	 VqqZ2BrwpNr2cHYzupf4eKDn8r5QsGhzJ0fXnEjZqlWc9A+27pJhD2fosKju/RjIoAN80
+	 fwpM2C32YxH/m5KwMGkh9+DVkQ+hA4JZf8lzPZuuniQrjf0F34CtQqCKUeBNrVntQWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169078;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=83+Dd6AfDWYcA1B5SXvXpNoLGGpVkCT0tcTywCutllw=;
-	b=YG3sFyr2bSjXlcXJhIqhQtO296GQewIppCUmEB6x+l8XpfAgzFnkUXT2I1S99HcPaRUI
-	 GTFaGfSTdFX20CuuMdENTHEOsyO6Tyeo8SAHwfo7l30oBMTPOGLQDrXP9zZVeR1W9e+rR
-	 kGDrB1PNvBfaJOLPrHwyDL6V79tuxyvOnk8Mvyvyr7vj00xZpWeic+19hCOdlIdPr05BY
-	 DRypSRavCMwL6uETRtmoULXY/eWZxNi68voN2zYNuxNdHAhP3s0QXOIG4h3SOyGA4oTxx
-	 TmvDUa5DaE1UONaf1AAmcfHrC8k7HkHA7drs9XzwY/uK4RbXYfy8wtc/bXtYxGs6qeg==
+	bh=oKLlzoWb2GyfJuzb4mDJj+3ptHgqWrpkEo3RBCiamKE=;
+	b=t+u3qWUNcr2iyfDcCKpycKqIxkzzu/XbhKfVlFw8Fx81V+dZI81pIepwaO8lmuBZJ+kL
+	 k7Sh1JhW4qbnisguKdzJk8p0K3/m/BUBcv0EUlpHl8odw97JmdOB8ZeKKOEZe+9EUyeJ9
+	 Nr4KullQIRju0UrEfVJYSgvwtFvxPWcrm9w4vY/cTqVi5baPlOnB2u6PeiuKKQAyW1mbH
+	 7mmqY4z9NZaXuHfNEoMnvbB6DkHLEaY1Nt+m3ba4fvuW8zgSaU+/qg4TZHg8wb9f9l0jC
+	 uxa0lHKhJ/KG7iArgkKbKdgXNIFktRD+K8mwM0HIC4WhRTggcEt2OUoGGPBELK5tYJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SLnYjbC2;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=DyM3Vm1j;
 	arc=none smtp.remote-ip=66.163.189.84
 Received: from sonic306-22.consmr.mail.ne1.yahoo.com (sonic306-22.consmr.mail.ne1.yahoo.com [66.163.189.84])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931B7606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 931B7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F20606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89F20606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SLnYjbC2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169066; bh=83+Dd6AfDWYcA1B5SXvXpNoLGGpVkCT0tcTywCutllw=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=SLnYjbC2/HwNRJVXFTcgwV2a08wa9TcO3s6dBsYhQ3d52Su/QPF+TEKJhJE6uq0kt1MbxfuCu/gWwkz66pj0SCuFzFecIVPtJsuXTmDswugLighFIeS1uf7Qj70SQ6cEb5/oPIO58RfOsy8e6TRh10zZL1rUpGYqHmU35jHrabljMwQ0LJzBGqum6XH/6ysxTRpcwr5pofsUtD88zw67Mdo+mkeh+K0qRFS7jW9JaOEAODVi+r8L46shPbhUtNF66ReYeKcHyIqhAi25TMyCeoCsG2Jw7HW0hWxYXMw+lwe4BxNkRnElIgWDDduZo+OqhpJAuaEBXuJDRbQt282Iww==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169066; bh=yZJaHVNleJTmkV9sI90FXNR1KZQ//5EKMEDt7y1sNf/=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=UpBR8zuIquyV0PiozGSG7gQlse9RFNfp6vYOkCQRycx2uGKW/0fF2MnpxWdCXl1VLKxElOuh0PfxwwBf+P7emtyDTHZJOUHN1YNqGt7rS3Zhb33+HYLkxVt34daLiPJ3+GTEonA9XOO9Avn2J9axIkVOap418V/uwOPeHcQsG/K0tHb6DWtjG4QwaIijQFodaAS25dNDaVGgnDun34J8/xt3PQHqehSCQELdS76PCtfa3zd8C1FaNanPX31UQhgbNB1Nk8/UZ7hDisCNeBZ1CxLgQ1pba7+J76WSaO2ZBewgOMeAeYy5WzfNisFDiQKtZRyA2elz8XnqwTfZ3p6EcA==
-X-YMail-OSG: LSL7aw0VM1lhqxNPo1j7yw4CmJubJkKgo4Nb4EHa37ZjcQOcJK5aTINSf.OjMxP
- .X8OIowUuEg.QqTHlk780rljuA9ofSHIn1K61nh0tCwnTLTaWAkPV1zUEXBGxIR9O..piIEWcj4p
- BiPsK1Bv8X5P4oBa0fYdvX4njM2dBttjUg0fLIGU33fDcdJ.k1v6DebCCyK6drf2OYDubztUtFtP
- awgPl.w_3uJ9EigoG1MeUYEyiNoeL6rX7f.QCtVUj4jqpKV_4PTchcXDT5e60PYrdNCGEgX26N0.
- j.fYt0X7d4iDLhE606qTWUQf41MOlBZtEgqzmo9SgGmcjzHF_tpjob4Usar2xW45BlvSAik5SK.O
- _QEebojNiKxwPx_uEegCz4rlo8BlvtquTm_s_pSRLgUcBa53FInC34NVTP_0ruAlWQL2enTkQ65v
- P0uxPxWpVEXHWlp7WWPZN04e00eE7vFApTWDWmpeslhLVd8EHQFipu2aJKVjIo0jsNrbcQDx9YK0
- pihST6feOMo7g_A5k4iF63YJJUpWi8zO1um0fuZgzC.f5Hubwq1XWTRVtAtpT9qZlG7Z7oUe6HgK
- aJWYFN.rnvwx71pffOT_dLS34cUcI2GkPyTVmYKu4NwN.uCF3Hp05eaXqcDHNHM9VK1Z_UzHdLM_
- 0Yf.O88iyaBvdXMXURYcOjMhADywTUYEyxBUw35dyE2Uw6TDtx4PlTnjJyXOfwA3HVCpWQDvH5NE
- k2B90iRyL8kDUlaFsCER3nbWSWpqEb5Sry9eyZhQ4g8Rtq2QQ1HYNfbdX7OEAQOHPHVfGSvquZaG
- 6PvTX.gatxkCZt6aM5YDAH0xqd.bDcB4QYaFeWbckcFxioxl0zQqFYoi9blBKShlPeLiY1up0pwm
- wNOzrlyAF5KtN4fIW66ulK1OnhH.TF1Zv8nQVJMNV5KTHpFSGATP8ia7ZF7wpuoAxqnG8fAz7wWH
- QtCNwvQPrx8yRa7O4vWMa3SkvvY_TPFzD5UXKTPiVEetE0UCLQFnydH39Vdodoyy9ETUaAvwqlxl
- VwNhUVB7MNyMkO8CS1ytPSd9pMWNJEHgmgopXmZIrBOi8CPKo5FW4CXrFK42UwaaP0NwLd2nlepn
- 3uVHTz4bTvNhkKJW.UXQUoS0sK3_WTIgFRPUHZGlXFNZW.jKV4gPDbfaFBDaF1mjrX3XPP.UTTKd
- Yw6eNInjSzCzNCL0ZAaPny__PiodzzbIdN4t0aLiTGtLmE591mKj8Rr0.r313ZJ9tUmXg_Hp78Kb
- Zy6KChG.T2t7femhDD0tX_T4gNOELl9TWTJ4mgzGIRfOwOOYaxa_XlE2x6BKk050W8UFC4wswGnT
- O_NP03ztiF7YHW5xDYSv3g68V9mBiLuvR_.C_lB6H_H1ZK6XTZXA7sf3Sv.8c6M4VF76InSkupof
- 75O_jkmpki4Ya6V.wur9IKoLvRESmo.Nth.AbW4u53HN6PizYEb7rhtWnHcRCSOvr1srTDMgM8fZ
- Tcsw2uhm5hpFlKlC4oDH7CK6mYhzp2VAyZ_29fbPGsfjVHGlM069FnPBg3Qhnkm42rQ1VEFGO5I.
- Th0EMnmUrQ44EBQiv.__ijeBGWbawYle.zzeKs8aF1fbvtUY4Bfj9RzqLjyrkR8CzUiyM_wMTD46
- nGQf110oKfSvcXXsfKladhRre3b1ERj6z4Oz9mpTtidvOMHK_6zPZgGxbmgAKfRBGfoqGdf4iptB
- EDL4V5DNks3oxIpYExgHA6tmxtxMe32HLwiQ9sb8iIhWviWOc3qWgz7LimN0v3na3OW646JdI4y8
- 5FMd8mActCqP7C9H_9_9JTeIzFBNN0JVVgFuoYM2Og0GedzjUVP8l1.PGLocvmrHlYuBQfFPL1g1
- 8aAd8Yuga.Ew92n2Jn70.DbG4cSmj6BjdoTRC4LDwyWr7Bac6.ScPRvVm85_gdwHjsuiYC7KxBh2
- ESWSUGLX03Ht4QaJ25SFIK0YSIdcg2HbJe4yTuTPO5nMEn5V7ZcXb3bzFwV8upEEApRYluJj5biB
- DX.PJrJ8bVqAfQy.PkXt9UT4U97NqcN.PCCuIGfXdCb68PI7vzlbp5GdVDJ9yvCpz.wI8IhffW.O
- L_7qi5IuOucdwvicGiAfQ1oqpoyxxbkFkwZmHf8iAY0g9BzBm2An_WYmWDn3j2eJDyOyfmCDWoHQ
- gWIvmupvrM3liUj1g_tFIX_wBbXrLToQQd_1OhMN2DTW33HnEbBstHnQ50Y0cPtgvXntEtlxrTET
- pbdaCg0P7zkQk4M7tTXecJBMKtVBCyNydQ1.x2lzI4IWz9Hx4RvHYJBobvc9ZFE2lAcfyLFZcGyW
- ZdjtSWfRSVddKNLXu0.3eZJMQbaUtXPOH9J.AEbF73Q--
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=DyM3Vm1j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169076; bh=oKLlzoWb2GyfJuzb4mDJj+3ptHgqWrpkEo3RBCiamKE=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=DyM3Vm1jdoulmxQVUfC9qY5y1vwP+2YSXpwpLOh2z67/MJeKHZUy/r2gsMR38HLUngJ7VybmSSm1SYhrsMSzvO0Cz/vGmu15wtra27SOUTJR9lEtcUX5LyoPVGQtG9sdTklCpu/I0nccbCw0OrLeync3I8OxwPkV8R83SwZ7bePjGjKRlw3FfjckWYFPzVw3o+Crf4jTP2Ag4TZntpLSQtZzXkBIdXYujRloKivIzKTxxDvRprZYhY24e4V/1v1q6vHCLrWiiviBwsKOxFhMqdpggougD1nJptf4ykrtZyUpzkTlgr4bu/i8bYYWOnySBaR77PkilWU7N/ailW/LCw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169076; bh=jGyNS4MCwqXkwjxiHGmlHct3p0foMAyoySq9/a9tGqz=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=D9rBpM4AWrUIEjnrVAH+gidR0Z3eRfC4boitOzSZd2HvybRwYq9/0bjE3x8B5oB7W5bflNgxVe1uLJI4wF6+fBIZDKDV0ZJ9q2uapE/I5rVY1+/v/y4i/7/jVkKhiWCvl/LTmyRinwSCzm+uRiYYj5YWBqgu0oWNujXnfvTzA6Vz+eBSOO2a4GhNZLsVfymF5jdDUxJqK7DKYTuJ57nsGYyztUbQZ36m6Voww/NbHl66QIhgch+M6nA0fPEnEuhJXad+d9N7TOjnvg1Teg2aip04oq7TLAH9pZg9ikmFbLt/+DA5TzLrEvzqKeSUn0yF4kw4o0BMAnxWATxU3CC2lA==
+X-YMail-OSG: E3pI9GgVM1mhzJJiZ40_9cau2P_dpRIslL9SL5wHHZyTcrgwWObAeSHIc25DUUx
+ 1zJMIMEpCLNAm707ksW6s6XLO4MCChxRHmmJBgAgRfb9vbjjFry.EIPEzG_PbGYZMPs0riWHaZ2w
+ Q6Z.ylB4eEt6Y3kSXj2X0LD6Vd_0_zNeTGTxhRJPBHnAh4v4iJBiOPDG5Jdu.iapZqBgnhkp.Vu3
+ H5eg3yOh2qPKxVSGBJ7416eKQhabZYnkxbB.fs33F.kuR2e9FPhnPpPqPgfiloGwzqJiQpGklmAP
+ oyEITOt_4QatY_LlZY98sbYiHam5KIkepkzHzJv_aslqcEroarD0q8YRdHRY59D_aahULZv1ileU
+ fK5lUoTwzW7s3LS9l9EVcrpWNrOJjZ_BD0ygPgNqkWKixPgKSPw_qH0xlmhgbPloU4ltAtygilJ2
+ xFK1wTH6wBhJEcsbRylo9ymZ525VwadFxHypA.5wvQ.mN9W4hIqoT8DuXrP6TVnY4IqgXGerPRgG
+ bjQXuvCcKt40BADiFDh3sdmjCe83Lf0ktMtPk2mpZaG4EjQyQvdRgkDnTKkwiK0r.0N5nQtlZrAh
+ HpLbPHYGFJvnDwPknsMyn2qC84T6vCs5wJelYg9YuRh6N.tyYpvEShzCivPggcampRlHbULCVbaj
+ Z1mrF6qvJyWNqH952loU408n1VkT0TK9T_02FXyn5d3n.CQykb.mJkmXYYeKQXb_ko.CwTtDWzAf
+ t1XJn65AzumsvKiIz8Ki05Px1RUHr0.9HpMJHYJGNlD_J4VRpowGaZNn87rr4Oi3R8bzY_c5httw
+ D78VV4PwSkZ.kSaY62IkwlxtVmphaqtABJEbqFFnKshH.jLZ9l1Oaa3G.FCuxbsCxICiVKIMv7zd
+ J3ukBLjR7lxokCukpxTqWhF2U7_ZNwU3ojYV09Mj8Z.ch0D8r7DuBaTHkISAbux5Z2ov7sb6jbMl
+ 6fbvTLnTl5CwP2twacl5N365bDML2Y3p2KLp67Yg.YlizW35t_oqsFvg.q2D9Y87cSg.edLWpE7C
+ IoBVWAwOPHA5YH.BLaUbx9E2w5BdpjbV91UcHouO._fhxNIQ.AhqY4lH4IFm1XScwMgLg9AaYtrS
+ kf8Z0O0eTG15FaqQIdS3C6FzAoYDk4KF4crIg4_JgJoDTyFwOEGTII1kYUScXjrxzphoxN7yPLc.
+ aycYemgs0DaSwXPdI3x7V4bIL2bCWDUIWqXeVrhJCTBNQbSQ0o73Ux3tbNkT3bEQ6Dvo1mSfp7Or
+ NKh8D7pdCsfWi2b_H7P48k2a4JNc8r_rYtr2BGrUzPXfy.OQjUQZLMjIk02IO.Xu3QOaT8gz6aIP
+ n1Y9vGXMF9oFrQLkTKo_TRD86yRWpor9wMNhRcKuTcXHmFkAhQBNwX4fNoLrcRFSPH29dqIcRJ_r
+ UwGsriQWR.1K4ghXGYQZG_oAb6oUjBxojv4qkIrcqgqKRVAYebDakaQxHcUbk6UqNQsNDjfRh5AU
+ rWDUYBBWbCiOFe2sR4g09rWB.l6b80HyM5alK2kEaC5e6OYECcuvDUb2mpl2EcjmhaWosmqCCHr.
+ QGkC178E9wq86Hto0IdmdTvSPM7pmGNmeKwyI7PfFZqN3.hIY9_y6s519KNeKQihFavF2J7v0D1L
+ NAGAbSk6xW3Rr3JoGLlUQ8MzSdreCQrxvlfFMf2hd2a6Xg_hyC5N1TgNWaO_JwZ.cNE2tmoG.pak
+ CKGKMB3h5.8UXMmTwS5JYDmiZjBlRoNJyoYn1yditjZbWih42GfyKTtpU1gRcrPRY0X3ib5y1lEB
+ .toDg_MDf7XvygaX8p3bkoAOFivaFf9KSJUF71dv2Yq.E02J0Jl3_aNPKxyPKcxoN5i38ymFzcyz
+ X9xt73rc.9OrwIROCnfnJ2NW8caUTdmqvddOD5gydMYbfXILz3FoVs1EC4A1Tl8f.QBVahQKiR0y
+ IeDmSEgHST05Hm1SrU8271Vzpn7LKBa2Zw8_Mkp_1LW.zcr8Ls.rc9aP1t4Mp7OGSyiYOrsBMt67
+ kEvNElR50CSeAq9dIlednuKTMm2KZRneYfDJoy.WfGr2dL80hRBHXsD0uzhlQjc_Eqcy9UhlslVv
+ LCAgZsLkb55Gni.K7ZbJG5JnKMtl8E5KC13XK3cREThFBjjzp6b6dKGF83NQvxROPN5x_irsMga_
+ 7eJ3Ql3.tpyTBNZBUjuq1GncHYAApsBdKaLvzymDuAMXJPxFdUBpnVRLK7pRoT61w2wVe_1wgwUM
+ TW6aS.MAbYzY7UPUK4Fon4tKTCF5UaWZPk8n26GqqWaBybvA1BX5XyVHvdgH2GgiYF8dadi44hD1
+ krzaY6hJgdXrqVCQKJY4eAxu.jiuM4s_li07Gqg0j
 X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 9a1344c2-033c-499b-a996-7d270847fd92
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 23:51:06 +0000
+X-Sonic-ID: 7db3e4ec-37f2-47ad-ad0c-f02ebc1f3859
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 23:51:16 +0000
 Received: by hermes--production-ir2-7c4859dc89-8w8b5 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ba7191a6b730f2b38f5e0f0cf5c10cc6;
-          Tue, 01 Dec 2026 23:51:04 +0000 (UTC)
-Message-ID: <e9fa0518-e345-4613-b225-5c9dde1e6e90@yahoo.com>
-Date: Wed, 2 Dec 2026 00:51:01 +0100
+          Tue, 01 Dec 2026 23:51:12 +0000 (UTC)
+Message-ID: <084774d8-52fd-43d9-9728-da258b07acde@yahoo.com>
+Date: Wed, 2 Dec 2026 00:51:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,8 +85,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v18 02/15] net: dsa: realtek: rtl8365mb: add chip
- family infrastructure
+Subject: [PATCH net-next v18 03/15] net: dsa: realtek: rtl8365mb: refactor
+ forcemode handling
 To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
  linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
@@ -102,267 +102,166 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-Add enum rtl8365mb_family and struct rtl8365mb_family_info, which holds
-the data shared by all chips of one family: the family id and the init
-jam table. Fold rtl8365mb_init_jam_common into the family C init jam
-table (renamed to rtl8365mb_c_init_jam) and drop the separate common
-jam loop from rtl8365mb_switch_init(), as family D does not use these
-writes. struct rtl8365mb_chip_info now points to the family info through
-a family_info member, and all existing chips use the RTL8365MB_FAMILY_C
-instance. rtl8365mb_get_family_info() and rtl8365mb_is_d() are declared
-in a new rtl8365mb.h so that the VLAN code can use them too.
-
-The available ports of a chip are already described by port_mask in
-struct rtl8365mb_chip_info, so the family info does not carry a port
-count.
-
-RTL8365MB_FAMILY_D is defined here but no chip uses it yet; it is
-needed by the following patches, which add family D handling for chips
-whose register layout differs from the existing ones.
+Move the external interface force-mode configuration behind struct
+rtl8365mb_family_info, so that family D can provide its own versions
+without is_d() checks in the shared code. The existing code becomes
+the family C implementation and is otherwise unchanged. The
+mac_link_up() and mac_link_down() callbacks call it through the family
+info.
 
 No functional change.
 
 Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Tested-by: Stanislaw Pal <kuncy7@gmail.com>
 Tested-by: Oleg Gavrilov <gabonpivovich@gmail.com>
 Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/dsa/realtek/rtl8365mb.h      | 28 ++++++++++
- drivers/net/dsa/realtek/rtl8365mb_main.c | 71 ++++++++++++------------
- 2 files changed, 62 insertions(+), 37 deletions(-)
- create mode 100644 drivers/net/dsa/realtek/rtl8365mb.h
+ drivers/net/dsa/realtek/rtl8365mb.h      |  3 ++
+ drivers/net/dsa/realtek/rtl8365mb_main.c | 44 ++++++++++++++----------
+ 2 files changed, 29 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-new file mode 100644
-index 0000000..7b0c710
---- /dev/null
+index 7b0c710..390ff0a 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb.h
 +++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -0,0 +1,28 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _RTL8365MB_H
-+#define _RTL8365MB_H
-+
-+#include "realtek.h"
-+
-+enum rtl8365mb_family {
-+	RTL8365MB_FAMILY_C,
-+	RTL8365MB_FAMILY_D,
-+};
-+
-+struct rtl8365mb_jam_tbl_entry;
-+
-+struct rtl8365mb_family_info {
-+	enum rtl8365mb_family family;
-+	const struct rtl8365mb_jam_tbl_entry *jam_table;
-+	size_t jam_size;
-+};
-+
-+const struct rtl8365mb_family_info *
-+rtl8365mb_get_family_info(struct realtek_priv *priv);
-+
-+static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
-+{
-+	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-+}
-+
-+#endif /* _RTL8365MB_H */
+@@ -15,6 +15,9 @@ struct rtl8365mb_family_info {
+ 	enum rtl8365mb_family family;
+ 	const struct rtl8365mb_jam_tbl_entry *jam_table;
+ 	size_t jam_size;
++	int (*ext_config_forcemode)(struct realtek_priv *priv, int port,
++				    bool link, int speed, int duplex,
++				    bool tx_pause, bool rx_pause);
+ };
+ 
+ const struct rtl8365mb_family_info *
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 6c11c36..8c59b1e 100644
+index 8c59b1e..d124702 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -112,6 +112,7 @@
- #include "rtl8365mb_qos.h"
- #include "rtl8365mb_l2.h"
- #include "rtl8365mb_vlan.h"
-+#include "rtl8365mb.h"
+@@ -348,15 +348,15 @@
+ #define RTL8365MB_PORT_SPEED_1000M	2
  
- /* Family-specific data and limits */
- #define RTL8365MB_PHYADDRMAX		7
-@@ -638,20 +639,16 @@ struct rtl8365mb_jam_tbl_entry {
- };
- 
- /* Lifted from the vendor driver sources */
--static const struct rtl8365mb_jam_tbl_entry rtl8365mb_init_jam_8365mb_vc[] = {
-+static const struct rtl8365mb_jam_tbl_entry rtl8365mb_c_init_jam[] = {
- 	{ 0x13EB, 0x15BB }, { 0x1303, 0x06D6 }, { 0x1304, 0x0700 },
- 	{ 0x13E2, 0x003F }, { 0x13F9, 0x0090 }, { 0x121E, 0x03CA },
- 	{ 0x1233, 0x0352 }, { 0x1237, 0x00A0 }, { 0x123A, 0x0030 },
- 	{ 0x1239, 0x0084 }, { 0x0301, 0x1000 }, { 0x1349, 0x001F },
- 	{ 0x18E0, 0x4004 }, { 0x122B, 0x241C }, { 0x1305, 0xC000 },
--	{ 0x13F0, 0x0000 },
--};
--
--static const struct rtl8365mb_jam_tbl_entry rtl8365mb_init_jam_common[] = {
--	{ 0x1200, 0x7FCB }, { 0x0884, 0x0003 }, { 0x06EB, 0x0001 },
--	{ 0x03Fa, 0x0007 }, { 0x08C8, 0x00C0 }, { 0x0A30, 0x020E },
--	{ 0x0800, 0x0000 }, { 0x0802, 0x0000 }, { 0x09DA, 0x0013 },
--	{ 0x1D32, 0x0002 },
-+	{ 0x13F0, 0x0000 }, { 0x1200, 0x7FCB }, { 0x0884, 0x0003 },
-+	{ 0x06EB, 0x0001 }, { 0x03Fa, 0x0007 }, { 0x08C8, 0x00C0 },
-+	{ 0x0A30, 0x020E }, { 0x0800, 0x0000 }, { 0x0802, 0x0000 },
-+	{ 0x09DA, 0x0013 }, { 0x1D32, 0x0002 },
- };
- 
- /* SGMII SerDes tuning parameters, lifted from the vendor driver sources. The
-@@ -704,15 +701,20 @@ struct rtl8365mb_extint {
+ /* External interface force configuration registers 0~2 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG0		0x1310 /* EXT0 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG1		0x1311 /* EXT1 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG2		0x13C4 /* EXT2 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG(_extint) \
+-		((_extint) == 0 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG0 : \
+-		 (_extint) == 1 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG1 : \
+-		 (_extint) == 2 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG2 : \
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0		0x1310 /* EXT0 */
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG1		0x1311 /* EXT1 */
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG2		0x13C4 /* EXT2 */
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG(_extint) \
++		((_extint) == 0 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0 : \
++		 (_extint) == 1 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG1 : \
++		 (_extint) == 2 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG2 : \
+ 		 0x0)
+-#define   RTL8365MB_DIGITAL_INTERFACE_FORCE_EN_MASK		BIT(12)
++#define   RTL8365MB_C_DIGITAL_INTERFACE_FORCE_EN_MASK		BIT(12)
+ #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_NWAY_MASK		BIT(7)
+ #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK	BIT(6)
+ #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK	BIT(5)
+@@ -701,10 +701,15 @@ struct rtl8365mb_extint {
  	unsigned int supported_interfaces;
  };
  
-+static const struct rtl8365mb_family_info rtl8365mb_family_c = {
-+	.family = RTL8365MB_FAMILY_C,
-+	.jam_table = rtl8365mb_c_init_jam,
-+	.jam_size = ARRAY_SIZE(rtl8365mb_c_init_jam),
-+};
++static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
++					    bool link, int speed, int duplex,
++					    bool tx_pause, bool rx_pause);
 +
+ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+ 	.family = RTL8365MB_FAMILY_C,
+ 	.jam_table = rtl8365mb_c_init_jam,
+ 	.jam_size = ARRAY_SIZE(rtl8365mb_c_init_jam),
++	.ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
+ };
+ 
  /**
-  * struct rtl8365mb_chip_info - static chip-specific info
-  * @name: human-readable chip name
-  * @chip_id: chip identifier
-  * @chip_ver: chip silicon revision
-  * @port_mask: ports the chip has
-+ * @family_info: data shared by all chips of the same family
-  * @extints: available external interfaces
-- * @jam_table: chip-specific initialization jam table
-- * @jam_size: size of the chip's jam table
-  * @num_tx_queues: number of egress queues exposed by the chip
-  *
-  * These data are specific to a given chip in the family of switches supported
-@@ -724,9 +726,8 @@ struct rtl8365mb_chip_info {
- 	u32 chip_id;
- 	u32 chip_ver;
- 	u32 port_mask;
-+	const struct rtl8365mb_family_info *family_info;
- 	const struct rtl8365mb_extint extints[RTL8365MB_MAX_NUM_EXTINTS];
--	const struct rtl8365mb_jam_tbl_entry *jam_table;
--	size_t jam_size;
- 	unsigned int num_tx_queues;
+@@ -1649,9 +1654,9 @@ static const struct phylink_pcs_ops rtl8365mb_pcs_ops = {
+ 	.pcs_link_up = rtl8365mb_pcs_link_up,
  };
  
-@@ -746,33 +747,32 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 		.name = "RTL8365MB-VC",
- 		.chip_id = 0x6367,
- 		.chip_ver = 0x0040,
-+		.family_info = &rtl8365mb_family_c,
- 		.port_mask = PORT_MASK(GENMASK(3, 0) | BIT(6)),
- 		.extints = {
- 			{ 6, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
- 				PHY_INTF(RMII) | PHY_INTF(RGMII) },
- 		},
--		.jam_table = rtl8365mb_init_jam_8365mb_vc,
--		.jam_size = ARRAY_SIZE(rtl8365mb_init_jam_8365mb_vc),
- 		.num_tx_queues = 8,
- 	},
- 	{
- 		.name = "RTL8367S",
- 		.chip_id = 0x6367,
- 		.chip_ver = 0x00A0,
-+		.family_info = &rtl8365mb_family_c,
- 		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
- 		.extints = {
- 			{ 6, 1, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
- 			{ 7, 2, PHY_INTF(MII) | PHY_INTF(TMII) |
- 				PHY_INTF(RMII) | PHY_INTF(RGMII) },
- 		},
--		.jam_table = rtl8365mb_init_jam_8365mb_vc,
--		.jam_size = ARRAY_SIZE(rtl8365mb_init_jam_8365mb_vc),
- 		.num_tx_queues = 8,
- 	},
- 	{
- 		.name = "RTL8367SB",
- 		.chip_id = 0x6367,
- 		.chip_ver = 0x0010,
-+		.family_info = &rtl8365mb_family_c,
- 		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
- 		.extints = {
- 			{ 6, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-@@ -781,14 +781,13 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 			{ 7, 2, PHY_INTF(MII) | PHY_INTF(TMII) |
- 				PHY_INTF(RMII) | PHY_INTF(RGMII) },
- 		},
--		.jam_table = rtl8365mb_init_jam_8365mb_vc,
--		.jam_size = ARRAY_SIZE(rtl8365mb_init_jam_8365mb_vc),
- 		.num_tx_queues = 8,
- 	},
- 	{
- 		.name = "RTL8367RB-VB",
- 		.chip_id = 0x6367,
- 		.chip_ver = 0x0020,
-+		.family_info = &rtl8365mb_family_c,
- 		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
- 		.extints = {
- 			{ 6, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-@@ -796,8 +795,6 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 			{ 7, 2, PHY_INTF(MII) | PHY_INTF(TMII) |
- 				PHY_INTF(RMII) | PHY_INTF(RGMII) },
- 		},
--		.jam_table = rtl8365mb_init_jam_8365mb_vc,
--		.jam_size = ARRAY_SIZE(rtl8365mb_init_jam_8365mb_vc),
- 		.num_tx_queues = 8,
- 	},
- };
-@@ -897,6 +894,14 @@ struct rtl8365mb {
- 
- #define pcs_to_rtl8365mb(_pcs) container_of((_pcs), struct rtl8365mb, pcs)
- 
-+const struct rtl8365mb_family_info *
-+rtl8365mb_get_family_info(struct realtek_priv *priv)
-+{
-+	struct rtl8365mb *mb = priv->chip_data;
-+
-+	return mb->chip_info->family_info;
-+}
-+
- static int rtl8365mb_phy_poll_busy(struct realtek_priv *priv)
+-static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
+-					  bool link, int speed, int duplex,
+-					  bool tx_pause, bool rx_pause)
++static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
++					    bool link, int speed, int duplex,
++					    bool tx_pause, bool rx_pause)
  {
- 	u32 val;
-@@ -1375,7 +1380,7 @@ static int rtl8365mb_sds_probe_option(struct realtek_priv *priv)
-  * the cap has been observed on hardware. Raise them likewise, to 0x7FFFF
-  * (~4.19 Gbps, above the HSGMII line rate). The related HSGMII scheduler
-  * line rate register (LINE_RATE_HSG_H, 0x03FA) is already set to its
-- * maximum by the common init jam table.
-+ * maximum by the family C init jam table.
-  */
- static int rtl8365mb_sds_raise_rate_limits(struct realtek_priv *priv)
- {
-@@ -3059,30 +3064,22 @@ static int rtl8365mb_change_tag_protocol(struct dsa_switch *ds,
- static int rtl8365mb_switch_init(struct realtek_priv *priv)
- {
- 	struct rtl8365mb *mb = priv->chip_data;
--	const struct rtl8365mb_chip_info *ci;
-+	const struct rtl8365mb_family_info *fi;
- 	int ret;
- 	int i;
- 
--	ci = mb->chip_info;
-+	fi = mb->chip_info->family_info;
- 
--	/* Do any chip-specific init jam before getting to the common stuff */
--	if (ci->jam_table) {
--		for (i = 0; i < ci->jam_size; i++) {
--			ret = regmap_write(priv->map, ci->jam_table[i].reg,
--					   ci->jam_table[i].val);
-+	/* Do any family-specific init jam */
-+	if (fi->jam_table) {
-+		for (i = 0; i < fi->jam_size; i++) {
-+			ret = regmap_write(priv->map, fi->jam_table[i].reg,
-+					   fi->jam_table[i].val);
- 			if (ret)
- 				return ret;
- 		}
+ 	const struct rtl8365mb_extint *extint =
+ 		rtl8365mb_get_port_extint(priv, port);
+@@ -1706,7 +1711,7 @@ static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
+ 		r_duplex = 0;
  	}
  
--	/* Common init jam */
--	for (i = 0; i < ARRAY_SIZE(rtl8365mb_init_jam_common); i++) {
--		ret = regmap_write(priv->map, rtl8365mb_init_jam_common[i].reg,
--				   rtl8365mb_init_jam_common[i].val);
--		if (ret)
--			return ret;
--	}
--
- 	return 0;
- }
+-	val = FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_EN_MASK, 1) |
++	val = FIELD_PREP(RTL8365MB_C_DIGITAL_INTERFACE_FORCE_EN_MASK, 1) |
+ 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK,
+ 			 r_tx_pause) |
+ 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK,
+@@ -1716,7 +1721,7 @@ static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
+ 			 r_duplex) |
+ 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK, r_speed);
+ 	ret = regmap_write(priv->map,
+-			   RTL8365MB_DIGITAL_INTERFACE_FORCE_REG(extint->id),
++			   RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG(extint->id),
+ 			   val);
+ 	if (ret)
+ 		return ret;
+@@ -1832,12 +1837,14 @@ static void rtl8365mb_phylink_mac_link_down(struct phylink_config *config,
+ {
+ 	struct dsa_port *dp = dsa_phylink_to_port(config);
+ 	struct realtek_priv *priv = dp->ds->priv;
++	const struct rtl8365mb_family_info *fi;
+ 	struct rtl8365mb_port *p;
+ 	struct rtl8365mb *mb;
+ 	u8 port = dp->index;
+ 	int ret;
  
+ 	mb = priv->chip_data;
++	fi = rtl8365mb_get_family_info(priv);
+ 	p = &mb->ports[port];
+ 	cancel_delayed_work_sync(&p->mib_work);
+ 
+@@ -1848,8 +1855,8 @@ static void rtl8365mb_phylink_mac_link_down(struct phylink_config *config,
+ 	 */
+ 	if (phy_interface_mode_is_rgmii(interface) ||
+ 	    rtl8365mb_interface_is_serdes(interface)) {
+-		ret = rtl8365mb_ext_config_forcemode(priv, port, false, 0, 0,
+-						     false, false);
++		ret = fi->ext_config_forcemode(priv, port, false, 0, 0,
++					       false, false);
+ 		if (ret)
+ 			dev_err(priv->dev,
+ 				"failed to reset forced mode on port %d: %pe\n",
+@@ -1868,12 +1875,14 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
+ {
+ 	struct dsa_port *dp = dsa_phylink_to_port(config);
+ 	struct realtek_priv *priv = dp->ds->priv;
++	const struct rtl8365mb_family_info *fi;
+ 	struct rtl8365mb_port *p;
+ 	struct rtl8365mb *mb;
+ 	u8 port = dp->index;
+ 	int ret;
+ 
+ 	mb = priv->chip_data;
++	fi = rtl8365mb_get_family_info(priv);
+ 	p = &mb->ports[port];
+ 	schedule_delayed_work(&p->mib_work, 0);
+ 
+@@ -1883,9 +1892,8 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
+ 	 */
+ 	if (phy_interface_mode_is_rgmii(interface) ||
+ 	    rtl8365mb_interface_is_serdes(interface)) {
+-		ret = rtl8365mb_ext_config_forcemode(priv, port, true, speed,
+-						     duplex, tx_pause,
+-						     rx_pause);
++		ret = fi->ext_config_forcemode(priv, port, true, speed,
++					       duplex, tx_pause, rx_pause);
+ 		if (ret) {
+ 			dev_err(priv->dev,
+ 				"failed to force mode on port %d: %pe\n", port,
 --
 2.53.0
 
