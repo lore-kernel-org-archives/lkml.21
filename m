@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120901;
-	b=zlaHI047HYECYO5m6x6SLXq9RgQwo1mUROexfzP2UuHpImWQdq6rBNuOl9kPI/7TRrdE
-	 Xfn5w5SzGBxlaSjhC4MPO/C0WydHMtDjxLuPZahPMFiB0zKsV+jPsLG7+nDhX3yr1nQAu
-	 W+4zxEQ+OXomtL7gvtxjBUvQNYR6JJF5htQxMVcZzePWSUR5SUBqJVRDnb4AZJFtnDYnG
-	 9oYQiIbOypRHWxHxPMXsOGGrHQB5lLpWEV/unB8d0MIfhfihGhT+PW/2crqXjOVT5IDZL
-	 MNp0TPB865ye4gNqOda/D2BtW7ODoW31jgJAqCJJWBjqSUfRCTIIRCWocrUFKIS9j7w==
+	t=1796120903;
+	b=w3AyJbpO5NP79O7CYfE7Ex1ynLlwVzZ8Gx6PVMhaBLjLZ4e9u2vKlutSLfPzJ80abvb0
+	 hYDPo7Odk/vj2xQBlR2TqdXzpO8tRM/TKvOb3CuSIme0YlC8bi96Ait5x28ViEsGondIR
+	 DVOos/ue4EvlhB71FjLDmZXT+3ev2XWECVNnOUFUCPd7OSAjN7mKyE+ZwU4OJ76ZlGsC+
+	 v3a4+uuWhxa/qpVPFOysw0yISoO/Dw2r22gXP8mxJzUV2wHr4fqRw/SbHHUgD/LqQNYZD
+	 823iQbj6rRddP2fDXlliRCeDznuCmqHcvHTjFrljl58kj9SGYQi7HyRH3lZjXVIy7TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120901;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=wozOIS2iFrlj6CTcIINKRI9dOmogAqRQHdMhxlOjaso=;
-	b=NiIBV6YYN7LeJ0qyAPvqVilfDPhocTSIgkE43MrFrKHJUPgopwGL5ncWvc+tG+EI7R9Y
-	 VIUAY8+vfjVT1US0Kwuco2QnaOwG5hnSFz3Bdvai6VkXzObb0Ga3Tg9IOczLKNInz5CMY
-	 3McOMgu0LFjdabeiuZuxSDTJChmkGcoB+423xY5DUukZbziSIX7vUMZUyNzOb2MpaC5ey
-	 /ztzoia66JsRCAWTJGtD/lxSO1e48QMJWizP3rjUdEkszNeixaenWx2DDgS7y+cFU7L8G
-	 CuVo47oNBGgmk6GPYeuHxfsLP8EyNUU75pbEhFQHyNiXPa1vbsQQF0PYO7trJGNXvEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120903;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:References:Content-Language:
+	 In-Reply-To:User-Agent:Date:Mime-Version:X-Lms-Return-Path:Autocrypt:
+	 From:Cc:Subject:Message-Id:X-Original-From:Content-Transfer-Encoding:
+	 To;
+	bh=9ua7FZjV8Ia5LSAp0IiWk4/ddAQCAFPClDIPineZGzQ=;
+	b=VOnncf/hoKoZ0Yvm0su1/A6FgHIkHiq9D3lywG6LvDB2a+/YTbgOay6325aYXDr/wJPB
+	 qGHsTsNJqEvZ6V70uPo30FsYzEbC3GFM6kv2vvs5llcf8Yr/3331Jiq1IsrC4xy9eERYR
+	 1hf94Xt9dkY2xlxBqpVA403uoJkgvc2StsL7ZVSHsNcOphUcGJVXVLNpElovis2SjDajV
+	 +A1Gif5TRAMXDkkgingJgTsbtDN8Xv8brI7EmOjYdHIL0X3pYrDwLJBDnDY2vr2ZliTUH
+	 8zPJ12bgiUAq/1AGQpeMdANqte2MFxEc+4/JfjyG97S9f/TamQVnySqKwp6BZ4TrOSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=kAOUV6mm;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Lb11v8N9;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Rgnr6c+R;
+	arc=none smtp.remote-ip=209.127.231.113
+Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F91606A680
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F91606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCE0606A6B9
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCE0606A6B9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=kAOUV6mm;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Lb11v8N9
-Date: Tue, 01 Dec 2026 10:28:16 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796120898;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wozOIS2iFrlj6CTcIINKRI9dOmogAqRQHdMhxlOjaso=;
-	b=kAOUV6mmpzpezVsO3DuBbxHOHiCWN9m0zPaVk61eUB0sDAx0Zc3+2CzksA9zkqhfpDEDwG
-	JGqUjCOYghmborZ5/TCteb3Gs9diKFAuC9xyFmtSjHzRnxa2nb/ZFKOqVHL9qFufEby1UJ
-	WjogS1diuoeRJEMae0LJbwgFkSkYZLyXIMKj8WTR7Yw9P2m732V/5ZWKCMhouxfcUGcIbd
-	zwj8CkmI/2ph6n3LmUS8McF46nfuTZP1DpHG2VemZbDfHLbE2C76IaondmNGjRAUioOXYg
-	DiKkV+6CROLC4pUxCkBfwUk41C1mDUPUkhAow5x0VqCPTgbIHzb4oippxoGvSg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796120898;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wozOIS2iFrlj6CTcIINKRI9dOmogAqRQHdMhxlOjaso=;
-	b=Lb11v8N9En9weHQ91LdSzGlpqxzhhPjbt/fLgt/DuUW+RekTKfHzux1IYMQnQGBLJBvtje
-	5WwDwVxQplxO47AA==
-From: "clocksource-bot for Juhee Kang" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-kernel@vger.kernel.org
-Subject: [clocksource: timers/drivers/next] clocksource/drivers/nxp-stm:
- Register sched_clock once
-Cc: Dustin Black <dblack@redhat.com>, Juhee Kang <juhee.kang@redhat.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
- Enric Balletbo i Serra <eballetbo@kernel.org>
-In-Reply-To: <20261015113738.435986-1-juhee.kang@redhat.com>
-References: <20261015113738.435986-1-juhee.kang@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Rgnr6c+R
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796120897; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=9ua7FZjV8Ia5LSAp0IiWk4/ddAQCAFPClDIPineZGzQ=;
+ b=Rgnr6c+RlrAs2LhpetrN7isBIquW6RHg4QAFJut8JBU6x2WpMeuv7XyNxQzgx0cJqWERWs
+ 4/rj1gugmIfp1DsydVZqVTSXlyxuME04rIDSHRBI3+KjfdSBOKt5Bb9zhxTCB+oAATxg+4
+ sbswRiBz0H+aYFLcgIdyMq9ZEl+jNykTtP2puHEl5CEKLB2kH8YNjnmr12aIqSVRmosdj6
+ +SwqgRsNCgMaqY+F+LvwnZ68DoziXRXNGqmDQzwvZeHfH+wlK4uF5BMkZqbk9hHclUaOuJ
+ P1COVJZUAFC3FtLDpHQE0AV+E50TOYSlAC2Ciz1IWei9BOVXuNEdOgg4AnnzuQ==
+Content-Type: text/plain; charset=UTF-8
+References: <20261128124922.3900189-1-hanguidong02@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261128124922.3900189-1-hanguidong02@gmail.com>
+User-Agent: Mozilla Thunderbird
+Date: Tue, 1 Dec 2026 18:28:04 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,91 +58,91 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <179612089652.1190409.17896410269289259769.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b0ea13f+9f0c04+vger.kernel.org+wuqiang.matt@bytedance.com>
+Autocrypt: addr=wuqiang.matt@bytedance.com; keydata= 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 4mCJUdEkdwCS
+From: "wuqiang.matt" <wuqiang.matt@bytedance.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
+	<linux-trace-kernel@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<baijiaju1990@gmail.com>
+Subject: Re: [PATCH] objpool: fix missing acquire when reading slot->last
+Message-Id: <a576ab33-c2c6-4cf8-b5ad-fd99b2b9abff@bytedance.com>
+X-Original-From: "wuqiang.matt" <wuqiang.matt@bytedance.com>
 Content-Transfer-Encoding: quoted-printable
+To: "Gui-Dong Han" <hanguidong02@gmail.com>, 
+	"Masami Hiramatsu" <mhiramat@kernel.org>
 
-The following commit has been merged into the timers/drivers/next branch of c=
-locksource:
+Indeed, 'obj =3D READ_ONCE()' could be re-ordered before the if-branch. And
+smp_load_acquire() can make sure the correct order.
 
-Commit-ID:     8a74a63fe81ca03a0939e045f9f7ef3fef4c70b5
-Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano=
-/linux.git//8a74a63fe81ca03a0939e045f9f7ef3fef4c70b5
-Author:        Juhee Kang <juhee.kang@redhat.com>
-AuthorDate:    Thu, 15 Oct 2026 20:37:38 +09:00
-Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
-CommitterDate: Tue, 01 Dec 2026 11:09:57 +01:00
+Has this issue been reproduced on real hardware? If you don=E2=80=99t mind =
+sharing,
+what CPU/architecture is it?
 
-clocksource/drivers/nxp-stm: Register sched_clock once
+Masami, please help review and include this patch into your patch set if
+it's appropriate to you. Thanks.
 
-Each probe updates stm_sched_clock before calling sched_clock_register()
-again. The call then subtracts the counter value saved during the
-previous registration from the new STM's counter. If the new counter is
-smaller, the subtraction wraps and the timestamp jumps forward.
-(e.g. from 0.4 to 32.9 seconds below)
+Reviewed-by: Matt Wu <wuqiang.matt@bytedance.com>
 
-  [    0.403653] sched_clock: 32 bits at 132MHz, resolution 7ns, wraps every =
-16243448316ns
-  [    0.404056] clocksource: timer@40120000: mask: 0xffffffff max_cycles: 0x=
-ffffffff, max_idle_ns: 14456668980 ns
-  [   32.890509] sched_clock: 32 bits at 132MHz, resolution 7ns, wraps every =
-16243448316ns
-  [   32.890882] clocksource: timer@40124000: mask: 0xffffffff max_cycles: 0x=
-ffffffff, max_idle_ns: 14456668980 ns
-
-To fix this, register sched_clock once at the end of the first
-successful probe. Clocksource and per-CPU clockevent registration
-remain unchanged.
-
-Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Mod=
-ule for the s32gx platforms")
-Reported-by: Dustin Black <dblack@redhat.com>
-Signed-off-by: Juhee Kang <juhee.kang@redhat.com>
-Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
-Reviewed-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Tested-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Tested-by: Enric Balletbo i Serra <eballetbo@kernel.org>
-Link: https://patch.msgid.link/20261015113738.435986-1-juhee.kang@redhat.com
----
- drivers/clocksource/timer-nxp-stm.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksource/timer-=
-nxp-stm.c
-index ca6c0df..dcf2bc8 100644
---- a/drivers/clocksource/timer-nxp-stm.c
-+++ b/drivers/clocksource/timer-nxp-stm.c
-@@ -211,10 +211,6 @@ static int nxp_stm_clocksource_init(struct device *dev, =
-struct stm_timer *stm_ti
- 	if (ret)
- 		return ret;
-=20
--	stm_sched_clock =3D stm_timer;
--
--	sched_clock_register(nxp_stm_read_sched_clock, 32, stm_timer->rate);
--
- 	dev_dbg(dev, "Registered clocksource %s\n", name);
-=20
- 	return 0;
-@@ -473,6 +469,15 @@ static int nxp_stm_timer_probe(struct platform_device *p=
-dev)
- 			return ret;
- 	}
-=20
-+	/*
-+	 * STM counters run independently at the same rate. Use the first
-+	 * probed instance for sched_clock to avoid timestamp jumps.
-+	 */
-+	if (!stm_sched_clock) {
-+		stm_sched_clock =3D stm_timer;
-+		sched_clock_register(nxp_stm_read_sched_clock, 32, stm_timer->rate);
-+	}
-+
- 	return 0;
- }
-=20
+On 2026/11/28 20:49, Gui-Dong Han wrote:
+> __objpool_try_add_slot() writes slot->entries[idx] and publishes it with
+> smp_store_release(&slot->last, tail + 1). __objpool_try_get_slot()
+> checks slot->last with plain READ_ONCE() before loading
+> slot->entries[idx].
+>=20
+> Because idx is derived from head rather than slot->last, there is no
+> address dependency to order the entry load after the slot->last checks.
+> On weakly ordered architectures, the entry load can be reordered after
+> smp_load_acquire(&slot->head) but before the slot->last checks, reading
+> a stale entry from the previous ring cycle:
+>=20
+>    // Initially: head =3D=3D last =3D=3D k, entries[idx] holds old_obj
+>=20
+>    CPU 0                         CPU 1
+>    -----                         -----
+>    // __objpool_try_add_slot()   // __objpool_try_get_slot()
+>                                  head =3D smp_load_acquire(&slot->head);
+>                                  // reordered before slot->last checks:
+>                                  obj =3D READ_ONCE(slot->entries[idx]);
+>                                    // reads old_obj
+>    WRITE_ONCE(slot->entries[idx], new_obj);
+>    smp_store_release(&slot->last, k + 1);
+>                                  while (head !=3D READ_ONCE(slot->last))
+>                                    // sees k + 1
+>                                  if (READ_ONCE(slot->last) - head - 1
+>                                      >=3D pool->nr_objs)
+>                                    // sees k + 1
+>                                  try_cmpxchg_release(&slot->head,
+>                                                      &head, k + 1);
+>                                  return obj;
+>=20
+> CPU 1 then returns old_obj while new_obj is lost.
+>=20
+> Use smp_load_acquire(&slot->last) in the range check to pair with
+> smp_store_release(&slot->last, ...). The initial loop condition can
+> remain READ_ONCE().
+>=20
+> Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC"=
+)
+> Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
+> ---
+>   include/linux/objpool.h | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/include/linux/objpool.h b/include/linux/objpool.h
+> index b713a1fe7521..8350302d6e15 100644
+> --- a/include/linux/objpool.h
+> +++ b/include/linux/objpool.h
+> @@ -144,7 +144,8 @@ static inline void *__objpool_try_get_slot(struct obj=
+pool_head *pool, int cpu)
+>   		 * that is equivalent to 'last - head - 1 < nr_objs' as
+>   		 * 'last' and 'head' are both unsigned int32
+>   		 */
+> -		if (READ_ONCE(slot->last) - head - 1 >=3D pool->nr_objs) {
+> +		/* pair with smp_store_release() in __objpool_try_add_slot() */
+> +		if (smp_load_acquire(&slot->last) - head - 1 >=3D pool->nr_objs) {
+>   			head =3D READ_ONCE(slot->head);
+>   			continue;
+>   		}
+>=20
+> base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
