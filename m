@@ -1,111 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132307;
-	b=pMMYaXlMO96/Fkfg3jgVoB6dt5eaEaB+JAjtJAKbHDnbVdkhWp12FAAOuRKIePhstowV
-	 57+LeSasCL4Dm/z5wLw8xI/1Pta/HBPCG2CKcz2F4Oagr6FBllz83cSs/c6FxLH+84pwG
-	 6UwtsKFCZgak3WN+vDkqB0m1wjYxIDLECcPqxVGsjPyClwgRsKdON+SSmalODhoJPuBYg
-	 2QOmc8WCCp2mtAcObdRy+IB0xl4sGK54mIom6F9zQfRnTFzXf72RqWT6Q6inGMrnILMP8
-	 QRaaTvikxEWZWm+3L/AQ0Ksh5K3xEp90NkSyRu6r//CNYPn/lpqcfzKG8ITpxIQQqCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132307;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2bvgc4aRQiy7UfnQ2Q0dlWIy0IYKyrFoeE5PeS+Biuw=;
-	b=y8atmaK0JoiV/d5tWX5tyD96kSi6d74TM+1sbnH31nVI0slDHF56os/YLAYPpiZ2qS/A
-	 74D9OqaxFg6Ko7uKoNiaznGiNzVdj2FazxD2PyG64qKai+TeItOJoQjE6OOQiy0agpcSH
-	 XKYwlxX4zouzzJNAtT+dcZKFcdpQx81dy7PfWvnbp/u09c4Y/KIjNtTBl2JuWS1rT2PMX
-	 MujngTQhq0j1mdWgqvmUtiMl6rKpl5x+Dd35TSmSx2aiewgCGAjlQ3/6WjakwV/+BvJkK
-	 lcUmO8YNSQqgUvMC+j+GcOcjaT9BiM/W9V0G4QgXxXipyvy3FJoWBYWbozYEJWMrlQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NHbjSHhh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y6NRY2rJ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796132380;
+	b=Bqtcj24nYxBfj8AEFaM0Kh27aVJ8xh5AYVKUo+wx+vE06x7c23Bp75BAy+l2yg5TMpRh
+	 RD1KCstt5hcXlsp5vIHMzj2aV7TkKUyLQOqY9hHp8RHUw6eN6dN/YmcYBMK/0hgbcvePp
+	 AHEl49130hUHJ3SOGEbGplkZgfgEeXak6Y7N/791V+vaOdqrEZ/jnjyUhZDUbS2uMnWoo
+	 LrdbsubzS8IrOa16MOwyA81Wt3T13vOCW/gASgW1V+TpgBuo0tjx3U2ZE75r/IaMKAyZN
+	 rz0zr/Z0DqMn824cINvzoMpm6qxrazMB3kV2K7DDxh5o/XlaToOroCoDgiH75agWMZg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132380;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=gUtTe3X7qbVdl6GXzqV9cuLm/SBVjWhnPdGty6PlgrM=;
+	b=Cx3ASTBsig9lzIqePgmbDb9NtD/4l0pk2+4Ce7Tq/TuD8+neVKNTGNABoo6a8EEEN8Ta
+	 MFhDt5A2RtdNoNirAmLEizv1OiiqU2fOol7yfxQ8pthqz2ztjsB4Xll6Ovj7aot9Tk+zq
+	 qICD21wbo3kYQPcXK58zKJHB58YKrXTVQ3by0usU6cUB1JC5cF3sLFzrR64CNGZ3Fzq2G
+	 pRL6FYIfBUWcSiEojFTbgCy70OmyJhyMQWuietbCSrT9QJDtkMZJEHO5DNzT7PvE+m/0q
+	 VAvr6KIetvpqFuGfNoeN/zjFSdMH6psRd0H6h0ZgDKgkuByLY9mpMh3x8Y60XiCZIZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FYeL8dKF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A367606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A367606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B75606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B75606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NHbjSHhh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y6NRY2rJ
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1edQ007066
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 13:38:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2bvgc4aRQiy7UfnQ2Q0dlWIy0IYKyrFoeE5PeS+Biuw=; b=NHbjSHhh/P9xD4B6
-	ym+c3vggpwO8PBewKOdRJ4UDs2LyCQKnjuGzLDbYtcfMxWM5gcJqDbINXUgJDVqg
-	4eZS1r15pgJ+PTBsGhjJxMPmHJE3PRw42eWFblhGYIQPB4UsGbV/RJ8/sCLCD3WU
-	nz0rsWLks+9hdi8JlOJqVqNcFbW1D+SuAuQjJeUjePt2KJZvZsz/AQg8FlMqxyD/
-	XqKtTPMyKFtbto593FoAQ6LYoHkb2jgp6vv+UJ0iEac85NNvdkFrCgQsKrP3eBxp
-	vsFEjqVprFAQ4FtThvDoCO5qE961869qf7RwiIrdb4XWdwEWSQrspn3PEckwejdo
-	Vv2fRg==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng1awv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:38:26 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2cabc2086so401276137.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:38:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FYeL8dKF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796132305; x=1796737105; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2bvgc4aRQiy7UfnQ2Q0dlWIy0IYKyrFoeE5PeS+Biuw=;
-        b=Y6NRY2rJJIoYc9vDlVFbzWXK3bDXSwVePB04vChfEcx0MCnfUsP+szYwREyB6ytNa4
-         cQB5iG5uUTyIp4HsQWLliYyyPE3BRS/zQopDEBijtHdDxIL7DK7B1TdBLIFmr/UttUKG
-         LUXwhzzRILKwIt2VjAwYarJxpRfAcXj+5ysrilWRfOBYW5BhHOT9EPr5gHG/navSjCsU
-         ekkZ00HI5v9CrGNTcaGHdeH3UW86PoOgtJHNYpIUz2HfFm3WziVLIlRv8Ba4WeTFe5ap
-         3RZZ/b+Pa2HTP10fGU9wA+zTftDVM3scNY00DjigMO7tTSXrPhmRgF5S9iIX+pWxyxOb
-         ltjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132305; x=1796737105;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2bvgc4aRQiy7UfnQ2Q0dlWIy0IYKyrFoeE5PeS+Biuw=;
-        b=HdluJpaDuQsu8EgrGn2Cpio44NFQjpzK6BD9ds+1TA4CysHajIPPLLB4bZcSiZxaxG
-         UFrHYPA5H6gV8vCRNUR5WhA24hP5SjgkCCIBMiOhnfnyxAZ45b0j0nYQQ6l3DiDlVk7B
-         8Qk3d2qf0/l/6S3EvxrijUUjSiFQx1Rwbz4zsAqDzOrpui/Y8JLTlgFWQfApo2UeoUC+
-         MQOJawTA6wjwCmfyAcuoctsB1dhZt0soe18Sk0/+eTVqP2767AWApUyUvlsAM1m5cqg+
-         Lq8exdnxSp3t/NUnGt5SN2yi3fFV9vIEa7Lj6pAskR83nyNG4ZFVzxzpDJGzqVGQBHec
-         WUaA==
-X-Forwarded-Encrypted: i=1; AL+hErFMiXf8hDz71XzZJHjQQxi+Ppoj0alRwG0KTIFRkBwDpcjO5Dgddp0TptiOe3UqOxkEbh9cmRNo4yu29/8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dnTxJlhJaZ2f1L54DCD/fm7NZ7RMi1sRW8TRHYpT7QpU3HVXp
-	9KAr+BVrEIXpNhwJYtdE9vCzwdFMb96WrNkorUi52SAIUxiXsYDhpaWmp05CK7pfRzZGUrxYd76
-	nOcis8uEtLXAkJz8Y+dip6CguxEbba9p8accXCvm3vtULjYaOn/Z8diWrQiAidilYRZY=
-X-Gm-Gg: AZFdTZcyu/i8gbJrWzByQncojf2a6d7Es6qWKQoPu5s+SqMse3GDzGWuHzuU87N+r+R
-	fgFs+hjZXWLrQrOcJ+J7AAqLrFow36AXDOgK2+OP6Nnrc4CBfGQ7VK6LbedOVWbNfedJ7T4cf8d
-	LAiqswJbleynE0UvhcPQcs2uw5nt7NyhDnQEkBqDSzt/GRMzSVCJU3VMRlWcBpIQfJ24Dnu6Nnb
-	rfFlfi1gonKcYYk0Z8LlelnxFda2HhF0W9LQfGR7ixY4SswFUv9j9vnJ14NGjG5gKF1g8rpcAWp
-	XuBabcqBAVNtkvwJRcGb2EZhYcz5KDh4uFsDuhrASFojmqGBsy+L2WImavXKjYjc/0WqW19KsVa
-	EJ7vaYjSrH4rMWY3nJGsoJ+0k3vT5b4Q3+5bptrqYSTtYXq1Zinvp3lQWL2Gj1KcDlpxdqA==
-X-Received: by 2002:ac5:c00a:0:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5ee8af8d7bfmr28359022e0c.5.1796132305295;
-        Tue, 01 Dec 2026 05:38:25 -0800 (PST)
-X-Received: by 2002:ac5:c00a:0:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5ee8af8d7bfmr28358977e0c.5.1796132304851;
-        Tue, 01 Dec 2026 05:38:24 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afeb9bfsm1247826166b.74.2026.12.01.05.38.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 05:38:24 -0800 (PST)
-Message-ID: <75d1ccd2-76b3-43ce-af01-92ab0f7de459@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 14:38:22 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796132380; x=1827668380;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=gUtTe3X7qbVdl6GXzqV9cuLm/SBVjWhnPdGty6PlgrM=;
+  b=FYeL8dKFLKMeKdy2wotoa4zKVcmX0w0rGQfwU/Xs+hOZIjIGtkLWl5o6
+   ufGQlV0++9cbIiM4ZeLUoHsVo/ymvXsPJWahME+DrfK6bi0es40SvsnWI
+   Y/867f4czXo5+n4204OlrG9AUu/HyJqWuIMnvhhqoBmpwOC+PzDlsuPH+
+   uZ0uHAqFIZX7bzGYquQ2Zib2pWWs0JfCYn4V/UElZDMANIgtIiPhw7e5V
+   6gXU4zd0StCe35FV6xfnv43W0Tq55rN8Xmtts6jxXTvmpTANmWVK3+y2p
+   IQ1F45T8UrmqgPrhZvnSCheEnHPg+A0ALXgsxssnRghExcym7Ibc2gtGL
+   Q==;
+X-CSE-ConnectionGUID: dwQnvl62R+KOtByw3gEFsA==
+X-CSE-MsgGUID: T557tHyySECykY2pbJCfGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4916976"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4916976"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:39:39 -0800
+X-CSE-ConnectionGUID: fbwlmbjQSMuHFUuDZJOBOQ==
+X-CSE-MsgGUID: FrDZR7TzTwyGPqu2nTOzIQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="15209472"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:39:39 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 05:39:38 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 05:39:38 -0800
+Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.51) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 05:39:37 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WLOc9XXaWLl+qa70f4SPEdVeZIqh7csOX1nIKS1uDHa7S6p1mRTtZnKe+eQaHhcu2hUM+jlODNRPwrELvw2Yt+YLwY5ta7+j6nVMEd1Iv6rw3t/cvHwICaeB9E+Hk3KetnPF/yDAfMkXrD4dzx7uDC1dYr+Nw8p9Dn2MVeouBomvL0Mx4k1Kjpvu08T0aCPRyqCyGbar71rdwtT7Hm/QFkE/8J4K3rgycovlI9RHhLcV+ywGG2+p5euyCDDLcNeFLfaTfqL1iN6j7/Peh1V8E13GtU+li3X5KBI3izvkDo0bUFHJb6qD+C9ib27I332BXTp48cvN1RPSkoaMkfdmAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gUtTe3X7qbVdl6GXzqV9cuLm/SBVjWhnPdGty6PlgrM=;
+ b=JbHZmPIyq3qJtRVZ6n6eUtB/fxh6MJvmyKayKtURNEy8P0c73iAen5xBogwuEIBnifHX0J9g+bVbC8d1olYdiXSe6IgsnfAuNctM9Xs1YUWoyRiPHyEZo8/3SJqwQf/zsw0QoH3XnOSYgjBYPi8z/7n/L9WbV1tEcveqXuKQv/z2VqLBNDpvaxq1mWugDJte+JeBcbKRAHUaIpddIrQJvyt/5luxmjNo7fWvpNyBE2syOqEvSRlrGkZPt+rGohkOz/kUlDuo0YDnM/KjBv9VOjSVYLf+CpG623W8vGV/LKLimYfpE0aJOFX6cmEtIT18kREfjVMZpaoZSAjcQzuEAA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
+ CY8PR11MB7009.namprd11.prod.outlook.com (2603:10b6:930:57::12) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.12; Tue, 1 Dec 2026 13:39:34 +0000
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 13:39:34 +0000
+Date: Tue, 1 Dec 2026 21:28:35 +0800
+From: Chen Yu <yu.c.chen@intel.com>
+To: K Prateek Nayak <kprateek.nayak@amd.com>
+CC: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>, Andrea Righi
+	<arighi@nvidia.com>, Christian Loehle <christian.loehle@arm.com>, James Buck
+	<jbuck2005.linux@outlook.com>, Usama Arif <usama.arif@linux.dev>, Tim Chen
+	<tim.c.chen@intel.com>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] sched/fair: Expand SIS_UTIL scan depth for small LLC
+ system
+Message-ID: <aw7Lg5KYThW4wtWG@chenyu-dev>
+References: <20261130081607.3814336-1-yu.c.chen@intel.com>
+ <411e9712-b75d-48aa-8018-516760ed8204@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <411e9712-b75d-48aa-8018-516760ed8204@amd.com>
+X-ClientProxiedBy: SG2PR06CA0237.apcprd06.prod.outlook.com
+ (2603:1096:4:c8::20) To DM4PR11MB6020.namprd11.prod.outlook.com
+ (2603:10b6:8:61::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,97 +135,257 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: Add HP OmniBook X Laptop
-To: Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-References: <20261201-omnibook-v1-0-48e94b2e4414@kernel.org>
- <20261201-omnibook-v1-2-48e94b2e4414@kernel.org>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201-omnibook-v1-2-48e94b2e4414@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 1Dr5OdWoSSl0P4PmvBaVch49Pk4Dvb0O
-X-Proofpoint-GUID: 1Dr5OdWoSSl0P4PmvBaVch49Pk4Dvb0O
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX+/aTdD235w2C
- +6FbGBBXyztXCDZ9c7ntKJS/4xFgmhnjYioJ82tkxRRJrRPrxc8fZDsT4tywgTceiQDeQdSvyED
- rOXhN5ipCfWdS8SSW7zVx0Sh7JzOJcjz0iQeNhI/9dCGhpcpgNQTg9bR5PrNpFulJT9zg+wQ8an
- j7PPDWLmVZVOuiAt1OnpR6QXebT+wphzQLqcQKhZs7vaWI7LgksAIXFA76vrow2iA2W3VaNWpiA
- Ntq6U9Z/P1PhSZuyWFWSxOwhb+t52syCCoPVHUVpfVAcb46oL/Y/eiJzN2g+Sc+/dkgawl7TIDm
- wyu0eZlrtW6tdwUyDdVvt0v2xgrb5v4hydbHLd0CcZmeHUTMUbkaBb+WpwQCvWk9sXIhAiBZhDR
- pOVWmhs41DDtUefeFduU+TBve9ORHl0fKscenjspJSlQncDIlSQkqwjecWrdKtqKUsERtxcgQKv
- CiDapVRg8ZpyvNN26Gg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfXz5vzx220ruq/
- duc1wJ45UFoNmd000piyQFKDqZwf8QBsq4a1WMzsMR/zVRZwz5sUVbrVQT2IJbsVKgT8v3uDOED
- 5rf+umtnvAWBvBxBLAQiRFm/sHLpw+w=
-X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0ecdd2 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=2rQfe4_4NLDhh4xkEIgA:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010054
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|CY8PR11MB7009:EE_
+X-MS-Office365-Filtering-Correlation-Id: 10c20d64-87c7-41e9-e490-08df4fb08935
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: Urha1nM+sbwKPdWI1CbhEXxG71r5zbzmgP6EZnIppNp/kM2kFIOQ33kDx0EcAsw+awmZR68n7OhEbBSxg5bYbas1JX+5Rv4xRparMFFftsH1mMJNyzm+PP4qf79WY3wWPNDUnfPoD37WtGSGGcBpE4ttPqSYWrhd6nHBc8Rf/qjPp2e7eRBVi1X9R/aBOkUWbn9W1BfpxrCB1PSBtbDRjekb5VPEeDuGbXP3SyVJtcTiOtKAFnuwEtzk/nlX3EuFzJ+un1fQMOPlywb+TDwWtgn4lhqpbMUNeSsNV+/K1j6fdaic4K8i4FsGY8rujGfECvQax+hQ/iVRtk2QYmh4cdjhqWNTYj94zRpcEliJBg7rnqP3kzMI3mhDOqWH4IRc36AXaO4tVpdFi5hVp5a2IELf6uD/rO4djA2RROWrj4GWSfr/5njk4VPFY+nm2OXs7fKRBgICCPhkJEL6niJyk0iR1znceVPRfZ633eFiNMlavCfwPddQKrgKPWWUMAH1ZvfgMxTyElcYutNZ9Vugn5K9Qmw62MHorfXd+pqtbCdNPgDZvv56tDC7lquwlmitN7/imi4MOe6edrU+HS0/xHUaMjKJaoA0C/XvSxHqilQr+96ApHoJSD00EviQ+czqAe1uuo2QfxAieTbkbK848/7vNVAr9Dne+hRpPbXh09E=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cBoE+B/znz5EwhDmylR5MqyUCFlNNrWes0G24RT3bgVZh6u2TCrJKt4FSoy0?=
+ =?us-ascii?Q?N3mwWGyxo3HHEQMZ2YT5p4jAHmCakaYuWq+egnw2+KdizSBEmYkDg8bBIX3w?=
+ =?us-ascii?Q?wuKMQ7j+237MkmP/c3b1VzWC3DdK9VadBsNhy1ZQ+odoYPitHSgjd7olRJmL?=
+ =?us-ascii?Q?mm2PN33Zc2I36F2plOZ+Xb62dlzfNwHbudfHpUzS/bC47OsA4HEWg4q1qL9N?=
+ =?us-ascii?Q?kmSIVRmtXADoaoax3a6tiFUZUhXJQUp146zEpyES8mj45AgLAQdCNfiJFYUO?=
+ =?us-ascii?Q?tTf1vdg5zl6/rExy2ee1epB7FE1DTWPOLmW1hL0UQg7tgYaWb0q26zdF/CLS?=
+ =?us-ascii?Q?M+GfLoISO7hU85KVaQ+NLjv3OLqi2Y+py6VFDwVZOJGlcUePXuOgc9NrMM5S?=
+ =?us-ascii?Q?sIAlRU0NZnuqyJiUEjDQ9Czigqr3SjqiRoQDbfY7RjqywT8a7B4UdqHVjDEZ?=
+ =?us-ascii?Q?74sYC8/wwb2VilE+adQXlxP8Itldxn0po75VJWkS3kqHYXhS2QpBMwhHPgOa?=
+ =?us-ascii?Q?kPXwce7uyE7C8U/jSTTxb7W18RyYrmXOeQwb6ZivTzrA6LnttznzDa5dtY8I?=
+ =?us-ascii?Q?bpt8vH/N4/mfB390bO9fLhuggxQ1JjOtozjVUAXoYs8eh7Oo5ws8ixtbbM+P?=
+ =?us-ascii?Q?YR7PJ7Z++t3kNRmhZO6k/CpHx1+d/WAntqnz9AkQ69HEB4yVMsba/PjOuBya?=
+ =?us-ascii?Q?7LWj1zysaoQS2kLfpGnbOQiUL01EiseZsGPlFUKD+prVa+qjW9MhqNR0w7Ad?=
+ =?us-ascii?Q?+ts9CU0hTTOoBEhmmkV9EqJ1JG/SRLtgLh+wQ99UwOlF6FpkqrDNa7S9AYG4?=
+ =?us-ascii?Q?8BBP5srhjxgeiRepHD3cebUZnA8/jAEmSX76euo8gwRrygkg0e5e5LVNRxLx?=
+ =?us-ascii?Q?rG3xz6EtpqvMCXK4qNOwi41+hanK4P6Cm4kEs40upt9ZxI/gwDeWVEamm3ka?=
+ =?us-ascii?Q?NFTV+zSbHZQ9I42Cs4/tINZwEx3iZhuhWNFw2cXv2xFoq6ym7nIw2Xs8VNce?=
+ =?us-ascii?Q?VfZ7W872tXjcxV/WOPxcNPxL/bKzl/8X9+513/swSwqrl2qQqTwp2o1KKlBw?=
+ =?us-ascii?Q?1D0QL5dJsUntZxIZkNGsy+cYNuNJB2BB8rCUgVkpBjXKWkDfnn4W2W8I3WhM?=
+ =?us-ascii?Q?NbOyeI1HLfm1fFde1hCP4OuU0yegVTPJDKPmOkVptASMUvspEkKBOg0E1ElW?=
+ =?us-ascii?Q?+gCiSuuqqwsdVvCLhMB5A5qT9vslMz/F7MhUG4HnxOscLziLyo2/SNO5SRAJ?=
+ =?us-ascii?Q?XhEDS+VU1c0AFqf+7FOaAG8JSR/EJuRIf8yDPwEse2L0n47nfQcGa9BkKFtP?=
+ =?us-ascii?Q?No3YmXQYibw31upNoKB0LQofmMVt/kktGVrxtjpAtG9poco/cA3iSADXPnTJ?=
+ =?us-ascii?Q?fJjmZUFKR9gSJPfCZDfqHotwx65kCOnupvAfhPTJUt7GlcmmIr4YLY9LZh9C?=
+ =?us-ascii?Q?yMhCmtNL47B10FEIDroIl14SeQtbiJ48Z/wQgIdLhlyfxku9toK9Y+wJ/9fu?=
+ =?us-ascii?Q?MZrmiHnwL2S9LC9ANaP8jqSZCiXSsQrYEbE/W6jpvcCbmpPm5Mfdp7GaSbP0?=
+ =?us-ascii?Q?bA0Ba9AJP/Gxya1nHiwQ1a/AZ92KmUIk89Rnt6Ywm+9R7kXjNtUy6XrQ70z5?=
+ =?us-ascii?Q?JSm1l29K5gfMMg8Evjp6TM/rYQy4D1vVQpIt4if4WfZcTq39MsGdJuaFv3wf?=
+ =?us-ascii?Q?BQM3R6CupFXVQ+dKE18OsUyvnpWSwMaqIpYgb8jzeTtRS5saps5f2mDqPXHj?=
+ =?us-ascii?Q?NqhtGM4kRw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: d70QNAfaJwI5uhOVHl98gfheco/ub4y/5Kwbl5dJYhR40Chr/peDz9B4xHI0YBcnqbJkzJr7Qj2ZYi8Tz6c5/7aLOfGN2bGD3Cf7/1LoMIpXQUSnCPklJjt3Oxb51fEDPxcbbxwsE1NRCAMUofli3osRyZ1gJ0b8P/PkyNX2hfxWfugwBuCexsSzwPSEAyiWFIRjI/i3xp8oi176+KmzdHuFjnzhW01VkNWGnYyuZaDw5UQunDfzWwIp5FWZOoIQGAREmZHIEaRkgzk7txtGX+7x2iFv7AFMJP809wA7HOr4ymWrZVnOcZlGOM80ist4WIuH+RK9jZ/AL3UnLaiwNA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 10c20d64-87c7-41e9-e490-08df4fb08935
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:39:34.7425
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SirGAQbHV8G/hMls3UByC75K+GJVIqrfTy1Fq49OwQfzYRAjiRvwtEWJwQ3yZino5gC0mT/Ot5L5Q5lBi19tYw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB7009
+X-OriginatorOrg: intel.com
 
-On 12/1/26 7:33 AM, Manivannan Sadhasivam wrote:
-> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Hi Prateek,
+
+On Mon, Nov 30, 2026 at 03:58:09PM +0530, K Prateek Nayak wrote:
+> Hello Chenyu,
 > 
-> Add a device tree for the HP OmniBook X Laptop 14-kr1xxx, a laptop based on
-> the Snapdragon X2 Plus SoC (X2P-42-100) codenamed Kalambo, which is the
-> 6-core variant of the Mahua SoC.
+> On 11/30/2026 1:46 PM, Chen Yu wrote:
+> > It was reported that scanning more CPUs on a system with a small LLC
+> > benefits the workload more than limiting the scan depth, because
+> > scanning more CPUs does not cost much and work conservation is
+> > preferred. After commit 61ea17a63719 ("sched/fair: Add SIS_UTIL support
+> > to select_idle_capacity()"), James reported that one CPU-bound
+> > multi-threaded work on his big.LITTLE arm64 board Orange Pi 6 was
+> > impacted a little bit.
+> > 
+> > Expand the scan depth so that systems with fewer than 32 CPUs per LLC
+> > behave like a 32-CPU system. This way, the scan number can be scaled up
+> > for such small systems.
+> 
+> Following are results from my 2x128C/256T Zen4c server.
+> 
+> tl;dr there are no surprises and a few winners. All data points that go
+> negative have run to run variation and the stable ones are neutral or
+> better. Feel free to include:
+> 
+> Tested-by: K Prateek Nayak <kprateek.nayak@amd.com>
+>
 
-[...]
+Thanks a ton for testing!
 
-> +	vreg_l8b0: ldo8 {
-> +		regulator-name = "vreg_l8b0";
-> +		regulator-min-microvolt = <1504000>;
-
-This is designated as `vdd3v3-supply` for the repeaters
-
-[...]
-
-
-> +&tlmm {
-> +	gpio-reserved-ranges = <4 4>,   /* EC TZ Secure I3C */
-> +			       <10 2>,  /* OOB UART */
-> +			       <27 1>,  /* TZ trigger  */
-> +			       <44 4>,  /* TPM */
-> +			       <139 1>; /* TZ trigger */
-> +
-> +	edp_bl_en: edp-bl-en-state {
-> +		pins = "gpio18";
-> +		function = "gpio";
-> +		drive-strength = <16>;
-> +		bias-disable;
-> +	};
-
-Please re-sort the tlmm children by gpio idx
-
-[...]
-
-> +&usb_2 {
-> +	dr_mode = "host";
-> +
-> +	phys = <&usb_2_hsphy>;
-> +	phy-names = "usb2-phy";
-> +
-> +	status = "okay";
-
-I think you should be able to skip this dance altogether, both
-mode autodetection and HS fallback should work nicely without this
-
-Konrad
+Chenyu
+ 
+> Full results:
+> 
+>   ==================================================================
+>   Test          : hackbench
+>   Units         : Normalized time in seconds
+>   Interpretation: Lower is better
+>   Statistic     : AMean
+>   ==================================================================
+>   Case:           tip[pct imp](CV)      SIS_UTIL[pct imp](CV)
+>    1-groups     1.00 [ -0.00](11.96)     1.01 [ -0.53](10.38)
+>    2-groups     1.00 [ -0.00]( 9.23)     1.05 [ -5.11]( 3.15)
+>    4-groups     1.00 [ -0.00]( 2.59)     1.01 [ -1.28]( 2.08)
+>    8-groups     1.00 [ -0.00]( 2.72)     0.98 [  2.15]( 1.98)
+>   16-groups     1.00 [ -0.00]( 1.66)     0.98 [  1.91]( 1.18)
+> 
+> 
+>   ==================================================================
+>   Test          : tbench
+>   Units         : Normalized throughput
+>   Interpretation: Higher is better
+>   Statistic     : AMean
+>   ==================================================================
+>   Clients:    tip[pct imp](CV)       SIS_UTIL[pct imp](CV)
+>       1     1.00 [  0.00]( 0.60)     0.99 [ -1.21]( 0.11)
+>       2     1.00 [  0.00]( 1.34)     0.99 [ -0.52]( 0.11)
+>       4     1.00 [  0.00]( 0.25)     0.99 [ -0.75]( 0.10)
+>       8     1.00 [  0.00]( 0.05)     0.99 [ -1.24]( 0.47)
+>      16     1.00 [  0.00]( 0.17)     0.99 [ -1.12]( 0.28)
+>      32     1.00 [  0.00]( 0.09)     0.99 [ -0.77]( 0.03)
+>      64     1.00 [  0.00]( 0.23)     0.99 [ -1.11]( 0.18)
+>     128     1.00 [  0.00]( 0.39)     0.99 [ -1.26]( 0.09)
+>     256     1.00 [  0.00]( 0.16)     0.99 [ -0.90]( 0.33)
+>     512     1.00 [  0.00]( 0.91)     1.00 [ -0.17]( 1.00)
+>    1024     1.00 [  0.00]( 0.07)     0.99 [ -1.33]( 0.30)
+>    2048     1.00 [  0.00]( 0.11)     1.00 [  0.09]( 0.44)
+> 
+> 
+>   ==================================================================
+>   Test          : stream-10
+>   Units         : Normalized Bandwidth, MB/s
+>   Interpretation: Higher is better
+>   Statistic     : HMean
+>   ==================================================================
+>   Test:       tip[pct imp](CV)      SIS_UTIL[pct imp](CV)
+>    Copy     1.00 [  0.00]( 0.56)     0.98 [ -1.55]( 5.30)
+>   Scale     1.00 [  0.00]( 0.61)     0.97 [ -2.73]( 8.24)
+>     Add     1.00 [  0.00]( 0.45)     0.96 [ -3.62]( 9.34)
+>   Triad     1.00 [  0.00]( 0.44)     0.96 [ -3.73]( 9.41)
+> 
+> 
+>   ==================================================================
+>   Test          : stream-100
+>   Units         : Normalized Bandwidth, MB/s
+>   Interpretation: Higher is better
+>   Statistic     : HMean
+>   ==================================================================
+>   Test:       tip[pct imp](CV)       SIS_UTIL[pct imp](CV)
+>    Copy     1.00 [  0.00]( 0.30)     1.00 [  0.46]( 0.26)
+>   Scale     1.00 [  0.00]( 0.70)     1.01 [  1.33]( 0.25)
+>     Add     1.00 [  0.00]( 0.48)     1.01 [  1.49]( 0.25)
+>   Triad     1.00 [  0.00]( 0.45)     1.02 [  1.60]( 0.30)
+> 
+> 
+>   ==================================================================
+>   Test          : netperf
+>   Units         : Normalized Througput
+>   Interpretation: Higher is better
+>   Statistic     : AMean
+>   ==================================================================
+>   Clients:           tip[pct imp](CV)      SIS_UTIL[pct imp](CV)
+>      1-clients     1.00 [  0.00]( 0.10)     0.99 [ -1.40]( 0.30)
+>      2-clients     1.00 [  0.00]( 0.25)     0.99 [ -1.14]( 0.27)
+>      4-clients     1.00 [  0.00]( 0.27)     0.99 [ -1.05]( 0.23)
+>      8-clients     1.00 [  0.00]( 0.28)     0.99 [ -0.88]( 0.23)
+>     16-clients     1.00 [  0.00]( 0.20)     0.99 [ -0.99]( 0.26)
+>     32-clients     1.00 [  0.00]( 0.51)     0.99 [ -1.19]( 0.55)
+>     64-clients     1.00 [  0.00]( 0.80)     0.99 [ -0.90]( 0.69)
+>    128-clients     1.00 [  0.00]( 1.20)     0.99 [ -0.89]( 1.07)
+>    256-clients     1.00 [  0.00]( 1.08)     0.99 [ -0.69]( 1.17)
+>    512-clients     1.00 [  0.00]( 1.98)     1.00 [ -0.38]( 1.83)
+>    768-clients     1.00 [  0.00](27.74)     0.99 [ -0.61](28.47)
+>   1024-clients     1.00 [  0.00](17.72)     0.99 [ -0.59](17.95)
+> 
+> 
+>   ==================================================================
+>   Test          : schbench
+>   Units         : Normalized 99th percentile latency in us
+>   Interpretation: Lower is better
+>   Statistic     : Median
+>   ==================================================================
+>   #workers:  tip[pct imp](CV)      SIS_UTIL[pct imp](CV)
+>      1     1.00 [ -0.00]( 6.54)     1.00 [ -0.00]( 5.88)
+>      2     1.00 [ -0.00](19.21)     0.92 [  7.69](35.25)
+>      4     1.00 [ -0.00](18.56)     1.30 [-29.63]( 2.86)
+>      8     1.00 [ -0.00]( 8.25)     0.89 [ 11.36]( 3.88)
+>     16     1.00 [ -0.00]( 0.97)     0.98 [  1.69]( 1.97)
+>     32     1.00 [ -0.00]( 1.31)     0.98 [  2.25]( 0.66)
+>     64     1.00 [ -0.00]( 2.64)     0.94 [  5.84]( 0.69)
+>    128     1.00 [ -0.00]( 0.97)     0.96 [  3.66]( 1.53)
+>    256     1.00 [ -0.00]( 2.17)     0.95 [  5.39]( 0.22)
+>    512     1.00 [ -0.00]( 0.51)     0.96 [  3.98]( 5.43)
+>    768     1.00 [ -0.00]( 0.49)     1.01 [ -1.43]( 0.70)
+>   1024     1.00 [ -0.00](11.28)     0.92 [  7.57](10.34)
+> 
+> 
+>   ==================================================================
+>   Test          : new-schbench-requests-per-second
+>   Units         : Normalized Requests per second
+>   Interpretation: Higher is better
+>   Statistic     : Median
+>   ==================================================================
+>   #workers:  tip[pct imp](CV)      SIS_UTIL[pct imp](CV)
+>      1     1.00 [  0.00]( 0.15)     1.00 [  0.00]( 0.15)
+>      2     1.00 [  0.00]( 0.15)     1.00 [  0.29]( 0.15)
+>      4     1.00 [  0.00]( 0.00)     1.00 [  0.00]( 0.00)
+>      8     1.00 [  0.00]( 0.00)     1.00 [  0.00]( 0.00)
+>     16     1.00 [  0.00]( 0.00)     1.00 [  0.29]( 0.15)
+>     32     1.00 [  0.00]( 0.00)     1.00 [  0.00]( 0.00)
+>     64     1.00 [  0.00]( 0.00)     1.00 [  0.00]( 0.00)
+>    128     1.00 [  0.00]( 0.15)     0.72 [-27.71](18.44)
+>    256     1.00 [  0.00]( 0.44)     0.99 [ -0.57]( 0.44)
+>    512     1.00 [  0.00]( 0.18)     1.00 [  0.20]( 1.35)
+>    768     1.00 [  0.00]( 0.91)     0.99 [ -1.26]( 0.00)
+>   1024     1.00 [  0.00]( 0.60)     1.00 [  0.32]( 0.44)
+> 
+> 
+>   ==================================================================
+>   Test          : new-schbench-wakeup-latency
+>   Units         : Normalized 99th percentile latency in us
+>   Interpretation: Lower is better
+>   Statistic     : Median
+>   ==================================================================
+>   #workers:  tip[pct imp](CV)      SIS_UTIL[pct imp](CV)
+>      1     1.00 [ -0.00](30.82)     0.68 [ 32.00](27.25)
+>      2     1.00 [ -0.00](18.14)     0.33 [ 66.67]( 0.00)
+>      4     1.00 [ -0.00](16.75)     1.00 [ -0.00]( 4.84)
+>      8     1.00 [ -0.00]( 4.08)     0.92 [  7.69]( 0.00)
+>     16     1.00 [ -0.00]( 4.43)     0.92 [  8.33]( 4.56)
+>     32     1.00 [ -0.00]( 8.13)     0.91 [  9.09]( 5.00)
+>     64     1.00 [ -0.00]( 8.13)     1.00 [ -0.00]( 8.13)
+>    128     1.00 [ -0.00]( 0.00)     1.00 [ -0.00]( 9.01)
+>    256     1.00 [ -0.00]( 8.63)     0.95 [  5.45]( 2.02)
+>    512     1.00 [ -0.00]( 0.00)     1.00 [ -0.00](34.62)
+>    768     1.00 [ -0.00]( 0.15)     1.00 [ -0.00]( 0.00)
+>   1024     1.00 [ -0.00]( 0.56)     1.00 [  0.41]( 0.59)
+> 
+> 
+>   ==================================================================
+>   Test          : new-schbench-request-latency
+>   Units         : Normalized 99th percentile latency in us
+>   Interpretation: Lower is better
+>   Statistic     : Median
+>   ==================================================================
+>   #workers:  tip[pct imp](CV)      SIS_UTIL[pct imp](CV)
+>      1     1.00 [ -0.00]( 0.14)     1.00 [ -0.27]( 0.14)
+>      2     1.00 [ -0.00]( 0.27)     1.01 [ -0.53]( 0.24)
+>      4     1.00 [ -0.00]( 0.00)     1.01 [ -0.53]( 0.00)
+>      8     1.00 [ -0.00]( 0.00)     1.01 [ -0.53]( 0.00)
+>     16     1.00 [ -0.00]( 0.00)     1.01 [ -0.53]( 0.00)
+>     32     1.00 [ -0.00]( 0.00)     1.01 [ -0.53]( 0.00)
+>     64     1.00 [ -0.00]( 0.27)     1.01 [ -0.80]( 0.00)
+>    128     1.00 [ -0.00](24.01)     1.10 [-10.35](29.02)
+>    256     1.00 [ -0.00]( 0.23)     1.00 [ -0.00]( 0.26)
+>    512     1.00 [ -0.00]( 4.83)     1.08 [ -7.58](28.30)
+>    768     1.00 [ -0.00](11.38)     0.82 [ 18.47]( 0.75)
+>   1024     1.00 [ -0.00]( 2.33)     1.00 [ -0.34]( 1.75)
+> 
+> -- 
+> Thanks and Regards,
+> Prateek
+> 
