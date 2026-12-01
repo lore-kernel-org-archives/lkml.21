@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796142749;
-	b=FCYyJtg2hKPW87gTfKGONJf68nRABTXrUUKOHCy26yoBYo46F7LoZQmOHBOSVyEvfJkL
-	 eLUnNHH42Hza7osS3pukopoh0X5FRYcP5bH5hdXeQrRkAXSJ5WBqwFkv7Ec37nPfzFUwc
-	 PF23YhQcKTyMcFm7Kix2y5XFdpWR3pjMYKmNO0Q3wz49bbMVW6R8KbeJ8D1krIFyGSno6
-	 8OLoHs7R2RwBC5SRmfiqX9bU301JKOrk9jUu9mhkX+OdY9eG7ANa1nx7ZfIRBokOD1wB5
-	 dLJqMwUqDTo3wx6g4CbHrk6A7Y1YnnGLqX7klLfUyFsTrkcWF/TzUwNsMZvLDzXMwZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142749;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
-	b=DVPCFlyRBKEl2Sfl4sFeeOJC/XNnuWCEyfrRnIGb/tzC6PHJlvsDmWMLYZocgYuGvgHx
-	 SXTp4fFjnI/cHZPsopubyf405DOLh9a0AhCA2xJchUUJvZemIUJvwZgBx9PZaST8sSoK+
-	 5XEeIgb2Pg0WLHOoxiUdAWhEScpbrFyR9LkZMCJC/RaBVFkOR3c4hcnPEL/hDA3T9ko1F
-	 kBufpYDDdGPG6A70s94xS3CgIjD0RJ9wbTGfUyoeeN1XRnmmM9vem2i123Rtdbhv5U5ux
-	 0YUYBTZnD+57mg2zcwHqi7jhopdoeEt/W6tJ52YJBbeg7rqseFjNc1wB0TiUOXz5fpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HpTED/02";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C12606A327;
-	Tue,  1 Dec 2026 16:32:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpTED/02
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796142748;
-	b=V0eNzeYP0l0iUckene36ZO4mijz+Uldxou/nZoPfEFfX2057qZVL4ZMt2BAHMixuB1rU
-	 HbKexArMbccIMOn40NjmtqFUQbXJ83KwP18QE4nNhqKe30x8ji5Gru8P6EbqX7RUjjkF1
-	 Z10D8ouxnSTWrpAwi2YNq1gLJsGyFBjglmmEwMPlpfJHyeDD2JIE8ovkKc9xhA1U66RA9
-	 ffn1Tp2R+Up932iZByJ+yDkg2Vvuo+oN/a+wZ2f77faf9x+uIcnxdmKgjCWQDjtvBusux
-	 IeNfhM4exb8A0lv7NHVNUWo19x5yWoblsg9gnYz659+i7I408ChhwrI1gy2VxI75qjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796142748;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
-	b=hPso1pFuQyZEfuO0sC7+Cf7Xr+QT8h+aBllPbg8W7qwsf2lkbnneyMVj9+O93bnNKkng
-	 OKdTarSnCW/EcYmsn1KI58eWB3+duf2KKrep7I40Shu+RD8dpmY50vQM0S5el3jpp7l0q
-	 LTnFhUNGD92UCmC2EUH+lZMu5Jyoh3Nre7NUN8lFDvWfvpBBDf8ft9z0fJDELGGSapba0
-	 ntRzh4aCKr9p3kNhpNa6UY1e8gpDfOhwyRnOiyney/0ooEkOYpdhG7f6antotbwY1T+TZ
-	 ut9OGoScMrQRqQQYTLhpDdvMitFjnIMweqeYLOh4ClTbfQDK7K2u6YAhTWmM/R/Iyow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796142766;
+	b=zbeXsLaoZ8r85C0EyO5Obv6b9s4s1sbBG/TkJsJlgDxzxwd7UNIN88UosoiKoQOEQm1N
+	 UyU9+GvOfEZA4xyFD3L/m0n7k+zi/zthhIgT4LPvzLWLIGlstxIO6mViXuMWTzj5hS0yQ
+	 QlpEKPRssPTetvhE4MHnQqoGYJmTVHku93bBY1IPJ6ORZ+QreKSxQPKseSW0UTwJ69Lpd
+	 J2bY6ANsqeW0O8rBUMawjuDqOSJwDtjcfCqhz2mfbs0N71Peq5vqOD8MoHwQQ84W+u1FS
+	 g6kfRFxW04+9cmPoAOCJ9C1hfsxl0fgdnh5M5jBNt96DJn7/jMWLHD3q0jyhwkbPG6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142766;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=SZ9zv6Hi+EJrPZUWkjP5ivW213pdL1EVrCk2E/RTjI8=;
+	b=nf5o9QNWpDBgPD2wzpvbHuYXggy/VJZcHcmqRIK3i0X+LKRC49WviQ/sADXPIhllWjQ+
+	 25icXQfdZ0uR3NzBYJgm5olDs1USXOcrfTBbCP1PMxSbS8rMLU5X1AITTU7rzElyUT8YH
+	 IJr0sRmTdsWpZlmfDYQqKaAPBRmdmjxUI86+CAJm3vdvHiL0dWJ1ElBJ4YqPzFPVCL6Mt
+	 GuuZpU0ZG7qGo0eZKvjHfkGumSEZaFk05IQhDHjf84HoQAlC5ScbmslPkb9ZVbXKahqG+
+	 LnFXFS8pyc5hf1beY3Q5qZ0q+xSIyS4GMIeYBr0evLXvnppMtgC5rD63+eqLA1fVGJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtHTbdQq;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C2511F00897;
-	Tue,  1 Dec 2026 16:32:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142748;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HpTED/02vlROVTgvSgyhNiuSLgvfBWHY++sVUcBWU4n3leUrAWczCkqGYWBg96K90
-	 GPZPO1fGKvz/Ug32ttqiyKia414ZfYUt8DRKAFSkTLHpzqI7RD2jgJDD9IaOGP0pQt
-	 koakZfrnjjMIgvGRhSXQUv7xwpb/hG27Km5/AmqQYuXgf5dgadg94pUG540R+NiFRr
-	 6oas1wSVEnNkrB8m573703TwzMkrQjJbgWJ+QhMu2/v3MvTq12/gUwmRd4Mdyu3Kf5
-	 /eXmfPuMWPphFtXVje88VY4g/i89sUwECGnlKtobEwc5vt+ieBgeWqYNfLby+CObCg
-	 2XGRZurxwT61g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 213E34EEB0;
-	Tue,  1 Dec 2026 16:32:27 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 19:32:26 +0300
-Subject: [PATCH v6 1/2] dt-bindings: interrupt-controller: Add Cortina
- Systems CS7542 peripheral interrupt controller
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB7B606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB7B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtHTbdQq
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5430f70c827so139696561cf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:32:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796142765; x=1796747565; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SZ9zv6Hi+EJrPZUWkjP5ivW213pdL1EVrCk2E/RTjI8=;
+        b=DtHTbdQqCDKXpX6vRiiS67IJtaI/cZGkw2uYuEUp+8/W8FkU3FbgWwlpSSDMzhvcRZ
+         OqwdxkJPJtx88SDjknaUHQtyAJUFdWC7zejEwfm1n4PKG5KR6PNZP2mVFMP7NceQetOL
+         qi++4UushTDZEYhcsxv32xTsTOyimA/bIChAcD2iBgkBtFodzDmK97eb0SZsKPDT4OSA
+         YY5KmrGhCIjlN/L4JzVVQeXn2hDe97+28ud/LnWFX4aVX5I6R8uDdj8A2gpVjMDyr0s8
+         2mlwbj58kamCMjEjg1OD40ZpZuxMN3kkt3aKLy5EJ/tuQOc1+9u1Nou34gvo+QgB1k9n
+         5PUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796142765; x=1796747565;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SZ9zv6Hi+EJrPZUWkjP5ivW213pdL1EVrCk2E/RTjI8=;
+        b=1RUFk6YSxkZrjDovgWB3Ywe+Jdxoz+MK5UrRDblwu8yyv4DBAijO9Y6utzUvlaIBZ9
+         iVz3cdcIXFUhUzpJeq/zGJGt+PY+echdxdYcV+TfJCpv+0NpOJFHB8YKxJTEIzNq+z90
+         6uEw9sEJwpC0Ay98wH9Q8TzOP+i5nxrcwuzHEkPIA0Z3NCwGA8aZdcsLckxDSL8x6BX+
+         pS9SX4FdV4G+rh7lCrJgR5uWK46NBLIGIGf3ETmTsirH4DfQh5LpHjqJupt2r+DU2j6I
+         /u/TeX/z8HPDuloeH5ZiXhfn2iwewNNIcLcWvtJ9Mb57mWITP18Uz5V2NP8DVwCtQdG0
+         0mqA==
+X-Forwarded-Encrypted: i=1; AL+hErHuZaympSAecim6ZPfh6N7cE3LHeE4+0WOhfzMIkhPJu0jGtTAwR/LnG8wccEKr+cyJusyVP3wGISejwa8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8zoKy9JP9iWOyB1zWV98KBF9SK7yeESDXakvv/s1lRAHTOgWFF
+	1adLnyPyJRFxhtAHAhqSjTCgHDvDHedywnXaRFr4xmQUQCPyfuS1eiSd
+X-Gm-Gg: AZFdTZfrswarGaD67MmKzoNivxrAXOHGXHI4ghE7UE4hLHmiumbXrQmlVRXELZ0OYRL
+	wVDwAudaQfFp/kEMzBQ5DD8b5TNSe8qItAXbcOP3B3NZp9CCjRBmaG6WtQ4Du2408DwOTiizIai
+	mIHmX+AjAiawqFkPcoxlSA2JigEI42YnGVmBsRVr80MlYctPR5Cfzsz7BJ6rAHpRl/PYYLFt8er
+	dgmV18FXpXtRwri3KmCgZeuH/GVdipyUZJqQvRHEYQQC5VFF74wALsWsXvJNRBf0sAbwjjiAwYB
+	pwBEF03Rtf2TrOn9nu37QJb6Fobi3nS8R2VVEjS3GmytLTXz/SHLEVs9mWe/UpwoFlLp00HX3pc
+	7wdSOD2vY3HYta2ddWmtT+VzwFPH8TZyElpt4l9hCi19GA9XqmzFXkZy2cOHzuWeKn/Cm+561QU
+	2sl6+XFB9x7Bl3/TbbtDVomLdVsVyAXFdRrrt+u9JAJBw8QfNTXKFGsMupMcZAqysVxYGHv4p4/
+	lc63GIBaRckmpxBhb81K6t5dyb5glPEwUT1hNJPJTtFxbrfrS3JzJpnIGVv9eTHVNYryboGOgld
+	+RmLbUQrTmtUaNg2o8E+BkMYtF4pdmTAinSQV7IjLp46VZ4J4I03KV/3PyG2qGi/K0/5rSu3Ai1
+	Eo/7NYw==
+X-Received: by 2002:a05:622a:5984:b0:555:e775:5d84 with SMTP id d75a77b69052e-55d76a3c660mr735627911cf.44.1796142765111;
+        Tue, 01 Dec 2026 08:32:45 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7882ea2dsm313920881cf.15.2026.12.01.08.32.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:32:44 -0800 (PST)
+Date: Tue, 01 Dec 2026 19:32:42 +0300
+Message-ID: <d702930d5b486dd1b8a7ec4de135e62b.ndokutovich@gmail.com>
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Xu Xin <xu.xin@linux.dev>,
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/3] selftests/mm: skip tests when FOLL_FORCE writes are denied
+In-Reply-To: <8484220d-2c65-4143-a798-e5d293ad1e7a@kernel.org>
+References: <20261201162600.42818-1-ndokutovich@gmail.com>
+ <8484220d-2c65-4143-a798-e5d293ad1e7a@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,106 +102,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-cs75xx-intc-v6-1-bcd0a80afd62@gmail.com>
-References: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
-In-Reply-To: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142745; l=2391;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=jD8hrhg8hRRxc3PKTmHsPeFKxEokD4uGAIkAKwH8FAU=;
- b=ovSyoiFpA1eKxWveJJMmQ4fLAe8vvRsx8+oj79jjej26DGUCr3nmGHnNckKYunjlMcL81yC2G
- H7u/IovrhOVCVAB1QZuEvRzF65NXwaXqDLMHGgQ/wpXbYQ+kQTgadnu
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Sorry about that - v4 went out before your comments on v3 reached me, and
+the result is exactly the mess you describe; please ignore v4.
 
-The low speed peripherals of the Cortina Systems CS75xx SoCs share one
-GIC interrupt. A small controller in the peripheral register block
-reports which of its 15 sources are asserted and allows masking them.
+On v3 you asked under which circumstances the inconclusive branch is taken:
+only if mmap(), open() or lseek() fail, or if write() returns anything other
+than 1 or -EIO, which cannot happen on a freshly mapped anonymous page.
+I'll drop that branch and reduce the comment and the commit message to the
+minimum.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- .../interrupt-controller/cortina,cs7542-intc.yaml  | 57 ++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
-new file mode 100644
-index 0000000000..2963acaf7d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
-@@ -0,0 +1,57 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interrupt-controller/cortina,cs7542-intc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 peripheral interrupt controller
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  The low speed peripherals of the Cortina Systems CS75xx (Goldengate G2)
-+  SoCs (two software interrupts, two timers, the AXI bridge, SPI, the five
-+  GPIO banks, I2C, MDIO, SSP and the random number generator) share one GIC
-+  interrupt. This controller has a status register showing the level of the
-+  15 sources and an enable register to mask them. The sources are cleared in
-+  the peripherals themselves.
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-intc
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  interrupt-controller: true
-+
-+  "#interrupt-cells":
-+    const: 1
-+    description:
-+      The number of the source, 0 to 14. All sources are active high level
-+      interrupts.
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-controller
-+  - "#interrupt-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    interrupt-controller@f0070004 {
-+        compatible = "cortina,cs7542-intc";
-+        reg = <0xf0070004 0x8>;
-+        interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-controller;
-+        #interrupt-cells = <1>;
-+    };
-
--- 
-2.53.0
-
-
+I'll send a single v5 with "FOLL_FORCE write not available" and wait for
+review before touching the series again.
