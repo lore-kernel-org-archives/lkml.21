@@ -1,72 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119690;
-	b=WPuFReIt5kH7oGmGAFQCfxk6ZMBlhlimefleK7oEzCMw4/U660UlwGD0r1I5wkaBT3Vc
-	 lKHycRi7SZk7tFzm4RB5mkgvtsdo4mpapw8F15vWhZ10Q+ZW2cv+XXAg81Nw2ejwkrYn3
-	 G4Xp3frWlPyB7b6rijtEu8om8yi2CtUPm5w3FJ5mh7TO529/hrqd60XcvMdbo5h8SqUuo
-	 T0MtQIMAGWCXmqtEFmK4mYLgK/J+yHy/8s91pe1VGTIH1bkPKG489mVAk3aMySWl6LmGu
-	 reM882J2p//air7v6M7jVcyhP5Gml9CYSBB5YY8DiArROfWNHbhEGCPQkdtvOtK2UyQ==
+	t=1796119684;
+	b=z5EUtiWe6aounBvW4c6wM0o3M0Xu2UBmhtc/iBEqtK27nIEjUNRzRhd19CINWnpWzPCq
+	 nkzrr4HqLTYn+yjOnbEdBtNLlk8Rlg/9Pi9XsSIBfqDAWeJJynAny0shBiqd9I08mFoFZ
+	 6BSt68vxqeSOHPieAdFS31g8oU+xkSTL+Ccci8Tv09JZ7PKDmD16OIz8WUH3VBYYqg4vw
+	 jZxdKdpnQmcXAUj6uCp2Iy68kocpkQacIbLS4TZkXicBOSfmO38JzYjIo9qYUE3Vjnowe
+	 sBRRV9rE4H0yI5obCOvZQg5OUt1hm35xIUldxw121Wml93mVkB8OJs7+7JLMwnS8XXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119690;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
-	b=oGpMJtHm4Od77UZ5jl9Hi2LVcb0CJ6OOLtatJtS+bTq04ur7Ew/+iP7I2StcXy/9Qoxg
-	 ZKoMRnNUhscGj94W4Thbv3QaRI7FrC91LXgJzd/zhr3RFRZH1eBnlNOv62KJyyh6Z/WVq
-	 CwOik9gmeT6HdD+dbkDwOudpPRw+peoKkR6A0rGoEP0mARwVZ/gqqvjE72IWh2bfkoK5m
-	 kA0PTCrMg1JtiCvG7SQWmZLZzYBNMnB8HYovS/MIhvh42ocs3HjAAj+T8MckH2FOgFdTB
-	 UE6zUeHyI+R2XA+HJc/tKOSZ0SdfErVPeUkCgjdMhVjCjFsKSNpzE6tVNJ3X0ah0/vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119684;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dXBYxupmoM4LAzynHVbaItMfTx3JjoSsZCKKpqu7Ad8=;
+	b=fK01OEIUgtiFTN6BYsNyD5Hw8GRxfLaMOt1bcqrJviapa+GxLt/Y5TYeNBa3PFOZja2p
+	 hGSywqSQppbqUlffVhpOk4UApHPDG6ltupu2IU5TxEF6orW6luSke0YkFxH9LF6gY9n1E
+	 2poc5JRo6dzVHsiiKe4Omuo5c6OKHHPum8QsJBSiK+m1n6uxPp7Cuoa2XUttJX3T/iCKX
+	 WOBkRXFGogytFhc1E62CNIvkwCfrst4iwWspBTrwXflHEkEm/wiTEiQ8o4MOHanMiYk0j
+	 lSMGqV0QH8bugSH2m3g1I2zxTfH2mlLzvkPOk0qclNAuDnpw9Hyg2r2v3gE62o6zdEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="a/B9YU52";
-	arc=none smtp.remote-ip=209.85.128.70
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX+4NSLK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB63606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEB63606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD374606A31A;
+	Tue,  1 Dec 2026 10:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a/B9YU52
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso89409645e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:08:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796119688; x=1796724488; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
-        b=a/B9YU52NuugxHXcz9s+Yd0ZghHe/FiSPrQTXXRh63Nf/e1jaM+gEjcoiwCWJD8cHu
-         6/m8KMkd+wkITeKIK2YbxWTDY1VbVzCwUhIzCYnDXK96b53sDXwYJws8W0FtYKoQr+bV
-         aNE3jE46ucpdJemfCGWtW+97ESrAjla9eQxgF/Xp9z4nrVkQfSt/5xu36PII9oQuktb0
-         16/QR0U70Xd7DP/Hns4/SKmpmsEFVOBWzI9Z7OxE8Al1zPhSWWkZT4uRjYr5oolSzitv
-         aG8np35Fcd6b1/LDgZfT9NJmUU9i131BRq522zXAXSzaatobbfNDr00sYCTJ8PcRBoYg
-         pREA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119688; x=1796724488;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
-        b=eMxW8oFvBiWKySbghpRAIHGi+xqEuDzGh6zAY11bcZgE/wJeNhyps3XU27RH30Nitd
-         /I056ePMpiIEHmvyiskEm6ivZy9VsICjpPAGZCh2gvx4gqMVQlB+erWoZdM1blCjvh4p
-         YNBKuKIULF0/c+ZXH2GoWwt+APa2VdqCTP5HUNmlTCJm8YT0ES4eDkH4lWwgXU1TwOUS
-         wkipCFpM5RoVV465QKneUNtKh2I1DGTvLBXuzDUo4FFQ/s4w2h+vROmOQ1Kki5k+rZqh
-         Zc+/gFVleXqcRyYMIDG6qvvJQRcEI0t23y6ZQ64rhnXNbyuBAWvvFriEgsDoVx26ZDhu
-         OTDA==
-X-Forwarded-Encrypted: i=1; AL+hErH68P/ab5dMVBST39DfNE0Kh+f9Jt6BXlzqZKqV9BNIpVPH4kmZONPP+BQbJrvfLHVrwk5ZDrWp7v3sG04=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8ndOzgeU0BPtjLp9slQD6UncWRPDXp+4jk7NvkJsg05XSkETm
-	9m3kvutng3Nw9vT27v0zwBAFkldZiVe0hByR08aD6o1SfSKeHx7DLBwC9XtqXltfEC0QAT2jkpZ
-	V2wKuX39XahGAWQ==
-X-Received: from wmlc12.prod.google.com ([2002:a7b:c84c:0:b0:4bb:b1a5:d091])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr762975405e9.31.1796119688208;
- Tue, 01 Dec 2026 02:08:08 -0800 (PST)
-Date: Tue,  1 Dec 2026 10:08:07 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX+4NSLK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4131F00A02;
+	Tue,  1 Dec 2026 10:07:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119684;
+	bh=dXBYxupmoM4LAzynHVbaItMfTx3JjoSsZCKKpqu7Ad8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RX+4NSLKhy98ANbCUxMLsbdpBmS1pbDtOPG5/t/uRiEh86Zn/yeLRDbncUFXfJY1A
+	 Nfje9x1XoETv/7SnUdJ+cAf77zzVNVoVjj+kJiGHnlSDzW+Cpp+7lsRM6lwJnBk+qL
+	 plLg3Ilyo3U8n9fJNgwtGG6eJ/3WgKUz9qDd9zT1ZASx/U7EqMrK4+pT90yrjKF2oU
+	 8k3DhNgFaNIRHu93Xcpe3M7TpfP/5Md/GLGrpDk8E1yN+4FKVXZyDzDFU9nRzJxF+c
+	 k2dwitON4b7X89DincsY2LlJE3yrCj+pvS+YvGcQexFoqDL0q2tcT3msjrUZQCWGqH
+	 CXa0OzdpzKl1Q==
+Date: Tue, 1 Dec 2026 12:07:53 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pankaj Gupta <pankaj.gupta@amd.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
+	linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>
+Subject: Re: [PATCH] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+Message-ID: <aw6cebqic5fw57Uv@kernel.org>
+References: <20261125120301.223907-1-pankaj.gupta@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,147 +69,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201100626.3602852-1-jpiecuch@google.com>
-Subject: [PATCH 6.18.y] sched_ext: Enable tick for finite slices on nohz_full
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Andrea Righi <arighi@nvidia.com>, Tejun Heo <tj@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuba Piecuch <jpiecuch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125120301.223907-1-pankaj.gupta@amd.com>
 
-From: Andrea Righi <arighi@nvidia.com>
+On Wed, Nov 25, 2026 at 06:03:01AM -0600, Pankaj Gupta wrote:
+> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
+> memory bitmap before the command line is parsed. memmap= and mem= edit
+> the E820 table only afterwards, so the two no longer match.
+> 
+> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
+> touch a memmap= hole, which is not mapped, and crashes the guest early
+> in boot. TDX accepts by physical address and does not fault.
+> 
+> Making the bitmap follow these options is not feasible in current design,
+> as a unit cannot be half accepted. These options are debugging tools,
+> so document that they are not supported in confidential guests that use
+> unaccepted memory.
+> 
+> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+> ---
+>  Documentation/admin-guide/kernel-parameters.txt | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae98..d0e9a2c7dddb 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -3930,6 +3930,12 @@ Kernel parameters
+>  			in above case 3, memory may need be hot added after boot
+>  			if system memory of hypervisor is not sufficient.
+>  
+> +			[X86] Not supported in confidential guests (SEV-SNP,
+> +			TDX) that use unaccepted memory. The unaccepted memory
 
-[ Upstream commit 4ec10f38ff901dc10503d57cbdcf941248419ac1 ]
+Pardon my ignorance, are there confidential guests that don't use
+unaccepted memory?
 
-set_next_task_scx() updates the tick dependency before __schedule()
-updates rq->curr. When switching from a non-EXT task, such as idle, to
-an EXT task with a finite slice, sched_update_tick_dependency() checks
-the outgoing task and can allow the tick to remain stopped.
+> +			bitmap is built before the command line is parsed and
+> +			does not follow mem=, so memory that is no longer in
+> +			the memory map may still be accepted.
 
-The dependency can also be lost without a slice-type transition. After a
-finite-slice task leaves the CPU idle, the enqueue path can clear the
-dependency against the idle rq->curr. SCX_RQ_CAN_STOP_TICK still records
-a finite slice, so another finite task skips the transition block and
-can run without the ticks needed to expire its slice.
+Do we need the details about the unaccepted bitmap in the user facing docs?
 
-The reverse mismatch can also happen when the last finite-slice EXT task
-is dequeued: sub_nr_running() updates the dependency before rq->curr
-changes, so the outgoing task state can keep the dependency set after
-the CPU goes idle.
+> +
+>  	mem=nn[KMG]@ss[KMG]
+>  			[ARM,MIPS,EARLY] - override the memory layout
+>  			reported by firmware.
+> @@ -3971,6 +3977,12 @@ Kernel parameters
+>  			Example:
+>  				memmap=100M@2G,100M#3G,1G!1024G
+>  
+> +			[X86] Not supported in confidential guests (SEV-SNP,
+> +			TDX) that use unaccepted memory. The unaccepted memory
+> +			bitmap is built before the command line is parsed and
+> +			does not follow memmap=. A memory hole can crash an
+> +			SEV-SNP guest early in boot.
+> +
+>  	memmap=nn[KMG]#ss[KMG]
+>  			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
+>  			Region of memory to be marked is from ss to ss+nn.
+> -- 
+> 2.34.1
+> 
+> 
 
-Fix this by unconditionally enabling the scheduler tick whenever a
-finite-slice EXT task is selected on a nohz_full CPU. Moreover, when the
-last runnable EXT task leaves, ignore the outgoing EXT slice state so
-the generic scheduler can correctly re-evaluate and clear the tick
-dependency.
-
-Fixes: 22a920209ab6 ("sched_ext: Implement tickless support")
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ jpiecuch: Adapted path to kernel/sched/ext.c and moved scx_rq_bypassing()
-  below the !rq->scx.nr_running check in scx_can_stop_tick(). ]
-
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-Tested on v6.18.65 (CONFIG_NO_HZ_FULL=y, CONFIG_SCHED_CORE=y,
-CONFIG_PROVE_LOCKING=y, booted with nohz_full=1-3):
-- Custom BPF reproducer exercising SCX_SLICE_INF -> idle -> finite and
-  finite -> idle -> finite slice transitions on a nohz_full CPU: fails 5/5
-  without the backport, passes 10/10 with it.
-- tools/testing/selftests/sched_ext/runner: 23/23 pass (after locally
-  working around the unrelated select_cpu_vtime.bpf.c build break on
-  v6.18.65), with no kernel warnings or lockdep splats.
-
-This backport was prepared with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
-
- kernel/sched/ext.c | 53 +++++++++++++++++++++++++++++++++-------------
- 1 file changed, 38 insertions(+), 15 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index af5828f09304..9fb229882f8d 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -2308,24 +2308,38 @@ static void set_next_task_scx(struct rq *rq, struct task_struct *p, bool first)
- 
- 	/*
- 	 * @p is getting newly scheduled or got kicked after someone updated its
--	 * slice. Refresh whether tick can be stopped. See scx_can_stop_tick().
-+	 * slice. Update SCX_RQ_CAN_STOP_TICK to reflect whether the tick can be
-+	 * stopped. See scx_can_stop_tick().
-+	 *
-+	 * Moreover, refresh the load_avgs just when transitioning in and out of
-+	 * nohz. In the future, we might want to add a mechanism to update
-+	 * load_avgs periodically on tick-stopped CPUs.
- 	 */
--	if ((p->scx.slice == SCX_SLICE_INF) !=
--	    (bool)(rq->scx.flags & SCX_RQ_CAN_STOP_TICK)) {
--		if (p->scx.slice == SCX_SLICE_INF)
-+	if (p->scx.slice == SCX_SLICE_INF) {
-+		if (!(rq->scx.flags & SCX_RQ_CAN_STOP_TICK)) {
-+			/*
-+			 * Bypass mode always assigns finite slices, so @p
-+			 * can't have an infinite slice while bypassing.
-+			 * Therefore, sched_update_tick_dependency() can safely
-+			 * evaluate the outgoing task.
-+			 */
- 			rq->scx.flags |= SCX_RQ_CAN_STOP_TICK;
--		else
--			rq->scx.flags &= ~SCX_RQ_CAN_STOP_TICK;
-+			sched_update_tick_dependency(rq);
- 
--		sched_update_tick_dependency(rq);
-+			update_other_load_avgs(rq);
-+		}
-+	} else {
-+		if (rq->scx.flags & SCX_RQ_CAN_STOP_TICK) {
-+			rq->scx.flags &= ~SCX_RQ_CAN_STOP_TICK;
-+			update_other_load_avgs(rq);
-+		}
- 
- 		/*
--		 * For now, let's refresh the load_avgs just when transitioning
--		 * in and out of nohz. In the future, we might want to add a
--		 * mechanism which calls the following periodically on
--		 * tick-stopped CPUs.
-+		 * @rq still references the outgoing scheduling context. A finite
-+		 * slice is sufficient by itself to require the tick.
- 		 */
--		update_other_load_avgs(rq);
-+		if (tick_nohz_full_cpu(cpu_of(rq)))
-+			tick_nohz_dep_set_cpu(cpu_of(rq), TICK_DEP_BIT_SCHED);
- 	}
- }
- 
-@@ -3170,12 +3184,21 @@ bool scx_can_stop_tick(struct rq *rq)
- {
- 	struct task_struct *p = rq->curr;
- 
--	if (scx_rq_bypassing(rq))
--		return false;
--
- 	if (p->sched_class != &ext_sched_class)
- 		return true;
- 
-+	/*
-+	 * @rq->curr may still reference an outgoing EXT task after it has been
-+	 * dequeued. If no EXT tasks are accounted on @rq, ignore its stale
-+	 * slice state. If another task is dispatched from a DSQ,
-+	 * set_next_task_scx() will update the dependency for the incoming task.
-+	 */
-+	if (!rq->scx.nr_running)
-+		return true;
-+
-+	if (scx_rq_bypassing(rq))
-+		return false;
-+
- 	/*
- 	 * @rq can dispatch from different DSQs, so we can't tell whether it
- 	 * needs the tick or not by looking at nr_running. Allow stopping ticks
 -- 
-2.56.1.839.g22a8290db9-goog
-
+Sincerely yours,
+Mike.
