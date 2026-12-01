@@ -1,88 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133014;
-	b=vFXVLy+JFop5lwrbBcGJeZPOYM40XhlPKuu8V7Vnq6L3js/yFwqDv8h+Y3dfu2dHMSUt
-	 loCG0/GE5nlZADvPSFRoyluQ6bH8mHtK8Jws32zqQ4MKL/wVX+vTGyfwa/U0IWoWxJPax
-	 TFJcFM+fsNn/xMqitDKPlrU11AkGj89SjVJoIL45pRF8srI1K+FeGGn4Khi5T1e2rgasL
-	 JVb3T2NnQ+v5FUybEUqHZNUd8yZ3mKhRnHhz9YVhNo6zLtDj2yr/Uy8SMcCuszV4B13c/
-	 x+rptMhnGa839RNXxMDql6DanEGuZjhnp8la06HuUL3QDzGsGl00dMvVCcFbJTmrUsg==
+	t=1796133100;
+	b=1hFpgut1OcIxhczAPVXIZvjqVic4qgYqtJ/ZN83YE7rvLjTmTKDXEtlFDuR3mEsVXp46
+	 FJqLOPtzgloJCHK3EraduVWuFHpCteCaHWXnnjr9vlmjUqFvNxcU01ch9rhQP8JZE3TFY
+	 AjHalkOQM0aMSrM4I+0Nr0INBfpwL3/0U158F9fr284C8aGRhUwhxck7wKayKdbQHUzT4
+	 yIrJd53Q47TZpd9PfzsPL3JhWKZqzzUwJPJt2qODW44AbDeC68wDwCu9qhRBeyRc3yfpB
+	 NQI/1I/FQoGRCyrYlwN/80Ejw1WkwTPPdafWUCchnYHfGEv3zbJ2tMZatfwaS+SgiNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133100;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=OYKrYmmWh/u7fNY32kPDWqe9RVRTzSeVsi06FJ4AiuQ=;
-	b=G9jhJKokIrshs8bCX8w4ICp6tFgH52K4wvD4BI9MYJoRfda+f6RRAXjfg/fr+8mYQsL2
-	 LggDIXs69deW9FJqLUYYDdTorSxX1QwBA9PTlf63zpoTXcAeNcWFWkcRKx58pdrS0jDtC
-	 wszbvcXWJ037cQ90mpTKs7en5nOQiJtKmOgjlxAo1vjD5qOr8ziNLH3XSBnocxCeMj9gu
-	 5oWzGnrJGUw1ePwoGxSTs0Tq92mBXVtA/o2M7Qg4L2IgDLI6jryOOj89oEeLXJlBFpczs
-	 qj+U+JSjaiTuSPGgw0MKSVk0kLFuuQZMX3zuqwf0WLXZtWO/W+f4dmryDCM99byS7Kw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
+	b=iLbDbTrbjnCQ4g3k2vZJ2i7gxrmLlrZwiBeE3M+j458Zv/q6N4RyAj4uskGT8YUd5n96
+	 tKhFylTg3lxUsKAGhaFXRl8six2HavHBqFRe06zxUAM6ZDLVxHe3oO1lDFDjsG6HZ5lX1
+	 kJkRTjSxvY8azzPJ0ml3e6Z/AcxaLaR4HW3Pqc8uoLfvVMPgLMFsankJo9K9RcZSNSO+8
+	 7NGFy7cMHb1Z4nhm0LUPflDd2H/ClSr9iNgmdSmYaDOpv3/toHGTYUhFW8pKY9W8H4eII
+	 0crjy7xAtagrTDXIV23YS5xhLCzVMkUb+jCOmMNN8EsaHZKRWFa8wVfM+JnVarcZeMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZRtaoFs;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=eMNjtpZP;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9599606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:50:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9599606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146B5606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 146B5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZRtaoFs
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso118734405e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:50:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=eMNjtpZP
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921367ef6b3so85418636d6.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:51:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796133012; x=1796737812; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OYKrYmmWh/u7fNY32kPDWqe9RVRTzSeVsi06FJ4AiuQ=;
-        b=iZRtaoFsEyg9K+08ob/xm2zwN1iusIGwkY1bNR6RRNi6U7FuFgY6bgmVV+nTiNy6VK
-         kwKXzVM0FYzXZlFIEqaN+AgYQfcXFQ7plKwYoUO1szpkK3h2LDc16o0FtS0SzSYUgulR
-         l3u3PkdvBUXPviVXt9wMxtDwKjlmKlQUjMAoziuENi/19uqaIk8d4bVFS2FhbLrHwOr6
-         rEZP3fhgjFcGHRYbxKdoTIev/IN2xY+nDYAjm213Crekd50wIXC7dKbORaZQGWrTxYtK
-         oQ7YU0D7r2268WpumS9STis5hp38gk3LPLljCEob1G07f/ls+Captgh3BH3psrlbCfsJ
-         0Mhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133012; x=1796737812;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gourry.net; s=google; t=1796133098; x=1796737898; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=OYKrYmmWh/u7fNY32kPDWqe9RVRTzSeVsi06FJ4AiuQ=;
-        b=hS3wvuA5N/u1hIUfwGV+Yp4/0nquxypeB4J02NkQzRY9+YRRigxfOF+JgdziNadCV+
-         dCrX+98CrcOo3XjgI3bwj2SwC2wWHte+E5RJpFn4f+dkILsvrwWYKoFn8/FuMriAnhOR
-         5fkTKOoEc0L+5hiIJnweGHHkVY3TzimpZBudK9Q1uWQPTljVtuzU4ksAPiJSltheLvSZ
-         KFTl14rFyZxwFfQ5yag6icjUdr9i4iwqE6IMcZYNezn8Slp9pJkNpCbN+iTH87vttQlB
-         z1uoMgRO88pTUpmOad17bQTuCBFsU+NvSmvZ14PtM2TyRecfm7Lu1jWNBmJ1oqZXz65r
-         qXOg==
-X-Gm-Message-State: APuU4Z90KtQZBe96ROrDO0o9+iCuwUqm+46umPio+JPAYnlfxLPCvr+H
-	zRiALN/ebOJUnoWUaJ/GjAepbYxYAnAPmwdtr2aJmhQm4SJxR6pCG3dH
-X-Gm-Gg: AZFdTZenaWT8n1HZtrToIcTqQ5jflMXJlsTrv1EiteHJ7ZjIcW371YExtomDSEviPtj
-	mUXKISLb7/Py6/ap14sxEKMluO8jEvU/oF89plcLDU1YaEPIQQ50bNKlMuQ1K1hE0SVx9uZacUE
-	pP4RMFJFgWahTV4XqRLo8swOjgbwapjzCZifeZVcByD1sk7cNm5HsdB1EoiSDdfawdMlMBpdZm0
-	xsW4PQt98+8PY7LhjRi3cUcHUO2vic7gYJhd+PDksBooBBvefuCnxXveOKJS9VEGjxhXmuk0Ml5
-	qu3vIsT8kPSdGE6JlhRrgVXxhKUEdl/fs5FdYH5nTiacTZxzFDlpGjCazFXF7IZDNYTHf5f23TU
-	d5PG8Nw0pc8FxEEOVHHIcBfkfLqh/lmse4OZ/e3+45bPl+NrtVkTsxuRyGJ5inbe04AhVopiCU0
-	XoCoXc+6aLrFb8JgYStU3hvETVQIyQBtCW2EaIBJVlZ05WzFBBx3pkQiSdiI7JtnhBXTdrPktXP
-	4zH9/TQhKZKAt47fK/2OZV3YEZ7Lep4E7tbP8Jz3D4VjBD62t3OwFHT88Gq1H0PR2RIbYXIPNA6
-	xvgYK3DG1ru93jt5kGSS+iv7N+hKwn8nkeSKDpt2SVQ0PlcmyLqPB5SUHS+oBvZU52B/jLGQqHx
-	lkGnhbMTubbz5G9a7ddHvGvuxglM7EnfN++sf+w==
-X-Received: by 2002:a05:600c:530f:b0:4ba:6d8:dfad with SMTP id 5b1f17b1804b1-4bb88811eecmr698148725e9.14.1796133012120;
-        Tue, 01 Dec 2026 05:50:12 -0800 (PST)
-Received: from zeus.unificl3slsbnxe8mz.com (212.71.14.70.adsl.dyn.edpnet.net. [212.71.14.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm861351085e9.2.2026.12.01.05.50.11
+        bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
+        b=eMNjtpZP1/Fehgb7ucHv0jHXJkqI0tx/cKzluKe0cc5pmuV8jaHeaGfAgcMx62nkkE
+         bP1cP9J3KEp0Vp8NZe0yV6NamQkOyB7De4UT65LobUjmsIiAEj7SQyBtn3QlgBCLadct
+         eUXy1Qlugedpc2KcSwzvlcaSgzh+cxFnZRSqibnoZ61VhZueaQfuX3X8qrGPmxlL0qDr
+         WTqEHwMSbbWD2+pMVNqKrOB8vURTWORQk0OGFV4sATz9R91lRIlKZp8Eu8IxHCft9YBF
+         JYsTwvze876HfLt8RqJnP9p2IzWllzHAePVt1a5eKj2ANDU3r07XtiGUQrIlXpKvDW1K
+         T/3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796133098; x=1796737898;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7ZSyjDXDYJlS+fU1bTLDgIBEXsmNmL+Ptqq8M1+ebN4=;
+        b=ZZU7CTuW9gq7zcKOj6zq6FQq1JV0v13e2kI0hOU2SWBW1HDqY+LenUGxGvuBqk4ePd
+         nW//lJJNMMpHe2izZV0KFgKJTKBTgcM0LueoVDAdhu/oFY5rWhXkhJ+COv2vrywGogTP
+         u/0EphSjbHrGmLsmgCtvsLIoiJrmjzCG/mzHMDnNMLxmtvGFfPxIe4Vk7WlKdI7tMth3
+         aAEqLLprwgzIGi96+nCgz03nAkcd+K0FoBljuouOPKj7XbqJZT7YsylbaTwk8Mv/3k10
+         o3vFzEiQ+6BP8kJ3t8QzQ0OR0G4Upb5XwUNixPTcrhnildoTVE23+aFbdrwKX4sCJWBi
+         Qz0w==
+X-Forwarded-Encrypted: i=1; AL+hErF9tHXRzC4myYshpi5aoG1dBAk02GUYmC0HGFrD5GC9IbJ1PdWK9Bzau/ncJaVDZC9gLD87l6dXaeRlzhI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9px8342jt0uiZpoVxBZ87YYt0pkcZ9nNuAmRQ7qUtp0FRl/1Sy
+	BcdcjLDOVEMNBuwzH8HK91izFC7kpy3W46TRgJSeX3XeO/ZOl43AqesQTucAfg6iuck=
+X-Gm-Gg: AZFdTZcTFiIPKcSj6RDeMuBj+1bcMBL47uy5sOVTQo2NiNhYZv9F7LLIktnwvu33Hl4
+	v4rNt4Q/K9ElaVcvNk3GdEaJLn6VUWvnCgOu6ZMYqoAg8brhVamfOrrbQiO3TdY80ygELiiGema
+	K7g0auPYZK6PPzYNHDotoyZ6gs1weJX6FhMrbvvFIa0pTFoDnv+ZLgYCvdm5cIanRmSnFg3EEIq
+	MbX8AV9DQVfG/dP8DQxRLWiLVjESQqb1Y1qyalX5n7H8vzyTmQ+QykR49am4ASsoA7pY57R9a/5
+	1UNP7tlX7nX1dRWIqDnOE+keOO5WQWtxgQu2wM7M7uyC9xWxFIb4AupevtIhnzNHbKefzublOiL
+	/MWQpCkBdxeegiX8YcKtz2qotz9b9o0yKHrpOnMzBJfJZA/64KoAO8kq7izimEssMvFmEeAYE7Y
+	AGEuEimz7a7jfOrc5GEShWGtwhsFjHk/yDq1onUjtJrTi/tgD6xszCWbISDQkog53V2qjMD/T4R
+	fSfvwyzZGWxngNbcGII4NBxJpL2toHoOir9f+pEh8lNa7cJO7Ihj4300DiVc/DLp75alZUr4mvL
+	EJNQhYRCKT4QPv6lZjIYOMVsYhQLoglD50Q4SsgDAKaKwL5lLlbJHx4rYA/iVlwM6RZBK0NnAUa
+	JWBjvkiY=
+X-Received: by 2002:a05:6214:33c5:b0:921:65e5:5da8 with SMTP id 6a1803df08f44-92165e568e4mr492490846d6.56.1796133098015;
+        Tue, 01 Dec 2026 05:51:38 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f2186sm329255206d6.29.2026.12.01.05.51.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:50:11 -0800 (PST)
-From: Sander Speetjens <sander.speetjens@gmail.com>
-Subject: [PATCH v6 0/3] hwmon: add Raspberry Pi 5 PMIC driver
-Date: Tue, 01 Dec 2026 14:49:41 +0100
-Message-Id: <20261201-hwmon-da9091-v6-0-3e08054ea066@gmail.com>
+        Tue, 01 Dec 2026 05:51:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,119 +91,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33QS27DIBAG4Ksg1sHmYSB41XtUXfAYO6ixnQJxU
- 0W5e2V7k1pVdjDw/cxwxxlShIxbdMcJ5pjjNOIWqQPC/mTHHkgMuEWYU64YY5qcvodpJMEaahj
- RFsB6FY7QHfEB4UuCLt7WuPePbZ/g6xpzLFsRO5uBlATQolMpl9zWdR9L9QlphHM1pb6+XF2d/
- VCf43i91dvBcqce4Va2KlmWVR8LGmwukJan12A/DUMsLdJBMnDWhM7qIKh11lGnpdQUTKcVlUI
- paKTDS5OnmMuUftYvmNna5f/Tzoww0knZUdsZr6x46wcbz5WfhjVo5s/Y7DAnlATlFW+45tbAH
- otXWBBKmDRSUSGDdnKPm1e4IZTQoEA00gul1B7LJ8zVDssFeyE1ddYw8Wfmx+PxC6I8O9xBAgA
- A
-X-Change-ID: 20261117-hwmon-da9091-7aeeac6d8ef8
-To: Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Stefan Wahren <wahrenst@gmx.net>, Guenter Roeck <linux@roeck-us.net>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org, 
- linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>, 
- Sander Speetjens <sander.speetjens@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3028;
- i=sander.speetjens@gmail.com; h=from:subject:message-id;
- bh=oO708dWNzygNA42uRG4ZcNchhtfASw7+nbyfYSJAhK0=;
- b=owEBbQKS/ZANAwAKAXjNeEUMBchnAcsmYgBrDtCTW5dbCfs4ltJqWuZDWQ5dNt5dSqSMig5iP
- dabSjV8NUmJAjMEAAEKAB0WIQRWUkqLABoRw+7JUQF4zXhFDAXIZwUCaw7QkwAKCRB4zXhFDAXI
- Z+OZD/4i8HhJMye5Kw0U19KOKHZhcikAAg1jadw8K0+8Woz+lZzQukopXMsze5hV5TUZ6ZrXydz
- xWCrf2tyP12rtd5TtLkgtaXsN+CGGBeVvf+POGtQZSKWT1OSLesr68zDnaagAnPWLGoA0OL/vfg
- JCNtV+IEOjAeQ4QraeOv059cq7cDgtJBJLFr0bBuSUXVqNCw078R9SREkLAIQZdg/vD+bfe7ToM
- gXIxM+zsEMnvvAIrvU06U7Ie6V2u4o2C1/a0BN2BjAz8m5WnL9UStM9/GXaNUWBPyx7ksgysBR0
- dZZWbkI6el1/PSQ2bh7839u4sl3Wb6k8guJwI2SnRACFfkPJMOFD+ozbnXA/32cJaVHUVfjef2U
- 1l15rAnnSb7RKkSoijv4GmZcApSSl2dmcvieR0McMpszFdIP4a4eBJzSbl0cEYetgKYrNFnhj/g
- +9ax0PH9mzEi9AosybgMPAJr56lygUoAg9KaBeBbMFBeF4AwGVduiufVTFZFnqG/jECvcAdHwVJ
- 0LeKmkzW/evPkgEFddtMbu+RAnm/uf3iexj753JKCGAoMnj7HquvPl3feJhCTAdQ1LljumxSLi1
- LQHBdugJoX8K21OZTSPmEH7LdWcX6v3Luvtab43UjBX2Fr//9k8zgIg05e9uZ+4k1cml/8yYb20
- DxXX5dS2lDidtcw==
-X-Developer-Key: i=sander.speetjens@gmail.com; a=openpgp;
- fpr=56524A8B001A11C3EEC9510178CD78450C05C867
+Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
+ faults
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
+Date: Tue, 01 Dec 2026 08:51:35 -0500
+Message-Id: <179613309561.412063.10046964756705914254.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-This patch adds an hwmon driver for the PMIC used on the
-Raspberry Pi 5.
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
+> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
+> that a later write still faults.
+> 
+> A read-only long-term pin can trigger an unshare fault on a huge zero
+> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
+> replacement THP dirty, makes it writable if the VMA allows writes, and
+> drops any UFFD write protection.
+> 
+> Consequently, a later write no longer faults, which, for example,
+> bypasses UFFD write protection.
+> 
+> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
+> caller splits the PMD. The PTE fault path already handles unsharing
+> while keeping the mapping read-only and preserving UFFD write protection
+> and soft-dirty state.
+> 
+> This has low urgency, as it requires a read-only long-term pin of a huge
+> zero PMD. No need to CC stable.
+> 
+> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-The PMIC exposes a set of voltage, current and temperature sensors.
-Access is only available through the VideoCore firmware mailbox
-interface; there is no direct register access from the ARM side.
+I continue to think UFFD is the un-gift that keeps on un-giving :[
 
-A structured property tag (0x0003009f) was recently added to the
-firmware. It returns the ADC values in binary form (index + length +
-array of values), which is much cleaner for a kernel driver than
-parsing the text output of the existing gencmd interface.
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-The driver follows the same instantiation pattern as the Raspberry Pi 5
-RTC driver: the raspberrypi-firmware driver creates a platform device
-at runtime, and this driver binds to it. All channels are read in a
-single mailbox call and a short refresh-on-read cache is used.
-
-The sensors are exposed through the standard hwmon sysfs interface so
-tools such as `sensors`, collectd and node-exporter work without
-modification.
-
-Dependencies:
-- Raspberry Pi firmware that implements property 0x0003009f
-- CONFIG_RASPBERRYPI_FIRMWARE
-
-Tested on a Raspberry Pi 5 with recent firmware.
-
-Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
----
-Changes in v6:
-- Add a check before registering the driver
-- Log mismatched msg len once
-- Remove goto
-- Add a log for the initial mbox call
-- Link to v5: https://lore.kernel.org/r/20261126-hwmon-da9091-v5-0-0c3570ba9133@gmail.com
-
-Changes in v5:
-- Split include into a separate patch 
-- Move the firmware registration before the driver
-- Link to v4: https://lore.kernel.org/r/20261119-hwmon-da9091-v4-0-0d6e345c3666@gmail.com
-
-Changes in v4:
-- Fix sashiko reported bug 
-- Link to v3: https://lore.kernel.org/r/20261119-hwmon-da9091-v3-0-15956035d7b5@gmail.com
-
-Changes in v3:
-- Fix sashiko reported bugs
-- Link to v2: https://lore.kernel.org/r/20261119-hwmon-da9091-v2-0-d6c624272a9e@gmail.com
-
-Changes in v2:
-- Add documenation
-- Split firmware in a separate patch
-- Remove DA9091 mention
-- Remove extra lock
-- Use 64-bit jiffies
-- Remove lookup function
-- Link to v1: https://lore.kernel.org/r/20261117-hwmon-da9091-v1-1-f55f0af9c6a3@gmail.com
-
----
-Sander Speetjens (3):
-      soc: bcm2835: raspberrypi-firmware: Add PMIC ADC property tag
-      firmware: raspberrypi: Register PMIC hwmon driver on Pi 5
-      hwmon: add Raspberry Pi PMIC driver
-
- Documentation/hwmon/index.rst                  |   1 +
- Documentation/hwmon/raspberrypi-pmic-hwmon.rst |  49 ++++
- drivers/firmware/raspberrypi.c                 |  28 +++
- drivers/hwmon/Kconfig                          |  11 +
- drivers/hwmon/Makefile                         |   1 +
- drivers/hwmon/raspberrypi-pmic-hwmon.c         | 300 +++++++++++++++++++++++++
- include/soc/bcm2835/raspberrypi-firmware.h     |   1 +
- 7 files changed, 391 insertions(+)
----
-base-commit: 7d51eba9dfa7d30abab0b75570e9f7605366e45b
-change-id: 20261117-hwmon-da9091-7aeeac6d8ef8
-
-Best regards,
 -- 
-Sander Speetjens <sander.speetjens@gmail.com>
+~Gregory
 
