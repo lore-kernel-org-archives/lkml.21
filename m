@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135579;
-	b=yWG62iwHHWu+2L+NyTuZScYnuU861mYincRAKT79NI1A+NbCKJSzJXvSaw6Fg6+Dlk7i
-	 7OnTMGWg25/VB/3fHio4qtkmCGcEwbeB7/fNy+BPNruHn/Uzu2kjSR7Ub1kMT53ugIiin
-	 LzMe5qFTlCzjROb4huVlIszaaQZrHAmi9jLP6bqmxRld59NTUQdzVY9GGC1cyi3Eezxph
-	 EEO1XtEnQy2dZCC7RVu3pP8lLVJl9aEmLhcgKFXAcT56grrQr7414alkSHlzlctqnnMae
-	 FmlozAs0s9PiB811/Ck/Wm8+dLaMGN6XzxTlFjKX+AWBwICabQrwW9bzZvINVPqBCVw==
+	t=1796135581;
+	b=3C8Ov6cW4df+7w7TCjCLI4qFL9ky1eO34MuNUj4I8vcegqD0iytx3/RIEd69OT0ThRjc
+	 xREV5Xg4mkT9AimT4wBhdKtzFTFWTv9X489Xow3eH0rTWH6BaUgkVfJHVazsx2fmM/6Zc
+	 8qBGM9XgO/zbFHa8nzKbSvYXT6pExaY1h29cUl8FiW+memOrvrFx+XxdLr2A/Puvz3AhC
+	 E6ts6bgWg9IBLd9zpAZq+++VoFwgW52MN2QPoMZVseGlNJVnbdbN9OvieUBu5+q6ZFeYn
+	 uAW/lP74GNFEUiiKdJjPYTaswYyG5rigPIUNc9w5Ym9rRjpsWtXIjY7WvG68BYGry4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135579;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CL+Y39o63mn3vHFqVpV2R4GssuL1hZX9bZQLfh4cOMo=;
-	b=Z+OiIOAfW+U7JcxiLggHgOlfusMrneCis+InOa7IhJD6uddrwEw764fNkRYg45OQXgLL
-	 RIHjLgbvsqCCAutrKunxxci42KArZxL2fVBT+eUX3Y6YxwBxwSW1lCdKOeq56eUQLbFXY
-	 JruazncoH67TUB0Wayj0+O9vVzH1B3p4LBtG0v82PDgUTyCEPsw+HSEHYXntgj/1MSZ5o
-	 K6f57tzsexAWamKp3vbT5Q8p2NPi1r5524OnUiaCGXF1QMCBsFxwFVFmuV1w1mgn740k7
-	 VREB6+ukZx9XFIuJHU6mujG3uaGelmQY4VKfh/jUdl9Yf1v/5AKO96ehdEHjpM+KJbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135581;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=9s3PL+48I1Sm+Ahhi5iW3qNE6AkBUyTPuqYNQEM7U+E=;
+	b=oAJNXpPMQy0q0lTAIM2WFCk86xF0Ijr1ZFkgi+jeqKy8TpE9yy2LefiLfHcziN2HVbyN
+	 2lsXP04o5TOlF7mNLJ9LQ0rispUopAAtd50QtWbp/5Wi9KB1yf3diTDreGTFpBBJGS5HF
+	 VzkqsUleQoajRmz07YrTHy3SAPsjuru4fuEKYYXdLExfUN1d8EE6y1Z0PR6g8q3jcsfRF
+	 zTkhZpfiP5VisHc29Z3XYxZD6kBsQ6qKCrfrkYwZLCx4RCCGSP72c0ScCpdLKy4iSpt89
+	 Rd2Fl9ENsBkcXwfMknlvuvsRndOU1tdxnznUflveMuowLlWGLL3k0wGOqBFqxJVsmZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/Mdfyuw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM3q3lz+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A21606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:32:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90389606A332;
+	Tue,  1 Dec 2026 14:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/Mdfyuw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7996D1F000C1;
-	Tue,  1 Dec 2026 14:32:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM3q3lz+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5511F00897;
+	Tue,  1 Dec 2026 14:32:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135579;
-	bh=CL+Y39o63mn3vHFqVpV2R4GssuL1hZX9bZQLfh4cOMo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f/Mdfyuwt31QVK/3kz8HbkKTTcBkPbTqTQEfr4guz1lag8PoqtszDxAvnhsNmhvc8
-	 OmWjHEPthEq+enRNSZoLdJxuK4mydPwxGhL590hcXe/p9leIu6hnXhYerDFmiUmxCX
-	 F1/mYSi/KOAJNv1xKVDZKjfjjwegVN/jVRKWCznFTtfMrtqBBgak2B7qE7u+lD5jTX
-	 dXXjCaAi/qEwJmBn088rtrpP9ZSBGew5kjvkfND/x7y+gF+AhyRpe64qK7SJAcQOLM
-	 gNxb+eLjnLUJZv4Hu3rO//840jRL82CDHPrvPi/TnZlrGxwpf6dc6ujP5rP8O3Ro0w
-	 P3VVAEgH4KmiQ==
-Date: Tue, 1 Dec 2026 14:32:54 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>, linux-kernel@vger.kernel.org, 
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: Re: [PATCH] locking/rwsem: don't let a read lock steal from a queued
- writer
-Message-ID: <aw7aWUMKwh6NGJpJ@gremlin>
-References: <20261105-rwsem-dont-steal-from-queued-writer-v1-1-275e070f426f@kernel.org>
- <20261119155659.GB1779021@noisy.programming.kicks-ass.net>
+	s=k20260515; t=1796135581;
+	bh=9s3PL+48I1Sm+Ahhi5iW3qNE6AkBUyTPuqYNQEM7U+E=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=jM3q3lz+S1yGaCD4MtJluMR/2xLf1TWs8vdj+b7Mk6Anho4pDfe0rdD3ql4Z8jKle
+	 F1LQR/72MpOZSls1bAIVr5S8N1oAC2L2lXmA0mDa04eiMwaOF+9YJ1C8kRC+qRsKMH
+	 fgbI3bKJCnbisvIB/wOwNrl5KqGDMRTt6lTfDW93pZRCNdKiespr72cQLByKeVByAv
+	 4UqL+sRskRY43GTGID/nIOR2tzQQoocjs+Bvu2X4sVi9w/tGLgR8HUNrNFhhpnvHHI
+	 REb88qUwarhMJU/sNE6wjwMERXslC/MDY6wnKGrV/BJUKz+qWf7V3jv40y7n+8inC8
+	 Ms6td+ieigOsQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org, Gu Bin <gubin@cmss.chinamobile.com>
+Cc: pavel@kernel.org, david@lechnology.com, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261123090055.2508-1-gubin@cmss.chinamobile.com>
+References: <20261123090055.2508-1-gubin@cmss.chinamobile.com>
+Subject: Re: (subset) [PATCH v3] tools/leds/uledmon: reject device names
+ that are too long
+Message-Id: <179613557790.56095.16931509234047274606.b4-ty@b4>
+Date: Tue, 01 Dec 2026 14:32:57 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,23 +59,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119155659.GB1779021@noisy.programming.kicks-ass.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Thu, Nov 19, 2026 at 04:56:59PM +0100, Peter Zijlstra wrote:
-> It would however be good if we can get this ran through some CIs to see
-> if there's some obvious regressions and whatnot.
+On Mon, 23 Nov 2026 17:00:54 +0800, Gu Bin wrote:
+> strncpy() does not NUL-terminate when the source is at least as long
+> as the bound. uleds_dev.name is passed to the kernel with
+> write(fd, &uleds_dev, sizeof(uleds_dev)), so a >= LED_MAX_NAME_SIZE
+> byte argv[1] leaves name without a terminator and the write sends
+> trailing bytes that are not part of a valid device name.
+> 
+> Silently truncating such a name would create a device the user did
+> not ask for, so error out instead, like the other argument checks
+> already do.
+> 
+> [...]
 
-See
-https://lore.kernel.org/all/20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org/
+Applied, thanks!
 
-I ran it through a TON of testing locally on a chunky threadripper (and also
-tweaked as a result).
-
-Hopefully that covers off any concerns!
-
-Thanks!
+[1/1] tools/leds/uledmon: reject device names that are too long
+      https://git.kernel.org/lee/leds/c/5971a938a11a
 
 --
-Cheers, Lorenzo
+Lee Jones [李琼斯]
+
