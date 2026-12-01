@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796146428;
-	b=1gm8GdGbUsighVvy1U9Y+RiIZmYhLZ1Q/hjCSw2Sc4iekPHC8Or7V6bDeCHJBGBntTMm
-	 ylonJP6UplbnOR//mM+OAGV651cJvRCQ6DMR7hmKDBxP7CEE1ahcjL3Atd6jX+N0iDHeo
-	 E8JoOuFsoVDhVQesAFkwGGv0Q1uivBIIeghfcQbZVzJp8nXDNJB7tbbqA0V9IUgbIQ4nn
-	 LqXwxd0zxFQMei4A7osXa2tMySICGCf76zUfuIvdErgHVJgVMbhL4dhBT+Z0eYOYGkonp
-	 lNaw/9IqA1NUEu1ChSQGc1wXSIE3wmrYbHiDnqOmwy0cWyLbB3KDs055Ru3JED+tjag==
+	b=pMmJEn2d67zoKD5eykjJuGlp8Jg/eeJf3HvMdkusgDnQ7GsIS5w8yLVTbBTJbu4/uABn
+	 wNIM+rhaPu+wdGjQ086salKTFBCguL3HYlIpHC9DvuAYPLC8iQ0uEYAHSCL++UjINBzWb
+	 A+vhny4/sBJiXcVDNPwfLIzbB6aIi0gJbvo3ITklNYsAUafcvcFZOTLBqu3TwOcdBCXsu
+	 oD+NG8aEqIVmjohCdlA9qQDeoTrJshaxPUYbgg/fnq92tC7npu0Y0yHgTT5QITIDx7i2m
+	 VPwXg+UJZJfHBIsN8Ele8WcspBNdMd1NdOwN6K6HzL0lGsYDBo80KUNA4rCroe4JtHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796146428;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=7KEvqQHmsNOWHgQFTzAGaCs6CfehICXJsJlOc6Yb05Y=;
-	b=I8q9FzuLF6rqiC5O/1ETLmuKMGjD5mAwb0QWfnOxFbdPIjp4dnc3SdpZjjyltCNwWbal
-	 r77UED8OPD7Y3PAt5KFlI3tNow0vm3JHaNJjPEvJismXtKriCSIoU42TZ08ewRdhcSUZW
-	 vHVXw+72rBJPg0w7QRv84EtEhsyiACi7Hkkwq1bYPoeiAMWn9mupzr6KBXJhGlb8cdiSx
-	 1Ojy1YCzMHhSHAKVohddTCFl/eiKy/pLyeetiL5QKFVMvd1EEldTbbRPDH3Ggl9R0mnhi
-	 nVCQTEmijzbV8B6ek6S3IscOXaXHA2CiE/var78SjcYJq7fJxAciSG9TuY5s5eCxTaQ==
+	bh=mwEAj4vimadmP7PqVR7e1/KGkFch7VkqjABSknI45J8=;
+	b=fCYKewa12guATpvCSV4HqK+7/Ev9oBR3YSBZiZHpvFPwjaLFS/uL/5KC1m4AJQ77AAUx
+	 pPwa3u5+lkPo3hz8ges42P0E0lMqG7ypnsCK+4lQm4sjo3wKtPochrSkcyCfBz9KStC6r
+	 fO54WV3ZUHWPSkE4sTEkx4MrjWRZbucxo+H1hcGdduQwxhCpIHmsByCBaTSnQYrbBnHK6
+	 V5JvuS52MqOnE1m2O74Qp9mTnulBqqm2JDdSgKyBkBFwinNHjtX9hF++Am1/DdR13Lgrx
+	 Pg5la8hgn81xnPR6aS525Jg1/nICtR3E0r2m+zZtV66CHpBFIr1lrrC2FPr+BLRKKOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lhhNWg3g;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkgyNftT;
+	arc=none smtp.remote-ip=209.85.221.200
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B79F606A682
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:33:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B79F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDBE606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDBE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lhhNWg3g
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9493e89d4f9so1577880485a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:33:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkgyNftT
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5ece3cd5a00so7546158e0c.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:33:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796146427; x=1796751227; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796146426; x=1796751226; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7KEvqQHmsNOWHgQFTzAGaCs6CfehICXJsJlOc6Yb05Y=;
-        b=lhhNWg3gxmq6rX8Uu0pAm9zk6Ixq+I3FDy5l8uiKvVPg67CoqmRgPjswGg2mNvMgdc
-         QalMl9x7bQRJlU6JZFtRTr9gZ3vhdFj9C3QMBITy5pkdcldFd2hiqXFYXfN3JuYVHLjo
-         F4hAHmgMXie88Y48j1CkDBlo2m12Rro9CLDiAnl4tm3IYl5ZYuGsmR7CSvtoGMyb5FDa
-         cXNSI44MLeQlmxgEDE65YMJKW9c/XBrpUT/JpkaTDSiaSCIF4VKaJDR9kEcnJ9br/6WZ
-         axi4Nua8bMvhW1csWhVWu1Wlh/PEx3ioJu7Rxll5ZFR+4UUcrLQxzvMwfptNNiClGQ6A
-         EPxw==
+        bh=mwEAj4vimadmP7PqVR7e1/KGkFch7VkqjABSknI45J8=;
+        b=DkgyNftTBGcaOFR4TXNn1T6vAKNzzi4/U+8uSMvwaziIXalP/vnrp5BP5BX5jVdF9y
+         2yS5Ij/J4eLwO4i7aJnnLJEIufCCK4hWqXWtI92A8CzJ38Hmv1MItWoGIrZNNQSmKOOu
+         KztMXVdKBnP00Ja7U2MukngKg4vcUhQDW+mxiavsFd8lhy2YuIdxNfgaiSPiFCoSn1eZ
+         svN8RlI5/yXllgKJfnc205ArHT08KzUINZjYosS+u1OubXUInFJDsp33NkHuskRGOd5y
+         W+n+9M5taKNwa8NoTbxvHmDd1b6fzUJmmfogWuVhRUnoWBSjf0ajTf7anf47aBBDuq27
+         Nshg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146427; x=1796751227;
+        d=1e100.net; s=20260707; t=1796146426; x=1796751226;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7KEvqQHmsNOWHgQFTzAGaCs6CfehICXJsJlOc6Yb05Y=;
-        b=yRpcJLWbilu/T20n1K7PlLp59Aj3YlAowKjk1K4L1XqFvklN2Wr69KrNsNa1Q3YULV
-         SpzFgMzxsOHy+9G87wa5w8ewsq6nzD/u4wgnPc22YAKl3ThXGyxj0vtmkTwJA6gNyL6m
-         6xdvBJfrElgivMcrSvpHo9n7cc3YKAQFPhT/BppUPwBwl9tRZaZEo4hUirCporZ/yLQf
-         bz9odJReldFKbO7ydBFtUmcl0NNZYiSqO+Z80fjulQ5J+0AWQF9gfgBjfwWjEE1jc64y
-         sRn0o59pkLxzjA4lrwid5AI39OpbYxrTgFYBIqlRgFBgCsAmVqVs9zmXUzSDkYjNAqrM
-         j5lw==
-X-Forwarded-Encrypted: i=1; AL+hErHPlO30W2phAY4wHiFP3l3596686k93FM28BuA+42Q9+vVdktt7xxE8uQVxHlYOyOejVLpgbLzFG7PODtE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Hgus+mK8/WKEOfv3INQJG4+sTl3C0YUQiDcI6H5ro6m6FI9AP
-	HdoOeva9Kcqv2n0pW4Ur270Y/xmcotq1JIOzE6uykb919PH4a+Y8KKNT55db72Cz5kkB+9O9oho
-	8+G+sj45RNtaBHkdTzw==
-X-Received: from qkld23.prod.google.com ([2002:a05:620a:1377:b0:93f:2ede:1069])
+        bh=mwEAj4vimadmP7PqVR7e1/KGkFch7VkqjABSknI45J8=;
+        b=DsCgJrdpST/hHwlad8NjoX3c7iVD9zk5QcBXISVF/ErOKYTOjjD4BfOO06eE+fPXNU
+         rlm/9/jCVXPY/lwKUIPswIELxmV3Or1/UNtJEP1EpXjKGzQjSlQ2v+KjzUbxosoDvda1
+         A7YmxzY9mtQ302Wv+hftz54yYGthjeUbpRtA6p5Z4sK07A4capnqRuJ6CXdw0if9dXI8
+         XLxWaA56vayzoBbTubJ/P7+oLt3b4NIKatspwbNmxpHQJAs5p3M5lIROCLf9sY8Z61l+
+         cypr26m6uA0OQSsXBevvhNLJCFCd68tGrIQKxA1z7+4pYTnMRyDr42WgC3LfJjnYx/Rc
+         RmFw==
+X-Forwarded-Encrypted: i=1; AL+hErFxqDGGlu0a3WBrnXLsS+VAv+ujozyyJNQuIB2ON5LolD356Ic3sfZ51s79CrTfof/Ij/RrSuW1s4rTpOg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+t2StkNmiFiPO1fz2BFtyb5bxLrg1qU50qph8wf3fz//mdI0Ij
+	cAoo4dgtD8s+FYuKTtnT8jYPNJW0AQUXw/SntIxljp5IltV5I1DZPqYo4wvLQB6CcFCyRKrnD1t
+	DCwRwGwRw9Hse138RiA==
+X-Received: from qvcd14.prod.google.com ([2002:a05:6214:630e:b0:91f:3a14:b0ce])
  (user=sidnayyar job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:29c5:b0:947:7857:bb7c with SMTP id af79cd13be357-949ba9e257emr6605355585a.33.1796146427014;
- Tue, 01 Dec 2026 09:33:47 -0800 (PST)
-Date: Tue, 01 Dec 2026 17:33:40 +0000
+ 2002:a05:6122:4690:b0:5ea:bda1:7689 with SMTP id 71dfb90a1353d-5ee8af0b00fmr26630553e0c.4.1796146426047;
+ Tue, 01 Dec 2026 09:33:46 -0800 (PST)
+Date: Tue, 01 Dec 2026 17:33:39 +0000
 In-Reply-To: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261201-lskel-struct-ops-v3-4-057f3d23ac0c@google.com>
-Subject: [PATCH bpf-next v3 4/4] selftests/bpf: Add light skeleton struct_ops tests
+Message-ID: <20261201-lskel-struct-ops-v3-3-057f3d23ac0c@google.com>
+Subject: [PATCH bpf-next v3 3/4] bpftool: Generate attach and detach for
+ struct_ops in light skeletons
 From: Siddharth Nayyar <sidnayyar@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
@@ -98,358 +99,144 @@ Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Siddharth Nayyar <sidnayyar@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-Add selftests exercising BPF_MAP_TYPE_STRUCT_OPS support in light
-skeletons across both vmlinux and kernel module BTF targets:
+Update codegen_attach_detach() to iterate over BPF_MAP_TYPE_STRUCT_OPS
+maps with BPF_F_LINK set. Generate dedicated per-map attach functions
+calling skel_link_create(), chain them in skel__attach(), and close and
+zero the corresponding link FDs in skel__detach().
 
-- struct_ops_vmlinux.c defines a SEC(".struct_ops.link")
-  tcp_congestion_ops map in vmlinux BTF, testing open/load, link
-  attachment, callback invocation over a loopback TCP connection,
-  and unregistration upon detach.
-- struct_ops_mod.c defines two SEC(".struct_ops.link") maps targeting
-  bpf_testmod_ops in module BTF (including a reordered struct
-  bpf_testmod_ops___v2 with a zeroed field absent from the kernel, a
-  NULL void * callback placeholder, and a shared callback), testing
-  kernel-side object-BTF resolution, scalar member copying, detach, and
-  per-map re-attachment.
-- invalid_local_btf verifies that BPF_MAP_UPDATE_ELEM rejects crafted
-  local BTF structs whose INT members extend past the local struct size,
-  use non-byte-aligned bit offsets, or encode non-kflag bitfields.
+Also skip gen_st_ops_shadow() when generating light skeletons so
+skel->struct_ops is not emitted between skel->maps and skel->progs,
+preserving the ctx layout expected by bpf_gen__finish().
+
+Finally, reject struct_ops maps without BPF_F_LINK in light skeletons.
+Because the loader program runs BPF_MAP_UPDATE_ELEM during skel__load(),
+non-link struct_ops maps would register prematurely before
+skel__attach() and leak in the kernel if a later load step fails.
 
 Signed-off-by: Siddharth Nayyar <sidnayyar@google.com>
 ---
- tools/testing/selftests/bpf/Makefile.skel          |   3 +-
- .../selftests/bpf/prog_tests/struct_ops_lskel.c    | 200 +++++++++++++++++++++
- tools/testing/selftests/bpf/progs/struct_ops_mod.c |  53 ++++++
- .../selftests/bpf/progs/struct_ops_vmlinux.c       |  42 +++++
- 4 files changed, 297 insertions(+), 1 deletion(-)
+ tools/bpf/bpftool/gen.c | 72 ++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 68 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
-index 45e4ce5dca4d..334342928d01 100644
---- a/tools/testing/selftests/bpf/Makefile.skel
-+++ b/tools/testing/selftests/bpf/Makefile.skel
-@@ -34,7 +34,8 @@ LINKED_SKELS := test_static_linked.skel.h linked_funcs.skel.h		\
- LSKELS := fexit_sleep.c trace_printk.c trace_vprintk.c map_ptr_kern.c 	\
- 	core_kern.c core_kern_overflow.c test_ringbuf.c			\
- 	test_ringbuf_n.c test_ringbuf_map_key.c test_ringbuf_write.c    \
--	test_ringbuf_overwrite.c callx_rodata.c many_progs.c
-+	test_ringbuf_overwrite.c callx_rodata.c many_progs.c		\
-+	struct_ops_vmlinux.c struct_ops_mod.c
+diff --git a/tools/bpf/bpftool/gen.c b/tools/bpf/bpftool/gen.c
+index ee680f7c2116..da5f7c9d99ab 100644
+--- a/tools/bpf/bpftool/gen.c
++++ b/tools/bpf/bpftool/gen.c
+@@ -569,6 +569,8 @@ static void codegen_asserts(struct bpf_object *obj, const char *obj_name)
+ static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
+ {
+ 	struct bpf_program *prog;
++	struct bpf_map *map;
++	char ident[256];
  
- LSKELS_SIGNED := fentry_test.c fexit_test.c atomics.c
+ 	bpf_object__for_each_program(prog, obj) {
+ 		const char *tp_name;
+@@ -608,6 +610,30 @@ static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
+ 			", bpf_program__name(prog));
+ 	}
  
-diff --git a/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c b/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c
-new file mode 100644
-index 000000000000..a1fe16af6934
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/struct_ops_lskel.c
-@@ -0,0 +1,200 @@
-+// SPDX-License-Identifier: GPL-2.0
++	bpf_object__for_each_map(map, obj) {
++		if (!get_map_ident(map, ident, sizeof(ident)))
++			continue;
++		if (bpf_map__type(map) != BPF_MAP_TYPE_STRUCT_OPS)
++			continue;
++		if (!(bpf_map__map_flags(map) & BPF_F_LINK))
++			continue;
 +
-+#include <linux/btf.h>
-+#include <test_progs.h>
-+#include "network_helpers.h"
-+#include "test_btf.h"
-+#include "struct_ops_vmlinux.lskel.h"
-+#include "struct_ops_mod.lskel.h"
-+
-+static int set_tcp_ca_cb(int fd, void *opts)
-+{
-+	const char *tcp_ca = opts;
-+
-+	if (!ASSERT_OK(setsockopt(fd, IPPROTO_TCP, TCP_CONGESTION,
-+				  tcp_ca, strlen(tcp_ca)), "setsockopt"))
-+		return -1;
-+	return 0;
-+}
-+
-+static void test_vmlinux(void)
-+{
-+	char tcp_ca[] = "bpf_lskel_ca";
-+	struct network_helper_opts opts = {
-+		.post_socket_cb	= set_tcp_ca_cb,
-+		.cb_opts	= tcp_ca,
-+	};
-+	struct struct_ops_vmlinux_lskel *skel;
-+	int srv_fd = -1, cli_fd = -1, sock_fd = -1;
-+	int err;
-+
-+	skel = struct_ops_vmlinux_lskel__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	err = struct_ops_vmlinux_lskel__attach(skel);
-+	if (!ASSERT_OK(err, "attach"))
-+		goto cleanup;
-+
-+	srv_fd = start_server_str(AF_INET6, SOCK_STREAM, NULL, 0, &opts);
-+	if (!ASSERT_NEQ(srv_fd, -1, "start_server_str"))
-+		goto cleanup;
-+
-+	cli_fd = connect_to_fd_opts(srv_fd, &opts);
-+	if (!ASSERT_NEQ(cli_fd, -1, "connect_to_fd_opts"))
-+		goto cleanup;
-+
-+	ASSERT_GT(skel->bss->ca_init_cnt, 0, "ca_init_cnt");
-+
-+	close(cli_fd);
-+	cli_fd = -1;
-+	close(srv_fd);
-+	srv_fd = -1;
-+
-+	struct_ops_vmlinux_lskel__detach(skel);
-+	ASSERT_EQ(skel->links.lskel_ca_fd, 0, "lskel_ca_fd_detached");
-+
-+	/* Verify congestion control was unregistered on detach */
-+	sock_fd = socket(AF_INET6, SOCK_STREAM, 0);
-+	if (!ASSERT_GE(sock_fd, 0, "socket"))
-+		goto cleanup;
-+
-+	err = setsockopt(sock_fd, IPPROTO_TCP, TCP_CONGESTION,
-+			 tcp_ca, strlen(tcp_ca));
-+	ASSERT_EQ(err, -1, "setsockopt_after_detach");
-+	ASSERT_EQ(errno, ENOENT, "errno_after_detach");
-+
-+cleanup:
-+	if (sock_fd != -1)
-+		close(sock_fd);
-+	if (cli_fd != -1)
-+		close(cli_fd);
-+	if (srv_fd != -1)
-+		close(srv_fd);
-+	struct_ops_vmlinux_lskel__destroy(skel);
-+}
-+
-+static void test_module(void)
-+{
-+	struct struct_ops_mod_lskel *skel;
-+	int err, link_fd;
-+
-+	if (!env.has_testmod) {
-+		test__skip();
-+		return;
++		codegen("\
++			\n\
++			\n\
++			static inline int					    \n\
++			%1$s__%2$s__attach(struct %1$s *skel)			    \n\
++			{							    \n\
++				int map_fd = skel->maps.%2$s.map_fd;		    \n\
++				int fd = skel_link_create(map_fd, 0, BPF_STRUCT_OPS);\n\
++										    \n\
++				if (fd > 0)					    \n\
++					skel->links.%2$s_fd = fd;		    \n\
++				return fd;					    \n\
++			}							    \n\
++			", obj_name, ident);
 +	}
 +
-+	skel = struct_ops_mod_lskel__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
+ 	codegen("\
+ 		\n\
+ 									    \n\
+@@ -625,6 +651,20 @@ static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
+ 			", obj_name, bpf_program__name(prog));
+ 	}
+ 
++	bpf_object__for_each_map(map, obj) {
++		if (!get_map_ident(map, ident, sizeof(ident)))
++			continue;
++		if (bpf_map__type(map) != BPF_MAP_TYPE_STRUCT_OPS)
++			continue;
++		if (!(bpf_map__map_flags(map) & BPF_F_LINK))
++			continue;
 +
-+	err = struct_ops_mod_lskel__attach(skel);
-+	if (!ASSERT_OK(err, "attach"))
-+		goto cleanup;
++		codegen("\
++			\n\
++				ret = ret < 0 ? ret : %1$s__%2$s__attach(skel);   \n\
++			", obj_name, ident);
++	}
 +
-+	ASSERT_GT(skel->links.testmod_1_fd, 0, "testmod_1_fd");
-+	ASSERT_GT(skel->links.testmod_2_fd, 0, "testmod_2_fd");
-+	ASSERT_EQ(skel->bss->test_1_cnt, 2, "test_1_cnt");
-+	ASSERT_EQ(skel->bss->testmod_1_result, 17, "testmod_1_result");
-+	ASSERT_EQ(skel->bss->testmod_2_result, 28, "testmod_2_result");
+ 	codegen("\
+ 		\n\
+ 			return ret < 0 ? ret : 0;			    \n\
+@@ -642,6 +682,21 @@ static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
+ 			", bpf_program__name(prog));
+ 	}
+ 
++	bpf_object__for_each_map(map, obj) {
++		if (!get_map_ident(map, ident, sizeof(ident)))
++			continue;
++		if (bpf_map__type(map) != BPF_MAP_TYPE_STRUCT_OPS)
++			continue;
++		if (!(bpf_map__map_flags(map) & BPF_F_LINK))
++			continue;
 +
-+	struct_ops_mod_lskel__detach(skel);
-+	ASSERT_EQ(skel->links.testmod_1_fd, 0, "testmod_1_fd_detached");
-+	ASSERT_EQ(skel->links.testmod_2_fd, 0, "testmod_2_fd_detached");
-+	memset(skel->bss, 0, sizeof(*skel->bss));
++		codegen("\
++			\n\
++				skel_closenz(skel->links.%1$s_fd);	    \n\
++				skel->links.%1$s_fd = 0;		    \n\
++			", ident);
++	}
 +
-+	link_fd = struct_ops_mod_lskel__testmod_1__attach(skel);
-+	if (!ASSERT_GT(link_fd, 0, "testmod_1_attach"))
-+		goto cleanup;
-+
-+	ASSERT_EQ(skel->bss->test_1_cnt, 1, "reattach_test_1_cnt");
-+	ASSERT_EQ(skel->bss->testmod_1_result, 17, "reattach_testmod_1_result");
-+	ASSERT_EQ(skel->bss->testmod_2_result, 0, "reattach_testmod_2_result");
-+
-+cleanup:
-+	struct_ops_mod_lskel__destroy(skel);
-+}
-+
-+static void check_crafted_btf(const char *field_name, __u32 int_off,
-+			      __u32 int_bits, __u32 int_sz, __u32 member_bit_off)
-+{
-+	const char *tname = "tcp_congestion_ops";
-+	const char *iname = "u32";
-+	struct {
-+		struct btf_header hdr;
-+		__u32 types[10];
-+		char strs[64];
-+	} raw = {};
-+	LIBBPF_OPTS(bpf_map_create_opts, opts,
-+		    .map_flags = BPF_F_LINK,
-+		    .btf_value_type_id = 2,
-+	);
-+	__u32 iname_off, tname_off, fname_off, str_len;
-+	__u32 key = 0, val = 0;
-+	int btf_fd = -1, map_fd = -1, err;
-+
-+	str_len = 1;
-+	iname_off = str_len;
-+	strcpy(raw.strs + str_len, iname);
-+	str_len += strlen(iname) + 1;
-+	tname_off = str_len;
-+	strcpy(raw.strs + str_len, tname);
-+	str_len += strlen(tname) + 1;
-+	fname_off = str_len;
-+	strcpy(raw.strs + str_len, field_name);
-+	str_len += strlen(field_name) + 1;
-+
-+	raw.hdr.magic = BTF_MAGIC;
-+	raw.hdr.version = BTF_VERSION;
-+	raw.hdr.hdr_len = sizeof(raw.hdr);
-+	raw.hdr.type_len = sizeof(raw.types);
-+	raw.hdr.str_off = sizeof(raw.types);
-+	raw.hdr.str_len = str_len;
-+
-+	memcpy(raw.types, (__u32 []) {
-+		BTF_TYPE_INT_ENC(iname_off, 0, int_off, int_bits, int_sz),
-+		BTF_STRUCT_ENC(tname_off, 1, sizeof(val)),
-+		BTF_MEMBER_ENC(fname_off, 1, member_bit_off),
-+	}, sizeof(raw.types));
-+
-+	btf_fd = bpf_btf_load(&raw, sizeof(raw.hdr) + sizeof(raw.types) + str_len, NULL);
-+	if (!ASSERT_GE(btf_fd, 0, "bpf_btf_load"))
-+		return;
-+
-+	opts.btf_fd = btf_fd;
-+	map_fd = bpf_map_create(BPF_MAP_TYPE_STRUCT_OPS, "crafted_st_ops",
-+				sizeof(key), sizeof(val), 1, &opts);
-+	if (!ASSERT_GE(map_fd, 0, "bpf_map_create"))
-+		goto cleanup;
-+
-+	err = bpf_map_update_elem(map_fd, &key, &val, 0);
-+	ASSERT_EQ(err, -EINVAL, "map_update_elem_rejected");
-+
-+cleanup:
-+	if (map_fd >= 0)
-+		close(map_fd);
-+	if (btf_fd >= 0)
-+		close(btf_fd);
-+}
-+
-+static void test_invalid_local_btf(void)
-+{
-+	/* Matched member whose INT size extends past the local struct */
-+	check_crafted_btf("flags", 0, 8, 4, 24);
-+	/* Absent member whose INT size extends past the local struct */
-+	check_crafted_btf("absent", 0, 8, 4096, 0);
-+	/* Non-kflag non-byte-aligned member bit offset */
-+	check_crafted_btf("absent", 0, 4, 1, 4);
-+	/* Non-kflag bitfield INT with non-zero bit offset */
-+	check_crafted_btf("flags", 8, 8, 4, 0);
-+}
-+
-+void test_struct_ops_lskel(void)
-+{
-+	if (test__start_subtest("vmlinux"))
-+		test_vmlinux();
-+	if (test__start_subtest("module"))
-+		test_module();
-+	if (test__start_subtest("invalid_local_btf"))
-+		test_invalid_local_btf();
-+}
-diff --git a/tools/testing/selftests/bpf/progs/struct_ops_mod.c b/tools/testing/selftests/bpf/progs/struct_ops_mod.c
-new file mode 100644
-index 000000000000..01cbdd39f60b
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/struct_ops_mod.c
-@@ -0,0 +1,53 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "../test_kmods/bpf_testmod.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+int test_1_cnt = 0;
-+int testmod_1_result = 0;
-+int testmod_2_result = 0;
-+
-+SEC("struct_ops/test_1")
-+int BPF_PROG(test_1)
-+{
-+	test_1_cnt++;
-+	return 0;
-+}
-+
-+SEC("struct_ops/test_2")
-+void BPF_PROG(test_2, int a, int b)
-+{
-+	testmod_1_result = a + b;
-+}
-+
-+SEC("struct_ops/test_2_v2")
-+void BPF_PROG(test_2_v2, int a, int b)
-+{
-+	testmod_2_result = a * b;
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_testmod_ops testmod_1 = {
-+	.test_1 = (void *)test_1,
-+	.test_2 = (void *)test_2,
-+	.data = 13,
-+};
-+
-+struct bpf_testmod_ops___v2 {
-+	int data;
-+	int zeroed_missing;
-+	void *test_refcounted;
-+	void (*test_2)(int a, int b);
-+	int (*test_1)(void);
-+};
-+
-+SEC(".struct_ops.link")
-+struct bpf_testmod_ops___v2 testmod_2 = {
-+	.data = 7,
-+	.test_2 = (void *)test_2_v2,
-+	.test_1 = (void *)test_1,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/struct_ops_vmlinux.c b/tools/testing/selftests/bpf/progs/struct_ops_vmlinux.c
-new file mode 100644
-index 000000000000..1d8b573ad799
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/struct_ops_vmlinux.c
-@@ -0,0 +1,42 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include "bpf_tracing_net.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+int ca_init_cnt = 0;
-+
-+SEC("struct_ops/ca_lskel_init")
-+void BPF_PROG(ca_lskel_init, struct sock *sk)
-+{
-+	ca_init_cnt++;
-+}
-+
-+SEC("struct_ops/ca_lskel_cong_control")
-+void BPF_PROG(ca_lskel_cong_control, struct sock *sk, __u32 ack, int flag,
-+	      const struct rate_sample *rs)
-+{
-+}
-+
-+SEC("struct_ops/ca_lskel_ssthresh")
-+__u32 BPF_PROG(ca_lskel_ssthresh, struct sock *sk)
-+{
-+	return tcp_sk(sk)->snd_ssthresh;
-+}
-+
-+SEC("struct_ops/ca_lskel_undo_cwnd")
-+__u32 BPF_PROG(ca_lskel_undo_cwnd, struct sock *sk)
-+{
-+	return tcp_sk(sk)->snd_cwnd;
-+}
-+
-+SEC(".struct_ops.link")
-+struct tcp_congestion_ops lskel_ca = {
-+	.init = (void *)ca_lskel_init,
-+	.cong_control = (void *)ca_lskel_cong_control,
-+	.ssthresh = (void *)ca_lskel_ssthresh,
-+	.undo_cwnd = (void *)ca_lskel_undo_cwnd,
-+	.name = "bpf_lskel_ca",
-+};
+ 	codegen("\
+ 		\n\
+ 		}							    \n\
+@@ -1323,8 +1378,15 @@ static int do_skeleton(int argc, char **argv)
+ 			continue;
+ 		}
+ 
+-		if (bpf_map__type(map) == BPF_MAP_TYPE_STRUCT_OPS)
++		if (bpf_map__type(map) == BPF_MAP_TYPE_STRUCT_OPS) {
++			if (use_loader && !(bpf_map__map_flags(map) & BPF_F_LINK)) {
++				p_err("struct_ops map '%s' requires BPF_F_LINK for light skeleton",
++				      bpf_map__name(map));
++				err = -ENOTSUP;
++				goto out;
++			}
+ 			attach_map_cnt++;
++		}
+ 
+ 		map_cnt++;
+ 	}
+@@ -1385,9 +1447,11 @@ static int do_skeleton(int argc, char **argv)
+ 	}
+ 
+ 	btf = bpf_object__btf(obj);
+-	err = gen_st_ops_shadow(obj_name, btf, obj);
+-	if (err)
+-		goto out;
++	if (!use_loader) {
++		err = gen_st_ops_shadow(obj_name, btf, obj);
++		if (err)
++			goto out;
++	}
+ 
+ 	if (prog_cnt) {
+ 		printf("\tstruct {\n");
 
 -- 
 2.56.1.839.g22a8290db9-goog
