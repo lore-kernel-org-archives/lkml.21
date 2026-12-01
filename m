@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796142091;
-	b=NKf4wmdWcl/4j4doaAcK1K2/KZBQZbzuPIi8jDJD4a/LWZEPT412kZM//A895RihG5WW
-	 sDLo27sF7XjpAIkVA5k1saj5YggqrHnpyBxJ7lzTTkP/VvF+gHTsSTQagVq/txJbOPyFx
-	 lWDxuMk2rFg7sQ7/rUoJI6+f7zjN58DhdaQOF6mq94I84PwydSpEI2eJb31Y3W0bQNGbW
-	 puv2VvPMLK0NaU0AeJ14iLMTsN9b2qMclEFkJWYfg+C/XPIq1Xq25rcSpzcwPi74ZYkam
-	 Bi+CrLls1+N00JaMPYXPD5G9ka0lnF6cKwsCUHp7xFDm8midmtCUKqzIqvXSQLxI9Ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142091;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cpfCVzPMxw31lde15SuHapVN2arOGSr0VCXraISQZts=;
-	b=WHuRqbJN8jlTdYHhtdskRB1lKwqovONTNnDqGxl9SMbGeI9cvuBa8qemObQp1g4l4dOr
-	 U9jgFOBvsMLVLbz4IOyY9Sv1Hcvx3htY2HttZgDFVAABgtyLUI0+1xZpItUnv3/zPP2dj
-	 jEH9mF0XVTu7XfZmfEnxBGIDxYaNcF4yMpK/cTmg5UE2xMWJdsUiUmvZWXUvs2oyFFUp1
-	 0ajYqVZY854MlSJ+l12aYgz+NEXm4ftm8Igfw8iTHTiDWcQj5gbndO9gdojtbX7Sy1/Sm
-	 pHv/TGhD0YWAYdQLo+P3qJnLnhPhjEqGhKllcoQG5hLcqTH++W+VoLU2yzFQAplAJLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=iAVxuCzu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.2
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011002.outbound.protection.outlook.com [52.101.65.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796142131;
+	b=DggbhWXWE1RigcypWW+WqDRZwomfK+m5CnH98ParVoyWF4guwLxttJHIsj9Wf+4uwItC
+	 uImia00UwglllqTrMUQCXFaKh6eVvLl4DZfAgxtBfk58HQb3DmIQeDKXIoLvY5PO9uETA
+	 eO1vnHexTucqSNS7jX262PUTnUkqhyKRfz+pL/ktSKMD+gJK3bvDheWtSp9Xww0WCls/7
+	 YzJi/3c0Vd4u85AD/PtqBaF8w0sy+4CeItC3ezlbVVla0ml4Ql6w5U+UphnFJMNBMncZH
+	 kTjp0N4gWk0MFEXDu1DJtJcYqrRFqd1OAyCjcj8hHyoG1GJukioB8OqRWsepr+IehTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142131;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=At/lvLri0LZwIOq4D1UIJeVMa6h8kXlA+ezHsTl+I9s=;
+	b=bXRxVlJBEi3DJakUp8PNRoGmoDRfzmpTzQQZg8w63W0bT1kEl7U7FS1phUYrg+4pa/1R
+	 eMvIeU01OWqnFLjOo/vsCKfpdeE6MbJFN6TN32Q3WWcNgJ4zBIV96QAorTU/5RCrckBCW
+	 2JFvlm1yWzIn3dNVLFC6Q5ZiQCk7nlda+t5vK8dS6rzNB4vWSjjBojq1wG7qwzxjBeSo6
+	 d5Ku3jVJaCNc+Z5gpb8XihVI7vMe3qEipoJPQ5LsvNbH3zubbjbReK+ffTVGrg2eGMLhu
+	 RW4QSu0+kWRVYItJz5H9RgKnERYI3jXAq/A4M4Gmgks/ja+InhRS4zwkzRPqy0HzpOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSRhIMo0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06CE2606A320;
-	Tue,  1 Dec 2026 16:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06CE2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C059606A6A8;
+	Tue,  1 Dec 2026 16:22:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=iAVxuCzu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lrwhvNBHhzvI2jYbliFwvJvUGYdfKLfzoNRE+nz71rQYGPGatMQi2DnNf3OU20lXw29Yf82TmmtR0gyEuL/KW/8jLPOc6ezjGNvcF1oeI73wxSKJuiIv36PLnDGb0/KHlbG0UNPfYXYBc6T/Te1JA/AcNZo7Ns9I0hVo0AEVwiICkvDwVmxvPRZJqfVynao4abulgJYv8RafVOo4xNfgfKGBYzDNEWlLj+wE76il+O+aSmIidfIIv4wWr3VpuWc2PYhqZNn/LJbnYbQ4NcaaltZ4+YDgpgSJPDGT8D+T1zEJ5EKvYEeqjm5f5ARtmI6IWlorLJZLSLBOLbLO95qYtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cpfCVzPMxw31lde15SuHapVN2arOGSr0VCXraISQZts=;
- b=h0pCzU8LWYsg2UYPfHPzzhthGdTF+0AGRDRyZWVAR78tfK7VwlhM6w5nyM1M0w4rs6hzG2cel5GPEQcypW0FgbL5wZA2rVIhO48qXN3wFuGYzLm84EKZUhMSGg1YVWV/flq0N4Wz3oEjplAGAJEUgFkUOPDUm3um/8jkj7sK382qEJQuKqiOp4BR7i8UZKOz9JasDMtJx1QWwHOkSbj4xMUNMEaH68k1xEnPb0TrcuXJq9Nds9kNev0F89dVFd0AjKUsc9t4ta0GE9dCAxpEwH/rKFF7ubmeEzcdXyO4cme2lbaan4mPQW5s5wue0Y3x9LD19pLUzIBjWScKUOWH/A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cpfCVzPMxw31lde15SuHapVN2arOGSr0VCXraISQZts=;
- b=iAVxuCzudX/rhJrExTEXqw2lsglfLYazYGDIJWu2A1K2PVFYAUBIFR0Ymocp/R4HsxmEZbtn5W+DCM5OJxuek2zAzYiQvn0phGhc+91XI8wC4Cv9SiPFM5AL4aRcjrl9hW2PmgOjZTpPtq/OvuUrnSCV5iwq9EB7uRenHH1mqetcvqWodIUah6Jd5zSmlLPUPNfw153nLCsdUBsNFpISgCxVAArfXL7yX1ckH/QX+TVS0aI2K6XFCBwC79sceybQ+P9KXnUqHYLZ3vbqE80oJ5RtUaJpazKoS/O19SjHCUEwlHSKHIt0w3r7IziX1DKlhtgqtBQvxUjV/0/wgieOuw==
-Received: from MA3P292CA0044.ESPP292.PROD.OUTLOOK.COM (2603:10a6:250:46::9) by
- GVXPR10MB947723.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:39e::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 16:21:25 +0000
-Received: from MAD0EPF000008C5.eurprd05.prod.outlook.com
- (2603:10a6:250:46:cafe::7c) by MA3P292CA0044.outlook.office365.com
- (2603:10a6:250:46::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 16:21:25 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MAD0EPF000008C5.mail.protection.outlook.com (10.167.241.201) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Tue, 1 Dec 2026 16:21:25 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 17:22:30 +0100
-Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 17:21:24 +0100
-From: Christophe Kerello <christophe.kerello@foss.st.com>
-Date: Tue, 1 Dec 2026 17:18:45 +0100
-Subject: [PATCH 6/6] mmc: mmci: stm32: handle address remapping on
- STM32MP21
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSRhIMo0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08BB1F0089A;
+	Tue,  1 Dec 2026 16:22:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796142130;
+	bh=At/lvLri0LZwIOq4D1UIJeVMa6h8kXlA+ezHsTl+I9s=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZSRhIMo0JvF35MexR++kE/TwGtC4kZiRAF+JbdvRzIpwAYky5hsMGdr2z+A70BC9b
+	 7RtKX8n9rXwWNQVu4+A9He/1eiu8DNYaUBGoPGm9id5Lq77L6lwifB/RfKHYmDVugH
+	 VD/fbcBGQb6nN8aNi1iWSdeP2Mxp4YvLyODliWUff3yY+0esYoasN0rY6214JnOY+6
+	 6pQC7gKiXqtgteXNRIuvpztYyAHw8DqMfjAiXFVIbh4EMRuftM37pZBG9OigqZC7vF
+	 88dVRH8zvsigQg+ir+P6Va3EC7IlVpybU3JbrIS1TVVcHJtcrYsYEKiRRCUWoj+slP
+	 CL47gykhZtrIA==
+Message-ID: <b9714a42-e690-440b-8eba-474c6b8dcfbf@kernel.org>
+Date: Tue, 1 Dec 2026 17:22:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,245 +51,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/3] selftests/mm: add a probe for FOLL_FORCE writes
+ through /proc/self/mem
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130173950.41003-1-ndokutovich@gmail.com>
+ <20261130173950.41003-2-ndokutovich@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261130173950.41003-2-ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261201-stm32mp21-sdmmc-remap-v1-6-950e0f9abb43@foss.st.com>
-References: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com>
-In-Reply-To: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com>
-To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
- Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
-	<linux@armlinux.org.uk>
-CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
-	Christophe Kerello <christophe.kerello@foss.st.com>
-X-Mailer: b4 0.17-dev-79e7b
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008C5:EE_|GVXPR10MB947723:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8dccfd24-a6a5-4b8b-4608-08df4fc72546
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261021121427099003|261021123027099003|261022105027099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	t2iKXfFZABEb9RVcVQu+kmohI1sI7j2KTYXn0zWI+OL4D0s+Ox2Qw6GXRczJ3QtesywQZG3J2w75rXuhkol9GLVv8NZ6VIIIIFYwRQ+cE/2pO/99pNp2N7wLDFU7K37vALsdarVDht5jUq8saJkTqpKcLOXTprEtdzUha3ELNsyS2GXa48APuFGjfK07QreaVzCmn6uzvQGD35RFg9VuWM8qYuSEoHDM+CCchekCK4l5iifpibFiFA2OChyUE7UPJtY0XtHR69EeyfTcjIXXLbXRb/kJMhISnXZxrVSC1u5uGl5Ll3+jFz0lnhFK+rxl0fvpP/FQXkpgRRjhsheAioGpccM6KjuPedIoOYCHGjHerZ89dhDJdlUlNj9ajfUh6cWR5nrP00jsZRxTmEv/191kYStvpR7kzJ/Q2kSKXGVnB5Rt3k6p5b20978J53+qjgcdjzGIX0AQzMSiusFXTNxRMeOhkzGBr/24wrDYb/FtJ6P9PJufytPvAi1M2eIm54+tqswpYADmCD60zulXJfpEyhHsIFnWt2/a2kP4qo2SwyCHCEu7IxBIl2XUElUQaa1Qn2NAQ+8vuhkniQRzqpe7RQ0Pc8WJqgnrPWgSbd3CCZ3TXvWokuHOev/A3HUbdLbY6/HAdC9aNk/VG7x1vq8w8ccjzCgilPKfIIK1KpxlLU4Xndz/v/ATNtegOoaNLToLRl6cpmJgxIAonEJvAQ==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	j+VXi9pvl3+VR5kULsARnruHJ1MIG/l9MnmdhMab1gt/UurdzZ/uEYujnJ0sPfEbRAOscsQ0i6lfoJ+14a8q9mqxnfuDc+xXrZlAbR9e6J8T0eqMVaSZlT2ES68bAF3gWoZCXcH5rwLJ/HL94MzENTZa92kSeMmxXHTTWjioV8vmxU9uiv24dxvnQlaSjG6PznCcIWaQdLyMZKJzheHpDGPbDy+N3povmZ0lRZqJ+HJ8jpp3t+TuMEEwr5KWdxzDOjMHbOsptq4fnrBFVBSRLepgAQNlNmBD+KkRfRsHV+qsHBo41ZJkg43fNXk5US/0tdv+bfAYO0Wa8U/d/ZWdkxSXEy7wmYqlyCdCzdrMhQiLs/ewngo7lqIkK2mImMAbuan+B3wRg6T5MErBCAhpe0dL/NwaKD3H75B1TOLRd8aSw3L7PJqVdW5goHdFZPVw
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:21:25.1175
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8dccfd24-a6a5-4b8b-4608-08df4fc72546
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MAD0EPF000008C5.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB947723
 
-On STM32MP21, the DDR is mapped at 0x80000000 from the CPU point of view,
-while the SDMMC can only issue 32-bit addresses. Only the first 2 GB of
-the DDR can therefore be reached. The SYSCFG area dedicated to each SDMMC
-instance provides an address remapping register (ARCR), which shifts the
-view of the SDMMC so that the whole 4 GB of the DDR becomes reachable.
-On st,stm32mp21-sdmmc2, the dma-ranges are used to find where the
-beginning of the DDR is seen by the SDMMC. When the DMA address 0 is
-translated to the beginning of the DDR, the remapping is enabled, the
-IDMA then being programmed with the translated addresses. Otherwise,
-when the DDR is seen at its CPU address, whether or not the DMA address
-0 is covered by the dma-ranges, the remapping is disabled, in case a
-previous kernel left it enabled, and only the first 2 GB of the DDR can
-be reached. Any other translation can't be handled and fails the probe.
+On 11/30/26 18:39, Nikolai Dokutovich wrote:
+> A write through /proc/self/mem into a mapping that is not writable is
+> performed by the kernel as a forced write.  Since commit
+> 41e8149c8892 ("proc: add config & param to block forcing mem writes")
+> such a write is refused with -EIO unless the writing task is tracing the
+> target task, the kernel was built with
+> CONFIG_PROC_MEM_ALWAYS_FORCE, or it was booted with
+> proc_mem.force_override=always.  Commit 599bbba5a36f ("proc: make
+> PROC_MEM_FORCE_PTRACE the Kconfig default") made the refusal the default,
+> so it is the common case on distribution kernels.
+> 
+> Commit a3907a3169d0 ("selftests/mm: specify requirement for
+> PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config
+> for dedicated selftest builds.  That fragment is merged into the kernel
+> configuration only when it is requested, so it does not cover a test
+> binary run against a distribution kernel.
+> 
+> Add a helper that reports whether such a write is permitted.  The
+> permission is a property of the kernel and the calling task, not of the
+> mapping, so the helper probes a read-only mapping, caches a decisive
+> answer and takes no protection argument.  A refused forced write
+> transfers zero bytes and mem_rw() reports it as -EIO; any other
+> zero-byte remote access reports the same, so -EIO can indicate a refusal
+> but does not prove one.  Only the two decisive results are cached; an
+> inconclusive probe returns true and is not cached, leaving a real fault
+> to fail the test.
+> 
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  tools/testing/selftests/mm/vm_util.c | 47 ++++++++++++++++++++++++++++
+>  tools/testing/selftests/mm/vm_util.h | 17 ++++++++++
+>  2 files changed, 64 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+> index 515031b8283d..5ccf1e2e7ec9 100644
+> --- a/tools/testing/selftests/mm/vm_util.c
+> +++ b/tools/testing/selftests/mm/vm_util.c
+> @@ -1119,3 +1119,50 @@ void shm_limits_prepare(unsigned long length)
+>  		shmall = val;
+>  	}
+>  }
+> +
+> +bool proc_mem_force_write_allowed(void)
+> +{
+> +	static int allowed = -1;
+> +	const size_t pagesize = getpagesize();
+> +	ssize_t ret;
+> +	char data = 1;
+> +	char *mem;
+> +	int fd;
+> +
+> +	if (allowed >= 0)
+> +		return allowed;
+> +
+> +	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> +	if (mem == MAP_FAILED)
+> +		return true;
+> +
+> +	fd = open("/proc/self/mem", O_RDWR);
+> +	if (fd < 0) {
+> +		munmap(mem, pagesize);
+> +		return true;
+> +	}
+> +
+> +	if (lseek(fd, (off_t)(uintptr_t)mem, SEEK_SET) == (off_t)-1) {
+> +		close(fd);
+> +		munmap(mem, pagesize);
+> +		return true;
+> +	}
+> +
+> +	ret = write(fd, &data, 1);
+> +	if (ret < 0)
+> +		ret = -errno;
+> +	close(fd);
+> +	munmap(mem, pagesize);
+> +
+> +	/*
+> +	 * A refused forced write transfers zero bytes and mem_rw() reports
+> +	 * that as -EIO, but any other zero-byte remote access reports the
+> +	 * same.  Cache only the two decisive results and leave anything else
+> +	 * to the test.
+> +	 */
 
-ARCR is accessed through the second "reg" range, already mapped for the
-delay block registers. As the IDMA would otherwise access wrong memory
-locations, whether the remapping has to be enabled or, if left enabled,
-disabled, the probe fails on STM32MP21 when that range is missing, can't
-be mapped or is too small to cover ARCR. The delay block remains
-optional on the other SoCs.
+Under which circumstances would we get that. IOW, why do we even care?
 
-ARCR is cleared on a system reset and when the SDMMC IP is reset. The
-latter happens when powering off the SDMMC, from
-mmci_sdmmc_set_pwrreg(), and from the error recovery path of
-mmci_irq_thread(), which only restores MMCICLOCK, MMCIPOWER and
-MMCIMASK0. The remapping is therefore enabled, if not already, when
-starting each transfer rather than once at probe time. It is then left
-enabled: as ARCR is cleared by the system reset, the ROM code and the
-bootloaders find the remapping disabled. A kexec skips the system
-reset, so the next kernel may inherit the remapping: it is then cleared
-at probe time when not needed, as described above.
+> +	if (ret != 1 && ret != -EIO)
+> +		return true;
+> +
+> +	allowed = (ret == 1);
+> +	return allowed;
+> +}
+> diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+> index b5d59729d432..0a1af711e0f3 100644
+> --- a/tools/testing/selftests/mm/vm_util.h
+> +++ b/tools/testing/selftests/mm/vm_util.h
+> @@ -68,6 +68,23 @@ static inline void force_read_pages(char *addr, unsigned int nr_pages,
+>  
+>  bool detect_huge_zeropage(void);
+>  
+> +/*
+> + * Whether a write through /proc/self/mem into a mapping that is not
+> + * writable is permitted.  The kernel performs such a write as a forced
+> + * (FOLL_FORCE) write.  The answer depends on the kernel configuration,
+> + * the boot parameters and whether the writing task traces the target,
+> + * not on the mapping, so a decisive result is cached after one probe.
+> + * This holds for the self probe only: another target or a policy that
+> + * could change during the run would not be safe to cache.
+> + *
+> + * A successful write returns true; -EIO returns false, although -EIO can
+> + * also mean another zero-byte remote access and so indicates a refusal
+> + * without proving one.  Any other result is inconclusive: the probe
+> + * returns true and caches nothing, so the test runs and reports its own
+> + * failure instead of skipping.
 
-As ARCR and the IDMA registers belong to two different peripherals, the
-relaxed accessors do not order the accesses to one against the other, hence
-the read-back after the ARCR programming.
-
-Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
----
- drivers/mmc/host/mmci_stm32_sdmmc.c | 95 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 92 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/mmc/host/mmci_stm32_sdmmc.c b/drivers/mmc/host/mmci_stm32_sdmmc.c
-index 322bfe0a0945..b1a7ef407745 100644
---- a/drivers/mmc/host/mmci_stm32_sdmmc.c
-+++ b/drivers/mmc/host/mmci_stm32_sdmmc.c
-@@ -47,6 +47,11 @@
- 
- #define DLYBSD_TIMEOUT_1S_IN_US	1000000
- 
-+#define SYSCFG_ARCR		0xc
-+#define SYSCFG_ARCR_EN		BIT(0)
-+
-+#define STM32MP21_DDR_BASE	0x80000000
-+
- struct sdmmc_lli_desc {
- 	u32 idmalar;
- 	u32 idmabase;
-@@ -80,6 +85,7 @@ struct sdmmc_dlyb {
- };
- 
- struct sdmmc_priv {
-+	void __iomem *arcr_reg;
- 	struct sdmmc_dlyb dlyb;
- };
- 
-@@ -197,6 +203,24 @@ static void sdmmc_idma_unprep_data(struct mmci_host *host,
- 	}
- }
- 
-+static void sdmmc_idma_arcr_enable(struct mmci_host *host)
-+{
-+	struct sdmmc_priv *priv = host->variant_priv;
-+	u32 arcr;
-+
-+	if (!priv || !priv->arcr_reg)
-+		return;
-+
-+	arcr = readl_relaxed(priv->arcr_reg);
-+	if (arcr & SYSCFG_ARCR_EN)
-+		return;
-+
-+	writel_relaxed(arcr | SYSCFG_ARCR_EN, priv->arcr_reg);
-+
-+	/* Flush the ARCR write and order it against the IDMA programming */
-+	readl(priv->arcr_reg);
-+}
-+
- static int sdmmc_idma_setup(struct mmci_host *host)
- {
- 	struct sdmmc_idma *idma;
-@@ -239,6 +263,7 @@ static int sdmmc_idma_start(struct mmci_host *host, unsigned int *datactrl)
- 	int i;
- 
- 	host->dma_in_progress = true;
-+	sdmmc_idma_arcr_enable(host);
- 
- 	if (!host->variant->dma_lli || data->sg_len == 1 ||
- 	    idma->use_bounce_buffer) {
-@@ -745,21 +770,82 @@ static struct sdmmc_tuning_ops dlyb_tuning_mp25_ops = {
- 	.set_cfg = sdmmc_dlyb_mp25_set_cfg,
- };
- 
-+/* CPU address of a 32-bit DMA address, as translated by the dma-ranges */
-+static u64 sdmmc_dma_to_cpu(struct device_node *np, u32 dma)
-+{
-+	__be32 addr[4] = { };
-+	int na = of_n_addr_cells(np);
-+
-+	if (na < 1 || na > (int)ARRAY_SIZE(addr))
-+		return OF_BAD_ADDR;
-+
-+	addr[na - 1] = cpu_to_be32(dma);
-+
-+	return of_translate_dma_address(np, addr);
-+}
-+
- int sdmmc_variant_init(struct mmci_host *host)
- {
- 	struct device_node *np = host->mmc->parent->of_node;
-+	struct device *dev = mmc_dev(host->mmc);
- 	struct sdmmc_priv *priv;
- 	struct sdmmc_dlyb *dlyb;
-+	resource_size_t size;
- 	void __iomem *base;
-+	bool is_mp21, need_arcr = false;
- 
- 	host->ops = &sdmmc_variant_ops;
- 	host->pwr_reg = readl_relaxed(host->base + MMCIPOWER);
- 
--	base = devm_of_iomap(mmc_dev(host->mmc), np, 1, NULL);
--	if (IS_ERR(base))
-+	is_mp21 = of_device_is_compatible(np, "st,stm32mp21-sdmmc2");
-+	if (is_mp21) {
-+		u64 cpu_0 = sdmmc_dma_to_cpu(np, 0);
-+		u64 cpu_ddr = sdmmc_dma_to_cpu(np, STM32MP21_DDR_BASE);
-+
-+		/*
-+		 * ARCR is only needed when the beginning of the DDR is seen
-+		 * at the DMA address 0. Otherwise, the DDR must be seen at
-+		 * its CPU address, any other translation can't be handled
-+		 * by the IDMA.
-+		 */
-+		if (cpu_0 == STM32MP21_DDR_BASE)
-+			need_arcr = true;
-+		else if (cpu_ddr != STM32MP21_DDR_BASE)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "unsupported dma-ranges (DMA 0 -> %#llx, DMA %#x -> %#llx)\n",
-+					     cpu_0, STM32MP21_DDR_BASE, cpu_ddr);
-+	}
-+
-+	/*
-+	 * The delay block is optional, but ARCR must be accessible on
-+	 * STM32MP21, either to enable the remapping or to disable it.
-+	 */
-+	if (is_mp21 && !of_get_address(np, 1, NULL, NULL))
-+		return dev_err_probe(dev, -EINVAL,
-+				     "missing SYSCFG area for ARCR\n");
-+
-+	base = devm_of_iomap(dev, np, 1, &size);
-+	if (IS_ERR(base)) {
-+		if (is_mp21)
-+			return dev_err_probe(dev, PTR_ERR(base),
-+					     "can't map SYSCFG area for ARCR\n");
-+
- 		return 0;
-+	}
-+
-+	if (is_mp21 && size < SYSCFG_ARCR + sizeof(u32))
-+		return dev_err_probe(dev, -EINVAL,
-+				     "SYSCFG area too small for ARCR\n");
- 
--	priv = devm_kzalloc(mmc_dev(host->mmc), sizeof(*priv), GFP_KERNEL);
-+	/* The remapping may have been left enabled by a previous kernel */
-+	if (is_mp21 && !need_arcr) {
-+		u32 arcr = readl_relaxed(base + SYSCFG_ARCR);
-+
-+		writel_relaxed(arcr & ~SYSCFG_ARCR_EN, base + SYSCFG_ARCR);
-+		readl(base + SYSCFG_ARCR);
-+	}
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
- 	if (!priv)
- 		return -ENOMEM;
- 
-@@ -773,6 +859,9 @@ int sdmmc_variant_init(struct mmci_host *host)
- 		dlyb->min_freq = 50000000;
- 	}
- 
-+	if (need_arcr)
-+		priv->arcr_reg = base + SYSCFG_ARCR;
-+
- 	host->variant_priv = priv;
- 	host->mmc_ops->execute_tuning = sdmmc_execute_tuning;
- 
+Please reduce that to a bare minimum. No need to write a book for something
+simple ;)
 
 -- 
-2.43.0
+Cheers,
 
+David
