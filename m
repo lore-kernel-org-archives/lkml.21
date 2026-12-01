@@ -1,98 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119477;
-	b=xW/G59VQzjuiLBHfynzGcursdXfNDhV6aeGNX9utym++IrVBNAsfqXd/GHMwbx5zUI1g
-	 fLyopB6FS0Im0cEuJCRAFmhKgEEDWF9GpKnuGEWru6FMMf2Pg0caD8GDZoJ3kEwNxmCip
-	 hnNCtcHcipl3p0q/aagIG3kSELEN7/sZ/mE2IUmcS1olblHWJuRHp3vnWaLPLkFOJ/H2T
-	 c8Jhx76sMwf3AHyAtawc3kncJBMNrDcm7d3iiJM8Unb+9F37YH9UKexjagm43cF88Dsxp
-	 LFmjl1abxvzdSbfPW8UXNIICLGWiMnup+qFOT8hOIV1HC1y5UTUaDKf+RMLFzwIh4Hw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vgfouqa2e91qoS7Bptc/J2u9aQnS4FHE5CaCykqCY34=;
-	b=tmSBTkNuYXPVJg3ZUPdNLB/WXgE3zjJzxXmoNMzDYJ5hv6BdsK/+MTcrpK0P4QdDl74c
-	 foZPWeFjRJReR0ItYDZJ896DzHK7MElyrdIZByfkQ2c8OjxquVBN7lCQ050yAtGkIv6Vy
-	 DXH73FXH4y3yHEH2TFz0UqrgjZpGhtihVKHdGIlShNjN3EWnadPhyUy7m8AR7qNlTS/G7
-	 bWKVlW+Q7YCcfO7suO+A4zEr9FUfZFxNUXQomiAeewqzdEI2uzLAdEp3pYHAnVBhFVx5i
-	 WY3HyTDoDGImi8l90LTyG7lqno4jU2n7PneeJNHkMFD14d0OuK5wXLJX6LINOODOrYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="a4QO/zDv";
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796119555;
+	b=rgk3qnmuUUIlFDiccw67qtIdR+PE0OppO+EpZptqts4FxiYyzwLOwyv4qX/CDKa3G5jf
+	 yZU7MIsk3UT/EtZ1HuNxnTGsUeS18r0Vog8RYmtAzgI1TKuCBdXRFF0sVh2J9EfxiTYxY
+	 ntyXT1d/Ld/+UVhbMrCLznDHzwFkmuWSW9FLzAUIptLL0XlnmnJvlV2QUX491AFOCK2wC
+	 VxVnMdyJ0TCT1VG6ioA4H34e2wg7xiZe0pBiLuncXH/nVuCX7PwuIpE+2l5BRBUf8Bk4q
+	 fWOeh/R0+w3ggHh+QWEpJBaKeB8wi3ZHLuhruDnyLiRnhERzgl6H+iSlSOYn4+rw8Gg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119555;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+	b=cLaRT6eqQzWSnwBk/jfJnT/QXF9v5obiKMN4ph5m3ckfZO+Z+rqwTF22aIlFF1+yns3r
+	 VxkRyoIp0+gU6A0Nh2ifoZnL8fwgdlV9Np0zx2yQE+wQtd/25pM6n6e5QmdZYBqVtk9y9
+	 BkZYxg3KrOrjWmgETqtYdcL07tb3N8x5f4I1u5Cq2DegSjCFUFx5XI5cmWcn74K4SDP9z
+	 V/rTygt1pQ6fX8mmkAVsun7+h3TB5o30lc/jtze2obIOprK2aEA4c2C76joZQ9Xpr/I+P
+	 32lXCWIphYQk3wprgsiG6UHLavhnY21tcy/Kolpy2+RrBNyRkMxe/FSrELt1pVPvnpw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ae74F0IU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XN+sUYJu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE77E606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE77E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0CA606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0CA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a4QO/zDv
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so12530015a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:04:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ae74F0IU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XN+sUYJu
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B18LRKK3573230
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 10:05:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=; b=ae74F0IU0GMJsShd
+	Td/RcFX49WcSvOD2UKlWk82xO28G8ogWu/s4zA99tWy/K59YlO+V2yCgHj4RiK+u
+	zgleeh7nVyox4SjjQRmv/nJ5uwFR+EPSslsDNiHjeezH99i/uFeugjRDXBEg3N5/
+	FDZuK5CBEN4lnk4PZjF3aUgsnLBFRJ82Eikx+mQPP0cC/+4tbHLlJNk3qKOucExc
+	f5iCN5334Su7JEtGGp/gpJy6v1uZhCB1bYaefWogroFVNeZ4NYhvL+iy+Ezj5doX
+	r8PGnruSNuWd0+IItVyTxujM+LIaYd8AaPCAV/BsCmQ/18VjvX7L7OxzXECJWaX7
+	np7Lyw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng0fyr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:05:53 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b3b4208826so8282347a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:05:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796119553; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Lv62R2LeVTZaN8c1vETPlnAO7iJwH2N/xhX8GcEOWdFyUIUbCpv2sjlsJm7j8p/EhP
+         dpgzRMnJcjkJucYB0ivrE1+1wnFgGCEDYKuF5XptyKnCxx4AFUwav1VvQ39BcXUlBDc+
+         I1Au71xzDpphVtS70Ei/mzeE8M1wyc5uZStqC5pGUxl6xxGUQzj9F5nlHi9iDlgUY3b8
+         L14Rz0tabB29V8e3FpzCKhyAIf6cbp5nXFwa+t/o0tCyZblglvxMMTY1p7K1vr+u1NI2
+         Gg7z2vX3UZLhh6qOtFTLag56eGWjKE6SaSIPaS8reSt6ITPaygus26LC34CKhaHBqA+a
+         ynfw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+        fh=AHTVFvfBhCs0K21TXkwXX1TUSsOGrqPMsHcYfVm/ps0=;
+        b=s5w2/AiDqJApdzvJCGR+ZmqYbJYBukqLk8puloqW68OGpC0pKerREAgHcfKfeS7KEC
+         /pf16aK1KBTc0Iile3n2WVdg7wCzveh0+O62AC0VkX5Dow0bE8+1p6Cv5LZnr/rCXXgG
+         yu/IFdjS/ZdSLb/sI5F0oAmfrCrt2iBnZH+JP5onDXFZeHB8egEFnjOIBGqnEkMcv9W+
+         zhEcG3N45O8lGTkCt7gmn4N1tSKOnpQ4PrtQ9Ud4e3V4npy0rgFSpFQ3+VwUafwGkgbN
+         BSQabberhrPxz4tWzTh8CKARaZPvYqrGeQogk/Qs41y1z5RSkcoS6pqURwMSaC86HQli
+         u0NA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796119475; x=1796724275; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1796119553; x=1796724353; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=vgfouqa2e91qoS7Bptc/J2u9aQnS4FHE5CaCykqCY34=;
-        b=a4QO/zDvCTEteNXvvnbdYUCdMQA25RXX42gAcZfASnRfk3+FHL7g+soQG78p2HAIPG
-         hjrogcHg6eP7oFkGgh39TkMFAcKt4h02MpkmJsuntMyd3qi1scQ050r5kWA6zfshqcdz
-         B+BxFZF5zw3wHeqMIISE1jZC2/eaiO0oIL9T/tcBwaEEPOtRLjoh8BkDXkgI63tZYag1
-         2rrDzFf8OtsMCD8KCPrfTIEpUG0/62EK6R+us7h7xweQI7aCTAbZwjMeFkbX8ZfpkkqY
-         aSTG1cyowoJPemN9DYkPLGQC6LIeuruc2OhG4kXuQmESuSh3ajwKJwLLiRXKJ4d6MFia
-         qWXg==
+        bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+        b=XN+sUYJullcrBsKZZWRQk6NN5xVKKIqcOd/ZLoRFYGjBrt8b1DQ2ORJ4NBKpvKhgio
+         YN33GJQjnxF12VXphpslR8oNIqDvW98K+rdm7KAYjuwGk9T9EEipASaK8uUUFr4ErD5t
+         E7W/V2uawOXIWGhOS586QO8AM4jtlFknPiTK9/Wn/Yb6yVmWEHeMhDx/xwhb6bkZcNa+
+         1+HiLTbXpep/TWdP1iP4d8lutyhlj43CTSW6GfgEgDpuQt7EOHMmX1NxaIv+Vrbg7VU0
+         g4gnwDSgabHmrxmst9S3cwTSTwLABNdpM9DeP3IP/7rhwQ0aYsiF4Wlb+Q4MI1rESXoV
+         7tWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119475; x=1796724275;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796119553; x=1796724353;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vgfouqa2e91qoS7Bptc/J2u9aQnS4FHE5CaCykqCY34=;
-        b=NrpnaZvL6rZmwjf73ocn05yzkpve5fVrLyEWsU3Ylv15YI5H5jlZrlZ9tEPcYx6Gv5
-         bytfzSwk+wJOswOY6wIl+d8vZ7Bju1JgnouY7WnSceUaqtofDZWqL2jGdIMXquVSVWr3
-         drvQsLl5gAaN/3XO8ViuojAf0ZtON1FqcpmjrQ91vXOULEGWCyBVPfQjJLeABD4lO5iL
-         /Til7TA0VCNIfxPuA4qcsWts8pb6NzhT5t6WX+cWO4TjQIZUUN8LHERDWtavtjn+pwkg
-         NzTjT/m5/4D2wJJeNoh1TZWvZFN0XofGAWF08nNUgij8oBw60N5myKm+V7LlXA9HnRT7
-         ZxuQ==
-X-Forwarded-Encrypted: i=1; AL+hErFaTlaLaeOQEnTX8pAUL+G8ovoah1EE/exKKCwbipLPznRce77EC9WDrueCtAsRtD1aoeK0mobGsXFrwI0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8A/5f6RHEaBrTZ8X7Pgn8ui6TpGJJg4KGvT0B57g8xHgIBM8pB
-	xNyHIQIET5UpZZRyVrFK+NjVBaBqzZDJ828gIwZCCDDdvTo78YE0PX/rFAH90NQqn+Y=
-X-Gm-Gg: AZFdTZfhcN4pDWm7EFFKjnGGHJa0gFbCy/LCFtK5XByMYBbxGOJ/J3bc/Bh1jJFswi2
-	pacA4aESBn6BqUM5vkSspY8hwq0GkzB2+ALxVLRPGsAj/4TTynhrJyiIJsKdWWK5RNHBXG7NqTx
-	czg36tW6bB6m/+YCihXzpYSxngK/K7kMtHFWqTGJmf+6M7bmPpto4BvzWmPqnmZrqr2Q1Ji6ulB
-	Wg9z0Z3UTRQ7CV+RBz0Hll5xOPtPMQe3Dmo+fQZHgMskNhQpQgOTkSLWE7DpXN1tax+N5B4OqWf
-	GfxMV5E2nsaEGeqxBwYNZKsDrlW309vgK/GogI61jti4DbiWli+6dXuBZiiu+lNKvZXCOOhExog
-	CllP9IWHDlqAB3ZZ4b0ZAAwK8cofppXJ4/TyofA0CJ1yL8LrdApztuKgtxxCL0zKhWNoZ4Kayci
-	c+21XtI3fvw7+tivMVXeU/zFeMcdPQjbh6H9hIbh5yZ13ujfOyKUsJ32VvtvTC24pdw86uyXuAX
-	c9sri2gaOqlN+vuTsM3KJS8bTs94SlNcmc2BANbtB4FUfuNcMlFt2JRLuIH1U81nRLzNlAL8fzJ
-	QER/CZSnJfXun9sbK7zD0EwZufdZZdoeATFYtISRyyTCWy3ojeg=
-X-Received: by 2002:a05:6402:8:b0:6b8:7769:ffec with SMTP id 4fb4d7f45d1cf-6ba37e9c293mr20458711a12.29.1796119475062;
-        Tue, 01 Dec 2026 02:04:35 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm58533559f8f.45.2026.12.01.02.04.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:04:34 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:04:31 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Marcos Paulo de Souza <mpdesouza@suse.com>,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Yafang Shao <laoar.shao@gmail.com>, Shuah Khan <shuah@kernel.org>,
-	live-patching@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/4] selftests/livepatch: build and run the tests
- outside the running kernel
-Message-ID: <aw6br4UYR0AkXMSb@pathway.suse.cz>
-References: <20261110161050.2451750-1-sashal@kernel.org>
+        bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+        b=IRAQa2DFvnDkFA7u0Imj83e4/0JKCVqmqxa7fsC6HqX0X04Pnt7W5sjHR2DhylQzdW
+         1QO2cmxi+b8yVVAezOhFuKFcPBUtU/duGdEbKcHT1MeY8C7uwhOsppfE+lOdsVvfCjLe
+         WAqYSMlEC7AXFvrA3fQ4uk3gDEx+h1oSLJOQStsOfEmtuBU8xdmnxeuubxzdoTlPwByw
+         vLB0Lp9JcQ8cCXMeZSosv4Kfd/daCcjJQgt0SSVk8KHQtNC+d36AHCXH4IIiYzoymuPo
+         mwgLM6GZ2ajTnb5kNKpSkCaA/rNpiAbv6NpxCShhRnyzm7M5C6Q0zn67QK3WlIVoYX7T
+         BSwA==
+X-Forwarded-Encrypted: i=1; AL+hErFKJ/ykTXjWPD8ZB2ToEdVBO+m8mYpUnNwXuySvw6qjjB6X8i2LHrw2+PSYXc3JKZEpZJFiOucVq6YTlm8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+JX4maFPE/WZakyfQv2NE+gNPuJr66i+WbAeGCatvtFy020cB1
+	eH9JZpF0IlQgOwyCFLRkXqIml02TjaO3ZUycfHil3CyCWRzTcjGSARZMAtFdBFBfNQWV2/AzbyS
+	5z7nLUoXVMqGRJfaHmyGADB5jn09E7PV89z6qggdcUYfUshA58Bc5YYaMtbsr14ghj7UhMmtZ4L
+	e8JWKWwtRmEwDe//epv/wUNC4lZ1Xx7pQre5j8MmReqw==
+X-Gm-Gg: AZFdTZcBlkXtQ0LnsgBnLtfM/4fVzSE2gm+KuQkzy1dZ6jTk5jWFhru5vEn3JTDqH9n
+	afQlMdTU4OW6y+iI5tiW+7n6FyE9Y3XX7FiIfmn8HnfaRI+WKMCu/OalQfLIfiL0zUs4wm5jLYN
+	tSve4aMNrz3FQ8xwF28RxsBZofFcD3iEt3jQxNMMkYF4g79vQBBFMKL89FkQ==
+X-Received: by 2002:a17:90b:4a4f:b0:3a0:cca0:4a8c with SMTP id 98e67ed59e1d1-3b41c8e0c68mr25156813a91.7.1796119552956;
+        Tue, 01 Dec 2026 02:05:52 -0800 (PST)
+X-Received: by 2002:a17:90b:4a4f:b0:3a0:cca0:4a8c with SMTP id
+ 98e67ed59e1d1-3b41c8e0c68mr25156795a91.7.1796119552468; Tue, 01 Dec 2026
+ 02:05:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,65 +127,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261110161050.2451750-1-sashal@kernel.org>
+References: <20261127181958.113639-1-patrick.delaunay@foss.st.com> <20261127191823.v2.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
+In-Reply-To: <20261127191823.v2.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 11:05:40 +0100
+X-Gm-Features: Aa3M54ouNjmFGwqbr-il9mQFyUpzEfm7rSpJHoAxgr5h3UgKvyXdEYu8F5MvuDg
+Message-ID: <CAPx+jO-=eRP0EpVMSEoNchh6mTOXSb+jdAN4Obm2cmDO_VAQ=A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/7] dt-bindings: power: st: add STM32MP PM domain
+To: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: AQY4UXzPo_VJh0WhTzwRqcG2MgSlwB6w
+X-Proofpoint-GUID: AQY4UXzPo_VJh0WhTzwRqcG2MgSlwB6w
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX/WgW6Ejmc41J
+ fLFeheY/JeVh22sD98En0dc+b0V3QD8lAIjGNU5nwjKzr1kIDQ0tgtEZ/3dySJfQaCu0lV813x5
+ 2rzW8Dqkh1eef/DAerhwCPb7XhadHAUwPR54ESmhMboLFn+jfXpBEyZQJplHzsZKHwJ73nKgthu
+ 929uWgpwZPfccz+IdE/5s51YssVN0WlheW9yUApIx30j7D91Z1uyEKCkyax53R34Oo+Nl5xJLrU
+ mtIOaI5INwX0xaPZ0W+3eLQK2E6hXPQ75sXA/MXQ9epA0S5ZydcN2dMCAOf3WRhH1sMT08/iR3g
+ vPGIQvEgA9ySySMwqJYq6H/RIGySuWlZr4kF1Zq90ClQ1yoObFZBwgtKNWuJdgjY4bypCs07weM
+ bywc1ZB0vkckFsteyFtfOafwElteS1Ud1Mg8X5r2x7reMMidwA6dCnkNJ3LqL1ToPJINMS2vJ1C
+ jjmAD0sHgPnCWwPW5Wg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfXzFn53ylKJIlv
+ j1PJiqXb5bTDvrmf0RNfXEGdGxqcDByO+QT0zspkubuLOOOanOOgrR94LL46r+JMyvkdbVRb7r5
+ cTXfqtVRMnGySmvHV+S5N+VgDbl4y7I=
+X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0e9c01 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=gEfo2CItAAAA:8 a=8b9GpE9nAAAA:8
+ a=AigpRn4E1MYvACxCfkoA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
+ a=sptkURWiP4Gy88Gu7hUp:22 a=T3LWEMljR5ZiDmsYVIUa:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010040
 
-On Tue 2026-11-10 11:10:46, Sasha Levin wrote:
-> The livepatch selftests build their test modules against the running
-> kernel and skip every test without its devel files, so they do not
-> work when built for one kernel and run on another, as CI systems do.
-> In KernelCI, 36 of 69 kselftest builds of mainline fail to compile the
-> modules because the kernel lacks CONFIG_LIVEPATCH, and where the
-> modules do build, the installed tests skip themselves.
-> 
-> - Patch 1 skips the modules and tests when livepatch is not enabled.
-> - Patch 2 lets "make clean" remove the modules without a kernel build
->   directory.
-> - Patch 3 builds the modules against the kernel in O= or KBUILD_OUTPUT.
-> - Patch 4 runs the tests with the installed modules, without the devel
->   files.
-> 
-> Tested on x86_64 against kernels built with O= and in place, a kernel
-> without livepatch and the Debian headers. The modules build and clean
-> in every case, and the installed tests pass 8/8 in a VM without devel
-> files, where they were all skipped before.
-> 
-> Changes since v3:
-> - Split into four patches, rewrote the commit messages and added
->   comments. (Petr)
-> - Moved the CONFIG_LIVEPATCH check into test_modules/Makefile, which
->   drops the extra clean target (Petr), and read it from
->   include/config/auto.conf.
-> - Patch 4 still skips when neither the modules nor KDIR are available.
->   (Petr)
-> 
-> v3: https://lore.kernel.org/all/20261103222706.1642224-1-sashal@kernel.org/
-> 
-> Sasha Levin (4):
->   selftests/livepatch: skip the tests on kernels without livepatch
->   selftests/livepatch: clean the test modules without a kernel build
->     directory
->   selftests/livepatch: build the test modules against the kernel in O=
->   selftests/livepatch: run the tests with prebuilt test modules
-> 
->  tools/testing/selftests/livepatch/Makefile    | 26 +++++++++++++++++
->  .../testing/selftests/livepatch/functions.sh  | 13 ++++++---
->  .../selftests/livepatch/test_modules/Makefile | 29 ++++++++++++++-----
->  3 files changed, 57 insertions(+), 11 deletions(-)
+On Fri, Nov 27, 2026 at 7:20=E2=80=AFPM Patrick Delaunay
+<patrick.delaunay@foss.st.com> wrote:
+>
+> Document the STM32MP D1 functional-dependency power domain.
+>
+> Some peripherals assigned to CPU1 rely on RCC clocks that are available
+> only while the Cortex-A35 cluster is active. Model this dependency as
+> a child of the PSCI cluster domain, which represents the PWR CPU domain
+> powered from VDD_CPU.
+>
+> The D1 domain does not control a separate power switch. Device wakeup
+> routing is handled separately through EXTI1 and the retention power
+> domain.
+>
+> Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-JFYI, the patchset has been committed into livepatching.git,
-branch for-7.5/selftests-build.
+For the record, this looks good to me. Let's see what the DT maintainers th=
+ink.
 
-Note: I had some doubts whether I should push this when I was the only
-      reviewer. I did it because these changes in Makefiles are hard
-      for review so I doubt that anyone else would volunteer for doing
-      another review. We could get more feedback only when it breaks
-      anyone's workflow. So, I think that it is better to get this into
-      linux-next rather sooner than later.
+Kind regards
+Uffe
 
-      Feel free to ask me to remove it from linux-next if you do not
-      like the changes.
-
-Best Regards,
-Petr
+> ---
+>
+> Changes in v2:
+> - update commit message
+> - update binding description
+> - move additionalProperties after required
+> - rename "power-domain-d1" to generic name "power-controller"
+> - remove "generic" in binding title
+>
+>  .../bindings/power/st,stm32mp-pm-domain.yaml  | 48 +++++++++++++++++++
+>  1 file changed, 48 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/power/st,stm32mp-pm=
+-domain.yaml
+>
+> diff --git a/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain=
+.yaml b/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain.yaml
+> new file mode 100644
+> index 000000000000..b4118e1e5a38
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain.yaml
+> @@ -0,0 +1,48 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/power/st,stm32mp-pm-domain.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: STM32MP power domain
+> +
+> +maintainers:
+> +  - Patrick Delaunay <patrick.delaunay@foss.st.com>
+> +
+> +allOf:
+> +  - $ref: /schemas/power/power-domain.yaml#
+> +
+> +description: |
+> +  The STM32MP SoCs contain a D1 domain for PWR and RCC, which defines th=
+e
+> +  devices assigned by RIFSC to CPU1, the Cortex A cluster powered by VDD=
+_CPU.
+> +  the devices in this domain are functional and clocked by RCC only when=
+ the
+> +  cluster domain is active, not in Idle state. The devices in this domai=
+n are
+> +  not powered by VDD_CPU and are wake-up capable in Stop1 low power mode=
+s.
+> +
+> +  This power domain node represents this dependency (see PWR table
+> +  "Functionalities depending on system operating mode").
+> +
+> +properties:
+> +  compatible:
+> +    const: st,stm32mp-pm-domain
+> +
+> +  '#power-domain-cells':
+> +    const: 0
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - '#power-domain-cells'
+> +  - power-domains
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    power-controller {
+> +      compatible =3D "st,stm32mp-pm-domain";
+> +      #power-domain-cells =3D <0>;
+> +      power-domains =3D <&cluster_pd>;
+> +    };
+> --
+> 2.43.0
+>
