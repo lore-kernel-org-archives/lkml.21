@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143834;
-	b=q+PIayxTadVsy+sUe0NfmsZVHaABCfeNj5Q4TNEXNjeOdpIBT/d7z2ZaAbD94YAm3Fhm
-	 C7Vu9NzDX/uIedqPk30xVJZHUxbHFhatG0lt7VYAQiGaxYrAsdhN0TTSdfuE+SsROdFHN
-	 TAQGWi6EwnBf4bDIoNyn+2aHpGIn4veOOHehFJXBzEOlwIBD1v6Mp1ktkbVOOFcrzFpg5
-	 PrJV0T05H8rFJzwJfbPNzv9JhnPfKQQp1Ls8kHGKysKL6VplLf68ILfrS2kFGL8hdWHXf
-	 +uqh/Aztr7B83QFHW9E09lIi4FA7+j4PexiB3DIvw+QQADhF+XBP9hhP2ltBeGCl5cA==
+	t=1796143860;
+	b=gYP3CoMjiP6LpljLwCxBPNUhltxLh8fCH+lt93tdbXc5cwR5HdiroDbSGjBQ7koP+IRr
+	 Nxtah6fU6TvgU5aDlOs9eqSf+zl2DdUFFmTHJIdkzy8MYgC18e2EAT9ikqvVijo1rire4
+	 VBr907PZ2vKVbrfNE1xQtM3R2urI+zs05/Fe1HqnfS1SJ7jWPJYIiyHBo2ZZCokLxlKkn
+	 v7hmtzQC2MvkpeBQE3Y/4OykBZgRCcdS04+8hHj0lCXCG+IdtikDizRG4wVnHjdQJlAAz
+	 /LWoboC4sGxCkd7UbIlRQ/3X+1THXoiZWC0PS8E3FtxMRXqvoSP1wp9y2IImrv8eclQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143834;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=144EEBcJ6W1Pd3SW8eEp5qJwyySVvEQ0rWxG5MlEe4s=;
-	b=SY2fKiClYjxSbhBE/k+3G63b1fPAqexERqj15UxEJuJ0HGtX3nfkzDHHpXYEvkh7ZW9S
-	 RcM+vJ2KqIpn5K9w4riQ/oxT4uTqAGGBZTADLMSJG44HMN5svC0zjtYLtO6tT7N26MUph
-	 jjMTkWx5tU73rhCYOWTO3n1aGmX902l8cgJcVtzJwVolVwZKDSaXvlYUcf9HGeylBBoJq
-	 lTwyl7olg1eiWML+D8qcXEzpmI3K0HQLjIxb3Wxb62bJIujjmBnxgEUyZibPmFz1SOYsC
-	 NBGba7GZTPnGq5lpi3l9J7SCq+vovZonUSe1qsGzqIH8Ye1OujBuO0DWKJWsQjOTL6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143860;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ubLqR1HXTEyNkXhzLtgzai/Ot5he8Y8AW/ql6ZIUv8E=;
+	b=GYCXDGGqqzar8aLrt2sbXui8bevN3NP4x/LjiD47tV7fjVV4lb0eEvjb9ARgQHOJPBUp
+	 8eIxg80gFBf/JkXLPs1OdjzqdAWiZ9IUjazorY83d9pOoJwY3MyOFEGIyr/14gpzZNRdf
+	 F/7QoIWV/1YVQWigaKonqn82nK/eeOM2frvJpas97cUKMs9nWH2eMRnUwrMOYYPSWzkrn
+	 55/7tc/cPBvona+JcfKD59HTYab7vfS/qILM8TO5o/qq+z+W/+hz8MypAE9MP0jg1ehvR
+	 X5McnEVFzmLH3cfSxbyPkvEX2cQ7sfOGz5zkweqxrgucIVWUpGHezPq146le0+ccAMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WyD8NaNO;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=P+jSzzga;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB77606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB77606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA05606A31A;
+	Tue,  1 Dec 2026 16:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA05606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WyD8NaNO
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5974234c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:50:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796143832; x=1796748632; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=144EEBcJ6W1Pd3SW8eEp5qJwyySVvEQ0rWxG5MlEe4s=;
-        b=WyD8NaNOmWvPkWeaeqpNYCsk3VM+/QAuWoFBPgn1+ZwSsVpBMdx7g7nYHiF6zCEZ1T
-         3C1Sm70CQrRzOqahtguGszDbFxd5ZY/9ZSNpKHuta0qx/01TjVIhyDMvyksG9XtdYBTH
-         OSXUYaL7go4fEDt0gTJ1IjkZoZtLA7ChTJh0uWDmfiP6kt0LCGqpISp9bHBn+dltimAe
-         nL/GS7pGce36237PUq0WezdU0zfivWrbKw2Y3PhuqYaXO1QJbUZp4J2mKKM4OUUhMpAz
-         rJ4rRMtM8REVfik7TyvOjS2QnJ8kN+eWakDJd2GR4i6seP4WA0Z2wCskjoOXPG1r3ieI
-         8DwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143832; x=1796748632;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=144EEBcJ6W1Pd3SW8eEp5qJwyySVvEQ0rWxG5MlEe4s=;
-        b=w0FxMicF0wlQRPD2h6brOOcypdkl4GSoe890UjvMjUlH2brJDEUlscQEmcHUaroCgy
-         Rt39oxfC2aCoE9qE1QFX3IOaQstKfUylaGdiUATyI0NBvwjWJpLMcA25gg14hVFNWVr+
-         gYenOh5WInr2aSSNchE3x7Dtbw0YAvcajxpZSyiFip9Mu/tcbav/SC3px/AHsd1842Gl
-         pn+ySkwej+yIqFqFziu6/OCgOWL6S8V4tEcq904vQ7eUaPZOo0alWeU//wp90F12eVJu
-         6Akawmork1kIEKm8hZ99btZCsCOQHLzUo57OhnEheCYXIoQkNe8d5TyKmRS2E9y/BqdV
-         vLTg==
-X-Forwarded-Encrypted: i=1; AL+hErFkUWyYK7ghSlrtgdxixuoE2pCh3S1vUctr9S+Syl/Bqk9KW0964XMxYuzA733xElz1SIurQi2goMsuTTY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z92xL8sq0dEWDNFQR8UqlEA65H/EeOIn1hHqot1tfSwa3n/jvHz
-	zFern7YTEqbbwIfRrc8fgWj2itT07ketVtenvZrZUyKavRXhCJjjx7Q=
-X-Gm-Gg: AZFdTZd49AxHhaKkOxE8aTNSAhbDiaC9MKrLW7AKnvDhry6RcGoSXRJyy7n5kyfTaJX
-	fO/kNCMtM66mMrcjXlM2cF6OwgvWDNNBDTzEF4iHKHZUrg60bXRt9OnvvBYve9UJ/v/c2QjMuUR
-	GZb+pywXnLYcldM7bOvvBsZETOmr67lh5efwjUI+DkP76S28uM0v981OC+T9CXd5OKJfL4bQB/H
-	0RTSdwTO5NmO80llHIr1jITQrU0k1ytSPDDlelOAUqRDLfEjbUL89qfceA1zsN/Q9wiU0Q458Mq
-	B+5bclgfrx1Psf/8qHv/0ZB24F3C5/bqAM5c3B90oshh3ex81DcDwvnuBDLiFD9HRUgOEYliI2e
-	3t05B5nPtTfPImYAq+fSZ7f92ikxCgZ6YwQyiCn9nm85PrtnAG97qb0k9GNmjX+WbrhgfFEuC/k
-	zGhKz6opZNsGBPU9Lsrcg4tZs+6JnYpjgc+jAKdiqTq9VNWJhVkTYJHDIHKiKdzAxzWiwVlczXs
-	qxbUtt0z1agyTCojMpAEJl0mYyMM/9cbj6xgqmk0ROqMA5KwsI5h7HHlewwenfMhwOUL7Y5jjIH
-	J/pxexyXWKNP6P5O2IK7C/ubmg09huIj1MKdDkYfEUmUhgjoYabGidJPhNilW/9Qy2uN
-X-Received: by 2002:a05:7022:e981:b0:1b4:caae:3324 with SMTP id a92af1059eb24-1b5568ac1d5mr48166677c88.21.1796143831902;
-        Tue, 01 Dec 2026 08:50:31 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:cdc7:5dd9:6daf:e8c9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm106925419c88.5.2026.12.01.08.50.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 08:50:31 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=P+jSzzga
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=ubLqR1HXTEyNkXhzLtgzai/Ot5he8Y8AW/ql6ZIUv8E=; b=P+jSzzgadeVoKpamn1rnrkj3jW
+	1XsQ3QexhpGm2W0xnfuHk04elLdRM/N4qW7ZSlKKcXfQLJF4iYP3S/Qj7UUV7fdpcgJePyYoO5PXS
+	sY7Te78LUq6fCZbGq4HukZkEVzzkbN6+XIPN6R7xvOXo0Oexr6Wg4E2b5XwLypSMasE2AagUtI8cT
+	hf+lTxj3JnjXUwgZO3pJBpK/aFGYLjUloicN2mNfmy9tbL+pVyyA+LyVknl+oXtQUi9ZAVhlVUhQF
+	OPWMQE4RKjDJoGQc70Pc5HEy9YVe4hPF/+lorosrh6GdScfz625uZP4f0bHuBOuQpSrNBeR7Y5AOD
+	wUpLM+uZeMdAL8D7pNXrNuaDc2BslQqZ5Wj+rixdk5N04IH9dpD7jNXqmSBYCGXp8HCy/kM6oY4OQ
+	kQoeDnc/axJLDomQh3TdpiBQyZZChE+gscE2M8W9WaxBUwNAhOgl9s2ta0Ny9rdR3WXWBdOmX4Rmi
+	T6ub7wNe4BqG3aPPJZsJKqX5;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYR4A-00000000Mcx-3zAc;
+	Tue, 01 Dec 2026 16:50:55 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: metze@samba.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] memory: emif: Unlink controllers before releasing their data
-Date: Wed,  2 Dec 2026 00:50:25 +0800
-Message-ID: <20261201192850.687859214a59.emif@gmail.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH 0/5] smb: client: don't sleep through reconnects and umount
+Date: Tue,  1 Dec 2026 17:50:41 +0100
+Message-ID: <cover.1796142565.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,155 +74,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-emif_probe() adds a controller to device_list before probe can fail.
-Neither a subsequent error nor driver removal deletes the entry. The
-list then points into released device-managed storage. The pointer to
-the first controller, emif1, also outlives that controller on removal.
+Hi Paulo,
 
-Link the controller after its registers are ready and before requesting
-its interrupt. Unlink it if the IRQ request fails and when the driver
-is removed. Use the same spinlock as the interrupt-side list walkers.
+these remove fixed sleeps from the client's reconnect and shutdown
+paths, which delayed e.g. an umount after the server or the local
+address went away:
 
-Serialize probe, unlink and register-cache dumps so that another
-controller cannot use emif1 during teardown. When emif1 goes away,
-stop its peers from looking up their cache through it. Create the
-debugfs files only after registration succeeds.
+  - The reconnect loops slept 3 seconds between attempts, also when
+    the server was already exiting; wait on server->response_q
+    instead.
 
-Fixes: 7ec944538dde ("memory: emif: add basic infrastructure for EMIF driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested on arm64 with GCC 14.2 and W=1 against v7.4-rc5.
-No hardware or runtime test was performed for this revision.
-Related DDR-node cleanup in the same probe function:
-https://lore.kernel.org/r/confirmed-20261105-11-5d830ffabcd8@gmail.com/
+  - clean_demultiplex_info() slept 46 seconds if mids were still
+    pending; wait until they are gone instead (with the same maximum).
 
- drivers/memory/emif.c | 48 +++++++++++++++++++++++++++++++++----------
- 1 file changed, 37 insertions(+), 11 deletions(-)
+  - Add cifs_server_wait_exiting() and use it for the other sleeps in
+    the demultiplex thread and for the replay back-off.
 
-diff --git a/drivers/memory/emif.c b/drivers/memory/emif.c
-index b5d41ebb19f3..a829d7532fe6 100644
---- a/drivers/memory/emif.c
-+++ b/drivers/memory/emif.c
-@@ -23,6 +23,7 @@
- #include <linux/module.h>
- #include <linux/list.h>
- #include <linux/spinlock.h>
-+#include <linux/mutex.h>
- #include <linux/pm.h>
- 
- #include "emif.h"
-@@ -68,6 +69,8 @@ struct emif_data {
- 	struct device_node		*np_ddr;
- };
- 
-+/* Protect emif1 and the instances that share its register cache. */
-+static DEFINE_MUTEX(emif_instance_lock);
- static struct emif_data *emif1;
- static DEFINE_SPINLOCK(emif_lock);
- static LIST_HEAD(device_list);
-@@ -114,6 +117,7 @@ static int emif_regdump_show(struct seq_file *s, void *unused)
- 	struct emif_regs	**regs_cache;
- 	int			i;
- 
-+	guard(mutex)(&emif_instance_lock);
- 	if (emif->duplicate)
- 		regs_cache = emif1->regs_cache;
- 	else
-@@ -670,9 +674,26 @@ static void disable_and_clear_all_interrupts(struct emif_data *emif)
- 	clear_all_interrupts(emif);
- }
- 
--static int setup_interrupts(struct emif_data *emif, u32 irq)
-+static void emif_unlink(struct emif_data *emif)
-+{
-+	struct emif_data *peer;
-+
-+	lockdep_assert_held(&emif_instance_lock);
-+	scoped_guard(spinlock_irqsave, &emif_lock)
-+		list_del(&emif->node);
-+
-+	if (emif1 == emif) {
-+		emif1 = NULL;
-+		/* A later first instance may have different DDR geometry. */
-+		list_for_each_entry(peer, &device_list, node)
-+			peer->duplicate = false;
-+	}
-+}
-+
-+static int emif_register_instance(struct emif_data *emif, u32 irq)
- {
- 	u32		interrupts, type;
-+	int ret;
- 	void __iomem	*base = emif->base;
- 
- 	type = emif->plat_data->device_info->type;
-@@ -692,13 +713,17 @@ static int setup_interrupts(struct emif_data *emif, u32 irq)
- 		writel(interrupts, base + EMIF_LL_OCP_INTERRUPT_ENABLE_SET);
- 	}
- 
--	/* setup IRQ handlers */
--	return devm_request_threaded_irq(emif->dev, irq,
--				    emif_interrupt_handler,
--				    emif_threaded_isr,
--				    0, dev_name(emif->dev),
--				    emif);
-+	/* The IRQ handlers can walk the list as soon as they are registered. */
-+	scoped_guard(spinlock_irqsave, &emif_lock)
-+		list_add(&emif->node, &device_list);
- 
-+	ret = devm_request_threaded_irq(emif->dev, irq, emif_interrupt_handler,
-+					emif_threaded_isr, 0, dev_name(emif->dev),
-+					emif);
-+	if (ret)
-+		emif_unlink(emif);
-+
-+	return ret;
- }
- 
- static void emif_onetime_settings(struct emif_data *emif)
-@@ -1086,6 +1111,7 @@ static int emif_probe(struct platform_device *pdev)
- 	struct emif_data	*emif;
- 	int			irq, ret;
- 
-+	guard(mutex)(&emif_instance_lock);
- 	if (pdev->dev.of_node)
- 		emif = of_get_memory_device_details(pdev->dev.of_node, &pdev->dev);
- 	else
-@@ -1096,8 +1122,6 @@ static int emif_probe(struct platform_device *pdev)
- 		goto error;
- 	}
- 
--	list_add(&emif->node, &device_list);
--
- 	/* Save pointers to each other in emif and device structures */
- 	emif->dev = &pdev->dev;
- 	platform_set_drvdata(pdev, emif);
-@@ -1111,9 +1135,8 @@ static int emif_probe(struct platform_device *pdev)
- 		goto error;
- 
- 	emif_onetime_settings(emif);
--	emif_debugfs_init(emif);
- 	disable_and_clear_all_interrupts(emif);
--	ret = setup_interrupts(emif, irq);
-+	ret = emif_register_instance(emif, irq);
- 	if (ret)
- 		goto error;
- 
-@@ -1128,6 +1151,7 @@ static int emif_probe(struct platform_device *pdev)
- 		 */
- 	}
- 
-+	emif_debugfs_init(emif);
- 	dev_info(&pdev->dev, "%s: device configured with addr = %p and IRQ%d\n",
- 		__func__, emif->base, irq);
- 
-@@ -1141,6 +1165,8 @@ static void emif_remove(struct platform_device *pdev)
- 	struct emif_data *emif = platform_get_drvdata(pdev);
- 
- 	emif_debugfs_exit(emif);
-+	scoped_guard(mutex, &emif_instance_lock)
-+		emif_unlink(emif);
- 	of_node_put(emif->np_ddr);
- }
- 
+  - Soft mounts give up waiting for the reconnect once the next
+    reconnect attempt failed with a local error (e.g. the address was
+    removed: -EADDRNOTAVAIL, -ENETUNREACH, -ENETDOWN, -ENODEV) instead
+    of 10 seconds per target; short outages like a server restart
+    still keep waiting.
+
+The fixed sleeps are gone for all transports. Giving up early on
+local errors works for TCP now; for SMB over RDMA it needs smbdirect
+to report such errors, which comes with separate changes for
+smbdirect.
+
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Base: paulo-linux/cifs-next (f5ed6b20ad03).
+
+Stefan Metzmacher (5):
+  smb: client: stop waiting between reconnect attempts once the server
+    exits
+  smb: client: wait for pending mids instead of sleeping 46 seconds
+  smb: client: add cifs_server_wait_exiting()
+  smb: client: use cifs_server_wait_exiting() for the replay back-off
+  smb: client: soft mounts only wait until a reconnect attempt failed
+    locally
+
+ fs/smb/client/cached_dir.c |  2 +-
+ fs/smb/client/cifsglob.h   |  5 ++++
+ fs/smb/client/cifsproto.h  |  2 ++
+ fs/smb/client/connect.c    | 61 ++++++++++++++++++++++++++++++++++----
+ fs/smb/client/file.c       |  7 +++--
+ fs/smb/client/link.c       |  2 +-
+ fs/smb/client/misc.c       | 46 +++++++++++++++++++++++-----
+ fs/smb/client/smb2inode.c  |  6 ++--
+ fs/smb/client/smb2ops.c    |  8 ++---
+ fs/smb/client/smb2pdu.c    | 28 ++++++++---------
+ fs/smb/client/transport.c  | 16 ++++++++++
+ 11 files changed, 144 insertions(+), 39 deletions(-)
+
+-- 
+2.43.0
+
