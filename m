@@ -1,53 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167588;
-	b=hAF338oTlCG7uZ9ffvlJReMttqsfleBtsc8bugmqOkL0Ax8XwmH3Gu+SS8o6D47/LQds
-	 VDk6w3sAsBqYQE+jOIturHE0HQSFDDnI9sgxjsA//fz31/YqaCmyOOokmDc/U9GhhQwKR
-	 fqSpJm+capOl72zNod6p95aBWFGKHDkoInY1KGWLh4ul1UrtCax+NhoyCU/3WUdEnVU/V
-	 h2rKjXgWZxglE3TwtHJtNVfbXp6/83w/cnWf2fOg+u9Sla7YyCV6WEiXwogYPxvZf8J0R
-	 k3UO9Bmx2qQmZKfxC54ggiokJDuwZUmFBXlB/F/RBPccsqY3X7AG1ZHMiq57Irwe/Aw==
+	t=1796167587;
+	b=O+oKF6WhxzAa5Mltk+5f8gn1YhAC2IFtaK8mRbgulYGMZRMQDSmVz5ut3YyN8tgkoj9x
+	 fOe1CTnIoODzpZH4hlg8CHuiAqCTg1F3LfJT+2nA3mipiqpEpQwmzzXVZv4mEBCS2fErZ
+	 6jQEPhkiMvzm6utvsDS5EY1gxtwP+zZopBgqsqbHRORFwt5AfsG6sDS4ou2AVRSrUEjxp
+	 F/tNdcSlDMI8eQP4Ia3R6OfBDRurEJAPu5dSv/Re2tukIQcBkoKDwEn4RN+DhWQ+3dVJG
+	 kRTrG+HRchuqt5ot5NYAfOZsIE2Cc6V3yTsyfw7fa+GuHXGU/FQP26pSrH/8FRC18Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167588;
-	h=DMARC-Filter:Received:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:X-HE-Tag:
-	 X-HE-Meta;
-	bh=3mesk48U1rk1hPLVingmtq7cusN4xSNpnaGV8fXlguw=;
-	b=aJlJb3EDd7COJHuKcOiU88BHlu0qcnCqxx79SVVDhhgumgOm5Fvdb8dje4QnBvoPfb+U
-	 LU9x1mTLec3MxEB8R8qmhznTdklFhtOPOyDTCqzXim9Va2sFBlmTZh0r77DE5BTac72GB
-	 M11qYiE/uOaHMDiZHFiI4SchmOTnKWi5ULtrW2SqPNYiYOdATJ4mDEI37/48Q7A+PHUHM
-	 y15Yo7RZkgRJUbf5L8egAcCn3DDlP2tnh+SDnx+PIy+k9RjVYK10hrcH0B1N+OhhVG2YT
-	 IYvEUDLbm3sePrnDfsvBmXwLEJJaNfyYAbcjV9nMYN+wScmbZgmwUG/MwcIcS99vKUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167587;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gSj6EAbaeJYSbyNHgKLHADVWEGpX4PKaR3GZpFH5LdA=;
+	b=NZw68QNFUtBMDtbOrDyqlJJxgO15qqjz29hVxE56fmvrA1i1npLco5syaNqtKPtrbou/
+	 O3xtv4EneHBUvH4CKpqIJmwLhGs08e1V534iYMAKmaPnduABLQGn+o7FZe9A4gwBu2qjZ
+	 Zc81miv+NDcalfBnaPht4WOM+gf8RoQH58I+2rNGBRy57HJPOU0yuvaJWlvx+2f+59r4v
+	 Ou+r8uL0COxXGDNzh7AiXwRavTsU8mPl82Yd2lpzNNKZOxYj78UOX4OKaOY3paYx0dGIm
+	 SJ5+2bEr/w6CQPHhQsdVd4yV5q3uLGdXc4Fw/zhHkQHlWtOlUj+XIgEQ6u3GR+y+g9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=perches.com;
-	spf=pass smtp.mailfrom=perches.com;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmTQzDaB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED300606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D88606A680
 	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED300606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=perches.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=perches.com
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8FEF012011D;
-	Tue,  1 Dec 2026 23:26:26 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: joe@perches.com) by omf02.hostedemail.com (Postfix) with ESMTPA id A9CBD80011;
-	Tue,  1 Dec 2026 23:26:24 +0000 (UTC)
-Message-ID: <b48558113d26d124b0a9f71349d79b907034ac5a.camel@perches.com>
-Subject: Re: [PATCH 00/10] Make checkpatch faster
-From: Joe Perches <joe@perches.com>
-To: Bart Van Assche <bvanassche@acm.org>, Andy Whitcroft <apw@canonical.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 15:26:23 -0800
-In-Reply-To: <cover.1796165270.git.bvanassche@acm.org>
-References: <cover.1796165270.git.bvanassche@acm.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmTQzDaB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAB831F0089C;
+	Tue,  1 Dec 2026 23:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796167587;
+	bh=gSj6EAbaeJYSbyNHgKLHADVWEGpX4PKaR3GZpFH5LdA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jmTQzDaBVjk6i9AhvvZt0mBnW2/b+HQykw3cecce7EKehxIz3VunlYGboo0XRIsjg
+	 yXp4IgMvLLsni5vdSo/5hab/t5k29Ie2DWdDMqsBMRmvHgjRm+XikSq1zQf+VYK6C3
+	 8NxALRgQt5CTQ+zMYElNRQh9TFWHQzXVhcOWIPDEaQKf7VSnM0caXyNAIMyPd/1wap
+	 efOtequYJ3LtC710B3Y65Q+6ePbmoENiIP3HIfbyqkFCw5n01he+8alFt/OVEQbhKD
+	 uEx2YqlC3yXZ8NsEcaAce6RHbkDBhNs/o/mSHymrJ+3/ow8Ou+YAXLkjHSa5n9e4vv
+	 gPiNWF9ehxd/w==
+From: srini@kernel.org
+To: gregkh@linuxfoundation.org
+Cc: linux-kernel@vger.kernel.org,
+	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 4/5] dt-bindings: misc: qcom,fastrpc: deprecate qcom,nsessions
+Date: Tue,  1 Dec 2026 23:26:02 +0000
+Message-ID: <20261201232603.537558-5-srini@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201232603.537558-1-srini@kernel.org>
+References: <20261201232603.537558-1-srini@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,31 +62,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: A9CBD80011
-X-Stat-Signature: smy1ogpxfairnqhtwrwzcm1omtih49rm
-X-Session-Marker: 6A6F6540706572636865732E636F6D
-X-Session-ID: U2FsdGVkX19dSXAjSXmBHp3MH4p+5+vRlHEOtmBakss=
-X-HE-Tag: 1796167584-195506
-X-HE-Meta: U2FsdGVkX1+t9IMXAmo+T1zlI6mRmN9vg9S/kCwxSHI4QiPLy6jtxq5tJIYl1BYliZ888kXRcp585U16RTntDqoZ7vVmLlCUG0xYhQLr5cvifrWpOv0COzmaq8lXjf0EanB8+7ZS1+x0Doj+wqFr8KDdIp+zBCEwoyzGk9Bu7jnXxK0nUEga6iifDO5NiQ50osIXThReU2B1vJxkjNHOhekkmMVC9pjfwL4nOeoLcbJhC2CAGbdIab34uXM2sBRxo0Acet3QxLms7bhbxNspEpETHr2XRZWWc24Jp08944wS8SL7D3aRrIpYQq9B71Uo
+Content-Transfer-Encoding: 8bit
 
-On Tue, 2026-12-01 at 14:53 -0800, Bart Van Assche wrote:
-> Hi ,
->=20
-> LLMs tend to run checkpatch often. This patch series makes checkpatch abo=
-ut
-> twice as fast and prevents that it slows down LLM-based workflows
-> significantly. All then patches have been generated by an LLM.
+From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
 
-All these?
+The qcom,nsessions property was used to duplicate FastRPC sessions
+inline during context bank initialisation. Session duplication is now
+handled at the driver level, making this DT property redundant. Mark
+it deprecated.
 
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Eliza EVK, EL2
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+---
+ Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
->   50 recent commits, tree mode:     11.1 s -> 2.4 s
->   checkpatch -f kernel/sched/core.c:  8.1 s -> 4.1 s
->   checkpatch -f fs/btrfs/inode.c:     8.7 s -> 4.2 s
->   checkpatch -f ufs/core/ufshcd.c:    8.7 s -> 4.3 s
+diff --git a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+index d9444f452585..6b6ad95d5cf4 100644
+--- a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
++++ b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+@@ -101,8 +101,10 @@ patternProperties:
+       qcom,nsessions:
+         $ref: /schemas/types.yaml#/definitions/uint32
+         default: 1
++        deprecated: true
+         description: >
+           A value indicating how many sessions can share this context bank.
++          Session duplication is now handled by the driver.
+ 
+     required:
+       - compatible
+-- 
+2.53.0
 
-Nice.
-
-Give me a bit to read all the patches but all the
-caching seems good and useful.
