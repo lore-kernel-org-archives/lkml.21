@@ -1,106 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159556;
-	b=RciQ3B7KYP7/5MUFVLNJaoq1l92Ne3+6106IW15HChgL5H19Wv4GU64cRNc0VRutt4HF
-	 HRTzeEpbJhYVVnNmCPJI8mviobIDWChU/SDNX6uEpokwbYbbHhmQ3GXF/Ce6w9AccNENp
-	 hmNarXctzHJfdQ/3ek8Aq4IsYX1pnxoWgU/5IVDyNsGylnnxajE0kAuaLGcF/LBsIl029
-	 jqhqq2h8HYTEkmMNz6PImgFX3QjqSCs2cDtYzFsxPlma02uZdGU4JyRXOp6cS4oo6GeSs
-	 T28k1pAUAWiaxJXB88aS+eJ7qpBsMm0vROJiYh/CS8PzR7rJvCxjga99aggpySyhMhA==
+	t=1796159561;
+	b=RdX9lljiTkPecIlivBW0XcpuXXX5Bdh2s9d4cW45PlKxbSEzn/3gWmlf2n5+t+kKsjNq
+	 S7YQhuijE1Y/TeuXaibgJbx+7AY8CW9AHguDwyGJwkSxg1jZHW+TuI4+Nd1QYO1Ec6qNl
+	 cwm511Acd3zWaS8Vc7Bh/T0+VAEHEIGO1KaCYU3kGSPq382TOLe5XbXiIbJNgyItJX/S5
+	 w3A91+DbMclH/HFnDi9XEwThSM65o0kakK3UDQoIaMyQO2a2lCYNAcY2gtRrjyIS7M/VH
+	 Cihup1ie5wf09immUvAZKRqxlY4T3R5FnpXNWEB1hiXSud7oaH459zAB7bJorccGwbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159556;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=anVqFn6wP105WrdQEbyqi1H0e8tWCyROYViRlZwRXnE=;
-	b=5iK3jjKDRKudX4/4KRaE4FrNQ5HHAYEiU00AXAmuqaWo1M5EiM1NMHvAqa/MhAmanefm
-	 AW5yjzB+Elf3gfRhTCXyYZh7BJM6QMMtiOXUWERoKqxc+sQbHgAGugxLgxcfryqK/g9HP
-	 i8MKIrnXyakDgDpB8Y4Pzab7pPjANAcgrnjqdlIJqRp39oiAQyMCs1jpfoi0DWnXCEXTS
-	 XQkqp3ym5F/gJpcLBpRujg9PnZ5FOC4/GGdEzqEiXIFLhQgHLyVq7NDTMcmcJ3q0zZ9Pn
-	 lbGMOHpc98/WwHS2BgkmqbhlbDeVD5WMBHsfYIGq5/5Ba2J4BOV/uT9HVqxWVRhDjKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159561;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
+	b=rXQ5tDRlcJYlIvcFM36iS/ErlgVjf0IxCR5jqHSrnrd7ZKuRUQVP1eoySUElx+cM5I2P
+	 05YJGGiB2dMVAe2yRYkEsIzG8MHGWwxjOFHx34bmLdA+ys3vfrXgDtINaZ/UPJF6Tj439
+	 C1Rf7IY3uKAuuhKD9DrAS1umvGJT4VzqEO89vcJX04bNgdFuYx4E2EhY+1faqvyd8cOvj
+	 FkO+rCe4INQ9GyPxDaIzwTKQ8EG1B6NrZBKHi00eY5ltNgnzI3TE2Hu3ivSsqiqgHR1u9
+	 PSQkU8T2ltGuf2pU3ylE/xsRTaCiQdK1MX4ASyOx+sZTY+Wz9rVnpu5Min1qxhGqiFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NeRU/Rvx";
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768C3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:12:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 768C3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AC4606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NeRU/Rvx
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2efe591a1f6so39846995ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:12:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796159555; x=1796764355; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=anVqFn6wP105WrdQEbyqi1H0e8tWCyROYViRlZwRXnE=;
-        b=NeRU/RvxSI554FhyPe9ls+TtwMqQVhEFBTVZ+ZpBMIBzEOs6jtJdGa+Kp+z0B8hDe4
-         gIDYg81B8lQ0UAZ8hdQAwQAhvq2R9+evL1ZJVmcNiwEnWdyT1YKqOcsXD7ijvVF/mA5t
-         CmzivgjzPkdamwUcw53bZOu/WQw3vOzD+t5yK/UoyMDaIbej9ufLH3FETBkavgUfjWeJ
-         tjnCvt3UgvXFwTi7EnAnbblx5OUswsS3ezfO1I/wK+8Riq0ET98ddPoDWeLWumiaVa/Q
-         fG50PLsMj7XH7ct2lDt4aR9HC/04C9ssh18/6lBnyIe7B2rL7dHvCcTV/2zdn5Mwa654
-         O6Tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796159555; x=1796764355;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=anVqFn6wP105WrdQEbyqi1H0e8tWCyROYViRlZwRXnE=;
-        b=kBTwI1QYgIl2QqguwlwpzhTFV8B+8FZWXGiwt0ZwfxO1Uzm65mr4OND1R+aqISFN6E
-         nQFh9hnmVIjqi/Bh+RyKriJnzv6sUg9c6wORyw0i4aT5xYvYUMwWsMB4VAxR3SQ5ZyQj
-         5gAm48vWkwT62l2ia5ehw3V/T+qSurGUGUkBYcRb/Td9FuShQTOlRd8uZMpW0AlVi/Pp
-         GVeFWnLXEU7o95buWSK2U253K3eXDgcHdcbEx5yjIN5mOTCsr8/zTNuRZ3aw6ET9vz59
-         bWKIXex0Yl8rZv/cHT8pHskB6MW+GDpjQh7U3uIzTw4Wd3OkMADBTeg9ALwwNY/jl9j8
-         AS4g==
-X-Forwarded-Encrypted: i=1; AL+hErH2saowzo74l4G7vzaJ/vawibScqjetRpStdPrvoXlukue1lv36nRQnHeixakZLhomjv1H3fdj7RAWpHPw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hcpgQsvzyaw55wXqFcH4pK7Ob78R836GfHDtWjnhPCusxIRDd
-	BK1beqwUqnazfqrhOpCpzWL/OvgWTbV8IjvSg5uCyiYcDOBob4WR4Tvk
-X-Gm-Gg: AZFdTZctoaR7qc2FoDfqeIzZHNjKvzhigodPWaPRRIWkWgg+Z6+9N0swsuxHKjh8t/a
-	IVeAxoX7S0fDbkd7CshDH6Cg0VnKAASKYw5gJ3NieEdmiDW2uYKQMzWATDNNCGMmx4cje7JVmGh
-	eCjHvMsPM62nMElwAHXTiLyjxr7izbC6TmVZH3kONXthGf0OExMbQjqWKisrKs2a5tY1oIiqJYR
-	k72iR0RoDFKzcbtXbFMSgFNggVWlAgXzlAHR23PDwyXd3zp65DS+ZcwviDK540NFNZmhP5Oykir
-	SrWXutCAW0nCkr9GB9m17HtiXecwY9fQ/Kgxa+6k4xQ3gqz5vQufMTF6gvxBzkzK5JgqDmT0C80
-	J1WneNllPPZZEUPLAXjNCYJ1/jiUXHL/Vs0ydBc+HciyVn6/FZYZhveUEONnPvU3FvXr6G359gz
-	dF3YVYANWnHTLeoyEPRMJJuT6M1M3TvIJOCcZYBitt2vnnyp4tgAyQUi8r2xPhGcjeadjf4x+ff
-	zPlszN8B/cPZDF9fiHJiL2JiZUMmyfRX3/RpVKhy1oi5iMxb6zoB7owAPn1n6KOuSOmkgjuQg81
-	f+ZHUvzY9tgCCknJSOy4NNzwB6vxA36eWCT89hDidjPR5HE5TxPFiqm0ahZ6lHRPFtzQGUanmLY
-	ux5LVGuoQWG1BuEZ2kBA7ExMjyevmNWEmc+Tf1T+2TrOXhdJ8rPlkFW0=
-X-Received: by 2002:a17:903:4586:b0:2ed:38c0:3328 with SMTP id d9443c01a7336-2f03f170031mr400740845ad.28.1796159554335;
-        Tue, 01 Dec 2026 13:12:34 -0800 (PST)
-Received: from localhost ([153.61.198.252])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84425sm192475985ad.6.2026.12.01.13.12.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 13:12:33 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 21:12:33 +0000
-Message-Id: <DN9PF7JVRP7H.262PMB9O02SBG@gmail.com>
-To: <mikeba@sentinelone.com>, "Mike Bazov via B4 Relay"
- <devnull+mikeba.sentinelone.com@kernel.org>, <bpf@vger.kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>
-Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "John Fastabend" <john.fastabend@gmail.com>,
- "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "JP Kobryn" <jp.kobryn@linux.dev>,
- <linux-trace-kernel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v5 3/5] bpf: Check program recursion per task
- via bpf_ctx
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-3-a6bb30daae35@sentinelone.com>
-References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com> <20261201-bpf-preempt-v2-r2-v5-3-a6bb30daae35@sentinelone.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25641F0089B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:12:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796159560;
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UvRIUaTfM5Hpaw2VsnXG9/8bM3u1YWn3WERyjtTK4rrFE8Ys5ybdLv7JW90coSdBL
+	 SPPnzuORRSOAryL/zjRZZvedY1hLoncoFIJQa5C2dpGep0dOJhhhq1cty7fgH70MBw
+	 bAmnvTi2gnxNue11UdUgEshnHRVMLtoZ9Mef1MY/UhIieGIxNV9wBzjW4Cr7sLBCk3
+	 UY2aaeBUSEn7/nXksNKbWRTw6Qz9w/ra2dHmiNzjl5CuUMfTcmgEN7ToJz6UOpt+QE
+	 e8kCpTgRWqa4fSRCXb4wVaZBBh7aI+IbIrCyWdDWjtoebYBttusly3Oh8nSnfhpVJN
+	 cx8P38E5oW8Ew==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso8415506e87.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:12:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFuwAyDKj8fmbU6Wn9vrC5bgqZ1+oe1scp7OfY3Z7K0Lg5XahAU9mR5NbutFbIuyUVi1Tia3K/tUhBwPHY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/v+0np+0dFEWPif4qb0BKHmgnnnZ12kbsFnpAqmxH6u7SkTrUJ
+	8RpM5zsZJmVkyp73+oR/UfmmsK/rDgU3Z2l3ktTGc+epKIfZ08UOV1HEc8X1kUo/u/X8+Va/JrU
+	XySzMejlvBm7bB7WSHQx97LzGUunjE30=
+X-Received: by 2002:a05:6512:1599:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c33b1a0266mr6212374e87.50.1796159559405; Tue, 01 Dec 2026
+ 13:12:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,110 +59,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+ <20261130204656.8744-1-michael.zaidman@gmail.com>
+In-Reply-To: <20261130204656.8744-1-michael.zaidman@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 22:12:25 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+X-Gm-Features: Aa3M54qDAnnIj8rgV_Pc_7Vd_w5k4W1LlQy8UXSpBfz6onXtmThk3Z8SnrL7YnI
+Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+To: Michael Zaidman <michael.zaidman@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, 
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>, 
+	Germain Hebert <germain.hebert@ca.abb.com>, Christina Quast <contact@christina-quast.de>, 
+	Rio Liu <rio@r26.me>, Bruno Giacomazzi <brunoceg1@gmail.com>, linux-input@vger.kernel.org, 
+	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 07:32 AM Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org> wrote:
-> - On PREEMPT_RT a marked program runs non-preemptibly too, as kprobe
->   programs do.
+Hi Michael,
 
-Applied, but let's keep a per-cpu counter for marked progs on RT.
-Pls send a followup with something like:
+On Mon, Nov 30, 2026 at 9:47=E2=80=AFPM Michael Zaidman
+<michael.zaidman@gmail.com> wrote:
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 648a8b9..0f9398e 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -37,6 +37,7 @@
- #include <linux/xattr.h>
- #include <linux/key.h>
- #include <linux/ftrace.h>
-+#include <linux/u64_stats_sync.h>
- #include <asm/rqspinlock.h>
- 
- struct bpf_verifier_env;
-@@ -2055,6 +2056,14 @@ struct bpf_prog_aux {
- 	struct bpf_map __rcu *st_ops_assoc;
- };
- 
-+struct bpf_prog_stats {
-+	u64_stats_t cnt;
-+	u64_stats_t nsecs;
-+	u64_stats_t misses;
-+	struct u64_stats_sync syncp;
-+	int active; /* PREEMPT_RT only, see bpf_prog_enter_run_ctx() */
-+} __aligned(2 * sizeof(u64));
-+
- struct bpf_prog {
- 	u16			pages;		/* Number of allocated pages */
- 	u32			jited:1,	/* Is our filter JIT'ed? */
-@@ -2863,10 +2872,13 @@ static __always_inline bool bpf_prog_enter_run_ctx(struct bpf_prog *prog,
- #endif
- 	run_ctx->saved_run_ctx = old_ctx;
- 	run_ctx->prog = prog;
--	if (prog->percpu_state) {
--		if (!prog->sleepable)
-+	/* sleepable prog should be using explicit bpf_preempt_disable() */
-+	if (prog->percpu_state && !prog->sleepable) {
-+		if (!IS_ENABLED(CONFIG_PREEMPT_RT))
- 			preempt_disable_notrace();
--		/* sleepable prog should be using explicit bpf_preempt_disable() */
-+		else if (this_cpu_inc_return(prog->stats->active) != 1)
-+			return false;
- 	}
- 	for (ctx = old_ctx; ctx; ctx = ctx->saved_run_ctx) {
- 		if (ctx->prog == prog)
-@@ -2885,10 +2897,12 @@ static __always_inline void bpf_prog_exit_run_ctx(struct bpf_prog *prog,
- 						  struct bpf_run_ctx *run_ctx)
- {
- 	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
--	if (!prog->percpu_state)
-+	if (!prog->percpu_state || prog->sleepable)
- 		return;
--	if (!prog->sleepable)
-+	if (!IS_ENABLED(CONFIG_PREEMPT_RT))
- 		preempt_enable_notrace();
-+	else
-+		this_cpu_dec(prog->stats->active);
- }
- 
- /* BPF program asks to bypass CAP_NET_BIND_SERVICE in bind. */
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 06f1286..20e7c52 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -807,13 +807,6 @@ struct bpf_binary_header {
- 	u8 image[] __aligned(BPF_IMAGE_ALIGNMENT);
- };
- 
--struct bpf_prog_stats {
--	u64_stats_t cnt;
--	u64_stats_t nsecs;
--	u64_stats_t misses;
--	struct u64_stats_sync syncp;
--} __aligned(2 * sizeof(u64));
--
- /*
-  * Per-cpu memory of a prog. All may_goto of one invocation of the prog use it. An invocation is
-  * one call from the kernel into the main prog, with the subprogs and sync callbacks it reaches.
+> > If I was doing this I would spawn a new platform device,
+> > figure out some transport mechanism and create a new
+> > combined pin control and GPIO driver in drivers/pinctrl/* for this.
+>
+> This fits the MFD split that we discussed in the v1 thread, with the
+> pin control and GPIO driver as one child device. There I wrote that I
+> would land the current driver first, and do the MFD split as its own
+> series once this one is in the tree [1]. I keep that plan.
 
-> +	 * programs that get a private stack run with preemption disabled, see
-> +	 * bpf_prog_enter_run_ctx(). A sleepable one can't, so it gets none.
+Well I'm not overly enthusiastic about the "merge now, fix later"
+approach to anything to be frank.
 
-There is an existing bug here,
-when the struct_ops prog is the target of a tail call.
+Sometimes "later" never happens because people get other
+priorities, like children, or new silicon.
 
-Pls follow up with a fix like:
+> > 1. Do what I did in
+> >   commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
+> >   "HID: mcp2221: Add module parameter to enfoce GPIO mode"
+> >   and control the mode with a module parameters instead
+> >   of custom sysfs files.
+>
+> For the FT260 this removes functions that the files have now:
+>
+> - A parameter like gpio_mode_enforce has one value for all FT260
+>   chips in the system. The sysfs files set each chip on its own.
 
-diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
-index 508706d..7b294c8 100644
---- a/kernel/bpf/arraymap.c
-+++ b/kernel/bpf/arraymap.c
-@@ -1043,7 +1043,9 @@ static void *prog_fd_array_get_ptr(struct bpf_map *map,
- 	if (IS_ERR(prog))
- 		return prog;
- 
- 	if (prog->type == BPF_PROG_TYPE_EXT ||
-+	    (prog->type == BPF_PROG_TYPE_STRUCT_OPS && prog->aux->jits_use_priv_stack) ||
- 	    !bpf_prog_map_compatible(map, prog)) {
- 		bpf_prog_put(prog);
- 		return ERR_PTR(-EINVAL);
+Yeah I agree it would be better to have something runtime
+for this. And sysfs does have the topology of things laid out
+and that is to its advantage.
 
+> - It can only switch a pin to GPIO. The three pins have more
+>   functions: GPIOA can be TX_ACTIVE or TX_LED, GPIO2 can be
+>   SUSPOUT_N, SUSPOUT or PWREN_N, and GPIOG can be BCD_DET, RX_LED or
+>   PWREN_N. To select one of these, the user would have to program
+>   the eFUSE or an EEPROM with the FTDI tool FT_PROG.
+>
+> The out-of-tree driver has had the three *_func files since December
+> 2022, and uart_dcd_ri since March 2024.
+
+Interesting solution. But does not scale and is not standard.
+
+> > 2. Bite the bullet and implement some standardized
+> >   sysfs ABI for pin control for selected groups and functions
+> >   of a pin controller from userspace. No custom stuff.
+> >   This to be done after moving the driver over to
+> >   drivers/pinctrl.
+>
+> Documentation/driver-api/pin-control.rst describes no such interface.
+
+I mean literally what I say, that you should implement it,
+as opt-in, per-driver, in the pin control core. I could help, of
+course.
+
+> For userspace it has only the debugfs file pinmux-select. As you say,
+> this work comes after the move to drivers/pinctrl, so it belongs to
+> the MFD series.
+
+Okay.
+
+> For v5 I propose this:
+>
+> - Patch 3 adds the gpiochip without the four files. The gpiochip uses
+>   the pin functions that the chip reports at probe.
+
+Fair enough.
+
+> - The four files move to a separate patch at the end of the series,
+>   with an entry in Documentation/ABI/testing/. No other patch
+>   depends on it.
+
+I would NACK that patch, so I recommend not sending it.
+
+> Without that patch the driver loses functions that users of the
+> out-of-tree driver have today.
+
+We (the Linux kernel community) don't care about out-of-tree
+drivers. We care about the right, maintainable, generalized
+solution to a problem more than most things.
+
+Other projects are more utility-oriented than Linux
+along the lines "look users must have this now" but this is
+not a technical argument to push in a substandard solution.
+
+OpenWrt where I also work is such a project and there
+I act differently, it's not like I don't understand the stance
+or somewhat agree with it in other contexts.
+
+> With the chip defaults, GPIO2, GPIOA
+> and GPIOG are not GPIO lines, and the driver gives no other way to
+> make them GPIO lines. For example, in [2] a user writes 0 to
+> gpio2_func to get GPIO2 as a GPIO line.
+>
+> Jiri, Benjamin, the separate patch lets you decide on it apart from
+> the rest of the series. When the MFD series moves the pins to a pin
+> control driver, the files go to Documentation/ABI/obsolete/.
+
+You are advising the HID maintainers to merge a custom pin
+control ABI that the pin control maintainer is opposed to?
+
+Oh well, I've had worse things done to code I care
+about.
+
+But I don't think that's good for the community.
+
+Yours,
+Linus Walleij
