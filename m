@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127248;
-	b=xaftdWNlanysT7QMPv74BkgJZueTNaVURcyn6TkgBfHuRMkFTjbc6EGMNb2wOt5OMue3
-	 BENsF8HB+wtdHRKgifL9g6X5+//lyIjuaoltcCZs6EtleO7xRTIbCS3IFFAWh9MXtkDUw
-	 56N2mQUBwZSvlpsIIcRpIHnZqIzIMJQMc4lT9yWiTMtxVpMgDCP7rvkt/7zIYNao+iuXa
-	 8Tur+w9KoEXH7hDsGUvpBeCugDTPu5a3hBrh3pEEnccprW8/qT36aFDUGdHMsoI5L+/ty
-	 M+jBlClg9fF6ecpgjbamSl/s+QgwVdMHcT/AkKf8+2OyWYQmfkd9qte5yo9qTkNd6rw==
+	t=1796127276;
+	b=O1UKB5BjsJewYSiHBo/b2sm1dx+uqd4lB9TsUOryJ59OOIdXmSg3EoxFirKVwzZJGEbY
+	 UpKo0EW6QJfuod4X3MBxYHfoDJkYAFXLIXhfujx0fJMFRm3UWjyVTAGBPp4wCBU/R08MQ
+	 JNT07lij7O2Ub5s8MV77/9QPPDf7eKo2FqAys3femOwDQxAaQbknLrwN5GsiCcxXBXTyc
+	 qFHxa1QJedtY7HnbM9Jztz/+7c7V8VrJhr6RDXnwOsJPTjUTLYY0M/vJ7G+sYkYvexsP0
+	 r2W4HKn1ZJ5cxjMNTc/C76DO6XUujIWeF+0RsRRzU5umzZeNu/eJ5SCFkn5YcGZIIdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127248;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=Kpm83RNC1JzNZZ047ifD1yshLtm75eRZKpbH4APALK4=;
-	b=0r6pIrUKrG9FzTeLzOcrfRxyco4neM4LVLOPSeDA4/yEW1/fsWzUoYskrn6TnBqGy0c2
-	 l/+zJTjYci/Fy++Wn82avupOwkLJoEjq54xDlgz9dhw7Tlb22VtIgyNAdbcOKlwG/lGiU
-	 /c9F/YEmRpGIMUcDcFJDf0jr/cytvIFjMilMiinh8OAbaWJHxr++a0Y/GKY7jEvJmWYqm
-	 Jb0dW9QZcdcXSIHqZxGYcb0z6Af0EDcBykTySjqAZnSyoROKVXMwGPPsZ+ub/kD+dZf0G
-	 CYOJkY+vQfAGN49phRdIdj89987M5hmCP2ji+d2I0JzV87bEKwdxeFGuHgIp5sYwvTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127276;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=B1gJGuacL52wq7GGZyxE4ATjeUCvSaH/tdxpaGeo23s=;
+	b=qW814LaFEQ34+W7jZi3VuSKQhVpSloIHxn85E3jiRRk/jczxcTGiaP3GNnklWIV3L73r
+	 fuROKU12YeCwnzOkzBog5+F0gXIZpionsz1wmQx9YW5Mou5Q00MpOwObSDyifJs12IbiC
+	 7TZYhW6PHEQzj40GoxJRuOpFh5MriXDG1uTIgfMRgZ7k4cQQmRNnOuKbXQd+0p+PYdaEs
+	 UcJHZUJsEZ7SEaebnAgCCyzGT3HThqOzpXhdtE8UbyTCc3GRjyMwYIeDlCFeBd7nURTME
+	 uhhMm1rTod/1kJV6TbOSlOQXkIBYPjV2iXUN48bJ+7QsJhMuXCSVAwHWLTl8ShyS9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mch8yA9i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=isslab.korea.ac.kr;
+	spf=none smtp.mailfrom=isslab.korea.ac.kr;
+	dkim=pass header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="lk3/sLkC";
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24757606A31A;
-	Tue,  1 Dec 2026 12:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F5F606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F5F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=isslab.korea.ac.kr
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=isslab.korea.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mch8yA9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26DA61F0089A;
-	Tue,  1 Dec 2026 12:14:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127247;
-	bh=Kpm83RNC1JzNZZ047ifD1yshLtm75eRZKpbH4APALK4=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=Mch8yA9iZC99Y9Y3HXJF+zrf6+Cip4Gerxoc/HU04S4geb5iEgZHOJ4fmKY/vnmcV
-	 u9Wzd6ZSQlh6vchQ+sofg++pZ6fgLKONSM+Ke9W5BkbFa97N0ceuFRFT6x0tjnZ9CP
-	 sJB3cYuhg7izdmGljn1RPIUaq+BnjoRBZ+PxC1z1q8JD/15ESOFQcJnkZ38SAFoHaY
-	 DtFHa0ZEPVEqt5hRuRKfmBd7Dv4ldYDqasiVsRMsS2PnlmDJylQD+nlYkDiOR/Ixf6
-	 VF/02PRB6vP12W/jTCMog86QkLoq1jpQcKbzqoOIFCnTZmYeFMnhAaDDbZDO7pPDZr
-	 OWQBGQUGYq3NQ==
-Date: Tue, 1 Dec 2026 13:14:05 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: "Jesper B. Christensen" <jaytersen@gmail.com>
-cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
-    bentiss@kernel.org
-Subject: Re: [PATCH] HID: asus: support the Zenbook A14 (UX3407RA) keyboard
- backlight
-In-Reply-To: <20261031215710.11126-1-jaytersen@gmail.com>
-Message-ID: <1q9898n3-7r07-1251-q8s6-p5r41ss01444@xreary.bet>
-References: <20261031215710.11126-1-jaytersen@gmail.com>
+	dkim=pass (2048-bit key) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lk3/sLkC
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b589050416so5161951c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:14:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1796127274; x=1796732074; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B1gJGuacL52wq7GGZyxE4ATjeUCvSaH/tdxpaGeo23s=;
+        b=lk3/sLkCJAqEzHqx9LGWpKRKOyvkIcUwVdGHAMvp0832AXs2et3TJiqtVlPKRpRWQN
+         wcXehSdgUqC3nOeILY8d6KkeBsm+zpll3mC9gognXliH4ulLePiKOIKk1r3YNTpG0u0W
+         uIIMNz5/uExuuP+6EfckcsfH3DnQ+9Rr+Ho1cFBfD1hdb3dAbosvadBn6mGCl3JolPTx
+         iaqNoFhDdrHg9Ahq9z7ARfqM6xTZ+7Qd8MtwHT0aNMdmB07SJSMmbz0M9EQKNxpNwCu0
+         bIj0zWnwX5Myb696iqRFcobRh+PDT8Fq2dw4jiI2GK7EPmY5CUVkEEHF47366NLnimMx
+         qICw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796127274; x=1796732074;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B1gJGuacL52wq7GGZyxE4ATjeUCvSaH/tdxpaGeo23s=;
+        b=MgxMfH78obD+s4YSVUqa3o6XBA9bMHvKnjXeWb1O9Opwefap8C7ZuBXKtS3KYFhrN1
+         5QPwTZqnvfNzsegMVNG+0wflVTBd75VAmom01cgyHMHGJZ/QKoTq2YZ07hz6TTAPg2Vc
+         qTGO5AvAhrx8z6BzYALHbuLnYRQUYb1XeouLklSvwG+zyvPYGy8cwZCwPVn4ARgjq8ZW
+         0yfAJqfSRcOG+B/r4H3ozEg05i4kbwEOKn5Z7WhhCFa1TADHGbQUwIsIUikHVNY64luW
+         R7TYo7U1VKtyDKsC5mS+tC+/nXjzpg/4Mgt/m/yNGJC9TaHcgau6/XNjB/iv6j53mLsI
+         Q+Yw==
+X-Forwarded-Encrypted: i=1; AL+hErHHE8OLRJa7sKvPJ+pc+TcdjRHmZy4pg/mWbBGOcBpmur5hEpAoN88nRipSqv21BsbEyyh6ui2JYP1dASA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YNvrDXuxhH5Iw9AidAFGTDPFKhNfnzUPRrUv+pjWdQP3ZPKV3
+	7fpA/xqpydMzU0l353f+Ha+DDJa/1GNAScGp5mUD5sAYFJ5RvE5nSJKTX2SszTpzHJs=
+X-Gm-Gg: AZFdTZexDdvs0QXChheNqF8dFrVssWCgVJee+uAJa5B8lru2VSX0ig3jBXTalUoTDno
+	DM1E+1qHEVZqsWGA8XQVl37hUXSRXlnlBbjKxPwNh44B+N6KPpYT48xHzUmegWbzDemHGxxn+g/
+	ufr8w+lJOVMW2BXMjqGxATpAUhy4NHElkPLqK1MDTYZz5QsLCQubMVXhnAle3NvTrLqSPSHhNPx
+	DEke58jNZIhdb9HqBL4PHTmBjB4Jxxt2B4o381fhZ5Q3Hdhm+HGYTLGencipGZfIEUm/Av/PEGA
+	ufJjmM7eLUH5F15xmYoo2JbrvCyVGGRgY5huxKz2R4VxI7DrgsU6jUQc+fcKhrEvDgMEnUEd3Uk
+	SybG0VAEHKyV6q1kBbV8sG5qneopSFAevbJJifHZtE6HLOA2aMLVigAMLOTHgxdylLHG2vqlmMK
+	dWApHDCow7cTH5UxISze6wyDxf3C7JAwWb7fuQL5qwh2bgOZ8+TBtD3plI/pfkK11sGmpJwU9wj
+	QnKf20G8W3X9tDTwbdGeSV0uR9Qbc27/90fld6oOnnhjxvuOPyGcPcyGhg5nvnBB1wg5MslIsTH
+	LnF44uWtskIscRr7GwT5vOvt6nPZQldp8/25WudPe1mtPZoh8Vzq4SOux4HkbRSEjaFCYcf2lEe
+	iBobG2ebqdIguSwSwJvKie6llP2J0AYn7yG6O8A==
+X-Received: by 2002:a05:7022:ea8d:b0:1b2:373c:997 with SMTP id a92af1059eb24-1b5568f3c7bmr31965655c88.25.1796127274246;
+        Tue, 01 Dec 2026 04:14:34 -0800 (PST)
+Received: from yhlee-960QFG.Davolink ([2406:5900:1044:110c:1c6a:9ff2:e8ec:1ba8])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm81548324c88.4.2026.12.01.04.14.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:14:33 -0800 (PST)
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+To: hch@lst.de,
+	kbusch@kernel.org,
+	sagi@grimberg.me
+Cc: linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] nvme-tcp: drop the queue's reference to a timed-out request
+Date: Tue,  1 Dec 2026 21:14:22 +0900
+Message-ID: <20261201121422.2330695-1-yhlee@isslab.korea.ac.kr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201080300.GE26508@lst.de>
+References: <20261129031537.1993449-1-yhlee@isslab.korea.ac.kr> <20261130104901.2140780-1-yhlee@isslab.korea.ac.kr> <20261201080300.GE26508@lst.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,36 +100,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Sat, 31 Oct 2026, Jesper B. Christensen wrote:
+On Tue, 1 Dec 2026 09:03:00 +0100, Christoph Hellwig wrote:
+> Please always send new versions in new threads.
 
-> The ASUS Zenbook A14 (UX3407RA), a Qualcomm Snapdragon X2 Elite
-> (Hamoa)-based laptop, carries its main keyboard on an I2C-HID device
-> with the ID 0B05:0220. Its Fn/media hotkeys are emitted as vendor-page
-> (HID_UP_ASUSVENDOR) usages on report 0x5A.
-> 
-> In addition to the the standard I2C keyboard quirks and the keyboard
-> backlight quirk, a few new have been added:
-> 
->   QUIRK_KBD_REPORT_SIZE: The UX3407RA seems to only accept 64 byte
->    reports
->   QUIRK_KBD_OOBE: Refactor existing Out-Of-Box mitigation into a
->    quirk.
-> 
-> The keyboard backlight is software controlled. Since WMI is not
-> available on Snapdragon based platforms this change registers a
-> separate led device that sends hid reports to the Embedded Controller
-> (EC).
-> 
-> Signed-off-by: Jesper B. Christensen <jaytersen@gmail.com>
-
-Can you please rebase the patch on top of the hardening that was put in 
-the meantime into asus_kbd_set_report(), and resend?
-
-Thanks, and sorry for the delay,
-
--- 
-Jiri Kosina
-SUSE Labs
-
+Understood, and sorry - I had already sent v3 into this thread before
+your mail reached me.  Every later version will start its own thread.
