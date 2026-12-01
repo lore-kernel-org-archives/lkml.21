@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085647;
-	b=JpFKWRQuHF2O6hFQ47dnpe6e5laMgqmP9Jl103D77/PU0xO1y/zCePS/Z3WpMQK3mW4v
-	 +UZhmfqNVYPlxj5YPSK2OYj5OlC1XglJFf4uqAfbO/IjofTwEfUR5lL7dZQUmpbf0Ih+N
-	 TN121ZZmNsnLdcKBX++xeNtcA88zlkW9Eoj0GbG/ZwT0b+GJbVR2s9viScIf+JzTe26pE
-	 QphXtgB5X7aQhqlU4YW046SEmzvuYJ0aAEAAIZ6H8j26yfu3Ufy/V96iWT0espM+UtWS7
-	 qE5juW4YbRgt7Uv6QFaJV9XE0pHEAxby+6EngC04IPT8AFv0Kd4pZ65ZGfvRGUiogcQ==
+	t=1796085680;
+	b=1hScCrd069dmWlvlnbA606ShRl9MnXVeBuJopSRPLgkKgrvQaptDH51QkMNCHb59Uxd4
+	 AGX2clQdds3xbtWJ1hGc1zvKngAHrsNUDZMyJt1hVhdIqJqgifczgD4XclHUdd3xTIaD/
+	 eCWyw4W/TdKf7NM1CP88rAtEMHyecDhQvLsYOmzB9h1q/cxdOfq0iTsaG/i0HVntrzPw6
+	 Suk5UuNjRV8FVSM5tmykGUq593G0HEy2itGGjvucuaB9gYCA7VgoI122SDMe8zYobwTen
+	 TXsu+bIUBQeVBLR3kXV1dQvHmBHi12pEvACJFp+M4t1QVg5lCPVirNfkRMH/Y33tKaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085647;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=FaSrp9iVC0bXiM7YjhWitE4CeujQ1hpoHERhAA4E8BU=;
-	b=P7iOPIokIpaKWddNeW3JvRoYHgXWqne404W6xJa7B7mQrNFmzMe/xyY8wqOHP3aDAJGP
-	 P1JPGt8tsG/n/R1eawnrSoT03M5Z412lCh7/D7ewp/I4jo1vwXnvUovV3lr2TixoPQ8Dc
-	 /3pW5sODAY8B/WdhatUWDI/WPRW1Qm+HgU2noA9PCSCrUuHEsLJPCFCBRg/oO4mhUSfCQ
-	 BUjs3kHsbdCSz1yJgjyfPfbXJW99XRTxYbiHFY0ibQ0MCqkh4dDOrB/X/RbnPRhJPohU4
-	 HNoeJWYmmPesmmyg4eHCekacZ6+WPusCF2qdVZhxBzSuP7L4ctbtuZMTKF2kx3LbanA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085680;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Af9VCZywyTQMThWUzxXK6NO/q0YGWoTS857ILrofZEc=;
+	b=274BfNqWy5f1h3ddDdkmu6lp1Q10Lg48B3+IO4aQQfvompTj7AeG/udiappBKeVBvDHj
+	 WrW43vcRnjfAu9gI1iNEpJgc4vffC2rfGALSkVFgj5jBFK+ZVfjsq2cROeEkWI/K5zYmL
+	 oW6y0OsJPT6nx37vYGvzqqXQHLC88+IgpNuh4p49cT/mU+/vtDcQz1hAmp1+XGRt+kzc4
+	 QcBV8Y34CCFDX5nE3MkGaca4rskIpThputV8Ra/4JAr6tSDQM+hqVCX0j5lDkBL5uxUaR
+	 whSM8fXrLH8woLgUUgyli9X4cq0u0wD14VEhlEHsKnO1DeIrJ7MD8ozqKmv1ESayE3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LBuqq5IG;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUU2n2ZC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC9C606A31A;
-	Tue,  1 Dec 2026 00:40:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC9C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4C4606A31A;
+	Tue,  1 Dec 2026 00:41:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LBuqq5IG
-Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKVb5A1362807;
-	Mon, 30 Nov 2026 16:40:34 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=FaSrp9iVC0b
-	XiM7YjhWitE4CeujQ1hpoHERhAA4E8BU=; b=LBuqq5IGuTsTre6ppURYjvWE2aV
-	5HC0OJi2BIiTRHnuaWXnrNga1O1dLYfGxUig/ZwyX+CBS7QMTyZiXxunFECmrclH
-	zASb7K1+eXO2Ac1kdN4dm8k9gWPjaRKEk6rfJMfPjOg4tQSwYCwu00jiAd9mlqAo
-	iecpbeVEstxlLiHakT9QNDuhq5O0vXZAhm7B5nz40qR0DwE6DmQK0J4xhToqP2Pp
-	HK8bQvdW3IMWKOLQqRwxLEoKieY85SJkw+qZSz/V6sBItKI5yshpOGb1qsK7MiG/
-	SwGFv+fK4sHKXxc/1ftEbM+SCj4UVCcF4AEwcqOYUPch7iSir3glY6WlfXg==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j7wnbpda2-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 30 Nov 2026 16:40:34 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
- 2026 00:40:33 +0000
-Date: Mon, 30 Nov 2026 16:40:32 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Kyle Zeng
-	<kylebot@openai.com>, Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net v2] vsock: only undo SS_CONNECTING when connect()
- fails
-Message-ID: <aw4XgGpua45NWjSt@devvm29614.prn0.facebook.com>
-References: <20261117-vsock-connect-close-v2-1-db5388323770@meta.com>
- <awf5zJTrZcgvdpOi@sgarzare-redhat>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUU2n2ZC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF741F000C1;
+	Tue,  1 Dec 2026 00:41:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796085679;
+	bh=Af9VCZywyTQMThWUzxXK6NO/q0YGWoTS857ILrofZEc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=lUU2n2ZCa5IK2wm2HDRv5tuGWyxe1QBeXWWQP1nJLsqy8iF4EAlFTKRK6An/mjHL4
+	 5SSwJLvNJPCcTjG1L4yz/MrN+JwHj49NIX6G9ciBmWywJKlb7ZXWVMTR+mYsewZ1/z
+	 DuyeUjn2tqiMJuTGm8kZ4yTFjC8fReYJJggO3la2u6Z2mKDyaCKRBEX3oMM12xhwnO
+	 Mj/BKWl3NcbDHAn0ciBUbUWND2YpC3RHB5eXEL6ZFKyB/4ARSeetlAiLZroAAwuKBN
+	 s9qswDX4ipuLyH5EsrKep7+ym90UI5693zKZVLLJW7A39+Vchdqi+0DHRJ048i8pl2
+	 Xwn1VQXODlDtA==
+Date: Mon, 30 Nov 2026 18:41:18 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Feng Tang <feng.tang@linux.alibaba.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Niklas Cassel <cassel@kernel.org>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Anju Zheng <zaj01616726@alibaba-inc.com>,
+	Kanchan Joshi <joshi.k@samsung.com>,
+	Nitesh Shetty <nj.shetty@samsung.com>,
+	Judy Brock <judy.brock@samsung.com>
+Subject: Re: [PATCH v2] PCI: Quirk devices with broken MRRS function under
+ PCIE_BUS_PERFORMANCE mode
+Message-ID: <20261201004118.GA403831@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,99 +62,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awf5zJTrZcgvdpOi@sgarzare-redhat>
-X-Proofpoint-GUID: uPJFxtjKd-vTSOLGsN1mc1HW_I3mSmwa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwMSBTYWx0ZWRfX5CiK6tAgrXf6
- SZjB42xXOiuV7z8mr/g/HilVwlx/eNRfp+eqm2+DMtJnzIxdX1K2gV4PhWavnTFMCa/apzP3pUn
- iKjhCTz/5TvlNiMRVg4Y1JyqDpBq2ov/noIXn+PTOusydvNRKNfsyoF5tf91Yxev7BtvfkUbYDQ
- V+UQLH4VELh/5pdiYfl48wM/Xwep05co5EwMfeeeAohqZsqRWitofzlYKMSlKoGIL9/1AC7DIiJ
- QA88dM3Wwi+l6l/pCs2DazgC/N/DvyeY11AsB7HQNAj2+GEs2Iu3vDf0rSwwZBkotXkms6c29OX
- i0xmpazMSMdvtwO8H7vT0LS4uEdPiwsyk0a3FmA7kxOGbxf5aaF1PCw7WHUdKkHhwFMwBTwotxX
- hUbxs6TMDhy072JPXmjmPjQw6ic4SjtS9LD1Hi8QEUVGSb9Kc/DhAXRKNtpDb/aQbXpKASEMi8A
- IhlRoixEBD2EihrEeXg==
-X-Proofpoint-ORIG-GUID: uPJFxtjKd-vTSOLGsN1mc1HW_I3mSmwa
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwMSBTYWx0ZWRfX9gpiWtbq+2Tl
- B8uCF+ACnIzEIdsaaG1mS0hAvjtVnuhMJ9RNvdLs8VNg8CYiBmw2OzqxmJeUfc1/vQELace0hEn
- cx8IpRtEGQJpOTqwxnN9hHV2qcB36MY=
-X-Authority-Analysis: v=2.4 cv=ct0OAF4i c=1 sm=1 tr=0 ts=6b0e1782 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=LG5T7v2SAAAA:8 a=MuRgy9yfNUNJtl-xkKQA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+In-Reply-To: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
 
-On Thu, Nov 26, 2026 at 10:25:41AM +0100, Stefano Garzarella wrote:
-> On Tue, Nov 17, 2026 at 05:34:09PM -0800, Bobby Eshleman wrote:
-> > vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
-> > can complete the handshake, setting sock->state to SS_CONNECTED, and then
-> > reset the connection, e.g. in vhost_vsock_reset_orphans(),
-> > virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
-> > connect() gets the lock back, it finds sk_err set and moves the socket
-> > back to SS_UNCONNECTED. Userspace can then connect() the socket again,
-> > and a connect() to a CID on another transport makes
-> > vsock_assign_transport() release the transport the socket was connected
-> > on.
-> > 
-> > Only move the socket back to SS_UNCONNECTED if it is still
-> > SS_CONNECTING. A socket that got connected stays SS_CONNECTED, and
-> > another connect() fails with -EISCONN.
-> > 
-> > Likewise, only move sk_state to TCP_CLOSE if it is still TCP_SYN_SENT.
-> > Otherwise a second thread blocked in connect() on the same socket can
-> > time out after the first one failed and called listen(), and overwrite
-> > TCP_LISTEN.
-> > 
-> > Fixes: d021c344051a ("VSOCK: Introduce VM Sockets")
-> > Reported-by: Kyle Zeng <kylebot@openai.com>
-> > Link: 
-> > https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
-> > Suggested-by: Michal Luczaj <mhal@rbox.co>
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> > ---
-> > Changes in v2:
-> > - Only reset sk_state if it is still TCP_SYN_SENT, so a concurrent
-> >   connect() caller that times out late doesn't overwrite TCP_LISTEN
-> >   (Sashiko).
-> > - Drop Michal's Reviewed-by since the code changed.
-> > - Link to v1: https://lore.kernel.org/r/20261116-vsock-connect-close-v1-1-43fb125973dd@meta.com
-> > ---
-> >  net/vmw_vsock/af_vsock.c | 22 ++++++++++++++++------
-> >  1 file changed, 16 insertions(+), 6 deletions(-)
-> > 
-> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> > index 1d7d53542724..ce958b48295b 100644
-> > --- a/net/vmw_vsock/af_vsock.c
-> > +++ b/net/vmw_vsock/af_vsock.c
-> > @@ -1704,6 +1704,19 @@ static void vsock_connect_timeout(struct work_struct *work)
-> >  	sock_put(sk);
-> >  }
-> >  
-> > +/* Avoid breaking the socket when another thread has changed its state while
-> > + * we were asleep.
-> > + */
-> 
-> Should we make this comment a bit more clear to explain why we are doing 
-> this?
-> 
-> Something like this (IIUC, please check and correct it)
-> 
-> /* Undo only the state this connect() attempt set. While we slept, the
->  * transport may have connected and then reset the socket (it is still in
->  * vsock_connected_table, so it must not go back to SS_UNCONNECTED), or
->  * another thread may have turned it into a listener.
->  */
-> 
-> The rest LGTM!
-> 
-> Thanks,
-> Stefano
+[+cc Samsung folks since this apparently affects a Samsung device]
 
-Your wording is accurate, I'll just use it as is!
+On Mon, Nov 30, 2026 at 11:43:17PM +0800, Feng Tang wrote:
+> During stability test with "pci=pcie_bus_perf" cmdline parameter, there
+> was a bug that running 'mount' on one commercial NVMe disk failed on an
+> arm64 server, raised PCIe RAS error of "Malformed TLP", and panic the
+> kernel. The issue can't be reproduced after removing "pci=pcie_bus_perf".
 
-Best,
-Bobby
+Do you have the dmesg log for this error?  The TLP header should
+confirm that the completion with data actually came from the Root
+Port, i.e., not from a peer-to-peer transfer.
+
+> The NVMe device has MPS(Max Payload Size) capability of 256 bytes while
+> its corresponding Root Port is capable of 512 bytes. When enabling
+> PCIE_BUS_PERFORMANCE mode, its MPS and MRRS(Max Read Request Size) are
+> both set to 256, while the Root Port's are both set to 512. But the
+> NVMe device doesn't comply with PCIe spec (v6.3), Section 7.5.3.4:
+> 
+> "
+> Max_Read_Request_Size - This field sets the maximum Read Request size
+> for the Function as a Requester. The Function must not generate Read
+> Requests with a size exceeding the set value
+> "
+> 
+> that it doesn't honor the MRRS setting, and sends out Memory Read request
+> with length of 512 bytes, and when Root Port replies CplD packet with 512
+> bytes payload which exceeds device's MPS, PCIe RAS error is issued.
+
+IIUC you have:
+
+  Root Port:  MPS=512 MRRS=512
+  NVMe:       MPS=256 MRRS=256
+
+and the NVMe device with MRRS=256 initiates memory read requests with
+length=512, which indeed sounds like an issue with the NVMe device.
+Do you have "lspci -vv" output for the hierarchy?
+
+There's a nice discussion of MPS and MRRS in the "Understanding
+Performance of PCI Express Systems" whitepaper at
+https://docs.amd.com/v/u/en-US/wp350, which claims that "every device
+in the hierarchy must use the same MPS setting, and the setting must
+not exceed the capability of any device within the hierarchy."
+
+In the PCIE_BUS_PERFORMANCE case, Linux doesn't actually observe that
+advice: it sets the Root Port MPS to the maximum it supports (512 in
+this case) even though the NVMe only supports 256.  Linux sets the
+NVMe MRRS to its MPS (256) and assumes that since the NVMe never
+initiates a read larger than 256, it will never receive a completion
+TLP larger than 256.
+
+I assume you've done similar testing on other NVMe devices with
+PCIE_BUS_PERFORMANCE and found that they *do* correctly observe their
+MRRS settings?
+
+> The problem can be reproduced on some arm64 server and Intel server.
+> 
+> This caused some data damage, and there were quite a few NVMe cards of
+> the same type damaged (though we are not sure these are directly related).
+> 
+> So add a quirk for this kind of devices which don't honor MRRS part of
+> PCIe spec, and under PCIE_BUS_PERFORMANCE mode, limit the MPS/MRRS of
+> the corresponding Root Port and its children to avoid the problem.
+> 
+> Reported-by: Anju Zheng <zaj01616726@alibaba-inc.com>
+> Suggested-by: Christoph Hellwig <hch@infradead.org>
+> Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
+> ---
+> Changelog:
+> 
+>   since v1:  
+>     * Limit the mps/mrrs from Root Port first, then top-down. (Sashiko)
+>     * Use correct vendor named VID instead of raw magic value (Niklas Cassel)
+>   
+>   since RFC: 
+>     * Add a quirk for devices identified to have broken MRRS (Christoph Hellwig)
+> 
+>  drivers/pci/probe.c  | 54 ++++++++++++++++++++++++++++++++++++++++----
+>  drivers/pci/quirks.c | 23 +++++++++++++++++++
+>  include/linux/pci.h  |  1 +
+>  3 files changed, 73 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+> index 27008e2ea5af..f7fa417e6dde 100644
+> --- a/drivers/pci/probe.c
+> +++ b/drivers/pci/probe.c
+> @@ -3025,6 +3025,23 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
+>  	return 0;
+>  }
+>  
+> +/*
+> + * Find the smallest mps of devices with broken MRRS function
+> + * under a Root Port, if they exist
+> + */
+> +static int pcie_find_sbmps(struct pci_dev *dev, void *data)
+> +{
+> +	u8 *sbmps = data;
+> +
+> +	if (!pci_is_pcie(dev))
+> +		return 0;
+> +
+> +	if (dev->broken_mrrs && *sbmps > dev->pcie_mpss)
+> +		*sbmps = dev->pcie_mpss;
+> +
+> +	return 0;
+> +}
+> +
+>  /*
+>   * pcie_bus_configure_settings() requires that pci_walk_bus work in a top-down,
+>   * parents then children fashion.  If this changes, then this code will not
+> @@ -3033,11 +3050,12 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
+>  void pcie_bus_configure_settings(struct pci_bus *bus)
+>  {
+>  	u8 smpss = 0;
+> +	struct pci_dev *bridge = bus->self;
+>  
+> -	if (!bus->self)
+> +	if (!bridge)
+>  		return;
+>  
+> -	if (!pci_is_pcie(bus->self))
+> +	if (!pci_is_pcie(bridge))
+>  		return;
+>  
+>  	/*
+> @@ -3049,13 +3067,39 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
+>  		smpss = 0;
+>  
+>  	if (pcie_bus_config == PCIE_BUS_SAFE) {
+> -		smpss = bus->self->pcie_mpss;
+> +		smpss = bridge->pcie_mpss;
+>  
+> -		pcie_find_smpss(bus->self, &smpss);
+> +		pcie_find_smpss(bridge, &smpss);
+>  		pci_walk_bus(bus, pcie_find_smpss, &smpss);
+>  	}
+>  
+> -	pcie_bus_configure_set(bus->self, &smpss);
+> +	if (pcie_bus_config == PCIE_BUS_PERFORMANCE &&
+> +	    pci_pcie_type(bridge) == PCI_EXP_TYPE_ROOT_PORT) {
+> +		u8 sbmps = bridge->pcie_mpss;
+> +
+> +		/*
+> +		 * There are devices with broken MRRS function, that they issue
+> +		 * Memory Read Requests with length larger than their MRRS, and
+> +		 * the corresponding Root Port may return CplD packet with
+> +		 * length larger than device's MPS, triggering "Malformed TLP"
+> +		 * AER error.
+> +		 *
+> +		 * Limit Root Port's MPS/MRRS down to the smallest mps of all
+> +		 * broken devices under it to avoid such issue.
+> +		 */
+> +		pci_walk_bus(bus, pcie_find_sbmps, &sbmps);
+> +		if (pcie_set_mps(bridge, 128 << sbmps))
+> +			pci_warn(bridge, "Can't set Max Payload Size to %d\n",
+> +				 128 << sbmps);
+> +
+> +		pcie_write_mrrs(bridge);
+> +		pci_info(bridge, "Max Payload Size set to %4d/%4d, Max Read Rq %4d\n",
+> +			 pcie_get_mps(bridge), 128 << bridge->pcie_mpss,
+> +			 pcie_get_readrq(bridge));
+> +	} else {
+> +		pcie_bus_configure_set(bridge, &smpss);
+> +	}
+> +
+>  	pci_walk_bus(bus, pcie_bus_configure_set, &smpss);
+>  }
+>  EXPORT_SYMBOL_GPL(pcie_bus_configure_settings);
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index de9bbccda21f..3c5441010628 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -6423,3 +6423,26 @@ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9750, pci_mask_replay_timer_timeout);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9755, pci_mask_replay_timer_timeout);
+>  #endif
+> +
+> +/*
+> + * Some commercial NVMe devices do not honor their Max_Read_Request_Size: they
+> + * issue Memory Read Requests with length larger than the MRRS the kernel set
+> + * (while under PERFORMANCE mode, the kernel sets MRRS <= MPS), which breaks
+> + * PCIe spec (v6.3), Sec 7.5.3.4.
+> + *
+> + * Under PERFORMANCE mode, the upstream Root Port may be set with a larger MPS
+> + * than the device, so it could reply CplD packets with length larger than
+> + * device's MPS.  The device then reports them as Malformed TLPs, raising PCIe
+> + * RAS error or Machine Check Error(for x86 platform).
+> + *
+> + * Flag such devices so that later on its corresponding Root Port's MPS can be
+> + * limited down to match the device, keeping CplD packet's length within the
+> + * device's MPS.
+> + *
+> + * This only affects PCIE_BUS_PERFORMANCE mode.
+> + */
+> +static void quirk_broken_mrrs(struct pci_dev *dev)
+> +{
+> +	dev->broken_mrrs = 1;
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SAMSUNG, 0xa80a, quirk_broken_mrrs);
+> diff --git a/include/linux/pci.h b/include/linux/pci.h
+> index d31a8d107b1e..adeafed52ff6 100644
+> --- a/include/linux/pci.h
+> +++ b/include/linux/pci.h
+> @@ -504,6 +504,7 @@ struct pci_dev {
+>  	 */
+>  	unsigned int	external_facing:1;
+>  	unsigned int	broken_intx_masking:1;	/* INTx masking can't be used */
+> +	unsigned int	broken_mrrs:1;		/* Issues read request with length > MRRS */
+>  	unsigned int	io_window_1k:1;		/* Intel bridge 1K I/O windows */
+>  	unsigned int	irq_managed:1;
+>  	unsigned int	non_compliant_bars:1;	/* Broken BARs; ignore them */
+> -- 
+> 2.39.5 (Apple Git-154)
+> 
