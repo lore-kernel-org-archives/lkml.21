@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796110090;
-	b=nXYA26r7T+1Q1FBd+fVBqtMhhBJjumLB0JWittRj2P6VFjSLgUuTxZVpWAAZAW1WFx3Y
-	 uQC+ILkaO8A4rzbDWCPClntbUuspPLYokRBc8TDukkO+/yWAx+/atTQR9D2bI7Z5P18Vj
-	 XSTu4IoJ6nL62ggmPcztObmE2pfjp8mkqB+92U/beuD+kcoYPvq89Y/7MZztAisv/zN4K
-	 qIx3M9eTlC/Q7M5LKzSq1dAb+y6TnzIa6Q8q9RPJySmgDpIgjWNl0pecmjIWLhIDNdXwy
-	 dshKpyGjrTeRLigbRYqYdAMu5Vjdkn56RC7QxLcWSzL3aCrDuz5qLKlbWkF90IC4tOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110090;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8eu4Xxg2uiRNfPHchFriRqyRr13m3xhmXKPCzVRg5K0=;
-	b=xd30Xl6zJHvEX+rDubp/uCWeftd4h84Ij/xmNLAuc+mSqPANgtcYNKYxT3Lzdp/m4JFj
-	 L8PyPP09uyJ8izJEGTMwi+EYLwTHsFl/vc1A7W80Lk4lFaFEmpYRH5ZzGI+mKqlyEY3n/
-	 QRvVnEU7fiasEKhd3qQO0y5JvIUve7jm/g+O+doGsdPkqjkTIt+KGN+glZAjHOKRLzpa0
-	 1ZL50cRR8k3AFV8EE4KbEoEmoKVdCbYwlb0N70J/Mj/IU6Opr0842WvmjtHJY+ypXcchn
-	 WywMcFCsgF/zATRNVLVa3n/2XF0crxc9n0cJg2fhfi41KbqVtQ66JRffjbOhndmU0tw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+cpd0M8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C55606A33B;
-	Tue,  1 Dec 2026 07:28:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+cpd0M8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796110089;
-	b=VM/vT9KYfOoLWpbN6inLucBVSqV0LiK8ja5LkfMjfaVdET79UiBGkUXv/iVRqMxAVFoY
-	 bUMAmi+esF7mG+e25vooPlVrio7GlDeptM/SZcbIuy0UtxdmTBR4lRQjVn6eDBVydzOhK
-	 3BZyU/AZZjepkmS4f7PmXQ/SUU4teZcL9JH4PAJ+zEoem1re5A5hLAeDcW/ZL8jTaJlMC
-	 f5uEDNGlH/iA8ySENkKiuNfxptJPqYqzVykf6o/iShu1NUr9qI5V0guEUkGgaPWSmjIBY
-	 6ZDjEaWusbH+RI01lBrT9Pd5PQF9A328WgrynnYwYLGPEzpLxajm0iu0/bLe1h7MYBQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796110089;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8eu4Xxg2uiRNfPHchFriRqyRr13m3xhmXKPCzVRg5K0=;
-	b=QPTEYBAXO1SW7tvmdTQoeo//RAoB/DqseXwmbaq5HJqPg9YHumxJrQlOyLB/dbWUv5Ll
-	 iGKk/jRDi3JwoV9eWgXMx6WrqYadMkh2ibvecaER2pWkOD3+WmdyrQYjKtay2NnK6kXXe
-	 0hLwG4mKZOBPRM/rH6kdK401XFnHF5VdmcsT6uZUVFjc3zy4a+QNPxqNPoutdIYerXYUE
-	 0XFxAUCP29boVuj1eZ9dgAz6dm30JBH7UFHPgHiPo0j7fPccZjPnEsOcFqVE5Gz2stgW4
-	 4Huyj0CsAk/3sm9Na7bMzGWwDK866mdPejOXH9CMDZcHt4UZK+xBuxFfB6wYGtIohGA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796110172;
+	b=3tH9kpEkjMXl56jYj+V0SYQ6u6emivAf4hVKrX0EoqDw2m4OZIm9SLhn1OBdVi/7lKdv
+	 c3HddYacYYzKvQh12jgvT35rbOWF/2a0ehbbDd6yyIie0Zz2UwfIMiH49xo4iAUIWeQuC
+	 XkkzOlxtfj6B7KnaEr+aq2/9eWySJRmmRDx30zUgmhcMcoJD39rKWd44B45K3MLXrMzOc
+	 GMmcPoF8ump6EooxKJaCjMLSHU6UlyA5xfitpAX3haBOHfMrqSQjRajAgleSErz16CtvM
+	 7424EbGeYiIQcC3sJENzJS5hBlgSMrn6NA8Y/c6s54OlG9pdig5iknAg8x6X36n2tLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cJiLL8+T8tYpHdmt4VSZ1etHw4P4094+RTOZZ+OGXYY=;
+	b=jgKnIj5xACBjdX14beZp66I9P8vclBvUsn+rRmWsheycMgKcD2l2R8kqOrgmfU0nS7Xn
+	 dvyJ2V7GJ8XzTwwmHxfAZSvuibuW3VR1O+Uy1V48EjgSv0nK5fwQA1YzJ7DEfs5xueZE3
+	 LsGcIOUF4vXNKl/Ix1mAkkD1b4WBF8baoQfW1XRGNMMlVabbDvol5aljEnDKaLLPp+lMq
+	 aTP52Jo+iRV0Miq+DOC5WwHZ6r3/mQAtbaT4B0Y2OwLZEE5pI/vSNe8GculArpE+Dk/Xa
+	 g8KnoXmWL34XVp+IBA5fnz+FrwEk/WEPw4CgPw/8HB+ZcL9y06/RGCxuzRrttkmplxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fx0QrCgl;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0CB361F0089A;
-	Tue,  1 Dec 2026 07:28:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110089;
-	bh=8eu4Xxg2uiRNfPHchFriRqyRr13m3xhmXKPCzVRg5K0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Q+cpd0M83E8y4NhWSJ5IqbAodfs3VVTbgtSZhFhOkrB44D7rKxnpILictaB8943MW
-	 3JuYUaT3U447JJ/pHjUx6pnFUGrZG+Fkn9fCzJ8294peotkD5vTrNkxsCRj8HfTzM9
-	 Dg1a5A1qxlR5yavwr7rmfNivFnm97T2eq6vpAT08OMXOuW1xBA6bdHi/W5q0SlIuOY
-	 jVIeb7wRnKwkpmUTmktTPSBQSvZsdVBpirwEHWY9CCZ/BjilOFWfWUPm/vXHqPJINg
-	 kLX/IL5C/EnpMvjhI0WuQtzafHG4iC3K6cNKOkRAiJ/MywrqLeLOdCdazdTCpmhAG5
-	 6/fQT1Y17G2QA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 868CB4EC41;
-	Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 07:28:09 +0000
-Subject: [PATCH 2/2] accel/rocket: Reset the core before detaching its
- IOMMU
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C48A606A33C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C48A606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fx0QrCgl
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490b7266f7bso684702f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:29:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796110167; x=1796714967; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cJiLL8+T8tYpHdmt4VSZ1etHw4P4094+RTOZZ+OGXYY=;
+        b=fx0QrCglCXWcxHY4eLiBCmmzAR6smhlRvwWpi8kClfjv16UHbgasaTGNuiuf1IkyOE
+         zXs0nllZeQNb5/QiK+qMbWV19hJkleTQxa6m1vOBtorNdhrFrjXKtPE5PwolDRqw/P0Z
+         KNFL7LI0/IJjWpxnRS8PvHL0hsCGyD0Dc/koDW2YbZkST8LOtpWCALGx32qc5qsrVOn9
+         3PAAV6mG6/p+vV+/wW6nByXvdD4liqbavE4z1MKfogt4IM3EDVCQVMY8ru4g2/LXAPe7
+         OwmAvxnuOj+NNPqTKq/1gTsWuoQnnll7qUQ2dJxg8hNdATLFqRcq5iWWXHmnv0rMxHlL
+         fdYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796110167; x=1796714967;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cJiLL8+T8tYpHdmt4VSZ1etHw4P4094+RTOZZ+OGXYY=;
+        b=UtCZnmAkay3UpSVBKH0HcMZO1xsqc3Paam4NQcatsNo8rWgFVqZ/14p6vXx+0rxm/A
+         /Llt1d9GMfoh2uJN3LweKSDZ3YIl7+Rgg9IvdCosMLPg9VBaZlBlksJdgPWLnxiYQBhi
+         MahMV1AoQ3ey2pQSdTmG/BxT8l4BvZ9ISCxVmFTRVpVX1QnCRlN9+0io1F9L9uava1Q4
+         dz0M3DfHpvwT9ubUtryhfLiG9/sLCwSuLteC2psMvuSj25NMMOqKjPn+/qbJDLrw0j3C
+         W6xLxes4H3F5IMWiRhz48LOMqk1MyuuSrgS6J5OCb56ujoSPkQJtbCNVKFtJYbZA09Ku
+         At4g==
+X-Forwarded-Encrypted: i=1; AL+hErGWPCnf5tpNjt6yzjSsbJwv9+VcIi+LuINOg+LPKl6Q7GjUHQ1xgTfYVet12ysBHd4ezb+XqL8pBMPRZSo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QcYz5M4sBq5tDDbQQwNCZ2gdy2utAx33B84Pl5/oxU2ZDchnO
+	7tPgAwElXcY9Tvz+1nGlzRixh8irDxbtgXJkdGtl61bVZtKvdktZtDYL
+X-Gm-Gg: AZFdTZe2GAl2tJQd/anZGu6MswUMZcA8Ob1vUBSlQQwbCfkvsKZGn/a2TQSUIo1X2PB
+	d0INi3kSRThnZADT968Hjb+B4H3uixh2Y4s6Bh4Q3VhqQ6OJpigihvXVDgnazQDlM8pmZ40OIAr
+	hlNTYP9vaFlChCUMsj/+bbXRlufY1kvMXlZTJGblPlD/vNp2ZoJv4jmIP2AOuDkxgOMNnL7PlS/
+	5roHW+JGLeUWdNg07svwFnGAPre+no0NOBC0LuKkrZvewZ0UFh1L4zYxk9Vga0GHIdEEQb43N1r
+	5uCFx9XK3Luc16N+jNOOAIawkQNDcMBZSr5/OafoXYHZwaXrHmFzrh2hTQh3P7r+WsNLLCOGhN9
+	wQ4MWwfSEk+LQyvkrzllkeoR2fxyr4GE9JaLzxskf3YuyaxLjR0Zf70z/b1QERcDoqVns7dYOmi
+	AgshOpDXIFsw/QUUOG1QuB0NV18aw2OrCynIZY5Lk6FHmBbA2m3oX5+Ioj9qhE8ru5KVHPknDaF
+	E494v4I9sQ7s2F2x0w3Xw+CrNRkxZ4RjTINIAQa47Tmu7tbwl/YTl66KkYqQ7T/fNZlKIkKP+CC
+	SFodKBDcnpd0NqpYi8rMeUHzga8TdFkYf40aMQoAqbs5kDVMTQwfXdV95u1rN0SZXHA=
+X-Received: by 2002:a05:6000:2f87:b0:48f:bb47:3d68 with SMTP id ffacd0b85a97d-4abaae41e22mr71023730f8f.1.1796110166637;
+        Mon, 30 Nov 2026 23:29:26 -0800 (PST)
+Received: from localhost.localdomain ([193.255.169.14])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm58213438f8f.46.2026.11.30.23.29.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 23:29:26 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	Simon Horman <horms@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Kyle Pepper <cochcoder@proton.me>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+Subject: [PATCH net] nfc: nfcmrvl: free skb of deferred TX URBs
+Date: Tue,  1 Dec 2026 10:29:22 +0300
+Message-ID: <20261201072922.16127-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,83 +100,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-rocket-fixes-v1-2-986c3e5ceb44@gmail.com>
-References: <20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com>
-In-Reply-To: <20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110087; l=1605;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=vjCh/lz8Uv74AztS1spIjefsawlLtWQrhTkv0ZshJKs=;
- b=x6bTvOT5LRygLIKbuDGH0hsJIAMs3EMNWBaJqrXUahVT/CbYEBF6ChUoXjQIrWToixFxp5a6K
- E6HPvqMwtDND3oM1QKjPBs4Bth/vzb4VK/W+oc6hzjX7zZue+VUAHGX
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+While the device is suspended, nfcmrvl_usb_nci_send() does not submit
+TX URBs but anchors them on drv_data->deferred, so that
+nfcmrvl_play_deferred() submits them on resume. Until then the driver
+owns the skb in urb->context, which is normally freed by
+nfcmrvl_tx_complete().
 
-Midgy Balon posted the same change in an RK3568 RFC series [1].
+When these URBs are dropped instead of submitted, only the URB itself
+is freed:
 
-A timed-out job leaves the NPU master hung on the bus. The IOMMU then
-cannot enter stall mode, the detach fails and the IOMMU core warns:
+ - nfcmrvl_usb_nci_close() and the failed path of nfcmrvl_resume()
+   discard them with usb_scuttle_anchored_urbs(), leaking the skb.
+ - nfcmrvl_play_deferred() frees the setup packet but not the skb,
+   both when usb_submit_urb() fails and for the URBs left on the
+   anchor after that.
 
-  rk_iommu fdab9000.iommu: Enable stall request timed out, status: 0x0001cb
-  WARNING: drivers/iommu/iommu.c:157 at __iommu_group_set_core_domain+0x5c/0x98
+This driver was based on btusb and has the same leak that was fixed
+there by "Bluetooth: btusb: free skb and setup packet of deferred TX
+URBs" (in bluetooth-next). Commit 8a4d480702b7 ("nfc: nfcmrvl: Fix
+memory leak in nfcmrvl_play_deferred") already ported the earlier btusb
+play_deferred() fix to this driver, without the skb.
 
-Reset the core first, as the vendor driver does.
+Add nfcmrvl_free_deferred(), which frees the setup packet, the skb and
+the URB of every URB on the deferred anchor, and use it in
+nfcmrvl_usb_nci_close(), nfcmrvl_resume() and nfcmrvl_play_deferred().
+Also free the skb when usb_submit_urb() fails in
+nfcmrvl_play_deferred().
 
-Link: https://lore.kernel.org/r/20260613070116.438906-5-midgy971@gmail.com [1]
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
-Cc: stable@vger.kernel.org
-Cc: Midgy BALON <midgy971@gmail.com>
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Compile tested only, with W=1 and sparse; I do not have the hardware.
+The same fix in btusb was verified on a ThinkPad T480 with kmemleak.
+
+Claude Code pointed out that this driver shares the btusb leak. I wrote
+the fix.
+
+Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
+Fixes: 8a4d480702b7 ("nfc: nfcmrvl: Fix memory leak in nfcmrvl_play_deferred")
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
 ---
- drivers/accel/rocket/rocket_job.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/nfc/nfcmrvl/usb.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 32926afb0144..8bc0b80d9190 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -427,15 +427,17 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
- 	 */
- 	scoped_guard(mutex, &core->job_lock) {
- 		put_job_ref = core->in_flight_job;
--
--		iommu_detach_group(NULL, core->iommu_group);
--
- 		core->in_flight_job = NULL;
+diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+index c7f2afe00..3944f0307 100644
+--- a/drivers/nfc/nfcmrvl/usb.c
++++ b/drivers/nfc/nfcmrvl/usb.c
+@@ -162,6 +162,18 @@ static void nfcmrvl_tx_complete(struct urb *urb)
+ 	kfree_skb(skb);
+ }
+ 
++static void nfcmrvl_free_deferred(struct nfcmrvl_usb_drv_data *drv_data)
++{
++	struct urb *urb;
++
++	/* Deferred URBs were never submitted, so their completion won't run. */
++	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
++		kfree(urb->setup_packet);
++		kfree_skb(urb->context);
++		usb_free_urb(urb);
++	}
++}
++
+ static int nfcmrvl_usb_nci_open(struct nfcmrvl_private *priv)
+ {
+ 	struct nfcmrvl_usb_drv_data *drv_data = priv->drv_data;
+@@ -212,7 +224,7 @@ static int nfcmrvl_usb_nci_close(struct nfcmrvl_private *priv)
+ 	usb_autopm_put_interface(drv_data->intf);
+ 
+ failed:
+-	usb_scuttle_anchored_urbs(&drv_data->deferred);
++	nfcmrvl_free_deferred(drv_data);
+ 	return 0;
+ }
+ 
+@@ -380,6 +392,7 @@ static void nfcmrvl_play_deferred(struct nfcmrvl_usb_drv_data *drv_data)
+ 		err = usb_submit_urb(urb, GFP_ATOMIC);
+ 		if (err) {
+ 			kfree(urb->setup_packet);
++			kfree_skb(urb->context);
+ 			usb_unanchor_urb(urb);
+ 			usb_free_urb(urb);
+ 			break;
+@@ -390,10 +403,7 @@ static void nfcmrvl_play_deferred(struct nfcmrvl_usb_drv_data *drv_data)
  	}
  
--	/* Proceed with reset now. */
-+	/*
-+	 * Reset before detaching: the IOMMU cannot stall while a hung job
-+	 * keeps the bus busy, and then the detach fails.
-+	 */
- 	rocket_core_reset(core);
+ 	/* Cleanup the rest deferred urbs. */
+-	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
+-		kfree(urb->setup_packet);
+-		usb_free_urb(urb);
+-	}
++	nfcmrvl_free_deferred(drv_data);
+ }
  
-+	iommu_detach_group(NULL, core->iommu_group);
-+
- 	if (put_job_ref)
- 		pm_runtime_put_autosuspend(core->dev);
+ static int nfcmrvl_resume(struct usb_interface *intf)
+@@ -427,7 +437,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
+ 	return 0;
  
-
+ failed:
+-	usb_scuttle_anchored_urbs(&drv_data->deferred);
++	nfcmrvl_free_deferred(drv_data);
+ done:
+ 	spin_lock_irq(&drv_data->txlock);
+ 	clear_bit(NFCMRVL_USB_SUSPENDING, &drv_data->flags);
 -- 
-2.55.0
-
+2.56.0
 
