@@ -1,91 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122302;
-	b=K2YkNt75Q3iX2u203l6V4pWl7iel+M/ZlPUcQaq68uoWbXHfvIxYZq7B0aBQmBGZCaa4
-	 GIRQZORutUB3G7EKpbGbHpxCkTl4raiRyMeHD3/QulUWK8Q2YmovFJdIkuDKcwQKlRB0+
-	 wstux32xYmnOt1MXVjrkEITNwiibQ4xq44nek8EkHjfSfvhySM5BTi7tB60XzlW12guzx
-	 k2IMXIVcytuh1p5VlQ2yEK0RRYbDziAJet1J3818Tk77enOrpj5SWY4yoDUp6PhjUZqnU
-	 NbrFJ7/+hBUczLA0dnxz4QQdZCijaqtXIlCGsgU+K22+8+IzBdpDZozeVZHA7J60fvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122302;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IarPqamQ3gHeT98gahZhPmlzX37Unmsx83FvZHgFMTM=;
-	b=GZcAYA6cBXY75G3kVq0PNkC7rjtEoDsl5jtYH/WWJCtnBBq/JwNKVnFFCy5eQTi/+klw
-	 HTvPYB3SuPAhksrqeLIz0Whtc1DvUKOAWFVZp5HKaE+Z9FqCjrBBrS1eNU0cqYtzung5Z
-	 vHYO7sEHqZyA4l/E69m6LFoT/ZIwd3VdSPtI3l6PtJVyXzA5gAWr3uQV8myrpiewcx9jf
-	 MIgRFYVjQQPKYzPQZUyEzb/5bo6MQDp2zYa2M5RCfqh3Ec7y98GIxhXB2l8syWokHyJCc
-	 +V9o/UBE+Mp8Lz58x5FD8eU/GyrzPr1HFi2JaDumuoweGyEa8DurX2g/9+xr8D7JclA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTDqsF3T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796122320;
+	b=mDj4QkvxZU2Rp8exzV7i4oOnDbqGSKF2GdlHdmiD/W8OdUeUMoPDY7sFweLeflneigOd
+	 mXKDN4p1O4meB056/Fjg9XXFmyq0qwKswITT0kYa58XirmATbtZpgcAvzANWyqh1JnpAQ
+	 75wkTiUZchnU8BMikJf/e07VKC3WS3+aB2kaljVKJZNdr+JOZQFlakzF3Ut5KFWqc5Mo3
+	 /uYwszd3tJpY5ChK7eepSWR7A9Nb+j7azkQqWLktu4/D+L7Q7GevLRzvGhF8Sx4JNYXF7
+	 wAybkZpnrciuYj4gCQEB9toRUXG/qkQbAwIJYonFkbhXi1CuJIyo9vs1lZ3Rhk6A3GA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122320;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+	b=ePpAoQ0lYr8Q26AFXNj0QtGgZp8U7+ubK/S0HW3/WKNGrJ+8/px+kbhrGX5P1xfwLXV7
+	 ScF5hKDWp7AvqTk5z90/+IM9O2a//simBQoiiBKs3TA7OZwzluk3upcESY6n0qOkqk0xL
+	 +7m7Ks74mIUb9e6j99yblS9S7KsPKWuJ4zDi1jui4kY+Iveb5c0XapYcy/IgJh9smhUbS
+	 ri6VbnBxUNP6w6/u5Ha7ZI2BoQ5rhKiFyafojPLG1fjE3LyIJYGjfz1zaG+m0UqhQjejY
+	 s/VIWrhAgp/pZH6DDeVMt/QLT2i41R7AYrDHtDn1dTKZ4ZlhR654kFMGQuvclSpRdAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXLFszeO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02515606A31A;
-	Tue,  1 Dec 2026 10:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A980C606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A980C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTDqsF3T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ED041F0089A;
-	Tue,  1 Dec 2026 10:51:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122301;
-	bh=IarPqamQ3gHeT98gahZhPmlzX37Unmsx83FvZHgFMTM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OTDqsF3TZWvnB6867bZok3SELcTHTcQYRxsMVaLWWpsf1wFSQuybVxmo2cZxSqRPq
-	 20+3kCL+W5B5D+p3J1Cf2mGvtXiy8jl1n4gcTCmgPiUuzFanhfUpAnIN7kmnQ1rvxK
-	 E1+C56/9Vm7IE5z0L+07ONYZ1Xi1pyHiYY2wTv4MxSAxyNXUMP407ncPjtHUxkuinO
-	 eKKeYoflTzY9WNXrAE1X+AbCoE0ykRkcKP1OGsOtmwjJHP3qNmlD2svfKzmwiX17cx
-	 t7+zo/Armdl6Rj1dd0hpzuFYW+Jc7qfT0zQfCBnmDI2MjgQG7iX0sjWVOwMg1wScQE
-	 AVSmW5myCmNGA==
-Date: Tue, 1 Dec 2026 10:51:30 +0000
-From: Lee Jones <lee@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?D=E1vid_Vir=E1g?= <virag.david003@gmail.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Ajay Kumar <ajaykumar.rs@samsung.com>,
-	Alexey Klimov <alexey.klimov@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Andrew Bresticker <abrestic@chromium.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	GyoungBo Min <mingyoungbo@coasia.com>,
-	Hakyeong Kim <hgkim05@coasia.com>,
-	Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>,
-	Jayati Sahu <jayati.sahu@samsung.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Jesper Nilsson <jesper.nilsson@axis.com>,
-	Lars Persson <lars.persson@axis.com>, linux-arm-kernel@axis.com,
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Pankaj Dubey <pankaj.dubey@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Raghav Sharma <raghav.s@samsung.com>,
-	Rahul Sharma <rahul.sharma@samsung.com>,
-	Ravi Patel <ravi.patel@samsung.com>,
-	Sachin Kamat <sachin.kamat@linaro.org>,
-	Sam Protsenko <semen.protsenko@linaro.org>,
-	Sathyakam M <sathya@samsung.com>, SeonGu Kang <ksk4725@coasia.com>,
-	Shin Son <shin.son@samsung.com>,
-	Smitha T Murthy <smitha.t@samsung.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Sunyeal Hong <sunyeal.hong@samsung.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Tarek Dakhran <t.dakhran@samsung.com>,
-	Thomas Abraham <thomas.ab@samsung.com>,
-	Tomasz Figa <t.figa@samsung.com>,
-	Varada Pavani <v.pavani@samsung.com>
-Subject: Re: [PATCH 00/12] clk: samsung: Fix power-domain, bus clock, and
- missing PLL sentinel bugs
-Message-ID: <20261201105130.GH90630@joneslee-mac.roam.internal>
-References: <20261127180416.3277544-1-lee@kernel.org>
- <179610111308.42450.1278226435216362699.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXLFszeO
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-53ec9237600so5277507b6e.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:51:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796122319; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y15KFDl3kbS7q3D2u5utvDAyvYuj2KTrxIY9nULq9Qt7yWmM+IqnOH+ji+AI0d1IC8
+         LWqwDhEmR4GgKG4Hs6grIS6PFXknNK4gS64HRyACxjcs6XP6IX3EmX+nOGU88q08sw1s
+         PbXOTh9IVQ+THDECQQxyElF4JCHS1E+tHcbrchB/Iyy3LVHMaAyvN2eNN5iKWjqZ0iGI
+         jRMKwSMF19IhoqADbDplHOBpv+q22GJoAnuRatggqsJih2dY5PTVfouRoUS95fz8dNkN
+         wVcmxpI+Hrhiaf3P0Rs4+Zc9ZIo3RPnlinvSKVHOZzXWW5dvTAecHCfks3NekR4K/F4f
+         bbJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+        fh=f5msOYEd/gAUnoyokrrJmUZbbTo2u9F1M/dwedQxzyM=;
+        b=UF3i0pqim7wbrNUHH0gqDlriCcTqUDqMD1M6e4rOVcOHWWP+zDeLrvzOyc4SW+kn1R
+         wTj5ALNy6zIFXgD3CK+7B/3JIQQDiBqdMQkVB8DdcfL6VChWF2SlXGhkK6cOFUUfMoRW
+         z9AuUE1qZfhlm8uaXf20fBNfCXjaZZmIoh0kZZUyHPvzBYWkxm3/Igu/rzdRx6WS5koU
+         S9Hn+4Ysh8ALYRiJ8shfp7J73y//7nLUZN+IEJiLhAXFQf6ljE6EyLqNey0hWg2sVpVi
+         hk5WC6On5vssMsnv5UXSMOZ89Rfmzh/VVXzuB2BKJOTcBkEp4RfYs6j0Vs4X9DrJfeIG
+         gDTw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796122319; x=1796727119; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+        b=RXLFszeOJFN7ws8RqTRZC9ocsdjOoTRu2bFevEohamiXNRRsbdfN29tMdvyQpnKizH
+         lbwTuSyhxPt6kSF0WgOcw06XXj/1bGyZ0PV5erLsz8wKuKkVxvOPNyj8OrIofCDvUNbe
+         TJHScfAZtdnfWwKZsNcbH1L5UZ0kF/e8gNFuhErKlh3ziPTf77KUX5hwCrmNP/McKpU4
+         prs0vgcJ92rH28nqpCbB6qOI52Zgzqv94cSKmvK4F05fFpCXEfu2nHDFXG4ky+wLpIan
+         RPvPDmw42ZYq01FJ9s9hayHb2AbjcFiyD06jA/h+fqoBQxSsy33OX5Bo9Tm7JgjJN8o5
+         Lujg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796122319; x=1796727119;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+        b=1Rz9R2pNNKxKrJh+Jf5D2Ev+x+dnhWaIho3FCBwqcZ/SOIzAFQkmx1z2RusAR0e/ap
+         O9yrawR5HEGQKy1BYw+/Fn4/IXWiSUH1lPmUXvGZxm1pKRvFjJmBLX2wrY4M023WGAPS
+         IyoZG8SH3i61AXfmnrWDcoGYwfqFJtq4gbNhGdF4krsHV/fQQ2zbo9k2BmzXdxjz8Nil
+         6YcCYAya9bopHboCEdV2r/KVA9LtKJey+GCsBeVjtSu3JPlzQCQH6FWeidSKfSeTESFw
+         Hn/gj8fYcejR6XDG3TmpfSV+20Za4Iba5opLCZfiKTr+QdHqsqdZlnRdzOacJ1dlngCm
+         HOVA==
+X-Forwarded-Encrypted: i=1; AL+hErFvl3tV+saIYpXk5W5T0xsRk7Xx3+SSU9UIqYE+te5ZtWtoIMPlq1uZ34lnZ9wo+ccKW4KwpIFAmWhKt5s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nkASgHexrg8Qn9eumJ0WX8AWpaF3ECtZD9o0ai2yJGogRXYI/
+	96/Grsz/q/HN2dbHfQapMcY1f5/HfBRqxwDUWg1RKEIvDw5HnPhuIMUDpQ8dsp4SzXQzF7/mmcO
+	2RIYwY7dAwfw/e5C/EjnespARrPXAxTg=
+X-Gm-Gg: AZFdTZfWrLpFRMYPWnJjqa9zNuomS/Nf+Yp53hcSCyJQ1OW9SnkFa+uhSyN5B0/uAkG
+	afgdY1tYEsLL88ZH4ijBpRAW/C4DMdhBvpuWPnLDPzOTreONcbkQLkzoFt84sBeEu4I3zU+HPst
+	H3OOKh2tZGFozNOk961iMhbV15aW1wVCHlSsxLf0qxfRBiSzThlW8JPggKGTVRLRUydR9rWC8v2
+	HtT/2bxxO2HOsntD4D1S2A4IV2mov353vSqk90iZoa5a8uB/QZtxvGJdCx+BQiPfQu86ZxnLtL1
+	mTLSB00JX8Y3od1yfIMgdwzUWvbFGkPYE7+el+SxaivaK5ZbPou4gP82nWPD+dIMeGRR68Hw5iN
+	CjGQR+mgBb5h6AQ8z+JQamV4t66HJxXvLj+lBMdT7ls5cKq7sZ12JZMECOObD8IYOcw==
+X-Received: by 2002:a05:6808:3193:b0:4cb:f21c:a794 with SMTP id
+ 5614622812f47-57a0ac257d3mr39795770b6e.28.1796122318680; Tue, 01 Dec 2026
+ 02:51:58 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 1 Dec 2026 05:51:56 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 1 Dec 2026 02:51:44 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,52 +105,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179610111308.42450.1278226435216362699.b4-ty@b4>
+From: Lee Youngjoon <getfeus@gmail.com>
+Date: Tue, 1 Dec 2026 05:51:56 -0500
+X-Gm-Features: Aa3M54pivJnHO7ePPmprNgaqqP3t_iOPvscedcgBJjkIt5ez7U0HqvnY6aG6R98
+Message-ID: <CA+m4KrCh1XOQ7GzVYtUYaZ43TzXbQBf7tzhypxwVi4Mr24qYmA@mail.gmail.com>
+Subject: [PATCH v3 0/2] usb: typec: ucsi: gaokun: Validate and defer port updates
+To: Pengyu Luo <mitltlatltl@gmail.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 01 Dec 2026, Krzysztof Kozlowski wrote:
+Hi,
 
-> 
-> On Fri, 27 Nov 2026 18:03:08 +0000, Lee Jones wrote:
-> > clk: samsung: Fix power-domain, bus clock, and missing PLL sentinel bugs
-> > 
-> > The first two issues were reported by Sashiko; the remaining ten
-> > patches append missing zero sentinels to all remaining Samsung PLL rate
-> > tables, following Krzysztof Kozlowski's request on the Exynos5420 fix.
-> > 
-> > This series is based on krzk/linux next/clk.
-> > 
-> > [...]
-> 
-> Applied, thanks!
-> 
-> [01/12] clk: samsung: exynos5-subcmu: Detach power domain on add failure
->         https://git.kernel.org/krzk/linux/c/35bcad3721bf4bc8165a1f9346c7f6f28e4ce281
-> [02/12] clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
->         https://git.kernel.org/krzk/linux/c/d809eddb87122780b611a05e3223534198cdd96e
-> [03/12] clk: samsung: artpec8: Terminate PLL rate table with sentinel
->         https://git.kernel.org/krzk/linux/c/bfdf1f907b6845893448ca0646b2680d234a68fe
-> [04/12] clk: samsung: artpec9: Terminate PLL rate tables with sentinels
->         https://git.kernel.org/krzk/linux/c/df528ec0a5d5e8bb1c8d5a7e2a5342093223b792
-> [05/12] clk: samsung: exynos5250: Terminate PLL rate table with sentinel
->         https://git.kernel.org/krzk/linux/c/a630e915b1846ddc80938d192750930d351b81b0
-> [06/12] clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
->         https://git.kernel.org/krzk/linux/c/927468d80fde959cf529ff69f1746030eafa1d36
-> [07/12] clk: samsung: exynos5410: Terminate PLL rate table with sentinel
->         https://git.kernel.org/krzk/linux/c/1515365d0a2d44806c93f3256e73bb94aea6d85b
-> [08/12] clk: samsung: exynos7885: Terminate PLL rate table with sentinel
->         https://git.kernel.org/krzk/linux/c/2eeb088d46d2958e88b4ba835e9c9ee5bb3a6b9e
-> [09/12] clk: samsung: exynos850: Terminate PLL rate table with sentinel
->         https://git.kernel.org/krzk/linux/c/32769da72fd47a7a8dfb812c89538bf08b8d0487
-> [10/12] clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
->         https://git.kernel.org/krzk/linux/c/bdf2c06bc5fdd91fbf00b3d4f42ad696fb5d18f8
-> [11/12] clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
->         https://git.kernel.org/krzk/linux/c/540bbcf0ac8f2c3d167da6d455ea53564749768c
-> [12/12] clk: samsung: fsd: Terminate PLL rate tables with sentinels
->         https://git.kernel.org/krzk/linux/c/eda1eb4ef988b0bf701c55a7699e868f60f80502
+The Huawei MateBook E Go EC reports connector changes (0x21) and USB
+port updates (0x22) on the same threaded IRQ. A failed port-register
+read can cause an empty acknowledgment. Waiting for a USB event inside
+the connector callback also blocks the IRQ thread that delivers it.
 
-Super.  Thank you Krzysztof.
+Pengyu pointed out that the proposed EC acknowledgment fix used a fixed
+port count while the UCSI driver read the count from the EC. In v3 the
+UCSI driver validates the initial D3 count against the register layout
+and uses it to select the port. The parent writes the resulting mask
+to D2. This uses the existing D3 read and preserves the zero-mask
+acknowledgment for a genuine empty USB update.
 
--- 
-Lee Jones
+Patch 1 replaces the PAN ACK patch in the platform series [1] as well
+as patch 1 of the previous USB series [2]. Please drop the earlier
+PAN ACK patch if taking this version. The separate short-I2C-transfer
+fix [3] is still needed and applies independently. Both in-tree users
+and the EC helper change together in patch 1. Patch 2 retains the
+two-second deferred recheck for each connector.
+
+Changes since v2:
+- Derive the active port count from D3. Use a single byte stride to
+  bound that count and index the port data.
+- Construct the ACK mask in the UCSI driver and pass it to the EC
+  writer. The EC driver no longer needs a connector index or sentinel.
+- Rebase onto usb-next. Keep both patches marked for stable.
+
+I cross-built the arm64 Image and modules at each commit. To exercise
+the firmware interface without reconnecting a cable, the host test
+supplies D3 replies at the I2C boundary and records the actual D2
+frames. For a one-port reply, mask 0x02 produces no D2 write. For a
+two-port reply, mask 0x02 acknowledges the second port. A real event
+with mask zero writes zero, while a timed-out recheck with no matching
+update sends nothing. The tests also cover changing port counts and
+pending timeout work. The short-transfer case was tested separately
+with [3] applied. I have not run this revision on hardware.
+
+OpenAI Codex assisted with source inspection, implementation, the mock
+tests and drafting this series.
+
+[1] https://lore.kernel.org/r/CA+m4KrC4-oEkg2_+_B=kn5ObqAd1ZB+f+hpe53Cmqx47LHnGDQ@mail.gmail.com/
+[2] https://lore.kernel.org/r/CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com/
+[3] https://lore.kernel.org/r/CA+m4KrCviR01-RnsX2RkaCUr_iXHbQjObtdiUmRfZm8ooOGWYg@mail.gmail.com/
+
+Thanks,
+Lee Youngjoon
+
+Lee Youngjoon (2):
+  usb: typec: ucsi: gaokun: Distinguish empty updates from EC errors
+  usb: typec: ucsi: gaokun: Defer missing USB events per connector
+
+ drivers/platform/arm64/huawei-gaokun-ec.c     |  16 +-
+ drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 147 +++++++++++-------
+ .../linux/platform_data/huawei-gaokun-ec.h    |   4 +-
+ 3 files changed, 97 insertions(+), 70 deletions(-)
+
+
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
