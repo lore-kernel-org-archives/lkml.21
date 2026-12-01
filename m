@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110172;
-	b=3tH9kpEkjMXl56jYj+V0SYQ6u6emivAf4hVKrX0EoqDw2m4OZIm9SLhn1OBdVi/7lKdv
-	 c3HddYacYYzKvQh12jgvT35rbOWF/2a0ehbbDd6yyIie0Zz2UwfIMiH49xo4iAUIWeQuC
-	 XkkzOlxtfj6B7KnaEr+aq2/9eWySJRmmRDx30zUgmhcMcoJD39rKWd44B45K3MLXrMzOc
-	 GMmcPoF8ump6EooxKJaCjMLSHU6UlyA5xfitpAX3haBOHfMrqSQjRajAgleSErz16CtvM
-	 7424EbGeYiIQcC3sJENzJS5hBlgSMrn6NA8Y/c6s54OlG9pdig5iknAg8x6X36n2tLQ==
+	t=1796110197;
+	b=cw8EW+DROjVo/078t9wU7Aa8SH0WW4LmGpP5cevGEBUyVpiWfKlL2Zpdpzlh1v4GigWd
+	 bMaeTCjcfc615mQBw5kKSIZk6w4gzxnawncRRmBvNzXwKo7m5wbanSAhAVOjJf4EYtHTN
+	 JonKq28TwAAdtgSlR44GrP4vGCu1pSx000ByVnczujsjtuTiR8pTJTZSfLTww2ZVxw5us
+	 lNjMXJ3sbkIDZ3KQ+RsejRIaS1hIaI2MsySHQ0KcDtRuyBFMNXH3hjiqFCqpGtwSAhqeR
+	 JWZ/hF1hWIChZpC3c8n3VfTYTjP2+Npp/xKWa22KDmGEDdiflTLbOc/t+Wt4T63yCgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cJiLL8+T8tYpHdmt4VSZ1etHw4P4094+RTOZZ+OGXYY=;
-	b=jgKnIj5xACBjdX14beZp66I9P8vclBvUsn+rRmWsheycMgKcD2l2R8kqOrgmfU0nS7Xn
-	 dvyJ2V7GJ8XzTwwmHxfAZSvuibuW3VR1O+Uy1V48EjgSv0nK5fwQA1YzJ7DEfs5xueZE3
-	 LsGcIOUF4vXNKl/Ix1mAkkD1b4WBF8baoQfW1XRGNMMlVabbDvol5aljEnDKaLLPp+lMq
-	 aTP52Jo+iRV0Miq+DOC5WwHZ6r3/mQAtbaT4B0Y2OwLZEE5pI/vSNe8GculArpE+Dk/Xa
-	 g8KnoXmWL34XVp+IBA5fnz+FrwEk/WEPw4CgPw/8HB+ZcL9y06/RGCxuzRrttkmplxQ==
+	bh=2kckUWA1mwNK0q6ktC+1BzSfly+AgF5c2jnOKJ1DRds=;
+	b=qfdGSr2sOAKXEptA1brpVrOoqMrvIaZaMWOBhDNqsDnfvBd8Bwwkgk4VXMuyp9Uj8yAi
+	 0o8Wh48IN09SbqIfZ8+XyckYjK19bkR/6k5Ps/WiaGz0+Z8vulor0yHEnMj8Y+CRZRJn7
+	 fVaLb6VhKeMFgfIoKS/5u1juN2adLLmwhkQWug6ySNu2yINV6P71XPV0LzpyWdAlZnMFY
+	 RAdHQyIpnGiuGhoQxPI8cc4QMf0jjR/Q1lqs39+rr9djTPgZcGCWu3OqYnPcYILELcAMW
+	 qnNGmxU4nzPvhxlypNGcjYY+CKMiJDuRzyLyDUF+A9oCzJEXr4+cjpteEsGG+pg8vNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fx0QrCgl;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7jm8H6f;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C48A606A33C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:29:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C48A606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A3E606A32A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A3E606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fx0QrCgl
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490b7266f7bso684702f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:29:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7jm8H6f
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cded48a6a1fso275631a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:29:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796110167; x=1796714967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cJiLL8+T8tYpHdmt4VSZ1etHw4P4094+RTOZZ+OGXYY=;
-        b=fx0QrCglCXWcxHY4eLiBCmmzAR6smhlRvwWpi8kClfjv16UHbgasaTGNuiuf1IkyOE
-         zXs0nllZeQNb5/QiK+qMbWV19hJkleTQxa6m1vOBtorNdhrFrjXKtPE5PwolDRqw/P0Z
-         KNFL7LI0/IJjWpxnRS8PvHL0hsCGyD0Dc/koDW2YbZkST8LOtpWCALGx32qc5qsrVOn9
-         3PAAV6mG6/p+vV+/wW6nByXvdD4liqbavE4z1MKfogt4IM3EDVCQVMY8ru4g2/LXAPe7
-         OwmAvxnuOj+NNPqTKq/1gTsWuoQnnll7qUQ2dJxg8hNdATLFqRcq5iWWXHmnv0rMxHlL
-         fdYQ==
+        d=gmail.com; s=20260707; t=1796110194; x=1796714994; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2kckUWA1mwNK0q6ktC+1BzSfly+AgF5c2jnOKJ1DRds=;
+        b=i7jm8H6f/ooPtZTj1dyIl3WStFO2pFUOMAq+lsqkK6cA5aAzBU+b9LpITQD8pAigw2
+         ILnmuNl2+wAsDNmCVnsZ8AO1yYrHy1oyoY8UYonQh6S1U49XEL5Y6ZXwg48wwQDXRNo6
+         v6KzWX/wPisorXImqar5Nr5uWdxYTr3dnNPWsBAvmvpX+G1SifRmA2Ncg8W4F9hdx4Ia
+         C6k8pS0zIjDWYODRWO726vT6syR0QFctLco1JNE+rbmyftPZYNphSdPPDiUkjj9sM7S1
+         1lAbYXHIvdX/dgQMeArHh5GmUiGAAtF/NZMddbJw3zGh+ZVimUyfyqJ+4aaEYnOlb0tC
+         b4jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796110167; x=1796714967;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cJiLL8+T8tYpHdmt4VSZ1etHw4P4094+RTOZZ+OGXYY=;
-        b=UtCZnmAkay3UpSVBKH0HcMZO1xsqc3Paam4NQcatsNo8rWgFVqZ/14p6vXx+0rxm/A
-         /Llt1d9GMfoh2uJN3LweKSDZ3YIl7+Rgg9IvdCosMLPg9VBaZlBlksJdgPWLnxiYQBhi
-         MahMV1AoQ3ey2pQSdTmG/BxT8l4BvZ9ISCxVmFTRVpVX1QnCRlN9+0io1F9L9uava1Q4
-         dz0M3DfHpvwT9ubUtryhfLiG9/sLCwSuLteC2psMvuSj25NMMOqKjPn+/qbJDLrw0j3C
-         W6xLxes4H3F5IMWiRhz48LOMqk1MyuuSrgS6J5OCb56ujoSPkQJtbCNVKFtJYbZA09Ku
-         At4g==
-X-Forwarded-Encrypted: i=1; AL+hErGWPCnf5tpNjt6yzjSsbJwv9+VcIi+LuINOg+LPKl6Q7GjUHQ1xgTfYVet12ysBHd4ezb+XqL8pBMPRZSo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QcYz5M4sBq5tDDbQQwNCZ2gdy2utAx33B84Pl5/oxU2ZDchnO
-	7tPgAwElXcY9Tvz+1nGlzRixh8irDxbtgXJkdGtl61bVZtKvdktZtDYL
-X-Gm-Gg: AZFdTZe2GAl2tJQd/anZGu6MswUMZcA8Ob1vUBSlQQwbCfkvsKZGn/a2TQSUIo1X2PB
-	d0INi3kSRThnZADT968Hjb+B4H3uixh2Y4s6Bh4Q3VhqQ6OJpigihvXVDgnazQDlM8pmZ40OIAr
-	hlNTYP9vaFlChCUMsj/+bbXRlufY1kvMXlZTJGblPlD/vNp2ZoJv4jmIP2AOuDkxgOMNnL7PlS/
-	5roHW+JGLeUWdNg07svwFnGAPre+no0NOBC0LuKkrZvewZ0UFh1L4zYxk9Vga0GHIdEEQb43N1r
-	5uCFx9XK3Luc16N+jNOOAIawkQNDcMBZSr5/OafoXYHZwaXrHmFzrh2hTQh3P7r+WsNLLCOGhN9
-	wQ4MWwfSEk+LQyvkrzllkeoR2fxyr4GE9JaLzxskf3YuyaxLjR0Zf70z/b1QERcDoqVns7dYOmi
-	AgshOpDXIFsw/QUUOG1QuB0NV18aw2OrCynIZY5Lk6FHmBbA2m3oX5+Ioj9qhE8ru5KVHPknDaF
-	E494v4I9sQ7s2F2x0w3Xw+CrNRkxZ4RjTINIAQa47Tmu7tbwl/YTl66KkYqQ7T/fNZlKIkKP+CC
-	SFodKBDcnpd0NqpYi8rMeUHzga8TdFkYf40aMQoAqbs5kDVMTQwfXdV95u1rN0SZXHA=
-X-Received: by 2002:a05:6000:2f87:b0:48f:bb47:3d68 with SMTP id ffacd0b85a97d-4abaae41e22mr71023730f8f.1.1796110166637;
-        Mon, 30 Nov 2026 23:29:26 -0800 (PST)
-Received: from localhost.localdomain ([193.255.169.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm58213438f8f.46.2026.11.30.23.29.25
+        d=1e100.net; s=20260707; t=1796110194; x=1796714994;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2kckUWA1mwNK0q6ktC+1BzSfly+AgF5c2jnOKJ1DRds=;
+        b=vwZQCWUkrXDyF0o8QGVDqJtQHlPbHcr6AKxD7HFBKbkt0dggFkSbcLgs637CTCjD3j
+         M/QfJ3QtVE/C9TQ0XPTBX79lhTPV/QAgkWtJGZ1c/6Jyn+hitg/7nNInEbWNSjFaOJhw
+         5dT5SYdm2W7w2BppIazF56xpvAaMAPH0QOgJgm8qIrhXLGezHyF4zDcvdF92Tpezsrsf
+         qEoUc/F3QRRYyMBFyPmtqCUEPKS/LFVqmbGZznTHciqJbmHF+EWS2hH6LLPM5V/xmp4/
+         4DgfAMWb1UEgw5a5maGs0VPmlxqNA6MupUcJPjyJ+gGyf97Kr2gdRfgQbPw4pWBuzKNW
+         X3vg==
+X-Forwarded-Encrypted: i=1; AL+hErHU56GjsSTw+B8lzeckcWeTRlq5RcqIstEPvTgK3XCldgu8uy/d7zc1vGVQCdZcHnLcFYUBHQNp/jYKAtw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cMeAtKWqatwHBcDxIg1AJ3Xftun8IP1iDushzJCuEL79E8HHQ
+	xZwSq0SVswjGNNOPSkNsVd5H8N8RpmwUQFgCfUvDUv9UxCQR6eT86RNK
+X-Gm-Gg: AZFdTZeDikzGHDUdOw5rT8jBv5yfvhsOTbeBQxAoMy86a1VibzZWhEuXy7q60aIwRE9
+	igq/lRyxIGHhWpXAw74L8hBqdvv/qcKHr1+gjUUIu+joZgRfFF9uVUTPptJBlFo0VdKTf9UPpdV
+	fq1QBEgUaQUmtCbvPUSMcXsrf/zMqRtXUubKcZ3ZcqisumYg5PHN9Rg7D6esGtn1XCJZyJQkgDI
+	z/34swT6A0FKKXQ+LXlEpUnSBLZxJ2cMcUvptfgTHbeWUz9LC2rxxiBQQ6Ia0Kd/OjCk0ErDLS1
+	uQKfNAMAt4rbPjvqWHzPVYYfpc8XANsyDjXgwjk069nJa1vQXMSt2c0zopIt7kLw7NmakPZ67l3
+	zoqhvz0RQ7i7tKNNEtJpAPTIxfzGLRj6Zx4uUr5DxX7tPzMvGSHmgJLUnORD1UJX+idaXrLqFXR
+	l4rlyrS5OrNOeIMPw34pgt4gB4Xf/2a5PsLP1uP7/rwa4tNe9/FDgVUvrMCPw7QN/iAhKm/Au0A
+	qrrvu1DBZQ3SzpmgwilEJ8AyUZFUMMdrOLTcubfibUmwz5IEVyY3HY/Q6SPUZlePONrI042J6mM
+	7DgGTxE3sSpIWTbsh4psuouPBrEJHFWWcKXJJYkRgGY+
+X-Received: by 2002:a05:6a20:cd58:b0:3fc:7f4f:ba46 with SMTP id adf61e73a8af0-4014ae7675fmr38906692637.2.1796110193810;
+        Mon, 30 Nov 2026 23:29:53 -0800 (PST)
+Received: from gmail.com ([1.202.120.172])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cbe173453dsm15947291b3a.25.2026.11.30.23.29.50
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 23:29:26 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev,
-	Simon Horman <horms@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Kyle Pepper <cochcoder@proton.me>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH net] nfc: nfcmrvl: free skb of deferred TX URBs
-Date: Tue,  1 Dec 2026 10:29:22 +0300
-Message-ID: <20261201072922.16127-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        Mon, 30 Nov 2026 23:29:53 -0800 (PST)
+From: Ziyu Zhang <ziyuzhang201@gmail.com>
+To: rafael@kernel.org
+Cc: pavel@ucw.cz,
+	lenb@kernel.org,
+	gregkh@linuxfoundation.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] PM: core: Do not wait for a device's own completion
+Date: Tue,  1 Dec 2026 15:29:44 +0800
+Message-Id: <20261201072944.73205-1-ziyuzhang201@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,110 +101,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the device is suspended, nfcmrvl_usb_nci_send() does not submit
-TX URBs but anchors them on drv_data->deferred, so that
-nfcmrvl_play_deferred() submits them on resume. Until then the driver
-owns the skb in urb->context, which is normally freed by
-nfcmrvl_tx_complete().
+device_pm_wait_for_dev() waits on the completion of @dev when the
+subordinate has async suspend enabled.  That completion is signaled only
+after the PM callback of @dev returns, and dpm_resume() reinitializes it
+when the phase starts, so passing the same device twice waits for a
+callback that is still running:
 
-When these URBs are dropped instead of submitted, only the URB itself
-is freed:
+  resume of D                      device_pm_wait_for_dev(D, D)
+  ----------                       -----------------------------
+  device_resume(D)
+    device_lock(D)
+    resume callback
+                                     dpm_wait(D, async = true)
+                                       wait_for_completion(
+                                         &D->power.completion)
+    /* returns only here */
+    device_unlock(D)
+    complete_all(&D->power.completion)
 
- - nfcmrvl_usb_nci_close() and the failed path of nfcmrvl_resume()
-   discard them with usb_scuttle_anchored_urbs(), leaking the skb.
- - nfcmrvl_play_deferred() frees the setup packet but not the skb,
-   both when usb_submit_urb() fails and for the URBs left on the
-   anchor after that.
+The wait has no timeout and device_resume() holds D->mutex across the
+callback, so the resume never finishes and D stays locked for the rest
+of the transition.
 
-This driver was based on btusb and has the same leak that was fixed
-there by "Bluetooth: btusb: free skb and setup packet of deferred TX
-URBs" (in bluetooth-next). Commit 8a4d480702b7 ("nfc: nfcmrvl: Fix
-memory leak in nfcmrvl_play_deferred") already ported the earlier btusb
-play_deferred() fix to this driver, without the skb.
+ehci_platform is the only caller in the tree that can build this pair.
+ehci_platform_resume() takes the companion of its controller from the
+device tree and passes it to device_pm_wait_for_dev() together with the
+controller.  A "companion" phandle that points back at its own node
+makes both arguments the same device: of_parse_phandle() returns the
+node and of_find_device_by_node() returns the platform device that is
+being resumed.
 
-Add nfcmrvl_free_deferred(), which frees the setup packet, the skb and
-the URB of every URB on the deferred anchor, and use it in
-nfcmrvl_usb_nci_close(), nfcmrvl_resume() and nfcmrvl_play_deferred().
-Also free the skb when usb_submit_urb() fails in
-nfcmrvl_play_deferred().
+Return without waiting when both arguments are the same device.  A
+device cannot depend on a completion that is signaled only after the
+callback it is running returns, so there is nothing to wait for.  The
+other two callers, in usb/core, always pass two different devices.
 
-Compile tested only, with W=1 and sparse; I do not have the hardware.
-The same fix in btusb was verified on a ThinkPad T480 with kmemleak.
+If two EHCI controllers name each other as companions, their resume
+callbacks can still wait for each other's completion because the device
+pointers differ.  One option for ehci-platform would be to skip the
+wait when the companion is another EHCI controller that points back to
+the first.  This would preserve the existing resume ordering between
+EHCI and OHCI companions.
 
-Claude Code pointed out that this driver shares the btusb leak. I wrote
-the fix.
-
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Fixes: 8a4d480702b7 ("nfc: nfcmrvl: Fix memory leak in nfcmrvl_play_deferred")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
 ---
- drivers/nfc/nfcmrvl/usb.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ drivers/base/power/main.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index c7f2afe00..3944f0307 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -162,6 +162,18 @@ static void nfcmrvl_tx_complete(struct urb *urb)
- 	kfree_skb(skb);
- }
- 
-+static void nfcmrvl_free_deferred(struct nfcmrvl_usb_drv_data *drv_data)
-+{
-+	struct urb *urb;
-+
-+	/* Deferred URBs were never submitted, so their completion won't run. */
-+	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
-+		kfree(urb->setup_packet);
-+		kfree_skb(urb->context);
-+		usb_free_urb(urb);
-+	}
-+}
-+
- static int nfcmrvl_usb_nci_open(struct nfcmrvl_private *priv)
+diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
+index 88a31e09e4f3..16506c1fac8b 100644
+--- a/drivers/base/power/main.c
++++ b/drivers/base/power/main.c
+@@ -2401,9 +2401,15 @@ EXPORT_SYMBOL_GPL(__suspend_report_result);
+  * device_pm_wait_for_dev - Wait for suspend/resume of a device to complete.
+  * @subordinate: Device that needs to wait for @dev.
+  * @dev: Device to wait for.
++ *
++ * A device that resolves to itself is not waited for: its completion is
++ * only signaled after the PM callback that is running right now returns.
+  */
+ int device_pm_wait_for_dev(struct device *subordinate, struct device *dev)
  {
- 	struct nfcmrvl_usb_drv_data *drv_data = priv->drv_data;
-@@ -212,7 +224,7 @@ static int nfcmrvl_usb_nci_close(struct nfcmrvl_private *priv)
- 	usb_autopm_put_interface(drv_data->intf);
- 
- failed:
--	usb_scuttle_anchored_urbs(&drv_data->deferred);
-+	nfcmrvl_free_deferred(drv_data);
- 	return 0;
++	if (subordinate == dev)
++		return async_error;
++
+ 	dpm_wait(dev, subordinate->power.async_suspend);
+ 	return async_error;
  }
- 
-@@ -380,6 +392,7 @@ static void nfcmrvl_play_deferred(struct nfcmrvl_usb_drv_data *drv_data)
- 		err = usb_submit_urb(urb, GFP_ATOMIC);
- 		if (err) {
- 			kfree(urb->setup_packet);
-+			kfree_skb(urb->context);
- 			usb_unanchor_urb(urb);
- 			usb_free_urb(urb);
- 			break;
-@@ -390,10 +403,7 @@ static void nfcmrvl_play_deferred(struct nfcmrvl_usb_drv_data *drv_data)
- 	}
- 
- 	/* Cleanup the rest deferred urbs. */
--	while ((urb = usb_get_from_anchor(&drv_data->deferred))) {
--		kfree(urb->setup_packet);
--		usb_free_urb(urb);
--	}
-+	nfcmrvl_free_deferred(drv_data);
- }
- 
- static int nfcmrvl_resume(struct usb_interface *intf)
-@@ -427,7 +437,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
- 	return 0;
- 
- failed:
--	usb_scuttle_anchored_urbs(&drv_data->deferred);
-+	nfcmrvl_free_deferred(drv_data);
- done:
- 	spin_lock_irq(&drv_data->txlock);
- 	clear_bit(NFCMRVL_USB_SUSPENDING, &drv_data->flags);
 -- 
-2.56.0
+2.34.1
 
