@@ -1,37 +1,37 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796118343;
-	b=zLRTCfe1AkJi73LpzdGaVuvf5Dl0IYn0FOpLcvQvRxorkNhQQVGOnQo75dyik7ZI34ep
-	 +ZX2RV8K93qUsfhA+afQ9WKeHnAPqhw7kTbfeuDGtEYrtYVX9XmRYXwdwYoocekhyrYWY
-	 n97Vj1MZScJ0+Rat9JBs4R7+QU42XJok0H/mb8rmk4HzyyycS9pm6FSItic8tBYMqNlci
-	 hakpkjqwKjb5s1w45AOMksVEdJETV357wUAPKpvQlu5EETfMBp5y2/dw0zS/XSgk/r+8K
-	 sR4m4c3Sa6OuVsUvD06uAfgsWOz9/s8g5D7DWasYdjZLsLhsp5n0wsqMB1Pv8Xqcrdw==
+	b=J/pJDalC7nlzLEr1mzLTpHpVjXXuWAPL08USm41ZOd3t135iDJ+qNwCvWX8uO9t1hE7R
+	 7Ndd6kaqmF9+sS+1YyNosb/KKYA3NoosYJikN1iOv3QJjZOMfbm7xhMdBqmLkZwsDxOtA
+	 OZMD9DlLg65xWq1HZvAJLcYF1RN59furURM6zvQ0SrLCIzC+Om35UJ6b0pbFmozNlg6P/
+	 K5mHXihpjcSsbskrmwo0Z89uQ7ikjtg8fdVSn7aMFf7IvOzrKUHehp8zpE2mtVkXtaXlf
+	 TQrCfI6gCuJu9KWQBsVFbP7Fr6O/PoWLbvT3Zp8yD9+c44ujCjho4E+fCdZ586iwdww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796118343;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wvdfNpcQZa8Tbah4divghF/LgY79w/uHEPWOobiI+7k=;
-	b=gybP1DkW77LLK1P872jNL22YxyXeWrL6bBJ6+tGfAnRdag3EKvebUl9R13CkvatMkCFX
-	 +EfU1fjEeVfD7Fd21CbA6ETBILAV0+JB35wtaepSo31VFyav+DkxFm63J54ihGZ49LIqa
-	 bsfmNZLJMha6KIfUi1c8F6LSKHuL3OVlwrVJxNR7Hx39ORn+6dABZTMVcS4PA4xv0allA
-	 3rKs1Ln43rulc0yD7IjL5pNSO39Uwo2wMQkl9glj3CG4Q2yDxhUkqPOsBvtz8e0j+b70h
-	 UAsZ3n1xiuWaT2wjSwaKiLk8whZsi6ZDvFNkU4o+PNAOLbGZTJ8FyTYvGxsFpBq477A==
+	bh=6B1ktQZVIO3x7cKgfM/Aa/oSDudX8kZAWCTnmkhF+Gc=;
+	b=eznBL8nIrgzneEQGaBj3fBHW7Dfz7ju+3jAjXdpGyah7GNy5QKhU/pDVSCAvJpujQSkh
+	 tTKep/LJq2n9rVca5JQcGkpggLKlp7CgTY1G/B/896/sm8NPh2ca8KWQGZcJ8+EHNsNy4
+	 xbauJspwIOyG9nH1DLG5f61A+SixeVEk1bhaWKcXkdusl+ZVzNbVNvIMMj6zDj0uFi6aB
+	 cjNxDwFkoGZu2bxI9M7etjNzZcD8SFvikiA8vx0QoBbBJXvZB3jf2k2GHxGEqMUZ4+Uyt
+	 QbF+Q50KlqcioEFGV03+Iz+Dc8ByErxaRc5H6RZgrpeupJLvwKlM0dxzSSX3W6EnLpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=8bytes.org;
 	spf=pass smtp.mailfrom=8bytes.org;
 	arc=none smtp.remote-ip=85.214.250.239
 Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86A3E606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87886606A33E;
 	Tue,  1 Dec 2026 09:45:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86A3E606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87886606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
 Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id A7221245868;
-	Tue,  1 Dec 2026 10:45:33 +0100 (CET)
+	by mail.8bytes.org (Postfix) with ESMTPSA id 0304A24586C;
+	Tue,  1 Dec 2026 10:45:34 +0100 (CET)
 From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
 To: Paolo Bonzini <pbonzini@redhat.com>,
 	Sean Christopherson <seanjc@google.com>
@@ -48,9 +48,9 @@ Cc: Michael Roth <michael.roth@amd.com>,
 	linux-kselftest@vger.kernel.org,
 	coconut-svsm@lists.linux.dev,
 	joro@8bytes.org
-Subject: [PATCH v4 1/7] KVM: SEV: Document SNP direct VMSA userspace ABI
-Date: Tue,  1 Dec 2026 10:45:19 +0100
-Message-ID: <20261201094525.1240736-2-joro@8bytes.org>
+Subject: [PATCH v4 3/7] KVM: SVM: Implement GET_AP_APIC_IDS NAE event
+Date: Tue,  1 Dec 2026 10:45:21 +0100
+Message-ID: <20261201094525.1240736-4-joro@8bytes.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201094525.1240736-1-joro@8bytes.org>
 References: <20261201094525.1240736-1-joro@8bytes.org>
@@ -67,179 +67,197 @@ Content-Transfer-Encoding: 8bit
 
 From: Joerg Roedel <joerg.roedel@amd.com>
 
-Describe how to enable direct VMSAs and the guest APIC ID list, then
-measure VMSA pages before launch finish and associate them with protected
-vCPUs after launch finish succeeds.
+Implement the GHCB APIC ID List event so an SNP guest can discover its
+vCPUs without a broadcast INIT-SIPI sequence. Use the direct VMSA
+capability as the userspace opt-in, as Sean suggested, to keep guest
+feature discovery stable for existing SNP VMs across kernel updates.
 
-Document the SNP vCPU state commands, their GPA and GHCB registration
-rules, and how guest_memfd lookup and guest entry validate VMSA backing.
+Gate both GHCB feature queries and event dispatch on the same condition.
+Check the entire supplied range for address overflow and shared writable
+backing and write the exact descriptor under the vCPU's SRCU read lock.
+For undersized requests, return the required page count without writing.
 
-Codex assisted with comparing the ABI documentation against the preceding
-patches and verified the updates with the KVM documentation build and
-checkpatch.
+Codex assisted with feature gating, buffer validation and build checks.
 
 Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 ---
- .../virt/kvm/x86/amd-memory-encryption.rst    | 113 ++++++++++++++++--
- 1 file changed, 102 insertions(+), 11 deletions(-)
+ arch/x86/include/asm/sev-common.h |   1 +
+ arch/x86/include/uapi/asm/svm.h   |   1 +
+ arch/x86/kvm/svm/sev.c            | 102 +++++++++++++++++++++++++++++-
+ 3 files changed, 101 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/virt/kvm/x86/amd-memory-encryption.rst b/Documentation/virt/kvm/x86/amd-memory-encryption.rst
-index eeb0812cb10a..a38f5694de44 100644
---- a/Documentation/virt/kvm/x86/amd-memory-encryption.rst
-+++ b/Documentation/virt/kvm/x86/amd-memory-encryption.rst
-@@ -49,13 +49,14 @@ defined in the CPUID 0x8000001f[ecx] field.
- The KVM_MEMORY_ENCRYPT_OP ioctl
- ===============================
+diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-common.h
+index 01a6e4dbe423..c041f85dfd5c 100644
+--- a/arch/x86/include/asm/sev-common.h
++++ b/arch/x86/include/asm/sev-common.h
+@@ -136,6 +136,7 @@ enum psc_op {
  
--The main ioctl to access SEV is KVM_MEMORY_ENCRYPT_OP, which operates on
--the VM file descriptor.  If the argument to KVM_MEMORY_ENCRYPT_OP is NULL,
--the ioctl returns 0 if SEV is enabled and ``ENOTTY`` if it is disabled
--(on some older versions of Linux, the ioctl tries to run normally even
--with a NULL argument, and therefore will likely return ``EFAULT`` instead
--of zero if SEV is enabled).  If non-NULL, the argument to
--KVM_MEMORY_ENCRYPT_OP must be a struct kvm_sev_cmd::
-+The main ioctl to access SEV is KVM_MEMORY_ENCRYPT_OP.  Most SEV commands
-+operate on the VM file descriptor.  The SNP vCPU state commands operate on
-+a vCPU file descriptor.  If the argument to KVM_MEMORY_ENCRYPT_OP on the
-+VM file descriptor is NULL, the ioctl returns 0 if SEV is enabled and
-+``ENOTTY`` if it is disabled (on some older versions of Linux, the ioctl
-+tries to run normally even with a NULL argument, and therefore will likely
-+return ``EFAULT`` instead of zero if SEV is enabled).  If non-NULL, the
-+argument to KVM_MEMORY_ENCRYPT_OP must be a struct kvm_sev_cmd::
+ #define GHCB_HV_FT_SNP			BIT_ULL(0)
+ #define GHCB_HV_FT_SNP_AP_CREATION	BIT_ULL(1)
++#define GHCB_HV_FT_APIC_ID_LIST		BIT_ULL(4)
+ #define GHCB_HV_FT_SNP_MULTI_VMPL	BIT_ULL(5)
  
-        struct kvm_sev_cmd {
-                __u32 id;
-@@ -70,8 +71,8 @@ another struct containing arguments specific to command.  The ``sev_fd``
- should point to a file descriptor that is opened on the ``/dev/sev``
- device, if needed (see individual commands).
+ /*
+diff --git a/arch/x86/include/uapi/asm/svm.h b/arch/x86/include/uapi/asm/svm.h
+index e80676185092..c9c85891971a 100644
+--- a/arch/x86/include/uapi/asm/svm.h
++++ b/arch/x86/include/uapi/asm/svm.h
+@@ -118,6 +118,7 @@
+ #define SVM_VMGEXIT_AP_CREATE_ON_INIT		0
+ #define SVM_VMGEXIT_AP_CREATE			1
+ #define SVM_VMGEXIT_AP_DESTROY			2
++#define SVM_VMGEXIT_GET_APIC_IDS		0x80000017ull
+ #define SVM_VMGEXIT_SNP_RUN_VMPL		0x80000018ull
+ #define SVM_VMGEXIT_SAVIC			0x8000001aull
+ #define SVM_VMGEXIT_SAVIC_REGISTER_GPA		0
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index 18ccab113989..f22490f86a4a 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -3544,7 +3544,8 @@ static bool sev_es_are_required_ghcb_fields_valid(struct vcpu_svm *svm)
+ 	case SVM_VMGEXIT_AP_CREATION:
+ 		return kvm_ghcb_rax_is_valid(svm) ||
+ 		       lower_32_bits(control->exit_info_1) == SVM_VMGEXIT_AP_DESTROY;
+-		break;
++	case SVM_VMGEXIT_GET_APIC_IDS:
++		return kvm_ghcb_rax_is_valid(svm);
+ 	case SVM_VMGEXIT_MMIO_READ:
+ 	case SVM_VMGEXIT_MMIO_WRITE:
+ 	case SVM_VMGEXIT_PSC:
+@@ -4261,6 +4262,93 @@ static int sev_snp_ap_creation(struct vcpu_svm *svm)
+ 	return 0;
+ }
  
--On output, ``error`` is zero on success, or an error code.  Error codes
--are defined in ``<linux/psp-dev.h>``.
-+For commands that report firmware status, ``error`` is zero on success or
-+contains an error code defined in ``<linux/psp-dev.h>``.
++struct sev_apic_id_desc {
++	u32 num_entries;
++	u32 apic_ids[];
++};
++
++static bool sev_snp_apic_id_list_enabled(struct kvm_vcpu *vcpu)
++{
++	return is_sev_snp_guest(vcpu) &&
++	       to_kvm_sev_info(vcpu->kvm)->snp_direct_vmsa;
++}
++
++static u64 sev_ghcb_hv_features(struct kvm_vcpu *vcpu)
++{
++	u64 features = GHCB_HV_FT_SUPPORTED;
++
++	if (sev_snp_apic_id_list_enabled(vcpu))
++		features |= GHCB_HV_FT_APIC_ID_LIST;
++
++	return features;
++}
++
++static int sev_snp_get_apic_ids(struct vcpu_svm *svm)
++{
++	struct kvm_vcpu *vcpu = &svm->vcpu;
++	struct kvm *kvm = vcpu->kvm;
++	struct sev_apic_id_desc *desc;
++	unsigned int nr_vcpus, size;
++	unsigned int i;
++	gpa_t gpa, end_gpa;
++	gfn_t gfn;
++	u64 pages, len;
++
++	nr_vcpus = atomic_read(&kvm->online_vcpus);
++	size = sizeof(*desc) + (nr_vcpus * sizeof(desc->apic_ids[0]));
++
++	pages = vcpu->arch.regs[VCPU_REGS_RAX];
++	if (pages < PFN_UP(size)) {
++		vcpu->arch.regs[VCPU_REGS_RAX] = PFN_UP(size);
++		return 1;
++	}
++
++	gpa = svm->vmcb->control.exit_info_1;
++	if (!PAGE_ALIGNED(gpa) ||
++	    check_mul_overflow(pages, (u64)PAGE_SIZE, &len) ||
++	    check_add_overflow(gpa, len - 1, &end_gpa) ||
++	    !page_address_valid(vcpu, gpa) ||
++	    !page_address_valid(vcpu, end_gpa & PAGE_MASK))
++		goto invalid_buffer;
++
++	for (gfn = gpa_to_gfn(gpa); gfn <= gpa_to_gfn(end_gpa); gfn++) {
++		struct kvm_memory_slot *slot = gfn_to_memslot(kvm, gfn);
++
++		if (kvm_is_error_hva(gfn_to_hva_memslot(slot, gfn)) ||
++		    kvm_is_private_gfn(kvm, gfn))
++			goto invalid_buffer;
++
++		if (signal_pending(current))
++			return -EINTR;
++		cond_resched();
++	}
++
++	desc = kvzalloc(size, GFP_KERNEL_ACCOUNT);
++	if (!desc)
++		return -ENOMEM;
++
++	desc->num_entries = nr_vcpus;
++	for (i = 0; i < nr_vcpus; i++) {
++		struct kvm_vcpu *listed_vcpu = kvm_get_vcpu(kvm, i);
++
++		if (WARN_ON_ONCE(!listed_vcpu))
++			goto invalid_buffer_free;
++		desc->apic_ids[i] = listed_vcpu->vcpu_id;
++	}
++
++	if (kvm_write_guest(kvm, gpa, desc, size))
++		goto invalid_buffer_free;
++
++	kvfree(desc);
++	return 1;
++
++invalid_buffer_free:
++	kvfree(desc);
++invalid_buffer:
++	svm_vmgexit_bad_input(svm, GHCB_ERR_INVALID_INPUT);
++	return 1;
++}
++
+ static int snp_handle_guest_req(struct vcpu_svm *svm, gpa_t req_gpa, gpa_t resp_gpa)
+ {
+ 	struct sev_data_snp_guest_request data = {0};
+@@ -4491,7 +4579,7 @@ static int sev_handle_vmgexit_msr_protocol(struct vcpu_svm *svm)
+ 				  GHCB_MSR_INFO_POS);
+ 		break;
+ 	case GHCB_MSR_HV_FT_REQ:
+-		set_ghcb_msr_bits(svm, GHCB_HV_FT_SUPPORTED,
++		set_ghcb_msr_bits(svm, sev_ghcb_hv_features(&svm->vcpu),
+ 				  GHCB_MSR_HV_FT_MASK, GHCB_MSR_HV_FT_POS);
+ 		set_ghcb_msr_bits(svm, GHCB_MSR_HV_FT_RESP,
+ 				  GHCB_MSR_INFO_MASK, GHCB_MSR_INFO_POS);
+@@ -4631,6 +4719,12 @@ int sev_handle_vmgexit(struct kvm_vcpu *vcpu)
+ 		return 1;
+ 	}
  
- KVM implements the following commands to support common lifecycle events of SEV
- guests, such as launching, running, snapshotting, migrating and decommissioning.
-@@ -542,6 +543,7 @@ Returns: 0 on success, < 0 on error, -EAGAIN if caller should retry
- where the allowed values for page_type are #define'd as::
- 
-         KVM_SEV_SNP_PAGE_TYPE_NORMAL
-+        KVM_SEV_SNP_PAGE_TYPE_VMSA
-         KVM_SEV_SNP_PAGE_TYPE_ZERO
-         KVM_SEV_SNP_PAGE_TYPE_UNMEASURED
-         KVM_SEV_SNP_PAGE_TYPE_SECRETS
-@@ -550,12 +552,101 @@ where the allowed values for page_type are #define'd as::
- See the SEV-SNP spec [snp-fw-abi]_ for further details on how each page type is
- used/measured.
- 
--20. KVM_SEV_SNP_LAUNCH_FINISH
-+``KVM_SEV_SNP_PAGE_TYPE_VMSA`` creates VMSA pages as part of the measured
-+initial image and requires ``KVM_CAP_SNP_DIRECT_VMSA`` to be enabled.  Each
-+request must contain exactly one 4 KiB VMSA page.  KVM requires VMPL 0 and a
-+``sev_features`` value that matches the VM's configured VMSA features.
-+Userspace can issue multiple requests before ``KVM_SEV_SNP_LAUNCH_FINISH``.
-+After launch finish succeeds, use ``KVM_SEV_SNP_SET_VCPU_STATE`` on the
-+intended vCPU file descriptor to associate a measured VMSA with that vCPU.
++	if (control->exit_code == SVM_VMGEXIT_GET_APIC_IDS &&
++	    !sev_snp_apic_id_list_enabled(vcpu)) {
++		svm_vmgexit_bad_input(svm, GHCB_ERR_INVALID_EVENT);
++		return 1;
++	}
 +
-+20. KVM_SEV_SNP_GET_VCPU_STATE / KVM_SEV_SNP_SET_VCPU_STATE
-+------------------------------------------------------------
-+
-+Issue ``KVM_MEMORY_ENCRYPT_OP`` on the target vCPU file descriptor and set
-+``kvm_sev_cmd.data`` to point to the state structure.  Both commands are
-+specific to SNP and require successful ``KVM_SEV_SNP_LAUNCH_FINISH``.  The
-+``sev_fd`` and ``error`` fields of ``kvm_sev_cmd`` are unused.  Support for
-+these commands is reported by ``KVM_CHECK_EXTENSION`` with
-+``KVM_CAP_SNP_VCPU_STATE``.
-+
-+Parameters: struct kvm_sev_snp_vcpu_state (out for GET, in for SET)
-+
-+Returns: 0 on success, -negative on error
-+
-+::
-+
-+        #define KVM_SEV_SNP_VCPU_STATE_VMSA_VALID        _BITULL(0)
-+        #define KVM_SEV_SNP_VCPU_STATE_GHCB_VALID        _BITULL(1)
-+
-+        struct kvm_sev_snp_vcpu_state {
-+                __u64 valid_fields;
-+                __u64 vmsa_gpa;
-+                __u64 ghcb_gpa;
-+                __u64 pad[5];           /* Must be zero */
-+        };
-+
-+``KVM_SEV_SNP_GET_VCPU_STATE`` returns the tracked guest-owned VMSA GPA and
-+the registered GHCB GPA, setting the corresponding bit in ``valid_fields``
-+for each valid address.  An absent address and the reserved fields are
-+returned as zero.  GET works in both direct and legacy VMSA modes.  It reports
-+the tracked VMSA GPA even while its host mapping is pending reload.  SNP AP
-+creation and destruction are reflected once KVM applies the request.
-+
-+``KVM_SEV_SNP_SET_VCPU_STATE`` sets addresses whose validity bits are set and
-+clears the VMSA association or GHCB registration whose bit is clear.  SET
-+requires ``KVM_CAP_SNP_DIRECT_VMSA`` to be enabled and the target vCPU to
-+have been protected by launch finish.  Create the target vCPU before launch
-+finish.  Reserved fields must be zero, and ``valid_fields`` may contain only
-+the defined bits.
-+
-+A VMSA GPA must fit in the vCPU's guest physical address space, be 4 KiB
-+aligned, and not be 2 MiB aligned.  SET resolves the GPA through a
-+guest_memfd-backed memslot.  The lookup can fault in a backing page and
-+assign it as ordinary private memory in the Reverse Map Table (RMP).  SET
-+can return ``-EAGAIN`` if the backing is invalidated during the lookup.
-+KVM re-resolves the tracked GPA before guest entry if the backing is later
-+invalidated.
-+
-+To supply an initial VMSA, prepare the private page with
-+``KVM_SEV_SNP_PAGE_TYPE_VMSA`` before launch finish.  Firmware marks launch
-+VMSAs in the RMP, and the guest can mark runtime VMSAs with ``RMPADJUST``.
-+The processor checks that the page is marked as a VMSA at guest entry.
-+A successful SET can be followed by a guest-entry failure if the page is
-+still ordinary data.
-+
-+The GHCB GPA represents the GHCB registration.  SET installs or clears the
-+registration independently of the GHCB MSR, which carries reset and protocol
-+values.  For the GHCB field, SET checks only that the GPA is nonzero, is
-+4 KiB aligned, and fits in the vCPU's guest physical address space.
-+
-+``KVM_CAP_SNP_DIRECT_VMSA`` is a VM-scoped capability that selects direct-VMSA
-+mode.  Userspace enables it with ``KVM_ENABLE_CAP`` on a ``KVM_X86_SNP_VM``
-+before creating any vCPUs.  ``flags`` and all elements of ``args`` must be
-+zero.  Enabling it also exposes the GHCB APIC ID List feature and enables
-+the corresponding ``GET_AP_APIC_IDS`` event.  The list contains the IDs
-+passed to ``KVM_CREATE_VCPU``, including for vCPUs without an installed VMSA.
-+
-+KVM creates direct-mode vCPUs without a VMSA.  Userspace supplies the initial
-+VMSA pages and controls their contents, GPAs, and measurement order
-+independently of the number of vCPUs created.  Only launch updates contribute
-+VMSAs to the measurement in this mode.  A measured VMSA is part of the launch
-+measurement regardless of whether it is later associated with a vCPU.
-+
-+21. KVM_SEV_SNP_LAUNCH_FINISH
- -----------------------------
- 
- After completion of the SNP guest launch flow, the KVM_SEV_SNP_LAUNCH_FINISH
- command can be issued to make the guest ready for execution.
- 
-+In direct-VMSA mode, launch finish validates all existing vCPUs before
-+protecting them and enabling LBR virtualization.  It requires unprotected
-+vCPUs, with guest debugging disabled and only the fixed-one bit permitted
-+in DR7.  Before a direct-VMSA vCPU can enter the guest, it needs a VMSA
-+installed by userspace with ``KVM_SEV_SNP_SET_VCPU_STATE`` after successful
-+launch finish or by the guest through SNP AP creation.  In legacy VMSA mode,
-+launch finish generates and measures a KVM-owned VMSA for each existing vCPU.
-+
- Parameters (in): struct kvm_sev_snp_launch_finish
- 
- Returns: 0 on success, -negative on error
-@@ -578,7 +669,7 @@ Returns: 0 on success, -negative on error
- See SNP_LAUNCH_FINISH in the SEV-SNP specification [snp-fw-abi]_ for further
- details on the input parameters in ``struct kvm_sev_snp_launch_finish``.
- 
--21. KVM_SEV_SNP_ENABLE_REQ_CERTS
-+22. KVM_SEV_SNP_ENABLE_REQ_CERTS
- --------------------------------
- 
- The KVM_SEV_SNP_ENABLE_REQ_CERTS command will configure KVM to exit to
+ 	if (!sev_es_are_required_ghcb_fields_valid(svm)) {
+ 		/*
+ 		 * Print the exit code even though it may not be marked valid
+@@ -4713,7 +4807,7 @@ int sev_handle_vmgexit(struct kvm_vcpu *vcpu)
+ 		return 1;
+ 	}
+ 	case SVM_VMGEXIT_HV_FEATURES:
+-		svm_vmgexit_success(svm, GHCB_HV_FT_SUPPORTED);
++		svm_vmgexit_success(svm, sev_ghcb_hv_features(vcpu));
+ 		return 1;
+ 	case SVM_VMGEXIT_TERM_REQUEST:
+ 		pr_info("SEV-ES guest requested termination: reason %#llx info %#llx\n",
+@@ -4736,6 +4830,8 @@ int sev_handle_vmgexit(struct kvm_vcpu *vcpu)
+ 		if (sev_snp_ap_creation(svm))
+ 			svm_vmgexit_bad_input(svm, GHCB_ERR_INVALID_INPUT);
+ 		return 1;
++	case SVM_VMGEXIT_GET_APIC_IDS:
++		return sev_snp_get_apic_ids(svm);
+ 	case SVM_VMGEXIT_GUEST_REQUEST:
+ 	case SVM_VMGEXIT_EXT_GUEST_REQUEST:
+ 		if (!PAGE_ALIGNED(control->exit_info_1) ||
 -- 
 2.53.0
 
