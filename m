@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123248;
-	b=Th0uVms3m5tIqyKcWlUthWl10iq2lK775pK2e7HximznEvaSkxpzbTqVnIqM0kdzi+gq
-	 kBRUsvoJa+UkO4THohA6258aN1+25NqakiiU+J6+fMTe/zWaVw3kfnPAziT/MNcAl6WfS
-	 mC1ZZeK0+LiILQ9u06m2JXO+j75aZgaQUfTLEjvxZtQvNLV9lttjTs5kYBZ7lfWcorjpR
-	 QRAek0p5sG1ztEmS80C5375LhlBq53w2TTsrrY8kvqjfCKOjBApN7/b0LVQyjxx8291B9
-	 Yt2nOMMXU7k8TVnmJeyRp205K3sDPRMkadJMGJnJ1fpw7i5ihAyUYOl928txlSKcw1g==
+	t=1796123250;
+	b=3djnCePmj++091X14t8c6Q8Vavc65r/d6vp92gjg2YYfoS5hSK5N+CUb34HPfAZKMJs3
+	 1tYhAzW6xR++PeT8IdtQMB7Bdqxfw3ny6A+SAYrcrJF3rpN8uygPFmIQ5pQjdwqeTaE4H
+	 VNd4LMcXbcTClB+olxK+aFGR5lQEgcx1oKJYxSUA8NrzyQ3NaufvYTwMNLEOedyvD5Pql
+	 Yl3FuRM8w648jrvQL6QdHx2mdXtU5Mo4fdGseoAtTYlJ3VvCOBC2vYnSianFRl2/QYKCg
+	 npFlnzCIDMOUZ5hlLQev8qOI9pfR71iFrPSyK8vwqmLHXYeQ5BoDDccR7IzzQ+dpEWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123248;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123250;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=kr6upLw3WeuNu21faO2cOiW96MAMAqJvIPd27ZXpv0g=;
-	b=0gsjYPRTRVDE9oRSa6Bzr/DJoAegRtZMGOmzifBNvkDuOAMLshQkx45xCDCtdvDvsoXF
-	 S8cWEHDeBSh7lSIhdUGGOgYw9qDdHXPJI8Ly5emM+A4r5IbowzIbbtO13+Loa+mPgbmff
-	 Fh/PQKAxjR30MFUHEvsTDAbJBbgpo+eQgE28vgU4NaKvgGb0ClcLiXkDZoL6HGGJO6yUX
-	 1qQ3aqs9Wej/ag48dBdfsz0zaqUiGiUsmRQmRy7NbsNG3CL9dpsgfaH/4HkArPDP3/iim
-	 NhKXj//NGqu/v2BnqQFwJKrmhiySUAbbD+4sfOg+imXmGJv8DKxv56yM/9Um6tn32YA==
+	bh=oxSBgDzVa4xwzhe3j+zb888rWsU9OO83tmDWBgWxewg=;
+	b=JuTh1vnVEqV3dZnEVt9N1TyIIr14j4uU74G4pF2LfD7OIBVUmfZO8ShZ+yF45zqL0QSq
+	 uWWtqis2WLmo8onrYrEkPDC3k6Q1iAP4a2zADyiAUUGl5Kb+dj242nC9FI5Jdj6X7K7AA
+	 23sIjFuhxOtwl3KF9jQ05HskHnjDF8I/ZQ5rLEpGqaNvQJ5mlSEzi3fwiBzSE02ZQaLYA
+	 8jIrZW8veFzICpMe+h++4oWyVMMlwWZLmnCA38hSSBhNvPyHD1sfvFJg3IDem4Q6mNLxy
+	 tq2l9ToPNnKFSfKGenoVb3NlNaPBtZIJOHB1vKfPBkIjC+JtnIMAo0yyiocQJaAvzgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxedocomputers.com;
-	spf=pass smtp.mailfrom=tuxedocomputers.com;
-	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=YzLsOZ9s;
-	arc=none smtp.remote-ip=157.90.84.7
-Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HtlBhrlq;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF11606A31A;
-	Tue,  1 Dec 2026 11:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF11606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954D3606A332;
+	Tue,  1 Dec 2026 11:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954D3606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=YzLsOZ9s
-Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
-	(Authenticated sender: a.erhardt@tuxedocomputers.com)
-	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 74E732FC004A;
-	Tue,  1 Dec 2026 12:07:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
-	s=default; t=1796123238;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kr6upLw3WeuNu21faO2cOiW96MAMAqJvIPd27ZXpv0g=;
-	b=YzLsOZ9sJUqBOS0ppu6vS3uDCrcg/QT+J624UzPFtu0btXESX5Ra1ubtMpF8si9VK1pLir
-	FiPwkaQpmZ7TjHicDwthGeXEWqb3BEQJDWGsXQeEh+7Q3yjzHdDEw7hW8vSQ8o8aXXo609
-	r5cJpimrnA8sS2UlCnxA9u2n47SQlt0=
-Authentication-Results: mail.tuxedocomputers.com;
-	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
-Message-ID: <e68d513a-dc81-44ce-b74e-4ce15e055dd7@tuxedocomputers.com>
-Date: Tue, 1 Dec 2026 12:07:18 +0100
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HtlBhrlq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796123247;
+	bh=Tlm+mhirlNKOnyhSlHXj3MqYPWkWUIPmu5J0C4y+xbU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=HtlBhrlq+3EmfTLS029AtZnJ2s9TJlWQQOyZ3rX0xHRuBsf6UC4eW0GOvbdVea6Kb
+	 eTSVdgOY0gT5ZyjqbZa38VlcZgAjhvXtMeWOXzq+UtushyTFljE7gmv+uzHIzUCFgZ
+	 LzKwqODAwmlLsMWF+agO2wGq3m7Fy2goGgVDCILn8hsP5HlM7tUoSh7QpmQScjHEvb
+	 1iVZFq2EdruzqKzZ1ARL7bx23B1dnzbiPgzz+n1sON0YyPUyn7JDKif8ibnf+YX56B
+	 fbNnLXeWRrv1E67TqgzNbbjS/xlVUmY4Db3ZLt6WPMuS5HFzAESlD7Mdue7aOyTrLy
+	 /gxllFe29M58w==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id EC5D517E0390;
+	Tue, 01 Dec 2026 12:07:26 +0100 (CET)
+Date: Tue, 1 Dec 2026 12:07:20 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Ketil Johnsen <ketil.johnsen@arm.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH v5 10/13] drm/panthor: Use a copy of suspend buffer
+ sizes
+Message-ID: <20261201120720.7ffe5598@fedora1.home>
+In-Reply-To: <20261116112601.3483649-11-ketil.johnsen@arm.com>
+References: <20261116112601.3483649-1-ketil.johnsen@arm.com>
+	<20261116112601.3483649-11-ketil.johnsen@arm.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,160 +80,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/13] HID: Add hid-plugin framework & convert
- hid-haptic into a generic plugin
-To: Rong Zhang <i@rong.moe>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>,
- Jiri Kosina <jikos@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Henrik Rydberg <rydberg@bitmath.org>, Angela Czubak <aczubak@google.com>
-References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
-Content-Language: en-US, de-DE
-From: Aaron Erhardt <aer@tuxedocomputers.com>
-In-Reply-To: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Am 29.11.26 um 18:52 schrieb Rong Zhang:
-> Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
-> The hid-haptic already supports the Haptic usage page, but it only works
-> with hid-multitouch. I am also working on adding support for the
-> LampArray usage page recently [1].
-> 
-> The two drivers have a common characteristic, i.e., they targets
-> specific HID usage pages instead of specific devices. This leads to
-> additional linkage dependences because the device drivers need to call
-> functions provided by the usage page drivers.
-> 
-> Logically, the dependence should be reversed, i.e., a usage page driver
-> should be an optional component of the associated device driver and is
-> only loaded by the device driver when the device has the usage page.
-> 
-> Introduce hid-plugin framework for loadable plugin modules to achieve
-> the said logical dependence. Each plugin has a unique hid_plugin_id when
-> enabled, so that HID drivers can connect to it accordingly. The
-> framework loads the plugin module when needed. Once loaded (or if the
-> plugin is builtin), plugin connection only requires an RCU dereference
-> plusing an module refcount increment. Once connected, the plugin's
-> private data is initialized with its pointer stored in hid_device.
-> 
-> On HID driver removal, all HID plugins are automatically disconnected.
-> When a plugin turns out to be unsuitable for the associated HID device,
-> it's disconnected early to release the resources.
-> 
-> When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
-> to the plugin helper functions are eliminated by the compiler.
-> 
-> With the framework, convert hid-haptic to the first plugin. After the
-> conversion, it connects to hid-input and becomes a generic plugin.
-> 
-> The first few patches fix pre-existing bugs in hid-haptic and
-> hid-multitouch. Then the later patches refactor hid-haptic, implement
-> the hid-plugin framework and finish the conversion.
-> 
-> I volunteer to maintain the framework as well as its plugins, including
-> hid-haptic and future ones.
-> 
-> Thanks Benjamin Tissoires for the inspiration for the implementation.
-> 
-> [1]: I know Texudo folks are working on adding hid-lamparray to connect
-> it to hid-generic. I am not in favor of their design, so I decided to
-> write a new one. In my local tree, I've had an independent
-> implementation with HIDRAW sniff, autonomous mode as an LED trigger,
-> RGB/non-RGB LampArray support, per-key LED device support, etc. I will
-> submit it once this series settles.
+On Mon, 16 Nov 2026 12:25:58 +0100
+Ketil Johnsen <ketil.johnsen@arm.com> wrote:
 
-Thanks for your feedback! I would highly appreciate to hear your comments on
-our patch series. The hid-lamparray module is designed is to make it easy for
-other drivers to pick it up as a dependency. The only reason to include it in
-hid-generic is to keep the generic functionality of keyboards that are also
-lamparray devices. Otherwise, a separate lamparray driver would take over the
-device, leaving the keyboard in a bad state (LEDs working but no typing). If
-there was another solution but to hijack hid-generic I would also prefer that.
+> Store the suspend buffer sizes (normal and protected) provided by FW
+> after FW start. Unsafe to read directly from FW as these will return
+> zero between FW load and FW start.
+> 
+> Signed-off-by: Ketil Johnsen <ketil.johnsen@arm.com>
 
-On the other side, per-key LED support is not planned for our driver unless the
-maintainers agree that this is acceptable in the kernel. In general, we should
-settle the debate what should be included in the kernel and what is supposed to
-be userspace. In the meanwhile, OpenRGB has already gone the hidraw route and I
-think it's feasible to completely handle this in userspace. Either way, I would
-like to have some clarity soon.
+Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
 
 > 
-> Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
-> Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
-> Signed-off-by: Rong Zhang <i@rong.moe>
 > ---
-> Changes in v5:
-> - Manage HID plugins' private data in the framework
-> - Disconnect all connected HID plugins on HID driver removal
-> - Add debug printk()s to track (dis)connection and (un)registration
-> - Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
->   plugins depend on it
->   - Enable HID_PLUGIN by default to ease Kconfig migration
->   - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
->   - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
->     old value
-> - Connect hid-haptic to hid-inpput
-> - Convert hid-haptic to a generic plugin
-> - Add a quirk flag for Logitech MX Master 4
-> - Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
 > 
-> Changes in v4:
-> - Drop get_device()/put_device() and try_module_get()/module_put()
->   completely, as they are needless now (thanks Dmitry Torokhov)
-> - Drop synchronize_rcu() during registration as other drivers do, as
->   there is nothing to protect
-> - Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
-> 
-> Changes in v3:
-> - Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
-> - Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
-> - Fix the return value of hid_haptic_connected_to_input() when
->   hid-haptic is disabled (ditto)
-> - Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
-> 
-> Changes in v2:
-> - Reject touchpad applications with non-force units (thanks Sashiko)
-> - Only call runtime methods if the event source is the same input device
->   as the stored one (ditto)
-> - Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
-> - Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
-> 
+> v5:
+> - First version of this patch in this patch set.
+> - This change was previously in a different patch in the set.
 > ---
-> Rong Zhang (13):
->       HID: haptic: Get rid of input_ff_destroy() in error paths
->       HID: haptic: Fix use-after-free when draining workqueue
->       HID: haptic, multitouch: Check haptic prerequisite properly
->       HID: haptic: Postpone GET_REPORT to init
->       HID: Add hid-plugin framework for loadable plugin modules
->       HID: haptic: Convert to a loadable plugin module
->       HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
->       HID: Add Ordinal page defines
->       HID: haptic: Handle list reports separately and make auto trigger optional
->       HID: haptic: Decouple from hid-multitouch and support other devices
->       HID: haptic: Add quirk table
->       HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
->       HID: haptic: Add quirk flag for Logitech MX Master 4
+>  drivers/gpu/drm/panthor/panthor_fw.c    | 25 +++++++++++++++++++++++++
+>  drivers/gpu/drm/panthor/panthor_fw.h    |  3 +++
+>  drivers/gpu/drm/panthor/panthor_sched.c |  6 +++---
+>  3 files changed, 31 insertions(+), 3 deletions(-)
 > 
->  MAINTAINERS                  |   7 +
->  drivers/hid/Kconfig          |  24 ++-
->  drivers/hid/Makefile         |   4 +-
->  drivers/hid/hid-core.c       |   3 +
->  drivers/hid/hid-haptic.c     | 444 ++++++++++++++++++++++++++++---------------
->  drivers/hid/hid-haptic.h     | 181 ++++++++++++------
->  drivers/hid/hid-input.c      |  50 ++++-
->  drivers/hid/hid-multitouch.c |  41 +---
->  drivers/hid/hid-plugin.c     | 172 +++++++++++++++++
->  drivers/hid/hid-plugin.h     | 208 ++++++++++++++++++++
->  include/linux/hid.h          |  25 +++
->  11 files changed, 906 insertions(+), 253 deletions(-)
-> ---
-> base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
-> change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
-> 
-> Thanks,
-> Rong
-> 
-> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
+> index fc07796fc9ef7..b565b362f401f 100644
+> --- a/drivers/gpu/drm/panthor/panthor_fw.c
+> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
+> @@ -255,6 +255,12 @@ struct panthor_fw {
+>  	/** @iface: FW interfaces. */
+>  	struct panthor_fw_iface iface;
+>  
+> +	/** @suspend_size: Size of regular suspend buffer */
+> +	u32 suspend_size;
+> +
+> +	/** @protm_suspend_size: Size of protected suspend buffer size */
+> +	u32 protm_suspend_size;
+> +
+>  	/** @watchdog: Collection of fields relating to the FW watchdog. */
+>  	struct {
+>  		/** @ping_work: Delayed work used to ping the FW. */
+> @@ -549,6 +555,16 @@ panthor_fw_alloc_suspend_buf_mem(struct panthor_device *ptdev, size_t size)
+>  					"FW suspend buffer");
+>  }
+>  
+> +u32 panthor_fw_suspend_size(struct panthor_device *ptdev)
+> +{
+> +	return ptdev->fw->suspend_size;
+> +}
+> +
+> +u32 panthor_fw_protm_suspend_size(struct panthor_device *ptdev)
+> +{
+> +	return ptdev->fw->protm_suspend_size;
+> +}
+> +
+>  static u32 section_vm_map_flags(const struct panthor_fw_section *section)
+>  {
+>  	u32 cache_mode = section->flags &
+> @@ -985,6 +1001,15 @@ static int panthor_init_csg_iface(struct panthor_device *ptdev,
+>  		return -EINVAL;
+>  	}
+>  
+> +	if (!csg_idx) {
+> +		/* We make a copy of these sizes, as csg_iface can read these
+> +		 * as zero during full GPU reset, between FW sections being
+> +		 * reloaded and FW fully booted.
+> +		 */
+> +		ptdev->fw->suspend_size = csg_iface->control->suspend_size;
+> +		ptdev->fw->protm_suspend_size = csg_iface->control->protm_suspend_size;
+> +	}
+> +
+>  	if (csg_idx > 0) {
+>  		struct panthor_fw_csg_iface *first_csg_iface =
+>  			panthor_fw_get_csg_iface(ptdev, 0);
+> diff --git a/drivers/gpu/drm/panthor/panthor_fw.h b/drivers/gpu/drm/panthor/panthor_fw.h
+> index 4eda8f8e714c1..b3bf00191a96b 100644
+> --- a/drivers/gpu/drm/panthor/panthor_fw.h
+> +++ b/drivers/gpu/drm/panthor/panthor_fw.h
+> @@ -511,6 +511,9 @@ panthor_fw_alloc_queue_iface_mem(struct panthor_device *ptdev,
+>  struct panthor_kernel_bo *
+>  panthor_fw_alloc_suspend_buf_mem(struct panthor_device *ptdev, size_t size);
+>  
+> +u32 panthor_fw_suspend_size(struct panthor_device *ptdev);
+> +u32 panthor_fw_protm_suspend_size(struct panthor_device *ptdev);
+> +
+>  struct panthor_vm *panthor_fw_vm(struct panthor_device *ptdev);
+>  
+>  void panthor_fw_pre_reset(struct panthor_device *ptdev, bool on_hang);
+> diff --git a/drivers/gpu/drm/panthor/panthor_sched.c b/drivers/gpu/drm/panthor/panthor_sched.c
+> index ca6aa6a55661a..9c78f04d4f30a 100644
+> --- a/drivers/gpu/drm/panthor/panthor_sched.c
+> +++ b/drivers/gpu/drm/panthor/panthor_sched.c
+> @@ -4058,7 +4058,7 @@ int panthor_group_create(struct drm_file *file,
+>  	struct panthor_scheduler *sched = ptdev->scheduler;
+>  	struct panthor_fw_csg_iface *csg_iface = panthor_fw_get_csg_iface(ptdev, 0);
+>  	struct panthor_group *group = NULL;
+> -	u32 gid, i, suspend_size;
+> +	u32 gid, i;
+>  	int ret;
+>  
+>  	if (group_args->pad)
+> @@ -4109,8 +4109,8 @@ int panthor_group_create(struct drm_file *file,
+>  		goto err_put_group;
+>  	}
+>  
+> -	suspend_size = csg_iface->control->suspend_size;
+> -	group->suspend_buf = panthor_fw_alloc_suspend_buf_mem(ptdev, suspend_size);
+> +	group->suspend_buf =
+> +		panthor_fw_alloc_suspend_buf_mem(ptdev, panthor_fw_suspend_size(ptdev));
+>  	if (IS_ERR(group->suspend_buf)) {
+>  		ret = PTR_ERR(group->suspend_buf);
+>  		group->suspend_buf = NULL;
 
