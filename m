@@ -1,45 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141077;
-	b=G11tFytyDwuA5ugDyR8o5IAjRPJscB8J9yQIZtxA6qICEAF8fu5bXKiNRJ8pq1V33eBs
-	 dpUl3TpjTSB6N1vA3NMzs0NvNhZYVlFy4JLfIvzwk6GLTGP4ans7hcGB2cxeeys8VmJBM
-	 2hYPu7+KnjiWZ5P0Gkqk6ZWiydihP5+mFGcUFBXD3kY/4jvTxFf/6hlv8pQm0tx9BGzZK
-	 HhuNl0ptzasOBVOFAEHuVNXFhDFkJnwTG6MS6bTbJb+HZDt8MjbqpBDzcRwpknfdjD+0y
-	 eWDeC4MvZt6VjfomxWTbHar3zn/Sou8AHXM07SzAfTsLT3+NHtX3qvEdxkYhn7GVduQ==
+	t=1796141126;
+	b=iFrYAJJ1piBwCjCR3VCmUHVSheqlJ99o2j0YsALZBJ2tGHgQcr5yDkgxfDSh1AB62cLF
+	 X9vwMgtjUAKvdr1mSZdZXDf/29r5k6GDc2WHzXN7HaFbk8wJS1ZLveVJsizJs0tEwlnKY
+	 QjCzPOfPXkc7xtKQ34MGtqQdVdsmfT5A0zz+mmYv4A4aUGnzob0+pG0iicztbumEQqPS0
+	 4pjrAqD74jlmUJl2ZlBfB0PwMgXOxhq1vjBMkk1sQv1SBC6D+pBXhdcEDVrGeyb8xK3Iw
+	 5d+hceVniWmugEMRHSwopL1v/FXkZb1g0HY+HiHAUebT8rk12UVYaAdH1tehKheNqrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141077;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xBpMZao5hhBu365/Q5bdz1rAqtCgHVlDb2uWVfjzNCY=;
-	b=Vdvpeu6/1D22ID+hXrSfU42DGEFvCsb+xs+BSSZ51D1mjmNKgIeunynW5CK6eWJ+ZKuK
-	 wCvEbHKm+ae9uyJbFm2G32cI5M/3ImzfojWiZ/xmDq7IKVaUugpNiBOSihdZjC9KwxAst
-	 BxtSbAk4tcw5z96DkSDBBeISN3HWgj2WaD4oMbT/YLhbZVPBSI8nLYl88bQQ0cWxplYMM
-	 1gZnIC4c3m2PRfuswSEGuNDSEg0Rwj3plDUfrhApGuWnc7/EKWS3NH+bVrocSpkNNZ/ci
-	 Mo1w6qHwfdbCYt7dJDN+W3Is0yCyrKbtRtze8mkUZM3F9AhGN9Zy1qidy9zVbVxN3WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141126;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=yrB/r0GwKNdQaqOxPOZMy/g0dENDBkKsBqm+jgcNu8s=;
+	b=HjchXN4Wpd67dW5PgBitmuWSJLLj6M38gzypRoNB490SY2gZlYHFPXd/28+jGJorjU6L
+	 VjiP4SNkIayv/KYLlo8hYpKiMu3iCR8K1odg6h80Mp2YbaCGnH7jf/rDXNriZCMAiTFzF
+	 ZqULv1crY6NnYHfzQJFzGZrhxhVXppZhZcAQIIFnkymUQfccQo7kpflJXxYXJyb6sxfNH
+	 QUwPVkFDGxIyU3K/SoKC6rq1tEi9MQwCK8F/gofyA1MJq+/G5Edl06/ETXRf22815K2Os
+	 QTmHDMUtU/zqGNyWzWCXkigrK+xtcpAWUcDeSwMIWt4qqUG6vNEL7F/aobd2dBvH1vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKukFpAl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="c/ibv839";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bYJuogvv;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A89606A32E;
-	Tue,  1 Dec 2026 16:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115E4606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:05:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115E4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKukFpAl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B051F00926;
-	Tue,  1 Dec 2026 16:04:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141077;
-	bh=xBpMZao5hhBu365/Q5bdz1rAqtCgHVlDb2uWVfjzNCY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=aKukFpAlFyXq34aFK7UXFWx/UiFEMxxAHygCanaGH/H4cnAReSC9wOKVMpMrxOPnC
-	 9fQUadpfQEzNmuUGgrDVDrymrdCUJclu5yzOLskeLiiyAVXwo1mSxjPR2WrADnP30z
-	 RzeUljLoqt2I79LCYKh+JpnvlBhK0r+WHFeJLDB1Rov4uf0u9HDF/zc/wkWd03KcHl
-	 JUseLhPy2Sbec9uyXWS1QBVuMcglJ6PTNP0UlNU7RQ7WlN0DFuChRovtlTz8MtnFvk
-	 +TZ0DVot+BstxoEGurzJcP5quUcIIJvtLQSsiKYxx9e8GstS6M3KV28lEn9bXG7hhW
-	 P7Coje5XH00kA==
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=c/ibv839;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bYJuogvv
+Date: Tue, 1 Dec 2026 17:05:19 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796141121;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yrB/r0GwKNdQaqOxPOZMy/g0dENDBkKsBqm+jgcNu8s=;
+	b=c/ibv839fK6+uhIATbCjqjnNaXdcevwwkvMhUMAqqygZk4Iuy1Fzj7aCQ19L/sik1WcRq/
+	VVs1F4uR6QfjPMXX9QnisBOm3WQwKyu4TCsTHbv1L9SQYjGe2WJd+9HyFqZ83U56YsSV56
+	rKc528m0T4PwtzgGEjjJmwoKTSw7aXBivZCUae5aN/yZFnw+Tu6rb+mimQ+fg1jtDtGCoQ
+	ZhQfGY1tLWwszdt4oG4cRZzMUFAn1R5HOvShLFf9KeKygyvgi5nHD+gvKDEkRXObZZ+ijZ
+	hvcoJPOIc5x+5MpCceRe5EIIg90if2LtR9n8ag1Y/5t8rfzWx2M4y25E6aGYXg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796141121;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yrB/r0GwKNdQaqOxPOZMy/g0dENDBkKsBqm+jgcNu8s=;
+	b=bYJuogvveRAYzOK5+DaS7GA6EyoXn6LqGg6kmP3sxy8nvPph9edG9p7Bd/imtn04ajj6u/
+	VXIM751mV4sQmoBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Andrea Parri <parri.andrea@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH] irq_work: Fix use-after-free in irq_work_run_cpu() on
+ PREEMPT_RT
+Message-ID: <20261201160519.0NCaM2Ev@linutronix.de>
+References: <20261130093411.5582-1-parri.andrea@gmail.com>
+ <20261201080525.SHqAV1O5@linutronix.de>
+ <20261201133039.7540-1-parri.andrea@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,86 +79,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 0/5] clk: stm32: Add the STM32MP2 SYSCFG LTDC pixel
- clock mux
-From: Brian Masney <masneyb@kernel.org>
-To: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Christophe Roullier <christophe.roullier@foss.st.com>, 
- amelie.delaunay@foss.st.com, 
- Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261201-ups_mp25_clk_syscfg-v5-0-aaf559bf6c15@foss.st.com>
-References: <20261201-ups_mp25_clk_syscfg-v5-0-aaf559bf6c15@foss.st.com>
-Date: Tue, 01 Dec 2026 11:04:21 -0500
-Message-Id: <179614106114.410917.589914279362224901.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2401; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=JuUOAM0n1YJsM9VCvH7vhn24o3Ejsm8qJz4vIDiL2eA=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLL5PrCdPJOfMaVb7LD+to9t6w9sY3FjZzb6tvqtSVlZw
- P1dhdeed5SyMIhxMciKKbIsyTUqiEhdZXvvjiYLzBxWJpAhDFycAjCR7NWMDM/6E3TnvrFslZxY
- 8D+r4mS04BGJTNEz6cvWsnavm3kneBsjw5lv+/JzIy/OuFVXurrf0CjRmJ9NWeSj7+Pas2/Or7W
- uZwEA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201133039.7540-1-parri.andrea@gmail.com>
 
-> On STM32MP23x and STM32MP25x, the LTDC pixel clock is selected in the
-> SYSCFG DISPLAYCLKCR register among the LTDC kernel clock (RGB output),
-> the LVDS PHY pixel clock (reset value) and the DSI PHY byte lane clock.
-> The SYSCFG node is already described as the provider of this clock, used
-> as the LTDC "ref" clock, but no driver registers it, so the RGB output
-> can't be used.
+On 2026-12-01 14:30:38 [+0100], Andrea Parri wrote:
+> On Tue, Dec 01, 2026 at 09:05:25AM +0100, Sebastian Andrzej Siewior wrote:
+> > Do you think you can shrink the commit message to something
+> > readable?
 > 
-> This series adds a clock driver for this mux. It is based on the RFC
-> sent by Dario [1] and on the driver delivered in the ST downstream
-> kernel.
-> 
-> The SYSCFG node remains the clock provider ('#clock-cells = <0>'), and
-> the inputs of the mux are described by its "clocks" property. They are
-> only described on STM32MP235 and STM32MP255, which have the LVDS and the
-> DSI and whose LTDC uses this clock, with new SoC specific SYSCFG
-> compatibles. As the SYSCFG node is bound to the STM32MP2 SYSCFG driver,
-> the clock driver is an auxiliary driver, whose device is created by the
-> SYSCFG driver. The LTDC "ref" clock is left unchanged.
-> 
-> As the SYSCFG node is a syscon, the syscon core attaches its first
-> clock to the SYSCFG regmap, i.e. the LTDC kernel clock on STM32MP235 and
-> STM32MP255: this clock is kept prepared, with its parents, and enabled
-> around each register access. The SYSCFG registers don't need it, but
-> this has no functional impact. The LTDC kernel clock is listed first as
-> it is always provided by the RCC, while the LVDS may be disabled, which
-> would defer all the SYSCFG users.
-> 
-> v3 avoided this by registering the SYSCFG regmap from the SYSCFG
-> driver, but the syscon users could create it before, all the more as
-> fw_devlink defers the SYSCFG probe until its clocks are available. As
-> doing it reliably would require an early initcall, this patch is
-> dropped. Please let me know if you would prefer this approach.
-> 
-> Changes compared to the RFC [1]:
-> - parents described by clocks/clock-names instead of global names
-> - auxiliary device created on STM32MP23x too
-> - SoC devicetrees updated, Engicam board patches dropped
-> 
-> [1] https://lore.kernel.org/all/20261028135915.2665857-1-dario.binacchi@amarulasolutions.com/
-> 
-> Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+> Sure, v2:
 
-What's the merge strategy for this? Does it all need to go in together?
+Thank you, seen it. After reading your patches I was at
+	https://lore.kernel.org/all/20261201084138.4kc3M7Mp@linutronix.de/
 
-Brian
+and now I am thinking about removing the RCU requirement which would
+also remove the requirement for the RCU read section here. I think. I
+keep you posted.
 
--- 
-Brian Masney <masneyb@kernel.org>
+> Thanks,
+>   Andrea
+
+Sebastian
