@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114381;
-	b=kG2tbaF/kXjpMflp3knTFU5/lqysCoGQMEMY5YPegbRRgkDgHdRLQChPCLWXz8uOzK/c
-	 R6xoA5Ecu+Imjg++pyajrH+b09P0uh266jcW9k5hPYw6qA1LRBI5GC9oDVsImMWreBv9j
-	 Et0d7tIlj36siRmdxZROXnwMiULkfxcjFQKLuY+XilPewsFmY8+C+fuZlERnWF3MGu+2S
-	 5Epn7+G2F7krSe0Qem902qGJwW0HHXkzS+0iqhWQbJaHo7A+JEXZ1lhKvmE/adtnG+n2r
-	 dDqZNagr+kwYcx9DJOXDXh1VtjgCXHgXRlYF6GXRAwoLwpjZSaq1RyHeL9vvb1dqgrw==
+	t=1796114391;
+	b=piorPaugP0h801mSLehNuDsnqFAbRfvaBQDxHAYrOrt/rhNT0p2UPfLhe1kNvuAt0ZiZ
+	 ib4d+8w0I51hmNamKcOX0qo/aTOziUxZ35txufZT6Kqiwx91Uigu8L3hLdDeQkHPzA5br
+	 iuIeWfND1Dk0qUSR+ldh4I6vS4Zdp10hUEhJTj9uyMd00aNkIPur+ZfaSCin6EsAvAbah
+	 ihd1/VQmX4Qn92egTeP3d15xY9Mx3LeSGC60IsKZVcTZs/0EXz67CofpYSTwk4umXfHII
+	 NVo9CZOZ8FLYUByWk7TIQ2N4xPZKuh+rzuZ5N2ROSsf+hP9RUrCmSf58WoYN+Upgf3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ISv8xxaW9KAS7zURj0QGqYJvLGAoW7S6eVUHZYPUgnU=;
-	b=fjCV8PP4NB303wJot3wchoMwu4ZQNi446mmtXK3v1fCU5dpNBiUhMsjxYMAPtNBLEk2P
-	 1wJBZxyKAY3GepNg/U7iDEXrsk6CAAjT+ai+4396icScKh8qw7y6nxZYkm6MXpPjNe+Y5
-	 ttcBytSr4RZdPbEBA6dwhVpMjGntGaIwUgBSSZNH0vMoTYM0BMB+sMrKgjrviWXjxu8pY
-	 ZBWhM4rS/b2yTT9MbfwzDEGlR+hRgE4i6NLSQAAqP2MAWdfv5+2sQqRJO9tHlWvEvqDLh
-	 U2Bzz5ur83qgh21Og7CL99jR+rg8ITq3ph+D5zGHM64pnoWoVTShk5R8b7GF6cgYINQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=R0dmS7+kDCYSPKGfEET8boHnP7mC/soGxlU2rr3yJj0=;
+	b=SNwbKkoj9izg/gxVkPoSz09sfg48iFWlZ4wzMa7WZiYpekUBHG/ry8OUXR2+7X0dmHCV
+	 sM4k/FNhXnxjmi/3/KCSbWzA9gG82z9/DeD2HVS9iYcozRVEHe3h7PwLWqaTnTZ9Ch/IF
+	 QZWtvLUhnPDjomYheCOWMaxM8hxfaJW2CVvXmiLe2+PUm/GkZnNhqEkv+OMZB807dVjHb
+	 Kawts2po5oyyhKTQAX7IsYz3lFlWg+ovzRW10R3R/HDCgKYGEj/yror2MyApSsE6MmbEA
+	 KFVXCwtbs1bTo9xfDCB6nVvB6J1aglWDLxRghGkH28TzR1HXec64bYxHAcvllHM/ncw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aheymans.xyz;
 	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RlBb8RW0;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NTB5YS1d;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42962606A331
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42962606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312BC606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 312BC606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RlBb8RW0
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dee593f18so10925202f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:39:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NTB5YS1d
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so110899965e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:39:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796114380; x=1796719180; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ISv8xxaW9KAS7zURj0QGqYJvLGAoW7S6eVUHZYPUgnU=;
-        b=RlBb8RW0TKa2XRP2fMTfHeuAlWEkhhU4ZA7G/k+/2BITXzPuivE2/6NQFuSSIFM05A
-         mIUuZi4Q8c8llCF+XM5e4s0XaX4dUDl/VmnW9LDlMQdiZZjlUZb9GgfTL8Hqv+ER2zwo
-         SYu+eY4omcNVlCEGjtQHW+Y2JdDuORKFDWhB0BfawgQCmxTB8Ra53s4/VqHzoeV2fIyv
-         Bl+JqbqoQAE7jbj/tQUbeOmOjccXFO5LSEC2fPqq2m6zvnKEV8Ipv2OSlpzD9AW6jxXk
-         UGdBDirV20cX3Yf9LMfDYRZZU6pgHiyvV7Ga25KDs1tjSmKonnEkJ8K6Z3eP6g2BBYgD
-         sh8Q==
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796114390; x=1796719190; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R0dmS7+kDCYSPKGfEET8boHnP7mC/soGxlU2rr3yJj0=;
+        b=NTB5YS1dgiinnFmrFLs/Pi0buUoKK1as+UejBUuyF8UgpdlGtsHUjEF07RiiQQLAFI
+         7opQ1upEsks6a4gXf0Yio1Z8+nx7TSfc6YE19QoHinbdPiZFXDK8AgwretyNT5FYciVu
+         SmhwUMhHXvcnakKEuLorGz0eSTSp15hS9O+KKQjCZEHHynMhu/L40SqsqzC/rCsBcpk7
+         /xUPrDMkx8G3Rv38g0mF0GGshufKOuH0ymPca2iRL1FvUQq6Oq9QLgCnj3uf2bSxGXtD
+         EYVozyy/t760tiVclkQ+vwhs7VRW8TjW80Y4ScjMhUskwciJtfb1pG1kBwmQvyM8dLde
+         CLJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114380; x=1796719180;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ISv8xxaW9KAS7zURj0QGqYJvLGAoW7S6eVUHZYPUgnU=;
-        b=BLj3uT6o6lR299QBR/S9bGgOdGSdeJZtDKIth4gq+T8wn8xJoddKLxoL0vbYw9lLQf
-         uy1HUi6CuTcTDTwdZXXOvSdYy2mQfMlOswftdhKwI14/VWOalhMBIZGzmHwWQEzXdBKF
-         efr8D0Yc+SWpVRttp1LRM9g75Lviq0NzqEgbfoQm8VXAlmFWrawMjacEBVF3G4NWUA0z
-         ImppUuTigYMtOQF9qJMxoZVMVPGDbNxn1qrMGa/FjmgIQdZtiUNGDr+0XgG8x7mGSrq+
-         VtHb2NrkrTCpIZJSuMBOuU1TbXWxDEr94553tLywYFNrENp7XUhCdPSw6j8RIauVFo2E
-         yUtA==
-X-Forwarded-Encrypted: i=1; AL+hErEkLAK2z5DXz0w0Fj4EgqLXBcwBlv/YuQH9nf/KysM5BsqIpvoJXNZiryrsJkmhoBaoNzYzvGun8NLPy2A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/mbbwMf+RRV9cM+CFycyAhIat0Gx3qXACuGNRMFPhsJD8ukHC
-	tG9an7a4ZQC4YrcIKuxe2IazqWBrvaJzln6kuyv81zdni5qOlRFqSrHDeB8TyAumL58=
-X-Gm-Gg: AZFdTZeKm0yTdJBK+/lqWBA7/UQJduWqqS5uKS+qKTS9izz9bH8VxD2Q8GRpKOugm7E
-	bX/JuL76521PhOpIMkJcefw4JGFalT6DQiV8d9aSAS/s0GW6UrDhb3bHYoWCJ37rX3QwQdzEoQO
-	Taw64okUdkEhLkDSdSyNMzknM9cpwqhBRMxuosciSYozA24akynQUMjOeiBLhudLxW8BXzswcQC
-	ZfdZQFf3G3RP5+i/YNufB6dxWMxPy10+UMSfJ0U4OofRgjOnPigrKBx0786InQ+Oxonae8yjrC9
-	vvgR27BA+XLrIkGYXixbk1GBHNnWNotA20cRD4228/Pq7oY+/vvyX32Eflt6OMjDcra+1HKVtx6
-	jSsQ9w+FajrPkwgks8mqs9fMWLvOqadXf8ixDnvN8JfQBTcufrtXc26mF9a8ibapRENx1K3ZqNI
-	yJoF4YZ0dOv7s4w3yXluWTuqK9EmjUPNnY3JMZY4bu5d06D5jQz2ZGgkO53qbMxgl71+SFC9YAd
-	PaIvK8d8rn223kLmfwfOy6Ai3bvkIoAAlkDL4AHNbU2Cez3NC1I5wxe2/kDgr18i7ub7vw4YOr2
-	jtd/Ev8Xjjnog0SCjJyRZvqhe0OX5ADkr65EBYQuwTUHp/ZXP48lVhG+Hnb0WuT+P9N5Y+AWlH2
-	3ZX/ODHApRojy3vPRKqCV2fZj6v+XAPNyrq1I4s6bR6P8e/wXJztV4ek1cFtr9MWa/gQQIDTb/+
-	CjGr1/QlV/KtR16qLcQwmUtekLoqIK+oVYhC02VYzXxEOU5pGjr1Ac73A672XU6aPpIw==
-X-Received: by 2002:adf:e744:0:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4abb400a6bbmr57240015f8f.38.1796114379553;
-        Tue, 01 Dec 2026 00:39:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796114390; x=1796719190;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R0dmS7+kDCYSPKGfEET8boHnP7mC/soGxlU2rr3yJj0=;
+        b=2OKZoVebNVPGRnr1aw46EDjv/SZj+2MoJ/DcPslqNDbeUiFlOj37sy5yVYBnckdO5A
+         a78NhnHI0FYTKVddXxNNxQYhseLCmscuGzeQnHImZeG2lt8H5yRvGSD/oMl0x3/2+U1H
+         5c2lkstZKRg2PcgXB03TCBgZpvtmQja8wGmG86A+anX2JUntRrnbPUGjpepNX5JC8kOb
+         NhTI5W3r31+XtdIAqPGmv/PoBGoQeSMHcs73qt3LoA7LiycxCHULyzW+/NzNCYi9lXOt
+         UYQlsYOf0fYa+uUMBqEsZ6Dkqvk5a/DTfcwMG3JwGSCWAbYE5YNenSSODHU/8NmuDPk+
+         rMMg==
+X-Forwarded-Encrypted: i=1; AL+hErH1RbZorqJ/MclZlHqjrHn3iQ/rLndwvvJiiBtvD9dlVu5iAvE+ELtHO4AWFm4eOkqyveY5K3mMSPr1Nf0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cHiJh8MwO7f876IqcdWPDZAWmb41+Rfbrlu6Yvj4JzOWHyuxd
+	33a/ryJyq+0A4tM+0c3dBG5ELjsdq6+fRt3mSnbWaLFlCgpy67gRsYU6aJqWZXaK/nI=
+X-Gm-Gg: AZFdTZfw/SWzTbqT84wulNMe4vWHWkSZCDVmVpolC2kuTxnM5FfB1L+lmPiU/CWD77E
+	0MWIeu2HxASE9eHmQ80ldBvKmwF0WL7yqFzj2z4gxh/8cg18CNkNNRCftg5sfmql5W6H26byZLV
+	55PCcx6ZZfM+r8tu5zAriyKArrGIAbZXwM+gCYxgjRQVYu15p4UnPkElBki6H8LzUN87A+wnBuB
+	FHXauGXoJzLXbSklUKjyGa0wSbFXdy4r3+HN5XfgwtBygoiua+QJFLx518HDXuQ9an2V0gNlcbB
+	QCv6ztbGt17h7iMxxjt8WN3IvEToSnhI9Rsn7Zdevzd6JiHLgVia5h9w94PjL6YfSd4m9oFa4Ou
+	FbS1Lx5G7yR80QTs+mS9boywROgK/jTgnzNW8DrUgPoqlSPeIINgp57PXMVvsiakSFQNhccOs3z
+	aA/wZX5dxMOTmzgTwD0jf+MY+/M15thtOzExFMBmvNTF5za/aUq1vWOzWGRzVLEd+oemKHDLP1D
+	n8WVWvuDTRiJhRLGYYWagoDgEoQ6h1ePRptOgLKKkOEGzPZUsfKng6ynzdZE9yPlRB+VVypBKzF
+	OnIAOdHFnAU5GD3yqfUP31hq8cS3E4dy4O5v/KpjG9RglLTR/XY7wtNQ8PfKD4v3Pz5b63OL0C+
+	APwIiWFO+jmsIFDYxfX6D6uEDnHRav9msVFD5mDIjLMctWUsndwCnzw6t7AlosEpH1LuGLYYxTq
+	+jmukLMFQK8FCKou06f3wUVO6+GdgMfFyUNT8cJb8wBaEr7OUn2xPJjSpnhY013C/4lA==
+X-Received: by 2002:a05:600c:a08e:b0:4a1:fae5:f2e2 with SMTP id 5b1f17b1804b1-4bb887e0682mr741332045e9.4.1796114389446;
+        Tue, 01 Dec 2026 00:39:49 -0800 (PST)
 Received: from localhost (2a02-1810-b422-d400-ad38-4172-429b-dcc3.ip6.access.telenet.be. [2a02:1810:b422:d400:ad38:4172:429b:dcc3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm70181883f8f.2.2026.12.01.00.39.39
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906cdcc1sm638402105e9.2.2026.12.01.00.39.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:39:39 -0800 (PST)
+        Tue, 01 Dec 2026 00:39:49 -0800 (PST)
 From: Arthur Heymans <arthur@aheymans.xyz>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Rob Herring <robh@kernel.org>,
+To: linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	devicetree@vger.kernel.org,
 	Ulf Hansson <ulfh@kernel.org>,
 	linux-mmc@vger.kernel.org,
 	Solomon Peachy <pizza@shaftnet.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next 09/10] wifi: cw1200: add XR819 SDIO support
-Date: Tue, 01 Dec 2026 09:39:05 +0100
-Message-ID: <20261201083905.2-reply-ulf@aheymans.xyz>
-In-Reply-To: <CAPx+jO9JCOSEMpzz6KXzoSB2AHSNVZytw=ZmrPdVEWw2KUkjag@mail.gmail.com>
-References: <20261119175002.458988-1-arthur@aheymans.xyz>
-	<20261119175002.458988-10-arthur@aheymans.xyz>
-	<CAPx+jO9JCOSEMpzz6KXzoSB2AHSNVZytw=ZmrPdVEWw2KUkjag@mail.gmail.com>
+	linux-kernel@vger.kernel.org,
+	Arthur Heymans <arthur@aheymans.xyz>
+Subject: [PATCH wireless-next v2 00/12] wifi: cw1200: add XRadio XR819 support
+Date: Tue,  1 Dec 2026 09:39:36 +0100
+Message-ID: <20261201083948.2283803-1-arthur@aheymans.xyz>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,25 +104,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 04:50:25PM +0100, Ulf Hansson wrote:
-> Please fix the global_plat_data first, in a separate patch preceding
-> $subject patch.
-> [...]
-> > -       sdio_enable_func(func);
-> > +       status = sdio_enable_func(func);
->
-> This deserves a separate patch preceding $subject patch.
-> [...]
-> Other than the minor things above this looks good to me!
+The XRadio XR819 is a 2.4 GHz 802.11b/g/n SDIO chip found on Allwinner
+boards such as the Orange Pi Zero. XRadio likely bought the IP from
+ST-Ericsson: the XR819's host interface is based on the WSM interface
+of the CW1x60, and it reports the CW1x60 hardware revision. This series
+therefore adds it to cw1200 rather than adding a new driver.
 
-Hi Ulf,
+Patches 1-5 fix existing cw1200 bugs. They do not depend on the XR819
+changes and carry Fixes: tags:
 
-Thanks for the review! I've split both the per-device platform data copy
-and the sdio_enable_func() / IRQ subscription error handling into
-separate preceding patches for v2.
+  1  a double debugfs removal on unbind
+  2  SDD elements read without length checks or unaligned access
+  3  SDIO transfers from stack buffers
+  4  GPIO interrupt setup not unwound on error
+  5  mac80211 unregistered after the interrupt is freed, so every
+     unbind of an associated device ends with "stuck in firmware,
+     killing BH"
 
-Best regards,
-Arthur
+Patches 6-7 add the vendor prefix and a binding for the SDIO function,
+with an optional GPIO interrupt and MAC address. Patches 8-11 add the
+XR819: a first-stage loader written to SRAM before the usual firmware
+download, two preparatory SDIO probe cleanups (per-device platform data
+storage and checking sdio_enable_func()/IRQ subscribe errors), and the
+XR819 SDIO support (ID 0020:2281 and card reset on probe so that the
+device can be bound again after an unbind). Patch 12 takes over the
+orphaned driver as Odd Fixes, as I presume someone needs to do it?
+
+Changes since v1:
+- Remove "Prepared with ..." lines from individual commit messages
+  (keep AI tool disclosure here in the cover letter).
+- dt-bindings: vendor-prefixes: use "Guangzhou Xradio Technology Co.,
+  Ltd." (Conor Dooley).
+- dt-bindings: xradio,xr819: reference wireless-controller.yaml# with
+  unevaluatedProperties: false, and note in the description that power
+  supplies, active-low reset, and any optional host-provided 32.768 kHz
+  clock are described on the parent MMC controller via vmmc-supply /
+  vqmmc-supply and mmc-pwrseq-simple.
+- Split per-device platform data storage and sdio_enable_func() / IRQ
+  subscription error checks out of the XR819 SDIO patch into two
+  preceding patches (Ulf Hansson).
+
+v1: https://lore.kernel.org/r/20261119175002.458988-1-arthur@aheymans.xyz
+
+Firmware
+--------
+The vendor firmware is not redistributable, and it speaks a dialect of
+WSM that cw1200 does not: it reads bits 6-7 of the message ID as an
+interface number where cw1200 puts a link ID, and its TX confirmations
+carry per-rate retry counts in place of the media and queue delays.
+The firmware these patches are tested with therefore comes from a
+reverse-engineering project and speaks the WSM that cw1200 expects.
+The firmware is written in rust and runs on a ARM966E-S core. It
+is licensed MIT OR Apache-2.0 and builds the three files the driver
+requests, xr819/boot_xr819.bin, xr819/fw_xr819.bin and
+xr819/sdd_xr819.bin (this one is pure calibration data).
+Code repo:
+
+  https://github.com/ArthurHeymans/xradio-open-firmware
+
+Documentation on the hardware obtained through reverse engineering and
+black box testing.
+
+  https://arthurheymans.github.io/xradio-open-firmware/
+
+I plan to submit them to linux-firmware once the driver side is
+settled.
+
+Testing
+-------
+Tested on an Orange Pi Zero against an Intel peer with WPA2: station,
+access point, a 10-minute traffic soak, and repeated unbind and bind
+with both the SDIO and a GPIO interrupt. SPI is build-tested only, and
+without CW1200 hardware, patches 1-5 and 9-10 are tested on the XR819
+only. Details:
+https://arthurheymans.github.io/xradio-open-firmware/orange-pi-zero-smoke.html
+
+Tools
+-----
+The patches were written with AI coding assistants from my instructions:
+OpenAI Codex for patches 1-4 and 6-11, Anthropic Claude for patches 5
+and 12, and Gemini for the v2 split and binding adjustments. The
+assistants also ran the board tests above on my hardware. I have
+reviewed every patch and take responsibility for them.
+
+Arthur Heymans (12):
+  wifi: cw1200: avoid removing the debugfs directory twice
+  wifi: cw1200: check SDD element lengths before reading them
+  wifi: cw1200: bounce SDIO transfers that use stack buffers
+  wifi: cw1200: unwind GPIO interrupt setup on error
+  wifi: cw1200: unregister from mac80211 before freeing the interrupt
+  dt-bindings: vendor-prefixes: add XRadio
+  dt-bindings: net: wireless: add XRadio XR819
+  wifi: cw1200: load the XR819 bootloader into SRAM
+  wifi: cw1200: copy platform data into per-device storage
+  wifi: cw1200: check sdio_enable_func() and IRQ subscribe errors
+  wifi: cw1200: add XR819 SDIO support
+  MAINTAINERS: add myself for the cw1200 driver
+
+ .../bindings/net/wireless/xradio,xr819.yaml   |  55 +++++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   4 +-
+ drivers/net/wireless/st/cw1200/Kconfig        |   6 +-
+ drivers/net/wireless/st/cw1200/cw1200.h       |   9 +
+ drivers/net/wireless/st/cw1200/cw1200_sdio.c  | 200 ++++++++++++++----
+ drivers/net/wireless/st/cw1200/cw1200_spi.c   |   2 +
+ drivers/net/wireless/st/cw1200/debug.c        |  19 +-
+ drivers/net/wireless/st/cw1200/debug.h        |   1 -
+ drivers/net/wireless/st/cw1200/fwio.c         |  67 +++++-
+ drivers/net/wireless/st/cw1200/fwio.h         |   3 +
+ drivers/net/wireless/st/cw1200/hwio.h         |   1 +
+ drivers/net/wireless/st/cw1200/main.c         |  50 ++++-
+ drivers/net/wireless/st/cw1200/sta.c          |  26 ++-
+ include/linux/mmc/sdio_ids.h                  |   1 +
+ 15 files changed, 367 insertions(+), 79 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/wireless/xradio,xr819.yaml
+
+
+base-commit: e1dd8486807c1acf9551250b7f81e116a21e6ad6
+-- 
+2.56.0
+
