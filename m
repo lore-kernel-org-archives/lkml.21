@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092769;
-	b=ClfdMoNNMMbGVBUcVIaXEvnBr5CnBr+F9SInqgJvuIIZBnZ/oBr4/YUm/fmgLTzLfQzH
-	 BanZfs7vGKWw9Zj/pO3YE3/L9vgJh38xRmkczCC3376z22PEOlah/H+4uJQKxzni4xQGf
-	 7F7iN981MKi6I74NLM/DCZAZz6R5wHGXb8sVFxaU6tY5/hpAjwWw7FayJY5tsOCq4q16w
-	 Qry6gv3j96t5dJcEBENL8daPqXVy3dz5j96FhvSUii4acbWQzA3TwkAeKExNkmn5Zri0n
-	 921RU+6pTjRqp37scJxpvBmJ4U6P4VHD1BqBs1Ve2Ld6NqA7SP4NDXp+TuZhjwUJXAw==
+	t=1796092811;
+	b=Uu9Hp7FLU46gOk8reXDgwm0qUMrhbPvHaiFwMYfQx7zN26wiZBjmJhxVVJcc8tn+TgOK
+	 PsVVUHaKHgmSK8Q3y3wYCzT2oqrEwofDIAeTjM3FvHxyjM0trfKDXfl3hxNVB5K03GYzD
+	 T6Mspim1umvdBgxOCA5gyADi4wb/Ijq3yhwG4gDH/7Za657RGPSIybA9PPgYFsBtRVl3v
+	 70fK6Sg741iuR2VhrgCOqjn9ibp3oiPY9WD+yZs6mnOYZ8Lm3i5aUb+t7xkJLVVkUuqNR
+	 /HT0oYTzOUNG0Tr7iHX2aqHdsKDn5TGyLBKNjSgRt7EnsiIPKqePIZ3J4+7IDi8XwTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092769;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=LridaSsmb8GmdqIz8diWa/neajlldrBQa+nZ3MjmS/4=;
-	b=QgEP2Fdepw3WqSHHwNZ9UANx1yHsCbgFM382Jm7AveAZAfVgjQU4to5xlsRSRdGAxmr9
-	 M6c/CT78Sd8vB9sfnxm1Cp42BRuKY5ytmGQWSe4u61J2NXvsxP1oyoCHxgB1x6SUl0x7W
-	 v7VcL7R59chzUKDei4P15nMYaxI5kg3Ak424P/yH4BE87GVGf81O5Q9y384px9bSZi+cb
-	 dux54aid7fcpbBJndQooxkiRnu4KwTNIulvQgAK6jBNmfw6ymZZmADfcX91MpN8ozgTIZ
-	 PoehJLg6yqnpkJ1YIs13E8pj79Tx5xUiq7cg6z94iwGcSqhF9dFPNZq2pZlR8tXIh3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796092811;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=EQ/FQg222hg8NomX9fuW0XlmzCJFjPOOH26Vh2/5MRc=;
+	b=aJx8APfuM0EM1izK3U1MKwBIi4DAkeh9OAkt0qjuOfrg6YL+RLhVX23S7U4hMJNTeQJa
+	 xPDLuneIPM7qsuM0R4NlAbSO4/ceDZiC48z0ON4GVdGSdPfA9FRyLmtGLB2YoBsrjZZEd
+	 orz55shvUTDGp2oNRAyUSPBmOvg3vNEg/0oMWSGE43lKtBuEuf8ctKVt7t8pHnRaZOIm0
+	 SjaqFSNUd2LLMgxUS/+tX26B0+cSW09h5lN30u6+kDuQblIbZv/GXuzBSxP+2HNg0cR7A
+	 zFLB/EfT6z6O/YVmG9a8yoMBBkY2v1XjGScmlt1AupPOuPI69p08qtrqJSaNMffXk+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QnVmVPT6;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8A8606A31A;
-	Tue,  1 Dec 2026 02:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8A8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QnVmVPT6
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B12cmu473874625, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796092728; bh=LridaSsmb8GmdqIz8diWa/neajlldrBQa+nZ3MjmS/4=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=QnVmVPT6RcVWE0ceBYElxKVKkhzH7UnvRZsW7Y586gYGdN0F8fJYYfkmKQt/yCW1E
-	 vltTFJhXkQfM9NTtCdXlwnYj/RCC7nQZZ/HRWpN1AMx5di1QQMPV6o1RLlo0zIAvga
-	 PTtC9XN6hrc1PwR7kA7fuiasgxU9p45PH/IY5DY/mu/AMpBZN8t9PNUtiOgWWRdtgH
-	 pbx8lDarYGtXvjt/8SaBSGL6y8VsscpJhD2RHNYuiQvlAHemcXKL0SvT64JHmcHyvc
-	 Z/YKr00GyBXti3L9KLHwDncYHhm6EqAHQSMSWgrSf3djjKIvMAAYqn2qoFlLSXTnfq
-	 1zIDE1TdrF6Yg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B12cmu473874625
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 10:38:48 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 10:38:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Tue, 1 Dec 2026 10:38:35 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: "martin@rfdeck.de" <martin@rfdeck.de>
-CC: Ahmet Zeren <niko3x@proton.me>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries and
- bandwidth of injected frames
-Thread-Topic: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries
- and bandwidth of injected frames
-Thread-Index: AQHdfk25B6ewGEvUEUSxnJ2Up3ARJbdBgr2AgAA8iACAAZrspoACnCBAgACMmACAAPo3sA==
-Date: Tue, 1 Dec 2026 02:38:34 +0000
-Message-ID: <562f9a42d21e4b7e87556aa48c993f2d@realtek.com>
-References: <20261127161943.Horde.JkGhYA0aQ3kFZkRWztLNi5H@mail.your-server.de>
- <semDCz-DacL4vKeB_8iKu6ZwI8pQDusEK2fvgerTJWRkQ1MAxvs0nX-lSJviX_LDplBuBKniLMaMy9FtGH2_EkckFD-LR2YY6pPSPwrTCk0=@proton.me>
- <20261128113304.Horde.AlVGhIssVk0T26G9XwXTpD-@mail.your-server.de>
- <VlXplLX5apZBM3LPGxqkM1o7u2AvhUYD8YHGKQVhZo2aZhE5oLqDDEAP1nheF3fmtNHE3TCLvFSMhnFddrGV7PBF2z9h_kXHMHxX0BlLyBA=@proton.me>
- <ad2dab1f2ce44ffcabf9d5e831d47d73@realtek.com>
- <20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail.your-server.de>
-In-Reply-To: <20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail.your-server.de>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF777606A31A;
+	Tue,  1 Dec 2026 02:40:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF777606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jdlVF6qSqzdPx;
+	Tue, 01 Dec 2026 10:40:05 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Alex Markuze <amarkuze@redhat.com>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: Re: [PATCH v2] ceph: add compression_hint mount option
+Date: Tue,  1 Dec 2026 10:40:05 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <1796052119.6B0D9496.002.4jdSRq4DN3z4SLYQN@fangwg02>
+References: <1796052119.6B0D9496.002.4jdSRq4DN3z4SLYQN@fangwg02>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,17 +63,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Tue, 01 Dec 2026 10:40:06 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B0E3385.004 by FangMail milter!
+X-FangMail-Envelope: 1796092806/4jdlVF6qSqzdPx/6B0E3385.004/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1796092806.6B0E3385.004
+X-FangMail-Outinfo: 1796092806/6B0E3385.004/4jdlVF6qSqzdPx/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1796092806.6B0E3385.004.4jdlVF6qSqzdPx@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B0E3385.004/4jdlVF6qSqzdPx
 
-bWFydGluQHJmZGVjay5kZSA8bWFydGluQHJmZGVjay5kZT4gd3JvdGU6DQo+IFBpbmctS2UgU2hp
-aCA8cGtzaGloQHJlYWx0ZWsuY29tPiB3cm90ZToNCj4gPiBJIHRoaW5rIHNvLiBEb24ndCB0aGVz
-ZSB3b3JrPw0KPiA+DQo+ID4gICAgICAgREVTQ19SQVRFVkhUMVNTX01DUzggICAgPSAweDM0LA0K
-PiA+ICAgICAgIERFU0NfUkFURVZIVDFTU19NQ1M5ICAgID0gMHgzNSwNCj4gPg0KPiA+ICAgICAg
-IERFU0NfUkFURVZIVDJTU19NQ1M4ICAgID0gMHgzZSwNCj4gPiAgICAgICBERVNDX1JBVEVWSFQy
-U1NfTUNTOSAgICA9IDB4M2YsDQo+ID4NCj4gPiBCeSB0aGUgd2F5LCB5b3UgY2FuIHRyeSAnZml4
-X3JhdGUnIGVudHJ5IGluIGRlYnVnZnMgdG8gY2hlY2sgaWYgaXQgd29ya3MuDQo+IA0KPiBUaGFu
-a3MuIEkgdHJpZWQgZml4X3JhdGUgb24gdGhlIFJUTDg4MTJBVSAocnR3ODhfODgxMmF1LCBmaXJt
-d2FyZQ0KPiA1Mi4xNC4wLCBVYnVudHUgNy4wLjAtNDMpIGFzIGEgc3RhdGlvbiBvbiBhIFZIVDgw
-IEFQIG9uIGNoYW5uZWwgMzYsDQo+IFRDUCB1cGxvYWQsIHdpdGggYW4gUlRMODgxNEFVIHNuaWZm
-ZXIgYW5kIHRoZSBBUCdzIHJ4IGJpdHJhdGU6DQoNClR3byBxdWVzdGlvbnM6DQoNCkhvdyBhYm91
-dCB0cnlpbmcgb3Bwb3NpdGUgd2F5LCBSVEw4ODE0QVUgYXMgaW5qZWN0aW9uPw0KDQpDYW4gUlRM
-ODgxMkFVIGluIHN0YXRpb24gbW9kZSBUWC9SWCAyU1MgcmF0ZT8NCg0KUGluZy1LZQ0KDQo=
+Hi Alex,
+
+Good catch, thanks for pointing that out.
+
+I've updated the patch for v3 so that whenever a write carries an active
+truncate sequence (i.e. truncate_seq != 0 and not the initial (1, -1ULL)
+pair), SETALLOCHINT is placed after the WRITE op(s) instead of before
+them. That way SETALLOCHINT cannot create an absent object (or clear a
+whiteout) before WRITE evaluates its truncate sequence, preserving the
+missing-object behavior. On classic OSDs, PGTransaction still lowers
+set_alloc_hint before buffer writes, so the compression hint continues
+to apply on the first write.
+
+I've also rebased onto the latest ceph-client/testing and will send v3
+shortly.
+
+Thanks,
+Daolong
