@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157008;
-	b=1r/DzSx6O9j8Iga7HXnAyMZGeul8PCpKgKEluTW7gkKkfr/kookHzFLTvFtH9tawu3+5
-	 zRilCPJHoTF9zhbxt8goBChcemNbsh1Prcq6bOCKcdx8/Mj453mDBWNvuylf6Nzvv49Jz
-	 FGqMJS54UX3UhgbUEW2xg2CG1kmqDRzqgWJwIAmIhpkJ5ynw+Xs7Jk1x0IFmENXKf4qgG
-	 iNk3THGFCkj1mlHhYarxiiIo4gAE/JAfbofOUQoGKO1X1WNXHyn7WuBK4sKyw7S3CJ3DB
-	 94v/MhDFH9d8NJsd2UoggDHpMWkEl8Cn2dMSKf1OzuSYqjPYyBnSCXWD8uusHIe6lgA==
+	t=1796157043;
+	b=oHodxhYABpTTfMAPBaYSZZmMUzWcsCpWSB/Im+SJLgatq9FofRmzxum+pWZS9yTMQc2v
+	 4BLZziTmP3EYjlj0XDt8V0oCPqm5brxrVsmWanfP31NFBmsTItVRB70e1IFwhwP/H8FdH
+	 X3LNdiqicaJZqxlDh0RnBMJjVOJsyV9lLdVylH3FenbMe+mtJ8rD5clHw36ed2jJRgdtk
+	 5fCDCtll7Ee/fCZFc/mFYjzT2cswGb7rUaKFDtxv6qqh1Vid6oHs6DTTETfbXAjIyvHcD
+	 ozn0ak63ND+/Pp5UI4P2PuTvOsupxq2NA/RdMnmqtqYdZo6LEfnyNV4o0Ztevm2U6tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157008;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mLdv6E+L9nb/Whpt+kYh4jQBkIu+WUlw7tQdMe6ksWs=;
-	b=R4idRFSHD4EDY5ySn2ORcmRx8M/L6AR90lgmzbVfD04TcKhZvYzk8q5DVSj0ptrxmzRP
-	 ad46tblai/AZgC8hIiyUp2n72Ps5xrB/yngqzyF+3R3GcuvLKf9Xn9ymFQxmZiLMXfsil
-	 O2KVs3HUIF9Tbs9jf2zn5BX61Pt3nDZiJG1j6HW4AAj6XI9mF+2fTqXeOBcdtCAeDfniy
-	 tKKMWdI3bZ849mu7k0hXFt95jSDo6hUnWruQK++4PEsnQ2AEY+j0eYtzyIaLn0/NyEUek
-	 iSdpcpmEfr0FVl5gB7LyyMjk5E0Iseys1bYhWnedy1uLvwlyuKh+q8x5uvAMAgOyv9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157043;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ABa35+Jwz5+Iems7oO20yNN6ha6HVYXdK+F05Zcwbxk=;
+	b=pDNYJ7AVxuWLjfL0bBiwFX9R3ONo5cJ3hMws51p8po+CkyNa4xki6ZG25cRXsmWAXLqF
+	 TD/VI+lvGO65KHrI8rmPmnjTB1m4vhIC3NjJA0dlasRb36noRZNwKZObsPK3SuaI/CS0b
+	 1u6tWY5l5Y14dPRS1N2lgDNq03+wTjDA6g8y4A4+/f36KX1ORsE9qK4PRlVX/yQsPUOBJ
+	 ivfaMMyQINf8jO8ppgcKAPei2tA4nRl03flkO+sS0o6x05odCFFBZV4P7X0nT8SAiqa8e
+	 89h3RXr4oYYlthNhSqNS6aLn8vOtG6FKgNXfhp13lzYjWB+SyMTVs9MQieDuqNrsBAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvtCoxHT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BDF606A31A;
-	Tue,  1 Dec 2026 20:30:08 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ny1CFJK8;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3AF30606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF30606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvtCoxHT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE611F00897;
-	Tue,  1 Dec 2026 20:30:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157008;
-	bh=mLdv6E+L9nb/Whpt+kYh4jQBkIu+WUlw7tQdMe6ksWs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BvtCoxHTklsNiAonbkos5u9Kuz1LpsVS9GgDd6Ao7+ULQJShbnZ1OB/sIxiVD+30K
-	 Mw/Rxp6Gi4oyrOJRAV1HD2IPZU+hxrEXhkflz4/+ynuPEswwtXg1OAtTxph2TeXszr
-	 pjntlLRys2m5imn3NN8IxQ3MIGEDKOJ/4D4YXzICNwY8ZpxP022nKc/hDMfkuI3XbK
-	 Gxv8MN5MTbBI3ws2CDiU2SAwuKKyUKqoHPcovABmbMCXLme7jMVAUxZ9tFSY5uhdn1
-	 N7K5ZbHyWif/0x372I1SBgwU3KseQ5L5UyvXpEgfQanvj8w46Vlj7Imf1Ir1k6kcxQ
-	 ahr2VIjGoujVw==
-Message-ID: <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
-Date: Tue, 1 Dec 2026 14:30:06 -0600
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ny1CFJK8
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7CCFF152B;
+	Tue,  1 Dec 2026 12:30:39 -0800 (PST)
+Received: from [10.57.72.26] (unknown [10.57.72.26])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 740403F86F;
+	Tue,  1 Dec 2026 12:30:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796157042; bh=XQRv3unmwRdg+nVES7TYVz1RunV2rwLdo9RfSvbQq2Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ny1CFJK80f+CkfPLbRjVfBDUOAdVMNBJYnCUvjgRpQpjFUord+d3WZARQ6kLCLTL+
+	 ICFoXHMZJzzLqqcgbPkz2G/2cQPpPNZs9Zwvj3UovRnjW4/8wvW6c6Meeh1Oz4OZk6
+	 RiLMB87s4VJVfTv6JFyR/OaoqtUdu9fBwokOw63E=
+Message-ID: <2ca7331a-68b0-4751-a014-f430782e34ca@arm.com>
+Date: Tue, 1 Dec 2026 20:30:38 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,55 +54,85 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
- is stuck
-Content-Language: en-US
-To: =?UTF-8?Q?Yannick_Vo=C3=9Fen?= <Y.Vossen@beckhoff.com>,
- Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>
-Cc: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
- <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
- <8db7978c30414489894930948e438a36@beckhoff.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <8db7978c30414489894930948e438a36@beckhoff.com>
+Subject: Re: [PATCH 1/2] iommu/dma: Add helper for coherent devs without
+ swiotlb
+To: Joe Damato <joe@dama.to>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261106175745.3362057-1-joe@dama.to>
+ <20261106175745.3362057-2-joe@dama.to>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261106175745.3362057-2-joe@dama.to>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 12/1/26 06:54, Yannick Voßen wrote:
-> Mario Limonciello wrote:
->> I'll pose what I hope is the obvious question - why are there two
->> masters on the same bus in this design?  And do you have full
->> control of the second master?
+On 2026-11-06 5:57 pm, Joe Damato wrote:
+> Factor out some repeated logic which checks if a device is coherent and
+> if there is a swiotlb.
 > 
-> The second master is a microcontroller on our power supply module. It
-> is a slave to the host, but it also talks to a battery on the same
-> bus, so it becomes a master for those transfers. It runs our own
-> firmware, so yes, we have full control over it.
-> 
->> Is that master following the arbitration rules mentioned in the
->> SMBUS spec (https://www.smbus.org/specs/smbus20.pdf section 4.3.2)?
-> 
-> Not 100%, thanks for the pointer. We will go through the firmware and
-> try making it fully SMBus compliant, then run a long-term test and let you
-> know whether the hang still shows up.
+> Replace repeated instances of this logic with a call to the helper
+> instead.
 
-Sounds good.
+dev_use_swiotlb() itself already contains a frankly confusing number of
+levels of indirection. I guess I can buy the argument for patch #2, but
+please just make it the trivial 2-liner that doesn't obfuscate the
+conditions (and thus correlates even more clearly to those same
+conditions in the map path) i.e.:
+
+@@ -1280,7 +1280,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
+  {
+  	phys_addr_t phys;
+  
+-	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
++	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
++	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
+  		__iommu_dma_unmap(dev, dma_handle, size);
+  		return;
+  	}
+
+Thanks,
+Robin.
 
 > 
-> Even so, the host controller should not end up in a state it can only
-> leave by rebooting, even if a second master misbehaves. If our
-> suspicion is right, the FCH sees a collision on the bus, but instead
-> of aborting the transfer it stays HOST_BUSY until reboot. The patch
-> only adds a way to recover from that state.
+> Signed-off-by: Joe Damato <joe@dama.to>
+> ---
+>   drivers/iommu/dma-iommu.c | 10 ++++++++--
+>   1 file changed, 8 insertions(+), 2 deletions(-)
 > 
-> Would you prefer this recovery as a quirk, e.g. DMI-matched and
-> limited to affected boards, instead of enabling it for all KERNCZ FCH
-> controllers? I'm happy to rework the patch either way.
-> 
-IMO -
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..a25ee287a5ac 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -628,6 +628,12 @@ static bool dev_use_sg_swiotlb(struct device *dev, struct scatterlist *sg,
+>   	return false;
+>   }
+>   
+> +static bool dev_is_coherent_no_swiotlb(struct device *dev, size_t size,
+> +				       enum dma_data_direction dir)
+> +{
+> +	return dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir);
+> +}
+> +
+>   /**
+>    * iommu_dma_init_options - Initialize dma-iommu options
+>    * @options: The options to be initialized
+> @@ -1103,7 +1109,7 @@ void iommu_dma_sync_single_for_cpu(struct device *dev, dma_addr_t dma_handle,
+>   {
+>   	phys_addr_t phys;
+>   
+> -	if (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))
+> +	if (dev_is_coherent_no_swiotlb(dev, size, dir))
+>   		return;
+>   
+>   	phys = iommu_iova_to_phys(iommu_get_dma_domain(dev), dma_handle);
+> @@ -1120,7 +1126,7 @@ void iommu_dma_sync_single_for_device(struct device *dev, dma_addr_t dma_handle,
+>   {
+>   	phys_addr_t phys;
+>   
+> -	if (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))
+> +	if (dev_is_coherent_no_swiotlb(dev, size, dir))
+>   		return;
+>   
+>   	phys = iommu_iova_to_phys(iommu_get_dma_domain(dev), dma_handle);
 
-Let's wait until you have your microcontroller firmware fully compliant 
-and then decide whether to adopt tech debt and what form it looks like.
