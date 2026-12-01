@@ -1,60 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095335;
-	b=EAOd3SkawabWoj2m/RT0DdGhgYhJ+p6DR6IJoqbRcrRxpUy09LNZHloiSpP4nxADx4km
-	 8Iwi8AvBsU1uJxSxwyt1mJnP1r3HoeHW8sT4lghC6i2FyAXWGpUuq8JpK6hWC9T4miCV0
-	 0NpdxW/wNsW4TP/UrCD6Stxqx9qNJ0iczGpQ4C38k1vMnQ30ycU+wxu3Rxq/LCQ8nTjm/
-	 uHTMhsL59OUdvrnX/bEr2q1DbaXgIE63lDP7mNo72XkjlmQcQdTmrDbQMCEBhVPljrN2o
-	 FpzouzpDMYlXZz1PuVL1PEdyyXkPpdg/A4kVh8NUuP7M6UXLGjejVTLMZ4EOvmWPu6A==
+	t=1796095355;
+	b=k4eKYT8s7HOL2aMYL+gwmChj42M7RS8imMq1nJaLCq3ZHGZOg4W9MVHnTA+MS+m/3sk5
+	 NLogc4PutmC00+SaoDdkEN3pqWP5Ur8rOs0EbtNlBiAL48WR8mRUa9Gz/nPEvirMsJxhG
+	 w+tjxS9cfDodVt7EkvHEkv8ZtnghlEmXmd4J81BmbNwomRAu2qlDlbCqC7bnHYTHTkB27
+	 3cy6qZBPvlBCeAWQ34n24kRy2hGvIUiag46o2Zv4OG0VH7ge9N/u/6b4yEACU8VTOqdLF
+	 UZNQttIOkg+s1d49wjPnxdmqosadUc9JCi/SllPCIzep9Nfluw5/YNdV9Alr48LJ6CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095335;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=U6Dqp3fxhsgoKAAyNRd76f5jA072i+k5pschPUleMhk=;
-	b=to/13O6QCNTBfs87QeBWPGY5AiveozmfInt/EgasWebOgqlZXoYuIQE8LBE3dJ3YuVFP
-	 jQ+rQCLTOc0fwfbmeC3m/TzRrpmScH1xl9auPapphQ6XbwUaRmtLCR045q4KPvmlyKjRH
-	 PQ+7KQhzyGn2sp/uebkQ5QL2UwZn3oJLzafxYPl0ZUlod9YN9UJONgC01rogVpnTlSoQ5
-	 uWaKf95k9uzr8yvw5kM33OQN5hL44M+z7LNvsfRiJp/WYSgvdjCSyvNczVxHfzJTzDV7T
-	 MxVzA3/u9XHAfgINId6fF8h897VyNmXBTMv7oBYORUkJNIrgoMH0A3jPIfwlfIjMsog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095355;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
+	 X-CM-CTRLMSGS:Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:
+	 X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=xb1C0hD5CGH2TY3+vrq81HIHWF/FWhHC91fYreXgaDg=;
+	b=mT5XS/mcHi6NjiNkgDrXP/zjXjzkjNFSGzLapNOgstNBZfFJuHrqHZx824lis+f9bPpQ
+	 el8rdfBL13ZxBhQbLe21F5Z9LaUpr5EIKKvqya/9wIo0YllELDQ4K3hExckpLe5mpdQOE
+	 JVMeIF3OmwaXvFzRWvEYy3zFar5qLp6bpgFYxEHelVBcNLg2tFriOA2XAoa4pR6IT8HH8
+	 +P3lNdY8xYrMN5PGBaoMVbVa98u/nilr1gVEd4tVhJIOcddj/uvoa/lqwxXK420bPu5ze
+	 bhu9VzKnAOzqy47XvNHxBmAuJEkUzxqaFUUe8JXK0F3l58wry6985LPBdQ9A2waKk+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=lNWDJFDW;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A46606A320;
-	Tue,  1 Dec 2026 03:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A46606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=lNWDJFDW
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3432F4B0;
-	Tue,  1 Dec 2026 04:19:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796095175;
-	bh=AGabUGt2Ohy7D93CmjLgDrcK8Ih5eQgm9uPVCzqPcMQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=lNWDJFDWQqcLPs7tEyO5WYw83WqaBg1qWwSvlBObvrIpOPQ9X69TTnhmzAcj0qKXV
-	 yai+I8pa5xoAekMNu+RZKtpOzKdwbvqaByZ9JdLiE0MVZ971ZVnZcuv557A7mZnM66
-	 nftxxzCJl2ogKXYQxge6UHS3QhCf+2emCE7Wr+gs=
-Date: Tue, 1 Dec 2026 12:22:08 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Ricardo Ribalda <ribalda@chromium.org>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/3] media: uvcvideo: Use
- USB_DEVICE_AND_INTERFACE_INFO macro
-Message-ID: <20261201032208.GN24781@killaraus.ideasonboard.com>
-References: <20261130-uvc-sorted-v2-0-795f47fbb703@chromium.org>
- <20261130-uvc-sorted-v2-1-795f47fbb703@chromium.org>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 234A6606A31A;
+	Tue,  1 Dec 2026 03:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from xuhx$hust.edu.cn ( [10.12.190.107] ) by ajax-webmail-app1
+ (Coremail) ; Tue, 1 Dec 2026 11:22:23 +0800 (GMT+08:00)
+Date: Tue, 1 Dec 2026 11:22:23 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
+To: perex@perex.cz, tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: =?UTF-8?Q?[PATCH_0/2]_ALSA:_emux:_fix_use-?=
+ =?UTF-8?Q?after-free_of_soundfont_zones/sam?=
+ =?UTF-8?Q?ples__between_snd=5Femux=5Fnote=5Fon()_?=
+ =?UTF-8?Q?and_soundfont_removal_paths_=EF=BC=88UAF=EF=BC=89?=
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
+ 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
+In-Reply-To: <2026102727-data-sequel-ce41@gregkh>
+References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
+ <2026102727-data-sequel-ce41@gregkh>
+X-CM-CTRLMSGS: =?B?wHqKPjiH6nJ5xwDR7hwMki1N8jM=
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_57940_478531331.1796095343010"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,917 +57,704 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130-uvc-sorted-v2-1-795f47fbb703@chromium.org>
+Message-ID: <bb6a84c.4393.1a22f9ff9a2.Coremail.xuhx@hust.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:IAEQrMCm7c5vPQ5rAIoyAA--.9601W
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAQQIB2sNAPTkeAABsF
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-On Mon, Nov 30, 2026 at 02:46:55PM +0000, Ricardo Ribalda wrote:
-> It makes the code arguably nicer and also adds some structure that we can
-> later use to automate checking the quirks ordering.
-> 
-> It also introduces a new macro UVC_INFO_VERSION to make the code even
-> nicer.
-> 
-> This does not introduce any change in the code:
-> $ diff <(objdump -S drivers/media/usb/uvc/uvc_driver.o) \
->        <(objdump -S drivers/media/usb/uvc/uvc_driver.o.patched)
-> 2c2
-> < drivers/media/usb/uvc/uvc_driver.o:     file format elf64-x86-64
-> > drivers/media/usb/uvc/uvc_driver.o.patched:     file format elf64-x86-64
-> $
-> 
-> Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+------=_Part_57940_478531331.1796095343010
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+c25kX2VtdXhfbm90ZV9vbigpIG9idGFpbnMgcmF3IHN0cnVjdCBzbmRfc2Zfem9uZSBwb2ludGVy
+cyBmcm9tCnNuZF9zb3VuZGZvbnRfc2VhcmNoX3pvbmUoKSwgd2hpY2ggZHJvcHMgc2ZsaXN0LT5s
+b2NrIG9uIHJldHVybiwgYW5kCnRoZW4gY29uc3VtZXMgdGhlbSAoZXhjbHVzaXZlLWNsYXNzIHJl
+YWQsIHNhbXBsZS9ibG9jayBjaGFpbmluZywgYQo5Mi1ieXRlIHJlZ2lzdGVyIGNvcHkpIHdpdGgg
+bm8gbG9jaywgbm8gcmVmZXJlbmNlIGNvdW50IGFuZCBubyBSQ1UKcHJvdGVjdGlvbiwgd2hpbGUg
+Zm91ciB1c2VyLXJlYWNoYWJsZSBzb3VuZGZvbnQgcmVtb3ZhbCBwYXRocwooaHdkZXAgU05EUlZf
+RU1VWF9JT0NUTF9SRU1PVkVfTEFTVF9TQU1QTEVTIC8gUkVTRVRfU0FNUExFUyAvCkxPQURfUEFU
+Q0goUkVNT1ZFX0lORk8pIGFuZCBPU1MgU05EQ1RMX1NFUV9SRVNFVFNBTVBMRVMpIGtmcmVlKCkg
+dGhlCnZlcnkgc2FtZSB6b25lcywgc2FtcGxlcyBhbmQgdXRpbC1tZW0gYmxvY2tzIHVuZGVyIGEg
+ZGlzam9pbnQgbXV0ZXguClRoZSB0d28gc2lkZXMgc2hhcmUgbm8gbG9jayBkb21haW4gKHByZXNl
+dHNfbXV0ZXggdnMgdm9pY2VfbG9jayksIGFuZAp0aGUgZW11MTBrMSBiYWNrZW5kIGFkZGl0aW9u
+YWxseSBrZWVwcyBhbHJlYWR5LXBsYXlpbmcgdm9pY2VzIHBvaW50ZWQKYXQgZnJlZWQgYmxvY2tz
+IGJlY2F1c2UgZW11MTBrMV9vcHMgaGFzIG5vIC5zYW1wbGVfcmVzZXQgY2FsbGJhY2suCgpWZXJp
+ZmllZCBvbiBtYWlubGluZSA3LjMgd2l0aCBhIEtBU0FOIGtlcm5lbCBhbmQgdGhlIHJlYWwgaW4t
+dHJlZQpzbmQtZW11eC1zeW50aCBtb2R1bGUgZHJpdmVuIHRocm91Z2ggaXRzIGV4cG9ydGVkIEFQ
+SSAoaGFybmVzcwphdHRhY2hlZCk6IGFuIHVuaW5zdHJ1bWVudGVkIG5hdHVyYWwgaGFtbWVyICh1
+c2Vyc3BhY2Ugc291bmRmb250CmxvYWQvdW5sb2FkIGxvb3AgdGhyb3VnaCB0aGUgcmVhbCBod2Rl
+cCBpb2N0bCBwYXRoIHZzIGtlcm5lbCBub3RlX29uCmxvb3ApIHByb2R1Y2VkIDEzMyBzbGFiLXVz
+ZS1hZnRlci1mcmVlIHJlcG9ydHMgaW4gMjVzIGFjcm9zcyBmb3VyCmRpc3RpbmN0IHJlYWQgcG9p
+bnRzIGluc2lkZSBzbmRfZW11eF9ub3RlX29uKCksIHdpdGggYSBjbG9zZWQKYWxsb2MvZnJlZS91
+c2UgY2hhaW4gKGFsbG9jID0gc2Zfem9uZV9uZXcgPC0gbG9hZF9pbmZvIDwtCnNuZF9zb3VuZGZv
+bnRfbG9hZCA8LSBzbmRfZW11eF9od2RlcF9pb2N0bCA8LSByZWFsIHVzZXJzcGFjZSBpb2N0bDsK
+ZnJlZSA9IGtmcmVlIDwtIHNuZF9zb3VuZGZvbnRfcmVtb3ZlX3VubG9ja2VkOyB1c2UgPSBzbmRf
+ZW11eF9ub3RlX29uCisweDIyNS8weDc1Zi8weDc3Mi8weDdhYikuICBBIGNvbnRyb2xsZWQgb25l
+LXNob3QgdGhhdCBwYXJrcyBub3RlX29uCmluc2lkZSBpdHMgd2luZG93IHJlcHJvZHVjZXMgZGV0
+ZXJtaW5pc3RpY2FsbHkgKDYgcmVwb3J0cykuICBUaGUKaW4tZmxpZ2h0IHdpbmRvdyBuZWVkcyBu
+byBwcml2aWxlZ2VzIGJleW9uZCBhY2Nlc3MgdG8gdGhlIHNvdW5kCmRldmljZXM7IGNvbnNlcXVl
+bmNlcyBhcmUga2VybmVsIG1lbW9yeSBjb3JydXB0aW9uIChVQUYgcmVhZHMgcGx1cyBhClVBRiB3
+cml0ZSB0aHJvdWdoIHRoZSBibG9jayBwb2ludGVyKSBhbmQgY3Jhc2hlcy4KClRoZSBkZXRhaWxl
+ZCBkZXNjcmlwdGlvbjoKCiogVGVzdCBlbnZpcm9ubWVudCAvIGFmZmVjdGVkIHZlcnNpb24KCiAg
+TGludXggdmVyc2lvbiA3LjMuMCAoZ2NjIDEzLjMuMCwgR05VIGxkIDIuNDIpICM2IFNNUAogIFBS
+RUVNUFRfRFlOQU1JQyAtLSB2YW5pbGxhIG1haW5saW5lIDcuMyB0cmVlLCB1bm1vZGlmaWVkIHNv
+dXJjZXM7CiAgS0FTQU4gZW5hYmxlZCwgUUVNVS9LVk0geDg2XzY0IGd1ZXN0LiAgVGhlIGF1ZGl0
+ZWQgZmlsZXMKICAoc291bmQvc3ludGgvZW11eC8qLCBzb3VuZC9zeW50aC91dGlsX21lbS5jLAog
+IHNvdW5kL3BjaS9lbXUxMGsxL2VtdTEwazFfY2FsbGJhY2suYykgYXJlIGJ5dGUtaWRlbnRpY2Fs
+IGJldHdlZW4gdGhlCiAgdGVzdGVkIHRyZWUgYW5kIHRoZSByZXBvcnQgYmFzZWxpbmUuICBUaGUg
+YnVnIHByZWRhdGVzIDcuMyBieSBtYW55CiAgeWVhcnMgKHRoZSBlbXV4IHNwbGl0LXByb2JlIG1v
+ZGVsIGFuZCB0aGUgdW5sb2NrZWQgc2VhcmNoIGFyZQogIGVzc2VudGlhbGx5IHVuY2hhbmdlZCBz
+aW5jZSB0aGUgMi42IGVtdXggaW1wb3J0KTsgbGluZSBudW1iZXJzIGJlbG93CiAgYXJlIGZyb20g
+Ny4zLgoKKiBNZWNoYW5pc20KCiAgVHdvIHVzZXItcmVhY2hhYmxlIGNvbnRleHRzIHNoYXJlIHNv
+dW5kZm9udCBvYmplY3RzIHdpdGggbm8gY29tbW9uCiAgbG9jazoKCiAgICAtIHBsYXliYWNrIChz
+ZXF1ZW5jZXIgZXZlbnQgZGVsaXZlcnkgLT4gc25kX2VtdXhfbm90ZV9vbigpLAogICAgICBlbXV4
+X3N5bnRoLmM6NDYtMTM3KTogZ2V0X3pvbmUoKSAtPiBzbmRfc291bmRmb250X3NlYXJjaF96b25l
+KCkKICAgICAgZmlsbHMgYSBzdGFjayBhcnJheSB0YWJsZVtdIHdpdGggcmF3IHN0cnVjdCBzbmRf
+c2Zfem9uZQogICAgICBwb2ludGVycyBhbmQgZHJvcHMgc2ZsaXN0LT5sb2NrIG9uIHJldHVybgog
+ICAgICAoc291bmRmb250LmM6MTI0MS0xMjUxKS4gIFRoZSBleGNsdXNpdmUtY2xhc3MgcmVhZCBh
+dAogICAgICBlbXV4X3N5bnRoLmM6NzAgaGFwcGVucyBvdXRzaWRlIGFueSBsb2NrOyB0aGUgc2Ft
+cGxlL2Jsb2NrCiAgICAgIGNoYWluaW5nIChlbXV4X3N5bnRoLmM6MTAwLTEwNCksIHRoZSA5Mi1i
+eXRlIHJlZ2lzdGVyIGNvcHkgaW4KICAgICAgc2V0dXBfdm9pY2UoKSAoZW11eF9zeW50aC5jOjUz
+MikgYW5kIHRoZSBiYWNrZW5kIHByZXBhcmUoKQogICAgICAod2hpY2ggZGVyZWZlcmVuY2VzIHZw
+LT5ibG9jaywgZW11MTBrMTogZW1lbS0+bWFwX2xvY2tlZCsrIGluCiAgICAgIHN0YXJ0X3ZvaWNl
+KCksIGVtdTEwazFfY2FsbGJhY2suYzozMzApIGFsbCBydW4gdW5kZXIKICAgICAgZW11LT52b2lj
+ZV9sb2NrIG9ubHkuCgogICAgLSByZW1vdmFsIChod2RlcC9PU1MgaW9jdGxzIC0+IHNuZF9zb3Vu
+ZGZvbnRfcmVtb3ZlX3VubG9ja2VkKCkgLwogICAgICBzbmRfc291bmRmb250X3JlbW92ZV9zYW1w
+bGVzKCkgLyByZW1vdmVfaW5mbygpLCBhbmQKICAgICAgc25kX3NmX2ZyZWUoKSk6IHRoZXNlIHRh
+a2Ugc2ZsaXN0LT5wcmVzZXRzX211dGV4IGFuZCBzZXQKICAgICAgc2ZsaXN0LT5wcmVzZXRzX2xv
+Y2tlZCA9IDEsIHdoaWNoIG9ubHkgZ2F0ZXMgKm5ldyogc2VhcmNoZXMKICAgICAgKHNvdW5kZm9u
+dC5jOjEyNDEtMTI0MykgLS0gaXQgbmV2ZXIgd2FpdHMgb3V0IHNlYXJjaGVzIHRoYXQKICAgICAg
+YWxyZWFkeSByZXR1cm5lZCAtLSBhbmQgdGhlbiBrZnJlZSgpIHRoZSB6b25lcwogICAgICAoc291
+bmRmb250LmM6MTQ2OC8xMzcxLzQ1NyksIHRoZSBzYW1wbGVzIHZpYSBjYWxsYmFjay5zYW1wbGVf
+ZnJlZQogICAgICAtPiBfX3NuZF91dGlsX21lbV9mcmVlKCkgLT4ga2ZyZWUoYmxrKSAodXRpbF9t
+ZW0uYzoxMzctMTQzKSBhbmQKICAgICAgdGhlIHNhbXBsZXMgdGhlbXNlbHZlcyAoc291bmRmb250
+LmM6MTQ3OS8xMzc3KS4KCiAgcHJlc2V0c19tdXRleCBhbmQgdm9pY2VfbG9jayBhcmUgZGlzam9p
+bnQ6IG5vdGhpbmcgaW4gbm90ZV9vbiB0YWtlcwogIHByZXNldHNfbXV0ZXgsIGFuZCBub3RoaW5n
+IGluIHRoZSByZW1vdmFsIHBhdGhzIHRha2VzIHZvaWNlX2xvY2sKICAob24gZW11MTBrMSB0aGUg
+cmVtb3ZhbCBjYWxsYmFjayAuc2FtcGxlX3Jlc2V0IGlzIG1pc3NpbmcgZW50aXJlbHksCiAgZW11
+MTBrMV9jYWxsYmFjay5jOjUxLTYzIC0tIHNvIHJlbW92YWxzIGRvIG5vdCBldmVuIHRlcm1pbmF0
+ZQogIHBsYXlpbmcgdm9pY2VzLCBsZWF2aW5nIHZwLT56b25lL3ZwLT5ibG9jayBkYW5nbGluZyBm
+b3IgdGhlCiAgbGlmZXRpbWUgb2YgdGhlIHZvaWNlIGFuZCB0dXJuaW5nIGV2ZXJ5IGxhdGVyIG5v
+dGVfb2ZmIC8gdm9pY2UKICByZWN5Y2xlIGludG8gYSB1c2Ugb2YgZnJlZWQgbWVtb3J5KS4KCiAg
+Q29uc2VxdWVuY2VzIG9ic2VydmVkIHdpdGggS0FTQU46IFVBRiByZWFkcyBhdCBmb3VyIHBvaW50
+cyBpbgogIHNuZF9lbXV4X25vdGVfb24gKGV4Y2x1c2l2ZS1jbGFzcyByZWFkIG91dHNpZGUgYW55
+IGxvY2s7IHRoZQogIHpvbmUtPnNhbXBsZS0+YmxvY2sgY2hhaW47IHRoZSBzZXR1cF92b2ljZSgp
+IHJlZ2lzdGVyIGNvcHkpLCBhIFVBRgogIHJlYWQvd3JpdGUgdGhyb3VnaCB0aGUgZnJlZWQgc3Ry
+dWN0IHNuZF91dGlsX21lbWJsayBpbiB0aGUgYmFja2VuZAogIHByZXBhcmUvdGVybWluYXRlIGhv
+b2tzLCBhbmQgY2FzY2FkZSBlZmZlY3RzOiBzbmRfZW11MTBrMV9tZW1ibGtfbWFwKCkKICB3YWxr
+aW5nIGEgZnJlZWQgYmxvY2sncyBsaXN0IG5vZGVzIGFuZCBwcm9ncmFtbWluZyB0aGUgY2FyZCBw
+YWdlCiAgdGFibGUgZnJvbSBnYXJiYWdlIGZpZWxkcy4KCiogVHJpZ2dlciBtb2RlbAoKICBlbXUx
+MGsxIG9yIGVtdTgwMDAgaGFyZHdhcmUgd2l0aCB0aGUgc3ludGggc3ViLWRyaXZlciBwcm9iZWQK
+ICAoZW11MTBrMTogc2VxX3BvcnRzID4gMCwgdGhlIGRlZmF1bHQgaXMgNCkuICBPbmUgcHJvY2Vz
+cyBsb2FkcyBhCiAgc291bmRmb250IHRocm91Z2ggdGhlIGh3ZGVwIGRldmljZSAodGhlIHN0YW5k
+YXJkIHNmeGxvYWQgc2VxdWVuY2UpLAogIGFub3RoZXIgZGVsaXZlcnMgbm90ZS1vbiBldmVudHMg
+dG8gdGhlIGVtdXggc2VxdWVuY2VyIHBvcnQsIGEgdGhpcmQKICBpc3N1ZXMgUkVNT1ZFX0xBU1Rf
+U0FNUExFUyAvIFJFU0VUX1NBTVBMRVMgaW9jdGxzLiAgTm9uZSBvZiB0aGVzZQogIG5lZWQgcHJp
+dmlsZWdlcyBiZXlvbmQgYWNjZXNzIHRvIC9kZXYvc25kLyouICBDb25zZXF1ZW5jZToga2VybmVs
+CiAgbWVtb3J5IGNvcnJ1cHRpb24gYW5kIGNyYXNoZXMgKERvUyBhdCBtaW5pbXVtOyB0aGUgZnJl
+ZWQtb2JqZWN0CiAgd3JpdGVzIGFuZCB0aGUgcGFyYW1ldGVyIGNvcHkgdGhhdCBmZWVkcyBoYXJk
+d2FyZSByZWdpc3RlcgogIGNvbXB1dGF0aW9uIGFyZSBjb3JydXB0aW9uIHByaW1pdGl2ZXMpLgoK
+KiBSZXByb2R1Y2VyIGFuZCByZXN1bHRzIG9uIDcuMwoKICBzeW50aHJhY2UuYyBpcyBhIHNlbGYt
+Y29udGFpbmVkIGhhcm5lc3MgbW9kdWxlOiBpdCBjcmVhdGVzIGEgdmlydHVhbAogIHNuZF9jYXJk
+IGFuZCByZWdpc3RlcnMgdGhlIFJFQUwgaW4tdHJlZSBlbXV4IChzbmRfZW11eF9uZXcgLwogIHNu
+ZF9lbXV4X3JlZ2lzdGVyIHdpdGggYSBiYWNrZW5kIG9wcyB2ZWN0b3IgdGhhdCBtaXJyb3JzCiAg
+ZW11MTBrMV9jYWxsYmFjay5jLCBpbmNsdWRpbmcgdGhlIG1pc3NpbmcgLnNhbXBsZV9yZXNldCks
+IHRoZW4KICBoYW1tZXJzIHRoZSByZWFsIHNuZF9lbXV4X25vdGVfb24oKSBhbmQgc25kX3NvdW5k
+Zm9udF9yZW1vdmVfdW5sb2NrZWQoKQogIChyZXNvbHZlZCB2aWEga3Byb2JlcywgYXMgdGhleSBh
+cmUgbm90IGV4cG9ydGVkKSBmcm9tIHR3byBrdGhyZWFkcwogIHdoaWxlIGEgdXNlcnNwYWNlIGxv
+YWRlciAoc3ludGhfdGVzdC5jKSBsb2Fkcy9yZWxvYWRzIGEgcmVhbAogIHNvdW5kZm9udCB0aHJv
+dWdoIHRoZSByZWFsIGh3ZGVwIGlvY3RsIHBhdGggKE9QRU5fUEFUQ0gsIExPQURfREFUQSwKICBM
+T0FEX0lORk8sIENMT1NFX1BBVENIIC0tIHRoZSBzZnhsb2FkIHNlcXVlbmNlKS4gIE5vIGtlcm5l
+bCBzb3VyY2UKICBtb2RpZmljYXRpb247IG5lZWRzIENPTkZJR19TTkQ9eSwgQ09ORklHX1NORF9T
+RVFVRU5DRVI9eSwKICBDT05GSUdfU05EX0hXREVQPXksIENPTkZJR19TTkRfUFJPQ19GUz15LCBD
+T05GSUdfS1BST0JFUz15IGFuZCB0aGUKICBzbmQtZW11eC1zeW50aCBtb2R1bGUgKGJ1aWx0IGJ5
+IGVuYWJsaW5nIENPTkZJR19TTkRfU1lOVEhfRU1VWD1tCiAgcGx1cyBpdHMgZGVwczsgYSBjb25m
+aWcgZnJhZ21lbnQgaXMgaW5jbHVkZWQgaW4gdGhlIHJlcHJvZHVjZXIKICBSRUFETUUpLgoKICBS
+ZXN1bHRzICg3LjMsIEtBU0FOLCAyIHZDUFUsIDI1cyBydW4pOgoKICAgIC0gbmF0dXJhbCwgbm8g
+YXJ0aWZpY2lhbCBkZWxheXM6IDEzMyBzbGFiLXVzZS1hZnRlci1mcmVlIHJlcG9ydHMKICAgICAg
+KHNhbXBsZXMgaW4gZXZpZGVuY2UvKSwgYWxsIHdpdGggdGhlIGNsb3NlZCBjaGFpbiBhYm92ZTsK
+ICAgIC0gY29udHJvbGxlZCBvbmUtc2hvdCAobm90ZV9vbiBwYXJrZWQgbWlkLXdpbmRvdywgcmVt
+b3ZhbCBydW5zCiAgICAgIHVuZGVybmVhdGgsIHJlbGVhc2UpOiA2IHJlcG9ydHMsIGRldGVybWlu
+aXN0aWM7CiAgICAtIGFuIGlkZW50aWNhbCBoYXJuZXNzIHJ1biB3aXRoIHRoZSBzb3VuZGZvbnQg
+cmVtb3ZhbCBkaXNhYmxlZAogICAgICAoc2FuaXR5IHBsYW4pIHN0YXlzIGNsZWFuLCBzbyB0aGUg
+cmVwb3J0cyBhcmUgYXR0cmlidXRhYmxlIHRvCiAgICAgIHRoZSBhdWRpdGVkIHJhY2UgYW5kIG5v
+dCB0byB0aGUgaGFybmVzcy4KCiogRml4IAoKICBUd28gc21hbGwgcGF0Y2hlczoKCiAgMS8yOiBl
+bXUxMGsxOiByZWdpc3RlciAuc2FtcGxlX3Jlc2V0ICh0ZXJtaW5hdGUgcGxheWluZyB2b2ljZXMK
+ICAgICAgIGJlZm9yZSB0aGVpciBibG9ja3Mvc2FtcGxlcyBhcmUgZnJlZWQpLiAgVGhpcyBpcyB3
+aGF0CiAgICAgICBzbmRfZW11ODAwMF9zYW1wbGVfcmVzZXQoKSBhbHJlYWR5IGRvZXMgZm9yIHRo
+ZSBlbXU4MDAwCiAgICAgICBiYWNrZW5kLCBhbmQgaXQgcmVtb3ZlcyB0aGUgbG9uZy1saXZlZCBk
+YW5nbGluZyB2cC0+em9uZSAvCiAgICAgICB2cC0+YmxvY2sgZmFjZSBlbnRpcmVseS4KCiAgMi8y
+OiBlbXV4OiBtYWtlIHRoZSByZW1vdmFsIHBhdGhzIHdhaXQgb3V0IHRoZSBpbi1mbGlnaHQgbm90
+ZV9vbgogICAgICAgd2luZG93LiAgbm90ZV9vbiBwdWJsaXNoZXMgdGhlIHdpbmRvdyB3aXRoIGFu
+IGF0b21pYyBjb3VudGVyCiAgICAgICBmcm9tIHRoZSBtb21lbnQgdGhlIHNlYXJjaCByZXR1cm5l
+ZCB1bnRpbCBpdCBmaW5pc2hlZCBjb25zdW1pbmcKICAgICAgIHRhYmxlW107IGV2ZXJ5IGZyZWVp
+bmcgcGF0aCB0aGF0IGNhbiByZWxlYXNlIHpvbmVzL3NhbXBsZXMKICAgICAgIChyZW1vdmVfdW5s
+b2NrZWQsIHJlbW92ZV9zYW1wbGVzLCByZW1vdmVfaW5mbywgc25kX3NmX2ZyZWUgYW5kCiAgICAg
+ICB0aGUgZXJyb3ItcGF0aCBzZl9zYW1wbGVfZGVsZXRlKSB0YWtlcyB0aGUgcHJlc2V0IGxvY2sg
+Zmlyc3QKICAgICAgICh3aGljaCBibG9ja3MgbmV3IHNlYXJjaGVzKSBhbmQgdGhlbiB3YWl0cyBm
+b3IgdGhlIGNvdW50ZXIgdG8KICAgICAgIGRyYWluIGJlZm9yZSBmcmVlaW5nLiAgVGhlIHdpbmRv
+dyBuZXZlciB0YWtlcyBwcmVzZXRzX211dGV4LCBzbwogICAgICAgdGhlcmUgaXMgbm8gbG9jayBp
+bnZlcnNpb247IGFsbCB3YWl0ZXJzIGFyZSBwcm9jZXNzIGNvbnRleHQuCgogIFRoZSBwYXRjaGVz
+IGFyZSBhIHN1Z2dlc3RlZCBkaXJlY3Rpb24sIHdyaXR0ZW4gYWdhaW5zdCA3LjMgYW5kCiAgcmV2
+aWV3ZWQgYnkgaW5zcGVjdGlvbjsgdGhleSBoYXZlIG5vdCBiZWVuIHJ1bnRpbWUtdmFsaWRhdGVk
+CiAgKHRoZSByZXBvcnRlZCByZXByb2R1Y3Rpb24gdXNlZCB0aGUgdW5wYXRjaGVkIGtlcm5lbCku
+ICBIYXBweSB0bwogIHRlc3QgYW55IGNvdW50ZXItcHJvcG9zYWwuCgoqIFBhdGNoCgpbUEFUQ0gg
+MS8yXSBBTFNBOiBlbXUxMGsxOiB0ZXJtaW5hdGUgcGxheWluZyB2b2ljZXMgd2hlbiBzb3VuZGZv
+bnRzCiBhcmUgcmVtb3ZlZAoKV2l0aG91dCBhIC5zYW1wbGVfcmVzZXQgY2FsbGJhY2sgdGhlIGVt
+dTEwazEgYmFja2VuZCBuZXZlciB0ZXJtaW5hdGVzCnZvaWNlcyB3aGVuIHNvdW5kZm9udCBzYW1w
+bGVzL3pvbmVzIGFyZSByZW1vdmVkIHRocm91Z2ggdGhlIGh3ZGVwIG9yCk9TUyBpbnRlcmZhY2Vz
+LCBzbyB2b2ljZXMgdGhhdCBhcmUgcGxheWluZyBrZWVwIHBvaW50ZXJzIGludG8gdGhlCmZyZWVk
+IHN0cnVjdCBzbmRfc2Zfem9uZSAvIHNuZF9zZl9zYW1wbGUgLyBzbmRfdXRpbF9tZW1ibGsgYW5k
+IGV2ZXJ5CmxhdGVyIHZvaWNlIHJlY3ljbGUsIG5vdGUtb2ZmIG9yIHRlcm1pbmF0ZSBkZXJlZmVy
+ZW5jZXMgZnJlZWQgbWVtb3J5LgpUaGUgZW11ODAwMCBiYWNrZW5kIGFscmVhZHkgZG9lcyBleGFj
+dGx5IHRoaXMKKHNuZF9lbXU4MDAwX3NhbXBsZV9yZXNldCgpIC0+IHNuZF9lbXV4X3Rlcm1pbmF0
+ZV9hbGwoKSkuCgotLS0gYS9zb3VuZC9wY2kvZW11MTBrMS9lbXUxMGsxX2NhbGxiYWNrLmMKKysr
+IGIvc291bmQvcGNpL2VtdTEwazEvZW11MTBrMV9jYWxsYmFjay5jCkBAIC00NCw2ICs0NCwxMSBA
+QCBzdHJ1Y3QgYmVzdF92b2ljZSB7CiAjZGVmaW5lIExJTUlUVkFMVUUoeCwgYSwgYikgZG8geyBp
+ZiAoKHgpIDwgKGEpKSAoeCkgPSAoYSk7IGVsc2UgaWYgKCh4KSA+IChiKSkgKHgpID0gKGIpOyB9
+IHdoaWxlICgwKQogI2RlZmluZSBMSU1JVE1BWCh4LCBhKSBkbyB7aWYgKCh4KSA+IChhKSkgKHgp
+ID0gKGEpOyB9IHdoaWxlICgwKQogCitzdGF0aWMgdm9pZCBzYW1wbGVfcmVzZXQoc3RydWN0IHNu
+ZF9lbXV4ICplbXUpCit7CisJc25kX2VtdXhfdGVybWluYXRlX2FsbChlbXUpOworfQorCiAKIC8q
+CiAgKiBzZXQgdXAgb3BlcmF0b3JzCkBAIC01Nyw2ICs2Miw3IEBAIHN0YXRpYyBjb25zdCBzdHJ1
+Y3Qgc25kX2VtdXhfb3BlcmF0b3JzIGVtdTEwazFfb3BzID0gewogCS50ZXJtaW5hdGUgPQl0ZXJt
+aW5hdGVfdm9pY2UsCiAJLmZyZWVfdm9pY2UgPQlmcmVlX3ZvaWNlLAogCS5zYW1wbGVfbmV3ID0J
+c25kX2VtdTEwazFfc2FtcGxlX25ldywKIAkuc2FtcGxlX2ZyZWUgPQlzbmRfZW11MTBrMV9zYW1w
+bGVfZnJlZSwKKwkuc2FtcGxlX3Jlc2V0ID0Jc2FtcGxlX3Jlc2V0LAogCS5nZXRfcGl0Y2hfc2hp
+ZnQgPSBnZXRfcGl0Y2hfc2hpZnQsCiB9OwogCi0tIAoyLjQ3LjEKCgpbUEFUQ0ggMi8yXSBBTFNB
+OiBlbXV4OiB3YWl0IG91dCBpbi1mbGlnaHQgbm90ZV9vbiBiZWZvcmUgZnJlZWluZwogc291bmRm
+b250IG9iamVjdHMKCnNuZF9lbXV4X25vdGVfb24oKSBrZWVwcyByYXcgc3RydWN0IHNuZF9zZl96
+b25lIHBvaW50ZXJzIG9uIGl0cyBzdGFjawpmcm9tIHRoZSBtb21lbnQgc25kX3NvdW5kZm9udF9z
+ZWFyY2hfem9uZSgpIHJldHVybnMgKHNmbGlzdC0+bG9jawpkcm9wcGVkKSB1bnRpbCB0aGUgdm9p
+Y2UgY29uZmlndXJhdGlvbiBmaW5pc2hlZCwgYnV0IGV2ZXJ5IHNvdW5kZm9udApyZW1vdmFsIHBh
+dGggY2FuIGtmcmVlKCkgdGhvc2Ugem9uZXMsIHRoZSByZWZlcmVuY2VkIHNhbXBsZXMgYW5kIHRo
+ZQp1dGlsLW1lbSBibG9ja3MgY29uY3VycmVudGx5OiB0aGUgcHJlc2V0c19sb2NrZWQgZmxhZyBv
+bmx5IGdhdGVzIG5ldwpzZWFyY2hlcywgYW5kIHRoZSByZW1vdmFsIG11dGV4IChwcmVzZXRzX211
+dGV4KSBpcyBkaXNqb2ludCBmcm9tIHRoZQpsb2NrcyBub3RlX29uIHRha2VzLiAgVGhpcyB5aWVs
+ZHMgaW1tZWRpYXRlIFVBRiByZWFkcyBpbiBub3RlX29uCihleGNsdXNpdmUtY2xhc3MsIHNhbXBs
+ZS9ibG9jayBjaGFpbiwgcmVnaXN0ZXIgY29weSksIFVBRiBhY2Nlc3MKdGhyb3VnaCB2cC0+Ymxv
+Y2sgaW4gdGhlIGJhY2tlbmQgcHJlcGFyZS90ZXJtaW5hdGUgaG9va3MsIGFuZApzbmRfZW11MTBr
+MV9tZW1ibGtfbWFwKCkgb3BlcmF0aW5nIG9uIGEgZnJlZWQgYmxvY2suCgpQdWJsaXNoIHRoZSB3
+aW5kb3cgd2l0aCBhbiBhdG9taWMgY291bnRlciBhbmQgbGV0IHRoZSBmcmVlaW5nIHBhdGhzCndh
+aXQgZm9yIGl0IHRvIGRyYWluIGFmdGVyIHRha2luZyB0aGUgcHJlc2V0IGxvY2sgKHdoaWNoIGFs
+cmVhZHkKYmxvY2tzIG5ldyBzZWFyY2hlcykuICBUaGUgd2luZG93IG5ldmVyIHRha2VzIHByZXNl
+dHNfbXV0ZXgsIHNvIHRoZXJlCmlzIG5vIGludmVyc2lvbjsgYWxsIHVzZXJzIG9mIHRoZSB3YWl0
+IGFyZSBwcm9jZXNzIGNvbnRleHQgKGh3ZGVwL09TUwppb2N0bCwgZHJpdmVyIHJlbW92YWwpLgoK
+LS0tIGEvaW5jbHVkZS9zb3VuZC9zb3VuZGZvbnQuaAorKysgYi9pbmNsdWRlL3NvdW5kL3NvdW5k
+Zm9udC5oCkBAIC04MSw2ICs4MSw4IEBAIHN0cnVjdCBzbmRfc2ZfbGlzdCB7CiAJaW50IHByZXNl
+dHNfbG9ja2VkOwogCXN0cnVjdCBtdXRleCBwcmVzZXRzX211dGV4OwogCXNwaW5sb2NrX3QgbG9j
+azsKIAlzdHJ1Y3Qgc25kX3V0aWxfbWVtaGRyICptZW1oZHI7CisJYXRvbWljX3Qgem9uZV91c2Vy
+czsJCS8qIGluLWZsaWdodCBub3RlX29uIHpvbmUgd2luZG93cyAqLworCXdhaXRfcXVldWVfaGVh
+ZF90IHpvbmVfdXNlcnNfd2FpdDsKIH07CiAKIC8qIFByb3RvdHlwZXMgZm9yIHNvdW5kZm9udC5j
+ICovCkBAIC0xMTQsNiArMTE2LDIxIEBAIGludCBzbmRfc2ZfbGluZWFyX3RvX2xvZyh1bnNpZ25l
+ZCBpbnQgYW1vdW50LCBpbnQgb2Zmc2V0LCBpbnQgcmF0aW8pOwogCiAvKiBsb2NrIGFjY2VzcyB0
+byBzZmxpc3QgKi8KIHN0YXRpYyBpbmxpbmUgdm9pZCBzbmRfc291bmRmb250X2xvY2tfcHJlc2V0
+KHN0cnVjdCBzbmRfc2ZfbGlzdCAqc2ZsaXN0KQogewogCW11dGV4X2xvY2soJnNmbGlzdC0+cHJl
+c2V0c19tdXRleCk7CiAJZ3VhcmQoc3BpbmxvY2tfaXJxc2F2ZSkoJnNmbGlzdC0+bG9jayk7CiAJ
+c2ZsaXN0LT5wcmVzZXRzX2xvY2tlZCA9IDE7CiB9CisKKy8qIG5vdGVfb246IG1hcmsgdGhlIHdp
+bmRvdyBiZXR3ZWVuIHRoZSB6b25lIHNlYXJjaCBhbmQgdGhlIGxhc3QgdXNlIG9mCisgKiB0aGUg
+cmV0dXJuZWQgcmF3IHBvaW50ZXJzOyBzb3VuZGZvbnQgcmVtb3ZhbCBwYXRocyB3YWl0IGZvciBp
+dCAqLworc3RhdGljIGlubGluZSB2b2lkIHNuZF9zb3VuZGZvbnRfZW50ZXJfem9uZV93aW5kb3co
+c3RydWN0IHNuZF9zZl9saXN0ICpzZmxpc3QpCit7CisJYXRvbWljX2luYygmc2ZsaXN0LT56b25l
+X3VzZXJzKTsKK30KKworc3RhdGljIGlubGluZSB2b2lkIHNuZF9zb3VuZGZvbnRfbGVhdmVfem9u
+ZV93aW5kb3coc3RydWN0IHNuZF9zZl9saXN0ICpzZmxpc3QpCit7CisJaWYgKGF0b21pY19kZWNf
+YW5kX3Rlc3QoJnNmbGlzdC0+em9uZV91c2VycykpCisJCXdha2VfdXAoJnNmbGlzdC0+em9uZV91
+c2Vyc193YWl0KTsKK30KIAogLyogcmVtb3ZlIGxvY2sgKi8KIHN0YXRpYyBpbmxpbmUgdm9pZCBz
+bmRfc291bmRmb250X3VubG9ja19wcmVzZXQoc3RydWN0IHNuZF9zZl9saXN0ICpzZmxpc3QpCi0t
+LSBhL3NvdW5kL3N5bnRoL2VtdXgvc291bmRmb250LmMKKysrIGIvc291bmQvc3ludGgvZW11eC9z
+b3VuZGZvbnQuYwpAQCAtNDQwLDYgKzQ0MCw4IEBAIHN0YXRpYyBpbnQgc2Zfc2FtcGxlX2RlbGV0
+ZShzdHJ1Y3Qgc25kX3NmX2xpc3QgKnNmbGlzdCwKIHN0YXRpYyBpbnQKIHJlbW92ZV9pbmZvKHN0
+cnVjdCBzbmRfc2ZfbGlzdCAqc2ZsaXN0LCBzdHJ1Y3Qgc25kX3NvdW5kZm9udCAqc2YsCiAJICAg
+IGludCBiYW5rLCBpbnQgaW5zdHIpCiB7CiAJc3RydWN0IHNuZF9zZl96b25lICpwcmV2LCAqbmV4
+dCwgKnA7CiAJaW50IHJlbW92ZWQgPSAwOwogCisJLyogd2FpdCBvdXQgbm90ZV9vbiB3aW5kb3dz
+IHRoYXQgYWxyZWFkeSBob2xkIG91ciB6b25lcyAqLworCXNuZF9zb3VuZGZvbnRfd2FpdF96b25l
+X3VzZXJzKHNmbGlzdCk7CisKIAlwcmV2ID0gTlVMTDsKIAlmb3IgKHAgPSBzZi0+em9uZXM7IHA7
+IHAgPSBuZXh0KSB7CkBAIC0yNTAsMTcgKzI2MiwyMiBAQCBzdGF0aWMgdm9pZCBzZl9zYW1wbGVf
+ZGVsZXRlKHN0cnVjdCBzbmRfc2ZfbGlzdCAqc2ZsaXN0LAogLyoKICAqIGRlbGV0ZSBzYW1wbGUg
+bGlzdCAtLSB0aGlzIGlzIGFuIGV4Y2VwdGlvbmFsIGpvYi4KICAqIG9ubHkgdGhlIGxhc3QgYWxs
+b2NhdGVkIHNhbXBsZSBjYW4gYmUgZGVsZXRlZC4KICAqLwogc3RhdGljIHZvaWQKIHNmX3NhbXBs
+ZV9kZWxldGUoc3RydWN0IHNuZF9zZl9saXN0ICpzZmxpc3QsCiAJCSBzdHJ1Y3Qgc25kX3NvdW5k
+Zm9udCAqc2YsIHN0cnVjdCBzbmRfc2Zfc2FtcGxlICpzcCkKIHsKIAkvKiBvbmx5IGxhc3Qgc2Ft
+cGxlIGlzIGFjY2VwdGVkICovCisJc25kX3NvdW5kZm9udF93YWl0X3pvbmVfdXNlcnMoc2ZsaXN0
+KTsKIAlpZiAoc3AgPT0gc2YtPnNhbXBsZXMpIHsKIAkJaWYgKHNwLT52LnNmX2lkICE9IHNmLT5p
+ZCkgewpAQCAod2FpdCBoZWxwZXIsIHBsYWNlZCBiZWZvcmUgc25kX3NmX2ZyZWUpCgoKK3N0YXRp
+YyB2b2lkIHNuZF9zb3VuZGZvbnRfd2FpdF96b25lX3VzZXJzKHN0cnVjdCBzbmRfc2ZfbGlzdCAq
+c2ZsaXN0KQoreworCXdhaXRfZXZlbnQoc2ZsaXN0LT56b25lX3VzZXJzX3dhaXQsCisJCSAgICFh
+dG9taWNfcmVhZCgmc2ZsaXN0LT56b25lX3VzZXJzKSk7Cit9CisKIC8qCiAgKiBJbml0aWFsaXNl
+IHRoZSBzZmxpc3Qgc3RydWN0dXJlLgogICovCiBzdGF0aWMgdm9pZAogc25kX3NmX2luaXQoc3Ry
+dWN0IHNuZF9zZl9saXN0ICpzZmxpc3QpCkBAIC0xMzk0LDYgKzE0MjEsOSBAQCBzdHJ1Y3Qgc25k
+X3NmX2xpc3QgKgogc25kX3NmX25ldyhzdHJ1Y3Qgc25kX3NmX2NhbGxiYWNrICpjYWxsYmFjaywg
+c3RydWN0IHNuZF91dGlsX21lbWhkciAqaGRyKQogewogCXN0cnVjdCBzbmRfc2ZfbGlzdCAqc2Zs
+aXN0OwogCiAJc2ZsaXN0ID0ga3phbGxvY19vYmooKnNmbGlzdCk7CiAJaWYgKCFzZmxpc3QpCiAJ
+CXJldHVybiBOVUxMOwogCiAJbXV0ZXhfaW5pdCgmc2ZsaXN0LT5wcmVzZXRzX211dGV4KTsKIAlz
+cGluX2xvY2tfaW5pdCgmc2ZsaXN0LT5sb2NrKTsKKwlhdG9taWNfc2V0KCZzZmxpc3QtPnpvbmVf
+dXNlcnMsIDApOworCWluaXRfd2FpdHF1ZXVlX2hlYWQoJnNmbGlzdC0+em9uZV91c2Vyc193YWl0
+KTsKIAlzZmxpc3QtPm1lbWhkciA9IGhkcjsKIAogCWlmIChjYWxsYmFjaykKQEAgLTE0MTIsNiAr
+MTQ0Miw4IEBAIGludAogc25kX3NmX2ZyZWUoc3RydWN0IHNuZF9zZl9saXN0ICpzZmxpc3QpCiB7
+CiAJaWYgKHNmbGlzdCA9PSBOVUxMKQogCQlyZXR1cm4gMDsKIAkKIAlzY29wZWRfZ3VhcmQoc25k
+X3NvdW5kZm9udF9sb2NrX3ByZXNldCwgc2ZsaXN0KSB7CisJCXNuZF9zb3VuZGZvbnRfd2FpdF96
+b25lX3VzZXJzKHNmbGlzdCk7CiAJCWlmIChzZmxpc3QtPmNhbGxiYWNrLnNhbXBsZV9yZXNldCkK
+IAkJCXNmbGlzdC0+Y2FsbGJhY2suc2FtcGxlX3Jlc2V0KHNmbGlzdC0+Y2FsbGJhY2sucHJpdmF0
+ZV9kYXRhKTsKIAkJc25kX3NmX2NsZWFyKHNmbGlzdCk7CkBAIC0xNDMyLDYgKzE0NjYsOCBAQCBp
+bnQKIHNuZF9zb3VuZGZvbnRfcmVtb3ZlX3NhbXBsZXMoc3RydWN0IHNuZF9zZl9saXN0ICpzZmxp
+c3QpCiB7CiAJZ3VhcmQoc25kX3NvdW5kZm9udF9sb2NrX3ByZXNldCkoc2ZsaXN0KTsKKwlzbmRf
+c291bmRmb250X3dhaXRfem9uZV91c2VycyhzZmxpc3QpOwogCWlmIChzZmxpc3QtPmNhbGxiYWNr
+LnNhbXBsZV9yZXNldCkKIAkJc2ZsaXN0LT5jYWxsYmFjay5zYW1wbGVfcmVzZXQoc2ZsaXN0LT5j
+YWxsYmFjay5wcml2YXRlX2RhdGEpOwogCXNuZF9zZl9jbGVhcihzZmxpc3QpOwpAQCAtMTQ0Niw2
+ICsxNDgyLDggQEAgaW50CiBzbmRfc291bmRmb250X3JlbW92ZV91bmxvY2tlZChzdHJ1Y3Qgc25k
+X3NmX2xpc3QgKnNmbGlzdCkKIHsKIAlzdHJ1Y3Qgc25kX3NvdW5kZm9udCAqc2Y7CiAJc3RydWN0
+IHNuZF9zZl96b25lICp6cCwgKm5leHR6cDsKIAlzdHJ1Y3Qgc25kX3NmX3NhbXBsZSAqc3AsICpu
+ZXh0c3A7CiAKIAlndWFyZChzbmRfc291bmRmb250X2xvY2tfcHJlc2V0KShzZmxpc3QpOworCXNu
+ZF9zb3VuZGZvbnRfd2FpdF96b25lX3VzZXJzKHNmbGlzdCk7CiAKIAlpZiAoc2ZsaXN0LT5jYWxs
+YmFjay5zYW1wbGVfcmVzZXQpCiAJCXNmbGlzdC0+Y2FsbGJhY2suc2FtcGxlX3Jlc2V0KHNmbGlz
+dC0+Y2FsbGJhY2sucHJpdmF0ZV9kYXRhKTsKLS0tIGEvc291bmQvc3ludGgvZW11eC9lbXV4X3N5
+bnRoLmMKKysrIGIvc291bmQvc3ludGgvZW11eC9lbXV4X3N5bnRoLmMKQEAgLTYyLDYgKzYyLDEw
+IEBAIHZvaWQKIHNuZF9lbXV4X25vdGVfb24odm9pZCAqcCwgaW50IG5vdGUsIGludCB2ZWwsIHN0
+cnVjdCBzbmRfbWlkaV9jaGFubmVsICpjaGFuKQogCWVtdSA9IHBvcnQtPmVtdTsKIAlpZiAoc25k
+X0JVR19PTighZW11IHx8ICFlbXUtPm9wcy5nZXRfdm9pY2UgfHwgIWVtdS0+b3BzLnRyaWdnZXIp
+KQogCQlyZXR1cm47CiAKIAlrZXkgPSBub3RlOyAvKiByZW1lbWJlciB0aGUgb3JpZ2luYWwgbm90
+ZSAqLwogCW52b2ljZXMgPSBnZXRfem9uZShlbXUsIHBvcnQsICZub3RlLCB2ZWwsIGNoYW4sIHRh
+YmxlKTsKIAlpZiAoISBudm9pY2VzKQogCQlyZXR1cm47CiAKKwkvKiBwdWJsaXNoIHRoZSB6b25l
+IHdpbmRvdzogc291bmRmb250IHJlbW92YWwgcGF0aHMgd2FpdCBmb3IgaXQKKwkgKiBiZWZvcmUg
+ZnJlZWluZyB6b25lcy9zYW1wbGVzL2Jsb2NrcyB0aGF0IHRhYmxlW10gcG9pbnRzIGF0ICovCisJ
+c25kX3NvdW5kZm9udF9lbnRlcl96b25lX3dpbmRvdyhlbXUtPnNmbGlzdCk7CiAKIAkvKiBleGNs
+dXNpdmUgbm90ZSBvZmYgKi8KIAlmb3IgKGkgPSAwOyBpIDwgbnZvaWNlczsgaSsrKSB7CkBAIC0x
+MzQsNiArMTQyLDggQEAgdm9pZAogI2lmZGVmIFNORFJWX0VNVVhfVVNFX1JBV19FRkZFQ1QKIAlp
+ZiAocG9ydC0+cG9ydF9tb2RlID09IFNORFJWX0VNVVhfUE9SVF9NT0RFX09TU19TWU5USCkgewog
+CQkvKiBjbGVhciB2b2ljZSBwb3NpdGlvbiBmb3IgdGhlIG5leHQgbm90ZSBvbiB0aGlzIGNoYW5u
+ZWwgKi8KIAkJc3RydWN0IHNuZF9lbXV4X2VmZmVjdF90YWJsZSAqZnggPSBjaGFuLT5wcml2YXRl
+OwogCQlpZiAoZngpIHsKIAkJCWZ4LT5mbGFnW0VNVVhfRlhfU0FNUExFX1NUQVJUXSA9IDA7CiAJ
+CQlmeC0+ZmxhZ1tFTVVYX0ZYX0NPQVJTRV9TQU1QTEVfU1RBUlRdID0gMDsKIAkJfQogCX0KICNl
+bmRpZgorCisJc25kX3NvdW5kZm9udF9sZWF2ZV96b25lX3dpbmRvdyhlbXUtPnNmbGlzdCk7CiB9
+CiAKCi0tIAoyLjQ3LjEKCgoqIFN1Z2dlc3RlZCBkaXJlY3Rpb24KCiAgVGhlIGF0dGFjaGVkIHR3
+by1wYXRjaCBzZXJpZXMuICBQYXRjaCAxLzIgY2xvc2VzIHRoZSBsb25nLWxpdmVkCiAgZGFuZ2xp
+bmctdm9pY2UgZmFjZSAodGhlIHByYWN0aWNhbGx5IGRvbWluYW50IG9uZSBpbiBvdXIgZHluYW1p
+YwogIHRlc3RpbmcpOyBwYXRjaCAyLzIgY2xvc2VzIHRoZSBpbi1mbGlnaHQgdGFibGVbXSB3aW5k
+b3cuICBBIGZ1bGwgUkNVCiAgY29udmVyc2lvbiBvZiB0aGUgc291bmRmb250IG9iamVjdCBsaWZl
+dGltZXMgd291bGQgYmUgYSBsYXJnZXIKICByZXdvcmsgYW5kIGlzIG5vdCByZXF1aXJlZCB0byBj
+bG9zZSB0aGUgcmVwb3J0ZWQgY29ycnVwdGlvbi4KCgogIFBsZWFzZSBrZWVwIG1lIGluIENjOyBJ
+IGFtIG5vdCBzdWJzY3JpYmVkIHRvIHRoZSBsaXN0cy4KClJlZ2FyZHMsCkhhbnhpYW5nIFh1Cnh1
+aHhAaHVzdC5lZHUuY24K
+------=_Part_57940_478531331.1796095343010
+Content-Type: text/plain; name=synthrace.c
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="synthrace.c"
 
-> ---
->  drivers/media/usb/uvc/uvc_driver.c | 704 ++++++-------------------------------
->  1 file changed, 107 insertions(+), 597 deletions(-)
-> 
-> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-> index cbc14569716b..b789bc55e02b 100644
-> --- a/drivers/media/usb/uvc/uvc_driver.c
-> +++ b/drivers/media/usb/uvc/uvc_driver.c
-> @@ -2539,6 +2539,8 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
->  #define UVC_INFO_QUIRK(q) (kernel_ulong_t)&(struct uvc_device_info){.quirks = q}
->  #define UVC_INFO_META(m) (kernel_ulong_t)&(struct uvc_device_info) \
->  	{.meta_format = m}
-> +#define UVC_INFO_VERSION(v) (kernel_ulong_t)&(const struct uvc_device_info) \
-> +	{.uvc_version = v}
->  
->  /*
->   * The Logitech cameras listed below have their interface class set to
-> @@ -2549,556 +2551,195 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
->   */
->  static const struct usb_device_id uvc_ids[] = {
->  	/* HP Webcam HD 2300 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x03f0,
-> -	  .idProduct		= 0xe207,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Quanta ACER HD User Facing */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0408,
-> -	  .idProduct		= 0x4033,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
-> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
-> -		.uvc_version = 0x010a,
-> -	  } },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1,
-> +					UVC_PC_PROTOCOL_15),
-> +	  .driver_info		= UVC_INFO_VERSION(0x010a) },
->  	/* Quanta ACER HD User Facing */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0408,
-> -	  .idProduct		= 0x4035,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
-> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
-> -		.uvc_version = 0x010a,
-> -	  } },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1,
-> +					UVC_PC_PROTOCOL_15),
-> +	  .driver_info		= UVC_INFO_VERSION(0x010a) },
->  	/* LogiLink Wireless Webcam */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0416,
-> -	  .idProduct		= 0xa91a,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0416, 0xa91a, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Genius eFace 2025 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0458,
-> -	  .idProduct		= 0x706e,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0458, 0x706e, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Microsoft Lifecam NX-6000 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x045e,
-> -	  .idProduct		= 0x00f8,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x045e, 0x00f8, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Microsoft Lifecam NX-3000 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x045e,
-> -	  .idProduct		= 0x0721,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x045e, 0x0721, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Microsoft Lifecam VX-7000 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x045e,
-> -	  .idProduct		= 0x0723,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x045e, 0x0723, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Logitech, Webcam C910 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x0821,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND)},
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0821, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
->  	/* Logitech, Webcam B910 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x0823,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND)},
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
->  	/* Logitech Quickcam Fusion */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x08c1,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Logitech Quickcam Orbit MP */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x08c2,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Logitech Quickcam Pro for Notebook */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x08c3,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Logitech Quickcam Pro 5000 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x08c5,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Logitech Quickcam OEM Dell Notebook */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x08c6,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Logitech Quickcam OEM Cisco VT Camera II */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x08c7,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Logitech HD Pro Webcam C920 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x082d,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
->  					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
->  	/* Logitech HD Pro Webcam C925e */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x085b,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
->  	/* Logitech HD Pro Webcam C922 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x085c,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
->  	/* Logitech Rally Bar Huddle */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x087c,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
->  	/* Logitech Rally Bar */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x089b,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
->  	/* Logitech Rally Bar Mini */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x046d,
-> -	  .idProduct		= 0x08d3,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
->  	/* Chicony CNF7129 (Asus EEE 100HE) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x04f2,
-> -	  .idProduct		= 0xb071,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x04f2, 0xb071, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTRICT_FRAME_RATE) },
->  	/* Alcor Micro AU3820 (Future Boy PC USB Webcam) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x058f,
-> -	  .idProduct		= 0x3820,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x058f, 0x3820, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Dell XPS m1530 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05a9,
-> -	  .idProduct		= 0x2640,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x2640, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Dell SP2008WFP Monitor */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05a9,
-> -	  .idProduct		= 0x2641,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x2641, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Dell Alienware X51 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05a9,
-> -	  .idProduct		= 0x2643,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x2643, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Dell Studio Hybrid 140g (OmniVision webcam) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05a9,
-> -	  .idProduct		= 0x264a,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x264a, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Dell XPS M1330 (OmniVision OV7670 webcam) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05a9,
-> -	  .idProduct		= 0x7670,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05a9, 0x7670, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Apple Built-In iSight */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05ac,
-> -	  .idProduct		= 0x8501,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05ac, 0x8501, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
-> -					| UVC_QUIRK_BUILTIN_ISIGHT) },
-> +						| UVC_QUIRK_BUILTIN_ISIGHT) },
->  	/* Apple FaceTime HD Camera (Built-In) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05ac,
-> -	  .idProduct		= 0x8514,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05ac, 0x8514, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Apple Built-In iSight via iBridge */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05ac,
-> -	  .idProduct		= 0x8600,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05ac, 0x8600, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* Foxlink ("HP Webcam" on HP Mini 5103) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05c8,
-> -	  .idProduct		= 0x0403,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05c8, 0x0403, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
->  	/* Genesys Logic USB 2.0 PC Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x05e3,
-> -	  .idProduct		= 0x0505,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x05e3, 0x0505, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Hercules Classic Silver */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x06f8,
-> -	  .idProduct		= 0x300c,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x06f8, 0x300c, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
->  	/* Avermedia GC515 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x07ca,
-> -	  .idProduct		= 0x1515,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
-> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
-> -		.uvc_version = 0x0110,
-> -	  } },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1,
-> +					UVC_PC_PROTOCOL_15),
-> +	  .driver_info		= UVC_INFO_VERSION(0x0110) },
->  	/* AVerMedia Live Gamer HD 2 capture card */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x07ca,
-> -	  .idProduct		= 0x1570,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1570, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
->  	/* ViMicro Vega */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0ac8,
-> -	  .idProduct		= 0x332d,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0ac8, 0x332d, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
->  	/* ViMicro - Minoru3D */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0ac8,
-> -	  .idProduct		= 0x3410,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0ac8, 0x3410, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
->  	/* ViMicro Venus - Minoru3D */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0ac8,
-> -	  .idProduct		= 0x3420,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0ac8, 0x3420, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
->  	/* Ophir Optronics - SPCAM 620U */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0bd3,
-> -	  .idProduct		= 0x0555,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0bd3, 0x0555, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Sonix Technology Co. Ltd. - 292A IPC AR0330 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0c45,
-> -	  .idProduct		= 0x6366,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0c45, 0x6366, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_MJPEG_NO_EOF) },
->  	/* MT6227 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x0e8d,
-> -	  .idProduct		= 0x0004,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0e8d, 0x0004, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
-> -					| UVC_QUIRK_PROBE_DEF) },
-> +						| UVC_QUIRK_PROBE_DEF) },
->  	/* IMC Networks (Medion Akoya) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x13d3,
-> -	  .idProduct		= 0x5103,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x13d3, 0x5103, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* JMicron USB2.0 XGA WebCam */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x152d,
-> -	  .idProduct		= 0x0310,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x152d, 0x0310, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Kurokesu C1 PRO */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x16d0,
-> -	  .idProduct		= 0x0ed1,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x16d0, 0x0ed1, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_MJPEG_NO_EOF) },
->  	/* Syntek (HP Spartan) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x174f,
-> -	  .idProduct		= 0x5212,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x5212, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Syntek (Samsung Q310) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x174f,
-> -	  .idProduct		= 0x5931,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x5931, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Syntek (Packard Bell EasyNote MX52 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x174f,
-> -	  .idProduct		= 0x8a12,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a12, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Syntek (Asus F9SG) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x174f,
-> -	  .idProduct		= 0x8a31,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a31, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Syntek (Asus U3S) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x174f,
-> -	  .idProduct		= 0x8a33,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a33, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Syntek (JAOtech Smart Terminal) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x174f,
-> -	  .idProduct		= 0x8a34,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x174f, 0x8a34, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Miricle 307K */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x17dc,
-> -	  .idProduct		= 0x0202,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x17dc, 0x0202, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Lenovo Thinkpad SL400/SL500 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x17ef,
-> -	  .idProduct		= 0x480b,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x17ef, 0x480b, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Aveo Technology USB 2.0 Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1871,
-> -	  .idProduct		= 0x0306,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0306, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
->  					| UVC_QUIRK_PROBE_EXTRAFIELDS) },
->  	/* Aveo Technology USB 2.0 Camera (Tasco USB Microscope) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1871,
-> -	  .idProduct		= 0x0516,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Ecamm Pico iMage */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x18cd,
-> -	  .idProduct		= 0xcafe,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18cd, 0xcafe, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_EXTRAFIELDS) },
->  	/* Manta MM-353 Plako */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x18ec,
-> -	  .idProduct		= 0x3188,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3188, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* FSC WebCam V30S */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x18ec,
-> -	  .idProduct		= 0x3288,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3288, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Arkmicro unbranded */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x18ec,
-> -	  .idProduct		= 0x3290,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3290, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* The Imaging Source USB CCD cameras */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x199e,
-> -	  .idProduct		= 0x8102,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0 },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
-> +					1, 0) },
->  	/* Bodelin ProScopeHR */
->  	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
->  				| USB_DEVICE_ID_MATCH_DEV_HI
-> @@ -3111,205 +2752,74 @@ static const struct usb_device_id uvc_ids[] = {
->  	  .bInterfaceProtocol	= 0,
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
->  	/* MSI StarCam 370i */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1b3b,
-> -	  .idProduct		= 0x2951,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Generalplus Technology Inc. 808 Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1b3f,
-> -	  .idProduct		= 0x2002,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3f, 0x2002, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Shenzhen Aoni Electronic Co.,Ltd 2K FHD camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1bcf,
-> -	  .idProduct		= 0x0b40,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> -	  .driver_info		= (kernel_ulong_t)&(const struct uvc_device_info){
-> -		.uvc_version = 0x010a,
-> -	  } },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1bcf, 0x0b40, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_VERSION(0x010a) },
->  	/* SiGma Micro USB Web Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1c4f,
-> -	  .idProduct		= 0x3000,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1c4f, 0x3000, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
->  					| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
->  	/* Actions Microelectronics Co. Display capture-UVC05 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1de1,
-> -	  .idProduct		= 0xf105,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1de1, 0xf105, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
->  	/* NXP Semiconductors IR VIDEO */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x1fc9,
-> -	  .idProduct		= 0x009b,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1fc9, 0x009b, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
->  	/* Oculus VR Positional Tracker DK2 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x2833,
-> -	  .idProduct		= 0x0201,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0201, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
->  	/* Oculus VR Rift Sensor */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x2833,
-> -	  .idProduct		= 0x0211,
-> -	  .bInterfaceClass	= USB_CLASS_VENDOR_SPEC,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC,
-> +					1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
->  	/* GEO Semiconductor GC6500 */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x29fe,
-> -	  .idProduct		= 0x4d53,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x29fe, 0x4d53, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_FORCE_BPP) },
->  	/* Insta360 Link */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x2e1a,
-> -	  .idProduct		= 0x4c01,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2e1a, 0x4c01, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
->  	/* Luxvisions Innotech Integrated RGB Camera (Lenovo laptops) */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x30c9,
-> -	  .idProduct		= 0x0122,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x30c9, 0x0122, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
->  	/* Intel Realsense D410/ASR depth camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0ad2,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0ad2, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D415/ASRC depth camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0ad3,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0ad3, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D430/AWG depth camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0ad4,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0ad4, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense RealSense D4M */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0b03,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b03, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D435/AWGC depth camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0b07,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b07, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D435i depth camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0b3a,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b3a, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D555 Depth Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0b56,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_15,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1,
-> +					UVC_PC_PROTOCOL_15),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D405 Depth Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0b5b,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b5b, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D455 Depth Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x0b5c,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b5c, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D421 Depth Module */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x1155,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= 0,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1155, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D436 Camera */
-> -	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
-> -				| USB_DEVICE_ID_MATCH_INT_INFO,
-> -	  .idVendor		= 0x8086,
-> -	  .idProduct		= 0x1156,
-> -	  .bInterfaceClass	= USB_CLASS_VIDEO,
-> -	  .bInterfaceSubClass	= 1,
-> -	  .bInterfaceProtocol	= UVC_PC_PROTOCOL_UNDEFINED,
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
-> +					UVC_PC_PROTOCOL_UNDEFINED),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Generic USB Video Class */
->  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
+Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAKLyoKICogc3ludGhyYWNlLmMgLSBk
+eW5hbWljIHZlcmlmaWNhdGlvbiBoYXJuZXNzIGZvciB0aGUgZW11eCB3YXZldGFibGUgYXVkaXQK
+ICogY2FzZXMgU1lOVEgtTVItMDEgLyBTWU5USC1NUi0wMyAvIFNZTlRILU1SLTA0CiAqIChkb2Nz
+L21hbnVhbC1yZXZpZXctc291bmQtc3ludGgtMjAyNi0xMS0yNi5tZCkuCiAqCiAqIEl0IGRyaXZl
+cyB0aGUgUkVBTCBpbi10cmVlIGVtdXggY29kZSAoc25kLWVtdXgtc3ludGgua286IGVtdXguYywK
+ICogZW11eF9zeW50aC5jLCBzb3VuZGZvbnQuYywgZW11eF9od2RlcC5jLCBlbXV4X3Byb2MuYywg
+ZW11eF9zZXEuYykgdGhyb3VnaAogKiBpdHMgZXhwb3J0ZWQgQVBJIHdpdGggYSBmYWtlIGJhY2tl
+bmQgKCJodyIpLCByZXBsaWNhdGluZyBleGFjdGx5IHRoZQogKiBzbmRfZW11MTBrMV9zeW50aF9w
+cm9iZSgpL3NuZF9lbXUxMGsxX3N5bnRoX3JlbW92ZSgpIHVzYWdlIHNoYXBlOgogKgogKiAgIHNu
+ZF9lbXV4X25ldygpIC0+IG9wc19zZXR1cCAtPiBmaWVsZHMgLT4gc25kX2VtdXhfcmVnaXN0ZXIo
+KQogKiAgIHNuZF9lbXV4X2ZyZWUoKSAgICAgICAgICAgICAgICAgICAgICAgICAgKHN1Yi1kcml2
+ZXIgcmVtb3ZlIGJvZHkpCiAqCiAqIE5vIGtlcm5lbCBzb3VyY2UgaXMgbW9kaWZpZWQ7IHRoZSBh
+dWRpdGVkIGNvZGUgcGF0aHMgYXJlIHRoZSBieXRlLWlkZW50aWNhbAogKiBpbi10cmVlIG1vZHVs
+ZXMgKGRpZmYgdnMgcmFjZS9saW51eCB2ZXJpZmllZCB6ZXJvKS4KICoKICogUGxhbnMgKG1vZHVs
+ZSBwYXJhbXMsIHdyaXRlICIxIiB0byB0cmlnZ2VyKToKICogICBtcjAxbmF0ICAtIFNZTlRILU1S
+LTAxIG5hdHVyYWwgaGFtbWVyaW5nOiBrZXJuZWwga3RocmVhZCBsb29wcwogKiAgICAgICAgICAg
+ICAgc25kX2VtdXhfbm90ZV9vbigpIG9uIHRoZSByZWFsIGVtdXggcG9ydCB3aGlsZSBhbm90aGVy
+IGtlcm5lbAogKiAgICAgICAgICAgICAga3RocmVhZCBsb29wcyB0aGUgUkVBTCBzbmRfc291bmRm
+b250X3JlbW92ZV91bmxvY2tlZCgpIC8KICogICAgICAgICAgICAgIHNuZF9zb3VuZGZvbnRfcmVt
+b3ZlX3NhbXBsZXMoKSAodGhlIGh3ZGVwIGlvY3RsIGJvZGllcykuCiAqICAgICAgICAgICAgICBU
+aGUgc291bmRmb250IGl0c2VsZiBpcyBsb2FkZWQgZnJvbSB1c2Vyc3BhY2UgdGhyb3VnaCB0aGUg
+cmVhbAogKiAgICAgICAgICAgICAgaHdkZXAgU05EUlZfRU1VWF9JT0NUTF9MT0FEX1BBVENIIHBh
+dGggKHN5bnRoX3Rlc3QgbG9hZC1sb29wKS4KICogICBtcjAxY3RsICAtIFNZTlRILU1SLTAxIGNv
+bnRyb2xsZWQgd2luZG93OiBrcHJvYmUgcG9zdF9oYW5kbGVyIG9uCiAqICAgICAgICAgICAgICBz
+bmRfc291bmRmb250X3NlYXJjaF96b25lIHN0YWxscyB0aGUgbm90ZV9vbiB0aHJlYWQgcmlnaHQg
+YXQKICogICAgICAgICAgICAgIHRoZSBzdGFydCBvZiBpdHMgdW5wcm90ZWN0ZWQgdGFibGVbXSB3
+aW5kb3c7IG9uZQogKiAgICAgICAgICAgICAgc25kX3NvdW5kZm9udF9yZW1vdmVfdW5sb2NrZWQo
+KSBydW5zIGFuZCBmcmVlcyB6b25lL3NhbXBsZS8KICogICAgICAgICAgICAgIGJsb2NrIHVuZGVy
+bmVhdGg7IHJlbGVhc2UgLT4gY2FzY2FkZWQgVUFGLgogKiAgIGZyZWUgICAgIC0gU1lOVEgtTVIt
+MDMvTVItMDQgdHJpZ2dlcjogc25kX2VtdXhfZnJlZSgpIHdpdGggYW4gb3BlbiwKICogICAgICAg
+ICAgICAgIGhhbW1lcmluZyBod2RlcCBmZCAobXIwMykgb3IgcHJvYyByZWFkZXIgKG1yMDQpIG9u
+IHRoZSBvdGhlcgogKiAgICAgICAgICAgICAgc2lkZS4gVGhpcyBpcyB0aGUgZXhhY3Qgc25kX2Vt
+dTEwazFfc3ludGhfcmVtb3ZlKCkgYm9keS4KICovCiNkZWZpbmUgcHJfZm10KGZtdCkgIlNZTlRI
+UkFDRTogIiBmbXQKCiNpbmNsdWRlIDxsaW51eC9tb2R1bGUuaD4KI2luY2x1ZGUgPGxpbnV4L2lu
+aXQuaD4KI2luY2x1ZGUgPGxpbnV4L2tlcm5lbC5oPgojaW5jbHVkZSA8bGludXgva3Byb2Jlcy5o
+PgojaW5jbHVkZSA8bGludXgva3RocmVhZC5oPgojaW5jbHVkZSA8bGludXgvZGVsYXkuaD4KI2lu
+Y2x1ZGUgPGxpbnV4L2NvbXBsZXRpb24uaD4KI2luY2x1ZGUgPGxpbnV4L2RldmljZS5oPgojaW5j
+bHVkZSA8c291bmQvY29yZS5oPgojaW5jbHVkZSA8c291bmQvZW11eF9zeW50aC5oPgojaW5jbHVk
+ZSA8c291bmQvdXRpbF9tZW0uaD4KI2luY2x1ZGUgPHNvdW5kL2Fzb3VuZGVmLmg+CgpzdGF0aWMg
+c3RydWN0IGRldmljZSAqcGFyZW50OwpzdGF0aWMgc3RydWN0IHNuZF9jYXJkICpjYXJkOwpzdGF0
+aWMgc3RydWN0IHNuZF9lbXV4ICplbXU7CgovKiAtLS0tIGZha2UgYmFja2VuZCBvcHMgKHNhbWUg
+Y29udHJhY3QgYXMgZW11MTBrMV9jYWxsYmFjay5jKSAtLS0tICovCgpzdGF0aWMgYXRvbWljX3Qg
+bXIwMV9hcm1lZCA9IEFUT01JQ19JTklUKDApOwpzdGF0aWMgYXRvbWljX3QgbXIwMV9zdGFsbGVk
+ID0gQVRPTUlDX0lOSVQoMCk7CgpzdGF0aWMgc3RydWN0IHNuZF9lbXV4X3ZvaWNlICpzcl9nZXRf
+dm9pY2Uoc3RydWN0IHNuZF9lbXV4ICplLAoJCQkJCSAgIHN0cnVjdCBzbmRfZW11eF9wb3J0ICpw
+b3J0KQp7CglpbnQgaTsKCgkvKgoJICogbXIwMWN0bCBjb250cm9sbGVkIHdpbmRvdzogcGFya2Vk
+IG1pZCBub3RlX29uLCBBRlRFUiB0YWJsZVtdIHdhcwoJICogZmlsbGVkIGJ5IHNuZF9zb3VuZGZv
+bnRfc2VhcmNoX3pvbmUoKSBhbmQgSU5TSURFIHRoZSB2b2ljZV9sb2NrCgkgKiBjb25maWd1cmF0
+aW9uIHNlY3Rpb24sIGkuZS4gZXhhY3RseSBpbnNpZGUgdGhlIGF1ZGl0ZWQKCSAqICJzZWFyY2gg
+cmV0dXJuZWQgLT4gbGFzdCB0YWJsZVtdL3ZwLT56b25lL3ZwLT5ibG9jayB1c2UiIHNwYW4KCSAq
+IChlbXV4X3N5bnRoLmM6NjMtMTE0KS4gUmVtb3Zpbmcgem9uZS9zYW1wbGUvYmxvY2sgdW5kZXJu
+ZWF0aCBhbmQKCSAqIHRoZW4gcmVzdW1pbmcgcmVwbGF5cyB0aGUgU1lOVEgtTVItMDEgaW50ZXJs
+ZWF2aW5nIGVuZC10by1lbmQuCgkgKi8KCWlmIChhdG9taWNfcmVhZCgmbXIwMV9hcm1lZCkgJiYg
+IWF0b21pY194Y2hnKCZtcjAxX3N0YWxsZWQsIDEpKSB7CgkJdW5zaWduZWQgbG9uZyBkZWFkbGlu
+ZSA9IGppZmZpZXMgKyBtc2Vjc190b19qaWZmaWVzKDIwMDAwKTsKCgkJcHJfaW5mbygibXIwMWN0
+bDogbm90ZV9vbiBwYXJrZWQgbWlkLWNvbmZpZ3VyYXRpb24gIgoJCQkiKHRhYmxlW10gd2luZG93
+IG9wZW4pXG4iKTsKCQl3aGlsZSAoYXRvbWljX3JlYWQoJm1yMDFfYXJtZWQpICYmCgkJICAgICAg
+IHRpbWVfYmVmb3JlKGppZmZpZXMsIGRlYWRsaW5lKSkKCQkJY3B1X3JlbGF4KCk7CgkJcHJfaW5m
+bygibXIwMWN0bDogbm90ZV9vbiByZXN1bWluZ1xuIik7Cgl9CgoJZm9yIChpID0gMDsgaSA8IGUt
+Pm1heF92b2ljZXM7IGkrKykgewoJCXN0cnVjdCBzbmRfZW11eF92b2ljZSAqdnAgPSAmZS0+dm9p
+Y2VzW2ldOwoKCQlpZiAodnAtPmNoIDwgMCkgewoJCQl2cC0+Y2ggPSBpOwoJCQllLT5udW1fdm9p
+Y2VzKys7CgkJCXJldHVybiB2cDsKCQl9Cgl9CgkvKiByZWN5Y2xlIHZvaWNlIDAgc28gdGhlIGhh
+bW1lcmluZyBuZXZlciBzdGFydmVzICovCglpZiAoZS0+bWF4X3ZvaWNlcyA+IDApIHsKCQllLT52
+b2ljZXNbMF0uY2ggPSAwOwoJCXJldHVybiAmZS0+dm9pY2VzWzBdOwoJfQoJcmV0dXJuIE5VTEw7
+Cn0KCi8qCiAqIE1SLTAxIFVBRiB3cml0ZSBwb2ludCBhbmFsb2c6IGVtdTEwazEgc3RhcnRfdm9p
+Y2UoKSBkb2VzCiAqIGVtZW0tPm1hcF9sb2NrZWQrKyBvbiB0aGUgYmxvY2sgaGFuZGVkIGRvd24g
+dGhyb3VnaCB2cC0+YmxvY2s7IHdlIHRvdWNoCiAqIHRoZSBibG9jayB0aGUgc2FtZSB3YXkgKHJl
+YWQrd3JpdGUgdGhyb3VnaCB0aGUgZnJlZWQgc25kX3V0aWxfbWVtYmxrKS4KICovCnN0YXRpYyBp
+bnQgbXIwMV9ub3RlID0gNjA7CnN0YXRpYyBpbnQgbXIwMV92ZWwgPSAxMDA7CnN0YXRpYyBhdG9t
+aWNfdCBzcl9zdGFydF9jYWxscyA9IEFUT01JQ19JTklUKDApOwoKc3RhdGljIGludCBzcl9zdGFy
+dF92b2ljZShzdHJ1Y3Qgc25kX2VtdXhfdm9pY2UgKnZwKQp7CglzdHJ1Y3Qgc25kX3V0aWxfbWVt
+YmxrICpiID0gdnAtPmJsb2NrOwoKCWF0b21pY19pbmMoJnNyX3N0YXJ0X2NhbGxzKTsKCWlmIChi
+KQoJCWItPm9mZnNldCsrOwkJLyogVUFGIHdyaXRlIG9uIGZyZWVkIG1lbWJsayAqLwoJcmV0dXJu
+IDA7Cn0KCnN0YXRpYyB2b2lkIHNyX3RyaWdnZXIoc3RydWN0IHNuZF9lbXV4X3ZvaWNlICp2cCkg
+e30Kc3RhdGljIHZvaWQgc3JfcmVsZWFzZShzdHJ1Y3Qgc25kX2VtdXhfdm9pY2UgKnZwKSB7fQpz
+dGF0aWMgdm9pZCBzcl91cGRhdGUoc3RydWN0IHNuZF9lbXV4X3ZvaWNlICp2cCwgaW50IHVwZGF0
+ZSkge30KCi8qIGVtdTEwazEgdGVybWluYXRlX3ZvaWNlKCkgcmVhZHMgdnAtPmJsb2NrIChlbWVt
+LT5tYXBfbG9ja2VkLS0pOiBhbmFsb2cgKi8Kc3RhdGljIHZvaWQgc3JfdGVybWluYXRlKHN0cnVj
+dCBzbmRfZW11eF92b2ljZSAqdnApCnsKCXN0cnVjdCBzbmRfdXRpbF9tZW1ibGsgKmIgPSB2cC0+
+YmxvY2s7CgoJaWYgKGIpIHsKCQl1bnNpZ25lZCBpbnQgdCA9IGItPnNpemU7CS8qIFVBRiByZWFk
+IG9uIGZyZWVkIG1lbWJsayAqLwoKCQkodm9pZCl0OwoJfQp9CgpzdGF0aWMgaW50IHNyX3NhbXBs
+ZV9uZXcoc3RydWN0IHNuZF9lbXV4ICplLCBzdHJ1Y3Qgc25kX3NmX3NhbXBsZSAqc3AsCgkJCSBz
+dHJ1Y3Qgc25kX3V0aWxfbWVtaGRyICpoZHIsCgkJCSBjb25zdCB2b2lkIF9fdXNlciAqZGF0YSwg
+bG9uZyBjb3VudCkKewoJc3AtPmJsb2NrID0gc25kX3V0aWxfbWVtX2FsbG9jKGhkciwgY291bnQg
+PiAwID8gY291bnQgOiAyNTYpOwoJaWYgKCFzcC0+YmxvY2spCgkJcmV0dXJuIC1FTk9NRU07Cgly
+ZXR1cm4gMDsKfQoKc3RhdGljIGludCBzcl9zYW1wbGVfZnJlZShzdHJ1Y3Qgc25kX2VtdXggKmUs
+IHN0cnVjdCBzbmRfc2Zfc2FtcGxlICpzcCwKCQkJICBzdHJ1Y3Qgc25kX3V0aWxfbWVtaGRyICpo
+ZHIpCnsKCWlmIChzcC0+YmxvY2spIHsKCQlzbmRfdXRpbF9tZW1fZnJlZShoZHIsIHNwLT5ibG9j
+ayk7CgkJc3AtPmJsb2NrID0gTlVMTDsKCX0KCXJldHVybiAwOwp9CgpzdGF0aWMgdm9pZCBzcl9z
+YW1wbGVfcmVzZXQoc3RydWN0IHNuZF9lbXV4ICplKQp7CglzbmRfZW11eF90ZXJtaW5hdGVfYWxs
+KGUpOwkvKiBzYW1lIGFzIHNuZF9lbXU4MDAwX3NhbXBsZV9yZXNldCgpICovCn0KCi8qCiAqIFNZ
+TlRILU1SLTAxJ3MgcHJhY3RpY2FsbHkgZXhwbG9pdGFibGUgdmFyaWFudCBpcyB0aGUgRU1VMTBL
+MSBiYWNrZW5kCiAqIChlbXUxMGsxX29wcyBoYXMgTk8gLnNhbXBsZV9yZXNldCwgZW11MTBrMV9j
+YWxsYmFjay5jOjUxLTYzKTogcmVtb3ZhbHMKICogdGhlbiBuZXZlciB0ZXJtaW5hdGUgcGxheWlu
+ZyB2b2ljZXMsIHNvIHNuZF9lbXV4X3ZvaWNlOjpibG9jay86OnpvbmUgc3RheQogKiBkYW5nbGlu
+ZyBhZnRlciBzbmRfZW11MTBrMV9zeW50aF9mcmVlKCkva2ZyZWUoc3ApIGFuZCBldmVyeSBsYXRl
+cgogKiB0ZXJtaW5hdGUgKGUuZy4gdm9pY2UgcmVjeWNsZSBpbiBub3RlX29uKSBkZXJlZmVyZW5j
+ZXMgdGhlIGZyZWVkIGJsb2NrLgogKiBEZWZhdWx0IHRvIHRoYXQgYXVkaXRlZCBzaGFwZTsgc2Ft
+cGxlX3Jlc2V0X2VuPTEgc3dpdGNoZXMgdG8gdGhlIEVNVTgwMDAKICogc2hhcGUgKHNuZF9lbXU4
+MDAwX3BhdGNoLmMgcmVnaXN0ZXJzIHNuZF9lbXU4MDAwX3NhbXBsZV9yZXNldCkuCiAqLwpzdGF0
+aWMgaW50IHNhbXBsZV9yZXNldF9lbjsKbW9kdWxlX3BhcmFtKHNhbXBsZV9yZXNldF9lbiwgaW50
+LCAwNDAwKTsKCnN0YXRpYyBjb25zdCBzdHJ1Y3Qgc25kX2VtdXhfb3BlcmF0b3JzIHNyX29wcyA9
+IHsKCS5vd25lciA9IFRISVNfTU9EVUxFLAoJLmdldF92b2ljZSA9IHNyX2dldF92b2ljZSwKCS5w
+cmVwYXJlID0gc3Jfc3RhcnRfdm9pY2UsCgkudHJpZ2dlciA9IHNyX3RyaWdnZXIsCgkucmVsZWFz
+ZSA9IHNyX3JlbGVhc2UsCgkudXBkYXRlID0gc3JfdXBkYXRlLAoJLnRlcm1pbmF0ZSA9IHNyX3Rl
+cm1pbmF0ZSwKCS5zYW1wbGVfbmV3ID0gc3Jfc2FtcGxlX25ldywKCS5zYW1wbGVfZnJlZSA9IHNy
+X3NhbXBsZV9mcmVlLAp9OwoKLyogLS0tLSBzaGFyZWQgc2V0dXAvdGVhcmRvd24gLS0tLSAqLwoK
+LyoKICogc25kX2VtdXhfbm90ZV9vbigpIGFuZCB0aGUgc25kX3NvdW5kZm9udF9yZW1vdmVfKigp
+IGJvZGllcyBhcmUgcmVhbCwKICogbm9uLWV4cG9ydGVkIGdsb2JhbCBzeW1ib2xzIG9mIHNuZC1l
+bXV4LXN5bnRoLmtvLiBSZXNvbHZlIHRoZW0gYXQgcnVudGltZQogKiB2aWEga3Byb2JlIHJlZ2lz
+dHJhdGlvbiAoa3Byb2JlLWFkZHIgbWV0aG9kLCBzYW1lIHRlY2huaXF1ZSBhcwogKiBrbW9kL25t
+aS9ubWlfcmFjZS5jKSBhbmQgY2FsbCB0aGVtIHRocm91Z2ggdGhlaXIgZXhhY3QgcHJvdG90eXBl
+cy4KICovCnR5cGVkZWYgdm9pZCAoKnNyX25vdGVfb25fdCkodm9pZCAqcG9ydCwgaW50IG5vdGUs
+IGludCB2ZWwsCgkJCSAgICAgc3RydWN0IHNuZF9taWRpX2NoYW5uZWwgKmNoYW4pOwp0eXBlZGVm
+IGludCAoKnNyX3NmX29wX3QpKHN0cnVjdCBzbmRfc2ZfbGlzdCAqc2ZsaXN0KTsKCnN0YXRpYyBz
+cl9ub3RlX29uX3Qgc3Jfbm90ZV9vbjsKc3RhdGljIHNyX3NmX29wX3Qgc3JfcmVtb3ZlX3VubG9j
+a2VkOwpzdGF0aWMgc3Jfc2Zfb3BfdCBzcl9yZW1vdmVfc2FtcGxlczsKCnN0YXRpYyB2b2lkICpz
+cl9rYWxsc3ltKGNvbnN0IGNoYXIgKm5hbWUpCnsKCXN0cnVjdCBrcHJvYmUga3A7Cgl2b2lkICph
+ZGRyOwoKCW1lbXNldCgma3AsIDAsIHNpemVvZihrcCkpOwoJa3Auc3ltYm9sX25hbWUgPSBuYW1l
+OwoJaWYgKHJlZ2lzdGVyX2twcm9iZSgma3ApIDwgMCkgewoJCXByX2Vycigia2FsbHN5bSglcykg
+ZmFpbGVkXG4iLCBuYW1lKTsKCQlyZXR1cm4gTlVMTDsKCX0KCWFkZHIgPSBrcC5hZGRyOwoJdW5y
+ZWdpc3Rlcl9rcHJvYmUoJmtwKTsKCXJldHVybiBhZGRyOwp9CgpzdGF0aWMgaW50IHNyX3Jlc29s
+dmVfc3ltcyh2b2lkKQp7Cglzcl9ub3RlX29uID0gKHNyX25vdGVfb25fdClzcl9rYWxsc3ltKCJz
+bmRfZW11eF9ub3RlX29uIik7Cglzcl9yZW1vdmVfdW5sb2NrZWQgPQoJCShzcl9zZl9vcF90KXNy
+X2thbGxzeW0oInNuZF9zb3VuZGZvbnRfcmVtb3ZlX3VubG9ja2VkIik7Cglzcl9yZW1vdmVfc2Ft
+cGxlcyA9CgkJKHNyX3NmX29wX3Qpc3Jfa2FsbHN5bSgic25kX3NvdW5kZm9udF9yZW1vdmVfc2Ft
+cGxlcyIpOwoJcmV0dXJuIHNyX25vdGVfb24gJiYgc3JfcmVtb3ZlX3VubG9ja2VkICYmIHNyX3Jl
+bW92ZV9zYW1wbGVzID8KCQkwIDogLUVOT0VOVDsKfQoKc3RhdGljIGludCBzcl9lbXV4X3NldHVw
+KHZvaWQpCnsKCWludCBlcnI7CgoJZXJyID0gc25kX2VtdXhfbmV3KCZlbXUpOwoJaWYgKGVyciA8
+IDApCgkJcmV0dXJuIGVycjsKCgllbXUtPm9wcyA9IHNyX29wczsKCWlmIChzYW1wbGVfcmVzZXRf
+ZW4pCgkJZW11LT5vcHMuc2FtcGxlX3Jlc2V0ID0gc3Jfc2FtcGxlX3Jlc2V0OwoJZW11LT5odyA9
+IGNhcmQ7CQkvKiBub24tTlVMTCAiaGFyZHdhcmUiOyBuZXZlciBkZXJlZmVyZW5jZWQgKi8KCWVt
+dS0+bWF4X3ZvaWNlcyA9IDg7CgllbXUtPm51bV9wb3J0cyA9IDE7CgllbXUtPm1pZGlfcG9ydHMg
+PSAwOwkvKiBza2lwIHZpcm1pZGk6IG5vdCBuZWVkZWQgZm9yIHRoZXNlIGNhc2VzICovCgllbXUt
+Pmh3ZGVwX2lkeCA9IDA7CS8qIC9kZXYvc25kL2h3QzBEMCAqLwoJZW11LT5saW5lYXJfcGFubmlu
+ZyA9IDA7CgllbXUtPm1lbWhkciA9IHNuZF91dGlsX21lbWhkcl9uZXcoMHgxMDAwMDApOwoJaWYg
+KCFlbXUtPm1lbWhkcikgewoJCXNuZF9lbXV4X2ZyZWUoZW11KTsKCQllbXUgPSBOVUxMOwoJCXJl
+dHVybiAtRU5PTUVNOwoJfQoKCWVyciA9IHNuZF9lbXV4X3JlZ2lzdGVyKGVtdSwgY2FyZCwgMCwg
+InN5bnRocmFjZSIpOwoJaWYgKGVyciA8IDApIHsKCQlwcl9lcnIoInNuZF9lbXV4X3JlZ2lzdGVy
+IGZhaWxlZDogJWRcbiIsIGVycik7CgkJc25kX3V0aWxfbWVtaGRyX2ZyZWUoZW11LT5tZW1oZHIp
+OwoJCXNuZF9lbXV4X2ZyZWUoZW11KTsKCQllbXUgPSBOVUxMOwoJCXJldHVybiBlcnI7Cgl9Cgkv
+KgoJICogVGhlIHJlYWwgZW11MTBrMSBmbG93IG5lc3RzIHNuZF9lbXV4X3JlZ2lzdGVyKCkgaW5z
+aWRlIHRoZSBvdXRlcgoJICogc25kX2NhcmRfcmVnaXN0ZXIoKSAoc2VxLWRldmljZSBwcm9iZSks
+IHdoaWNoIHRoZW4gcmVnaXN0ZXJzIHRoZQoJICogZW11eCBwcm9jIGVudHJ5IGNyZWF0ZWQgYWJv
+dmUuIFJlcGxpY2F0ZSB0aGF0IGZpbmFsIHJlZ2lzdHJhdGlvbi4KCSAqLwoJc25kX2NhcmRfcmVn
+aXN0ZXIoY2FyZCk7Cglwcl9pbmZvKCJlbXV4IHJlZ2lzdGVyZWQ6IGh3ZGVwPWh3QzBEMCBzZmxp
+c3Q9JXAgcHJvYyByZWFkeVxuIiwKCQllbXUtPnNmbGlzdCk7CglyZXR1cm4gMDsKfQoKc3RhdGlj
+IHZvaWQgc3JfY2FyZF9uZXcodm9pZCkKewoJaW50IGVycjsKCglwYXJlbnQgPSByb290X2Rldmlj
+ZV9yZWdpc3Rlcigic3ludGhyYWNlIik7CglpZiAoSVNfRVJSKHBhcmVudCkpIHsKCQlwYXJlbnQg
+PSBOVUxMOwoJCXJldHVybjsKCX0KCWVyciA9IHNuZF9jYXJkX25ldyhwYXJlbnQsIDAsICJzeW50
+aHJhY2UiLCBUSElTX01PRFVMRSwgMCwgJmNhcmQpOwoJaWYgKGVyciA8IDApIHsKCQlwcl9lcnIo
+InNuZF9jYXJkX25ldyBmYWlsZWQ6ICVkXG4iLCBlcnIpOwoJCXJvb3RfZGV2aWNlX3VucmVnaXN0
+ZXIocGFyZW50KTsKCQlwYXJlbnQgPSBOVUxMOwoJCWNhcmQgPSBOVUxMOwoJfQp9CgovKiAtLS0t
+IE1SLTAxIG5hdHVyYWwgaGFtbWVyaW5nIC0tLS0gKi8KCnN0YXRpYyB1bnNpZ25lZCBpbnQgbmF0
+X3NlY3MgPSAyNTsKbW9kdWxlX3BhcmFtKG5hdF9zZWNzLCB1aW50LCAwNDAwKTsKCnN0YXRpYyBz
+dHJ1Y3QgdGFza19zdHJ1Y3QgKm5vdGVvbl90aHI7CnN0YXRpYyBzdHJ1Y3QgdGFza19zdHJ1Y3Qg
+KnJlbW92ZV90aHI7CgpzdGF0aWMgaW50IG5vdGVvbl9mbih2b2lkICphcmcpCnsKCXN0cnVjdCBz
+bmRfZW11eF9wb3J0ICpwb3J0OwoJc3RydWN0IHNuZF9taWRpX2NoYW5uZWwgKmNoYW47Cgl1bnNp
+Z25lZCBsb25nIHVudGlsID0gamlmZmllcyArIG5hdF9zZWNzICogSFo7CgoJcG9ydCA9IGVtdS0+
+cG9ydHB0cnNbMF07CglpZiAoIXBvcnQpIHsKCQlwcl9lcnIoIm1yMDFuYXQ6IG5vIHBvcnRcbiIp
+OwoJCXJldHVybiAwOwoJfQoJY2hhbiA9ICZwb3J0LT5jaHNldC5jaGFubmVsc1swXTsKCXByX2lu
+Zm8oIm1yMDFuYXQ6IG5vdGVfb24gaGFtbWVyIHN0YXJ0c1xuIik7Cgl3aGlsZSAoIWt0aHJlYWRf
+c2hvdWxkX3N0b3AoKSAmJiB0aW1lX2JlZm9yZShqaWZmaWVzLCB1bnRpbCkpIHsKCQlzcl9ub3Rl
+X29uKHBvcnQsIDYwLCAxMDAsIGNoYW4pOwoJCWNvbmRfcmVzY2hlZCgpOwoJfQoJcHJfaW5mbygi
+bXIwMW5hdDogbm90ZV9vbiBoYW1tZXIgZG9uZVxuIik7CglyZXR1cm4gMDsKfQoKc3RhdGljIGlu
+dCByZW1vdmVfZm4odm9pZCAqYXJnKQp7Cgl1bnNpZ25lZCBsb25nIHVudGlsID0gamlmZmllcyAr
+IG5hdF9zZWNzICogSFo7CglpbnQgbiA9IDA7CgoJcHJfaW5mbygibXIwMW5hdDogcmVtb3ZlIGhh
+bW1lciBzdGFydHNcbiIpOwoJd2hpbGUgKCFrdGhyZWFkX3Nob3VsZF9zdG9wKCkgJiYgdGltZV9i
+ZWZvcmUoamlmZmllcywgdW50aWwpKSB7CgkJLyogdGhlc2UgYXJlIHRoZSBleGFjdCBib2RpZXMg
+b2YgdGhlIGh3ZGVwIGlvY3RscwoJCSAqIFNORFJWX0VNVVhfSU9DVExfUkVNT1ZFX0xBU1RfU0FN
+UExFUyAvIFJFU0VUX1NBTVBMRVMKCQkgKgoJCSAqIFRocm90dGxlZCB0byB+Mi41ay9zOiBhdCB1
+bnRocm90dGxlZCByYXRlcyB0aGUgcmVtb3ZhbAoJCSAqIG91dHBhY2VzIHRoZSB1c2Vyc3BhY2Ug
+bG9hZGVyIGFuZCB0aGUgc291bmRmb250IHNwZW5kcyBpdHMKCQkgKiBsaWZlIGVtcHR5LCBzdGFy
+dmluZyBub3RlX29uIG9mIHpvbmVzIChzZWUgZmlyc3QgbXIwMW5hdAoJCSAqIHJ1bjogNS41TSBy
+ZW1vdmVzLCAwIGNvbGxpc2lvbnMpLiBUaGUgYXVkaXQgcmFjZSBuZWVkcyB0aGUKCQkgKiBmb250
+IGFsaXZlIHdoaWxlIG5vdGVfb24gaXMgaW5zaWRlIGl0cyB0YWJsZVtdIHdpbmRvdy4KCQkgKi8K
+CQkvKiBSRU1PVkVfTEFTVF9TQU1QTEVTIGJvZHkgb25seTogdW5saWtlIHJlbW92ZV9zYW1wbGVz
+KCkKCQkgKiAoc25kX3NmX2NsZWFyIC0+IHNuZF9zZl9pbml0KSBpdCBrZWVwcyBjdXJyc2Yvb3Bl
+bl9jbGllbnQKCQkgKiBpbnRhY3Qgc28gdGhlIHVzZXJzcGFjZSBsb2FkZXIgY2FuIGtlZXAgcmUt
+YXJtaW5nIHRoZSBmb250LAoJCSAqIHdoaWxlIHN0aWxsIGZyZWVpbmcgdGhlIHZlcnkgem9uZS9z
+YW1wbGUvYmxvY2sgdHJpbyBvZiB0aGUKCQkgKiBhdWRpdGVkIFNZTlRILU1SLTAxIGNoYWluICov
+CgkJc3JfcmVtb3ZlX3VubG9ja2VkKGVtdS0+c2ZsaXN0KTsKCQluKys7CgkJdXNsZWVwX3Jhbmdl
+KDIwMCwgNTAwKTsKCX0KCXByX2luZm8oIm1yMDFuYXQ6IHJlbW92ZSBoYW1tZXIgZG9uZSAoJWQg
+Y3ljbGVzKVxuIiwgbik7CglyZXR1cm4gMDsKfQoKc3RhdGljIGludCBtcjAxbmF0X3NldChjb25z
+dCBjaGFyICp2YWwsIGNvbnN0IHN0cnVjdCBrZXJuZWxfcGFyYW0gKmtwKQp7CglpZiAoIWVtdSB8
+fCAhZW11LT5wb3J0cHRyc1swXSkKCQlyZXR1cm4gLUVOT0RFVjsKCW5vdGVvbl90aHIgPSBrdGhy
+ZWFkX3J1bihub3Rlb25fZm4sIE5VTEwsICJzeW50aHJhY2Vfbm90ZW9uIik7CglyZW1vdmVfdGhy
+ID0ga3RocmVhZF9ydW4ocmVtb3ZlX2ZuLCBOVUxMLCAic3ludGhyYWNlX3JlbW92ZSIpOwoJcmV0
+dXJuIDA7Cn0Kc3RhdGljIGNvbnN0IHN0cnVjdCBrZXJuZWxfcGFyYW1fb3BzIG1yMDFuYXRfb3Bz
+ID0geyAuc2V0ID0gbXIwMW5hdF9zZXQgfTsKbW9kdWxlX3BhcmFtX2NiKG1yMDFuYXQsICZtcjAx
+bmF0X29wcywgTlVMTCwgMDIwMCk7CgovKiAtLS0tIE1SLTAxIGNvbnRyb2xsZWQgd2luZG93IChw
+YXJrIGluc2lkZSBzcl9nZXRfdm9pY2UsIHNlZSBhYm92ZSkgLS0tLSAqLwoKc3RhdGljIHN0cnVj
+dCBjb21wbGV0aW9uIG1yMDFfZG9uZTsKCnN0YXRpYyBpbnQgbXIwMV9ub3Rlb25fb25jZSh2b2lk
+ICphcmcpCnsKCXN0cnVjdCBzbmRfZW11eF9wb3J0ICpwb3J0OwoJc3RydWN0IHNuZF9taWRpX2No
+YW5uZWwgKmNoYW47CgoJcG9ydCA9IGVtdS0+cG9ydHB0cnNbMF07CgljaGFuID0gJnBvcnQtPmNo
+c2V0LmNoYW5uZWxzWzBdOwoJYXRvbWljX3NldCgmc3Jfc3RhcnRfY2FsbHMsIDApOwoJc3Jfbm90
+ZV9vbihwb3J0LCBtcjAxX25vdGUsIG1yMDFfdmVsLCBjaGFuKTsKCXByX2luZm8oIm1yMDFjdGw6
+IG5vdGVfb24gcmV0dXJuZWQsIHN0YXJ0X3ZvaWNlIGNhbGxzPSVkXG4iLAoJCWF0b21pY19yZWFk
+KCZzcl9zdGFydF9jYWxscykpOwoJY29tcGxldGUoJm1yMDFfZG9uZSk7CglyZXR1cm4gMDsKfQoK
+c3RhdGljIGludCBtcjAxY3RsX3NldChjb25zdCBjaGFyICp2YWwsIGNvbnN0IHN0cnVjdCBrZXJu
+ZWxfcGFyYW0gKmtwKQp7CglzdHJ1Y3QgdGFza19zdHJ1Y3QgKnQ7CglpbnQgcmM7CgoJaWYgKCFl
+bXUgfHwgIWVtdS0+cG9ydHB0cnNbMF0pCgkJcmV0dXJuIC1FTk9ERVY7CglpZiAoIXNyX25vdGVf
+b24gfHwgIXNyX3JlbW92ZV91bmxvY2tlZCB8fCAhc3JfcmVtb3ZlX3NhbXBsZXMpCgkJcmV0dXJu
+IC1FTk9FTlQ7CgoJaW5pdF9jb21wbGV0aW9uKCZtcjAxX2RvbmUpOwoJYXRvbWljX3NldCgmbXIw
+MV9zdGFsbGVkLCAwKTsKCWF0b21pY19zZXQoJm1yMDFfYXJtZWQsIDEpOwoKCXQgPSBrdGhyZWFk
+X3J1bihtcjAxX25vdGVvbl9vbmNlLCBOVUxMLCAic3ludGhyYWNlX2N0bCIpOwoJaWYgKElTX0VS
+Uih0KSkgewoJCWF0b21pY19zZXQoJm1yMDFfYXJtZWQsIDApOwoJCXJldHVybiBQVFJfRVJSKHQp
+OwoJfQoJLyogd2FpdCB1bnRpbCB0aGUgbm90ZV9vbiB0aHJlYWQgaXMgYWN0dWFsbHkgcGFya2Vk
+IG1pZC13aW5kb3cgKi8KCXsKCQl1bnNpZ25lZCBsb25nIGRlYWRsaW5lID0gamlmZmllcyArIG1z
+ZWNzX3RvX2ppZmZpZXMoODAwMCk7CgoJCXdoaWxlICghYXRvbWljX3JlYWQoJm1yMDFfc3RhbGxl
+ZCkgJiYKCQkgICAgICAgdGltZV9iZWZvcmUoamlmZmllcywgZGVhZGxpbmUpKQoJCQltc2xlZXAo
+MSk7Cgl9CglpZiAoIWF0b21pY19yZWFkKCZtcjAxX3N0YWxsZWQpKSB7CgkJYXRvbWljX3NldCgm
+bXIwMV9hcm1lZCwgMCk7CgkJd2FpdF9mb3JfY29tcGxldGlvbl90aW1lb3V0KCZtcjAxX2RvbmUs
+CgkJCQkJICAgIG1zZWNzX3RvX2ppZmZpZXMoMjAwMCkpOwoJCXByX2VycigibXIwMWN0bDogbm90
+ZV9vbiBuZXZlciBwYXJrZWQ7IGFib3J0ZWRcbiIpOwoJCXJldHVybiAtRUlPOwoJfQoJLyogZnJl
+ZSB6b25lL3NhbXBsZS9ibG9jayB1bmRlcm5lYXRoIHRoZSBwYXJrZWQgbm90ZV9vbiAqLwoJcHJf
+aW5mbygibXIwMWN0bDogcnVubmluZyBzbmRfc291bmRmb250X3JlbW92ZV91bmxvY2tlZCgpXG4i
+KTsKCXJjID0gc3JfcmVtb3ZlX3VubG9ja2VkKGVtdS0+c2ZsaXN0KTsKCXByX2luZm8oIm1yMDFj
+dGw6IHJlbW92ZV91bmxvY2tlZCByZXR1cm5lZCAlZFxuIiwgcmMpOwoJbXNsZWVwKDUwKTsKCWF0
+b21pY19zZXQoJm1yMDFfYXJtZWQsIDApOwkvKiByZWxlYXNlOiBjYXNjYWRlZCBVQUYgbm93ICov
+Cgl3YWl0X2Zvcl9jb21wbGV0aW9uX3RpbWVvdXQoJm1yMDFfZG9uZSwgbXNlY3NfdG9famlmZmll
+cygxMDAwMCkpOwoJcHJfaW5mbygibXIwMWN0bDogZG9uZVxuIik7CglyZXR1cm4gMDsKfQpzdGF0
+aWMgY29uc3Qgc3RydWN0IGtlcm5lbF9wYXJhbV9vcHMgbXIwMWN0bF9vcHMgPSB7IC5zZXQgPSBt
+cjAxY3RsX3NldCB9Owptb2R1bGVfcGFyYW1fY2IobXIwMWN0bCwgJm1yMDFjdGxfb3BzLCBOVUxM
+LCAwMjAwKTsKCnN0YXRpYyBpbnQgcHJvYmVfc2V0KGNvbnN0IGNoYXIgKnZhbCwgY29uc3Qgc3Ry
+dWN0IGtlcm5lbF9wYXJhbSAqa3ApCnsKCXN0cnVjdCBzbmRfZW11eF9wb3J0ICpwb3J0OwoJc3Ry
+dWN0IHNuZF9taWRpX2NoYW5uZWwgKmNoYW47CgoJaWYgKCFlbXUgfHwgIWVtdS0+cG9ydHB0cnNb
+MF0pCgkJcmV0dXJuIC1FTk9ERVY7Cglwb3J0ID0gZW11LT5wb3J0cHRyc1swXTsKCWNoYW4gPSAm
+cG9ydC0+Y2hzZXQuY2hhbm5lbHNbMF07CglhdG9taWNfc2V0KCZzcl9zdGFydF9jYWxscywgMCk7
+Cglwcl9pbmZvKCJwcm9iZTogcHJlIG5vdGVfb24gcHJlc2V0c19sb2NrZWQ9JWQgZm9udHM9JWQg
+em9uZV9jdHI9JWRcbiIsCgkJZW11LT5zZmxpc3QtPnByZXNldHNfbG9ja2VkLCBlbXUtPnNmbGlz
+dC0+Zm9udHNfc2l6ZSwKCQllbXUtPnNmbGlzdC0+em9uZV9jb3VudGVyKTsKCXNyX25vdGVfb24o
+cG9ydCwgNjAsIDEwMCwgY2hhbik7Cglwcl9pbmZvKCJwcm9iZTogbm90ZV9vbiBkb25lLCBzdGFy
+dF92b2ljZSBjYWxscz0lZFxuIiwKCQlhdG9taWNfcmVhZCgmc3Jfc3RhcnRfY2FsbHMpKTsKCXJl
+dHVybiAwOwp9CnN0YXRpYyBjb25zdCBzdHJ1Y3Qga2VybmVsX3BhcmFtX29wcyBwcm9iZV9vcHMg
+PSB7IC5zZXQgPSBwcm9iZV9zZXQgfTsKbW9kdWxlX3BhcmFtX2NiKHByb2JlLCAmcHJvYmVfb3Bz
+LCBOVUxMLCAwMjAwKTsKCi8qIC0tLS0gTVItMDMvTVItMDQgdHJpZ2dlcjogc3ViLWRyaXZlciBy
+ZW1vdmUgYm9keSAtLS0tICovCgpzdGF0aWMgaW50IGZyZWVfc2V0KGNvbnN0IGNoYXIgKnZhbCwg
+Y29uc3Qgc3RydWN0IGtlcm5lbF9wYXJhbSAqa3ApCnsKCWlmICghZW11KQoJCXJldHVybiAtRU5P
+REVWOwoJcHJfaW5mbygiZnJlZTogY2FsbGluZyBzbmRfZW11eF9mcmVlKCkgKHN1Yi1kcml2ZXIg
+cmVtb3ZlIGJvZHkpXG4iKTsKCXNuZF9lbXV4X2ZyZWUoZW11KTsKCWVtdSA9IE5VTEw7Cglwcl9p
+bmZvKCJmcmVlOiBkb25lXG4iKTsKCXJldHVybiAwOwp9CnN0YXRpYyBjb25zdCBzdHJ1Y3Qga2Vy
+bmVsX3BhcmFtX29wcyBmcmVlX29wcyA9IHsgLnNldCA9IGZyZWVfc2V0IH07Cm1vZHVsZV9wYXJh
+bV9jYihmcmVlLCAmZnJlZV9vcHMsIE5VTEwsIDAyMDApOwoKLyogLS0tLSBtb2R1bGUgcGx1bWJp
+bmcgLS0tLSAqLwoKc3RhdGljIGludCBfX2luaXQgc3ludGhyYWNlX2luaXQodm9pZCkKewoJaW50
+IHJldDsKCglyZXQgPSBzcl9yZXNvbHZlX3N5bXMoKTsKCWlmIChyZXQgPCAwKQoJCXJldHVybiBy
+ZXQ7Cglzcl9jYXJkX25ldygpOwoJaWYgKCFjYXJkKQoJCXJldHVybiAtRU5PREVWOwoJcmV0dXJu
+IHNyX2VtdXhfc2V0dXAoKTsKfQoKc3RhdGljIHZvaWQgX19leGl0IHN5bnRocmFjZV9leGl0KHZv
+aWQpCnsKCWlmIChub3Rlb25fdGhyKQoJCWt0aHJlYWRfc3RvcChub3Rlb25fdGhyKTsKCWlmIChy
+ZW1vdmVfdGhyKQoJCWt0aHJlYWRfc3RvcChyZW1vdmVfdGhyKTsKCWlmIChlbXUpIHsKCQlzbmRf
+ZW11eF9mcmVlKGVtdSk7CgkJZW11ID0gTlVMTDsKCX0KCWlmIChjYXJkKSB7CgkJc25kX2NhcmRf
+ZnJlZShjYXJkKTsKCQljYXJkID0gTlVMTDsKCX0KCWlmIChwYXJlbnQpIHsKCQlyb290X2Rldmlj
+ZV91bnJlZ2lzdGVyKHBhcmVudCk7CgkJcGFyZW50ID0gTlVMTDsKCX0KfQoKbW9kdWxlX2luaXQo
+c3ludGhyYWNlX2luaXQpOwptb2R1bGVfZXhpdChzeW50aHJhY2VfZXhpdCk7Ck1PRFVMRV9MSUNF
+TlNFKCJHUEwiKTsKTU9EVUxFX0RFU0NSSVBUSU9OKCJlbXV4IFNZTlRILU1SLTAxLzAzLzA0IHJh
+Y2UgdmVyaWZpY2F0aW9uIGhhcm5lc3MiKTsK
+------=_Part_57940_478531331.1796095343010
+Content-Type: text/plain; name=synth_test.c
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="synth_test.c"
 
--- 
-Regards,
+Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAKLyoKICogc3ludGhfdGVzdC5jIC0g
+dXNlcnNwYWNlIGRyaXZlciBmb3IgdGhlIGVtdXggcmFjZSB2ZXJpZmljYXRpb24gaGFybmVzcy4K
+ICoKICogUGxhbnM6CiAqICAgbG9hZCBbc2Vjc10gICAgICAtIG9wZW4gL2Rldi9zbmQvaHdDMEQw
+IGFuZCBsb2FkIGEgc291bmRmb250IHRocm91Z2ggdGhlCiAqICAgICAgICAgICAgICAgICAgICAg
+IFJFQUwgaHdkZXAgU05EUlZfRU1VWF9JT0NUTF9MT0FEX1BBVENIIHBhdGgKICogICAgICAgICAg
+ICAgICAgICAgICAgKE9QRU5fUEFUQ0ggKyBMT0FEX0RBVEEgKyBMT0FEX0lORk8pLCB0aGVuIGtl
+ZXAgdGhlCiAqICAgICAgICAgICAgICAgICAgICAgIGZkIG9wZW4uIFdyaXRlcyAvdG1wL3N5bnRo
+X2xvYWRlZCB3aGVuIGRvbmUuCiAqICAgcmVsb2FkIFtzZWNzXSAgICAtIHNhbWUsIGJ1dCBrZWVw
+cyByZS1pc3N1aW5nIExPQURfREFUQStMT0FEX0lORk8gaW4gYQogKiAgICAgICAgICAgICAgICAg
+ICAgICBsb29wIChmb250IGdldHMgZWF0ZW4gYnkgdGhlIGtlcm5lbC1zaWRlIHJlbW92YWwKICog
+ICAgICAgICAgICAgICAgICAgICAgaGFtbWVyIGluIHBsYW4gbXIwMW5hdCkuCiAqICAgbXIwMyBb
+aXRlcnNdICAgICAtIG9wZW4gaHdkZXAgYW5kIGhhbW1lciBpb2N0bHMgKFZFUlNJT04gLyBNRU1f
+QVZBSUwgLwogKiAgICAgICAgICAgICAgICAgICAgICBNSVNDX01PREUpIC0gdGhlIGluLWZsaWdo
+dCBzaWRlIG9mIFNZTlRILU1SLTAzLgogKiAgIG1yMDQgW2l0ZXJzXSAgICAgLSBoYW1tZXIgb3Bl
+bityZWFkK2Nsb3NlIG9uCiAqICAgICAgICAgICAgICAgICAgICAgIC9wcm9jL2Fzb3VuZC9jYXJk
+MC93YXZldGFibGVEMCAtIHRoZSByZWFkZXIgc2lkZSBvZgogKiAgICAgICAgICAgICAgICAgICAg
+ICBTWU5USC1NUi0wNC4KICogICBtcjA0aG9sZCAgICAgICAgIC0gb3BlbiB0aGUgcHJvYyBmaWxl
+LCBwcmludCAiSE9MRCIsIHNsZWVwIDNzICh0aGUgaG9zdAogKiAgICAgICAgICAgICAgICAgICAg
+ICBzY3JpcHQgZnJlZXMgZW11eCBpbiBiZXR3ZWVuKSwgdGhlbiByZWFkIGFnYWluIC0KICogICAg
+ICAgICAgICAgICAgICAgICAgZGVsYXllZC1VQUYgdmFyaWFudCBvZiBTWU5USC1NUi0wNC4KICog
+ICBtcjA1ICAgICAgICAgICAgIC0gcG9sbCBmb3IgL2Rldi9zbmQvaHdDMEQwIChwcm9iZS13aW5k
+b3cgcmFjZSksIG9wZW4gaXQKICogICAgICAgICAgICAgICAgICAgICAgYW5kIGlzc3VlIFNORFJW
+X0VNVVhfSU9DVExfTUlTQ19NT0RFIC0gdGhlIE5VTEwtZGVyZWYKICogICAgICAgICAgICAgICAg
+ICAgICAgc2lkZSBvZiBTWU5USC1NUi0wNS4KICovCiNkZWZpbmUgX0dOVV9TT1VSQ0UKI2luY2x1
+ZGUgPHN0ZGlvLmg+CiNpbmNsdWRlIDxzdGRsaWIuaD4KI2luY2x1ZGUgPHN0cmluZy5oPgojaW5j
+bHVkZSA8ZmNudGwuaD4KI2luY2x1ZGUgPHVuaXN0ZC5oPgojaW5jbHVkZSA8ZXJybm8uaD4KI2lu
+Y2x1ZGUgPHRpbWUuaD4KI2luY2x1ZGUgPHN5cy9pb2N0bC5oPgojaW5jbHVkZSA8c3lzL3N0YXQu
+aD4KI2luY2x1ZGUgPHNvdW5kL2Fzb3VuZC5oPgojaW5jbHVkZSAiaW5jbHVkZS9zb3VuZC9zZm50
+X2luZm8uaCIKCi8qIC0tLS0gc291bmRmb250IGJpbmFyeSBjb25zdHJ1Y3Rpb24gKHdpcmUgZm9y
+bWF0IG9mCiAqICAgICAgc291bmQvc3ludGgvZW11eC9zb3VuZGZvbnQuYykgLS0tLSAqLwoKc3Rh
+dGljIHZvaWQgcGF0Y2hfaGRyKHVuc2lnbmVkIGNoYXIgKnAsIGludCB0eXBlLCBpbnQgbGVuLCBp
+bnQgb3B0YXJnKQp7CglzdHJ1Y3Qgc291bmRmb250X3BhdGNoX2luZm8gaDsKCgltZW1zZXQoJmgs
+IDAsIHNpemVvZihoKSk7CgloLmtleSA9IFNORFJWX09TU19TT1VOREZPTlRfUEFUQ0g7CgloLmRl
+dmljZV9ubyA9IDA7CgloLnNmX2lkID0gMDsKCWgub3B0YXJnID0gb3B0YXJnOwoJaC5sZW4gPSBs
+ZW47CgloLnR5cGUgPSB0eXBlOwoJbWVtY3B5KHAsICZoLCBzaXplb2YoaCkpOwp9CgpzdGF0aWMg
+aW50IHNmX2xvYWQoaW50IGZkKQp7Cgl1bnNpZ25lZCBjaGFyIGJ1Zls1MTJdOwoJc3RydWN0IHNv
+dW5kZm9udF9vcGVuX3Bhcm0gcGFybTsKCXN0cnVjdCBzb3VuZGZvbnRfc2FtcGxlX2luZm8gc2k7
+CglzdHJ1Y3Qgc291bmRmb250X3ZvaWNlX3JlY19oZHIgcmg7CglzdHJ1Y3Qgc291bmRmb250X3Zv
+aWNlX2luZm8gdmk7CglpbnQgcmM7CgoJLyogT1BFTl9QQVRDSCAqLwoJbWVtc2V0KCZwYXJtLCAw
+LCBzaXplb2YocGFybSkpOwoJcGFybS50eXBlID0gU05EUlZfU0ZOVF9QQVRfVFlQRV9NSVNDIHwg
+U05EUlZfU0ZOVF9QQVRfU0hBUkVEOwoJc3RyY3B5KHBhcm0ubmFtZSwgInN5bnRocmFjZSIpOwoJ
+cGF0Y2hfaGRyKGJ1ZiwgU05EUlZfU0ZOVF9PUEVOX1BBVENILCBzaXplb2YocGFybSksIDApOwoJ
+bWVtY3B5KGJ1ZiArIHNpemVvZihzdHJ1Y3Qgc291bmRmb250X3BhdGNoX2luZm8pLCAmcGFybSwg
+c2l6ZW9mKHBhcm0pKTsKCXJjID0gaW9jdGwoZmQsIFNORFJWX0VNVVhfSU9DVExfTE9BRF9QQVRD
+SCwgYnVmKTsKCWlmIChyYyA8IDApIHsKCQkvKiBmb250IGFscmVhZHkgb3BlbiBmcm9tIGFuIGVh
+cmxpZXIgcm91bmQgKi8KCQlpZiAoZXJybm8gPT0gRUJVU1kpCgkJCXJldHVybiAwOwoJCWZwcmlu
+dGYoc3RkZXJyLCAiTE9BRF9QQVRDSCBPUEVOOiAlc1xuIiwgc3RyZXJyb3IoZXJybm8pKTsKCQly
+ZXR1cm4gLTE7Cgl9CgoJLyogTE9BRF9EQVRBOiAxIHNhbXBsZSwgNjQgczE2bGUgZnJhbWVzICov
+CgltZW1zZXQoJnNpLCAwLCBzaXplb2Yoc2kpKTsKCXNpLnNhbXBsZSA9IDE7CglzaS5zdGFydCA9
+IDA7CglzaS5lbmQgPSA2NDsKCXNpLmxvb3BzdGFydCA9IDg7CglzaS5sb29wZW5kID0gNTY7Cglz
+aS5zaXplID0gNjQ7CglzaS5tb2RlX2ZsYWdzID0gU05EUlZfU0ZOVF9TQU1QTEVfTk9fQkxBTks7
+CglwYXRjaF9oZHIoYnVmLCBTTkRSVl9TRk5UX0xPQURfREFUQSwgc2l6ZW9mKHNpKSArIHNpLnNp
+emUgKiAyLCAwKTsKCW1lbWNweShidWYgKyBzaXplb2Yoc3RydWN0IHNvdW5kZm9udF9wYXRjaF9p
+bmZvKSwgJnNpLCBzaXplb2Yoc2kpKTsKCW1lbXNldChidWYgKyBzaXplb2Yoc3RydWN0IHNvdW5k
+Zm9udF9wYXRjaF9pbmZvKSArIHNpemVvZihzaSksIDB4N2YsCgkgICAgICAgc2kuc2l6ZSAqIDIp
+OwoJcmMgPSBpb2N0bChmZCwgU05EUlZfRU1VWF9JT0NUTF9MT0FEX1BBVENILCBidWYpOwoJaWYg
+KHJjIDwgMCkgewoJCWZwcmludGYoc3RkZXJyLCAiTE9BRF9QQVRDSCBEQVRBOiAlc1xuIiwgc3Ry
+ZXJyb3IoZXJybm8pKTsKCQlyZXR1cm4gLTE7Cgl9CgoJLyogTE9BRF9JTkZPOiBvbmUgem9uZSwg
+YmFuayAwIC8gaW5zdHIgMCwgbm90ZSAwLi4xMjcsIHZlbCAwLi4xMjcsCgkgKiBleGNsdXNpdmVD
+bGFzcyA9IDEsIHRpZWQgdG8gc2FtcGxlIDEgKi8KCW1lbXNldCgmdmksIDAsIHNpemVvZih2aSkp
+OwoJdmkuc2ZfaWQgPSAwOwoJdmkuc2FtcGxlID0gMTsKCXZpLnJvb3QgPSA2MDsKCXZpLmhpZ2gg
+PSAxMjc7Cgl2aS52ZWxoaWdoID0gMTI3OwoJdmkuZml4a2V5ID0gLTE7Cgl2aS5maXh2ZWwgPSAt
+MTsKCXZpLmZpeHBhbiA9IC0xOwoJdmkucGFuID0gLTE7Cgl2aS5hbXBsaXR1ZGUgPSAxMjc7Cgl2
+aS5zY2FsZVR1bmluZyA9IDEwMDsKCXZpLmV4Y2x1c2l2ZUNsYXNzID0gMTsKCW1lbXNldCgmcmgs
+IDAsIHNpemVvZihyaCkpOwoJcmguYmFuayA9IDA7CglyaC5pbnN0ciA9IDA7CglyaC5udm9pY2Vz
+ID0gMTsKCXJoLndyaXRlX21vZGUgPSBTTkRSVl9TRk5UX1dSX0FQUEVORDsKCXBhdGNoX2hkcihi
+dWYsIFNORFJWX1NGTlRfTE9BRF9JTkZPLAoJCSAgc2l6ZW9mKHJoKSArIHNpemVvZih2aSksIDAp
+OwoJbWVtY3B5KGJ1ZiArIHNpemVvZihzdHJ1Y3Qgc291bmRmb250X3BhdGNoX2luZm8pLCAmcmgs
+IHNpemVvZihyaCkpOwoJbWVtY3B5KGJ1ZiArIHNpemVvZihzdHJ1Y3Qgc291bmRmb250X3BhdGNo
+X2luZm8pICsgc2l6ZW9mKHJoKSwKCSAgICAgICAmdmksIHNpemVvZih2aSkpOwoJcmMgPSBpb2N0
+bChmZCwgU05EUlZfRU1VWF9JT0NUTF9MT0FEX1BBVENILCBidWYpOwoJaWYgKHJjIDwgMCkgewoJ
+CWZwcmludGYoc3RkZXJyLCAiTE9BRF9QQVRDSCBJTkZPOiAlc1xuIiwgc3RyZXJyb3IoZXJybm8p
+KTsKCQlyZXR1cm4gLTE7Cgl9CgoJLyogQ0xPU0VfUEFUQ0ggLT4gY2xvc2VfcGF0Y2goKSAtPiBy
+ZWJ1aWxkX3ByZXNldHMoKTogem9uZXMgbG9hZGVkIHZpYQoJICogTE9BRF9JTkZPIG9ubHkgZW50
+ZXIgdGhlIHByZXNldCB0YWJsZSBhdCBjbG9zZSB0aW1lICh0aGlzIGlzIHRoZQoJICogcmVhbCBz
+Znhsb2FkIHNlcXVlbmNlKSwgc28gbm90ZV9vbidzIHNlYXJjaF96b25lcygpIGNhbiBmaW5kIHRo
+ZW0gKi8KCXBhdGNoX2hkcihidWYsIFNORFJWX1NGTlRfQ0xPU0VfUEFUQ0gsIDAsIDApOwoJcmMg
+PSBpb2N0bChmZCwgU05EUlZfRU1VWF9JT0NUTF9MT0FEX1BBVENILCBidWYpOwoJaWYgKHJjIDwg
+MCkgewoJCWZwcmludGYoc3RkZXJyLCAiTE9BRF9QQVRDSCBDTE9TRTogJXNcbiIsIHN0cmVycm9y
+KGVycm5vKSk7CgkJcmV0dXJuIC0xOwoJfQoJcmV0dXJuIDA7Cn0KCnN0YXRpYyBpbnQgcGxhbl9s
+b2FkKGludCBzZWNzLCBpbnQgcmVsb2FkKQp7CglpbnQgZmQsIG4gPSAwOwoJdW5zaWduZWQgbG9u
+ZyB1bnRpbCA9ICh1bnNpZ25lZCBsb25nKXRpbWUoTlVMTCkgKyAoc2VjcyA+IDAgPyBzZWNzIDog
+MzApOwoKCWZkID0gb3BlbigiL2Rldi9zbmQvaHdDMEQwIiwgT19SRFdSKTsKCWlmIChmZCA8IDAp
+IHsKCQlmcHJpbnRmKHN0ZGVyciwgIm9wZW4gaHdDMEQwOiAlc1xuIiwgc3RyZXJyb3IoZXJybm8p
+KTsKCQlyZXR1cm4gMTsKCX0KCWlmIChzZl9sb2FkKGZkKSA8IDApIHsKCQljbG9zZShmZCk7CgkJ
+cmV0dXJuIDE7Cgl9CglwcmludGYoIkxPQUQ6IGZvbnQgcmVhZHlcbiIpOwoJZmZsdXNoKHN0ZG91
+dCk7CglpbnQgdGYgPSBvcGVuKCIvdG1wL3N5bnRoX2xvYWRlZCIsIE9fV1JPTkxZIHwgT19DUkVB
+VCB8IE9fVFJVTkMsIDA2NDQpOwoJaWYgKHRmID49IDApCgkJY2xvc2UodGYpOwoKCXdoaWxlIChy
+ZWxvYWQgJiYgKHVuc2lnbmVkIGxvbmcpdGltZShOVUxMKSA8IHVudGlsKSB7CgkJLyogcmUtbG9h
+ZCBkYXRhK2luZm87IGtlcm5lbC1zaWRlIGhhbW1lciBlYXRzIHRoZSBmb250ICovCgkJaWYgKHNm
+X2xvYWQoZmQpIDwgMCkKCQkJYnJlYWs7CgkJbisrOwoJCXVzbGVlcCgyMDAwKTsKCX0KCXByaW50
+ZigiTE9BRDogZG9uZSAoJWQgcmVsb2FkcylcbiIsIG4pOwoJLyoga2VlcCB0aGUgZmQgb3BlbiB1
+bnRpbCB0aGUgcGxhbiBlbmRzIChleGNsdXNpdmUgaHdkZXApICovCglzbGVlcChzZWNzID4gMCA/
+IHNlY3MgOiAzMCk7CgljbG9zZShmZCk7CglyZXR1cm4gMDsKfQoKc3RhdGljIGludCBwbGFuX21y
+MDMoaW50IGl0ZXJzKQp7CglpbnQgZmQsIGk7CglzdHJ1Y3Qgc25kX2VtdXhfbWlzY19tb2RlIG1t
+OwoJdW5zaWduZWQgaW50IHZlciA9IDA7CglpbnQgYXZhaWwgPSAwOwoKCWZkID0gb3BlbigiL2Rl
+di9zbmQvaHdDMEQwIiwgT19SRFdSKTsKCWlmIChmZCA8IDApIHsKCQlmcHJpbnRmKHN0ZGVyciwg
+Im9wZW4gaHdDMEQwOiAlc1xuIiwgc3RyZXJyb3IoZXJybm8pKTsKCQlyZXR1cm4gMTsKCX0KCXBy
+aW50ZigiTVIwMzogaGFtbWVyaW5nICVkIGlvY3RsIGl0ZXJhdGlvbnNcbiIsIGl0ZXJzKTsKCWZm
+bHVzaChzdGRvdXQpOwoJZm9yIChpID0gMDsgaSA8IGl0ZXJzOyBpKyspIHsKCQlpb2N0bChmZCwg
+U05EUlZfRU1VWF9JT0NUTF9WRVJTSU9OLCAmdmVyKTsKCQlpb2N0bChmZCwgU05EUlZfRU1VWF9J
+T0NUTF9NRU1fQVZBSUwsICZhdmFpbCk7CgkJbWVtc2V0KCZtbSwgMCwgc2l6ZW9mKG1tKSk7CgkJ
+bW0ucG9ydCA9IC0xOwoJCW1tLm1vZGUgPSAwOwoJCW1tLnZhbHVlID0gMDsKCQlpb2N0bChmZCwg
+U05EUlZfRU1VWF9JT0NUTF9NSVNDX01PREUsICZtbSk7CgkJaWYgKChpICUgMTI4KSA9PSAwKSB7
+CgkJCXByaW50ZigiTVIwMzogaXRlciAlZFxuIiwgaSk7CgkJCWZmbHVzaChzdGRvdXQpOwoJCX0K
+CQl1c2xlZXAoMTAwKTsKCX0KCXByaW50ZigiTVIwMzogY2xvc2luZ1xuIik7CglmZmx1c2goc3Rk
+b3V0KTsKCWNsb3NlKGZkKTsKCXNsZWVwKDIpOwoJY2xvc2Uob3BlbigiL2Rldi9zbmQvaHdDMEQw
+IiwgT19SRFdSKSk7CS8qIGRlbGF5ZWQgdmFyaWFudDogcmVvcGVuICovCglwcmludGYoIk1SMDM6
+IGRvbmVcbiIpOwoJcmV0dXJuIDA7Cn0KCnN0YXRpYyBpbnQgcGxhbl9tcjA0KGludCBpdGVycykK
+ewoJaW50IGk7CgoJcHJpbnRmKCJNUjA0OiBoYW1tZXJpbmcgJWQgcHJvYy1yZWFkIGl0ZXJhdGlv
+bnNcbiIsIGl0ZXJzKTsKCWZmbHVzaChzdGRvdXQpOwoJZm9yIChpID0gMDsgaSA8IGl0ZXJzOyBp
+KyspIHsKCQljaGFyIGJ1Zls0MDk2XTsKCQlpbnQgZmQgPSBvcGVuKCIvcHJvYy9hc291bmQvY2Fy
+ZDAvd2F2ZXRhYmxlRDAiLCBPX1JET05MWSk7CgoJCWlmIChmZCA+PSAwKSB7CgkJCXNzaXplX3Qg
+ciA9IHJlYWQoZmQsIGJ1Ziwgc2l6ZW9mKGJ1ZikpOwoKCQkJKHZvaWQpcjsKCQkJY2xvc2UoZmQp
+OwoJCX0KCQlpZiAoKGkgJSAxMjgpID09IDApIHsKCQkJcHJpbnRmKCJNUjA0OiBpdGVyICVkXG4i
+LCBpKTsKCQkJZmZsdXNoKHN0ZG91dCk7CgkJfQoJCXVzbGVlcCg1MDApOwoJfQoJcHJpbnRmKCJN
+UjA0OiBkb25lXG4iKTsKCXJldHVybiAwOwp9CgpzdGF0aWMgaW50IHBsYW5fbXIwNGhvbGQodm9p
+ZCkKewoJY2hhciBidWZbNDA5Nl07CglpbnQgZmQ7CgoJZmQgPSBvcGVuKCIvcHJvYy9hc291bmQv
+Y2FyZDAvd2F2ZXRhYmxlRDAiLCBPX1JET05MWSk7CglpZiAoZmQgPCAwKSB7CgkJZnByaW50Zihz
+dGRlcnIsICJvcGVuIHByb2M6ICVzXG4iLCBzdHJlcnJvcihlcnJubykpOwoJCXJldHVybiAxOwoJ
+fQoJcHJpbnRmKCJNUjA0SE9MRDogZmQgb3BlbiwgcmVhZGluZyBvbmNlXG4iKTsKCWZmbHVzaChz
+dGRvdXQpOwoJcmVhZChmZCwgYnVmLCBzaXplb2YoYnVmKSk7CglwcmludGYoIk1SMDRIT0xEOiBo
+b2xkaW5nIGZkIGZvciA0cyAoZnJlZSBoYXBwZW5zIG5vdylcbiIpOwoJZmZsdXNoKHN0ZG91dCk7
+CglzbGVlcCg0KTsKCW9mZl90IGxzID0gbHNlZWsoZmQsIDAsIFNFRUtfU0VUKTsKCXByaW50Zigi
+TVIwNEhPTEQ6IGRlbGF5ZWQgcmVhZCBvbiBzdGFsZSBmZCAobHNlZWs9JWxkKVxuIiwgKGxvbmcp
+bHMpOwoJZmZsdXNoKHN0ZG91dCk7Cglzc2l6ZV90IHJyID0gcmVhZChmZCwgYnVmLCBzaXplb2Yo
+YnVmKSk7CglwcmludGYoIk1SMDRIT0xEOiBzdGFsZSByZWFkIHJjPSV6ZCBlcnJubz0lZFxuIiwg
+cnIsIHJyIDwgMCA/IGVycm5vIDogMCk7CglmZmx1c2goc3Rkb3V0KTsKCXByaW50ZigiTVIwNEhP
+TEQ6IGRvbmVcbiIpOwoJY2xvc2UoZmQpOwoJcmV0dXJuIDA7Cn0KCnN0YXRpYyBpbnQgcGxhbl9t
+cjA1KHZvaWQpCnsKCWludCBmZCwgdHJpZXM7CglzdHJ1Y3Qgc25kX2VtdXhfbWlzY19tb2RlIG1t
+OwoKCWZvciAodHJpZXMgPSAwOyB0cmllcyA8IDUwMDA7IHRyaWVzKyspIHsKCQlzdHJ1Y3Qgc3Rh
+dCBzdDsKCgkJaWYgKHN0YXQoIi9kZXYvc25kL2h3QzBEMCIsICZzdCkgPT0gMCkKCQkJYnJlYWs7
+CgkJdXNsZWVwKDEwMDApOwoJfQoJaWYgKHRyaWVzID49IDUwMDApIHsKCQlmcHJpbnRmKHN0ZGVy
+ciwgIk1SMDU6IGh3QzBEMCBuZXZlciBhcHBlYXJlZFxuIik7CgkJcmV0dXJuIDE7Cgl9CglmZCA9
+IG9wZW4oIi9kZXYvc25kL2h3QzBEMCIsIE9fUkRXUik7CglpZiAoZmQgPCAwKSB7CgkJZnByaW50
+ZihzdGRlcnIsICJNUjA1OiBvcGVuOiAlc1xuIiwgc3RyZXJyb3IoZXJybm8pKTsKCQlyZXR1cm4g
+MTsKCX0KCXByaW50ZigiTVIwNTogb3BlbmVkIGluc2lkZSBwcm9iZSB3aW5kb3csIGlzc3Vpbmcg
+TUlTQ19NT0RFXG4iKTsKCWZmbHVzaChzdGRvdXQpOwoJbWVtc2V0KCZtbSwgMCwgc2l6ZW9mKG1t
+KSk7CgltbS5wb3J0ID0gLTE7CgltbS5tb2RlID0gMDsKCW1tLnZhbHVlID0gMDsKCWlvY3RsKGZk
+LCBTTkRSVl9FTVVYX0lPQ1RMX01JU0NfTU9ERSwgJm1tKTsKCXByaW50ZigiTVIwNTogaW9jdGwg
+cmV0dXJuZWQgcmM9JWQgKCVzKVxuIiwgZmQsIHN0cmVycm9yKGVycm5vKSk7CglmZmx1c2goc3Rk
+b3V0KTsKCWNsb3NlKGZkKTsKCXJldHVybiAwOwp9CgppbnQgbWFpbihpbnQgYXJnYywgY2hhciAq
+KmFyZ3YpCnsKCWlmIChhcmdjIDwgMikgewoJCWZwcmludGYoc3RkZXJyLCAidXNhZ2U6IHN5bnRo
+X3Rlc3QgPHBsYW4+IFthcmddXG4iKTsKCQlyZXR1cm4gMjsKCX0KCWlmICghc3RyY21wKGFyZ3Zb
+MV0sICJsb2FkIikpCgkJcmV0dXJuIHBsYW5fbG9hZChhcmdjID4gMiA/IGF0b2koYXJndlsyXSkg
+OiAzMCwgMCk7CglpZiAoIXN0cmNtcChhcmd2WzFdLCAicmVsb2FkIikpCgkJcmV0dXJuIHBsYW5f
+bG9hZChhcmdjID4gMiA/IGF0b2koYXJndlsyXSkgOiAzMCwgMSk7CglpZiAoIXN0cmNtcChhcmd2
+WzFdLCAibXIwMyIpKQoJCXJldHVybiBwbGFuX21yMDMoYXJnYyA+IDIgPyBhdG9pKGFyZ3ZbMl0p
+IDogMzAwMCk7CglpZiAoIXN0cmNtcChhcmd2WzFdLCAibXIwNCIpKQoJCXJldHVybiBwbGFuX21y
+MDQoYXJnYyA+IDIgPyBhdG9pKGFyZ3ZbMl0pIDogMjAwMCk7CglpZiAoIXN0cmNtcChhcmd2WzFd
+LCAibXIwNGhvbGQiKSkKCQlyZXR1cm4gcGxhbl9tcjA0aG9sZCgpOwoJaWYgKCFzdHJjbXAoYXJn
+dlsxXSwgIm1yMDUiKSkKCQlyZXR1cm4gcGxhbl9tcjA1KCk7CglmcHJpbnRmKHN0ZGVyciwgInVu
+a25vd24gcGxhbiAlc1xuIiwgYXJndlsxXSk7CglyZXR1cm4gMjsKfQo=
+------=_Part_57940_478531331.1796095343010--
 
-Laurent Pinchart
