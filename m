@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126803;
-	b=WtfF5m7NAJLIxUnwKNJeWyaBaj/VMQ4MJQlLdGltY4yYHPe7XCf5Rh1aCb/FsT2A7Lgd
-	 DVwOwYtag+F6nSqdKcEaIjVc6EMk966N1/C6os6ytoKkZ5BghpCRXBC/hLcbH+S2ExaMp
-	 367cuikTTeBR8Yf4GMPAmIfSD4QipTOgWLKc8hPv7KbD3c+mhF1j9fvy9NhAyXnHVqzBj
-	 Q/giBZMCyCzgIGwy/+JpmiMdObl1rVYGVgv2KrwAYf22TZLQWpKmfSUHIFIt/Htz3w8DC
-	 LETGc3YVZmWbAjVc08s5MI5SxYzyx88NcyVc2XasMEzsy89RUjQS+MEqvbRv3R8LUhA==
+	t=1796126798;
+	b=BbfOU/dY4nCz8RKKQpU7oZ3EUocF0+Q+pqgNrrbpj1qwzc3ZVLVDcTsi3Mbk/JQnXB6B
+	 /GgSYrCtZKO5sbgGlyMl3w2Yyj1+os1vYongUSEm0SN7hrYzpYZe/NFJMUwJQ01/qNBAl
+	 UxguAkcuSV7o9B/Q4iiefT6CiKo2HWsMjNZZwJ0xX3mbU0ep/AxOW7+OOrQBxkKno6nPA
+	 xfHas4PyMP8m0Xo4BpdvmP40bd+o53T2fThYZD1ZM7NtXFm7Y13GOuP8NMD92u/f5SOwb
+	 IjEDgizW7gFpryHkDRFakGx5qp1DOuG1TbyXXcmwD6pXzXWvfhm0YbyOqyUJI2LvNlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126803;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uQO/fFUa3xMzGO3QFwFWkuqknmSyoeHZTLDJFl5nrCk=;
-	b=vqZwvGJQk0AkmFFa4El4CxBtMuS9BQFQ6+1YQ0IGfXAt6Cfzh9BvUuaAiFp8L2LuArwj
-	 6jRsx2ifPgOXBXMrLzi5iiqOi//I6O+WqQQNdeSN4t2uHYIvXOHSDAOo7cp1KeVfaoYy+
-	 rPquJYaf1hWLYh6Fyna5+pJy/OLIRuxOQjpxcfbG+vOW0EoF0vdBwP0+b3uqYuQQXIgpe
-	 zQuUW/4C4iW5ANUzXq97lOxwyU2QE9XrsVdVVAFCPw6S2j+/VTq2xuo0wX9bCWoYbcKjR
-	 0dz/B2WhQjGFiyyGstJZMjq33jGzI6ab2lbunjwK4535US1IGYmiOxGLgmpWq5Upj0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=AVzLHUegydITUwi19dXNws6WL3c+ifrgGjMdNkxhZ40=;
+	b=gpKbo6OAUWHSLB5pzaHNaj84feVNWkuEUiAYSXi7dygIRTWCzYnXHkWvmkWdiKEaOngQ
+	 c4/Pv0jaBHetY5CYw+VUQ7Kt/VKAXaE9Gq8FuaysnkijN7OFDdoB6wdS27opmykI5Lo29
+	 PZUYClI/l1TH1AF+1JT4t4Pib24BCQLLczxirGpuYlCXWeA8KIGLL0eXTxJmFd2KmCN6f
+	 aUH4Atc/if9DyvfTZPqSgKM73mjTpnLdoWjOwndGu4yfCNQjzmQkGB0rpVfgWBqlyrclI
+	 VfsT6ZQbPGI7a5yLAvVJB/g41+6pWMJEp32MNKrrl6y6G4SZevP7HIRs1fRLBM1cSMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NzHVEdlo;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59B9A606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B9A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DSJa8H/D";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B4B606A332
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:06:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89B4B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NzHVEdlo
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C7B9C1570;
-	Tue,  1 Dec 2026 04:06:39 -0800 (PST)
-Received: from [10.2.197.99] (ewhatever.cambridge.arm.com [10.2.197.99])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF4813F86F;
-	Tue,  1 Dec 2026 04:06:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796126802; bh=yYTuYVMhjMcbtBBiXvgff8/l7GWkqDsyJCGBpRdBRiU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NzHVEdlo1zG8q1RVWHdD/AGK1a3e0NOeN++bPMFxvBpCkIUXS9IK9ALfco4gpjsN9
-	 zs42uhohH9lDKSAkixPuU2bs1K5zwj4NRFlE9MBscnOV+cgyliaN4siL5/dSgoWT/J
-	 iw9lVCUeJxrXscs3TmrNZBeLKF7ez3n6cl1ScWHw=
-Message-ID: <b8465bb2-558d-4490-9a54-392867e08745@arm.com>
-Date: Tue, 1 Dec 2026 12:06:39 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSJa8H/D
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b467581b98so108917155e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:06:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796126797; x=1796731597; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AVzLHUegydITUwi19dXNws6WL3c+ifrgGjMdNkxhZ40=;
+        b=DSJa8H/DOriwhW+JbWaeCpSil8wnb5vuoDkSkoN0ULOBiOcn8z76wPfO568tzp607t
+         Fis0ck2uV6FkVeofvTNbJ7Om0S7a2i7HlA6DR1Iduq2crNiRAQ0TqMJPPXDH5LLRzEhm
+         F3RGHkGGBz48QeGPuBFxKy2jaliYWHpOByf2lAhjDx0doG2O1Nq/ZrLqbUMZNKsudMvj
+         zTZphxbaq575eRgzLsIQFAiwXr4yi69O8J54w+gYZAVisfXuSa3vgvpmToLoZaMF3lY3
+         piWjaLNIDG1eIZKcujzK/825e9kEsL5tfxnYIT425xFZ20+glASS8vWZj4YSTY1+AmrC
+         xCFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796126797; x=1796731597;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AVzLHUegydITUwi19dXNws6WL3c+ifrgGjMdNkxhZ40=;
+        b=HvJKdWR7Np3ykj+pDyhbYyY1H9fb5yQTsRgOUgFQeqQU925xoEjrZ7rBn6FANyy3cO
+         ydyHd12sQLXbaIiSBPyfUFGtdz7PIp4K1xQ7HSZemtT0pG9ZodNrOcZ1HqX/5XddJQcr
+         J2bjTqwDxSHulzJqH2UDcZLPSgEeh4fCE0M0MlqrX0Flyjqup3l6xacZb9tNQX3vwazt
+         c2k/8yWSnT5ma7A6nI252wLKtoH2pkPetzTGzksIVc/vLyegSE8qHlTnyjuDxqrbATIS
+         TcLpqJjynm7jmcMttSOPnVpB4cF4yH798KLxHjmuJF9OI9sAWWfPGjSQKMHIrhTFbw+r
+         vuFw==
+X-Forwarded-Encrypted: i=1; AL+hErHHj86sP3tlJR17JqNTng6Ziq1Vof/jjSkTF2XGNJtghc31ruxYpbZHbgxCNRixSded3a3EGNp6AmO5iXs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+u0v4TBpyuq4j0X2SI+wMUcpxGFrTSFNkBCgRqZcQIiO73JAID
+	JPTDh3XHvpFcqaYEqswTFID5TX4BajDKlgOFArNo2TNnww/Jp9/Ew7kn
+X-Gm-Gg: AZFdTZdp9i21BZvDqDwv7u9CVg6QqmR+yNyPwUaCtpsGwNLouK4yKZk6UUCLvSznD6r
+	rpBlMMak4smq5vGNIEjbCFngzRmyPZksv57/1V8LOIp07mnl8MPVXPAPsFatStE/TP29g2MJaPQ
+	5Lz36vnTbGEzMZfan8VkSoY8ybpZYvU/jXiQ//Nspf0BR0bWUQ9DRiDEwumOkLGf13oaWvXwgtX
+	tU3yV5nh0l6A8jF3j8a7U1TzlFTa9X3z2kD9lxEUvpPLX1RcQT/IKFERKsYldZtTrKezLoEl//Z
+	Aoh5ZJooCb/6FiLoZlSPKdNQt5g7Qa2/fMwEdFYSNWBxls8hpwxl7gmwPkLyIeLH7A/5lwGNDhk
+	7cwmpyePZTT88JA7pcckGYQiLC4BV7ZnAZwRISTWzSswqcKxsmeBfj8+Y5O8h1kHVsjUUZF+SKY
+	bJ1xmVepH5+Oc5W/D0AWC8KD/HuNxqCZ+QaPVNnIoGw2yOlTHiuAHwfI0duQJKva4Tac/ZEgf7H
+	OepQoHBCR75Iaw9TAAkz2pNOTPFH4+hPvqjs7Rk1TZ615c+86vjShp5pSNJFbuEncQGNNL1qqmY
+	XxOba5vU/vSOwTOlBdV6IfF0OsjOVa0NnIzHP2tuHPjjg2BHbDmrdK/eWripW3n3vC8WyfK5LP8
+	Ro5/u9gGpiYC+HTQ1gk5jKTBkVcZbuqhHa53gGxN+ROrE+8LGVfpditT7gB6cW7MqdIYOC1o=
+X-Received: by 2002:a05:600d:1b:b0:4bb:ac7a:23f7 with SMTP id 5b1f17b1804b1-4bbac7a25f1mr282463075e9.26.1796126796629;
+        Tue, 01 Dec 2026 04:06:36 -0800 (PST)
+Received: from fedora-portable.home (2a01cb0082e4ed0003fef01df0cf8b0e.ipv6.abo.wanadoo.fr. [2a01:cb00:82e4:ed00:3fe:f01d:f0cf:8b0e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884c3063sm959077875e9.15.2026.12.01.04.06.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:06:36 -0800 (PST)
+From: Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
+X-Google-Original-From: Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
+Subject: Re: [PATCH v9] x86/amd_node: Continue initialization even if SMN reservation fails
+Date: Tue,  1 Dec 2026 13:06:34 +0100
+Message-ID: <20261201120634.5191-1-ilan.bonneauzamon@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130185948.GEaw3HpPbI3DhI6BRx@fat_crate.local>
+References: <20261130185948.GEaw3HpPbI3DhI6BRx@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,156 +106,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 18/23] coresight: trbe: Keep the perf handle in per-CPU
- data
-To: Leo Yan <leo.yan@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Tamas Petz <tamas.petz@arm.com>, Tamas Zsoldos <tamas.zsoldos@arm.com>,
- Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- coresight@lists.linaro.org
-References: <20261016-trbe_enable_disable_irq_handle_refactor-v2-0-3f57cf3199b1@arm.com>
- <20261016-trbe_enable_disable_irq_handle_refactor-v2-18-3f57cf3199b1@arm.com>
-Content-Language: en-US
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261016-trbe_enable_disable_irq_handle_refactor-v2-18-3f57cf3199b1@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/10/2026 17:55, Leo Yan wrote:
-> Arm SPE owns a per-CPU perf output handle for the PMU lifetime. TRBE
-> instead receives a handle from CoreSight when enabling its sink.
-> 
-> Store that session handle in trbe_cpudata instead of a separate per-CPU
-> pointer array, and pass the CPU data as the per-CPU IRQ context. Use this
-> context directly for overflow and spurious interrupt handling so local
-> hardware control does not depend on the current AUX buffer configuration.
-> 
-> Allocate the CPU data before registering the IRQ and free it after
-> releasing the IRQ, keeping the IRQ context valid throughout registration.
-> 
-> Signed-off-by: Leo Yan <leo.yan@arm.com>
-> ---
->   drivers/hwtracing/coresight/coresight-trbe.c | 44 ++++++++++++----------------
->   1 file changed, 19 insertions(+), 25 deletions(-)
-> 
-> diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-> index 9a469c8009ce8a8a8b804c2b63a68e741f1dceaa..2328aab0a084a0ac123e950f846f404d120ec2c0 100644
-> --- a/drivers/hwtracing/coresight/coresight-trbe.c
-> +++ b/drivers/hwtracing/coresight/coresight-trbe.c
-> @@ -139,6 +139,7 @@ struct trbe_save_state {
->    * @cpu			- CPU this TRBE belongs to.
->    * @mode		- Mode of current operation. (perf/disabled)
->    * @buf			- Buffer configuration retained for the enabled session.
-> + * @handle		- Perf output handle from successful enable until disable.
->    * @drvdata		- TRBE specific drvdata
->    * @errata		- Bit map for the errata on this TRBE.
->    */
-> @@ -149,6 +150,7 @@ struct trbe_cpudata {
->   	int cpu;
->   	enum cs_mode mode;
->   	struct trbe_buf *buf;
-> +	struct perf_output_handle *handle;
->   	struct trbe_drvdata *drvdata;
->   	struct trbe_save_state save_state;
->   	DECLARE_BITMAP(errata, TRBE_ERRATA_MAX);
-> @@ -156,7 +158,6 @@ struct trbe_cpudata {
->   
->   struct trbe_drvdata {
->   	struct trbe_cpudata __percpu *cpudata;
-> -	struct perf_output_handle * __percpu *handle;
->   	struct hlist_node hotplug_node;
->   	int irq;
->   	cpumask_t supported_cpus;
-> @@ -1091,7 +1092,7 @@ static int arm_trbe_enable(struct coresight_device *csdev, enum cs_mode mode,
->   		return ret;
->   	}
->   
-> -	*this_cpu_ptr(drvdata->handle) = handle;
-> +	cpudata->handle = handle;
->   	cpudata->buf = buf;
->   	cpudata->mode = mode;
->   	return 0;
-> @@ -1112,16 +1113,15 @@ static int arm_trbe_disable(struct coresight_device *csdev)
->   	trbe_drain_and_disable_local(cpudata);
->   	clr_trbe_status();
->   
-> -	*this_cpu_ptr(drvdata->handle) = NULL;
->   	buf->cpudata = NULL;
-> +	cpudata->handle = NULL;
->   	cpudata->buf = NULL;
->   	cpudata->mode = CS_MODE_DISABLED;
->   	return 0;
->   }
->   
-> -static void trbe_handle_spurious(struct perf_output_handle *handle)
-> +static void trbe_handle_spurious(struct trbe_cpudata *cpudata)
->   {
-> -	struct trbe_buf *buf = etm_perf_sink_config(handle);
->   	u64 trblimitr = read_sysreg_s(SYS_TRBLIMITR_EL1);
->   
->   	/*
-> @@ -1129,11 +1129,12 @@ static void trbe_handle_spurious(struct perf_output_handle *handle)
->   	 * back without modifying the buffer parameters to
->   	 * retain the trace collected so far.
->   	 */
-> -	set_trbe_enabled(buf->cpudata, trblimitr);
-> +	set_trbe_enabled(cpudata, trblimitr);
->   }
->   
-> -static int trbe_handle_overflow(struct perf_output_handle *handle)
-> +static int trbe_handle_overflow(struct trbe_cpudata *cpudata)
->   {
+Hi Boris,
 
-Why are we changing this ? We have access to handle in the caller, and
-we can simply pass it down ?
+I haven't hit this issue on a specific machine; I noticed while reading
+amd_smn_init() that a single root failing pci_request_region() wasn't
+handled gracefully and would abort initialization for all remaining
+roots. I wanted to propose a patch to handle that edge case properly
+before it ever becomes an issue in practice.
 
-> +	struct perf_output_handle *handle = cpudata->handle;
->   	struct perf_event *event = handle->event;
->   	struct trbe_buf *buf = etm_perf_sink_config(handle);
->   	unsigned long size;
-> @@ -1203,9 +1204,8 @@ static u64 cpu_prohibit_trace(void)
->   
->   static irqreturn_t arm_trbe_irq_handler(int irq, void *dev)
->   {
-> -	struct perf_output_handle **handle_ptr = dev;
-> -	struct perf_output_handle *handle = *handle_ptr;
-> -	struct trbe_buf *buf;
-> +	struct trbe_cpudata *cpudata = dev;
-> +	struct perf_output_handle *handle = cpudata->handle;
->   	enum trbe_fault_action act;
->   	u64 status;
->   	bool truncated = false;
-> @@ -1232,18 +1232,17 @@ static irqreturn_t arm_trbe_irq_handler(int irq, void *dev)
->   	 * Ensure the trace is visible to the CPUs and
->   	 * any external aborts have been resolved.
->   	 */
-> -	buf = etm_perf_sink_config(handle);
-> -	trbe_drain_and_disable_local(buf->cpudata);
-> +	trbe_drain_and_disable_local(cpudata);
->   	clr_trbe_irq();
->   	isb();
->   
->   	act = trbe_get_fault_act(handle, status);
->   	switch (act) {
->   	case TRBE_FAULT_ACT_WRAP:
-> -		truncated = !!trbe_handle_overflow(handle);
-> +		truncated = !!trbe_handle_overflow(cpudata);
+If you feel this isn't worth changing without a real-world failure
+report, I completely understand dropping the patch.
 
-Why are we changing this ?
-
->   		break;
->   	case TRBE_FAULT_ACT_SPURIOUS:
-> -		trbe_handle_spurious(handle);
-> +		trbe_handle_spurious(cpudata);
-
-Same as above ?
-
-Rest looks fine by me
-
-Suzuki
-
-
+Thanks,
+Ilan
