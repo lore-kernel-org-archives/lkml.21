@@ -1,68 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095727;
-	b=UHZLDNQr62FhCZLdZZkkOssssMZnn83vmAdrYJTE2UoHWFV6kQbmDN54HpUfHeFEtkbd
-	 U304Q3qUOBwn/muiC7wlDV9yt4wjOnfvdk1QRUBsQ+SUGatV1VKmS3U4Nc7XL3q0C1eIL
-	 qtgkfFERj1eX0xs5g703Til89LsbaEwn2A472rWWgLuXx2y1nNCXIh4BrwFkVYAtx3/Me
-	 oAkGSiV08WsoyNk9p19wGewGtHQFWpJrF1gTTKX6wIkbtqlDQa6Iy9g41ibOLgZuu06pC
-	 aXDlkyPMF7pMfLpSR03JycEQUxzkrhouMog5tZw+tJO7WR9Jxew3cBtnn12Q2XtSz1w==
+	t=1796095735;
+	b=fDmmdYUzQhW7bFSW911GMhUcbu/jULKuBkZUmPmj7mFaPCnxAkAsbUNLxjI+YVvqVLRL
+	 BDBjUXKOCFM+p10KJvVlHUEPvSBq3oNu2vCmDK9GJxDobYz0axKkXUCduHUUdWSxySD9f
+	 IyBQ9BN78adFzgs+bp0OVaI0podrKkbiUaJOBl43sfRx6hzZD7kdRdhcpMbB93FDyRBMQ
+	 T63470/X9p4jvJVaezKXZP4iXimIcBz/oktQopJloYPHKal5WxL2d40QOQG45SunWnZQR
+	 lnpAdM3CHbY8nxk/4YwIgCntuKtPLlt5mFojKN4Zgi0rFgJzxcIPd05kUxaLoHdWuBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095727;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PaopyQkxuUoFl6TnryeSk+W6ejy5d3+xn0R4RJo8HmY=;
-	b=N5x6SnNyDvMenw6sMrHcILU06jf9gJOUIvjhgtfx5J1xPH1cAi+durN0BehlxTKJ9k4Z
-	 nITnE59LXKtjPHH2bgdP9v0Gwtpq+KCd202EUgBWqyrFdom9Gop0zD2tUnZWTMkhop+nC
-	 os89Ixqxvzyv5iLC7ncGnIIJdhNXBaZZsU866JKWf1oHazXJrw57xEIX75UzZ2PjS3fLr
-	 QNS3shFCPOVxyno4lqw0zzdwjjazRh+AgTYSqCS6B1MC8GMSvjviHkmXQToZFfPTEpNx9
-	 d/tBYTdWvpM5Psxz64H3V/RHH6/xCW3MOGrWm6pWgfTkR9CYosrGMEAetbl56GDBztA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095735;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=an+Frl6pP/Lg1iA9xWNxRRWTYKTGzY9stBHVCMJ4vso=;
+	b=P9KdpRScaq/cYx7RKvvjiy06jbI8+V122kVfPUa/+Ejio5jq4v4cZBPF/E9E+qPmqQPz
+	 ajoQ38c555wX/WpmpaP2WZyK+5UlNtJpxBTIJkkgKtxd8i8d2d5mS9FuG0fecttkdZxfL
+	 evftwprrApWSBHRAXDo0a+1hOWeC96wCUGPatSwk+7+MoSh1oFlgECWmlCa0f1p1yhiH3
+	 smajGXMl4DP6V677DReV6d3qwNkE9ZbvFMYSANtYxQ9a29IM8ut1JKNhZ581qoKO5ezpI
+	 LmaeLwpNiB+YToQJuUIWa4JD3WLX5qkIyGZxso8QYJeJD4EAcdd975WbZggpAzeK1DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMRMRk3h;
-	arc=none smtp.remote-ip=91.218.175.170
-Received: from mta0.migadu.com (out-170.mta0.migadu.com [91.218.175.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="e/U+VeGu";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bMrcatcD;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BD9606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00BD9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A3A606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A3A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CMRMRk3h
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dtE5pHq5F/H/iqq6BTuhbw17VXXzPOEG8e07B3p/HiA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796095721; v=1; x=1796700521;
- b=CMRMRk3h/rILLuAI0Ymxi2iujq9GDWJLCD0GtXdZWEMLIOW8nic6nk0iZsmfLn61YDQffpQN
- J2NNWOQol5L8zRn/zyC98TQfuWh4MVmLCntUs49kiiosjIMl9+mOkCqYeW0krdXL141+2hlVfU9
- VR3CmZZmS3EizO+BZuLbESF0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3e9851b7bdeedc93;
-	Tue, 01 Dec 2026 03:28:41 +0000
-X-Mizu-Trace-ID: 3e9851b7bdeedc93
-X-Migadu-Flow: FLOW_OUT
-From: Huiwen He <huiwen.he@linux.dev>
-To: linkinjeon@kernel.org
-Cc: linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	tj@kernel.org,
-	jiangshanlai@gmail.com,
-	stefan.chulski@broadcom.com
-Subject: [PATCH 4/4] ksmbd: add request workqueue mode startup option
-Date: Tue,  1 Dec 2026 11:27:48 +0800
-Message-ID: <20261201032749.2224354-5-huiwen.he@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201032749.2224354-1-huiwen.he@linux.dev>
-References: <20261201032749.2224354-1-huiwen.he@linux.dev>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e/U+VeGu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bMrcatcD
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L9T7024667
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 03:28:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	an+Frl6pP/Lg1iA9xWNxRRWTYKTGzY9stBHVCMJ4vso=; b=e/U+VeGupbB8zFC+
+	2wg/ijtosuTxoCbIgRyw9ZIbJ0d5hThdE5BAIv2Coo5lJom8vsY6/DZrDEIJPgMu
+	Zo9EfE57avQ+b+W3B/TCXYA3cbTGdwmV1ghFuHkuZcVY9FQhUgoyhIi7+XBR1JO3
+	OM6FPVGBoAHZ1XRGIOQM3yb6CNgVsU7jJ+3bKUSFULLKZqTM67KxDa46gcaOd/JR
+	lJ4tdJubnZmgJnq0r+KGN/ylmjAG3qTWNqUYE8A430wDJNqwzSDgtqngy7mahNFj
+	kzJAlouzKDssME6UgjHifNnAGmeI7kXZmgHs33jmb+eOqrqYGcFRfPawI/vgAiCW
+	Ft9CVA==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ffgsedd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:28:54 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5383c05fb2fso138131341cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:28:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796095733; x=1796700533; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=an+Frl6pP/Lg1iA9xWNxRRWTYKTGzY9stBHVCMJ4vso=;
+        b=bMrcatcD8lejCMPDPKsoNTQiqR/LIv3I1wdYtjySK7TlzxdWkn6MNd4W9gzyRauL1X
+         7Eql0Z1mwCyXjSQ/YW3c9Bf8pnOWvq9dqdibreD6UAh6Ks2aESwd9Og32TOTS3N1eqvG
+         CgkdmPB8WZ6bIr8dY9sch9avjfBFCy663Df0JDJ5KmDyJH8VFay205pW5K51ZtfVKy9T
+         X/L0oQE/7S1eNOXcyuzN2+JGrGa30guCEIgmlJ/3gfaJ3ovI3/vCcWwNYOTcvuahkpo0
+         9+pENXdELEc3sWy7nNLbVGCxWXqGUxD2o7bzv9+dztWCqBE6KBjPqTK8tyRGJ792NYyP
+         B8lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796095733; x=1796700533;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=an+Frl6pP/Lg1iA9xWNxRRWTYKTGzY9stBHVCMJ4vso=;
+        b=S2agUtJ0Lkr+DjNeWFlIFuEf6YDEPoxvSt5jCSB/EYdYqxMSWcPp1lCdOvC3OmM74h
+         Fk2RzuODMBziQEC9j7QPSmdovzf44PjoCSlyCSoz2olrKh2zcy9fuBioHtKNPlefMulj
+         fzCVtwo6x83iV+Gq1hu+rndnILT6IFArmlfLvJp0imk5fsSPKpS1r0jm+bwk4+tAeH4c
+         LbDG7cPv75z/E+zNN2NJIdHzdq52hqfGEOQEpG7wmovVdUfiarZoAd4dhQi9LLYb6wuo
+         DmNaF58EVOUvwgq3qh1L1WcZj4FvEFjmI1uslP/YK2s9/J14ExW/rikw3fqLfQ4PoEpH
+         nYmQ==
+X-Forwarded-Encrypted: i=1; AL+hErEavGSER65EP9OLByZa8uvNQ2W8ON73oRB6A+QNMGpZ3EDe7hukDstAoUoLeS3xwmmWA6Ojk7vojUMjHHo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9eHbMRdnYK3hhNy2eFk/uY23m0D6vPFZWHvSil6POmXZmsMQdg
+	U5vnpMB6T4oVd942HXFX3BLCDPC1eb1AnjE17ImKNm12Tf36ahpBrrsd6X7e+gs9pxFNMJiLn/W
+	ikoKJ1ehjn5IIYbFdHLV0x1HFmu2gk4smiS1QOMesoY4zfT4odfXQWa8iG657A+aRWJQ=
+X-Gm-Gg: AZFdTZe+5B6UWPxGzPXgIhPzsbvrt62Asb/QbMXLP6FCgXl2jW9fzgo5MEkOYN7AuST
+	RJexzMEgJ9q4apWekpj1xe1d6qe0+4Ib7JC82VkYfqZOVr8Uc7LNQwzd+t5DJWnFJEaGpuUOdPw
+	tDvihDqENPfnsweVy3pT1mHIrL/cKZHlD672lFMvtagteek6NQNTIrevrQMbMLHDe+4BitB1rAc
+	r94uq2L247XlD5yaxv33V/+FJj815jXLFKjXJMYMeMnzpjitf3p2lzQygmjig1b5sJ3e6RiCl86
+	GlsYfhZUsPmqHwL2xY5xleh2hnux+NRDiD93ljBXSz2+Cdk7ZzhuRytRknJCxJpcfjTf/xlrY7+
+	BppUWsbs5V2hLC16HSjmi8RyJRtUIw0QTmWlgliWao7KPFzv8LYADuxtn0QaJPSysbAhwWvHDPa
+	9BeiEmTRHT+1k2rzEesiHVz/wdSmEN5o0WZUyXc44Q
+X-Received: by 2002:a05:620a:1b85:b0:93b:fde4:4923 with SMTP id af79cd13be357-949bab54ac2mr6495045485a.63.1796095733453;
+        Mon, 30 Nov 2026 19:28:53 -0800 (PST)
+X-Received: by 2002:a05:620a:1b85:b0:93b:fde4:4923 with SMTP id af79cd13be357-949bab54ac2mr6495041285a.63.1796095732862;
+        Mon, 30 Nov 2026 19:28:52 -0800 (PST)
+Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb418241sm2679643285a.38.2026.11.30.19.28.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 19:28:52 -0800 (PST)
+From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 11:26:09 +0800
+Subject: [PATCH v3 3/3] arm64: dts: qcom: hamoa-iot-evk-camera-imx577: Add
+ DT overlay
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,279 +117,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-hamoa_evk-v3-3-d3dba76b3267@oss.qualcomm.com>
+References: <20261201-hamoa_evk-v3-0-d3dba76b3267@oss.qualcomm.com>
+In-Reply-To: <20261201-hamoa_evk-v3-0-d3dba76b3267@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Bryan O'Donoghue <bod@kernel.org>,
+        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796095663; l=3219;
+ i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
+ bh=QhxnCSre+M4pgJFwe0PFkFBnQTbIMCgwU9A+YNUXsr4=;
+ b=6zqJVCXdeZ41xkX5TcaHsR5dq8o4xwxEFmp0Yr2mxcFitbT9bagFBXnSCrGNGK/PL5W/rueAn
+ Mcf93dtyUvlBDL/ehbXaQogAM9+3YYGRNTUiGRBNacwNBhVtBe44Gs1
+X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
+ pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAxMyBTYWx0ZWRfX2sx8pOGNyXL6
+ OFOVKlQTMi0RqfK21fRbVAE5iciUpRKjFKijaRlbIEb4e0IHjc1DAzNsc/xPgX/4+H5UpOdUoKS
+ dZdf+yM91viUrhrQH8zXq9xWZObIX/993RKAMI20HWb0S3cr5DTAp8CQ8mKCi+sSvTk9VmV4sMU
+ f/3xV2589hFHcc+vC15NYAim9uNmByc49Wrp5uq7aSI7lODB6dee/CGNt/7qW7Fa0+gdRg2JPcV
+ qTYDOEFfM6AEVqpRjnf2h7jVO1GrSUWK3uQ7l0PtypIL9u8jp9jjDqhPX8lg2cDoYyvKQ2LIrm6
+ SvPR9rr1mDO7lIS5mXp/+bnpurRaJkIqTMy719/71vtn5IzHdM2aKG8+NWuigxMkwVj6KMbw4yY
+ h52W0hOzC/cq5/KWzKurEt3dhmGqTb31h6qp+fOke7PG3Zb9tRtUovqeQTxnjxutqDt0hlWGTT7
+ eXBsvCI3UKkvjO3CGbg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAxMyBTYWx0ZWRfX6Kf8agbfi67u
+ p2ZQJUOzjblPEIPSXYPrnloPv43Zip1gYKJUZokFZVXr/l4e7nWGMJT6EU4KL9a9rkPxNsuarpJ
+ GzS8BNeiym4YpdC6jMHDymUjYO3hVIk=
+X-Proofpoint-GUID: _HzEkbtkDaz49ToZG7RVnp1CXtfF4KKN
+X-Authority-Analysis: v=2.4 cv=dvpOmFg4 c=1 sm=1 tr=0 ts=6b0e3ef6 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=mAyPl-DPwURhq-uS1GcA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: _HzEkbtkDaz49ToZG7RVnp1CXtfF4KKN
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 bulkscore=0 clxscore=1015 suspectscore=0
+ adultscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010013
 
-From: Huiwen He <hehuiwen@kylinos.cn>
+Enable IMX577 via CCI0 on Hamoa IoT EVK.
 
-ksmbd currently dispatches incoming SMB requests to a per-CPU
-workqueue, queueing each request on the CPU running the connection's
-receive thread. This favors cache locality, but pipelined requests can
-leave the receiver and workers competing for the same CPU.
+The Hamoa IoT EVK board does not include a camera sensor by default.
+Add a DT overlay for the optional Arducam 12.3MP IMX577 Mini Camera
+Module, connected to CSIPHY1 over a 4-lane MIPI CSI-2 D-PHY link,
+clocked from MCLK1 and powered from the CAM1 3.3V supply.
 
-An unbound workqueue allows a worker to process one request on another
-CPU while the receive thread handles the next. This overlap can reduce
-queueing and improve throughput, but cross-CPU costs may also outweigh
-the gain. For example, small replies contend more on srv_mutex, and
-spreading work can place workers on lower-frequency CPUs.
-
-Since neither mode fits every workload, let ksmbd.mountd select the
-request workqueue at server startup. The ksmbd.conf option
-"server request workqueue" accepts "percpu" or "unbound". Leaving it
-unset preserves the existing per-CPU behavior.
-Use the last reserved byte of the startup request for the mode.
-ksmbd.mountd already uses the first byte to advertise quota support.
-
-For unbound dispatch, set the affinity scope to CPU before exposing
-the queue in sysfs. This favors the CPU that queued the request while
-allowing workers to run on other CPUs.
-
-Single-channel fio throughput in MiB/s on tmpfs (schedutil, 128 CPUs,
-16 jobs, iodepth 32, mixed 50/50). Both unbound scopes are non-strict
-(shard = cache_shard); delta compares unbound (cpu) with per-CPU.
-
-  Size     I/O     per-CPU     unbound     unbound       delta
-                               (shard)      (cpu)
-  ------------------------------------------------------------
-  4 KiB    READ        294         182         243      -17.3%
-  4 KiB    WRITE       251         178         177      -29.5%
-  4 KiB    MIXED       263         146         199      -24.3%
-
-  64 KiB   READ       2583        1791        2171      -15.9%
-  64 KiB   WRITE      1640        1882        2013      +22.8%
-  64 KiB   MIXED      2194        1503        1834      -16.4%
-
-  256 KiB  READ       3119        3012        3127       +0.2%
-  256 KiB  WRITE      2183        3155        3233      +48.1%
-  256 KiB  MIXED      2906        3213        3239      +11.4%
-
-  1 MiB    READ       3398        3259        3413       +0.5%
-  1 MiB    WRITE      2047        3032        3091      +51.0%
-  1 MiB    MIXED      2859        3367        3416      +19.5%
-
-Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
+Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 ---
- fs/smb/server/ksmbd_netlink.h |  8 ++++-
- fs/smb/server/ksmbd_work.c    | 64 +++++++++++++++++++++++++++++++++--
- fs/smb/server/ksmbd_work.h    |  3 +-
- fs/smb/server/server.c        |  9 ++++-
- fs/smb/server/server.h        |  1 +
- fs/smb/server/transport_ipc.c |  5 +++
- 6 files changed, 85 insertions(+), 5 deletions(-)
+ arch/arm64/boot/dts/qcom/Makefile                  |  3 +
+ .../boot/dts/qcom/hamoa-iot-evk-camera-imx577.dtso | 76 ++++++++++++++++++++++
+ 2 files changed, 79 insertions(+)
 
-diff --git a/fs/smb/server/ksmbd_netlink.h b/fs/smb/server/ksmbd_netlink.h
-index ad050988659e..d47ac9237bdc 100644
---- a/fs/smb/server/ksmbd_netlink.h
-+++ b/fs/smb/server/ksmbd_netlink.h
-@@ -80,6 +80,11 @@ struct ksmbd_heartbeat {
- #define KSMBD_GLOBAL_FLAG_SMB2_ENCRYPTION_OFF	BIT(3)
- #define KSMBD_GLOBAL_FLAG_DURABLE_HANDLE	BIT(4)
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 19310879349d0d9292bd48e5da54d9938ec92deb..42de869a7ae2434398c71fe65a54cac84b5c7bc4 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -33,6 +33,9 @@ hamoa-advantech-som-db5830-el2-dtbs	:= hamoa-advantech-som-db5830.dtb x1-el2.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-advantech-som-db5830-el2.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-iot-evk.dtb
  
-+enum ksmbd_wq_mode {
-+	KSMBD_WQ_PERCPU = 0,
-+	KSMBD_WQ_UNBOUND = 1,
++hamoa-iot-evk-camera-imx577-dtbs	:= hamoa-iot-evk.dtb hamoa-iot-evk-camera-imx577.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-iot-evk-camera-imx577.dtb
++
+ hamoa-iot-evk-edp-dtbs	:= hamoa-iot-evk.dtb hamoa-iot-evk-edp.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-iot-evk-edp.dtb
+ 
+diff --git a/arch/arm64/boot/dts/qcom/hamoa-iot-evk-camera-imx577.dtso b/arch/arm64/boot/dts/qcom/hamoa-iot-evk-camera-imx577.dtso
+new file mode 100644
+index 0000000000000000000000000000000000000000..f490e4cb2e6d422d3d2b42b4a6c532ef5cd418f6
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/hamoa-iot-evk-camera-imx577.dtso
+@@ -0,0 +1,76 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include <dt-bindings/clock/qcom,x1e80100-camcc.h>
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/media/video-interfaces.h>
++
++&camss {
++	status = "okay";
 +};
 +
- /*
-  * IPC request for ksmbd server startup
-  */
-@@ -115,7 +120,8 @@ struct ksmbd_startup_request {
- 	__u32	max_ip_connections;	/* Number of maximum connection per ip address */
- 	__s8	aapl_model[32];		/* AAPL model string for Finder icon, e.g. "Xserve" */
- 	__u32	max_sessions_per_connection; /* Maximum sessions per connection */
--	__s8	reserved[463];		/* Reserved room */
-+	__s8	reserved[462];		/* Reserved room */
-+	__u8	request_wq_mode;	/* enum ksmbd_wq_mode */
- 	__u32	ifc_list_sz;		/* interfaces list size */
- 	__s8	____payload[];
- } __packed;
-diff --git a/fs/smb/server/ksmbd_work.c b/fs/smb/server/ksmbd_work.c
-index ad576683493f..33e930a62b56 100644
---- a/fs/smb/server/ksmbd_work.c
-+++ b/fs/smb/server/ksmbd_work.c
-@@ -11,12 +11,15 @@
- #include "server.h"
- #include "connection.h"
- #include "ksmbd_work.h"
-+#include "ksmbd_netlink.h"
- #include "vfs_cache.h"
- #include "mgmt/ksmbd_ida.h"
- 
- static struct kmem_cache *work_cache;
- static struct workqueue_struct *ksmbd_wq;
- static struct workqueue_struct *ksmbd_break_wq;
-+static struct workqueue_struct *ksmbd_unbound_wq;
-+static struct workqueue_struct *ksmbd_req_wq;
- 
- static int ksmbd_reserve_iov(struct ksmbd_work *work, int need_iov_cnt)
- {
-@@ -114,6 +117,57 @@ int ksmbd_work_pool_init(void)
- 	return 0;
- }
- 
-+static int ksmbd_init_unbound_wq(void)
-+{
-+	struct workqueue_struct *wq;
-+	struct workqueue_attrs *attrs;
-+	int ret = -ENOMEM;
++&camss_csiphy1_in_port {
++	camss_csiphy1_ep: endpoint {
++		data-lanes = <1 2 3 4>;
++		remote-endpoint = <&csiphy1_out_ep>;
++	};
++};
 +
-+	/* Reuse the queue on subsequent server starts. */
-+	if (ksmbd_unbound_wq)
-+		return 0;
++&cci0 {
++	status = "okay";
++};
 +
-+	wq = alloc_workqueue("ksmbd-io-unbound", WQ_UNBOUND, 0);
-+	if (!wq)
-+		return -ENOMEM;
-+	attrs = alloc_workqueue_attrs();
-+	if (!attrs)
-+		goto destroy_unbound_wq;
-+	attrs->affn_scope = WQ_AFFN_CPU;
-+	attrs->affn_strict = false;
-+	ret = apply_workqueue_attrs(wq, attrs);
-+	free_workqueue_attrs(attrs);
-+	if (ret)
-+		goto destroy_unbound_wq;
++&cci0_i2c1 {
++	#address-cells = <1>;
++	#size-cells = <0>;
 +
-+	/* Set the initial policy before exposing writable sysfs attributes. */
-+	ret = workqueue_sysfs_register(wq);
-+	if (ret)
-+		goto destroy_unbound_wq;
-+	ksmbd_unbound_wq = wq;
-+	return 0;
++	camera@1a {
++		compatible = "sony,imx577";
++		reg = <0x1a>;
 +
-+destroy_unbound_wq:
-+	destroy_workqueue(wq);
-+	return ret;
-+}
++		reset-gpios = <&tlmm 110 GPIO_ACTIVE_LOW>;
++		pinctrl-0 = <&cam1_default>;
++		pinctrl-names = "default";
 +
-+/* Called under ctrl_lock before starting listeners. */
-+int ksmbd_prepare_request_wq(void)
-+{
-+	struct workqueue_struct *wq = ksmbd_wq;
-+	int ret;
++		clocks = <&camcc CAM_CC_MCLK1_CLK>;
++		assigned-clocks = <&camcc CAM_CC_MCLK1_CLK>;
++		assigned-clock-rates = <24000000>;
 +
-+	if (READ_ONCE(server_conf.request_wq_mode) == KSMBD_WQ_UNBOUND) {
-+		ret = ksmbd_init_unbound_wq();
-+		if (ret)
-+			return ret;
-+		wq = ksmbd_unbound_wq;
-+	}
-+	WRITE_ONCE(ksmbd_req_wq, wq);
-+	return 0;
-+}
++		avdd-supply = <&vreg_cam1_3p3>;
++		dovdd-supply = <&vreg_l4m_1p8>;
 +
- int ksmbd_workqueue_init(void)
- {
- 	ksmbd_wq = alloc_workqueue("ksmbd-io", WQ_PERCPU, 0);
-@@ -125,20 +179,26 @@ int ksmbd_workqueue_init(void)
- 		ksmbd_wq = NULL;
- 		return -ENOMEM;
- 	}
-+	WRITE_ONCE(ksmbd_req_wq, ksmbd_wq);
- 	return 0;
- }
- 
- void ksmbd_workqueue_destroy(void)
- {
-+	WRITE_ONCE(ksmbd_req_wq, NULL);
-+	if (ksmbd_unbound_wq) {
-+		destroy_workqueue(ksmbd_unbound_wq);
-+		ksmbd_unbound_wq = NULL;
-+	}
- 	destroy_workqueue(ksmbd_wq);
- 	ksmbd_wq = NULL;
- 	destroy_workqueue(ksmbd_break_wq);
- 	ksmbd_break_wq = NULL;
- }
- 
--bool ksmbd_queue_work(struct ksmbd_work *work)
-+bool ksmbd_queue_request(struct ksmbd_work *work)
- {
--	return queue_work(ksmbd_wq, &work->work);
-+	return queue_work(READ_ONCE(ksmbd_req_wq), &work->work);
- }
- 
- void ksmbd_queue_io_work(struct work_struct *work)
-diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
-index 9fce93582eda..ef9fd66f3f7f 100644
---- a/fs/smb/server/ksmbd_work.h
-+++ b/fs/smb/server/ksmbd_work.h
-@@ -165,8 +165,9 @@ void ksmbd_work_pool_destroy(void);
- int ksmbd_work_pool_init(void);
- 
- int ksmbd_workqueue_init(void);
-+int ksmbd_prepare_request_wq(void);
- void ksmbd_workqueue_destroy(void);
--bool ksmbd_queue_work(struct ksmbd_work *work);
-+bool ksmbd_queue_request(struct ksmbd_work *work);
- void ksmbd_queue_io_work(struct work_struct *work);
- void ksmbd_queue_break_work(struct work_struct *work);
- int ksmbd_iov_pin_rsp_read(struct ksmbd_work *work, void *ib, int len,
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index af3d2a81157a..a376e2bed59b 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -539,7 +539,7 @@ static int queue_ksmbd_work(struct ksmbd_conn *conn)
- 	/* update activity on connection */
- 	conn->last_active = jiffies;
- 	INIT_WORK(&work->work, handle_ksmbd_work);
--	ksmbd_queue_work(work);
-+	ksmbd_queue_request(work);
- 	/* Negotiation can change conn->ops, finish it before reading another PDU. */
- 	if (wait_for_neg)
- 		wait_event(conn->req_running_q,
-@@ -580,6 +580,7 @@ static void server_conf_free(void)
- 
- static int server_conf_init(void)
- {
-+	WRITE_ONCE(server_conf.request_wq_mode, KSMBD_WQ_PERCPU);
- 	server_conf.enforced_signing = 0;
- 	server_conf.min_protocol = ksmbd_min_protocol();
- 	server_conf.max_protocol = ksmbd_max_protocol();
-@@ -600,6 +601,12 @@ static int server_ctrl_handle_init(void)
- {
- 	int ret;
- 
-+	ret = ksmbd_prepare_request_wq();
-+	if (ret) {
-+		pr_err("Failed to configure request workqueue: %d\n", ret);
-+		return ret;
-+	}
++		port {
++			imx577_ep: endpoint {
++				link-frequencies = /bits/ 64 <600000000>;
++				data-lanes = <1 2 3 4>;
++				remote-endpoint = <&csiphy1_in_ep>;
++			};
++		};
++	};
++};
 +
- 	ksmbd_proc_reset();
- 	ret = ksmbd_conn_transport_init();
- 	if (ret)
-diff --git a/fs/smb/server/server.h b/fs/smb/server/server.h
-index 28704174d8df..2a54102040f0 100644
---- a/fs/smb/server/server.h
-+++ b/fs/smb/server/server.h
-@@ -51,6 +51,7 @@ struct ksmbd_server_config {
- 	char			*conf[SERVER_CONF_WORK_GROUP + 1];
- 	struct task_struct	*dh_task;
- 	bool			bind_interfaces_only;
-+	u8			request_wq_mode;
- 	/* AAPL model string for Finder icon, e.g. "Xserve" */
- 	char			aapl_model[32];
- };
-diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
-index 3c38d4a1e9cc..0539afddbd0b 100644
---- a/fs/smb/server/transport_ipc.c
-+++ b/fs/smb/server/transport_ipc.c
-@@ -318,6 +318,10 @@ static int ipc_server_config_on_startup(struct ksmbd_startup_request *req)
- 	    !memchr(req->server_string, '\0', sizeof(req->server_string)))
- 		return -EINVAL;
- 
-+	if (req->request_wq_mode != KSMBD_WQ_PERCPU &&
-+	    req->request_wq_mode != KSMBD_WQ_UNBOUND)
-+		return -EINVAL;
++&csiphy1 {
++	vdda-0p9-supply = <&vreg_l2c_0p8>;
++	vdda-1p2-supply = <&vreg_l1c_1p2>;
 +
- 	ksmbd_set_fd_limit(req->file_max);
- 	server_conf.flags = req->flags;
- 	server_conf.signing = req->signing;
-@@ -392,6 +396,7 @@ static int ipc_server_config_on_startup(struct ksmbd_startup_request *req)
- 			server_conf.max_protocol = ret;
- 	}
- 
-+	WRITE_ONCE(server_conf.request_wq_mode, req->request_wq_mode);
- 	if (server_conf.ipc_timeout)
- 		schedule_delayed_work(&ipc_timer_work, server_conf.ipc_timeout);
- 	return 0;
++	status = "okay";
++};
++
++&csiphy1_in_port {
++	csiphy1_in_ep: endpoint {
++		bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++		data-lanes = <1 2 3 4>;
++		remote-endpoint = <&imx577_ep>;
++	};
++};
++
++&csiphy1_out_port {
++	csiphy1_out_ep: endpoint {
++		remote-endpoint = <&camss_csiphy1_ep>;
++	};
++};
+
+-- 
+2.34.1
+
