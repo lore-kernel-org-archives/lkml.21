@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147755;
-	b=urkXBt4PA/oQNjRgYZqKRfYODHtnECPyyF1WVkfEnLRz1yrF0tdNlfM6OtVqhU5eTPeF
-	 yEPm/HrQvHkq8iRt4haACeanLUr31BlElzJgTOho8XosS8aiSRsZ0VPRNCL/s2bGXKIUh
-	 3XHiQ5jEli6LgV3OOEd5G9Oee3i4K95DGUytfLKSHqyF95Fo/fSBmp7tsIu8NVaDCEPdd
-	 78FCJi484vQJoV8XnPC4DnDNZY2mlq02SALJ91UwjJf4zYUYFn7L3P2X4zIuo+HgR27iC
-	 Cv+0BKmozJiEciAhK67OAkndbcaSRiWkGdtxarzpvpJlf6AD2ghrx5oBBjfCB2UdDJw==
+	t=1796147756;
+	b=xpRndQfsi2St37I4+GevutOwPH48HWw5EwqvUWBHfnc0/Mfu+8CXH+GU7W71E5p18+Mm
+	 cxAP1yG04gKkbndOpwT5yKS1usQnE3V1TYnBDuSBjnRftlPAwViy6wuP6/x46cP67RI0D
+	 HSXfzqZGFGy69UUVDdHZf/HuZeokvqKxC/2NhUh45Btkr29twDvx7uKYKbdm+HOoRGQTX
+	 PbdTX0FxawlXAGeXHz7ze0LOidoD6O3o5voGdZXEQWKwShPfQ3o21bWiAdsvpnAajZoHQ
+	 UX3LZi0llF9MbNyG/98yFuTFZFHaO+m2t8aWfexMtoSKZ4OXe5XaorzG2bNYeSjbGHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147756;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=llHztJ8QShBbpdHhXOblHBFCJA4QEjsRCFcmWay0uyk=;
-	b=rD2BOyW3+q7ekDaQ35KwcUHhR4CcvZL1yBIUf6pJlSkzqS4LTk4HafmP5neD7ngvdP3x
-	 JvYl5PJWHnxFaBljRxuDMeLRnLVr3+kV46ccgy+J2CYgKq3ZdtfWqUu4kZFzYODONE3VP
-	 HwFz6NE22VQOhzCQfefA3bmJJsWhLTQmuDxXYd5eNphKYdRjeI66akq3Z2UTDENAr4LXr
-	 u7NR0Ugm4Bc622cfNBim3YUnBqV+94YKmRKEhN5/CtNgDjMIBncRVpB6fhjAVqQM/89yw
-	 UwQ+Pix1Xh2hgptk7l7Mlga2Xw6Wy8J0cFQ3sx9c6ySxT4zsnkHtr8f5UeRV48S0W+A==
+	bh=+viV9IKVgtNVk9aM1uel7H9tOHgghJ/dnPf4Hf4RNUw=;
+	b=ycTg0hC4nOo6yqX6qhDbJ8CzrHfig5SMfN6RMBSrrhVNH8yx60PQgU9CIaOMM5/+Kc21
+	 N3BtdKKRwMgo0GhGeecea2Wkllw3FQoInUDiu2SvtunPKinT0C79aZwpBjAS7eiRbueRn
+	 WmDQCp8YApcphbJLZdqUsvuVVXLmiivxrWPPcpId3LVGNVAsPK5I10DP++QoDsAJydUOx
+	 Ek7iprTBJ1HR8Cql5mZUK+yTu6fY1J4TaL9tRpRhhOX1eF2x6yzIPHkoz6ImD5I5DiAVY
+	 Z9/UtpuSFQANC3RF+Op6/yDdqCO1fDyrc8wXJLyOjh25qDR/aK/K5gz/nkzHrhNUbVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6Xlu5BN;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rx2t+4p8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7596D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7596D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1072A606A330;
+	Tue,  1 Dec 2026 17:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6Xlu5BN
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so113072725e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:55:54 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rx2t+4p8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28FB31F000C1;
+	Tue,  1 Dec 2026 17:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796147753; x=1796752553; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=llHztJ8QShBbpdHhXOblHBFCJA4QEjsRCFcmWay0uyk=;
-        b=u6Xlu5BNx7XUqWsug/vlCxKgDriVarMcLPWFK/rpNEtlL7QdhU/pnuPlhT1Q1+L18F
-         lBZC9YqrXpufn60iHkw4BExmuN90KYBPGWsEGXqo6MFwHCwFd0E2MkNjv34UJOfVVV+4
-         AGVuowJbqUmynQ2qReDaOHFq1wpz9Q692OuW+wyfXaRKaT9xNmwHw5XE+Z/xUsfgGbJz
-         69/jUL2KDIcBsdGG9jOi41MegfR0tpK7dk+tV2Csr21aBfiy/pwlUruxnNgQdXa/KID0
-         dSFulVgAmHrfEV2OB8wSWATWc7uiIqOpni1yKCRenDH6vPmHQXPhRS02f7rCgJf+Hdsz
-         YlSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147753; x=1796752553;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=llHztJ8QShBbpdHhXOblHBFCJA4QEjsRCFcmWay0uyk=;
-        b=h1nNvaeUAfpbdYxrWZ7xD/qT0Q4vblI4AZqVzK9dB0F9vebGjSjnqrAq8mmdhfbm1l
-         Q6s++BIgVYirROQK2S/ZrqxFk2W3AYSyGfV+r33MWHqxWNXjWLVsD5wAVoDPOjIfGn2v
-         2NeqX9h+60T4gQe/BpwIWm5Y6qKkRv9SRDQw1ICesaDTt6aXoU+8Ecec/rTRDNtNR951
-         iEAg9NM5Aw2CCn2JNBHkquB7DnAo+W+Tw+Oupz6qipHwLrYr7vVud5LPbQoa6aMA542K
-         oZqeSZrPNJqYQ6qCspUzDpEHji3V9E/8KfjyaDZAGsGXrp8m1Kp6ol1tVIj7jz3vLFNX
-         XrrA==
-X-Forwarded-Encrypted: i=1; AL+hErEDUXUV6Uq41CZ2ultovJSJ2ml+GLa0ItIc7mOAgAiA5JuQ68eQX/xy2tsE4MgNiMYDVRU98zKHMt58EGk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87/Quz93IdOhBH2kgTSs935ck9jZH/cSDJPNR9TWjvb2DeJWRS
-	i/GMZrdmmQYwOLT/s59Uy4EA3BNEGWPSBL2nRTUft2pq+z+JXXTsgRFZ
-X-Gm-Gg: AZFdTZdhAT1JbDuEgqvyWDxO0MxlGi3pmhsYVv7dk3reUx4HEMUtec+wW3M/CqN3U5t
-	xvbBPmc4SZBdL3/Bm9DOOI3+8+RenhPU+rzd7cXGo9I+BwEjXYnjmAFfCTn2FEh1Wh340kBYjSO
-	dOR2hLMvD4fFhCdePG8/t09+3QsQgv5hOJg0E5sUhy87fnBdamLdlX7pCM3EMg05Pi7AVrgLyXo
-	Augfgb0HSza6A2nCNrWOKmtCIy9OaLtNse3K9NS900Eg8zpdYBkgLu54RVRL66K0seAMiAqpLP0
-	8BG0zI/uOrZ7+p09/DrdDV76YyMBeLLHAzIBmOqSGDKK8xRhgehPTVAtoC31qfjMm0o8rfztvtp
-	8N/OcGrfSS6lZqJIcwkbRCrqnE81yQIMOYU+yGp6sDQK0jogj6dgAIS6R0XqT82b6eBy3YMsirQ
-	RVziAcpSCkp+DdOI8WRREyfQNOmkgBPBShC4cYlxP0jh0u9P9Rdmho4665M3mZw9See/DK85Mrm
-	6rwSy1OE2LR31X8KKKpJ9+UmWwxpOMqkZ7bJl5Lrg34/PraxHOgADL+4agaVxrmi4PwlofETQLa
-	dsXCB9MsemyKqIW3isXa+0ypVEBoXWqBheUl070evmdFSd2iahZmLZRzl7FtMzcN8wfngN661dX
-	P
-X-Received: by 2002:a05:600c:a15:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bb88938a62mr763716265e9.28.1796147752712;
-        Tue, 01 Dec 2026 09:55:52 -0800 (PST)
-Received: from andreayoga.wind3.hub ([31.189.39.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm1050352445e9.5.2026.12.01.09.55.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:55:52 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Lai Jiangshan <jiangshanlai@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	rcu@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] srcu: Make srcu_barrier() wait for nested deferred callbacks
-Date: Tue,  1 Dec 2026 18:55:31 +0100
-Message-ID: <20261201175532.72556-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	d=linux-foundation.org; s=korg; t=1796147755;
+	bh=+viV9IKVgtNVk9aM1uel7H9tOHgghJ/dnPf4Hf4RNUw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Rx2t+4p8o8IQPrsqtj6Pzi/GyKLDmjjrd1CznoX4LXWkxG2qqeVlgBdLCHI6XFz+J
+	 l0/sDkZScvzI6y+OFs5jNTKWAAipk+osnnXS9gE8ukuiG/AeOQ1fubWcHwS/YVXC9U
+	 mY8iPjl7OBXi2Qh6QG2BoM6WJ7nAOWb1pN/sinf0=
+Date: Tue, 1 Dec 2026 09:55:54 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal
+ Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, Oleg
+ Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>,
+ "T . J . Mercier" <tjmercier@google.com>, Usama Arif
+ <usama.arif@linux.dev>, Meta kernel team <kernel-team@meta.com>,
+ cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 10/11] cgroup: don't hold cgroup_mutex for
+ cgroup.kill
+Message-Id: <20261201095554.faf34ccb08077ff486e74cb9@linux-foundation.org>
+In-Reply-To: <20261130173425.4117363-11-shakeel.butt@linux.dev>
+References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+	<20261130173425.4117363-11-shakeel.butt@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,510 +63,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
-With interrupts disabled, __call_srcu() defers a callback in two steps:
-it adds the callback to the srcu_data's ->defer_cbs and, if that list
-was empty, chains the srcu_data onto the per-CPU srcu_defer list.
-srcu_defer_flush() walks only the per-CPU list, so it misses callbacks
-whose srcu_data is not chained yet.
+On Mon, 30 Nov 2026 09:34:24 -0800 Shakeel Butt <shakeel.butt@linux.dev> wr=
+ote:
 
-Commit 35a26d87042b ("srcu: Make call_srcu() safe to call from any
-context") accepts this because only a callback whose call_srcu() has
-not returned can be missed.  A call_srcu() nested between the steps,
-from an NMI or a kprobe, returns unchained, so srcu_barrier() can
-return before its callback runs:
+> It is often used when the system is already in trouble, so it should not
+> wait for other cgroup operations, and they should not wait for it.
+>=20
+> cgroup_mutex kept the cgroup and its subtree stable, and blocked
+> migrations, CLONE_INTO_CGROUP forks and switches to threaded during the
+> kill. Replace it:
 
-  CPU 0                                 CPU 1
-  local_irq_disable()
-  call_srcu(ssp, rhp1, f1)
-    llist_add(rhp1, &sdp->defer_cbs)
-    // true, ->defer_cbs was empty
-    <NMI or kprobe>
-    call_srcu(ssp, rhp2, f2)
-      llist_add(rhp2, &sdp->defer_cbs)
-      // false, so return unchained
-    tell CPU 1 that rhp2 is queued
-                                        srcu_barrier(ssp)
-                                          srcu_defer_flush()
-                                          // CPU 0's list is empty
-                                        // returns, rhp2 not invoked
-                                        free what f2() uses
-    </NMI or kprobe>
-    llist_add(&sdp->defer_link, ...)
-  ...
-  f2(rhp2)                              // use-after-free
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: cgroup: reject a threaded switch during a descendant kill
+Date: Tue, 01 Dec 2026 01:35:32 -0800
 
-A test module reproduces this on x86 with a kprobe between the two
-llist_add() calls, whose int3 handler calls call_srcu() and spins
-while another CPU calls srcu_barrier().  That returns after 58us,
-the nested callback runs 3.3ms later, and freeing an object after
-srcu_barrier() gives:
+A kill of a descendant can outlive its last task.  The ancestor then
+looks empty, and cgroup_enable_threaded() checks only the ancestor's own
+nr_subtree_kills.  It can switch the ancestor to threaded while the
+descendant kill is still active.  The switch changes the domain of
+threaded descendants, allowing threads from outside the killed subtree
+to enter it during the kill.
 
-  BUG: KASAN: slab-use-after-free in func2+0x6d/0x70 [srcu_defer_nmi]
-  Read of size 8 at addr ffff88800247ebc0 by task kworker/0:1/13
-  Workqueue: rcu_gp srcu_invoke_callbacks
-  Call Trace:
-   func2+0x6d/0x70 [srcu_defer_nmi]
-   srcu_invoke_callbacks+0x360/0x5c0
-   process_one_work+0x8d5/0x1b50
-   worker_thread+0x52d/0xec0
-   kthread+0x312/0x410
-  Allocated by task 221:
-   srcu_defer_nmi_init+0xba/0xff0 [srcu_defer_nmi]
-  Freed by task 222:
-   kfree+0x20b/0x520
-   barrier_fn+0x94/0xa0 [srcu_defer_nmi]
+This fixes Shakeel Butt's "cgroup: don't hold cgroup_mutex for cgroup.kill"
+patch.
 
-No in-tree caller is known to hit this.  The window spans only the
-->ssp store and the second llist_add(), and the barrier callers checked
-wait for the interrupted irqs-disabled region to end before their
-barrier.
+Check the active kill list for the cgroup and all its descendants under
+css_set_lock.  cgroup_mutex keeps the ancestry stable.  Once the empty
+ancestor passes the check, migrations cannot populate it until the
+switch finishes, and a new kill of an empty subtree returns immediately.
 
-kernel/bpf/memalloc.c and kernel/bpf/bpf_local_storage.c call
-synchronize_rcu() before rcu_barrier_tasks_trace().  rcutorture removes
-its NMI perf events from each CPU's hotplug thread before its barrier.
+A 64 CPU KASAN/lockdep test held a descendant kill open for one second
+after its last task exited.  The v2 kernel accepted the ancestor's
+cgroup.type=3Dthreaded write during that interval.  With this change the
+write returns EBUSY.
 
-The nested call_srcu() itself is reachable from in-tree code: BPF
-programs run from perf NMIs and kprobes can call
-bpf_call_rcu_tasks_trace(), which ends in call_srcu(), and
-srcu_barrier() is documented to wait for all in-flight call_srcu()
-callbacks.
+Link: https://lore.kernel.org/r/20261130173425.4117363-11-shakeel.butt@linu=
+x.dev
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Koutn=FD <mkoutny@suse.com>
 
-Fix this by having srcu_barrier() wait for an IPI to each CPU whose
-->defer_cbs for this srcu_struct is still non-empty after
-srcu_defer_flush().  The interrupted staging runs with interrupts
-disabled, so the IPI completes only after the srcu_data is chained, and
-a second drain re-issues the callback.
+ kernel/cgroup/cgroup.c |   20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-This does not depend on how the call_srcu() was nested.  The IPI is
-sent only when the flush leaves callbacks of this srcu_struct staged on
-a CPU, that is, after a split staging or a call_srcu() racing with
-srcu_barrier().
-
-srcu_barrier() checks ->defer_cbs under srcu_defer->lock.  A drainer
-takes callbacks off that list and re-issues them under the same lock,
-so an empty list seen under that lock cannot hide a callback that is
-not yet enqueued.
-
-A CPU going offline leaves cpu_online_mask in take_cpu_down() but runs
-until it reports itself dead from the idle loop, and
-smp_call_function_single() returns -ENXIO for it without waiting.  For
-such a CPU, srcu_barrier() drains and sleeps until its ->defer_cbs is
-empty.  That ends: a dead CPU cannot be part-way through staging.
-
-rcu_barrier() uses the same pattern: a waiting
-smp_call_function_single() to each CPU, and a sleep and retry when that
-fails for a CPU going offline.
-
-Draining ->defer_cbs directly from srcu_barrier() would leave the
-srcu_data chained with an empty list, and the next call_srcu() would
-chain it a second time.  A separate staging lane for NMIs would miss
-kprobes on arm64, powerpc and s390, where in_nmi() is false in the
-breakpoint handler.
-
-synchronize_rcu() in srcu_barrier() would also work, but adds an RCU
-grace period to every barrier.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the test.
-
-Fixes: 35a26d87042b ("srcu: Make call_srcu() safe to call from any context")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
----
-Based on v7.4-rc5.  It also applies cleanly to paulmck/dev.
-
-Tested in a virtme-ng guest (x86_64, 4 vCPUs, srcutree.convert_to_big=0)
-on a kernel with KASAN, PROVE_LOCKING (with PROVE_RAW_LOCK_NESTING),
-DEBUG_ATOMIC_SLEEP, PROVE_RCU and CSD_LOCK_WAIT_DEBUG, using the module
-below.  It needs kprobe optimization disabled (sysctl
-debug.kprobes-optimization=0) and probe_off set to the first
-instruction of the branch taken when the ->defer_cbs llist_add()
-returns true, read from objdump of __call_srcu (__call_srcu+0x264 here,
-with and without this patch).
-
-  unpatched:
-    srcu_defer_nmi: probe fired=1 cpu=1 in_nmi=1 irqs_disabled=1 spun=1ms
-    srcu_defer_nmi: nested call_srcu() returned, then srcu_barrier() returned after 58us
-    srcu_defer_nmi: FAIL: srcu_barrier() returned before func2; func2 ran 3285us later
-    uaf=1: BUG: KASAN: slab-use-after-free in func2+0x6d/0x70 [srcu_defer_nmi]
-
-  patched:
-    srcu_defer_nmi: probe fired=1 cpu=1 in_nmi=1 irqs_disabled=1 spun=2000ms
-    srcu_defer_nmi: nested call_srcu() returned, then srcu_barrier() returned after 2003049us
-    srcu_defer_nmi: PASS: func2 ran before srcu_barrier() returned
-    uaf=1: PASS, func2 reads valid memory, no KASAN report
-
-With this patch, srcu_barrier() waits for the kprobe handler to return,
-and the handler waits for srcu_barrier(), so the handler spins until
-its 2s timeout.  No lockdep, sleeping-in-atomic, RCU or csd-lock
-warnings were reported.
-
-A second module, which I can send if useful, covers the fallback for a
-CPU going offline.  It takes a CPU down, splits a staging on that CPU
-from cpuhp_report_idle_dead(), after the CPU has left cpu_online_mask,
-and calls srcu_barrier() from another CPU.  With this patch,
-srcu_barrier() slept and retried 25-26 times after failed IPIs and
-returned only after the nested callback ran, in 3 of 3 runs, again
-with no warnings.  Without it, srcu_barrier() returned after 8-301us
-and the callback ran about 53-55ms later.
-
-srcu_barrier() latency on a private srcu_struct, 16 online vCPUs, no
-debug options, median p50 over 10 rounds from two boots of each kernel:
-
-  idle (no callback, no grace period), 16 possible CPUs:    0.56us -> 0.90us
-  idle (no callback, no grace period), 255 possible CPUs:  21.25us -> 31.89us
-  after call_srcu(), irqs enabled or deferred:   3.95-3.97ms, unchanged
-
-The extra scan is most visible in the idle benchmark: srcu_barrier()
-then posts no callbacks and waits for no grace period, so the numbers
-isolate the cost of one lock and unlock per possible CPU.  With a
-callback pending, the median was essentially unchanged.  These runs do
-not cover the IPI wait or the retry for a CPU going offline, which add
-latency only when callbacks are still staged after the flush.  I can
-send the benchmark module if useful.
-
-rcutorture on v7.4-rc5 plus this patch, 15 minutes per scenario, all
-ending in SUCCESS with no warnings, stalls or barrier failures:
-
-  SRCU-N ------- 30054 GPs (33.3933/s) [srcu: g297728 f0x0 total-gps=74533] n_max_cbs: 150000
-  SRCU-P ------- 3738 GPs (4.15333/s) [srcud: g54596 f0x0 total-gps=13750] n_max_cbs: 150000
-  TRACE01 ------- 22133 GPs (24.5922/s) [tasks-tracing: g0 f0x0 total-gps=0] n_max_cbs: 50000
-  TRACE02 ------- 39035 GPs (43.3722/s) [tasks-tracing: g0 f0x0 total-gps=0] n_max_cbs: 100000
-
-The guest has no PMU, so rcutorture's NMI ->call() exerciser does not
-run there (nmi-calls: 0) and nested staging is exercised only by the
-two modules.
-
-  // SPDX-License-Identifier: GPL-2.0
-  /*
-   * Reproducer for the two-step deferred call_srcu() staging race.
-   *
-   * A stager kthread on @stage_cpu calls call_srcu(rhp1) with IRQs disabled,
-   * which takes the deferred path.  A kprobe placed inside the window between
-   * llist_add(rhp, &sdp->defer_cbs) and llist_add(&sdp->defer_link, &sndp->list)
-   * fires there.  On x86 a kernel int3 enters via irqentry_nmi_enter(), so the
-   * handler runs with in_nmi() and irqs_disabled() true, standing in for an NMI.
-   * The handler calls call_srcu(rhp2), which returns without chaining the
-   * srcu_data, signals a barrier kthread on @barrier_cpu, and spins until that
-   * kthread's srcu_barrier() has returned (or a timeout).
-   *
-   * srcu_barrier() is obliged to wait for rhp2, since call_srcu(rhp2) returned
-   * before srcu_barrier() was called.  The module reports whether it did.  With
-   * the fix, srcu_barrier() also waits for the handler to return, so the handler
-   * spins until the timeout.
-   *
-   * With uaf=1 the barrier kthread frees an object after srcu_barrier()
-   * returns, the way a teardown path would, and func2 dereferences it.
-   *
-   * Parameters probe_sym/probe_off locate the window; see the disassembly.
-   */
-  #include <linux/module.h>
-  #include <linux/kprobes.h>
-  #include <linux/kthread.h>
-  #include <linux/srcu.h>
-  #include <linux/slab.h>
-  #include <linux/delay.h>
-  #include <linux/ktime.h>
-  #include <linux/completion.h>
-
-  static char *probe_sym = "__call_srcu";
-  module_param(probe_sym, charp, 0444);
-  static unsigned int probe_off;
-  module_param(probe_off, uint, 0444);
-  static int stage_cpu = 1;
-  module_param(stage_cpu, int, 0444);
-  static int barrier_cpu = 2;
-  module_param(barrier_cpu, int, 0444);
-  static bool uaf;
-  module_param(uaf, bool, 0444);
-  static unsigned int spin_ms = 2000;
-  module_param(spin_ms, uint, 0444);
-
-  struct victim {
-  	unsigned long magic;
-  };
-
-  static struct srcu_struct test_srcu;
-  static struct rcu_head rhp1, rhp2;
-  static struct victim *victim;
-
-  static int armed;
-  static int nmi_done;
-  static int barrier_done;
-  static int func1_ran, func2_ran;
-  static bool h_in_nmi, h_irqs_off, h_fired;
-  static int h_cpu;
-  static u64 t_nmi_call_ret, t_barrier_ret, t_func2;
-  static bool func2_ran_at_barrier_ret;
-  static unsigned int spun_ms;
-  static DECLARE_COMPLETION(func2_done);
-  static DECLARE_COMPLETION(barrier_thread_done);
-
-  static void func1(struct rcu_head *rhp)
-  {
-  	WRITE_ONCE(func1_ran, 1);
-  }
-
-  static void func2(struct rcu_head *rhp)
-  {
-  	WRITE_ONCE(t_func2, ktime_get_mono_fast_ns());
-  	if (uaf)
-  		pr_info("srcu_defer_nmi: func2: victim->magic=%#lx\n", victim->magic);
-  	smp_store_release(&func2_ran, 1);
-  	complete(&func2_done);
-  }
-
-  static int kp_pre(struct kprobe *p, struct pt_regs *regs)
-  {
-  	struct srcu_data *sdp;
-  	unsigned int i;
-
-  	if (!READ_ONCE(armed) || smp_processor_id() != stage_cpu)
-  		return 0;
-  	/* Only fire for our own outer call_srcu(rhp1), mid-staging. */
-  	sdp = this_cpu_ptr(test_srcu.sda);
-  	if (READ_ONCE(sdp->defer_cbs.first) != (struct llist_node *)&rhp1)
-  		return 0;
-  	if (cmpxchg(&armed, 1, 0) != 1)
-  		return 0;
-
-  	h_fired = true;
-  	h_cpu = smp_processor_id();
-  	h_in_nmi = in_nmi();
-  	h_irqs_off = irqs_disabled();
-
-  	call_srcu(&test_srcu, &rhp2, func2);	/* the "NMI" call_srcu() */
-  	t_nmi_call_ret = ktime_get_mono_fast_ns();
-  	smp_store_release(&nmi_done, 1);	/* "call_srcu() returned" */
-
-  	/* Hold the outer call_srcu() inside its window. */
-  	for (i = 0; i < spin_ms && !smp_load_acquire(&barrier_done); i++)
-  		mdelay(1);
-  	spun_ms = i;
-  	return 0;
-  }
-
-  static struct kprobe kp = {
-  	.pre_handler = kp_pre,
-  };
-
-  static int barrier_fn(void *unused)
-  {
-  	while (!smp_load_acquire(&nmi_done)) {
-  		if (kthread_should_stop())
-  			goto out;
-  		cpu_relax();
-  	}
-  	srcu_barrier(&test_srcu);
-  	t_barrier_ret = ktime_get_mono_fast_ns();
-  	func2_ran_at_barrier_ret = smp_load_acquire(&func2_ran);
-  	if (uaf && !func2_ran_at_barrier_ret) {
-  		/* "Teardown": srcu_barrier() said all callbacks are done. */
-  		kfree(victim);
-  	}
-  	smp_store_release(&barrier_done, 1);
-  out:
-  	complete(&barrier_thread_done);
-  	while (!kthread_should_stop())
-  		schedule_timeout_interruptible(HZ / 10);
-  	return 0;
-  }
-
-  static int stage_fn(void *unused)
-  {
-  	WRITE_ONCE(armed, 1);
-  	local_irq_disable();
-  	call_srcu(&test_srcu, &rhp1, func1);
-  	local_irq_enable();
-  	WRITE_ONCE(armed, 0);
-  	while (!kthread_should_stop())
-  		schedule_timeout_interruptible(HZ / 10);
-  	return 0;
-  }
-
-  static int __init srcu_defer_nmi_init(void)
-  {
-  	struct task_struct *bt, *st;
-  	int ret;
-
-  	if (stage_cpu == barrier_cpu || !cpu_online(stage_cpu) ||
-  	    !cpu_online(barrier_cpu)) {
-  		pr_err("srcu_defer_nmi: need distinct online stage/barrier CPUs\n");
-  		return -EINVAL;
-  	}
-  	if (stage_cpu == 0)	/* __boot_cpu_id is not exported; assume CPU 0 */
-  		pr_warn("srcu_defer_nmi: stage_cpu is the boot CPU; small-mode srcu_barrier() may block on it\n");
-
-  	victim = kmalloc(sizeof(*victim), GFP_KERNEL);
-  	if (!victim)
-  		return -ENOMEM;
-  	victim->magic = 0x5ac1f1ceUL;
-
-  	ret = init_srcu_struct(&test_srcu);
-  	if (ret)
-  		goto out_free;
-
-  	kp.symbol_name = probe_sym;
-  	kp.offset = probe_off;
-  	ret = register_kprobe(&kp);
-  	if (ret) {
-  		pr_err("srcu_defer_nmi: register_kprobe(%s+%#x) = %d\n",
-  		       probe_sym, probe_off, ret);
-  		goto out_srcu;
-  	}
-  	pr_info("srcu_defer_nmi: kprobe at %s+%#x (%pS), optimized=%d\n",
-  		probe_sym, probe_off, kp.addr, kprobe_optimized(&kp));
-
-  	bt = kthread_create_on_cpu(barrier_fn, NULL, barrier_cpu, "srcu_dn_barrier");
-  	if (IS_ERR(bt)) {
-  		ret = PTR_ERR(bt);
-  		goto out_kp;
-  	}
-  	st = kthread_create_on_cpu(stage_fn, NULL, stage_cpu, "srcu_dn_stage");
-  	if (IS_ERR(st)) {
-  		ret = PTR_ERR(st);
-  		kthread_stop(bt);
-  		goto out_kp;
-  	}
-  	wake_up_process(bt);
-  	wake_up_process(st);
-
-  	if (!wait_for_completion_timeout(&barrier_thread_done, 10 * HZ))
-  		pr_err("srcu_defer_nmi: barrier thread did not finish\n");
-  	if (!wait_for_completion_timeout(&func2_done, 10 * HZ))
-  		pr_err("srcu_defer_nmi: func2 not invoked within 10s\n");
-  	kthread_stop(st);
-  	kthread_stop(bt);
-  	unregister_kprobe(&kp);
-
-  	pr_info("srcu_defer_nmi: probe fired=%d cpu=%d in_nmi=%d irqs_disabled=%d spun=%ums\n",
-  		h_fired, h_cpu, h_in_nmi, h_irqs_off, spun_ms);
-  	if (!h_fired) {
-  		pr_err("srcu_defer_nmi: probe never fired in the window; check probe_off\n");
-  	} else if (!READ_ONCE(barrier_done)) {
-  		pr_info("srcu_defer_nmi: srcu_barrier() did not return\n");
-  	} else {
-  		pr_info("srcu_defer_nmi: nested call_srcu() returned, then srcu_barrier() returned after %lluus\n",
-  			(t_barrier_ret - t_nmi_call_ret) / NSEC_PER_USEC);
-  		/*
-  		 * func2_ran is sampled after t_barrier_ret, so check func2's own
-  		 * timestamp too: a func2 that ran in between is not a PASS.
-  		 */
-  		if (func2_ran_at_barrier_ret && READ_ONCE(t_func2) <= t_barrier_ret) {
-  			pr_info("srcu_defer_nmi: PASS: func2 ran before srcu_barrier() returned\n");
-  		} else if (smp_load_acquire(&func2_ran)) {
-  			pr_info("srcu_defer_nmi: FAIL: srcu_barrier() returned before func2; func2 ran %lluus later\n",
-  				(READ_ONCE(t_func2) - t_barrier_ret) / NSEC_PER_USEC);
-  		} else {
-  			pr_info("srcu_defer_nmi: FAIL: srcu_barrier() returned before func2; func2 never ran\n");
-  		}
-  	}
-  	pr_info("srcu_defer_nmi: func1_ran=%d func2_ran=%d\n",
-  		READ_ONCE(func1_ran), READ_ONCE(func2_ran));
-
-  	srcu_barrier(&test_srcu);
-  	cleanup_srcu_struct(&test_srcu);
-  	if (!(uaf && barrier_done && !func2_ran_at_barrier_ret))
-  		kfree(victim);
-  	/* Report via dmesg only; nothing to keep loaded. */
-  	return -EAGAIN;
-
-  out_kp:
-  	unregister_kprobe(&kp);
-  out_srcu:
-  	cleanup_srcu_struct(&test_srcu);
-  out_free:
-  	kfree(victim);
-  	return ret;
-  }
-  module_init(srcu_defer_nmi_init);
-
-  MODULE_LICENSE("GPL");
-  MODULE_DESCRIPTION("Reproducer: NMI-nested deferred call_srcu() vs srcu_barrier()");
-
- kernel/rcu/srcutree.c | 58 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
-
-diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
-index 2b0e2b2d2c187..157a4d94f2589 100644
---- a/kernel/rcu/srcutree.c
-+++ b/kernel/rcu/srcutree.c
-@@ -112,6 +112,63 @@ static void srcu_defer_flush(void)
- 		__srcu_defer_drain(&per_cpu(srcu_defer, cpu));
- }
- 
-+static void srcu_defer_ipi(void *unused)
-+{
-+}
-+
-+/*
-+ * Does @sdp have deferred callbacks?  A drainer takes them off ->defer_cbs and
-+ * re-issues them under ->lock, so an empty list seen under ->lock means none
-+ * is left mid-drain.
-+ */
-+static bool srcu_defer_pending(struct srcu_defer *sndp, struct srcu_data *sdp)
-+{
-+	unsigned long flags;
-+	bool ret;
-+
-+	raw_spin_lock_irqsave(&sndp->lock, flags);
-+	ret = !llist_empty(&sdp->defer_cbs);
-+	raw_spin_unlock_irqrestore(&sndp->lock, flags);
-+	return ret;
-+}
-+
-+/*
-+ * Wait for @ssp's deferred callbacks whose staging was still in progress when
-+ * srcu_defer_flush() ran.  __call_srcu() stages with interrupts disabled, in
-+ * two steps: it adds the callback to ->defer_cbs, then chains the srcu_data
-+ * onto the per-CPU list.  A call_srcu() nested between the steps, from an NMI
-+ * or a kprobe, returns before the srcu_data is chained, so the flush misses its
-+ * callback and leaves ->defer_cbs non-empty.  An IPI to that CPU returns only
-+ * after the interrupted staging has finished, and a second drain then picks
-+ * the callback up.
-+ *
-+ * A CPU going offline leaves cpu_online_mask in take_cpu_down() but runs until
-+ * it reports itself dead from the idle loop, and the IPI fails without waiting
-+ * for it.  Drain and sleep until its ->defer_cbs is empty instead.  That ends:
-+ * a dead CPU cannot be part-way through staging, so all it staged is chained.
-+ */
-+static void srcu_defer_wait_staging(struct srcu_struct *ssp)
-+{
-+	int cpu;
-+
-+	if (!IS_ENABLED(CONFIG_RCU_DEFER))
-+		return;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct srcu_data *sdp = per_cpu_ptr(ssp->sda, cpu);
-+		struct srcu_defer *sndp = &per_cpu(srcu_defer, cpu);
-+
-+		while (srcu_defer_pending(sndp, sdp)) {
-+			int ret = smp_call_function_single(cpu, srcu_defer_ipi, NULL, 1);
-+
-+			__srcu_defer_drain(sndp);
-+			if (!ret)
-+				break;
-+			schedule_timeout_uninterruptible(1);
+--- a/kernel/cgroup/cgroup.c~cgroup-dont-hold-cgroup_mutex-for-cgroupkill-f=
+ix
++++ a/kernel/cgroup/cgroup.c
+@@ -3865,6 +3865,7 @@ static int cgroup_enable_threaded(struct
+ 	struct cgroup *dom_cgrp =3D parent->dom_cgrp;
+ 	struct cgroup *dsct;
+ 	struct cgroup_subsys_state *d_css;
++	struct cgroup_kill_ctx *kill;
+ 	int ret;
+=20
+ 	lockdep_assert_held(&cgroup_mutex);
+@@ -3889,15 +3890,20 @@ static int cgroup_enable_threaded(struct
+ 		return -EOPNOTSUPP;
+=20
+ 	/*
+-	 * cgroup.kill doesn't hold cgroup_mutex.  Threads that join @cgrp
+-	 * after the switch could be killed with their whole process by a kill
+-	 * of @cgrp that is still running, so don't switch during such a kill.
+-	 * No new kill of @cgrp can start until we're done: @cgrp is empty,
+-	 * nothing can enter it while we hold cgroup_mutex, and cgroup_kill()
+-	 * returns right away for an empty subtree.
++	 * A kill of @cgrp or a descendant may still be running after its last
++	 * task exits.  Switching now changes threaded descendants' domains and
++	 * can let outside threads enter a subtree whose kill is still active.
++	 * No new kill can start after this check: @cgrp is empty, migrations
++	 * wait for cgroup_mutex, and cgroup_kill() skips empty subtrees.
+ 	 */
+ 	spin_lock_irq(&css_set_lock);
+-	ret =3D cgrp->nr_subtree_kills ? -EBUSY : 0;
++	ret =3D 0;
++	list_for_each_entry(kill, &cgroup_kills, node) {
++		if (cgroup_is_descendant(kill->cgrp, cgrp)) {
++			ret =3D -EBUSY;
++			break;
 +		}
 +	}
-+}
-+
- /*
-  * Initialize SRCU per-CPU data.  Note that statically allocated
-  * srcu_struct structures might already have srcu_read_lock() and
-@@ -1907,6 +1964,7 @@ void srcu_barrier(struct srcu_struct *ssp)
- 	 * other srcu_structs'.
- 	 */
- 	srcu_defer_flush();
-+	srcu_defer_wait_staging(ssp);
- 
- 	s = rcu_seq_snap(&ssp->srcu_sup->srcu_barrier_seq);
- 	mutex_lock(&ssp->srcu_sup->srcu_barrier_mutex);
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.53.0
+ 	spin_unlock_irq(&css_set_lock);
+ 	if (ret)
+ 		return ret;
+_
 
