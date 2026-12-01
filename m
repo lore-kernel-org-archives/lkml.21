@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090035;
-	b=XyzEvqjy3VMB/nhsTkf9DrCICMs6sxxfS8wS40Wue+g/IuQBGSvb7npfsMU6VUzbM3cz
-	 urXpsazIsGv04swlqPm2rgUtMpe4rRn6Q5rwPWy69OOYewDkpRZUOnfIyBPg1gaLi+nCZ
-	 cKjt/V4SeK5hUjHcCye5FTslRVunwcnbjXMEcCkwDeJZfaY13D2dm5bbLsCpZvCJUq6U7
-	 P8YANaHVsWs3PmOf8Us8n7PqjYPAiEpTKECc1MW/jUkMMBXt+NePFpPWpP0fIjrKgaga8
-	 04whJGsE3ljVNwWmhQYGrjDxKZyLtqdm4dqWEc7UQ7zpIvUX1FUuQJUeyPAwr0CS3LQ==
+	t=1796090037;
+	b=L4xHPPDMWHpkDl96IZT2aLw8RcTrVZIpm3lwNKqDVQlRHVllOPs281W4pIzGeQ3+B6Gl
+	 2yekNKdwTEsVsgwsbXX1XJEu3GpVj2vtKQOsOxgjQQSTl6HU2bIuiOw/Ax30CqIR6ef2h
+	 1dg0OcSKDPdXC+P5fRJkf/nTOPIm24FvW4e8kt7zbj7oy4nGd49BLIVILWo0Y8qtHYkQQ
+	 rBAQ0Z02UvzxZFy6K+37n9nUCDlej7SHMUz1gxxCV5ovyceh2bsBsw3s27H5/8NK7TNqC
+	 gkh9Ruidw4bCVwLyESYZe5WzJcE2VvbkjYDUfx1DgrQW2VZbK+jNgkws3bPwv0Fjt9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090037;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qHC834fL4PwkvRMmGlM9nuJiFAPatOvqkIRbRD+E5GY=;
-	b=EBpFN7sy+rt7ZJgR4frcTT2MMBAAnmh59dVlHWoei6IUCAroVVErboyVhzTydZzy1NPo
-	 KImv4LQUJwvaSD1acCEj79ZUqUUY0SH23Xz2sjC78XquH/uD8xf/LRxtMap9RbMzNydFZ
-	 o4NFFUch1HeVqnB2E2R3Y3AXYakk+Lp4tN7/usFCJx09+3dQOCABwtYefeWH5B2eNVn/l
-	 QZbYFDEhqdnUWp/XJal+qMZdj2o9gUQ0aSVxwBVBdbQdVSTse4+fdHPVtoChodPeKKCL5
-	 LZ/MXC+3KFHdJDKuPj+WGYYshb2JDjR7439CZjxtuXbQrrz+kXFgNoZ6/WuDgldfxJg==
+	bh=53Dv0HVCJXFUtTKG2OvsUqMC2pj6rJz3Jl7aEHZEzO4=;
+	b=HsXlWiKj/lHxr+NQMU8TitCyUWYwWfhF5decGKzVHx1gwifLaan6xRr5niQqNhrM0Qw9
+	 9BmEYt4uS0UTk6Hqesm6K7f0OPzQoeTyyA6qXjrkdgicvYgMA43fQH7xBKaBe6tzGoiwH
+	 PuAl7RpqI/7BzFPAmkP9i+l+Hc+pSbOHlNM36thGND5wRHuDM3635R3b6UoS3P+ip2QRI
+	 EZppvjkyWUVOLlbs0ZmsVDu9sm19LBdGpNjvioAQhUkz7+ZJMNM7vUq9jMFL/AaoHmg1q
+	 lDMV9JPN2E3/+CaYkRqXg9y60JV8Cs4rYtQ5oO9lE7HYIrbpKeMg736h7ztVW7etC9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T/wCtmy7";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ve0Ip6c6;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB98606A329
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB98606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D36F606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:53:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D36F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T/wCtmy7
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so115015895e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:53:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ve0Ip6c6
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so101948035e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:53:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090033; x=1796694833; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796090035; x=1796694835; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qHC834fL4PwkvRMmGlM9nuJiFAPatOvqkIRbRD+E5GY=;
-        b=T/wCtmy7byzr0keuf6zwx6hpUhOBJ9hqAhM7F+cTp0M5+3fp34pCPNRBe5IFS71fX9
-         q5ZQadNy1JYkEXI4YQmPmiTna7xdNFWIjaUSWsybaD4T9BZKTsNuKJOWrKuTw3Co+CHj
-         p0pAEaX5oVyXeC33PqAi1XLYnev9chq+hVd5uj1VqJwGv+sN4gtcTW3rDA4Woiyp0lD1
-         e4lE9X2QIl31KTXmofGYbcl9+zPtud7qCXPtsElY33WitTReGY8ojxq2BkI4AAD6GO2/
-         LZkzL1b4hu3yZajk9cC107UvDMcaNoOkTCb9C11lZm5SJF6BjliK9t5Ey9TY7kbcf5ud
-         yRVg==
+        bh=53Dv0HVCJXFUtTKG2OvsUqMC2pj6rJz3Jl7aEHZEzO4=;
+        b=ve0Ip6c6PuXmLXAgnm5kOT7IL6ePfhNpyzEJX7lDYHywUTBGFUi1Y/IQhbuFdxyEQC
+         Y66NzSqnJ477zD6cbPfIcnEQCVrr5+XjzPvZSePYoS1dXTzQQk/+S6awYNF8PrPuFNSu
+         aS7BuuAZfMezG7hjRM6gNWwPbZrMasd7Li5wWT4G/1CXrEFHriy4CWXUlcoMXgNByaBW
+         5MyxcYUtw/KfVgBiBLw5lkZqXyxvtdj9WxCOC3ZajcRGVegRcudCEHwp2mDMrgT71PSn
+         rqHiIt3DAOyK/E9xIlS85dA3RP+ifBaYX0n26GxI8naym4XyezDUe6I+61aazg3nNbMK
+         3dGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090033; x=1796694833;
+        d=1e100.net; s=20260707; t=1796090035; x=1796694835;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qHC834fL4PwkvRMmGlM9nuJiFAPatOvqkIRbRD+E5GY=;
-        b=gK8cjd4u9Bla1nk+W2lEqhhOZYK5dYcSxVKrYnH1Yk5mz+1m7uXNgauDo+XxsZlMte
-         dwOQDsvgWRRcwLIy34M0UXOolFXN8Ii5SIS6AKFZntlHBgTFDsTQL21c4OL9KYUBUb3r
-         LLAmeGaJaBQNizhLa//dNcqSNpuabVaqyQZ+pD1WM0Dd/MoqB44n0wdYTDVG3wsBXzKc
-         g4LiTZ54RfrlUAJCHsAqaa0FSDQxJvWMPfseQ2tbIxXF8PNpXoty16iM84moB4KJJ49x
-         aP5rJ0QmyTZR+faMnCi5RgRB623ZlTizkhPBQMAZ5UkdMKvRkBYIoB+nE/I7ykd3LSM4
-         lobQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjKdtlujBP7AjlPs/8mS+bMZfewiudPo5h747patJGlAO4IhMr6ByR4em+/s0kt0IR2HJAtfMB/Q17sfk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BlGj8UZjitrvbxSXl7QKmw9EvqAWAzJRWZSlZjgeyaPRwcne2
-	MFCRYcgU+3pd3TmFDv2O7aa092mPBvY5vH1OEjPxeNlepoA+UfIhIngx1IJHiHdbIhYTshC9
-X-Gm-Gg: AZFdTZfaFCtxtXZpbt//ApUjOEs3vdZrz7qlkWbLK6BGQLS513Mkg1XP5pozxn/T276
-	fz7CfoljEZjCBO1MmUUscLGgcfyDuc+P7J/jsdL0CWwNninCSASGkZkvk++nHUWTVjgEJAVxA9/
-	ffkE1Dr5LIrV2w3QKjBgm6UE51xdMvCyJuEpvwDFTzRwqWYQua061rjipZLpcxfAkGd7RaNtN62
-	mT2x1ObIDztW7qKb6l5iXTasrOJfnXS7w8AHtFO3odJigmNHOXkoL12vA7zymXwFHsXcKUOm2Df
-	Sc5mAsN3EsRAMuK2R5nmuhgPlmNOOtH84/eF2gWcIxLC1aXQgv2X4vmdEVjjuEMqMTcLu5LDhaG
-	Edje8hZ8TMEz55oOHQfDS9kiqYbxw8XBIFthNhJZt6o9fUu1jdocDi1RkmvBQsAxNnIQ4SxuVER
-	0pXC3OG9dtz6zPKw88FulbkWdcZOpckYKr7zJk6I1AgIH3ARGSZA76l98Dm6oMlcmUCeh3eqviY
-	XSoX0jTR1eoMVJgQAw4Zxva//f0UHVcfKIT1z02zgZZ/iJRHAQpMxO6CVNG/Oqg9SLtRm48iS+F
-	L/87lLdnNlLWetXVztEI5DVYrJaTQjmXrWWImw==
-X-Received: by 2002:a05:600c:5303:b0:4a2:fe11:9a8a with SMTP id 5b1f17b1804b1-4bb88786cfamr688768295e9.0.1796090033560;
-        Mon, 30 Nov 2026 17:53:53 -0800 (PST)
+        bh=53Dv0HVCJXFUtTKG2OvsUqMC2pj6rJz3Jl7aEHZEzO4=;
+        b=aqKahaly6+tSFDwLSfr9UikSRPHxwNcHSqgnSENgyw95QMkAdLeq+0g4KMPzyE4dW5
+         OMH+8zYUwKiIcKyNi38KX6rgbR1t8IJbyNoFRSiZsu7l1KOVc2O4ierPU44lU8rnC2HS
+         cv7QNf3JbiDihhLo/41rO/c34lbuiPUzxQDfIyhNXDi8JPf8qbnvQhOXhLoiouaozxzW
+         jdF4tAoqr74ijIHWCSkLEF5nYdNczylQ8cZKpmxOkJC9pdDD5mjb0pwNQID/rBZY/RL9
+         GA9QpHvXO7a+iK/P2FX9tCcyWpzH1bxAYz+yKNqayGrqz5AZA8yWgu6x84WiPXD0CdL9
+         Ow5A==
+X-Forwarded-Encrypted: i=1; AL+hErH5Vbo2Q0GnO1xXNVCjAfbkIHftHZ9BfH43jvl8Cu1gxdVT2dz7YZiV0+S8dG0pnZ8xeT75QGe/xtYckPs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WrhfiFnmkRDtAu09V3kROuR0fcivEaDoH0+jmBbQFvB5lDlkl
+	hn4o3cKITO72xw89HCfmiWkMXPto/UXh3HDBMlcIVXqpWR7eiPy63s8T
+X-Gm-Gg: AZFdTZfgCXufnf7KOVQlM7fGzIRHpHovbD0zLViiI2nLiRZ72gDEA100svIfHdXQbCB
+	wU3fVKc8iPoIsOQDH8p3h8QCELAYBNrmLJAdsOswAFYMGptJ3OsV2P2KYqoMPRGhmNXtl5kGGIM
+	HXKghHnkZAc/LwcRsJT3BRYwqWgPA85vvv2cxh1kmlyvk5JfDcFDg+gC9lwWwf5ttny/A9ulHLR
+	4gUovoWYgC4AbFc4z0rly7ZTAN4A/Fz8UiH34pmJ3nzQ1rlkB2Gj92UPL9M3HD/0PtfKNn/YAyN
+	7sHAKToSvjx2a0lpU8+giawRuON0WH5nirYmE/iT71sKrduAAsJRggnFEWCYkPHlBm46oejyrNI
+	0Lw03eIdNfQ9F6gdTfBFIbMAqVeT3qw9Yy1ZkdUCrrkneyO1OoTbTJFhpZx6WojOYe3hJrO39H4
+	aeFyc8n2GH73uWtLTVQu3MME2aWuP5jtfPKAvPv5ADY7+46EIvjTQDUDx/bNREFEtp3al3IT73j
+	0ZY0eqv/Qmhy99Vlw9gckmYno3l2nxryv8sCS4iwIvyaUv+rgpGKFvrGX/8kmj60hFPKGdqAXb+
+	prV4dvTZcraQpSkwmoqeQLH+HlzPKqEqpoDtxQ==
+X-Received: by 2002:a05:600c:1384:b0:4a2:1612:6367 with SMTP id 5b1f17b1804b1-4bb88816c44mr709797675e9.15.1796090035518;
+        Mon, 30 Nov 2026 17:53:55 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.52
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:53 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:55 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 41/43] exit: Use THREAD_SIZE_MAX for lowest_to_date
-Date: Tue,  1 Dec 2026 01:52:13 +0000
-Message-ID: <20261201015240.1017259-42-ericcurtin17@gmail.com>
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [RFC PATCH v2 42/43] tracing: Use PAGE_SIZE_MIN/MAX in the uprobe check and undefsyms page
+Date: Tue,  1 Dec 2026 01:52:14 +0000
+Message-ID: <20261201015240.1017259-43-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -101,31 +105,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Curtin <eric.curtin@docker.com>
 
-With arm64 boot-time page size selection THREAD_SIZE may depend on the
-page size and is not a compile-time constant, so it cannot initialise
-the static lowest_to_date in check_stack_usage().
+With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
+constant, so it cannot be used in BUILD_BUG_ON() or as an array size or
+alignment.
 
-Use THREAD_SIZE_MAX, which is an upper bound on the stack size and so a
-valid initial value for the lowest free stack seen so far.
+In trace_uprobe.c, MAX_UCB_BUFFER_SIZE is PAGE_SIZE, so the build check
+against MAX_PROBE_EVENT_SIZE now uses PAGE_SIZE_MIN directly. In
+undefsyms_base.c, size and align the static page[] with PAGE_SIZE_MAX;
+the memset() keeps using the run-time PAGE_SIZE.
 
 No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit e4b475ad2b5c70b4fa666356ca309ed3ec0528ed)
+(cherry picked from commit f68b4569af533a62d3da83ffb3141256868d1c70)
 ---
- kernel/exit.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace_uprobe.c   | 2 +-
+ kernel/trace/undefsyms_base.c | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/exit.c b/kernel/exit.c
-index a8453363d1fd..4a7d792f69ed 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -847,7 +847,7 @@ static inline void kstack_histogram(unsigned long used_stack)
- static void check_stack_usage(void)
- {
- 	static DEFINE_SPINLOCK(low_water_lock);
--	static int lowest_to_date = THREAD_SIZE;
-+	static int lowest_to_date = THREAD_SIZE_MAX;
- 	unsigned long free;
+diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
+index fb7991543db7..d7ae99294bd0 100644
+--- a/kernel/trace/trace_uprobe.c
++++ b/kernel/trace/trace_uprobe.c
+@@ -1019,7 +1019,7 @@ static struct uprobe_cpu_buffer *prepare_uprobe_buffer(struct trace_uprobe *tu,
+ 	ucb = uprobe_buffer_get();
+ 	ucb->dsize = tu->tp.size + dsize;
  
- 	free = stack_not_used(current);
+-	BUILD_BUG_ON(MAX_UCB_BUFFER_SIZE < MAX_PROBE_EVENT_SIZE);
++	BUILD_BUG_ON(PAGE_SIZE_MIN < MAX_PROBE_EVENT_SIZE);
+ 	if (WARN_ON_ONCE(ucb->dsize > MAX_UCB_BUFFER_SIZE)) {
+ 		ucb->dsize = MAX_UCB_BUFFER_SIZE;
+ 		dsize = MAX_UCB_BUFFER_SIZE - tu->tp.size;
+diff --git a/kernel/trace/undefsyms_base.c b/kernel/trace/undefsyms_base.c
+index 37310baf706b..01b4f1913d61 100644
+--- a/kernel/trace/undefsyms_base.c
++++ b/kernel/trace/undefsyms_base.c
+@@ -14,13 +14,14 @@
+ 
+ void undefsyms_base(void *p, int n);
+ 
+-static char page[PAGE_SIZE] __aligned(PAGE_SIZE);
++static char page[PAGE_SIZE_MAX] __aligned(PAGE_SIZE_MAX);
+ 
+ void undefsyms_base(void *p, int n)
+ {
+ 	char buffer[256] = { 0 };
+ 	u32 u = 0;
+ 
++	/* PAGE_SIZE may be a variable, which the hypervisor provides */
+ 	memset((char * volatile)page, 8, PAGE_SIZE);
+ 	memset((char * volatile)buffer, 8, sizeof(buffer));
+ 	memcpy((void * volatile)p, buffer, sizeof(buffer));
