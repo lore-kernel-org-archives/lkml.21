@@ -1,89 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.90
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164555;
-	b=vcVW7u1HEs+Zti/FLkQk9mXQ/x/jEy46wmm0bBgj10C4IddbWh10a68EWBjP4fwS3vJw
-	 jaqHvPsZlVTYSrrD3XKJe+VnRYygpx9tPf7kDxhCPULjpXIVDCA/c1M4csaYZqqvtnPB3
-	 qLMx6qiVgriWWQTKU2mm5GX1FI7j9Lp/IF1Qqn1iAOMMAixomla2l5lpXqvHSiMIbh73w
-	 sBXOS9/jHZFrH0Cm1j6UjfsLhZswe825ZfD6EXg26OF98BWGpEJE47h9T9CQM1/l+Gh6V
-	 WqCQLW+xkRR0ZDlmZgO4mrNUwktgXmHkZDWaIvHAdgirkOpKJJ+i40z8fJbcnzhQcqA==
+	t=1796164589;
+	b=j7EL3hc/gOBKeGM3YL60y+WXRSxqtlx6RAmhuPkbHYtjAOhlwjafsqBFPWuwxJ9nWwMP
+	 ytY+qnzrfj6IuMp05Jmy99qmnaI0o92YhjtpdKNieJo3+4H8/708EAflHZvDzgbEJq41R
+	 mP583BzgoFcp1WDkU+F7xxRLF5dvlZVe7qOFqCE0owLDbatvXw6RXbOTyJ0lyZutwjvZz
+	 2g85jlrs4J0pc+j9Q4Gc9K6gOk8r4XEiphsQraPByqDwVqlYDOZIjpgWnuFXh3z73iNRA
+	 zbBcIJqRotDnnhfJB3/6aVe+dA13KVP/5+EhWeifimjHSDVGPbJrwdjdo6hyA3DNIlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W8uqrTqzipUAyJYrx8mfzg7xK0kLaRUr/8g53ITVbdA=;
-	b=ed0WtubCJg9ygFEuAKIFsP0Izb1mDbtBg8B96FJyK4axa2+9LfsiE7jWE0XUOkrBv9/+
-	 EoPItrdHGRfqudjV53n9ng9VG1vo9Q8gHp+tw/UeNN6V24G5lMsRhXUlNC8cPlN0SwAyk
-	 SsHylca02ZV5eeDcJmRqxW4UPK9W64pNDqVZ0awXINX7ua8IHiKA5r1syI4xUYHmmrCKq
-	 mIPKonE0iPl/d31Kw9zNTj8lBUjzEB3xNp/Gcd5w2A3/syzaWxH6YOou8aNDeZOKq/R+O
-	 V+AYo1hro2yuEq9l2h++OEPgldj24vTyEMvVlh5AyfFYSZi+CjaCLJE/NSUqfqxkaNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164589;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=TAbToZKeJBqG98NxiC/f3bwMEWzBue+KOj7EUoC18Ss=;
+	b=nj8KpNIugdQAqMYE68YAvF1RUZhjtQbUVjxr4OqcW4TzdtNz9k6a8Qhxyioo/eSC8dKi
+	 56mK2dIcGw1PT4GAkK+fg/NfGSaZAH3SYPRD9biaHfJQoxyC9OePeLQWPEUVJGEAmoUim
+	 p28ZOfkrnL7539IAo5T8k7a4UxQm7UpnmFWBxJ0ZDBYCdZpbea4gv/zCcC6MU10/6uipG
+	 nygsaQQNOs/XXfKlb9lNW4c/uzppLnO6AyOkqdFxJj1pN1I0S6tNv/ZTAszAgt7QyVFkP
+	 +Yy+jrer9uelD3J56eKgppjGR2f2U7n17qkTRkalt0mgv/h1F7Smrnj8OfN+jwVdF2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yB6M5o43;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=schaufler-ca.com;
+	spf=pass smtp.mailfrom=schaufler-ca.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qp13muwZ;
+	arc=none smtp.remote-ip=66.163.189.90
+Received: from sonic306-28.consmr.mail.ne1.yahoo.com (sonic306-28.consmr.mail.ne1.yahoo.com [66.163.189.90])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B39C606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B39C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F073606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:36:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F073606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yB6M5o43
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so127360625e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:35:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796164554; x=1796769354; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W8uqrTqzipUAyJYrx8mfzg7xK0kLaRUr/8g53ITVbdA=;
-        b=yB6M5o43fAQDDegXr0qn4Z1049odhr561ZiR0EWTSGQSSb2dsk16qOmUiVuS/qANDC
-         Q6J2lvd7hzTjq/VsVaTF1Oz7Vbzzeod1dipi2fVZKDnbDUpSll3SJLvEa2ffNcc33/fE
-         qvkv+vepOb9luHa+0e1fYpldWJ6dZZuSzHYdR2p+Ts/rG4kaiecJCIptPiAgvLQWw2LW
-         iy6Z34MD93tkuuBmRahR6QaPDMGbrlUwMmgVXle0LOd6GxTqiTzNgiLeIisoQUtxxfYW
-         qhLDnl/T8Mh678CLV4oVcarSjr/JIA7F3YpvP9nCg6Rpm4qO6RUPtEWjubLa1Y5+BYo2
-         Vn7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164554; x=1796769354;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=W8uqrTqzipUAyJYrx8mfzg7xK0kLaRUr/8g53ITVbdA=;
-        b=ScEJYsuYj0cmlay3SfPLzuWYUCg9jqj5kUQsQMh8JvGMBHKwqAFyAJCuxT5e2kWYI+
-         hkGvue6Lmg4xgU7SYXy5KUerqD7dHlF5+Ir9N4YUBDKWvCxpnsiLc2H8Gzk6pSYev82V
-         xgsZ0NHUC7VFVps8SWBkfaRtycKJPcG1DyLavKcnG15d7DCdd7nhnLz0sb3siaRD6DWi
-         Hcmc7zKjP55jgSyEsX7ij/2a5MEXNaqZqrvIorx0CLpws94lhrHKdTCscOtz+sMHhgHR
-         G7WWPENLajwZ6p3IHob3DBSUmyE0x+mBMSU32y4KVi0QRzdgMLjgcWi01j5kgQNbhLKT
-         U3wQ==
-X-Forwarded-Encrypted: i=1; AL+hErGXkUPYvUc8A/c7eq/FS5PEdAj4ps2q7lPNzE1j98cHZT6yWgBfLlC37LLwp2BAk84Zm3ONcuVUuLKEeNI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//k9Ru/QqGoAIPWHdNppwZl2eSlnabllcVBpOg54t8Z+3wbS5L
-	r/fwkHJHGkDDsTsk3/ByewF0tWui3HRSVmcIDDRb4cNCTc4mHLojrERd79Krwm2ytcw=
-X-Gm-Gg: AZFdTZfTXRvzLcTVyVOyOqR5h+GexpzanBmh1rz8J9qGECkfVssdbDXkdDxYrgGEgWo
-	MRRkZc027Mp/Ou8/RkjnJ/X0GCavGMevZJbT9K5eupohXAJ+/oQs0RNQDoExL3Xs/OmqO0O/vcc
-	8E9yMoDyqWn//3NIv3ds4njrdQI7mvds8XL8E7cz98U25SYteSaPrLQLJFJddxTo0Svwz1EDDUc
-	WMHa4hGBorcXwdd/UlhjB/WKtP/Ag0avxZW9bIkRESrmXhQtqlsjUgy9UADKgD+ravsCMMGnHSS
-	9YuyovfLU2Yxiodx4otADt2rtFGtx+G1wQ6o4zOCSreQKp95qBUZSkxC0VH4K4Dk9Pl+ac8WTQQ
-	cA26tFDjQhQwmRBn+u0UHbgO4ZbW2cQfyRDEhI6wCGuglNPRzRNRviZTVYQ7sEOySEJtJU3Smo/
-	2k28pHSYQqXFXGzP0o0JJumRzbSEPKxsYTbE2HZCWZTn0LYUx/Gn6iRh2EoPQwn4IZGtWRb7vXT
-	1opFwsRH7P1gGziscqwJDkRkbM9eoBZh+z/lSsMkTaAuODAuZkmuqvy9xm2bM1dm3q1IwAWTtED
-	h0H8d4qrRQ2PP/pVhhagJZ/Qexhhe43jXvzf5iRFLoqwuwRzMkFPNEfh5GH53Cqu0gJNasH/WQV
-	QLmBEewYcSwYKE47NwxyFLeZ2UNlPvvypxpmOdFGg
-X-Received: by 2002:a05:600c:64c7:b0:4bb:68b9:f610 with SMTP id 5b1f17b1804b1-4bb887ffee2mr732457745e9.9.1796164553660;
-        Tue, 01 Dec 2026 14:35:53 -0800 (PST)
-Received: from ?IPV6:2a02:2f00:10d:8e00:f464:a44a:1989:c4a1? ([2a02:2f00:10d:8e00:f464:a44a:1989:c4a1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1414264775e9.11.2026.12.01.14.35.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 14:35:53 -0800 (PST)
-Message-ID: <7f7380a6-a05d-4857-9be7-f01b69cbdbe3@gmail.com>
-Date: Wed, 2 Dec 2026 00:35:51 +0200
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qp13muwZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164587; bh=TAbToZKeJBqG98NxiC/f3bwMEWzBue+KOj7EUoC18Ss=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=qp13muwZzax1QLnKxNPBqyUQXrzbwaAK5Cqzu3JGgv1ux1NDMDAwl8dyCNyGyPZXz99Xe29x3B3hqQcHDpgnxuyW6KrgDpia0FW+vY3MjZG/dLYrKmtEY06rIO8BlpjyNcr0SE956nAZzPTnpHvB8PqSC8bY3EsrbxOG2vDtIe8ZMTZmPYgN//9oa0KwBMXO4ddh8UzPjZRnTNcDyiLLD07GAneU6qYmdWHRUcqIvbYmcALwNw402dtZDwu+yk42GMbA6adl8/uhjnL/8+SAzxk6DSlumd8F6AtXYFGMHyreK8hPcaY3leI1YHL/PlT75GbzaFl7QowZnYYSg8lIAA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164587; bh=bOWY1jc0D80ewVgPeEJOGlD/EJ4r8Nrlt1JhgQIkEyV=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Zk/oKN6CpNPMslsiae/JlXo/Ka2d95WBexr7qtDe9RYdp+ozZXvVxgXfbCii56jI6CoEnYDct+HkA7EScZDQMXh5oCF89W1ZVl4+IWkBeBisw4MR4PKZxkDi0e6kj5xbph3/vR2M7sJOoUvYl1jgc/0sd7Xga+eLQUDIAByYcmwPl8UyLZdHAtHERzJsjh5z+2ZLKdR3kFV3IbNZiW8GfK5NxdlDBBazbHV4oM/8inAt1toc1orpCNuTsLYaF0yTV19njZwjg/ha6m64xIjGySNG+LxlAFKqF6pYfPniDeB5Gh7LRmqCeETZOSMuML/CLlX++S4ElyRjILZXAa50aA==
+X-YMail-OSG: 5aUbzSsVM1mtdh5eiofEGbbxWyX4aCvuKnaJZIghjqbHbop49_YsZQXzi7_Vs6D
+ 4wt6pKQDIoTm1ChuQR0kDOWAwedvCuE7qk5sDRTniLi9NMTJYbTQxUnIonlbjNIHIgPhwQ1O.w6z
+ 8N0ZeYJY0QR598EpBfMQ3BxbGpY6qBAagCw3G907ZI4U5a4.d2h4gACSKUOGOKn.GbDFPUM7GaoT
+ d8xkkxoHhvzmaNus7UcFA_zwiggbn0jQDUhuy1LaojOguPvkOmGTcE7XD2xN2_W9V5IxhpTuDmCK
+ xmPh3d9aaTF529bjjkZVWxKWwBcBRFqcNggLl2Rnb6wvowwK5zV1bGRk6JwMhJ_vHOUFfMj1NCqp
+ 87Tp3Dg0e6O6JnSOAbqcv.1fRBV8AQmRFpfp8db6J4kUxX7mnhgfqyEvImAnjzDKhHIWn1tWIGj4
+ G2jSnsyOUKWzTkoRQFdc_ntPEXVIxyWBsa.gjPwE60HSsfef0Px.DR85ublTjWnYoilq_afa8Vwo
+ .oAas3Me11pEy3rhaymRrxeSxUzmmuiENBucSnrXIBflJQ_0aeuZ9vdA52X.EzRbWDPafx7SDzlY
+ xNimYTiVnpUhEffV9aq.9WWIwBhKiG76zmivc7NDKxgGIGSGcqM7NiMtkLAV88QjxzQE4Hozyw_C
+ EB09eiq5CcZ57JkWvPMI0SoWSl3lpBkPzcH_A1319Tj4xMnJvZV9tidko0XaBc2wIMQniwf5k3eu
+ AxeR_Rp4igMIVN5Gvtsbk8n85oVrBguAZ7E25bykt7OJScQk5PpPy8RAx5jKg.MqC9YO4VsNL7Vi
+ fVvYMh2X4h1OvDvSyjy5tHAKWkVQ1hLQJFv1Dk6URxnoEuu7rzwhriu9teXzxzJwCdMBXkP6Aph6
+ dWePAIDDl198R5PmefCFKkndSbJBtui8ey_dkIJBO.7o2HGBdqiE3ELNZp8G..PM6H1ceu6UuDwu
+ 1jVSl9Zx3.T5EVnPkUabYc4tG_0qgUgP5TmW3mE9HXn1ettTO_JNDVm7SH5K3bJh7OyVCsPbn2IY
+ dWx1OS0umYFsCf61DtPlaePs9KqLd2eJSjiKWC7kakdehuqF6sDM7OOu7ITzWiZZRxF8i.5rG_HD
+ bXAFTp.F9487NV2jyGlwBjBa1ellKpxKP1UpHpmB_rr72wCESuAJZpjqZQs3UNKaabDvql3oSgni
+ 9f_hu887zt2qOfrsy194UUb_1_nEbyUds3Fajjxok1wrZwrX4SJMsOi_lIv3VwJ_1UwYdXq9w5D.
+ BCfkdpRtZFTFCFHzPwsP26H_BjOMCKk.i8gOdr5ApYlJC5bGJ604cTDxne2lMZK2QYeCvZ0z1oPh
+ Tj3hZjZXO7G7jcHxawu8LjGS5bM67t1sHMzCUtzP9z3CYoJ3H8ewYvQDTfMzYk7Ea61Sf9RfzP_N
+ me7mLIOOaCHrV6LUmOTafA5yc1PYcJHpqXfhIZWmPOCz0lYCpvKxuOCx19.ZKDlX1RXW5px1SHBp
+ 6NPr.d0JocBEfQkQlsGZ.J0bblGvR6xxtNIb75bokF5dROeQEOafxW7UH3spoe52ihdgwR4EY1gc
+ I9yHjl6mgcUFYNLt6CWy0bR9I5xMxap6KT5Pe5efLpDPfCNqB.0i7VMs8gk_Fnq_VrkrJBxjzXjm
+ etIXjt0_kGBcEP4m_77QQ5LSp.68If5nQhBjJ_l1PdthHdpD0ERpZBN8dGRxt02e4cpRaAGPFRKl
+ a8lImtT71goTxuVgY2OVRvEw48b8ROk7D96leHJtCKuZ.Zjp4eAhbt9a_LMOa4QbnFncsa_y.KFk
+ 6thZkIGRlfkSCciAN4A_8Dm4aV7W.HyUVW.6lwcBxuKakqxmjW4SPQNgIRT_q0AzartRSey.8VQp
+ PQVkJVZ.1DRyzkuyRTkXrvMTf2MXWwAFLTPh4DeoCpmBnpkjytgKKJKTzy8kgIAoGP37t3BOhUoQ
+ EEwifzOIFb6tj_GKj9oxFku.I8zW4qrEH5H2SrdNv.Wxk.WHxcwnEUyqQAJFpFnHoZH324luCU_p
+ anUwrzSdVmcddG_f7To6wWUHhBu4HDRy0UK7ok7XWkJ.J1eWxwW_aFueIih03IEvIBXJGV.aR1eg
+ eOnhIpFRn_mG8hQ4ZfAKwTueVlGxHhVJcOjXWwiURBO_.wg_KfnOb1rEHqIOdshGNlV7bj3P7Yw9
+ ThbxZ3Zj9v1ge2lgfZ66pwStZcffle5Hcl1UREHNhtxz8ymz28F1jpgDINKmDaJhU0nIYXGzCQ4F
+ PFoLTbqcxD6cc_mPAMyUCkxiyMnmJOXmqxF39QUh5vAmXKkc1liNjahe2PmdMfOXHZNx8t0zJSwb
+ 4h0w-
+X-Sonic-MF: <casey@schaufler-ca.com>
+X-Sonic-ID: 3610b343-ac99-4ef8-a46c-209b1439e6c7
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 22:36:27 +0000
+Received: by hermes--production-gq1-7c58b65db6-scvq9 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5790706e470f103bd1c35caf4a907c52;
+          Tue, 01 Dec 2026 22:36:22 +0000 (UTC)
+Message-ID: <75a01eed-8f59-43d3-b681-7b54c92ffd1f@schaufler-ca.com>
+Date: Tue, 1 Dec 2026 14:36:19 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,84 +85,119 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] ASoC: wm8962: add GPIO interrupt controller support
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com,
- cosmin.stoica@nxp.com, patches@opensource.cirrus.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261127170039.663-1-laurentiumihalcea111@gmail.com>
- <20261127170039.663-3-laurentiumihalcea111@gmail.com>
- <aw1dQupJ/MdlTDkz@opensource.cirrus.com>
+Subject: Re: [PATCH v2] smack: mediate file attribute syscalls
+To: Shawn Shao <shawnq1@163.com>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Casey Schaufler <casey@schaufler-ca.com>
+References: <20261128082823.3074924-1-shawnq1@163.com>
+ <9cd7e2c5-22a0-45fc-ad41-56bac8bcbbeb@schaufler-ca.com>
+ <20261130074845.2537541-1-shawnq1@163.com>
 Content-Language: en-US
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-In-Reply-To: <aw1dQupJ/MdlTDkz@opensource.cirrus.com>
+From: Casey Schaufler <casey@schaufler-ca.com>
+In-Reply-To: <20261130074845.2537541-1-shawnq1@163.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
+On 11/29/2026 11:48 PM, Shawn Shao wrote:
+> Hello,
+>
+> Thanks for the review. I added kernel-doc comments to both new hook
+> functions, including their parameters and return value.
+>
+> Smack lacks the inode_file_getattr and inode_file_setattr hooks. As a
+> result, file_getattr() and file_setattr() could bypass Smack's existing
+> read and write checks. The patch implements both hooks with the same access
+> checks as the existing getattr and setattr hooks.
+>
+> The reproducer runs as uid 1000 without capabilities and changes its Smack
+> label to Subject. A stat() on /mnt/secret is denied, but file_getattr() on
+> the same file succeeds. Subject can read the Control label but cannot write
+> it. Yet file_setattr() clears flags on /mnt/control. Ordinary
+> open() checks continue to be enforced. With the patch, denied calls return
+> -EACCES, while permitted operations on /mnt/public still succeed.
+>
+> Tested source:  v7.3-23903-g7cd8495c0f162
+> compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+>
+> The CONFIG_SECURITY_SMACK-enabled smack_lsm.o build completed with
+> KCFLAGS=-Wframe-larger-than=1280. The kernel-doc check for both callbacks
+> completed without warnings. The behavioral reproducer and console output
+> are unchanged from v1:
+> https://gist.github.com/shaos26/fbf8b7f663ee82593d7d41623aa2e2c4
+>
+> Fixes: defdd02d783c ("lsm: introduce new hooks for setting/getting inode fsxattr")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-On 11/30/2026 1:25 PM, Charles Keepax wrote:
-> On Fri, Nov 27, 2026 at 07:00:38PM +0200, Laurentiu Mihalcea wrote:
->> From: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
->>
->> The WM8962 codec provides two GPIO pins: GPIO5/GPIO6 which can act as
->> interrupt sources. Therefore, in the context of Linux, GPIO consumer
->> devices (e.g. in this case, the sound card), could make use of these two
->> pins to handle certain events (e.g. HP detection).
->>
->> Add support for this by modelling the WM8962 codec as a GPIO interrupt
->> controller.
->>
->> Signed-off-by: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
->> ---
-> Should this not have some sort of mechanism to enable/disable
-> this functionality? This is a fairly old part presumably there
-> are many systems that already exist, seems bold to assume all of
-> them have connected those GPIOs in this way.
+Applied to smack-next. Thank you.
 
-
-Hm, I think you've raised a very good concern. I think this feature already
-
-depends on the fact that the user has chosen to configure GPIO5/GPIO6
-
-as GPIO inputs (via gpio-cfg). Otherwise, I don't think they should be generating IRQs.
-
-
-I'm basing this thought on two things:
-
-
-1) This quote from the datasheet:
-
-
-"""
-
-GPIO5 and GPIO6 pins can be configured as GPIO inputs can be used to trigger an
-
-Interrupt event.
-
-"""
-
-
-2) In our case, GPIO6 is configured as DMIC DATA input. So far, I don't remember
-
-seeing any interrupts misfiring? Not sure if this point is valid though as I might
-
-have just missed them?
-
-
-That being said, I don't think having a mechanism to enable/disable this feature
-
-would be a bad idea as it would give users more control and maybe protect us
-
-against some weird configurations that would somehow end up triggering the
-
-IRQs?
-
-
-The way I see this being done at the moment is with the IRQ mask()/unmask()/bus_sync()
-
-callbacks. If you're OK with this, I can try to implement this for V2.
-
-
-Thanks!
-
+> ---
+> Changes in v2:
+> - Add kernel-doc comments for both new Smack hooks.
+>
+>  security/smack/smack_lsm.c | 44 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 44 insertions(+)
+>
+> diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
+> index 3a4a33568297b..493d66f83e96a 100644
+> --- a/security/smack/smack_lsm.c
+> +++ b/security/smack/smack_lsm.c
+> @@ -1311,6 +1311,48 @@ static int smack_inode_getattr(const struct path *path)
+>  	return rc;
+>  }
+>  
+> +/**
+> + * smack_inode_file_getattr - Smack check for retrieving file attributes
+> + * @dentry: file to retrieve filesystem attributes from
+> + * @fa: attributes to get
+> + *
+> + * Returns 0 if access is permitted, an error code otherwise.
+> + */
+> +static int smack_inode_file_getattr(struct dentry *dentry,
+> +				    struct file_kattr *fa)
+> +{
+> +	struct smk_audit_info ad;
+> +	struct inode *inode = d_backing_inode(dentry);
+> +	int rc;
+> +
+> +	smk_ad_init(&ad, __func__, LSM_AUDIT_DATA_DENTRY);
+> +	smk_ad_setfield_u_fs_path_dentry(&ad, dentry);
+> +	rc = smk_curacc(smk_of_inode(inode), MAY_READ, &ad);
+> +	rc = smk_bu_inode(inode, MAY_READ, rc);
+> +	return rc;
+> +}
+> +
+> +/**
+> + * smack_inode_file_setattr - Smack check for setting file attributes
+> + * @dentry: file to set filesystem attributes on
+> + * @fa: attributes to set
+> + *
+> + * Returns 0 if access is permitted, an error code otherwise.
+> + */
+> +static int smack_inode_file_setattr(struct dentry *dentry,
+> +				    struct file_kattr *fa)
+> +{
+> +	struct smk_audit_info ad;
+> +	struct inode *inode = d_backing_inode(dentry);
+> +	int rc;
+> +
+> +	smk_ad_init(&ad, __func__, LSM_AUDIT_DATA_DENTRY);
+> +	smk_ad_setfield_u_fs_path_dentry(&ad, dentry);
+> +	rc = smk_curacc(smk_of_inode(inode), MAY_WRITE, &ad);
+> +	rc = smk_bu_inode(inode, MAY_WRITE, rc);
+> +	return rc;
+> +}
+> +
+>  /**
+>   * smack_inode_xattr_skipcap - Skip the xattr capability checks?
+>   * @name: name of the xattr
+> @@ -5185,6 +5227,8 @@ static struct security_hook_list smack_hooks[] __ro_after_init = {
+>  	LSM_HOOK_INIT(inode_permission, smack_inode_permission),
+>  	LSM_HOOK_INIT(inode_setattr, smack_inode_setattr),
+>  	LSM_HOOK_INIT(inode_getattr, smack_inode_getattr),
+> +	LSM_HOOK_INIT(inode_file_getattr, smack_inode_file_getattr),
+> +	LSM_HOOK_INIT(inode_file_setattr, smack_inode_file_setattr),
+>  	LSM_HOOK_INIT(inode_xattr_skipcap, smack_inode_xattr_skipcap),
+>  	LSM_HOOK_INIT(inode_setxattr, smack_inode_setxattr),
+>  	LSM_HOOK_INIT(inode_post_setxattr, smack_inode_post_setxattr),
