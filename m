@@ -1,53 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123986;
-	b=Mk1CRnHpYzpWi8HbhwdO9qVNs9yNxfgct6SqCIejSkno6g2SLYLIxpQphe6rM7rv5lQp
-	 gvc+gAbpb8gn0XBUlmkqc+vbnQxWqSZiuY+YNpuOC6OHpLTZyciILeaEiB4UY3PDly1QA
-	 70BFtURnyXR/NdLZfQirO8nxXAsEgksaaQ/dgy54dXbL7IhcUrAh/vqH/Nqv/CIZK+fm8
-	 sKRcJYlOKhvC4EJ51GPQOv5dYpavCzZ/SvvL/OUCHucw6gYpO8KpVmDMRuXL5nX280mEo
-	 Y+J8jLJumd314sL5ulOmvCZVZgGZUQZLNGMXp8FMmtn0IbM9zhxthO+cw2EafDEf7jQ==
+	t=1796123981;
+	b=VL8emi7NdBn/mFuXf0XwY+zH9g4dvXDdcH6oy9+7LjdRTldCtAqKP0j+NVztbLI8EMG/
+	 LrblJLkXZM2+fX04WWmjtn5/jZn2USbIgpdRpJ5TOlhWhkz3NWYLv2Izix6vxoXdkSIRQ
+	 stCBsjypnuZnru6KdpXN3LKnAoHYEMmhuQMGeE7NBfdcmg7hB2e7ZCddVRlvkyRvmwPdZ
+	 ROMp6gTP443pz/zSwbg2d65hxo7OJKs8nmXqwnGT14Agrpk4h5N1MuT/V2QSQ5k6nXuiA
+	 rbbVZKgZ86kqFJqFCWMeg/wn9cPMtuRSXi+9hzNLR9ewz1PK/Kxy3sBHu04QPsTrW9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123986;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=c6Nhp3a8csHxk1CEeVzY7Ln1n+LaLkWYm3LdHdE1x9c=;
-	b=dmiLrIfI/VHBVQIxi79B9lwEZCgg5VpBjVajMRaj1H/VgQz1+uQn1a8vGPF/fm4DwP4R
-	 Yvud9aKzHUZtEQzn9s03jrk51UKyRMe7c2jwyXsAaL9CxtZIsvRHKglYE3X6uWSmiijOP
-	 uS2ydUtoGgNmoH2y+k2vz/8GWl9SbBbvUDGox2wRnr7B1XIOTHE0BsNNHagOCkyHna7oR
-	 bXAT1BSnzik6A41gY4/LNUQyTJSEg5T72Na/wQwfSOO4++z9gmjQIcYObFDDFoco9Lvfm
-	 /jhqhw4m2g6FsRESMMC7+gtYc0KTZ8FOR3hef2vKp2hFqdh6ufiyr/HbSLLgBhxXzgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123981;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5ZV7thRVQvF5BDC5PWzuPfMBpTLHh8uzAYBatrmDBK4=;
+	b=47KyU8MVHjW7JNlhHVaIo8uDxRe5QCvSPrUITi/1NI1QCRctDIumzZ0AjvaGzrLKCgYs
+	 TqA9gqbeRq7TT5lH6T2IP7LUfd6SWnzcuNdyGU6OaJtlwo6zAZo7jFmtmqldP4nxRy32g
+	 jpfH6ltR5v/h+McBYU1BcgPjmF1QctktWsKgiheVMpXlJ8IbWv+4agfLfYZKUj4u8eJqG
+	 k5iqZMUTqUVuKRzQ++18sJzWHGHv3NlS3wkfRkxF8tGvtn7FyWwGDILnvFXBxtEO8TpzE
+	 a6P90iEN8keeYXEVzidLFot237TzaJfYTjulBKBg0WRH+lmffsyR+X4KQJxHbMEV49w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1sqogeG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFjabF9j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03EF606A329;
-	Tue,  1 Dec 2026 11:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFA5606A31A;
+	Tue,  1 Dec 2026 11:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1sqogeG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8BC31F000C1;
-	Tue,  1 Dec 2026 11:19:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFjabF9j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97B641F000C1;
+	Tue,  1 Dec 2026 11:19:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123985;
-	bh=c6Nhp3a8csHxk1CEeVzY7Ln1n+LaLkWYm3LdHdE1x9c=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=T1sqogeGzpv8oQT5w9CfiUzK6LAM9VVk9orISNRH0FceT95qxvZHCFu+sspBds8YH
-	 1E007mdfh2548jRzQDSTvsAoRUrjcw0MHIsjlZOT0FTpvF3saIf8EnOWUQRHpI9C4g
-	 qADDQJv5Z9ZKNClAVLnzXfFTjNICffstBgMQXMOsQx87OsdsO2uHU3NqZRntNft28D
-	 HDJ7ly5HrhLR0qQbz6hYPSU+v5Kc7vmkHYvR0XMsyAWo2XLO9chnfTOXkGIP7P0Il4
-	 lnMumaPPDfPdc2Yt75wv7X9y9LcD4MBsnPrqt03wSUrnJJKicUxVyXiKRNiCjEkNXR
-	 qTr7X8aZkX9nw==
-From: Mark Brown <broonie@kernel.org>
-To: lgirdwood@gmail.com, Pengpeng Hou <hppiscas@163.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261130131710.81970-1-hppiscas@163.com>
-References: <20261130131710.81970-1-hppiscas@163.com>
-Subject: Re: [PATCH] regulator: qcom-refgen: select the MMIO regmap backend
-Message-Id: <179606487631.253439.11969167382263236426.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:54:36 +0000
+	s=k20260515; t=1796123980;
+	bh=5ZV7thRVQvF5BDC5PWzuPfMBpTLHh8uzAYBatrmDBK4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FFjabF9jJlP3XDt0USNPnGQAbM6VzahYTEUN31PQxph0qjDi+86e0dN8VdfmakZz9
+	 zXMoDphpUHGywzlr0BkMxYT2JYqSBVc7pHEpy2LPT2yfxcrivvkfM7tu1Uhez/Icni
+	 rFEIVGKJBMaROhf3XiX6Ena+cPXvUQPLMC0MX7gCp1Dxjq1SqqSsqwdW9jROVRPN1O
+	 kOtoIc4EoFZJSFVgx7fqb1byPy4wtbThzVKEoeaKHu+MLsb++biYZEUtQGVIIMgHTl
+	 s52NJ1EAsrA9ALAMzblbiehfNVTPCuuZ/6ykxT5LhLykGmpoEE+l5TS00/cmr/b9Ts
+	 H66tNmvcMIXgQ==
+Date: Tue, 1 Dec 2026 11:19:35 +0000
+From: Lee Jones <lee@kernel.org>
+To: Qiling Zhu <kmatzkaczor244@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>, Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+	ibm-acpi-devel@lists.sourceforge.net,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com,
+	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
+Subject: Re: [PATCH v5 0/6] platform/x86: thinkpad_acpi: Add a keyboard
+ backlight auto-mode trigger
+Message-ID: <20261201111935.GN90630@joneslee-mac.roam.internal>
+References: <20261130131252.80436-1-kmatzkaczor244@gmail.com>
+ <20261130150444.GD90630@joneslee-mac.roam.internal>
+ <aw2XQemQqNQBPjFw@ThinkPad>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,46 +68,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1134; i=broonie@kernel.org;
- h=from:subject:message-id; bh=XHwty8A84Z1SStwd6z1V0iSTHv6PjKmREDF3PUvF1bA=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51vptiP2yZFmhy83i91OldPqatSzeWoenqU/blKoZU
- Sr04IFLRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACbys5mR4cJblYL4OXd5dLaH
- P9tnwXsqTe3CxAa/aqk0o/U8ab2HTBj+51z6ttbkxZ61fmqn57pzMrmuNHjOHWyYd2TFa+M3Yq+
- vcQIA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw2XQemQqNQBPjFw@ThinkPad>
 
-On Mon, 30 Nov 2026 21:17:10 +0800, Pengpeng Hou wrote:
-> regulator: qcom-refgen: select the MMIO regmap backend
+On Mon, 30 Nov 2026, Qiling Zhu wrote:
 
-Applied to
+> Hi Lee,
+> 
+> On Mon, Nov 30, 2026 at 03:04:44PM +0000, Lee Jones wrote: 
+> > How did you create this cover-letter?
+> > 
+> > Where is the diff-stat?
+> 
+> Sorry about that, and thank you for pointing it out.  I wrote the cover
+> letter by hand and sent it together with the patches from git
+> format-patch, instead of starting from the cover letter that
+> git format-patch --cover-letter generates, so the shortlog and the
+> diffstat were left out.
+> 
+> For the record:
+> 
+> Qiling Zhu (6):
+>   platform/x86: thinkpad_acpi: Report auto keyboard backlight mode as
+>     off
+>   platform/x86: thinkpad_acpi: Extract kbdlight notify helpers
+>   platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core
+>     brightness
+>   platform/x86: thinkpad_acpi: Restore keyboard backlight level
+>     ourselves
+>   platform/x86: thinkpad_acpi: Detect auto-mode capability via MLCG
+>   platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode
+>     trigger
+> 
+>  drivers/platform/x86/lenovo/Kconfig         |   1 +
+>  drivers/platform/x86/lenovo/thinkpad_acpi.c | 183 +++++++++++++++-----
+>  2 files changed, 142 insertions(+), 42 deletions(-)
+> 
+> I will start from the generated cover letter from now on.  If you would
+> prefer a resend or anything else, I am glad to do that.  I am still
+> learning the upstream conventions, so thank you again for the
+> correction.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+Thanks.
 
-Thanks!
+This is super helpful for maintainers trying to figure out if they need
+to take notice to a given set or not.
 
-[1/1] regulator: qcom-refgen: select the MMIO regmap backend
-      https://git.kernel.org/broonie/regulator/c/4d32d493d6fb
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+-- 
+Lee Jones
