@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117161;
-	b=KNZpW8FqGmfgEud6sMX1P0scwyPIoubbPQrDeflHjB1irq83Ylk6YNSb5fYIzk+OGBLx
-	 MeGwCd7LvgDDkK4FRB3s0mXVDjeW2IBl5z6GvxckUKQ5ZFuyv1iLThM9rcYCiZmWuLjta
-	 PUR0zdAIUYDV/iqDHcMYrBHRFrulLRslQKR6No07pIayqLS1OP8nYLPG44gS43Cv/hXcy
-	 V5e18l84sXIrD7t8S/VGG8sGiICS8rBwrxviNMWfxKgHvoQOrzHrjjDjpqUefyWkMHcxI
-	 JZpAwJNqM8qLjLxWIi7iUIySawrhvg8OX5k/zsfeQg6P3zMi6nnB37DI4TgBXy8o7pQ==
+	t=1796117170;
+	b=YBXgPhp2eB9KehKJeJtGMCXCajNqHMl73W5hYN/WvIFLVqdu+8L923XremLN5vhB8BWx
+	 TJdaaxv7CSgDPLvAgpk+ImeEY+be36T4IG6fKb+zsGRN20lhAg4o/QC29hoElOSOIwUg5
+	 OVkEsHpSiXMCVPLUomht6VnPT47shOvE7qq96ORoQGJ9D5BCyM4D7JAl+cpR92SL3it5f
+	 9dLdTt6AqTBKlWaZVlDlp/c6Y1XOQe5R6LaFFzEB2gV9MjkaV56XZtIu16nEN60OFcgi3
+	 3JUGpLCrG/od3yIvewuhx54vU2dhAZYUmmS91DFZSYAL4CMudwJG5/6GATrwvmjSOuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117161;
-	h=DMARC-Filter:Received:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=Fi1YxxT386PsNQ/YDK+Ig9PS1rDR2myNVykpN8XCgl4=;
-	b=QnYH+OcVatHHotq97w+/MRlC7AKQiQT6YaIU3VuvFeR394lEcfZDWYAIthBgno0Nab79
-	 hREuaac1Sl+XkUwOAwAXvJwwM33iCm6/xIxzAMIXxrfgHLvHCe61uY5+8WOjAn955IqJx
-	 y0Oza/vyP9IVFYo77Xwaiqa+2uqzw1tJ+3pQLEXJQfqzcWmEG+94D/1Kxk6B00p4XcALy
-	 u93R7Td46JefcE11Yn6V6LHlcNO01D2nE006/C/Z2LXVb91fOWx6cokdSBzQX1HHk9e4F
-	 2Hf9IhP7rAbib1xEP6AZezt0kIaDEZBX5EfNtDoxpHXtsy6c/z9TfVDi6dG/38QIaIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117170;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7Ut8V1N9vGgssHKusfnQRsHVechh2ITJ1loS2nqIJ6s=;
+	b=Ktih5CsysIJpoEyN+QODC65s2/m2gN06teqlWjafBVs0BZ3FnCLv2Br4H4bAr65jFQP3
+	 BChcOuD8qAiRSr9x5mtxHbhN65+ZGISxtwYwBuRkNq6st9LbwZUFajwfNGVc9yfAL47VW
+	 ZLXq9F4/CT1JojH9w19z18Xg/LEi3ICsdsFTM+qg7MVDCw11vvZq+YCGVVYw2hhXX+kBp
+	 ru6SjYcjvleeJ0zfBVYdOP3pYwayVzpuC6ANvhAT4pb6MNrrVysvbMdOgvFBaHLRZnCfo
+	 6mTxSjelLuX7CofMkXwF0gAy5NH0XWpectWysmO0oTQzFMrhndwCiQephXqNImAY0wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1848606A33F;
-	Tue,  1 Dec 2026 09:25:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1848606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdwVP5cDfzVcBZ;
-	Tue,  1 Dec 2026 17:25:49 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdwVM26XzzVhfS;
-	Tue,  1 Dec 2026 17:25:47 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 0F945DC01;
-	Tue,  1 Dec 2026 17:25:42 +0800 (CST)
-Received: from hsj-2U-Workstation (172.19.24.226) by cncheex04.Hygon.cn
- (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Tue, 1 Dec
- 2026 17:25:42 +0800
-Date: Tue, 1 Dec 2026 17:25:40 +0800
-From: Huang Shijie <huangsj@hygon.cn>
-To: Christoph Hellwig <hch@infradead.org>
-CC: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
-	<agruenba@redhat.com>, <axboe@kernel.dk>, <gnoack@google.com>,
-	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<legion@kernel.org>, <aleksa@amutable.com>, <libaokun@linux.alibaba.com>,
-	<ebiggers@kernel.org>, <djwong@kernel.org>, <sandeen@redhat.com>,
-	<zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>, <yingzhiwei@hygon.cn>,
-	<wujianyong@hygon.cn>, <shijie8@gmail.com>, <wangfengyu@hygon.cn>,
-	<linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-block@vger.kernel.org>, <gfs2@lists.linux.dev>
-Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
-Message-ID: <aw6SlPikZMznuJ6O@hsj-2U-Workstation>
-References: <20261201064639.811114-1-huangsj@hygon.cn>
- <20261201064639.811114-3-huangsj@hygon.cn>
- <aw6GYtXXhsLm3Eox@infradead.org>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGkspmdZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8132B606A336;
+	Tue,  1 Dec 2026 09:26:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGkspmdZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C931F0092B;
+	Tue,  1 Dec 2026 09:26:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796117169;
+	bh=7Ut8V1N9vGgssHKusfnQRsHVechh2ITJ1loS2nqIJ6s=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OGkspmdZJw1LG9I8rr8840P2QuNbcmn6YNyxB/F7mGUWwiiVSFEZZHHt8U2Xo9Yes
+	 lm+RmW1ReXhfaNgiBzQSeCdla6RegmGSiPrrpO3SMlpQwE5h1WmARBlhAl64oU1nvU
+	 ahRkynewYpqiZGmtsmVLlH7GMLpw70uiPTc6gz8RicXy8URYQX60H+SY6G2Zrn0CeX
+	 OJgwJw9l106Upk7JT45WDhitadsQ2oWRo6EEjGKJ3xFD/bcJui/PySpVK0g725elYy
+	 6XnS/tgbFVig5/TqpBjLMPMu2Hn/vPNDP+wvxdfTmDt2mkV4TzMpPaj64T20i7EjsV
+	 jZDpvhDpaUMAQ==
+Message-ID: <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
+Date: Tue, 1 Dec 2026 10:26:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,45 +51,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw6GYtXXhsLm3Eox@infradead.org>
-X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
- (172.23.18.114)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
+ HugeTLB folios
+To: Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>
+Cc: muchun.song@linux.dev, osalvador@suse.de, akpm@linux-foundation.org,
+ azpijr@gmail.com, lance.yang@linux.dev, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Qi Zheng <zhengqi.arch@bytedance.com>,
+ stable@vger.kernel.org
+References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
+ <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
+ <aw6PjVj1Z78xpqnF@tiehlicka>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw6PjVj1Z78xpqnF@tiehlicka>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-在 Tue, Dec 01, 2026 at 12:33:38AM -0800，Christoph Hellwig 写道：
-> On Tue, Dec 01, 2026 at 02:46:31PM +0800, Huang Shijie wrote:
-> > Walking sb->s_inodes requires taking s_inode_list_lock, grabbing a
-> > reference on the next inode, dropping the lock and then working on the
-> > inode.  That sequence is open coded in several places, each with its own
-> > subtleties around the inode state checks and the reference count.
-> > 
-> > Add a caller-owned cursor wrapped in a cleanup class, so that the
-> > iterator goes out of scope as soon as the loop ends:
-> > 
-> > 	for_each_inode(inode, sb) {
-> > 		/* inode is referenced and unlocked here */
-> > 	}
+On 12/1/26 10:12, Michal Hocko wrote:
+> On Thu 05-11-26 12:07:44, Qi Zheng wrote:
+>> From: Qi Zheng <zhengqi.arch@bytedance.com>
+>>
+>> Long-term pinning treats explicitly CMA-allocated HugeTLB folios as
+>> unpinnable, causing unnecessary migration or pinning failures.
+>>
+>> These folios already own their CMA bitmap ranges, and memory blocks
+>> overlapping CMA areas cannot be offlined. Allow HugeTLB folios with
+>> HPG_cma to be pinned directly, including in ZONE_MOVABLE.
 > 
-> I know you've gotten contrary feedback, but all this CLASS and macro
-It seems I did the work in the wrong direction..
-
-> magic is a complete nightmare.  Compared to a simple interface like
-> writeback_iter() this adds tons of gluecode that makes the code really
-The v4 code is like the writeback_iter():
-   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
-
-Could you please comment on the V4 code?
-
-Thanks
-Huang Shijie
-
-
-> hard to understand, even more so when in backtraces after a crash.
+> Sorry to chime in this late but I just learned about this change
+> recently. I have to say I am quite surprised that long term pins
+> failed on their own cmas. Is there any actual usecase to require those
+> to work out there?
 > 
-> All for the tiny "benefit" of allowing a break or goto out of the loop,
-> which isn't even needed in the usual patterns.
-> 
-> 
+> I have no objections to the patch but I want to learn about why nobody
+> cared until just now.
 
+I previously had reports from people using hugetlb_cma for backing VMs and just
+wanting to use vfio for device-passthrough.
+
+-- 
+Cheers,
+
+David
