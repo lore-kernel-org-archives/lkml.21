@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157425;
-	b=unXKsj3C2r9Zf8YUPCdcZb4NXAlaFFbNCw4B06ZXmrkEwEJVQZ2FjHy4MWHoXjWkN3xd
-	 2yK5SWCEPE/yoRugdbaejkIWOBC/R3FVSL44QBpgMw4/B/QwcO3/+YzsEvOjMAb50MfzQ
-	 EO/vixiBZcER6NX/w0zicpB/QWkHS+WjBz5b1Z3HXcAbyl3Nc/UY2M6BfVWFZxMAC5uKT
-	 IJLFREXdK2FaoXkUaiBgH47M3m/r1iK+BkkWcQ1MSz8LWOWB25OBS1CXKj8ErsvaIwzWR
-	 3FRjPcNAy5ElnaIK8Wx6fqeiMH+vjaAwqcbiTNkLnBHp+HM77kK2xc61lp3H7eofVhQ==
+	t=1796157439;
+	b=Sq+fJu9b8CMn+INyT5WFRKmbWHUtrTzM9fXlBBKrKIeexq67tq/Ii4Oh/F/B3W6uEw4k
+	 fucqXpVdD2vRodcVjAQ51Omn9LfeoGoWhE4TvMjpJDOeyCy1JBxG4668Fu8v9wCXVCcB4
+	 gL3SfIARr5+Mb4ICjZwyi4jmjjEpWR/hAOWHPjTscMiA8FfS/Rwb0kqjebyH382d86J9V
+	 QaL6ac6hC6Txu10nvMWYpX8XgLfvqNIw34FACKlJCVBqk+CH+JSLq+MER+6t7GY+B6LtR
+	 cQGWZFnzUMrS8Fpx9Xqk07tfd7DA9ECG4xrHqZleGMKrdZtmPL5Zwl8apfX7zAANz9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157439;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qWybcQqMzwecl2yIha8e8+jEAVp8pkk3paFcfaX3d6U=;
-	b=peT2igql2KlzEJpV08naXBN4T9UhsYoMiAYq4Ka09POfjzT/udTCNYnXWBK6/gk78GlX
-	 XrFcUoKXN1Jlgcfo+jHk4zJ6BEckw60ETGebfY1ET3Zh773DlChP++r/SJTw3STHIQav8
-	 dk5ev8lOYPXydw6fybhjOkGoOHMLe0/vgdmtlQ+6xffGCHTXSMOTZ7r/Iyr4tmxbUTvYP
-	 ybA1LD84aNj0yZpMY9yWysmgc7udV+GxEw6PyPgfsiPf8C8/m+jRUKpKiYdSxVd4FEdm3
-	 QT/hoczw+6Eh0ivgAB2jPa6RFskpRgfhzPafz81DqAZUKjjb3zIednDrGWFwn0LkyRw==
+	bh=JiGh/KBJLRdW5QT8YJEIlOqK2DTxiAAia9zaaJAZy0Y=;
+	b=4rZuFb38/xhsUKFtqpGdqt4IQZUp/Euf7ch7oststB5dv6C7wFuTrUINNPCRe4nf7t4e
+	 ZJuNc7cx3mBKKGeXuToQoGMwOtso2bM4T0L6Nv3+eK1lD5NvEKWOHg1JiNrx2Ro9n42jG
+	 46PFZrb1o+5U/OZx7jHXGLv9V4BlnzwOBYFgONkiVl8EEHMm/zrYZ6guqoRQ951mxAsRz
+	 5+HX4cUd1PpD1f+56Cpc62UX42I+r9ZCaQSvjSNf5u/Azw9/ijFGN1ydbiWU0XvLlKDo8
+	 fAYrJTinT/XVeZZvjX6J8HX5aZ4teBqtetoMrLOrUJDZ7RLwLxQGso6zPW3Imi5+hKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXsD0qbG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HducbSr/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343A1606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:37:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE68606A31A;
+	Tue,  1 Dec 2026 20:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXsD0qbG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 174611F00893;
-	Tue,  1 Dec 2026 20:36:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HducbSr/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623C41F00893;
+	Tue,  1 Dec 2026 20:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157425;
-	bh=qWybcQqMzwecl2yIha8e8+jEAVp8pkk3paFcfaX3d6U=;
+	s=k20260515; t=1796157438;
+	bh=JiGh/KBJLRdW5QT8YJEIlOqK2DTxiAAia9zaaJAZy0Y=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hXsD0qbGeTRYSqNQXhNCmw79KPsMUdi4ZuBeSADgRAfWqV/tWTXONfHVSVK7Hjlw3
-	 pOFBf0svY4kSdE+CtOr69pSdTMRezdoMVlVxd6g4oMSqbVX+Dcq9oRddXJCCdLzPF8
-	 cff+kHPT8RJTh61WCpX++exb10XAL+lke463/Cjd/ZsEspKo6x7tM0BPBIgWB+e0sO
-	 B003Fw+V64+JkJkc3bt8EUIsbKURixPw6SsYjRxxLwuk8H6bQQsq8E+btTJQMKF+J9
-	 UvNZ7bCltHPtRMBPP/KstarhsZXJgw90Cj9xX3ZpkiVvSXvi20N/JwZeQyWGZZm+9Z
-	 am/LeyydMBo1A==
-Message-ID: <bee4e42c-36c7-445a-98ee-8f6ef469d9f9@kernel.org>
-Date: Tue, 1 Dec 2026 21:36:45 +0100
+	b=HducbSr/cPVOlGIeiDfusOdDITu61+7MJa+AVX1hkF9mnz33PlPRBdAZNdENRSF1u
+	 HIN+a7gEit/qRsUDcdMbFAjc31Om5ROUT4+x9atWaZiYMerkP9JDWXD1F1ZA2hdrw/
+	 Ao/ueydYGH2VIKQjYgc3ZdMcKx5m9eS267TnLef+wNMTkCtcojVe59oltGXIKCTEs3
+	 bp7sEl6AzjY6pYYoOROINKpRw0Ucq8CUbC6fSNqphn2C1yBtc3cCqQnW2y1/yVJPDa
+	 C4Fz/CGaw4W96M0WNEhwCBew7WmQQLmLsMvByOuBEWs+9aUVUynQPmbGW41bKM+ghA
+	 TWMrWVYmXSv2w==
+Message-ID: <3e4f54eb-02b9-4e2e-8c95-5108ea4164c9@kernel.org>
+Date: Tue, 1 Dec 2026 21:37:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,45 +52,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/17] MAINTAINERS: remove inactive mm maintainers and
- reviewers
-To: Pasha Tatashin <pasha.tatashin@soleen.com>,
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi
- <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
- Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett"
- <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
- Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <DN9NB8TKFX3K.32Q7JFRX69BHA@soleen.com> <aw8kM-3clJAUhGsU@gremlin>
- <03db4d1c-db7e-427d-bc0b-fc87bcc12250@kernel.org>
- <DN9OEHNO7GHQ.1AG3M86U8TUD2@soleen.com>
+Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
+ HugeTLB folios
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>,
+ muchun.song@linux.dev, osalvador@suse.de, azpijr@gmail.com,
+ lance.yang@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
+References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
+ <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
+ <aw6PjVj1Z78xpqnF@tiehlicka>
+ <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
+ <aw6jtnFk2fZi99-H@tiehlicka>
+ <3eb941b6-6cca-435b-9ff9-ad5aa044588c@kernel.org>
+ <20261201122831.7ea6961660bd88cef8994fc6@linux-foundation.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -137,25 +112,39 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <DN9OEHNO7GHQ.1AG3M86U8TUD2@soleen.com>
+In-Reply-To: <20261201122831.7ea6961660bd88cef8994fc6@linux-foundation.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 21:24, Pasha Tatashin wrote:
-> On Tue Dec 1, 2026 at 3:13 PM EST, David Hildenbrand (Arm) wrote:
->> On 12/1/26 20:51, Lorenzo Stoakes (ARM) wrote:
->>>
->>> :)
->>
->> Let me ask my 7yo daughter whether she wants to some emails to get into the
->> MAINTAINERS file ;)
+On 12/1/26 21:28, Andrew Morton wrote:
+> On Tue, 1 Dec 2026 11:50:01 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
 > 
-> Sure, you've got to start building your resume early. And David, I'm > sure your daughter would provide better feedback than some of the
-> AI-generated reviews I've seen on this list ;)
+>> On 12/1/26 11:38, Michal Hocko wrote:
+>>>
+>>> OK, so there is an explicit request behind that. So probably good to
+>>> have that mentioned in the changelog so that we have that for future
+>>> reference.
+>>
+>> I remember a discussion at LPC about that, where people also raised the demand
+>> for PMD allocations from hugetlb areas [2], which apparently in combination
+>> makes that easier to hit for some workloads.
+>>
+>> Yes, we should highlight that in the commit message.
+> 
+> I did this to the changelog:
+> 
+> --- a/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
+> +++ b/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
+> @@ -12,6 +12,10 @@ through HPG_cma.  Allow them to be pinned even in ZONE_MOVABLE, since
+>  memory blocks overlapping boot-time CMA areas cannot be offlined. 
+>  Ordinary movable allocations that borrow CMA memory remain unpinnable.
+>  
+> +One use case is VMs backed by hugetlb_cma whose users want VFIO device
+> +passthrough. VFIO needs long-term pins of guest memory; currently those
+> +pins can fail or unnecessarily migrate the HugeTLB folios out of CMA.
+> +
 
-:D I can't argue with that.
-
-I'm afraid it would be all German, so you guys would have to get used to that. :)
+Ack, thanks!
 
 -- 
 Cheers,
