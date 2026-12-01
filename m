@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088833;
-	b=YbZ1EMzuhfpk7fPeuvURb5V8KmfNhKpxpfJXnfPaGwvGzgf1tPxrK/s/RKgURAxqroEQ
-	 ftIwWiWkwGjnOYzjZCMHUsPx8NJFubk6MEYBAPqkcUkGTUhrmzfY90BcTqGcqTlCa0Cb2
-	 NsM26RO/lZAjJgcj9U9JuWabLXzoEV3MNVXB3J4m+Rlg7lmUZyy5ruHvHjRthwIUliI/Z
-	 7Yyp0QoyVtaHjUvAb7U5CbrXheBnMeoXiBI0N0Z6rtXrQ0Y9IuT9vtW38Xe+yvrut6S3v
-	 QO2HHPBFnhQCbNXzA3QywaUCu/rzNujgsLgxGAPi3bq47YgaxirThT5DVX+T3KofbVQ==
+	t=1796089117;
+	b=BZlIrdIKF4xSriIWvSxV1ES1NWD16qbzZpK+sqGbJOU3PmV/GqgvfgrZgQWM0NFGEpuu
+	 lpJosV71xy2hb1V7IHNrYvcBg3b9WuW38jcC/tKZyY0zvjW6Mg2E5CNHinyCA9mGwl3me
+	 nYd47iRAhcDLu0fZAlFSyOsHT51bydZ52bRj3cEc5T4JFiLWYdRauKv+vNDk9o+3Q1Xmt
+	 fAUNfNlNpQFr1Gqc/ExMYt3Sig0bTGbe6nvAZwUlZh+MgPDVe23rTteiB8bzc1yE/O1ky
+	 udXtfN1L3o0JZAjMB5rXq7QBUbnh+YmlXsDtlCZYQ1NUpz7KQyT9eeFtiWXJkaH9v6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088833;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=qIxPRNQGqHVUQIRtnd1hHqo7PCyz9tbdymg8MtXs07k=;
-	b=3h79HHYLjfoQCTiZkdpx28Qb+wfxPMXD5gRJ4b4iQ9I4aLW4J6zBLnRALg0tc4qI2Vue
-	 HyqxGsOrJa7FoKnQAjB5WM/gPTs99p6xD6rUwvgvT1+n4DjWJ4+0G+LuAK0cFSEjoYkw0
-	 BvSiJPes0lkBTmBY6tsdPwg/DX35YP3sbQGVxKUL9YBsuPRocY235UEBhh5395nLRf/tS
-	 LEQoBaf1MtOhqeuYokXMT0A6UkLZfJvxUnUEkZ291M+2oIVMkVsGk2bwIpaBmUkJAkm2E
-	 Qb7uzhkg59llGqkD7wdKweeIpxkb8iJIZd+wgGdjmRhmuqZCIRC1aFr1/s+ERxRMBXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089117;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=f4+0Omx4P4y/1fBO25q98D14FfhayQHRuMBhTV74Gzs=;
+	b=EDy1lA00v1Ahpr52i1qiE0DPdihDaFMqTa4A+zgGDeM4ocHJGHgBoIW+uaEc6PUESzse
+	 VeptG4tm6cnDxinZ5VNhPqIrap3vfplIF6ea20cv8wCE8eUjPjkUiDLpkNgELB5XenIuA
+	 IoICuOLLwqO5eP7nSdsnAHFTC3D6SWIOexnfpukaAnMWAS19MwmA+D/fU703cPn/5/BhQ
+	 F+UD6THORaA8YiJVlWQvfs56B0hjgcP+Rpuw7WUhNF40D28HY4kGCZKkqNf6CAdRhBrto
+	 1gBIrcvPBhetDI/ZO/HXmWUCAOTW9xJlLz0cL2F54rhk6ryOhlwbrkrMXPA8PaEN1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aBBk846G;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GOhi9xee;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAE9606A689
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAE9606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56371606A31A;
+	Tue,  1 Dec 2026 01:38:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56371606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aBBk846G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796088830; x=1827624830;
-  h=date:from:to:cc:subject:message-id;
-  bh=qIxPRNQGqHVUQIRtnd1hHqo7PCyz9tbdymg8MtXs07k=;
-  b=aBBk846GiYi8eNG06UxrxeIbh7ASAehfKnDjba/qg3FoZMz340VxJpMH
-   oziU7Xf28TT4X1nHrYEQD/bzkPepeQ29IrJc6cQlgZLlBGXp+pVJIgTNy
-   +FU+w7li4yMQbuM8s06hjL98RDWgoCkiOnPN1HOs9ExxcEK4MZ3uRluaj
-   L9rjzuyzpg9eLwHTv5b6re1wUciRMxxqArqpAT+pGTT+e7mzbcUDYPRPs
-   BD5LFfZGNEg0ZzcaJNQdS7lfwjIlnpBq16Fcntb08CtCoUoKxCX1Ekpu/
-   untX1gPgm7Thm6o0SEURhBC50blHEbnXVwIV/zzNZSDL4P95CCdAdCiKw
-   g==;
-X-CSE-ConnectionGUID: aerkmFXUTiGXZIcL6lTSQA==
-X-CSE-MsgGUID: zUuTNvYoSW6qFF2YlLIPsQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4905978"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4905978"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 17:33:49 -0800
-X-CSE-ConnectionGUID: 9hWL3nraRjq8RAaHn1G+Xg==
-X-CSE-MsgGUID: NV96d9tXTpiEm4NR8ckE8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12946431"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 30 Nov 2026 17:33:46 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYCkZ-000000001XO-44SR;
-	Tue, 01 Dec 2026 01:33:43 +0000
-Date: Tue, 01 Dec 2026 02:32:53 +0100
-From: kernel test robot <lkp@intel.com>
-To: Keith Busch <kbusch@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jens Axboe <axboe@kernel.dk>,
- "Martin K. Petersen" <martin.petersen@oracle.com>,
- Christoph Hellwig <hch@lst.de>
-Subject: arch/arc/include/asm/checksum.h:27:26: sparse: warning:
- restricted __wsum degrades to integer
-Message-ID: <20261201022523.l8wOXSwY-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GOhi9xee
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 334BD5B3;
+	Tue,  1 Dec 2026 02:35:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796088956;
+	bh=BRdMr4SyPBgYQLcuj4h0IkgS3nNR9V3/UVlRXj/y3iE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=GOhi9xeeLLgiT8OhWimzSF6Yx02EIiFejNohEsu9kDoXLn0QiIUdFUhli0tVgpRYU
+	 YTJTv1mWbKAGG73h8uxUXi0gYfGb8eoOWn0TBkdf+czv8MNswSp8u/DeyS1YINBwBW
+	 aCldm9QGwFR+5HKqkeYSr4408D55e1EBLhbhwWhQ=
+Date: Tue, 1 Dec 2026 10:38:28 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Willy Tarreau <w@1wt.eu>, Leon Romanovsky <leon@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
+	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
+	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
+ and a cover letter
+Message-ID: <20261201013828.GG24781@killaraus.ideasonboard.com>
+References: <20261126171926.2766137-1-sashal@kernel.org>
+ <20261126171926.2766137-2-sashal@kernel.org>
+ <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
+ <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local>
+ <awjopqoCJqwChwnF@laps>
+ <awlCy3vDs0fKx1ku@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,56 +80,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <awlCy3vDs0fKx1ku@gremlin>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19cc08c1a6a650f8e54c0461ff198be6448f425d
-commit: 203247c5cb972af5d46bdb7d41ef40078048810b blk-integrity: support arbitrary buffer alignment
-date:   9 months ago
-config: arc-randconfig-r2302-20261130 (https://download.01.org/0day-ci/archive/20261201/20261201022523.l8wOXSwY-lkp@intel.com/config)
-compiler: arc-linux-gcc (GCC) 13.5.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201022523.l8wOXSwY-lkp@intel.com/reproduce)
+On Fri, Nov 27, 2026 at 09:18:34AM +0000, Lorenzo Stoakes (ARM) wrote:
+> +cc Laurent who is probably interested in this and AI policy stuff in general.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 203247c5cb97 ("blk-integrity: support arbitrary buffer alignment")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201022523.l8wOXSwY-lkp@intel.com/
+I wonder what makes you think so :-)
 
-sparse warnings: (new ones prefixed by >>)
-   block/t10-pi.c: note: in included file (through include/net/checksum.h):
->> arch/arc/include/asm/checksum.h:27:26: sparse: warning: restricted __wsum degrades to integer
-   arch/arc/include/asm/checksum.h:27:36: sparse: warning: restricted __wsum degrades to integer
->> arch/arc/include/asm/checksum.h:29:11: sparse: warning: bad assignment (-=) to restricted __wsum
-   arch/arc/include/asm/checksum.h:30:16: sparse: warning: restricted __wsum degrades to integer
->> arch/arc/include/asm/checksum.h:30:18: sparse: warning: incorrect type in return expression (different base types)
-   arch/arc/include/asm/checksum.h:30:18: sparse:    expected restricted __sum16
-   arch/arc/include/asm/checksum.h:30:18: sparse:    got unsigned int
+I'm subscribed to the workflows list so I've seen this thread. I was on
+holiday last week and decided to not prioritize discussing AI. I'll try
+to catch up on the discussion.
 
-vim +27 arch/arc/include/asm/checksum.h
+> On Thu, Nov 26, 2026 at 09:19:18PM -0500, Sasha Levin wrote:
+> > 2. I'd argue that LLMs these days have the capability to write better
+> > changelogs and most of our human authors. We just need to be better about
+> > laying out our expectations of them.
+> 
+> Strongly disagree with this, it doesn't match what I see in practice at all.
+> 
+> I'd say that >50% of my review work is of AI-generated patches now, and the
+> commit messages and comments are consistently appalling + seriously painful to
+> deal with.
+> 
+> It feels like something they are fundamentally bad at.
+> 
+> And it _really_ matters, because this stuff is how you get an overview of a
+> patch/series as a reviewer.
+> 
+> In general the common failure modes I see are:
+> 
+> * Restating the code in English rather than explaining why.
+> 
+> * Assuming the reader can hold a deep stack of context in their head, and
+>   piling on complexity accordingly.
+> 
+> * Walls of text that can't be understood at a glance.
+> 
+> You might say - tell them to do better - but I've tried that with _frontier_
+> models with no improvement, and seen others do the same with equally no headway.
+> 
+> You just end up with more succinct nonsense I've found, unfortunately :)
+> 
+> What we need from people is _understanding_ from a _human_, as I wrote in the
+> final few paragraphs of https://docs.kernel.org/process/generated-content.html
+> 
+> Of course sloppers will just ignore all of this, so I'd really back the policy
+> for _responsible AI contributors_ being:
+> 
+> 	'tell your human a. they must understand everything they submit as per
+> 	policy, and b. to write the commit message and comments themselves'.
+> 
+> P.S. I see you have cc'd (what I assume are) a list of interested parties/those
+> who contributed AI-related documentation, as a member of both of those cohorts,
+> could I ask to be included going forwards please? :)
+> 
+> I suspect Laurent might want to be too?
 
-ca15c8ecd588dd Vineet Gupta 2013-01-18  18  
-ca15c8ecd588dd Vineet Gupta 2013-01-18  19  /*
-ca15c8ecd588dd Vineet Gupta 2013-01-18  20   *	Fold a partial checksum
-ca15c8ecd588dd Vineet Gupta 2013-01-18  21   *
-ca15c8ecd588dd Vineet Gupta 2013-01-18  22   *  The 2 swords comprising the 32bit sum are added, any carry to 16th bit
-ca15c8ecd588dd Vineet Gupta 2013-01-18  23   *  added back and final sword result inverted.
-ca15c8ecd588dd Vineet Gupta 2013-01-18  24   */
-ca15c8ecd588dd Vineet Gupta 2013-01-18  25  static inline __sum16 csum_fold(__wsum s)
-ca15c8ecd588dd Vineet Gupta 2013-01-18  26  {
-d4067395519b40 Jinchao Wang 2021-06-26 @27  	unsigned int r = s << 16 | s >> 16;	/* ror */
-ca15c8ecd588dd Vineet Gupta 2013-01-18  28  	s = ~s;
-ca15c8ecd588dd Vineet Gupta 2013-01-18 @29  	s -= r;
-ca15c8ecd588dd Vineet Gupta 2013-01-18 @30  	return s >> 16;
-ca15c8ecd588dd Vineet Gupta 2013-01-18  31  }
-ca15c8ecd588dd Vineet Gupta 2013-01-18  32  
+Or maybe Sasha hoped I wouldn't notice the mail thread :-)
 
-:::::: The code at line 27 was first introduced by commit
-:::::: d4067395519b40d4ee9b7c26347233e4ae59f900 arc: Prefer unsigned int to bare use of unsigned
-
-:::::: TO: Jinchao Wang <wjc@cdjrlc.com>
-:::::: CC: Vineet Gupta <vgupta@synopsys.com>
+Yes, I would like (in a very masochistic sense of "like") to be CC'ed.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+
+Laurent Pinchart
