@@ -1,53 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137496;
-	b=L4ZGLi2RjE0t4dkm47Lj8bA72eiu7pKGDSh/hhuPGNZtlkY8jyNiGuh7FkJOVE3XtNiY
-	 /1uxLusPazPgTb0wheGufku2szbEPZZWItEi3N3aurDUt26JOs98B4TT3zdlpHhnaSn+D
-	 vDxXsaikpGlA1DATy+aq/c+rNKVKj0YbLtcqFuh0U5kVs5TaEMdVW9e+9LtcmEZeaJF8r
-	 O0CvEUPltBsyuHe6W2no5GUVvaAyIhSQGQGaECPV/oP3AuuTVYmnftoZ+4HI+FSrFUbuF
-	 bucdzReUysXvaK4LV3L9cPGS6Udqax0WgSrGMnt14t9x6iJ2wvM7OuJuSy0f7SnEbsw==
+	t=1796137503;
+	b=QEs6u9GHM2LBkoxZz5N4rN6eMD6vVmt0hx3QSZqR1RD/FSqPwdVteL0CtIKmHHMGarkV
+	 zewlD4gjTMfH4wSXhOZj+iaULmHXO3phZxU4p5Z4Ca+t9+Mtu+85JnM/W0cI2ABQsXgYa
+	 RpYXjZ5U3huKFm0lpPb4VJ+DETEa5JUfVYovSvJrXwvpoROSMT0iUMslg5dY9BUEhYSpp
+	 TAaRQ/nuihbyH3O2vkcjIROcr3TiVq4EqwZqUrqodi+H66I5tWj8BOIOmGylvZ7OAXyXD
+	 c6Kl5KZ03JEHouTtzV139SdrxvaeQNvz7yH8BOouf5lfcVDa3gI9FwriKknbPzFlCYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137496;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zxCqkJRQ+M4FGw9nnP7xHyJzdH7Ef73MZv43wdwleW8=;
-	b=LR8EIc1NI007jLJ2e7HNZW/gOGMG0sb4SU8BABvs86v1jrsPDxLdQ67oHAdfja92dyed
-	 t7W62VGeqRLFvA0QsTgmS7RiJvoBhMB/OlWgDbJ92KsSmuO6V1Y7D1jbWk1eulk4e1xvt
-	 sKHkW5Rv9FOx2L/P5nqzSZWeOroMhEAfihpgzmvDwGlV8Zj7Fm2VUPUwqWgaVkIO9g6Pe
-	 PgJhL2qnOupwYnd9PSF6XMOlk47GidYQduQCc9swXJTU27JXpI5AL9UzfHY3Bo8Oa/KT3
-	 f9Od0wXTsyMcr+hfPr8gQqOHFvBWMKhoGpMZYhzjjSbJZ9SNpnPqmD1xk/hLM2U+gJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137503;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=ltccIoNwnM77RxULnEzPFXtfwC0nVt7Cx47iknkvwdw=;
+	b=hp3ONKnDxditTagm/8yjNJfM/at2AxDKL1PFWINNDrzswmEc/6F/B5p/uzRuX136QrpP
+	 m6FSINHJqDOhavBeQbl6t+21h01NsHkfdxxp+sV6CbEd6ixHFUW8HzLOOJWmLYo/kOuGJ
+	 HxNTMa7I3OEBitmTrVWVlzBci6wI3EaRFrNVlKNhytWzg5WSIqBhw964u3/6mbj1b+t5e
+	 LZp3bO3Uhp7qNuPbmWIGKF93QAzqsbUItSNP05Tq+u9QhVzBWlFBKNjij4xamV1CAWa9I
+	 skIJb37XFBzG6G4Xs6rTU5wZ6Gw79N+EAQBDGyVH7jJKBvgP9Gj07pn0LWbTSaIP99A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLxF7Dv2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="FCt/RytD";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6D2606A32E;
-	Tue,  1 Dec 2026 15:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B394606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B394606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLxF7Dv2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D757D1F000C1;
-	Tue,  1 Dec 2026 15:04:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137496;
-	bh=zxCqkJRQ+M4FGw9nnP7xHyJzdH7Ef73MZv43wdwleW8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DLxF7Dv2PduhT5xwJlGE+inPT6KJ0/83U6iff0mZz9djPYlpOkSg0YeWeprIXweCH
-	 SxPy0i9EIIyMJTOZCk9p1RKLnLkMhSydOHkfYh2d3ml/2F6CXZpg05KNkKfN7VFO8w
-	 arP+1YbB9OWbgbuQR5yHIEgDwN/pgNMxsBBQjoGc8FDxvgZLZMY83UK4VkrbpZUfLn
-	 efPR5cvlPV6PYXnB9rXxaUvD/ToYzmI8s+6LQDJGDzNp/iATXDXYDI9l4LRHuIVJJw
-	 Fmk2g1dudBZhvryXiiLwXIttgSlurXUWgOGr+weUimudA1bnWKI2Oe19O4sm1+VvM5
-	 xByEAQvmvvsyA==
-Date: Tue, 01 Dec 2026 05:04:55 -1000
-Message-ID: <b6ddb98c2df4d1987d8c86982950e5df@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn, ameryhung@gmail.com
-Subject: Re: [RFC PATCH v14 0/4] blk-iocost: BPF struct_ops cost model
-In-Reply-To: <2f386c09-dce8-4d0a-8947-c216738b352c@linux.dev>
-References: <20261118131029.797007-1-cui.tao@linux.dev> <2f386c09-dce8-4d0a-8947-c216738b352c@linux.dev>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FCt/RytD
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id F3BB0C2B9CB;
+	Tue,  1 Dec 2026 15:05:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 613C7603CB;
+	Tue,  1 Dec 2026 15:04:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0A99611EA2657;
+	Tue, 01 Dec 2026 16:04:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796137489; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ltccIoNwnM77RxULnEzPFXtfwC0nVt7Cx47iknkvwdw=;
+	b=FCt/RytDMJeNC59+3XKJWFzxUmA9uGeoibmfv1GCIiu/Zntzu8VQnhGcYW7cvK13pDh/Q6
+	mx9Zk5aZl3syjuyOctJYkhRVMOWpkYM8z9+7xiQXvwYGeAn0x27RbYQbrvop2PnObcfVQK
+	xumaXU56XXmuVFnFghGy3nsc0pGx9um7we9pNttlQhMPkDOmD1X7Q1jLNPgWCz0U6dDn3N
+	274VoXxYBWVIOL9vg8fBrxnuQcvt/A69XTAaVaVrq1/8Pk4sFF5W8sAWJrivXiAgADuP8f
+	LVZyFZGN76f9KmnyQHuQTR1QIpZ1hYcYd2uBe0f5q11yX1nIGPr4lB4n8R3HtQ==
+Date: Tue, 1 Dec 2026 16:04:47 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>,
+	Cassio Neri <cassio.neri@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-rtc@vger.kernel.org
+Subject: Re: [PATCH v3 3/4] rtc: lib: Implement rtc_time64_to_tm() in terms
+ of time64_to_tm()
+Message-ID: <20261201150447766c968f@mail.local>
+References: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
+ <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
+ <20261130202232ce193cec@mail.local>
+ <20261201100019-fbb75e1d-0447-44b9-bcd4-b46c0df1a64e@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,45 +75,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201100019-fbb75e1d-0447-44b9-bcd4-b46c0df1a64e@linutronix.de>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello, Tao.
+On 01/12/2026 10:05:36+0100, Thomas Weißschuh (Schneider Electric) wrote:
+> On Mon, Nov 30, 2026 at 09:22:32PM +0100, Alexandre Belloni wrote:
+> > On 30/11/2026 15:20:49+0100, Thomas Weißschuh (Schneider Electric) wrote:
+> > > The core timekeeping code already provides a function to convert seconds
+> > > since the epoch to a 'struct tm'. This can be reused for a the
+> > > 'struct rtc_time' conversion.
+> > > 
+> > > time64_to_tm() can handle a larger range of dates. It is also
+> > > 20% slower, but this function is not a hot-path anyways.
+> > > On the other hand this saves ~600 bytes of .text.
+> > > 
+> > 
+> > While not in the hot path, this is actually time sensitive which is why
+> > I always hesitated doing this change.
+> 
+> time64_to_tm() has been optimized by Cassio recently.
+> So the absolute performance should be much better than the original
+> rtc_time64_to_tm().
+> 
 
-On Tue, Dec 01, 2026 at 09:26:21PM +0800, Tao Cui wrote:
-> The question is what happens to the per-iocg vtime state on the
-> switch. The debt and delays built up under the old model were priced
-> with coefficients that don't apply anymore, and paying them back can
-> keep the cgroup stalled for a long time. My current branch treats a
-> model switch as a fresh start: abs_vdebt and delay are cleared and
-> each active iocg's vtime is moved to the activation target budget, the
-> same one iocg_activate() gives a newly activated iocg.
+Well, rtc_time64_to_tm was also optimized so I don't get your point here.
 
-Between two working models, I don't think it matters much as what's
-carried over is transient. However, a misbehaving BPF model can leave
-things in a state which is hard to get out of and switching the model is
-how the admin would recover, so being able to reset when switching away
-from a BPF model makes sense.
-
-I think the waiters need to be covered too. A bio waiting on iocg->waitq
-keeps the cost it was queued with and nothing behind it can go before it
-does. Also, the model write freezes the queue, which waits for the
-waiters, so AFAICS the switch itself can get stuck behind them. Maybe
-something like the following?
-
-1. When switching away from a BPF model, clear ioc->bpf_model and wait
-   for an RCU grace period. If the RCU read section in the throttle and
-   merge paths covers from calc_vtime_cost() to where the bio is
-   committed, charged as debt or put on the waitq, every bio priced by
-   the BPF model is accounted for after the grace period.
-
-2. Reset all active iocgs - clear the debts and delays, release all the
-   waiters and then move vtime to the activation target as you're doing
-   now.
-
-3. Freeze the queue and refresh the params as now.
-
-Thanks.
-
---
-tejun
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
