@@ -1,53 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088593;
-	b=jaU4CnAr+L4iyVIqLZLjptrcX4ZP48bkSxhw8zu3A1OG27x1anseF4sJ/1qGdJSRs+CY
-	 Uxlrhqoo4pIlMbfeEeTcOxCYeMssUfk0GYr4noXosgNjMwvikEy+6xTSyg6zoe7vUPlI1
-	 2st78UttcwZPCgijUV1qe5/naWLvXdn+S7n3hDRlynq53E5DOe3jKreqsDmQnD6QmRMaF
-	 0TA5VnGrJHGHN6vZANpNgW+q7Ln4wwOoEM2/fLAVizQ4qV6H260U34/1itUYEdtHoJL1u
-	 QHAZrLPghLmFQxVeTK0IqFce+n68ZJXxQjiLMkHWBS+Ghqg3RC2vQK8GMN0/d0PrmCA==
+	t=1796088629;
+	b=GPovQ5dKDPYCd9h0sfjV/CBmAwLKRyaT+1Kd1GXConFvBpqm3MPu3Fq7sLnrDUNUTbsy
+	 aisaFt6eaKwF0RQLCuGt00nngJcrC3u+4mzotOmOi3U2LJeeI3C05IoWiglfih6dAbBEO
+	 87qjpe16iohpykZOQBKITaSrcGkWWvkN5mTxkQsZa9UcgT8vRACvPpFKgG0EuBCBRKniC
+	 o5Hs9vqKPkhdLiOh5yDbPNcIjwcSN1xDY+n2o+ajZJtiIpJ23XB4a7RQqyrEGt7vJggXh
+	 hVIwWP8dgpdHZIO5UnwB+uNrYPXOBa2DX214FkcJYH4x4YkmJxZ9xAp/iri3tAZ0ZaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088593;
-	h=DMARC-Filter:Received:Received:Subject:From:To:Cc:References:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=TbJiX8vrOPSu50O6UFI+/suCFy1l5yUlJU2aMApvNMA=;
-	b=dBY7sL0rm5he3Xjvtp4TVR6cBQ4L5XXktqAZalYv7E05GZ+Y3mTVRCMv1jA6+ZkaPfYX
-	 +Udl9VLnMYQZAEptiTGGaAN9lUc3hzQDuS24f0HBulVwCQuN8c0okTdnhRX93xsLrRJie
-	 pU6INvqt74gOR2EUVcTkBrkGLzm9rrbjxzciY81GcIXRS8VSCIB5KT6CS7ty3awtVS6fT
-	 0xCxjlRHJUha6dlgcNQi5w0KORQdAEUjGX4lN9pDETVhRz2+j6h5orG/U6mWHg1VtqtgS
-	 7UCZZy6DlOTHLzH2dIr/Z2/u/dZH9kvucTGlekgCJOjmvNVvwbLWub6wg59KMMCrPVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088629;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 Date:Message-ID:To:Cc:Subject:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gAqOCtDbfCve6Nh3FmyTY7iaBdEpk/ZmyJ0dAASKzWQ=;
+	b=UYLXrdV0CNK7mRBlbnSXvt8misH+ItMIPJNhVus3zx/EVAgAC8J5JmPSwcqLz0uvHdNo
+	 qTKajVwxKPXkdy9HR1678kpglgoKb2c2MWZ/tbHXygqZ104+wCvp3mGCDEk9+SCyXVD4A
+	 bE5QgCPddEdjYtVeALi4TUR+OQH1ksPYtG22EOLTvsSn4IrDZGhrd+MEgzoQcMzg2dts7
+	 Yh24Azh9UGpRH4pGrh3/M+Q1KRpELW1ZlkKxH0RXIwY2Jyxz1anJtYXxFYikuc9nS0t8D
+	 mbiqhRuvFUGDS2Z1Uh0g62WwfKRgLWGEB5jwoz6G+PS9FykAPUR6H8hhnjdemRVe5YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94181606A31A;
-	Tue,  1 Dec 2026 01:29:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94181606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8Bx9bQMIw5riIAkAA--.9258S3;
-	Tue, 01 Dec 2026 09:29:48 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJCxf88JIw5rS2Q4AA--.47682S2;
-	Tue, 01 Dec 2026 09:29:45 +0800 (CST)
-Subject: Re: [PATCH bpf-next v3 0/4] selftests/bpf: Handle unexpected failures
- on unsupported hardware
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261116035907.4215-1-yangtiezhu@loongson.cn>
-Message-ID: <cd9c378d-fd48-facb-2190-9e7773f162c9@loongson.cn>
-Date: Tue, 1 Dec 2026 09:29:45 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ezNoEeWQ;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03652606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:30:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03652606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ezNoEeWQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=ezNoEeWQkdeC/TYSTenW0T9S0TPr8W4DB5sKqNOVAqAo3uGbtUGi8qEe5VGaNQRLl2G6bg6U/AXnU
+	 EbrIKfcE2JjU+aO9Sflnn/f8BjY6HAmeO7o+YlQtg6hAr6xRX9Ag0JNLjn+jtfcxygnSiUjGQHUR6N
+	 p3jaPx1tpC2vUc6I=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0e23314d2-4ba8d;
+	Tue, 01 Dec 2026 09:30:25 +0800 (CST)
+X-RM-TRANSID:2ee36b0e23314d2-4ba8d
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from [198.18.0.31] (unknown[223.108.79.103])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b0e233061b-08d43;
+	Tue, 01 Dec 2026 09:30:25 +0800 (CST)
+X-RM-TRANSID:2ee76b0e233061b-08d43
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+Date: Tue, 01 Dec 2026 09:29:58 +0800
+Message-ID: <179608859851.20706.4670687392642504600.hisi-inno-v2-review@cmss.chinamobile.com>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, neil.armstrong@linaro.org,
+ p.zabel@pengutronix.de, lpc.li@hisilicon.com, xuejiancheng@hisilicon.com,
+ shawn.guo@linaro.org, shawnguo@kernel.org, kishon@kernel.org,
+ linux-kernel@vger.kernel.org, yana06070@163.com
+Subject: Re: [PATCH] phy: hisilicon: fix UTMI reset leaks in INNO USB2 PHY
+In-Reply-To: <179578227492.13164.6236523920077624562.b4-reply@b4>
+References: <20261111085942.159625-1-yanxia@cmss.chinamobile.com>
+ <179578227492.13164.6236523920077624562.b4-reply@b4>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,53 +73,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261116035907.4215-1-yangtiezhu@loongson.cn>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJCxf88JIw5rS2Q4AA--.47682S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj9xXoWrZF4UWw15Zw17Wry7WFyDArc_yoWDuFXE9w
-	48t34kXFWkAFyayF1jg3Z5AFWkCw4rZryUtryDW343Jw15ZF15WF4kAryFva48WrZ3tr9I
-	vFs5Aasakr4UWosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbxxYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
-	JVW8Jr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4
-	xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v2
-	6r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1cAE67
-	vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
-	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
-	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
-	xVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
-	1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU7_MaUUUU
-	U
 
-On 11/16/26 11:59 AM, Tiezhu Yang wrote:
-> v3:
->    - Introduce SKIP_TESTS() as a generic utility to avoid fragile
->      hardcoded string arrays in test runners.
->    - Add missing Fixes tag to the fexit_bpf2bpf alignment fix patch.
->    - Add a new patch (PATCH 4) to handle another unaligned access
->      failure encountered in jit_insns/tail_call.
-> 
-> Tiezhu Yang (4):
->    selftests/bpf: Add SKIP_TESTS() helper for test_loader
->    selftests/bpf: Skip jit_insns_arena tests if not supported
->    selftests/bpf: Fix unaligned access failure in fexit_bpf2bpf
->    selftests/bpf: Allow unaligned access in jit_insns/tail_call
-> 
->   tools/testing/selftests/bpf/prog_tests/jit_insns.c  | 7 ++++++-
->   tools/testing/selftests/bpf/progs/fexit_bpf2bpf.c   | 1 +
->   tools/testing/selftests/bpf/progs/test_pkt_access.c | 1 +
->   tools/testing/selftests/bpf/test_loader.c           | 5 +++++
->   tools/testing/selftests/bpf/test_progs.h            | 8 ++++++++
->   5 files changed, 21 insertions(+), 1 deletion(-)
+Hi Mani,
 
-A gentle ping on this series. Any comments?
+> This is not a critical fix to backport. Please drop the tag.
 
-Thanks,
-Tiezhu
+Thanks for the review. I have dropped the stable Cc in v2 and added
+your Reviewed-by. I also wrapped the devm_add_action_or_reset() call
+to address the 80-column checkpatch warning.
+
+v2: https://patchwork.kernel.org/project/linux-phy/patch/20261201011859.16873-1-yanxia@cmss.chinamobile.com/
+
+Best regards,
+Xia Yan
+
 
