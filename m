@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167315;
-	b=lZY7DXXkFki1ubFaP9ufwbk7J0MshXdqUyDL2U3kDA4cdUY7Y2FQ4k5Bd/aWe+uarFQY
-	 X+Ekt2x+Vk7pdC7896dAH2HpRkKPhbfrMSf7tPogzDkADkLF+Hbmx8mP/sJtQfVtyJhA9
-	 SYYtd9zUUeCUyKMmuYv/NgOZ+WCpIhQs2MG8oPB5ZurRaam99/EB7pIYn6FtLhXTXkZbW
-	 9UBgeo/2xawtHJMiiUAs4PkqtL9Xg8rJXR5t4zFrwjOMSXBBOoF/JYF9TkycaRgN71Rxi
-	 j7BF/gTidf8X1noIP7oqOPpiYfk0PD+bzwHV/CMsYvVvWjhc5P24v0gCDPGMWu8QLJQ==
+	t=1796167319;
+	b=dIWjv8HopTz4qxtv4Rp8wMtCX2ckJuXfdW9HhZN75Q+GC0hvjyiy2RI1R7cCDHrtunC3
+	 lVt2m1GPVki/u7YoeSMjUC5YkzXlySI0xZ7WAGQMgajFtjyLghpnO6P3kSOMafA16PcKF
+	 bol/h5guqJbkUCmrW/1EzfTKilkpoGVoohyQsjiuKoIABhkutWkjj0jw4Civrj13ZEFyC
+	 5upPFxmhsRUs2Uw0AAYtB3SMpB7vXPfJRzcnQjAgwnJ20FKUZvIRR435w7raBpcEqLdV1
+	 BVfH6YPEVIzx5ywd4qilJUbeVhRPKQo+DrW0N5FIEIJK5OPAeUaChvtaTU0cRwj/pnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=fy7C1PPsILqt7pK2l0MarybA2eU4Ww4m9bl46QEQbPM=;
-	b=W8hrk41WglaKqkep1gYT93wKR9E2Pbla7+4ptadIoaz+Ei+ZcEMdMOVQz0ITXAznKwfH
-	 zdrFw5PIp3z3LacSTkpOvfck56sQ5SS9yKG0UrMgClwYh+ycV8C4m00QTQCrBmYHeQK2E
-	 wOaKpzak2Z18E8gwZOdOONRQOt5ZuTi4H9eWQ+xztDVL4c20I4UEvapfV0AkMOLForm35
-	 w+PsMJh0HPMTsGzj0ub2QncVCmnPFn0Kd/jLUh3MN7/2UzJCfd1q9ki+g0ryGoWP18NJC
-	 jVXx4KuOyFnPmhvEhvVzWD5eP0d8ph6JYToc4ahSV73sM7Cv7rD9VDQfnvdnrA4vE8w==
+	bh=2JF8YXL49XWWVXOtB3PrOP4dL33expJSyWY1gbQFBhg=;
+	b=Sn/jjjsBzYWqSps7X/rZrfeTe4q6LtEu22TKWFOQvJ+tVNpy7w9SYX6i0Sow01MMNplO
+	 z0/jbbcNnrmB5monr8VKla/Lo5dDh+1xrQfmO7mWPwQ/PgwbuAk3aTHtE1aD2KRd5mPD1
+	 W9OjMYoesSsSXZbwt9qRerA0GRJeCJqHtoG3Q06I6fhMuHO20ZnTrosxYDDJTfBaX1bhO
+	 PPbAumaXSP8NEmbXXE9nVCKxflqOqXwE2SsY/kaUh0FiB/a97exgFcwZgHqwhVhy7RtEx
+	 fTSK+2Tri6mfLmp2xceJn2jOVcVo0vUiQq7x8vy4NB1zRgT+MyfdQ55rRJ2MkP5pCSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dv5Dvvy0;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=On8Nz8TZ;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2985A60A6F4F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2985A60A6F4F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B023960738E2
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:21:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B023960738E2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dv5Dvvy0
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-847e2926d94so22397203a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:21:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=On8Nz8TZ
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-14373747468so11825937c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:21:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167314; x=1796772114; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796167318; x=1796772118; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fy7C1PPsILqt7pK2l0MarybA2eU4Ww4m9bl46QEQbPM=;
-        b=dv5Dvvy0F00o4ejDbuSJ3g8vK/2KMVOkbSI+nq0uuXg8jLk0nRnVFzNSp2v2w6WZKY
-         KNc9RhNUVqsGwmfX/t4qLigyDpBYJ5wAKFRddGSRk0w8+/TimjN+kiN9A+dIAVvIyXWk
-         a/cwWhuc/CWXIRKzfOD1DN8vPFx+8v55RKpLwVskf/DjbBZmajUWUVJWpoj0F9ZgHJjo
-         qDFxHfnKK5JzcMYFyO4r3gb8jzuGguDSBgYDhi7OqckGwmJphXoKvFtsODF4Ie24THZC
-         PoXcfELa1E0T1VmCL10A3DLmoV4eji5aQU9/Q49PSsm+DtcpoFX2C3WlKX5kkr6NdUlE
-         2M1A==
+        bh=2JF8YXL49XWWVXOtB3PrOP4dL33expJSyWY1gbQFBhg=;
+        b=On8Nz8TZA5i09/MiRXgsDD8U4F89f89ALyVEimrLJecc0nFuXZV9RYeVR2dLsE3Jfd
+         t8rJWvuEQa+ToLAWxN/B71Ho48MQNqnrtU9qmTH0Arvx8Iz99WNAL3Jp52WZ7hurbiI9
+         mT7S3D0KrAaZnzsB5uO/4G5Xs2ybxZtvl3AfCG9u9U1hkn3VG110UXbPu7kzwPKTkvl0
+         08sGmJtuCEaf7pLS9zGXUrtiYwNV8jt6NnOoHp6MZd+5wWiNaguupyO/Bi6nLs+pAJbl
+         SSBxdJjrV7n1AZ74INQ/jqqyPROkwEoy0SWEQ1gK4L5TDkpQaN4tUHJeL1GF18AuTfIK
+         MTFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167314; x=1796772114;
+        d=1e100.net; s=20260707; t=1796167318; x=1796772118;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fy7C1PPsILqt7pK2l0MarybA2eU4Ww4m9bl46QEQbPM=;
-        b=09QUe/5bBQlLUuJSTeHt3ycqA1RmbvoHRu1UiCem4T/k2EmIYUr93TH3e6C40xjXJV
-         yknqkMX5d4oFgn9Qr8YoPf7s3eM4F3APrARaOEqV6i0lRAeauxQhybSkz0sIsWb0GAOR
-         bOtXPRDNTqMtP/CthDP8rYxqbxEwS/2/pQ3Lz6+XTjH/X9fQpGp/1EsuAORSOCBqL3Rd
-         GTJ7JhN88rMZfIyb74Ez+p7W3Yy6HwOCfIMSYGiUzhbLMxIRTi3bVg2WtOsealRjl17o
-         85p7ORI4AHyQjTNbTw0PgXWD1MegqVZt8OC+ZLQYWEG72ZZox91ouuIHOqhTR86lq/eg
-         44ug==
-X-Forwarded-Encrypted: i=1; AL+hErEG/0pyc6LWnevLgOYdVsA5CrQqbnJVZ6drqRYlczw9i1x5kP5aX7mMsk3UK3qWjuNJDevp36XLfNQ3QGI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hb0nuj4VdSOw3MY8W5E5J6P7RBSRjSneS/Spl6FVwSwGgIqQm
-	p/y5k0b1vRJJsQIu8q8UEVdRab2WDWuG6xtO8GFfsTxBMvPFaBGKbGZVroigGewvgXoz+LvLa4k
-	q7m5NSDtofA==
-X-Received: from ooi25.prod.google.com ([2002:a05:6820:4df9:b0:715:1fca:76c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:2488:b0:71a:f390:ae4d
- with SMTP id 006d021491bc7-71b3958da33mr24458574eaf.75.1796167313882; Tue, 01
- Dec 2026 15:21:53 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:21:12 -0800
+        bh=2JF8YXL49XWWVXOtB3PrOP4dL33expJSyWY1gbQFBhg=;
+        b=dic8qUjjKkY07IOMscmJ1E3w1ypxuMsgDUxFsN/SIYa+tmerykD9q7MAdhhAvalKL2
+         fHCtGSuPHCK55egASwaTxwHeJvLsxUNvx47nLZ0YP0prrY7LlI4lMYLW78NsWmBIrA8T
+         hhx59BaBMOAsFZ1OUEVl3F64tws163ijsg0PcGjuzgWA5jHSNI6pKlAF1gZoTGXwP4FM
+         zSuojtUMxalPCsQEFeobRTQRp6N92tEiwefzav8Ttcuo1Gy3y//tU3iLhs2ohCmH7Z0q
+         EwYhaY+nLjBWWvNLJlJ5foZTAHuNKYBydKR/HQ6ELEHaOqs93KBLMUWB9bUvU7NT4j4e
+         +8dA==
+X-Forwarded-Encrypted: i=1; AL+hErFsVJylGLScHCFVC+tJNhLLZlpAlvUVTyh8//xttbRfVmtRZ5AXiraNh8fRGZ+qf/5CnHqnqE8xDbme8FA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z86lh0nPkJsMXbLi/8OJZEjzQ+IJ0NfiYS5CxhUEta6/EESFJMu
+	fKBmcjFu+bqskvam68kGA67nbKTzXTxNSCrW/NH7LKN/zrZP6CRS74sO5RWJe3Lst1H5Dg+Ls/P
+	wGsVPADLJpQ==
+X-Received: from dlam23-n1.prod.google.com ([2002:a05:701b:2097:10b0:1b2:4da6:71c1])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:a41:b0:1a3:87c8:7efc
+ with SMTP id a92af1059eb24-1b5569026dcmr32546912c88.39.1796167317591; Tue, 01
+ Dec 2026 15:21:57 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:14 -0800
 In-Reply-To: <20261201232116.1988791-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201232116.1988791-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261201232116.1988791-13-irogers@google.com>
-Subject: [RFC PATCH 12/16] perf record: Synthesize hypervisor file-backed data
- mappings for --host-ip
+Message-ID: <20261201232116.1988791-15-irogers@google.com>
+Subject: [RFC PATCH 14/16] perf bpf-filter: Support host_ip in BPF sample filters
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -93,297 +92,135 @@ Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-pe
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hypervisors map guest images (such as DAX / virtio-pmem or direct
-file-backed guest memory) without PROT_EXEC, so normal executable
-PERF_RECORD_MMAP synthesis misses them.
-
-Add /proc hypervisor process discovery (using stack-allocated io_dir
-with openat()/readlinkat() to check for /dev/kvm or anon_inode:kvm-vm*
-descriptors) and synthesize non-executable linked regular-file MMAP2
-records for existing hypervisor processes during perf record --host-ip
-(when --data-mmap is not already enabled).
+Add the host_ip term to the BPF sample filter lexer, sample flag
+validation, sample-filter.h / sample_filter.bpf.c (using 1ULL shifts
+for sample bit checks), and vmlinux.h, and extend record_bpf_filter.sh
+to verify host_ip filter sample-flag validation.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/builtin-record.c       |   3 +
- tools/perf/util/Build             |   1 +
- tools/perf/util/kvm-mmap-filter.c | 210 ++++++++++++++++++++++++++++++
- tools/perf/util/kvm-mmap-filter.h |  16 +++
- 4 files changed, 230 insertions(+)
- create mode 100644 tools/perf/util/kvm-mmap-filter.c
- create mode 100644 tools/perf/util/kvm-mmap-filter.h
+ tools/perf/tests/shell/record_bpf_filter.sh  | 8 ++++++++
+ tools/perf/util/bpf-filter.c                 | 3 ++-
+ tools/perf/util/bpf-filter.l                 | 1 +
+ tools/perf/util/bpf_skel/sample-filter.h     | 3 ++-
+ tools/perf/util/bpf_skel/sample_filter.bpf.c | 9 +++++++--
+ tools/perf/util/bpf_skel/vmlinux/vmlinux.h   | 1 +
+ 6 files changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index 4ff929191211..5e11ccda8c6d 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -52,6 +52,7 @@
- #include "util/clockid.h"
- #include "util/off_cpu.h"
- #include "util/bpf-filter.h"
-+#include "util/kvm-mmap-filter.h"
- #include "util/strbuf.h"
- #include "asm/bug.h"
- #include "perf.h"
-@@ -2221,6 +2222,8 @@ static int record__synthesize(struct record *rec, bool tail)
- 						    evlist__core(rec->evlist)->threads,
- 						    f, needs_mmap, opts->record_data_mmap,
- 						    rec->opts.nr_threads_synthesize);
-+		if (!err && needs_mmap && opts->sample_host_ip && !opts->record_data_mmap)
-+			err = perf_kvm_mmap_filter__synthesize_maps(tool, machine, f);
- 	}
+diff --git a/tools/perf/tests/shell/record_bpf_filter.sh b/tools/perf/tests/shell/record_bpf_filter.sh
+index 383574cb3bd3..5c898b52b263 100755
+--- a/tools/perf/tests/shell/record_bpf_filter.sh
++++ b/tools/perf/tests/shell/record_bpf_filter.sh
+@@ -113,6 +113,14 @@ test_bpf_filter_group() {
+     return
+   fi
  
- 	if (rec->opts.nr_threads_synthesize > 1) {
-diff --git a/tools/perf/util/Build b/tools/perf/util/Build
-index 2c1f880c4c47..fd34879d45ba 100644
---- a/tools/perf/util/Build
-+++ b/tools/perf/util/Build
-@@ -130,6 +130,7 @@ perf-util-y += iostat.o
- perf-util-y += stream.o
- perf-util-$(CONFIG_LIBTRACEEVENT) += kvm-stat.o
- perf-util-y += kvm-stat-arch/
-+perf-util-y += kvm-mmap-filter.o
- perf-util-y += lock-contention.o
- perf-util-y += auxtrace.o
- perf-util-y += intel-pt-decoder/
-diff --git a/tools/perf/util/kvm-mmap-filter.c b/tools/perf/util/kvm-mmap-filter.c
-new file mode 100644
-index 000000000000..daf29359035b
---- /dev/null
-+++ b/tools/perf/util/kvm-mmap-filter.c
-@@ -0,0 +1,210 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "util/kvm-mmap-filter.h"
++  if ! perf record -e task-clock --filter 'period > 0 || host_ip > 0' \
++	  -o /dev/null true 2>&1 | grep -q PERF_SAMPLE_HOST_IP
++  then
++    echo "Group bpf-filter test [Failed forbidden HOST_IP]"
++    err=1
++    return
++  fi
 +
-+#include <ctype.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/stat.h>
-+#include <sys/types.h>
-+#include <unistd.h>
-+
-+#include <api/fs/fs.h>
-+#include <api/io_dir.h>
-+#include <linux/kernel.h>
-+#include <linux/perf_event.h>
-+#include <linux/zalloc.h>
-+
-+#include "util/debug.h"
-+#include "util/event.h"
-+#include "util/intlist.h"
-+#include "util/machine.h"
-+#include "util/tool.h"
-+
-+static bool pid_has_kvm_fd(int proc_dirfd, const char *pid_name)
-+{
-+	char fd_subpath[32];
-+	struct io_dirent64 *de;
-+	struct io_dir fd_dir;
-+	bool found = false;
-+	int fd_dirfd;
-+
-+	if (snprintf(fd_subpath, sizeof(fd_subpath), "%s/fd", pid_name) >=
-+	    (int)sizeof(fd_subpath))
-+		return false;
-+
-+	fd_dirfd = openat(proc_dirfd, fd_subpath,
-+			  O_CLOEXEC | O_DIRECTORY | O_RDONLY);
-+	if (fd_dirfd < 0)
-+		return false;
-+
-+	io_dir__init(&fd_dir, fd_dirfd);
-+	while ((de = io_dir__readdir(&fd_dir)) != NULL) {
-+		char target[32];
-+		ssize_t len;
-+
-+		if (!isdigit((unsigned char)de->d_name[0]))
-+			continue;
-+
-+		len = readlinkat(fd_dir.dirfd, de->d_name,
-+				 target, sizeof(target) - 1);
-+		if (len <= 0)
-+			continue;
-+		target[len] = '\0';
-+
-+		if (!strcmp(target, "/dev/kvm") ||
-+		    !strncmp(target, "anon_inode:kvm-vm", 17)) {
-+			found = true;
-+			break;
-+		}
-+	}
-+
-+	close(fd_dirfd);
-+	return found;
-+}
-+
-+int perf_kvm_mmap_filter__discover_pids(struct intlist *pids)
-+{
-+	const char *proc_root = procfs__mountpoint();
-+	struct io_dirent64 *de;
-+	struct io_dir proc_dir;
-+	int proc_dirfd;
-+
-+	if (!proc_root || !*proc_root)
-+		proc_root = "/proc";
-+
-+	proc_dirfd = open(proc_root, O_CLOEXEC | O_DIRECTORY | O_RDONLY);
-+	if (proc_dirfd < 0)
-+		return -errno;
-+
-+	io_dir__init(&proc_dir, proc_dirfd);
-+	while ((de = io_dir__readdir(&proc_dir)) != NULL) {
-+		char *endptr = NULL;
-+		long pid;
-+
-+		if (!isdigit((unsigned char)de->d_name[0]))
-+			continue;
-+
-+		pid = strtol(de->d_name, &endptr, 10);
-+		if (!endptr || *endptr != '\0' || pid <= 0 || pid > INT_MAX)
-+			continue;
-+
-+		if (pid_has_kvm_fd(proc_dir.dirfd, de->d_name)) {
-+			int err = intlist__add(pids, (int)pid);
-+
-+			if (err && err != -EEXIST) {
-+				close(proc_dirfd);
-+				return err;
-+			}
-+		}
-+	}
-+
-+	close(proc_dirfd);
-+	return 0;
-+}
-+
-+struct kvm_mmap_synth_ctx {
-+	struct perf_tool	tool;
-+	const struct perf_tool	*orig_tool;
-+	perf_event__handler_t	orig_process;
-+};
-+
-+static bool is_linked_regular_file_mmap(const char *filename)
-+{
-+	struct stat st;
-+
-+	if (!filename || filename[0] != '/' || filename[1] == '/')
-+		return false;
-+	if (!strncmp(filename, "/memfd:", 7) || !strncmp(filename, "/SYSV", 5))
-+		return false;
-+	if (stat(filename, &st) != 0)
-+		return false;
-+
-+	return S_ISREG(st.st_mode) && st.st_nlink > 0;
-+}
-+
-+static int kvm_mmap_synth_cb(const struct perf_tool *tool,
-+			     union perf_event *event,
-+			     struct perf_sample *sample,
-+			     struct machine *machine)
-+{
-+	const struct kvm_mmap_synth_ctx *ctx =
-+		container_of(tool, struct kvm_mmap_synth_ctx, tool);
-+	const char *filename;
-+
-+	/*
-+	 * Executable mappings are already synthesized by normal thread
-+	 * synthesis; only emit non-executable linked regular-file mappings.
-+	 */
-+	if (!(event->header.misc & PERF_RECORD_MISC_MMAP_DATA))
+   echo "Group bpf-filter test [Success]"
+ }
+ 
+diff --git a/tools/perf/util/bpf-filter.c b/tools/perf/util/bpf-filter.c
+index 72e83ac1d6a4..698fcd7c2d09 100644
+--- a/tools/perf/util/bpf-filter.c
++++ b/tools/perf/util/bpf-filter.c
+@@ -104,6 +104,7 @@ static const struct perf_sample_info {
+ 	PERF_SAMPLE_TYPE(CODE_PAGE_SIZE, "--code-page-size"),
+ 	PERF_SAMPLE_TYPE(DATA_PAGE_SIZE, "--data-page-size"),
+ 	PERF_SAMPLE_TYPE(CGROUP, "--all-cgroups"),
++	PERF_SAMPLE_TYPE(HOST_IP, "--host-ip"),
+ };
+ 
+ static int get_pinned_fd(const char *name);
+@@ -124,7 +125,7 @@ static int check_sample_flags(struct evsel *evsel, struct perf_bpf_filter_expr *
+ 	const struct perf_sample_info *info;
+ 
+ 	if (expr->term >= PBF_TERM_SAMPLE_START && expr->term <= PBF_TERM_SAMPLE_END &&
+-	    (evsel->core.attr.sample_type & (1 << (expr->term - PBF_TERM_SAMPLE_START))))
++	    (evsel->core.attr.sample_type & (1ULL << (expr->term - PBF_TERM_SAMPLE_START))))
+ 		return 0;
+ 
+ 	if (expr->term == PBF_TERM_UID || expr->term == PBF_TERM_GID) {
+diff --git a/tools/perf/util/bpf-filter.l b/tools/perf/util/bpf-filter.l
+index 1be9df6550fc..ade6d88bb964 100644
+--- a/tools/perf/util/bpf-filter.l
++++ b/tools/perf/util/bpf-filter.l
+@@ -86,6 +86,7 @@ ident		[_a-zA-Z][_a-zA-Z0-9]+
+ {space}		{ }
+ 
+ ip		{ return sample(PBF_TERM_IP); }
++host_ip		{ return sample(PBF_TERM_HOST_IP); }
+ id		{ return sample(PBF_TERM_ID); }
+ tid		{ return sample(PBF_TERM_TID); }
+ pid		{ return sample_part(PBF_TERM_TID, 1); }
+diff --git a/tools/perf/util/bpf_skel/sample-filter.h b/tools/perf/util/bpf_skel/sample-filter.h
+index 683fec85e71e..04d0314e8f53 100644
+--- a/tools/perf/util/bpf_skel/sample-filter.h
++++ b/tools/perf/util/bpf_skel/sample-filter.h
+@@ -49,7 +49,8 @@ enum perf_bpf_filter_term {
+ 	PBF_TERM_DATA_PAGE_SIZE	= PBF_TERM_SAMPLE_START + 22, /* SAMPLE_DATA_PAGE_SIZE = 1U << 22 */
+ 	PBF_TERM_CODE_PAGE_SIZE	= PBF_TERM_SAMPLE_START + 23, /* SAMPLE_CODE_PAGE_SIZE = 1U << 23 */
+ 	PBF_TERM_WEIGHT_STRUCT	= PBF_TERM_SAMPLE_START + 24, /* SAMPLE_WEIGHT_STRUCT = 1U << 24 */
+-	PBF_TERM_SAMPLE_END	= PBF_TERM_WEIGHT_STRUCT,
++	PBF_TERM_HOST_IP	= PBF_TERM_SAMPLE_START + 25, /* SAMPLE_HOST_IP = 1U << 25 */
++	PBF_TERM_SAMPLE_END	= PBF_TERM_HOST_IP,
+ 	/* Terms computed from BPF helpers. */
+ 	PBF_TERM_UID,
+ 	PBF_TERM_GID,
+diff --git a/tools/perf/util/bpf_skel/sample_filter.bpf.c b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+index e5666d4c1722..c22d9c867c7e 100644
+--- a/tools/perf/util/bpf_skel/sample_filter.bpf.c
++++ b/tools/perf/util/bpf_skel/sample_filter.bpf.c
+@@ -80,7 +80,7 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 		return 0;
+ 
+ #define BUILD_CHECK_SAMPLE(x)					\
+-	_Static_assert((1 << (PBF_TERM_##x - PBF_TERM_SAMPLE_START)) == PERF_SAMPLE_##x, \
++	_Static_assert((1ULL << (PBF_TERM_##x - PBF_TERM_SAMPLE_START)) == PERF_SAMPLE_##x, \
+ 		"Mismatched PBF term to sample bit " #x)
+ 	BUILD_CHECK_SAMPLE(IP);
+ 	BUILD_CHECK_SAMPLE(TID);
+@@ -97,16 +97,21 @@ static inline __u64 perf_get_sample(struct bpf_perf_event_data_kern *kctx,
+ 	BUILD_CHECK_SAMPLE(DATA_PAGE_SIZE);
+ 	BUILD_CHECK_SAMPLE(CODE_PAGE_SIZE);
+ 	BUILD_CHECK_SAMPLE(WEIGHT_STRUCT);
++	BUILD_CHECK_SAMPLE(HOST_IP);
+ #undef BUILD_CHECK_SAMPLE
+ 
+ 	/* For sample terms check the sample bit is set. */
+ 	if (entry->term >= PBF_TERM_SAMPLE_START && entry->term <= PBF_TERM_SAMPLE_END &&
+-	    (data->sample_flags & (1 << (entry->term - PBF_TERM_SAMPLE_START))) == 0)
++	    (data->sample_flags & (1ULL << (entry->term - PBF_TERM_SAMPLE_START))) == 0)
+ 		return 0;
+ 
+ 	switch (entry->term) {
+ 	case PBF_TERM_IP:
+ 		return kctx->data->ip;
++	case PBF_TERM_HOST_IP:
++		if (bpf_core_field_exists(kctx->data->host_ip))
++			return kctx->data->host_ip;
 +		return 0;
-+
-+	if (event->header.type == PERF_RECORD_MMAP2)
-+		filename = event->mmap2.filename;
-+	else if (event->header.type == PERF_RECORD_MMAP)
-+		filename = event->mmap.filename;
-+	else
-+		return 0;
-+
-+	if (!is_linked_regular_file_mmap(filename))
-+		return 0;
-+
-+	return ctx->orig_process(ctx->orig_tool, event, sample, machine);
-+}
-+
-+int perf_kvm_mmap_filter__synthesize_maps(const struct perf_tool *tool,
-+					  struct machine *machine,
-+					  perf_event__handler_t process)
-+{
-+	struct kvm_mmap_synth_ctx ctx = {
-+		.orig_tool = tool,
-+		.orig_process = process,
-+	};
-+	struct intlist *pids;
-+	struct int_node *pos;
-+	union perf_event *event;
-+	int err = 0;
-+
-+	pids = intlist__new(NULL);
-+	if (!pids)
-+		return -ENOMEM;
-+
-+	err = perf_kvm_mmap_filter__discover_pids(pids);
-+	if (err || intlist__empty(pids)) {
-+		intlist__delete(pids);
-+		return 0;
-+	}
-+
-+	if (tool)
-+		ctx.tool = *tool;
-+	else
-+		perf_tool__init(&ctx.tool, /*ordered_events=*/false);
-+
-+	event = zalloc(sizeof(event->mmap2) + machine->id_hdr_size);
-+	if (!event) {
-+		intlist__delete(pids);
-+		return -ENOMEM;
-+	}
-+
-+	intlist__for_each_entry(pos, pids) {
-+		pid_t tgid = (pid_t)pos->i;
-+
-+		err = perf_event__synthesize_mmap_events(&ctx.tool, event,
-+							 tgid, tgid,
-+							 kvm_mmap_synth_cb,
-+							 machine,
-+							 /*mmap_data=*/true);
-+		if (err)
-+			pr_debug("Failed to synthesize hypervisor data mmaps for pid %d\n",
-+				 (int)tgid);
-+		err = 0;
-+	}
-+
-+	free(event);
-+	intlist__delete(pids);
-+	return err;
-+}
-diff --git a/tools/perf/util/kvm-mmap-filter.h b/tools/perf/util/kvm-mmap-filter.h
-new file mode 100644
-index 000000000000..c269a862f7b2
---- /dev/null
-+++ b/tools/perf/util/kvm-mmap-filter.h
-@@ -0,0 +1,16 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef PERF_UTIL_KVM_MMAP_FILTER_H
-+#define PERF_UTIL_KVM_MMAP_FILTER_H
-+
-+#include "util/synthetic-events.h"
-+
-+struct intlist;
-+struct machine;
-+struct perf_tool;
-+
-+int perf_kvm_mmap_filter__discover_pids(struct intlist *pids);
-+int perf_kvm_mmap_filter__synthesize_maps(const struct perf_tool *tool,
-+					  struct machine *machine,
-+					  perf_event__handler_t process);
-+
-+#endif /* PERF_UTIL_KVM_MMAP_FILTER_H */
+ 	case PBF_TERM_ID:
+ 		return kctx->data->id;
+ 	case PBF_TERM_TID:
+diff --git a/tools/perf/util/bpf_skel/vmlinux/vmlinux.h b/tools/perf/util/bpf_skel/vmlinux/vmlinux.h
+index 7d07c565762c..2d7659d4cb7e 100644
+--- a/tools/perf/util/bpf_skel/vmlinux/vmlinux.h
++++ b/tools/perf/util/bpf_skel/vmlinux/vmlinux.h
+@@ -206,6 +206,7 @@ struct perf_sample_data {
+ 	u64			 cgroup;
+ 	u64			 data_page_size;
+ 	u64			 code_page_size;
++	u64			 host_ip;
+ } __attribute__((__aligned__(64))) __attribute__((preserve_access_index));
+ 
+ struct perf_event {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
