@@ -1,87 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155830;
-	b=GcPEj56jlJj8bPH1xlQd34aJn+nhh15jRlRKrHuZKZ5A/60IVImKQIEJtj4grSuVOA7x
-	 xRFF3nfe9PcdbgipeoioPQP7u+fMz0F4L52FJWn+5dTgBWIEZ8hURMtK5EAx/qb1FrLAl
-	 h9stMNtiHUlaX5eYCwxmv5UkdZAXfMPkpeZuIVfmidEqBXaO3iIeTIpWqeDPj1RpsV5vI
-	 aVkOARpLzELQWQUkZyn8TsvFtY22SwBM02qy41U7hqgBMWatQc8yHZb+U0vXNEwPjZ76V
-	 Zsek02aDrP9NL1VDT3MDuOj56x/5HXPLi7bVRjMeXCUjgYcuFa/RwtDk66uAqMVKviQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=UQO+Rg8BhInT1PjBjvEIgARPztBF/Npc+hCzGvR3LmY=;
-	b=V63mQJLyXgyqecj2b/Uqgre1H+3s4BvmyEVMSyMM51wWD6T1w46YPfMVSAGijjV8K+S5
-	 WepiHkUjZM9OgWRSZFyy2TNA9UvF0WCuIZGMYZ3L5vrjCX77w9ZKRATvF1j2w1u+hKZ2Q
-	 gXyCBN6ejCCyaMKUV2EhYaEAB+w0/+ElJZIDouAwtISdqoisrO7xk6pSY+bVdAvetnp32
-	 zwvkkOhcFU/bUpNRcP4881dq5iE3xmXPQt50MpNkcYp6Vn68Yx1iPt4gNcv1QhJ5Qqao0
-	 tkB0bEkeMyusIQ2UOE3RXHKB+GC217BK4MTw7wN8EgOs0IiDcizmhPr/v9Fpd/2X0wQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7gWKcy4;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796155826;
+	b=FuLnd5fY96iABSUgJYZ0c6J5yTQsgEJ1N50CPbKmD8x+lGC7hAlnm1sLsa0V7UP6SLZ1
+	 Wu3JQ5yrd4a5zqTokHQXi8hPLUX32GLr9UbajP/pmPyNnY2v/VwonZwQuS/VSTD9URGan
+	 T2NTlXxbzx7qrNsX7otQIumQWE+QzDegPbnMF2luLZYmy6B6KNd0GERRKl0hKWr5aKJBy
+	 VMZDQG9hUsAOsm0o2Zej/myhYzgjAsAAOv3x6xct+hBETfw+c53MQxMe0nn+ESaK9ydcL
+	 06dOwYSyt4lUwkxe1VYfSSjpOrN273EbT/ugpGpIkFZIWgk4d474F/BhoWN4PeEZWQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155826;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=GPqmynLohwWFjTl4NM/D2msYI6hU94kzuB2wLUnW9e4=;
+	b=uZcv7G8D/UFKma2Hx/1TYbwWtpTfFoiohKQC/abKBaTThVPEq/RD4bJbohCubV5hnpV6
+	 zqhfAKiXyePJOvbDhcsOJuOf/hOtKLoOUd8RS2ohHSH2NP6wS6GMmhtrdIOEwaMzxREkI
+	 bqnIO56eX4hP8ENOvfyVtsUnKrH8ULIuxq9K7aAQhlEIrs9nEUif+oejnrPI1LGFAEpLN
+	 jYrdVCX+8cWed7lv6UlgjUwbGxdgAmFOAtQZ65yFCacuAUq6rTvqnbmXPOY1tBIYsfYyw
+	 Rm09lQR2MnWZYrawKFRcf+5ivA4z30lUnciJD2uqTPegt7wOWPVNA2+qxBP8SdMGj4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rJB67M25;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.59
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011059.outbound.protection.outlook.com [52.101.65.59])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B3C606A682
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:10:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B3C606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3AB606A336;
+	Tue,  1 Dec 2026 20:10:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A3AB606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u7gWKcy4
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c516a574bffso986611166b.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:10:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796155829; x=1796760629; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UQO+Rg8BhInT1PjBjvEIgARPztBF/Npc+hCzGvR3LmY=;
-        b=u7gWKcy4zzOu15dSyMgb1EhgKiomLs8jPyL0EED2tavLQ+ESm8pyVLB7pwfUmaXjib
-         Jqg+YLZaWzlsw8MmT0N09BIVF7+sdqrhRwN9WmnTD4Egq5Q4wTQHorcdpN16CjNdsVd+
-         JLV0gCYe2y92ZDa1rrShjySWzv69B/QrrWG+JQNlWmXwJTs2WJ7S2tWGmKItobN4UorI
-         T3ZMMHY7fMUwHXk+JZHxLIFcH+VTqPiWHlxBRkiqWDdlZthISIu9aIWDCuSFTKacsEXe
-         /ABvg+QTkOckq5Uu3FSm4RyZR/lO/2L1kqtUXid8xzn7rBsC3f26oE4qO183ag9mZ9ZK
-         3HaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155829; x=1796760629;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UQO+Rg8BhInT1PjBjvEIgARPztBF/Npc+hCzGvR3LmY=;
-        b=RZwkgmZnzmHSknVWidwG+S0UUHwP6s4lJu8y4LPU5hVmI2IlicFtFy6/a6HJMeWXsY
-         k7f/Dg1wBd65kyySeLSErSG47jaRtZqrTcarOBWdqsQBUVaZbEUts4ti+6hxWk5F42hq
-         iWp+8lR6CAnL38Shb6AC+Wf5kZRCFwX/9Znhog0jkucZKy7C773p8TlrBAh9QaV7pUmJ
-         t/IKXblC5x52d5nQW9x/+T3W+M+IwB8bdtNppvuvvaBXLfO93LiQN/A+3sG93+jcLLw6
-         VTZSMncTGVWnTYW99yvRFbpxCeQ6LYxeOhqYiQ6S6YIsS3qiBBN6y9akQx264GPP0AHr
-         XhEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQN0sM+XEY+EZzoAUVOzc0p9vSvBEJ/82QwThU4lycqNKoFt2ir7tTAz5Gx6J4NAMtvC/OX+cBT5Wfj6U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fxFUK5OGfs3CIZ4a2r1oVKsWIwAldY6xk4F4CYXfGB5xy/2aY
-	P9Dtemf8N09JBGZK/9u2IyBGiVx4RN7krw7ltvcGLhM0GW4Prv9jvajE
-X-Gm-Gg: AZFdTZfYwHxcLTzjYNGxvnQtDvLnNdnHBj7wgJeJfrD9m805rgXUY4Vdzk2BnpBcxjS
-	HZ5tKsOboDE7lshEKT96cUnL7WLOnGeKpN2alZ3M+VGr5ON0Kqzpx/vdm8XQoyy6MOncexlnrPD
-	IXs6lXtw1+qMmfkNIjoGT3df9bkFlgz3Vg6iHSG6XbaXzL7yWwT1OE1GyMLylITnbHYkAkGhEdf
-	505F4z/fScrHp/3J4BVVKN4ZAKwxea1JQT1kO2ysdjPQSTXebtoXYnUIWKcURZe1j/7g15arzFs
-	BIE34GNZ+gvpvIQ6svD/mlFRoN0jBzWh3kDOQh56yBxyxrMj4JHAuUgVwp6wmNHX4v35WLTK+sV
-	Q2m33E77Ws9rd0k2oEBggjX7CW716jRoYD0NERUc5MPGCgIoLsbkvFKOBubN6UA+UGmLsW+eUkn
-	OnruTW1BgbkqByYb1e/3q41smrJYOMFmbYL61WnCTHqcKEJ/242+yychgs5bylblDDbg18wG/0c
-	Lo+e5vQgxSLedsdCMeo5+WRcoOorufvtx/a40W5kP8s2T/jtGlJs4wkFqFF1Ve6RRAP8HkKYRUP
-	bm/ZUfXQ4SXoxkEHHtgNqXqOXGt2yl4fnG93o646dnCXctgjeMog9RZ6O0CwB14S
-X-Received: by 2002:a17:907:6091:b0:c3e:f39b:2286 with SMTP id a640c23a62f3a-c513a25e36bmr3104562366b.0.1796155828556;
-        Tue, 01 Dec 2026 12:10:28 -0800 (PST)
-Received: from [192.168.1.100] ([163.245.50.13])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fd431524sm299863466b.32.2026.12.01.12.10.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:10:27 -0800 (PST)
-From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Tue, 01 Dec 2026 23:10:08 +0300
-Subject: [PATCH v4 5/6] arm64: dts: mediatek: Add MT6895 SoC
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rJB67M25
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uCRffvhU1N8OKtTC8a/MiKMoPzeYlrWHXEOJeL0RUPyeZvRFr70Xv8iolBUDJUupiWDJJmzZnCZr58d0l7fcgXQyURn/0x7zITLeBibhQOzuAIm1supuCm0VmyuYR1Eaih/dveafD6WbbBXn/sCZicY2OyFHeWyxbCeClONND/lW1UfKBtLMpK4163q3/ujVySl3EBZNk/i+Slwn9n079Viz2vEYXDjinZ6ZFfvLJotvXOBEZshqq8Jc7b0aHxFBcVyvdrFv1jpGh4wr5TXfSnP2ysWo5TQ73i+u/2Mo4Tifo2Na799C/cR0lYwUmpKzr5LrGugeM0XpYlPGmYAE8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GPqmynLohwWFjTl4NM/D2msYI6hU94kzuB2wLUnW9e4=;
+ b=mUqsCYt+6B5HumU05GT3Pv3e1NAwloSfCO7OgDYd/pnC+NRriS01XUSm7aL9jdRkU+n3p7UfsunstEvJaMOtdNpd5olBqDzD0TNAfARELR9bj6upOS/ppWpsICoXRpv73SDIliNsu8jmTzQoGGsFk2tlSlsX2ENTFRSvjPDjkTn+gv4mfz4vGdgvdopviMSPhs8cxkyZZRKYvpFJYtxEzzoJ9HzMylMNte9GDwp9CrUoFDNJdQdzWwiTadQs1SXRgyRkNLM+nFNeINAV+mbJ0rzu0eIY2X+FHQBLehNNGuaxYal5/q7p7NQY0tdIhdwPMojgCNdFfd4QtWHbIca0dg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GPqmynLohwWFjTl4NM/D2msYI6hU94kzuB2wLUnW9e4=;
+ b=rJB67M25O0i/VZbXrE7l0yyx0DeGRYGx9o7lTQCAunX5PC7xlFG2FsXXCKVnWy+uX8/G1S4zm9tAbO5vMVBRwMDjkUhhCkFlxi9cdr+SzlVm27Isp+E6mgXMDtVA1f9kdLdh+iOfpLPEHmpfivyHCBT39wVAq7lle7rA9iXaL4f1UT1IkJzJNV/wqHsOGxlDFPYpIuLL4TNPPuhPHKAGhS4rr/F53qaQb4oAFeHU721RJYAxMMtCWyR6Z5WOXZh4XHjoil/0mXp17oET8s7ryq4a/Hg/R0eUAGOgAtvECI2h2q3hcKGOXYZ3Ny3S00L8pSb++ypeEymg/pIVi5mR4A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10555.eurprd04.prod.outlook.com (2603:10a6:102:48d::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 20:10:22 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 20:10:22 +0000
+Date: Tue, 1 Dec 2026 14:10:16 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	zhangqilong <zhangqilong3@huawei.com>, dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: mediatek: mtk-uart-apdma: Fix runtime PM
+ usage count
+Message-ID: <aw8pqBmUlc2nFeDV@SMW015318>
+References: <20261201-s2p-c03-v1-1-1db0d74a538c@mbzuai.ac.ae>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-s2p-c03-v1-1-1db0d74a538c@mbzuai.ac.ae>
+X-ClientProxiedBy: CPAP307CA0002.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::6)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,525 +100,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-initial-mt6895-v4-5-a7079f1d94db@gmail.com>
-References: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
-In-Reply-To: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Kees Cook <kees@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-serial@vger.kernel.org, phone-devel@vger.kernel.org
-X-Mailer: b4 0.15.2
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10555:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4eff6e3f-3aec-46b4-a164-08df4fe7215e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|376014|7416014|23010399003|1800799024|6133799003|22082099003|18002099003|11063799006|5023799004|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261021123027099003|261022105027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	6ViYDN370c8L4gpHn/PL1JDLrHBEhnGR/Vby8NEF+t3R84dmhsvnBh+5i7k9SWAfDWj5zd9Xp6D/YVzLFzqF1XS4nUsZPMD0kjq5SYiEyG8R/UWasDMbpIdJkkhRLKxy7+eIsqfltPPu8eXchKHNn7gEiUOHp9Bhwh5xFPWYWmhgDjl0oxcO5xb+Csb0ElBGMZdvcAuo56rAO1BPYq9yjSuzAnMWYx4TMQvyPvDJ84om5zxI5VryZPYeOzMWx1a48vAD0S8osUhSJlF5eE/PHVK0bf+ete5S44Di4wCl9z5n6ZB7TKaN33l4eBfvdTzBxF0UmLMv+9U30xoTUSXBw6FnfoTMKU2RKkQ8/TORn6kCbgjmSiL3o9d1hkps6L/HRtuRkf91OiWVQAyqk0x2t7oxRR8Eru1/3r9ZRqeRvdt63v4ktFXertqE/8tovBsps2toVOEh3x+fiycWgCa3lpJ9oa0MZG7oEvHsgKZXPj6UOUUCrWqkOMmNju6wE1PNOomuGHZ6KpFfZvfbhhucxZ+NaWeNjCjQ6ZbS/chNJbTEj2/H2KEKGCmuOEKdaX86k8KcvcmFe522FwwC3eQfrwXkaMjNKYPm+r/3zySNiogpsZCaKDHoaRxyiTPZ4OXSXhqukwH1msSO8BVtrY3jz75bJHBWbQg4i+3E7UaUySE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(376014)(7416014)(23010399003)(1800799024)(6133799003)(22082099003)(18002099003)(11063799006)(5023799004)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?WqFol4ZbQuhOKdrhGqCUH11sr/nyZyOg8bHap37YKtViMCtUhwmZcGkIdxBw?=
+ =?us-ascii?Q?zmJQ7XCxc+gOgKRQB5RZt7/WxGxjc5Hi7WBIHeQz8PEYSi3moZrpbYhvNYd/?=
+ =?us-ascii?Q?Xj4vsa90C6oGAW9MWB1IOMfctaJCw1IQ3cOp0jiUS8zVv9sYd+fQi9lnNjAP?=
+ =?us-ascii?Q?Xva5sSZZlsTa0VPqjAXCpN/ZkewnLYFUuivO+oFC6Ydwx4Z85GnMB25GVKmy?=
+ =?us-ascii?Q?CRbFGv8IqZ3dMQnM8LFxp5vlVDbY3PQ9KK0PYhZmIe+E6TmXD+EsBEtSFJV4?=
+ =?us-ascii?Q?3A3Ryi2Vn0j+PvCztQ0iH5q2QSBDYW4rLe9X6QPpvGOv5tPPX4eS/HusIX6X?=
+ =?us-ascii?Q?znk1jUWr/LrQ1o5h6Ms/QAUnrBhHlNDPUXEelnB0hnE5rICOvRdajKtWJon1?=
+ =?us-ascii?Q?S2kWbHtk0HatWIXN0ia1Yad6vWGWZP2xAI5WHD37faefIJEf5zTA5E+Mx/7m?=
+ =?us-ascii?Q?hAFU3huVB7QOgTP2TffrdHYM2pW4YmwbELd9s0ki3+A4k/UM7at3k14DHIFI?=
+ =?us-ascii?Q?Y+XUaOcWj5Jtx1SJCst50XtQUqCoGeQOepGKUwYApZh165iEKydH0sgMxcq2?=
+ =?us-ascii?Q?VwgjVEnBLqmqlw3opp7qI3y+Ht6KIpU7couSgc42hkwON2UllNG+gErZfjIr?=
+ =?us-ascii?Q?QBvEOEW6giRvHzAIs/8Cq9flftxckFh1XyKkXk0l2kBhRPGjQfwWkQl6X2Uo?=
+ =?us-ascii?Q?wrnRBjtTrg+A803/FA1qbzufs5yp6s6zm2fMSwouTWUgfZ2LMYunAA6DlKre?=
+ =?us-ascii?Q?XDA8ZK1e2eII7+Hpn2LDhKGmaDfHVvicL/hL3WpknxiTxGL4TE4a7zyeMbPd?=
+ =?us-ascii?Q?pmrqobC64eQnXXsrJkly5DfSuqTAQN8SlNTbm7n2Ki9zlQxpqslIL/8k4k1y?=
+ =?us-ascii?Q?OjZa7ieQUkbWrUHxfqTveXpC7/CHCCnnL88Nk/6AtNcK47fjaoY7De4XZabT?=
+ =?us-ascii?Q?WmaPHAAJ/sXq2CnMfrC1BfsYOM8sHswcgsB9S6pluvdcVXm2hNfn4qEdTjTN?=
+ =?us-ascii?Q?c9G2+YBuv8uqJG3dStasZWdJmDbAiv2CRsBp/7FIV/8lDdYiSgBDfkm2/b8k?=
+ =?us-ascii?Q?IUd0CFMBYjh9QGAnS8gGiamtYpCqID/md8mbIxwqsUtED8RLG2BWvoscC9ED?=
+ =?us-ascii?Q?EAdN6hA8Y+kvvHoWoj2oJInyNZKrHtn3kwVbD8RTtXpoil5K22U2Qf+ddIe3?=
+ =?us-ascii?Q?Pzu16/cuWa09exwYO725JVcG+lgZDC9QXd8faQs5qa4JmOcNV+Pzxvt6Bf4U?=
+ =?us-ascii?Q?6HfvIwiphzhuwDit35+YJyRVzA7zfGxs+VY3TxlKER5Lhh0YqRY5iSe5jxnC?=
+ =?us-ascii?Q?z+8+VsEWzayYO3GU2DO431XrzmX0ArreqVhEnowMPc3tfIc9tkuosd2y21Xa?=
+ =?us-ascii?Q?RKt9zUlCSbnmSvlXs7rW/GQ1r0CxSYfPMnVjPCVpQZsHfBFMnrEHoYs4sy6Y?=
+ =?us-ascii?Q?4ItRM6rwH/NVTMq0klZDQgh+Ot2yL+4VFsk2o9E/eJEHopTBFH4cRa4AGJ4N?=
+ =?us-ascii?Q?DDBX5eI1xUfoyriP91d7fm8ZFlzsIFQAAnd966FmSnT/8E2O711F7NILiQdd?=
+ =?us-ascii?Q?JiX70YNBopNZhWUL3blpmnHjoUqa/K1MvD9gPTSYjUaTNfUxnhEMqsS8PHoa?=
+ =?us-ascii?Q?zI3nVTjQPNNvqcGLxQBC5K489SVdFusrxTQgBAQ3KUAbwr+Zec2riZw4egsT?=
+ =?us-ascii?Q?swfhjC2CF0Ba71UeIj+OzQ7KHpSSolr/nqFZL7ZpwPUhkpPB3+WvfCy6ZZG+?=
+ =?us-ascii?Q?3Y5AXFk85coPNf1tpBN96HqR1VvM7uFUmfJrHd0k0pts8OcONxxY?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4eff6e3f-3aec-46b4-a164-08df4fe7215e
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:10:22.7946
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: KuoUZ8KVezK+RtuClqMn6ib3p6vX3/Mslzy8YMlQcNAT6JprXSANu9xYz8GrEUrqnzD+BhMZImQ5bU4KOpJ9KhHxEN5LHG+e2H7Hn1IIyT7C2nxtscYdnixItAR9U9k7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10555
 
-Add initial support for the MediaTek MT6895 (Dimensity 8000/8100) SoC,
-which has four Cortex-A55 and four Cortex-A78 cores sharing a DynamIQ
-cluster with 4 MiB of L3 cache.
+On Tue, Dec 01, 2026 at 02:55:28AM +0400, Arina Kharlamova via B4 Relay wrote:
+> [You don't often get email from devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>
+> Commit 545b2baac89b ("dmaengine: mediatek:Fix PM usage reference leak
+> of mtk_uart_apdma_alloc_chan_resources") switched
+> mtk_uart_apdma_alloc_chan_resources() to pm_runtime_resume_and_get()
+> and added an err_pm label. It left two problems behind.
+>
+> The pm_runtime_put_noidle() on the resume error path was kept, but
+> pm_runtime_resume_and_get() already drops the usage count when it
+> fails, so the count is dropped twice.
+>
+> The success path falls through into err_pm, so the function drops the
+> reference it has just taken. mtk_uart_apdma_free_chan_resources() then
+> calls pm_runtime_put_sync() on a count that is already zero.
+>
+> Return the error directly when the resume fails, and return 0 before
+> err_pm on success.
+>
+> Fixes: 545b2baac89b ("dmaengine: mediatek:Fix PM usage reference leak of mtk_uart_apdma_alloc_chan_resources")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
 
-Describe the CPUs with their caches, PSCI, the GICv3 interrupt
-controller, the CPU and DSU PMUs, the architected timer, the system
-timer, the pin controller, two UARTs, the watchdog and the keypad.
-There is no clock controller driver for this SoC yet, so the UARTs and
-the keypad use a fixed 26 MHz clock, and the system timer a fixed
-13 MHz clock derived from it.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Only the CPU and cluster power down idle states are described. The
-deeper states that also power down the MCUSYS or the whole system need
-the SPM and the vendor low power driver, which aren't supported yet.
-The system timer serves as the broadcast timer while the CPUs are in
-these states.
-
-The cache geometry was checked against the CCSIDR registers of each
-core.
-
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
----
- arch/arm64/boot/dts/mediatek/mt6895.dtsi | 465 +++++++++++++++++++++++++++++++
- 1 file changed, 465 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/mediatek/mt6895.dtsi b/arch/arm64/boot/dts/mediatek/mt6895.dtsi
-new file mode 100644
-index 000000000000..5f30cb335f70
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6895.dtsi
-@@ -0,0 +1,465 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
-+ */
-+
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include "mt6895-pinfunc.h"
-+
-+/ {
-+	compatible = "mediatek,mt6895";
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	clk13m: clock-13m {
-+		compatible = "fixed-factor-clock";
-+		#clock-cells = <0>;
-+		clocks = <&clk26m>;
-+		clock-div = <2>;
-+		clock-mult = <1>;
-+		clock-output-names = "clk13m";
-+	};
-+
-+	clk26m: clock-26m {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <26000000>;
-+		clock-output-names = "clk26m";
-+	};
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu1>;
-+				};
-+
-+				core2 {
-+					cpu = <&cpu2>;
-+				};
-+
-+				core3 {
-+					cpu = <&cpu3>;
-+				};
-+
-+				core4 {
-+					cpu = <&cpu4>;
-+				};
-+
-+				core5 {
-+					cpu = <&cpu5>;
-+				};
-+
-+				core6 {
-+					cpu = <&cpu6>;
-+				};
-+
-+				core7 {
-+					cpu = <&cpu7>;
-+				};
-+			};
-+		};
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <380>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_0>;
-+		};
-+
-+		cpu1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x100>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <380>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_1>;
-+		};
-+
-+		cpu2: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x200>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <380>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_2>;
-+		};
-+
-+		cpu3: cpu@300 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x300>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <380>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_3>;
-+		};
-+
-+		cpu4: cpu@400 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x400>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_4>;
-+		};
-+
-+		cpu5: cpu@500 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x500>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_5>;
-+		};
-+
-+		cpu6: cpu@600 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x600>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_6>;
-+		};
-+
-+		cpu7: cpu@700 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a78";
-+			reg = <0x700>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_7>;
-+		};
-+
-+		idle-states {
-+			entry-method = "psci";
-+
-+			cluster_off_b: cluster-off-b {
-+				compatible = "arm,idle-state";
-+				local-timer-stop;
-+				entry-latency-us = <100>;
-+				exit-latency-us = <250>;
-+				min-residency-us = <1900>;
-+				arm,psci-suspend-param = <0x01010102>;
-+			};
-+
-+			cluster_off_l: cluster-off-l {
-+				compatible = "arm,idle-state";
-+				local-timer-stop;
-+				entry-latency-us = <100>;
-+				exit-latency-us = <250>;
-+				min-residency-us = <2100>;
-+				arm,psci-suspend-param = <0x01010101>;
-+			};
-+
-+			cpu_off_b: cpu-off-b {
-+				compatible = "arm,idle-state";
-+				local-timer-stop;
-+				entry-latency-us = <50>;
-+				exit-latency-us = <100>;
-+				min-residency-us = <1400>;
-+				arm,psci-suspend-param = <0x00010002>;
-+			};
-+
-+			cpu_off_l: cpu-off-l {
-+				compatible = "arm,idle-state";
-+				local-timer-stop;
-+				entry-latency-us = <50>;
-+				exit-latency-us = <100>;
-+				min-residency-us = <1600>;
-+				arm,psci-suspend-param = <0x00010001>;
-+			};
-+		};
-+
-+		l2_0: l2-cache0 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <131072>;
-+			cache-line-size = <64>;
-+			cache-sets = <512>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l2_1: l2-cache1 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <131072>;
-+			cache-line-size = <64>;
-+			cache-sets = <512>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l2_2: l2-cache2 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <131072>;
-+			cache-line-size = <64>;
-+			cache-sets = <512>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l2_3: l2-cache3 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <131072>;
-+			cache-line-size = <64>;
-+			cache-sets = <512>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l2_4: l2-cache4 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <524288>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l2_5: l2-cache5 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <524288>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l2_6: l2-cache6 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <524288>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l2_7: l2-cache7 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-size = <524288>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+			next-level-cache = <&l3_0>;
-+			cache-unified;
-+		};
-+
-+		l3_0: l3-cache {
-+			compatible = "cache";
-+			cache-level = <3>;
-+			cache-size = <4194304>;
-+			cache-line-size = <64>;
-+			cache-sets = <4096>;
-+			cache-unified;
-+		};
-+	};
-+
-+	dsu-pmu {
-+		compatible = "arm,dsu-pmu";
-+		interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH 0>;
-+		cpus = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>,
-+		       <&cpu4>, <&cpu5>, <&cpu6>, <&cpu7>;
-+	};
-+
-+	pmu-a55 {
-+		compatible = "arm,cortex-a55-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster0>;
-+	};
-+
-+	pmu-a78 {
-+		compatible = "arm,cortex-a78-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster1>;
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-1.0";
-+		method = "smc";
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		gic: interrupt-controller@c000000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0 0x0c000000 0 0x40000>,
-+			      <0 0x0c040000 0 0x200000>;
-+			#interrupt-cells = <4>;
-+			interrupt-controller;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+			ppi-partitions {
-+				ppi_cluster0: interrupt-partition-0 {
-+					affinity = <&cpu0 &cpu1 &cpu2 &cpu3>;
-+				};
-+
-+				ppi_cluster1: interrupt-partition-1 {
-+					affinity = <&cpu4 &cpu5 &cpu6 &cpu7>;
-+				};
-+			};
-+		};
-+
-+		pio: pinctrl@10005000 {
-+			compatible = "mediatek,mt6895-pinctrl";
-+			reg = <0 0x10005000 0 0x1000>,
-+			      <0 0x11c20000 0 0x1000>,
-+			      <0 0x11c30000 0 0x1000>,
-+			      <0 0x11c40000 0 0x1000>,
-+			      <0 0x11d10000 0 0x1000>,
-+			      <0 0x11d30000 0 0x1000>,
-+			      <0 0x11d40000 0 0x1000>,
-+			      <0 0x11d50000 0 0x1000>,
-+			      <0 0x11d60000 0 0x1000>,
-+			      <0 0x11e10000 0 0x1000>,
-+			      <0 0x11ea0000 0 0x1000>,
-+			      <0 0x11eb0000 0 0x1000>,
-+			      <0 0x11f20000 0 0x1000>,
-+			      <0 0x11f30000 0 0x1000>,
-+			      <0 0x11e50000 0 0x1000>,
-+			      <0 0x11ce0000 0 0x1000>,
-+			      <0 0x11de0000 0 0x1000>,
-+			      <0 0x11fe0000 0 0x1000>,
-+			      <0 0x1c01e000 0 0x1000>;
-+			reg-names = "base", "rm", "rt", "rmm", "bl", "bm", "br",
-+				    "brr", "lb", "lm", "rtt", "tr", "tl", "lt",
-+				    "eint-w", "eint-e", "eint-s", "eint-n",
-+				    "eint-c";
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pio 0 0 227>;
-+			interrupt-controller;
-+			interrupts = <GIC_SPI 259 IRQ_TYPE_LEVEL_HIGH 0>;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		uart0: serial@11001000 {
-+			compatible = "mediatek,mt6895-uart",
-+				     "mediatek,mt6577-uart";
-+			reg = <0 0x11001000 0 0x1000>;
-+			interrupts = <GIC_SPI 141 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk26m>, <&clk26m>;
-+			clock-names = "baud", "bus";
-+
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@11002000 {
-+			compatible = "mediatek,mt6895-uart",
-+				     "mediatek,mt6577-uart";
-+			reg = <0 0x11002000 0 0x1000>;
-+			interrupts = <GIC_SPI 142 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk26m>, <&clk26m>;
-+			clock-names = "baud", "bus";
-+
-+			status = "disabled";
-+		};
-+
-+		watchdog: watchdog@1c007000 {
-+			compatible = "mediatek,mt6895-wdt";
-+			reg = <0 0x1c007000 0 0x100>;
-+		};
-+
-+		keypad: keypad@1c00e000 {
-+			compatible = "mediatek,mt6895-keypad",
-+				     "mediatek,mt6779-keypad";
-+			reg = <0 0x1c00e000 0 0x1000>;
-+			wakeup-source;
-+			interrupts = <GIC_SPI 106 IRQ_TYPE_EDGE_RISING 0>;
-+			clocks = <&clk26m>;
-+			clock-names = "kpd";
-+
-+			status = "disabled";
-+		};
-+
-+		systimer: timer@1c011000 {
-+			compatible = "mediatek,mt6895-timer",
-+				     "mediatek,mt6765-timer";
-+			reg = <0 0x1c011000 0 0x1000>;
-+			interrupts = <GIC_SPI 280 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk13m>;
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 12 IRQ_TYPE_LEVEL_HIGH 0>;
-+	};
-+};
-
--- 
-2.56.0
-
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+>  drivers/dma/mediatek/mtk-uart-apdma.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/dma/mediatek/mtk-uart-apdma.c b/drivers/dma/mediatek/mtk-uart-apdma.c
+> index bf242c4c262f..d59a07ab1aae 100644
+> --- a/drivers/dma/mediatek/mtk-uart-apdma.c
+> +++ b/drivers/dma/mediatek/mtk-uart-apdma.c
+> @@ -274,10 +274,8 @@ static int mtk_uart_apdma_alloc_chan_resources(struct dma_chan *chan)
+>         int ret;
+>
+>         ret = pm_runtime_resume_and_get(mtkd->ddev.dev);
+> -       if (ret < 0) {
+> -               pm_runtime_put_noidle(chan->device->dev);
+> +       if (ret < 0)
+>                 return ret;
+> -       }
+>
+>         mtk_uart_apdma_write(c, VFF_ADDR, 0);
+>         mtk_uart_apdma_write(c, VFF_THRE, 0);
+> @@ -300,6 +298,8 @@ static int mtk_uart_apdma_alloc_chan_resources(struct dma_chan *chan)
+>         if (mtkd->support_ext_addr)
+>                 mtk_uart_apdma_write(c, VFF_ADDR2, VFF_ADDR2_CLR_B);
+>
+> +       return 0;
+> +
+>  err_pm:
+>         pm_runtime_put_noidle(mtkd->ddev.dev);
+>         return ret;
+>
+> ---
+> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+> change-id: 20261129-s2p-c03-aa7e4bb16aa9
+>
+> Best regards,
+> --
+> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>
+>
