@@ -1,98 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.26
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796112980;
-	b=OAUd8uIgaWle+usLSG8czVTpm9ggHLlY80Qw1d9gEx53aiKajhiOzigCf0Wcbfmo7ehV
-	 OFd7o3z1jBi6iYGUR3vcoE9UG4poyk/zETN19bIKkRZz3DEWm/WOAJ8e9YK46o7WgzZnS
-	 /vuNRRrv+qMdYoiNwEJBRbzC2ryMKAX0D1nYG0BqY3K9dyVTWynYJNnM5FzL78torzo93
-	 IgmZMQzzFFynzLUy7f6j+H69rmkw5abdCF6yQoBjqH/BnBdoHlTsgoSxXn/q46V5LE8by
-	 QXpAkwFLTeJzovXjofqszd1p37jkW22ExKeYlxi5FQI+S0gZ9qloFHHNYRJuNiQAbUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112980;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gH4Iu7tanam4kX64Wm/s8h25bevOk/4m/Y44kB2GJ2U=;
-	b=OBllseQxvGDUu4sVtal2uK46dpHFGmpBHXaXyvXbIZQO8s/gNzn4KOFpFt01umosyEUY
-	 /zpuCkna8Wdkc9GyxPig57DHR5wjNXPd7LUlMfkhSQCj2C5bbtgvkI2RyJFtYbuRuW1Aa
-	 4g5tBBIFKzttotMKtx/7A2zzhWmLj6rgZ9HopPPC5cG2cOMDztTYdxRsZPlciTGdMgbAi
-	 cyEo/E8K5HY3SV6alKEOAg4jr60gvIt3BbPMRUDWfrQEhqQio72mEsXkTP8/32br4DM0Q
-	 ykZzNhtIfVtzQip9HloqKLx+6mP/H97De4LZPYnZznkEP6wfZthvkM7EtCyAEVhkhzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cKunwCyu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.26
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013026.outbound.protection.outlook.com [40.93.196.26])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796113045;
+	b=A5aJJJzc10tDWsYfEYMeFfmBRyYj1sTRzlJiY9wOHzkM6LpTBejS4QjJFW6gtJuR9ogW
+	 G4t4vm4HPqNeCqkw7jvEqw0jsVBlwJg1wehm4DQRn4USrhQbPy5/WHQ2ckwk4qsnl5eOm
+	 r+hnL/gAwn/acIVnWZxHJ3cRoSH3vGvF7iVbL6BhGb8CnusT5KOjKQiaXqWA+DiEJuSis
+	 wl/aJwrO5onKsxzX7I3Y6KWboLlJ1wKLfPsvQq0zQOm0FoIPdD9e9fiEmIxEw6tk2qWNP
+	 9NHtLjWWDWPxWVJs/JHpxfrDb/kU/LfX5Ml6LQ/C61SUpOgP3TEtC01a4TrFI4INcDA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=YBLMt5LOMajnafZwYB7FvgVP6mT9Z3nlPB/Da2++A/o=;
+	b=TetvFYkBYcI/2AwWBkIeoqoMJob6jGeNIFXWpzuRCFmmCzdWozA3oJKb73r06qFtp3Ul
+	 uB9b810oct8zHpkOZjBIVfdBTtghCTy260XhAuHmjuNyJZ+0HKod4Acp+oprNi2s+AJ50
+	 cHdi6F17tTt7ZxTLt6diaDjYl1TixKnthBOZF+tjXlIK1pJ4AQxV/BEVElDaNw+SPalVK
+	 MBlHAPwKt+p2jFxxT4bd/5bxnWPxlSSKsatfQaIe3fL2e/aY5IqCgmo1zxc+j6gm7Tosn
+	 DrMd31LFJijbqoRxChexEFiMtkExR4K5kyMzxCDHMwA8Jh5y1w/dL9Dc8TTsGeTKEWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=3DR7AEmq;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2879606A6A3
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2879606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 437AF606A682
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 437AF606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cKunwCyu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LxK8EvjCNdF4NKIb+aVnw7B9DYLvMz7553AgPgk21WExcP6WIxjNpZE3xQBVVwCwkh0AzaDmYm4A3UDCNda4xwBCeuHs4G+xr0FpJJcw1JWp0FmpnLsHZL2zu5DXm9Pzl+7qdHvJdYyktM9BH9RBLk2Kz17wN+hmGgdUss9jR/yH/cEfN1Gc9B2SSPFH4jbW38G0RFOy/l4lmmBLyKilUB6RMUPUFgN2FfIe9GNTps23o2R5KdNwVghKGxkxKxrWDkckYyp44r8YQ5x7bXHQjFqwP7hv2nP+62jHRCN5eMzJHpzo5oCaJJQvJgEt6YEAgEhXWUF+prPEcO+7Ty07/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gH4Iu7tanam4kX64Wm/s8h25bevOk/4m/Y44kB2GJ2U=;
- b=cQb9XEoisTOzJAYPS+C15zNjvPZLWK5cq/aY1UCXGMAf17+vGiWwOk5j6414G3jyFTqLx17jHZq4if6wCcV24YBZ4sbVOylfe67KCiE1z1NAlVAKzDUMDG/gpkq87WpZ+mbKKyiUsX5RHXZmWyCj4iMDp7MtO7gdfTMib0J3Fb11uSZySpw3egfsJJUfM3tsiCbcH9z9uYM6/vyt8e0olFB+aFb06xUzzTxHv2XfYuzoaKb+6nFh1mlxsj/rCVSaj7AGVe1Vw/EouB7Z4XSB1sShwrFIZRfwjD0Llw0mVPTdy8Ofvw2a3553dMrrbHUBbLffAILUA22lGwIQgUKjNQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gH4Iu7tanam4kX64Wm/s8h25bevOk/4m/Y44kB2GJ2U=;
- b=cKunwCyuBEoJXrSfGys9JjNpxzoNCpIhX0wbnlkAezWtAca44HpJgx3uVuc7oqsV9tTWyqbkeeUxmneRZGhOAr1cdQGBkcuj4DVTHsknnxu8BPo2Yx0WzDFWi89eVgWuvg/G/IFLomXBe7yyEGfL4SqAIlrHao6zmPkP4fuwl3RIRdctE2Gn4CBJGWbZCD98kOg9yahKzloMam1WyoIiqKHESrpIgtQIGwrEOTSmSliiUNCVueOEOpzPRzbB43QGX4LUMx6b/2E6KE56kO7JkSSFh4gN5qaLZ6aRPzjoa/eD3kH2AMLO453U8Jns7CfL/vDw+qcXm8BcDpBXrsYreQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by CY3PR12MB9606.namprd12.prod.outlook.com (2603:10b6:930:102::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 08:16:12 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
- 08:16:12 +0000
-From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Tue, 01 Dec 2026 17:15:52 +0900
-Subject: [PATCH v4 6/6] gpu: nova-core: gsp: logbuffer: add LIBOS3 log
- buffers and state monitor buffer
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-nova-r000-staging-v4-6-de45770a47a1@nvidia.com>
-References: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
-In-Reply-To: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: John Hubbard <jhubbard@nvidia.com>, 
- Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TY4P286CA0001.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:26d::9) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=3DR7AEmq
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a32576da88so6645950f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:17:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796113043; x=1796717843; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YBLMt5LOMajnafZwYB7FvgVP6mT9Z3nlPB/Da2++A/o=;
+        b=3DR7AEmqruPhgXwBz4Rl8jwdetFr5vSpbQjUY6+I4dkXo42TTiJhEJaaar73dG9BwM
+         QZ1fPucBvAwDdAivDLS6lGVcL8AiySTLZUXUj2SVHq4U8HOYrMj/UF9RFj7L6x5vasLp
+         AcWBiHSekW+4tav1MiWUITgOFDi7x/xL0awQ1YQCMVqj4jhGCvusvt4cfnpb03KcPLJd
+         dNijPylKDWipcKioIDaZ3IDt3WoJbEYFftyuKfF/cKgvtBtSiUdRcXCfAP2sId+VnHTB
+         OZuYjfkPgoljrFuJ1CIr/x+x6eMc4MM1iEi0ZvVzBVS5WLnx07gwvrJOamIRWRSty5+t
+         wDfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113043; x=1796717843;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YBLMt5LOMajnafZwYB7FvgVP6mT9Z3nlPB/Da2++A/o=;
+        b=hWJjVW0dah9CQcWuZwoUeBt8BaAElCofpTzGM2Dur3Gao3Qj9eCgKyFizmwG8CVJ/I
+         VxJSgaRP4POBKRYAdUpe0p4SMNFnVSdzDWlF0TmcxZsoRO57t/J1gS+jOozXxWsefr0x
+         D/dp3DTLVXMS51fQlS2Dga3YdTJ7wdCnaZaeOHCksjmVwLYC0x/6ZnBw9oDB18V3HWit
+         BgS/6+Rwzhbfw8g4jYe11yYFv+xNrq7GIH553EwX9LexB97n6F2kci1DxcyarweBVfCM
+         MFvJWRYOOXGEPfxUoKXVkx/+BOR2kGsvazCCEoo2kQA78sJVMX4pvZDT0ba8Ch2c5D2R
+         oL3g==
+X-Forwarded-Encrypted: i=1; AL+hErHrTJuMpqbFXR72ROlKaj5U7ai2e9fxr9SyD6le3ER507GwyKtj1EWp9kPqrqJaC+z6yIL4ZK97fZUimQc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4GqHDtPJwUxJv3YKpi1mgtIn/HMkgGpxLxk2GB991dPBO+KBt
+	VVFbi821g9dwXboENyja+8NCd8xd/1Prw1OryKlir6Ziu5Wh4+WwNwO6J0nS8mCrNkc=
+X-Gm-Gg: AZFdTZdCKVDnBFnUr21npcUtibj4/02paNU+cgpsgswA4RBI32sHyygCEFlOx1qeosy
+	HHD0BahuDTOTYsXSh9bpn8ANWqEQEBhafemDSncijoMD2CwQ4rEYn1xmslsRNSztwgusv56LJqI
+	EmENyKyAIP53sVU1J4KUqKxY/G7I/nYy+TVRLduw4UiSV08lkghm7CCgEhbOj601Nd1rZFdk+B2
+	J32ugx1QMsx57jKh1JIOu1LvPembVYJ8mPOH6APtpAfKkzYDGlE7qZO8yP/ELjIKzpSVbTMW71L
+	DSK8Zo0MgzZeV1TyN8O1DwlNPXZwBt4uJsGczltafDNH/k5GuW6HdqrbLx8iLuqXWa2vz104XHf
+	KyviWoELK5Kpwg9IxViuLV+ykW/0vyF4iDli+OyFMJ8rsZu1TAnL3UcvffNoGqnepIamdXnLbZr
+	fdvM7HDUDTHUfWDTNNmVb14eQ4rzqHlTHeHpNidNwVLJlBdunVhdRI5IXgyppoO+aMp+f2bfUOw
+	X6i4uRUN215BAfaZNeesZBG/l+wa0RzGOQlxbkZbIUU7VdgA+hcxz4tSy8JvEJTqW/YkNzAWrwA
+	dDTRjMLG/YB+W82T1xHjhI4UanOg4ShyeeUj3uUdWxLpwByJAJAmENSyMs5C9lTXcVMvrsuZpec
+	F7Zx49ZHWvQ==
+X-Received: by 2002:a05:6000:400b:b0:4a8:dbbd:69ab with SMTP id ffacd0b85a97d-4abb4f58c75mr69350147f8f.27.1796113042538;
+        Tue, 01 Dec 2026 00:17:22 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm78984722f8f.55.2026.12.01.00.17.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:17:22 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 01 Dec 2026 12:17:16 +0400
+Subject: [PATCH v6 1/2] dt-bindings: hwmon: Add TI INA4230 4-channel I2C
+ power monitor
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,267 +94,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CY3PR12MB9606:EE_
-X-MS-Office365-Filtering-Correlation-Id: f95d40e2-003e-427e-eebd-08df4f835c94
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|10070799003|1800799024|366016|23010399003|11063799006|5023799004|6133799003|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	0bIfZTd9ESHUG5FMfYUJ4v+koVEERnYl0nEW0O/DIw5lB2TM+W54syLS6nwuTNoNdmjaJ/5jCkToavRSCkkjY5OrcKjDuespTd5pWOLDio/4J1/GuN5Nl+UsCkSX71qZsXKz0pCsdiCRkX0AouJ9Hq/vH9848QaE+l9kxq5kmn8drWdec8hhbdx1TKMBmHqyOCuuJ67f1s+3GdB5CI/tGH5aAjlrqNoDp6XS+IJcIUoI3KH/b/pJuBosp+UrKuIdvBpX+6ldyCoVZGMWG+VRiGYOeo1yxsxxwkVeZrSiZ+O+Wr145lj9nTpr7f9CirM5PouqC8teC2pMvTGO5q6phZaYlJsD09iQKxUaNXrHIQ9Qwk+wMMa/PvPfsWLgkv37A1oHHFt+h3hlY0EcNDCsFepWN7EQKqG367E+7PpvZzMFhOBWFfOXBQVP0YpFJmlSMkjOe+IJD/FxXYRfbttcsvH6a1lStbUPKwUd1kH412O19I55ifmrfjH41G996ZRLWKBZau5+leMImKQT0tmPRxY/hfGtHy6iDRRzpUihULvI0GJQntXI2Ju28D7qYlF4r/gDjJAASTuseYHDo8mtZZbNvz/QouvOO2xTV+/DJosMaVD8Pb9AA2RN+aCpoAzri7g7DmQsYPj7nZGPJSTO6YpLfsOkQscGXXqPWxwqYSk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(366016)(23010399003)(11063799006)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VDlrYUNHcnV1bWMwMERqZDU0cXM5VWgwcnlhSFZ4UGZiVm95bGtPWm9nOFhm?=
- =?utf-8?B?eWh6SU83VUNjSEdIeGZrdUxvdHdTS1U1MDFpYlZxZ3Vkc3dVNC9DMk5ZSktK?=
- =?utf-8?B?dGsyTEgwMXg4Ym9Xd1RhenM1UmhnTEVQMlhucmxFUmJDeE4vZjQ3WU5BZDJu?=
- =?utf-8?B?QU1Ed3VCa2R4aGYxTkwvbnhrc3BJWU0zMTQxLzJ5eVFMNnlRdW82VGJ5a0FX?=
- =?utf-8?B?dVVNSjc0T2NmZlBCWTYvNXdpRFVaNGdNL0NVVmpmeVN1Q2lPaFlQZHpJYktC?=
- =?utf-8?B?NFRoeEN4Q3hzdWU1a3JDMmhTWVdobVFNaWkvZ2hna0tUUjl5Q2xUQzdZMlFj?=
- =?utf-8?B?RHJ2Y05QYUVWNVBjL3ZyanlHeit5OXRYZzI5aXJGV0VWcld1VWdkamRWcUdn?=
- =?utf-8?B?bWNKdXA4Z1BsUkFuQncvYm42SVNEYXRZOXp4eGgxeUdGQzR5UkpQMXpaUExm?=
- =?utf-8?B?WEpEclhjb0Fpb0I5d3Jza0RlYVh3Qi9GakUvdnZHaWRUSisrQVI0QW5Kei85?=
- =?utf-8?B?ZjFRTVREM2R2cFF5MzM3MDdidUlnS3crcjNZNDJDazBIU0dKT29qVXcwRkMw?=
- =?utf-8?B?VHZzeExXOWNRR1RkaTlveTdHQmRHdU9iSHVVRXdicjZtMFRCSlN3S2tyN0hT?=
- =?utf-8?B?Tmlpc0NCK3U3eHZxb2ltOENpZ2QwSkZWamVnM1BqT0dVeGJoRXNuS013clZX?=
- =?utf-8?B?M1Q5ckN4am1jQ2NHdXhybnNuU0hOM2VxbDZmSnpYODUvS3lCMytxaUV5ZEcz?=
- =?utf-8?B?UExmQ2JyTFdGWCs2eENaN2lwRXhtQm5ubkR1NkUzcnJuYlB0L2k0Um5xWFkv?=
- =?utf-8?B?SHVLNTY1Y1F6dGpQd1N2UGFTL3MrRGZ4U1VLU3oydjlkK1hKQjFjbStkdE9J?=
- =?utf-8?B?cXppb213U1hCSDdvc2VtUUpCczlTdVFiZndGeVR6bzI3d2xGbnA3NGd4T0JH?=
- =?utf-8?B?VHJoRForUUdNYWdDN0k3MVduUHdNdVhBa3VkU3hBS2NtcTF6eFVtYktPb0V6?=
- =?utf-8?B?OTdhZ3R1ZkVvNU9SSXN5WmtOc2F1Nmw2VW54WFFqV1VXVm5aQjRBT2ozQ29k?=
- =?utf-8?B?L21YaXZTdU04cFJmdVRBeWVrRm4yNmp5K2dtRUUyakx2am9ZeElsWUpaR3B5?=
- =?utf-8?B?azZWb0c5YS9KVWlORXV2S1RIeGE2aVNyU3hJNkhIcEFIdHpURjBHZTRscXM4?=
- =?utf-8?B?S2J5dUZ0STVSSk5PMUhkck14cDdWUFNmY2JhQ3paQlIzb0ViQmJWdDU5Vk5D?=
- =?utf-8?B?T0tmNlJtdFd0M3Y2OVJkc2xVNkNIbjNqcWt2K2pEaER6WVhaenVoT0d5NEtC?=
- =?utf-8?B?T1YwL016MlV1WDlHaEd2Q1hGNVNTdWxRalpkVGtmUU5wZVVuRjB0Ky9YbnNm?=
- =?utf-8?B?MUxUemV3RFJJRkltY0E0NVZ0R2Q2RENCRUQ1dWZ3Z0NPais0YTN4d3JtTVBB?=
- =?utf-8?B?emh5ZVVjNDR0Z0Q4TG1PdHRCa1drK0pWSGFaYkxiQ3UyL05oSmZOSUhIckh1?=
- =?utf-8?B?WkVTUXplc3RZK3RuZW1QY0NnbGxpd1lIdDVnRjYwWmdNWDhQK0tOc2pJNUJw?=
- =?utf-8?B?eGFPdEEzZ3pobm1HSnFTY3RldGpjaWFtanJIUEdoVHdlVDRZZTZndVI3M2JU?=
- =?utf-8?B?N3BqblJxb1JsNmEvaGg2VmlXYVFjbkZIYUhmb0FqaXI3cVBHM3JwaG1jNjQ4?=
- =?utf-8?B?Z3E4Q3lLdGpvbGhlcjRBMnR5dEc1Q2hjdUVCYVA3L0ZGaWlxbmVPNFY4UGxL?=
- =?utf-8?B?eW9DUythNFFhY3RZNytpeXRRR0ZrTGNabjBvVUMrSU85ZklVSUU4R1lqSVBC?=
- =?utf-8?B?cXJrM3U0Q3BpanQ4dVlZMStqQ3Zxdnlland6TEV0YUNaTjdSdS83Q3JhelFv?=
- =?utf-8?B?bHVpZ3plUVNmc0pSTkxzL0kzOElDaWRmS0NYektSUzgvdi9makZ5UVdxZWww?=
- =?utf-8?B?WXQxZGdNUmlIUmJnRG5UVUhub005WU1DYU9KazNlbWN3K3ZaSmpQd0E5cEVq?=
- =?utf-8?B?M2h2OHJxeVFxZXMzSW0zZCtKVTB0eHJ4MnYvMGptVlhBOW1BbHJTZjRvZi92?=
- =?utf-8?B?a1h0YVVIZHNqYllUeFNPYWpFQnpOcExuN25OVjIxQmJ4NW5PeUNqTmd2UC9L?=
- =?utf-8?B?Tmk0T09mTUFPd0I0cit3dlhiTytLcEFOWVkyZUpVSjZUSUh4U3RjRG5WYm9v?=
- =?utf-8?B?TFdFZlBvRDBteEZiKzc1d01iS2JSQ2Q5a2R1b3ZqWGc5MzhRYWFGVWxTd2JY?=
- =?utf-8?B?dCs4MDdhZ1o5bXA2TkcxNDFkUi9lNXFmNmd4bmEzQjJYYk9BclRaODFybTE0?=
- =?utf-8?B?TjV3bTZzUi8xUVpBNlhIOU1HVWVvdjJhOGdmMENTRGdKcS93bFk0WTE0aytU?=
- =?utf-8?Q?KvYP/1s0JXsNwOibsM2vTJ1FrfmmcbLAeXqcivsABWTml?=
-X-MS-Exchange-AntiSpam-MessageData-1: aoWugpqhGq+r9g==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f95d40e2-003e-427e-eebd-08df4f835c94
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:16:12.3650
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: do2ob2FlSIKwSd9MCug6/OfWrNKZXx7VMykA90sChbKq4PwutYwZYr/wF7RkrTJyKUauzxGWuKVJzna2NXViCQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9606
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-ina4230-v6-1-6b389e3b48bd@flipper.net>
+References: <20261201-ina4230-v6-0-6b389e3b48bd@flipper.net>
+In-Reply-To: <20261201-ina4230-v6-0-6b389e3b48bd@flipper.net>
+To: Alexey Charkov <alchark@flipper.net>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5551; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=CKxFKO1vDou3sDETXM/ZNOFj2a+yK6GDY3dog0XLavw=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTzNfXrPoqx9lNKdL2av+HYpHgWgxidyo9K/7h7G+dMY
+ Pv1cfbLjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKb6jizD/6DsDHNu7a+zau/+utq8rfDB1r6eAAHvEiWG368mhB+YNYHhv2/von8
+ +Whqu8zaImBXaVpk8ir8i8mLNMt+jzEnvCg6s4QIA
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-From: John Hubbard <jhubbard@nvidia.com>
+Add TI INA4230, which is a 48V 4-channel 16-bit I2C-based
+current/voltage/power/energy monitor with alert function.
 
-GSP-RM runs on LibOS, and each LibOS task logs into a buffer that the
-driver provides and names in the init argument array. On GA102 and
-later, the r000 firmware runs LIBOS3, version 3 of LibOS, which has six
-logging tasks. LIBOS3 also expects one more page, the state monitor
-buffer, in which GSP-RM reports its own state. On Turing and GA100 the
-r000 firmware runs LIBOS2, which maps only the init and RM log buffers
-and skips the names that it does not have.
-
-Nova-core allocates log buffers for three of the six tasks, and no state
-monitor buffer.
-
-Allocate the three missing log buffers and the state monitor buffer, and
-name every log buffer in the init argument array. Give each new log a
-debugfs file next to the existing ones, and retain it after unbind under
-the same module parameter as the existing ones.
-
-This is part of the r000 support. As it comes before the switch, the
-r570 firmware is passed the three new log buffers too, and nothing uses
-the state monitor buffer until the switch.
-
-Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Link: https://www.ti.com/product/INA4230
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- drivers/gpu/nova-core/gsp.rs           |  3 ++
- drivers/gpu/nova-core/gsp/logbuffer.rs | 64 ++++++++++++++++++++++++++++++++--
- 2 files changed, 64 insertions(+), 3 deletions(-)
+ .../devicetree/bindings/hwmon/ti,ina4230.yaml      | 138 +++++++++++++++++++++
+ MAINTAINERS                                        |   6 +
+ 2 files changed, 144 insertions(+)
 
-diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
-index 28bd76626cf6..27ff2e8b7f5e 100644
---- a/drivers/gpu/nova-core/gsp.rs
-+++ b/drivers/gpu/nova-core/gsp.rs
-@@ -143,6 +143,8 @@ pub(crate) struct Gsp<'gsp> {
-     pub(crate) cmdq: Cmdq<'gsp>,
-     /// RM arguments.
-     rmargs: Coherent<'gsp, GspArgumentsPadded>,
-+    /// Buffer in which GSP-RM reports its own state.
-+    rm_state_monitor: Coherent<'gsp, [u8; GSP_PAGE_SIZE]>,
- }
- 
- impl<'gsp> Gsp<'gsp> {
-@@ -162,6 +164,7 @@ pub(crate) fn new(
-             Ok(try_pin_init!(Self {
-                 cmdq <- Cmdq::new(dev, bar),
-                 rmargs: Coherent::init(dev, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
-+                rm_state_monitor: Coherent::zeroed(dev, GFP_KERNEL)?,
-                 libos: {
-                     let mut libos = LibosInitArgs::new(dev)?;
-                     log_buffers.init_arguments(&mut libos)?;
-diff --git a/drivers/gpu/nova-core/gsp/logbuffer.rs b/drivers/gpu/nova-core/gsp/logbuffer.rs
-index 124e6aee2c63..5a9d5bd9992f 100644
---- a/drivers/gpu/nova-core/gsp/logbuffer.rs
-+++ b/drivers/gpu/nova-core/gsp/logbuffer.rs
-@@ -51,10 +51,14 @@ pub(super) struct LogBuffer<'a, const NUM_PAGES: usize>(
- 
- /// A log buffer at the default size, [`RM_LOG_BUFFER_NUM_PAGES`] pages.
- ///
--/// Matches the registry defaults for the init, interrupt and RM tasks
-+/// Matches the registry defaults for the init, interrupt, RM and MNOC tasks
- /// (`NV_REG_STR_RM_GSP_LOG_BUFFER_SIZE_TASK_*_DEFAULT`).
- type TaskLogBuffer<'a> = LogBuffer<'a, RM_LOG_BUFFER_NUM_PAGES>;
- 
-+/// A single-page log buffer, the size of the logs of the root task and of the RM state monitor
-+/// task.
-+type SmallLogBuffer<'a> = LogBuffer<'a, 1>;
+diff --git a/Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml b/Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml
+new file mode 100644
+index 000000000000..40bf0841f1d2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml
+@@ -0,0 +1,138 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/hwmon/ti,ina4230.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- impl<'a, const NUM_PAGES: usize> LogBuffer<'a, NUM_PAGES> {
-     /// Creates a new `LogBuffer` mapped on `dev`.
-     fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
-@@ -98,6 +102,10 @@ fn snapshot(&self) -> Result<VVec<u8>> {
-     }
- }
++title: Texas Instruments INA4230 quad-channel power monitors
++
++maintainers:
++  - Alexey Charkov <alchark@flipper.net>
++
++description: |
++  The INA4230 is a 48V quad-channel 16-bit current, voltage, power and energy
++  monitor with an I2C interface.
++
++  Datasheet:
++    https://www.ti.com/product/INA4230
++
++properties:
++  compatible:
++    enum:
++      - ti,ina4230
++
++  reg:
++    maxItems: 1
++
++  "#address-cells":
++    description: Required only if a child node is present.
++    const: 1
++
++  "#size-cells":
++    description: Required only if a child node is present.
++    const: 0
++
++  interrupts:
++    description: Optional alert interrupt.
++    maxItems: 1
++
++  vs-supply:
++    description: phandle to the regulator that provides the VS supply typically
++      in range from 1.7 V to 5.5 V.
++
++  ti,alert-polarity-active-high:
++    description: Alert pin is asserted based on the value of Alert polarity Bit
++      of the CONFIG2 register. Default value is 0, for which the alert pin
++      toggles from high to low during faults. When this property is set, the
++      corresponding register bit is set to 1, and the alert pin toggles from
++      low to high during faults.
++    $ref: /schemas/types.yaml#/definitions/flag
++
++patternProperties:
++  "^input@[0-3]$":
++    description: Optional subnodes for four input channels. Each subnode
++      describes one input channel. Input channels default to enabled in the
++      chip. Unless channels are explicitly disabled in device-tree, input
++      channels will be enabled.
++    type: object
++    additionalProperties: false
++    properties:
++      reg:
++        description: Must be 0, 1, 2 or 3, corresponding to the IN1, IN2, IN3
++          or IN4 ports of the INA4230, respectively.
++        enum: [ 0, 1, 2, 3 ]
++
++      label:
++        description: name of the input source
++
++      shunt-resistor-micro-ohms:
++        description: shunt resistor value in micro-Ohm
++
++      ti,maximum-expected-current-microamp:
++        description: |
++          This value indicates the maximum current in microamps that you can
++          expect to measure with ina4230 in your circuit.
++
++          This value will be used to calculate the Current_LSB to maximize the
++          available precision while ensuring your expected maximum current fits
++          within the chip's ADC range. It will also enable built-in shunt gain
++          to increase ADC granularity by a factor of 4 if the provided maximum
++          current / shunt resistance combination does not produce more than
++          20.48 mV drop at the shunt.
++        minimum: 32768
++        maximum: 2147483647
++        default: 32768000
++
++    required:
++      - reg
++
++required:
++  - compatible
++  - reg
++
++allOf:
++  - $ref: hwmon-common.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        power-sensor@44 {
++            compatible = "ti,ina4230";
++            reg = <0x44>;
++            vs-supply = <&vdd_3v0>;
++            ti,alert-polarity-active-high;
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            input@0 {
++                reg = <0x0>;
++                /*
++                 * Input channels are enabled by default in the device and so
++                 * to disable, must be explicitly disabled in device-tree.
++                 */
++                status = "disabled";
++            };
++
++            input@1 {
++                reg = <0x1>;
++                shunt-resistor-micro-ohms = <50000>;
++                ti,maximum-expected-current-microamp = <300000>;
++            };
++
++            input@2 {
++                reg = <0x2>;
++                label = "VDD_5V";
++                shunt-resistor-micro-ohms = <10000>;
++                ti,maximum-expected-current-microamp = <5000000>;
++            };
++
++            input@3 {
++                reg = <0x3>;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e7652ab2061a..5aed784b245d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -13166,6 +13166,12 @@ S:	Maintained
+ F:	Documentation/hwmon/ina233.rst
+ F:	drivers/hwmon/pmbus/ina233.c
  
-+/// The log buffers to which GSP-RM writes its debug output, one per LIBOS3 task.
-+///
-+/// The r000 firmware runs LIBOS3 on GA102 and later, and LIBOS2 on Turing and GA100. LIBOS2 maps
-+/// only the init and RM log buffers, and skips the names that it does not have.
- pub(super) struct LogBuffers<'a> {
-     /// Device the buffers belong to.
-     dev: &'a device::Device<device::Bound>,
-@@ -107,6 +115,12 @@ pub(super) struct LogBuffers<'a> {
-     logintr: TaskLogBuffer<'a>,
-     /// RM log buffer.
-     logrm: TaskLogBuffer<'a>,
-+    /// MNOC log buffer.
-+    logmnoc: TaskLogBuffer<'a>,
-+    /// Root task log buffer.
-+    logroot: SmallLogBuffer<'a>,
-+    /// RM state monitor task log buffer.
-+    logrmon: SmallLogBuffer<'a>,
- }
- 
- impl<'a> LogBuffers<'a> {
-@@ -117,6 +131,9 @@ pub(super) fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
-             loginit: TaskLogBuffer::new(dev)?,
-             logintr: TaskLogBuffer::new(dev)?,
-             logrm: TaskLogBuffer::new(dev)?,
-+            logmnoc: TaskLogBuffer::new(dev)?,
-+            logroot: SmallLogBuffer::new(dev)?,
-+            logrmon: SmallLogBuffer::new(dev)?,
-         })
-     }
- 
-@@ -130,7 +147,19 @@ pub(super) fn init_arguments(&self, libos: &mut LibosInitArgs<'_>) -> Result {
-             "LOGINTR",
-             &self.logintr.0,
-         ))?;
--        libos.push(LibosMemoryRegionInitArgument::new("LOGRM", &self.logrm.0))
-+        libos.push(LibosMemoryRegionInitArgument::new("LOGRM", &self.logrm.0))?;
-+        libos.push(LibosMemoryRegionInitArgument::new(
-+            "LOGMNOC",
-+            &self.logmnoc.0,
-+        ))?;
-+        libos.push(LibosMemoryRegionInitArgument::new(
-+            "LOGROOT",
-+            &self.logroot.0,
-+        ))?;
-+        libos.push(LibosMemoryRegionInitArgument::new(
-+            "LOGRMON",
-+            &self.logrmon.0,
-+        ))
-     }
- 
-     /// Exposes the buffers in debugfs, in a directory named after their device.
-@@ -145,6 +174,9 @@ pub(super) fn into_debugfs_scope(self) -> impl PinInit<debugfs::Scope<Self>> + '
-             dir.read_binary_file(c"loginit", &logs.loginit.0);
-             dir.read_binary_file(c"logintr", &logs.logintr.0);
-             dir.read_binary_file(c"logrm", &logs.logrm.0);
-+            dir.read_binary_file(c"logmnoc", &logs.logmnoc.0);
-+            dir.read_binary_file(c"logroot", &logs.logroot.0);
-+            dir.read_binary_file(c"logrmon", &logs.logrmon.0);
-         })
-     }
- 
-@@ -159,6 +191,9 @@ fn retain(&self) -> Result {
-             loginit: self.loginit.snapshot()?,
-             logintr: self.logintr.snapshot()?,
-             logrm: self.logrm.snapshot()?,
-+            logmnoc: self.logmnoc.snapshot()?,
-+            logroot: self.logroot.snapshot()?,
-+            logrmon: self.logrmon.snapshot()?,
-         };
- 
-         if logs.is_empty() {
-@@ -181,6 +216,15 @@ fn retain(&self) -> Result {
-             if !logs.logrm.is_empty() {
-                 dir.read_binary_file(c"logrm", &logs.logrm);
-             }
-+            if !logs.logmnoc.is_empty() {
-+                dir.read_binary_file(c"logmnoc", &logs.logmnoc);
-+            }
-+            if !logs.logroot.is_empty() {
-+                dir.read_binary_file(c"logroot", &logs.logroot);
-+            }
-+            if !logs.logrmon.is_empty() {
-+                dir.read_binary_file(c"logrmon", &logs.logrmon);
-+            }
-         }))?;
- 
-         retained.push(scope)
-@@ -205,6 +249,12 @@ struct RetainedLogBuffers {
-     logintr: VVec<u8>,
-     /// RM log buffer, empty if never written to.
-     logrm: VVec<u8>,
-+    /// MNOC log buffer, empty if never written to.
-+    logmnoc: VVec<u8>,
-+    /// Root task log buffer, empty if never written to.
-+    logroot: VVec<u8>,
-+    /// RM state monitor task log buffer, empty if never written to.
-+    logrmon: VVec<u8>,
- }
- 
- impl RetainedLogBuffers {
-@@ -215,9 +265,17 @@ fn is_empty(&self) -> bool {
-             loginit,
-             logintr,
-             logrm,
-+            logmnoc,
-+            logroot,
-+            logrmon,
-         } = self;
- 
--        loginit.is_empty() && logintr.is_empty() && logrm.is_empty()
-+        loginit.is_empty()
-+            && logintr.is_empty()
-+            && logrm.is_empty()
-+            && logmnoc.is_empty()
-+            && logroot.is_empty()
-+            && logrmon.is_empty()
-     }
- }
- 
++INA4230 HWMON DRIVER
++M:	Alexey Charkov <alchark@flipper.net>
++L:	linux-hwmon@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml
++
+ INDEX OF FURTHER KERNEL DOCUMENTATION
+ M:	Carlos Bilbao <carlos.bilbao@kernel.org>
+ S:	Maintained
 
 -- 
-2.56.1
+2.56.0
 
