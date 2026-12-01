@@ -1,82 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099012;
-	b=oTV5GX92wDRkWUECBgfbCF2QB5//CLYtLKm6M+YNjmP3lbGNkGstNRvbDK45jJykWVcu
-	 BYsSjA43erRgW4KDP4iIzIO+RbF/O/6VHsDFSqlaiBn91AUdV+FJSw2cU/zd64gbeX862
-	 clUXGBDEZ2lmf4/HqFk37MvoEyNA3wnxpEpzw4oHsqwK0AVNqK+VRGdZ8SYBQQfhBSYaX
-	 N48wiOw/WW15KGnVzUFbsi64QRz0Mz5IXKzDDLv242ubaGBk1oNzS1YkdBMEXINnB15qY
-	 RisL5nCl3WezK9jSTTRMJtHLX1w/LuRuUNYHtE9XHEoORDsMrUyluJcDwScmTNzcegw==
+	t=1796099016;
+	b=3ItrjCwsz9BFchTIJukZd+MCeKNsTMoM4qGu9P2KUT1iQY0xwAMv8NNt1DPVcQ52Mhve
+	 KxL47ZyulgTL/O6YyshcKCO1+02ChJCSCPf3rk35c7m9h4d31msUQaWpFyNtixvzn0sfP
+	 G0pW3sWDSR0o8Wqh5n0hn6XIlPWLZM5yCE66WYt4NYmNCkeLB1sigVp5J1ZXoXlJiBhEf
+	 bq9l7ugheTlej7zNAnfbFIvmPcCy4if2KElEDRlPu94IJuNb6Chj2cJwBDDlzvpvSlRas
+	 LSBm+bRf65GtXmqOKQqWs0bVPUNoZVBch8zjnhMYk7KnSyz08IlbE/KAtHDDo1Qqtvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099012;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gMmpCTplOoC0BBrL1mJyDsaJ//CpSacdQiDFiPAwQpc=;
-	b=LYLgyohNUwDam2hwono/+aH3Ov1Pllv9fGP3BsUwbcsvJ5jkqfrfJx86FAs7C8f6RWkK
-	 S+RfY0vwFc1nJSNNzy5KnLhsDzVhPA/XvM3p62lK9znoqZ9fr6Wa/8bzO4W/CKybeFxkJ
-	 /7TTEUJp1NJrGVLJpxKzN/n6UwJNZykbHO7OSe/t3T0BjcZKA/GcqFuOqjRdSR5aUtD+k
-	 hWu0LdT44UslYIMlFoYadgeifbkw77qFobls50b7bqok451eA/Z/D9xdQurUq2UCXrQzN
-	 nm359ThAWZDxnQOfJRhUvsO5YyB+sKR8tqC9HJgQmKqSOORXPDZ1XYvfD8VojnX7iCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099016;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+	b=rmdzhZKVlIbROjsbEjz+IRdL9v78GQVIrZvGkN9GF1HDBa9s7Bbfyo+QIJb69vPETdrf
+	 QnpUDuTU2paOPvsIscz561ogBJfKgYDazipC7MXKytg9IDhvCrpLDQ+OXpW4fhNBvuEg2
+	 6WxmL7D/B9LsGBGu7tkMJzHY/mwGvxWvhSigM2CRc/MtOuEzcP86rOmO8aus6/82QnKyr
+	 dO0VjuJYIA82Kd+wH6ebwfebCIOaMC/QCms3Ysm1YCX+H5Kch3MTJE9n5IADkuypUBNsb
+	 QoqJbVoBIHqx36ct21GOIiX59RQvD61y3r/ezb5FGaEsc5YwtHjfQH/6928XWm+x09A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaGpBszl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nbZdCQAD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPy83lwb;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157EB606A325;
-	Tue,  1 Dec 2026 04:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BAE606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85BAE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaGpBszl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2641F00A16;
-	Tue,  1 Dec 2026 04:23:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099011;
-	bh=gMmpCTplOoC0BBrL1mJyDsaJ//CpSacdQiDFiPAwQpc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aaGpBszlBl05AX7jADnO6ZG9u7dvCz8O97UtMUdN2tGsEbuewXpl14KEi4oqNjIpt
-	 wGgMgcdpsRwhnWb4CSwA/f9CAPiSQKLMiJq9XA+chtP0nSwkPyAH9G/nvdiZs309ly
-	 2Df6VYGeeZ6ba+NhIYRpEnFF3p/yRS1ddJ3q8OLisNhlUYpLrUT5MTwMwW5feNVbMr
-	 sRS3osoSrmzmSwUtQRjeX3ay6fMTAHoIBTs/jVUd9IcJG5zai+kKf3g6yG1T6+Aa0V
-	 IFDTZnDqI3cZTQ1tEWUE5HPT3JZojzi/NDaN0e5qhDW/kxRzksDejgHxbpUNxHfy1V
-	 NHAUkLGOz8ZiQ==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 04/22] bpf: Mark the BPF trampoline helpers notrace
-Date: Mon, 30 Nov 2026 20:21:43 -0800
-Message-ID: <20261201042201.3199928-5-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nbZdCQAD;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPy83lwb
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Kp73644287
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 04:23:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=; b=nbZdCQADtC4mmkRC
+	3ccF0B5/PO6KuBZwee7RQiPkJGkgoKD51FyQvDGcLk3XqkAbbVAOsqlx/y/zFpyt
+	nJUdJlBLtPd1Xee0bWWhOS3UoUl9cZt4uer3DIaP6E19oDRe1OAhMdaKcB5gRwJq
+	qrxNZLWkctEdOeu4/FcHOv3X/qW+jbd4YelN097BlNlKZPSxkzDY/taoEpmuGVSk
+	M1HmTQnaBr7pVVTBXfmrxAvePEGYXeQSPrMs5k/TAhbP7Gr4qaai3xr2QWjvx2g4
+	pxHV9t0H9ZKfsfqkGMd+2QbQCI99Agc9AN4z2Hx0LdgBgSQyZvz+pK1xIEOp46ln
+	J7FDSQ==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98udbjs0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:23:34 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so3312925a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:23:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796099014; x=1796703814; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+        b=FPy83lwb6BdgloBpfXx790Op8Tu82gzm2d4PTLafessQNxHhXwgBaMmeIaWZPwir+b
+         ufdSkU2OvK/OZeGeqdpihxPBh9WFg0k14yBiY6p0KDhzahMc6afP/oKH/I//oRrbtJwc
+         +qj8WQC1tRYoChCgYE5FgZ+ecy4xzdeJWhkoZHFduhOmyck8RfmvzqDfM8olVVLr2sme
+         1wgJLnc7YEI9W8y/Os2CYAoME6NM4ptCdYsLlOjK/S3cjFzLGEFds90zl9eVXAeSwcJj
+         79JjTVGuscax5+shyqdMKN+Q2YGA+4knyGto/W1zAjJV1Te4RhM+6LdGGa6d/i5SRDwo
+         Iieg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796099014; x=1796703814;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+        b=rd31nwlVZcerbPZcWlN2n4+0Rfw05rRZoE0BYCV5MmnlILw7jQG80WG0N4pgDMcL8/
+         vdN1v6qeeLTxWNZ2Mje0viUX1tmnUg1tyH6UgmRlT/HJkV55kSFz6Ch6wiBh/uaJPAIO
+         GuL4rRpgB2yyeBY8hyD6d+JBOEmeRxd6kDGQknaCNVmoSoqWRBJN17CYC+4lRBniuadj
+         b5wJpEWX7hCYX9bh49d2vKjIrJWF61TFZr+Sd0A41aq7YVybwtdUTTx5TryMiHvy7EYj
+         Hwysi7Aj4q2KWmpFPmB81mSRmzqMhuN/oz9mVEvJJGk4U8EGHT7Jo7xvdpCVm3Fu2Ycu
+         R7kw==
+X-Forwarded-Encrypted: i=1; AL+hErGHjfEY2OXosAu4AAyKpe7s8DSxQpgdmhJralmNOilJITUnyk2SkA+pmMHdDG3CXZceQcC+2MLnOOK1lvg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+A28MMF7o8IH7dwImuxqttRX41yxSKeNNSLGhYv79TV0lOL131
+	sj29QBywjZdYaXehkjxOws26AO2YJZJTmRlYEasqboaiBjTsl3DDbcewqNvGfzJ/Fn3DMs0j1Ou
+	65GobSxIOAbnpcAliAUG301bfkZmFnr0fwDmydmswdNK3cJGUtEhZCdAgGJjxnk9qGGk=
+X-Gm-Gg: AZFdTZeXtP+WSUDFThu4tewGITKoiw05mW0+k/6HwhsqW9rn7/1Rig/T/p7h/gCaC2F
+	IrByzJpjFSBr3lf2oemvUpdsEVZACgtxV/IaoZJ0CBRYJea51cCQOt/f2kyAClHCq5pQsIMnJKD
+	fHXghQxHiLQD6QmagOCxQHISpVGRrpJx8Ck+O1WojiPFBwQbw9cPsyUUnLr9F1efPA+odxehx2O
+	bGbHfGYMlnhNASQ7ydPyZZwOvrn43LQP5h1Yhpk78Q2gJjM/OaQNp+tTLFzlVu/gkvyB0jE/NOg
+	mKbTqBdiU/H0mmCXufM3o1Yfyb0MzDs7drWsVugPjLeM8q2/hwq0o203jnbqhAIg5IIrV4dmFtW
+	lPUuEUAASLUBGgZFUWxnmxVICcOCSH0V4fqG7fpJ0cWviWR9aC4e3T53VADUKTRTx0S3qjcBkKM
+	c30XtWROuJJPjZnLWXOx/f3loYbDR04v9Vlsl3vLOXZdLf
+X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207577a91.35.1796099013945;
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207543a91.35.1796099013462;
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+Received: from ?IPV6:2403:6200:8872:d30d:4166:bb69:f86a:b5e8? ([2403:6200:8872:d30d:4166:bb69:f86a:b5e8])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b457a58d04sm24510906a91.0.2026.11.30.20.23.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+Message-ID: <4dca2612-b841-49d8-929e-1c76aa46ad15@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 05:23:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,291 +115,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
+ ethernet ports
+To: netdev-bot+sashiko@kernel.org
+Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+        matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+        woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
+        jensemil.schulzostergaard@microchip.com, ansuelsmth@gmail.com,
+        arinc.unal@arinc9.com, Landen.Chao@mediatek.com, dqfext@gmail.com,
+        sean.wang@mediatek.com, daniel@makrotopia.org, marex@denx.de,
+        john@phrozen.org, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com>
+ <179545031306.3135.11482802242328622537@kernel.org>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfX2eBE1hqLHVrp
+ QjGuNZtDoCC1SZsz3yKx07R0tKTI+zK/3ezNS+8SNgjM0GZ6tXSzmPHtGv1Eocsc8jmnNvv3x/q
+ Hvsd84BqblaBQMZPOWNNQqOM+WyvBag=
+X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0e4bc6 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
+ a=yC-0_ovQAAAA:8 a=Pnk15Aihtki_9u04L6cA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfX21kR6YMYWhhv
+ ++b9qFMsclxMpEN+YvO7wLzPL/++vbAD1ulLhq7pO+Xo6/41qTLscqXafP42OdcbPQJtvkSISug
+ twi8exstyy4yeHYyBpIxbOxupCOic5+L759iEGvy1vlUlMQKw377gqcHxhtIcry2TwJ+eNdw9T6
+ S0IEtkjfndBcKaASy8Ym3qnN5mVf/3R0KubigTQQ63kdA/fqBYzRzO5dXmdqD7LIst3v9w/BBqE
+ zqlb3IXg1awlOZZ/e5aw41Vl3ke9SyPbWGKrG0FuLf5ItJv0yudwE315CKS8HgspBhDPDFfLCMW
+ aTHB7sj2GLvEjjFUcJu/aEa1lFiOtqW9rDGgR8f36AAxCKF2H6U2syEu2xhjH2lvU2SDaaCks7V
+ 1TjQliOp+vuJ6h+0kj8+JfzRIe00pYZP/mCUwXtzl/7Ac18ztODlXYtrioiacb+odd8oMYuUnDg
+ ryZL54abUUkAG0wCbKA==
+X-Proofpoint-GUID: TS0hub72XWwrOVTNPb_041BOsJ0HAYT-
+X-Proofpoint-ORIG-GUID: TS0hub72XWwrOVTNPb_041BOsJ0HAYT-
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010017
 
-The BPF trampoline calls __bpf_prog_enter*() before each program and
-__bpf_prog_exit*() after it, and calls __bpf_tramp_enter() and
-__bpf_tramp_exit() around the traced function. These functions are
-notrace: if anything they call could run a BPF program, attaching a
-program there would recurse without bound. The recursion check in
-__bpf_prog_enter_recur() does not prevent this, because the trampoline
-calls the enter and exit functions even for a program it then skips.
-For the same reason, btf_id_deny already rejects attaching to the
-out-of-line migrate_disable() and migrate_enable(), and, with
-CONFIG_PREEMPT_RCU, to __rcu_read_lock() and __rcu_read_unlock().
+On 23/11/2026 17:11, netdev-bot+sashiko@kernel.org wrote:
+>>  
+>>          $ref: dsa-port.yaml#
+>>  
+>>          properties:
+>> +          reg:
+>> +            maximum: 6
+> 
+> [Severity: High]
+> Was renesas,rzn1-a5psw.yaml left out of this conversion on purpose? It
+> looks like it has the same problem the commit message describes. It
+> references dsa.yaml ports, its ethernet-ports node uses
+> additionalProperties: true, and its port pattern still limits the unit
+> address:
+> 
+> Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml:
 
-Many of the helpers they call are plain inline functions:
+This is fixed by Lad's patch:
+https://lore.kernel.org/all/20261120002549.1908299-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
 
- - bpf_set_run_ctx(), bpf_reset_run_ctx(),
-   bpf_prog_get_recursion_context() and
-   bpf_prog_put_recursion_context();
- - __migrate_disable() and __migrate_enable();
- - the !CONFIG_PREEMPT_RCU __rcu_read_lock() and __rcu_read_unlock(),
-   rcu_read_unlock() and rcu_read_unlock_migrate(), and the lockdep
-   annotations rcu_lock_acquire(), rcu_try_lock_acquire() and
-   rcu_lock_release();
- - rcu_read_lock_trace(), rcu_read_unlock_trace() and
-   srcu_lock_release();
- - percpu_ref_get(), percpu_ref_put(), percpu_ref_get_many(),
-   percpu_ref_put_many() and __ref_is_percpu();
- - local_inc() and local_add() on x86, called through u64_stats_inc()
-   and u64_stats_add() from bpf_prog_inc_misses_counter() and
-   __update_prog_stats().
+> 
+> allOf:
+>   - $ref: dsa.yaml#/$defs/ethernet-ports
+> ...
+>   ethernet-ports:
+>     type: object
+>     additionalProperties: true
+>     patternProperties:
+>       "^(ethernet-)?port@[0-4]$":
+> 
+> Under a renesas,rzn1-a5psw switch, a node such as port@5 or port@7 does
+> not match this pattern. It does match the generic
+> "^(ethernet-)?port@[0-9a-f]+$" pattern in dsa.yaml, so only the generic
+> dsa-port.yaml checks apply and it passes validation. This hardware only
+> has ports 0-4 (4 ports plus 1 CPU port).
+> 
+> Would the same change used here for qca8k.yaml work for that file too,
+> i.e. "^(ethernet-)?port@" plus reg: maximum: 4?
+> 
+> nxp,netc-switch.yaml has a weaker form of the same gap:
+> 
+>   ethernet-ports:
+>     type: object
+>     patternProperties:
+>       "^ethernet-port@[0-9a-f]$":
+>         type: object
+>         $ref: dsa-port.yaml#
+> 
+> A node named port@1 (no ethernet- prefix) or ethernet-port@10 does not
+> match this pattern. Instead it matches the
+> '^(ethernet-)?port@[0-9a-f]+$' pattern in ethernet-switch.yaml, which is
+> reached through $ref: dsa.yaml# and only applies type: object.
+> 
+> Such a node skips the NETC port schema, including dsa-port.yaml and its
+> unevaluatedProperties: false, and passes without a warning.
+> 
+> Should this patch cover nxp,netc-switch.yaml as well?
 
-An out-of-line copy of any of them is untraced only because inline
-implies notrace. Mark them notrace explicitly. No functional change.
+As Rob explained, that requires a bit more effort than this simple cleanup.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- arch/x86/include/asm/local.h    |  4 ++--
- include/linux/bpf.h             |  8 ++++----
- include/linux/percpu-refcount.h | 12 ++++++------
- include/linux/rcupdate.h        | 14 +++++++-------
- include/linux/rcupdate_trace.h  |  4 ++--
- include/linux/sched.h           |  8 ++++----
- include/linux/srcu.h            |  2 +-
- 7 files changed, 26 insertions(+), 26 deletions(-)
 
-diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
-index 68af7b74450a..07b1d52e9ab4 100644
---- a/arch/x86/include/asm/local.h
-+++ b/arch/x86/include/asm/local.h
-@@ -16,7 +16,7 @@ typedef struct {
- #define local_read(l)	atomic_long_read(&(l)->a)
- #define local_set(l, i)	atomic_long_set(&(l)->a, (i))
- 
--static inline void local_inc(local_t *l)
-+static inline void notrace local_inc(local_t *l)
- {
- 	asm volatile(_ASM_INC "%0"
- 		     : "+m" (l->a.counter));
-@@ -28,7 +28,7 @@ static inline void local_dec(local_t *l)
- 		     : "+m" (l->a.counter));
- }
- 
--static inline void local_add(long i, local_t *l)
-+static inline void notrace local_add(long i, local_t *l)
- {
- 	asm volatile(_ASM_ADD "%1,%0"
- 		     : "+m" (l->a.counter)
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index a6976776e90b..62714645aa2b 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2330,7 +2330,7 @@ struct bpf_struct_ops_common_value {
- 	enum bpf_struct_ops_state state;
- };
- 
--static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
-+static inline bool notrace bpf_prog_get_recursion_context(struct bpf_prog *prog)
- {
- #ifdef CONFIG_ARM64
- 	u8 rctx = interrupt_context_level();
-@@ -2350,7 +2350,7 @@ static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
- #endif
- }
- 
--static inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
-+static inline void notrace bpf_prog_put_recursion_context(struct bpf_prog *prog)
- {
- #ifdef CONFIG_ARM64
- 	u8 rctx = interrupt_context_level();
-@@ -2769,7 +2769,7 @@ struct bpf_tramp_run_ctx {
- 	struct bpf_run_ctx *saved_run_ctx;
- };
- 
--static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
-+static inline notrace struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
- {
- 	struct bpf_run_ctx *old_ctx = NULL;
- 
-@@ -2780,7 +2780,7 @@ static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
- 	return old_ctx;
- }
- 
--static inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
-+static inline void notrace bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
- {
- #ifdef CONFIG_BPF_SYSCALL
- 	current->bpf_ctx = old_ctx;
-diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
-index 1e3212e2c827..ebfcbf668a7e 100644
---- a/include/linux/percpu-refcount.h
-+++ b/include/linux/percpu-refcount.h
-@@ -155,8 +155,8 @@ static inline void percpu_ref_kill(struct percpu_ref *ref)
-  * because doing so forces the compiler to generate two conditional
-  * branches as it can't assume that @ref->percpu_count is not NULL.
-  */
--static inline bool __ref_is_percpu(struct percpu_ref *ref,
--					  unsigned long __percpu **percpu_countp)
-+static inline bool notrace __ref_is_percpu(struct percpu_ref *ref,
-+					   unsigned long __percpu **percpu_countp)
- {
- 	unsigned long percpu_ptr;
- 
-@@ -195,7 +195,7 @@ static inline bool __ref_is_percpu(struct percpu_ref *ref,
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
--static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
-+static inline void notrace percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
- {
- 	unsigned long __percpu *percpu_count;
- 
-@@ -217,7 +217,7 @@ static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
--static inline void percpu_ref_get(struct percpu_ref *ref)
-+static inline void notrace percpu_ref_get(struct percpu_ref *ref)
- {
- 	percpu_ref_get_many(ref, 1);
- }
-@@ -324,7 +324,7 @@ static inline bool percpu_ref_tryget_live(struct percpu_ref *ref)
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
--static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
-+static inline void notrace percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
- {
- 	unsigned long __percpu *percpu_count;
- 
-@@ -347,7 +347,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
--static inline void percpu_ref_put(struct percpu_ref *ref)
-+static inline void notrace percpu_ref_put(struct percpu_ref *ref)
- {
- 	percpu_ref_put_many(ref, 1);
- }
-diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-index 3f74ae6d6e1f..5ac08bebc17b 100644
---- a/include/linux/rcupdate.h
-+++ b/include/linux/rcupdate.h
-@@ -107,12 +107,12 @@ void __rcu_read_unlock(void);
- void rcu_read_unlock_strict(void);
- #endif
- 
--static inline void __rcu_read_lock(void)
-+static inline void notrace __rcu_read_lock(void)
- {
- 	preempt_disable();
- }
- 
--static inline void __rcu_read_unlock(void)
-+static inline void notrace __rcu_read_unlock(void)
- {
- 	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD))
- 		rcu_read_unlock_strict();
-@@ -304,17 +304,17 @@ extern struct lockdep_map rcu_callback_map;
- 
- #ifdef CONFIG_DEBUG_LOCK_ALLOC
- 
--static inline void rcu_lock_acquire(struct lockdep_map *map)
-+static inline void notrace rcu_lock_acquire(struct lockdep_map *map)
- {
- 	lock_acquire(map, 0, 0, 2, 0, NULL, _THIS_IP_);
- }
- 
--static inline void rcu_try_lock_acquire(struct lockdep_map *map)
-+static inline void notrace rcu_try_lock_acquire(struct lockdep_map *map)
- {
- 	lock_acquire(map, 0, 1, 2, 0, NULL, _THIS_IP_);
- }
- 
--static inline void rcu_lock_release(struct lockdep_map *map)
-+static inline void notrace rcu_lock_release(struct lockdep_map *map)
- {
- 	lock_release(map, _THIS_IP_);
- }
-@@ -872,7 +872,7 @@ static __always_inline void rcu_read_lock(void)
-  *
-  * See rcu_read_lock() for more information.
-  */
--static inline void rcu_read_unlock(void)
-+static inline void notrace rcu_read_unlock(void)
- 	__releases_shared(RCU)
- {
- 	RCU_LOCKDEP_WARN(!rcu_is_watching(),
-@@ -991,7 +991,7 @@ static __always_inline void rcu_read_lock_dont_migrate(void)
- 	rcu_read_lock();
- }
- 
--static inline void rcu_read_unlock_migrate(void)
-+static inline void notrace rcu_read_unlock_migrate(void)
- 	__releases_shared(RCU)
- {
- 	rcu_read_unlock();
-diff --git a/include/linux/rcupdate_trace.h b/include/linux/rcupdate_trace.h
-index 273c59a03251..aa1ad9433d36 100644
---- a/include/linux/rcupdate_trace.h
-+++ b/include/linux/rcupdate_trace.h
-@@ -93,7 +93,7 @@ static inline void rcu_read_unlock_tasks_trace(struct srcu_ctr __percpu *scp)
-  *
-  * For more details, please see the documentation for rcu_read_lock().
-  */
--static inline void rcu_read_lock_trace(void)
-+static inline void notrace rcu_read_lock_trace(void)
- {
- 	int n;
- 	struct task_struct *t = current;
-@@ -120,7 +120,7 @@ static inline void rcu_read_lock_trace(void)
-  *
-  * For more details, please see the documentation for rcu_read_unlock().
-  */
--static inline void rcu_read_unlock_trace(void)
-+static inline void notrace rcu_read_unlock_trace(void)
- {
- 	int n;
- 	struct srcu_ctr __percpu *scp;
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e4f6323d7855..f3f0def6da0d 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2441,7 +2441,7 @@ DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
- #endif
- #define this_rq_pinned() (*(unsigned int *)((void *)this_rq_raw() + RQ_nr_pinned))
- 
--static inline void __migrate_enable(void)
-+static inline void notrace __migrate_enable(void)
- {
- 	struct task_struct *p = current;
- 
-@@ -2476,7 +2476,7 @@ static inline void __migrate_enable(void)
- 	this_rq_pinned()--;
- }
- 
--static inline void __migrate_disable(void)
-+static inline void notrace __migrate_disable(void)
- {
- 	struct task_struct *p = current;
- 
-@@ -2496,8 +2496,8 @@ static inline void __migrate_disable(void)
- 	p->migration_disabled = 1;
- }
- #else /* !COMPILE_OFFSETS */
--static inline void __migrate_disable(void) { }
--static inline void __migrate_enable(void) { }
-+static inline void notrace __migrate_disable(void) { }
-+static inline void notrace __migrate_enable(void) { }
- #endif /* !COMPILE_OFFSETS */
- 
- /*
-diff --git a/include/linux/srcu.h b/include/linux/srcu.h
-index 380b5964fcb4..36f4c6445642 100644
---- a/include/linux/srcu.h
-+++ b/include/linux/srcu.h
-@@ -250,7 +250,7 @@ static inline void srcu_lock_acquire(struct lockdep_map *map)
- }
- 
- /* Annotates a srcu_read_lock() */
--static inline void srcu_lock_release(struct lockdep_map *map)
-+static inline void notrace srcu_lock_release(struct lockdep_map *map)
- {
- 	lock_map_release(map);
- }
--- 
-2.53.1-Meta
-
+Best regards,
+Krzysztof
