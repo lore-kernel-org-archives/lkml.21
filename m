@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796120886;
-	b=R0lJZ0q+xlCbQMT3wpU51/1uZUsB/if+p5HK0eyIxusMQjLZZK2npsvPeZlnY8B87Y5K
-	 ll7Wqtijlfb7d4uSexS89t5lp7IWYUeO5Kfo92CqLIL64GFN3QD1rZfJoihfNgzAf8Krx
-	 8aJUTrdSB3m1hsLyRmm9PJHW4IINABvn+G80u0RNXcg+SzmogQfUzHXVEpMfJFCeENCqJ
-	 XbFaZfkNfRZlgI+67gSTzh5QbbqHeoMJ2wCdUfaLyRn1WrcYA+V3gNyOd+zcpEskMrRr5
-	 Ct06kyKWTzL+smZTZrArJe8ajqrfJKZxDn8TNq2YDWYaGAcoXME9/2hT4cP5ZPPO1Tg==
+	b=VVKLDyPA7w8w+jec5MO9Xh9L3biKZY0syi3qpQ6o/+Tz1Ldywb2KjG5AaW3MDKKa+5R8
+	 95tXx3/+othv1wnt8vmoqFraQjmqixIZxSsOFRCwZA//QW+021I8Yaf3feBwtlvZjMHlG
+	 Ku5vsiC1nsif1jOh/UeprlUaGGLgzLEpom6OG7fqG6uiIt6zFHQSzCDs9bVuJdf/8VpJp
+	 Frvlp23J1LDj/suXkgD5uOdrOcppdS1rwXfNfF6ExHzHfdR8dYLd1JlA9NyVnhzLe6bwp
+	 mEWBDEzvx4bXkulcQz+JGi1MkfeF0efOR/LnpzVZV7NWJDIYu0P7A0qV0Gg3xWQhCjw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796120886;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=4Tr3h7acRr2x9cjg9DCtV8Ui5BdhUhKK2M3FSJaMz88=;
-	b=sf7Au6zh4teE9/CWDGE+2SkEMd7Qzpbv2bi4h8pSi77tFFaWF2FQlolMYpUDfRUQ2e1i
-	 38fqqlVFx7J6L+KxmdT+J/oDr66Q78p+Z7XX56v9Ns8JVmge8SKmn/4I3rJf+Lit4J5s2
-	 uO04Ikf8EZV/kqbMCLRlAg2E2cw5VRMwYw5ap9VfhEkoVBMSb3nzoS4I/z5kcW+QBMkHF
-	 rujHtuwXukC6Kz1rKECRespXv8cztYUtRJf1G9hqDsMcHzLO87dTVENKCqtIv3Xd4albt
-	 d89X5jYmaM33z12msa4faUi5x6EGpvHHPxLlFG6SmrwIgaR8PAYe9NUCIeazd6adIKA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=;
+	b=ROLiKmqhRLcdPJtrPypuAZhMyzbKe6Cw/Gy0lPnKPxyAXFQPUynStFxaXeSTNKGP5SJZ
+	 /7Cov/CzD0pzL2EI4av71Wr6D8YB2ER+VO2aLlDs/ADUUyWrf9SApzfhovbdXAsTWCdzi
+	 0btsKLqXMmSRu4j4HbdSAFBjiClDeNlpmY3j2TnZCQhz6dw9EBiMRyZK1vK9FhYsAXs/p
+	 rLlC/5rFqlTbjBH9UccgznzvY9obf+vfNiA8TfyY0kOIzZs5bQz8LHUcrsBWKx4+fX3l9
+	 0qd7hTmCi8SaEgAQVzPhDDn3IPuvuXmeTGJI2TiYzLVdRHa9iIe7rWyC1BhUJGskQKw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV5oFAtu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kn8XxSY2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872E3606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0F1606A329
 	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV5oFAtu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kn8XxSY2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796120886;
-	b=CONQKIzkJS1g4Ds4U8im+ndVk6eAioyVDpQyPdpjPVh8u79M+aLF7z/aZrbVoAvn0nBa
-	 HhHh9kLMJiNMl7a2x3ZYy1jIWGwSyb76ePIGyHVQuY+vHk/BpQqiwQMVSTgjWjmMtChcz
-	 babq37YYeDN6LeP+drIGHxH4k76GWeHOMkOvPYlrxCoQkpywKRlFAKAD/iqa+yNcmEfsz
-	 gWhEgWXzg7/HuLaDkjaOg1uhPPCJHnd8Ti6JMzP4Q0FAgmIwPPT+JCMmss3Y8JBnvNOVj
-	 TwRjPoCNtHAYOYlIEliy6iNidIVJTbPXS2/hxC/o23M55hG9ROKCpAspzUd177UH6fw==
+	b=ZsxAKUwPcUKlTSnj2EPko0bS3oW0oZyCKEUYMDixEMzNTCokLmnsUNVMm+LmG5abwXIa
+	 3Yb/d6e+z3iscxxd0QE2j3idn3xDjpcSjwlBFXntUiAp2bW61V5WJ7wh1jO8/qYY84Q0h
+	 fuZ74r9o/7AyjWbK9/mJdVDIqce0zq9IQmt3N4JTOVnc75oH5Tl2IhWSKV+eDoi3MjxDX
+	 R7JxhMt0BdwPC+zaR30ZjS3DzYDBzfbTife8f/YeWaxJqsmQ2WB9ae0BLvtICOol+0XFv
+	 Rs/MACE1onKAEwew9/V/XPYsThyKnMvy4fbsG2LmLSMCjwjSAr7e+RPS+GkUhL+pyJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796120886;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=4Tr3h7acRr2x9cjg9DCtV8Ui5BdhUhKK2M3FSJaMz88=;
-	b=QCwbgre3w5I6zOsmCBiBQP+gU1WqgOM90fpsD+DROHE1BEfpqgAVFsIP/PJHu5VV06Im
-	 0LKVtcA/u/c0rAUgzwVZ2Yu5n4SQtGi1j29uZTe7szD6XxP/nypZVh1Wy9z0rj5QW6KKl
-	 swFs6amXgESPaMpgvJ/JrFMeJtSdJj/pEawzxr4kr4LjXGv29CS9Mc4zUhXoo4t8cwjLq
-	 jw/+5606GOP6YBciou+SqTNH/J+W8a+scNqJAuL7t2GUe5SYQZnTyPV2TZ09inqNo9xZL
-	 3/MO1okHBCbEsrFQMnOZnhlVRJ/55qLHitMAz+sV3WbrbdYeFijXql/ESGQ2Dd4H+og==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=;
+	b=0XLbU3ZLmZhuy62XkU+M1AWWbbm+EOpZfodmxH1FTaR49pXlko1Vc4JsZh6a0B2c6dYt
+	 ERloEaSMxQGpmD6VP+KHLHxHAOPOFFvin+sKQ3V20cHS2B+kmnsjr8sNxWPyE761h4BqJ
+	 MYYiNQMyz63DQrXAww0yU6ED/+KsycvsevUl3Kv/ymF3614y0Kf1t+1kYzTJyAzAB4zcs
+	 JMIc5vG/utN25vI8Yv2/zBC8vtc8dQZEhCucs3a5mohiOQT6gkFj5as89DR6NvZjKBERP
+	 d19ApEhFJ0+7oAvQs7HEnNDJiGVybq8bXktqkNTZoIs1P9E976d3yX7NOpvsgrzuKIw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A5071F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id C95441F00897;
 	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796120886;
-	bh=4Tr3h7acRr2x9cjg9DCtV8Ui5BdhUhKK2M3FSJaMz88=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=LV5oFAtuX72Cqu+nOS+nKPVcjB2r2lxC1PDtxagQvBPGybzfkuf0lKwH5Tjf9eOUK
-	 Jk1Z//u1ID7gy97ruHuoXGczOAeXYvHVaVe3k9nGbaI+DynPo9HbUc6BfhrYdqPBMD
-	 KH4kE6s+P3zpS5Zs32dLNP45RVqC/faYg4csMd9tHIj0UTtXK2a59dDGLKEGEZi7Pu
-	 zmkbZdBUdNY5EdR604KeKZz8noAP3X9Y9mgOqNATHvuOsotQeJvpzygx4op0knPv9/
-	 mcruNu8oDDllPI9Sk+lLbZlvDmtI+Q1djSSxoAjWKzz9J2IHziCdPTAp4T7pUM/8Cp
-	 ZbDHGsZLYOcCg==
+	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kn8XxSY2znYpNgyre9OcInup6FtFAoDrhRjd6M/fQszl1C5cKSCtxpnqdhSeqXeDg
+	 BFEmft/2Zy60BYP+PC8Xiv9oF4jrPlzrPbdoQdhj9qLO4McsvyV/E2BTGCc0gpdcqA
+	 Ud+p7mxOZQqWkE5pSrUsmhFYZOt4sGJZJ6VxR/mNv7ubkorivyv/ypS2b3tnw8bA78
+	 U3YebtotV+0L6LvrdwiAsHYdkv/KFmZIYkObJzb3O3zcDgWpsTab2K9P+Vw87o80F0
+	 w4+tcktzXZszGvrBuLYcWpF5EBgNrrzdPQmjsUn5jStAVGLBl0/nbbtqzSmjVtMsMI
+	 P8ubT+fGNTr+w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05DDC4ED02;
+	by lkml.kernel.org (Postfix) with ESMTP id 56B5D4ED14;
 	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] drm/rockchip: vop2: Give each RK3588 video port its
+Date: Tue, 01 Dec 2026 10:28:06 +0000
+Subject: [PATCH v2 2/2] drm/rockchip: vop2: Give each RK3588 video port its
  own cluster
-Date: Tue, 01 Dec 2026 10:28:04 +0000
-Message-Id: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7ZhOIwKuvIdhUcoAY8SSFhsI4
- e4C7l2+5P33FwjshQPckgU8Rwni3hvoUwK2M++WUeqNQSt9JdKE0Q0azSQ4eOmNn7HIqLGVUXW
- RM2yzwXMj05F8lD8On+rJdtw7u9FJGJ2fj89Iu/cnHwkJ8zq12aVQqVbZve2NvM7W9VCu6/oFO
- 5Gpq8IAAAA=
-X-Change-ID: 20261121-vop2-axi-primary-971fcba0d98e
+Message-Id: <20261201-vop2-axi-primary-v2-2-e111a8c05883@gmail.com>
+References: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
+In-Reply-To: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
  =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
  Andy Yan <andyshrk@163.com>, 
@@ -105,55 +101,121 @@ Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
  Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120884; l=1623;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120884; l=3842;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=MRBTdN0WjXpbOMo0GXfYRsOq6pStJWYJ9K8YI0tcp7g=;
- b=BhJNCzUOVc1E/N2I3MsdNUYQOuQmolgI6az3vuthx+YCSgmLCBpzduxFWDzU/4l0I7ZYt6Z7a
- fbNZbNSlUt6DfKXXPa38Sm2OYplqe1/vzejKO3O+mwiOt4ltSEfer/2
+ bh=hekmvFj47LCwS9rbrlmmO7THAAXaKLtbKlGZRb2aNuk=;
+ b=nuPVxb8V6ClN/GkuvsvwCHBXDNIVyv8I99VlpWomzYAngkGFY23jVYV4ZMzzaA3EvBd1ZyzG3
+ KEVtpyXvQelD/vRa5CR+ByJ1qtS57P/vxymw9zCEGsWizxwV8mxGK0v
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Tested on Orange Pi 5, HDMI 4K120 + DP 4K60, v7.3 plus local HDMI FRL and
-750 MHz aclk_vop (not in mainline): 7207 bad frames in 60 s before, 0 after.
-With KASAN, an injected vop2_create_crtcs() failure binds on retry without
-a splat (the use-after-free itself was not reproduced), and with VP0 + VP2
-Cluster1 defaults above VP2's primary.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-This does not enforce the TRM rule Chaoyi Chen quoted (one video port's
-layers on one AXI port); overlay planes are unchanged.
-Applies with Chaoyi Chen's 8K series [1]: VP0 keeps Cluster0 and Cluster1.
+Damon Ding asked for POST_BUF_EMPTY to be fixed in the layer setup. On
+RK3588 Cluster0/1 fetch through AXI0 and Cluster2/3 through AXI1. Each
+video port takes the first free primary window, so VP0 and VP2 get
+Cluster0 and Cluster1, both on AXI0. A 4K120 and a 4K60 XR24 primary
+need about 6 GB/s there, one port delivers about 4.5 GB/s, and VP0
+underflows in every frame. aclk_vop at 750 or 850 MHz is the same.
 
-[1] https://lore.kernel.org/all/20261116084555.1061-4-kernel@airkyi.com/
+On RK3588 give VP N Cluster N as primary plane. Boards that skip a lower
+video port get a different primary: without VP1, VP2 gets Cluster2
+instead of Cluster1. VP0 and VP1 still share AXI0, and overlay planes
+can still go on any video port. RK3568 and RK3576 are unchanged.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
+A skipped cluster would default below VP2's primary, so give primary
+planes the lowest default zpos.
 
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Changes in v2:
-- New patch 1: clean up after a failed vop2_create_crtcs() (Sashiko).
-- Patch 2: primary planes get the lowest default zpos (Sashiko).
-- Patch 2: commit message states overlays and VP0+VP1 boards are
-  unchanged (Sashiko).
-- Patch 2: drop the Fixes tag; mainline cannot reach this load.
-- Link to v1: https://patch.msgid.link/20261121-vop2-axi-primary-v1-1-8d5c74905207@gmail.com
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
----
-Arun Iyengar (2):
-      drm/rockchip: vop2: Clean up after a failed vop2_create_crtcs()
-      drm/rockchip: vop2: Give each RK3588 video port its own cluster
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index bbe86aecf9039..4d054c41baca1 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -2526,7 +2526,7 @@ static irqreturn_t vop2_isr(int irq, void *data)
+ }
+ 
+ static int vop2_plane_init(struct vop2 *vop2, struct vop2_win *win,
+-			   unsigned long possible_crtcs)
++			   unsigned long possible_crtcs, unsigned int zpos)
+ {
+ 	const struct vop2_win_data *win_data = win->data;
+ 	unsigned int blend_caps = BIT(DRM_MODE_BLEND_PIXEL_NONE) |
+@@ -2552,7 +2552,7 @@ static int vop2_plane_init(struct vop2 *vop2, struct vop2_win *win,
+ 						   win->data->supported_rotations);
+ 	drm_plane_create_alpha_property(&win->base);
+ 	drm_plane_create_blend_mode_property(&win->base, blend_caps);
+-	drm_plane_create_zpos_property(&win->base, win->win_id, 0,
++	drm_plane_create_zpos_property(&win->base, zpos, 0,
+ 				       vop2->registered_num_wins - 1);
+ 
+ 	return 0;
+@@ -2583,6 +2583,11 @@ static bool vop2_is_mirror_win(struct vop2_win *win)
+ 	}
+ }
+ 
++static const u8 rk3588_vp_primary[] = {
++	ROCKCHIP_VOP2_CLUSTER0, ROCKCHIP_VOP2_CLUSTER1,
++	ROCKCHIP_VOP2_CLUSTER2, ROCKCHIP_VOP2_CLUSTER3,
++};
++
+ static int vop2_create_crtcs(struct vop2 *vop2)
+ {
+ 	const struct vop2_data *vop2_data = vop2->data;
+@@ -2594,6 +2599,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
+ 	struct vop2_win *win;
+ 	u32 possible_crtcs;
+ 	int i, j, nvp, nvps = 0;
++	unsigned int zpos;
+ 	int ret;
+ 
+ 	for (i = 0; i < vop2_data->nr_vps; i++) {
+@@ -2655,13 +2661,17 @@ static int vop2_create_crtcs(struct vop2 *vop2)
+ 			if (!(win->data->possible_vp_mask & BIT(vp->id)))
+ 				continue;
+ 
++			if (vop2->version == VOP_VERSION_RK3588 &&
++			    win->data->phys_id != rk3588_vp_primary[vp->id])
++				continue;
++
+ 			if (vop2_is_mirror_win(win))
+ 				continue;
+ 
+ 			if (win->type == DRM_PLANE_TYPE_PRIMARY) {
+ 				possible_crtcs = BIT(nvp);
+ 				vp->primary_plane = win;
+-				ret = vop2_plane_init(vop2, win, possible_crtcs);
++				ret = vop2_plane_init(vop2, win, possible_crtcs, nvp);
+ 				if (ret)
+ 					return dev_err_probe(drm->dev, ret,
+ 							     "failed to init primary plane %s\n",
+@@ -2677,6 +2687,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
+ 	}
+ 
+ 	/* Register all unused window as overlay plane */
++	zpos = nvp;
+ 	for (i = 0; i < vop2->registered_num_wins; i++) {
+ 		win = &vop2->win[i];
+ 
+@@ -2702,7 +2713,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
+ 			nvp++;
+ 		}
+ 
+-		ret = vop2_plane_init(vop2, win, possible_crtcs);
++		ret = vop2_plane_init(vop2, win, possible_crtcs, zpos++);
+ 		if (ret)
+ 			return dev_err_probe(drm->dev, ret, "failed to init overlay plane %s\n",
+ 					     win->data->name);
 
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 43 +++++++++++++++++++---------
- 1 file changed, 30 insertions(+), 13 deletions(-)
----
-base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
-change-id: 20261121-vop2-axi-primary-971fcba0d98e
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
