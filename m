@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.72
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.93
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796117082;
-	b=212rWSzzYCxyFfhryh+/snksP3V4DcbQmgmR9gf7cwUtshqiGuMT4BofgiCFGO9c1BVH
-	 v2/ruLIcFu6HfwQHgvq/vHeMPBVrUGcwInvNr3Q8l5kmgk483rT3It4IIeY/s2TFofbCl
-	 3T2QTWFsiv4NGoN5jC1VRgU05LVJ7N9IcJl6W6hjpMYQxyCErlf8QnleVxspDIzMIwyST
-	 qARJTdTXO/FT35GLXE6lulG27lG32MDug4RuezdsGp+dgr54xxyRNFWgeKGvT1cj613o9
-	 kzN9Hbg0pFHjMCUrkGiqxOOJYGQsfBm3MK8ybqtrUndc+GOTtTS9SMS3552ahKWMtSQ==
+	t=1796117083;
+	b=IOIKJ7yhdBaarxibUIy5DwYR4c4P74pQ34x3DpixwAcrrVDuQlMFg5+3IPAtE9vI3xgg
+	 ltKOwgqjJNfsJRqLn1CGrcxtSuwWQS+Limc2uPUnuM1nckhi2utjYSooHTLOWiKRQ5TiW
+	 /YrcKMATsh5rCythk77daWs/DMwYyt755Z72XLqBod/tBY1/+csHHwad9v73et24/2p/g
+	 vw1PDh1FHHEvxHKQ1Bi5ZPDPT62Q80hKWRaxbMCWDK3nys+4d5NPPYt5Vsf3+fnSVowug
+	 sD9Y9YfKmADfAllvfcYRt7yMnQ9+XvBDXbY+jVZjdDvx1Aurzx68hhBhJ+GACmo9O6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117083;
 	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
 	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -25,46 +25,46 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kugYziJQbPUq/Ezb/MakrkKD+sBvGgBRMPhpAGMNK5c=;
-	b=W6Oyb1xrN+in5drxWx16IQsUvV0QN0Ho5VkI8UItcCAP/bHH+i7he13v2qVx0yR12UHA
-	 8GU8FWpconRsMD/at+p7Kg50XXq8Ddh55q/RIacHeWymdyqcEPwHTCTdTJW1L7N1qm2IU
-	 WRqHlb58IulaK03qWRAP1bGljPBJfydqwNWr/9S4X2gS14N5zH5tcK6D6WWwTa/2SNshX
-	 L9zEzLC6xPaG1mu2TKATGiY2mp5CW1nl4q7JB8Zm6gJNEU88zCsz8fSm1XS3rwUiroon3
-	 Q7AKHEDllzpdHtJOeYzSmWcHYsvNBSl/e81+aTs12alRjjbxEOhyk7iln+U9He64JMw==
+	bh=yzqSAQNUEQ6eZ7cJyJ2NhrpWIIrU4oQL5yUSi+1cKhU=;
+	b=Et3H94qBYTJ+l1OOjycZvbhMJpq8e1fpu122fPsyyuWanV5/irOzoobP9VyzlYzVduxo
+	 REIMKQLWCApHdeGbIShXdXDSYyCM8kU1RIp2htXY8OAEXh48OBZDasuK3eNdzWWYk+UPG
+	 EGdRC8QdmK7lP5bcJA89pRKqtLzHpSSzIqCG5bCSq3g3IwH7YH3QBzkILGPqA+cM2lex7
+	 jumCaeDWze7qKkrIJ6XccNnwVTedLWVvH1o9qgm9YB5nwZXIO6mavgSaw0Wds5IvkoO04
+	 nqIc3uJV5n2uTDw4nTVsc28bWwBsx7FYFACLKJWDKa+oLpRniDfkDEtbSuR7e2PblYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.72
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023072.outbound.protection.outlook.com [52.101.127.72])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.93
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023093.outbound.protection.outlook.com [40.107.44.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0069C606A32E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:24:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0069C606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED0E606A685
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:24:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED0E606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BZAZhT+RiwZWNZuO9wg1JRx74q3uH+wAzlyazPTCCZrsvY3PgxZ+x6p4KgbZkhNbGWhCouuFQyLI/YpCAlyoZUkzi8r34WJeBNSgkjZ4VSWNuS/K+YIZdHLcqnd5/S6FgFWZFqy4pMTQgTPxZhf1pBEW7GdJZN0VqsPxO5LwJsksqAzQE2iaBSEhN8bgSKgWG9m62+axfe7U0zEl1IHEjQ6M1ugA6pSLNF+LXtTPiNC9agt6bIFMV2CiaoCuusqcEmIZ+TcIny+GGEF/zRzL5yrI6MNh8KhqcLPDet0llJvq3nwkDRCGNo0c2cL4AUleNqpoYF6ZwgKZHmN3hdx/4A==
+ b=mXmFYYE4Y2p/6WF5pQQnbToy1bUHN5/ztvvukaXhlYkaPA2bkpEVPLv5U3vKAQY+xJLmPCFZVQIBDuYzrnH4uJ7pPT+ArIZI8ZLyJ6DjpOYXRxtZcuIaHRZYj0vcQXUqggC/xp+K0Mj0qvZNga/8TS4VMfBUgETf9xWeF5gLKUbohMM2w9HpN9vyK8dIaRwgpJYeTCFksJKj1Y0W357/6twyoIgyn61AZjcrqk7XDK52kJEKmuBxN7HHUr92MadxtfpV9snkB2BCWsvuqjP+i3iTUXt9vfDGhkZBN9SYiQhxGlcxrq/rA3pXfppxU590nIgQN586rXNGLBL3kh4zbA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kugYziJQbPUq/Ezb/MakrkKD+sBvGgBRMPhpAGMNK5c=;
- b=TpHzjVz+U/Dn47K7J0D/kCKRWo6qYwYpRqZFetcRdJ9t/56cuy4XNBpRRX5OJILk9LhCbjoN0IE9pzXyvpTZswID9dsIJYqXODfncnQZXvUn7QUAFoRiO68jwuEKg2ONhFG81gBQRqr5Ft0/er1rsFMgH/Qh4HVRQhdaHWWxvy/yyaaUS27QbeWBRe+Mhypbv3+zqsLsNbb1JHRm6nqpbirjtxwqQcdGUrlg7sfXjGc+lQ4vOzdY4VBNDdtdTRei0dPj72aiOf6N8OoQQPxU7MJY/gndiQAXB+vZOA3AIaele4Qosr1VYE8S1Nb9jtrc5BQEjzQbpmwmY1L76TCLQw==
+ bh=yzqSAQNUEQ6eZ7cJyJ2NhrpWIIrU4oQL5yUSi+1cKhU=;
+ b=r3+pLJF+otmCtZcEsqs76xqeh8IUsW5eQmv4Pb/sEr/jykS+L9hdVhBHXCaWPRaOgZFZwgwAtSNdV9wEii7IdhD+2K/c3bokBUKU/HPn9DHJIHMP7pJuXL/opoPhl1ZzzZQNVuoywWqAr6fecproe8RT1h5ogbDYpnKcd0rm/eNBINhojLdhiVQ2sSAvgZBrbGPjOZnc8r65ksQJQdAAVYePpjV+tgEgaP02qZ5T5txLJlLjG4kEia3gBabEZLtqidoGdjZwCK6kY4wCXoBkoGU02kpmCiE3F0DTybUvBYAitZIDSK1y+wzU5mIgdx6fu+gvrVI0e7RPEgDLlJ3oQQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
  dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
  not signed); arc=none (0)
-Received: from PS2PR03CA0011.apcprd03.prod.outlook.com (2603:1096:300:5b::23)
- by TY0PR06MB4984.apcprd06.prod.outlook.com (2603:1096:400:1ac::13) with
+Received: from JH0PR04CA0019.apcprd04.prod.outlook.com (2603:1096:990:78::29)
+ by SEYPR06MB5790.apcprd06.prod.outlook.com (2603:1096:101:b9::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 09:24:35 +0000
-Received: from OSA0EPF000000C8.apcprd02.prod.outlook.com
- (2603:1096:300:5b:cafe::51) by PS2PR03CA0011.outlook.office365.com
- (2603:1096:300:5b::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 09:24:34 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.4; Tue, 1 Dec 2026
+ 09:24:35 +0000
+Received: from SG1PEPF000082E1.apcprd02.prod.outlook.com
+ (2603:1096:990:78:cafe::10) by JH0PR04CA0019.outlook.office365.com
+ (2603:1096:990:78::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 09:24:35 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
  header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
@@ -72,11 +72,11 @@ Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
  222.71.101.198 as permitted sender) receiver=protection.outlook.com;
  client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
 Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- OSA0EPF000000C8.mail.protection.outlook.com (10.167.240.54) with Microsoft
+ SG1PEPF000082E1.mail.protection.outlook.com (10.167.240.10) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 09:24:33 +0000
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 09:24:34 +0000
 Received: from localhost.localdomain (unknown [172.16.66.33])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id A941E427EFC0;
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id D7AB940920E2;
 	Tue,  1 Dec 2026 17:24:32 +0800 (CST)
 From: Luo Liu <Luo.Liu@cixtech.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -99,10 +99,12 @@ Cc: Ayan Halder <Ayan.Halder@arm.com>,
 	linux-kernel@vger.kernel.org,
 	cix-kernel-upstream@cixtech.com,
 	Wuyi.Shen@cixtech.com
-Subject: [PATCH v7 0/4] drm/komeda: use the bridge connector
-Date: Tue,  1 Dec 2026 17:24:28 +0800
-Message-Id: <20261201092432.387696-1-Luo.Liu@cixtech.com>
+Subject: [PATCH v7 3/4] drm/komeda: Use the bridge connector
+Date: Tue,  1 Dec 2026 17:24:31 +0800
+Message-Id: <20261201092432.387696-4-Luo.Liu@cixtech.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201092432.387696-1-Luo.Liu@cixtech.com>
+References: <20261201092432.387696-1-Luo.Liu@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,70 +117,106 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSA0EPF000000C8:EE_|TY0PR06MB4984:EE_
+X-MS-TrafficTypeDiagnostic: SG1PEPF000082E1:EE_|SEYPR06MB5790:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 936336b5-80bb-463f-0b20-08df4f8ce93f
+X-MS-Office365-Filtering-Correlation-Id: 318c3940-ab58-4690-2301-08df4f8ce9e8
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|42112799006|82310400026|7416014|376014|36860700016|1800799024|23010399003|6133799003|261009223027099003|261009221227099003|261009223327099003|261009220027099003|261009221727099003|18002099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261021121427099003|10067099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003;
+	BCL:0;ARA:13230040|23010399003|42112799006|82310400026|376014|1800799024|7416014|36860700016|22082099003|18002099003|56012099006|261009220027099003|261021121427099003|261022075727099003|261009221227099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261009221727099003|261102123227099003|261009223327099003|261009223027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	OisXhJ2Msg26etXOZAlAP+W8d74XZ7dkDrfrm8klUgThSULC9eTgMdqew88cmobJ0f749+/FUjyLBSIkfaXoMh3eQzbZfatQWRN9mMaGm55d4inA3RN1CLFp21bgV8IP4653KMOnyHPZwlNDyzTKZDDEixK7sC8tG9CsGbeCzF6Xydp8/qryjtCnEfEkQvOvp824yoUmHg8HrYImNK6Sny5Lg7EzwnUqPK3pfHzlY4EMcQa7tAio0od/zH8cq6+/CNG9cH7PRuVU51VzZ6UDIEtkw4yKCEl+9L2nCRfaSnQOsFozdX56TehZSdVjSksdZBcIWciXCjy9YsQH5STFCUAvNiDwCaNC/exSxru4KaQAGUgjKAPv1EBajgB4fF4WJHMnEZ6pExSu+tU2FfrqfmE48bJDG333NmJO1iv2KwP03Fr5Zw40m/Lp/C56988pMY7v9Oc0lDx826FW2xRIkUEqfuitse++za3SSQSF6mUoj4b0zTIL1KrBwIEsbgOive/JlNLVS+XzVBTgeuOF9n5ZYn1SdOKjWa8O3QKsWbim79K+vqQHtBMGqquADRWDvbtmnNSColH01IQ2t9evLf5X2IElUQz2RVXWhiaEG619tK3dPjIsGOfXG3mq4fbXixJaVSnP+2ne/DF2fa90Q2dTVYaSXlYLSAakiQ4tcFQJIAlr2Yv5DcHk2YAbbtUo0pdHJpz6TXGypFB7rT6wjA==
+	V+jmOxWyF9V8wV3KpkOzVwMlhN4ZNq5kpXS01ufVZqwOgWrgnhKNR/gsFkZEf9pqYLtCrfIlyngnf6GY1EBjVBIafsNYJ4+HJTR2c035iBgbHBgnxk6YgYUeBGsArAvAA+M3XzIzpAIQGt4+7347cirKPYN7LRXw+f0oaHafgaBRAKnPhWw1i4wTlccUQ1llhtoFzJpWdgkA/5aIVo3Kc6w8bYx3JCU2LImqj3sKqfZ1tDfaMg6PrAaSgqY+dEPfXx7hEwPyZnY5kflFbQ3AHoyTiMQ8zQ4W4DCtkZkn900BWTkajI4dqMr5edhbVRlDumh18owwN20MbT0UOaruMpfsf28ky6NiWoQi5WwNU8jz/70P3tm5VOEqLYRK2DFmtlG5yzHh2yBobVhNaoXnAHLR7pisq3CERzdCIkcUIeg8W4k3DEuWWoWuH/MACxa2VS8d4RzrTI7DxCS6q7fd1wDmGM7JWR/tNfhRBz8UtXHFBCUui0Hql3mEwvc7pB/JRhIYo/xCGzY24SI7JmNI9bXIXUerRQ4kxEtnCqBZzfZodf66fICtU1a125qUxL7sQR91nvHGJ+JdxUOsLViIgk3UEN8oREy57jYXdpy48yqxskGM3PQZ+dVpj9J7RH3UP8n9T+fFPazNhsAgWH24WACuPG6e2GptUZpZSuVxcyFORV332DubGeCPa4ThY+kIr79K3PpN9IKtrkvS2/wCuQ==
 X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(42112799006)(82310400026)(7416014)(376014)(36860700016)(1800799024)(23010399003)(6133799003)(261009223027099003)(261009221227099003)(261009223327099003)(261009220027099003)(261009221727099003)(18002099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261021121427099003)(10067099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003);DIR:OUT;SFP:1102;
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(42112799006)(82310400026)(376014)(1800799024)(7416014)(36860700016)(22082099003)(18002099003)(56012099006)(261009220027099003)(261021121427099003)(261022075727099003)(261009221227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261009221727099003)(261102123227099003)(261009223327099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	rxk30B7EVGUDj+/55ELGylNA2ExZEiL94CeaRZVHwLhgaEz+AKAmjDaLI2isszEYpOt2caBaxU56i3glcmQRn8N7CPKxu2EYBEoqbPfkq7BuT7KJbAZ56DdJZr0f1S6fXLADOn6pIdtXjH77m3lkdTByKuM05el0CgXGXsYF+gDVmD/CAFgLOWDzxMRw7ojGbY4mK/QyGnxRUPRlHiK7QcEqMxVbj/H3uPFmy++gqlcBVZtug/aE9Ac6998pGyU71e1Qgzwwa9QCPwAAf4ulWS99onlOLl6Ye879NkQBzFK30K5i0VmRe2mHp2bGtN2PiYkInWQMXTuABKA4bzOI0i3U+Ke8wHT3s3pgOxtFLOX4fi5A3iuBjVK4TRZ/w2KAuNEunAWpVGBIpFU4iqPrA/jIu0a42V5e8TnU/dkeDVlc6LKcJkpB4ISgXckOyThY
+	A5WdXZQvBPH8t3k34j02Qw4gDwKPVcqyreVzRq80l52XF0aqApdlkYIJBGUutnE09eV1bxRKDE628m1sYgr33d0soIHcPfDcZoGAVBDKD1HOgz365QJVK5GQBQUzYpM1d/vNCSTpEKeDiXsdnAXwBYpzF2CL/0V6aEDEk9iskVAwTdSjmGCDiwVvJpnhdQwF9Z1qBsDMWfKUtxfBncb4bSWuXLVeszZk98B5CFesiC5Wt05dF1XamSz4gMu7hEUTU4ZvmQT/I7rNYyVOuggm4WicLN7WbMzHrTbWBQcs3/+yEPrAIdl01HopTR0f5bZ1hoLPXdcAGf+dODCm1gNKirSr5mhhHTpH0WVDy1WSMBjEmxHrOwZfL5kBp+a8wlV8pjzlJ87vs0wH0TfGcB9z+NdSwv0TzLXgxbHkNVnriMl2ZDCcpCcluLLfqP2npFrC
 X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:24:33.5064
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:24:34.6544
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 936336b5-80bb-463f-0b20-08df4f8ce93f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 318c3940-ab58-4690-2301-08df4f8ce9e8
 X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	OSA0EPF000000C8.apcprd02.prod.outlook.com
+	SG1PEPF000082E1.apcprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR06MB4984
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB5790
 
 Bridges following the new DRM bridge model no longer create a connector
 themselves: the display driver has to attach them with
 DRM_BRIDGE_ATTACH_NO_CONNECTOR and create one connector for the whole
 chain with drm_bridge_connector_init().
 
-komeda_attach_bridge() is reached from the probe path, so the first patch
-reports its attach failures with dev_err_probe().
+Convert komeda to that model, so it keeps working with bridges that
+have moved to the new one.
 
-drm_bridge_connector_init() creates the connector with
-drmm_connector_init(), which does not allow a ->destroy hook, so the mode
-configuration has to be released by DRM as well. The second patch
-switches komeda to drmm_mode_config_init() and adapts the private object
-cleanup to the new teardown order, as a preparation for the connector
-switch.
+Select DRM_BRIDGE_CONNECTOR for drm_bridge_connector_init() and
+DRM_DISPLAY_HELPER, as the bridge connector is only visible when the
+display helper is enabled.
 
-The third patch converts komeda to the new model.
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
+Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
+---
+ drivers/gpu/drm/arm/display/Kconfig              |  2 ++
+ drivers/gpu/drm/arm/display/komeda/komeda_crtc.c | 12 +++++++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-The fourth patch frees the interrupt before the mode configuration and
-drm->dev_private are torn down, so the shared interrupt handler cannot
-dereference a cleared dev_private.
-
-Changes in v7:
-- Added a preparation patch that uses dev_err_probe() when attaching a
-  bridge, and used dev_err_probe() for the bridge connector init failure.
-
-Luo Liu (4):
-  drm/komeda: Use dev_err_probe() when attaching a bridge
-  drm/komeda: Use drmm_mode_config_init()
-  drm/komeda: Use the bridge connector
-  drm/komeda: Free the IRQ before clearing dev_private
-
- drivers/gpu/drm/arm/display/Kconfig           |  2 +
- .../gpu/drm/arm/display/komeda/komeda_crtc.c  | 17 ++++++--
- .../gpu/drm/arm/display/komeda/komeda_kms.c   | 41 +++++++++++--------
- .../gpu/drm/arm/display/komeda/komeda_kms.h   |  2 +-
- .../arm/display/komeda/komeda_private_obj.c   | 23 ++++++++---
- 5 files changed, 59 insertions(+), 26 deletions(-)
-
+diff --git a/drivers/gpu/drm/arm/display/Kconfig b/drivers/gpu/drm/arm/display/Kconfig
+index 415c10a6374b..d88fdd3808be 100644
+--- a/drivers/gpu/drm/arm/display/Kconfig
++++ b/drivers/gpu/drm/arm/display/Kconfig
+@@ -6,6 +6,8 @@ config DRM_KOMEDA
+ 	select DRM_CLIENT_SELECTION
+ 	select DRM_KMS_HELPER
+ 	select DRM_GEM_DMA_HELPER
++	select DRM_DISPLAY_HELPER
++	select DRM_BRIDGE_CONNECTOR
+ 	select VIDEOMODE_HELPERS
+ 	help
+ 	  Choose this option if you want to compile the ARM Komeda display
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+index fad278d6ec18..2f277aef0237 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
+@@ -15,6 +15,7 @@
+ #include <drm/drm_print.h>
+ #include <drm/drm_vblank.h>
+ #include <drm/drm_bridge.h>
++#include <drm/drm_bridge_connector.h>
+ #include <drm/drm_panel.h>
+ 
+ #include "komeda_dev.h"
+@@ -616,6 +617,8 @@ static int komeda_attach_bridge(struct device *dev,
+ 				struct komeda_pipeline *pipe,
+ 				struct drm_encoder *encoder)
+ {
++	struct drm_device *drm = encoder->dev;
++	struct drm_connector *connector;
+ 	struct drm_bridge *bridge;
+ 	int err;
+ 
+@@ -625,11 +628,18 @@ static int komeda_attach_bridge(struct device *dev,
+ 		return dev_err_probe(dev, PTR_ERR(bridge), "remote bridge not found for pipe: %s\n",
+ 				     of_node_full_name(pipe->of_node));
+ 
+-	err = drm_bridge_attach(encoder, bridge, NULL, 0);
++	err = drm_bridge_attach(encoder, bridge, NULL,
++				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 	if (err)
+ 		return dev_err_probe(dev, err, "bridge_attach() failed for pipe: %s\n",
+ 				     of_node_full_name(pipe->of_node));
+ 
++	connector = drm_bridge_connector_init(drm, encoder);
++	if (IS_ERR(connector))
++		return dev_err_probe(dev, PTR_ERR(connector),
++				     "bridge connector init failed for pipe: %s\n",
++				     of_node_full_name(pipe->of_node));
++
+ 	return 0;
+ }
+ 
 -- 
 2.25.1
 
