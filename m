@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094782;
-	b=4pK6wiboLwP5FVfP+MrqgilIYH6CEwLi8l+wSErZaETECCe6fZkKx0WzKh4S4nEvjTlS
-	 HTpgCHum8oZhYnqZaICt7sRkToAkIqnYloPtepPfVz4LULmudZhvggBEyisMQ5eqa8JGe
-	 mwmRQSq+o4ezQeP/sLdrditgW+tcyqzTRJSwp2P4oi6EUETVx9k1GxrHqc09LWG4WVRhC
-	 Y5yov5RaWL9YqTf51S2cdE/0uT0ipB9rVNnmGnLkFqgrxVfvaNc0iEmadFYrKpGz1JM1J
-	 GluLVrDkF2Hwt9P+gZKm6VnNe3qibCcVWVSqUxc+uGDjAZRMakl8dcQZ8epI18Q+T4Q==
+	t=1796094806;
+	b=dkhkYWHqdmNbu15tQuC3FogFl+y5YwOGv8caIujXw/Jz7kRSgBV6rZfHn8F4/aB3ReHG
+	 5Ykc6luDdhgmX4z0m1GwMc0HgRQw0HsU0KaTCXZ4BTqI1OPRoUdRdVTmofEtA+kEaNdCG
+	 KgvNajii32aWVi4AeTUGmaqUlj10OqF90oc9E+i2jH0NsK+4JcjxSboQovBKGk9Xif/ca
+	 8eETMcvyT9vO301ggQhRH8VNpm4tok8jATu+QUQufzqzlMpZ0O3Qj+RGhj+6vjiTLrjRm
+	 I9oP9Khw2ltmIAIFybXLM+S5ynek4hZn9teZlWZYGsQrr1FW9Wu0Fu6PIKswMnlCX0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094782;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=0dAJqg+WB8c3Blf75LeOmuahjd8CX1+1647P4lDaJzQ=;
-	b=LcWNdY6Xvl3T8sFGGgyJQgbXLfbgGEydQpfQ3fJatWha4CvJs0BB70/Dejnh7wyoFuM9
-	 ho8V44XYWePuB5MB0byN7v9ZYAr8Vd3m9qg8zF4mIv58JTUsuTDk/SK1CZBSc65Ze1FaU
-	 fvOsr+A+yDm0x3XrNNAlNkfCI6FbtysG6tU0b4hn5MFxiksSMsr7xsggdCX4D4I5Fj3cs
-	 eBu8lUCBEApq0hKvsGw6spQihLv5wPC5T27ZX/8pfOCn3ksqDm9wLuHOrg+bmBfWPsHHG
-	 SuXamKYf0ZH3mOihzUMg61Tp8/ymdgRDLO73UlDujB8bW4YWPXmpvn2NORhDutjP/GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094806;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u8RfcELMeov5FTYu0Mi1Av89HK16QsUPRw/VgNGmu1g=;
+	b=5onY5VQJIcaSXUN9IuuANX60FW//uRYcSWz+e1t5DIx8P8OEHydOE2/23NV8dtLKy7UV
+	 hnkMFen7/Ak54mWTgdqpOKDQf9Oa9gFVOlKlQ7OWbo3CG8Ui+jZIPr0JGdPtPnxqwXWL2
+	 DVWfaB7metnkMHgEGn+T0GjEFzN4woAFeMWbbrF+1xUqrRoqG+tQmZm5mUDhN6c+3hceC
+	 WwMEQjTjKpOU+izsKfxH4h4y24GnU4llGvSJrwMFczVqVO2rMt65l61Ythb56cvQ44cYw
+	 MAmrxCEwptTgwL7xKSzsUWU4DFDpih91i+3x4FFGf+R1wynTRVf4378N+OHly22Qheg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vAjZl9Vj;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b="X0f/Z3iG";
+	arc=none smtp.remote-ip=95.215.58.146
+Received: from mta1.migadu.com (out-146.mta1.migadu.com [95.215.58.146])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D308F606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D308F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1F8606A336
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA1F8606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vAjZl9Vj
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so5587404b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:13:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796094781; x=1796699581; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0dAJqg+WB8c3Blf75LeOmuahjd8CX1+1647P4lDaJzQ=;
-        b=vAjZl9VjdSfSDxjeW8zgHtnkZcTiM6jrIGxMui6W/NR58ErYb1SvCTY8XvL5R1zfWD
-         ZjO3tQXfvLPXqMKn0tsrly63CVOyWMcHYBrlRWqo3LsOMWQTFw9yGkegQnL2k4ZLR6zy
-         fAY1LYcrzvFp/tzUMTxwyDv61tJgPoiMGV1v/gKoH7rUIehD8GP9UUj7wKIwVKSXKYGQ
-         tu4+QNQ6h97cciVi8LW3zpY5QmR0H7sDORC2DnBJspf9elM9xXh7UrAtuKa87PYvS5q4
-         raTjnExj0fJ76KjSa/DU3PX528vhLMTOHoKRNkgPt5Y7+igRrLsam9nTzgDcL6RYKehE
-         ToEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796094781; x=1796699581;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0dAJqg+WB8c3Blf75LeOmuahjd8CX1+1647P4lDaJzQ=;
-        b=CaivcpRvDl2rXFjLhkGtWRaNNjD2QE49I4y16TrqO8vQTJ5oFDenNQt456B8BJp/RF
-         eQSU+dJU0Imo002jO5DxXR8qNRJD2JdGLmNYvvdOjLBYzisOGw/soS9KOYlcIn8dVk34
-         ySCLCRgXrkl5e+QZPE72FcQcsVP/EkD4ZA37AxAVJOSBI8WmgvsdU1vog3126fJSZ3xr
-         DE8lqJ32jFxU0dZCwc4dzBeef235uFuQ4CAROl0eNbFOc8WLzXc3k6wXjPNjx7euvkJ9
-         csDoRZZ7fZ6K0EtbbUg69g+5tiVqml4378FDyXH5FS3xMrumbpwd5LJD4yLSLnqm0mXL
-         R/8w==
-X-Forwarded-Encrypted: i=1; AL+hErGC9FvzOdngmXCDmziVU+Bdgcdh5zqMG8lEykVSHvBJYNdgWAmyd2lQnBA+XbpYyp1fI6a6eWXPchsHeNo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/k9+fWecVEryGPbdWTWhZcbf5IVOAsSxxiig+miJpXH/Jw08zG
-	zaJWkYvls+w4yQ9eMsZiuMPr2jsJ4qmndEv2taOsHWrOmBv4WBbtFlQ9
-X-Gm-Gg: AZFdTZdatlVIMXa7i6mMXz4LDM//TcwkKEL2xc3oBDXJodFTbLXeUAaKyKsVwdhfhYH
-	wCuXc52ZDwJmT43/N4XsBFqrb7IwP9CEcUnG3MeiV89lIpR2pmR1wBrrux0nXf2YKxXyt+Uiyt5
-	F0VVsAYd1+IDKmAgKeHtfoNzCWPeSCV+mJ8+zEv9vYMwnUEQhhfV3giAwvplu7WqAQxzXmEhZz8
-	r1/ynNaWRF9hBtEMZ+rOIKHGbpcG5KyML12Ib90CKWgfGZ9lpIabM6lqRzEtGZT4CDOI3Gl4Xw0
-	IhnEcKmIl6GocVQBWLcYnMg4OG6qt8IuxU+iJZJKG1FW8Tx7zG6eDb1KuKmt5etHECBS49YHA8H
-	AFbm0zJ3Qk0y1Fk/J7WHa6P9dMPmz7VgaP3Tk84xXskF+AFN/JQAKS7b3B1B4N7li2r2h0FrtcN
-	Z6jq/qLRBYCIZ15auPGx+xWvKl6jViwTM67BwRCl9mU+s5BnGVsidsZPn+JQvbH/9lJUXncAMDB
-	K0nXzLrU739cbJel1lHaHQ8BscBMzQH0Iur6Z3FpNQIpW0OXN5s2imkfQN9fjVOIhywW+aGqzG6
-	qMlwhxIMmiArkX/BIfYClWXPeXC+3tJKL2TY6PtH0AxLSiUwZxBJ8x2O0KyX/0j1EEOWWi31ERr
-	7tkYDcjPnCAcaR+40h2Rwjmu80xJIsyI+AgfL9RUEk09fS8iBe9lsHPmS
-X-Received: by 2002:a05:6a20:c915:b0:3cd:7ba2:e669 with SMTP id adf61e73a8af0-4014a276b5bmr37000075637.10.1796094781014;
-        Mon, 30 Nov 2026 19:13:01 -0800 (PST)
-Received: from localhost ([153.61.198.254])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde9bb05981sm13384929a12.26.2026.11.30.19.13.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:13:00 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 03:13:00 +0000
-Message-Id: <DN92GN5BC8QR.24JHOM6ZS3X8N@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Ramin Moussavi" <ramin.moussavi@yacoub.de>, "Russell King"
- <linux@armlinux.org.uk>, "Puranjay Mohan" <puranjay@kernel.org>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Richard Cochran" <richardcochran@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, "Nicolas Schichan"
- <nschichan@freebox.fr>, <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3] bpf, arm32: build constants inline instead
- of using a literal pool
-In-Reply-To: <20261130201337.3299286-1-ramin.moussavi@yacoub.de>
-References: <DN850V177P5S.2F41971NJXQTD@gmail.com> <20261130201337.3299286-1-ramin.moussavi@yacoub.de>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=X0f/Z3iG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=i4n5BTgJ+GHICUHY8xX4Pzwx6hlnP83+ZJHRUc83WmE=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796094802; v=1; x=1796699602;
+ b=X0f/Z3iGZINO0j2f78bxpV713OQzA1aqgcE/riEW/Rw31CWdWDwlTCk7KI0SoQ5XNdHs3EfI
+ kLD4kZARBeBLksUjuJ+Z1aGzjmWbfdi2asIJPufXtAyo9jnmc0fvf7AeCUf6NOCSL5tp2fNW5Cf
+ E2ex9wWh0Ljb1gRxYK7i+aLzkwqFXAgamBGo4OElBHm0S3rDI9mzQXJMPWvSLfII4FbWl+e13b7
+ 2BnxkDI2G3rE7H1NmNa6oeOI74Uaitc5T51HlTQyjeb2fUyUXZAI0qWz3P3UWOjU6Earlg3Uum7
+ SrGjXqFJ+YonnGMpHHbjN/bLZVvfTcXF1Ufa3lUyvwDxQ==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 50734dcdbe0ec340;
+	Tue, 01 Dec 2026 03:13:22 +0000
+X-Mizu-Trace-ID: 50734dcdbe0ec340
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8116c0dc-4eac-486d-ad6a-f676d5400187@chenxiaosong.com>
+Date: Tue, 1 Dec 2026 11:13:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,25 +60,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ksmbd: fail FILE_CREATE of a named stream that exists
+To: Ian Bridges <icb@fastmail.org>, linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org, tom@talpey.com, linux-cifs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201022248.2167102-1-icb@fastmail.org>
+Content-Language: en-US
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261201022248.2167102-1-icb@fastmail.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 12:13 PM Ramin Moussavi <ramin.moussavi@yacoub.de> wrote:
-> It is also not limited to v5 and v6 silicon.  __LINUX_ARM_ARCH__ is 6 on
-> any kernel built for v6 and v7 together, which imx_v6_v7_defconfig and
-> omap2plus_defconfig both do, so current i.MX6 hardware takes this path
-> as well.
+Sashiko's comment seems valid: 
+https://sashiko.dev/#/patchset/20261201022248.2167102-1-icb%40fastmail.org
 
-hmm.
-No arm defconfig sets BPF_JIT, and nothing selects it on arm.
-i.MX6 takes this path only with ARCH_MULTI_V6=y and BPF_JIT=y.
-multi_v7_defconfig supports i.MX6 too. It gets 7, which means MOVW/MOVT.
+We can also include the following changes:
+```
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3690,7 +3690,7 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, 
+unsigned int buf_len,
+  static noinline int smb2_set_stream_name_xattr(const struct path *path,
+                                                struct ksmbd_file *fp,
+                                                char *stream_name, int 
+s_type,
+-                                              bool *created)
++                                              struct stream *stream, 
+bool *created)
+  {
+         const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
+         size_t xattr_stream_size;
+@@ -3704,8 +3704,8 @@ static noinline int 
+smb2_set_stream_name_xattr(const struct path *path,
+         if (rc)
+                 return rc;
 
-> Neither this patch nor the follow-up series started in qemu - both came
-> out of product kernels running on real hardware.  What I verified under
-> qemu is the version rewritten for bpf-next, because that is where I can
-> run the whole test_bpf suite across several configurations and compare
-> the emitted code.
+-       fp->stream.name = xattr_stream_name;
+-       fp->stream.size = xattr_stream_size;
++       stream->name = xattr_stream_name;
++       stream->size = xattr_stream_size;
 
-bpf-next doesn't have test_bpf since October. See
-commit 4532e525b286 ("selftests/bpf: Remove the old test_bpf module").
-I doubt your claims.
+         /* Keep the existing xattr's case for subsequent writes and 
+removal. */
+         rc = ksmbd_vfs_casexattr_len(idmap,
+@@ -5291,13 +5291,20 @@ int smb2_open(struct ksmbd_work *work)
+         }
+
+         if (stream_name) {
++               struct stream stream = {};
++
+                 rc = smb2_set_stream_name_xattr(&path,
+                                                 fp,
+                                                 stream_name,
+                                                 s_type,
++                                               &stream,
+                                                 &stream_created);
+-               if (rc)
++               if (rc) {
++                       kfree(stream.name);
+                         goto err_out;
++               }
++               /* Only an opened stream may participate in 
+delete-on-close. */
++               fp->stream = stream;
+                 file_info = FILE_CREATED;
+         }
+```
+
+On 12/1/26 10:22, Ian Bridges wrote:
+> --- a/fs/smb/server/smb2pdu.c
+> +++ b/fs/smb/server/smb2pdu.c
+> @@ -3712,7 +3712,7 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
+>   				     xattr_stream_name,
+>   				     xattr_stream_size, xattr_stream_name);
+>   	if (rc >= 0)
+> -		return 0;
+> +		return fp->cdoption == FILE_CREATE_LE ? -EEXIST : 0;
+>   	if (rc != -ENOENT && rc != -ENODATA)
+>   		return rc;
+>   
+
+-- 
+ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Chinese Homepage: https://chenxiaosong.com
+English Homepage: https://chenxiaosong.com/en
 
