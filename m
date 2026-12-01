@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106607;
-	b=Q/M5qt4buQ/DN3G6vAyxoj4W6qeKvqIPhYYyo4gZhI0E/PFcysYeLkZ1ALJLtCI0vT1O
-	 Q3gLgKwbVDXQIwLGKpwK+/WMGPhgOElkjqjKd/6rubqvxY53MQ9+7O8zGJ+QHfNxHmVtf
-	 e9jDFeyWULe9v6GC6ycMRGQZLBo4zNAHMgB1I9yR8R4bngzS3uA+3zLPEq6ybomeymqU7
-	 nFxMt4UuNtwfgoVH791Z/kvZfShaO2AABGLedj4wz3cI6iovKxd75J5jz01iYkr5t79Ee
-	 FqKsLLYwrI7Gsh6sua77ODM/7a8LhX7Bv251CIkKz8HCkFszyT7T0f8fPdq50pX8V1Q==
+	t=1796106623;
+	b=2W7gMZMca1W/95XGWL8hPVVDxeXW1h1o2Xek/oEpp/O841I49tBJ5EKZ7y3AcA8nt0Th
+	 0XgcaDFADCCDOaObkYDn93157fp1MSDBQnbtBv23CwKYKbpak91gluvOjerQ/3B/HlHlL
+	 AUXZiYZin574thgObJj20+bA/hy7247gA4W+pW8tki0jVAaKz0J2UO/PZlEZiOWrtFykB
+	 zU0EXzX1/rXu5rA9kMDCI0nbfbrmGbDPf6IVOxVrpAf5AuS66RwzonnSjP/SD0BHM3BuL
+	 T8DjTOyi5qMl7mmNofnvbjak+NgyYRiGL/Uxhs79mtC77XzY/yxRdsvPp9F7MaV2HRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106607;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g3obwmxTy/+s63uR6ekX0SnrHsRq+naXhnmje4WKUZo=;
-	b=oAL08wlG5frYUwXHfsP4xgN1TKwt2PQ1Hf6nHX4lp02cyUsenS/DVeZegEPChv9IC0PL
-	 KLZEBlkLb/mjU9j8WWqYp4yYWnflDkDKIYuoilZ6LqCWvcJGd94d1zjjqcHWz566qORP8
-	 Mdi+oiK5DiNzkXtM/syfF/ei7OSqInwU2IelqRjeRuwKialh+k4hv3GdLLUl8CfJYRdvA
-	 KOHnvlKH8ePajHN/TkmnSlRfTd558EdVDoUhOTdqc3KBHssPBc583Vjqk0FKPt1HWUcUt
-	 YPbgsq3jDR3stx021bh2ZNsWJHhsk5cL6+2MG8drP7sVWFPCgw6N4gOEQ1GRSsSHyow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106623;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dpNTad6+ZCwuQk/hmwvZ65rMUiH/2DeWv2M1lw38dno=;
+	b=iYfFUc9USpSdaXJSl3xeL30xxkUufCmmNmLxGEg3Ht9uKXFrjNN3qTg7wUi8ADsiynna
+	 JbojLmf5IWJoebRtmzUf/4cRDn2DwRHNA48J5PHbzkzc/yNHGst3vm1jV5PiWrfLech1S
+	 9V0fTkPzH/lqOlPsIN1ekZBFxquqYC9z8FavaTtzMtw04+o7Ul/YugPENW9o7t42K1dfK
+	 Ovs6KthCHmOVJNd8YXg/xxl66egIp1/Eege/GrQy0d+J6DWHsJG8YANsfov//xw99kY4R
+	 5QcWtMjHJlC4iP0QYLm/MMaKB5Uwde+0iHc8MFU39nVSYO/pmbQVJmVZPb5zlOS7bfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mCRXs3/S";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7j6cQy8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCE0606A329;
-	Tue,  1 Dec 2026 06:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAE1606A681;
+	Tue,  1 Dec 2026 06:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCRXs3/S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8017C1F000C1;
-	Tue,  1 Dec 2026 06:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7j6cQy8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CEFA1F00893;
+	Tue,  1 Dec 2026 06:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796106607;
-	bh=g3obwmxTy/+s63uR6ekX0SnrHsRq+naXhnmje4WKUZo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mCRXs3/Sn7EW76FiIUUV1hqZBU5mOhJzNf8/AMtEm84GNyBNq6pI0l361g37rHkON
-	 QykQzwBGdC5lytLF4iSnIc4dWm8R7L61xMcxKEL6KVNlLRpHuhe2aSvRcJFW1D8UB2
-	 aNT5DYT1zvnt6x0o/C0YkCuwjAzfBjGzNdXceApX7JS+v3f8V0QbsU6lcsJRpQquKh
-	 dAcUqmGw5bCn9YQJVpSW52fcUoRaPlubWkwclkbmp5sH28blwVfT9BCBjVtt19Og3j
-	 NyLuylJwLtTm3cvFJrjV6nJoa5n7aogQganTuKt+Mc0V1L5HaTxczGDKnB0Rn77gGe
-	 gbg/DR3EcOZaw==
-Date: Tue, 1 Dec 2026 06:30:04 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: alan <alan.tseng.cs@gmail.com>
-Cc: Iker Pedrosa <ikerpedrosam@gmail.com>, adrian.hunter@intel.com,
-	ulfh@kernel.org, long.wan@linux.spacemit.com,
-	linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
-Subject: Re: [PATCH 6/7] mmc: sdhci-of-k1: Improve RX tuning window
-Message-ID: <20261201063004-GKE27669@kernel.org>
-References: <20260902-07-k3-sdhci-fix-v1-6-b15c5d0f64fd@kernel.org>
- <20260907155300.1411173-1-alan.tseng.cs@gmail.com>
- <CABdCQ=Mi3M8vGCYjURicNWy-Bh22qN199jOdHA5rEfTzui2b_A@mail.gmail.com>
- <CACwt7EYh9+MZHC7Qn910iOxvnjd42u_NoSX3+YpjQCxCxtY=6Q@mail.gmail.com>
+	s=k20260515; t=1796106623;
+	bh=dpNTad6+ZCwuQk/hmwvZ65rMUiH/2DeWv2M1lw38dno=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=I7j6cQy8KAZXb9Qw7A0LXA1Q/D6xuyp7ToETgRbd19ZGNYKqk/8dgmSM4XjA3YEHT
+	 XhSC3taMmni+XkgCGLJANNgOdcRhuvPXg3qkA1l2DhhUO5aWN/dHi/Y4O8ODEVBaXU
+	 a2pHataagpoJuNVrABfsJe+wuchgKEn1qUcaBP2sbtVR5o411WBVFGYfn1vDd1F7zt
+	 g/HovrK8JMiUCb/l452LNc3zaS9Vb7YvlY4lcxqCYf5kXYBa3dt9rWj7/KY9Uj90BC
+	 zKupOASf3rCax+94R1If8CKhrnttH0pRibxcKPdCIuWW35KQ9v5Rc4qv2ZC7AujzTt
+	 CIvUCrwj2YZzg==
+Subject: Re: [PATCH ipsec-next v4 4/4] xfrm: add ARIA GCM support
+From: netdev-bot+sashiko@kernel.org
+To: his1415@pribit.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, sd@queasysnail.net, andrew+netdev@lunn.ch,
+ csh0052@gmail.com, oss-drivers@corigine.com, linux-crypto@vger.kernel.org,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 06:30:22 +0000
+Message-ID: <179610662211.3146.5510763653346854323@kernel.org>
+In-Reply-To: <20261130062722.7504-5-his1415@pribit.com>
+References: <20261130062722.7504-5-his1415@pribit.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,57 +64,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CACwt7EYh9+MZHC7Qn910iOxvnjd42u_NoSX3+YpjQCxCxtY=6Q@mail.gmail.com>
 
-Hi
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On 19:58 Sat 19 Sep     , alan wrote:
-> On Tue, Sep 15, 2026, Iker Pedrosa wrote:
-> > A jump from a minimum window size of 3 to 50 delay codes is quite dramatic.
-> > Could you clarify how 50 was chosen? Is there a specific hardware specification,
-> > phy datasheet recommendation, or test dataset across multiple boards that
-> > justifies this exact number?
-> 
-> 50 is not my number; Yixun would need to answer where it comes from. What
-> I can add is what the vendor driver does. In SpacemiT's sdhci-of-k1x.c
-> (bianbu linux-6.6), the defaults when DT says nothing are:
-> 
-The 50 number is a configuration suggested from vendor, which should work
-for all boards, it's still an value derived from statistics, not caclulated
-precisely..
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
->   #define RX_TUNING_WINDOW_THRESHOLD 80
-Choose 50 here to be less aggresive, which should satisfy the tuning case
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
->   #define RX_TUNING_DLINE_REG 0x09
-> 
-> The Jupiter DT overrides both together: spacemit,rx_dline_reg = <0> and
-> spacemit,rx_tuning_limit = <50>. So 50 is what the vendor pairs with the
-> finer delay-line step, not a standalone default. That makes the 5/7 ->
-> 6/7 dependency concrete rather than theoretical.
-> 
-> I also need to correct what I said earlier. The current driver already
-> centres on the widest passing window; the "< 3" check only decides when
-> to give up with -EIO. Raising it to 50 does not change which window is
-> selected, only whether tuning fails. The 1- and 5-code windows I reported
-> were never the widest in their boot (the widest was 74 or more each
-> time), so they do not show the old threshold picking a bad window.
-> 
-Right, it actually check the final widest tunning window, and abort if
-smaller than it, for the worst case!
+- [Medium] This patch adds three aead_list entries for
+  "rfc4106(gcm(aria))" with geniv "seqiv", ICV 64/96/128 and no .desc,…
 
-> On the form: spacemit,sdhci.yaml has no such property, so a DT knob
-> would need a binding change. A compile-time default, with DT override
-> if the binding maintainers accept it, still seems the lower-risk option.
-> 
-It's just not neccessary, introducing a DT property is overkill, it's probably
-only useful for debugging purpose, while we stride hard to not introduce
-DT property which isn't necessary. For compile-time default, are you suggesting
-a CONFIG option or just a C-Code maro? I would go for latter
+--
 
-To be clear, I object to introduce a DT property for the window limit.
+xfrm: add ARIA GCM support
+
+This commit adds XFRM AEAD algorithm descriptors for rfc4106(gcm(aria))
+with 64-bit, 96-bit and 128-bit ICV lengths. The kernel crypto API
+already supports this algorithm. The new entries are netlink-only
+(pfkey_supported = 0) and have no sadb_alg_id.
+
+> diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
+> index 98ef2c48982a2..d74f86d4e6722 100644
+> --- a/net/xfrm/xfrm_algo.c
+> +++ b/net/xfrm/xfrm_algo.c
+> @@ -82,6 +82,42 @@ static struct xfrm_algo_desc aead_list[] = {
+
+[ ... ]
+
+> +{
+> +	.name = "rfc4106(gcm(aria))",
+> +
+> +	.uinfo = {
+> +		.aead = {
+> +			.geniv = "seqiv",
+> +			.icv_truncbits = 96,
+> +		}
+> +	},
+> +
+> +	.pfkey_supported = 0,
+> +},
+> +{
+> +	.name = "rfc4106(gcm(aria))",
+> +
+> +	.uinfo = {
+> +		.aead = {
+> +			.geniv = "seqiv",
+> +			.icv_truncbits = 128,
+> +		}
+> +	},
+> +
+> +	.pfkey_supported = 0,
+> +},
+
+[Severity: Medium]
+
+Can an ARIA-GCM SA now be offloaded to Chelsio inline IPsec hardware and
+end up running as AES-GCM?
+
+These new entries have the same geniv, ICV and key length profile as
+rfc4106(gcm(aes)). They have no .desc, so attach_aead() leaves
+x->props.ealgo at 0:
+
+net/xfrm/xfrm_user.c:attach_aead() {
+    ...
+	x->props.ealgo = algo->desc.sadb_alg_id;
+    ...
+}
+
+cxgb4_xfrm_add_state() passes the SA straight to
+ch_ipsec_xfrm_add_state(). That function never checks x->props.ealgo or
+x->aead->alg_name. Its only AEAD checks are these:
+
+drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c:ch_ipsec_xfrm_add_state() {
+    ...
+	if (x->aead->alg_icv_len != 128 &&
+	    x->aead->alg_icv_len != 96) {
+    ...
+	if ((x->aead->alg_key_len != 128 + 32) &&
+	    (x->aead->alg_key_len != 256 + 32)) {
+    ...
+	if (strcmp(x->geniv, "seqiv")) {
+    ...
+}
+
+An rfc4106(gcm(aria)) SA passes all of these if it has a 128 or 256 bit
+key plus salt and a 96 or 128 bit ICV.
+
+ch_ipsec_setkey() then treats the key as an AES key. It picks ck_size
+from the AES key size and builds the GHASH subkey by running AES over the
+ARIA key bytes:
+
+ch_ipsec_setkey() {
+    ...
+	ret = aes_prepareenckey(&aes, key, keylen);
+    ...
+	aes_encrypt(&aes, ghash_h, ghash_h);
+    ...
+}
+
+If so, egress ESP on the offloaded SA would be AES-GCM under the ARIA key
+bytes, while the xfrm state still reports ARIA-GCM. An ARIA-GCM peer would
+then fail ICV verification on every packet.
+
+The other offload drivers seem to reject this SA:
+
+- mlx5 and cn10k require props.ealgo == SADB_X_EALG_AES_GCM_ICV16.
+- nfp switches on ealgo.
+- ixgbe, ixgbevf and netdevsim compare alg_name against
+  "rfc4106(gcm(aes))".
+
+The missing cipher check in the Chelsio driver is older than this patch.
+rfc7539esp(chacha20,poly1305) and rfc4543(gcm(aes)) SAs also pass it.
+However, ARIA SAs could not be created before this patch, so the ARIA
+misprogramming is new here.
+
+Would a prerequisite patch make sense? It could make
+ch_ipsec_xfrm_add_state() require x->props.ealgo to be
+SADB_X_EALG_AES_GCM_ICV12 or SADB_X_EALG_AES_GCM_ICV16, or require
+x->aead->alg_name to be "rfc4106(gcm(aes))".
+
+>  {
+>  	.name = "rfc4309(ccm(aes))",
+>
 
 -- 
-Yixun Lan (dlan)
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130062722.7504-1-his1415%40pribit.com
