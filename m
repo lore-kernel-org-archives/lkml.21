@@ -1,79 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796139183;
-	b=HQja5WGyrO7ugEem2w/vOfAxxJ2l3EonIB72qHap/J3KNvUv1Ra0QB6qOiPc8AzmqzLF
-	 dr49O5MmoqDZY1RXwSQc8ytBusCW8MaTF3LqzyfZJZugMpKY1Ok9WQ34xT12e9z8L3TsB
-	 e1LMsk7o3CQSfMw6ngyHdYOzHAvnMc0P2glyf56Q1Ks0MVO3oHQaHWYeKhUFF0qPxPG0B
-	 1Rh3x6C59qRhNv+4ONaR4SnZPvHAVDgBW/FHPevVBRtKv1KcPuYaDTnieipTxSYF0mIO+
-	 UfGG1hJaht81FCy7qa5d50KpU7UYP/knAgr9SwHOzv7PJWo9RMt1rjvbq+hdCF7tyww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139183;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
-	b=sG7wtHtGaZLOxIBiFe9r6D/ckywu94LxQPIqudtMU8gYzWbSLXK0PVf35yWLpGrboSuE
-	 6TKJMP+aklzsg6TDjc9mHAeUsy6mYMAddYt1p7yL6cNVXoJ0XkJiPEeTPTqc3lGFIcmt9
-	 7ttedX4Fqdo6p0ZeDb7McbhEOYEY2UxYDNJd6JZshbWYZESueaJxEqxhXTVGTSQgp3RDp
-	 OGqvryMCfZfwlDnI9DckbdiYcNCxmneeW1XD9DffqwMeodZSuplDCoaMf4EwfTDSfrvv1
-	 CPVkfprjNrKICpIFE9nSyLN6z3VG8TnVIvO/3hi9TRPeUDbDXmjm+BO5ypscCc7OHiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYoHbysm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA6E606A33B;
-	Tue,  1 Dec 2026 15:33:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYoHbysm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796139182;
-	b=eSvEs0x2V9GhHu9hjB0UXh6F9Wvook3XhF7bEGhYqCOAEdWPFuuDgc0Yf4kID5Ug7PqN
-	 Y+AirY4OtGAfEhpSWXMfLxZymMuoQr/5u7zqh+iRo9MZDqN0IelBgRdTwZ8RmtDdHtARX
-	 xN00vBtVDgqm6okPHvP0o/0Zg6Red8BNrTXdltHt40Ii4IENYRJQc1fqUCggQ94+CPdiB
-	 kjXroA/MZ7TbzVzXd5yT30xudu+ubnkSZy1iy0BkvZSLagRb21kGwi0hrijw5mK7tAuBG
-	 4wbUXguUCQr7HM7HjFae2f8EnSLKyRdvTCX4A+zddRw1XRXLTpzhwb45bJCxLVBwSDQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796139182;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796139189;
+	b=dcUjhAw7xX745/i2qMjxvbp/F3022fJoJjo/37eIlot4+zjK2toCj4JOHld3kgTXG7ag
+	 02KgsLFFtkxz6H4p6dwXHiVRoO6lcC61Sk0IYbKMi+VffcfdkrigAMu2Vdy6SuD2BnXSb
+	 MvDE4kBougfKSNIpm5PC3Zb+4HY9++A/Os2ir+7U2XJZoowJRWLlhnAn0d+3K+a+GezQw
+	 eY6kGOPdF/ouAhkaa5eiUBnThDXdtICsBzOO9uX6vcmoIbK6ZU4i/mC5V2yHO/BS7mDmz
+	 wU4o9t21SuGK5PeWxRGCBaebojwfTvhWjYZ21oU9OeVXmz54nzDPKKgvUqfkDh3QrKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139189;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
-	b=QeY1wvZW9BKsFwwp9syrIgFQ52wdSagrK8etU5bUl3Coz6Y8zgYPvfT7t2O8q1f3LA/M
-	 J2VVa9foT8CKIJ2tS+09M5vKXBZcI9MzdzFFoiXU2OhhpZ/M/BFoE7s4/evRqke04f6E5
-	 DAXS8NtLuHsRrAuk0+svBpAA5VermRxjCZhMnV3LHxOXd9EhID5pmpmcbLuR94NCD3JlB
-	 aMTIa4Ge5MYEXNwCkqzwN/EStgUsLBkAIMFEl5axA08yydELpgVWl0ieUAFpAATfY7fAs
-	 gqn3GoI7rBWB6HHxbof/Jb8CbWsoR8IQsCwHiHOFbSa6taQrXq1EhkjVQqXMVD9cshA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=;
+	b=szJJ108p0F7c8WCTRsDjvLw0pKo6E8XxqnOzCLmVtb060t7sr7jZddY37rusuUYpwcC2
+	 84nAWUgRqy3a8XdJSFGWu5kcVj0YA5HzH3FKg4QKvR9ngCcTPPubUCvMu0VgdSv7BhSqL
+	 2AB+8XAQZv6cTIgrcrLeu74qdTS0B46hdw6zE1aosWbAw4IMrCug23+Xsk4i46fm15zg0
+	 J7wL7WURJ1Hk0D9Sp+uWcJLoT1qtH1wApN1AWLW390Bk1LQKTpKEInBsQcVhSlweEieed
+	 Kude1PY+aewV6f/vPHD1xkw5cLyEettk/dxMhYHUjYHx2Qyz1lJsLhyF+Iwuo3HdjXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RGNB+EAI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fv3WAkhZ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F7F81F0093A;
-	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139182;
-	bh=BaGzO4pgMIY69sf++DmVYabw2YkohDXjpdIMQ0spmTY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gYoHbysmleAnzZ+ZH2L9Ymy52mVuwED6sqarD3KGRl9XPYTZdcbWUm4aie7M51dvj
-	 CZAGwS61jHpsEUPShIvWWavg7zrROEVQq5NgvChZ5YiTknW4RftK7PhEzv3Wt5nO01
-	 s4fS85M4u19UE33mBnOstWLAnoBY075+R3FHvFVbppytj351khOGN3YiAEMht2LLlc
-	 d8UorgKoq0qlglmTc4rSKsebt98HE6NiaT4+OVW6ZkR6fiY9EVWd1xwxus+nKeP6kB
-	 Y4ZlK1T55W1o4D7GwTGeekhnDULus95K/DAH6zJHL1lt63veYP6Cgm7YUWpzopTBqg
-	 B0AxnLHH/1prg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 14F534EE80;
-	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
-From: Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:32:15 +0200
-Subject: [PATCH bpf-next v5 4/5] bpf: Remove the per-CPU recursion counter
- of programs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3ED606A338
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3ED606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RGNB+EAI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fv3WAkhZ
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F7Hca2931660
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 15:33:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=; b=RGNB+EAIrRs3qkbq
+	WSTC3vZFWKoln88MXTTqFhiJr6CHvK+8jxuJ+kbG/9tyQI/wqKvYNxp+0n4TlHAQ
+	JS4DVgopFMFyavYuHWI2qx+eHGgChJJQWVamvX8jca+2EurLeXerMoQT8Fd7cmxj
+	A04Xp7kvf4DglGMor/fAOkRiGAVjYEH8NGNqQZHdBPxTNvFvFS0oT5D/NrAs1Er3
+	zLb859UHv7M4p5ymk3Xnu9irQDwprjNp/tvYKOv0kFF9Ptlkc0stQvCpsE8iMiAD
+	gSFzr8Izkfc1cOZKtCGZ6FMfGsTaOTWo9bzlO9w0PnlWS/rLlGdzsExxXWpXTndG
+	GnI8ww==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9nb631fc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:33:08 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so9432971eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:33:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796139188; x=1796743988; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=;
+        b=Fv3WAkhZHfKOwo164giXfJtad2MZWCMKRtUrCIoMIcZqMx7Y5vRZAAxOurddGdbeRv
+         IdN1JG1cvNvPIVcQsz6Nr/XG93jZTLVBa565xpHq+SFLugAEAOdRV8uFoLy3gy05hHnE
+         yFOwesMLAEs9RGYsOXFp2SbkJyhRImw/OKp8CBmqJJfLj2YM2dtBAXWsWIxLIDWTko9P
+         oVqjyj6vfgJSGheVMKANeCgYCNWEI4t9g5659kafBYWJb14AQBMDz1sHG3eiqd5Hwrhe
+         mQ62yr02AyGZEUH1aT9AI838+AcmPJrx/uQOOhcaYP7I5MF6QBobeMND79POqfCXjUv1
+         yOoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796139188; x=1796743988;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=;
+        b=2OhSwVH4gHHOHDNUPWY4Dj7jZSudqqzQb8otfg4gJPjBmCR5ZY+FlICq1CSCbBgXwN
+         nXeZxwarz2QDez01eeOaCE7+LcvQGpd6aAukYSzeHBEYC5WKM+3sZ4yLI6gnlhksTFU+
+         noR3NBHmNmFLwQZe97QI0oAIifBr8NPUnOsGXlUsZFKMshdzd1xtAfcXemxgs4xxqwNV
+         PRbnnyALdFkeDQ1wU8wMwKBO6a5Ym/SQN4yR/IhBwfWojos4t1yFNGuKBJ/oIu5PakFB
+         YjuKH7Lo1tRonA4EfyRQg56HAJo4C6SGgMFMl0N3AvYzrFk5FD4DFOxDzRzU06XbBT3L
+         4CfQ==
+X-Forwarded-Encrypted: i=1; AL+hErF87EOuI8fcuB5B3JuthtBvcibQyLVqh9VhxyuKjvKIWlOoTUFjw7n9gxeLdo8yOiovwV5QjgZMtjR9OsY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/12qkbxgG1TEQTZ5hWXgmJZK61LvkGd6RnyuDHnGqh/nzaFjf2
+	+Rb1X1tITlqM2Q8NkuFKM7tiGSujx7RMZV4WbhP74ACtIV31tTKIvYQHsWr5hfgXZLwD1fxMRvG
+	7gpKKYFNsLe4fD4oq9RRXXgzYA62dJIBzTqk/kYmpOaAk+ZyXFpmUDlosHFcFu1vu2Fg=
+X-Gm-Gg: AZFdTZdPENAAT5av1XZ48Fdd5v/oBSMJJ6wZ7tD14RufwJQn4S4gS/d3MEpSHeQ5p+x
+	wrIiCS7SjnYiy6qKjQLHM+Vo3BmJ9uLE7D/UJEF1c3wkQHv1ZGN7xemvSIzbvXIi2WA6L2xGSED
+	BQ+IyCVcHpIDpoos3gE8A9e9rLn25UYDr/cfrLwFlQr96SSJfXguWTMXylsC/bSCzgLe5ZfKNhY
+	V0SNG06A5bVebyYX7qafE4mvKyOUnJxRetTdbhVGhrN+ryuMCTLVg7QjpWaRoIWmVeQAUEzaLtk
+	MAdi1syFhRnUbp5Yl2jrNYzsNM3aaBPvx6bQ9YRW6oX3Uu8khpkIAMAs0+uQSmVeruWmoQLxqbc
+	G28LqKahPJexJBQsC89fmHfgoeanLKZRr2DMgfqvZyoISNIBB7UGb5u/k1MIruMvRlbqzGhGnGr
+	anJom9
+X-Received: by 2002:a05:7300:d08a:b0:386:240c:19dd with SMTP id 5a478bee46e88-386241b6dc4mr33029298eec.9.1796139187405;
+        Tue, 01 Dec 2026 07:33:07 -0800 (PST)
+X-Received: by 2002:a05:7300:d08a:b0:386:240c:19dd with SMTP id 5a478bee46e88-386241b6dc4mr33029256eec.9.1796139186728;
+        Tue, 01 Dec 2026 07:33:06 -0800 (PST)
+Received: from hu-bibekkum-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm188496439eec.3.2026.12.01.07.32.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:33:03 -0800 (PST)
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 21:01:40 +0530
+Subject: [PATCH v5 10/21] arm64: dts: qcom: sc8180x: Add GEM_NOC
+ interconnect for adreno SMMU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,165 +118,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-bpf-preempt-v2-r2-v5-4-a6bb30daae35@sentinelone.com>
-References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
-In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
-To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Mike Bazov <mikeba@sentinelone.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=3685;
- i=mikeba@sentinelone.com; s=20261022; h=from:subject:message-id;
- bh=sMlGGh+4PNtOew5gXfucz1Pq/zCn3LIfp4US0L1bcf8=;
- b=falh3zfY32l6jzyafdDr/xq8jdPGf7CQh0F2dSLsqUnvY6uZWXMTKXVLj2SDC5l0ONZhVT9q4
- 6LxHo2MugvRBMKMzBcrp0CMvx0Vpkh8xXsL/sZCHY0H7Pez5Bf+lo6s
-X-Developer-Key: i=mikeba@sentinelone.com; a=ed25519;
- pk=DBXcQ0qoCkgacRsRwT1JU7oOWpWSYuTyLiXMfNLcP+A=
-X-Endpoint-Received: by B4 Relay for mikeba@sentinelone.com/20261022 with
- auth_id=1284
-X-Original-From: Mike Bazov <mikeba@sentinelone.com>
-Reply-To: mikeba@sentinelone.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-smmu_interconnect_addition-v5-10-4d22c4b85e30@oss.qualcomm.com>
+References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
+In-Reply-To: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139108; l=1173;
+ i=bibek.patro@oss.qualcomm.com; s=20260617; h=from:subject:message-id;
+ bh=KCcMjr1u5LE3+jEq63xfrpSFdmElofczmGLFTFvjT8k=;
+ b=vwFbzvNQAKWVRaaI9LG9n+K5iyD4Tj3dgIwt6yjrb+IiHF1zUCsXFsNjk2BdA10lzKKqx3cpJ
+ iC/c0DWzM19BywDCnCPuQNbbjZh33oKmJQiZuNB3CibKE1GejAxD59U
+X-Developer-Key: i=bibek.patro@oss.qualcomm.com; a=ed25519;
+ pk=DkrbE5dhskZJmBAKR5LygWRsAydEOSN+T0/YxNYxDLM=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX6iE157toHy0a
+ R4ZEw9bWTEs9E30mAtoN/NUoCseXx3pjfrtrirIqXvlYt2O8uekfDjzmjAtAvaRCYz3c1pNhv6c
+ tuYMs5oY2zMdYDx8QeokLHnmnOisTxI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX/MZB9cPSJ+W2
+ BuXDavPeDkxEjYL5Ei28odGY8b5p3q7JDvxgof1ZFdgZ/5dLJeD5vS0gfD3aW7H2sslrwkmZ25I
+ dz1bpH0HyQB6EkLam5wXF4UPtRV0bFG9LAcDW1b/33Fsv966rRjpuXoBQgVqmi/j5RdPLSmE2K4
+ gXztXRbqOrloqzOJfQ47aw0DXfYncICj7AHuLJNCT2BrfLXdI8F/wadSl2iofUZVqXHha77O7NX
+ TiQWqXxjfxnq73slQqt7YFu4yER5LYKoKYNsjut97jorRdkYrIicEVUpsh3EfhivTRsgp9dmgy3
+ UjPaxNVGsS8ajy3+McQ2gl5e5NR69BVj3DdJJqFZsKrEul8RAdde1hev2BulJ5vXg8Qb6nRN7g+
+ x+vAuNzeT5ubIrpM5+7wYAbQV3wSuaWwi9zRKQ0gfjetsbaReu5Qevw3Hd2QVynBOwDd3M2lyYN
+ dS4cGCAkBClLyI16TAg==
+X-Authority-Analysis: v=2.4 cv=fc44WEQF c=1 sm=1 tr=0 ts=6b0ee8b4 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=THzGGTBd8XYxRjXI8TEA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: THc_oWSK7LI429cfOSU-HtxKaqJi_2kX
+X-Proofpoint-GUID: THc_oWSK7LI429cfOSU-HtxKaqJi_2kX
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 adultscore=0
+ suspectscore=0 clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010061
 
-From: Mike Bazov <mikeba@sentinelone.com>
+On SC8180x the Adreno SMMU GPU TCU is a separate hardware block with a
+dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
+interconnect bandwidth vote, the GEM_NOC path to DDR can be left
+unvoted during sleep/wakeup transitions, causing intermittent SMMU
+register access failures.
 
-Recursion of every program that used prog->active is checked per task
-now. Remove the counter, the bpf_prog_get_recursion_context() and
-bpf_prog_put_recursion_context() helpers, BPF_NR_CONTEXTS, and the
-per-CPU memory that each program allocated for it.
+Add the required interconnect to ensure reliable register access.
 
-Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
 ---
- include/linux/bpf.h | 37 -------------------------------------
- kernel/bpf/core.c   | 12 ------------
- 2 files changed, 49 deletions(-)
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 2172e732ccc2..648a8b9be47b 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2055,8 +2055,6 @@ struct bpf_prog_aux {
- 	struct bpf_map __rcu *st_ops_assoc;
- };
+diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+index be79608b7161..acd05eac700c 100644
+--- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+@@ -2410,6 +2410,8 @@ adreno_smmu: iommu@2ca0000 {
+ 			clock-names = "ahb", "bus", "iface";
  
--#define BPF_NR_CONTEXTS        4       /* normal, softirq, hardirq, NMI */
--
- struct bpf_prog {
- 	u16			pages;		/* Number of allocated pages */
- 	u32			jited:1,	/* Is our filter JIT'ed? */
-@@ -2086,7 +2084,6 @@ struct bpf_prog {
- 		u8 tag[BPF_TAG_SIZE];
- 	};
- 	struct bpf_prog_stats __percpu *stats;
--	u8 __percpu		*active;	/* u8[BPF_NR_CONTEXTS] for recursion protection */
- 	unsigned int		(*bpf_func)(const void *ctx,
- 					    const struct bpf_insn *insn);
- 	struct bpf_prog_aux	*aux;		/* Auxiliary fields */
-@@ -2379,40 +2376,6 @@ struct bpf_struct_ops_common_value {
- 	enum bpf_struct_ops_state state;
- };
+ 			power-domains = <&gpucc GPU_CX_GDSC>;
++			interconnects = <&gem_noc MASTER_GPU_TCU QCOM_ICC_TAG_ALWAYS
++					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
+ 		};
  
--static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
--{
--#ifdef CONFIG_ARM64
--	u8 rctx = interrupt_context_level();
--	u8 *active = this_cpu_ptr(prog->active);
--	u32 val;
--
--	preempt_disable();
--	active[rctx]++;
--	val = le32_to_cpu(*(__le32 *)active);
--	preempt_enable();
--	if (val != BIT(rctx * 8))
--		return false;
--
--	return true;
--#else
--	return this_cpu_inc_return(*(int __percpu *)(prog->active)) == 1;
--#endif
--}
--
--static inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
--{
--#ifdef CONFIG_ARM64
--	u8 rctx = interrupt_context_level();
--	u8 *active = this_cpu_ptr(prog->active);
--
--	preempt_disable();
--	active[rctx]--;
--	preempt_enable();
--#else
--	this_cpu_dec(*(int __percpu *)(prog->active));
--#endif
--}
--
- static inline bool is_tracing_multi(enum bpf_attach_type type)
- {
- 	return type == BPF_TRACE_FENTRY_MULTI || type == BPF_TRACE_FEXIT_MULTI ||
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index facb0d6d2e8d..32a267656c0e 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -118,14 +118,6 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flag
- 		vfree(fp);
- 		return NULL;
- 	}
--	fp->active = __alloc_percpu_gfp(sizeof(u8[BPF_NR_CONTEXTS]), 4,
--					bpf_memcg_flags(GFP_KERNEL | gfp_extra_flags));
--	if (!fp->active) {
--		vfree(fp);
--		kfree(aux);
--		return NULL;
--	}
--
- 	fp->pages = size / PAGE_SIZE;
- 	fp->aux = aux;
- 	fp->aux->main_prog_aux = aux;
-@@ -161,7 +153,6 @@ struct bpf_prog *bpf_prog_alloc(unsigned int size, gfp_t gfp_extra_flags)
- 
- 	prog->stats = alloc_percpu_gfp(struct bpf_prog_stats, gfp_flags);
- 	if (!prog->stats) {
--		free_percpu(prog->active);
- 		kfree(prog->aux);
- 		vfree(prog);
- 		return NULL;
-@@ -282,7 +273,6 @@ struct bpf_prog *bpf_prog_realloc(struct bpf_prog *fp_old, unsigned int size,
- 		 */
- 		fp_old->aux = NULL;
- 		fp_old->stats = NULL;
--		fp_old->active = NULL;
- 		__bpf_prog_free(fp_old);
- 	}
- 
-@@ -302,7 +292,6 @@ void __bpf_prog_free(struct bpf_prog *fp)
- 		kfree(fp->aux);
- 	}
- 	free_percpu(fp->stats);
--	free_percpu(fp->active);
- 	vfree(fp);
- }
- 
-@@ -1816,7 +1805,6 @@ static void bpf_prog_clone_free(struct bpf_prog *fp)
- 	 */
- 	fp->aux = NULL;
- 	fp->stats = NULL;
--	fp->active = NULL;
- 	__bpf_prog_free(fp);
- }
- 
+ 		tlmm: pinctrl@3100000 {
 
 -- 
-2.43.0
-
+2.34.1
 
