@@ -1,108 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165678;
-	b=SKBkfFeG0v82R+FFRDZbNfWTDbzhduqs5Z8T8KGlSUjyToN2RkVSnXAWU8XawiljiBwu
-	 iHPuTP6aMNReDZRt0NBdRW9sDyEPWubN6iJg/SRCUiS99Oslnwp/OuYSHZZGdJW4H5XDA
-	 ihm8CHvO8FdP47gwfMb16lRsyqdO1dFNn+yjInSLyQ+CivjoCkVDb92ii4Ruk0FcSV8tt
-	 WR7lrlFMWCLSPV0r4CzW8/y810pE//d+xj9VrgNCnsvunw/uwG0jHdNvhqc96IynCH3vF
-	 +hNdJIvmKKgDdREwmgqOQq8qLB9pCCkV2TWZjbRBSx8zUWnZDlwfDWkNPV44I2IjEWA==
+	t=1796165750;
+	b=MpfC81gx0qbAMg29xxqZuTQOfVLQ4rSDUDnGYnc8U5OfSEtrPkjf9QtkD63vTwt+QJLT
+	 GVkjzAq8Dv0yyyCbDeTNdnV3+qUeMM1jniDwUso9gf8vPBijqdHXQlPTtPAdift+CqqPl
+	 WEifOJK3j4+Ux0Vg193FQxaSFzllgYu9+D/bbXzkS6n/Bz8CeIaEDKGbPb7Q8lQhofMH0
+	 l2iuzn0/ZUdMIUqev5URG+DqxPL3iPlZG9utE58xaVKl+q8ZREgHDFib0bnSN31E+uYPH
+	 UIQ3qt5w3X2+MF2uYCxlhHimt+BhDTTDu0HZuiMzMUEMDC/IlvcW6VrtPg+BiY5DbFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165678;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=g1ZUHihGrhKv2ZCApjfj+b1dLXUOj0GtQ3bjRi5AKCU=;
-	b=qUOohrTvH7yNCdzZAsxrz0Yt0aDWvxHlKrqEnYjBg54BXrO9cak9NqtGYkXqyBxKVAdv
-	 kD9OE0/bK7qpli94pkmuABhwbdNOtIw0vYPG4SKR7rnDB/N+ulRa9XC8Zb5OKnwn8B0MR
-	 6sQLypu3KLgFDFu3OmsrM6BSk2c4EpL672Tv2zjxsM2WYCbSB3Fkw1WSNxDZn9eIqoju0
-	 GYySqc5WhJHCenJ1sV7lPJ3Ms9yTzNSCYkvyg8VGERviCfkWbPqSSWVUFOW33k3DXV46J
-	 qsCrwFcMOzVlH9UnfkxlFdzfow5sjATrZjiglNzGHbkJBVzgXW2/mpzPYRPqwzbZRKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165750;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=eLFUIkZOoAOX8spgIthwo2dwpthagvnIuvIaKLE5ZcY=;
+	b=yKvTHyRinhx1r7yZh1PF4esYaxtdHu45FbGU/r8Zr/IJsEZT7LMnlflVOoB9QzqKzCN+
+	 m8FH0H9y//D5aQgFCj8u8unWSShVtRHenqjkpGRM7/UvOBbWFa72aDRNbvyUCIuxzRvh/
+	 pvcVxrxe9pnhNH+GwaB1QM8CUrDGXQ2HLi9iptgTHamCYvWTfJnfG+hrTiS3RSxx1jvuW
+	 K6wblYuGM8zPMAxg+VqmSyMnUX6ePk7eVVjQmrikMcH3GLgao1bUYFikCQ+xg2Q5XcKHY
+	 hxAVagFUbhR0x2AUv1c8J3yH8bvIgShMtpm3eVP381SaFUlfqPWVwtmIVnunz7W8/4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJ3QH4QK;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=F9pkYPgM;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 38207606A323
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38207606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28EF606A31A;
+	Tue,  1 Dec 2026 22:55:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F28EF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJ3QH4QK
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6717994c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:54:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796165677; x=1796770477; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g1ZUHihGrhKv2ZCApjfj+b1dLXUOj0GtQ3bjRi5AKCU=;
-        b=gJ3QH4QKELB0+DsXDzZaJ6C3O+RFp8qsubH5kcjxduWdQYTQccVC6Va0Xza7ltwBOf
-         jzlogx2Xn9pDijK2e9ch2Uiod3OX685R6L4CD5rLYJG7vNv+Eap3eL9MoWfXkDGeSvEg
-         Q7xa8d5g2dXvfTSp94Vm33Hn+VFR5QAovxJDfIASVVkF1s4W97696xWGKj0D7/ftSGUS
-         bPbHsYch3SVuOkfprXFBmBUiA7U08ATcz6rmVbMqOI49qZUnpeS/zOti1ggdWs7kwSfj
-         5OJGf1vLx29NtCa8TSdMlKc6mQ0T2Teu8zmSYjLZRn+BQswshFWy74x5iEraU4zUbH8E
-         q3qQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796165677; x=1796770477;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=g1ZUHihGrhKv2ZCApjfj+b1dLXUOj0GtQ3bjRi5AKCU=;
-        b=H4/53rc5P1QhNVuirBxT4mdNcHuubLgjThj/x5PjKC2GiydSuE8+b6LMVLhDATRj1f
-         3PqFgt6cZEhJGji3qIyeg7AzRBNei9nq2uOYtOxRe3o887MlxyiEmaHx2LieNFv0p78m
-         gE+dt4oEv9gyawB5A42/3Ug0SoJ01bfNHtSemdr+gc9PUTVyrUF+3O0IwIQe1Q6gZqEv
-         YAneJosVqcMTXnWeeot0YClp+o/Y4Hpq3XXOLjd0bsIzEvk9POFy2NnD1xDGDJ5vFcN7
-         ZKhB6Gb33IX9gWFFVWBGSz+t7tnqr4mT6/Bx0SQW25BAp54nohJnOZ+Ftr68qbD1Z7R7
-         kFCg==
-X-Forwarded-Encrypted: i=1; AL+hErGjJoE2FcTr4wt9xeYBWUUphzZYdkMmuBWp7Rfr5RgQR4/7+pGTmroDez49dX8OhPZjswxfbIWqaysIhVg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KxzTouA9wP0FC4BYpgDWExDVXCD5JgXrDPvVj5zZ2wRwNNINQ
-	j5D8P/rgvBXKgCQTl06y4bMEKhgz39TKUAHoFQ79kNnd1LXhHpcbMgXw
-X-Gm-Gg: AZFdTZcBiEGSCjn3Hb+Ea+jxCSoiCzPB4i1N/4cJi/zXubpy1rIWo4T0xOAmkA3zwHO
-	8bRoTrJvwOja+s89hbsEZ1mZLtBhztH/V1KzX6IU9iN4c55N5K/25e6DvVdhmTjfDDtnn7iqRr+
-	h3f4i17/KyXZnMUDVi0YwE6/4soBWWdP2HB5ABcWTJd/5W91LG+Ll1t0IIs2VXAAfGx9pQRjNmE
-	QSxfNUPPtZcq0OZqco6gZ1epiHj0n991lavc7pBye57um/pGY5fmISzUeNxlzHrXZnMGsmegc/M
-	wNmDpC1LrWtlzFv57ktPGTtLdTdE/DHSRhkSN8MBpxhWmQqbIEaIFzE73hGpEkEfDF9B2cXJQX6
-	ITCPM5sZSqQEdX6Xwm2AqB00BlVJiSFye3Dse76KBYl3eX39YLxuEU5UuEA+Fz4x2GecyetK8ry
-	gMCxD1Ltg3fpVNLwvpu8aU1zyyopoGmWPcL356iOR9q917Tl2Jix751yczb5Ze6Omw1hSRmpcme
-	yjKj5p1T2VNN2bfnuAKpwurEVObv9luU6XO+xuGfIKvVL+SsDoW9SvAHRjlxtivGZbzOCoAoYqg
-	XxNZYZgy4tyK5a2taodUoMaAuuzn4KJdo1lowdglftMegEvmdYp+0plM84NMSudAqh7y
-X-Received: by 2002:a05:701b:4502:10b0:1b5:3616:5968 with SMTP id a92af1059eb24-1b556898b59mr37877893c88.14.1796165677256;
-        Tue, 01 Dec 2026 14:54:37 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2b2:524a:9b40:57c6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm90659595c88.10.2026.12.01.14.54.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:54:36 -0800 (PST)
-Date: Tue, 01 Dec 2026 14:54:35 -0800
-Message-ID: <4649eef33d3524e43cf5ad871653f593@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Michał Kopeć <michal@nozomi.space>
-Cc: linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	jikos@kernel.org,
-	bentiss@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	allencl_lin@hotmail.com,
-	tylor_yang@himax.corp-partner.google.com,
-	felix@kaechele.ca,
-	dianders@chromium.org
-Subject: Re: [PATCH v6 1/3] dt-bindings: input: Add Himax HX83102J touchscreen
-In-Reply-To: <20261011181633.1778969-2-michal@nozomi.space>
-References: <20261011181633.1778969-1-michal@nozomi.space> <20261011181633.1778969-2-michal@nozomi.space>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=F9pkYPgM
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1J0kNn1710351;
+	Tue, 1 Dec 2026 14:55:31 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=eLFUIkZOoAOX8spgIthwo2dwpthagvnIuvIaK
+	LE5ZcY=; b=F9pkYPgMVTIVuALqC1ly4gtgUJ9wXRDkdZfO8g3esZXOaTkDnkEpn
+	sRE4iajUqMXtPqb8WPDgayKkmRq+omwM2OMf9gxTvIhkfGS7N2R78d7DgU0M2Ik6
+	FRTeXs4x1pbMFEl5fTnaujdPoilZvqNm4kOeSJ+2YnwS3WllpDAH2RgL0sTFk5Ni
+	JKlJaAgoGxY7GjZ1iFEXvwXUc3UUZw7p4Dv81aL6fYKbgt639pAGTywkefrjG4BF
+	1stftxYbnMoiZetxQWph2ointQWc8FpgRNPQTVEiZdMCjVB4AN7g0DpdwT8aF2/5
+	i7LXsYW7vloddFUOinmFH07lVKSOef4gQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9qxfpcaw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 01 Dec 2026 14:55:31 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
+ 2026 22:55:30 +0000
+Date: Tue, 1 Dec 2026 14:55:28 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <edumazet@kernel.org>,
+        <kuba@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>,
+        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
+        <willemb@google.com>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <kylebot@openai.com>, <mhal@rbox.co>
+Subject: Re: [PATCH net v3] vsock: only undo SS_CONNECTING when connect()
+ fails
+Message-ID: <aw9QYO/sBSTyZvoW@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
+ <179616345017.3146.10416611062732420707@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,42 +80,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179616345017.3146.10416611062732420707@kernel.org>
+X-Authority-Analysis: v=2.4 cv=M/HYuCws c=1 sm=1 tr=0 ts=6b0f5063 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22 a=VwQbUJbxAAAA:8
+ a=CMsG76WHQAODDutjcncA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX13byQkEopeXz
+ wPxU8snyjKCX9MuUrz8DvjBC3dkG3mJeXynvqHCsOhAnXia2hJvfTh9kx3ynEQytQx58PuAGdOo
+ 4g5hVXyl5ZtLYgdaw2y4rKrkIiJgDZ0=
+X-Proofpoint-GUID: 2tP0Pww5cPjMMW3t-BdWHVTEu1OopFsv
+X-Proofpoint-ORIG-GUID: 2tP0Pww5cPjMMW3t-BdWHVTEu1OopFsv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX0AV8UXmprTFE
+ ipAKbGEEENzQ+6B/i11MFXMfzr9De52gx5BU04gjybgUtFgejjCi4xOpPH1HauvsEcUH9QgEOq6
+ XQGjSYVjmhjwCoMMxkZphmxu6olOgNic3NDq+da1BNZVNC85IJ1hq2Rz/OLM1zxfjUtdXRq2h0F
+ z24oBnB/kO7Y27iF06QucC2IwpF7cSlB2eDYTYSHjJZ8qkBjec6ecJZukOHL6SSMYCvmG3GPiez
+ ptCjUli/2izE6JWOTrlzCfqeE0ewwuEYdeTH8ktI60qhYPF5Hg+viEJvgt6YjIQESiNrp+czXKp
+ JDHWqOFIg2SdlSe7pSh0TyPon3F5bsq4uiWii8YJqFcHHjsquSTkvngin0V0NAuvGxTNMoxT4ZO
+ 32SS2K7FAH9prQXgkjfY23deMBkPHJJD9vNyhFtD5x8IVjD1tuwL6ISU3/X6W8Xu2CyyY4bTMxY
+ gg0w0A7u7sI0bv5MXJQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
 
-Hi Michał,
+On Tue, Dec 01, 2026 at 10:17:30PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 2
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] vsock_connect_close() cannot tell which connect() attempt set
+>   TCP_SYN_SENT/SS_CONNECTING, so the new comment's claim ("Undo only the…
+> - [Low] The commit message does not describe the worst consequence of the
+>   bug it fixes.
+> - [Low] The patch makes the blocking and non-blocking connect() failure
+>   paths treat SS_DISCONNECTING differently.
+> 
+> --
+> 
+> vsock: only undo SS_CONNECTING when connect() fails
+> 
+> This patch adds vsock_connect_close(), which rolls back sk_state only
+> if it is still TCP_SYN_SENT and sock->state only if it is still
+> SS_CONNECTING. The blocking connect() error paths now use it. A socket
+> that got connected and was then reset by the transport therefore stays
+> SS_CONNECTED, and a late waiter can no longer overwrite TCP_LISTEN.
+> 
+> Link: https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
+> 
+> > vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
+> > can complete the handshake, setting sock->state to SS_CONNECTED, and then
+> > reset the connection, e.g. in vhost_vsock_reset_orphans(),
+> > virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
+> > connect() gets the lock back, it finds sk_err set and moves the socket
+> > back to SS_UNCONNECTED. Userspace can then connect() the socket again,
+> > and a connect() to a CID on another transport makes
+> > vsock_assign_transport() release the transport the socket was connected
+> > on.
+> 
+> [Severity: Low]
+> Could the commit message also describe the same-transport reconnect
+> case? Before this patch it seems to be the worse outcome.
+> 
+> When the transport does not change, vsock_assign_transport() returns
+> early. release() is not called and the socket is not removed from
+> vsock_connected_table:
+> 
+> net/vmw_vsock/af_vsock.c:vsock_assign_transport() {
+>     ...
+> 	if (vsk->transport && vsk->transport == new_transport) {
+> 		ret = 0;
+> 		goto err;
+> 	}
+>     ...
+> }
+> 
+> virtio_vsock_reset_sock() also leaves the socket in the table and does
+> not set SOCK_DONE. The RESPONSE to the new REQUEST then reaches
+> virtio_transport_recv_connecting(), which inserts it again without a
+> check:
+> 
+> 	sk->sk_state = TCP_ESTABLISHED;
+> 	sk->sk_socket->state = SS_CONNECTED;
+> 	vsock_insert_connected(vsk);
+> 
+> __vsock_insert_connected() then runs this on an entry that is already
+> linked, possibly in a different bucket if remote_addr changed:
+> 
+> 	sock_hold(&vsk->sk);
+> 	list_add(&vsk->connected_table, list);
+> 
+> That gives list corruption in vsock_connected_table and an extra socket
+> reference. The new code comment says the socket "is still in
+> vsock_connected_table", but the changelog only mentions the
+> transport-release case.
+> 
+> The code change does block this path, since connect() now returns
+> -EISCONN. Would it help stable and security triage to mention the list
+> corruption and refcount imbalance here?
+> 
+> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> > index 1d7d53542724f..782bcb2eb956c 100644
+> > --- a/net/vmw_vsock/af_vsock.c
+> > +++ b/net/vmw_vsock/af_vsock.c
+> > @@ -1704,6 +1704,21 @@ static void vsock_connect_timeout(struct work_struct *work)
+> >  	sock_put(sk);
+> >  }
+> >  
+> > +/* Undo only the state this connect() attempt set. While we slept, the
+> > + * transport may have connected and then reset the socket (it is still in
+> > + * vsock_connected_table, so it must not go back to SS_UNCONNECTED), or
+> > + * another thread may have turned it into a listener.
+> > + */
+> > +static void vsock_connect_close(struct socket *sock)
+> > +{
+> > +	struct sock *sk = sock->sk;
+> > +
+> > +	if (sk->sk_state == TCP_SYN_SENT)
+> > +		sk->sk_state = TCP_CLOSE;
+> > +	if (sock->state == SS_CONNECTING)
+> > +		sock->state = SS_UNCONNECTED;
+> 
+> [Severity: Low]
+> Is it intended that a socket shut down during a blocking connect() now
+> stays in SS_DISCONNECTING?
+> 
+> vsock_shutdown() moves any socket that is not SS_UNCONNECTED to
+> SS_DISCONNECTING, including one in SS_CONNECTING. It leaves sk_state at
+> TCP_SYN_SENT:
+> 
+> net/vmw_vsock/af_vsock.c:vsock_shutdown() {
+>     ...
+> 	} else {
+> 		sock->state = SS_DISCONNECTING;
+> 		err = 0;
+> 	}
+>     ...
+> }
+> 
+> Suppose a blocking connect() then times out, gets a signal or sees
+> sk_err. vsock_connect_close() sets TCP_CLOSE but leaves SS_DISCONNECTING.
+> Later connect() calls hit case SS_DISCONNECTING and return -EINVAL, and
+> vsock_listen() returns -EINVAL because sock->state != SS_UNCONNECTED.
+> Before this patch the socket went back to SS_UNCONNECTED.
+> 
+> The non-blocking path was not converted. vsock_connect_timeout() still
+> resets the state unconditionally:
+> 
+> 	if (sk->sk_state == TCP_SYN_SENT &&
+> 	    (sk->sk_shutdown != SHUTDOWN_MASK)) {
+> 		sk->sk_state = TCP_CLOSE;
+> 		sk->sk_socket->state = SS_UNCONNECTED;
+> 
+> After shutdown(SHUT_RD) or shutdown(SHUT_WR), that path still moves
+> SS_DISCONNECTING to SS_UNCONNECTED, so the socket can be connected
+> again.
+> 
+> So the same sequence of events now leaves a different end state
+> depending on O_NONBLOCK. Should vsock_connect_timeout() follow the same
+> rule, and should the commit message mention the change?
+> 
+> > +}
+> > +
+> >  static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+> >  			 int addr_len, int flags)
+> >  {
+> > @@ -1862,8 +1877,7 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+> >  			 * sk_state == TCP_SYN_SENT, which hereby we break.
+> >  			 * In such case VIRTIO_VSOCK_OP_RST will follow.
+> >  			 */
+> > -			sk->sk_state = TCP_CLOSE;
+> > -			sock->state = SS_UNCONNECTED;
+> > +			vsock_connect_close(sock);
+> >  
+> >  			/* Try to cancel VIRTIO_VSOCK_OP_REQUEST skb sent out by
+> >  			 * transport->connect().
+> 
+> [Severity: Medium]
+> Can a stale waiter still roll back a newer connect() attempt here? The
+> new comment says "Undo only the state this connect() attempt set". The
+> checks only compare state values, though, and a newer attempt sets
+> exactly the same values.
+> 
+> A second blocking caller enters through the SS_CONNECTING branch
+> (-EALREADY) without setting any state, but it still runs this rollback
+> on timeout or signal:
+> 
+> Thread A                              Thread B
+> connect()
+>   SS_CONNECTING, sleeps
+>                                       connect()
+>                                         -EALREADY path, sleeps
+> first attempt fails (RST)
+>   sock_error() consumes sk_err
+>   vsock_connect_close()
+>     -> SS_UNCONNECTED
+>   returns
+>                                       wakes, sk_err == 0, sleeps again
+> connect() again
+>   sk_state = TCP_SYN_SENT
+>   transport->connect()
+>   sock->state = SS_CONNECTING
+>                                       old timeout expires or signal
+>                                       vsock_connect_close()
+>                                         -> TCP_CLOSE, SS_UNCONNECTED
+>                                       vsock_transport_cancel_pkt()
+>                                         -> purges A's REQUEST
+> 
+> Thread A then waits with TCP_CLOSE and sk_err == 0 until its own
+> timeout, and gets a spurious -ETIMEDOUT. A RESPONSE already in flight
+> gets an RST, because virtio_transport_recv_pkt() falls into its default
+> case. A third connect() can be aborted the same way by thread A's late
+> timeout.
 
-On Sun, Oct 11, 2026 at 08:16:31PM +0200, Michał Kopeć wrote:
-> Add the binding for the touch function of the Himax HX83102J, a touch
-> and display driver integrated (TDDI) controller. The touch function is
-> connected over SPI and shares the analog supplies and the reset of the
-> display function, so it is powered and reset together with the panel
-> and has to follow it.
->
-> Co-developed-by: Allen Lin <allencl_lin@hotmail.com>
-> Signed-off-by: Allen Lin <allencl_lin@hotmail.com>
-> Signed-off-by: Michał Kopeć <michal@nozomi.space>
+This behavior exists before this patch, the only difference being that
+prior to this patch the TCP_CLOSE/SS_UNCONNECTED writes are
+unconditional. With this patch, they still happen because the new
+conditions are met... but its not new.
 
-There was also a patch posted earlier to support HX83102J over I2C with
-Himax's custom non-HID firmware in himax_hx83112b:
+Additionally, the outcome for Thread A's second connect's REQUEST
+getting eaten is just that it times out again. IMHO this is fine.
 
-https://lore.kernel.org/r/20250220130749.2019419-1-mastichi@gmail.com
+I don't think the Low severity issues are worth respinning this either...
+The non-blocking vs blocking issue is the same thing as we discussed
+prior WRT vsock_connect_timeout(), i.e., there is work to be done but
+not in this patch.
 
-That is the same silicon, just running different firmware and using a
-much simpler binding like the other HX831xx parts in trivial-touch.yaml,
-so taking bare "himax,hx83102j" here will cause a conflict in schema
-checks.
-
-Should we use a separate compatible for the SPI HID variant, similar to
-"goodix,gt7986u-spifw" vs "goodix,gt7986u"?
-
-https://lore.kernel.org/r/20241018020815.3098263-2-charles.goodix@gmail.com
-
-Maybe "himax,hx83102j-spifw" or "himax,hx83102j-hid", depending on what
-the DT maintainers prefer.
-
-Thanks.
-
--- 
-Dmitry
+Best,
+Bobby
