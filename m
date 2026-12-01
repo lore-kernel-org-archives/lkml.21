@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113136;
-	b=Y1vl9lp5Wy9xa52ZfGw9wzZaRy55njJCOEjhqxkOxuVtRI+FXUAtwbtpnSE1xVeLAdAw
-	 sn+ZeldaCPnWedKHUA+tU0kwxYa0WIWpHdSg3K13HhfzkQi43bjuWWERp8rKXFWkLI2HP
-	 oPPAyMSUXAJAgm93wjnARegCVe9N2qs4ZhYOt7HNuulJdQXLgVORoT2ASNz2bUCFtWhr8
-	 FNLUQRnwYzGmxRkdfmawrUC54PUudpy7GHNXgwDWdaWBs+1M8MUvheaWOvSBX56dtpU28
-	 XHa8lXVFqpgDh93p3O4JYUwOGW1KJXNjFfrCGRQV3eE/ZsMqdYq5mAwwQpDaWZ/nQ3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113136;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=MuXLuCYGB2QGqIaN/SZqLHz8UL4n8h4wG0eXt8zx1iE=;
-	b=ekl/2z8iKtaEzBZ8NdIhyMLMTx06QsWkhfrFRw8sshYUhpzK4kQs8GYkwBWFOFopjTRB
-	 5ZG9GBcOcojAKtYgEswCNDz5EJiptqOLRvHSCO1AZ6Ji6iGMWv8dBP8MGesbuqrHNnvna
-	 UpaxgBBJfdkMMlAMrCVmDWGWC/OYbkNbqQGRgBr3l1rQOsKoCoaNUlo9qoiZJmXOT5SLK
-	 IqeVuuim6jEzFF1JjcjT75vF3d3RsC7b3MNYQJErOgZJmTr7FzRXisQ5Nw0xm1bimmIaI
-	 gj3M7hrNqpo7w7T1sAHefJDfclN/ZWNLjU7FK/BjMQYBF+5ayhh5ooQi1o43g785keQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aQO2UOg5;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796113167;
+	b=NtRz/9Gqv9ehtkmzZzxVB9z/owh0ZMaUVwu+3fbeE1b8x6b8iAKcT9JXsRf4zidbM5ja
+	 nE/Kc2GXG8r3Rd7bfdPM6luPQ5D5woN4P8GucKvT1z7KuysJvWPqfae/pREVmZPQous5U
+	 A29p0rSMhilU+lF4bjLJSX2ut5SOk8Bpw9GcPdarurlc9S4c7iGfqmu5GnaJvZpQ+I2Vy
+	 YZRQu1pIkRRLYNv8I9EPcDrXTeSM49kVJQ5Q9AoY/7tisxbX32gJoSCeBhA9ZL1LbxmcJ
+	 P6wpZmIwZYA9OOmZo4vjCUxvzF4LN/8A+B+BsmuZbwT5YIyWg09RdOf11mGr104p6GA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113167;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=61RhRrzik4AAjk3J735hXRcOC+DwOfP+qHTFQcHuKZQ=;
+	b=HbpRnmcRwNtGD2Q/Zo7Ovow+N/g1HQYalB2dwkNjzjTGGJXhc3zwnFj5j2KUit7DwLV3
+	 8oBFuDojNLheSBzZHNCpWUDkbBr6DcrsoijOSeE5Cjd5V/ltLpt6jhw9BTvjOkL2JslE7
+	 4nnQuk9DTn379ILuseo/i/kywkBhP4aqUpnSFKoNtAu8jFAqZJSZX44SRDJLyrDZF99IX
+	 Rhce+c631R2W7sYH3v7kU1Xw2ql6018kmh1LD4ivap2UqhUKXVPOuH+3qzJwJzGg4nKOm
+	 hHRyR/rxgX9kQ/RFsCKpbNcor2eg7mN6XfwMk4nF1r9HMibiwZo2kbsK4WP/qyCdMcg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0FlZsoF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C77606A33A;
+	Tue,  1 Dec 2026 08:19:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0FlZsoF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796113166;
+	b=QWXxatRoaSDf01GCzswvYRcn/QB+nfw4uaNb3x6rWTd41NfIxUdghY/giAb59lW8z068
+	 Z7fEc1ts+ROl31Miaj+s7yBTnjIboRPrHQ7A7QmjKqG/FmTFQmT05Aag3J8139ZuRMPyY
+	 ecR8lQPh8rD/5XqOA1o+vZ7R7qf7pE8yKDpwgFFcTmaF2JfocTZNndz86bSNWOG2gQ3a/
+	 xqFzr+h/t79I+ncGBIDtJ/DiKuiLr7axPrfTex0pNK5zszPCrCpOrEsAPJb2XZ6t2mNrF
+	 cXMT6kZ0J9egW21mEFSRdgrJFPz07RYu8embM8dbmH8H3mcRlG6hiqbyYFGFnXB5qNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796113166;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=61RhRrzik4AAjk3J735hXRcOC+DwOfP+qHTFQcHuKZQ=;
+	b=xro9wZx3c6DY99yGdk6+9oQCc+3Bgvtv2H/ajHcOAIz9WmeYOW9KdQdvq+70A6sL7QkA
+	 x0LotT4szXUoF00Yv8kIjgE5Wx+Zs0KkQ+USJiex5ucqE2lbwcTfoxvKF3aP7Zl870M28
+	 PQjI/zf3VrUk86JV2LIaVWeu2bH64Te7J7siykmrwnhE0tWTr4S1VjR5d8ocOdt/Qv+NK
+	 7auWSGbLpJSIEvYsqWZevinOfQr4b/utc4T7tgxrDadoh0F9IvRSc9pnPpHxp53b4xUJG
+	 OMc3rqcLH0tOn1jSacG257CiNfsZRi8UagsWI9g3XS3SxvODDkjOsTdKEdWplcZAxYQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B01B606A332;
-	Tue,  1 Dec 2026 08:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B01B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aQO2UOg5
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B14xVsD920164;
-	Tue, 1 Dec 2026 08:18:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=MuXLuC
-	YGB2QGqIaN/SZqLHz8UL4n8h4wG0eXt8zx1iE=; b=aQO2UOg5QzCl5R6/Ig0fqq
-	mkqSLBU+LtNSYwtiEdZIqSQqOrrpBZrkmIzjB2tmqcUVBsrxbnBNhuecUGm9IVwY
-	Vi/tsKdNDDjBFru0hrMQLOBwp7JACBUvlG6KvrqSNJSHfIuJPGBzUd5Ijo7RGKtb
-	vyVcCZJNkPOcJB/aj1t3HhlleFXwx5BHrwNedL8nxTeG1zsVCglsTicn6apbkTDv
-	L2/wP5sa8f9yex5MDSFyw2uiB7SSLIw0ZE5MJAJKa7urh7RtgA8JDFZ43k03xvXI
-	mCtiGcHLTUKoKb+lbU/TSyt9XmnuJbLNFFnVN8jdpDT3GjEQV0YkSyeO+q5hz6AA
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5uqja-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 08:18:43 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17d9672305769;
-	Tue, 1 Dec 2026 08:18:42 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8a9k0c70-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 08:18:41 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B18Ia7r49217818
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 08:18:36 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0884C2004E;
-	Tue,  1 Dec 2026 08:18:36 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9862920043;
-	Tue,  1 Dec 2026 08:18:32 +0000 (GMT)
-Received: from [9.123.13.84] (unknown [9.123.13.84])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 08:18:32 +0000 (GMT)
-Message-ID: <9de0921d-d01c-4cae-8ec2-7d86a3c3f438@linux.ibm.com>
-Date: Tue, 1 Dec 2026 13:48:31 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id B6C931F000C1;
+	Tue,  1 Dec 2026 08:19:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796113166;
+	bh=61RhRrzik4AAjk3J735hXRcOC+DwOfP+qHTFQcHuKZQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=X0FlZsoFEwr4q7lpN77U5C/y5ZoAJq9R64g3c8gntYnRGCWPbIAoTxl4cdPxcwH79
+	 8bG1VO0lExC68LTWEgHSLjZIUmnjm/tQGcB+F0FtgDFhNa5Yec7P9HaUI5H8HSkZ3D
+	 +GTlcXbRFcQatAYG+oOib3aWdvKuiVImxdtuxJrIRYs05269rgFPQbmldKT/c30t+X
+	 mKUTSTh7AVvnqmsXG13JpenuxeaDazlHlqSq8Yz4RzPSJCAHrvT4z+1DPrVL2Wpn7H
+	 Hpc6HLkzMIL75qJdB2VFnzAHkUbJ8MOgtbDHAAMg5f01HIFGZJIAy3iJvOE0UHRQuo
+	 9cs3WumwaPAGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 159F44EC4E;
+	Tue,  1 Dec 2026 08:19:25 +0000 (UTC)
+From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
+Date: Tue, 01 Dec 2026 08:19:20 +0000
+Subject: [PATCH v3] mmc: core: poll busy at HS clock if CMD6 errors in
+ mmc_select_hs400
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,172 +83,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 5/6] net/smc: order the urgent mark across the
- cursor wrap rollover
-To: hexlabsecurity@proton.me, Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        "D. Wythe" <alibuda@linux.alibaba.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        "David S. Miller" <davem@davemloft.net>,
-        Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
-        Dust Li <dust.li@linux.alibaba.com>
-Cc: Stefan Raspl <raspl@linux.ibm.com>, Simon Horman <horms@kernel.org>,
-        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
-        Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org,
-        linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
-        Ursula Braun <ubraun@linux.ibm.com>,
-        Hidayath Khan <hidayath@linux.ibm.com>,
-        Wenjia Zhang <wenjia@linux.ibm.com>
-References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me>
- <20261128-b4-disp-360e65c5-v2-5-d9c05004d430@proton.me>
-Content-Language: en-US
-From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261128-b4-disp-360e65c5-v2-5-d9c05004d430@proton.me>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-fix-hs400-clock-v3-1-7ea08df40078@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAAeDDmsC/3XNwQ6CMAwG4FchPTuzdUCcJ9/DeBhjsEVhZNNFQ
+ 3h3Cyej8da/+ft1hmSjtwmOxQzRZp98GCnIXQHG6bG3zLeUATnWQiBnnX8yl0rOmbkFc2VK0dw
+ 1vETDga6maKmyiecLZefTPcTX9iCLdfvfyoIJpuoKUciD1tKejIth8I9hH2IPK5fxk5C/BBKhW
+ 9koWTWt6tQXsSzLG7X1dF70AAAA
+X-Change-ID: 20261120-fix-hs400-clock-99400fb042c0
+To: Ulf Hansson <ulfh@kernel.org>, Ziyuan Xu <xzy.xu@rock-chips.com>
+Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ palliprath@google.com, Athira Palliprath <palliprath@chromium.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113164; l=5770;
+ i=palliprath@chromium.org; h=from:subject:message-id;
+ bh=WTAEh+gAwS9sRRXST1Q9RGiu3BxfoUeinki/ZkcNXZ4=;
+ b=dljoAodpeu9Ny7SJS8KMdS0SJ58IY/bAVYpvxkNyx68p1GHjlUBWSz0akBiLvxXmkSrSJrCrH
+ oQidezLxzEODmlV1fK7nWy4YUls3AaBq46eg2VM0UDKw7lJlD4kkT4T
+X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
+ pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
+X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
+ auth_id=1651
+X-Original-From: Athira Palliprath <palliprath@chromium.org>
+Reply-To: palliprath@chromium.org
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: 2SLamcgz04LLIDuXy4d2APo0EZwVCKm0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzMiBTYWx0ZWRfX1l+TRXCAi0oq
- EOGyJrh4MErUOjIZdBsVsiDEStUoEogwocO6Hnzm7DGpOGwp3d2YfNUbk/fwny8pEYyImw+6FbG
- 66andkPnOtrNulYqdBA3UeCqR8pnVkE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzMiBTYWx0ZWRfX47zXCrpZfmJh
- jP9o5Am9Dfdo5b8CF7VfxFnR5wHVatAwHbHHBuaSHtnHnM4ts9LazaVVfGfskwlZPX3mJe3NYr6
- y4sVtjdoLL3vxFj7BBDEY7y7wBDRsi9oCPKef3PYytDQ78whhDv9sNN8aC2Sie5LkSQplxJx6Yf
- +mfk4M/ftWKy0Epgmajs6bFcXTMRcUmyb3a8IYQFY/mGKLyo8GzQ4wperG1Ho7pzinTfY0zZSUM
- /56FK7/8UYxrjAZHQ3Ef4ZBxHRj8Zbm5GD83ar0vA/tt3yiM6h3vHHKqODzXLQcKDT3K8o7lnfJ
- pH/oZZLBa2uBCJkUaqxNOzoNx3oFquNiE2pcqZjzNUwJ0CMCJ+CC7y+LtYTwT5pf/GbOIiVuHU9
- H3mwbonIv7bd5BjWLm1d83qrL8R5lPaoPE5Og3pQMVvKBkxwxnDp6CN/GSUpn1F4AyZWgdSTNut
- sDRvAZJABvkdm1HuBrw==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0e82e3 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=KuwVEPTVRAhAxFHL_OUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: W5qaTZ3qaVdXqoswsJTmqF2scTmO6LIJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010032
 
+From: Athira Palliprath <palliprath@chromium.org>
 
+When switching from HS200 to HS in mmc_select_hs400(), some eMMC cards
+immediately switch to 52 MHz HS timing upon receiving CMD6, causing the
+host at 200 MHz to fail sampling the R1b response (-EILSEQ / -ETIMEDOUT)
+and leaving the host stuck at 200 MHz HS200 while the card is in 52 MHz
+HS mode.
 
-On 28/11/26 7:53 pm, Bryam Vargas via B4 Relay wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
-> 
-> smc_rx_update_consumer() orders the consumer cursor against urg_curs
-> with smc_curs_comp(), which misorders them across the 65535 -> 0
-> rollover of the RMB wrap. Without SO_OOBINLINE, with the reader on wrap
-> 65535 and the urgent byte on wrap 0, the mark reads as already passed:
-> urg_state becomes SMC_URG_READ before the byte is reached and
-> recv(MSG_OOB) fails with -EINVAL. The urgent byte, which bytes_to_rcv
-> leaves out, is then never skipped. The sender waits for its urgent data
-> to be consumed before it sends more, so the connection stalls.
-> smc_rx_recv_urg() compares the same two cursors with smc_curs_diff(). A
-> consumer cursor that is past the mark on the RMB's next wrap reads as
-> far behind it, and urg_rx_skip_pend is set with nothing left to skip.
-> 
-> Use smc_curs_sdiff() in both, which orders the two cursors whatever
-> their wraps. smc_curs_comp() has no other user; remove it.
+To keep JEDEC JESD84-B51 ordering (send CMD6 first, then lower clock to
+<= 52 MHz), pass retries = 0 to __mmc_switch() and, if it fails with
+-EILSEQ or -ETIMEDOUT, switch the host to HS timing and 52 MHz first
+before polling for busy completion at 52 MHz. Other error codes still
+fail immediately. On this fallback path, read back EXT_CSD_HS_TIMING
+via mmc_get_ext_csd() to confirm the card actually entered HS mode
+before proceeding to EXT_CSD_DDR_BUS_WIDTH_8, avoiding an illegal mode
+transition if a transient bus error dropped CMD6 at 200 MHz on a
+compliant card.
 
-SIOCATMARK in smc_ioctl() compares the same two cursors and still uses
-smc_curs_diff():
-	answ = smc_curs_diff(conn->rmb_desc->len, &cons, &urg) == 1;
+Also temporarily set host->retune_crc_disable across the HS200->HS
+__mmc_switch() and fallback mmc_poll_for_busy(). Since
+mmc_select_hs400() runs right after HS200 tuning enables
+host->can_retune, an expected -EILSEQ on CMD6 (or on a retried CMD13
+while polling) would otherwise flag host->need_retune in
+mmc_request_done(), triggering invalid tuning at 52 MHz HS timing on
+resume/reset or leaving re-tuning pending after returning to HS400.
 
-With a 16 KiB RMB, urg = {0, 0} and cons = {1, 16383}, this returns 1
-although the reader is 32767 bytes past the mark. It also ignores
-urg_state, so a connection that never got urgent data (urg_curs is
-zeroed) or has a stale mark can report at-mark. Something like:
+The retries parameter in __mmc_switch() was added in
+commit 5e52a168be37 ("mmc: core: Add a retries parameter to __mmc_switch
+function") specifically so callers where retrying CMD6 is harmful (such
+as eMMC sanitize in commit 5b96247c68d8 ("mmc: core: Let eMMC sanitize
+not retry in case of timeout/failure")) can pass 0 instead of
+MMC_CMD_RETRIES. Passing 0 here trades off automatic retries if a
+transient bus error corrupts the CMD6 request itself at 200 MHz, in
+order to avoid retrying CMD6 at 200 MHz after the card has already
+switched to 52 MHz.
 
--	answ = smc_curs_diff(conn->rmb_desc->len,
--			     &cons, &urg) == 1;
-+	answ = (conn->urg_state == SMC_URG_VALID ||
-+		conn->urg_rx_skip_pend) &&
-+	       smc_curs_sdiff(conn->rmb_desc->len,
-+			      &cons, &urg) == 1;
+Fixes: 649c6059d237 ("mmc: mmc: Fix HS switch failure in mmc_select_hs400()")
+Signed-off-by: Athira Palliprath <palliprath@chromium.org>
+---
+Changes in v3:
+- On the fallback path (when HS200->HS CMD6 returns -EILSEQ or
+  -ETIMEDOUT), read back EXT_CSD_HS_TIMING via mmc_get_ext_csd() after
+  mmc_switch_status() to verify the card actually entered HS mode before
+  proceeding to EXT_CSD_DDR_BUS_WIDTH_8 (prevents an illegal switch if a
+  transient bus error dropped CMD6 at 200 MHz on a compliant card).
+- Link to v2: https://lore.kernel.org/r/20261123-fix-hs400-clock-v2-1-ad3b935bd9f9@chromium.org
 
-Could you fold this into v3?
+Changes in v2:
+- Temporarily set host->retune_crc_disable across the HS200->HS
+  __mmc_switch() and fallback mmc_poll_for_busy() so expected -EILSEQ
+  errors do not set host->need_retune (reported by Sashiko AI review).
+- Link to v1: https://lore.kernel.org/r/20261120-fix-hs400-clock-v1-1-96522138aa3e@chromium.org
+---
+ drivers/mmc/core/mmc.c | 52 +++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 43 insertions(+), 9 deletions(-)
 
-Also, smc_curs_sdiff() comes from 2/6 and the smc_curs_comp() caller
-is removed in 4/6, both with a different Fixes tag, so this patch
-does not build on its own in stable. Please add a dependency note:
+diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
+index a02b04938..49d96425d 100644
+--- a/drivers/mmc/core/mmc.c
++++ b/drivers/mmc/core/mmc.c
+@@ -1181,8 +1181,9 @@ static int mmc_select_hs_ddr(struct mmc_card *card)
+ static int mmc_select_hs400(struct mmc_card *card)
+ {
+ 	struct mmc_host *host = card->host;
++	bool retune_crc_disable;
+ 	unsigned int max_dtr;
+-	int err = 0;
++	int err = 0, switch_err;
+ 	u8 val;
+ 
+ 	/*
+@@ -1192,16 +1193,25 @@ static int mmc_select_hs400(struct mmc_card *card)
+ 	      host->ios.bus_width == MMC_BUS_WIDTH_8))
+ 		return 0;
+ 
+-	/* Switch card to HS mode */
++	/*
++	 * Switch card to HS mode.
++	 * Temporarily suppress CRC-triggered re-tuning because non-compliant
++	 * cards may switch to 52 MHz HS immediately on CMD6, causing an
++	 * expected -EILSEQ at 200 MHz (or on a retried CMD13 while polling)
++	 * that would otherwise set host->need_retune.
++	 */
+ 	val = EXT_CSD_TIMING_HS;
+-	err = __mmc_switch(card, EXT_CSD_CMD_SET_NORMAL,
+-			   EXT_CSD_HS_TIMING, val,
+-			   card->ext_csd.generic_cmd6_time, 0,
+-			   false, true, MMC_CMD_RETRIES);
+-	if (err) {
++	retune_crc_disable = host->retune_crc_disable;
++	host->retune_crc_disable = true;
++	switch_err = __mmc_switch(card, EXT_CSD_CMD_SET_NORMAL,
++				  EXT_CSD_HS_TIMING, val,
++				  card->ext_csd.generic_cmd6_time, 0,
++				  false, true, 0);
++	if (switch_err && switch_err != -EILSEQ && switch_err != -ETIMEDOUT) {
++		host->retune_crc_disable = retune_crc_disable;
+ 		pr_err("%s: switch to high-speed from hs200 failed, err:%d\n",
+-			mmc_hostname(host), err);
+-		return err;
++		       mmc_hostname(host), switch_err);
++		return switch_err;
+ 	}
+ 
+ 	/* Prepare host to downgrade to HS timing */
+@@ -1215,10 +1225,34 @@ static int mmc_select_hs400(struct mmc_card *card)
+ 	max_dtr = card->ext_csd.hs_max_dtr;
+ 	mmc_set_clock(host, max_dtr);
+ 
++	if (switch_err)
++		err = mmc_poll_for_busy(card, card->ext_csd.generic_cmd6_time,
++					true, MMC_BUSY_CMD6);
++	host->retune_crc_disable = retune_crc_disable;
++	if (err) {
++		pr_err("%s: switch to high-speed from hs200 failed, err:%d\n",
++		       mmc_hostname(host), err);
++		return err;
++	}
++
+ 	err = mmc_switch_status(card, true);
+ 	if (err)
+ 		goto out_err;
+ 
++	if (switch_err) {
++		u8 *ext_csd;
++
++		err = mmc_get_ext_csd(card, &ext_csd);
++		if (err)
++			goto out_err;
++
++		if ((ext_csd[EXT_CSD_HS_TIMING] & 0x0f) != EXT_CSD_TIMING_HS)
++			err = switch_err;
++		kfree(ext_csd);
++		if (err)
++			goto out_err;
++	}
++
+ 	if (host->ops->hs400_prepare_ddr)
+ 		host->ops->hs400_prepare_ddr(host);
+ 
 
-Cc: stable@vger.kernel.org # depends on 2/6 and 4/6
+---
+base-commit: d2616724e01132376c78872b8324f38659af9f28
+change-id: 20261120-fix-hs400-clock-99400fb042c0
 
-Thanks,
-Sidraya
-> 
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
-> ---
->  net/smc/smc_cdc.h | 13 -------------
->  net/smc/smc_rx.c  | 11 ++++++-----
->  2 files changed, 6 insertions(+), 18 deletions(-)
-> 
-> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-> index 4b586a20dfc2..eecd0cc5bb79 100644
-> --- a/net/smc/smc_cdc.h
-> +++ b/net/smc/smc_cdc.h
-> @@ -167,19 +167,6 @@ static inline int smc_curs_diff(unsigned int size,
->  	return max_t(int, 0, (new->count - old->count));
->  }
->  
-> -/* calculate cursor difference between old and new - returns negative
-> - * value in case old > new
-> - */
-> -static inline int smc_curs_comp(unsigned int size,
-> -				union smc_host_cursor *old,
-> -				union smc_host_cursor *new)
-> -{
-> -	if (old->wrap > new->wrap ||
-> -	    (old->wrap == new->wrap && old->count > new->count))
-> -		return -smc_curs_diff(size, new, old);
-> -	return smc_curs_diff(size, old, new);
-> -}
-> -
->  /* signed distance from old to new; the wrap difference is taken as s16,
->   * so it holds across the u16 wrap rollover, for cursors less than 32768
->   * rings apart
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 63c178c10bf1..564b976426ca 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -62,14 +62,15 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
->  	struct smc_connection *conn = &smc->conn;
->  	struct sock *sk = &smc->sk;
->  	bool force = false;
-> -	int diff, rc = 0;
-> +	int rc = 0;
-> +	s64 diff;
->  
->  	smc_curs_add(conn->rmb_desc->len, &cons, len);
->  
->  	/* did we process urgent data? */
->  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
-> -		diff = smc_curs_comp(conn->rmb_desc->len, &cons,
-> -				     &conn->urg_curs);
-> +		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				      &conn->urg_curs);
->  		if (sock_flag(sk, SOCK_URGINLINE)) {
->  			if (diff == 0) {
->  				force = true;
-> @@ -330,8 +331,8 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
->  				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
->  			len = 1;
->  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_diff(conn->rmb_desc->len, &cons,
-> -					  &conn->urg_curs) > 1)
-> +			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +					   &conn->urg_curs) > 1)
->  				conn->urg_rx_skip_pend = true;
->  			/* Urgent Byte was already accounted for, but trigger
->  			 * skipping the urgent byte in non-inline case
-> 
+Best regards,
+-- 
+Athira Palliprath <palliprath@chromium.org>
+
 
