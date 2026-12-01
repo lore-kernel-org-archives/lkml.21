@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142401;
-	b=2MlekkWVcQgAvmhjtpwEh/GZd8iI3F2QxdZb2lKKk5hURQpuDjPfGE92Cxqwv8ZBXfPf
-	 B5w2roq/TCix/eJG0+f1sA34eRH7ry0mNbC5TxVBZbgeFyi1tlVhfZMiPCw5AkHIUyF64
-	 0hEgcLUoL3Sj5u5p0PZbTIGFuDxOJqPWmK/QvZ+8ByGqEwv0Bc1zLQj4uJKwWhunTv2yw
-	 Tj5t3C/qVEy/aYW+h0mG9A4IBognEz500KYWLDiivhJH8cLGnxx8IdsSWlrOpPV3rLLZu
-	 joE4G1g6sRRGzTruTeDaTQV/jI1QiIkTeIdqyq+vj/MUCfHtV151bV25tfOCBCfXkKw==
+	t=1796142414;
+	b=UJrgrqo7AbdN+2AuKjo7n+GK1BAMhEzi2hI/vw+XbRK9kC485zM/QhdLyAQBFJvfc8ad
+	 wpcIQXYcTYzFLZbnCAI+7galpcHfdafFks9PqW4yklL84860r5AviV7XkXsWxiIETzIOu
+	 3EX4HCaYMDau1NlEuIEXfkPkUVMX6NAeHNH1KYMsKvYhpWTHuM2HuZoayMa1MrUCVKdox
+	 ea9fcaBACMEILq9+cn2DQVXa5ZMzTmeDgt5KvJPwvfuKNzFBTr5Qj0ivbNofdPvRm9Bnr
+	 WxK0zLJP887JON21KqAxd2RBdNWfqD8GFWpssW97DOSCw6er5VDdpxOdEAJrh4mmlUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142401;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=76q1Leges2te+tmK6iwXPA1jt3YkAxLTBVH+/47O0Bw=;
-	b=rpVnqCCOcOSu/Qb1IueIzVcAITE3OXWIHy0gCpYb0iqcZJ2Q2GruRn4dZ6RZO6umD7Np
-	 YrPdCTOeeU3nd3Xc+tC5R7x2RJ7Ht/Q6D/vm997hQXJmlmxMR303yng8gXY7+0Kzej7Uu
-	 Q/mNRB3EhoGku+lUPKCEqyxaEwTUhj6/fL8q/G6DEEOHb/oRCpQzp8hU1K23gixALLcxH
-	 42cP5G4inhdMaKBs6SXKC7zG1Fx4Yem0IENjCBHzomz6NUFawlAtFR7zugAj0l7oNgn9G
-	 aexX3Ogt2mWnAwaChqlCwHzTX+arNYnDR7fievvkj+kK4DJx0yRmrpNVk4oEOrnPtCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142414;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=wizu3QMBFDGPULlL5fglWg3tqsGyeCiGnyiO999Xu3Y=;
+	b=vsaukgM9QJQKZvW7bCD6IL0K0krIsjlHGvSnrL7VjTyhHUCIdlQEQtD0jrYMNhP50JSP
+	 JeRKsgBdzWilywwhaB2jaHLLDYfXdGENq8gk5zJDYwGrMZsctD7JSVqweFrp3Le7raJ/k
+	 VIeLxyHhLS56C9nEEav0WDSji/ItJqpTMs9SeOFCRQXyLtcDxz8VG5bhSbpg+JzKCv328
+	 fEGXaI6eNJX4jsEketfpz6KLtrj85an3azGmzITYzv20DeCMtFndyRpCVGefilAmnOa3B
+	 esqR1rM63BdAqbEnbmZ1kYPr3ZIdyFxoxQkIeuJOsuK0xHibYa1r6EGpqJ0zaAMHibA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cb2d2ShU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FpgGDBRv;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F59606A33B;
-	Tue,  1 Dec 2026 16:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE57606A68B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AE57606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cb2d2ShU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7467E1F00893;
-	Tue,  1 Dec 2026 16:26:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142401;
-	bh=76q1Leges2te+tmK6iwXPA1jt3YkAxLTBVH+/47O0Bw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cb2d2ShUUZ+hz+r8uWRI1uRwZ7/JCd4ZU7U9OcoIHBIUj/Tcp5uU63IBrdR1wmlPW
-	 m1dYlWUKFfPiqnc9IzuTNldv6b+yfVFq2/xYTqAMV7CiE+lNA+zIw/YZpsKLoelGm+
-	 VwlGOEGTGCQA5//K1a+D38sQJgwGbIH/DQQ5xENPPwT/4Tow4RbAzStaqo43KZLo09
-	 TmJXi1aHSvOIg1pianLI3kF8Vty1hZlFthCORVuYo7VKb3mU0kCf+Ge/+f30bkCOk2
-	 9yzIhzUEexhozki3kNAdZmRvwdeMamaz3yi6NXeWcTercHL6h6MN9iiTS1SO6MUW5o
-	 4NNIoIeGoDJhQ==
-Date: Tue, 1 Dec 2026 11:26:30 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, lei.dong@airoha.com,
-	Linqi.zhang@airoha.com, Rajeev.kumar@airoha.com,
-	upstream@airoha.com, Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH 0/6] clk: en7523: add support for Airoha AN7589
-Message-ID: <aw71NgK5pSoAOWl1@x1g10>
-References: <20261124101220.3888170-1-john@phrozen.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FpgGDBRv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796142413;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wizu3QMBFDGPULlL5fglWg3tqsGyeCiGnyiO999Xu3Y=;
+	b=FpgGDBRv+4DFFYBJEyrws74M/tJBtzivIDJuAiNq45l9MraUNHO10eXtxzUpBvaXRqIa/m
+	CkioT7GmlZJgu461vjWJ2XHRMnIDCXr7oe0wS0qlFPlSVRPfyLD1FCCmXUoxSIEDsJTjp1
+	KYdDEz0s0zNbBWvR/87WU1CUtBs3/Pk=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-34-7bGJilM1M8m_j09HkRDqSw-1; Tue,
+ 1 Dec 2026 16:26:49 +0000
+X-MC-Unique: 7bGJilM1M8m_j09HkRDqSw-1
+X-Mimecast-MFC-AGG-ID: 7bGJilM1M8m_j09HkRDqSw_1796142407
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 31CA8180AE8F;
+	Tue,  1 Dec 2026 16:26:08 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 82C1630002FA;
+	Tue,  1 Dec 2026 16:26:05 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Tue,  1 Dec 2026 17:26:07 +0100 (CET)
+Date: Tue, 1 Dec 2026 17:26:04 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chen Linxuan <me@black-desk.cn>
+Cc: Hungyu Lin <dennylin0707@gmail.com>, akpm@linux-foundation.org,
+	brauner@kernel.org, adobriyan@gmail.com, jannh@google.com,
+	jack@suse.cz, sforshee@kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] proc: also check the opener's capability for
+ oom_score_adj and oom_adj
+Message-ID: <aw71HPqPl1uTB02M@redhat.com>
+References: <20261126045222.20770-1-dennylin0707@gmail.com>
+ <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,39 +84,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124101220.3888170-1-john@phrozen.org>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+In-Reply-To: <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Tue, Nov 24, 2026 at 11:12:14AM +0100, John Crispin wrote:
-> The Airoha AN7589 SCU is the EN7581 one with wider mux fields, new
-> base rate tables, new clocks and a third reset bank. This series adds
-> its clocks and resets to the en7523 driver.
-> 
-> Patch 1 adds the compatible of the AN7589 chip SCU. Patch 2 adds the
-> binding of the clock controller, the clock IDs and the reset header.
-> Patch 3 lets a SoC have fewer clock descriptors than clock IDs, which
-> the AN7589 needs because it has no GSW clock. Patch 4 adds the AN7589
-> clocks and resets.
-> 
-> Patches 5 and 6 are for the MDIO controllers, which live in the SCU
-> register space and are children of the clock controller node. Patch 5
-> allows the child nodes in the binding and patch 6 creates their
-> devices. The AN7583 MDIO controllers use the same path.
-> 
-> The series depends on the series "clk: add support for Airoha AN7583
-> clock" v15 [1]. That series makes #phy-cells required for the AN7583.
-> The AN7589 provides no serdes PHY, so patch 2 moves this requirement
-> into a rule for the AN7583 alone.
-> 
-> [1] https://lore.kernel.org/r/20261121212738.170775-1-ansuelsmth@gmail.com
+Damn ;) let me apologise first, I'am afraid my comments just added
+the unnecessary noise to this thread.
 
-I applied the Airoha AN7583 series and this patch set no longer applies.
-Please post an updated series that applies cleanly.
+But don't worry, I am going to add even more noise, please see below.
 
-I didn't do any kind of review yet of the series. If you use a LLM, then
-you can grab the clk.md file that I posted [1] and use that to do some
-additional checks on your patch set.
+On 12/01, Chen Linxuan wrote:
+>
+> LGTM. A few additional comments below.
 
-[1] https://github.com/masoncl/review-prompts/pull/123
+Same here, please see below.
 
-Brian
+> On Thu, Nov 26, 2026 at 11:50:54AM +0100, Oleg Nesterov wrote:
+> > do we really need to keep the old capable(CAP_SYS_RESOURCE) check?
+> >
+> > If a privileged opener of /proc/<pid>/oom_score_adj passes fd to
+> > to unprivileged writer, we probably don't care?
+>
+> I agree with keeping the writer-side check: a permission check should not be
+> relaxed without a detailed justification.
+
+OK, agreed. In case it wasn't clear let me repeat: I didn't really try to argue,
+I just tried to understand this patch.
+
+Oh. Now let me also repeat that I don't really understand this code, so you
+can safely ignore me.
+
+-------------------------------------------------------------------------------
+That said...
+
+So. To simplify, lets forget about "legacy", ->vfork_done, and CAP_OPT_NOAUDIT.
+And about this patch for the moment. In essence we have
+
+	if (oom_adj < oom_score_adj_min && !CAP_SYS_RESOURCE)	// CHECK 1
+		return -EACCES;
+
+	oom_score_adj = oom_adj;	// unconditional if CHECK 1 passes
+
+	if (CAP_SYS_RESOURCE)					// CHECK 2
+		oom_score_adj_min = oom_adj;
+
+This already looks messy to me, but perhaps this is because I don't really
+understand this logic.
+
+Now lets recall that this patch adds file_ns_capable() into CHECK 1, but not
+into CHECK 2.
+
+Now. Lets suppose a task T has oom_score_adj = oom_score_adj_min = 0. This task
+does "setuid-app-which-writes-500-to-stdout > /proc/<getpid()>/oom_score_adj".
+
+CHECK 1 is skipped. CHECK 2 passes (app is setuid), oom_score_adj_min is raised
+to 500. Now, T can't lower oom_score_adj back to 0.
+
+Compare that with the case when T writes "500" directly: oom_score_adj becomes
+500, but oom_score_adj_min is still 0. And in this case T still can lower its
+oom_score_adj to 0.
+
+
+That is why I tried to suggest to unify / factor out CAP_SYS_RESOURCE checks
+(again, let's ignore the possible noise from audit). I mean, suppose we add
+
+	bool xxx = CAP_SYS_RESOURCE && file_ns_capable(CAP_SYS_RESOURCE);
+
+at the start and change __set_oom_adj() to use it consistently. In this case CHECK 1
+and 2 will agree at least in the scenario above: oom_score_adj_min will be 0.
+
+Oleg.
+
