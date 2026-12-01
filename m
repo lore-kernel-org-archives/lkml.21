@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099042;
-	b=nP95KRquq22HCqS64yB2owlKxmAsldwn76TYcOhQ3w0RdsndJHWVZiFdeI6vAOu0SqO/
-	 nFfJEFtAAzOJ5IiR5qssrlugYhJMBVN97fCnvX8tvidxg9X7PMgGXSLagx30+9Rz/4xf8
-	 MbG6aZIfF9jYOxyXuq5Lh4lVAvRvplbIycvgQBZ1sXKheT/TE0OOfFteGG30QsWwhxmVv
-	 4Nn57R11zAESeAqNCN3LS4HXTtM3KL4A7AecboI4/9dp12wASeKbzUiISV8ma05axkiwf
-	 vl9cNDs75B+wE5JFt0yKMZHcF+8TJNJgHhu9Oknmo0kGJlU7fMO41oFe2KSA0+h+3Ww==
+	t=1796099046;
+	b=Yfz9rqM3Hkd6UEHJ99QiTPDKofQvYwWERs599C0RZvjni4VAsOHWpsw4UzsyTY0HHCl4
+	 0NFKJzdi3yKFeW5eq3l9jIVV0/PzZf9gBkDmV5/we8ESukkmTNBKlb85EUM0fsZS5szB6
+	 5m0UIxYLJKWPwWx6yfTDV+oSyGqkv5jCpolk/w1kNl1Egprcvs1phQ/Pzcx+RTzjX/+/w
+	 1BPFxjDPzpoPsovAK16Dl4RrVJoR0h6ynRyxG4tfcFI/ikJebIfp4wTviQd4LhRqkehjq
+	 xVL6Z6u/OwcjadYF1RVhW2PsJe9El3n9hra416TP09sIse8Lz3V9Ytc/U9JsFSErJlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099042;
-	h=DMARC-Filter:DKIM-Signature:Cc:From:To:In-Reply-To:X-Lms-Return-Path:
-	 Date:Received:Content-Disposition:References:Subject:Message-Id:
-	 Mime-Version:Content-Type:X-Original-From:Content-Transfer-Encoding;
-	bh=d+CFSCbSvMK4NdmzjQ1SZVyGxYLuxMNxCi0tlXLv65M=;
-	b=fpSOgi/SvWR8hYW7WhKf9cVirenrr1uyg4PqTpWBn19ToysWNtBw9+6oJew4bhGkl57Y
-	 62Mjy5AT1+jVUeST1TQzPwZZJWDzIRq0Sj+7ZzOVHLTuQG9EBp+syRbZaxC7Yd8/5KO52
-	 aYYtNoLuQ4C+qTfBOLMDJZ5d2TMPnxb+VEdS0bLSnhHyCBTTHphBI6WcLIGTiqVf348dA
-	 pSQXMn0KsBw6aEBfoPrXgbqs05n+hF3kzhMEoLzPR7jQ2Vkb17Ua8Ec8jv7Z3v0gbNrOn
-	 BRdLjQK9pCss+oXFbGw7UgI9wBTkGqIn4OPTZyrrwHOdvmxAkQ+z34dJtSHTXJNud+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099046;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=5T+8kRpO/uGsVfQ7SqzTlMzFoLzB89EeybcSckVqY/0=;
+	b=ABSGvOmdN2WFjOWqkMXxi7CRewGH4oaPuXCvEMvh+fO74N/hV2GEjRk9SN8xmuXRECbG
+	 GgXSW+y0Rsd4Kh79oGiDbvpx5aEgcowYeF/QXtljLRwVs6lP5kKcjt3YN9E0UBzgM1XyT
+	 XupqNE9FvQAL5wJ2w7T5yjfYXFPxkKocUxmrEhmquoepstdqOo3XNCNRQzu2YVV2STbR4
+	 VCaw5CE+yMs9Z4vbKRRtMpO20gE28Kp+BPqjGyuwCV4xgckfcKbv1RUULn94/hySCPRDL
+	 jwd6wPMS1AlMbsdO4hwUlHINVeI4ssnpBU2pl308DDRQjAb8QKoOxHxn32r9sfrlmnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=RMjqXCDN;
-	arc=none smtp.remote-ip=209.127.231.56
-Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVN2cVyw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E435C606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E435C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6266D606A32C;
+	Tue,  1 Dec 2026 04:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=RMjqXCDN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796099031;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=d+CFSCbSvMK4NdmzjQ1SZVyGxYLuxMNxCi0tlXLv65M=;
- b=RMjqXCDNAOowvNep+Lb+YmReFlkxoWewp/rvgcV+vm9oT4xAM34sCQ6mTFsC17/y4rQI+p
- sKm3vFHFBS3CNHSYlZHZRvJ0zCOuezAihw2kfxqi4dpqhuTrVqA8CsoN67bMCGAaEXehsW
- CRP1gCIsIKoHoQEK+uATzmyoMhE4JYm5h0b9hVc5LFMCe54Z9dxBvhKPAzeqv+TACj+sSd
- 3Q4cwfdr5+R2L2WuqWSWcxMgv6zZT1xahY1nTYHTr0l7G/IUzB8NsprTnMFA6ya51S/SNT
- LMhTJZzp/wvp90vORe2DAgP4vph6ix5gZBxDteK75VGPl1MVtN59J3QHDm1AvQ==
-Cc: "Wentao Liang" <vulab@iscas.ac.cn>, 
-	"Kent Overstreet" <kent.overstreet@linux.dev>, 
-	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
-From: "Coly Li" <colyli@fygo.io>
-To: "David Laight" <david.laight.linux@gmail.com>
-In-Reply-To: <20261130182515.5a196fe3@pumpkin>
-X-Lms-Return-Path: <lba+26b0e4bd7+893849+vger.kernel.org+colyli@fygo.io>
-Date: Tue, 1 Dec 2026 12:23:48 +0800
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 01 Dec 2026 04:23:50 +0000
-Content-Disposition: inline
-References: <20261103094627.1289665-1-vulab@iscas.ac.cn> <aw1tfczkIurBvyEr@studio.local> <20261130182515.5a196fe3@pumpkin>
-Subject: Re: [PATCH 4/4] bcache: Release the cache kobject when cache_alloc() fails
-Message-Id: <aw5FNwRfcGa0PI1u@studio.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVN2cVyw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3761F00924;
+	Tue,  1 Dec 2026 04:23:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796099046;
+	bh=5T+8kRpO/uGsVfQ7SqzTlMzFoLzB89EeybcSckVqY/0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fVN2cVywFLXvb+5tYzEwfKQTJa6v7uF2YJMZcEXcG0wFeNBgEvZb9fFPAmnIII/Xw
+	 i6DlwiS/6QVhKP1GGjoUxXY8j5EBnHlpW8ZG/tTXrDmw4h257/rJXt3odQCe7fQjYQ
+	 dm+dwQJ7ghJ01dogR6E+7dNUmetkS2k3XRkX8BznY4lLHVsLiMnfOY0e0AdOQY0JkM
+	 nkVT6uZJnSg+wep8JpRfj3XrtmJaenVgiQH+n6GtsqgeH2cL9HvGosEjEDmz0YEhnz
+	 sU7DeWOtbrk0Get4gF93ATlVQlmzlREaDm951QOz6FZWo3kv+UGN3jjEO3BEY1SdxC
+	 f2C3R5zGjlSRw==
+From: Song Liu <song@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	peterz@infradead.org,
+	tglx@kernel.org,
+	frederic@kernel.org,
+	paulmck@kernel.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	ojeda@kernel.org,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>
+Subject: [PATCH v3 06/22] u64_stats: Mark the update helpers used by BPF notrace
+Date: Mon, 30 Nov 2026 20:21:45 -0800
+Message-ID: <20261201042201.3199928-7-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,59 +85,132 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Original-From: Coly Li <colyli@fygo.io>
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 06:25:15PM +0800, David Laight wrote:
-> On Mon, 30 Nov 2026 23:08:20 +0800
-> "Coly Li" <colyli@fygo.io> wrote:
-> 
-> > >  	kfree(ca->prio_buckets);
-> > >  	vfree(ca->buckets);  
-> > 
-> > For the above 2 lines, also kfree() and vfree() checks NULL inside,
-> > normally I would suggest to check the following checks,
-> > 	if (ca->prio_buckets)
-> > 		kfree(ca->prio_buckets);
-> > 	if (ca->buckets)
-> > 		vfree(ca->buckets);
-> > Then the extra function jumps to kfree() and vfree() can be avoided.
-> 
-> I'd only do that if the common path has NULL pointers.
+bpf_prog_inc_misses_counter() is notrace because it runs when a BPF
+program was not run due to recursion. If it could call traced code, an
+fentry program attached to that code would recurse forever. It calls
+u64_stats_update_begin_irqsave(), u64_stats_inc() and
+u64_stats_update_end_irqrestore(). The BPF trampoline calls
+u64_stats_add() and u64_stats_inc() from __update_prog_stats() in the
+same way. These are plain inline helpers, so an out-of-line copy is
+untraced only because inline implies notrace.
 
-This is not a common path, it is on failure handling or cache stop
-code path. So it should be executed once for days or months, even for
-frequent failures, it is once for several seconds. The code path is
-definitely cold, and branch prediction contributes little here.
+Mark these helpers, and the __u64_stats_*() helpers they call, notrace
+explicitly. No functional change.
 
-> Otherwise you are optimising for something that doesn't happen and
-> stand a moderate chance of a mispredicted branch (and likely() may not
-> help) - that might actually cost 40 clocks.
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Song Liu <song@kernel.org>
+---
+ include/linux/u64_stats_sync.h | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-Yes, I see the cost of mispredict. But I doubt it may happen here.
-This is a very cold code path, for this specific condition, considering
-kfree() and vfree() will be prefetched while the if-check, so extra cost
-of the extra if-check can be almostly ignorable (0~3 cpu cycles).
+diff --git a/include/linux/u64_stats_sync.h b/include/linux/u64_stats_sync.h
+index f47cf4d78ad7..06e5bffd0287 100644
+--- a/include/linux/u64_stats_sync.h
++++ b/include/linux/u64_stats_sync.h
+@@ -92,7 +92,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
+ 	local64_set(&p->v, val);
+ }
+ 
+-static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
++static inline void notrace u64_stats_add(u64_stats_t *p, unsigned long val)
+ {
+ 	local64_add(val, &p->v);
+ }
+@@ -102,16 +102,16 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
+ 	local64_sub(val, &p->v);
+ }
+ 
+-static inline void u64_stats_inc(u64_stats_t *p)
++static inline void notrace u64_stats_inc(u64_stats_t *p)
+ {
+ 	local64_inc(&p->v);
+ }
+ 
+ static inline void u64_stats_init(struct u64_stats_sync *syncp) { }
+-static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
+-static inline void __u64_stats_update_end(struct u64_stats_sync *syncp) { }
+-static inline unsigned long __u64_stats_irqsave(void) { return 0; }
+-static inline void __u64_stats_irqrestore(unsigned long flags) { }
++static inline void notrace __u64_stats_update_begin(struct u64_stats_sync *syncp) { }
++static inline void notrace __u64_stats_update_end(struct u64_stats_sync *syncp) { }
++static inline unsigned long notrace __u64_stats_irqsave(void) { return 0; }
++static inline void notrace __u64_stats_irqrestore(unsigned long flags) { }
+ static inline unsigned int __u64_stats_fetch_begin(const struct u64_stats_sync *syncp)
+ {
+ 	return 0;
+@@ -145,7 +145,7 @@ static inline void u64_stats_set(u64_stats_t *p, u64 val)
+ 	p->v = val;
+ }
+ 
+-static inline void u64_stats_add(u64_stats_t *p, unsigned long val)
++static inline void notrace u64_stats_add(u64_stats_t *p, unsigned long val)
+ {
+ 	p->v += val;
+ }
+@@ -155,7 +155,7 @@ static inline void u64_stats_sub(u64_stats_t *p, s64 val)
+ 	p->v -= val;
+ }
+ 
+-static inline void u64_stats_inc(u64_stats_t *p)
++static inline void notrace u64_stats_inc(u64_stats_t *p)
+ {
+ 	p->v++;
+ }
+@@ -166,19 +166,19 @@ static inline void u64_stats_inc(u64_stats_t *p)
+ 		seqcount_init(&__s->seq);		\
+ 	} while (0)
+ 
+-static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
++static inline void notrace __u64_stats_update_begin(struct u64_stats_sync *syncp)
+ {
+ 	preempt_disable_nested();
+ 	write_seqcount_begin(&syncp->seq);
+ }
+ 
+-static inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
++static inline void notrace __u64_stats_update_end(struct u64_stats_sync *syncp)
+ {
+ 	write_seqcount_end(&syncp->seq);
+ 	preempt_enable_nested();
+ }
+ 
+-static inline unsigned long __u64_stats_irqsave(void)
++static inline unsigned long notrace __u64_stats_irqsave(void)
+ {
+ 	unsigned long flags;
+ 
+@@ -186,7 +186,7 @@ static inline unsigned long __u64_stats_irqsave(void)
+ 	return flags;
+ }
+ 
+-static inline void __u64_stats_irqrestore(unsigned long flags)
++static inline void notrace __u64_stats_irqrestore(unsigned long flags)
+ {
+ 	local_irq_restore(flags);
+ }
+@@ -213,7 +213,7 @@ static inline void u64_stats_update_end(struct u64_stats_sync *syncp)
+ 	__u64_stats_update_end(syncp);
+ }
+ 
+-static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
++static inline unsigned long notrace u64_stats_update_begin_irqsave(struct u64_stats_sync *syncp)
+ {
+ 	unsigned long flags = __u64_stats_irqsave();
+ 
+@@ -221,8 +221,8 @@ static inline unsigned long u64_stats_update_begin_irqsave(struct u64_stats_sync
+ 	return flags;
+ }
+ 
+-static inline void u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
+-						   unsigned long flags)
++static inline void notrace u64_stats_update_end_irqrestore(struct u64_stats_sync *syncp,
++							   unsigned long flags)
+ {
+ 	__u64_stats_update_end(syncp);
+ 	__u64_stats_irqrestore(flags);
+-- 
+2.53.1-Meta
 
-> With luck (and a following wind) the test inside kfree() will be
-> predicted for 'not NULL' - so you only get the penalty in a (usually)
-> error path that passes NULL (you might get a mispredict on the next
-> non-NULL call, but that is really part of the penalty for the NULL).
-
-In such cold code path, if ca->prio_buckets is NULL, the cost of branch
-mispredict is just short jmp and prefetch kfree().
-	if (ca->prio_buckets)
-		kfree(ca->prio_buckets);
-Without the above if-check, directly call kfree() for a NULL pointer
-ca->prio_buckets, will do a long jump into kfree() then a long jump back
-with a false if-check for the NULL pointer inside kfree(). This is more
-expensive IMHO. I guess x2 or x3 more.
-
-In common cases, your opinion works well. But this is very cold code path,
-the pipeline of speculated execution is quite short for branch prediction.
-False condition in if-check doesn't have so much penalty as hot code path
-does.
-
-Coly Li
