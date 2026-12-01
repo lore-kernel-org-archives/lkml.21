@@ -1,120 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131288;
-	b=pJqsFQt0iaxU0kKYubPAnSDgmMU14NXR89y2clS6dPSEx1YAfG7c0f8jqnQTLyIsgNaK
-	 8HNXRDOrlfIHGXtOxv3OdYJbb9AU7xxqn9yyU8+kS79t6q8rqr+zpFFuG3iwEQ6Sy9Tsl
-	 25soWHCXpTTLOBGxvfdXApToOfkyLeQHs5fLR55tFA2PyMlxvOUw495OK4hMqhfJ2bor0
-	 6nZdWLnonjOBUa7sgNtxHS6sZqITP98PI9nmwP2gMBd9cfmTVmtsVoLt3PPcbmndPMKnh
-	 yD+sdOXp8HifUCLREoJ3MtMwII56PW9TnSfh7pBNoUov6iUmk+pU4ZMlH80Es59NKyg==
+	t=1796131297;
+	b=VjRXY7Ejz/OfuenmQOhzhZuYkv6vq0bCimqK3L9kh54tgtqMjqEZacXDHkETCCqwYnJo
+	 J8J7qyVoJsr96aq9H/BQo5j/5oCqYQtgXSzIJlCpg0i/7+O3ah46q/bIGOT0mLS/7GhS0
+	 K4yLusuLetwsUKxN3YNTjq+uOzhqQGlN099jcFVvT6mX+iQPbvMFG5Zj4U0VjFaPPiQdW
+	 sLqfohVSqqap4c1oh9bVcGPJMmwkQD4ER1vmpKUfWfTSYaey38q0QcobsvgTl0JDwMNDV
+	 NWy+ErLq2Fq4HFG9sS3p3YFnIntKk12ib1d8JclI+X/3u4bFKy4isnzfa89Mb4fYHXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131288;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=1bYgnYoXCEbn/F8kvhnuwJkbE6n3NTQcSjiQgfAbSRM=;
-	b=zaC+mLJlFHzWSVz49idR7SUPxf5oGubUQ6zcjUtVJTa+UwEiGe0Bsti6APeyDu7bCiEL
-	 rYQzM2JaV4uSN9p2Zmb9tEBOGKGlqcbmd+Jmlfs9OPK7XVztwHlF4q1lMUbEKPGL7WH89
-	 cm8SjkOXH77kBdTUsrIjP2uR25DbjUMX+M6M3zAZZfUglKpDVOY8qD1RKoM7sDA1Rmdvg
-	 NWRQVUuY9rzgj3dNfGst7vR/S930BqyEbAACYVg2UMnsKqZlc4EAR1zHEeIPp3To8bpVQ
-	 EAlLWXW9gAylC43O2i00U/CvAg1k7XcBne2Srp5ukvSw0fo8yRdifbfAlL1M/PPbPzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131297;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pEmzToDGhtXntfbBBE6s9bV8saKjWvezCpScmGMaxYA=;
+	b=SSZ/XYyCleOKWCLVOdR3kiaXdqtIxfWzc7TuYMb1SVITlqE6/pyjePdW7GOZs8zuhlVJ
+	 nCU1kc3J8PqivLEoHecd1PDW2cxUS+Gxfc446LX7VF9+FdRVFYTDFoNPqW5dg/ARA0DCd
+	 ogg52CYyqPLfNlbs/vA09cQnhi0l5TF/NaStPLZcBktgoQdvzBFR/4xrH+fp9Wv6K/lYS
+	 uZPwiWcQFbf9AY+V+32EV37Zu8rXocb78M0/tnyvq1JhDCC9ogy2VuLHYCK2Xflza+P6K
+	 GgiY1C6xL0Q5NKHGX2gjfftlpiiCEDWNFHj5Plnkiv975ECNBeE8yYe91mQv70NBYiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JQh9Iz0m;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="YxKr/csq";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ud5OqP+J;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9651606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9651606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAAF606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECAAF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JQh9Iz0m
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so5439103a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:21:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131287; x=1796736087;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1bYgnYoXCEbn/F8kvhnuwJkbE6n3NTQcSjiQgfAbSRM=;
-        b=l0OeMMJObml3h8iVBtVH1M41Zzjr+vLqbFz+7EMHtguF52xKZ6msBklDINDGRmfTuG
-         R275P1uNf4S2sBYHsBMb8KyK6LSt4nQ12AOLSSJzsbS6wc5B3la9nb4ruG3kfXWH7w4S
-         xEwGEyCbJDnlB+jERYENpa0UEie9bOj0483pU7v7wlBqzfJnYRiOC57IFFaAxsHVr3Du
-         62K0oItne7e3rUBRujaDy3rm7666voDkcBGGLVBsWf6F7kBV+ZLb7El2hniQnNQJ+xN2
-         WZlZLu6dex2BxmqNk+ij7GLC3Vs0Btr4WlDbYv9GWlAlhE/cFNN++oKkG+iosX73ie78
-         tLZQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9QEtXU3VEufyuvAIyG1xcXCXuQcy1JS9p7R5ECd7+iqFSAT+fqZd2FmQxBirU/7+JACRYXM2pPBCwPu8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+186HYk7FkDvjEEYQs+IcU+LhFmM5QDwkslKdRsqibTrPV3Gr
-	pKRbqHe2p8ucjiyMXC16D6ZjMPsqTogFBf/M2RXGdETZwYMU6SXKoeRsZFNwvoInnt8ldG6FLDZ
-	0+xOo3ZTHwN3zP77Oq5Gn2D5ZeQQIIg7HeXYDZugDEf7ezpR9fKzaz1XGlzrkSLUu329BKzW2uZ
-	x9ZVEqNVGOqA9q7QtMkAOTlC8Mbr8Fu/oAHjGKgCxU3JaCqeymmNLGcXPeysDMe39ymx0HXfPWS
-	Itm436A2D1iACrs1A==
-X-Gm-Gg: AZFdTZfkMjdWIaTgEt8vFbEwIdKFxOXJs52eNsx1/ZVauiCIL0buMkH+dpUWFeLL8be
-	xfUFj3aGCTo6TTdBaZYCehQ4uhjSFGFMRrTRAdOHZrgQ7thnuAoeDDhIFBElwOVBcn5qIghWTrq
-	1cYwB7SwmokPxz0colTxy78zygXMBNOlH+S1WByxuf8QRz15UQQEEC521K+nm1DqBmEKPREv1vW
-	EgZejXJjcuevblGQM8Rsp8uclYyZt61FiavnADlycjBTGPa8xh7vnwYvfckvTObkMFMcGIfz9U7
-	AFki84hautbQnFAiTHEDBwyHaUWAUwZXb1rSgqYgTNha6oKDKDIBNRk/I0Pbr9/7Sn0tVmaTjra
-	7OEUcgabGp1NezuACAVCRngSrW0DhQVxKcAr+tVJOkrXe2Qkt1dvPbUpUOLN2XwoDPa0uT+YsCU
-	+hLYCbHb7uY5PodbETORHFyCZsUn4SCGT53l+S
-X-Received: by 2002:a17:90b:2c86:b0:3ac:9c37:9430 with SMTP id 98e67ed59e1d1-3b41c9b2bbfmr38004150a91.21.1796131286926;
-        Tue, 01 Dec 2026 05:21:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ff51aa0sm10274106a91.2.2026.12.01.05.21.26
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 05:21:26 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b502255651so174287707b3.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:21:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YxKr/csq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ud5OqP+J
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1a1v006798
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 13:21:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pEmzToDGhtXntfbBBE6s9bV8saKjWvezCpScmGMaxYA=; b=YxKr/csq1ZpmjMRg
+	8DZ18sGCb91+jKzGNftqOGaE/gwhI8sL23ESS23FrXshocBQlQPfzm9vHyZqKwtJ
+	d8TIIOqe+uJaRnQRhb1cR+/5ezMMMbONMMbDXGuxYLUv+OWTJz/fG6xBIbJd443b
+	rcB/JwAZmv3OhiECt6DQncL40yVn7new5EklTO+fmRZZbDA5Y+qhmGo53gY9ZiyC
+	0XkAj9oI7KeFjbRxVILhzRM10P6PaCWSQJYTLhyvN/CfLELOKQbNO/A/YIrcwlV3
+	1A/5PiZW+DNVdESVKXiAegq7sF8stLoJEYbOjkiVKF4KjQRbHyPVJVzkuByHsT4M
+	rKBlHA==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng18yu-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:21:36 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5ecba171914so599405e0c.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796131285; x=1796736085; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796131295; x=1796736095; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pEmzToDGhtXntfbBBE6s9bV8saKjWvezCpScmGMaxYA=;
+        b=Ud5OqP+JqvPvNa93X0gDb4qnW9TvuDiEc4grZGhls9Gxycfci6H1qdPgIpBP7HDQSv
+         BOPHhUnI/nqMtZP2a5Rg+58PkeEk1V0WQgvBcnSWg+T4PNjj9hfy2BAwsA0xiPiJ8yzi
+         AOaujaS+hczO/DQDnepZWVCH6BfREUSxiL+r+ULzWU8Rz6onVUbQqlVreNDBx/q9Rrb2
+         m6B8QlgBQvK8tN4BcFBjogUxdpV/nOwskzC/VYaKgn3I3HH3lclybDXdtMicRgvwmXdX
+         v1mtPqKFAdhWfugeIGDn1C4P6R46Gj1aawihltJ35gFXOVOhzGTZJi0TMj8zTXdnRzsW
+         Dndw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131295; x=1796736095;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1bYgnYoXCEbn/F8kvhnuwJkbE6n3NTQcSjiQgfAbSRM=;
-        b=JQh9Iz0mvP46bzOFwqhmlwNL4nXYXjXYl/aE1JD1PsSrhNHhPDPKDcWH5BCsuNagUH
-         PFj+i8NIoYT+W07K+yQAYvp85wAWWlTXoEj9X8eb+2BEYIvFHSLMqDVOcf9sWFWJ7wR9
-         mErhgLje0NgV6WYgiJpIzMMi2/PGhLqbT1qdM=
-X-Forwarded-Encrypted: i=1; AL+hErGuvvU1I1aWis2VqJdnsGZB9z2arXOYFtqUTj0dTYWVWNz3hWviv3R5HGI49kejhi+wXiNGWsfJ8K2GBDw=@vger.kernel.org
-X-Received: by 2002:a05:690c:e3e1:b0:8b0:cdf4:94a9 with SMTP id 00721157ae682-8b520435e30mr132052017b3.16.1796131285016;
-        Tue, 01 Dec 2026 05:21:25 -0800 (PST)
-X-Received: by 2002:a05:690c:e3e1:b0:8b0:cdf4:94a9 with SMTP id 00721157ae682-8b520435e30mr132051747b3.16.1796131284237;
-        Tue, 01 Dec 2026 05:21:24 -0800 (PST)
-Received: from H5-S1 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm143419527b3.37.2026.12.01.05.21.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:21:23 -0800 (PST)
-From: Vikas Gupta <vikas.gupta@broadcom.com>
-To: davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	andrew+netdev@lunn.ch,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bhargava.marreddy@broadcom.com,
-	rahul-rg.gupta@broadcom.com,
-	vsrama-krishna.nemani@broadcom.com,
-	rajashekar.hudumula@broadcom.com,
-	dharmender.garg@broadcom.com,
-	ajit.khaparde@broadcom.com,
-	Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: [PATCH net-next v12 10/10] bnge: add cpu_rmap support for IRQ affinity
-Date: Tue,  1 Dec 2026 18:50:11 +0530
-Message-ID: <20261201132011.2705569-11-vikas.gupta@broadcom.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261201132011.2705569-1-vikas.gupta@broadcom.com>
-References: <20261201132011.2705569-1-vikas.gupta@broadcom.com>
+        bh=pEmzToDGhtXntfbBBE6s9bV8saKjWvezCpScmGMaxYA=;
+        b=GgQehD3m9mzxnukyHdWNN6YGwHuqfYXNK6g/35fojyL8KVkpqGRLrvhEUljA/g4p19
+         gyjMNTHHvIQIucFKV43PJNEYadDbEiMscvul3V15MgxMjfF/lyn2BNgyDOaPpkDKEyUJ
+         Tai0JUsrRymsp6q2h+Yg7TGv5objxG+8F8Ap7gD6QUjjUpK5NkksSLWzttrrC3KuEigS
+         JJsJhfiNiwVvb5AdYKnB+AY7A9ZH1echAhObg2e9r160TGle9sOM4hoJToML64sc+4Ui
+         aLMl8oV76y7amorAaIfpEPSO63l4pAY6aX7edo1a77cnwZ5iCsPqiLLyQh+yeEhKcOs2
+         O4kg==
+X-Forwarded-Encrypted: i=1; AL+hErGbrJDj7KSUIx/1O2qnJ6CiAICOG61skvx59y6q43iLqTHtEJiSoSTE1QThatx33VmZveTCT0leXBNqTFM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85WFX/QWWJkMg4IRjf2L0Ok5UQCWlLHHgAl4NvJjE9g82ULUUT
+	ejW4bZB+/NKcvIof0ppqvzHW4wRrdzdpJohZToSVonaKBvY7hdgkimfkR7MmdGC3PV7evIYy9/M
+	DlxNO9kSfNkRfukBY9BtpYqGZZgB24FTgmJ2srdN3NYqOXEVwE/dbAUwsK+LSQFfO/cs=
+X-Gm-Gg: AZFdTZe05T+t29i4l8sj8ewGKzKtZHpGKA9ZS9ADLIYKn9Sed0IhLu/DQsj5dlDiD8U
+	zvZ5ce8eVqgbTdbk9yWsOH+DxO/SgJv0X7YaIatnLGAmKTjMOlUwk7/awKklqMy4Pkv77dV80xN
+	m55iUGIm4SyZqoSddYYCS9rcmKf22VMU3GyCkADqTYYGbtFmMebJX+ZXHuK9XfdnoVF6oxFf7MP
+	rUCVXllaX/0i0ujygna6hQOPRPF2iaH1ci/8U7UAZUaHHlrRqpSqeoTpmOf7rUw5R3y5CgdU1OL
+	T+FdXyRwxk5+RZSxqqQwdSb3/KWBo7EdFDULpjWbZibpVGvkcxrpuK5AH1vNZvXWsdudXJGR+pZ
+	8euo+81ghZhDyJCsgaoljbPLDyN1RlVyWj9vKPs2hJopyudrpVvtkm+fK5QWGN3vO6AQD3g==
+X-Received: by 2002:a05:6122:3a19:b0:5ea:c3bc:c584 with SMTP id 71dfb90a1353d-5ee8ade9b2bmr32975015e0c.1.1796131295230;
+        Tue, 01 Dec 2026 05:21:35 -0800 (PST)
+X-Received: by 2002:a05:6122:3a19:b0:5ea:c3bc:c584 with SMTP id 71dfb90a1353d-5ee8ade9b2bmr32974963e0c.1.1796131294772;
+        Tue, 01 Dec 2026 05:21:34 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0776edsm9409918e87.73.2026.12.01.05.21.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 05:21:33 -0800 (PST)
+Message-ID: <d6ce195a-b384-418e-b1ac-df6f5d96ab26@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 14:21:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,435 +115,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v16 3/8] thermal/qcom/lmh: Switch to match data for SoC
+ CPU-to-node mappings
+To: Sreeshankar K <sreeshankar0910@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org
+References: <20261201-sm7250-v16-0-ff2a373e16d3@gmail.com>
+ <20261201-sm7250-v16-3-ff2a373e16d3@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201-sm7250-v16-3-ff2a373e16d3@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: _nUcYjXPzlLASphnXjNSxtfGBMqMDhi4
+X-Proofpoint-GUID: _nUcYjXPzlLASphnXjNSxtfGBMqMDhi4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MyBTYWx0ZWRfX7PjMVBTeSWGc
+ hKrscyYt+tN131c/YFAhrLNd+7cSqDZXOc4Qlt16bls8TnhGIdLNk3fMtOvLhvJ+RYroHtB57VR
+ 6p8NDVmqwfL7V4YatzcwjEZTcWJBlnq7xWaxsroDrT0MJBiyoFyyhDorJY8CK3HncdEOv+7QrMr
+ +ZIZOwPeAB63THbZfcoKkCm2plpCc5tFIzKA2QkxOZrgWVa6968tnHsFw4lITVbCXg3KlQQpTN9
+ muVnB/oAjZ/WbFM3s92IO8YO+ltgefC2afR9nC1dXAXrSTo1Y2IWmEPkcHdHabnbPA4oKHhGfR+
+ wPn37yRm3yDdRxpuGC6tIRUgQAwesUpByjZFVLQC3r8nmMDc6Zrb93vbm4hn3LOpcyLp35sTvVB
+ VM6gWEZQMaJhbxzB1oldJV3U0nHPDB/IGTVUOSUNcRUYYJj4PQq8eSJPaav6FvLV2MAVf5ys/4Q
+ KbVrn5uvLeuE4FaIo+A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MyBTYWx0ZWRfX1+bk9RmqF60k
+ jxCWJzLwfY6HVDhbnhubvpz+IQRi16JSwSdUpejDFukFBMcV+k64F7KNGGELVDHgxqEkyZ+a2ai
+ Mx/iNiw/uGN13Jysm0+CpNOv6rFT58Y=
+X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0ec9e0 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=-0unf_D2tE5ZuV_aO3wA:9 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010053
 
-When CONFIG_RFS_ACCEL is enabled, allocate and populate a cpu_rmap
-for the RX IRQ vectors so that the kernel's aRFS infrastructure can
-correctly map flows to the RX queues serviced by the nearest CPU.
+On 12/1/26 1:37 PM, Sreeshankar K wrote:
+> lmh_probe() hardcodes the mapping of logical CPU IDs to LMh hardware
+> cluster node IDs: CPU 0 maps to LMH_CLUSTER0_NODE_ID, and CPU 4 maps to
+> LMH_CLUSTER1_NODE_ID.
+> 
+> This assumption only holds true for 4+4 big.LITTLE architectures like
+> SDM845 and SM8150. On platforms with asymmetric cluster layouts, such
+> as the 6+2 topology on SM7250 where the big cluster starts at CPU 6,
+> lmh_probe() fails with -EINVAL. Consequently, the second LMh node does
+> not register its interrupt domain, which in turn causes dependent
+> drivers like qcom-cpufreq-hw to fail or indefinitely defer probing via
+> fw_devlink.
+> 
+> Address this by introducing an SoC descriptor structure (struct
+> lmh_soc_data) and an explicit mapping table (struct lmh_soc_map)
+> associated with of_device_id match data. This encapsulates both the
+> algorithm enable flags and the CPU-to-node mappings per compatible
+> string.
+> 
+> Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+> ---
 
-This ensures that NTUPLE rules created by the kernel steer packets
-to the optimal queue based on CPU/IRQ affinity.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Also, This is the patch that turns aRFS on. Before it dev->rx_cpu_rmap
-was never set, so set_rps_cpu() took its early exit and
-bnge_rx_flow_steer() from the previous patch was never called.
-The rmap is allocated at open when NTUPLE is enabled. A failed rmap
-allocation does not fail the open; aRFS stays off.
-
-Do not fill the rmap with irq_cpu_rmap_add(). It installs a notifier
-but does not read the current affinity of the IRQ, so an entry gets a
-CPU only when the affinity changes after the notifier exists. NQ0 is
-requested once at probe, before the rmap exists, and is not requested
-again at open, so its entry would stay empty and aRFS would steer the
-flows of its CPU to a neighbouring ring.
-
-Use a driver affinity notifier instead. It is installed in
-bnge_nq_request_irq() for every NQ that has an RX ring and for NQ0,
-independent of the allocation of the affinity hint mask, and removed in
-bnge_nq_free_irq(). It updates the rmap entry of its ring whenever the
-affinity of the IRQ changes. The entries are indexed by the RX ring
-number, so the rmap does not depend on the order in which the vectors
-are added.
-
-The notifier of NQ0 lives from probe to remove, so it also runs while
-the interface is down, when there is no rmap. It keeps the affinity it
-is given in bn->nq0_aff. At open, bnge_nq0_seed_cpu_rmap() writes that
-affinity into entry 0 of the new rmap. The IRQ core can defer an
-affinity move to the next interrupt. Then the mask that
-irq_get_affinity_mask() returns is still the old one while the notifier
-already reports the new one, so the seed does not read that mask. If no
-affinity was reported yet, the seed reads it. Embed bn->nq0_aff in
-struct bnge_net so saving the affinity needs no separate allocation.
-The affinity of NQ0 is not applied again at open, so a CPU chosen by
-the administrator or irqbalance is kept.
-
-The notifier does not write to the cpumask that is registered as the
-affinity hint, so the hint keeps showing the value chosen by the
-driver. For this the calls to irq_set_affinity_hint() are replaced. The
-one that sets the CPU becomes irq_set_affinity_and_hint(), which is
-what irq_set_affinity_hint() calls, and the one in bnge_nq_free_irq()
-becomes irq_update_affinity_hint(), which only clears the hint.
-
-An error from cpu_rmap_update(), from the allocation of the hint mask
-or from the installation of the notifier is reported with a warning
-and does not turn aRFS off. A ring whose hint mask could not be
-allocated has no affinity set by the driver, so its entry keeps the
-placeholder value until its affinity changes.
-
-bn->rmap_lock orders the update of the rmap by the notifier and by the
-seeding of NQ0 against the creation and teardown of the rmap. It is
-needed because the notifier of NQ0 can run while the interface is down
-and the rmap is being freed.
-
-Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
-Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
----
- .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 201 +++++++++++++++++-
- .../net/ethernet/broadcom/bnge/bnge_netdev.h  |  19 ++
- .../net/ethernet/broadcom/bnge/bnge_resc.h    |   8 +
- 3 files changed, 225 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-index de7320521a3e..54ea9aa5b0d3 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-@@ -6,6 +6,7 @@
- #include <linux/dmapool.h>
- #include <linux/delay.h>
- #include <linux/errno.h>
-+#include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
- #include <linux/pci.h>
-@@ -18,6 +19,7 @@
- #include <net/ip.h>
- #include <linux/skbuff.h>
- #include <net/page_pool/helpers.h>
-+#include <linux/cpu_rmap.h>
- 
- #include "bnge.h"
- #include "bnge_hwrm.h"
-@@ -2539,10 +2541,28 @@ static int bnge_setup_interrupts(struct bnge_net *bn)
- {
- 	struct net_device *dev = bn->netdev;
- 	struct bnge_dev *bd = bn->bd;
-+	int rc;
- 
- 	bnge_setup_msix(bn);
- 
--	return netif_set_real_num_queues(dev, bd->tx_nr_rings, bd->rx_nr_rings);
-+	rc = netif_set_real_num_queues(dev, bd->tx_nr_rings, bd->rx_nr_rings);
-+	if (rc)
-+		return rc;
-+
-+#ifdef CONFIG_RFS_ACCEL
-+	if (bn->priv_flags & BNGE_NET_EN_NTUPLE) {
-+		struct cpu_rmap *rmap = alloc_irq_cpu_rmap(bd->rx_nr_rings);
-+
-+		if (!rmap)
-+			netdev_warn(dev, "Unable to allocate the CPU rmap, aRFS disabled\n");
-+		/* Publish under rmap_lock: the NQ0 notifier reads it. */
-+		mutex_lock(&bn->rmap_lock);
-+		dev->rx_cpu_rmap = rmap;
-+		mutex_unlock(&bn->rmap_lock);
-+	}
-+#endif
-+
-+	return rc;
- }
- 
- static void bnge_hwrm_resource_free(struct bnge_net *bn, bool close_path)
-@@ -2552,14 +2572,155 @@ static void bnge_hwrm_resource_free(struct bnge_net *bn, bool close_path)
- 	bnge_hwrm_stat_ctx_free(bn);
- }
- 
-+#ifdef CONFIG_RFS_ACCEL
-+/* The aRFS cpu_rmap is indexed by RX ring number. The affinity notifier updates
-+ * the rmap entry of a ring whenever the affinity of its IRQ changes, and
-+ * bnge_nq0_seed_cpu_rmap() writes the first entry of ring 0 at open, from the
-+ * affinity of NQ0 that the notifier kept in bn->nq0_aff. The notifier does not
-+ * touch @cpu_mask, which only holds the affinity hint of the IRQ.
-+ * bn->rmap_lock orders both writers against each other and against
-+ * bnge_free_cpu_rmap() tearing the rmap down, which matters because NQ0's
-+ * notifier is persistent (probe to remove) and can fire while the interface is
-+ * down.
-+ */
-+static void bnge_irq_affinity_notify(struct irq_affinity_notify *notify,
-+				     const cpumask_t *mask)
-+{
-+	struct bnge_irq *irq = container_of(notify, struct bnge_irq,
-+					    affinity_notify);
-+	struct bnge_net *bn = irq->bn;
-+	struct cpu_rmap *rmap;
-+	int rc;
-+
-+	mutex_lock(&bn->rmap_lock);
-+	/* Keep the mask of NQ0 even if there is no rmap, so that the seed at
-+	 * the next open does not depend on a move being already applied.
-+	 */
-+	if (!irq->ring_nr) {
-+		cpumask_copy(&bn->nq0_aff, mask);
-+		bn->nq0_aff_valid = true;
-+	}
-+	rmap = bn->netdev->rx_cpu_rmap;
-+	if (rmap && irq->ring_nr < bn->bd->rx_nr_rings) {
-+		rc = cpu_rmap_update(rmap, irq->ring_nr, mask);
-+		if (rc)
-+			netdev_warn(bn->netdev,
-+				    "aRFS rmap update failed: %d\n", rc);
-+	}
-+	mutex_unlock(&bn->rmap_lock);
-+}
-+
-+static void bnge_irq_affinity_release(struct kref *ref)
-+{
-+	/* The bnge_irq and its notifier are owned by irq_tbl, nothing to do. */
-+}
-+
-+static void bnge_register_irq_notifier(struct bnge_net *bn,
-+				       struct bnge_irq *irq)
-+{
-+	struct irq_affinity_notify *notify = &irq->affinity_notify;
-+	int rc;
-+
-+	irq->bn = bn;
-+	notify->irq = irq->vector;
-+	notify->notify = bnge_irq_affinity_notify;
-+	notify->release = bnge_irq_affinity_release;
-+	rc = irq_set_affinity_notifier(irq->vector, notify);
-+	if (rc)
-+		netdev_warn(bn->netdev,
-+			    "Set affinity notifier failed, IRQ = %d: %d\n",
-+			    irq->vector, rc);
-+}
-+
-+static void bnge_release_irq_notifier(struct bnge_irq *irq)
-+{
-+	/* Cancels any pending notify work, so it cannot touch the rmap after
-+	 * this returns.
-+	 */
-+	irq_set_affinity_notifier(irq->vector, NULL);
-+}
-+
-+/* set_rps_cpu() reads rx_cpu_rmap under rcu_read_lock(). Hide the pointer so
-+ * that new readers do not see it, wait for the readers that already loaded it,
-+ * and serialise against the affinity notifier via rmap_lock before the rmap is
-+ * freed. set_rps_cpu() loads the pointer twice with plain loads, so a reader
-+ * that is between the two loads is not covered; that has to be fixed in the
-+ * core.
-+ */
-+static void bnge_free_cpu_rmap(struct bnge_net *bn)
-+{
-+	struct cpu_rmap *rmap;
-+
-+	mutex_lock(&bn->rmap_lock);
-+	rmap = bn->netdev->rx_cpu_rmap;
-+	WRITE_ONCE(bn->netdev->rx_cpu_rmap, NULL);
-+	mutex_unlock(&bn->rmap_lock);
-+
-+	if (!rmap)
-+		return;
-+
-+	synchronize_net();
-+	free_irq_cpu_rmap(rmap);
-+}
-+
-+static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
-+{
-+	const struct cpumask *mask;
-+	unsigned int vector;
-+	u16 map_idx;
-+	int rc;
-+
-+	map_idx = bn->nq0->nq_ring.ring_struct.map_idx;
-+	vector = bn->bd->irq_tbl[map_idx].vector;
-+
-+	mutex_lock(&bn->rmap_lock);
-+	/* Prefer the mask reported by the notifier. The IRQ core may still
-+	 * hold a newer affinity of NQ0 as a pending move that the applied
-+	 * mask does not show yet.
-+	 */
-+	if (bn->nq0_aff_valid)
-+		mask = &bn->nq0_aff;
-+	else
-+		mask = irq_get_affinity_mask(vector);
-+	if (bn->netdev->rx_cpu_rmap && mask) {
-+		rc = cpu_rmap_update(bn->netdev->rx_cpu_rmap, 0, mask);
-+		if (rc)
-+			netdev_warn(bn->netdev,
-+				    "aRFS rmap seed failed: %d\n", rc);
-+	}
-+	mutex_unlock(&bn->rmap_lock);
-+}
-+#else
-+static void bnge_register_irq_notifier(struct bnge_net *bn,
-+				       struct bnge_irq *irq)
-+{
-+}
-+
-+static void bnge_release_irq_notifier(struct bnge_irq *irq)
-+{
-+}
-+
-+static void bnge_free_cpu_rmap(struct bnge_net *bn)
-+{
-+}
-+
-+static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
-+{
-+}
-+#endif
-+
- static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
- {
- 	int map_idx = bnapi->nq_ring.ring_struct.map_idx;
- 	struct bnge_irq *irq = &bn->bd->irq_tbl[map_idx];
- 
- 	if (irq->requested) {
-+		/* Drop the affinity notifier before freeing the IRQ and the
-+		 * rmap.
-+		 */
-+		bnge_release_irq_notifier(irq);
- 		if (irq->have_cpumask) {
--			irq_set_affinity_hint(irq->vector, NULL);
-+			irq_update_affinity_hint(irq->vector, NULL);
- 			free_cpumask_var(irq->cpu_mask);
- 			irq->have_cpumask = 0;
- 		}
-@@ -2583,6 +2744,16 @@ static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
- 		return rc;
- 
- 	irq->requested = 1;
-+	irq->ring_nr = bnapi->index;
-+
-+	/* The affinity notifier keeps the aRFS rmap entry of this ring
-+	 * current. It does not use cpu_mask, so install it independent of
-+	 * the allocation of the hint mask below. NQ0 is requested at probe,
-+	 * when it has no rx_ring yet, and its notifier must exist from then
-+	 * on.
-+	 */
-+	if (bnapi->rx_ring || bnapi == bn->nq0)
-+		bnge_register_irq_notifier(bn, irq);
- 
- 	if (zalloc_cpumask_var(&irq->cpu_mask, GFP_KERNEL)) {
- 		int numa_node = dev_to_node(&bd->pdev->dev);
-@@ -2590,9 +2761,12 @@ static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
- 		irq->have_cpumask = 1;
- 		cpumask_set_cpu(cpumask_local_spread(bnapi->index, numa_node),
- 				irq->cpu_mask);
--		if (irq_set_affinity_hint(irq->vector, irq->cpu_mask))
-+		if (irq_set_affinity_and_hint(irq->vector, irq->cpu_mask))
- 			bnge_warn(bd, "Set affinity failed, IRQ = %d\n",
- 				  irq->vector);
-+	} else {
-+		bnge_warn(bd, "No affinity hint mask, IRQ = %d\n",
-+			  irq->vector);
- 	}
- 	return 0;
- }
-@@ -2602,8 +2776,14 @@ static void bnge_free_irq(struct bnge_net *bn)
- 	struct bnge_dev *bd = bn->bd;
- 	int i;
- 
-+	/* Release the open NQ notifiers (and their IRQs) before the rmap, so no
-+	 * notify work can reference it while it is freed. NQ0's notifier is
-+	 * persistent and is serialised against the free via rmap_lock instead.
-+	 */
- 	bnge_for_each_open_nq(i, bd)
- 		bnge_nq_free_irq(bn, bn->bnapi[i]);
-+
-+	bnge_free_cpu_rmap(bn);
- }
- 
- static int bnge_request_irq(struct bnge_net *bn)
-@@ -2616,6 +2796,14 @@ static int bnge_request_irq(struct bnge_net *bn)
- 		netdev_err(bn->netdev, "bnge_setup_interrupts err: %d\n", rc);
- 		return rc;
- 	}
-+
-+	/* NQ0 is persistent (requested at probe) and is not one of the open NQs
-+	 * below, so it is not re-requested here and its affinity is left
-+	 * untouched. Seed the freshly allocated rmap entry of RX ring 0 from
-+	 * the current affinity of NQ0.
-+	 */
-+	bnge_nq0_seed_cpu_rmap(bn);
-+
- 	bnge_for_each_open_nq(i, bd) {
- 		rc = bnge_nq_request_irq(bn, bn->bnapi[i]);
- 		if (rc)
-@@ -3749,6 +3937,11 @@ int bnge_netdev_alloc(struct bnge_dev *bd, int max_irqs)
- 	bn->netdev = netdev;
- 	bn->bd = bd;
- 
-+	/* Must be ready before bnge_nq0_init() requests NQ0's IRQ, whose
-+	 * affinity notifier takes this lock.
-+	 */
-+	mutex_init(&bn->rmap_lock);
-+
- 	netdev->min_mtu = ETH_ZLEN;
- 	netdev->max_mtu = bd->max_mtu;
- 
-@@ -3885,6 +4078,7 @@ int bnge_netdev_alloc(struct bnge_dev *bd, int max_irqs)
- err_free_workq:
- 	destroy_workqueue(bn->bnge_pf_wq);
- err_netdev:
-+	mutex_destroy(&bn->rmap_lock);
- 	free_netdev(netdev);
- 	bd->netdev = NULL;
- 	return rc;
-@@ -3913,6 +4107,7 @@ void bnge_netdev_free(struct bnge_dev *bd)
- 
- 	bnge_free_port_stats(bn);
- 
-+	mutex_destroy(&bn->rmap_lock);
- 	free_netdev(netdev);
- 	bd->netdev = NULL;
- }
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-index 73879ba7f129..acd9c5045106 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-@@ -5,7 +5,9 @@
- #define _BNGE_NETDEV_H_
- 
- #include <linux/bnge/hsi.h>
-+#include <linux/cpumask.h>
- #include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/mutex.h>
- #include <linux/refcount.h>
- #include <linux/u64_stats_sync.h>
- #include <net/netdev_queues.h>
-@@ -395,6 +397,23 @@ struct bnge_net {
- 	 * lock instead.
- 	 */
- 	spinlock_t		ntp_fltr_lock;
-+
-+	/* Serialises aRFS cpu_rmap updates (IRQ affinity notifier, NQ0 seed)
-+	 * against the creation and teardown of the rmap. Needed because NQ0's
-+	 * notifier is persistent (probe to remove) and can fire while the
-+	 * interface is down and the rmap is being freed.
-+	 */
-+	struct mutex		rmap_lock;
-+
-+	/* The affinity of NQ0 as last reported by its notifier, kept under
-+	 * rmap_lock. NQ0's notifier runs from probe on, when there is no rmap
-+	 * yet. A move that the IRQ core defers is reported by the notifier but
-+	 * is not returned by irq_get_affinity_mask() until the next interrupt,
-+	 * so the seed of RX ring 0 at open reads this copy. @nq0_aff_valid
-+	 * tells that @nq0_aff holds a reported mask.
-+	 */
-+	cpumask_t		nq0_aff;
-+	bool			nq0_aff_valid;
- };
- 
- #define BNGE_DEFAULT_RX_RING_SIZE	511
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-index 99354ebbe911..be9e753babc8 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-@@ -4,6 +4,7 @@
- #ifndef _BNGE_RESC_H_
- #define _BNGE_RESC_H_
- 
-+#include <linux/interrupt.h>
- #include "bnge_netdev.h"
- #include "bnge_rmem.h"
- 
-@@ -61,6 +62,13 @@ struct bnge_irq {
- 	u8		have_cpumask:1;
- 	char		name[IFNAMSIZ + BNGE_IRQ_NAME_EXTRA];
- 	cpumask_var_t	cpu_mask;
-+	/* aRFS IRQ affinity notifier state. @cpu_mask above only holds the
-+	 * affinity hint of the IRQ. @bn and @ring_nr are used by the notifier:
-+	 * @ring_nr is the RX ring (and rmap) index this vector serves.
-+	 */
-+	struct bnge_net	*bn;
-+	int		ring_nr;
-+	struct irq_affinity_notify affinity_notify;
- };
- 
- int bnge_reserve_rings(struct bnge_dev *bd);
--- 
-2.52.0
-
+Konrad
