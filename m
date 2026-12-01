@@ -1,45 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143775;
-	b=WO1fu7U16I+r8tX0dNspZ+gq1mJxfBL1sxJIhawGwbZWALxzBvKGd2pcdUlPjd04l1AS
-	 mZG3a1jUWLSZ7YcI15BFwuAoV5f3xUIDnesPENXGPIpT8mL+sTqsecX7TvVLZq24ROzfI
-	 HpLGVJHeNwVThYce5JbI+nlI9Hae/d39bi6ENPd6RQRsPzBF2eu9Wpz5eCS/jQRqlL0IF
-	 FIffO2bQpY1p6w4lpJK4/Hfhz+DSnBLKTbLoW8NulPCE2nnLxFKhagyLyuINj3ARdRo35
-	 iHjJ4P19a6jj9Q/YEBQEtf4yIDufUfsZNFQVePxdEWOzPbHhstUkk6MZihYHW0qqpWw==
+	t=1796143834;
+	b=q+PIayxTadVsy+sUe0NfmsZVHaABCfeNj5Q4TNEXNjeOdpIBT/d7z2ZaAbD94YAm3Fhm
+	 C7Vu9NzDX/uIedqPk30xVJZHUxbHFhatG0lt7VYAQiGaxYrAsdhN0TTSdfuE+SsROdFHN
+	 TAQGWi6EwnBf4bDIoNyn+2aHpGIn4veOOHehFJXBzEOlwIBD1v6Mp1ktkbVOOFcrzFpg5
+	 PrJV0T05H8rFJzwJfbPNzv9JhnPfKQQp1Ls8kHGKysKL6VplLf68ILfrS2kFGL8hdWHXf
+	 +uqh/Aztr7B83QFHW9E09lIi4FA7+j4PexiB3DIvw+QQADhF+XBP9hhP2ltBeGCl5cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143775;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jdY5zd7JYHjZxgqgN/GhOk4Q2r3jZMyJAb9+8hQ5Xck=;
-	b=aa/JBsF3N3cxdoDH+u95/AilQfVeowkbLJyyEN+1mtzdSNUPpdg6hSFZXTqKf4/Lh6uk
-	 8eC9HkMAJ1Ymes2xdO4t2/dfJpgX5iK1Pk2m7Lfx4iVVsmiMBY8YmAgQA20sLor23j2vS
-	 +WGlGiivifh4fwo/qruePEFfLSBmupen+c8DpZ3D9j80R0YGCVyGABVDjgQHm1jXub8tm
-	 O3SKZqAbJ7UszyrJXlFQ9AhcbfzhnqH4dqpjTOokX86OGiHB6yjdvSlGjUguF+R7P+Dzs
-	 7xQqWvzzgkuvC4iP2FOTHLdBYDFoXidxtZdwetsT9z3BM7OvnQ7h7uLodTS8ZZG93uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143834;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=144EEBcJ6W1Pd3SW8eEp5qJwyySVvEQ0rWxG5MlEe4s=;
+	b=SY2fKiClYjxSbhBE/k+3G63b1fPAqexERqj15UxEJuJ0HGtX3nfkzDHHpXYEvkh7ZW9S
+	 RcM+vJ2KqIpn5K9w4riQ/oxT4uTqAGGBZTADLMSJG44HMN5svC0zjtYLtO6tT7N26MUph
+	 jjMTkWx5tU73rhCYOWTO3n1aGmX902l8cgJcVtzJwVolVwZKDSaXvlYUcf9HGeylBBoJq
+	 lTwyl7olg1eiWML+D8qcXEzpmI3K0HQLjIxb3Wxb62bJIujjmBnxgEUyZibPmFz1SOYsC
+	 NBGba7GZTPnGq5lpi3l9J7SCq+vovZonUSe1qsGzqIH8Ye1OujBuO0DWKJWsQjOTL6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us7Qo5LN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WyD8NaNO;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEEF606A31A;
-	Tue,  1 Dec 2026 16:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB77606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB77606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us7Qo5LN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535031F00899;
-	Tue,  1 Dec 2026 16:49:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796143774;
-	bh=jdY5zd7JYHjZxgqgN/GhOk4Q2r3jZMyJAb9+8hQ5Xck=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Us7Qo5LN3pHBo73uwxvYEKQ8xyGYRSLPrOLO22kEvepZA18sg46WtUgsPzmFDX1we
-	 Nsc2ESxt+q8b25kMWQnQTx+lRTh6issOaaobbIMerToZiXsoBNb1DqOnnfFusXH601
-	 DM325bf8faTUiHnxEWJeTuFqiiqEua3155oAlrUj6hMqZ40yfyTtn+0FCh52Lp27Jz
-	 qq8D1oOvvgdVcu9R+/hmauH3414JY6jVXOLCpLAj8YyUL0jaIxJgoZHExFHmiWyyiA
-	 zK/PmenIJ7XBIWiEmIFw2jb7tS9keSit+xQD1kQBD+wyJn41YoyCzkvAbS6x9pJ+hv
-	 WpdpAMNEdIEyg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WyD8NaNO
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5974234c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:50:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796143832; x=1796748632; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=144EEBcJ6W1Pd3SW8eEp5qJwyySVvEQ0rWxG5MlEe4s=;
+        b=WyD8NaNOmWvPkWeaeqpNYCsk3VM+/QAuWoFBPgn1+ZwSsVpBMdx7g7nYHiF6zCEZ1T
+         3C1Sm70CQrRzOqahtguGszDbFxd5ZY/9ZSNpKHuta0qx/01TjVIhyDMvyksG9XtdYBTH
+         OSXUYaL7go4fEDt0gTJ1IjkZoZtLA7ChTJh0uWDmfiP6kt0LCGqpISp9bHBn+dltimAe
+         nL/GS7pGce36237PUq0WezdU0zfivWrbKw2Y3PhuqYaXO1QJbUZp4J2mKKM4OUUhMpAz
+         rJ4rRMtM8REVfik7TyvOjS2QnJ8kN+eWakDJd2GR4i6seP4WA0Z2wCskjoOXPG1r3ieI
+         8DwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796143832; x=1796748632;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=144EEBcJ6W1Pd3SW8eEp5qJwyySVvEQ0rWxG5MlEe4s=;
+        b=w0FxMicF0wlQRPD2h6brOOcypdkl4GSoe890UjvMjUlH2brJDEUlscQEmcHUaroCgy
+         Rt39oxfC2aCoE9qE1QFX3IOaQstKfUylaGdiUATyI0NBvwjWJpLMcA25gg14hVFNWVr+
+         gYenOh5WInr2aSSNchE3x7Dtbw0YAvcajxpZSyiFip9Mu/tcbav/SC3px/AHsd1842Gl
+         pn+ySkwej+yIqFqFziu6/OCgOWL6S8V4tEcq904vQ7eUaPZOo0alWeU//wp90F12eVJu
+         6Akawmork1kIEKm8hZ99btZCsCOQHLzUo57OhnEheCYXIoQkNe8d5TyKmRS2E9y/BqdV
+         vLTg==
+X-Forwarded-Encrypted: i=1; AL+hErFkUWyYK7ghSlrtgdxixuoE2pCh3S1vUctr9S+Syl/Bqk9KW0964XMxYuzA733xElz1SIurQi2goMsuTTY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92xL8sq0dEWDNFQR8UqlEA65H/EeOIn1hHqot1tfSwa3n/jvHz
+	zFern7YTEqbbwIfRrc8fgWj2itT07ketVtenvZrZUyKavRXhCJjjx7Q=
+X-Gm-Gg: AZFdTZd49AxHhaKkOxE8aTNSAhbDiaC9MKrLW7AKnvDhry6RcGoSXRJyy7n5kyfTaJX
+	fO/kNCMtM66mMrcjXlM2cF6OwgvWDNNBDTzEF4iHKHZUrg60bXRt9OnvvBYve9UJ/v/c2QjMuUR
+	GZb+pywXnLYcldM7bOvvBsZETOmr67lh5efwjUI+DkP76S28uM0v981OC+T9CXd5OKJfL4bQB/H
+	0RTSdwTO5NmO80llHIr1jITQrU0k1ytSPDDlelOAUqRDLfEjbUL89qfceA1zsN/Q9wiU0Q458Mq
+	B+5bclgfrx1Psf/8qHv/0ZB24F3C5/bqAM5c3B90oshh3ex81DcDwvnuBDLiFD9HRUgOEYliI2e
+	3t05B5nPtTfPImYAq+fSZ7f92ikxCgZ6YwQyiCn9nm85PrtnAG97qb0k9GNmjX+WbrhgfFEuC/k
+	zGhKz6opZNsGBPU9Lsrcg4tZs+6JnYpjgc+jAKdiqTq9VNWJhVkTYJHDIHKiKdzAxzWiwVlczXs
+	qxbUtt0z1agyTCojMpAEJl0mYyMM/9cbj6xgqmk0ROqMA5KwsI5h7HHlewwenfMhwOUL7Y5jjIH
+	J/pxexyXWKNP6P5O2IK7C/ubmg09huIj1MKdDkYfEUmUhgjoYabGidJPhNilW/9Qy2uN
+X-Received: by 2002:a05:7022:e981:b0:1b4:caae:3324 with SMTP id a92af1059eb24-1b5568ac1d5mr48166677c88.21.1796143831902;
+        Tue, 01 Dec 2026 08:50:31 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:cdc7:5dd9:6daf:e8c9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm106925419c88.5.2026.12.01.08.50.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 08:50:31 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] memory: emif: Unlink controllers before releasing their data
+Date: Wed,  2 Dec 2026 00:50:25 +0800
+Message-ID: <20261201192850.687859214a59.emif@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,92 +96,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] clk: stm32: add support for a parent table in the
- muxes
-From: Brian Masney <masneyb@kernel.org>
-To: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, linux-clk@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261127-ups_mp13_clk_rng-v1-1-86bef8c05ce9@foss.st.com>
-References: <20261127-ups_mp13_clk_rng-v1-0-86bef8c05ce9@foss.st.com>
- <20261127-ups_mp13_clk_rng-v1-1-86bef8c05ce9@foss.st.com>
-Date: Tue, 01 Dec 2026 11:49:24 -0500
-Message-Id: <179614376442.410917.2485422085660533165.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2052; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=+e4qO/IMO9G4CSrhZzaEZn5Xfyr/wSzMS0v7f9E0Zic=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLL5fk1t6Qt7x+iqpudeffWG9tp/keqzRdLTazqUDQTvd
- +8/PuV3RykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABNpC2b4p2H8LLmuKoX5Xcb1
- 9dwOgpZi9xS+xL5iKrjxag4/w84kBYa/YnmcGw48Uj4hyvDR9ZNHgM636fvPnYyM6jxXWtbUtj2
- OHQA=
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Transfer-Encoding: 8bit
 
-Hi Gabriel,
+emif_probe() adds a controller to device_list before probe can fail.
+Neither a subsequent error nor driver removal deletes the entry. The
+list then points into released device-managed storage. The pointer to
+the first controller, emif1, also outlives that controller on removal.
 
-> Some muxes have values of their selector field that are reserved and
-> must not be selected, so the parent index can't always be taken as the
-> register value.
-> 
-> struct stm32_mux_cfg already has a table member that is not used by the
-> muxes. Use it to translate between the parent index and the value of the
-> selector field, as the generic clk-mux does. When no table is provided,
-> the behavior is unchanged.
-> 
-> A value read from the hardware that is not in the table is reported as an
-> out of range index, so the clock is seen as an orphan by the framework,
-> and setting a parent index not in the table is refused.
-> 
-> Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-> ---
->  drivers/clk/stm32/clk-stm32-core.c | 35 +++++++++++++++++++++++++++++------
->  drivers/clk/stm32/clk-stm32-core.h |  3 ++-
->  2 files changed, 31 insertions(+), 7 deletions(-)
->
-> diff --git a/drivers/clk/stm32/clk-stm32-core.c b/drivers/clk/stm32/clk-stm32-core.c
-> index e921c25a929c..2e42ff17ad3d 100644
-> --- a/drivers/clk/stm32/clk-stm32-core.c
-> +++ b/drivers/clk/stm32/clk-stm32-core.c
-> @@ -9,6 +9,7 @@
->  #include <linux/device.h>
->  #include <linux/err.h>
->  #include <linux/io.h>
-> +#include <linux/limits.h>
->  #include <linux/of.h>
->  #include <linux/of_address.h>
->  #include <linux/slab.h>
-> @@ -105,11 +106,20 @@ static u8 stm32_mux_get_parent(void __iomem *base,
->  	const struct stm32_mux_cfg *mux = &data->muxes[mux_id];
->  	u32 mask = BIT(mux->width) - 1;
->  	u32 val;
-> +	int i;
->  
->  	val = readl(base + mux->offset) >> mux->shift;
->  	val &= mask;
->  
-> -	return val;
-> +	if (!mux->table)
-> +		return val;
-> +
-> +	for (i = 0; i < mux->num_table; i++)
-> +		if (mux->table[i] == val)
-> +			return i;
-> +
-> +	/* u8 return type: report an invalid index (>= num_parents) */
-> +	return U8_MAX;
+Link the controller after its registers are ready and before requesting
+its interrupt. Unlink it if the IRQ request fails and when the driver
+is removed. Use the same spinlock as the interrupt-side list walkers.
 
-You can probably simplify this with clk_mux_val_to_index(). You should
-be able to also drop the num_table field.
+Serialize probe, unlink and register-cache dumps so that another
+controller cannot use emif1 during teardown. When emif1 goes away,
+stop its peers from looking up their cache through it. Create the
+debugfs files only after registration succeeds.
 
-Brian
+Fixes: 7ec944538dde ("memory: emif: add basic infrastructure for EMIF driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Compile-tested on arm64 with GCC 14.2 and W=1 against v7.4-rc5.
+No hardware or runtime test was performed for this revision.
+Related DDR-node cleanup in the same probe function:
+https://lore.kernel.org/r/confirmed-20261105-11-5d830ffabcd8@gmail.com/
 
--- 
-Brian Masney <masneyb@kernel.org>
+ drivers/memory/emif.c | 48 +++++++++++++++++++++++++++++++++----------
+ 1 file changed, 37 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/memory/emif.c b/drivers/memory/emif.c
+index b5d41ebb19f3..a829d7532fe6 100644
+--- a/drivers/memory/emif.c
++++ b/drivers/memory/emif.c
+@@ -23,6 +23,7 @@
+ #include <linux/module.h>
+ #include <linux/list.h>
+ #include <linux/spinlock.h>
++#include <linux/mutex.h>
+ #include <linux/pm.h>
+ 
+ #include "emif.h"
+@@ -68,6 +69,8 @@ struct emif_data {
+ 	struct device_node		*np_ddr;
+ };
+ 
++/* Protect emif1 and the instances that share its register cache. */
++static DEFINE_MUTEX(emif_instance_lock);
+ static struct emif_data *emif1;
+ static DEFINE_SPINLOCK(emif_lock);
+ static LIST_HEAD(device_list);
+@@ -114,6 +117,7 @@ static int emif_regdump_show(struct seq_file *s, void *unused)
+ 	struct emif_regs	**regs_cache;
+ 	int			i;
+ 
++	guard(mutex)(&emif_instance_lock);
+ 	if (emif->duplicate)
+ 		regs_cache = emif1->regs_cache;
+ 	else
+@@ -670,9 +674,26 @@ static void disable_and_clear_all_interrupts(struct emif_data *emif)
+ 	clear_all_interrupts(emif);
+ }
+ 
+-static int setup_interrupts(struct emif_data *emif, u32 irq)
++static void emif_unlink(struct emif_data *emif)
++{
++	struct emif_data *peer;
++
++	lockdep_assert_held(&emif_instance_lock);
++	scoped_guard(spinlock_irqsave, &emif_lock)
++		list_del(&emif->node);
++
++	if (emif1 == emif) {
++		emif1 = NULL;
++		/* A later first instance may have different DDR geometry. */
++		list_for_each_entry(peer, &device_list, node)
++			peer->duplicate = false;
++	}
++}
++
++static int emif_register_instance(struct emif_data *emif, u32 irq)
+ {
+ 	u32		interrupts, type;
++	int ret;
+ 	void __iomem	*base = emif->base;
+ 
+ 	type = emif->plat_data->device_info->type;
+@@ -692,13 +713,17 @@ static int setup_interrupts(struct emif_data *emif, u32 irq)
+ 		writel(interrupts, base + EMIF_LL_OCP_INTERRUPT_ENABLE_SET);
+ 	}
+ 
+-	/* setup IRQ handlers */
+-	return devm_request_threaded_irq(emif->dev, irq,
+-				    emif_interrupt_handler,
+-				    emif_threaded_isr,
+-				    0, dev_name(emif->dev),
+-				    emif);
++	/* The IRQ handlers can walk the list as soon as they are registered. */
++	scoped_guard(spinlock_irqsave, &emif_lock)
++		list_add(&emif->node, &device_list);
+ 
++	ret = devm_request_threaded_irq(emif->dev, irq, emif_interrupt_handler,
++					emif_threaded_isr, 0, dev_name(emif->dev),
++					emif);
++	if (ret)
++		emif_unlink(emif);
++
++	return ret;
+ }
+ 
+ static void emif_onetime_settings(struct emif_data *emif)
+@@ -1086,6 +1111,7 @@ static int emif_probe(struct platform_device *pdev)
+ 	struct emif_data	*emif;
+ 	int			irq, ret;
+ 
++	guard(mutex)(&emif_instance_lock);
+ 	if (pdev->dev.of_node)
+ 		emif = of_get_memory_device_details(pdev->dev.of_node, &pdev->dev);
+ 	else
+@@ -1096,8 +1122,6 @@ static int emif_probe(struct platform_device *pdev)
+ 		goto error;
+ 	}
+ 
+-	list_add(&emif->node, &device_list);
+-
+ 	/* Save pointers to each other in emif and device structures */
+ 	emif->dev = &pdev->dev;
+ 	platform_set_drvdata(pdev, emif);
+@@ -1111,9 +1135,8 @@ static int emif_probe(struct platform_device *pdev)
+ 		goto error;
+ 
+ 	emif_onetime_settings(emif);
+-	emif_debugfs_init(emif);
+ 	disable_and_clear_all_interrupts(emif);
+-	ret = setup_interrupts(emif, irq);
++	ret = emif_register_instance(emif, irq);
+ 	if (ret)
+ 		goto error;
+ 
+@@ -1128,6 +1151,7 @@ static int emif_probe(struct platform_device *pdev)
+ 		 */
+ 	}
+ 
++	emif_debugfs_init(emif);
+ 	dev_info(&pdev->dev, "%s: device configured with addr = %p and IRQ%d\n",
+ 		__func__, emif->base, irq);
+ 
+@@ -1141,6 +1165,8 @@ static void emif_remove(struct platform_device *pdev)
+ 	struct emif_data *emif = platform_get_drvdata(pdev);
+ 
+ 	emif_debugfs_exit(emif);
++	scoped_guard(mutex, &emif_instance_lock)
++		emif_unlink(emif);
+ 	of_node_put(emif->np_ddr);
+ }
+ 
