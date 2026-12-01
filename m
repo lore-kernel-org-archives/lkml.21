@@ -1,67 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109099;
-	b=GrmX5uJAxXgS3L19XKXyv1xT+TcBMv2R8ptt4z2qODwIq/Dec6XRnm2qRrKi8xGOSMxV
-	 NbOezZE/ZG9J0f5x2AlrmZwYjvgVm6wtb3tTOLKYo1cWXDrPozRiaGcw613j31GVKr7OD
-	 aVD0FhAGhM3V3y2yS68TYDeGHVDNqBZWirnpZUC0y9CB1w2cLI6JmjZHt/RXPY7M/7wsY
-	 Qe1vIlJWc6fWzytlPbImHaCRXdL9V2o6WlBSEA4kRfLtMO0mYMBzYIaE2z2PxiSHET9q0
-	 HOLZfPspbJ9JgfOYS8URY2pRpsPJaw22T6LXHOWfdgSIJn7euWSqDIY43Q5WroJLRlg==
+	t=1796109143;
+	b=MVasKvSepD6kbt/dt1Z8zh+wXIeKRBJ3OOWJPU7aA4x2RVCNURQForxBz75o3khED9Lb
+	 ZBMMEAApsIhXJx/pwfPfs2E4NrE5Yf/4cW9UygNfIHUtI7Pb7AwecTYmDbP/4h8mX86vr
+	 NRgpDxIrbJrhcEGYUXCk1j5ZCOHbzztBx0FIxcK8FxWoFSdCDKymPh+8ldiNs1vVBzW9d
+	 tjsFGTezSCZqFjY8/SYkjL0+v1PAfzFn2vOhH03LKeQcK3+Rwp9dTIobtYymN2tLc3o0R
+	 GnTDeVQ6EUMJhw0/qPdzgSmuzMTM9tSIksgnwLYk3W1lhFFdCMj9UC/V1+c7INhQxUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109099;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tQjRaINE6zZTk1raLRAdMeC70skKwZO0SkqtqJF9318=;
-	b=tR7JBkKT7o5Nk8BJ9XwJYxQcBHjleVXo8kzzpbYXQCKuKNYdtG74dpC/sjcGPIUcpKz7
-	 VmNhben7FHwtFcW/kLAav+4MHGB9e9yIgxWKjGZL5oA/pcS74+viVbPrSc4jfwkiL6GJQ
-	 xcoQQ7Olwzr54Oan+7xbYjC/rC1AA2UxI6yXyndDXpUDTLMX+j61sDb6Il6zTCytMjPaH
-	 VaHAu1ZoFnLAPymLZHdl8W8bjieLuYOpmwoIVBquhlaIrTIBmzU2z4NXTIiT4XeICguvg
-	 pd3mT22+2chPPjw/o9l/6PoHTnaRzxjqHCbZdK6s/yoPyVXHyN7nUr1c0lP9S/q39vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109143;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=C/Pg2cqIlCTtgxo4YXnUvLycDq25+RMCWCZP9JnOpjs=;
+	b=2oquk+jo4Z84ZgiVBNUsceHQZbpAOwiXLUk7yPygqkaohb94OxOkyHp/RCkVRRGnSLVW
+	 o23vBqLXWDtDJelL2B8aNOJg6IZO2/Lu7BuxhVMYBUt44ei+A8Pa/sTl3JfhT7Z2+CDh0
+	 828158R9D/lGqe8Bmp8RKpENjURZIYFwjeS6rEMO6ClD7/s269xElX7bu53xxR7lCO8cM
+	 OoSQo4IdXUPv0GlnjyXLWqqFic81hfIOzEFbhggTmqVQ8Iu8SxRm+SbiccmcoO5n4MyIb
+	 3j1hUS6FY9SjJFOK/UgGToZ7Rt3OEkpxBPw+gX9iskodjAtaiv7s5MP9naS6QJdVkpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iENYmqQ5;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EAB73606A33C;
-	Tue,  1 Dec 2026 07:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAB73606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E1kKDu/Q";
+	arc=none smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB50606A697
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:12:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB50606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iENYmqQ5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1kKDu/Q
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb20f5e97aso958913a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:12:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=iENYmqQ5R4d1fjtt1NMgNWZ6HcLFRqN9pmXVG/cP9JbplpE+uy9ChTFLeUenKd5LdVktoODyZXZoj
-	 7qeyytLzLZKDtXYk4TDyXIDakLzARbbNBY7zKiMnxOdGUUhHbEqnvkvzYMTvIJhvJubrSGyHd6DA6E
-	 uTSmQ2DfPlbcuw+Y=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0e731bebc-88ef2;
-	Tue, 01 Dec 2026 15:11:23 +0800 (CST)
-X-RM-TRANSID:2ee96b0e731bebc-88ef2
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from Z04181456177947 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b0e73190aa-149af;
-	Tue, 01 Dec 2026 15:11:23 +0800 (CST)
-X-RM-TRANSID:2ee46b0e73190aa-149af
-From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
-	Wells Lu <wells.lu@sunplus.com>,
+        d=gmail.com; s=20260707; t=1796109137; x=1796713937; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C/Pg2cqIlCTtgxo4YXnUvLycDq25+RMCWCZP9JnOpjs=;
+        b=E1kKDu/Q2wP0X6Izf2dIPyspjIoSZRRs45aByriMyx6YXJpYpbX6gQSBrHbWkZLut4
+         v6D/qUnQLrzn0ROM7Q/pKF6Xto7brMVMqFOikwLYv5Fj5M4QuFxB8hsHjk9XyxAaOSIu
+         /tvsjfcQHq0I4dneJFNAT7cYzsV2ZaVfDpUIbp8JUw06iGIgAt++dDVMuCtsEhfq+3ZS
+         YagqDwZASLbzCmRm8E5uqQBnUJZeyf4cT1Jp+GsT3xdnJA9JxLPfpGVosZAGwJRi5w1G
+         1vsk1HDqU2jRUs5mK80UM/5J/TsvGv/rwxnoiFU+nCPVS1BagDrrsHkXM7RdZ/JSl0p/
+         cQnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796109137; x=1796713937;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C/Pg2cqIlCTtgxo4YXnUvLycDq25+RMCWCZP9JnOpjs=;
+        b=s4fLNueGe8/VA+bS92xBhTo4xFWD1ONRKKQdbxN/eI8/HClGXd5+gOCML0qZJcAuyZ
+         ikX+VD2eDO/1UpHJAalp1Y5rOOu8oFJfVT0cgR291mNkTb4yHPQ5aMDSdsBehL28vcCI
+         xFAYzOlO5FcMv0g4eLNED/0QGxR/fQAbFgbAc/ifJ112Uxy5XoYvfD2eLIXqgeRy+/+u
+         lchZcTZlNXa+x+WzNIh+rxRmEi7QLWjLIaOzO6hDOjrOluqXTqQgpR3hyVlEwU+Kj7KJ
+         nixnUiB9QouJds5aRObGfamJP5KH4l3UmmCx8z4muGuqx+YL63nDCDGU20HisNr/rO18
+         ggwQ==
+X-Forwarded-Encrypted: i=1; AL+hErElSSAqYj7S+RM1XPeWwkYM7I72NunDJ6x4UYhBR1JgI1sS47ZwNBuemsKHR1Freqp2Ca3CDW4c0mPXeSM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iwM1fpmAZ3n0pyhKYu68zwUAQ5V2pJEMqQ+h0XbmpJ6ERgRbD
+	vLS+aW9WwD3f8DuzGMuiutdiGQDoZXjdXqPvlRg88/kZ9qJbuBmwj5HF
+X-Gm-Gg: AZFdTZdljKjQ69NTkJj1FpwjLZvgxPMpUJWf2HklqFP/li97eW8/iq5w3zZiMtEyOu2
+	SP3OoOkOM6AJ31p+Zs24v6E/SnEA5NcrH9XjOHz23e98IW396/I6s3KLjwFRhGk/NPMIsfocjtg
+	I5JUvfjVK0hKQVzHb9/rxLZeerkArMocXWLv6tRK9YjePGxtQASC7WR3WeCn7aQIBaNBSMCgfqu
+	/3jrfB8RJ2U/HIyKMUFKTBGhIxGZsd+NmHYF9Rk4sVgXf6doKDmK/lxo8iYO6Lnpd+9yycX/OJb
+	8GN/nCKmFkSKRm+klBBHvHtP2oVx1sTnb801DJK3z3OJaOzeybCuJzqn320Hgk0966ze1k6HcbA
+	M4LWuf4SvrKhx2bWsw01ajCzu2Icyx6v/kA8zS7HqO+FAe8CLCgGY3vhtR1alEKOqvneUxY//Lr
+	5zDylnRmhe1FNFroHiIn+d0YMNxsh84GI4YGFi8RU48ZhWTzi73hikdvP6sle40CnekLcBtTVwW
+	sVnUfZ1HrxLXmP6LiBsGPCKV9hL8Hf2Khf1HbDOmbkCSKJnxImpDYLrTD7u4R2dNyh512UXE1VB
+	IhJo+Q2SoLrYqJbts+QCsqZ2RDJX6/45tHV1ocZFIwjEgdxyybNwSDwO+Ov+RIUi0Kj8S1Du
+X-Received: by 2002:a17:906:bb12:b0:c52:3e7:c1d3 with SMTP id a640c23a62f3a-c5203e7cac6mr572626566b.0.1796109136795;
+        Mon, 30 Nov 2026 23:12:16 -0800 (PST)
+Received: from Nuel20.localdomain ([105.117.39.242])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm593366066b.14.2026.11.30.23.12.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 23:12:16 -0800 (PST)
+From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+To: tianyi@cloudflare.com,
+	hangbin.liu@linux.dev
+Cc: willemb@google.com,
+	kuba@kernel.org,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
-Date: Tue,  1 Dec 2026 15:11:20 +0800
-Message-ID: <20261201071121.258-1-zhaofeng2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <179610001649.3146.6303117369174207988@kernel.org>
-References: <179610001649.3146.6303117369174207988@kernel.org>
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	skhan@linuxfoundation.org,
+	kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev,
+	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Subject: [PATCH net-next v8 0/2] selftests: net: veth: propagate check failures to exit status
+Date: Tue,  1 Dec 2026 08:12:04 +0100
+Message-ID: <20261201071206.7311-1-emmaonana18@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,37 +115,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+Four checks in tools/testing/selftests/net/veth.sh report failures
+without setting ret, allowing the script to exit 0 even when a check
+fails. Set ret=1 in chk_channels() and the three "bad setting"
+negative tests identified by Tianyi during review of v2.
 
-Hi,
+Patch 1 fixes the invalid TX channel test, which used nproc + 1
+to determine an out-of-range value. However, nproc can be lower
+than num_possible_cpus() when CPU affinity or cpusets restrict
+a process, meaning the kernel may accept the requested queue count.
+This could cause false failures on a correctly functioning
+kernel once the propagation patch makes failures honest.
 
-Thanks for the second look.  Both in-scope High issues were already
-addressed by a follow-up patch sent later the same day:
+Use the kernel-reported max_tx + 1 instead, ensuring the
+attempted value always exceeds the device's supported maximum.
+Spotted by Sashiko AI review of v2.
 
-  "net: ethernet: sunplus: spl2sw: fix further OF node leaks in
-   probe and remove"
-  Message-ID: <20261130071505.1232-1-zhaofeng2@cmss.chinamobile.com>
+---
+v8:
+  - Rebase onto current net-next (no content change); tags retained
+    per Willem's request.
+  - Add Hangbin's Reviewed-by on both patches (thanks!).
+v7: https://lore.kernel.org/all/20261124214025.11603-1-emmaonana18@gmail.com/
+  - Fix [1/2] subject numbering, lost in v6's send (reposting
+    promptly to repair series threading; no content change).
+v6: https://lore.kernel.org/all/20261124211645.5751-1-emmaonana18@gmail.com/
+  - Squash the two propagation patches into one  and add
+    Tianyi's tags.
+v5: https://lore.kernel.org/all/20261121182217.4609-1-emmaonana18@gmail.com/
+  - Retarget to net-next and drop the Fixes tags
+  - Move the invalid-tx fix first, so no commit in the series can
+    report a false failure on a correct kernel.
+  - Fix the subject prefix on the invalid-tx patch, lost in v4's
+    send.
+v4: https://lore.kernel.org/all/20261119003003.40482-1-emmaonana18@gmail.com/
+  - Patch 2: use if/else instead of "&& { ...; } ||" chains, keep
+    lines within 80 columns (thanks Tianyi for the review).
+  - Add patch 3 deriving the invalid tx value from the kernel maximum.
+v3: https://lore.kernel.org/all/20261116084107.6675-1-emmaonana18@gmail.com/
+  - Add Tianyi Gao's Tested-by to patch 1 (thanks!).
+  - Add patch 2 fixing the remaining three checks.
+v2: https://lore.kernel.org/all/20261115214702.50817-1-emmaonana18@gmail.com/
+  - Correct Fixes tag to 1ec2230fc721.
+v1: https://lore.kernel.org/all/20261115212117.48496-1-emmaonana18@gmail.com/
+  - Initial posting.
 
-It drops port_np on every exit from the loop body (the two continue
-paths, the three goto out_unregister_dev paths, and after each
-successful iteration), drops phy_np on the -EPROBE_DEFER and
-init_netdev error exits, and drops mac->phy_node both in the
-out_unregister_dev unwind and in spl2sw_remove().  It applies on top
-of this v2.
+Omokefe Emmanuel Onanaroghene (2):
+  selftests: net: veth: derive invalid-tx test value from kernel max
+  selftests: net: veth: propagate check failures to exit status
 
-You are also right that the v2 commit message line about the
-post-loop error paths being "covered" only referred to the
-eth_ports_np reference; the follow-up patch covers the phy-handle
-references on those paths as described above.
+ tools/testing/selftests/net/veth.sh | 31 +++++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-The remaining pre-existing issue (net_device registered before the
-driver-private fields, phydev and NAPI instances are set up) is a
-probe-ordering problem unrelated to the OF leaks; fixing it means
-deferring register_netdev() until after the NAPI/phy setup, which is
-beyond this series.  I can look into it separately if the maintainers
-want it addressed.
-
-Thanks,
-Zhao Feng
-
+-- 
+2.43.0
 
