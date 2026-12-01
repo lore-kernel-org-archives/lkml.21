@@ -1,85 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133362;
-	b=095QS5Q0QcO9wJVJFJ5205nRObHDeepZDgVuMSEWiwCFIHcmCECSDN3o3QX7NM3mc7o5
-	 NE7KX2z8n5b4dnuPWyFeo5IvDw0qAg7tMxWHx0w38TZ1DbjvSZs9g9QHJm2KTt+tx2Vlh
-	 ok6sHQLf6T4aZ/GogsUMYdA5kqoKDfNcVK3aF0XIF0DTtTVmSGsw5W4WaTEdIHewgkU0V
-	 j9+pE/I7ioXn/ayHSa3txeJ6RfH68xHZLDSPuo6fNEjDWTRDE+4KrjWANqwKDPmXbsomv
-	 KxjCwn5Ju7roKFHrbUuTkGSPjtOQWBfhpEvnaFF9g0YB6Ne+ODc8dIow8VxkE4Ccdkw==
+	t=1796133383;
+	b=JhZYm4OWoWV034H0ko8CWd+LZOaSS/Uqe7G7uOWxhk/obo1wYbjiZnWXjBFKYgEr7+ns
+	 JghAxbOYtfbU9KRB0HiA+AUsNfCnWMAhF+alNf7kwnsrWc+RYggLhkZV8J/V52gQrho2w
+	 FwGuK5QWTT/mrAW8yRBkfFd2iVMUUR2X9bkMYeqXa8r2Uw44+CMd3Q57zLrpeiQu7Z8/q
+	 B2o4yzgByKtwoMCnd7RGAWi+GTKgpgy+TYNNX1U+LK2jKDNTD6JU1iJF7PMEPckB2N4pR
+	 r02VtfyPimUtDm1NowNXILrhsexP9BIJd3yEGVHMCAexw9sWoeM/qZ5fKy3CDwHTTUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=eXBWzu0e6z8OG7uOvte6aDqb2e3Vuh7OKyGiPCFsrQY=;
-	b=fHnDKB1Dh8w6wAsYg3msYIIEl2DNMsenMNNmvDx6zsrQzIVcGXQxEJZqpxIIkaHRrIVZ
-	 TJ6GzjVh1hzkSaRb0iHP81cqjpNstr7XhOF04qPhLtiNiyhRUnzo7MCeBsqT9TO6qyH4/
-	 QCjHwQENOTkNdqL9HiyYbBJnJp8zN5I7Bt3v6X8yY9xnKEuU7QR59cqzESc5eLYr0hxNE
-	 1Zn1D1JtbVU6l+zHYjlzYawhk0sJiK7WsKD6p9IINKHWBMQeDspHc5InHQcheLB84dOcf
-	 U5psy6Y39G4M3SJJf/d4wQhVO/QLccYgkYeNSXbF//4qsithjivQI2XNUE7unBLD2Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133383;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=QetXP2Odrb/1RvzE5d0fPHVCWlEm827ABUoqaXz0MHs=;
+	b=vgTQ53jAXaCBJl7jXbQKvbyfr7GPLTcNADFLPyeQemlMlMu5iojsUBzbf3o4Im9CfR/P
+	 hnT7NmGFsEUsKdGkI86uY4ljr+HGHr6/HcopSH9GsVtLwYrBSelAgfwHZkE1meaiRc4NO
+	 91Uh+EmKqQAKpaBSqWBpgGpcHF4pz2KdoC0Ys5cCmx0DpqvGEZdeDYZcTx6+foULPvn1X
+	 DQmD298hs3oS8T8VcTZLCKbhnd/TPAGL/tSsTi6tDbuLDoABrUtXizzpbOZzWVeNJvX5W
+	 ekB6wwh8c0wtxr02ca9ulacY5Vg+3D2/34xP/js/ZYdUXCrtzL03ODRggMARsMa62tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=alOagc1T;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gOe4jTf1;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SN5gH1ga;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1344606A329
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1344606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7787A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7787A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=alOagc1T
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91e8a05ec5aso154230296d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:56:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gOe4jTf1;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SN5gH1ga
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796133381;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QetXP2Odrb/1RvzE5d0fPHVCWlEm827ABUoqaXz0MHs=;
+	b=gOe4jTf1E9YwsilcX43VX+BE5GlAwW50vR2x0Olo9a5KFv78IgQe+LTaKleV3oFQb+x21M
+	aX/ZC/ZBYanfIj0eON3iPBBbKjnjKanT9uVpLDnmsC/zx332UuF4JgawS1BaQhQm23uj0p
+	LKCj2NOkBSdUpsivzBAorzjqGEKWvA0=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-542-zt7tv0QAOgOaU93LGVhLpg-1; Tue, 1 Dec 2026 13:56:18 +0000
+X-MC-Unique: zt7tv0QAOgOaU93LGVhLpg-1
+X-Mimecast-MFC-AGG-ID: zt7tv0QAOgOaU93LGVhLpg_1796133378
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4aa0500c979so7321677f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:56:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796133360; x=1796738160; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eXBWzu0e6z8OG7uOvte6aDqb2e3Vuh7OKyGiPCFsrQY=;
-        b=alOagc1TzGV4ifiuHTgWFTei7bVj/y3ry9mjaQ4EPw0oNC5Lu/saapESRs5usSDqri
-         Z1ApqoUqyksuvyIw+k4vL2yIzqI8wg14zkHfMdv1axBNCIIvYpG0Pi0no1KhggE8YV2y
-         ZFpG59k84GP6tmjVNs2erFK5ZLoz8WiKm9aaS+LZe91zaJZhKqEKdZVa+61Qe6l9oNkD
-         GnqPgkIXlThY83majbTZlQq0FMTm+2RcwoK3WRrNs3FCLxWdPL50AkDqECZfGlvDcNPs
-         bIkh/uGII4hSt5Fm1ndMjniLIgsX5ldvIGIz0YWKgg8IVskvwpicHft87V+MhFG6a5U4
-         Yt3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133360; x=1796738160;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796133377; x=1796738177; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eXBWzu0e6z8OG7uOvte6aDqb2e3Vuh7OKyGiPCFsrQY=;
-        b=n58yagEdFRfXlo7vJFq2zAz/Pvle7WhstEVuIi7cRD7dqs9mBmnuBgFUK4aolI4gmX
-         LokCYBk1ml2HR2JUs7NlDc3g55yK6uZg0ZIZTlUtLxgtWyLPJBnFCxZuANWOO/bUu1iG
-         fr5eGU3DPsIlr+m36QnWJYdm3ydlLsPUEXoQXIT32XreXfwsChSGIE25VHNME7iic0Ez
-         aMqFIfIbY8ruzbcEmxJ6idZ7EWk+hvZZGmOeEmZlfBHRT3Tcyts8Y6DyOEm1lfsHx0F+
-         1ky5Q9QEU6muIPWSXBWfwUfAVWC5v+4tnAWgbRFj457NnS+0DamOFsghW0lwIlhspDbJ
-         OT+w==
-X-Forwarded-Encrypted: i=1; AL+hErGiT8WER4fDjwjzC61UVn30p055Ai5pBH0B9ue8hcu0igaW6pVLd5i4YjLFAFAObrC/TMFm4ev45Slb6vc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DT1GTgKlaH+eNIGhb3rqR600cnILOzK7SGXzN+5OP0wzblmED
-	2mItQ2Kk52YH1SN9UmUJb23uQ7YZbSnJugKPN5pxnOUYgv9WRzXBZdXenZPqLCjwm1E=
-X-Gm-Gg: AZFdTZfFUjDzjCpFfaEXgQ6wnzgt0GAHhRRYGepczABbv0euwfCfsltcpDFBYrZEkoi
-	a6B+9L78GzCbmBGZ9ugeT4gLJBvli4OdngMwOoDKpaTi86tE6rm8ngJm5hc+zz1Xno9h7gMuN47
-	CaThI2DkY7N5/OOC3kp6pcdSi/146CXpyQwIZcBp4Z243KdJxFYUAlof7ZGIrxH9KNo+gdllD05
-	Nq0ZYxsexMDyblo7GQI1m25NIqKP0/6cA9Q7n9WCEuSlCEMPqd4lQf/SvPuFrcbJI5WjW67Yah3
-	WWembO/W8By0YHrmJpMsO+lfka2JUAO+DOxWYVotKgdMDXCw58Q6uMDRdaklpGliqaCk5V7JwMQ
-	2nXI5AtcmstmAZs6TsnkIFx0Et5/AntHFfUGP7TLC5CCBpxg6eZOk7SEOJ39GrjvEaafjTDlSw/
-	Mkz9J2FiaNt/7X7U44poUwtLWiUgO9LdxLCmczawdQx6CzjxgoIyLrMelGt0EG5gxICMPPXqLT3
-	2nRzy/WTonQR4UFXh3X80USOO2oVS7WD5stsfEGeKiC8RJMOY6bFDCYTyGGqKR4zJ8bcPBqJicV
-	6T4vdlx64hj/NiNRtT1nqyAdoizqgD1HxPP/7dwrzhz1VX+OcNGZUKsXPT/wiJJneaPKpcTuUOI
-	vHvN7kBk=
-X-Received: by 2002:a05:6214:1c0c:b0:921:21c4:1d53 with SMTP id 6a1803df08f44-92134b9cd13mr711625106d6.50.1796133360461;
-        Tue, 01 Dec 2026 05:56:00 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a08552sm321574406d6.34.2026.12.01.05.55.54
+        bh=QetXP2Odrb/1RvzE5d0fPHVCWlEm827ABUoqaXz0MHs=;
+        b=SN5gH1gaLHHQQ5ZWExlJc/Fe/YR/CN4tPFvVe/5PE/n8PQpaBQXnhXOCgwo99U+Jz7
+         3I/rbIDbsGDWQWzEVUbuv4BsKKB1v8v2AWoKZKE5bKhSfWTAChvAp0f2yPmDXrh8I1om
+         A3Wu+qT124/fLx1hlUNhfVRVm1+AAkNP79pEDTndG23uMMNSdrle9sNLrevUlSAMWKUD
+         /UZqSqFG1bDto8PGubVjKKNvYA34lxqKqyyW2WQ+yUOLHi5lSB9UYe2DtmDqv3sHXu5K
+         1wbEb955tBAtNfmELcSufj70eF6/fmGcOyjymeea8wTwzhft6zIvjmKIJZeuDIy1p1bx
+         KBbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796133377; x=1796738177;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QetXP2Odrb/1RvzE5d0fPHVCWlEm827ABUoqaXz0MHs=;
+        b=ojRMVA4ziEpPJLuHxyDs7zHQw8whNMHbAESUPUaVgkptXJMlys/Q9KxHgmVpgr+WVM
+         2eXXeUi1wrb+QBStYL6QXngu9vC5ZjRrT1YNztxMrn0qqwx4PlVeNAswjG5o7u4ZgyZY
+         URQXPJZSBpvZgt5hqW2lEj8L5mBYgMGULQ9IufR7lPxJQ4GAf9V9Oc73g6ciTA6F0AA7
+         WKa14RH+79NFQJphyMRIKaVwJ7bcZJB5bZw43FH7yCcLW+dSkp1USLFfbRhYAZ1Cov5Q
+         uKShQWr4WPM1YZagOKMEDqtYyeWa8EZtS6A3YEhCzDstflj/fsSu3ZouPsspow6CePiq
+         dVMA==
+X-Forwarded-Encrypted: i=1; AL+hErHXh2cF5dr0c4vXVOmOR5uAE6G9NI4lHUDbXUMKoaPjMPwfhA8CWfpZrNTuxNtrK6pq6CnSxVfgyvSgGuE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z86ZUoLTQkB8KPfff9y3MKmg7E4wyihlA/Ju0l4cW4sodx2a5Lk
+	y7Eqr9o9V3uL+UF9mMEKdGHwFZjv8BuhEVtfUhOwDHVuvBCmZMMSEt54EjX63lA4dgbvTIWqVlU
+	CC3zKmBEHQhmtmI1f7lUSbtRC2tzR1dKmvrxp9qYrN4D47Yx2QHZC2hbHc2TqW92YBA==
+X-Gm-Gg: AZFdTZdgvT6LxYgms5gY5mMeUWB6BDLq2KetOM+7KQbLK7y3+a8InFOfzxfEvmdwOAw
+	RgPFkRrB0QNKibzYSm7l298B0ouX6ajg63JJU0/qIxzLgnSD1u3TskflqT4QVkQN3yW1rLC1+bm
+	4HVKYoLTeOTuSEF+mBOWfAIozvwk9Dq2laRpMS7ZgsOCMBStBJxfvGfHsMns4cpe2OVdW4StkVq
+	rENtth3KeQY2EFLWB2RuDdf0nAwk5KrCgMir2DMs2bvMGrnSWk8EfPTb8IG37czEZrC0pz4USlA
+	b5/X21cy4A0r0JeHK0AOQnxgRjnns8keAMEbiXf1h74n1n4jNwnWg96aWuGA9VLpZqL29zTiAm2
+	H/doXp0jcQyEliU37AQGiSioCn8zyN1Q6nxgdjAILWvl6cJr/05XKm9I9dPbkOkrFXV7LeGpct+
+	c2wvxNyrR/DdRZ/OnAk6m+dDhqjweqPU1mS6MBSNc=
+X-Received: by 2002:a05:6000:2506:b0:48d:ba3b:af36 with SMTP id ffacd0b85a97d-4abb47b0f64mr86267333f8f.37.1796133377431;
+        Tue, 01 Dec 2026 05:56:17 -0800 (PST)
+X-Received: by 2002:a05:6000:2506:b0:48d:ba3b:af36 with SMTP id ffacd0b85a97d-4abb47b0f64mr86267229f8f.37.1796133376747;
+        Tue, 01 Dec 2026 05:56:16 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c50sm70153353f8f.37.2026.12.01.05.56.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:56:00 -0800 (PST)
+        Tue, 01 Dec 2026 05:56:16 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Joey Lu
+ <a0987203069@gmail.com>, Han Gao <gaohan@iscas.ac.cn>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Icenowy
+ Zheng <uwu@icenowy.me>
+Cc: David Airlie <airlied@gmail.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Subject: Re: [PATCH v3 2/5] drm/verisilicon: fix DC8200 primary plane
+ disable clearing FB_EN
+In-Reply-To: <20261118153448.375639-3-zhengxingda@iscas.ac.cn>
+References: <20261118153448.375639-1-zhengxingda@iscas.ac.cn>
+ <20261118153448.375639-3-zhengxingda@iscas.ac.cn>
+Date: Tue, 01 Dec 2026 14:56:15 +0100
+Message-ID: <xlv1zeupp0jk.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,111 +122,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
- memory dirty
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
-Date: Tue, 01 Dec 2026 08:55:53 -0500
-Message-Id: <179613335337.412063.6101109255640231969.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> Device-private page table entries are weird: they are non-present page
-> table entries, and the device can write to the memory without the CPU
-> noticing or the CPU page tables reflecting it.
-> 
-> So there is no dirty bit on the PTE we could sync to the folio. And
-> usually, nobody cares about the dirty bit for these folios, as these
-> folios are not on the LRU. Device-coherent memory has the same problem:
-> it is mapped through present PTEs, but the device writes through its own
-> page tables and does not set the PTE dirty bit.
-> 
-> There is one problem, though: when we migrate such a clean folio back
-> to system RAM, the new folio will be clean, and will be mapped through
-> clean PTEs.
-> 
-> Consequently, reclaim can discard the data if the folio is lazyfree:
-> 
->  (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
->      and clean.
->  (2) We migrate the folio to device memory. The new (device) folio is
->      lazyfree and clean.
->  (3) The device writes to the folio.
->  (4) We migrate the folio back to system RAM. The new folio is still
->      lazyfree, and clean just like the PTE that now maps it.
->  (5) Reclaim discards the folio, and the data the device wrote is lost.
-> 
-> Similarly, after fork(), a child that shares such a clean folio can call
-> MADV_FREE, which does not check a clean folio for other mappings.
-> 
-> So let's fix it by simply marking folios dirty when migrating them out
-> of device memory.
-> 
-> This has low urgency, as it requires MADV_FREE on memory that is
-> migrated to device memory and written by the device.
-> 
-> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-> Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
-> Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
-> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Icenowy Zheng <zhengxingda@iscas.ac.cn> writes:
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> From: Joey Lu <a0987203069@gmail.com>
+>
+> vs_primary_plane_atomic_disable() calls regmap_set_bits() on
+> VSDC_FB_CONFIG_EX_FB_EN instead of regmap_clear_bits(), so disabling
+> the primary plane on DC8200-family hardware actually leaves the
+> framebuffer enable bit instead of clearing it.
+>
+> Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
+> Signed-off-by: Joey Lu <a0987203069@gmail.com>
+> [Icenowy: rebased and reworked the commit message]
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
+>  drivers/gpu/drm/verisilicon/vs_primary_plane.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/verisilicon/vs_primary_plane.c b/drivers/gpu/drm/verisilicon/vs_primary_plane.c
+> index 95f4a06039e76..c12fe54096c33 100644
+> --- a/drivers/gpu/drm/verisilicon/vs_primary_plane.c
+> +++ b/drivers/gpu/drm/verisilicon/vs_primary_plane.c
+> @@ -89,8 +89,8 @@ static void vs_primary_plane_atomic_disable(struct drm_plane *plane,
+>  	unsigned int output = vcrtc->id;
+>  	struct vs_dc *dc = vcrtc->dc;
+>  
+> -	regmap_set_bits(dc->regs, VSDC_FB_CONFIG_EX(output),
+> -			VSDC_FB_CONFIG_EX_FB_EN);
+> +	regmap_clear_bits(dc->regs, VSDC_FB_CONFIG_EX(output),
+> +			  VSDC_FB_CONFIG_EX_FB_EN);
+
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
 -- 
-~Gregory
+Best regards,
 
+Javier Martinez Canillas
+Core Platforms
+Red Hat
