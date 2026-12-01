@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116759;
-	b=5FhLS+dnqESau/1DIVMgS0zdVwZuSkWGu+tjSTIm1H8bPHyY+lqBqT7c4e6A9SnOLcV/
-	 jliYlX7nWRu0Ihvg+zZ3qxamO4LRtxiDPC1XtH+4XlBWHiZyZsOQ8BcjWTb2kVzMcY+ot
-	 OfUMYlxWoee2GLb1TJt+oGp2iWCKZ6dId9SAhIOFSufRrQHaBpDmGaAcBQfXMqj1YGT0M
-	 VZJRWoXBHDejrsj3mZ2j9R3MH0zi+L5I7oh3jjEBfj9xhqj72KvdZml5slC5CMlzlAwDC
-	 i+YYYwR+dzC/cQ84y5UX/ErWp992yXk8oBudfMMmDnRDtnuXOx1VwT+KGIGCUMNoVJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116759;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=XRhjBvSDK7q1KW42tVTpgkTNlKNVexHcdYe6s1RRZv8=;
-	b=putiJVzFfsRAhY/LE1igIhljR7VWmmyV3B2EoCixpHk7TsXCq0R7oHCX84Sy2lcXisg/
-	 0pPzwPjuyPKV0tKUy1EQfM5iEjTKHFBMey2XKEnl3ZgZycWzlqTnvvdiqEGubFs5a6sCv
-	 aNMje8/HJw/A6dLNADo9gjUSh201VgWFXVKcegRlGDfF/5eSRkYSs5aikb2xOLaioRpxw
-	 J+f/SCFGpsH8G0M2+O6me5abb7K6wn6o1Bm/fMygpLxigTkoi0r4s5V4l73VBOgnqPBF0
-	 Cp6pOtCmWzu6QVqWEls/sUA4iUZkwPBnOAdhqPjtA63sNn/JfavXAkFpAm/xUaTIgiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="E/G9nEBF";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ApNPoHj1;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O3kZdCM7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7VzAsJE5;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796116771;
+	b=lFDhB5MSxx3OOKu8lWy4IZarmr73Rg120ovgeFWNlPcVy/mryspA5bkuh251O+XRteIu
+	 7n7IVKknccrU1MJfxBmb6uuhGy96ABUKsghMassfZPO+faXFoXaGNeoAn+vAie53e/Cq1
+	 iv4IQm/wC6c/N+n1gDc0leV2yEYp0Co+hf3x3pXvyBFxb2MeJeVbLIPbYSc14SaVt7vyt
+	 CcXHqwuYWcZ1GvyIycNXdDWJBFnds4eE8ONlfe2kr7onL7yYtYNrHghoUhuiqm0iRXMnV
+	 GDZEwTQyvgYSPOUT/EBc8dInRctAMsxdn7XAFyu/l3MuZpv80FdIlguWSO2sylLtc9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116771;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=O2tKfk5MrYbkgIK+8IQXDNZNgVU9Po5HWwjWinnNjoA=;
+	b=ueqAn5/pzUCFpgsR43uZGWo9bJ39f05wim85Px6HI898HuPVKVVvXX40djrZixfAZ7lZ
+	 zFfsGw+bWeArTySEOSAdrwL0cm2lE3kgkgdXhKlvmW8hfnWBTdcb8bhQ9m25Q/hGks/6w
+	 aR7L7IiORFDe9lH1e15cToyVpUtMscEJPuAJltd1TH8lf2CY/MpWmZPkc9Db0G25DoUvw
+	 UjPnW2P6qu2BEcovYEa22kZkow8tZjy/Xaxrl1xj2j4AFZi3bSxLf0BuN+n7KZx5fN3ud
+	 SkRxdRKr0LEa2Q0qJjOYD1cBPFvvj62JXJbkX52qYH6PDiIgKBL+1WnrGxqroH4fR1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kCHquWKv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.70
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010070.outbound.protection.outlook.com [52.101.84.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0088606A330
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0088606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD7D606A31A;
+	Tue,  1 Dec 2026 09:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD7D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=E/G9nEBF;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ApNPoHj1;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O3kZdCM7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=7VzAsJE5
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9F0F2223CB;
-	Tue,  1 Dec 2026 09:19:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796116756; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=XRhjBvSDK7q1KW42tVTpgkTNlKNVexHcdYe6s1RRZv8=;
-	b=E/G9nEBF5ZAjgukle8YpGfL4sZdtNP4o0UT6MtC83trTnAgylCDeq/b0SJtpxLlUcExOyq
-	kVi0cxVdfKHMFcIUeB5KZBnNhcFdWZDsgnTeQdjE5WB8rQv6H08+dabvvkZ2YGQvEabZ+C
-	QLBAPeIVl+jBuFIS59dYc1gYXHYgCYA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796116756;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=XRhjBvSDK7q1KW42tVTpgkTNlKNVexHcdYe6s1RRZv8=;
-	b=ApNPoHj12FJrpkfSY2pOpuY7CP0bhre/Q7Jlfnn899fDNHBFtK7grzN+YN2hppYYtjaHQe
-	dxaYCdLzDZwCGtCw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796116755; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=XRhjBvSDK7q1KW42tVTpgkTNlKNVexHcdYe6s1RRZv8=;
-	b=O3kZdCM7uvJan4oukoVl+gyn/j9GcWFS3yG4wRFQ28BH79kUSN4/Xu15eHQw+F1+C7+KMR
-	wGJD6Y/z8UNZ5n71/FyKJgZ+q5IRuyHNPl14tqyZT6XIHPlVp9VaEu+LmoiqK6wu9UsVbX
-	1lzpzLk3bd5OZXLSCkOsJ9nxU9Q/fZo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796116755;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=XRhjBvSDK7q1KW42tVTpgkTNlKNVexHcdYe6s1RRZv8=;
-	b=7VzAsJE5KLzefAoeT2//OZ2YLbpsXTmMfZfMSt94wbWuFrlSe+HO0gFk7otK1aw1SPSy/w
-	64ZUnIwPjxUW1dBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 04DD4133F6;
-	Tue,  1 Dec 2026 09:19:14 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id KkhQJxKRDmuHBwAAD6G6ig
-	(envelope-from <tzimmermann@suse.de>); Tue, 01 Dec 2026 09:19:14 +0000
-Message-ID: <9152a319-23cd-4d3b-8675-13a4f61bf4b2@suse.de>
-Date: Tue, 1 Dec 2026 10:19:14 +0100
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kCHquWKv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VhXNimEegSBNZ5Q223aU+dSIkIH9VbvPZWBmtBrkE86VHAL4Y3cXJ43KqdPRjIFMizw4wZbavwB7J15u00APkupLuo9kNB3Li21koiwl+OqKPyOpeln3KkH6ynutJWaN2SreDmjON0agAsjWk8cty7mbHMJ4rb4L0VHbjJhPU12wJTt+DxCkUOP4T0SjQP/8Wl8jy+RJaGPjjRjQ2k5KznLZ1fc5ozj/0ssSOcfBxkTMNRndcAsAL6RFTapSm02kiWZvsFU3m3cVfvWaTcW8n/L59l4xc/CcQ1eERNTZodHOLF0ykpbRjoWzw75C5jO/QSYf35Gp54pJlnSC9sOgYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O2tKfk5MrYbkgIK+8IQXDNZNgVU9Po5HWwjWinnNjoA=;
+ b=qJ0Q0v2WtojeNzxG5B8fxk7jGUgi1lObL5JgnR8KpBz8JMqS8QSHLAq82QZyUiiNeRnBOUHFy9ddGlxq/jctMkOfmcVtP3fXkvsCDYHcFHaHKTdoDIKor4WiFeDWKlFP+rI2Ui+iSS+Xz/leNjQADKJBF9K6KB4/6lCVa7vlaHHSqxyXKWsSJg4Jf7JAs/1NBowCs+zYhgBLsNCmBsza+NndlzZ4Kbk6aT5l3+RF7q9jESfoSkuOG2oV3WkE00RrdJOOuHvSbo/uCXjCdVGzJX2laLipqHDVxlnNugJ78s2HE1ugV5UFvRhhYFM8E1/Yds2TbU8LpIKe4Wt2WG8Neg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=O2tKfk5MrYbkgIK+8IQXDNZNgVU9Po5HWwjWinnNjoA=;
+ b=kCHquWKvsYQ3N0VUD5yZiTwR6kGaEfcI2fozl30qGsY6CBLfraC6m2oJv5gm7j63O7XofAaugAZksqjvq+13WFdQHaxWjPVxi9hN0W9zIO20bp4CeRegW3GPEe/NpU2E+XELyGFwEhieit/+pWU5mgJbwAb6BA1wsH11SOFQmBh1d/p8mEEon8gTwkHRn7W/0xcFwKzsvf20K0tRDW5KABW6S1hl6sFeytYCTy+BYRvuuDDXh9poiiuhkyEhUD04Uh9o/2GeYD4zGldofg4KCyJVTH/8tHPSUap+HrXt71iR3I0ihy1VswFLgEIFb78nMM5lu0qC2v1V8KWwNJ5lDw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
+ by DBAPR04MB7240.eurprd04.prod.outlook.com (2603:10a6:10:1af::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 09:19:27 +0000
+Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
+ ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 09:19:27 +0000
+From: Xu Yang <xu.yang_2@oss.nxp.com>
+To: peter.chen@kernel.org,
+	gregkh@linuxfoundation.org
+Cc: alexander.shishkin@linux.intel.com,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	jun.li@nxp.com,
+	imx@lists.linux.dev
+Subject: [PATCH v2] usb: chipidea: stop asynchronous work before destroying roles
+Date: Tue,  1 Dec 2026 17:24:30 +0800
+Message-Id: <20261201092430.2212461-1-xu.yang_2@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR02CA0039.apcprd02.prod.outlook.com
+ (2603:1096:4:196::9) To PAXPR04MB9422.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b4::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,358 +98,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 8/9] drm/atomic-uapi: Add DRM_MODE_ATOMIC_RESET flag
-To: Maxime Ripard <mripard@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>,
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>,
- Harry Wentland <harry.wentland@amd.com>,
- Jocelyn Falempe <jfalempe@redhat.com>, =?UTF-8?Q?Jonas_=C3=85dahl?=
- <jadahl@redhat.com>, =?UTF-8?Q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>,
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>,
- Victoria Brekenfeld <victoria@system76.com>, Xaver Hugl
- <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261120-drm-reset-state-flag-v12-0-42d63d7417fc@kernel.org>
- <20261120-drm-reset-state-flag-v12-8-42d63d7417fc@kernel.org>
-Content-Language: en-US
-From: Thomas Zimmermann <tzimmermann@suse.de>
-Autocrypt: addr=tzimmermann@suse.de; keydata=
- xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
- XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
- BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
- hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
- 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
- AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
- AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
- AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
- lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
- U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
- vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
- 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
- j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
- T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
- 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
- GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
- hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
- EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
- C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
- yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
- SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
- Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
- 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
-In-Reply-To: <20261120-drm-reset-state-flag-v12-8-42d63d7417fc@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_TO(0.00)[kernel.org,linux.intel.com,gmail.com,ffwll.ch,bootlin.com];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[19];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TAGGED_RCPT(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:url,suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.79
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|DBAPR04MB7240:EE_
+X-MS-Office365-Filtering-Correlation-Id: 36cd9f0a-a544-431d-66d4-08df4f8c32b3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|1800799024|6133799003|18002099003|10067099003|56012099006|5023799004|11063799006|261026140227099003|261026121527099003|261028144727099003|261102123227099003|261102130727099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	o0vvGTanUiDJDmlUenyzUQeGg2b4OQ9sNGpLWtRJG5ovJmhMnXulJBtJ/gVU0Y8jt1jApo+KuwpjXYtNKkNFGLBeKFkg1jzV7GvBuMds9xg2LqDSnZUkjGiRhTC5U3t3nA4ahl8Aor4HGwjKo3GN9Ww8CShDHdyriyCerm1YXlfgWNNoSdJuc6GBzsOjv5Kum9nVDnGR6xgXxMHaz7JkSTsBKCVu2b06oTrkUScRp69b5b2RnL9tF1BQ5IDPaGypoTzga5MTOKMpO6quMY8bz+vofWfpslFWMLpNzXwqf+FgPhAe9478q/BoIYRFr+W6vqa5fDF2PX1iJHbq/s0UKELyLpBtMThGHJI0pmBR1X1h4nmNwuhMKp5rOzw36T3oB/LFFqWrmeP1I41+9r4D69AJrBPbImYoIOXBgQCHm1k9OgBI1X9n/ovuJiDeXg8tC3FzFRM8dmdXJLamZZRZVR30DM/K99cvb+rZhSqE7tCj0PgKn4bU15uP096rYSoZbpg/yRBl7ax3ut+ZZwTVhvHKqpGeuCddNKH0PmGIemWT/O+9ZCc1B4Ut4WepNIeqL/j1MLqMup2TOvyCb3GLttfDZ6lrdH2pdtXZ5ZCAq6R3WRzdhvios+SNUPVe9A0z8I46vGYW5/78nIY2y2dwYrnY3pE2YAWnGTR3Qx8Svp8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PAXPR04MB9422.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(1800799024)(6133799003)(18002099003)(10067099003)(56012099006)(5023799004)(11063799006)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(261102130727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ClWC31O7F4FUjSsRWn7ESvaRnCrSgc+Ex1bR+XVYibo+4W8JylJSZCXfqDSD?=
+ =?us-ascii?Q?OKdzJSZFdy1BiAvLOEbmI39GkuSWyrKrUMes3JM8BXSxKu5bN/DijTYXiL4i?=
+ =?us-ascii?Q?N9xT7mI6dFRP5KYNzAi3wfwfjUUIDkICYt/0rkWbx61fyi12mQEXnahLt3c9?=
+ =?us-ascii?Q?MFuzvxWU2bb4Pscsl6NcEmJWLMhBjjZXLxUdD7CkgFsXh+bTSYJojMpNnLXa?=
+ =?us-ascii?Q?Iik6I3KcKezw05An/vB2foaHEUTR90AEHiIL1wgPEcutHbwQfGaOAhbM6ebo?=
+ =?us-ascii?Q?1OT6eo70ahD13YYRWpDoN894rxQ4xLEXICIJvM2SxEgjHgToG6sJT4Pt0ECD?=
+ =?us-ascii?Q?5k99dfHn6oFd30B3mnqsJCAYgWeifzpgfACQAC4yTRlFECaZ0IBdRBBUcQDA?=
+ =?us-ascii?Q?CretXOF1qKIMcXQ+t8bGAXDpJ+opvensw9OCAvYld3DkF54sqs9V830T1Kk9?=
+ =?us-ascii?Q?4NTBgFme/jDnL0v/iqArPfaTlHbEuQkBMKzaihgM4I8iDNEoxEdoRvb3PgC2?=
+ =?us-ascii?Q?0GKBMITkpaYcQOTxvUj0gDB9401Fz5I6Kza8Rh/3RNWcfhVMv7Mz6ChcXEPh?=
+ =?us-ascii?Q?i+FIZMiD8t/TzWJXTbpHMtKNe3LUlMR5hE0O+3xBWqM3TLiENm7CXjHRcd/U?=
+ =?us-ascii?Q?p583/L2H+FSFyDM+NMsYJmfLSCNklOUUTcDz6Bf3Xv5Dci4NBEe6JZ79V/nE?=
+ =?us-ascii?Q?yHS1rQYrt3cudzEU3tMKLhUYHsXfM9ixwpjURAZowIftJeHBau5z89BFTlYO?=
+ =?us-ascii?Q?C7ilaDxycsnFlnlflhshM+Gk2kUhj3R35yNfL0NAofmUodk9xMhhnnkDEwyB?=
+ =?us-ascii?Q?85qbVM2WzS7GOUxdL9gsbH37sxpuhEccBJP6jEIKJPW5YdRWBwM94HJS8oLD?=
+ =?us-ascii?Q?tEcef4R/ypyLKGDRCQKBoqXmBWl2fyxDbEJtENvOBAsaCiumzQOjGuDSCxMt?=
+ =?us-ascii?Q?kRHEwiUXU43qL8dl0WR0vRlZbWjeZXmiItqipTAjyV6rtjtEF9dyRvw73GVu?=
+ =?us-ascii?Q?CYmoMCX3RSi0AlOt+pbsl3dbk9H8omBdF3YtUXAiuQKMD6uy4U6Dinb+VwFP?=
+ =?us-ascii?Q?SfPkvk100EVP4CnTnRXz9PJ2XYj7r/15keQNIP1Zk0gezhsoyPMO71sf9ZB1?=
+ =?us-ascii?Q?hwOFXJ60cz0rr3Iu4+afBw79moU+v1vMVceRmblBamMjmwoSj/yuxADuh3wU?=
+ =?us-ascii?Q?qHVBptAv32XWdV7ZfPBjKg4CVFXEEP4u1/dKG99KmR/Un/MQM1AsXeuGesgz?=
+ =?us-ascii?Q?HR3WRP71a2nVEEWP29JPlLmO64+1zcf6qUnq1dF/kh9Y/8uxHi4Ry0HHBQjL?=
+ =?us-ascii?Q?931xsHruyPPibpuG/qYVuJQFbbTMBvflsZW3r5Xd1Dhwwe6OVZ3Ja3Kept3v?=
+ =?us-ascii?Q?CWtUbPxP22+Ar6EYL/75Tr7d6kq+tJ9Igu6vbZxieT6sR/G7EPBAB5/NBwUJ?=
+ =?us-ascii?Q?UaLvpDjqw2q0H3Ecytlmks8U7/bAtAy/aMqQWmXLz/PUAsR8595FTXV5ttZX?=
+ =?us-ascii?Q?MVrXoyGLAnzE/+kctJdAB+gxzi+iQEaiE7KVfi0SgAqzlnmltsV0AaMuUv8+?=
+ =?us-ascii?Q?ZdISlWN00ZPH84eH1EfOFqFrglpr7HUTh4CUQG6tFFX80roldhCZGlQkPmGl?=
+ =?us-ascii?Q?zRX4ZGPCiyNaDFtfiOkKPt2u/wW2+n7cWvx1Or265v7+OzLi5UiFYlfEKkgO?=
+ =?us-ascii?Q?3Lnfx05eGGuLOv4Oi0br7MRJqyyP8AGX57ymBFvjBdEMOfe79MLeWogkONNt?=
+ =?us-ascii?Q?NWS8B+OK/gn8P0AUqa7gfVAOmik21rOqpjk213bFNxGjd8hpuPOq?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 36cd9f0a-a544-431d-66d4-08df4f8c32b3
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:19:27.8305
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CZVCjtzTSjcq82UW2v5JGsRXCncdGFSOFMc1LGpcB6PNnjx0GoNMae+6Zw5KqCBOIacXFCGC9lStyENBX40PW1xDPGAI1rmmUGB7Vqy/jA72nFQamCDMct9LoYpDcK9V
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7240
 
+From: Xu Yang <xu.yang_2@nxp.com>
 
+Role teardown currently removes the gadget and host roles while OTG
+interrupts, FSM processing and work items may still be active. Such
+asynchronous processing can queue or execute role-switch operations
+against partially destroyed roles. In particular, a gadget instance
+may remain registered after the controller has been removed.
 
-Am 20.11.26 um 14:10 schrieb Maxime Ripard:
-> From: Sebastian Wick <sebastian.wick@redhat.com>
->
-> Userspace currently has no atomic way to reset all KMS object states
-> to their defaults. To bring a display pipeline to a known state, a
-> compositor must explicitly set every property on every object, which
-> requires tracking which properties exist and what their defaults are.
->
-> Introduce DRM_MODE_ATOMIC_RESET (0x0800) which, when passed to the
-> atomic ioctl, fills the commit with default states for all KMS
-> objects before applying the properties supplied in the request.
-> Properties not explicitly included in the commit remain at their
-> defaults (CRTCs inactive, planes disabled, connectors unbound, and
-> so on).
->
-> The flag cannot be combined with DRM_MODE_PAGE_FLIP_ASYNC, since a
-> full state reset is incompatible with an async flip.
->
-> Since the commit contains every CRTC of the device or lease, including
-> the ones that are disabled before and after it, no page flip event is
-> attached to those: they can't report a flip, and drm_atomic_crtc_check()
-> would reject the whole commit. Such a CRTC doesn't count towards the
-> CRTCs that can signal either, so a commit that leaves them all disabled
-> while asking for an event is still rejected instead of waiting for an
-> event that would never come.
->
-> Signed-off-by: Sebastian Wick <sebastian.wick@redhat.com>
-> Co-developed-by: Maxime Ripard <mripard@kernel.org>
-> Signed-off-by: Maxime Ripard <mripard@kernel.org>
+Disable power_lost_work before starting role teardown. During OTG
+destruction, disable the IRQ and ci->work, clear canceled ID and
+B-session-valid events, and remove the OTG FSM before destroying the
+workqueue.
 
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+Finally, destroy the gadget and host roles only after the OTG machinery
+has been stopped. This establishes a teardown order in which event
+sources are quiesced before their target resources are released.
 
-> ---
->   drivers/gpu/drm/drm_atomic.c      |  3 +++
->   drivers/gpu/drm/drm_atomic_uapi.c | 44 ++++++++++++++++++++++++++++++++++++---
->   drivers/gpu/drm/drm_ioctl.c       |  5 +++++
->   include/uapi/drm/drm.h            | 10 +++++++++
->   include/uapi/drm/drm_mode.h       | 22 +++++++++++++++++++-
->   5 files changed, 80 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-> index 43df13aaef1e..7c288ff31cdb 100644
-> --- a/drivers/gpu/drm/drm_atomic.c
-> +++ b/drivers/gpu/drm/drm_atomic.c
-> @@ -1611,10 +1611,13 @@ EXPORT_SYMBOL(drm_atomic_get_new_bridge_state);
->    * the current state.
->    *
->    * Color operations are not checked because they always use
->    * drm_atomic_helper_colorop_create_state() and do not have a per-driver hook.
->    *
-> + * This is used to report the %DRM_CAP_ATOMIC_RESET capability to userspace,
-> + * and as a precondition in drm_atomic_commit_fill_with_defaults().
-> + *
->    * Returns:
->    * True if all objects implement atomic_create_state, false otherwise.
->    */
->   bool drm_atomic_implements_create_state(struct drm_device *dev)
->   {
-> diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
-> index 1eebcf6f5e05..fe6d8cc533bc 100644
-> --- a/drivers/gpu/drm/drm_atomic_uapi.c
-> +++ b/drivers/gpu/drm/drm_atomic_uapi.c
-> @@ -1438,24 +1438,43 @@ static int prepare_signaling(struct drm_device *dev,
->   	if (arg->flags & DRM_MODE_ATOMIC_TEST_ONLY)
->   		return 0;
->   
->   	for_each_new_crtc_in_state(state, crtc, crtc_state, i) {
->   		s32 __user *fence_ptr;
-> +		bool page_flip_event;
->   
->   		fence_ptr = get_out_fence_for_crtc(crtc_state->state, crtc);
->   
-> -		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT || fence_ptr) {
-> +		page_flip_event = arg->flags & DRM_MODE_PAGE_FLIP_EVENT;
-> +
-> +		/*
-> +		 * A commit with the DRM_MODE_ATOMIC_RESET flag contains
-> +		 * every CRTC of the device or lease, even the ones that are
-> +		 * disabled before and after the commit. Those can't report
-> +		 * a page flip, and drm_atomic_crtc_check() would reject the
-> +		 * whole commit, so don't attach any event to them.
-> +		 */
-> +		if (page_flip_event && !fence_ptr &&
-> +		    (arg->flags & DRM_MODE_ATOMIC_RESET) &&
-> +		    !crtc_state->active) {
-> +			struct drm_crtc_state *old_crtc_state;
-> +
-> +			old_crtc_state = drm_atomic_get_old_crtc_state(state, crtc);
-> +			page_flip_event = old_crtc_state->active;
-> +		}
-> +
-> +		if (page_flip_event || fence_ptr) {
->   			struct drm_pending_vblank_event *e;
->   
->   			e = create_vblank_event(crtc, arg->user_data);
->   			if (!e)
->   				return -ENOMEM;
->   
->   			crtc_state->event = e;
->   		}
->   
-> -		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT) {
-> +		if (page_flip_event) {
->   			struct drm_pending_vblank_event *e = crtc_state->event;
->   
->   			ret = drm_event_reserve_init(dev, file_priv, &e->base,
->   						     &e->event.base);
->   			if (ret) {
-> @@ -1492,11 +1511,12 @@ static int prepare_signaling(struct drm_device *dev,
->   			}
->   
->   			crtc_state->event->base.fence = fence;
->   		}
->   
-> -		c++;
-> +		if (page_flip_event)
-> +			c++;
->   	}
->   
->   	for_each_new_connector_in_state(state, conn, conn_state, i) {
->   		struct drm_writeback_connector *wb_conn;
->   		struct drm_out_fence_state *f;
-> @@ -1671,10 +1691,17 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
->   		drm_dbg_atomic(dev,
->   			       "commit failed: page-flip event requested with test-only commit\n");
->   		return -EINVAL;
->   	}
->   
-> +	if ((arg->flags & DRM_MODE_ATOMIC_RESET) &&
-> +	    (arg->flags & DRM_MODE_PAGE_FLIP_ASYNC)) {
-> +		drm_dbg_atomic(dev,
-> +			       "commit failed: reset cannot be combined with async flip\n");
-> +		return -EINVAL;
-> +	}
-> +
->   	state = drm_atomic_commit_alloc(dev);
->   	if (!state)
->   		return -ENOMEM;
->   
->   	drm_modeset_acquire_init(&ctx, DRM_MODESET_ACQUIRE_INTERRUPTIBLE);
-> @@ -1686,10 +1713,21 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
->   	copied_objs = 0;
->   	copied_props = 0;
->   	fence_state = NULL;
->   	num_fences = 0;
->   
-> +	if (arg->flags & DRM_MODE_ATOMIC_RESET) {
-> +		if (!drm_atomic_implements_create_state(dev)) {
-> +			ret = -EOPNOTSUPP;
-> +			goto out;
-> +		}
-> +
-> +		ret = drm_atomic_commit_fill_with_defaults(file_priv, state);
-> +		if (ret)
-> +			goto out;
-> +	}
-> +
->   	for (i = 0; i < arg->count_objs; i++) {
->   		uint32_t obj_id, count_props;
->   		struct drm_mode_object *obj;
->   
->   		if (get_user(obj_id, objs_ptr + copied_objs)) {
-> diff --git a/drivers/gpu/drm/drm_ioctl.c b/drivers/gpu/drm/drm_ioctl.c
-> index 9039a39c4324..f666a13da6bf 100644
-> --- a/drivers/gpu/drm/drm_ioctl.c
-> +++ b/drivers/gpu/drm/drm_ioctl.c
-> @@ -31,10 +31,11 @@
->   #include <linux/export.h>
->   #include <linux/nospec.h>
->   #include <linux/pci.h>
->   #include <linux/uaccess.h>
->   
-> +#include <drm/drm_atomic.h>
->   #include <drm/drm_auth.h>
->   #include <drm/drm_crtc.h>
->   #include <drm/drm_drv.h>
->   #include <drm/drm_file.h>
->   #include <drm/drm_ioctl.h>
-> @@ -302,10 +303,14 @@ static int drm_getcap(struct drm_device *dev, void *data, struct drm_file *file_
->   		break;
->   	case DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP:
->   		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
->   			     dev->mode_config.async_page_flip;
->   		break;
-> +	case DRM_CAP_ATOMIC_RESET:
-> +		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
-> +			     drm_atomic_implements_create_state(dev);
-> +		break;
->   	default:
->   		return -EINVAL;
->   	}
->   	return 0;
->   }
-> diff --git a/include/uapi/drm/drm.h b/include/uapi/drm/drm.h
-> index bc7ef7684099..b6e2f2edd122 100644
-> --- a/include/uapi/drm/drm.h
-> +++ b/include/uapi/drm/drm.h
-> @@ -793,10 +793,20 @@ struct drm_gem_change_handle {
->    * If set to 1, the driver supports &DRM_MODE_PAGE_FLIP_ASYNC for atomic
->    * commits.
->    */
->   #define DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP	0x15
->   
-> +/**
-> + * DRM_CAP_ATOMIC_RESET
-> + *
-> + * If set to 1, the driver supports the &DRM_MODE_ATOMIC_RESET flag in
-> + * &DRM_IOCTL_MODE_ATOMIC commits. When supported, userspace can pass that
-> + * flag to reset all KMS object states to their defaults before applying
-> + * property changes.
-> + */
-> +#define DRM_CAP_ATOMIC_RESET	0x16
-> +
->   /* DRM_IOCTL_GET_CAP ioctl argument type */
->   struct drm_get_cap {
->   	__u64 capability;
->   	__u64 value;
->   };
-> diff --git a/include/uapi/drm/drm_mode.h b/include/uapi/drm/drm_mode.h
-> index ed1a660a3dfd..571bb7c6804d 100644
-> --- a/include/uapi/drm/drm_mode.h
-> +++ b/include/uapi/drm/drm_mode.h
-> @@ -1326,10 +1326,29 @@ struct drm_mode_destroy_dumb {
->    * To the best of the driver's knowledge, visual artifacts are guaranteed to
->    * not appear when this flag is not set. Some sinks might display visual
->    * artifacts outside of the driver's control.
->    */
->   #define DRM_MODE_ATOMIC_ALLOW_MODESET 0x0400
-> +/**
-> + * DRM_MODE_ATOMIC_RESET
-> + *
-> + * Reset all KMS object states (CRTCs, planes, connectors, color operations)
-> + * to their default values before applying the properties in this commit.
-> + * Properties not explicitly included in the commit will remain at their
-> + * defaults (CRTCs inactive, planes disabled, connectors unbound, etc.).
-> + *
-> + * CRTCs that are disabled before and after the commit won't send any
-> + * &DRM_MODE_PAGE_FLIP_EVENT.
-> + *
-> + * On a lease, only the objects part of that lease are reset. Partial
-> + * pipelines aren't supported: if one of the leased planes or connectors
-> + * is bound to a CRTC that isn't leased, or if a leased CRTC drives a
-> + * plane or a connector that isn't, the commit fails with -ENOENT.
-> + *
-> + * This flag cannot be combined with &DRM_MODE_PAGE_FLIP_ASYNC.
-> + */
-> +#define DRM_MODE_ATOMIC_RESET 0x0800
->   
->   /**
->    * DRM_MODE_ATOMIC_FLAGS
->    *
->    * Bitfield of flags accepted by the &DRM_IOCTL_MODE_ATOMIC IOCTL in
-> @@ -1338,11 +1357,12 @@ struct drm_mode_destroy_dumb {
->   #define DRM_MODE_ATOMIC_FLAGS (\
->   		DRM_MODE_PAGE_FLIP_EVENT |\
->   		DRM_MODE_PAGE_FLIP_ASYNC |\
->   		DRM_MODE_ATOMIC_TEST_ONLY |\
->   		DRM_MODE_ATOMIC_NONBLOCK |\
-> -		DRM_MODE_ATOMIC_ALLOW_MODESET)
-> +		DRM_MODE_ATOMIC_ALLOW_MODESET |\
-> +		DRM_MODE_ATOMIC_RESET)
->   
->   struct drm_mode_atomic {
->   	__u32 flags;
->   	__u32 count_objs;
->   	__u64 objs_ptr;
->
+Fixes: cbec6bd55a45 ("usb: chipidea: move otg related things to otg file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
 
+---
+Changes in v2:
+ - add Cc stable
+---
+ drivers/usb/chipidea/core.c |  5 +++--
+ drivers/usb/chipidea/otg.c  | 17 +++++++++++++----
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
+index a024e11da3b2..d0a140a2a7fe 100644
+--- a/drivers/usb/chipidea/core.c
++++ b/drivers/usb/chipidea/core.c
+@@ -942,10 +942,11 @@ EXPORT_SYMBOL_GPL(ci_hdrc_query_available_role);
+ 
+ static inline void ci_role_destroy(struct ci_hdrc *ci)
+ {
+-	ci_hdrc_gadget_destroy(ci);
+-	ci_hdrc_host_destroy(ci);
++	disable_work_sync(&ci->power_lost_work);
+ 	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
+ 		ci_hdrc_otg_destroy(ci);
++	ci_hdrc_gadget_destroy(ci);
++	ci_hdrc_host_destroy(ci);
+ }
+ 
+ static void ci_get_otg_capable(struct ci_hdrc *ci)
+diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
+index 89a6a37815f0..8ac8969a45f0 100644
+--- a/drivers/usb/chipidea/otg.c
++++ b/drivers/usb/chipidea/otg.c
+@@ -272,12 +272,21 @@ int ci_hdrc_otg_init(struct ci_hdrc *ci)
+  */
+ void ci_hdrc_otg_destroy(struct ci_hdrc *ci)
+ {
+-	if (ci->wq)
+-		destroy_workqueue(ci->wq);
++	disable_irq(ci->irq);
++	if (disable_work_sync(&ci->work)) {
++		ci->id_event = false;
++		ci->b_sess_valid_event = false;
++		/* Balance disable_irq_nosync() performed in ci_otg_queue_work() */
++		enable_irq(ci->irq);
++	}
++
++	if (ci_otg_is_fsm_mode(ci))
++		ci_hdrc_otg_fsm_remove(ci);
+ 
+ 	/* Disable all OTG irq and clear status */
+ 	hw_write_otgsc(ci, OTGSC_INT_EN_BITS | OTGSC_INT_STATUS_BITS,
+ 						OTGSC_INT_STATUS_BITS);
+-	if (ci_otg_is_fsm_mode(ci))
+-		ci_hdrc_otg_fsm_remove(ci);
++	if (ci->wq)
++		destroy_workqueue(ci->wq);
++	enable_irq(ci->irq);
+ }
 -- 
---
-Thomas Zimmermann
-Graphics Driver Developer
-SUSE Software Solutions Germany GmbH
-Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
-GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
-
+2.34.1
 
