@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164319;
-	b=rbLrh52FTHEyKXAus1aHoa6EK5/PJC/v8w95arwoZaQ8BjTUOWclcJN7T5oTtRoYz0Ds
-	 alZadHj3zDeI3VWk9TI1Tsqgu2K/tt48iw0Lb8zLtrBLcKufBCJ2+LsSbwSuRofMBbHgb
-	 OPVUJ4IbC00+6he/JaGyOzz2rNnc3D+CY1lS7xEfejv8D6R14gMoh6IC+WBggkWF0oRsz
-	 KJN98g+7cNg8Wg7RuHvwO13pxkjyQa+oQVB8jyMF5AEYMhma9/DkP4B/2JRSgSro+FohU
-	 iUxdhfd4M//oRnJAyr/OvI3IB6t1j3Kg3/DWv7EIqnwtUaeBd7PqDWP9PPhQ4ReqVvA==
+	t=1796164341;
+	b=by0O02qCl03XcqyX7T+tcjWeHnb4uxWF19k2rOiLcsrUIsrKY6G46nMwGz1LzIZvHkHR
+	 bNR3wZLsXYMk6LKzGA5SV0R42WR4f52Anh6WPwx6sQwX03nsUwLeoJfgmD7Ydfn9k1Oey
+	 9U/3dwB9oQdYs74TjIaN2/HeNdKZW0223nzeFEVC4tyQWKn7+z7pa/5IdbXlXBbR9tjGx
+	 TzMBmxPNtF3CAmgJqTyH+wSZhfzjYsTwH4YcETE23uryrYqFkz9vAfU1wHh2hG2b2VXUn
+	 5UptdVh5WlbCznMsHSJ14WSn6mv6YGIuUHguQKMUUYJQ6oVrhtZgj3AhxVx3/sohi3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164319;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 DKIM-Signature:Mime-Version:Content-Transfer-Encoding:Content-Type:
-	 Date:Message-Id:Cc:To:From:Subject:X-Mailer:References:In-Reply-To:
-	 X-Last-TLS-Session-Version;
-	bh=hsiGTiSAb9VyXoB0dASQQ/IENqoXKARMvvNNP9HJsLk=;
-	b=no/5F6Z7IqeWXYTZoY5pi6wNfN7eiR1AEI+lGw1FFBXPvJYxIsROd4uereK3BCEAuJ1j
-	 iP2sH9uTY0j+5ujPtinZl30masFQNKUT5UrPQK0XsS1mjvMTqYI3FSxshJDVese2XYw5w
-	 rMpGGeeQfZ0BJpvUQ0OZilJIK+tkXr6/n2RVZOORy7JUqr3yFKKuLd8C4veFJuPh4OI1C
-	 82VTAtQqL8UdEGJoxQzr1aj9NzyrsBlktRLCUKhQIWJ/uk+RQ+NnRI4EzOQwBQfsaNbtn
-	 pokJRgVrubVE1jhwx4dbY6RVOthWG2rTkitoQ92IOFjmXpgAFIBqWi0WECU/GQdLuGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164341;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=H33GHc8LjvfuF98nk7B/PGJHZTu3MrGwtyNK4RcmK20=;
+	b=KJRdc5aqT3MhP1+/iZNKgMNf/ncyb4v/+ZJzzFrwXWghr6kt3W4+xrhZFIj+8HYP/bAZ
+	 Y0RW8Ea2oZE3OBctnKAPgyEw28Tmky5rvxtEjXlppLDXqu/RDaxCUmb0TiC5vlfG3t3Vv
+	 QFUdmJ6WnsYaYL4hyh+eKUP4aqBLxS8DGsdlvkVH2TCPceXn3WfxGoyBMQY7Ay/XpdGa4
+	 eDC23fLZGtPMNtRox9cldbe9G1WzEfpKybbVdfiVFRb4bTXMmBwAZwmTE8aI9jZkk9b4K
+	 24IDCWBMVpraXjlOIU28fcWsPaHYXjN5hBCIj5elH86kNm1ba6zpnoeSFfghQJoc3Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marliere.net;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=h897gsP6;
-	arc=none smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzmujCUs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E046606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E046606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179A6606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=h897gsP6
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-451a49abd8aso11533249fac.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:31:58 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164317; x=1796769117;
-        h=in-reply-to:references:subject:from:to:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:dkim-signature
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hsiGTiSAb9VyXoB0dASQQ/IENqoXKARMvvNNP9HJsLk=;
-        b=YqTElQa3Jm4CUu118rb1PnvRCzDbJRf+ABmOm9qRdfPfK1olM/ykypkgFvthb35p84
-         +7CbbJyk//C5ek3CEBIKORKLWCnSlPllg1JEAAF2ggkh9mbI4mD2o8aAMS+3iCT76k2i
-         Fw1gha3b1aO29a7H98O7WIj5H6YywIDxobXu0pS5EOsR1ldJtZWl2b4fa4kyDl1HaaFS
-         kfMaVWRb2Hk+Lu8bPYGGvAHJcwQghsn4UFi+OxQ4STuEXsjyf7+TWQFmttxfabb2oS40
-         1ctL7sO3oanW3evjbit0Ks9bxA5nu7eMKVsLT0aS/nrPQyfZzUofR15Xz0hEtzbwa2TD
-         ESlA==
-X-Forwarded-Encrypted: i=1; AL+hErE3a+XxW/iyijLmqXtFO6f5tsmBwxKuIBuOCsP6JxglQEIdVrt3D5zlbTizfg9p0DHddnocntxW/8mOM+w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/giCwrmvmw1t26+vXSBfqJmjNFbGM5HQQ6k+119lFLmNqyq0GT
-	6OOkiJXOypnR6WnEOKGnEh8kgHsMNqAzBN68E4rK4gVF5H7X7yXD+JuDGrnrJ2ji
-X-Gm-Gg: AZFdTZc+pvUcBJkn0gfJCnfqRI/WO3dvV2W9HVFnj3vUGExG775hfVTMgpXkTNgsALX
-	5v/4Z0mYGNacAvDqGo3yXKuRi4/+8LUwTElgosTX8/88FUcA1ASXSryBWLjIUXWkcZZypM24p3a
-	L6snIgEwba3OerIey2frKYkG8Vy2cniZwzcqfxFLKNgQkkGz9LSUhxgjEMlG5nOCI+oPS/Kmmdq
-	XThIwDPTYRQTPJi7Rol8VyZ86BSJdzV3clR5gzmhu1nt7oQWqDBHbDuS1QGY2ZwVD10rvIQrBaa
-	B/HJmVAzuyum2ncaVlvfLM4mbNwbojA+RlJKf8xdOzT5+FCcfT4qU1JkKdZ+gUaCl1GKSsuO75t
-	5P74DYfHA036xsH4C0Uz4pm1zeKqQkDcQxwoRsaBGNwY6uOJjyJ1np+pTwbSsPM/HNjqlMkuQ1T
-	2u5mz16S9Niq2PdEk4lVxXNXUORPl4wA31xzrtvLVIk2EMXKsdFFmngQvOoullaVtQT35ma2Fqi
-	3GvVsxRXUL1kTdItJFQfFsRxV8E8jV26kPLEVWkPffa4yd9OmdoJyiHodA7KKDTqskUap+GTyG6
-	xD+a0moqxYnFqCDwfMXcTHV89S7GnG4dEqD5yqg11sMknTWpH5K5ilmf6SbHDRlGbcdaXV0madt
-	yA8FUsSwW2dPP6kF9mJjkIIMc8kSaSxTYI0aZCDoLyLE9667nBsAQ
-X-Received: by 2002:a05:6808:50a6:b0:4b9:e65b:8c2c with SMTP id 5614622812f47-57a09006951mr46430857b6e.26.1796164317204;
-        Tue, 01 Dec 2026 14:31:57 -0800 (PST)
-Received: from mail.marliere.net (137.65.66.34.bc.googleusercontent.com. [34.66.65.137])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc61659cb8sm35208331fac.17.2026.12.01.14.31.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:31:56 -0800 (PST)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0657A60C95;
-	Tue, 01 Dec 2026 22:31:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1796164314;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=hsiGTiSAb9VyXoB0dASQQ/IENqoXKARMvvNNP9HJsLk=;
-	b=h897gsP6UkhFj1xJCn0qpsGZgorH3L2eNo4F7hye8iuXfApkx8zY5SinTf/XIbF2Ztp4LP
-	rfUIr0fNHKh+4BOuElXsYeW0NPifK9XjcuEYzyWM1G+R9Bjz59iTV9f6wLVHXwWCmCcYko
-	2WdAlUqavLPtH7WMEUY9GOTX/zZOD84pvZ4KLBijCXmfsGWoR23JXeuXlmqk/0MxPkSQPK
-	tguN8QfQ94CTJJVvpzTxiEVRmvvpkOLE3RtFqchc+nlfJl9U6rIAocXPN0UnsbCq7pWIzn
-	w+8VryhhCsjFQLcrk9D0ZJu5ekNJQnwBc/d1xU6fGmsrrtqVgMqdybnNTOz2vw==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzmujCUs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC671F00898
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:32:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796164340;
+	bh=H33GHc8LjvfuF98nk7B/PGJHZTu3MrGwtyNK4RcmK20=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=MzmujCUsNsmEyJxWlEPxpLGYXgpNYYwVY3BAJbc4wv5d24VwIF7COr1KhRaHpEzVb
+	 i05mkxtpHPNuowOGyjB7zYY9GbqMHdOqKtO4lnmn76z2E5eLIVTiBlqe0rTlgjoxMU
+	 qCFyANnl6Gk1bVj5DwnwGuuFCfg3AXyufsOfBD2i4BOAPsubhJKamDaTBh/jzJY9lN
+	 QyVmqexjOyVrI0njswNSdvU3hckKvSdW48RyrFHx7c6VKsY7U91cTYX4Kvrd0kzVUx
+	 9ai+PChxAkzLVun9eHj/m/6kOuNRB0duiLafxNATvsVKy+U1va38i0ffRY0zHStWmw
+	 UjhYWSPcauBtg==
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c51d016c75dso768466866b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:32:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH+iPMtCO3DSO1+2pC4JZo+qD/3bdcbuv32ghaJyNXBEDwQ+F6geLe/uAgYtsQtYRaUgQjN67OZ+vq9ZTY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xX+hG5YL0jpsvRNn16toHyxV1DZKgTldPoz0OXKQLp+IQqbqy
+	2/PVzwotyZmDI3KYQcQy7tKvqaV/MgMBjNnsvMv1E4rx0p9arOJ4dF0B8kETdNPdxoBHOvoE13U
+	iVoFyzptxGtJvLAsE43T8FmEmb5rVnUY=
+X-Received: by 2002:a17:906:c2d7:b0:c49:b952:5425 with SMTP id
+ a640c23a62f3a-c513ab253eemr2226547766b.45.1796164339395; Tue, 01 Dec 2026
+ 14:32:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,68 +58,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261201-ksmbd-write-fmode-v1-1-2848c4e5b36b@aclaesson.com> <20261201150346.2224260-1-icb@fastmail.org>
+In-Reply-To: <20261201150346.2224260-1-icb@fastmail.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 2 Dec 2026 07:32:07 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd__7FNG4wwqK4FXuTYCf7POzRE00n=boUUnfZr6481R6A@mail.gmail.com>
+X-Gm-Features: Aa3M54rUefyddOBVJX_Ep3zGirbSK1eftU3G77zC9y2paptelBqs1xzj6BZGedE
+Message-ID: <CAKYAXd__7FNG4wwqK4FXuTYCf7POzRE00n=boUUnfZr6481R6A@mail.gmail.com>
+Subject: Re: [PATCH] ksmbd: refuse to write to a handle that is not open for writing
+To: andreas@aclaesson.com, Ian Bridges <icb@fastmail.org>
+Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
+	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 19:31:49 -0300
-Message-Id: <DN9R3WLBPNIM.3L8LP9B4LJD4R@marliere.net>
-Cc: <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>, "Shuah Khan"
- <shuah@kernel.org>, "David Ahern" <dsahern@kernel.org>, "David S. Miller"
- <davem@davemloft.net>, "Hangbin Liu" <hangbin.liu@linux.dev>,
- =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmU=?= <ricardo@marliere.net>
-From: =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmU=?= <ricardo@marliere.net>
-Subject: Re: [PATCH v2 0/2] selftests: add option to print the time spent
- per test
-X-Mailer: aerc 0.22.0-54-g53c95c98ab7f
-References: <20261120-kselftest-run-timer-v2-0-9802690a370b@xs4all.nl>
-In-Reply-To: <20261120-kselftest-run-timer-v2-0-9802690a370b@xs4all.nl>
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri Nov 20, 2026 at 8:25 AM -03, Jori Koolstra (CIQ) wrote:
-> For CI/CD purposes it is useful to know how much time each selftest
-> took to complete, for instance, to know which suites to run for a
-> quick-fail diagnostic, or what percentage of tests you can expect to
-> complete on a paricular --override-timeout value.
+On Wed, Dec 2, 2026 at 12:03=E2=80=AFAM Ian Bridges <icb@fastmail.org> wrot=
+e:
 >
-> Add a -T/--timed option to run_kselftest.sh. When it is set, run_one()
-> prints a KTAP diagnostic line with the elapsed wall-clock time just
-> before the result line of each test that is actually run, e.g.:
+> I tested this on ksmbd-for-next 87ff512becd4 on x86_64 with KASAN. A
+> client opened a character device node and a block device node in a
+> share with read and write access and sent a WRITE to each. Without
+> the patch the warning above appeared and both WRITEs failed with
+> STATUS_INVALID_HANDLE. With the patch both failed with
+> STATUS_ACCESS_DENIED and no warning appeared. A WRITE to a FIFO and
+> to a regular file still succeeded. smbtorture gives the same results
+> as on the base, and KASAN reported nothing.
 >
->       # selftests: timers: nanosleep
->       # time: 12.34s
->       ok 3 selftests: timers: nanosleep
->
-> The other patch of runner.sh fixes a bug when using --netns in
-> run_kselftest.sh.
->
-> Signed-off-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
-> ---
-> Changes in v2:
-> - Dropped convention change from the series (as Shuah requested)
-> - Link to v1: https://lore.kernel.org/r/20261118-kselftest-run-timer-v1-0=
--53a838b2d62b@xs4all.nl
->
-> ---
-> Jori Koolstra (CIQ) (2):
->       selftests: pass the timeout override to tests run in a netns
->       selftests: add option to print the time spent per test
->
->  tools/testing/selftests/kselftest/runner.sh | 21 +++++++++++++++++++++
->  tools/testing/selftests/run_kselftest.sh    |  8 ++++++++
->  2 files changed, 29 insertions(+)
-
-For the series,
-
-Reviewed-by: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
-
+> Reviewed-by: Ian Bridges <icb@fastmail.org>
+> Tested-by: Ian Bridges <icb@fastmail.org>
+Applied it to #ksmbd-for-next.
 Thanks!
-
-
-> ---
-> base-commit: 65e4fd942f72a9dba0e4e257290c4fa1aa756854
-> change-id: 20261117-kselftest-run-timer-df3ac531652e
->
-> Best regards,
-
-
