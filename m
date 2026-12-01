@@ -1,89 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144079;
-	b=oP9QguPB0nKqyAJsimgc05KaJGNgMhPvVDDA3tbAOX4qaNSyjNDrfoDxSt3j8CLgxOQy
-	 BZLJHBotejoojt1J/OJkGBbGr4/Q7BzPACYvVHcQmroGiQeyy5HeJd1g40b8OjRKwPa8t
-	 Pad0mBuvDBgqQkSDkjprJ0pONm0bSQC8NjFxKLLoOY3z0gJ6s2Kn0XKVT2AihAIIqloer
-	 jo9GNch9f/ICRmAkyi+w9ec5V5MdF9N5rY6lrht0k8h6Qf7S88vCEnGYMhsS0z9Y/VAeQ
-	 zRt7/0Xzf5P8+mVMvP/rK1+wxFKXByNvGlZk9Q07A+Hkc3x9nUrdnwe3Famlqd2Pm7g==
+	t=1796144091;
+	b=aB2T52x6tC1+czMKjom/2v1D6kg6y14bdl+Vpr3wnrk/5Ek5ibZq9yfk5qFs/JRtAmFD
+	 A8RDdRToPQVmTeVvBjst6JSHjx0Ih3SKT06Me1P7Mb/NUIpMr9wrYBobRiHu1hham2wVh
+	 x4doP+fJdilBOhgt1qrE0iDI5NSMp4T9+PfxQhU393WF61AwmAWT924qsucqGzpW9Vj8+
+	 76O3wJ96p4NuD3PBSQKGIXrsBWU++3saO3rGcvGvDOYKa+ZYupLl1Jhj4TU1zuVIYU4Gp
+	 mnk0D2ylwNkU7KfCxljPEJVdo+gY/LfTYR7qxh8rktRacIL6Zy8vW70bhDcKMRscGZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144079;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
-	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=e6RZqTgvBg+KbYi74rjSkUIh5486jPHXtSqkoB+KyXI=;
-	b=Zhlf2HnYO3hACvw2ujS3vR79B7NGZewOH0CN497uo718W/DHR/5QILfchqTA2yURqQ2m
-	 epp101F4LxdRUyE3nmMwtqMQb6iwZM0nJitDIPKoToFcmAZAmBHYdkeDy1BPBMNxWVRTA
-	 TAEQTj7DdR3924VjzNLkgFfJjGzOvoTrt8+S/9xWk29hYPydp9HrlTS+olFITdUCfgVA8
-	 CKeiSQnzU7DCaDrQTOsnTpfk+D+i2aUtwQ9f3GSpkcOsYdSuTqodAb2WbX8Bg8LhAjFmg
-	 99hDj4Hbw8NNE6tdfENMQr6+oGqU/+2/m6HBOh1Wy6LQuIJn3ys3JC9EYVYfT6tUy5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144091;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RvI6PUn01DsFVT7AfZ3zKv2MG+GPEfDg1dxk9ajuNYk=;
+	b=T3Ubon0DRpSMC1kfCOIdbSEwlFF7E1FKN9I7KaBZj8jWKcXDnXwqeoFCWYNcvve88DFO
+	 IEeq53lsvK2QPm90pOAl7btdNzOYHcS3TrvZhk2+WtJTooewF9thUALFrawdIhUCYWxKK
+	 hNofJcjzF60kYXeErN6n3MhRJWbNJBvyycPBMVpjGdQ+1Zj4Wk2q2mkHVCqIOLA4RsCdP
+	 EdGI0/1FXdnZadF/660FET6Z4s0oUEmUtrwAb0zkTHPnEurbgqxPhcTO/OM+q8c3LJL+c
+	 UppC8mKBg9zuBioSwurPEA/2sSJT2JeC0VGAgFuf4AeYh67R+EAXE2ybE26zXb96KCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FE7OD2dP;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dLoQezXC;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7C8606A338;
-	Tue,  1 Dec 2026 16:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7C8606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97C0606A327;
+	Tue,  1 Dec 2026 16:54:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97C0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FE7OD2dP
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165436epoutp044d0bb4135c8042c3bb91530297287a6c~tL4WAgcPy2702227022epoutp04o;
-	Tue,  1 Dec 2026 16:54:36 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165436epoutp044d0bb4135c8042c3bb91530297287a6c~tL4WAgcPy2702227022epoutp04o
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796144076;
-	bh=e6RZqTgvBg+KbYi74rjSkUIh5486jPHXtSqkoB+KyXI=;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dLoQezXC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796144089;
+	bh=CjEB0sUp+qSSqUnfq1FR3uRkHgz+31Fja48NaK3RINE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FE7OD2dPAIDJ6oRTTkxIuYmJqByi0oeowWJjNrlLZdiiIPv/wA5jA6hNwGvAAn2eS
-	 37FBX0NgZNPwlwjrhPmIbC1HsCTGHcml2AmaIkEmx/Ptt7E22G6VyBQRQJWnTnw8ku
-	 INiutJFaY99ynwtE3hWnvhAog8cJp27JEJXH1rRw=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
-	20261201165436epcas5p40a6fa1ee96b6e9e65537d0e270efdbd9~tL4VQb-sK2600226002epcas5p4R;
-	Tue,  1 Dec 2026 16:54:36 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.95]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6SC29Ysz2SSKY; Tue,  1 Dec
-	2026 16:54:35 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064~tLKvavfyf1015210152epcas5p4T;
-	Tue,  1 Dec 2026 16:02:23 +0000 (GMT)
-Received: from green245.samsungds.net (unknown [107.99.41.245]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160218epsmtip1eae608006ea98afad8d07c4e1c18185e~tLKrVjh6U1078510785epsmtip1Y;
-	Tue,  1 Dec 2026 16:02:18 +0000 (GMT)
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
-	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
-	Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
-	Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
-	<djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
-	<tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
-	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
- Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
-	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Anuj Gupta
-	<anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
-	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 05/13] io_uring/dma-buf: switch to tag file filtering
-Date: Tue,  1 Dec 2026 21:29:25 +0530
-Message-Id: <20261201155938.3028275-6-nj.shetty@samsung.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	b=dLoQezXCl6Lab2OLXaIjRbrQ/aRwrkkINf+l636Bv/EcgPA31vYvmK9Bxk0IwwzGI
+	 5SQ96bctRnBFdO0V47AGjFz13QJgkOR8piKLefoiGp4KxIVVN6u8y10jDro9l1CBKD
+	 ececcXDmn/cETjd5ogR3M3nL2qmwQd31f0P0p+vCdlK3ZLzvEe6SuknW46q3uJSU6+
+	 TzqH6QXTxI8TK6CHCEPyGWQjpsETsvfpFzffRJeG40K1B+25i8zy4YQHT4ATuhtBBL
+	 4KJpaX5WEpeKnVC3v+j8Lp3ALkglJxEEfmurxkt5QRoawINXDV0wY4majGr7ZfxF2e
+	 pA4Lox9qjg04g==
+Received: from benjamin-XPS-13-9310.home (unknown [100.64.1.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: benjamin.gaignard)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D45EE17E0390;
+	Tue, 01 Dec 2026 17:54:48 +0100 (CET)
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: nicolas.dufresne@collabora.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	heiko@sntech.de
+Cc: linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kernel@collabora.com,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Subject: [PATCH v1 2/2] media: verisilicon: Get ride of hantro_vp9_decoded_buffer_info structure
+Date: Tue,  1 Dec 2026 17:54:42 +0100
+Message-ID: <20261201165442.235578-3-benjamin.gaignard@collabora.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
+References: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,85 +77,190 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064
-References: <20261201155938.3028275-1-nj.shetty@samsung.com>
-	<CGME20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064@epcas5p4.samsung.com>
 
-From: Pavel Begunkov <asml.silence@gmail.com>
+Remove hantro_vp9_decoded_buffer_info structure to simplify driver code.
+Only compute once luma, chroma and motion vectors buffer addresses.
 
-Instead of enforcing that a dma-buf-io context is used only with the
-registered file, allow sharing it between files with the same tag.
-Drop the reference to that file, so it can be closed while the buffer
-stays registered.
-
-Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
+Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 ---
- io_uring/dma-buf.c | 3 +--
- io_uring/dma-buf.h | 6 ++----
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ drivers/media/platform/verisilicon/hantro.h   | 15 +----
+ .../platform/verisilicon/hantro_g2_vp9_dec.c  | 63 ++++++++-----------
+ 2 files changed, 29 insertions(+), 49 deletions(-)
 
-diff --git a/io_uring/dma-buf.c b/io_uring/dma-buf.c
-index fd9b8769818a..fe735a8773b7 100644
---- a/io_uring/dma-buf.c
-+++ b/io_uring/dma-buf.c
-@@ -4,7 +4,6 @@ static inline void io_release_dmabuf(void *priv)
- {
- 	struct io_buf_dma *bd = io_priv_to_dmabuf(priv);
- 
--	fput(bd->target_file);
- 	dma_buf_io_ctx_release(bd->ctx);
- 	kfree(bd);
- }
-@@ -52,13 +51,13 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
- 	if (ret)
- 		goto err;
- 
--	bd->target_file = target_file;
- 	imu->len = dmabuf->size;
- 	imu->release = io_release_dmabuf;
- 	imu->priv = bd;
- 	imu->flags = IO_REGBUF_F_DMABUF;
- 	imu->dir = IO_BUF_DEST | IO_BUF_SOURCE;
- 	dma_buf_put(dmabuf);
-+	fput(target_file);
- 	return 0;
- err:
- 	kfree(bd);
-diff --git a/io_uring/dma-buf.h b/io_uring/dma-buf.h
-index 051483991090..eb4ce2348be2 100644
---- a/io_uring/dma-buf.h
-+++ b/io_uring/dma-buf.h
-@@ -9,7 +9,6 @@
- 
- struct io_buf_dma {
- 	struct dma_buf_io_ctx		*ctx;
--	struct file			*target_file;
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index bf99187ba7c6..08c85053cebe 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -323,24 +323,15 @@ struct hantro_postproc_regs {
+ 	struct hantro_reg input_height_ext;
  };
  
- static inline struct io_buf_dma *io_priv_to_dmabuf(void *data)
-@@ -63,11 +62,10 @@ static inline int io_import_dmabuf_map(struct io_kiocb *req,
- 				struct io_mapped_ubuf *imu,
- 				size_t len, size_t offset)
- {
--	struct io_buf_dma *bd = io_buf_to_dmabuf(imu);
+-struct hantro_vp9_decoded_buffer_info {
+-	/* Info needed when the decoded frame serves as a reference frame. */
+-	unsigned short width;
+-	unsigned short height;
+-	size_t chroma_offset;
+-	size_t mv_offset;
+-	u32 bit_depth : 4;
+-};
 -
- 	if (!IS_ENABLED(CONFIG_DMA_SHARED_BUFFER))
- 		return -EOPNOTSUPP;
--	if (req->file != bd->target_file)
-+	if (unlikely(!dma_buf_io_file_compatible(io_buf_to_dmabuf(imu)->ctx,
-+						 req->file)))
- 		return -EBADF;
- 	io_req_set_flags(req, REQ_F_DMABUF);
- 	iov_iter_dmabuf_map(iter, ddir, NULL, offset, len);
+ struct hantro_decoded_buffer {
+ 	/* Must be the first field in this struct. */
+ 	struct v4l2_m2m_buffer base;
++	unsigned short width;
++	unsigned short height;
+ 	dma_addr_t luma_addr;
+ 	dma_addr_t chroma_addr;
+ 	dma_addr_t mv_addr;
+-	union {
+-		struct hantro_vp9_decoded_buffer_info vp9;
+-	};
++	int bit_depth;
+ };
+ 
+ /* Logging helpers */
+diff --git a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
+index 78100d1c7e85..8de51e94997b 100644
+--- a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
+@@ -109,9 +109,9 @@ get_ref_buf(struct hantro_ctx *ctx, struct vb2_v4l2_buffer *dst, u64 timestamp)
+ static void update_dec_buf_info(struct hantro_decoded_buffer *buf,
+ 				const struct v4l2_ctrl_vp9_frame *dec_params)
+ {
+-	buf->vp9.width = dec_params->frame_width_minus_1 + 1;
+-	buf->vp9.height = dec_params->frame_height_minus_1 + 1;
+-	buf->vp9.bit_depth = dec_params->bit_depth;
++	buf->width = dec_params->frame_width_minus_1 + 1;
++	buf->height = dec_params->frame_height_minus_1 + 1;
++	buf->bit_depth = dec_params->bit_depth;
+ }
+ 
+ static void update_ctx_cur_info(struct hantro_vp9_dec_hw_ctx *vp9_ctx,
+@@ -129,22 +129,18 @@ static void config_output(struct hantro_ctx *ctx,
+ 			  struct hantro_decoded_buffer *dst,
+ 			  const struct v4l2_ctrl_vp9_frame *dec_params)
+ {
+-	dma_addr_t luma_addr, chroma_addr, mv_addr;
+-
+ 	hantro_reg_write(ctx->dev, &g2_out_dis, 0);
+ 	if (!ctx->dev->variant->legacy_regs)
+ 		hantro_reg_write(ctx->dev, &g2_output_format, 0);
+ 
+-	luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
+-	hantro_write_addr(ctx->dev, G2_OUT_LUMA_ADDR, luma_addr);
++	dst->luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
++	hantro_write_addr(ctx->dev, G2_OUT_LUMA_ADDR, dst->luma_addr);
+ 
+-	chroma_addr = luma_addr + hantro_g2_chroma_offset(ctx);
+-	hantro_write_addr(ctx->dev, G2_OUT_CHROMA_ADDR, chroma_addr);
+-	dst->vp9.chroma_offset = hantro_g2_chroma_offset(ctx);
++	dst->chroma_addr = dst->luma_addr + hantro_g2_chroma_offset(ctx);
++	hantro_write_addr(ctx->dev, G2_OUT_CHROMA_ADDR, dst->chroma_addr);
+ 
+-	mv_addr = luma_addr + hantro_g2_motion_vectors_offset(ctx);
+-	hantro_write_addr(ctx->dev, G2_OUT_MV_ADDR, mv_addr);
+-	dst->vp9.mv_offset = hantro_g2_motion_vectors_offset(ctx);
++	dst->mv_addr = dst->luma_addr + hantro_g2_motion_vectors_offset(ctx);
++	hantro_write_addr(ctx->dev, G2_OUT_MV_ADDR, dst->mv_addr);
+ }
+ 
+ struct hantro_vp9_ref_reg {
+@@ -163,24 +159,20 @@ static void config_ref(struct hantro_ctx *ctx,
+ 		       u64 ref_ts)
+ {
+ 	struct hantro_decoded_buffer *buf;
+-	dma_addr_t luma_addr, chroma_addr;
+ 	u32 refw, refh;
+ 
+ 	buf = get_ref_buf(ctx, &dst->base.vb, ref_ts);
+-	refw = buf->vp9.width;
+-	refh = buf->vp9.height;
++	refw = buf->width;
++	refh = buf->height;
+ 
+ 	hantro_reg_write(ctx->dev, &ref_reg->width, refw);
+ 	hantro_reg_write(ctx->dev, &ref_reg->height, refh);
+ 
+-	hantro_reg_write(ctx->dev, &ref_reg->hor_scale, (refw << 14) / dst->vp9.width);
+-	hantro_reg_write(ctx->dev, &ref_reg->ver_scale, (refh << 14) / dst->vp9.height);
+-
+-	luma_addr = hantro_get_dec_buf_addr(ctx, &buf->base.vb.vb2_buf);
+-	hantro_write_addr(ctx->dev, ref_reg->y_base, luma_addr);
++	hantro_reg_write(ctx->dev, &ref_reg->hor_scale, (refw << 14) / dst->width);
++	hantro_reg_write(ctx->dev, &ref_reg->ver_scale, (refh << 14) / dst->height);
+ 
+-	chroma_addr = luma_addr + buf->vp9.chroma_offset;
+-	hantro_write_addr(ctx->dev, ref_reg->c_base, chroma_addr);
++	hantro_write_addr(ctx->dev, ref_reg->y_base, buf->luma_addr);
++	hantro_write_addr(ctx->dev, ref_reg->c_base, buf->chroma_addr);
+ }
+ 
+ static void config_ref_registers(struct hantro_ctx *ctx,
+@@ -215,15 +207,12 @@ static void config_ref_registers(struct hantro_ctx *ctx,
+ 			.c_base = G2_REF_CHROMA_ADDR(5),
+ 		},
+ 	};
+-	dma_addr_t mv_addr;
+ 
+ 	config_ref(ctx, dst, &ref_regs[0], dec_params, dec_params->last_frame_ts);
+ 	config_ref(ctx, dst, &ref_regs[1], dec_params, dec_params->golden_frame_ts);
+ 	config_ref(ctx, dst, &ref_regs[2], dec_params, dec_params->alt_frame_ts);
+ 
+-	mv_addr = hantro_get_dec_buf_addr(ctx, &mv_ref->base.vb.vb2_buf) +
+-		  mv_ref->vp9.mv_offset;
+-	hantro_write_addr(ctx->dev, G2_REF_MV_ADDR(0), mv_addr);
++	hantro_write_addr(ctx->dev, G2_REF_MV_ADDR(0), mv_ref->mv_addr);
+ 
+ 	hantro_reg_write(ctx->dev, &vp9_last_sign_bias,
+ 			 dec_params->ref_frame_sign_bias & V4L2_VP9_SIGN_BIAS_LAST ? 1 : 0);
+@@ -321,8 +310,8 @@ config_tiles(struct hantro_ctx *ctx,
+ 	if (dec_params->tile_cols_log2 || dec_params->tile_rows_log2) {
+ 		unsigned int tile_r = (1 << dec_params->tile_rows_log2);
+ 		unsigned int tile_c = (1 << dec_params->tile_cols_log2);
+-		unsigned int sbs_r = hantro_vp9_num_sbs(dst->vp9.height);
+-		unsigned int sbs_c = hantro_vp9_num_sbs(dst->vp9.width);
++		unsigned int sbs_r = hantro_vp9_num_sbs(dst->height);
++		unsigned int sbs_c = hantro_vp9_num_sbs(dst->width);
+ 
+ 		if (tile_r != vp9_ctx->last_tile_r || tile_c != vp9_ctx->last_tile_c ||
+ 		    sbs_r != vp9_ctx->last_sbs_r || sbs_c != vp9_ctx->last_sbs_c)
+@@ -334,8 +323,8 @@ config_tiles(struct hantro_ctx *ctx,
+ 		rows = tile_r;
+ 		hantro_reg_write(ctx->dev, &g2_tile_e, 1);
+ 	} else {
+-		tile_mem[0] = hantro_vp9_num_sbs(dst->vp9.width);
+-		tile_mem[1] = hantro_vp9_num_sbs(dst->vp9.height);
++		tile_mem[0] = hantro_vp9_num_sbs(dst->width);
++		tile_mem[1] = hantro_vp9_num_sbs(dst->height);
+ 
+ 		cols = 1;
+ 		rows = 1;
+@@ -487,10 +476,10 @@ static void config_picture_dimensions(struct hantro_ctx *ctx, struct hantro_deco
+ {
+ 	u32 pic_w_4x4, pic_h_4x4;
+ 
+-	hantro_reg_write(ctx->dev, &g2_pic_width_in_cbs, (dst->vp9.width + 7) / 8);
+-	hantro_reg_write(ctx->dev, &g2_pic_height_in_cbs, (dst->vp9.height + 7) / 8);
+-	pic_w_4x4 = roundup(dst->vp9.width, 8) >> 2;
+-	pic_h_4x4 = roundup(dst->vp9.height, 8) >> 2;
++	hantro_reg_write(ctx->dev, &g2_pic_width_in_cbs, (dst->width + 7) / 8);
++	hantro_reg_write(ctx->dev, &g2_pic_height_in_cbs, (dst->height + 7) / 8);
++	pic_w_4x4 = roundup(dst->width, 8) >> 2;
++	pic_h_4x4 = roundup(dst->height, 8) >> 2;
+ 	hantro_reg_write(ctx->dev, &g2_pic_width_4x4, pic_w_4x4);
+ 	hantro_reg_write(ctx->dev, &g2_pic_height_4x4, pic_h_4x4);
+ }
+@@ -837,8 +826,8 @@ config_registers(struct hantro_ctx *ctx, const struct v4l2_ctrl_vp9_frame *dec_p
+ 	else
+ 		mv_ref = dst;
+ 
+-	resolution_change = dst->vp9.width != last->vp9.width ||
+-			    dst->vp9.height != last->vp9.height;
++	resolution_change = dst->width != last->width ||
++			    dst->height != last->height;
+ 
+ 	/* configure basic registers */
+ 	hantro_reg_write(ctx->dev, &g2_mode, VP9_DEC_MODE);
 -- 
-2.47.3
+2.53.0
 
