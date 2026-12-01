@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.217.193.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160139;
-	b=SdAQj3o1QkwYUzzVgJ/lVAtvZCx/ceE/9bT3K1tF+rKXOwjnLTz6ORJr+8qDwP35qbYv
-	 +RvmNxeTMO3VRILgaZSv/4NZA2dlo0qoB6lk3zzltyxrcgM4RCiylf2U3HraeqiCEDjz3
-	 AHN8f6HTVySkQHA46sqs10C5lsGQKp10eJ4wJZ7w7eDns4H1iIQorgWO/jaYtURLeEkgI
-	 5+1X/5pkgFoS/azszkYjg5C0PgQ2Yg+0lMIvYIwbpHUGKboFxC7XcUcPin5ZArQ6T1Sw8
-	 2mn6HXbyQIY6esVS7iTZEZ/5DePDbZv/rtfT0AcvHqH2UHsUba3Pk1YiQIT0mq8kTZg==
+	t=1796160141;
+	b=0nqV7PYeazVNSihdwDaWgfLC6BwLdQ9RGf5+hnOSYmDBKkSDTI+KgJSBUEHJ5atK7pqi
+	 58hTa3TwndtAZ48nKPL3FEFgN3FInU0qv/TfESYR80OXzxSpi028G1SS2gxTIzuJd1m45
+	 SGgjDIO1OqT9MJIPY2unR/zjNRcYCstn+q2U4WBE/6uTcQb3mOxJNaC7x/h2baws2Z2j6
+	 LwDrtBQgcPUezd50oTaM43VV2zdqiP92imd1LvwHF0BMGBxate39dNQFtYToZ5pATy3W3
+	 DWOzUQa+2YzFLp48+ntZkd9qh2U3BXAtgMigzARO8nmDyAxWDUFbcFKqpYX7QdXd0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160139;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:
-	 X-Hostingpalvelu-MailScanner-Information:
-	 X-Hostingpalvelu-MailScanner-ID:X-Hostingpalvelu-MailScanner:
-	 X-Hostingpalvelu-MailScanner-SpamCheck:
-	 X-Hostingpalvelu-MailScanner-From:X-Spam-Status:X-Spam-Flag:
-	 X-AntiAbuse;
-	bh=l28pBYor53J47ov14kftc7UnepsWlMHm+Kf9Oookn/Q=;
-	b=TfqXnzb+Qwd8TnSawxP1Mp5OM6CfTBAtEbc2AZRzhxfYdJIiC3kUKAyc90luwZ5srjFG
-	 LoKbk/nDeoFYSiSGiIjTAqPccMgBhYLHPxuFoQnMbPZjaf2s0lLa5Ne7BF6foz1Q0iy+G
-	 Pao3T5kodrC9yrrovhPmdsSeJRvXUwDLaJ0zVs0nyqvhojB6MSnnkGSUA4cCD5NPr4Ikw
-	 rjvwXVJmUsgDmqpaoOaFSzGgWPng/TcTT+iNDbS8elZYZUZ+TWufz3XPNqo5X8XIH+3Rk
-	 QqxtgtpOFi9XV6zUswGJdnmR0+ZKssIh/qq9qrV1fTtDwKk24zRW5XE++5BFkMXEqHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160141;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7f4iaZ+PPXUISIo5+vV3/rO6o0jGoC/5UbQ+uV8MHPc=;
+	b=0qHqxQDuKxHpCyfJOaeJL2mc3dgnO+l+oMLRhnM5SQoo9EhWypjmb25LxfufRh6H96Zd
+	 VDbl4/b6pTlJk9aAZAgKactkn6sXltYn4uIoykjAwVZ+Q7pK77HmcgU0cOtyFY8nidqP0
+	 skpjPhPn6lAYLtvCF+vKNGgqjXz0j9u+4Hb0ZQ60Cyf3Jb8TtO3ZCPgwN1o3VoHRbK6WX
+	 DDFR+laqxIj1NpHGHBC+4wDlNNzrCNn7aFi9pNeLUH/1sQiXQxI8iCFOLI/EvJ+WRDhCu
+	 4gcHVs5FUTs5LPRDd06PAejw8hPJojjKMWhh/pN4L7p6fTdX7cEi505KxIo1DiLjydA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bitmer.com;
-	spf=pass smtp.mailfrom=bitmer.com;
-	dkim=pass header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=TDe1xI9p;
-	arc=none smtp.remote-ip=31.217.193.162
-Received: from wp23.hostingpalvelu.fi (wp23.hostingpalvelu.fi [31.217.193.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feZOnMqA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453C8606A680
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 453C8606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmer.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmer.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED054606A332;
+	Tue,  1 Dec 2026 21:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bitmer.com header.i=@bitmer.com header.a=rsa-sha256 header.s=default header.b=TDe1xI9p
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitmer.com;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=l28pBYor53J47ov14kftc7UnepsWlMHm+Kf9Oookn/Q=; b=TDe1xI9pJhq0BbeeBCSWWNx7iV
-	7gCO2lJmo9JO3bf8aPeddh/DqGsx9mI4RJQw2y8QIVOWLPFh2w8b/Bglc5r2FTxiJ+F+p8RY7p40G
-	In9HE8aOmnAWXBtpBfXLaDxPR79pIseZSIuUtOWY2UxOa/4Fa9MbJCHITvaOv09pg06n1w/GQuo7r
-	JD8HNOTWDq/XnI1YDNWuqhl7jBvUGlswAWwEsm99LFV9Iizz2N+7X8CDuWVLJ79AH0oITRyqKg84N
-	CnGFNCja8aGn0NZeFcCxM/YNivZHd2VPeqB+6CfDbRlxigHv3KqryNn5m3BSQVrYM83/Jx8MOQJD0
-	zd8sR5kg==;
-Received: from 91-153-158-177.elisa-laajakaista.fi ([91.153.158.177]:39754 helo=[192.168.0.14])
-	by wp23.hostingpalvelu.fi with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.97.1)
-	(envelope-from <jarkko.nikula@bitmer.com>)
-	id 1xYVIX-0000000DJ0s-0Nvo;
-	Tue, 01 Dec 2026 22:22:01 +0100
-Message-ID: <abcd4b07-d108-4c9f-ac63-42a5d2b4a544@bitmer.com>
-Date: Tue, 1 Dec 2026 23:22:00 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=feZOnMqA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CB601F00893;
+	Tue,  1 Dec 2026 21:22:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796160140;
+	bh=7f4iaZ+PPXUISIo5+vV3/rO6o0jGoC/5UbQ+uV8MHPc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=feZOnMqA+2xIwqLWZTx5nU5cbKm4ONQFD/h88Cz4N2dmlDqVpCweg81dsz6Cp7Bto
+	 2SKa4FDNcksNiM7xBa95VQeqkScb36TPh5DgXiphYABv1RHnkQRyfcZIYEhOxM/Ahn
+	 vKgbicM1d33uQ2aQdzp5QqWpGIREZg31BCWPHgmJNOH4ecdFBCpI9GO/Qx8n8QBE+d
+	 NNHMwfKA6s2WEt9gkNQKqvzV1ZCr9jBz3tqSmDZqETGFk8efrWQ5QCaBga3kB89pNE
+	 UOgq/V4A4MPYpIflciNAYMn4AayPmbPv7o5xuhaJgzwN/4e1DrKUT2uflgT0bem+b9
+	 ilPfUWXx7DJHQ==
+Subject: Re: [PATCH net-next v17 12/15] net: dsa: realtek: rtl8365mb: make
+ L2/LUT access work on family D
+From: netdev-bot+sashiko@kernel.org
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Tue, 01 Dec 2026 21:22:19 +0000
+Message-ID: <179616013922.3146.10969022930919746599@kernel.org>
+In-Reply-To: <6e1e7c6b-383d-48fa-ad72-b69ce9620f76@yahoo.com>
+References: <6e1e7c6b-383d-48fa-ad72-b69ce9620f76@yahoo.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,139 +67,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-To: Joseph Telaak <joseph@telaak.dev>, Sen Wang <sen@ti.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
- <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev>
-Content-Language: en-US
-From: Jarkko Nikula <jarkko.nikula@bitmer.com>
-In-Reply-To: <20261130-omap-mcbsp-tdm-slot-v3-2-f2ab4752fb03@telaak.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Hostingpalvelu-MailScanner-Information: Please contact the ISP for more information
-X-Hostingpalvelu-MailScanner-ID: 1xYVIX-0000000DJ0s-0Nvo
-X-Hostingpalvelu-MailScanner: Found to be clean
-X-Hostingpalvelu-MailScanner-SpamCheck: not spam, SpamAssassin (score=0.711,
-	required 5, ALL_TRUSTED -1.00, KAM_DMARC_QUARANTINE 1.50,
-	KAM_DMARC_STATUS 0.01, KAM_MANYTO 0.20, TVD_RCVD_IP 0.00)
-X-Hostingpalvelu-MailScanner-From: jarkko.nikula@bitmer.com
-X-Spam-Flag: NO
-X-AntiAbuse: Primary Hostname - wp23.hostingpalvelu.fi ; Original Domain - vger.kernel.org ; Sender Address Domain - bitmer.com
 
-Hi
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 12/1/26 2:01 AM, Joseph Telaak wrote:
-> As bit clock and frame provider, McBSP sizes the frame from the SRG
-> input, the set_clkdiv() divider and the rate. Only a machine driver can
-> call set_clkdiv(), so with simple-audio-card or audio-graph-card the
-> divider stays 1 and the bit clock runs at the full SRG input: 96 MHz on
-> OMAP3, a 2000-bit frame at 48 kHz.
->
-> Implement set_tdm_slot() so these cards can ask for a frame of slots x
-> slot_width bit clocks with dai-tdm-slot-num and dai-tdm-slot-width.
-> hw_params() then picks the divider for the rate. McBSP sends a frame's
-> words back to back, so a sample must fill its slot and the channels fill
-> the active slots, which must be the low ones. Both directions share the
-> frame, so non-empty TX and RX masks need the same number of slots, and
-> I2S or left-justified need two slots. Slots McBSP can't do are refused
-> when they are set, and a slot count I2S can't use at open. As clock
-> consumer, the slots are checked but have no effect.
->
-> startup() pins the channels and sample width to the slots. If the sysclk
-> was set outside a stream, as simple-audio-card does at init, it also
-> limits the rates to those the sysclk divides to within 0.1%, the IEC
-> 60958 level II clock tolerance. hw_params() checks the stream against
-> the slots and the sysclk, including one a card sets in hw_params(). With
-> the SRG on CLKS, the fclk mux on OMAP2 and later, the sysclk must be
-> that clock's rate: McBSP has no MCLK output, so simple-card's mclk-fs,
-> which passes rate x fs, is refused instead of giving a wrong bit clock.
-> This is checked in hw_params(), not in set_dai_sysclk():
-> simple-audio-card sets the sysclk before the format and the slots.
->
-> Both directions share the sample rate generator: once a stream is
-> configured, until its hw_free(), the other direction must use the same
-> rate and the sysclk can't change, not even for that stream's next
-> hw_params(). Otherwise a stream on its own reprograms McBSP on each
-> hw_params(). The slots can't change while McBSP is configured. This
-> applies only when McBSP provides both clocks from the SRG, which is why
-> the core's symmetric_rate isn't used: as clock consumer, the directions
-> can run at different rates. Without slots nothing changes.
->
-> Tested on an OMAP3630 board whose McBSP4 drives the I2S input of an
-> ADV7513 with no MCLK, with 2 x 32-bit slots and adv7511 taking S32_LE: a
-> left-only and a right-only 44.1 kHz tone each play on their own side (96
-> MHz / 34 gives 44117.6 Hz). 48 kHz (0.8% off), S16_LE and mono are
-> refused, and plughw converts them. With simple-audio-card,mclk-fs set to
-> 256, hw_params() refuses the 11.2896 and 12.288 MHz sysclks.
->
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
->   sound/soc/ti/omap-mcbsp-priv.h |  10 ++
->   sound/soc/ti/omap-mcbsp.c      | 348 ++++++++++++++++++++++++++++++++++++++++-
->   2 files changed, 354 insertions(+), 4 deletions(-)
->
-> diff --git a/sound/soc/ti/omap-mcbsp-priv.h b/sound/soc/ti/omap-mcbsp-priv.h
-> index 324c5d7d431d..621bb4d17879 100644
-> --- a/sound/soc/ti/omap-mcbsp-priv.h
-> +++ b/sound/soc/ti/omap-mcbsp-priv.h
-> @@ -275,6 +275,16 @@ struct omap_mcbsp {
->   	unsigned int latency[2];
->   	int clk_div;
->   	int wlen;
-> +	unsigned int slots;
-> +	unsigned int slot_width;
-> +	unsigned int tx_slots;
-> +	unsigned int rx_slots;
-> +	/* Rate the slots were configured for */
-> +	unsigned int slot_rate;
-> +	/* Directions configured with slots, BIT(stream) */
-> +	unsigned int slot_streams;
-> +	/* in_freq was set outside a stream */
-> +	bool sysclk_static;
->   
->   	struct pm_qos_request pm_qos_req;
->   };
-> diff --git a/sound/soc/ti/omap-mcbsp.c b/sound/soc/ti/omap-mcbsp.c
-> index 6e0c7d7359f4..3e74a367dd76 100644
-> --- a/sound/soc/ti/omap-mcbsp.c
-> +++ b/sound/soc/ti/omap-mcbsp.c
-...
-> +/*
-> + * The sysclk the SRG divides, or 0 if it isn't usable. From CLKS, the fclk
-> + * mux on OMAP2+, it must be that clock's rate: McBSP has no MCLK output, and
-> + * simple-card's mclk-fs passes rate x fs. Other SRG inputs are taken as set.
-> + */
-> +static unsigned int omap_mcbsp_slot_sysclk(struct omap_mcbsp *mcbsp)
-> +{
-> +	struct omap_mcbsp_reg_cfg *regs = &mcbsp->cfg_regs;
-> +	unsigned long fclk = clk_get_rate(mcbsp->fclk);
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On family D, rtl8365mb_port_set_efid() changes
+  mb->bridge_ports only at the out_update_bridge label, after all…
+- [Medium] net: dsa: realtek: stale vlan_filtering check in
+  rtl8365mb_port_set_efid()
+- [Low] In rtl8365mb_setup() (drivers/net/dsa/realtek/rtl8365mb_main.c),
+  the family D comment next to `ds->max_num_bridges = 1` says that "a…
+
+--
+
+net: dsa: realtek: rtl8365mb: make L2/LUT access work on family D
+
+This commit teaches the rtl8365mb table and L2 code about the family D
+(RTL8367S-VB) LUT layout, table access field widths and the missing EFID.
+On family D it uses port-based FID 1 for an offloaded VLAN-unaware bridge,
+enables the lookup-hit isolation fallback and sets max_num_bridges to 1.
+rtl8365mb_port_set_efid() now tracks the active bridge number and port
+count.
+
+Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-6708118180
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index f860f36df7147..05e0d5803b58a 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+
+[ ... ]
+
+> @@ -2742,6 +2828,69 @@ static int rtl8365mb_port_pre_bridge_flags(struct dsa_switch *ds, int port,
+>  static int rtl8365mb_port_set_efid(struct realtek_priv *priv, int port,
+>  				   u32 efid)
+>  {
+
+[ ... ]
+
+> +	if (rtl8365mb_is_d(priv)) {
+> +		struct dsa_port *dp = dsa_to_port(&priv->ds, port);
+> +		struct rtl8365mb *mb = priv->chip_data;
+> +		bool enable;
+> +		u8 fid;
+> +		int ret;
 > +
-> +	if (!mcbsp_omap1() && !(regs->srgr2 & CLKSM) &&
-> +	    !(regs->pcr0 & SCLKME) && fclk && mcbsp->in_freq != fclk)
+> +		if (efid && mb->bridge_ports && mb->bridge_num != efid)
+> +			return -EOPNOTSUPP;
+
+[ ... ]
+
+> +		ret = regmap_update_bits(priv->map,
+> +					 RTL8365MB_D_PORT_PBFIDEN_REG,
+> +					 BIT(port), 0);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = regmap_update_bits(priv->map,
+> +					 RTL8365MB_D_PORT_PBFID_REG(port),
+> +					 RTL8365MB_D_PORT_PBFID_MASK, 0);
+> +		if (ret)
+> +			return ret;
+> +
+> +out_update_bridge:
+> +		if (efid) {
+> +			mb->bridge_num = efid;
+> +			mb->bridge_ports++;
+> +		} else if (mb->bridge_ports) {
+> +			mb->bridge_ports--;
+> +		}
+
+[Severity: Medium]
+Is dp->vlan_filtering already up to date when this runs on bridge
+join?
+
+rtl8365mb_port_set_efid() is only called with a non-zero efid from
+rtl83xx_port_bridge_join(), which runs from DSA_NOTIFIER_BRIDGE_JOIN
+in dsa_port_bridge_join(). DSA syncs the bridge's VLAN awareness
+later, in dsa_port_switchdev_sync_attrs(), which runs after
+switchdev_bridge_port_offload().
+
+This driver sets neither needs_standalone_vlan_filtering nor
+vlan_filtering_is_global. A standalone port therefore always arrives
+here with dp->vlan_filtering false.
+
+So when a port joins a VLAN-aware bridge, enable is still computed as
+true. PBFID is set to 1 and PBFIDEN is enabled, and
+rtl83xx_port_bridge_join() then enables learning on the port. Until
+rtl8365mb_port_vlan_filtering() is called with vlan_filtering true
+and clears PBFIDEN again, the port learns in SVL (IVL=0, FID 1).
+
+If another port of this switch is already in a VLAN-aware bridge,
+rtl8365mb_d_vlan_4k_refresh_ivl() sees no change in the switch-wide
+IVL state and does nothing. Nothing else flushes the entries learned
+in that window either. They stay in the LUT as FID 1 SVL entries
+until they age out, although the port now does IVL lookups.
+
+Could the decision here use the bridge device instead? For example,
+br_vlan_enabled(dsa_port_bridge_dev_get(dp)) could work, since
+dp->bridge is already set when the join notifier runs.
+
+Alternatively, should the port's dynamic entries be fast-aged when
+rtl8365mb_port_vlan_filtering() turns port-based FID off?
+
+[Severity: Medium]
+Can mb->bridge_ports stay too high forever here? If either
+regmap_update_bits() in the efid == 0 path fails, the function returns
+before it reaches out_update_bridge, so the count is never decremented.
+
+Neither efid == 0 caller retries. rtl83xx_port_bridge_leave() only logs
+the error:
+
+	ret = priv->ops->port_set_efid(priv, port, 0);
+	if (ret)
+		dev_err(priv->dev,
+			"failed to clear EFID on port %d: %pe\n",
+			port, ERR_PTR(ret));
+
+By that point, dsa_port_bridge_leave() has already cleared dp->bridge
+through dsa_port_bridge_destroy(), and it only logs the notifier error.
+
+The undo_efid rollback in rtl83xx_port_bridge_join() ignores the return
+value:
+
+undo_efid:
+	if (priv->ops->port_set_efid)
+		priv->ops->port_set_efid(priv, port, 0);
+
+DSA does not send DSA_NOTIFIER_BRIDGE_LEAVE after a failed BRIDGE_JOIN, so
+this undo is the only chance to lower the count.
+
+After a single failed write, bridge_num keeps its old value and
+bridge_ports stays non-zero, even when no port is in that bridge any more.
+Any later bridge with a different number then hits:
+
+	if (efid && mb->bridge_ports && mb->bridge_num != efid)
+		return -EOPNOTSUPP;
+
+That bridge is then software-forwarded until the driver is rebound.
+
+If the PBFIDEN write succeeds and the PBFID write fails, the port is
+already standalone in hardware but is still counted as a bridge member.
+
+bridge_ports is a plain u8 counter, not a per-port mask, so later calls
+cannot detect or correct the imbalance. Would a per-port bitmask of bridge
+members avoid this? The same code is still there at the end of the series.
+
+> +
 > +		return 0;
-> +
-> +	return mcbsp->in_freq;
-> +}
-I think more cleaner would be to store clk_id in 
-omap_mcbsp_dai_set_dai_sysclk() as omap1 is already validated there and 
-no need to check these register bits here.
+> +	}
 
-> +
-> +/*
-> + * Slots only apply when McBSP provides the bit clock and the frame, and
-> + * drives both bit clock pins from the SRG
-> + */
-> +static bool omap_mcbsp_slots_on(struct omap_mcbsp *mcbsp)
-> +{
-> +	return mcbsp->slot_width &&
-> +	       (mcbsp->fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) ==
-> +	       SND_SOC_DAIFMT_BP_FP &&
-> +	       (mcbsp->cfg_regs.pcr0 & (CLKXM | CLKRM)) == (CLKXM | CLKRM);
-> +}
-Is CLKXM | CLKRM test needed? Those should be set when the mcbsp->fmt 
-has SND_SOC_DAIFMT_BP_FP?
+[ ... ]
+
+> @@ -3711,9 +3907,23 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
+>  		goto out_teardown_irq;
+>  
+>  	ds->assisted_learning_on_cpu_port = true;
+> -	ds->fdb_isolation = true;
+> -	/* The EFID is 3 bits, but EFID 0 is reserved for standalone ports */
+> -	ds->max_num_bridges = FIELD_MAX(RTL8365MB_EFID_MASK);
+> +	if (!rtl8365mb_is_d(priv)) {
+> +		ds->fdb_isolation = true;
+> +		/* The EFID is 3 bits, but EFID 0 is reserved for standalone */
+> +		ds->max_num_bridges = FIELD_MAX(RTL8365MB_EFID_MASK);
+> +	} else {
+> +		/* No EFID; FID 0 is used by standalone ports and FID 1 by the
+> +		 * offloaded VLAN-unaware bridge via port-based FID, so allow
+> +		 * at most one offloaded bridge. The bridge number it gets is
+> +		 * what rtl8365mb_port_set_efid() takes as "offloaded" to
+> +		 * enable port-based FID, so max_num_bridges must not be 0.
+> +		 * Bridge numbers are allocated system-wide by DSA, so a bridge
+> +		 * that already has a number from another switch is rejected
+> +		 * with -EOPNOTSUPP in rtl8365mb_port_set_efid() and remains
+> +		 * software-forwarded.
+> +		 */
+
+[Severity: Low]
+This isn't a bug, but does this comment match the code?
+rtl8365mb_port_set_efid() only rejects a bridge number when a different
+bridge is already offloaded on this switch:
+
+	if (efid && mb->bridge_ports && mb->bridge_num != efid)
+		return -EOPNOTSUPP;
+
+When dsa_bridge_num_get() in net/dsa/dsa.c finds a number in another tree
+through dsa_bridge_num_find(), it returns that number without comparing it
+to max. Only newly allocated numbers are checked with
+"if (bridge_num > max)".
+
+So a cross-tree bridge that already has a number in 2..N is accepted and
+offloaded with FID 1 when it is the first bridge on this switch.
+
+The comment in rtl8365mb_port_set_efid() and the commit message ("returns
+-EOPNOTSUPP for any different bridge number") match the code. Only this
+comment in rtl8365mb_setup() says such bridges are always rejected. The
+comment is unchanged at the end of the series.
+
+> +		ds->max_num_bridges = 1;
+> +	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/236d002f-5ca5-4f12-bf5b-0ed6442e5c9a%40yahoo.com
