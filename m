@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145746;
-	b=ZD2MDxIIRl8ArvG2myrDMVDyhbFyE4gBVK8RLKUqIuhZmIqtB9q9voXOvS3b32nMS0KX
-	 TEwNnK+5LXFKUwAPcGqHtadwQ2vNrLqfSZ5fUvMFyIi6jFK52E8gW6Y8M7fgtpKmWmuxm
-	 R0SWImIl9rFl2rsIwy8najaL6PRZk5vLYdck6aAyDNEjebbICmVC3b45JKv6ibcGif2Co
-	 EibIHy3lxfrj0AzS5+fhHIcBjx2vEksIFyWcpvchRx6+b5imi52aGjxfA1GFNTjUam+zZ
-	 NrxSrtPfvBBkQp2CrCVo5kb1SaleA/qWw9HCXhecTnms/FDlWLCWMtgzbtAueLXpRBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145746;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4A4WBnV/oVOQ1cyapXTp7DmUqhMQW65PICBwYtc5VBs=;
-	b=Hxc+zvhrRrYXjqszUL6hTMvRu8uyjRjoZ0chjmOKAUc3g/73sSARe7QpITKk6BOaGDIu
-	 mYrFpPtGoX8jzhcooZln0MA1VBreDmK4yPG7xKGod1ju62etsTWG4OWAe4lZ4FJU23Tmf
-	 DNqdzBdjg53Gxzj/eTXK2jv8l09iU3wr3mfioKEPNBHmBz+pPbLrXR9lDElzRuM/umHTg
-	 09Y0V2Fua7TZcb92aLOmLcBZComVMU6tL4kl8Yy80fZohYv3Cv45HM2tlI3pYkvpKgTVv
-	 qJ8Fvy73qoMnHo4T5Cdsz1T8zQTP8xmA3swUUZgBHYo7gt61+85UE6pi5LaAB0HtKFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BGT3eHSc;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145742;
+	b=Xx9T6UbzddMGWQwZOrip5cYBrv6ZAULsn4KPkm0P+1ig+1OICofPB98tiJ8wggnLjRzO
+	 ZCbyFjr7tW+sHsSM7JmsSoY/+MML6h6twf2hOF0JuUmj7Nn6ldLxihCO0DeNO2Zcs/vfD
+	 vOl7z0EJg65rLDXdRY9g0bFqSXEphLg8bvmI6iJG0Ng1o6uRxxYTZaAwfghtCt5cAen2n
+	 NlPsUEwLddyna8toLHnNVYtQz2TiiA0rFfMhtj39ms897y5VTTpvl43WhISHPJaAbIF4A
+	 3MocchtL+njUlwXbHV2yHmRVltfDfe8jgwsQnR4ux+ffAfUJvMjUvl6J5Nilm1ywUIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145742;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/rA0eWWTWbKVwSc2JboOn+ylnIaoFykWxnvzW2gOyVI=;
+	b=Mj8djXJqtnot2gee5pi9alDiCsUjlffSMV87+/O/kCLIG29UWUhrKe8RzFH7sNLjEeLp
+	 w4nYCa4Ct66KNw9taW8grefV4iyUVbYXxkEMG5KAybSjtxrVpvJ9q4vnqQ+cM22IsX6rT
+	 hgoK+EnOKVu/x5FSVZVMdTaf7EvWBilg4mea8eSgm686iRHUwqzsC+VZJFF+RUqSziKXz
+	 AQHGCrSV/2eoIlPyE38hz5B2yYNF9hK+ScRZ1JEaAFQcRHnzRtQ9tkIqBAiIMton8jkce
+	 pTpED5T9JTuyWItyFe/K1mxx5T3CdOm6eqGl3+9PWLU9EG7EGoz9DKVSXSgwm6J9aHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuVqJ6sn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98849606A325;
+	Tue,  1 Dec 2026 17:22:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuVqJ6sn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796145742;
+	b=rLlRXLnR/dqum8dvvylQIfug9dvPqLf3Da5b3Lt2w4Mze3m6wJE413LSCEm+EbVzwZpY
+	 R6hRa62mHGyPVLIw4gUgkj++UlKqdMjNlNFmMDVw0W0EIKnNAn5p5hO+skvMoE1kzlyb9
+	 znaM4XabXujlyWlhMxncaZ0hz/47M1j8feBwQiDoH40wfqAJ0lwUgfCzDsCznx2TbpDXS
+	 LKZpTKiUMcB1G8eTfV1j4EVeSQRFitkPJCDZn1DU+OUaXWrrXpOkcJh265w/eCKeoFAdV
+	 OPCNhQ1ChLQgnUdbmLdvA6ZFXz/Kiw6qBO4FJD7zDFh34usGlkLQsJqDyRq2mios8tQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796145742;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/rA0eWWTWbKVwSc2JboOn+ylnIaoFykWxnvzW2gOyVI=;
+	b=RGIFaBy6A1RpWOfrdxd2DPJacatF+8V3pCt28Y0sx3iT9sGEdCnzbKETMlho4Hyku5iM
+	 yLOXjhM9z4x/N3XyTvh62G7coPticu2DAxiVIM3HYq1l2R6nJWg6q4873hk7t6gM2czs2
+	 ETCSXvj2o3dJzQKEYhCqDjW/7mItMwHel93PpY3DHJlEfNfZp7ZTpjfItL8jhuQ/URGmH
+	 Ee5KGw0jXNH8Bo1CLgoMomZbzGCoSBwZzn8rCetOlP/P0TmAmhKRHt4PVDXGau3Exfho7
+	 vdKTe6jTMXiKcr0vB/W50E0funuxCnMW0xHhXY4tPLX6uQXcs6vSFHj8MqiogrbMY1g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92011606A33E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92011606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BGT3eHSc
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8bfe396acb4so7796910b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:22:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796145743; x=1796750543; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4A4WBnV/oVOQ1cyapXTp7DmUqhMQW65PICBwYtc5VBs=;
-        b=BGT3eHScv4re25l08ESCePXXtbfI/WzwFdjH6qEx95Hk8hqMQcNOU77Ln0Wg0J2kGs
-         n5XtRPq214LIz2UEmFfqGyiy960kbUwTQPVWAUYODWUVMlKFkhpaUj7EPeVXX+o+Vc7w
-         5MibaUmdJIFKcA2Q7UBYc09CvZTCWG5SBhz2zjRlEIZl0g2WzO+vPMfmHWtbejc6CZwK
-         kyupnFW5+SxMd8p+WLgU649M0V9Mqm+F/u0uAxiuU9kZmelq2LlGokxtnu8ZVMe0usu3
-         yl7tsy/m3XzXm0MqV2720AUF48lK5tv4CuvQgG/ug2I54xzszhiuihep4dg1IGPZb2/s
-         G52A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145743; x=1796750543;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4A4WBnV/oVOQ1cyapXTp7DmUqhMQW65PICBwYtc5VBs=;
-        b=qheS5Jc8WsWS4e/52otYLOmZ9Wbw9j1xPGvt5fD8/Wrw2CzQYR5YGxB5Lgs7Std8GW
-         jwyMTSsC/wCyQWtOhGZ3s1FCzBbQ52r7OdyvfFrol7zaOhyhdcn6mVa/3xi4tDiY7Nef
-         y+KMT5V2i+YJ0SWYwW6Um03ARBM5yaKm1/n5An5mdjHcTHj4dfk/zCSGurT0nRs9nGU+
-         daPPb9OM+hjF7cc4z25IlrKgBlqGp67QavUGcjfJvqur7s1BDMGt8/iad+bA3KlmKlJh
-         uPjZKQ3Q3hZgvng8gxjhLoWmLTXQWCkbYmZMURmWPzBK7VyP1lKrPJ5lVv46fs57peyN
-         XS7w==
-X-Forwarded-Encrypted: i=1; AL+hErH8rLps2VJ/HNti6NOEEbuGMneHELhSZvq755Dgm16bbFcb3lSI1rAz2BBtrDJu36z52AxnI4gTcQhvLuk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8t6ZTFg1kduUkxTdg/9Kp2K0Tn0zc1VpyucDbChQvRLrZT8Xp1
-	GxjN28j9ylAzdbZZqk/V6W25rKuVRiL5OHwleo9fYI73OybxxzQK8zr+cwWUDj1BUjZcdiS07PK
-	5RWPcvkz6aT/ovx+U33SyISxljw==
-X-Received: from pfev3-n2.prod.google.com ([2002:a05:6a00:c203:20b0:8b5:c1f1:e4a2])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6300:6bd2:20b0:40d:f5c0:8533 with SMTP id adf61e73a8af0-40df5c08656mr7643561637.68.1796145742469;
- Tue, 01 Dec 2026 09:22:22 -0800 (PST)
-Date: Tue,  1 Dec 2026 17:21:59 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 32F981F00899;
+	Tue,  1 Dec 2026 17:22:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145742;
+	bh=/rA0eWWTWbKVwSc2JboOn+ylnIaoFykWxnvzW2gOyVI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WuVqJ6snw+q1DorKUZ21M4x591ly52SnJZNNpOxHwP3x6+JYssAkMQAgnYHvQBxpn
+	 ItzNzqs6PPQY/O2s0tC7hmS44DExuXBtwtedLBIRXmSpfn3ci+A1ShTp1oLdqh0q1v
+	 5hIOJiiw2TagEmQxgiwCSsfRSvHdHzwqUf0HwndC/ctmacc5ozHHYQ0PPRpRV4tuqe
+	 o74dnPvSjpUcjVnoITtmCwrIh/FGv0ZzTupYxJ4N8lVb9BCkDHoX6Rw5IQplUKQJ+i
+	 igk7h9bM8rAX4uIMem9Yi8HWvxKUyWgx8jZVa057O63M2KnI6Q5xSFqF0duHhJW2Ei
+	 Fkkzg+rswPLIQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B22B34EEFD;
+	Tue,  1 Dec 2026 17:22:16 +0000 (UTC)
+From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
+Date: Tue, 01 Dec 2026 18:22:17 +0100
+Subject: [PATCH v2 2/2] i2c: qcom-cci: Retry a timed-out first message
+ after resetting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,69 +82,114 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201172159.2671514-1-suseendranb@google.com>
-Subject: [PATCH] x86/crash: Include Elf64_Ehdr and RAM ranges in elfcorehdr size
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
-Cc: "H . Peter Anvin" <hpa@zytor.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
-	Eric DeVolder <eric.devolder@oracle.com>, Sourabh Jain <sourabhjain@linux.ibm.com>, 
-	Jinjie Ruan <ruanjinjie@huawei.com>, Ionut Nechita <ionut.nechita@windriver.com>, 
-	Greg Thelen <gthelen@google.com>, kexec@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Suseendran Bhaskaran <suseendranb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me>
+References: <20261201-i2c-qcom-cci-recovery-v2-0-48042f71b624@pm.me>
+In-Reply-To: <20261201-i2c-qcom-cci-recovery-v2-0-48042f71b624@pm.me>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
+ Saikiran <bjsaikiran@gmail.com>, linux-i2c@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145735; l=3070;
+ i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
+ bh=AGguM7/vXD1EIGrfhlNVYxPh0c0fB54IEl0nPFBbxds=;
+ b=7fXTZqBYgYHqDHKbR0+QKuP9VXJM1lSdu/NXO3mO4ierQZsfSQzmT9hYAZtc6uu6/yfrjNShg
+ w5uuwx8PW0+CQWuOs0XcBtQTsIzbrU/E5sShEqmtFSw1NsHBl6Sz331
+X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
+ pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
+X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
+ auth_id=1710
+X-Original-From: Birk Skyum <birk.skyum@pm.me>
+Reply-To: birk.skyum@pm.me
+Content-Transfer-Encoding: 7bit
 
-arch_crash_get_elfcorehdr_size() computes the size exported via
-/sys/kernel/kexec/crash_elfcorehdr_size for kexec_load() with crash
-hotplug support. Unlike crash_load_segments(), it omits both
-sizeof(Elf64_Ehdr) and the existing System RAM ranges when
-CONFIG_MEMORY_HOTPLUG is disabled.
+From: Birk Skyum <birk.skyum@pm.me>
 
-With --hotplug, kexec-tools overrides the elfcorehdr segment memsz with
-this sysfs value and truncates bufsz if bufsz > memsz, so the loaded
-elfcorehdr can be silently truncated on CONFIG_MEMORY_HOTPLUG=n systems,
-and subsequent hotplug updates fail. For example, on a default
-CONFIG_NR_CPUS=64 kernel with CONFIG_MEMORY_HOTPLUG=n, 64 possible CPUs,
-and 10 System RAM ranges, crash_elfcorehdr_size reports 3696 bytes
-(memsz 4096) and CPU offline fails with:
+With the 1 s runtime autosuspend delay, the CCI controller stays clocked
+across any target power cycle shorter than a second, so
+cci_resume_runtime() does not run in between and the first transfer
+after the target powers back on stalls until cci_run_queue() times out
+after 100 ms and resets the controller.
 
-  crash hp: update elfcorehdr elfsz 8192 > memsz 4096
+Return -EIO from cci_run_queue() if the recovery cci_reset() itself
+fails, and retry the first message of an i2c_transfer() once in
+cci_xfer() when it returns -ETIMEDOUT. Restricting the retry to the
+first message avoids re-running a partial multi-message transaction
+after a controller reset while recovering cleanly from the stuck-master
+stall without altering autosuspend timing.
 
-Add arch_get_system_nr_ranges() when !IS_ENABLED(CONFIG_MEMORY_HOTPLUG)
-and include sizeof(Elf64_Ehdr) so arch_crash_get_elfcorehdr_size()
-matches crash_load_segments(). Tested with kexec-tools 2.0.32 in QEMU
-under the configuration above: crash_elfcorehdr_size reports 4488 bytes
-(memsz 8192) and CPU offline updates elfcorehdr cleanly.
+On the Lenovo Yoga Slim 7x (X1E80100) running Linux 7.3 with SCL
+stretching enabled and the 1 s autosuspend delay unchanged, restarting
+the OV02C10 camera with v4l2-ctl across 120 cycles (20 cycles each
+after 0.05, 0.1, 0.2, 0.5, 1, and 2 s pauses) succeeded in 120 of 120
+runs (91 hit the initial stall and every retry went through).
 
-Gemini assisted with code analysis and the QEMU reproducer. All changes
-and test results were reviewed by the author.
-
-Fixes: a72bbec70da2 ("crash: hotplug support for kexec_load()")
-Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
+Signed-off-by: Birk Skyum <birk.skyum@pm.me>
 ---
- arch/x86/kernel/crash.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/i2c/busses/i2c-qcom-cci.c | 28 +++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
-index e6f23933a6df2..49bc4bc5ebc0b 100644
---- a/arch/x86/kernel/crash.c
-+++ b/arch/x86/kernel/crash.c
-@@ -433,7 +433,10 @@ unsigned int arch_crash_get_elfcorehdr_size(void)
- 	sz = 2 + CONFIG_NR_CPUS;
- 	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
- 		sz += CONFIG_CRASH_MAX_MEMORY_RANGES;
-+	else
-+		sz += arch_get_system_nr_ranges();
- 	sz *= sizeof(Elf64_Phdr);
-+	sz += sizeof(Elf64_Ehdr);
- 	return sz;
+diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+index fff817408..d308798d2 100644
+--- a/drivers/i2c/busses/i2c-qcom-cci.c
++++ b/drivers/i2c/busses/i2c-qcom-cci.c
+@@ -403,7 +403,8 @@ static int cci_run_queue(struct cci *cci, u8 master, u8 queue)
+ 					 CCI_TIMEOUT)) {
+ 		dev_err(cci->dev, "master %d queue %d timeout\n",
+ 			master, queue);
+-		cci_reset(cci);
++		if (cci_reset(cci))
++			return -EIO;
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -518,6 +519,15 @@ static int cci_i2c_write(struct cci *cci, u16 master,
+ 	return cci_run_queue(cci, master, queue);
  }
  
++static int cci_xfer_msg(struct cci *cci, u16 master, struct i2c_msg *msg)
++{
++	if (msg->flags & I2C_M_RD)
++		return cci_i2c_read(cci, master, msg->addr, msg->buf,
++				    msg->len);
++
++	return cci_i2c_write(cci, master, msg->addr, msg->buf, msg->len);
++}
++
+ static int cci_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
+ {
+ 	struct cci_master *cci_master = i2c_get_adapdata(adap);
+@@ -529,14 +539,14 @@ static int cci_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
+ 		goto err;
+ 
+ 	for (i = 0; i < num; i++) {
+-		if (msgs[i].flags & I2C_M_RD)
+-			ret = cci_i2c_read(cci, cci_master->master,
+-					   msgs[i].addr, msgs[i].buf,
+-					   msgs[i].len);
+-		else
+-			ret = cci_i2c_write(cci, cci_master->master,
+-					    msgs[i].addr, msgs[i].buf,
+-					    msgs[i].len);
++		ret = cci_xfer_msg(cci, cci_master->master, &msgs[i]);
++		/*
++		 * A master can stall on the first transfer after a target was
++		 * powered down while CCI stayed clocked. cci_run_queue() has
++		 * already reset the controller on -ETIMEDOUT, so retry once.
++		 */
++		if (ret == -ETIMEDOUT && i == 0)
++			ret = cci_xfer_msg(cci, cci_master->master, &msgs[i]);
+ 
+ 		if (ret < 0)
+ 			break;
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.56.0
+
 
