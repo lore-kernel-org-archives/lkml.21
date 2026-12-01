@@ -1,103 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085629;
-	b=Wnao9s1zO+fv3P7cUgFTGDZW5mSIIfpybjjFzSwe1tHLAqJ4WXeOYuM6JMi7D313AK93
-	 gMuwJ71ZURv1AnLbqB5gxDGmtRW/VHOwwMUNjOq/DyfXBxadB815+YbzDpXmGVDFX4xCi
-	 p0c2rkfaSU/CdGtqqDHtImGuKghNxL1KCGQirH+WCM/5HnOPI2tcbZf6L3PV9Z4n4ah0X
-	 RgGYDFwQojsdJnb4c4IIFGlOjqo8g5Ux1d/uYe4yVMjCN6zSpaj13wXUHXDt4V4vZ6nMl
-	 8tfBdhIFnbQjQ1EIRZdLMOGteoVG6g3EYbet7MfU6cW3XeqnoLEjSuv039cKalNfbWA==
+	t=1796085647;
+	b=JpFKWRQuHF2O6hFQ47dnpe6e5laMgqmP9Jl103D77/PU0xO1y/zCePS/Z3WpMQK3mW4v
+	 +UZhmfqNVYPlxj5YPSK2OYj5OlC1XglJFf4uqAfbO/IjofTwEfUR5lL7dZQUmpbf0Ih+N
+	 TN121ZZmNsnLdcKBX++xeNtcA88zlkW9Eoj0GbG/ZwT0b+GJbVR2s9viScIf+JzTe26pE
+	 QphXtgB5X7aQhqlU4YW046SEmzvuYJ0aAEAAIZ6H8j26yfu3Ufy/V96iWT0espM+UtWS7
+	 qE5juW4YbRgt7Uv6QFaJV9XE0pHEAxby+6EngC04IPT8AFv0Kd4pZ65ZGfvRGUiogcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=u8ITY9R9DrZoQXfSWAAOLcKLSL7OVwv08+JNOOvlFHU=;
-	b=CU0wYuCrmsrjSJZlS07PJWBVSeAG8FGt9MG15P2CmdwDVKpNhY3VusKF44NcN0aKklEt
-	 VRo67E5zl9t1BXb6wONJDvO8y1tC/aFziyl/GkrpiYiFNvJRKfXRnTc0e7XYSNFP9p2mu
-	 83eX1p2D3Pn+vtVcf6RMIpTGJSLPvy07pc5eyYWcp/VAbEJ0Yfqz74PTN9HJElTShOw1g
-	 OJ+mP5b7uq0DSFkGB1rw0ZoU2uukdzTH7zNRqiKCgYq65RcpCQGnKZ2BADTxptV1n04HA
-	 sNSC5ZnPOFMUvA0H1EBW6SZMURS8oMufG/VXYPmOE0giuA/LKc6Z4GBff3r9mFGA2Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085647;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=FaSrp9iVC0bXiM7YjhWitE4CeujQ1hpoHERhAA4E8BU=;
+	b=P7iOPIokIpaKWddNeW3JvRoYHgXWqne404W6xJa7B7mQrNFmzMe/xyY8wqOHP3aDAJGP
+	 P1JPGt8tsG/n/R1eawnrSoT03M5Z412lCh7/D7ewp/I4jo1vwXnvUovV3lr2TixoPQ8Dc
+	 /3pW5sODAY8B/WdhatUWDI/WPRW1Qm+HgU2noA9PCSCrUuHEsLJPCFCBRg/oO4mhUSfCQ
+	 BUjs3kHsbdCSz1yJgjyfPfbXJW99XRTxYbiHFY0ibQ0MCqkh4dDOrB/X/RbnPRhJPohU4
+	 HNoeJWYmmPesmmyg4eHCekacZ6+WPusCF2qdVZhxBzSuP7L4ctbtuZMTKF2kx3LbanA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=osandov.com;
-	spf=none smtp.mailfrom=osandov.com;
-	dkim=pass header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ESct79Si;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LBuqq5IG;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09548606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:40:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09548606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=osandov.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=osandov.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC9C606A31A;
+	Tue,  1 Dec 2026 00:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC9C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=osandov-com.20260707.gappssmtp.com header.i=@osandov-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ESct79Si
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cc785ed8aacso621723a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:40:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=osandov-com.20260707.gappssmtp.com; s=20260707; t=1796085628; x=1796690428; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=u8ITY9R9DrZoQXfSWAAOLcKLSL7OVwv08+JNOOvlFHU=;
-        b=ESct79SiWgn4+xvGec05GlF7EhJrUAB+8CNyeH1gk1XYFHaxEbeSMGk/v6pKh59LC3
-         G0Ld66J3U/ZF1KBHHq1AKKCF2ilwsTUZOaJTPSFkDyYWpuJst6aksmsvvQMC+fTNrVcf
-         UiaUaU88LuRUmL9sr23vQrAS+l1+0qxErJVU2RBR+Yxlfo3PJcNbkr6y3YTAnTl9FLXw
-         A9mivTp+Au6GJzQXZkYWtF6Ivmj2bihBRAmmNLFqPcvnkK7L9CwlJ1WK6NeAoNmbYSgD
-         T9C8xTEeWWlGEN8oS74k+36CQvbZPQuIWLePCgO+Gn7JK3VHXQVYAgFKI7WH3ecbrhZ2
-         w0Ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796085628; x=1796690428;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u8ITY9R9DrZoQXfSWAAOLcKLSL7OVwv08+JNOOvlFHU=;
-        b=BJPksagm+/leTdPRd8aJM27OMbpN+X58wRX0+L+F0B3U9Qy+AiwV1BNnJqEuV6m2pb
-         sQCpEVVBQ7EHWYXH5TnDVGEt6QYSGo5RZEtgI6V69EV+z4X+p9Kg/x0bFYjVBRyM/t7i
-         ZG1+axSnNJsDVZAzrtN0R+KRR34/uxB7Xb7PZuaam08h0THYrusFQQuxFTGKjcN4qgqs
-         9UqYmA9gpw5A7nS25yV33GOzoh1yCPW0TSy9Dg2nfDTpvOdY6iYINmtqoE9ciqiMIDpK
-         gmBlyk1/YzXV3T5rpa5kUm/v4wqBy2rZ86jr/EMvJZBI6/BWM0IfaQn2vDeyFWlL32mF
-         O3CQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtj5n4BXkRYiLbOFHSbMTAO6A6faUaUhnK/mBTJ/MBeZH/mNVm8+JdMHXoYlvroZJnBHR7pb4K0sxYE9g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9T+rn0ugIv/LI0TI+EN8dHM1Y6c5TebYICtWqLb9cNBNhRrhph
-	BB46da0/X/f/Y93XA3MAAHjWeu3J8wlkRkPtQwBkUEmZdIKbuZ0d9GcrQS7hgbxb5yU=
-X-Gm-Gg: AZFdTZen5X8eWrpf0FlyNPss5G8kTPICWfn5AyPo7+lMaUN23NqGFnrr1BU8pYXihlr
-	IZSfJ6Kx9XmtNf3lL89ahs611vMy8Kr8Kyx4fyKBDfMPhtGsTf5PLXg9ubfntqCRqlFX2SWRtlJ
-	d2CEbZj8SY1eczbx2/Ry9y2yhb5ZRLREXOg8P2GkuFlQjpwkMwWGdf6s8BEjGpo5BEYm81gjs4u
-	AdK6V0fmuHQ57w2fdSjv4lIHbnAHnP0lwZWEJmR6V6zQfvP/cretXJKTbe1LGgrVvjWMO5qDCSH
-	svHkFK56uOo4mMTd/W201a3tRSqojsTbz2qdtcIuyQNzHUytzbqbBFx0TgnxmZqUo0C3NeLd2lT
-	DvEEvBuAZx8rD0MpEkOwtQU2JaR0uVxpQEMgPmX7VrPIrtXGXo36vgEVqtNv3iLJIE9DMcen6zn
-	5FxNbiR3QubwFUFGdpMI0ezpFyDGgVKzJI7PmK+Duyg4VkzMzwJGkN8IFj9j7bW9D403Luht/ea
-	mSBMyQLmiKFg9qyu9j/oVRNTV14BBMGXg1T1cbCJFbFqk9w/YDPdpZ20tb0xFVjXHFP38gqUQ8L
-	tJK151+A735BvnMEvZm15NHJYZI/jWyCpIbLazxSY6vyKCmoiMXUZCooVuxU9dSBG0P9girgmWe
-	qYPJyW0BSOcV6+iL/IDA0D/bR58FT2fkRfuSmOZ6qLFLn6cs=
-X-Received: by 2002:a17:90b:39a7:b0:3b3:cb03:8740 with SMTP id 98e67ed59e1d1-3b41c96302emr57274483a91.5.1796085628201;
-        Mon, 30 Nov 2026 16:40:28 -0800 (PST)
-Received: from os-N5J97HY9XQ.tail2dda0.ts.net ([208.184.142.138])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b776a14sm25587432a91.2.2026.11.30.16.40.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:40:27 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:40:25 -0800
-From: Omar Sandoval <osandov@osandov.com>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: vbabka@kernel.org, muchun.song@linux.dev, ackerleytng@google.com,
-	akpm@linux-foundation.org, david@kernel.org,
-	enderaoelyther@gmail.com, joshua.hahnjy@gmail.com,
-	kmehltretter@gmail.com, liam@infradead.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, mhocko@suse.com,
-	osalvador@suse.de, rppt@kernel.org, usama.arif@linux.dev,
-	zhoujinmeng@bytedance.com, ye.liu@linux.dev,
-	linux-debuggers@vger.kernel.org
-Subject: Re: [PATCH] tools/mm: add a drgn script to show HugeTLB reservations
-Message-ID: <aw4XeQOYZ-7iz2uG@os-N5J97HY9XQ.tail2dda0.ts.net>
-References: <20261126-hugetlb-resv-drgn-v1-1-345a6ee7c08c@gmail.com>
- <FDAF27F6-A5D1-4911-BB86-6645272E2BD3@linux.dev>
- <179578806997.38.3754686117717776990.b4-reply@b4>
- <43b57ca6-cffe-4fc8-9622-c3e3645d2976@kernel.org>
- <CANOyQmF=a=iPi65witUpcEtSMtVQ4g-0g5NeS2aa755c4gKC3A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LBuqq5IG
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKVb5A1362807;
+	Mon, 30 Nov 2026 16:40:34 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=FaSrp9iVC0b
+	XiM7YjhWitE4CeujQ1hpoHERhAA4E8BU=; b=LBuqq5IGuTsTre6ppURYjvWE2aV
+	5HC0OJi2BIiTRHnuaWXnrNga1O1dLYfGxUig/ZwyX+CBS7QMTyZiXxunFECmrclH
+	zASb7K1+eXO2Ac1kdN4dm8k9gWPjaRKEk6rfJMfPjOg4tQSwYCwu00jiAd9mlqAo
+	iecpbeVEstxlLiHakT9QNDuhq5O0vXZAhm7B5nz40qR0DwE6DmQK0J4xhToqP2Pp
+	HK8bQvdW3IMWKOLQqRwxLEoKieY85SJkw+qZSz/V6sBItKI5yshpOGb1qsK7MiG/
+	SwGFv+fK4sHKXxc/1ftEbM+SCj4UVCcF4AEwcqOYUPch7iSir3glY6WlfXg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j7wnbpda2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 30 Nov 2026 16:40:34 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
+ 2026 00:40:33 +0000
+Date: Mon, 30 Nov 2026 16:40:32 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>
+CC: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        Kyle Zeng
+	<kylebot@openai.com>, Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net v2] vsock: only undo SS_CONNECTING when connect()
+ fails
+Message-ID: <aw4XgGpua45NWjSt@devvm29614.prn0.facebook.com>
+References: <20261117-vsock-connect-close-v2-1-db5388323770@meta.com>
+ <awf5zJTrZcgvdpOi@sgarzare-redhat>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,54 +85,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <CANOyQmF=a=iPi65witUpcEtSMtVQ4g-0g5NeS2aa755c4gKC3A@mail.gmail.com>
+In-Reply-To: <awf5zJTrZcgvdpOi@sgarzare-redhat>
+X-Proofpoint-GUID: uPJFxtjKd-vTSOLGsN1mc1HW_I3mSmwa
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwMSBTYWx0ZWRfX5CiK6tAgrXf6
+ SZjB42xXOiuV7z8mr/g/HilVwlx/eNRfp+eqm2+DMtJnzIxdX1K2gV4PhWavnTFMCa/apzP3pUn
+ iKjhCTz/5TvlNiMRVg4Y1JyqDpBq2ov/noIXn+PTOusydvNRKNfsyoF5tf91Yxev7BtvfkUbYDQ
+ V+UQLH4VELh/5pdiYfl48wM/Xwep05co5EwMfeeeAohqZsqRWitofzlYKMSlKoGIL9/1AC7DIiJ
+ QA88dM3Wwi+l6l/pCs2DazgC/N/DvyeY11AsB7HQNAj2+GEs2Iu3vDf0rSwwZBkotXkms6c29OX
+ i0xmpazMSMdvtwO8H7vT0LS4uEdPiwsyk0a3FmA7kxOGbxf5aaF1PCw7WHUdKkHhwFMwBTwotxX
+ hUbxs6TMDhy072JPXmjmPjQw6ic4SjtS9LD1Hi8QEUVGSb9Kc/DhAXRKNtpDb/aQbXpKASEMi8A
+ IhlRoixEBD2EihrEeXg==
+X-Proofpoint-ORIG-GUID: uPJFxtjKd-vTSOLGsN1mc1HW_I3mSmwa
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwMSBTYWx0ZWRfX9gpiWtbq+2Tl
+ B8uCF+ACnIzEIdsaaG1mS0hAvjtVnuhMJ9RNvdLs8VNg8CYiBmw2OzqxmJeUfc1/vQELace0hEn
+ cx8IpRtEGQJpOTqwxnN9hHV2qcB36MY=
+X-Authority-Analysis: v=2.4 cv=ct0OAF4i c=1 sm=1 tr=0 ts=6b0e1782 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=LG5T7v2SAAAA:8 a=MuRgy9yfNUNJtl-xkKQA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 
-On Fri, Nov 27, 2026 at 08:14:19PM -0800, Aveline Noir wrote:
-> Hi Vlastimil,
+On Thu, Nov 26, 2026 at 10:25:41AM +0100, Stefano Garzarella wrote:
+> On Tue, Nov 17, 2026 at 05:34:09PM -0800, Bobby Eshleman wrote:
+> > vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
+> > can complete the handshake, setting sock->state to SS_CONNECTED, and then
+> > reset the connection, e.g. in vhost_vsock_reset_orphans(),
+> > virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
+> > connect() gets the lock back, it finds sk_err set and moves the socket
+> > back to SS_UNCONNECTED. Userspace can then connect() the socket again,
+> > and a connect() to a CID on another transport makes
+> > vsock_assign_transport() release the transport the socket was connected
+> > on.
+> > 
+> > Only move the socket back to SS_UNCONNECTED if it is still
+> > SS_CONNECTING. A socket that got connected stays SS_CONNECTED, and
+> > another connect() fails with -EISCONN.
+> > 
+> > Likewise, only move sk_state to TCP_CLOSE if it is still TCP_SYN_SENT.
+> > Otherwise a second thread blocked in connect() on the same socket can
+> > time out after the first one failed and called listen(), and overwrite
+> > TCP_LISTEN.
+> > 
+> > Fixes: d021c344051a ("VSOCK: Introduce VM Sockets")
+> > Reported-by: Kyle Zeng <kylebot@openai.com>
+> > Link: 
+> > https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
+> > Suggested-by: Michal Luczaj <mhal@rbox.co>
+> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> > ---
+> > Changes in v2:
+> > - Only reset sk_state if it is still TCP_SYN_SENT, so a concurrent
+> >   connect() caller that times out late doesn't overwrite TCP_LISTEN
+> >   (Sashiko).
+> > - Drop Michal's Reviewed-by since the code changed.
+> > - Link to v1: https://lore.kernel.org/r/20261116-vsock-connect-close-v1-1-43fb125973dd@meta.com
+> > ---
+> >  net/vmw_vsock/af_vsock.c | 22 ++++++++++++++++------
+> >  1 file changed, 16 insertions(+), 6 deletions(-)
+> > 
+> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> > index 1d7d53542724..ce958b48295b 100644
+> > --- a/net/vmw_vsock/af_vsock.c
+> > +++ b/net/vmw_vsock/af_vsock.c
+> > @@ -1704,6 +1704,19 @@ static void vsock_connect_timeout(struct work_struct *work)
+> >  	sock_put(sk);
+> >  }
+> >  
+> > +/* Avoid breaking the socket when another thread has changed its state while
+> > + * we were asleep.
+> > + */
 > 
-> > and automatically detecting which scheme applies (not from version, but from
-> > what fields exist or not in the relevant structs, etc). Like e.g. the crash
-> > tool does.
+> Should we make this comment a bit more clear to explain why we are doing 
+> this?
 > 
-> LGTM! I'll work on that :)
+> Something like this (IIUC, please check and correct it)
 > 
-> > IMHO it's better if the support is part of drgn itself and can be adjusted
-> > with kernel changes while still supporting older kernels at the same time,
-> > [...]
-> > the user, who doesn't need to fish for the right kernel version's scripts.
-> > Which may anyway become out of sync because nobody notices, and are only
-> > fixed in a later version.
+> /* Undo only the state this connect() attempt set. While we slept, the
+>  * transport may have connected and then reset the socket (it is still in
+>  * vsock_connected_table, so it must not go back to SS_UNCONNECTED), or
+>  * another thread may have turned it into a listener.
+>  */
 > 
-> Regarding placement, this ties into the discussion you, Omar, and Ye had
-> back in July:
+> The rest LGTM!
 > 
-> https://lore.kernel.org/all/20260715-b4-objext_split-v1-0-9a49c4ccf4c3@kernel.org/T/
-> 
-> For tools closely tied to subsystem internals and accounting logic, I
-> think there is still value in keeping them in-tree alongside the kernel
-> implementation, as it can make tracking relevant changes and maintaining
-> the tools easier.
+> Thanks,
+> Stefano
 
-To be fair, just about everything in drgn is closely tied to subsystem
-internals, so I don't think that has much weight on where a script
-should go, and that wasn't my point in
-https://lore.kernel.org/r/aACaf4_molKromnT@telecaster.
+Your wording is accurate, I'll just use it as is!
 
-To phrase my preferred guidelines from that message differently:
-
-1. How reusable is it?
-   a. Very generic -> drgn helper
-   b. Specific but generally useful -> drgn tool or contrib directory
-   c. Very specific to a handful of developers of a specific subsystem
-      -> kernel tree
-2. Who will test and maintain it for kernel changes?
-   a. Kernel developer -> kernel tree
-   b. Author will support all kernel versions and write unit tests ->
-      drgn can take it and maintain it from there
-   c. Nobody -> either drgn contrib directory or kernel tree, doesn't
-      really matter. The former is usually easier
-
-Thanks,
-Omar
+Best,
+Bobby
