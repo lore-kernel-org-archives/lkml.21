@@ -1,78 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112849;
-	b=L8aIcDGzI08PZMIEigfAGXAJGVXv5w2N520cVlW21VHpeQVjY/b+nlqtC0Jy7ADvW/2N
-	 9UmtNgzWV7ti7bAyuKeY3WwcIR8bt+9sEOIPuMe+RCZuQpN9bBh9fr8ETLsfgAxnrUv0O
-	 E7c3gqFX8gqnJlLGSgGna9VLcC60Kbz4mk5nPezjFkCVuc4YWv5J8PwBZ8Kgzbs01Tcsp
-	 NpQT0Ra1qm6zxd6xiDVV8x8he1va+ulY+57lvXIyyqwRE2Hhvy9xMpLyZFUykHXTZonnT
-	 9YLvTXTZYbILwKbiUIOX+3JkQ1q41ZthaXsBPYF6E8hH7IRDKG77Fgv1U9s+6qEmHAg==
+	t=1796112856;
+	b=u+0hSerupHsI1BHhsPtP83a80CbQGHLXvueiCtGjQfGWTRXTC+tB/ZfggZ/7lfscbtCW
+	 /NlxCLGYX+MK0+ylPSxXUzUZhIqhob9/nd6N2gZbqATFx2hv5bb2ag6LDsN9is9qCb+LD
+	 nfdCoxB/spd4AZOgKdbLlvaV6uQqqu5oeyrgUacIe3ij5ENQrnlOcyJg05PvQPTDQChAk
+	 WKTDoOVWRJ+fy1QzROKZEvs949CP5sUH2H20OoUpgAVfLs4wZ2jo9LsIUWHuNtfdkzo2Z
+	 EGZkMFvwZozt26uZKbIZ7OldLSBQzvy/1W2lRgqaCTpCmeVWwqzZdNCEtTy/kOcQ7Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112849;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
-	 Message-ID:Date:MIME-Version:Content-Type;
-	bh=u2rsbRFn8VAKTQTkaxo+ucw7lavAwTLYlgnEDm4g7Y4=;
-	b=WnAj3misNyhTgNO7CKz8aAFLOI/ZGH7YgkM53CqNM2GFCYjO5KZWDx4c0aIgp2UIbaYY
-	 n2FXpEOteU/MJbyHZD917zojiCoZ+4/jostlcB/Asy2FdPvt9R5BIm5HUEiSSnphBXzCi
-	 llOOK1d5v4TQNTTIRA7bQkN8XIX2qDrXiHhbaEfOPChHkX9Fu416GAwfefuzXpBOmg2uu
-	 gidJlB0bdjFCFbxJB0OaElTgbZvStmfAwPqpPxO5OaOWl6SKabYxBR4HmCht4RtigIZ/u
-	 GjhbHRyrxkYVV+ANMZ6OBMa8GWGwXT2CiCML7vXdxrc2WY015UZeWdqfvdUmnhzZkVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112856;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=6j5wvMDbBNj95+9R6vi9RyZgfevV5AFAL3RfJLOKUbA=;
+	b=FUCMemx9mNaDAYbXxQxxtfYrArjdNy+uZeJ8q23DAVD90e/2O7Jigj30ZhTVl68WAKQ1
+	 uziaKYmDuAW6r2NG47BdZXBVdwJLpTaY71KaKBQouKSIdMov0ahK92mrtU2yI/NPDiFGS
+	 qXkuD6pMagPmyVr+wiE7d0SPTefC81zIFcB0Jh94XRb5Y9kYjaSD5aXyC45If3bfXvPQt
+	 GXRuH34hBSmUZCQoyfIZx+cPcASuC3zWEJw3p/kM+o4sbiygfCnFn+6lm1x8c5t8uO54X
+	 Sm900dATSCS2luLm+Y8cXB38ZbFV7M9I6hORO8reFDJfVA6K0ZKtIkeh6ZMdnSguG+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=h+gUV0Ki;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=HbLNRmSo;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D6D606A31A;
-	Tue,  1 Dec 2026 08:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D6D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E13606A325;
+	Tue,  1 Dec 2026 08:14:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03E13606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=h+gUV0Ki
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B18DURY04089741, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796112810; bh=u2rsbRFn8VAKTQTkaxo+ucw7lavAwTLYlgnEDm4g7Y4=;
-	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
-	 MIME-Version:Content-Type;
-	b=h+gUV0Kiwmnmx76rsFYUmCBj8TDOJTDVqPgQ5UEWt279poMHqSeoOMBFI2tBjHJhM
-	 xN/QLZlEs5zwo97PlHsvY4winAIgmHWYlCfqmedwAdLVf+X8LCjIuKF01oFDWVfKFE
-	 h1RwB45W3F51CgX5SsrPMAvGd+rkTPu2LC2guW2NZ0D9kAlEmJkwWGRxk0dutFqOTN
-	 8Fux/cFk3Jsr5S1DbfpqCqEszFLG0mmHgaGqdonthialEdD81j3KiRzGSQwrAxYLKI
-	 hSO0YHRasWvSQSiLYgaKzgLi3BjosMMQu8rEMmeRLtmJ29LYmTXHMyrlTce8QQbwSe
-	 t78btRSBwD1TA==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B18DURY04089741
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 16:13:30 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 16:13:30 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 16:13:30 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
- (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Tue, 1 Dec 2026 16:13:30 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Mehmet Fide <mehmet.fide@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
-CC: Luka Gejak <luka.gejak@linux.dev>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Zong-Zhe Yang <kevin_yang@realtek.com>, Tzu-En Huang <tehuang@realtek.com>,
-	Yan-Hsuan Chuang <yhchuang@realtek.com>, Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>, Brian Norris
-	<briannorris@chromium.org>, <linux-wireless@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <mehmet.fide@screeningeagle.com>
-Subject: Re: [PATCH rtw-next v4 1/4] wifi: rtw88: free the reserved pages of an interface on firmware recovery
-In-Reply-To: <20261121191528.591334-2-mehmet.fide@gmail.com>
-References: <20261121191528.591334-1-mehmet.fide@gmail.com> <20261121191528.591334-2-mehmet.fide@gmail.com>
-Message-ID: <d0a9ebed-77e6-411c-92ed-3a10f06478cf@RTKEXHMBS05.realtek.com.tw>
-Date: Tue, 1 Dec 2026 16:13:30 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=HbLNRmSo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796112856; x=1827648856;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=6j5wvMDbBNj95+9R6vi9RyZgfevV5AFAL3RfJLOKUbA=;
+  b=HbLNRmSoouFSZk8wU5ogA0uARzDw8LXgTobsFPqs/0MwKjujuT7+Ab0M
+   XWPZQj8ym33h6qIMcQUIur9oD46aHOkUrxkkhLC/v5Gm2jllDUnlp/RUw
+   X13snFzkCB3XDzI3kLPCEogadOhZVVo8QaNR4EpUZrGjp6smi9r2KhjZu
+   e21UWuzH/z0VDNtPFnrMXIg3tuyV0CvrM+cZqohpACUlsYDlhPphUmrlN
+   ePMFqDr61lnH1Px1ghNs4bNXDlQ9Ym5hzk2jxuSgnLqROAHSGl7tsNktQ
+   2UGyapSdNe6MKt11wMW5FQ64zQxEJDRvERuJpY3j+wgJyJs10iCyW2WuG
+   w==;
+X-CSE-ConnectionGUID: YdQxow4HSKmv+CivgyT1tw==
+X-CSE-MsgGUID: /FwSXbLmSYmaGQzzdo18ZQ==
+X-IronPort-AV: E=Sophos;i="6.27,244,1787011200"; 
+   d="scan'208";a="35483348"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:14:13 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:10728]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.30.201:2525] with esmtp (Farcaster)
+ id 16a9ac7c-4edf-47d3-9593-1a07ae36f57e; Tue, 1 Dec 2026 08:14:13 +0000 (UTC)
+X-Farcaster-Flow-ID: 16a9ac7c-4edf-47d3-9593-1a07ae36f57e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 08:14:13 +0000
+Received: from dev-dsk-surenkj-2b-416930d2.us-west-2.amazon.com (10.169.26.94)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 08:14:12 +0000
+From: Surendran Kanagaraj <surenkj@amazon.com>
+To: <jarkko@kernel.org>
+CC: <corbet@lwn.net>, <graf@amazon.de>, <gunnarku@amazon.com>, <jgg@ziepe.ca>,
+	<joshlev@amazon.com>, <leitao@debian.org>, <linux-doc@vger.kernel.org>,
+	<linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<nh-open-source@amazon.com>, <noodles@earth.li>, <peterhuewe@gmx.de>,
+	<rdunlap@infradead.org>, <skhan@linuxfoundation.org>
+Subject: Re: [RFC PATCH v4 1/8] tpm: Add a single table for all TPM wait limits
+Date: Tue, 1 Dec 2026 08:14:08 +0000
+Message-ID: <20261201081408.58562-1-surenkj@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <awoSh_ke8Si3Kxvf@kernel.org>
+References: <awoSh_ke8Si3Kxvf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,44 +87,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Mehmet Fide <mehmet.fide@gmail.com> wrote:
+On Sat, Nov 28, 2026 at 01:30:15AM +0200, Jarkko Sakkinen wrote:
+> On Fri, Nov 27, 2026 at 10:23:47PM +0000, Surendran Kanagaraj wrote:
+> > Yes, that should work. Something like this:
+> >
+> > 	struct tpm_cmd_duration {
+> > 		/* TPM 2.0: command code or TPM 1.x: duration class */
+> > 		u32 cmd;
+> > 		u32 duration;	/* msecs */
+> > 	};
+> >
+> > 	/* in struct tpm_chip, in place of chip->duration[] */
+> > 	struct tpm_cmd_duration durations[TPM_MAX_DURATIONS];
+> >
+> > eg:
+> > 	/* TPM 1.x */
+> > 	chip->durations[0] = { TPM_SHORT, 750 }
+> >
+> > 	/* TPM 2.0 */
+> > 	chip->durations[2] = { TPM2_CC_GET_RANDOM, 2000 }
+>
+> Hmm... in theory TPM 1.x commands could be "normalized" to have same
+> format. Is that because of sysfs files?
 
-> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> 
-> After a firmware crash, mac80211 adds the interfaces again without
-> removing them first. rtw_ops_add_interface() then reinitializes the
-> reserved page list, and the pages allocated before the crash leak:
-> 
-> unreferenced object 0xffff0000cbe22c60 (size 96):
->   comm "hostapd", pid 25545, jiffies 4296463067
->   backtrace (crc cbdc21c4):
->     kmemleak_alloc+0xcc/0xe4
->     __kmalloc_cache_noprof+0x234/0x3bc
->     rtw_add_rsvd_page+0x38/0xa8 [rtw88_core]
->     rtw_add_rsvd_page_bcn+0x30/0x58 [rtw88_core]
->     rtw_ops_add_interface+0x144/0x2cc [rtw88_core]
-> 
-> mac80211 zeroes the driver data of a new and of a removed interface, so
-> track in struct rtw_vif whether the list was initialized, and free the
-> old pages when the interface is added again. Until then the pages stay
-> on the list, so a download before the reconfiguration, from the beacon
-> update work or a WoWLAN suspend, still finds them.
-> 
-> Fixes: 5c831644e1f4 ("rtw88: handle and recover when firmware crash")
-> Suggested-by: Zong-Zhe Yang <kevin_yang@realtek.com>
-> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Yes partly. It's doable. I agree it would unify the format nicely. My
+hesitation is that the per chip copy grows from 3 values to 123
+entries just to match the format. Also the code paths which work with
+duration class - sysfs (stable ABI), vendor overrides etc would need
+additional logic. Would you prefer the normalized version?
 
-4 patch(es) applied to rtw-next branch of rtw.git, thanks.
-
-b22d61136fb1 wifi: rtw88: free the reserved pages of an interface on firmware recovery
-c1e968259147 wifi: rtw88: report the frames purged from the TX report queue
-4d66515a5974 wifi: rtw88: do not drop stations when collecting them for an iteration
-22b34799f8b7 wifi: rtw88: reset the stations outside of RCU on firmware recovery
-
----
-https://github.com/pkshih/rtw.git
-
+Thanks,
+Surendran
