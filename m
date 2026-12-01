@@ -1,126 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153833;
-	b=hPBdjhcHxlyr3eYqPx/H7kBD+qsp3uzFcpkl1VpSmwUelUjzlM9OjDLqCmTNtf01q7c8
-	 zEHxKQ6W9JESoBDFikZSqqYMxtxmsW/RZeQRkni8cuxSIxptpKB6shIBA7MIE/VMmj43R
-	 wfXb10Lh3f3TQZix8Q3wG0PjGD9arRfi3PbmWRlSILkQ2rkxsloQnsQ1Drm1uvrdetfgx
-	 qtPK7zbgJdy4eWDoQEpzca0nOMgGR7LlARamMzjzXr1NH6rxNLU+q1Ita2pJ+HK8zGlye
-	 ur9uoxqG/JtKAl9OiIoy0rNwApeG01fwNiW4zCDF0Ai8GzXOJV/GSf8RwMuZy+ffwRw==
+	t=1796153846;
+	b=vCiB5wFWTNquaPL8hWy9M7rQhZ88mQEJflZJIKh6JKmZE/WyzAbrl760XyIDf+ca6yHq
+	 eOxIJyJHtMvBxW80Q8SZqE+4zFtRovf1MA0JAgwjjhEvAP41RpIqxSWwRHuM6fcLPRzk2
+	 hfLdayXHHiJtiSa0UKamt66bp7TvawDojXLOlK8gvs0zUqowJyWs7UCSqnZe00fnL407s
+	 oqv+JFqt1AALSOADmopF34G65qXSLwuELz8eP3Fb3STQO79/vI3p/GoreVGs3eZl1viZl
+	 sj5qzTpNiekg2i7q2RghRaiV9g2o3LgjWynZip/9cCUEGbowrPeYoxc8xYm5MCaHiYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153833;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
-	 MIME-Version:Content-Type;
-	bh=KSFefIR8qpYuYHNZnyxRlrQghrN69dnpeXdvtXTeYZs=;
-	b=dO4kA6PA4+msfuHMd0uNzUTeTZichRvp4VsqTIKa8CtsbRGVly7uX8CuGy0Exr2XTgd8
-	 M6kY0Du8KfLmhEdnXsojrhkdKU+MRRxD/sBCMmAv11pSeYXYKe+5Np6tA3C4QgfnwVeCu
-	 QUQgTHY8qnpUljygxF9wRgdj1HvekpFfDesnnhK1GuApBzkhlbXW4V2YVA67zN0255Gcn
-	 t2KdTE/DuNnLxF+I7xPnFQSCEo+UZCaglAD2JyqeULlvlfbDb158WxXLmvPVKWjSwh4mn
-	 dJE7qQGDMpk3lDzRfB9KuoLqTC13Vs0SN90U7ssVufd0G9tQQzZhSYoM1VlzCAfhDwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153846;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xf0vWqYGojhKiUgtbbd9GosD/Plm4mgPFeNa+tbabhA=;
+	b=4gJiwpZe5tvoQ/uCs3ZgeQnJKOtEogcJOOMMcFLkhpbGijus+AcaNeVAt3/l5GtsH93+
+	 NelRoV3Hp4BA8GaNj5x3lLE2qaFQ2a5Ms6nC7MTOPr/bBfqzk+XLh52/+sHKB5EY48YsI
+	 Eaf8CJErRpJhoHp7UdV8MzCTdQO2lvzvSxSM9tY1CQArZbg5rQLgXC6TCRw6x9AZq8K8F
+	 slUha+DjFu/R2uL66QZfME359TdZLFpCYaoYufPS6chE/0M6ciijA2z99bkBZoVHo7ym9
+	 b5ik93ebIqPiN3GnCBXfaPPK5LozKWoMQtMbV7QjAQJbejbLtXix8Ch8Ypmd6WdIxwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WWpv9tF3;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E640E606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E640E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WWpv9tF3
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f146d5607aso7765ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:37:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796153832; x=1796758632; darn=vger.kernel.org;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KSFefIR8qpYuYHNZnyxRlrQghrN69dnpeXdvtXTeYZs=;
-        b=WWpv9tF3yBDzdW0Ld0lhDaZXSlLVytfaimJ1EWmhpjV3N/s6uEiiFbeAJ8UHNE5EHw
-         ipEleLulv2XIk88V8aWBBCLYUpthoHXnT1eJc9HLhUsOXqyJZyY8NxWXeDHJGaGzhWoh
-         SnV8vNAfVXaQaCdnWK5/Z6BJMlntV9uTgCxicoepU2P2dDT7TJC4Fjh48T3mbvbusUuJ
-         dZ4snfuPihtBmdUry6YFnZI8blk7YK/6OcYeVe/LCfpPy0frjBX8z1/vDjX/i2CsxxMq
-         ut4HlkgkXD1R7Cf5g8+vqDE7eB0UgJC3wDvhrD7aSmbVpR3ZhWY+G1ZhySjouAk0BMmY
-         ejCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796153832; x=1796758632;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KSFefIR8qpYuYHNZnyxRlrQghrN69dnpeXdvtXTeYZs=;
-        b=U41AIS5lIxo9SqdrTCW1osHFGW7Lc2dE4mdlckUnHSywjb3duvXck4Ja3AM3AaZLT1
-         RGJvzNUNxRl5D2vcInxJ1l94XEyDRv56wzE4Burtla1LDkTJUw0BzGVPuZP9xCWC4qJu
-         AkkLaJcFtkijlXSz1kTBIqueUqZirqVTefLankiqn01/ZfNcPFL+KEzjEQmbZz41vWBh
-         yTh7bbmTZbDlOOguJcTZUwtVpJZqyOFz3rUaWEwOTQrtwYz8dvgfALyJm8bkL/3RAjRr
-         D9Pa4cXF+JJ5tmtaC/G8PqCotzigJSybEKVJY7vCuL/583QuU+dBdLs8svBot10RyC2t
-         p04g==
-X-Forwarded-Encrypted: i=1; AL+hErEEVepOfWFCgH5fjtqosTJGuRePOOsAJkpgCYx1Rmobsaewk5ftxROcmeYWdWwU/eIqomMsFAS5hKKJWCY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VOvr5L89tNSUEjT9wmvH7w9QTJz9h3Lz/4x9XCjLpKJrs7Aoa
-	2T5+kfEVULTwhax416EtehHqt4RJUcTB30qPYQa1Bl5+4njTZ+yv2vKuSOAtEowAbQ==
-X-Gm-Gg: AZFdTZdjxO+GJiGJvJR6qMQsflSxRy+m68gq+5YlcYTPM/sPkLvxFGebLN2G6BXPCTq
-	H4Jqu5bVsY2lDdX3WZp63dBYcjEP5OL67Tn7kxiC3qAP8FNdSnxoJTjhIrjjC8Jqu9AaTJDn6Cd
-	ae0i8rqiZCYw9l+DR+nBEoxVWDiLpZBAowexKAW9F1omGYsQ4GD39W1EZKXef2moVWm9spOJZ26
-	raHWe+Zm1iVDDZ2W4flvliD1HVDPSSlKCY36Pnf4ZcsaqI9r+VxJfFAkU4d6suyUiQPSpJ1RZJl
-	PXW3TPnkHF/pA9H7gmyFqXjqwJlSb69Txz5Idh03jVbxOPAKitoSu9WR8ZkFQQVJL8YwMDwQNLk
-	dABMCXkKBSKHEdKppRSSHBUOKxMHTCZ9ff4epZcGhf1meu4GS7WqbVcw6gnB7wro7bWfO9URlMm
-	deH35dBzioRGOkiairrgxEVeHOhT5MNfmGXger2aUfucHfUmrFrx2r7KlCQHT5jmF0Obwf7nZZZ
-	2ZnteVCII9AbdE5+RV8cvIjvLDHE+2Cjtse+1497uMmiHCo4KGDIJZ0/xDduvjh/USvlJ3xElq0
-	VEZSDvEAG8t9+3RkrbA7i9pKYCm/AEPypC/Rpba98JTs0SLxtssMTgQuU+2LfKFcELM0Cz7UQT+
-	3jtofgeJrmRI6psYfLQOTw8SyYXQfLTdN5aUHjCVyBPnqRIJ7mMmUbMCecSkXkaqENnQrKX7mD9
-	upJ0ldtHKO7oZw6engSHEPX6y8ksW+Qz2J2YvlNZENsKG5m0vWy9cJ3AoZjakHm+jVMw==
-X-Received: by 2002:a17:903:906:b0:2e7:e742:8bb5 with SMTP id d9443c01a7336-2f1619a4216mr6404685ad.14.1796153831414;
-        Tue, 01 Dec 2026 11:37:11 -0800 (PST)
-Received: from [2a00:79e0:2eb4:9:b6d2:bb1e:4b3d:3798] ([2a00:79e0:2eb4:9:b6d2:bb1e:4b3d:3798])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285ccf4sm19751654b3a.12.2026.12.01.11.37.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:37:10 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:37:10 -0800 (PST)
-From: David Rientjes <rientjes@google.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-cc: Andrew Morton <akpm@linux-foundation.org>, 
-    Miaohe Lin <linmiaohe@huawei.com>, 
-    Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
-    Pasha Tatashin <pasha.tatashin@soleen.com>, 
-    Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-    David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
-    Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
-    Chengming Zhou <chengming.zhou@linux.dev>, 
-    Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-    Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-    Axel Rasmussen <axelrasmussen@google.com>, 
-    Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-    Baoquan He <baoquan.he@linux.dev>, 
-    Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
-    Matthew Brost <matthew.brost@intel.com>, 
-    Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-    Gregory Price <gourry@gourry.net>, 
-    Ying Huang <ying.huang@linux.alibaba.com>, 
-    Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
-    Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-    Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-    Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
-    Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
-    Youngjun Park <youngjun.park@lge.com>, 
-    "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-    Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-    Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-    Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, 
-    Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-    Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-    Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-    Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
-    Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 09/17] MAINTAINERS: remove inactive slab reviewers
-In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-9-a20c7610600e@kernel.org>
-Message-ID: <971d25c6-b398-3f63-1306-3525c38da7ad@google.com>
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org> <20261201-cleanup-inactive-mm-maintainers-v1-9-a20c7610600e@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45D7606A327;
+	Tue,  1 Dec 2026 19:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45D7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xYTfB-00At3c-0z;
+	Tue, 01 Dec 2026 20:37:17 +0100
+From: John Crispin <john@phrozen.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Vitaliy Sochnev <sochnev.v.74@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Felix Fietkau <nbd@nbd.name>,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v2 2/5] dt-bindings: clock: airoha: add AN7589
+Date: Tue,  1 Dec 2026 20:36:54 +0100
+Message-Id: <20261201193657.3072138-3-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201193657.3072138-1-john@phrozen.org>
+References: <20261201193657.3072138-1-john@phrozen.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,40 +72,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Tue, 1 Dec 2026, Lorenzo Stoakes (ARM) wrote:
+Add the AN7589 SCU. Like the AN7583 it has a single register range and
+needs the chip SCU phandle, but it has no serdes PHY. So only require
+'#phy-cells' on the AN7583 and forbid it on the AN7589.
 
-> Over the past 12 months 333 series touched the slab entry, drawing 1,487
-> replies.
-> 
-> Roman Gushchin - 2 replies.
-> Christoph Lameter - 7 replies.
-> David Rientjes - 5 replies.
-> 
-> Remove all three as reviewers.
-> 
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
->  MAINTAINERS | 3 ---
->  1 file changed, 3 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index a4843d383a39..739c3c142c63 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -17844,9 +17844,6 @@ MEMORY MANAGEMENT - SLAB ALLOCATOR
->  M:	Vlastimil Babka <vbabka@kernel.org>
->  M:	Harry Yoo <harry@kernel.org>
->  R:	Hao Li <hao.li@linux.dev>
-> -R:	Christoph Lameter <cl@gentwo.org>
-> -R:	David Rientjes <rientjes@google.com>
-> -R:	Roman Gushchin <roman.gushchin@linux.dev>
->  L:	linux-mm@kvack.org
->  S:	Maintained
->  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git slab/for-next
-> 
+Add the eight new clock IDs after the AN7583 MDIO clocks and a reset
+header for reset control registers 2, 1 and 3. The layout is close to
+the EN7581 one but not identical. Most notably bits 3 to 5 of register
+2 are UART3, HSUART and HSUART2 on this SoC. Reserved bits get no ID.
 
-I wish there was more time in the day :)
+The PERST outputs in PCIC are left out for now, nothing uses them.
 
-Acked-by: David Rientjes <rientjes@google.com>
+Signed-off-by: John Crispin <john@phrozen.org>
+---
+v2:
+- rebased on the applied AN7583 series
+- reworked the reset header, a few names and bits changed
+- the AN7589 gets its own rule forbidding #phy-cells
+
+ .../bindings/clock/airoha,en7523-scu.yaml     | 22 ++++-
+ include/dt-bindings/clock/en7523-clk.h        |  9 ++
+ .../dt-bindings/reset/airoha,an7589-reset.h   | 88 +++++++++++++++++++
+ 3 files changed, 117 insertions(+), 2 deletions(-)
+ create mode 100644 include/dt-bindings/reset/airoha,an7589-reset.h
+
+diff --git a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
+index 0d5f89187525..7dc929f8586a 100644
+--- a/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
++++ b/Documentation/devicetree/bindings/clock/airoha,en7523-scu.yaml
+@@ -32,6 +32,7 @@ properties:
+     items:
+       - enum:
+           - airoha,an7583-scu
++          - airoha,an7589-scu
+           - airoha,en7523-scu
+           - airoha,en7581-scu
+           - econet,en751221-scu
+@@ -73,7 +74,9 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          const: airoha,an7583-scu
++          enum:
++            - airoha,an7583-scu
++            - airoha,an7589-scu
+ 
+     then:
+       properties:
+@@ -83,12 +86,27 @@ allOf:
+       required:
+         - airoha,chip-scu
+         - '#reset-cells'
+-        - '#phy-cells'
+ 
+     else:
+       properties:
+         airoha,chip-scu: false
+ 
++  - if:
++      properties:
++        compatible:
++          const: airoha,an7583-scu
++    then:
++      required:
++        - '#phy-cells'
++
++  - if:
++      properties:
++        compatible:
++          const: airoha,an7589-scu
++    then:
++      properties:
++        '#phy-cells': false
++
+   - if:
+       properties:
+         compatible:
+diff --git a/include/dt-bindings/clock/en7523-clk.h b/include/dt-bindings/clock/en7523-clk.h
+index 0fbbcb7b1b25..136cbbea1f81 100644
+--- a/include/dt-bindings/clock/en7523-clk.h
++++ b/include/dt-bindings/clock/en7523-clk.h
+@@ -17,4 +17,13 @@
+ #define AN7583_CLK_MDIO0	9
+ #define AN7583_CLK_MDIO1	10
+ 
++#define AN7589_CLK_EFUSE	11
++#define AN7589_CLK_TINY_NPU	12
++#define AN7589_CLK_ECC		13
++#define AN7589_CLK_PM_UPS	14
++#define AN7589_CLK_DQ_UPS	15
++#define AN7589_CLK_TM_UPS	16
++#define AN7589_CLK_ACP		17
++#define AN7589_CLK_MDIO2	18
++
+ #endif /* _DT_BINDINGS_CLOCK_AIROHA_EN7523_H_ */
+diff --git a/include/dt-bindings/reset/airoha,an7589-reset.h b/include/dt-bindings/reset/airoha,an7589-reset.h
+new file mode 100644
+index 000000000000..2eafff5aa452
+--- /dev/null
++++ b/include/dt-bindings/reset/airoha,an7589-reset.h
+@@ -0,0 +1,88 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Author: John Crispin <john@phrozen.org>
++ */
++
++#ifndef __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_
++#define __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_
++
++/* RST_CTRL2 */
++#define AN7589_XPON_PHY_RST		 0
++#define AN7589_GPON_OLT_RST		 1
++#define AN7589_CPU_TIMER2_RST		 2
++#define AN7589_UART3_RST		 3
++#define AN7589_HSUART_RST		 4
++#define AN7589_HSUART2_RST		 5
++#define AN7589_I2C2_RST			 6
++#define AN7589_XSI_MAC_RST		 7
++#define AN7589_XSI_PHY_RST		 8
++#define AN7589_NPU_RST			 9
++#define AN7589_I2S_RST			10
++#define AN7589_TRNG_MSTART_RST		11
++#define AN7589_USB1_QP_RST		12
++#define AN7589_USB0_QP_RST		13
++#define AN7589_HSDMA_RST		14
++#define AN7589_EMMC_RST			15
++#define AN7589_SOE_RST			16
++#define AN7589_PCIE2_RST		17
++#define AN7589_USB_HOST_P1_RST		18
++#define AN7589_MDIO0_RST		19
++#define AN7589_MDIO1_RST		20
++/* RST_CTRL1 */
++#define AN7589_PCM1_ZSI_ISI_RST		21
++#define AN7589_FE_PDMA_RST		22
++#define AN7589_FE_QDMA_RST		23
++#define AN7589_PCM_SPIWP_RST		24
++#define AN7589_EIP_RST			25
++#define AN7589_TIMER_RST		26
++#define AN7589_PCM1_RST			27
++#define AN7589_UART_RST			28
++#define AN7589_GPIO_RST			29
++#define AN7589_GDMA_RST			30
++#define AN7589_I2C_MASTER_RST		31
++#define AN7589_PCM2_ZSI_ISI_RST		32
++#define AN7589_SFC_RST			33
++#define AN7589_UART2_RST		34
++#define AN7589_GDMP_RST			35
++#define AN7589_FE_RST			36
++#define AN7589_USB_HOST_P0_RST		37
++#define AN7589_GSW_RST			38
++#define AN7589_SFC2_PCM_RST		39
++#define AN7589_PCIE0_RST		40
++#define AN7589_PCIE1_RST		41
++#define AN7589_CPU_TIMER_RST		42
++#define AN7589_PCIE_HB_RST		43
++#define AN7589_XPON_MAC_RST		44
++/* RST_CTRL3 */
++#define AN7589_I2C3_RST			45
++#define AN7589_I2C4_RST			46
++#define AN7589_I2C5_RST			47
++#define AN7589_OPTL_SYS_RST		48
++#define AN7589_MCPP_DISPATCH1_RST	49
++#define AN7589_MCPP_DISPATCH2_RST	50
++#define AN7589_MCPP_DISPATCH3_RST	51
++#define AN7589_MCPP_REORDER1_RST	52
++#define AN7589_MCPP_REORDER2_RST	53
++#define AN7589_MCPP_REFILLER_RST	54
++#define AN7589_NPU_NIQ_RST		55
++#define AN7589_NPU_NEQ_RST		56
++#define AN7589_MDIO2_RST		57
++#define AN7589_XPON_BM_RST		58
++#define AN7589_ETH0_10G_MAC_PM_RST	59
++#define AN7589_ETH0_10G_MAC_TOD_RST	60
++#define AN7589_ETH0_10G_MAC_RST		61
++#define AN7589_ETH0_10G_PHY_RST		62
++#define AN7589_ETH0_10G_PHY_RG_RST	63
++#define AN7589_ETH1_10G_MAC_PM_RST	64
++#define AN7589_ETH1_10G_MAC_TOD_RST	65
++#define AN7589_ETH1_10G_MAC_RST		66
++#define AN7589_ETH1_10G_PHY_RST		67
++#define AN7589_ETH1_10G_PHY_RG_RST	68
++#define AN7589_AI_NPU_RST		69
++#define AN7589_TIMER2_RST		70
++#define AN7589_SPIM0_RST		71
++#define AN7589_SPIM1_RST		72
++#define AN7589_SPIM2_RST		73
++#define AN7589_SPIM3_RST		74
++
++#endif /* __DT_BINDINGS_RESET_CONTROLLER_AIROHA_AN7589_H_ */
+-- 
+2.34.1
+
