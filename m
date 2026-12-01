@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131674;
-	b=LB0hcuD3y4praGMlvryrNdeEZkdectK+2bOzozgZF64rNTYb09/gLzHpIn3LbupOgU3p
-	 MbMvsfgqtAecb6xKjs2HPX9/hUqdhFzMyL+nh2RtYUsEuSbDmlHOKgLK+Em7P61iXuFJ6
-	 yUU1gN32oBMhNWxU+p47hufgzqn16CRVwP2jIMaF/92Yr4mAgKct6jUMditmziL8sEYtB
-	 Q9vJLcJa46kEmq8Vq5nGTpc0uZu387G8HX9dvWe6kNIGmxrCswcnuVxWXVmeGTANJ9tam
-	 L6PO3VjtFUjkRoABGBsTEORjuLCXGBUR6Vj4m6eRuauL3oMx4vqVUhG1RBHffOHusMw==
+	t=1796131766;
+	b=rzjSc33Vh0I1xnYgPwDStmKYBVjLjYnq7X6X/LJ2eEVzCIx5x5BDGXZnZpQhxpK0PTxd
+	 uoDNdwWocPmHrFPsM55SXN700Lby0N623vgpAgpOao9deE/t5gcwljHU+oFH7M7MGemnO
+	 bfne6B9Hz5/ERdKjenUAaK4RD0P65nLfJVhP970LXrGnlrwEWsI04t46ax4qG7wRkHbYw
+	 iBYOgkKlEihqZQ2a+s8lampNjkFoHfe4AgS28sotzhjmOTqxF21TFaCN30HQwZMOtC/sN
+	 7+DYru12TO8+GJRt9y0wxS1R+dqHajGUc3Zzdnu4D6ge19hwWUDYexkodRD6S2Hcn6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131674;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fTEVl9qGrV90ZrNUqSX3FzdnNMgD1Nb1FxDBI9O6rmU=;
-	b=IUPjDHDJKxGL9guTh5vTnpo7iMK1LCMhOA9DRaIQceA/XtJULq9l8ZgpVhcu18uoiaYv
-	 vlHVpm9V2KL1M+N/FW3KnGB1wpVB1QAyJA/QE454+p+QgXAg7vtj825fj+yLxj/sJtojs
-	 OKnn/gWes1MBnPiXaczlAvFe+sNVN85d2zQLjzUWtIsgOoGYHm/beBEUMXuW55H+Csbn1
-	 SqqVKVAH/R0a3C1AhM3Apw1Ta6YKnGoxXeHfiNilJileYgsprV6CrSpNDs5uUb1O10cvo
-	 WDXLCiT+EUG0pni0joGB2sEhL56a8jAeQnh3RIFn3A0u4FJc2kNmKSr0/vdoyQ9H8Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131766;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=bue1ZScmwT0U1RKsiJTHeIDLoyMcr4RbrUPbQVtKSO4=;
+	b=zLmuIxlqYBmHY16kcOp7wo4VDkCS25Y4Gyta6pjyOBnO4AfXiCUV2/R8bJ3F911WpDyx
+	 YcarUYS0P4M7AeVPdXT8UjoTRcyPstUyQkiQnbKLTwAgVEnrEci8c0xef6uaB4TCT1gqe
+	 etubxxK6VzoOtCP1roUcUjPQwm+d1cKr+oalzdVxeSleH8w5t5TxtkHj8An//C9jBWRsh
+	 Uv8DjhVhe8hXQN6eiX7z7sRV2E+UN5gXGZL70m65+FgEbqxhOT5xnXoCWrJo2FTgFWJJ3
+	 1U/ILXoLBDtTWzSJf98hA/cv0rdPA745Rmv0cCJV8kliw3tMbqetde5MS32YxZ2nq8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwtu62qK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 82755606A31A;
-	Tue,  1 Dec 2026 13:27:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwtu62qK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DB3311F00897;
-	Tue,  1 Dec 2026 13:27:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131674;
-	bh=fTEVl9qGrV90ZrNUqSX3FzdnNMgD1Nb1FxDBI9O6rmU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rwtu62qKkuYS5QxI974YJzqqzZWuj3tsFkesAlx5Cv9DoyzFUfYS5KPSER2UOd+zH
-	 PHoPkC4PEar1ZWLLXX8MgpSudhOYAE4EIdh25mva8uLNOVKHNLq9EI+JlEC5YQHrYL
-	 nSIR9Y2NA+XlkrCrY1LEl2BZezVwDTcosQ9lGE8L9oyYC6nKiN3xYa4zBRXgBv67iu
-	 /ZlFI8SOEc4v/4AI31mLDJd5LWj5wSuIuVxRlA1pjh+SsVkZ9Bq8Vb1/OZ1yFYFzw9
-	 BzC93cYHEHpPRnSAksaN/SHc1KGZ+ms6o+K6rYWLr/ADhMF7a4NDi8l3cJqMXb1vDB
-	 0i30Dv4OMLQJw==
-Date: Tue, 1 Dec 2026 14:27:51 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Pufan Jin <cyan2254650260@gmail.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
- reset GPIO devices
-Message-ID: <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
-References: <20261128165814.740455-1-cyan2254650260@gmail.com>
- <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4202E606A325;
+	Tue,  1 Dec 2026 13:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4202E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jf1v45TPGz1c1md;
+	Tue,  1 Dec 2026 21:29:04 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id B70D84056B;
+	Tue,  1 Dec 2026 21:29:20 +0800 (CST)
+Received: from ultra.huawei.com (unknown [10.90.53.71])
+	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHveyvyw5roXYmGg--.32601S4;
+	Tue, 01 Dec 2026 21:29:20 +0800 (CST)
+From: Pu Lehui <pulehui@huaweicloud.com>
+To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	bpf@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Pu Lehui <pulehui@huawei.com>,
+	Pu Lehui <pulehui@huaweicloud.com>
+Subject: [PATCH bpf-next 2/4] riscv, bpf: Reuse tailcall epilogue across tailcall sites
+Date: Tue,  1 Dec 2026 13:34:02 +0000
+Message-Id: <20261201133404.2227100-3-pulehui@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201133404.2227100-1-pulehui@huaweicloud.com>
+References: <20261201133404.2227100-1-pulehui@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,76 +77,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:gCh0CgCHveyvyw5roXYmGg--.32601S4
+X-Coremail-Antispam: 1UD129KBjvJXoWxuFyUur1fAFWfZw1xWw48WFg_yoWrCrWkpF
+	WUKwn3CrZYqF1IgF9rJFWDXr1akw4qva43Gr1UC3yFkanFqrWkW3WFk34Y9ry5ury8WrWr
+	XFZ8Kr1fu3WkA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUm014x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
+	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
+	8EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AI
+	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
+	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
+	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04
+	v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
+	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
+	AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
+	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
+	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
+	vjDU0xZFpf9x0pRHKZLUUUUU=
+X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
 
-On Tue, Dec 01, 2026 at 10:57:40AM +0100, Philipp Zabel wrote:
-> Cc: Linus, Bartosz
-> 
-> On So, 2026-11-29 at 00:58 +0800, Pufan Jin wrote:
-> > In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
-> > firmware nodes, the code assigns:
-> >   offset = args->args[0];
-> >   flags = args->args[1];
-> > 
-> > However, this assumes a direct mapping between the devicetree GPIO
-> > specifier argument and the driver's internal GPIO chip pin offset. While
-> > this holds for controllers using the standard simple 2-cell binding,
-> > it fails on GPIO controllers that implement a custom of_xlate() callback
-> > (such as Tegra's tegra186-gpio, where GPIOs are addressed as
-> > TEGRA186_MAIN_GPIO(port, pin)).
-> > 
-> > This leads to two issues on such platforms:
-> > 1. Wrong pin assignment or lookup failure: Since args->args[0] is not
-> >    translated through chip->of_xlate, the GPIO hardware offset passed to
-> >    PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
-> >    causing the driver to request the wrong GPIO pin or fail with -EINVAL.
-> > 2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
-> >    through chip->of_xlate(), preventing drivers from translating or
-> >    validating custom cell flags.
-> > 
-> > Fix this by looking up the gpio_device from args->fwnode earlier,
-> > retrieving its gpio_chip, and invoking chip->of_xlate() when the node is
-> > an OF node. The resulting translated hardware offset and flags are then
-> > used for subsequent reset-gpio device registration.
-> > 
-> > Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
-> > ---
-> >  drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
-> >  1 file changed, 30 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> > index 1ae7ca1e8..ce524820b 100644
-> > --- a/drivers/reset/core.c
-> > +++ b/drivers/reset/core.c
-> > @@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
-> >  	offset = args->args[0];
-> >  	flags = args->args[1];
-> >  
-> > +	struct gpio_device *gdev __free(gpio_device_put) =
-> > +			gpio_device_find_by_fwnode(args->fwnode);
-> > +	if (!gdev)
-> > +		return -EPROBE_DEFER;
-> > +
-> > +#if IS_ENABLED(CONFIG_OF_GPIO)
-> > +	if (is_of_node(args->fwnode)) {
-> > +		struct gpio_chip *chip = gpio_device_get_chip(gdev);
-> > +
-> > +		if (chip && chip->of_xlate) {
-> 
-> Please, not more poking into gpiolib-of internals.
-> 
-> This should be a function in gpiolib and also address the TODO above
-> (#gpio-cells > 2) and the FIXME below (GPIO flag matching).
->
+From: Pu Lehui <pulehui@huawei.com>
 
-TBH I don't see much "poking" into GPIOLIB internals in existing code in
-reset/core.c. This however is awful, I agree. gpio_device_get_chip() is
-also deprecated and must not be used in new code.
+Currently, the RV64 BPF JIT emits a full tailcall epilogue inline at
+every bpf_tail_call() site. For programs with multiple tailcalls,
+duplicating the register restoration and stack unwinding sequences
+bloats the JIT image.
 
-I'm open to having a dedicated interface in GPIOLIB for such cases.
+Emit the tailcall epilogue only at the first bpf_tail_call() site and
+record its offset in ctx->tc_epilog_off, then have subsequent tailcall
+sites jump to it after loading the target address. Keeping the normal
+epilogue separate preserves ret (jr ra) for hardware return address
+stack (RAS) prediction and avoids extra instructions on the normal exit
+path. Also rename the fixed_addr parameter of emit_jump_and_link() and
+emit_call() to can_relax to better reflect its meaning.
 
-Bartosz
+Tested with synthetic programs containing 10 and 100 distinct
+bpf_tail_call() sites on RV64 (with RVC enabled):
+
+  Program       Before      After       Savings
+  tailcall_10   1368 B      1272 B      -96 B   (-7.02%)
+  tailcall_100  11816 B     10800 B     -1016 B (-8.60%)
+
+Signed-off-by: Pu Lehui <pulehui@huawei.com>
+---
+ arch/riscv/net/bpf_jit.h        |  1 +
+ arch/riscv/net/bpf_jit_comp64.c | 19 +++++++++++++++----
+ arch/riscv/net/bpf_jit_core.c   |  2 ++
+ 3 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/arch/riscv/net/bpf_jit.h b/arch/riscv/net/bpf_jit.h
+index 3603bbfcb120..28f024b5f722 100644
+--- a/arch/riscv/net/bpf_jit.h
++++ b/arch/riscv/net/bpf_jit.h
+@@ -86,6 +86,7 @@ struct rv_jit_context {
+ 	int stack_size;
+ 	int tcc_offset;
+ 	int stack_arg_sz;
++	int tc_epilog_off;
+ 	u64 arena_vm_start;
+ 	u64 user_vm_start;
+ };
+diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
+index dfea7d24155e..1846d0a6e030 100644
+--- a/arch/riscv/net/bpf_jit_comp64.c
++++ b/arch/riscv/net/bpf_jit_comp64.c
+@@ -25,6 +25,9 @@
+ #define RV_REG_TCC RV_REG_T5
+ #define RV_REG_ARENA RV_REG_S7 /* For storing arena_vm_start */
+ 
++static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
++			      struct rv_jit_context *ctx);
++
+ static const int regmap[] = {
+ 	[BPF_REG_0] =	RV_REG_T6,
+ 	[BPF_REG_1] =	RV_REG_A0,
+@@ -380,6 +383,14 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	if (is_12b_check(off, insn))
+ 		return -1;
+ 	emit_ld(RV_REG_T3, off, RV_REG_T2, ctx);
++
++	/* reuse the tailcall epilogue emitted at the first site */
++	if (ctx->tc_epilog_off) {
++		off = ninsns_rvoff(ctx->tc_epilog_off - ctx->ninsns);
++		return emit_jump_and_link(RV_REG_ZERO, off, true, ctx);
++	}
++
++	ctx->tc_epilog_off = ctx->ninsns;
+ 	__build_epilogue(true, ctx);
+ 	return 0;
+ }
+@@ -405,12 +416,12 @@ static void init_regs(u8 *rd, u8 *rs, const struct bpf_insn *insn,
+ 		*rs = bpf_to_rv_reg(insn->src_reg, ctx);
+ }
+ 
+-static int emit_jump_and_link(u8 rd, s64 rvoff, bool fixed_addr,
++static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
+ 			      struct rv_jit_context *ctx)
+ {
+ 	s64 upper, lower;
+ 
+-	if (rvoff && fixed_addr && is_21b_int(rvoff)) {
++	if (can_relax && rvoff && is_21b_int(rvoff)) {
+ 		emit(rv_jal(rd, rvoff >> 1), ctx);
+ 		return 0;
+ 	} else if (in_auipc_jalr_range(rvoff)) {
+@@ -431,7 +442,7 @@ static bool is_signed_bpf_cond(u8 cond)
+ 		cond == BPF_JSGE || cond == BPF_JSLE;
+ }
+ 
+-static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
++static int emit_call(u64 addr, bool can_relax, struct rv_jit_context *ctx)
+ {
+ 	s64 off = 0;
+ 	u64 ip;
+@@ -445,7 +456,7 @@ static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
+ 		off = addr - ip;
+ 	}
+ 
+-	return emit_jump_and_link(RV_REG_RA, off, fixed_addr, ctx);
++	return emit_jump_and_link(RV_REG_RA, off, can_relax, ctx);
+ }
+ 
+ static inline void emit_kcfi(u32 hash, struct rv_jit_context *ctx)
+diff --git a/arch/riscv/net/bpf_jit_core.c b/arch/riscv/net/bpf_jit_core.c
+index 91b14945d3f2..5efada7b081a 100644
+--- a/arch/riscv/net/bpf_jit_core.c
++++ b/arch/riscv/net/bpf_jit_core.c
+@@ -22,6 +22,8 @@ static int build_body(struct rv_jit_context *ctx, bool extra_pass, int *offset)
+ 	const struct bpf_prog *prog = ctx->prog;
+ 	int i;
+ 
++	/* reset per-pass tailcall epilogue offset */
++	ctx->tc_epilog_off = 0;
+ 	for (i = 0; i < prog->len; i++) {
+ 		const struct bpf_insn *insn = &prog->insnsi[i];
+ 		int start_ninsns = ctx->ninsns;
+-- 
+2.34.1
+
