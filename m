@@ -1,89 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133193;
-	b=q/1ixFDzkug/2g1G9DVLTn+BGPQmFr1H7OJrkykXSeiEKXa3mmC/OXGNO8akD4bk4v6M
-	 7BFPcoRSYEp6ynMsWLMrxWaL/V/CKRcUQO2IQv8xf/1hqirOEvRCKVSzcUvzA2ToG/zqI
-	 eUOwHz7lQMMN3yXOQcbTRD/hElHB2d2xlzW3eoVoJ6AazKDFHfzIbBOaBW1l8hMw4XJqK
-	 yheNsUn4uK32fn/J97fhymJxaYsImAmH8CwR58CFhFeSQ/12NBDsF7Yhm0m9Dx6vx5gEX
-	 rwdi0uER4IkuWnqU5Jer0Dq1cToHUCccxPUPf4jWVAc6VUjaF5fvT4DM9/ZRF8TB7zA==
+	t=1796133215;
+	b=xiAzgNRZcOXA9qnwEQp4HERr2b6V2kc82CHJcVBO3HXyzFKp/SbANU104SzErRpoX8+9
+	 ZiiDt1NGecP0atUZUOSwsxvPx2gCz/EEPNCZwAav0WhDLIt1rtaLG2PEeZLlpi6VngZ0t
+	 TSjdL4EXT5qc1/DfOLQBkHOKki3nq+aTGm6M//qSSe8QG2nRCHFLK4lsz1zQWIosCqUA+
+	 2bxDM3trWNRcyzqVnpuPt4LH9VH1ZoVi9IaDKaLZYktAwIZaUXOuMAopmrtlNHPGv+Yvi
+	 ongSaT0AHq1BrBzUsCeR/XZNRgBKytNQbTZXgTrEQ4MdJ1RD+gpSPOxDi7is99QP8TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133193;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=HoUBuDN7CxmQHtKymyiBH1Y/2+9WHEYlmAiwiwZkKGI=;
-	b=Q4Zh44039Xx64O6s7SVJdAv2la8RJ++MztE2i4W/QTDOEsr+Q841uV+tYoIZ57ieiOU1
-	 /5D2dA05MFixdgNrZrYu3NO7dQ0OJUKYqDhdWNJhbHERUkOU/ltW3vT9bhsJzCOjlokDR
-	 sraJMAl3Q7s7jvMG/77oUPf9jn58j9NtN6f8mmmL/zUgTLXXOPeUeyjkeXoCc+DF8FFM9
-	 s/V6U0CP8zFubYVTezpStq+yh8wVWpoUSUFMCBi4bT9A5DzDkxJ6BZULJFZC/zDLRCvuo
-	 NOb6oAvXAOvCrMwbtb0klozcyO6/1Vd1Z9Trr+UbMK9EXOfz9JAYG/2RwIO3Iyl/v+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133215;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=g7/Y7pXEC0d4ppKDyFWO0OVA8AHxQi78TUsAue+oD8o=;
+	b=RbxuFVg8CcI60+3a+uUAIwra92yKXAcKWp2M0oxS5yb590VtNdM+3xxLYDTMvGqDoADV
+	 l0ISfw/RjrjggjLFj2QG9XI1GMyH94XoRtAm3WWxdaNyRvEKcR1ewy33uUHs/v1TbC3Nn
+	 lT0ZBidBU3Puk/m2W68yrUlDWKVykhOR8evpz+x0QSjjUkWRAA4VT8FROLNp4zmgOzSa1
+	 dW2O0smvi1AAAvCPGGmNnnALarDqpnZ8kkkf1P33/ZrUwG73vRb34BaHzmF618Bkv5xGY
+	 cpRhlvDkyokryFX87AEfcLNiQLapzMn5r14P5E0yfpFGnIJZa/QflH1WpZpEOgUHSqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cl3wEsty;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=FdY961Ym;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B031606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B031606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A1F4606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:53:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A1F4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cl3wEsty
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38644aedba1so19896911eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:53:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796133191; x=1796737991; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HoUBuDN7CxmQHtKymyiBH1Y/2+9WHEYlmAiwiwZkKGI=;
-        b=cl3wEstyggsGpBkJYAPxQeqo2VaSE+mqRRzbCuXwFDH2yBdqDWV8Ojcs4Z7XTJ6lSF
-         8xgvTeXQdqH+Zzhz2y+sgnmAlLRN/htdQASVfsX0T8i2ZSrS7mJk0/GoFzXxSDpY5T0G
-         9VkJODqGlWSVrnK90fS+rvQOXJgIGYT6OPpQg1ykODsPD6FbpbFfRX+M7nYkWaGajkDq
-         3nkA3vv0pMNkjLivGRzT0yrHl5LOvyrrXokguKAyiC25EuqP9uEfHXn0a4PuX+eK3H3a
-         Qp0Qp1Fwd6Qu7wkHvGwXttCYvKo9qW2/KxkloJbOUn5eTdxR35WZACrwR+yj9WXvA169
-         SCBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133191; x=1796737991;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HoUBuDN7CxmQHtKymyiBH1Y/2+9WHEYlmAiwiwZkKGI=;
-        b=j9xWgdbG7wIY9F9poMDMETr5IQ+Eq94IUWkSxo/k+ZUES27PfxRH5hvpyB56y+5w30
-         z/K2mXwe3bhg3ruxALcKpOHaZtdJNXvX8GdkgK777P4br2afHnfCMwTDuHtuorldsoMA
-         EBrxz1D7/ciX+fOQlbepNkZIjPbJ75Tfm/FbYAFSbzEvgFNcKB98PIen2lBIT9FV8v+b
-         nJnFkpuayYvdOX8j5l0lav2tpQ4pOaWgpKcWmTjaetmC1rnPI1GLEuNinC7hsjRFc0sS
-         eNgohzG1hlBaytYU0oqEALz+5lyGEZwK98kqhTWsgwNkLBMMD5a4fin0Fa38jL1TTdnC
-         XD4A==
-X-Forwarded-Encrypted: i=1; AL+hErEtcO7Cr6Fa13lwjtAf1fp8k7uhtA+mDomuJgg4BGFDrOt69AhClqB3Oorpg5XCsFu2gzv4hY7Lz4Sv1WE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8A4xKgLlAamSi16McgnVZe23rzzs/zNn5GRMY3vW0sQRKQ1moa
-	2F81ENg8Ob0zblicwdKzwr+W8SyWAIWuc0TsEWPgVpCASkmyeDYyUEoP
-X-Gm-Gg: AZFdTZc1Ss/Cf0usiYqUXqScwyTrVISxaH4gzhw1ZTatbvJeQufpkrry5duTVOZ4Cou
-	Y8J7tgmm0Wpa8zuKt89onCENwN7/TqWZ0fBYFiAARi93hAXFDffuJfemenX/RXKq9cV5G3qdRDu
-	qSmT2v4+BQDwZigzBiFUOUSUqLcaPYrBfmF4U8gdCjxbB+XPecudhMINmnaENDKe2341Ii3c62h
-	Q4PcgAswdjTSoXRVzf1qKRRu7LUqLPLUy9GhvswnYUzb7eQonq85AQR0U7CPW7A3avHny0VY/ae
-	GImai+H7GAGzpVz0Qs7yALrAhJH0L2RUOFG9d9A9SH3TvuXLZ8LQenkAYTfmj7tNwq8FPZRw8lV
-	eU16E5B9nyAtt7V9ZPEr0UYIrkLzRAUQGtgblWzWU8aauOmCuIFi2QFl2eqS4CTYk3SWYYTYdin
-	XaL8JyZEQ/yXJhHnzBYQpwqwklyL6re68lqtTIshaQDKUkDYmgqbkXTxHaKzRa/fsYdxCG95+HW
-	rc8BmQCUubjDlm6vmOaDzUQ+Z0uX7eJlaT/dRMnZSucrmtFN5UciiDQIyCrSouVQFTMV/Haf5sy
-	BgASWnvjZjdCVlTg0d+/zQICax55bPZ7UbBXH1j8mZfN8kvkJAhNLQhnnMlckW+uh6HRPuI+rdY
-	j0TROM3M=
-X-Received: by 2002:a05:7301:f02:b0:386:a3a1:6f24 with SMTP id 5a478bee46e88-386a3a17d5fmr29976405eec.24.1796133191072;
-        Tue, 01 Dec 2026 05:53:11 -0800 (PST)
-Received: from Sobhana.localdomain ([157.51.214.229])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm187307359eec.3.2026.12.01.05.53.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:53:10 -0800 (PST)
-From: Sreeshankar K <sreeshankar0910@gmail.com>
-Date: Tue, 01 Dec 2026 13:51:44 +0000
-Subject: [PATCH v17 8/8] arm64: dts: qcom: Add SM7250 devicetree file
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=FdY961Ym
+DKIM2-Signature:  i=1; m=1; t=1796133212;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:eqWBBvk/8kD22uC52+lObjCZZfNs
+   Tfi6CJLLaL6ngEMQiSsseIH6932mX+8QYqOWg2HblvsZJfjTTayFvWMsikfRe0yij1NXtL2nN7q
+   V5PeVRtPBE/prVaaID0r9XDP5ozPp4Ic1zojRa36sAuyFxWFoHxFYGbcnnBY+qzz1/EuLKnrNyy
+   cDxcZQ6hpbsy1UFLnt7oCKJhYiF2hlK3TnvAPMbtQ0INlO498l4qvzXyNZWAfA7mBZznDXA1pFA
+   mUADPqihNPIAQPYJLVGwr97jvW8iNeug1zAumURQyMWhn1saoyR81hrUlMXEqdnzv29XmmrVa0H
+   AnzPFkYEoTK7HQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   VD3MwcBr2gUQwzId1l6TLZViXQ0u3UqqNAJ9j9crO6Y=:
+   g7/Y7pXEC0d4ppKDyFWO0OVA8AHxQi78TUsAue+oD8o=,
+  sha512:
+   XhdZ/HSUfbuGKDdnEtAvPifLmdpHnZNFet17WmoGyMyZMxeFemGzcZ6C6yQ59i2iL818ccAr0keYYJEUrTUWVg==:
+   78uR04VTLWhGq6QnuMNDfu+fiFK7ErgAjYg00PKMj9dvtCE8K4KSjs79dhuAIoWmebrIUsrNCowUVK2siVF7EQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1796133186; x=1796737986; i=wahrenst@gmx.net;
+	bh=g7/Y7pXEC0d4ppKDyFWO0OVA8AHxQi78TUsAue+oD8o=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=FdY961Ym0A85P1LH7QICm2jIYTZFwf4HJy2u8G1GcHvWQZuTV04DtSQRVoPAU5+I
+	 qWDMQpx3eenShmE5n3egJu1gafnhtpxdhj5oM7QhYL47EC1hxuJ2MYW18UQV6QqM3
+	 H26V60VQS+VesWHnZMdmz8XLCpoaR0GU/4coU2L18LFUZs8HgL2wR1aFb3/jk/FhX
+	 UCH/qcl30c/T9AHyhpF+yaQ/zLTlbwbOimejZrw2zINKP/50NTyRSLO0tjXxTbZ3F
+	 smnE5oI8l2zHNaVPK1hRtnD8YHcbx9nTwroRLh0PgqB+yV4zOUUPeKztpCZB9uR6Z
+	 0KqP3OC/mXtP1fEAAg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MKKUv-1xmMNK47Dj-00Wv0G; Tue, 01
+ Dec 2026 14:53:06 +0100
+Message-ID: <bf57f3db-83e6-4f54-a401-62ce9f92e386@gmx.net>
+Date: Tue, 1 Dec 2026 14:53:02 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,854 +81,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/3] firmware: raspberrypi: Register PMIC hwmon driver
+ on Pi 5
+To: Sander Speetjens <sander.speetjens@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
+References: <20261201-hwmon-da9091-v6-0-3e08054ea066@gmail.com>
+ <20261201-hwmon-da9091-v6-2-3e08054ea066@gmail.com>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261201-hwmon-da9091-v6-2-3e08054ea066@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-sm7250-v17-8-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
-In-Reply-To: <20261201-sm7250-v17-0-1477c54422e1@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
- Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796133099; l=20855;
- i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
- bh=oIsS3ek8GuYn9rwgJTz1Ng5QpPUiRKzAK0luLHsHNK8=;
- b=biwqm01jGIJK/ZpT6LkXNZTqxgNmh3Lc6h7YEHEUvUSzDWjTLq8Y7oTDBRbEVlH4NItOo1pRN
- mtX4A7m4uC/DSIz6aDuE7rmxQmOPFEXxzTaE/1fvlhhDRjqdgjf+kLb
-X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
- pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
+X-Provags-ID: V03:K1:tbQBqSSo/XsN+xBCcD/grHJXnk6yXbX9faG945I//VX81YC6YXl
+ euX0vNtu/+gHfe+yVYj2u04kZnhUBjRR/MeZ1/k9DiApuCDFeJKqymTjCwv3Dwo/C0fhkwP
+ HYHYpBrqU/z9IkPos+5y1GZ4CujDxCIReJ3CcSPdfCfsZTXSEFnxPoR4HRUlpvCvYQWe3Fr
+ YwtV19AIKKkdd4VSlswiQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:y1lANXJDj1A=;iCBuSHwKkHGZeVS+q/f/ByrSSw+
+ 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
+ ==
 
-Add base devicetree file for SM7250 SoC.
-This file adds the basic nodes like cpu, psci and other required
-configuration for booting up to the serial console.
-
-Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
----
- arch/arm64/boot/dts/qcom/sm7250.dtsi | 803 +++++++++++++++++++++++++++++++++++
- 1 file changed, 803 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sm7250.dtsi b/arch/arm64/boot/dts/qcom/sm7250.dtsi
-new file mode 100644
-index 000000000..a47143c09
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm7250.dtsi
-@@ -0,0 +1,803 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Sreeshankar K <sreeshankar0910@gmail.com>
-+ */
-+
-+#include <dt-bindings/clock/qcom,rpmh.h>
-+#include <dt-bindings/clock/qcom,gcc-sm7250.h>
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/power/qcom,rpmhpd.h>
-+#include <dt-bindings/soc/qcom,rpmh-rsc.h>
-+
-+/ {
-+	interrupt-parent = <&intc>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	clocks {
-+		xo_board: xo-board {
-+			compatible = "fixed-clock";
-+			clock-frequency = <38400000>;
-+			#clock-cells = <0>;
-+		};
-+
-+		sleep_clk: sleep-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <32764>;
-+			#clock-cells = <0>;
-+		};
-+	};
-+
-+	cpus {
-+		#address-cells = <2>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x0>;
-+			clocks = <&cpufreq_hw 0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			dynamic-power-coefficient = <100>;
-+			next-level-cache = <&l2_0>;
-+			qcom,freq-domain = <&cpufreq_hw 0>;
-+			power-domains = <&cpu_pd0>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_0: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x20000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+
-+				l3_0: l3-cache {
-+					compatible = "cache";
-+					cache-level = <3>;
-+					cache-size = <0x200000>;
-+					cache-unified;
-+				};
-+			};
-+		};
-+
-+		cpu1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x100>;
-+			clocks = <&cpufreq_hw 0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			dynamic-power-coefficient = <100>;
-+			next-level-cache = <&l2_100>;
-+			qcom,freq-domain = <&cpufreq_hw 0>;
-+			power-domains = <&cpu_pd1>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_100: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x20000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu2: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x200>;
-+			clocks = <&cpufreq_hw 0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			dynamic-power-coefficient = <100>;
-+			next-level-cache = <&l2_200>;
-+			qcom,freq-domain = <&cpufreq_hw 0>;
-+			power-domains = <&cpu_pd2>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_200: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x20000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu3: cpu@300 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x300>;
-+			clocks = <&cpufreq_hw 0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			dynamic-power-coefficient = <100>;
-+			next-level-cache = <&l2_300>;
-+			qcom,freq-domain = <&cpufreq_hw 0>;
-+			power-domains = <&cpu_pd3>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_300: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x20000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu4: cpu@400 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x400>;
-+			clocks = <&cpufreq_hw 0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			dynamic-power-coefficient = <100>;
-+			next-level-cache = <&l2_400>;
-+			qcom,freq-domain = <&cpufreq_hw 0>;
-+			power-domains = <&cpu_pd4>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_400: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x20000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu5: cpu@500 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x500>;
-+			clocks = <&cpufreq_hw 0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			dynamic-power-coefficient = <100>;
-+			next-level-cache = <&l2_500>;
-+			qcom,freq-domain = <&cpufreq_hw 0>;
-+			power-domains = <&cpu_pd5>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_500: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x20000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu6: cpu@600 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x600>;
-+			clocks = <&cpufreq_hw 1>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1740>;
-+			dynamic-power-coefficient = <341>;
-+			next-level-cache = <&l2_600>;
-+			qcom,freq-domain = <&cpufreq_hw 1>;
-+			power-domains = <&cpu_pd6>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_600: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x40000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu7: cpu@700 {
-+			device_type = "cpu";
-+			compatible = "qcom,kryo475";
-+			reg = <0x0 0x700>;
-+			clocks = <&cpufreq_hw 2>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1740>;
-+			dynamic-power-coefficient = <375>;
-+			next-level-cache = <&l2_700>;
-+			qcom,freq-domain = <&cpufreq_hw 2>;
-+			power-domains = <&cpu_pd7>;
-+			power-domain-names = "psci";
-+			#cooling-cells = <2>;
-+
-+			l2_700: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <0x80000>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu1>;
-+				};
-+
-+				core2 {
-+					cpu = <&cpu2>;
-+				};
-+
-+				core3 {
-+					cpu = <&cpu3>;
-+				};
-+
-+				core4 {
-+					cpu = <&cpu4>;
-+				};
-+
-+				core5 {
-+					cpu = <&cpu5>;
-+				};
-+
-+				core6 {
-+					cpu = <&cpu6>;
-+				};
-+
-+				core7 {
-+					cpu = <&cpu7>;
-+				};
-+			};
-+		};
-+
-+		domain-idle-states {
-+			cluster_sleep_pc: cluster-sleep-0 {
-+				compatible = "domain-idle-state";
-+				arm,psci-suspend-param = <0x41000044>;
-+				entry-latency-us = <2752>;
-+				exit-latency-us = <3048>;
-+				min-residency-us = <6118>;
-+			};
-+
-+			cluster_sleep_cx: cluster-sleep-1 {
-+				compatible = "domain-idle-state";
-+				arm,psci-suspend-param = <0x41002244>;
-+				entry-latency-us = <3638>;
-+				exit-latency-us = <4562>;
-+				min-residency-us = <8467>;
-+			};
-+
-+			cluster_sleep_aoss: cluster-sleep-2 {
-+				compatible = "domain-idle-state";
-+				arm,psci-suspend-param = <0x4100c244>;
-+				entry-latency-us = <3263>;
-+				exit-latency-us = <6562>;
-+				min-residency-us = <9826>;
-+			};
-+		};
-+
-+		idle-states {
-+			entry-method = "psci";
-+
-+			little_cpu_sleep_0: cpu-sleep-0-0 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "little-power-collapse";
-+				arm,psci-suspend-param = <0x40000003>;
-+				entry-latency-us = <549>;
-+				exit-latency-us = <901>;
-+				min-residency-us = <1774>;
-+				local-timer-stop;
-+			};
-+
-+			little_cpu_sleep_1: cpu-sleep-0-1 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "little-rail-power-collapse";
-+				arm,psci-suspend-param = <0x40000004>;
-+				entry-latency-us = <702>;
-+				exit-latency-us = <915>;
-+				min-residency-us = <4001>;
-+				local-timer-stop;
-+			};
-+
-+			big_cpu_sleep_0: cpu-sleep-1-0 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "big-power-collapse";
-+				arm,psci-suspend-param = <0x40000003>;
-+				entry-latency-us = <523>;
-+				exit-latency-us = <1244>;
-+				min-residency-us = <2207>;
-+				local-timer-stop;
-+			};
-+
-+			big_cpu_sleep_1: cpu-sleep-1-1 {
-+				compatible = "arm,idle-state";
-+				idle-state-name = "big-rail-power-collapse";
-+				arm,psci-suspend-param = <0x40000004>;
-+				entry-latency-us = <526>;
-+				exit-latency-us = <1854>;
-+				min-residency-us = <5555>;
-+				local-timer-stop;
-+			};
-+		};
-+	};
-+
-+	firmware {
-+		scm: scm {
-+			compatible = "qcom,scm-sm7250", "qcom,scm";
-+			#reset-cells = <1>;
-+		};
-+	};
-+
-+	memory@80000000 {
-+		device_type = "memory";
-+		/* We expect the bootloader to fill in the size */
-+		reg = <0x0 0x80000000 0x0 0x0>;
-+	};
-+
-+	pmu {
-+		compatible = "arm,armv8-pmuv3";
-+		interrupts = <GIC_PPI 5 IRQ_TYPE_LEVEL_HIGH>;
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-1.0";
-+		method = "smc";
-+
-+		cpu_pd0: power-domain-cpu0 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>,
-+					     <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd1: power-domain-cpu1 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>,
-+					     <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd2: power-domain-cpu2 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>,
-+					     <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd3: power-domain-cpu3 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>,
-+					     <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd4: power-domain-cpu4 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>,
-+					     <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd5: power-domain-cpu5 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&little_cpu_sleep_0>,
-+					     <&little_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd6: power-domain-cpu6 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&big_cpu_sleep_0>,
-+					     <&big_cpu_sleep_1>;
-+		};
-+
-+		cpu_pd7: power-domain-cpu7 {
-+			#power-domain-cells = <0>;
-+			power-domains = <&cluster_pd>;
-+			domain-idle-states = <&big_cpu_sleep_0>,
-+					     <&big_cpu_sleep_1>;
-+		};
-+
-+		cluster_pd: power-domain-cpu-cluster0 {
-+			#power-domain-cells = <0>;
-+			domain-idle-states = <&cluster_sleep_pc>,
-+					     <&cluster_sleep_cx>,
-+					     <&cluster_sleep_aoss>;
-+		};
-+	};
-+
-+	reserved_memory: reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		hyp_mem: hyp-region@80000000 {
-+			reg = <0x0 0x80000000 0x0 0x600000>;
-+			no-map;
-+		};
-+
-+		xbl_aop_mem: xbl-aop-region@80700000 {
-+			reg = <0x0 0x80700000 0x0 0x160000>;
-+			no-map;
-+		};
-+
-+		cmd_db_mem: cmd-db-region@80860000 {
-+			compatible = "qcom,cmd-db";
-+			reg = <0x0 0x80860000 0x0 0x20000>;
-+			no-map;
-+		};
-+
-+		xbl_uefi_mem: xbl-uefi-region@80880000 {
-+			reg = <0x0 0x80880000 0x0 0x14000>;
-+			no-map;
-+		};
-+
-+		sec_apps_mem: sec-apps-region@808ff000 {
-+			reg = <0x0 0x808ff000 0x0 0x1000>;
-+			no-map;
-+		};
-+
-+		smem_mem: smem-region@80900000 {
-+			compatible = "qcom,smem";
-+			reg = <0x0 0x80900000 0x0 0x200000>;
-+			no-map;
-+			hwlocks = <&tcsr_mutex 3>;
-+		};
-+
-+		removed_mem: removed-region@80b00000 {
-+			reg = <0x0 0x80b00000 0x0 0x1300000>;
-+			no-map;
-+		};
-+
-+		qtee_apps_mem: qtee-apps-region@81e00000 {
-+			reg = <0x0 0x81e00000 0x0 0x2600000>;
-+			no-map;
-+		};
-+
-+		camera_mem: camera-region@86000000 {
-+			reg = <0x0 0x86000000 0x0 0x500000>;
-+			no-map;
-+		};
-+
-+		npu_mem: npu-region@86500000 {
-+			reg = <0x0 0x86500000 0x0 0x500000>;
-+			no-map;
-+		};
-+
-+		video_mem: video-region@86a00000 {
-+			reg = <0x0 0x86a00000 0x0 0x500000>;
-+			no-map;
-+		};
-+
-+		cdsp_mem: cdsp-region@87400000 {
-+			reg = <0x0 0x87400000 0x0 0x1e00000>;
-+			no-map;
-+		};
-+
-+		adsp_mem: adsp-region@89200000 {
-+			reg = <0x0 0x89200000 0x0 0x2800000>;
-+			no-map;
-+		};
-+
-+		wlan_fw_mem: wlan-fw-region@8ba00000 {
-+			reg = <0x0 0x8ba00000 0x0 0x200000>;
-+			no-map;
-+		};
-+
-+		ipa_fw_mem: ipa-fw-region@8bc00000 {
-+			reg = <0x0 0x8bc00000 0x0 0x10000>;
-+			no-map;
-+		};
-+
-+		ipa_gsi_mem: ipa-gsi-region@8bc10000 {
-+			reg = <0x0 0x8bc10000 0x0 0x6000>;
-+			no-map;
-+		};
-+
-+		gpu_mem: gpu-region@8bc16000 {
-+			reg = <0x0 0x8bc16000 0x0 0x2000>;
-+			no-map;
-+		};
-+
-+		modem_wlan_mem: modem-wlan-region@8c000000 {
-+			reg = <0x0 0x8c000000 0x0 0xf800000>;
-+			no-map;
-+		};
-+
-+		cdsp_sec_mem: cdsp-sec-region@9f400000 {
-+			reg = <0x0 0x9f400000 0x0 0xc00000>;
-+			no-map;
-+		};
-+	};
-+
-+	soc: soc@0 {
-+		compatible = "simple-bus";
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges = <0 0 0 0 0x10 0>;
-+		dma-ranges = <0 0 0 0 0x10 0>;
-+
-+		gcc: clock-controller@100000 {
-+			compatible = "qcom,gcc-sm7250";
-+			reg = <0x0 0x00100000 0x0 0x1f0000>;
-+			clock-names = "bi_tcxo",
-+				      "bi_tcxo_ao",
-+				      "sleep_clk";
-+			clocks = <&rpmhcc RPMH_CXO_CLK>,
-+				 <&rpmhcc RPMH_CXO_CLK_A>,
-+				 <&sleep_clk>;
-+			power-domains = <&rpmhpd RPMHPD_CX>;
-+			#clock-cells = <1>;
-+			#reset-cells = <1>;
-+			#power-domain-cells = <1>;
-+		};
-+
-+		qupv3_id_1: geniqup@9c0000 {
-+			compatible = "qcom,geni-se-qup";
-+			reg = <0x0 0x009c0000 0x0 0x6000>;
-+			clock-names = "m-ahb", "s-ahb";
-+			clocks = <&gcc GCC_QUPV3_WRAP_1_M_AHB_CLK>,
-+				 <&gcc GCC_QUPV3_WRAP_1_S_AHB_CLK>;
-+			#address-cells = <2>;
-+			#size-cells = <2>;
-+			ranges;
-+
-+			uart2: serial@988000 {
-+				compatible = "qcom,geni-debug-uart";
-+				reg = <0 0x00988000 0 0x4000>;
-+				clock-names = "se";
-+				clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
-+				interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
-+				status = "disabled";
-+			};
-+		};
-+
-+		tcsr_mutex: hwlock@1f40000 {
-+			compatible = "qcom,tcsr-mutex";
-+			reg = <0x0 0x01f40000 0x0 0x40000>;
-+			#hwlock-cells = <1>;
-+		};
-+
-+		pdc: interrupt-controller@b220000 {
-+			compatible = "qcom,sm7250-pdc", "qcom,pdc";
-+			reg = <0 0xb220000 0 0x10000>, <0 0x17c000f0 0 0x60>;
-+			qcom,pdc-ranges = <0 480 42>,
-+					  <42 612 28>,
-+					  <70 63 1>,
-+					  <71 640 15>,
-+					  <86 522 52>;
-+			#interrupt-cells = <2>;
-+			interrupt-parent = <&intc>;
-+			interrupt-controller;
-+		};
-+
-+		spmi_bus: spmi@c440000 {
-+			compatible = "qcom,spmi-pmic-arb";
-+			reg = <0x0 0x0c440000 0x0 0x0001100>,
-+			      <0x0 0x0c600000 0x0 0x2000000>,
-+			      <0x0 0x0e600000 0x0 0x0100000>,
-+			      <0x0 0x0e700000 0x0 0x00a0000>,
-+			      <0x0 0x0c40a000 0x0 0x0026000>;
-+			reg-names = "core",
-+				    "chnls",
-+				    "obsrvr",
-+				    "intr",
-+				    "cnfg";
-+			interrupt-names = "periph_irq";
-+			interrupts-extended = <&pdc 1 IRQ_TYPE_LEVEL_HIGH>;
-+			qcom,ee = <0>;
-+			qcom,channel = <0>;
-+			#address-cells = <2>;
-+			#size-cells = <0>;
-+			interrupt-controller;
-+			#interrupt-cells = <4>;
-+		};
-+
-+		intc: interrupt-controller@17a00000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0x0 0x17a00000 0x0 0x10000>,     /* GICD */
-+			      <0x0 0x17a60000 0x0 0x100000>;    /* GICR * 8 */
-+			#interrupt-cells = <3>;
-+			interrupt-controller;
-+			interrupts = <GIC_PPI 8 IRQ_TYPE_LEVEL_HIGH>;
-+		};
-+
-+		timer@17c20000 {
-+			compatible = "arm,armv7-timer-mem";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+			ranges = <0 0 0 0x20000000>;
-+			reg = <0x0 0x17c20000 0x0 0x1000>;
-+
-+			frame@17c21000 {
-+				frame-number = <0>;
-+				interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH>,
-+					     <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH>;
-+				reg = <0x17c21000 0x1000>,
-+				      <0x17c22000 0x1000>;
-+			};
-+
-+			frame@17c23000 {
-+				frame-number = <1>;
-+				interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
-+				reg = <0x17c23000 0x1000>;
-+				status = "disabled";
-+			};
-+
-+			frame@17c25000 {
-+				frame-number = <2>;
-+				interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>;
-+				reg = <0x17c25000 0x1000>;
-+				status = "disabled";
-+			};
-+
-+			frame@17c27000 {
-+				frame-number = <3>;
-+				interrupts = <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
-+				reg = <0x17c27000 0x1000>;
-+				status = "disabled";
-+			};
-+
-+			frame@17c29000 {
-+				frame-number = <4>;
-+				interrupts = <GIC_SPI 12 IRQ_TYPE_LEVEL_HIGH>;
-+				reg = <0x17c29000 0x1000>;
-+				status = "disabled";
-+			};
-+
-+			frame@17c2b000 {
-+				frame-number = <5>;
-+				interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
-+				reg = <0x17c2b000 0x1000>;
-+				status = "disabled";
-+			};
-+
-+			frame@17c2d000 {
-+				frame-number = <6>;
-+				interrupts = <GIC_SPI 14 IRQ_TYPE_LEVEL_HIGH>;
-+				reg = <0x17c2d000 0x1000>;
-+				status = "disabled";
-+			};
-+		};
-+
-+		apps_rsc: rsc@18200000 {
-+			compatible = "qcom,rpmh-rsc";
-+			reg = <0x0 0x18200000 0x0 0x10000>,
-+			      <0x0 0x18210000 0x0 0x10000>,
-+			      <0x0 0x18220000 0x0 0x10000>;
-+			reg-names = "drv-0",
-+				    "drv-1",
-+				    "drv-2";
-+			interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
-+			label = "apps_rsc";
-+			qcom,tcs-offset = <0xd00>;
-+			qcom,drv-id = <2>;
-+			qcom,tcs-config = <ACTIVE_TCS  2>, <SLEEP_TCS   3>,
-+					  <WAKE_TCS    3>, <CONTROL_TCS 1>;
-+			power-domains = <&cluster_pd>;
-+
-+			rpmhcc: clock-controller {
-+				compatible = "qcom,sm7250-rpmh-clk";
-+				#clock-cells = <1>;
-+				clock-names = "xo";
-+				clocks = <&xo_board>;
-+			};
-+
-+			rpmhpd: power-controller {
-+				compatible = "qcom,sm7250-rpmhpd";
-+				#power-domain-cells = <1>;
-+				operating-points-v2 = <&rpmhpd_opp_table>;
-+
-+				rpmhpd_opp_table: opp-table {
-+					compatible = "operating-points-v2";
-+
-+					rpmhpd_opp_ret: opp1 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_RETENTION>;
-+					};
-+
-+					rpmhpd_opp_min_svs: opp2 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
-+					};
-+
-+					rpmhpd_opp_low_svs: opp3 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
-+					};
-+
-+					rpmhpd_opp_svs: opp4 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
-+					};
-+
-+					rpmhpd_opp_svs_l1: opp5 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
-+					};
-+
-+					rpmhpd_opp_nom: opp6 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
-+					};
-+
-+					rpmhpd_opp_nom_l1: opp7 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
-+					};
-+
-+					rpmhpd_opp_nom_l2: opp8 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_NOM_L2>;
-+					};
-+
-+					rpmhpd_opp_turbo: opp9 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_TURBO>;
-+					};
-+
-+					rpmhpd_opp_turbo_l1: opp10 {
-+						opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
-+					};
-+				};
-+			};
-+
-+			apps_bcm_voter: bcm-voter {
-+				compatible = "qcom,bcm-voter";
-+			};
-+		};
-+
-+		cpufreq_hw: cpufreq@18323000 {
-+			compatible = "qcom,sm7250-cpufreq-hw", "qcom,cpufreq-hw";
-+			reg = <0 0x18323000 0 0x1000>,
-+			      <0 0x18325800 0 0x1000>,
-+			      <0 0x18327800 0 0x1000>;
-+			reg-names = "freq-domain0",
-+				    "freq-domain1",
-+				    "freq-domain2";
-+			interrupts-extended = <&lmh_cluster0 0>,
-+					      <&lmh_cluster1 0>;
-+			interrupt-names = "dcvsh-irq-0",
-+					  "dcvsh-irq-1";
-+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&gcc GPLL0>;
-+			clock-names = "xo", "alternate";
-+			#freq-domain-cells = <1>;
-+			#clock-cells = <1>;
-+		};
-+
-+		lmh_cluster1: lmh@18350800 {
-+			compatible = "qcom,sm7250-lmh";
-+			reg = <0x0 0x18350800 0x0 0x400>;
-+			interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
-+			cpus = <&cpu6>;
-+			qcom,lmh-temp-arm-millicelsius = <60000>;
-+			qcom,lmh-temp-low-millicelsius = <84500>;
-+			qcom,lmh-temp-high-millicelsius = <85000>;
-+			interrupt-controller;
-+			#interrupt-cells = <1>;
-+		};
-+
-+		lmh_cluster0: lmh@18358800 {
-+			compatible = "qcom,sm7250-lmh";
-+			reg = <0x0 0x18358800 0x0 0x400>;
-+			interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH>;
-+			cpus = <&cpu0>;
-+			qcom,lmh-temp-arm-millicelsius = <60000>;
-+			qcom,lmh-temp-low-millicelsius = <84500>;
-+			qcom,lmh-temp-high-millicelsius = <85000>;
-+			interrupt-controller;
-+			#interrupt-cells = <1>;
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 1 IRQ_TYPE_LEVEL_LOW>,
-+			     <GIC_PPI 2 IRQ_TYPE_LEVEL_LOW>,
-+			     <GIC_PPI 3 IRQ_TYPE_LEVEL_LOW>,
-+			     <GIC_PPI 0 IRQ_TYPE_LEVEL_LOW>;
-+	};
-+};
-
--- 
-2.43.0
-
+Am 01.12.26 um 14:49 schrieb Sander Speetjens:
+> Register the raspberrypi-pmic-hwmon platform device
+> on BCM2712-based Raspberry Pi 5 systems,
+> including the BCM2712 D0 revision.
+>
+> Store the registered device in the firmware state
+> and unregister it during driver removal
+> to ensure proper resource cleanup.
+>
+> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
