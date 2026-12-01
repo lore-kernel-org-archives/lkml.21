@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149222;
-	b=2tgS5JXjmNWC4upG8YU9CiMsWir28uhTx/dhteo/4YK2GG3yPa6o4+VQnGxrumLLlgCh
-	 uVQR7RTUcjnHTyy+Qif9gLC3UCsJrYOoCcZuYqVkii57l4M4LfjfwTEC4qM72jKrcHUl5
-	 u2XlI9Ckd1jEocYCnA4fy6jd6KqjJrW9KNiUGp1tL/HRFGeyKVmmJKjQ1CvLc6e32Hp+t
-	 ESqMo12MTpMPpYu7wc/yDWpOr2Y9N5rlIEgAxZai8zbaUsFRG1/BUbC8MiUKs6a759iRW
-	 odrpe1LBphX7CBgh0u3N/HqC+bX10kJoZvmO0rfelt/nlDDDmv9i8uOse+vsiCEtztA==
+	t=1796149263;
+	b=4bJRH1LnBLxSMrjKkG/vVxE5uYqrVpIwYNiyOhcB7bMvCN7hlwJgSa0lfdYNzjR0vpHd
+	 5tLQCII4uHIc/6D1m4UIgA0x0HNp+EUgQqmzIfY54vjyGJAfv3bhNhfpXAtz3dRSznAFF
+	 Z/CaDplWvuDyixnzIB7H1kDdeY5mixbXONB6eQtqZDqH6rwatDZZ3gg5aru4BTL5uJ2lI
+	 NzUPqkiSsOpd84W/tg8vGFR3VtxXma+8HxIMi23REKt3S5ayEPXLbyhlzfk4EWxisxnKq
+	 m+erkhJA43ZmVYHqVFj/McIA2IwQR2om7DSUCu23+tBTHsPWHTowCGaIX0gSWG/c/CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149222;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cuqsPGkCwoJ951i4Zfxq2n+1jINQPg6426Y/IevMVf8=;
-	b=ffV+QBebJH34wSc26uMNUQvDV0uHiM7JuVp4LvRamTaoS+vJwa3dHNUYxpmfVy4PUqXF
-	 +BvXlf+YRL9Dg3UroU++QBz0dGcMvkmoVafFgub/9H2uIn6zsbjjwDBNsFHEgkpNh8Ves
-	 /bg5Gmm69wKZn1ta+0qS+ayZN5t65YR0P25JtISv7afIfuO6pvRFXdQQhFIZGpMIMNPBp
-	 xNpqq2Jd8TkjCVItNguW//TbB6TUcRAtZozQrbIqokoe1o0OtEhTp1fBzGgianG2XQ7ay
-	 GyJin7j8nqO+DSNwWFB8DxPq1tJGqgDKBcD5h1rwa55rDbjG3DuJ1j0iP/qDUmXUdxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149263;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
+	b=5RFw2fnYGE/JADkZjdyC6Lhz2170Zur+hBOMQaKnWHAN9mrOIgGwmbt0hg9c/4HnFvPa
+	 nvY8B5UE9jyI3yqgYD2QtuJaa48X5HV2LXgfnn68a7tdgi7pblxll5Buxz2CB5xrOHEte
+	 VBYqsgrTUdPz1aRKi7f/SwyEpzImkVGEvpJPGdtEgnudup+v8KPz3o3oN73AogEyKnmQo
+	 mMIzjIlxeGD6ZL/NO5wz3yk6o5pGx+qzxU/1aalhGwJ4+2z6286meqLDtISI2IAK+c659
+	 aJQXGGCaj0hVjnqlDbl7tNg17wxfKrOCEVZ1yIwXUnHaNJdJboxxXoO782A1ynNEfcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8mYPLb+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F9C606A31A;
-	Tue,  1 Dec 2026 18:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E72606A31A;
+	Tue,  1 Dec 2026 18:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8mYPLb+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFA481F00893;
-	Tue,  1 Dec 2026 18:20:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D5F1F00893;
+	Tue,  1 Dec 2026 18:21:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149222;
-	bh=cuqsPGkCwoJ951i4Zfxq2n+1jINQPg6426Y/IevMVf8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K8mYPLb+BFfemlNdo4iD6t3BoK9USbQEm36SV9pM1BTRV4gDolR/AMuTMlRIm5Vrh
-	 9NMkrJ6R7iHpovIWR7NMQIgjDzeeiZSCbUW5qyn831E+uqq7Z6W/tItbm6+9nyEewp
-	 kqTgFC7jv6GYmLG6oDfmJ0z8FFuaNXYakQbfcgvsGsm7nVbW1Kh6l36LxyIu47E1U9
-	 mxnJaeGkdI3HSgAB5zp7YhR66flIphoYxtJJXfBWG8qFUkDvYhtpg0rzARVLS3Ypa6
-	 jhycBhJ/VtCS+ybFGwz9FH4VP2PODUIj+iH36s/YIFEOIyG+EXouVKoGW2QSujeQRQ
-	 Rho3Bzg4ddXoQ==
-Message-ID: <sashiko-outbox-243962@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 06/36] sched/deadline: Keep departing bandwidth
- across a root domain rebuild
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <6b669993ed9589032ec88900ad05418673030fc5.1796146461.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <6b669993ed9589032ec88900ad05418673030fc5.1796146461.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 18:20:21 +0000
+	s=k20260515; t=1796149262;
+	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B3MrSN4dnQaQ2gMa9sgLlor5DARW6e31RZB/Mjwykl//PVbXLpjUSgaZqy4COwReS
+	 pr/u7UGxSMobmXeuN3f8ptBm/awnxm3e8UEBrfaI+Y4vX+svoK4ms0w/VVJTu4CE1l
+	 ImBuj1AMxPPmn9RQdUvfVqduG9xBzwU3w4NOZpkGEYI5kFDOgtMNCgNpZcVdN5UgdS
+	 Zpam8eVo7oZO82/uNvo/TfNhP3Byq6brUV39lUNELnPV1xuWA7Q+GmYibTNMrI92OY
+	 jcMBLvOzF4D7pNlS36aFUWdwZApHC+Tvsk9Xz1iEnL7tQ1ki7+1hd3mbTIVEFo+lnD
+	 v/Ecvo9YqUSjA==
+Date: Tue, 1 Dec 2026 18:20:57 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Arthur Heymans <arthur@aheymans.xyz>
+Cc: linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next 07/10] dt-bindings: net: wireless: add
+ XRadio XR819
+Message-ID: <20261201-stoop-dilation-9eb0563bdd6c@spud>
+References: <20261119175002.458988-1-arthur@aheymans.xyz>
+ <20261119175002.458988-8-arthur@aheymans.xyz>
+ <20261119-cyclic-shoplift-fde1709c7180@spud>
+ <20261201083900.1-reply-conor@aheymans.xyz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,150 +64,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="dmr+4aXTWkp2QTTv"
+Content-Disposition: inline
+In-Reply-To: <20261201083900.1-reply-conor@aheymans.xyz>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] sched/deadline: departed bw misattributed in
-  dl_clear_root_domains()
-- [Medium] sched/deadline: departed bw not discounted under lock in
-  sched_dl_overflow()
---
+--dmr+4aXTWkp2QTTv
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 61bc675abcdc6b82b59f9a092043cd6f4e528bc5
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+On Tue, Dec 01, 2026 at 09:39:00AM +0100, Arthur Heymans wrote:
+> On Thu, Nov 19, 2026 at 06:01:25PM +0000, Conor Dooley wrote:
+> > Is this not missing several clocks and supplies?
+> > Datasheet I found online had multiple of both.
+>=20
+> Hi Conor,
+>=20
+> On the Orange Pi Zero I tested on, power and reset are already on the
+> parent mmc1 node (vmmc-supply and mmc-pwrseq-simple in
+> sun8i-h2-plus-orangepi-zero.dts) so the card can enumerate over SDIO,
+> the 24 MHz reference is an onboard crystal, and LPCLK uses the internal
+> RC oscillator.
+>=20
+> I wasn't sure how SDIO bindings usually handle this =E2=80=94 is it enoug=
+h to
+> mention the parent MMC/pwrseq setup in the description (like
+> silabs,wfx.yaml does), or
 
-sched/deadline: Keep departing bandwidth across a root domain rebuild
+> should the chip's supplies and clocks still be
+> described as optional properties on the child node?
 
-This commit tracks tasks that leave SCHED_DEADLINE or die before their
-0-lag time on dl_departed_list so that root domain accounting rebuilds
-preserve their bandwidth until their inactive timer fires.
+I think that's probably a good idea.
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index cd7f2ada8cdf3..f345216deb77b 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
+--dmr+4aXTWkp2QTTv
+Content-Type: application/pgp-signature; name=signature.asc
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> @@ -3744,9 +3881,51 @@ void dl_clear_root_domain(struct root_domain *rd)
->  		dl_server_add_bw(rd, i);
->  }
-> =20
-> -void dl_clear_root_domain_cpu(int cpu)
-> +/*
-> + * Clear every root domain before a rebuild of their accounting, and cou=
-nt
-> + * the rebuild in dl_bw_gen. Put back the bandwidth of their servers. Put
-> + * back the bandwidth of the tasks on dl_departed_list, which no cpuset
-> + * holds as deadline tasks. Put each in the root domain of the CPU
-> + * recorded for it, or drop it if that CPU is not active.
-> + * dl_add_task_root_domain() then adds the deadline tasks of the cpusets.
-> + */
-> +void dl_clear_root_domains(void)
->  {
-> -	dl_clear_root_domain(cpu_rq(cpu)->rd);
-> +	struct sched_dl_entity *dl_se;
-> +	u64 cookie =3D ++dl_cookie;
-> +	struct dl_bw *dl_b;
-> +	int cpu;
-> +
-> +	guard(raw_spinlock_irqsave)(&dl_departed_lock);
-> +	dl_bw_gen++;
-> +	for_each_possible_cpu(cpu) {
-> +		if (!dl_bw_visited(cpu, cookie))
-> +			dl_clear_root_domain(cpu_rq(cpu)->rd);
-> +	}
-> +	list_for_each_entry(dl_se, &dl_departed_list, dl_departed_node) {
-> +		cpu =3D dl_se->dl_departed_cpu;
-> +		/*
-> +		 * Skip bandwidth that an earlier rebuild dropped. It is not
-> +		 * counted now, and its release removes nothing
-> +		 * (dl_task_release_bw()).
-> +		 */
-> +		if (dl_se->dl_bw_gen !=3D dl_bw_gen - 1)
-> +			continue;
-> +		/*
-> +		 * Drop the bandwidth of a task whose CPU is inactive. A CPU
-> +		 * that goes offline is in the default root domain by then.
-> +		 * The root domain that counted the task cannot be found
-> +		 * from the recorded number. The release then removes
-> +		 * nothing, and no later rebuild restores it.
-> +		 */
-> +		if (!cpu_active(cpu))
-> +			continue;
-> +		dl_b =3D dl_bw_of(cpu);
-> +		raw_spin_lock(&dl_b->lock);
-> +		__dl_add(dl_b, dl_se->dl_bw, dl_bw_cpus(cpu));
-> +		raw_spin_unlock(&dl_b->lock);
-> +		dl_se->dl_bw_gen =3D dl_bw_gen;
-> +	}
->  }
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8QCQAKCRB4tDGHoIJi
+0hvzAP93BwotQe2c6+tFSovUwhrhG2VcsT++Rcrpn4BsVHWvogD9E300knZCurdZ
+MTbsqMeQmnNBdDIGdrxv+9cI5jzypQo=
+=a1cF
+-----END PGP SIGNATURE-----
 
-[Severity: Medium]
-Can dl_clear_root_domains() (and the dl_departed_cpu branch in
-dl_add_task_root_domain()) charge departed bandwidth to the wrong root
-domain when dl_se->dl_departed_cpu is split into a new child cpuset
-partition before the 0-lag timer fires?
-
-If tasks in a multi-CPU root domain leave SCHED_DEADLINE on CPU N and a
-new partition root is created on CPU N before their inactive timers
-expire, dl_bw_of(dl_se->dl_departed_cpu) resolves to the new partition's
-root domain.  The original root domain loses that departing bandwidth and
-can over-admit deadline tasks, while the new partition is charged for
-bandwidth that never belonged to it (rejecting admissions with -EBUSY and
-underflowing cpu_rq(cpu)->dl.extra_bw via __dl_add() -> __dl_update() if
-the departed bandwidth on CPU N exceeds the new partition's max_bw).
-
-[ ... ]
-
-> @@ -4065,8 +4261,6 @@ int sched_dl_overflow(struct task_struct *p, int po=
-licy,
-> =20
->  	if (dl_policy(policy) && !task_has_dl_policy(p) &&
->  	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
-> -		if (hrtimer_active(&p->dl.inactive_timer))
-> -			__dl_sub(dl_b, p->dl.dl_bw, cpus);
->  		__dl_add(dl_b, new_bw, cpus);
->  		err =3D 0;
->  	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
-> @@ -4092,6 +4286,19 @@ int sched_dl_overflow(struct task_struct *p, int p=
-olicy,
->  	}
->  	raw_spin_unlock(&dl_b->lock);
-> =20
-> +	/*
-> +	 * A task that comes back before its 0-lag time still has the
-> +	 * bandwidth it left with. The new bandwidth replaces it, so remove the
-> +	 * old one from the root domain that keeps it (dl_task_release_bw()).
-> +	 * No rebuild can run meanwhile: the caller holds cpuset_mutex.
-> +	 */
-> +	if (!err && dl_policy(policy) && !task_has_dl_policy(p)) {
-> +		lockdep_assert_cpuset_lock_held();
-> +		if (p->dl.dl_departed_cpu >=3D 0)
-> +			dl_task_release_bw(p, -1);
-> +		p->dl.dl_bw_gen =3D dl_bw_gen;
-> +	}
-> +
->  	return err;
->  }
-
-[Severity: Medium]
-When a departed task returns to SCHED_DEADLINE in the same root domain
-before its 0-lag time, does deferring the old p->dl.dl_bw subtraction to
-dl_task_release_bw() after raw_spin_unlock(&dl_b->lock) double-count the
-task's bandwidth?
-
-__dl_overflow(dl_b, cap, 0, new_bw) checks admission with old_bw =3D 0 even
-though p->dl.dl_bw is still in dl_b->total_bw, so sched_setattr() fails
-with -EBUSY whenever dl_b->total_bw + new_bw exceeds capacity while
-dl_b->total_bw - p->dl.dl_bw + new_bw would fit.  In addition, between
-raw_spin_unlock(&dl_b->lock) and dl_task_release_bw() reacquiring
-dl_b->lock, both p->dl.dl_bw and new_bw are present in dl_b->total_bw and
-subtracted from rq->dl.extra_bw, which can cause concurrent
-sched_dl_global_validate() or dl_server_apply_params() calls to fail with
--EBUSY and transiently skews (or underflows when admission control is
-disabled) rq->dl.extra_bw in grub_reclaim().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796146461.gi=
-t.mathieu.desnoyers@efficios.com?part=3D6
+--dmr+4aXTWkp2QTTv--
