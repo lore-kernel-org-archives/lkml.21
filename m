@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150799;
-	b=28x22e+k91SsPxbhSZfXTmRll4ZROTt5oE1oVBpsHWC3mEZlmMQFJU209TM9l3b47NVT
-	 hiQHQZmiiLC+cttyPr79D46ons/o40Mihx262VVQfrRWO89WZh+t4W99JOs8VzzJyi4SC
-	 thBmpxueVWfxuJu8xI1B9YNfT7QMAeHm6Kv0PwszYPMtGBjDbtj6D3Fq5bb/9gF8l8qE5
-	 4/JcIW6nvvZOzz249i7ozu66XPQ0L+M5+yi5OUn4WtqjwijV4zxwuKh4QynBHmO8NH1nD
-	 dzp6ziUS9mSW/u+4iBJJPe0qRbyeoAOUoHyEZqdTzk2HYuYvjXiNhD7ekaFOEFwMlAg==
+	t=1796150854;
+	b=miRihJ7r4Ml+XNjbnMvScMiuDPC3IzpMrk+Q3mPJ04PiPvFB7fF/J3SoesRVwuR5d7lo
+	 vHxhhI17HRSEYyuF6JlHHgtkYgTjEszVZZqWF8Cbsuo1NX8JKz7wyI3vQt/x8HUPIs2gF
+	 eURLtTa4orrYzM7+n6OytfM97pQ2t87hnt07s7/sOk3OoaK8uDYtobmvPYcTXVJavUSwL
+	 bxVylCoDuzBEecqsol+vCxZEhFOnTahaleky+NmO3cpd6LYPIex7Xu2c6mA7shO+LlyHn
+	 diHsyY+ljbRq5nhO17MmEmkh6Al8Qo35MxKEYMYoKpzyNPptCpMqd8L3MClmg0c1DfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150799;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xJ3X9sZpWMS8jk5ANm105w7o+VHMGZQKK78iw88crHE=;
-	b=bAmY4OmV70CeDzIhf9srZX5vnAZDyFk9n74NBbxp9rF3lgxhchqmyM0h6lTI5PMfzyLD
-	 SB3fZpjAwy4aW1M5TlIq00guXnLf1wALEkRAr4R2G2I4Qq+ca4eA+ayMYkTqkzGvOqVZJ
-	 rpqRZP4k+3WAmC0Ld1jVJnN+aBsrAu9B1XwuJxfom/iJyIvYb+aQyR5Yp6T94XO8PdpvV
-	 HDI/W1I6q4yn9Ch8YF04zozE5Eyxa1TwkW9AqYDHo8haIz0FjQFRswv7cNbpLRbCyEFiW
-	 LwyPymXBL8zWtCEO/KWR/e1A7QCjrjlzwwK3GobK8Yg27MQ3jFUzwjj7ACLHTA5RG6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150854;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=94k+Bp/RdsLfRPXrfMQw1z4GFpDmwmGZImuDY7oN6jc=;
+	b=DlfUWJRC+YNPeyj/7Md49ySL2VDiwmDyr7f8NXGXl6nBXUaaDd47rHQQaywlS8aEA6m/
+	 ukmC3OcrtIxw7K0HkoHrW8SD0rxlIsbYUxrS8uBBqrexm3VaQ7nejr2GxT5ex/QRMiTu/
+	 FIKcfqFVPTLaOnHetP4Iqgz9noS89AmuSMhqD3PkzqeaQ/0BOuY6PatIfZAELnBtwBz2d
+	 u23jQjZe9MzLKG4ydO4qKMDZqTLTKspg7wajyJ8U/cxsSQYC7HeDn3WlQIlRn98osKB8w
+	 VmvSvsn5r9wlyIZB7c/X6+qPl8eXIs7biAVEkhHu01cQKQzFqj+bItK28ojJRIYHeIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAqkRmmZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eoulT6cC;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5494E606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:46:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D74606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D74606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAqkRmmZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055C91F0089B
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:46:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796150799;
-	bh=xJ3X9sZpWMS8jk5ANm105w7o+VHMGZQKK78iw88crHE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PAqkRmmZACkvVOLKi4ZX+jZ/lGmp7sneYhF3m1YcwetyqnagRWir2DBmuUHc580vJ
-	 9ssYBSVLhVRrvjqPl1RJZkZ7fgbhqHlRw8cOEIoZ40QJJqEts2oXkfg+Ph8+w6FIxx
-	 pDv+20+DOyBswHlOgwbhOgsuDMrAh/NLOSiA7liTQVAMflTQrACdw4+ZcLIfZOdvoO
-	 ak0whKiWW8+UzO73gAmEwuXEk7oFjNA+X8O5L1FEWGO5K5KHBQSl9qPSdTBtFkta+x
-	 C/M+M9Hx75XQVWSRXVqLtBA2LcjYnxDkFNlhNy88ncoW23xmkXM449JgmxFO0QJzpy
-	 gi57U6UHz1uUg==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c344258d79so2688108e87.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:46:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHqO5NM0mYf4HII69y4WVE8rtlhcOKBulNBVDZ13jemCdETHWKyH2SUVy3cUHcWn9KekUBJ22N5Z8HiILA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+J7bzE1/+SWyMoe5DOSjgt0f6vf4oCNTSEOl6oqzrgLdYI23Dt
-	DP9rBiGyQUR+crsDjl2q+x/8PmPJard6tGLpDuI+Q+U/IzM8vYIUUVx/eQwEpf+TeM+uYqk7Y+a
-	koKtyd0xqt+qcNEQbD+IBkES3hXhi3HE=
-X-Received: by 2002:a05:6512:3087:b0:5bf:f6c1:430c with SMTP id
- 2adb3069b0e04-5c1b7bc999dmr9432956e87.8.1796150797783; Tue, 01 Dec 2026
- 10:46:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eoulT6cC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796150853;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=94k+Bp/RdsLfRPXrfMQw1z4GFpDmwmGZImuDY7oN6jc=;
+	b=eoulT6cCGRgsh1+1KiGeX9d5CNHAgYsZJtxXwFMeK8jtdqHDYzn7mq/ldVmt2qFTTA9AOd
+	xbGlt4iIUOVQ6FJ9YQwjA2SRP3miG1CzAeD5VaZpE/YqcQTshn2uoXbKbCDK0Mk4+/bfPN
+	KoBW0Tf3QfHJbu0XtgdKvp2iztqI5K8=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-397-sRurxdO3MUSyLP4WVHxmnQ-1; Tue,
+ 1 Dec 2026 18:47:27 +0000
+X-MC-Unique: sRurxdO3MUSyLP4WVHxmnQ-1
+X-Mimecast-MFC-AGG-ID: sRurxdO3MUSyLP4WVHxmnQ_1796150846
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D90581935321;
+	Tue,  1 Dec 2026 18:47:25 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 29A091955E72;
+	Tue,  1 Dec 2026 18:47:23 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Biggers <ebiggers@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] crypto: Add back the lost FIPS key length checks to the  hmac(sha*) algorithms
+Date: Tue,  1 Dec 2026 19:47:18 +0100
+Message-ID: <20261201184722.887139-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,30 +76,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127181619.183139-1-artem122novak@gmail.com> <20261127181619.183139-5-artem122novak@gmail.com>
-In-Reply-To: <20261127181619.183139-5-artem122novak@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 19:46:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=ohnmXRqsVeie00Qy4bZqgK4RkBCb4dN79LTxF4zrztg@mail.gmail.com>
-X-Gm-Features: Aa3M54rtuhEotSSf2vFHY5IflnvwHkRobT0tyqrBQ8N11QWURI_gCO4jV9GEDm0
-Message-ID: <CAD++jL=ohnmXRqsVeie00Qy4bZqgK4RkBCb4dN79LTxF4zrztg@mail.gmail.com>
-Subject: Re: [PATCH v4 4/4] ata: sata_gemini: add missing newlines to error messages
-To: Artem Novak <artem122novak@gmail.com>
-Cc: linux-ide@vger.kernel.org, dlemoal@kernel.org, cassel@kernel.org, 
-	vireshk@kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Fri, Nov 27, 2026 at 7:16=E2=80=AFPM Artem Novak <artem122novak@gmail.co=
-m> wrote:
+The generic code in hmac_setkey() in crypto/hmac.c correctly rejects
+keys with less than 112 bits in FIPS-compliance mode. However, this
+check got lost when the hmac(sha*) algorithms were implemented via
+libcrypto. Thus add the key length check to the crypto/sha*.c files, too,
+to be compliant again with the FIPS requirements.
 
-> Terminate the SATA clock lookup error messages with newlines
-> to keep kernel log messages properly separated.
->
-> Signed-off-by: Artem Novak <artem122novak@gmail.com>
-> Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+(I've fixed each file in a separate patch to ease backporting if required)
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Thomas Huth (4):
+  crypto: Add a wrapper function for checking the HMAC key length in
+    FIPS mode
+  crypto: Add back the lost FIPS key length check to the hmac(sha1)
+    algorithm
+  crypto: Add back the lost FIPS key length check to the hmac(sha256)
+    algorithm
+  crypto: Add back the lost FIPS key length check to the hmac(sha512)
+    algorithm
 
-Yours,
-Linus Walleij
+ crypto/hmac.c        | 2 +-
+ crypto/sha1.c        | 4 ++++
+ crypto/sha256.c      | 7 +++++++
+ crypto/sha512.c      | 7 +++++++
+ include/linux/fips.h | 9 +++++++++
+ 5 files changed, 28 insertions(+), 1 deletion(-)
+
+-- 
+2.56.1
+
