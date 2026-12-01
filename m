@@ -1,76 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168466;
-	b=vlRTwHh50nlk9EnSo02BDqiPQaNCWoXlXtRuOy5TvY7LmPwJJgB4Ogc41oDZ8ceuhhsf
-	 jIZ9/wPogNX1sV3ril3wDmKRQu/qzVSr24r8NFGo9GkjLG4ZqaAcSRmlZgOBokL4a5WZW
-	 K2l5nu5M3RxZ5OZwZjWOE+gJMyHI3oMYmNfM7KejX6iXdH8fYexmQisF+OZcdyFas1WNw
-	 Ft3zgJ7l4o5CYWproUMgQHbz1smOTZk3kxnyfrQLfkOtklTAfrxuDjR/L1Z68+0+BUmLb
-	 kA9fJjwnMJ+YOkKWTLpUOm/1yeY++FLkrBnaw3cWMgtMuvqvf12MK8VCaf1SjLO1DBw==
+	t=1796168492;
+	b=i+H6LuJUH5KGVZ0UA/srSVQDHQ+nQox/q5lneIEmhGNdzfMFbcd4zADlJMPI07dPmG9w
+	 41Ov4tAughFpB7rgtAI4ZLdxmN2stMEwBnhNkTepIJriE+FKu/df+6K7s4bIbQ2CJVkcM
+	 UHWUYQ4G7B8HEHsMQhhFwODmItNEGgtJpGkfWF+FCQ7pU7NAy6M3QGhtynhliQO3OCezC
+	 HbAcJ/rp2xUZIIBJGWrN2K7DLCAtb3OTwSQsCjcariCMzEsviXzItYTS7jmD4M45k3E0h
+	 mr1jj6IHK2Qw7bldiaeEF5JUZLDObAH03iLViU22V77ImgcMljdFfyX3DP6gc4fUguA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168466;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=ot0Gelp9OIrvVPN+rrc5urIPbqwQrba2JkMy2nx+BkA=;
-	b=oj7ISAhIMdDsSrLEAlTRJJlYOkJC3hOg/Ls3KfE1HTC05EeQnNpLDOMEWhl33oWVFYYe
-	 5l5y5YFIUifeJZB82ykW+bs8oRdih3mQ7VIzVFzBbVWTl65j73UFvya/1tPO5WyOYIw3q
-	 6RfzV41sQyEXyvwyROpKmUkJOUwqP6R1WnlChgpIPPMqtn4hnun9me7Dw0HzMvSUUGdF8
-	 Hpb9dhxo9t2L3heGDEJkMNMjz0L0nWVuAfrIqVYZTxQgn5oycI642BMc8jYjKzOJXv9D7
-	 PPBdMXpIhwgSlNPxVRAmdic8LTHVDImT48/BlsVEKL2/l56YKv8jrq/FGXYmQlCmE2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168492;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type;
+	bh=yWB7eqqub4vINb+MEK1sRbkgb9sPJpWpHfxvonOquaY=;
+	b=kITYQIrUxG/NjgXR6vNJkl9yhtAyl1TuWlMCCWmSDyQzMyrS2XRvjkQm19xjfZAHiUxb
+	 yKc6Ohx92Rd6qioqm4G3Gcbe45Z4pIhOEjx6II/KvL7Z2HydvCOMD0a4z0qiuR0VM6Mtu
+	 IaGOnY/ud/n6BK7zY8/cBdCMoFFiDyJjrcRLAc32C+6TJ8OHmUMO1O11w3W+qvFBucFoI
+	 aRnbEs5RXCASRbN1heIo20nrNYLt64eMh8BrO0wPfAxaTJvo1bMscKX2FYNhEKan8Hp+e
+	 /KfMcSo08FeKYPKzSruhKLr+ypx8Pe711BGCKru2cj/5SNJY9MFASqM88RXJ3KFoe8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=s3UbGhOK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=TisyX5D4;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pam3ljpK;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574A4606A682;
-	Tue,  1 Dec 2026 23:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574A4606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C21C6606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:41:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C21C6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=s3UbGhOK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=TisyX5D4
-Date: Tue, 01 Dec 2026 23:41:02 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796168464;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ot0Gelp9OIrvVPN+rrc5urIPbqwQrba2JkMy2nx+BkA=;
-	b=s3UbGhOKqR7m+QnasgOERZjfdHcZVK6J0VOaQRXDeaK8nDTlI6J2f/YbXGiau5SQeYOO+T
-	QPSI32JTsCF72YbrlwEeqROO1SL4UTZvP/Gyx1sIGro8yX1ETOW6KrPprflEPK7eV5099B
-	YDQdLnMuOLTJIVJvmPS9sR/8d7SPh8sMuHJn/L8KLhHPUS9X66jbQFmISZ7tJa4/vv0lFB
-	pAmAZCDCUJ1smbdnpmbj+JAHXBjIJfpvCWnWdy7juyPcRy+tP8tl+aEIKbeG6s3T+0Tpea
-	cq5uIwJLs0rukSEINFEHJXtBPX6dBoAO8mNSgXgYjOWeWWbJYKpDoUVyx06MNw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796168464;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ot0Gelp9OIrvVPN+rrc5urIPbqwQrba2JkMy2nx+BkA=;
-	b=TisyX5D4msL+fe7HdIWIRbLpKZsHKFYAN3oDDdjQOwV5pPGzd9JruHYuf4gAGAyNKkgq6w
-	gssYT9ph/ThPlFBQ==
-From: "tip-bot2 for Bill Roberts" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: x86/mm] x86/shstk: Avoid accidentally treating
- ARCH_SHSTK_UNLOCK as ARCH_SHSTK_ENABLE
-Cc: Bill Roberts <bill.roberts@arm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, x86@kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261102181708.29178-1-bill.roberts@arm.com>
-References: <20261102181708.29178-1-bill.roberts@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pam3ljpK
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso114472955e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:41:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796168490; x=1796773290; darn=vger.kernel.org;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yWB7eqqub4vINb+MEK1sRbkgb9sPJpWpHfxvonOquaY=;
+        b=Pam3ljpKT1kKR4PlFtnfv9UeDtOCkQ9wNkE0MkN15B30cS8MaeXlbDWURXdbF8/w8t
+         zJo9OrbGfCR0RTb4+ZdwN1PI07GUBs3a0W3717q1tb3GKeQUIIXSJcDOivNMEnh9oLhF
+         HVhg7ThrqtoTqAptGoBa2hdizZYONxIpXDEmF+A29sY8+RheTf5xUj4f3KKt/aRnU4jj
+         ZYDP6VragxRPlhQSZNAhCG+DcoYC5Pz5RQ03eVnE0T18vwOPF2d8kTfmMXFHCSP2OllG
+         JsUbslyLodL0fqWiWSXEGBi647Lpd0leb7QVH0icrhryOWz32tb7poWY7y07GHfN0R+K
+         bCKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796168490; x=1796773290;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yWB7eqqub4vINb+MEK1sRbkgb9sPJpWpHfxvonOquaY=;
+        b=WRDlG5Gi6kOpZlZIcjvn3FNRvPXP9fZ6gqtuWpZkc8FP1aqQXM+bhBsM/Yfi108mwB
+         aL7wSCR8R+gdEsk9t3NXaHKFm7qfsNfTz81GGjYGoov1bYuMi6fPkmG5qcurxje8LA7r
+         p17x0k38UP9VxhT/avKdiyDoKj2qwEqmfRlT4yFfYI8sBP3mytdJQIAv0kDjTDdujzMn
+         fYxsgHpc/Yy0/yEuxoPNKwX5ntuVpCwjKudOXuC1j66ZCif7LVa2iKema+voD6MrmHis
+         SL5ZK2YS7OjlioTv10WlI0bveLjc0I9Y/HoBStglEJ5J5P4MSYrb132Sli3xHPeZWYGq
+         jPjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHDNa6rab1rFYAPRRS5M9O5gIyxKHofzDd6OYO02sgeR+hbqvlEUjwaxQh0Asq8B4hLjzEZZtHRRMugXvE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6Gp1YVklofLGDKrMvIzbvzjx75YI/fYntp3CIDLCm5PKvQh2+
+	hd2WiDijz8tzJY6ThZ4gJad/8ddsAuUTwy4MjiMkniHttObDX6iHSvfM
+X-Gm-Gg: AZFdTZfIM6kuTldXa9I12lAQ6nr93CuWPQO/FObfmgIuPLTs1LgaMMTTG6XnxX1o5Gq
+	cciDPKA1456pLSEaJq9AHVZ0uDCUsAhUD1IPOu1NOOI2p/pq966o8n+i1VD8k7uW46IowWVqw8k
+	ALLCsNaQOv+gAO/Yz+c7WJD50/BvIbWJl0MAmJRpSlRjX8pkDlSfNqvrxzM19u9/GMi2vKEOf9n
+	hfo/TIdzqiwem18IfxHUk90Y4Gq04/6iagFF3iUxgVhV5ZmCiSUHezRmaR6ceaNksoeZed/XmX1
+	dTDkVgub1G+Z8CljSE7wde8bNmZIMAq/SoostlA2DfUFujSb1MYUdp90CS1uJlGNnwTGp0YuPJQ
+	475tQXEB1iDIqnBnSPciVpwtZdXqZWB8OiGCSMY0sJzfiMymWVAPWaTESdDJInEyXuhDpEYTLOG
+	xq9r4NfZxxBO1quNGCP4mfgxfDh9NjRXVPeKZEnyvoFDOnpVSu2xzy9ysRu8NrtEhOiz5vedoOR
+	O3xAY8+TrFLj9WaXdzCfXxbQEXllwVgf7rJyrcrKujcF9ECG9K1naGMWWZ4ciyvJSuoSn3b3KSn
+	VqiourKuf5ir3UsMAnpW9xVSiaJ/HHCexKcMFBVz13P/tCrWMLKXcaAdb6DHm2zJAroe7qScoOG
+	DjSSXIGwIKzm+kH9dqF2f
+X-Received: by 2002:a05:600c:3b1a:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bb88820bfamr833083475e9.30.1796168490168;
+        Tue, 01 Dec 2026 15:41:30 -0800 (PST)
+Received: from [10.128.10.232] (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1407772055e9.13.2026.12.01.15.41.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 15:41:29 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+Message-ID: <8cd28cd5-3bce-4cfe-9c04-026a4ad1810f@gmail.com>
+Date: Tue, 1 Dec 2026 23:41:28 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,76 +92,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179616846251.1190409.331559976257880347.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scripts: checkkconfigsymbols: detect references in
+ visible if statements
+To: Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
+ nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ue081723@gmail.com, valentinrothberg@gmail.com, stefan.hengelein@fau.de
+References: <20261201220106.12362-1-info@daylightlinux.ch>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261201220106.12362-1-info@daylightlinux.ch>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------u00PdTH40kNNLOj7STA0O6SH"
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------u00PdTH40kNNLOj7STA0O6SH
+Content-Type: multipart/mixed; boundary="------------E0w8gAGOIz0rib4EwHmB265m";
+ protected-headers="v1"; hp="clear"
+Message-ID: <8cd28cd5-3bce-4cfe-9c04-026a4ad1810f@gmail.com>
+Date: Tue, 1 Dec 2026 23:41:28 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scripts: checkkconfigsymbols: detect references in
+ visible if statements
+To: Hamdy Abou El Anein <info@daylightlinux.ch>, nathan@kernel.org,
+ nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ue081723@gmail.com, valentinrothberg@gmail.com, stefan.hengelein@fau.de
+References: <20261201220106.12362-1-info@daylightlinux.ch>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261201220106.12362-1-info@daylightlinux.ch>
+
+--------------E0w8gAGOIz0rib4EwHmB265m
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-The following commit has been merged into the x86/mm branch of tip:
+Hi Hamdy,
 
-Commit-ID:     4ce4f49da646a7775fc6359ce5abb396725b77ad
-Gitweb:        https://git.kernel.org/tip/4ce4f49da646a7775fc6359ce5abb396725=
-b77ad
-Author:        Bill Roberts <bill.roberts@arm.com>
-AuthorDate:    Mon, 02 Nov 2026 12:17:07 -06:00
-Committer:     Dave Hansen <dave.hansen@linux.intel.com>
-CommitterDate: Tue, 01 Dec 2026 15:32:19 -08:00
+Thanks for this, adding support in this script for 'visible if' is an
+improvement.
 
-x86/shstk: Avoid accidentally treating ARCH_SHSTK_UNLOCK as ARCH_SHSTK_ENABLE
+On 12/1/26 22:01, Hamdy Abou El Anein wrote:
+> checkkconfigsymbols.py does not recognize menu visibility conditions,
+> so undefined Kconfig symbols referenced only in a "visible if"
+> statement are silently missed.
+>=20
+> The syntax is documented in the Kconfig language reference and used
+> in the i915, I2C and media Kconfig files, among others.
+>=20
+> Include visible if in the statement matcher so its condition is
+> processed by the existing symbol extraction code.
+>=20
+> Tested with single and compound conditions, whitespace variations,
+> ordinary depends on and select statements, and comments. Running the
+> script on a temporary Git repository also confirmed that an undefined
+> visibility symbol is reported while a defined symbol is not. Checked
+> actual visibility expressions from i915, I2C and media Kconfig files.
+>=20
+> AI assistance: ChatGPT identified the issue, prepared the fix and
+> commit message, and ran local regression tests.
+>=20
+> Fixes: 24fe1f03e4ef ("checkkconfigsymbols.sh: reimplementation in pytho=
+n")
 
-On x86, normal arch_prctl() syscalls and ptrace() callers share
-shstk_prctl() to control user shadow stack. It identifies ptrace()
-callers by 'task !=3D current'.
+There are two problems with this Fixes tag:
+1. support for 'visible if' was missing even before this commit,
+2. adding support for 'visible if' is not fixing a bug.
 
-ARCH_SHSTK_UNLOCK is only meant for ptrace() callers. Normal syscall
-callers should never use it. If they do, they accidentally get
-ARCH_SHSTK_ENABLE behavior.
+please remove it in a v2.
 
-This happens because ARCH_SHSTK_UNLOCK is handled only in the ptrace
-case. In the 'task =3D=3D current' case, shstk_prctl() handles the other
-options and assumes that any remaining one is ARCH_SHSTK_ENABLE, so
-ARCH_SHSTK_UNLOCK falls through to the enable path.
+> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+> ---
+>  scripts/checkkconfigsymbols.py | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/scripts/checkkconfigsymbols.py b/scripts/checkkconfigsymbo=
+ls.py
+> index 9f7aed98d91c..183c4f835bd9 100755
+> --- a/scripts/checkkconfigsymbols.py
+> +++ b/scripts/checkkconfigsymbols.py
+> @@ -24,7 +24,8 @@ SYMBOL =3D r"(?:\w*[A-Z0-9]\w*){2,}"
+>  DEF =3D r"^\s*(?:menu){,1}config\s+(" + SYMBOL + r")\s*"
+>  EXPR =3D r"(?:" + OPERATORS + r"|\s|" + SYMBOL + r")+"
+>  DEFAULT =3D r"default\s+.*?(?:if\s.+){,1}"
+> -STMT =3D r"^\s*(?:if|select|imply|depends\s+on|(?:" + DEFAULT + r"))\s=
++" + EXPR
+> +STMT =3D (r"^\s*(?:if|select|imply|depends\s+on|visible\s+if|(?:"
+> +        + DEFAULT + r"))\s+" + EXPR)
+>  SOURCE_SYMBOL =3D r"(?:\W|\b)+[D]{,1}CONFIG_(" + SYMBOL + r")"
+> =20
+>  # regex objects
+> -- 2.56.1
+>=20
 
-This is surprising behavior, but does not give userspace any control
-that it doesn't already have.
+Just a note: there are actually several other parts of the Kconfig
+language unsupported by these regular expressions (but this patch / a
+revision certainly does not need to add all of them.)
 
-Check for ARCH_SHSTK_ENABLE explicitly and return -EINVAL for any
-unhandled option.
+- Julian Braha
 
-[ dhansen+llm: rewrite changelog ]
+--------------E0w8gAGOIz0rib4EwHmB265m--
 
-Signed-off-by: Bill Roberts <bill.roberts@arm.com>
-Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Link: https://patch.msgid.link/20261102181708.29178-1-bill.roberts@arm.com
----
- arch/x86/kernel/shstk.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+--------------u00PdTH40kNNLOj7STA0O6SH
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-diff --git a/arch/x86/kernel/shstk.c b/arch/x86/kernel/shstk.c
-index df5576d..36ee353 100644
---- a/arch/x86/kernel/shstk.c
-+++ b/arch/x86/kernel/shstk.c
-@@ -608,11 +608,13 @@ long shstk_prctl(struct task_struct *task, int option, =
-unsigned long arg2)
- 		return -EINVAL;
- 	}
-=20
--	/* Handle ARCH_SHSTK_ENABLE */
--	if (features & ARCH_SHSTK_SHSTK)
--		return shstk_setup();
--	if (features & ARCH_SHSTK_WRSS)
--		return wrss_control(true);
-+	if (option =3D=3D ARCH_SHSTK_ENABLE) {
-+		if (features & ARCH_SHSTK_SHSTK)
-+			return shstk_setup();
-+		if (features & ARCH_SHSTK_WRSS)
-+			return wrss_control(true);
-+	}
-+
- 	return -EINVAL;
- }
-=20
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaw9bKAUDAAAAAAAKCRDElYPCBXNxILv/
+APoD0In9Vs33MF2TR4nOrythRdm9MnrHYWhRwb6Kb9lwOAEA0d6kbuw2SKJZrg4fukDyhNqrBIW7
+U8odvbQJyQpoKAY=
+=wY2t
+-----END PGP SIGNATURE-----
+
+--------------u00PdTH40kNNLOj7STA0O6SH--
