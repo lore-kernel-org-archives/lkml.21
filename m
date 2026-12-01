@@ -1,77 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796144264;
-	b=KI6zNgUAUhgZpnxI1tKRB1EjK5vz5/aEUISa8Lpb4alvZ/MwOiBG5fgaOtvWj6y2yh51
-	 PEb0wQ8j/06Pi1Y/nqlToLV3p3GqGlb2+tnnYrdDDOiREpcNmPwcSAiAY2yPo0GPbNI0y
-	 Y+q3K9LITnDYchaBYxPDfjyy7Ftp3ueLGT8kCkbFeCUxBzOV/usDBnkTkWTt1MP1HP4UM
-	 L7fdCx/F6iL3Bd4G9H2yXZsYajJTgHL5QTt8AXVKcgcmkQwXfowuIzhZ2T7Ie91eJA2a8
-	 vn6tItlenCOiwDUTiqZlhteMwooiiLTMRO5wPn0EIyH5Q3dwotDyPiZ9UXNJWHpSR3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=3ow8ldZP1FUv/gjhTzvEDG7J+TBcXXEvuiaqG+7Lfm6aFJcYKBEfNedLarunRKlx8ixa
+	 wDCqpNIK952LKzQA78EEl4dVk6XCZMS1tsIe23iRo234DjBC5srMsAqSlrsFZC0zD1O9v
+	 4mSrcskPLPJhyXHfj+CTYHl1QqBNFH4QXyPG7bq+7N+m541VBbXDWWRVlN4XSfyHdLKJa
+	 rMWMj7CnrssGNcGbyjWs41dWVU9WM/8sPKCPXGxa34BLkikttlG0Fa1zFvo+4jW/XXabX
+	 Oo+6aXyRWm4/35wgwXclTEK+bt2bjHOhc5TlS1/JPtO4v9SppBWh5OVBlzLimWi+e4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796144264;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=jy+4BR4Qo9dnhzrgkwBJ0XeqbhOE7E0MjcXrCJ13NxQ=;
-	b=k1zgyvtZaB+sICkAge/QsvMlTAu0KytFnqH86oP8IK2CP+/jvpCs1qfCOGkDRie6A7RT
-	 3GMNfZdz3wz6TaJxHVJQyYIIOOydK/tS+P3ZRs9qcVNN3NNe7wYFiToTX6/or0yHvntN0
-	 L2COnHq/nCivKWWvfEltVsf3CIjjfNjfh8Xy7o/REthYPv231tCFKJRoRZo3yoIz9QdDV
-	 ZJpvJlG6txBXU92Z6kDOCFkDiIMja+RfC/X04+UksPHk7WVtWVsclHcKTdjKCDmxtAh00
-	 lO3gyIoeJMFoFdrlGP40ZTIc8L5Onyhw6TAxDP20y1YlaNEHi0UuMKpVSGVboJ0yBkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=gyY+sz3I;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=el5SjiopwtrC1cR9sUX4ja4Mc3yFRIr9TJ/EeMt3/II=;
+	b=esz3rmZlKh/jd0lT7U3HGFb3iYxOvdLaE5wMujKn17HNbq/V4d1dtIQSrGewIqIWKgWL
+	 DaR96eqlPu/SH/BU+dy0liv60vvKd96CTJ9iWJdblCVh4Y4I1L8xI9AWFQCFUHaQ26b61
+	 88E+JwJpX4ZPgCxuuaNd+ku6acoCSye6QBOVWFBgwKmGlsHxFZp92TbkTGNBSOSaO1IFl
+	 R5q+iUZiUkrtaJERHD1fLXHd2AccPfuwADCCfVQXaOyDbPzYGQe84CMgdX4Fg1JtOWpbe
+	 gLOHZbbdE0Vi8BGxC2uF9Zz1I6HWpFvBk9i713NIDbza1ri8cer6sAj2EzoALd/8NPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Ch5+XqYL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C855606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600B0606A31A;
 	Tue,  1 Dec 2026 16:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C855606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 600B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=gyY+sz3I
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=jy+4BR4Qo9dnhzrgkwBJ0XeqbhOE7E0MjcXrCJ13NxQ=; b=gyY+sz
-	3Ispz/OmVYeb9T9k8Cub4UBYr8wXRKkGxOeHXPPWula5+VjWXQ09Chxutl9Ms6di0EygF6Bpf8dtv
-	v8lNlvuOn48MCULQudxDbPxcdayyX30ZciVRwQHu0H6drhb1wPqemP0t5hr856RYKACAvCUzwDxJQ
-	ext3McnLGCc8TDh/UA0rgp9/MUZ6emw+0RzEqOou/PnTWjCblaCtDnLcU1qElNPj6ebIP2VZLTOQC
-	lFuV2ulPwaU2y5ymcacs5Zja3ZQ5uPg0bf1T6ItWP9J88aOkh1WML8x7vMEYF6hMHuh6rchPRrCEA
-	P1/B0wgZwXKvjMT1JHODt/hxi45w==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYRAj-0008uj-0S;
-	Tue, 01 Dec 2026 17:57:41 +0100
-Received: from [192.168.0.32] (helo=mail.your-server.de)
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYRAi-000N3E-2P;
-	Tue, 01 Dec 2026 17:57:40 +0100
-Date: Tue, 01 Dec 2026 17:57:40 +0100
-Message-ID: <20261201175740.Horde.M-qCLc1PRax63XHzY6XFSNU@mail.your-server.de>
-From: martin@rfdeck.de
-To: Ahmet Zeren <niko3x@proton.me>
-Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, Luka
- Gejak <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 0/2] wifi: rtw88: honour rate, retries
- and bandwidth of injected frames
-References: <20261130221610.Horde.eFHjZseA5_cEXfOmVYWbspd@mail.your-server.de>
- <qXLyqIih9VvrA-qaOl6f4MzV3V83wUjp-0OU3CmFAnCCSlS_xkyQdMikPjVKzTWF6xryglhmlvI3Sw9ifP6XECOMaK8LcQydwyin-OdiRT4=@proton.me>
- <524b527f0ee4499a8819e0f63849eebe@realtek.com>
- <LCJPoCMi1vGtMe6RVZ2q8Yx0LPEeI61iOYGX7ri_t0lvzkjnYcfv6z3vdoTFes8Iio306JO6q-GLGw9SfmjphjDt1Fxfu7TXjyzyxzIdh7Y=@proton.me>
- <20261201165706.Horde.tRjf3Meizqs8tPxFXLayOyl@mail.your-server.de>
-In-Reply-To: <20261201165706.Horde.tRjf3Meizqs8tPxFXLayOyl@mail.your-server.de>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Ch5+XqYL
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 12B99200033;
+	Tue, 01 Dec 2026 17:57:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796144257;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=el5SjiopwtrC1cR9sUX4ja4Mc3yFRIr9TJ/EeMt3/II=;
+	b=Ch5+XqYLmkkumCVdUHV0QhYivoN/ia92g+6/5suyvJ26y0g02U7EEyZtWmDm/1qKMGIpEy
+	hDPAxL+56n1p+C6oVwluQR9XMfbUpq48sLqobiIsI0Cpf/aHXWKkH7Vc1ybBHm6vaGMr2b
+	oUhVffpjI6mP5xEU2rfkgiItIJuEBUxVuj+wtOcILEYk8+jJeHqbdYEC1KIHggM75xyZlz
+	xWaf5VZzQhYhyuJP1/t1ZJdkNqAx+vrKolGyNZ8rgoaYmj70Na2WNIoiDLfPfUyk6lG+Gg
+	Aqsd+HMv5IbRbq8JWB9Fky/YZYTr9EWuqBt3TvWFjXf9KbPjOA/iPd0C1CrGwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796144257;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=el5SjiopwtrC1cR9sUX4ja4Mc3yFRIr9TJ/EeMt3/II=;
+	b=Wq7fcDMR74Pfbucr6uzdxLNu7KOevbYrvl1xgfkplvMYrGmIKUNfreoPcHmRkg62LPjxJY
+	Vrg0sg/8ag+NBcZC4hEKlSlljLpnUxm8GiTezC5yRSJ3PvQS03HSJxjyiTFKamEoHot0H1
+	bWHejN5lIkv3i40CzhMFwk6fRcp6piYy8KjNwASjjplxM9W1KxVD1cd+yE0ekKMqcVXYCy
+	6rKQzpYbraoEQY/uGJ9eWmtGhGoiGKVcUVufDbNp+zhdUYnwTg3J8YzLUHKWoSEMkkqm7N
+	RwzEbSNCpxjrr5L9E5TlMNF9ynB5rY1k01p2QBVxkgBMdUo70ZMeJl4g22+4WQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796144257; a=rsa-sha256;
+	cv=none;
+	b=cbBrT9YRf3KIgrWK2YcN/Ci9TF7AxvETgmFPQ7rtDLF8NpHjh4zmYYbRpNzZyT3cVn2OWb
+	NfJ9p8RCIiwVQuOj0zlo0umR51r7XJVZL7Wh4hgkgd0hPYm67nP99L+0NY2HV2u2nAOfpn
+	zPyOe5fBf+XI+NrWokxvuz0aCE1/e8wgfUkHXVLmRdRb7OZWELQdF17fFbzQIOuMdINUO6
+	adAPTHM4WapjxxBXQtZHhAqoIeuF4mDdzUNvEokS5nkt23qRJFKba8+Ap7iFksxCgEzVWc
+	sZNtWIrBkUIFh0v0T+pU18XDfDnKgpHXl9UGYcCby8w0YcduGxK9R8bvmnICmw==
+Message-ID: <618fb869a169e5783a0e079f33db512b17b094ce.camel@pengutronix.de>
+Subject: Re: [PATCH] reset: gpio: Keep reset-gpio device under the GPIO
+ controller device
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: birk.skyum@pm.me
+Cc: linux-kernel@vger.kernel.org, Bartosz Golaszewski	
+ <bartosz.golaszewski@oss.qualcomm.com>, Krzysztof Kozlowski
+ <krzk@kernel.org>, 	linux-gpio@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+Date: Tue, 01 Dec 2026 17:57:36 +0100
+In-Reply-To: <20261201-reset-gpio-parent-devlink-v1-1-5195e8b377c4@pm.me>
+References: <20261201-reset-gpio-parent-devlink-v1-1-5195e8b377c4@pm.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,30 +95,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.6/28198/Tue Dec  1 07:26:42 2026)
 
-martin@rfdeck.de wrote:
-> - RTL8814AU as the injector (firmware 33.6.0, v3 modules): not a single
->   frame reached the MT7921AU or the RTL8812AU, at any rate, including
->   legacy 6 Mbit/s and HT MCS7, with or without retries, although the
->   sender's monitor capture shows each frame with the requested rate.
->   I haven't tried the RTL8814AU with the stock modules yet.
+On Di, 2026-12-01 at 17:28 +0100, Birk Skyum via B4 Relay wrote:
+> From: Birk Skyum <birk.skyum@pm.me>
+>=20
+> reset-gpio auxiliary devices are persistent subsystem devices that are
+> never removed, but they are created as children of the GPIO device
+> (gpiochipN). That GPIO device is unregistered whenever the GPIO
+> controller's driver unbinds and recreated when it binds again.
+>=20
+> On a Lenovo Yoga Slim 7x (X1E80100), the WSA884x speaker amplifiers
+> share reset GPIOs on the LPASS LPI pin controller. Because that
+> controller depends on clocks supplied by the audio DSP, it unbinds and
+> rebinds whenever the ADSP restarts (such as after crash recovery,
+> driver reload, or resuming from hibernation). The reset-gpio auxiliary
+> devices are then left attached to the deleted GPIO device, subsequent
+> probes fail with "really_probe: driver_sysfs_add failed", the speakers
+> never acquire their reset line, and the sound card cannot return.
+>=20
+> Parent the reset-gpio auxiliary device under the GPIO device's parent
+> (the GPIO controller device, which persists across driver unbind/rebind)
+> when available, and add a DL_FLAG_AUTOPROBE_CONSUMER device link to it
+> so the reset-gpio driver unbinds with the controller and probes again
+> once it returns. Tested on a Lenovo Yoga Slim 7x across ADSP reloads
+> and five consecutive hibernation cycles.
+>=20
+> Fixes: 46dae84a90f9 ("reset: make the provider of reset-gpios the parent =
+of the reset device")
+> Signed-off-by: Birk Skyum <birk.skyum@pm.me>
+> ---
+>  drivers/reset/core.c | 28 +++++++++++++++++++++++++---
+>  1 file changed, 25 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+> index 38e189d04..09bb7784c 100644
+> --- a/drivers/reset/core.c
+> +++ b/drivers/reset/core.c
+> @@ -1015,7 +1015,7 @@ static int __reset_add_reset_gpio_device(struct fwn=
+ode_handle *fwnode,
+>  	struct property_entry properties[3] =3D { };
+>  	unsigned int offset, flags, lflags;
+>  	struct reset_gpio_lookup *rgpio_dev;
+> -	struct device *parent;
+> +	struct device *gdev_dev, *parent;
+>  	int ret, prop =3D 0;
+> =20
+>  	/*
+> @@ -1070,9 +1070,20 @@ static int __reset_add_reset_gpio_device(struct fw=
+node_handle *fwnode,
+>  	}
+> =20
+>  	lflags =3D GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
+> -	parent =3D gpio_device_to_device(gdev);
+> +	gdev_dev =3D gpio_device_to_device(gdev);
+>  	properties[prop++] =3D PROPERTY_ENTRY_STRING("compatible", "reset-gpio"=
+);
+> -	properties[prop++] =3D PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnod=
+e, offset, lflags);
+> +	properties[prop++] =3D PROPERTY_ENTRY_GPIO("reset-gpios", gdev_dev->fwn=
+ode, offset, lflags);
+> +
+> +	/*
+> +	 * The reset-gpio device is never removed, but the GPIO device goes
+> +	 * away whenever the GPIO controller's driver unbinds, for example the
+> +	 * LPASS pin controller when the audio DSP restarts. A reset-gpio
+> +	 * device left under the old GPIO device can never bind again
+> +	 * ("driver_sysfs_add failed"). Put it under the device that provides
+> +	 * the GPIO controller instead, which stays, and link it to that
+> +	 * device below so it follows the controller's driver.
+> +	 */
+> +	parent =3D gdev_dev->parent ?: gdev_dev;
+> =20
+>  	/* Not freed on success, because it is persisent subsystem data. */
+>  	rgpio_dev =3D kzalloc_obj(*rgpio_dev);
 
-A correction to that. With the stock modules the RTL8814AU does inject
-(unicast, 49 tries each, at 6 Mbit/s whatever rate is asked for), but
-only the first time its monitor interface is set up after the driver
-is loaded. Setting it up again on the same 5 GHz channel (down, type
-monitor, up, set freq 5180 80 5210) leaves it silent on 5 GHz, and the
-RTL8814AU then doesn't receive anything either. The RTL8812AU stops
-sending in the same way but keeps receiving. Moving to a 2.4 GHz
-channel brings transmission back without a reload.
+This part is already covered by [1].
 
-In the v3 run the RTL8814AU had already been set up once as a
-receiver, so it was in that state. I'll repeat it with v3 from a fresh
-load before saying anything about v3 on that chip. The status 0x40
-reports were for frames that no receiver saw in that state; whether
-they went out on another channel or width, I don't know.
+[1] https://lore.kernel.org/all/20261026-b4-reset-gpio-parent-to-gpio-contr=
+oller-v1-1-11549e6ea930@oss.qualcomm.com/
 
-Martin
+Could you test if that fixes your issue?
 
+> @@ -1097,6 +1108,17 @@ static int __reset_add_reset_gpio_device(struct fw=
+node_handle *fwnode,
+>  	if (ret)
+>  		goto err_del_swnode;
+> =20
+> +	/*
+> +	 * Unbind when the GPIO controller's driver unbinds and probe again
+> +	 * when it is back, so the reset controller never holds GPIO
+
+The comment above says reset-gpio is never removed. How can this be
+true at the same time?
+
+regards
+Philipp
