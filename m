@@ -1,55 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131259;
-	b=f3X4/5QisPstsEAErLcSLz9UBDGKa9YrB8NCDkJ4DWGXyFSyX8VaeZlIeEcpOl/ff1It
-	 TDoPzwuuX5klNMSx3FMeIQEjx8z/iLoVLZgJUmJ7E3yKnDgkfwtYZWfEU9cv+8Wtnajp+
-	 TzTDYWB7So1BlTwg53wyt+5LLM319gjOGzMbZQqdYPSzMR4uUFOLNmuTdJliXl00lxWlx
-	 BQZ6U7PQcsG5sb8YqwAJdg90keLM1Ffse9yNjja5KgH4VSfY122ADl9ZcnYG8D2NekESo
-	 R5aIwIQECyEaVOJpFU2hGD9HH5eGAovovTkvt5aiLc5pnzfFLRuKvY0VzmoMEhpfrkg==
+	t=1796131263;
+	b=T3v/S4QMB13+6WCuFBVw+4LmcyX6I/3ujHV2llpyLBsiJjGJFFyAwetlkycUb0YjxCsh
+	 6ieF9o1XTDtJHB5YpxV8Hq9DJOAa8KIE39THZlSHHuoLGt1RNRZO8xq+r7DhcZm3S1yJC
+	 sUSHre8fNj+CMrD/RKuYUVWDxzVkrLsYTo07vOVomAupoP5K+TKZEHwvp8TwYsSxsWC2M
+	 xErL7ZnddFOc2EwgblMFWU7ynZGMVGEy5DN4G81LoG7y/WU4fn7tfuHL6BRkJ1RvV4UoV
+	 L3j6cbYf7NBW6az+LZr3IRtNXJJO68T8Shjps9YGQ3YoPL0H1CHV6oCo8hmWmKUqZ2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131259;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=qREm7rIOkM3IZ8ui6wuHMBsGjdn6hyUugHSytxtKsLU=;
-	b=kTtZoCjAEUI62D65NhFCm8L3pkBsi55jnnZecsasvxhjxsgfnuGUt/hIlShagfzmOOgN
-	 Q5fsxQM0iqfLFdiZ6cugvFoImdYz0BGwpVDFrP2oU+oJj8MJDEHDGDeDETv1C/PXbgDAq
-	 13PKEG/0E2uRHvN8+wgjS7DBqzPWWS9Cc6tA5GsYm8wYG71ODKRWiylAe/8aUfTMjGUO1
-	 5tr9CqHGTBGmzskv3Z21cLyjiEllCOF5DgGO2qPs7V/6vhW2c+YhhY+wDTHJvtYcoJIxm
-	 BwtvjjC+Lc3Y7R5zb9ztu6FkM96j7mtjehKJB4h4y3wPPcxlG/wtOadZqv/hIM8JE8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131263;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=FGw+GuWFY4q1fwKrolCVhW/WJE9ZxtYtJk0eTf7O0+c=;
+	b=N1mAo+3pxQz/8mW+P6BmzWwJIYJrI0ZPmx9dDviRqRA8l41mECj07vtdxpcTzgPYJIdU
+	 YMmOnXviHgri8AH0J4+H/bWZ0A5ENSU7GL17agBSfvK7kt0u2d4GLpRogRCbCDW5vSx0B
+	 aJkMlkkK8jMSOSqEpHuy39pcV+fTZsMQPurjsqLipVBB5bsqyqPHrfIxhI2wxDoDHz/2V
+	 H98A4DBkGkybOmBmfVtNvEFUuYzkTHd92OOIzmAdTR/HkcJl/GARdT0vzywCUarth3P0e
+	 UPYM54WakmKjSrwNQnob+PFawxpA4KhEaxiJQBNvbx1dmRMzh4KCTFh2m/OmipqyJYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRwXBTRH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=UUWlkKZs;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34456606A32E;
-	Tue,  1 Dec 2026 13:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA305606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:21:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA305606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRwXBTRH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DBB11F00897;
-	Tue,  1 Dec 2026 13:20:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131258;
-	bh=qREm7rIOkM3IZ8ui6wuHMBsGjdn6hyUugHSytxtKsLU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JRwXBTRHoZS6rD1RKrgUbxonu2yICCrvtkK7l5Y6JIOsDdaPucLf1WAbAIgX08L+I
-	 Ll2q6a1NbVGrPbJZ0AKrPuuvw2oxA4axHWP9RvpkiuSIc7STicCRkHSkupPU0dqsfw
-	 gLhwDYCQlh6xVwy+ZbIS5xaCeOyfYLF/5YvU0Q1/oMScOGSCi/ndA16EOHzZNzSsJJ
-	 3KNQcUuD2SGm0oYqlEfqEmeXIzWkos//W6LecykaJP1tu1lDe6qup4kkNus5xB+bxt
-	 o8lUf5EBbQEa5CvaeLclmHwWZ34K6uO88GJfBk3DA3o7iC1bUbtNYdvhSloPLhPTMU
-	 4Mkp2SvkUr41w==
-From: Christian Brauner <brauner@kernel.org>
-To: gregkh@linuxfoundation.org, tj@kernel.org, Fan Wu <fanwu01@zju.edu.cn>
-Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20260828040348.1809278-1-fanwu01@zju.edu.cn>
-References: <20260828040348.1809278-1-fanwu01@zju.edu.cn>
-Subject: Re: [PATCH v3] kernfs: recheck of->released after acquiring the
- active reference
-Message-Id: <20261201-fiktion-ewiggestrigen-saugt-3aa14ea0f6f7@brauner>
-Date: Tue, 01 Dec 2026 14:20:55 +0100
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=UUWlkKZs
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso7666420a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:21:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131262; x=1796736062;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FGw+GuWFY4q1fwKrolCVhW/WJE9ZxtYtJk0eTf7O0+c=;
+        b=YTDx+K804+3kz+2dXKz2YCG1bFWW+4xY2ZpJuROnvo1Wk2CXiYCSCY2NFnyy/+0WOq
+         avZiMwdmh87CcQeM8EMzPl1NJzEs8LQM0LherWAZlvxkLq0lE7u6AWdCDvA97IZVOG5A
+         8nAywnspF1DcgLbHNh/WYSNB1wBn77OWiWjuErfNUhS2NU63zFxO+TmbbKUc+jvYYzGu
+         wnwqJLVNMnaC+pwPuwCrbH0hrxgr/USeLZDWswa8Aw67LW1SXmv3RoJUBju9o0UPxcIJ
+         A3V29W6KhX8j90b2H2gPdOQfUDd6gNgSTJdgvohibnhDuaLefan4B2kkQ4e4nkuL376I
+         d9YQ==
+X-Forwarded-Encrypted: i=1; AL+hErFcbJf19EOhL/EE6dEWLVwaDRFDHFNePlZixCHGxwXxcvGoSEgZ3igQ+hmtmwtJyzsHubZL2XYIiFvZLqc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tvNFnybMyk2J2vaxHBPg2SDx59DGDHeiCXk3UdeQRvYdrDZSe
+	ULtPC3mbiq4w6VioIEsRv1WsMIi/nbGJdGbAVZcoD48WXeaF1yW/QWGi5vrxPWskzXvPmUPyoQT
+	jX1z3BcidryvFv45ZFLr1BktcGrLDI+0xaRidZmVuYz432iKUH8kLQdY485mGUxnIRL+R502D21
+	/uIXzgG0Y1Jp5e3m/SfC7m6/O0bOghjS8kpwqxTDXy7lB3YoOHIM8urt6pvnrlwqRO6GawVhHNI
+	lPYUK1x/JLcQMA+KA==
+X-Gm-Gg: AZFdTZcTp5rCDfkCAgyd+tsaMEDaiyGz6w1QWQCVUWADp3RTnkNu6+SQsPcTY9aousN
+	Ane/B7ol7QSl5st8REST3OzxYOQcBh1CGiQgtr1HEsDD8Vs1eYlOltaJfjKFBxG0FfZmJdqYro8
+	klNLTHpmfjbP1nxBX/Vsy23NL7Y4TNCuusttdQcxobdMPZnsLErsT/9n1bsF/IJN2E+VI/MfA3w
+	wJlqQhU2XZTYT7/vl6Cny76CknhXHKkS5Us36OiPxpH4BeLWdYc2ji9zixtqo5ECUbuIuNXac21
+	nwwJnZe8Qpvyzv5JKdUI2sNjtlsB62cwk6f5ftzKlMiECWln3iy5c5/YqwG0bD0Am5yN03A2prF
+	9PTWkHCOW7N91BsU6e+11YWj1tKAb8lOf+zIxQToChWnMrdlbbpFORJfjXVl7NZfxO91elqIFGM
+	1SmxNafQ2BahCMxSPOtHeelPnz2iaaE2nYKUVP
+X-Received: by 2002:a17:90b:4b:b0:3ab:e588:c2a8 with SMTP id 98e67ed59e1d1-3b41c9ba0e4mr35514832a91.64.1796131261823;
+        Tue, 01 Dec 2026 05:21:01 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b40625d683sm24764747a91.3.2026.12.01.05.21.01
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 01 Dec 2026 05:21:01 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b4d09fefd7so104812527b3.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:21:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796131260; x=1796736060; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FGw+GuWFY4q1fwKrolCVhW/WJE9ZxtYtJk0eTf7O0+c=;
+        b=UUWlkKZsrIca2CCL3+r6+24M2Nu/qVjbVVWXVpgyXWbO3KSNcrL+mEtwLBbA+t2j3h
+         SXtowz5Xl4eqdk/sSjk96MK0sp5wASXyzEtGSJPv1YFlEqS25lAdIObkaK5DgzKNU3mA
+         4gV+e/nVHo9wwLj5dzPXFFT8RKIo78X7b1kMA=
+X-Forwarded-Encrypted: i=1; AL+hErHZZjwAnOhvTrfXbeUmrlqEyWqCbcNcqCBiSLR8UjqpC5wepvrVaU0BO1P2BFMoUuApC8bp0uyPDYxuGBE=@vger.kernel.org
+X-Received: by 2002:a05:690c:31e:b0:8b4:cd7c:fac9 with SMTP id 00721157ae682-8b5204f112fmr154302347b3.54.1796131260251;
+        Tue, 01 Dec 2026 05:21:00 -0800 (PST)
+X-Received: by 2002:a05:690c:31e:b0:8b4:cd7c:fac9 with SMTP id 00721157ae682-8b5204f112fmr154302167b3.54.1796131259714;
+        Tue, 01 Dec 2026 05:20:59 -0800 (PST)
+Received: from H5-S1 ([192.19.203.250])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm143419527b3.37.2026.12.01.05.20.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:20:59 -0800 (PST)
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bhargava.marreddy@broadcom.com,
+	rahul-rg.gupta@broadcom.com,
+	vsrama-krishna.nemani@broadcom.com,
+	rajashekar.hudumula@broadcom.com,
+	dharmender.garg@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: [PATCH net-next v12 06/10] bnge: remove refcount from L2 filter
+Date: Tue,  1 Dec 2026 18:50:07 +0530
+Message-ID: <20261201132011.2705569-7-vikas.gupta@broadcom.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261201132011.2705569-1-vikas.gupta@broadcom.com>
+References: <20261201132011.2705569-1-vikas.gupta@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,37 +124,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Fri, 28 Aug 2026 04:03:48 +0000, Fan Wu wrote:
-> kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF
-> in polling when open file is released"), tests @of->released before
-> acquiring the active reference on @of->kn. A hide/drain/show cycle can
-> run between the two steps: the drain path releases the open file, and
-> the reactivation lets kernfs_get_active() succeed again, so a file
-> operation can run on an already released open file. On the cgroup
-> pressure files, the poll callback dereferences of->priv while forming
-> &ctx->psi.trigger and can hit either stale, freed memory or NULL.
-> 
-> [...]
+A reference count was previously used under the assumption that any
+context holding the last reference could delete the L2 filter.
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+However, going forward, the filter will only be removed by the same
+context that created it, making refcount unnecessary.
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+With no reference to take, bnge_alloc_l2_filter() now returns
+ERR_PTR(-EEXIST) when a filter for the same MAC/VLAN key already
+exists, instead of taking a reference and returning that filter.
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+The L2 filter hash table is no longer walked under RCU.
+bnge_lookup_l2_filter(), which also takes over the RCU lookup wrapper,
+and bnge_del_l2_filter() now rely on the netdev instance lock, and
+assert it with netdev_assert_locked_or_invisible().
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
+Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
+---
+ .../net/ethernet/broadcom/bnge/bnge_filter.c  | 33 +++++++------------
+ .../net/ethernet/broadcom/bnge/bnge_filter.h  |  2 --
+ 2 files changed, 11 insertions(+), 24 deletions(-)
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
-
-[1/1] kernfs: recheck of->released after acquiring the active reference
-      https://git.kernel.org/vfs/vfs/c/8996b7c8174a
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+index a8bb441ebef9..6316f75ca36e 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+@@ -4,6 +4,7 @@
+ #include <linux/kernel.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/jhash.h>
++#include <net/netdev_lock.h>
+ 
+ #include "bnge.h"
+ #include "bnge_netdev.h"
+@@ -13,8 +14,8 @@
+ 
+ void bnge_del_l2_filter(struct bnge_net *bn, struct bnge_l2_filter *fltr)
+ {
+-	if (!refcount_dec_and_test(&fltr->refcnt))
+-		return;
++	netdev_assert_locked_or_invisible(bn->netdev);
++
+ 	hlist_del_rcu(&fltr->base.hlist);
+ 	kfree_rcu(fltr, base.rcu);
+ }
+@@ -31,18 +32,19 @@ static void bnge_init_l2_filter(struct bnge_net *bn,
+ 
+ 	head = &bn->l2_fltr_hash_tbl[idx];
+ 	hlist_add_head_rcu(&fltr->base.hlist, head);
+-	refcount_set(&fltr->refcnt, 1);
+ }
+ 
+-static struct bnge_l2_filter *__bnge_lookup_l2_filter(struct bnge_net *bn,
+-						      struct bnge_l2_key *key,
+-						      u32 idx)
++static struct bnge_l2_filter *bnge_lookup_l2_filter(struct bnge_net *bn,
++						    struct bnge_l2_key *key,
++						    u32 idx)
+ {
+ 	struct bnge_l2_filter *fltr;
+ 	struct hlist_head *head;
+ 
++	netdev_assert_locked_or_invisible(bn->netdev);
++
+ 	head = &bn->l2_fltr_hash_tbl[idx];
+-	hlist_for_each_entry_rcu(fltr, head, base.hlist) {
++	hlist_for_each_entry(fltr, head, base.hlist) {
+ 		struct bnge_l2_key *l2_key = &fltr->l2_key;
+ 
+ 		if (ether_addr_equal(l2_key->dst_mac_addr, key->dst_mac_addr) &&
+@@ -52,20 +54,6 @@ static struct bnge_l2_filter *__bnge_lookup_l2_filter(struct bnge_net *bn,
+ 	return NULL;
+ }
+ 
+-static struct bnge_l2_filter *bnge_lookup_l2_filter(struct bnge_net *bn,
+-						    struct bnge_l2_key *key,
+-						    u32 idx)
+-{
+-	struct bnge_l2_filter *fltr;
+-
+-	rcu_read_lock();
+-	fltr = __bnge_lookup_l2_filter(bn, key, idx);
+-	if (fltr)
+-		refcount_inc(&fltr->refcnt);
+-	rcu_read_unlock();
+-	return fltr;
+-}
+-
+ static struct bnge_l2_filter *bnge_alloc_l2_filter(struct bnge_net *bn,
+ 						   struct bnge_l2_key *key,
+ 						   gfp_t gfp)
+@@ -75,9 +63,10 @@ static struct bnge_l2_filter *bnge_alloc_l2_filter(struct bnge_net *bn,
+ 
+ 	idx = jhash2(&key->filter_key, BNGE_L2_KEY_SIZE, bn->hash_seed) &
+ 	      BNGE_L2_FLTR_HASH_MASK;
++
+ 	fltr = bnge_lookup_l2_filter(bn, key, idx);
+ 	if (fltr)
+-		return fltr;
++		return ERR_PTR(-EEXIST);
+ 
+ 	fltr = kzalloc_obj(*fltr, gfp);
+ 	if (!fltr)
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.h b/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
+index ea1acefd70b4..372657cba43c 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
+@@ -6,7 +6,6 @@
+ 
+ #include <linux/types.h>
+ #include <linux/if_ether.h>
+-#include <linux/refcount.h>
+ #include <linux/jhash.h>
+ 
+ struct bnge_net;
+@@ -49,7 +48,6 @@ struct bnge_l2_filter {
+ 	/* base filter must be the first member */
+ 	struct bnge_filter_base	base;
+ 	struct bnge_l2_key	l2_key;
+-	refcount_t		refcnt;
+ };
+ 
+ void bnge_del_l2_filter(struct bnge_net *bn, struct bnge_l2_filter *fltr);
+-- 
+2.52.0
 
