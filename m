@@ -1,67 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.93
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111228;
-	b=5V3hG3FZxvo6DcqeX4bj15Vcd9dbdhijr7p51b32JGmfISHBHbLajKdg2n+WaJrmilqM
-	 eUPCpAfEitxALR8o4zOG0MJQvp40reVsn8tuXcPm4znejAqLCitLonIGbGZtdHH9yZuin
-	 Dir3WGOGOipFdCyx/AfgUh42oxpyh3wK2iMPRHSIqMlriW+IV97I0yJ03zVQpwQorGr7d
-	 DndMEkW0ggh1hQ85DeaZvPuerP8UY78yKNfs8ThBf4kLcLXIudXRx27k0Cjp4fyNvOXuV
-	 csd4R80wp15rYO3ZySLqsRn+50DNv6+05pDB7tp7wdtVyk9la2zkiimSyapJplBFMxQ==
+	t=1796111241;
+	b=jNfRLWZoqgoJdQJrzSKBf3rm+Gg7kqdKpogzhlhD5loP9ZrGStrJcb7ttZm0kcwTc1/h
+	 gYnV2b5pEuIZs2AbW3I0BrqFVVXfawMwW7/7d09/YlDoUs7naS14SLh0uErMhzYEcE4Ku
+	 b4Wsoari5fwX2RqIdCDYHXLyPKHOq7UjxzG1mArXCqp13YNhtM07FyJmAvXGqM9uul0xL
+	 UCbG6vIKJaiFG4yXgI0aNgm9lc/3i8M1sG8KybbkV5ojGb6tjWkp5TUroNVPkBdQLjbsU
+	 3CPhZrmpAPEU51HZEs654ssWf8lKuOVeWTZtmhhf8ZhbPp9ZUTo1zNJLJHkfhqnFgRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111228;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DTVaXjhs5gdAsXVZFv9GAIPmU8OePOkJQhNa92fm3bQ=;
-	b=lBWOxe2vAeHDL4WhYqnWtnv+nlypJG1+HukDZ+toffsZDkrtyA7yXMoTiLMUdnaisd0k
-	 Lrnnx+uGr/P9JTAy89PE96GeOH2uR7sgOHJEFdBZOSPU0OtdTcPFR1j/w+RAp5h7bYOam
-	 wbw4ffe+W+DOk5mTHTz0iDpj5liYL0XO+Hm6MWhaDJwDdmNcesHYNKsmYMKqG3C9v0/a5
-	 l5SCd4Fy6Hw/tGpaLAHzgpWWzDJrY3yOcwDyR7kpNb9KtEvPSxtUN/S1ypvFgao9rNlUI
-	 3+/x68PPmcfEpViPD6KbLHszsG4WVMrCPq3jn1vSH3VJ3uN2kL9MbAk+OQx64RbS9bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111241;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
+	b=P2uyUu2wqSVlqJ/xLp9BmYYUZAbGQofs5AmB81GJY6CZjDzNHg2uLph2y59fdcTCWH/S
+	 rRkaDQDXLyeQI6JxoWCgP3y5DPLtP/1x79hc6a2cz61JOD9Rd7ehJlJISKrdPXSEu6vUf
+	 y+I+wKXayYqoLUMNF5qVnbj0/+csZT+xlt/ur7oltAQt3FxYdJLc4AOUCOW39uVcF2nv+
+	 UyZ59ghDbJt21C2Etwr75MJIDW22ebDqPggps5wEUxRop3EbfcQztN1zbjH4eKa6h78Ko
+	 u8F/NdZXx79q8dAo31Swrj3tkbs22iOz/3cBbbhtO+DYA3mvk0WXgWjrjP6d9LzIE4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGaZ1oAX;
-	arc=none smtp.remote-ip=91.218.175.93
-Received: from mta0.migadu.com (out-93.mta0.migadu.com [91.218.175.93])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="YA5q4L/t";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h27gle4X;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ILZfJkZu;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Hamhl3VP;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E63606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E63606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88038606A320;
+	Tue,  1 Dec 2026 07:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88038606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGaZ1oAX
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=U38oYndYil2ULITTdIg/oomXGjuTbOBTinLWcIevMGM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796111225; v=1; x=1796716025;
- b=XGaZ1oAXiK+Ypmg8I2y+RSZw1vEeGsyyMBRlu+4EwBlkYS4W/1NNVfBzCgVeFRZTtR/fl77f
- B0gukdXxF15C9WBFOvpZ7/VB4M1l5vHVQUWstgIjiqNrWAFQqXYtpreCZu2ncWN1OLucFcjIq9+
- sjDvv8XbNEngmDSbMmrBgoS0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 4db61732b2d6be8e;
-	Tue, 01 Dec 2026 07:47:05 +0000
-X-Mizu-Trace-ID: 4db61732b2d6be8e
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: xu.xin@linux.dev
-Cc: akpm@linux-foundation.org,
-	chengming.zhou@linux.dev,
-	david@kernel.org,
-	kmehltretter@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: [PATCH v5 1/3] mm/ksm: do not inherit ksm_zero_pages counter or PTE markers on fork
-Date: Tue,  1 Dec 2026 15:46:53 +0800
-Message-Id: <20261201074653.540214-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201074524.539495-1-xu.xin@linux.dev>
-References: <20261201074524.539495-1-xu.xin@linux.dev>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YA5q4L/t;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h27gle4X;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ILZfJkZu;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Hamhl3VP
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 80A2F22399;
+	Tue,  1 Dec 2026 07:47:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796111238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
+	b=YA5q4L/tPUodg9M1qd3ud00COxQ8XYHbSrJFReWpFFF0L15IHskXJrcVb6NH0iJaYH1qki
+	joNDFVcOU7uZ5k75LCwZuiwAhtKAzYnqSEqIFa8YmpcAHF8y8/ZV3ffiWM4pyoyRLTsXn3
+	Quop1oEzLjAVAcztEDm4o8nWvpYZf8Y=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796111238;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
+	b=h27gle4XMNWGsfSCIq3e7PmPntojyEqmwSz+WeX786kv4SpdmwfR47Rm8HubNFzXnz3Oq8
+	4xkn6y935mTmhNDA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796111237; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
+	b=ILZfJkZuFyoHQxmgSp7mlJ8eZ8td5g1EiXRYGj8RDT3UXpyaKlANbRtaSqVWelNZnFOmmb
+	cwjq98y9CK1mBdQ0DdDc+v2oonGeOPnTo3eBdivPuNDMz4Xo/uVe/T6O0AKcF1yZl9UXBN
+	CN0qdMtlz7ZCIeUBW8ubjVGaxd/Bg/8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796111237;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
+	b=Hamhl3VPdhlDDbCCAd9HhrcgsQ6LNrrBIXTUDQK/4HcVUI001o1wrbmTm5oACBoJaGoflX
+	nZaKR05LGB6RGBAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0ED11133F6;
+	Tue,  1 Dec 2026 07:47:17 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id q4GQNIR7Dmt6KAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 07:47:17 +0000
+Date: Tue, 01 Dec 2026 08:47:16 +0100
+Message-ID: <87h5gx1lyz.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Cc: tiwai@suse.de,
+	perex@perex.cz,
+	johannes@sipsolutions.net,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ALSA: aoa: Return ENODEV when no sound card is available
+In-Reply-To: <20261130123445.3060-1-sreekuttan2156239@gmail.com>
+References: <20261130123445.3060-1-sreekuttan2156239@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,142 +112,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-16.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	REPLY(-4.00)[];
+	BAYES_HAM(-3.00)[99.99%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -16.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+On Mon, 30 Nov 2026 13:34:45 +0100,
+Sreeraj S Kurup wrote:
+> 
+> aoa_snd_device_new() returns -ENOMEM when aoa_get_card()
+> returns NULL.
+> 
+> This is misleading because the failure indicates that no ALSA
+> card is available, not that memory allocation failed.
+> 
+> Return -ENODEV instead to report the missing device correctly.
+> 
+> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-As documented in Documentation/admin-guide/mm/ksm.rst, ksm_zero_pages
-accounts only for zero pages actually placed by KSM.  However, the
-current implementation wrongly accounts for forked zero-page PTEs as
-KSM's contribution, inflating both the child's per-mm counter and the
-global ksm_zero_pages counter.
+Applied to for-next branch.  Thanks.
 
-Originally, commit e2942062e01d ("ksm: count all zero pages placed by
-KSM") marked KSM-placed zero-page PTEs with the dirty bit for unmap
-accounting, but forgot to clear this marker during fork().  Later, to
-prevent ksm_might_unmap_zero_page() from underflowing the counters on
-child exit[1], commit 4d6fc29f3634 ("mm/ksm: fix incorrect KSM counter
-handling in mm_struct during fork") kept the child's inherited per-mm
-counter and added it to the global counter.
 
-Instead of inflating the counters, fix the root cause by resetting the
-child's mm->ksm_zero_pages to 0 in ksm_fork() and clearing the KSM
-zero-page marker via ksm_fork_pte() when copying present PTEs in
-copy_present_ptes().  With the marker cleared,
-ksm_might_unmap_zero_page() will not decrement the counters on child
-exit, MADV_UNMERGEABLE in the child will not unnecessarily unshare
-inherited zero pages, and the global counter remains untouched.
-
-[1] https://lore.kernel.org/all/53a7bf3d-843d-4e19-b0a3-cc6852fe72c1@redhat.com/
-
-Fixes: 4d6fc29f3634 ("mm/ksm: fix incorrect KSM counter handling in mm_struct during fork")
-Cc: stable@vger.kernel.org
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
----
-Changes in v5:
-- Rename ksm_fork_pte() to ksm_fork_zero_pte() (David)
-
- Documentation/admin-guide/mm/ksm.rst |  7 ++++++-
- include/linux/ksm.h                  | 24 +++++++++++++++++++++---
- mm/memory.c                          |  5 ++++-
- 3 files changed, 31 insertions(+), 5 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
-index c329ca747b8c..8968ae3f55c0 100644
---- a/Documentation/admin-guide/mm/ksm.rst
-+++ b/Documentation/admin-guide/mm/ksm.rst
-@@ -214,7 +214,12 @@ stable_node_dups
-         number of duplicated KSM pages
- ksm_zero_pages
-         how many zero pages that are still mapped into processes were mapped by
--        KSM when deduplicating.
-+        KSM when deduplicating. Note: on fork(), the child process does not
-+        inherit the ``ksm_zero_pages`` counter, and any inherited KSM-placed
-+        zero-page mappings are converted into ordinary shared zero-page
-+        mappings. Consequently, these mappings are neither accounted for in
-+        the child's counter nor unshared when ``MADV_UNMERGEABLE`` is called
-+        in the child.
- 
- When ``use_zero_pages`` is/was enabled, the sum of ``pages_sharing`` +
- ``ksm_zero_pages`` represents the actual number of pages saved by KSM.
-diff --git a/include/linux/ksm.h b/include/linux/ksm.h
-index 96a4f8e31d13..171e7bda1146 100644
---- a/include/linux/ksm.h
-+++ b/include/linux/ksm.h
-@@ -31,6 +31,16 @@ void __ksm_exit(struct mm_struct *mm);
-  */
- #define is_ksm_zero_pte(pte)	(is_zero_pfn(pte_pfn(pte)) && pte_dirty(pte))
- 
-+/*
-+ * Strip KSM information from the PTE for the child to simplify
-+ * ksm_zero_pages accounting, and to indicate each deduplicated zeropage
-+ * only once towards the user.
-+ */
-+static inline pte_t ksm_fork_zero_pte(pte_t pte)
-+{
-+	return pte_mkclean(pte);
-+}
-+
- extern atomic_long_t ksm_zero_pages;
- 
- static inline void ksm_map_zero_page(struct mm_struct *mm)
-@@ -56,11 +66,9 @@ static inline void ksm_fork(struct mm_struct *mm, struct mm_struct *oldmm)
- {
- 	/* Adding mm to ksm is best effort on fork. */
- 	if (mm_flags_test(MMF_VM_MERGEABLE, oldmm)) {
--		long nr_ksm_zero_pages = atomic_long_read(&mm->ksm_zero_pages);
--
- 		mm->ksm_merging_pages = 0;
- 		mm->ksm_rmap_items = 0;
--		atomic_long_add(nr_ksm_zero_pages, &ksm_zero_pages);
-+		atomic_long_set(&mm->ksm_zero_pages, 0);
- 		__ksm_enter(mm);
- 	}
- }
-@@ -94,6 +102,11 @@ bool ksm_process_mergeable(struct mm_struct *mm);
- 
- #else  /* !CONFIG_KSM */
- 
-+static inline bool is_ksm_zero_pte(pte_t pte)
-+{
-+	return false;
-+}
-+
- static inline vma_flags_t ksm_vma_flags(struct mm_struct *mm,
- 		const struct file *file, vma_flags_t vma_flags)
- {
-@@ -113,6 +126,11 @@ static inline void ksm_exit(struct mm_struct *mm)
- {
- }
- 
-+static inline pte_t ksm_fork_zero_pte(pte_t pte)
-+{
-+	return pte;
-+}
-+
- static inline void ksm_might_unmap_zero_page(struct mm_struct *mm, pte_t pte)
- {
- }
-diff --git a/mm/memory.c b/mm/memory.c
-index 3cc4f463615e..d82a21cf06e1 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1184,8 +1184,11 @@ copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
- 	int err, nr;
- 
- 	page = vm_normal_page(src_vma, addr, pte);
--	if (unlikely(!page))
-+	if (unlikely(!page)) {
-+		if (unlikely(is_ksm_zero_pte(pte)))
-+			pte = ksm_fork_zero_pte(pte);
- 		goto copy_pte;
-+	}
- 
- 	folio = page_folio(page);
- 
--- 
-2.34.1
-
+Takashi
