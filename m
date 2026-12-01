@@ -1,88 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142542;
-	b=EUgnOMn7+NUIrVqVNGjWGYs1Ms1XTSq1Y3Z/UpxZkmDoWL647WOUJ1dIE9nr+tWWb3Jl
-	 bCu2C85wJDF0+RUpk2LnmcXURfZHu7dW7VRY1A47vAFtkKfsWAg6V2q0yym7t9KImUQl3
-	 WjT6j8AD42V5wnGvHKlAC5HjUlRIQhkqK+HsyeSFNJhlvfMyH8DQR2pExezg5JMc6ga48
-	 xj1B1QWdg1mlMz2wp4VY2cZxxWlSewBxbXqXccZ9qFnOaQ1kUcK7pO6I0+Lq1MqUPGJzy
-	 1gdSIFxCV7tzZTosI1oPmmFHGTRhFAhMvlbeQUKPFaDyYlTcwktI4cCj5fE4MvC+fiw==
+	t=1796142546;
+	b=GY16n4mvceopUtdkMZHmDx8vYytt99gvPyuJ0ZPWT2daS+cmWOGeYkLX+jhwIQHvzl79
+	 h0aC37J1ArpqtDQ2KMkhLMYk47ZDch2QXfAuPTLryaH4PazN0M/vZvSm/glJoxw/G3+Pc
+	 lh/6DMlZe6bml9z9OpuuuSeP7WiZwc1ga9qTKGXjozUN77ttQcgkj+VhKFZ3cyCgKAX/V
+	 tnf9dU8LQicBLPeXJgVWX7kIZ8Pz0L1GuREFMok7rW/ty5kglAmoF/VwUlVRywheJ1UFU
+	 L8HYnaxPLwt1mUptOnI+ZybAOnzpBtkWD9ChThl+YFW8KoNbC8i4lyYcSrrikO4d4Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9Js5o51dG5LtKrq2hStADtn2jeIXUbSmrwTpbVtP/Rc=;
-	b=kwBcOE0goOGDJiFQ/ITcXg5Exg2HldM0ymuGA6/MhtDN3JI0UlC48ESbdxAXsVyaCbV/
-	 GImB1M86fVHMnc6za8QRfnnUWgqvFLVoURVshZqPnnyuEIWNbxHxu7BQKGTKH5b6EO8yr
-	 yA4VfW58d7o4ELdK05i3o2Tzb3V+jyD3fLFuCl+PSuGpZITxAyAjFtvhdrpy4eObz/aO+
-	 aIzFdxbkw0FY/mhPzu2RK574Pkc3LKvX3PqU9Ki9eSEXZTwXla7pXiLXVLq1wd0rrTket
-	 maQmTfFMHxioEV8Jk80SEh/TLtM6UZqa2s1QLZ7zi0EBt73o/kQSve3HOiYddZXMqlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142546;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=WFWn1cdqdc8CnYmap0M9lMJ8pX+nn4Kz90vmTsjYxAY=;
+	b=AAucmbH+c++WViWxEusOj1MBuKwVOQ/wV0mwOGcsi6VnGQSdVGKq5Pvp6QmYnz/0blzT
+	 GMKnuJ0noN9lIeOvXlWb/u2hUcKNLpodCsVsryaj62+lO8EiD372NY0BI5UV8lHpYwAJX
+	 RH3d44TRlz2oNTk/mBy5kWf7LOnDzafnVjD5J+iZhZHl1FF1V6FmcPx3+nFsLxrre8wYJ
+	 FuV2OM17m2y40N+4qOwFXPUgS1Rtd8521AGREDC9kcGtaAzIWuUOCE1dVO/AaZ/BBOhRh
+	 bYWj/vXf25TIpI7GtNSBeDnI+rFHyUvG+tCPbKBa/bzLCa3350BdbzCgRpLQ061mkKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ursulin.net;
-	spf=pass smtp.mailfrom=ursulin.net;
-	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=N92dHW8p;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="kx6m/PvK";
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E7B606A337
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:29:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E7B606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E00606A32A;
+	Tue,  1 Dec 2026 16:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E00606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=N92dHW8p
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492f0a1b685so8667500f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:29:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ursulin.net; s=google; t=1796142540; x=1796747340; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Js5o51dG5LtKrq2hStADtn2jeIXUbSmrwTpbVtP/Rc=;
-        b=N92dHW8pZ5je5+W/e/cOdLJSX4OvciJQldtWOBrrdViuq8KloNxHQ2D8AdNZi1W2ci
-         z/RhzC9r4tfKL2yWbbIEFeEBU1hmyUKR9bKPa6nwmuE+K/TFQdL+P+fnZ3CbpyZV+UIq
-         1+0G1UCV24Pf1LDhVf1Ov8o90nMMJzGdwrufoUOGWUOpECrK75tVVzz9c5hOcvrIoio4
-         f6iZeI4xSs0866BHNJ9OhinCGpMNjaW8z4p5ImPA08ki3RqfXz4rPDf0LB37lHHI8uyo
-         ADyj5cvP/YrN8YBYgQsm7xaZC6vtsFUgr9rLtKp4SgsLzLTrjTiNUK+/VXm223mFA0IG
-         lxGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142540; x=1796747340;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9Js5o51dG5LtKrq2hStADtn2jeIXUbSmrwTpbVtP/Rc=;
-        b=jhfurNUWBkgn44Cr5RnbF0yDVKtWqhr0UGsf1n49577yubmh2N4SDKB2UIBkCDRv4q
-         MlGItAJstbWqI4Ng5+JeU51FFTrtJ0ftHNUbAq9n0jyKJBLJyIauEAmszMIKWl8XCIDv
-         89uaOVgmE435in6LZ7gYAhRi6oRIImGrf3nSZyH2GJvpKyL/wz/SHF7BKFG7rIfGHCwO
-         bG5L80UIzp3IAHx8HzVCJWiDlwNVMFVim3iCoJ11Ls72zGAjrINxsgudp1Pm2JJyInmX
-         1jBn3kAW8P7SWRgZk0fihthdfwuv3SsjJtZ27yVzm+Lb3YRvl97jHpC0RigsmyiBRnBX
-         yKLg==
-X-Forwarded-Encrypted: i=1; AL+hErFyQy2LSwPu5QFHloc2BPAfZq4POyExe9s5JUYQnSt7A1lvGl9s6FlUMyMlmePgrsu4i8TP0y1PG+VD7WA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iu5bWHfwINJ562UPfaGOWoRxVF1dDOgytQoXguXHg4vRpl6Xy
-	nUjbw464bzSBVoWDkdKIs3wNuX32t/hZ++FGqFF2QfV1ARqOghk9t4GDMSt1FO/Y2tY=
-X-Gm-Gg: AZFdTZcs5nHkNp3Z+mnYRkRlaqVFXIia0S54xlrbggOGREbyqHIMRjF28psUqJTPl2r
-	1bOtAAiXa1z86t+4Lds29NixsHvtfTRNXuSzOB5BuwIGMQqAYVfJylDG3fvtavwyu+Oib3SGYha
-	hTVFGGJcaMBu1YyNHFEtsxxkW6UMTjMZzx/Zpu6u/3aMSSx77Kl5rpZf7W++S9zeuOcqmgMH0p9
-	feQWm25hlwAtPhQzKiBSk+6zSgMABlg7Y8hdcTTBMO7pq4jpPZKNFdP/fGrdqPT96D0yreQvIHM
-	0g93c90xOXA3CgmvEcvnW2fxQgkX3P0WO+01lZiLOsmm0WuFszjW8XBZspZIqNBd2eCHuEXZUZg
-	b6bVwup5QJ4CIbCUiFO1iDDz0dMsgapXX9GOg1rG6+1vfvXO+ieA4yBkRi4JVyv3WCnEA3d7YNc
-	Mra/jP86JnxVS042KxmvizhNdnF/jBoNMk1bAO1vbWA3a8/C+eA+cn3dBSwwbDq+r9RAzcDRXJU
-	z5MQmbMhOyrnlC/x/zEkwEYoNFgpIn9/VoTI3ELDo457dzxg3GvfbOIg9wt3O7cLlKU2Uy+zg8X
-	YAMGBRIZuyiOw6P2XCBDwSJ7ObN+Vei7Lz6sc6rEU4tH
-X-Received: by 2002:a05:6000:4a15:b0:4ab:97ca:c110 with SMTP id ffacd0b85a97d-4abb2ecfb9dmr72251941f8f.27.1796142539733;
-        Tue, 01 Dec 2026 08:28:59 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm71646083f8f.10.2026.12.01.08.28.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 08:28:59 -0800 (PST)
-Message-ID: <39c6db02-b9c0-4542-bb71-da0ca3efc166@ursulin.net>
-Date: Tue, 1 Dec 2026 16:28:58 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kx6m/PvK
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jf5tk1wzCzMlLH;
+	Tue, 01 Dec 2026 17:29:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796142542;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WFWn1cdqdc8CnYmap0M9lMJ8pX+nn4Kz90vmTsjYxAY=;
+	b=kx6m/PvK8WVSK7fqw25B7+hMwnW0chdvm3cJcf2ZQnH0JkU3oHCoSUtauMDG4Ahi32EhbX
+	copOQTMGpXc3/vLqjUQ6iagvtfONdRmrOKHlSdats2PZVlAfKTcRvB0NxMahlcht07jtRr
+	YqrPIHyqqGOxvNQIgOcsN30x0UfuoOy1UacxDg1ZHtoph47h2G9oSMyxD7CttDgZU5NakA
+	kPt/bRgumNB4y6yX8eJGRWGvx34NWSAESu4BhUntZsN3Jv+g5V/jqAvGLFat1+4zVzWpVc
+	klLif3p7dVN2tXsCDv41LcJh5MG+zmUpox0qE24PZE3uxTpCMfq9t4zdGww5HA==
+From: Oancea Catalin <john3@mailbox.org>
+To: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: Re: [PATCH] perf/x86/amd/core: Handle overflows of counters stopped by a throttle
+Date: Tue,  1 Dec 2026 18:28:58 +0200
+Message-ID: <20261201162858.43478-1-john3@mailbox.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <dc8cf79a-18c5-42c4-9075-895253e47032@amd.com>
+References: <20261124211146.61378-1-john3@mailbox.org> <dc8cf79a-18c5-42c4-9075-895253e47032@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,144 +87,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
-To: Boris Brezillon <boris.brezillon@collabora.com>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
-References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
- <e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
- <20261201171438.504a0ccd@fedora1.home> <20261201172039.00326c32@fedora1.home>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <20261201172039.00326c32@fedora1.home>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 4adced60238a0971883
+X-MBO-RS-META: oet7h1y97kw1yt67iuitsdfno78m9qqd
 
+Hi Ravi,
 
-On 01/12/2026 16:20, Boris Brezillon wrote:
-> On Tue, 1 Dec 2026 17:14:38 +0100
-> Boris Brezillon <boris.brezillon@collabora.com> wrote:
-> 
->> On Tue, 1 Dec 2026 14:11:23 +0000
->> Tvrtko Ursulin <tursulin@ursulin.net> wrote:
->>
->>> On 01/12/2026 13:58, Boris Brezillon wrote:
->>>> If a job is passed a dependency that's coming from the same queue the
->>>> job is targeting, we can get rid of the dependency because of the
->>>> implicit serialization provided by the queue. This will allow us to take
->>>> benefit of the pipelining provided by the ring buffer (no extra
->>>> MCU <-> CPU round-trip to have the job pushed to the ring buffer).
->>>>
->>>> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
->>>> Cc: Xianzhong Li <xianzhong.li@nxp.com>
->>>> ---
->>>> Some recent effort to improve job pipelining [1] showed that the
->>>> MCU <-> CPU round-trip that lets us signal job fences adds a
->>>> non-negligible overhead, and this problem seems to be easier and
->>>> more systematically fixed if it's addressed at the KMD side, so
->>>> here's a patch doing exactly that.
->>>>
->>>> [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
->>>> ---
->>>>    drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
->>>>    1 file changed, 41 insertions(+)
->>>>
->>>> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
->>>> index dc8d0191aef4..cfffb9e2dec8 100644
->>>> --- a/drivers/gpu/drm/panthor/panthor_drv.c
->>>> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
->>>> @@ -7,6 +7,8 @@
->>>>    #include <asm/arch_timer.h>
->>>>    #endif
->>>>    
->>>> +#include <linux/dma-fence-array.h>
->>>> +#include <linux/dma-fence-chain.h>
->>>>    #include <linux/list.h>
->>>>    #include <linux/module.h>
->>>>    #include <linux/of_platform.h>
->>>> @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
->>>>    	}
->>>>    }
->>>>    
->>>> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
->>>> +{
->>>> +	if (!fence)
->>>> +		return true;
->>>> +
->>>> +	/* This fence comes from our queue, and the serialization happening at
->>>> +	 * the queue level makes it so we can skip the CPU wait.
->>>> +	 */
->>>> +	if (fence->context == job->entity->fence_context ||
->>>> +	    fence->context == job->entity->fence_context + 1)
->>>> +		return true;
->>>> +
->>>> +	if (dma_fence_is_chain(fence)) {
->>>> +		dma_fence_chain_for_each(fence, fence) {
->>>> +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
->>>> +				return false;
->>>> +		}
->>>> +
->>>> +		return true;
->>>> +	} else if (dma_fence_is_array(fence)) {
->>>> +		struct dma_fence *sub_fence;
->>>> +		u32 index;
->>>> +
->>>> +		dma_fence_array_for_each(sub_fence, index, fence) {
->>>> +			if (!can_skip_dep(job, sub_fence))
->>>> +				return false;
->>>> +		}
->>>> +
->>>> +		return true;
->>>> +	}
->>>> +
->>>> +	return false;
->>>> +}
->>>> +
->>>>    /**
->>>>     * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
->>>>     * job dependencies.
->>>> @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
->>>>    				return ret;
->>>>    		}
->>>>    
->>>> +		if (can_skip_dep(job, fence)) {
->>>> +			dma_fence_put(fence);
->>>> +			continue;
->>>> +		}
->>>> +
->>>>    		ret = drm_sched_job_add_dependency(job, fence);
->>>>    		if (ret)
->>>>    			return ret;
->>>
->>> Alternatively you could do:
->>>
->>>     dma_fence_unwrap_for_each(..)
->>> 	drm_sched_job_add_dependency(..)
->>>
->>> And no can_skip_dep would be required.
->>
->> Yeah, I guess unwrapping things before adding deps works too and avoids
->> open-coding the is-this-the-same-queue logic. Thanks for the suggestion.
-> 
-> It's a bit of shame those are not eliminated before being inserted in
-> the Xarray, but that's good enough for me.
+thanks for the review.
 
-I cannot guarantee I am not forgetting some gotcha, but from the top of 
-my head I can't remember a reason why we couldn't do that. On balance 
-it's probably cheaper to do it straight away. Send a patch? :)
+On Tue, 1 Dec 2026 16:26:09 +0530, Ravi Bangoria wrote:
+>> The overflow of the sibling is not handled. Its period is not set up
+>> again and its status bit stays set, because only the handled bits are
+>> acknowledged.
+>
+> I assume Intel's PMI handler as well as generic x86_pmu_handle_irq()
+> are also affected?
 
-Regards,
+Yes, both. I have tested them now.
 
-Tvrtko
+For the generic handler I booted the same KVM guest with
+clearcpuid=perfmon_v2, so that amd_pmu_handle_irq() is used, on
+v7.4-rc5-25-g19cc08c1a6a6. It has no status register to compare with,
+so nothing warns, but the overflow of the sibling is skipped in the
+same way. In an MSR trace of 8 seconds there are 493 NMIs which reload
+counter 0, disable both event selects and do not touch counter 1, and
+the next read of counter 1, with the counter still disabled, shows that
+it had overflowed. With a debug print in the handler I counted 3574 and
+1977 such counters in two runs of 8 seconds.
 
+About half of them are picked up by a later NMI after the group is
+unthrottled, since that handler goes by the counter values and the
+counter still reads as overflowed. That sample is late and covers more
+than one period. The other half are still pending when the task is
+scheduled out.
+
+The Intel handler I tested on an i7-14700T (bare metal, P-cores), same
+commit plus a debug print in handle_pmi_common(). It skips the stopped
+sibling too, and there it is worse: the status has already been acked,
+so no later PMI finds the counter again. The unthrottle restarts it
+with its old value and it does not sample until the event is scheduled
+out and in again.
+
+On bare metal the two periods of my reproducer (20000 and 20011) hardly
+ever overflow in the same PMI: 0 skips in about 11000 throttles. With
+both periods at 20000 it was 6575 skips in 8 seconds. But a few are
+enough. A single task with a 20000/20011 group, pinned to one P-core,
+run as uid 65534, got 16 skips in 3 seconds, and after each of them the
+sibling delivered no samples for 13 to 605 ms. In three such runs the
+sibling delivered 23%, 42% and 55% of the samples of the leader. Opened
+as two independent events, both deliver the same number. The counts
+stay right in all cases, it is the samples which are missing.
+
+This patch only changes amd_pmu_v2_handle_irq(), where the warning is.
+I can send patches for x86_pmu_handle_irq() and handle_pmi_common()
+with the same approach, if that is how you want it fixed.
+
+>> +		/* Stopped by a group throttle in an earlier iteration */
+>
+> Nit: Can this comment be more explicit:
+>
+> 		/*
+> 		 * Group was throttled in an earlier iteration; re-arm the
+> 		 * counter without delivering the sample.
+> 		 */
+
+Sure, I will use that in v2.
+
+Thanks,
+Catalin
