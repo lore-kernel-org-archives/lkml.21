@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158808;
-	b=cTy+WRtyQ0xceVLPzZPvKz9pZWAC6pDqMIUkB2BW1723ldXqzLHMVewMNHxannh+5+gt
-	 1SJKnOuK3o6/2YbuRD1mE8STFufRiPHfrOWoT8WFAxJ41h8PsdsfA3KoT2u1jBC9A7PxQ
-	 K4C2JbFbNncBlXy8uYxZnOcVP2dSruPs87frZ50/xuq8VwLqtB3ZdU5Z0wAX2NvU/fUOY
-	 5wKBrujR2IjG913qZmk0ZzB2+Wqr5IWzxCDRMtxClKJ+MR7OfwQ2YkvNxYCDta/C81ouC
-	 79+10TEZ37J7hKoN5IcI20wpyhfg+1U09m2VZQn5gFNLSmUkIeyUNac0LVXH3MMp2Fw==
+	t=1796158825;
+	b=WO4RlOu8qDEjjPetZqvNJTWG7Zt92gnj1FW9b3E7mulAh47jgm7ou6ZMkWtp7S2YjoMH
+	 6T1MD0dOmhfUFI7K46fTHDVjV3tc1gYV2550XTdbRX3Qg6RsW5inSE8u6oajRcxi/uoLT
+	 To+adIDiQGrBOA8ucu58kIkhRrhcNUjB5ajzbVkPaDWYrj74tDMlcTkAp2WivDQsSARAg
+	 JmDhWo7z0yEJuMgIQRiHgHvU9fAO2DnIGqqxNoO24GxccPxDfdDRvJitZK8Rj3ZH6mO6I
+	 C04fGQN7+Le+o+AzOyYtRdAuSqmq+dt5oUWZewz+JnAuooHq54dubXv24NZZCR9jd1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158808;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=7gHbYKxTUErQVUMSEuCBhx1ffQHUWoMLd6JbEwdDaUk=;
-	b=BiYdFq2pkhM4Lx4/ZPiG23vfaV61LFXaUrfJmLT69yQtugchuC/509ChcxUWdhDn1e+X
-	 YTZwFfRDKa1eNDJvlGtHmBiEPKexHj83hQabdAE6FhLxVwP0eoDQOqYwbw9mnjTsu7J+L
-	 a0OlMYS1JoMqdbMk2Fzuk5GHUsuKFaVUIp7rOxMBtzTgMNbAhpAc8W9eWvukiTplBKDWO
-	 OhdF2E5CNZalNNr80EYE0IExODDsoANibFyFdIzIKIBqPQsJFr7MiRqbak1WJX2PpLmlx
-	 7cOk8Uf3Wo75aS42K0782NGnTCB1iR4TZzgfmvPi8hdyo7JOgBR8s++suSbjnOf63Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158825;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=UFPVG+ZmlXNuw2sRj7ir+s2m11kyL9WPEBgtiu3Iy4o=;
+	b=QaYCrU1fdAoe5OOzZVQ3WMDMwLYr5lE76aqoTYRM8jw+W1h3e2/SdXTvLl/ML4K/vbqc
+	 JDh/SRSWvzqCLuq4uIawH80rNCGzriao/u4Po96Bolc79fF8RD+eRYH1y1LU9TJRiGU8M
+	 bdFxTCQzC4oUao+SrJYnLAeZC13Ia/xwgQbB5c4pwSHmvH9i+Fv4ThHc4YF+izuTfEOg8
+	 QdgYrSQEIjstJp5MvOnnubD8lgGDeghdfDE/dedPGJaLE4zTBRLvvvbFIs0aTAgxACJn2
+	 LMCbLgOvlrDHDUkMdDi1uaRQmB1Nr9wtXw/HMotjW3MydwqQxiXl49AApL7VWK8uL9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA0OuI+h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9toWUC9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C400606A31A;
-	Tue,  1 Dec 2026 21:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC8C606A322;
+	Tue,  1 Dec 2026 21:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA0OuI+h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4E0C1F000C1;
-	Tue,  1 Dec 2026 21:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9toWUC9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D13031F00893;
+	Tue,  1 Dec 2026 21:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158807;
-	bh=7gHbYKxTUErQVUMSEuCBhx1ffQHUWoMLd6JbEwdDaUk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SA0OuI+h5ZZlj7cmW5qxUBIzX8JV6afzZ/5P9OtZg4eAdfLAnwL1/Gi/LeNFnRjxw
-	 jc/Bdlj4CLI+TA9/dTvHtBFqcPog77GWz4gEDYRFWyeU4NSxQjuGTnm5rt5FP1VfVS
-	 jJsl3/iOzuhzOsP7V0HFMSK5EUoked/P+V3Y7AflNFnEh/eQVhDkGXMzbqd+zQFqK2
-	 tke0Zjma45pozqFrhQsGtprgn5aVnLdtbaSaDXMGjGJAqYY2h7pBpHmh11eaVC9NTI
-	 AsWEEXt7tDfz1crsKWzZmNY40b163LoxSo3dmSIBkZZCPBjse0igzSIdhpRqyPPHWv
-	 lLNqWB2spZXEg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8ED380821E;
-	Tue,  1 Dec 2026 21:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796158825;
+	bh=UFPVG+ZmlXNuw2sRj7ir+s2m11kyL9WPEBgtiu3Iy4o=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=a9toWUC9ahMxbzNYMJlgbjU0G2l3/W//oJOPiQW0WtyAUjdE0XlxvdrwOVgk+SWuy
+	 94DypgbgXOGXlz+gpX7tipDyLaNZMbf8SxpV9rcc8XHUuVLlR/IGEBQRFM7ZpAcBYH
+	 YigPpBZQ2Aso+s3hSbDM756NwuDJSeA4AGXlTeKZEfxLsWvdJncD5hQ2iFX4M5s12Q
+	 cU/gLqFLf20uGsXglzrw0VDiRG91HEiq1abImXHrG4aH4usZI/mn2ccFc+5nYaBJsz
+	 vcbIq//YiEoWSU6hfBhgjMxvJWNo2yq6jedLUWD2m8XRZyR4zfFzaSLpfujG+Khk01
+	 yNrwjCO6uy+bA==
+From: Thomas Gleixner <tglx@kernel.org>
+To: filipp.dunsky@gmail.com, Radu Rendec <radu@rendec.net>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v6 2/2] irqchip: Add Cortina Systems CS75xx peripheral
+ interrupt controller
+In-Reply-To: <20261201-cs75xx-intc-v6-2-bcd0a80afd62@gmail.com>
+References: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
+ <20261201-cs75xx-intc-v6-2-bcd0a80afd62@gmail.com>
+Date: Tue, 01 Dec 2026 22:00:22 +0100
+Message-ID: <87zeuoogwp.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,54 +61,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v3 0/4] bpf: Support struct_ops in light
- skeletons
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179615880624.1005000.10226707826500192905.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 21:00:06 +0000
-References: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
-In-Reply-To: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
-To: Siddharth Nayyar <sidnayyar@google.com>
-Cc: ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, qmo@kernel.org,
- shuah@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, a.s.protopopov@gmail.com,
- gprocida@google.com, nkapron@google.com, tweek@google.com, mripard@kernel.org
+Content-Type: text/plain
 
-Hello:
+On Tue, Dec 01 2026 at 19:32, Fil Dunsky via wrote:
+> +
+> +static int __init cs75xx_intc_domain_init(struct irq_domain *domain)
+> +{
+> +	const struct cs75xx_intc_setup *setup = domain->host_data;
+> +	struct irq_chip_generic *gc;
+> +
+> +	gc = irq_get_domain_generic_chip(domain, 0);
+> +	gc->reg_base = setup->base;
+> +	gc->chip_types[0].regs.mask = CS75XX_INTC_ENABLE;
+> +	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
+> +	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
+> +
+> +	/* The setup data lives on the stack and is only needed before publication. */
+> +	domain->host_data = NULL;
+> +	irq_set_chained_handler_and_data(setup->parent_irq, cs75xx_intc_handler, domain);
+> +	return 0;
+> +}
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+irq_domain_chip_generic_info has its own init() callback for a
+reason. The point is that the chip has to be ready and complete after
+irq_domain_alloc_generic_chips() returns.
 
-On Tue, 01 Dec 2026 17:33:36 +0000 you wrote:
-> BPF light skeletons (bpftool gen skeleton -L) compile BPF object loading
-> into a self-contained BPF_PROG_TYPE_SYSCALL loader program (gen_loader)
-> embedded in a C header, removing any runtime dependency on libbpf or
-> userspace BTF parsing. Currently, light skeletons do not support
-> BPF_MAP_TYPE_STRUCT_OPS maps or BPF_PROG_TYPE_STRUCT_OPS programs
-> because preparing a struct_ops map normally relies on libbpf parsing the
-> target vmlinux or kernel module BTF in userspace to resolve type IDs,
-> struct sizes, member byte offsets, and member indices.
-> 
-> [...]
+Your admittedly clever abuse of the domain_info::init() callback relies
+on the behavior of the current core code.
 
-Here is the summary with links:
-  - [bpf-next,v3,1/4] bpf: Support struct_ops with object BTF
-    https://git.kernel.org/bpf/bpf-next/c/466ae6570ce8
-  - [bpf-next,v3,2/4] libbpf: Support struct_ops in light skeleton loader
-    https://git.kernel.org/bpf/bpf-next/c/9fb39c4ba9cc
-  - [bpf-next,v3,3/4] bpftool: Generate attach and detach for struct_ops in light skeletons
-    https://git.kernel.org/bpf/bpf-next/c/788d674512f4
-  - [bpf-next,v3,4/4] selftests/bpf: Add light skeleton struct_ops tests
-    https://git.kernel.org/bpf/bpf-next/c/beefc3ad9093
+That's not really clever as it is prone to hard to diagnose failures
+down the road if the core code changes.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+I pointed you to an example which got it right, no?
 
+> +static int __init cs75xx_intc_init(struct device_node *np, struct device_node *parent)
+> +{
+> +	struct cs75xx_intc_setup setup;
+
+Handing host data in with a pointer to stack memory and then clearing it
+in the domain somewhere else is the other "clever" thing which makes me
+cringe.
+
+I can see the "charm" of your approach, but then it want's to be done
+right. Something like the uncompiled below should work. You get the
+idea. Feel free to turn it into a proper patch.
+
+Thanks,
+
+        tglx
+---
+--- a/include/linux/irqdomain.h
++++ b/include/linux/irqdomain.h
+@@ -149,6 +149,12 @@ struct irq_domain_chip_generic;
+  * @gc:		Pointer to a list of generic chips. There is a helper function for
+  *		setting up one or more generic chips for interrupt controllers
+  *		drivers using the generic chip library which uses this pointer.
++ * @init_data:	Controller private data pointer for the init callbacks of the domain
++ *		and the generic chips. Can safely point to stack memory. It is NULL'ed
++ *		after the callbacks have completed and before the domain is published.
++ *		The init() callbacks are not allowed to store the pointer. It's only
++ *		there to provide data for domain and chip initialization to avoid carrying
++ *		unused allocated memory around in @host_data forever.
+  * @dev:	Pointer to the device which instantiated the irqdomain
+  *		With per device irq domains this is not necessarily the same
+  *		as @pm_dev.
+@@ -188,6 +194,7 @@ struct irq_domain {
+ 	const struct msi_parent_ops	*msi_parent_ops;
+ #endif
+ 	void				(*exit)(struct irq_domain *d);
++	void				*init_data;
+ 
+ 	/* reverse map data. The linear map gets appended to the irq_domain */
+ 	irq_hw_number_t			hwirq_max;
+@@ -325,6 +332,8 @@ struct irq_domain_chip_generic_info;
+  *			domains are added using same fwnode
+  * @ops:		Domain operation callbacks
+  * @host_data:		Controller private data pointer
++ * @init_data:		Controller private data pointer for the init callbacks
++ *			of the domain and generic chips. Can safely point to stack memory.
+  * @dev:		Device which creates the domain
+  * @dgc_info:		Geneneric chip information structure pointer used to
+  *			create generic chips for the domain if not NULL.
+@@ -345,6 +354,7 @@ struct irq_domain_info {
+ 	const char				*name_suffix;
+ 	const struct irq_domain_ops		*ops;
+ 	void					*host_data;
++	void					*init_data;
+ 	struct device				*dev;
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	/**
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -332,6 +332,7 @@ static struct irq_domain *__irq_domain_i
+ 	domain->flags |= info->domain_flags;
+ 	domain->exit = info->exit;
+ 	domain->dev = info->dev;
++	domain->init_data = info->init_data;
+ 
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	if (info->parent) {
+@@ -352,6 +353,8 @@ static struct irq_domain *__irq_domain_i
+ 		if (err)
+ 			goto err_domain_gc_remove;
+ 	}
++	/* info::init_data can point to stack memory. Don't leak the pointer */
++	domain->init_data = NULL;
+ 
+ 	__irq_domain_publish(domain);
+ 
 
