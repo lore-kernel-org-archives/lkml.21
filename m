@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152359;
-	b=HWr06adImiikuDHYoGMDFsilH1Wrp70MhG68bdufN0maxKs3IDmUfFk+u+7pYZ+FQ3+G
-	 FF29R4Si+qsmSogF8XKTGjJti7a2FwvMTVvj5yQSNIxxx2Em0AFFSUVJrdxR9hzkylAxP
-	 7SkImJT1oG3B2hvsagp3SMtxnv8QjNbwmK2VlxUnPGIqQHGeM630XW9q8clT5eGjRc42m
-	 BPl7+o8drYfiYJknnIE0HcOuova4BDP0yBns98N13M+K88yPNqYmDQTvMXuzfi1S4GtFI
-	 +INek7yWFpjmVn3PaQVWaaTfLP5mrXy/ecU4i/T7baIz1NiP5cA0kBXwuCUNmgi78Yw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152359;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eMaL1L3z3wxOs1ZnuXchM7Fudbg/VHrpMpdsdk0TcXc=;
-	b=chaz/bU6fotgKHOI3ncaKxqTFvWcL+wtqf1tX1AKfliPDRyb01TGeB6x4Fxuie6On0fk
-	 Xj2zNuWQ7Pn1pg1B3Ba3zZIck4LDAMH5I/ruV6j8DN52Dg6Nm/M4oQjhvFz+5byn3kF5X
-	 SHr60YbQFEyU6fgUO+CyRywlL9iQt8M/yT6K5MEiIm9A6GVDAolvgKbQ6sORIMqFK+C9U
-	 HcERSWmOm80cAMlGNzAtXD1sLhives8YGhZkTKdTPcYLH8GsMMLCliKJn++GEETsmb/wM
-	 40qgQVTJcOa6H2GHSYNtd682lbBEqYaVMZGgXoum3U/NmY4ACJLo38N+fQ3EgIok6Pg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INpVaAs1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA955606A320;
-	Tue,  1 Dec 2026 19:12:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INpVaAs1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152358;
-	b=LECc01Hvnhw5xsAlDcQC0lBHmybxWarXV2bqHKBtYJaTupWdawDU7bBmBiPjeQNQmmPQ
-	 bHjRhKZBo2vYQ21ff155VC+63Dbc9R+to1CYEQYFytP2TXpMRGp1ZBoI+1VoFgby9noIR
-	 eMW4cTAJhYpYF0hjZhfGSXIPjTzy/M6k4CRRKB/4wkLFjVKCLD2TCiBh5zpvbNHOlYrCz
-	 rjtjwOEEMKZDtVg2rc6LulkIaf6C4C1tbahhzH3gaCzfyXfXZF6KjxNCXlP9dR70blHQu
-	 sXulMxVPUltNJPnc7p7RZW+friyYOJ7vz0pLdNJ9ay2sn48RqUpO78qfJhqS7kjYr6Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152358;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eMaL1L3z3wxOs1ZnuXchM7Fudbg/VHrpMpdsdk0TcXc=;
-	b=PjBaosAELC0u6LlhX5TWO7fETQT8O83zD34KrVfN7TucRa3heslv6ngFbpJZB1t2/aIS
-	 Sa4klmbcubTnwbPkWwY4vo4+igzZmf2noQicYxbBkTv7SJFltJLfUGy8vD+X//ljRTIhI
-	 1xsrh399WC6ki3PtiEM5UiQk9mNMfGHe3kqJpWNJl1QuDSGVq+WvkPyIDN99LVwSnKdO0
-	 M913qj8qhRGNTmPy94XijZxhrXNfESIgKIsudupYp3Mutw8kmhddH9kTCmQ2zqZmLXu+S
-	 vZY2RWexadVSv4BZTw03/rSb5dFC2tcHTTfTgPQU+juTQ7pPGKYxhz+lLr+/xHVobmQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796152463;
+	b=2X7s939S8MoccxbXdsEh0uY3UBXnAoH8cSNHrepMgCb19MzxgXklx+Li1bLjTqft2XQJ
+	 IpKvEWN+I46WpNZenTZSE4hpEQ1pfrX5brwlIBQQhPFH8r5BkHSFQuQIX3kflMKdjsH6w
+	 TX4Dwv7zksLjh806YKCf16eOqa0Ogu/eWv72f/dWF5CIL1UNXmqed0i1ei2s0jz3dUVHz
+	 k3Iyq9J41C4YuZSULO6kxMZwG+DYP3+UElEg20Zy0TmCxvgaEbdq0Psx+/cSbKchCPKMa
+	 wUevdTQaDlCrOhaqS5mwa60px0kp6CWK43p/bIxZSHlr+Lr6y7i9tap7GhWF5UgVyVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152463;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=zV2TRCcjZmx0x4WldVm6NgDc+TLeWkOYXgttEenGW4s=;
+	b=mRXgXzE1mjlwJnBKk4YfkBMe2tprjdZqCnNpYdZCkc/sRg2V6A9ZdvYEmFrXZfow6dZI
+	 hf5XBi6GuVq3arc7u2pf4xDOjMC1p6ogRuj5hoPJgEAD+F9Rzp88i1/0gKcnVd/I8FBZZ
+	 Sx23xbnxiAPKp/jbtzcKNF90f2okamCZ0IObunuF36caAVxI1i8/s67QhakQXVJpbJI/j
+	 FUXzdbOZwfVVkOMUZ5MYHpq7aMfgFdN1x/IXonXqlQ5UWglFk8zzgpS9iYbEQu8qzMgSp
+	 i+BwFeM00cdxR7GZhUjJt5gcjhz+MRtTm3lPr1MFTiMfwhRk+ZEKuDMAEoxR3ivXTXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nbJ3Q056;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B63931F00935;
-	Tue,  1 Dec 2026 19:12:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152358;
-	bh=eMaL1L3z3wxOs1ZnuXchM7Fudbg/VHrpMpdsdk0TcXc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=INpVaAs1LBJIHTjnhn9kTZw5Acijp3aUlSSiRpbTZgR4w3FGUMN4OuP44mlSP+uvs
-	 d+JkVdVlk7XD2BLxlgxfCPKJTMSm+qHvG3gni/bvzBKp1q3jAQn+zB71/k9pdsC9xo
-	 KcuWl/JO/BBsqr36V1YHyLSbX4sDUh5Dz+11x5MFhWpGkA8wxkDdVual+qufUzKgs9
-	 B6YV8wVZ+jNtaeHbXvfycdXAxcAc7/Rr50xjwCfatyGZr6qHlRRbyZGWqrlCyZK+cf
-	 0jZUgpeUDm0yl2Gkoa2+rjtio8fxaB3KAWxgu5zdtUvxkjnL9THGWAhnQ8UYPA63wD
-	 Ig1hiyA//8eNA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 44EB54EF7D;
-	Tue,  1 Dec 2026 19:12:22 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 22:12:22 +0300
-Subject: [PATCH v6 2/3] rtc: Add Cortina Systems CS7542 RTC driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF2B606A31A;
+	Tue,  1 Dec 2026 19:14:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF2B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nbJ3Q056
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796152461;
+	bh=zV2TRCcjZmx0x4WldVm6NgDc+TLeWkOYXgttEenGW4s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=nbJ3Q056Am3A+IpPd9eJRuqU9NfVe7gteix27XtMWdEMSm21cafr+vNfYI39umv95
+	 Sa+jEzNPmsu5Ij5bq4GFK01zHKLYJe4E16JZbWC0osE4XVYUKcf1t1WYOWi3qjNLIn
+	 Wgk3AMeJpcqHTJ/HtW4nI5BQ75tinA8dFI216z5SK4VP9OqQSO7EcCC96rPM20qo2f
+	 JxKG/Gp1xF3I0p/Yma87d5pVeBBxpRqF3e5XIb1MEc/avYkhCXagkUp3PSixWTUyJt
+	 Hv7vzjkDt5aHkJJegCJscN0nfIXU16OPjRYGDfP/P6JHYnFJthTb91pWmfuD7N/8hV
+	 c/dIVJHRUaHBw==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D0E6617E0E04;
+	Tue, 01 Dec 2026 20:14:18 +0100 (CET)
+Message-ID: <3e19a76855cb5a005558043318fc8b1bcc597eb5.camel@collabora.com>
+Subject: Re: [PATCH 00/14] media: Add V4L2 H.264 stateless encode and
+ VC8000E support
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Daniel Golle <daniel@makrotopia.org>, Paul Kocialkowski
+ <paulk@sys-base.io>
+Cc: Michael Nazzareno Trimarchi <michael@amarulasolutions.com>, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Shawn
+ Guo	 <shawnguo@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>, Philipp Zabel	 <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil
+ <hverkuil@kernel.org>, Marco Felsch <m.felsch@pengutronix.de>, Michael
+ Tretter	 <m.tretter@pengutronix.de>, Detlev Casanova
+ <detlev.casanova@collabora.com>
+Date: Tue, 01 Dec 2026 14:14:17 -0500
+In-Reply-To: <aw7atQdQEvg-I5Zc@makrotopia.org>
+References: <20260522101653.2565125-1-paulk@sys-base.io>
+	 <ad9788bba0851dcb86c22f40c2562f2a57ac8e6c.camel@collabora.com>
+	 <CAOf5uwktfp0a3Vi5Jd8Zw5knGMHd_FH=iusRX1NgHYC4VSuzBA@mail.gmail.com>
+	 <arQxC3DmDyVIGdqq@collins>
+	 <CAOf5uw=SeHZSnYjPOptAGYwPkQc7L7gDpOrDWJH3UF0r1qdrtg@mail.gmail.com>
+	 <arVnQmik-CveaAkY@collins>
+	 <CAOf5uw=K5tWiodM0SEP_nFn0vBv3=YRFWrY1Bd-1jPmZtM7G4A@mail.gmail.com>
+	 <48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com>
+	 <arWIcrSFkEA4GMTY@collins> <aw7atQdQEvg-I5Zc@makrotopia.org>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-FhNAOyQ+5wdA74gMmLzA"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,271 +105,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-b4-cs7542-rtc-v6-2-6ada0a6f6e1b@gmail.com>
-References: <20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com>
-In-Reply-To: <20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152341; l=7847;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=XXd393cSrXNL4qxqcB4eit8OGo02U8aJAmYrjOsgSAg=;
- b=gej3fpi31bv7XuLqWi33kE7ibzKMdxvSa9gjG+Vox5ljVN3KFJy6EpeT6/6i41b6LfFqitjFN
- Aepf2jjaqqaDL27wnpWSj+vAbaz8dtaBd8gREVJyBJJZZ+Dcpgra7ZQ
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
+
+--=-FhNAOyQ+5wdA74gMmLzA
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Daniel,
+
+Le mardi 01 d=C3=A9cembre 2026 =C3=A0 14:33 +0000, Daniel Golle a =C3=A9cri=
+t=C2=A0:
+> One open point outside our two series: in the VEPU510 thread Nicolas
+> explained that encoders which can protect memory through an IOMMU,
+> like this one, are meant for the DRM-style driver with Vulkan Video
+> in userspace. I am asking him and Detlev in my RFC thread [1] whether
+> RKVENC v1 is in scope for that work. If it is not, the V4L2 stateless
+> driver would be the interface for this block, and the port is worth
+> starting.
+
+Thanks for you work. I'll speak for my part here. Due to the high amount of
+media patches, its been a little hard for me to keep-up with the V4L2 side
+of stateless encoders. From a top level maintainer perspective, of course a
+second implementation is needed, along with the missing V4L2 Stateless
+Decoder specification. Though, I have no intention to block any direction,
+as long as contributors are also ready to support and maintain the new
+interface. I will defer to Paul reviewing and commenting on the a second
+implementation, and possibly handling the maintenance from there. I
+understand you went for a fully stateful implementation. Unlike decoders,
+this has always been an option, I think Paul wanted to introduce an hybrid
+to reduce the kernel complexity and maintain some of the flexibility
+stateless provides. Either way, there is so much these driver can share,
+that its totally worth having the discussion. And if you adopt Paul's
+stateless approach, then the better.
+
+Though, Detlev and I are entirely focus on something more future proof in
+our opinion when comes to sateless encoders (and eventually decoders). We
+want to make drivers for Vulkan Video standard, removing V4L2 standard, and
+do this without having to do a large amount of compromises. We have early
+version of this driver working on our target, RK3588. We are polishing the
+kernel API, and Mesa side, as we are following the upstream GPU driver
+model. I know it sends a mix signal, and people will endup debating V4L2 vs
+DRM here, but this is our conviction for future of embedded CODECs on
+Linux. We are very happy if anyone wants to jump on the boat with us, but
+getting upstream with that is not just a matter of having code. There is a
+lot of things to rediscover, safety, memory management, fencing, etc. And
+we also have to work with Khronos, since Vulkan Video only driver is not
+yet officially supported.
+
+Though, I do engage in maintaining rkvdec and hantro as long as people care
+about it. The DRM drivers can always expose a mail box API internally, so
+if we want to, we can eventually make the V4L2 and DRM drivers cooperate,
+its just not really the priority right now for us. We want to do this
+right, and upstream. Detlev will soon reply on your other emails with more
+details on the other project and how you can help there.
+
+regards,
+Nicolas
+
+
+--=-FhNAOyQ+5wdA74gMmLzA
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
 Content-Transfer-Encoding: 7bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+-----BEGIN PGP SIGNATURE-----
 
-Adapt the vendor-derived OpenWrt calendar implementation to an OF driver
-without a platform Kconfig dependency. Decode the four-digit BCD year,
-retry reads across second changes and preserve RTCEN after programming.
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaw8ciQAKCRDZQZRRKWBy
+9PC6AP9vOLTqWPBOuD/oiduCUX0nV6nDbADPU2tIQIuwp5cQpgD/ZIsotmmh/1PF
+amvybE6pB0PdacUnnFPVlsXsax8Gfg0=
+=HpUT
+-----END PGP SIGNATURE-----
 
-Leave the RTC control state unchanged during probe and reads. On a warm
-boot of Almond+, RTCCON was zero even though the calendar was valid.
-With RTCEN cleared and CLKRST deasserted, the raw seconds advanced on
-each of three consecutive samples. Allow reads with RTCEN clear and
-continue to reject time with CLKRST asserted or malformed BCD. Let the
-RTC core validate the decoded calendar after applying any offset.
-Enable the clock and clear reset when setting a known time.
-
-Describe the physical 0000-9999 calendar with RTC_TIMESTAMP_BEGIN_0000
-and RTC_TIMESTAMP_END_9999. The vendor BCDYEAR register has 16 year-data
-bits; direct-callback RAM tests on Almond+ verified year 0000 and early
-century carry/leap transitions, plus 1969 to 1970, in addition to the
-upper-century and 9999 endpoint tests. The core still validates normal
-reads and writes, including the default rejection of pre-1970 dates.
-Only the separate hardware fixture bypassed core validation. These are
-targeted hardware checks, not a sweep of every year.
-
-Alarm interrupts and suspend wake are not supported.
-
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/rtc/Kconfig      |   9 +++
- drivers/rtc/Makefile     |   1 +
- drivers/rtc/rtc-cs75xx.c | 170 +++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 180 insertions(+)
-
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 73ec9230ed..e8d6aaf37f 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -1463,6 +1463,15 @@ config RTC_DRV_ASM9260
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-asm9260.
- 
-+config RTC_DRV_CS75XX
-+	tristate "Cortina Systems CS7542 RTC"
-+	depends on OF && HAS_IOMEM
-+	help
-+	  Support the calendar clock of the Cortina Systems CS7542 SoC.
-+	  The hardware's four-digit calendar covers years 0000-9999.
-+	  Alarm interrupts are not supported.
-+	  The module will be named rtc-cs75xx.
-+
- config RTC_DRV_CV1800
- 	tristate "Sophgo CV1800 RTC"
- 	depends on SOPHGO_CV1800_RTCSYS || COMPILE_TEST
-diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 46f1a0fc24..516cc6c9c1 100644
---- a/drivers/rtc/Makefile
-+++ b/drivers/rtc/Makefile
-@@ -45,6 +45,7 @@ obj-$(CONFIG_RTC_DRV_CADENCE)	+= rtc-cadence.o
- obj-$(CONFIG_RTC_DRV_CMOS)	+= rtc-cmos.o
- obj-$(CONFIG_RTC_DRV_CPCAP)	+= rtc-cpcap.o
- obj-$(CONFIG_RTC_DRV_CROS_EC)	+= rtc-cros-ec.o
-+obj-$(CONFIG_RTC_DRV_CS75XX)	+= rtc-cs75xx.o
- obj-$(CONFIG_RTC_DRV_CV1800)	+= rtc-cv1800.o
- obj-$(CONFIG_RTC_DRV_DA9052)	+= rtc-da9052.o
- obj-$(CONFIG_RTC_DRV_DA9055)	+= rtc-da9055.o
-diff --git a/drivers/rtc/rtc-cs75xx.c b/drivers/rtc/rtc-cs75xx.c
-new file mode 100644
-index 0000000000..c51dcbd127
---- /dev/null
-+++ b/drivers/rtc/rtc-cs75xx.c
-@@ -0,0 +1,170 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/module.h>
-+#include <linux/bits.h>
-+#include <linux/err.h>
-+#include <linux/slab.h>
-+#include <linux/platform_device.h>
-+#include <linux/rtc.h>
-+#include <linux/bcd.h>
-+#include <linux/io.h>
-+#include <linux/of.h>
-+
-+#define DRV_NAME	"cs75xx-rtc"
-+
-+#define G2_RTC_RTCCON		0x00
-+#define G2_RTC_RTCCON_STARTB	BIT(0)
-+#define G2_RTC_RTCCON_RTCEN	BIT(1)
-+#define G2_RTC_RTCCON_CLKRST	BIT(2)
-+#define G2_RTC_RTCCON_OSCEN	BIT(3)
-+
-+#define G2_RTC_RTCSEC		0x24
-+#define G2_RTC_RTCMIN		0x28
-+#define G2_RTC_RTCHOUR		0x2c
-+#define G2_RTC_RTCDATE		0x30
-+#define G2_RTC_RTCDAY		0x34
-+#define G2_RTC_RTCMON		0x38
-+#define G2_RTC_RTCYEAR		0x3c
-+struct g2_rtc {
-+	void __iomem		*base;
-+	struct rtc_device	*rtc;
-+};
-+
-+static u32 g2_rtc_readl(struct g2_rtc *p, unsigned int addr)
-+{
-+	return readl(p->base + addr);
-+}
-+
-+static u8 g2_rtc_readb(struct g2_rtc *p, unsigned int addr)
-+{
-+	return readl(p->base + addr) & 0xff;
-+}
-+
-+static void g2_rtc_writel(struct g2_rtc *p, unsigned int addr, u32 val, u32 mask)
-+{
-+	u32 reg = (readl(p->base + addr) & ~mask) | (val & mask);
-+
-+	writel(reg, p->base + addr);
-+}
-+
-+static void g2_rtc_write_enable(struct g2_rtc *p)
-+{
-+	u32 tmp = g2_rtc_readb(p, G2_RTC_RTCCON);
-+
-+	g2_rtc_writel(p, G2_RTC_RTCCON,
-+		      (tmp & ~G2_RTC_RTCCON_CLKRST) | G2_RTC_RTCCON_RTCEN |
-+		      G2_RTC_RTCCON_STARTB, 0xff);
-+}
-+
-+static void g2_rtc_write_disable(struct g2_rtc *p)
-+{
-+	u32 tmp = g2_rtc_readb(p, G2_RTC_RTCCON);
-+
-+	g2_rtc_writel(p, G2_RTC_RTCCON,
-+		      tmp & ~G2_RTC_RTCCON_STARTB, 0xff);
-+}
-+
-+static int g2_rtc_gettime(struct device *dev, struct rtc_time *tm)
-+{
-+	struct g2_rtc *p = dev_get_drvdata(dev);
-+	u32 year;
-+	u8 sec, min, hour, day, mon;
-+	int retry;
-+
-+	/* Clearing RTCEN does not stop the calendar counter. */
-+	if (g2_rtc_readb(p, G2_RTC_RTCCON) & G2_RTC_RTCCON_CLKRST)
-+		return -EINVAL;
-+
-+	for (retry = 0; retry < 3; retry++) {
-+		sec = g2_rtc_readb(p, G2_RTC_RTCSEC);
-+		min = g2_rtc_readb(p, G2_RTC_RTCMIN);
-+		hour = g2_rtc_readb(p, G2_RTC_RTCHOUR);
-+		day = g2_rtc_readb(p, G2_RTC_RTCDATE);
-+		mon = g2_rtc_readb(p, G2_RTC_RTCMON);
-+		year = g2_rtc_readl(p, G2_RTC_RTCYEAR) & 0xffff;
-+		if (sec == g2_rtc_readb(p, G2_RTC_RTCSEC)) {
-+			if (!bcd_is_valid(sec) || !bcd_is_valid(min) ||
-+			    !bcd_is_valid(hour) || !bcd_is_valid(day) ||
-+			    !bcd_is_valid(mon) || !bcd_is_valid(year & 0xff) ||
-+			    !bcd_is_valid(year >> 8))
-+				return -EINVAL;
-+
-+			tm->tm_sec = bcd2bin(sec);
-+			tm->tm_min = bcd2bin(min);
-+			tm->tm_hour = bcd2bin(hour);
-+			tm->tm_mday = bcd2bin(day);
-+			tm->tm_mon = bcd2bin(mon) - 1;
-+			tm->tm_year = bcd2bin(year & 0xff) +
-+				      bcd2bin(year >> 8) * 100 - 1900;
-+			return 0;
-+		}
-+	}
-+
-+	return -EAGAIN;
-+}
-+
-+static int g2_rtc_settime(struct device *dev, struct rtc_time *tm)
-+{
-+	struct g2_rtc *p = dev_get_drvdata(dev);
-+	int year = tm->tm_year + 1900;
-+
-+	g2_rtc_write_enable(p);
-+	g2_rtc_writel(p, G2_RTC_RTCSEC,  bin2bcd(tm->tm_sec), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCMIN,  bin2bcd(tm->tm_min), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCHOUR, bin2bcd(tm->tm_hour), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCDATE, bin2bcd(tm->tm_mday), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCMON,  bin2bcd(tm->tm_mon + 1), 0xffffffff);
-+	g2_rtc_writel(p, G2_RTC_RTCYEAR,
-+		      (bin2bcd(year / 100) << 8) | bin2bcd(year % 100), 0xffff);
-+	g2_rtc_write_disable(p);
-+
-+	return 0;
-+}
-+
-+static const struct rtc_class_ops g2_rtcops = {
-+	.read_time		= g2_rtc_gettime,
-+	.set_time		= g2_rtc_settime,
-+};
-+
-+static int g2_rtc_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct g2_rtc *p;
-+
-+	p = devm_kzalloc(dev, sizeof(*p), GFP_KERNEL);
-+	if (!p)
-+		return -ENOMEM;
-+
-+	p->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(p->base))
-+		return PTR_ERR(p->base);
-+
-+	platform_set_drvdata(pdev, p);
-+
-+	p->rtc = devm_rtc_allocate_device(dev);
-+	if (IS_ERR(p->rtc))
-+		return PTR_ERR(p->rtc);
-+	p->rtc->ops = &g2_rtcops;
-+	p->rtc->range_min = RTC_TIMESTAMP_BEGIN_0000;
-+	p->rtc->range_max = RTC_TIMESTAMP_END_9999;
-+
-+	return devm_rtc_register_device(p->rtc);
-+}
-+
-+static const struct of_device_id cs75xx_rtc_of_match_table[] = {
-+	{ .compatible = "cortina,cs7542-rtc" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, cs75xx_rtc_of_match_table);
-+
-+static struct platform_driver g2_rtc_driver = {
-+	.probe		= g2_rtc_probe,
-+	.driver		= {
-+		.name	= DRV_NAME,
-+		.of_match_table = cs75xx_rtc_of_match_table,
-+	},
-+};
-+module_platform_driver(g2_rtc_driver);
-+
-+MODULE_DESCRIPTION("Cortina CS75xx RTC driver");
-+MODULE_LICENSE("GPL");
-+MODULE_ALIAS("platform:cs75xx-rtc");
-
--- 
-2.53.0
-
-
+--=-FhNAOyQ+5wdA74gMmLzA--
