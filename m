@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796086786;
-	b=Gsp2lmvmZNx2pUjy4eVlh1PY2FS5FxbR49qaCF8mMq5uBkYm3IOQLiKgxKZ9CWB1/LUn
-	 ZPE5FpylaAj5m9QIyzn7Q8ffj1BlqbqlkNRTQOP5FEG97DsQVMFuQqpBoUJ0tIySl5TRj
-	 ryvUQRlAhHEP2JY6iEhvxJQ+jwD/Co5yzP2SJLDmXkpKWWGV9bAMV4FESbnttKtbzLD/J
-	 XAOOAbPaTLYeAcItKoLNAk+sMUY/qXjkg0eLY6tuXB0E4gz5ZktAsZcf3D+eY6VCmxHcm
-	 /fRAAARANfepPR+bFCNpksnJsqxOeyxsj3fn+7TnILmzbRqQWxKy6cLulbNvq5CXndQ==
+	t=1796086788;
+	b=C6ZbtgC4tPXrpygJUqK79ZJXr5pqJnvqfNRSk2UTF3JAxoBNaWRR9XboRoNAJFJfO7rr
+	 skWQ+Kt3vjzXEGULYtxNkvseFCK8I+QOUa393j5iXRYwr0sKJ0UljlOU0tA3V7Ok/DYAu
+	 dD+G/uXN/pNYQ2jaQI+D2AAG21Sv+2+YfH2JII36GpsN3s8AB9SYWjs6CGkbU+gb6Hmwe
+	 3AAxfJFiG28nN3mOTXOU8mpvMn0c0+6XCztILvH7IJQXPcuj1ymm2jAtnnISVA7Zel4AJ
+	 rFLOCu64RQ0pVrSj2r7c0fDNmEHqn7zGwbm5/Z89PYxP+tPabNt8c6KUZdKxeTu+Q2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796086788;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NeEXyGCm+HgbzlK8qAe/UZ+HeBfY7S6hlxWR2jbTR+s=;
-	b=no+tQp9g3f/y46AqWaxVdMYhf+LoU69CBiRhCcWKQxGHBo5BFGCvP69ns1ClqgQkkcU/
-	 STvR1Yf/NvpEI4HDZyb3K5ny4x9B+J6IvNj87Cw+//q0qMCXRwKvc0l5n2qYfcW1MyPBp
-	 NxUi1PHy8tfRPwTaUhzXGo9VCnQzGz/UIKuQKls4S/QwHISdUo7qL+6P2XWNOlD/lZjlJ
-	 z+EIHa9oCqVvTDNk86WtilkWctW1jwv1v9xbzaT6zdR0P398YWT1viWqGb6aWgTsk4n2W
-	 VkovooOXmdqFZ6iaH904fiTgAXGqeMkFKIvDGTwJW4DTFJdkg25/ktuxwxSA07FUKGA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=J3U2GgjnWlSvu3gZKRiFKoz99hBK38YPJbQ3bAZKGAk=;
+	b=YFmFTZv+t8Trah1IHhDzyEDSyI7cYr+N4aHqVOT+L5hBzTfQcfhGcEM7Le+E1t0xZBcP
+	 PFGf5D3CawKLbaRdPaRgk73eI0yUbi6elzxZDUa+lxtaXDLr41Q2iiDeuaBQpxcV30EIN
+	 dMy0MH3xiK/EyOEUVfSkzs5OzQlBMLOvSyfFj5NubxhI28pvSG+mE4iQTxGIBI/7zzgx5
+	 drmchJCLrL0bm85OmOFEE/Mn3sxK25rkJVLuwfszMC8XIGXQF7aIpY2qsEYx5eX2dX21l
+	 34KrHRPEyu0PqGjRrdG40+JgDLlPLcmLoahgmfwBRNUKROktx/2wcWSWc27AF3+l2QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Blhye6lQ;
-	arc=none smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Sti2Ug/d";
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86C1606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B86C1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFA0606A687
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFA0606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Blhye6lQ
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so7138422e87.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:59:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sti2Ug/d
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c14f3dab0cso6472163e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:59:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796086784; x=1796691584; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NeEXyGCm+HgbzlK8qAe/UZ+HeBfY7S6hlxWR2jbTR+s=;
-        b=Blhye6lQSP7f+EB9l5fjAaVqXVkfp4qA6qCYKvrlqjPonJvwr67F8DZU9V3cKrq2il
-         oRT+zxfu6Ml0NFLTBJBDn5DFerfppJxnUm249YGFsDsVMcG2l0n5zVMuwV5s0hvIAAvo
-         GioUeMmRDv06UB1xa+BLl3kcBgj+TY4XW4miNclxx2BeHTA2rYjum3Q7k5X6859cyNRA
-         FqioJvaNKso12hylf51VNm7JOAUdtkny3IKrdGW8bEWVQ9FVue2XuirxdDNZbimRSLTX
-         +ZUZbpUd05zJAgHnV7pzppx3suMY+cj7pgUGxjbnqiTFT/b/WIe4LttdxiSUfRbTtNeb
-         35dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796086784; x=1796691584;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796086787; x=1796691587; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NeEXyGCm+HgbzlK8qAe/UZ+HeBfY7S6hlxWR2jbTR+s=;
-        b=hyEHnM3ycknO10XL1nhMWTnP+k6H8jedpbWCXj1blL/Dju76eLMYwvdFR5J6PfGrr9
-         yYso7cXx78+VDLF+P2gmQX+V4GazBc2ndCESMTNrKhZS21MEBcvwd1SOvYnj7mRY+rbA
-         rdEKNVGm4iEmbsNdqAEFapWagefc0uBrMsHOH+Ns54kRcnIPbj7hxzlg70nzkWkNOJi3
-         fHQL+8EMZ05cE+uChHdAm1J4nX62L6WDY0ewBxrNyeq7RjyhgmIa445z96wlMmZSPwFt
-         236CAt+/94clZHX2dN3wTfB9SzqgXbVpEPqkRm0yR0rCwFfxBly0gQU9gX3QlVKBcsWA
-         ULtA==
-X-Forwarded-Encrypted: i=1; AL+hErERWYTOmfoS7aS6urGuinNQpZDZVkpLVo3B2GCwW+NNj2O7GCYMxqAppaCc9JjGsEViW3ePlKgkkqbqLos=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Pirx/C5QIBmX4jnLa5J8FlzxfUo5cwupY8yXA7UJArV9pivtN
-	wMA1mJKBaemu4QkPezrgtwRG0U5BYtP1OuyvSTj8rqNIpP4YyNsJeHMs
-X-Gm-Gg: AZFdTZeCqU3KxlytFUYaGD7V169FjMubeqUC7NSbP0JOn6w8TQabtUssyznQ+S8vEJA
-	orXIyienA3HQCY/LdAAnP8vC8/CYh6prLqyBRqM/MLYjRz6s97SyaCoxtfTuhIGgRb/Lx9YI+Z1
-	aGqHRtRWLuSfqK86wLW8tirgZzWolBXmCG8Mikp/i4Q2sj1PbfWpkyRRg3HJmEvCi9QBPCqg5y1
-	06kzb+nHbI9dt1Jdtdd0hzyUZvUVFkpfbpJwPFzYuJoy2q2lLVpajBgVcDQWdMzxE/6NTSAIS4d
-	V7tCYmp6WBb4iUfyTSwcFSQFXDmETsEZafhmE6eWPXpR8TE13Uu2O/BOUmnpOTu2ghJAI+A2KEU
-	azAwSCKET0T7+W/+grUKIZPch20J1gTm/xZGSi7eCo+93tn74isV9Cg39ZTPx4z/N4vK4EL+aCB
-	Cy329pPOmVvf+qG6DviJ7L9JfItJgQUHrPJGZwO4KwMBmWEpSpxgTs0r+aEmE1Y5PsToQdmIkEV
-	N6ZwKOAuHu8wozfFdWG9l3YFyLbYYu4eHWdAOraPh4Sx85m0brpv4df0HbLnkSdRdBv9Iegalf5
-	DlA87C2mpd7qJdq7LkyPgqvEAiZ8bnrAcFQE4+spjre9xmDMcwiWXRGOSJYWaAhnF5itKDHBu6s
-	qGXzOSrcpYzoz2Uc=
-X-Received: by 2002:a05:6512:1052:b0:5c0:c5e:3d7 with SMTP id 2adb3069b0e04-5c1bc81d5ffmr12766376e87.52.1796086783631;
-        Mon, 30 Nov 2026 16:59:43 -0800 (PST)
+        bh=J3U2GgjnWlSvu3gZKRiFKoz99hBK38YPJbQ3bAZKGAk=;
+        b=Sti2Ug/doeFj0hjYA19A+vJrmF9iIjRMVSqY7+NCquvHSpYB5Jzthu23rCKUUjdb4K
+         meqHKL6kxG97ZnqfPMOINn1IGhaiaDgv5tdaWzK5yIXiGqkSTc6s8GUkmLaQcai/GmQb
+         WKGIktuNDp2Fu35zK28StDbTFq7oFSdGhxu4kFEbxYorHGJKlHZIrfWUNXHiriqr+awP
+         pMrJ/jTu+OaRY/r0LCzRZOFxQDHDYSpgw0iF49O8uQo6Qr87UPc/Zq4UmIE45YoTx+HL
+         6vIhdPtXno3Rarcq7oIXufg6dGxAwBybXxGELtGE8S3BVo/cr8f0rdZZWF4wtbzpvVMt
+         HrqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796086787; x=1796691587;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J3U2GgjnWlSvu3gZKRiFKoz99hBK38YPJbQ3bAZKGAk=;
+        b=WGkVXAjatNY9AIE79xGkx7rKuv7G+Dt7MEqRGPkkx+eMld1lVal5QPYel+1jdO6K/Y
+         6VuFaByMLbsDhKeBeIfM1uwvFBJ3p8UU0VIoDNm3uoj1pLkmcx84EriK6rmpmlo72CLX
+         hP83GKDDF9DkJgws9JnjHdFx8KQ9MIApxOtcZFgX1DpUpTCXGU5tooxFI3mCg//Im8Ta
+         QRvxNjfsI6kFqg25wUflGYEmMzLlTGHc6kwoHK1+xYTOTZDDIhnwpJVvJL/v1LYMhhCj
+         95AppAb9TILOMzAvwCbbEEY14Q3cFox1Bt2VksvZX1eNEQ9TqZ28P2FfBsOGM6c8xQ4I
+         jKhg==
+X-Forwarded-Encrypted: i=1; AL+hErEFD7KmIBE/hoyFG3vSjceA3ko71n8b9jdXFp64vt/PvyJi/IwPJKt4SEAcv2hHnlcSN8sn+jMFW1DXxaA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vyMIkH+/8Y8qitrUue+528tqgDUFjX3TK08gcIDmKY18//SJO
+	swrA0Sodctr8rVhdcchZG+uUnM3Eqg+Ka8ZklJFtHUL/TuVh1eJM5Oua
+X-Gm-Gg: AZFdTZfn0+Yf4yR+/+DPqautD7NOsf0TWbsUp5cfe1KMPiOK+9aeNeAzRe5OnixKTBs
+	0vdiX/mf6nwnkwng1mh0WUr/vAEHn+e9VrwDLBI64gFK0R2XOn7iyXd13VNkbxM9yhK+ssQxRW3
+	8M9HUD7U80ga964kfusG2EdOgeIupnsDCMEO2NW+BLkNBgO9HPvKh0ZYzojO2bOZSZvSLH7W7Jg
+	adml5/cg6i/jDr42R46L89kPlSFr7Zb9LRX1LH1yxmxFmZjAFcrTL0o7lX0ZZrA1BhZCphWbUk3
+	t+tGLb0gJBiNSFSHEjVjFIlT4XRTshMDis4xeXOC1Mlra7XcgU7JDHSUqvXaOIgAhrLANoyMSfH
+	UKHQWZOLBYND4jWI2CDkVK9CpN9wWGsoN0/z6a5J6D8+MisEO1kvrrGOb5XrjMJr11eTeCNCH4F
+	pgjoPk/IOsPZaSlT+bvsvkg+xfFGRs9FjMVLp+A05ZSPoNfcreZRfcR5pMM631MJGp3J9NgvG/o
+	ook0LbkydYB1D8c6wKbt4s6S8pn3UQ9uDACUpuVTaHeD0y8muJmnOH8HRfoJWrVwbukQXDu9y/q
+	z89cca2m2Dr1gHVsEjpK7NhN6VURlV7Jp7Sf//p1yFhZzzMq9gvZtQL5w5M1gR+JFgygCBKWfWh
+	gP5uUr5vnFINRKAw=
+X-Received: by 2002:a05:6512:ba0:b0:5c1:4cad:c31a with SMTP id 2adb3069b0e04-5c1bc8f4219mr11311164e87.63.1796086786665;
+        Mon, 30 Nov 2026 16:59:46 -0800 (PST)
 Received: from dau-home-pc.megasoftware.org ([94.28.149.75])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8895709e87.48.2026.11.30.16.59.42
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8895709e87.48.2026.11.30.16.59.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:59:42 -0800 (PST)
+        Mon, 30 Nov 2026 16:59:46 -0800 (PST)
 From: Anton Danilov <littlesmilingcloud@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Eric Dumazet <edumazet@kernel.org>,
@@ -96,10 +97,12 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v7 0/5] ip6_gre, erspan: fix inner header handling for VLAN-tagged and short frames
-Date: Tue,  1 Dec 2026 03:59:36 +0300
-Message-ID: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
+Subject: [PATCH net-next v7 2/5] erspan: take the COS from the mirrored frame, not from the tunnel family
+Date: Tue,  1 Dec 2026 03:59:38 +0300
+Message-ID: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
+References: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,156 +114,254 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is v7 of "ip6_gre: use skb_vlan_inet_prepare() instead of
-pskb_inet_may_pull()", a single patch for net through v6. It is now a
-series for net-next.
+erspan_build_header() and erspan_build_header_v2() take the TOS for
+the COS field from ip_hdr(skb)->tos when the tunnel is IPv4 and from
+the IPv6 traffic class when the tunnel is IPv6. But is_ipv4 describes
+the tunnel, not the mirrored frame, so
 
-The reviews of v4 to v6 kept finding the same thing from different
-sides: on transmit ip6_gre works out what the frame carries in three
-places, each by its own rule, and making one of them right moved the
-problem to another. I asked about the scope in the v6 thread [1]. This
-is the wider version: the packet is classified once, on entry to
-ndo_start_xmit, and the result is passed down, to ip6_tnl_xmit() as
-well.
+ - an IPv4 frame mirrored to ip6erspan gets its COS from the IPv4
+   version/IHL byte and the high TOS nibble: always 2, whatever the
+   DSCP;
+ - an IPv6 frame mirrored to erspan gets its COS from the low nibble
+   of the traffic class: 4 instead of 5 for EF;
+ - a frame that is neither gets its COS from whatever lies at the
+   network header offset, which for a short frame is past its end.
 
-The whole series grew out of Eric's original patch (v1 to v3 below).
-Patch 3 still fixes the mismatch that patch fixed, at the same two call
-sites, and carries his Suggested-by; the other patches are what testing
-it turned up along the way.
+Pick the IP version by the frame instead: by skb->protocol or, when
+that is a VLAN type, by the version field at the network header. Read
+the two bytes that hold the TOS or traffic class with
+skb_header_pointer(). Return COS 0 if those bytes are unavailable or
+the protocol is not recognized as IPv4 or IPv6 by this rule.
 
-The series targets net-next because it reworks the transmit path and
-changes the exported ip6_tnl_xmit() interface to fix these long-standing
-bugs together.
+Keep the existing DSCP-to-COS mapping. This change bounds the reads
+and removes the tunnel family from the interpretation of the inner
+IP header; it does not introduce a new QoS policy based on VLAN PCP, MPLS
+TC or skb->priority. The latter is a queueing priority, not necessarily
+a three-bit class of service, and would need an explicit mapping.
 
-Patches 1 and 2 are about erspan_build_header() and
-erspan_build_header_v2(), shared by erspan and ip6erspan:
+For skb->protocol carrying a VLAN type, the version field is only a
+heuristic, not validation of the encapsulated protocol. A non-IP
+payload such as an MPLS label can begin with the same nibble as IPv4
+or IPv6 and still produce a nonzero COS. Its COS can also differ from
+the old tunnel-family-based result. Classifying arbitrary non-IP
+VLAN payloads is outside this change; no COS 0 guarantee is made for
+them. The two-byte read is bounded regardless of that classification.
 
- - patch 1 bounds the VLAN tag read, which does not check that the
-   frame is long enough (syzbot report);
- - patch 2 takes the TOS for the COS field as IPv4 or IPv6 by the
-   frame's own protocol rather than by the tunnel family, with bounded
-   reads.
+The TOS is still read at the network header. That is where the stack,
+tc mirred and packet sockets leave the IP header, also for frames that
+do not start with an Ethernet header and its tags, such as a packet
+mirrored from an L3 device or a frame behind a switch tag mirrored
+from a DSA conduit. Where the network header is not on the IP header
+the COS stays wrong, as do the other fields read there; one such case
+is a tagged frame written by a packet socket under an IP sll_protocol,
+whose network header is on the tag.
 
-Patch 3 is the classification in ip6gre_tunnel_xmit() and
-ip6erspan_tunnel_xmit(): one length check and one answer, read from the
-frame itself when skb->protocol is a VLAN type, and no second parse in
-ip6_tnl_xmit() after the GRE header has been pushed. It closes the
-second syzbot report and makes the hop limit of a VLAN-tagged frame
-inherited on all ip6gretap and ip6erspan devices.
+Drop the is_ipv4 argument, and with it the stale forward declaration
+of erspan_build_header() in ip_gre.c, which would have had to follow.
 
-Patch 4 makes ip6erspan use that answer where it went by skb->protocol,
-so that a tagged frame gets its traffic class inherited as well.
+The wrong COS and the read past the end were found by an AI code
+review agent, in a review of another series that touches these
+functions, and confirmed in a VM on an unmodified kernel:
 
-Patch 5 adds a selftest for the inherited hop limit and traffic class
-and for the ERSPAN COS, with and without a VLAN tag.
+ - EF (DSCP 46) frames mirrored with tc from a veth give COS 2 for
+   IPv4 over ip6erspan v1 and v2, COS 4 for IPv6 over erspan v1 and
+   v2, and COS 5 in the other four combinations. With the patch all
+   eight give COS 5. So do the same frames with the EtherType at
+   offset 12 overwritten by tc pedit as a switch tag would, sent
+   through a VLAN device, and IP packets mirrored from a tun device:
+   48 cases in all;
+ - a 14 byte non-IP frame gives a KMSAN report when the packet is
+   received on the other side; with the patch it does not.
 
-The erspan patches and the ip6_gre ones are in one series because they
-are about the same frames on the same transmit path.
+Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
+---
+ include/net/erspan.h | 53 ++++++++++++++++++++++++++++++++++++--------
+ net/ipv4/ip_gre.c    | 13 ++++-------
+ net/ipv6/ip6_gre.c   | 10 ++++-----
+ 3 files changed, 52 insertions(+), 24 deletions(-)
 
-Not in this series, for follow-ups:
-
- - the IPv4 side: gre_tap_xmit() and erspan_xmit() have the same
-   mismatch between the check and the parsing, and ip_tunnel_xmit() and
-   ip_md_tunnel_xmit() the same parse after the push;
- - ip_tunnel_rcv(), which sets the network header of a tagged frame on
-   the tag;
- - an ip6gre device with ip6gre_header_ops takes the outer destination
-   from the packet in __gre6_xmit() without a length check;
- - vxlan and geneve call skb_vlan_inet_prepare() on transmit for every
-   skb, which sets the network header on the VLAN tag for a frame that
-   comes from a VLAN device with reorder_hdr off.
-
-This series was developed with LLM-based coding assistants (Claude Code
-and Codex). They were used to write and revise the code and the changelogs,
-to build and test the series in virtme-ng, and to review it before posting
-with a local run of the Sashiko review prompts. I have reviewed every
-change and every text and take responsibility for them.
-
-Testing on net-next 5eb53a1fbf80, which includes the tunnel drop-reason
-series, was repeated for both the base and this series in virtme-ng:
-
- - the new selftest passes all 24 checks with the series; 10 fail on
-   the base;
- - 16 existing networking selftest scripts pass on both, including
-   all 72 l2_tos_ttl_inherit checks;
- - 264 functional scenarios per kernel reproduce the earlier results,
-   covering frame layouts, COS, mac_len and reorder_hdr;
- - KMSAN probes cover 61 scenarios per kernel. With the series, only
-   the known IPv4 gretap short-frame case outside its scope still
-   reports an error. Both KMSAN builds needed the same test-only
-   objtool workaround in mm/Makefile and emitted a return-thunk warning
-   at boot, before the networking tests;
- - all five intermediate commits build, including W=1 checks of the
-   affected networking objects. With CONFIG_INET=n, cls_flower.o builds
-   at every step and the final kernel builds as well.
-
-The series was then rebased onto net-next 16f67342f619. The normal-kernel
-selftests, the 264-scenario functional matrix, the intermediate builds
-and the CONFIG_INET=n checks were repeated there with the same results.
-The KMSAN results above are from 5eb53a1fbf80; KMSAN was not rerun after
-this rebase.
-
-Patch 2 retains the existing DSCP-to-COS mapping. For a VLAN protocol,
-it uses the version nibble at the network header as a heuristic for IP;
-this can also match a non-IP payload such as an MPLS label. Its COS is
-not guaranteed to be zero or unchanged from the old implementation.
-General non-IP classification and a new COS policy based on VLAN PCP,
-MPLS TC or skb->priority are outside this series.
-
-After changing patch 2 to read named IP header fields, I rebuilt patch 2
-and the full series, including CONFIG_INET=n, and reran the new selftest,
-gre_gso and the 52-case COS matrix. The full regression and KMSAN runs
-described above predate that cleanup.
-
-Changes since v6:
- - a series for net-next instead of one patch for net;
- - skb_vlan_inet_prepare() is not used any more. The review of v6
-   pointed out that it also moves a network header that is correct: a
-   VLAN device with reorder_hdr off leaves the tag in the frame and
-   skb->protocol as the inner protocol, and for a frame mirrored from
-   it v6 took the hop limit and the traffic class from the tag. Now the
-   frame is only looked into when skb->protocol is a VLAN type, and the
-   network header is only set when the tags lead to IPv4 or IPv6;
- - the payload type behind the tags is read from the frame, from the
-   EtherType at offset 12, not from a depth given by skb->mac_len;
- - ip6_tnl_xmit() gets the payload protocol from its caller instead of
-   parsing the packet after the GRE header has been pushed. This was
-   listed as a follow-up in v6;
- - the two erspan_build_header() fixes, listed as a follow-up in v6,
-   come first as patches 1 and 2;
- - new: ip6erspan uses the classified protocol (patch 4) and a selftest
-   (patch 5);
- - the subject of the main patch says what it does now.
-
-[1] https://lore.kernel.org/netdev/20261014005308.1606362-1-littlesmilingcloud@gmail.com/
-
-v6: https://lore.kernel.org/netdev/20261008012554.202925-1-littlesmilingcloud@gmail.com/
-v5: https://lore.kernel.org/netdev/20261005231414.932997-1-littlesmilingcloud@gmail.com/
-v4: https://lore.kernel.org/netdev/20261004145205.226974-1-littlesmilingcloud@gmail.com/
-v3: https://lore.kernel.org/netdev/20260119112512.28196-1-fw@strlen.de/
-v2: https://lore.kernel.org/netdev/20260106144529.1424886-1-edumazet@google.com/
-v1: https://lore.kernel.org/netdev/20260105100330.2258612-1-edumazet@google.com/
-
-Anton Danilov (5):
-  erspan: bound the VLAN tag read in erspan_build_header{,_v2}()
-  erspan: take the COS from the mirrored frame, not from the tunnel
-    family
-  ip6_gre: classify the inner packet once on transmit
-  ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
-  selftests: net: add a test for ip6gretap and ip6erspan with VLAN tags
-
- include/net/erspan.h                          |  68 +++++--
- include/net/ip6_tunnel.h                      |   3 +-
- net/ipv4/ip_gre.c                             |  13 +-
- net/ipv6/ip6_gre.c                            |  95 +++++++---
- net/ipv6/ip6_tunnel.c                         |  11 +-
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/ip6_gre_vlan_inherit.sh     | 172 ++++++++++++++++++
- 7 files changed, 308 insertions(+), 55 deletions(-)
- create mode 100755 tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
-
-
-base-commit: 16f67342f6192f04fec94fa0c7a3ba03e7a24578
+diff --git a/include/net/erspan.h b/include/net/erspan.h
+index 6bda757b6da2..c272b3fb9bfd 100644
+--- a/include/net/erspan.h
++++ b/include/net/erspan.h
+@@ -58,9 +58,11 @@
+  * GRE proto ERSPAN type I/II = 0x88BE, type III = 0x22EB
+  */
+ 
++#include <linux/if_vlan.h>
+ #include <linux/ip.h>
+ #include <linux/ipv6.h>
+ #include <linux/skbuff.h>
++#include <net/dsfield.h>
+ #include <uapi/linux/erspan.h>
+ 
+ #define ERSPAN_VERSION	0x1	/* ERSPAN type II */
+@@ -170,9 +172,46 @@ static inline u8 tos_to_cos(u8 tos)
+ 	return cos;
+ }
+ 
++/* TOS of the mirrored frame, for the COS field, read at the network
++ * header.  The IP version comes from skb->protocol or, for a VLAN type,
++ * from the version field there, and not from the tunnel family.  The
++ * bytes are read with skb_header_pointer(), so a frame that does not
++ * have them gets 0.
++ */
++static inline u8 erspan_frame_tos(const struct sk_buff *skb)
++{
++	/* Align the two-byte buffer as struct iphdr, since
++	 * skb_header_pointer() may return its address as iph.
++	 */
++	__be16 _prefix __aligned(__alignof__(struct iphdr));
++	int offset = skb_network_offset(skb);
++	__be16 type = skb->protocol;
++	const struct iphdr *iph;
++
++	if (offset < 0)
++		return 0;
++
++	/* Version and DS field fit in the first 16 bits of either IP header. */
++	iph = skb_header_pointer(skb, offset, sizeof(_prefix), &_prefix);
++	if (!iph)
++		return 0;
++
++	if (eth_type_vlan(type)) {
++		if (iph->version == 4)
++			type = htons(ETH_P_IP);
++		else if (iph->version == 6)
++			type = htons(ETH_P_IPV6);
++	}
++
++	if (type == htons(ETH_P_IP))
++		return iph->tos;
++	if (type == htons(ETH_P_IPV6))
++		return ipv6_get_dsfield((const struct ipv6hdr *)iph);
++	return 0;
++}
++
+ static inline void erspan_build_header(struct sk_buff *skb,
+-				u32 id, u32 index,
+-				bool truncate, bool is_ipv4)
++				u32 id, u32 index, bool truncate)
+ {
+ 	enum erspan_encap_type enc_type;
+ 	struct erspan_base_hdr *ershdr;
+@@ -184,9 +223,7 @@ static inline void erspan_build_header(struct sk_buff *skb,
+ 	u8 tos;
+ 	__be32 *idx;
+ 
+-	tos = is_ipv4 ? ip_hdr(skb)->tos :
+-			(ipv6_hdr(skb)->priority << 4) +
+-			(ipv6_hdr(skb)->flow_lbl[0] >> 4);
++	tos = erspan_frame_tos(skb);
+ 
+ 	enc_type = ERSPAN_ENCAP_NOVLAN;
+ 
+@@ -265,7 +302,7 @@ static inline u8 erspan_detect_bso(struct sk_buff *skb)
+ 
+ static inline void erspan_build_header_v2(struct sk_buff *skb,
+ 					  u32 id, u8 direction, u16 hwid,
+-					  bool truncate, bool is_ipv4)
++					  bool truncate)
+ {
+ 	struct erspan_base_hdr *ershdr;
+ 	struct erspan_md2 *md2;
+@@ -279,9 +316,7 @@ static inline void erspan_build_header_v2(struct sk_buff *skb,
+ 	u8 sgt = 0;
+ 	u8 tos;
+ 
+-	tos = is_ipv4 ? ip_hdr(skb)->tos :
+-			(ipv6_hdr(skb)->priority << 4) +
+-			(ipv6_hdr(skb)->flow_lbl[0] >> 4);
++	tos = erspan_frame_tos(skb);
+ 
+ 	/* Unlike v1, v2 does not have En field,
+ 	 * so only extract vlan tci field.
+diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
+index b9754272b1c9..d31252090d87 100644
+--- a/net/ipv4/ip_gre.c
++++ b/net/ipv4/ip_gre.c
+@@ -111,9 +111,6 @@ static struct rtnl_link_ops ipgre_link_ops __read_mostly;
+ static const struct header_ops ipgre_header_ops;
+ 
+ static int ipgre_tunnel_init(struct net_device *dev);
+-static void erspan_build_header(struct sk_buff *skb,
+-				u32 id, u32 index,
+-				bool truncate, bool is_ipv4);
+ 
+ static unsigned int ipgre_net_id __read_mostly;
+ static unsigned int gre_tap_net_id __read_mostly;
+@@ -630,14 +627,14 @@ static void erspan_fb_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	if (version == 1) {
+ 		erspan_build_header(skb, ntohl(tunnel_id_to_key32(key->tun_id)),
+-				    ntohl(md->u.index), truncate, true);
++				    ntohl(md->u.index), truncate);
+ 		proto = htons(ETH_P_ERSPAN);
+ 	} else if (version == 2) {
+ 		erspan_build_header_v2(skb,
+ 				       ntohl(tunnel_id_to_key32(key->tun_id)),
+ 				       md->u.md2.dir,
+ 				       get_hwid(&md->u.md2),
+-				       truncate, true);
++				       truncate);
+ 		proto = htons(ETH_P_ERSPAN2);
+ 	} else {
+ 		reason = SKB_DROP_REASON_UNHANDLED_PROTO;
+@@ -790,13 +787,11 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
+ 		__clear_bit(IP_TUNNEL_SEQ_BIT, flags);
+ 	} else if (tunnel->erspan_ver == 1) {
+ 		erspan_build_header(skb, ntohl(tunnel->parms.o_key),
+-				    tunnel->index,
+-				    truncate, true);
++				    tunnel->index, truncate);
+ 		proto = htons(ETH_P_ERSPAN);
+ 	} else if (tunnel->erspan_ver == 2) {
+ 		erspan_build_header_v2(skb, ntohl(tunnel->parms.o_key),
+-				       tunnel->dir, tunnel->hwid,
+-				       truncate, true);
++				       tunnel->dir, tunnel->hwid, truncate);
+ 		proto = htons(ETH_P_ERSPAN2);
+ 	} else {
+ 		reason = SKB_DROP_REASON_UNHANDLED_PROTO;
+diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
+index 726636d7815b..d8e239a96841 100644
+--- a/net/ipv6/ip6_gre.c
++++ b/net/ipv6/ip6_gre.c
+@@ -1019,15 +1019,14 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+ 		if (md->version == 1) {
+ 			erspan_build_header(skb,
+ 					    ntohl(tun_id),
+-					    ntohl(md->u.index), truncate,
+-					    false);
++					    ntohl(md->u.index), truncate);
+ 			proto = htons(ETH_P_ERSPAN);
+ 		} else if (md->version == 2) {
+ 			erspan_build_header_v2(skb,
+ 					       ntohl(tun_id),
+ 					       md->u.md2.dir,
+ 					       get_hwid(&md->u.md2),
+-					       truncate, false);
++					       truncate);
+ 			proto = htons(ETH_P_ERSPAN2);
+ 		} else {
+ 			goto tx_err;
+@@ -1053,14 +1052,13 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+ 
+ 		if (t->parms.erspan_ver == 1) {
+ 			erspan_build_header(skb, ntohl(t->parms.o_key),
+-					    t->parms.index,
+-					    truncate, false);
++					    t->parms.index, truncate);
+ 			proto = htons(ETH_P_ERSPAN);
+ 		} else if (t->parms.erspan_ver == 2) {
+ 			erspan_build_header_v2(skb, ntohl(t->parms.o_key),
+ 					       t->parms.dir,
+ 					       t->parms.hwid,
+-					       truncate, false);
++					       truncate);
+ 			proto = htons(ETH_P_ERSPAN2);
+ 		} else {
+ 			goto tx_err;
 -- 
 2.47.3
 
