@@ -1,93 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163353;
-	b=bRygHiVH1KGJIHSOJBcAcYynBo0DrNiHreGqbOqkgSXdCj35QDhBPEWtn0gwJ/ACIkzo
-	 ba4go/WPUxDgtU1jNEJTAw4gSeL265hrPZnDS/jXunzg/5MaluzGnaIA7fbwIa6/FsOzi
-	 syqXMRu8zP21lqqxAZq0Vmb8pYWFvFV7u+n7fkP6svug1MnyLU1u6ftZK5RmZBNQxOT1S
-	 Gp99B5gBYuve7TIjZcyVqEE7VtFehq6G/HU/rMurHiVDpcf6ghNGf5+HdUi/rOXbrwl4P
-	 564erBii9IeQzdJrI4/RReRaR5E/YJXWSPz9MvEPl0G42iODnDXhOlrA+pbEHqSLiwA==
+	t=1796163411;
+	b=xhuYXabPx92F9KZUueGKSNXk1jgLcB3TcWR+JHb8Pg8PImtj6VRJ9qz2eFLeed3H4csa
+	 YTQAxwAIrZit3kXyOcMfTIeHEqWuIlwY6u/oOSC+jbO+yw3Zd/QeSKjTBw1Nrw6h8XG8M
+	 XRqM/xUza7R5HzVRiCMyYK7WIDL6OG9aklJPgL+gllNl//KpFqx/beHzZ+HBe8NozPW6w
+	 oWwKcRjEJ+j9J0Bb0eLM8qO0I5N/EMFs3UqD4i51CTLhJS3JzU2RSLGIyQmjXHNIm8F09
+	 12tAdiGYRwcsROdFl/Dv+D0+RVQIfBMdokk80/UQbbC0LV4bKlXFx7s656Jxr3hpJDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163353;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=E0uzlJagCKpfiLBbDBD1hIc5kLYSRKLh5QtEOzbdhNQ=;
-	b=QXYH7+4ITFEULQ/MHzLwhH4VZJ5ySURM1UwzfIyXaMjNWMDxvYjrWNah/+4z0FAonxUG
-	 NdMzEd7xUVhv5qYff/GRU5OSaQ4cD5+/hyavfcI1HWUsBH4V5AWFrSCzcVgw0Wr22RvGI
-	 MnmeO6OnTG5cRpa23rmxmZMDgiunoPWpVXHRwLl9J3jbtMcEVyltyBiVIL8Gdp7DJl9hK
-	 3di/SdRhndxB9/rgOF+2I0SZTJyVUlYwF5YLQAP9U97f1RvyspGoqaDofhw8i1poZ9UJF
-	 YwRlmzFQUjldXUCBsVDlhpFGxBFBENrP4WoB7J1oVMbq56kz19DC5Y712fmnMOlhYLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163411;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=4zWqPwAxu3ZpLcSs1xEir5qo8JhPx5zMLF92VKJbZO4=;
+	b=3nmva4H7MD7ZOKJRn5Vnxa9Xd4TEMNRNaht4BRy1vrQWlfgoGHxxAV84ElysvPHC+KaV
+	 ewAOaHSdBho0JpRpg8v57KgHcrLqfNLsA0TGLrF2MMHU0/nbdG2qUZBNJ1ciJlRK8GtBA
+	 LxkUZbDT4o1UeTrGvLSukLmBv/6KrFM2NjKK7ulVlVbWO5x5WSGNcRQt/h3XUsEdLIhG7
+	 0MMPu4jFycQ6RFwaQ5VzRiiJREfJzJkShxdxOBDDwk77pnas9yhX0INCCHr/H8CwUDX18
+	 qfxW3WgDUlfBYtmhX12r+nJCQVZJBZmUOAeeRM54vogZtfwIRiOSbQf0qMQFmBGfPcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqSPijub;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1coOxAvM;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868F0606A31A;
-	Tue,  1 Dec 2026 22:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 868F0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C440606A31A;
+	Tue,  1 Dec 2026 22:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C440606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqSPijub
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796163353; x=1827699353;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=E0uzlJagCKpfiLBbDBD1hIc5kLYSRKLh5QtEOzbdhNQ=;
-  b=YqSPijubEATR5n9Kk5JNR30BOxr0ZynimkZPkDtRxvzBOBte2R8sHKON
-   31hyohxyhL5eOFd2bkCHJiXjq4CpHyWkKDDTYwEbU4NlrL2X3wkPk28eN
-   nHFv8zw3zfdaDxed9IlO+jvbwWHGseCFgEAb8w1QRMzo3nGvuwZ6Owwzp
-   S3tZ5NiD7Asz2jXeIobn6nLCzkwhaHfsDl7SC6OwxVJH65WCiZYkpvJ6u
-   qRyK9nMfyczSn6f8+l9VZdwpnQA75MHXKazeXu9biI7FftF2H+zHAB+y1
-   AKlqWbmV9BhYFeVg8A2bGFqd9U/jFGea6cX5W/G3dxF1m26qxdlMEf0fi
-   A==;
-X-CSE-ConnectionGUID: TIOFuTC7QpiMy4QO4wcAKg==
-X-CSE-MsgGUID: xKdz5wJvRsG1ZxPGzLw6yw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4915245"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4915245"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 14:15:52 -0800
-X-CSE-ConnectionGUID: AdDpOoWhS9ifE1ews59Xlw==
-X-CSE-MsgGUID: YUWaN2uASn2df5NGynTHlQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13581367"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa003.fm.intel.com with ESMTP; 01 Dec 2026 14:15:47 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYW8V-00000001dy1-3icB;
-	Tue, 01 Dec 2026 22:15:43 +0000
-Date: Wed, 2 Dec 2026 06:14:48 +0800
-From: kernel test robot <lkp@intel.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1coOxAvM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=4zWqPwAxu3ZpLcSs1xEir5qo8JhPx5zMLF92VKJbZO4=; b=1coOxAvM7Z55nU/DgHjYyKBbJZ
+	47xwcJb6L1jMFZBw2zWMJSal9Et2KuI5l+jsHIgNF4L1ZCJ4Qem6YCe0o8ZITPBT4dsKxZs7SK2od
+	d7de39QsFi9xKbsoIdzIKq2utpUT5yR2HUAw5ak6y47czw4w5NG9Yr5jg3idwERz4huU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYW97-002hOX-CL; Tue, 01 Dec 2026 23:16:21 +0100
+Date: Tue, 1 Dec 2026 23:16:21 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Russell King <linux@armlinux.org.uk>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	Joris Vaisvila <joey@tinyisr.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration
- logic for AN7581
-Message-ID: <20261202060852.1bKdA2Ch-lkp@intel.com>
-References: <20261201134415.137116-6-ansuelsmth@gmail.com>
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH iwl-next 3/4] e1000: attach a CE4100 PHY through phylink
+Message-ID: <0fce2af1-966b-4130-8325-646afb332961@lunn.ch>
+References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+ <20261201-e1000-phylink-v1-3-21e6f1c816a0@telaak.dev>
+ <80f76cd1-5fac-4809-8ab9-c6ccbce647fd@bootlin.com>
+ <CAPY4CJ4hsvoPCcRKewzNmLdZr0jY15_tPe-Qcq=Pdc2Xu+H+VQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,249 +77,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201134415.137116-6-ansuelsmth@gmail.com>
+In-Reply-To: <CAPY4CJ4hsvoPCcRKewzNmLdZr0jY15_tPe-Qcq=Pdc2Xu+H+VQ@mail.gmail.com>
 
-Hi Christian,
+On Tue, Dec 01, 2026 at 04:32:14AM -0500, Joseph Telaak wrote:
+> Hi Maxime,
+> 
+> On 12/1/26, Maxime Chevallier wrote:
+> > Nothing mandates that the PHY you've attached to the MAC is driven by the
+> > MAC's mdio bus. If you have an "mdio" node, register the bus and that's it
+> > no ?
+> 
+> Right, the PHY can be on any bus. The one limit I would keep is
+> registering it only with a fixed-link or phy-handle. Without either,
+> e1000 still drives the MDIO registers itself, and the bus would have a
+> second user. Does that sound right to you?
 
-kernel test robot noticed the following build errors:
+Normally you just register the mdio bus. It does not matter if there
+is a fixed-phy, or a phy-handle. The hardware exists, so lets drive
+it. It could be some other MAC has a phy-handle pointing to a device
+on this bus. Or there is as switch on this MDIO bus, but the conduit
+interface is some other MAC.
 
-[auto build test ERROR on net-next/main]
+In general, register the building blocks, and then leave DT to
+assemble those blocks in the shape of the hardware.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Christian-Marangi/net-phy-mediatek-move-MTK-GE-SoC-registers-define-to-dedicated-header/20261201-144202
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261201134415.137116-6-ansuelsmth%40gmail.com
-patch subject: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration logic for AN7581
-config: arm64-randconfig-1003-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202060852.1bKdA2Ch-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202060852.1bKdA2Ch-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202060852.1bKdA2Ch-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   drivers/net/phy/mediatek/airoha-ge-soc.c: In function 'an7581_phy_config_init':
->> drivers/net/phy/mediatek/airoha-ge-soc.c:1533:2: error: implicit declaration of function '__mtk_tr_write'; did you mean '__mtk_tr_clr_bits'? [-Werror=implicit-function-declaration]
-     __mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
-     ^~~~~~~~~~~~~~
-     __mtk_tr_clr_bits
-   cc1: some warnings being treated as errors
-
-
-vim +1533 drivers/net/phy/mediatek/airoha-ge-soc.c
-
-  1424	
-  1425	static int an7581_phy_config_init(struct phy_device *phydev)
-  1426	{
-  1427		struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-  1428		u8 phy_offset;
-  1429		int oldpage;
-  1430		int ret;
-  1431	
-  1432		phy_offset = phy_package_offset(phydev);
-  1433	
-  1434		if (phy_package_init_once(phydev)) {
-  1435			ret = an7581_phy_package_config_init_once(phydev);
-  1436			if (ret)
-  1437				return ret;
-  1438		}
-  1439	
-  1440		ret = airoha_phy_calib(phydev);
-  1441		if (ret)
-  1442			return ret;
-  1443	
-  1444		ret = airoha_phy_auto_select_transformer(phydev);
-  1445		if (ret)
-  1446			return ret;
-  1447	
-  1448		ret = airoha_phy_tx_amp_compensation(phydev);
-  1449		if (ret)
-  1450			return ret;
-  1451	
-  1452		/* RX setting for 5R_TXMR before AN setting */
-  1453		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
-  1454		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x5555);
-  1455		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0001);
-  1456		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0000);
-  1457	
-  1458		/* Long Loop Reach setting */
-  1459		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x11, 0xff00);
-  1460		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x202, 0x2310);
-  1461		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x203, 0x0025);
-  1462		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x204, 0x2310);
-  1463		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x205, 0x0025);
-  1464		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x206, 0x2310);
-  1465		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x207, 0x0025);
-  1466		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x208, 0x2310);
-  1467		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x209, 0x0025);
-  1468		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20a, 0x2310);
-  1469		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20b, 0x0025);
-  1470		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20e, 0x2310);
-  1471		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20f, 0x0025);
-  1472		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x210, 0x2310);
-  1473		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x211, 0x0025);
-  1474		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x212, 0x2310);
-  1475		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x213, 0x0025);
-  1476		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x214, 0x2310);
-  1477		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x215, 0x0025);
-  1478		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x216, 0x2310);
-  1479		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x217, 0x0025);
-  1480		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21a, 0x2310);
-  1481		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21b, 0x0025);
-  1482		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21c, 0x2310);
-  1483		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21d, 0x0025);
-  1484		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21e, 0x2310);
-  1485		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21f, 0x0025);
-  1486		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x220, 0x2310);
-  1487		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x221, 0x0025);
-  1488		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x222, 0x2310);
-  1489		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x223, 0x0025);
-  1490		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x226, 0x2310);
-  1491		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x227, 0x0025);
-  1492		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x228, 0x2310);
-  1493		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x229, 0x0025);
-  1494		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22a, 0x2310);
-  1495		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22b, 0x0025);
-  1496		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22c, 0x2310);
-  1497		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22d, 0x0025);
-  1498		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22e, 0x2310);
-  1499		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22f, 0x0025);
-  1500	
-  1501		/* RX Setting */
-  1502		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
-  1503		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
-  1504		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-  1505	
-  1506		/* EEE setting */
-  1507		phy_write_mmd(phydev, MDIO_MMD_AN, 0x3c, 0x0000);
-  1508	
-  1509		/* RX */
-  1510		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x41, 0x3333);
-  1511		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x44, 0x00c0);
-  1512	
-  1513		/* 10M settings */
-  1514		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
-  1515		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
-  1516		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
-  1517		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
-  1518	
-  1519		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_1);
-  1520		__phy_write(phydev, 0x14, 0x3a18);
-  1521		phy_restore_page(phydev, oldpage, 0);
-  1522	
-  1523		phy_write(phydev, 0x9, 0x1e00);
-  1524	
-  1525		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x2114);
-  1526		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
-  1527		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x0000);
-  1528		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x2c63);
-  1529		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
-  1530	
-  1531		/* EEE set because power down can't set tokenring */
-  1532		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5);
-> 1533		__mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
-  1534		__mtk_tr_write(phydev, 0x0, 0x7, 0x17, 0x07ff3f);
-  1535		__mtk_tr_write(phydev, 0x1, 0xf, 0x0, 0x00001e);
-  1536		__mtk_tr_write(phydev, 0x1, 0xf, 0x1, 0x6fb90a);
-  1537		__mtk_tr_write(phydev, 0x1, 0xf, 0x18, 0x0e2f00);
-  1538		__mtk_tr_write(phydev, 0x1, 0xd, 0x26, 0x444444);
-  1539		__mtk_tr_write(phydev, 0x2, 0xd, 0x3, 0x000004);
-  1540		__mtk_tr_write(phydev, 0x2, 0xd, 0x6, 0x2ebaef);
-  1541		__mtk_tr_write(phydev, 0x2, 0xd, 0x8, 0x00000b);
-  1542		__mtk_tr_write(phydev, 0x2, 0xd, 0xc, 0x00504d);
-  1543		__mtk_tr_write(phydev, 0x2, 0xd, 0xd, 0x02314f);
-  1544		__mtk_tr_write(phydev, 0x2, 0xd, 0xf, 0x003028);
-  1545		__mtk_tr_write(phydev, 0x2, 0xd, 0x10, 0x00000a);
-  1546		__mtk_tr_write(phydev, 0x2, 0xd, 0x11, 0x040001);
-  1547		__mtk_tr_write(phydev, 0x2, 0xd, 0x14, 0x00024a);
-  1548		__mtk_tr_write(phydev, 0x2, 0xd, 0x1c, 0x003210);
-  1549		phy_restore_page(phydev, oldpage, 0);
-  1550	
-  1551		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x120, 0x8014);
-  1552		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x122, 0xffff);
-  1553		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x144, 0x0200);
-  1554		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x14a, 0xee20);
-  1555		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x19b, 0x0111);
-  1556		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x234, 0x1181);
-  1557		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x238, 0x0120);
-  1558		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x239, 0x0117);
-  1559		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x2d1, 0x0733);
-  1560		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x323, 0x0011);
-  1561		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x324, 0x013f);
-  1562		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x326, 0x0037);
-  1563		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07f4);
-  1564	
-  1565		if (shared->transformer_type[phy_offset] == TXMR) {
-  1566			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0187);
-  1567			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cc);
-  1568			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-  1569			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0109);
-  1570			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020b);
-  1571			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0202);
-  1572			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-  1573			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c5);
-  1574			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c2);
-  1575			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0309);
-  1576			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000e);
-  1577			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0002);
-  1578	
-  1579			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0880);
-  1580			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0880);
-  1581			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0880);
-  1582			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0880);
-  1583		} else {
-  1584			if (shared->soc_pdidr == 2) {
-  1585				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x1114);
-  1586				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
-  1587				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x2000);
-  1588				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x4c88);
-  1589				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
-  1590	
-  1591				/* 100M sharp */
-  1592				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
-  1593				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01c8);
-  1594				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
-  1595				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
-  1596				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0208);
-  1597				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
-  1598				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
-  1599				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c8);
-  1600				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
-  1601				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
-  1602				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0008);
-  1603				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
-  1604	
-  1605				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0885);
-  1606				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0885);
-  1607				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0885);
-  1608				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0885);
-  1609			} else {
-  1610				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
-  1611				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cf);
-  1612				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
-  1613				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
-  1614				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020f);
-  1615				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
-  1616				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
-  1617				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03cf);
-  1618				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
-  1619				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
-  1620				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000f);
-  1621				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
-  1622	
-  1623				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0003);
-  1624				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0003);
-  1625				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0003);
-  1626				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0003);
-  1627			}
-  1628		}
-  1629	
-  1630		return 0;
-  1631	}
-  1632	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+	 Andrew
