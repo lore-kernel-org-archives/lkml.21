@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141983;
-	b=LPUtdsB4/9NZIkwVuxdR/9OzRk/F4+gjtGqKftZbaO4yplit/d9RigLyFtAziSX15G0J
-	 +l7fiFJet77USHfYdiAxK3H8qGR4Coa+TQ5yX0ku06wfQIYouYjfiWlCewNe77KD94o4n
-	 O97EIMEJD71A1FWLxjNbo/1tgnT6Lk54gwVSPJZR3Nt7wuu4ynVnZJLHIvmEodonpo416
-	 2avkksqiWz5hagW1n/X6hikqrJztvMcsuIrNJ2WzNvl0j0uXv1HycA8ASfF+V9k/cLj7L
-	 k66IyvlQYM0CmcE9wmM73SSoAunJfqRK2J3+uL66iI7+q8Qd9dYfgbFSW3i2gvPxAew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141983;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
-	b=ZTF3hwYMHNRgI1pKGbkZEJb3hbnY0XB1G5sJ5roKil80+P+fFfjfj2ydPO8jNMEHyYui
-	 a2qBBobmB5lTcFIT8z53OglKL8trMQ5h/sLvvqrHqaWy1EykKRLqf6QHcnS6YP4pUDm0j
-	 5ZhYqYjlhPmGBMm9McOEb67rkjfXSXkwBHvFkdO6QGYA6l2knmfk2q/cly3RseGozUSe9
-	 n8+L/Ec/E/xNsg5nq4kLxvkHE9mK3m+DRM9SvWctBZ3obcoNfWp85MkNaooTnluWDmDt5
-	 6WYh1e2y7FBFLSeHLvBjqa1IeQXbutZzMtx7cHxLzminuf9vJSJzOeaQYlGztbiRpxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Sv3iQv7G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141989;
+	b=yEw4WFuDDyZynRQ9LBwn+mwYC/3v4HTGipu58S0ndN5ylEqeBqb0exGf5L/pD++QFGz1
+	 rizxikkRmyOnmURK4UzNfYaJ1JSkBkSStWpkD9O0t27wxbmCFGi2IY/UPLeaaVTtd7bJu
+	 cicGh/zFhY8vUzJHxepOzQnQRKNT6Qh9z++BW5ju1zeAXc7mcBb6/27yyekhlvlVwKQmw
+	 fPirEOGp27VzMMJskLiHvtK1kNPTZfvPRivgKdcujnFP8oI7iRIAxuL16wxDwh8icIJms
+	 +WZi6gA4y73LHX5wosArcWkckk5fdv5aaA+lh7eQLmbSfjvbZ2XVcy+GlROT4rmaKjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141989;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vmFMdhYKqV5a/0e65pYBsxg/mIfZ/tfWCnwPGT4ZFHI=;
+	b=QK1ymd7Lq5Elos/zHSxSDgrg539U7cPwW/I0d4y0/J0CsmPfuW8XDPSMQy0LP7FyuoRL
+	 wRezrqDYNoCNcjpXPyYxFf4hOPrHl/AzuLgFQPP7PJBJL50v/FrBnZf8HmPEiTUJKKJ6u
+	 5v/Zdg6FAZ5hrnrwXhFDCbi/XOe9Tc1PSqMosaCWn/S9KMnyj2+aVwUnewMAE3EmigsDi
+	 w81pXjF5NcSOVhN1Eb/iHzBT/Bl57xoHe6cbpC9+IQfIkPQ5Y83rr7GU18/jGnSp30oxp
+	 euB9MtB1yy1w+tFzLI7GvwFg7Nl+xFyTMhXebdQXDKyI7T3lDdj9qB40EsTXOUlerHw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJ3kpOHx;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF87D60A2604;
-	Tue,  1 Dec 2026 16:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF87D60A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C7760A3829
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1C7760A3829
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Sv3iQv7G
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B6E05200883;
-	Tue, 01 Dec 2026 17:19:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796141975;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
-	b=Sv3iQv7G36kXlYTsg212gUvLPazis2hxoct+FlDdR2pVdFZcfea1xYLHUlHJoz7G85UxBP
-	BU2EovcD4+aqQoDRNPzFLae4lNctR/UEunGEPq5e5bXy6/j6oyTHhdcZzUYUCvtd8C/1+8
-	yzwU4YixdMGSJVZtgCYfsW8SuJ6E5NDsKpqJ/5kwmJrS5pI087K32T35ERkLkBQUKAIEzm
-	yUwpYB5u0H8f9ilz78SXV8N78U/jHLeFQNe0a+cqB2QJWNZBWmsAZ4tW+ZficdfQGyCvWA
-	P5MgNMlx3Q+HINDPRB0aVfOIVe8LuImotK4HEObd1V4CdvJc1NrbEKz6bOO3vw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796141975;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aF67dzuq0D6bB95bmWwoIyzn5YIhy9gE4zuP/CVOXnQ=;
-	b=MfEKB2SF683v0nAtPyH3UcKtrDspP5RE8B6AituvPHfbCYBVg+tn9ywqWESsUWlcrXQ6mu
-	O7fjrim27jGAhoqbm52o5vL24w85uPnXCkuD4i2yvBcJz7m7WUq8I+d4Y57J6sp0I7lUTe
-	0lViCmdtuFmjr2jbP3C7Y0+QMXvrsOW0BQwlihIztPw20uqnkCK3mcD0vI+GCIGwBAqe5o
-	wtwV6n2fotZtIN2XTszL0Hk3hJezB7UR5gm9jKavp+wo9arV19WTwAFbi2ueeQYN1sfuhh
-	kQwF5UiHlbiik3UZzwKR5dWYZf3ai05xfuLBBuMoUcU+t6HjqP5r0vg37/J1wA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796141975; a=rsa-sha256;
-	cv=none;
-	b=Gn4lsJNK11VzkxN0fuDy4PuJfAui4OBdyXDygksvHJ8YsEFK+yRYz7Ph0RhNwZq7ccrM0k
-	hppCiGMcP3F8vNsG5UfxI0272e0bFjDJCm4fIu95jM1T5mm9ilkSe5TFkydJK9PYhypeSM
-	ZeEZBcAwK48mx0D9bs/q+9LI5R5HgpHtmq2/k4iSB8FycGLSNya145G2keR4McD3Ojb9/u
-	MB3k2m9ro5v7Ka7c8Vfukvzr0xcSHVkee242pqLHXaxZf5T5yMss7Q7qNFRaUwm1vUsecK
-	d7+hsGwZd28srXS48egzKdjxoxZsmM0Ah1gg3Yv9U9kiLkkoWhkmCJs5WQcouw==
-Message-ID: <aea40f53bb443db310b37e28231a15c20419edab.camel@pengutronix.de>
-Subject: Re: [PATCH] media: v4l2-jpeg: do not rewind the stream after
- Huffman tables
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: aiyengar1990@gmail.com, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
- Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 17:19:35 +0100
-In-Reply-To: <20261201-v4l2-jpeg-dht-rewind-v1-1-edf8b91a5c0f@gmail.com>
-References: <20261201-v4l2-jpeg-dht-rewind-v1-1-edf8b91a5c0f@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dJ3kpOHx
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38190551625so22416445eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796141988; x=1796746788; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vmFMdhYKqV5a/0e65pYBsxg/mIfZ/tfWCnwPGT4ZFHI=;
+        b=dJ3kpOHxDcmZPXJVBwsG/MKS79Q639uW2Ky3poadxP/p1iVfJJpnBpYYah26mkdSBl
+         mCS3A+5aA9svO0Y2mbWl2DdgPFHRChBhWhIotSUdXceyREPEk3HjVMtn/USlPTeRJ/5q
+         4VyQTOrBL2lRdOkKOjXorpkrU6LkUw//UhCprUXvOw8WOQC+mLT+qTwWHNCk0I7CXDzq
+         E1ODosfncqGspSN60AF7ig1b2+OArw2xrP2KkM2+j3EBK9EZHoDMYRoLU236+4Xtrx50
+         B/lekoqqq37QzgWgVKJk/9w8Im6aZHzGoWK5YZfxn5U99HbDilQWVNY/fRGbQ0JTQhOt
+         2kNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141988; x=1796746788;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vmFMdhYKqV5a/0e65pYBsxg/mIfZ/tfWCnwPGT4ZFHI=;
+        b=2i5U6Msz5GI5eflQcy2aFKK3NYhIMtCDkw9oH/7jUQpBtoZ7rmS5suaIlDZ6NY0Zb3
+         Ojzdf0OJHMUfKfdxHqlMmC96xsTHb+lPk4IRuI+dHgJPpEx2g6QlQKWftXk2FXI2W3zN
+         7MMTMPXYsOzshlAL9CsYOsrHKYLWGaYCljUbmopBEHDxnFz5HucLlc/mKrYgNp2SDDyR
+         j+pJhMPJuQvgSC9ALXlAaCI6eYZ2o3TIhex2JJM8mGBV3AePs/ngiGLS+U3FfXMo6q3x
+         jXoJnMxWTvP/PsLRpl98moRE4bzrTrssi2SWotQ04DAMCeQaskIBeEPL5/cVK575X2Ks
+         No5w==
+X-Forwarded-Encrypted: i=1; AL+hErFnnhan4olz/6IVfCWwbkw5iC02Y7hcchcX14TLeeHf9sAcUmhrYDwiatCEIGin9thi2D/VK2UbQEjFrSM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rtNKP9fmSHoGV7VEhtdoLMQeapW0FR9odlWLCLarRHjzAgjkb
+	G6t3LTHelxeN2ObqUC2AqJhp+mb42FYUHYLxqQeMO5tvZDEP655QIEnL
+X-Gm-Gg: AZFdTZdZMn9Q/KtM5Qsw04UjKVjAONcxWDU+RqjORZtnHqzgC/d/ZewwJt0zxJBqoqz
+	ESNGIa7F7YiLZt8mQSZBCoGI0qDat0jx7gPmJ/Wv/moRowrSNdjDM566zzdqFYZQvm4S7/KLO5e
+	oIUE9uMSHNsrid+6anPWZH/Q1g5Q1DBSB/OK1EdcVmAqkCEOerIgI5azIIYdCkJfa3URVKL1fmS
+	UIjmNPfbi0aESn7Z0gc+qHuZGErVtS2Mls2Szd7b7rG87QJdPTnTDTKigSFYu48aoLHo2ebZCxW
+	LvIzreePEg51SHiS0LqgtxcpZao7G7KmI8mhedR6ntbtBft22s4Hnt0BZad1EFm5MxktJmjSG1p
+	drg2mtC5GLkEocIvtkcziJzTYfBN6FQ0Diyoy2vnjmmw6nVpmqbWTnTYvX/iApzsDSRikODDkaY
+	UfYUC1XKRFYCsV0pMuE83Y0UPAqA4VMjAmwmF33EXkpN5kdGKUGfDQ/KtzZp7q/IzMkgJs7x/ta
+	BBXFSdIgqypj0xRWeFiTJzhSzpTYAWlTXvoijOFa/MxElp3qXOK8/WMNPfXj0u7xYjIsEGhJISw
+	iT4I4HcSMIefiJUEzH2FzY2pmqdeRyKcc7O6h4DnWzmKkAP8t4BjhOJDUVzZaNAXU2Hr6XEg2p0
+	xeKPvxEY=
+X-Received: by 2002:a05:7301:241b:b0:386:b526:24d2 with SMTP id 5a478bee46e88-386b52636aemr28195422eec.41.1796141987275;
+        Tue, 01 Dec 2026 08:19:47 -0800 (PST)
+Received: from kernel.. ([212.87.193.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.19.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:19:46 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: paulmck@kernel.org,
+	rcu@vger.kernel.org
+Cc: dwmw2@infradead.org,
+	jiangshanlai@gmail.com,
+	josh@joshtriplett.org,
+	work@onurozkan.dev,
+	rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com,
+	dave@stgolabs.net,
+	jfern@kernel.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	boqun@kernel.org,
+	urezki@gmail.com,
+	qiang.zhang@linux.dev,
+	puranjay@kernel.org,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Kunwu Chan <kunwu.chan@gmail.com>
+Subject: [PATCH 10/17] rcutorture: Use writer wait counts in kernel stall diagnostics
+Date: Wed,  2 Dec 2026 00:18:08 +0800
+Message-ID: <20261201161815.1637481-11-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,57 +115,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Di, 2026-12-01 at 15:29 +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> After the table loop len is normally 0, so jpeg_skip(stream, len - 2)
-> moves the stream back two bytes and the next marker search rescans the
-> end of the last table.
->
->  Return 0, as the quantization table parser does.
+Only diagnose a writer stall when both ver and wgps are unchanged.
+Use the samples reported in the console statistics.
 
-I think the DQT parser is wrong. If there is remaining len, it should
-skip over it.
+Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+---
+ kernel/rcu/rcutorture.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-> Fixes: 50733b5b9102 ("media: add v4l2 JPEG helpers")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> Host test, parser built in userspace: a DHT ending in FF C4 gives -EINVAL
-> before and 0 after; a normal header parses the same.
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index 8b53a68865fa..3b01c2e5bb5a 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -3319,6 +3319,7 @@ rcu_torture_stats_print(void)
+ 	unsigned long version;
+ 	unsigned long writer_gp;
+ 	static unsigned long rtcv_snap = ULONG_MAX;
++	static unsigned long writer_gp_snap = ULONG_MAX;
+ 	static bool splatted;
+ 	struct task_struct *wtp;
+ 
+@@ -3433,7 +3434,7 @@ rcu_torture_stats_print(void)
+ 
+ 	if (cur_ops->stats)
+ 		cur_ops->stats();
+-	if (rtcv_snap == rcu_torture_current_version &&
++	if (rtcv_snap == version && writer_gp_snap == writer_gp &&
+ 	    rcu_access_pointer(rcu_torture_current) &&
+ 	    !rcu_stall_is_suppressed() &&
+ 	    rcu_inkernel_boot_has_ended()) {
+@@ -3456,7 +3457,8 @@ rcu_torture_stats_print(void)
+ 			cur_ops->gp_kthread_dbg();
+ 		rcu_ftrace_dump(DUMP_ALL);
+ 	}
+-	rtcv_snap = rcu_torture_current_version;
++	rtcv_snap = version;
++	writer_gp_snap = writer_gp;
+ }
+ 
+ /*
+-- 
+2.43.0
 
-I expect you can trigger the same -EINVAL by adding a DHT segment
-header to the end of a DQT right now.
-
-> arm64 allmodconfig W=3D1 build is clean. Not run on coda hardware.
->=20
-> Developed with Claude (Anthropic) as a coding assistant, which wrote the
-> code and this message. I reviewed it.
-> ---
->  drivers/media/v4l2-core/v4l2-jpeg.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/media/v4l2-core/v4l2-jpeg.c b/drivers/media/v4l2-cor=
-e/v4l2-jpeg.c
-> index 36a0f1a1b0d9..8b80f4b5311b 100644
-> --- a/drivers/media/v4l2-core/v4l2-jpeg.c
-> +++ b/drivers/media/v4l2-core/v4l2-jpeg.c
-> @@ -525,7 +525,7 @@ static int jpeg_parse_huffman_tables(struct jpeg_stre=
-am *stream,
->  		}
->  	}
-> =20
-> -	return jpeg_skip(stream, len - 2);
-> +	return 0;
-
-The error here is that this tries to subtract the two bytes for the
-segment length value again. Those were already subtracted at the start
-of the for loop. Wouldn't
-
-	return jpeg_skip(stream, len);
-
-be correct?
-
-
-regards
-Philipp
