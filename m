@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796161810;
-	b=FKucO1Wyv8fZstiQAhJERUIxOwFogwrn1EHPzhwuNiFlp5Qh4taAYFIQQzMr8P5V8ssu
-	 vUFFfcp+rG0vSCN0x2+XPBz+4OjAuWZwPxyCqXwvwj8Ud9cHMXeKhRqe9QB/r1wiqoxRH
-	 VviFcVbf/KtVD5l5u7TEKG7O979l4h1tKXXEfDcWBcWlJ08uGztlWGMClms5VS2+/ZT9v
-	 sddj/kgV+s/4qKAECYDDtaQ7Dh6cFM6YDeutyCIA9dUnLZ3YNOIztcjynbS2A5kq2416E
-	 qLuMGbdnPSOF0+zpeiIWQ4dUJvvYkhWEoV1Tz/LTXyoMKKWk3hePTX+0KymtSheIXWg==
+	t=1796161988;
+	b=fbYIVfgxnNGhRAL+2w49koWPgJ1oGXjgF3vhzj1eKyvn4to6Ly34PsulqcIO0PgXTBbb
+	 ARN0Kyk3KVLb3KEvfqq2ZAYB+s4cK2/PXtn71SHmMHBZr33u8EqfLPmACHUcm0l2iwtIv
+	 hW+X3TqpcxfyodSaSAECViPt+eyFjtof3cYb+7sRbpZ7d9ho0v5n7UoLdiIFY+NgFqLyZ
+	 KIpIgxNPQaAN/Nh+cQFvmzN/webzCoAtDnlwfnJpxSqBz1nio9p76w0NkSFXaZzbeuXUy
+	 Whf9AfBA2G3o6ypTGb2ia94ltluzAV2hnd6VWKLzdq3kptWumG5xvUT8Yuf4P9hjWVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796161810;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
-	b=jdqcjXJVIgGKxUmwDypVWkcSpcM8cFXnGfZYvklJfV0LwtjTUsvbPJ0qru5TUDcBicDa
-	 4mvuKYjG5sCu2LEhb14P9wSKhz/dnYOCeJOmW1JPBxdY2gSUXFuKv1sLMX0pI4UrH3hR8
-	 1x9NyqaksByjaSQ1k2TsXWYVB8eRg6gHyktfNIOx9KmIiPKK5A0c+Ce0O/7Ev71eqrNY3
-	 +GhaURfXOLRJu1L7RurTbZoDb1QbGYXhYvisSgpnaNe1ZjOwC2jQ5Oh4ObKIJemUfrwoi
-	 DGgnbbeLVBu5LpIN2653yVLKOF16Z4zlzB/vwsue61CvwCA+aaU5kz1Q8aDERqHYFUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161988;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=l0nyL4eTxUEHX1nhXbFQ6muOgvCcZAFr2KK3iKjtDU0=;
+	b=BSZ0WLMV+oRT/Z8/A4IMdVf4HyTcT1WtKNQI8mXMAR0TdvZx14OvkKC0A93Uum1I4i/d
+	 Ped723zudiz11kyAJ71lJT/vTrLNQpsmpLVPUjhhl51QmAXr7/ZV3nC51OQPdQwftA+ZL
+	 aHIMOoYpcc3yOsjLcXJlShnFSjKqoytbTzozmiNDUOkLWktrlc8nEBE1UWf38RDGzRZLI
+	 oWEfyG5zfUr2AkfnJJBzFjNqmUN6oaBp8ajyn5UPh0x87hgxbTQpp+aTwCc9iTiztYn9I
+	 1hgkt1FpUH5V+76dXPSO0tY7racGU1r/zB4woDNBW2CtGdiy2gSI6+id9DsRZLTDigQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=c0TUXq+x;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=XnWbYJEU;
+	arc=none smtp.remote-ip=121.127.44.66
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F31606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F31606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745FE606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:53:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 745FE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso109249245e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:50:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796161809; x=1796766609; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
-        b=KxxYGlfjKHfDtwnVA6vDwytyD9VLL+WnX6WzryZuAqavR+QEFHl3XCU/WHfPHa0aTh
-         cD6KvYZZH0xjbWie+J7Y8NCrViR/Jq13szS7UX87AWjXcpDQDqKiXjeVa5XZUcBOqBAX
-         w9viLrDSnecD7PHyg4ixryIitXpXMQz50TajfvTFr33CvXAbJwZjfQDHM2J6jyUaTEH5
-         kobKNuwnS2P/GU2a5G6ujzeUVA7pG73ZCh0Wu7dlf79nT60zzTNzLEV1kcsSUBuZWcNM
-         uWh5vo4dMTttqqhYH9zpkPVQBfGTQrG741goqRAR6vWWLY1rVq+/WkeNAVnkF/1KGQnz
-         dA/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796161809; x=1796766609;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
-        b=QtyCWtcsRrSEsffJDS0KRwasgIJ0NHYGYjzqBv043yiBHmjG4nsIqr9vU4b9NB57Gm
-         x03lLsOLI85mI9LQa/H1xakE77xeR5Eis3tnDDRYtG1iazugJij55/FPu+sL7W9YroR1
-         oJUeJ0OeCqrMEPszfybvonQT4tx/UXnxx+26HzABtYmjkBaLvsUSnpQSc4W71mIdKLa8
-         ycSvXQnJysWHSPOHp6b/asuBSAekxsy7/baTtAOq4lc139nRKG8kSMD2xR8MMlRkWNZi
-         MXLOxsO2wj7DB6RUWMAo0hJVOZVYwOf1tV0kHvareMOGEIoQ+i9TbH/ri0jEfj02pf2y
-         HYYQ==
-X-Forwarded-Encrypted: i=1; AL+hErHPW5anYYZe0WF4tYy4i/Cpmf/fTIN6C0L3B/H8SRhkVHGKypzrPk7fAmrMiMVpiiwKKlIchTrx85u27EE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tZ+gTN0/bXIEtkJciFG/sDzBPbK4idrzVX3Wmyv9PtZFowrI7
-	Xkr0wugwU4gw2kn9OErx+VuHFZkCWHUkHZxMZaKi/8E6fkO55BuRUP6hSWGxVA==
-X-Gm-Gg: AZFdTZe4B6cBZAQBwDYd6uZG3XENxC98NCDR45B0RNnk6S7W6i4wBi/vlzqpdgXWUyR
-	r1qjCzJodELzexU2w6hbN0i/UFWDyJHQeNezto2SWEHSd9j8VY6Wf6nEPxE1n3Tq2O/9x3FIBXb
-	3TY0c8svJHCmU33JycYvM/wvZf7Tasly10hPD7FFQDudqKm3wCnE6XWG2RuSVcyVCA+BW2Oo3un
-	Kfe5fPoUt+icroYhKTXHx+3d9NB5RAkA18e3FaE7uG9RWR4ltEUzCYbTDHUQvpsvRK73yHxt2ya
-	qXcr8kctfeDTbtV8ImktaFY/8A0EUdhxPCov/YcfpCwbZY22VRuBWIau4Btm9mD1kWhNc5vFQqy
-	pKsCk8W8/WLVqVmXHNeDBKDZt1DZwAvAhR4rJrjd3nlO98uXxzZykDC1fKF6G6aT3UgFYeHE4nx
-	eq/0cLozShOrxHsMb/Zx/P9+VTrgX5U0DwJecH5OcjaMl1WyVxVEz47joVpTSitFT/3e4I6Xj+v
-	U8CMQ74U3mia57VPY8/So8XxLtWbbIk6wUD7KjLaZMePhEVEhCv6GQgyCccEh0xx0Jn3l0sQ47p
-	0lZ9wfH3iFoYOWGHKZyxaaxJ/5CRdEqakuxHTg==
-X-Received: by 2002:a05:600c:64c8:b0:4bb:6848:d433 with SMTP id 5b1f17b1804b1-4bb8881d141mr724154915e9.26.1796161808855;
-        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
-Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1411313915e9.11.2026.12.01.13.50.08
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
-Date: Tue, 1 Dec 2026 22:50:12 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Munique Feitoza <muniquefeitoz4@gmail.com>
-Cc: Mathias Nyman <mathias.nyman@intel.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xhci: pci: Reset AMD 500-series (0x43ec) xHCI
- controller on resume
-Message-ID: <20261201225012.35ce8d72.michal.pecio@gmail.com>
-In-Reply-To: <179614798712.33165.6390246372882963885@gmail.com>
-References: <179614798712.33165.6390246372882963885@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=c0TUXq+x;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=XnWbYJEU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
+ Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=fe-54a0ea1b23; t=1796161980;
+ bh=l0nyL4eTxUEHX1nhXbFQ6muOgvCcZAFr2KK3iKjtDU0=;
+ b=c0TUXq+xSrQ9baHqhpiX4qdgpgbyekhLG6d0jZUwKqed0fh/ZbupM73Pm286ylBEzGSex+cNE
+ WFEfMBBMnVCVuYwQ46PIW1i+KpwajLurRA/ip5ckvI/2ABjc3qPrJjrIABUVBds497rsZ9yjNpY
+ btICneTFxHEC/MoIh7EOZgY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: MIME-Version: References: In-Reply-To:
+ Message-ID: Date: Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=default; t=1796161980;
+ bh=l0nyL4eTxUEHX1nhXbFQ6muOgvCcZAFr2KK3iKjtDU0=;
+ b=XnWbYJEUuw0mZd+yMRDuazBNxG6JGQuAxB9KK1wHaRwRL+QJ+GeAQAtydhXwjmvFygX2HoJh7
+ Q6tTOSBUlwVboA/qa/DEazYFRn6LC50HjOOT4l9cK75oRIzYQp6aczavW9wmnwwGU6JoaQv4Lgp
+ IN3iWL4pA1I0UE158bcflf0=
+CFBL-Feedback-ID: 6b0f4184cd02cb9900ce9f92:8666a0e1fe3efc14276f31be547aa16e
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b0f4184cd02cb9900ce9f92
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.66
+X-Forward-Email-Version: 2.19.42
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Cc: nouveau@lists.freedesktop.org,
+	"Eugen Hristev" <ehristev@kernel.org>,
+	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
+	"Jakub Kicinski" <kuba@kernel.org>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"Alice Mikityanska" <alice.kernel@fastmail.im>,
+	"Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
+	"Lyude Paul" <lyude.paul@maintainer.cc>,
+	"Chuck Lever" <cel@kernel.org>,
+	"Michael Grzeschik" <mgr@kernel.org>,
+	"Alexander Sverdlin" <alex@sverdlin.org>
+Subject: [PATCH 2/2] .mailmap: Add aliases for my many identities over the ages
+Date: Tue,  1 Dec 2026 16:51:40 -0500
+Message-ID: <20261201215148.535215-2-lyude.paul@maintainer.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201215148.535215-1-lyude.paul@maintainer.cc>
+References: <20261201215148.535215-1-lyude.paul@maintainer.cc>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,28 +93,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 01 Dec 2026 14:59:47 -0300, Munique Feitoza wrote:
-> On an AMD A520 chipset USB 3.1 xHCI controller (1022:43ec, subsystem
-> 1b21:1142), resuming from s2idle fails Controller Restore State (CMD_CRS)
-> with USBSTS 0x411 (STS_SRE | STS_HALT), forcing a controller
-> reinitialization:
-> 
->   xhci_hcd 0000:02:00.0: xHC error in resume, USBSTS 0x411, Reinit
-> 
-> Add XHCI_RESET_ON_RESUME for PCI_DEVICE_ID_AMD_500_SERIES_XHCI (0x43ec)
-> so xhci_resume() performs a clean host controller reset directly instead
-> of failing CMD_CRS first.
+Somehow in over a decade of working on the kernel, I never noticed there
+was such thing as a .mailmap file! Since this got pointed out to me after
+updating my name in the MAINTAINERS file, let's update .mailmap with all of
+the aliases/deadnames I've used over the ages.
 
-That makes little difference besides reducing log noise.
+Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
+---
+ .mailmap | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Can we know that no such chip is able to resume properly and this
-change won't break systems which work?
+diff --git a/.mailmap b/.mailmap
+index 32fd712cc8997..8a100814f598f 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -591,6 +591,12 @@ Lucas De Marchi <demarchi@kernel.org> <lucas.demarchi@intel.com>
+ Lukasz Luba <lukasz.luba@arm.com> <l.luba@partner.samsung.com>
+ Luo Jie <jie.luo@oss.qualcomm.com> <luoj@codeaurora.org>
+ Luo Jie <jie.luo@oss.qualcomm.com> <quic_luoj@quicinc.com>
++Lyude Paul <lyude.paul@maintainer.cc> Lyude <cpaul@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> <lyude@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> Lyude <lyude@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> Lyude Paul <thatslyude@gmail.com>
++Lyude Paul <lyude.paul@maintainer.cc> Stephen Chandler Paul <cpaul@redhat.com>
++Lyude Paul <lyude.paul@maintainer.cc> Stephen Chandler Paul <thatslyude@gmail.com>
+ Maciej W. Rozycki <macro@mips.com> <macro@imgtec.com>
+ Maciej W. Rozycki <macro@orcam.me.uk> <macro@linux-mips.org>
+ Maharaja Kennadyrajan <quic_mkenna@quicinc.com> <mkenna@codeaurora.org>
+-- 
+2.56.1
 
-Please check if commit 555040535119 (in mainline since v7.4-rc4)
-solves this - it has fixed similar issues on other AMD chipsets.
-
-Regards,
-Michal
