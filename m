@@ -1,79 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796125023;
-	b=UUEZTCZ7Jmid+GMXrphcCDl9SqccO1SCB+tiOYBvH+vhN33suM2SFM2+4OtcoGBOGek1
-	 y2mA7Vf8hm/GZBNDgWDt+OKk0+oVALdnCl6kVqbyOeVakOZ+bpoZxm/vl1meRIoenNwq4
-	 H2NZSVYDUau6U6EKrOmUZwgyDPvqLxlRZc2iSplJOm84jAycTtYnBGZU9CRQHD7PO9Hmj
-	 0k/RSrYbpxV+lc6Dsv/IUXNzD47I89Oz7V73F+vwMn3Az/w3PPLN89UiBVz9fb1IFNsup
-	 tsXMqKXxlGMZC2rqCTJ0En6/Igyn4DQ3QCw1Awp6iKt6PbZT5Ecy/scy2Vsq2ZwHVwA==
+	t=1796125024;
+	b=tLr8/yzXtk/fWtOIlvaMSyrfLdJT1S1t0Vg9glnhFkx823mxdn0TRSgRYYyKL7UjFRWf
+	 SewhHZMxOvU7xh578h5qiN3fG5XjgCQ10FkzR00YJf6qCSGbWZxZFRe4MD/VB9BzUUmKR
+	 q7L0caE/GMjbzQuQ+ScPXCiGnVtFhKAs1cNftLfERNnfzpUwznJKRmqdbFIOd6xM0/bm7
+	 cwkKxzRsP8m6Y2BhL7ro9OSlSHvyWB1Pis4rrY+KlZdSxk2wY7gPwPN+lHmiIXEdvzYiE
+	 vkHD6y0rS+HbTj59/rbfKxjnDacPy1NmRGdYrXlPupXiyZfTLYjcWURVUswWwz8SZPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125023;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2WlXmEIkQZjDSf6s0Iolfz6QT4Q+jfG3XyefmYd1RLU=;
-	b=WFOblIhvWVBzFtZef3tdjP2LhEufASslmdyWKD1q3ULs+mDs1N05dpjgDNuXP4BBMTeR
-	 vD2PRMjAYWcZW1YuDSunmNi1WHhQ0JtKG7c+clmojg7uI6nDsdndaMFog5j9g3e7IqVZ1
-	 niYRW+Ny0H4Xjjnyt022nd5jeVx9UTrW+YWPMEobdCHlG1Sb7PvFr4NRZjbHGDiDWaRNU
-	 Y1SuxkNk1TuvA/6cB4U+bmFM5gH47yiUdX2Qn9RSJAnDpYeUpmIem7UL1bPRFGrq26TZp
-	 p7BI8Su6FVZckmgXGAlVC20Ny+YUbT23FNJIaGjrU5E3zaCuDOAd5v+b0TAUgs2gXeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125024;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=4v8q18aRSxSWl5yK4R+bmYbs7cK8CSS3RVSGoCfwjqg=;
+	b=iHAFyTTskCESeTfzImD0C9G0EcptUC+c30vTduwgEadUGi8rHWFEW6aTlS2BfqJlunCg
+	 +ZtkhLX4G9if9/XPPAwiWrpm8zNVb8AQy9RSKV1TPC1b/rl9pyi+02l4tgTpLScY2atBf
+	 O26/7YDptVDTkzU3g4+yHYtPhOqkUV5RbM8rODk/UBH7dpwo3bKDiPvfJVvoxP0Vc9yzZ
+	 RgNxhcxMVeXAaFfHyVVBh1Bg/cgH9CP9Zfnea7dsVD4k/LlOQMajNMbWst8U+YOpriLfp
+	 8QXf4kxx/KtnmWG+2/RuCdRmnfz3AK3SioumPzoYlBLVYJdu/P8PeFxSanJckScq91w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J58/YGPh";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23A0606A332;
-	Tue,  1 Dec 2026 11:37:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J58/YGPh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796125023;
-	b=SXGAiLpWYRwzPEz6DS0tQzsqCr7PBg9alcaQe2S00NrNyotpJSFJ+pHBwBc3KhymPr/C
-	 vmpZQNll+I3SgwOIFkVNZwLqZMOL8ripenFcwNNse4Vci1TBK1JruguMci7PVXT2JWlDw
-	 fcx1RlafXbZQSUKyEw5RzukR/ciitR9/SW4Ww+wikX32/CRbk7MturgMrS4E6adyFNk7n
-	 aU/6J5zx3xXgLbhti9hppfwlz6LxCdktMkTRTD/EEIyGJmFlPuwbjpNS9m7VXDTJsIYnC
-	 UyPu8Mu0GM4fTUxofn6dN0uBYKj3TVEz7DD1TyosDJIUXUj38w6/oe+aUwktnN8yuIw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796125023;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2WlXmEIkQZjDSf6s0Iolfz6QT4Q+jfG3XyefmYd1RLU=;
-	b=eXrKlIW/HwDam+HfH02Df1mzK1idW74TpxZth9oNZiUA2t2KIl3nDL4HH//zmJDlguCo
-	 EvpgXRgyVyTXWWuvyANupWUJzRNOvJ2rpFIqYmL49GG6mJ/fR40z1x9Ac+41NO+l17RMN
-	 vfiu/iR+mCHTXJDslaMXTYRo0mKxoBNObaH961i33wiJqypxBGOC3lURb+lFS7juqyS/7
-	 Bc5X2ZrSRTK3OMhE6kcNyUdYiAthe7ynJEaCdsjJoCXbDxvtPIoaxj1wF9psRxwKHo9ec
-	 Wvna7O3q652eiVH2kG3MAgmv6Qa0wGXEfneTRSHUmqf72PbcFenptRof3mY1YQdAuaQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d9LVWUx3;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XAg7SHiv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4CA751F00929;
-	Tue,  1 Dec 2026 11:36:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125023;
-	bh=2WlXmEIkQZjDSf6s0Iolfz6QT4Q+jfG3XyefmYd1RLU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=J58/YGPh/bLs/jg8tqzWstbolQz7lGi1fDuWdG9PLArBUTWB5GFKFRPJUtOQeZdQr
-	 opMjdPO5to4OE1gdE1pJ2XsSuaLlnbpEbry3tw5uGfbhg7O6k0TgqsFiUsa6fnY/6Z
-	 YgtRrX34UJW8wSUXNpkNRGZ/c3hq+7BIztCoPt5ofJRREkb+jSD2RIWBmABe8WFXcd
-	 hOyr3HdSAFqZ3dwIvg17frRL9oNEQlCulVmDe3+laJBN7k9OVsi5SZbjr0AjThW8id
-	 pMXMBx1nthfhcQMykg/ibzNEQA1IS7isdzEH/hSO75cnK13ZT6hCjxOsWilDsDoEAD
-	 1nNuuNOZXHt4g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C73334ED7C;
-	Tue,  1 Dec 2026 11:36:41 +0000 (UTC)
-From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
-Date: Tue, 01 Dec 2026 12:36:42 +0100
-Subject: [PATCH 2/3] firmware: qcom: scm: Allow QSEECOM on the Acer Aspire
- 14 AI and 16 AI
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C368606A69B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C368606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d9LVWUx3;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XAg7SHiv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796125022;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4v8q18aRSxSWl5yK4R+bmYbs7cK8CSS3RVSGoCfwjqg=;
+	b=d9LVWUx3QAHpZYyD3cauZk6G8x4BQBbubPL8d4eOIEh+NnsyGXkqrnx3lPIN8Hveg0Cm1T
+	y9/9K5PvGvVq4xqMA7u7SB2oHrzH5Np6SOZ285EEJdfjgAdvr2d2CTbnQSHwjzC4FO/hMT
+	Y+RXo2qQF7Kuo/UWSdqAde29yg9Tb8M=
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
+ [209.85.128.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-656-Usupx8JfNUqYH6Qkp8_ItA-1; Tue, 1 Dec 2026 11:37:00 +0000
+X-MC-Unique: Usupx8JfNUqYH6Qkp8_ItA-1
+X-Mimecast-MFC-AGG-ID: Usupx8JfNUqYH6Qkp8_ItA_1796125020
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4d09fefd7so103860927b3.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:37:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796125020; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pYyCwi8lBkl3GDS/ObPKsFTD66PuKuzXemHqh5NOpcFabG9O5MgUcejmXC6GiGZ6fs
+         Dw+sJaLaQongzayfAaUtsClRIkVUK6rRsxCSaZAQTpd8wuhX66DE1WJ7jS/Pi8EfTUE8
+         bXEA+88hdm5fYJy6gmkN1lfcLFKWVQ6Or/BBjxHI93LtBEX4Iu4KxZlWxQ70DjjvPu8J
+         qqGryoTEjxJWxEJT5ZHnFS6cdGhdgrtRHSE8q8Yj7LUIYS3Qz/mDfXoofik5qMW5ezZN
+         Uhc8azAfvReJcSKdnqml80jfxbNgZpREDlulrGseEeXi9CIc0CoUaxvyV+cwxtk08VSS
+         1jnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=4v8q18aRSxSWl5yK4R+bmYbs7cK8CSS3RVSGoCfwjqg=;
+        fh=j6XzPgmwVCRW7LIwQ2rR+D0EIUSPi+g47HKe9CG/ROY=;
+        b=TXWgpsucHOuMLkqts7wzcN3DIq6ILO6jQOJ9kqxTH84YJ+bFt0J3eS28kVJQJDBPOf
+         ODZXoYxWqDlFCStY0AehZAnYwU19g6SRYYh2b/lNZERcWCKeQxFe0pBJ8GVLnKVXfNi1
+         C/pEKYTRsm5tYnYbtr4EZDqtzoLQEHPTQlRRI/U+AmB+2iJuSU9AOMEICB3zMrMR/Nx1
+         4SzGw1oF6eWk1pMkvlYNoNChi+Uher7pi0uYqQVKB9Z0GWuzpjBlvnCfEUh0JsU8ICVA
+         U9p++8OfCevdFYtFl4jsVoXYXmO9HXYlojPmJ1T3i8H7E1fIPITDdsISOlPi+UStwNGP
+         CTMg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796125020; x=1796729820; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4v8q18aRSxSWl5yK4R+bmYbs7cK8CSS3RVSGoCfwjqg=;
+        b=XAg7SHivFk9fRLrsTP/wDAPurswXUkau6mi/PvPkIyfPE+vz+Oda0y3mJAZV7aLf4y
+         qXP4OZSX7YLoP54MkAsHdFPtWfgrbmZMQffZU8vsia8+nJUVI084lPxDW05dPFIJ6b9X
+         AB5v5+/264OzoFYU4amo9bybXjKH4iaOe15U0GLWX0xM+xwcolVIyVRe8QgsFzMlAjzG
+         Z3p8KKS4sZ39K72YjVe+9GPbgCLMLEZqEKym1RV0QUKQUbor5MtF7ZJkV7MtyYUM4Rt6
+         16vibm0rXugz6Vn0La+HrPM6HdCh94ZPtN6u5qnx0xi42O3E30OMuY5jX2wqzQ1kADmj
+         s9dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796125020; x=1796729820;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4v8q18aRSxSWl5yK4R+bmYbs7cK8CSS3RVSGoCfwjqg=;
+        b=RfNNGKNo3nVKIccQEIzfh8z4ReoJ4Q/ccmb2cH/Q9N6f2Ahcooz1m4fsb/JDYhHjeH
+         CfoMLTHRyk2aJ+NdbMCz/dZb90qD97oSNFf3qzjDNcrvMxS6o9HagCI2aXwwrBlze6Pp
+         IhkJy0QXjElaiuYnsmYdKDEcw6NLqK71+OEBOnUT4DxsL87Ftoq9TvvD8IirwMFBOU7F
+         +LWS9yngKvnL5EkDvbkDtrhEyZoOfiDqsWPhIC3bNy+Su7zHkdPLzuzbvvL9NW71ukIH
+         S0EZ7p0RHKgcc/T6M0/OE5nLWSVkCK8j6G/Mr3tVZmbXC5X4Ls1EnNo+P9AtUohiEiQh
+         Z3tw==
+X-Forwarded-Encrypted: i=1; AL+hErH8AIAoT9Zk1zSdVqvpZqhFDZWkNPJNykhW8lU1QXhZoOv4nz8Y+7dvavPPWuBsnxz/5hgdbzMmT4YlNvA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Z06+kUikHWkNHcBfvnijHeMHL/nsx3Es6bLOSjKJtFgDgixlL
+	AliPDaPOsfMMBL5gzl226NWOGwMI+mmWe/RU/y3M2XpM8tuaoARCYUuLJOgrhtYBvqn6Xfal8Oa
+	v9gNnUl+hPoHE3clf56JrxNt9y6SEpGRxx/q08YWHnClAVZZkHnBWZaTQPLXYxWsbGCwXqGYVKQ
+	z3S2MeDitNk2u76AT0u53RX/hlPzjsH6Dq83fuhs7g
+X-Gm-Gg: AZFdTZd9srN/Jen7vqtSuh4C6JWx6V9BI0UBxnU5watOuECt493ybDrMkaNmvJ2vtHe
+	mxjevNJIsSpDJ+aSBGyZnOFpCRYuta9pea9q3RAB+59Zdgh8Mp1+5IazwXnhVqlVJX6Bs9PpmT3
+	n9ia40/71SaCX99HUFhsElV0S0Y+vHa6ADR7qfXRN9CO+63A7OmzmAFXwaL6+alVsn3ELLqDn/a
+	qXjPtb6DgI9gO1yfYtNbQonjvig4Z+RWy3KQndA0m00wg==
+X-Received: by 2002:a05:690c:9a0e:b0:8b5:106d:b5b9 with SMTP id 00721157ae682-8b5205106b3mr165343657b3.59.1796125020082;
+        Tue, 01 Dec 2026 03:37:00 -0800 (PST)
+X-Received: by 2002:a05:690c:9a0e:b0:8b5:106d:b5b9 with SMTP id
+ 00721157ae682-8b5205106b3mr165343587b3.59.1796125019646; Tue, 01 Dec 2026
+ 03:36:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,59 +122,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-qcom-acer-aspire-ai-v1-2-384ff2fe30fe@pm.me>
-References: <20261201-qcom-acer-aspire-ai-v1-0-384ff2fe30fe@pm.me>
-In-Reply-To: <20261201-qcom-acer-aspire-ai-v1-0-384ff2fe30fe@pm.me>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796125000; l=1037;
- i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
- bh=f/yfu8z3r0HO7GfgEPEHQJhlJOD5utjaeFCpC7RMOkM=;
- b=DHgJVUOZ1VoedEl/BITm5EZOQlnYxWdqu0KdSpUSo1YgGlcA65sJtEP/BxjckAiKlgOluuhJg
- 7AbszEd67GpA2I9QE62WsTz99w4SjHAYR3POh/S/LFmIgLxTNO2HvYk
-X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
- pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
-X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
- auth_id=1710
-X-Original-From: Birk Skyum <birk.skyum@pm.me>
-Reply-To: birk.skyum@pm.me
-Content-Transfer-Encoding: 7bit
+References: <20261201064639.811114-1-huangsj@hygon.cn> <20261201064639.811114-3-huangsj@hygon.cn>
+ <aw6GYtXXhsLm3Eox@infradead.org>
+In-Reply-To: <aw6GYtXXhsLm3Eox@infradead.org>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Tue, 1 Dec 2026 12:36:48 +0100
+X-Gm-Features: Aa3M54olaBzwcv7WV12CLXW3BK83yvgjO1kGM9YUYdNdRlDBztNhulPAVFS-Acc
+Message-ID: <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
+Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Huang Shijie <huangsj@hygon.cn>, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	jack@suse.cz, axboe@kernel.dk, gnoack@google.com, paul@paul-moore.com, 
+	jmorris@namei.org, serge@hallyn.com, legion@kernel.org, aleksa@amutable.com, 
+	libaokun@linux.alibaba.com, ebiggers@kernel.org, djwong@kernel.org, 
+	sandeen@redhat.com, zhongyuan@hygon.cn, fangbaoshun@hygon.cn, 
+	yingzhiwei@hygon.cn, wujianyong@hygon.cn, shijie8@gmail.com, 
+	wangfengyu@hygon.cn, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
+	gfs2@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-From: Birk Skyum <birk.skyum@pm.me>
+On Tue, 1 Dec 2026 at 09:39, Christoph Hellwig <hch@infradead.org> wrote:
+> On Tue, Dec 01, 2026 at 02:46:31PM +0800, Huang Shijie wrote:
+> > Walking sb->s_inodes requires taking s_inode_list_lock, grabbing a
+> > reference on the next inode, dropping the lock and then working on the
+> > inode.  That sequence is open coded in several places, each with its own
+> > subtleties around the inode state checks and the reference count.
+> >
+> > Add a caller-owned cursor wrapped in a cleanup class, so that the
+> > iterator goes out of scope as soon as the loop ends:
+> >
+> >       for_each_inode(inode, sb) {
+> >               /* inode is referenced and unlocked here */
+> >       }
+>
+> I know you've gotten contrary feedback, but all this CLASS and macro
+> magic is a complete nightmare.  Compared to a simple interface like
+> writeback_iter() this adds tons of gluecode that makes the code really
+> hard to understand, even more so when in backtraces after a crash.
 
-The Acer Aspire 14 AI (A14-11M) and Aspire 16 AI (A16-11M) ship with
-UEFI firmware that exposes UEFI variable storage through Qualcomm's
-QSEECOM interface.
+The problem is that in some of those loops, we need a custom
+precondition checked while the inode is locked. In the
+for_each_inode() implementation from this posting, that precondition
+is macro expanded. In a writeback_iter() type approach, that
+precondition needs to go into a callback, and that is a really, really
+bad idea we should rather avoid. A "simple" writeback_iter() interface
+simply doesn't work here.
 
-Add both compatibles to the QSEECOM allowlist so efivars works out of
-the box.
+On top of that, we still have evict_inodes() with a
+for_each_inode_locked() type loop with an additional precondition that
+is checked before the inode is locked, and hook_sb_delete() with a
+for_each_inode() type loop with the same kind of precondition. We
+could leave those as they are, or we could complicate the iterator
+infrastructure to make it fit those cases as well.
 
-Signed-off-by: Birk Skyum <birk.skyum@pm.me>
----
- drivers/firmware/qcom/qcom_scm.c | 2 ++
- 1 file changed, 2 insertions(+)
+> All for the tiny "benefit" of allowing a break or goto out of the loop,
+> which isn't even needed in the usual patterns.
 
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index fcb04441d..3e78b4c8b 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -2225,6 +2225,8 @@ EXPORT_SYMBOL_GPL(qcom_scm_qseecom_app_send);
-  + any potential issues with this, only allow validated machines for now.
-  */
- static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
-+	{ .compatible = "acer,aspire-a14-11m" },
-+	{ .compatible = "acer,aspire-a16-11m" },
- 	{ .compatible = "acer,swift-go-sfa14-11" },
- 	{ .compatible = "asus,ascent-qn10" },
- 	{ .compatible = "asus,vivobook-s15" },
+I agree that the cleanup class isn't that important here. It could be
+taken out again, but that wouldn't actually improve anything; you
+would remain just as unhappy with the rest.
 
--- 
-2.56.0
+So what's the conclusion: that we don't really want to change things
+at all? Or that we want to change things towards a filesystem specific
+iterator construct as a first step towards eliminating the inodes
+list?
 
-
+Thanks,
+Andreas
