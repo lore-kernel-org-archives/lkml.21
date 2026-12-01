@@ -1,88 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094937;
-	b=i7F1z+hECmCWuaafoudYYcRS8+QYxrFwJp6hAtHaI04yKu//Rhxai/Yv1gz5PcrUZCOa
-	 JkGOdEkWInwehBB0xCPNaubs0GyG4Eb9zzD9kJICeXpbLfaHGlVGgHoQzx/0gWy5wxh8q
-	 enp8qv9+M3ZcD1/WdWbiop7GJgAOw1vnJAPtEsZoWDF1kk9CnBrwbFlNKTVheqKyHAbL9
-	 IaLOQbVQCFZ1HzcoYSvtD2SDrX6qY+qv7QPspZ/Oji1YZht9QGYlc43eP+BQG6Itrd5SP
-	 UBoK/YDPgZ2N6pViT7DzNiK0aIuxdo4FIlz2EHjd1DaV48YvKaUYlmZTZPzuwlSpfoA==
+	t=1796094999;
+	b=oHSOqYjMPO/AyEdsawXYXIQeDfas2wJ1A/E8Fjz39pdwvCSG+UlB68k+PtaoBSDv8xu8
+	 uuKAHrURo162FQ96TK+33Gi0XzldDPZX3EoSBNkOWYpVC4H2D1qTWRpJvWJktB0prxENK
+	 C1ZWseIt3dxio5rbGCqCKImsBIR5fcFIFl2euHJP1nBpvTi0JgrTuD4UBFx3eTpVsBzMs
+	 gM7ntJr7kkBauACxFYt6i7ZeU9QYtqafkzOEpGExQqeX7Nic1ph8CAc/7ol4qnYb/X5fO
+	 splqTuRhXri3u6/C5dztHaAZ+Nbp+cSVB8HNTv4HXpbUmFsspbobGFqzr8QEhl7SmZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hJ6nEhLrNfJKTHcm7mRk0fizV0CdFlNbnpstq9jsqok=;
-	b=c72hMSSPq4wdJbaGwoSF8BjC37XMC04XaCGBHd/+mg6iU5u60wVGzIBlgBIECK9n2Up+
-	 4hdkL7IXbZd+/BPFwpJ/9b8jLZeQFrlb8vO7H0mKA3Bn4eSsN/P1OsR6jmPTZ5hQuNArk
-	 g/T8/ItlcL2ITAlZwQ3MEBOugJN/PSGctm8wcQysG7zHrUxT9WOxvZwHcjsmCOWug3hAw
-	 0ATEDtzxNfMNaZ/hxCG1qsTQJJjBNIMfFDnhTxjK36f/b+nb3HF515ftWV5XhnfS58eS/
-	 yGnN6l7HfGIM3kyQ3HJBansMnOUhQ/uc1fYfVW6GpXkKLA4+79E1MZQKYbCsM8cbGug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094999;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=z/whevkw07h1czrlZlj6h0gaGqUaww7swPR0Snp2gz0=;
+	b=AQyTHUHsHXSEe3M00R1hPNNHQc8oCX2TGlwCKdY0WHyPDyomwcUw3ufZ1tN2z+QtT256
+	 Bk6fdYkZTEKdv8cuu2nufw+Y5g992/HuWdGr56mHpSLAClh4nLqrHvqj4PQLznPbGhysv
+	 7MnFJqmQzibutrP75XZL8FckS7+43jfaFfBXCaQi4IT9EhnaUpVlwM6KnCdx+YAMiGr86
+	 iDXEneHXApXPnjoXYpeV/F/K2wM3qd/D41CXRU+xXxjfYgPkR2y5hB9bWbhJph99Y30Cq
+	 YitZkiuFIA87TzyOm4NABAWV3v5c51snHW9831yu+3qK9uoyxO1UDaUVubP2oDB/yzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWg4YGLz;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ak+L8VSQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D099A606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D099A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263B3606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fWg4YGLz
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b40283c001so2528718a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:15:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796094936; x=1796699736; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hJ6nEhLrNfJKTHcm7mRk0fizV0CdFlNbnpstq9jsqok=;
-        b=fWg4YGLzxwI1rGbmPsrvpofFkHj6yqNbilp37mK+plrISDJc46WQiDYUaf1JFM8AOe
-         IABG5Z5yw7HX3+aCtCpf6oBMYmFhRFI5dSLFE5pD6Cqn70VjphDV84CY/V8T0EVTEQ1V
-         qwwvqXQfnZ57ZL6g4ZHUby/KLwaQrcfAOnCGo2m+GK0aROjFCr7i4J5YUnDpwiUPtHmB
-         yZ5kOYFv+dJrDVwJLY71GyaEBbjiejYL/oR7/AdXnGFJc8+ahQvcSQFeaoTBkvDqdbyI
-         0oeWvzwAyfwZCyAGxwa7Owfz+OyEzdbhmGty/2hq6s9zTH53M3VhwNp32fgK+Mj8pIoj
-         N11w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796094936; x=1796699736;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hJ6nEhLrNfJKTHcm7mRk0fizV0CdFlNbnpstq9jsqok=;
-        b=M9K0auDXoir9GM2TsFmmwIN6P/Zy/vsHycpyeLWP8CCgxCtf+npFyJUvtBvdIcaSBW
-         hgs+yZI+y7imJb/5q2d7FbDa1aydtLmrlUeKBrXsYd5qBdSusfMT0djJDP6wOr/rFQyE
-         aV4DeSMvFEOxDwi+NC2E0UXG5rgkJQQodMQEvrPR9f6WMzgBOzG/1FRmEYjj2fWSug33
-         w5LP6P//LmKnvWdfc+FpTlamsmtfshZBNim9ponRJDaN8E6RP2YObFmcluFKamvSXGal
-         QZ0lOhJ5+85r6xP4nf4ewqofSwQKkb4C/K8nIxum7ZjCTPlQxNOTpkURr6T+Hj9dkePL
-         QG4w==
-X-Forwarded-Encrypted: i=1; AL+hErETHsW5yuJPqHOTzZNBShiS4EReCfGNLATaA4TRwcPQq4e+L5d6evGpMJpBVtZAiOyFxMqtiDLuHQtJchM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ip4gjeUbfGayP3brq3fwVYwUeoy+VFET2kwr7j4mU8BYiWi2x
-	wAbnSlPNzc2GNDeUQKwOAmBN3Tnw9lu7SeSXCM87AXZE2NmKYlQNYW0u
-X-Gm-Gg: AZFdTZe15qWpXEua6EywrHyPtEYjqXf4IPipqr5U0KMJ6Em6bEQOKAhiOEd/gZWytaI
-	7edj0VKwEmmxknkZtIgvh696L9FpsJq3L+oUL8aASh+gD3q+VWY8dKthvE+XJpGEJGdvmPUKSMA
-	e5YM9b+u27H6X9sYOmFOM8IOUSS2erFhnZctrVIevUZ4FehkzbivbuuyRlCMCvkIoIe0quB7oCy
-	VJef1ja9mAwCzbUelPvE0rR6TlZ+hwgpeeheMPc53nqOPGuWLMjWokSU48pc9HFcmm/Y0vEv4Qv
-	4ogO+SpMJUL+yGbfbbkqG1+S8jTfmX0JOJc28t52Vh/dXBzXlIhbHQlDtapJehPl5SaRH2N3W4n
-	Nti1TX50Ya+fCLETKJs3fMFgBn1Uk9G5evCYslkl+fzA4uwb9LdclHWN088/Um5QRtU/r5i+u8s
-	8hhWjjrhEEdAXvZVofpMw55N5sLKRkQH5C99CWY/+qZTgDI5/Fg5r1WKBySDT8Amnilh4GDz0OL
-	TbTzC3c6Dqleggdw3UxHP5eShzAadT/o5ceYDzmWsfddFjOWAWFd8j8WM1+atziyjNtqxVMcAjY
-	Bg2fQ0syCRuNm3Y2V5tTXVC1UBF6q8xw6EE1nSWiCqDsric4rJS9Fr1s
-X-Received: by 2002:a17:90b:2688:b0:3b3:b71e:b2e7 with SMTP id 98e67ed59e1d1-3b41c92a209mr33874208a91.36.1796094935870;
-        Mon, 30 Nov 2026 19:15:35 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm39559765a91.5.2026.11.30.19.15.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:15:34 -0800 (PST)
-Message-ID: <982984d2-11ab-44a1-a91c-09bed3ac2b83@gmail.com>
-Date: Tue, 1 Dec 2026 11:15:20 +0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ak+L8VSQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796094999;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z/whevkw07h1czrlZlj6h0gaGqUaww7swPR0Snp2gz0=;
+	b=ak+L8VSQjibbHllHMpeH2xJIujaJB+4XuOJs+SZZofA7ny6s9buIm0RwvDWzggiTs3DOoc
+	9CO4AgmZZwz1fBAPauiECwi0clbB6wwU484NtzmNlNF2Ju1b3VE6FlBQ2lDizt/mnWY6kW
+	zpCWHYUWzZRj/Q+i9K0cO8OnolOSKNg=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-75-w7zqztRVPS2eh0a3coaTnQ-1; Tue,
+ 1 Dec 2026 03:16:33 +0000
+X-MC-Unique: w7zqztRVPS2eh0a3coaTnQ-1
+X-Mimecast-MFC-AGG-ID: w7zqztRVPS2eh0a3coaTnQ_1796094992
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3FAFE195604F;
+	Tue,  1 Dec 2026 03:16:32 +0000 (UTC)
+Received: from [100.91.18.181] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E4AF418004F7;
+	Tue,  1 Dec 2026 03:16:30 +0000 (UTC)
+Message-ID: <abfd2add-4391-4de5-96ae-30c2a61e2f04@redhat.com>
+Date: Mon, 30 Nov 2026 22:16:30 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,160 +72,154 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 3/8] crash_core: serialize crash header preparation
- against hotplug
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
- pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, kexec@lists.infradead.org, linux-mm@kvack.org,
- iommu@lists.linux.dev, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev,
- rppt@kernel.org, m.szyprowski@samsung.com
-References: <20261127090723.741253-1-chenwandun1@gmail.com>
- <20261127090723.741253-4-chenwandun1@gmail.com>
- <6448a512-9c1a-441b-a8b8-7bf654e8b2a5@huawei.com>
+Subject: Re: [PATCH v6 05/12] cpuset: use partition_disable() for remote
+ partition disablement
+To: Ridong Chen <ridong.chen@linux.dev>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ridong Chen <chenridong@xiaomi.com>
+References: <20261129024431.2485721-1-ridong.chen@linux.dev>
+ <20261129024431.2485721-6-ridong.chen@linux.dev>
 Content-Language: en-US
-From: Wandun <chenwandun1@gmail.com>
-In-Reply-To: <6448a512-9c1a-441b-a8b8-7bf654e8b2a5@huawei.com>
-Content-Type: text/plain; charset=UTF-8
+From: Waiman Long <longman@redhat.com>
+In-Reply-To: <20261129024431.2485721-6-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
+On 11/28/26 9:44 PM, Ridong Chen wrote:
+> From: Ridong Chen <chenridong@xiaomi.com>
+>
+> Now that the partition_disable() helper is available, replace the
+> existing implementation for remote partition disablement with this
+> centralized function to unify the disablement logic.
+>
+> remote_partition_disable() is removed and its callers call
+> partition_disable() directly. The new partition root state is passed
+> in by the caller instead of being derived from cs->prs_err, as only the
+> caller knows which state the partition is going to.
+>
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> ---
+>   kernel/cgroup/cpuset.c | 58 ++++++------------------------------------
+>   1 file changed, 8 insertions(+), 50 deletions(-)
+>
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 895e8aa455c1..f31512de9667 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -1774,9 +1774,8 @@ static void partition_enable(struct cpuset *cs, struct cpuset *parent,
+>    * A valid partition gives its CPUs back to its parent (top_cpuset for a
+>    * remote partition), and the change is propagated down the hierarchy.
+>    */
+> -static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
+> -					     enum prs_errcode prs_err,
+> -					     struct tmpmasks *tmp)
+> +static void partition_disable(struct cpuset *cs, int new_prs,
+> +			      enum prs_errcode prs_err, struct tmpmasks *tmp)
+>   {
+>   	struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
+>   	int old_prs = cs->partition_root_state;
+> @@ -1928,48 +1927,6 @@ static int remote_partition_enable(struct cpuset *cs, int new_prs,
+>   	return 0;
+>   }
+>   
+> -/*
+> - * remote_partition_disable - Remove current cpuset from remote partition list
+> - * @cs: the cpuset to update
+> - * @tmp: temporary masks
+> - *
+> - * The effective_cpus is also updated.
+> - *
+> - * cpuset_mutex must be held by the caller.
+> - */
+> -static void remote_partition_disable(struct cpuset *cs, struct tmpmasks *tmp)
+> -{
+> -	WARN_ON_ONCE(!is_remote_partition(cs));
+> -	/*
+> -	 * When a CPU is offlined, top_cpuset may end up with no available CPUs,
+> -	 * which should clear subpartitions_cpus. We should not emit a warning for this
+> -	 * scenario: the hierarchy is updated from top to bottom, so subpartitions_cpus
+> -	 * may already be cleared when disabling the partition.
+> -	 */
+> -	WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
+> -		     !cpumask_empty(subpartitions_cpus));
+> -
+> -	spin_lock_irq(&callback_lock);
+> -	cs->remote_partition = false;
+> -	partition_xcpus_del(cs->partition_root_state, NULL, cs->effective_xcpus);
+> -	if (cs->prs_err)
+> -		cs->partition_root_state = -cs->partition_root_state;
+> -	else
+> -		cs->partition_root_state = PRS_MEMBER;
+> -
+> -	/* effective_xcpus may need to be changed */
+> -	compute_excpus(cs, cs->effective_xcpus);
+> -	reset_partition_data(cs);
+> -	spin_unlock_irq(&callback_lock);
+> -	cpuset_force_rebuild();
+> -
+> -	/*
+> -	 * Propagate changes in top_cpuset's effective_cpus down the hierarchy.
+> -	 */
+> -	cpuset_update_tasks_cpumask(&top_cpuset, tmp->new_cpus);
+> -	update_sibling_cpumasks(&top_cpuset, NULL, tmp);
+> -}
+> -
+>   /*
+>    * remote_cpus_update - cpus_exclusive change of remote partition
+>    * @cs: the cpuset to be updated
+> @@ -2045,7 +2002,7 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
+>   	return;
+>   
+>   invalidate:
+> -	remote_partition_disable(cs, tmp);
+> +	partition_disable(cs, -prs, cs->prs_err, tmp);
+>   }
+>   
+>   /**
+> @@ -2663,7 +2620,8 @@ static void partition_cpus_change(struct cpuset *cs, struct cpuset *trialcs,
+>   
+>   	if (is_remote_partition(cs)) {
+>   		if (trialcs->prs_err)
+> -			remote_partition_disable(cs, tmp);
+> +			partition_disable(cs, -cs->partition_root_state,
+> +					  cs->prs_err, tmp);
+>   		else
+>   			remote_cpus_update(cs, trialcs->exclusive_cpus,
+>   					   trialcs->effective_xcpus, tmp);
+> @@ -3210,7 +3168,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+>   
+>   	if (disable_partition) {
+>   		if (is_remote_partition(cs))
+> -			remote_partition_disable(cs, &tmpmask);
+> +			partition_disable(cs, PRS_MEMBER, PERR_NONE, &tmpmask);
 
+As noted by sashiko, this code path can be reached either when changing 
+partition state to PRS_MEMBER or failing a partition state switch. So 
+the call should be
 
-On 11/28/26 10:03, Jinjie Ruan wrote:
-> 
-> 
-> 在 2026/11/27 17:07, Wandun Chen 写道:
->> From: Wandun Chen <chenwandun@lixiang.com>
->>
->> crash_prepare_headers() counts memory ranges before populating the
->> allocated crash_mem array. The weak implementation used by ARM64,
->> RISC-V and LoongArch walks memblock.memory, while x86 performs the
->> same two-pass operation over system RAM resources. Concurrent memory
->> hotplug can change range source between the two walks and make the
->> populate pass overflow cmem->ranges.
->>
->> Take device_hotplug_lock when preparing crash headers during
->> kexec_file_load(). The x86/riscv memory hotplug path already takes
->> device_hotplug_lock, so call __crash_prepare_headers() directly
->> to avoid recursive locking.
->>
->> Sashiko reported this issue in [1].
->>
->> Fixes: 3751e728cef2 ("arm64: kexec_file: add crash dump support")
->> Fixes: 1bcca8620a91 ("LoongArch: Add crash dump support for kexec_file")
->> Fixes: 8acea455fafa ("RISC-V: Support for kexec_file on panic")
->> Fixes: dd5f726076cc ("kexec: support for kexec on panic using new system call")
->> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
->> Link: https://sashiko.dev/#/message/20260806101002.1F84E1F000E9@smtp.kernel.org [1]
->> Acked-by: Baoquan He <baoquan.he@linux.dev>
->> ---
->>  arch/riscv/kernel/crash.c  |  2 +-
->>  arch/x86/kernel/crash.c    |  2 +-
->>  include/linux/crash_core.h |  2 ++
->>  kernel/crash_core.c        | 17 +++++++++++++++--
->>  4 files changed, 19 insertions(+), 4 deletions(-)
->>
->> diff --git a/arch/riscv/kernel/crash.c b/arch/riscv/kernel/crash.c
->> index fe5a4b306aae..ac8df2edf2a7 100644
->> --- a/arch/riscv/kernel/crash.c
->> +++ b/arch/riscv/kernel/crash.c
->> @@ -70,7 +70,7 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
->>  	 * Create the new elfcorehdr reflecting the changes to CPU and/or
->>  	 * memory resources.
->>  	 */
->> -	if (crash_prepare_headers(true, &elfbuf, &elfsz, NULL)) {
->> +	if (__crash_prepare_headers(true, &elfbuf, &elfsz, NULL)) {
->>  		pr_err("unable to create new elfcorehdr");
->>  		goto out;
->>  	}
->> diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
->> index e6f23933a6df..bef008a0cb22 100644
->> --- a/arch/x86/kernel/crash.c
->> +++ b/arch/x86/kernel/crash.c
->> @@ -465,7 +465,7 @@ void arch_crash_handle_hotplug_event(struct kimage *image, void *arg)
->>  	 * Create the new elfcorehdr reflecting the changes to CPU and/or
->>  	 * memory resources.
->>  	 */
->> -	if (crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz, NULL)) {
->> +	if (__crash_prepare_headers(IS_ENABLED(CONFIG_X86_64), &elfbuf, &elfsz, NULL)) {
->>  		pr_err("unable to create new elfcorehdr");
->>  		goto out;
->>  	}
->> diff --git a/include/linux/crash_core.h b/include/linux/crash_core.h
->> index bc087124cd78..28e7a81cf263 100644
->> --- a/include/linux/crash_core.h
->> +++ b/include/linux/crash_core.h
->> @@ -61,6 +61,8 @@ extern int crash_prepare_elf64_headers(struct crash_mem *mem, int need_kernel_ma
->>  				       void **addr, unsigned long *sz);
->>  extern int crash_prepare_headers(int need_kernel_map, void **addr,
->>  				 unsigned long *sz, unsigned long *nr_mem_ranges);
->> +int __crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> +			    unsigned long *nr_mem_ranges);
->>  extern int crash_exclude_core_ranges(struct crash_mem **cmem);
->>  
->>  struct kimage;
->> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
->> index faa0f22dbb41..8a861a946e26 100644
->> --- a/kernel/crash_core.c
->> +++ b/kernel/crash_core.c
->> @@ -16,6 +16,7 @@
->>  #include <linux/mm.h>
->>  #include <linux/cpuhotplug.h>
->>  #include <linux/memblock.h>
->> +#include <linux/device.h>
->>  #include <linux/kmemleak.h>
->>  #include <linux/crash_core.h>
->>  #include <linux/reboot.h>
-> 
-> The order of the header files is completely messed up now.
+     partition_disable(cs, new_prs, err, &tmpmask);
 
-The include block was already unordered before this patch. To keep the
-fix focused, in v11 I will only place the new <linux/device.h> include
-in a proper position.
+In the case of failed of partition state change, we have to negate 
+new_prs too.
 
-Thanks,
-Wandun
+Cheers,
+Longman
 
-> 
->> @@ -344,8 +345,8 @@ int crash_exclude_core_ranges(struct crash_mem **cmem)
->>  	return 0;
->>  }
->>  
->> -int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> -			  unsigned long *nr_mem_ranges)
->> +int __crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> +			    unsigned long *nr_mem_ranges)
->>  {
->>  	unsigned int max_nr_ranges;
->>  	struct crash_mem *cmem;
->> @@ -382,6 +383,18 @@ int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->>  	return ret;
->>  }
->>  
->> +int crash_prepare_headers(int need_kernel_map, void **addr, unsigned long *sz,
->> +			  unsigned long *nr_mem_ranges)
->> +{
->> +	int ret;
->> +
->> +	lock_device_hotplug();
->> +	ret = __crash_prepare_headers(need_kernel_map, addr, sz, nr_mem_ranges);
->> +	unlock_device_hotplug();
->> +
->> +	return ret;
-> 
-> otherwise, LGTM
-> Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> 
->> +}
->> +
->>  /**
->>   * crash_exclude_mem_range - exclude a mem range for existing ranges
->>   * @mem: mem->range contains an array of ranges sorted in ascending order
-> 
+>   		else
+>   			update_parent_effective_cpumask(cs, partcmd_disable,
+>   							NULL, &tmpmask);
+> @@ -4158,8 +4116,8 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>   	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
+>   				       (cpumask_empty(&new_cpus) &&
+>   					partition_is_populated(cs, NULL)))) {
+> -		WRITE_ONCE(cs->prs_err, PERR_HOTPLUG);
+> -		remote_partition_disable(cs, tmp);
+> +		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+> +				  tmp);
+>   		compute_effective_cpumask(&new_cpus, cs, parent);
+>   	}
+>   
 
