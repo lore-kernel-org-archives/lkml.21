@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166897;
-	b=CXSi2po0iy1ZKr7O42FmTXWASDOtci7VI30Rer78+nY1qYHP2eF/nP6dRotXrnpPMH5B
-	 dGE9nA1E7iBVRQQ8bpN+69P45kRCT5jJXri964EmSSynXe0GBKjEwOWVa6cimicj802V2
-	 OHrINGZbkqzBI7MpGQ6wsZGbV9g8T2lKR24GdiGadVI9VT0oWzHeeih8z04m+NAOWwVGP
-	 NQbPTYBulSYns1KYKUc6Yx0GTlVjo5dTw4RvG5zjg+2ZZ0v0s5d9Yjix+ovTIrBVxVeJw
-	 wrLy7tyDo0KtHxrJw4i2o9BCYinhbhYmS8rkHqK9y6Y8e8Vd0O5SwhQQeqyUWBaM7Zg==
+	t=1796166930;
+	b=kNiah44RwF6D0IIQeb0vg3JRuKR2s+fXyi4r1BLGWCRyRS9g3PTSLouTa+cenLDMtR5p
+	 IDZqpsZw2rrRM2y7OtGPMJycwblbNGldjiUYVXdRrUbKwix9AAZYBiGHhl7XHKGY/nlrd
+	 CXf98EeNOlvjvm8hHo4nbrAcx3pkjqtGi/Hl4wSUnazDCxQYh7+YK9lndy5JXdjH5iVGa
+	 9OS+1wNb7pjQp+m9Bbaz6e10L8+GJzjHQNDaessAXEkBKoo93Swb4o2QzJrEf6JDPgsx+
+	 hLXKMVAa5D8ehe2u8KgqpwoVWzzoiSdxeB9iStvQEt9dLIzarx51k7F5fcDcgcifYjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166930;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MMyHKBXz5rWM8wHOByShqOoIL/827ZOxBfkUh0eq1ow=;
-	b=BKSaOjpe51EoCRCF7A/F3DuGjg8DHd3Ri/TMrrseo9arDHc9P4xPmMk07rGloqmjkBkc
-	 o6S+cYt5xJwzC92W1EgooHDi9cFX101tqwNQZ6KlmQA58HyPTwxfhDVk1RrL6CF7ylcMB
-	 f94NV/rF0EW7ZiPx/1LC2xfDzcabt4ZZpc9HZFIgq7mXrVPYZdR3LZmZnZF99xFuj/Ktr
-	 CCgLu7hduH9hN8+lQLX03D86uI06LDIG7kPOF31LOqQLXuzCAudTlfeJIFwUS4BnyUaKB
-	 1myUKty99BaAOqIQuA/lZrtx6Wn3iLUh6F6gEoSrIyXS7oUTzjSrf0+WTeZMcrdcBhg==
+	bh=b4qANDqHnQUbN4HxlJf+UgbacVjRCMOAJLQBlogjlqk=;
+	b=gbVaZAw19U5RXqehz3WWvZnqHLIymfua+zulnG56F38PvIh3BBS78bsZuyOVUNp5Zrgm
+	 E41MJ1uhAmSlvcVIappIktaxBV/+g67FPesrYNJwCXwbcB+M91iIEcYJlKk2vjD3Qlz8P
+	 p/ZjgbL3jUDJB1KX+W/ZLnbSrkcSxNjDDkHdvjDa/C0037PrTiQpJJfzRKVYWQZ2F71Vm
+	 z3qn0lFMdOcE7b6Ne7qbXYE3I1pRTk+eTJ+lTTehrUUWteatn5+HkwODjLu5JvdWEJ4vR
+	 5FcrVK5hFu2C4jfoBovoYRuVJcjOa4IdrRHZ3Z+HYTOO68aaE4rQ4DI1xkKKA5bMgZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElBrqVTR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHl12WPn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30553606A31A;
-	Tue,  1 Dec 2026 23:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1E8606A31A;
+	Tue,  1 Dec 2026 23:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElBrqVTR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3081F00893;
-	Tue,  1 Dec 2026 23:14:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHl12WPn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5AAB1F000C1;
+	Tue,  1 Dec 2026 23:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166897;
-	bh=MMyHKBXz5rWM8wHOByShqOoIL/827ZOxBfkUh0eq1ow=;
+	s=k20260515; t=1796166929;
+	bh=b4qANDqHnQUbN4HxlJf+UgbacVjRCMOAJLQBlogjlqk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ElBrqVTRFapO26T1brqcQCL1YLtAR9CANkMrnUjk40d7ENdi53xZnjhUH9BvINU0+
-	 GHm/BV2hiRiPzYB5m5+6KFU+ljqk0WvKe6nAmQ8fGBYmQ1RNyW8RuZZZvW2FvPWAcC
-	 xs8979Q91DN7FU15d0AWU/VJt6sAIqrFOOFkKp6iXQZIE0z60ziN3rGFdxdGhg3QRM
-	 k1ToBQi3mL3sGl1aC526jsI99j0lSjXu0FkvxtnfnBuN86W156MlxxcL0bqbT56Zga
-	 QTetRxgXzaqZVd+ReQ7v2gQbag8kDjYYvToIsi3wjSTTGX8rpPpQrSL2Vf7GdK9+qM
-	 AP+rRDWJmfbvg==
-Date: Tue, 1 Dec 2026 17:14:50 -0600
+	b=GHl12WPnUkco4O9hRrEMVPfNzIb573RhRAq2wI+tYZB/vteiXA0YNv0fAGnmaYxlf
+	 2XeUpy+JTXBTqkz5piurcrmIIR6IbtixMMVGVKvFwNDQsurWRMRlvBrTdBFDt2ECr0
+	 ESDlGQgYnKWQznrnRa5fL8c7WUPdFyz1kngvRK84aZVFQCtzS9m180Zl5X8OOJmuha
+	 ciqGSHH6DrldfR9F5XBNV8yDxSCA59lx3IVxNa262QMOJ5a9wTpcjoxTg2xPCqOuSh
+	 tNrE6VVm7iepBIkcipc8ESpSpBjmMpd4iUP6BMYhfC9E7pzU/qPWujFQyf1DT3IEmC
+	 xdSUIFxk/RYog==
+Date: Tue, 1 Dec 2026 17:15:21 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Viral Patel <viral8854@gmail.com>
-Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	David Lechner <dlechner@baylibre.com>, linux-iio@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
+To: Michael Reeves <michael.reeves077@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, Sven Peter <sven@kernel.org>,
+	linux-kernel@vger.kernel.org, Stephen Boyd <sboyd@kernel.org>,
+	Neal Gompa <neal@gompa.dev>, Lee Jones <lee@kernel.org>,
+	mfd@lists.linux.dev, Sasha Finkelstein <k@chaosmail.tech>,
+	Conor Dooley <conor+dt@kernel.org>, asahi@lists.linux.dev,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>,
-	devicetree@vger.kernel.org, Dixit Parmar <dixitparmar19@gmail.com>,
-	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: iio: magnetometer:
- infineon,tlv493d-a1b6: add TLE493D-W2B6
-Message-ID: <179616689030.523721.13562427863727053095.robh@kernel.org>
-References: <20261121-tle493d-v2-0-92d7e57cec89@gmail.com>
- <20261121-tle493d-v2-1-92d7e57cec89@gmail.com>
+	Janne Grunau <j@jannau.net>, Abel Vesa <abelvesa@kernel.org>,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: mfd: apple,smc: Add t8122-smc compatible
+Message-ID: <179616692071.526034.6276712327130238682.robh@kernel.org>
+References: <20261121-t8122-smc-dt-v1-0-898f3f5d6228@gmail.com>
+ <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,25 +65,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121-tle493d-v2-1-92d7e57cec89@gmail.com>
+In-Reply-To: <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
 
 
-On Sat, 21 Nov 2026 11:25:10 +0530, Viral Patel wrote:
-> Add the Infineon TLE493D-W2B6, a 3D Hall effect magnetic sensor with
-> 12-bit resolution per axis and an integrated temperature sensor,
-> accessed over I2C. It is a second-generation sibling of the
-> TLV493D-A1B6 with a different register interface, so it gets its own
-> compatible, but it has the same supply range and the same /INT output
-> sharing the SCL pin, so it fits the existing binding.
+On Sat, 21 Nov 2026 08:34:16 +0000, Michael Reeves wrote:
+> From: Janne Grunau <j@jannau.net>
 > 
-> The A0 to A3 variants of the part only differ in their default I2C
-> address, so a single compatible covers all of them.
+> Add the apple,t8122-smc compatible for the System Management Controller
+> on the Apple M3 (T8122) SoC, which is compatible with apple,t8103-smc.
 > 
-> Signed-off-by: Viral Patel <viral8854@gmail.com>
+> Signed-off-by: Janne Grunau <j@jannau.net>
+> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
 > ---
->  .../bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml   | 14 ++++++++++++--
->  MAINTAINERS                                                |  6 ++++++
->  2 files changed, 18 insertions(+), 2 deletions(-)
+>  Documentation/devicetree/bindings/mfd/apple,smc.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
