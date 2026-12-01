@@ -1,69 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153073;
-	b=2bkRfjNKOGqA6iGcTxWCDw9C01s6q/Zrk2tKSk18Og45gGMR3+RwoL2/qJlYdbLHzFm9
-	 xuBUW+oAVEgLX1O7yverzI26t8Bw1lcPdHc0Iq8NTPW0TotVZPrKWQ0H3eKbkpDNDKlM9
-	 6pYr4AMp+8gpN/5KDDfrdPpexX6Aenv2H6PrDynMy2/S84OTmB8fJX2i4f43Kkg3FqI5p
-	 szCWusEl4gCSeFELieEpDGr7IGKLRMxcKxB9xPvN6e41Nar4exmdzjMt3B9ENcZfYIChV
-	 aupCDqIobxSPntTWaTTagajBJa1mQtNMitWVILoNsdE6M7rcH6NihPwhpvTqdzJGlNA==
+	t=1796153080;
+	b=CaI7vgk3f2NrYlfBseCRXSI1wZ2LJNxHaPKnfpbtamky8my6AVSZ3htecxiBuaqG58NP
+	 9K+JRqpXF8bKPwfNoBK2YxYjUkADvut2h/2nEMplPj95mx5ktN0I/L+wFuhnaYtZY/heD
+	 vFAVmNQiazGpbOgXoOCSnYYZmK8Jn+issVqn64mzdFmil3BWZzgfqVreXP1s/JpyZEZ7U
+	 mNiNErwElUbdF0wm04ecb4TvgmADGwi1CcY5snXo2Fmy7w1sXCCqals6exCJYBt9KffZQ
+	 fFYknYFbYjD5FFhcor59DuV4V5t/j3msb/1oEAKYkI9CI5KxXur+vRVaDPUjZxuIlZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153073;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oJ+KLyh3jEtoe1J1MrVFlQgurBaqizqyqJ9C1GIXxZI=;
-	b=nS1OFMFdx67yd3Z5NimRl98GsTeEbgsX4WWFriN9Ygf7zYEqK/CJyVp5jSad6Wbn2c0F
-	 TVe7zvv01nMi4B6FgFYYV0uzs3CGKSCM77aPK7hi0qiF5lu5fwnGsF2JMVYFjjZnnXLoh
-	 ysUHjsS7lhBmDldKQCWjSSSTyKPh49Pl7dQE3FmOmL7D4L4Nh6zkqulWHwnugmq+4OvML
-	 xG/ddVGirkjDr3tXgtnxmdIEMdbLDjZJghZO3T6pEpDxa5zQJTVUzICA7GBVzmyDVt2fP
-	 4OAzxE8XH4KSTgDHez6W7Q29Yk0UGmO9zk1FhGvDr1kUzK6zfT0e8wDl+zy02PS1n1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153080;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=CWm9M5JW03vRLFcxQwD0Y7liZraU/AOX4lfWLL/xuOA=;
+	b=L9CqMnXINfZpppelnjEA51owzkSBTT2qH4H5l++wIV+ZDiOkQhvDNPrvNzV6WH6fAcYp
+	 +kLPnaaDvxFxJFrNzbBbGVoFYvje9I3vrLxYRxXORPBtBC5mVbAQ1IXBtgzVqAFBjAXBd
+	 XK9ExbZ+txhjc/Kt1XssLcOXMkKAZyaAQjKnH5QLPW1lokpHEDy6yjSTCBhiYd53/w2O9
+	 1dGT/WO/vCjeUNJTveTOH4rZID9E5NdBAVqIrZq4+QlpRShgSUZfAk0V6WFGh/EQk81gi
+	 F4mPQzDq4b7fWid27noX/HV7L0wdaF3vZFB1hbnBg4VySfttdGV6jOxLTPYMddYBr+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXwjhVWL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rFpNYUWa;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5DE606A31A;
-	Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C97606A32E
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:24:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C97606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXwjhVWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303281F008A0;
-	Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153073;
-	bh=oJ+KLyh3jEtoe1J1MrVFlQgurBaqizqyqJ9C1GIXxZI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SXwjhVWLd+qaPe2XDYoRT9/tPN2lo055JL2GjoDmGhhbXOuCxKQFzoI9a7w4/o/S3
-	 28SZa8hIXpllZ8a/C3etIfK6qPsKNJNU7O3y+Qa3r7D8Jw5xtu6NqSdj38iP//XS7Q
-	 zBACZ8OWMmUs5IATOzQM5BKHWyS6FszuteuOn1VxxVzAboOKMo1AOt7V2A82E6+aOv
-	 7CzAmqc4e2drKsR1lbXKdyS7ap49ImwF5hTXWPtupxFneX02H+F0NBa66Za7a9qlI5
-	 XJO93U2C2LZ0dRksgEywZMGYJBtR252qD1URO5jHsOgnB+vrt0y6eiZMaVmPYFPgtF
-	 92rvndn+FoMJA==
-Date: Tue, 1 Dec 2026 13:24:30 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
-Cc: David Airlie <airlied@gmail.com>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>, devicetree@vger.kernel.org,
-	Simona Vetter <simona@ffwll.ch>, freedreno@lists.freedesktop.org,
-	Sean Paul <sean@poorly.run>, Bjorn Andersson <andersson@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/6] dt-bindings: display/msm: gpu: Document the CX SMMU
- aperture region
-Message-ID: <179615306949.2983111.9123834762934555522.robh@kernel.org>
-References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
- <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rFpNYUWa
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	by cmsmtp with ESMTPS
+	id YMSmxVYdEV16IYTSxxz2G7; Tue, 01 Dec 2026 19:24:39 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YTSkx5xCu0288YTSkxsNsy; Tue, 01 Dec 2026 19:24:27 +0000
+X-Authority-Analysis: v=2.4 cv=a5Iw9VSF c=1 sm=1 tr=0 ts=6b0f1ef7
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
+ a=1XWaLZrsAAAA:8 a=pGLkceISAAAA:8 a=bMVnmMekC2mqEqBlU7gA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=CWm9M5JW03vRLFcxQwD0Y7liZraU/AOX4lfWLL/xuOA=; b=rFpNYUWaLXw9
+	IaYdmP8xgUF+xgZKZ8zOpl3m4zvUOT3SZVR/eIPxRujZs1Ymfv+wJ33s91hcjrDd/yDxVo2FYY7du
+	uHkBH7jZZuQ2IFX1QEdy09joVnbRK+6Z5MIekbj60gHW1otUxzg0CEg5PxcKEn2g0YJB9jtdi3d3l
+	ZdaqhphORVWeeB/dwDzIc61/RtkOq4z7pK8eBL/3bj+5afs89/Hddp7BQSW6nLPsm3YTzb7uAQSs5
+	wJOk2OfRsNcN2pbzA4yv/LvGgEM8ZIItsObBlt9R1OXXzapMJlVDTTplNVz752S6ed9OdNVZyZOj3
+	EDrgGVApqN1Se/Y3GqcrnA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:43194)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYTSk-00000001Leo-1ML2;
+	Wed, 02 Dec 2026 00:54:26 +0530
+Message-ID: <c58ee0fb-72e6-4307-bd8d-3921f458c661@roeck-us.net>
+Date: Tue, 1 Dec 2026 11:24:25 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,25 +76,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
+ watchdog_ops
+To: Matti Vaittinen <mazziesaccount@gmail.com>,
+ Ian Rogers <irogers@google.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Lee Jones <lee@kernel.org>
+References: <20261130225410.98349-1-irogers@google.com>
+ <20261130225410.98349-3-irogers@google.com>
+ <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
+ <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
+ <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
+ <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYTSk-00000001Leo-1ML2
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:43194
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfCjj7lm7DhWtTxGEY2ZqlFRfJcqf2/LVpgv6gcReSeSnboK1LVHTAPxD8Lm8jrUP/64UbuKorHFxrRoL/KJvMyQkEf4LXVMCgSHnSXtKKqWX4jGxLTb9
+ 77lYhcTLummicIbZhq5MwyszUPbWdOgX81sChOfwUQhKMpzL0dT/Hwc36hO7ErMhvO3Az67otSKwE1XU4mou+r/taNyWE/1KFrmv50uCru76ILxf53bEQGJS
 
+On 12/1/26 09:43, Matti Vaittinen wrote:
+> On 01/12/2026 19:19, Ian Rogers wrote:
+>> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
+>>>
+>>> On 12/1/26 00:03, Matti Vaittinen wrote:
+>>>> On 01/12/2026 00:54, Ian Rogers wrote:
+>>>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+>>>>> watchdog driver module from being unloaded while /dev/watchdog is open,
+>>>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
+>>>>> try_module_get(NULL) succeeds without incrementing any module reference
+>>>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
+>>>>> while the watchdog character device is open.
+>>>>>
+>>>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+>>>>> require_explicit_initialization attribute.
+>>>>>
+>>>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+>>>>> Signed-off-by: Ian Rogers <irogers@google.com>
+>>>>
+>>>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>>
+>>>> Thanks a lot!
+>>>>
+>>>> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
+>>>>
+>>>
+>>> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
+>>> or by moving ownership out of watchdog_ops (no idea though if/how
+>>> that might work, and it sounds complicated).
+> 
+> I was thinking something like renaming
+> devm_watchdog_register_device() to
+> __devm_watchdog_register_device()
+> 
+> and adding a macro
+> #define devm_watchdog_register_device(...)
+> 
+> which fills the .owner with THIS_MODULE and calls the __devm_watchdog_register_device().
+> 
 
-On Wed, 18 Nov 2026 18:38:27 +0530, Puranam V G Tejaswi wrote:
-> The CX SMMU aperture is a register block in the GPU. It holds the
-> location of the GPU SMMU context banks that the CP uses for pagetable
-> switching.
+That would only work if watchdog_ops is not constant, and I really
+would not want to change that.
+
+$ git grep "const struct watchdog_ops" | wc
+     152    1059   12427
+
+> Not sure how big of a hassle that would be though.
 > 
-> On some GPUs the block lies outside the existing GPU register regions.
-> Add it as an optional aperture region, so the driver can program it on
-> platforms where the secure world does not.
+>>>
+>>> It might be simpler to just add a check into the watchdog core
+>>> and ensure that the owner is set when a watchdog is registered.
 > 
-> Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/display/msm/gpu.yaml | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> I was considering this but if I understand it right, omitting setting the .owner is legitimate when driver is built-in. I couldn't figure out how the core could check if driver doing the registration was built as a module.
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Oh, I don't know. I would think this should be an acceptable burden
+for the (I think) two watchdog drivers which must be built into
+the kernel.
+
+Thanks,
+Guenter
 
