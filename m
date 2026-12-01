@@ -1,94 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106041;
-	b=R/z7BPOYCuATvDaPhltDDya2dKbXyGq7w6f/Itdzy7muSck9zPTw5PoJtEuCqIokT+XK
-	 PfAdUZV5ekvCl2pdqgoCF5D9RD7sk9z4Cz/5VCx6/xDy2l5FmD99ZdH47gW3LWw8zSaeN
-	 wKMCKBEpPFNahka9opQffyV4m6jLBt8alicscQr2d7k5Bw+fuBoPo5bw/O08TwufpwEu4
-	 0+FK3xo3ZCUXYpQM7yvul+1e8rCE/vWulBEc8v5rVorEfjieuDJOCsHmAusXLcFrLNF5u
-	 MFzISOCaEfumlqi0heGh1VOJ0wmNitNAxgZdFqK6BiGs2Z6G9f5/6Y9qwQM/xTWea9A==
+	t=1796106049;
+	b=j28PX5ZlDvjB9ywy3XCf5RjTkvL26nmwj1lZuUCE1WVS1r15FLD+6mESiRBT1q3f3uJk
+	 z6YMb3il+Ok+IG6aEHBiEHkTHp4qIv70wnkS4tquMYbp/4/fF4OV0wp6Ld0/mnL8hFgPj
+	 kLGrEmcTR+w+gukIy9MGTQxcRrXuz14TArj9BlKy29NuDKnYdpSdoM7/MkCt9Q/HWvE1o
+	 PKzOOXgiq8sZMQA1mCGAKvq4K72vxMjh/2dTqBkHhb2Ekj3Up6/RWtOnhe48MXngggSHX
+	 Kno/QeUi25bQHlkG/BRHxNKWMY1F4GbRkz3bmFxhKTUPiRpTZyWv/gtUt2HPHF9F0cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106049;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6zPJe9+bmRjMOmMs4Mj0KGDqJ0Rvtuzuognr9OtCzoE=;
-	b=HLCDi+6a7ehU2X68n63ocqfmrPx8wtER6Pf0p6wcSPqbkx2osCq6NGumIoZT372X2qMG
-	 4Rf7a2SSJda+B80xC3rfs1woNET8KLqpRBcoVwcEgJbLcT9NAhxuFuV9VegsqEJWviBSi
-	 nGhfaYagkw2ai+tUfZ5Xpo0tPil5UvFwVFdy9bemdRYiNodtFOvF2xkdmO5eWosD9K+8i
-	 ISl7dV5ZSPhbUOB2CkGslEnrkQMJ8WWajbi1zD/9sSjOxFnzdHTIVfBP0/SGW77G6goqp
-	 hyCIP1u6m0yNNkyp0ASQefCqhKmpplkVk28D5Lzqvd2ub2TPlOeq6pPXZHUBYcnpE6g==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=aD3NUj6t3FPd5o/A96s17axoAyoWdySQyi70pLBRWhI=;
+	b=uIcdHuLSKEMUfnLomCxscEeG6yvbjcSyi123jl4+HHNsrHw258WdnOWl8ClDF+NtrP0G
+	 0sxUDpV9mYzVU9is6pHsgG3ejqhR5eciXNPQ/5L8S2+5zQGHy2UUVATFzn1qTWYSGOchi
+	 U98wH6OhGwdRAHOLp7DpdwQxGoLIHGwWSCfOLSs8WZEaaOKumervSQRvlK4hBnGrH+ckF
+	 o5drOSPn7MlyIxm3VfNRWWeVtoqTOWhHQLopQSa8ngSLwE+AnCiA8+x5CyOwNTFAoXe7H
+	 3iyQJTnuhgwfyx3tX2L5D+2Fl3PVRxAL4dLxJGN6vaw/5ldEbI/9t43Txr7ygvKf+fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DepwLGY7;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=g8q4wuJc;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8930D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8930D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC799606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC799606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DepwLGY7
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso4193099a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:20:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=g8q4wuJc
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c344258d79so2101938e87.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:20:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796106041; x=1796710841; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6zPJe9+bmRjMOmMs4Mj0KGDqJ0Rvtuzuognr9OtCzoE=;
-        b=DepwLGY7oXraZrauCc4GGd7akpox+OWQGqBEXdkZ+MOUDpy3shWeDdAFGPPGXcZjOt
-         4K+st6EWWlsgI4SqVDm4E93//aVM+AxgPxqeWnoqxCkNNXftbkvTgTgKJ7qiJ1g1+BBK
-         nxNbqaXjRsR5gIsUvedblO/wBSjNv5ZLt8do6NcN+sy7Hk3C38rmBiQvJxkNKfJAFS3r
-         EOfGtHRF1GmDVpY8oqaRMbCr9cooi1MiauzqJRTCECesOFE1xd2+xyLVeB7zJ/pENK1t
-         UMoY5y17ocpSM7F8LbfzizV1MFe7vQF+TR3VciHc8xTPId4zUIYV2rmcSwS7t4eOA7Cx
-         43zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796106041; x=1796710841;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=chromium.org; s=google; t=1796106047; x=1796710847; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6zPJe9+bmRjMOmMs4Mj0KGDqJ0Rvtuzuognr9OtCzoE=;
-        b=v5PhaReipr5jC/vpBwjiGFOPEdtFjAP8BvcRF/mwHQvZPvXZ+vaVNtgZ92HYi3LLXW
-         szkzpywYfe44RbL4kusG2a9S4nUZiN7Tr24S3a3YS2jztWrw9boEJrDjQB/Kka3J7lQN
-         cHTTQm3No3sp/jsElTVSzXyVW89rOzppkqSAn4QNXwyQiitsgidKIgk41y+pPKOEl6G9
-         BU2hYS7wGCvFYDjoOlqHYsLuSLwqhiw9EtgNSmjMdeHtLHPDQwK8qKSx0kVr5zfWrn9A
-         JM40zPBdyEjTTd+tKVD+hWJX6bGelYRZnBhpuA75dUeFS3eVWZAcswOys+na9PvRcN5z
-         fiNw==
-X-Forwarded-Encrypted: i=1; AL+hErGeH5mu5DmAAJxGy1oPpDbfXikqRW0O6CYJUZxlk/ymCyudiIp82OGEywWv0HKZKLnPzW5vTiAlLXma4/s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KDRJffmY6pyKYSKpeCTww+geTksnjTzE3Qne+ygl/91oZ4Vpl
-	Njgl0O+9wzgN88sSoitBmsxXtFGJphFSrGBVULXJrZcI0+6l+eIQMloU
-X-Gm-Gg: AZFdTZfud8lYlnYhGoUQyWj5Lz96Vux28z26tZ1t7xkRfZX9tfvYXNQ1/7dmWLhrjG6
-	sW0X8Ug6dlWO7P4W4xff9gy005/Q7DmcAIDxukVJpcNP+/kA7TgO2QGHvyZss3jx6AN75Z614oD
-	GS0i22ojZj2VEQ1MxnuHHPGyA3Q6CSxgFCYcRZfSTUcHpH374fDrAmVJKxmD7+AglZkuFQsubps
-	umeT98pfLO70xZQd1B/mTeqf0bMdPbjcQsh13xMjnGNsyiK3WFGnb6duaFHAWjkbgxyCB5qk5Qu
-	N2GmBadFOnPLQ9b1RcrrePDTCMz1L1nbfAtTxUEKLHITVB4rufujW1nYh+goF+jalgpP5eOf8Ip
-	MYF+3BxESgwFWxmkp+ozIg+c9TTGBg39Y0p7Sp5lBQPszzHdC6Zk8HQquFvR1tq3LeWZry9xla9
-	+Ds1GOgKh+nk1JJQGFgc1OWi7i1WCwpM84vhxiqSGtOVuAncioWQKxi4sK2ef2jRDyNuuvBoCtS
-	PPtb5qtoP4fNmAfPp4zs99KLdJx0pBBhK7+FW0WlqxN86MXeCMn2dcn17Lb9v5/rc5kWSwcq/Pl
-	NxpFtB7rUR4ndRhxo21IZgteel0izl4m3t9u/O0zikQKIf8w5ZVrijYX2O7MdbEYo5AB3CJQW0G
-	ui8tEy6TX8KDLdsUVj7J4DzAK8aIE
-X-Received: by 2002:a17:90b:2701:b0:3b4:184c:c20e with SMTP id 98e67ed59e1d1-3b41c7b6809mr32464038a91.4.1796106040780;
-        Mon, 30 Nov 2026 22:20:40 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm57913883a91.3.2026.11.30.22.20.39
+        bh=aD3NUj6t3FPd5o/A96s17axoAyoWdySQyi70pLBRWhI=;
+        b=g8q4wuJcGb2bm318BMh0wi6Yo3nfyFH/SKoovL+WMWRzxsNKBOlYHOP1Ti21ZZMAs3
+         HOH8c9Uz/EP1397ErDTgC2lM1H8rnEisqJr2Zhdu9oVtBhnVxXFgsuDcDVTguUNeXTDV
+         o96wyujRLCtCsTmS/Jd+ys4xZQH6WOhQV471A=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796106047; x=1796710847;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aD3NUj6t3FPd5o/A96s17axoAyoWdySQyi70pLBRWhI=;
+        b=AuQWCSat/WNgn7UqGb9yF9ey1GVlQZu2uv2vbsF/9Ne97DO0LAA+d4Dsv4hSWlDZnK
+         2smEqQ4Mzt76uIHeO/4E7aFMAROHtWGYu79bPeHheJTqSnEvfV50Yas8lh80aKs9NEsq
+         TpRDqjQYhueY5HGBB6sx0vEL56deq1m1sNPlWoNuOKPQIH199s/Q62fNaAlYWD0dpguh
+         wHqdNWxmg5FI58RX4dnoXm0pA5Fux+OGE777zInaUJm8UIYtr3rwhHO8RMEuF9ypLNA2
+         alGWaVI2xccFuhdiMBGb+7AWkzsLChXDTyMkvksF12LQ/R8LfsWocY8fzEIuY7xXAj38
+         Fhow==
+X-Forwarded-Encrypted: i=1; AL+hErEldMgujMZWt9z5rteYsLG3Tsz6PW4/Uy2HF30PFuLQ2oXQ4SG/OlpbyxWFWrXoGleuq+JxHRn0ory/3ak=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vCZIoiOXt1YgcDAbSBObHXPq4nNbQILJuQekkVRfqki5VivLX
+	Q0zjY/JboozmOMBw+SnIlo09n+msabUFBwtgr9nL93SdWEDlgw4fZ24Moa3tPmdh6g==
+X-Gm-Gg: AZFdTZfesc+Ey3iNE1uo5Q6Z2Px4qoZ1yEn8i06MbX1xPlU7Kn+96siwHc/UxWoDWtA
+	KvhGwaMGhEEKAXZwm1vTEYE0NsBws+Xr3NojKvks5sYNLmBkIt1ucKy+qnU/zgexgUq6F8XxJuH
+	NvzgiVA1hscyLcAtFGM7DHsiamBRh/req7Ai5HP8i6R/c4oG3QL6c9e5I83Jtnxp+l4yyigIFvF
+	7wuLG0GXOz+LUERgRfQFJgN90v/pQmF7Wzn46opnRCcSKQABw5KWpdfLPcVKkEemTDXTfzE3xzI
+	fHrdC0E9F9Y5V7AsRvq2c4UvRWAKUFVUSEIHhyD11Ge7EafMwCgqwuT7dSmFrVyjRANGdfKYBUy
+	mJI806u8jP05SI2ePQNQmCU/KeXOO31y3YOj0NUIrTvCkavosE/FqdCER2tyGts4KD3VoPzmfrH
+	uwiI9BxzcCRkyqXJ01QAUSTsbzblz/X12+OjCr4dtnWP8ycrmUUBcreP9fjPzbYCm22zP834WsA
+	+/vdnUyvNzJR9AkuvYLDWHowzoX+AWf1YvBRWh+LXFI3IqqECtiab2gxQcLgkh72/GzBfiBuw23
+	NzQipdrUz+EL6lwatxbLJy9ycOC+3I1dcJKXmEQliSojk3NHS7dR+dqZ27ixIltPwVmTQAlDn7C
+	ragdiw7iHVw==
+X-Received: by 2002:a05:6512:8391:b0:5c3:17b7:62cb with SMTP id 2adb3069b0e04-5c317b76356mr4244146e87.34.1796106047258;
+        Mon, 30 Nov 2026 22:20:47 -0800 (PST)
+Received: from ribalda.c.googlers.com (214.118.88.34.bc.googleusercontent.com. [34.88.118.214])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0176fcsm8663364e87.34.2026.11.30.22.20.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:20:40 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] leds: trigger: tty: fix overflow in ttyname show
-Date: Tue,  1 Dec 2026 14:20:37 +0800
-Message-ID: <20261201062037.880601-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+        Mon, 30 Nov 2026 22:20:46 -0800 (PST)
+From: Ricardo Ribalda <ribalda@chromium.org>
+Date: Tue, 01 Dec 2026 06:20:44 +0000
+Subject: [PATCH v3 2/3] media: uvcvideo: Sort all the uvc_ids quirks
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,59 +89,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-uvc-sorted-v3-2-a68b2f3afb08@chromium.org>
+References: <20261201-uvc-sorted-v3-0-a68b2f3afb08@chromium.org>
+In-Reply-To: <20261201-uvc-sorted-v3-0-a68b2f3afb08@chromium.org>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Ricardo Ribalda <ribalda@chromium.org>
+X-Mailer: b4 0.14.3
 
-ttyname_store() keeps whatever the user writes, without a length
-limit. sysfs passes up to PAGE_SIZE bytes to a store callback, so the
-stored name can be 4096 characters long.
+Create two sections of quirks, one that can use
+USB_DEVICE_AND_INTERFACE_INFO() and the other that cannot.
 
-ttyname_show() prints it back with sprintf(buf, "%s\n", ...). With a
-4095-byte name that is 4097 bytes, with 4096 bytes it is 4098, both
-past the PAGE_SIZE sysfs buffer. Reading the attribute after writing
-a 4095-byte name gives:
+We seemed to have some devices out of order. Fix them.
 
-  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
-  Write of size 1 at addr ffff00001281f000 by task cat/114
-  ...
-   sprintf+0xb0/0xec
-   ttyname_show+0xec/0x140
-   dev_attr_show+0x48/0xbc
-   sysfs_kf_seq_show+0x160/0x314
+Also, add keep-sorted comments to help the CI identify what parts
+need to be sorted.
 
-followed by the "OOB write or bad count" warning
-from sysfs_kf_seq_show().
-
-Use sysfs_emit(), which never writes past PAGE_SIZE. The other show
-callbacks in this file already use it.
-
-Fixes: fd4a641ac88f ("leds: trigger: implement a tty trigger")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 ---
-The bug was found with a small fuzzing script and the fix was
-written with AI assistance (Claude); I reviewed and tested it.
-The patch is against leds-next; it was tested in QEMU (arm64, KASAN)
-on configfs-next (2e0fad9d2eae), where this file is identical, using
-a uleds device with the tty trigger. Before: KASAN reports and the
-sysfs warning on reading back a 4095- or 4096-byte ttyname. After:
-no reports, the read returns 4095 bytes.
+ drivers/media/usb/uvc/uvc_driver.c | 59 ++++++++++++++++++++++----------------
+ 1 file changed, 35 insertions(+), 24 deletions(-)
 
- drivers/leds/trigger/ledtrig-tty.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+index 8963c9f452f6..81373cafad2c 100644
+--- a/drivers/media/usb/uvc/uvc_driver.c
++++ b/drivers/media/usb/uvc/uvc_driver.c
+@@ -2547,9 +2547,14 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
+  * VENDOR_SPEC because they don't announce themselves as UVC devices, even
+  * though they are compliant.
+  *
+- * Sort these by vendor/product ID.
++ * Use USB_DEVICE_AND_INTERFACE_INFO() instead of open-coded matching whenever
++ * possible. Sort the entries by vendor/product ID, grouped into:
++ * - Devices matched with USB_DEVICE_AND_INTERFACE_INFO()
++ * - Devices that require open-coded matching
++ * - Generic USB Video Class entries
+  */
+ static const struct usb_device_id uvc_ids[] = {
++	/* keep-sorted start block=yes */
+ 	/* HP Webcam HD 2300 */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+@@ -2580,18 +2585,6 @@ static const struct usb_device_id uvc_ids[] = {
+ 	/* Logitech, Webcam B910 */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
+-	/* Logitech Quickcam Fusion */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC, 1, 0) },
+-	/* Logitech Quickcam Orbit MP */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC, 1, 0) },
+-	/* Logitech Quickcam Pro for Notebook */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC, 1, 0) },
+-	/* Logitech Quickcam Pro 5000 */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC, 1, 0) },
+-	/* Logitech Quickcam OEM Dell Notebook */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC, 1, 0) },
+-	/* Logitech Quickcam OEM Cisco VT Camera II */
+-	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech HD Pro Webcam C920 */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT |
+@@ -2608,6 +2601,18 @@ static const struct usb_device_id uvc_ids[] = {
+ 	/* Logitech Rally Bar */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
++	/* Logitech Quickcam Fusion */
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC, 1, 0) },
++	/* Logitech Quickcam Orbit MP */
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC, 1, 0) },
++	/* Logitech Quickcam Pro for Notebook */
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC, 1, 0) },
++	/* Logitech Quickcam Pro 5000 */
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC, 1, 0) },
++	/* Logitech Quickcam OEM Dell Notebook */
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC, 1, 0) },
++	/* Logitech Quickcam OEM Cisco VT Camera II */
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC, 1, 0) },
+ 	/* Logitech Rally Bar Mini */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
+@@ -2729,17 +2734,6 @@ static const struct usb_device_id uvc_ids[] = {
+ 	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+ 	/* The Imaging Source USB CCD cameras */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC, 1, 0) },
+-	/* Bodelin ProScopeHR */
+-	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+-				| USB_DEVICE_ID_MATCH_DEV_HI
+-				| USB_DEVICE_ID_MATCH_INT_INFO,
+-	  .idVendor		= 0x19ab,
+-	  .idProduct		= 0x1000,
+-	  .bcdDevice_hi		= 0x0126,
+-	  .bInterfaceClass	= USB_CLASS_VIDEO,
+-	  .bInterfaceSubClass	= 1,
+-	  .bInterfaceProtocol	= 0,
+-	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
+ 	/* MSI StarCam 370i */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x1b3b, 0x2951, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_minmax },
+@@ -2807,6 +2801,23 @@ static const struct usb_device_id uvc_ids[] = {
+ 	/* Intel Realsense D436 Camera */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1, 0),
+ 	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
++	/* keep-sorted end */
++
++	/* Devices that cannot use USB_DEVICE_AND_INTERFACE_INFO() */
++	/* keep-sorted start block=yes by_regex=\.idVendor\s*=\s*(\w+),\.idProduct\s*=\s*(\w+) */
++	/* Bodelin ProScopeHR */
++	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
++				| USB_DEVICE_ID_MATCH_DEV_HI
++				| USB_DEVICE_ID_MATCH_INT_INFO,
++	  .idVendor		= 0x19ab,
++	  .idProduct		= 0x1000,
++	  .bcdDevice_hi		= 0x0126,
++	  .bInterfaceClass	= USB_CLASS_VIDEO,
++	  .bInterfaceSubClass	= 1,
++	  .bInterfaceProtocol	= 0,
++	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_STATUS_INTERVAL) },
++	/* keep-sorted end */
++
+ 	/* Generic USB Video Class */
+ 	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
+ 	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15) },
 
-diff --git a/drivers/leds/trigger/ledtrig-tty.c b/drivers/leds/trigger/ledtrig-tty.c
-index 3725571144..3b8b269891 100644
---- a/drivers/leds/trigger/ledtrig-tty.c
-+++ b/drivers/leds/trigger/ledtrig-tty.c
-@@ -67,7 +67,7 @@ static ssize_t ttyname_show(struct device *dev,
- 		return completion;
- 
- 	if (trigger_data->ttyname)
--		len = sprintf(buf, "%s\n", trigger_data->ttyname);
-+		len = sysfs_emit(buf, "%s\n", trigger_data->ttyname);
- 
- 	return len;
- }
 -- 
-2.47.3
+2.56.1.839.g22a8290db9-goog
 
