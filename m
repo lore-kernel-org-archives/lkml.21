@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796150373;
-	b=qMVNTSC1H7EFemvC+qAg5GOxcMS4V7+lH/d0tPqTIP6vAr9E9HKsCZPXzvX/tesp2YDp
-	 H407/J51wDLnn7qMj2H6ExKMNk4JxV8xHE7ft1NOqfY0sALOUo0gP3agu77ZzWg6KNLmS
-	 RsdVcmyDb4cBjbB1lZqQ0BHJ5MFan/fdgvQUaHO+q0apQOU4Ay5xbpRfN09FLSE/ET4I9
-	 sk2GEqi23pnaaVoyo/wT+EhxnognWHKkEGg8VJH/vbbInxY7NjwkfRfFReP5ZtmqrZL1M
-	 Wdaqkuzn/rr21xKWpuAd2oGAMD3RQ/pmXlfE3leqcLx3SfYKzz61N9ThfWgKFYXiQvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150373;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=bAn0+LNvxFKKEGmwD4IsgbHbocprhSq7kVJ+YZCxOBc=;
-	b=LsIgpiRRmX7AAnD8xakHoIxI36eVp76eriqu2ecFDsYiOJVuy9H8bJtap0hxzh/pMZjw
-	 Porbz+MWyXRFllrtrfIywxIcag4HKXROzMBvyzGL3X+NMwBWrYxKGICT4P0ss3e8Ke0Pi
-	 6AR8a1rOkzWubO6eIM5OhAUnyMiom7TbdIhPjvr/Qxa24PWLb/iZe8DsNf5Ns9sxOZVzW
-	 xv+dnKQ1DnE4unOmSk04LXWyp0UvcbXWTXKacfLpWtJZmWbOsr8V0WOJUs1DQALubUi74
-	 +bWb2ZE8S4FXfKSe48teMkri7FbL1jv3QW9d2kJn2NXRinxRebMLV5AVlZi45Jki+Hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0QCkGAK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.68
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796150397;
+	b=rlXq4heXtKsTUDwO7adKgCLmlmoMeER/DICG6eUI8/lj7uJmOglSfG6/SbiPMukJWFgA
+	 JYPmdNvpu8CBYlsHnyg6Cej3W35S6NU8OZWt3KXXXToxeIkh0bS1xNg3OHLRDHZYq88ol
+	 3D+03dp8aGgnQUV7KaX30Qkpcn24Gzt8YjJvDepvws4e4TukI5J/S/YNgkT2rHdCdJHe6
+	 hX/K4MseP3gfk19OqM02dFMzW37/lwAVJT6aQCMQE+NMQbUhXgr4vJjYrSoCJrWSX9kmU
+	 Ro1Ge5RI49YWD55hnwt83Oy4UXtPR5DVjUEDHFgHnHT0TV5I+gvOSYi+q+BwFqKhyJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150397;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=Sq6Ly1kqiRZ7hW/4oowINpH/NFiOiCNqEWgU3mqyry4=;
+	b=SRfI7vW7Nuekpvd8ZwwZZh0X+nVse4/NR5ND8Nszxc6hWEV2vmDBts1joaeBI6WAvGQl
+	 ZM+U5SFIbwPRpHSm+CYAlYWgrgVjz3zbVCvmTJ8TH1n3c2S8OQktqwDBc7UbF9sxve3K5
+	 vkY8MsZx4I2PNZ+tu2OxuY9Cz0STWN6Wp9r8yTI4b8FDwc7kP60KesjuKatSnNROxS0jk
+	 4yTHBKX70BUUHk/0XvgkR1VFVt0Mupvg3ScyXq92W8CwTSQKcztqNgoG0dh3yh4f0RzoD
+	 v1Eg1djIGYLqbnsISbp7u60iVqjqmEk+lneRBtAvEMqC7d+aUpFv53fEDFgnBgpzkdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vUXo0CF1;
+	arc=none smtp.remote-ip=95.215.58.68
+Received: from mta1.migadu.com (out-68.mta1.migadu.com [95.215.58.68])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8037A606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:39:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8037A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01887606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01887606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0QCkGAK
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f020d0169eso60507465ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:39:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796150373; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mAZ8JikPkUgs75/jBNaLuTmyg1zvvMcmKXp/RaTCwBnnCaU2ciaKjEo8DG3tYr7ZBJ
-         YBHDKVGibllFqXZwaGAxJOfnxnRoKVsbKdNpoHpVuma3pjavJN2Ce0h4/I2fwOKPxEuy
-         qlh8oXuzwM7B58gVginxI67MpQCXoTddoVeCIAswRvG5p2mJtShbKYYPRC5wFgtISWDM
-         Qow3zL0QrrLL62gdztvLbwChXo7QtGC6xQPsAaKa3fYzQBAQD3v2Rf7krez8N6QMygL+
-         loSIU0hi8tBAKRNmIwMojPywyFp1sX7fZF0FFXC6L6Mpzirh7yIZUXuYDQUIdQv9a/5v
-         RRtg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=bAn0+LNvxFKKEGmwD4IsgbHbocprhSq7kVJ+YZCxOBc=;
-        fh=V9AeBafJgTW96HdC48wsxGAfd7Fe9P2uAL8tLCjpUN4=;
-        b=rbGDKh9I19XwsOeyUI6ISFtc0GIH/t9r6EJSWYgqiuQl+NDkYoL0iq5IHE+Buew0ie
-         sTByVUsEaPKX2y2X4FLj3W41qCbtFZ3m6ZNoAqBXr5p1H5zOKiA8q84uCCHZS+bo2qqd
-         I44ZOEGNjuNnROnoTmxriVyq3M0fdG/iq7L3Ea7VHWOxljlPtVZWguYGD8oI7ZTy/WG9
-         l72zq1d3W7OpFMI+UZS7eOfyhuN73BFjzhA5B64zfjvkioh+Fm1UjT251n8yP4lej5i5
-         VrtjpSeuB/y5Gr1M7koyJVrGzfb/wGkD2uoB4MCsmCpyuiT1rDMbvwZQl/L2kbvl7zsJ
-         0jqA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796150373; x=1796755173; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=bAn0+LNvxFKKEGmwD4IsgbHbocprhSq7kVJ+YZCxOBc=;
-        b=G0QCkGAK0i39At0TwcuLeNFfK9dzt3NKCQm7ADN5DNrMFs3+tuasriCvo7uizqAR/X
-         1uVKQOL8wkJajCAp2dsq92BhQPQbuhbme/Sn9og+XPf+N+7095lnGreqs74+0Qp4jty8
-         bkTYL8VA1W5Q/IntXGt3AF5GVFJ2JomWvh48gKfb4mhkfsmauI+5q3rYOJ8AVx4pUuqv
-         NFEaW2sfXfP/j/ZLtV4smr1QCZbeQMIJHob2pQh1CxzzpJ33LtjyU1JXLPhW5Fc9bsH5
-         AGNueC07oySEOTVg5V4Zw94lvrsbEPNyWRv/qTM4b9b5G+ruVECXlmVL1nia2Jp2jwKf
-         x0Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796150373; x=1796755173;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bAn0+LNvxFKKEGmwD4IsgbHbocprhSq7kVJ+YZCxOBc=;
-        b=hN1COfL0l2rXCa/hPwrUJPguDCvUFpmgrACVU6vQHJHuMVf9yWzkoIpSwPt5rg+QcC
-         wDwm7WW98hOj1y7Uv8a4fjv+BbDeo37Qf3olM0x7yQqCgOgiXDrD3GciDkoRc19P2d5X
-         Yh8jTV0xkeL7wIhXRAEdzz9JNagBNQ2pKjwVSC/F1gdl0cu+VYP69jrom+Yh8F+aWPJ0
-         HNpmiJQuk0D78lVrkevvxJCqEg9sdvgn4/r7dE9h8BXeBVww968z3GSghl3GHFPZ9DIn
-         w8eRgwiW9dCY+bE7D1MZWFRA0uSZMym2APO5Utt28r/1Xum/8T+2zdXSVfKm+i2F2o6m
-         DtEA==
-X-Gm-Message-State: APuU4Z9SGpcFc3AbunTbV71P+wV44CRA6Bpp5ry3KhjYI1RdZfsiqYRX
-	rodqyDKMRIlzt9Oi40L25OennI720FX0by4lvXYNNwztQUdBxcjVyog/oKY9uykUg0jz031rxBD
-	HixRypA3cItKqkwy3HqWTysN9JARjU27PDw==
-X-Gm-Gg: AZFdTZcLShNZdrjKl/Mf0tbn04+ad5vV8uddvaW0FQWT1FNUrDhEZ4c20r062BMDEGv
-	nhYLYiio6SYADDYNpN4uNqfSSx7tCgtHy48KEK2vzEkdG9dTpBU8HKwuVTmenByQQmGG1LVd9zk
-	3sUQOtm4EolPsbRZ4dhP+brVOE2ZR5MCkMuA2jkItyyplR6mWJ1rEC7NMsX06WAPPScR9/S0R1Y
-	QfBCxPQjYmb71koJofvqVwTqTjMhX8aa9EMkJTaVk+wy12APOWG4Xy7crwBsbROLWK8dbTSRGSM
-	rqSjXs0015hZLHKeqTlvXHmpHxO1LzyHm2Tbc/x7MYeQz1p5lnQOty6ir3ACS0FAhHSYGyESe/N
-	BliAby9F73ASWzREvTX59Ln3R9ZQb1hxhePbi
-X-Received: by 2002:a17:903:94b:b0:2e8:93b1:49cc with SMTP id
- d9443c01a7336-2f03f1bf19amr409637015ad.35.1796150372601; Tue, 01 Dec 2026
- 10:39:32 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 18:39:32 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vUXo0CF1
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Sq6Ly1kqiRZ7hW/4oowINpH/NFiOiCNqEWgU3mqyry4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796150395; v=1; x=1796755195;
+ b=vUXo0CF1rzJIcUVLZz6sGER+PELofXD291mfMiVQy8dZ3MQf0fPw29Y57rLnfw9urhER5Ft0
+ 4/1j4lSxKxKa6PtwiHM1RQ2ZJdj4/bCZvX0YzYEHgakJPc2trzwtLz0J1X2ZtnOnpljpHJT7vdM
+ ScgvNPa4jDHTOrivPh0XeRp4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id baac57a84a5be2d5;
+	Tue, 01 Dec 2026 18:39:54 +0000
+X-Mizu-Trace-ID: baac57a84a5be2d5
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso106e87.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:39:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG3odA7FGciJOcNZbaByn+rclYu7Ll3kamlCRneaYEdutJgbpGblPWIbOaYzMiSHKikyIr/rVgL/+3fIG4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Lo6/R1j7bkqtY50ecM9M8z/y3e7pyxxpNBpf74ggjkrGJqvR1
+	t92s2RTW51k49lCG+e/m/gjeE5+Q0rI/ZrP/+yEEDsDBRuCuoOphytNfhQQKCGn5aGh2ubrE4ph
+	RNAKHntM0U9+lYYbNSJg+hKXSd94p2Cz/j/G/Wnup
+X-Received: by 2002:a05:6512:3d1d:b0:5bf:f0fb:2c9c with SMTP id
+ 2adb3069b0e04-5c1c8256cebmr1353275e87.5.1796150389585; Tue, 01 Dec 2026
+ 10:39:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,36 +66,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Artur Onysko <onyskoartur@gmail.com>
-Date: Tue, 1 Dec 2026 18:39:32 +0000
-X-Gm-Features: Aa3M54rMk7aumgYTQFibOKereFwW6010FBfIeONNyiQVfaq1Uqihuyadvwq46rU
-Message-ID: <CACarHMschY0GvUcJOrgUfTd0H_A-nuZ-Mf-1516vLSzkSpmcVQ@mail.gmail.com>
-Subject: [RFC] sched: clarify why cpu.stat throttled_usec deltas can exceed
- elapsed time
-To: linux-kernel@vger.kernel.org
+References: <20261130142534.219108-1-steven.price@arm.com> <20261130142534.219108-9-steven.price@arm.com>
+In-Reply-To: <20261130142534.219108-9-steven.price@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Tue, 1 Dec 2026 18:39:12 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTxyT-DCnDHhARddsFJhaEBCLFSMERYvCSpzaZiHrnh0vQ@mail.gmail.com>
+X-Gm-Features: Aa3M54re0fhl46CHOrOPVvDfgEa2OEcUR4gLQBQfgYNywCGxgB2Q_ODgskSF9wk
+Message-ID: <CA+EHjTxyT-DCnDHhARddsFJhaEBCLFSMERYvCSpzaZiHrnh0vQ@mail.gmail.com>
+Subject: Re: [PATCH v5 08/11] KVM: arm64: CCA: Restrict Realm memslots to the
+ lower IPA half
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
+	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+On Mon, 30 Nov 2026 at 14:26, Steven Price <steven.price@arm.com> wrote:
+>
+> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+>
+> The upper half of a Realm's IPA space aliases its lower, protected
+> half. Restrict memslots to the lower half so a memslot cannot be
+> created in the shared alias.
+>
+> Keep the existing post-creation move/delete restriction scoped to
+> pKVM. Protected VMs, including Realms, continue to reject dirty
+> logging and read-only memslots.
+>
+> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Signed-off-by: Steven Price <steven.price@arm.com>
 
-cgroup v2 cpu.stat exports throttled_usec from cfs_b->throttled_time.
-The CFS unthrottle path accumulates elapsed time from individual per-CPU
-CFS run queues. Overlapping throttle intervals add to the same group
-counter. In the simple example of two run queues each accumulating 10 ms
-within the same 10 ms interval, the counter can advance by 20 ms.
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Could the CFS bandwidth or cgroup v2 documentation say explicitly that
-this statistic is cumulative run-queue throttle time and provide a small
-example? A reader computing delta(throttled_usec) / elapsed time should
-expect values above one. The example would make the existing units usable
-without proposing a change to accounting.
-
-https://github.com/torvalds/linux/blob/693c2e04e3f1d4c59af236e1211b7b8cb165a790/kernel/sched/fair.c#L7240-L7248
-https://github.com/torvalds/linux/blob/693c2e04e3f1d4c59af236e1211b7b8cb165a790/kernel/sched/core.c#L10404-L10423
-https://docs.kernel.org/scheduler/sched-bwc.html#statistics
-
-The example is source-derived arithmetic. A delegated multi-CPU runtime
-measurement is still needed. Source review and this RFC draft were
-assisted by Codex.
-
-Thanks,
-Artur Onysko
+Cheers,
+/fuad
