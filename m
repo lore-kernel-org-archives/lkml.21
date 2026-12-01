@@ -1,79 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113167;
-	b=NtRz/9Gqv9ehtkmzZzxVB9z/owh0ZMaUVwu+3fbeE1b8x6b8iAKcT9JXsRf4zidbM5ja
-	 nE/Kc2GXG8r3Rd7bfdPM6luPQ5D5woN4P8GucKvT1z7KuysJvWPqfae/pREVmZPQous5U
-	 A29p0rSMhilU+lF4bjLJSX2ut5SOk8Bpw9GcPdarurlc9S4c7iGfqmu5GnaJvZpQ+I2Vy
-	 YZRQu1pIkRRLYNv8I9EPcDrXTeSM49kVJQ5Q9AoY/7tisxbX32gJoSCeBhA9ZL1LbxmcJ
-	 P6wpZmIwZYA9OOmZo4vjCUxvzF4LN/8A+B+BsmuZbwT5YIyWg09RdOf11mGr104p6GA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113167;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=61RhRrzik4AAjk3J735hXRcOC+DwOfP+qHTFQcHuKZQ=;
-	b=HbpRnmcRwNtGD2Q/Zo7Ovow+N/g1HQYalB2dwkNjzjTGGJXhc3zwnFj5j2KUit7DwLV3
-	 8oBFuDojNLheSBzZHNCpWUDkbBr6DcrsoijOSeE5Cjd5V/ltLpt6jhw9BTvjOkL2JslE7
-	 4nnQuk9DTn379ILuseo/i/kywkBhP4aqUpnSFKoNtAu8jFAqZJSZX44SRDJLyrDZF99IX
-	 Rhce+c631R2W7sYH3v7kU1Xw2ql6018kmh1LD4ivap2UqhUKXVPOuH+3qzJwJzGg4nKOm
-	 hHRyR/rxgX9kQ/RFsCKpbNcor2eg7mN6XfwMk4nF1r9HMibiwZo2kbsK4WP/qyCdMcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0FlZsoF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C77606A33A;
-	Tue,  1 Dec 2026 08:19:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0FlZsoF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796113166;
-	b=QWXxatRoaSDf01GCzswvYRcn/QB+nfw4uaNb3x6rWTd41NfIxUdghY/giAb59lW8z068
-	 Z7fEc1ts+ROl31Miaj+s7yBTnjIboRPrHQ7A7QmjKqG/FmTFQmT05Aag3J8139ZuRMPyY
-	 ecR8lQPh8rD/5XqOA1o+vZ7R7qf7pE8yKDpwgFFcTmaF2JfocTZNndz86bSNWOG2gQ3a/
-	 xqFzr+h/t79I+ncGBIDtJ/DiKuiLr7axPrfTex0pNK5zszPCrCpOrEsAPJb2XZ6t2mNrF
-	 cXMT6kZ0J9egW21mEFSRdgrJFPz07RYu8embM8dbmH8H3mcRlG6hiqbyYFGFnXB5qNg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796113166;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=61RhRrzik4AAjk3J735hXRcOC+DwOfP+qHTFQcHuKZQ=;
-	b=xro9wZx3c6DY99yGdk6+9oQCc+3Bgvtv2H/ajHcOAIz9WmeYOW9KdQdvq+70A6sL7QkA
-	 x0LotT4szXUoF00Yv8kIjgE5Wx+Zs0KkQ+USJiex5ucqE2lbwcTfoxvKF3aP7Zl870M28
-	 PQjI/zf3VrUk86JV2LIaVWeu2bH64Te7J7siykmrwnhE0tWTr4S1VjR5d8ocOdt/Qv+NK
-	 7auWSGbLpJSIEvYsqWZevinOfQr4b/utc4T7tgxrDadoh0F9IvRSc9pnPpHxp53b4xUJG
-	 OMc3rqcLH0tOn1jSacG257CiNfsZRi8UagsWI9g3XS3SxvODDkjOsTdKEdWplcZAxYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796113177;
+	b=oRAbiapYlqyE72kNbdTWL1lqzObTMMANrzAWfoabi+WwxeqCg5kyVcxJgkzM0OQVKN53
+	 rUCc+/SZdPlOKcN25DESFWFZoEdhEJCawxIhYB5lL9KhGMTJMrKpec7EllH/S4OfZ/wmb
+	 PyfhFXNGYPUsonlFZN4nrUV2XYh71nn6Gk3zQCb6BpfSO59Aj2xnzsgd64oAehWTI0U9k
+	 +PvE9dem8hy7LwZE6KPiTMvTIBMKDdypDUZ9zKB+qDNK9abDBSZxHhSF5SWZi46fWPBXS
+	 HdJf/qZNn1EevQhK/n2JQSw5qTqyWStg2c/7l26KArNTg77oiQMu2Byy0wA+pRJrhKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113177;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KTcjvRSDytQ0ENoQI7q3CLkcj9aQIlmnR2tQFUVuZgM=;
+	b=JXXznY/54zchN22LmV+wk6UL9E4sCoRaDg/trxSPMkOa8BJyeB8rGgVqEm+BwcUIg9ym
+	 v1V35JxcD5linv6etRkPNZ0j665nmorR0QRkcKR/9sBt8vjy6Zqcu8n+pBnr1XkrbY2QK
+	 c7hBS9t5sl6wXpGdB0OigV6p7YtzJ02UvgzRMtUfLEADVgTvWO2+oDORR/8X6yiEtGpsd
+	 8PveWA7cvyrxwksguSD8tYL2r82t4K+gMyezQYQwjKH/Gc+hSH66s0qqlJ/Ge7t4SyOVO
+	 mGJOX4abXUzUd9IjsrNJUuezPBaFfHRys41uQCPNOmJ+j6fQDPJMJoJasT+GFN187kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="RpVagOv/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pzMrxQWW;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B6C931F000C1;
-	Tue,  1 Dec 2026 08:19:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113166;
-	bh=61RhRrzik4AAjk3J735hXRcOC+DwOfP+qHTFQcHuKZQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=X0FlZsoFEwr4q7lpN77U5C/y5ZoAJq9R64g3c8gntYnRGCWPbIAoTxl4cdPxcwH79
-	 8bG1VO0lExC68LTWEgHSLjZIUmnjm/tQGcB+F0FtgDFhNa5Yec7P9HaUI5H8HSkZ3D
-	 +GTlcXbRFcQatAYG+oOib3aWdvKuiVImxdtuxJrIRYs05269rgFPQbmldKT/c30t+X
-	 mKUTSTh7AVvnqmsXG13JpenuxeaDazlHlqSq8Yz4RzPSJCAHrvT4z+1DPrVL2Wpn7H
-	 Hpc6HLkzMIL75qJdB2VFnzAHkUbJ8MOgtbDHAAMg5f01HIFGZJIAy3iJvOE0UHRQuo
-	 9cs3WumwaPAGQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 159F44EC4E;
-	Tue,  1 Dec 2026 08:19:25 +0000 (UTC)
-From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
-Date: Tue, 01 Dec 2026 08:19:20 +0000
-Subject: [PATCH v3] mmc: core: poll busy at HS clock if CMD6 errors in
- mmc_select_hs400
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A333F606A33A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A333F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RpVagOv/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pzMrxQWW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796113175;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KTcjvRSDytQ0ENoQI7q3CLkcj9aQIlmnR2tQFUVuZgM=;
+	b=RpVagOv/Kkx/K94yY2tTUS0IKx7vndOlzYtZBLmeQsmDb59gcvoM9yZe3OVM4+GXICz+m9
+	UaBKvR4vBiSDz/aewGSeOMOy5Ma1DwvUaRMnU87wotN/bwMLYvK27qpZSMjNK5NLqUjiXr
+	O0pPouA5cOLTHuhOBKknt4fjkFO3JJg=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-205-M_p7IoySPxuQFQ8z86bZWQ-1; Tue, 1 Dec 2026 08:19:33 +0000
+X-MC-Unique: M_p7IoySPxuQFQ8z86bZWQ-1
+X-Mimecast-MFC-AGG-ID: M_p7IoySPxuQFQ8z86bZWQ_1796113173
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso9750695e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:19:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796113172; x=1796717972; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KTcjvRSDytQ0ENoQI7q3CLkcj9aQIlmnR2tQFUVuZgM=;
+        b=pzMrxQWWSVqXUdqzQfboz8LDgIwz2HKW1d1626EZMMImYuNqHREiuoPwCwxtFxwMJb
+         CPmO6XVLGXqamZKrsda23VGH74YRXgprWn+0ANXA4VmD6DDYRRnGGwh8S0qZkeWOZ9E/
+         emeyCJrwUHv1SdZLhSTLj3GWHrw8znl9LRCmFSJdjhXPCiSkCykdhsEXmXSyns7ZJSLh
+         nNGQQUA9TvMCrV15OnLCRtPZqppxZfcdJL8yHVRCrUpNR1psS6WqqEYrg6eRrT4Svifg
+         kru2COvHJ4P2HNBCIYdTIc/8Y+eR519iGc1TGCZWUQPea0Q9GlGaYqK+Ql62+JRsduRA
+         HQng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113172; x=1796717972;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KTcjvRSDytQ0ENoQI7q3CLkcj9aQIlmnR2tQFUVuZgM=;
+        b=ly+iHitmtmvcEUjnck+pn18TJBiygSXSM8qPBMd6Bto2uWBP3pl/KPCipcb/yuGMci
+         2MCZbefy6WmPqthT75ZAFlzDRcT4unGzLyhljXck/JelTSVHibCBhsvz3aT+QmDpqJkn
+         RR5b/3z2CR7CnMnBoDS/eG0qyKYBff4+BB55au+LZFdLQlrw5pqPs2HNHmtqIDg84xaN
+         aP0QA7InZgVH10vzQU9dwXKEpOzYUtjpiGzVa1WbDmgtzyvDHXN8n84OkNASTtaYDC1j
+         13MRrfbbQy8JGUObbXoPpkrrzF2QCIRWecf9SX+P3jeiTkUIVxPaSEC/rJwJAb32KBN+
+         AUjA==
+X-Forwarded-Encrypted: i=1; AL+hErF3hfgYgSp7DAGVbXsMC3sop+EpHIHy+GmsujBrc1et0CnfUtIK31M77+lbYc/IfWPTJYEquYGF33wJwyU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Hkh+vPNtp8hy4VGYm+iX9EwDU6/LSv5eiL+oL7pcZGc8t+aL+
+	Ap+A1sSFypQmjDQUUO03EXLB3f9s0xv+xfqmeCU26fWGXsMT4IMWcwcC2+s7fiiYMczWU4is2n/
+	FbPCDIZHdjIqYjpbB+cu6QArk6jHZ5IpiAGmLMCL4nTjSo61YfshAk6Jr2TuQ0qVaxQ==
+X-Gm-Gg: AZFdTZe++TbzyZ9hMyE8InHpJHLN4f3ctLHd+na1xSS+TYhJ4KFmSLl8HZ/+dVrl5O9
+	QerutjxXoxuyGu4ZCLATCFHpdop0A5qdkRGcMA3nXGb1Bw3btdkPThkOC3OpeTkmI/X/AAl0zps
+	Ry0jnRiIlBdbPujpvaCnFTCjCbVyCBwQ1mhvZmwQamV+QBDxbCrS/yX8MVQILlCLIDaIuXjoyIL
+	zvFPyng+8eIrRo2mF3qmNUCkT3LXXd0cIv9AttqQgrjgBV8d6NIHW1zsj2kEkZjXNN8/PxUPemc
+	ECj/HPiDxOlyf/TdsS300vNRgj1ll2JV6UQwvG3Vmx5kVfMTS2geGS4axyO/1ThIb+Fm/p+MyCh
+	qfvHXBqJO+uEPPPDCI722OexUL1u9dGfM6pPKsx14vuOecQc47aKFR2yZzzyKyO5Km+HkqNHdaf
+	p8YnJaqaZrZLVePg==
+X-Received: by 2002:a05:600c:a085:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bb8880f04dmr755879065e9.13.1796113172545;
+        Tue, 01 Dec 2026 00:19:32 -0800 (PST)
+X-Received: by 2002:a05:600c:a085:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bb8880f04dmr755878465e9.13.1796113172029;
+        Tue, 01 Dec 2026 00:19:32 -0800 (PST)
+Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1822827495e9.4.2026.12.01.00.19.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:19:31 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:19:25 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
+ co-maintainer
+Message-ID: <aw6C274rBngi0Xy_@sgarzare-redhat>
+References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,177 +120,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-fix-hs400-clock-v3-1-7ea08df40078@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAAeDDmsC/3XNwQ6CMAwG4FchPTuzdUCcJ9/DeBhjsEVhZNNFQ
- 3h3Cyej8da/+ft1hmSjtwmOxQzRZp98GCnIXQHG6bG3zLeUATnWQiBnnX8yl0rOmbkFc2VK0dw
- 1vETDga6maKmyiecLZefTPcTX9iCLdfvfyoIJpuoKUciD1tKejIth8I9hH2IPK5fxk5C/BBKhW
- 9koWTWt6tQXsSzLG7X1dF70AAAA
-X-Change-ID: 20261120-fix-hs400-clock-99400fb042c0
-To: Ulf Hansson <ulfh@kernel.org>, Ziyuan Xu <xzy.xu@rock-chips.com>
-Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- palliprath@google.com, Athira Palliprath <palliprath@chromium.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113164; l=5770;
- i=palliprath@chromium.org; h=from:subject:message-id;
- bh=WTAEh+gAwS9sRRXST1Q9RGiu3BxfoUeinki/ZkcNXZ4=;
- b=dljoAodpeu9Ny7SJS8KMdS0SJ58IY/bAVYpvxkNyx68p1GHjlUBWSz0akBiLvxXmkSrSJrCrH
- oQidezLxzEODmlV1fK7nWy4YUls3AaBq46eg2VM0UDKw7lJlD4kkT4T
-X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
- pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
-X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
- auth_id=1651
-X-Original-From: Athira Palliprath <palliprath@chromium.org>
-Reply-To: palliprath@chromium.org
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
 
-From: Athira Palliprath <palliprath@chromium.org>
+On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
+> Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
+> VHOST VSOCK DRIVER to further help with patch review and ongoing
+> maintenance.
+> 
+> For context, discussed offlist with Stefano and Stefan beforehand.
 
-When switching from HS200 to HS in mmc_select_hs400(), some eMMC cards
-immediately switch to 52 MHz HS timing upon receiving CMD6, causing the
-host at 200 MHz to fail sampling the R1b response (-EILSEQ / -ETIMEDOUT)
-and leaving the host stuck at 200 MHz HS200 while the card is in 52 MHz
-HS mode.
+Yeah. I'm happy I convinced you, I'm sure we'll do great :-)
 
-To keep JEDEC JESD84-B51 ordering (send CMD6 first, then lower clock to
-<= 52 MHz), pass retries = 0 to __mmc_switch() and, if it fails with
--EILSEQ or -ETIMEDOUT, switch the host to HS timing and 52 MHz first
-before polling for busy completion at 52 MHz. Other error codes still
-fail immediately. On this fallback path, read back EXT_CSD_HS_TIMING
-via mmc_get_ext_csd() to confirm the card actually entered HS mode
-before proceeding to EXT_CSD_DDR_BUS_WIDTH_8, avoiding an illegal mode
-transition if a transient bus error dropped CMD6 at 200 MHz on a
-compliant card.
+Thanks!
 
-Also temporarily set host->retune_crc_disable across the HS200->HS
-__mmc_switch() and fallback mmc_poll_for_busy(). Since
-mmc_select_hs400() runs right after HS200 tuning enables
-host->can_retune, an expected -EILSEQ on CMD6 (or on a retried CMD13
-while polling) would otherwise flag host->need_retune in
-mmc_request_done(), triggering invalid tuning at 52 MHz HS timing on
-resume/reset or leaving re-tuning pending after returning to HS400.
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 
-The retries parameter in __mmc_switch() was added in
-commit 5e52a168be37 ("mmc: core: Add a retries parameter to __mmc_switch
-function") specifically so callers where retrying CMD6 is harmful (such
-as eMMC sanitize in commit 5b96247c68d8 ("mmc: core: Let eMMC sanitize
-not retry in case of timeout/failure")) can pass 0 instead of
-MMC_CMD_RETRIES. Passing 0 here trades off automatic retries if a
-transient bus error corrupts the CMD6 request itself at 200 MHz, in
-order to avoid retrying CMD6 at 200 MHz after the card has already
-switched to 52 MHz.
-
-Fixes: 649c6059d237 ("mmc: mmc: Fix HS switch failure in mmc_select_hs400()")
-Signed-off-by: Athira Palliprath <palliprath@chromium.org>
----
-Changes in v3:
-- On the fallback path (when HS200->HS CMD6 returns -EILSEQ or
-  -ETIMEDOUT), read back EXT_CSD_HS_TIMING via mmc_get_ext_csd() after
-  mmc_switch_status() to verify the card actually entered HS mode before
-  proceeding to EXT_CSD_DDR_BUS_WIDTH_8 (prevents an illegal switch if a
-  transient bus error dropped CMD6 at 200 MHz on a compliant card).
-- Link to v2: https://lore.kernel.org/r/20261123-fix-hs400-clock-v2-1-ad3b935bd9f9@chromium.org
-
-Changes in v2:
-- Temporarily set host->retune_crc_disable across the HS200->HS
-  __mmc_switch() and fallback mmc_poll_for_busy() so expected -EILSEQ
-  errors do not set host->need_retune (reported by Sashiko AI review).
-- Link to v1: https://lore.kernel.org/r/20261120-fix-hs400-clock-v1-1-96522138aa3e@chromium.org
----
- drivers/mmc/core/mmc.c | 52 +++++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 43 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
-index a02b04938..49d96425d 100644
---- a/drivers/mmc/core/mmc.c
-+++ b/drivers/mmc/core/mmc.c
-@@ -1181,8 +1181,9 @@ static int mmc_select_hs_ddr(struct mmc_card *card)
- static int mmc_select_hs400(struct mmc_card *card)
- {
- 	struct mmc_host *host = card->host;
-+	bool retune_crc_disable;
- 	unsigned int max_dtr;
--	int err = 0;
-+	int err = 0, switch_err;
- 	u8 val;
- 
- 	/*
-@@ -1192,16 +1193,25 @@ static int mmc_select_hs400(struct mmc_card *card)
- 	      host->ios.bus_width == MMC_BUS_WIDTH_8))
- 		return 0;
- 
--	/* Switch card to HS mode */
-+	/*
-+	 * Switch card to HS mode.
-+	 * Temporarily suppress CRC-triggered re-tuning because non-compliant
-+	 * cards may switch to 52 MHz HS immediately on CMD6, causing an
-+	 * expected -EILSEQ at 200 MHz (or on a retried CMD13 while polling)
-+	 * that would otherwise set host->need_retune.
-+	 */
- 	val = EXT_CSD_TIMING_HS;
--	err = __mmc_switch(card, EXT_CSD_CMD_SET_NORMAL,
--			   EXT_CSD_HS_TIMING, val,
--			   card->ext_csd.generic_cmd6_time, 0,
--			   false, true, MMC_CMD_RETRIES);
--	if (err) {
-+	retune_crc_disable = host->retune_crc_disable;
-+	host->retune_crc_disable = true;
-+	switch_err = __mmc_switch(card, EXT_CSD_CMD_SET_NORMAL,
-+				  EXT_CSD_HS_TIMING, val,
-+				  card->ext_csd.generic_cmd6_time, 0,
-+				  false, true, 0);
-+	if (switch_err && switch_err != -EILSEQ && switch_err != -ETIMEDOUT) {
-+		host->retune_crc_disable = retune_crc_disable;
- 		pr_err("%s: switch to high-speed from hs200 failed, err:%d\n",
--			mmc_hostname(host), err);
--		return err;
-+		       mmc_hostname(host), switch_err);
-+		return switch_err;
- 	}
- 
- 	/* Prepare host to downgrade to HS timing */
-@@ -1215,10 +1225,34 @@ static int mmc_select_hs400(struct mmc_card *card)
- 	max_dtr = card->ext_csd.hs_max_dtr;
- 	mmc_set_clock(host, max_dtr);
- 
-+	if (switch_err)
-+		err = mmc_poll_for_busy(card, card->ext_csd.generic_cmd6_time,
-+					true, MMC_BUSY_CMD6);
-+	host->retune_crc_disable = retune_crc_disable;
-+	if (err) {
-+		pr_err("%s: switch to high-speed from hs200 failed, err:%d\n",
-+		       mmc_hostname(host), err);
-+		return err;
-+	}
-+
- 	err = mmc_switch_status(card, true);
- 	if (err)
- 		goto out_err;
- 
-+	if (switch_err) {
-+		u8 *ext_csd;
-+
-+		err = mmc_get_ext_csd(card, &ext_csd);
-+		if (err)
-+			goto out_err;
-+
-+		if ((ext_csd[EXT_CSD_HS_TIMING] & 0x0f) != EXT_CSD_TIMING_HS)
-+			err = switch_err;
-+		kfree(ext_csd);
-+		if (err)
-+			goto out_err;
-+	}
-+
- 	if (host->ops->hs400_prepare_ddr)
- 		host->ops->hs400_prepare_ddr(host);
- 
-
----
-base-commit: d2616724e01132376c78872b8324f38659af9f28
-change-id: 20261120-fix-hs400-clock-99400fb042c0
-
-Best regards,
--- 
-Athira Palliprath <palliprath@chromium.org>
-
-
+> 
+> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> ---
+>  MAINTAINERS | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 9336fa93ce38..5d7e26b383e2 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -29628,7 +29628,7 @@ F:	virt/lib/
+>  VIRTIO AND VHOST VSOCK DRIVER
+>  M:	Stefan Hajnoczi <stefanha@redhat.com>
+>  M:	Stefano Garzarella <sgarzare@redhat.com>
+> -R:	Bobby Eshleman <bobbyeshleman@meta.com>
+> +M:	Bobby Eshleman <bobbyeshleman@meta.com>
+>  L:	kvm@vger.kernel.org
+>  L:	virtualization@lists.linux.dev
+>  L:	netdev@vger.kernel.org
+> @@ -29945,7 +29945,7 @@ F:	drivers/media/test-drivers/vivid/*
+>  
+>  VM SOCKETS (AF_VSOCK)
+>  M:	Stefano Garzarella <sgarzare@redhat.com>
+> -R:	Bobby Eshleman <bobbyeshleman@meta.com>
+> +M:	Bobby Eshleman <bobbyeshleman@meta.com>
+>  L:	virtualization@lists.linux.dev
+>  L:	netdev@vger.kernel.org
+>  S:	Maintained
+> 
+> ---
+> base-commit: ac4607255f45f64654ba7dbacc26ffcdef21576f
+> change-id: 20261130-maintainers-9e211de44e69
+> 
+> Best regards,
+> -- 
+> Bobby Eshleman <bobbyeshleman@meta.com>
+> 
