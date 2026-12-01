@@ -1,50 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151563;
-	b=M4lfal6GJdROwYJ3jUc+JmZ6alVVkH2zhvDDe5QiWtYz1zGCamoEyKbBzPjbcy/3BtXl
-	 TB7AEp/2CHtm6yFbFO5hbJd7xIRTa7AAR3vNbgwo8NGP1czR5KnBipG3OLLmeKzCLPNau
-	 4ePOZsBrOANdpkHui6j3Z3zne2g93JHZPrh3oM1XqcbZ6oZ2uiL5wqpFQ80jaYZfWkAEG
-	 /7dsGieXR/OBkN63Fut7D5Jk38qBtPRRNgm8hnvOoXX0os04y6n6kVmXOFzYlkuC0ti7Q
-	 vDbN/+7aXjRJwVrDCyX3PZSWNf/zxV58uNVDYlocMktsvnt4MkUg1fWt18t/k0R4+Dg==
+	t=1796151576;
+	b=g4YTqhSjsMM4Ci8n9oHRJfSSRzyE7pSHfwNRkL2VXXNxh9chyIcIxvTtwbKEjas5Ug3G
+	 pPWepGdXcKLFSBF0Fuj0DgxoYLmVYPjRKh508q6q3rPliN6r2MQbFsUC/Fy+qLradSMDm
+	 xGTlueJp3OJ1gIp0uO33nv2OUPFAGyf0kNxWKAobeNFPXt0tY6b7fV/pRmCkPXm/lsZiy
+	 tpXKRFzvzqsbMezzo+pJ5LQ+m5Lgf5i5m+uvxgx7dYxsM3sNg8HPvvX7V8l/JvOtyI1mg
+	 4vB4XAKAJRLZ+WtKqeZSqKBjc9q30kkduw/01rbPh7bROYaNVcPsllG+BNkGHXdQWVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151563;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JuD9pYpqMyS3B5gqUN16Hj0MJ746O53gvY4HvcSxWDU=;
-	b=hlDZT1xdwqAfch4WqU43P9qMj+6OGaV5eUs3NzC0wvOx6B9wang3+tywSVeUP2AWCuk8
-	 hLPj9a/dQzSPwXRFww69Paek6wqpPnTld9sL1onnH7a7ZLTzB0ivCJBQMEhilRfAntvVt
-	 9pzejdY+NrtTI5noxKNwQCb1q34s9bNVFhiXUoHnmJ86yLKl+R7dtkh7Ntnrbisw9gnN2
-	 UuUiXnkXQ8lg/+GsA+VcmK5/hgk67LeFsF/rg97LDr/JgjQ9AxyM8KYQzOuYs2LJN2yeM
-	 beWKQ6GA/rGOYFpnzVxKMTNYNwl2QCmGX6HDPnqRciQLMZ/1e/0sXtryrLifejZfAzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151576;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=MB0SoL4+u7E1LGNh5wEGQSeeI4bjcM1SDFYcqZ+DW0o=;
+	b=2/Kau+CWF6CiEdItZNPABDRB9i7DAeKDRrYt6AmKd/WsMXknv8WpSL52Zh3ewFnM6GAA
+	 VMvzESnvJUeiEKw+0bFyIPL6MIY4BqVcxlnUtKCOO0uy3aKw3Sxweb6XGrslfYVq/ljNw
+	 sxQtU2pZlwgqCA5k55HQIoo8rybgTyJIKRYcteZAVdHyTwHBudlwZWs+Hh48YjYtvJe1g
+	 sNwesMReD4wKUdDRvR9KqOdIx4FjcETvW47QqgWVHHeMnF7vLeJNXIzhQMhEzTWVj/gL5
+	 Xg+4rrtEa2pHlPdD6xkL1E4rGk5WxyvT1Z+aip8UO0N0dLSMdePtksxGPPs+O/QJWYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUv2EDpK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdMR9lTn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D62606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AE6606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:59:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUv2EDpK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD54F1F000C1;
-	Tue,  1 Dec 2026 18:59:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdMR9lTn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE2011F00893;
+	Tue,  1 Dec 2026 18:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151563;
-	bh=JuD9pYpqMyS3B5gqUN16Hj0MJ746O53gvY4HvcSxWDU=;
-	h=From:Subject:Date:To:Cc;
-	b=SUv2EDpKQWs05K6Uyi9i6aB4TFx2gmeAqFYEEGJpDJLCDNd+cCgrahuSz1EwATCoe
-	 eKSH/KR90YnTzHA2drHXkkB8HGBlWwCgRSJCvOb5QPJEl79+9dLCihxU8ILmfbMilX
-	 Ejl/pwYt5o+LtQSmohPt8TQuxlyy+fW8/6k7bXUKQo8HCDfkAhLR5mwyWnH98l8682
-	 QXJuXn/qiYebXV/nU/dd/DjK/9yrFPGW0LdMSLCAnp9t0Ew3H4TlqZ/mF5/3upuUZV
-	 AJ4WRhRN9dqs+wKBoOUuE0FH4E3s4P1XKU0myfRGY1zRlKb/QyeHLlbPj/S/5YaDpQ
-	 0smHehRzAMYGw==
+	s=k20260515; t=1796151576;
+	bh=MB0SoL4+u7E1LGNh5wEGQSeeI4bjcM1SDFYcqZ+DW0o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=FdMR9lTnLgZLu9XOZcIH6iouEh1yK7FneqwFvUG5V+ZVUjiHjwV7Te/sGy+yu08h9
+	 YZzF4AnXllAtwX7luerCxnzXMeIJwvdnHQ6b8dBrVHX4BdcZMRTvaE+cjmH0eFdOvo
+	 TfBR+QbYrvb2+kfxR9O40Do8kJg72drLEBkcobhIqBFdglwKoKtGaxo/oR4XZbc7Pz
+	 CCk0rNXg6/HCycaBcZ17hIKcLpP/iEi5Fnu33Jfb5oc6JEq29rUcXN+bb3p0Qyc9XR
+	 zYDIrhy1vFXf5NQa78o5r6RFxrJ23xNQEbRBFJvkSXzDnVWtmmdllh/zNHs4jFqlLH
+	 qNvwHtz8+WHEQ==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: [PATCH 00/17] MAINTAINERS: remove inactive mm maintainers and
- reviewers
-Date: Tue, 01 Dec 2026 18:58:52 +0000
-Message-Id: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+Date: Tue, 01 Dec 2026 18:58:53 +0000
+Subject: [PATCH 01/17] MAINTAINERS: remove inactive per-cpu maintainers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQrCMAwA0KuEfC/QFCfaq4gfoY0asHG02xDG7
- j7Yu8DbsGsz7Zhgw6ardfs5JuABMH/E30pWMAHGEK8cA1P+qvgykbnk2ValWqmK+Szm2jpd7mO
- 4xVjGwowD4NT0Zf9zeDz3/QCtdyVhcQAAAA==
-X-Change-ID: 20261201-cleanup-inactive-mm-maintainers-4950822d5d11
+Message-Id: <20261201-cleanup-inactive-mm-maintainers-v1-1-a20c7610600e@kernel.org>
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
  Miaohe Lin <linmiaohe@huawei.com>, 
  Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
@@ -96,65 +93,41 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2154; i=ljs@kernel.org;
- h=from:subject:message-id; bh=D+AwcMuWGw0SUBwhLxbSjtViPbziqSU+dx8eCJiKIek=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLL5JX5n7jlcmaZ6cZbYTp0fqQcy+Xh+SNpbiSUoSFmzL
- 8rkW3u3o5SFQYyLQVZMkeX5F/H9QSJh8zov+LvBzGFlAhnCwMUpABO5lszwP32n+PWgnkkpc1Ij
- YpkfTP/QVbku2duj5thFgTjWz1av/RgZ7iVO2iW/nNEzX0L57ftJmukZXnacd19ekmJXfbb30cb
- 5PAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=758; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=K/o1BBiS+sIl4lQse5PSYPbe7+efuFwBcI512xNRKFc=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLL5JX73c3z2OLnB4st+jlgvDRG7106qCz9J6D6LuZX37
+ GvmRDOZjlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEzE5CfD//gVE7w6TortlPed
+ xtVRfV+6MWDz+SclE/8eZZZaNavRW5OR4eEFifSlOa9VN3zYtjF3w/vnJQ+nbbdyORIU5sGZKLK
+ ghRUA
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-mm has moved to a proactive model of maintainership, and as such,
-MAINTAINERS needs to reflect those who are actively engaged in
-maintainership and review upstream.
+Over the past 12 months 137 series touched the per-cpu entry.
 
-Therefore, this series removes maintainers and reviewers from mm entries in
-which they are no longer active, based upon on-list activity over the past
-year.
+Christoph Lameter - reviewed 1, last patch December 2014.
+Tejun Heo - reviewed none, sent 1 patch.
 
-Activity is measured as replies on linux-mm to other people's patches which
-touch the files listed in each entry.
-
-Everybody removed accounted for less than 0.5% of the review in the entry
-over the past 6 months. Only entries which saw at least 100 series over the
-past year were considered.
-
-Removals are per-entry, and a number of those removed remain active
-elsewhere in mm.
-
-This is no comment whatsoever on anybody's past contributions - it is
-simply a bookkeeping exercise so the entries correctly reflect those who
-are actively engaged in the community.
+Remove both as maintainers.
 
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
-Lorenzo Stoakes (ARM) (17):
-      MAINTAINERS: remove inactive per-cpu maintainers
-      MAINTAINERS: remove inactive memcg maintainer
-      MAINTAINERS: remove inactive memory failure reviewer
-      MAINTAINERS: remove inactive GUP reviewers
-      MAINTAINERS: remove inactive migration reviewers
-      MAINTAINERS: remove inactive MGLRU reviewers
-      MAINTAINERS: remove inactive swap reviewer
-      MAINTAINERS: remove inactive KSM reviewer
-      MAINTAINERS: remove inactive slab reviewers
-      MAINTAINERS: remove inactive zswap reviewer
-      MAINTAINERS: remove inactive KHO reviewer
-      MAINTAINERS: remove inactive THP reviewers
-      MAINTAINERS: remove inactive userfaultfd reviewer
-      MAINTAINERS: remove inactive VMA reviewers
-      MAINTAINERS: remove inactive mm core reviewer
-      MAINTAINERS: remove inactive mm misc reviewer
-      MAINTAINERS: remove inactive rmap reviewers
+ MAINTAINERS | 2 --
+ 1 file changed, 2 deletions(-)
 
- MAINTAINERS | 28 ----------------------------
- 1 file changed, 28 deletions(-)
----
-base-commit: 996888d33a3e7fb548a0d85e85b4a5cfed0c8ec9
-change-id: 20261201-cleanup-inactive-mm-maintainers-4950822d5d11
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..5bc0167f1a48 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21908,8 +21908,6 @@ F:	drivers/net/ethernet/pensando/
+ 
+ PER-CPU MEMORY ALLOCATOR
+ M:	Dennis Zhou <dennis@kernel.org>
+-M:	Tejun Heo <tj@kernel.org>
+-M:	Christoph Lameter <cl@gentwo.org>
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/dennis/percpu.git
 
-Cheers,
 -- 
-Lorenzo Stoakes (ARM) <ljs@kernel.org>
+2.56.1
 
