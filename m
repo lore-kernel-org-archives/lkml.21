@@ -1,72 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119743;
-	b=Fq3iskWIdQEHBHZykjojXJIeqULtWHRFFAipGlR24RdC3l33ZVbJDhdjBS9WBJ6rs5wU
-	 oU47iqTMZiBygpxWfYML8H8UCkfdLeyet/B0N3QjouJH5bt8+opzQF/qoYT4wvZXsMPjY
-	 OW/JuQUA6gYTv4pt1ruM63LlwgxLjkMs0/dmrB591h3yCZRwgjWPG5dHhHU+uxZHAiGZW
-	 birhIjwM5KumhJMZvb5VnlxxaaTPkvbvs8lwzUjkpvjf7V1lUNhAM6bYGNaf+GLKh7O7D
-	 Fo8e4XK9mmY4B26DJE2XLvEexvtqa+vJctEDO+jJTzPnDtJAAugjz71Z46eAD6wPm+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=W0jZAukKbEqd6CI4tD+HJuU8aFk+2Cj9grPRuQ00+dk=;
-	b=neXQbJwoHTPJfu4BZboAPDv7j5EgzIsVRpryujc2wsbU4Fts60jaIgk0j6A30cLPTja+
-	 W2yok7M9fg/qoILxMfjpebroJw/bwa8+RM2xRIz2t6V9I+r4SGwQGTpGwjPkZ+fWwdUaR
-	 LDb1CTElCdJgGEFba5FZTGtKoojhTmoW1kBK5O8/8x0qnqPMEkMpgFhiCvdj3Myz6xUz/
-	 vMfrvwip6jJDa3fal1ZlJvc7M6xDSnLNiKjOV+7/iOr3vlzVrJg1IORdSJMAXP4XNJ+R7
-	 dn6IrF2uDpx18uH3OT8OgmfELaRPK8+tFO0Z75sqZjJwObTFIL4gkaUSOViN0yr393Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RW9fKKrG;
-	arc=none smtp.remote-ip=209.85.128.70
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796119758;
+	b=oWP0UGPPYznpUefTwwAViO/KO1h5yCXd7ZEcdXwpXYZvcC5VLBiEnDJkhRYEIUbDQeRh
+	 QrdKZyP/gjoSOucoAujSx628FCCQDk3C2oKYGrIgFPuppXLswt7BAfbrVDWuIDt1olU97
+	 k+l57OLE/eIhbteUi+k5DBgyfsTIwzw9Wpb9H1fiavk+AaGQbyjRKP0QOTk0EgWzyA/C2
+	 YFXYpRwo1dwlwtEDyfTulWrInd9mTrA2WqbMs0xz1nKxxXG6YB1CXoGfsBxZJ2MG1VIXG
+	 fJF1D4d20t5ulO4aTnKshDvfqIEa5sTWGj6xokqwSN9oPQkUDgPwEJceIc4Ghu9tYXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119758;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=sB+hY0+tcleHXDcsZyuITTAiyKza5QtR5z63DRgtCRqh/5Tc++9M8Sxatnee0+p5V17t
+	 KwWzLevqANoYUZgGmpJZn8Wiguu3UoyXVohceYeEBz1o5wqeRkAr2ycE1DuG5ejfL8c0j
+	 PcmRBIqQB2J0+HBiyaOKvL/qeffRE3Zit7KkAdjp4IFBDIvHByRo2tYmxLzLoQ4ALvVhU
+	 JdaGKESbIlADgy1GzHk0jvoX42BA/OgzkJlLPe0epN8rqgPkvpE/ZJrD5ZVUnSl1UMfwX
+	 nD410Ax6LywH4pjI1sb2ualdZDIhpCEaoRt5weJGaeTQ7yReBzLr5KXk8VoLqDrhxPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FEE606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:09:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FEE606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BDB606A32C;
+	Tue,  1 Dec 2026 10:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BDB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RW9fKKrG
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb68d624baso80843695e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:09:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796119741; x=1796724541; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W0jZAukKbEqd6CI4tD+HJuU8aFk+2Cj9grPRuQ00+dk=;
-        b=RW9fKKrGtRaIQgqcvQJzrvNzhXfOB1jRXA3ZTQM+o0Xl0kH8Xj02ztlBf/RuFYYXSQ
-         pfVUm+NxpIlOj5OEQ1myKMhueus84A4NOdWMiGSd9pTALuPSo8KtWPtIrXX/seBG6lNV
-         cVpjZmH4UDuJwLFTzWFkrm7BRZ8nfuReATmsWwbnickXAZwI1XIOEm1HR+ShC/oI5Ibx
-         PQCIu0axi9Knu3FDshMNzg9sgITZF9nc7xR00TDBWiuaHkHFsOM1cVGy6i+AwdEJxMYR
-         ZbgGrKQDWvuram8m8bHWYp0DSWTL4SJrzxrozJeHVeZnJY8azRyvOsFL/CHeTLpsYa1C
-         HsKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119741; x=1796724541;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W0jZAukKbEqd6CI4tD+HJuU8aFk+2Cj9grPRuQ00+dk=;
-        b=RWrM58ouY98yA1MTlklg60ADiE1dNDRgEN8HlznjeHGCflQ8krtEIMia4hUP8JNlPg
-         3DTXv3bqi8VVys7Wywf8bHzFnRj7Dq7l7j1GfqJ2OjU3hKuGNyPrbNI/ou9TI1NXw3dW
-         h1UF/ngZDH7F2+6TsrqNKLniDHB6xbCrMBJlY4zpsETzYzMGtbO/WdW4sOzH+ZFrjEZl
-         tx8thsHgf+cHuenwVtg79vhYzs+h5oBrtCSsyiJd1aXbf4zZbMFbt38PZsq9Ufn37Vsf
-         NZh/dOF6YevfDxQA1DXFT2gyIOruaoQfS69BOju7dg4mYhwYxIa3Kl/JPGZi7duAbKwq
-         TT3g==
-X-Forwarded-Encrypted: i=1; AL+hErET9p/EDCx91SUZNxFdOPY0haFD7ar8PqRbgEZvajqDT4tOQ0QG2i1VbgP1kuOUiaPThjBKbnVuUCKKjCA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8x8dF2hOY/3Lq+fvEJoVl8bixecx47tH9Kx/70qMxHV5QX0QNt
-	zc7Di2w/QzhIkyuV+D5rzbWzMVNAd1Tno57+FQMRjcki/ifjY+Rud4UnApaoH9k7SidLOcAj/SC
-	1ICvubU6xYiUh/w==
-X-Received: from wrvh7.prod.google.com ([2002:a5d:5487:0:b0:48d:f7b7:436f])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1548:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bb88800013mr769481375e9.6.1796119740958;
- Tue, 01 Dec 2026 02:09:00 -0800 (PST)
-Date: Tue,  1 Dec 2026 10:09:00 +0000
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 185E7200EA6;
+	Tue, 01 Dec 2026 11:09:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=GKuRV5S6Zvkk6KuZquCY3grintWIDiAdhTadTtFW3tzx2BLCcU0skaWEaWQrX01ihLGfQ1
+	CXr5MCe6ZLUjk9l4OSPOiaPEc8ruMUbyfsJknbDFnCPknAUaE6eQCe2U9wFklUbc31R+Wr
+	Rb0GztU+AiG9wiZVVMz4KIWW35FgrWNSNOMn4xDOYZEGftzFmdZ8kat1gWF8Oiyn9ZbBR0
+	JNZVasQiZEi0aQ6D7Io24wWl2S5qwqoJZpEg52T9Ij7deak2obg3m8I8SMM10A5ZTRGCUU
+	NZN9FxP5JpUSo9aYxfMKa38GQ8FsEZDSX+n3G2jj4YI+B3LSfJI4tObIYjOHyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796119755;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
+	b=Wrg2kmW2w9GTM0YSp4pGAEMZnRsjSMUDNuwp+Id5Hiqw4CeSkJ1+5CcEzJs2GaIxhK705b
+	sZ33pqdnQyrIz5guWu++tHoeQGeMzvIkymhznauMrHdK1/1Yo1n0vtflhwE7umU/hIrP9i
+	HyL7ne7V4v+WjPD2792hNYLLh7IB3WMsi31iE9NRbQlOFmcn7dvS6Oark6IYEHyA3PlZtZ
+	22pCSNun8qVVXPt2gEfCYLOGEDuQoSTD5jeEUOLCzl4HoDTMDVD8lk6T1FY1JMlkrF8SeX
+	ibZGFcotXOgbtPBtQOsCX1RlA3IxxjfxDTQcwk33BZK4ewvr+XfItjY6qqseHQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119755; a=rsa-sha256;
+	cv=none;
+	b=NCgahtfpJVYA3NU26ltMGB2RoMwCA5NMxfQuDERMKtv+AWKA6lYEtLptjf6v0aOCwS31iY
+	DpYwgZQGWHMPf6nZ2NV/eV0eUg86BT9dKaae0uTdObKbBCF2oSemrreNCZwr19jaGAnErn
+	zGZoeeuPK1z+l7kR05eonh+GJW9Zq4sJ1+jRTlViIJhustyGcU/5KJGHLSm8aWpnPGSsv/
+	YontjTXBM2tkzLF9fa3LkBDgoUi6Y9cD+eNSjtKKptRjy1mLIXyGgMbPIH3Yemd5Mhd0gJ
+	Emv55BqIBg9+7QjrKI/rOjgR6hSNTKoNhtbI4Z4spIK24n+8b1XugqlQjlvg0A==
+Message-ID: <dc8e2ba48d182c8ff9654611d61a97299b7a5856.camel@pengutronix.de>
+Subject: Re: [PATCH v2 06/14] phy: allwinner: Add Allwinner A733 USB 2.0 PHY
+ driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Alastair D'Silva <alastair@d-silva.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
+ <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
+ Holland	 <samuel@sholland.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,  Mathias Nyman
+ <mathias.nyman@intel.com>
+Cc: Andre Przywara <andre.przywara@arm.com>, Enzo Adriano
+	 <enzo.adriano.code@gmail.com>, Vinicius Pedrosa
+	 <vinicius.eduardo.pedrosa@gmail.com>, linux-phy@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 11:09:14 +0100
+In-Reply-To: <20261130053428.253765-7-alastair@d-silva.org>
+References: <20261130053428.253765-1-alastair@d-silva.org>
+	 <20261130053428.253765-7-alastair@d-silva.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,146 +106,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201100829.1669582-1-jpiecuch@google.com>
-Subject: [PATCH 6.12.y] sched_ext: Enable tick for finite slices on nohz_full
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Andrea Righi <arighi@nvidia.com>, Tejun Heo <tj@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuba Piecuch <jpiecuch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-From: Andrea Righi <arighi@nvidia.com>
+On Mo, 2026-11-30 at 16:34 +1100, Alastair D'Silva wrote:
+> Add USB 2.0 PHY driver for the Allwinner A733 DWC3 controller.
+>=20
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  drivers/phy/allwinner/Kconfig            |  12 ++
+>  drivers/phy/allwinner/Makefile           |   1 +
+>  drivers/phy/allwinner/phy-sun60i-u2phy.c | 232 +++++++++++++++++++++++
+>  3 files changed, 245 insertions(+)
+>  create mode 100644 drivers/phy/allwinner/phy-sun60i-u2phy.c
+>=20
+> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
+g
+> index 7518c4b5c379..f8dc4931378b 100644
+> --- a/drivers/phy/allwinner/Kconfig
+> +++ b/drivers/phy/allwinner/Kconfig
+> @@ -68,3 +68,15 @@ config PHY_SUN60I_COMBOPHY
+>  	help
+>  	  Enable this to support the SerDes ComboPHY controller on
+>  	  Allwinner A733 SoCs.
+> +
+> +config PHY_SUN60I_U2PHY
+> +	tristate "Allwinner A733 USB 2.0 PHY driver"
+> +	depends on ARCH_SUNXI || COMPILE_TEST
+> +	depends on HAS_IOMEM && COMMON_CLK && OF
+> +	depends on RESET_CONTROLLER
 
-[ Upstream commit 4ec10f38ff901dc10503d57cbdcf941248419ac1 ]
+Drop the dependency on RESET_CONTROLLER, this is only needed for reset
+controller drivers. The consumer API functions have stubs.
 
-set_next_task_scx() updates the tick dependency before __schedule()
-updates rq->curr. When switching from a non-EXT task, such as idle, to
-an EXT task with a finite slice, sched_update_tick_dependency() checks
-the outgoing task and can allow the tick to remain stopped.
-
-The dependency can also be lost without a slice-type transition. After a
-finite-slice task leaves the CPU idle, the enqueue path can clear the
-dependency against the idle rq->curr. SCX_RQ_CAN_STOP_TICK still records
-a finite slice, so another finite task skips the transition block and
-can run without the ticks needed to expire its slice.
-
-The reverse mismatch can also happen when the last finite-slice EXT task
-is dequeued: sub_nr_running() updates the dependency before rq->curr
-changes, so the outgoing task state can keep the dependency set after
-the CPU goes idle.
-
-Fix this by unconditionally enabling the scheduler tick whenever a
-finite-slice EXT task is selected on a nohz_full CPU. Moreover, when the
-last runnable EXT task leaves, ignore the outgoing EXT slice state so
-the generic scheduler can correctly re-evaluate and clear the tick
-dependency.
-
-Fixes: 22a920209ab6 ("sched_ext: Implement tickless support")
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ jpiecuch: Adapted path to kernel/sched/ext.c and moved scx_rq_bypassing()
-  below the !rq->scx.nr_running check in scx_can_stop_tick(). ]
-
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-Tested on v6.12.119 (CONFIG_NO_HZ_FULL=y, CONFIG_SCHED_CORE=y,
-CONFIG_PROVE_LOCKING=y, booted with nohz_full=1-3):
-- Custom BPF reproducer exercising SCX_SLICE_INF -> idle -> finite and
-  finite -> idle -> finite slice transitions on a nohz_full CPU: fails 5/5
-  without the backport, passes 10/10 with it.
-- tools/testing/selftests/sched_ext/runner: 21/21 pass with no kernel
-  warnings or lockdep splats.
-
-This backport was prepared with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
-
- kernel/sched/ext.c | 53 +++++++++++++++++++++++++++++++++-------------
- 1 file changed, 38 insertions(+), 15 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 7a4b23e48cc6..d429209103ef 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -2980,24 +2980,38 @@ static void set_next_task_scx(struct rq *rq, struct task_struct *p, bool first)
- 
- 	/*
- 	 * @p is getting newly scheduled or got kicked after someone updated its
--	 * slice. Refresh whether tick can be stopped. See scx_can_stop_tick().
-+	 * slice. Update SCX_RQ_CAN_STOP_TICK to reflect whether the tick can be
-+	 * stopped. See scx_can_stop_tick().
-+	 *
-+	 * Moreover, refresh the load_avgs just when transitioning in and out of
-+	 * nohz. In the future, we might want to add a mechanism to update
-+	 * load_avgs periodically on tick-stopped CPUs.
- 	 */
--	if ((p->scx.slice == SCX_SLICE_INF) !=
--	    (bool)(rq->scx.flags & SCX_RQ_CAN_STOP_TICK)) {
--		if (p->scx.slice == SCX_SLICE_INF)
-+	if (p->scx.slice == SCX_SLICE_INF) {
-+		if (!(rq->scx.flags & SCX_RQ_CAN_STOP_TICK)) {
-+			/*
-+			 * Bypass mode always assigns finite slices, so @p
-+			 * can't have an infinite slice while bypassing.
-+			 * Therefore, sched_update_tick_dependency() can safely
-+			 * evaluate the outgoing task.
-+			 */
- 			rq->scx.flags |= SCX_RQ_CAN_STOP_TICK;
--		else
--			rq->scx.flags &= ~SCX_RQ_CAN_STOP_TICK;
-+			sched_update_tick_dependency(rq);
- 
--		sched_update_tick_dependency(rq);
-+			update_other_load_avgs(rq);
-+		}
-+	} else {
-+		if (rq->scx.flags & SCX_RQ_CAN_STOP_TICK) {
-+			rq->scx.flags &= ~SCX_RQ_CAN_STOP_TICK;
-+			update_other_load_avgs(rq);
-+		}
- 
- 		/*
--		 * For now, let's refresh the load_avgs just when transitioning
--		 * in and out of nohz. In the future, we might want to add a
--		 * mechanism which calls the following periodically on
--		 * tick-stopped CPUs.
-+		 * @rq still references the outgoing scheduling context. A finite
-+		 * slice is sufficient by itself to require the tick.
- 		 */
--		update_other_load_avgs(rq);
-+		if (tick_nohz_full_cpu(cpu_of(rq)))
-+			tick_nohz_dep_set_cpu(cpu_of(rq), TICK_DEP_BIT_SCHED);
- 	}
- }
- 
-@@ -3987,12 +4001,21 @@ bool scx_can_stop_tick(struct rq *rq)
- {
- 	struct task_struct *p = rq->curr;
- 
--	if (scx_rq_bypassing(rq))
--		return false;
--
- 	if (p->sched_class != &ext_sched_class)
- 		return true;
- 
-+	/*
-+	 * @rq->curr may still reference an outgoing EXT task after it has been
-+	 * dequeued. If no EXT tasks are accounted on @rq, ignore its stale
-+	 * slice state. If another task is dispatched from a DSQ,
-+	 * set_next_task_scx() will update the dependency for the incoming task.
-+	 */
-+	if (!rq->scx.nr_running)
-+		return true;
-+
-+	if (scx_rq_bypassing(rq))
-+		return false;
-+
- 	/*
- 	 * @rq can dispatch from different DSQs, so we can't tell whether it
- 	 * needs the tick or not by looking at nr_running. Allow stopping ticks
--- 
-2.56.1.839.g22a8290db9-goog
-
+regards
+Philipp
