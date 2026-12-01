@@ -1,136 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139743;
-	b=EGJxAGdwuQXva+ICZVhiZNlLiKf/puFUUAC7Td5EuowtR9oFm1V3IYMXNPE+Hs/onbi/
-	 zBRHM6JSv9X3zehfgeq8Dpf80hVslYjRnq/jYyKGjPb3K0J5+IQoL3nAy4yi7vt4EeB9G
-	 63sds2uMahfIknVe7xxUVOT+zS3zIsoHewIvtYO6Rndi2dzB1Jd32PU2VGhq9FJyB2aqI
-	 elfK2gViLHEs6Y67zq8gnXhlt8dzsC4KdqkRr1lsQ7ClV6D/ZJDh/61pQHG4xIwOXUkx6
-	 D4xtrFMHxxln5atSeJMSR3m81vWlpk1Ieh4+eCTnXIwjvND3AX4SoYb+rRU07we4Ezw==
+	t=1796139753;
+	b=2yGt2OObIQRVil9UYU9g2T5TbBymzEc98KczzTMLkcUIMBwhJRPeYawikChXxd2HPuJW
+	 usFQucYxEj0L4VYW1KRjWcT8X3HrNQ55u7Xsw+qKmc41Bbs4YVzaxmluHhU8IJf05Ll1k
+	 FSq5ty///MM4thQccVHITDWcBAGThV2ajcxMaM+BoXx2RXACtdPKlrx/1TZX4K3DhLJWY
+	 2kTj0av1Yg6lt1gqR1P5rluyq6XbUpoEb1KMpDDAFVXSX61QDBtGuYIdLfO0X64te2x5W
+	 PzG09XqSY/Lz7wwshak4Wg+u5YEQXDlm7a/YOP6gwhO6ZSeLEn/BvXesyCOedA5qwJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139743;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=SHzXKZT9gFcAVYxFAXbZbfU0BpgwM2tTznTQDpJkWFU=;
-	b=iopurvOAZnxc2ZKla9rgfB867X3KE2lzH6UYLaMQn/2Xm4tfy/15qD/96J4ScnQ6Wgvg
-	 EPPyiro8/CcYlBhrEihSKmjzPFK+4heithL/fftqS32sIRQu3WMuZ1vmWH/1DHtEq/vaY
-	 zgel4QtyYuxnzzeIFr1/a6ZcTNvTkwqWGUTEKl4hT9ziyjKz3YdB7+SmkhrIHJzNI4vey
-	 oD68YoxbIjbuiY29gIERObEF5DzMyhdMX1/Kqw+jtbEHwc47453Uhw2oV8+vHbzCUUMyo
-	 bUY3Ogtnt9wRYBzlMue5r9m8cldaCTd4rNsdLxjetoE4sxIQyGAcW9/DxbOXvxjRvQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139753;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=TZ8FcjrmBBVJidCmNpOWEjyB+WqQ6i1hIE92pJPzknc=;
+	b=3G+O5kKWblt/rsEEdKIkgq9YVbWXvdZ05KCVuiSrzw8e8zBTAYu/kIAjpo7CZ+7yDciG
+	 8GHrZBSuM8tNltx6sIuBpiLkltj0qGxuldAQxi5PYBLQAFphw3fyIFB7Kth0r3daILlad
+	 ohZ9GbaOmIS9MB/Zu8oZ2WZGl9zgqi8H9WZ5ohtvXcx/SVTunr77WtLYVPexA3eU5bo8f
+	 9EetSMNFNJKOmOKFTQKK42QSP991pKr/VZB+FRoDao4U4X8QVIK9pb22P2nmTiaXebGU0
+	 Dv7u/U13dGIWP7PeGcHBnkIEZNFFYMecGygAlMopsktvtlgYo5fAXFs5N7m15vLvSbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JgJ+jH1v;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UHHfJie+;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XK1thbuY;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5D1606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF5D1606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE30B606A320;
+	Tue,  1 Dec 2026 15:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE30B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JgJ+jH1v;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UHHfJie+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796139742;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=SHzXKZT9gFcAVYxFAXbZbfU0BpgwM2tTznTQDpJkWFU=;
-	b=JgJ+jH1v7T3QAJXvYd9km+XkKKQhUNOkzrmC+k+TdCSgSE48nFW1WWkowgp+i5IOBafD1Y
-	yB4yA1wsftUmi005k57xHJDdN1QLU9PRQKVMgmLNQf+NXqIgpneiR0gVOe5EsiSkucEFVK
-	MdWUVXKkC+uy4hGiJnXobUEdkbG5/f4=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-346-q-7rtxfYOfyzcOBW3ArGBQ-1; Tue, 1 Dec 2026 15:42:19 +0000
-X-MC-Unique: q-7rtxfYOfyzcOBW3ArGBQ-1
-X-Mimecast-MFC-AGG-ID: q-7rtxfYOfyzcOBW3ArGBQ_1796139739
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e011829easo7209505f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:42:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796139738; x=1796744538; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SHzXKZT9gFcAVYxFAXbZbfU0BpgwM2tTznTQDpJkWFU=;
-        b=UHHfJie+oFhaAcoUBj1JFoK8CwZ1H5KBKVTIqKT7jmfldXLII6aeE+wwmqLO3l+hG+
-         7NcYkJD510fydzCx0Sqemkz3iRvjbcwztLILINRMQ3Gt6tKhn0bqIemtczrtNuMzKLVX
-         QiTaCPxKnYdxpUYb2vtrAsAjCzuRaIAvrWxAr42QYMDSby66+/cTpm+Ejkippne8uB1r
-         fFne4vhsVxzmOYd80EzTttwJH0XYNz+/uzoyoa8zyB+74ZDAnR9WkY41LwYRLLgK5xNL
-         rZ46xauJ11I3S7xx3tBW8FFRdqwoWrP0uRftu+g2LGAzTPkmRxBWHJdRqkoeAIVayobx
-         Nw/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139738; x=1796744538;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SHzXKZT9gFcAVYxFAXbZbfU0BpgwM2tTznTQDpJkWFU=;
-        b=BcYCUDayuG7KvJTVsPRh+aUq5tsiLIu0XMu5FkN9LOaRs9UdRdGvOOEympiklxck7J
-         s7p8aZ/EuU5OMYpKwGU6vH45Rm8+b1RnfB25usQysEmLLvW44vVMhDRaSfah+lecQyEz
-         69/gFUunL+pTfoYpEjBAAyBfgKPa3dCWxJ4JE11CN1vJA6xJCbOegVZzEwG3FXBTgJAs
-         gotbqna6m4IuPrDUVv7bupd3QKp5oT2zc5hgNj4OvZsClmwQRETR3DxdKAGki7GdneYH
-         vbcfy2bzNVMXkmo6BtXcNKnUh5WGQXV/b5PeTBNj7Ru9UPNG2CZuj5h9myKPyeRpIHCY
-         auSg==
-X-Forwarded-Encrypted: i=1; AL+hErHWkdCEmRa8s5+8tbtC64xonzPsEbjr5npLmpJ96+aUHCzuMaFOSuYb85Z0NeoJVMBMQ3dTZ1dD0OpuMy4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+NJD50YwRhKdMS1gvCkHFsHryyPVoArT2ZxQIlt2ZmnMpRa7L
-	sOLD9iTXBF7Mp7+GVPdLfVWnTKZO9UkhsSc92RBYORJlqYP0enPlhY6E8pGz+17PGGYNmn8dWbc
-	6zxvYzebS6qSWfWJROoia/YJMeNWJl0Jvt/cGU2VGQ2L+70goaatDgZURQ+MhFFrIGw==
-X-Gm-Gg: AZFdTZdeF8vdew9NcKE5w+NjHRGsodOMOdp8XW5O9jiWxVGvIp2jiWT6ClpiVA116/v
-	AA1Dv2IwC5+NrZkoaeg3z8QbcQNerMqQbWirFP7A8YS1lLKM45WIzPX3NU4W9py2wyiikqoHkKf
-	SY3HvuTKcyOTMzEiUe4nvrMj8Zx/NtILXuSWMWtgK8Juc7uM8xTQSn0iu/qr4dGyrE6DAj6szd4
-	pFxXdQdcl2DfEi6Yhyu+dk/KiHe8RkNhfRi4f9OFhSjq/WkgNCECzWLJC2I1UQVMNNREM1kRs9o
-	Dxu1/IYN/9eC3HbzZTFBshEE5cV3IqGwwwgQ/kBSxHamMhAuIPAhbqXsvU2J/OaTdXKY4GRaOm/
-	jx8K8C0HMKg1a+9gfm8HMJMyOQ+V6g9ymknv0cFOOluGFpC0NtcXgyq+9cYNb6wRHk34fMj6V4e
-	dGYA==
-X-Received: by 2002:a5d:5f91:0:b0:48d:f9dd:e3df with SMTP id ffacd0b85a97d-4abb386134bmr67452932f8f.18.1796139738628;
-        Tue, 01 Dec 2026 07:42:18 -0800 (PST)
-X-Received: by 2002:a5d:5f91:0:b0:48d:f9dd:e3df with SMTP id ffacd0b85a97d-4abb386134bmr67452889f8f.18.1796139738246;
-        Tue, 01 Dec 2026 07:42:18 -0800 (PST)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe48sm65909889f8f.23.2026.12.01.07.42.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:42:17 -0800 (PST)
-Message-ID: <08aa4bd5bbe71cd546f17fa9240154d7de32966f.camel@redhat.com>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	bpf@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
-	 <mhiramat@kernel.org>
-Cc: Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, Tobias
- Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>,
- Peter Zijlstra	 <peterz@infradead.org>, John Ogness
- <john.ogness@linutronix.de>
-Date: Tue, 01 Dec 2026 16:42:15 +0100
-In-Reply-To: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-References: <20261126130004.127155-1-gmonaco@redhat.com>
-	 <20261126130004.127155-6-gmonaco@redhat.com>
-	 <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
-	 <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
-	 <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
- keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
- 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
- Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
- Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
- cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
- T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
- eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
- 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XK1thbuY
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F5nZJ2132221;
+	Tue, 1 Dec 2026 15:41:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=TZ8FcjrmBBVJidCmNpOWEjyB+WqQ6i
+	1hIE92pJPzknc=; b=XK1thbuYggA8iATISmEx7OUPhN4ioIjCZ6CCHqrt9xb38/
+	4sggMy4lmuGWhwpOxx96MSydAbz8xLWi/l57gupV1Fy6gjIInO7clrKT3K1/U6Tw
+	cwymUdIKaX3SB4SCzuyatI1x1331u94IjwguyN3K6pRC073uvEuWEc0Pw9mgg/GE
+	mwplRuxkcd/uQOj50s9XibLJRlwKvN7HN0+jg556dTgF5f2CDWAFVzJH+Dxp8RFP
+	Lh+L3iP8yA3wOyVsVtfdww59NsZZWdt308NVzi1BLC2JRICTn/C6uLz00EBFJOqC
+	+MLXG+aURpuwn+8V/VsCfMkbkVktRsN24QX51r0Q==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5wc26-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 15:41:53 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1FDa8c600022;
+	Tue, 1 Dec 2026 15:41:52 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq02rm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 15:41:52 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1Ffm3v56492362
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 15:41:48 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5087B20049;
+	Tue,  1 Dec 2026 15:41:48 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9DEC620040;
+	Tue,  1 Dec 2026 15:41:45 +0000 (GMT)
+Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.111.55.67])
+	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  1 Dec 2026 15:41:45 +0000 (GMT)
+Date: Tue, 1 Dec 2026 16:41:43 +0100
+From: Alexander Gordeev <agordeev@linux.ibm.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: David Hildenbrand <david@kernel.org>,
+        Baolin Wang <baolin.wang@linux.alibaba.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+        Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+        Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+        Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+        Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+        Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+        Kyle Zeng <kylebot@openai.com>,
+        Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+        linux-kernel@vger.kernel.org,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+        linux-s390@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH for 7.4-rc2+ 4/7] s390/mm: always clear
+ _SEGMENT_ENTRY_READ in pmdp_invalidate()
+Message-ID: <2e9cff95-87ed-4896-9ef2-ce712aa3c79c-agordeev@linux.ibm.com>
+References: <20261015-anon_vma_uaf_fix-v1-0-7b977303b42b@nvidia.com>
+ <20261015-anon_vma_uaf_fix-v1-4-7b977303b42b@nvidia.com>
+ <0dcaca2f-7669-4b20-9204-68ed13d77ffb-agordeev@linux.ibm.com>
+ <6EB52D7C-F253-4698-9A4C-B649E87AC603@nvidia.com>
+ <ecaafbe5-f02f-4dba-8200-c66c26e5710c-agordeev@linux.ibm.com>
+ <6FC6CDE1-3A57-4546-8C1C-6E68352D3499@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,47 +112,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6FC6CDE1-3A57-4546-8C1C-6E68352D3499@nvidia.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: r3srgY8WudDnJiRPbhSwncluznf_aexG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MiBTYWx0ZWRfX6Pq0I5O5pMNJ
+ L4OzKocUn/oFU7i/n2/P71j/558tAAcUSeCe8P/hlk7vF2d2gAvmcVg85zpVaT0dCR6cGnLlR/b
+ CDhbkdRWtuITTJo3usHJAXwxygiIys8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MiBTYWx0ZWRfXxPCoPMKRZmU0
+ VxfJt9Q738UPlO/Kz4c7WcB+DiPatl5ncj9sI8Jd1dvlivFo+2v8OYLk+8U9LXINga8SccayZhS
+ cRBneb5cOK4T490cWk9nktfGZezXaQJizaHNqthoyDBz4KHKA47f88aBhOMf4hT3LAWWSi2s6SJ
+ cV/iBrV5alBL5spkS4vKkIsnXLja0nj/E2AkxxleaPErp0WQ64fQTVijyVOGLenVdznB6MsrdCp
+ Uv4n68E0KTdmd2uiuaPzMWYia3V17tvYYHC6DDuelTrQwBPAs4t9gKkZjQ59y6CavpCDh+pj95d
+ qgzneOwXQ1C4RW2C3eDZg2X5ycSzHK8O0rsdDt5EFZAeJL9IGu7wt6Hbg/G8FiXAVlCWZpFpevF
+ vyzhBXPKmSFSuE3piyM9Sw+lxhs1KFxEC60BuFjcDsEuA/tJO5J4S3+L8Nc8cZETL76VErLLL1v
+ n9lzwIZallZ1JogvsOA==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0eeac1 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=WclinOlt2HLyO5f_3UUA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: DzVVj1L6uYqMNTX_AhGqIamF7Ul0HpBn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010062
 
-On Tue, 2026-12-01 at 05:06 +0000, Alexei Starovoitov wrote:
-> bpf_printk is based on ftrace/tracing/ring_buffer and it's definitely flo=
-od-
-> proof.
-> Last time I checked it worked from NMI and from page fault handlers where
-> normal printk isn't an option.
+On Tue, Dec 01, 2026 at 10:06:11AM -0500, Zi Yan wrote:
+> Thanks. What is the plan for upstreaming this? 7.4-rcX or 7.5-rcX?
+> I would like to keep track of it for V2, since Patch 6 and 7 depend
+> on it. In addition, I will need to convert 3 more places in V2 to
+> use pmdp_invalidate(), so V2 will take a while.
 
-It may not break the kernel, which is good, but if rv floods the ring buffe=
-r
-(unfiltered), it may as well drop more important events that relied on
-bpf_printk.
+This is 7.5-rc1 material. Do you expect v2 could make it into 7.5?
+If so, I would rather get it as a whole via the mm tree.
 
-Another point in favour of separate channels is that it can be interpreted =
-as a
-somewhat stable API, we can attach handlers to these tracepoints and implem=
-ent
-some generic reactions.
-Having to parse bpf_printk works too but is more brittle.
+Thanks!
 
-But I agree, in its current shape, the tracepoint really looks like printk.
-
-What I'd really like to have is a structured version of this, e.g.:
-
-  event_monitor(state, event, next) -> fmt "state x event -> next"
-
-This however needs me to pass a series of strings to the kfunc and the only
-meaningful way without exploding in number of arguments is defining a struc=
-t
-uniquely for this purpose.
-
-There's also the other issue with NULL termination you raised, so in the en=
-d I'd
-probably need to do something like 2 rounds of memcpy to ensure data writte=
-n to
-the ring buffer.
-
-
-If you don't have anything against using kfuncs themselves and passing a bu=
-nch
-of (structured) strings, I can start drafting that and see how it behaves.
-
-Thanks,
-Gabriele
+> Best Regards,
+> Yan, Zi
