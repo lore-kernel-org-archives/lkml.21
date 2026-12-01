@@ -1,90 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141625;
-	b=xbFaIHEdVo+AjnIXpmhEpGqtzdpZVbqJ8izVftX+SvarGPSlKfyoIINDBVLOrYeunWVd
-	 PFPzyp++W1LCIpsCTnjiOX6MHXFDfpSp9CsbKLOBSsScCouG9M0IonKmjXQvcbBmaoj4x
-	 Bmsgi4kSma2pAjRItDf5z67rVVLIER6ZpHMPZIFwS6gyu3FRM+4Z+VZ8zT2q15euSqPRl
-	 +WJCdxu94zRkV7eoUcbCeptJ9ki3eEkaMuPiywTmYQFdxI13PDzf0r/InrDNCB5Zx05eS
-	 mIpZfK85e0Q8F7TfrK8OH22phUol5TDrZFak8Ox3PFemMOre2bX11NwBjqWSM0IIIXg==
+	t=1796141687;
+	b=M+U9so+zsljIT5Te3H2OydSlf/fVQcKu1FZD+vpiFqvI5TFi1sjnwi5R6z4sIju8j8+B
+	 HoLV4dDgnzCuNkl/mUlUEh9pobkDc07j8IlncjqlyhpbzlW9s50n1EUiOBoCSx46FDUCq
+	 nw4BZkMOTuhPPyMnlvJEtTiEC08KxqF6d5QA+G2eScZtog9TMwwZGBOV83tavSuuYLO4m
+	 jNPFBUPGF+IzdyWrylBy8QSJkE7K55D5RGjABf9DaTJKu+KT/zb/NN4jGMbYDlWrSqyHS
+	 lsx2TLvpJboWdotqJPUzN0pI2t1ebhwBq/6kqMCnWeXPlOw7c9NOcA9rRjwin3BohUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141625;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=Zpuq5/jPvb43aA14glUNMUgyMo7r4Fo+myqZkzaCicw=;
-	b=baUNqD7ERJWTvdPyHEcxdHl6YrWA0obXBANp02+E8Q3v8HiviNbjlnkkZY8BkNE5eznl
-	 DjfzUE0M73eoZD/fj1vPisyCDyc4zp5Mfjrkj1b0yZQ+nBz92+masJZVJk3OIoGhJ/wE+
-	 5zLlFc8LGBL/cRbygydSZsqH25EU6OWPRQ0SLikEvFtt8+fS9PSRVRLDZCAPSF5gDEK6U
-	 zOvS1aUw+AirRGhKkt0Yvgk8k9trmGyytzpbHF2Kzttqv8ov1jQ9YLZWt0jAfjsoSEjiB
-	 Q5rW2s8Pdp4IkU9zZzC6X6Gdch2Jq6M4Gxf0vRYrQ25Osi2Wq1/wJjZJ/nmYGvkYCkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141687;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IyI0+T/pZPtHKq7oaDjtjVLhgHTdw8QVhrt24+TheCo=;
+	b=r2oZXWJwv24PZRgkNFBHSdbcDpmA4ZBooxDqxTX51Pw5b/h50R4y3zREd32JVbA015bv
+	 +SCtB34RTXUtosuRWnxMA4kna9WUZVUr9rJV3wqJp6DIF4TojTS74RazKP/dts2uAwQp7
+	 +ekL6i66/wNRcDytwLa7pAHkPfy1Faqb+OO9mTF3bbMx4J1OPCwtlAru8t06aE0TFO7ss
+	 ngdO3a+7pjxuBC/Pw4d6t074zfWi5sVbS6jiao5MbbPDEtx4/spIiMMk/fT8EUjBWg3HY
+	 /yg2uU2gQt+ROWSLL3PGugScq/iBaaLTXNvwRbq9lmy+IxGII+GgYr1YlcNfC+0bDPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=s4i4n0n0;
-	arc=none smtp.remote-ip=212.227.126.131
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.131])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jK0L1eku;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8E8606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A8E8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 919D0606A31A;
+	Tue,  1 Dec 2026 16:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 919D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=s4i4n0n0
-DKIM2-Signature:  i=1; m=1; t=1796141622;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:nbxYoeGPT8y5PnuC2L6x49SN2Yy+
-   uRmSRzyKDCBKA3NQdT6DbFvf0tQ9LSOLhwh1LWfffh0CXyuj4XlONusZS5xJ8ub2tHmJEwewRv6
-   +YTiMWjUbjdtJ2S5MdGeTt2Fgs4AwUzMqQ6d8SeILcyS/n2gpJUq1Fe2Yd2dJ4aATfTz6WAxrUb
-   2FX06ncZyRz2Keq+SGrQzqsNZE5a+xE1atr8NoTNAM69im9suRCCus6sjEyG7YUFinTLWaiX23F
-   a7O2ccHGst4Sf396RjKTNy8wI2jCB0IYkpIsv6P2e7g81G6yXVfTyNAJFkyXBf0jMUAMnW7CPqB
-   sgP9mVPE6l+J7w==;
-Message-Instance:  m=1;
- h=sha256:
-   1Hdcuv2HUt9jt7/FFM0C88LkoX+R3BQBLLsKIligCAY=:
-   G6RdjbGvSwmBuHS82KZ2+ZxtFVzcZ7T6vBQJm7Deyc4=,
-  sha512:
-   UjoB5B3YaQZpUg9lhhoF44hUJUM3VkpgoPvhGHcQU46G2HQVNNH8LL+732MHtD79J+J6L4CkdZKtCalxUF/irw==:
-   U30EEIuzso03WzWQiLsewMlvCdWWNHc6k3uGoLmzXFo7/AFDwxKYfMsT9v0hneCHzLSDOzg9GDPExTBQUl9fIA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1796141612; x=1796746412; i=linux-dev@morknet.de;
-	bh=Zpuq5/jPvb43aA14glUNMUgyMo7r4Fo+myqZkzaCicw=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=s4i4n0n0pl2DKV6S2XAcZB6LQ2jP7dqJBh1jD2eKHgAe9hC7kcJVOZ0d/jtq+qbA
-	 VMD0YRo//RV34HwfxZVW6KkRNqZsBq9r/Q2y4fTUsU7l0vI1HuRQG42hvAU2v4qXh
-	 oRDP3OzvmfMo+3i69X5YHXhRA0x30GG9NucZE06s/WRvZUQ7xxMkAQoYsTvQRRp6r
-	 z0py6IxSEVZUPR5fgRDlJbj4T5mUcVN59oT6xRDN7Tln3G1T+/zXZus9hHL95vsZg
-	 ReOhycCrZ3DYgfuNLD4sXKNRM737fBtIQmrv8p0KeNeTvDHK9f4li98e3zRXF5tnz
-	 AnemVLJPaVrYvi8xQg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue011
- [212.227.15.167]) with ESMTPSA (Nemesis) id 1Myb09-1yQOBN2TIT-00rDjG; Tue, 01
- Dec 2026 17:13:32 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B1GDV9T3572556
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Tue, 1 Dec 2026 17:13:31 +0100
-Received: from sagittarius.morknet.de (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6B1GDVfA1165360;
-	Tue, 1 Dec 2026 17:13:31 +0100
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        "Steffen A. Mork" <linux-dev@morknet.de>
-Subject: [PATCH] input: amikbd: fix scancode to key code conversion
-Date: Tue,  1 Dec 2026 17:12:32 +0100
-Message-ID: <20261201161232.1165283-1-linux-dev@morknet.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jK0L1eku
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796141684;
+	bh=rL3lyFMZG+i7mq5j9OA/1SzZ5A+o4oaRfCNyebHc6fw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=jK0L1ekuO+NAdvZFAdM0hw5dAUbF5HDIonZKjTIAlQ2IRulXSl6FB9KI6bBLuMDSX
+	 Epl+io15A5IdM4tRYxKU0nrrTRcZ9GFz2o14et1nEfMlNABfgU1sq8WVt9OM559WgX
+	 z1LVNuWXXqHHWhUq0jbJFPvb16JrrxGJW9nV0Wq00rJsdcp1fxz7bqs+FuL26w6VJh
+	 6eKJ00t3Z78L3pbqmSpvzVznXKa4ZEhhMtyM+XNhDZ1Axwi6GBFBvBJ9BVuqluWejI
+	 rHjhTOSAsNmd7dmy12Vib4eIXGzq414dfcp7UT572uycvlWqPvseYQS3nE2oLtGU5t
+	 YKOANOgByjRhQ==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CBD7617E0657;
+	Tue, 01 Dec 2026 17:14:43 +0100 (CET)
+Date: Tue, 1 Dec 2026 17:14:38 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
+ <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
+ <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+Message-ID: <20261201171438.504a0ccd@fedora1.home>
+In-Reply-To: <e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+	<e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,160 +80,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:7o3+VHcKW/E7+HJBw4SUnWJjdgD+FI6QaZr6SuKNt1ddJIgpXTa
- 8QT5Zy02dXkJBC3aN6Hb2j7ACzXs6I83PfA2TDeozOswTE2N8E1XTsAHDVqdwaAnlswiXIv
- sq0VMMvM2N57HMvtkPdC4kjw8Ridfo0D0Ekj1kpNkyXWZpQ3AW/B4Uj5lZ+obqx/21onqEk
- B5dHCeJ+eZeKsbB+OcBHA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:j+BjQmsr550=;/lO70+HvYnMhFNduArdlW6otyjf
- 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
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
-input_report_key(). As a result incorrect key codes were transmitted to
-libinput and the input event framework, while a remapping was
-simultaneously being performed for the VT console via
-amikbd_init_console_keymaps().
+On Tue, 1 Dec 2026 14:11:23 +0000
+Tvrtko Ursulin <tursulin@ursulin.net> wrote:
 
-This patch corrects the transmission of these scancodes by ensuring that
-the proper Linux key codes are passed to input_report_key() instead.
-Consequently, the remapping for the console is no longer necessary.
+> On 01/12/2026 13:58, Boris Brezillon wrote:
+> > If a job is passed a dependency that's coming from the same queue the
+> > job is targeting, we can get rid of the dependency because of the
+> > implicit serialization provided by the queue. This will allow us to take
+> > benefit of the pipelining provided by the ring buffer (no extra
+> > MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+> > 
+> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> > Cc: Xianzhong Li <xianzhong.li@nxp.com>
+> > ---
+> > Some recent effort to improve job pipelining [1] showed that the
+> > MCU <-> CPU round-trip that lets us signal job fences adds a
+> > non-negligible overhead, and this problem seems to be easier and
+> > more systematically fixed if it's addressed at the KMD side, so
+> > here's a patch doing exactly that.
+> > 
+> > [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+> > ---
+> >   drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
+> >   1 file changed, 41 insertions(+)
+> > 
+> > diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+> > index dc8d0191aef4..cfffb9e2dec8 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_drv.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+> > @@ -7,6 +7,8 @@
+> >   #include <asm/arch_timer.h>
+> >   #endif
+> >   
+> > +#include <linux/dma-fence-array.h>
+> > +#include <linux/dma-fence-chain.h>
+> >   #include <linux/list.h>
+> >   #include <linux/module.h>
+> >   #include <linux/of_platform.h>
+> > @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
+> >   	}
+> >   }
+> >   
+> > +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
+> > +{
+> > +	if (!fence)
+> > +		return true;
+> > +
+> > +	/* This fence comes from our queue, and the serialization happening at
+> > +	 * the queue level makes it so we can skip the CPU wait.
+> > +	 */
+> > +	if (fence->context == job->entity->fence_context ||
+> > +	    fence->context == job->entity->fence_context + 1)
+> > +		return true;
+> > +
+> > +	if (dma_fence_is_chain(fence)) {
+> > +		dma_fence_chain_for_each(fence, fence) {
+> > +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
+> > +				return false;
+> > +		}
+> > +
+> > +		return true;
+> > +	} else if (dma_fence_is_array(fence)) {
+> > +		struct dma_fence *sub_fence;
+> > +		u32 index;
+> > +
+> > +		dma_fence_array_for_each(sub_fence, index, fence) {
+> > +			if (!can_skip_dep(job, sub_fence))
+> > +				return false;
+> > +		}
+> > +
+> > +		return true;
+> > +	}
+> > +
+> > +	return false;
+> > +}
+> > +
+> >   /**
+> >    * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
+> >    * job dependencies.
+> > @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+> >   				return ret;
+> >   		}
+> >   
+> > +		if (can_skip_dep(job, fence)) {
+> > +			dma_fence_put(fence);
+> > +			continue;
+> > +		}
+> > +
+> >   		ret = drm_sched_job_add_dependency(job, fence);
+> >   		if (ret)
+> >   			return ret;  
+> 
+> Alternatively you could do:
+> 
+>    dma_fence_unwrap_for_each(..)
+> 	drm_sched_job_add_dependency(..)
+> 
+> And no can_skip_dep would be required.
 
-The Atari keyboard driver atakbd.c served as a reference for implementing
-this fix.
-
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
-000
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
-=2D--
- drivers/input/keyboard/amikbd.c | 42 ++++++++++-----------------------
- 1 file changed, 12 insertions(+), 30 deletions(-)
-
-diff --git a/drivers/input/keyboard/amikbd.c b/drivers/input/keyboard/amik=
-bd.c
-index ecfae0b0b6aa..8cfb49e5362d 100644
-=2D-- a/drivers/input/keyboard/amikbd.c
-+++ b/drivers/input/keyboard/amikbd.c
-@@ -27,7 +27,7 @@ MODULE_DESCRIPTION("Amiga keyboard driver");
- MODULE_LICENSE("GPL");
-=20
- #ifdef CONFIG_VT
--static unsigned char amikbd_keycode[0x78] __initdata =3D {
-+static unsigned short amikbd_keycode[0x78] =3D {
- 	[0]	 =3D KEY_GRAVE,
- 	[1]	 =3D KEY_1,
- 	[2]	 =3D KEY_2,
-@@ -126,28 +126,6 @@ static unsigned char amikbd_keycode[0x78] __initdata =
-=3D {
- 	[103]	 =3D KEY_RIGHTMETA
- };
-=20
--static void __init amikbd_init_console_keymaps(void)
--{
--	/* We can spare 512 bytes on stack for temp_map in init path. */
--	unsigned short temp_map[NR_KEYS];
--	int i, j;
--
--	for (i =3D 0; i < MAX_NR_KEYMAPS; i++) {
--		if (!key_maps[i])
--			continue;
--		memset(temp_map, 0, sizeof(temp_map));
--		for (j =3D 0; j < 0x78; j++) {
--			if (!amikbd_keycode[j])
--				continue;
--			temp_map[j] =3D key_maps[i][amikbd_keycode[j]];
--		}
--		for (j =3D 0; j < NR_KEYS; j++) {
--			if (!temp_map[j])
--				temp_map[j] =3D 0xf200;
--		}
--		memcpy(key_maps[i], temp_map, sizeof(temp_map));
--	}
--}
- #else /* !CONFIG_VT */
- static inline void amikbd_init_console_keymaps(void) {}
- #endif /* !CONFIG_VT */
-@@ -177,11 +155,13 @@ static irqreturn_t amikbd_interrupt(int irq, void *d=
-ata)
- 	scancode >>=3D 1;
-=20
- 	if (scancode < 0x78) {		/* scancodes < 0x78 are keys */
-+		const unsigned short keycode =3D amikbd_keycode[scancode];
-+
- 		if (scancode =3D=3D 98) {	/* CapsLock is a toggle switch key on Amiga *=
-/
--			input_report_key(dev, scancode, 1);
--			input_report_key(dev, scancode, 0);
-+			input_report_key(dev, keycode, 1);
-+			input_report_key(dev, keycode, 0);
- 		} else {
--			input_report_key(dev, scancode, down);
-+			input_report_key(dev, keycode, down);
- 		}
-=20
- 		input_sync(dev);
-@@ -210,11 +190,13 @@ static int __init amikbd_probe(struct platform_devic=
-e *pdev)
- 	dev->id.version =3D 0x0100;
-=20
- 	dev->evbit[0] =3D BIT_MASK(EV_KEY) | BIT_MASK(EV_REP);
-+	dev->keycode =3D amikbd_keycode;
-+	dev->keycodesize =3D sizeof(amikbd_keycode[0]);
-+	dev->keycodemax =3D ARRAY_SIZE(amikbd_keycode);
-=20
--	for (i =3D 0; i < 0x78; i++)
--		set_bit(i, dev->keybit);
--
--	amikbd_init_console_keymaps();
-+	for (i =3D 0; i < dev->keycodemax; i++)
-+		if (amikbd_keycode[i])
-+			set_bit(amikbd_keycode[i], dev->keybit);
-=20
- 	ciaa.cra &=3D ~0x41;	 /* serial data in, turn off TA */
- 	err =3D devm_request_irq(&pdev->dev, IRQ_AMIGA_CIAA_SP, amikbd_interrupt=
-,
-=2D-=20
-2.43.0
-
+Yeah, I guess unwrapping things before adding deps works too and avoids
+open-coding the is-this-the-same-queue logic. Thanks for the suggestion.
