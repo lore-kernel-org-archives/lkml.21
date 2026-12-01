@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110867;
-	b=OZ6Dy60vmUaer5j7q7C4ntTmy/DEnP3U01Tm8rO3dJaqIOKNhCgbfCHgSGXix3UJvbRV
-	 em7cBS3LGEt465kcO9dNwXD0XAbg88aVNgMPa68o1OEXK7JC5gQZTl28B5mQwIDFaijTH
-	 zfJnuJbBup6J8uEYuShTYHZq8vEPHZv+8AfOnIZwhe/Hq58qiNvcVBgDugxs8H2E99HwA
-	 K2WtnqCdTabeqT3UEzBThGJU+H0/GK9oE8lncT9sPWMARHExJqLQVBwuyoD4SfTjGX4PX
-	 7fqiz2TBKJewdaCHU31IDd0qAsi42JY/7NPeKGgfq/znQ6OjsJo4ERU9D1/CElgxs5w==
+	t=1796110900;
+	b=jj03Si2Vz/DrrBP65lpXmaNZIzpEAUmQJGU8gscSgiIc9SPh7nMElhFLOdvQjhaGViOd
+	 1cphRUMX9MrpyyrHCxkuEW6eGqkbQWqI0gBjitbHAB2lZt8dzB4EsCqgC0hBS6vf66OF1
+	 CydvHnguB71CFA9FWDN+laWQ8/rZCMAbd8f62bxb5dBJrMy1FLJgkJZ4BpF2gFOg1WMQy
+	 tFvtudJyI/TNYQT/Ac5aYDdiVi2+g4m7evCY3Sw5Fw5EhFa551q5rX+9DHpxfDvu48/Ji
+	 8Y/UfAd+r0X4Egq8prbC8O0xfyQpt5y/VbhPwaWrtxw8aU9B2N5s6e4vE+Z/n3+BKKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110867;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Nq+WCtSdIyabBTQ4sjqU0TBJntDHgxHozME1f7iOVC8=;
-	b=QJc3jjojHBvCHncvfNkuINM7NPuvankS29cla16SxzYcf6D3/LW7JSgzW7pBKEPgHxTN
-	 iEZI+uifbqa+cd8uR3FQFhrIKuPHO25bfSDEcct0V51tU6ow8uXVUxXPezt7T7/r5lzkQ
-	 P+9t5mSUS/JYDXSZyzCR2gbj+uJSCRcu59lQ7IZGTxyVxLcOWnCibU8RmgISuGPA5c85e
-	 T6cOEq2apcLGrOV1x5eiVN7T0Jc1qwCCOumblgRZPYBZmgF4SJD0cZUbHo/G3LDiNrIMR
-	 bD5qRp+MVxPPeGN5y2GuBPhbVg0MH3qzWGvWi3XOR0DMgDhMzE8Gwemrfa8nVO4Zd8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110900;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BSk31GnYt2eAxMowDfPDv+DcW7N5pMfBENkwr7GQeV8=;
+	b=fbjFEQ5zBSK2MFjWZLu7nRF7g9NKf2aUSgqgTRut93B+HpYpZN3csRd4Jx9q5lBxhwUj
+	 rG35/bz+BUK2dBA7MD7Dva6PgVXWfhUZq96651iGnbu4TCSvuxZ0kOTxgghe3m7UgxsPj
+	 O/mrfWnqGEUwsvobtNn+HMeN33OIXmQJr0b0/4pzFP1m+MNdA3uWM6J1XuWl7BaVAeVcb
+	 DZJlfdZFSQEWFcp4j//C8G3AuEc6c8WtZaoEukDiWk4i/oNjUO5TjHns3p0vweK8UTxPM
+	 N0vDR5Vb6tcsx/BVLG8ZMHa5FXdpPFkjuOXqI8tg4HxML+OHFvTnlCKUuaK639E8uSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Kz1zWH6D;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=SNsE7GHk;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VyaXAAAZ;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BE6606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31BE6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E00606A31A;
+	Tue,  1 Dec 2026 07:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E00606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Kz1zWH6D;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=SNsE7GHk
-Date: Tue, 1 Dec 2026 08:41:02 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796110864;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nq+WCtSdIyabBTQ4sjqU0TBJntDHgxHozME1f7iOVC8=;
-	b=Kz1zWH6D95TyOpVDgwyTLzgsXURWOod4WWz6Gv/MNsQ4yNFadOqSZFjyBPwzvNgmgZlpZ6
-	rNWoE6uvrSRRxZVJbwkEa7qcqMgmVmGcLjS3z3TKUtesUHuosUfXGRadGLjW3KvAz0wmh9
-	gK1eyafdFASD/nw0h39FimizAgGkT65o2hqhjCR7Hlg2YpPlQ0biJnYNjgCKfdf1Mz547s
-	jhGbtPfjCd2vXBJKQTieX4znjzyXjNtb3feyfRNGoEVuV8NUQ34eTr/RK/VR0GDyn4O0W2
-	OlX3luAKDBJA/YxI0n7Q25nKrFY8XOSvAQFJanR6QRcsCUMzrojeZkBpduHhBw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796110864;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nq+WCtSdIyabBTQ4sjqU0TBJntDHgxHozME1f7iOVC8=;
-	b=SNsE7GHkQUA7tt5oy+uOn9Tqcmv5gVZv7ntRztMZ1rmHF7B73ilQsFwMsY1zLSUL+ceMBX
-	BRSGTZd5Kd0GioBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Jan Kiszka <jan.kiszka@siemens.com>, Harry Yoo <harry@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	linux-rt-devel@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	linux-kernel@vger.kernel.org,
-	Florian Bezdeka <florian.bezdeka@siemens.com>
-Subject: Re: [PATCH v2] irq_work: Fix use-after-free in irq_work_single on
- PREEMPT_RT
-Message-ID: <20261201074102.kypEt88L@linutronix.de>
-References: <20260330073234.303732-1-jiayuan.chen@linux.dev>
- <16fda1b1-2c72-4d05-b1c8-f424ac2848c6@siemens.com>
- <20260819105259.7ENaDrl2@linutronix.de>
- <60887e69-ae28-495c-a6d7-7d0a94fd1aa8@siemens.com>
- <5c553fca-3a7a-4bd6-b41a-00594f854440@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VyaXAAAZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796110899; x=1827646899;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BSk31GnYt2eAxMowDfPDv+DcW7N5pMfBENkwr7GQeV8=;
+  b=VyaXAAAZCRO7gTug2RYl0DqQ1+5rcjhbiz1/xmRGY/IW/+Z5gOmDW50V
+   6PjEx2jLL5bTWr1mnYLZVbi420f+fIIcCE6U2+KcroRZa0GfXE/ALc4Tm
+   dA07C6FWjD0aG4O+8DcDAqYDohdycq1NvEI9Rq0fjtmBXAARHu5rztzFs
+   4gfK7LiZDqiLb6U9509l9jWXICIqIpYibcDborXzpgIWkxMhtpAqIr3N9
+   bcAoM+7Z+afnJEgl1LYAmGvMFxD3Vzk7GywSk1syMCAuPIKmSdPdHn43z
+   LgxQhhORK8fcWZ6syhPx/mqmITSZVsUFXdMm+GuBxyuXNe/Rl4oeUcgR7
+   A==;
+X-CSE-ConnectionGUID: 606cXuoeRSqnCF7Sekdw2A==
+X-CSE-MsgGUID: RW5Xic2tSFW8n4XxYd2NsA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4879152"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4879152"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 23:41:39 -0800
+X-CSE-ConnectionGUID: fkGJDarrS1SOSVm6oCfq0A==
+X-CSE-MsgGUID: SuCSbL19Qou+LBkMeo/Scg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13387101"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa002.fm.intel.com with ESMTP; 30 Nov 2026 23:41:34 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 9840398; Tue, 01 Dec 2026 08:41:32 +0100 (CET)
+Date: Tue, 1 Dec 2026 08:41:32 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 08/15] thunderbolt: nhi: Add pre_switch_suspend
+ hook
+Message-ID: <20261201074132.GS953667@black.igk.intel.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-8-a9b45c69cd38@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,45 +101,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <5c553fca-3a7a-4bd6-b41a-00594f854440@kernel.org>
+In-Reply-To: <20261124-topic-next-20261116-fsm-mvp-v1-8-a9b45c69cd38@oss.qualcomm.com>
 
-On 2026-11-27 21:44:52 [+0100], Vlastimil Babka (SUSE) wrote:
-> Hi, 
+On Tue, Nov 24, 2026 at 09:01:37PM +0100, Konrad Dybcio wrote:
+> The Qualcomm router firmware requires a three-way handshake during its
+> suspend routines as the OS writes the SLP bit to a connected device.
 > 
-> for slab we recently got proposed the AI fix below. While it seems correct
-> to me, it feels wrong to do such an ad-hoc workaround. I'd expect there
-> would be other cases where the work is static and no UAF can exist. Can we
-> accomodate them in a generic way? Thanks.
+> Add a hook right beforehand to allow synchronizing right as it happens.
+> 
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> ---
+>  drivers/thunderbolt/nhi.h    | 2 ++
+>  drivers/thunderbolt/switch.c | 4 ++++
+>  2 files changed, 6 insertions(+)
+> 
+> diff --git a/drivers/thunderbolt/nhi.h b/drivers/thunderbolt/nhi.h
+> index 71f750451aacae6ca2f8cb37bd8ae7fc5a029818..9bafb84cf60adbdee1f1f083732719e951b88c20 100644
+> --- a/drivers/thunderbolt/nhi.h
+> +++ b/drivers/thunderbolt/nhi.h
+> @@ -53,6 +53,7 @@ extern const struct dev_pm_ops nhi_pm_ops;
+>   * @release_ring_irq: NHI specific interrupt release hook
+>   * @is_present: Whether the device is currently present on the parent bus
+>   * @init_interrupts: NHI specific interrupt initialization hook
+> + * @post_switch_suspend: NHI specific hook to call before suspending a switch
 
-Something like the below with the move of static_obj() to somewhere in
-mm/?
+pre?
 
-diff --git a/kernel/irq_work.c b/kernel/irq_work.c
-index 73eabcbdcd50c..4e26a4ecdad8c 100644
---- a/kernel/irq_work.c
-+++ b/kernel/irq_work.c
-@@ -305,7 +305,8 @@ void irq_work_sync(struct irq_work *work)
- 		 * after removing IRQ_WORK_BUSY. It is always
- 		 * accessed within a RCU-read section.
- 		 */
--		synchronize_rcu();
-+		if (!static_obj(&work->irqwait))
-+			synchronize_rcu();
- 		return;
- 	}
- 
-diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
-index fdae495bf918b..08dbdcbc46687 100644
---- a/kernel/locking/lockdep.c
-+++ b/kernel/locking/lockdep.c
-@@ -840,7 +840,7 @@ static int very_verbose(struct lock_class *class)
-  * Is this the address of a static object:
-  */
- #ifdef __KERNEL__
--static int static_obj(const void *obj)
-+int static_obj(const void *obj)
- {
- 	unsigned long addr = (unsigned long) obj;
- 
+Also the tb_nhi_ops starts to look like a collection of random hooks. I
+would really like there to be some logic in it rather that let's put there
+everything.
 
-Sebastian
+>   */
+>  struct tb_nhi_ops {
+>  	int (*init)(struct tb_nhi *nhi);
+> @@ -68,6 +69,7 @@ struct tb_nhi_ops {
+>  	void (*release_ring_irq)(struct tb_ring *ring);
+>  	bool (*is_present)(struct tb_nhi *nhi);
+>  	int (*init_interrupts)(struct tb_nhi *nhi);
+> +	void (*pre_switch_suspend)(struct tb_nhi *nhi);
+>  };
+>  
+>  /*
+> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> index d22d8db8f89064b3ed9c2b8beb8d5f0398640f11..4908c8b0e580a500acf9cac000e66a25e2102d47 100644
+> --- a/drivers/thunderbolt/switch.c
+> +++ b/drivers/thunderbolt/switch.c
+> @@ -3660,6 +3660,7 @@ int tb_switch_resume(struct tb_switch *sw, bool runtime)
+>   */
+>  void tb_switch_suspend(struct tb_switch *sw, bool runtime)
+>  {
+> +	struct tb_nhi *nhi = sw->tb->nhi;
+
+USB4 side should not call into the NHI like this.
+
+>  	unsigned int flags = 0;
+>  	struct tb_port *port;
+>  	int err;
+> @@ -3693,6 +3694,9 @@ void tb_switch_suspend(struct tb_switch *sw, bool runtime)
+>  
+>  	tb_switch_set_wake(sw, flags, runtime);
+>  
+> +	if (nhi->ops->pre_switch_suspend)
+> +		nhi->ops->pre_switch_suspend(nhi);
+> +
+>  	if (tb_switch_is_usb4(sw))
+>  		usb4_switch_set_sleep(sw);
+>  	else
+> 
+> -- 
+> 2.55.0
