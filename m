@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116369;
-	b=Lc62PYFem+BWlPVCMJi+z/Ea2pjUooH1DEgVObbNTFrl7E31ZqOi9bkDEJaODsCevBNE
-	 CuyfUoQadB/rLkfoZmqWoajERTU2LZb3kTJySrluA9qIFrjILIXmUHD3qJ599OjZwHESG
-	 1d+lXGS5rWPY/dOejI62qpqC861N3/YEtexHxQWU3bDJSEMjRgyZEheFCSiW2MPbndk1G
-	 Il56dzPeYg5AD2YPSiaSV+IMwEwryX0hGWRJWY7mbphHUMuaKWVp0XyOZzbaabBzcTYnb
-	 CeK0PGCz7QZekeJtu8t23/wXWkgORkfSGQ6tOeVSPJz3ilm1eFTeWGqJkBzeUdgoznw==
+	t=1796116365;
+	b=JHVIJSfdq5KoXvRdIW0LXDJHkVs5bjTyLUW/n8ti/KWBZ8LKYK2Jr9onjovvesKWt8nI
+	 0Zmh8smrBKCQEDx83+IUw5BHeBjylLO/QpEV+g1pu0NjCVwTHvfPRlwt+Xi2Qu7AlU+6V
+	 jzDctYPSIuoxHPhHC+GZWGqhT6o6xOpaYKluB4E5ipzxMyjhPofIqgoFthveBw73bo/Y3
+	 88hJKJK6y67dC1dYjg+L11Q4+ryEiDqThZs4PSu9+mM2pTUqrPphH1q0LU0B4af9nkCsk
+	 dkrdd2f6xrg3oK7Ylie1e+sisHjRWSJ2ur2gfCF9fiZmQQYnVWxD2Z00QxPxdb9aJLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116369;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=DOz5vIsjAmLWzkD9LbmUPrfk7S5AQGUUhXVu3/VTMwk=;
-	b=z82rxWzbPRnS4gca2sZ0pSbbsfqHZ7+8E4KzG0t6R4mGvLuzS4M+gES9ozl1HDlizxLJ
-	 38tI8g/xM3FnzhTUr1R9vUXc2RxCHsr8Y7K5ENMEj4qH9gB6zMyEIRyajKM0Z7SXdqTB8
-	 zwa3Ssdflu3FfcRA+PSVJQsz8ZzI83Yi9uZ2h6RgMYll4GdKxLQHjPVuOafO2z64G+uxe
-	 ujoqIeUiGQESo/+hkvQpdBaKNSA6mUzNfHAsBl2Y0yLIcZK5dzzeBCcz3hv258nlJkwJ6
-	 jBrh5Y90h+Zf5LuhfYDCqXWWtZvhVPqNLrNbDSlT4LMwEzSxlNLnu4c2RMAjZn2kXZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116365;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RD2R//9r4UBJSijirw9neNk93IgpAYjS80hS6xwW7uA=;
+	b=wuwjG4C06snSvrLRDOvqQ9H/edM/SUo4ajxXUz6NmuGIb0WdcpWS+ecoyVVBR78LFwPM
+	 YqOPk+L4gS18O1TkRlZGgSTYDIqUcotzPTuz4s9OQtWG+D3oj8dqa175zmqE5fOA7/tYh
+	 lCr2m+e0rEG3JD99HP+k3zHjHa1EoCvE9JvI7A2AvlwW/gmyOyB9Oo1JuVOxzT7yyeuqW
+	 nY0JszcNRzHXDFvFWC6tXQ7k0uvBDPh+fyU8kYOQi6RUaBws8bZCaz+x0l1uAETsjbpKy
+	 77N/SjIPtBCVeh/JS2r+aV56Fh03/4MViEGJqEw/KMqCkE67jsRuKp95ew4/bw5dFHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=e9DVJZQn;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElIkTqOD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69A2606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D69A2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52518606A31A;
+	Tue,  1 Dec 2026 09:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=e9DVJZQn
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso141484675e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:12:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796116367; x=1796721167; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DOz5vIsjAmLWzkD9LbmUPrfk7S5AQGUUhXVu3/VTMwk=;
-        b=e9DVJZQnA49D6T3gy7MV405w65BnHPq/2K7HZYHxvMTf3t1PYPpvOEQmfkFDsb/uSm
-         QmdxuCXVWumWu/1i58sjjVoW69/nlcX2KaTcrQKdk2BkMLSH0AF/8aZH7nm96Vm7/CdZ
-         0KU7UzAN4K0Gz1FUaNS5KqhF5DBzrSreL0ND3b6nlkw9Xu7RZ13Ug8K90ZEzdb1XTxlc
-         yQaGNSzkaRnYlBRaXW29ac22EXbgzzhGczBu/pWbxiEIq1lfh9SUVPO9Rbsk5/PCKyyW
-         VqdE5/tNbyWMATPLMdbPUkaKFEw52i3jFRsCAKk2DsgMIZwkYq+OyZnGQcEY3Kx6Gs2w
-         J9lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116367; x=1796721167;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DOz5vIsjAmLWzkD9LbmUPrfk7S5AQGUUhXVu3/VTMwk=;
-        b=blnRklrzPd9j7w7Mq5qXeBLbmq0PPjcB+BNFcOEtxFgi9zBT/acStUueBUZhze1YiM
-         RNqkGajSUqivRvPDbONkSzRhv56C0dKSC3z+AnvdeSr1LwveP3TKZu09fl94rGts0UWX
-         iEjxYt3PYwWgHJS4RG7TcXCWWfZPVkhfV1h4XusF2n51SJ+P9J1kiJQa8muyphfDUjfx
-         rsoUgzn0nZcztT9jwZVBEpGBNZ2cFG71bJaFUL45TQC6/t32p+jTERcXonfuDwoCulJG
-         /109FKyPMTxd5vcz0IvkAVkxFigvndLethRDz2cZZMILJ/bz7NlYN7zh1hmwj/cn/+k1
-         chkg==
-X-Forwarded-Encrypted: i=1; AL+hErF+alyn/0yQu8rpc7ZtRy85yZ8ORDLX+mLVcy773f/anMLxfAa4A8BV/4vpS11jsQPAKgu7qTtlmZIHB2s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z959hPT3PKbKSUpiYVYkOV3wAPvn3kPYs5GZEOo55wP35KVjf0/
-	n/asX99djDoergx2l+KKE8F32bZv1p1/VienXIhPk5GPVWULAzDNLqvPWyBMpgvMscU=
-X-Gm-Gg: AZFdTZcor3sjz4vnrsqwSIRxN7dsmeUBAoV7Rp01EMPgnaDifD1il1qVi8UrO0C4tDi
-	UDvGPvmEEokYLBhtAxJ+uN/2mndY609FQin+JXv6VFiDanNDKWWaJ278QWnogGyWJDkdZvc7Z94
-	Fx2nVGODdOEjoHGM7ou4FMaPT9WaB4nrVN9oJCYEP74+2ry/5Vga8HA8LhFH9B92hq1FK9YwUKj
-	jVAzmaC051Ik+RkKDbHGE3pmvB9uJCZvz/BVJ8gX8Sqg//RE2cjrnLnEak3GvrNmHOu7KyH7f0A
-	iSoEpAkXZg0Pbx9WHatQrNb0F3jLbDGZSSXcJYyd5Z8oI+WJbiBDu2CwkONHVfkR2cQ7II2PuEn
-	7q4l0vFJgGuKMthgaHhZjOCSGgjAbAwOJpvJ2v/kfZqQhLQ66xnv513Y/6+FlsJ5G/DASHutxZ3
-	fhrCd197hUO5VqYQUm6fyGPeIKW0ScUcCAk/P2gdMoOa1Y+TPDzgLlUfIotZOygZ/aq6pfNKbUE
-	ZJ9YLJtCHtvthklHJMmfrJBioUMC7ucmsarhbqyEW46C+Cs7cRKYDB+9JM/555Y+8GX9bfCZ8tj
-	iXWMAmEWjHBM8RxLGVH/nM2KTIOtx13d7Zj2IO0BINRzFyxn9Hl2Gbne6/jC
-X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr620838955e9.5.1796116367106;
-        Tue, 01 Dec 2026 01:12:47 -0800 (PST)
-Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1110186025e9.3.2026.12.01.01.12.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:12:46 -0800 (PST)
-Date: Tue, 1 Dec 2026 10:12:45 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Qi Zheng <qi.zheng@linux.dev>
-Cc: muchun.song@linux.dev, osalvador@suse.de, david@kernel.org,
-	akpm@linux-foundation.org, azpijr@gmail.com, lance.yang@linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
- HugeTLB folios
-Message-ID: <aw6PjVj1Z78xpqnF@tiehlicka>
-References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
- <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElIkTqOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AFFB1F000C1;
+	Tue,  1 Dec 2026 09:12:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796116364;
+	bh=RD2R//9r4UBJSijirw9neNk93IgpAYjS80hS6xwW7uA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ElIkTqODLJa4F8qHdW0hgXkernQTaUcTlEu8LXEtHsj2UWbGglTj1w0hCJvMoOJO/
+	 VE/x69MX8RlLA6+W7RCTSJmys5rdlb/4JlrlrIiTlZSUu5Imq8tjTRT9MnFhkDXFp9
+	 +3da7psHrdfkDlf9nMbpm51QXWJmjCWLfFHVPtu80ckxsGZu4etKmo01lMxvSAjMkd
+	 BXvpxzq7duMc/8vaIjvNcJpoeb3ULA2aulv/g1pWvuVCzZpbWo5MGIZuu8sDs0C6Gj
+	 nb9CeyU40CCuFIZ/HC5AwphM7pSC9xUtq1CVGHzUUchAP5fkJ4VOZvBewFqudydc5G
+	 rja4k406aZ/Zg==
+Message-ID: <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+Date: Tue, 1 Dec 2026 10:12:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,27 +51,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+Content-Language: fr
+To: Todd Freed <toddfreed@meta.com>, Alexandre Cassen <acassen@corp.free.fr>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261124221758.3230929-1-toddfreed@meta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu 05-11-26 12:07:44, Qi Zheng wrote:
-> From: Qi Zheng <zhengqi.arch@bytedance.com>
+Hi Todd, Alexandre,
+
+On 24/11/2026 23:17, Todd Freed wrote:
+> PSP associations today are bound to a TCP socket when created. Traffic
+> on that socket is encapsulated in transport mode PSP, and encrypted.
 > 
-> Long-term pinning treats explicitly CMA-allocated HugeTLB folios as
-> unpinnable, causing unnecessary migration or pinning failures.
-> 
-> These folios already own their CMA bitmap ranges, and memory blocks
-> overlapping CMA areas cannot be offlined. Allow HugeTLB folios with
-> HPG_cma to be pinned directly, including in ZONE_MOVABLE.
+> This series adds PSP which isn't bound to a socket, which allows PSP
+> encapsulation and encryption to be applied to forwarded traffic. You can
+> use this to transparently apply PSP to flows, with help from userspace
+> to manage the tc rules and orchestrate key exchange.
 
-Sorry to chime in this late but I just learned about this change
-recently. I have to say I am quite surprised that long term pins
-failed on their own cmas. Is there any actual usecase to require those
-to work out there?
+FYI, this series is conflicting with the one from Alexandre:
 
-I have no objections to the patch but I want to learn about why nobody
-cared until just now.
--- 
-Michal Hocko
-SUSE Labs
+
+https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+
+Especially in include/uapi/linux/pkt_cls.h.
+
+It would be good if you could sync to avoid such conflicts: for the
+moment, the CI cannot validate both series at the same time. The same
+conflict is visible in the IPRoute2 patches.
+
+Regarding IPRoute2 patches, Alexandre's ones were used, but now that
+this series is in "changes-requested" status, I switched to Todd's ones.
+Before sending a new version, please ping me to know what to put in
+place there.
+
+Cheers,
+Matt
+
