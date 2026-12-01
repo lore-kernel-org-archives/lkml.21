@@ -1,115 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796124066;
-	b=DHKASNwIF82fuxfZoSUudorTPJ8DKa5ThS/cQDDLUHsIam47Nmr3/6/Jp+FQz4omFQxd
-	 1M9rY36QY9xqgbUVB91gfhbXw9udAJxer/kMNeGQIYV61UXxMIWasd+Fi4OJ19dpFSVdl
-	 zbJuXl926rSvlSO9Gnv+lnbz6GASSdBvR1aVkm49fckabs9pBjLRTIA6NNhPfkIstcceV
-	 x2D07H7wbT5ALBJslUBKt8CYZGfCSBJIAKmDdGUyZKGGMp6jlSWRfOWjePMvOwJJryLQL
-	 PSjLt4t8gUNMgX1dEpEswzncOvs4remPEVZTGgPywuqdgtbg9ciAGapQiloPB2x4jgQ==
+	t=1796124108;
+	b=303nPvK5WifLo4/f4LvomvhrInbsdaTJrUDb2QIis4ODlL/3uagn/MBEn278YSKJCOFu
+	 +Plkud3v9wMyunpswoCTq/1dNAOk/FJoQMMQ7iF9OJYkfpCVQrby1LfRzKSaDM6m7nngE
+	 8skBBesVsnqHLDHawLwA+ZK+1YKBRxjYsruAmSNPHASE8ddU+QAvO3gVf+0rqqLEbvQoE
+	 7mMZcSU6oFlEHVnsOXG/sixYxjRPYnF7VTeiUiFeIh8I/OXyQ1K2ZLSoUp5re9goJVveo
+	 0mi0EFFEH+Lf67RefKiZLs6zETgIzn65zAOzImUbiJ+lRmyB5fV31MJ00yLsD7DA3rA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124066;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0Fymk1ydv38kemCHrVlExGkSz8/eWNkK9QCNxPyegBA=;
-	b=cKolNYBdn36rDoQtqyQY50kqKnOYFpzwvThqX+7AwYQs3UfVxXY18WKjGtrafvAImia3
-	 3On6VABOthsnJboQTOUQjnm+REfdVLNoDgWqnaByUOS/brmeaV4XghR4Bl5eW6tRYwzPu
-	 T1NTNh3yxubj52TePu83losKD+xqJkQA/vnMvhBU1vg0IEnz5dTdlEdPtVTovArIyz8a9
-	 AmIzIhdLvauz1bzcgvQBTvM7987ucVS/5CYgAyE6sZP2/wObXJrBrBXVoaAkqcOikXqFU
-	 c5cHstHQM1jNZ/wFCR0k4jSJt2OHSF6kqUCc8E8nvG4hk4fEAA7iy/Sz4wxxjYH9j4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124108;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PKcSP/hOYW/FtyJU0Ke6Z6xFuIH69y2acB431hPcmYs=;
+	b=AaS0SDUbOr3loJqu6nkDo7JYkxpV/yTHT6QYcB5hNfBVk2/UwDcm1bnXygxa0OxFjh4j
+	 LbyaZVCzUYKSR3PBRhUlM4q7uEzY8pakl8l7/u5pEP77D5ldfpUxKkQnYvB26+12Of4fO
+	 YPnUIFzYq/EsGQAtJVlsfxBjeFpuguiDY/zSMkhJGXgTLRD2lOd73CTjn+rr2F2lQuVo1
+	 KbEvI4bL2ZzMw4rwU7RSwHf3NuXSfUYTlpvxobwUfTLwlAzWpplb22+U+4pOXzQKKWvvs
+	 Qaw71anblC906lDA4bCfIm4PXVY8uI3/cxmrmHkmcjfDw4adYEoPhHBXxM+zuRMUIpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ta+1d1Kc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.20
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011020.outbound.protection.outlook.com [52.101.57.20])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfebRKJz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE02606A31A;
-	Tue,  1 Dec 2026 11:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE02606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD1F606A31A;
+	Tue,  1 Dec 2026 11:21:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ta+1d1Kc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UtcyQHV7ZSD0aBknC32uopPj4zdxMmePBCy/PNI4WUTJeqE0lJ6eyooP9rgVyqvHrLRS8hBZiJdGKRXKR4nGXzGbw9bpDVWkArdp/HZuBy/krqW9kSoEdvDv3pcPn7Apd64JnE5sjyxpI2jUuLuziW7RkFiELuOQQu6rcc2E++JVhgC3/nLb/MmKScEU2VZwRz/yd2Fq9smoFKZFFoVOzwvc8c+bvTP89fzpNKOoOz53OQL8NGX13O8/U+GO8uaRAgs89cJbeo5JgC6p5snglpEahqNVD9rEjFoiLUXQ0Er5mfZ438wEJ0V00ESEVDyV5LFjtjzf4k1sALxG8B7sjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0Fymk1ydv38kemCHrVlExGkSz8/eWNkK9QCNxPyegBA=;
- b=Vg7lLabnrqi/wkEIJHyI5Dxwe5pijcZBxrmWOWV+poZmdBE2iQU/6TiG0yoWi1p+cawSpyjXG2Bd4AVTZP7WIK+l87ryu6+S6Dqvjjv3TD9HFXJS5eFBW96YEjTXNeualwq/wEZfMLGWxrvh7YHMSed/TIuiKLwkUmHOx9qZD/WT029+VHhDAE6dvQ04kMFc6KwoWFVebLxM31MQiOLQXFiJF1hJ35S14yNsJwANJeJsz9Y9qqrz/XcPOSafDq+7M+nbNYlqsxAlPFaJpNWb1bvNqEZyxjkKlniqenDmLcTkrsTKhUil2uqY7xSGdgQstKIpqufAo/ygX0Lv49rHAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=mandelbit.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0Fymk1ydv38kemCHrVlExGkSz8/eWNkK9QCNxPyegBA=;
- b=Ta+1d1KckQRHDw0NeKWJZ7DCtGikN3irKDsikQp3DQkgfQeUf79ybu1FcvbTc0VRuv1sKQCJhIWGrxuq4lVkFFR/FGZJ6A8h6AUoMt03VIt6HwcSHjlOn8mF2m9REoKhyhy0gyWs/sKWC+CX/URYNI+x0qOzXFYnxc8FuXVCxJR0bKpOmhiYWUufIJSZfTKPemGVjn0bNZtwEUkLyuqwYi8VeeNqUr1fAAzQY58BnbFmhC61zbBcvMLxrbLvszTQQgJl567VPePnVlsZwjQIhco7yRFfYDFuAX+OrEXxiwnTIKQPX81dX71LblUyZ4NAUs2YnnBSKE3yGWoxeusxlg==
-Received: from DSZP220CA0018.NAMP220.PROD.OUTLOOK.COM (2603:10b6:5:281::16) by
- PH7PR12MB5594.namprd12.prod.outlook.com (2603:10b6:510:134::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.5; Tue, 1 Dec 2026
- 11:20:57 +0000
-Received: from DM3PEPF000265C4.namprd03.prod.outlook.com
- (2603:10b6:5:281:cafe::1d) by DSZP220CA0018.outlook.office365.com
- (2603:10b6:5:281::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 11:20:56 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- DM3PEPF000265C4.mail.protection.outlook.com (10.167.23.185) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 11:20:55 +0000
-Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 03:20:38 -0800
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by rnnvmail202.nvidia.com
- (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 03:20:37 -0800
-Received: from dev-l-178.mtl.nbulabs.nvidia.com (10.127.8.9) by
- mail.nvidia.com (10.129.68.8) with Microsoft SMTP Server id 15.2.2562.57 via
- Frontend Transport; Tue, 1 Dec 2026 03:20:32 -0800
-From: Dragos Tatulea <dtatulea@nvidia.com>
-To: Antonio Quartulli <antonio@mandelbit.com>
-CC: <netdev@vger.kernel.org>, <saeedm@nvidia.com>, <tariqt@nvidia.com>,
-	<mbloch@nvidia.com>, <leon@kernel.org>, <cratiu@nvidia.com>,
-	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <ast@kernel.org>,
-	<daniel@iogearbox.net>, <hawk@kernel.org>, <john.fastabend@gmail.com>,
-	<sdf@fomichev.me>, <linux-rdma@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
-Date: Tue, 1 Dec 2026 13:20:31 +0200
-Message-ID: <20261201112031.2657332-1-dtatulea@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <b201287c-002e-421b-880e-be1da8419e37@mandelbit.com>
-References: <20261104195241.1883539-1-antonio@mandelbit.com> <a31e1e60-7e31-4a14-a087-428d1e3627f2@nvidia.com> <674eb8ef-c93f-4926-a760-62df154ed3eb@mandelbit.com> <20261125215233.3422038-1-dtatulea@nvidia.com> <b201287c-002e-421b-880e-be1da8419e37@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfebRKJz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796124108;
+	b=z7mkSbUgqydi7SByDLXD8U3qdZsRYYNwoz1ZLLs1eh6AaaCfBYDeamicDWoZoQxqplCs
+	 JhunB1TtuxD8hUmmrtCG7dsJVoaOAHV/vbIPvx0ryiSaj51MBQk8JI53ocAnYOc9ZWmH8
+	 VLnkIobweCEsmvULMCfI+BNyZf+QMRdKBpdnuIPdSkZbUfDrN06M0S/wsgwNf0rFNM8n1
+	 mhf2gXRohcOc7lJe3Nt0UkbUMMB6SFyO4mu/jEhIXqEvg+LCP70Em+tUdqZ/ijj7KODwA
+	 cOrWjYt8T/CPMfYMtTrYtw6j/CUfWu0Xq1O3o5A22GnXgGhxLAMDsk6PVtXZ7DojSNQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796124108;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PKcSP/hOYW/FtyJU0Ke6Z6xFuIH69y2acB431hPcmYs=;
+	b=gl/uOyBKDUEH4D962UCw3xIQKRdpSDdTqw3iMYDLvn6EOeooW7S1l09xSQ7S6Vpp0EDG
+	 nPrFo2v/sodSalOKHW41On9/G8uodqRs92NujCuSa6/24l6MHq+CNiJmS26Q1axafmngp
+	 s3Sq0vUa4HnFWAO7sKMAZougsKxMWnDGwpTIp/09YrAwu3G3fuCkKmK+OaMQnQqKX/7cX
+	 yikGKzFWcTZ8ebNC9jx6febHgda5nUzglCa9Rzy6rdxOwRBBvrk0ZUrxtEXQrvJ7/KVVj
+	 MTZyagflMwh/YFkZ+pIZNaB50e+dEP0jOIzYKe3Ffm7537jKDBKB+MW6cWRFBYq0Dkw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4BD091F00897;
+	Tue,  1 Dec 2026 11:21:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796124108;
+	bh=PKcSP/hOYW/FtyJU0Ke6Z6xFuIH69y2acB431hPcmYs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=cfebRKJzVatraRuMb8ubzzTzSXF2rodbn37/qhiq4OYmfRZ/58+F2fl0/uBydg36/
+	 DYzzYkrzrvL6B2OSuwPPeFtA3c6OFBbMRWYIFWl2y9e8/VeDY9E4jjQ5CQk9wVfFmH
+	 kMXt4Oxhd+zMZ6sLbUoMPMGXMGMRdFUOTYDqAXqOukuWO4xHjNyeFxsmatPlSm+p7C
+	 gXEpBPXqxa6mFJRFwS7LeM30DaGTNIGDXfXIQZXgQ4eYh8O6r+zuPXlEZdsw0cGikG
+	 zqg4zhWKVUoPaimlSQFMVhF0zVgrKvBXWL04hlxRJeUejK+tJvnsozQ5rT5wOFsOyP
+	 OF1GBoLzEvELg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BB9334ED53;
+	Tue,  1 Dec 2026 11:21:46 +0000 (UTC)
+From: Florian Bauckholt via B4 Relay <devnull+florian.bauckholt.cispa.de@kernel.org>
+Date: Tue, 01 Dec 2026 12:21:36 +0100
+Subject: [PATCH v2] crypto: ecdsa - Reject non-DER X9.62 signatures
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,96 +82,368 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265C4:EE_|PH7PR12MB5594:EE_
-X-MS-Office365-Filtering-Correlation-Id: c7caee04-fec6-4b4a-2cd1-08df4f9d2ab9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|7416014|23010399003|82310400026|18002099003|22082099003|56012099006|11063799006|5023799004|4143699003|261102123227099003|261022105027099003|261026140227099003|10067099003|261022075727099003|261026121527099003|261028144727099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	lpwLHqGMXU8CXGB2cp5twFqiakp1LdGdPEZQ5vyglpAJ5RfK/M0Xt22F6HxDShpgMY8nfe+T48UKXe8/Wg8tqp1f+xsghqpAO3UKtNoO2T7m7/xWRrTpud0wOQj/Knht3K/LdVkl6z/gEEg/Q5gGmLhBCW8tUhq/vztOsuR1YkowI05e9+/OoKHjf04r4rj5kFKEQqIUgWf1Y6xxon9onQKe6Hkkf5Li48t2BdbFBrGwLmVkBLr0pXhVYFY3Uu/A1h5wA6tououNmEZTmQEg9SSSbHnTdd8rJCcWHMqKIyN5OR/ao0pNGp7U6Ww9/4u9PBVHXwsJCAckuwtiZXjQJzLax/FtVuxA+ucd6F/yCKxxwrR+nMwV6uFTthHgtOFaJLAWyGKmDs9cFkp3qtqI3aNJ17i1qKrhMB4rnqkAF4DTYfXAdNFvA0BXB6UX+LFLvMf8NwHrZwxU8BuV5RWCiG43g3iV6fydj+BGnGNdLpAx4TZ0IxQKySEJHJJx+sRDYT0i5sLjiQ2m8x1VXxgND38WGSOu/RAx9/fWXYhBLnKNGNaWniTThzzNBXgNJ6UHNNUzCpqg+ESSob/fLFweUMjOpMS1XXQf8crZZX4yAYBlc7LvGCMtgKXDj670UpsirV6znKFJQyfTVcTffD1AMz313cCQe3syL9X0aGtPsTZCZgu5kJymXgqgc68WbZSMI87b6lJBNPyCoo6ooQecGQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(7416014)(23010399003)(82310400026)(18002099003)(22082099003)(56012099006)(11063799006)(5023799004)(4143699003)(261102123227099003)(261022105027099003)(261026140227099003)(10067099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	E4BVDnY2c06gWg4szuL3jKaWKaKJdcisyb7pgGM0Tx+5kq2L43YordWuKP14JO0L3yIS0Kv0nJpJZhXXPrw+PgSPtnKA7qDZR3J1KzP/EBe7ZS84MCCHRBi67ZCDqceimkOWoS0le5jl+37ne7y6E7qlV1J4KRykwVDVCKGbxz1Hr75oeRkbkPIf4w78Gh7YS7Unt4RzbJzEirEQtAoX267udvIyI+gZaA0yCpIGf23QIIUzhtaPzpFVY1cQfn4SYpnceKSorv6ckydMC7oxqEyDxLvbMqoagQfRbQgsSH2VYnBIEevCWEAdhE08h7HbZZ9DPDdOpKjzRr0w/9JgiLf18KFmwFIL3vK6PopT5C0vUNuMBsA4yr0DVRdPbCz2vf+GBzHzlN3T4/y5vOlInQ3t6jyHoU0AmypDgZNMXCuWgqfAPPrfNCtS9HyK7hG7
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 11:20:55.3898
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c7caee04-fec6-4b4a-2cd1-08df4f9d2ab9
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DM3PEPF000265C4.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5594
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-ecdsa-x962-der-v2-1-00ba1a98a530@cispa.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12NQQ6CQAxFr0K6toZWIODKexgWw0yRugAygwRDu
+ LsDunL5kvffXyGIVwlwTVbwMmvQoY/ApwRsZ/qHoLrIwCkXRGmOYl0wuFQFoxOPlc2YTMMllRX
+ E0eil1eUI3usvh1fzFDvtld3oNEyDfx+PM+3eL078H58JCS9Fw5nN21yIblbDaM5OoN627QNkt
+ 1/pvQAAAA==
+X-Change-ID: 20261105-ecdsa-x962-der-9c421ab28189
+To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
+ Stefan Berger <stefanb@linux.ibm.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org, keyrings@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Florian Bauckholt <florian.bauckholt@cispa.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796124106; l=13714;
+ i=florian.bauckholt@cispa.de; s=20261105; h=from:subject:message-id;
+ bh=p/stKKY0j/y6RQSJiS55am/r54jheJPAIiNxEJqIg8U=;
+ b=oh6HI4yQEUA2ofELvBGbYz1jwCbdovBk3sIAV47zV++w22WozDaVuxCk+MmuNnrKjeplkgXsw
+ 5POmsZ1hl1EDwSK4hWLy27K3aiofW9knI5qz7d5NR0LbvaEoHxJuJb6
+X-Developer-Key: i=florian.bauckholt@cispa.de; a=ed25519;
+ pk=n9klXQ+dI45FWy0qWLrGpQfXU5ylIA0SN+uWSmOx3ok=
+X-Endpoint-Received: by B4 Relay for florian.bauckholt@cispa.de/20261105
+ with auth_id=1420
+X-Original-From: Florian Bauckholt <florian.bauckholt@cispa.de>
+Reply-To: florian.bauckholt@cispa.de
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 01:16:49 +0100, Antonio Quartulli wrote:
-> Hi Dragos,
->
-> On 25/11/2026 22:52, Dragos Tatulea wrote:
->> Overall I think these results are quite good. I was expecting to
->> see some issues at scale but nothing really stands out to be
->> honest.
->
-> Well, thank you for running all of this on hardware I can't get my hands
-> on!
->
->>
->> I wondered how much each prefetch bings and gathered some data
->> about that as well on the AMD system:
->>
->>                            v2    without   without   without
->>                                  page      headers   shinfo
->>    UDP 64B flood          +7%     +7%       +3%       +7%
->>    UDP 512B flood         +8%     +8%        0%       +8%
->>    TCP 1 stream          +18%    +17%        0%      +18%
->>    XDP_DROP read         +81%    +81%       -2%      +82%
->>    XDP_DROP no-touch      -6%     -6%       -4%       -5%
->>    XDP_TX               +106%   +106%       -1%      +108%
->>
->> It does look like the big bulk of the advantage comes from
->> the header fetch.
->
-> Agreed, for these tests.
->
-> The skb_shared_info prefetch pays off when the stack keeps each packet
-> in its own skb: with TCP through an ovpn UDP tunnel on my setup it
-> carries most of the gain (+34% with it, +4-5% without), while plain TCP
-> and pktgen were within 2% either way, which matches what you see.
->
-I was trying to reproduce this and am not able to see such a large diff.
-Any steps on how to reproduce this?
+From: Florian Bauckholt <florian.bauckholt@cispa.de>
 
-I ran 3 ovpn tunnels over a single queue, one TCP stream per queue and
-was a very small diff.
+The x962(ecdsa-nist-*) template decodes Ecdsa-Sig-Value with the
+generic BER decoder, and ecdsa_get_signature_rs() only strips one
+leading zero byte without looking at the INTEGER's sign or encoding.
+As a result the following encodings of a valid signature are accepted
+as well:
 
->>
->>> I'm also testing a small follow-up: v2 doesn't prefetch when the stride
->>> 4 ahead is in the next WQE, so the first strides of every WQE are never
->>> prefetched. Following the WQ list to the next WQE (only when
->>> cur_sz >= 2, so it is posted and its pages are allocated) removes 26-32%
->>> of the remaining DRAM demand fills on the RX CPU and adds 1.8-3.3%
->>> throughput, measured with TCP inside an ovpn UDP tunnel (where the RX
->>> CPU is the bottleneck); its latency is the "+next" column above.
->>>
->>> I had planned to send it as a follow-up patch, but I can also fold it in
->>> a v3, whatever you prefer once you have your results.
->>>
->> Do you have some results for this?
->
-> Well... after running more extensive tests I came to the conclusion that
-> my follow-up is not bringing any gain, despite what I anticipated.
->
-> Therefore I'd just keep v2 as is.
->
-Ack.
+ - a SEQUENCE tag without the constructed bit (0x10 instead of 0x30),
+   as the decoder ignores that bit when matching a constructed tag
+ - non-minimal length encodings of the SEQUENCE, r or s (long form
+   where the short form fits, or padded with zero bytes)
+ - indefinite length for the SEQUENCE
+ - data following the SEQUENCE (the decoder does not check that the
+   whole buffer was consumed)
+ - r or s with the most significant bit set but without the leading
+   zero byte, i.e. a negative INTEGER read as positive
+ - r or s with a superfluous leading zero byte
 
-Thanks,
-Dragos
+RFC 3279 section 2.2.3 and SEC 1 section C.5 require Ecdsa-Sig-Value to
+be DER-encoded, so all of these are invalid and should be rejected.
+
+This is a potential but unlikely behaviour change for users of the x962
+template (X.509 certificates, module and IMA signatures,
+KEYCTL_PKEY_VERIFY): signatures that are valid ECDSA signatures but are
+not DER-encoded used to verify and are now rejected with -EINVAL. The
+p1363 template is not affected.
+
+Rejecting trailing data relies on KEYCTL_PKEY_VERIFY passing the
+caller's signature length. Between commit cb481e59ea6c ("KEYS: fix
+overflow in keyctl_pkey_params_get_2()") and commit 94cd21592349 ("KEYS:
+Fix asym key overflow in keyctl_pkey_verify()") it passed max_sig_size
+instead, so trees containing the former need the latter before this
+patch, or every signature shorter than the maximum is rejected.
+
+Add a test vector for each of these encodings, taken or derived from
+Wycheproof's secp256r1/SHA-256 test vectors.
+
+Found by differential testing against other ECDSA implementations.
+
+Fixes: 4e6602916bc6 ("crypto: ecdsa - Add support for ECDSA signature verification")
+Signed-off-by: Florian Bauckholt <florian.bauckholt@cispa.de>
+---
+Hi,
+
+I recently tried out differential testing for crypto libraries and ran
+into a DER-vs-BER discrepancy after hooking up Linux's x962
+implementation via UML. I don't see a security impact: the signature
+must still be valid for the key, only its encoding is malleable. But all
+major implementations reject BER encodings for x962.
+
+The patch works around the fact that the ASN.1 input is parsed by a
+generic BER parser by checking each potential difference between DER and
+BER. This is the minimal change, but a more generic "strict DER parser"
+might be a better solution imo. Should the ASN.1 decoder instead learn
+an opt-in strict mode?
+
+The keyctl dependency mentioned in v1 is resolved: commit 94cd21592349
+("KEYS: Fix asym key overflow in keyctl_pkey_verify()") is in mainline
+now, and v2 is based on it. Without that commit, KEYCTL_PKEY_VERIFY
+passes max_sig_size as the signature length and this patch rejects every
+signature shorter than the maximum (the failure Stefan saw on v1). The
+commit message now says so for backports.
+
+I did not add Cc: stable since this is a behaviour change. If you would
+like it backported, trees containing cb481e59ea6c need 94cd21592349
+first.
+
+Tool-generated content: I used LLMs (Claude) to implement and iterate on
+the patch. I'm fairly confident the fix is complete because it passes
+differential testing.
+
+Thanks!
+---
+Changes in v2:
+- Rebased onto v7.4-rc5, which contains the keyctl fix 94cd21592349
+  this patch depends on (v1 pointed to my keys series instead)
+- Commit message: "potential but unlikely behaviour change" instead of
+  "behaviour change for every user" (Stefan)
+- Commit message: note the dependency on 94cd21592349 for backports
+- No code changes
+- Link to v1: https://patch.msgid.link/20261112-ecdsa-x962-der-v1-1-36b24c5f5e11@cispa.de
+---
+ crypto/ecdsa-x962.c |  36 ++++++++++++
+ crypto/testmgr.h    | 161 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 197 insertions(+)
+
+diff --git a/crypto/ecdsa-x962.c b/crypto/ecdsa-x962.c
+index ee71594d10a0..69e932bbd551 100644
+--- a/crypto/ecdsa-x962.c
++++ b/crypto/ecdsa-x962.c
+@@ -6,6 +6,7 @@
+  * Copyright (c) 2024 Intel Corporation
+  */
+ 
++#include <linux/asn1.h>
+ #include <linux/asn1_decoder.h>
+ #include <linux/err.h>
+ #include <linux/module.h>
+@@ -36,6 +37,20 @@ static int ecdsa_get_signature_rs(u64 *dest, size_t hdrlen, unsigned char tag,
+ 	if (!value || !vlen || vlen > bufsize + 1)
+ 		return -EINVAL;
+ 
++	/*
++	 * The signature must be DER-encoded (RFC 3279 section 2.2.3, SEC 1
++	 * section C.5): an INTEGER with a short-form length (vlen never
++	 * exceeds 127 bytes) and minimal two's complement contents that
++	 * encode a non-negative value (X.690 sections 8.3.2 and 10.1).  The
++	 * decoder has already matched the primitive INTEGER tag exactly.
++	 */
++	if (hdrlen != 2)
++		return -EINVAL;
++	if (d[0] & 0x80)
++		return -EINVAL;
++	if (vlen > 1 && d[0] == 0 && !(d[1] & 0x80))
++		return -EINVAL;
++
+ 	/*
+ 	 * vlen may be 1 byte larger than bufsize due to a leading zero byte
+ 	 * (necessary if the most significant bit of the integer is set).
+@@ -73,6 +88,24 @@ int ecdsa_get_signature_s(void *context, size_t hdrlen, unsigned char tag,
+ 				      sig_ctx->ndigits);
+ }
+ 
++/*
++ * The BER decoder accepts a SEQUENCE tag without the constructed bit,
++ * long-form and indefinite lengths, and ignores data following the SEQUENCE.
++ * DER permits only the constructed tag, the shortest length encoding and
++ * nothing after the SEQUENCE.  The decoder has already checked that r and s
++ * fill a definite-length SEQUENCE exactly.
++ */
++static bool ecdsa_x962_seq_is_der(const u8 *src, unsigned int slen)
++{
++	if (src[0] != (ASN1_CONS_BIT | ASN1_SEQ))
++		return false;
++
++	if (src[1] < 0x80)
++		return slen == 2 + src[1];
++
++	return src[1] == 0x81 && src[2] >= 0x80 && slen == 3 + src[2];
++}
++
+ static int ecdsa_x962_verify(struct crypto_sig *tfm,
+ 			     const void *src, unsigned int slen,
+ 			     const void *digest, unsigned int dlen)
+@@ -88,6 +121,9 @@ static int ecdsa_x962_verify(struct crypto_sig *tfm,
+ 	if (err < 0)
+ 		return err;
+ 
++	if (!ecdsa_x962_seq_is_der(src, slen))
++		return -EINVAL;
++
+ 	return crypto_sig_verify(ctx->child, &sig_ctx.sig, sizeof(sig_ctx.sig),
+ 				 digest, dlen);
+ }
+diff --git a/crypto/testmgr.h b/crypto/testmgr.h
+index 0ee15a8fae27..635032615212 100644
+--- a/crypto/testmgr.h
++++ b/crypto/testmgr.h
+@@ -1490,6 +1490,167 @@ static const struct sig_testvec x962_ecdsa_nist_p256_tv_template[] = {
+ 	.verify_error = -EKEYREJECTED,
+ 	.public_key_vec = true,
+ 	},
++	/* Wycheproof secp256r1/SHA-256 tcId 6: negative s. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x44\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x20\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5\xc3\x84"
++	"\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08\x7c\x13"
++	"\x4b\x49\x15\x68\x47\xdb",
++	.c_size = 70,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 8: long-form length. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x81\x45\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9"
++	"\xd1\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a"
++	"\xf9\xbd\x5c\x2e\x18\x02\x21\x00\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5"
++	"\xc3\x84\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08"
++	"\x7c\x13\x4b\x49\x15\x68\x47\xdb",
++	.c_size = 72,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 25: data after the SEQUENCE. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x45\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x21\x00\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5\xc3"
++	"\x84\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08\x7c"
++	"\x13\x4b\x49\x15\x68\x47\xdb\x00\x00",
++	.c_size = 73,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 48: indefinite length. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x80\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x21\x00\xb3\x29\xf4\x79\xa2\xbb\xd0\xa5\xc3"
++	"\x84\xee\x14\x93\xb1\xf5\x18\x6a\x87\x13\x9c\xac\x5d\xf4\x08\x7c"
++	"\x13\x4b\x49\x15\x68\x47\xdb\x00\x00",
++	.c_size = 73,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 5 with a primitive SEQUENCE tag. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x10\x44\x02\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9\xd1"
++	"\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a\xf9"
++	"\xbd\x5c\x2e\x18\x02\x20\x4c\xd6\x0b\x85\x5d\x44\x2f\x5b\x3c\x7b"
++	"\x11\xeb\x6c\x4e\x0a\xe7\x52\x5f\xe7\x10\xfa\xb9\xaa\x7c\x77\xa6"
++	"\x7f\x79\xe6\xfa\xdd\x76",
++	.c_size = 70,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 5 with a superfluous zero in r. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x45\x02\x21\x00\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9"
++	"\xd1\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a"
++	"\xf9\xbd\x5c\x2e\x18\x02\x20\x4c\xd6\x0b\x85\x5d\x44\x2f\x5b\x3c"
++	"\x7b\x11\xeb\x6c\x4e\x0a\xe7\x52\x5f\xe7\x10\xfa\xb9\xaa\x7c\x77"
++	"\xa6\x7f\x79\xe6\xfa\xdd\x76",
++	.c_size = 71,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
++	/* Wycheproof secp256r1/SHA-256 tcId 5 with a long-form length of r. */
++	{
++	.key =
++	"\x04\x29\x27\xb1\x05\x12\xba\xe3\xed\xdc\xfe\x46\x78\x28\x12\x8b"
++	"\xad\x29\x03\x26\x99\x19\xf7\x08\x60\x69\xc8\xc4\xdf\x6c\x73\x28"
++	"\x38\xc7\x78\x79\x64\xea\xac\x00\xe5\x92\x1f\xb1\x49\x8a\x60\xf4"
++	"\x60\x67\x66\xb3\xd9\x68\x50\x01\x55\x8d\x1a\x97\x4e\x73\x41\x51"
++	"\x3e",
++	.key_len = 65,
++	.m =
++	"\xbb\x5a\x52\xf4\x2f\x9c\x92\x61\xed\x43\x61\xf5\x94\x22\xa1\xe3"
++	"\x00\x36\xe7\xc3\x2b\x27\x0c\x88\x07\xa4\x19\xfe\xca\x60\x50\x23",
++	.m_size = 32,
++	.c =
++	"\x30\x45\x02\x81\x20\x2b\xa3\xa8\xbe\x6b\x94\xd5\xec\x80\xa6\xd9"
++	"\xd1\x19\x0a\x43\x6e\xff\xe5\x0d\x85\xa1\xee\xe8\x59\xb8\xcc\x6a"
++	"\xf9\xbd\x5c\x2e\x18\x02\x20\x4c\xd6\x0b\x85\x5d\x44\x2f\x5b\x3c"
++	"\x7b\x11\xeb\x6c\x4e\x0a\xe7\x52\x5f\xe7\x10\xfa\xb9\xaa\x7c\x77"
++	"\xa6\x7f\x79\xe6\xfa\xdd\x76",
++	.c_size = 71,
++	.verify_error = -EINVAL,
++	.public_key_vec = true,
++	},
+ 	/* Wycheproof secp256r1/SHA-256 tcId 60. */
+ 	{
+ 	.key =
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261105-ecdsa-x962-der-9c421ab28189
+
+Best regards,
+--  
+Florian Bauckholt <florian.bauckholt@cispa.de>
+
+
