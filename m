@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796086019;
-	b=VILK8vwLZEqPlYUHKWaU4GZODkQGUGdcB87iPwmPwvm7pvL3Sf34EhZ6qCO+0KwH5rtB
-	 wVaa/Xszn6qyS4U9+CK28VyfSpk3RJkgh+NK7zmjaaRBwa1+dEpEvUr+1dwzaVdmihqv/
-	 SsZXwrFLC7HaILtlUXOFyfVTDAljfOcN4BRVmw0bSCqSPT66ttY72Cpj2Ji9I1ZaWvuxL
-	 ctuW/YQKUNK/9vOgzTK8x9LC0iOXneb34ghkIO30nnw0wSedVmV4ztoW6fgQU72bn5vfX
-	 pPlHzdj14PPsDbwX2BtyPGf3NYPhA2/JBoiykAuOGjPIy+D46nHsqSb0NsxS9msvwdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086019;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mPRz1wJ6P8pmyd4Yylh3IUMa8k0kUwqi56IxaX+kMsc=;
-	b=bUm0Ug6nEiGfAgYGo5jq29Xk9vfYJP3hu+nFJqpS1xelDe5YkocQmSVLFrJ3KIxvqyVa
-	 agr4k/mURLijEaRhkwg87Q/9FkY3abiyiFda6Iou4pjv1WO1lwsEoVkB0As07miCHdmRg
-	 WzWzZppWgRgKLdzAbULWkbxWQqqxZFn5VGlIJHqKbfHxtHBb3HKEencssV91nRt+/F4/g
-	 k4E8WXFlG9IbAaEqLs4sE7ze9ga7Km/VgtTA07XNsM21HNhZrR+RPzmInzd9GLrZUchk6
-	 YYXNnzwjer/ciIFdWyMWsqQ9RXK3cm/vEVrGYctTTlGtvjmBeDR2FDp9zo6UYdazYAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BuL0O8Du;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796086127;
+	b=XubhfL8+k1WMCLST8hDHZdrxkoltPXra/nyb8V4xUGViy3kdbR7NlQKEAXmcv+4DtB/m
+	 z23wtB5juT5Qj3Bn8XEg2DkvoEZn0zSHyfSdt2/fuXcc6jLGipxoAZnYu35xCr3sUo/XG
+	 KuWeoL9r3yLXlNNk07BUg0p8sLhUYetepiHDLa/top2YA6+8qQsJUbUERR1j+/VeGQ9RT
+	 cd0sSFVWpiGE44bnSIE0KptVsvw3Vq9cFcjIONnl8NFiy4qHYruFY/mk3FENHDmg9L55H
+	 28RNx2Kwka8QAazYpxGsczev0FjLOTMxQM45T4+/MxORFGe7sj8Z4PSuOb8kZpHCSXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796086127;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hB4bUAIrm9z2iN6Bvrs4edcY1SOiBLGVMDTNon3m2uw=;
+	b=4z/6rY0+t6ehE4xd94orkFMWhd7hiCgHJBBG8JUWZfzxA2kNA5OsvV6drySdHPh9pIAn
+	 6nlzLmBRqeo6xaZaeWHV1kaMLACAQOwvf5mDCBpLEAbnixKL7HiZYJaXyx6/E1uo8kpp7
+	 7zQljTmgxP9vyippyGFmHLnlcUDFR7ZOo3ZOqJcoXWtio28LfIZl7MtEqxTLkgTYCv6LZ
+	 lPNJ5V137bmrgKOzRZZiMT9bRbg8boWTfBRDRkoLFGg3txyLxKuGJVKAHdCvEhHkYwk6Q
+	 jXIPT1Zogzl2bC2DccvXS5wbtjQX25OYtKKDBHWhVU8d9+jkfQwXC7GM0bZwEDcf0EQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ya/lFCaY";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FF2606A325;
-	Tue,  1 Dec 2026 00:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FF2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1D8606A31A;
+	Tue,  1 Dec 2026 00:48:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BuL0O8Du
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796086019; x=1827622019;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=mPRz1wJ6P8pmyd4Yylh3IUMa8k0kUwqi56IxaX+kMsc=;
-  b=BuL0O8Dud67cp06DxqowFUWlRz2Tw71lN2xljcakd+1aHAW5aC+P7QaG
-   X1xxboWbDA9adZAwonqzyPPeValwnLTnVriYgs0LEOkqjsAB1U8GBT5Ws
-   HXuFJSXOhObHE9bWqAwBQCsensxAc3irkN8N4zkxfVbOf7FEPXtqPs2Ig
-   VedBHX2WH0u0yx97QgJ3bif0InEjrI0EoeI8/X49FqvNPseQslHTkFWs6
-   rDg0aOou89pDZFnwCqq+x0pvTshnHTBLfh2MhuqaA1ntlvZ+LDvnDRO9Z
-   QUBXgWpMeujA9mQMY2mzI5Q5yNZ3FQvBuHzO/lu1hOllXPaeGaSZ7r1Js
-   Q==;
-X-CSE-ConnectionGUID: jdkKCFcuTv+TqeESYT/1Kg==
-X-CSE-MsgGUID: xsHB+z/mS+uWuCO7JNdPmQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4846134"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4846134"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:46:59 -0800
-X-CSE-ConnectionGUID: Y8+StinYRImy5dwHr+NaEg==
-X-CSE-MsgGUID: dTbEL0rgRpKcYt2cf4p3yg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13678915"
-Received: from spr.sh.intel.com ([10.112.229.196])
-  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 16:46:51 -0800
-From: Dapeng Mi <dapeng1.mi@linux.intel.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Andi Kleen <ak@linux.intel.com>,
-	Eranian Stephane <eranian@google.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Dapeng Mi <dapeng1.mi@intel.com>,
-	Zide Chen <zide.chen@intel.com>,
-	Falcon Thomas <thomas.falcon@intel.com>,
-	Xudong Hao <xudong.hao@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Badari Pulavarty <badari.pulavarty@intel.com>,
-	Jiebin Sun <jiebin.sun@intel.com>
-Subject: [Patch v2 16/16] perf/x86/intel: Fix incorrect count calculation for arch-PEBS events
-Date: Tue,  1 Dec 2026 08:37:08 +0800
-Message-Id: <20261201003708.1806748-17-dapeng1.mi@linux.intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
-References: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya/lFCaY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796086126;
+	b=CIP9D9k8uUYAfbGK04g92GH0RZuq28s26yOFyR32mQZDWW1TBZlh61oMPd7wyy5+CsDY
+	 g26Ov4n6//fm3uVWVzIBYmxtgN5J0LZdKK20FCJDcaBACrz68sxecXshhN8j5VRqiU/nu
+	 Lxag9uEruzs9rKHg2t1GR0nzVVKDcIVX5R6Ej5huio8uRtkJLNlIpasNXMxkOoYO1Q671
+	 GunleAbisAHjn1KP1icym+Nhs2zjAb7DoizpbaTD4a/HQzWm+Cpqh+08gnSbgm5jOPgAP
+	 nVOdiACyKunB4NKs3L3eQqPPEuLO6YYvtDN3/UXwWl8omutdS+uV4zPo+IyqjMge9PQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796086126;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hB4bUAIrm9z2iN6Bvrs4edcY1SOiBLGVMDTNon3m2uw=;
+	b=k/HBOiJToAryK3+nWSX8hVCYf7CQ1q4xlHCfJaQFYjZH0K9w8blUDdkhaB3WTJCKf5JG
+	 j9Si3VfICPF+QjP/rXKuqQ8tSMkwLJDSkd6XxIxDddqW2s8pKnOMPs3f1WBZ1yGl1XNRF
+	 5c65w/Ls+imI2KHE5lV7vg56xZCNEsrk5QceBEpxnG2OBNxZcAw05x9YHVwKHq47F1Sn7
+	 mCcTFeKUFM8ij3qr21Hpn+RjBANhtSBq2B3CvT3A10+TVWg1qLOskaCPzaK1kreuVsdR4
+	 n1kxvaGGSiXYQEMM4wuS0WkcyW0V0ws0+vNGWMTqzqaVLhbFDS0hD+UpvEpVVmgSdNg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 12CCD1F00898;
+	Tue,  1 Dec 2026 00:48:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796086126;
+	bh=hB4bUAIrm9z2iN6Bvrs4edcY1SOiBLGVMDTNon3m2uw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ya/lFCaY2UgM2vKTgQjuRiTyI+4hJ5mDHO2qlfBgui4tQAE1oxc+l7poE+bJx4hHu
+	 4Q+cbRDxX380518lahIQ2pGV/lyCbxMBUBIuUk3RfC00WgYL/L6+cm22jzzmwHiUO1
+	 xxX3l4DP1/MqhaUhFJ45pi+cNOa6TH85EDTcJLO4rlT/p+VGHCrGT1l43f6B5LIjDh
+	 fle9KlMIPVlBcJqwJl04G2CGcUTK65UUMSuOpb01orksw7MPec+F7m19tDIRWDGJiZ
+	 SlEzl/02UzDNuyV0/Ru0uRxJe417kRy4uRLkKch5p9k9BPFDThC6A5kaNdOU7+RRWq
+	 k6Fq4SEjxW8kw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 67B004EB28;
+	Tue,  1 Dec 2026 00:48:45 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Tue, 01 Dec 2026 01:48:39 +0100
+Subject: [PATCH] ceph: only check the caps of a clean file early after its
+ last close
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,219 +83,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-ceph-cap-idle-release-clean-only-v1-1-f4bb68a744db@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQrCMBBFr1Jm7cCkBRGvIi7G8WsjIQ2JilJ69
+ 0519Xl/8d5MDTWi0bGbqeIdW5yyQ9h1ZKPmOzhenamXfh8kCBvKyKbF/wSuSNAGNp/MU05fHkQ
+ 1HFSCDkquKRW3+PklTuc/t9flAXtuXlqWFbpnNaSEAAAA
+X-Change-ID: 20261010-ceph-cap-idle-release-clean-only-30aa18a01a3a
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796086123; l=3953;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=ShSGIfa7LGCLX3D78Pr0r2Khql3jKezdS5HO5todwMw=;
+ b=zBtvV/cDIZkqnzz+uF8z/dNKi6ZABrLaIR1jmHMOXzzRbmZ8TmWnK0hK1vUKivtyBWAf8W6LD
+ 292bft8ed8HCZyk7d/iw24uRDafJMIqr+8C8BnOnJBJet+pEkETwxzq
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-When an arch-PEBS counter whose auto-reload value is programmed via a
-*_CFG_C MSR overflows, the hardware reloads the counter using the reload
-value from *_CFG_C bits [31:0]. However, the hardware 1-extends instead
-of sign-extends this 32-bit reload value to the 48-bit counter width.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-This works fine for auto-reload arch-PEBS events: since the maximum
-allowed sample period is 2^32, "-hwc->sample_period" is always negative,
-and the hardware 1-extension yields the correct value.
+Commit 2377544a8ffe ("ceph: check the caps of a closed file after
+caps_wanted_delay_min") queues every regular file that still holds
+exclusive or write caps for a cap check caps_wanted_delay_min after its
+last close.
 
-However, for non-auto-reload arch-PEBS events, the reload value is 0
-by default, which is incorrectly extended to 0xffff00000000.
-Consequently, x86_perf_event_update() calculates a wrong count for
-such non-auto-reload PEBS events. This bogus 0xffff00000000 count
-inflates the observed event rate and eventually causes the driver to
-derive a much larger sampling period than intended.
+Leave out a file with dirty data or dirty caps.  Its caps get checked
+anyway when its writeback completes (ceph_put_wrbuffer_cap_refs()),
+which flushes and gives them back in one message, 30-35s after the
+write with the default dirty_expire_centisecs.  An earlier check has to
+flush them first, a second cap message and a second inode update in the
+MDS journal for every such file.
 
-Fix this by factoring out two new helpers, _x86_perf_event_update() and
-_x86_perf_event_set_period(), which take the effective reload bitwidth
-as a parameter. Limit this bitwidth to 32 bits (instead of the default
-48 bits) when updating these non-auto-reload events, ensuring that the
-1-extended upper bits are masked out of the delta calculation. Apply the
-same bitwidth limit to the corresponding count calculation functions,
-such as intel_perf_event_update_pmc().
+That extra cost hits any workload that writes files and closes them
+soon after.  Measured with mdtest on bare metal: 1 MDS, 2 BlueStore OSDs
+on NVMe, 4 kernel mounts, 16 processes.  "small files" creates files in
+one shared directory and writes 3901 bytes to each, "empty files"
+creates empty files, a directory per process.  Medians of 2 runs.  Caps
+messages are the ones the MDS handles, journal events the ones it logs,
+both per file:
 
-Fixes: 52448a0a7390 ("perf/x86/intel: Setup PEBS data configuration and enable legacy groups")
-Reported-by: Badari Pulavarty <badari.pulavarty@intel.com>
-Reported-by: Jiebin Sun <jiebin.sun@intel.com>
-Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+  +-------------+-----------------+--------+-------+
+  | workload    |                 | before | after |
+  +-------------+-----------------+--------+-------+
+  | small files | kops/s          |   6.64 |  7.87 |
+  |             | caps msgs/file  |   1.98 |  1.09 |
+  |             | journal ev/file |   2.98 |  2.09 |
+  | empty files | kops/s          |  10.15 | 10.31 |
+  |             | caps msgs/file  |   1.00 |  0.99 |
+  |             | journal ev/file |   1.99 |  1.98 |
+  +-------------+-----------------+--------+-------+
+
+The early check made writing small files 13% slower (from 7.66 kops/s);
+with this it is back to where it was.  Empty files still give their
+caps back early.
+
+Checking such files after a fixed delay instead does not help.  With
+10s or 20s writing small files is as slow as before (6.65, 6.66), with
+30s it is half way (7.36), and from 40s on it is the same as with this
+change (7.81, 7.88): by then writeback has given the caps back.
+
+Fixes: 2377544a8ffe ("ceph: check the caps of a closed file after caps_wanted_delay_min")
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- arch/x86/events/core.c       | 26 +++++++++++++++++++++-----
- arch/x86/events/intel/core.c | 33 ++++++++++++++++++++++++++++++---
- arch/x86/events/intel/ds.c   |  2 +-
- arch/x86/events/perf_event.h |  3 +++
- 4 files changed, 55 insertions(+), 9 deletions(-)
+A follow-up to "ceph: check the caps of a closed file after
+caps_wanted_delay_min", which is already in the testing branch: v1
+also checks the caps of files with dirty data early, which costs the
+MDS a second cap message and journal event per file and made writing
+many small files 13% slower in mdtest.  This brings it back, see the
+numbers in the commit message.
 
-diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-index eb51d69396b0..413f7b7e3184 100644
---- a/arch/x86/events/core.c
-+++ b/arch/x86/events/core.c
-@@ -125,10 +125,10 @@ u64 __read_mostly hw_cache_extra_regs
-  * Can only be executed on the CPU where the event is active.
-  * Returns the delta events processed.
-  */
--u64 x86_perf_event_update(struct perf_event *event)
-+u64 _x86_perf_event_update(struct perf_event *event, int reload_bits)
- {
- 	struct hw_perf_event *hwc = &event->hw;
--	int shift = 64 - x86_pmu.cntval_bits;
-+	int shift = 64 - min(x86_pmu.cntval_bits, reload_bits);
- 	u64 prev_raw_count, new_raw_count;
- 	u64 delta;
- 
-@@ -165,6 +165,11 @@ u64 x86_perf_event_update(struct perf_event *event)
- 	return new_raw_count;
- }
- 
-+u64 x86_perf_event_update(struct perf_event *event)
-+{
-+	return _x86_perf_event_update(event, x86_pmu.cntval_bits);
-+}
-+
- /*
-  * Find and validate any extra registers to set up.
-  */
-@@ -1560,12 +1565,13 @@ DEFINE_PER_CPU(u64 [X86_PMC_IDX_MAX], pmc_prev_left);
-  * Set the next IRQ period, based on the hwc->period_left value.
-  * To be called with the event disabled in hw:
-  */
--int x86_perf_event_set_period(struct perf_event *event)
-+int _x86_perf_event_set_period(struct perf_event *event, int reload_bits)
- {
- 	struct hw_perf_event *hwc = &event->hw;
- 	s64 left = local64_read(&hwc->period_left);
- 	s64 period = hwc->sample_period;
- 	int ret = 0, idx = hwc->idx;
-+	u64 max_period;
- 
- 	if (unlikely(!hwc->event_base))
- 		return 0;
-@@ -1592,8 +1598,13 @@ int x86_perf_event_set_period(struct perf_event *event)
- 	if (unlikely(left < 2))
- 		left = 2;
- 
--	if (left > x86_pmu.max_period)
--		left = x86_pmu.max_period;
-+	/*
-+	 * Use "BIT_ULL(reload_bits - 1) - 1" instead of BIT_ULL(reload_bits)
-+	 * to avoid 32-bit wraparound issue.
-+	 */
-+	max_period = min(x86_pmu.max_period, BIT_ULL(reload_bits - 1) - 1);
-+	if (left > max_period)
-+		left = max_period;
- 
- 	static_call_cond(x86_pmu_limit_period)(event, &left);
- 
-@@ -1619,6 +1630,11 @@ int x86_perf_event_set_period(struct perf_event *event)
- 	return ret;
- }
- 
-+int x86_perf_event_set_period(struct perf_event *event)
-+{
-+	return _x86_perf_event_set_period(event, x86_pmu.cntval_bits);
-+}
-+
- void x86_pmu_enable_event(struct perf_event *event)
- {
- 	if (__this_cpu_read(cpu_hw_events.enabled))
-diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 519ef122c1a3..bfa0d7dabb56 100644
---- a/arch/x86/events/intel/core.c
-+++ b/arch/x86/events/intel/core.c
-@@ -3366,7 +3366,7 @@ static void intel_pmu_read_event(struct perf_event *event)
- 		return;
+Link to v1 of that patch: https://patch.msgid.link/20261008-ceph-cap-idle-release-v1-1-86e7a8bf36d0@clyso.com
+---
+ fs/ceph/caps.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index cc8748f7e0bd..fe76da4fe69d 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -5246,9 +5246,16 @@ void ceph_put_fmode(struct ceph_inode_info *ci, int fmode, int count)
+ 		 * the exclusive caps from us first when another client
+ 		 * looks at the file, e.g. stats a file we just created.
+ 		 * Check again after caps_wanted_delay_min instead.
++		 *
++		 * Only a clean file, though.  One with dirty data gets its
++		 * caps checked anyway when its writeback completes, and
++		 * that check flushes and gives them back in one message.
++		 * Checking it earlier would cost a second cap message and
++		 * a second inode update in the MDS journal.
+ 		 */
+ 		if (S_ISREG(ci->netfs.inode.i_mode) &&
+-		    (__ceph_caps_issued(ci, NULL) & CEPH_CAP_ANY_WR))
++		    (__ceph_caps_issued(ci, NULL) & CEPH_CAP_ANY_WR) &&
++		    !ci->i_wrbuffer_ref && !__ceph_caps_dirty(ci))
+ 			__cap_delay_requeue_idle(mdsc, ci);
  	}
- 
--	x86_perf_event_update(event);
-+	_x86_perf_event_update(event, intel_pmu_get_reload_bits(event));
- }
- 
- static void intel_pmu_enable_fixed(struct perf_event *event)
-@@ -3716,12 +3716,39 @@ int intel_pmu_save_and_restart(struct perf_event *event)
- 	return static_call(x86_pmu_set_period)(event);
- }
- 
-+int intel_pmu_get_reload_bits(struct perf_event *event)
-+{
-+	if (!event)
-+		return x86_pmu.cntval_bits;
-+
-+	/*
-+	 * The *_CFG_C[31:0] MSR holds a 32-bit reload value, which the
-+	 * hardware 1-extends (instead of sign-extends) to the 48-bit
-+	 * counter width on overflow.
-+	 *
-+	 * This works fine for auto-reload arch-PEBS events: since the
-+	 * maximum allowed sample period is 2^32, "-hwc->sample_period" is
-+	 * always negative, and the hardware 1-extension yields the correct
-+	 * value.
-+	 *
-+	 * However, for non-auto-reload arch-PEBS events, the reload value
-+	 * is 0 by default, which is incorrectly extended to 0xffff00000000.
-+	 * Limit the effective width to 32 bits to prevent these 1-extended
-+	 * upper bits from corrupting the delta count calculation.
-+	 */
-+	if (x86_pmu.arch_pebs && event->attr.precise_ip &&
-+	    !(event->hw.flags & PERF_X86_EVENT_AUTO_RELOAD))
-+		return min(x86_pmu.cntval_bits, 32);
-+
-+	return x86_pmu.cntval_bits;
-+}
-+
- static int intel_pmu_set_period(struct perf_event *event)
- {
- 	if (unlikely(is_topdown_count(event)))
- 		return static_call(intel_pmu_set_topdown_event_period)(event);
- 
--	return x86_perf_event_set_period(event);
-+	return _x86_perf_event_set_period(event, intel_pmu_get_reload_bits(event));
- }
- 
- static u64 intel_pmu_update(struct perf_event *event)
-@@ -3729,7 +3756,7 @@ static u64 intel_pmu_update(struct perf_event *event)
- 	if (unlikely(is_topdown_count(event)))
- 		return static_call(intel_pmu_update_topdown_event)(event, NULL);
- 
--	return x86_perf_event_update(event);
-+	return _x86_perf_event_update(event, intel_pmu_get_reload_bits(event));
- }
- 
- static void intel_pmu_reset(void)
-diff --git a/arch/x86/events/intel/ds.c b/arch/x86/events/intel/ds.c
-index bc44f507f872..2b8ac8ebd190 100644
---- a/arch/x86/events/intel/ds.c
-+++ b/arch/x86/events/intel/ds.c
-@@ -2346,7 +2346,7 @@ static void adaptive_pebs_save_regs(struct pt_regs *regs,
- 
- static void intel_perf_event_update_pmc(struct perf_event *event, u64 pmc)
- {
--	int shift = 64 - x86_pmu.cntval_bits;
-+	int shift = 64 - intel_pmu_get_reload_bits(event);
- 	struct hw_perf_event *hwc;
- 	u64 delta, prev_pmc;
- 
-diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
-index e274802ef062..359c19253e77 100644
---- a/arch/x86/events/perf_event.h
-+++ b/arch/x86/events/perf_event.h
-@@ -1387,6 +1387,7 @@ static inline bool x86_pmu_has_lbr_callstack(void)
- DECLARE_PER_CPU(struct cpu_hw_events, cpu_hw_events);
- DECLARE_PER_CPU(u64 [X86_PMC_IDX_MAX], pmc_prev_left);
- 
-+int _x86_perf_event_set_period(struct perf_event *event, int reload_bits);
- int x86_perf_event_set_period(struct perf_event *event);
- 
- /*
-@@ -1408,6 +1409,7 @@ extern u64 __read_mostly hw_cache_extra_regs
- 				[PERF_COUNT_HW_CACHE_OP_MAX]
- 				[PERF_COUNT_HW_CACHE_RESULT_MAX];
- 
-+u64 _x86_perf_event_update(struct perf_event *event, int reload_bits);
- u64 x86_perf_event_update(struct perf_event *event);
- 
- static inline u64 intel_pmu_topdown_event_update(struct perf_event *event, u64 *val)
-@@ -1844,6 +1846,7 @@ static __always_inline void __intel_pmu_lbr_disable(void)
- extern int __intel_pmu_quiesce(void);
- extern void __intel_pmu_resume(int pmu_enabled);
- 
-+int intel_pmu_get_reload_bits(struct perf_event *event);
- int intel_pmu_save_and_restart(struct perf_event *event);
- 
- struct event_constraint *
--- 
-2.34.1
+ 	spin_unlock(&ci->i_ceph_lock);
+
+---
+base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
+change-id: 20261010-ceph-cap-idle-release-clean-only-30aa18a01a3a
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
