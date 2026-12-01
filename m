@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.146
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100842;
-	b=Iat6lz4ReBvuHVrTzCvvXlngbtQucRl54w78NtCU8n2ms5xfQhs/S/m0z+pHFxKUKNKN
-	 2QJtD6M1h1cOs2//8QiogovKCcCIWKQMoNToZTHDCVV47OnVIxjux9su6OGu2t0zP3nWY
-	 ye3fuA0igKP48hQ3Emiig8tfYZmGalvVKYvWRypWCQKzRmdkKXWO1GcX9yZGe/kJItoLS
-	 HvtK+CBnxtSmDJX92SbPftUWGQQ8qmLbLcg8X4WehOpbw34gj8tZBN/nf+MHu4A2iBfHg
-	 zh+9muOTOyNEEQf0LBD+4OPfLYa18N7ElwEKf1kafDTSZaBK2O9RO6+IAhkGnKSH+QA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100842;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PcmBnwjNgo6uxz2C3Lhfmh/dqWSohlQp30+QVOBhg+E=;
-	b=Ij/+tyGkUpKc35XOZLPOFWdJJSAV82lI8UCunATCeFWaDnrHsBKjNkHHJkej0+J9bKRS
-	 xvKAhaEQwiP0MikdIbcqX3h8/Md4kz0CITYnN9d4lyR2ySh2eISY0b8XfeYO/v7cJDWlm
-	 AJ1qFxyQhh16IIKGN5JNPyF9A4jjcmlg5AYxPZizlMzWGLBhcVf+T4DgSpv2qrLWUGa+q
-	 oJSGAIDdZc2i7DqA2c1aKN5fFi4yghDaTlcWJBlJ3WLSheZH8Uqu0NfL+j9TDkZ3LHGOD
-	 TVToXL7hp0lER7N6go1XOTVROvGY90qE+ks2r51js9S/crSct57+i3/il7sw5+avHQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0;
-	arc=none smtp.remote-ip=91.218.175.146
-Received: from mta0.migadu.com (out-146.mta0.migadu.com [91.218.175.146])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796100858;
+	b=xvm6HExa10xdlLl1mHnJUncWZTvDgnXG28idGHt06qBCzs7EM1YdKXiV8CRMG1mSjbpt
+	 KDhCCxWUpsJ1EhgZEy2zIeMGsqV+V9UIsLvMFzfeodXbqEmHgnM361xKGimNU1wAHZ1dF
+	 xF4laax30r/tcLlnxUdf942Fm6DyrgvzNHKMpz1g67/0rPJzR/Yug2AQemG4V7ooDPCJg
+	 j2lwJYxjyh/7vSrGX0IQpuSFQvBrOtAqcHONhTFvK4wKbZS3KtghGq7G4ZJ+vAGaIEIrV
+	 pR4mYjD8N2QB0zFlo/IkQ3rAQi18XVAkdrrThuk6XFWtqRQLT0at+p8nFov1gdZFlMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100858;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=l8+JcNGJBQlcgIXFw5dblb+IRznAUmSMHpQEFpHcOqI=;
+	b=GYvyFXrHf5cHctli0uWh2dfhfhjKvOYirHHT5RQqYiRFgRN2F1MqD/8ZejmImQXRrx2B
+	 mWwT3T5IoMsxNWL4a4DylzMZvsyGbExQa0YTyaFM/MgdQgn3M7vcJn59LnE6WVDGm/9nT
+	 0Ufal0ItKc7/tk550bMwkvzRs4KgUVzTzH6IcOqgWlp76kEso+wo/tB2kH849u03TmsKo
+	 IA2F4kPclCAmIjNW5pIlVIzVYIM0DB40X7Zc6g6Nj0HyLvSBkrfdKK1MU5w64naFN8YOP
+	 tblT2dqC4R0b8l/CdNvaoFtpzUedK1b1dExWC5H3MnpSuknUU/T6NqoTlICh9E0syvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4kB7RUs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA21606A32A;
+	Tue,  1 Dec 2026 04:54:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4kB7RUs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796100857;
+	b=gnbf1kOsI2TRpmh1uV9K0wH7x5aBSwmgfsiEH4k75G7i284UMdsXZOaelqbZiM0VdAC3
+	 XiLJsvCaUv331wwFe7wNM4OpNaDZI63K5AyuBViDavUzt8IICYQhcfgrJop17WAZvogQY
+	 nfo06ONDbiUmEZFdQH8PchFMmsACy/wNsDt7rmxxMo4835J0apD+UxDyd9Jda1vMomlyv
+	 3+Fu12T71p4QKdviHRC2Wq5OaFS3FIdFgkKMpQv8GNaZhXq0iJJKp3YoPqdfqmMNc30QW
+	 muwdD9vIQHs9BnyqG5Qf+zcZje/CsCC6PoPJphZp5nkirN2TSg+pL04R0u+3kDbn9PQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796100857;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=l8+JcNGJBQlcgIXFw5dblb+IRznAUmSMHpQEFpHcOqI=;
+	b=Oa3BbIURTj1RI6S0VAaBDozaztx9t4cWfh1iVtrZ+OoAMfmtXxghu+kn0xiB6HwzvoQL
+	 8eGc+DmHasi/ipyNylF5duhrghqW71P45tyHLlkQJexbin1rUpyVVsw4fWsip5w+9+Zpm
+	 vs0kXBKgsLCWdpzA+SZFLm5omYjUiY3ZRaYR+eGQvUYQ5fJOJwzSH5Al/adNrt32Ht3Ya
+	 Nz5yvBFV03QikZJ/BEn9hjnUD2z+ijqINBH+xIQir71qkmF6etb3+N4OLi4XGCnlVviqK
+	 O1EIdRKL29yamXwttZZ8S6/JatI41DIlZqBrCP3HzdGWQkyFBbXw6F8Zcku1uPp6sMw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B50D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:54:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B50D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YPFPU8IPTgMhElvMN6TvUtEmrt3gDDpnQexK1sMg1i8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796100839; v=1; x=1796705639;
- b=EBm1AXA0NSiJkMeoUycz5P/gd2s9N7TLhoWawdrSMN6XqzZQA9y8jXpuvBmDx/6nL+vzHMWh
- 4SCF2kPqCvdod17N+/9lVEplx8pND4Ke093rmndm/kleqAejau5k5USAV4U+7N/qh+AjIVoIQ5C
- neZE+f53Sadb4RZ1frTJHTvI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5876d417eb850abe;
-	Tue, 01 Dec 2026 04:53:58 +0000
-X-Mizu-Trace-ID: 5876d417eb850abe
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e7ef0930-f64a-448f-a8d6-ef5ef12813ad@linux.dev>
-Date: Mon, 30 Nov 2026 20:53:55 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 22EF11F000C1;
+	Tue,  1 Dec 2026 04:54:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796100857;
+	bh=l8+JcNGJBQlcgIXFw5dblb+IRznAUmSMHpQEFpHcOqI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=a4kB7RUsOPuYotAGSgT2tOttxB3HedYWByX/qRQ+Q0YNEpaEmve+9kwM1uDok+DWI
+	 Pk3o48U3jvd1/wfRAXw7ACBZvELgHzqOp9MPD9YqQqCoto8Gg3skvcxI+f6v3nCASw
+	 iiqfpnsgq3jtSY+1hCGJsIUUztA6vUC0CcHB0YvinroDa7YWhvDlmE1FFdJAo0Cv+b
+	 6/48gv8Jfp9EzKqpaREpGI0K63OvpUJwLMJNO/XN0izx/27zLlGI5GugT2kr0LeM13
+	 6jSKyZb6DV+IvX4u4k0zhWWJuZkgejMJDRjRVaHEcwjnydzo5ebEtzkhbZ85HhLsWK
+	 ple/zXuSElTJA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A156A4EBC3;
+	Tue,  1 Dec 2026 04:54:16 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Date: Tue, 01 Dec 2026 12:54:09 +0800
+Subject: [PATCH v2 2/2] serial: 8250_dw: add Ambarella CV75 quirks
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,77 +82,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
- pages
-To: Andrew Stellman <bugs@stellman-greene.com>,
- Zhu Yanjun <zyjzyj2000@gmail.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261128140840.59003-1-bugs@stellman-greene.com>
- <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
- <20261129001904.79077-1-bugs@stellman-greene.com>
- <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
- <20261129135306.80838-1-bugs@stellman-greene.com>
- <87a40abe-30e3-414c-ac13-ed166c91239d@linux.dev>
- <20261130041003.16909-1-bugs@stellman-greene.com>
- <920a6176-c633-4e10-97aa-cde8103e94b5@linux.dev>
- <20261130221231.76622-1-bugs@stellman-greene.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261130221231.76622-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-cv75-uart-v2-2-12a661f9555e@ambarella.com>
+References: <20261201-cv75-uart-v2-0-12a661f9555e@ambarella.com>
+In-Reply-To: <20261201-cv75-uart-v2-0-12a661f9555e@ambarella.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org
+Cc: Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org, 
+ Long Zhao <longzhao@ambarella.com>, Linus Walleij <linusw@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796100855; l=3394;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=r8t/FG9wW+i95rGWMVag4aWVspLRurIpWPfr+INLVog=;
+ b=QC76VrBV+YSTCyTHmMPRGux2VyMbPeitXSqZtI2+c1Vppjk05AeUIzT9ToMT6WjUOw/SjOMuT
+ eTyW0D32AzED0Tu2hJIo6t+BUI26IAX9GUOaPY/k/pXf5aHPABrqVM7
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
 Content-Transfer-Encoding: 8bit
 
+From: Long Zhao <longzhao@ambarella.com>
 
-在 2026/11/30 14:12, Andrew Stellman 写道:
-> On Sun, Nov 29, 2026 at 08:57:43PM -0800, Zhu Yanjun wrote:
->> In rxe, mr_page_size() always returns PAGE_SIZE and never changes.
-> I ran it to check, this time with no page-size hook. In one arm64 QEMU
-> guest on mainline 7.4-rc5 with 64 KiB pages and KASAN, I connected the
-> NVMe/RDMA host to an nvmet-rdma target over rxe. The only test change
-> was a pr_info in rxe_map_mr_sg(), and during direct I/O it logged
-> mr_page_size=4096 and PAGE_SIZE=65536.
->
-> With a 512-byte-sector namespace and eight scattered iovecs, reading
-> the data back failed at the first byte of the second iovec in each of
-> three ten-round runs. With this patch applied, all ten rounds passed
-> in each of three runs, and going back to the unpatched module brought
-> the same failure back. Aligned 4 KiB I/O passed with both.
->
-> So on this path the MR page size isn't PAGE_SIZE, and without this
-> patch the data read back is wrong.
+The Ambarella CV75 UART is Ambarella IP, not a Synopsys DesignWare
+licensed block. At the register level it is close enough to DW APB UART
+that a full custom UART driver is unnecessary: reuse 8250_dw with a
+small platform quirk.
 
-Interesting. Would you like to add logs to check if the returned value 
-of the function mr_page_size is changed?
+Quirks:
+- keep IER ETOI (bit 5) set for RX timeout behaviour
+- skip set_rate; baud clock is managed outside the UART block
 
-Based on your commit, we just need to compare PAGE_SIZE with mr_page_size.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
+---
+ drivers/tty/serial/8250/8250_dw.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-+        unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
-+                       mr_page_size(mr)) - page_offset;
-
-Thanks a lot.
-
-Yanjun Zhu
-
->
->> If you intend to support different page_size values in rxe, patches
->> implementing that feature would be very welcome.
->>
->>  From my perspective, however, the current patch does not yet actually
->> deliver that capability.
-> The patch isn't trying to add support for another page size.
-> rxe_map_mr_sg() already accepts the 4 KiB MR pages nvme-rdma asks for
-> on this kernel, as the log above shows, and the patch fixes the copy
-> for that case.
->
-> I can send you the test program, setup scripts and logs off-list if
-> you'd like to run it.
->
-> Andrew
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 5fba913f3301..06f03e893346 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -43,6 +43,9 @@
+ #define RZN1_UART_xDMACR_8_WORD_BURST	(2 << 1)
+ #define RZN1_UART_xDMACR_BLK_SZ(x)	((x) << 3)
+ 
++/* Ambarella IER: receive timeout interrupt enable */
++#define AMBARELLA_UART_IER_ETOI		BIT(5)
++
+ /* Quirks */
+ #define DW_UART_QUIRK_OCTEON		BIT(0)
+ #define DW_UART_QUIRK_ARMADA_38X	BIT(1)
+@@ -60,6 +63,7 @@
+ 
+ struct dw8250_platform_data {
+ 	u8 usr_reg;
++	u8 ier_mask;
+ 	u32 cpr_value;
+ 	unsigned int quirks;
+ };
+@@ -572,6 +576,25 @@ static void dw8250_prepare_rx_dma(struct uart_8250_port *p)
+ 	dw8250_writel_ext(up, RZN1_UART_RDMACR, val);
+ }
+ 
++static int dw8250_ier_mask_startup(struct uart_port *p)
++{
++	struct dw8250_data *d = to_dw8250_data(p->private_data);
++	struct uart_8250_port *up = up_to_u8250p(p);
++	int ret;
++
++	ret = serial8250_do_startup(p);
++	if (ret)
++		return ret;
++
++	/*
++	 * Ambarella keeps variant IER bits (e.g. ETOI) set for correct RX
++	 * timeout behaviour.
++	 */
++	up->ier |= d->pdata->ier_mask;
++
++	return 0;
++}
++
+ static void dw8250_quirks(struct uart_port *p, struct dw8250_data *data)
+ {
+ 	unsigned int quirks = data->pdata->quirks;
+@@ -606,6 +629,8 @@ static void dw8250_quirks(struct uart_port *p, struct dw8250_data *data)
+ 		p->serial_in = dw8250_serial_in32;
+ 		data->uart_16550_compatible = true;
+ 	}
++	if (data->pdata->ier_mask)
++		p->startup = dw8250_ier_mask_startup;
+ }
+ 
+ static void dw8250_reset_control_assert(void *data)
+@@ -879,6 +904,12 @@ static const struct dw8250_platform_data dw8250_intc10ee = {
+ 	.quirks = DW_UART_QUIRK_IER_KICK,
+ };
+ 
++static const struct dw8250_platform_data dw8250_ambarella_cv75_data = {
++	.usr_reg = DW_UART_USR,
++	.ier_mask = AMBARELLA_UART_IER_ETOI,
++	.quirks = DW_UART_QUIRK_SKIP_SET_RATE,
++};
++
+ static const struct dw8250_platform_data dw8250_ultrarisc_dp1000_data = {
+ 	.usr_reg = DW_UART_USR,
+ 	.cpr_value = FIELD_PREP_CONST(DW_UART_CPR_ABP_DATA_WIDTH, 2) |
+@@ -890,6 +921,7 @@ static const struct dw8250_platform_data dw8250_ultrarisc_dp1000_data = {
+ 
+ static const struct of_device_id dw8250_of_match[] = {
+ 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
++	{ .compatible = "ambarella,cv75-uart", .data = &dw8250_ambarella_cv75_data },
+ 	{ .compatible = "cavium,octeon-3860-uart", .data = &dw8250_octeon_3860_data },
+ 	{ .compatible = "marvell,armada-38x-uart", .data = &dw8250_armada_38x_data },
+ 	{ .compatible = "renesas,rzn1-uart", .data = &dw8250_renesas_rzn1_data },
 
 -- 
-Best Regards,
-Yanjun.Zhu
+2.34.1
+
 
