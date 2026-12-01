@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156455;
-	b=lHXngvXiBGEQD9yt+hGowQYmygRtE4ZHs8uvfdoWnJ6/ju8izrsUKGodrCof/Bohk9R3
-	 vft5IFyst8nZbxxmbYSymxeHVyOlilF0nbfGNON0QssRSnxTCaZ1NrfPWQl0SNPBQD7e6
-	 P4hNhV8kROgyfOSnVV0mST6P8a6W4TK8ckAXzdcnKb7Hw/UKrKSYiOXrn8Vc6u7/UW4Ca
-	 RVcPi+h0gJf8J3RWLeCInuyEd8n1hd1Qqxm8LpgOUr4UXCLLYu2e6zFDnOnFzdP5Rb++K
-	 p3rBskixSJg9sk/aEfY0ak1L/ZEqFndcaYCeV5x4XDgbIZ0hYQeh8qDZ/sQPuVcWU+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156455;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=;
-	b=f0awzGpNUq/A89/iEaBM3TCjoUri/AJaAo1WCTuyW/Rx+zOK7xTvllmmNm4zbBhAJszc
-	 YhJOYEr5UjCArpDAvu3yKygYcIBvqStZuxLztK+jOSjE9dnsqyNHr/+TJ3qWOQQU4Qxks
-	 fTieluEE05X7Omtwqe9eRZR5Zj5L1VJwTavtO5CX7aeDT3x9rDfGoAAJA8CcS76Sj1wU1
-	 GQPJJSb6PlWt/8/VmmSaz9G6FtFnG4Vn+W+Y+5NzwMPbfkaFH9xsrOZgjT/DOehbglhYM
-	 nVcw/k+nYGYKlCa1isTeSBJrBot+7dHO3Yx+JPzZ8mhdkBCXqMZ6uj87YjBJj5AYCbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JtzdSk01;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.136
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796156499;
+	b=jpOhRNqlbiMSbMdos+IgGH19Gn9J2i82eksjlB4yoMoDqKQSgUx7RdtICm2JkHo62wjY
+	 YRDOHdp0qJMdxnl5vRAAGS7nJpY1yXhgWb1LwQtyCMyy7PATi73uo0x2mZSrsCsDjcvDO
+	 /tG/LKuSHC6ThZASjtvmEQYOhv2yiLy7WVCE9sXf0FypBC40HKED2dG4BcH+/EEh+7Ukw
+	 dRRyn0Kv2JznuOKQB9LycDbyzvUviumnFOMVfCfU+a8BC0AJj4BTffvy+S8smVfpVbYOa
+	 t1s60ca/chpWIaJut8wMoqlCKXx0u8r4L6sbPKzJVxmxwQzb6/eHM0Zr1tMcdRc78YQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156499;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0pW1OikpK4nz7Dvg4r3KeRjYRB06EBCwX6yiy15ftnA=;
+	b=svcT//eEhXRQD+KAJPGjuPaSc0+WapFxZ1oXSY//GmSD/3vmsfqkHz4QOnjMLQT169N4
+	 OGLwmWs0841MdcUgvsxZgXtqFOx5jDx0zPSLfeehx2k+coqaKpDI5oFvpENwWc6AIfaTM
+	 Ul+LbYBRbCrwNjXjYQ5V6/pVZta5uosa2XiFHne8xWE16zVHzDhiL9F0g5mQjOyfxYQrU
+	 bVLHb2zloKxujQ/Pt/kxE5mCHJ9CkoXIDEPuJVdibsbKpO28MvUA2NXoDBunXQVwAvIl5
+	 2olyvNfrUW2wC1phF2qJ5bdR+WfVvmZoyxz2T9RPlkepe4q2s0QVgnJdx6AwawfEVVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=qrRlGd6l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.136
+Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021136.outbound.protection.outlook.com [52.101.95.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11F7606A322;
-	Tue,  1 Dec 2026 20:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11F7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0777C606A31A;
+	Tue,  1 Dec 2026 20:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0777C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JtzdSk01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796156455; x=1827692455;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=;
-  b=JtzdSk01xlUxcXxQG8P7GuvKBqWbhQcTt7QHlkm4mj0MHu0Mc+XplpRW
-   qxd8uB3NApqOvN3eAqmnfwPOVYyhIk4/euBH16el6oocj0oX5NTTW+KJV
-   pIgIu3LXX3gfdfGJbVUgl/A+4iuCO47Sb9IfzgoOP4bN9OjdgGnTc2llL
-   qqXoArkmwuOiOVbYghoMrGT+/wIVE9g3AZk3iRpymNYENOCFmehsOWIlX
-   vaGIfZ62Xno9zST8+M7RiOMJJny7qfIAQ4yyW4nY602PkekXPtlA0v7Zj
-   7kBxek5ckWrYBt7jmmmBAEP1SCy/oM4j3rREvKRea6F01f7ZRFDFw2sap
-   Q==;
-X-CSE-ConnectionGUID: 4LY26dN0QfuvyoZ1jjpezQ==
-X-CSE-MsgGUID: ZcCEa1DTRjGmzl8oe/3xNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4898597"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4898597"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:20:48 -0800
-X-CSE-ConnectionGUID: YzyTF1dgSf25NpyGkWZpsw==
-X-CSE-MsgGUID: lAg2M2KqQECGedEhdu9gNQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="15070530"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 01 Dec 2026 12:20:42 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYUL8-00000001don-1MYf;
-	Tue, 01 Dec 2026 20:20:38 +0000
-Date: Wed, 2 Dec 2026 04:20:03 +0800
-From: kernel test robot <lkp@intel.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	Joris Vaisvila <joey@tinyisr.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration
- logic for AN7581
-Message-ID: <20261202041619.Ya62giqM-lkp@intel.com>
-References: <20261201134415.137116-6-ansuelsmth@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=qrRlGd6l
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qCczX5tjG9i/vuulVzP6jM4QQXEsv4VohIwRMC/ioqBa7ppshUay0nUEUGe8YXa4dgD+pvGpoCWW9W9gXid43f+a5h2yYMsXvJRjBL+52eKZgchxE4PRrMvLd4et8jnmAvmL69HZEo09ivmkWroc1GFfeRUKqyXXNTqRHmJhCm7NPvfWR0g/QsgKCELFyqp4dWOtibVxP2Du12xv9Wo8qy4rBdGwoQ4Mg/8ZU/Lrv1kqyah4UsohMZ9kOF/Gp0CYUfZBjsCI1cZudfY4qdRFYbBwjwMhSDVQttRffBCJlbF9CASJGnPz4izKV5uGy7hJcepUwrnfLcsmddsXtv5MqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0pW1OikpK4nz7Dvg4r3KeRjYRB06EBCwX6yiy15ftnA=;
+ b=l9Ej4eOR1L9Lzxr/PGRkm03o6MzOyRvoXaqsy+NtAO+g2fwpxJ1m9k8TkroSi8xtkkRwPi7G/n/0+G/JqxFpwGsuilxBA6V4sCe0fRXjuoN2rtssl1cNxwZLy3sm1NMQtoAfSsPmB/Tn9Ser8WQ2js3dCIBjipCpTH7jZ9SxttTi4iG/Gtx39QpeLmjsO5AU75U1xfq7CFP8XM5MxtUPpOGuAUdKM11imMF8RcoebVUctL1JQUpYA2HrhSm+CJMHce9fZ9VZO1oQBxjmWk23/SpDC9ulsrqjJ5W/NHwVdT8I1Cu6JP33vlfbdqnBb8plvxsgXS6URcND/s6xLCc8rA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0pW1OikpK4nz7Dvg4r3KeRjYRB06EBCwX6yiy15ftnA=;
+ b=qrRlGd6lpGN1wTUN5MZIoz6Grqybvxu1Qba7Zs4F/Z3fZ1vaap64fmfUbgHAhmMJbl9/UX5HrIwNu+qxAHpQDEewgNAS/rCHUN6ZW98noVK04Kqpq7TgXjC1f7xiqgN7ofi+8K89OQwwV5IOTmdQZsIKw5CohiirS+lrnUT2dUM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO0P265MB684263.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:a00::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 20:21:35 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 20:21:35 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 20:21:34 +0000
+Message-Id: <DN9OC65WVO66.2BAM8DHB9OLS3@garyguo.net>
+Cc: <naush@raspberrypi.com>, <svarbanov@suse.de>, <gary@garyguo.net>,
+ <linux@roeck-us.net>, <linux-hwmon@vger.kernel.org>,
+ <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v14 0/3] Add RP1 PWM controller support
+From: "Gary Guo" <gary@garyguo.net>
+To: "Andrea della Porta" <andrea.porta@suse.com>,
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ <linux-pwm@vger.kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+ <conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
+ <florian.fainelli@broadcom.com>, <rjui@broadcom.com>,
+ <sbranden@broadcom.com>, <bcm-kernel-feedback-list@broadcom.com>,
+ <linux-rpi-kernel@lists.infradead.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261125162453.23573-1-andrea.porta@suse.com>
+In-Reply-To: <20261125162453.23573-1-andrea.porta@suse.com>
+X-ClientProxiedBy: LO4P265CA0082.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2bd::15) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,250 +104,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201134415.137116-6-ansuelsmth@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB684263:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3d78fbb3-e6c0-4c84-85cc-08df4fe8b253
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|5023799004|261009223027099003|22082099003|18002099003|3023799007|921020|56012099006|10067099003|261102130727099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261022105027099003|261026121527099003|261022075727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	TBf9CXDuok+T5N0MpbcZHR0+r4ABuX8fp2G0QanLVXjywqUZEAgtkSFTUB5Hba3LlNhXlWxA4KPNm/L2uBjk+NAkqqo096pAVl5XRKgE0HBumATZOWyX6vgLRCLnY6mpziDoV3l45S8yR4QR428keYIzetpeXFW4QW/Sk+w4XMQvlqcUTrxgg8fC2M14b9Q088Xs5qEt1CWVkBH/kvxcvqXNemoAuaMULpVaV3CdEvqJnn8Wmr338KEoPQ6V1J46PGQA7061pTBLPI6HrOiBvaX5xUBcTizVTKQxX447GnMZqL/ohtAnCyBXRHnKk5tuLYzes+Dl8YNgw7iOh9vXZX9aeSUsANRwBwS50OX94TOfoj/eQM8xDUuHcoVIKlANEif1EKMYQgf0UCIxlfJ23pw5EUAYZGNpsEgH11S8bris8BDTuJb8ul9/Q83tIn65LiuHk6WmAkwPbykGA2uYaiVHmxdW5+BUVmnpTh5avw9cSPr69sQVXJXBSAdVWe7Q9bWPNNw5UI/7dQZsRLXhy3T9wP8GKx/8TWiqUKNzjisyQoiQisEQym8Zceppwcy/JltMS84JgMmtuOKrF86H4n1z/JsRrL1bjOzN1kC3V8rMLaQJqUWILV4UA+DFkwos13aIHatF1gO0nvysh54F49nIbil7sahUP3YHn5PB5DQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(5023799004)(261009223027099003)(22082099003)(18002099003)(3023799007)(921020)(56012099006)(10067099003)(261102130727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022075727099003)(261026140227099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NmlDaTR6eFo3d1pGZ0ZoWUNnZ2ZmRkVad2tocERlbW84L1RpVWwyNTQyeHdE?=
+ =?utf-8?B?RUVtM1crNHlaWFk5T0d5UVlrM2dxTEVLS21CZ0xiU3dEUDN2VEw1aHFsZE9W?=
+ =?utf-8?B?SlJwTk92UnZ5TjVreXJpZWQ0d04vRlJLdTNVUUtpTERrMTQ4RG9HR2dvVFpR?=
+ =?utf-8?B?dDBxRU8ybnQxUThrQ1dFZjNCZkFlTEJIdjg0djV6TGZ2Vk1FYjBjcVdETDdy?=
+ =?utf-8?B?cDFVckJUQm1tQkFmY21PS3JYZzBVMENVK210U1kySVg2eEhFa3c3RzhNUzBj?=
+ =?utf-8?B?OU40RFVrTjN2ZytxYnE1SklJaFRvK0NKVU5mTFNFaVd4WTNZbFE5b2xvSHFv?=
+ =?utf-8?B?dzV2UFgzd3U5M3FTTWFka3NXZ2kvajBmZE5WSDR3cmhpOVdiK0JCYzJGM1Ry?=
+ =?utf-8?B?S1RVVlNEby9aRXJ3TzNqcjI0YkpMOEVhYmRWODEwUzJtRjRna3c2U1FuOExJ?=
+ =?utf-8?B?cnpPVy9STjRmaElLSGVyNWcvRHBnKzZhNEhwM1BYSlY3RjV0Tzc2NDRGYjdu?=
+ =?utf-8?B?YnpoZ1EwamVFUFh2Vm1wMG5QRnJSTkhvMFFwN0F6K2N3dHE3K3J1MzlBTm1J?=
+ =?utf-8?B?T2hrOVVxSTAzWU42ZVlTejBIT1k1OVNLdjA1ZzJJZkh0VEx2SGZpUmpDYk9J?=
+ =?utf-8?B?Q3ljd1g3RjZoQ21zbjVwdVNndUFPaE1JZzVoOW8zR2F5U29MamxKazdFNkNZ?=
+ =?utf-8?B?dGpaQkZEYkNZVmN5L1V1d1ZZM1VJMkt1aTdGbDRKVkwxKytmRXRRSWhhWUpP?=
+ =?utf-8?B?alZpWGVvdG9zSWVId3B2UGhTY3BUamRHejB1Q2VzOHFaWmJ0aUk3aWJGUExR?=
+ =?utf-8?B?aFdBRHViSjNCK3piUGtMSVZmSWlGSWo1MDdKUnNJTFY0UU9mV08wQzVtRTlR?=
+ =?utf-8?B?SkxHaUJYdkVya080TVhaYjFzenJ1TWN6bFYzV1VheENUOUFWSDFua0oxblFK?=
+ =?utf-8?B?QTlob0VKVXE1Z1hhS081MFNCOStCZ2xGcFVqV1dKMmMva3EwdXEyOVJJVngx?=
+ =?utf-8?B?eEk3MDl6WFNleGsvM3FrMG9RRjdUQ1hPd1NuWlYxLzdobTBSTG95OGw1M1lF?=
+ =?utf-8?B?aDB5R01xV2hhTUtpTXpwbTg5MnV0VlhFOHc5ak94SUQxR3EyMEVidFJCZzRP?=
+ =?utf-8?B?RTFyRzNNazhRVTM4N0hCSEp6a0FPUHlCODBHTXlGWWxINVVxUmc1aG5YZ3U2?=
+ =?utf-8?B?VjMxMGJpZWpSM3MwRThoQS9QVzRvczhQbVpTL08zd0NEUGJlNW8wbFNsaDV4?=
+ =?utf-8?B?R0FQUVRudHpzWnpvS0phVFhoSS9kNXdock1UQkhhVW9GUEhiaWsyNnM3bFlS?=
+ =?utf-8?B?TllGNDh3REFFRHhCWlRGdXc5VVpWUEo1QnFWMkFyMDhRTU15cko3WEhsa3l5?=
+ =?utf-8?B?TGdPdFZjSGNhNFBOTWI2NkRxQlNGMzdicFpGNm0zTkh0bjBxdVVZSUxKUWIv?=
+ =?utf-8?B?ckV4RUxzWDVQckF4dERLVFNITmtxeWdDd2VueEc1bkg1VzNkMkVIWWxZOUQ2?=
+ =?utf-8?B?SjBYSlpsRTBTSUUyVXB0eG9ITW05eWJWMmtXdnZzYk5vWDlndHByTkc1aUlj?=
+ =?utf-8?B?bDhEbzhQM05reGVKeGtZWFdIRnJvZUtoMjdPNFlhQk1BNWM1MFlwTjlkcGcz?=
+ =?utf-8?B?ZVNDZ3NzMDEvOExKNG5oMEJ1TDdjcVEyYUV3UWEvRTBvcHVCc0FWaU9QU2hJ?=
+ =?utf-8?B?czFBLy96cndJZFcrTDF3T2pKSXZwbmJ6VTY5aGtCUFEweU01VVJNNEt5c3VH?=
+ =?utf-8?B?NldRQ2lJZnRCY0lKYkE4bzlac3hKc0Zkek5SZFpXSWFRU1lkQlJkWnUrVWlU?=
+ =?utf-8?B?YjdnM0w4TVExbVFrRHV4a053V3NtbEVrV2k0Z2xxVDNNWjBQWXoxTHZMZGZ4?=
+ =?utf-8?B?Ti9WY2d4UWpSNHREWWtiQXVMY3VOY3A5U1VpTm1kSTlIN0NqTzZUdUd3Yzkz?=
+ =?utf-8?B?WHRUeWhmZnNnM3RYK3p2U1BQWHdrVVpUVTJBOGRkdWc4WEVOMTl4YWZuUDRK?=
+ =?utf-8?B?WWkveElwYk8rOE1hQmJHMk9xYmpVaTRTSTNLWExINEgyc1RqaGsrSFMwN1Bm?=
+ =?utf-8?B?NTd0WjR1Q2F4SXVLcElIZUo1VzR6RkxHd3RtaUxCMmg3WEtBN092MEViVWQy?=
+ =?utf-8?B?bVlTcG1HdkJ2eFBjM0prQVVIbVN1ak5NTnd0YW5LN2FvSUJoVzVmbmxSeHZy?=
+ =?utf-8?B?bGF4RW5DMnZsWWJIeE51bUhzcTg2WjZ4ak9La3hmK3NhSjNJZjVhVElNQ2lY?=
+ =?utf-8?B?VHVRYTlSZVhIQjJuTDhvbXpMU2NKZlVXOUthcWRyd1JiQWNKa3JGcWVZdmJN?=
+ =?utf-8?Q?0lB6/7dbLjcipg+XqU?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3d78fbb3-e6c0-4c84-85cc-08df4fe8b253
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:21:35.4035
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zPIIjwnYVm47ak3xFOBW92gLaBgb/Vgx4uKZxEr1EqlkpvBsttpBqGZzmCFkOx+kRA8tPMoaUiy/hTXhIh37tQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB684263
 
-Hi Christian,
+On Wed Nov 25, 2026 at 4:24 PM GMT, Andrea della Porta wrote:
+> Hi,
+>
+> This patchset adds support for the PWM controller found in the
+> Raspberry Pi RP1 southbridge, used on the Raspberry Pi 5 to drive the
+> cooling fan.
+>
+> Since v13, the driver also registers a "fan" auxiliary device
+> (pwm_rp1.fan.<id>). On the Raspberry Pi 5 the RP1 firmware measures the
+> fan tachometer pulses and writes the RPM value in the phase register of
+> PWM channel 2; the companion hwmon driver, sent as a separate series to
+> the hwmon list, binds to that auxiliary device and reads the value
+> through rp1_pwm_read_tachometer(), exported in the 'RP1_PWM' symbol
+> namespace. This is the approach agreed in [1], and it removes the need
+> for any dedicated DT node or binding for the fan.
+>
+> The DTS node for the controller is already in v7.4-rc1 [2]. The DT bindin=
+g
+> has been applied by Rob [3] for consistency to v7.4 and is part of v7.4-r=
+c2: as
+> a consequence, patch 1 is included only to make this series apply 'logica=
+lly'
+> on top of v7.4-rc1 and can be dropped when rebasing.
+>
+> Changes in v14:
+> - rp1_pwm_round_waveform_fromhw(): fixed a u32 overflow in the duty_offse=
+t
+>   computation when the period register holds U32_MAX, and return a zeroed
+>   duty_length/duty_offset when the inverted output is constantly low,
+>   instead of a duty_offset equal to the period, which is rejected by
+>   pwm_wf_valid() (reported by Sashiko AI review [4]).
+>
+> Changes in v13:
+> - dropped the DTS patch, already merged.
+> - add patch 3, registering the auxiliary device for the fan tachometer
+>   and exporting the accessor used by the hwmon auxiliary driver. The
+>   exported function was originally part of the fan patchset. Since it
+>   is really part of the pwm driver to be taken by Uwe, I moved it in
+>   this patchset.
+> - Kconfig: pwm module now depends on AUXILIARY_BUS.
+> - added a macro to define the phase channel number from which to read
+>   the fan speed.
+> - removed the 'Tested-by' tag from Gary (see V12) since the patchset
+>   has been significally changed and need to be tested again.
+> - the controller private data is passed to the auxiliary device as
+>   platform data, so the exported accessor no longer depends on how the
+>   parent platform device stores its driver data.
+> - dropped the unused 'pwm' argument from rp1_pwm_apply_config().
+> - added a MAINTAINERS entry for the driver, its DT binding and header.
+>
+> [1] - https://lore.kernel.org/all/ae9a4df9-b1f2-4f00-ab86-d9cf8d9bc387@ro=
+eck-us.net/
+> [2] - https://lore.kernel.org/all/7c437a10-985b-402c-b3ac-cfa97c53d014@br=
+oadcom.com/
+> [3] - https://lore.kernel.org/all/20261102192302.GA882027-robh@kernel.org=
+/
+> [4] - https://lore.kernel.org/all/sashiko-outbox-231741@kernel.org/
+>
+> Thanks,
+> Andrea
+>
+> This version has been prepared with the help of an AI coding assistant
+> (Claude Opus 5.5).
+>
+> Andrea della Porta (1):
+>   pwm: rp1: Register auxiliary device for the fan tachometer
+>
+> Naushir Patuck (2):
+>   dt-bindings: pwm: Add Raspberry Pi RP1 PWM controller
+>   pwm: rp1: Add RP1 PWM controller driver
 
-kernel test robot noticed the following build errors:
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Tested-by: Gary Guo <gary@garyguo.net>
 
-[auto build test ERROR on net-next/main]
+Best,
+Gary
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Christian-Marangi/net-phy-mediatek-move-MTK-GE-SoC-registers-define-to-dedicated-header/20261201-144202
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261201134415.137116-6-ansuelsmth%40gmail.com
-patch subject: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration logic for AN7581
-config: arm64-randconfig-1000-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202041619.Ya62giqM-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/net/phy/mediatek/airoha-ge-soc.c:1533:2: error: call to undeclared function '__mtk_tr_write'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    1533 |         __mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
-         |         ^
-   1 error generated.
+>
+>  .../bindings/pwm/raspberrypi,rp1-pwm.yaml     |  66 +++
+>  MAINTAINERS                                   |   8 +
+>  drivers/pwm/Kconfig                           |  12 +
+>  drivers/pwm/Makefile                          |   1 +
+>  drivers/pwm/pwm-rp1.c                         | 477 ++++++++++++++++++
+>  include/soc/bcm2835/raspberrypi-pwm-rp1.h     |  12 +
+>  6 files changed, 576 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/pwm/raspberrypi,rp1=
+-pwm.yaml
+>  create mode 100644 drivers/pwm/pwm-rp1.c
+>  create mode 100644 include/soc/bcm2835/raspberrypi-pwm-rp1.h
+>
+>
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 
 
-vim +/__mtk_tr_write +1533 drivers/net/phy/mediatek/airoha-ge-soc.c
-
-  1424	
-  1425	static int an7581_phy_config_init(struct phy_device *phydev)
-  1426	{
-  1427		struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-  1428		u8 phy_offset;
-  1429		int oldpage;
-  1430		int ret;
-  1431	
-  1432		phy_offset = phy_package_offset(phydev);
-  1433	
-  1434		if (phy_package_init_once(phydev)) {
-  1435			ret = an7581_phy_package_config_init_once(phydev);
-  1436			if (ret)
-  1437				return ret;
-  1438		}
-  1439	
-  1440		ret = airoha_phy_calib(phydev);
-  1441		if (ret)
-  1442			return ret;
-  1443	
-  1444		ret = airoha_phy_auto_select_transformer(phydev);
-  1445		if (ret)
-  1446			return ret;
-  1447	
-  1448		ret = airoha_phy_tx_amp_compensation(phydev);
-  1449		if (ret)
-  1450			return ret;
-  1451	
-  1452		/* RX setting for 5R_TXMR before AN setting */
-  1453		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
-  1454		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x5555);
-  1455		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0001);
-  1456		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0000);
-  1457	
-  1458		/* Long Loop Reach setting */
-  1459		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x11, 0xff00);
-  1460		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x202, 0x2310);
-  1461		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x203, 0x0025);
-  1462		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x204, 0x2310);
-  1463		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x205, 0x0025);
-  1464		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x206, 0x2310);
-  1465		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x207, 0x0025);
-  1466		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x208, 0x2310);
-  1467		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x209, 0x0025);
-  1468		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20a, 0x2310);
-  1469		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20b, 0x0025);
-  1470		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20e, 0x2310);
-  1471		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20f, 0x0025);
-  1472		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x210, 0x2310);
-  1473		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x211, 0x0025);
-  1474		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x212, 0x2310);
-  1475		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x213, 0x0025);
-  1476		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x214, 0x2310);
-  1477		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x215, 0x0025);
-  1478		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x216, 0x2310);
-  1479		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x217, 0x0025);
-  1480		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21a, 0x2310);
-  1481		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21b, 0x0025);
-  1482		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21c, 0x2310);
-  1483		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21d, 0x0025);
-  1484		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21e, 0x2310);
-  1485		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21f, 0x0025);
-  1486		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x220, 0x2310);
-  1487		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x221, 0x0025);
-  1488		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x222, 0x2310);
-  1489		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x223, 0x0025);
-  1490		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x226, 0x2310);
-  1491		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x227, 0x0025);
-  1492		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x228, 0x2310);
-  1493		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x229, 0x0025);
-  1494		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22a, 0x2310);
-  1495		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22b, 0x0025);
-  1496		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22c, 0x2310);
-  1497		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22d, 0x0025);
-  1498		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22e, 0x2310);
-  1499		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22f, 0x0025);
-  1500	
-  1501		/* RX Setting */
-  1502		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
-  1503		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
-  1504		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-  1505	
-  1506		/* EEE setting */
-  1507		phy_write_mmd(phydev, MDIO_MMD_AN, 0x3c, 0x0000);
-  1508	
-  1509		/* RX */
-  1510		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x41, 0x3333);
-  1511		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x44, 0x00c0);
-  1512	
-  1513		/* 10M settings */
-  1514		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
-  1515		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
-  1516		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
-  1517		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
-  1518	
-  1519		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_1);
-  1520		__phy_write(phydev, 0x14, 0x3a18);
-  1521		phy_restore_page(phydev, oldpage, 0);
-  1522	
-  1523		phy_write(phydev, 0x9, 0x1e00);
-  1524	
-  1525		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x2114);
-  1526		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
-  1527		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x0000);
-  1528		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x2c63);
-  1529		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
-  1530	
-  1531		/* EEE set because power down can't set tokenring */
-  1532		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5);
-> 1533		__mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
-  1534		__mtk_tr_write(phydev, 0x0, 0x7, 0x17, 0x07ff3f);
-  1535		__mtk_tr_write(phydev, 0x1, 0xf, 0x0, 0x00001e);
-  1536		__mtk_tr_write(phydev, 0x1, 0xf, 0x1, 0x6fb90a);
-  1537		__mtk_tr_write(phydev, 0x1, 0xf, 0x18, 0x0e2f00);
-  1538		__mtk_tr_write(phydev, 0x1, 0xd, 0x26, 0x444444);
-  1539		__mtk_tr_write(phydev, 0x2, 0xd, 0x3, 0x000004);
-  1540		__mtk_tr_write(phydev, 0x2, 0xd, 0x6, 0x2ebaef);
-  1541		__mtk_tr_write(phydev, 0x2, 0xd, 0x8, 0x00000b);
-  1542		__mtk_tr_write(phydev, 0x2, 0xd, 0xc, 0x00504d);
-  1543		__mtk_tr_write(phydev, 0x2, 0xd, 0xd, 0x02314f);
-  1544		__mtk_tr_write(phydev, 0x2, 0xd, 0xf, 0x003028);
-  1545		__mtk_tr_write(phydev, 0x2, 0xd, 0x10, 0x00000a);
-  1546		__mtk_tr_write(phydev, 0x2, 0xd, 0x11, 0x040001);
-  1547		__mtk_tr_write(phydev, 0x2, 0xd, 0x14, 0x00024a);
-  1548		__mtk_tr_write(phydev, 0x2, 0xd, 0x1c, 0x003210);
-  1549		phy_restore_page(phydev, oldpage, 0);
-  1550	
-  1551		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x120, 0x8014);
-  1552		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x122, 0xffff);
-  1553		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x144, 0x0200);
-  1554		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x14a, 0xee20);
-  1555		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x19b, 0x0111);
-  1556		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x234, 0x1181);
-  1557		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x238, 0x0120);
-  1558		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x239, 0x0117);
-  1559		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x2d1, 0x0733);
-  1560		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x323, 0x0011);
-  1561		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x324, 0x013f);
-  1562		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x326, 0x0037);
-  1563		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07f4);
-  1564	
-  1565		if (shared->transformer_type[phy_offset] == TXMR) {
-  1566			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0187);
-  1567			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cc);
-  1568			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-  1569			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0109);
-  1570			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020b);
-  1571			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0202);
-  1572			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-  1573			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c5);
-  1574			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c2);
-  1575			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0309);
-  1576			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000e);
-  1577			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0002);
-  1578	
-  1579			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0880);
-  1580			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0880);
-  1581			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0880);
-  1582			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0880);
-  1583		} else {
-  1584			if (shared->soc_pdidr == 2) {
-  1585				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x1114);
-  1586				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
-  1587				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x2000);
-  1588				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x4c88);
-  1589				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
-  1590	
-  1591				/* 100M sharp */
-  1592				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
-  1593				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01c8);
-  1594				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
-  1595				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
-  1596				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0208);
-  1597				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
-  1598				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
-  1599				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c8);
-  1600				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
-  1601				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
-  1602				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0008);
-  1603				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
-  1604	
-  1605				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0885);
-  1606				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0885);
-  1607				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0885);
-  1608				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0885);
-  1609			} else {
-  1610				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
-  1611				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cf);
-  1612				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
-  1613				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
-  1614				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020f);
-  1615				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
-  1616				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
-  1617				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03cf);
-  1618				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
-  1619				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
-  1620				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000f);
-  1621				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
-  1622	
-  1623				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0003);
-  1624				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0003);
-  1625				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0003);
-  1626				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0003);
-  1627			}
-  1628		}
-  1629	
-  1630		return 0;
-  1631	}
-  1632	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
