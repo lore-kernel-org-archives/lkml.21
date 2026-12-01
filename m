@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144609;
-	b=jBwPbbaWlXk7EEGkbp2VpQP1HO1afbswcXK+2oNR11lBgCEPI1jIflbSpZYg/7dH55F5
-	 4mkMZ1qqlxs92CQAw7w9Gx2B6qj4V1+Y4VCmRPvwQuGbig4leFavCY+Wsbu70zcJQFkg5
-	 9iUsJaOfrbuHEiiNdqE5qUCheggZadJIaZhwYnMuCdytWPfQ1Jilcns/ZtlHymCckN9lj
-	 Xv6BlMmduE6gHjrGlIQCWOhdSU3dlHdnUCHleu8DgzhSr6QgwnkH+GkvfCb4oxCfJQpKS
-	 3ZgcCD5D5uBPfNQKfm7ZsL1xMHjsLP1K84dsUCWxeDM304mvBERhD3QeUwxmzPlICrw==
+	t=1796144631;
+	b=OpgXBvBHrrf75AiPwpMFij2mUQ4BWhnQPiIrRjKaUvJInn6ywvZ9r2u5tB4+E4PHoj7Z
+	 ToV6WMueHL28fIH+anxO3hO/t2AZc8k8xgpoxL+BCoWUauDYROkHSVovw1CgfdlQVNs2H
+	 aWn7d+lNGIGo/bBOG6weK+CxxAR5z4Wxx5NQ2FluL4b8nJoz0KQMqhlGBvCAb9DtqukM4
+	 PU5IPLVcl17SIYdgOf5hTh7zN8gzF2z2YZmhkUJRhRNlRXhP7pPGKeB0D2MWZ20iQxf/2
+	 7vK6IGWlj6rZsJmfrbSd9SFNUBPHvwG2d/kkWYPeeNhmUDR723IllyuZksuBVby5RvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144609;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2wT3UFAbN5GdwO+y2oEuV29mIf5yYpoy8mpFh5Ottm4=;
-	b=KIYkSyoF1peVZ+vWyXk5WMuMIRmKMA9ewAXief/O+Tc3C5TSnwUf2gxQO/ygxt4M8l2M
-	 Jchyo9TmUwAYxWPF8wySdXZZEIQTIes7upoPr85y2z1iDf8D2YeTZt96oEbUDlO68Tin2
-	 7Q3b6Kwqc4pwDywQWjgSKlciqZniZw3B8alsdFIk1to59JJaF0eXg4j+Wi0bjKDjlAqlS
-	 WCWWmhDT4N+ccqR9MziXJyM/GtATfJJGomO+ndlI6USgpab6Z3EP+55Uy2vK9o4MCwlCR
-	 20Bbab350Wl9SmPPxFVdqeHHzXzBaB2huuXK2FLZjbPj3KM8wzFO+/67QobZLq3B7NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144631;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=9PMrNpyjCG7VxGKKOSUKVtwb0v1kyZz2ixMmUUTtGaY=;
+	b=ywBd0rt9zjACWP4YIWCYvNai0ru9telIdivqn6mtzQ/HZcDqGhHiPW75yrXLUwmt5axq
+	 hsyVtTaS55kiivR6IY96MXvJ+2dDrexcmZNr8EsOZTLruyCkfAIfyu0XT4c9p/CvvcAp9
+	 SMhurhxL/5eH/fuH/OCqewgP8MN8fz/6MTmjAWvGiub6YNic4jxciL3ZBB/JngIQPaCyx
+	 cP+wcNbvFyG5I9quKsYZDlFz9aH0MaQVvAXlKyQEXY/1iRlU8cOPLy8yxLYiVLblQnGR9
+	 hxURuZR4ukXh/FSL4SCQrmnqZHkqkiqHtbpEWB7WddhoSQV0U7rmmoVhmTre7olCO5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cThiVvTL;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F5BB606A329;
-	Tue,  1 Dec 2026 17:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5BB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ZgjorOZk;
+	arc=none smtp.remote-ip=95.215.58.70
+Received: from mta1.migadu.com (out-70.mta1.migadu.com [95.215.58.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B214A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B214A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cThiVvTL
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EFFE81516;
-	Tue,  1 Dec 2026 09:03:25 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 18BA83F7D8;
-	Tue,  1 Dec 2026 09:03:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144608; bh=YWlA2ly9I7sUpdKyIHr0BRIXNgSRGyCYP+PTIwUGZCk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cThiVvTLsCRGZ0v7RFzFOUkOR27JS6ZxwgXh5ZTKVTPlq9QqjinSAvfmaeuJauqr3
-	 v3QbAqxscDZhtBAbbVIUIKbWyK/oyVw4O1ma8suDkMZb6P6e5SwsI2Ou0cIcYxTgL6
-	 /mhL6LfsQunbrYvGIRQsPSEIoeXmzUSEbjdMX5Yg=
-Message-ID: <0052bbfe-4b40-4f61-a359-bc05228c1b7f@arm.com>
-Date: Tue, 1 Dec 2026 18:03:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ZgjorOZk
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5uAR8VH4BCNhKVAy0tD2JgMRT9LXFdBp5dQaLrlXXiQ=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796144628; v=1; x=1796749428;
+ b=ZgjorOZk816wJ6Yv1mj6XLvUuq+mA3BIW8ffLcpHuKwLm6IDWxA0FhcswQ9isZVQ7KNnMV02
+ Wrtr2h3nsYZzWXvAyVllUYxxKHSRtm4joJJZ3lY0ldez9pPGmK9ZRLaYhft5I+oJT7G7B+r0orN
+ CQiEbGJAlwpZbAJOh1pe0X7RnJ+qc3M4+p52fnMTaoOz7noceith90AWhwrjA/fiMrt+RYKRM1o
+ 6ai2rYOX9Pk+BRtjE2OzoRsU1mb+T2jEOcK0nM78ORB1+M7elcltBRY4qXxiMSLfeWFna2UiiTm
+ akcc/gMAtVbzVkadE4rTKXt9cInyWC5Yt/2wOpO4lDmcQ==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b8381b0e68d78d4e;
+	Tue, 01 Dec 2026 17:03:48 +0000
+X-Mizu-Trace-ID: b8381b0e68d78d4e
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 01:03:44 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 03/25] docs/zh_TW: process: sync 4.Coding.rst with the
+ English original
+Message-ID: <aw798Eia3sUkdSqK@wyuan.org>
+References: <20261123110217.170025-1-chenyou910331@gmail.com>
+ <20261123110217.170025-4-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,58 +69,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Lee Jones <lee@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
-References: <20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com>
- <20261119191607.GC70182@joneslee-macbookpro.roam.internal>
- <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
- <26ad8d62-502d-489b-ab97-8924035d4aff@arm.com>
- <20261201111801.GM90630@joneslee-mac.roam.internal>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261201111801.GM90630@joneslee-mac.roam.internal>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123110217.170025-4-chenyou910331@gmail.com>
 
-Hi Lee,
-
-On 12/1/26 12:18, Lee Jones wrote:
-> On Mon, 30 Nov 2026, Andre Przywara wrote:
+On Mon, Nov 23, 2026 at 07:01:54PM +0800, Chen-Yu Yeh wrote:
+> The translation carried no "update to commit" marker and was still the
+> converted zh_CN text.  A section-by-section comparison against the
+> current English text shows it never picked up several changes and
+> mistranslated a number of sentences.  Bring it in line with the full
+> current original:
 > 
->> Hi Broonie, Lee,
->>
->> On 11/19/26 20:27, Mark Brown wrote:
->>> On Thu, Nov 19, 2026 at 07:16:07PM +0000, Lee Jones wrote:
->>>>> This patch series adds support for the X-Powers AXP318W PMIC, which is
->>>>> used recently on new boards with Allwinner SoCs (the A733).
->>>>
->>>> Okay, this looks good enough.
->>>>
->>>> Mark, do you need a PR?
->>>
->>> Please.
->>
->> Is there anything we can help with to push this series forward?
->> This seems to be the sole remaining blocker for the basic Allwinner
->> A733+first boards DT series, and we need the PMIC bindings ( + driver
->> support) for that to merge.
+> - add the missing paragraph on EditorConfig
+> - add the missing "There are, of course, some catches." sentence in
+>   the internal API section
+> - replace the Coccinelle :ref: that pointed a URL at the coccinelle.rst
+>   label with the plain project URL, as in the original
+> - fix the sparse and LWN URLs, and the coding-style.rst reference that
+>   displayed a zh_CN path
+> - keep Linus's quote verbatim in its literal block and add the
+>   translation after it
+> - retranslate sentences whose meaning had drifted (the always-zero
+>   argument, driver abstraction layers, multiple evaluation of macro
+>   arguments, the inline function temptation, Devicescape being offered
+>   for inclusion, failure recovery paths, fault injection percentages,
+>   distributors, compiler warnings that should not appear, documentation
+>   being the exception, rare deadlocks)
+> - spell Devicescape and Coccinelle correctly, and fix the *why*
+>   emphasis that was not rendered
+> - replace mainland terms with Taiwanese usage (內核, 代碼, 內存, 線程,
+>   函數, 接口, 文檔, 信息, ...) and the 爲/着/啓 conversion artifacts
 > 
-> Did you read my reply from this set from 3 days ago?
+> update to commit 5adb3698bbe8 ("coccinelle: update Coccinelle website URL")
+> 
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-Ah, no, sorry, I missed that in that flood of AI generated patches that 
-hit my inbox lately.
-It's all good then, hope that v9 looks good for you now.
+Looks good.
 
-Apologies for the noise!
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
-Cheers,
-Andre
+One minor issue or nitpick below.
 
+> ---
+>  .../translations/zh_TW/process/4.Coding.rst   | 416 +++++++++---------
+>  1 file changed, 217 insertions(+), 199 deletions(-)
+
+[...]
+
+> -代碼風格
+> -********
+> +程式碼風格
+> +**********
+>  
+> -內核長期以來都有其標準的代碼風格，如
+> -:ref:`Documentation/translations/zh_CN/process/coding-style.rst <tw_codingstyle>`
+> -中所述。在多數時候，該文檔中描述的準則至多被認爲是建議性的。因此，內核中存在
+> -大量不符合代碼風格準則的代碼。這種代碼的存在會給內核開發人員帶來兩方面的危害。
+> +核心長期以來都有其標準的程式碼風格，如
+> +:ref:`Documentation/translations/zh_TW/process/coding-style.rst <tw_codingstyle>` 中所述。在其中
+> +大部分時間裡，該文件中描述的準則至多被認為是建議性的。因此，核心中存在大量不
+> +符合程式碼風格準則的程式碼。這種程式碼的存在會給核心開發人員帶來兩方面的危害。
+
+The line width here is a bit prominent compared to the entire file. Do
+you mind if I fold the lines like this:
+
+核心長期以來都有其標準的程式碼風格，如
+:ref:`Documentation/translations/zh_TW/process/coding-style.rst <tw_codingstyle>`
+中所述。在其中大部分時間裡，該文件中描述的準則至多被認為是建議性的。因此，
+核心中存在大量不符合程式碼風格準則的程式碼。這種程式碼的存在會給核心開發人員
+帶來兩方面的危害。
+
+Tested locally that this will not affect html rendering.
+
+If this is the very few problem in the entire series, then there's no
+need to reissue and reroll it.
+
+Thanks.
