@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112865;
-	b=QyW0Hax78aaOu8CeOFJpc9FZu/gXvoBvzV42c6rS6u67RUqHiCvRsRxFme1RqeqDxd4m
-	 C0eoY2fD4KXlSmFsiMISBQgltYZ1ut4NSg4VgjLHWHBXt7X/7xqNEalY3++zgBiWVO+B4
-	 EzslP9Qv9pey6pKDEI2XqLjeFhc/0DLKyLfnUa9qhxQqJnaiUacbxgQhTabFGRy16vxN/
-	 tm/gex2dJC30Hfhh8KJHL/oeb2Qwnuu+17+wl8U1qWDU6JQrvylHIF9B/6u8xRClZGGkI
-	 2tfqPt/uc3IssWsKVzm8uEiyBEioUqDcyp1GOg1GA8P3g7f19JAUxpO5Q4GVqTrxSjQ==
+	t=1796112887;
+	b=WEIn0MRdut7MeytD6IM4Y1u46wuHBlJIwqi8+95F3UmNgLE6SxVGV/8fMi4+j5E4AoZG
+	 C53I4RZq+hbE6Lj2o75J90bRP+xXir0Db17grMuh7QAWcrIxAIVrciuzrqijWLuQ1Aqdy
+	 o6KE26Ey8LaiDr4y3+g2Feo4SWoKeIMqSW5Vxd0DHJlPHHvk3bNM+tXUHrOZEINH/Hf7c
+	 SMtmaDNZaZXK9XjNDw3Th29Ti32b5Pt7iYTEBaWMu9nX1c9EXI28KhOAK342L/428h3fc
+	 zlnQ2mh+47v+MuCTu7GB+zoEgGL7SXKsYdHa1moTSfDgvzGF78j5S5dmPvT8p1/F0Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112865;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=qffwCnGGOjugJrygI28e+mSG5/BCANt4GY/Yo0Y7+WQ=;
-	b=kvf5/m4U0ZuxwWoW0CADYw9/23t0VTrHtilj7ehbSTxQdjDtW0gA5OwTszxbCNvOsItB
-	 tRpOB5lQ/7WgQrJsfPKtQmkZIWZKVXOrV2CZGxv1Pj3VItq01Gc8A+l6uriEWnsC+MFFw
-	 nqzABjZbA4Xw4TnE+JtYzNqOvMKo/uRmPOAd2Yqgtp0OrrHUuY7/gWsz3yNGcCU4ncrkV
-	 L9k3gGbe72MDRRqUwqz1Dz1xKmgnAsRilfLbrV+MjyI7/zIGB8Q+K2rhc6BDvNLy8/fTc
-	 aGeKvG595dm2W3gA2c9t893leSI+LE94I16OK5SaJ+4Dw0vkVeIdT7ambFg5vCTOVig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112887;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=h8+LYBqP4CtMDaBHHfzYu0Pw5EB3HGOwqR/dq43ZFTc=;
+	b=i7SINX9GrjT6sV1r4t+XZZda7TFuZC5i9erTWUCfWrl8vCrGiSaRhpJMvbB1UcUYcFmN
+	 LjmZLKFyvB808Hi4DMcWSQchMuOhUUz7HfP7BSosSVU4ZkW72LLv4mPp+lkjWo/pQCDU0
+	 a6xAWRCzq4ZvXDDbh1PH3UmothQTnCCBJnIkiYayPPRMArOBnOtcGwi8oS3edBlWGiV8Q
+	 bc7gTr5rVcJRqSoYE7IYMgUO4ESUDAIoV7B8kn7ydmrQU1CgPw1p3dx3T1TPcg98Pkk+D
+	 rgLwKD95TPQ/koYTbwqIFa+CFzfWt9lrgU8fIgWWr2buNX6//2dI/gu9dVy8sHeH05A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AAc1QqwN;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Z4e6RGxF;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D7E606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:14:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5D7E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 900E0606A31A;
+	Tue,  1 Dec 2026 08:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 900E0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AAc1QqwN
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id EFC041A1878;
-	Tue,  1 Dec 2026 08:14:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B852F603CB;
-	Tue,  1 Dec 2026 08:14:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4F31311EA07AF;
-	Tue, 01 Dec 2026 09:14:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796112861; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=qffwCnGGOjugJrygI28e+mSG5/BCANt4GY/Yo0Y7+WQ=;
-	b=AAc1QqwNAUvp08Xmpz68Jj/N7TbBYen5UGqfZMvCeceO4kGpBTmQzzN94OoVV5seiXh2L0
-	x3cvmDr+W9kkkgFF7yUE6bGVvdR6jg912ut/8xTgXqdjD7fN5O7VGu0o7T5sv3SPEU8SFg
-	UoD4E+j+kyWQ3/EPaTDg4mn0QFcoMVqsyS4Xzp7oFzbaxw8IDuitmmxP5qK/1YHksMVPhM
-	HT0Ch6+7SWTXzXuKcHwEk6KuImA9vwZeljJQtDwP/TjplGvQl4njkTe0Yfieo2A1NDsYod
-	adB3r8AvPNm1iX4j5HZJ4cNVDitKthN1veyr0UeJTB+lAsRpkjYhgY3aMgVM5Q==
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Z4e6RGxF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=h8+LYBqP4CtMDaBHHfzYu0Pw5EB3HGOwqR/dq43ZFTc=; b=Z4e6RGxF5m6aZf6S/hCnzTNMF8
+	0l6vCbpDBklI3GHhOrsPNB5nub32awCHP/Ur7LLOwThehc134H2PkWcQyY+m5iRadW5tkE7VdHoPq
+	T3m7ioQKWXNM5cMhRFNDybFZr0C7SFZRx5A968vBDtlSFU8ndEOiSMZEtDBC3oiNn+c5l5UyjIPnz
+	xNxVIxTH4/DzYPLlY4iJK/FjcoUfysEvxZR7sK5zZcXAv6eSGC3PTSS/oP11MXIHgYhzJmBgBCpJO
+	h6a0ikxlE92o5iyuHhE3IP/LtaGshqCvHUYAuYNnrfhuplTCZHGMBrsVgCgeJgJ9uTfqaOuTXlzJx
+	WOOkJeFw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYJ0X-0000000AmIe-1NX9;
+	Tue, 01 Dec 2026 08:14:37 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id E2E42300673; Tue, 01 Dec 2026 09:14:35 +0100 (CET)
+Date: Tue, 1 Dec 2026 09:14:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Athira Rajeev <atrajeev@linux.ibm.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
+	"Steinar H . Gunderson" <sesse@google.com>,
+	Stephen Brennan <stephen.s.brennan@oracle.com>,
+	Thomas Falcon <thomas.falcon@intel.com>,
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
+ UAPI
+Message-ID: <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
+References: <20261125005108.1020003-1-irogers@google.com>
+ <20261125005108.1020003-4-irogers@google.com>
+ <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
+ <awdW_Al_OhIVCimV@google.com>
+ <20261130193846.3582553-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,40 +89,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 09:14:12 +0100
-Message-Id: <DN98V9LZ8UM9.1R3Z3BMO802WA@bootlin.com>
-Subject: Re: [PATCH v3] drm/bridge: analogix_dp: Drop dead error check for
- analogix_dp_init_analog_func()
-Cc: <Laurent.pinchart@ideasonboard.com>, <jonas@kwiboo.se>,
- <jernej.skrabec@gmail.com>, <luca.ceresoli@bootlin.com>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-To: "Xiangwu Lai" <laixiangwu@cmss.chinamobile.com>,
- <andrzej.hajda@intel.com>, <neil.armstrong@linaro.org>, <rfoss@kernel.org>,
- <maarten.lankhorst@linux.intel.com>, <mripard@kernel.org>,
- <tzimmermann@suse.de>, <airlied@gmail.com>, <simona@ffwll.ch>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261111094845.1673-1-laixiangwu@cmss.chinamobile.com>
-In-Reply-To: <20261111094845.1673-1-laixiangwu@cmss.chinamobile.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130193846.3582553-1-irogers@google.com>
 
-On Wed Nov 11, 2026 at 10:48 AM CET, Xiangwu Lai wrote:
-> analogix_dp_init_analog_func() cannot fail: since commit 917c8d192ba6ad
-> ("drm/bridge: analogix_dp: don't wait for PLL lock too early") removed
-> the PLL lock polling loop, the function only performs register writes
-> and always returns 0.  The error check on its return value in
-> analogix_dp_set_bridge() is therefore dead code.
->
-> Drop the dead check and make the function void.
->
-> Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+On Mon, Nov 30, 2026 at 11:38:46AM -0800, Ian Rogers wrote:
+> On Wed, Nov 25, 2026 at 01:45:32PM -0800, Namhyung Kim wrote:
+> > On Wed, Nov 25, 2026 at 02:25:12PM +0100, Peter Zijlstra wrote:
+> > > > 64-bit offsets whose top 8 bits encode the 1-based build ID index (or
+> > > > 0x00 for unresolved user addresses and 0xff for kernel/context entries).
+> > > > In common cases where multiple callchain frames belong to the same
+> > > > binary, each unique build ID is encoded only once.
+> > > 
+> > > Why ?!? This is insane
+> > 
+> > This is basically to save space for callchains.  When multiple entries
+> > fall into the same binary, it can have a table of binaries/build-ids
+> > and use indices instead of repeating full build-id for each entry.
+> > 
+> > It'd be great if it could have a global (or per-session) table.  This is
+> > a per-sample table.  Please let us know if you have a better idea.
+> 
+> For context on how we arrived here: in v1/v2 each callchain frame was
+> simply a fixed 32-byte { struct perf_build_id bid; u64 offset; } entry
+> (4x larger than raw u64 IPs, ~4 KiB for a 127-frame stack). The
+> per-sample table + 8-bit index in v3/v4 was an attempt to cut that size
+> overhead while keeping each sample self-contained.
+> 
+> Fair enough if the bit-packing / per-sample table complexity is too
+> ugly for UAPI. Before spinning v5, what direction would you prefer?
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Personally, I would much prefer buildid to cease existing ;-) It is an
+abomination.
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> Some alternatives:
+> 
+> 1. Simple fixed-size entries per frame (no table, no bit-packing):
+>    back to { struct perf_build_id bid; u64 offset; } per entry, trading
+>    extra ring-buffer bytes for a trivial UAPI and kernel path.
+> 
+> 2. Per-sample table without bit-packing into offsets: e.g. fixed
+>    struct perf_build_id build_ids[nr_build_ids] plus explicit
+>    { u64 offset; u32 bid_idx; u32 reserved; } (or separate u8/u16
+>    index array) so 64-bit offsets/addresses stay untouched.
+> 
+> 3. A session/ring-buffer sideband record (e.g. assigning a monotonic
+>    ID per build ID when first encountered, or emitting a build-ID table
+>    record) so samples only carry { id, offset } instead of repeating
+>    20-byte build IDs across samples.
+> 
+> Which aspect is the main objection here -- the 8-bit/56-bit packing,
+> the per-sample deduplication in the kernel, or repeating build IDs per
+> sample instead of a sideband mapping?
+
+Like I just replied; I don't see why we need it at all; we already have
+buildid in the mmap sideband data. That is sufficient to reconstruct at
+post processing.
