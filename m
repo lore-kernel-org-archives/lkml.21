@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796112759;
-	b=asfk3ItenCN1dLNlOYNYolhPXmvZfo5G4DQ7guoIb9aM5VrUhNMoxoMo27wi3F4lbaDT
-	 g04i7JEr38I7Dvqi9MuZCxB3mQPy6T2XJh4Vb4oMjMTbVVUVSw3ldOdl/ML/b16z6Psj/
-	 AgUbNB2tB0aK2y/99iogVpmoVpuFz90eSIa1cHb00vXfrakBTuiaYglFxHdOX1cBzeZml
-	 pkK66It9F5VftrxESHDiPiI8+Iz6mrxDwjpO8nTp4tFAWGz5qf31ol+pIkDLmW61UAZsb
-	 XiLiSZSXoyyh543bpmsm5i8Un+adThGiIGDEUtcNKn5lPf6SK9V8uPlbPnrSVml7Z5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112759;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qz1QtPkZzQxpDV+V3XkexvmYhAW94TiG7oflAx4lTOY=;
-	b=rMkQ0HcF+KN0sZ2Zj+ORwmzw/liNXPU5cWB1DY5b8eL/MP/8nnCZtfVlI62ZjGTdm4ht
-	 2LRmvgO2VV5St+KTf+fgTYOzeYsIrJI8otu0hzflQwZh48v6RYIPJyRYVCAYAuiRSfo53
-	 4uY8bz6QxMsJi1eElb0XgI93Yvu/o2sLxteFgt66F0mI5D//zlCPdWWO/cvjDwD0Ieqkp
-	 NAkaG7Y30U89fNYXicePte97gjxmZeDvhwk0F9W9HVMA3w2H64eCQPJ+eUsGxxN849Dvv
-	 9h36GzeNd/NXMfj8KTEOlhC3fiftEDDk5YS7J5HkPfyxLY+jba2j6NOOZmIbj27lq3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="atnm52y/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BBF606A31A;
-	Tue,  1 Dec 2026 08:12:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atnm52y/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796112758;
-	b=of/ryAyHOEHFW/mC++NNUIdlise2sHcVgq5pyUWS1+v00cdqzKH1CY/c57fj7pQKerq1
-	 yjprMKKD/VkAJGVaAWwFuYOiWXEmvcaVa7q+/Vf2IOGrPSeREZSDSC0a18RwI0I7iT3RX
-	 Tz3Yuf5LfNyO+YUZulqBYXVE4i8ySVJf3NbrYH9Kze982rHjHcRH5+iR+Cyp7FWxWvX/y
-	 YgWyL7s1hF1UOwoannh9DRhwk39ZPXBJYFC3zut7DL3rTqTLsWIbv9zPtfuZZI3YqZCPp
-	 5tFE2Il0oqId5EdRVSIFGh1NDZDetd1OLtndifK47/Ma33EsDRjp3C96hqbVkvmAPFA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796112758;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qz1QtPkZzQxpDV+V3XkexvmYhAW94TiG7oflAx4lTOY=;
-	b=hh7dHX79qKVdpC8SzOAz4krpLplFq7uHcAKnZR/wujn0QNwW7q8qRrbsVOB5Af4LN0NR
-	 O4eL5oX+aErFger6IzBtafK5a5Gsy7yRZreygpdRZfMdFb4/vFqBH4ROh75Cd618kdnr1
-	 XAxsgDzjArmJFNyM0NBzVHiVfe09uMD5/0E1rlyrWLafUHxZ2nMt7rnbar1OuOK/AbgIO
-	 5QaMR70qejIk1IqIx+hjkezhK5ZnV63DrO+waMMZ7p8UQan2wWHtiPvNx1zX1BGGQpAJi
-	 /YKIHU3xEH7GROOvo3RjCLYMKqsEIJpvszT1uBtU4zSmIf09URkDqOmqg+JJmVHjQzA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796112772;
+	b=I+7JHvGvAGXCF7IYpiG4OKT5OJxWPVy/5ez02OeWoVQVPjsBmCYzOyBnoz2BVSdeLopE
+	 EiFPwthb4DZTUuDF7NHvo6Zx2f7u2spidM7Pv8ZkZ02Gj+JjoBz9HAXm0noY79lX4u5FX
+	 O0SbCVH5ZrBLkgMBM3QLVRsyY1d9QkpSQpuMMdrBYTvgeVNVSL6bPx41tbjAkZKLujDki
+	 4f21uxumA3OzuwsTffgBKZvwilcvowSSr2NG4SK5SDGwcmGgdl4ZVdug5BBQYH3oMbveG
+	 i6lveBhFNpjOItneoIIR1qiwJitJzrb1rXaxa4UMJmPGa8ZsNiQE6h0kbHwaFUXYAYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112772;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
+	b=LX8CbN6GqOSvxzcHCkLlOl6DR8ZqxGE6gTbVtiZET11b6iXhEOub0EfHmq4b4CMk3sGQ
+	 4Q4/4eZiJqGQSuJlE+K5x2+EQ2HOurYGRfK0U6uyTq1WLiS4dxEG04mPOmORAucriYcbg
+	 Zs3B9Vvfy3pBqX8Xanr2wFT6sp7tSR9djnfGgHWN2uWEH8dEZIKe+RbpWayrNeapDmBiJ
+	 XS9MVX2ZhHCgU9CCXwDcWN74lA/JmMzUmnU3RZjRKnPeksP0Zwuxv+C1pY3PqH4Bnota1
+	 jPpOXGXIUh84tftilTyu9xtD/6e7Dga4w72vZDYYVqZXVEG8C0SyPUmzGD8y7Omwk6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQb51aUb;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07E851F000C1;
-	Tue,  1 Dec 2026 08:12:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796112758;
-	bh=qz1QtPkZzQxpDV+V3XkexvmYhAW94TiG7oflAx4lTOY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=atnm52y/xgJrmaR9UEpJ4VtU1ob4myz8JoHRgILIY12umJse+pVjYCOGljDoaLWH6
-	 ralnYpW9CuPBO90bGfY/l3y2A05aqTZE4V3BV4qDJ4zcA+3Tdj99cXsUVkipcAeb5u
-	 Wr9lfQ7wj9IaRgk7qLSuDEQK9NK/Gs/sfh/If8XQUSWmQehn6EAPKeapGRehsub9kt
-	 WnDKS5HFz2CQeeEn1WRATntlvrPJg5RS4iy2VTCQZtzAYe3RtAwlnA8P90CKNpHXsR
-	 SAjv0hXtVYeRTCIYfeml/NAe/30tYVRdcjiA50ocyPE4Wy76Hunf6X4KtS9oauyITu
-	 Cf8EJXuWp9shA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5904C4EC55;
-	Tue,  1 Dec 2026 08:12:36 +0000 (UTC)
-From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD_via_B4_Relay?= <devnull+cleverline1mc.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 08:32:29 +0100
-Subject: [PATCH v2] dt-bindings: serial: Move rs485.yaml reference to
- serial.yaml
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 807E8606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 807E8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQb51aUb
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b413f6dda6so1528992a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:12:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796112771; x=1796717571; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
+        b=SQb51aUbkRv8NlnnGQUuud5m9hOA4gzd+amQbD+YkUnSZq+BG3f9shc21h80f7sRWi
+         4ZaHY7Bur+PdgfIjs9S+qIFj4naf2rSRFdkqrG1n+u1WRyRQJ1SwlwvY39V6R1N8jaF1
+         4A56EFCIKvOJkvSACpow5kc5mZSDxNPXfpcJDrUi6ZDHlGFkWLymnEd5h8ooz87XV+Zv
+         oRT62y+5i3U3zFy6vNbGERcJDQzn9K7shxQEP+v2BxI7kdEg9A1TcyFTtBbEX7NoWJlt
+         LHa6lG08VD+rOlPc+uXaATeniZAPGCy1cVbtUx6evl97XoUlUw84UrsLCvHtYdy4IGGK
+         ugRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796112771; x=1796717571;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hgQ7qD2wn6TQv8uyMdWIQKBMfnc7ZojPa3T+7GBth3w=;
+        b=tVHhPv3ypFJ/JWQsPKis6t/O5Kk4IE11I84dDss6DGR+RtNza7VYo6EKCPrHEYSUga
+         H/cTQOro6gkCqLuWNpFpUemZblDr2I4Hkp6CQ9Snf95XklZLI4hPqyEHX03ZeTRNQqmz
+         gNPP1HFnBddZUbpWsPXG6Sgu/5ynaym5Khdd/SCcCzxAF9JZQs5GRlNXAx9taw/h9oM5
+         tc5SKVCyCLtH14L/pywXlMyRyj6ChlkgXNptskwn0aprD/JnfojE0CcmZYFACjKiG+Xs
+         f519Q9E2gaFLu9pJUxnWOs1g/SjiWe35ctdTE20fDDLHfcf2dQG3qEjCZ1JFc/yYYCGL
+         haFA==
+X-Forwarded-Encrypted: i=1; AL+hErF+sgFrSQDNjqs5cfqbiywOR9M1rPRdt2WMRDSBY0JLh+8fRObffwGoqX5ud3yyWKiU7YdU3c0mIxM7jd0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aRVCd+BaeQb3AVoD7PYXHyhfGoRAN1yo9WNTa11A+UdbfPfty
+	TAUI3O0G6YP4NKFY98t/KpavXLrj0BYs0nG02q9rHMOlBg+3srg2r/Y3
+X-Gm-Gg: AZFdTZf3P+QLFxVQiYMv2fGPXhlFmBzf5fBeDmDQbqSVh2sloGnjQuFvtOtxMR8/jLa
+	/GzBS3NHNSbIyFjugJ8a0wAl4DdFbZvB+piES3h2JowuFMut9t9jqqQ4AmvAOMmrf0/rJg5UApV
+	w01GF53WBR4/stZWZVO1aIZUiRVRw+mixuqs93ueMmKO7Ak2aTqavhBHcaap6+L1RcNnbHYb/+l
+	vtzuxUjFNyISv9JEfN7mSeOtzboxcAvU3HWZVtKrBQPP7+3vRzly8uM4tPDFrmN9/FNIvVHmFFH
+	6quSdhhMX8GloZ4uqWGk5duFwhBVyfWzb7im0FsAhVqAQuql0oN4/GnWaWZ5nnzO3cSzwBEKL7u
+	X0ZzEFlttaYAPy0ii70bNIcRJnnSdl+yYRZHvevtN3Y1QRwtLIdA7Y6sKZrU+Ns/5mI8aq4Uxqj
+	U8icxjxBKNth3bmUsTUWwfrMSd1IydO+UuFsdLqHO0ICBAZb2qNinp7Lbq72cBtAlnzCA4VeEHw
+	zWeQpz/wkH70O3f3i2ZF49qQP2/bFgp1XMCLNksm0dqzx1ogHMfFeiXexHyzRqzQYMzivdy+zyq
+	XRIpfEp0fQX9TdkJSFBfrOnU8TfwzWm6DjpgDrcGfD9pvpYrVBB+moM=
+X-Received: by 2002:a17:90a:e705:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b41c7e4cf5mr54019757a91.2.1796112771493;
+        Tue, 01 Dec 2026 00:12:51 -0800 (PST)
+Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.234])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm59647290a91.16.2026.12.01.00.12.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:12:50 -0800 (PST)
+From: Wenwu Hou <hwenwur@gmail.com>
+To: rostedt@goodmis.org
+Cc: mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	frederic@kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Wenwu Hou <hwenwur@gmail.com>
+Subject: [PATCH v3] tracing/hwlat: Bind the sampler kthread instead of setting its affinity
+Date: Tue,  1 Dec 2026 16:12:17 +0800
+Message-ID: <20261201081217.3881097-1-hwenwur@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,234 +99,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAx4DmsC/22Nyw6CMBBFf4XM2ppOBdK48j8Mi0oHGMMrLTYa0
- n+3xa3Lk5x77g6eHJOHa7GDo8CelzmBOhXQDmbuSbBNDEqqGlGhWEeJKJwvdSVqqhAvRnfGWEi
- L1VHH76N2b37sX48ntVtOZGNgvy3uc9wFzN7/ckCBQlrUUuquNKhu/WR4PLfLBE2M8QvtgXaeu
- AAAAA==
-X-Change-ID: 20261121-pl011-rs485-6e5113a8faad
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Radu Pirea <radu_nicolae.pirea@upb.ro>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Markus Probst <markus.probst@posteo.de>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Michal Simek <michal.simek@amd.com>, 
- Fugang Duan <fugang.duan@nxp.com>, 
- Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
- Le Ray <erwan.leray@foss.st.com>, Lino Sanfilippo <LinoSanfilippo@gmx.de>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-spi@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linux-stm32@st-md-mailman.stormreply.com, 
- Matous Hybl <hyblmatous@gmail.com>, Miroslav Ondra <ondra@faster.cz>, 
- =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796112755; l=7558;
- i=cleverline1mc@gmail.com; s=20261121; h=from:subject:message-id;
- bh=iTqo/8pQDWBBvJUe6G3WuyxVv+MfwUoIsXhpdFBgl6Q=;
- b=Po2R+TDADjVGsmYS4ZHLEjrJt6X5w/+QZphlDRRE6itdrfhsJjLN2LAS2VjSpBDfumCCXGw+w
- tde8oeOodibAZ69r9ZTNbZ+3G2HcEuKwv0Yvdbr+Z2kTARBFFNE1kwz
-X-Developer-Key: i=cleverline1mc@gmail.com; a=ed25519;
- pk=2UEUVmQyfsiFZkNS7dkgFg0rUmhbcMIytM6NYhxFt/Y=
-X-Endpoint-Received: by B4 Relay for cleverline1mc@gmail.com/20261121 with
- auth_id=1594
-X-Original-From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
-Reply-To: cleverline1mc@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Kryštof Černý <cleverline1mc@gmail.com>
+start_single_kthread() sets the affinity of the kthread it just created
+before waking it up, but kthread_affine_node() overrides that mask on the
+first wake-up. See commit 60ba9c38b931 ("kthread: Comment on the purpose
+and placement of kthread_affine_node() call").
 
-RS-485 support is not specific to a particular UART. The rs485.yaml
-properties describe the transceiver attached to the UART and how it is
-wired, so a UART binding should not need to opt in to them, whether its
-driver supports RS-485 or not.
+In round-robin mode, move_to_next_cpu() compares save_cpumask against
+current->cpus_ptr, sees the replaced mask, and switches the tracer to
+MODE_NONE on its very first iteration:
 
-Reference rs485.yaml from serial.yaml and drop the now redundant
-references from the bindings that included it next to serial.yaml.
-UART bindings that reference only serial.yaml, such as arm,pl011, now
-accept the RS-485 properties; dtbs_check rejected
-linux,rs485-enabled-at-boot-time on the PL011 UARTs of a BCM2711 board
-used for RS-485.
+  hwlat_detector: cpumask changed while in round-robin mode,
+  switching to mode none
 
-Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+So the tracer no longer migrates across tracing_cpumask. More importantly,
+tracing_cpumask is not honoured at all, and with isolcpus=/nohz_full= the
+thread cannot run on the isolated CPUs it is meant to sample.
+
+Use kthread_bind_mask() to preserve the requested affinity across the
+first wake-up. This also sets PF_NO_SETAFFINITY, preventing userspace from
+changing the sampler's CPU affinity.
+
+The mask is now computed and validated before kthread_create(), which also
+avoids creating a thread when tracing_cpumask has no online CPU in common.
+
+Tested on a 4-vCPU KVM guest, bit 0 of the mask is CPU 0:
+
+  mode        mask    before                    after
+  none        0b0101  Cpus_allowed_list: 0-3    0,2
+  round-robin 0b1111  mode -> none, no migrate  migrates 1 2 3 0
+  round-robin 0b0101  mask 0-3, no migrate      migrates 0 2
+  per-cpu     0b0110  2 threads, cpus 1,2      2 threads, cpus 1,2
+
+Fixes: d1a89197589c4 ("kthread: Default affine kthread to its preferred NUMA node")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wenwu Hou <hwenwur@gmail.com>
 ---
-dtbs_check rejects RS-485 properties such as
-linux,rs485-enabled-at-boot-time on PL011 UARTs, although the driver
-supports RS-485. As Rob suggested on v1, the properties are not specific
-to a UART, so reference rs485.yaml from serial.yaml instead of from the
-individual bindings. Thanks for the suggestion.
+Changes in v3 (relative to v1):
+- Clarify that binding prevents userspace affinity changes, as discussed
+  in v2.
+- Remove the obsolete affinity check and check for an empty mask.
 
-An AI assistant (Claude) helped write the commit message and this
-cover letter, following the commit-message, find-fixes and stable-tag
-skills from Sasha Levin's agents branch
-(git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git agents,
-d8d07dd58c62).
----
-Changes in v2:
-- Reference rs485.yaml from serial.yaml instead of pl011.yaml and drop
-  the now redundant references from the other serial bindings (Rob)
-- v1 subject was "dt-bindings: serial: pl011: Reference rs485.yaml"
-- Drop the Fixes tag
-- Link to v1: https://patch.msgid.link/20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com
----
- Documentation/devicetree/bindings/serial/8250_omap.yaml        | 1 -
- Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml | 1 -
- Documentation/devicetree/bindings/serial/cdns,uart.yaml        | 1 -
- Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml     | 1 -
- Documentation/devicetree/bindings/serial/fsl-lpuart.yaml       | 1 -
- Documentation/devicetree/bindings/serial/maxim,max310x.yaml    | 2 --
- Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml    | 1 -
- Documentation/devicetree/bindings/serial/serial.yaml           | 2 ++
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 -
- Documentation/devicetree/bindings/serial/st,stm32-uart.yaml    | 1 -
- 10 files changed, 2 insertions(+), 10 deletions(-)
+v1: https://lore.kernel.org/linux-trace-kernel/20261111020755.1422284-1-hwenwur@gmail.com/
+v2: https://lore.kernel.org/linux-trace-kernel/20261125084600.2306377-1-hwenwur@gmail.com/
 
-diff --git a/Documentation/devicetree/bindings/serial/8250_omap.yaml b/Documentation/devicetree/bindings/serial/8250_omap.yaml
-index aabacca2b2fa6..b3c1596873349 100644
---- a/Documentation/devicetree/bindings/serial/8250_omap.yaml
-+++ b/Documentation/devicetree/bindings/serial/8250_omap.yaml
-@@ -11,7 +11,6 @@ maintainers:
+ kernel/trace/trace_hwlat.c | 32 ++++++++++++++------------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
+index 5be9031f1ffe3..fbd35f7bfec1a 100644
+--- a/kernel/trace/trace_hwlat.c
++++ b/kernel/trace/trace_hwlat.c
+@@ -314,20 +314,12 @@ static void move_to_next_cpu(void)
+ 	struct trace_array *tr = hwlat_trace;
+ 	int next_cpu;
  
- allOf:
-   - $ref: /schemas/serial/serial.yaml#
--  - $ref: /schemas/serial/rs485.yaml#
+-	/*
+-	 * If for some reason the user modifies the CPU affinity
+-	 * of this thread, then stop migrating for the duration
+-	 * of the current test.
+-	 */
+-	if (!cpumask_equal(current_mask, current->cpus_ptr))
+-		goto change_mode;
+-
+ 	cpus_read_lock();
+ 	cpumask_and(current_mask, cpu_online_mask, tr->tracing_cpumask);
+ 	next_cpu = cpumask_next_wrap(raw_smp_processor_id(), current_mask);
+ 	cpus_read_unlock();
  
- properties:
-   compatible:
-diff --git a/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml b/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
-index 375cd50bc5cca..efc9cfc586ae0 100644
---- a/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
-+++ b/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
-@@ -127,7 +127,6 @@ allOf:
-     else:
-       allOf:
-         - $ref: /schemas/serial/serial.yaml#
--        - $ref: /schemas/serial/rs485.yaml#
+-	if (next_cpu >= nr_cpu_ids) /* Shouldn't happen! */
++	if (cpumask_empty(current_mask)) /* No online CPU in tracing_cpumask */
+ 		goto change_mode;
  
- unevaluatedProperties: false
+ 	cpumask_clear(current_mask);
+@@ -338,7 +330,7 @@ static void move_to_next_cpu(void)
  
-diff --git a/Documentation/devicetree/bindings/serial/cdns,uart.yaml b/Documentation/devicetree/bindings/serial/cdns,uart.yaml
-index 11292de42c67b..3c90c71fdb26f 100644
---- a/Documentation/devicetree/bindings/serial/cdns,uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/cdns,uart.yaml
-@@ -60,7 +60,6 @@ required:
+  change_mode:
+ 	hwlat_data.thread_mode = MODE_NONE;
+-	pr_info(BANNER "cpumask changed while in round-robin mode, switching to mode none\n");
++	pr_info(BANNER "No online CPU in tracing_cpumask, switching to mode none\n");
+ }
  
- allOf:
-   - $ref: serial.yaml#
--  - $ref: rs485.yaml#
-   - if:
-       properties:
-         compatible:
-diff --git a/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml b/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
-index 9c6dc16f88a6f..3d66fd55f645a 100644
---- a/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
-@@ -112,7 +112,6 @@ required:
+ /*
+@@ -423,15 +415,12 @@ static int start_single_kthread(struct trace_array *tr)
+ 	if (kdata->kthread)
+ 		goto out_put_cpus;
  
- allOf:
-   - $ref: serial.yaml#
--  - $ref: rs485.yaml#
+-	kthread = kthread_create(kthread_fn, NULL, "hwlatd");
+-	if (IS_ERR(kthread)) {
+-		pr_err(BANNER "could not start sampling thread\n");
+-		cpus_read_unlock();
+-		return -ENOMEM;
+-	}
+-
+ 	/* Just pick the first CPU on first iteration */
+ 	cpumask_and(current_mask, cpu_online_mask, tr->tracing_cpumask);
++	if (cpumask_empty(current_mask)) {
++		cpus_read_unlock();
++		return -EINVAL;
++	}
  
-   - if:
-       properties:
-diff --git a/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml b/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
-index c42261b5a80a8..6e1cd91ddd015 100644
---- a/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
-+++ b/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
-@@ -10,7 +10,6 @@ maintainers:
-   - Fugang Duan <fugang.duan@nxp.com>
+ 	if (hwlat_data.thread_mode == MODE_ROUND_ROBIN) {
+ 		next_cpu = cpumask_first(current_mask);
+@@ -440,7 +429,14 @@ static int start_single_kthread(struct trace_array *tr)
  
- allOf:
--  - $ref: rs485.yaml#
-   - $ref: serial.yaml#
+ 	}
  
- properties:
-diff --git a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
-index e598dda4d13f5..efa7127c6e73b 100644
---- a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
-+++ b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
-@@ -67,7 +67,6 @@ allOf:
-     then:
-       allOf:
-         - $ref: /schemas/serial/serial.yaml#
--        - $ref: /schemas/serial/rs485.yaml#
- 
-   - if:
-       properties:
-@@ -88,7 +87,6 @@ allOf:
-           description: A single UART channel of the chip.
-           allOf:
-             - $ref: /schemas/serial/serial.yaml#
--            - $ref: /schemas/serial/rs485.yaml#
-           properties:
-             reg:
-               description: UART channel number on the chip.
-diff --git a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
-index ab39b95dae402..880f7adefd1aa 100644
---- a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
-+++ b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
-@@ -82,7 +82,6 @@ required:
- allOf:
-   - $ref: /schemas/spi/spi-peripheral-props.yaml#
-   - $ref: /schemas/serial/serial.yaml#
--  - $ref: /schemas/serial/rs485.yaml#
- 
- oneOf:
-   - required:
-diff --git a/Documentation/devicetree/bindings/serial/serial.yaml b/Documentation/devicetree/bindings/serial/serial.yaml
-index 96eb1de8771e9..ca62b3a606ed3 100644
---- a/Documentation/devicetree/bindings/serial/serial.yaml
-+++ b/Documentation/devicetree/bindings/serial/serial.yaml
-@@ -19,6 +19,8 @@ description:
-   where N is the port number (non-negative decimal integer) as printed on the
-   label next to the physical port.
- 
-+$ref: rs485.yaml#
+-	set_cpus_allowed_ptr(kthread, current_mask);
++	kthread = kthread_create(kthread_fn, NULL, "hwlatd");
++	if (IS_ERR(kthread)) {
++		pr_err(BANNER "could not start sampling thread\n");
++		cpus_read_unlock();
++		return -ENOMEM;
++	}
 +
- properties:
-   $nodename:
-     pattern: "^serial(@.*)?$"
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index e2ca126d58ba8..f669262f81521 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -11,7 +11,6 @@ maintainers:
++	kthread_bind_mask(kthread, current_mask);
  
- allOf:
-   - $ref: serial.yaml#
--  - $ref: rs485.yaml#
- 
-   - if:
-       properties:
-diff --git a/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml b/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
-index 2ed526139269c..6f5598d139c77 100644
---- a/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
-@@ -78,7 +78,6 @@ properties:
-     maxItems: 2
- 
- allOf:
--  - $ref: rs485.yaml#
-   - $ref: serial.yaml#
-   - if:
-       required:
-
----
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-change-id: 20261121-pl011-rs485-6e5113a8faad
-
-Best regards,
---  
-Kryštof Černý <cleverline1mc@gmail.com>
-
+ 	kdata->kthread = kthread;
+ 	wake_up_process(kthread);
+-- 
+2.43.0
 
