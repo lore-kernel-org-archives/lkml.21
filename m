@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094025;
-	b=cJkrhMK6Pu9sWlD1eMgvWHuMXgx6aFK8G7LX5qAhc/4/fPpfijwIQ3UZIclUrVZz01YU
-	 eB+lUd+YFpM4q5CAKctU2kswwoBOsG1XNOJ/ayzqnxe0NZKIpnYxxpSbm2gYOcxVCw/ek
-	 6/zKgXr+sgimV5EWVwpwB/CPZhCk1aSEtdt9EoPMl9uMZr2gwBx7ucB4j1OMEbmzXDTSg
-	 Dfca252pBRFtftXMqPad2eBTQmZrOI1j0XTbsF8Al/6r0w0Pt1iaG4oxNJII7F21ll61a
-	 aYqov9/pa2mMyFU4oJ1NhwBhUwRBVIFTMKMY4J4IviP3cw/gkfknfsIX2/N0l63WC3Q==
+	t=1796094051;
+	b=I95esB5goWJqtnNqMBwWwbO+3MyvTeEFsjRnvmKlijD1R85gUoBXMtOl0VsfJng++HH3
+	 SXPiF0DztaH9mYavX6HHZggHLGhY+7qdy8kGVYX70PcyS9Yzf0jH/FxJVgzcm2NJAY1pY
+	 +FgMUCuIYBnFgmpsnTaJ/LSiC1jiRQ7+0MNNTCsyqrTTl3DLnLw5oI3FqxmL42bM4Z2Ya
+	 kJk6132BHMN6y1WjsJvBQ/XbbGbukUVwPJVFn8xnd4coyMgBVaef6S0cuERvZool7UgIN
+	 ANpw8P548RvwyZqoCjTvI4E68IuSsrJ8nTu4PxggkHB+tjrN0PcZqFHSg5JgflFMlmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094025;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=/IyET+p/m+U4hPKNdoyow8e9ogx1/W5sSK5xDJiFuDc=;
-	b=oW27sCCkrK1/crZDv2XqwgiMCLuf7/adsH6SdX9n6Oim6Bdq8kYFl1i7cvC6f1XWHupQ
-	 9LgBqzZLk6t9L7XSU37OSW7F3JEx8SjgeT7/Ww5KJfs2Csx1BGpSteIIPyQasE2dWiV7U
-	 LhmAvxsqFnfUbd/jgGT0oubB99azHz6oLohDof3tLEVjlbWaLUaEvWsrGKtoKQBd57S1G
-	 ++z28fULLMkZmgqeQ7L3CAHV9w3PoAUAzLibEwY0jDlZVI3k9gB7fRs9bsEifpNdu6YWS
-	 GcyAubhu4/UzN7LnoMGA2FkDBSSCxmYvrx47epOnhiBLlrres+maqXNEwK+plmdWMIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094051;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=x3rdJRKAk+bwzBJEyLI2vtBd9npDGXpZqjPuS8/aA/8=;
+	b=EaMqNtexR1jGzbOv5SHCiikZAlFeFo/90VZpSjChgyepi6nzXtSfDvTqqjEXYaw8UtN4
+	 aomOd0mWygHug1maMeA9jKTJn9H95Cki7Lz6pPmguM3jFY/95M0GeRRxYA0fPoey7/UZS
+	 Y2Q6/eLvii5d/WAU0l83dZRlTsVRRwiQXNsq9a6BEWuBjJduyKPX6GIkkrmaAJnbcvfcl
+	 tbgMA/AoXOYchjMoz/d59XP5t6wz/QgMhWkh5kou8lMxjiNuXuUN5k/vzcVZPutzotkqZ
+	 z8yJIWr4DDQpb3c59dJoZoXj7ry3diMQ+KagIOUrNxKDa3aR2Qitg9Za4vzjHidiMzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCYtynF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AyQeSG5c;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8941B606A680;
-	Tue,  1 Dec 2026 03:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C498606A31A;
+	Tue,  1 Dec 2026 03:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C498606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCYtynF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74711F0092F;
-	Tue,  1 Dec 2026 03:00:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094024;
-	bh=/IyET+p/m+U4hPKNdoyow8e9ogx1/W5sSK5xDJiFuDc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QTCYtynFkgqVyj+a90qAIO0riSGxugGHLdyU1c8XVa3557yBKeOR/MvEQcuSlcLAp
-	 wzvlQKQihFTdTqMW9gErS2E45JjetZE9HV+xvRebbLnNj41tk0VvgIq2kv/gNVx1h5
-	 x6JQnH95lp78sVZ8eED6VHome20Tc5nP/7+57cCx4BrXWHr4Y0grA/j7jgTECVOn4x
-	 O71JQtVuemtuWPYt7QxnFijXDi4iCAk63tIW/WyWJJ/W2Wcd2CAbb14eO2Z5s+TC9N
-	 jviE/5Ign2qZxbYBnDBIOdsbv15KXLY20X/Re8VkxOBY6NvoxTctbXPxpjDRdd3bEU
-	 8jVMTjEb3vJcg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE88A38068C0;
-	Tue,  1 Dec 2026 03:00:24 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AyQeSG5c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=x3
+	rdJRKAk+bwzBJEyLI2vtBd9npDGXpZqjPuS8/aA/8=; b=AyQeSG5cT1lhAn6SqM
+	ZdiZ7hUFN5FsCQIFP1LcWsoxsmXV32uocefqvNQBh3GgV/CneWpkmUiFph6mtwXJ
+	drDWtaqKjVtbiHg0jIsyIf/gyvsuzmpa3ADVNvdpOxDn+x1Y6Np6gHyC2wVoVt0f
+	Y+tKLGAlUAo0gRJ6vuAPDVPA4=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDnU5c3OA5r4AjYJA--.55474S2;
+	Tue, 01 Dec 2026 11:00:08 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Chuck Lever <cel@kernel.org>
+Cc: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] lockd: serialize server host->h_rpcclnt across rebind, async submit, and shutdown
+Date: Tue,  1 Dec 2026 11:00:06 +0800
+Message-ID: <20261201030006.1523455-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <570eea50-ec04-4c3d-a834-0a052981b02e@slotpi15m67>
+References: <570eea50-ec04-4c3d-a834-0a052981b02e@slotpi15m67>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,49 +70,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] octeontx2-pf: handle cn20k_pfvf_mbox_alloc() failure
- in
- otx2_pfvf_mbox_init()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179609402324.4152033.14536434502883640746.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 03:00:23 +0000
-References: <20261120192408.2872793-1-elkin@google.com>
-In-Reply-To: <20261120192408.2872793-1-elkin@google.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
- sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- irogers@google.com
+X-CM-TRANSID:PygvCgDnU5c3OA5r4AjYJA--.55474S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Ar15GrW5urW8CF4kJF4fKrg_yoW7GF45pF
+	Z2vF15Kr1vqrW2vFnFkF47XFyF9rn8AFW5Gr95Gw15uws8Grnavr4v9ayj9FWUCrsaq3yj
+	9a1UX3Z5CryDAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j10PfUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hh6ymsOODg+AAAA3d
 
-Hello:
+On Mon, Nov 30, 2026, Chuck Lever wrote:
+> nlm_shutdown_hosts_net() drops nlm_host_mutex before
+> svc_xprt_destroy_all() runs. A request that arrives on a still-open
+> transport in that window reaches nlmsvc_lookup_host(), which can
+> allocate a new host here with h_shutdown false. That host can then
+> create an h_rpcclnt and queue async replies after the shutdown walk has
+> finished. No later step in lockd_down_net() shuts that rpc_clnt down.
+>
+> The window predates this patch. Still, the commit message promises that
+> rpc_shutdown_client() drains every submitted task, and that promise
+> holds only for hosts that exist when the walk runs.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+You're right. The v2 commit message claimed more than the code did.
 
-On Fri, 20 Nov 2026 19:24:08 +0000 you wrote:
-> On CN20K, cn20k_pfvf_mbox_alloc() returns ERR_PTR(-ENOMEM) when
-> qmem_alloc() fails, but otx2_pfvf_mbox_init() assigns hwbase without
-> checking IS_ERR(hwbase). On allocation failure, the error pointer is
-> passed directly into otx2_mbox_init(), which writes reset headers to
-> hwbase + devid * MBOX_SIZE and crashes the kernel.
-> 
-> In addition, if otx2_mbox_init() fails on CN20K after
-> cn20k_pfvf_mbox_alloc() succeeded, free_iomem: skips
-> qmem_free(&pf->pdev->dev, pf->pfvf_mbox_addr), leaking the DMA mailbox
-> allocation, and if the second otx2_mbox_init(&mbox->mbox_up, ...) call
-> fails, &mbox->mbox is not destroyed.
-> 
-> [...]
+> Might a flag in struct lockd_net work better than a per-host flag?
+> nlm_shutdown_hosts_net() could set it before the walk, and
+> nlm_bind_host_locked() could check it under h_mutex. Hosts created
+> after the walk would then be covered too, and lockd_up_net() would
+> clear one flag instead of walking nlm_server_hosts. Alternatively,
+> could lockd_down_net() call svc_xprt_destroy_all() before
+> nlm_shutdown_hosts_net()?
 
-Here is the summary with links:
-  - [net] octeontx2-pf: handle cn20k_pfvf_mbox_alloc() failure in otx2_pfvf_mbox_init()
-    https://git.kernel.org/netdev/net-next/c/1fdb3da048ab
+v3 uses a per-net flag, ln->nlmsvc_shutdown. nlm_shutdown_hosts_net()
+sets it under nlm_host_mutex before the walk, and nlm_bind_host_locked()
+checks it under h_mutex for server hosts. v3 also has
+nlmsvc_lookup_host() return NULL while the flag is set. After the walk,
+a request can then neither find nor create a host in that net through
+nlmsvc_lookup_host(), and that path no longer calls nlm_get_host() on a
+walked host.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+I also looked at the reordering. By itself it does not close the race:
 
+- svc_xprt_destroy_all() does not wait for a request that the lockd
+  thread has already dequeued. svc_udp_recvfrom() and svc_tcp_recvfrom()
+  call svc_xprt_received() before the request is processed. The
+  transport can therefore be closed and deleted while that request is
+  still on its way to nlmsvc_lookup_host() or nlm_async_reply().
+
+- nlmsvc_retry_blocked() does not depend on the transports. Suppose it
+  is in nlmsvc_grant_blocked(), holding file->f_mutex, when the walk
+  clears h_rpcclnt. __nlm_async_call() would then create a new rpc_clnt
+  before nlmsvc_free_host_resources() can take f_mutex and remove the
+  block.
+
+The bind check covers both cases, so v3 leaves the order in
+lockd_down_net() as it is.
+
+One case v3 does not change: work already running in the lockd thread
+can hold a host reference while the GC pass runs, for example between
+nlm_alloc_call() and nlm_async_reply() in nlmsvc_callback(). The GC pass
+skips that host. It stays in nlm_server_hosts until lockd is started
+again in that net and a later GC collects it, or until lockd() exits and
+calls nlm_shutdown_hosts(). If the netns exits first, lockd_exit_net()
+warns about the leftover nsm_handle. The short reference that
+__nlm_async_call() now holds across rpc_run_task() is the same kind of
+reference. This predates the patch. With the flag set, such a host can
+no longer bind an rpc_clnt.
+
+> The only caller, lockd_up_net(), always passes a non-NULL net. Maybe
+> the "net &&" test isn't needed here?
+
+v3 removes nlm_reopen_hosts_net(). lockd_up_net() now just clears
+ln->nlmsvc_shutdown before make_socks().
+
+> Nit: the neighboring fields carry a short comment and h_shutdown does
+> not. A few lines further down, the h_mutex comment still reads "mutex
+> for pmap binding". After this patch, h_mutex also protects h_rpcclnt
+> and h_shutdown for server hosts. Could h_shutdown get a comment, and
+> could the h_mutex comment be updated to match? If h_shutdown stays in
+> struct nlm_host, could it also sit next to h_mutex, which protects it?
+
+h_shutdown is gone. nlmsvc_shutdown in struct lockd_net has a comment,
+and the h_mutex comment now reads "RPC binding, server h_rpcclnt".
+
+> nlm_shutdown_hosts_net() does much more than undo
+> nlm_reopen_hosts_net(). It expires every server host in the net, frees
+> their lock resources, runs a GC pass, and calls nlm_complain_hosts(),
+> which logs "couldn't shutdown host module" if any host is still
+> referenced. Is that full teardown wanted on a make_socks() failure?
+>
+> With a flag in struct lockd_net, this error path would only need to
+> set the flag again.
+
+No, this fix doesn't need it. In v3 the err_socks path only sets
+ln->nlmsvc_shutdown again. The full teardown would have collected, for
+example, hosts created by requests on a listener that make_socks()
+opened before it failed. That window predates this patch. Also, if this
+was the last lockd user, lockd_up() calls lockd_put(), and lockd() then
+runs nlm_shutdown_hosts() as it exits.
+
+Separately, Sashiko's review of v2 pointed out that the nlm_get_host()
+I added in __nlm_async_call() resets h_expires. If that races with the
+walk, nlm_gc_hosts() skips the host, and the host and its nsm_handle
+outlive the netns. v3 pins the host with refcount_inc() instead.
+
+I'll post v3 shortly.
+
+Thanks,
+Ziheng
 
