@@ -1,98 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114161;
-	b=dB0jVKPJDuMNbjN3VGPpuQpfTGOz5/rvHyNnk0P8cz40TUrbyxqNDUkDX6TrqBIe+HE4
-	 6PkQYogjUCOZvMpy0Ue/cE9E1MPYyFxOKyizyRfneFPNWfLilSDhkhFgqSR+oCB9eLoii
-	 I2092Ic79gKwkNk0I0EbmSHE846O4f7KF3gmdBEyNBFQAvFU4UCL8ye2naPj6/UVFUXMI
-	 tohv65p/KMILhIb6hD7yz8ZAwOW+2DMfPfnt5vXWTpsY6swCKV9uAKsu8HogFqTw1k8T9
-	 PC+1rmUDPs0pNizS+QKtd4mfyrpppAavzVRUSnh4iMkPalkjE2w8hsnlhzXkUB+Nvfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=h2TPP8Uzz/WmCJ327elo/QzK1pM1Hd2eYmeph9hNYC8=;
-	b=g+kTO5BsQJlwlaLB4m+C5DXUAjwNGlVyYfNtkyn9j+K0TaptWvqSccWzmpbmQMO0i5Y/
-	 9KWpe256JPsmwfsL7GwNVNB30q6LuJQi4OXf1GZrAd2N8v4A9d30wK8eeNxCCuQ2ID7h8
-	 jTlImVnWwjANzbLtsYfcUEivE2li1qXRitrM9E6Ldloq33GoV5M0QTaba0WoUu0Cy6mMd
-	 hzR79K5uHfN7btNvNcF0Mkjh8Rfj1fUmDcMT2mc1137wtHSE+eJBJiEu8BdAEdi8XDzjE
-	 jvFx4sOeDy22pqYExFpGPdZ57d1LidRiZduD+OmG10QEQK4bsp85sw3UaDeO0kTI6pg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wgrA+zwD;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796114174;
+	b=u0kqNqFDa/z2W5/vsO7xJ4lyORSCUv1HrUbeaBPGHSO8bB4usXZZEf4UIB6V/OuNmF6x
+	 7E1HNpAPMHnLmjHPl/4MDz4eYp8xnB5WaK3GQfpkDC50FlTeGKzW5i2f+pKg8CxFhDXUU
+	 QnXXrDIRpJAn2MTbQjegOIXudiDcgKV9pNnmmWU2UWVrgcRzR3+V13NTE6dH0QoweJrXD
+	 Se25vn47mJsdLKHDayUfnP3lKoTx22H8FV4pYYLYAnWnhagOLw+jFdxNVNSUtXUXhrDP2
+	 rWGkvCKq6C06yYXqjcpMX8q7TFTaF+N7mc4MtzR61HhFV34kOZBCamq6Z5cgQrjoD0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114174;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nV+GKxMi6wEV81cI15ts2pcWt1ZsXMZS6AYMFoPnP5U=;
+	b=b+oH0DLCJcLX9a0LI1W9GqUHbASl20BwrqEjGc/kLXuYjep0g6OMzgLncbuDrsUrRTcD
+	 Lma2w2I/GJlrynbz+ZHJ8SMywDgbAk5NvUGDDk/TvaOInvyl8qHlAvL34OaW4MtS2EGCD
+	 ABlP/x6FWyoZZiOU8g5MUGEamJi623Vgo4YWnDighP2ndH8m9L2KcK2lW5jb4WdoXvd8Q
+	 Wdb0sotLnHEdgE0o1kPpJyH8LuciNCT95MIoLU2d/wYOkxSmn4Pxegds4ndRTpdTHDuX5
+	 JCmYMewcGMBrHomvVHJiJN0U+SjbL6A3Hj4ybUQMoBFLf7ssk9ABRg/Pb4oYSNGgxqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1mxPSUN7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.4
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012004.outbound.protection.outlook.com [52.101.43.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9701606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9701606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A756F606A327;
+	Tue,  1 Dec 2026 08:36:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A756F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wgrA+zwD
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so107632635e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:36:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796114159; x=1796718959; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h2TPP8Uzz/WmCJ327elo/QzK1pM1Hd2eYmeph9hNYC8=;
-        b=wgrA+zwDMIU4xjAhzos+QDZWDhv1J/J5TX9evW0/fgTwiOnMJQPyUVN6QaL/kZaSIr
-         Mf5NYXujD166oiGt6E4/TjJ2/tAHCtU+lzYz0dpZfd0jDjvpknLgeQiI31jqQOomY3jf
-         ApsNgQZhSVSAiTvRq+6/9bBhJkce51+oLCRJafKXG52lEOuic5Y1bukd2xehyXxSMudM
-         Zpy+iYK6QwpV69rnEWi8ZI/ExcGaQiOglAUbLlbGHukYKZp8aeV46+ppZHyKS3T5V0eY
-         XBEzhDyprF7U6YTAizR5IMLnCxWtZqY4Xs5w+bB2FdNe+safTLdpOs7pKOkEKYQu4RtI
-         gUUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114159; x=1796718959;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h2TPP8Uzz/WmCJ327elo/QzK1pM1Hd2eYmeph9hNYC8=;
-        b=chGfDRTJJF7sEjnmNfw0JuSC1U7ee6Ryh40J6FU2p8+NvB28nPn4asogvhill5zqxD
-         4n40J2K/lMjWdlViD+4LTU+6zVhQyNI5uHS6osVH2uC1jf0qIjkqJRslV8f7alFDO+vc
-         5yXv20yicWFgtTefJnupTzLrtL+We/sbXHnxgaCr+1AmgpYUBuG0h/EtJXwPO6ha3Imk
-         NolLecRNXOw/my0/4Qx2Q39V5hJcZGjDac6x0nMxOLk0jV13VyauP68ikLHv5irVPtS4
-         FC5KFT3MzArShSry0G5VC+NQyb3llpSb+SXmaHaVxfffGAMTomMX9zxLCbdUG4L4Zm6H
-         hIaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHe3sfY4yKzBA17elWKC8NMHTjrU+LKIOimjUw86PXlTRiJ0R9wgNgN5peCmDNJWV3DMPEyBbhqDzwN6WY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+J9iHpmmM3u5AFUDSpZKPopThwUwTyN+YG/OXplmGMolUoAzEh
-	CRPeZx2t4am4A6mKVI866+lXF4TCUevvNdSER8KJdlK7K2awyvMfVSGLaLD67F3bNGA=
-X-Gm-Gg: AZFdTZdT1IovJlz9wrhG5nCm8ZhGqdYveiBapMZgyF8/lIZQABAExc4pLv6XOAB4j8g
-	M9+Pq2cd8s9MraL+gsyTITDLwWeK7X1qzCrIStcuEBiBj7dVQCJZXiRaBBCoDMf6Zb+vzFoWETq
-	BAuVil83b4uLLR3ZU7hUNP5umfnQgC/J9h2QAocSzzyaaxZ8Lhkd7KYoUUKQHcgA+mMKrIMr0mu
-	gLKIx6f9GS4MB+LsZotbLqPLiDu+PgGJJ8DzCzoA2BqgQVv+LHeQJB7SsvGrQwEFJlxNUQW+73x
-	vtxEQQeLdcrEN1yXIZ3cDv/kUPAjhalp6IkHXzQA3T2MJL3z78uklFbS+ZQObfcaUBrrfyCmxcL
-	3zX8zwamFY3ifoEJ9e1RBk88voTEk+Nun0w9SXIZTDLsSC1Y0Ewr7Y20LOGY4r1wd/2gQNiwr7Q
-	J4S0qDlkt3EfGm7CHfxFgO5GdJ0nI6AZuBFd8uIOQWj+O+9Tqc2r0OO08BLU+jr+tGWJqh34s92
-	qAn7PDXl9BphqujNNajQ5se3iImJhEuG6l07BnbA6GFXeSfnTjzAHLElAXbpJ+aKnSpaAh45X6G
-	atTfNiEb+iE/jvBL1cVxj6QnMisuwbA/FcC2MwB6dg1FqY6rXJg=
-X-Received: by 2002:a05:600c:6290:b0:4bb:741d:eba with SMTP id 5b1f17b1804b1-4bb88824a5bmr700864045e9.13.1796114159099;
-        Tue, 01 Dec 2026 00:35:59 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm71431161f8f.16.2026.12.01.00.35.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:35:58 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Igor Velkov <iav@iav.lv>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv>
-References: <20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv>
-Subject: Re: [PATCH] arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the
- RTC alarm interrupt
-Message-Id: <179611415847.3268139.9661846038823876647.b4-ty@b4>
-Date: Tue, 01 Dec 2026 09:35:58 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1mxPSUN7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HBKwWUGpoVjEBXyd8y+uPSvqcUH4oRY/3IjyEoH4IvYpz9CKu613FRwYpd6EjWGl0vgmXFNWSs4Om96NRYplGbSzEj0FFROOx2EeBNrNSE6tJ8w9xcFvFuwOGRKFs9U5Q1oil6bQdu9pGN4da2fgxViwvFG2V1/3wuWYUq4K0f0IWLMZXBuVNKvM/oBKtzV/F26Ck9J+ITtQ4sHVLzPOpMeLdy1fKElRYQzgmP8CTP1zs/XcCBMRVDPHE60Xm/xJFpxDYi/sEKfS8VWhjl7rc2LcNkmyrd8+BtMGWSXTH6F/aHsOTCdaJyXVtzBhse3IrdBVeyGmzks1XuXw88oyVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nV+GKxMi6wEV81cI15ts2pcWt1ZsXMZS6AYMFoPnP5U=;
+ b=dIgMtV/235SwDO4JkO8fuePdWRUus+Rjm6XS8EUetT2s6kR25KC64mG3u7c7dvMp4swdb5qukYy2IOwiVxkHm2xk7fd+06vDDCcWbfJfzljatILW60QeV58ZMhXmbvhciAxVsn68ADIaVcAromSm7gXBE4ds4xbd7ew3Dwb446AmGUjllcQXgqyCoT5P2XpWA/SqxZADALlpw51dmNEyzjDvgnQ+wYYoqc/3MMAYsDNqGpzSDxUfTbfXHSv40ZlbcrrTX1yX3rrWSmpnnlJCQyvwY+dbp+Y6VyTcCWPwdJxpU+GmcQ1FnElKYHMWr/SMCn1zX60JY5w3ltB0ikTSUQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nV+GKxMi6wEV81cI15ts2pcWt1ZsXMZS6AYMFoPnP5U=;
+ b=1mxPSUN7hXPhNWoaw/l5PLHwal2+B8nhqkjVJEaJoCN5eb0W9CE2WM8l6uTvPF2ji9EqYwwNiHZh8owB1lLJOiQOHcDPKt+PHri/gBCHMpqOeQNzI0KxDdeiDCrvrNlyDVbinPgFe6PybiERzxG00mcblJt+dwxqfHht9LYUSQg=
+Received: from BY5PR03CA0003.namprd03.prod.outlook.com (2603:10b6:a03:1e0::13)
+ by CY5PR12MB6623.namprd12.prod.outlook.com (2603:10b6:930:41::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 08:36:07 +0000
+Received: from SJ1PEPF000037A6.namprd04.prod.outlook.com
+ (2603:10b6:a03:1e0:cafe::8f) by BY5PR03CA0003.outlook.office365.com
+ (2603:10b6:a03:1e0::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 08:36:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ1PEPF000037A6.mail.protection.outlook.com (10.167.244.138) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:36:06 +0000
+Received: from tapi.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 02:36:02 -0600
+From: Swapnil Sapkal <swapnil.sapkal@amd.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <babu.moger@amd.com>,
+	<fenghua.yu@intel.com>, <shuah@kernel.org>
+CC: <Dave.Martin@arm.com>, <james.morse@arm.com>, <peternewman@google.com>,
+	<eranian@google.com>, <tan.shaopeng@fujitsu.com>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<x86@kernel.org>, <swapnil.sapkal@amd.com>
+Subject: [PATCH v6 3/5] selftests/resctrl: Add support for MBM and MBA tests on AMD
+Date: Tue, 1 Dec 2026 08:34:24 +0000
+Message-ID: <20261201083426.26730-4-swapnil.sapkal@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201083426.26730-1-swapnil.sapkal@amd.com>
+References: <20261201083426.26730-1-swapnil.sapkal@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,49 +109,304 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A6:EE_|CY5PR12MB6623:EE_
+X-MS-Office365-Filtering-Correlation-Id: ceba9f8a-5591-454c-5ed7-08df4f8624a3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|3023799007|56012099006|261026121527099003|261021123027099003|10067099003|261028144727099003|261021121427099003|261022075727099003|261102123227099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	ibpqxSOzIxTX3pPhrBKMdSdI/0JCop1HM2yxK2Aw3ZW2XjSzZOS6MFg6KD8aITKQOP/cLFv6jZVPOORVMA2rAEx1a45hcdy7x3pSO7ZI5CLQif/w3lm7toTo6Rn1zbfOvxmBjZZ9DeNszD03glLCbScEvZRefzRWEem9Fsm/tzHow7CP2VDJbCvQI2GxZdtkHj4YuzYRmMgBrPqO2TU7AicW36SFsxnNs7E1aFwujYClzjaC+xqS0DYz0UC5ht5voN3PmhQ89wh8t4SIuiHT2OJ1ZsnYwdKtgL4X4ZlEdEiX0PVxefnQ4iXjZ8+5z3WU6GxE9rePgZsDVkEvhDbGW1JSittNIefdhO+LerL32zzLgLVCRot8uzv2B2Vbhl41R3/QwFxror3MSgGqNBPCgzT7XEQqF3LD2IWOFKXBxJ6bvsFBCMFxVVlCvJjUk4lsPMw/lSSuW1rb9ZWaiVSDG5Vahc2lO9afU4U+8mcw2l2R/vxfdljRCHgHy3sEaR9nCd9xrYcA9xRvO1TRgaO6A45Uhh4IHg7Yjz6jOF26M3s9S1a1WOKigReQmPdbzhRPP7CeBBg70jAGBxlB/FWAnjlRJE20/nK8s+HrSlfNPd4Si0cE+Lv82WEo7Tg2F/nAzPRv0PqPVgg+yvdcO1j4GRuSXwqbQH96bp0yQnuJ5Y1hMwvJ1NlkWs0+wNVrnMxQwWr6GkFFii0NO0kQCiP1Bg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(261026121527099003)(261021123027099003)(10067099003)(261028144727099003)(261021121427099003)(261022075727099003)(261102123227099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	sIv5XpKKGnokhIjplaa8RpuV27NangAuIQiZKKf/RxgS1+sBXxT/92kk3bDd/RchOXHM7Dm0VvzQom1an5HbB3QXbOfvHQ47oZVNfnuYTo/pGf86vrrQeJ7KphI5jZ26MJCQwJaR1t8j7keHZC1PYrngtkNc3qca51GIyXDwjBgfei++GgPRmAvF6hrQJg8wswaMC6SNF1471H2LU+WncgEo5Hmw46m5aG3sgXndXpDzcneHY31qhVhvLyWeFGvLzOOzSdND/HW87UUQRjeRgA5Y0E/qvRlb//UlUYh4cEwgPR2c7UvjqoA8HU0lw7OggkNGoP0nYnZLEbZwFo+ikq0C5qJEUHJxKvVHApSz7wnyxmYLTscYvSavXd+mHT2r5uJNBJE4R6R4W9N2qZrZ4ByfbcwTreKUljCyoR0OUIyJbhQVQ+F38kNmzGBapOns
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:36:06.7505
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ceba9f8a-5591-454c-5ed7-08df4f8624a3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037A6.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6623
 
-Hi,
+From: Babu Moger <babu.moger@amd.com>
 
-On Mon, 19 Oct 2026 21:52:01 +0000, Igor Velkov wrote:
-> The PCF8563 on the OLED/RTC add-on board drives its interrupt output
-> to GPIOX_5, pin 4 of the P1 header, but the rtc node does not describe
-> it. The alarm interrupt is therefore never delivered and cannot wake
-> the board.
-> 
-> Describe the line as a level-low interrupt of the GPIO interrupt
-> controller.
-> 
-> [...]
+The MBM and MBA tests validate the resctrl memory bandwidth numbers
+against the memory controller performance counters. On Intel these are
+the iMC (Integrated Memory Controller) counters and the read event and
+umask are discovered from the PMU's sysfs event files.
 
-Thanks, Applied to https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git (v7.5/arm64-dt)
+Commit 25e56847821f ("perf/x86/amd/uncore: Add memory controller
+support") added support for the UMC (Unified Memory Controller) perf
+events on AMD. Unlike Intel, the UMC PMU does not expose the CAS command
+events via sysfs, so program the read event directly:
+Number of CAS commands sent for reads: EventCode = 0x0a, umask = 0x1.
 
-[1/1] arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt
-      https://git.kernel.org/amlogic/c/49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
+Keep all the vendor detection contained in enumerate_mcs() and dispatch
+to a vendor specific routine to initialize the counter configuration.
+Only reading the counter's perf "type" is common to both vendors, so
+factor that out into a shared helper.
 
-These changes has been applied on the intermediate git tree [1].
+On AMD each memory controller (UMC) is exposed as its own PMU
+(amd_umc_<n>) that is tied to a specific NUMA node, whereas on Intel
+opening an iMC event on the benchmark CPU always resolves to the local
+memory controllers. A UMC PMU can only be opened from a CPU that belongs
+to the same node and returns -ENODEV otherwise. The benchmark is bound
+to a single CPU for the duration of the test, so a UMC that cannot be
+opened will never become usable. Drop such memory controllers from
+mc_counters_list so that later runs do not retry them and the remaining
+users of the list can rely on every entry being valid. This both avoids
+the perf_event_open() failure and matches the local traffic accounted by
+mbm_local_bytes.
 
-The v7.5/arm64-dt branch will then be sent via a formal Pull Request to the Linux SoC maintainers
-for inclusion in their intermediate git branches in order to be sent to Linus during
-the next merge window, or sooner if it's a set of fixes.
+Signed-off-by: Babu Moger <babu.moger@amd.com>
+Co-developed-by: Swapnil Sapkal <swapnil.sapkal@amd.com>
+Signed-off-by: Swapnil Sapkal <swapnil.sapkal@amd.com>
+---
 
-In the cases of fixes, those will be merged in the current release candidate
-kernel and as soon they appear on the Linux master branch they will be
-backported to the previous Stable and Long-Stable kernels [2].
+v5->v6:
+    - Named the function pointer read_from_mc_dir to avoid the unnecessary
+      churn at the call site. (Reinette)
+    - Drop memory controllers that fail perf_event_open() with -ENODEV from
+      mc_counters_list instead of leaving them with fd == -1. The benchmark
+      is bound to a single CPU, so such a counter can never become usable.
+      This avoids retrying them on every measurement and lets the remaining
+      list walkers rely on every entry being valid, removing the fd checks
+      in do_mc_read_mem_bw_test() and get_read_mem_bw_mc() and the 'opened'
+      tracking (now list_empty()). (Reinette)
 
-The intermediate git branches are merged daily in the linux-next tree [3],
-people are encouraged testing these pre-release kernels and report issues on the
-relevant mailing-lists.
+v4->v5:
+    - Reworked for the linked-list counter management and the AMD per-node
+      UMC PMU topology.
 
-If problems are discovered on those changes, please submit a signed-off-by revert
-patch followed by a corrective changeset.
+ tools/testing/selftests/resctrl/resctrl_val.c | 123 ++++++++++++++----
+ 1 file changed, 101 insertions(+), 22 deletions(-)
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git
-[2] https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-[3] https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-
+diff --git a/tools/testing/selftests/resctrl/resctrl_val.c b/tools/testing/selftests/resctrl/resctrl_val.c
+index a97604e33609..8e96a67b63ab 100644
+--- a/tools/testing/selftests/resctrl/resctrl_val.c
++++ b/tools/testing/selftests/resctrl/resctrl_val.c
+@@ -11,6 +11,7 @@
+ #include "resctrl.h"
+ 
+ #define INTEL_IMC		"uncore_imc_"
++#define AMD_UMC			"amd_umc_"
+ #define READ_FILE_NAME		"cas_count_read"
+ #define DYN_PMU_PATH		"/sys/bus/event_source/devices"
+ #define SCALE			0.00006103515625
+@@ -94,12 +95,8 @@ static int open_perf_read_event(int cpu_no, struct mc_counter_config *mc_counter
+ 	mc_counter->fd = perf_event_open(&mc_counter->pe, -1, cpu_no, -1,
+ 					 PERF_FLAG_FD_CLOEXEC);
+ 
+-	if (mc_counter->fd == -1) {
+-		fprintf(stderr, "Error opening leader %llx\n",
+-			mc_counter->pe.config);
+-
+-		return -1;
+-	}
++	if (mc_counter->fd == -1)
++		return -errno;
+ 
+ 	return 0;
+ }
+@@ -183,16 +180,14 @@ static int parse_mc_read_bw_events(char *mc_dir, unsigned int type)
+ 	return ret;
+ }
+ 
+-/* Get type and config of an MC counter's read event. */
+-static int read_from_mc_dir(char *mc_dir)
++/* Get the perf "type" of a memory controller counter. Shared by all vendors. */
++static int get_mc_counter_type(const char *mc_dir, unsigned int *type)
+ {
+ 	char mc_counter_type[PATH_MAX];
+-	unsigned int type;
+ 	int path_len;
+ 	FILE *fp;
+ 	int ret;
+ 
+-	/* Get type of MC counter */
+ 	path_len = snprintf(mc_counter_type, sizeof(mc_counter_type),
+ 			    "%s%s", mc_dir, "type");
+ 	if (path_len >= sizeof(mc_counter_type)) {
+@@ -206,12 +201,29 @@ static int read_from_mc_dir(char *mc_dir)
+ 
+ 		return -1;
+ 	}
+-	ret = fscanf(fp, "%u", &type);
++	ret = fscanf(fp, "%u", type);
+ 	fclose(fp);
+ 	if (ret <= 0) {
+ 		ksft_perror("Could not get MC type");
+ 		return -1;
+ 	}
++
++	return 0;
++}
++
++/*
++ * Intel: get type and config of an iMC counter's read event. The read event
++ * and umask are discovered from the PMU's sysfs event files.
++ */
++static int read_from_intel_mc_dir(char *mc_dir)
++{
++	unsigned int type;
++	int ret;
++
++	ret = get_mc_counter_type(mc_dir, &type);
++	if (ret)
++		return ret;
++
+ 	ret = parse_mc_read_bw_events(mc_dir, type);
+ 	if (ret) {
+ 		ksft_print_msg("Unable to parse bandwidth event and umask\n");
+@@ -222,10 +234,42 @@ static int read_from_mc_dir(char *mc_dir)
+ }
+ 
+ /*
+- * Discover the properties of the available MC (Memory Controller)
+- * counters in support of needed performance measurement via perf. For each MC
+- * counter get it's type and config. Also obtain each counter's event and umask
+- * for the memory read events that will be measured.
++ * AMD: get type and config of a UMC counter's read event. The UMC PMU does
++ * not expose the CAS command events via sysfs, so program them directly:
++ * Number of CAS commands sent for reads: EventCode = 0x0a, umask = 0x1
++ */
++static int read_from_amd_mc_dir(char *mc_dir)
++{
++	struct mc_counter_config *mc_counter;
++	unsigned int type;
++	int ret;
++
++	ret = get_mc_counter_type(mc_dir, &type);
++	if (ret)
++		return ret;
++
++	mc_counter = calloc(1, sizeof(*mc_counter));
++	if (!mc_counter) {
++		ksft_perror("Unable to allocate memory for MC counters");
++		return -1;
++	}
++
++	mc_counter->type = type;
++	mc_counter->event = 0xa;
++	mc_counter->umask = 0x1;
++	list_add(&mc_counter->entry, &mc_counters_list);
++
++	return 0;
++}
++
++/*
++ * Discover the properties of the available MC (Memory Controller) counters.
++ * On Intel the memory controller is called Integrated Memory Controller (iMC)
++ * and on AMD it is called Unified Memory Controller (UMC). Discover the
++ * properties of the available counters in support of needed performance
++ * measurement via perf. For each MC counter get it's type and config. Also
++ * obtain each counter's event and umask for the memory read events that will
++ * be measured.
+  *
+  * Enumerate all these details into a linked list of structures.
+  *
+@@ -233,6 +277,7 @@ static int read_from_mc_dir(char *mc_dir)
+  */
+ static int enumerate_mcs(void)
+ {
++	int (*read_from_mc_dir)(char *mc_dir);
+ 	char mc_dir[512], *temp;
+ 	struct dirent *ep;
+ 	char *sysfs_name;
+@@ -241,6 +286,10 @@ static int enumerate_mcs(void)
+ 
+ 	if (get_vendor() == ARCH_INTEL) {
+ 		sysfs_name = INTEL_IMC;
++		read_from_mc_dir = read_from_intel_mc_dir;
++	} else if (get_vendor() == ARCH_AMD) {
++		sysfs_name = AMD_UMC;
++		read_from_mc_dir = read_from_amd_mc_dir;
+ 	} else {
+ 		ksft_print_msg("Unsupported vendor\n");
+ 		return -1;
+@@ -254,8 +303,9 @@ static int enumerate_mcs(void)
+ 				continue;
+ 
+ 			/*
+-			 * mc counters are named as "uncore_imc_<n>", hence
+-			 * increment the pointer to point to <n>.
++			 * MC counters are named as "uncore_imc_<n>" on Intel
++			 * and "amd_umc_<n>" on AMD, hence increment the pointer
++			 * to point to <n>.
+ 			 */
+ 			temp = temp + strlen(sysfs_name);
+ 
+@@ -277,7 +327,9 @@ static int enumerate_mcs(void)
+ 		}
+ 		closedir(dp);
+ 		if (list_empty(&mc_counters_list)) {
+-			ksft_print_msg("Unable to find MC counters\n");
++			ksft_print_msg("Unable to find memory controller counters\n");
++			if (get_vendor() == ARCH_AMD)
++				ksft_print_msg("Try loading amd_uncore module\n");
+ 
+ 			return -1;
+ 		}
+@@ -334,16 +386,43 @@ static void perf_close_mc_read_mem_bw(void)
+  */
+ static int perf_open_mc_read_mem_bw(int cpu_no)
+ {
+-	struct mc_counter_config *mc_counter;
++	struct mc_counter_config *mc_counter, *tmp;
+ 	int ret;
+ 
+ 	list_for_each_entry(mc_counter, &mc_counters_list, entry)
+ 		mc_counter->fd = -1;
+ 
+-	list_for_each_entry(mc_counter, &mc_counters_list, entry) {
++	list_for_each_entry_safe(mc_counter, tmp, &mc_counters_list, entry) {
+ 		ret = open_perf_read_event(cpu_no, mc_counter);
+-		if (ret)
+-			goto close_fds;
++		if (!ret)
++			continue;
++
++		/*
++		 * On AMD each memory controller (UMC) has its own PMU that is
++		 * tied to a specific NUMA node, unlike Intel where opening an
++		 * iMC event on the benchmark CPU always resolves to the local
++		 * memory controllers. A UMC PMU can only be opened from a CPU
++		 * that belongs to the same node and returns -ENODEV otherwise.
++		 * The benchmark is bound to a single CPU for the duration of
++		 * the test, so a UMC that cannot be opened now will never be
++		 * usable. Drop it to measure only the memory controllers local
++		 * to the benchmark. This matches what mbm_local_bytes accounts
++		 * for on the resctrl side.
++		 */
++		if (ret == -ENODEV && get_vendor() == ARCH_AMD) {
++			list_del(&mc_counter->entry);
++			free(mc_counter);
++			continue;
++		}
++
++		ksft_print_msg("Error opening memory bandwidth performance counter: %s\n",
++			       strerror(-ret));
++		goto close_fds;
++	}
++
++	if (list_empty(&mc_counters_list)) {
++		ksft_print_msg("Could not open any memory controller counters\n");
++		goto close_fds;
+ 	}
+ 
+ 	return 0;
 -- 
-Neil
+2.43.0
 
