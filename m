@@ -1,69 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137111;
-	b=cHxQNHJ4hmDwvhao+6eRCWzseNhFPvuNGx0XDtbxyOf2/sHnlS/Cw+gA1Ri3Nv86nXWN
-	 ozHsdXEJ7r5SttlPbegKYwFJi2gsU+imYItyKp7NF1PeuwH1daXQZ6SeJGycBtZXC0erB
-	 HG8m7/cJMwnXQuVDrdWHtmXaKHw5iXH5Z9XJFoU3ESCLZzUtWVCtXomRowHqXVMkwhTdb
-	 AJnQE/H1nn7sa/yHukrDpzrhc2/gAq7lZmP/yOytGXKKHn8ZGfNbtUZhrJvZaHpw+293P
-	 +QeH+zy3l5m9/6N7nxz3CUKLTI1xW3B4Wllvz+Wv/fYWnu5EjlKAkQvmx5TTmyuSRaA==
+	t=1796137115;
+	b=fPicOE3eUKtsz3rjiSP8el4CTaSIlk68fj7nXhY7/M53XOYC8vwZsffVcn+Pc66OVS9i
+	 G1XrYfs0XZD9ONBnHLSkzWKwwHl7g9oO/Uiq10z39KyRbZmMYX0wJ+aqGNgm6jNBm2TTW
+	 u+jntNvyY1aaZdp8m0SA4R7P8bGpmwgSZSTbNclkUYZmTZO1Lx8iiMEd+I9hDjsEkhS5c
+	 69Vsc4E/PMvWC8gUSvuxDDk++a+ws22olyK5S+XDjyJJgzuLdrJ6sNuKHq0l2x9XvIn7j
+	 szYw8eEWM5F6k36KzvWhj7Qn921Q8tKa7YUKh7wIEEpcpfLK/v5qj63k2lpQzNxT0zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137111;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KgYVYtB0N73y1IXDQszQFAd71Q45VxKMxTpfGO+XPvM=;
-	b=F737fX8YAPDr7EhQdFd+KRQPP3xNBu8Yvh+nYvoW0uXoQXWJKREXTdNha2C0uoyF4Mk3
-	 fQVdg3sEh3Y+nhUHuVRGV+FNyIX/pS9GHIBf5FNKzH+nbZ1H1YFl6uzXDVmU3WzYJfuY7
-	 QEJBdsLRGvy/UKqZRp/7jWgVi5HECTESnUW8bTzuiXv1yLl/RUU6yVQ8gCHgkjXWGrcQK
-	 2weZTcZ/Bxzz7X8v7Pz7+hcvJmdnjlZQ6ChcG1kM1r+5CgSOjulQlcx8MevcaK4q4JySU
-	 Wr7Lu3DcBSU+6NmwozN19OfOUQIYwi24CfzYsVwFZzyDPwlzvt+yAO8Djlm6Nh0XNXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EC0ehaQVn4VUcvXcOWBfss86TQ5nCPEQxdfoepXA5Vo=;
+	b=U+TbqQK+lNdfT6Gltae5wqBWuiGuGdissin+gMQRVihL2GKluoVAnBHAMdr1rzmDvojg
+	 aJGkKPlDl+0mEs7JWLKPN/h5CFRQ0xECN6VJ6xuyJSF/4mtZdmbCjgKtldpBKWhgfTI8B
+	 jjdD6IORueXJN6ikK4RLDPwNtTCCPzwMhi2hgoCcxFxCCwgxMRLkEPOCWbgbRozkEH71e
+	 RTx2HZ+UHFFiQifdTLJUGMEmaM+bT+C0uGDEZ82Ek96Xjp1tbSthQAbhwhp5OadgZs2Fn
+	 WuJk14loGQjG9rsPNG3QlCdfNMS27B3cPh35C72kjNmy3JjQ8Z1trp43s/A1NIFd18A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khSSKRY0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OjAWpeL;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFB0606A688;
-	Tue,  1 Dec 2026 14:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148F5606A332
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:58:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148F5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khSSKRY0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6621F00932;
-	Tue,  1 Dec 2026 14:58:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137110;
-	bh=KgYVYtB0N73y1IXDQszQFAd71Q45VxKMxTpfGO+XPvM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=khSSKRY0j4g6FeKGknp5npQXgYNywl0AYqWWN9UHyiTug16YPQaoWlGcywF5l9vgg
-	 QLbr3HCGUPLJMDetywJ2aMoEe9TEsVMdvnfAt+qGuDGGpo8pM21GY8iGNEH5LtW9lR
-	 BB5zw2izlfrKAI8w5z64otmPWTfq/04Px/BIZNpU0+n/Tx8q5vNfuVYmcY5zFV38Lr
-	 tWkhudxyOq5tuZLlaQ+yxIkV259nyuQf9lmrQI1eGFpcgd8Pxu39stmc3IRnYGkn3Q
-	 cYBQELdRpYc8+VP2xMnmhUliMiQoTsfURJ7HdGbulxUSlGUL0QSlHnQR3O6orYTC+M
-	 ZsWdB+gCFx77Q==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v3 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-Date: Tue,  1 Dec 2026 22:37:53 +0800
-Message-ID: <20261201143753.13916-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261201143753.13916-1-jszhang@kernel.org>
-References: <20261201143753.13916-1-jszhang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0OjAWpeL
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e3b22e971so6142129f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:58:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796137113; x=1796741913; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EC0ehaQVn4VUcvXcOWBfss86TQ5nCPEQxdfoepXA5Vo=;
+        b=0OjAWpeLFBumxXv1+wNgCbnODB+2U+psGGJq3GDNVdIa1cm0MqgZKGgcU+bg4CP9Kz
+         p5w7OSPeJ/SguoEx3VIo7ypgOT9XQnB+dut/AsU03CjsGzoyXdQekQqNVipkquo6ATsl
+         NcYF8koP/XrFWTEAG8I15Lyzkqwf9mRVxsCw5k+sKcOYqvoMW0CAntQ+u8sEHvd+k/YJ
+         dgQYI5Q8YDc15LUkTvKph1tQE68sH5pSJLS/P+idr1aw6fEgJCsyKM/8XD8ew6jvWXng
+         Ehi49lxJi43ydAyV+v7TEZ3BhWV9UCUAzBD4GXdRQS+PKSTbsgRbNWwKWMD0DcxAo30U
+         8qkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796137113; x=1796741913;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EC0ehaQVn4VUcvXcOWBfss86TQ5nCPEQxdfoepXA5Vo=;
+        b=sPzQSKeLKTAll1TtP8sOIbo1zWugjxmiGmG7sFDh+TWOQURrDkZnthWh9hSMyJKSIw
+         5fCj/IDSQQI4kbvG7vJjGkbaJGA+G12rwxbxScpSBmrpjiGz+tSDCltQElmnBypIRw1R
+         7MjnJzE37IGzojfvmOLaTcRRBVhpgUZsf2UIq08YH1Rhne2WvwKXK88OFJH+MqD7a6fO
+         KIEsPLos4aciLXHt9CWdS4mvLt2QQP1vEHfF3bpQBrJYbCx52iYdNJ03QRECWIFqx0Ju
+         0OVZUDTkNKwG9glEdOcloloPb3bo7SaTI7vzAhDtTjZ2FYekdK8BbBAHY4+8njonRDNr
+         lbug==
+X-Forwarded-Encrypted: i=1; AL+hErHEVZhgNH/91lWRk6OmZHgPXCRUP4lIn52NvCnquBlNH+UWDW0gq+l2BEUisR7y+qrZ+PFcRWnsZiplods=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ksW9KqWttMb/3fJvkhHPRDNUVCKWlUQF+pRvOHHKPs5oKB9go
+	ziWOiRLlK8RfY5kaiXcRdEPgn+lI2mTw4k77WyMFm7rxh8rH7CdYbnGm
+X-Gm-Gg: AZFdTZdSplAUesB0VoTI7Vmzm6B2QcXHWv/SDeGPZgqZ/YGAJKB4ImX47+CqZNCTIuT
+	p4Mj9LPt5S3xhHC2xZmvD/KBAjoNUw7TcPn6zxoRgBrRLro0jxa+IkNtANfQSM5AtJJRVmaoeTg
+	4O1DN3osbOwfPMf4H3puT76c5wwkDTpLF62bTYmMEhAO709tHZAv5mbMWqnV5ZNvtmBds/Kcn4l
+	pG0cQ58GZTKiLulRInoGhFk7d1DTPKnluyn5i2qn2XId+ehUTOaAGDi+kNaT8mrvZT6oyHN3Y6v
+	FpvGXw+W8YlPAym6XD7exzve6/oo+siM7SIrH5aL7HDVfGl6aHIOWbDiEFWp2wvpLV9NLaaygh1
+	dziG0d69RuV4hyYUuRqPNQS52Ggi9shYWivdOAvXX7xXQkzx07WMkEdC5+jObYz2va7u9MTTPWx
+	KdFwqGUopKdO9j7ziCLCMyU7gS8CF9XOpVCb6hsM0Q9mtsyBQ4EVc2SsxdLjj/sO9Swog1bVWZD
+	KSZKP/yx0uNNaGEVaXtNNK9Y1Da3QdI8MdckSskORy0OFyNQ+uDNNbxJ0gD3qrOv68hU+WBE5iQ
+	YOYZLJN9leAB5RUD68oz9s3nwLT/gzXntOF7m21e+iaMBpakxjv6RawFWD+TMGU6
+X-Received: by 2002:a05:6000:2c13:b0:48d:f95e:6e8 with SMTP id ffacd0b85a97d-4abab02d26emr68917770f8f.1.1796137113311;
+        Tue, 01 Dec 2026 06:58:33 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm72096675f8f.3.2026.12.01.06.58.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:58:33 -0800 (PST)
+Date: Tue, 1 Dec 2026 14:58:31 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
+ <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan
+ Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
+ <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261201145831.7d897df2@pumpkin>
+In-Reply-To: <20261201144804.6a0270d5@pumpkin>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<20261126112714.021a3e66@pumpkin>
+	<aw7LJHdBGG1IOY5S@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+	<20261201144804.6a0270d5@pumpkin>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,242 +112,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Add dwmac glue driver to support the DesignWare-based GMAC controllers
-in the Synaptics SL2610 SoC.
+On Tue, 1 Dec 2026 14:48:04 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 183 ++++++++++++++++++
- 3 files changed, 195 insertions(+)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> On Tue, 1 Dec 2026 19:22:06 +0530
+> "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+> 
+> > On Thu, Nov 26, 2026 at 11:27:14AM +0000, David Laight wrote:  
+> > > On Wed, 25 Nov 2026 23:10:22 +0530
+> > > "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+> > >     
+> > > >  
+> > > > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> > > > +union __u128_halves {
+> > > > +	u128 full __mode(PTI);
+> > > > +	struct {
+> > > > +		u64 low, high;    
+> > > 
+> > > There seems to be a mismatch between the register order that PTI
+> > > assigns and the one that C uses.
+> > > It might be less confusing to swap low and high in the above
+> > > and only use 'full' (probably renamed) in the asm statement.
+> > >     
+> > 
+> > I can swap high and low here to indicate that it maps to the big-endian
+> > register layout if that makes it less confusing.  
+> 
+> But AFICT it doesn't (if I believe the AI from google for "ppc64le lq word order".
+> The high bits (from EA + 8) end up in the even register and the low bits
+> (from EA) in the odd register.
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749c0c..79ffebcaba0e 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-+++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-@@ -310,6 +310,17 @@ config DWMAC_SUN55I
- 	  stmmac device driver. This driver is used for A523/T527
- 	  GMAC200 ethernet controller.
- 
-+config DWMAC_SYNA
-+	tristate "Synaptics SL2610 DWMAC support"
-+	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-+	select MFD_SYSCON
-+	help
-+	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-+	  This configures the PHY interface through the system controller.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called dwmac-syna.
-+
- config DWMAC_THEAD
- 	tristate "T-HEAD dwmac support"
- 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..d132353e9403 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
- obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
- obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
- obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-+obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
- obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
- obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
- obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-new file mode 100644
-index 000000000000..b245c6cbed99
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-@@ -0,0 +1,183 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics DWMAC platform driver
-+ *
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/list.h>
-+#include <linux/module.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "stmmac_platform.h"
-+
-+#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-+#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-+#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-+
-+#define SYNA_RGMII0_CTRL	0xa18
-+#define SYNA_RGMII1_CTRL	0xa3c
-+#define SYNA_TW_PORT_CTRL	0xa04
-+#define SYNA_MDIO_MASTER_SEL	BIT(4)
-+
-+struct syna_dwmac {
-+	struct plat_stmmacenet_data *plat;
-+	struct regmap *regmap;
-+	u32 rgmii_ctl;
-+	struct device *dev;
-+	struct list_head mdio_owner;
-+};
-+
-+/* Protect the list of MDIO providers, keyed by their shared syscon regmap. */
-+static DEFINE_MUTEX(syna_mdio_lock);
-+static LIST_HEAD(syna_mdio_owners);
-+
-+static void syna_dwmac_release_mdio(void *data)
-+{
-+	struct syna_dwmac *dwmac = data;
-+
-+	guard(mutex)(&syna_mdio_lock);
-+	list_del(&dwmac->mdio_owner);
-+}
-+
-+static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-+{
-+	struct syna_dwmac *owner;
-+
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	scoped_guard(mutex, &syna_mdio_lock) {
-+		list_for_each_entry(owner, &syna_mdio_owners, mdio_owner) {
-+			if (owner->regmap == dwmac->regmap)
-+				return dev_err_probe(dwmac->dev, -EINVAL,
-+						     "Shared MDIO bus already owned by %s\n",
-+						     dev_name(owner->dev));
-+		}
-+
-+		list_add(&dwmac->mdio_owner, &syna_mdio_owners);
-+	}
-+
-+	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio,
-+					dwmac);
-+}
-+
-+static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-+{
-+	struct syna_dwmac *dwmac = bsp_priv;
-+	u32 phyif;
-+
-+	switch (phy_intf_sel) {
-+	case PHY_INTF_SEL_RMII:
-+		phyif = CTL_PHY_INTF_RMII;
-+		break;
-+	case PHY_INTF_SEL_RGMII:
-+		phyif = CTL_PHY_INTF_RGMII;
-+		break;
-+	default:
-+		dev_err(dwmac->dev, "unsupported phy interface %s\n",
-+			phy_modes(phy_intf_sel));
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-+}
-+
-+static int syna_dwmac_init(struct device *dev, void *priv)
-+{
-+	struct syna_dwmac *dwmac = priv;
-+	u32 mdio_sel;
-+
-+	/* Only the MAC providing the shared MDIO bus selects its master. */
-+	if (!dwmac->plat->mdio_node ||
-+	    !of_device_is_available(dwmac->plat->mdio_node))
-+		return 0;
-+
-+	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-+	switch (dwmac->rgmii_ctl) {
-+	case SYNA_RGMII0_CTRL:
-+		mdio_sel = 0;
-+		break;
-+	case SYNA_RGMII1_CTRL:
-+		mdio_sel = SYNA_MDIO_MASTER_SEL;
-+		break;
-+	default:
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Unknown Ethernet interface register %#x\n",
-+				     dwmac->rgmii_ctl);
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-+				  SYNA_MDIO_MASTER_SEL, mdio_sel);
-+}
-+
-+static int syna_dwmac_probe(struct platform_device *pdev)
-+{
-+	struct stmmac_resources stmmac_res;
-+	struct plat_stmmacenet_data *plat;
-+	struct syna_dwmac *dwmac;
-+	int ret;
-+
-+	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to get resources\n");
-+
-+	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-+	if (IS_ERR(plat))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-+				     "dt configuration failed\n");
-+
-+	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-+	if (!dwmac)
-+		return -ENOMEM;
-+
-+	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-+							     "syna,syscon", 1,
-+							     &dwmac->rgmii_ctl);
-+	if (IS_ERR(dwmac->regmap))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-+				     "Failed to get syscon regmap\n");
-+
-+	dwmac->dev = &pdev->dev;
-+	dwmac->plat = plat;
-+	plat->bsp_priv = dwmac;
-+	plat->init = syna_dwmac_init;
-+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-+
-+	ret = syna_dwmac_claim_mdio(dwmac);
-+	if (ret)
-+		return ret;
-+
-+	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-+}
-+
-+static const struct of_device_id syna_dwmac_match[] = {
-+	{ .compatible = "syna,sl2610-dwmac" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-+
-+static struct platform_driver syna_dwmac_driver = {
-+	.probe = syna_dwmac_probe,
-+	.driver = {
-+		.name = "syna-dwmac",
-+		.pm = &stmmac_pltfr_pm_ops,
-+		.of_match_table = syna_dwmac_match,
-+	},
-+};
-+module_platform_driver(syna_dwmac_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-+MODULE_LICENSE("GPL");
--- 
-2.55.0
+But that doesn't match a test I just did on godbolt.
+If the order is backwards then you do need to swap low and high
+and only use 'full' (aka full_partially_be) for the asm constraint.
+
+David
+
+> 
+> I suspect (as in the other email I just sent) that when you do:
+> 	u128 x;
+> 
+> 	asm(... : "=r" (x))
+> you are getting the register that holds the low bits of 'x'.
+> But you want the one containing the high bits so that you can use L[]
+> to reference the low bits.
+> The code might appear to work because on a function call the lower
+> register contains the low bits; so, if the register isn't reused,
+> L[x] will be the high bits.
+> 
+> You might be able to tell which registers gcc thinks are 'live'
+> by adding one to the clobber list.
+> You can't add one that is in use; so it should force an alternative
+> register allocation.
+> 
+> David
+> 
+> 
+>  
 
