@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796131766;
-	b=rzjSc33Vh0I1xnYgPwDStmKYBVjLjYnq7X6X/LJ2eEVzCIx5x5BDGXZnZpQhxpK0PTxd
-	 uoDNdwWocPmHrFPsM55SXN700Lby0N623vgpAgpOao9deE/t5gcwljHU+oFH7M7MGemnO
-	 bfne6B9Hz5/ERdKjenUAaK4RD0P65nLfJVhP970LXrGnlrwEWsI04t46ax4qG7wRkHbYw
-	 iBYOgkKlEihqZQ2a+s8lampNjkFoHfe4AgS28sotzhjmOTqxF21TFaCN30HQwZMOtC/sN
-	 7+DYru12TO8+GJRt9y0wxS1R+dqHajGUc3Zzdnu4D6ge19hwWUDYexkodRD6S2Hcn6A==
+	b=hviLlNA7VAnJzRikXAFmJSBQ40UTGqggx0a4PdQRy9+YlZIqglAa7itlY74+GTQ8ziwq
+	 +fyVFk6CKfm68QA2c7BBLFMN0iGjkGV2Uy1S1TKqVPCmESSIGWI8vQV2vQKWqP+1KVg8F
+	 PihdugGLBfzAjjOXv3/TiaYtTKDKrsiRXF+xynH38IRvN1zQBPAek/CX2DeHmI9WvEfwS
+	 bwobP+drLK6DUF8u5os1wR06gFvKX5BzWVn+IMMsH6pzz38MlVu/aYhnvbxA6B8TBCRK1
+	 jagh5fJXIzF2PglVlz1p6TQwmTssYhwPqme2WXpIuteA0K2vEevoIlIe5F2kpot7X2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796131766;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=bue1ZScmwT0U1RKsiJTHeIDLoyMcr4RbrUPbQVtKSO4=;
-	b=zLmuIxlqYBmHY16kcOp7wo4VDkCS25Y4Gyta6pjyOBnO4AfXiCUV2/R8bJ3F911WpDyx
-	 YcarUYS0P4M7AeVPdXT8UjoTRcyPstUyQkiQnbKLTwAgVEnrEci8c0xef6uaB4TCT1gqe
-	 etubxxK6VzoOtCP1roUcUjPQwm+d1cKr+oalzdVxeSleH8w5t5TxtkHj8An//C9jBWRsh
-	 Uv8DjhVhe8hXQN6eiX7z7sRV2E+UN5gXGZL70m65+FgEbqxhOT5xnXoCWrJo2FTgFWJJ3
-	 1U/ILXoLBDtTWzSJf98hA/cv0rdPA745Rmv0cCJV8kliw3tMbqetde5MS32YxZ2nq8g==
+	bh=HtinyaDsPBhkKMLuWPgT5c6b91lTGYyj8mx4Gw3c5zI=;
+	b=H2X50OxP5n8AkRVvSBL7KYF9azpfXcGwXsJNTV39xCVRp9m8+cfgxRsxVRbNyKa1lvCu
+	 A5RKsoIk5WjoZxYOZgjf20rFNrDlj3h0KBDZrzJUKMeuL/poZe0ZIhqfLkZThfx7ajpEr
+	 ZFa3guuycu22U85xcHT/LoknJujtw/UJC8iSf2Ayv6+DOewD0qvscD0AXmFxtE59/SJwn
+	 5+w/o6cGbhXZ9XxHr2NPa+Wcvh/EMGIRy+o5q/VR453caI97tALxc+NRMAQK2AcC6eOF/
+	 oBl8u2o1uHKqPFr59g2onjX1sRbZTI/wUhFxexFNk2X9KNWEdUv7ibTyEq/vc7N30Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4202E606A325;
-	Tue,  1 Dec 2026 13:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4202E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9BF606A320;
+	Tue,  1 Dec 2026 13:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F9BF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jf1v45TPGz1c1md;
-	Tue,  1 Dec 2026 21:29:04 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jf1v61mZTz1ylG;
+	Tue,  1 Dec 2026 21:29:06 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id B70D84056B;
+	by mail.maildlp.com (Postfix) with ESMTP id A84DD40574;
 	Tue,  1 Dec 2026 21:29:20 +0800 (CST)
 Received: from ultra.huawei.com (unknown [10.90.53.71])
-	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHveyvyw5roXYmGg--.32601S4;
+	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHveyvyw5roXYmGg--.32601S3;
 	Tue, 01 Dec 2026 21:29:20 +0800 (CST)
 From: Pu Lehui <pulehui@huaweicloud.com>
 To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Alexandre Ghiti <alex@ghiti.fr>,
 	Pu Lehui <pulehui@huawei.com>,
 	Pu Lehui <pulehui@huaweicloud.com>
-Subject: [PATCH bpf-next 2/4] riscv, bpf: Reuse tailcall epilogue across tailcall sites
-Date: Tue,  1 Dec 2026 13:34:02 +0000
-Message-Id: <20261201133404.2227100-3-pulehui@huaweicloud.com>
+Subject: [PATCH bpf-next 1/4] riscv, bpf: Fix forward jump offset calculation during JIT passes
+Date: Tue,  1 Dec 2026 13:34:01 +0000
+Message-Id: <20261201133404.2227100-2-pulehui@huaweicloud.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201133404.2227100-1-pulehui@huaweicloud.com>
 References: <20261201133404.2227100-1-pulehui@huaweicloud.com>
@@ -78,142 +78,228 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:gCh0CgCHveyvyw5roXYmGg--.32601S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxuFyUur1fAFWfZw1xWw48WFg_yoWrCrWkpF
-	WUKwn3CrZYqF1IgF9rJFWDXr1akw4qva43Gr1UC3yFkanFqrWkW3WFk34Y9ry5ury8WrWr
-	XFZ8Kr1fu3WkA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm014x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
+X-CM-TRANSID:gCh0CgCHveyvyw5roXYmGg--.32601S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gw1Dtr4xWr4xuFW3JFykGrg_yoW3JryrpF
+	s5Cr1fArZ0qr1YqF4Utan8ZFyaya1DWw43GrykCrWxCFW2vr1rJ3WYkw4Y9as8Cry8ur18
+	Zrs0vr13uw1DXrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPE14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
 	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
-	8EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AI
-	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
-	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
-	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x0pRHKZLUUUUU=
+	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+	ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I2
+	62IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcV
+	AFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG
+	0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI
+	1lc7CjxVAaw2AFwI0_GFv_Wryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
+	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
+	CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
+	8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73
+	UjIFyTuYvjTRMfOzDUUUU
 X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
 
 From: Pu Lehui <pulehui@huawei.com>
 
-Currently, the RV64 BPF JIT emits a full tailcall epilogue inline at
-every bpf_tail_call() site. For programs with multiple tailcalls,
-duplicating the register restoration and stack unwinding sequences
-bloats the JIT image.
+Running the no_limits/dump selftest on RV64 fails to converge within
+NR_JIT_ITERATIONS (32) passes. The test generates ~560k instructions
+with dense short forward branches that fail to settle in time.
 
-Emit the tailcall epilogue only at the first bpf_tail_call() site and
-record its offset in ctx->tc_epilog_off, then have subsequent tailcall
-sites jump to it after loading the target address. Keeping the normal
-epilogue separate preserves ret (jr ra) for hardware return address
-stack (RAS) prediction and avoids extra instructions on the normal exit
-path. Also rename the fixed_addr parameter of emit_jump_and_link() and
-emit_call() to can_relax to better reflect its meaning.
+In build_body(), ctx->offset[] is updated immediately after emitting
+each instruction. When rv_offset() computes a forward jump, the source
+offset reflects the current pass while the target offset still holds the
+previous pass's value. This cross-pass mismatch inflates forward jump
+distances by the cumulative shrinkage of preceding instructions,
+allowing only a small batch of branches to shrink per pass. Similarly,
+epilogue_offset() mixes the current ninsns with the previous pass's
+epilogue offset.
 
-Tested with synthetic programs containing 10 and 100 distinct
-bpf_tail_call() sites on RV64 (with RVC enabled):
+Fix this by keeping the previous pass's offset intact in ctx->offset[]
+while emitting the current instruction. In rv_offset(), use
+previous-pass offsets for both source and target on forward jumps, and
+current-pass offsets on backward jumps. Also replace epilogue_offset()
+with rv_offset() targeting the end of the program. With this fix,
+no_limits/dump converges in 2 passes.
 
-  Program       Before      After       Savings
-  tailcall_10   1368 B      1272 B      -96 B   (-7.02%)
-  tailcall_100  11816 B     10800 B     -1016 B (-8.60%)
+Furthermore, extend ctx->offset[] to prog->len + 1 entries and record
+the start of each instruction directly instead of shifting the array
+afterward for bpf_prog_update_insn_ptrs().
 
+Fixes: 2353ecc6f91f ("bpf, riscv: add BPF JIT for RV64G")
 Signed-off-by: Pu Lehui <pulehui@huawei.com>
 ---
- arch/riscv/net/bpf_jit.h        |  1 +
- arch/riscv/net/bpf_jit_comp64.c | 19 +++++++++++++++----
- arch/riscv/net/bpf_jit_core.c   |  2 ++
- 3 files changed, 18 insertions(+), 4 deletions(-)
+ arch/riscv/net/bpf_jit.h        | 13 ++-----------
+ arch/riscv/net/bpf_jit_comp32.c |  5 ++---
+ arch/riscv/net/bpf_jit_comp64.c |  5 ++---
+ arch/riscv/net/bpf_jit_core.c   | 31 +++++++++++++------------------
+ 4 files changed, 19 insertions(+), 35 deletions(-)
 
 diff --git a/arch/riscv/net/bpf_jit.h b/arch/riscv/net/bpf_jit.h
-index 3603bbfcb120..28f024b5f722 100644
+index dbe1ac8cd0de..3603bbfcb120 100644
 --- a/arch/riscv/net/bpf_jit.h
 +++ b/arch/riscv/net/bpf_jit.h
-@@ -86,6 +86,7 @@ struct rv_jit_context {
- 	int stack_size;
- 	int tcc_offset;
- 	int stack_arg_sz;
-+	int tc_epilog_off;
- 	u64 arena_vm_start;
- 	u64 user_vm_start;
- };
+@@ -78,8 +78,6 @@ struct rv_jit_context {
+ 	u16 *insns;		/* RV insns */
+ 	u16 *ro_insns;
+ 	int ninsns;
+-	int prologue_len;
+-	int epilogue_offset;
+ 	int *offset;		/* BPF to RV */
+ 	int nexentries;
+ 	int ex_insn_off;
+@@ -133,13 +131,6 @@ static inline void emitc(const u16 insn, struct rv_jit_context *ctx)
+ 	ctx->ninsns++;
+ }
+ 
+-static inline int epilogue_offset(struct rv_jit_context *ctx)
+-{
+-	int to = ctx->epilogue_offset, from = ctx->ninsns;
+-
+-	return ninsns_rvoff(to - from);
+-}
+-
+ /* Return -1 or inverted cond. */
+ static inline int invert_bpf_cond(u8 cond)
+ {
+@@ -228,8 +219,8 @@ static inline int rv_offset(int insn, int off, struct rv_jit_context *ctx)
+ 	int from, to;
+ 
+ 	off++; /* BPF branch is from PC+1, RV is from PC */
+-	from = (insn > 0) ? ctx->offset[insn - 1] : ctx->prologue_len;
+-	to = (insn + off > 0) ? ctx->offset[insn + off - 1] : ctx->prologue_len;
++	from = (off >= 0) ? ctx->offset[insn] : ctx->ninsns;
++	to = ctx->offset[insn + off];
+ 	return ninsns_rvoff(to - from);
+ }
+ 
+diff --git a/arch/riscv/net/bpf_jit_comp32.c b/arch/riscv/net/bpf_jit_comp32.c
+index a9e0bd5cc81d..a32fb59b74e9 100644
+--- a/arch/riscv/net/bpf_jit_comp32.c
++++ b/arch/riscv/net/bpf_jit_comp32.c
+@@ -787,8 +787,7 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	const s8 *arr_reg = bpf2rv32[BPF_REG_2];
+ 	const s8 *idx_reg = bpf2rv32[BPF_REG_3];
+ 
+-	tc_ninsn = insn ? ctx->offset[insn] - ctx->offset[insn - 1] :
+-		ctx->offset[0];
++	tc_ninsn = ctx->offset[insn + 1] - ctx->offset[insn];
+ 
+ 	/* max_entries = array->map.max_entries; */
+ 	off = offsetof(struct bpf_array, map.max_entries);
+@@ -1305,7 +1304,7 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct rv_jit_context *ctx,
+ 		if (i == ctx->prog->len - 1)
+ 			break;
+ 
+-		rvoff = epilogue_offset(ctx);
++		rvoff = rv_offset(i, ctx->prog->len - 1 - i, ctx);
+ 		emit_jump_and_link(RV_REG_ZERO, rvoff, false, ctx);
+ 		break;
+ 
 diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
-index dfea7d24155e..1846d0a6e030 100644
+index a7a7d2f9da85..dfea7d24155e 100644
 --- a/arch/riscv/net/bpf_jit_comp64.c
 +++ b/arch/riscv/net/bpf_jit_comp64.c
-@@ -25,6 +25,9 @@
- #define RV_REG_TCC RV_REG_T5
- #define RV_REG_ARENA RV_REG_S7 /* For storing arena_vm_start */
+@@ -342,8 +342,7 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	 * if (index >= array->map.max_entries)
+ 	 *	goto out;
+ 	 */
+-	tc_ninsn = insn ? ctx->offset[insn] - ctx->offset[insn - 1] :
+-		   ctx->offset[0];
++	tc_ninsn = ctx->offset[insn + 1] - ctx->offset[insn];
+ 	emit_zextw(RV_REG_A2, RV_REG_A2, ctx);
  
-+static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
-+			      struct rv_jit_context *ctx);
-+
- static const int regmap[] = {
- 	[BPF_REG_0] =	RV_REG_T6,
- 	[BPF_REG_1] =	RV_REG_A0,
-@@ -380,6 +383,14 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
- 	if (is_12b_check(off, insn))
- 		return -1;
- 	emit_ld(RV_REG_T3, off, RV_REG_T2, ctx);
-+
-+	/* reuse the tailcall epilogue emitted at the first site */
-+	if (ctx->tc_epilog_off) {
-+		off = ninsns_rvoff(ctx->tc_epilog_off - ctx->ninsns);
-+		return emit_jump_and_link(RV_REG_ZERO, off, true, ctx);
-+	}
-+
-+	ctx->tc_epilog_off = ctx->ninsns;
- 	__build_epilogue(true, ctx);
- 	return 0;
- }
-@@ -405,12 +416,12 @@ static void init_regs(u8 *rd, u8 *rs, const struct bpf_insn *insn,
- 		*rs = bpf_to_rv_reg(insn->src_reg, ctx);
- }
+ 	off = offsetof(struct bpf_array, map.max_entries);
+@@ -1962,7 +1961,7 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct rv_jit_context *ctx,
+ 		if (i == ctx->prog->len - 1)
+ 			break;
  
--static int emit_jump_and_link(u8 rd, s64 rvoff, bool fixed_addr,
-+static int emit_jump_and_link(u8 rd, s64 rvoff, bool can_relax,
- 			      struct rv_jit_context *ctx)
- {
- 	s64 upper, lower;
- 
--	if (rvoff && fixed_addr && is_21b_int(rvoff)) {
-+	if (can_relax && rvoff && is_21b_int(rvoff)) {
- 		emit(rv_jal(rd, rvoff >> 1), ctx);
- 		return 0;
- 	} else if (in_auipc_jalr_range(rvoff)) {
-@@ -431,7 +442,7 @@ static bool is_signed_bpf_cond(u8 cond)
- 		cond == BPF_JSGE || cond == BPF_JSLE;
- }
- 
--static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
-+static int emit_call(u64 addr, bool can_relax, struct rv_jit_context *ctx)
- {
- 	s64 off = 0;
- 	u64 ip;
-@@ -445,7 +456,7 @@ static int emit_call(u64 addr, bool fixed_addr, struct rv_jit_context *ctx)
- 		off = addr - ip;
- 	}
- 
--	return emit_jump_and_link(RV_REG_RA, off, fixed_addr, ctx);
-+	return emit_jump_and_link(RV_REG_RA, off, can_relax, ctx);
- }
- 
- static inline void emit_kcfi(u32 hash, struct rv_jit_context *ctx)
+-		rvoff = epilogue_offset(ctx);
++		rvoff = rv_offset(i, ctx->prog->len - 1 - i, ctx);
+ 		ret = emit_jump_and_link(RV_REG_ZERO, rvoff, true, ctx);
+ 		if (ret)
+ 			return ret;
 diff --git a/arch/riscv/net/bpf_jit_core.c b/arch/riscv/net/bpf_jit_core.c
-index 91b14945d3f2..5efada7b081a 100644
+index 138e9fa90963..91b14945d3f2 100644
 --- a/arch/riscv/net/bpf_jit_core.c
 +++ b/arch/riscv/net/bpf_jit_core.c
-@@ -22,6 +22,8 @@ static int build_body(struct rv_jit_context *ctx, bool extra_pass, int *offset)
- 	const struct bpf_prog *prog = ctx->prog;
- 	int i;
+@@ -24,19 +24,24 @@ static int build_body(struct rv_jit_context *ctx, bool extra_pass, int *offset)
  
-+	/* reset per-pass tailcall epilogue offset */
-+	ctx->tc_epilog_off = 0;
  	for (i = 0; i < prog->len; i++) {
  		const struct bpf_insn *insn = &prog->insnsi[i];
- 		int start_ninsns = ctx->ninsns;
++		int start_ninsns = ctx->ninsns;
+ 		int ret;
+ 
+ 		ret = bpf_jit_emit_insn(insn, ctx, extra_pass);
++		if (ret < 0)
++			return ret;
+ 		if (offset)
+-			offset[i] = ctx->ninsns;
++			offset[i] = start_ninsns;
+ 		if (ret > 0) {
+ 			i++; /* skip the next instruction */
+ 			if (offset)
+-				offset[i] = ctx->ninsns;
++				offset[i] = start_ninsns;
+ 		}
+-		if (ret < 0)
+-			return ret;
+ 	}
++
++	if (offset)
++		offset[i] = ctx->ninsns;
++
+ 	return 0;
+ }
+ 
+@@ -142,14 +147,14 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	if (prog->aux->jits_use_priv_stack && alloc_priv_stack(prog))
+ 		goto out_free_hdr;
+ 
+-	ctx->offset = kvzalloc_objs(int, prog->len);
++	ctx->offset = kvzalloc_objs(int, prog->len + 1);
+ 	if (!ctx->offset)
+ 		goto out_free_hdr;
+ 
+ 	if (build_body(ctx, extra_pass, NULL))
+ 		goto out_free_hdr;
+ 
+-	for (i = 0; i < prog->len; i++) {
++	for (i = 0; i <= prog->len; i++) {
+ 		prev_ninsns += 32;
+ 		ctx->offset[i] = prev_ninsns;
+ 	}
+@@ -159,12 +164,10 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 		ctx->ninsns = 0;
+ 
+ 		bpf_jit_build_prologue(ctx, bpf_is_subprog(prog));
+-		ctx->prologue_len = ctx->ninsns;
+ 
+ 		if (build_body(ctx, extra_pass, ctx->offset))
+ 			goto out_free_hdr;
+ 
+-		ctx->epilogue_offset = ctx->ninsns;
+ 		bpf_jit_build_epilogue(ctx);
+ 
+ 		if (ctx->ninsns == prev_ninsns) {
+@@ -236,17 +239,9 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	prog->jited_len = prog_size - cfi_get_offset();
+ 
+ 	if (!prog->is_func || extra_pass) {
+-		for (i = 0; i < prog->len; i++)
++		for (i = 0; i <= prog->len; i++)
+ 			ctx->offset[i] = ninsns_rvoff(ctx->offset[i]);
+-		bpf_prog_fill_jited_linfo(prog, ctx->offset);
+-
+-		/*
+-		 * bpf_prog_update_insn_ptrs() wants the start of each insn, so
+-		 * shift ctx->offset[] by one and get insn 0 from the prologue.
+-		 */
+-		for (i = prog->len - 1; i > 0; i--)
+-			ctx->offset[i] = ctx->offset[i - 1];
+-		ctx->offset[0] = ninsns_rvoff(ctx->prologue_len);
++		bpf_prog_fill_jited_linfo(prog, ctx->offset + 1);
+ 		bpf_prog_update_insn_ptrs(prog, ctx->offset, jit_data->ro_image);
+ 		goto out_free_ctx;
+ 	}
 -- 
 2.34.1
 
