@@ -1,82 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099029;
-	b=g4Jlndwei5pyYy4//YU99zYhg0LKwS8gOhPsV0GDe7h/R5JFW5AS+zThroq2hsj/evb8
-	 WgKuLYjBUkYb8e7e3R2nJHClVg+JtKwuz3/Ee1i3Se/yPW33yhUEM15+VNrj8OcIM7g1k
-	 7Da3LyVKQrbLAwMLmgpXkoFmFmcNoL51l6PR9A/Ty31Cj+1S4194muQ1F99oIxfe22X24
-	 xv9KID3ImWTDSouUiy/GqcUgfRJscnu11v0zNdfCSxAiyLoLweh7+7845GH7AMXwR5hR4
-	 bXumewr/Kulxgf84mouAwvIXk/NjkHUb39x2J3JRFolAPMDv58HM6n26lOWS4vcqbLA==
+	t=1796099042;
+	b=nP95KRquq22HCqS64yB2owlKxmAsldwn76TYcOhQ3w0RdsndJHWVZiFdeI6vAOu0SqO/
+	 nFfJEFtAAzOJ5IiR5qssrlugYhJMBVN97fCnvX8tvidxg9X7PMgGXSLagx30+9Rz/4xf8
+	 MbG6aZIfF9jYOxyXuq5Lh4lVAvRvplbIycvgQBZ1sXKheT/TE0OOfFteGG30QsWwhxmVv
+	 4Nn57R11zAESeAqNCN3LS4HXTtM3KL4A7AecboI4/9dp12wASeKbzUiISV8ma05axkiwf
+	 vl9cNDs75B+wE5JFt0yKMZHcF+8TJNJgHhu9Oknmo0kGJlU7fMO41oFe2KSA0+h+3Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099029;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Cc9WP2M7ilCLKH5nq6B51jgpM8ZnJcFzegcnKxUJHBk=;
-	b=5ZqnV+m98TobgtfCT5rwUSga7ikFauMa9oQksQs/spAsLSrg2E3xMWAYj4KStEyzul9i
-	 Odf08AO4IfpcX3jPRFUPbVO5YQNssFqNvZOmiLy/NkVcslCPw5vX8tsCTvUaktS02MvAk
-	 EzWJ3b99EZLWBwsxxgxsty2XJ76ET2KwhjTVUZGR8lkFYBqhDKPSMeKrYvPHVoBoP/jxX
-	 nzez3WIqwlljAB+bNP2hxAbIAldoMG5lwxtE+bLxBFgMGuEyj27wCjOH237h22M4AB/p0
-	 iK8NJgViusoBAsFrRswJZ7Y6Ff/yGZJuqIt3KTWnL2VGWGnmwkjjACb4FbUpVDlknRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099042;
+	h=DMARC-Filter:DKIM-Signature:Cc:From:To:In-Reply-To:X-Lms-Return-Path:
+	 Date:Received:Content-Disposition:References:Subject:Message-Id:
+	 Mime-Version:Content-Type:X-Original-From:Content-Transfer-Encoding;
+	bh=d+CFSCbSvMK4NdmzjQ1SZVyGxYLuxMNxCi0tlXLv65M=;
+	b=fpSOgi/SvWR8hYW7WhKf9cVirenrr1uyg4PqTpWBn19ToysWNtBw9+6oJew4bhGkl57Y
+	 62Mjy5AT1+jVUeST1TQzPwZZJWDzIRq0Sj+7ZzOVHLTuQG9EBp+syRbZaxC7Yd8/5KO52
+	 aYYtNoLuQ4C+qTfBOLMDJZ5d2TMPnxb+VEdS0bLSnhHyCBTTHphBI6WcLIGTiqVf348dA
+	 pSQXMn0KsBw6aEBfoPrXgbqs05n+hF3kzhMEoLzPR7jQ2Vkb17Ua8Ec8jv7Z3v0gbNrOn
+	 BRdLjQK9pCss+oXFbGw7UgI9wBTkGqIn4OPTZyrrwHOdvmxAkQ+z34dJtSHTXJNud+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViAcqhtH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=RMjqXCDN;
+	arc=none smtp.remote-ip=209.127.231.56
+Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11FB9606A31A;
-	Tue,  1 Dec 2026 04:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E435C606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E435C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViAcqhtH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A36631F0092A;
-	Tue,  1 Dec 2026 04:23:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099028;
-	bh=Cc9WP2M7ilCLKH5nq6B51jgpM8ZnJcFzegcnKxUJHBk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ViAcqhtHZOzEp3nFA0WQsr76Xba3iudIe4IjR3WaJrulZyQRut5PLE0hpCgazBGn5
-	 KD2ApPcAY96A8fk8DDcNBONDANddSS7KM00cm5jK1F3NwwJPfbFT30fjBxINk9PK34
-	 V9re/PWwtqWlbj9WlQjJ3gbHuSc/1P6QqWQN9W2ycS8nKUMqWRZ1KKwQ+eYfnTp7Kp
-	 qG2CbP69ixjmBBAq5a3qdFc4hbCt4WBEMZYRQN5tjoaIYaM4vwlxlisRY9NtkqJPIw
-	 ZTWJRiIzYH6hY5vLr7X0SkA+saY3DCwbr2mDlSlarc969y5F1I75GmIHpSTnob8Qdb
-	 jrjuvcjx3oGRQ==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 05/22] bpf: Mark the bpf_mem_alloc fast path helpers notrace
-Date: Mon, 30 Nov 2026 20:21:44 -0800
-Message-ID: <20261201042201.3199928-6-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=RMjqXCDN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796099031;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=d+CFSCbSvMK4NdmzjQ1SZVyGxYLuxMNxCi0tlXLv65M=;
+ b=RMjqXCDNAOowvNep+Lb+YmReFlkxoWewp/rvgcV+vm9oT4xAM34sCQ6mTFsC17/y4rQI+p
+ sKm3vFHFBS3CNHSYlZHZRvJ0zCOuezAihw2kfxqi4dpqhuTrVqA8CsoN67bMCGAaEXehsW
+ CRP1gCIsIKoHoQEK+uATzmyoMhE4JYm5h0b9hVc5LFMCe54Z9dxBvhKPAzeqv+TACj+sSd
+ 3Q4cwfdr5+R2L2WuqWSWcxMgv6zZT1xahY1nTYHTr0l7G/IUzB8NsprTnMFA6ya51S/SNT
+ LMhTJZzp/wvp90vORe2DAgP4vph6ix5gZBxDteK75VGPl1MVtN59J3QHDm1AvQ==
+Cc: "Wentao Liang" <vulab@iscas.ac.cn>, 
+	"Kent Overstreet" <kent.overstreet@linux.dev>, 
+	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+From: "Coly Li" <colyli@fygo.io>
+To: "David Laight" <david.laight.linux@gmail.com>
+In-Reply-To: <20261130182515.5a196fe3@pumpkin>
+X-Lms-Return-Path: <lba+26b0e4bd7+893849+vger.kernel.org+colyli@fygo.io>
+Date: Tue, 1 Dec 2026 12:23:48 +0800
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 01 Dec 2026 04:23:50 +0000
+Content-Disposition: inline
+References: <20261103094627.1289665-1-vulab@iscas.ac.cn> <aw1tfczkIurBvyEr@studio.local> <20261130182515.5a196fe3@pumpkin>
+Subject: Re: [PATCH 4/4] bcache: Release the cache kobject when cache_alloc() fails
+Message-Id: <aw5FNwRfcGa0PI1u@studio.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,95 +65,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Coly Li <colyli@fygo.io>
+Content-Transfer-Encoding: 7bit
 
-unit_alloc(), unit_free() and unit_free_rcu() are notrace so that BPF
-programs cannot attach to them and corrupt the per-CPU free lists, as
-the comment above unit_alloc() says. To take and release c->active and
-to update the free lists, they call local_inc_return()
-(local_add_return() on x86), local_dec(), __llist_add() and
-llist_add(). These are plain inline functions, as are
-__llist_add_batch() and llist_add_batch(), which the llist helpers call.
-An out-of-line copy of any of them is untraced only because inline
-implies notrace.
+On Mon, Nov 30, 2026 at 06:25:15PM +0800, David Laight wrote:
+> On Mon, 30 Nov 2026 23:08:20 +0800
+> "Coly Li" <colyli@fygo.io> wrote:
+> 
+> > >  	kfree(ca->prio_buckets);
+> > >  	vfree(ca->buckets);  
+> > 
+> > For the above 2 lines, also kfree() and vfree() checks NULL inside,
+> > normally I would suggest to check the following checks,
+> > 	if (ca->prio_buckets)
+> > 		kfree(ca->prio_buckets);
+> > 	if (ca->buckets)
+> > 		vfree(ca->buckets);
+> > Then the extra function jumps to kfree() and vfree() can be avoided.
+> 
+> I'd only do that if the common path has NULL pointers.
 
-Mark them notrace explicitly. No functional change.
+This is not a common path, it is on failure handling or cache stop
+code path. So it should be executed once for days or months, even for
+frequent failures, it is once for several seconds. The code path is
+definitely cold, and branch prediction contributes little here.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- arch/x86/include/asm/local.h |  4 ++--
- include/linux/llist.h        | 16 ++++++++--------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+> Otherwise you are optimising for something that doesn't happen and
+> stand a moderate chance of a mispredicted branch (and likely() may not
+> help) - that might actually cost 40 clocks.
 
-diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
-index 07b1d52e9ab4..e2f5710af4cb 100644
---- a/arch/x86/include/asm/local.h
-+++ b/arch/x86/include/asm/local.h
-@@ -22,7 +22,7 @@ static inline void notrace local_inc(local_t *l)
- 		     : "+m" (l->a.counter));
- }
- 
--static inline void local_dec(local_t *l)
-+static inline void notrace local_dec(local_t *l)
- {
- 	asm volatile(_ASM_DEC "%0"
- 		     : "+m" (l->a.counter));
-@@ -103,7 +103,7 @@ static inline bool local_add_negative(long i, local_t *l)
-  *
-  * Atomically adds @i to @l and returns @i + @l
-  */
--static inline long local_add_return(long i, local_t *l)
-+static inline long notrace local_add_return(long i, local_t *l)
- {
- 	long __i = i;
- 	asm volatile(_ASM_XADD "%0, %1"
-diff --git a/include/linux/llist.h b/include/linux/llist.h
-index 413249764f7b..bebfaad36818 100644
---- a/include/linux/llist.h
-+++ b/include/linux/llist.h
-@@ -231,9 +231,9 @@ static inline struct llist_node *llist_next(struct llist_node *node)
-  *
-  * Return whether list is empty before adding.
-  */
--static inline bool llist_add_batch(struct llist_node *new_first,
--				   struct llist_node *new_last,
--				   struct llist_head *head)
-+static inline bool notrace llist_add_batch(struct llist_node *new_first,
-+					   struct llist_node *new_last,
-+					   struct llist_head *head)
- {
- 	struct llist_node *first = READ_ONCE(head->first);
- 
-@@ -244,9 +244,9 @@ static inline bool llist_add_batch(struct llist_node *new_first,
- 	return !first;
- }
- 
--static inline bool __llist_add_batch(struct llist_node *new_first,
--				     struct llist_node *new_last,
--				     struct llist_head *head)
-+static inline bool notrace __llist_add_batch(struct llist_node *new_first,
-+					     struct llist_node *new_last,
-+					     struct llist_head *head)
- {
- 	new_last->next = head->first;
- 	head->first = new_first;
-@@ -260,12 +260,12 @@ static inline bool __llist_add_batch(struct llist_node *new_first,
-  *
-  * Returns true if the list was empty prior to adding this entry.
-  */
--static inline bool llist_add(struct llist_node *new, struct llist_head *head)
-+static inline bool notrace llist_add(struct llist_node *new, struct llist_head *head)
- {
- 	return llist_add_batch(new, new, head);
- }
- 
--static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
-+static inline bool notrace __llist_add(struct llist_node *new, struct llist_head *head)
- {
- 	return __llist_add_batch(new, new, head);
- }
--- 
-2.53.1-Meta
+Yes, I see the cost of mispredict. But I doubt it may happen here.
+This is a very cold code path, for this specific condition, considering
+kfree() and vfree() will be prefetched while the if-check, so extra cost
+of the extra if-check can be almostly ignorable (0~3 cpu cycles).
 
+> With luck (and a following wind) the test inside kfree() will be
+> predicted for 'not NULL' - so you only get the penalty in a (usually)
+> error path that passes NULL (you might get a mispredict on the next
+> non-NULL call, but that is really part of the penalty for the NULL).
+
+In such cold code path, if ca->prio_buckets is NULL, the cost of branch
+mispredict is just short jmp and prefetch kfree().
+	if (ca->prio_buckets)
+		kfree(ca->prio_buckets);
+Without the above if-check, directly call kfree() for a NULL pointer
+ca->prio_buckets, will do a long jump into kfree() then a long jump back
+with a false if-check for the NULL pointer inside kfree(). This is more
+expensive IMHO. I guess x2 or x3 more.
+
+In common cases, your opinion works well. But this is very cold code path,
+the pipeline of speculated execution is quite short for branch prediction.
+False condition in if-check doesn't have so much penalty as hot code path
+does.
+
+Coly Li
