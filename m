@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109957;
-	b=Dmfrv349Nn7bXgQXyrnRb08zIdgMPumvp5DaCi+m93AT8E+K3qzc2SqoIZve507+JLx6
-	 8IZeiuWzpHNzlOVMrdjtIRv3aB5EI00ILutnKU3byn3ESy/UZSSGOQttZKMO7NSEIu3k5
-	 gX+I22C0zAQkeyxabYeRQWzNlQrd9AMmSsUmRiywgM5hw8THXhXRnHUhQAPo11YBGunJQ
-	 E2C9Cv5VeHmr00x0/xu+CXu6wiIUOByqIXFxnMHl6Avj7UimC4R/9xxUFl8fIHrIHPwEI
-	 1joyGyTouS55ZWcpXM97Vub281ExU4QAgFBdl4PFPOXJbA/GasYaVcJXqo8nW+QPHgw==
+	t=1796109958;
+	b=EUGG2w/BYxWDnR3lSxdi7JIWjags1mGrYKNLVqqaRXJfQvdD/7Avy01V6d2kLCTYWoS9
+	 ERkrDE6YjVEfobsXHXhXzHbWYs3TQLoDBb9AKexIsrlgVj98bcI2YuEV5GPkp8411cgIB
+	 ebxbkAoADcG1cs6KUM/E6jCAzKwylUTTzyvGM7PIByJ3bknvZze1E+DB50ioyefPl79y3
+	 iLtn/h5qMjJ6uCHqg9DvcvMBF794JenLhfjCyUODQva16Ir5OhbKrRPlj1zPTnpY6gnus
+	 MWEQgG5f0hzp8BzKu15aempZ8NH0M+SzIDdTbABe5PiRT1SuVh6Djkf3wsofl+2wNUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L+S/DBzWkIPdvNaIrtLtLwAXsjmML9DluGg6hlXUelo=;
-	b=pkSoFJxgWX2uTr73NEOYYfhBR5NK/EkyvgO4PDzN3cohN6qpDtACUPGEf380yONoRVLG
-	 F5+NdOZhdaJKgwtGPbVk4e7YdgrNR7BfcTihdM1o6GGLMt4j0YUXy9xpgWNcDaoh0pR1J
-	 5wTNPGjM6yRS6lmcHBD0plyMeET2sRYJtJD2+Z/t5+06FTYFsnL9aaobmS6Lt+TI1C7mZ
-	 OVBsxkRk8g/yv4Ma13qyovZB1/Ez5o0ViyMpMP4d2h28ZWjFOksq0+GRoz9FnXslKG5Jf
-	 WbRRRB8FmYAAtzc2pOlOv3spwCPBG4ue9mhaX/8qzNw+Ws8HEOJo9iU/Q88eD+386wg==
+	bh=MEnf24U2mT6tZrHG29KQwmiM30qUfM97saaEF4hv4TY=;
+	b=Gfso6AnJcYcf7J/53cbxYS7cpvgNwod5z3lJsi63Oq42vmItoA7v5K843tzrp56psvHK
+	 mCQIxneodSpZU4vz3qy78POcVuoGKkQ7Uu9hcdP0+n6N4S/IzwTHhMNSEGKUUENilv0Vt
+	 g9qVmZiRNxgwWrtwDdYTnk4ErNWliIZCt34m9BUwrZaT3VIYmBo+P/qf9OM3ARSfZyTE/
+	 1vV8TxBQISJ6JFrumMq4qO750mBmS41tO0jkb8JwcKpuI9Ey8N3FUYvEO4Kf/yxWEsr8W
+	 A9g1uApbLozfBblUXBAWI3KDhzomDCLZhnbEhSde4mYhZE2ibkKUmjIoPnfdzPidzOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nq++FgyK;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B2MsV/B4";
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD585606A689
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD585606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE65606A698
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE65606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nq++FgyK
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1826757a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:25:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2MsV/B4
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so7249302a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:25:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796109953; x=1796714753; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796109958; x=1796714758; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L+S/DBzWkIPdvNaIrtLtLwAXsjmML9DluGg6hlXUelo=;
-        b=nq++FgyKJwmJrscE9QZnmKXk5ls+cKRIRA3ZrgxkN4mwQZKlLT7QZc3Rw0saeS26g1
-         FhnrgWi8tyrPrTKeeU/I8yuxsSdNbMhHXLi252mBRWi1zpnKMfnP/sMe0l4xPmrukBua
-         TqSheYWUivEh1XKiG8trG+UinA7VmnfYbaycB8pFKMw1W7N/XZKOkqOkoJqGY9I5fqug
-         8riE2s4XlKZmshKLsJcGxr1PpPN++OkKGanVtkf5ffgOMGWwkMJQaY3h0pxlZUsXO6AL
-         tSlUtybn6iEnGAuRETBAM8/YX7GmGJOKhE/VWMBIt3t8agy7JE2AEo/bmLulYsScb/nf
-         pCtw==
+        bh=MEnf24U2mT6tZrHG29KQwmiM30qUfM97saaEF4hv4TY=;
+        b=B2MsV/B4CCA5tHYnruIEw//OGXhxaNqkCkCe9kFYtL9F+dlSEFnu4bOkTrahHMFqNs
+         pFw0ZHSdMH6MgCtnHWdvUoKT+nEBMownys8Xh03CTTpf6b3unEqLPpmAJo5z/ZSXQZ/d
+         A6RIMULxPv/vhkEz1hTq8ByxwjahAL/t9VGZsBPaGunWZ/x4wuoEYJXBNPKTE2suRcDJ
+         iM7oB75PLECNGxJ2XVRXQ8mkvow2Dx2K+qFph9LHDuIzGpZqC86RkmIeU4EN/rIefntI
+         dOlPhEAn50a+wGcBlu+rfjNWJQrAm7SSjNJucfoT0Ttowvza/F3YnpBAPln9VxIE/ZUt
+         Q84w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796109953; x=1796714753;
+        d=1e100.net; s=20260707; t=1796109958; x=1796714758;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L+S/DBzWkIPdvNaIrtLtLwAXsjmML9DluGg6hlXUelo=;
-        b=ePEzGMT0eHMyVxVi4ZOmzSJ//4iyIm/v/pe9frzNlhoRb5l5BjzOxgACA5XqAhf0nz
-         EdyOPcO8L0WwCDRaugVAINLXodjKBK2TRyyWIcd7AlJGp8enrCkcUOitYlyuuCdU5WDE
-         L9T3q4Yol3uRgh477JMobm91qeh2P8z+kymOR288tMBBFEp1eYbWOGMmlOKSEXuUgdRq
-         ZnT7+euNaNrOPbvbDdMu3soWT8BRl9l/+0+Npu/fiWlLxifihmVfDEXq5X2phFElNXLM
-         4n6OSjocbriKrfrvK7bgCgSDXSkTpOLhTD5dX3/8RIT9J8thg2DPcPXlVbPUJC9raPbd
-         K0NA==
-X-Forwarded-Encrypted: i=1; AL+hErHZvGcMe/bAHv4rqbPT+Y7CWT6c6SVSE9UOk6WwT9KoM3ci51rTMk7WuuHzIU+GTVbjiUETzRXAbC544Hg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+p3XOjRGXZS36F9B2EX8hSEaUEuMfl/7qgLizXZSYt30W+OjzL
-	PZZZET473tnb2+MLpKz476LISGuapEU+HRGCbaoDD0OFGn8PoxB192VS
-X-Gm-Gg: AZFdTZdXkjONRz1Z+iglQ0k3t6LGbS6ApVcfGzaDP2vwJR5SmFXcfN0T7PjNTLlWVil
-	98fZeH8X7Jf30wN65aAcNL6Gn2xccDdOfg1TiPUrQ+fhh79o5DKyhUTDV7v5xqt1lkSZxg0wHts
-	Fke+ZLgtA/3Iy3PodhS5IWJZH2Sn4TEjnXfA8Y+0ne1Y/etskDHi7KD/XV6lCArB815+zyn2cjR
-	F7LA7awOREsr9Rk2gjGBWmN2tP8YLCO/D3AKbfy4dmgpLdlLJ+bsn0U/yceCAJMcUtoed2M4sRY
-	XM6vXIjEUkQg+bQJivfAsedaJ1u9Ffx2JcOMEytQ6xDk/cEO0/ZLzNYm6Keh7ShNSuwSnvgdbbW
-	VGPS7P5wW7Molf7wHFVzFyP+HY3O1EV+rUIUOgIonRPoE2s4vX6caFQ/sko1tckKlAFJTA0a8F0
-	I7sxkp2pC2+zvBnGhi/c2xQYPP7El2lp5b7mnXOoMbDcJZTyK7BxNZ8gURP1F5BBAGxiCNVmrlB
-	qBM3WU68hmOesKsnLVm3a6XOnouUiAiFoCrdEMvPuBKRvVat85JSRrY6q3YRe4HVB6OYRaLei6i
-	+jVoLAcA1p2vTgLaDuMMuT7gHZBAQS74BYeN07V4gQt2YmDgOnjZf39IzWHWe9tMpsZetu5Rf8U
-	iTKr9o7xNBxsCVg5Bw2SrKc2d46aqQcVU44rziOHZldwY8ezyqAnfaQ+Cl1qR7CTYKj7ooZAbGv
-	CnmxnQqCkrg10qtV9W/oh/XwIZmtg9aMliWbe+p03iKtlY9LXIiNNx6HTKrOcgRXUP2AkBC2ePU
-	1WjHPkcPr5XGW4GYA7a/XeRfe27CF2Qzw==
-X-Received: by 2002:a17:90b:4c4f:b0:3a8:a1f6:3b32 with SMTP id 98e67ed59e1d1-3b41c9541b1mr37407885a91.38.1796109953102;
-        Mon, 30 Nov 2026 23:25:53 -0800 (PST)
+        bh=MEnf24U2mT6tZrHG29KQwmiM30qUfM97saaEF4hv4TY=;
+        b=iwu3g3qn/2JhtquH0to/R2RERsYv0vMwRlAc5GQkZgQk3h1ofrYmKw9QfHJcWA9Wu0
+         r4SYCuU72JMT7HBnABxiLMYgHVcudABmY8A46iJx6qzwDMU1WRnb88141HXeY1+f9DaE
+         CiwwmWn9m5C68iWu/dXNlFkshszmB873XR8y8IIkNo4gme8PJ7flHRMt0X4i0IP/gAZv
+         WAOltFDmy62tM57Yntz2UjhEtRZ/MXr26HrF895aKTG+S9i/tJofO7CS3xEI/9DB+G0t
+         L/n3HTjNoZj9j0RonSXy4gkWnCOdUUkQnW4G8JrLJWIgOlCM4AHzpNPVV8xvwWeOxXtw
+         Qhdg==
+X-Forwarded-Encrypted: i=1; AL+hErHOjy9aw94OhBfZbER/l2TtGflzmFBh5Gi0FkEVOiw1kJolkMXROZlkO2W98izmp/0PRVTHDT7Uq1GyIG8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XniTi3o/wh8AV+uNogSHqm8veQCUDbQoHhytude40p0J0TrHB
+	kBZdIkhsfBOyEQp8v1oSkDP6+eugSmMAo9lfBqNB3nFIoT/AkcpDIk+YRBhRyhKyhwo=
+X-Gm-Gg: AZFdTZcv6g6MTBa/q4sfXXnHZheOF8OYnzMREnahS7p03Vkw+dZ5Azq8kQSQeksPuib
+	EvVZpGFfSWE/e98FeNEHlZW28ha1YzCj3+RjzQogemE1ldojSxSEcs34UrCajDQaNUcqvRMkEx5
+	6hJYf/98rA445SvBJ01yA1hYReV795DZJhRCpmcydPd09tL7OUNwk8ewJIEpeqBFZ68Rs6Rnq+S
+	7kesjlQAKQZZkTUsIt2nmN51P4SKHj0EmIbs/nWTyonmTOvWlLDD+91gd/OWZj/Yj8GNOXC5Cpe
+	p+OgzkBq1pS5GtUQK0YzOE8zq0HAVJhZzyL5NOEbFWZRUyxQ5v2qajwhlzYDl8s3pds5NR/7/O3
+	usLpX9KKr8heDqz9wjS/CXQ1hUM+0ojZHXLWOX4IVAgJeTwYyRI2scf2K6SBGASeC9L9ZsBGp+O
+	yFF2V1EX4u9oYwFBjMtQ/5TYB/tOuj7iEMPFuX0HQ15lzzrL3dTbsSu57igi+O0HMW8mB78ndRs
+	3RQqLxZyMGS1msNB0/iOKtvXNuPaCA6AOx9K0NN0HdtcmfScU3RLLm80IxwPEoo8nsFtPtR995B
+	N7X2HlhMRFC7didCu/RDCkgQJ/rgqgxpg19pJ1pBXqGQ7P+qTD090dHDBk5hifnR80KpAX60cMu
+	B1AOHi24gx/RM/TXRujZ6UKBAvDPFJ+ZuQ+VIq6809FF/v2N3sxkL3aZWuocWMZIno1uPZzIaJF
+	TAqkdEx4QTVO/V3Nn9Lf8/q1MRQgQ66+HEGm8Txx6eJI3eivoLQTVDI6TgVMOS38fYdgSvCsAbh
+	zZncH/UCVtJVJlFWfR583ctUyKIVETZTg==
+X-Received: by 2002:a17:90b:3d8d:b0:3b3:b750:d2ed with SMTP id 98e67ed59e1d1-3b41c7b56c9mr37529553a91.8.1796109957450;
+        Mon, 30 Nov 2026 23:25:57 -0800 (PST)
 Received: from yupeng-Desktop-AMD-Ryzen-AI-Max-300-Series.. (c-73-169-192-12.hsd1.wa.comcast.net. [73.169.192.12])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b53479b149sm22660472a91.6.2026.11.30.23.25.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b53479b149sm22660472a91.6.2026.11.30.23.25.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:25:52 -0800 (PST)
+        Mon, 30 Nov 2026 23:25:57 -0800 (PST)
 From: Peng Yu <yupeng0921@gmail.com>
 To: Alasdair Kergon <agk@redhat.com>,
 	Mike Snitzer <snitzer@kernel.org>,
@@ -90,12 +90,10 @@ Cc: Joe Thornber <ejt@redhat.com>,
 	dm-devel@lists.linux.dev,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Peng Yu <yupeng0921@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] dm thin metadata: keep the changed flags until the commit succeeds
-Date: Mon, 30 Nov 2026 23:25:31 -0800
-Message-ID: <20261201072532.68398-2-yupeng0921@gmail.com>
+	Peng Yu <yupeng0921@gmail.com>
+Subject: [PATCH v2 2/2] dm thin: add wait_for_commit pool feature
+Date: Mon, 30 Nov 2026 23:25:32 -0800
+Message-ID: <20261201072532.68398-3-yupeng0921@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201072532.68398-1-yupeng0921@gmail.com>
 References: <20261201072532.68398-1-yupeng0921@gmail.com>
@@ -110,136 +108,504 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The code clears td->changed before a commit succeeds. So we may get the
-issue below:
-When a commit fails, dm-thin aborts the transaction, and
-__set_abort_with_changes_flags() copies td->changed to
-td->aborted_with_changes. td->changed is already false, so the abort
-records that no thin device lost changes. A later FLUSH or FUA write
-then succeeds: bio_triggers_commit() sees no changes, and issue() and
-complete_overwrite_bio() do not get to the dm_thin_aborted_changes()
-check. The changes of the aborted transaction are lost and nothing
-reports an error.
+Add the wait_for_commit option to the thin pool. When it is set, a write
+or a discard will be completed after the metadata changes are committed.
+We perform the actions below to make sure of it:
+* In the worker, a plain write is treated like a FUA write for the
+  commit.
+* Add a new `changed` field to the struct dm_thin_lookup_result. If
+  the `changed` is true, the write will be handled by the worker.
+* A write that covers a whole new block still sends its data at once.
+  Its completion waits for the commit, similar to a FUA write.
+* A discard will wait for the removal of its mapping. A discard may
+  remove multiple mappings, and the discard will wait until all these
+  mapping removals are committed. The discard keeps its cell until
+  then, so that no other IO to the range sees the discard before the
+  commit.
 
-Clear td->changed, and free the closed devices, only after
-dm_tm_commit() has succeeded.
+After a failed commit a plain write fails where a FUA write fails. This
+relies on the previous patch.
 
-Reproducer. The metadata device fails writes but not reads, so the pool
-becomes read-only and does not go to the fail mode:
+We change the version of the thin-pool and thin targets to 1.25.0.
 
-  dmsetup create meta --table "0 16384 linear $META 0"
-  dd if=/dev/zero of=/dev/mapper/meta bs=4k count=1 oflag=direct
-  dmsetup create pool --table \
-    "0 2097152 thin-pool /dev/mapper/meta $DATA 128 0"
-  dmsetup message pool 0 "create_thin 0"
-  dmsetup create thin --table "0 2097152 thin /dev/mapper/pool 0"
-  # map block 0 and commit
-  dd if=/dev/zero of=/dev/mapper/thin bs=4k count=1 oflag=direct \
-    conv=fsync
-  # from now on writes to the metadata device fail
-  dmsetup suspend meta
-  dmsetup load meta --table "0 16384 flakey $META 0 0 1 1 error_writes"
-  dmsetup resume meta
-  # provision block 8; the commit one second later fails
-  dd if=/dev/urandom of=/dev/mapper/thin bs=4k seek=128 count=1 \
-    oflag=direct
-  sleep 3
-  dmsetup status pool   # ro, needs_check
-  # FUA write to block 0
-  dd if=/dev/zero of=/dev/mapper/thin bs=4k count=1 oflag=direct,dsync
-
-Without this patch the last dd succeeds although block 8 was lost. With
-this patch it fails with an I/O error.
-
-Fixes: da105ed5fd7e ("dm thin metadata: introduce dm_pool_abort_metadata")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-232598@kernel.org/
-Cc: stable@vger.kernel.org
 Signed-off-by: Peng Yu <yupeng0921@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
 Assisted-by: Claude:claude-fable-5-2 [Claude Code]
 ---
-New in v2. Sashiko's review of v1 patch 1 asked if the clearing of
-td->changed could wait until dm_tm_commit() has succeeded. v1 had a
-commit_failed flag instead, which covered only the plain writes of the
-new feature. This patch fixes the cause for the FLUSH and FUA writes of
-every pool, and patch 2 no longer needs the flag.
+Findings of Sashiko's review of v1 patch 2 that did not lead to a
+change:
+* "__issue() defers plain writes after releasing virtual prison cell",
+  and the reordering half of "intermediate commit in alloc_data_block()
+  reorders or fails writes". A write that waits on deferred_flush_bios
+  has not completed. Until it completes, a read may return the old data,
+  and a second write to the same block has no defined order against it.
+  Mainline holds FUA writes on the same list after their cell is
+  released.
+* The failing half of the same finding. If the commit in
+  alloc_data_block() succeeds and the pool then runs out of metadata
+  space, the commit at the end of the pass fails, and so does the
+  waiting IO although its changes are committed. Mainline does the same
+  to the FLUSH and FUA bios on these lists. The error is on the safe
+  side.
+* "process_prepared_discard_passdown_pt2() skips commit after passdown".
+  The feature promises that the removal of the mapping is on disk when
+  the discard completes. Here it is: the removal was committed between
+  pt1 and pt2. What is not committed is the decrement in the data space
+  map. If the node crashes before the next commit, the blocks stay
+  allocated without a mapping until the pool is repaired. That window
+  exists without the feature too, and holding the discard for one more
+  commit would not close it.
+* "process_discard_cell_passdown() completes unmapped discards early".
+  The example is an earlier discard of the same range in the same
+  transaction. That discard holds the virtual cell of the range until
+  its bio ends, which is after the commit, so the later discard is not
+  processed before the commit. A discard that finds nothing to remove
+  for another reason changes nothing.
 
-Tested with the reproducer above. A second thin device of the same pool
-that had no uncommitted changes still completes FLUSH and FUA writes
-after the failed commit.
-
-Sashiko's review of v1 patch 1: https://lore.kernel.org/all/sashiko-outbox-232598@kernel.org/
+Sashiko's review of v1 patch 2: https://lore.kernel.org/all/sashiko-outbox-232600@kernel.org/
 v1: https://lore.kernel.org/all/20261125043325.138351-1-yupeng0921@gmail.com/
 
- drivers/md/dm-thin-metadata.c | 31 ++++++++++++++++++++++++++-----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ .../device-mapper/thin-provisioning.rst       |  18 ++-
+ drivers/md/dm-thin-metadata.c                 |   1 +
+ drivers/md/dm-thin-metadata.h                 |   6 +
+ drivers/md/dm-thin.c                          | 153 +++++++++++++++---
+ 4 files changed, 156 insertions(+), 22 deletions(-)
 
+diff --git a/Documentation/admin-guide/device-mapper/thin-provisioning.rst b/Documentation/admin-guide/device-mapper/thin-provisioning.rst
+index b2fa49a56..f46acb0b0 100644
+--- a/Documentation/admin-guide/device-mapper/thin-provisioning.rst
++++ b/Documentation/admin-guide/device-mapper/thin-provisioning.rst
+@@ -138,6 +138,12 @@ means the thin-provisioning target behaves like a physical disk that has
+ a volatile write cache.  If power is lost you may lose some recent
+ writes.  The metadata should always be consistent in spite of any crash.
+ 
++When the wait_for_commit feature is enabled, if the thin device of a
++write or a discard operation has uncommitted metadata changes, the
++operation will be completed only after the next commit, so the mapping
++of every completed write is on disk.  It makes every write and discard
++operation wait for the metadata commit like the FLUSH and FUA writes.
++
+ If data space is exhausted the pool will either error or queue IO
+ according to the configuration (see: error_if_no_space).  If metadata
+ space is exhausted or a metadata operation fails: the pool will error IO
+@@ -291,6 +297,13 @@ i) Constructor
+       error_if_no_space:
+ 	Error IOs, instead of queueing, if no space.
+ 
++      wait_for_commit:
++	Complete a write or a discard only after the uncommitted
++	metadata changes of its thin device are committed.  A thin
++	device without uncommitted changes is not affected.  Data
++	durability still needs FLUSH or FUA, as for any device with a
++	write cache.  See "Updating on-disk metadata" above.
++
+     Data block size must be between 64KiB (128 sectors) and 1GiB
+     (2097152 sectors) inclusive.
+ 
+@@ -302,7 +315,7 @@ ii) Status
+       <transaction id> <used metadata blocks>/<total metadata blocks>
+       <used data blocks>/<total data blocks> <held metadata root>
+       ro|rw|out_of_data_space [no_]discard_passdown [error|queue]_if_no_space
+-      needs_check|- metadata_low_watermark
++      needs_check|- metadata_low_watermark [wait_for_commit]
+ 
+     transaction id:
+ 	A 64-bit number used by userspace to help synchronise with metadata
+@@ -354,6 +367,9 @@ ii) Status
+ 	value internally but userspace needs to know this value to
+ 	determine if an event was caused by crossing this threshold.
+ 
++    wait_for_commit:
++	Present when the wait_for_commit feature is on.  Absent otherwise.
++
+ iii) Messages
+ 
+     create_thin <dev id>
 diff --git a/drivers/md/dm-thin-metadata.c b/drivers/md/dm-thin-metadata.c
-index 8fca13dcb..ecea21dd1 100644
+index ecea21dd1..f72b2809e 100644
 --- a/drivers/md/dm-thin-metadata.c
 +++ b/drivers/md/dm-thin-metadata.c
-@@ -852,11 +852,11 @@ static int __begin_transaction(struct dm_pool_metadata *pmd)
- static int __write_changed_details(struct dm_pool_metadata *pmd)
- {
- 	int r;
--	struct dm_thin_device *td, *tmp;
-+	struct dm_thin_device *td;
- 	struct disk_device_details details;
- 	uint64_t key;
+@@ -1538,6 +1538,7 @@ static void unpack_lookup_result(struct dm_thin_device *td, __le64 value,
+ 	unpack_block_time(block_time, &exception_block, &exception_time);
+ 	result->block = exception_block;
+ 	result->shared = __snapshotted_since(td, exception_time);
++	result->changed = td->changed;
+ }
  
--	list_for_each_entry_safe(td, tmp, &pmd->thin_devices, list) {
-+	list_for_each_entry(td, &pmd->thin_devices, list) {
- 		if (!td->changed)
- 			continue;
- 
-@@ -872,6 +872,23 @@ static int __write_changed_details(struct dm_pool_metadata *pmd)
- 				    &key, &details, &pmd->details_root);
- 		if (r)
- 			return r;
-+	}
+ static int __find_block(struct dm_thin_device *td, dm_block_t block,
+diff --git a/drivers/md/dm-thin-metadata.h b/drivers/md/dm-thin-metadata.h
+index 2f64f48b5..717822c13 100644
+--- a/drivers/md/dm-thin-metadata.h
++++ b/drivers/md/dm-thin-metadata.h
+@@ -136,6 +136,12 @@ dm_thin_id dm_thin_dev_id(struct dm_thin_device *td);
+ struct dm_thin_lookup_result {
+ 	dm_block_t block;
+ 	bool shared:1;
 +
-+	return 0;
++	/*
++	 * The device had uncommitted changes at the time of the lookup, so
++	 * the mapping may not be on disk yet.
++	 */
++	bool changed:1;
+ };
+ 
+ /*
+diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
+index e695fc356..6485c1950 100644
+--- a/drivers/md/dm-thin.c
++++ b/drivers/md/dm-thin.c
+@@ -220,6 +220,7 @@ struct pool_features {
+ 	bool discard_enabled:1;
+ 	bool discard_passdown:1;
+ 	bool error_if_no_space:1;
++	bool wait_for_commit:1;
+ };
+ 
+ struct thin_c;
+@@ -262,6 +263,7 @@ struct pool {
+ 	spinlock_t lock;
+ 	struct bio_list deferred_flush_bios;
+ 	struct bio_list deferred_flush_completions;
++	struct list_head deferred_discard_completions;
+ 	struct list_head prepared_mappings;
+ 	struct list_head prepared_discards;
+ 	struct list_head prepared_discards_pt2;
+@@ -741,9 +743,19 @@ static void remap_to_origin(struct thin_c *tc, struct bio *bio)
+ 	bio_set_dev(bio, tc->origin_dev->bdev);
+ }
+ 
+-static int bio_triggers_commit(struct thin_c *tc, struct bio *bio)
++static bool wait_for_commit_write(struct thin_c *tc, struct bio *bio)
+ {
+-	return op_is_flush(bio->bi_opf) &&
++	return tc->pool->pf.wait_for_commit && bio_op(bio) == REQ_OP_WRITE &&
++		!op_is_flush(bio->bi_opf);
 +}
 +
 +/*
-+ * The commit has succeeded, so the details of the changed devices are on
-+ * disk.  The changed flags must stay set until now: if the commit fails,
-+ * dm_pool_abort_metadata() uses them to tell which devices lost changes.
++ * @hold says that the bio is a plain write that the wait_for_commit
++ * feature holds for the commit like a FUA write.
 + */
-+static void __clear_changed_details(struct dm_pool_metadata *pmd)
++static int bio_triggers_commit(struct thin_c *tc, struct bio *bio, bool hold)
 +{
-+	struct dm_thin_device *td, *tmp;
-+
-+	list_for_each_entry_safe(td, tmp, &pmd->thin_devices, list) {
-+		if (!td->changed)
-+			continue;
++	return (hold || op_is_flush(bio->bi_opf)) &&
+ 		dm_thin_changed_this_transaction(tc->td);
+ }
  
- 		if (td->open_count)
- 			td->changed = false;
-@@ -880,8 +897,6 @@ static int __write_changed_details(struct dm_pool_metadata *pmd)
- 			kfree(td);
- 		}
+@@ -758,11 +770,12 @@ static void inc_all_io_entry(struct pool *pool, struct bio *bio)
+ 	h->all_io_entry = dm_deferred_entry_inc(pool->all_io_ds);
+ }
+ 
+-static void issue(struct thin_c *tc, struct bio *bio)
++static void __issue(struct thin_c *tc, struct bio *bio, bool may_hold)
+ {
+ 	struct pool *pool = tc->pool;
++	bool hold = may_hold && wait_for_commit_write(tc, bio);
+ 
+-	if (!bio_triggers_commit(tc, bio)) {
++	if (!bio_triggers_commit(tc, bio, hold)) {
+ 		dm_submit_bio_remap(bio, NULL);
+ 		return;
  	}
--
--	return 0;
+@@ -786,6 +799,11 @@ static void issue(struct thin_c *tc, struct bio *bio)
+ 	spin_unlock_irq(&pool->lock);
  }
  
- static int __commit_transaction(struct dm_pool_metadata *pmd)
-@@ -937,7 +952,13 @@ static int __commit_transaction(struct dm_pool_metadata *pmd)
- 
- 	copy_sm_roots(pmd, disk_super);
- 
--	return dm_tm_commit(pmd->tm, sblock);
-+	r = dm_tm_commit(pmd->tm, sblock);
-+	if (r < 0)
-+		return r;
++static void issue(struct thin_c *tc, struct bio *bio)
++{
++	__issue(tc, bio, true);
++}
 +
-+	__clear_changed_details(pmd);
-+
-+	return 0;
+ static void remap_to_origin_and_issue(struct thin_c *tc, struct bio *bio)
+ {
+ 	remap_to_origin(tc, bio);
+@@ -969,12 +987,14 @@ static void process_prepared_mapping_fail(struct dm_thin_new_mapping *m)
+ static void complete_overwrite_bio(struct thin_c *tc, struct bio *bio)
+ {
+ 	struct pool *pool = tc->pool;
++	bool hold = wait_for_commit_write(tc, bio);
+ 
+ 	/*
+ 	 * If the bio has the REQ_FUA flag set we must commit the metadata
+-	 * before signaling its completion.
++	 * before signaling its completion.  With the wait_for_commit feature
++	 * a plain write waits the same way.
+ 	 */
+-	if (!bio_triggers_commit(tc, bio)) {
++	if (!bio_triggers_commit(tc, bio, hold)) {
+ 		bio_endio(bio);
+ 		return;
+ 	}
+@@ -1065,6 +1085,40 @@ static void process_prepared_discard_success(struct dm_thin_new_mapping *m)
+ 	free_discard_mapping(m);
  }
  
- static void __set_metadata_reserve(struct dm_pool_metadata *pmd)
++/*
++ * The metadata work of the discard is done.  With the wait_for_commit
++ * feature the discard is completed, and its cell released, only after the
++ * commit: until then no other IO to the range may see the discard.
++ */
++static void complete_discard_mapping(struct dm_thin_new_mapping *m)
++{
++	struct thin_c *tc = m->tc;
++	struct pool *pool = tc->pool;
++
++	if (!pool->pf.wait_for_commit ||
++	    !dm_thin_changed_this_transaction(tc->td)) {
++		process_prepared_discard_success(m);
++		return;
++	}
++
++	/*
++	 * As for a FUA write: fail the discard if earlier changes to the
++	 * metadata could not be committed.
++	 */
++	if (dm_thin_aborted_changes(tc->td)) {
++		process_prepared_discard_fail(m);
++		return;
++	}
++
++	/*
++	 * process_deferred_bios() commits once for all the IO that waits
++	 * and then completes the discard.
++	 */
++	spin_lock_irq(&pool->lock);
++	list_add_tail(&m->list, &pool->deferred_discard_completions);
++	spin_unlock_irq(&pool->lock);
++}
++
+ static void process_prepared_discard_no_passdown(struct dm_thin_new_mapping *m)
+ {
+ 	int r;
+@@ -1073,12 +1127,11 @@ static void process_prepared_discard_no_passdown(struct dm_thin_new_mapping *m)
+ 	r = dm_thin_remove_range(tc->td, m->cell->key.block_begin, m->cell->key.block_end);
+ 	if (r) {
+ 		metadata_operation_failed(tc->pool, "dm_thin_remove_range", r);
+-		bio_io_error(m->bio);
+-	} else
+-		bio_endio(m->bio);
++		process_prepared_discard_fail(m);
++		return;
++	}
+ 
+-	cell_defer_no_holder(tc, m->cell);
+-	mempool_free(m, &tc->pool->mapping_pool);
++	complete_discard_mapping(m);
+ }
+ 
+ /*----------------------------------------------------------------*/
+@@ -1214,12 +1267,11 @@ static void process_prepared_discard_passdown_pt2(struct dm_thin_new_mapping *m)
+ 				   m->data_block + (m->virt_end - m->virt_begin));
+ 	if (r) {
+ 		metadata_operation_failed(pool, "dm_pool_dec_data_range", r);
+-		bio_io_error(m->bio);
+-	} else
+-		bio_endio(m->bio);
++		process_prepared_discard_fail(m);
++		return;
++	}
+ 
+-	cell_defer_no_holder(tc, m->cell);
+-	mempool_free(m, &pool->mapping_pool);
++	complete_discard_mapping(m);
+ }
+ 
+ static void process_prepared(struct pool *pool, struct list_head *head,
+@@ -1307,7 +1359,14 @@ static void remap_and_issue_overwrite(struct thin_c *tc, struct bio *bio,
+ 	m->bio = bio;
+ 	save_and_set_endio(bio, &m->saved_bi_end_io, overwrite_endio);
+ 	inc_all_io_entry(pool, bio);
+-	remap_and_issue(tc, bio, data_begin);
++	remap(tc, bio, data_begin);
++
++	/*
++	 * The data of a plain write goes out at once, also with the
++	 * wait_for_commit feature: complete_overwrite_bio() holds the
++	 * completion for the commit.
++	 */
++	__issue(tc, bio, false);
+ }
+ 
+ /*
+@@ -2370,10 +2429,30 @@ static struct thin_c *get_next_thin(struct pool *pool, struct thin_c *tc)
+ 	return NULL;
+ }
+ 
++/*
++ * The metadata work of the discard is done.  This function does nothing
++ * if the wait_for_commit feature is not enabled.  If the wait_for_commit
++ * feature is enabled, the discard completion will be called after committing.
++ */
++static void complete_deferred_discards(struct pool *pool, struct list_head *head,
++				       process_mapping_fn fn)
++{
++	struct dm_thin_new_mapping *m, *tmp;
++
++	if (list_empty(head))
++		return;
++
++	list_for_each_entry_safe(m, tmp, head, list)
++		fn(m);
++
++	wake_worker(pool);
++}
++
+ static void process_deferred_bios(struct pool *pool)
+ {
+ 	struct bio *bio;
+ 	struct bio_list bios, bio_completions;
++	struct list_head discard_completions;
+ 	struct thin_c *tc;
+ 
+ 	tc = get_first_thin(pool);
+@@ -2389,6 +2468,7 @@ static void process_deferred_bios(struct pool *pool)
+ 	 */
+ 	bio_list_init(&bios);
+ 	bio_list_init(&bio_completions);
++	INIT_LIST_HEAD(&discard_completions);
+ 
+ 	spin_lock_irq(&pool->lock);
+ 	bio_list_merge(&bios, &pool->deferred_flush_bios);
+@@ -2396,9 +2476,12 @@ static void process_deferred_bios(struct pool *pool)
+ 
+ 	bio_list_merge(&bio_completions, &pool->deferred_flush_completions);
+ 	bio_list_init(&pool->deferred_flush_completions);
++
++	list_splice_init(&pool->deferred_discard_completions, &discard_completions);
+ 	spin_unlock_irq(&pool->lock);
+ 
+ 	if (bio_list_empty(&bios) && bio_list_empty(&bio_completions) &&
++	    list_empty(&discard_completions) &&
+ 	    !(dm_pool_changed_this_transaction(pool->pmd) && need_commit_due_to_time(pool)))
+ 		return;
+ 
+@@ -2407,6 +2490,9 @@ static void process_deferred_bios(struct pool *pool)
+ 
+ 		while ((bio = bio_list_pop(&bios)))
+ 			bio_io_error(bio);
++
++		complete_deferred_discards(pool, &discard_completions,
++					   process_prepared_discard_fail);
+ 		return;
+ 	}
+ 	pool->last_commit_jiffies = jiffies;
+@@ -2414,6 +2500,9 @@ static void process_deferred_bios(struct pool *pool)
+ 	while ((bio = bio_list_pop(&bio_completions)))
+ 		bio_endio(bio);
+ 
++	complete_deferred_discards(pool, &discard_completions,
++				   process_prepared_discard_success);
++
+ 	while ((bio = bio_list_pop(&bios))) {
+ 		/*
+ 		 * The data device was flushed as part of metadata commit,
+@@ -2795,6 +2884,16 @@ static int thin_bio_map(struct dm_target *ti, struct bio *bio)
+ 			return DM_MAPIO_SUBMITTED;
+ 		}
+ 
++		if (result.changed && wait_for_commit_write(tc, bio)) {
++			/*
++			 * The device has uncommitted changes, so the write
++			 * waits for the commit like a FUA write.  The worker
++			 * will work on it.
++			 */
++			thin_defer_cell(tc, virt_cell);
++			return DM_MAPIO_SUBMITTED;
++		}
++
+ 		build_data_key(tc->td, result.block, &key);
+ 		if (bio_detain(tc->pool, &key, bio, &data_cell)) {
+ 			cell_defer_no_holder(tc, virt_cell);
+@@ -2922,6 +3021,7 @@ static void pool_features_init(struct pool_features *pf)
+ 	pf->discard_enabled = true;
+ 	pf->discard_passdown = true;
+ 	pf->error_if_no_space = false;
++	pf->wait_for_commit = false;
+ }
+ 
+ static void __pool_destroy(struct pool *pool)
+@@ -3016,6 +3116,7 @@ static struct pool *pool_create(struct mapped_device *pool_md,
+ 	spin_lock_init(&pool->lock);
+ 	bio_list_init(&pool->deferred_flush_bios);
+ 	bio_list_init(&pool->deferred_flush_completions);
++	INIT_LIST_HEAD(&pool->deferred_discard_completions);
+ 	INIT_LIST_HEAD(&pool->prepared_mappings);
+ 	INIT_LIST_HEAD(&pool->prepared_discards);
+ 	INIT_LIST_HEAD(&pool->prepared_discards_pt2);
+@@ -3165,7 +3266,7 @@ static int parse_pool_features(struct dm_arg_set *as, struct pool_features *pf,
+ 	const char *arg_name;
+ 
+ 	static const struct dm_arg _args[] = {
+-		{0, 5, "Invalid number of pool feature arguments"},
++		{0, 6, "Invalid number of pool feature arguments"},
+ 	};
+ 
+ 	/*
+@@ -3197,6 +3298,9 @@ static int parse_pool_features(struct dm_arg_set *as, struct pool_features *pf,
+ 		else if (!strcasecmp(arg_name, "error_if_no_space"))
+ 			pf->error_if_no_space = true;
+ 
++		else if (!strcasecmp(arg_name, "wait_for_commit"))
++			pf->wait_for_commit = true;
++
+ 		else {
+ 			ti->error = "Unrecognised pool feature requested";
+ 			r = -EINVAL;
+@@ -3900,7 +4004,7 @@ static void emit_flags(struct pool_features *pf, char *result,
+ {
+ 	unsigned int count = !pf->zero_new_blocks + !pf->discard_enabled +
+ 		!pf->discard_passdown + (pf->mode == PM_READ_ONLY) +
+-		pf->error_if_no_space;
++		pf->error_if_no_space + pf->wait_for_commit;
+ 	DMEMIT("%u ", count);
+ 
+ 	if (!pf->zero_new_blocks)
+@@ -3917,6 +4021,9 @@ static void emit_flags(struct pool_features *pf, char *result,
+ 
+ 	if (pf->error_if_no_space)
+ 		DMEMIT("error_if_no_space ");
++
++	if (pf->wait_for_commit)
++		DMEMIT("wait_for_commit ");
+ }
+ 
+ /*
+@@ -3924,6 +4031,7 @@ static void emit_flags(struct pool_features *pf, char *result,
+  *    <transaction id> <used metadata sectors>/<total metadata sectors>
+  *    <used data sectors>/<total data sectors> <held metadata root>
+  *    <pool mode> <discard config> <no space config> <needs_check>
++ *    <metadata low watermark> [wait_for_commit]
+  */
+ static void pool_status(struct dm_target *ti, status_type_t type,
+ 			unsigned int status_flags, char *result, unsigned int maxlen)
+@@ -4034,6 +4142,9 @@ static void pool_status(struct dm_target *ti, status_type_t type,
+ 
+ 		DMEMIT("%llu ", (unsigned long long)calc_metadata_threshold(pt));
+ 
++		if (pool->pf.wait_for_commit)
++			DMEMIT("wait_for_commit ");
++
+ 		break;
+ 
+ 	case STATUSTYPE_TABLE:
+@@ -4126,7 +4237,7 @@ static struct target_type pool_target = {
+ 	.name = "thin-pool",
+ 	.features = DM_TARGET_SINGLETON | DM_TARGET_ALWAYS_WRITEABLE |
+ 		    DM_TARGET_IMMUTABLE | DM_TARGET_PASSES_CRYPTO,
+-	.version = {1, 24, 0},
++	.version = {1, 25, 0},
+ 	.module = THIS_MODULE,
+ 	.ctr = pool_ctr,
+ 	.dtr = pool_dtr,
+@@ -4504,7 +4615,7 @@ static void thin_io_hints(struct dm_target *ti, struct queue_limits *limits)
+ static struct target_type thin_target = {
+ 	.name = "thin",
+ 	.features = DM_TARGET_PASSES_CRYPTO,
+-	.version = {1, 24, 0},
++	.version = {1, 25, 0},
+ 	.module	= THIS_MODULE,
+ 	.ctr = thin_ctr,
+ 	.dtr = thin_dtr,
 -- 
 2.43.0
 
