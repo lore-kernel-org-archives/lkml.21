@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104216;
-	b=1u2NYH6JcT5ISmjNqDlJJ1tJ2lImw1k+79+r54VfHaod2ssNQ0YzY+XyIloqRwerSO/U
-	 S+9sFZiarU22UtHw0qvjeL+wjk1lmEwYz3LLpXqfvAg9mQ6AhG91SewDf1VLZR9AzlEk0
-	 Np5O9Xit96acVThPFEIGu+tZo2O4DKYwEbG+WRMzDaoowmofYMI6lpuhNkTPEkEZKH08k
-	 /tZNKrH4fYQaLQHfb/fr9AWexPUIUE5Xf7xHOX4+WqW/9ispcyT++aZUYbH1Xtycvhs4d
-	 ugwwJ+Pv1hTP1CgdUsziWw1IHyuufbOgkoZpxul/dUyKf0xkGFMWNDjEMdhyNPff+Zg==
+	t=1796104364;
+	b=WfSoTkTbfbDMQkc4/FQyHTt2NqLGZYe6gGUApvWg6JaaqIUuzr32rgViSTAdtfE+jEQn
+	 ZunP8N4F/359F0tt2qLpLyw4BD25gmJB5Mr2BHmkVn4lziLFLdCh2tWtZ0eiDzuJdSZWd
+	 WdZ3cIG6NXEq7IrML0CxnCpnmW9evBgfl6Wwg8029DNrq2MJCWEIhd7kiaLc7PyvEvvLy
+	 XUxHunbSa5t9K/Vf8ZCdnYLvZHNQMf1k0AP2Is+142hlI+B2UMWHGkWPnygzWSZ5gM0s8
+	 m60bQVMt9tpHUpg1TUNdr+IfKBTwh7Od1K6fDSADLaUYLJUhY9LE9mci7jsx5PMEXYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104216;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zmONzvIG92pUc/+dsef7wKvSD+FUENTmYJdokNn6iug=;
-	b=2kWfINwI+o7zXUfcMw3Tp3qlAzQcyy2/y15CxweEHlNNmUMfyzFaObpclQ/LxUjclqgT
-	 REkoACNzrHgtkvHsI2NrL8PayVTm1I6z5bxkSXZh9bveuKlRd61Ug3iZcm4lzDxzTVPWb
-	 RMs/OumrZF8gnzswjB88meDRuy1GfCs5ozw1m7KNTqtuG62RS12AeqzRUgWP1M3qL1Xef
-	 VkSlT9kudFOjj5v+mqQMD6zcTV58M2PeCV0M0ai4hj2ADzLYh8NqTtZv2kxA6MG69XXQe
-	 3M2rqilVQxeJtryrz5DlK0+k7JcN+YFcz5Fw1Vw33J/CBIkgLmxobxJaaBfPE1suNzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=adguTtf+Z4nZNEq53TnsGh9z4eClLy1P82AnxExSukI=;
+	b=lJj2V60nFqtVQlHcW9KsbOYt56YFPjoHksu2zYhGczvG3EQtCeq+WCOnZJxn+5hm9s9Z
+	 3i8fIiQmMzNUOPg1hVpcnrRCq33yUZJvBRkWG+T1u28Ict2Ju5wF37ZgivVxFFpcUPLKJ
+	 t5+ykCskk+atKHLKWw6DZvF06qhWaT2VGeFS3TqhVTLYySZFq3UKwX+VmfIQvXfoggMel
+	 i3brXpT5xGNPJfXs+P2BQJyN5s7HWVKSBxtO/87dFFulyHsdMnKiXuZo75PKCKk8lNJ8/
+	 MNSQsRGHxXTdhJZKmnqe3i77FnAvDZkdFnIef1TtCRkuSYUnWaVt8IqmkgnyW2JcgcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=QQ+FdLs3;
-	arc=none smtp.remote-ip=95.215.58.175
-Received: from mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZcjwCI6;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B20606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 05:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B20606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD143606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 05:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD143606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=QQ+FdLs3
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kCpLvBIyGTnrAEQct2KFEBBwGU5SXFFSyRqEVht3d6I=;
- c=simple/simple; d=chenxiaosong.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796104212; v=1; x=1796709012;
- b=QQ+FdLs3F+nUHXk5OtiFc599KsnhtLeAMektvOD+O+M3S1OXBiESaR/zp353NgvYKG/C4n4A
- aCZE+zehMEec1LXHKsAvaxWIQEUcPZvR36tkY0AmNzV2wVcMLoDSdmcV2h1tCVrgad7GB/Vvx0c
- F2tozs36TCYKLg8YGXAl3mT3XNO2Zr+xA9VSQf/beL5p6TWBEa+JewdQug9M+rJa+ONFI8vMTvh
- V7XUX5tzGuxO7RDNghm8ro4lEZBkbThmBGx+U9keTBQ/DWFEiriKinsvOQXd0ilFYWI5tH6QZGQ
- +zIJE/Oz2lJBhWFPatSfXfSg09wxdQETxEEwByiNzbrlQ==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1c75b79193851dac;
-	Tue, 01 Dec 2026 05:50:11 +0000
-X-Mizu-Trace-ID: 1c75b79193851dac
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1b25ec93-28e1-498a-884a-fbdbcfd34083@chenxiaosong.com>
-Date: Tue, 1 Dec 2026 13:50:04 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZcjwCI6
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso11059554eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:52:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796104363; x=1796709163; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=adguTtf+Z4nZNEq53TnsGh9z4eClLy1P82AnxExSukI=;
+        b=pZcjwCI6pp0lC77BKkS3s3tNBSuTjUobcwEZ7Ty/8oiCJ8GL9o5otlNfNDMfAs5eI9
+         k0bYUAA1RDvoUi4WFCG4Y0tvOCF/hX2+vOJA76OsIg3uqwD/lY4CazstFpnADZUa22Dn
+         GbkpHQNlfD3p+GLfjVqwXt9J8iVbIxhg7cvIIAD9SoqOosUSZDDctkS64C9R42WJHbzM
+         wuIRbG516vWXEv+izLv7vFDDa84XdyghtPrSOTmjW8iaFCjLVYH3H96SbxUZVY6wmrLs
+         PuTLznHaD22DaolR+n0LTdo6laWElk3Py+U8vnw7g8JDgFj3g9/8aIJiN4omzIM44EKO
+         pj0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796104363; x=1796709163;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=adguTtf+Z4nZNEq53TnsGh9z4eClLy1P82AnxExSukI=;
+        b=rDglkmDFd4T6akQNqUZ5vROByzEkdbJUHegV1VahhqvetFTIaDbiCsOcSU0EhAEQVE
+         d+GOx05XD2KC9fRSYZFL6iC0YjJqzWbzCsgVnKqP2f/LAzl+WhgQ/N80wh0QBZqHD5M5
+         CHZW75ph/sQa01OAQb5Q0bEX8im9x6KxHMrW05psvIhwBWGx/d4F7EzliVTW/FPhSqvi
+         RdyLIGVBGYcWao0ebB4inZtpcC4dnMsDfNcsF2NzZxK5EGuE4kQiuw2zagRVZY5aNm6M
+         nR+1HAy+h0iVLNyP1yarMj7XUC4NTdKzELOAt/Fnt4OoO1UuFuV8UG2Yczkd/WDRs5t2
+         zHUw==
+X-Forwarded-Encrypted: i=1; AL+hErGIc6HWQRnKi3fnEHPjPguTmj83lX982XXEE6XqOp0z/STOTl3s4Jw2WYsev4e8G84qp43wkIGdNs3WZFs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wORHV+1ryuVOeucTyvLrg1zsROmkDrJ3OKbS2/WLPTNVtpxKl
+	s8gZk6fOvCW9zAwKu8pA0DdnsFenX1zPplqmwW5VIsH5jWkMXT0Y7+G4
+X-Gm-Gg: AZFdTZffvrhSsUt1iB1h31228FlRM2v6/RUgQNdaKimJCpUbgfa00nlxnMvsEY29e7N
+	r9a8oS7cKuv+X5gKdXbmGqEfs+2H/r+eNgGkUJUp17Z7/JkOaHVfjO+XLENtDXda+og2BmSj2XO
+	5xKSB6J4w1sQj100XVsSBrh6k8xMDSbJi1OHfA21FyyLKw0g0uf9R3k4nNPQ4LVZ/9SHZr7XZ/h
+	x05gPWY/pomWWMe+bI7POQJ5Gr6KroSh/R+30tvhjQhVhVwOgcFypoC2oMcurIdIsFewrEd1dXd
+	YncKXIPPeXRv/04oi0X9S45Bu+38rKaedg/7PwkrqeZKnDljmYTDsFtUK9Nr02Yx+rx4Ay6SsAV
+	yQNfRR+kjl2x+gOqAZHga5zdc0tPdGXPdNIGq8T8RXBDH5Xtd4jVkxx/chCDYp5HJKm9tq6YErT
+	DFnuQ65TIzNWimFUVAMtLAUZeuJyj0UdZ8j8AjstEEcn9xakEnMjllTTg//F6sbqsnTeaSl03dQ
+	JkGeRtF/bktIPpG4JcZ3uljGY4oTlfi5mK9d33KNuOd4A3IjpM2V9ojbM6N0IRZd3O6OE1dGSLq
+	qzdvxYRk9a/J0REA1fwcJGV0K9wz4sbfLstvjUfZDxi8ZZQQoxbrxE8E17vjKUkOLSOhFRoig2I
+	qEb4vBbg02nLFfHwboA==
+X-Received: by 2002:a05:693c:8859:b0:386:b494:864e with SMTP id 5a478bee46e88-386b4948821mr20831213eec.15.1796104362712;
+        Mon, 30 Nov 2026 21:52:42 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm92083886eec.19.2026.11.30.21.52.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 21:52:42 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Date: Mon, 30 Nov 2026 21:52:11 -0800
+Subject: [PATCH] regulator: devres: release enable GPIO on devres_alloc()
+ failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,65 +92,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ksmbd: fail FILE_CREATE of a named stream that exists
-To: Ian Bridges <icb@fastmail.org>, linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org, tom@talpey.com, linux-cifs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201034720.2178803-1-icb@fastmail.org>
-Content-Language: en-US
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-In-Reply-To: <20261201034720.2178803-1-icb@fastmail.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-regulator-devm-gpiod-fix-v1-1-24f25d1486f3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAIpgDmsC/yXMwQrCMBCE4Vcpe3YhGyUHX0U8NM0YV7Qpm7YIp
+ e9u1OM3MP9GFaaodO42MqxatYwNcuhouPdjBmtqJu98EDk6NuTl2c/FOGF9cZ60JL7pmyVAYgz
+ +5EKkdp8Mbf6lL9e/6xIfGOZvj/b9AxcQ1wt8AAAA
+X-Change-ID: 20261130-regulator-devm-gpiod-fix-16e1bb62406b
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+regulator_register() takes ownership of the enable GPIO descriptor
+passed in the configuration and releases it on every failure path,
+including out-of-memory errors. Because callers cannot distinguish an
+-ENOMEM from devm_regulator_register()'s devres allocation from one
+returned inside regulator_register(), they cannot safely free the GPIO
+descriptor on error without risking a double put.
 
-On 12/1/26 11:47, Ian Bridges wrote:
-> An open with FILE_CREATE of a named stream that already exists
-> succeeds, and the client gets a handle to the existing stream. The
-> stream lookup ignores case, so a name that differs only in case also
-> opens the existing stream. A client that uses FILE_CREATE to make a new
-> stream cannot tell that the stream existed, and its writes change the
-> existing data.
-> 
-> Fail an open with FILE_CREATE of an existing named stream with
-> STATUS_OBJECT_NAME_COLLISION, as an open with FILE_CREATE of an
-> existing file already fails.
-> 
-> The handle gets its stream name before the stream is looked up, so a
-> failed open of a stream is closed as a stream handle. When another
-> handle of the file has delete-on-close on a stream, that close can
-> remove the stream that the failed open named. The new failure would
-> then delete the existing stream. Make the handle a stream handle only
-> after the stream is opened.
-> 
-> Suggested-by: ChenXiaoSong<chenxiaosong@chenxiaosong.com>
-> Signed-off-by: Ian Bridges<icb@fastmail.org>
-> ---
-> v2: Make the handle a stream handle only after the stream is opened,
-> as ChenXiaoSong suggested. Sashiko found that the failed FILE_CREATE
-> could remove the existing stream when another handle of the file has
-> delete-on-close on a stream.
-> 
-> Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
-> sent FILE_CREATE of an existing named stream in several forms, and the
-> other dispositions, to the base and to the patched server. Each
-> FILE_CREATE of an existing stream got STATUS_OBJECT_NAME_COLLISION and
-> left the stream as it was. The others gave the same results as on the
-> base. A second script held delete-on-close on one stream of a file and
-> then sent a FILE_CREATE of another existing stream of the file. With
-> v1 the existing stream was removed. With v2 the existing stream was
-> kept. smbtorture gives the same results as on the base, and KASAN
-> reported nothing.
-> 
-> This patch was developed with LLM assistance.
-> 
->   fs/smb/server/smb2pdu.c | 19 +++++++++++++++----
->   1 file changed, 15 insertions(+), 4 deletions(-)
+Release the enable GPIO descriptor when devres allocation fails in
+devm_regulator_register() so the ownership contract matches
+regulator_register() across all error paths.
+
+Fixes: 0edb040d416a ("regulator: core: Track dangling GPIO descriptors")
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+---
+Fix an enable GPIO descriptor leak in devm_regulator_register() when
+devres_alloc() fails.
+---
+ drivers/regulator/devres.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/regulator/devres.c b/drivers/regulator/devres.c
+index 62c67b9fd0cf..cab1d2005102 100644
+--- a/drivers/regulator/devres.c
++++ b/drivers/regulator/devres.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/kernel.h>
+ #include <linux/err.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/regulator/driver.h>
+@@ -469,8 +470,11 @@ struct regulator_dev *devm_regulator_register(struct device *dev,
+ 
+ 	ptr = devres_alloc(devm_rdev_release, sizeof(*ptr),
+ 			   GFP_KERNEL);
+-	if (!ptr)
++	if (!ptr) {
++		if (config && config->ena_gpiod)
++			gpiod_put(config->ena_gpiod);
+ 		return ERR_PTR(-ENOMEM);
++	}
+ 
+ 	rdev = regulator_register(dev, regulator_desc, config);
+ 	if (!IS_ERR(rdev)) {
+
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20261130-regulator-devm-gpiod-fix-16e1bb62406b
+
+Thanks.
 
 -- 
-ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Chinese Homepage: https://chenxiaosong.com
-English Homepage: https://chenxiaosong.com/en
+Dmitry
 
