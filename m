@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100256;
-	b=XJzpLdqfJnQhHwhJVSRegNxo8JvLcwPzLSmnXZKCeS0bDnNeyDdYRnA8lUKuNNajnF6+
-	 uo7Yn+bzvAC39c1syuMsWCLcmfYEo30axYwEOf8OAy+Hu7DUkrDxUKrF/RYXZl99mIGLm
-	 B+mOxsZfyYhxoi+WJjB3hrF5ovnPz8JwMi66oy3+8d8ljiUfRJxGnNVZK2hxFxhjSCFfh
-	 CkHqD/SZXIReq9xrM4I0kJsUZsjQORg4qXI4EzFsSz9n7/p6Rpjt7JID3OL8gwHzfCrsr
-	 VPUQzD3jkIciUdDdmgOl9TUCgDCWy0PRhevWcwK8FKbgXL8jYdyGukcz1qhzYOdL86w==
+	t=1796100328;
+	b=YOHnwKmN/YGI9+bgQHZ5JJSVgbVP1AobEeEu92CdJ4fhnC3wghFiP434RQgOsP5Dgiek
+	 hExy2W2RW+ebCBB5K2p7NObWHySKgiJILyPIBrcaAPfZO07lRLWMOjY3Qy2bZA3sIZu2L
+	 GZyrSjpUv0LhFWBPL4XfcK//LgMW7k8ytMpZGIflZ4DYmJIGi0vJxCKGl/5pZrV2erlwU
+	 yxmN5k0Ugk0MrROEZHFF8XzCVnzhYEYASYktd0CAbCKuqOqJ4eHGNnr7UNNUWpC2ou3tQ
+	 emGFiTjtFjUHpd6ddPG9FEToS/dRGbCZkAddN6KX9fYOu1NMzySvEIroUetlRqzEy9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100256;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EEY7GR97ijVjh66InHu6zGl/bD534D6M4kr3K4owlXc=;
-	b=zu/hKWl+uBOhwT7tjndS2FnMHyBF49IBNlKpOe00BmFOXL4Zrr7FHJQ/TxtA5q4mIFRQ
-	 q0TcCePGSaLtUVnK0ssSNUS+slGGO9HrY191Vs8AGUOUZxP6t5vwgSX+AlcyjChAMuk17
-	 uh0NZlET5GIWsOoCMf3J9tFvUmh9DIabZ3EBpg/BMv396fvNW6B6GDjnICl024qfEeZhv
-	 eMR7lFO5Lec6XVxVA0uzjDovCqFAwbsylyvR+zQSXEMBkzYsOruYuTNbsuXFHIFdDhSPX
-	 kRaxxdd2vZzWghXVAfcM2t7MF1o6OPv5tCX/KD7Jf2YBusXNetsYeqCjl5v1tZUj/Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100328;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=WVfVkpl5nGJi+I6TTFRbH4RjN3gawujLgNgI6EUCm0g=;
+	b=rWpLXiJ1bSzz7Hc0WHJgou5PuEd9gDySkQjibg45Qoqik63QqNhr6cpsPA0nyCZiE2bf
+	 /Hxl1AoU7e/1A0n1nYBM2DDrEMYqodCw1fiIzJzkT4sJGcrylDPCuvYrvJGlKeq8609uI
+	 wVIW6+V7gt0YJgic4/0Ywbl5OPoo8I7T1IhOLsHkZ+VJ/DE3kB2B707/g0vCPvo47vxjl
+	 t9eQq5lT7C8/VGrm4B82eQIlhSo+NmdBmOE0/2Pzw29z3yzkJk9mi7lxEgYpZFH2CZFVH
+	 xoTmH0rdqf/YiMoMrJWqt/udHxZvw5qGpOiYIy5x+NesoPqiX0gEf4dIHV7hczDroaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=a5xrHR63;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 703DF606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703DF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ER1iXZpK;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A1D606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A1D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=a5xrHR63
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9B70F1595;
-	Mon, 30 Nov 2026 20:44:12 -0800 (PST)
-Received: from [10.164.148.53] (MacBook-Pro-3.blr.arm.com [10.164.148.53])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EDDD63F86F;
-	Mon, 30 Nov 2026 20:44:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796100255; bh=DCCBi73ar7cz/+7OvmrHjpJj7bskLpWlQvTKT80REb8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=a5xrHR6336XwDsUa4sJyT0RZ/RmK4awjBEcj+jhZaYYi1bVt6KZ74DwigWHLXPaBt
-	 7+TFkrW25/esyD+sl+4KXvTNN1fz/CKxf9vT0iiDkylgGm8qyMw7UBETJfSn2ci4n9
-	 ta6yw6wgVi7FkIPaqdqIKnV3G6EPXT6GmSAzOdxA=
-Message-ID: <946b0aef-643a-4751-90d2-15763b84258a@arm.com>
-Date: Tue, 1 Dec 2026 10:14:09 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ER1iXZpK
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b0e0e65adbso5027071a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:45:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796100328; x=1796705128; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WVfVkpl5nGJi+I6TTFRbH4RjN3gawujLgNgI6EUCm0g=;
+        b=ER1iXZpKwZZy7thEWzB+Sroyay3jiB0jZINAyhR+si9FvKWy1rk1Y3HOwxvYaii8q1
+         D9EtDjcKcQNyHnKgYIjrBNAxVJEAs3p8qBNjCt/sYrYcxgSASz03zvsIcgvlPZaZMpx7
+         29hMa80ZZYD77o9Th8CJSWjdsb0eGIspoEf0lu6jJNwYEjLOQysy5kX5taOMM7jxtuz+
+         gNfKuGKISMGLKkDwfoPq0fzcVh8R5fMlBMih8dBwx8quL1EBLA5DSu89bsEkXEWrksPy
+         rGmjZQMdZ5HKkqBRbaOKPO/ZJYoXM8ci7JDAc6nmx/HRa1iEgORMrH+YrNF4wMOVAiLX
+         cvWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796100328; x=1796705128;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WVfVkpl5nGJi+I6TTFRbH4RjN3gawujLgNgI6EUCm0g=;
+        b=XqppovcpyB670W/YU+xpwaEuTmMpR/QJWWkbZNjvavZCbqaZAJD6L29+43uTe0osQA
+         Mmo/pHzNHH1X8usOHReOTVOW5/uW7JUeY1QzbocurjYwSywrBi+lQWu4h6E/OfCeq+jL
+         zqzc/gbVbndMU9wrbRJDumLrYzHFuXMtqc8/SUqzxFscls+CbYBLTSq/J2gJsyqP+cA2
+         srlPjHfkOFepImIEkgl7gvcMbJXNthVi0kp3VzktCDIvK91NebK6StNP3hQqblAzgWP5
+         99AXHGiqRZs50IItplotpgLRSstlkE7/F9BPpPCNY5HmcOo7zFJT44RBWFzH5rGSW/qC
+         gaQg==
+X-Forwarded-Encrypted: i=1; AL+hErEhHJVOiwJPZJ0Gyj7n68I+j8e2WrgnouYSxgn1XR0RvkwofUfUBxBiYbwRTT6Lq4+RjhlR05uvHajNbrY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/70K1bZc/XVyhrUS/AasMpH4nJa/XQGcqwNJpIXNaYDjKtS6NB
+	VPxlIriCak0oc3Iq7XDLh4nzeIgefK0FTLMFJXkxwg8ZGU0Z2jeEbSwVXn6HYxm1
+X-Gm-Gg: AZFdTZffSN4Zsz015+4pIrzEDdgva51QKsfWz1OtaWLrH+wBua6+dpY5sl6mYIx5pO5
+	Twwoq2x6zKjpQnacGoiCbiKYfLzO9Zf35pgTlLfEr7Uggx4Dr+boC7Fm7q66hsWEnDdEkDqdyJr
+	5lvso3LdGoNxlqv8JeEcwcfWoo/egk36S+TOe0H3YIA363y3szqBuYpy7tX3QlMAgr/+PJfgybn
+	qhsPnwpn4tFB9Sq9LVBIwBINybviGCjd94KZ23jdELFCA7n8280B9DaV9YKOvM3b0wutYnZeqtc
+	+FPHgd2xxb5Ayy59sipMIb9F6G0rRImL9qaHXaIF8J7YFjENJmufBjzM2kDwMPcysYfGZKn2sXg
+	suczDAR5fbmvqMd5gTI/FLLeS8YgrWCpYPlTZ1CFKdFtMKN9jOMUlVh7cz8Yk9NufefWOCx+Ztp
+	KNZQFka5JwIVViRcSnuuvd2PqPSOaNQkn0/gpIKWQlYqwzb3Gf3Gf49GbVgYZTevRgRfFIp0g44
+	eQvfHt5f4zx/qNtoyv+NmxlS+Rcaa3yBifBjybLMeuM+yKOUVq210GdNeWisOlWtOJAl+WE2uuc
+	wEm1IXZCDQcGiXkUnlo=
+X-Received: by 2002:a17:90b:4e83:b0:3a8:32f2:f4a5 with SMTP id 98e67ed59e1d1-3b41c956a0cmr35901695a91.53.1796100327731;
+        Mon, 30 Nov 2026 20:45:27 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cff4c1asm19029157a12.15.2026.11.30.20.45.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 20:45:27 -0800 (PST)
+Date: Tue, 1 Dec 2026 13:45:24 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: Hongling Zeng <zenghongling@kylinos.cn>
+Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/6] ntfs: roll back the size update when the
+ attribute lookup fails
+Message-ID: <aw5Q5Mpd5xWCYmqM@hyunchul-PC02>
+References: <20261130030708.59798-1-zenghongling@kylinos.cn>
+ <20261130030708.59798-3-zenghongling@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,109 +98,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: mm/mprotect: testing a zero-offset fast path
-To: Chengfeng Lin <lin2530632123@gmail.com>
-Cc: Pedro Falcato <pfalcato@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
- linux-kernel@vger.kernel.org
-References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130030708.59798-3-zenghongling@kylinos.cn>
 
+>  		if (ret) {
+> -			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
+> +			int rollback_err;
+> +
+> +			/*
+> +			 * The truncation already happened, so undo it
+> +			 * before returning the error.  A resident resize
+> +			 * shrinks the value in place, and the conversion
+> +			 * to non-resident uses FGP_NOWAIT, so it never
+> +			 * sleeps on a folio under mrec_lock.
+> +			 */
 
+Could you trim down comments in this series?
 
-On 30/11/26 2:51 pm, Chengfeng Lin wrote:
-> Hi Dev, Pedro and all,
-> 
-> On bare-metal x86 (i7-12700KF), I tested mprotect() with the libMicro
-> benchmark used by MMTests. Before timing, it writes to a private
-> /dev/zero mapping to populate its pages. It then changes permissions
-> between PROT_NONE and PROT_READ | PROT_WRITE in 128 KiB requests.
-> In a direct-parent / cac1db8c3aad / direct-parent comparison, requests
-> took 8.1-8.3% longer on the commit than on either parent run. I saw this
-> both with and without reading each page before removing access.
-> 
-> To isolate one cost, I kept batching enabled on v7.3 and skipped just the
-> two pte_advance_pfn() calls in prot_commit_flush_ptes() when idx is zero.
-> At offset zero the subrange starts at the first PTE, so neither the old
-> nor the new PTE needs its page frame number adjusted. Nonzero offsets,
-> protection commits and TLB flush decisions are unchanged.
+> +static void ntfs_inode_rollback_enlarge(struct inode *vi,
+> +		struct ntfs_inode *mrec_ni, s64 new_data_size,
+> +		s64 old_data_size)
+> +{
+> +	struct ntfs_inode *ni = NTFS_I(vi);
+> +	bool stream = ntfs_inode_is_named_stream(ni);
+> +	unsigned long flags;
+> +	s64 current_data_size;
+> +	int rollback_err = 0;
+> +
+> +	if (!stream)
+> +		filemap_invalidate_lock(vi->i_mapping);
+> +
+> +	truncate_setsize(vi, old_data_size);
+> +
+> +	mutex_lock(&mrec_ni->mrec_lock);
+> +	read_lock_irqsave(&ni->size_lock, flags);
+> +	current_data_size = ni->data_size;
+> +	read_unlock_irqrestore(&ni->size_lock, flags);
+> +	if (current_data_size == new_data_size)
+> +		rollback_err = __ntfs_attr_truncate_vfs(ni, old_data_size,
+> +				old_data_size);
+> +	mutex_unlock(&mrec_ni->mrec_lock);
+> +	if (rollback_err) {
+> +		/*
+> +		 * The sizes may be inconsistent now.
+> +		 * Mark the volume and sync i_size with
+> +		 * data_size.
+> +		 */
+> +		read_lock_irqsave(&ni->size_lock, flags);
+> +		current_data_size = ni->data_size;
+> +		read_unlock_irqrestore(&ni->size_lock, flags);
+> +		i_size_write(vi, current_data_size);
+> +		NVolSetErrors(ni->vol);
+> +		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
+> +				rollback_err);
+> +	} else if (current_data_size != new_data_size) {
+> +		/* A concurrent write took over the extension. */
+> +		i_size_write(vi, current_data_size);
+> +	}
+> +
+> +	if (!stream)
+> +		filemap_invalidate_unlock(vi->i_mapping);
+> +}
 
-I really don't understand what your objective here is, you have sent two
-reports in the past as well:
+Could you reuse rollback functions which were introduced by the patch [1]?
 
-https://lore.kernel.org/all/662955ba.f499.19e3b2cf478.Coremail.23020251154299@stu.xmu.edu.cn/
+[1]: https://lore.kernel.org/ntfs/aw4WTiSNWO7JYxww@hyunchul-PC02/T/#t
 
-https://lore.kernel.org/all/7c9eeb21.1c04f.19efaacbb2f.Coremail.chengfenglin@stu.xmu.edu.cn/
-
-If there is something we are genuinely missing and is a *real* problem,
-please explain in brief. It is really difficult to read walls upon walls of
-text, even more so with all the LLM stuff we are getting, and that I am
-busy with off-list work so haven't had the time to look at the list
-as much as I would want to.
-
-
-> 
-> Means of nine uninstrumented runs per arm:
-> 
->                                    stock before   guard only   stock return
->   libMicro with read-touch,
->     us per 128 KiB request            2.462113     2.377241     2.456938
->   Separate 16-PTE fixture,
->     ns per NONE + RW round trip      2669.41      2591.66      2676.70
-> 
-> The first row averages libMicro's default usecs/call medians from all
-> nine runs per arm. libMicro filters batches within each run. With -w,
-> the pages are written before timing. With -t, reading each page before
-> removing access is part of the timed work. The result is time per
-> 128 KiB benchmark request, not syscall-only latency.
-> 
-> Request time fell by 3.45% / 3.24% (about 80-85 ns) versus the before/return
-> baselines. In separate observations, all 8,192 batch queries returned one
-> page and all 16,384 PTE advances had offset zero.
-> 
-> The second row uses another private 128 KiB anonymous mapping, with
-> 64 KiB multi-size THPs, pinned to CPU 4 and with no page access between
-> the two calls. I separately verified 16-PTE batches in both directions.
-> Time per complete round trip fell by 2.91% / 3.18%. These reductions are
-> for the two tested workloads on v7.3.
-> 
-> For the native workload I used gormanm/libMicro at
-> 976d502afaa2d9b919564d7fa8a08fec286dfc89. The single worker was allowed
-> to run on CPUs 0-19:
-> 
->   taskset -c 0-19 ./mprotect -E -C 0 -D 30000 -B 10000 -L -S -W \
->       -N mprot_tw128k -l 128k -w -t -f /dev/zero
-> 
-> The v7.3 comparison used this diff:
-> 
-> --- a/mm/mprotect.c
-> +++ b/mm/mprotect.c
-> @@ -127,8 +127,10 @@ static __always_inline void
-> prot_commit_flush_ptes(struct vm_area_struct *vma,
->          */
->         addr += idx * PAGE_SIZE;
->         ptep += idx;
-> -       oldpte = pte_advance_pfn(oldpte, idx);
-> -       ptent = pte_advance_pfn(ptent, idx);
-> +       if (idx) {
-> +               oldpte = pte_advance_pfn(oldpte, idx);
-> +               ptent = pte_advance_pfn(ptent, idx);
-> +       }
-> 
->         if (set_write)
->                 ptent = pte_mkwrite(ptent, vma);
-> 
-> I checked mainline v7.4-rc5 (fe6ff8d5d675): both advances are still
-> unconditional. I haven't measured that revision. I'd appreciate your
-> thoughts on whether this small change looks useful.
-> 
-> Thanks,
-> Chengfeng
-
+-- 
+Thanks,
+Hyunchul
