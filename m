@@ -1,104 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118297;
-	b=uXIuFVF5vpQwrEowzQ+suyTI7E9JBzGu23q3f67HwWCYX3G/fTTHm36bO2n0kYmi365B
-	 l4aUJPFWyYKh62JUqrvPWirpAnSvZx/A/MEWbCMUjhHXi9DUUpEOjWD5S9F05Vi58567v
-	 BSFfOXDlj4lwBKhPtrZAKlp1/y1C+VMd0aUdiJFj1jVEaNAC4W+a/9hzMQb9Hw2UbRAPI
-	 N4tJi96uzwX3hzohf6+ImvLQBzhb+Dn6zLfShLAmM3MpzJywwAlY5U8/Lv+7IShcG5Yge
-	 a8zODmR3usn3SVRDkEz9bLTY3qcMGAJU9W3P8d39vFZaK0VO294jdRx/2pa0t8mFyfw==
+	t=1796118305;
+	b=ismbCabFcAkx6qYB1NKbNJSVz9WDg64uiDBbLW+Rw9T3bltJHJ41oQ4KMXYSOxADnTkJ
+	 xi2fdS8sG7MFbJQD57+ku7BhaGpb4XYD2M4jaGg7cuqp3WOJVDbkWn4OwarsXx/VTarGU
+	 B42fsHlOgrQZ5U+AVj8WgVJGNP/d0bHSOzrj3ch4w9QU2RpT2RnKI7Re6UvYh4GOO9EkI
+	 C3OSBgPn5BlDLS1fjvVNNKfHk4RLDxmgYvRGUWQ+sRYNF7ymoSsNN2oma9yW6Q61Ungk3
+	 iCEHLamg5ci90jAo9CiAKS07eg1t+Wp8hiOeOTNxpDtyWF+TG84kf09T7OePsHa0QTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GCKOmD7u2sYYYHT3rMeO/6ssJL+04kpnDFV3aieCMl0=;
-	b=zG7K3ro9TDf+jJnVCJqgc5NGs4BdAiu1a/3e2qhJ7f670PBXN38ZicvymAw3y8BESuFG
-	 ZzR+A3/BaysUypk+olShFdD69uH5Y27hxX1mnRAoHapjRboSul9yT0y106yvKhY8H9lZ7
-	 cxjul1FdJy3/RZ3MBJDLa6YeCo4CE0VbaWjoIiXQVzAL4xbg5G3Ke3mpMg+dqMTs8/JMa
-	 lMxIAfyxsy1HMX2ch78/Oa9VpRQtMZA7/7ercmAhTvbJ2Z+aBdHuqDb456wxCe5tkjvTH
-	 +RMi8yt7v6feroLFW1bBksh9PGk9zQLlHpBGo1Lfsqsl3uLOZsipFnu3xVYDi0G49zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118305;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wru6asRx9vTgAu50Q9cTfmVKbO1YjNWw5wGAP8lq3rY=;
+	b=s4TYrX9NDc61djUMGOy9HCArhFKtEV1/s76kbv1bnMMZuVQxz4gx1sG8qhOLfeo8juxj
+	 7FYMQTEtJm3p2NuPDziJSHZWmh3/59k9MUQId0fZT0ZOeAuzySjhIWHOwlDdrnRcfWH1U
+	 JbveyFK/CRfTGrbo4B7Z86Q30+onExxXHAcSRMStcWeCWr/V4zvh6QTiUzVCTWexx31I2
+	 qm6F2fFVV3fS2lAZaja4v8c0V0nU/IAwOkzRbn4rt5uoIvtX0iNMXJpcE/84TlKvu2Gv2
+	 W2MJcGV85HIUHbU42/wu9KE6UGzyKu9Qd2MyGGA5N+TH7pjNzRNrtmGD+o/stLxSRYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6udD6ql;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoBVmjKA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35E9606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D35E9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5842C606A332;
+	Tue,  1 Dec 2026 09:45:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6udD6ql
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b0ae87069dso4714324a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:44:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796118296; x=1796723096; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GCKOmD7u2sYYYHT3rMeO/6ssJL+04kpnDFV3aieCMl0=;
-        b=G6udD6qlQXF085BMMjOIl/KrB3nsKBJpcEsVgCeS8G8nzy4ur+pWrMDKxnoR1RWMky
-         PSfQ/5gnBbzAC6G4yEvYGg8kdqBkSmuyyIUiyhprUHeBRZJS3SdGczZQ5QDZmsOYbiug
-         JtqxQ1ludaXsM8szucN1L0iFM/mIO9UP0eFaG+YPjT8QtSotQGDfM5yRaZmKnne8BvbM
-         ZPMXCcJXjc7foe9Ny4+bOzuXr8trpdB7CclC4r4pTV5YsZN9Qr7SdWaEhF4JMRzqenDP
-         9z73bLNWQR8hFVl7PQbZXuO7wY4JjP4Ejzo/QpJwpl33OPa0hhD/0ig3hfyQDs/Pps9f
-         xhIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118296; x=1796723096;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GCKOmD7u2sYYYHT3rMeO/6ssJL+04kpnDFV3aieCMl0=;
-        b=DHl1jGJYe+LT0am337U4XG6/lwy4v2fyDSUtMd4MDknQ2PQDCz0qDffyy7cZKa9h4N
-         CjdtSiNAjxXc7XxSgadl1rpZA3mcKH07ET2r0f0h9Pl4mt6rkXrc0GIpe8wfbzmkuGBK
-         IcDjFMAOfwUIh+n6HKC4XZd2fKUlJWYwKnChRNNvz0aqZ97HUluaNSgT+3DQrKf6gyJZ
-         zWn9YwkS/Mbs5BFx8ZEYuQrlAKTr2EGFRg/1AwlM41nuSFCnflu7SYZG6AdQ7x+RmzSl
-         n1QfGuqzl120keo1hJoi/48H1XaY4m2gOXYKSMVVVa1TRrK528XqDqVx0cvpk+XFct60
-         a55A==
-X-Forwarded-Encrypted: i=1; AL+hErFyRncn9iELjpA4p8gu9lPTl1w6DzOGw8em9U2XYaHxKdxb9CP5gA+6Fs9SYPy3s/vthLHqaHt1pJe8Cqo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zE04x77sv484cQqolMRuDDl0Q+r1Ad/eKl/1VowA1actkVrUV
-	w71JiGjFcv3qRhL6sO4dBqXUHMoJNdbpUXNVckc4REKkQoyu2SB/xU1j
-X-Gm-Gg: AZFdTZebLKxNdG4qgR/zDKYWUE1Co4F6AFqCofqrbqDqKPDFMCy4pniNFMU8N147C8q
-	mefLpx9gcMPdw2OrWA+H0wtvD85buXAifqA56DqAxEsg927wXBwx6uaM0L9n14i7ZiWCDq9bylZ
-	0/thB+cENsx87gtlDIFqgUV1Ue8L/MR6T1XSoUSDV0Q5u/NTHY0KquL3ncKvgjrd/44on1rAMDT
-	nl2uD4a9A7DrfgLLIHW5N9NU7tHGpvyzPDcINt5i3v2MC5sWSORvezcP9eeDkB+GELBcL8GB2zE
-	4P+OR/XJue0lx0B/0/epgw5BsZ3VOpG8ALQTqJlkAK2bcTVGiGvcb9iqDuNBi0dwz2mfOWJgniD
-	WeMbKwQUPQlcSfi9jFlq7g39gXPNzKAsOcSogdv7JbwzEE4EFIH1PdcEA77EmTSsBawsEJvOOiE
-	ZPNdW/W8P+iNIprCaFzTmi9mvre8TlYZAo34qVe1OtOfFy+ERznS3ek/ZWDa0A5O0avy+rnPEXo
-	hMxARNME3CALdXnGoOrkmHpVL/s97joJS5dCuqJzexJmN8NvD9H4aqJaTF/kd9HiesXCLL9v8RS
-	ut/xk7T9Tpka0POyKpxFU5BTMH5WiIcbgmC5ozAp84c9Hftfhe84Q77B6HvMxbE6oEslUthZrsv
-	h2map6dlhhqlyV9Dsii/9A4jOYlfHSBTmgnqll7e1V6kazfnhrgZOtOR1XkUDHTPa3A==
-X-Received: by 2002:a17:90b:390f:b0:3b0:9cc6:62c1 with SMTP id 98e67ed59e1d1-3b41c9aeaa6mr38082469a91.63.1796118296016;
-        Tue, 01 Dec 2026 01:44:56 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4afeaaa84sm41309113a91.10.2026.12.01.01.44.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:44:55 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v2 2/2] ASoC: stm32: spdifrx: Enable clock before setting substream
-Date: Tue,  1 Dec 2026 16:43:43 +0700
-Message-ID: <20261201094343.26675-3-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201094343.26675-1-phucduc.bui@gmail.com>
-References: <20261201094343.26675-1-phucduc.bui@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoBVmjKA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0BD11F00927;
+	Tue,  1 Dec 2026 09:45:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118305;
+	bh=wru6asRx9vTgAu50Q9cTfmVKbO1YjNWw5wGAP8lq3rY=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=EoBVmjKAWbW5zVvIP7/m/af8ddrByQCNIwxovahbo6tTg7j28x+QIR3ZIIa4/VxNJ
+	 1ZL/sXkU5lusk0CCxW7HGBVuzJErcRCCk826qly5zPyxB1JAjlo9p2bYmwUIya5Jyc
+	 YF669pwJj4MZPtq+bCxsNMNCuzGhqCsP0Cbs9JlZL7yBFdrjMhcW1sqK4+dUCCTUKg
+	 /Tvsd1Y8ig2ms59Yet/L15wJshPtfpYuiCYItSiT7uspxWuwWM8ukRmKTwwjpcXQzs
+	 libp0oamPBVzxCfm/Sesm/c2YNE4rfRQVIllHNls39Cv6rInNPV5caHfR1X2dp4QjJ
+	 Z87ry0Ss/F/MQ==
+Message-ID: <ec1040cb-fb0b-4a3d-9384-0980dca67336@kernel.org>
+Date: Tue, 1 Dec 2026 10:45:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,44 +51,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/10] platform: dell: Move out of x86 and support Dell
+ XPS 16 Creator Edition
+From: Hans de Goede <hansg@kernel.org>
+To: Mario Limonciello <mario.limonciello@amd.com>, Brian Mak
+ <bmak@nvidia.com>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>
+Cc: David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
+ Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
+ Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+ Armin Wolf <W_Armin@gmx.de>, Prasanth Ksr <prasanth.ksr@dell.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261123230905.13899-1-bmak@nvidia.com>
+ <efd2b44c-9503-4b48-835c-75364069fa48@amd.com>
+ <7a2e98b4-cee3-48eb-a885-d70f2eae2a41@nvidia.com>
+ <1d9bca11-0f0a-42a0-bcd7-fc912c6e0444@amd.com>
+ <692be2f7-634f-46cf-845f-40beea1fa07e@nvidia.com>
+ <8f0b88fc-02ab-4af8-9087-0b6d1e590225@amd.com>
+ <039af3ba-5e7b-431b-93ab-099e0525c405@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <039af3ba-5e7b-431b-93ab-099e0525c405@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Hi,
 
-Enable the clock before assigning the substream to avoid leaving
-a stale substream pointer if clock enabling fails.
+On 1-Dec-26 10:44, Hans de Goede wrote:
+> Hi,
+> 
+> On 30-Nov-26 23:32, Mario Limonciello wrote:
+>>
+>>
+>> On 11/30/26 15:53, Brian Mak wrote:
+>>> On 11/30/26 13:49, Mario Limonciello wrote:
+>>>> On 11/30/26 15:46, Brian Mak wrote:
+>>>>> On 11/30/26 13:14, Mario Limonciello wrote:
+>>>>>> On 11/23/26 17:08, Brian Mak wrote:
+>>>>>>> The Dell XPS 16 Creator Edition (DX16263) is an ARM64 laptop based on
+>>>>>>> NVIDIA RTX Spark. Its firmware exposes the same ACPI-WMI and SMBIOS
+>>>>>>> interfaces as Dell's x86 laptops, so existing Dell platform drivers
+>>>>>>> apply to it as-is. Today, they live under drivers/platform/x86/ and are
+>>>>>>> gated on X86_PLATFORM_DEVICES, so they can't be enabled on ARM64.
+>>>>>>
+>>>>>> They work as is?  How is that possible?  Is something emulating the SMI
+>>>>>> and SMM mode?
+>>>>> There are two backends: SMM and WMI. The SMM backend is x86-only and not
+>>>>> used here. The firmware on the Dell XPS 16 Creator Edition handles the
+>>>>> WMI calls with FF-A messages. This makes the necessary drivers, like
+>>>>> dell-wmi, work mostly as-is (minor tweaks in subsequent patches).
+>>>>>
+>>>>> Thanks,
+>>>>> Brian
+>>>>
+>>>> OK, but the dcdbas and rbu code is being moved too.  That shouldn't stay
+>>>> in drivers/platform/x86?
+>>>
+>>> All of the x86-specific mechanisms should be gated behind CONFIG_X86 (or
+>>> similar). I moved everything together, so the Dell platform drivers stay
+>>> together. If there's a preference to maintain two separate directories
+>>> (one for arch-independent and one for x86-specific), I can do that too.
+>>> I'd like to hear other's thoughts on this too.
+>>>
+>>> Thanks,
+>>> Brian
+>>
+>> Ah got it.  Thanks for clarification.
+>>
+>> I don't feel strongly on the eventual location.  It should be up to Ilpo and Hans to decide.
+> 
+> No strong preference from me either, but I do believe keeping everything
+> together. Otherwise e.g. grep-s need to be done over 2 subdirs when
+> grepping in a specific dir.
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
- sound/soc/stm/stm32_spdifrx.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+English is hard today for some reason ... that should be:
 
-diff --git a/sound/soc/stm/stm32_spdifrx.c b/sound/soc/stm/stm32_spdifrx.c
-index 467c3c583a00..f594634c07c4 100644
---- a/sound/soc/stm/stm32_spdifrx.c
-+++ b/sound/soc/stm/stm32_spdifrx.c
-@@ -747,14 +747,16 @@ static int stm32_spdifrx_startup(struct snd_pcm_substream *substream,
- 	struct stm32_spdifrx_data *spdifrx = snd_soc_dai_get_drvdata(cpu_dai);
- 	int ret;
- 
-+	ret = clk_prepare_enable(spdifrx->kclk);
-+	if (ret) {
-+		dev_err(&spdifrx->pdev->dev, "Enable kclk failed: %d\n", ret);
-+		return ret;
-+	}
-+
- 	scoped_guard(spinlock_irqsave, &spdifrx->irq_lock)
- 		spdifrx->substream = substream;
- 
--	ret = clk_prepare_enable(spdifrx->kclk);
--	if (ret)
--		dev_err(&spdifrx->pdev->dev, "Enable kclk failed: %d\n", ret);
--
--	return ret;
-+	return 0;
- }
- 
- static int stm32_spdifrx_hw_params(struct snd_pcm_substream *substream,
--- 
-2.43.0
+No strong preference from me either, but I do believe keeping everything
+together is the better option.
+
+Regards,
+
+Hans
+
+
 
