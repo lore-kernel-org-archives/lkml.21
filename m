@@ -1,77 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136690;
-	b=vNKTffAOWg5jDtHpXfGM2J/hbANqDJpb9jXMqx3tzVBPCKrmtuLNjuTyZoTdbf3wwsWL
-	 iNGSvg0F4oPpXbdkUWRLbGa6ZObw6+qwYMtoVOqC/wRnHUutsO3DSFlizV8FvtCUv6QUN
-	 IqiIRhfZIPSCU8t7GYFzZpDfkraek6bweSdqyLxa1Ly46LKM6sw5PQX30WPltUE/+qrbo
-	 r7cTbmfggRUZpbjOQJ69GrXath1XX8p5Gd1KVVH7MZNq2sWuO1bamrIhu3t7tjEmZnNFI
-	 0FSR5dwLVVncSlZazmvxYF1DvDPUEraQF5wQ3nN5ONkr5PfWvyBO+F7hD7nzwj7+M9A==
+	t=1796136706;
+	b=KsWE9BXanzlxXMEFsP7psiL+pus79FyWaZko70A2YahJZc9sosm5pjwQsbwoUDeKlwQC
+	 A56BRalUzJ9REWLri/0Ks2RF/JI0DiJelouJ2vx5ZWkha6d3pppkuTreQ2AgLj4WXDw6P
+	 PHSzZBgnLYsX11suGivgNZFJHslM/Wyk2r6Ki2j5wdUlCcN6GejRJF9dyMjE396IPnf+E
+	 ctlW1rO/ldh1We1lNw9+EylhOBBSzVCcj4TR/r+qk0lk1ZMUp4CA10dN3GcT97aX+SeQ/
+	 /oJzN8JR0OYvOiMW+falpKMfmKXSiGTFKdA7OgC7ZYAUUgTLlF7AZX3enUescc+OJLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136690;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=zxwqpFVivJmbHqSme7+D1l62IvuGrCLqNLDEcxKIO9E=;
-	b=uB6hYJSRfNHUgXGFGIRP9w8pX2m/l0tyf7kWlcWiLF7VQ7NPXDiKcOXhkjis6Ty8Bwpt
-	 GZuFPeByY649h1kC51y9JECyWSPOhrqhSqZXZzxVwGNWQ/VEfEirN2YMv4VumdELIxDWA
-	 XoC3I9ppObq0TCEWsZ0a3Tzp2zjR7GW54tDRr8+LWIIHQMS+IJGAK1DQZsV9c9UWnm4q3
-	 OMI67z3yLYQ9ekPiBh/+JCg0eG1qF0oAVEizq3E9FupM9YNR9V6PpqJT4uBXMNoSgF7Zf
-	 tS1XtRv8rDRyj97XBBKYsHznsUAx613P9hP+0Lngv1XnTixeQpYPENTE7FdjR+WXqOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136706;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
+	b=2S5ulWZexFeFqW5RMGFNHGJhV0E58nhIi9pfIRc96IknOwz7/P5q65uYqg1JovRvwkA4
+	 fRJe7rLnmBrLMTELAM5739BpSCq+K235RiZSc3tb2oyCKu70rAbLwjEVUz8+6Oa/bukqB
+	 WGzuFWoOXFwNnlBJAQhTK+apPuf5M8JHhWsBNwtnX5VDomwHeQrXkbtKHXbZnRZFDdvKI
+	 BA+nK8QfVR7j5If6PSsjxGBSMsD55c9Wzk/h+l8/8gJK7B8532dydSGMn45WgSWALtICg
+	 iwyM1+BQUf2tYkyF8OAie8cPFH9RfPxRdsg6Kmk1A+Ip9BIquDsqoV4whU833m9YDMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UxOSzZg+;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uyE4xU7m;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A048606A31A;
-	Tue,  1 Dec 2026 14:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A048606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAE3606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAE3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UxOSzZg+
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uyE4xU7m
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5569551d19dso131474611cf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:51:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796136690; x=1827672690;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=zxwqpFVivJmbHqSme7+D1l62IvuGrCLqNLDEcxKIO9E=;
-  b=UxOSzZg+5K87tTTgOTNfrmLs4JXR3v7yO4Rhqb9E8mSmhLXEFWid7hpy
-   7AQvtF0dSP+gKnfE413GT8QQz67419dmrmb1zLxnG4WAb/KkggULV6boW
-   fy3xwBMdulzw+NEB4ia0bbCx6Rd4387ah9dCCRP2ES69qyexFTfqq3fa5
-   SmVBSmbnAzhdApVJJUtSB6h/Dj9z0KGVwBtVXOXBVzQmXhBYLJmpnaz+z
-   c4yQGi2EH1/guqcMTryfUflWz6dx75XqFyFYjYodQYDCKB0cYd6pYme20
-   PGMEq8Dt1FH+TXEAQbWdIHPRqkdV/PCe3DNN+aHF2LFezgJoR6s2ATF/F
-   g==;
-X-CSE-ConnectionGUID: csQRkB+GRWW791fFTP3ZNw==
-X-CSE-MsgGUID: kNMjsV2uQyCMIkr0HV8aSA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5022698"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5022698"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:29 -0800
-X-CSE-ConnectionGUID: XRqvUOinR/iqsKyfttd9YQ==
-X-CSE-MsgGUID: q0SOf+7nSjWqWyxdqfbTIg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4710707"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:26 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: hansg@kernel.org, Armin Wolf <W_Armin@gmx.de>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- bifangknt@qq.com, nicokessler@icloud.com, sre@kernel.org, 
- linux-pm@vger.kernel.org, wse@tuxedocomputers.com
-In-Reply-To: <20261201143645.312632-1-W_Armin@gmx.de>
-References: <20261201143645.312632-1-W_Armin@gmx.de>
-Subject: Re: [PATCH v3 0/9] platform/x86: uniwill-laptop: Complete battery
- support
-Message-Id: <179613668114.15932.1622977449455458005.b4-ty@b4>
-Date: Tue, 01 Dec 2026 16:51:21 +0200
+        d=gourry.net; s=google; t=1796136705; x=1796741505; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
+        b=uyE4xU7mwXiJLbunxmPCsd0L7fWd5hSUbi3dabnGGTo+sZFKBw0NDD/u5GsXG6ZjFa
+         b9Cp4iA6TEj0o2ThsJRJY97EZrG+RJG6Z9zTbLrMo8p5xJppGpBBAvO3tqFgzyDOVgcn
+         9AuEJ+eT51L1lBTcFQV/+wCMls+Aqfi/N0dpNYGyjEbye0doygthK4e6rsTnkl53qngD
+         U41pMg2jR9WsF8k3lL6LPRsD39lEU+SY9Qubo3oCG0CTL9oA1ry3EmMuu1DedO9Rm4yH
+         oqomjnBGuxfLuHyvvABZKEGClz8ljf8rGMdnud5T1045v80klQ2wGz3VhriMEdCmNJ/Z
+         J5ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136705; x=1796741505;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
+        b=1WSzqPETG35q6HBxSnzmzxk+hVvn0FoBt/aqYWcSgbPmRObiduWWvNLNnAP5sH3MiY
+         5rNH3vM7hiFtHx2NbBZvAoIM1g3bumXSmfX6j2Vm2pdkXTn1x4cz4DfNYQfrjtXw5ipR
+         pIHB1ktl5UjqUr9HNwDZ1owuJvvEWFQ/bkKxgTtd0S/fUO36bOi+JBzcDwA4jEVY4CTU
+         BMCpwU9SZKux6OS/k2+d4KVPqJBJueplLRibT6g5o3ScHF2+nCfFt+pcSodzNUpW8hfp
+         93wO4vBHaiYq0OW1xlLGb/3OPTBcTNBe9o+f3Y20V0wvsgufbDyyHVE1/vV16F5hXtU6
+         nACA==
+X-Forwarded-Encrypted: i=1; AL+hErHgn5DWmZUSpRrz/mTSNczdmLEORPtOXqnahFAeUhi1H76pFUwpzWSnIneiI0VeuoGvBHzTHwKtB65S+vk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8L9j+agOtmF+NoPrZbTzsZuFbv+PWszx7haqgtTuzhKNt/xooA
+	LopcNq5dF9eiarbKaDzaBKnUWN0tFI1x7TVWdsTTuXWj5HM06qlyw3eBhsV1jYx6jg0=
+X-Gm-Gg: AZFdTZfnNS/LPVpibALhRp9YlTht5xEy4CHe/ASR4whJKMg4Tsml87Br+kpGy0uJ3B7
+	npwFf3YqSEzw1q+D01dZ1mLVbKHpxmDXJIUEMRk6xLJafFGR40gjmfzE81wBU79xDW1bQYjiNnp
+	dWoyWubuc7NAyHv2ESI3bCOmA0II0o4w86Jj3TFuoGVR1EsKh+I/BmmtCtzi6sP7/QdQRzuggYU
+	aJukHC/UwTbKC09H3Tm8aNiCSziECJQiLTOc0vNG8cmLvMDDjkyIYHkNTWWdxhoNKjLV9jvVq3Q
+	wa6qeSfrwE9oDyFREANgqILMEbdgMuGjka24x7sCKoccCjUuASh58yVgBHh4GTUiQxaB5mMflox
+	B4RGkghglZVnb4FId+S7Je48BnYb1eY+bfHkZwiu7D5bUDzKHHtUKjEvtisy24RQnBfbWfdQs1S
+	phuq7/G/NMWVLsbvtkZEthgeL1vaTfmuW5T7dM8z3MU5SKCzP5s+u00lsh51qXFIEAKMa3i7I3t
+	QO1VSexmTlcr33eRwwo14m6YeMZlr+zlgZzmT8cnwnicRwV5NroZPsFs+8nstrBMiIDBQi11S7c
+	jTP/OiUcM1UNsNBf4iY6eU7NmJRHM6yFgs9/TMr1mQ88uIlPlWN7wo9Fn3izPF8hGSDH4Be/ixQ
+	Nr1UTibA=
+X-Received: by 2002:ac8:5a4d:0:b0:535:1cee:dc42 with SMTP id d75a77b69052e-55d769c8d4dmr653988191cf.7.1796136704787;
+        Tue, 01 Dec 2026 06:51:44 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e040a5cd4sm17869141cf.10.2026.12.01.06.51.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:51:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,57 +91,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yury Norov <yury.norov@gmail.com>
+In-Reply-To: <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
+ <awuVms9ASXmn3Get@yury>
+ <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
+Date: Tue, 01 Dec 2026 09:51:34 -0500
+Message-Id: <179613669459.412063.2372288091171323325.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Tue, 01 Dec 2026 15:34:36 +0100, Armin Wolf wrote:
-
-> According to the work item for upstreaming the out-of-tree
-> tuxedo-drivers package, the mainline uniwill-laptop driver still does
-> not allow userspace to read the cycle count and raw capacity of the
-> battery, preventing Tuxedo Computers from switching over to the
-> mainline driver (among other things).
+On 2026-11-28 20:20 -0800, Andrew Morton wrote:
+> On Sat, 28 Nov 2026 22:01:46 -0500 Yury Norov <ynorov@nvidia.com> wrote:
 > 
-> This patch series aims to add the missing battery-related bits. The
-> first two patches extend the power supply subsystem, while the third
-> patch uses the new API to expose the battery cycle count on devices
-> where this not already being done by the ACPI firmware itself. The
-> fourth patch also exposes the raw battery capacity using a custom
-> sysfs attribute below the battery power supply device. The fifth
-> patch only does some generic sysfs-related cleanup, while the last
-> three patches add support for new devices based on user reports.
+> > I would suggest another experiment. Let's on the system boot print a
+> > message like:
+> > 
+> >     The kernel is configured to support for up to 1024 NUMA nodes, while
+> >     the actual number of nodes on this system is 2. This leaves 99.8% of
+> >     the allocated resources unused. Please consider reconfiguring.
+> > 
+> > We can show it, say, at 90% rate or higher, and wait until this will start
+> > showing up in the people's boot logs. :)
 > 
-> [...]
+> I love it - you're a troll after my own heart.
+> 
+> I guess we could try it as a standalone thing with lots of convincing
+> justifications.  Are you able to estimate the cost of these wasted
+> resources?
+> 
+> otoh, I'm sure our downstream have considered all this and have good
+> reasons for these configurations so we should find out what those
+> reasons are before adding shouty things to dmesg,
+>
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+the cpu bitmask has implications for whether the masks live on or
+off the stack, so minimizing it is nice but it seems most everyone
+bit that bullet a long time ago.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+We (Meta) recently ran into this because we *hadn't* converted to
+using 8192 until more recently.  I think everyone just shipped 8192
+to avoid "I bought a random box with +1 cpu and linux exploded".
 
-The list of commits applied:
-[1/9] power: supply: core: Add power_supply_has_property_direct()
-      commit: 96da94ed9f797cb321b19b1426e574ad4da97c46
-[2/9] power: supply: Enable struct power_supply_ext to be construct dynamically
-      commit: 0a5c3cb2db75977d42578f9036ad644f9fd86146
-[3/9] platform/x86: uniwill-laptop: Report battery cycle count
-      commit: 1498e7b84d927a40dd591c41e119b777c682cba4
-[4/9] platform/x86: uniwill-laptop: Expose battery health and cycle count on all devices
-      commit: 6deeee91f4c90d55fb71d09d0b46015720ae311f
-[5/9] platform/x86: uniwill-laptop: Expose raw battery capacity to userspace
-      commit: 781e13fcbe23fad2306193bea667ebde4cc88fe3
-[6/9] platform/x86: uniwill-laptop: Mark sysfs attributes as const
-      commit: a38f5af3193a7eb32c4bb9f2666214921feae221
-[7/9] platform/x86: uniwill-laptop: Add support for MECHREVO Yilong15Pro
-      commit: ce1d614080afb563e98bf0d55ee0cec332e17f76
-[8/9] platform/x86: uniwill-laptop: Add MECHREVO JIAOLONG Series-X6xR55xK
-      commit: 86fe4a255edc288a9023022879dec029b5b9df36
-[9/9] platform/x86: uniwill-laptop: Add support for XMG EVO 14 (E25)
-      commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
+The nodemask is a bit less of an issue because it's already limited
+to 1024, but you'll find the use of SCRATCH increasing as more node
+work gets done - which is probably an indication of a bad pattern.
 
---
- i.
+That said, I found two issues that sashiko didn't and it wasn't
+all that hard to see them.  I suspect there are other silent changes
+that this makes which aren't obvious.
+
+-- 
+~Gregory
 
