@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083667;
-	b=sjRRmbl15Vz6SOnUA+E57p11nIBKQoGPt8hqGkwD/DVHk+mUkatrN+rZqlbyWJCSieMY
-	 40Vu7TVgv979rAApiYlUgAjU5kpdGVrXUliLIi+yC5z9jVmAd7W23/z/+Dwsxfwgjj2oz
-	 XbKlHkXdBllGbg38muLlfaHqGq21hBi2Fs3fD3EcO/tmm77L48Q7UOoycJYRZqRI6gFN4
-	 CTvTxQgzX2qSfOdnyeIVmnrEt5Q3dsC77J2+IbRg9ORH096nS5oJkZSvUaPhvMU5505up
-	 CWRw9mrZrwbqVpv9jXsMkRh65hb89vZ8Fjt8UXU80vrGIw4PaVlPGI1Iu7WvNAOe+yw==
+	t=1796083768;
+	b=bzaYTbqghsMRFg1gBPSaAEtiZYDmwJs7PJl77gnCkK1CswQcxKqgBROWxivnsvICGRDi
+	 eO0ILOWoptz8qljeoRx4G4EY1LquqaKRwmVgPg+ol+I4cpWRx9ys3v0Gj9Y1bNo2JN+qr
+	 jwqoC35hQRr04JybkY62v4GcBI9liFSzSEHw97WKKhoyhp0WXwlf3nTF0BDvaMbImMbI4
+	 2NAS5fqD5dz6PcbImOInzyJ7r+vHbyCxBJ4KOobVrgNVLHQh/xLcDCOS2oGEbcYkmiZ2Z
+	 vB+Ipm8rhss9asO/LfjPAKMhkBe16udoHvUAzUvXV7Bq5zkQ+DKfaQfK1UGUIdNc3Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083667;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=P5N0JEP5ejcvC7nFlE0Zn8HSzONrn/YAOlThtpbyJMQ=;
-	b=KKV5zWowOSrZ0b4vrBtx6+2jjMqW/B1HX6EEbKIfbvNL39TcAtgT1Iva0e9xCX4isRUS
-	 utagsdS19+047Ck1iFXa1b7ht/on20gHrQn7MX72/CW2D2h1IgQk1lwDGah8azXj7OTa1
-	 pp255TVwfUtqDudVvdCZwLw/OeRJVwK4IyY6SL2EW2EOddXHvPByIbIxmvj9Q+oZQY7em
-	 OQB64perNSD8iUpqkpgwXD0MT6fT2KaaNhKJPbHjkYHGcM4+gXICt2aWVco/k5wuZUoyS
-	 NJ+dCY+szTZl/4HEAogmzRHZwDmnVq0qRt+iwnXor5vouGNPX0RIldL5tIb+6lnzKXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083768;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zbR9Yw6yxKy0m5I1xUBRAmQj9JuKcF40fIWFklmBS9g=;
+	b=igEB+FD0YcflPC6Qbb8rlAaTRPL4K+MN7kP3ep632D8It06vfEKCP1VzabyoiCOGc3gt
+	 3ayVoH0q1Qmr1sLGJdv+U2EujvsChKhMfwQYGLcbx9WTiWFYAuyM3wsW5RsxJmWbb3HBd
+	 t+BduUINcedzgu8su6vYL9jgYYRlOw5j+0ouvs/iIf8DNU/E8oVRB7RjCoHG6EnWQwCrU
+	 NNl4rROoKM2CDk94Cd+j0h4Jt7H/+i1FtlFdI6/+21SNJ5iv4uyDwYF7HuQe53TTTYwUv
+	 dvDNyk2/N15UHCUitwDn/DP/OII7Ci8Q8dusGOsL1i5N9d/fjgkjUYS3PrvugXOYMAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT7BlAFk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6955606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6955606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-99e156fe905so7521233241.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:07:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796083666; x=1796688466;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P5N0JEP5ejcvC7nFlE0Zn8HSzONrn/YAOlThtpbyJMQ=;
-        b=BT4H6mivCRPgJJUCYNYNdo5KSzK32J1txoGHntdI6WfIvJF3L+kTZOwL69AMwLK1Gq
-         aYrqtGUGCGWHvv1XMjmJg7jTMhJBVpXlrCDHKTAyoB8dM+FhH9LbVhM6Ig/VAec4dwv6
-         FeZAKx9A4Z9y2rT/eND4TQ6w8k5v/1Yg33mpoJ0170DnGq/QVPCUHiWtrVD02TPyLflR
-         AM1GKJPsXQmD2w6eerlVrDsJ7VKPG24F8G+i8mGfA3yj6EvbHuq1+WWUPUo4cnVNoHlA
-         pUOD5v1O1h2kxn/MAT2jGoLYxOdL0Dqn2h+NpG36HBHoRMVpoaWL+56NXqJ/JdmDoQxv
-         mi6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFZJ3mLwfedDgIt/+eSJs+SCFZQKETxtSEmp/1aN+WRY7MMgL0ycm16Or5kdTDqsurXhbga9Ide5/Hjg78=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83gTmAmAaQxCytxgXiVBTk3dH7l1rRR5FhlAPRft1rvE10z5LZ
-	0nPTQ2hDB02EKShrIpadMmJzVA8PGbfMGUEwvg2m8eRBMeOmprXIr4tVQ5n0g9Jp/nU=
-X-Gm-Gg: AZFdTZfaDBxCP4lN1phFPPd3qTlyaTeDaM/tT+2YqEJEzDrRavq3qPByEsH+SpknmyS
-	1NK9DumhZQqnYciB3ZqI3GD36P7sAxf82tJ8iELJBLfZzFPiH7SMVsqICz70Ov2Rzpao3Sg7aPe
-	3N7InLL3ztAws7pZX3qN/RI6sK8ltT7K5dWHLjH6i4ygi9Neq6qe5+Ub9RJ9wfPXGYFobK0zVGT
-	stmZ2tv5zDCfQQpYYQfj1F21viXSu0y6zqD1qlY46x1/BpDKZ14dIKfRNWR8nQsisgUFiwbQdh4
-	khv3u95yCrJe7H7+3PDvqtLB5UXJJN5927Fmhi/+SfcrsHKek/0DCGNmioU8EfG3ZENGWXTBEv3
-	yxpSAE2tbNo663jaFd7jCz01hzc5UJ5nsA4AKNa1F9e9KQuIf7rnpUUNOFM/dECNviYKqIT+Pab
-	mH5SA1y21KWbaLoxcQw+2w51pDgwSnv2iZP27bPpms6+JJ2k3Bs5WqEx/dEcEEs1WRo4RReeovk
-	7JkIxyHW3OFz53Yq+vhZJqt1KGjiktQvuWN9FPCPyab6qAukG1z5smPpPD4cGghdm1KA705qS2q
-	w97zUtq2uYH3QoxrumKKI1gespkoTZc0LAPtJ8B4AA+wkx8tqLIOVIDko6U4ppYaRCF7g60JFFV
-	KbfZEJ+WwcE5RGlviZMtR72435fXSuzUJO0Of/DUzGSSCTaTAjdu6figC0rR0o/MmPP/RiHqA/K
-	i+8136T1qWWgXjvYzCS+Fosu8=
-X-Received: by 2002:a05:690c:593:b0:8b0:6722:6734 with SMTP id 00721157ae682-8b52051c958mr131110657b3.34.1796083263688;
-        Mon, 30 Nov 2026 16:01:03 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202bef08sm137743917b3.20.2026.11.30.16.01.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:01:03 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Mon, 30 Nov 2026 19:00:59 -0500
-Subject: [PATCH v3 1/2] ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2410E606A31A;
+	Tue,  1 Dec 2026 00:09:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CT7BlAFk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2560C1F00893;
+	Tue,  1 Dec 2026 00:09:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796083767;
+	bh=zbR9Yw6yxKy0m5I1xUBRAmQj9JuKcF40fIWFklmBS9g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CT7BlAFkgjy28ri+TQ/FgzP0KdghyDwSLprNKltmxf8ECE1eh+TgtVuxlr47Ljm3D
+	 k2cOXVQHxpPM6mtHl8G0CohfXaH1SefWbiyBDdLovyzCxk6IZfaBtq2QvKqfYKktSl
+	 t3tz45KLpTpVPyUoq4TLcIRIgP7eqi3XoJcda1ihoUJjHHab4gahNLeogXyUTIo/VZ
+	 BgpnEDY0LxhBxLx5fYFLj/1zoh/qFGFN43Mo832jIyZzZYld5bUoR5A5xN+g2XekUJ
+	 qoqcpXLOifT1hdXSeWle4xn9KuDf1GY0+fNTvDyDl0SV5BJ2E0uZTVxzlVnu8M5Am9
+	 XW7YmS9lpcdOQ==
+Subject: Re: [PATCH net] net: ena: reset the device before freeing admin
+ queues on restore error
+From: netdev-bot+sashiko@kernel.org
+To: oss.patchbox@gmail.com
+Cc: akiyano@amazon.com, darinzon@amazon.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 00:09:26 +0000
+Message-ID: <179608376666.3146.5277556012958365078@kernel.org>
+In-Reply-To: <20261130000647.1158646-2-oss.patchbox@gmail.com>
+References: <20261130000647.1158646-2-oss.patchbox@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,46 +63,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-omap-mcbsp-tdm-slot-v3-1-f2ab4752fb03@telaak.dev>
-References: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
-In-Reply-To: <20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev>
-To: Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
 
-CLKGDV is bits 7:0 of SRGR1, as its comment says and as set_clkdiv()
-intends with CLKGDV(0xff), but the macro masks the value with 0x7f, so
-a divider above 128 is programmed 128 lower.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Mask with 0xff. The only set_clkdiv() user, omap3pandora, divides by 8,
-so nothing changes for it; this lets the set_tdm_slot() support that
-follows use dividers up to 256.
+Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0
 
-Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
- sound/soc/ti/omap-mcbsp-priv.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/sound/soc/ti/omap-mcbsp-priv.h b/sound/soc/ti/omap-mcbsp-priv.h
-index da519ea1f303..324c5d7d431d 100644
---- a/sound/soc/ti/omap-mcbsp-priv.h
-+++ b/sound/soc/ti/omap-mcbsp-priv.h
-@@ -136,7 +136,7 @@ enum {
- #define XPHASE			BIT(15)
- 
- /************************* McBSP SRGR1 bit definitions ************************/
--#define CLKGDV(value)		((value) & 0x7f)		/* Bits 0:7 */
-+#define CLKGDV(value)		((value) & 0xff)		/* Bits 0:7 */
- #define FWID(value)		(((value) & 0xff) << 8)	/* Bits 8:15 */
- 
- /************************* McBSP SRGR2 bit definitions ************************/
+- [Medium] The patch is titled "reset the device before freeing admin
+  queues on restore error", but one restore failure still frees the…
+
+Pre-existing issues:
+- [Medium] In the err_device_destroy path of ena_restore_device()
+  (ena_netdev.c:3373-3374), the return value of ena_com_dev_reset() is…
+- [Medium] Each ena_destroy_device() -> ena_restore_device() cycle leaks
+  the 4 KiB coherent DMA host_info buffer.
+
+--
+
+net: ena: reset the device before freeing admin queues on restore error
+
+This patch moves the ena_com_dev_reset() call in the err_device_destroy
+path of ena_restore_device() so that it runs before
+ena_com_admin_destroy(). The goal is to stop the device from writing
+AENQ events into admin queue memory that has already been freed. This
+matches the order used in ena_destroy_device().
+
+> diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+> index 560b20a5861c8..5ef9c0967bb4a 100644
+> --- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
+> +++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+> @@ -3370,8 +3370,8 @@ int ena_restore_device(struct ena_adapter *adapter)
+>  err_device_destroy:
+>  	ena_com_abort_admin_commands(ena_dev);
+>  	ena_com_wait_for_abort_completion(ena_dev);
+> -	ena_com_admin_destroy(ena_dev);
+>  	ena_com_dev_reset(ena_dev, ENA_REGS_RESET_DRIVER_INVALID_STATE);
+> +	ena_com_admin_destroy(ena_dev);
+
+[Severity: Medium]
+This is a pre-existing issue, not one introduced by this patch. The
+return value of ena_com_dev_reset() is ignored here. The AQ, ACQ and
+AENQ rings are freed whether or not the reset actually happened.
+
+ena_com_dev_reset() can return before it writes the reset bit:
+
+drivers/net/ethernet/amazon/ena/ena_com.c:ena_com_dev_reset() {
+    ...
+	if (unlikely((stat == ENA_MMIO_READ_TIMEOUT) || (cap == ENA_MMIO_READ_TIMEOUT))) {
+		netdev_err(ena_dev->net_device, "Reg read32 timeout occurred\n");
+		return -ETIME;
+	}
+
+	if ((stat & ENA_REGS_DEV_STS_READY_MASK) == 0) {
+		...
+		return -EINVAL;
+	}
+    ...
+	if (timeout == 0) {
+		...
+		return -EINVAL;
+	}
+    ...
+}
+
+It can also fail if the reset indication never turns on or never turns
+off.
+
+In those cases the device still has the old ring base addresses
+programmed. There is no fallback here, such as pci_clear_master().
+
+Could the device then DMA into the freed coherent rings? This error path
+can be reached when ena_up() fails because of admin timeouts. That is
+also when the device is most likely to be unhealthy.
+
+ena_destroy_device() follows the same pattern. It stores rc from
+ena_com_dev_reset() but frees the rings anyway.
+
+>  	ena_phc_destroy(adapter);
+>  	ena_com_mmio_reg_read_request_destroy(ena_dev);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does each
+ena_destroy_device() -> ena_restore_device() cycle leak the 4 KiB
+host_info DMA buffer?
+
+Every call to ena_device_init() goes through ena_config_host_info(),
+which calls ena_com_allocate_host_info(). That function overwrites the
+previous pointer without checking it:
+
+drivers/net/ethernet/amazon/ena/ena_com.c:ena_com_allocate_host_info() {
+    ...
+	host_attr->host_info = dma_alloc_coherent(ena_dev->dmadev, SZ_4K,
+						  &host_attr->host_info_dma_addr, GFP_KERNEL);
+    ...
+}
+
+Neither ena_destroy_device() nor this err_device_destroy path calls
+ena_com_delete_host_info(), so the old buffer is orphaned at the next
+restore.
+
+The only callers of ena_com_delete_host_info() are:
+
+- the ena_config_host_info() error path
+- err_admin_init in ena_device_init()
+- err_device_destroy in ena_probe()
+- __ena_shutoff()
+
+__ena_shutoff() only frees the most recent buffer.
+
+The cycle can be triggered by any of these:
+
+- the reset task (ena_fw_reset_device())
+- suspend/resume
+- devlink reload
+- the XDP setup failure path
+- toggling the large LLQ header through the ethtool ring parameters
+
+>  err:
+
+[Severity: Medium]
+When ena_device_init() fails, does ena_restore_device() still free the
+admin queues on a device that was never reset?
+
+On that failure ena_restore_device() jumps straight to err:
+
+	rc = ena_device_init(adapter, adapter->pdev, &get_feat_ctx, &wd_state);
+	if (rc) {
+		dev_err(&pdev->dev, "Can not initialize device\n");
+		goto err;
+	}
+
+The err label only clears flags.
+
+Inside ena_device_init(), the only ena_com_dev_reset() runs before
+ena_com_admin_init(), which writes the AQ, ACQ and AENQ base addresses
+into the device. After that, ena_com_get_dev_attr_feat(),
+ena_com_set_aenq_config(), ena_set_queues_placement_policy() and
+ena_calc_io_queue_size() can each fail and jump to err_admin_init:
+
+drivers/net/ethernet/amazon/ena/ena_netdev.c:ena_device_init() {
+    ...
+err_admin_init:
+	ena_com_abort_admin_commands(ena_dev);
+	ena_com_wait_for_abort_completion(ena_dev);
+	ena_com_delete_host_info(ena_dev);
+	ena_com_admin_destroy(ena_dev);
+    ...
+}
+
+That path frees the rings without resetting the device first. The
+kernel-doc for ena_com_admin_destroy() in ena_com.h says:
+
+ * @note: Before calling this method, the caller must validate that the device
+ * won't send any additional admin completions/aenq.
+ * To achieve that, a FLR is recommended.
+
+One way to get there is an admin command in polling mode that times
+out. Examples are set_host_attributes from ena_config_host_info() or one
+of the get_feature commands. On timeout,
+ena_com_wait_and_process_admin_cq_polling() releases the comp_ctx.
+outstanding_cmds then drops to 0, so ena_com_wait_for_abort_completion()
+returns immediately.
+
+Could the device then post the late completion into the freed ACQ, or
+read the freed host_info buffer?
+
+The device is not reset later on this path either. A subsequent
+ena_destroy_device() returns early because ENA_FLAG_DEVICE_RUNNING is
+clear.
+
+The AENQ keep-alive case from the commit message should not apply here,
+because ena_com_admin_aenq_enable() has not run yet. The concern is late
+admin completions.
+
+ena_probe() has the same gap at its err_device_destroy label. It is
+reached from earlier probe failures and through err_worker_destroy.
+Neither route passes through the ena_com_dev_reset() in err_free_msix.
+
+Would it make sense to also call ena_com_dev_reset() before
+ena_com_admin_destroy() in err_admin_init?
 
 -- 
-Git-155)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130000647.1158646-2-oss.patchbox%40gmail.com
