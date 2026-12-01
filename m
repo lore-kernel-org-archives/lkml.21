@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138760;
-	b=kqA28kzyNcLSA1SAYj9Q++vH4CFc3SCA3C2KYBfXfVYclShDkynSh0sEYSaMYrmX/jZy
-	 O+QB/Q9ZnY9F67dXfuwn/0BEhN+tZvOiuKDaIMTLwtDYmq6xbd/eagH8NmBaoZlYqj3m2
-	 20vEp1vdHrbNEKa3TkWZnDl6P3rJpfx/3bPc5U42tIxtW07CEYVo6Ki5b5RAB/uNah7cZ
-	 /A8CkVayfaeLaly7PM0gSToIFvjibanpr4ecNw7Hljdw4udTWLDq4Y1ycNaU1VNWU9tPD
-	 +HZCN6L+T3BP35weGN49tz6nluLQqQpWeE8aI0duY6+xN+HBEjivJ/hVE0U8wkgnrEg==
+	t=1796138767;
+	b=syrONBtX5woe+Yg9j13ynqsCWyuD3gkBc2eBTOnKZ+JkEvg7tqpQ6nyreAxdElnA8Jun
+	 YFIdGF9ECJoF6Eh1i+LdnIGtT1UAp/yJs9NldcAzt2uuzYE55PQWyCIsaVf+2G6Q/FDvG
+	 mDNDPaPxi0+kS0jeU6ddII6LUXFkK2ct4lr9hKjhAHD9vxwkAI8P8dTH0gAFf3d2dGXIc
+	 g7wL2O+x6GdluAZVVbQgDDaHeCHBJGygQ97YMrJArKRUDL5vsG4NZkTxLh2XbkXD5maIN
+	 kydyYDHRkCOBk16oZ95PYyErtpycNRVAUJZFRdzqZ0o0RANXwpKYCO40JUWodE1s0Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138760;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=45LChNFe0VNzyL1pB80yqZrKa63wlFjdiDfXvYWyxA4=;
-	b=bm13+yJMhVI6D0dZhaIbK71ONx/bJSwoGQ6UrjhJ5BSvxaBoAgr+F9mVcRXUxjNsBMgm
-	 si7Sk+45zsy0jP1mL9sdZJooaMQ2j9Pmsfn5MWSY2ZEhFyO4DAkmqUJHIZKLUZyw/BL1P
-	 Xr0zJKtmbariYy1RU19YBHiMlmOJTQBuOorvzh896W4twPMILGo581x1EGjMEaB6tOb+T
-	 vcJJD/ODvpjjOGAUDkL2au0nbLwH4e6Y5/GaCL0m1TdxNY3UsuumM6u8lk+uwquGZgtGZ
-	 ksF5EVtySYq7mfUgdk95Yf0GDqosKtGaPq1DqgtXNp3SSI01JMar/KkGYm+tnuq78YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vxyrPnGJYo2/uRZUuIlob5dPhu8zTFU0TwhT9numrYs=;
+	b=GTFYd+Dm710h5nllRq2Ei7UuX9n3oriSDNefbeI38ZcsBF/WsICHV8xEZcR3pNP/YUkc
+	 cNipnv6sWykdlPMGNAET2zoUIw7sPD1LmRE/hsMJ+zzdJ5tavbFqScAo6CyRySWmCwSaI
+	 cqPpjXr32UrqKm7CDcmWVV9SPVoKKQpSy3Aq7mvvykNWg0MftsxXJjcEw2b0t5DqyWw5r
+	 3gxx89+DVVbOqqeH+fi5D9JZu98Pe/fMRyn9JbvwD9d4dOxOuEOUXDt9NbUzvGO8TVwfa
+	 VKOeN3WAODxgv62z2fPhHM5aDlFxYTuBk9eTPgbWRF0xAk5dj6qS0K2JnnybrxVW+kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Aif+h9vx;
-	arc=none smtp.remote-ip=91.218.175.64
-Received: from mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbQkBRoA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E17606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E17606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77AC606A31A;
+	Tue,  1 Dec 2026 15:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Aif+h9vx
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=A//4JAyhkIvWebslNo657D2WkUiwqolpQ+6hjlfqe5Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796138756; v=1; x=1796743556;
- b=Aif+h9vxPpPyvMgrXjAEm7lrzURNbqP+NIRhAC3hxofSKI3dNUv+oyV/dAmGdSyGu2rgCTWn
- GgykkF9e+FShi+YgEwHlwfHRnFjPB9iZeriQR5ngsKEKzrA1NBXCxowEz7U55IapoCurdXkHcMu
- C40Z0oGex56J/goPWFBakFyc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id fb4489b71b042a67;
-	Tue, 01 Dec 2026 15:25:53 +0000
-X-Mizu-Trace-ID: fb4489b71b042a67
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	tglx@kernel.org,
-	x86@kernel.org,
-	rbradford@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com,
-	kernel-team@meta.com
-Cc: Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH] KVM: x86/mmu: Free TDP MMU page tables fully covered by an unmap
-Date: Tue,  1 Dec 2026 07:25:49 -0800
-Message-ID: <20261201152550.2727493-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbQkBRoA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4A461F00893;
+	Tue,  1 Dec 2026 15:26:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796138767;
+	bh=vxyrPnGJYo2/uRZUuIlob5dPhu8zTFU0TwhT9numrYs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BbQkBRoA1+oct8rBZKcHIGYqmVHgwGozcH31sC4cEKR+nlYw7V2dwT6eP1fhjPnTl
+	 mYOIhG4dDPDx4Fol3gvrutDr6CFlJW810ZBB9TLMiqiTaYXtzNDWy/0BX10bqwwYbm
+	 XLPFcU6U8QDSpfOhWtySZoOvoA0PrqjYCxDDbPcHgSriIzeTL7gcM4BQi1KA0BF9W8
+	 EOQgSKNCkP5OxOHGwTZ3hGl2PxH9ZZBrpA9p49eFk7/6wq1f1+ST8he6abDwNQFEok
+	 yOua7lpBTakQizhaunwToV30XJU9IHi86uyCncY/D1aGe1I8s8b+wFuAsBsPOx0YTI
+	 M+Y7Z6Btigq0Q==
+Date: Tue, 1 Dec 2026 17:26:03 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Ziyu Zhang <ziyuzhang201@gmail.com>
+Cc: sagi@grimberg.me, mgurtovoy@nvidia.com, jgg@ziepe.ca,
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com
+Subject: Re: [PATCH v2] IB/iser: Fix blocking connect hang and endpoint
+ double free
+Message-ID: <20261201152603.GF31440@unreal>
+References: <20261124090121.77115-1-ziyuzhang201@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,141 +59,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261124090121.77115-1-ziyuzhang201@gmail.com>
 
-Since commit f47e5bbbc92f ("KVM: x86/mmu: Zap only TDP MMU leafs in zap
-range and mmu_notifier unmap"), kvm_tdp_mmu_unmap_gfn_range() zaps only
-leaf SPTEs, and so do all users of kvm_unmap_gfn_range() today, e.g.
-mmu_notifier invalidations, guest_memfd punches and memslot deletion
-without the fast zap.  A 4KB page table whose whole 2MB range was
-unmapped stays allocated until it is replaced by a hugepage or its root
-is zapped, usually when the VM is destroyed.  A VMM that returns guest
-memory with MADV_DONTNEED or fallocate(PUNCH_HOLE), e.g. for ballooning,
-keeps paying for page tables that map nothing: up to 12MB when
-shrinking a 8GB guest to 2GiB.
+On Tue, Nov 24, 2026 at 05:01:21PM +0800, Ziyu Zhang wrote:
+> iser_connect() waits for up_completion while holding
+> iser_conn->state_mutex.  The RDMA CM callback that advances the
+> connection state machine needs the same mutex, so a blocking connect
+> can never finish establishing and the wait only returns when a signal
+> arrives.  The caller then sits there with rx_queue_mutex held, which
+> stalls the iscsi netlink path for the whole daemon.
+> 
+> Dropping the mutex around the wait is not enough on its own:
+> up_completion is only completed on RDMA_CM_EVENT_ESTABLISHED, so an
+> address, route, connect or reject error still leaves the waiter asleep
+> forever; complete it from iser_connect_error() as well.  The cleanup
+> events are the other way an attempt can end without an establishment:
+> DISCONNECTED, ADDR_CHANGE, TIMEWAIT_EXIT and DEVICE_REMOVAL reach
+> iser_cleanup_handler() with the connection still ISER_CONN_PENDING,
+> where iser_conn_terminate() does nothing because it only acts on an
+> established connection.  Terminate a PENDING connection there and wake
+> the waiter, leaving the established-connection cleanup unchanged.
+> iscsi_iser_ep_poll() must then look at the connection state when the
+> completion fires, otherwise a failed attempt is reported as a
+> successful connection.
+> 
+> Finally, the failure paths left the connection in ISER_CONN_PENDING or
+> ISER_CONN_TERMINATING.  iser_conn_release() destroys iser_conn->ep when
+> the state is not DOWN, and iscsi_iser_ep_connect() destroys the same
+> endpoint again on the error return, so the endpoint was freed twice.
+> Terminate the connection and mark it DOWN under the state mutex instead,
+> so the endpoint keeps a single owner, and so that no handler can keep
+> operating on a connection that is being torn down.
+> 
+> DOWN is terminal: iser_connect() drops state_mutex before the cma_id is
+> destroyed, so a late CM error event can still reach iser_connect_error().
+> That handler used to move the state to TERMINATING unconditionally, so
+> iser_conn_release() destroyed the endpoint first and
+> iscsi_iser_ep_connect() destroyed it again when iser_connect() returned.
+> Leave a DOWN connection alone there.
+> 
+> Fixes: 504130c039f9 ("IB/iser: Protect iser state machine with a mutex")
+> Fixes: 9a3119e4b787 ("IB/iser: Release the iscsi endpoint if ep_disconnect wasn't called")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
+> 
+> ---
+> Changes in v2:
+> - Wake up the blocking waiter on connection errors and on cleanup events
+>   received while the connection is PENDING, including device removal.
+> - Check the return value of wait_for_completion_interruptible() and
+>   propagate signal interruption errors.
+> - Terminate the connection and set its state to DOWN under state_mutex
+>   on connect failure, leaving endpoint destruction to the caller.
+> - Keep DOWN terminal in iser_connect_error() so a late CM error cannot
+>   trigger endpoint destruction in iser_conn_release().
+> - Check the connection state after a positive completion result in
+>   iscsi_iser_ep_poll() to distinguish successful and failed connections.
+> - Expand the commit message to explain the failure wakeups and endpoint
+>   cleanup ordering.
+> 
+> v1: https://lore.kernel.org/linux-rdma/20261123144440.65441-1-ziyuzhang201@gmail.com/
+> 
+>  drivers/infiniband/ulp/iser/iscsi_iser.c | 11 +++++-
+>  drivers/infiniband/ulp/iser/iser_verbs.c | 50 +++++++++++++++++++++++-
+>  2 files changed, 58 insertions(+), 3 deletions(-)
 
-If the range covers all of a 2MB non-leaf SPTE, zap that SPTE instead
-of descending into it, and let handle_removed_pt() zap the remaining
-leaves and free the page table via RCU.  Skip invalid roots, which are
-being zapped anyway, and mirror roots, as KVM frees S-EPT page tables
-only when the TD is torn down.
+Sorry, but I’ll have to drop this patch. The commit message is long but
+says very little. The code appears to be AI-generated, with no meaningful
+human review, and I suspect you don’t have the hardware needed to test it.
 
-Hardware may walk a detached page table until the TLB is flushed, so
-flush before dropping RCU.  This can't be left to the caller: callers
-unmap one memslot at a time and flush at the end, and the walk of a
-later memslot may yield and drop RCU with no flush pending.
-
-Unlike arm64, which frees stage-2 page tables once they become empty,
-this doesn't free tables emptied by 4KB unmaps, e.g. by a balloon with
-4KB pages. A side effect of this patch is that invalidations that don't
-discard memory, e.g. NUMA hinting or mprotect(), now free covered page
-tables too, so the next fault in each 2MB range allocates a new one.
-
-Punching 32MB from a 4KB-mapped memfd now frees 64KB of page tables,
-and deleting a 64MB memslot with KVM_X86_QUIRK_SLOT_ZAP_ALL disabled
-frees 128KB, where both freed nothing before.
-
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- arch/x86/kvm/mmu/tdp_mmu.c | 41 ++++++++++++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 10 deletions(-)
-
-diff --git a/arch/x86/kvm/mmu/tdp_mmu.c b/arch/x86/kvm/mmu/tdp_mmu.c
-index 27e9c15bf0a7a0..8cf08a87d874fd 100644
---- a/arch/x86/kvm/mmu/tdp_mmu.c
-+++ b/arch/x86/kvm/mmu/tdp_mmu.c
-@@ -931,9 +931,11 @@ bool kvm_tdp_mmu_zap_possible_nx_huge_page(struct kvm *kvm,
-  * operation can cause a soft lockup.
-  */
- static bool tdp_mmu_zap_leafs(struct kvm *kvm, struct kvm_mmu_page *root,
--			      gfn_t start, gfn_t end, bool can_yield, bool flush)
-+			      gfn_t start, gfn_t end, bool can_yield, bool flush,
-+			      bool free_pts)
- {
- 	struct tdp_iter iter;
-+	bool freed_pt = false;
- 
- 	end = min(end, tdp_mmu_max_gfn_exclusive());
- 
-@@ -945,13 +947,21 @@ static bool tdp_mmu_zap_leafs(struct kvm *kvm, struct kvm_mmu_page *root,
- 		if (can_yield &&
- 		    tdp_mmu_iter_cond_resched(kvm, &iter, flush, false)) {
- 			flush = false;
-+			freed_pt = false;
- 			continue;
- 		}
- 
--		if (!is_shadow_present_pte(iter.old_spte) ||
--		    !is_last_spte(iter.old_spte, iter.level))
-+		if (!is_shadow_present_pte(iter.old_spte))
- 			continue;
- 
-+		if (!is_last_spte(iter.old_spte, iter.level)) {
-+			if (!free_pts || root->role.invalid ||
-+			    iter.level != PG_LEVEL_2M || iter.gfn < start ||
-+			    iter.gfn + KVM_PAGES_PER_HPAGE(PG_LEVEL_2M) > end)
-+				continue;
-+			freed_pt = true;
-+		}
-+
- 		tdp_mmu_iter_set_spte(kvm, &iter, SHADOW_NONPRESENT_VALUE);
- 
- 		/*
-@@ -962,12 +972,17 @@ static bool tdp_mmu_zap_leafs(struct kvm *kvm, struct kvm_mmu_page *root,
- 			flush = true;
- 	}
- 
--	rcu_read_unlock();
--
- 	/*
--	 * Because this flow zaps _only_ leaf SPTEs, the caller doesn't need
--	 * to provide RCU protection as no 'struct kvm_mmu_page' will be freed.
-+	 * Zapped page tables are freed via RCU, and hardware may walk them until
-+	 * the TLB is flushed, so flush before dropping RCU.
- 	 */
-+	if (freed_pt) {
-+		kvm_flush_remote_tlbs(kvm);
-+		flush = false;
-+	}
-+
-+	rcu_read_unlock();
-+
- 	return flush;
- }
- 
-@@ -982,7 +997,8 @@ bool kvm_tdp_mmu_zap_leafs(struct kvm *kvm, gfn_t start, gfn_t end, bool flush)
- 
- 	lockdep_assert_held_write(&kvm->mmu_lock);
- 	for_each_valid_tdp_mmu_root_yield_safe(kvm, root, -1)
--		flush = tdp_mmu_zap_leafs(kvm, root, start, end, true, flush);
-+		flush = tdp_mmu_zap_leafs(kvm, root, start, end, true, flush,
-+					  false);
- 
- 	return flush;
- }
-@@ -1304,7 +1320,11 @@ int kvm_tdp_mmu_map(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault)
- 	return ret;
- }
- 
--/* Used by mmu notifier via kvm_unmap_gfn_range() */
-+/*
-+ * Used by kvm_unmap_gfn_range().  Unlike kvm_zap_gfn_range(), also free the
-+ * last-level page tables that the range fully covers, except in mirror roots,
-+ * whose S-EPT page tables are only freed when the TD is torn down.
-+ */
- bool kvm_tdp_mmu_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range,
- 				 bool flush)
- {
-@@ -1315,7 +1335,8 @@ bool kvm_tdp_mmu_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range,
- 
- 	__for_each_tdp_mmu_root_yield_safe(kvm, root, range->slot->as_id, types)
- 		flush = tdp_mmu_zap_leafs(kvm, root, range->start, range->end,
--					  range->may_block, flush);
-+					  range->may_block, flush,
-+					  !is_mirror_sp(root));
- 
- 	return flush;
- }
--- 
-2.53.1-Meta
-
+Thanks
