@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796091343;
-	b=fCKrTPBFttuv9Pxcf1qbar7osh/vwPxyZyKL5Rfr00nq6lwRXUfk//sBdrsiNAXANm3X
-	 u4R++rZRqP+MreXkxpZi4oOZKO0oKlpi4hw+0lNcVymEjvSU8JoAH+Z3qgQIhnHxv9tk0
-	 DqKMGHq0b6XDHUzzpm4F2d9/CNzxpH7Zmi8f/1S/h5p0kKO7IlR1qFlf5LdIQzZPYvznv
-	 gjdOwx11oNybC7CvmXzxpGKhxpl6Eb8P8nbDbuIGLS5QlkVlN/OXktIkw6OlkbeujB7e4
-	 JwNqOiSliFVCgQ2L5E+1mpKlMa+EE9Y7ooZV/BE/3aAo6fN3DQrWflcnBC11s+AO+iw==
+	t=1796091353;
+	b=g6u+AXJwNnWThMhjfGayOR7ylNopzGEze6vLkbtPg/JGOgzW5XOIUYJHDjcPvVAr1qLK
+	 6HDTEyAI4+jOTsabBO7FpsXRxpteobIl4ZIIhOIngdFwW7hMYGktqTOUaFpC3vJQe4pqD
+	 3Fe/KC0mKrX/Qf0gjBg3rLZZOTsIEd8+BBnAabcfxofjuJ8BPTrWsWifxEa51zfkm3Ir6
+	 YZ4NIY1DQX6lSppXIzYOzgKFsXKKFNSPNztrt0dnXWvnIRG80dxpm2AD24REdkmChhupo
+	 /70WBGQ2UgUfYAqmrUtajDClhRlF+jIMrB4wf8fLy8GYvIsGBrMKquHYVT7sV9LoKyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796091343;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=C2ZSrqIXP7NkRkijKZ1koe/abnpAbyGTQ7T++rXIhIM=;
-	b=pzniJqtasNc1dKWBOJTQ25PB6bUSe6r7u2jmXurbPhDlYNJu5/YzCmo0RO/VfB0gcMLE
-	 1OuWXAJcpQWSyPMVTd6ekbHNoBALjsWkPNkaQE3rbxntV5Hz9Qf6rDA9LOBHVM87vkjn/
-	 dqZrloLKP2A5lStWPm/X9C7LQ/iGG6Zj74BG/uFlFtGDkW+oolJh905SeMlJZxWjFhyJi
-	 ksgTChojf2bTm4UzB1TBqIVeutcQ5VaLd4uEYmDk8vY1t8HN+4uOmfXwnVYPq7Up2DCAF
-	 84hmwmiWGaK28ep8j8hH1Ty3u0tfS+pmxgqoMZHbleWaHHp20vj6ZcLnS397p13aDtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091353;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sSqN9omRvq3C/Pu4tzNw1nN+ww2B0UjZS83Vv9CwTbQ=;
+	b=wPhLp6AFxZ0ZqllJe/6emGAIbm8hB0h0w15VE21tv4/isWlztES3604fonoBs5ZKK2Ql
+	 n9oUpz+QwxdYmJIkYrCxqOwV5C2VnDgRqsyAxVTlIuWWi2TJeJjiSKGs9qyPZP99RHlaB
+	 Bg7T93jlkEJCv71iVu2Ey0Qnbi6gZ6rPetkWpq9WUZDh0F5pFZcZjFU06lAFXkkziye9K
+	 PgCoDCBIHWEVk0hcnLxwyrXWKa0VK3CR3yM+IStOxcSZcWIpAi4xR37swslPWhu9TvsU1
+	 nSHdzw7JxnKbe9pdc52p3JY7jFx4QGXE5kBSnPKsplzMdij4+UdR1fhlMJgr9L3RPBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5pKEtjq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD871606A329;
-	Tue,  1 Dec 2026 02:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC85606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:15:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC85606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5pKEtjq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4AA31F000C1;
-	Tue,  1 Dec 2026 02:15:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796091343;
-	bh=C2ZSrqIXP7NkRkijKZ1koe/abnpAbyGTQ7T++rXIhIM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=U5pKEtjqTGAm/szYecbk+Mao/hsAJBkk1oJBsx9lwgAIbprNMAGVX20Pm9t9+wIQG
-	 1eb4FV0QRkG5gJw97GAV8sH7z0yWnyIpwT8UYHFJH5PbcUieMVFb/oLq1e84k8AsTx
-	 FmCH6Ct5PS+UuwXhIw1SiXgd4BkGUXKmT0S+ig+8D4cDYf9rl9sT4b9ud/mZcwk42n
-	 UhnPowYkC7EV3Bu6Zq4Y+59oj215E/zB1T40t3j6h1hxvd47Nn0+/bYlH+hD0bgoGi
-	 2JBbrcOXcbkjaIGn2GpzbvsMfKNyXzgzLJz2H3EG0sSGyUm++vtx6aBgHRVUCO921Y
-	 0O9kVpav5FXng==
-Subject:
- Re: [PATCH net v2 3/3] net/nfc: nci: do not hand a NULL skb to the nfc core
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, kapil@presceralabs.ai
-Date: Tue, 01 Dec 2026 02:15:42 +0000
-Message-ID: <179609134231.3146.17480849178252080412@kernel.org>
-In-Reply-To: <20261130012208.1962491-4-piyus@iiitd.ac.in>
-References: <20261130012208.1962491-4-piyus@iiitd.ac.in>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a
+DKIM-Signature: a=rsa-sha256; b=QY+8Xx5RiocnTY2NwdZcaPAMfsh396QLhquEk30kEkMRqEoGmzJqnSauwYNpqSETgJrEpYF1/EP7VrOIGvc8Ef3+VPxqfhn1NltS7xp6tj2uIxx9Vq1WybCxVcJIxhSWl4Ph0WfqrJwc8I0e5kMabte3R/fASP6OIkUfODJ8OT0EqpJwg8QGPKpM3lpK0e8nX1DIu97KQzN+6QnwHEIX4BipEH3qSydwet8u1C5k2UNEIzHqonpk/ooe0i7eAQIHFT9077HXolRUwhDblLPjPaNqWLEdkmT9d/A12nDoguEcJdGVPDg9tijX7htb6a3chNAsxTi0sumcbsOI9sEOxg==; s=purelymail3; d=atomlin.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=rS22kk9aTe1iVkUar/RLGDsMmYy7mOQjI41LHoNhPClW+KKeOibwnxBRrl5T6Bo8Px8+zox2BCZucBCUNEXR081bxNRHRnYEKRP1nGNCjsyaVILwtu4TpCqwE/AbQfNoBlsgKikhNdUi5+PNxV26t/tFkD4tCMuoQJ6N3RrHCimuDpO27egWjkBlR91ZYsoZWvMgyp39iXNJp93elMt43o63XZ4moBUsoPN1vUZRS3gShDC92zUrIVvc+Ce3ccqoRpU0Oxbve2PA8cuTUAHsXeiipssAnUcJKS+fkAEU114zKAobD/BlqnlOvbGlaGI7LqRnRbYa+DN8pZUXUL0Cgw==; s=purelymail3; d=purelymail.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1021576464;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 01 Dec 2026 02:14:42 +0000 (UTC)
+Date: Mon, 30 Nov 2026 21:14:41 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de, 
+	gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu
+Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com, 
+	ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
+	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
+	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
+	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v18 6/9] virtio-fs: honour isolcpus=managed_irq in queue
+ mapping
+Message-ID: <b2hkyu4rpiu5fbfj5tszdgoe47ftctf3r7ofw3tfue7ryzs2bw@zcethwiccnih>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
+ <20261130230343.377682-1-atomlin@atomlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,44 +70,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130230343.377682-1-atomlin@atomlin.com>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Mon, Nov 30, 2026 at 06:03:37PM -0500, Aaron Tomlin wrote:
+> Since commit df28040c7f24 ("virtio_fs: store actual queue index in
+> mq_map"), fs->mq_map is zero-initialised to 0 (VQ_HIPRIO, the
+> forget-only virtqueue) while virtio_fs_map_queues() populates entries
+> only for CPUs in get_vq_affinity(). When isolcpus=managed_irq restricts
+> managed interrupt affinity to housekeeping CPUs, isolated CPUs remain at
+> VQ_HIPRIO; requests submitted from them are treated as forget objects by
+> virtio_fs_hiprio_done_work() and freed via kfree() without calling
+> fuse_request_end(), corrupting slab state and hanging the caller.
+> 
+> Cap fs->num_request_queues to the HK_TYPE_MANAGED_IRQ housekeeping CPU
+> count when enabled (or num_possible_cpus() otherwise), use
+> group_mask_cpus_evenly() in the software fallback path, and spread any
+> unmapped possible CPUs across active request queues so every possible
+> CPU maps to a valid VQ_REQUEST queue.
+> 
+> Acked-by: Frederic Weisbecker <frederic@kernel.org>
+> Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+> ---
+>  fs/fuse/virtio_fs.c | 99 ++++++++++++++++++++++++++++++++++-----------
+>  1 file changed, 76 insertions(+), 23 deletions(-)
 
-Low priority / nit picks for your consideration:
+Hi German, Vivek, Stefan, Miklos,
 
-- [Low] The Signed-off-by chain in the commit "net/nfc: nci: do not hand
-  a NULL skb to the nfc core" does not match the authorship.
+Sashiko AI [1] suggested that the "Fixes:" tag should be applied for commit
+df28040c7f24 ("virtio_fs: store actual queue index in mq_map").
 
---
+If you feel the above and stable backport are appropriate, could these tags
+be folded in when applying or would you prefer that I send a v19 with them
+included?
 
-net/nfc: nci: do not hand a NULL skb to the nfc core
+[1]: https://lore.kernel.org/all/sashiko-outbox-242218@kernel.org/
 
-This patch adds a NULL check on the skb in the target-mode exit path of
-nci_add_rx_data_frag(). Without it, the skb that was freed and set to NULL
-after a failed skb_cow_head() can be passed to nfc_tm_data_received(). That
-call path then dereferences the NULL skb in __nfc_llcp_recv().
-
-Link: https://lore.kernel.org/netdev/20261123023446.3350387-1-piyus@iiitd.ac.in/
-
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-
-[Severity: Low]
-This isn't a bug, but could the trailers be checked? The patch author is
-Piyus Kedia, but the first Signed-off-by belongs to Kapil Vaswani, and the
-patch has no Co-developed-by tag.
-
-Documentation/process/submitting-patches.rst reads the Signed-off-by chain
-in the order people handled the patch. With a non-author's SoB placed ahead
-of the author's, the chain says Kapil handled the patch before its author
-did, which doesn't match the From: line.
-
-If Kapil co-developed the fix, should there be a
-"Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>" line directly
-before his Signed-off-by? If he only handled or forwarded the patch, should
-his Signed-off-by go after the author's?
-
+Kind regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130012208.1962491-1-piyus%40iiitd.ac.in
+Aaron Tomlin
