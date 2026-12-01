@@ -1,78 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796117665;
-	b=Pj2uBRY1HBHgMAEmJt2A4rknN8ECn4VCdSyEYqq1KVHQKMDDZLNwzfMs+NXjuzzysZ/w
-	 oDLHCag0gttg2utkT83J0tsLL6qIK4SXVtJogixt9Qu4qJYVXF8qKaa6L2aDJUIHDle0i
-	 rOONqdjpw4oqjKn3B844J7fDoSYZyIH7BMRPgCMRWP9aYmY0KA4nYlPIlqX/TxhtErvMc
-	 n6HVpQJqCqrynNA4Xl7pU4OZd9FCK0ONrqKwYdAcp4w39YYU0FjwVHri9ef/jJNCDyPN+
-	 2XzPBdA8JAaybwqaDzjzmrdMlQ8kkwlwW+al1pwBSrvfYHIBNp1mGqIpnT5VTGUm9vA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117665;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=itI0Um5JdA+daiM0voJPHqCl75mEEZzbBGXODXQXcYM=;
-	b=EcsGPCtSeAzav0Ue1qlXSQgQfIeS0QSztV4KI0T5wx1+npx9SRPxAN1ZcOlron44xoLR
-	 SKqR1QUKhBcX6ZPrudwUl867sgYXDYsv+wGmxJvxx5rXwpVXQ4Nk17MUis+eRODefoHDU
-	 HUBGDKYho0v5cg5x3ZFjgsy3C0Vg+n19VU8t+adzT7CxSXFA1srikM0oFctMOB7tdV2iU
-	 LOVbrVd+ERpIw7iM+D0C6rTA1GweSjdxRAJZnETouDD6e3oNIYTVkAcClJ3xOcO0YfFvg
-	 1aqcFn99LcfjaxJ+FcVV4v0381ThPCzwoFpTYzvMoX+tQmjTWqgNaL/jgfQrGW1Qsuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWN04ELC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0117B606A31A;
-	Tue,  1 Dec 2026 09:34:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWN04ELC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796117664;
-	b=XzF/hCja2kelegOCV05kHWEx5nMpnhxlQyGuvIaLgGX1sTaQO443wSo7xzS28nyr+u6i
-	 zjLkrq7Y4ywGMQi00sZdvRmquVhsBFSeftKMaUSuswoUWxDVAFP02eXpjDIAK6b34xh0X
-	 GQXiLu+dNw/K3axJN/0RnFm7XTubqutm6EGwkFoLeSxvohQJmzLpSYpMvXxKJGceh0hOq
-	 II5h/28R0n0S603KJgR6ihoisQ5pwRNJbRrSOSOBV7tSpVN6t3WIoDRwt1cBimWhZ4ekk
-	 9xXPtApNHa7w3ZPYkb6FlWQcat+jueHYW+Whth11nBzkuEwUFZtJt6//2hVCbo/OojA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796117664;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=itI0Um5JdA+daiM0voJPHqCl75mEEZzbBGXODXQXcYM=;
-	b=iYfQtWMZCkFYnC2cxXE7ZOeLkoqnepE1O9670v8ZnvzWgxofowRGS2i65EAPSe0nYY5U
-	 lBEfrs8sDs7qnFb2fIdxCRaBfHXGPVsbadHeRaoclVP7kThTWTfcS00+27YeVHB0DgFV+
-	 ZnZKbdl9TJQQuWS46lURDlu95T/aiy4jeP/7Bng6+rjx6HtBWV1UJD6HHd1T8QUGpmRNv
-	 a+MzmS+ImOWGHhtx52Mq0Xi5fGnYZKP4Q6w9JENP0SuBS1J2bxpU/9zKef3Pa5YAfFj8z
-	 xZu4IEzW1enmr5FN6F90NMJcjzfCxpQKDWMtMvWtYt4eCWuMewFstLMdpJKuRaGdSIA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796117675;
+	b=3DlpTe13OoEE8Mhn6vzvxz+gKuSD9fVoErzer5xd0Ciq5LYkwOlbC0uNAYkNQJsbA2y1
+	 IyLJ6t/6ENhXc36lsPgSbW0qEAGm8WL+j8zmLsjG3TcseANSlGYrIlsljhKnZ8wRLpxKg
+	 qh5fOiv8Se3A2lRLNTrAFqHYmtB5ouTwyRm4c0/jY0IzwQcEMBHZNd4qzge3jkA9NY8IL
+	 NqjBpMmjkisL42wda49Uxd8LZj/uWVmSSVS+u5TQToz1fLq9KbI1j1S+twYkTJRPh52KC
+	 fhVePWny3Hp+rjmRqYMMLUNCLK1N94+0b8umHDMAPO5zPziZED8qInRVSa73Mu7CQ0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117675;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Sn0Pz8+Wxic8UvLElJ5g7oLLroP87CmRcsw2ltguTdc=;
+	b=36YpiODvk1x+O5tdeASCtr78UQIeYOQATDiDxXSEEUEdku6SuEuWBik9Fmcz12naO/om
+	 DCSwVG6vNdv6FHwUQ+oDhO4R8KmI7cziEZ/M/CPGhESCpySUh4PhrwK2O+dBOZ+WhEWEw
+	 oOv39U90yJBEAoPoF35iXw74EaSaoyLcKTNgZ7CJXkRwR8oGY/M9fwS0nzgBhfOPHTrjx
+	 NxyAaapYeCxHTxTITI0ZAPoFxd095GRn2hw8ATJAiKS4VqSJ7USR7j2yxjwjjHC1+A1jj
+	 lgw2OZ/qgi3Bom0RNJ/OsHPengZOef13IbBoBJhGi807L2G/Ly1EE1LzHC3tEmOtcdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=O0Jj48vt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H2UOECkM;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 799EB1F00899;
-	Tue,  1 Dec 2026 09:34:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117664;
-	bh=itI0Um5JdA+daiM0voJPHqCl75mEEZzbBGXODXQXcYM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KWN04ELCl3dEmQFKH87saPXrAbngRV3u608R5htVfxVDK2zw1QqvsQnvhg9PWAnjr
-	 2HOalwXpaQ+e0wJrUjtBzDPS5d8DZDQR/19dY2hFurytpZjL5cPMumLZki+EZabLYs
-	 7DPEWawWLtvOMcF6v9tDHyN3iSsJ/uS6tcDfDAasROSL64wTTcmJLJIcfcYJKVtGj9
-	 08SQvfevYnhs3nMsdEjG1jIAZn85UnFY9d+DvQKOgDuPkNrIyjQ9MHZczjXIZLz8xZ
-	 ApD8kCydoFRwFeyKetxg0VNloWL1XJpsL8ayvYB2194NC6SIUK0lIgvQv1CB6PQ/YN
-	 sQJJS3/VMa1ag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CEBD74EC9E;
-	Tue,  1 Dec 2026 09:34:17 +0000 (UTC)
-From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:34:08 +0800
-Subject: [PATCH] opp: Allow multiple clocks for primary clock operations
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65491606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65491606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=O0Jj48vt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H2UOECkM
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1896ZG2580257
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 09:34:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Sn0Pz8+Wxic8UvLElJ5g7oLLroP87CmRcsw2ltguTdc=; b=O0Jj48vt/kk/oRzm
+	8vNGOvE3U79amAQt0THVVc7LGMAySc40YlOWOcVyzi3dFXQf2eQoZQOLtvHtlyKy
+	RiJPA2MaLpryO0GGcLyPolqBapiMOTEZGixW4x3EwY5+d+PWM3SNWtNcHNNYgqCX
+	lZxSKwbYfpqSB3KOtRMFizQDo6Zmsc70Hvr01rcIdtGTEopT2FcXuPUSNrsxq/ap
+	rFStwfyQ4iUe855c7R5WgC9hSqEEqMMWSwy9D7iy46HXMyRYPaioT5xDmbbVXh8z
+	woa5lzkce+tDaj2hQFH0IODzXcjzeKwkeQUe/eLHELFm4T15rVKDj1VYTT8RUa/q
+	DJEtAA==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cd3kqwd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:34:34 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2ee2d612733so87195325ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:34:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796117673; x=1796722473; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Sn0Pz8+Wxic8UvLElJ5g7oLLroP87CmRcsw2ltguTdc=;
+        b=H2UOECkMwOgq0ScCl5YOa8C+oTxM8xvkXNGlIS1kL1tIhWaFUwG9WrQ1tXrlR7VgtN
+         0vsI/y3mPA9ku4YUp+kIysBNiZvf5qUkogOGjm5QODPHsU54QCancDIpL9wtqf6HISAF
+         3cIC+D6Ck3aiDYsJnoecBBLJHJGWmZLyJeHlO7TQ2lmt1koen02LahlbEjoHiguwkI6T
+         i3Np6lpJKdvmWOnCTsCrMHlEjn+Ophywst0oWZwYZABPAm2z7fc0c2zbSR6iHQzXPomC
+         1kFZ4QFJ5RdoN0OWVJns7WmAO/zEgEQOadgYFUtA9QZtV26Z1pMcL3cPtbEh13gk3Crx
+         MGZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796117673; x=1796722473;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sn0Pz8+Wxic8UvLElJ5g7oLLroP87CmRcsw2ltguTdc=;
+        b=ZIGd145e6KIi5UFCAdEoYmDfgTFXBpR8oGjAL9f4l5//Z2Wowx/TQJIITmUMTmU3jh
+         GCAaoWnHXC94XuFxnwuzAmYMdYDeTFLKgR+aLYeS95C8aNrWXuWZQwaR4bdh0bvmOjHU
+         4a9QBH1700v92OBSsedS0NSqwQYpCPSKteMXNj9YC63NlaTrE81Dz+kzKdFR3DkdIDtz
+         ccKf0R4pHtcUk2BqsGMAMgGj8uwrPTlTn6qDkOCo+dHqXVpo+En6fDkVuw7OVcyMXjtN
+         Qiyoo4QARzPhl82PFRwi+RngDj9yXyvTSKE/Euf7yvUVU/PsP7QpKyY6ePRDHvn8SAQI
+         MEVA==
+X-Forwarded-Encrypted: i=1; AL+hErFHa4dwrVpMbS5CLoauJX/ZoSVqTBgCbUrw41rYfgHPWCFu5W560icunPvPdRlfcAmoBu/pN9q1reopyMk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8fhxMgZAocUFnavY7+5VsJYMM1OPfZNsybxLP9BuszlMpB8cI
+	UQRIYSdhqTs3GfZasztYslV84ApyJJA9Rmjo5jOLDS1c6SU/xYs8t/rw2V2uIcnp/RdmPRozr77
+	anw03rxkDyBmc3mHFOwoTiWjfriMKOiv9tNTgjUKRUBnQnL+UFjZ6xSCTrONuhCyIaTM=
+X-Gm-Gg: AZFdTZfcaLnCNvBmd5aUJtG3rrTphC1CjhJstM6E6b7CGaXe99TIpmJV1o5+rgcaef2
+	rV2SgH/D1B7rBxbAE/NoC8U4BbsndPCu7Knr5B0FulvpUDCoyfoRDwGk+Bd9SLEKVcYvmzr0QAi
+	PEkPGg2etVPDY8NWLaqUV9WlcxOclCBGuvk8VjeoinoYXP+miQPswrjBHJdOgmmoYq75LlxRXym
+	1X7uhuV8TBRnyk3ClwwTJ5t51tCYCat0t1ztpkyol9p3hRfWxMzpw0NuFLjU3UPseJq7qJsuqqv
+	gJhRqsa/p/LJzXAsOthqa5nTERQZGqPhc7RNBJmEegLaFxNoQkCWTmKc/1X6kFnW9m26oLmKYCD
+	ykTFg92hf5vZrhaoWyRumFJBdwB71Bv21nN/7rZx4Misi7bLXCIfbA9xKdBLPUXwXV5IbsMsP3P
+	DJSaRl
+X-Received: by 2002:a17:902:ce8f:b0:2f0:ea79:1280 with SMTP id d9443c01a7336-2f0ea791333mr136149525ad.41.1796117673165;
+        Tue, 01 Dec 2026 01:34:33 -0800 (PST)
+X-Received: by 2002:a17:902:ce8f:b0:2f0:ea79:1280 with SMTP id d9443c01a7336-2f0ea791333mr136149275ad.41.1796117672666;
+        Tue, 01 Dec 2026 01:34:32 -0800 (PST)
+Received: from [10.218.39.50] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm81205545ad.54.2026.12.01.01.34.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 01:34:32 -0800 (PST)
+Message-ID: <501b7274-601f-454d-829d-82b1d0dc8ae2@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 15:04:12 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,139 +114,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
-X-B4-Tracking: v=1; b=H4sIAI+UDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQ2MD3fyCgvjk/KJUXUMDIN/EPMnSxCxFCai8oCg1LbMCbFR0bG0tADM
- wZP5aAAAA
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
- Stephen Boyd <sboyd@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Chuan Liu <chuan.liu@amlogic.com>
-X-Mailer: b4 0.14.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796117656; l=3943;
- i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
- bh=iEGCwquQM9yLdg8GYvGFatSsiNFmn3sC6uzFLnKzTWg=;
- b=R2KEMeTs4cWc3Tj7EVuvgMZmMwo5y0v+cPV7QxRhbdaVcVzQ+Zdvibk9nCOVNrXVdZm0KMZdm
- 5FhYNPXbvMfBvt2GJjUlF3tR1FW2AFo2lX5fFCt1TILNnv7nRMHqdc4
-X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
- pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
-X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
- auth_id=203
-X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
-Reply-To: chuan.liu@amlogic.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+From: Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
+Subject: Re: [PATCH v5] iommu/io-pgtable-arm: Add support for contiguous hint
+ bit
+To: Jason Gunthorpe <jgg@ziepe.ca>, Robin Murphy <robin.murphy@arm.com>
+Cc: Daniel Mentz <danielmentz@google.com>, Will Deacon <will@kernel.org>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, linux-arm-msm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-kernel@vger.kernel.org,
+        Prakash Gupta <prakash.gupta@oss.qualcomm.com>
+References: <20260921-iommu_contig_hint-v5-1-e7fbd1c3774d@oss.qualcomm.com>
+ <20260924001502.GO1540250@ziepe.ca>
+ <CAE2F3rCVh0CmW6+a__PcCrBgsMJVompKJX_qYBdQ=exj3bYtCg@mail.gmail.com>
+ <20260924225340.GC16465@ziepe.ca>
+ <7ab6eab6-ec6e-47dc-b387-eb380e2e365c@oss.qualcomm.com>
+ <52ba8a64-2d3d-4c3f-ae8f-54ab4f0f164d@arm.com>
+ <20261009163232.GB14213@ziepe.ca>
+Content-Language: en-US
+In-Reply-To: <20261009163232.GB14213@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: A6TXxZFt6csborNK7TEpOgPyBbmxYneL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNyBTYWx0ZWRfXycfv5m3/lyaw
+ x5IxJD5LdazirbmSbV7mecBp+uiEtFU1EEXLgiJSK1zOj78lOI82Iya8HmzpcoAbsA9tGpcj8sp
+ A7ns6j+//iHfIABKKoxjiodGUzAlwBVguMcr4DVP/Yp+QTiMQtO2hz4eBYq/B1v7j3P4PbImwvJ
+ bn+ErhZGNDPJ7kdl6Na4tE08LqUaGdHwkzOOWzgmLjMmx+dZgmoPgu16UfQhVMRZ5AMZVXa8Ptq
+ Gd6ORtoUs01RdL1VaDERhaSAtwoGiFMO9Z3jLe7hwcC2kialYlQ1PU4g/O7Dlg5g4KaCUXtEqVP
+ wbtdBLOa0Fl0jyOmlMz0KNVfXvci7aqztVJ3xSWRyB3ChCEr05n0+zyqcSBxWsS1x8Ku4kz1Wik
+ lmbHlUBMasfF4Ry1+0UUChH6NmDHU5JaQvIeQY8/bgSHYOsynSAN8OMcP10/V4+5dVg5FxFmJbB
+ mGEzVzWTYK7OnNRkiKQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNyBTYWx0ZWRfX0RTPcu8VyCHd
+ uJ974b9dyti6Ayod56OcoaWA636P2aq6Y2v3ldRLRfpCvoKJHK53tCASkjdt/66nZbdHBcrecVB
+ OmzW0NLXA0muuVq6mJj/VKYSPLkqj5M=
+X-Proofpoint-GUID: A6TXxZFt6csborNK7TEpOgPyBbmxYneL
+X-Authority-Analysis: v=2.4 cv=HIhWhYtv c=1 sm=1 tr=0 ts=6b0e94aa cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=sG_tVPOB0uitxx3Vbc4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010037
 
-From: Chuan Liu <chuan.liu@amlogic.com>
 
-The OPP core supports configuring multiple clocks through the
-config_clks callback, but some of its helpers still require the
-OPP table to have only one clock.
 
-The CPUFreq helpers use the primary clock (index 0) to build the
-frequency table and find the target OPP. They don't require the
-OPP table to contain only one clock.
+On 10/9/2026 10:02 PM, Jason Gunthorpe wrote:
+> On Fri, Oct 09, 2026 at 04:37:08PM +0100, Robin Murphy wrote:
+> 
+>> range size being unmapped, so even if the total gathered size exceeds a
+>> single command, we still wouldn't split it _within_ any single one of those
+>> ranges, only at a boundary between two unrelated ones.
+> 
+> The question revolves on when the iopgtable path flushes gathers.
+> 
+> If the gather only holds a single page size and always starts aligned
+> to that size then the RIL splitting algorithm won't cause an issue.
+> 
+> It isn't a question of allowing CONTs to be split, it is about when
+> consecutive unmaps can merge into a single gather. iommupt is very
+> general here so it can create gathers with mixed up page sizes and
+> trigger the problem.
+> 
+> For iopgtable we have several layers of logic splitting and flushing
+> things. I keep forgetting about this bit in iommu_iotlb_gather_add_page():
+> 
+> 	/*
+> 	 * If the new page is disjoint from the current range or is mapped at
+> 	 * a different granularity, then sync the TLB so that the gather
+> 	 * structure can be rewritten.
+> 	 */
+> 	if ((gather->pgsize && gather->pgsize != size) ||
+> 
+> I didn't try to do a full analysis that it really is enough for this
+> series, but if size here is the PTE size including the CONT effect
+> then it seems like it could be OK. The gather has to be aligned and
+> has to have a single CONT size within it.
+> 
+> My original reply was mostly to be taken as 'RIL alone isn't enough',
+> meaning write an explanation someplace why it is safe under the
+> current system. The commit messages for the SVA and my later fixup for
+> iommupt explain the general concept and problem..
+> 
+> Regards,
+> Jason
 
-Use assert_clk_index() instead of assert_single_clk() in these
-helpers to allow CPUFreq to work with multi-clock OPP tables.
+Thanks, I rechecked the current ARM LPAE path. Partial unmaps of a tagged CONT
+group are rejected before PTE changes; a complete unmap submits adjacent tlb_add_page()
+callbacks at the underlying PTE granule (16 × 4 KiB for a 64 KiB group). Thus
+iommu_iotlb_gather_add_page() cannot sync partway through the group: any granularity-change
+or disjoint-range sync occurs before adding its first callback.
 
-Also, keep the primary clock in opp_table->clk for OPP helpers
-that use it to round the target frequency and find the current
-OPP. The additional clocks continue to be managed through
-opp_table->clks and the config_clks callback.
+So, I see this errata is already handled in case of io-pgtable as Robin mentioned.
 
-Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
----
-This change is motivated by the Amlogic CPUFreq support discussed in the
-following series:
 
-https://lore.kernel.org/all/awgLGFpH73_fcnbC@vireshk-B250M-D3H/
-
-Some Amlogic SoCs require the DSU clock to scale alongside the CPU
-clock. The OPP core already provides multi-clock configuration through
-config_clks, but the single-clock checks in the CPUFreq OPP lookup path
-prevent this functionality from being used with cpufreq-dt.
-
-This patch removes that limitation for the primary-clock lookup path,
-allowing cpufreq-dt to benefit from the existing multi-clock OPP
-support.
-
-The changes are kept intentionally narrow. Other uses of
-assert_single_clk() are left unchanged, as they may rely on single-clock
-semantics and are not required for this use case. This avoids changing
-the behavior of unrelated OPP paths.
----
- drivers/opp/core.c | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/opp/core.c b/drivers/opp/core.c
-index 4ccce7b6afcb..089d7327d70f 100644
---- a/drivers/opp/core.c
-+++ b/drivers/opp/core.c
-@@ -766,7 +766,7 @@ static noinline struct dev_pm_opp *_find_freq_ceil(struct opp_table *opp_table,
- 						   unsigned long *freq)
- {
- 	return _opp_table_find_key_ceil(opp_table, freq, 0, true, _read_freq,
--					assert_single_clk);
-+					assert_clk_index);
- }
- 
- /**
-@@ -790,7 +790,7 @@ static noinline struct dev_pm_opp *_find_freq_ceil(struct opp_table *opp_table,
- struct dev_pm_opp *dev_pm_opp_find_freq_ceil(struct device *dev,
- 					     unsigned long *freq)
- {
--	return _find_key_ceil(dev, freq, 0, true, _read_freq, assert_single_clk);
-+	return _find_key_ceil(dev, freq, 0, true, _read_freq, assert_clk_index);
- }
- EXPORT_SYMBOL_GPL(dev_pm_opp_find_freq_ceil);
- 
-@@ -2376,24 +2376,24 @@ static int _opp_set_clknames(struct opp_table *opp_table, struct device *dev,
- 	opp_table->clk_count = count;
- 	opp_table->config_clks = config_clks;
- 
-+	/*
-+	 * We could have just dropped the "clk" field and used "clks"
-+	 * everywhere. Instead we kept the "clk" field around for
-+	 * following reasons:
-+	 *
-+	 * - avoiding clks[0] everywhere else.
-+	 * - not running single clk helpers for multiple clk usecase by
-+	 *   mistake.
-+	 *
-+	 * Since some OPP helpers still rely on the primary clock, update
-+	 * the "clk" pointer to the first clock.
-+	 */
-+	opp_table->clk = opp_table->clks[0];
-+
- 	/* Set generic single clk set here */
- 	if (count == 1) {
- 		if (!opp_table->config_clks)
- 			opp_table->config_clks = _opp_config_clk_single;
--
--		/*
--		 * We could have just dropped the "clk" field and used "clks"
--		 * everywhere. Instead we kept the "clk" field around for
--		 * following reasons:
--		 *
--		 * - avoiding clks[0] everywhere else.
--		 * - not running single clk helpers for multiple clk usecase by
--		 *   mistake.
--		 *
--		 * Since this is single-clk case, just update the clk pointer
--		 * too.
--		 */
--		opp_table->clk = opp_table->clks[0];
- 	}
- 
- 	return 0;
-
----
-base-commit: e237d3ab5ea30ff98c8ca66457863454ec60e4a8
-change-id: 20261130-opp_core-1011347b946d
-
-Best regards,
--- 
-Chuan Liu <chuan.liu@amlogic.com>
-
+Thanks,
+Vijay
 
