@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118692;
-	b=zyKahX+KDpZB3fvjOIExcw2XaHdhDxtpnvGoplY865cUi8y8oJ6GbA8Tkyx75BqoKEgn
-	 +4XnHtvb0yocBOGv9/LEDPZNXaOD0gsfcLjdXWtF69AZsHApruSlNAZFDtSrexAMY1zCO
-	 g9jr0nXCfy14r+EzjI8KvLmHzqG5KhEVYt7xLqNnqpxiU7h6pWXb+9RNmUIu4knHvLT/3
-	 yNGG1R0ct+gQXIGOguJ19dTc+8x3VTcE6nXOtGW36eRdpxsy4vmNXiB6K6nZmLMi1q+tf
-	 kQCb2qzOBPwQVxoi3lS3rhkKQHvIFcyVcTbd0H7frZ3Cg4pZPsfMHovpZX/Ya/1B2Ww==
+	t=1796118693;
+	b=csTLYcO8F8/iTwf6C0cEIjheU6x3RdcJEiqxwbTDG4iJT3SfySUv6cGQH3s1c90YpFkW
+	 qttchyzkg84S5VBd0+eisMfW5BQrvFx15EipuaGpM+9MN/3v4BIcQKarw7PqGsIG/GPIJ
+	 YMGxCQOHfhwu4gzos0y37WHYVByXgo3XWzL+cWiL4GXsfF0KA6WvROm9JbKwSZ1e9hpbl
+	 XZ3X9ZeUjt9VuLy6uTCywlgQ+1h85FlPQyHrkR17a7kdsEpHFFHaG0TvPXlfCT8KDgIGA
+	 WU8aqfd4WwHeWuK9NQ/nSh31NcTRahLO35aA9bfTSSHU4LXjopJmeipyCuXdkOmkmRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118692;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mCGIg2Ueu5Khv3UfLgqu01Apb/3HY3rfDjzE37CujU8=;
-	b=45l4ywiTDs0w10Lk+ZDpe25sxvEGhWY+gd8TEfTbihDfuZtGXV8+UgDQMnBdjtDwqL8y
-	 zs2BgNyaXQ4dDNP9HqFt9tQawMP+6dDVNsgZIutOhloDRk6pvkMVvmrOXrs5VWAxrnSnn
-	 wVMe3WljZgMbK6mMziqHYYcRzC2ss6ozVEqJNXMBNUueMSw7Nx9jCmDAIPyqbaZggnBpU
-	 bk+IPmYQeTg4ErBpUdul+HXnmGvWiYTOMaxv87ueUJy2eLAtLwRMmXBj3WSGTy/9gJUt7
-	 y/zfBX8W9E8yKdWkpkxyS1ELu+V6+pZnqU2KGeAmXS7P0zTwqg/wavrki7Y5VmnE0Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118693;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xRmBROSkuU00KorseGyKbeIsgoxxK2wLPT8iK+yzSrQ=;
+	b=iRjUymqYJDkkj2qIO18SUn4hwLgrBoovpM2i+GSpo+m0bgDUU/3fwrNbahtdKffUc/uv
+	 2CoKEHSzMcC3Vb/h+eAVluOGf9Lqm9HQ4ujka3f/W77uCsScXmYQK3psqVRmmqQzkc2BZ
+	 djx2s4obLS0BdSXil3FME7Q3LK34pZAbDu0nYGCNNzQV/WxF4L/sCHhMkVgtB6x9/3Qjg
+	 lTzORu1IhORzd5s22y987ObNxzb1uaxzdiys8JZLcaKyEeOgz8eJLvrZX59zH/upt4kSk
+	 fphRRHEieIbYz+6/nC2gYfQ5DQr8cNLMZo3Y4yeI6XF54BzW3k5RK0B3Uv2l7t/Njdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKW3aDdd;
-	arc=none smtp.remote-ip=95.215.58.238
-Received: from mta1.migadu.com (out-238.mta1.migadu.com [95.215.58.238])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBDjd9q8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870C7606A33C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870C7606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F3C606A682;
+	Tue,  1 Dec 2026 09:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKW3aDdd
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mU1eSkRWIS8z4uusXoXORG950sJXF0AQ5ywR4aX9ib0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796118688; v=1; x=1796723488;
- b=tKW3aDddbZ9X8TQh61JU7ZtXm5QYSN5k6YorPPhUWOnoF6d6m1gghg1k+CPRvw3Nz9cQBxgG
- FZPXAw3dB6JtTkinoRimFMq7QjW7JR83WzsbMmqz+MHUJx3zXs5XkISALR6lcp5o1+qkpGh0Hz2
- WcqMSkX+kTsoAnBacW6X/7fQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4643da8e46948d37;
-	Tue, 01 Dec 2026 09:51:28 +0000
-X-Mizu-Trace-ID: 4643da8e46948d37
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: hengqi.chen@gmail.com,
-	guodongtai@kylinos.cn,
-	bpf@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/6] LoongArch: BPF: Allow programs 2 KiB of stack
-Date: Tue,  1 Dec 2026 01:51:02 -0800
-Message-ID: <20261201095106.468000-3-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201095106.468000-1-dongtai.guo@linux.dev>
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBDjd9q8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9A51F0089B;
+	Tue,  1 Dec 2026 09:51:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118692;
+	bh=xRmBROSkuU00KorseGyKbeIsgoxxK2wLPT8iK+yzSrQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DBDjd9q8TV7pisNU4sndR++2xvSzPkOJB8X0lnwFOQg5x5PllTv01L3hwK0OXQqNX
+	 0pfkZWTti116Q8bdf+no/TNPy6U9EwuwK0EnRuDV4zjHVd9grl2YZKhOwWEMHpV5uk
+	 NYIFF8bfjiVRHlH4l7ZP2JQynNtrZTqs5tNTzt+Fttk3u7ykZ4uMA7srImCiN/dVfT
+	 DMKFHh02hYQpFZJGXaSrqf2T+xAywFdPolAAcgiFUsHz0ZcjbmhPhDtKqq4WTsEqrJ
+	 TB5KVhgZEl80FN8FlZOc/U7PaUk+YUD1CrtXCCMC0hggtPupBnrq0nnetZjlro6jfV
+	 bWCm1EEN5sH5A==
+Message-ID: <5986c841-239c-442c-a53a-e6852b196d5c@kernel.org>
+Date: Tue, 1 Dec 2026 10:51:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,277 +51,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/32] mm/khugepaged: don't wait for userfaultfd
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+ <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: George Guo <guodongtai@kylinos.cn>
+On 11/29/26 21:16, Jose A. Perez de Azpillaga wrote:
+> On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+>> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
+>> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse. The fault flags
+>> are FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
+>> TASK_UNINTERRUPTIBLE.
+>>
+> 
+> maybe is worth mentioning that the hang also needs the range registered
+> with MISSING, IMHO.
 
-Currently, the LoongArch JIT allocates the whole frame of a program with
-a single addi.d, and saves and restores the callee-saved registers at
-$sp-relative offsets computed from the whole frame size. All of these
-instructions take a signed 12-bit immediate, so the frame must stay
-below 2 KiB, otherwise emit_insn() silently truncates the offsets. The
-same applies to loading tcc_ptr from $sp and to adding the private stack
-depth to the BPF frame pointer with addi.d.
+Yeah, that's a good point.
 
-To fix this, allocate the save area and the BPF stack separately. The
-save area is still addressed with small offsets from $sp, and the BPF
-stack below it is allocated with addi.d if its size fits the immediate,
-otherwise with move_imm() and sub.d. The epilogue releases the BPF stack
-by deriving $sp from $fp before restoring the registers. tcc_ptr is at a
-fixed offset from $fp, so load it from $fp for tail calls, direct and
-indirect bpf2bpf calls. Fold the depth of a private stack into the
-per-CPU address of its top.
+We can only trigger a read-fault, so UFFDIO_WRITEPROTECT alone is not sufficient.
 
-The frame layout does not change, and a program whose BPF stack is on
-the kernel stack gets one more instruction in both the prologue and the
-epilogue. Then make bpf_jit_supports_large_stack() return true to give
-the JITed programs the same 2 KiB budget as on x86-64 and arm64. Since
-LoongArch has 16 KiB kernel stacks, the worst case of a tail call chain
-is the same as on x86-64, a little over 10 KiB.
+I'll add that detail, thanks!
 
-This is similar to commit 1d5306c11da2 ("bpf, arm64: Allow programs
-2 KiB of stack").
-
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- Documentation/bpf/bpf_design_QA.rst |  13 ++--
- arch/loongarch/net/bpf_jit.c        | 105 +++++++++++++++++-----------
- 2 files changed, 72 insertions(+), 46 deletions(-)
-
-diff --git a/Documentation/bpf/bpf_design_QA.rst b/Documentation/bpf/bpf_design_QA.rst
-index 98d70b8a2533..cbedc56379c3 100644
---- a/Documentation/bpf/bpf_design_QA.rst
-+++ b/Documentation/bpf/bpf_design_QA.rst
-@@ -223,12 +223,13 @@ Q: How much stack space a BPF program uses?
- -------------------------------------------
- A: A program may use up to 2 KiB of stack, combined over its call
- chain, when the JIT of the architecture reports support for large
--stacks (currently x86-64 and arm64); a single function may use all of
--it, and every frame of a program running on a private stack gets the
--whole amount. Elsewhere, and for programs verified for the interpreter,
--the limit is 512 bytes; the interpreter itself never runs a frame
--larger than that. The verifier computes the actual amount of stack
--used and both interpreter and most JITed code consume necessary amount.
-+stacks (currently x86-64, arm64 and LoongArch); a single function may
-+use all of it, and every frame of a program running on a private stack
-+gets the whole amount. Elsewhere, and for programs verified for the
-+interpreter, the limit is 512 bytes; the interpreter itself never runs
-+a frame larger than that. The verifier computes the actual amount of
-+stack used and both interpreter and most JITed code consume necessary
-+amount.
- 
- Q: Can BPF be offloaded to HW?
- ------------------------------
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 3ff15b64925f..eafa8e8d3e15 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -28,7 +28,8 @@
- 
- #define REG_TCC		LOONGARCH_GPR_A6
- #define REG_ARENA	LOONGARCH_GPR_S6 /* For storing arena_vm_start */
--#define BPF_TAIL_CALL_CNT_PTR_STACK_OFF(stack) (round_up(stack, 16) - 80)
-+/* tcc_ptr sits below $ra, $fp, $s0-$s5 and tcc, see the stack layout below */
-+#define BPF_TAIL_CALL_CNT_PTR_FP_OFF	(-80)
- 
- /* Memory size/value to protect private stack overflow/underflow */
- #define PRIV_STACK_GUARD_SZ	16
-@@ -127,33 +128,31 @@ static void prepare_bpf_tail_call_cnt(struct jit_ctx *ctx, int *store_offset)
-  *                            |        (optional)       |
-  * current $sp -------------> +-------------------------+
-  *                                        low
-+ *
-+ * The area from $ra down to the optional arena slot is allocated on its own
-+ * and addressed with small offsets from $sp or $fp. The BPF stack below
-+ * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, which
-+ * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
-  */
-+static int jit_save_area_size(const struct jit_ctx *ctx)
-+{
-+	/* To store ra, fp, s0, s1, s2, s3, s4, s5, tcc and tcc_ptr */
-+	int size = sizeof(long) * 10;
-+
-+	if (ctx->arena_vm_start)
-+		size += sizeof(long);
-+
-+	return round_up(size, 16);
-+}
-+
- static void build_prologue(struct jit_ctx *ctx)
- {
--	int i, stack_adjust = 0, store_offset, bpf_stack_adjust;
-+	int i, save_size, store_offset, bpf_stack_adjust;
- 	const struct bpf_prog *prog = ctx->prog;
- 	const bool is_main_prog = !bpf_is_subprog(prog);
- 
- 	bpf_stack_adjust = round_up(ctx->prog->aux->stack_depth, 16);
--
--	/* To store ra, fp, s0, s1, s2, s3, s4, s5 */
--	stack_adjust += sizeof(long) * 8;
--
--	/* To store tcc and tcc_ptr */
--	stack_adjust += sizeof(long) * 2;
--
--	if (ctx->arena_vm_start)
--		stack_adjust += sizeof(long);
--
--	stack_adjust = round_up(stack_adjust, 16);
--
--	/*
--	 * When a private stack is used the BPF stack lives in a per-CPU
--	 * allocation rather than on the kernel stack, so only the non-BPF
--	 * part is reserved here.
--	 */
--	if (!ctx->priv_sp_used)
--		stack_adjust += bpf_stack_adjust;
-+	save_size = jit_save_area_size(ctx);
- 
- 	/*
- 	 * Save the original return address to a temporary register to prevent
-@@ -173,9 +172,9 @@ static void build_prologue(struct jit_ctx *ctx)
- 	if (is_main_prog)
- 		emit_insn(ctx, addid, REG_TCC, LOONGARCH_GPR_ZERO, 0);
- 
--	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, -stack_adjust);
-+	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, -save_size);
- 
--	store_offset = stack_adjust - sizeof(long);
-+	store_offset = save_size - sizeof(long);
- 	emit_insn(ctx, std, LOONGARCH_GPR_RA, LOONGARCH_GPR_SP, store_offset);
- 
- 	store_offset -= sizeof(long);
-@@ -206,31 +205,53 @@ static void build_prologue(struct jit_ctx *ctx)
- 		emit_insn(ctx, std, REG_ARENA, LOONGARCH_GPR_SP, store_offset);
- 	}
- 
--	emit_insn(ctx, addid, LOONGARCH_GPR_FP, LOONGARCH_GPR_SP, stack_adjust);
-+	emit_insn(ctx, addid, LOONGARCH_GPR_FP, LOONGARCH_GPR_SP, save_size);
-+
-+	ctx->stack_size = save_size;
- 
- 	if (ctx->priv_sp_used) {
--		/* Point the BPF frame pointer at the top of this CPU's private stack */
-+		/*
-+		 * Point the BPF frame pointer at the top of this CPU's private
-+		 * stack. The BPF stack lives in that per-CPU allocation rather
-+		 * than on the kernel stack, so nothing more is reserved here.
-+		 */
- 		void __percpu *priv_stack_ptr;
- 
--		priv_stack_ptr = prog->aux->priv_stack_ptr + PRIV_STACK_GUARD_SZ;
-+		priv_stack_ptr = prog->aux->priv_stack_ptr + PRIV_STACK_GUARD_SZ +
-+				 bpf_stack_adjust;
- 		emit_percpu_ptr(ctx, regmap[BPF_REG_FP], priv_stack_ptr);
--		emit_insn(ctx, addid, regmap[BPF_REG_FP], regmap[BPF_REG_FP], bpf_stack_adjust);
- 	} else if (bpf_stack_adjust) {
--		emit_insn(ctx, addid, regmap[BPF_REG_FP], LOONGARCH_GPR_SP, bpf_stack_adjust);
-+		/* The BPF stack starts right below the save area */
-+		move_reg(ctx, regmap[BPF_REG_FP], LOONGARCH_GPR_SP);
-+		if (is_signed_imm12(-bpf_stack_adjust)) {
-+			emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP,
-+				  -bpf_stack_adjust);
-+		} else {
-+			move_imm(ctx, LOONGARCH_GPR_T1, bpf_stack_adjust);
-+			emit_insn(ctx, subd, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP,
-+				  LOONGARCH_GPR_T1);
-+		}
-+		ctx->stack_size += bpf_stack_adjust;
- 	}
- 
--	ctx->stack_size = stack_adjust;
--
- 	if (ctx->arena_vm_start)
- 		move_imm(ctx, REG_ARENA, ctx->arena_vm_start);
- }
- 
- static void __build_epilogue(struct jit_ctx *ctx, bool is_tail_call)
- {
--	int stack_adjust = ctx->stack_size;
-+	int save_size = jit_save_area_size(ctx);
- 	int load_offset;
- 
--	load_offset = stack_adjust - sizeof(long);
-+	/*
-+	 * Release the BPF stack, if it is on the kernel stack, by deriving
-+	 * $sp from $fp: unlike its size, the offset of the save area from
-+	 * $fp always fits an immediate.
-+	 */
-+	if (ctx->stack_size != save_size)
-+		emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_FP, -save_size);
-+
-+	load_offset = save_size - sizeof(long);
- 	emit_insn(ctx, ldd, LOONGARCH_GPR_RA, LOONGARCH_GPR_SP, load_offset);
- 
- 	load_offset -= sizeof(long);
-@@ -266,7 +287,7 @@ static void __build_epilogue(struct jit_ctx *ctx, bool is_tail_call)
- 		emit_insn(ctx, ldd, REG_ARENA, LOONGARCH_GPR_SP, load_offset);
- 	}
- 
--	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, stack_adjust);
-+	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, save_size);
- 
- 	if (!is_tail_call) {
- 		/* Set return value */
-@@ -301,7 +322,6 @@ bool bpf_jit_supports_far_kfunc_call(void)
- static int emit_bpf_tail_call(struct jit_ctx *ctx, int insn)
- {
- 	int off, jmp_offset;
--	int tcc_ptr_off = BPF_TAIL_CALL_CNT_PTR_STACK_OFF(ctx->stack_size);
- 	u8 a1 = LOONGARCH_GPR_A1;
- 	u8 a2 = LOONGARCH_GPR_A2;
- 	u8 t1 = LOONGARCH_GPR_T1;
-@@ -329,7 +349,7 @@ static int emit_bpf_tail_call(struct jit_ctx *ctx, int insn)
- 	 * if ((*tcc_ptr)++ >= MAX_TAIL_CALL_CNT)
- 	 *      goto out;
- 	 */
--	emit_insn(ctx, ldd, REG_TCC, LOONGARCH_GPR_SP, tcc_ptr_off);
-+	emit_insn(ctx, ldd, REG_TCC, LOONGARCH_GPR_FP, BPF_TAIL_CALL_CNT_PTR_FP_OFF);
- 	emit_insn(ctx, ldd, t3, REG_TCC, 0);
- 	emit_insn(ctx, addid, t2, LOONGARCH_GPR_ZERO, MAX_TAIL_CALL_CNT);
- 	jmp_offset = ctx->image ? (ctx->offset[insn + 1] - ctx->idx) : 0;
-@@ -717,7 +737,7 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 	u64 func_addr;
- 	bool func_addr_fixed, sign_extend;
- 	int i = insn - ctx->prog->insnsi;
--	int ret, jmp_offset, tcc_ptr_off;
-+	int ret, jmp_offset;
- 	const u8 code = insn->code;
- 	const u8 cond = BPF_OP(code);
- 	const u8 t1 = LOONGARCH_GPR_T1;
-@@ -1250,8 +1270,8 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 			return ret;
- 
- 		if (insn->src_reg == BPF_PSEUDO_CALL) {
--			tcc_ptr_off = BPF_TAIL_CALL_CNT_PTR_STACK_OFF(ctx->stack_size);
--			emit_insn(ctx, ldd, REG_TCC, LOONGARCH_GPR_SP, tcc_ptr_off);
-+			emit_insn(ctx, ldd, REG_TCC, LOONGARCH_GPR_FP,
-+				  BPF_TAIL_CALL_CNT_PTR_FP_OFF);
- 			move_addr(ctx, t1, func_addr);
- 			emit_insn(ctx, jirl, LOONGARCH_GPR_RA, t1, 0);
- 			break;
-@@ -1288,8 +1308,8 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 
- 	/* indirect call to a bpf subprog via the address in dst */
- 	case BPF_JMP | BPF_CALL | BPF_X:
--		tcc_ptr_off = BPF_TAIL_CALL_CNT_PTR_STACK_OFF(ctx->stack_size);
--		emit_insn(ctx, ldd, REG_TCC, LOONGARCH_GPR_SP, tcc_ptr_off);
-+		emit_insn(ctx, ldd, REG_TCC, LOONGARCH_GPR_FP,
-+			  BPF_TAIL_CALL_CNT_PTR_FP_OFF);
- 		emit_insn(ctx, jirl, LOONGARCH_GPR_RA, dst, 0);
- 		break;
- 
-@@ -2655,6 +2675,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
- 	return true;
- }
- 
-+bool bpf_jit_supports_large_stack(void)
-+{
-+	return true;
-+}
-+
- bool bpf_jit_supports_timed_may_goto(void)
- {
- 	return true;
 -- 
-2.53.0
+Cheers,
 
+David
