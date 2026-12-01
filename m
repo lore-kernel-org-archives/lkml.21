@@ -1,116 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124815;
-	b=VFkE4Y447rJxMqJeuupuDO4NIVVVPq59GOFzC6TXjZxbGoIoTCsEB9zFOvxdD+BzkCgd
-	 L2VUeEmnmZGmN2arrHVvPWtQmEKGbDLoOI/Sqsot1+ayvwB37uDyOK1tbbLfHVjnluRVJ
-	 wsFSwfHMnHXsEXhO5X2cFMpnqKhPpG5uG+6tP43z6WRveY5O6i37RFtBd3Yp5KFBnE1no
-	 ismsZqOXRDLTD8EOWs2aVQfoge/9o/kBWS11LLKcFikp5rIGk9NgjSO2Mp0VwheTKf/AF
-	 zIsbfFUfFNTM2TiD6fZv+fWg1uaveY6fSr/p6b/03ynIwaOrLhzfuQreuLdP55m++Gw==
+	t=1796124829;
+	b=1zQXzdHL7UvxIq3kHtwYF7Je/BxEj1HIaq1hCor0TCxLSwaA3rAi7PkFp1cTc5m69WAD
+	 YGawDEsnQ5pyo6iELmhvcAnrlYzQSJIg5/h2QTaL2B3NyEFcWu4SBlWBcEw+/ydHMweOr
+	 4FhyC1IP/h9H/+q6+z4+9Q13Lg6+6tNj7D2qzEuAMdLsow3HZcKkWPbzm8qmqOWmfb0je
+	 Z7mFmvrY1Yo/o0kwZ35L0g2VMvK3Su0lza6Z805An1LXOAxhjakcJAxdbhtoXSSYg/OOS
+	 JeYk1IFl3+UsB2JxpIhkj3TgRuGyAm9N4fwwVTjte0wWpeYpq/ivRYEX4HqZS/dp74g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124815;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=Jytn4W90LunRWkTs+ZQKiyeji8FfBIPTq5Owo+1ZZds=;
-	b=3b8bOEusDJZi0oYHufB776MSfzEkVeQRxiYYbx5eIOZJdtNXvcHEgPKCwjgOLBYtRXwK
-	 nz9F08QPct6+VcwrPv7fE2R8nVgFJo4JMTyVxYtimb/7mpbGs8ET6MiXneU6trGFajT9v
-	 BrS+a18yW95VDkavGgHd1ZsdZFh+rR/mbJS7lIgwIEAEfdIqPZAQoW/NbZiMzS7SQ5goE
-	 uZqf7WGDee8BrOPR1KPXr5PKV8eD8/9/4uFLuYCJVPZDnBVsVpbwpBYe3ziDb6I3uMnkb
-	 FiDPqAxSi6pAOhJnX0sjVdjAQ2tXuf4GxWIeykJDdTYmwh+QvbEjGvATfXl4VjmxbQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124829;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mnzzC9Kc+lGNJ6q/sLZRclFhGFq0GRLU3/vFymf1yOU=;
+	b=QWOl/yJY+/l8vos2N5/cDeaPnVJFNZwcyziJk0nY07m70Jdb67Xtdr+EqDQ+YSuB82Yw
+	 mYMyiw4CS+kc6kgli8CnQa9Cp/70wJI2WOWf6pqq/y/aIooh80wLsnIAvOTMYHw5DDfkn
+	 Qhq18CFqjgpXocotB/eoMmVzg/XADANW9W6GtWOwDR1c5Tb7KNJobuEaw05OVHaH30Q/H
+	 bDDKbNDRPr10R3I0d8dfO3nmT8oGfzp4qdfYVGTsLbETm0aHZc4I6r+aTChRwLmsVd4tA
+	 771FdyMZ+5LRTAnuET7W70/umRynNMuZcL4WDkqCm793f2+oPk6OIIT1RU3wTmOhNqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBklurul;
-	arc=none smtp.remote-ip=74.125.229.129
-Received: from mail-dl2-f1.google.com (mail-dl2-f1.google.com [74.125.229.129])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHaVddBj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932BE606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DF0606A31A;
+	Tue,  1 Dec 2026 11:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBklurul
-Received: by mail-dl2-f1.google.com with SMTP id a92af1059eb24-1b56273f6d0so663296c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:33:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124815; x=1796729615; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jytn4W90LunRWkTs+ZQKiyeji8FfBIPTq5Owo+1ZZds=;
-        b=XBklurul3oJCPjP0n4O9bovzJf7ieWhQh+Tu8awD8vaSRn18LsnQ/xuHVICkUyHO1Q
-         OM7P4ofkYoi4shsEVfkkxMwTBUCkfV/w14r91ojf7TuLQ9uBxGPRFWaFgusg2xmM+C5z
-         rX0yf5+uXhKFlgoPQ7GaNNP1m0/kDhJ+ibFNYjnF9PeiFqiD1W07xr/lik8tYzf9PyyP
-         bG+2zK96j+qOW2r53u4zJ2IEzxDT4JwOC1Bk4oP4OzJ/n9t/7m5HFuUmrb5T9ei/fsIR
-         ryrQ3sgLg+J3oDCd+9IQHb57y8kWKhqBDFsyO6DGCtzmI1DmqnjNymMozA1m5A9z4uoc
-         8GGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124815; x=1796729615;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jytn4W90LunRWkTs+ZQKiyeji8FfBIPTq5Owo+1ZZds=;
-        b=zEcPPq0iuxVMMlDQQPp7dKbUbwi8vbI/S97m4dfxrywRJVstGaF9gxWdJJrrHxaqXy
-         MNMBOWerEqsj5ntMbqSiyytzm97ugBaGH5bFLC+S188F0R8mehXp25oAKML4TxdkjN6P
-         YKBSPzer1oBSWJHp0wwgH919YHgQicKKNUeM0SIRm1IePJEQ/2fEmD7wVBI3BvaUHSwd
-         WqJKK+mcxfh943SsTIW3VTo5MMK7p3IZii3UCB8qtvOG98KlxW6HmMMcPLIIOmDyni+E
-         c/thWSxobLddSMobuezgS86xxucjIZqzs38fjoGdHtVd3WoshIXK9Civ7UJPF2ZYgSIY
-         SmYw==
-X-Forwarded-Encrypted: i=1; AL+hErHggPry4oZRfFS58KwxcK9+cmecIRaLpoEgUIX4gMP6/qYO+iw6X0kJDxlLnjPD6wXX0cFH7O6/MRQ41PU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9car+7tJ5a4ZwFiOkkgNy8FuxQPPnKkA0EgEAITkWerGZz+B4l
-	Z/1rW6FlKB2WXfQOQ1PD/dsil+J6ZgAPU6Y/6DP4BCsDS2apWZ/nyvQB
-X-Gm-Gg: AZFdTZdeEAF3c/bwn1Am8N11aUYeTIIM4dIB30xGr6C6exnT6zUEhZKFMGnO3bu8T4k
-	j2gbBSyDDnTusCXsZAZJZXsbKdtgz546Ef4438huhYsMgdOXP7lDv8s2otiVYRzXth9J1fReFee
-	7+HcAyCPSTYLk+x6a7wrMQT1Y3VdEjUpAYynSZNGuX7oxOsnMGGU4OwJntm05CVDqs7RCMmo08a
-	K8dQs7jiSPDCQ4adC7OJaw1etk8Gcd91dSHOsyX48pFEX06hUb255MRrt029u/YrdcKVrMN8clA
-	8lAAgR689irwjWxKkvTX9xzdKhHTo50BvVXtk3uPMQZQ3iC13Jhw4Gops5nXfrTaoGc/taSIfD5
-	8Kn+IVtxj8FQc3NDQcyesN1hRluRJBq3PHkt64XjLl/L0cp/ciocL+hNF1ggn9+ICGPs2mBEQjn
-	opcFiA3UcytHytoC7brrPKBTzpHX6Tz4ObcUsD679ila0ih4WKNEu1WtPaFQRZVcbpXg74MZIVD
-	axAOytZJjLd/6NtHVtZ4RNuelDW/t11dxxf51/g4A++QKeZwNtWNtJZeRte/sNidX4oJNeTMoqE
-	HdivTb76tcNg18meTbvwhPSaZ47C5J4vUVDsMF5J
-X-Received: by 2002:a05:701b:204f:10b0:1b3:a05f:892d with SMTP id a92af1059eb24-1b556903388mr35176350c88.40.1796124814599;
-        Tue, 01 Dec 2026 03:33:34 -0800 (PST)
-Received: from localhost ([2403:2c80:17:1e::206d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm94590564c88.13.2026.12.01.03.33.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:33:34 -0800 (PST)
-Date: Tue, 01 Dec 2026 19:33:30 +0800
-From: Cody Kang <codykang.hk@gmail.com>
-To: Encrow Thorne <encrow.thorne@linux.spacemit.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
- Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yao Zi <me@ziyao.cc>,
- Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, James Morris <jmorris@namei.org>,
- dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, spacemit@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
- linux-clk@vger.kernel.org
-Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
-Message-ID: <9931b8ab-7960-472a-a966-3599e3dce32e@gmail.com>
-In-Reply-To: <DN90EP3HICAS.2V5E55RXWCDYV@linux.spacemit.com>
-References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
- <DN90EP3HICAS.2V5E55RXWCDYV@linux.spacemit.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHaVddBj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DDA51F00898;
+	Tue,  1 Dec 2026 11:33:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796124829;
+	bh=mnzzC9Kc+lGNJ6q/sLZRclFhGFq0GRLU3/vFymf1yOU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UHaVddBjWVcvv0vDIgwRwqcgZQQoPn8f1jZhRDNkyJ5zpzvM8vuFZP5d4GAOSjWv8
+	 WCSB/Cix5ewre/o7RGI4h/2V/PXD0U8i2IZn7+uQyTtFyMphWG82zBdmz0NaAZ8Qm3
+	 I33VDG9g/FYUlO0pBeudKpp21C/N3QPDVbzi56eJ4iv1U4Sk50S5V0rbea9mD1BobX
+	 VS454u+OGpKnZNwcwVzx0fLrWXH3gQ+A8vEQ7wKQp5CumAtZ9ZyjRFDsvy6apsH0ZH
+	 R5+Tirec7xkMUpZWUrR2CRR7qT6odQ6tlg+T7kjyH6nhlOyq0wPAhsBjPjzN82W6H2
+	 zKz2yQfmtrPPg==
+Date: Tue, 1 Dec 2026 12:33:43 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: jianyungao89@gmail.com
+Cc: linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Yuzuki Ishiyama <ishiyama@hpc.is.uec.ac.jp>,
+	"open list:XFS FILESYSTEM" <linux-xfs@vger.kernel.org>
+Subject: Re: [PATCH] xfs: fix typo and wrong terminator in xfs_attr_remote.c
+Message-ID: <aw6wly_3sGky-9Ic@cronus.toxiclabs.cc>
+References: <20261201085747.1855-1-jianyungao89@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,30 +59,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201085747.1855-1-jianyungao89@gmail.com>
 
-Hi Encrow,
+On Tue, Dec 01, 2026 at 04:57:44PM +0800, jianyungao89@gmail.com wrote:
+> From: Jianyun Gao <jianyungao89@gmail.com>
+> 
+> Fix 'Ox%x' typo in alert format string and comma-terminated
+> assignment in xfs_attr_rmtval_set_value().
+> 
+> Signed-off-by: Jianyun Gao <jianyungao89@gmail.com>
+> ---
+>  fs/xfs/libxfs/xfs_attr_remote.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/xfs/libxfs/xfs_attr_remote.c b/fs/xfs/libxfs/xfs_attr_remote.c
+> index 7cd3f2de1a80..5e3e06d17d61 100644
+> --- a/fs/xfs/libxfs/xfs_attr_remote.c
+> +++ b/fs/xfs/libxfs/xfs_attr_remote.c
+> @@ -314,7 +314,7 @@ xfs_attr_rmtval_copyout(
+>  			if (xfs_attr3_rmt_hdr_ok(src, owner, *offset,
+>  						  byte_cnt, bno)) {
+>  				xfs_alert(mp,
+> -"remote attribute header mismatch bno/off/len/owner (0x%llx/0x%x/Ox%x/0x%llx)",
+> +"remote attribute header mismatch bno/off/len/owner (0x%llx/0x%x/0x%x/0x%llx)",
+>  					bno, *offset, byte_cnt, owner);
+>  				xfs_dirattr_mark_sick(dp, XFS_ATTR_FORK);
+>  				return -EFSCORRUPTED;
+> @@ -536,7 +536,7 @@ xfs_attr_rmtval_set_value(
+>  		ASSERT((map.br_startblock != DELAYSTARTBLOCK) &&
+>  		       (map.br_startblock != HOLESTARTBLOCK));
+>  
+> -		dblkno = XFS_FSB_TO_DADDR(mp, map.br_startblock),
+> +		dblkno = XFS_FSB_TO_DADDR(mp, map.br_startblock);
+>  		dblkcnt = XFS_FSB_TO_BB(mp, map.br_blockcount);
 
-On Tue, 01 Dec 2026 09:36:25 +0800, Encrow Thorne wrote:
-[...]
-> Thanks for v4. I tested the series based on v7.4-rc1 on a K3 CoM260 IFX
-> with external DisplayPort monitors.
->
-> Normal modesetting and page flipping with modetest work at both
-> 1920x1080@60Hz and 3840x2160@60Hz.
+Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 
-Thanks for testing v4. v7.4-rc1 works as a base, although the series
-is made on drm-misc-next and applies there directly.
-
-> However, I found a recovery issue with the ViewSonic VX2762-4K-MHDU.
-> After disabling the output and allowing the monitor to enter standby,
-> the first modetest invocation fails to restore the picture. Terminating
-> it and running the same command again succeeds.
-[...]
-> Could you take a look at handling this transient HPD loss in the
-> standby recovery path?
-
-I tried your reproducer on the two monitors I have and cannot
-reproduce it. I would be happy to talk with you off the list, to get
-your logs and to send you a fix to test.
-
-Cody
+>  
+>  		error = xfs_buf_get(mp->m_ddev_targp, dblkno, dblkcnt, &bp);
+> -- 
+> 2.34.1
+> 
