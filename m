@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089777;
-	b=ipX5xAaqsaxNzuWD9JbfxybyfcBzlAFdINGkImtFUvDnERFHQ+orDaoqDSwgPrjTN7Bc
-	 37aPFZW3VlFnOszKJkwhk1qrfdzlnWmT7WNJ4z5+YfdWIfsAyXeCRecEP8m3bNr92GbJB
-	 ZKVEwYeGAyjE0dABgh7MtqJwCBiUZ5FMSp/NJn0YtybxXJHEN5qp7edCFnPMqq2S5W5rK
-	 KKeWUVxmvMV9HO2Y279p5AoLPgsdxbMwOmwMUH1WB+WbFuHaTYqti4H29hmyzHTjtY/Qd
-	 SSFPR6Wx0yPhLN0wvQFIs7kd6W2kj6T9fFNzEKF/q+zR2Bm7EJarQwcIwILcnNgjiXA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089777;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x4o7vwPy42rki1ATgfTEsC0juLQ+QBDMm18vTMdOVI8=;
-	b=BDs+T03VYzGFwwjE2smD3rC9Fklfx6xTRksWLowvs/Y1fgRy5/RbW874iMA2ZbX7sUXD
-	 tdXdZr1sc4xNIJLKlm9eVQP15TxPj5OcYeZpr9xBCT+WRRR1kMqs/dfSQdAcFs50Rzr8m
-	 ZEZ7GvV78WFNJdCZzMAHM5p/ZbJi9syLUmpe5x5NqiWFMJscCbIWhssv/MZSdI0QabhnO
-	 pwVTLUcAOXRwg1Ew7HhljKdhbXlpejoodIzbcJmAcwhLaa/CSjDFBOGx9dzPlqMnWofE6
-	 ZzqQa2LEOuuZRGYyw9fIMJnUM9YUeVJTqSgrYMAM6W33/dAD2/X6Yctv+AL68NJTJxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="O/lrtAyH";
-	arc=none smtp.remote-ip=95.215.58.39
-Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796089793;
+	b=1S6IqXxBDrBmID8HnImENr3OL1m9GWpbuwBQlNpH4u2col6nqFGiBRAkN5/8Wxhc+ZRc
+	 JisFgRb4eNnzOmcmmrTVc8xujebTsekMsl8gH26R/v6dbxl8sEcXnkru3caKJKDy0/zcg
+	 MjATPvmX5XxAkhvFgFEpqGgFsdvT29DIMr0wNtSq5hS7XOLbvTRF7gFwxjo8GK4pRzD0O
+	 m65SLkQID647UCnDnrmToRQ+z7gmKjPH4096PN3+JsDU1Q4+idxtucIRFVcAFGT9PRl0K
+	 PIGaloMKyR7xiMpqSh4dw2DxbwG56lQxTJ1Ribw8KFLlgNztiusyFvpNZnuWf6IbP2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089793;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=txCYOPxOdjeeEGJmO+ZC7UXd/g6/+Et3s58pkXNH8XQ=;
+	b=VZIP/QxfuKz9+WZ6ICFFagrPoZlS6DRoNoHX4ftMJTeA8pzaU8sX0ZROCx/Ob0dutepu
+	 C5IcFISUNKs2N7YoJsaAA8D2kqqil+QPZHgCw1xhlF5YgiXXhDfqWCHq/ucTQ+V3D/x9B
+	 r7Ja21T00c5/KJnnjMpuovsELXmEo+nK7hdx/59yh3eaQHGmU1aGpzFgdSVLSP+UgSEH6
+	 D4OjR7PkXVZiYRJhCE4O+pXVZTerMKFMl7be4K/Dx6jTPbTJPoxMVV8IGP6Ju5ghr5VuA
+	 TOQnDzmd0RoCFjtzCi49QrXMXVgakccR28td9vJErMX5Z8+UBBhO4H/CF7wPhLc02ow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VivrvCu2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12992606A31A;
+	Tue,  1 Dec 2026 01:49:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VivrvCu2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796089792;
+	b=LVfLT6T9PTNw1l4ZDCwsuzQVdblqWJeHf57JZYD5iq2AbX5uG/yUUo23JUehZ/3/Xu6t
+	 A8w3pdj5GeaEEzoBQMjW1vn6O/eYN3uzXhR002MeWoyI8zFxt/iEWX8BAeRQLOEnSJX6C
+	 9UlnKOXD60Q9ziIOddintNzevvxAKMrEa+7hMsy3ZyrWzeP42QPmFtaLv/8JTcxQtkLPZ
+	 Q1CMon8Tq7zYuwQOtLxuNbrWYd4Zp1dEQpII1W6F2xr7aJDoRZI5P66zN4H/wvoUeG9tu
+	 lJ3w/diBhjo9w7nYvlHU6AwzJom6ILL1XsR0Rtc+1blJiySkoGuFM4gL3ThHJYBEA9w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796089792;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=txCYOPxOdjeeEGJmO+ZC7UXd/g6/+Et3s58pkXNH8XQ=;
+	b=DJCM9cAlaaUU75sSJkiqBs4oL7WywOn/30WUxg+5fkAuvBDpuR55f+T0WwJTT9WOAPyd
+	 aBMJPWCzhauSymqrIW1dbA30jMK9bZXfHGEn2LuuU0NBw/BfiDkR3zrX86nC2y5tf9/61
+	 +m+XwTAdVrU83slcp8cTi5Jg+H5hT9WwPMv/+R55QldqmCyLYVvJg+anENd3h5SB/eNeF
+	 QBSFYikRBkixlCfsuAFKrPMNHnAbC2lo3QvUEPseXCI9UjEcAXJgxAVzetdtvIT6DiWuV
+	 uzhYHNd4Bt/5YttPf1luDNaBFtVFkU3Mgpa2Z7y2BSNiReZrghMLYeYQNTk9OlDe6pQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B30E606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B30E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O/lrtAyH
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AbEoh0NKwriFsLzfSdtFjvhiLJRCI/fPwiC9EGdz7f0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796089774; v=1; x=1796694574;
- b=O/lrtAyH3KSCZ0p+duy41rOKtx8DYVSXy8J+YogCccJHYmbTulHIJT2ViQjwgexXq1TR5rM1
- J6RjPcIu10l0Lzy2BLpOKZPZhZ08evQ8eCvtlPKod42eKSyQ6oqL8oqh4oocX/ANrtrXJAf+8VI
- wm0S04sptZ67/H0tnszTaKgI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 05fffc626c996430;
-	Tue, 01 Dec 2026 01:49:34 +0000
-X-Mizu-Trace-ID: 05fffc626c996430
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev>
-Date: Tue, 1 Dec 2026 09:49:26 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id B21F01F00893;
+	Tue,  1 Dec 2026 01:49:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796089792;
+	bh=txCYOPxOdjeeEGJmO+ZC7UXd/g6/+Et3s58pkXNH8XQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VivrvCu21dvJWqtth9n2qsWU3ycJYQ0NNbV74R+Bu816JjGue22I3DZ0vB/4diiaK
+	 xvLFQD+NBCzZK7CtAD/pN9YYqmcuyJpoC+EmvePk7uMWy1SQvDFruMRfF/motJcrMv
+	 KVt1zPeVLOB9HxMj9qnN4adGaPtjshZrZ8ZHbWfiYj/uAgIyZGVtJcQ8rYlyO7JlCr
+	 0q2gXR9qa7d/24AFUuavI0jkblaIbdhgTGOV8IsuVWHFHJsPMXbh2x1a0B2c012A4R
+	 6cd4Y9u5H5zaZA+umOVyUEIMNB5yVKMm5s4Lfp7CWQZXqITNiHhOhifgmHvKoTkMeb
+	 Tv9/FYmf2vvCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1712D4EB44;
+	Tue,  1 Dec 2026 01:49:51 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Tue, 01 Dec 2026 02:45:56 +0100
+Subject: [PATCH] ceph: do not round random read misses out to the stripe
+ unit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,171 +83,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] cgroup/cpuset: Skip sibling checks for v2 members
- without exclusive CPUs
-To: Chuyi Zhou <zhouchuyi@bytedance.com>, longman@redhat.com, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com
-Cc: linux-kernel@vger.kernel.org
-References: <cover.1796039668.git.zhouchuyi@bytedance.com>
- <7b9ec8acd1d5fbc2e977ac08450aaf5de5952ce0.1796039668.git.zhouchuyi@bytedance.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <7b9ec8acd1d5fbc2e977ac08450aaf5de5952ce0.1796039668.git.zhouchuyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-b4-ceph-random-read-noexpand-v1-1-19f1fa29e125@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYNyfOXxEPbRJdBNuSzjEY+
+ 3erHt/lbVDEVApcmg1MFi2aYoU7NECTjw9B5Wro2u7kXN9iOCJJntB85PRCE88Yk6y5GkMYmQY
+ azwMHqEU2uev666+3v8s7PIXm7wn7/gHlYzGkgAAAAA==
+X-Change-ID: 20261130-b4-ceph-random-read-noexpand-bb9dc5c985db
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796089789; l=4501;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=KaMRBvSHIKGYYd6EpKNTtFkhWT/ERmQTR4AOMbOx4Ds=;
+ b=DY3rylN0FhZ/n0x3UOL6fHqI4iBLCAjhXMG/jUQ2bef82viBuY6TMXo3QtJjLNsQ7TK2roL7u
+ G0rWTCSrhKOCAcjqwsHveSDPNbIa5IvUOEDAC9AoFo17Pgl101mJclT
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
 
+From: Xiubo Li <xiubo.li@clyso.com>
 
+ceph_netfs_expand_readahead() rounds every readahead request out to
+the stripe unit, so that a read misses whole objects at a time.  For a
+small random read the VM asks for just the pages it needs, but the
+request still grows to a whole object, 4 MiB by default: each 4 KiB
+random read then reads 4 MiB from the OSDs, and a random read workload
+over a large file is limited by OSD bandwidth after a few thousand
+reads per second.  fio does not show it by default, as it sets
+POSIX_FADV_RANDOM, which turns readahead off.
 
-On 11/30/2026 8:04 PM, Chuyi Zhou wrote:
-> Changing cpuset.cpus on a cgroup v2 member calls validate_change(),
-> which walks all siblings under cpuset_mutex to check CPU and memory
-> exclusivity. The cost of changing one member's CPU mask grows with
-> the number of children under its parent.
-> 
-> Skip the walk when the member's cpuset.cpus.exclusive stays empty.
-> An empty exclusive mask cannot intersect a sibling's exclusive mask.
-> The check for a sibling whose allowed CPUs are all in the member's
-> exclusive mask applies only when that mask changes. Only the top
-> cpuset is memory-exclusive on v2, so the walk can also be skipped
-> when changing cpuset.mems on these members.
-> 
-> On a dual-socket Xeon Platinum 8582C with 240 online CPUs, the target
-> cpuset contained one sleeping task. A writer pinned to CPU 1 alternated
-> its cpuset.cpus between 2 and 2-3. Each table entry gives the median
-> latency of 256 write() calls.
-> 
->      Children    Before (ns)    After (ns)
->             1            861           859
->            64           1425           856
->           512           5184           855
->          2048          24056           853
-> 
-> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
-> ---
->   kernel/cgroup/cpuset.c | 12 +++++++++++-
->   1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index fb2c08b31b53..fb6359d72b68 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -805,12 +805,21 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
->   	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
->   		goto out;
->   
-> +	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
-> +
-> +	/*
-> +	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
-> +	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
-> +	 */
-> +	if (cpuset_v2() && cs_is_member(cur) && !xcpus_changed &&
-> +	    cpumask_empty(trial->exclusive_cpus))
-> +		goto valid;
-> +
->   	/*
->   	 * If either I or some sibling (!= me) is exclusive, we can't
->   	 * overlap. exclusive_cpus cannot overlap with each other if set.
->   	 */
->   	ret = -EINVAL;
-> -	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
->   	cpuset_for_each_child(c, css, par) {
->   		if (c == cur)
->   			continue;
-> @@ -820,6 +829,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
->   			goto out;
->   	}
->   
-> +valid:
->   	ret = 0;
->   out:
->   	rcu_read_unlock();
+The VM sets the file's readahead window before it reads ahead: after
+a sequential miss, at the start of a file, for an oversized read or
+for a fault.  A random miss is read as is and leaves the window alone.
+Only round out a readahead request that starts inside the window, and
+leave one outside it as the VM asked for it.
 
-Hi Chuyi,
+Buffered fio reads without an fadvise hint (fadvise_hint=0), 16 jobs
+over 16 x 4 GiB files, 60 s, page and OSD caches dropped first, on a
+3-OSD cluster (BlueStore on NVMe); IOPS with p99 latency:
 
-Thanks for the patch. I think the condition can be simplified, and
-the sibling walk could be restructured a bit.
+  +------------------------+-------------------+-------------------+
+  |                        | before            | after             |
+  +------------------------+-------------------+-------------------+
+  | 4K random read         |   1191 (31.9 ms)  |  63351 (0.45 ms)  |
+  | 64K random read        |   1170 (31.6 ms)  |  25965 (1.35 ms)  |
+  | 4K random read, mmap   |  59490 (0.51 ms)  |  59708 (0.51 ms)  |
+  | 4K sequential read     | 1142611 (4 us)    | 1233376 (4 us)    |
+  | 64K sequential read    |  78380 (3.29 ms)  |  79121 (3.23 ms)  |
+  | 1M sequential read     |   4819 (46.9 ms)  |   4814 (46.4 ms)  |
+  +------------------------+-------------------+-------------------+
 
-Since commit 85ad3963de96 ("cgroup/cpuset: Remove CS_CPU_EXCLUSIVE
-handling code from v2"), the v2 part of cpus_excl_conflict() only
-looks at trial->exclusive_cpus:
+The OSD read size of a random 4K miss drops from 4 MiB to 4 KiB, and
+sequential reads still go to the OSDs in whole objects.  A random 4K
+read run that checks a checksum in every block found no errors.  ior
+random 4 KiB reads from 16 processes over 4 mounts went from 0.0071
+to 0.218 GiB/s.
 
-xcpus_changed && cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus)
-cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus)
-	
-If trial->exclusive_cpus is empty, neither of them can be true,
-whether or not exclusive_cpus has changed. The subset check also
-requires a non-empty sibling->cpus_allowed, and a non-empty mask
-cannot be a subset of an empty one. So !xcpus_changed is not needed.
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+Each small random read miss on a CephFS file read a whole object from
+the OSDs.  This keeps random misses at the size the VM asks for and
+leaves sequential readahead as it is.
+---
+ fs/ceph/addr.c  | 23 +++++++++++++++++++++++
+ fs/ceph/super.h |  3 +++
+ 2 files changed, 26 insertions(+)
 
-cs_is_member(cur) is not needed either. Nothing in the loop depends
-on the partition state of @cur. For a partition root, conflicts with
-siblings are handled by compute_trialcs_excpus() and
-partition_cpus_change(), which invalidate the partition instead of
-failing the write. Dropping the check would let partition roots with
-an empty cpuset.cpus.exclusive skip the walk as well.
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index de3431f28ba9..d42bf5a6c575 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -370,6 +370,14 @@ static void ceph_netfs_expand_readahead(struct netfs_io_request *rreq)
+ 		 */
+ 		if (priv->file_ra_strided)
+ 			return;
++
++		/*
++		 * A random read miss: the VM reads just the pages asked for,
++		 * and rounding that out to the stripe unit would read up to
++		 * a whole object (4 MiB by default) for each small read.
++		 */
++		if (priv->file_ra_random)
++			return;
+ 	}
+ 
+ 	/* Readahead is disabled */
+@@ -753,6 +761,21 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
+ 		priv->file_ra_disabled = file->f_mode & FMODE_RANDOM;
+ 		priv->file_ra_strided = READ_ONCE(fi->ra_strided);
+ 
++		/*
++		 * The VM sets the readahead window before it reads ahead,
++		 * after a sequential miss, at the start of a file or for a
++		 * fault, but reads a random miss without touching it.  A
++		 * readahead request outside the window is a random miss.
++		 */
++		if (rreq->origin == NETFS_READAHEAD) {
++			pgoff_t index = rreq->start >> PAGE_SHIFT;
++			pgoff_t ra_start = READ_ONCE(file->f_ra.start);
++			unsigned int ra_size = READ_ONCE(file->f_ra.size);
++
++			priv->file_ra_random = index < ra_start ||
++					       index - ra_start >= ra_size;
++		}
++
+ 		/*
+ 		 * ceph_read_iter() and ceph_filemap_fault() hold caps and
+ 		 * register an rw context before entering the page cache.
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 978dd7be1778..f0102b1cb475 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -565,6 +565,9 @@ struct ceph_netfs_request_data {
+ 
+ 	/* Set it if the file is read in records at a fixed stride */
+ 	bool file_ra_strided;
++
++	/* Set it if the request is a random read miss, not readahead */
++	bool file_ra_random;
+ };
+ 
+ static inline struct ceph_inode_info *
 
-On the memory side, mems_excl_conflict() never fires on v2: only
-top_cpuset can be CS_MEM_EXCLUSIVE there, and it has no siblings.
+---
+base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
+change-id: 20261130-b4-ceph-random-read-noexpand-bb9dc5c985db
 
-So the v1 and v2 sibling rules no longer share anything. How about
-moving the walk into one helper that hands v1 off to cpuset-v1.c and
-does the v2 checks by default, with the empty check as an early
-return? Something like:
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
 
-
-In cpuset.c:
-
-```
-static bool siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
-{
-   struct cgroup_subsys_state *css;
-   struct cpuset *c;
-   bool xcpus_changed;
-
-   if (!cpuset_v2())
-	return cpuset1_siblings_excl_conflict(cur, trial);
-		
-   /* An empty exclusive_cpus cannot conflict with any sibling */
-   if (cpumask_empty(trial->exclusive_cpus))
-		  return false;
-		
-   xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
-   cpuset_for_each_child(c, css, parent_cs(cur)) {
-	if (c == cur)
-		continue;
-	if (xcpus_changed && !cpumask_empty(c->cpus_allowed) &&
-		cpumask_subset(c->cpus_allowed, trial->exclusive_cpus))
-		return true;
-	if (cpumask_intersects(trial->exclusive_cpus, c->exclusive_cpus))
-		return true;
-   }
-   return false;
-}
-```
-
-In cpuset-v1.c:
-
-```
-bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
-{
-   struct cgroup_subsys_state *css;
-   struct cpuset *c;
-
-   cpuset_for_each_child(c, css, parent_cs(cur)) {
-	if (c == cur)
-		continue;
-	if ((is_cpu_exclusive(trial) || is_cpu_exclusive(c)) &&
-		cpumask_intersects(trial->cpus_allowed, c->cpus_allowed))
-		return true;
-	if ((is_mem_exclusive(trial) || is_mem_exclusive(c)) &&
-		nodes_intersects(trial->mems_allowed, c->mems_allowed))
-		return true;
-   }
-   return false;
-}
-```
--- 
-Best regards
-Ridong
 
