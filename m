@@ -1,114 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089966;
-	b=hDp0KLy2FlAj8ALa6a/K3Q1QQWUMOuoZuGNKTHNQUfDQujvDI4G7O89QJbwhEVdvJAMU
-	 nm8A0AocHf+QYuveQqtHYofC+DXnronrmJBfLfcvrX8EEUtz3nML7C6P4q+MuNtjA4pqp
-	 a3t+t6EDljClh+Z4w2OL7bCqXZtChtmVj6K7PjeW4G6AnfsmSg0Me8zN0ZDr17OZqxCjU
-	 UGwS0gtfldWmaBfALwTDRpu8Ipkyy0EX+nOaDcKNdtO5s9w8YDZnSWy/ajlg7dXdToy6L
-	 lzhjwt1rZSk7i8GVBVsxFPViWnWsLcSFJBGIDCkT03bGuxxHMZX3TUXdABnOZgExepw==
+	t=1796089969;
+	b=QJ0AZOKNGMWhZyWpOXqGwaK+cRUu4GAdYr8VYGAceWUZeJRYbWODstFMhonRXEdVHmG9
+	 /ZY2JOsNipyAuoa82q1O7O0ms3/q4SmJusb6baGE3QT7Z7LyWbs/h68AOaBZyK15dolkb
+	 Fk97GSrYt47hPt7C2vvW/xN834Yo4PFQJc+M/mH7lNe8Mp8SEP2EunmE5oJfNrF/IIJhZ
+	 4kJZWChPgtg/Wj4IKgtSwxMTf1OEGIeUPk/pqG66hXvVSGfYKNdpVlOLeifpnVHR4qnQ+
+	 vidr3pBD6fii3aK9VCexO8ULRKJP9uX+TwMw7+HQPt9vI1IU73Vt+ZHBDcNpzWEZFNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iC1RNAsTi86xRlCA/iV6XGBcki5hyqoMB82WvI4AHpo=;
-	b=OzWhJl8I439FtEZbOG6Y4s6GobabmKlMd9D5xIDpR6W+bPm8WC9kveRbUfTVSuD3l3EH
-	 IsacZqJITqlBR/nv4wlZ4RNe/t7MFAs8lGv0E2sLsmfy/PsyuXeOQCY4yogLC+cpN9gLk
-	 S5fq0dxu0k8P+LZt5j+qujGvXZXsFxydA3exOFayzfW29YcZGRyH2Rvv/YdamLQvewQfy
-	 OB/UNufZJRG0TBhjMgEHkIyK8gfKtcPWu/4W6YQo3yD/9Edfga4cRCe5n9Pms7ZxqQYri
-	 GieplM5Sry6MnIheIQxyT4Ein7uo6UBnZS6i3UTXHSXUmOKrAjJ0XG299rsNHN45Pxw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=efIrByk7hVkQpPW21t2WgZXcVBMWY+aGTb/Tz+E4oMM=;
+	b=Vmpncuvh+UozvCWpKe12cIy7jpt5N+OEQY1T1yQASane3bU2nGXyf1U1IF2Xvg24ZWeS
+	 OEE2U/G/fDSZbsglNis3ln6r/7D9youNUJPP8OUsBof29N5DoVQ64nb2FiHb33j8Jq5yb
+	 TBY90rsY3/MlKu3bEQ6LX1NqUAeB4H0joRe6KKFSaiJGh6u7SSwAGGzX6ibT6z8vGyQRd
+	 UynU0sGWubxb+fsEievDLOBUA6jHLAanGJrifT1qpSAY914xMkq0f3saYVpNfPD2h8Fh2
+	 +gs1nhX5DCx3aBKMgJgMW06C6y+7sfSh+5dwPKX1iD0H2U1DVW+YrfbhfvU8UYkQNAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5VJUags;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Er2QWy15;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A84606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A84606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641CE606A32A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:52:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 641CE606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5VJUags
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb61185057so70917995e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:52:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Er2QWy15
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so115010785e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:52:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796089963; x=1796694763; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iC1RNAsTi86xRlCA/iV6XGBcki5hyqoMB82WvI4AHpo=;
-        b=v5VJUagsZZc2quy0/BHfCTzPJ1wgY3vYzQwGPDYx2AowszgTxt4wRhrxocEAOzKpMZ
-         O6hYk3sb+USNSPp1Z6Yw6AUprBNxOrkoiClDobC8aVeYVX7WR2UwhFbJg17knJAI3Sn5
-         T4heuwlwmIKEa+HjWbagheGHe3CbuEYr4QeWtu6FRsOE24BJQG3Sq05vngtfwKH+Q+Tq
-         F/KmPYZRYzeweEJ9ORO6UG5xCpM9MbhfKVtm1rHBtLT882mnmk1zzZlo48XKcNEecyCJ
-         l8WrvhnIyZ92yMsczKjZF5oHUW8+KylwTPwzJTrDbgywDV2vwYXrwAaHJIlXpKf/jiSy
-         qHnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796089963; x=1796694763;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796089967; x=1796694767; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iC1RNAsTi86xRlCA/iV6XGBcki5hyqoMB82WvI4AHpo=;
-        b=Jl+aVECsCSOWMNmxQcVbq2XzBR9YFY1tb+wJ/W3nb+hQzTac36j59rbQZ8+14Q934F
-         ExCt7wpZ8XmVJs7uXw1sgIRAWJNMx7gPfsvSYJUDxqBBJu4QZ8tRG6/Gbb9jwJH2zj74
-         TjocXLZqYUj7s7T0qyzgp/9rH3o1NquDcUhj/zOXwHOn7D3Xm2sDyg4bpycEdesdwAp5
-         B+GEAhLdZEcByTvM1AF8qVcRbjSi37JL0Xepzgs1/YgCykmyIPRS1BrP5ckzZCKUPYkC
-         4xuaIQrPU3XlU6cswAmUQYFC/PrcNg7o50vplDHLB7tyxxF1BXfUs/DIlak8lO8rxM4g
-         Dx2w==
-X-Forwarded-Encrypted: i=1; AL+hErFADvXwacTneBUx6hsfU8McNExFToPXuHOnJhtiwbsEPhejYahLASe79GuspsNiG3a6BlNqhfPS1SRzzAo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DYpkb0Q7SsdPhh5qA1qoN8krQu+adLD2DtcAQpd/ZzTOZAeKj
-	NaRbYQh/CgAfBhu+8SBiYkaUWl3HYO5ncgxBOyzxlPbM5ujvoayre8Ba
-X-Gm-Gg: AZFdTZf+pV0rEolqtsTgMU/In50rMWk1+x4c2TkvlueGLf8PcPQoTof6nchk139gCom
-	Q9ycAPbmDDpYfyojsITndwo8PkaoDN9zhvdZxkS57pfA0lUT68T6zsPE6d4wKF3+k70D0kvvuOh
-	JIswRY3zIWF8vHL1sks8Sb1l3P8cDi3t2JVWR5aokBBJMya4zdVFIVDuC/mgKSZJU+qCTwUQ50K
-	QomnbB1+RNzUOJkiRskwLAXWgGPC68NwQa6MyMpzBILkpW2RGnjkBR7ZqCl4CrKyhQv2Mw5cy8j
-	T1FX1Yg4//WeD5J212v2zWQOyrX3oiLO6CVvGO4cqJGrEdc97ChDiV7P+VfjS5p4MqaZ3EYbWuQ
-	VhDsr74EY/n6l2nhON2JISshauWk/pTyX8iWV8B3e2+Yi1VTTWTdF7UPQZaw3qNCZkAu/XF0LbN
-	h2wXEHUnHbDo6T2/78hLoX1w5eNCAlx+MZdAqEhx7rOoNN7byXn/jRyyoJ67dxbqD7CakaIse+l
-	JpuEooVBfq6hUqNISjIn0rLmJqcBFJwaG8ih3j040VWqYTeeJT50zgq79MVFJI4LmJcmc1VAuIm
-	ud5vge2ULzhB5VufWUCiog1pSWo3OP/WKqMaOA==
-X-Received: by 2002:a05:600c:a087:b0:4a2:5267:3cd4 with SMTP id 5b1f17b1804b1-4bb887c9fbamr742460255e9.3.1796089963155;
-        Mon, 30 Nov 2026 17:52:43 -0800 (PST)
+        bh=efIrByk7hVkQpPW21t2WgZXcVBMWY+aGTb/Tz+E4oMM=;
+        b=Er2QWy15EiuA9CBaRzEgb4z2e4vLApH8BJgOJi7R+ZmaYYn2UGn1eJSrP7tJvhtfhd
+         Pk4irf5xhBVVqqGudmnQJKyhvFUAVLIlKk1GM6YCgahuoQxH+UyLnqjfnr61uu5T77iU
+         8GMiiGQZn7Lsd21LpXGLkq1BWetzAVMUAgsBE7h/xchggaaIGmj2YPZyQZ4KCwStuzg0
+         WdabL3roZ5VR8UjJpdUSD47Ih1HuzL/Ybk+l6h5/DAyfkBAa9vrzxGnCeI0eeH+bOqvr
+         +iDR5e6LsmWFKEthA4MtBsKubx/+FJuWQqi6EN/pPIqE3x2e8F1Od5TCVtcFk3ylCzzL
+         GDWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796089967; x=1796694767;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=efIrByk7hVkQpPW21t2WgZXcVBMWY+aGTb/Tz+E4oMM=;
+        b=VbCqkc8ut/t5Kzzjn8uTUIYikMeaYP8K0NAIovsWzPduHvjd9cMDE2Qbv1YZarvP+m
+         bdWhsUnVLi1XNxzfsF6nqPZGKCtCLdF8SpKzLYy/hse+yIwXN6RF1Wpg1zgJEvjQ1DRM
+         2Y4d3rh8Hav1p+BOVZMEE+o/i+EW4bgJO76d2uVuaHLKYSntt/w1SExUInV/TCxT7RE1
+         pf4v35RqNIx/goeszZ4bSPVLuTHgiqrVEk71FEdIcO7dQqpIxyLUjz3Em03BQn6nPrSp
+         w+3kCqxYPXMeJLwrHFs0BouFSHPtvLW4gac2oaxOSfvjD/co/OwQrKdBgAPoC6cNY0OK
+         tZ0w==
+X-Forwarded-Encrypted: i=1; AL+hErHZyRZuJfEKaUsdzeyRWqeFAz9MU1ffmy6QgmVM3pkx4a2MqCXl0EFv4IIVsfmdbg6NLQC+UnMcQBFdJ+8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2gPsGHlzyUzsd+i8NCNeRU+AhoR6He3Y7H1w4aDlE2PDCZ0MM
+	QTP3BbX7SRnXrXl0kZZTCRu49k0ubUQCj9w1uXRUKjNr3H+TXjxMlYxb
+X-Gm-Gg: AZFdTZdrS8XkBcTsyvULAE16us4kkUuOq0sn6j6vMm8liEE4w6ocVoVPTTAHKHFASG4
+	2XmdWjuUoUq/ZErwxLQLTW0Nr2yO2VvAhQIuBmDitrY6l6EFEQ/9A8ZX2dtbov8Xy3vYMpi4/Y2
+	0kD8eBYPXqI3AHRV3uxALIK5LtVVpk9qXnfCaPLNC3OetJ2gJPZzoLbpZKw1TQ+7pWeHSjsuv4J
+	qT3BcoLSuPglFOe8jYnwk3XcqOJePD2X+u/xAwYJfoPR3vKHa4tv7yaTa8IjkrGgRTSYKwv1JhF
+	RPJF/wCfq9anz3d+qVhk48NXH3ALB/+EW5OIC8nw99csQiYyKjnVDpAMAyiRtc5yAgA8wwPHotH
+	iNIjqOe5p85uHzHQBKO3jcuaHR6NUOyOsNjNPD+cWg9+Zi01pDhNcLHOBuVa/EUQa+El6sekLBN
+	3aJfzAZ8ItjDkqxB8NavutROWmfAyEu44z+5XvnUjJEMd1Jm50K9UIVfllD0RTtIfqkDGEXk+9T
+	jJey9438KjaQ7ECrAm2UfTlqwQ7h3ENVIijEczktn0F+Jntwk0MKOzMeNcfB23b4pvvMNYkBEaq
+	JBq7XErBOM8483ilcIqTu9qPeAw0ZVOW56g/Pg==
+X-Received: by 2002:a05:600d:1c:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bb9de0d5ffmr429905535e9.25.1796089966590;
+        Mon, 30 Nov 2026 17:52:46 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.52.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.52.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:52:42 -0800 (PST)
+        Mon, 30 Nov 2026 17:52:45 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
+Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	David Hildenbrand <david@redhat.com>,
-	Greg Marsden <greg.marsden@oracle.com>,
-	Ivan Ivanov <ivan.ivanov@suse.com>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Matthias Brugger <mbrugger@suse.com>,
-	Miroslav Benes <mbenes@suse.cz>,
 	Will Deacon <will@kernel.org>,
-	Vlastimil Babka <vbabka@suse.cz>,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Guo Ren <guoren@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org,
-	linux-csky@vger.kernel.org
-Subject: [RFC PATCH v2 00/43] Boot-time page size selection for arm64 (core)
-Date: Tue,  1 Dec 2026 01:51:32 +0000
-Message-ID: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+	linux-arch@vger.kernel.org
+Subject: [RFC PATCH v2 01/43] mm: Add macros ahead of supporting boot-time page size selection
+Date: Tue,  1 Dec 2026 01:51:33 +0000
+Message-ID: <20261201015240.1017259-2-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,264 +102,444 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Eric Curtin <eric.curtin@docker.com>
+From: Ryan Roberts <ryan.roberts@arm.com>
 
-This is a continuation of Ryan Roberts's boot-time page size selection
-series [1]. I have rebased it onto v7.4-rc5, folded in the feedback from
-the v1 thread and Ryan's v2 work-in-progress branches [2], and split it
-up as Ryan proposed. This posting is the core: the PAGE_SIZE_MIN/MAX
-infrastructure, the mm and kernel changes it needs and the arm64
-implementation. The conversions of individual subsystems and drivers
-(fs, net, sound, drm, block, ...) follow as separate series to the
-relevant maintainers; they only depend on patch 1. Ryan, I hope you are
-happy for me to carry this forward; shout if you would rather post it
-yourself.
+arm64 can support several base page sizes. To let the page size be
+chosen on the kernel command line instead of at build time, PAGE_SHIFT,
+PAGE_SIZE and PAGE_MASK can no longer be compile-time constants, and
+code that needs a constant has to be converted.
 
-arm64 supports 4K, 16K and 64K base pages, but the size is fixed at
-compile time, so distributions that want several sizes ship several
-kernels. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y the size is chosen at
-boot with arm64.pagesize=4k|16k|64k (default set by
-ARM64_BOOT_TIME_PAGE_SIZE_DEFAULT), and PAGE_SIZE, PAGE_SHIFT, PAGE_MASK
-and the pgtable geometry macros become __ro_after_init variables. Where
-a constant is unavoidable (static arrays, struct layouts, BUILD_BUG_ON(),
-case labels) code uses PAGE_SIZE_MIN/PAGE_SIZE_MAX. For fixed page size
-configurations these collapse to the old constants and the generated
-code is meant to be unchanged.
+Introduce PAGE_{SHIFT,SIZE,MASK}_{MIN,MAX}, which bound the range of
+possible page sizes and are always compile-time constants. An arch must
+define all of them or none. When it defines none, they are set equal to
+PAGE_SHIFT, PAGE_SIZE and PAGE_MASK, so existing behaviour is unchanged.
 
-Patches 1-13 are generic: the macros (patch 1), section alignment,
-page_frag, the split pmd lock, THREAD_SIZE and a few core users. Patches
-14-33 and 40 are the arm64 plumbing, 34-39, 41 and 42 are further core
-conversions found while building, and patch 43 adds the Kconfig option
-and documentation last, so every patch builds with fixed page sizes.
+Introduce DEFINE_GLOBAL_PAGE_SIZE_VAR(), _CONST() and _ATTR() to wrap
+definitions of globals whose initialiser depends on PAGE_SIZE. With a
+fixed page size they expand to a plain definition. With a boot-time page
+size the variable is assigned by a function marked with the constructor
+attribute. Constructors are used rather than initcalls because a module
+is limited to one initcall but may have any number of constructors.
 
-Changes since v1:
- - Rebased onto v7.4-rc5; picked up Ryan's v2-1-wip fixes and the review
-   comments from the v1 thread.
- - Split into this core series plus per-subsystem series.
- - Fixed bugs found in an independent review of the whole series (KVM
-   stage-2 mapping size on demotion, map_fdt() state, hibernate image
-   buffers, module constructor ordering vs module_param, others).
- - Added -Werror=undef when the option is enabled. #if PAGE_SIZE ...
-   otherwise silently evaluates the runtime variable as 0.
- - Added arm64.pagesize= documentation and a Kconfig default size.
- - Dropped patches that are already upstream.
+To make this work, call do_ctors() early in start_kernel() instead of
+from do_basic_setup(), and run module constructors before module
+parameters are parsed so that the parameters can override the defaults.
+An arch enabling boot-time page size must select CONFIG_CONSTRUCTORS.
 
-Testing:
- - arm64 defconfig with the option enabled builds and boots to userspace
-   with 4K, 16K and 64K, under QEMU/KVM on an NVIDIA GB10 (DGX Spark),
-   and with 4K and 16K under QEMU/HVF on an Apple M1. A small userspace
-   test (fork/COW, mremap, mincore, memfd, THP, tmpfs and ext4-on-loop
-   I/O) passes at each size; the kernel log is checked for warnings.
- - allmodconfig with the option enabled (KASAN off) builds cleanly with
-   all the per-subsystem conversions applied.
- - defconfig builds with fixed 4K, 16K and 64K pages are unchanged, and
-   this series alone builds at all three.
- - Not done: mm selftests, LTP, KASAN or LPA2 runs, and no new
-   performance numbers; Ryan's v1 numbers [1] still stand as a guide. Most
-   driver conversions are compile-tested only.
+Also add BUILD_BUG_ON_FIXED_PAGE_SIZE(), which is BUILD_BUG_ON() when
+PAGE_SIZE_MIN equals PAGE_SIZE_MAX and VM_BUG_ON() otherwise.
 
-Known limitations: 48-bit VA only, MMAP_RND_BITS, SECTION_SIZE_BITS and
-ARCH_FORCE_MAX_ORDER are sized for the worst case (64K) and the image
-carries the static buffers for the largest page size.
+The macros live in a new asm-generic/pgtable-geometry.h, included from
+each arch's page header next to PAGE_SHIFT, as there is no common header
+to hook into.
 
-The full tree, including the subsystem conversions, is at:
-  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
-
-Tool use: the rebase conflict resolution, most of the build-fix
-conversions in the subsystem series, the review pass and the commit
-message drafting were done with an LLM coding assistant (opencode with
-Claude Sonnet), driven and tested as described above. Ryan's original
-patches keep his authorship and sign-off; I have not hand-reviewed every
-driver change, so please read them with that in mind.
-
-[1] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
-[2] https://gitlab.arm.com/linux-arm/linux-rr, features/boot-time-page-size-v2-1-wip
-
-Eric Curtin (9):
-  mm: page_frag: Add _MIN/_MAX variants of PAGE_FRAG_CACHE_MAX_SIZE
-  arm64: pi: Clear the FDT ptes on every remap in map_fdt()
-  arm64: Convert remaining page-size switches to if/else
-  vdso: Lay out the data pages in VDSO_PAGE_SIZE units
-  mm: Use fixed sizes for shmem str_dup and swap cache PFN bits
-  crash: Size the vmcoreinfo page array for the smallest page size
-  arm64: Size kasan and pKVM stacktrace arrays for PAGE_SIZE_MAX
-  exit: Use THREAD_SIZE_MAX for lowest_to_date
-  tracing: Use PAGE_SIZE_MIN/MAX in the uprobe check and undefsyms page
-
-Ryan Roberts (34):
-  mm: Add macros ahead of supporting boot-time page size selection
-  vmlinux.lds: Align page-aligned sections to PAGE_SIZE_MAX
-  mm: page_frag: Use PAGE_SIZE_MIN/MAX limits in page_frag_cache
-  mm: Avoid split pmd ptl if pmd level is run-time folded
-  mm/vmstat: Use THREAD_SIZE_MAX for the KSTACK_* counters
-  fork: Permit boot-time THREAD_SIZE determination
-  cgroup: Use DEFINE_GLOBAL_PAGE_SIZE_VAR for the kernfs_ops tables
-  bpf: Do not embed page-aligned members in struct bpf_ringbuf
-  PM: hibernate: Do not size swap structures to exactly PAGE_SIZE
-  perf/core: Handle a boot-time PAGE_SIZE in format attrs and mlock
-  KVM: Check struct kvm_run against PAGE_SIZE_MIN
-  crash: Check crash_notes size against PAGE_SIZE_MIN
-  arm64: Make INIT_DIR_SIZE and INIT_IDMAP_DIR_SIZE usable from C
-  arm64: pi: Pass the early pgtable allocation limit to map_range()
-  arm64: Introduce macros required for boot-time page size selection
-  arm64: Parameterise early pgtable size macros by page shift
-  arm64: Add arm64.pagesize= command line override
-  arm64: pi: Select the page size at runtime during early boot
-  arm64: Test PAGE_SIZE instead of CONFIG_ARM64_*K_PAGES
-  arm64: Align image sections to PAGE_SIZE_MAX
-  arm64: Map the trampoline rodata at its aligned offset
-  arm64: fixmap: Size slots and page tables for PAGE_SIZE_MIN
-  arm64: Size and align the zero page and FDT ptes for PAGE_SIZE_MAX
-  arm64: Convert KVM and hugetlb size switches to if/else
-  arm64: mm: Make page size dependent BUILD_BUG_ON() checks runtime
-  arm64: cpufeature: Add capabilities for the page size in use
-  arm64: Look up the page size at runtime in assembly code
-  arm64: Support runtime folding of the pmd level
-  arm64: Support runtime folding in idmap_kpti_install_ng_mappings
-  arm64: Patch TRAMP_VALIAS into instructions at boot
-  arm64: Determine THREAD_SIZE at boot time
-  mm/damon/lru_sort: Initialise the stub access pattern at boot
-  mm/zsmalloc: Size static limits for the worst-case page size
-  arm64: Enable boot-time page size selection
-
- .../admin-guide/kernel-parameters.txt         |  11 +
- Documentation/arch/arm64/booting.rst          |   4 +-
- Documentation/arch/arm64/memory.rst           |  21 ++
- arch/alpha/include/asm/page.h                 |   1 +
- arch/arc/include/asm/page.h                   |   1 +
- arch/arm/include/asm/page.h                   |   1 +
- arch/arm64/Kconfig                            |  54 ++++-
- arch/arm64/Makefile                           |   5 +
- arch/arm64/include/asm/assembler.h            |  78 ++++++-
- arch/arm64/include/asm/cpufeature.h           |  44 +++-
- arch/arm64/include/asm/efi.h                  |   2 +-
- arch/arm64/include/asm/fixmap.h               |  28 ++-
- arch/arm64/include/asm/hugetlb.h              |  15 +-
- arch/arm64/include/asm/kernel-pgtable.h       | 153 +++++++++----
- arch/arm64/include/asm/kvm_arm.h              |  23 +-
- arch/arm64/include/asm/kvm_hyp.h              |  11 +
- arch/arm64/include/asm/kvm_pgtable.h          |   6 +-
- arch/arm64/include/asm/linkage.h              |   2 +-
- arch/arm64/include/asm/memory.h               |  55 +++--
- arch/arm64/include/asm/page-def.h             |   9 +
- arch/arm64/include/asm/pgalloc.h              |  15 +-
- arch/arm64/include/asm/pgtable-geometry.h     |  46 ++++
- arch/arm64/include/asm/pgtable-hwdef.h        |  34 ++-
- arch/arm64/include/asm/pgtable-prot.h         |   2 +-
- arch/arm64/include/asm/pgtable.h              | 147 ++++++++----
- arch/arm64/include/asm/processor.h            |  10 +-
- arch/arm64/include/asm/sections.h             |   1 +
- arch/arm64/include/asm/smp.h                  |   1 +
- arch/arm64/include/asm/sparsemem.h            |  15 +-
- arch/arm64/include/asm/stacktrace/nvhe.h      |   2 +-
- arch/arm64/include/asm/sysreg.h               |  54 +++--
- arch/arm64/include/asm/tlb.h                  |   3 +
- arch/arm64/kernel/asm-offsets.c               |   2 +-
- arch/arm64/kernel/cpu_errata.c                |  53 +++++
- arch/arm64/kernel/cpufeature.c                |  68 ++++--
- arch/arm64/kernel/efi.c                       |   2 +-
- arch/arm64/kernel/entry.S                     |  48 +++-
- arch/arm64/kernel/head.S                      |  46 +++-
- arch/arm64/kernel/hibernate-asm.S             |   6 +-
- arch/arm64/kernel/image-vars.h                |  14 ++
- arch/arm64/kernel/image.h                     |   4 +
- arch/arm64/kernel/pi/idreg-override.c         |  50 +++-
- arch/arm64/kernel/pi/map_kernel.c             | 186 +++++++++++----
- arch/arm64/kernel/pi/map_range.c              | 214 ++++++++++++++++--
- arch/arm64/kernel/pi/pi.h                     |  68 +++++-
- arch/arm64/kernel/relocate_kernel.S           |  10 +-
- arch/arm64/kernel/vdso-wrap.S                 |   4 +-
- arch/arm64/kernel/vdso.c                      |   4 +-
- arch/arm64/kernel/vdso32-wrap.S               |   4 +-
- arch/arm64/kernel/vmlinux.lds.S               |  56 ++---
- arch/arm64/kvm/arm.c                          |  10 +
- arch/arm64/kvm/hyp/nvhe/Makefile              |   1 +
- arch/arm64/kvm/hyp/nvhe/host.S                |  12 +
- arch/arm64/kvm/hyp/nvhe/hyp.lds.S             |   4 +-
- arch/arm64/kvm/hyp/nvhe/mm.c                  |  30 ++-
- arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c    |  16 ++
- arch/arm64/kvm/hyp/nvhe/stacktrace.c          |   3 +-
- arch/arm64/kvm/mmu.c                          |  31 +--
- arch/arm64/lib/copy_page.S                    |  59 +++--
- arch/arm64/lib/mte.S                          |  27 ++-
- arch/arm64/mm/Makefile                        |   1 +
- arch/arm64/mm/fault.c                         |  12 +-
- arch/arm64/mm/fixmap.c                        |  38 ++--
- arch/arm64/mm/hugetlbpage.c                   |  55 ++---
- arch/arm64/mm/init.c                          |  27 +--
- arch/arm64/mm/kasan_init.c                    |  25 +-
- arch/arm64/mm/mmu.c                           | 126 +++++++++--
- arch/arm64/mm/pgd.c                           |  12 +-
- arch/arm64/mm/pgtable-geometry.c              |  32 +++
- arch/arm64/mm/proc.S                          | 131 +++++++----
- arch/arm64/mm/ptdump.c                        |   6 +-
- arch/arm64/tools/cpucaps                      |   3 +
- arch/csky/include/asm/page.h                  |   3 +
- arch/hexagon/include/asm/page.h               |   2 +
- arch/loongarch/include/asm/page.h             |   2 +
- arch/m68k/include/asm/page.h                  |   1 +
- arch/microblaze/include/asm/page.h            |   1 +
- arch/mips/include/asm/page.h                  |   1 +
- arch/nios2/include/asm/page.h                 |   2 +
- arch/openrisc/include/asm/page.h              |   1 +
- arch/parisc/include/asm/page.h                |   1 +
- arch/powerpc/include/asm/page.h               |   2 +
- arch/riscv/include/asm/page.h                 |   1 +
- arch/s390/include/asm/page.h                  |   1 +
- arch/sh/include/asm/page.h                    |   1 +
- arch/sparc/include/asm/page.h                 |   3 +
- arch/um/include/asm/page.h                    |   2 +
- arch/x86/include/asm/page_types.h             |   2 +
- arch/xtensa/include/asm/page.h                |   1 +
- drivers/firmware/efi/libstub/arm64.c          |   3 +-
- drivers/irqchip/irq-gic-v3-its.c              |   2 +-
- include/asm-generic/pgtable-geometry.h        |  86 +++++++
- include/asm-generic/vmlinux.lds.h             |  44 ++--
- include/linux/linkage.h                       |   4 +-
- include/linux/mm.h                            |  17 +-
- include/linux/mm_types.h                      |   2 +-
- include/linux/mm_types_task.h                 |   4 +-
- include/linux/page_frag_cache.h               |   2 +-
- include/linux/percpu-defs.h                   |   4 +-
- include/linux/perf_event.h                    |   2 +-
- include/linux/pgtable.h                       |   2 +-
- include/linux/sched.h                         |   4 +-
- include/linux/thread_info.h                   |  10 +-
- include/linux/vm_event_item.h                 |  14 +-
- include/linux/vmcore_info.h                   |   1 +
- include/vdso/datapage.h                       |  10 +-
- include/vdso/page.h                           |   4 +
- init/main.c                                   |   7 +-
- kernel/bpf/core.c                             |  11 +-
- kernel/bpf/ringbuf.c                          |  67 +++---
- kernel/cgroup/cgroup.c                        |   8 +-
- kernel/crash_core.c                           |   4 +-
- kernel/events/core.c                          |   3 +-
- kernel/exit.c                                 |  16 +-
- kernel/fork.c                                 |  57 ++---
- kernel/module/main.c                          |   4 +-
- kernel/power/power.h                          |   3 +-
- kernel/power/snapshot.c                       |  10 +-
- kernel/power/swap.c                           | 129 +++++++++--
- kernel/trace/trace_uprobe.c                   |   2 +-
- kernel/trace/undefsyms_base.c                 |   3 +-
- lib/vdso/datastore.c                          |  34 +--
- lib/vdso/gettimeofday.c                       |   4 +-
- mm/Kconfig                                    |   8 +
- mm/damon/lru_sort.c                           |   4 +-
- mm/kasan/report.c                             |   3 +-
- mm/mm_init.c                                  |   2 +-
- mm/page_frag_cache.c                          |  17 +-
- mm/shmem.c                                    |   4 +-
- mm/swap.h                                     |   7 +-
- mm/vmstat.c                                   |  14 +-
- mm/zsmalloc.c                                 |  18 +-
- virt/kvm/kvm_main.c                           |   2 +-
- 133 files changed, 2244 insertions(+), 793 deletions(-)
- create mode 100644 arch/arm64/include/asm/pgtable-geometry.h
- create mode 100644 arch/arm64/kvm/hyp/nvhe/pgtable-geometry.c
- create mode 100644 arch/arm64/mm/pgtable-geometry.c
+Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+(cherry picked from commit 2e4f93099407da931c07e4bd7aec9ff5696207fa)
+---
+ arch/alpha/include/asm/page.h          |  1 +
+ arch/arc/include/asm/page.h            |  1 +
+ arch/arm/include/asm/page.h            |  1 +
+ arch/arm64/include/asm/page-def.h      |  2 +
+ arch/csky/include/asm/page.h           |  3 +
+ arch/hexagon/include/asm/page.h        |  2 +
+ arch/loongarch/include/asm/page.h      |  2 +
+ arch/m68k/include/asm/page.h           |  1 +
+ arch/microblaze/include/asm/page.h     |  1 +
+ arch/mips/include/asm/page.h           |  1 +
+ arch/nios2/include/asm/page.h          |  2 +
+ arch/openrisc/include/asm/page.h       |  1 +
+ arch/parisc/include/asm/page.h         |  1 +
+ arch/powerpc/include/asm/page.h        |  2 +
+ arch/riscv/include/asm/page.h          |  1 +
+ arch/s390/include/asm/page.h           |  1 +
+ arch/sh/include/asm/page.h             |  1 +
+ arch/sparc/include/asm/page.h          |  3 +
+ arch/um/include/asm/page.h             |  2 +
+ arch/x86/include/asm/page_types.h      |  2 +
+ arch/xtensa/include/asm/page.h         |  1 +
+ include/asm-generic/pgtable-geometry.h | 86 ++++++++++++++++++++++++++
+ init/main.c                            |  5 +-
+ kernel/module/main.c                   |  4 +-
+ 24 files changed, 125 insertions(+), 2 deletions(-)
  create mode 100644 include/asm-generic/pgtable-geometry.h
 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/arch/alpha/include/asm/page.h b/arch/alpha/include/asm/page.h
+index 67053c52953f..f5468f52b281 100644
+--- a/arch/alpha/include/asm/page.h
++++ b/arch/alpha/include/asm/page.h
+@@ -96,5 +96,6 @@ typedef struct page *pgtable_t;
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif /* _ALPHA_PAGE_H */
+diff --git a/arch/arc/include/asm/page.h b/arch/arc/include/asm/page.h
+index facc7a03b250..844ade515d4d 100644
+--- a/arch/arc/include/asm/page.h
++++ b/arch/arc/include/asm/page.h
+@@ -6,6 +6,7 @@
+ #define __ASM_ARC_PAGE_H
+ 
+ #include <uapi/asm/page.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #ifdef CONFIG_ARC_HAS_PAE40
+ 
+diff --git a/arch/arm/include/asm/page.h b/arch/arm/include/asm/page.h
+index fa4c1225dde5..fab78b35823f 100644
+--- a/arch/arm/include/asm/page.h
++++ b/arch/arm/include/asm/page.h
+@@ -188,5 +188,6 @@ extern int pfn_valid(unsigned long);
+ 
+ #include <asm-generic/getorder.h>
+ #include <asm-generic/memory_model.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif
+diff --git a/arch/arm64/include/asm/page-def.h b/arch/arm64/include/asm/page-def.h
+index d402e08442ee..e0ef167519e6 100644
+--- a/arch/arm64/include/asm/page-def.h
++++ b/arch/arm64/include/asm/page-def.h
+@@ -12,4 +12,6 @@
+ 
+ #include <vdso/page.h>
+ 
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif /* __ASM_PAGE_DEF_H */
+diff --git a/arch/csky/include/asm/page.h b/arch/csky/include/asm/page.h
+index 76774dbce869..cc223a7c25b2 100644
+--- a/arch/csky/include/asm/page.h
++++ b/arch/csky/include/asm/page.h
+@@ -85,4 +85,7 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
+ #include <asm-generic/getorder.h>
+ 
+ #endif /* !__ASSEMBLER__ */
++
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif /* __ASM_CSKY_PAGE_H */
+diff --git a/arch/hexagon/include/asm/page.h b/arch/hexagon/include/asm/page.h
+index 6d82572a7f21..b2e38f1132b9 100644
+--- a/arch/hexagon/include/asm/page.h
++++ b/arch/hexagon/include/asm/page.h
+@@ -130,4 +130,6 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
+ #endif /* ifdef __ASSEMBLY__ */
+ #endif /* ifdef __KERNEL__ */
+ 
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif
+diff --git a/arch/loongarch/include/asm/page.h b/arch/loongarch/include/asm/page.h
+index b9d61f7c032c..c446799933a0 100644
+--- a/arch/loongarch/include/asm/page.h
++++ b/arch/loongarch/include/asm/page.h
+@@ -107,4 +107,6 @@ extern int __virt_addr_valid(volatile void *kaddr);
+ 
+ #endif /* !__ASSEMBLER__ */
+ 
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif /* _ASM_PAGE_H */
+diff --git a/arch/m68k/include/asm/page.h b/arch/m68k/include/asm/page.h
+index d30f8b2f1592..d4dc0147e47c 100644
+--- a/arch/m68k/include/asm/page.h
++++ b/arch/m68k/include/asm/page.h
+@@ -58,5 +58,6 @@ extern unsigned long _ramend;
+ 
+ #include <asm-generic/getorder.h>
+ #include <asm-generic/memory_model.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif /* _M68K_PAGE_H */
+diff --git a/arch/microblaze/include/asm/page.h b/arch/microblaze/include/asm/page.h
+index e1e396367ba7..4d3c1cc0073c 100644
+--- a/arch/microblaze/include/asm/page.h
++++ b/arch/microblaze/include/asm/page.h
+@@ -137,5 +137,6 @@ static inline const void *pfn_to_virt(unsigned long pfn)
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif /* _ASM_MICROBLAZE_PAGE_H */
+diff --git a/arch/mips/include/asm/page.h b/arch/mips/include/asm/page.h
+index 50a382a0d8f6..9cdc0b8cb966 100644
+--- a/arch/mips/include/asm/page.h
++++ b/arch/mips/include/asm/page.h
+@@ -223,5 +223,6 @@ static inline unsigned long kaslr_offset(void)
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif /* _ASM_PAGE_H */
+diff --git a/arch/nios2/include/asm/page.h b/arch/nios2/include/asm/page.h
+index 71eb7c1b67d4..27c4c68e8aea 100644
+--- a/arch/nios2/include/asm/page.h
++++ b/arch/nios2/include/asm/page.h
+@@ -93,4 +93,6 @@ extern struct page *mem_map;
+ 
+ #endif /* !__ASSEMBLER__ */
+ 
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif /* _ASM_NIOS2_PAGE_H */
+diff --git a/arch/openrisc/include/asm/page.h b/arch/openrisc/include/asm/page.h
+index d2cdbf3579bb..ce3a6d921d8d 100644
+--- a/arch/openrisc/include/asm/page.h
++++ b/arch/openrisc/include/asm/page.h
+@@ -76,5 +76,6 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif /* __ASM_OPENRISC_PAGE_H */
+diff --git a/arch/parisc/include/asm/page.h b/arch/parisc/include/asm/page.h
+index 3630b36d07da..4dffa850d30a 100644
+--- a/arch/parisc/include/asm/page.h
++++ b/arch/parisc/include/asm/page.h
+@@ -169,6 +169,7 @@ extern int npmem_ranges;
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ #include <asm/pdc.h>
+ 
+ #define PAGE0   ((struct zeropage *)absolute_pointer(__PAGE_OFFSET))
+diff --git a/arch/powerpc/include/asm/page.h b/arch/powerpc/include/asm/page.h
+index 281f25e071a3..e5c01c11f26b 100644
+--- a/arch/powerpc/include/asm/page.h
++++ b/arch/powerpc/include/asm/page.h
+@@ -293,4 +293,6 @@ static inline unsigned long kaslr_offset(void)
+ #include <asm-generic/memory_model.h>
+ #endif /* __ASSEMBLER__ */
+ 
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif /* _ASM_POWERPC_PAGE_H */
+diff --git a/arch/riscv/include/asm/page.h b/arch/riscv/include/asm/page.h
+index b4bbae55e931..2e68929ac15c 100644
+--- a/arch/riscv/include/asm/page.h
++++ b/arch/riscv/include/asm/page.h
+@@ -176,5 +176,6 @@ static __always_inline void *pfn_to_kaddr(unsigned long pfn)
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif /* _ASM_RISCV_PAGE_H */
+diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
+index 56da819a79e6..46f340d25b74 100644
+--- a/arch/s390/include/asm/page.h
++++ b/arch/s390/include/asm/page.h
+@@ -283,6 +283,7 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #define AMODE31_SIZE		(3 * PAGE_SIZE)
+ 
+diff --git a/arch/sh/include/asm/page.h b/arch/sh/include/asm/page.h
+index def4205491ec..13e13e900586 100644
+--- a/arch/sh/include/asm/page.h
++++ b/arch/sh/include/asm/page.h
+@@ -159,5 +159,6 @@ typedef struct page *pgtable_t;
+ 
+ #include <asm-generic/memory_model.h>
+ #include <asm-generic/getorder.h>
++#include <asm-generic/pgtable-geometry.h>
+ 
+ #endif /* __ASM_SH_PAGE_H */
+diff --git a/arch/sparc/include/asm/page.h b/arch/sparc/include/asm/page.h
+index 1a00cc0a1893..8f46b7a38ccd 100644
+--- a/arch/sparc/include/asm/page.h
++++ b/arch/sparc/include/asm/page.h
+@@ -7,4 +7,7 @@
+ #else
+ #include <asm/page_32.h>
+ #endif
++
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif
+diff --git a/arch/um/include/asm/page.h b/arch/um/include/asm/page.h
+index e348ff489b89..6eb5a5cdbcf0 100644
+--- a/arch/um/include/asm/page.h
++++ b/arch/um/include/asm/page.h
+@@ -95,4 +95,6 @@ extern unsigned long uml_physmem;
+ 
+ #endif	/* __ASSEMBLER__ */
+ 
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif	/* __UM_PAGE_H */
+diff --git a/arch/x86/include/asm/page_types.h b/arch/x86/include/asm/page_types.h
+index 3e0801a0f782..99145b56714c 100644
+--- a/arch/x86/include/asm/page_types.h
++++ b/arch/x86/include/asm/page_types.h
+@@ -66,4 +66,6 @@ extern void initmem_init(void);
+ 
+ #endif	/* !__ASSEMBLER__ */
+ 
++#include <asm-generic/pgtable-geometry.h>
++
+ #endif	/* _ASM_X86_PAGE_DEFS_H */
+diff --git a/arch/xtensa/include/asm/page.h b/arch/xtensa/include/asm/page.h
+index 059493256765..6fb8bfbd0f45 100644
+--- a/arch/xtensa/include/asm/page.h
++++ b/arch/xtensa/include/asm/page.h
+@@ -174,4 +174,5 @@ static inline unsigned long ___pa(unsigned long va)
+ #endif /* __ASSEMBLER__ */
+ 
+ #include <asm-generic/memory_model.h>
++#include <asm-generic/pgtable-geometry.h>
+ #endif /* _XTENSA_PAGE_H */
+diff --git a/include/asm-generic/pgtable-geometry.h b/include/asm-generic/pgtable-geometry.h
+new file mode 100644
+index 000000000000..89609cab425f
+--- /dev/null
++++ b/include/asm-generic/pgtable-geometry.h
+@@ -0,0 +1,86 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef ASM_GENERIC_PGTABLE_GEOMETRY_H
++#define ASM_GENERIC_PGTABLE_GEOMETRY_H
++
++#if   defined(PAGE_SHIFT_MAX) && defined(PAGE_SIZE_MAX) && defined(PAGE_MASK_MAX) && \
++      defined(PAGE_SHIFT_MIN) && defined(PAGE_SIZE_MIN) && defined(PAGE_MASK_MIN)
++/* Arch supports boot-time page size selection. */
++#elif defined(PAGE_SHIFT_MAX) || defined(PAGE_SIZE_MAX) || defined(PAGE_MASK_MAX) || \
++      defined(PAGE_SHIFT_MIN) || defined(PAGE_SIZE_MIN) || defined(PAGE_MASK_MIN)
++#error Arch must define all or none of the boot-time page size macros
++#else
++/* Arch does not support boot-time page size selection. */
++#define PAGE_SHIFT_MIN	PAGE_SHIFT
++#define PAGE_SIZE_MIN	PAGE_SIZE
++#define PAGE_MASK_MIN	PAGE_MASK
++#define PAGE_SHIFT_MAX	PAGE_SHIFT
++#define PAGE_SIZE_MAX	PAGE_SIZE
++#define PAGE_MASK_MAX	PAGE_MASK
++#endif
++
++/*
++ * Define a global variable (scalar or struct), whose value is derived from
++ * PAGE_SIZE and friends. When PAGE_SIZE is a compile-time constant, the global
++ * variable is simply defined with the static value. When PAGE_SIZE is
++ * determined at boot-time, a constructor is registered and run before any
++ * initcalls or module params are parsed to initialize the variable.
++ *
++ * @type: Unqualified type. Do not include "const"; implied by macro variant.
++ * @name: Variable name.
++ * @attrib: Variable attributes (DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR only).
++ * @...:  Initialization value. May be scalar or initializer.
++ *
++ * "static" is declared by placing "static" before the macro.
++ *
++ * Example:
++ *
++ * struct my_struct {
++ *         int a;
++ *         char b;
++ * };
++ *
++ * static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct my_struct, my_variable, {
++ *         .a = 10,
++ *         .b = 'e',
++ * });
++ */
++#if PAGE_SIZE_MIN != PAGE_SIZE_MAX
++#define __DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, attrib, ...)		\
++	type name attrib;						\
++	static void __init __attribute__((constructor)) __##name##_init(void)	\
++	{								\
++		name = (type)__VA_ARGS__;				\
++	}
++
++#define DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, ...)			\
++	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, , __VA_ARGS__)
++
++#define DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(type, name, ...)		\
++	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, __ro_after_init, __VA_ARGS__)
++#else /* PAGE_SIZE_MIN == PAGE_SIZE_MAX */
++#define __DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, attrib, ...)		\
++	type name attrib = __VA_ARGS__;					\
++
++#define DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, ...)			\
++	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, , __VA_ARGS__)
++
++#define DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(type, name, ...)		\
++	__DEFINE_GLOBAL_PAGE_SIZE_VAR(const type, name, , __VA_ARGS__)
++#endif
++
++#define DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR(type, name, attrib, ...)	\
++	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, attrib, __VA_ARGS__)
++
++#ifndef __ASSEMBLY__
++/*
++ * Compile-time check when the page size is fixed. With boot-time page size
++ * the condition is only known at boot, so check it at run-time instead.
++ */
++#if PAGE_SIZE_MIN == PAGE_SIZE_MAX
++#define BUILD_BUG_ON_FIXED_PAGE_SIZE(cond)	BUILD_BUG_ON(cond)
++#else
++#define BUILD_BUG_ON_FIXED_PAGE_SIZE(cond)	VM_BUG_ON(cond)
++#endif
++#endif /* __ASSEMBLY__ */
++
++#endif /* ASM_GENERIC_PGTABLE_GEOMETRY_H */
+diff --git a/init/main.c b/init/main.c
+index f14780345051..3d619be281aa 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -1053,6 +1053,8 @@ static void __init print_kernel_cmdline(const char *cmdline)
+ 		pr_notice("%s%s\n", KERNEL_CMDLINE_PREFIX, cmdline);
+ }
+ 
++static __init void do_ctors(void);
++
+ asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
+ void start_kernel(void)
+ {
+@@ -1064,6 +1066,8 @@ void start_kernel(void)
+ 	debug_objects_early_init();
+ 	init_vmlinux_build_id();
+ 
++	do_ctors();
++
+ 	cgroup_init_early();
+ 
+ 	local_irq_disable();
+@@ -1526,7 +1530,6 @@ static void __init do_basic_setup(void)
+ 	ksysfs_init();
+ 	driver_init();
+ 	init_irq_proc();
+-	do_ctors();
+ 	do_initcalls();
+ }
+ 
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 34e0204ea37c..17145dc9c009 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -3127,7 +3127,6 @@ static noinline int do_init_module(struct module *mod)
+ 	freeinit->init_data = mod->mem[MOD_INIT_DATA].base;
+ 	freeinit->init_rodata = mod->mem[MOD_INIT_RODATA].base;
+ 
+-	do_mod_ctors(mod);
+ 	/* Start the module */
+ 	if (mod->init != NULL)
+ 		ret = do_one_initcall(mod->init);
+@@ -3575,6 +3574,9 @@ static int load_module(struct load_info *info, const char __user *uargs,
+ 
+ 	mod->async_probe_requested = async_probe;
+ 
++	/* Constructors may set defaults that module params must override. */
++	do_mod_ctors(mod);
++
+ 	/* Module is ready to execute: parsing args may do that. */
+ 	after_dashes = parse_args(mod->name, args, mod->kp, mod->num_kp,
+ 				  -32768, 32767, mod,
