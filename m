@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150239;
-	b=JSR4NCe1JihMNLOZ3h1sVS9L/7390o7cH98GZhwvKa08TAg4hMtAlK1g+JfQFNkPPGrn
-	 TjFYlUJMN4UD8brUBZMxgn/STn9u/G5igNz1urIhUPdn4igb3/luTqy7j0iZh3ww9Mtwr
-	 FS3xl5uaRdbFXgi9ovDsn0DGhP31EVQRLp/oXy45CjWvqOr+xxtLXsm1LOXkIdNWfi4Ck
-	 R15JCQJuevjogSsRvBLfAZyO4BPlvNCdmGonC+BCo03b1yIM7olUBqJai2zvSQzpqwJwk
-	 iY9v5BXqWbvHUPt80iGMFn8qKs3mBwkYd/v1+JwdQEhJzUvkF2nvH32OvJn5xkKPGuA==
+	t=1796150248;
+	b=JDllW3LFqYOK7npnaZYH+I4rNbmTD7HLRo6Pk0gfaSQzSlrtPy3HncWSsQGpNQoWXVVA
+	 z4Fed9IKpUP2OFQczk5E/Ry6l/nb1yII0OxQ8J++MZJbGCRPiOYib+stPZI1qxokoAnrX
+	 sVDp7ann7aP86VVIGVDDBpNtCmCYgqU2PGHjEnOyVkOeSlpozHauq6xX7fF7Q5IQSwJYZ
+	 g1tZJYQ1nljNb9KroEHZjTb++Rv76iPPfdMw1mYlV8XqSrdBFMr2awSyfN2sFTRmXNX5p
+	 NAbrk47slmQXTgX/rrZYUSVBbYMMoKMMkqvU8dATcefOxL4s1K+dbCNLLhD4cT1cDUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150248;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=qDLg3J0g+L9ob1vqxire/SR9XcS8J5JWTq314eMl31c=;
-	b=U9hERLYZh8JTe7LhyEmoomHGQQGh1csie8xavp0YNn/QPAmDP3TCPOc4AEGSArbJTphq
-	 McS93zh70VtuHBxa9/IbouFHic93MZ3sNZ6mywPYBNsZ8HoujUkt3jTISWEAdmjkQhiCu
-	 Nbnk3hxPvAd1165Po7fWsh3gMwcDmgN3BoWPt23qkDvWm+yrFKYtONi3quLd8B+hoBN9s
-	 /KiodELcFbZAvyAdw37jqIyIQ6cCKzrPiHu8Ap9KqYFHE/YAu+dvrXB+ojk1tHStEKi4t
-	 nDOuP5p0b9TFnzuIxN/M4JmTBwIejNc7ONBeiH7L+M2SUGM4PobRGYOfwtuBW3K7AuQ==
+	bh=JVbXA0Gs3JE/YlD6WODwXtvQdKHQ8g9u9V1MjvA3NgE=;
+	b=2RgDLvDHR4pTwogZG60MnAioL7XLoOoxVU1MJYOoYssoo7VYv/mAX2SkiErQL4qmCj9V
+	 n6xcgD0vg3CMqNlAT6OeXmB7wFXf9XadvlSZlcN95NjbVFXQh9qQe5xS5uy0ihVHTpFlh
+	 L1z9YSqioA2awV6/M3itRTBLUS9L3W059zm7PHUrioksqHipBC9OuAYDDH054rWmitBdi
+	 11Tv4n+cxoTiu4SLjEWgXvSwqszE1NLLjLlKtmomUAPAGupTL1HFtCdlNxGRHeeXekTXj
+	 WPQVQWKP4vBpu1boNs1YVUxUYJTmddvR1WNcN8Y0/HmYXmcRTcl4YEIxQ+N4xG6dR5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/aObaDj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNTwUmp8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA97606A31A;
-	Tue,  1 Dec 2026 18:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CD7606A320;
+	Tue,  1 Dec 2026 18:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/aObaDj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 231351F0092A;
-	Tue,  1 Dec 2026 18:37:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNTwUmp8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2046A1F00897;
+	Tue,  1 Dec 2026 18:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796150239;
-	bh=qDLg3J0g+L9ob1vqxire/SR9XcS8J5JWTq314eMl31c=;
+	s=k20260515; t=1796150247;
+	bh=JVbXA0Gs3JE/YlD6WODwXtvQdKHQ8g9u9V1MjvA3NgE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G/aObaDjOkwZAj7XoR52kPuJxti+6lCRrcZmTwranXoftKwVlfUP2kodvhL/OmZeF
-	 ppnv+7hNnXhwm9hhOGjT1nJt/UfFKK+LxAJczmOKboI7DESHFGWZzAci36i0UL+yIe
-	 evMFP/Q7VG0R1urkLUyacAEUBmkD8Sn6jWbRULUl75evJH8XIPo2AS4FszJK8NpTrl
-	 1fl6G9k4KMk6gz2EdxDY8J01NJD2G07dgBYdfwsei5y4LnDjaxussoXAuZE7DrsbN6
-	 DKz6BMIXaCJfd6hz2voqDdDrJS/9HoN/fHV33YIppQPqpI8Ho6v8y2D1VRUV7XPrVb
-	 NgjN1eXQHWJbg==
+	b=ZNTwUmp8gB2f5a8aFD6DYqTTY/GOjmBKAMIJvYsHJdSFCbmU2Tc3AZsLfzWKGhFLs
+	 PSc4EjMIelmIoIa9jyha87FXyFlmypMoXixikoFe14WnvSTHr0iWwo/wEXO4op7hWS
+	 Z8Mr4v0VbZXTDbez7UJwBO473MneMCD60PRxYJmf0TDyEKelo+bNp5pI4bw+MCYj/U
+	 tPjzjUyCVs99LLaVw0HFSBR/aM8xxVVfNKSNm0xqgH+rP9KSC1M0Es0ypOkZF0vSNu
+	 cvT8e+5hHu0dz+0P5NOCV9PvGqNJllZ/OboOFgZO+kRmLlNKEkByqT5bTBF1mj1zzy
+	 zE+xJU0ovEg3Q==
 From: Leon Romanovsky <leon@kernel.org>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -49,9 +49,9 @@ To: Jason Gunthorpe <jgg@ziepe.ca>,
 Cc: linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH rdma-next v2 1/5] RDMA: Add a maintainer profile and document branch workflow
-Date: Tue,  1 Dec 2026 20:36:56 +0200
-Message-ID: <20261201-b4-rdma-maintainer-profile-split-v2-1-4a2e9b5ee349@nvidia.com>
+Subject: [PATCH rdma-next v2 5/5] RDMA: Require full panic output in bug-fix commit messages
+Date: Tue,  1 Dec 2026 20:37:00 +0200
+Message-ID: <20261201-b4-rdma-maintainer-profile-split-v2-5-4a2e9b5ee349@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
 References: <20261201-b4-rdma-maintainer-profile-split-v2-0-4a2e9b5ee349@nvidia.com>
@@ -70,73 +70,33 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-RDMA contributors need to distinguish work-in-progress queues from
-branches containing changes accepted for upstream submission.
+A claim that a bug causes a kernel panic needs diagnostic evidence so
+reviewers can assess the reported failure.
 
-Add a maintainer profile describing the branch workflow and submission
-bases.
+Require the full kernel panic output in the commit message whenever a
+fix makes that claim. Summaries, excerpts and external links do not
+satisfy this requirement.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- Documentation/infiniband/index.rst              |  1 +
- Documentation/infiniband/maintainer-profile.rst | 24 ++++++++++++++++++++++++
- MAINTAINERS                                     |  1 +
- 3 files changed, 26 insertions(+)
+ Documentation/infiniband/maintainer-profile.rst | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/infiniband/index.rst b/Documentation/infiniband/index.rst
-index f57387a92338..8dea1cd2e723 100644
---- a/Documentation/infiniband/index.rst
-+++ b/Documentation/infiniband/index.rst
-@@ -7,6 +7,7 @@ InfiniBand
- .. toctree::
-    :maxdepth: 1
- 
-+   maintainer-profile
-    core_locking
-    ipoib
-    sysfs
 diff --git a/Documentation/infiniband/maintainer-profile.rst b/Documentation/infiniband/maintainer-profile.rst
-new file mode 100644
-index 000000000000..13e92e2b06ce
---- /dev/null
+index eef8d690c7f4..4808be01538a 100644
+--- a/Documentation/infiniband/maintainer-profile.rst
 +++ b/Documentation/infiniband/maintainer-profile.rst
-@@ -0,0 +1,24 @@
-+.. SPDX-License-Identifier: GPL-2.0
+@@ -37,6 +37,10 @@ Every bug fix must include a ``Fixes:`` tag identifying the commit that
+ introduced the bug.  This requirement applies regardless of the target
+ branch.
+ 
++When claiming that a bug causes a kernel panic, include the full kernel
++panic output in the commit message.  A summary, an excerpt or a link to
++the output is not sufficient.
 +
-+RDMA maintainer entry profile
-+=============================
-+
-+Development branches
-+--------------------
-+
-+The RDMA tree is available at
-+git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git.
-+Its branches represent different stages of patch acceptance:
-+
-+* ``wip/*`` branches are the maintainers' work-in-progress queues.  Patches
-+  there are pending 0-day build validation, and may be amended, reordered,
-+  rebased or dropped.  Inclusion in a ``wip/*`` branch does not mean that a
-+  patch has been accepted for upstream submission.  Do not depend on these
-+  branches as a stable base unless agreed with the maintainers.
-+* ``for-next`` contains accepted changes for the next merge window,
-+  including new features and cleanups.
-+* ``for-rc`` contains accepted fixes for the current release cycle.
-+
-+Base new development on ``for-next`` and fixes for the current release on
-+``for-rc``.  Indicate the intended target with the ``rdma-next`` or
-+``rdma-rc`` subject prefix, respectively.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 222b7fc2c3aa..b0793bdcfbc1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -13123,6 +13123,7 @@ L:	linux-rdma@vger.kernel.org
- S:	Supported
- W:	https://github.com/linux-rdma/rdma-core
- Q:	http://patchwork.kernel.org/project/linux-rdma/list/
-+P:	Documentation/infiniband/maintainer-profile.rst
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git
- F:	Documentation/devicetree/bindings/infiniband/
- F:	Documentation/infiniband/
+ Stable fixes
+ ------------
+ 
 
 -- 
 2.56.1
