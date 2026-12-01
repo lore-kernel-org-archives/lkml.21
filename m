@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167777;
-	b=god7mSHhO8B5u8mcmxi6TfXxjRgh4WMqVpZ9xoo8OEOObvEdkG6c9+DKbHz9PkRMHtdC
-	 4HBBv1IQ5Jc7BarkV3/1KoT3txT4lQVUbvyEhDEhcDmTBscamOhX+B0+c89tmgCIaPJZM
-	 lL31LozyEksQ7dxnfuX2FESoo7UZaYcdwCEnu/PCIjI8ccY2YvPX+gSrsXc7STEibh592
-	 ER08Itw6Ioy4Y14ZDkOSEEGNOMY/wQIxEhaUsfo+kcVTshDsyxjXgrAImGnbpgzNn+Rps
-	 AV56Yzn9Q9QNIB7TGe2wAMm3pvampr6RtUCWN/ANPmSX6DgxKiEMTjWQE7vNILF4t9Q==
+	t=1796167834;
+	b=VFpwkJPPwze8siSidLp+IBxLtN4uYupPaqhCqENdxDFXNkj7UxDDM3qKB6lzpPVTdX6o
+	 zxHDMAJvz2tb7cdtPDoZwitE/RlnvVdQrrg2wqVc0ZrRshn9IQrm8MYUPyn0AHZF6xHpx
+	 CIlzxKylqw95p0D+WE4OE24j5rhqNv4KekK+WcsenZD9zDqVW0ZKGzkXEfn9paENydkT9
+	 OwtZUV6JGvtuyEx3TgO/UCIBq2uHK1H1Xgs9fYZqgrMCejejOkJy4+Z8p/GqKLXu2x9xm
+	 GHJ1f+z6bBjAi8DE+LEHn9uutVa3jPABwoaCN03roYFF7jM1da5BNfFlVIz1CBEIM9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167834;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F0P7sAlqVo8vuuU2cfT7S4Il8O4wQfaaOv7/IAIHoRo=;
-	b=nDmFjFX6efE7GXZfPs0dY16r0dlVWesnrGDllAup9ApOOAcPoAgxqle7ksYCDak8e+5C
-	 Ja7FKNP7AG8iukTDSYqVuJ7bz7IcsAiqGwrZRS1G5gGzfLLzCL2pHOAH21dR62BFLk28P
-	 1/DfYngvCY2zZOzSys/TsD5WuOZNnxw4ga27Kpfq84QlyGydUSQe5JLg4oj9rCSF5/QY6
-	 WomQMpdybtjEqiSfNVyiTNlHkNukk+GO4yASSeYqSGeQMGn32MLlBMUUHNmlN2S5ujxfO
-	 zDVsKe0czeXBdhn76ZasS/rQwK521vzLArHvDpaWuc6GeVDSZLZW8aALkDtVtbi5dTw==
+	bh=7I/cbsUK4f4d65kl6Hq19wS+VCPI/rDa6HLbv3SdxbE=;
+	b=2Tris2/nIucb4bkBXaiWREi49PZUkYXdKg85jx8qT7jdO8gmQKgh5mbzysdU3XuNucdU
+	 JmV/QHOKU0GqRFAtpF0K54hkuEozEq94u82wPRCU+HkDlIj+mYLu/nQlKOM1G97drni+X
+	 fCHsFxxOyVvIPECn2mJwcanrBQy0l+ta23BrTI+p8vCvrmEVf4XpTBmySuDEE3BcW5927
+	 CeKH5MzC1JDD9fyntSZwY281d/u7bd/kudduxedfRmVtNYeQplv3jn1SWqkDNf6yf5QEV
+	 iljwDPMxI+8g2PaaeiiA1/hMSFF3LaCkSk++5hQnnaNegSXx0wtICDEIpIEUeqlgPFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2HEQHhc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7ihEEpN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CCC606A31A;
-	Tue,  1 Dec 2026 23:29:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C6F606A31A;
+	Tue,  1 Dec 2026 23:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2HEQHhc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0DB71F000C1;
-	Tue,  1 Dec 2026 23:29:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7ihEEpN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746B01F000C1;
+	Tue,  1 Dec 2026 23:30:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167777;
-	bh=F0P7sAlqVo8vuuU2cfT7S4Il8O4wQfaaOv7/IAIHoRo=;
+	s=k20260515; t=1796167834;
+	bh=7I/cbsUK4f4d65kl6Hq19wS+VCPI/rDa6HLbv3SdxbE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a2HEQHhcyx2Uz5/hQIvTgyVLisynsZLu9SjqYrJ1RLwGnt6C+1O5KGBXRNJbfLyz7
-	 aRh9vPEH8DntKg8uMUUo6DeWzeqcfdpaJl2UlPfPAX4H2lPMv/TdtSkEjRTv5AxnwT
-	 +PXjOy30idw/V4MQiDp8TeSacJsb4ReBY2AlgSGElL+bXQea4nRJnwf64AvAQRSeE+
-	 oPbQ9lhf3TWqq3tCKG0XbHBwoZ/hhWGVrUqFCsU5vE8YzfFgEaByndxZMMfGS7mVza
-	 xPqgyFaXvbu96hBa1EnJGrcTuY4hxxbtv+w73WAbhNe8HuIfdipuiiM2447OTmbake
-	 3W4JcoePLYKPg==
-Date: Tue, 1 Dec 2026 17:29:34 -0600
+	b=G7ihEEpNYWTCHFXznwTZVWPH0qIwa5ZLQdE3UJELdpzuG4w3lzuICholCj+oBND0k
+	 gfHCaHEYdrrc4soBEkDJcBmLqsqHt8I3OKIUhya6Ji3qKpVPV7Loj1iglqferdLVEA
+	 TtUaga9qzZ5ad94y1P1QGlUXtFfF0kdVlTJidn4FdrrJglXk764moYT1KqBXCvEoQJ
+	 eN0yr0m5kAb5UzXgUyIK0k2/atL+SHJrEuT35X4hipzD6FkpT8xfeg+11n9JV/gSXH
+	 ShGOZZUhymKk8/3MlwbcHENUW60r/dLUMbCmmQ2c60x0wzTFoRC46aG0+b+ZEQ84cE
+	 OAD6PCocMqRsg==
+Date: Tue, 1 Dec 2026 17:30:32 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Patrick Fischer <admin@tsv-stahl-riesa.de>
-Cc: Bruce Robertson <brucer42@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org, David Heidelberg <david@ixit.cz>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	Dmitry Osipenko <digetx@gmail.com>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mithil Bavishi <bavishimithil@gmail.com>,
-	Martin =?iso-8859-1?Q?J=FCcker?= <martin.juecker@gmail.com>,
+To: Gianluca Boiano <morf3089@gmail.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>
-Subject: Re: [PATCH 1/3] dt-bindings: power: supply: summit,smb347: Clarify
- the USB current limit
-Message-ID: <179616777391.766452.11732480502224212331.robh@kernel.org>
-References: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
- <20261121-upstream-smb347-apsd-v1-1-ca46b92bfd44@tsv-stahl-riesa.de>
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Dongchun Zhu <dongchun.zhu@mediatek.com>,
+	devicetree@vger.kernel.org, phone-devel@vger.kernel.org,
+	David Heidelberg <david@ixit.cz>, linux-media@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: media: i2c: dongwoon,dw9768: add DW9763
+Message-ID: <179616783242.768025.16852643813264458749.robh@kernel.org>
+References: <20261121-dw9763-v1-0-f215290602f0@gmail.com>
+ <20261121-dw9763-v1-1-f215290602f0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,24 +65,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121-upstream-smb347-apsd-v1-1-ca46b92bfd44@tsv-stahl-riesa.de>
+In-Reply-To: <20261121-dw9763-v1-1-f215290602f0@gmail.com>
 
 
-On Sat, 21 Nov 2026 10:30:20 +0100, Patrick Fischer wrote:
-> The SMB347 detects whether its USB input is connected to a standard
-> downstream port, a charging downstream port or a dedicated charger.
-> The input current limit then depends on the port type: a PC port must
-> not be loaded with the current a dedicated charger can deliver.
+On Sat, 21 Nov 2026 17:49:05 +0100, Gianluca Boiano wrote:
+> The Dongwoon DW9763 is a 10-bit VCM driver with 8 KiB of embedded
+> eFlash. No public register map exists, but the Rockchip and MediaTek
+> vendor drivers program it exactly like the DW9768: control at 0x02,
+> 10-bit DAC at 0x03/0x04, status at 0x05, mode/prescaler at 0x06 and
+> resonance timing at 0x07. The chip ID reads 0xf9 and DAC writes read
+> back as expected.
 > 
-> Describe "summit,usb-current-limit-microamp" as the limit with a
-> dedicated charger, which is what boards set it to today (1.8 A on
-> exynos4412-p4note and omap4-samsung-espresso10).
+> The only register-level difference is the naming of the 0x06[7:5]
+> mode field: the DW9763 calls the values SAC1/2/2.5/3/4 (0/1/2/3/5),
+> the DW9768 AAC2/3/4/8 (1/2/3/5). The encodings match, so the existing
+> dongwoon,aac-mode and dongwoon,aac-timing properties apply unchanged.
+> The dw9768 driver's settle-delay estimate assumes the AAC4 multiplier
+> for mode 3, which may be slightly off for SAC3; this only affects the
+> wait after a move, not the lens position. The eFlash is not covered by
+> this binding.
 > 
-> Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
+> Document dongwoon,dw9763 with dongwoon,dw9768 as fallback. No driver
+> change is needed.
+> 
+> Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
 > ---
->  .../devicetree/bindings/power/supply/summit,smb347-charger.yaml      | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  .../devicetree/bindings/media/i2c/dongwoon,dw9768.yaml         | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
