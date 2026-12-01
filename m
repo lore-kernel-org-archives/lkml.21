@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130865;
-	b=l3bPqcGWkk6bWddGQjQyNbsl3N1ihkErm+ro4cJVFptzKXu+HqU4LMZtsvs1m88biifL
-	 X/qC32pffXlwG6z3SffFZyGKW0WM7h7wl02Zso10TxMB6BDsoeWpHs0djrMD5Xxftplwi
-	 nbfloxBm7lDHUHcusgLMTI3fVClS5YII+t9EhD9qHIdNrHBPhmpux4EPvI6UR2WFC+VKQ
-	 06JiIz20hCIkBhSj/JbgEjBQszaWP7K8wFsYhP5/KZFKwmyGfUFzgTMart+1LJ7IQSK0s
-	 u5VrspMx75sVrE3OLjQojZa9g4BiFu8BCEi/n2Pqyyyyo7Yjh8MxvFpaarOT7Bi76aQ==
+	t=1796130868;
+	b=MyX2QKF7PMdQ0FLf0lD4Vxdc0iETqpBhK8KsezCld7kLyu4EF9KdK8er9aF6VRf4BIIA
+	 FbpZwiYb033ZKqfbcurJE8YwBc8GHgdPSpx36I/KLfYN3h+8O+eQi33UVGh19JAj0PtZY
+	 jzr2SwofcgWeEYwxo97yZYLLqATy6x4X0UdZoXPVsAhHk0IBDibD6BnMw2p3kNbDjEeo+
+	 aBcsK5wJa6PIO9+vrvKDq9KDz8vp/cqSn8KgDWL+eQDDf/+94trbMlVjRp2A+z/BbzFot
+	 Qt6WhzPmwuqxdDJvogLZHfbpVcmwbuL4ooxs6hwaLWXbRYZ7hbazbZvTe/9Y1aT7Xig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130865;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=mI8U/5sg10WK3VlRlNhpfxLuDm6vxZuuW0W6FtbvRJw=;
-	b=MyFk/5irvOrA7JCRvywHTRLB9cscILbNCwK4Q7+nMSsoz0o/5l9OEimytSxk2qEUT1kt
-	 zXPrJgD2bL1ejQLQQPTFfOl7/jMleN1mn3SqRAs2XEGzturLPBkiwVeSu38KZlsRSzbDp
-	 9pNK9XooF6wbF5w39e4SkIH23n3Z/shyzqT/dxgyVt63dnxClGLHIiZSCAEOgeMuDuk7M
-	 KVlqZLtmIEwneNs/Ie1iULm9z7h6QA66jscm0fs4AI+AyiG5eM6LZo3M5BR7qmtnPXT6z
-	 CWt8qtH0+vor5ddffVphy6jE+0B0Yty+cxEDn4LzypmllFnS4jrZQY+ACB8G/CY9WxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130868;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=38BfFgAyLUVP+xAiZQa9Qe90D6VwH0OFfNEJcsNDU/8=;
+	b=oJcQdIryX5R5ziMfI1LZELIYWqahEBWIcZ5w7doDW6324PXuIRmCBLZPjHXFICMb+pRC
+	 4rBTlT59PeFzS3U5Gdg6k4VAkzdyrOSxITMMhBHhzEV+IUDKndjX9xs21EP2ZN9yf+kVb
+	 WAoHi6+H2HQCPRlHZrSEesyCGNpQj+60J8JVvxfvQyVRaViUvzVJsR1QIbz2HB8irhMIe
+	 bBZJIIXAHImzuJHhdhPW+z49x57OWqfJiVxmJ8oAOBp/YkxE1r0lfElqQxMO10A6wKpaS
+	 WfNhz0Y3EGwdSGY5+6S+2ijsErn/H8ufFTGUxKoGZC5A8MdxmMEt7Ed63UeoQaTzOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlNVzbe6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5ED606A32D;
-	Tue,  1 Dec 2026 13:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D5ED606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jf1Z43fT3zKnxN;
-	Tue, 01 Dec 2026 14:14:20 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: listout@listout.xyz
-To: quwenruo.btrfs@gmx.com
-Cc: dsterba@suse.com,
-	linux-btrfs@vger.kernel.org,
-	clm@fb.com,
-	mason@kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
-Subject: Re: [PATCH] btrfs: don't invalidate beyond-EOF folios without private in extent_writepage()
-Date: Tue,  1 Dec 2026 18:44:10 +0530
-Message-ID: <20261201131410.2434793-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <38aa11f8-b9c2-4f3e-a7fb-ac385cee42ce@gmx.com>
-References: <6ab2d179.e8212013.2d060.0001.GAE@google.com> <20261130182637.468143-1-listout@listout.xyz> <38aa11f8-b9c2-4f3e-a7fb-ac385cee42ce@gmx.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C138D606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:14:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlNVzbe6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 729931F00926
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:14:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130868;
+	bh=38BfFgAyLUVP+xAiZQa9Qe90D6VwH0OFfNEJcsNDU/8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=dlNVzbe67H/ZmfyvVczBrGERCUl206mG2HJ5RzB1Y+fm53HOjM6aw1Qy/hVpspGmU
+	 a6kZLMquQpAJMDrajRiXyZFrFULYOSHeVZzTXIwdMdb1Dl0isSKbijde8XBEwiv1zP
+	 mwu0sn8QdupZKcBV1kKzfov+VFOKn7CGxHIDKp6AYOPCfX7oS9uYv8ZvXtagRPi/ko
+	 LvexX1wV+JOPis9hR5+1QRlRVXSWFzUPnpBixztK8zzk6CotLeQh7Qx2TpDHV36Fca
+	 z1lzbx3jfJkVjYdr1/JP3k638AcZAsgt01q+JYIa+o8LXromchmGsjGIC7OltsMU/B
+	 wo6+GzCrxE/4w==
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso1759705966b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:14:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFpkQv1eejxxxrajCHD6zbvDAWk4LSZFqusUkixGQXGsNIwmk4UoJf5O/ZjccWHK8ZJpmA5F53wu5fV14M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zkYYsA20Mytbwc++PXBg0pOFji85pLswXE9CCQ3m5GlDgepG/
+	UHTLyZpSyD5ZB7AhQPD5uK/JRKBPza3a2ZjnOR2JPnKHCpD1lfTyNEdFFhebDP3wd2XzgBf86Fi
+	mB5t2fOq0yy7Uj6c2IpfPAJnAbDKW4p8=
+X-Received: by 2002:a17:907:c07:b0:c50:c04d:cbb3 with SMTP id
+ a640c23a62f3a-c516adc890cmr2415728166b.0.1796130867342; Tue, 01 Dec 2026
+ 05:14:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,59 +59,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jf1Z43fT3zKnxN
+References: <CAKEwX=OUt4=wqDLiPvYuiTnkpuZYnszkuNQScNR93hHhVPRRGA@mail.gmail.com>
+ <CAO9r8zMMGem-LTJQseT5xSSBjfr3UX2gzG_ftpw6+KF8m9v5yw@mail.gmail.com>
+ <CAO9r8zOY1E7gCYnJZAfKvyHcbj8e2WVuXMqsaPGPsKR4-9itsg@mail.gmail.com>
+ <18e53459a8013078.3137322e32332e3235332e313736.12c7b6.0000sendgmr@google.com>
+ <avVVRYkIAQnLC_Yu@google.com> <18e8fb5c1c4d127f.3137322e32332e3235332e313736.289d37.0000sendgmr@google.com>
+ <CAO9r8zOtL4t5pwQOE=SAWeg=k2TkhtNXgV6CJJGNTwuTebKpBQ@mail.gmail.com>
+ <18e8fc17375582a2.3137322e32332e3235332e313736.2a6db6.0000sendgmr@google.com>
+ <av0L2-OtxcWpQ09m@google.com> <18e9058097a70f62.3137322e32332e3235332e313736.3e9981.0000sendgmr@google.com>
+ <aw5X4jq174p6GMti@google.com>
+In-Reply-To: <aw5X4jq174p6GMti@google.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 05:14:12 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pambJzj9DwVr1qLkccJSmJ3kV19_8nSOnak31H9I7ccWB11o1Z8brLGq8
+Message-ID: <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm: zsmalloc: make shrinker compaction budget-aware
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Chris Wiseman <chriswiseman@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Brian Geffon <bgeffon@google.com>, 
+	Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026/12/1 Qu Wenruo wrote:
-> Mind to explain this a little more? On exact which path the folio's
-> private is cleared?
+On Mon, Nov 30, 2026 at 9:17=E2=80=AFPM Sergey Senozhatsky
+<senozhatsky@chromium.org> wrote:
 >
-> Better with a calltrace showing the situation.
+> On (26/11/18 03:19), Chris Wiseman wrote:
+> > On Wed, Nov 18, 2026 at 11:25 AM Sergey Senozhatsky <senozhatsky@chromi=
+um.org> wrote:
+> > > On (26/11/18 00:27), Chris Wiseman wrote:
+> > > > Nhat / Johannes / Sergey - good with a 2-patch series that just rem=
+oves
+> > > > the zsmalloc shrinker and adds the unlocked zs_can_compact() pre-ch=
+eck
+> > > > for manual zram compaction?
+> > >
+> > > If there is no shrinker now then does unlocked zs_can_compact() matte=
+r
+> > > that much?  I assume zs_can_compact() is now called only from externa=
+l
+> > > code, so it's not expected to be executed nearly as often as before, =
+or
+> > > is there some other reason to make it unlocked?
+> >
+> > Ha, fair enough - started this whole thread trying to shave 70 us off
+> > the shrinker and somehow talked ourselves into deleting the whole thing=
+.
+> > Definitely not worth adding lockless reads just for the occasional
+> > manual zram compact.
+> >
+> > Happy to drop the pre-check and just send a single patch removing the
+> > zsmalloc shrinker once Nhat and Johannes are good with it.
+>
+> Nhat, Yosry, are you fine with zsmalloc shrinker removal?
+> If so, let's land it.
 
-Unfortunately the console log doesn't show where private was dropped, and
-syzbot has no reproducer, so I can't give you a trace from the actual
-crash. From code reading, a pinned folio can lose its private but stay in
-the page cache in two ways:
-
-1) Partial invalidation in btrfs itself. For a range smaller than the
-   whole folio, btrfs_invalidate_folio() calls btrfs_release_folio(),
-   which only checks dirty/writeback:
-
-   truncate_pagecache()
-     truncate_inode_pages_range()
-       truncate_inode_partial_folio()
-         folio_invalidate(folio, offset, length)
-           btrfs_invalidate_folio()
-             btrfs_release_folio()
-               __btrfs_release_folio()
-                 clear_folio_extent_mapped()
-         folio_split_or_unmap()
-           folio_split()   <- fails, folio pinned by an in-flight O_DIRECT read
-
-2) Any failed large folio split. __folio_freeze_split_file() calls
-   filemap_release_folio() before folio_ref_freeze(), with no pin check,
-   so a split failing on a pinned folio leaves it without private
-   (reachable from truncate and from migration).
-
-When the O_DIRECT read completes, bio_release_pages() -> folio_mark_dirty()
--> btrfs_data_dirty_folio() re-dirties the folio. If it's beyond EOF by
-then, nothing is attached and we get the reported crash. If it straddles
-EOF, btrfs_subpage_set_fixup_dirty() would dereference the NULL private
-instead.
-
-> Can we fix the bug by ensuring even filemap folios beyond EOF will have
-> proper private set?
-
-Agreed, that's better. For v2 I'm thinking of making btrfs_release_folio()
-refuse to release while folio_maybe_dma_pinned(), so any folio that can
-still be re-dirtied without btrfs knowing keeps its private. That covers
-both paths above.
-
-The remaining case is the full invalidation extent_writepage() does on
-beyond-EOF folios, which clears private unconditionally while the folio
-may stay in the page cache until truncate removes it. Would you prefer
-to skip that invalidation for pinned folios, or to re-attach private
-there before invalidating?
-
-Thanks,
-Brahmajit
+Chris's data shows that the shrinker doesn't help save memory because
+zswap tends to fill the freed slots anyway, and it actually hurts page
+fault latency. So yes, I am fine with removing it.
