@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796088766;
-	b=AQYyqela2mzqXitbOLAx8InQD4NBCNNecVgc/XhwC3LLXhC0cvNg6musjbjf4LcY9WkH
-	 gBJgedUu2PYNckYSgP8N2Sshs2TgxIw1bBVvYKDo7KdPBWJy9WqeP87zexSKF1OaKS5ZI
-	 2LZCh7aC5Iy8pLDF9XGgj4HXswaSxh6AcjvYXhBktrZAS+qOGLkuZQk0iYcIi/nnYPti1
-	 aHa53EKFsugazeuIKePqLBlmeUrBBahny7/WIw4YK+57Ozey5kWSRDiSVTZeWfEXx1QtM
-	 3Yi7zNV/NNw5wliiwO3E1S6cJwLkyj/O27iWoYBy/KDQpCPEKkS1J8gy1PyWZVS9Mew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088766;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
-	b=jPfOl4wVbVMbVqN13UBr58DlUFXJUryp22PvfEyol7pOkvGk4NBVIDlqWEiRnmlQESp/
-	 VN9suGVnYKLySoLtXHiD5vtC0FzY6/hcxgaaEjt0augkWJ7hVj+k54boNCHefVICYPsn4
-	 4R5zHr2bmqnzPPd4JdRm5N/A376mNFCSKitzd/uW4C0zD3Ir2ZBC1ShXUSoch/p1rnYrG
-	 HBTXvupJrgIVJukUXQmVL1rQlXB4gy1eqnFacAuWvtMuB+LcVU3XO15DehUKHn6ew9cRE
-	 KaWC6tHStGBjRYNHqqCWNCcykVrJWc9I6ZZ4DfDQXeSio0iUzfgFH4poLfnrR/27Iug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysj25MAK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920EB606A31A;
-	Tue,  1 Dec 2026 01:32:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysj25MAK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796088766;
-	b=LULPmq89uHEUilLOeXq8X6j3zTf/eyJg61qcoE4n6TS+lIjlspF/0ebIw9BzaE66H5UD
-	 AmJBu6+d6EporLzswwYZxAc18r7ob5J+aQut6X2jTCgp8ngYQfzgT4YEghoAa4ERzG4gw
-	 fnkV5UW1Ljoa93tQHOW9u/IWZsG1OhVvXnWbDhF+Dbc5G0JvuBrimgI3o/VCb3ZjB5k2H
-	 ILJ+Cs0ikxDtPYZYgpq6puLBkwRtk7pTRZyJfEa2rsW22liuDMFT+kd6vFnxdGELqwTyR
-	 a9rYi7VR4v3mL6QKitCRADNLJXjVRhDGBidKSBsAkwuC7NacZQAZ3AXVH18sFmA1NRA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796088766;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
-	b=Z3BRw43kLQoQI5zbmrQpPkgGy3ZJ/fm3YolFklcNuqHg3GdNRbHEr0lfs1ou7JPlmD/t
-	 p4l+9PUwG+KHJej90JkAjY5m9Xw8I6ulDmxcNerQcXnKh1+nXmUiySff13EiAEgaS7xGz
-	 nasVf8OaoBwTiG4kzNbgpoNk1dV05xkE2NuwrebXYG781olQ9afKdGnuXRFTZdKPT6B64
-	 F/rzKKSdD4BizwI1OaICAejbomsBndIYdJC0j1eS+jNdLOLfORtWhKiOBF6ZqSxVt7iqf
-	 6FtEF40yKHUNu90NYHICDb+295ZJuiXPBMIujRRWobOxkOpQbNAq1D7Sj2SE0SaBSBQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796088790;
+	b=Yi3exPz2noQn3bvPlfd0ghTlepAaE0HwivJK1VU6FqQ8OPJzkjKpgRf5KNRllUmdJSiW
+	 Snk6zBy4yQaLRmJR+5WPQ5xfdM5CYoiZIZvbpU2bUrLPLjjDDnJDLkMEc70BvzXVPsShr
+	 bgBHWQbHUstOChiUK1l/lrOb2w2As3ITaEEIBQooBQu7si/DMc/aowlK4OpD31Lp25g6Y
+	 kf8Wq5SgBv93KAOP9q/VJIlG2EFbzTR9ICQmcBkNP5jHr/rIMSNxUR1f2veP865kXDMZO
+	 LLjhqw/va6amQhNasT/vNQYh2Oe1lWXhkdhD7iQuYoA1sz0kwLYMxQnBbW+7iJCHdFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088790;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x9/j0ho0go9K6lJ7El8XeWMQeKEf4qWc0b1SmrWdPrs=;
+	b=YM6GPEGMj69wh3JZX4+czrRXyJUiMEBUI5VDDNNXRTuyW6mUbpA76OLoru8zW3zQrCIw
+	 cS3j4W8BMOUR4ybxgLF1RUrfbda3UM8QNf/eZ2OdhfLskQPu2DCEp3IckMQhoOm1nYhXf
+	 4jympsT1w1mDmrBVD/LTtImB8D/E3aL5w0pUh4VeVRXeoOu0JZ/kq3yt87jwLf0gc5Fkx
+	 8y50+VJBAWNi7mpR7GorLPmqLhlJuA7Js9vxbynfqyrKAEmEENdoX+CIzWorlkZKk6ixk
+	 E4eUFyDfAmnWZAyMRkV3OAOHRQQD2Oh9RPIEJF0K56ZJ4IYiwkiFGa/vy0pZJpwOLRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A76E71F00897;
-	Tue,  1 Dec 2026 01:32:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796088766;
-	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ysj25MAKq8XA3OoFDlZyP63kevuNUU2ZpWVOUA/b3J41ku02OCuRkLSC3GDIszgSO
-	 hheXPjwpmdUSjqzo44kGPyCGnETUX1jHwLngc6bB1KKQ3sViv5I+cbs8lxJG/H2sGn
-	 SetfjnaROUgLS1RyOQcqpBEBt176kMAdDXqUSgnP7vJCa26hxxMWGmglOXSABkh0NF
-	 wSCfJXyFYkcOvRV/Ny0d/Hxpd71UpoGrEIF+hGbxVRsvmUhIcC2aaHaGCepIWtKt56
-	 ar3rGxO28EtDe5xdkiMkHpW22PSsp0kXsO5yAiPnnGfwC7adgRmQXsM+w2JCey+RCA
-	 7880Y2LDMWFxw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06E264EB3D;
-	Tue,  1 Dec 2026 01:32:45 +0000 (UTC)
-From: Shigeaki Asai via B4 Relay <devnull+y-asai.0816.docomonet.jp@kernel.org>
-Date: Tue, 01 Dec 2026 10:32:28 +0900
-Subject: [PATCH] ARM: dts: exynos: Increase minimal ACLK400_DISP1 frequency
- on Odroid XU3/XU4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43097606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43097606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 22b07758ed2711f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:19c5b952-4682-4ab4-9105-83a92a05e891,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:6b89ebb7ae5b6428b24db1a0db25d6a9,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 22b07758ed2711f19a56ed5b684f684d-20261201
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 22577527; Tue, 01 Dec 2026 09:32:56 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v4 1/6] ntfs: mark the record dirtied by a resident write at iomap begin
+Date: Tue,  1 Dec 2026 09:32:45 +0800
+Message-Id: <20261201013250.503820-2-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201013250.503820-1-zenghongling@kylinos.cn>
+References: <20261201013250.503820-1-zenghongling@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,99 +73,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-odroid-aclk400-disp1-v1-1-bb2e79570996@docomonet.jp>
-X-B4-Tracking: v=1; b=H4sIAKsjDmsC/yXMwQ6CMAyA4VchPdtkXYiAr2I8zLVo0TCyqiEhv
- DsTjt/h/xcwySoGl2qBLD81TWMBnSqIzzA+BJWLwTt/Ju8IE+ekjCG+X7VzyGoTYd02Dbcd9SF
- 6KOmUpdd5315vh+17HyR+/i9Y1w0leJh6eAAAAA==
-X-Change-ID: 20261201-odroid-aclk400-disp1-4877d891fac2
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Shigeaki Asai <y-asai.0816@docomonet.jp>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796088764; l=2677;
- i=y-asai.0816@docomonet.jp; s=20261004; h=from:subject:message-id;
- bh=ygWOzhM6DezHQArYbEN9wXaaC8geZZ2g0J3XCGzyhi0=;
- b=9bnrB8C23OI8vl7XHX0xYXSDLACipxV8mLZiiF6K7WapU/hhZB1QtZN++D/4TbWc/bR4xSfGX
- bfT0umjGrdYClQNQJif9Mu+3ljMecwEcv8ExrfeRL5Q6k89QhLbxUeY
-X-Developer-Key: i=y-asai.0816@docomonet.jp; a=ed25519;
- pk=jkd95ViSn8i/X3oPMHYG1A8mae8IOwOKGE64kzLqC5c=
-X-Endpoint-Received: by B4 Relay for y-asai.0816@docomonet.jp/20261004 with
- auth_id=1110
-X-Original-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
-Reply-To: y-asai.0816@docomonet.jp
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+A buffered write to a resident attribute is copied straight into the
+mft record found by the search in ntfs_write_iomap_begin_resident().
+With an attribute list that record can be an extent record, while
+ntfs_write_iomap_end_resident() only marks the base inode dirty, so
+the record holding the copied data is never written out and the write
+is lost on a clean unmount.
 
-ACLK400_DISP1 feeds internal buses of the display subsystem, including
-the Mixer. When it is set to 120MHz, the Mixer cannot handle two XRGB
-planes at FullHD 60Hz: DMA underruns make it read past the configured
-buffer, which causes an IOMMU page fault and a kernel panic:
+Mark the record the lookup found at begin time, while the search
+context still points at it.  This is safe against a concurrent
+writeback of the record: extent records are only written out from the
+write_inode path of the base inode, which takes the same mrec_lock
+the write path holds until iomap_end.
 
-  exynos-sysmmu 14650000.sysmmu: 14450000.mixer: [READ] PAGE FAULT occurred at 0x22fe9000
-  Kernel panic - not syncing: Unrecoverable System MMU Fault!
+Keep marking the base record in iomap_end.  The base record also
+holds the standard information, which the write's timestamp update
+modifies and which is likewise only written out when the record is
+marked dirty.
 
-devfreq lowers the bus to 120MHz because the Mixer traffic is not
-visible in the PPMU events.
-
-The same change was proposed for exynos5420.dtsi in 2019, and Krzysztof
-agreed to this workaround if a TODO comment explains it, but it was not
-resent. The bus OPP tables are now in exynos5422-odroid-core.dtsi, so
-use 150MHz, derived from the 600MHz DPLL, as the lowest OPP of bus_disp1
-there and add the TODO comment. This affects all boards using that file
-(XU3, XU3 Lite, XU4 and HC1).
-
-Tested on an ODROID-XU4 (Exynos5422) with Kodi on a 7.3.4 kernel
-(LibreELEC), showing the GUI and a video as two FullHD XRGB planes.
-At 120MHz the page fault happened within a minute (within 10 seconds
-with bus_disp1 fixed to 120MHz). At 150MHz it did not happen in about
-10 minutes.
-
-The problem was investigated and this patch was prepared with the help
-of Claude (AI).
-
-Link: https://lore.kernel.org/all/20190319132601.3589-1-m.szyprowski@samsung.com/
-Suggested-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ fs/ntfs/iomap.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi b/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
-index 2f5b8602e020..a74d07ac264c 100644
---- a/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
-+++ b/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
-@@ -248,9 +248,15 @@ opp01 {
- 	bus_disp1_opp_table: opp-table-14 {
- 		compatible = "operating-points-v2";
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index ce916707f69b..8933f432aa68 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -682,6 +682,15 @@ static int ntfs_write_iomap_begin_resident(struct inode *inode, loff_t offset,
+ 		goto out;
+ 	}
  
--		/* derived from 600MHz DPLL */
-+		/*
-+		 * derived from 600MHz DPLL
-+		 * TODO: below 150MHz the Mixer cannot handle two XRGB FullHD
-+		 * planes at 60Hz, because devfreq does not see the Mixer
-+		 * traffic. Remove this once the Mixer requests its bandwidth
-+		 * via the interconnect framework.
-+		 */
- 		opp00 {
--			opp-hz = /bits/ 64 <120000000>;
-+			opp-hz = /bits/ 64 <150000000>;
- 		};
- 		opp01 {
- 			opp-hz = /bits/ 64 <200000000>;
-
----
-base-commit: e8ea0df3106d95bc48a14a275e49946510351cba
-change-id: 20261201-odroid-aclk400-disp1-4877d891fac2
-
-Best regards,
---  
-Shigeaki Asai <y-asai.0816@docomonet.jp>
-
++	/*
++	 * The record holding a resident attribute can be an extent record.
++	 * Mark the record the lookup found dirty here, while the search
++	 * context still points at it.  The writeout of the record cannot
++	 * overtake the inline copy: it is serialized by the mrec_lock held
++	 * until iomap_end.
++	 */
++	mark_mft_record_dirty(ctx->ntfs_ino);
++
+ 	a = ctx->attr;
+ 	/* The total length of the attribute value. */
+ 	attr_len = le32_to_cpu(a->data.resident.value_length);
+-- 
+2.25.1
 
