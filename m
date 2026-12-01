@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105604;
-	b=iTBvLd7hnM48VD7zE1FN9CTaTqz9/lr8jMk0WxsWz1vO36G50uXR2760U3DHkHJQJCpI
-	 px9KqcS3ckpNE04esGqC+lPWGvVTpAVZzX1BhCG/Uh+ElBEiTUP0C/BGW7gIOZBD4oIVl
-	 5FEW7B9+sA9D32k3ISVYB46wcIXGivtTlWNXt6OH+vfdVcgso9qYgShbPpmX2pLyot7Ct
-	 KFPYwtTQrVolAKEqK5yGBKZLeIt++8xezs4pxwS7VXnACapk3jxbhP6baIE5C5/qthJ0A
-	 kk+PEw9kewNAii9kau9xU4KlBUf0w+y/mMAlvlfBoSruKYTo1ieRihQhA67hODRH3AA==
+	t=1796105606;
+	b=xTKySzcbSFqh0sn1JCsATJc0Rp2Joivv+01FSCNRjtR4J7k8M1xwa/bcBQa2aesSJ4RG
+	 WZhQoU1DIKEUlvW8gykupY+xjWes45QhvlIyIRN96tv+fb3IcrTO5YeKA5s8xf9jlszRH
+	 cF5quMdS7Podut90pOKInsxre5idNqKtZU8DShIOeAgf+1eVL/82s5FXYicNwFhmV2803
+	 jJp34348Ln2wtsD8n1IQs7PXSolpxjO8RCy85lUcPoLxtZ1G/RuFkqnZNOU/UVqhMPPJu
+	 IJwdgNEI1pGL2gQIIcthkwCxmugH5IQ5eXfDor4rOAhKjYSMEd7/f1osjlBFr27enpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105606;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=tCFbexf/rxKJRkyGRKgEGLYwC04NAhggcAGjY9asFpU=;
-	b=j1u2B3SC/45YEAB3R/F6nkChKLOrrtXBWnPWAdrwqWAfe/gLf1UeNJHd/IZ+piTeW/2c
-	 IyaXkvRJtIY/u/DaY/3j9R891WOwjC9jhqulRI8ly8SRlOi9Gb7dM6fxjDq+IZ7IP9oxX
-	 tS8zYL6BFYAoHObRChIA5weXYJZIEp7nfnndf+M54WpnrMmQZ7h6ZwjwDfDU+kDtkXFub
-	 mKmuEzfJ3A1gCNwXw/9uEWTXCFmJ0cQSXietUrZxF+RktF/JU6y+9dgq8/LOtCRb0F5WP
-	 EK3WhXRYOeWkPGlDtPGQsJnWYFKnd+V62J1dRDwPx5uvTztfLAjnSvpP3EBHOW5pYuQ==
+	bh=b/SGPNnGT2b/nDEm+6nqNtARt8HFYMxUlSHazupfrdk=;
+	b=3M0XktcCD4opyGJh7vXLXnulGCWStFlYuEtMj5jDgedrXZyLN6Fu1GgimUkRZnUOxIQs
+	 UbxwkpAxkLFRVYlWOs8tC4oUHZHTY0yxga8TwcpcbLlN2fnAt6mLMtthFamQyAyWQy6XG
+	 TqF1rI19L4CWbHz/prKzm6dEzAOLZoLcRa9IxQVY2ar9LtlAy3al7ok+jsH5S0skhm97J
+	 rTxS0dmQB7oHb6ruHUG/WvsU9PNHVIb2AFR1bGl97b+4W4B7EWHjioiBane3mK8Nl91hJ
+	 pdcdoTs+QrR9nHqJgzZL3z4FWa6RC3VE/W/JrX5lpqpA7rQ0IuJcz8rUZHZTTloMUxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FVgPVsW4;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="i/OjwDK7";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DF4606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:13:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3DF4606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5778B606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5778B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FVgPVsW4
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3846d5f54c1so12350701eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:13:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i/OjwDK7
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386ad819860so6463762eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:13:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796105603; x=1796710403; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796105605; x=1796710405; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tCFbexf/rxKJRkyGRKgEGLYwC04NAhggcAGjY9asFpU=;
-        b=FVgPVsW4X3Tnb0vO9vQ+SRs8UmhEwwLKa+Kg2dlPsCjt4/UpbGebwwJumKTUyBG0AU
-         aZ4Iwgd7Qi80rsGl+6GqdjV46MyOVjGPklaVnm+fH18Gtt/4uek0cmCXfuL2r6SIjJsT
-         Uhfw4/eQaqS3QSfFUr5sZrcV5V92bx+0O0XMn7Y71FPCp1xUTKDOEEUlUsT9sXH/STYy
-         +ZtZg57uR+ZV6xUduPC1UedSHSJ6B6jkV8zC8PXSL4OF/6UdefCjshVg3GIgAYbNVIpu
-         1h5Rjn+ON4VMvycEoYOqUwXIxX7unaVjaUOuuczSd5slwFhFFoLd9lGgwfyI06TwU/ok
-         025Q==
+        bh=b/SGPNnGT2b/nDEm+6nqNtARt8HFYMxUlSHazupfrdk=;
+        b=i/OjwDK7dqht10hBm1YPoTLrHk1qKfhaVZU+mmvyEvLWsf6un3pQJOyGUw0YVUULQk
+         wBFBH0dmrSIdiWup5lLzgZF9ou5lRPKvJR8hrS5PF5QRP8C4krNQSjrrCvMk1XSiD/ws
+         rhujqNl4V7v09ik2De3HeBWByHL3/DzIcfpzLLB4baXqXHtmi8HUdvLiSiR4bYpbvB/0
+         TUAaUVWPvCMnh6xH22vFDzCoNqTKApgXlNU4QZnfK7JTZnm6Cymt04T81ssSSgEkSvCc
+         F5O8QYxuFmDVri3ZojI+HGfqUlB5//k9yEZqIycdPj8SfMHd5B8GRlnTjjKWIRb5lI5A
+         Y/OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796105603; x=1796710403;
+        d=1e100.net; s=20260707; t=1796105605; x=1796710405;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tCFbexf/rxKJRkyGRKgEGLYwC04NAhggcAGjY9asFpU=;
-        b=h8tZsm6ygAMDFXSBnQKdgwUgMjjrpjx/NUbfBpfOnAthnUopwYFfzl9CT6Hsn806eN
-         XM9eIq+mn6IQlC91JT3xEN2u6oYf3Gz7wBLxEjToGWB/FgGbybl2qV50xspsXPwwZN3L
-         MicLhPdpYGiLUoxGYvjGEFPznGrPrtjfjm3P8SMQNMl+gwffTNEzvFzvheRBsE4dfmdB
-         G4ftNuWhFrkynYW0E7yQpO5KfXm3HoL/RNEWVd3f22l6mAbQrGR18LrXCAXSd1U7gkE8
-         6xF1lfDPtKkntvlAufE6x6YaekIqYjocZr5tEtu+cWuhhR3OAnlabt2xJ/bdZL8gYtWP
-         MSMw==
-X-Forwarded-Encrypted: i=1; AL+hErF6vys2SPGLiyDqWN15oBW8Ws59C/YBU5jqR62iIr5M63DbJXnBokOhMSIImezzeHya+6DCsGqeTXrKirc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8niT9vusTzr27SPMwz0pTX9D6k+iwbasZi86Vvq/4Cn7NPkRWy
-	RNaC5Tcdqw5qSFPmA58GP0Y+3RKOJt0SFQHngp4jZz7Kf6V6MsCJsTLi6LcUs+PQJa/k8WPN1eU
-	EkhtxF51DuB3mog==
-X-Received: from dyba2.prod.google.com ([2002:a05:693c:63c2:b0:386:9a0b:1f64])
+        bh=b/SGPNnGT2b/nDEm+6nqNtARt8HFYMxUlSHazupfrdk=;
+        b=VMzaO79G72MEzsTxwphiQgBeBL/rIw1Rp4on0VysDnaBAzGppibj7LC+IRwrHtEGOx
+         DHQ0TTRlRxPw4FMYpDUY4GVaqDCekyBmooiRqEyOq99Q/7cZ+tT6/388eqMDgSNy4ESC
+         bWWySpwZlxANIM/8xYwwDDRo9/ldXo/V2+6gxTAlArUgMVmWBHJLFZbQs/P54vTMTSyW
+         FLIduH51FLxK5yt4ecwWvV68SwyqvE9oPOE04BOhdGPU+kT6EkP9V03KJUBoHUyJozrw
+         LW/lYDz2nzzh3+TgHIWFwn8bPMC3Iq5kQSxJfSvLMNIbA2EkOyTZtgpsXuwVpuVzqdKH
+         4Uew==
+X-Forwarded-Encrypted: i=1; AL+hErFvPHLLasRa7TUDIii5wTnfUfM7S22cfiFyb3GyPrD/34uHfno+y/j7hqsKk6rB1eJPHDm++1JCm5rhBS8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WAalqVQ8upW4wws/4NPoGwfJ2/QYsYScoz4ehy9cVM6G9kjb/
+	OE2G9J8aOoSShHve1oGh3qRwSyBjhAs2ntwgnEZG3QA7CXm5YPUBR5zvDEaOWmrYqkpQkWXMbrQ
+	IX0HRLBDrwF4mQA==
+X-Received: from dybmf45.prod.google.com ([2002:a05:7301:92d:b0:386:c9b4:86cd])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:10c4:b0:386:d310:4c1c with SMTP id 5a478bee46e88-386d3104c52mr24144148eec.21.1796105602477;
- Mon, 30 Nov 2026 22:13:22 -0800 (PST)
-Date: Mon, 30 Nov 2026 22:13:06 -0800
+ 2002:a05:7301:dc3:b0:386:ce5a:41aa with SMTP id 5a478bee46e88-386ce5a47f9mr18527341eec.13.1796105605131;
+ Mon, 30 Nov 2026 22:13:25 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:13:07 -0800
 In-Reply-To: <20261201061304.2825419-6-wusamuel@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201061304.2825419-6-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201061304.2825419-8-wusamuel@google.com>
-Subject: [PATCH 2/4] alarmtimer: Extract alarmtimer_get_next_delta() helper
+Message-ID: <20261201061304.2825419-9-wusamuel@google.com>
+Subject: [PATCH 3/4] alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
 From: Samuel Wu <wusamuel@google.com>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
 	Miroslav Lichvar <mlichvar@redhat.com>
@@ -90,116 +90,98 @@ Cc: linux-pm@vger.kernel.org, rafael@kernel.org,
 	Samuel Wu <wusamuel@google.com>, kernel-team@android.com, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add a small helper, alarmtimer_get_next_delta(), that does the lookup of
-the soonest alarm, and returns the delta time to it. Additionally, use
-KTIME_MAX instead of 0 as the sentinel value which means "no alarm queued",
-so expiries of 0 delta can be handled.
+The imminent alarm check is in the device suspend stage, which occurs after
+freezing tasks, preparing devices, and suspend devices. For a suspend
+attempt aborted by an imminent alarm, the kernel goes through a relatively
+expensive operation of processing several suspend stages and then unwinding
+those same operations.
 
-Behaviorally, this means that a delta of exactly 0 returned with no RTC
-alarm set. Now, it returns -EBUSY.
+Register a PM notifier to check for imminent alarm earlier in the suspend
+sequence, at the PM_SUSPEND_PREPARE stage of suspend. This earlier imminent
+alarm check reduces redundant work such as freeze, prepare, and thaw.
 
+This significantly drops imminent-alarm suspend abort time:
+- ~220 ms to ~20 ms on Pixel 9 (v7.3)
+- ~90 ms to ~0.1 ms on Pixel Watch (v6.12)
+
+Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
 Signed-off-by: Samuel Wu <wusamuel@google.com>
 ---
- kernel/time/alarmtimer.c | 67 ++++++++++++++++++++++++++--------------
- 1 file changed, 44 insertions(+), 23 deletions(-)
+ kernel/time/alarmtimer.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
 diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index 686fa12c0cfe..175548ab66ed 100644
+index 175548ab66ed..e582c1c3127a 100644
 --- a/kernel/time/alarmtimer.c
 +++ b/kernel/time/alarmtimer.c
-@@ -214,6 +214,41 @@ static bool alarmtimer_wakeup_if_soon(struct device *dev, ktime_t delta)
- 	return true;
+@@ -24,6 +24,7 @@
+ #include <linux/posix-timers.h>
+ #include <linux/workqueue.h>
+ #include <linux/freezer.h>
++#include <linux/suspend.h>
+ #include <linux/compat.h>
+ #include <linux/module.h>
+ #include <linux/time_namespace.h>
+@@ -61,6 +62,7 @@ static DEFINE_SPINLOCK(freezer_delta_lock);
+ /* rtc timer and device for setting alarm wakeups at suspend */
+ static struct rtc_timer		rtctimer;
+ static struct rtc_device	*rtcdev;
++static struct device		*alarmtimer_dev;
+ 
+ /**
+  * alarmtimer_get_rtcdev - Return selected rtcdevice
+@@ -100,6 +102,7 @@ static int alarmtimer_rtc_add_device(struct device *dev)
+ 	WRITE_ONCE(rtcdev, rtc);
+ 	/* Hold a reference so it doesn't go away */
+ 	get_device(dev);
++	WRITE_ONCE(alarmtimer_dev, &pdev->dev);
+ 
+ 	return 0;
+ }
+@@ -326,7 +329,34 @@ static int alarmtimer_resume(struct device *dev)
+ 	return 0;
  }
  
-+/*
-+ * Return the delta to the soonest queued alarm, or KTIME_MAX if none is queued.
-+ * expires and type are written only when returning a value < KTIME_MAX.
-+ */
-+static ktime_t alarmtimer_get_next_delta(ktime_t *expires, int *type)
++static int alarmtimer_pm_notify(struct notifier_block *nb,
++				unsigned long mode, void *unused)
 +{
-+	ktime_t min = KTIME_MAX;
-+	int i;
++	struct device *dev;
++	ktime_t delta;
 +
-+	for (i = 0; i < ALARM_NUMTYPE; i++) {
-+		struct alarm_base *base = &alarm_bases[i];
-+		struct timerqueue_node *next;
-+		ktime_t next_expires;
-+		ktime_t delta;
++	if (mode != PM_SUSPEND_PREPARE)
++		return NOTIFY_DONE;
 +
-+		scoped_guard(spinlock_irqsave, &base->lock) {
-+			next = timerqueue_getnext(&base->timerqueue);
-+			if (next)
-+				next_expires = next->expires;
-+		}
-+		if (!next)
-+			continue;
-+		delta = ktime_sub(next_expires, base->get_ktime());
-+		if (delta < min) {
-+			min = delta;
-+			if (expires)
-+				*expires = next_expires;
-+			if (type)
-+				*type = i;
-+		}
-+	}
++	dev = READ_ONCE(alarmtimer_dev);
++	if (!dev)
++		return NOTIFY_DONE;
 +
-+	return min;
++	delta = alarmtimer_get_next_delta(NULL, NULL);
++	if (alarmtimer_wakeup_if_soon(dev, delta))
++		return notifier_from_errno(-EBUSY);
++
++	return NOTIFY_DONE;
 +}
 +
- /**
-  * alarmtimer_suspend - Suspend time callback
-  * @dev: unused
-@@ -225,13 +260,13 @@ static bool alarmtimer_wakeup_if_soon(struct device *dev, ktime_t delta)
-  */
++static void __init alarmtimer_pm_notifier_setup(void)
++{
++	pm_notifier(alarmtimer_pm_notify, 0);
++}
++
+ #else
++static inline void alarmtimer_pm_notifier_setup(void) { }
++
  static int alarmtimer_suspend(struct device *dev)
  {
--	ktime_t min, now, expires;
-+	ktime_t min, now, expires, delta, next_expires;
-+	int ret, type, next_type;
- 	struct rtc_device *rtc;
- 	struct rtc_time tm;
--	int i, ret, type;
+ 	return 0;
+@@ -904,6 +934,8 @@ static int __init alarmtimer_init(void)
+ 	if (error)
+ 		goto out_if;
  
- 	scoped_guard(spinlock_irqsave, &freezer_delta_lock) {
--		min = freezer_delta;
-+		min = freezer_delta ?: KTIME_MAX;
- 		expires = freezer_expires;
- 		type = freezer_alarmtype;
- 		freezer_delta = 0;
-@@ -243,27 +278,13 @@ static int alarmtimer_suspend(struct device *dev)
- 		return 0;
- 
- 	/* Find the soonest timer to expire */
--	for (i = 0; i < ALARM_NUMTYPE; i++) {
--		struct alarm_base *base = &alarm_bases[i];
--		struct timerqueue_node *next;
--		ktime_t next_expires;
--		ktime_t delta;
--
--		scoped_guard(spinlock_irqsave, &base->lock) {
--			next = timerqueue_getnext(&base->timerqueue);
--			if (next)
--				next_expires = next->expires;
--		}
--		if (!next)
--			continue;
--		delta = ktime_sub(next_expires, base->get_ktime());
--		if (!min || (delta < min)) {
--			expires = next_expires;
--			min = delta;
--			type = i;
--		}
-+	delta = alarmtimer_get_next_delta(&next_expires, &next_type);
-+	if (delta < min) {
-+		min = delta;
-+		expires = next_expires;
-+		type = next_type;
- 	}
--	if (min == 0)
-+	if (min == KTIME_MAX)
- 		return 0;
- 
- 	if (alarmtimer_wakeup_if_soon(dev, min))
++	alarmtimer_pm_notifier_setup();
++
+ 	return 0;
+ out_if:
+ 	alarmtimer_rtc_interface_remove();
 -- 
 2.56.1.911.g883d8bcb20-goog
 
