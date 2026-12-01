@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137015;
-	b=jqdQ06qaiO2OFgrHYFb3a7ZFLyCVt28hBNFO2GfDIFstRgWxnYoh5Wd+rA/z78k2gDKi
-	 hWwrj+pbBgde2kcNjlirheLW4oba0876HPKawKmKOBlQ2rkZddg/6rqIYys5bPfXxOLy4
-	 1nhVLGdO2LwLaKcNS7k01xheGLGBZPVCBF73pR3BmY3RlCBeNmDSBS0ujaFkRzBYnw5p+
-	 tgG/JX4OeQfg5/OVb/yh5HdfYrPzGcccoDN5zRviFgAkjn5uEGM4PVOQy0Ki6650fHD2N
-	 Cqws3y4VDAh8WpPs7KVkZvYNgVO40TV2nymtLK6e/3eOWRLuK7Nb46a9y/sgDcL8dRQ==
+	t=1796137016;
+	b=aVFtzLVRz5m6DxlJ8pXIxV/Ic2ocIGP7n9YWIJ2O2nFuTLTgEGi2hSHvaI7yCm3oMDuk
+	 Cz/G9bfB2HU0Kb5H61FDmVcjan4Y2ed5Kt0NoAQdvoUdrkyFzFfPlMMEug0dZx73BKFD8
+	 uNNYUgjLJkeyuzkgKVvGWCJmRHWYypSPtXBuIbY5kXI2O4k7HU5wch/kkgk2IPbUKc31f
+	 rD1hGF1RIaDRg6DFIctH10a5wUIBEWKT8RSk7bp1kpDwe0Yl/YoXHf4un73qKmk6TqQ0e
+	 kIELFvUR5LoLflNF+/P1xQfsHnpZ0EdJI/mW20Hw9TsWHSdl34B+id3dFFAxJd0FfEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137015;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sfnVH6Sbig37aqKOecsHiH6gHyI4uti3OowWjbnqEXk=;
-	b=jSo6IorVPj1cHu6RHtMAgG/1NDfz6muI+L5F+2cJZw/DSxukLuFLXAvcA+BRqqdYToMA
-	 cOOkx9fvnk3MBKsp+uQChwVPv6MPtHUuipAuU1N+zOmehoj2AA5ZD7C5rk8D6nTLrnGxe
-	 fE/ec2aOW9REgJTjRIvzWnf0mCiz/pfnIYojkr9RNVeJsb1dteNgQlIhCS1Cx4JzYGJ91
-	 cxTQIVvb6ljRTSosWyC+lse/5pWgr884fWn6owcv2VplIfj15ekQ7pzcUP4fz929qN6g4
-	 AZdVAlPLJCJTIlSgRd5Xno/Ndkdrgx8watE0JU/m0gq33FVR1kaniDgsa2jMgGxBMFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137016;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id:X-Spam-Status:X-Rspamd-Server:X-Stat-Signature:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=u5xay1nlCMMktNDsNCvJxixhlfy+WY3dCX34vBL4F08=;
+	b=4C6+qqt5nLF7DX7h7yGln95uz/x3TYEimM/ZSc/S9QpZL0B9j/lXaUAe4BJ/eeFO2Nsj
+	 qv18f3b7Ffx7YAek5dLTc2whjWIpv+u4hZZkFSioTdwgGBmFrJqdrRVNbh7Z18GBhhGdU
+	 t3wHNkReMNj8nzVaZ/UWAqdzkErDmNFQ7aVXJRsGRB7Tj6wI+9XcrWOOJLsKRpWzsK4sd
+	 6aSaVUJPNURmgb+PofA/27f/YoYyc1CNESFD/kqEylRHV0vVjKU8owEWctniPJZgeKHxe
+	 kvtjp8a4l+1MZWRXoJgkZT9j/SGreM7z/APaF6fvkdrocue9J2Hz3wwa/Tt3Rci9LtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvDkykDo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jBEcTwG9;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D49606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD9A606A327;
 	Tue,  1 Dec 2026 14:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DD9A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvDkykDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 185E91F008A0;
-	Tue,  1 Dec 2026 14:56:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137015;
-	bh=sfnVH6Sbig37aqKOecsHiH6gHyI4uti3OowWjbnqEXk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jvDkykDodCfCssytRSHvcxrEkXMPE3fL1Blke5HRSh1/C2yW7aThlOE5GzGwkOtBI
-	 q2lCYFE7ZS2SuOoIKnlFcBmtTal3H7cISN31UOOqr3QGwt1ayYAJo5ss1LOYToOLSM
-	 y1uPECfmMD1qALibcoTOJbbi6Zvtf2z1i7jV8H8fGvIwt3LklRe8Eymb3/4yxKrvyD
-	 +hwCoTgPt27kUc17UIdQmYfvovkHxQM8/KSkKG9sClte89kMXoq2LTOZBknfgxEpz3
-	 uqtolKglcrV/OY+d1aWy3pGnUFPLKEdlNr+wlW3TbHjWGIygPoB+0GJDgGSP+6bJyR
-	 5pn/kaTfDSkXQ==
-Date: Tue, 1 Dec 2026 14:56:49 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Jann Horn <jannh@google.com>, Noah Weinberger <NoahWeinberger2003@proton.me>, 
-	Pedro Falcato <pfalcato@suse.de>, Peter Xu <peterx@redhat.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] mm/vma: undo userfaultfd unmap preparation when
- unmapping fails
-Message-ID: <aw7cP2X55GmrAO9U@gremlin>
-References: <20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jBEcTwG9
+Received: from omf18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 73746A04AB;
+	Tue,  1 Dec 2026 14:56:54 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf18.hostedemail.com (Postfix) with ESMTPA id 9B5B62E;
+	Tue,  1 Dec 2026 14:56:52 +0000 (UTC)
+Date: Tue, 1 Dec 2026 09:56:51 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Linux Trace Kernel
+ <linux-trace-kernel@vger.kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Masami Hiramatsu <mhiramat@kernel.org>,
+ Frederic Weisbecker <fweisbec@gmail.com>, Joel Fernandes
+ <joel@joelfernandes.org>
+Subject: Can rcu_tasks_trace be used for *all* tracepoints?
+Message-ID: <20261201095651.436e5a48@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,57 +59,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 9B5B62E
+X-Rspamd-Server: rspamout08
+X-Stat-Signature: 6s8i9nrgid7imq5neswamotsca1eath1
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/uYxqg4bJpd4JkSiq0L3utS/J95rKR7nY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=u5xay1nlCMMktNDsNCvJxixhlfy+WY3dCX34vBL4F08=; b=jBEcTwG9VDvCvHKttHAO2XcFNH9DBZcgPf98FWdmc4YKk85s+738PUcQxqVW9zknWHdDG4zBjs6wuZlhP22DCQ4TfdcEOhiC0pBTVuM0XidMdqRha8eL9BH1btPJmI7CCeRzLDq5uNCOT9SZBCMrPOkCAbRTQAcelXcQLA6w6TY=
+X-HE-Tag: 1796137012-949304
+X-HE-Meta: U2FsdGVkX1+hcpUh9zahTUolGEdLPuHDy0LmZWQqNUMskka9+nhxslN9xszueDaqPkDKd5D4bf+JJGZGQTglhhFp8izDMU0EGQe6cqZe9gvrC5lG+arVfmoQ4OHdSOcfkDULnlLTnHhMfCAEQ650BuBegsGFmZVxwA496lY0Ncs1KEdLvzBNgUaRFnTKj0Uefg+Q/Qn+hb62t3wFvRWyO5XBD/5pDbO0ai8D9+BloiLFX09F8ndeZ4MO9h5Mt71MzTnxAxp8mApeOhBetWP8DdbdKu+sFDpXCNvKCCDjdbfYnUCwSVkMAilzUBC9KVu/
 
-On Sun, Nov 01, 2026 at 10:24:02AM +0200, Mike Rapoport (Microsoft) wrote:
-> vms_gather_munmap_vmas() collects VMAs to unmap and calls
-> userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
-> to the userfaultfd context, raises ctx->mmap_changing and queues an
-> UFFD_EVENT_UNMAP on the caller's list.
->
-> If gathering fails half way, e.g. because one of the VMAs is sealed, or
-> the operation fails after the VMAs were gathered, the original mappings
-> stay intact but the queued events remain on the list.
->
-> Depending on the caller they are either delivered although nothing was
-> unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
-> (brk()). In the latter case the userfaultfd context and the mm_struct it
-> pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
-> UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
-> -EAGAIN forever.
->
-> With mseal() this is trivially triggered by an unprivileged process.
+Paul,
 
-Great... :)
+We currently use two different RCU flavors to synchronize tracepoints. One
+for normal tracepoints and one for "system call" tracepoints (AKA,
+tracepoints that can 'fault').
 
->
-> Collect the events in do_vmi_align_munmap() on a local list and splice
-> it to the caller's list only when the unmap completes, because mremap()
-> may already have events for earlier unmaps on that list.
->
-> Drop the pending events with a new userfaultfd_unmap_abort() helper when
-> do_vmi_align_munmap() or __mmap_setup() fail.
->
-> Fixes: 65ac132027a88 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
-> Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+When we added the system call tracepoints, normal tracpoints used
+preempt_disable to synchronize them, but we needed the system call
+tracepoints to be able to fault to read user space and could not use
+preempt_disable().
 
-Ahem. I see this got merged already without any input from VMA people :)
+For system call tracepoints we used rcu_read_lock_trace() and
+synchronize_rcu_tasks_trace() for synchronization. But to handle all
+tracepoints (normal and system call ones), when unregistering a tracepoint,
+we had to call both synchronize_rcu() and synchronize_rcu_task_trace().
 
-The AI slop wave is making the workload nearly unmanageable, so it's easy
-to miss stuff, you are welcome to nag though.
+Shortly after, we updated normal tracepoints to use SRCU fast. Today normal
+tracepoints synchronize after waiting for the tracepoint_src grace periods
+to end.
 
-This gets fixed next cycle when the VMA tree becomes independent, but let's
-try to avoid this for the remainder of the cycle please!
+My question is, what is preventing us from using rcu_read_lock_trace() for
+all tracepoints and remove the SRCU tracepoint_srcu implementation?
 
-I wonder if we could have avoided propagating this terrible linked list
-stuff here. But ah well, too late.
+This would simplify things tremendously if we can do that.
 
-Maybe not possible for a backport but would have been good to explore at
-least!
+Thanks,
 
---
-Cheers, Lorenzo
+-- Steve
