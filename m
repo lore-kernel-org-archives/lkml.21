@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796156050;
-	b=ob4x1T5xNrVRyu5BtQIWCLQR6aeFobXrfwa+EgtuC35Zj9PhVrmeVc+UevJqFpGQ753L
-	 IBNqUNygT9MFtOZH5ZO8xpmCMsQ9CRo0yATlfQeu2N44wdDknPDMrlOiONkUBK7kQCMj1
-	 jXsbCIU+9VgqKDrXWsAfqUGvVj8736ZvdsfbcofdwdNTVAiR3CV9rL0hyPqa4ZwjkVFTs
-	 GaBmY6Wi/PflKRh9HLA8XqoXVcZ9/t9vBwD8bKJfGuE0kExE+3lv7HJJO+96GTiq1sStv
-	 kmqjsVRYLsvxBSjdHBuyw/0wM/rhzcOdlS3IXzN/cbSjE9JJpaXNbU9LX3f+7liF6mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156050;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rAgcqIqOw6zcaQD0GaowJvtaNg3/b1Y5Y23WzFleRQ4=;
-	b=rT4yQ+7xOEfuwWyCGVxCT5hzr/5E0jUTDLO2duDb11bit8Cg9tXa6zMrVbx+kYtmT6BV
-	 /Ki1qxxvcKij/NW2xuDkbtHQj9DyhSbUJa/mtytIZGm5QIwn/0vRlF6i6aLaO+nIAxMDB
-	 e9IVT1BFilYPeA34WfjxO0ueh3xlmkw+Nj57n/fiV5NzfU5LT6+3qkRztLJDqKF11+a9Z
-	 tTOjEkarDizgoey6fXTX9HJkrdiQqQFlfuvvp1VTSj6q7uw069EKNBDTMQzrvqy76hzxj
-	 1fRYqcZNOkRI3NbUIH4ERgwNy4cT+MqM8gZP8HRLxlFvvvqPljQX2eJ+bGangyaXCBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMhWTITS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E505B60A2634;
-	Tue,  1 Dec 2026 20:14:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMhWTITS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156049;
-	b=ofFAL1qQ5i5kjkyEO8nWdrvLK3iKzGTdJec3HMogfLgJFy6l6Up4mwhPVMn8mwbzITyX
-	 kuk/vL0Cgy1XLJYLU8X7vqno5c70jESTtwTAV0M6L+osG7Cta2fxD4G4mUsH6p3mJmmtp
-	 +O1ZwpCWC7kBC9NEtoeBSHFBLIpkw5IS43dqlaxnV7iHkbDK/n9fJpXlONBBC9Wi8WN/I
-	 YaGhOAncr5/YXZWt/MyFIdujtbuaLAu+DXXF7LrtfucOzMFMfkuA5iz/fPAHfxB/jn6/c
-	 rwyy9R/ouhAhKIfq4wL7f1XoISrewcXRmD+Bm1LP4mkLy7c+ZkaVKGTmJrsRBPtyugw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156049;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rAgcqIqOw6zcaQD0GaowJvtaNg3/b1Y5Y23WzFleRQ4=;
-	b=hEvkltGj+JjxmZBqObOpqs4X48+ULlbu2d/VpfTVToSQ506IEOPyQ0WAzSu5FQt1EHDm
-	 J0iT10IPYffLHMNALtkRnzWn259GVhn2QpFJ+OghFW+wkXUNljDPeCNvPA/SECIe3fP6u
-	 nr5XeKIY0HWH5aiP7QcaAvX1pI4k5ZcczZGYR2uFlefxm6hDRs8jwhwd4V3bcjjpLWB2X
-	 rAvJdVRUQGWKWrezdaXrUdzI0Kvk+oAVF/JWdjCUocKADgwWiStp3ZeR6Hd+TR2xDTdOW
-	 VeEwmaFBJGekkQMnPmEn/akr253/KlcE1ZQBcnfwxTK5W18TReurnvKQh88Tz6ZDHJA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796156097;
+	b=joZ0WCQtobMP15AnwbGS97O0/pAPr9MCZPv2yBfj1j1K5KqXgRA0C8xxEkr4d+5W3eCB
+	 KKXR+2fLS6Qs+GaSW3A6QLpCY6LN1jbOzGFLXQvyHyWtrTiP9GLvlkEFn1bXl5jY0eTtQ
+	 K6LGls21sIcKcelafgq3YEX6xTxH9vCmbdoTeAbtLsa/KDNW6ucw4FsqVnqfaM7RpTbss
+	 Lse01ndaCmLJQqOloJrOE6FM8ozDDesBG4nPCsXFnOatfjWgYWMSExSd/fNxr3DjyrftV
+	 IP5vxbC1visUXPUd8qS7gJIDArrjw1oG6FvZHv3ZgH9ew+xcezHEBcCpynsSkPxVy8A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=GNRkiNHyAha/QqwHLkNIvVI8vYNQ2wFAEChQ7sYVw4g=;
+	b=4U6xvuPRiCAp8zWTTmFYQ05lLZnIa031RiEsP2tWRsUp/XLWuSKWG23tn/ne1G8OAhLM
+	 rAXX5Bevw2cln5YSEbxUbzfCTXBH2PrDVmc3lE8PHyzeH7GoPrjq2SZDgM1APxpr8dUjm
+	 opeCtvLAA19TpwywQ2F4iasoPnVZ2grEbX4Hek0+Aw1AwvcyPxD217hLIH4BArZLe2GRQ
+	 9FVWhceFJbJLrFJ7OegsPD6jmTRILnwO6ebVgMlsijeOMUtLQU7rRmuKJSbaDHokfAjAP
+	 KCB/hEeEaCRkWaygRJ8n+8ga7uadj3h6vuc+6MpVMI248DNfcVcIReSbBmEGzvIzrig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=soleen.com;
+	spf=pass smtp.mailfrom=soleen.com;
+	dkim=pass header.d=soleen.com header.i=@soleen.com header.a=rsa-sha256 header.s=google header.b=cIQbng2p;
+	arc=none smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D39F41F00893;
-	Tue,  1 Dec 2026 20:13:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156049;
-	bh=rAgcqIqOw6zcaQD0GaowJvtaNg3/b1Y5Y23WzFleRQ4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GMhWTITSY1kSrWcyITb9+rJDXx2T/ZCiX3I5/m2S/MyfTVudbKXDqrRoHBWZD6ZkK
-	 aDW2lWVynHc9Q8o6/0joz8ZCVF1GXOjl+9ovUuBLr3wLOm/r12P7bWWMCFZylZvR4k
-	 EtLUFL9eqcpX47KzXuyvtymp47oMtzE+9KwRUAAsEPJf4TuobcA3dVRtoNc2odtr/n
-	 GdFfHvckTI2eOH559x9LnRtZxE1N/LI8BBkYxXPFMf3CSPJHhH0oFEUYwR57waLefV
-	 ZrxPogx6FAM3mdC4C1VsWDMbmnIagK7jAUC0h2+WNj3hTBFMRPLReeAPNWvkuP01Tc
-	 hkoDKb6NZBjzA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3D0E34F084;
-	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 01 Dec 2026 21:12:55 +0100
-Subject: [PATCH v6 07/13] pmdomain: amlogic: meson-ee-pwrc: power up
- memories for boot-enabled domains
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0F2606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:14:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C0F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=soleen.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=soleen.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=soleen.com header.i=@soleen.com header.a=rsa-sha256 header.s=google header.b=cIQbng2p
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5ee3e658c70so4084476e0c.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:14:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=soleen.com; s=google; t=1796156096; x=1796760896; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GNRkiNHyAha/QqwHLkNIvVI8vYNQ2wFAEChQ7sYVw4g=;
+        b=cIQbng2p5lPo6mnbnqnnKtArTp6opaJOnGXs4IJux1NkRg0EWiDKq9+48OknfS/YZD
+         45xG2M8/XEX+CcdFBVhMm0FLcpL1mMkAjGbpU4RXJVpuUPwHQcNJ8iqS+bQLwic1BRKM
+         GhciPCVnFiAagiCktbHsesQG9V929mpf0q6JnUJYhXqFssNFB0ockhqpPJZVD9M1rGf4
+         gtranUe2+4AXPxRlD5vv+b1XvQHry0Oyxom8KbMm/kh1l0djxQP9wnS4gRJdogCdNTrP
+         vTsDjem+J+aaZEBvWTQ4Mh0TKFo64VEoX+a/mtTZpG++cu+4UiBsZoMIZp/Knkv7Rgz+
+         MJlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796156096; x=1796760896;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GNRkiNHyAha/QqwHLkNIvVI8vYNQ2wFAEChQ7sYVw4g=;
+        b=tVcADGVvGUpdAV3QPAHMlGWlAGQJ10Y184gJ3f122D4yF8Z8UfhHVlZHdwx9wKCHHq
+         QBgrGOcdz0AAY1x8xfPol6sokzuura5L+Di2GLiyr8AIGfWYlENavwGeI65QggclqH7Y
+         ERJ2DQlQmDuuMp9faNHfsG1AYakNcEROMDKPmh/NT4VLy+z/eQlBWpW4/CXdmESXi99I
+         Z5AfOAvoG5F3mrcNDlLvi3i76/5fA2lWKxR1JetA4VG69ji+52AMtMlg1ZTSuUKogS9V
+         9/w3ZjIB7z/qHdSugMExlqsrMF8OIySY3YtY7qC4HEGmowzv6aO3LV5n2lCODrDH6LWH
+         GMhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwqavAT0KIHMxZH11gQGJBnuuCUjvm2/rhq5pqNpDFzlSFO7nqNO06WjIiFVcQgtEUy33vqKYBFftZOD0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7YSssqOfChra5efgBT4LMFFO1IhylexjzznrRzNNRuVR1ep10
+	6iPoYqCEHfH16vXZcNv1rbnMPgxbcfZQaQHa0GmHfX0Ek0a//jzq9MBSjmLnaKN4tlg=
+X-Gm-Gg: AZFdTZcZ1Id1v9tdkfWrPQLVgp5YoXE2Ipd+9IBYMa8dmoLse7h7iY7oyEOA2/+PB9K
+	OlJCqLg9fhzdSVpWhsX5PR8HjsNlszzSsZqejaWywkRtpud5h6Gg3FsTwDJcw6AgBIYSuNRNfm+
+	7Eua7ow0UkTKk0ZczPxgJjaF3RxAwjUNGvst8G/iyonZeFa5M1CD5qKTbRhNKpc9UeB5NDALfy3
+	A8P7fMDuO+yWktSut731igp1n/5i1cARVzk0xDmoc2R9A8aRM+vLH9kbWYjpYvIuoyGn5RnyiZ0
+	AwN8Ofd4njihr//NyxrSsjFZ0npoxabmicwblnfL6WRM7KmIEoY/q0j28TzsS/HsuN5hav95ms/
+	EqStlxJkqpswwUugh9p/OfB9lNIey++B9JUae1JQFZuZM9KuOV9A0BZMhAxquy3Hm/+0AXminx7
+	QjiQEI2G91dUmrRI4HmZAw7a+ZivgFh4JKdTgZW0fX/Rs5+lfCzVrYI/t0UOORUbXfhwZnFKVFy
+	4kW1h9Vit6p1NNqPuGCRMEBP1Esjp5Bvnk6sjQjuINfXp0lqa/LNyBlirf8D3+qASu5vIxybr4q
+	msrtahhlAAwZh2EZYrUrH61XWgQ4wZdSHHxHyWAtpxpx7gjt4yLajHtGDx3z1xKK8JX9l5GB3Ps
+	2D2KU2mNzr8fKPwTOdTPDFoA+hmAmJpc=
+X-Received: by 2002:a05:6122:792:b0:5c7:a9ee:dcfb with SMTP id 71dfb90a1353d-5ee8aeb7fcemr26067919e0c.5.1796156096275;
+        Tue, 01 Dec 2026 12:14:56 -0800 (PST)
+Received: from localhost (57.233.150.34.bc.googleusercontent.com. [34.150.233.57])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6df8a29csm38364884241.5.2026.12.01.12.14.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 12:14:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,114 +88,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-7-5ccdf57a6cf5@aliel.fr>
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>, linux-pm@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2681;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=2pSroicxmn87L6WpeMI1TQ71NJdXRXfygd9gmAxHGRQ=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/VqrHvycu/NFbDr6NKBa8wS/kW6d/L2sdS2pI37n9M
- 1z2z1/fUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenAEykM4Dhf1aAj+uckN26R05s
- 3tvlLqJ4TiTI9e9EVbsJ5e+O/jm/LZyR4XW5gWqKNqdL9165SUpeii478xcmFZ+ITebYZDhN9ak
- gMwA=
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Reply-To: linux-kernel-dev@aliel.fr
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 15:14:54 -0500
+Message-Id: <DN9O72N2S60H.163WY2UQOKKLG@soleen.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Miaohe Lin"
+ <linmiaohe@huawei.com>, "Naoya Horiguchi" <nao.horiguchi@gmail.com>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>,
+ "Alexander Graf" <graf@amazon.com>, "David Hildenbrand" <david@kernel.org>,
+ "John Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Xu
+ Xin" <xu.xin@linux.dev>, "Chengming Zhou" <chengming.zhou@linux.dev>,
+ "Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi
+ Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>,
+ "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Zi Yan" <ziy@nvidia.com>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>,
+ "Byungchul Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>,
+ "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Michal Hocko" <mhocko@kernel.org>, "David Rientjes"
+ <rientjes@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry Yoo"
+ <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter"
+ <cl@gentwo.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Chris Li"
+ <chrisl@kernel.org>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Nhat Pham"
+ <nphamcs@gmail.com>, "Youngjun Park" <youngjun.park@lge.com>, "Liam R.
+ Howlett" <liam@infradead.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance
+ Yang" <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Dennis Zhou" <dennis@kernel.org>, "Tejun Heo"
+ <tj@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Yosry Ahmed"
+ <yosry@kernel.org>, "Muchun Song" <muchun.song@linux.dev>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Pedro Falcato" <pfalcato@suse.de>,
+ "Jann Horn" <jannh@google.com>, "Rik van Riel" <riel@surriel.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, <linux-mm@kvack.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 00/17] MAINTAINERS: remove inactive mm maintainers and
+ reviewers
+From: "Pasha Tatashin" <pasha.tatashin@soleen.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>
+X-Mailer: aerc 0.22.0-39-g5d7784875be2
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org> <DN9NB8TKFX3K.32Q7JFRX69BHA@soleen.com> <aw8kM-3clJAUhGsU@gremlin>
+In-Reply-To: <aw8kM-3clJAUhGsU@gremlin>
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+On Tue Dec 1, 2026 at 2:51 PM EST, Lorenzo Stoakes (ARM) wrote:
+> On Tue, Dec 01, 2026 at 02:33:20PM -0500, Pasha Tatashin wrote:
+>> So, we will have a data-driven removal process for the MAINTAINERS file.
+>> Are we also going to have a data-driven process for adding people to it?
+>>
+>> i.e., if someone contributes more than X% of reviews over the last 6
+>> months, will they automatically be included as a reviewer?
+>
+> :)
+>
+> Well reviewership and maintainership are both voluntary things, so I don'=
+t think
+> that works.
+>
+> But people who end up as either tend to be those who are very actively in=
+volved
+> so I think it'd usually implicitly the case anyway.
+>
+> In general this series is assigning large error bars to 'are people busy =
+doing
+> other stuff?' so the MAINTAINERS entries are kept accurate.
 
-When a power domain is found already powered on at probe time (typically
-the VPU domain left enabled by the bootloader), the driver registers the
-genpd in the ON state with GENPD_FLAG_ALWAYS_ON and never calls
-meson_ee_pwrc_on(). As a result, the memory power-down bits of the domain
-are not touched.
+Right, I have nothing against this series; keeping the MAINTAINERS file=20
+current is important.
 
-pwrc_ee_is_powered_off() only checks the top-level sleep bit, so a
-bootloader that enabled the VPU without waking every memory block
-leaves those memories powered down, and nothing in the genpd framework
-will wake them since pm_runtime_resume_and_get() is a no-op for an
-always-on domain.
+"mm has moved to a proactive model of maintainership, and as such..."
 
-This is a preparatory change: a following patch drops the explicit
-HHI_MEM_PD_REG0 write from the meson_dw_hdmi driver, which relies on the
-power domain to power the HDMITX memory.
+Based on the wording, it felt like you were laying out a new process for=20
+automatic, periodic cleansing of the MAINTAINERS file based on=20
+participation, but I now see that's not what you're doing, it's a=20
+one-off cleanup proposal.
 
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- drivers/pmdomain/amlogic/meson-ee-pwrc.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/pmdomain/amlogic/meson-ee-pwrc.c b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-index 338f70d77bf0..b3ae5cd7bea8 100644
---- a/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-+++ b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-@@ -392,11 +392,21 @@ static int meson_ee_pwrc_off(struct generic_pm_domain *domain)
- 	return 0;
- }
- 
-+static void meson_ee_pwrc_mem_power_up(struct meson_ee_pwrc_domain *dom)
-+{
-+	int i;
-+
-+	for (i = 0; i < dom->desc.mem_pd_count; i++)
-+		regmap_update_bits(dom->pwrc->regmap_hhi,
-+				   dom->desc.mem_pd[i].reg,
-+				   dom->desc.mem_pd[i].mask, 0);
-+}
-+
- static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
- {
- 	struct meson_ee_pwrc_domain *pwrc_domain =
- 		container_of(domain, struct meson_ee_pwrc_domain, base);
--	int i, ret;
-+	int ret;
- 
- 	if (pwrc_domain->desc.top_pd)
- 		regmap_update_bits(pwrc_domain->pwrc->regmap_ao,
-@@ -404,10 +414,7 @@ static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
- 				   pwrc_domain->desc.top_pd->sleep_mask, 0);
- 	udelay(20);
- 
--	for (i = 0 ; i < pwrc_domain->desc.mem_pd_count ; ++i)
--		regmap_update_bits(pwrc_domain->pwrc->regmap_hhi,
--				   pwrc_domain->desc.mem_pd[i].reg,
--				   pwrc_domain->desc.mem_pd[i].mask, 0);
-+	meson_ee_pwrc_mem_power_up(pwrc_domain);
- 
- 	udelay(20);
- 
-@@ -478,6 +485,8 @@ static int meson_ee_pwrc_init_domain(struct platform_device *pdev,
-          * prepare/enable counters won't be in sync.
-          */
- 	if (dom->num_clks && dom->desc.is_powered_off && !dom->desc.is_powered_off(dom)) {
-+		meson_ee_pwrc_mem_power_up(dom);
-+
- 		ret = clk_bulk_prepare_enable(dom->num_clks, dom->clks);
- 		if (ret)
- 			return ret;
-
--- 
-2.56.1
-
+--=20
+Pasha
 
