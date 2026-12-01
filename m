@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129521;
-	b=zuV4fs20pkNUmGxVBgJyoO2E9Yh2DIhMazjdS/Wm0eOpkLzvMJiCEZGsV7D2X3xA1Lv5
-	 +WY0oQ6BGyP8wB12YDZfZJkfRuqGa7xXJrZkELHyi8l6pVoYwFLvetWm2q3PM+6JR/bKt
-	 dbpl9neUmGco81mOD5jbkP6Xw6eRL9ufCh8WdXt4zh1f8iD8A0yhvrL2sIWdlb7gVMO6X
-	 nMrpoUICkk4bH0rV+c7F/EBcCGAqu57hcZcyGrhsjVIst/8byLcPaYsujtgkJuCdK1Dhu
-	 5KIxKRyEIDIDWM7ShgEF9adJTUAkleWmUeM5r3kngyO1QTGyHW97xx+sZDxpK4w1GwA==
+	t=1796129523;
+	b=si2J5Mu1iAEjYNQBBf8/dUYSIk9O+GDq/lKAi+HXMbiD4aqg3UtPjebZaZPc758K4/Xd
+	 zt4Iudc2YsztksI2L/WWDmmFwUdAUPcULfChko5MUptkAJi5L93XjuV7WUvZsbsXKSXnx
+	 f9Shrbw0KSJyNx1bAQ5nUBrrSKlDrnT1d0ziPv8ummtWTr06/fPimSMKuWyEWKdad1JOu
+	 V28pM3Lsz5qOrgZmDywv3p4OB54fYSuqQiFO37sFeRqC/oOXLHTxhRfwqhTFGYOt6T6+n
+	 t+72AY76RH/z8w2ZduAMf2BLsNhI7ltupWcY/o8Yq9SkSCqpOfRB0K+m56TWwMKoOfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129521;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Ag1LehltU3na2c63VVBqWVytONoYZuzbDe2qkjY/QZ8=;
-	b=a+I2cELg15tqopahj8muBBsfhJuqJX/vYFLxlYt/2iuPALG9/2pNEtylfPpzSbhLSz0L
-	 8/8jhTd3EScrKDiWaLuA0kdeeatZdRUXyol8PDKfWDM9bPmpyDZa7Lcv4GdpRVDhLQbvs
-	 KcKK7JuhhZQtraesJM5/RJOG7QU1NUGJKaOTqJZ70/GwqmaMBS0YSCqnyBoC6UjbznVCJ
-	 AYEeRNa5PKXb+Xrwp/BrgiNwEIFk5Gfs2XeTM5/Of2tJK+trhQPXdUqBEm5RuIxI//hot
-	 FNTuU9e16tWd2UKqGwhSVy19yJh1waowM0UMIHdMDuKLPFK8dbfBUeihqzMoPO+IsdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129523;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=vQor1PQhA37TZI4Q0D7JZBhP1eATeAIyKYG/6jgpGRc=;
+	b=GC42+Kr1t8YGMfmC/a46n8k4KOntPkGlGpD0dcvnw4olqiLWKmk9t6BY1NcZ2gPpk3zK
+	 uF40wWTMgs71ZKOXd5jz06hwlo1ana4UqgdonJjHZ2mNwpvUB2jmWB6tCG6SpKScu5mHH
+	 m7JmIS17frXsb3f9oiVtUA1fMMP8MCHLh6TMDbEBTWg6ntrk/AmhLmK0qDnyJyKZin/dw
+	 OE2H7lIVVfK4g3pjWe89JPLwwBI2iPcB60CV92FUJ8fEXkMsMQyKyDoTaDAvafPwuo5RP
+	 j/Ym1KOQC1KUzvvCieHFJyKE+9uu3gKx5GRBMiCSDsBCCg017c05gqcrtmcwSyza2xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djZKZ7Tv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YUm7VL6W;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE429606A31A;
-	Tue,  1 Dec 2026 12:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6A5606A336
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6A5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djZKZ7Tv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76831F000C1;
-	Tue,  1 Dec 2026 12:51:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129521;
-	bh=Ag1LehltU3na2c63VVBqWVytONoYZuzbDe2qkjY/QZ8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=djZKZ7Tv3kBfHZw+WvGq56nQdhlFmyZ1AP6/XgfhzJerqku2QsC6cSJvIzEk58yNR
-	 /VcuE+hbCjH7voqB96oJZ5ij7y3br37ShfDIAw5ETi4nFouDt5n2M9k+BfK0sIO06t
-	 Ch3OGdPvPpZjn1Ka1s6pedjs/ijm4Ssvc+yJpnju7ojktoFmiHoaFGhn7jTPxv/Jg1
-	 M3toV61wNiPCZJWrsBVzMqD9QA226j18IkTCCORn6fmHED1M3yYXGJX6GxjtMWgD8x
-	 h3OlRVTcA1E5WmtyKV+1Q9rC6XmvaRFdo3v1Ke6Mm9hd1dXeR/dPvLal+6GqoNnwFi
-	 oRA9jyv63wusw==
-From: Christian Brauner <brauner@kernel.org>
-To: linux-fsdevel@vger.kernel.org, Arbab Haider <arbabhaider649@gmail.com>
-Cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org, 
- syzbot+6a0633f11d3fb88860bf@syzkaller.appspotmail.com, 
- stable@vger.kernel.org
-In-Reply-To: <20261120220355.137600-1-arbabhaider649@gmail.com>
-References: <20261120220355.137600-1-arbabhaider649@gmail.com>
-Subject: Re: [PATCH] qnx6: fix divide-by-zero and silent magic check in
- qnx6_mmi_fill_super()
-Message-Id: <20261201-ehegatte-inflation-faktor-2416e6ae289b@brauner>
-Date: Tue, 01 Dec 2026 13:51:57 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YUm7VL6W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796129522;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vQor1PQhA37TZI4Q0D7JZBhP1eATeAIyKYG/6jgpGRc=;
+	b=YUm7VL6W3fyS3TiE2q9IMVIpYwYimJ5lFfitQ4p5bGzBYZ+N67ZkS2eK322dCuKbnHIX3K
+	PZ4iuafxcnmLxL+6ChdyPhqq37PW9tqXLWzpYke30otq78V8pTPkJOVRT5StCR2691UbNi
+	uc3fqFYkxKQpHsl7fw4ZlQulpASClPA=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-272-bSafmIiPMj-q-UuNGLfwbw-1; Tue,
+ 1 Dec 2026 12:51:57 +0000
+X-MC-Unique: bSafmIiPMj-q-UuNGLfwbw-1
+X-Mimecast-MFC-AGG-ID: bSafmIiPMj-q-UuNGLfwbw_1796129515
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DB6941953941;
+	Tue,  1 Dec 2026 12:51:54 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DFBBB1955F75;
+	Tue,  1 Dec 2026 12:51:53 +0000 (UTC)
+Date: Tue, 1 Dec 2026 07:51:52 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
+ co-maintainer
+Message-ID: <20261201125152.GA1044438@shajnocz.csb>
+References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,36 +84,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Sat, 21 Nov 2026 03:03:54 +0500, Arbab Haider wrote:
-> syzbot reported a divide error in qnx6_mmi_fill_super() when mounting an
-> all-zero block device with MS_SILENT and the "mmi_fs" mount option:
+On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
+> Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
+> VHOST VSOCK DRIVER to further help with patch review and ongoing
+> maintenance.
 > 
->   Oops: divide error: 0000 [#1] SMP KASAN PTI
->   RIP: 0010:qnx6_mmi_fill_super+0x228/0x870 fs/qnx6/super_mmi.c:68
+> For context, discussed offlist with Stefano and Stefan beforehand.
 > 
-> Two issues combine to trigger this crash:
-> 
-> [...]
+> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> ---
+>  MAINTAINERS | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+Thanks for stepping up!
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
-
-[1/1] qnx6: fix divide-by-zero and silent magic check in qnx6_mmi_fill_super()
-      https://git.kernel.org/vfs/vfs/c/c882cfcb917c
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 
