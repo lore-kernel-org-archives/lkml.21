@@ -1,64 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093992;
-	b=TKpbxHMgjvAI2JocHUU3NdYJEb+BXWRlS6N5qJVqjKKzZIy6wASltQur7lXdX8C4eTtm
-	 5WSUfl1tH93blCRx4gtjg4YvI+kwyWFoH89miwkU4MILDONraRzE5jJ1fvK7Qv3C5a/Cu
-	 qbWtb68QMZNuCMy4AMtW5bO07Wro/zN4UuY31KZjCd/Fv+z3cahSFMJqxYnSX0MUIWmq+
-	 WhzdujxlcDEjGTuc+Feoj5hsYnWgWssVG4dSCPgWWYorvLI4BQtdrl/ZhT3fAA9ly5uz+
-	 oyRMg5a1H8kUviYv8J6+p2kwKY2u0pw9Nr5ykNUHdppkZn5OXSbfIeiWCpKE6wgh3KQ==
+	t=1796094016;
+	b=X1Zin/t20Wt/2vnnqgDcR+fZYm72ZeVC+mNjuhJl8LqE5BaugGRW1SUsyyUQaOTzC37d
+	 VatuwJWu/3ccVC1OnlZCDLkDGf0QHhjqEysQn50qvk8v3ne/VR+OPwYKfeSgk0hSkIrvC
+	 rLXWDko65FqAvdBfshOgLDeCfeCjOkkeST0kOeH6YqXPp5wecmaVbfBPiP3DRCakItIKB
+	 Ej3hnX1OHT6J0t79I7DSGQeHlwuRrG8x9v/2yW/ZPSMDTeTClJLjwmVVFx8rRtHwyK4Oq
+	 vduxCY9oYMC4prMucF5gASD5Zte9zmGw8JIaSRQwToyyaVzyMmBGQFONVthVdzsRPEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093992;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=izrVgqYfGE65ga3D4+p2utZWJlPYJi20Sd77uHTkRc4=;
-	b=cN2Rs8ZoJr+ohcojAro3r+HqbZledXJZj1vAnaI7x1KqcV7RgPT/ujU8DOz275/gBX2Y
-	 0enw1o0av7idrolVW2bwvMbHsnSZUU7zb1pHpYSFhqnYBlbTRvWG8GSgmBVsEb5PN7thh
-	 m1TJfixZgReygMIVjYEeKsliCpSIyuj5F7423LEoYGb9jIrROHj/lyM3txFJPrqU3oKw9
-	 r5VQYSvmpEBhSRwDAE36qEWIL6xvAVvYtqb3i1QhgU34arYu7AZmh+lXSoN7ISeAofWPG
-	 H3ZaS3CUdI9ZB7TUV1dL8fZwWenNtmifUbbjkmpS7/F/Yw+gagyZt8VzK+MPKZx2ITg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094016;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=CkAyU/Yg3vL7xCSTLAlVNQYUKYnpgz7K2URj0VKK0dw=;
+	b=Fvh0K6LobSWu6rdWgrrg2fML4ANr3k6mkMVYYGzkzQHf62RK/bvRXsziijsW1LJGJYYF
+	 PD0mbB6p7Hqh2rWG9c43WXCYez44Q4s/GbGu0PGWvIszuZIebuq/OnoMN3MbOhW84Vls/
+	 VwDEKQZoWJnqSwM6vXNlgbNJZc3G16iN0N790IDGr3FZXMvQMiTuozcI5xu1qac8CYuG8
+	 wwvQuYeA+uscpBPYgPbVT451yRDDIWnDDYvufwO0XveICEjbaVjduElBZ0/qVLwOmqlPB
+	 dpNKjlGhWiySPAu/5MNikVu3g5Csfc/FBbVuzXOtiNWJHj+7p0TXF63MEFtO+b3TNHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGrsUCv8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrCmQTgT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298CC606A320;
-	Tue,  1 Dec 2026 02:59:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EAF606A330;
+	Tue,  1 Dec 2026 03:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGrsUCv8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5772E1F000C1;
-	Tue,  1 Dec 2026 02:59:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrCmQTgT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBFEB1F00897;
+	Tue,  1 Dec 2026 03:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093991;
-	bh=izrVgqYfGE65ga3D4+p2utZWJlPYJi20Sd77uHTkRc4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AGrsUCv8ez2tXdz8esE2xvZbo5kz/AFjMGVeLcnSuir4SjB/X2zF0QffnCQpaYU21
-	 FGdaQaH/FVeexi+FI7x8TyPjBMEkBj8bZ4XqYR/7O/4I6olmieqkF/uYcfFjt9xyee
-	 sOrB2hBSwPMK2zGGWXo3JKkMKRdVqPbBnmvrfXqYwkZhckzA9/oBkFSicRs7hbwABU
-	 ziRVXYoz25jROobw9UfXTONU8qyOiInogU2soEf0Y/q8Oe+eSSn5lmoZ7fr5QnIrJG
-	 r50hg/zW0xasTIiY+J+m8GnoGun2lr6Pn4RSl3fFQ8KcYl6RzfudwMO+B6Li3rOVmM
-	 pS1yAU85HL1wg==
-Date: Mon, 30 Nov 2026 20:59:49 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Abel Vesa <abelvesa@kernel.org>, Ilia Lin <ilia.lin@kernel.org>,
-	linux-clk@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Subject: Re: [PATCH v2 2/2] dt-bindings: qcom: qcom,ids: Remove unneeded ID
- constants
-Message-ID: <179609398882.4030078.9635891293903193359.robh@kernel.org>
-References: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
- <20261123-qcom-socinfo-id-dt-bindings-v2-2-4504c1ce869a@oss.qualcomm.com>
+	s=k20260515; t=1796094015;
+	bh=CkAyU/Yg3vL7xCSTLAlVNQYUKYnpgz7K2URj0VKK0dw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=MrCmQTgTePzgbmNFoNtqpsz2Vy2RrTtHPboQwrxjHfneaNwtyQz3Id3gTXQbMxj1L
+	 mzMhhxf8hAOI0gVJrB6+8Mp8gNXmA3bJ/3N02GSJqqFSCiyS9wzzgiUue8SodKWod9
+	 n1dR/CZXVVicILuqcJGN6Z0edzFaELkBr0Ruriu7sRcGvQJWnGHThHuJC4CIcjK4xm
+	 ZMsT+jzrD5UC97yTxSmUh+wPBxp2of/5Eo6NIW7bY+sB+nExfDWjHcCEBRct+MQeP/
+	 zOkcQqIUfsK7QczRjBtuCk1v8SzNKNKLnWNb+XpkoHwygTQakB8jg/bScwhzOFWtYd
+	 BHgB1iV4V2MAw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE9A238068C0;
+	Tue,  1 Dec 2026 03:00:15 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,30 +53,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-qcom-socinfo-id-dt-bindings-v2-2-4504c1ce869a@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] net: x25: shut down T20 timer before freeing
+ neighbour
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179609401424.4152033.7199109812614510904.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 03:00:14 +0000
+References: <20261125103153.53012-1-f3lix.dev@gmx.de>
+In-Reply-To: <20261125103153.53012-1-f3lix.dev@gmx.de>
+To: Felix Hoffmann <f3lix.dev@gmx.de>
+Cc: linux-x25@vger.kernel.org, ms@dev.tdt.de, netdev@vger.kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
 
+Hello:
 
-On Mon, 23 Nov 2026 23:12:11 +0100, Krzysztof Kozlowski wrote:
-> The IDs of newer Qualcomm SoCs, as reported by hardware or firmware, are
-> currently used only in the socinfo.c driver.  There should not nbe and
-> there is no in-tree DTS user of these, so none of these constants are
-> really proper Devicetree ABI.  IDs of older SoCs were being used in DTS,
-> thus that part matches the concept behind DT bindings.
-> 
-> Drivers have local copies of these defines, thus these can be dropped.
-> This has no impact on in-tree ABI, but any outside users would be
-> affected.
-> 
-> Note, that DT bindings do not allow qcom,msm-id ABI for anything newer
-> than SM8250 or SM7225.
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> ---
->  include/dt-bindings/arm/qcom,ids.h | 91 +-------------------------------------
->  1 file changed, 1 insertion(+), 90 deletions(-)
-> 
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+On Wed, 25 Nov 2026 11:31:53 +0100 you wrote:
+> x25_link_terminated() cancels the T20 restart timer with
+> timer_delete(). If the callback is already running on another CPU, the
+> cancel does not wait. The callback can then rearm the timer before
+> x25_link_device_down() removes the neighbour and drops its last
+> reference. This frees the neighbour while its embedded timer is active,
+> leading to a use-after-free on expiry.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v3] net: x25: shut down T20 timer before freeing neighbour
+    https://git.kernel.org/netdev/net-next/c/60c044ad1c45
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
