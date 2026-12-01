@@ -1,67 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102495;
-	b=2vpJuZR7HfN+QgMaotCyIl16iE7QoBu+cq83JnWXgGuDD5S77aI73BzMrXyu9K1iQd6V
-	 bVfl91SjNj3LN5CVcgpT9s93b9Md/pgVyUJwVnJMgTcUDnDoqn579Oz2fkChkrD38Bsdg
-	 0tQgdmDrmMMdjwDoE1M6lbMaB+oXTeE8U0iMwCPc/Hp0FkKJosGNOkyvBIpblSytK1k0O
-	 x8tOe063bwnBffch8LH6ePiBi3b2z0s6zU/XoPUtQ/Sg6eLD1nMAtJ4tavRO72/dar9J9
-	 fSfF60rPxdpEItu7k5q7I01rIW2/m9W/fy/mybDRkXgcFWIJk/4xoNossy/vv0mZWpw==
+	t=1796102616;
+	b=aillh5G9pyDmruyc8HVE7+S6wfK/gxeyEmL82Q/pluqDL83X6p9ml1lmmzerQm3KVuhc
+	 SkTX+23Gg32iUEX80TkQb1yGGPsUCsLJIvEH2sVoojRPwGMXM6lfymUye/lCih+Rbgepz
+	 l411NKMA14bjN+h4n8aRqWFpJs6HM/OQSyjK8JjWfFjSjDXpT2bXAcuuxm4EokEa14Wj/
+	 FQr5nCkCZweoXM3JuWiYDNuKWZFM7Sp2ySBXH0NFsibH0uhyT9hQpaMO1OSq9BMqksdXJ
+	 jfPkd4lmyPQAqmmYt6m0peA2wrr24fR+cJEWEJ7Ll/caKTEODS5UD2P1WQlOZ6raAJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102495;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=KuXpbX1gt2t4XwUVhLhMQZa7zbA1erUSkEYikkpkYt0=;
-	b=s74Bl8WRn7YlZQ8SsZm5Ty1mTYNi/G0IImkjjuMwu6Z78FGhxHBVIjbPc6i+O6HSjaJZ
-	 H2g+JCWj1m4hii+ZkU2e2nVKUAHexW2DWNLeehDGHWV+77uDVA+93ElAS+bVEOcri9Qsq
-	 Vd8QzoEQ0oeRf+gUI1RAKw1Cm6zEDgHA2i36MLLP1+B1UBjhXiVCiecvM5SHY9KQsahDn
-	 LW2mtHKmtiZsz/WomCduIQ0sbEQhmYAG44C0hCQZqwowVC0yNLbyEH/j80nzAcOKarZOB
-	 G6TC/hNHAgOL1ZQFewzzr1t8sVEckOjDK0gTfBcdtBlWWyqMbabwqpMEDHXcCAq9HXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102616;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
+	b=FRty+wE2rP+vNeUWkTuSaPsymfYOfdid0RrftDK6uY9an8Km4jVATMWZvbgF5u1MMHZZ
+	 vfygyhAGyW+zknF3zo1HTi+UNEOWENIqhyE3eK86BlGcZq/wqgMN+fN7FXQ15j4s66Xmz
+	 JUCgp4L5VWr4ExDheU1yXghK8Qnuat+vqpg7c+8mvOmAPMcIJN7bzG50yzvfy+onDFGJE
+	 tcftfhUJKs+ZF7z2K4sYKI8Ph6mqW34mGbxpnZd8uzFolUOOMfc2up7tWgxUEPiykVUgQ
+	 bOQz5RgYttD2uugWGWe+yTv6RGmBsfSnXWpOTcihbNHuWbetTJ45PQlfgcYvUjc/4Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=rY0vp9rw;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxJGXRFf;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B20606A31A;
-	Tue,  1 Dec 2026 05:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B20606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46215606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 05:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46215606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=rY0vp9rw
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id A9B53D0;
-	Tue,  1 Dec 2026 06:18:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796102334;
-	bh=r72mkCUnpWxCqWUUqMp6OYdqREnaLPtBKhop6ktLc0M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rY0vp9rwayZe5E+MKAXWCHzUKtebKLjTDMmebxJ68+S9m50n0QZ8yKxQAhb4abhXr
-	 MzXjHVYsAvpQfH6IjBKQYiRjNOyg8v4rjgPy5ULQ9VeXLPakg2pOX+zG8hSsexnhZW
-	 Qo0cE0RwyBdFhWEpJnGr9pCCAxmc8mbZgnByargk=
-Date: Tue, 1 Dec 2026 14:21:27 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Jai Luthra <jai.luthra@ideasonboard.com>
-Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexander Shiyan <eagle.alexander923@gmail.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v7 11/18] media: sony-starvis2: Add support for IMX662
-Message-ID: <20261201052127.GS24781@killaraus.ideasonboard.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com>
- <20261130040811.GF4286@killaraus.ideasonboard.com>
- <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
- <179605595333.15503.5537212855160862455@freya>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxJGXRFf
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so10136769f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:23:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796102615; x=1796707415; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
+        b=oxJGXRFfs/Xp2/VJc2Rq1wGHGWwol1RkxopyrSyKMOwT6yHOaeysnMwiUcEcz1CifG
+         4BzH21I38aFLyQ9WS29TUasgu07b//V8iNXtqZRitqtZ2AbeD6kF388GE4yz0hNgfWPp
+         Z9+nStLNPOsA4r7ohdvdUutjtjeecbcVHeQQS14nUgudbHd8E37qNXQke4xBCqb0MOEF
+         J2LsANgZOpaM1IZot60ebgrJBybFT1UXqsilPXtb5dxaRXe8bdy0bfN2LehYWlwQQbsH
+         c0Vy1/MMoxKFT0jTd1sJEMv029krLl0O1+TWxDc2BThrxyoDPqCPR4n9nKpDlHjRqhNw
+         1gFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796102615; x=1796707415;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
+        b=UNkEmzATAgPzEGvtlT18EYFajyzAfJ0t5XTqATT1dow3OBGi8qId7JG/6ODP4wWRcE
+         8mlelh7/2/L8jlE5PmneOF7Qrt2cvyUlL7Po5I5UcvUCjXIhHVqVz8kPVyt+kJR+qU4J
+         Tu0AEaXyaGHYC8pYJqF+3pYxRVMzyKe5HeQf/gyEnXLXOgmHlZsBE32Elr2WZ68jQwU1
+         RiE7Y7kpJVc1Tb2GRxeqpET9M+I14tr17D82MTkvIsevsuxJvuHXuexw79jR+pObakSx
+         7d3iDD+ONFh6ifE6RIiQouMVIi/mBu2d7Wv8l5JSJV5MOcXOrlnefPzB6OWK1MWryOtv
+         4jZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLKriEFechkY7+HJGFKhmdPW47Eh5B3mJksZwdtEp1DwN/CY7Oj9erKxGnnrF8QcE0dH1aJxRV4GPbeSM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8hkzPypVN1cz0NWqZpfdDcMUOn/N/T2SIIz0/5x2v8AQ7cRdLv
+	cUBCa7eMADYMjr4aNvgtTIGk3NevOjB1VfLN+5b5Vf8oK/MY7niiLOS6
+X-Gm-Gg: AZFdTZdTQcUF5/qH2E03j4K6mkG8+9/s0WMLX2kqpRokQnt4XbG64H17xlc6sHaCeJa
+	QZR8zq6LrwppE0qKpH+BHeQpe3o7ckfOJfJDCpV5jWwvbc3gS3JIefMIIfGMMlgpV0ezVGy8X1j
+	Qgqru2OTmUVEgIl1iCFDOftJ+vfL9uenxXhIYvw5Ra/PyHuqx+XQlcUSL+3RakX7dlIjo1ni2vS
+	TMZVaJnOd8jtEovsPhodI01M7gx0o0qI9nkhK1TjFifPMHutjn7Vesm5hpt7/U/PfILjcSH40Yk
+	p8W0DxnGYaSQaoWWlJOyIMFknxFyIOpJl7l2B0CbQCw4TNerHk2UmVCkqMAc8F/qb6uOWJoCrIX
+	oPiBcuDu1rBCBc01RciavryJKhjMblYnTd1B/YLICH02I1ddpewisq+4OYUyCFFZjq0O92nmOkt
+	KHGCgXZzH7C9OK1ZNk0/WE7uxFZ8SJ1TV2J0SvARpWvc6xxADEkVyEwZsvdnmO+gO2ClJN9Ts/o
+	oPyzWVjTKl3+qgNCYhkyzOPRLaNbJ15xxHzZGKsg44i5TrAGtWp5iLdlZCg6IUYux6jHWx8wqL+
+	5dinqqMhMxj+bn5yvQGsDFSj2mmhc6fa3PnP9jSxKEKNeqIrzQdxd+wHe8zkrAWoGOeMUS5X0tE
+	71eAZfPs57bFh6iw1PF2UUDbprOX5r9cMX37Zpy0B0QVCsmcLliAck7hlr/CzazFyuA==
+X-Received: by 2002:a05:6000:2997:20b0:4aa:d196:f325 with SMTP id ffacd0b85a97d-4abb7f2ee9dmr48837862f8f.40.1796102614591;
+        Mon, 30 Nov 2026 21:23:34 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf62f7sm68464684f8f.13.2026.11.30.21.23.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 21:23:34 -0800 (PST)
+Date: Tue, 1 Dec 2026 08:23:30 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Gleb Titov <dexield.community@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org, ac100@lists.launchpad.net
+Subject: Re: [PATCH] staging: nvec: use dev_err_probe() for reset control
+ error
+Message-ID: <aw5Z0iNWYUVV8xCE@stanley.mountain>
+References: <20261130193540.1510-1-dexield.community@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,270 +99,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179605595333.15503.5537212855160862455@freya>
+In-Reply-To: <20261130193540.1510-1-dexield.community@gmail.com>
 
-On Mon, Nov 30, 2026 at 09:55:53PM +0530, Jai Luthra wrote:
-> Quoting Dave Stevenson (2026-11-30 21:13:12)
-> > On Mon, 30 Nov 2026 at 04:08, Laurent Pinchart wrote:
-> > > On Thu, Oct 29, 2026 at 02:18:32PM +0000, Dave Stevenson wrote:
-> > > > IMX662 is a 1080p Starvis 2 sensor that follows the same programming
-> > > > pattern as IMX678, so add it to the newly parameterised common
-> > > > driver.
-> > > >
-> > > > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > > > ---
-> > > >  drivers/media/i2c/sony-starvis2.c | 155 ++++++++++++++++++++++++++++++++++++++
-> > > >  1 file changed, 155 insertions(+)
-> > > >
-> > > > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> > > > index 27357cc293be..2db9ac28308a 100644
-> > > > --- a/drivers/media/i2c/sony-starvis2.c
-> > > > +++ b/drivers/media/i2c/sony-starvis2.c
-> > > > @@ -8,6 +8,8 @@
-> > > >   * Currently supported are:
-> > > >   * IMX678: Diagonal 8.86 mm (Type 1/1.8) CMOS image sensor with 8.40 M effective
-> > > >   *         pixels.
-> > > > + * IMX662: Diagonal 6.45mm (Type 1/2.8) CMOS image sensor with 2.12 M effective
-> > > > + *         pixels.
-> > >
-> > > Let's sort entries alphabetically, here and everywhere below.
-> > >
-> > > >   *
-> > > >   * Copyright (C) 2026 Ideas On Board Oy.
-> > > >   * Copyright (C) 2026 Raspberry Pi
-> > > > @@ -663,6 +665,136 @@ static const struct starvis2_variant imx678_variant_def = {
-> > > >       .hmax_min_pixel_array = 550,
-> > > >  };
-> > > >
-> > > > +static const struct cci_reg_sequence imx662_common_regs[] = {
-> > > > +     { CCI_REG8(0x3444), 0xac },
-> > > > +     { CCI_REG8(0x3492), 0x08 },
-> > > > +     { CCI_REG8(0x3b00), 0x39 },
-> > > > +     { CCI_REG8(0x3b23), 0x2d },
-> > > > +     { CCI_REG8(0x3b45), 0x04 },
-> > > > +     { CCI_REG8(0x3c0a), 0x1f },
-> > > > +     { CCI_REG8(0x3c0b), 0x1e },
-> > > > +     { CCI_REG8(0x3c38), 0x21 },
-> > > > +     { CCI_REG8(0x3c44), 0x00 },
-> > > > +     { CCI_REG8(0x3cb6), 0xd8 },
-> > > > +     { CCI_REG8(0x3cc4), 0xda },
-> > > > +     { CCI_REG8(0x3e24), 0x79 },
-> > > > +     { CCI_REG8(0x3e2c), 0x15 },
-> > > > +     { CCI_REG8(0x3edc), 0x2d },
-> > > > +     { CCI_REG8(0x4498), 0x05 },
-> > > > +     { CCI_REG8(0x449c), 0x19 },
-> > > > +     { CCI_REG8(0x449d), 0x00 },
-> > > > +     { CCI_REG8(0x449e), 0x32 },
-> > > > +     { CCI_REG8(0x449f), 0x01 },
-> > > > +     { CCI_REG8(0x44a0), 0x92 },
-> > > > +     { CCI_REG8(0x44a2), 0x91 },
-> > > > +     { CCI_REG8(0x44a4), 0x8c },
-> > > > +     { CCI_REG8(0x44a6), 0x87 },
-> > > > +     { CCI_REG8(0x44a8), 0x82 },
-> > > > +     { CCI_REG8(0x44aa), 0x78 },
-> > > > +     { CCI_REG8(0x44ac), 0x6e },
-> > > > +     { CCI_REG8(0x44ae), 0x69 },
-> > > > +     { CCI_REG8(0x44b0), 0x92 },
-> > > > +     { CCI_REG8(0x44b2), 0x91 },
-> > > > +     { CCI_REG8(0x44b4), 0x8c },
-> > > > +     { CCI_REG8(0x44b6), 0x87 },
-> > > > +     { CCI_REG8(0x44b8), 0x82 },
-> > > > +     { CCI_REG8(0x44ba), 0x78 },
-> > > > +     { CCI_REG8(0x44bc), 0x6e },
-> > > > +     { CCI_REG8(0x44be), 0x69 },
-> > > > +     { CCI_REG8(0x44c0), 0x7f },
-> > > > +     { CCI_REG8(0x44c1), 0x01 },
-> > > > +     { CCI_REG8(0x44c2), 0x7f },
-> > > > +     { CCI_REG8(0x44c3), 0x01 },
-> > > > +     { CCI_REG8(0x44c4), 0x7a },
-> > > > +     { CCI_REG8(0x44c5), 0x01 },
-> > > > +     { CCI_REG8(0x44c6), 0x7a },
-> > > > +     { CCI_REG8(0x44c7), 0x01 },
-> > > > +     { CCI_REG8(0x44c8), 0x70 },
-> > > > +     { CCI_REG8(0x44c9), 0x01 },
-> > > > +     { CCI_REG8(0x44ca), 0x6b },
-> > > > +     { CCI_REG8(0x44cb), 0x01 },
-> > > > +     { CCI_REG8(0x44cc), 0x6b },
-> > > > +     { CCI_REG8(0x44cd), 0x01 },
-> > > > +     { CCI_REG8(0x44ce), 0x5c },
-> > > > +     { CCI_REG8(0x44cf), 0x01 },
-> > > > +     { CCI_REG8(0x44d0), 0x7f },
-> > > > +     { CCI_REG8(0x44d1), 0x01 },
-> > > > +     { CCI_REG8(0x44d2), 0x7f },
-> > > > +     { CCI_REG8(0x44d3), 0x01 },
-> > > > +     { CCI_REG8(0x44d4), 0x7a },
-> > > > +     { CCI_REG8(0x44d5), 0x01 },
-> > > > +     { CCI_REG8(0x44d6), 0x7a },
-> > > > +     { CCI_REG8(0x44d7), 0x01 },
-> > > > +     { CCI_REG8(0x44d8), 0x70 },
-> > > > +     { CCI_REG8(0x44d9), 0x01 },
-> > > > +     { CCI_REG8(0x44da), 0x6b },
-> > > > +     { CCI_REG8(0x44db), 0x01 },
-> > > > +     { CCI_REG8(0x44dc), 0x6b },
-> > > > +     { CCI_REG8(0x44dd), 0x01 },
-> > > > +     { CCI_REG8(0x44de), 0x5c },
-> > > > +     { CCI_REG8(0x44df), 0x01 },
-> > > > +     { CCI_REG8(0x4534), 0x1c },
-> > > > +     { CCI_REG8(0x4535), 0x03 },
-> > > > +     { CCI_REG8(0x4538), 0x1c },
-> > > > +     { CCI_REG8(0x4539), 0x1c },
-> > > > +     { CCI_REG8(0x453a), 0x1c },
-> > > > +     { CCI_REG8(0x453b), 0x1c },
-> > > > +     { CCI_REG8(0x453c), 0x1c },
-> > > > +     { CCI_REG8(0x453d), 0x1c },
-> > > > +     { CCI_REG8(0x453e), 0x1c },
-> > > > +     { CCI_REG8(0x453f), 0x1c },
-> > > > +     { CCI_REG8(0x4540), 0x1c },
-> > > > +     { CCI_REG8(0x4541), 0x03 },
-> > > > +     { CCI_REG8(0x4542), 0x03 },
-> > > > +     { CCI_REG8(0x4543), 0x03 },
-> > > > +     { CCI_REG8(0x4544), 0x03 },
-> > > > +     { CCI_REG8(0x4545), 0x03 },
-> > > > +     { CCI_REG8(0x4546), 0x03 },
-> > > > +     { CCI_REG8(0x4547), 0x03 },
-> > > > +     { CCI_REG8(0x4548), 0x03 },
-> > > > +     { CCI_REG8(0x4549), 0x03 },
-> > > > +     { STARVIS2_REG_WDMODE, 0x00 },
-> > > > +     { STARVIS2_REG_MDBIT, 0x01 },
-> > > > +     { STARVIS2_REG_XXS_DRV, 0x00 },
-> > > > +};
-> > > > +
-> > > > +static const u16 imx662_min_hmax_2lane[] = {
-> > > > +     [STARVIS2_LINK_FREQ_297MHZ] = 1980,
-> > > > +     [STARVIS2_LINK_FREQ_360MHZ] = 1980,
-> > > > +     [STARVIS2_LINK_FREQ_445MHZ] = 1188,
-> > > > +     [STARVIS2_LINK_FREQ_594MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_720MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_891MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_1039MHZ] = 990,
-> > > > +     [STARVIS2_LINK_FREQ_1188MHZ] = 990,
-> > > > +};
-> > > > +
-> > > > +static const struct starvis2_variant imx662_variant_def = {
-> > >
-> > > There are no variants other than this one, so you can call it
-> > > imx662_variant (or starvis2_variant_imx662). Same for all other models.
-> > >
-> > > > +     .name = "imx662",
-> > > > +     .id_reg = CCI_REG16_LE(0x4d1c),
-> > > > +     .id_mask = 0x3ff,
-> > > > +     .id_value = 0x296,
-> > > > +     .native_area = {
-> > > > +             .top = 0,
-> > > > +             .left = 0,
-> > > > +             .width = 1937,
-> > > > +             .height = 1101,
-> > > > +     },
-> > > > +     .active_area = {
-> > > > +             .top = 0,
-> > > > +             .left = 0,
-> > > > +             .width = 1936,
-> > > > +             .height = 1096,
-> > > > +     },
-> > > > +     .pixel_rate = 222750000,
-> > > > +     .pix_per_clk = 3,
-> > >
-> > > 3 is a fairly strange value. Where does it come from ?
-> > 
-> > See your request to reinstate the comment
-> > -/*
-> > - * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
-> > - * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
-> > - */
-> > It's the number of pixels per 74.25MHz clock that the sensor reads out.
-> > IMX678 reads out 8. IMX662 reads out 3. HMAX is programmed in units of
-> > 74.25MHz clock.
-> > 
-> > Same on IMX908 where it reads 16 pixels per 74.25MHz clock cycle.
-> 
-> I think for both IMX908 and Starvis 2 sensors, this multiplication factor
-> can be mapped quite cleanly to the `num_of_vt_lanes` defined in the CCS
-> specification (I know these sensors are no where close to that model, but
-> still)
-> 
-> "line_length_pck shall be based on vt_pix_clk_freq_mhz * num_of_vt_lanes."
-> 
-> Which does make me think 3 is a bit odd (in both senses of the word), and a
-> value of 4 might make more sense. We'll need input from Sony to be sure.
+On Mon, Nov 30, 2026 at 10:35:40PM +0300, Gleb Titov wrote:
+> Signed-off-by: Gleb Titov <dexield.community@gmail.com>
 
-4 with a pixel rate of 297 MHz would not have looked odd to me. I don't
-know if it's correct though, but if 3 is enough to avoid negative
-hblank, then 4 should be fine too, and seems more logical.
+Run your patches through checkpatch.  The commit message should
+explain why a commit is required.
 
-> > (More likely there's a PLL multiplying by that factor rather than it
-> > actually actioning multiple pixels per clock cycle, but that's
-> > semantics)
-> 
-> But yes, for now I think 3 is fine. Practical implication of getting this
-> wrong is reporting negative values for the HBLANK. IIRC you mentioned
-> testing the sensor with various link frequencies and lanes to find the
-> value of 3, so it should be alright.
-> 
-> > > > +     .common_regs = imx662_common_regs,
-> > > > +     .num_common_regs = ARRAY_SIZE(imx662_common_regs),
-> > > > +     .vmax_default = 1136,
-> > > > +     .hmax_min_link_freq = imx662_min_hmax_2lane,
-> > > > +     .hmax_min_pixel_array = 990,
-> > > > +};
-> > > > +
-> > > >  struct starvis2_model_info {
-> > > >       enum starvis2_type type;
-> > > >       const u32 *codes;
-> > > > @@ -693,6 +825,26 @@ static const struct starvis2_model_info imx678_autodetect_info = {
-> > > >       .auto_detect_mono = &imx678_aamr_info,
-> > > >  };
-> > > >
-> > > > +static const struct starvis2_model_info imx662_aaqr_info = {
-> > > > +     .type = STARVIS2_COLOR,
-> > > > +     .codes = codes_bayer,
-> > > > +     .num_codes = ARRAY_SIZE(codes_bayer),
-> > > > +     .variant = &imx662_variant_def,
-> > > > +};
-> > > > +
-> > > > +static const struct starvis2_model_info imx662_aamr_info = {
-> > > > +     .type = STARVIS2_MONOCHROME,
-> > > > +     .codes = codes_monochrome,
-> > > > +     .num_codes = ARRAY_SIZE(codes_monochrome),
-> > > > +     .variant = &imx662_variant_def,
-> > > > +};
-> > >
-> > > Given that the media bus codes are the same across all variants, it
-> > > could be nice not to store them in starvis2_model_info structure.
-> > 
-> > Agreed, and I've just made the same comment on 4/12.
-> > It was keeping the code in the same style as the original imx678,
-> > although it was largely redundant there too.
-> > 
-> > > > +
-> > > > +static const struct starvis2_model_info imx662_autodetect_info = {
-> > > > +     .variant = &imx662_variant_def,
-> > > > +     .auto_detect_colour = &imx662_aaqr_info,
-> > > > +     .auto_detect_mono = &imx662_aamr_info,
-> > > > +};
-> > > > +
-> > > >  static const char * const starvis2_supply_name[] = {
-> > > >       "avdd",  /* Analog (3.3V) supply */
-> > > >       "dvdd",  /* Digital Core (1.1V) supply */
-> > > > @@ -1528,9 +1680,12 @@ static const struct dev_pm_ops starvis2_pm_ops = {
-> > > >  };
-> > > >
-> > > >  static const struct of_device_id starvis2_of_match[] = {
-> > > > +     { .compatible = "sony,imx662-aamr", .data = &imx662_aamr_info },
-> > > > +     { .compatible = "sony,imx662-aaqr", .data = &imx662_aaqr_info },
-> > > >       { .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
-> > > >       { .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
-> > > >       /* for non-conforming DTs that rely on runtime check */
-> > > > +     { .compatible = "sony,imx662", .data = &imx662_autodetect_info },
-> > >
-> > > See my comment in 04/18.
-> > >
-> > > >       { .compatible = "sony,imx678", .data = &imx678_autodetect_info },
-> > > >       { /* sentinel */ }
-> > > >  };
+regards,
+dan carpenter
 
--- 
-Regards,
-
-Laurent Pinchart
