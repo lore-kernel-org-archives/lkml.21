@@ -1,94 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168458;
-	b=btmw4tAuNIqsv1sZWp873kqAzBY3zLXl4b/MpVWRozHASeWUTwax2hfDRG/wz6fWU+CJ
-	 Y75cy/mMHeKBS7Vq4XPSWlFRkbGM03ZKePajaVy4u9Lr/1UcfgXMGnMQ00YoYz59g6hWF
-	 VCPJ4toEWHFBdtBI7BAe+VbCWDjgGQy7yQvw6WxccmlzgaScEKHmQE9nrL+2fpAxrGe1s
-	 ev3k2vwcTMp8BkgqZWpcewbGuacBbV/BmaHqM7iCjdhe7AiX+kzUplCjlC68ubnN8irhT
-	 ypGsRhahEp32nJXc0DFgso4kSn1tjbUlMbNAwSXnWHV/54PGYG+ZEEnHRNoop4xCGEg==
+	t=1796168465;
+	b=MXnCHkjbpJkWMp7KY6O7Mqvk07aSmohATEDg0XxR9a7vSbRG72l8TXCDs01RhqGdIOcu
+	 6rLXVDXy/CEHg/IWBpJZ6U1lSl/KnP0tPSbMAe2gRR0GYLLj6GoQenccCJrBUFwhcf6gv
+	 84M3CAe+Fo+PhgkwWIUm51IpevkMWWAiGYFC1UGKdHeyJA1GND5iMUZ/ewqna33iTuAf+
+	 15r/Te6e5KOOlS3sDMQTAWltm59eA3SZ4ZdtEc6q5GiCuusiNABYtYn8/k3XfnYutxW0a
+	 TLBRXUErjWT0zsANhDs11U3N3lW+fQrcZiGfkXcs435UzmtXPjBLvTfJLJ4CCQDspng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168458;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
-	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=5oT4I/IDVFHuGQoeCxGBeOBaCok9indgcQ46VGwa3JI=;
-	b=YUf65Xrqlgmfiq23SzFShLhhcNVg9u0cfhFYcJGSHl7PSWUhA/oeQGMyIlRSZT73OAnS
-	 hMLwUR6LfphRYhtMgQEiFsKxIKXwMg2E/HucJB24y/b8jzfBJgssccUC9mJqQyE0LfzmP
-	 0O5QCt4lISaMdT4cMWeJMNW26AVZuJPUBZ/SFTWn9CYfpyjBt1VRbNl8TO+f7Y8ABe5yv
-	 VGJzg8kvMEqzlK7GykQ60EBibIDZFdjo1agnEZKovZ69WhyWFQMek2POsEIKuBKLRgRqQ
-	 3e88+tkYW6I/hI+1hdoo2EWYgIG/jJf5cqwsyDStByRfxND2iDvTA1ueFi6ViD40skQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168465;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=rfjoKy+e/oFhJEGHnH2nnCsWeg27rLvfQVnhatXMLxo=;
+	b=lOGh02LkQQTCoFEEyOtidgVMd7vScZSjKpIgpmVf6G7lqxedUB8nrw91buoZ/tuJMbLD
+	 UxT3ztfxVAJjJmyLBrqe4Lv13BcDCDLgyKVWA7zeNHKKFxnno30rnsVGvFA8hXMc2FVPF
+	 kjh7YKZFhxE/wEpYkhLaZS1EafIwC7ratXXreNr7VplEIerBHvpshxNlSljo1QXPNoBFL
+	 XiRIDbI3Tk3IaxEX7VD/Ippb4gAfW7Y0D3fNqw2Y2y3Z9WvIUBg8SBO2C8a5wHP5Hr8QP
+	 G0sB9Ag1SvACqDc4nAFthgqtGgsH5K0r5N16N1uL63uYoDMkiRPDZ7O+6PP7CDe1RYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=1qvtXIkM;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XhT4sSk6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="1/nqMavU";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5C7606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:40:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B5C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E048F606A32F;
+	Tue,  1 Dec 2026 23:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E048F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=1qvtXIkM
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id YSUNxysLOOOJnYXSzxH6VJ; Tue, 01 Dec 2026 23:40:57 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YXSyxK0IwGh2BYXSyxF1tP; Tue, 01 Dec 2026 23:40:57 +0000
-X-Authority-Analysis: v=2.4 cv=Aszu3P9P c=1 sm=1 tr=0 ts=6b0f5b09
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=xpxefOxew168TlSVL5YA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=5oT4I/IDVFHuGQoeCxGBeOBaCok9indgcQ46VGwa3JI=; b=1qvtXIkMWIlo
-	45uj68kyyHm3rPZ5M5nuINEKGN3RVjGx5HBauR6D2pjKa/5z1HEr7d5eKfE0JKZvLZA017HTNR42W
-	RxZYYoUHTbpJ6oQxJeGdPGpqzgZHTfrZWNJjcIM9q4yKVoGn3TJxRwF0e6k1yQnoHD2QZtzscgrJT
-	G4ivYE4BcZwbFD8+ZxFzrDbJHeSWV/ooXnHJ3/NndngetSMcSEJ7tyk/Q+Tap6wDtwBJ9qy0p0UC4
-	PKeFCswKlYUUpE1kyMp/SZiXA2CyvunhH8LIlqxgzCfJS3S2HUEmG8OqrkvuJDUKA22wPlaoVPYoB
-	pgD/1ikLFuoGV6/24HacOg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:43040 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYXSx-000000035Qx-05dd;
-	Wed, 02 Dec 2026 05:10:55 +0530
-Date: Tue, 1 Dec 2026 15:40:53 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>, Marc Zyngier <maz@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/3] watchdog: max63xx_wdt: Add support for specifying
- WDI logic via GPIO
-Message-ID: <4c3fd749-d013-4b7e-95ce-2ddf5b59447d@roeck-us.net>
-References: <20261124050118.87944-1-pepe.schlehofer@gmail.com>
- <20261124050118.87944-3-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XhT4sSk6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1/nqMavU
+Date: Tue, 01 Dec 2026 23:41:01 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796168462;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rfjoKy+e/oFhJEGHnH2nnCsWeg27rLvfQVnhatXMLxo=;
+	b=XhT4sSk69kpEfQCNLhV+yublzyroXn9ucqZnH7LgTPEWvuydSe++t95+MmmizLRMNwTK4p
+	A2wYD11NHCmmOSg7PhUILZhIoTmE5ixd9xGOvczDBr5rndSKXwgmE5A4wBESrcJlSgZSd/
+	F4Uae3+KOmdULL8NEwuzBw2Hw+yX/0Ni3Q7RLXNiAuMAmgOk6/gfV7zxn0XjNUWLlt/VQf
+	C6U7iDjK1ACjHnORGiB4+AWDKlvxuOHQ0MJ6uDqD6i5lDzdjdaPBDHU/YDTI4ifmgLRUp9
+	GvUgOLR746kDzyYXTqc6J2bypigA4lfrJgrkD1CVaVr791ZR0tKBaIQN6ZU0XQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796168462;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rfjoKy+e/oFhJEGHnH2nnCsWeg27rLvfQVnhatXMLxo=;
+	b=1/nqMavU0XA1+9chJIWrr3iErMWjsMOlG98tuGraZ8AjRQkBZD1OuJTY7i7sAli5rPTMkk
+	2pIbCrkbp79+Z7Dw==
+From: "tip-bot2 for Bill Roberts" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: x86/mm] selftest/x86: Test ARCH_SHSTK_UNLOCK
+Cc: Bill Roberts <bill.roberts@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261102181708.29178-2-bill.roberts@arm.com>
+References: <20261102181708.29178-2-bill.roberts@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,48 +79,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124050118.87944-3-pepe.schlehofer@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYXSx-000000035Qx-05dd
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:43040
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 58
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPx52MmD6kZo6Xf6AXUcbJ3spdgewmgQ9QWAWT93IhiMI3/PqJA9Od/70cCD0GugR69AE2qBDWCoOEbp2xbFV8RTgR02jS8YTLNzc4bM9JeyCXoUSCOI
- RPDPRaDVsylb8meSTh3IAm/ydQY1ks+k6p3Bt+aE1ia0oaQ4NOSU6ADTZokgURs24edw2cB0ZVSJdFybwhXknJQRIEbrHDZpjIu+KRD4ZmuN+1kt52do6bts
+Message-ID: <179616846100.1190409.6305092538807515696.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 24, 2026 at 06:01:17AM +0100, Josef Schlehofer wrote:
-> From: Pali Rohár <pali@kernel.org>
-> 
-> On some boards the WDI (watchdog input) pin of the chip is connected to
-> a GPIO, and only the SET pins are mapped to the register.
-> 
-> Take the GPIO from the optional wdi-gpios property. When it is present,
-> ping the watchdog through it instead of the register.
-> 
-> Signed-off-by: Pali Rohár <pali@kernel.org>
-> [pepe.schlehofer@gmail.com: use wdi-gpios, request the GPIO as an output
->  with devm_gpiod_get_optional(), ping without the lock, include
->  linux/delay.h, update the header comment]
-> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
-> Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+The following commit has been merged into the x86/mm branch of tip:
 
-Applied.
+Commit-ID:     76b8d9c0594c138fb9b10887a50b1834efa974f0
+Gitweb:        https://git.kernel.org/tip/76b8d9c0594c138fb9b10887a50b1834efa=
+974f0
+Author:        Bill Roberts <bill.roberts@arm.com>
+AuthorDate:    Mon, 02 Nov 2026 12:17:08 -06:00
+Committer:     Dave Hansen <dave.hansen@linux.intel.com>
+CommitterDate: Tue, 01 Dec 2026 15:33:26 -08:00
 
-Thanks,
-Guenter
+selftest/x86: Test ARCH_SHSTK_UNLOCK
+
+Test that ARCH_SHSTK_UNLOCK can't be called from normal (non-ptrace)
+context.
+
+Signed-off-by: Bill Roberts <bill.roberts@arm.com>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Link: https://patch.msgid.link/20261102181708.29178-2-bill.roberts@arm.com
+---
+ tools/testing/selftests/x86/test_shadow_stack.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/tools/testing/selftests/x86/test_shadow_stack.c b/tools/testing/=
+selftests/x86/test_shadow_stack.c
+index 3d6ca33..cbe7ca4 100644
+--- a/tools/testing/selftests/x86/test_shadow_stack.c
++++ b/tools/testing/selftests/x86/test_shadow_stack.c
+@@ -1059,6 +1059,14 @@ int main(int argc, char *argv[])
+ {
+ 	int ret =3D 0;
+=20
++	/* Test that ARCH_SHSTK_UNLOCK can't be called from normal (non-ptrace) con=
+text. */
++	if (!ARCH_PRCTL(ARCH_SHSTK_UNLOCK, ARCH_SHSTK_SHSTK)) {
++		printf("[FAIL]\tARCH_SHSTK_UNLOCK should fail in a non-ptrace context\n");
++		goto out;
++	}
++
++	printf("[OK]\tCouldn't enable Shadow stack via UNLOCK\n");
++
+ 	if (ARCH_PRCTL(ARCH_SHSTK_ENABLE, ARCH_SHSTK_SHSTK)) {
+ 		printf("[SKIP]\tCould not enable Shadow stack\n");
+ 		return 1;
