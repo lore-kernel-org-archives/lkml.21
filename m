@@ -1,111 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099016;
-	b=3ItrjCwsz9BFchTIJukZd+MCeKNsTMoM4qGu9P2KUT1iQY0xwAMv8NNt1DPVcQ52Mhve
-	 KxL47ZyulgTL/O6YyshcKCO1+02ChJCSCPf3rk35c7m9h4d31msUQaWpFyNtixvzn0sfP
-	 G0pW3sWDSR0o8Wqh5n0hn6XIlPWLZM5yCE66WYt4NYmNCkeLB1sigVp5J1ZXoXlJiBhEf
-	 bq9l7ugheTlej7zNAnfbFIvmPcCy4if2KElEDRlPu94IJuNb6Chj2cJwBDDlzvpvSlRas
-	 LSBm+bRf65GtXmqOKQqWs0bVPUNoZVBch8zjnhMYk7KnSyz08IlbE/KAtHDDo1Qqtvw==
+	t=1796099029;
+	b=g4Jlndwei5pyYy4//YU99zYhg0LKwS8gOhPsV0GDe7h/R5JFW5AS+zThroq2hsj/evb8
+	 WgKuLYjBUkYb8e7e3R2nJHClVg+JtKwuz3/Ee1i3Se/yPW33yhUEM15+VNrj8OcIM7g1k
+	 7Da3LyVKQrbLAwMLmgpXkoFmFmcNoL51l6PR9A/Ty31Cj+1S4194muQ1F99oIxfe22X24
+	 xv9KID3ImWTDSouUiy/GqcUgfRJscnu11v0zNdfCSxAiyLoLweh7+7845GH7AMXwR5hR4
+	 bXumewr/Kulxgf84mouAwvIXk/NjkHUb39x2J3JRFolAPMDv58HM6n26lOWS4vcqbLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099016;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
-	b=rmdzhZKVlIbROjsbEjz+IRdL9v78GQVIrZvGkN9GF1HDBa9s7Bbfyo+QIJb69vPETdrf
-	 QnpUDuTU2paOPvsIscz561ogBJfKgYDazipC7MXKytg9IDhvCrpLDQ+OXpW4fhNBvuEg2
-	 6WxmL7D/B9LsGBGu7tkMJzHY/mwGvxWvhSigM2CRc/MtOuEzcP86rOmO8aus6/82QnKyr
-	 dO0VjuJYIA82Kd+wH6ebwfebCIOaMC/QCms3Ysm1YCX+H5Kch3MTJE9n5IADkuypUBNsb
-	 QoqJbVoBIHqx36ct21GOIiX59RQvD61y3r/ezb5FGaEsc5YwtHjfQH/6928XWm+x09A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099029;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Cc9WP2M7ilCLKH5nq6B51jgpM8ZnJcFzegcnKxUJHBk=;
+	b=5ZqnV+m98TobgtfCT5rwUSga7ikFauMa9oQksQs/spAsLSrg2E3xMWAYj4KStEyzul9i
+	 Odf08AO4IfpcX3jPRFUPbVO5YQNssFqNvZOmiLy/NkVcslCPw5vX8tsCTvUaktS02MvAk
+	 EzWJ3b99EZLWBwsxxgxsty2XJ76ET2KwhjTVUZGR8lkFYBqhDKPSMeKrYvPHVoBoP/jxX
+	 nzez3WIqwlljAB+bNP2hxAbIAldoMG5lwxtE+bLxBFgMGuEyj27wCjOH237h22M4AB/p0
+	 iK8NJgViusoBAsFrRswJZ7Y6Ff/yGZJuqIt3KTWnL2VGWGnmwkjjACb4FbUpVDlknRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nbZdCQAD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPy83lwb;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViAcqhtH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BAE606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85BAE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11FB9606A31A;
+	Tue,  1 Dec 2026 04:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nbZdCQAD;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPy83lwb
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Kp73644287
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 04:23:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=; b=nbZdCQADtC4mmkRC
-	3ccF0B5/PO6KuBZwee7RQiPkJGkgoKD51FyQvDGcLk3XqkAbbVAOsqlx/y/zFpyt
-	nJUdJlBLtPd1Xee0bWWhOS3UoUl9cZt4uer3DIaP6E19oDRe1OAhMdaKcB5gRwJq
-	qrxNZLWkctEdOeu4/FcHOv3X/qW+jbd4YelN097BlNlKZPSxkzDY/taoEpmuGVSk
-	M1HmTQnaBr7pVVTBXfmrxAvePEGYXeQSPrMs5k/TAhbP7Gr4qaai3xr2QWjvx2g4
-	pxHV9t0H9ZKfsfqkGMd+2QbQCI99Agc9AN4z2Hx0LdgBgSQyZvz+pK1xIEOp46ln
-	J7FDSQ==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98udbjs0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:23:34 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so3312925a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:23:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796099014; x=1796703814; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
-        b=FPy83lwb6BdgloBpfXx790Op8Tu82gzm2d4PTLafessQNxHhXwgBaMmeIaWZPwir+b
-         ufdSkU2OvK/OZeGeqdpihxPBh9WFg0k14yBiY6p0KDhzahMc6afP/oKH/I//oRrbtJwc
-         +qj8WQC1tRYoChCgYE5FgZ+ecy4xzdeJWhkoZHFduhOmyck8RfmvzqDfM8olVVLr2sme
-         1wgJLnc7YEI9W8y/Os2CYAoME6NM4ptCdYsLlOjK/S3cjFzLGEFds90zl9eVXAeSwcJj
-         79JjTVGuscax5+shyqdMKN+Q2YGA+4knyGto/W1zAjJV1Te4RhM+6LdGGa6d/i5SRDwo
-         Iieg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796099014; x=1796703814;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
-        b=rd31nwlVZcerbPZcWlN2n4+0Rfw05rRZoE0BYCV5MmnlILw7jQG80WG0N4pgDMcL8/
-         vdN1v6qeeLTxWNZ2Mje0viUX1tmnUg1tyH6UgmRlT/HJkV55kSFz6Ch6wiBh/uaJPAIO
-         GuL4rRpgB2yyeBY8hyD6d+JBOEmeRxd6kDGQknaCNVmoSoqWRBJN17CYC+4lRBniuadj
-         b5wJpEWX7hCYX9bh49d2vKjIrJWF61TFZr+Sd0A41aq7YVybwtdUTTx5TryMiHvy7EYj
-         Hwysi7Aj4q2KWmpFPmB81mSRmzqMhuN/oz9mVEvJJGk4U8EGHT7Jo7xvdpCVm3Fu2Ycu
-         R7kw==
-X-Forwarded-Encrypted: i=1; AL+hErGHjfEY2OXosAu4AAyKpe7s8DSxQpgdmhJralmNOilJITUnyk2SkA+pmMHdDG3CXZceQcC+2MLnOOK1lvg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+A28MMF7o8IH7dwImuxqttRX41yxSKeNNSLGhYv79TV0lOL131
-	sj29QBywjZdYaXehkjxOws26AO2YJZJTmRlYEasqboaiBjTsl3DDbcewqNvGfzJ/Fn3DMs0j1Ou
-	65GobSxIOAbnpcAliAUG301bfkZmFnr0fwDmydmswdNK3cJGUtEhZCdAgGJjxnk9qGGk=
-X-Gm-Gg: AZFdTZeXtP+WSUDFThu4tewGITKoiw05mW0+k/6HwhsqW9rn7/1Rig/T/p7h/gCaC2F
-	IrByzJpjFSBr3lf2oemvUpdsEVZACgtxV/IaoZJ0CBRYJea51cCQOt/f2kyAClHCq5pQsIMnJKD
-	fHXghQxHiLQD6QmagOCxQHISpVGRrpJx8Ck+O1WojiPFBwQbw9cPsyUUnLr9F1efPA+odxehx2O
-	bGbHfGYMlnhNASQ7ydPyZZwOvrn43LQP5h1Yhpk78Q2gJjM/OaQNp+tTLFzlVu/gkvyB0jE/NOg
-	mKbTqBdiU/H0mmCXufM3o1Yfyb0MzDs7drWsVugPjLeM8q2/hwq0o203jnbqhAIg5IIrV4dmFtW
-	lPUuEUAASLUBGgZFUWxnmxVICcOCSH0V4fqG7fpJ0cWviWR9aC4e3T53VADUKTRTx0S3qjcBkKM
-	c30XtWROuJJPjZnLWXOx/f3loYbDR04v9Vlsl3vLOXZdLf
-X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207577a91.35.1796099013945;
-        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
-X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207543a91.35.1796099013462;
-        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
-Received: from ?IPV6:2403:6200:8872:d30d:4166:bb69:f86a:b5e8? ([2403:6200:8872:d30d:4166:bb69:f86a:b5e8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b457a58d04sm24510906a91.0.2026.11.30.20.23.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
-Message-ID: <4dca2612-b841-49d8-929e-1c76aa46ad15@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 05:23:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViAcqhtH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A36631F0092A;
+	Tue,  1 Dec 2026 04:23:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796099028;
+	bh=Cc9WP2M7ilCLKH5nq6B51jgpM8ZnJcFzegcnKxUJHBk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ViAcqhtHZOzEp3nFA0WQsr76Xba3iudIe4IjR3WaJrulZyQRut5PLE0hpCgazBGn5
+	 KD2ApPcAY96A8fk8DDcNBONDANddSS7KM00cm5jK1F3NwwJPfbFT30fjBxINk9PK34
+	 V9re/PWwtqWlbj9WlQjJ3gbHuSc/1P6QqWQN9W2ycS8nKUMqWRZ1KKwQ+eYfnTp7Kp
+	 qG2CbP69ixjmBBAq5a3qdFc4hbCt4WBEMZYRQN5tjoaIYaM4vwlxlisRY9NtkqJPIw
+	 ZTWJRiIzYH6hY5vLr7X0SkA+saY3DCwbr2mDlSlarc969y5F1I75GmIHpSTnob8Qdb
+	 jrjuvcjx3oGRQ==
+From: Song Liu <song@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	peterz@infradead.org,
+	tglx@kernel.org,
+	frederic@kernel.org,
+	paulmck@kernel.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	ojeda@kernel.org,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>
+Subject: [PATCH v3 05/22] bpf: Mark the bpf_mem_alloc fast path helpers notrace
+Date: Mon, 30 Nov 2026 20:21:44 -0800
+Message-ID: <20261201042201.3199928-6-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,116 +86,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
- ethernet ports
-To: netdev-bot+sashiko@kernel.org
-Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-        matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
-        woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
-        jensemil.schulzostergaard@microchip.com, ansuelsmth@gmail.com,
-        arinc.unal@arinc9.com, Landen.Chao@mediatek.com, dqfext@gmail.com,
-        sean.wang@mediatek.com, daniel@makrotopia.org, marex@denx.de,
-        john@phrozen.org, netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org
-References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com>
- <179545031306.3135.11482802242328622537@kernel.org>
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfX2eBE1hqLHVrp
- QjGuNZtDoCC1SZsz3yKx07R0tKTI+zK/3ezNS+8SNgjM0GZ6tXSzmPHtGv1Eocsc8jmnNvv3x/q
- Hvsd84BqblaBQMZPOWNNQqOM+WyvBag=
-X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0e4bc6 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
- a=yC-0_ovQAAAA:8 a=Pnk15Aihtki_9u04L6cA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfX21kR6YMYWhhv
- ++b9qFMsclxMpEN+YvO7wLzPL/++vbAD1ulLhq7pO+Xo6/41qTLscqXafP42OdcbPQJtvkSISug
- twi8exstyy4yeHYyBpIxbOxupCOic5+L759iEGvy1vlUlMQKw377gqcHxhtIcry2TwJ+eNdw9T6
- S0IEtkjfndBcKaASy8Ym3qnN5mVf/3R0KubigTQQ63kdA/fqBYzRzO5dXmdqD7LIst3v9w/BBqE
- zqlb3IXg1awlOZZ/e5aw41Vl3ke9SyPbWGKrG0FuLf5ItJv0yudwE315CKS8HgspBhDPDFfLCMW
- aTHB7sj2GLvEjjFUcJu/aEa1lFiOtqW9rDGgR8f36AAxCKF2H6U2syEu2xhjH2lvU2SDaaCks7V
- 1TjQliOp+vuJ6h+0kj8+JfzRIe00pYZP/mCUwXtzl/7Ac18ztODlXYtrioiacb+odd8oMYuUnDg
- ryZL54abUUkAG0wCbKA==
-X-Proofpoint-GUID: TS0hub72XWwrOVTNPb_041BOsJ0HAYT-
-X-Proofpoint-ORIG-GUID: TS0hub72XWwrOVTNPb_041BOsJ0HAYT-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
- phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010017
+Content-Transfer-Encoding: 8bit
 
-On 23/11/2026 17:11, netdev-bot+sashiko@kernel.org wrote:
->>  
->>          $ref: dsa-port.yaml#
->>  
->>          properties:
->> +          reg:
->> +            maximum: 6
-> 
-> [Severity: High]
-> Was renesas,rzn1-a5psw.yaml left out of this conversion on purpose? It
-> looks like it has the same problem the commit message describes. It
-> references dsa.yaml ports, its ethernet-ports node uses
-> additionalProperties: true, and its port pattern still limits the unit
-> address:
-> 
-> Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml:
+unit_alloc(), unit_free() and unit_free_rcu() are notrace so that BPF
+programs cannot attach to them and corrupt the per-CPU free lists, as
+the comment above unit_alloc() says. To take and release c->active and
+to update the free lists, they call local_inc_return()
+(local_add_return() on x86), local_dec(), __llist_add() and
+llist_add(). These are plain inline functions, as are
+__llist_add_batch() and llist_add_batch(), which the llist helpers call.
+An out-of-line copy of any of them is untraced only because inline
+implies notrace.
 
-This is fixed by Lad's patch:
-https://lore.kernel.org/all/20261120002549.1908299-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
+Mark them notrace explicitly. No functional change.
 
-> 
-> allOf:
->   - $ref: dsa.yaml#/$defs/ethernet-ports
-> ...
->   ethernet-ports:
->     type: object
->     additionalProperties: true
->     patternProperties:
->       "^(ethernet-)?port@[0-4]$":
-> 
-> Under a renesas,rzn1-a5psw switch, a node such as port@5 or port@7 does
-> not match this pattern. It does match the generic
-> "^(ethernet-)?port@[0-9a-f]+$" pattern in dsa.yaml, so only the generic
-> dsa-port.yaml checks apply and it passes validation. This hardware only
-> has ports 0-4 (4 ports plus 1 CPU port).
-> 
-> Would the same change used here for qca8k.yaml work for that file too,
-> i.e. "^(ethernet-)?port@" plus reg: maximum: 4?
-> 
-> nxp,netc-switch.yaml has a weaker form of the same gap:
-> 
->   ethernet-ports:
->     type: object
->     patternProperties:
->       "^ethernet-port@[0-9a-f]$":
->         type: object
->         $ref: dsa-port.yaml#
-> 
-> A node named port@1 (no ethernet- prefix) or ethernet-port@10 does not
-> match this pattern. Instead it matches the
-> '^(ethernet-)?port@[0-9a-f]+$' pattern in ethernet-switch.yaml, which is
-> reached through $ref: dsa.yaml# and only applies type: object.
-> 
-> Such a node skips the NETC port schema, including dsa-port.yaml and its
-> unevaluatedProperties: false, and passes without a warning.
-> 
-> Should this patch cover nxp,netc-switch.yaml as well?
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Song Liu <song@kernel.org>
+---
+ arch/x86/include/asm/local.h |  4 ++--
+ include/linux/llist.h        | 16 ++++++++--------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-As Rob explained, that requires a bit more effort than this simple cleanup.
+diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
+index 07b1d52e9ab4..e2f5710af4cb 100644
+--- a/arch/x86/include/asm/local.h
++++ b/arch/x86/include/asm/local.h
+@@ -22,7 +22,7 @@ static inline void notrace local_inc(local_t *l)
+ 		     : "+m" (l->a.counter));
+ }
+ 
+-static inline void local_dec(local_t *l)
++static inline void notrace local_dec(local_t *l)
+ {
+ 	asm volatile(_ASM_DEC "%0"
+ 		     : "+m" (l->a.counter));
+@@ -103,7 +103,7 @@ static inline bool local_add_negative(long i, local_t *l)
+  *
+  * Atomically adds @i to @l and returns @i + @l
+  */
+-static inline long local_add_return(long i, local_t *l)
++static inline long notrace local_add_return(long i, local_t *l)
+ {
+ 	long __i = i;
+ 	asm volatile(_ASM_XADD "%0, %1"
+diff --git a/include/linux/llist.h b/include/linux/llist.h
+index 413249764f7b..bebfaad36818 100644
+--- a/include/linux/llist.h
++++ b/include/linux/llist.h
+@@ -231,9 +231,9 @@ static inline struct llist_node *llist_next(struct llist_node *node)
+  *
+  * Return whether list is empty before adding.
+  */
+-static inline bool llist_add_batch(struct llist_node *new_first,
+-				   struct llist_node *new_last,
+-				   struct llist_head *head)
++static inline bool notrace llist_add_batch(struct llist_node *new_first,
++					   struct llist_node *new_last,
++					   struct llist_head *head)
+ {
+ 	struct llist_node *first = READ_ONCE(head->first);
+ 
+@@ -244,9 +244,9 @@ static inline bool llist_add_batch(struct llist_node *new_first,
+ 	return !first;
+ }
+ 
+-static inline bool __llist_add_batch(struct llist_node *new_first,
+-				     struct llist_node *new_last,
+-				     struct llist_head *head)
++static inline bool notrace __llist_add_batch(struct llist_node *new_first,
++					     struct llist_node *new_last,
++					     struct llist_head *head)
+ {
+ 	new_last->next = head->first;
+ 	head->first = new_first;
+@@ -260,12 +260,12 @@ static inline bool __llist_add_batch(struct llist_node *new_first,
+  *
+  * Returns true if the list was empty prior to adding this entry.
+  */
+-static inline bool llist_add(struct llist_node *new, struct llist_head *head)
++static inline bool notrace llist_add(struct llist_node *new, struct llist_head *head)
+ {
+ 	return llist_add_batch(new, new, head);
+ }
+ 
+-static inline bool __llist_add(struct llist_node *new, struct llist_head *head)
++static inline bool notrace __llist_add(struct llist_node *new, struct llist_head *head)
+ {
+ 	return __llist_add_batch(new, new, head);
+ }
+-- 
+2.53.1-Meta
 
-
-Best regards,
-Krzysztof
