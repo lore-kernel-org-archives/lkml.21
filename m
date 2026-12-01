@@ -1,71 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135611;
-	b=GyuoPuGi2q/mLeFiXk5FYXaUDwN8e2ZJJ9JPnEuDcIioQFV378qNSDzxrvMpgaeKB7F8
-	 nUJaG1iof8cR5GzawqN+88a7ExBHo5truM9ktJByP4+mZ7Ye4j+RUte/yXyE70Znk6zXL
-	 pMCT6dyEV7FU50iVDO0fWCGYE+Xpcga7ocab21PXsqIFz1H7u+96jmVqlxiw1UXUNyEnf
-	 guEBANdwI5R680XLzmnERnn7PIZWoLCfvcQzmd6+QJAJLVtWR+SwuF0BocGAMgNXtuv+p
-	 wY09RkdlBxPgp7vaq98T5e8I757uVx+gSpto3t6DGj5zBXJ9WidBi6cdPkDUU6RjlnA==
+	t=1796135655;
+	b=B6latnfKkYsmAAg2glVBV6b55S3cvAC0ox8Gi7RIRxoCdhD/CbcyzqS+SEIjmJT96PnE
+	 keadw334yd/S/k2661nq3N2pYYDKYzN6YdJYHlVW06USjvCOGWqKEvZwv2+s/+/QWFpPH
+	 r5SrB+M0hcTD21CpPkAz8vnpdySGpiyW3XGBTTMWexLs6xGY9sOXSw020jozrR8zA3z+y
+	 ZQrPVuPHNpUuF38Q46/8ExYSSg/F59EYy9uMDk/tUIMdr3oZq+GSqf/Ht4WcREER8D8oW
+	 3knY8WR8WI0uNiPpvh8Kw5EeG2J+wqRGBwTEg2w18rE8hq6ljDgrb87mXpT51u4ntiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135611;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DmrVv4dQeYNECAQ70IeYDJa+RTUFfRhTrlfM+irn3wA=;
-	b=zdAQOXVY5RNN+C+aV8KZAQ320FnXRoNozx1nhvFxsDSG2blWTqF8oJZk4aQFdc6xxnL7
-	 k2SOY9lvirSR7Z/GpdUGVVb9YOR6j68K/H5P1BuHtAm0k3JGGbTNaL8mUEcySbemVd+4U
-	 JSFocQ/a70uZnTI2WY/DLAg77png4EaEeSyrEt2xBYElZSbtsh2vxng/7iV5rVS3c73sv
-	 ZkBBDnSXvr8TpDbnXyVH3uFB8zAN775XxEZD2Wipb2j/lUCX3QZ0f1mHgZbWgopfNLbeF
-	 88TnTbXCeTJan2fukHn1J8o2w84Hl2IiRt9RpHTYIbgjy9ypoakrXVx+knQoJsTpAPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135655;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
+	b=ntHivwBK+YhSx5RwqubZRzZ/DGwhF+1DUVG3+gj8MYVGIZvUuRjhA/bw99K3Mm+wdbdO
+	 v1kAgNNIdZ0u0z/rgFpWXBJSZGUfs5l/smx8g1SBs2WqrBE+wCwok+x4BWbwKX9+ICmE1
+	 QSOJgzOlX5bV98q6anZcrJEsUmGyBwOhqQ99PQ/w4dLj9qOSc/xcfBvfGXIpxgTG24mvF
+	 JEg3tBiMWUHplxOiaihcJSKutJM9rDIJSfzEvBxC1+tf8ewS7xaViJp7xWWk6wMjs5lQp
+	 TiAf59T5xqNqIgtb8r+nlIGkboY307dbxykw/UjziEaInauZktwLcG8kkqsYhEaRczA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=blmiGajY;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F25D606A337;
-	Tue,  1 Dec 2026 14:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F25D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYOvA-0000000012i-1zxB;
-	Tue, 01 Dec 2026 14:33:28 +0000
-Date: Tue, 1 Dec 2026 14:33:25 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Paul Kocialkowski <paulk@sys-base.io>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Michael Nazzareno Trimarchi <michael@amarulasolutions.com>,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Marco Felsch <m.felsch@pengutronix.de>,
-	Michael Tretter <m.tretter@pengutronix.de>,
-	Detlev Casanova <detlev.casanova@collabora.com>
-Subject: Re: [PATCH 00/14] media: Add V4L2 H.264 stateless encode and VC8000E
- support
-Message-ID: <aw7atQdQEvg-I5Zc@makrotopia.org>
-References: <20260522101653.2565125-1-paulk@sys-base.io>
- <ad9788bba0851dcb86c22f40c2562f2a57ac8e6c.camel@collabora.com>
- <CAOf5uwktfp0a3Vi5Jd8Zw5knGMHd_FH=iusRX1NgHYC4VSuzBA@mail.gmail.com>
- <arQxC3DmDyVIGdqq@collins>
- <CAOf5uw=SeHZSnYjPOptAGYwPkQc7L7gDpOrDWJH3UF0r1qdrtg@mail.gmail.com>
- <arVnQmik-CveaAkY@collins>
- <CAOf5uw=K5tWiodM0SEP_nFn0vBv3=YRFWrY1Bd-1jPmZtM7G4A@mail.gmail.com>
- <48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com>
- <arWIcrSFkEA4GMTY@collins>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8332E606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:34:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8332E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=blmiGajY
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so98313025e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:34:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796135654; x=1796740454; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
+        b=blmiGajYNeBu5UryP3TZ2VxLEOLY1Bfk56Vws5fpKBsKCDDkoVXegfo85Rke1i8+cc
+         VD8qfZWCUmdDKTHPw7VvTlXgXfUxuJGX5WO+9kVYkpeJAsHS4wI3dXpVpUeY0r8haBxo
+         csGfAv/gJpRDma++sAx3sb223sX2D1QS3hTtdOCfruD8DEysSCs/m8kTqGw0DobLndAp
+         FKgJQWchOIGdXmjGVCKzJjC7FR4CU0IJA31y0cipwwoDTPvzN/ov0RlnD9CadrolJCPQ
+         JZGDQmVekB4pGB6TKElsOPs/DSk0YnuJOTalxUAavQY6sKV7/gl9UCefMl4ZYN1BN2Cg
+         ZN4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796135654; x=1796740454;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OLlCtOqaNAl0Rp8544mqW3QYvYhZSggHv6GP0SizPXU=;
+        b=kk6BUEAkEo5jpOtwLDy4dEiKm1cdGdGA4xldGxx2ictrPatkjF0snUXTrR7GN9gDe0
+         o2PyT3j4lrGZhMCqifVJea/2LVMOpSmAFLUB0bK96xwhPk1YdvkEewDNUODPR+9sHakg
+         vvOSDPBpwqcf/EW4Iq14XGfKov1hK6isDUzIzrpf2Q8aXnuoX6jNSjn0BF4MoiVIYPdx
+         eynU8DSNr25l1zb0kG6rVSsw+9rRwSzSCstVuTteBRlgeb2CmGQYeO0x7wMuXiAj8k54
+         aQVwkZSsdIle3N7CVQgJu2/NugYr7dGAnFOh2jpAleqWLGVINb8sUQ8XkZJhtBqq93SN
+         xKuQ==
+X-Forwarded-Encrypted: i=1; AL+hErGdnjDGI8jStdGBCnvdgrTH3cO5h8MUk1PwxMIpwRI/otHvJSefvcEyeEV4qz7vInhGIZcHAbc4XscKVJY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9p/vgg7MnKocK2aCtfMCQV4H8zH34FzKT1XOhlk9MrarQNfQUW
+	wwJoczLD7ggHG2E8q7SU5vUBS2H0tW5hdsibVlkIKwf4e792d2iDt6XU
+X-Gm-Gg: AZFdTZdXieCvYqz2JAGd6vHkhh/gxo3Exn8fkV35PEY75dG4ObvSVIQyBiif5/kURVf
+	s+nUpYN2iV8AtgAab75Dw+fOGOhSWadt/IGykml8t+uJyU66csYW1C7uJrflvs4QaOPr0U7jnc0
+	wh+XcL9W3LUpZzED3U2s+IRkte494ycERK8Ff5XPFgUBPxyKcIxPB6g8ZP2jg8HZcR8kK8cKbp+
+	vuuoa5sdLwpUznXz4tuX2HA4fCwXjWox1Sz4nhMnh4ihcGxkvgGZash3bWfnbpyKG25fTT9Dg9g
+	55a4kq/Oq8CX+qPSSBs9G+yc+yj/Lr8ed5Il4+D7vnCh3jKP2+Fw0yxvxW6tMSDygW+5pY0Iplv
+	bQy9oM5ccfqZBHthJt1qSIXf+W3CFPNdZLMZSAzXfXxr9QvpGu8R94IGq3kI5V2g1NsNIxyqYNU
+	DKnqq2gcvHPmxrJBGP06+1pIArmY0mFDeIUWqxNvJduLucb56iVzutfri+jNbMIObLv8KWH7D/L
+	xxV8+zfwfc/UE1UPHTYddkzGOSmMTRhmp4GkKJL0kZjWpPvjCN/ksS5cNC0G/wBwtMkZQCL3vLF
+	W9IQsK9s7lHsslogNN+r1DfzQmzxpLqjKpjypQ/NGqopCFvKfJ+OozlIJRQ4FXc/TBz5HtH04Oj
+	9Ge+K01YIVg==
+X-Received: by 2002:a05:600c:3e1a:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bb8881921cmr731408625e9.25.1796135653734;
+        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm164232855e9.1.2026.12.01.06.34.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:34:13 -0800 (PST)
+Date: Tue, 1 Dec 2026 14:34:11 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
+ <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde
+ <sshegde@linux.ibm.com>, Nathan Chancellor <nathan@kernel.org>, Nick
+ Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>, Andrew Morton
+ <akpm@linux-foundation.org>, "David Hildenbrand (Arm)" <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
+ Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261201143411.18a66710@pumpkin>
+In-Reply-To: <aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+	<aw6-J9gtWTeRN-JS@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,58 +113,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <arWIcrSFkEA4GMTY@collins>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Paul,
+On Tue, 1 Dec 2026 18:22:33 +0530
+"Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
 
-On Thu, Sep 24, 2026 at 10:30:42PM +0200, Paul Kocialkowski wrote:
-> > A second implementation, not just a variant of the same brand would
-> > also be nice.
->
-> I still have it in mind to add support for the Allwinner encoder based
-> on my earlier stateful-ish attempt. Hopefully that work can be funded.
+> On Mon, Nov 30, 2026 at 06:58:11PM +0100, Christophe Leroy (CS GROUP) wro=
+te:
+> >=20
+> >=20
+> > Le 25/11/2026 =C3=A0 18:40, Nysal Jan K.A. a =C3=A9crit=C2=A0: =20
+> > > +	exit_mb							\
+> > > +"2:     mr      %[t],%[r]\n"					\
+> > > +"       mr      %[r],%L[r]\n"					\
+> > > +"       mr      %L[r],%[t]\n"					\
+> > > +	: [r] "=3D&r" (r.full),					\
+> > > +	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
+> > > +	: [ptr] "r" (p),					\
+> > > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> > > +	  [n] "r" (new)						\
+> > > +	: "cc", "memory");					\ =20
+> >=20
+> > Why a memory clobber ? Is it to get a barrier ? Otherwise I see no dire=
+ct
+> > hidden memory modification in the sequence.
+> >  =20
+>=20
+> Yes, to act like a compiler barrier. I see a similar clobber for other
+> cmpxchg implementations in this header file, so took the conservative pat=
+h.
 
-I can offer one: the Rockchip RKVENC v1 encoder of the RV1109/RV1126
-("vepu541") and RK3566/RK3568 ("vepu540"). It is Rockchip's own IP,
-not a Hantro derivative, and it encodes both H.264 and HEVC. I posted
-a stateful RFC driver for it two weeks ago [1]. Its hardware back end
-already takes a per-picture description without V4L2 types (struct
-rkvenc_frame), and the GOP, picture numbering, parameter set writer
-and rate control sit in separate files, so a stateless front end on
-your core replaces those and keeps the back end. I have RV1126
-cameras and an RK3568 board to test on.
+I think you need to use "=3DZ" for the memory operand (allows reg+reg but n=
+ot
+reg+constant).
+All the register swaps shouldn't be needed.
+(I suspect the compiler is only passing the low 64bits? and you are
+picking up the high bits from r+1 because that is how they get passed
+on a function call.)=20
+AFAICT lq and stq put the high bits into the even register and the low bits
+into the odd register (thus matching %L[xx]).
+But you may need to ensure both halves of a 128bit value are explicitly
+passed in (probably except for the __mode(PTI) ones).
 
-Since you said the core and helpers change in v2, I would rather port
-to v2 than to v1. Could you share your work-in-progress branch, or let
-me know when it has settled enough to build a second driver on?
+Since with:
+	register long r4 asm("r4"), r5 asm("r5");
+and
+	[r4] "=3D&r" (r4), "=3D&r" (r5)
+you can use %L[r4] to reference r5; the asm instructions can be the
+same with and without PTI.
+You just need to tweak the variable definitions and constraints (you
+need the extra one for the odd register containing the low data.
 
-Two questions to plan around:
+I'm also not sure it is worth the two scratch registers to avoid
+a conditional branch.
+You expect the compares to succeed, if not you are already on a slow
+path and a mispredect won't do any extra harm.
+The asm code might then be (I was going to try testing compiling it...):
+1:	lqarx	%[rslt],%[mem]
+	cmp	%L[rslt],%[old_lo]
+	bne-	2f:
+	cmp	%[rslt],%[old_hi]
+	bne-	2f
+	stqcx.	%[new],%[mem]
+	bne-	1b
+2:
+For non-PTI would need something like:
+	register u64 rslt_hi asm("r6"), rslt_lo("r7");
+with the matching:
+	[rslt] "=3D&r" (rslt_hi), "=3D&r" (rslt_lo)
+(instead of [rslt] "=3D&r" (rslt.full))
 
-- HEVC. RKVENC v1 is used for HEVC at least as much as for H.264 on
-  these cameras. Is an HEVC part on your roadmap for the series, or
-  would you welcome a proposal on top of it once the H.264 part and
-  the spec are settled?
-- Rate control. My driver's frame-level rate control went through a
-  few rounds on real camera streams; I summarised the lessons in my
-  reply to Nicolas's review of 02/14 [2]. I would like to feed those
-  into your helper instead of carrying a driver-local model.
+David
 
-One open point outside our two series: in the VEPU510 thread Nicolas
-explained that encoders which can protect memory through an IOMMU,
-like this one, are meant for the DRM-style driver with Vulkan Video
-in userspace. I am asking him and Detlev in my RFC thread [1] whether
-RKVENC v1 is in scope for that work. If it is not, the V4L2 stateless
-driver would be the interface for this block, and the port is worth
-starting.
+>=20
+> >=20
+> > You get much better code if you leave the last three 'mr' to the compil=
+er,
+> > something like the following IIUC:
+> >=20
+> > diff --git a/arch/powerpc/include/asm/cmpxchg.h
+> > b/arch/powerpc/include/asm/cmpxchg.h
+> > index efd7261a4a53..1770d48a11b9 100644
+> > --- a/arch/powerpc/include/asm/cmpxchg.h
+> > +++ b/arch/powerpc/include/asm/cmpxchg.h
+> > @@ -651,9 +651,7 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u1=
+28
+> > new)	\
+> >  "       stqcx.  %[t],0,%[ptr]\n"				\
+> >  "       bne-    1b\n"						\
+> >  	exit_mb							\
+> > -"2:     mr      %[t],%[r]\n"					\
+> > -"       mr      %[r],%L[r]\n"					\
+> > -"       mr      %L[r],%[t]\n"					\
+> > +"2:\n"								\
+> >  	: [r] "=3D&r" (r.full),					\
+> >  	  [t] "=3D&r" (tmp.full), "+m" (*p)			\
+> >  	: [ptr] "r" (p),					\
+> > @@ -661,6 +659,10 @@ __cmpxchg_u128##name(volatile u128 *p, u128 old, u=
+128
+> > new)	\
+> >  	  [n] "r" (new)						\
+> >  	: "cc", "memory");					\
+> >  								\
+> > +	tmp.low =3D r.low;					\
+> > +	r.low =3D r.high;						\
+> > +	r.high =3D tmp.low;					\
+> > +								\
+> >  	return r.full;						\
+> >  }
+> >  #else
+> >=20
+> >  =20
+>=20
+> I have something close to this in v2 that I'm working on. David suggested
+> something similar as well (to use arithmetic, I assume a shift left + or
+> operation to merge the low and high 64-bits). I'll test both and see what
+> works better. The swap in C does indeed produce better code when I did a =
+quick
+> check on godbolt. I'll do something similar for the fallback path as well.
+>=20
+> --Nysal
 
-
-Cheers,
-
-
-Daniel
-
-
-[1] https://lore.kernel.org/all/cover.1794666330.git.daniel@makrotopia.org/
-[2] https://lore.kernel.org/all/aw7Y5HKZhk6F7iKy@makrotopia.org/
