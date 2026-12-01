@@ -1,96 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796091002;
-	b=kTwQlV4TA1OlJxxl1lwqOkdpD1O/S9ekDcABPRRtREOlbg0NOBtLEhoL8++yxIVNd0y6
-	 r2wzLLzHx6y2udyZH5jH3YstfPdRENmTMQBvPK/GhfonVQAtKAFm0ClxZZca6pSuVYSRr
-	 i1pPf8VT1ZCBPgmj5oLBRqUzE/21U1P78057AVIXD6lazgDUZCqZRevkg7CilkNDBxZt4
-	 +gp3u0Qkzh4AUXW9XqSsRz5BIIA+jwMP/xnOvj1kf+MfpMr1StRn5yrinxXDp+I4rVgO7
-	 Ow6Su5iT5HbMZP/MH1cyBzpDQgX98kTkLPbCB9879+OR5Qm1L2/XTyxl04qGBhJwn1A==
+	t=1796091059;
+	b=Z8zefOa81jz0Am6pNIdg89aI6vITmsPOUQc0zTh7eCcr4fLzzhP3tCNyyJSKXefrVhp4
+	 8vWTJVcNzC/3MtA+7s7/MOW1x4+ZZgGIFl06nD3ofMvKgUktB/NfUL6gFoOYLd4I5st9Z
+	 hMFjyzDwzRjJ+uhUNgIo0/LvsvUcyC5W/MS11w/hsCplOLT1sMiCglz3mCCkaP9gtzPT4
+	 E5qXGuFmx7+F6APTsczmq/aKDTzTDg1HMvh9OPAwVHUSYz7+cKteFIcT9KYhsTLgQX83l
+	 KYx/B+BsANOCIZcMWJ4EiPiYiVd+h3cZyCdrvqD4pKWRacHd6g/cpMbvfxrBhVomltQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796091002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=B+6vS2QT5HUH7tNeE3AcmqjF4JbzUgTx7x6M+jJ3a7I=;
-	b=PH9yQzrmFOF5ec/yDr2+Qb/WW6nXL1H1BI6WHj+TtZYdg8x0UdUPDtO/VT5lbm2Yt6Ca
-	 i7NWkRP4MSDAUenVLKXw0No3TcajwH5BYyB6GTxWNfc5eQzHCPgcnC6uK47m+PCvUJlPg
-	 aP3d3gOHfKOA5ntiVerFosaScTZCS716o+amgfcmfe65GedsjT9Kta2mG7k3egokOQGBN
-	 DiXslYM5iER7RHcpOndofIj80aR8kOlENeS+l11mO0Ey7sa5l1o6mMTBd3LLwhw+WEQqd
-	 HgZvoPBcdlF9+pxxh5mBgfdCVIMgcHNOludddRPGdutOXqQy1jTlfW/lUAI/npAdDug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091059;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8S3Cgh/lcIPw/WVVZiOfptj2cwLbTLMgd1PDxNcNh5w=;
+	b=wMECFaqiTMdDgdiaW0Aj/qZk1G5fruUMAm9b4lMogcXJzbVdB8/R0u19L/c81BLxEvjY
+	 4/7UX3ofidJnrmlF0j3KVTGLqyJScWnb0+qMl9XJvaclm3tYVdEIG3P2ukUCvu1tqTtB/
+	 FIss1Gl3q0iTvcv0LynZQ9B1X3IN+9pqSdCWi9H0BjiDH/qb1En+bQq090jN1uc94WNpT
+	 XaVWo3E/tobd/QwcdzqNqxzhl/qK3bfJ5u3pXpRvocoxHUPSC8CuI+6bJvu1RvHuN3SEe
+	 GidBP3nfmry+dhgUm5Aw1JvW6D67xm3KXZe0YizLVWhZAJtDSvbteC5Cq1Lt9/+UY6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TWP/1xIl";
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=evA85rCt;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZoDPIEkT;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD04606A332
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD04606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0E0606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A0E0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWP/1xIl
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd6acc50b8dso5608689a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:10:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=evA85rCt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZoDPIEkT
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B10Z8sZ1719004
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 02:10:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8S3Cgh/lcIPw/WVVZiOfptj2cwLbTLMgd1PDxNcNh5w=; b=evA85rCt7A787y+F
+	VpORousXhm2qhDpKkfXvhtVreCskoYc7PZT17P3TgRpS/wlQl2EelH9DLw0sqdbL
+	Q17m98fTqXICMKyeUT6Ie8YaAivZ0WLH611TVUIBPzNO5bEdX4XYmKypyblT+4F2
+	0Bu0muzdd4Jr6uSNT5j8Iefddj+wQTr8wOafqL93BiICGumQtkdJcE5SEGY2cFMs
+	vTG1vEqeaOTxzdHLRWpU241RciXTq/I2XRdjRTNua0QGM6SOyvSQlZHRrL1O7Daq
+	7Sl3SExiqnD1df+N/MGx2fYtgFPbg7+ckShFaMZShCTGER+ToNaxbMXYGFP66Z+U
+	wKHOMA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cpht0fs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:10:58 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso16648412eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:10:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796091001; x=1796695801; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B+6vS2QT5HUH7tNeE3AcmqjF4JbzUgTx7x6M+jJ3a7I=;
-        b=TWP/1xIlECYUtZooAd2tHVUFNVg2RT9rfiFDv34YbNelcCwsLKtYmqXh75QbxcmZzA
-         V2JgOGpTC18LO6wR3Hd7cbneVn4vFtbDugKT0Rc979eGv4HAogHO/xQGHagOHXIlymMq
-         5jEwD46XWSzGM0Ptt7BigGGgkr/COEhiKfarjQU+NDrr6OoZz6esPlSCmrhhjHWcWHdG
-         ztpriUR4YHLPmudM81eaEGrrk/JlqYEFkmoHYgMAJb1qj0OmoLDD7vSdCzy7tj7h05zN
-         QznTqZnwD5mVQItkmVKaNzy06OFI60CziUAsFDDeokIUcZGKgN9kq0e/JOik6WKAlQYR
-         9agw==
+        d=oss.qualcomm.com; s=google; t=1796091057; x=1796695857; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8S3Cgh/lcIPw/WVVZiOfptj2cwLbTLMgd1PDxNcNh5w=;
+        b=ZoDPIEkTFBqJ4rbeAZv4lf0MN5lr59ha+HgWxTwVWDa8pxF3GmcUYKzniCxtx6bWPl
+         Zyxn0eXWfeeFKytXr0FrUpkBqrYc8ACaXAG2rqhgj9yUdYJnWxcLB3zzQQ49eB9pLPm5
+         9Nfl7dcuTRIZZ476AfnOFaORuBwMl22EjX80Pu3QcieV7BBQH9Y+Fgi+TRGadEgZaGnW
+         TXlONxaz/p/Zb7YwcwUu4MXO2M2A7YCTOGQ3RYfGp6y9mcGUELQ/2ALaLACdGJWZsZDi
+         KaooJjb5I8I/NR/XWycwD2zwHBHIx8Yim91r+2uMO/3XwxwjbXt4wMm5Oar+EFBW24jE
+         ccWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796091001; x=1796695801;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B+6vS2QT5HUH7tNeE3AcmqjF4JbzUgTx7x6M+jJ3a7I=;
-        b=oIGGUyaXgilmbKjLock/2NZkQVnoUde0xFnrMn4HFjnqYxeEfVUH8gF/uwNOIDHcfn
-         YiH3bhGzgCF5c83WygqhofzzEdMrxm8zfm5rNSfIx6k9yUx/qrCv49zVWBM6Wu4MKyeY
-         nbEuxtWS3JX2SRXMtG77XvhwtVMPPSJ4615rFz/aEhHwx6wsFSWtBoSwU9CzysEVicfW
-         8IdwEcZoxqZOZ8ZyKYsn7B5K/axwgZthRySGknXjVfAZROM4wPgYNqLPUoR6h06Q2Ht3
-         2pUpO3CxvkPFeoF+9Wjhbyw8lxzREekGCzhNenCD44Xz4irXnDFXlbcCby4bSUgx+Srp
-         TwNg==
-X-Gm-Message-State: APuU4Z8WI0weKT9uqJJiyUtrJ1US3NUss/WVOm7ztby1U2Adz/RosNMR
-	CLKYN1xU+n44xWPMNs8tTvB94KSpr2T2eGlFetArNze/vKIO7+QK3jVEKfS3Cs81MOw=
-X-Gm-Gg: AZFdTZdeTwjU/n0GCrYnHIpMkfW1qy+lDvb4RguN83IpnlzYL7tr8rcwLYlud/858F6
-	f/taUVjODIpj/JLWTEJfMtS22pogxhQafN3eZHESqY90D64MUiq4uHhaBrlA8bGI5mEhfnE4fmG
-	TLluGn6ZJKVE0SSe3pI693AR9y25s4e2JWRbsiOP5GCZFzQgjk6bUkPgkaXXg7oSd0BWnPhLAAR
-	08SFLG7ABCVTdhhTQ4U290y0BCyIxrUeVXYMNaHlnnFKiNunGe7XKY6etJS1eddPLmDHlLT436k
-	A0Vs4jfrTI/1bPkHOE9fj+sqtUisYqHcL9BnnIUZuBBJ4ccupkv+KdjYz0CGuAyCV5GA5uXhuPs
-	nWZLj2owo6qdteFkCRXOMkPl7dBnGvMJQAR3BbVQ1t6QTR1YqYu+g2ZtAxb65UtXWd9c1Z996L0
-	92Lz8a+yKbc2DtjZoQBYQikgnOSokW51UV84beZgkt8STdft1VW84s30GZ/d6eDet5ca67Lx6bi
-	kDXq46XWsxrwsqKuhxDKXTuvuYm4IbneF/LynJDpa+J32oHHTh5iOrGyk2g6FS3421LZ+xHpUqM
-	uFa9ZhAkUZr7eGrt/pTp6lLwVKgctcGPWLoZTGAg/Q8EDxDMaLAD64pYnclxGz2EWYaSpjaUBbd
-	ghaTnruYeODtgg9uFeBAGTJcgdjKQz6MCOA/ktmBwxoSEf5yGY4RLlyuYLhhRnOfDpy/ZFrATTr
-	4cyCEMdWbfGUw=
-X-Received: by 2002:a17:90b:50:b0:3b0:b35e:b373 with SMTP id 98e67ed59e1d1-3b41c7c2378mr35791437a91.4.1796091001038;
-        Mon, 30 Nov 2026 18:10:01 -0800 (PST)
-Received: from sanjays-pc.govzhome.govindz.co.nz ([139.180.95.49])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0a34asm54705463a91.3.2026.11.30.18.09.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:10:00 -0800 (PST)
-From: Sanjay Govind <sanjay.govind9@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Sanjay Govind <sanjay.govind9@gmail.com>
-Subject: [PATCH 4/4] HID: sony: report the battery of Rock Band 4 PS5 drums
-Date: Tue,  1 Dec 2026 15:09:23 +1300
-Message-ID: <20261201020922.3552247-6-sanjay.govind9@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201020922.3552247-2-sanjay.govind9@gmail.com>
-References: <20261201020922.3552247-2-sanjay.govind9@gmail.com>
+        d=1e100.net; s=20260707; t=1796091057; x=1796695857;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8S3Cgh/lcIPw/WVVZiOfptj2cwLbTLMgd1PDxNcNh5w=;
+        b=zpBqT1b0xxzwCKb20jKDDpqhkBI7nfv+Z9bP8hKSEfZvoZZyXMW5X1VaXONwtOiUkK
+         DoO94108dYJcoXyyG4VZIj6TtwvcM5ZnhIik/Upxb4oYtSKvx2yI2fpV0TfN3d1yN/7Z
+         +vt3jWuxOFHdOVDfoLM3XYLSGRZ1o4tutE59ULZ2bMgCEmT/rLg9la6dHFGLSiPeiNBm
+         YxxcdxDacQ3kOwVoyD1j/W0fhq+bJLnKwWYKiFi8/3I1qviaoYlNN4Dw55oSsnmVgQ7h
+         mRbIq1jeDyYgW7XmuThC5ah6Sei0DO4IM2YgWZHDrZ0obkYcY+AdxjYXa1DozfjuqO6U
+         0cRQ==
+X-Forwarded-Encrypted: i=1; AL+hErERvK/1PtnBNylS1r40QcA8RX9hUKIzymz6M9yX224/05insF+pLPAg422fUS8aVvv7RxnWVO3tuGl76TM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8t+iKSoPmDy7JU3ZlV5rTT079gbQ44V1fGNhwCQiL1w3WOS+vH
+	/276u5TCCHwgppZJ/P7FcyPdAqMjdjygcxMU8qbdT3pmTr7egrx9w5hSi5+fDrTDUCzvtWLzmT0
+	6TEe3SdeaaLxUuSsW06mCNEFZkTHKb4hOtSm72FgsvVN62T0rIo3mutTsifOz0hGuHs4=
+X-Gm-Gg: AZFdTZdcG71BJu7JhD1Zx5Qdk9nzTNgBMzNJg64K3QAk6o9fF/owHO3j4LkoEUST9T8
+	AFLzGLslVXHrfoSXlzu3Jm/DfFNi1cZQ/g3EwwSyUFXM81ZKOkOhLAKRseRg+QWxlp0ltumf886
+	2aqj+td7u6BnXUjaqX9zCr9QA8AGT1ptlxOZ8xchyJV5QB4OnN1cfdU5jgnNP/qmU+FDdQADfzT
+	ebdUdO/zaUoh9JWBciGaO0aD6dnUuoA06hYF9/tvJgz15fQTGd6IcdF2yBNhyAcmwqhsS/2QWAI
+	yqRvoh4To/IvYwZ3aTszttBhzcmGP8yQBDWGOhmkvN4fEF7lBTQ7ETXBmo/pgHJsfDZz5ZRCXu8
+	AeUwckQraZc7FqYf98n7qFR+05gG8WmVdwsVQCcYGE6vai3q+SlbDscV+OzqVyk23gnHCA+pPSq
+	HeXhUTb8QZ5fblh5QlK2m8Jgw=
+X-Received: by 2002:a05:701b:450f:10b0:1b5:22fb:848d with SMTP id a92af1059eb24-1b56f87ae7cmr26575274c88.16.1796091057240;
+        Mon, 30 Nov 2026 18:10:57 -0800 (PST)
+X-Received: by 2002:a05:701b:450f:10b0:1b5:22fb:848d with SMTP id a92af1059eb24-1b56f87ae7cmr26575253c88.16.1796091056720;
+        Mon, 30 Nov 2026 18:10:56 -0800 (PST)
+Received: from [10.226.59.182] (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm78813762c88.15.2026.11.30.18.10.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 18:10:56 -0800 (PST)
+Message-ID: <3c308428-58e9-46a0-9cc5-6d99870accbb@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 19:10:55 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,164 +116,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] accel/qaic: hold the dma_resv lock when mapping imported
+ buffers
+To: Wang Haoran <wanghr2026@mail.zgclab.edu.cn>,
+        carl.vanderlip@oss.qualcomm.com
+Cc: ogabbay@kernel.org, sumit.semwal@linaro.org, christian.koenig@amd.com,
+        phasta@kernel.org, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+        linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org
+References: <1795076088845-1-b103cfa7@mail.zgclab.edu.cn>
+Content-Language: en-US
+From: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+In-Reply-To: <1795076088845-1-b103cfa7@mail.zgclab.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Op/aWC/t c=1 sm=1 tr=0 ts=6b0e2cb2 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=UuN_9RbnIQ-5dlSAKtMA:9 a=QEXdDO2ut3YA:10 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: y8Z7ZAa4C68nCtSzFcAfF-4VcDlEMH3R
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwOCBTYWx0ZWRfX5iN4AtfCSSQ7
+ 6qRg4Co/L94CTTMdh0DqsZFhRToOpwfSyOSdxXTX96XXGos7bgmyeNv5Iai4AQxYgq+D9YMoPPv
+ dQhxqslTvSPv0rn14i3Ur3sED1xHFQ4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwOCBTYWx0ZWRfX6Tj7UyFVHf84
+ igsPSkDLoOUnxI4fgTaaettVQKukKozQ6XFGYAGPpF0E30/Eoab7WM8EsMNnspQNkklngsMgFfz
+ gPlZ7qbdPXJ/LU8bnmQc1Kp0brOfIIzAvjKnY6+YTklboRiJpI0rLBFp7Yn8tzRfYk2fC1DCjdW
+ Awfy+E+d7iU/Y8jZM8OWP9Ax7JksarceQl11bAOG/CTufg7nlBoTRITxXK2TOYjgPRjRRxWy9nU
+ hmXmIVBNEi9/CxoYUoKrWpbAZ4kIsM0ubxSZtZJ/2yXgQfAQBUFmRAkRzJoyMOvhwoZSfyhCP6m
+ LhzHMQe/QHgvmMKEXeyJpLTZrCR7l+c0bNuwuFxhvMJarYdDMgfOOBwBVRgXXSPXh8lh6SpvydV
+ yYWLSoPqvc5exYQjeZe2dRz9q9rRkQ0Kh0yno6FFZEOns/1ViWISIV1i3tjt4uFJ+4uzfKdUlmp
+ ClzfnqiPFjK0T0/wa+A==
+X-Proofpoint-ORIG-GUID: y8Z7ZAa4C68nCtSzFcAfF-4VcDlEMH3R
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 suspectscore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010008
 
-Rock Band 4 PS5 drum kits report their battery state in byte 30 of
-their input report, encoded the same way as on Rock Band 4 PS5
-guitars. The Stage Tour drum kit reports its battery level there, for
-example 0x19 (charging, level 9) when connected over USB.
+On 11/19/2026 1:14 AM, Wang Haoran wrote:
+> qaic_prepare_import_bo() maps an imported dma-buf with
+> dma_buf_map_attachment() and qaic_unprepare_import_bo() unmaps it with
+> dma_buf_unmap_attachment().  Those are the locked variants: the dma-buf
+> locking convention requires importers to hold the buffer's reservation
+> lock when calling them, and both assert it via dma_resv_assert_held(),
+> i.e. lockdep_assert_held() on attach->dmabuf->resv.
+> 
+> qaic calls both without holding the reservation lock, so on a
+> lockdep-enabled kernel every slice attach/detach against an imported
+> buffer trips the lockdep assertion (a WARNING with a backtrace).  The
+> reservation lock also serializes the importer against the exporter
+> moving or invalidating the buffer's backing storage for a dynamic
+> attachment, so an unlocked map can race that move and use a stale
+> sg_table.
+> 
+> Hold the reservation lock around the map and unmap calls, which is
+> equivalent to the dedicated dma_buf_map_attachment_unlocked() and
+> dma_buf_unmap_attachment_unlocked() helpers.
+Why not use the unlocked() helpers in this instance?  Your proposal 
+grabs the lock to call the function, and then immediately unlocks it. 
+Seems like less effort to just use the helpers that you point out are 
+equivalent to what you are doing.
 
-Move the decoding of this byte out of the PS5 guitar handler into a
-helper, and use it for PS5 drum kits as well. Like the guitars, these
-kits have no MAC address, so give them a device ID to keep the name of
-their battery unique.
-
-Signed-off-by: Sanjay Govind <sanjay.govind9@gmail.com>
----
-
-Notes:
-    Depends on the series fixing the RB4 PS5 guitar battery reporting
-    ("HID: sony: handle RB4 PS5 guitars that do not report a battery
-    level" and "HID: sony: fix battery name clash between RB4 PS5
-    guitars").
-    
-    Tested on a Stage Tour drum kit in PS5 mode (3958:d600):
-    - Over USB, it reports 0x19 in byte 30 and its battery is reported as
-      charging at 95%.
-    - Through its wireless dongle, which uses the same USB ID, it reports
-      0x08 and its battery is reported as discharging at 85%.
-    
-    Built hid-sony.ko with W=1 against the 7.3.6 headers, no warnings;
-    checkpatch clean.
-    
-    The patch and changelog were written with the help of an AI coding
-    assistant (Claude Opus 5.5).
-
- drivers/hid/hid-sony.c | 67 ++++++++++++++++++++++++------------------
- 1 file changed, 38 insertions(+), 29 deletions(-)
-
-diff --git a/drivers/hid/hid-sony.c b/drivers/hid/hid-sony.c
-index 4e68eb11c418..55662d163f57 100644
---- a/drivers/hid/hid-sony.c
-+++ b/drivers/hid/hid-sony.c
-@@ -82,7 +82,7 @@
- #define SONY_LED_SUPPORT (SIXAXIS_CONTROLLER | BUZZ_CONTROLLER |\
- 				MOTION_CONTROLLER | NAVIGATION_CONTROLLER)
- #define SONY_BATTERY_SUPPORT (SIXAXIS_CONTROLLER | MOTION_CONTROLLER_BT | NAVIGATION_CONTROLLER |\
--				RB4_GUITAR_PS5)
-+				RB4_GUITAR_PS5 | RB4_DRUMS_PS5)
- #define SONY_FF_SUPPORT (SIXAXIS_CONTROLLER | MOTION_CONTROLLER)
- #define SONY_BT_DEVICE (SIXAXIS_CONTROLLER_BT | MOTION_CONTROLLER_BT | NAVIGATION_CONTROLLER_BT)
- #define NSG_MRXU_REMOTE (NSG_MR5U_REMOTE_BT | NSG_MR7U_REMOTE_BT)
-@@ -1165,38 +1165,24 @@ static int rb4_ps4_guitar_raw_event(struct sony_sc *sc, u8 *rd, int size)
- 	return 0;
- }
- 
--static int rb4_ps5_guitar_raw_event(struct sony_sc *sc, u8 *rd, int size)
-+/*
-+ * Rock Band 4 PS5 instruments report the battery status and level at byte 30
-+ * of their input report.
-+ */
-+static void rb4_ps5_parse_battery(struct sony_sc *sc, u8 data)
- {
- 	u8 charging_status;
- 	u8 battery_data;
- 	u8 battery_capacity;
- 	u8 battery_status;
- 
--	if (unlikely(size != 64 || rd[0] != 0x01))
--		return 0;
--
--	/*
--	 * Rock Band 4 PS5 guitars have whammy and
--	 * tilt functionality, they're located at
--	 * byte 41 and 42 respectively.
--	 *
--	 * We will map these values to the triggers
--	 * because the guitars don't have anything
--	 * mapped there.
--	 */
--	input_report_abs(sc->input_dev, ABS_Z, rd[41]);
--	input_report_abs(sc->input_dev, ABS_RZ, rd[42]);
--
--	/*
--	 * Rock Band 4 PS5 guitars also report the
--	 * battery status and level at byte 30.
--	 */
--	charging_status = (rd[30] >> 4) & 0x0F;
--	battery_data = rd[30] & 0x0F;
-+	charging_status = (data >> 4) & 0x0F;
-+	battery_data = data & 0x0F;
- 
- 	/*
--	 * A level of 0x0c means that the guitar does not report its battery
--	 * level. Keep the capacity at 100% to avoid low battery warnings.
-+	 * A level of 0x0c means that the instrument does not report its
-+	 * battery level. Keep the capacity at 100% to avoid low battery
-+	 * warnings.
- 	 */
- 	if (battery_data == 0x0c) {
- 		battery_capacity = 100;
-@@ -1228,6 +1214,26 @@ static int rb4_ps5_guitar_raw_event(struct sony_sc *sc, u8 *rd, int size)
- 		sc->battery_capacity = battery_capacity;
- 		sc->battery_status = battery_status;
- 	}
-+}
-+
-+static int rb4_ps5_guitar_raw_event(struct sony_sc *sc, u8 *rd, int size)
-+{
-+	if (unlikely(size != 64 || rd[0] != 0x01))
-+		return 0;
-+
-+	/*
-+	 * Rock Band 4 PS5 guitars have whammy and
-+	 * tilt functionality, they're located at
-+	 * byte 41 and 42 respectively.
-+	 *
-+	 * We will map these values to the triggers
-+	 * because the guitars don't have anything
-+	 * mapped there.
-+	 */
-+	input_report_abs(sc->input_dev, ABS_Z, rd[41]);
-+	input_report_abs(sc->input_dev, ABS_RZ, rd[42]);
-+
-+	rb4_ps5_parse_battery(sc, rd[30]);
- 
- 	input_sync(sc->input_dev);
- 	return 0;
-@@ -1267,6 +1273,9 @@ static int rb4_drums_raw_event(struct sony_sc *sc, u8 *rd, int size)
- 		input_report_abs(input, rb4_drums_velocity_absmap[i],
- 				 rd[velocity_offset + i]);
- 
-+	if (sc->quirks & RB4_DRUMS_PS5)
-+		rb4_ps5_parse_battery(sc, rd[30]);
-+
- 	/*
- 	 * hid-input syncs these events together with the buttons of the same
- 	 * report, so that each hit arrives as a single frame.
-@@ -2005,7 +2014,7 @@ static int sony_battery_probe(struct sony_sc *sc, int append_dev_id)
- 	int ret;
- 
- 	/*
--	 * Devices without a MAC address, such as Rock Band 4 PS5 guitars,
-+	 * Devices without a MAC address, such as Rock Band 4 PS5 instruments,
- 	 * would all get the same name, so use the device ID to tell them
- 	 * apart.
- 	 */
-@@ -2186,10 +2195,10 @@ static int sony_set_device_id(struct sony_sc *sc)
- 	int ret;
- 
- 	/*
--	 * Only Sixaxis controllers, and Rock Band 4 PS5 guitars which need it
--	 * to name their battery, get an id. All others are set to -1.
-+	 * Only Sixaxis controllers, and Rock Band 4 PS5 instruments which need
-+	 * it to name their battery, get an id. All others are set to -1.
- 	 */
--	if (sc->quirks & (SIXAXIS_CONTROLLER | RB4_GUITAR_PS5)) {
-+	if (sc->quirks & (SIXAXIS_CONTROLLER | RB4_GUITAR_PS5 | RB4_DRUMS_PS5)) {
- 		ret = ida_alloc(&sony_device_id_allocator, GFP_KERNEL);
- 		if (ret < 0) {
- 			sc->device_id = -1;
--- 
-2.56.1
-
+-Jeff
