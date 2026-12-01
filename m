@@ -1,72 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144090;
-	b=vHg8nJAe+kDK3vB9Wq27KXp1/3CkIWNNYwkXvGjcmVzJCQTv0NpUefBAx04Ba82uLyPT
-	 aosN+qBflX5RcgjSgkOtv6eu38ozx7C9UyZnujr8TV5XJJ2nFW48fPhmvCx69G9mC4pah
-	 5BndC+52+S6a9guKFnrNr/51yZp3J5PRPAaER+Ci96VQNVcVWzqzDU0FfRSYJ3XUofiu0
-	 fXB3xaA0ilU9hatlV+xG1VCm9ubIZ9FKjKBOHtsmUbxnADlNVYTvaiTI1UcHA1X5VPSxI
-	 D87Vyr1vH9hKWpRCrxzhykHmreRf6/sZSGD3+VgHaOU2J7sqPFZAi1h8itm+l+rBr3w==
+	t=1796144103;
+	b=TYKLFXkrccpAUOo14JNZNlPk7dZSHjXa6tV10LGSTBwEX0qJ1a04yNe/5P6N/a9KiUuG
+	 jVGEWh1mMMCpByfVjghmV2JTZtewS345AtzTqXxej1i0VCd6A2Z/nP19h6rXXhHo0RXJg
+	 hZv/X+xM1gO0Wq+/ZH/Kg14Ti0YVpP9HQn6W7tRAuXyPP5IgeuECbEW2Uz1L1QHadtUmb
+	 Dzhws/D/fQR8loff90H485l99uWR+xeErlNG5sMWk3EuZmJ4No3/MNeDFeUI90RGTvFsw
+	 ZHVA8Yw59WCvEYo5Cz7kRJ6xJFj/KwjQ5e7ivA20UMJUl1EeGdCI3krUCJtXHeNQWvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144090;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=20n0jTyNNpyIb7vGqCl8/DY6X9kqUpAMQ0KvFQ5qzMo=;
-	b=uXvYweEUYkIPYiYk+XF94EtldJE4em+fIbovFSpRCOQspj2819LNb29so2J+IEODh9xG
-	 OnTGAfcD2pRplLEQ81uabEv5IZCJ5viFaHIkoLK1qAihGheW2kTzMoP+9kw0Uwh9jLVAB
-	 tmR+TQkHzq0rn/2DzgDdcAncIlgNMvGFPKERed8m+f5uN0nmloHBvwL28asPts8dBReC0
-	 ewrNNHW/YxrIoRnZpyBTayPcna6x6adH7clDIbQSVQ6k5mCCifirKIEfzm9sgQNAW4/+o
-	 yLHssjNXzsgbLmDuB6o3sTfG0YkdZWsvhq692On7YG1dSO/OKONOIY99dNO52L+B+Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144103;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=XvTF/C8f7kD81skB9dDeCkfmbJdME/CwPRlEC6vbgbU=;
+	b=svezGtiwGKB5aXcyTpDzoyeHDD4hL5f5whoTeZFkUd6BDVsBm5o0+sajVpuksNFgdc7X
+	 U1OPkvE9ACIQ8Zm9ywPTvX43xfqNoeD7yMq8HcNr6g9sxHGII4Bg2TeAOmzj4AtsrKUBw
+	 URAhgf8QJ+s7BpRoxJqNHG3RLW8hzlMMMU/nxRqiNg0V0yJl5WXuqVlZmnGjiBe67iy0v
+	 rWQLRESNFmDSPcxIZNZP4U5nPpBMOk+EZIjdv0hGm98fvMs1m5Pp0aK0hrqsNlLMXnC3Q
+	 jzeMq2cjSnU9gRuvNQIIg7D4G8LXSTm7n1CXAzrnJpLQRqrQONlW5iEo6saBJPzxM/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qogltZc0;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=NZ4yO5km;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F5B606A336;
-	Tue,  1 Dec 2026 16:54:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F5B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDCE606A32F;
+	Tue,  1 Dec 2026 16:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEDCE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qogltZc0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796144088;
-	bh=aD9qWAYD8OExjTsEgizf98LVzfqoM+PuIJPfDlYOQuI=;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=NZ4yO5km
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261201165500epoutp01dd1aec88e2ad36a2febc8ab1a5071002~tL4sae5ak1656516565epoutp01e;
+	Tue,  1 Dec 2026 16:55:00 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261201165500epoutp01dd1aec88e2ad36a2febc8ab1a5071002~tL4sae5ak1656516565epoutp01e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796144100;
+	bh=XvTF/C8f7kD81skB9dDeCkfmbJdME/CwPRlEC6vbgbU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qogltZc0pS9Zm2DuY1FfxA7MmVbGqyPgc91FFWsXMBYI/0LfbHWkTnUQP27DI69Xn
-	 EbkiISmn5pixkRHjG1jjp1BMm0rfCpf3zlPDoXhn+iPQp+JSD0yh79RjmPotS0GDap
-	 Hq5MUT/bWxj0cJR6eq1HbszY4ZVEkLJL+XP5Q9Sl45mGOt2whZJCzMVql4ffi5KwN9
-	 a/6SrDGyxwBOoTPrkPiHNn3NPlWyPTLDrfOTkZ5r3+g230/ZhW4stoejpDAn3HZV9J
-	 4g12GPHyiS1ojh3psC7p9YfY+8nvrwAokta//TbW8D1TiSqZFAjLmzzJmRoFo//kp9
-	 q7EDPukY6IiPw==
-Received: from benjamin-XPS-13-9310.home (unknown [100.64.1.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: benjamin.gaignard)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 604A017E0192;
-	Tue, 01 Dec 2026 17:54:48 +0100 (CET)
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-To: nicolas.dufresne@collabora.com,
-	p.zabel@pengutronix.de,
-	mchehab@kernel.org,
-	heiko@sntech.de
-Cc: linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kernel@collabora.com,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>
-Subject: [PATCH v1 1/2] media: verisilicon: Get ride of hantro_av1_decoded_buffer_info structure
-Date: Tue,  1 Dec 2026 17:54:41 +0100
-Message-ID: <20261201165442.235578-2-benjamin.gaignard@collabora.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
-References: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
+	b=NZ4yO5kmqDohD0uos/1OEcrNI2hQioZ3f9hkkHj/hLfTAHEgQZl5YZnB0hzgmFKKo
+	 ARwVk8+HS8OkY/ElPLMpiAfmi4N/7hDR9wI641pTjNNUZJassCsJjy3KqaKkQmWbJN
+	 IWf8Ac47FAyO9E3qlmyiLVZGhQi+E8/23GtA4XbY=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261201165500epcas5p19b68fd98ae1c834398381b273c27778a~tL4sJcIDB0679406794epcas5p1s;
+	Tue,  1 Dec 2026 16:55:00 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.93]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jf6Sg4MTrz3hhT3; Tue,  1 Dec
+	2026 16:54:59 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160304epcas5p2520289c43ce1b624d18948f74f14a601~tLLVyVHh_0735107351epcas5p2l;
+	Tue,  1 Dec 2026 16:03:04 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160259epsmtip13ab3dbc0cdc03e988e7c2acb5d034ac0~tLLRea_sw0764207642epsmtip1j;
+	Tue,  1 Dec 2026 16:02:59 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+	Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
+	Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
+	<djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
+	<tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
+	<zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
+	<anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 09/13] iomap: don't ask for a buffered fallback for
+ dma-buf iterators
+Date: Tue,  1 Dec 2026 21:29:29 +0530
+Message-Id: <20261201155938.3028275-10-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,119 +96,103 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160304epcas5p2520289c43ce1b624d18948f74f14a601
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160304epcas5p2520289c43ce1b624d18948f74f14a601
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	<CGME20261201160304epcas5p2520289c43ce1b624d18948f74f14a601@epcas5p2.samsung.com>
 
-Remove hantro_av1_decoded_buffer_info structure to simplify driver code.
-Only compute one luma, chroma and motion vectors addresses to avoid code
-duplication.
+From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
 
-Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+-ENOTBLK tells the file system to retry the write as buffered I/O.
+A dma-buf iterator has no pages, so it can't, and the write would end
+as a zero-byte success.
+
+Return a real error instead. A busy folio becomes -EAGAIN.
+Other invalidation errors are returned as is.
+-ENOTBLK from the file system's iomap_iter_next_fn callback becomes
+-EOPNOTSUPP if nothing was transferred, while a partial transfer still
+returns its progress.
+
+Only files with a dma-buf I/O tag reach these branches.
+XFS and ext4 add the tag in the last two patches.
+
+Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+Signed-off-by: Li Wang <liwang@kylinos.cn>
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
 ---
- drivers/media/platform/verisilicon/hantro.h   | 11 ++----
- .../verisilicon/rockchip_vpu981_hw_av1_dec.c  | 34 ++++++-------------
- 2 files changed, 13 insertions(+), 32 deletions(-)
+ Documentation/filesystems/iomap/operations.rst |  3 +++
+ fs/iomap/direct-io.c                           | 16 ++++++++++++++--
+ 2 files changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
-index 1efa032506e1..bf99187ba7c6 100644
---- a/drivers/media/platform/verisilicon/hantro.h
-+++ b/drivers/media/platform/verisilicon/hantro.h
-@@ -332,19 +332,14 @@ struct hantro_vp9_decoded_buffer_info {
- 	u32 bit_depth : 4;
- };
+diff --git a/Documentation/filesystems/iomap/operations.rst b/Documentation/filesystems/iomap/operations.rst
+index a5784dee0850..1760021183e1 100644
+--- a/Documentation/filesystems/iomap/operations.rst
++++ b/Documentation/filesystems/iomap/operations.rst
+@@ -519,6 +519,9 @@ Return Values
+    cache before issuing the I/O to storage.
+    The ``begin`` or ``end`` functions may also return
+    this value.
++   A dma-buf iterator cannot fall back to buffered I/O, so it gets
++   ``-EAGAIN`` when the failure is retryable and ``-EOPNOTSUPP`` when no
++   data could be transferred.
  
--struct hantro_av1_decoded_buffer_info {
--	/* Info needed when the decoded frame serves as a reference frame. */
--	size_t chroma_offset;
--	size_t mv_offset;
--};
--
- struct hantro_decoded_buffer {
- 	/* Must be the first field in this struct. */
- 	struct v4l2_m2m_buffer base;
--
-+	dma_addr_t luma_addr;
-+	dma_addr_t chroma_addr;
-+	dma_addr_t mv_addr;
- 	union {
- 		struct hantro_vp9_decoded_buffer_info vp9;
--		struct hantro_av1_decoded_buffer_info av1;
- 	};
- };
- 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-index f143df99cdb5..aea67c881ccf 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-@@ -74,7 +74,6 @@ rockchip_vpu981_av1_dec_set_ref(struct hantro_ctx *ctx, int ref, int idx,
- 	const struct v4l2_ctrl_av1_frame *frame = ctrls->frame;
- 	struct hantro_dev *vpu = ctx->dev;
- 	struct hantro_decoded_buffer *dst;
--	dma_addr_t luma_addr, chroma_addr, mv_addr = 0;
- 	int cur_width = frame->frame_width_minus_1 + 1;
- 	int cur_height = frame->frame_height_minus_1 + 1;
- 	int scale_width =
-@@ -130,13 +129,9 @@ rockchip_vpu981_av1_dec_set_ref(struct hantro_ctx *ctx, int ref, int idx,
+  * ``-EIOCBQUEUED``: The asynchronous direct I/O request has been
+    queued and will be completed separately.
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index 1cd907204501..be7f3ef57d8a 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -718,7 +718,9 @@ static int iomap_dio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
+  * completing partial requests asynchronously.
+  *
+  * Returns -ENOTBLK In case of a page invalidation invalidation failure for
+- * writes.  The callers needs to fall back to buffered I/O in this case.
++ * writes.  The callers needs to fall back to buffered I/O in this case.  A
++ * dma-buf iterator cannot use that fallback, so it gets -EAGAIN when the
++ * failure is retryable and -EOPNOTSUPP when nothing was transferred.
+  */
+ struct iomap_dio *
+ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -818,7 +820,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 		/*
+ 		 * Try to invalidate cache pages for the range we are writing.
+ 		 * If this invalidation fails, let the caller fall back to
+-		 * buffered I/O.
++		 * buffered I/O unless the iterator cannot be handled there.
+ 		 */
+ 		ret = kiocb_invalidate_pages(iocb, iomi.len);
+ 		if (ret) {
+@@ -832,6 +834,13 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 					 * the caller tries again.
+ 					 */
+ 					ret = -EAGAIN;
++				} else if (iov_iter_is_dmabuf_map(iter)) {
++					/*
++					 * a busy folio is transient, let the
++					 * caller retry the direct write
++					 */
++					if (ret == -EBUSY)
++						ret = -EAGAIN;
+ 				} else {
+ 					/* fall back to buffered write */
+ 					ret = -ENOTBLK;
+@@ -879,6 +888,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	if (ret == -ENOTBLK) {
+ 		wait_for_completion = true;
+ 		ret = 0;
++		/* a partial transfer is still reported as a short I/O */
++		if (!dio->size && iov_iter_is_dmabuf_map(iter))
++			ret = -EOPNOTSUPP;
  	}
- 
- 	dst = vb2_to_hantro_decoded_buf(&av1_dec->frame_refs[idx].vb2_ref->vb2_buf);
--	luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
--	chroma_addr = luma_addr + dst->av1.chroma_offset;
--	mv_addr = luma_addr + dst->av1.mv_offset;
--
--	hantro_write_addr(vpu, AV1_REFERENCE_Y(ref), luma_addr);
--	hantro_write_addr(vpu, AV1_REFERENCE_CB(ref), chroma_addr);
--	hantro_write_addr(vpu, AV1_REFERENCE_MV(ref), mv_addr);
-+	hantro_write_addr(vpu, AV1_REFERENCE_Y(ref), dst->luma_addr);
-+	hantro_write_addr(vpu, AV1_REFERENCE_CB(ref), dst->chroma_addr);
-+	hantro_write_addr(vpu, AV1_REFERENCE_MV(ref), dst->mv_addr);
- 
- 	return (scale_width != (1 << AV1_REF_SCALE_SHIFT)) ||
- 		(scale_height != (1 << AV1_REF_SCALE_SHIFT));
-@@ -190,15 +185,10 @@ static void rockchip_vpu981_av1_dec_set_segmentation(struct hantro_ctx *ctx)
- 		int idx = hantro_av1_get_frame_index(ctx, frame->primary_ref_frame);
- 
- 		if (idx != AV1_INVALID_IDX) {
--			dma_addr_t luma_addr, mv_addr = 0;
- 			struct hantro_decoded_buffer *seg;
--			size_t mv_offset = hantro_av1_chroma_size(ctx);
- 
- 			seg = vb2_to_hantro_decoded_buf(&av1_dec->frame_refs[idx].vb2_ref->vb2_buf);
--			luma_addr = hantro_get_dec_buf_addr(ctx, &seg->base.vb.vb2_buf);
--			mv_addr = luma_addr + mv_offset;
--
--			hantro_write_addr(vpu, AV1_SEGMENTATION, mv_addr);
-+			hantro_write_addr(vpu, AV1_SEGMENTATION, seg->mv_addr);
- 			hantro_reg_write(vpu, &av1_use_temporal3_mvs, 1);
- 		}
- 	}
-@@ -1355,22 +1345,18 @@ rockchip_vpu981_av1_dec_set_output_buffer(struct hantro_ctx *ctx)
- 	struct hantro_dev *vpu = ctx->dev;
- 	struct hantro_decoded_buffer *dst;
- 	struct vb2_v4l2_buffer *vb2_dst;
--	dma_addr_t luma_addr, chroma_addr, mv_addr = 0;
- 	size_t cr_offset = hantro_av1_luma_size(ctx);
- 	size_t mv_offset = hantro_av1_chroma_size(ctx);
- 
- 	vb2_dst = av1_dec->frame_refs[av1_dec->current_frame_index].vb2_ref;
- 	dst = vb2_to_hantro_decoded_buf(&vb2_dst->vb2_buf);
--	luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
--	chroma_addr = luma_addr + cr_offset;
--	mv_addr = luma_addr + mv_offset;
--
--	dst->av1.chroma_offset = cr_offset;
--	dst->av1.mv_offset = mv_offset;
-+	dst->luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
-+	dst->chroma_addr = dst->luma_addr + cr_offset;
-+	dst->mv_addr = dst->luma_addr + mv_offset;
- 
--	hantro_write_addr(vpu, AV1_TILE_OUT_LU, luma_addr);
--	hantro_write_addr(vpu, AV1_TILE_OUT_CH, chroma_addr);
--	hantro_write_addr(vpu, AV1_TILE_OUT_MV, mv_addr);
-+	hantro_write_addr(vpu, AV1_TILE_OUT_LU, dst->luma_addr);
-+	hantro_write_addr(vpu, AV1_TILE_OUT_CH, dst->chroma_addr);
-+	hantro_write_addr(vpu, AV1_TILE_OUT_MV, dst->mv_addr);
- }
- 
- int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
+ 	if (ret < 0)
+ 		iomap_dio_set_error(dio, ret);
 -- 
-2.53.0
+2.47.3
 
