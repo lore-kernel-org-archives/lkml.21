@@ -1,90 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130817;
-	b=aafvRgkMg9McdKCJzLeZBwIig9AXNluTc1D9TXdJ64R5LXWqzh9hK9dp+mkRv+iM50fn
-	 OtY6kS5v5In2U9kc36qi7QhPmPdQf2bHFbRDHp4douByG60aZUraI2qBZX5SosQEYGT3S
-	 LrIu5PDW9/LXNcMb75faIWdaikbOdzg3RdwtRbp+6lAElmjhAz5btt4Gi4auByVdQUNDP
-	 5liAZRUaGy+aAbmOvM0pK5pEKSLU3TeUV+8+9UQPZrqJq8Kvz3rnEE10Lea8l6BJprBeA
-	 nkgjYbga3iyIEmnZjDymGwGi+5i5CWt4wTwYJmulUYxgfa5hCmX42N+MpeIlDMElgig==
+	t=1796130819;
+	b=NsB8/s7nItblYz98Is7X9UzarHa0yHQdFExEZBcbxD/PBsRXp3wB7seyrBFfpxY1OfS0
+	 OzEMUGWS/8zuu1lRTPHBNoRcUTXIL65lypnaSIz0d8JCIn4xoWoVLyULybuP2i/Pd4qoT
+	 XGBz9E2gncj4r8P7J3vZJXJbITlak6p1j85CPT4DeEYG+YiubSjwvKKDYf5HmpFB81vxt
+	 /J0WOLzvL26kAeXWRSrIQEsBxPv0uVTqSOm3+nOPxu/Nz7t1fwB5+jQZYYs1yaaio7Koy
+	 UMjOFUAZTcvkZ7KDsLh2Kgg3ps1BxEL+Ab+J17bpq0TsitkUAHoFm+v9CP15JrwuHjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130817;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	b=qlQ1p995ekZDPmRt1xwNP1L+tLB0PQjNb+Jq7Z3zU8WOydGu4QypcenXdciJUopP0Iqe
-	 nRIiP5JNw8u5LpjcrcQk4xZw6YcF8itn5HDAjA6+Hg68ra6wd3moc0k6HVku0A1MfpOq8
-	 fTFgW8RbDqRGCdvGctW93V8503iDTPPpXxFARxNMEMVUH1RvksEdJ8qzl2jqTgbbVIp0n
-	 M9NzADYDnfjLOk+c+Ogoht7ZlWImekAJ6Tz+ss3FSESlXD/QbBf25NpvnLeooxMjMOM7k
-	 ndIpfo7kCZzt+ZmEZ+4loEdqrk2okwZ5BFeAEz5XoLyUtO6EkVg6fMvUm+FpTV6rxWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130819;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
+	b=QZnEA/j3sVrvdmIM0eVrfx7BeSlRdCGbOHDO3/S0lZPPN9/fF44G052KpDXSq3MwOdH+
+	 RQucKRq5VVgRL5ZQtkgPT0dc9BJC63+Nm5p72lLycb8cNs+CWFblqbfJvCnSv6TD8B2R7
+	 q2KMw/ENWhrHCO9X5uSiiCxGbq75KkYnEVXHI5vzuOzaFn0LJmwWc3eCu8euWKOIrMf6y
+	 l/eG8rRW04fIU6I+aeNyAXgbjaRjYT1oPeH4sGEAC5qKNVcnXy5HkahjI5r+l3cP/oeqH
+	 nvswbjExIUnY2dwPZJSJM+Nx0+gtJqBXPqGYH8JzPkud6tcp3nToKYV3ar9aMud7Teg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQbMCtBb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HOlHCUgv;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A2A606A329;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD25606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD25606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQbMCtBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B11F0092A;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130816;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mQbMCtBb7D4RvqDBNCwD63Oua5t2QwjCoBpiRdN6qgkIyn4yDN7+vEIOfheksNZpa
-	 YKuJM+GT6bDJMMMX3JD2scB2fze4HNf6tQGkEF3OejNHfitdn58MAC6Idpel+gyb0I
-	 Jbp4oinGHI4OikNqRG2jfqYVIkNirBgJpYPwcUhrwlBWNnid4eOYQBWfZDY9H7Siuc
-	 tSSkpSpGp+e5QfPKM7eJZ4m/grp02MaD3PGsdpqQEipJu2lxl7WLWpNOs9iADz8vFV
-	 +Pk7Jt06JOy1xbIvW8YzIibNehWgQqp4cYwpZOOakfzU8A++w1AFOcEygjDBN6lHqL
-	 lXasgKuvi15uQ==
-Date: Tue, 1 Dec 2026 13:13:34 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	"Gregory Price (Meta)" <gourry@gourry.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <aw7BfOwVJ0ghUIHT@minisforum>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
- <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HOlHCUgv
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f11b4d6484so5453635ad.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:13:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796130818; x=1796735618; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
+        b=HOlHCUgvqOPoXNNrwodRYqYvrd97ab9gsu7LvCZvgamp+zOtAA5XQSzcIyuR3xNL1A
+         n0Wny6P0zstKazawR6H3hTkgXak21R0nXhAaxJXviFYGcjsCimH6u3+8fv1Geimb5BY7
+         ziSio6la6Jz4BfeJL7hdJ69FjtNWOrSsw4jRV079n0OSQzDgoNvJB29putQuiSwYhxtB
+         qTuSJoygGXDuFYGmSktRP17/P/Nrs+eoRS5C57q4yQhRDjbjksOwuJmTuDGh9kdzGcb/
+         N07IHVn4xqGyeUXaKVw/58s0Ur38hFDjS6XW7JT8I+ovMBXK8JScQ6rBj73k4loBk8bl
+         YB9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796130818; x=1796735618;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
+        b=wL/g/vuYGQBUKKojmVc/oCVrJ+vy5rWsVAMBGltBQWliXYZNNdZJYqjE3PxsmOu0RJ
+         dRekTZCYctqF8omgg7guonK3mUi81Wxly9VbnMT4hX4Lc3Rfoc7/qm08IV3ZYtcyReLt
+         VCh6aY+K+bxFXyEPVO7Bi94Q4NuFIJYCID5S1BGhzOWva78XTZm+4ybAwVYYNyeeWd1f
+         BJEgZ+66Cbd1/oq2t6SQnU6t0J9nKbjjSrkIY9b/+kMsujnMGVSTi54s9akXxwOqnfW+
+         Qg6uhx49PQlstuBWIrkfc7I4EtpOioXpx9Qhh33mKQTafetviRak2UokERW+XeRtDexX
+         ACVg==
+X-Forwarded-Encrypted: i=1; AL+hErEg4pCdvdTWEo+NY6KLuIik4ycaCRlhkRrOKeQMlQ1VwdVKMREkW3GRGIBVmjsVl/pL5DrjfEnfaUGzPLA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lxa87i1M2lO3uCLw9ib7fSD8huqj8iHX4IdHvVVod5kNcuwHQ
+	2Ryj7rmZIR0kXRrpAbqUdyO5NC3Uz4yy6El/pl3okuufiVgKKqfiue4q
+X-Gm-Gg: AZFdTZcQrmZwZJHrI1dyur7EOeFTO4SCOA5CjnhNajuODbmPtRn07/8oAU+Y9G9dN4/
+	WBOZRN7MTeicmP+MkZPEJip2mE5IoiT8fUcTltSj+VJb2uJ5KDMa9ti097Ue8EWjYapmkMf7Kno
+	vqlzEbvzC9Z2Xd/I26qHnX7O0YNSbCcJTUKdC8DdtIdWdrR6mfabgSRjSAL6p1WfHmoU9l9GTAF
+	meoX7mPH2ah3ChRo50JawJdn63jzeZywC0YnMt7NiNNwIp29QI/0go0efNv4j6F3Ziq5yY7cQrM
+	J6rq7ZPGBKJLUv3oYHOJT0qB4P6eUAegInxCUdmHwZflzWPx17Lqc+TExTE8pBG4lgx83XifCKt
+	7iDejXZM2Pb5mW6gTJV8gmohjF0RighAigoFNBddZq0oR8JBOagZ6bdgXG/PFVDznyheacOcVs1
+	RVmffwsNKyzBIh6swWkF3+szLvU0rEp5eAI/9WRpQxybWz9uAfe4PgudIhYdPVoTBaanP4wf1MH
+	Z7zm/d5xguFGtgfww4c9Up78gqM3oMcJ0QNDPv4H4IEG+wa1l8+486amWEa4BOAqdfgqMSWlesV
+	myTr8KSho4NbYPx5nMFGxt7KhveHXET5+5lqxeVC24B1+yA=
+X-Received: by 2002:a17:902:d2cf:b0:2ef:da10:beaa with SMTP id d9443c01a7336-2f03ef6f937mr567104585ad.1.1796130817686;
+        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
+Received: from localhost.localdomain ([129.126.148.243])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm84313995ad.54.2026.12.01.05.13.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
+From: Chuanhua Han <hanchuanhua802@gmail.com>
+X-Google-Original-From: Chuanhua Han <hanchuanhua@xiaomi.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Cc: Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Jann Horn <jannh@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	Michal Hocko <mhocko@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Yu Zhao <yuzhao@google.com>,
+	Kalesh Singh <kaleshsingh@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	linux-kernel@vger.kernel.org,
+	Chuanhua Han <hanchuanhua802@gmail.com>,
+	Chuanhua Han <hanchuanhua@xiaomi.com>
+Subject: [RFC PATCH 5/5] mm/mglru: update the docs for the per-VMA lock walk
+Date: Tue,  1 Dec 2026 21:11:35 +0800
+Message-Id: <20261201131135.2914944-6-hanchuanhua@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,64 +129,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 12:44:35PM +0100, Vlastimil Babka (SUSE) wrote:
-> On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
-> Gregory Price (Meta) wrote:
-> >> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> >>> kmalloc_nolock() must not wait for locks, including seqlocks.
-> >>> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> >>> spinning is not allowed.
-> >>>
-> >>> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> >>> mempolicy_slab_node() calls interleave_nodes() or
-> >>> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> >>> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> >>> functions with tsk->mems_allowed_seq"). The same applies to
-> >>> apply_strict_numa_policy() with slab_strict_numa.
-> >>>
-> >>> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> >>> the write section of that seqcount, for example in
-> >>> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> >>> the seqcount can then even sleep in atomic context.
-> >>>
-> >>> Let's fix it by passing whether spinning is allowed to
-> >>> mempolicy_slab_node(), simply using the local node for interleave
-> >>> policies if disallowed.
-> >>>
-> >>> While not perfect, it shouldn't matter in practice, is in line with
-> >>> !in_task() handling, and slab interleaving is best-effort either way,
-> >>> unless slab_strict_numa is set.
-> >>>
-> >>
-> >> Should we just blanket ignore mempolicy when spinning is not allowed?
-> >> If another mempolicy gets added later we have moles to whack.
-> > 
-> > Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> >>
-> >> I think then this just becomes a slub.c-only change where we ignore
-> >> mempolicy is spinning isn't allowed and always prefer local.
-> >>
-> >> That also makes the behavior consistent - no-spin = no policy.
-> > 
-> > I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-> > this?
-> 
-> I think it's fine. kmalloc_nolock() are usually bpf allocations from
-> tracepoints/probes that do their own thing not related to the main code
-> and its policies.
+The aging walk no longer takes mmap_lock, and walks each VMA under
+its per-VMA read lock instead.
 
-I don't have a good answer to "should BPF programs follow the task's
-mempolicy or have their own memplicy".
+Update the design doc, which says the walk calls walk_page_range()
+with each mm_struct, and describe the VMA lock handoff. Drop the
+warning in the admin guide that the page table walk can worsen
+mmap_lock contention, which no longer applies.
 
-But I think it's fine. We've never properly supported mempolicy in
-kmalloc_nolock() anyway to avoid deadlock. And at this stage it doesn't
-make much sense to try too hard to enforce mempolicy when we have a
-bigger problem of allocating memory reliably :)
+Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+---
+ Documentation/admin-guide/mm/multigen_lru.rst |  3 +--
+ Documentation/mm/multigen_lru.rst             | 22 +++++++++++++------
+ 2 files changed, 16 insertions(+), 9 deletions(-)
 
+diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
+index 9cb54b4ff5d9..5bab313284ed 100644
+--- a/Documentation/admin-guide/mm/multigen_lru.rst
++++ b/Documentation/admin-guide/mm/multigen_lru.rst
+@@ -37,8 +37,7 @@ Values Components
+ ====== ===============================================================
+ 0x0001 The main switch for the multi-gen LRU.
+ 0x0002 Clearing the accessed bit in leaf page table entries in large
+-       batches, when MMU sets it (e.g., on x86). This behavior can
+-       theoretically worsen lock contention (mmap_lock). If it is
++       batches, when MMU sets it (e.g., on x86). If this feature is
+        disabled, the multi-gen LRU will suffer a minor performance
+        degradation for workloads that contiguously map hot pages,
+        whose accessed bits can be otherwise cleared by fewer larger
+diff --git a/Documentation/mm/multigen_lru.rst b/Documentation/mm/multigen_lru.rst
+index b532ce961371..f7d01ca152fc 100644
+--- a/Documentation/mm/multigen_lru.rst
++++ b/Documentation/mm/multigen_lru.rst
+@@ -118,8 +118,8 @@ generation when it finds them accessed through page tables; the
+ demotion of cold pages happens consequently when it increments
+ ``max_seq``. The aging uses page table walks and rmap walks to find
+ young PTEs. For the former, it iterates ``lruvec_memcg()->mm_list``
+-and calls ``walk_page_range()`` with each ``mm_struct`` on this list
+-to scan PTEs, and after each iteration, it increments ``max_seq``. For
++and walks the page tables of each ``mm_struct`` on this list to scan
++PTEs, and after each iteration, it increments ``max_seq``. For
+ the latter, when the eviction walks the rmap and finds a young PTE,
+ the aging scans the adjacent PTEs. For both, on finding a young PTE,
+ the aging clears the accessed bit and updates the gen counter of the
+@@ -163,11 +163,19 @@ An ``mm_struct`` list is maintained for each memcg, and an
+ ``mm_struct`` follows its owner task to the new memcg when this task
+ is migrated.
+ 
+-A page table walker iterates ``lruvec_memcg()->mm_list`` and calls
+-``walk_page_range()`` with each ``mm_struct`` on this list to scan
+-PTEs. When multiple page table walkers iterate the same list, each of
+-them gets a unique ``mm_struct``, and therefore they can run in
+-parallel.
++A page table walker iterates ``lruvec_memcg()->mm_list`` and walks
++each ``mm_struct`` on this list one VMA at a time, calling
++``walk_page_range_vma()`` on each VMA it locks to scan PTEs. When
++multiple page table walkers iterate the same list, each of them gets a
++unique ``mm_struct``, and therefore they can run in parallel.
++
++A page table walker holds the per-VMA read lock of the VMA it walks,
++not ``mmap_lock``, so a writer to an ``mm_struct`` only waits for the
++walk of the VMA it modifies. It skips a VMA that it cannot lock
++instead of waiting for it, and a later walk ages its pages. Within a
++page table, it hands the VMA lock off to the next VMA in that table:
++it locks the next VMA before it releases the current one, so the
++page table stays valid.
+ 
+ Page table walkers ignore any misplaced pages, e.g., if an
+ ``mm_struct`` was migrated, pages left in the previous memcg will be
 -- 
-Cheers,
-Harry / Hyeonggon
+2.34.1
+
