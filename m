@@ -1,101 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796143407;
-	b=SEamm2o8Z8jiDZHBXNTxd8gBk+shWXrQljxz6+6+DNHpgqNBuigHbMm7KCVeoRnmIi+R
-	 jTkF2wZd+etbBSoSEebBBCDFCOeCDZ6HhUgYzE8Ekg+L0hNOo1QMIkQCtf+RpfG7kqXOw
-	 LAi7LeIWKrNp1cNZX7teLmQIrxsa6ovo7l1+M2Eudyobr4NzRwE7z7qmo6ADRzAfA6Dwm
-	 rRhqJBvSLWz1gVaEk4IUJefhx4ZP4N+e/64Idsj+PIwrXWWMft04RcJ6/J/TVojeyoQc4
-	 +JVeUyILFpM8LjFR0OGCdDHh0INQzA2IwcGiFuqYCOx6aAduv64nFptsnH+L7MJ9DFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=1JJH2Q2ZCW3S8Irn+JiyRZlc0XLrawL0e/i9SKQQeVWruMmMBrrGz/uYhns3dpSVgs66
+	 qlsuQ0vvdWU/kSnFPzRvqgLjsnkvQSwHikjAr7P8kxysRONUtO5HWTDqEK41jBktw9Ia2
+	 RGQTiOsmyK9z89tOQWYSBUVYn4NPNRgO8LOaO11r+R8UVfHUXfJ+6sST9+0pYH63Ekvi7
+	 dHVyDx4y3m9orsr6RR2o4QyO23Zg1fH7Vqja/V8Jp+Mr2ZMCx9lPkKVM4dwdf7G+aRe/a
+	 pIg5LHjnDhYIekfekvqtPRGbqgA9kuiHXOY3UKJMz7OTxMud3qlTMzpjdGQWHwk7C/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796143407;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IsLKEfmTdkBXAfODfwa1qyNuRSSrkrnD32enz2He2Wc=;
-	b=TNdKO3rc7CkhwiofmuXgc/oA3JP+9JlxP+xWG1+IDAsv3P4Ua1M61pgA3PuoSSW8FyMf
-	 Gnm9JW2WrRR3vBUnnrX/lMif/mkJMCH1JVfDb5/BstTkdgLTZqe+U1X7REkk18xTBHyd6
-	 OCDjd0hiQFH3+gM+kOvgN2YMi2vn9qIcQ6K4YpK+NhDDJdEgPypUn/SfyoNBBPdBgd3Ue
-	 HWd0wLNzp0G9XxDS5DrF9Jw9Zyf/BpcEyiBI+4Gk8AKrzNCA0o9uhputOAsQBJadKyE/4
-	 YvkmNcGeH4sIVns8t56kIiip7dAaGVagZ/2Exjc5E/jwBFiKylispwsP9pMCTKd7G9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDALpUog;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eLIX9ut0emrMMZsT+EXkxvZgJ85f/hasws+YMCFvAQc=;
+	b=L3eEs9s53H8bvr0LU0Jqp7p+VGhwRuL3qB1iNuT4K9JOOdVmyjuGCuxIJ11v4rkNYHFE
+	 qqZG4Pa2xf+6yrz9B4Umoqcs6XsFDc0W7aPYkIN50bGu+bKf1MFMAJYXKHtWCfCitxLtc
+	 1dCqbq3dOrpYOgmv2I9Ax21KCqQq1d689+j4qkqbhIJ0bEX/rUGdPzlxcZN1hrtelBMl0
+	 xZ3bkf4XXb5EedluCfCFgFVFINCTAwelaERNUfaPSxTswBtmXuib/BONFdsq3IA0wPUV3
+	 zBejQZI2JX9mzUGRaVUUKGyz/WAhLQwpKBe8QCqiY4NMUQXEs8dECf9g/yCukSrtesg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=timdoug.com;
+	spf=pass smtp.mailfrom=timdoug.com;
+	dkim=pass header.d=timdoug.com header.i=@timdoug.com header.a=rsa-sha256 header.s=fm3 header.b=PhUhnVKB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rDoPKcGO;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E06606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D350D606A327
 	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:43:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E06606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D350D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=timdoug.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timdoug.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uDALpUog
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1871958f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:43:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796143405; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GVZiowU5/A9hM5ildQSHxERXNHNTpL6KYIRoyABsr25/EN09giGPkM/IIlBDpGh+ea
-         pMk8j5trnNKe7iVGwhE3EZQLHf6x4lRaJ2VLxH+IMwzOxk6J9YYfiJA+pGR2WhlqLxn7
-         Co3MOfFFHlYxpbtqKmO/JuLtz94fwX4jXWfMMhNIWsDSAMfYFJoJbwbBOr8qaj+hUesK
-         8zuOT/dblFoixpUdZkwjcGShNaeQcD+WGQemf9UbP32Kj4NAE+igRr3so5IWDHDvSHuX
-         fLN5IHPx8T86nkrPNebJEo2qb+NXaw9eMnMMH0mE9ErAXckASILNkX8gJ1kSduXrX1U/
-         DN6Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IsLKEfmTdkBXAfODfwa1qyNuRSSrkrnD32enz2He2Wc=;
-        fh=7m/BhnCaD9qa7XnQ9Fjyx3JfJlO8kwzZbcSNaCAc3Gk=;
-        b=YlrveuDOKgke/h+fdBLrN3m8vQsx4ryZywxec7zFcAA/7ichbOftPNZJiLEzwflON5
-         /gBAx3h0pjHsSU7npPNKh/W5Hnv3zXqhjqt50CgMnZ/UTE60fg78g5dzc320AnAchfCV
-         QCGJloVNdfs96xTIX+pcPQoJILr1vQsjr6ETOsoSiyDBxqYRT2knlbjSt6j29fxPKMuq
-         MIw786NjuycLTT5rqgKBAJAFbs+Jv0wv44eDvxP4vr/Qp2IDDyxa6EX1jFhwUDMDT2Ct
-         Pw/Gh5ut6rmLdZY+eonKHg3puV9j9dhoirNHh5yZCaoAzg4P2U0aDuvHxds8S8Ng/jpz
-         Nhaw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796143405; x=1796748205; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IsLKEfmTdkBXAfODfwa1qyNuRSSrkrnD32enz2He2Wc=;
-        b=uDALpUogfw+D2pvV/d8+ZK4o7s3v6c32RCW+D9JhD7T1LsbQiLQN6GMH1gtHX1gb+i
-         QtfVc0/N4jqr+U6mAiPOwbODLllP6cokg6QA6UsL8eZIbNzVJ4i8iXX5ZbQET6flRToy
-         unoXeynM6J04uz2f0shLYpoCEPC6wFzQkG1cihV56hmeDsCBqhFUmvAtqcQafeAkj8yp
-         bsP2XgjQf5yVwMyL0INTPshO+tEllpaSshPa95f8+eT7fuCnBabmBRkBNn6GGLWQiLta
-         edfvQXVKUasGwY7j+vkr3EbxqJgev3c8eUrrMhc5HopNGQ20+2VDNJFn1GYrNFio5LK2
-         TVaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143405; x=1796748205;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IsLKEfmTdkBXAfODfwa1qyNuRSSrkrnD32enz2He2Wc=;
-        b=bwehrkJ5aYgxj+71D5cQCOJ6GfPkMiV9qrt1/uQnnvf/y5vl7D0H4vtYnfoYatWG7S
-         bThHwWuS1aTtRv6lHt7WTDAll0lT/QjCAxuLbTIkxK5B35xpqqqu3OsLAXGb69J8LA2Z
-         mpTDJh+8hVOGVtKvIBHkx81caCphKBdUReJr7+QA4N7uS1u7ah0YZqUGdy63tK+n4uTp
-         e+aBYwJE96P/utt6+OSOjAyFBuTVoKHDkT/xgcCLLIpNMkOqD3OyMRrL07Fr/493rltn
-         ai1k6woM8jZKR0CeK0dDz2itCqZAQRPvYb4/nOgkGKczXOGqdrGft6ibLt+3+aZxucRz
-         TsEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEzdtW602FUwT1Ba+8dlO2X/IsXVDEMU6W3W8tppcMZ6Sz3NodW2xBA5NgqdSepgDp1oeoEGC1t6kj+S7c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9q52GUrwHFnqyc0DBDtL1m9mceGL7qee6HtM06f4H73aZEfu2H
-	B4SqGbrxLoKzbDsgadAN83Xg9yGXc6c2D3HDynanL3tyjc/oHo+SDHrdenfhRM33b6eUeHqsCnq
-	Dg/r8h7MIi9o8v/hce8HrcBdPwQfK4o8=
-X-Gm-Gg: AZFdTZcqs4PETgPqXK7axtneFzeKSiqAbLyfb8vtftfHTyOqsczYfE3pqz/RD8oN2Bv
-	3xloec3g0VI/U5Pi+n9vkrXx1Uf+tbhOFrb55v4c5+J6a+mwdnFvT/VlKRYnPQh+L19cUYW53J8
-	NLiCITDJC/C7ot+GoTfqQxm5IAQBxxmUnzhlZtkMdh03x6OhSpJ1LQkZunbS2TopRW0/laBA4KL
-	0w7hyUB0CKIzVLc8wv1Inhh0TLpQ4m/34Ujj7eu3bxWq40G8WZ23382zM/Iu4JmT6frcJM6Wo8r
-	bMA4Ok0sojTr/VUh4zuqUvhJRTNdPVWmN3ebWIlAv3lU9p+LWw4BVUDE9PbfwaU+dYkb1v1oeu4
-	aKHT2ZG4vnMEO0PMsjyenTMjU7vgdFKNYZlj/WcSmtQ9KC1Ljm5lDoVPIVuHSYRpjYrRgVbcjXs
-	I3beUtMZVYVkSR+ojjpf9koN7ySawzGihA5E1sTSUKJRKrsniv+BNh
-X-Received: by 2002:a05:6000:3106:b0:48d:ff0d:cfa5 with SMTP id
- ffacd0b85a97d-4abb7787bc0mr78112482f8f.47.1796143404649; Tue, 01 Dec 2026
- 08:43:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=timdoug.com header.i=@timdoug.com header.a=rsa-sha256 header.s=fm3 header.b=PhUhnVKB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rDoPKcGO
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 09AE47A0514
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:43:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Tue, 01 Dec 2026 11:43:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timdoug.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796143404; x=1796229804; bh=eLIX9ut0emrMMZsT+EXkx
+	vZgJ85f/hasws+YMCFvAQc=; b=PhUhnVKBbrRsUCKpijqPYKLp5Uzj6qsOlOg14
+	Dv1fQ9nUE6060dxh1BCggozkfUvCux6dusy/+D5IMvz5PzfCQ3hbvGm1ejFfNiOC
+	CObFQsb2Kpnhe0OIcjFQYlRk/6Ai1kPxFOiE/Egy3aG5aTeGx3eTnyM4AIycEaiz
+	NF1A4EQ2Zu//vYOg13zZEKPGJyvZCyIzWxiU+qvEJnt95QQDbSu/GELCUBgCxWJ8
+	RjPDOA4Zzm1B1utxksKAdWillTJg2xvDOYB1KxEGUnw3oIRIlEV7PdkSnlHvGVlH
+	2/bFDxGGIxrvMrsPgLAr8Gtc4WQ/Ot8MsgeT42y06brklApRg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796143404; x=1796229804; bh=eLIX9ut0emrMMZsT+EXkxvZgJ85f/hasws+
+	YMCFvAQc=; b=rDoPKcGO4Dq9cwrYxC25w+VeHQW7OIEqwxcxQ5RF/dKN2OJ6cXP
+	4Ioi14NOiO/FdB2HiziUEBZSBg5leZypA9c3WMb2kACmli/b79w5DFAhLvYY3a7C
+	ExK6u5ble8jDpKLzt00GpuMKqZHR7TQWMOALVCvQ20PB2gtKt6PT+h6brRo1dhsO
+	tG3k/XJ8t+fwj5AFFlM/E2u2WqAZSyeEEzHKZahN3foxSMEHQQ5eLBXzgjdncrfp
+	hm8vITH8T0pCGHidrri2FvjAsvjPuZe1p8BuhToVPXXtH/Q2waKZqt802oy9O/00
+	ya9hFaQaetGtlSOgmCas1BOhYWsFUoomURg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=timdoug.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796143404; d=timdoug.com;
+	mf=PG1lQHRpbWRvdWcuY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:DvLI+IytdbsSBxJ2mdniLm4B3kFrZ9brXl2BDRN5osLfQ6D
+	eFHWmcoVXkTTZu92kJPr916D7Aeo6NhIXVEUqoGXYfx0flMG0UfdKYVxv0c6TY6+
+	xYVMbMzPA/EGnI6ZdgV0rnDpSLgv5xB30yCR0oStJPvJJ2k7LutZGivqlWTwBTHm
+	htpLtDgH9kj3wLnaIaWIqoOtnZ0qOjM82enNRRpfloi+l0Bw9F0AUqk0h2IDNO1R
+	AQuhrdlEP+toQto4sc3wLevZYg0uU73bT9Rnjud8GB2bStpAbOQfve8I7Bwh3u24
+	64YoUz1eGhfLKVt+oixKGx4rwEYaD8QkwAk0Wzg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:1rALD61jkcd5vj66Ek//7CIbxU8bIk6nBknTlApC/iM=:hBMNIopeSJx2gNgGmPxHtDpp6kVhTjklMVgH5RkmrvA=;
+X-ME-Sender: <xms:K_kOa2nD8b7Pn4xSuYMu73H-5m3ANDSyeRY97LE-QpGxDmY-EXuJnA>
+    <xme:K_kOa0UpuhpRAxACEUo_h8qo8FozaHeLtsoGG2AXn_CXjQWrrRFXKPAFxspr7v4TB
+    rkLf_t8Ho1wk1RKRNBhJFaQwz4PWNhls5YoHH9K5hiYt52x9YMfNA>
+X-ME-Received: <xmr:K_kOayqb3RySW_lRN2jUIr8PvOD7AiLIq8HjulDL3Q5fxq0QZPOdgYcMSnAX>
+X-ME-Proxy-Cause: dmFkZTEvkxB6aE/cDXqFIfOW+rcDBgocAvYfyFTBIf7rLaNWW8VczONchSyO/efF6SpKeQ
+    8bxXNwQqBG9rw7iQNs5Vr1I3uJsMND5w8kKDXUieZ2Bp2H/IdcJ+44th2/193l74s9X25V
+    D+XHU+AgVop03jTI3cVjeJoPxwmPjjj/FDdRt3njxVqlakjO7DJmusXfrZRRHtSt1KEAZr
+    2KwsybFsel6BgBy6QvOZpFLgWStP9Wap/r8CnhSjDEY+RXuYf02DMtSsE0e2xpKvORiMSO
+    8dHsPBSwnORHynBRgIw/8zJjRtf4kjvh4iH/xkllSE3xTnkPhYjWmZeeVa6NpxN5kkPvrs
+    yNtqwFKdmJNmkjGE3/bs+IE5fvAkwmmjBd3U05YXa9Gbx6nMA2ROppGWViGC7KYTxZPzAW
+    idB57s+Gbt0PQDao+bk+9IEi5i0SYY8i1diqNB9IO4Pp1iBiU2vfXOqsH2Y+E/G4k4qg1i
+    OkNvntrlK4bvtexw2R3N5+FZa8kjF+WAHoRndwlViCOv3UA+Hzza3QsLOD7FzjdUG+rxaX
+    bCmJDroPYq6UBPn/xpzNcijTnVrJ+f2P0OjMa62I+/spriSNW44EyAemeId1xJdy+WDyEV
+    kQkZPBbEskOXpZqffd55C3QzI9VLRc+K2MzAbKKMJtq8ROBBRVM5aWBvXWSA
+X-ME-Proxy: <xmx:K_kOa9UYJehAjW_4BDvYhW-_qaKJQMAjt07NesUyuTx10EoK7TNcgA>
+    <xmx:K_kOa7HTZEDyzidhrSTZbIZY_pCDKCxNjL6BmSPlzJfRvLBm55w6Qg>
+    <xmx:K_kOa8AbEUQ_4SNo5cnY1Hab6nmS9Nb9TaXiq4TmVNnjczUspC0Zig>
+    <xmx:K_kOa1yerjbSyFHiAAmCzFbx0YsPo0geZ4CWNdKpHHl55k1ADZrlBw>
+    <xmx:LPkOa_AVsc2Rsok97WR_Pn2k842HwkzHQWVHc1paZ9ezz_iEjTfaQZci>
+Feedback-ID: i12bc4175:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 11:43:22 -0500 (EST)
+From: Tim Douglas <me@timdoug.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Juri Lelli <juri.lelli@redhat.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org,
+	Tim Douglas <me@timdoug.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] sched/fair: Fix removal of load and runnable sums on 32-bit
+Date: Tue,  1 Dec 2026 11:43:20 -0500
+Message-ID: <20261201164320.96708-1-me@timdoug.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,41 +131,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKEwX=OUt4=wqDLiPvYuiTnkpuZYnszkuNQScNR93hHhVPRRGA@mail.gmail.com>
- <CAO9r8zMMGem-LTJQseT5xSSBjfr3UX2gzG_ftpw6+KF8m9v5yw@mail.gmail.com>
- <CAO9r8zOY1E7gCYnJZAfKvyHcbj8e2WVuXMqsaPGPsKR4-9itsg@mail.gmail.com>
- <18e53459a8013078.3137322e32332e3235332e313736.12c7b6.0000sendgmr@google.com>
- <avVVRYkIAQnLC_Yu@google.com> <18e8fb5c1c4d127f.3137322e32332e3235332e313736.289d37.0000sendgmr@google.com>
- <CAO9r8zOtL4t5pwQOE=SAWeg=k2TkhtNXgV6CJJGNTwuTebKpBQ@mail.gmail.com>
- <18e8fc17375582a2.3137322e32332e3235332e313736.2a6db6.0000sendgmr@google.com>
- <av0L2-OtxcWpQ09m@google.com> <18e9058097a70f62.3137322e32332e3235332e313736.3e9981.0000sendgmr@google.com>
- <aw5X4jq174p6GMti@google.com> <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
-In-Reply-To: <CAO9r8zOz+fzXJjh-P4oE9oQxgFv2HENn1H05Cj=BOFpyGqoDDQ@mail.gmail.com>
-From: Nhat Pham <nphamcs@gmail.com>
-Date: Tue, 1 Dec 2026 09:43:12 -0700
-X-Gm-Features: Aa3M54oWEQNhieZr8EXoTmYcUKf9kKmGa31MtZQGTbtkxSQdL1iSRr4EVu6WH98
-Message-ID: <CAKEwX=OMHTTCqDNmu+YxMS_sURAw7K7Db+poa=W_aJJr8iqB2A@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] mm: zsmalloc: make shrinker compaction budget-aware
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Chris Wiseman <chriswiseman@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 6:14=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrote=
-:
->
-> On Mon, Nov 30, 2026 at 9:17=E2=80=AFPM Sergey Senozhatsky
-> >
-> > Nhat, Yosry, are you fine with zsmalloc shrinker removal?
-> > If so, let's land it.
->
-> Chris's data shows that the shrinker doesn't help save memory because
-> zswap tends to fill the freed slots anyway, and it actually hurts page
-> fault latency. So yes, I am fine with removing it.
+Since commit 089d84203ad4 ("sched/fair: Fold the sched_avg update"),
+update_cfs_rq_load_avg() drains cfs_rq->removed with -r*divider as the
+sum delta, where r is an unsigned long. On 32-bit, the product is a
+32-bit unsigned value, which add_positive() zero-extends to the s64
+delta for load_sum and runnable_sum. For 0 < r*divider < 2^32, the
+resulting delta is 2^32 too large. (The u32 util_sum update is
+unaffected.)
 
-Acked
+For runnable_sum, that excess corresponds to about 90000 units of
+runnable_avg before decay, which saturates cpu_util_cfs_boost() and
+causes schedutil to select the highest CPU frequency on a mostly idle
+system. Seen on an Allwinner R16 (Cortex-A7) with runnable_avg up to
+342000 and at most three runnable tasks. With the fix, the highest
+runnable_avg in 73000 samples under the same workload was 1828, and
+schedutil scaled with load as expected.
+
+Make r an s64 so that the delta is computed in 64 bits.
+
+Fixes: 089d84203ad4 ("sched/fair: Fold the sched_avg update")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tim Douglas <me@timdoug.com>
+---
+ kernel/sched/fair.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 8a55571b9..74d4f9ced 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -5814,7 +5814,7 @@ update_cfs_rq_load_avg(u64 now, struct cfs_rq *cfs_rq)
+ 	int decayed = 0;
+ 
+ 	if (cfs_rq->removed.nr) {
+-		unsigned long r;
++		s64 r;
+ 		u32 divider = get_pelt_divider(&cfs_rq->avg);
+ 
+ 		raw_spin_lock(&cfs_rq->removed.lock);
+-- 
+2.56.1
+
