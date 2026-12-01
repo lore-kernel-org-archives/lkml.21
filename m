@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142887;
-	b=Se+3p1hXV5CnBbIheAQrmqJQNxaaLVpGUxVJ5+bc/EPkqlVCQ7d+C4YUKtHc/Y79td6A
-	 u7NiQVskxWKCMzoq6HGGIdi4/4R8PnrVv5TsbhU/TUs3HY0LpO1bLl1XpfVoeuSrrFHe2
-	 JbRPAtpEYALxMCbuGjkAfDbtDWnK0J21KDJeEUlH7wycaZytX3cdDx2kSwO59xFddrsNk
-	 9C8gN2ghEGE7sjCOku1e6iu7yCsqCCqavaJO7Q3NAbQG5gs11g/E7laF3GSj6m7kWRDi8
-	 L43EtCtPFsm3qPNWB29eLcs2AhlL6CwlN2u43ltQp9fG4FJjlk9dSN6+HsxS0OS/A2w==
+	t=1796142935;
+	b=JkzsPn2wDp4zCsueZPlMJkMrdMXa6QnMlZd+HdAQ3ub58ZR0Kha0BAWrvwX6M6rVfNca
+	 K312bepgAU+KoL3I4OsvlvGRPBM8whrofjcNU+peDZwyj+Q5rVfA1Ar43ZhpWD8nGX1G+
+	 J5UABobWC31BOuOVYD9y3vpiyftJD5Y7ewziSKk3G4AaUXmrKT9THmXk3L9vk/1OU3icg
+	 ykrcxx9H5RBiWXw6iuil4SZPLdZLNle83jb/2tgdhdXn4DSMPMjlySDd6vV5yPS21GO0o
+	 /hRlZkqg9qSzlvwsDj4x1tlgwOT5BI8v/C9lQ3oVcVUAYMQ0ymaSsDxWdhcESFlUZtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142887;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=CWJVlclWRQUiXfHkO8XMDAKVKyeHwlrGXA93vbm88Pw=;
-	b=XHW8bf2JJkeA51HKydpwhLI2jrGx/XwNdZaYgwrNenYzqvom/uQNxAL3F42TYgwSdHrP
-	 wQ2EQ4K58UVOltskN2UWyxHhjNXmSUQdmLiZvkmXPoEHio7lIavrYS17L3NZpKPE/bKLy
-	 EhueG+B1rnajdD7e7Z6xjOzQaJuIq+Mbu54T/q7u858oaNkinzgdtHrn9VRTH8gLD7DhC
-	 OkGI+b2EodNBQmZVOaYQIZ7nx+FJUxcjSpmElXcYJ4KtEjppGkeV6zw1bFFf4cxS3FWLh
-	 1SZkWMeE6vu8tUnmAKiaOIPRv15PtreaqRbH3mdz9FMRMl9g5htI0ACqGonX2Pa9D6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142935;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=nO+oi0cT5KLY52ld0H1PqdOEYBzSpSiStxHWCfJi2Cw=;
+	b=0H5UABhkfUPLzQJePC+C/xiGMTkxq6XWje/fQ+LL7qXK8EmgntuvvgCSxTb25sKST1G3
+	 K2vjJC26o337sdqFq6NSK0zOxbG23VrXQzBbeJ6Oi387gH686+RUg27K0OXUOke7Okm/E
+	 O/CdrNWME/227c0IVQpxfs9wclLBypoNpuofp3tDnyqRi5DqIp/Jl2c9a58/z/+iJXJ6q
+	 +bFZo8upfXwFt2jGeyu30OlTc4DxD/xbuoAs4QyhWOEx3X5qoGBR72zVc7V+kGuk2vaFF
+	 xtRfv/KoesCOO0eFzvkdcZIiM/kq25+sdQqOAjudcb8/1ApU9YaWORwc/tXPBOaSWiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="cGz9qjB/";
-	arc=none smtp.remote-ip=220.197.31.8
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.8])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HG8EXPsp;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0488606A31A;
-	Tue,  1 Dec 2026 16:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0488606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927DB606A32F;
+	Tue,  1 Dec 2026 16:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927DB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=cGz9qjB/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=CWJVlclWRQUiXfHkO8XMDAKVKyeHwlrGXA93vbm88Pw=;
-	b=cGz9qjB/GdoZY2B5hJGiLarr+jQz2mQk5juzVPD199sSyMP90gZBlAboHZMJaC
-	QsjShVbcRGh+QeB+wolXfEhTzakIrdGfv3iA6m/vogs8xbtd/HHsD0apVWjBPmLh
-	WTL84tlHiH4ac18dvSmEWdhmA9P9wpGevCq5LL285q4kc=
-From: Bilal Hashim <AeeSec@126.com>
-To: Coly Li <colyli@fygo.io>, Kent Overstreet <kent.overstreet@linux.dev>
-Cc: linux-bcache@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] bcache: wait for RCU grace period before rehashing btree node
-Date: Wed, 02 Dec 2026 00:34:05 +0800
-Message-ID: <179614284577.19856.1541329382006666124@126.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HG8EXPsp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796142932;
+	bh=ZNeHQhrU0RnSlsc7wY7adin4CXrnXazmA0onEfvT9FI=;
+	h=From:Date:Subject:To:Cc:From;
+	b=HG8EXPspTdO18P6DK6250CyoQER/0xamVzipQDu4ZMOKhPdyyZLPE4KT16JhBsYCw
+	 VzXryv3gyqLfh9mYtKJAM9nyyFi6T26NmzL/39pAJsYEafPRRAVI6cWHnjmYVjJiCu
+	 VxQF1BPEuaoLFf11Wq0wTsb9+70ooUllNA0U7GIGEWCHkszD4EtOPWojvKK8pX6ea6
+	 tJB6dR64qC8pa7JMeKqGvGojkFaywKQC2PPn0l7dN/lv+Q34B+/rUNrSeDnSGZDu5P
+	 K5uwdKOffWo0CWchbCAvWuHOKDBboH7mBCxO+4lf4GfkymcqFA17Illc1Ty0+n7BNc
+	 h6BAGZjCYzx8Q==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 85DB817E0E04;
+	Tue, 01 Dec 2026 17:35:31 +0100 (CET)
+From: Boris Brezillon <boris.brezillon@collabora.com>
+Date: Tue, 01 Dec 2026 17:35:28 +0100
+Subject: [PATCH v2] drm/panthor: Explode container fences to optimize
+ pipelining
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,80 +63,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3F98A9w5rqzmUEQ--.2240S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZrW5XFW8WryUAr13ZrW5KFg_yoW5WF1DpF
-	W2g34DAw18XF48C3Z3Ar4I9FyfA3y5ZFW7Jas8W34xZF4qvw1SvFyIv3W8ZF15ArZ3WF4a
-	vr40gw1DuF42yFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UyVbkUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrQpe+GsO9wqvhwAA3x
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NQQ7CIBBA0auQWXdMAdPGrryH6QJhkIm1EGiIp
+ uHuxh7A7V+8v0OhzFRgEjtkqlw4rjAJ1QmwwawPQnYwCVC9GqTqJSazhi1mdJSwPDnhxQ5Gk/K
+ jtSN0AlImz++DvM2dgMBli/lzHKr81T9YlSjxrJXXUjsyvb/auCzmHrM52fiCubX2BZJpWrK0A
+ AAA
+X-Change-ID: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Xianzhong Li <xianzhong.li@nxp.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142931; l=2846;
+ i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
+ bh=ZNeHQhrU0RnSlsc7wY7adin4CXrnXazmA0onEfvT9FI=;
+ b=lYAVdV0m3+gGlzZtr5esspNvhFiH1MGAcRv/WE/c+OUDOpl8qBiv8p17PWcv9Slzj8DJAhYVK
+ v2xBl/DsvtuAavSYp0NeJmPt+/Mpbb5U1N0MWeTYCObiYv1MlUKrZ20
+X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
+ pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
 
-In mca_alloc(), when a cached struct btree node is reused from
-c->btree_cache_freeable, c->btree_cache_freed, or cannibalized from
-c->btree_cache via mca_cannibalize(), b->hash is unlinked with
-hlist_del_init_rcu() (either earlier in mca_bucket_free() or at the
-out: label in mca_alloc()) and immediately re-inserted into
-c->bucket_hash[] with hlist_add_head_rcu(&b->hash, mca_hash(c, k))
-without waiting for an RCU grace period. In addition, bkey_copy(&b->key, k)
-overwrites b->key before b->hash is unlinked.
+If a job is passed a dependency that's coming from the same queue the
+job is targeting, we can get rid of the dependency because of the
+implicit serialization provided by the queue. This will allow us
+benefit from the pipelining provided by the ring buffer (no extra
+MCU <-> CPU round-trip to have the job pushed to the ring buffer).
 
-Meanwhile, bch_btree_node_get() looks up nodes via mca_find() under
-rcu_read_lock() without holding c->bucket_lock, traversing
-c->bucket_hash[] with hlist_for_each_entry_rcu() and comparing
-PTR_HASH(c, &b->key).
+drm_sched_entity_add_dependency_cb() already has this optimization in
+place, all we need to do is explode the chain/array containers with a
+dma_fence_unwrap_for_each() when we add job dependencies.
 
-Reusing an hlist_node without a grace period overwrites b->hash.next
-while concurrent RCU readers may still be traversing the old hash bucket.
-This can cause mca_find() to jump into a different hash bucket (missing
-valid cached nodes) or loop indefinitely inside an RCU read-side critical
-section (RCU stall / soft lockup).
-
-For reused btree nodes in mca_alloc(), unlink b->hash with
-hlist_del_init_rcu() and wait for an RCU grace period with
-synchronize_rcu() before overwriting b->key and inserting b->hash into
-the new bucket. Freshly allocated nodes from mca_bucket_alloc() were
-never hashed and skip the grace period.
-
-Found by manual code inspection. Verified in a 4-vCPU QEMU guest with
-CONFIG_BCACHE=y, CONFIG_PROVE_LOCKING=y, and CONFIG_DEBUG_ATOMIC_SLEEP=y
-under concurrent writeback I/O and drop_caches shrinker pressure without
-lockdep, RCU, or sleeping-in-atomic warnings.
-
-Fixes: cafe56359144 ("bcache: A block layer cache")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Xianzhong Li <xianzhong.li@nxp.com>
 ---
- drivers/md/bcache/btree.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Some recent effort to improve job pipelining [1] showed that the
+MCU <-> CPU round-trip that lets us signal job fences adds a
+non-negligible overhead, and this problem seems to be easier and
+more systematically fixed if it's addressed at the KMD side, so
+here's a patch doing exactly that.
 
-diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-index 27a129d..7d4a11c 100644
---- a/drivers/md/bcache/btree.c
-+++ b/drivers/md/bcache/btree.c
-@@ -923,6 +923,7 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
- 			       struct bkey *k, int level)
- {
- 	struct btree *b;
-+	bool reused = true;
+[1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+---
+Changes in v2:
+- Explode container fences with dma_fence_unwrap_for_each() instead of
+  and rely on drm_sched_entity_add_dependency_cb() elimination instead
+  of open-coding it
+---
+ drivers/gpu/drm/panthor/panthor_drv.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+index dc8d0191aef4..a527ce86a113 100644
+--- a/drivers/gpu/drm/panthor/panthor_drv.c
++++ b/drivers/gpu/drm/panthor/panthor_drv.c
+@@ -7,6 +7,7 @@
+ #include <asm/arch_timer.h>
+ #endif
  
- 	BUG_ON(current->bio_list);
++#include <linux/dma-fence-unwrap.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/of_platform.h>
+@@ -612,8 +613,9 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+ 	int ret = 0;
  
-@@ -957,12 +958,17 @@ static struct btree *mca_alloc(struct cache_set *c, struct btree_op *op,
- 	BUG_ON(!down_write_trylock(&b->lock));
- 	if (!b->keys.set->data)
- 		goto err;
-+	reused = false;
- out:
- 	BUG_ON(b->io_mutex.count != 1);
+ 	for (u32 i = 0; i < sync_op_count; i++) {
++		struct dma_fence *fence, *inner_fence;
+ 		struct panthor_sync_signal *sig_sync;
+-		struct dma_fence *fence;
++		struct dma_fence_unwrap iter;
  
-+	if (reused) {
-+		hlist_del_init_rcu(&b->hash);
-+		synchronize_rcu();
-+	}
-+
- 	bkey_copy(&b->key, k);
- 	list_move(&b->list, &c->btree_cache);
--	hlist_del_init_rcu(&b->hash);
- 	hlist_add_head_rcu(&b->hash, mca_hash(c, k));
+ 		if (!sync_op_is_wait(&sync_ops[i]))
+ 			continue;
+@@ -637,9 +639,16 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+ 				return ret;
+ 		}
  
- 	lock_set_subclass(&b->lock.dep_map, level + 1, _THIS_IP_);
+-		ret = drm_sched_job_add_dependency(job, fence);
+-		if (ret)
+-			return ret;
++		/* Explode containers so that drm_sched_entity_add_dependency_cb() can
++		 * eliminate fences that are coming from the same queue.
++		 */
++		dma_fence_unwrap_for_each(inner_fence, &iter, fence) {
++			ret = drm_sched_job_add_dependency(job, inner_fence);
++			if (ret) {
++				dma_fence_put(iter.chain);
++				return ret;
++			}
++		}
+ 	}
+ 
+ 	return 0;
+
+---
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+
+Best regards,
+-- 
+Boris Brezillon <boris.brezillon@collabora.com>
 
