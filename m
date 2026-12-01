@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168648;
-	b=2THbg322Gag4vWO4D30OR+rdFnIZzV9lW+7dAMyT5gKH8okSIstPpe2QcoI3e6QsiESj
-	 vhE2+di0r1wC8ruez9njaKmE9qzU4AV8OX1DE3az9pAOdSbqU5pkWPzp3gPNyqj9UVUzd
-	 dRk+vi9Q0txkWmePCDlXqxdqssrwGsTSTlx310vtE38A0EweKjkHMoXCb0Ngn4pSY9NNL
-	 QvJmtDM7YK/vnnxAbAmxkY+9Q1ln2DZIs8ry5uNibN0MZwizci7790asBVrTX5qJoQKW9
-	 W2wPV72277uvP01oDoHkJSzoNqThjh9wWpYcaaOq498RfJvv1EzOci0mzbvvgN4kP2A==
+	t=1796168707;
+	b=QO0e9GoxMMra1dwyLuHERUOU0m+fsUFe6YPW2URvrfDB9pOHU101mAj17A9G/by8OEOA
+	 mLqlV8m3nU5Unyi4Ofsg7OdvRbKqLeTZzlIXj/t4es/Dg3BBP5Tz99SHf848Vxer460xV
+	 HPP29ZwJG4dRoL4AiARY91PErq/II4ELel0KTQL30GF8+7L4/pMPs89cAlJAskFUK3mqH
+	 p/P34GTbnuN+ORfN8WJ3HrtFlTpO2Xfjw0+PMuzWmBJvS1sbE96h7yAVylpTRCU2teL28
+	 LVJtFQ9cAWnePnw1LdJy87oKE9PCNw8LbwrQRe35aDgu4qwww3PdAMlJE9U2E502fsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168648;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kG8hvVWl68OYwB7xTi8JHTtE5W40A0kf+1yiFwSKs78=;
-	b=G8D3aenSZjoBwGhhMrvNPV/sOTeUU8fgzvg+07xhd33zOsZZuVOGT/culkocbWy00qD5
-	 BAiQpf2Cbihrsaq1YX7iuQX72fnuP+9JtX7PPVtISMBVhSamztOXaYwpLb71KOBqLTxPL
-	 r+sOdDqHc/idJ7n4O6ouFzW++nUe+wfwa0GSvFLj5dbDDtK6B9Q7nZ5ZWmkYlByIx7E8I
-	 QptVPZCl+E43sxiuRw745siAXVartPwi+7B8yquJ6WkEHsl77pbDgzghJgkX4g7GaqFsJ
-	 Xen5TV0cnEvXBvktpZh9VaADDWK6FyBc1ADHOfFwZg+F2Dmn1QxayB+VLg4kNToeG5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168707;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ:X-Apple-Category-Label;
+	bh=x66iGHkB1RiyRD3k5MllHSD5vPGpD/9djmjaIs60CvM=;
+	b=BCGVs0sIh9hwny+FHw9HXOGkX6W9FDxAbJqftCMtXsXyNTqN7PVD23m4HF3yUnpEvLFE
+	 ca9cqinUpBFpCGfureXHsGrnvXoqZKUjaVNB3YCFn83Uj/IhY5QDR9YlzUC6tpcS0RhgT
+	 4Yr0EQuAzKmoYVJ56TQWUffNQdRrdITweLpojpb0CPoA53Ua6VH39rnfU6nCd3H9knHCG
+	 oyudYPDz6GjM63Ihtac40GXeimW60fNQUgiDW1o6WWjc9GdQCGFftVb/OzuDV0jm+3Ejm
+	 hE6YcDW2S/344Vhng9l5xTk7SSHXPLdGn9rOvBbrKUpsHpcn3dlSSbWChAw7Ne3tLWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPZeowC7;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=sO+BoZSY;
+	arc=none smtp.remote-ip=57.103.72.210
+Received: from outbound.ms.icloud.com (ms-2003h-snip4-10.eps.apple.com [57.103.72.210])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710FA606A31A;
-	Tue,  1 Dec 2026 23:44:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710FA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18BF606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:45:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F18BF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dPZeowC7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796168643; x=1827704643;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=kG8hvVWl68OYwB7xTi8JHTtE5W40A0kf+1yiFwSKs78=;
-  b=dPZeowC7REOS8h640K/8LCJxckFyvAq6X2Rj0FHCnVaY6oSx01XsyJ3Q
-   jZUEZBI9BqXa9iYobivsWl2aJBn4aiRxNjQdvaCSEqv7gEYzGH1tBS6zu
-   DkTscTPeze4c40TeWEK3S9723v+T+m68p+psx0zVysflI70ULYpXRLc2s
-   hWurAg7w28QPgaZZMt5ur8t6Fev7wTaagdmNovy8XbyjXRGd0usaalsFR
-   rEEY/jokHRSGwGd/DMc4f1APqIbDXKJtmq/v0+zap00QNhFP0aZPc0xan
-   kU0v+pMWxAP4OxRWZsnW50RQ1D4TdStmwKwxLM6SV8qBmSnnXm4dHWULg
-   g==;
-X-CSE-ConnectionGUID: 2//Iz/6nQa2HDTClMaRnQw==
-X-CSE-MsgGUID: yWME7Nj/Sw+IyS79Lt5uaw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5172113"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5172113"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:44:01 -0800
-X-CSE-ConnectionGUID: X70HDiajTiWvdP9KvC7rZQ==
-X-CSE-MsgGUID: pIguY++BQv2+KyNcQ86FZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13317372"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.12]) ([10.125.108.12])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:44:00 -0800
-Message-ID: <19126158-7699-4196-bc66-c36243cbe1ae@intel.com>
-Date: Tue, 1 Dec 2026 15:43:59 -0800
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=sO+BoZSY
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-7 (Postfix) with ESMTPS id C924518000A3;
+	Tue, 01 Dec 2026 23:45:04 +0000 (UTC)
+X-ICL-RepId: 01a233ff-6301-7462-91c8-754137fc19ee
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796168706; x=1827704706; bh=x66iGHkB1RiyRD3k5MllHSD5vPGpD/9djmjaIs60CvM=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=sO+BoZSYUEKfTmG+0+RdZHCmqb1OK1Kh46Grrb68KY1OeQ1Ntbh2X7l6RSsC5zfdPZ06aUZQq47aGHOnz2s6PRsGefH+MiEWHQbm0HjiNXQWTeCQlmGfWMAwza0BVD6rPpN2blqykProKj8tMxuaLtgEMozx+6vjPZU5j1n8bNnEbuJ809QmgHxCCBLcjVUgtfJkgeJbZBhxMl4S54YugbwKT8dkWgZ52+QncoVd9JYt94xpSfq5GdHyJtAOJOElFEqNVj+wFvGerwqanqb7cJKHPiBnyA6VeRZ4qyhQknorxa5v6m14T+VpHMDz/MqXfj8pA/aE+EmWLnO6Z3Ez0Q==
+Received: from komputa (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-7 (Postfix) with ESMTPSA id 7B48C1800107;
+	Tue, 01 Dec 2026 23:45:03 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: aer@tuxedocomputers.com
+Cc: W_Armin@gmx.de,
+	bentiss@kernel.org,
+	cmmazzo@icloud.com,
+	hansg@kernel.org,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	miguel.ojeda.sandonis@gmail.com,
+	pavel@ucw.cz,
+	tgu@tuxedocomputers.com,
+	wse@tuxedocomputers.com
+Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via hid-lamparray helper
+Date: Tue,  1 Dec 2026 17:44:50 -0600
+Message-ID: <20261201234450.39120-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+References: <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,72 +72,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [linus:master] [x86/bugs] a3af84b0fa:
- stress-ng.seccomp.ops_per_sec 95.7% regression
-To: Chengfeng Lin <lin2530632123@gmail.com>,
- Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
-Cc: Daniel Borkmann <daniel@iogearbox.net>, x86@kernel.org,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <202608191340.98574fe2-lkp@intel.com>
- <4h7zrdfpu3ailx5ajkyqohmcfuxgrk3tn7i7n3dkp3ksy5xehk@xqg5j6pqzocv>
- <179361623876.3.16264907931792312619.redis-ibpb-report@gmail.com>
- <99b9d530-d962-4739-8f6e-83ee5c0e18a2@intel.com>
- <CANGjgdkmNTRUNebXcUVnmXfx=ofCTmioGw10jZsGfbShG5e1mA@mail.gmail.com>
- <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: QIdFR2QEZfM50PVxc3sQQMnMP7pUY5mf
+X-Authority-Info-Out: v=2.4 cv=dv9OmFg4 c=1 sm=1 tr=0 ts=6b0f5c01
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
+ a=rTYalSTkCNLXJ8AnNgZk:22 a=IdMPTVdII9hHJdoco4YA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5NCBTYWx0ZWRfX8mBcxPmsGkXt
+ 38Df8zP+LUNmLqE75SLjfZ2VhEs3b+PsQ59qlndvmffYmgq4sOflPicNxl9yeOATeKXwj30gGai
+ h7EMRg0vATWxhn8NTe0zr/425Q26sqWepaPEPLJySaN7YK0IRw5ibpvS5zhP3v9Ay1GfzW+FwoW
+ l6OZ+gYRGdKI/NA41Pxxp7AZlIqLa3MQynrPpB0byKo6SE2aRWoPxP1x3g9fAU/DgCuyyt283ZZ
+ rIytv+jsrH/HJBXG/FlauQ8CfliXTxf1qYKzqp43l/ujT7TB1i5cl8UaDp7jqSFIgLrhhLLT0W/
+ ojv2wAGeWJk0DQQpizoEqGQK1z4pIzqbQsrPxqr3gqjuB7BZiUopEDZ3t4T7u8=
+X-Proofpoint-ORIG-GUID: QIdFR2QEZfM50PVxc3sQQMnMP7pUY5mf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5NCBTYWx0ZWRfX222gpGbrI/D3
+ /US8fnHFSJPP32e4xynrHn9zFA2953jqNjnn02GlFlB0NwwiWIIOhas6Bq76NNij8tS6FfKBAz5
+ KrN5NHBoZGAjnf7OB3blQiPOsWvpAiY=
+X-JNJ: AAAAAAABniDZeOl8BpY5FLbzIKUFjsMqIylTDlBshNiuSquQ+y5TSz7WmquMHooHirdtnj
+ VmDbbVTut6tAdhprsdCjGMSjIfT22o4RvimJjPiBvSxjV16k7qhEID1M2EmZpitjKP/azk
+ XZWuipkygkfzlqrh1xVDROLnsiac+68sTffWmdCWM0kTmfUmU6IRv81ja6F4UzxGaK39NA
+ M8fJ8Q4ulPDR7OjgGJ52122qtsRcjF37jgzOyhEieDaSKH9l8E1M5lgK2gCRPAp86YLZ96
+ SHoTN7cOY3GSxMfZx/9h9h7F3uYnW9CSa0LCUyYvgQkkSkmolGhGz0x1p5uTr9GBlboRyU
+ c+rGP5OE8huZCznexO/Yz7xaQy+mWzCTSdJXc9nlf1XHJzMhNXgtUbYwmOZAVi5qOH4mnK
+ 3y2XNeacvfwrxNclJ+pMvD0WhwmiG296SlDlzsudKQiRgjPvOBFbwxajuBGYYdVfd0wTip
+ /JLuKFT75KOmbxPna/1nbSbGh+lxCQ/Wzv52fJAwiTk1FYCPtKB6F87UdvFmfTDKTQLeUW
+ eXmgJAoQsHY3Jzi8yhUjLTjQtILpg2AECDwFpQQBrLG0T/iV1S7lchIpef4tXRGCs0ZgrB
+ qW1QEi4aa715UXSJ2XRAupyrq6l6a/TlVK+yO98MN6TnehbZk0mE17EzQ2fU69EWSdDOIu
+ xA/QH+YOpDrLVUjzhkb2nRm8eml6YutSsFo9mM0OaUMZLP1Cq8VS8XGhdEuSn23q1PQ6T5
+ YaKYRifZhUSsKEbqEyqsyF7FoB167EExAqlO4r1Zw/XMgn4ViyCwgUSwh+JVZ2p4+vHSZc
+ I6nx72Oym37UWYOvxdkWX45SnhqhPO/Nh0rTsMnhPi4kH3ORD92K5kdKYb5JPuW3UHAt0R
+ ZUhTLsvQTs+BhTE9GUyFzqxBaw8JMNVxf1jLc/V7/ioNnYSL9g5LC5JGmOxENNk4nsRDAe
+ UqKRRb9n1P+f+iF0nyLey+JtiE1v0DzimqkwbveTQZltg47DOG92I2vVZUeAt9Nhn5NzrU
+ D0eM3u23pHmhnr8D6DEGe2/lCipDC4xSMRNbXlqy90qQaujGo0YYsOmWvFM2P5c5JtfQu+
+ R/QcvDphVL/R8QVGQkmm/t/qACzi3C2oQc7w3sNpwzh5BK9Yr8wGGMbtKrl4xpiKR4xZ5m
+ CzUz7TZXPBp43S+nvdKQ6pZohBb75YGRZeMCDUYvBFH/xGV6b8PZanUCUJt/E67ea+zHA7
+ /KqDQ0LS6nCeZByHiFHVscs45xQOY/lTfvsrLiyHwWzc2l7SfOzzHg7VtFvRY64sjpEbqZ
+ 46nvgoJAKaS3jN3vK0NofHu10bgIifxJM=
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-On 11/12/26 08:09, Chengfeng Lin wrote:
-> Would this smaller reproducer and these counters help investigate the
-> persistent effect?
+With that response from the maintainers, I'll go through my parts of
+this series (the uninitialized report buffer, the suspend/resume
+races, and anything else in my patches that turns out to be real)
+and either fix or explain them. However, I don't think I will start
+until the 5th since finals are this week, so if you respin before
+then, feel free to fold in whatever.
 
-For me, this is going solidly in the "patches accepted" bucket. If
-anyone cares enough to root cause and fix this, I'll look at the
-patches. But, it's not on my list of things to go root cause myself, sorry.
+I do also have a question for Jiri and Benjamin. I have a working
+fork that supports multi-zone devices; it's based off of Tim's v4
+and I've been running it on my school laptop since August because
+it controls the multiple zones present on my laptop and this
+single-zone series can't. I'm planning on adding it once this gets
+merged, unless you'd perfer otherwise. Should the single
+rgb:kbd_backlight node and use_leds_uapi be treated as stable ABI
+that multi-zone has to extend?
+
+Thanks,
+Cristian Mazzotta
