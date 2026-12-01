@@ -1,82 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121364;
-	b=Ag46spneXtyT9aPZ3tUTH+AvPHhokqW7rlK52BODwomq0scHf+/zJZzMLw4Bc9QBnP6B
-	 Q4CpOEsU9T4ro3EOZmFOthUjRUzg+im12Ovtz1rjf7y7NLcSRZOTXplK2Jr4P/+OSy1CT
-	 HpOPd9fTjxogywsZTOqUtGo5F+vqlfoVi/2k7JAnXZ7878/q2TW5E1CWP2rJhT8kspZH0
-	 W/WvhaSjEdDJYEPlYk/o5NFAtNW0Ai44RbbtpJMAjsV1rPTG+adYI+YWbbWJ39nFVpudP
-	 cwqcS1V57TLkUCt4bc+oHaiwjx/Ei6O3VPe31dDJe2Y+xmuvoe/3ehzEAhl9hKoFeOw==
+	t=1796121375;
+	b=X+t3vVV+CXAD4T4r+oy2Yi06uTtfzWO65Y8Ad49uSmdi//NSOFwURlFi5Z9XTYmmxXoL
+	 +mSvFFshvJlLODcVOeoucRVikvI6mp6VbWbnHnNmYMzs9qr6Degx6dT+do9/tmCo3dvbY
+	 poN1nA7hLAQFvfc5DMfwyeRe15d7HpIK1iIqCuPZUugNJedQjRk6jmkBOde2kVC8BDTrf
+	 NqAsh8plah7fAUBIBQyAKb/jJhvgeb8apEA25fmSn7U/RE3jv8ZUqGD1afOij135MO3c3
+	 QBJA6XqU9h3iZl7rGzRzKjJyDX+OB3WXyA0g4e7/8Z1CAIWBfGCju0Ze/zV+36sFcsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121364;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=PssgwabfmTt196w0nNiv+ZkwT0S8lthJbl+hv4xFPj4=;
-	b=PJz5H5fnNqkTqOGuwHEuXaFykd8OK7VL/iGsNzthdFr2wKFwzhMgUOI6I2zvHMKBHYMR
-	 +jC8pHhQQOsGSgT6onKVcHesYSiclbas4JpQy44cNO9cd2AujPFzzrEIsQpvrXj1FIfmA
-	 QRyiVf006a9KQIl4wvgK1HE67whT5hTh7GyWleLNVaPYWc6XLfhA63DkPBnbGLu1VoMlb
-	 TKrJ0S+AoRZGNl+3DXStOSEdfGjEsZLCdErjVnjXrdyBC/sFHqQaDChrlOAiwAsOyzGUz
-	 6gJkZsm+1Dg8E1wLJ3pAxALdtPD5md7x5sPf6IpbSoyw8mbjslP4bY9Ee2H6ByLrgxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121375;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hYpzudRFk1kAW8PCoPcDfxuz7FOaIGbtqj+hgLRcjjs=;
+	b=Km26bu+n14T43mWZ5X2cl3Bq8FxvgW/CRfiTc7oXenLEdNSL/K64twS0cPExQf0q4wW+
+	 GLTJPKoTwpIpMFSpwKUJXKpYLbvRrX30aWswPJeZqYEeWA4cbUwjagz0HoKJgxEE25kCT
+	 /MV36eqi2DJhD9eHUCYZEyEStm+B2yroJnfjuV3RjtA9bH/gKcKm4FQ/cvm0QRDvAmoMz
+	 eB2qcZ1DWPboZkiRzmXmSlSXmvtVc5HyBtRiQrqrFPc9EroUNWRkbcUqGv5grr+mdwbi3
+	 6DD8xk6bddpOXpCQl8lhd865zetr7Id1tro9u04RZBdzW5dvtQhm5OQAVkG8SylCjzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Q9WD5ULQ;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nek220Wa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30D606A327;
-	Tue,  1 Dec 2026 10:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C30D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E267606A31A;
+	Tue,  1 Dec 2026 10:36:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Q9WD5ULQ
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYV7N1585930;
-	Tue, 1 Dec 2026 10:35:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Pssgwa
-	bfmTt196w0nNiv+ZkwT0S8lthJbl+hv4xFPj4=; b=Q9WD5ULQDYmjljR21jf+oz
-	90gqWeSfjN6cTj8VU5DSpkyhAAU9l5axTMe8TWtpJPbft15qI/dY35GoB1DokAuY
-	qBuAmqL6A0I4L4jlhxTGbqHqPn6U3rpW5y58gRoklbAZ5CzBH3KKyfP1f+wisGvk
-	8TrC6a2FCRMi+wbthp7ZnmC/2f0PtpUb2QeqanhouXpBxU+b51mQ3aqJJLvGulNN
-	/8TxoLbyFzwpXxkwB6ui7tBI04NwTaYi06QCuZ1FN7ZmLPCSW/G77z+cmmazUmF/
-	sy2NAvEzrW08sDRfKItMTYk0iQpvuKJxPoiSTwOGjwF2ANrD0w2hjPOk/H3GzKDA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5v72j-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 10:35:50 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYJsV1470510;
-	Tue, 1 Dec 2026 10:35:49 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w02rn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 10:35:49 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1AYtwC27656884
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 10:34:55 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1D8D358054;
-	Tue,  1 Dec 2026 10:35:47 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2541D5805F;
-	Tue,  1 Dec 2026 10:35:43 +0000 (GMT)
-Received: from [9.123.8.233] (unknown [9.123.8.233])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 10:35:42 +0000 (GMT)
-Message-ID: <85cb4573-32dd-44fd-a034-12372a362aa0@linux.ibm.com>
-Date: Tue, 1 Dec 2026 16:05:41 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nek220Wa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8CC1F000C1;
+	Tue,  1 Dec 2026 10:36:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796121374;
+	bh=hYpzudRFk1kAW8PCoPcDfxuz7FOaIGbtqj+hgLRcjjs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Nek220Wa51hNPVp/aNlw0fH+8pZLjp76mVDvlW9F9BZBoKrxK/Zay0QN4xZbKAgI/
+	 0khs5Plp4mSEy4FVDkbG67h/90WpBiTX0Lm2VVLMzDar4XesEt6crJU0eVUksNJXZj
+	 w4pTAzwE4iEHsACV7w0fzpE+X18FQvUAvjwTXL3RYNCYbK0m5HFjIeTH+IbxO0eDiG
+	 YX0sWkFxrFdTB/fbiZJwYYIHgGdi39Y89B6WMulf4IMMUVjXLpkG/lPj8E6gOaXNFC
+	 1Q0K5eF2KTE4JGjAbCvxv48hKRNiG5kryEQyoIpK6KrPvHsmjQQU9jOnUrH5syeyfq
+	 LcD+pvWMNJBXw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>, David
+ Hildenbrand <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Brendan
+ Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>,
+ Mike Rapoport <rppt@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Gregory Price <gourry@gourry.net>, Ying
+ Huang <ying.huang@linux.alibaba.com>, Danilo Krummrich <dakr@kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
+ <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
+ <bjorn3_gh@protonmail.com>, Benno
+ Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=
+ <arve@android.com>, Todd Kjos
+ <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Carlos Llamas
+ <cmllamas@google.com>, Igor B <igor.b@beldev.am>, Vitaly Wool
+ <vitaly.wool@konsulko.se>, linux-mm@kvack.org,
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v22 0/6] rust: page: add page kinds
+In-Reply-To: <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+References: <20261118-page-ownable-v22-0-d63ff73f4075@kernel.org>
+ <37B6D4A8-288E-40E8-9214-EDABBFE49C39@nvidia.com>
+ <871p8iue5y.fsf@t14s.mail-host-address-is-not-set>
+ <3C3421E5-5B7D-42B8-ABD2-185375693D7A@nvidia.com>
+ <87se0vu2ul.fsf@t14s.mail-host-address-is-not-set>
+ <C1137621-6CF4-4C52-A40A-C2875D37EC6F@nvidia.com>
+ <874id3vqd4.fsf@t14s.mail-host-address-is-not-set>
+ <513DF0BA-DC37-4A90-ADD7-9FCCCFC00623@nvidia.com>
+Date: Tue, 01 Dec 2026 11:35:50 +0100
+Message-ID: <87h5gxs2yh.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,243 +85,428 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] module: drain external refs before freeing a failed-init
- module
-To: Petr Pavlu <petr.pavlu@suse.com>
-Cc: mcgrof@kernel.org, da.gomez@kernel.org, samitolvanen@google.com,
-        atomlin@atomlin.com, linux-modules@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org,
-        pasic@linux.ibm.com, =wintera@linux.ibm.com
-References: <20261007083956.2488796-1-mjambigi@linux.ibm.com>
- <cbf60391-ebd5-4e3d-b38d-45b8d86d1574@suse.com>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <cbf60391-ebd5-4e3d-b38d-45b8d86d1574@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: 1HfyPlW3ttHVe2SN7jlM4Pc_csLFcgsp
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MiBTYWx0ZWRfX7bpkhNAoE82A
- JJzt/NoAXKU4HrM+PqBbRl1JHtzo1ZwBPkz8LgXbQ9txeZ8RBiNXUptFs+scRl8E4HXU4qDk87S
- EmeysuIU1QhnBwxLOhDmkvi9LvGha9k=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MiBTYWx0ZWRfX3s7+znk5sdzj
- QTsdMaCBQwAfwdA0VJOj4WNsV2K00CfRWTwK3SoXVrwMHIM+Ql4s3hJ/OVT0ve5t33rxhxuE8VH
- fsfcY+kAIMlyHBCT0lh40hpAaV9GpT/YjqUatmDteSuUWbmyj4sXKhIPrOOR+qczWzvOGtAdNt3
- mt8U8jCIGv06mpkNOV9jldBhQqYIGk3qEsUaPkw4758VvMOTTjI46KNCqqhhG666Kob3ynOP8Yy
- 0E9SyzZMT3lZhVW0O/4SlwxKhzVUVo9JgsIu9wIYdr0gtl+EAhnnePM7ueO8pXOZ1RtIrnBGYG7
- 49G9kQvC/zvlAUjsJj9pcthUIBWYi7KTNRvXeZig7GvZ9tlkE7gNXP6invXC/BPpzaXtDXNYZEN
- O1EdeGo5ih9njVM1RZPk6rPj9E9SxmuRpDm9j/37puSH+EJct4oEFn+AkaqTDxnzNXDt4+PynfD
- JrwWzEW0MoWlLiEqKRg==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0ea306 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=JTAteSi2bO37L03tIM4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: kihvTo2o4_qERnmZmg7JjHFRA9WlnHnh
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010042
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Petr,
+Zi Yan <ziy@nvidia.com> writes:
 
-thanks for the review. v2 is on the way and addresses all three points,
-plus some things that came out while reworking it.
-
-The per-module completion is gone. v2 uses one file-static wait queue in
-kernel/module/main.c, so struct module and include/linux/module.h are
-unchanged.
-
-The new wake-up path in module_put() touches no module memory: after the
-decrement it only tests the value it already has and wakes the global
-queue, so a concurrent delete_module() cannot free the module underneath
-it. module_put() still calls trace_module_put() after the decrement,
-which reads mod->name and the count; that predates this change and I
-left it alone.
-
-Duplicate and idempotent loads are released before the wait.
-idempotent_complete() is called from the failure path of
-do_init_module(), with struct idempotent threaded through load_module()
-and init_module_from_file(), and module_wq is woken at the same point.
-The winner still calls idempotent_complete() when
-idempotent_init_module() returns, so the request now carries a
-"completed" flag, set under idem_lock: the second call is a no-op and
-entries added by a newer request for the same file are not completed by
-the old one.
-
-Beyond your points:
-
-- The base reference is dropped and the wait is on the raw count, not on
-  "refcnt == MODULE_REF_BASE". try_module_get() then fails as soon as
-the count reaches zero, which also closes the case where a getter read
-the state before mod->state became GOING and is not RCU protected, so
-synchronize_rcu() does not cover it. module_put() wakes only on the
-transition to zero.
-
-- The wait is placed after the GOING notifier chain, the same order
-  delete_module() uses, so a consumer that a notifier tears down drop
-its reference before the loader blocks on it.
-
-- The guard is "> 0" to wait and "<= 0" to proceed. module_put() cannot
-  decrement below zero, so a negative count means a module dropped a
-  reference it never took; such a module is still freed, as it was
-before, instead of waiting for a count that no put can move.
-
-- The trailing wake_up_all(&module_wq) after free_module() stays. A
-  loader can find the module in MODULE_STATE_UNFORMED between the state
-  change in free_module() and its list_del_rcu(), and wait in
-  module_patient_check_exists(); only that wake releases it.
-
-The wait is uninterruptible and has no timeout. A reference that is
-never put keeps the module in MODULE_STATE_GOING and the loading task
-waiting, which the hung task detector reports; that is in the commit
-message. If you would rather the loader return immediately,
-free_module() can be deferred to a work item once the references drain,
-but I left that out to keep the fix small.
-
-There is no Fixes: tag. The failure handling in do_init_module() and the
-rule that module_is_live() is true for MODULE_STATE_COMING both predate
-the recorded history, so there is no commit to name, and I have not Cc'd
-stable for the same reason. Say the word if you want it backported anyway.
-
-On 02/11/26 8:22 pm, Petr Pavlu wrote:
-> On 10/7/26 10:39 AM, Mahanta Jambigi wrote:
->> When a module's __init makes it externally reachable (e.g. by registering a
->> protocol family or a bus driver) and a later __init step fails, do_init_module()
->> frees the module while callers that entered through that interface and called
->> try_module_get() may still be executing module text.
+> On 26 Nov 2026, at 5:28, Andreas Hindborg wrote:
+>
+>> Zi Yan <ziy@nvidia.com> writes:
 >>
->> The normal unload path in try_stop_module() refuses to proceed while
->> module_refcount() is non-zero. The init-failure path has no such check and races
->> to free_module() immediately after synchronize_rcu().
+>>> On 20 Nov 2026, at 7:03, Andreas Hindborg wrote:
+>>>
+>>>> Zi Yan <ziy@nvidia.com> writes:
+>>>>
+>>>>> On 18 Nov 2026, at 14:34, Andreas Hindborg wrote:
+>>>>>
+>>>>>> Zi Yan <ziy@nvidia.com> writes:
+>>>>>>
+>>>>>>> On 18 Nov 2026, at 11:18, Andreas Hindborg wrote:
+>>>>>>>
+>>>>>>>> Note: The page patches were part of the `Ownable` series [1] until=
+ v21.
+>>>>>>>> This series continues the version numbering of that series, and it=
+ depends
+>>>>>>>> on v22 of that series for `Ownable`, `Owned` and the split of `Ref=
+Counted`
+>>>>>>>> and `AlwaysRefCounted`.
+>>>>>>>>
+>>>>>>>> Not all pages can be treated the same way. A page allocated with
+>>>>>>>> `alloc_pages()` is managed by the page reference count, and kernel=
+ C code
+>>>>>>>> routinely takes its own references to such a page. A page owned by=
+ the
+>>>>>>>> slab allocator must not have references taken to it, but it can st=
+ill
+>>>>>>>> show up in places such as a bio vector. A frozen page has a refere=
+nce
+>>>>>>>> count of zero and is exclusively owned by the party that allocated=
+ it.
+>>>>>>>>
+>>>>>>>> A single `Page` type cannot describe all of these. This series mak=
+es
+>>>>>>>> `Page` generic over a sealed `PageKind` that describes what is kno=
+wn about
+>>>>>>>> the page:
+>>>>>>>>
+>>>>>>>>  - `Page<Base>` is the base kind. Nothing is known about the page
+>>>>>>>>    beyond the validity of the `struct page`.
+>>>>>>>>  - `Page<RefCounted>` is the default kind. The page is managed by =
+the
+>>>>>>>>    page reference count, and `Page<RefCounted>` implements
+>>>>>>>>    `AlwaysRefCounted`.
+>>>>>>>>  - `Page<Exclusive>` is a uniquely owned frozen page whose data ar=
+ea
+>>>>>>>>    follows standard Rust aliasing rules, so the data is available =
+as
+>>>>>>>>    `&[u8]` and `&mut [u8]`. It is handled through
+>>>>>>>>    `Owned<Page<Exclusive>>` and is the first in-tree user of `Owne=
+d`.
+>>>>>>>>  - `Page<Frozen>` is a frozen page whose allocation is uniquely ow=
+ned.
+>>>>>>>>    Unlike for `Page<Exclusive>`, nothing is known about who access=
+es the
+>>>>>>>>    data of the page, so the data is only available through the uns=
+afe
+>>>>>>>>    raw accessors.
+>>>>>>>
+>>>>>>> Why do we need to allocate Page<Frozen> when we can allocate Page<E=
+xclusive>?
+>>>>>>> To me, Page<Frozen> is an observed page state from a non-owner point
+>>>>>>> of view.
+>>>>>>
+>>>>>> I'm not sure we need it, which is why I added this note:
+>>>>>>
+>>>>>>  This currently has no users, but I add it here for completeness. Le=
+t's
+>>>>>>  discuss if we should keep it or not.
+>>>>>>
+>>>>>> The difference between the `Page<Frozen>` and `Page<Exclusive>` is t=
+hat
+>>>>>> `Page<Exclusive>` has stronger invariants. Namely that the (physical)
+>>>>>> memory region of the page does not incur data races, and that the pa=
+ge
+>>>>>> not in highmem. From a Rust point of view, this allows us to obtain a
+>>>>>> reference to the page contents without jumping through any hoops.
+>>>>>
+>>>>> But access to memory region of the page is associated with page table
+>>>>> mapping or IOMMU mapping (for device, and I assume devices are access=
+ing
+>>>>> data via virtual addresses instead of physical addresses to avoid fur=
+ther
+>>>>> complication). It seems that you are trying to use page refcount =3D=
+=3D 0
+>>>>> to infer that no page table mapping exists for the page. But how about
+>>>>> kernel direct map?
+>>>>
+>>>> `Page<Exclusive>` has the invariant that it must not be in highmem, and
+>>>> as such is always accessible in the kernel virtual address space. As f=
+ar
+>>>> as I understand, this means we do not need `kmap_local` before accessi=
+ng
+>>>> the contents.
+>>>>
+>>>>> Anyone with struct page can use kmap_local*()
+>>>>> to get kernel direct map and access the page content. kmap_local*()
+>>>>> does not reject frozen pages.
+>>>>
+>>>> `Page<Exclusive>` is a unique handle. Nobody can get a hold of the
+>>>> underlying `struct page` to perform mapping operations on the page.
+>>>>
+>>>
+>>> Right, but if kernel direct map exists, how can you claim
+>>> =E2=80=9Cthe (physical) memory region of the page does not incur data r=
+aces=E2=80=9D?
+>>> At least, =E2=80=9Cassuming no one is accessing the region via kernel d=
+irect
+>>> map=E2=80=9D could be added.
 >>
->> Fix it by waiting for all external references to drain before calling
->> free_module(). Add a per-module struct completion refs_gone inside the existing
->> CONFIG_MODULE_UNLOAD block that is initialised in module_unload_init() and
->> completed from module_put() when refcnt drops back to MODULE_REF_BASE and the
->> module state is MODULE_STATE_GOING. The fail: path calls wait_for_completion()
->> (guarded by the same #ifdef) after dropping the loader's own reference,
->> replacing the previous implicit assumption that no external refs exist at that
->> point.
+>> I think I see the disconnect. Let me see if I can explain.
 >>
->> Also move wake_up_all(&module_wq) to before the drain so that concurrent loaders
->> blocked in module_patient_check_exists() are unblocked immediately once
->> MODULE_STATE_GOING is visible, rather than after the drain completes.
+>> In Rust, when you allocate memory that is not reference counted, you get
+>> a handle to it. In safe Rust, you are the only one with that handle. The
+>> type system makes sure that you can only write through this handle if
+>> you did not share it with anyone. All this is ensured statically, and
+>> the handle compiles down to a pointer at runtime. `Page<Exclusive>` is
+>> such a handle. Assuming absence of unsafe Rust and C code, the allocated
+>> memory is race free.
 >>
->> Fixes: 1fb9341ac348 ("module: put modules in list much earlier.")
->> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
->> ---
->> Link: https://lore.kernel.org/all/5dc1fe2b-289e-4786-b9e9-e181dda8d4e9@linux.ibm.com/
->>       [RFC] module: init-failure path can free a module with live
->>       try_module_get() users
+>> In the kernel of course we have C code and any thread in the kernel can
+>> access any piece of memory mapped into the address space, including all
+>> physical memory via the direct map (assuming no highmem). But that is
+>> not how we generally write software. If we want to access the contents
+>> of a frozen `struct page`, we will get the pointer to it from somewhere,
+>> probably an allocator. Probably we will call `alloc_frozen_pages()`. And
+>> assuming the allocator is correct, it will not hand out the same page
+>> twice, at least not until it is freed first.
 >>
->>  include/linux/module.h |  2 ++
->>  kernel/module/main.c   | 33 +++++++++++++++++++++++++++-----
->>  2 files changed, 33 insertions(+), 2 deletions(-)
+>> So the page backing `Page<Exclusive>` comes from `alloc_frozen_pages`,
+>> and since this function will not hand out pages that are already in use,
+>> we can claim that the page contents is free of data races. If this is
+>> not the case, there is a bug in the kernel. Pages handed out by
+>> `alloc_frozen_pages` should not be in use.
 >>
->> diff --git a/include/linux/module.h b/include/linux/module.h
->> index 96cc98568eea..0dee2ed02a2d 100644
->> --- a/include/linux/module.h
->> +++ b/include/linux/module.h
->> @@ -562,6 +562,8 @@ struct module {
->>  	void (*exit)(void);
+>> And because of the type system, users of `Page<Exclusive>` can only
+>> write the page contents if the compiler can assert that the handle is
+>> unique. This is called an exclusive reference, or a mutable reference,
+>> in Rust.
 >>
->>  	atomic_t refcnt;
->> +	/* Completed when refcnt drops to MODULE_REF_BASE on init failure. */
->> +	struct completion refs_gone;
-> 
-> Having a per-module completion that is needed only during module loading
-> is a bit wasteful. I think a global waitqueue, similar to module_wq,
-> should be sufficient. This would also avoid the use-after-free condition
-> described in my next comment.
-> 
->>  #endif
+>> They `Page<Exclusive>` type makes sure that the page cannot be used in a
+>> way that would cause the page contents to incur data races. It cannot be
+>> inserted into a vma, for instance.
 >>
->>  #ifdef CONFIG_CONSTRUCTORS
->> diff --git a/kernel/module/main.c b/kernel/module/main.c
->> index c1b34dc1e89a..655c693bd8e2 100644
->> --- a/kernel/module/main.c
->> +++ b/kernel/module/main.c
->> @@ -655,6 +655,7 @@ static int module_unload_init(struct module *mod)
->>  	 * refcnt == 0 means module is going.
->>  	 */
->>  	atomic_set(&mod->refcnt, MODULE_REF_BASE);
->> +	init_completion(&mod->refs_gone);
+>> So the guarantee comes from ownership of the allocation, not from mm
+>> preventing direct map access.
+>
+> Thank you for the explanation. It matches my understanding. These Page
+> types would only concerns about Rust side, assuming C code respects
+> the exclusive ownership.
+
+Yes.
+
+> My point is that this assumption should be
+> written in the comment for clarification, so in the future when a bug
+> appears, one will check C code directly. Or this assumption is implicit
+> since Rust type system guarantees the correctness of Rust code?
+
+Yes, the assumption that C code does not break Rust type invariants is
+implicit. Calling C code is unsafe and requires explicit markers (the
+`unsafe` keyword). The kernel Rust style guide requires safety comments
+at such call sites, explaining why a call to C code does not break
+invariants.
+
+>
 >>
->>  	INIT_LIST_HEAD(&mod->source_list);
->>  	INIT_LIST_HEAD(&mod->target_list);
->> @@ -956,6 +957,14 @@ void module_put(struct module *module)
->>  		ret = atomic_dec_if_positive(&module->refcnt);
->>  		WARN_ON(ret < 0);	/* Failed to put refcount */
->>  		trace_module_put(module, _RET_IP_);
->> +		/*
->> +		 * If refcnt just dropped to MODULE_REF_BASE and the module is going
->> +		 * away due to an init failure, all external references are gone. Wake
->> +		 * any thread waiting in the init-failure drain path.
->> +		 */
->> +		if (ret == MODULE_REF_BASE &&
->> +		    module->state == MODULE_STATE_GOING)
->> +			complete(&module->refs_gone);
-> 
-> module_put() can run concurrently with delete_module(). The module might
-> be gone after the atomic_dec_if_positive() call so this logic could lead
-> to a use-after-free.
-> 
->>  	}
->>  }
->>  EXPORT_SYMBOL(module_put);
->> @@ -3206,16 +3214,36 @@ static noinline int do_init_module(struct module *mod)
->>  fail_free_freeinit:
->>  	kfree(freeinit);
->>  fail:
->> -	/* Try to protect us from buggy refcounters. */
->>  	mod->state = MODULE_STATE_GOING;
->>  	synchronize_rcu();
->> +
->> +	/*
->> +	 * Unblock concurrent loaders waiting in module_patient_check_exists() on
->> +	 * module_wq. finished_loading() returns true once state is GOING, so they
->> +	 * can now proceed. Do this before the drain below so a failed init delays
->> +	 * only this task, not every other loader that raced to load the same
->> +	 * module.
->> +	 */
->> +	wake_up_all(&module_wq);
-> 
-> This wakes up only modules waiting in module_patient_check_exists().
-> However, most duplicate loads using the newer finit_module() syscall
-> wait in idempotent_wait_for_completion(). They should be woken up as
-> well, so at worst only the current load gets stuck waiting on its
-> references to drain.
-> 
->> +
->> +	/* Drop the loader's own reference taken in module_unload_init(). */
->>  	module_put(mod);
->> +
->> +#ifdef CONFIG_MODULE_UNLOAD
->> +	/*
->> +	 * Wait for all external references taken before MODULE_STATE_GOING became
->> +	 * visible to be released. module_put() completes refs_gone when refcnt
->> +	 * drops to MODULE_REF_BASE. The hung-task detector will catch any module
->> +	 * whose error path leaks a reference.
->> +	 */
->> +	wait_for_completion(&mod->refs_gone);
->> +#endif
->> +
->>  	blocking_notifier_call_chain(&module_notify_list,
->>  				     MODULE_STATE_GOING, mod);
->>  	klp_module_going(mod);
->>  	ftrace_release_mod(mod);
->>  	free_module(mod);
->> -	wake_up_all(&module_wq);
+>>>
+>>>>>
+>>>>>>
+>>>>>> I do not have a user for a frozen page without these invariants, but=
+ I
+>>>>>> would assume there are use cases?
+>>>>>
+>>>>> For the above reason, everything is Page<Frozen>?
+>>>>
+>>>> Pages that are part of user space process vmas are not frozen? We see
+>>>> these in system calls for IO.
+>>>
+>>> Sorry I was too vague. I mean Page<Exclusive> and Page<Frozen> should
+>>> be Page<Frozen> given that kernel direct map exists. Strictly speaking,
+>>> Page<Exclusive> should be pages allocated without kernel direct mapping.
 >>
->>  	return ret;
->>  }
-> 
+>> It is OK for the pages to be direct mapped. In fact I think they _have_
+>> to be, otherwise we would not be able to access their content.
+>
+> OK. Should this be documented clearly in the comment?
+
+For `Page<Exclusive>` we have in the invariants section:
+
+  - The page is not a highmem page, so its data is permanently mapped in th=
+e kernel address
+    space.
+
+We can make that more explicit, maybe:
+
+  - The page is always mapped in the kernel address space as part of the
+    direct map.
+
+>
+>>
+>>>
+>>>>
+>>>>>
+>>>>>>
+>>>>>>> In core-mm, a page is frozen, when its refcount =3D=3D 0. The code =
+looking
+>>>>>>> at the page knows the page is exclusively owned by others. If the c=
+ode
+>>>>>>> allocates a frozen page, it will not check its refcount, because
+>>>>>>> the code knows it has the exclusive ownership of the page. To refle=
+ct
+>>>>>>> this, the code calling alloc_frozen_pages() should just get
+>>>>>>> Page<Exclusive>
+>>>>>>
+>>>>>> Is it always the case that users of frozen pages will use them in su=
+ch a
+>>>>>> way that they can guarantee no races to the page contents (physical
+>>>>>> memory)? They cannot be mapped for DMA access or anything like that -
+>>>>>> that always requires a refcount?
+>>>>>
+>>>>> See kmap_local*() case above.
+>>>>
+>>>> Right. Both `Page<Frozen>` and `Page<Exclusive>` are guaranteed to be
+>>>> the only reference the underlying `struct page`, and so nobody can do
+>>>> mapping operations from under us. The difference of the two is that
+>>>> `Page<Exclusive>` provides guarantees about placement out of highmem a=
+nd
+>>>> no races on the page contents.
+>>>>
+>>>
+>>> Sorry for being pedantic, but IMHO =E2=80=9Cno races on the page conten=
+t=E2=80=9D is
+>>> too strong. LLM tells me, let me know if it is wrong, that DMA map
+>>> code does not check page refcount and currently gives a dma_addr_t
+>>> for slab and kmalloc pages, which are frozen. This means a Page<Exclusi=
+ve>
+>>> can be mapped via dma map C code. What is the plan to prevent that?
+>>
+>> `Page<Exclusive>` cannot be mapped for dma with safe Rust code. We use
+>> the Rust type system to ensure this. We use different types to express
+>> different capabilities.
+>>
+>> (Future) Rust DMA mapping APIs may not take `Page<Exclusive>` or
+>> `Page<Base>` as arguments.
+>
+> Does this imply that Rust code does not and will not hand this page to
+> C code?
+
+Yes and no. Rust code can hand out a pointer to the `struct page`, or to
+the page contents, if it can guarantee the invariants are upheld. In
+practice, doing so would require an `unsafe` block to call a C function,
+and this would require a safety comment stating why and how we guarantee
+that the invariants are upheld.
+
+> The claim should be restricted to Safe Rust.
+
+The claim should always hold. But the compiler will only assert it
+within safe Rust.
+
+> Especially for
+> =E2=80=9CA Page<Exclusive> ... Thus, the exclusive ownership of the page =
+is
+> upheld by the kernel, and not only by the Rust type system.=E2=80=9D,
+> core-mm does not uphold the exclusive ownership of the page, since
+> a frozen page just means no one else can take a reference on the page.
+
+I understand. I agree this statement is wrong. I will make sure to
+correct it.
+
+>
+>
+>>
+>>>
+>>>>>
+>>>>>>
+>>>>>>> and if the code encounters a Page<Base> and finds it has no refcoun=
+t,
+>>>>>>> it should convert it to Page<Frozen> or there should be a method
+>>>>>>> that accepts PFN and return Page<Frozen> if the page of the PFN has=
+ no
+>>>>>>> refcount, for PFN walkers.
+>>>>>>
+>>>>>> We can add conversion functions, that makes sense.
+>>>>>>
+>>>>>>>
+>>>>>>> =E2=80=9Cthe data=E2=80=9D mentioned in Page<Exclusive> and Page<Fr=
+ozen> is struct page
+>>>>>>> data or the data in the physical frame pointed by Page<...>? If it
+>>>>>>> is the former, is it better to use metadata?
+>>>>>>
+>>>>>> I'm referring to the actual physical memory region that the struct p=
+age
+>>>>>> describes.
+>>>>>>
+>>>>>>>
+>>>>>>> I am new to Rust, so feel free to correct me. Thanks. :)
+>>>>>>>
+>>>>>>
+>>>>>> I'm new to mm, I really appreciate your eyes on this.
+>>>>>
+>>>>> Do you mind describing the high level workflow around Page in Rust?
+>>>>> From my point of view, exclusive page content access is more related
+>>>>> to page table (including IOMMU page table) than struct page itself.
+>>>>> struct page ownership is more about the metadata stored in struct
+>>>>> page for physical memory maintenance.
+>>>>
+>>>> Just as in C code, there are many workflows around `Page`. Three main
+>>>> ones I have seen in Rust code are:
+>>>>
+>>>> - Pages that are part of io buffers during a syscall. The pages are
+>>>>   mapped in at least one user space process and the kernel may want to
+>>>>   read or write from/to them. These would be `Page<RefCounted>`.
+>>>
+>>> Is RefCounted too broad for this? A refcounted page might or might not
+>>> be mapped and a mapped page might not might not be mapped into userspac=
+e.
+>>> Is UserMapped more descriptive?
+>>
+>> I think for the invariants we put on `Page<RefCounted>` it does not
+>> matter whether the page is mapped or not. The fact that it _may_ be
+>> mapped is enough. If we need to figure out whether a page is mapped or
+>> not in order to give access to particular functionality, we can add
+>> another type for that. This pattern is some times referred to as
+>> typestates.
+>
+> Got it.
+>
+>>
+>>>
+>>> FYI, I am working on adding PG_folio to distinguish user rmappable
+>>> folios from general mapped pages. In terms of pages mapped into
+>>> userspace process, they can be either rmappable or vm_insert*()
+>>> into userspace.
+>>
+>> For now we do not have any infrastructure for handling folios in Rust.
+>> We only handle order 0 regular pages. But I imagine we will need it
+>> eventually.
+>>
+>>>
+>>>>
+>>>> - Pages that hit the block device driver API via the block layer. These
+>>>>   can be anything, so we model them as `Page<Base>`.
+>>>
+>>> Even they can be frozen without a refcount?
+>>
+>> Yes. Quick robot overview on v7.4-rc2 (I did not verify all of it):
+>>
+>>   Kernel buffers from kmalloc() live on frozen pages (refcount 0). The
+>>   block layer turns such a buffer into a bio_vec with plain
+>>   virt_to_page() and never takes a page reference, so the frozen page
+>>   ends up in bi_io_vec unchanged.
+>>
+>>   1. Where frozen pages come from
+>>
+>>   SLUB allocates the backing pages for all slabs as frozen pages:
+>>
+>>   - Normal slabs: mm/slub.c:3379-3384, allocate_slab() =E2=86=92
+>>     alloc_frozen_pages() / __alloc_frozen_pages().
+>>   - Large kmalloc (bigger than KMALLOC_MAX_CACHE_SIZE):
+>>     mm/slub.c:5474-5477 calls alloc_frozen_pages_noprof() and then
+>>     __SetPageLargeKmalloc(page).
+>>
+>>   So every kmalloc()'d buffer sits on a page whose _refcount is 0,
+>>   whether it comes from a slab or the large-kmalloc path. The pages are
+>>   freed again with free_frozen_pages().
+>
+> There is a caveat here, __SetPageLargeKmalloc(page). It sets a
+> page type to the frozen page. It helps one check page ownership.
+
+Ok.
+
+>
+>
+>>
+>>>
+>>>>
+>>>> - Pages used for backing storage like in the null block driver. These
+>>>>   are modeled as `Page<Exclusive>`.
+>>>
+>>> null_alloc_page() uses alloc_pages() and gets refcount =3D=3D 1 pages.
+>>> unless you mean struct nullb_page.
+>>
+>> Yes, the C null block driver uses reference counted pages. The Rust null
+>> block driver implementation will use frozen pages. Matthew suggested
+>> this approach.
+>
+> This worries me, because
+> 1. willy, David, and I have been talking about a new page type for
+> device allocated memory to separate it from rmappable folio (anon
+> or pagecache folios) and this using frozen pages is different;
+>
+> 2. it introduces a new long-live frozen page (exclude zone device memory)=
+, whereas existing frozen pages without a page type are either transient or
+> marked by PG_hwpoison. The transient ones are
+> a) PCP pages,
+> b) compaction=E2=80=99s cc->freepages[],
+> c) temporarily isolated free pages.
+>
+> I am not sure core-mm has code properly handles this new long-live
+> frozen page. At least, page_is_unmovable() used by memory offline
+> needs to handle this kind of frozen page, since it assumes
+> frozen and untyped pages are free or about to be freed and can lead
+> offline_pages() looping on them. See commit 213268869301f ("mm:
+> page_isolation: do not take slab pages for free") for more context.
+>
+> David and willy, what is your take on this? Either we assign a
+> page type to Page<Exclusive> or still uses refcounted pages.
+
+If this is the wrong approach, I can just as well use the refcounted
+page underneath. I picked the frozen one because of Willy's suggestion
+on an earlier version of this series.
+
+I appreciate all the input!
+
+Best regards,
+Andreas Hindborg
+
 
