@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137000;
-	b=UVQGUaMdyIXEUxYvA2r6m8HNoIibN6UxiGiBhhD6hzuhlXgJgCC17VGMiWftZrRtnI9m
-	 wP6S8VDMAnpwQDpfzZdWM2KFo3UQ9vfrkXd4QPgI8+tkfleN0hAVjwjXMIg3JCADc/sc4
-	 3MQvK42s6o0McdIZN2etsglVnQdDnLqOpCQLF42m3hQUaFlPfPjb2ApScAc7TVte/C8zQ
-	 Opk+znDL5rQMf6qZX2hI4ffqlH6Fc3HpGNUGQYEZYeQZl6oYRCT5yKkLsXdEqwe3J9XuH
-	 69/RMb8TZL3+EDBT89yjIbImgG+IrINaHclC8532tSkG+DGOFAw7nzuMSUBsbALyJSA==
+	t=1796136999;
+	b=5P37s8anRO/lfblIZL49kKPvEqJk8phQfGz5Rq+GyPq9UhTQsx/febQwaLdAIRGP6b0s
+	 auTY59ULbTmlfVtPWywQpKUHULn4plaLPopq+4Wv/PboFYiwZkZ0hCS+NT8+0+N8EwUdv
+	 bs0XkII9AiEoKxCcZuyA5TPZMtm/13fFu50TAHKY+JZMinH5KH3KIEDw5qZdgSgWtLXiz
+	 oCuhO9rB1vxfgfNyuMdHitTGfCcYb5p/p0uD4fIMQHMBUeAlZFRGXih84j1a2Cyh2C/yz
+	 vUDu4NHnh80m1ZsH8fBNYZJukCn7JX07wO2p6+31yZ4XXrT96NWMuqJ9nCKApaO0THw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136999;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=fZhArNW1XYuxvJiplAhdrM8Y5XMoViLvx2HKIp8EHpQ=;
-	b=jvVkQ37DNjIRuuf5p0lAWnW49xUlVzyGbv0Idmypdiwh7Ur7SS9nLlvBEwKsznaNRlTF
-	 2DuPrvr7DofGwebLOGPmVLWdJ91tUAw/79Zemdtx0eZXPLxzIqCI4it0HAD5OdH9WfcSa
-	 kOPoOAltdY17ZJE8QErwe08ao56H3ANwYGGzqvAcPL8jT+YHQ7c/PssvoHQtuHPc9Ur4F
-	 NxLpLSMj9Xm+JqiSVNezcRM9Ffw0UzXc+SbqVbxD9wyT33g1N3mhtGhg1Hbj2uKM0gTqt
-	 JnmXzOL4xpgMdmIcaCxIm5drqO6vi3W05ItDwVeC+i+MrbmWeF3/aIdDX6dWtnKKaHA==
+	bh=xNkCqIy9lFIld/v3JCeJp689DCWLRUyxuB6QlQmVCdA=;
+	b=uDvdjVjKtF/Z8yK6T/9fZvTQLZtznX5QxeklEEcYzQMj0L+zYI2EvooMS08RVLhp/3Al
+	 MDKGbu/gxaqWpwJsaoXCbl/Qqe75iBQN9BaaGhYIXeHjXRa+R504TMgjTs5/amCowtz16
+	 Z/UuJdRO7QZY2Xk5FeA402PySZ1HjicUZRuy4asYdSVsd5Dbp53mIlqkFnFp1t3m5HEWl
+	 e4n5NcqZRN4g4NUk2uO89rpDMFPskmAsaHQ5lHcFb3pHc2Dxk1EB7bUeeElEXpk29y6G0
+	 SlswMzTxE7nWRaNm+rZoznGoE663PikT0D1LtcP+19qJqnhMe/pC42FRPgOcIQas6jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h7BD00Ja;
-	arc=none smtp.remote-ip=209.85.218.70
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NT1uPBdL;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C87B606A688
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C87B606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F8C606A337
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F8C606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h7BD00Ja
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c505eecba6cso898008766b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:56:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NT1uPBdL
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c50e035a2d5so1097367566b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:56:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796136999; x=1796741799; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796136998; x=1796741798; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=fZhArNW1XYuxvJiplAhdrM8Y5XMoViLvx2HKIp8EHpQ=;
-        b=h7BD00JaT1y28MTxn6WGT1YGUpiTUAzxvbTi523tXNVfqX0MWjyOcSb7abyRPTlo0n
-         SZEx0c4jx6qZK2yQcWYdflV8ZJoAwyMMF4TJQb2YpPPT+nEx3QPIrxKLYFUNCfQqMdga
-         0JeoeF8syrD0o39IhBngcO9mGl3xMPCD6DuOYuN/pJ00IEsiifadKccKMSpN7snfn3pN
-         Xb3XkccXVM9vRQZNj7ayLo5ygXZlxxVr+D6bav2i8NR9gofyZRnNQuEd2mXyB0VmpXzX
-         TAe5o9EqzV2EGzjxTy4y/j5Tm6oOPH+uzk4g1IkIwcTmATQdDK6H2H2MAPRtapxjzS47
-         UUcQ==
+        bh=xNkCqIy9lFIld/v3JCeJp689DCWLRUyxuB6QlQmVCdA=;
+        b=NT1uPBdLEsoWZP4f6vdpcAfwt/PIWO9s+nTvzf5MVa8mVHvZDlBhDbcpkBAu1PyjR7
+         cDvA1l4GZd+GUFwsP3lb2QZhGPefqvv5g45vgFS3+3mr3fNOVGdzIEl9k/9amJK8AUA9
+         XoZSvQ7hGS9XPd/DwK5q8yGw7xaLzu3NuhgolqR7EpwYnc4oTscNMHy9WKO4FpzOUvl+
+         2tJLm0ic+6p3mOjmeslfCNCI+r8cFtITHvBU8SPqZCs+P8bSZu9tB/ILuqS7uTE9rIrG
+         33UBtQla8p/BASAAlWDtk8VSGzgg3pA8mcdaoFrHdsCDBussedpyQkObyMrc8WByzTkl
+         IGHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136999; x=1796741799;
+        d=1e100.net; s=20260707; t=1796136998; x=1796741798;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fZhArNW1XYuxvJiplAhdrM8Y5XMoViLvx2HKIp8EHpQ=;
-        b=n4YIQtxm0h3clZvdVFr0q5gkzITIoknHbKh5jdnELBkL7T2eWSx33esbrcCDE0Vba5
-         dLnEjX5I/OQCG4GFW2mGHntQQpJdBZZeODoHgHXig5yLN5P9FXbxUMzY6aBHOfsF4IW+
-         Cr/WZT3ASq4OHMb7JeS9Kwkh3l04M+0E/PLJyODEUmnbokAWD09AemuuilzsfsqIFGG8
-         3ieGE4oCg9mg+BLgwztiqLG1qUKXdciWkx7VXRQrJY/3Lx/efaihU7cePyVSBB9xVFcn
-         UhQpDKVN2ipg/hYHvtETl5WUnkLjf7ltj4KRA0DiCjbcoXAsk6MAgBAg93zucaWLP4ZR
-         x2bQ==
-X-Forwarded-Encrypted: i=1; AL+hErHdgrAO7iM3ULWA+K9hb2TNa0+QMd221AEGTUHEy46pyT0fEFXQpKx3K8Tn5RFM33LnYCLwaKP6rUB+ikc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2aaVJyXvURXk3Vc5Vszv7WvqvXOU8eK4eKZldXzVfd5aLZYcy
-	6p3UHDWk6472kZGH+GxKNjYEjwPPpcmubxxXTxgM/3mdl8V4gymaMeLVkFGa+cRP9YidAef+9Mh
-	WrA==
-X-Received: from ejzh24.prod.google.com ([2002:a17:907:91d8:b0:c50:cd62:3dd0])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:b053:20b0:c46:7645:86c
- with SMTP id a640c23a62f3a-c513acaf9dbmr2195638066b.47.1796136998526; Tue, 01
- Dec 2026 06:56:38 -0800 (PST)
-Date: Tue, 01 Dec 2026 15:56:25 +0100
+        bh=xNkCqIy9lFIld/v3JCeJp689DCWLRUyxuB6QlQmVCdA=;
+        b=CWg8/ZA+W8TcL1y5GD3thakh5uQYbgGit/iDUjOaOt7sxgM5R5DwV2tdvh+7C9NZ3O
+         MFwQEWIUaT+s88yH43F8EyiGiYYSnjVNn06tU7l8+ecg9nMO/mM710VT3ZOd1LChSj6I
+         KDWQ+nYqaCcSzjrFNnzyZ+Gj0SVULY5AY1tGJ2wF2Nd12I2xLevBEXR1MuSwf+6PxyAf
+         W9Vz5k5tIiJ6HMoZgSljPwZ8IBotwlTDquQjP+HvEhNH7hpAK2RvxmF0attcrnAACQ56
+         t5g82sKoBvuvM4PYCQcMA5unDmCP0dghTcwIvW8dj+dYwr9rslolU++2BZGAP5WhnSoI
+         jBkA==
+X-Forwarded-Encrypted: i=1; AL+hErGpKZLhslOaGi3HjX8NbgaXE2iMjROt//8i76yFf4MbnaxpR0WBTYtPsmMlHfOkciVzWMPGQivMhJzB+qQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/C7NPRqAN3gar2rsfKL0lZ/boJhrgVkAHr7befnjAtiNnzhTOa
+	r2zBmlN/OtZQqTdNwwNcXB199QV1Yh7o3uXE99mCwvCuEQN5Gk8w9M9sf6Yw7LtCsokL8ml6dbG
+	acQ==
+X-Received: from ejcfz40.prod.google.com ([2002:a17:907:95a8:b0:c50:519f:2852])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:96a0:b0:c51:3cf8:7d07
+ with SMTP id a640c23a62f3a-c513cf87f18mr2816586766b.29.1796136997476; Tue, 01
+ Dec 2026 06:56:37 -0800 (PST)
+Date: Tue, 01 Dec 2026 15:56:24 +0100
 In-Reply-To: <20261201-mte-page-helpers-v1-0-5aab4a7a7ebc@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201-mte-page-helpers-v1-0-5aab4a7a7ebc@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261201-mte-page-helpers-v1-3-5aab4a7a7ebc@google.com>
-Subject: [PATCH 3/3] arm64: Remove mte_clear_page_tags()
+Message-ID: <20261201-mte-page-helpers-v1-2-5aab4a7a7ebc@google.com>
+Subject: [PATCH 2/3] arm64: Introduce mte_tag_[clear_]folio()
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Catalin Marinas <catalin.marinas@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Will Deacon <will@kernel.org>
@@ -94,57 +94,126 @@ Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, Mark Rutland <mark.rutland@ar
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Convert the last 2 callers to mte_tag_page().
+Add mte_tag_[clear_]page[s]() wrappers for struct folio *. This should
+prevent issues like what commit cbf47fe57a56 ("KVM: arm64: Clear the
+whole hugetlb folio when sanitising MTE tags") had to fix.
+
+Use this API in place of the other ones where beneficial.
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- arch/arm64/include/asm/mte-tagging.h | 1 -
- arch/arm64/kernel/cpufeature.c       | 2 +-
- arch/arm64/kvm/guest.c               | 2 +-
- 3 files changed, 2 insertions(+), 3 deletions(-)
+ arch/arm64/include/asm/mte-tagging.h | 15 +++++++++++++++
+ arch/arm64/include/asm/mte.h         |  4 ----
+ arch/arm64/kernel/mte.c              |  7 +------
+ arch/arm64/kvm/guest.c               |  2 +-
+ arch/arm64/kvm/mmu.c                 |  2 +-
+ 5 files changed, 18 insertions(+), 12 deletions(-)
 
 diff --git a/arch/arm64/include/asm/mte-tagging.h b/arch/arm64/include/asm/=
 mte-tagging.h
-index 0b429f8104f7..8f4a5c1d3b27 100644
+index 112ee5f3fe86..0b429f8104f7 100644
 --- a/arch/arm64/include/asm/mte-tagging.h
 +++ b/arch/arm64/include/asm/mte-tagging.h
-@@ -82,7 +82,6 @@ static __always_inline void mte_clear_folio(struct folio =
-*folio)
- 	mte_clear_pages(folio_address(folio), folio_nr_pages(folio));
+@@ -67,6 +67,21 @@ static __always_inline void mte_clear_highpages(struct p=
+age *page,
+ 	mte_clear_pages(page_address(page), npages);
  }
 =20
--#define mte_clear_page_tags(p)		mte_tag_page(p, 0)
++static __always_inline void mte_tag_folio(struct folio *folio, u8 tag)
++{
++	mte_tag_pages(folio_address(folio), folio_nr_pages(folio), tag);
++}
++
++static __always_inline void mte_tag_clear_folio(struct folio *folio, u8 ta=
+g)
++{
++	mte_tag_clear_pages(folio_address(folio), folio_nr_pages(folio), tag);
++}
++
++static __always_inline void mte_clear_folio(struct folio *folio)
++{
++	mte_clear_pages(folio_address(folio), folio_nr_pages(folio));
++}
++
+ #define mte_clear_page_tags(p)		mte_tag_page(p, 0)
  static __always_inline void mte_tag_page(void *addr, u8 tag)
  {
- 	mte_tag_pages(addr, 1, tag);
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.=
-c
-index e817d49037a6..b622077135b4 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -2288,7 +2288,7 @@ static void cpu_enable_mte(struct arm64_cpu_capabilit=
-ies const *cap)
- 	 */
- 	if (!cleared_zero_page) {
- 		cleared_zero_page =3D true;
--		mte_clear_page_tags(lm_alias(empty_zero_page));
-+		mte_tag_page(lm_alias(empty_zero_page), 0);
- 	}
+diff --git a/arch/arm64/include/asm/mte.h b/arch/arm64/include/asm/mte.h
+index d84f12f20277..c63a077f50ca 100644
+--- a/arch/arm64/include/asm/mte.h
++++ b/arch/arm64/include/asm/mte.h
+@@ -92,7 +92,6 @@ static inline bool try_page_mte_tagging(struct page *page=
+)
+ 	return false;
+ }
 =20
- 	kasan_init_hw_tags_cpu();
+-void mte_clear_folio_tags(struct folio *folio);
+ void mte_sync_tags(pte_t pte, unsigned int nr_pages);
+ void mte_copy_page_tags(void *kto, const void *kfrom);
+ void mte_thread_init_user(void);
+@@ -122,9 +121,6 @@ static inline bool try_page_mte_tagging(struct page *pa=
+ge)
+ {
+ 	return false;
+ }
+-static inline void mte_clear_folio_tags(struct folio *folio)
+-{
+-}
+ static inline void mte_sync_tags(pte_t pte, unsigned int nr_pages)
+ {
+ }
+diff --git a/arch/arm64/kernel/mte.c b/arch/arm64/kernel/mte.c
+index f39f1025a5e9..fef26b574106 100644
+--- a/arch/arm64/kernel/mte.c
++++ b/arch/arm64/kernel/mte.c
+@@ -37,11 +37,6 @@ DEFINE_STATIC_KEY_FALSE(mte_async_or_asymm_mode);
+ EXPORT_SYMBOL_GPL(mte_async_or_asymm_mode);
+ #endif
+=20
+-void mte_clear_folio_tags(struct folio *folio)
+-{
+-	mte_tag_highpages(folio_page(folio, 0), folio_nr_pages(folio), 0);
+-}
+-
+ void mte_sync_tags(pte_t pte, unsigned int nr_pages)
+ {
+ 	struct page *page =3D pte_page(pte);
+@@ -51,7 +46,7 @@ void mte_sync_tags(pte_t pte, unsigned int nr_pages)
+ 	if (folio_test_hugetlb(folio)) {
+ 		/* A hugetlb folio is marked tagged as a whole, so clear every page */
+ 		if (folio_try_hugetlb_mte_tagging(folio)) {
+-			mte_clear_folio_tags(folio);
++			mte_tag_folio(folio, 0);
+ 			folio_set_hugetlb_mte_tagged(folio);
+ 		}
+=20
 diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-index 78020e1abaa8..e7ce89c232e7 100644
+index fc6d067b97ef..78020e1abaa8 100644
 --- a/arch/arm64/kvm/guest.c
 +++ b/arch/arm64/kvm/guest.c
-@@ -1074,7 +1074,7 @@ int kvm_vm_ioctl_mte_copy_tags(struct kvm *kvm,
-=20
- 			/* uaccess failed, don't leave stale tags */
- 			if (num_tags !=3D MTE_GRANULES_PER_PAGE)
--				mte_clear_page_tags(maddr);
-+				mte_tag_page(maddr, 0);
- 			if (folio_test_hugetlb(folio))
- 				folio_set_hugetlb_mte_tagged(folio);
- 			else
+@@ -1065,7 +1065,7 @@ int kvm_vm_ioctl_mte_copy_tags(struct kvm *kvm,
+ 			 */
+ 			if (folio_test_hugetlb(folio)) {
+ 				if (folio_try_hugetlb_mte_tagging(folio))
+-					mte_clear_folio_tags(folio);
++					mte_tag_folio(folio, 0);
+ 			} else {
+ 				try_page_mte_tagging(page);
+ 			}
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index e532ddb03963..f5e758d28b89 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1620,7 +1620,7 @@ static void sanitise_mte_tags(struct kvm *kvm, kvm_pf=
+n_t pfn,
+ 	if (folio_test_hugetlb(folio)) {
+ 		/* A hugetlb folio is marked tagged as a whole, so clear every page */
+ 		if (folio_try_hugetlb_mte_tagging(folio)) {
+-			mte_clear_folio_tags(folio);
++			mte_tag_folio(folio, 0);
+ 			folio_set_hugetlb_mte_tagged(folio);
+ 		}
+ 		return;
 
 --=20
 2.56.1.839.g22a8290db9-goog
