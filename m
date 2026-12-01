@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124455;
-	b=BFpcne9WrP1r+Kyp9LwP8aSaggnsX37E0F8T6ibBAqpw4cbfFAaVfLDUlPQiXKOY/y0g
-	 tbLUhvpcAQ4AcoS3BJSTxYK9tQGIKRPAa1KDc9htHwd6lYsyN9Ak6gB8iKL9sg6xxl+/j
-	 x30SPtkiivLDbgaEFyqoMzdawhv7/5ptuz4REp0tWRZ8VpeR/Vhxu8CvEhLManh3ZGpEn
-	 gUVZuB5fvRwRuCUIluUawCexkCGk4e0PY5pdhQjfFTP96e/2Mx+6YFIw8hZ8m7jekJU1Z
-	 ZfeK1eHGBl+nGshe+SeJX39ER6bb2Y+pyf6NR6yQ8WyQVhRwNLNPISuietVXaLLTcag==
+	t=1796124482;
+	b=aTp7Q/UYobjeL6eGIUeDOX2nYjpGJxQ288oT6oo7nCG3UJBUY63ap3kWkTrgTbu6I3Xb
+	 5jD6PL+jiwRT2WAj4tIdbcnuLGmLhhdtQHgKONSWBNnL7llMbOn8hIaMUF95mlSrirePx
+	 4mH7nlvwdPRtQnvteXDm58FyEZwDPMlGpEUFCW1fyMsDl6+kJeIWS+7/BLZvYu2Wl/zRh
+	 NR1Pt5jMBkrRpB0JY6PQbnmIuh3/IJNwLi4/h0y4dDXkW4EcCH4XEPyE/q6nh5Od8xcYI
+	 C9YwrLBUPrWPQh1tDoRQUO7MpkoDgd7RtTzIZrTMJqMqVtrDAMZDFOmv0AUdxTvFwUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124455;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+9nmyU2ZtGUB5k4a5WAWH2KFk5o3UdngW4FsJvFfUb4=;
-	b=KeSd4Ac4KS0PH2tmxQstT6iazUAB69y6McsigqOY0rsVNm3+sibVFNUgcG1WyCiwLyhC
-	 JwpeG9kQlCZ3XjcwwtjDOLQblvBM/nMfbyC1P5cGaPd+plW3r5dhqW6lmeKB4cqwGOnE5
-	 lHH5yxrlmlHx803l9gLIT4U4NizozWzcsfc4YjeOX1vo2vnJ3j0FvcmCkhbHKmsNhQT9/
-	 vtMm0S1D8hu3T8FnUcdHLqMZpjH3O8//+Cugmz7UGL/k1rxCJKv58fkJAM/CiDeVh2UD9
-	 3yZcBqIi5CoaVa/uRyuCRnrHwYG4LV0+lPQIVgQ9WWHFf5NlHgUI4ymKrh8Vvkk4fYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124482;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
+	b=J3WgOLO1ImAO/7neqz0yjVN6hymTHIdgyKC6h7Xx/OW/42XeekLHJQ6ndJBKzysPnyW6
+	 +aj1BEgbhJTsHRuFfPvxHFD14OeMxuZCG9+9OfWW1HIucIi0uWcFxmCN0CtrPaY9rOw1z
+	 r71kNteBY1y07t9r8cCnsj4nIaN/DuZS5VlDF0ldikjTHgyGI1GX08qxJRQBGh2twl8pQ
+	 DGtaMlLDY+rjPJ/x8PiOP29ZfmAgyhNc9/qKy8oqZQk/De6QnI+Dk3Doxyn/buXatc3Ay
+	 C465dnefHU0duUY+49r+s1zfRCepNVKerFYRfxij6RCRqcuaF11pmtFG0rh4yPmSIYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxedocomputers.com;
-	spf=pass smtp.mailfrom=tuxedocomputers.com;
-	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=cArFBz+2;
-	arc=none smtp.remote-ip=157.90.84.7
-Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe6dMndK;
+	arc=none smtp.remote-ip=74.125.224.139
+Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD72606A331;
-	Tue,  1 Dec 2026 11:27:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD72606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057D9606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 057D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=cArFBz+2
-Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
-	(Authenticated sender: a.erhardt@tuxedocomputers.com)
-	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 2F1A52FC004A;
-	Tue,  1 Dec 2026 12:27:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
-	s=default; t=1796124451;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+9nmyU2ZtGUB5k4a5WAWH2KFk5o3UdngW4FsJvFfUb4=;
-	b=cArFBz+2Zvkzgl2gzKB5CxWh9b9J7bi8l1QQ2aEw1v+4bppe+IMmiO3YSXEON6S3Jm60Ab
-	G8v69Es6PnaNPH8jCEt0ZnAEnYU86In9pPwf09zsCl3G3Y1UNjb5Tg+xEAhmXD/IoIraXE
-	DYtPkTwjKRxdl0Br4Wg2YYdZ6hM/T4g=
-Authentication-Results: mail.tuxedocomputers.com;
-	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
-Message-ID: <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
-Date: Tue, 1 Dec 2026 12:27:30 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe6dMndK
+Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-67da3aca3b8so5973232d50.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:28:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796124481; x=1796729281; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
+        b=Qe6dMndKInoSNAPkXogt3Q3MHc4/W+RvtuWjcXh3KZikJrL7ULZp6vRXAVuNPRD3n/
+         HiJu9u53jFwf9sX2NIMgS/MAYAquryaEFN42KAQdQDftOLzZq3tIXL6kIt2V6ROxgBef
+         NcsXhlBFah2GokyXr/9V3y8gBhZILgMkJpDKub0gBlxqZSFXUR/64YCRf3ccHqyKzmlp
+         JwY8GuLkS/sF9/9TYYMP75ZurNGzDEWnV9H3XrkVkVP70wdPREortRqWMvwoWMEpgiIz
+         46VX0NUmEmiKpgk5VNxlEq3BU5oM7tjYBhxDGhuqoHkDfMrXAPVniaNnJG+UC+xJv6K/
+         GhjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124481; x=1796729281;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
+        b=tSDLK+vvW8bqI489x1GMFtKgc1nUJEtv5loerzbmGHQSJc9dIdPSuzuIZM6K17wWXc
+         b0d7nsMllYMumCxR34bO4Cl99Y4aFsrOHLO7Z1bnqBHvwfvpLLyqWLNCjrIewkI8631R
+         yHdHm61bJNtKulA13ozHMTqa0uKHxTMpAO6xdpbP6trlQbX3OJs22ZipAXSt+BSp7p6Q
+         5vdnC9BQ674KrtfuRbnR8OrrzJXPBJSkn33lP6h30ia6FwpwyElcIIAdYCp48RsIayJR
+         b4ayq+bA/u3J1iKPOIEVz+MEFzF44HRXIWjvdLSS2xlvRchXlMaXGGnlp98yNUEgNN+x
+         lygQ==
+X-Forwarded-Encrypted: i=1; AL+hErGo5oEkFfiJih1htRAPu18MvtWmACoLoV/UNWMwK+dvsVE+JrYVeHSiBCCL3vlxHYbgSKtrdVDSPaWPKMA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SdV0FNcnyVWMn+56eeqACyMktr7y8I10d2vaqtCPkt2M9ensP
+	qs4FsnUKwRLWr/exWOenNBZe84ozph8dJTZTtSIQXRvT1Tjkmmo+vWy4
+X-Gm-Gg: AZFdTZd/YchsJW3x8CwsH19jWa3Qg+4raZVVdRZnw9O3nigbxilPvFI5MWE0GqBKKg+
+	JhU8XaExqas5Wk6LIXJapQLCGt6qaY/W0/tIbCP+p/Otj8lgaMifo/CaAunuFhdnAgX6Xr4KTXU
+	ceVm+ICIhQdABHMj5aOO5ckC0dqtzEgnwMm5XSkvdWvn3jAKMh+LxUgRkq/VRsnipBEkOtEKEu7
+	Ud1bPNxnn//BKn5S3q4/rOdJ8lIqkph8Susp6vhXfaoJjgxv96s12Ty5UV+xsNKH5HAL1bc+X8G
+	qXJoGnlLJ063Wzq60zWO0ocvJCmOsgmrYPdqANRCdSXZon4VwxlyXXu/tKQHJahrrBmrayF1Mul
+	WtenBrXwOpA+MFm8LRhhCKBZPj2dsdAGyQOjHV+jvy4hZJnm5rxKPdcOy+JDJVKdmfiKWQkDLAQ
+	GJmSazKUGznIb63dYa1JkbxunCTEUAM0Bfwq5wvwv3+k48ITk75hTzriR15ConBkXIpGvh2AjGk
+	IRQaya7EZkhzL09i/a2BkwoGnK0PyP3Es+hx5LlshdSE7tk/WOrjuGWlPtraX0fh+b0r/LvvDr8
+	q3yGVeFQbZf0CzO17umicM55itS1rj28jpg=
+X-Received: by 2002:a05:690e:4505:10b0:67d:be72:879b with SMTP id 956f58d0204a3-67df44c230emr11769299d50.81.1796124481076;
+        Tue, 01 Dec 2026 03:28:01 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3378f59sm15828464d50.14.2026.12.01.03.27.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 03:28:00 -0800 (PST)
+Message-ID: <92bd7230-87cf-42e6-91ba-05e62bd6f2e5@gmail.com>
+Date: Tue, 1 Dec 2026 06:27:59 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,126 +93,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
- hid-lamparray helper
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>,
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
- linux-leds@vger.kernel.org, Tim Guttzeit <tgu@tuxedocomputers.com>,
- Werner Sembach <wse@tuxedocomputers.com>,
- Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
- Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>
-References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
+Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
+ secret
+To: Hannes Reinecke <hare@suse.de>, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
+ <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
+ <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
+ <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
 Content-Language: en-US
-From: Aaron Erhardt <aer@tuxedocomputers.com>
-In-Reply-To: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Am 20.10.26 um 11:51 schrieb Aaron Erhardt:
-> Add a new hid-lamparray helper module and integrate it with the
-> hid-generic driver.
 
-Since this has been sitting around for a while without any feedback by a
-maintainer I think it's valid to raise the question whether this will ever be
-merged or what changes would be required to get it merged.
 
-In particular, I would like to know whether this implementation is going into
-the right direction and what blockers there are. If the feedback is that
-LampArray should rather be handled by userspace, I'd be fine with that. Either
-way, I just want some clarity to move forward.
+On 12/1/26 05:21, Hannes Reinecke wrote:
+> We have been there before with the TLS keys, and found that using
+> serial numbers to identify keys is really a bad idea if you want
+> to store it in a configuration file.
 
-+Cc: Miguel Ojeda, Hans de Goede, Pavel Machek and Werner Sembach who were part
-of the original LampArray discussion:
-https://lore.kernel.org/all/1fb08a74-62c7-4d0c-ba5d-648e23082dcb@tuxedocomputers.com/
+Agreed, and I did not mean that. A serial cannot go into a
+configuration file. It changes each time a key is added to the
+keyring. The configuration holds the key description.
 
-> 
-> While more complex lamparray handling should be done in userspace via
-> hidraw, providing a small module to add basic lamparray support makes it
-> possible for userspace software to interact with lamparrays by simply
-> using well-known APIs of the LED subsystem. One use-case would be to
-> enable desktop environments to support keyboard backlight control out of
-> the box for HID lamparray devices without having to implement the whole
-> HID protocol themselves.
-> 
-> This patch is based on previous discussions:
-> https://lore.kernel.org/all/1fb08a74-62c7-4d0c-ba5d-648e23082dcb@tuxedocomputers.com/
-> 
-> The helper provides basic support for devices exposing a
-> Lighting/LampArray application collection (usage page 0x59) and
-> registers a single-zone RGB LED representation via the LED subsystem.
-> 
-> hid-generic now checks for LampArray support after hid_parse() and
-> optionally registers a lamparray instance. Failures in the helper do not
-> abort device probe to keep the driver logic otherwise unchanged.
-> 
-> LampArray resources are released on driver remove.
-> 
-> This commit was successfully tested on the Microsoft MacroPad reference
-> implementation (https://github.com/microsoft/RP2040MacropadHidSample
-> 1d6c3ad) and in combination with the tuxedo_nb04_wmi driver, albeit only
-> fully functional with a recent fix already on
-> platform-drivers-x86/for-next
-> (https://lore.kernel.org/all/20261007080202.81694-1-aer@tuxedocomputers.com).
-> 
-> Others reported the driver to work on the Acer Predator PT14-52T and the
-> ASUS Prime B650-Plus, with the former requiring some patches on top of
-> v5, which should now be included in v6.
-> 
-> v7:
-> - Use white with zero brightness as new default
-> - Fix measurements in comments and commit message
-> v6:
-> - Read attribute reports synchronously (by Cristian Mazotta)
-> - Raise log level of fatal probe errors (by Cristian Mazotta)
-> - Transfer control when use_leds_uapi changes (by Cristian Mazotta)
-> - Blank lamps across suspend and restore on resume (by Cristian Mazotta)
-> - Add quirk for devices that ignore intensities (reported by Armin Wolf)
-> - Better locking, fixing rare races in uapi registration
-> - Use scope guards for locking and allocations where possible
-> - Remove obsolete calls to led_mc_calc_color_components and
->   hid_device_io_start/stop
-> - Updated and slightly improved documentation
-> v5:
-> - Proper hardware detection (no quirks necessary anymore)
-> - Add documentation for new sysfs knob
-> - Pass limits of the device to sysfs (intensities & brightness)
-> - More flexible Kconfig (use tristate)
-> - Improved locking
-> - Several memory leak and (de-)initialization fixes
-> - Don't read current color values from hardware (the HID spec does not
->   offer this option)
-> - Remove redundant report dump functionality
-> v4:
-> - Restrict CONFIG_HID_LAMPARRAY to built-in configurations only to fix
->   additional randconfig build errors
-> v3:
-> - Squash V1 and V2 into one patch
-> v2:
-> - Fix Kconfig to avoid build errors when LEDS_CLASS_MULTICOLOR is
->   disabled
-> 
-> ---
-> Aaron Erhardt (2):
->       HID: lamparray: add new LampArray helper module
->       HID: generic: add LampArray support via hid-lamparray helper
-> 
-> Cristian Mazzotta (1):
->       HID: lamparray: blank lamps across suspend and restore on resume
-> 
->  .../ABI/testing/sysfs-driver-hid-lamparray         |  15 +
->  drivers/hid/Kconfig                                |  18 +
->  drivers/hid/Makefile                               |   2 +
->  drivers/hid/hid-generic.c                          |  70 +-
->  drivers/hid/hid-lamparray.c                        | 912 +++++++++++++++++++++
->  include/linux/hid-lamparray.h                      | 118 +++
->  6 files changed, 1134 insertions(+), 1 deletion(-)
-> ---
-> base-commit: f47d223627f80cb7a1eb14c585fe6cb35de5e984
-> change-id: 20261020-hid-lamparray-6f76a2791e8b
-> 
-> Best regards,
-> --  
-> Aaron Erhardt <aer@tuxedocomputers.com>
-> 
+> And there's an additional attribute dhchap_key and dhchap_ctrl_key
+> which will display the key serial.
 
+You are right, v7 already has them, and I missed them. libnvme can
+use the presence of this attribute to detect keyring support. That
+is all it needs. For everything else, the description that
+dhchap_secret shows for a pre-provisioned key is enough, because
+the kernel accepts it on connect.
+
+On the names: I would still prefer kxchap_key and kxchap_ctrl_key.
+These attributes are new ABI. Base 2.4 renamed DH-HMAC-CHAP to
+KX-HMAC-CHAP because the key exchange is no longer only
+Diffie-Hellman (ML-KEM). The same key is used with any of these
+key exchanges. Also, nvmet configfs already has a dhchap_key
+attribute, and there it holds the secret. A host attribute with
+the same name that shows a serial would be confusing. The
+existing attributes keep their names.
+
+> To honour you original request of not allowing to rotate
+> pre-provisioned keys we could return -EBUSY (-EINVAL?)
+> when someone writes to dhchap_secret / dhchap_ctrl_secret
+> of a pre-provisioned key, and allow writes to dhchap_key /
+> dhchap_ctrl_key for pre-provisioned keys.
+
+My request was a little different. A pre-provisioned key should be
+rotated in the keyring: keyctl update changes the payload, the
+serial stays the same, and the next authentication uses the new
+key. I would like that to be the only way to change such a key.
+
+So I would prefer kxchap_key and kxchap_ctrl_key to stay
+read-only, as in v7. A write can be added later if someone needs
+it. Once it is released, it cannot be removed.
+
+Returning -EBUSY on a write to dhchap_secret for a pre-provisioned
+key is fine with me. libnvme only reads that attribute.
+
+Martin
