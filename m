@@ -1,87 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796114609;
-	b=voswHIvUfW7z0BxvmkXI8xpeto6GyqRLg7ZuJiyQ/5TliwfJqAI5tueU5tOOORrks1EM
-	 fSR68eHzXGP9pQbmPvcG0O4nc/VXRQ366wJZkazZklbgAm1RstCtqdsFwQGeik3ahftO3
-	 9avWMFm8GucJh/+f/OVt3vP7jcFIZjoTFOUraZjW+qQMHMiGYGmy5pKETTjCrw3zUJIim
-	 H9dRRCUr/4PZJIR87fYEivRYs00QhfSWbEJtvkQCe/L31GBBU/JMTeoMp6+fOqz7zJM9W
-	 LjA1U+khFsnx2beCceqKxNAUwC4KqKL37Mp4zXhIODz9braA4IcXrEIzCZgNJa9mRfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114609;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=ZZlu4UzAy9ESU8ZWTJxR4MKtKNjcmpT2Fl3jnD1pNZA=;
-	b=lAQJjPrrD3feS60noXnZv1DwNzezoXdZ7Kf1nVNSHj13qOJaZoBSOnsOn9CIb17G2f8v
-	 ZTG9RGLulJW/uF9+thxUwZOCbeGb/jzjXmhXnZqmILPY4iehUoC0Z++kQDFVCWY6s57J8
-	 uJUoZCvc89OkSHhzL3NTnl/IRK0qdyuWiH+GqXHn4dpMNyyWvxKzoeY8LXa3eEnqiB6R6
-	 8BJ/SDvBz/uZk7FM9YPJfMG2HR+HEvOE6/LsiYc8Zg1+jlQzUFE3JvCGxxOK5k6AQQnUj
-	 cv/VBepzhc0BjYxnYS/AppVkBHvaHBAGydOIbL4sOcTsFXFWReQvHN+lIuNAMPlo69Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UiGIhw8Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796114686;
+	b=3ikzeNBSIN4+bHdNbAQFn7RNlKPekqJeuZ3IQYggc2qfQLapmtniuaTo5cynvBiSMMGE
+	 E2V2QZxZkTTs5E69X7quH5qq5OIZLfwUIkBjvWUfFUTPtWPllS8799oK52TZPixD9xDpg
+	 4yEipuNaUaHup/9GmpLUllpmOx1dhuLkiSOgWwlhE3EqG9TF9/RUbxGY8moMusJZ3LD+Y
+	 Q88UPabITCkMb2rkmIHOF5Fab994p4H7YjPKjOU2qcVUhfmck/aCKl+vEzwKmWmyWf77e
+	 Jz0uueOD5xOyng+fZtFoptbLIox6i+J/1NXe4OvMyCmTY0IL2A+17QGuWH+wZg1yODA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114686;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=k//Ms7HNEb6Sv9RRVn+hhSMIftEtMJZDT+TJ2k43bxc=;
+	b=Xnacf9/rFQ4+FMvqp0Qtr9Ci0Ft4Mo46L98fBBMMozU6x5FMB5sZiJxi2u5SbKReIH2e
+	 2KgDFXQVJnsNj04P1ljuPNBNozatADvBeZCB+x61OADDo+q5cUiEwJqty8Muag3Uza+kp
+	 mq0qt3OrVPLbgG2DLZvpyrIO9PbObIRkwXOjsV2hC6k7UU9wdfxutwt5hY/ZJKLM7g20S
+	 mqJ7gxoZ9Vx+yj8Ez/s56eJ49aVSxdCrombJHPemuZ+1wMYmHahaQD5gxH6VgAmWaAr0p
+	 GMmPw8xmBKhX6eLGh3dgJeKJ5zsJtDezUPn12WQBfYWZDy3VSbV4dZHRRviPoNjqUKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ0RelYu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bL57w5SI;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56765606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:43:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56765606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587A8606A32A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 587A8606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UiGIhw8Q
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3DA99201BD1;
-	Tue, 01 Dec 2026 09:43:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796114601;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZZlu4UzAy9ESU8ZWTJxR4MKtKNjcmpT2Fl3jnD1pNZA=;
-	b=UiGIhw8Q06l9HfDoDn8I2JAxnql3n3DJmz/hTsH+LSwPxO5/JJa9+V0Q78jBrIQLtkNa6Z
-	C6z7IoB+ADgPDuAVO4XYncwcnWF3eJYkPCp4K9fUAwYsm+wdYjUbfNLk1xrNF3brIoYXmH
-	rw3V3oq40JDmz9SnDIQC7yWUut+KLY1/gQkTvHwWGcKE+KGeO7X2Gdib1YFxRKyRkh+YR3
-	TUXs/plmc5JipTjiqBZ09Q4+PS4G8GV8hS6ocOkZHZRXBKX9Z3FEZjbtS88nchYxQ3TMHP
-	6pkU47T2hhNHJ9CGR2tzJWYztoZ5a3tU0V2YQFxmN+WKkjwcPbHFOOSEoPZaPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796114601;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZZlu4UzAy9ESU8ZWTJxR4MKtKNjcmpT2Fl3jnD1pNZA=;
-	b=Rzn1taiC61QodbUzRk5EiVZGPXgZydxZu/CV64G4BHBZlqNqNnwEbY/pJVeIx7tm1157RJ
-	uCt49w/eaoJCG0IjL4uvG6wGuDGSI+KkIXMdqgaIsJwkxh3G76Ge1XCpbV4tlkxf504KMW
-	9qpBmH/NhvIbGfhHDxOG+ugDzgAHDPscLfdj9ISqF7mPEdgH0h2362BqsTAZ8p7gxE3WPw
-	fu3C3AZPslk318ulWowYfJNg2HN1QU2w7P5VHXCHyLRS5lGjzZDFZ4L3D7g1DrZIObMNkl
-	yH0rAIqddklg4O7bRErGS6p+SoH+pAgpiAiY7M7Yqgtlo4y8qOy8BC3J0xLttw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796114601; a=rsa-sha256;
-	cv=none;
-	b=M6ITKYQT8XNL1KXneFM9Nu9NsZt5eY8OO3u+q6uAVioPVGHC676fknuTo9tqJUcZ76LszM
-	D5uR3mwtoDL3qGN5WRip3jkNKR/K26W+UJsCQwNKkxXFrc0qmV8RsGqahinqQDyigGa/xM
-	2eV6G46oIHt4QbG37u0HBZCAqpThUvN+P/Z+IwvklAWKbK4U4vDjpjmpbZwXitOMTjl6ZZ
-	devAa4iLfxvKDWvACUvBqBlRyEPpPBPZWk2X8LYx1rohgP6xQ1boFJ/JgIoNIoK0AH5FOV
-	PNjtCcHJm/ETyIVxEDn/LSTs1iQ1sYIkXXJbEjjypq9oxchHp6GbWCsE/ZYSCg==
-Message-ID: <fc59a285b368d3160df61557415108585be72dbc.camel@pengutronix.de>
-Subject: Re: [PATCH] reset: eswin: eic7700: select REGMAP_MMIO
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 09:43:16 +0100
-In-Reply-To: <20261130131806.82196-1-hppiscas@163.com>
-References: <20261130131806.82196-1-hppiscas@163.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ0RelYu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bL57w5SI
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17v3Di2694111
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 08:44:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=k//Ms7HNEb6Sv9RRVn+hhSMIftEtMJZDT+T
+	J2k43bxc=; b=aZ0RelYupJXOkLqPz+sC0bsLAFP/8HinxKevVyPMse0GEfZhpxD
+	zqtsEziyHJMo3TVms/JXmWyh8bn3Fx6/m9ojr8ymZicdAFxVepS2Sntlt+ZZwQIw
+	Bqk7GH4nZSjJmBtbyZl/piK20pUd3ZzPyjFUTJb5lWKodpz/xysdptXfoIntPNPu
+	VeSoz6hTqCymSweCNoFdsBGM+JOfRuFcFmORcICCLJfmaIMyIwzcE4fqekTCagnT
+	4gXSd0W/e9rRfN1pgZSbeIzr0lOMQLuQJYtHxCk5wylZ9eEcbkE6qx/NXcWuAuN+
+	2fIS6GODd6cmAxLx74EV7m/s/5fSbC2Jk0A==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ta1g67s-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:44:44 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso9871975a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:44:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796114684; x=1796719484; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k//Ms7HNEb6Sv9RRVn+hhSMIftEtMJZDT+TJ2k43bxc=;
+        b=bL57w5SIPLWGDa+ibg2AmDeH2CSKhNAvsqM8OexEjbx/zxuxtb/VARNia97c+en9m+
+         vaAjmwVYRsPF2gA2wigV6ykxf9ZrrVxoqnumxpeayy/DhQ60YCvo3sc3jikMlzvXXxdO
+         AsFmwWHLgjfJN42EHlRvFYkEtJev9PUxvFjtSkynVDj0JF2CoOK7R7kgEbqSd5ap1oZm
+         MaYDFeGZ3bPVXYFoes4T+Ar0/m+Gg5dMjVyOgvTR6BYegKupE4nAoxfGmvy79+mdm+rh
+         zhrtUNiDDTdpdlVPfzXeVsvHCNXQRMr7eHDih0yAkx4VfaXqYDi/u+cr7hgD7zsWyj2M
+         1jVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114684; x=1796719484;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k//Ms7HNEb6Sv9RRVn+hhSMIftEtMJZDT+TJ2k43bxc=;
+        b=bVa9dzm88hJ8BWamnDOnPMgED72OTr5p9KLn7pMw8gZkCKLJYD1lmdlpLRciCpNKlH
+         4Gno7t7J0smPoHGgvCqg6Z9nAZHTJDgav2Za1YSvKlRFN5nKpnDvhzYZFWoHXMAv6dsn
+         kuxGNVk41qIJEGH0wdZ+QqGBdR0M72InN0a0KNXbbdljOiy2uU/lMrpJWToPltGGMQOX
+         zcTxITwvyt9MUNZrtK55S4U5CZ+llcSH7ldJVdjv6Fj5k5EnxgJZEB/FnJLK5S2vLAF8
+         NDaVqaOGDEWI4fmfN5q98sky/kWKLPk1VixgMyWUTyTza1at/K9kSlJmPbMivFWgNcYQ
+         aQMA==
+X-Forwarded-Encrypted: i=1; AL+hErER3g4SAYIjvjBCslQzWp6tf4c/9sk7pmlGrdw9NHf+eyMY0jxs4ZvX47sr3+ugy5hfUbVPvdjjAtYlr5c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SZWflSoVxQr7Zy91SfKrgwF/2FekeUmHqhCMMRoE/uH/PADyD
+	LM3qbPRkhzYKrpMLeHHT7TcLFIk23Frrn3Ge4ELU11FYLkHNug2FFxZgrgzZoiiyUs/JEPOfOMw
+	87FlDPy9A7kRBRpNldUqvS3jVibPgieLmj2/66XdBhRxFgzr8nHYGd2PTF2uzyKgWqXU=
+X-Gm-Gg: AZFdTZfu70aSjZYEkAMqI4t5u8yE4gCDi4nQP8lEXCuwmMjikZdgfCg3CdBlyHDZR68
+	XCO1fiFi1/w2LSAn3RVNmMV4v0tvYrEmIW/wbkDEkZmOs80TqWlZEcXZTubTlEsRvrfycaqLX1H
+	bUfPiiabC5xB9hxBnXupgyjaHvQFGw8/cIpkTO5hMMHpE7PjcJRjyGvEregWaawyaydbituFl4k
+	RWq63TX4jHhMZ41uUa17GxeGC8RCpTlMS5DN3TSExVubFFA5fGm68Lh//vJn2ncEXRfIZNrVsPY
+	VWXPtWrsLXBL9rlXtuJmts3HxD/83mlPUcIjS5DtBW6KQ7v2GJk0lWmc1r2c+c2lp5GAVvZB52s
+	Y5K1mmRBpDfMYooxLTOZuv6jFP5oFPyYk2oOstZlKZPKYC67XxN63plOQkRfexYY1YgFsaV24Fn
+	MRNkZyTqQDcSmOv4MTFJ05omlKMKU99yY5
+X-Received: by 2002:a17:90b:2f0e:b0:3b4:fd89:5f97 with SMTP id 98e67ed59e1d1-3b4fd8969ffmr20555979a91.33.1796114683650;
+        Tue, 01 Dec 2026 00:44:43 -0800 (PST)
+X-Received: by 2002:a17:90b:2f0e:b0:3b4:fd89:5f97 with SMTP id 98e67ed59e1d1-3b4fd8969ffmr20555953a91.33.1796114683046;
+        Tue, 01 Dec 2026 00:44:43 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm56240292a91.9.2026.12.01.00.44.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:44:42 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH] misc: fastrpc: Keep compute-cb devices across channel removal
+Date: Tue,  1 Dec 2026 16:44:30 +0800
+Message-ID: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,23 +121,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: lbDin27HIiTgFydRdqBSZZQlYJKuaabT
+X-Authority-Analysis: v=2.4 cv=SpkFe/O0 c=1 sm=1 tr=0 ts=6b0e88fc cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=inn7Eo0JEz48Whc_CUIA:9 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfX3jNj1KdXE/xU
+ f3ZTXV342A0JvqrQDG4NvYRvJMSdxTcqhqwK0aQMiP9MLjHZkfxJQkdz+/67pxtIKrEFgDim0L9
+ reRrX81n5dq//YknYbhiaZ2A6FmDwtc=
+X-Proofpoint-GUID: lbDin27HIiTgFydRdqBSZZQlYJKuaabT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfX9cVGwv8GsmrB
+ K4MvIDUi/bR2QyF304MahDQMEiz3bVhvULIO8ZQUmzNQZ7efQr1ABDOxGzVxomolPADggRTB/m6
+ U3NdHqgSGlfKcByObPujL0s5urNpKikkezMTUxmL2uqC9EEQfUkhcAmO873otJOKSNvTQG2p7s2
+ vmZgvktLb8YyOuW4s1ttclVdJhJXqLKCPn8oC0+mm5lbNmDLcKPQbqvB1pB184eHRKESyoLyVSh
+ dQ5JSPffbMIfqEAfaG1zK1GdfYJQ+aFS9pl2zD6Ty0qm6T4Ogfl1B66b1dd3Wu/3sfSvfLuVvpw
+ 0oINVktaTUoKV5QDUs042UX+0VcDpkpTiTudI4trOR1Guphwkit/7Obi13wS9dInL25yhmZqRmv
+ KdcB+MunQw8w0Xndk2tumrJ/HI+izbnSkRp4J7wB0O+26BHwZteOFeuAO3ALV2CG8NzbRTbCEmC
+ UsyDwD674k7VrQJPfBQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
+ phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010034
 
-On Mo, 2026-11-30 at 21:18 +0800, Pengpeng Hou wrote:
-> reset-eic7700.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but RESET_EIC7700 does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
->=20
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
->=20
-> The issue was found by our static-analysis tool and manually reviewed.
->=20
-> Fixes: 0884bd97c08c ("reset: eswin: Add eic7700 reset driver")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+The memory of an exported dma-buf, of an invoke context and of the init,
+map and mmap buffers of a fastrpc_user is allocated against a compute-cb
+device. Userspace may release it only after the channel has been removed,
+e.g. when a fastrpc daemon closes its dma-bufs in response to the remote
+processor crashing, but fastrpc_rpmsg_remove() destroys the compute-cb
+devices right away. Once a device is deleted, iommu_deinit_device()
+frees its IOMMU domain and clears its dma_iommu flag, so the later
+dma_free_coherent() is handed a freed device:
 
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+  Unable to handle kernel paging request at virtual address 0000d4d5dddf6748
+  ...
+  CPU: 7 UID: 0 PID: 735 Comm: cdsprpcd ...
+  pc : dma_free_attrs+0xbc/0xfc
+  lr : dma_free_attrs+0x50/0xfc
+  Call trace:
+   dma_free_attrs+0xbc/0xfc (P)
+   fastrpc_release+0x28/0x40 [fastrpc]
+   dma_buf_release+0x40/0xa0
+   dentry_kill+0xec/0x2d4
+   finish_dput+0x1c/0x90
+   dput+0x3c/0x40
+   __fput+0x110/0x2f0
+   fput_close_sync+0x40/0x100
+   __arm64_sys_close+0x38/0x7c
 
-regards
-Philipp
+A reference on the device would not help, as the IOMMU domain goes away
+at device_del() regardless, and the buffers can't be freed at channel
+removal either, as userspace may still have them mapped.
+
+Keep the compute-cb devices for as long as the module is loaded instead.
+Create them without a parent, so that they don't hang off the rpmsg
+device, reuse them on a later probe of the channel, and only invalidate
+the sessions on removal. Destroy them at module exit, by which time the
+exported dma-bufs and open fastrpc files, which pin the module, are all
+gone. A device that failed DMA/IOMMU configuration is still destroyed
+straight away, as nothing can have used it.
+
+The issue is seen on Nord Ride by crashing a CDSP while cdsprpcd holds
+a fastrpc dma-buf.
+
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+---
+ drivers/misc/fastrpc.c | 71 +++++++++++++++++++++++++++++-------------
+ 1 file changed, 50 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 47cbfd4ba706..d387de21fd46 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -2431,9 +2431,9 @@ static const struct file_operations fastrpc_fops = {
+ 	.compat_ioctl = fastrpc_device_ioctl,
+ };
+ 
+-static int fastrpc_cb_init(struct platform_device *pdev)
++static int fastrpc_cb_init(struct fastrpc_channel_ctx *cctx,
++			   struct platform_device *pdev)
+ {
+-	struct fastrpc_channel_ctx *cctx;
+ 	struct fastrpc_session_ctx *sess;
+ 	struct device *dev = &pdev->dev;
+ 	unsigned long flags;
+@@ -2441,10 +2441,6 @@ static int fastrpc_cb_init(struct platform_device *pdev)
+ 	u32 sid = 0;
+ 	int rc;
+ 
+-	cctx = dev_get_drvdata(dev->parent);
+-	if (!cctx)
+-		return -EINVAL;
+-
+ 	if (of_property_read_u32(dev->of_node, "reg", &sid))
+ 		dev_info(dev, "FastRPC Session ID not specified in DT\n");
+ 
+@@ -2474,10 +2470,8 @@ static int fastrpc_cb_init(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
+-static void fastrpc_cb_devices_destroy(struct rpmsg_device *rpdev)
++static void fastrpc_cb_sessions_invalidate(struct fastrpc_channel_ctx *cctx)
+ {
+-	struct fastrpc_channel_ctx *cctx = dev_get_drvdata(&rpdev->dev);
+-	struct device *rdev = &rpdev->dev;
+ 	unsigned long flags;
+ 	int i;
+ 
+@@ -2485,12 +2479,21 @@ static void fastrpc_cb_devices_destroy(struct rpmsg_device *rpdev)
+ 	for (i = 0; i < cctx->sesscount; i++)
+ 		cctx->session[i].valid = false;
+ 	spin_unlock_irqrestore(&cctx->lock, flags);
+-
+-	device_for_each_child_reverse(rdev, NULL, of_platform_device_destroy);
+ }
+ 
++/*
++ * Buffers allocated against a CB device, e.g. an exported dma-buf or the
++ * init memory of a fastrpc_user, can outlive the channel that created the
++ * device: userspace may keep them across a remoteproc restart and only
++ * release them afterwards. Freeing them takes the device's IOMMU domain,
++ * which is torn down once the device is deleted, so a CB device is never
++ * destroyed along with its channel. It is created by the first probe of
++ * the channel, without a parent so that it doesn't hang off the rpmsg
++ * device, reused by every later probe and destroyed at module exit only.
++ */
+ static int fastrpc_cb_devices_create(struct rpmsg_device *rpdev)
+ {
++	struct fastrpc_channel_ctx *cctx = dev_get_drvdata(&rpdev->dev);
+ 	struct device *rdev = &rpdev->dev;
+ 	struct platform_device *pdev;
+ 	struct device_node *np;
+@@ -2500,10 +2503,16 @@ static int fastrpc_cb_devices_create(struct rpmsg_device *rpdev)
+ 		if (!of_device_is_compatible(np, "qcom,fastrpc-compute-cb"))
+ 			continue;
+ 
+-		pdev = of_platform_device_create(np, NULL, rdev);
++		pdev = of_find_device_by_node(np);
++		if (pdev) {
++			/* Still registered, so the reference isn't needed */
++			put_device(&pdev->dev);
++			goto init;
++		}
++
++		pdev = of_platform_device_create(np, NULL, NULL);
+ 		if (!pdev) {
+ 			of_node_put(np);
+-			fastrpc_cb_devices_destroy(rpdev);
+ 			return -ENODEV;
+ 		}
+ 
+@@ -2521,22 +2530,20 @@ static int fastrpc_cb_devices_create(struct rpmsg_device *rpdev)
+ 		    !device_iommu_mapped(&pdev->dev))
+ 			err = -ENODEV;
+ 		if (err) {
++			of_platform_device_destroy(&pdev->dev, NULL);
+ 			if (err == -EPROBE_DEFER) {
+ 				of_node_put(np);
+-				fastrpc_cb_devices_destroy(rpdev);
+ 				return err;
+ 			}
+ 
+ 			dev_err(rdev, "skipping %pOF: failed to configure DMA/IOMMU: %d\n",
+ 				np, err);
+-			of_platform_device_destroy(&pdev->dev, NULL);
+ 			continue;
+ 		}
+-
+-		err = fastrpc_cb_init(pdev);
++init:
++		err = fastrpc_cb_init(cctx, pdev);
+ 		if (err) {
+ 			of_node_put(np);
+-			fastrpc_cb_devices_destroy(rpdev);
+ 			return err;
+ 		}
+ 	}
+@@ -2544,6 +2551,14 @@ static int fastrpc_cb_devices_create(struct rpmsg_device *rpdev)
+ 	return 0;
+ }
+ 
++static int fastrpc_cb_device_destroy(struct device *dev, void *data)
++{
++	if (of_device_is_compatible(dev->of_node, "qcom,fastrpc-compute-cb"))
++		of_platform_device_destroy(dev, NULL);
++
++	return 0;
++}
++
+ static int fastrpc_device_register(struct device *dev, struct fastrpc_channel_ctx *cctx,
+ 				   bool is_secured, const char *domain)
+ {
+@@ -2911,7 +2926,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 
+ 	err = fastrpc_cb_devices_create(rpdev);
+ 	if (err)
+-		goto err_deregister_fdev;
++		goto err_invalidate_sessions;
+ 
+ 	if (data->domain_id == ADSP_DOMAIN_ID && data->sesscount > 0) {
+ 		struct fastrpc_session_ctx *last_sess;
+@@ -2930,6 +2945,8 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 
+ 	return 0;
+ 
++err_invalidate_sessions:
++	fastrpc_cb_sessions_invalidate(data);
+ err_deregister_fdev:
+ 	if (data->fdevice)
+ 		misc_deregister(&data->fdevice->miscdev);
+@@ -2978,7 +2995,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
+ 
+ 	fastrpc_remote_heap_release(cctx, rpdev);
+ 
+-	fastrpc_cb_devices_destroy(rpdev);
++	fastrpc_cb_sessions_invalidate(cctx);
+ 
+ 	fastrpc_channel_ctx_put(cctx);
+ }
+@@ -3065,7 +3082,19 @@ static struct rpmsg_driver fastrpc_driver = {
+ 	},
+ };
+ 
+-module_rpmsg_driver(fastrpc_driver);
++static int __init fastrpc_init(void)
++{
++	return register_rpmsg_driver(&fastrpc_driver);
++}
++module_init(fastrpc_init);
++
++static void __exit fastrpc_exit(void)
++{
++	unregister_rpmsg_driver(&fastrpc_driver);
++	/* Exported dma-bufs and open fastrpc files pin the module, none is left */
++	device_for_each_child_reverse(&platform_bus, NULL, fastrpc_cb_device_destroy);
++}
++module_exit(fastrpc_exit);
+ 
+ MODULE_DESCRIPTION("Qualcomm FastRPC");
+ MODULE_LICENSE("GPL v2");
+-- 
+2.43.0
+
