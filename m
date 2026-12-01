@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154907;
-	b=Sprt/kkS3iFPV/6XWEClZYycu0yKOOiE//uvRyAXLPxKNcKBvGmPD6+gHLdmhfqCiS95
-	 ZTpgrPjT2TIbJRlPrJDcfJBMBoPLYaA6nqfTLnzCxhi146qpCH6QagEQz8Q3x2RZrKsJe
-	 rh3JJCr1EoodIAAfOoCO+kX3znFePqBrd9fjatfu96/Wkp8VgD0VlrWEP8mVx5gr9q/E3
-	 H+ggbtJJWMAYpbXQp4oxMlvD266eQVka3AegaHa2/hUan374yV0KqgIh+qSwZNrd4duaz
-	 vBNzJryqBuWsP5o10i2zVvQ0WhrORVJf9gCTjRkBtrCa5OSCi99Qyx4oSS5JwAAWKZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154907;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wUmLMaDR7T92rsZhdSRWfZ7K8i1yRDoFeMh/bQ5q1HE=;
-	b=FWPSf136TNCG8InkgKpv8N4jHIDzO1vWSZ1vttRW2i3+fkWZ7XzSZo+v+tf9/+LbY9km
-	 OibLdI8nfrD51+O37ubAZMw1VsvCepWLcHB5FGlIS7QV9bXY5XmMDMEHdA10JZz97u1Q1
-	 K8zccbhjYtVysekOVS2rRDhLK21UVkFS7LXJV/jDwvI1al7ZYRoqrVuEWxb3ybY1Um8ct
-	 EoUyBk5pKbPWECfwfzQsv3KQWUwCqvAbqh/9I83XAiD5WXVO5RWK8BVsNB+h51BGpwSsd
-	 /QOY/MUMx201H+On1CMRemOIOB2VpxmzyXvZtHL4NGUcFi4vkxTzbYiOiehK3HYzKZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pVFq9/xO";
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796154973;
+	b=V5CHGJbQXRLlMMnKb28vSDpkjYsJU3d9g48Hc1TVSSn090KnXdPBaETCsJHcwofpkjxe
+	 2z7pZVwlkUa0dqVm49QmpSggxWZwiLqe8UPLjoH406b2e/QAxio7lNUrNvLFhxnXkHV/r
+	 1jJd9MtYALdl/PhsYrYsngQd3g1VJ3SCs8tqOb8+52QKnRYJ+vgbn+7NcCyZulKQ3ewtM
+	 YGuyHv0TMb1HqiOm/744plqcwOouEDLRcgaZKGwy54Zsw0S365vOFFjyGvDeCTOX/ijWy
+	 /0CvACiZS+D4oEe5i7kUs57uUk3MnkD5x1j1JEu1FctWC7Dh+lW+VlJppTi41QPW1zA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154973;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=rCHlPFQ/wCpQBK/LAra9xBiYL/MDaMTSRYWeloASQuk=;
+	b=AhG+SCrEMjCoBeqmmio7QKIsgs9WMPysw9RMtcd2Vmxdc0LCPOYLDUB1XieOyAD+HhFI
+	 hK5uDLOd9LtsVSVBreXmD6FAai15j+YCROUhnpNvpKZYffX1d/+lCBCwNQffPuMRiKC2+
+	 RjpFxIBqQpPd7tdterOQCICh4OIxJ8tZUxwYzXIkAZ4K4efEEUTPQxK7KedQhc99JYqOo
+	 7gm5gV5u2GxAuDO/AxB9kgVVvBpKnH+8kRgxt1FbYg1ePDQm4spam5uujk3jYJ3MySUKG
+	 H6ftk0CWboXjMu91+cdD9Kp2Lc4XGDtZCGOL5upkxpyvly9QGNRAp99HWeRGv0pk9nA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ommer.net;
+	spf=fail smtp.mailfrom=ommer.net;
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=oE9Q7b8O;
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="gq/ICDv8";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.54
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 119C0606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 119C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94645606A325;
+	Tue,  1 Dec 2026 19:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94645606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ommer.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=ommer.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVFq9/xO
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a42b34e930so10813056f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:55:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796154905; x=1796759705; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wUmLMaDR7T92rsZhdSRWfZ7K8i1yRDoFeMh/bQ5q1HE=;
-        b=pVFq9/xOIjegv4178MkKtK+o523jer9FCyT2iDYjSk1OQjBZKdmhBAez7H8ChP3Prb
-         S1FTMDfEBXNvW1ycmRubD1kzQW7KxeKSJvMi1V6oBySggDZIiV2jL2MwAPCA9kimYNv3
-         AUo8UykjxS39FOqnI3cLCB+K+6FxNQk6VhCol9Ezi3NL/0nErGoqixu91NoVK8Ilhheg
-         hYSc7xl/7ApYzUG2XOHOEb0okyW1hEF3GEgQMefSCZ2zFurFGE/lqEohS0HRV+9PuJr9
-         iGO23i5TdQQeSfhPmlBqsa7vQrbeE0VKESz3uOpEqCvWdahMt+W1j5onvFwMMRB+0t6Y
-         4VzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154905; x=1796759705;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wUmLMaDR7T92rsZhdSRWfZ7K8i1yRDoFeMh/bQ5q1HE=;
-        b=akkwBD2zY91Quwjs/seacl8zHQHtrWbF/GJ2N6dBnPrmpl9LQAWGLSqSs/jruzSFf9
-         p6+Fgw45A+BD1pfm0jWZjOgHi6rl9QlOOGIAoBBxkY5R9gvtI8kDfo80iKlmeDlfM9Z4
-         a6BkostiqWoUYu01+CDgGjgj9mVMl90PZ7tf/tbHp3F798dQm/QMMaJv9r9ZbdgUcVtR
-         to2rgVe19PtZIFoq47uNhEs5fcofawiKYb/EhukLzN7pRstzK5SrCwEinRCUv6YTHhFd
-         /YrEOFslBtWE/N3ikc8fqfRI3UEyonHHxuL+lY9sMNArLOLrXbJgRb6iRFYxYNvWu/Mn
-         30+Q==
-X-Forwarded-Encrypted: i=1; AL+hErE6DGBD2Yo3ov7cXo3z2gjLt4aVYu+ft5xsXO6Zdr2zLLA3F6HavsrKPelzeCN/1a3pyU6kJthB0rjwXFY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8futZNGlPwtlHSDZkBXcDQ36KWExpuCcYlsogSQlCn2XuE1aa5
-	5q7TLNRsVQWMLHiT7OcIoaQpGKtMimCwjV9mqfb99gPLWQa4IQdu9Ova0rZxaw==
-X-Gm-Gg: AZFdTZdFI2NzgwJmPGgMoPl5Opt5lf91+a113gmrFq5ze1vXLEC6q03ZbdKb3MsTqUR
-	nlQELtED7+zyom1Y++O184jRmTWByyIklB9+M40/dm5pd9KQ33N7Sjwx+82Eq9YbuWJXJ897hX+
-	G//A836OfYLbArzM3bNSRvIRqFhfNSgI9yOVe9e2dWYBKHDDA4Cdq/7hUeuJeWJcscR6jKpKotf
-	KCwPblPvpp/UIWfeQzUYtc+SKOYOMCUk3imil/r5misZOw5vncdZOhovv0YrK/Z9+Snb9GTJN2e
-	b6Mf1Azfg2gCFeu8eLL96qZVuqMf9V2srf56rlFKF6kcHpew46od1q5ztc0Q1kArNt6gJTr/ke1
-	jpZMeUA4VEYsd78TzUGaVeHKt3j/q8t3epHcvyK/ksMg9e7GJEaeNcVydUoRbsSM0wfhuhUQG47
-	WhafjxuXd2NIr5xFDOUSvgX/bX8VL2ylmInt+LmwVS9p1eXLWIDyslm4Y92y2JEUc+HXKp/zmTd
-	c+Fc9+HCRRxnkuuMimQxebx9KgMynhIey6op7jnyBlCR52deE5l4WArIYmLSN/nk4UU24p/x6sV
-	rSrs8VYzvMRGzgkfauTKVxbBzcZTdR768Fca4QTBmBRjmqaCrrmJAheST42GK8FplIUwhHZtQxY
-	bdb6Wqls+iWnFO+RS46v+F3RxCb/HQ0WpG5+poUXwqX2Lib3sx/BdyO9ukzgckOZ0IDK+ztc3
-X-Received: by 2002:a05:6000:4812:b0:490:88e5:92d6 with SMTP id ffacd0b85a97d-4abb57f6e95mr72061446f8f.49.1796154905420;
-        Tue, 01 Dec 2026 11:55:05 -0800 (PST)
-Received: from DESKTOP-IR7J1S9.localdomain ([105.102.216.123])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm23815865f8f.53.2026.12.01.11.55.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:55:05 -0800 (PST)
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-To: brauner@kernel.org
-Cc: dhowells@redhat.com,
-	drifabdelmalekmohamedsaid@gmail.com,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=oE9Q7b8O;
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=gq/ICDv8
+ARC-Seal: i=1; a=rsa-sha256; t=1796154970; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=CwNSsDvHonGO+YBGNHOCiTbgA/ytJjD5MzZtMbzc04GmqX7JLOJdv+A0k1dHI0z56C
+    3W6vAgl6wDqngwBdm8NdfWkEr0LSIh3AF5MdwG0aML5NGqvOtUltz7Rtga8LWVOn3nUc
+    JUagcKg97o0oQNwAnng/H+Pxa1jarjV0tQ726hHwS+gs2QF+lNh0eWofj175q5sEdAjO
+    +UxWceye3a5VrcPSOyN01+etVJFgIwRgprqltXIek8BVK6H+Brp0ydZWrXjiG25yuSaH
+    5fZKyQNceuVaAHdiWyya9rFvZNIDH5UYol2r6tmimMPRfpH7t0ZXwwHsGaa9dCx9EPuh
+    yQaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796154970;
+    s=strato-dkim-0002; d=strato.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=rCHlPFQ/wCpQBK/LAra9xBiYL/MDaMTSRYWeloASQuk=;
+    b=ZtHJFwRZ+2604UZqpCrUUBzG7kr0Jt5ts8xy8ghTTudR1UubIe4/7wv5+E5RmWfNPt
+    7fHvMfuI2Y1x5H3oQBTg6mffBB0WY6uhm7BQqc/eJwKD0blFB2pHDi/fLERnEuXtn3ZP
+    tqjITdRI0SLs02tSgVWb60IvPnUZg+p9+oy2vKalP032OB9zww4ZYfvjHAjV3mHtLRi2
+    fCAxLCPkjBMVFrh2d/Wbbq6Nq9JkbyWiNh7sgAjx/Iks5yBeuwtDbm+jt/2BXwKd7Faz
+    YTzmmlwgkgVzx1qJOs038Rqdlp9Ewk37tiPma8UXMsCu6mLsf7464Juv8HLpk740qDmK
+    Iavw==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796154970;
+    s=strato-dkim-0002; d=ommer.net;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=rCHlPFQ/wCpQBK/LAra9xBiYL/MDaMTSRYWeloASQuk=;
+    b=oE9Q7b8OYTAX5DvydeYyuLJGAk8OLaVsxbdEbLeInY2fy+24sLmxNg/lh9yN0n7YTc
+    xiWSd8S/5vRDi+d+QSnYS5jcdIcc3FRLO0KpEb4zzOdlxTL0pHD6jL8g2Zf5h/nCtaSW
+    LzYykpnl2yinIiXikZveK3SgAsNlp/E1YUFhHlprUnug/2GJCLSUne1Nh2mN9JolAFHC
+    WcH1jCIYB8JSpu/Zj0xNve9/deFfRocA2qI9w/uZQV/tLTy+TXEBfdQ5icMd436jfKXD
+    RNVvmArsmid6kg9pD5gLGQzUO8aODhxLOmfhAunkeYinRouvMgxPb6wMvHjlU4oj6DOw
+    gJ1g==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796154970;
+    s=strato-dkim-0003; d=ommer.net;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=rCHlPFQ/wCpQBK/LAra9xBiYL/MDaMTSRYWeloASQuk=;
+    b=gq/ICDv8+Btrdi2D0Rxd2PZKyqnHZSDrFxM3XDtjVILpIZzWdWy8XTKS+anL4PLWP9
+    8Q5ZBsS18sqCHTD0XwBw==
+X-RZG-AUTH: ":JGkKZ0mIdPJLfj3rk5MOrv6kH/tvwFubxUqMvsWOyVXJkOABZnPqvKUss3I8QV9//kfQE5VLxMckDxwqiLux7W/wELqRLQ=="
+Received: from localhost.localdomain
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id n2f42d2B1JuAZma
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 1 Dec 2026 20:56:10 +0100 (CET)
+From: Henri Ommer <henri@ommer.net>
+To: dmitry.torokhov@gmail.com,
+	job@noorman.info
+Cc: Frank.Li@nxp.com,
+	linux-input@vger.kernel.org,
+	phone-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	netfs@lists.linux.dev
-Subject: Re: cachefiles: cache objects get created on a frozen cache filesystem
-Date: Tue,  1 Dec 2026 20:55:04 +0100
-Message-ID: <20261201195504.11066-1-drifabdelmalekmohamedsaid@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-gebinde-kurzreisen-machwerk-7c9ac263203c@brauner>
-References: <20261201-gebinde-kurzreisen-machwerk-7c9ac263203c@brauner>
+	Henri Ommer <henri@ommer.net>
+Subject: [PATCH v3 2/3] input: himax_hx83112b: Add hx83102d support
+Date: Tue,  1 Dec 2026 20:54:55 +0100
+Message-ID: <20261201195456.12571-3-henri@ommer.net>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201195456.12571-1-henri@ommer.net>
+References: <20261201195456.12571-1-henri@ommer.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,31 +107,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 
-Hello, 
+The core functionality of the hx83102d is software-compatible with the hx83112b. As with the hx83112b, firmware flashing is unimplemented.
 
-I sent a patch for freeze protection in cachefiles, here is the link:
-https://lore.kernel.org/all/20261201194842.10572-1-drifabdelmalekmohamedsaid@gmail.com/
+Tested on: Samsung Galaxy A20e (SM-A202F)
 
-> Sounds fine. It's the same pattern as for ecryptfs and as the xattr
-> helpers already do since 80887f316729: take mnt_want_write(cache->mnt)
-> before the parent's inode lock and drop it after. The call sites I know
-> of are:
->
-> - kernel_tmpfile_open() in cachefiles_create_tmpfile()
-> - vfs_mkdir() in cachefiles_get_directory()
-> - vfs_rename() in cachefiles_bury_object()
-> - vfs_unlink() in cachefiles_unlink()
-> - vfs_link() in cachefiles_commit_tmpfile()
->
-> Please double check that there aren't any others.
+Signed-off-by: Henri Ommer <henri@ommer.net>
+---
+ drivers/input/touchscreen/himax_hx83112b.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-It's not entirely like that, because, as i specified in commit message
-of the patch, some functions like cachefiles_bury_object and cachefiles_unlink
-assume the inode lock is already taken, so freeze protection is added to their
-callers.
+diff --git a/drivers/input/touchscreen/himax_hx83112b.c b/drivers/input/touchscreen/himax_hx83112b.c
+index d9d57ebf5123..e38e707011b8 100644
+--- a/drivers/input/touchscreen/himax_hx83112b.c
++++ b/drivers/input/touchscreen/himax_hx83112b.c
+@@ -406,6 +406,12 @@ static const struct himax_chip hx83100a_chip = {
+ 	.read_events = hx83100a_read_events,
+ };
+ 
++static const struct himax_chip hx83102d_chip = {
++	.id = 0x83102d,
++	.check_id = himax_check_product_id,
++	.read_events = himax_read_events,
++};
++
+ static const struct himax_chip hx83112b_chip = {
+ 	.id = 0x83112b,
+ 	.check_id = himax_check_product_id,
+@@ -414,6 +420,7 @@ static const struct himax_chip hx83112b_chip = {
+ 
+ static const struct i2c_device_id himax_ts_id[] = {
+ 	{ .name = "hx83100a", .driver_data = (kernel_ulong_t)&hx83100a_chip },
++	{ .name = "hx83102d", .driver_data = (kernel_ulong_t)&hx83102d_chip },
+ 	{ .name = "hx83112b", .driver_data = (kernel_ulong_t)&hx83112b_chip },
+ 	{ /* sentinel */ }
+ };
+@@ -422,6 +429,7 @@ MODULE_DEVICE_TABLE(i2c, himax_ts_id);
+ #ifdef CONFIG_OF
+ static const struct of_device_id himax_of_match[] = {
+ 	{ .compatible = "himax,hx83100a", .data = &hx83100a_chip },
++	{ .compatible = "himax,hx83102d", .data = &hx83102d_chip },
+ 	{ .compatible = "himax,hx83112b", .data = &hx83112b_chip },
+ 	{ /* sentinel */ }
+ };
+-- 
+Changes in v3: Remove copyright
 
-Christian, you can also check the patch for ecryptfs fixes here:
-https://lore.kernel.org/all/20261127195500.1414-1-drifabdelmalekmohamedsaid@gmail.com/
-
-Cordially
