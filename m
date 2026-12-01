@@ -1,108 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796086794;
-	b=hDJRPA5dikdZdYGSW/eTZaBx8io1WI56L8Z9I6k+nQE4DgheEMedqxvm+TfnqIN5ZFoY
-	 d/B/LwNGfHtJOyjvT2tSAqX26Dqx9jtryBRPCIxolImNuq0GqdpYl+73VvH7KlDsitccA
-	 oyedCNXfxcahbhxtFu6xlvgQlYJC21FZ9QiKgRi8Ii1bq0q1eKdQrWO/UxhtKt08sMnRI
-	 8ZcdoDvpgIJKiSOgpwQJMH8/SLPIOxzTjAfP1FAqiAx01BKL/3xvVanKuTZdWvX9g211m
-	 G4CwBa/cLtSWRfqpeI1v+sGjd9hSJs40kDb0wZhfQ/G9F1xMRm1r9Ee6VoVtM8PDXdA==
+	t=1796087249;
+	b=AxWFJ0hOQRjc+Q7HjhHLbDi+81n6A2sid46G6P60Rxhlbf+H98I5Pbf/gg3cbCq5/niY
+	 DWx9+T0yQYPMI/c7nI86RuXbc6Sb38oh7n1E2SMJfDZs9MOrbk8aFB9W/+/v2RGuVrJit
+	 TJE7+08V4H/8Ibs0651pDi9O0TprH/pPa/2JLdPFRWbOrzTCgzCDelA5HhG1+L58AL/V5
+	 ipNumO4UAP7Qr64+VXu9dThaTX1X3ZLQC3Ngnr0EIM3GBEAsLR7F10uDF47I0sY+1UgCU
+	 /sVcwneWVdM7bd6PLkA/jLeo2qLh8HsxzRkUxSqo2+inGAslIKy9qEjMTJF8yZAqCtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086794;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ihW3EOW+qIGtLZNfp4gyCUx5u69gsfAZSUCykCDofH0=;
-	b=nNsSKcYi3+JftGH9iqPH6zwOU+4GTk+RuGMbFIXgC5DEE+cs5m/SJ1wGEi3H+M7RrZBx
-	 CpBM7WSSZwRKv103OqgRUuYmQJWK2uypTxiWx+6XQJV/KTEyTkJfObJskh7EDGKj7AajT
-	 DE7nox6GmgpwYlVk12NPdZKDYqbRVRl8rW/IUDSF3VmiFtY+nVWGXvF7s0Cv11mJC8k5Z
-	 zfBUv0AOKBbGtxlqDJwG+3vbQkdzh4eOMuR7xtwANsxovv51xZ/sgvJ0XTEZsQyF61i+y
-	 2Hqs6gRJlCzbVhfgXjK/CO0r8V2vdIPtOVA1oDY5ImBGCfYqhVlief/SMTBdTOIjgGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087249;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=D7f1S0dMtx18/dt6wjL5n8ux7RUCfLJdYAW0W8eOYJ0=;
+	b=cpCCnkuL/egpxL2fhV62GyIwI8AxJhKknbyjoeFlmYpQpdAm2P45U39TB2NVUx2r8s6l
+	 Ibqns64NUvHJaMn/OhYE0VXeMCTwxYB7XLlYj+L7p7LIb3dg5Hg+a32K0S0LEdTiDZUnJ
+	 WrEw9LLBwusC62gYCPf67+W/qC+gxA0l8COslJPvxRyJSCfMq7HU+PmDBM6z5yDTa9mVw
+	 eG8KKStfFG90OEEYnplQMf2z5463jF6pd1n6JzrPLST2q3sMvUT0nONTdSIglpyiR8nbK
+	 WGtukPGVcVlnXSTLNs+hsK7u4DQ7JUlfMDpfb6znRoKBJJzR9UNnJ9OEnuNPPHibOlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4bxZGa4;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=aJddP3bH;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1592460A260D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1592460A260D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653EC606A329;
+	Tue,  1 Dec 2026 01:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 653EC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4bxZGa4
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso9222973e87.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:59:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796086791; x=1796691591; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ihW3EOW+qIGtLZNfp4gyCUx5u69gsfAZSUCykCDofH0=;
-        b=R4bxZGa4RbFlHrTsLxESyqqe1EBRVFJbFCqHAsrFFeqTdpOiE+XmaR8Sfx3K64xaTi
-         uwX5iE30wHo0xiGhtKRG44dv943lO8ZVzmw4QozVKMnHSNPz3AiK7FLgsTuhgkTPYLKM
-         jepd5748WxDHR9SFT6UrBk7i+rw2Ugpa4fmSPnIP1dVGNzrF/1N3M/Ph9KJ6MPCkC7w2
-         nVUqI7NKA18GBhKIG0lRk+9nKv44ZbG3LJkVfB9PqhFH0VObkctMVgMdPfywaM7XRrKY
-         MfVdo6bEClOGTnb5SLYZmMrO2c35+XF10SgnkQNVVTYT2x9uR3Msiw2uvwqaB7xeCW+z
-         l2QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796086791; x=1796691591;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ihW3EOW+qIGtLZNfp4gyCUx5u69gsfAZSUCykCDofH0=;
-        b=DD557szjAGoQmd4UGcIiQ61Yt8woh0n1HJdqLYaSCC6CFRgoekCQrv+zKg+edEqicT
-         /FjVPwcSuLRmVQrmrh3w8Gyfozlt64lasRsm7RhwRZFCD/cEywDARZ+3DZD4q1SXI0Xj
-         fdK7iZjrq+hMfnL03COI0LVDnM+MuUak0INkF87utew43E478o5dc+ljyVVG01yVqvkS
-         pQ++8jepZvzQY6I+3q4PVYV4d6FX2k5J/aOKc3LvPPf/1NZLxmgtRHzbGtW7xTvMovWm
-         2p7YYBXUSYlXQnMvSoSCxS/QBg7vBPRFUN7678ybh7LCxKPxtlfxYF9WU/VP6QSJm5C/
-         06ow==
-X-Forwarded-Encrypted: i=1; AL+hErEXY/wvxY8bq/e9lF6cvHqLG2ONgVo0CEQJshSp0ieDSV6ksGPXnVffLbmRbswSj2NBvIE0E8IfKcf6L7Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WWza5t3fH35YTJZSRWpx0s/uskaUdhSqIZSFtYqfmiIlyJy1z
-	PU7/sB3GR9CHCNKvxjO5+X3T1mdyQzdUOVUsLbZL1eenrJpn73vJTaxL
-X-Gm-Gg: AZFdTZcD/U++omOGIGTvKfRXWuBFO0VhS75C5wA+JVdhbCzvrrNG3WHPMr+JMPqvtK6
-	rz/cX6DHAOLzbf+5sEnGzHlEyL+aKosgkjnCeICCQXHLs5FT/cOo4L4+qgG1COS90GPeyyqGu4H
-	IpdXJSP7U13IVhKdczt7SNli050v3xKDARsqDJwCY2ngeTYupFvXJ+Rq16ZL4tbxcuS/ywpxNBb
-	6TnzR0hnRTasTiy9V2NKu3IZvDclE2oMbFqpXkrgSYQdyDSYfpqmSnPOtlL+sR7/Y8cY1N5ozQZ
-	hfJdSG0qk0Cmj5D6VBJJTRzUMXN4sH4L8FXoAbdJuv/Bu/WIPZhZA42v5Js0cnaxUsoYca/nKrl
-	GooBUNuG9H1YwaRixFDa9AtKGV2M+5v7LN3ThxDBPXAa8tcd8wTllNgvZ9PIQeReaX6J47yhyY7
-	elsSlWCLEGXp/9cAG1oyAu9wf4tiewOfgf7VvenC3i9IgFiDlCSvemlWlfXduAlhyW4Wzl6a4iO
-	XVtAaOkPsTbKi+mCm23MD60qR23m91NtB+WQvISBKzfLg05iM4eSRl4TT5chgPl8gCKqdc9bYHP
-	LwPqoYvT1LjZhr7VUJc1sJ2mbJXg3iyu+mlaMnGFTB6zk0C03zlfVF15GCbzwAq8PLq7Hq+72RG
-	lr7xc/LxIgLZazTc=
-X-Received: by 2002:a05:6512:304a:b0:5be:4d35:c4c1 with SMTP id 2adb3069b0e04-5c1bc844ba8mr10313503e87.12.1796086791058;
-        Mon, 30 Nov 2026 16:59:51 -0800 (PST)
-Received: from dau-home-pc.megasoftware.org ([94.28.149.75])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8895709e87.48.2026.11.30.16.59.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:59:50 -0800 (PST)
-From: Anton Danilov <littlesmilingcloud@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Florian Westphal <fw@strlen.de>,
-	William Tu <u9012063@gmail.com>,
-	Meenakshi Vohra <mvohra@vmware.com>,
-	Matthias May <matthias.may@westermo.com>,
-	Mazin Al Haddad <mazin@getstate.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v7 5/5] selftests: net: add a test for ip6gretap and ip6erspan with VLAN tags
-Date: Tue,  1 Dec 2026 03:59:41 +0300
-Message-ID: <20261201005941.1536429-6-littlesmilingcloud@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
-References: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=aJddP3bH
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUNgEw5597922;
+	Mon, 30 Nov 2026 17:07:07 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=D7f1S0dMt
+	x18/dt6wjL5n8ux7RUCfLJdYAW0W8eOYJ0=; b=aJddP3bHjH2gKhZ6Hdxb9v35W
+	8xAgNwAncoCspMmTtvxOcZ+slVm8cda9Mr19NDbF8HWyT6hVcL4HsOO09/AksZ2t
+	Fr9CU0K8CnlEXEORSfTM54VeqzfEbUCzeWWJa/G5l+g/cBbdILAkBopT9SZ7fUGp
+	60eGE4BODbS3Ex2DoOpB2OB7oj2ly3rHof7RMYHMIvrzeSTaMUalaA1FlrKwoKRc
+	Zl6ifRLNCwOwTBszxKz51EPPBwu4A2jNIVjcbMp0EXAor4DQA9jnV03wguRn+SZa
+	t5vV+eHlA3bGNWQ2FB+WkGu7By6ocoRYh+/4QNyWLTnAvKe86CWcUWDXlBR9A==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j7u52nygm-4
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 30 Nov 2026 17:07:06 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
+ 2026 01:06:57 +0000
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+Subject: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to a
+ network namespace
+Date: Mon, 30 Nov 2026 17:06:48 -0800
+Message-ID: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,223 +70,270 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKkdDmsC/2XRy2rDQAwF0F8xs46K5u3xqv9RspiHJhmK7dbjm
+ JSQfy+4pTX2Wpx7hfRglaZClXXNg020lFrGgXVNe2pYvPrhQlAS6xomUBhsJYeljvEdLjeqMww
+ VEhqflebJG8tODfuYKJf7GvjGBpphoPvMzqeGXUudx+lrbVr4Ol9DHYp96MIBwTmnZSvJ+Ta89
+ jT7lzj2a9IiNlocVloEIBgnQ7JtTuRop+Wf5siP3RIQghRK2WhMEHKn1UYLPGgFCKisFjbmGHP
+ caf2vOcqD1oCgWm5dcMGY0O602Wh+1AYQpJU2kjJWRtxpu9X2oC0gWNJCkHcpue3Nnz+PnejzV
+ mqZf78bfCWIY9+XuWt8VAat0DornY0yWgVvU/AxCpNzTJQF19Zkdn4+vwH9aoiQdQIAAA==
+X-Change-ID: 20260831-vsock-guest-ns-d06af451da67
+To: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        Eric Dumazet
+	<edumazet@kernel.org>
+CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>,
+        Bobby Eshleman <bobbyeshleman@gmail.com>,
+        Bobby Eshleman
+	<bobbyeshleman@meta.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-GUID: zphK6ojwUkxBGJLtTsHHepggvFTp0zLo
+X-Proofpoint-ORIG-GUID: zphK6ojwUkxBGJLtTsHHepggvFTp0zLo
+X-Authority-Analysis: v=2.4 cv=eMmGH3p1 c=1 sm=1 tr=0 ts=6b0e1dba cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=20KFwNOVAAAA:8 a=CwaEL1FD_NP_m3sJzAQA:9 a=QEXdDO2ut3YA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwNCBTYWx0ZWRfX/0i3QFO1X9Z+
+ UOyapdIUfo3Q9DZ4bDPw+Hl2NQcDG2XuU0h9Viu3zxXG+kXq2eRsACaTQye0dKxBlG3WfTx+gh9
+ TwXwMVEW0tL+BgvlrJZzQnnPhlXhUZOCuZmIBaSm90isN9ZNOV2XU5V57sZfGBzdl8qBrIR1RbA
+ hMdTWuogl9LWnK/gIiBgx0O08e9rPltjKDDReYEVz1YQGn3qhJ3pEbcDjx3/OfmhI/XQy/FIZIW
+ maA/rkQJ7bfiUVuDG91N2pDcAvn1925FSaZOSK/V6+VT0ea4D7oPB+UtiBMbW2ZkzlhDmGP0KDz
+ O04uocG/82Usc2f1ROS5f8Nfi+F68XDuTCypoFn1BpWQgFx1olq2mqbuB3M9cTrGTkAyMOTrmSq
+ knOAUTyNMhwLyN/ulhglA6JUQGAdEoORm1jnKectNlrNAtLJ07tsI318Y2wUcu6Lo8fKdV4gxY0
+ 0FyEiu8HYMy0HHkyiyQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwNCBTYWx0ZWRfX0HJ2ogCf4FNy
+ t3yewjXOlS9UlTUjCezKdmRQh22XrsLxc1wDnR0vVmEgyTvE0p3AvJ+6QmqTDb10OFlfkwFRCLl
+ ogi8iNustRK0kJV4Qh6YNoI9q/qcRNU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 
-Add ip6_gre_vlan_inherit.sh. It sends IPv4 and IPv6 packets with a
-given TTL and TOS through ip6gretap, with and without a key, and
-through ip6erspan v1 and v2, directly and through a VLAN device on top
-of the tunnel, and checks on the receiving side that
+vsock network namespaces let a host put each VM in a namespace of its
+own. A guest has no equivalent yet. It has a single G2H device that
+cannot be assigned to a network namespace.
 
- - the outer hop limit and traffic class are those of the inner
-   packet, with a VLAN tag in front of it or without;
- - on ip6erspan, the COS field of the ERSPAN header is the one that the
-   inner TOS asks for, for IPv4 and for IPv6.
+This series lets a guest move that device into a network namespace. A
+new generic netlink family, "vsock", supports the command
+VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+by fd or PID, or else to the namespace the request was sent from. The
+namespace's existing ns_mode then decides who may use it: a "global"
+namespace shares the device with every other global namespace, and a
+"local" namespace keeps the host connection to itself. The device starts
+out in the initial namespace, so until the command is issued global
+namespaces see no change, and local namespaces still cannot use it.
+There is no explicit unassign as assigning the device back to the
+initial namespace is equivalent.
 
-The outer header is matched with tc flower and the COS field with tc
-u32, and the packets are counted.
+The command requires CAP_NET_ADMIN in the initial user namespace, so
+that an unprivileged user namespace cannot claim the device.
 
-Without the previous patches of this series 10 of the 24 checks fail:
-the hop limit behind a tag on ip6gretap with a key, the hop limit and
-traffic class behind a tag on ip6erspan, and the COS of IPv4 packets on
-ip6erspan.
+Connections that can no longer reach the device after a move are reset,
+so that a namespace which has lost access cannot keep using a socket it
+opened while it still had access. They are reset the same way as when
+the device is removed, so to the old namespace a move looks like an
+unplug. The assignment holds a reference on the namespace, so deleting
+that namespace does not move the device; only another assignment does.
 
-Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
+Because a move looks like an unplug, swept sockets share two known
+issues with unplug and replug: connect() can fail with ECONNRESET and
+leave the socket SS_CONNECTED, and shutdown() and credit updates can
+still be sent once the device is reachable again. These will be
+addressed in a separate series.
+
+A socket swept while connect() sleeps hits the same connect() vs reset
+race as on unplug, which is fixed separately in net. This series builds
+and applies without it:
+https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+
+Transports opt in through a new netns_assign_allow flag. Only
+virtio-vsock sets it here, because it is the only guest transport
+that I am able to test against.
+
+Based off of Stefano's original series:
+https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+
+Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/ip6_gre_vlan_inherit.sh     | 172 ++++++++++++++++++
- 2 files changed, 173 insertions(+)
- create mode 100755 tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
+Changes in v8:
+- When the device moves to a netns that can no longer reach it, model
+  the behavior after a device unplug instead of a peer RST. This
+  simplifies the code by reusing vsock_for_each_connected_socket() and
+  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
+  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
+- Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
+  vvs->bytes_unsent elevated (Sashiko)
+- Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
+  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
+  read (fixing that requires recvmsg() to drain regardless of socket
+  state)
+- Fix stale comments
+- Rebased to latest net-next, the tap netns fix is now merged
+- Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index fb0a64662053..0d8a5ff31b17 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -53,6 +53,7 @@ TEST_PROGS := \
- 	io_uring_zerocopy_tx.sh \
- 	ioam6.sh \
- 	ip6_gre_headroom.sh \
-+	ip6_gre_vlan_inherit.sh \
- 	ip6_tunnel.sh \
- 	ip_defrag.sh \
- 	ip_local_port_range.sh \
-diff --git a/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
-new file mode 100755
-index 000000000000..94aed82e9441
---- /dev/null
-+++ b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
-@@ -0,0 +1,172 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# ip6gretap and ip6erspan can take the outer hop limit and traffic class from
-+# the packet they carry. Check that they do so for a packet behind a VLAN tag
-+# as they do for one without a tag, and that ip6erspan derives the COS field
-+# of the ERSPAN header from the carried packet, whether it is IPv4 or IPv6.
-+#
-+# +-------------------------------+          +---------------------------+
-+# | ns1                           |          | ns2                       |
-+# |                               |          |                           |
-+# |  tun.10 (VLAN 10)             |          |                           |
-+# |     |                         |          |                           |
-+# |    tun (ip6gretap/ip6erspan)  |          |                           |
-+# |     :                         |          |                           |
-+# |   veth1 ------------------------------------ veth2                   |
-+# |   2001:db8:1::1/64            |          |   2001:db8:1::2/64        |
-+# |                               |          |   ingress: tc counters    |
-+# +-------------------------------+          +---------------------------+
-+#
-+# The packets are sent to neighbours that only exist as static neighbour
-+# entries, and are counted in ns2 as they arrive, by their outer header.
-+
-+# shellcheck disable=SC2154 # ns1 and ns2 are set by setup_ns
-+source lib.sh
-+
-+readonly TTL=33
-+readonly TOS=0xb8		# DSCP EF, which makes COS 5
-+readonly COS_MATCH="0xa0 0xe0"	# COS 5 in the top bits of its byte
-+readonly COUNT=5
-+readonly LLADDR=00:00:5e:00:53:01
-+
-+# Offset of the COS byte from the outer IPv6 header: IPv6 (40), GRE with a
-+# sequence number (8), then the third byte of the ERSPAN header. The tunnels
-+# are created with "encaplimit none", so that no extension header moves it.
-+readonly COS_OFF=50
-+
-+setup()
-+{
-+	setup_ns ns1 ns2 || exit "$ksft_skip"
-+
-+	ip -n "$ns1" link add veth1 type veth peer name veth2 netns "$ns2"
-+	ip -n "$ns1" address add 2001:db8:1::1/64 dev veth1 nodad
-+	ip -n "$ns2" address add 2001:db8:1::2/64 dev veth2 nodad
-+	ip -n "$ns1" link set dev veth1 up
-+	ip -n "$ns2" link set dev veth2 up
-+
-+	tc -n "$ns2" qdisc add dev veth2 clsact
-+	# Encapsulated packets with the inherited hop limit and traffic class.
-+	# flower reads a numeric ip_proto as hexadecimal: 0x2f is GRE.
-+	tc -n "$ns2" filter add dev veth2 ingress pref 1 handle 101 \
-+		protocol ipv6 flower ip_proto 0x2f \
-+		ip_ttl "$TTL" ip_tos "$TOS" \
-+		action continue
-+	# ERSPAN packets with the expected COS.
-+	# shellcheck disable=SC2086 # COS_MATCH is a value and a mask
-+	tc -n "$ns2" filter add dev veth2 ingress pref 2 \
-+		protocol ipv6 u32 \
-+		match u8 47 0xff at 6 \
-+		match u8 $COS_MATCH at "$COS_OFF" \
-+		action pass
-+}
-+
-+tunnel_create()
-+{
-+	local kind=$1; shift
-+	local -a args
-+
-+	case "$kind" in
-+	ip6gretap)
-+		args=(type ip6gretap);;
-+	ip6gretap_key)
-+		args=(type ip6gretap key 1);;
-+	ip6erspan_v1)
-+		args=(type ip6erspan seq key 1 erspan_ver 1 erspan 1);;
-+	ip6erspan_v2)
-+		args=(type ip6erspan seq key 1 erspan_ver 2
-+		      erspan_dir ingress erspan_hwid 1);;
-+	esac
-+
-+	ip -n "$ns1" link add tun "${args[@]}" \
-+		local 2001:db8:1::1 remote 2001:db8:1::2 \
-+		tclass inherit hoplimit inherit encaplimit none
-+	ip -n "$ns1" link add link tun name tun.10 type vlan id 10
-+	ip -n "$ns1" link set dev tun up
-+	ip -n "$ns1" link set dev tun.10 up
-+
-+	ip -n "$ns1" address add 192.0.2.1/28 dev tun
-+	ip -n "$ns1" address add 2001:db8:2::1/64 dev tun nodad
-+	ip -n "$ns1" address add 192.0.2.17/28 dev tun.10
-+	ip -n "$ns1" address add 2001:db8:3::1/64 dev tun.10 nodad
-+
-+	ip -n "$ns1" neigh add 192.0.2.2 lladdr "$LLADDR" dev tun
-+	ip -n "$ns1" neigh add 2001:db8:2::2 lladdr "$LLADDR" dev tun
-+	ip -n "$ns1" neigh add 192.0.2.18 lladdr "$LLADDR" dev tun.10
-+	ip -n "$ns1" neigh add 2001:db8:3::2 lladdr "$LLADDR" dev tun.10
-+}
-+
-+tunnel_destroy()
-+{
-+	ip -n "$ns1" link del dev tun
-+}
-+
-+inherit_count()
-+{
-+	tc_rule_handle_stats_get "dev veth2 ingress" 101 ".packets" "-n $ns2"
-+}
-+
-+cos_count()
-+{
-+	tc -n "$ns2" -j -s filter show dev veth2 ingress pref 2 |
-+		jq '[.[] | select(.options.actions) |
-+		     .options.actions[0].stats.packets] | add'
-+}
-+
-+# Send COUNT packets and check that as many arrive with the outer header
-+# fields that the inner header asks for.
-+send_and_check()
-+{
-+	local kind=$1; shift
-+	local what=$1; shift
-+	local dst=$1; shift
-+	local inherit cos
-+
-+	inherit=$(inherit_count)
-+	cos=$(cos_count)
-+
-+	# Nobody answers: ping sends COUNT packets and gives up.
-+	ip netns exec "$ns1" ping -q -c "$COUNT" -i 0.01 -W 1 \
-+		-t "$TTL" -Q "$TOS" "$dst" &> /dev/null
-+
-+	RET=0
-+	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
-+		">= $((inherit + COUNT))" inherit_count > /dev/null
-+	check_err $? "outer hop limit and traffic class not inherited"
-+	log_test "$kind: $what, hop limit and traffic class"
-+
-+	[[ "$kind" == ip6erspan* ]] || return 0
-+
-+	RET=0
-+	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
-+		">= $((cos + COUNT))" cos_count > /dev/null
-+	check_err $? "COS not taken from the inner header"
-+	log_test "$kind: $what, ERSPAN COS"
-+}
-+
-+test_kind()
-+{
-+	local kind=$1; shift
-+
-+	tunnel_create "$kind"
-+
-+	send_and_check "$kind" "IPv4" 192.0.2.2
-+	send_and_check "$kind" "IPv6" 2001:db8:2::2
-+	send_and_check "$kind" "IPv4 in VLAN" 192.0.2.18
-+	send_and_check "$kind" "IPv6 in VLAN" 2001:db8:3::2
-+
-+	tunnel_destroy
-+}
-+
-+require_command jq
-+
-+trap cleanup_all_ns EXIT
-+
-+setup
-+
-+test_kind ip6gretap
-+test_kind ip6gretap_key
-+test_kind ip6erspan_v1
-+test_kind ip6erspan_v2
-+
-+exit "$EXIT_STATUS"
+Changes in v7:
+- Post the tap netns fix separately to net:
+  https://lore.kernel.org/all/20261116-vsock-tap-net-v1-1-7e24f45adad3@meta.com/
+- Post the connect() fix separately to net:
+  https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+- Keep swept sockets in the connected table (Sashiko). Reproduced with
+  an ad-hoc Python test, not included as it isn't realy mergeable
+- Reply to VSOCK_CMD_DEV_NETNS_SET now that the return is meaningful (Sashiko)
+- Fail CID 2 with ENETUNREACH when the g2h device is in another netns,
+  instead of falling back to loopback
+- Cancel queued packets of reset swept sockets to avoid driving a bunch
+  of pkts into the tap device that never actually get sent
+- Keep swept sockets readable until drained, so that the behavior is the same
+  as for sockets that are actually reset by a peer (and so that SIOCINQ
+  doesn't report bytes that are never readable)
+- Fix stale docs and comments
+- Link to v6: https://lore.kernel.org/r/20261113-vsock-guest-ns-v6-0-3737ce4673c0@meta.com
+
+Changes in v6:
+- New patch 1: move vsock_connect_close() out of the netlink patch, since
+  it also fixes connect() vs transport reset races (Michal)
+- Set swept sockets to TCP_CLOSING instead of TCP_CLOSE, as a peer RST
+  does: they were established, and vsock_connect() handles TCP_CLOSING
+  as such rather than as a failed connect (Sashiko)
+- Accept netns-fd and netns-pid attributes in VSOCK_CMD_DEV_NETNS_SET to
+  name the target namespace, and test the netns-pid one (Stephen)
+- Check reachability in virtio_transport_send_pkt_info() instead of
+  virtio_transport_send_pkt(), so RSTs from
+  virtio_transport_reset_no_sock() reach the host after an assign
+  (Paolo, Sashiko)
+- Revert the v5 change that sent the recv_listen()/recv_connecting()
+  RSTs to the netns the packet arrived on; sock_net(sk) works again now
+  that those RSTs skip the check
+- Export vsock_g2h_reachable_sk() for virtio_transport_send_pkt_info()
+- Rewrite the commit message of the virtio patch (Paolo)
+- Require setpriv only for the two privilege tests, not every ns_guest_
+  test (Sashiko)
+- Link to v5: https://lore.kernel.org/r/20261103-vsock-guest-ns-v5-0-48179b9b66b8@meta.com
+
+Changes in v5:
+- Rename the uapi header to linux/vsock_netlink.h (Stefano)
+- Drop the VSOCK_CMD_DEV_NETNS_SET reply and rely on the netlink ack
+  (Stefano)
+- Keep vsock_register_mutex static, export vsock_cid_lock() and
+  vsock_cid_unlock() for vhost_vsock_set_cid() instead (Stefano)
+- Replace vsock_g2h_next_unreachable() with a generic
+  vsock_next_connected_socket() next to vsock_for_each_connected_socket(),
+  which cannot be reused because the sweep takes lock_sock() (Stefano)
+- Use rcu_dereference_protected() in vsock_nl_dev_netns_fill(), drop the
+  RCU read lock and allocate the nsid with GFP_KERNEL (Stefano)
+- Point to the vsock_g2h_assign_mutex comment for the lock ordering in
+  vsock_g2h_net_assign() (Stefano)
+- Reverse xmas tree in vsock_dev_do_ioctl() (Stefano)
+- Set SOCK_DONE and peer_shutdown on swept sockets, so recv() returns EOF
+  and send() fails with -EPIPE/-ECONNRESET instead of -ENOTCONN (Sashiko)
+- Only move sock->state back to SS_UNCONNECTED in vsock_connect() if it is
+  still SS_CONNECTING, via the new vsock_connect_close(), so a socket
+  swept while connect() sleeps cannot be connect()ed again and have
+  vsk->trans freed under in-flight skbs (Michal)
+- Send the RSTs in virtio_transport_recv_listen() and
+  virtio_transport_recv_connecting() to the netns the packet arrived on,
+  not the socket's: after an assign the socket's netns may no longer
+  reach the device, so the RST would be dropped by the reachability
+  check this patch adds to virtio_transport_send_pkt() (Stefano, Sashiko)
+- Pick up Stefano's RoBs on patches 2 and 3
+- Link to v4: https://lore.kernel.org/r/20261020-vsock-guest-ns-v4-0-047527cfccfc@meta.com
+
+Changes in v4:
+- All Sashiko fixes (see individual patch change lists)
+- Link to v3: https://lore.kernel.org/r/20261012-vsock-guest-ns-v3-0-b32447c66b23@meta.com
+
+Changes in v3:
+- Lots of fixes for race conditions found by local and upstream Sashiko.
+  Sorry for the delayed reposting, it took significant time to track
+  down and confirm that these were real issues, and come up with a
+  decent solution for each...
+- Pin the assigned netns instead of returning the device to init_net
+  when it is deleted, and refuse an assign that would make the device's
+  CID collide with a nested H2G vhost-vsock with the same CID
+- Drop the idea of sending RST to the peer from the reset sweep. Sending
+  a RST required a lock_sock, which can't be acquired underneath the
+  vsock_table_lock.  Splitting into two phases of locking opened up new
+  races, I couldn't find a solution I was really happy with. Probably
+  not worth the complexity
+- New prep patch passing the netns to ->has_remote_cid(), which is used
+  in a later patch in the series for avoid CID collisions between nested
+  H2G guests and the G2H device
+- Various fixes (see individual patch change lists for more details)
+- Link to v2: https://lore.kernel.org/r/20260921-vsock-guest-ns-v2-0-693bd78fde9e@meta.com
+
+Changes in v2:
+- Replace the IOCTL_VM_SOCKETS_ASSIGN_G2H_NETNS ioctl with the "vsock"
+  genl family and VSOCK_CMD_DEV_NETNS_SET
+- RST the peer from the reset sweep, v1 only set TCP_CLOSE locally, so
+  the peer waited on a connection the guest had abandoned (Stefano)
+- Drop the vsock_assign_g2h_netns helper patch, the tests use ynl cli.py
+- Note why only virtio-vsock opts in (Stefano)
+- Add a getter to the uAPI
+- Various fixes (see individual patch change list for more details)
+- Link to v1: https://lore.kernel.org/r/20260902-vsock-guest-ns-v1-0-9995383e9a8b@meta.com
+
+---
+Bobby Eshleman (7):
+      vsock: constify the transport in vsock_for_each_connected_socket()
+      vsock: rename the vsock pernet operations
+      vsock: pass the netns to ->has_remote_cid()
+      vsock: add a netlink command to assign the g2h device to a netns
+      vsock/virtio: support guest device network namespace
+      selftests/vsock: test the guest vsock device network namespace
+      selftests/vsock: test the netns assign privilege checks
+
+ Documentation/admin-guide/sysctl/net.rst |  40 ++
+ Documentation/netlink/specs/vsock.yaml   |  95 +++++
+ MAINTAINERS                              |   2 +
+ drivers/vhost/vsock.c                    |  23 +-
+ include/net/af_vsock.h                   |  20 +-
+ include/uapi/linux/vsock_netlink.h       |  30 ++
+ net/vmw_vsock/Makefile                   |   2 +-
+ net/vmw_vsock/af_vsock.c                 | 489 +++++++++++++++++++++++--
+ net/vmw_vsock/virtio_transport.c         |  32 +-
+ net/vmw_vsock/virtio_transport_common.c  |  37 +-
+ net/vmw_vsock/vsock_nl_gen.c             |  44 +++
+ net/vmw_vsock/vsock_nl_gen.h             |  20 +
+ tools/net/ynl/Makefile.deps              |   1 +
+ tools/testing/selftests/vsock/Makefile   |   5 +
+ tools/testing/selftests/vsock/config     |   1 +
+ tools/testing/selftests/vsock/vmtest.sh  | 611 ++++++++++++++++++++++++++++++-
+ 16 files changed, 1384 insertions(+), 68 deletions(-)
+---
+base-commit: ac4607255f45f64654ba7dbacc26ffcdef21576f
+change-id: 20260831-vsock-guest-ns-d06af451da67
+
+Best regards,
 -- 
-2.47.3
+Bobby Eshleman <bobbyeshleman@meta.com>
 
