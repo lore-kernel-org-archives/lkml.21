@@ -1,101 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.114
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796090686;
-	b=J3Wqh9XsRON/7tuojVj6GvUBWhis31rdDNDcv57UPmZhFAv9s+VZB5GYoyJMfu8CbqiK
-	 ZboRaXLQWcOB9gpqTILe0aTrR76I10+cMGlr4yLt1/NOJjJRq3xImGEDbzfiouJJfiJnS
-	 9rpy2rLScD4mevyWb8UpnikNdUjN3j9yvflqN7ve8o0x6ekMHYBbjZmUr9/wcpNgsBJ/u
-	 COkb24WYsGdNbmDNkL8fwYVevVWb/4b2ujsfKsjlZu5La9bp5UYuZ/B1uAnJ8EvhSH3/W
-	 lMYSQzag+LC9mkN16YjmYxhDsIH3Z+dZjuClJMRaBIGwYISPoimCh7MgemgyhYMNL+w==
+	t=1796090815;
+	b=wVxEgMw1K9Nx7ELnzQmtPpnuEEGqnm2MvLf1cKBOpNutGY+6VcGRENXCwjyQq6CzMScw
+	 CrqrwJ6WrMgafJnBBL8iPQR5HYzLhNkn+vYjJNAhMPZLV9tU188KVpVNmrFkih/QdEWcv
+	 1h7I1kA6Snyfu2FNyvOQrDVBEmIYe0AXvt9VRncaZytoGE9sL3V80mvaWZNPiEDjMYzPT
+	 UXMfLtACU58h9kOTVHEpRbuylst69mSVNCr0dPGVEWTBMzbKkNcu6YBciNy3oSSzmZ5pr
+	 J15hSwHls/M/VDF/vcsfebJmJOsqcE7conWi/1KRLXjLcCZ5ua9X0VVagV3+aExPXBA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090686;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=46iKiPmnEG1Js32hKOf2Lc0Rqeldgd/2dL567RG0Y88=;
-	b=Db671dK1ZgMSDRST4ytHm94G1XybTUGwyhCHMEih1g2Zosc5iVe1Xwtdv4+hqyFd68Zt
-	 GBpC00fAuCdGRmmKKLnAUJ8miE22Sw56XoM1RIJjEDvHOhYeyHpe1g4nwiVdXBOxjZST+
-	 scp1bmODQYE/HoWAPkHZUngg1TgBXOwGCA89kXd+Kqs4UdLSgh4ROFaIzyWVdi11dTmaF
-	 7BAwyyK01AlXW0MXpqVdULQMep9lp8ENjynnQ3C3hZvfXMC0PPloDAiZe3CFcF/iHeFVQ
-	 eIGc0ASyLkTyPppBfCQ7L4wQueOCyZbkoqVPcN6y1HYrfIAD13hiTE3YVm2+fnmRVtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090815;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=awElqN9KpO2jqU9dFPOCml9UCwY0bnyUc3ANNyycBrM=;
+	b=KGUQwj/gWTIcDxvvUgi4XljL2aEsJymmw5yQTjJfe19TAlk2Y4VYMVcX2vX/3aCr2XM/
+	 wB5hNULKMyMHO22E4GmvY+Vcu262sevbjdhhrwmYLyvOrbsWO6k9/bcrwOM6dSJMAPN6B
+	 vruqlm+a07wM2YSzYDoyJ5VwCkvaU0gZunc94Den239Cb8dSR4Ujw2FyI7JdtLWsT0VWl
+	 yQlJUDFsDc9V/dMmCZVL+w/Abk+cCwGBhNiQ9aWqtKHjgC+Tch+1rdVmQWqEkuS2jcv2m
+	 yrFXCqG/LaWuikxsn7ORo0olezmmvjpcLNFJUlncfsvaNcJdnEvPbE+ZZ62d2ohouAA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXXWPFoo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.114
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2114.outbound.protection.partner.outlook.cn [139.219.17.114])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6160D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6160D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXXWPFoo
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0414c1062so66686205ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:04:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796090686; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G0PRJDkip/GtarH/f6Y5fL5qui6G787xyo9IclBWs2//GZbeHIx9TP2qW9dcj8mHqW
-         maRKgBU9o17vDE9w4lDA9+7oPAMtqfh651bJ/UY3rxokWRUiQUr9gFqYE4wg+zAjJSeR
-         pXetCV50OD8ZBCD1/PGpvvJ4xnjNp1b13oGxNe4bnMEq7DYZKPvPFKRVcoEIm/pWXN4f
-         wriepjaHVVekwe5e6zkuY2oEhj1UslE6N8orLkowBSYijOjiC7FFaLn6PI/i4TkFKYkE
-         76Nuvd/L1LvJ9JwxDfYlNiTmvdtxr/S4mUmdLiiVxVTeluVMWTcML7HvVmK7zII5WoAn
-         Vixw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=46iKiPmnEG1Js32hKOf2Lc0Rqeldgd/2dL567RG0Y88=;
-        fh=PxYLXiNGcthEDq1qUF99iBIQSSJzPsoJHRR3Bchgn+I=;
-        b=oRU8G66exrQiA1PXB85DeR7T+QT/l2GM1PUxo5QUcr7bjYdCrBFx7ReuJmXKYmc3vg
-         MDqm2Z3Cf0cLvDQnNW1vfCjL62E31fqwmuzBfOQB2BL4oSWenm8OMLAHtf5MfOhvkftp
-         oIjH6FHrhBHLqPWV9XojQY4fipvnqiUt8+R1vmF5m5RHrp3CMoVAkCTcT7VA2UMWs8PK
-         w9+bwbfEQD3xf8RkMXodE3i+iOSNq/JDPifwbkRh6CzN890eCUdKHGBo/Fe2tNvjI1p8
-         2Jm2ItwEwbQbBiZjSQHu78uXHjJ9RkOh7e1PDrtSWWtpPptu/U33h/BQdenzogZag7HV
-         1HRQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090686; x=1796695486; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=46iKiPmnEG1Js32hKOf2Lc0Rqeldgd/2dL567RG0Y88=;
-        b=rXXWPFooxK0v5yTIm2Ea1xn3t+J9ncvyArhbMTvPCSu0mEWlR474ELz2FSr1BVcm0Q
-         22sLG2mhi7s6GZ0hTdprq4fZYQO5bz6uXXP9B2MaRw6U8sscEu+RYwwCf05+y3RyFbm5
-         jMjD8I9W0kzuSH9OZ34e4m8eYcqBnggGGzynnQ19/e9J78+88+5yrD2Dllch09qtIScw
-         QFOPasRtX/Ru7Nql6FAGSowXTGqyOpqW9JGpoQUM74tmZ4b6Me5aRMUA31zlMZAJ+/+d
-         BTLEgs/j6UXpSCW2L7HHF0na+oi34/pNTvltjcRjc0D9JPaEvyzl1BACzc1/ZSD6BkH4
-         suGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090686; x=1796695486;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=46iKiPmnEG1Js32hKOf2Lc0Rqeldgd/2dL567RG0Y88=;
-        b=XU8k9JQD6fNCdX++BJwaw/iAE67lW5Rso4MAv+LecMcFren1pX/Gpjqgt0Ua0djgI4
-         r/XMB9F/2yjaE6wIpPKKhFMrQj++78gS9q2j++GnCFQWvLTS12xdCliaqm44ahXsvSse
-         kc8ZlKPD4GxA6uffpLiWlmHZdVNGxF4sMcv/52XAhiYH3a2+FHjHtOpGSzL1SdWHIBOv
-         14xLiKXnQK+ZzNrJVXAX+8KP1yoDVhN8AtjNdEFi5seoGXZwo7m6wPKUYtUjL2eCQIto
-         v4Qazx5pVLd5cqK/l1YH7t++PzyOhAeffqZi2cp0JzBwvmABlZbUhxiwr2ycfAZsktVR
-         OU0g==
-X-Forwarded-Encrypted: i=1; AL+hErGdninjR22KFRd8l2FxgRUtDMzYOMhH+EvFA9hEWKx82eY9wEjk3oLTMOsaKvWG9FYuUBvWyScSWx/rlAU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9l7t7CU/yfy9fBoY5IC9ZhQ5TH7S/Lnxq/upotyte+Gm+gZpha
-	hige6nc1OscN0uU/3+rZzoQYSLtEmew5ZLJ8/sUTCn5XIv5zDOXta//XO4Q6bisMUlJLVDJ1fNF
-	RntKQYJl2MAti0X5fO14nsZhcBai5TFc=
-X-Gm-Gg: AZFdTZd/8NVobpP8XjDgmSwGS7o22Y6/r2hpzmjXWu09sNrGMyIRhZ0T5HyyXtJqOvh
-	yDw+cEsyX+wHfRBgfoO5Tp6yTbtK3gffsoaTNSL29KoyAeCZJjoTZvh/Wtd3BuiV/a5T79aiL5q
-	18q5927bOdwZ6WeEul1n8Igs7sChval5+h6RR5WHaDGe1WPwu3hlq2tkUpZLG627SQQP6DPUVfl
-	D8OTSPU4KHTawPmfmcyxE/L2SUanWt11G/LHn8Ruj0MyzcZe7Vrg4cggABSdg3HqRshoNuolwp4
-	ozrZPVhX3GariKiKvj4XHs9BcveobTmX3XXhVuSIZRYj1s13DzHh34e8oRSsOQrOdLskDifiViQ
-	AzUcVWb+Bsrqzck9q+U8cuEx/6+hWevWqN/eQ4NmwgfSZcIcaAiwgO5KMFUSBF+TtE82JSqdies
-	DSrhYKym93i5gogErzIs5sKr80bfuwvsWn09iP4fdpiRD8yX1c
-X-Received: by 2002:a17:90b:2c84:b0:3ac:a203:e092 with SMTP id
- 98e67ed59e1d1-3b41c7b6864mr32683568a91.1.1796090685528; Mon, 30 Nov 2026
- 18:04:45 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC22D606A31A;
+	Tue,  1 Dec 2026 02:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC22D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=A6fHFlD2UWzAMxIcyzhJKBKhP7dnl4Q6ZJlM1PXLgNpG4dTelIdSOvc18QmkD7fY321SauHjeAh25AKhCdeV67eHjJSZdLkguNA42vGTn5IkGRO7VjXdg5uDQ9G05BlSiSG5vvY7RZPB8WdGeGV0OoWUoOMVR8kBfs8E/0YUq/C/xclSdlie0epI5roQmtCvHi6UpIT0shTAi4YzljjxUZxsj3Q+yUol+4QDkC3WoU62W4wB2lujkt6oWPkYvNWsXRkJKOBXXT8A0emMNSd0Brv9aJgPYDN3R4ro88mOGjOroPyy3txsBSFjAy8hGvuDiMoKN1xo2ipwNvbA8ydKBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=awElqN9KpO2jqU9dFPOCml9UCwY0bnyUc3ANNyycBrM=;
+ b=dZxPUdVzjfIK/FqsoSznA7qDO3s9NBaoCWxI/sUASE6fDUwlMaDWQ0arXUZkxlHWGRLx2mFHIq/005UiVjQkTAdMYu6mCp7Mqcnmk1m8iVJf3Sg03lNmarRNPYzmuKisq3Ho0nGZZkYXzNQr+rZuTs2Cu6COwCeFioD5sxFOyfUH1AnQjBTif8oqLpRZCB068gTQki40+fsKYAKOGXkixOxfGmzujP8DDefouMQjqmd4rTAMZbP1QAwL8qqgIB/QV5oUKRF0yIV8zJeDIGoEi39YcfxkWAIG5lZ6P12qg22zUnennsHoe1xj4KllbNSQOB3/M562KZpXB3zDdZIZaA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:17::6) by ZQ4PR01MB1266.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:16::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Tue, 1 Dec
+ 2026 02:06:41 +0000
+Received: from ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+ ([fe80::e7d4:256c:b066:850d]) by
+ ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn ([fe80::e7d4:256c:b066:850d%6])
+ with mapi id 15.21.0639.015; Tue, 1 Dec 2026 02:06:41 +0000
+From: Changhuang Liang <changhuang.liang@starfivetech.com>
+To: =?iso-8859-1?Q?Uwe_Kleine-K=F6nig?= <ukleinek@kernel.org>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, "linux-pwm@vger.kernel.org"
+	<linux-pwm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, Hal Feng <hal.feng@starfivetech.com>
+Subject: Re: [PATCH v1 2/2] pwm: ocores: Add support for StarFive JHB100 PWM
+ polarity
+Thread-Topic: [PATCH v1 2/2] pwm: ocores: Add support for StarFive JHB100 PWM
+ polarity
+Thread-Index: AQHdX7pDOfK+1ARHdUyS7bijb0uImrdGs+0AgAD901A=
+Date: Tue, 1 Dec 2026 02:06:41 +0000
+Message-ID:
+ <ZQ4PR01MB1202587451397D59F4A8C7BFF24D2@ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn>
+References: <20261019110855.52420-1-changhuang.liang@starfivetech.com>
+ <20261019110855.52420-3-changhuang.liang@starfivetech.com>
+ <aw1VmgUFapOeuVfL@monoceros>
+In-Reply-To: <aw1VmgUFapOeuVfL@monoceros>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: ZQ4PR01MB1202:EE_|ZQ4PR01MB1266:EE_
+x-ms-office365-filtering-correlation-id: 857017d5-c622-4636-350c-08df4f4fbde2
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|56012099006|10067099003|261021121427099003|261026121527099003|261022075727099003|261021123027099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003;
+x-microsoft-antispam-message-info:
+ pvfEqT8GcZJ6N/dvQImH6FkDmFczbgQ0w7WL38YPJ4N3PA4zcD8PzmVNkwbbB3zkcA911PJVwrDHOVrsVbZtYnt9D79t3Q7+vmZKhnbDvwlG6MfT+IQYV4Pf3zxNWjAANK18BheW21o+h6+Pb/5KcSQDvU0IB+B7yDOHeaKw+poqdsOCG5egzkkW/F37BdrkdQZ8ot1xOQF9cr/1DSRNZQi4Q+3ENE1J9NNwhQkKQuN7LYcdQKaA+tE3RIQ6gZSr2j8HwKpSfruGbzlZahFe6VFjlg/uOSMvmvwKnzdEG98tsDrJWaUA0ME5WKY6FuGsk3sSdFvIn4oGr18pw8VUdL7li+94wG7aFL+5Ve+PO/izX7bMfCadmfGyl6Gz4m2PFzPp/0q5USOG1Ar+X0A1bUoI3dhkYKAvcxTEnQx5DKLFBGS81iXASdndDJ7j80IvOa6zJhXUtFp4HbdhcQWnyiZreFL2wnfPyh6ZUwt/cIoo1CM4Euru6E1BlzGFRZSB6tBQp/CMDaY4fvKyOtIRBKClp6F21UYxR9WFvXLGSDtW9MQPnhqVGMtCQ5PmLkOg
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(56012099006)(10067099003)(261021121427099003)(261026121527099003)(261022075727099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?QOw+MruKCxF9O4Zn8r3V6oMqGA2kW1l/x3Qj1fyVqENDbIM+P20RGcH4Qq?=
+ =?iso-8859-1?Q?sglKcF3sQLyO3OlcO0yKtnlorVDYiGUtXgZ51M2dQeMIvL+Ohwxx6JIQbx?=
+ =?iso-8859-1?Q?UWTQcyhIzZ9LAkG7JpxA+Cqd3nrptqYHFk3v+eFod1EbIVZTd5bekUBixv?=
+ =?iso-8859-1?Q?O+GFycUDzsT86hmBiq0nROlGXOXjQmaEHvNZ7C3hWlAdzqhWDk0rRacSrG?=
+ =?iso-8859-1?Q?tYxnaWr5Hum9yQGyUuTXIhiS0uyy9ouOE2ij4g1DV17zGFZ1tfHfX1Pf4G?=
+ =?iso-8859-1?Q?NBaANmXjk1RXfFChQ/gO9K3FPuE+96M2yDxAZaG+aC7lYcLSbWlxLFZJnl?=
+ =?iso-8859-1?Q?nf9VQSgxi7HIWN8px/urUN62eXkK3ypzdAtY+iiD+zESkYO6q9oBT9q/cl?=
+ =?iso-8859-1?Q?y0S3isGgLTk2kBigDuUZ9Omy8/xIkYBKxpqV92TO6YBHy7i4OtHCisKwro?=
+ =?iso-8859-1?Q?PIQnVy7C2guA3t43EkviHCLldvJvkxpv5BgwBirO2RuwV3OrzRzmHButn2?=
+ =?iso-8859-1?Q?nMnn3YvExgHAiS0YfB/sb1yJFEuu6K2P56ro0RFkp2T47T4FYLvsIm0GDF?=
+ =?iso-8859-1?Q?4kPXqLmJw8CDMQ7crWCtp0rDDcVrFgywOHns/2WRI6TK4/iMK4V4WDYnwt?=
+ =?iso-8859-1?Q?MMCVXcXrsIo0BBQ2M2jTMxV50klXGi7w//O6r5FpmYE2zykctb8+uMV4vs?=
+ =?iso-8859-1?Q?c1j9O+nxwPv4w5qnB4Gi4xWf1QoTTXrR/8duu9DRsgNDXwtp0ufnRzXS7s?=
+ =?iso-8859-1?Q?qdj9AmPGsgA53Et8LhvbW9SW3yIM3aGGMqqZAPAc2IWCfkRfgph5DVst2b?=
+ =?iso-8859-1?Q?6/zXtWWfLDZQ2t5wDMywIHJuWvlwveYcIohcDn5saEy4nPFbeOCwcXQAdD?=
+ =?iso-8859-1?Q?B2t76FT8Ew1Jkzpn7PVSUFkGT4NifnQtvfO20q7Kh/UftK018KRtJe7iCN?=
+ =?iso-8859-1?Q?8Pm0Npazhmfyf4tCetGVTxhp/UXZy7Q6KkA/eSRitXLPzf3L5z+NbyCt9U?=
+ =?iso-8859-1?Q?gq5vXa4j8gPvWME9y81uGA+e0YjkOKab2jrcQ71Uqq/2OEqNN/w2FExlbA?=
+ =?iso-8859-1?Q?nkHsUxprFGXqcRk4ZxMyahW3vX1++5VY/tSfVYFYLhIKzGMRkTRQLAEijf?=
+ =?iso-8859-1?Q?M2PGXAtSdwr1jLqfuiFhOMM/FNZMXGqcGpgFXuIfcZgDlTKegcR/Wr9G83?=
+ =?iso-8859-1?Q?c8WV7TNQ/TKiDP8MZBL/N4KSKGDjD7vgqydSNYi60re4WQJiAx08OI2dI7?=
+ =?iso-8859-1?Q?6n/7Z1qhSVSsouVZ5YO3S3fxEXZ2vb6GRg4/fvq7nyTYkc0EqDM8aQDbmx?=
+ =?iso-8859-1?Q?s1ZxeISciWDpze4msk60uBhRqj0UztDkD0LLPREHLU/7ZAU41d7453Nk2+?=
+ =?iso-8859-1?Q?JRxsm1a8Ns3nTxnnfolg/JS/MMjY3rap8HwuvKBcrZveW85djmXXA6uMcq?=
+ =?iso-8859-1?Q?sgPwHGyl/JL/DwOylhLZtXsR9ZrZm0jQUm+6H7NvoNKiwJPP6ZmCq87x/w?=
+ =?iso-8859-1?Q?XEK4WO/6mcYAZdR7NGkLhuHxC0nq5DL7Ln/C26CQ9oXJ0/ch3GEiiWnfnv?=
+ =?iso-8859-1?Q?hH6kVyM/t1hzuySBv/AtdEuTog4eXCDQd3WU+cALtOYot6x2eZaOsUL1LQ?=
+ =?iso-8859-1?Q?5+HlMn7pr3v1d1PjjMYuh8vX3D33AFhaeSyPwHrbYFNK9Gtf8DZ0ciaerE?=
+ =?iso-8859-1?Q?pDX324KYtKIrFrmTwKuWc9dv64qM4GECPIPFg+EpP438T7d2xmV/u5Pva+?=
+ =?iso-8859-1?Q?njL4U2Y2A74oOmEfFeRqypdUVkRvBsLvVJXdVWiAFre7K/nZ8tLAtI6gkn?=
+ =?iso-8859-1?Q?Xop1nErjsrQxpF2BtrQteN0/vvTZoig=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,86 +141,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260707093004.987846-1-phucduc.bui@gmail.com> <TYYPR01MB66037C880744AAB6F6EA875A864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-In-Reply-To: <TYYPR01MB66037C880744AAB6F6EA875A864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Tue, 1 Dec 2026 09:04:34 +0700
-X-Gm-Features: Aa3M54q1gH97RKZuuTUijPawJ8qv_-OJsNlALQxC5gEjN9rHpBkJwbW9H3jUqRw
-Message-ID: <CAABR9nHpsLgEE1a2UJrJBTDUDjjYjHq+pd8A3EuM9yZ6nX4_Jg@mail.gmail.com>
-Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when LCDC
- is stopped
-To: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: "laurent.pinchart" <laurent.pinchart@ideasonboard.com>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>, 
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: ZQ4PR01MB1202.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 857017d5-c622-4636-350c-08df4f4fbde2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 02:06:41.5946
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: jUZHDU1scySGXNrG8mgXe8LQ10q7HByIZHZxPtCVT1gAp6LllDm/zUFFOIv3wx3IjRg1jpSs2UcFt2NHbYzpuV5R7AV6rPkIHm+Dw7Eox/8OBNJ8bPa/HmpVWYTeWkMH
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ4PR01MB1266
 
-Hi all,
+Hi, Uwe
 
+Thanks for the review.
 
-On Mon, Nov 30, 2026 at 7:34=E2=80=AFPM Biju Das <biju.das.jz@bp.renesas.co=
-m> wrote:
->
-> Hi All,
->
-> > -----Original Message-----
-> > From: phucduc.bui@gmail.com <phucduc.bui@gmail.com>
-> > Sent: 07 July 2026 10:30
-> > Subject: [PATCH v4] drm: shmobile: Fix white screen after resume when L=
-CDC is stopped
+> On Mon, Oct 19, 2026 at 04:08:55AM -0700, Changhuang Liang wrote:
+> > The StarFive JHB100 PWM is based on the OpenCores PWM v1 controller,
+> > but its polarity has been changed from inverted to normal. The generic
+> > opencores,pwm-v1 hardware only supports inverted polarity, so the
+> > driver currently hardcodes PWM_POLARITY_INVERSED and rejects any
+> other
+> > polarity, which makes the JHB100 unusable.
 > >
-> > From: bui duc phuc <phucduc.bui@gmail.com>
+> > Add a per-device OCPWM_FLAG_POLARITY_NORMAL flag to describe the
+> > polarity capability of the hardware. Devices without this flag keep
+> > the existing inverted-polarity behavior.
 > >
-> > The LCDC on R8A7740 may show a completely white screen after resuming f=
-rom suspend (s2idle or s2ram).
+> > Use the flag in ocores_pwm_get_state() to report the polarity actually
+> > supported by the device, and in ocores_pwm_apply() to validate the
+> > requested polarity accordingly.
 > >
-> > After resume, both Set A and Set B registers are reset to 0. As the Fra=
-me End interrupt is not
-> > generated while the controller is stopped (DO=3D0), the hardware regist=
-er switching mechanism is not
-> > triggered.
-> > Consequently, Set A remains at 0x00000000 even though a valid Start Add=
-ress is written to Set B,
-> > resulting in a white screen.
+> > Finally, add the "starfive,jhb100-pwm" compatible with the normal
+> > polarity flag set.
 > >
-> > This is a timing-dependent race condition. In some configurations, debu=
-g options slow down the resume
-> > path enough for a Frame End interrupt to occur, which can mask the issu=
-e.
-> >
-> > Fix this by priming both register sets with the Start Address while the=
- controller is stopped,
-> > ensuring a valid base address is available immediately after resume.
-> >
-> > Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> > Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+> > Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
 > > ---
+> >  drivers/pwm/pwm-ocores.c | 24 +++++++++++++++++++++---
+> >  1 file changed, 21 insertions(+), 3 deletions(-)
 > >
-> > Note:
-> > It was originally posted in March and has already received both Reviewe=
-d-by and Tested-by tags. I'm
-> > resending it to bring it back to attention in case it was overlooked.
+> > diff --git a/drivers/pwm/pwm-ocores.c b/drivers/pwm/pwm-ocores.c index
+> > 4c7e87cb009f..1c69b856bd80 100644
+> > --- a/drivers/pwm/pwm-ocores.c
+> > +++ b/drivers/pwm/pwm-ocores.c
+> > @@ -18,6 +18,7 @@
+> >  #include <linux/module.h>
+> >  #include <linux/platform_device.h>
+> >  #include <linux/pm_runtime.h>
+> > +#include <linux/property.h>
+>=20
+> The driver compiles fine without that addition (on arm64), why do you thi=
+nk
+> you need it?
+
+The patch adds a call to device_get_match_data(), which is declared in
+<linux/property.h>. You're right that it also builds without the explicit
+include, because <linux/pwm.h> pulls it in through <linux/of.h> and
+<linux/gpio/driver.h>. I added it to not rely on these indirect includes,
+following item 1 of Documentation/process/submit-checklist.rst.
+
+So I'd prefer to keep it, but I can drop it if you like that better.
+
+> >  #include <linux/pwm.h>
+> >  #include <linux/reset.h>
 > >
-> > Changes in v4:
-> >  - No functional changes.
-> >  - Resend.
+> > @@ -31,12 +32,15 @@
+> >
+> >  #define OCPWM_NUM_SAVED_REGS	3
+> >
+> > +#define OCPWM_FLAG_POLARITY_NORMAL	BIT(0)
+> > +
+> >  struct ocores_pwm_device {
+> >  	void __iomem *base;
+> >  	struct clk *clk;
+> >  	unsigned long clk_rate;
+> >  	struct reset_control *rst;
+> >  	u32 saved_regs[OCPWM_NUM_SAVED_REGS];
+> > +	unsigned long flags;
+> >  };
+> >
+> >  static int ocores_pwm_get_state(struct pwm_chip *chip, @@ -60,7
+> > +64,11 @@ static int ocores_pwm_get_state(struct pwm_chip *chip,
+> >  	if (state->duty_cycle > state->period)
+> >  		state->duty_cycle =3D state->period;
+> >
+> > -	state->polarity =3D PWM_POLARITY_INVERSED;
+> > +	if (ddata->flags & OCPWM_FLAG_POLARITY_NORMAL)
+> > +		state->polarity =3D PWM_POLARITY_NORMAL;
+> > +	else
+> > +		state->polarity =3D PWM_POLARITY_INVERSED;
+> > +
+> >  	state->enabled =3D (ctrl_data & OCPWM_CTRL_EN) ? true : false;
+> >
+> >  	pm_runtime_put(pwmchip_parent(chip));
+> > @@ -85,8 +93,13 @@ static int ocores_pwm_apply(struct pwm_chip *chip,
+> >  		return 0;
+> >  	}
+> >
+> > -	if (state->polarity !=3D PWM_POLARITY_INVERSED)
+> > -		return -EINVAL;
+> > +	if (ddata->flags & OCPWM_FLAG_POLARITY_NORMAL) {
+> > +		if (state->polarity !=3D PWM_POLARITY_NORMAL)
+> > +			return -EINVAL;
+> > +	} else {
+> > +		if (state->polarity !=3D PWM_POLARITY_INVERSED)
+> > +			return -EINVAL;
+> > +	}
+>=20
+> This could be simplified using something along the lines of:
+>=20
+> 	enum pwm_polarity polarity =3D
+> 		ddata->flags & OCPWM_FLAG_POLARITY_NORMAL ?
+> 		PWM_POLARITY_NORMAL : PWM_POLARITY_INVERSED;
+>=20
+> 	if (state->polarity !=3D polarity)
+> 		return -EINVAL;
 >
-> Applied to next.
+> >  	period_data =3D mul_u64_u32_div(state->period, ddata->clk_rate,
+> NSEC_PER_SEC);
+> >  	if (period_data > U32_MAX)
+> > @@ -218,6 +231,7 @@ static int ocores_pwm_probe(struct
+> platform_device
+> > *pdev)
+> >
+> >  	chip->ops =3D &ocores_pwm_ops;
+> >  	ddata =3D pwmchip_get_drvdata(chip);
+> > +	ddata->flags =3D (unsigned long)device_get_match_data(dev);
+> >
+> >  	ddata->base =3D devm_platform_ioremap_resource(pdev, 0);
+> >  	if (IS_ERR(ddata->base))
+> > @@ -279,6 +293,10 @@ static int ocores_pwm_probe(struct
+> > platform_device *pdev)
+> >
+> >  static const struct of_device_id ocores_pwm_of_match[] =3D {
+> >  	{ .compatible =3D "opencores,pwm-v1" },
+> > +	{
+> > +		.compatible =3D "starfive,jhb100-pwm",
+> > +		.data =3D (void *)OCPWM_FLAG_POLARITY_NORMAL
+> > +	},
+>=20
+> Please also set .data =3D (void *)0; for opencores,pwm-v1 to make the rea=
+der
+> not wonder if that entry was forgotten to be added.
 >
-> Cheers,
-> Biju
 
+Will do.
 
-Yesterday, while checking my emails on my phone, I accidentally tapped the
-wrong icon, which triggered a notification email to everyone.
+> >  	{ /* sentinel */ }
+> >  };
+> >  MODULE_DEVICE_TABLE(of, ocores_pwm_of_match);
+>=20
+> Best regards
+> Uwe
 
-Sorry for the confusion, and thanks for applying the patch!
+Best Regards,
+Changhuang
 
-Best regards,
-Phuc
