@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095929;
-	b=hiwszoQ67M6oSSL6CQpq2L99TW4YWTljqTZzqax8agYc7214f5sHBUQtH60b79t4QK4n
-	 wz4ih38nWzG5wm3D+RCzUE1zjmZ7R6FTZ8YM1JN5Gr5hrak89yJ2avmziw25LPBJ2/x+9
-	 EPv9MTUh16WeIOf4CLNw56MwltAP7/VPBFL64lLyEfp9cA0yWVd9zFSPP5E6FRQnimRLx
-	 TkJ5K/3K6Pr59Faj6/1RCI45S7xlaQ69zLyHkjrLkRc8Sgs7lwEgudiaoO0p4sbTTM2xm
-	 XNSYHKplJ1jfeXMWJC3pYIxJLHh1ldADWp0D5Jq6FhDfrpljSsmRp0zsJRt8aH6tfCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095929;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kgXT4OXPVzZn5ffnSulxmcp1ZihxSCBoC3eA0glvgc0=;
-	b=G5LnvroEZD0TAbPnuTz4XlwVtRHNNzEqY/weF5nPzQhnL2T65kL8PsFKcAzXr9mkyjo+
-	 /sLBomnq7H1zMSI52TfprHjIgs6x94T17+5u2vurmdXii0FDkrJH6TFVYcP1+GMJryQcc
-	 Przyvk340VhK0t2mrdjRezeanrFp0c/OsRwPtJSvB2t8OoPNeKcvLNM/svVA123V883ib
-	 E1OVxKaPyPJxM1VLnd2AO/E13BflgzCCd8HoQLDBQ6ioetailwm8SpkjxB9pI9/beAzc6
-	 W+XsUxWmSXtqGkcV6ibdB+wKrTWJssXFDlwXJBvJKxoZ00uKZDfPnRY8w5ZcAzTHRrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVacBgb8;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796096059;
+	b=YvFDnNVqr01BORGchfS+j6CBNhqC2/gkwEeFGa0BIAcTNrHysVAHVHAyfFB5fCrLED2C
+	 WxHsrcEAaf5zWDclNjg9lg2wvaojxCPh5fBH0RTYDknmws092pk/LDsSeChdhDlCdy1du
+	 9QZPcBvUEo/gysWWQgs2adMuzUO/dKBq+mk9SMYZHhQix+YTMzQaR6feLuXPJLOETdRaM
+	 +i6HjproE1B/Np5pdN3OI35VJUXmRQgQo4CGwwFaQPsr7orP3HdCzMbiDjepvxQpkd9hE
+	 A/+v3YzX5KvlUS4OIo6YQKqrElCMlYanatKMtluDiLEXODZAk1ruOab/5xvu/XRRZlA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096059;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=peq2f4rlB6kGg7uUMQOjSSuSv/7y68UhWvdxkoOOjvE=;
+	b=i9A+oq2/YRZHw4ScLFuf6YaesOX30FwM3iq1ronS3+2VomhyGEIy61+zsxESGjLwF4nf
+	 zdlGU3UggvlfcGvNrM0QaCA6hp96n2MoBL7nZn4iHvGBR50GjtGUYMcxTpwbm/vKTSeDA
+	 NeFS9VG/MB5+C4FXS2L/G/8HPw2/ikFb4vcxeUWXxCPdzCZGDHklF2CXmITimYOaMvr7R
+	 ou1qS5tVcw3HeQyQ4o+2ExGJpyGMoHTAdh4B0Onco9tTSQjUmBuqhlB+l43vmEcHR8g4g
+	 OnBw87wXEqyJlHP6xKci3Zyj3ZdIn1fXGau4LLqrkS3SSdiu2akZ+6ZJbPN/nztsFng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvOrA703;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C73606A320;
-	Tue,  1 Dec 2026 03:32:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6185D606A329;
+	Tue,  1 Dec 2026 03:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVacBgb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FD91F000C1;
-	Tue,  1 Dec 2026 03:32:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvOrA703
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796096059;
+	b=zf/1uGE98FxrZwB0Azt3hvc7O1zMYrL+MfGcPJ7LnAbT+GO5T28GbMYh2a0ClD/ka6iB
+	 +McZxp1up/FQaxyDYGI6kOwoMGg6197fssuQO3YdptLl4ZNVkTImL645/kUz/e3+n+0RX
+	 G9UrvbEk80dhjDrbtDfBh0FRAEwajUqKa4/8m5mC6MRMCP0MGwLe0TA8VblJHrvLmaixt
+	 xPWwyDG/CPSPjHrTon4FToxm8mSfwS2u8nzymsRchc8hu3DewGudm0Nxk/AG049tC65QX
+	 dd6wv9XTqpRmfYyBidP8NOlyyQEOhLufMN9Dg3knHew0ptH4ftW/QeRBinwCCn7HIFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796096059;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=peq2f4rlB6kGg7uUMQOjSSuSv/7y68UhWvdxkoOOjvE=;
+	b=XS7uSm9aKjjqTDR0/RnyhYeus595ye8fK22mDCzEnc9UVuGKBgQOaLj5z1Oe/ITWLcmB
+	 iU1SJ/guu/8rcOHANdLOLgd8l5bMr4EvGcfdvXetFWlPaSzzSiC7KhVaNhEzOUefaEra0
+	 nuQGz21GGzui46EVK9i5qrXQ8mB+1xA/KIxeekk2yuryThwxmcTMP2sKk1g5StQqpaYev
+	 lWPCixZ/fq1GBvgQ5t/ICeZCE5StwnK/rUnSCZg3h29KZBQ9hEuodRkO9vakS7rynutd0
+	 UlLeSTqQ2wb1WklkLenLaZT/lMTY/N5DlYYxY/T2hPDY6d6IbzktwicNXLakYoUvbcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D5B91F00897;
+	Tue,  1 Dec 2026 03:34:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796095928;
-	bh=kgXT4OXPVzZn5ffnSulxmcp1ZihxSCBoC3eA0glvgc0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CVacBgb8wwQrlept3AGQv31myM7IAviaA9CrvSmvoWCJIeN8csBH2NAWHhBYcnvuq
-	 XnARaDI5bxjZHkub+mpsCDV8KLDiV3orc8tUnRCKRhbMELO4FFWO8dEoz6JVp8ypFI
-	 WBkrZ39b66uPlZIdL6pyR7RrcjYDptYWkhl1GnXXZkaMtakiVJo+dUWgxbFORCITHI
-	 roFhkyGCgMw3z4m8CjApRQswFVngKo4EeEBul2wGyeSJE1EwoGqT1eoiT2gMO2+oxb
-	 gczCNI7ioqm2QSZwQCRbIHAJI2BmVZ2VkYs/L7eMqvMqQT2zfTS1HQmOXRWhIb73xz
-	 qBPgJpURkMt2g==
-Date: Mon, 30 Nov 2026 21:32:06 -0600
-From: Rob Herring <robh@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: krzysztof.kozlowski@oss.qualcomm.com, hauke@hauke-m.de, andrew@lunn.ch,
-	olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
-	conor+dt@kernel.org, matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com,
-	UNGLinuxDriver@microchip.com,
-	jensemil.schulzostergaard@microchip.com, ansuelsmth@gmail.com,
-	arinc.unal@arinc9.com, Landen.Chao@mediatek.com, dqfext@gmail.com,
-	sean.wang@mediatek.com, daniel@makrotopia.org, marex@denx.de,
-	john@phrozen.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
- ethernet ports
-Message-ID: <20261201033206.GA4066057-robh@kernel.org>
-References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com>
- <179545031306.3135.11482802242328622537@kernel.org>
+	s=k20260515; t=1796096059;
+	bh=peq2f4rlB6kGg7uUMQOjSSuSv/7y68UhWvdxkoOOjvE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BvOrA703Zwd6m7Z9awBWJj7dEbFeOf1DYtbUXTtCADtjY5RfEmrJVpZ0TfqaT1hCu
+	 LxRwq2TMxcbzfKySCLQlCgwYhip3geUI3anm2hs2buuGax8eB6CB6Dxgh+GMar4X4j
+	 0nPRCTwcnfqBlvpyU51OWwJnSBW7QabW3wIM/da+XezliMmiaNAD85XpyNYc1TCy+r
+	 8cxmnDi0EVh1bFlGVVosRM1VyC+UCTgjwOsv96Mrc9GFEXJQhYy23tnJFDxky+aV0z
+	 TLWe0pddcst0cqbJCNKFuekt5yQcyh1iKWM66zrIIGYWIiYAIbatQsg0DVTkQnAirB
+	 11cNOsMmyjDLw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E64A4EB84;
+	Tue,  1 Dec 2026 03:34:17 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v6 0/3] Add PWM support Amlogic S7 S7D S6
+Date: Tue, 01 Dec 2026 03:34:11 +0000
+Message-Id: <20261201-s6-s7-pwm-v6-0-703cc13d4da5@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,114 +83,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADNADmsC/2XMTW7DIBCG4atErEsFg4eBrHqPqAvzlyDVcWQqp
+ 1XkuxdHao3q5QfzvA9W4pRjYcfDg01xziWP1zr0y4H5S389R55D3QwEaKEAedG8EL/dBw5GajT
+ OGFKa1fvbFFP+erZO73Vfcvkcp+9nepbr629FN5VZcsE1RUgEzhrn3/rhYzxn/+rHga2dGTbbC
+ WgtrBYp+Fh/LOq9VZtFkK1V1SI5QSq5PsW0t91mDVBru2oDmB6EREkU9hb/rJRKtBarVVZbhQG
+ s+W+XZfkBWhqyzZQBAAA=
+X-Change-ID: 20260325-s6-s7-pwm-281658b88736
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Junyi Zhao <junyi.zhao@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Alexandre Mergnat <amergnat@baylibre.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796096055; l=1976;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=HQ0AGzKzoeE71+wMjYr4uaWTlu42cDvicfg8ba6tSGM=;
+ b=mc2qvqsjlfMTUrICKrsZVdCfBYLYhw+fS7wMR6OOdW1JxXAC+cz9kTWZYNuDUE2r7n+ZeCAy2
+ K8ah+6+XqEBAUr8IPp4KOw5/zq7JszW9UpNKsSCdlasjOzW5Q+biNGB
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
-On Mon, Nov 23, 2026 at 04:11:53PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 1 · Medium: 0 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] The fix is incomplete because it skips a sibling DSA binding
->   that has the exact defect described in the commit message.
-> 
-> --
-> 
-> dt-bindings: net: dsa: Flag unexpected ethernet ports
-> 
-> Several DSA bindings reference dsa.yaml ports, use "additionalProperties:
-> true", and limit their port node pattern to a subset of unit addresses.
-> Because of that, port nodes with any other unit address pass validation
-> without a warning. The patch drops the unit address from the pattern and
-> limits the port reg value with a maximum instead.
-> 
-> [ ... ]
-> 
-> > diff --git a/Documentation/devicetree/bindings/net/dsa/qca8k.yaml b/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
-> > index 167398ab253aa..3840b336bdb93 100644
-> > --- a/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
-> > +++ b/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
-> > @@ -75,13 +75,15 @@ patternProperties:
-> >      type: object
-> >      additionalProperties: true
-> >      patternProperties:
-> > -      "^(ethernet-)?port@[0-6]$":
-> > +      "^(ethernet-)?port@":
-> >          type: object
-> >          description: Ethernet switch ports
-> >  
-> >          $ref: dsa-port.yaml#
-> >  
-> >          properties:
-> > +          reg:
-> > +            maximum: 6
-> 
-> [Severity: High]
-> Was renesas,rzn1-a5psw.yaml left out of this conversion on purpose? It
-> looks like it has the same problem the commit message describes. It
-> references dsa.yaml ports, its ethernet-ports node uses
-> additionalProperties: true, and its port pattern still limits the unit
-> address:
-> 
-> Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml:
-> 
-> allOf:
->   - $ref: dsa.yaml#/$defs/ethernet-ports
-> ...
->   ethernet-ports:
->     type: object
->     additionalProperties: true
->     patternProperties:
->       "^(ethernet-)?port@[0-4]$":
-> 
-> Under a renesas,rzn1-a5psw switch, a node such as port@5 or port@7 does
-> not match this pattern. It does match the generic
-> "^(ethernet-)?port@[0-9a-f]+$" pattern in dsa.yaml, so only the generic
-> dsa-port.yaml checks apply and it passes validation. This hardware only
-> has ports 0-4 (4 ports plus 1 CPU port).
+Add bindings and driver support Amlogic S7/S7D/S6 SoCs.
 
-Yes.
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v6:
+- Drop the subject of [1/3] redundant characters "bindings".
+- A maximum limit of 2 for npwm in func probe [2/3] and update the commit message.
+- Link to v5: https://lore.kernel.org/r/20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com
 
-> 
-> Would the same change used here for qca8k.yaml work for that file too,
-> i.e. "^(ethernet-)?port@" plus reg: maximum: 4?
-> 
-> nxp,netc-switch.yaml has a weaker form of the same gap:
-> 
->   ethernet-ports:
->     type: object
->     patternProperties:
->       "^ethernet-port@[0-9a-f]$":
->         type: object
->         $ref: dsa-port.yaml#
-> 
-> A node named port@1 (no ethernet- prefix) or ethernet-port@10 does not
-> match this pattern. Instead it matches the
-> '^(ethernet-)?port@[0-9a-f]+$' pattern in ethernet-switch.yaml, which is
-> reached through $ref: dsa.yaml# and only applies type: object.
-> 
-> Such a node skips the NETC port schema, including dsa-port.yaml and its
-> unevaluatedProperties: false, and passes without a warning.
-> 
-> Should this patch cover nxp,netc-switch.yaml as well?
+Changes in v5:
+- Since [3/4] has already been merged, drop it from the series.
+- Update the commit message of [2/4] to better match the actual change.
+- In [4/4], add the missing space in the commit message and move private_data to a more appropriate location.
+- Link to v4: https://lore.kernel.org/r/20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com
 
-Yes.
+Changes in v4:
+- It is divided into three submissions based on the function-driven part.
+- Merge and modify functions for init clocks, According to Alexandre's suggestion.
+- Link to v3: https://lore.kernel.org/r/20260521-s6-s7-pwm-v3-0-57b073fbafef@amlogic.com
 
-There's a whole other class of schemas here that don't put any 
-restriction on the port numbers. Maybe they should, but doing so 
-requires knowing how many ports there are. But that would be a separate 
-improvement rather than fixing what looks like a constraint on number of 
-ports but in reality isn't doing anything. And that could get messy when 
-you have several variants with different numbers of ports covered by 1 
-schema.
+Changes in v3:
+- Use npwm instead of single_pwm in priv_data and format adjustments.
+- Link to v2: https://lore.kernel.org/r/20260402-s6-s7-pwm-v2-0-657dce040956@amlogic.com
 
-Rob
+Changes in v2:
+- Simpler s7 clock desc, and drop the example in bindings.
+- Make minor changes to probe based on Martin's suggestion.
+- Link to v1: https://lore.kernel.org/r/20260326-s6-s7-pwm-v1-0-67e2f72b98bc@amlogic.com
+
+---
+Junyi Zhao (1):
+      dt-bindings: pwm: amlogic: Add S6, S7 and S7D PWM
+
+Xianwei Zhao (2):
+      pwm: meson: add the PWM count driver data
+      pwm: meson: Add support for Amlogic S7
+
+ .../devicetree/bindings/pwm/pwm-amlogic.yaml       | 19 ++++++++++++++
+ drivers/pwm/pwm-meson.c                            | 30 +++++++++++++++++++---
+ 2 files changed, 46 insertions(+), 3 deletions(-)
+---
+base-commit: ed17ca6b91b8258eb5fe023992875cbb54d04614
+change-id: 20260325-s6-s7-pwm-281658b88736
+
+Best regards,
+-- 
+Xianwei Zhao <xianwei.zhao@amlogic.com>
+
+
