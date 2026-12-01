@@ -1,72 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166151;
-	b=evqtbNjXhCZJ14yqzKojqxKISJlXLjdUOlAMA6MXBnb5JVjs9qYkBogn4QE3X9G16NJB
-	 VwBa8LlRv0ZdMRij8KCuDzvE99uX8A/xd7ot9YpUpYIOU+YhjuT/ZPPFH/G6EqrE2DV/W
-	 8iAenQkv/Nz+srH4kw6l3fNdhfuujZERoXW1hE/EUypaQ0ZFJTomAR4pM4nliv56UiOU6
-	 gFH4KYRb6BauT+yiZNEuw9Ngm7+/IObv2BYjGENh4baKV1R8qVGoOMFlLgp1KCzzD4igG
-	 pr/gxTrTmXByW1/6dx3buaOt4BaykFqJgso+tuDpjaW2W1aknIdpLmS6RagU7p2Ee2Q==
+	t=1796166188;
+	b=V8ixnJxYfm1WiQIZdbbSVnyNKp7IJoiqQiN4FAOdQ8fY9SQBOSvXqfFtMHtE/WaT4spl
+	 i5o7mmZqbYCAvsY6katgzx2hljbCNW4TkYyQadVOAUU9leva8BwXypbj4KLXwCfxkHSkJ
+	 TTnz0PsG11UV8hQ0C/HsqxZs/KMbgiztoQHhG6Qy9AQGqWrF8A1C/wsbrB+oZO4gm4Nhz
+	 JYTkV6caV2+s2/bMYA12n5eE1fUCAAWDjhHeR/rBCj5qBpNSx2pPsY96OOze8Cfx+cLex
+	 Xo7VL1sjx+2BDTC9oFFnJyQH/yXxW0+jlIxroq51hKkCVaiGJ6DnLEU0je23R7WXPow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166188;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Dp0ptmMH9AiAjl0PEJod+jV7CN0+3XiY2yqBiZ8AFM4=;
-	b=z2vfpEhb6Ua+EqFEYUFgVZta0nTFDNfvKvAEa+v4rj9b7vUcAwCl2guuzAIoJ6LuhlXS
-	 uG6Muv8RNzwZYuvBkK1XkjS9PYsTN+sCQ3DhYzbh99qSD6+mbQ/BZTyR/Em9KIqp+/mND
-	 JGZmVUfyRiNAJQTNvjHvy09N8PEx89WbKvvbZZgw4691pfXmCJA49CQEcLs6aCUplJ0Gz
-	 16DBlobwT6x9Sd4k4CCsk1Ds1y71/URsxeIm/d/UFJNfevxhwnEXHn644u/Rh5yuMXObd
-	 cZ8Z7pW+HP006DnS3+Xdv/iG8UFEsASFS3bUSpiPJWc9HBaIBPQLtJR7G8CH0JpCw9w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+QOEom0WjkCsjCCa5IXQX8MGSyJC+f0PbaU/oO3cZ6w=;
+	b=pL3Qs6A2+FGGtsycxmiufhCrxNayGCchA6Mj8HhvpznMQXy0/wLMsoQg1JQl2KVxVVkw
+	 T0vrTKir2bWx4U8fIKkMqc/pnXNSMQzUDRhFepI4pc3WgeM1LsZVWt6fuv6VcSZJEESyc
+	 MRih5VPe/ViDBqF2BZjE9xB5iBIgBTc6zSS2WymfGKKfNoU7DU5wmQ6hKMbA744nSMvA8
+	 XoVc28J0DCo50E54G/Fw0Vk8msVSDDrOJ5UlgTOL0hKNAMycpdKAuvUkNjdK4G2HkyU9r
+	 TzoKXZl4IUoI5rjZBNEuVSyiDsONcCESjb7+PgcAZHAdJ/Qmlqvyq70jY8HpaG1cKGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--yabinc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CsEXZupg;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVT2QsKi;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBC4606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBBC4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yabinc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA386606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:03:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA386606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CsEXZupg
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-375bac6bd21so11691937eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:02:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVT2QsKi
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so1029352a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:03:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796166150; x=1796770950; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dp0ptmMH9AiAjl0PEJod+jV7CN0+3XiY2yqBiZ8AFM4=;
-        b=CsEXZupghMPgK/D9rxq7HPsGRdM0KeFA+GCZ7Sq0B/uoSq6PohDNPwKcy5eee0XHcp
-         DvuCswkHIehztzhsVGWWIduy/ZI5ulYH7uTO20E9NkUwFqXZGINDowaEViPxBzxQ9lcI
-         YjJz5HCdVWkweRqne/crWzO/Z77sYAhC1eEjuyRWZkQsg2Gi+R8XVLQ5jylBCYAGO5u4
-         aHkGcbgO3RV0g5mb7KRqvlNZ523wDbSYvCsJxE7zwgDxy+g3ADeVGyMwQj4zUHjcUnr7
-         W3VnZy1fkNMbRRdQPEKYY0gyAbZSZUsDG4zYgxaSn1jm54f23e5N2CBSxhUpSwVUGnOq
-         t6Hg==
+        d=gmail.com; s=20260707; t=1796166187; x=1796770987; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+QOEom0WjkCsjCCa5IXQX8MGSyJC+f0PbaU/oO3cZ6w=;
+        b=yVT2QsKip6rlFTTX3i11HctiM4LunPvAU38y3O0O2YFskVKaZWxpikybaK4yjJcbOk
+         23qI6i95GhCYZ4M8T0CmbcVYKxmvIFIjQV9kJEyMbPUyUZeii8iSB+hk1FTQnL+lPjlb
+         GihXoU463JTH0gpBRVDx2AWIV0n5Z2VmuFot1eMpS6MriXnDlklOf/gBbYFvWj7dgeq8
+         lgVFzG4o4BgUBeGAxgCvdrz6tNuRAoS0dHZXLe/hQyT+86IAYRqwonAcleg94sggW5lC
+         DBtN6N4LLSwVcEob0f3YJNkmMiouHh/9uNqsREGz9vVARpTlBhz5luYutGGj7+gJqqnV
+         WU+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796166150; x=1796770950;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1796166187; x=1796770987;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Dp0ptmMH9AiAjl0PEJod+jV7CN0+3XiY2yqBiZ8AFM4=;
-        b=Th2JsQNe1xcYBo7znshD0Xs8TsyY796Vp/l3pBrkfD6ZQCG2WzpTraLyJMYhwPBSNh
-         RResHGglBCNZmiYWEQbsQLpbCH57FMcmwJ5H3egFSVbeHZY2icim7Nblabrs7s1GHeRt
-         aJopL8YEydoRFQwEcO5OvTuN1s5EgjwNjiQsv+z4GzDqhHrM7mFxti+OB5Hme1trKC4J
-         uPp9lJbofhIcoQdsU5n6c4mz/4sxIkpGRIFLCESBVJgNZCLSXv4f1L5OT9lzIHboDbI1
-         FEUvY+wewx3Zmb2/SRxqB+XKtCZ+eZL9rTkWVwWZygi/4R+zxo4So7YssABIKkoRD2Rz
-         hYoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHx+oEG3E45l8eaTJ2SPzC8uVfy0p0lzNlZI1wAwmzMdXWKF1S/BPFjAH2QDnVpZsTfmYiXpzNMRPaPdY4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ob4LME8KFYBjLiTWwnoak184ZevNvgKy+SpFpLsi0gFIQVuGP
-	qmpPpip8buxbjLNEX9/KafsNiIdIkluHEjFDJlxufm10BFNXndM0OZiMGUNxLfbM6RdOH3JNAhp
-	Am+7Q
-X-Received: from dyco9.prod.google.com ([2002:a05:7300:51c9:b0:386:c6ca:4211])
- (user=yabinc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:d18b:b0:386:b4f1:dab0
- with SMTP id 5a478bee46e88-386b4f1e04fmr29595198eec.1.1796166149336; Tue, 01
- Dec 2026 15:02:29 -0800 (PST)
-Date: Tue,  1 Dec 2026 23:02:28 +0000
+        bh=+QOEom0WjkCsjCCa5IXQX8MGSyJC+f0PbaU/oO3cZ6w=;
+        b=DVKccOEjKgBKCEABtFjrDV1/ZDd7wNzR3lXeLyGzblcutHBX2HjfaDgFVd2mOzOH1a
+         bI299RIx2l3BtRRANkdQ56ZEJRc5WLijcw0z4yGw1QAUXXP/Nd8FPyUZICY/gLcYmf0E
+         QMtCviKhqjnP+ta19Fa4byD4POiLoUL5QlTIem6mEnjgOR6blJ6UNoxlZ5NNI5ix2sRH
+         HtTkx+kRvebbFCkDSldEXUUdzsHU+tFtIUdHd0Y6mJG4G1PlklX94DMgFcCQwnupWJG3
+         M5R+1OPBeBwx5j+XBs920RRLCZMsPcwJtFE8DGACOclKK3ENm+QcXgCJpqEM+KrU68BF
+         GwwA==
+X-Forwarded-Encrypted: i=1; AL+hErEut6yLh4g0byUp9qPrBeMj8+9H059D3iJLQeQTNkqreF+J0A94t4G5tTiS/+agI9covZYP3g9961gWHBw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DkU7/yxgE4UHmw5KFxdcIzS9MNhq6IZd6Gvpccl2F/5LVDZDk
+	MyPQ9fqS23QaVJjhixEN3+Edwj9lZS2o9i+Hh0JcQN++fryJps8PjywPU7SOSZhwe58=
+X-Gm-Gg: AZFdTZf+GLg6j1hP9dDe1dCpQp32nYQig53xsPvIh5Y37+rs6cD8NMyK8q+aV53z9MX
+	iBiZhDMb05Wdm75dsXZlzXhaKNsoh3Ugjza0VAD0iaqoPiA59Khkjdsutx8MM707JEFp8JJP9jr
+	kTVW3E/I8QJfQU1YuWPldLf6ZRzWf1brMXE4cPiObENPobBKEF7LmANz5AlPQ9zlphsOvNHUa2O
+	mK9JI00iF0V2NvnvOCSB5fWi4nqzjqAMIY4RdMQ4g9kjk76z2Sl0693OFS16GdfDg4vHxc3tyCq
+	pkeIENpQlcMxFzYwf6KV1ngcG8cI0U/iSsk6eR0+OzA3OYEWVFfPWsVfq9H6+JZ7TAHGhZHwA/A
+	nbv8kkcJC70LWBDkSO4vc6ya0NHS8a7ELHFmXEsq1lIVMj05boJULO+FxYNvEYcIIj8c6gIoLDr
+	i8Chbn3bzFhrk5BtTiWv2ccuOAhDtfV/OR9Hnxwg0GVySGbShmu1hxAdfRKBvFbB5759wtAumRw
+	m8JmOEHZF/6PT6wuoxin9/uKINUXwGV/gx9hTyawD1z3RSjrJeL+AmuyvbpQl6QeFALvYXU2+ql
+	aq/GkydooTwtMSfPcAs/14Iop1UV4+P4j7LQ
+X-Received: by 2002:a17:90b:1cc7:b0:3b5:8f72:e476 with SMTP id 98e67ed59e1d1-3b58f72ef79mr4486042a91.15.1796166186864;
+        Tue, 01 Dec 2026 15:03:06 -0800 (PST)
+Received: from hanzj-mi.. ([157.185.136.247])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f13aa98101sm53685125ad.28.2026.12.01.15.03.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 15:03:06 -0800 (PST)
+From: hanzhijian1991@gmail.com
+To: andreyknvl@gmail.com,
+	gregkh@linuxfoundation.org
+Cc: Zhijian Han <hanzhijian1991@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+d83b3c49738aea97c0e5@syzkaller.appspotmail.com
+Subject: [PATCH v4] usb: gadget: raw_gadget: fix ep0 request leak on unbind
+Date: Wed,  2 Dec 2026 07:03:02 +0800
+Message-ID: <20261201173001.3141592-1-hanzhijian1991@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CA+fCnZc1qd7hpgp1sN00CHw3JzhkhBCtHMjQhw_OKbzfVMeEOw@mail.gmail.com>
+References: <20261124012837.2071714-1-hanzhijian1991@gmail.com> <CA+fCnZc1qd7hpgp1sN00CHw3JzhkhBCtHMjQhw_OKbzfVMeEOw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,135 +100,91 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201230228.579036-1-yabinc@google.com>
-Subject: [PATCH] kbuild: modinst: Strip .llvm_bb_addr_map on INSTALL_MOD_STRIP=1
-From: Yabin Cui <yabinc@google.com>
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: Rong Xu <xur@google.com>, Han Shen <shenhan@google.com>, 
-	Nick Desaulniers <ndesaulniers@google.com>, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yabin Cui <yabinc@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-When CONFIG_PROPELLER_CLANG is enabled without
-CLANG_PROPELLER_PROFILE_PREFIX, Clang and LLD emit non-SHF_ALLOC
-.llvm_bb_addr_map metadata sections (along with .rela.llvm_bb_addr_map
-relocation sections and, on arm64, associated $d mapping symbols in
-.symtab) into loadable .ko modules.
+From: Zhijian Han <hanzhijian1991@gmail.com>
 
-These sections must remain in the unstripped build-tree .ko files so
-offline tools such as llvm-propeller can generate profiles from them,
-but they are unused at runtime and inflate installed modules when
-INSTALL_MOD_STRIP=1 is passed to modules_install because --strip-debug
-only removes standard debug sections. For example, across 405 stripped
-arm64 modules in a 6.18 kernel build, leaving .llvm_bb_addr_map, its
-relocations, and associated $d mapping symbols behind adds ~4.2 MB
-(~5.7%) uncompressed.
+You're right, thanks. I re-checked the syzbot console log: it never
+prints "failed to queue connect event", so the reproducer does not hit
+the raw_queue_event() failure path my previous patch targeted. That
+path is also effectively unreachable: USB_RAW_EVENT_CONNECT is the
+first event ever queued for a freshly bound device, so
+raw_event_queue_add() can only fail there under OOM.
 
-Append --remove-section=.llvm_bb_addr_map to the default strip options
-in scripts/Makefile.modinst when INSTALL_MOD_STRIP=1 and
-CONFIG_PROPELLER_CLANG is enabled. Stripping inside cmd_strip runs
-before cmd_sign and module compression, preserving appended module
-signatures and compressed outputs while leaving custom
-INSTALL_MOD_STRIP values unchanged.
+The actual leak: the reproducer unbinds and rebinds the dummy_udc
+driver through sysfs. When the UDC is bound again, gadget_bind() runs
+a second time and overwrites dev->req, leaking the request allocated
+by the first bind — gadget_unbind() never releases it.
 
-Both llvm-strip and GNU strip support --remove-section=<name>, remove
-all .llvm_bb_addr_map sections along with their .rela.llvm_bb_addr_map
-relocations and associated symbol table entries, and exit cleanly
-without warnings when .llvm_bb_addr_map is absent (for example, when
-building with CLANG_PROPELLER_PROFILE_PREFIX).
+This patch releases dev->req in gadget_unbind(), while the gadget and
+its ep0 are still valid. (A similar fix was previously tested on
+syzbot for the same bug report; #syz test is currently disabled
+upstream, so I could not attach a fresh result.)
 
-Update the INSTALL_MOD_STRIP descriptions in scripts/Makefile.modinst,
-Documentation/kbuild/kbuild.rst, and Documentation/kbuild/makefiles.rst
-accordingly.
+gadget_bind() allocates an ep0 request and stores it in dev->req, but
+gadget_unbind() never releases it. The request is only freed by
+dev_free(), which runs when the last reference to the raw_gadget device
+is dropped. When the UDC is unbound and then bound again (e.g. via
+sysfs), gadget_bind() is called a second time and overwrites dev->req
+with a newly allocated request, leaking the old one.
 
-Verified with out-of-tree LLVM=1 builds and modules_install on x86_64
-(both llvm-strip and GNU strip 2.47) and arm64 (non-LTO and ThinLTO)
-with CONFIG_DEBUG_INFO=y and CONFIG_MODULE_SIG_ALL=y:
-- Unstripped build-tree .ko files retain .debug_*, .llvm_bb_addr_map,
-  and .rela.llvm_bb_addr_map.
-- Installed .ko files with INSTALL_MOD_STRIP=1 and
-  CONFIG_PROPELLER_CLANG=y strip all of those sections (and associated
-  arm64 $d symbols) while keeping valid PKCS#7 appended signatures
-  (unsigned prime_numbers.ko shrinks from 8384 to 7608 bytes on x86_64
-  and from 9168 to 8376 bytes on arm64, matching CONFIG_PROPELLER_CLANG=n
-  installed sizes).
-- CONFIG_PROPELLER_CLANG=n passes only --strip-debug, and custom
-  INSTALL_MOD_STRIP=--strip-unneeded overrides the defaults.
+syzbot reproduces this by unbinding/rebinding the dummy_udc driver
+through sysfs while running a raw-gadget instance: each re-bind leaks
+a 128-byte dummy_hcd request.
 
-The patch, documentation updates, changelog, and build/strip
-verification were prepared with assistance from Gemini based on the
-problem description and proposed fix.
+Free the request in gadget_unbind() instead, while the gadget and its
+ep0 are still valid. Dequeue the request first if an ep0 transfer is
+still in flight.
 
-Fixes: d5dc95836147 ("kbuild: Add Propeller configuration for kernel build")
-Signed-off-by: Yabin Cui <yabinc@google.com>
+Reported-by: syzbot+d83b3c49738aea97c0e5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d83b3c49738aea97c0e5
+Signed-off-by: Zhijian Han <hanzhijian1991@gmail.com>
 ---
- Documentation/kbuild/kbuild.rst    | 6 ++++--
- Documentation/kbuild/makefiles.rst | 7 ++++---
- scripts/Makefile.modinst           | 8 ++++++--
- 3 files changed, 14 insertions(+), 7 deletions(-)
+Changes in v4:
+- Drop the raw_queue_event() failure-path fix (that path is not
+  reachable for the CONNECT event); release dev->req in
+  gadget_unbind() instead, which fixes the actual double-bind leak.
 
-diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
-index e71a692a559a..6fd22b0af069 100644
---- a/Documentation/kbuild/kbuild.rst
-+++ b/Documentation/kbuild/kbuild.rst
-@@ -270,8 +270,10 @@ INSTALL_MOD_STRIP
- -----------------
- INSTALL_MOD_STRIP, if defined, will cause modules to be
- stripped after they are installed.  If INSTALL_MOD_STRIP is '1', then
--the default option --strip-debug will be used.  Otherwise,
--INSTALL_MOD_STRIP value will be used as the options to the strip command.
-+the default option --strip-debug will be used (along with
-+--remove-section=.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
-+enabled).  Otherwise, INSTALL_MOD_STRIP value will be used as the
-+options to the strip command.
- 
- INSTALL_HDR_PATH
- ----------------
-diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles.rst
-index 535d30eef59a..69c8a8da6544 100644
---- a/Documentation/kbuild/makefiles.rst
-+++ b/Documentation/kbuild/makefiles.rst
-@@ -1686,9 +1686,10 @@ INSTALL_MOD_PATH, MODLIB
- INSTALL_MOD_STRIP
-   If this variable is specified, it will cause modules to be stripped
-   after they are installed.  If INSTALL_MOD_STRIP is "1", then the
--  default option --strip-debug will be used.  Otherwise, the
--  INSTALL_MOD_STRIP value will be used as the option(s) to the strip
--  command.
-+  default option --strip-debug will be used (along with
-+  --remove-section=.llvm_bb_addr_map when CONFIG_PROPELLER_CLANG is
-+  enabled).  Otherwise, the INSTALL_MOD_STRIP value will be used as
-+  the option(s) to the strip command.
- 
- INSTALL_DTBS_PATH
-   This variable specifies a prefix for relocations required by build
-diff --git a/scripts/Makefile.modinst b/scripts/Makefile.modinst
-index 9ba45e5b32b1..1cef4b4485cd 100644
---- a/scripts/Makefile.modinst
-+++ b/scripts/Makefile.modinst
-@@ -75,12 +75,16 @@ quiet_cmd_install = INSTALL $@
- #
- # INSTALL_MOD_STRIP, if defined, will cause modules to be stripped after they
- # are installed. If INSTALL_MOD_STRIP is '1', then the default option
--# --strip-debug will be used. Otherwise, INSTALL_MOD_STRIP value will be used
--# as the options to the strip command.
-+# --strip-debug will be used (along with --remove-section=.llvm_bb_addr_map
-+# when CONFIG_PROPELLER_CLANG is enabled). Otherwise, INSTALL_MOD_STRIP value
-+# will be used as the options to the strip command.
- ifdef INSTALL_MOD_STRIP
- 
- ifeq ($(INSTALL_MOD_STRIP),1)
- strip-option := --strip-debug
-+ifdef CONFIG_PROPELLER_CLANG
-+strip-option += --remove-section=.llvm_bb_addr_map
-+endif
- else
- strip-option := $(INSTALL_MOD_STRIP)
- endif
+ drivers/usb/gadget/legacy/raw_gadget.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/usb/gadget/legacy/raw_gadget.c b/drivers/usb/gadget/legacy/raw_gadget.c
+index 4febf8dac..aedc7a305 100644
+--- a/drivers/usb/gadget/legacy/raw_gadget.c
++++ b/drivers/usb/gadget/legacy/raw_gadget.c
+@@ -328,8 +328,30 @@ static int gadget_bind(struct usb_gadget *gadget,
+ static void gadget_unbind(struct usb_gadget *gadget)
+ {
+ 	struct raw_dev *dev = get_gadget_data(gadget);
++	struct usb_request *req;
++	unsigned long flags;
++	bool queued;
+ 
+ 	set_gadget_data(gadget, NULL);
++
++	spin_lock_irqsave(&dev->lock, flags);
++	req = dev->req;
++	dev->req = NULL;
++	queued = dev->ep0_urb_queued;
++	spin_unlock_irqrestore(&dev->lock, flags);
++
++	/*
++	 * Free the ep0 request allocated in gadget_bind(). If the UDC is
++	 * re-bound to this driver, a new gadget_bind() call would otherwise
++	 * overwrite dev->req and leak the previous request. Do it here,
++	 * while the gadget and its ep0 are still valid.
++	 */
++	if (req) {
++		if (queued)
++			usb_ep_dequeue(gadget->ep0, req);
++		usb_ep_free_request(gadget->ep0, req);
++	}
++
+ 	/* Matches kref_get() in gadget_bind(). */
+ 	kref_put(&dev->count, dev_free);
+ }
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.43.0
 
