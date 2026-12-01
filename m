@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107587;
-	b=lkx/Mcc7EzYtXKLRCcNRlcE8T3lS4R2E6Nux+VPulxRoVouZAfAyT4KnJqaixjLr7Sl+
-	 tpAXPtdF2LY2YNU6U0rGfYeRjtqqL5Km927N1Wpjse19hdYm+Y0+NjrfTdZNeZ6eutL2l
-	 X8coBLHnJh8Z5LqyfQbJ3bz40cJwulHHR12VivNjRbDbRlqyp9R2otAmO/aFOofkY+u4a
-	 60wB3dBZkRCKooZfq9o4qXyLXiNh92JNZuaMcQ8Jq/Bw2i8sxRfoem8YPfHRXJgABvDf3
-	 LDp/crOmUvDobvFI1GAY3oKs4rl2aDxY7W6HT+6Z4R/wE7YdkkFuWZeqvw10gh/wRcw==
+	t=1796107626;
+	b=15GXwdYyCrl61+i6m/myuW8N18vWN6p3HPUn4dPxdcmqsqj1FFYwr1opoXjfCZoYuqdo
+	 EjWV0+yysMedmPnK0nJnnaiveHJMBBjo+fhJKBDekjJSvnowl5goy2XhMDmHRw5+Wu8hF
+	 h9nraRVf9K5xIt/gbPhIWsJOCzTV4SuulFZhfb4XFsuFPHN3ILv+btEL7exHoAUO2R/yP
+	 4m824w5AUf+imdYRDzzJtEMz0MQB14ob5P+aYFsXrChDerYnJKceaYc1kQhFpuzLEzCD9
+	 3k8msN7rFNWvUYD7Qk8FmdbYIztaQu7m9GaydLDmMR9/cwn/TorgH4kHMTroi/VTSWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107587;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
-	b=pBagmhR51VCG74pMgCm2TV+iqJ72EiPrVjIYo/Xaf0qUcDF4PUzymvaYPC5rewwl3/jP
-	 QAibfy21MNQLVNKUuPEAVf8E6gNrNQEIEk7Co6H/rjA5ObIRHBpkfGMb/6pPe173TAWfB
-	 giUhPckWXc/WLfWbMJ548Sbz9roEQ0x3jLqY4DKDzf1zSE4iR+4V3XlRvDOcInEpcPQeP
-	 +CJyJGNnsc1NS1wgITHpe91MpTXu9L+uqBTadb27DVeaowsZfr66vBTnXksAjGEYRUK71
-	 1mpzK94RE87WjuT3ByYzvJqXPm6vShmEaQ34RWR0JRva+MpoOVcm9/UW3Tb86DGrjPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107626;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=UlJ+8XVFAwlztIpLcrpu1L3/6OLf+hOyd5CcerVph9A=;
+	b=kiVOfeP7vZrxff74EJkElu3j4Cj0AUWGJfZ8uNZXtf0ny7skV9ReKWfIz6BJt1fOrj/B
+	 ke86BIWptgEFUPU0R7o6M+y2Ky1eVku4kxdMTCL6Uv3MlK0Lc5O68qmecxRlgmKP8L8Rj
+	 9I62trDAZec/lLqN3t0Ub0ZUidjRvJKiqLgGUwPzT9uWSv2yTMl7XiG04O6AAobF/nkn3
+	 MYDF8BMGIOfyswg7pqNm2pmHxupXukRCD381U5ZH9JdmwRAm8RTaooinUOzlU2ZGjAbIo
+	 cj94VqcpsDA1/LpSc+kNLZcL37gxZQ6gt86vX17gkFdahCW5jreWlL9E4sqZ6dq/JCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8BA606A69D;
-	Tue,  1 Dec 2026 06:46:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3241F00A21;
-	Tue,  1 Dec 2026 06:46:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107587;
-	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GFt21PIpUsSr39AB0LS67f3ztGvdb9tRex5b2fv6ZlK/aWhdER3wNm+9DxnpCO0/P
-	 SmXdCDXkEwBxL1gq8sahMiSGYAcVFFpUtSjFCaVkfmpX7XY3Gid93BLtz8xB+sbARn
-	 30wVmHNqLc3bTyrgZHZxrNt54FkL8ygmfIwu5T39QbARFVFPGPRKf5J7KU/kkwmhCP
-	 4H3HGN6oGAp5vQTwftPdITPo0pvbZmevh4Sf1CzwHbxYoBYaqCTx5Qs0X4qyXCo9Vo
-	 i+jZVqqU99cym5YpmA0XyKxpxIF0S3SAKw8qT7+YLo87Ba7jGSRWR2ofl0o/nM8oWY
-	 nCK2avsnh5m5g==
-Subject: Re: [PATCH net-next v5 12/12] selftests: net: add amt_gw_v6.sh for
- the IPv6 netlink attributes
-From: netdev-bot+sashiko@kernel.org
-To: omar@blockcast.net
-Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, willemb@google.com
-Date: Tue, 01 Dec 2026 06:46:25 +0000
-Message-ID: <179610758587.3146.15824857978778400410@kernel.org>
-In-Reply-To: <20261130064249.1874523-13-omar@blockcast.net>
-References: <20261130064249.1874523-13-omar@blockcast.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9507A606A320;
+	Tue,  1 Dec 2026 06:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9507A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrz460p7zVcB5;
+	Tue,  1 Dec 2026 14:46:56 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrz34w4HzVcB5;
+	Tue,  1 Dec 2026 14:46:55 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 84289327E0C6;
+	Tue,  1 Dec 2026 14:45:33 +0800 (CST)
+Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
+ cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1544.36; Tue, 1 Dec 2026 14:46:48 +0800
+From: Huang Shijie <huangsj@hygon.cn>
+To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
+	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
+CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
+	<serge@hallyn.com>, <legion@kernel.org>, <aleksa@amutable.com>,
+	<libaokun@linux.alibaba.com>, <ebiggers@kernel.org>, <djwong@kernel.org>,
+	<sandeen@redhat.com>, <zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>,
+	<yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>, <shijie8@gmail.com>,
+	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
+	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
+Subject: [PATCH v5 00/10] vfs: add for_each_inode()
+Date: Tue, 1 Dec 2026 14:46:29 +0800
+Message-ID: <20261201064639.811114-1-huangsj@hygon.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,180 +64,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Two macros replace the open-coded sb->s_inodes walks in the VFS.  The
+details stay inside the macro while the loop itself is written by the
+caller, so ending the walk early needs nothing special:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+        for_each_inode(inode, sb) {
+                /* inode is referenced and unlocked here */
+        }
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+        for_each_inode(inode, sb, cond) {
+                /* cond was true for this inode */
+        }
 
-- [Medium] Four rejection cases in amt_gw_v6.sh only test the kernel rule
-  they are named after if iproute2 sends an unspecified or multicast…
-- [Low] probe_v6_gateway() in amt_gw_v6.sh also skips on any probe-
-  creation error containing "Operation not supported" (line 70).
+        for_each_inode_locked(inode, sb) {
+                /* the list lock is held here */
+        }
 
---
+The first two forms take a reference on each inode and drop
+sb->s_inode_list_lock before the body runs.  @cond is expanded at the
+call site, so it can use the caller's own variables, and it sees the
+candidate in @inode.  It is evaluated with both sb->s_inode_list_lock
+and inode->i_lock held, and before the reference is paid for, so it may
+look at state that is only valid while the inode is locked.
 
-selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
+The iterator is a cleanup class, so it goes out of scope as soon as the
+loop ends, including through break and return.
 
-This adds a netlink-only selftest for the AMT IPv6 attributes
-IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6. It checks that IPv6 and
-IPv4 gateways and relays read back correctly through amt_fill_info(). It
-also checks that each new link-creation rule rejects bad input with the
-expected extack message, and a probe skips the test when iproute2 or the
-kernel lacks IPv6 AMT support.
+for_each_inode_locked() serves the walks that must not take a reference.
+It keeps sb->s_inode_list_lock held for the whole walk, so the body has
+an existence guarantee only, runs in atomic context, and has to do its
+own inode state checks.
 
-> diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-> new file mode 100755
-> index 0000000000000..f44e95051b74f
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_gw_v6.sh
-> @@ -0,0 +1,221 @@
+Two walks are intentionally left as they are.  evict_inodes() only takes
+inodes whose reference count has already reached zero, pins each one by
+setting I_FREEING, and runs dispose_list() with the list lock dropped.
+landlock's hook_sb_delete() needs its own ihold()/iput_not_last()
+protocol.
 
-[ ... ]
+  Patch 1 renames the jffs2 local for_each_inode() macro out of the way.
+  Patch 2 adds for_each_inode().
+  Patch 3 adds for_each_inode_locked().
+  Patch 4-6 convert the callers which cannot use referenced inodes
+          (nr_blockdev_pages(), dquot removal and the
+          generic_shutdown_super() poisoning loop).
+  Patch 7-10 convert the remaining callers (sync_bdevs,
+          drop_pagecache_sb, add_dquot_ref and gfs2_evict_inodes()).
 
-> +	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
-> +	     discovery "$V6_DISC"; then
-> +		case "$ADD_ERR" in
 
-[ ... ]
+BTW:
+  This series is based on v7.4-rc4, and applies on top of the last commit
+  of that base, which is the small patch this series depends on:
 
-> +		*"Local attribute is required"*|*"expected rather than"*|\
-> +		*"IPv6 support is disabled"*|*"Unknown device type"*|\
-> +		*"Operation not supported"*)
-> +			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
-> +			exit "$ksft_skip"
-> +			;;
-> +		esac
-> +		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
-> +		exit "$ksft_fail"
+      v7.4-rc4-588-gaf7b783302f2
+      commit af7b783302f2 ("fs/drop_caches: skip filesystems without page cache writeback")
 
-[Severity: Low]
+  That patch was posted as:
+      https://lore.kernel.org/all/20260923070116.3226846-1-huangsj@hygon.cn/
 
-Is the "Operation not supported" pattern in probe_v6_gateway() intended?
-The commit message lists the probe's skip conditions one by one and then
-says:
+v4-->v5:
+   -the interface is redone as macros that expand to a for loop, as
+    Andreas asked for.  The caller-owned cursor of v4, along with
+    sb_inode_iter_next(), is gone.
 
-  "Any other failure to create the probe link is a FAIL."
+   -there are no flags.  The walks that need something other than a
+    referenced inode get their own macro instead of a flag.
 
-"Operation not supported" is not in that list.
+   -there is no error channel: a caller that wants to stop simply breaks
+    out of the loop.
 
-When amt is missing, __rtnl_newlink() already sets an extack, and the
-script matches that message separately:
+   -the precondition is passed as the third argument of for_each_inode()
+    and expanded in place, so it can use the caller's local variables
+    without a context argument.
 
-net/core/rtnetlink.c:__rtnl_newlink() {
-    ...
-	if (!ops) {
-		NL_SET_ERR_MSG(extack, "Unknown device type");
-		return -EOPNOTSUPP;
-	}
-    ...
-}
+   -evict_inodes() and landlock's hook_sb_delete() are left at their
+    baseline, as agreed.
 
-With an iproute2 that supports extended ACK, the strerror match mostly
-catches an EOPNOTSUPP that has no extack message. One example is a netdev
-notifier failing during register_netdevice() or netdev_upper_dev_link()
-in amt_newlink().
+   -the jffs2 local macro is renamed in a separate patch, so that the
+    generic macro can be introduced without touching that file again.
 
-This is unlikely on a dummy device in a fresh netns. Still, wouldn't such
-a create failure become a SKIP instead of a FAIL? You could either drop
-the pattern or list it in the commit message.
+   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
+   v3: https://lore.kernel.org/all/20261120031305.3561045-1-huangsj@hygon.cn/
+   v2: https://lore.kernel.org/all/20261113115702.586594-1-huangsj@hygon.cn/
+   v1: https://lore.kernel.org/all/20261015093854.2082600-1-huangsj@hygon.cn/
 
-[ ... ]
+Huang Shijie (10):
+  jffs2: rename the local for_each_inode() macro
+  vfs: add for_each_inode()
+  vfs: add for_each_inode_locked()
+  block: convert nr_blockdev_pages() to for_each_inode_locked()
+  fs/quota: convert remove_dquot_ref() to for_each_inode_locked()
+  fs: convert generic_shutdown_super() poison loop
+  block: convert sync_bdevs() to for_each_inode()
+  fs/drop_caches: convert drop_pagecache_sb() to for_each_inode()
+  fs/quota: convert add_dquot_ref() to for_each_inode()
+  gfs2: convert gfs2_evict_inodes() to for_each_inode()
 
-> +expect_reject()
-> +{
-> +	local desc=$1 want=$2; shift 2
-> +
-> +	RET=0
-> +	add_amt amtbad "$@"
-> +	check_fail $? "link was created but should have been rejected"
-> +	ip -n "$GW" link del amtbad 2>/dev/null
-> +	grep -qi -- "$want" <<< "$ADD_ERR"
-> +	check_err $? "rejected for the wrong reason: $ADD_ERR"
-> +	log_test "$desc"
-> +}
-
-[ ... ]
-
-> +expect_reject "unspecified v6 local is rejected" \
-> +	"Invalid Local IPv6" \
-> +	mode relay local ::
-
-[ ... ]
-
-> +expect_reject "multicast v6 local is rejected" \
-> +	"Invalid Local IPv6" \
-> +	mode relay local ff02::1
-> +expect_reject "multicast v6 discovery is rejected" \
-> +	"must be unicast" \
-> +	mode gateway local "$V6_LOCAL" discovery ff02::1
-
-[ ... ]
-
-> +expect_reject "unspecified v6 discovery is rejected" \
-> +	"must be unicast" \
-> +	mode gateway local "$V6_LOCAL" discovery ::
-
-[Severity: Medium]
-
-Do these four cases only work if iproute2 passes :: or a multicast
-address to the kernel unchanged?
-
-expect_reject() passes only if ADD_ERR contains the kernel's extack text.
-amt_newlink() is the only source of "Invalid Local IPv6 address" and
-"discovery must be unicast". It emits them only when IFLA_AMT_LOCAL_IP6
-or IFLA_AMT_DISCOVERY_IP6 actually reaches the kernel.
-
-The existing iproute2 amt parser follows the vxlan pattern and filters
-these addresses itself:
-
-  - It rejects multicast addresses through is_addrtype_inet_not_multi(),
-    with invarg("invalid local address") or
-    invarg("invalid discovery address").
-  - It adds the attribute only when is_addrtype_inet_not_unspec() holds,
-    so :: is quietly left out.
-
-Suppose the IPv6-capable iproute2 keeps that filtering. Then:
-
-  local ff02::1, discovery ff02::1
-    fail with iproute2's own message
-
-  local ::
-    the attribute is left out and amt_validate() reports:
-
-drivers/net/amt.c:amt_validate() {
-    ...
-	if (!data[IFLA_AMT_LOCAL_IP] && !data[IFLA_AMT_LOCAL_IP6]) {
-		NL_SET_ERR_MSG_MOD(extack, "Local attribute is required");
-    ...
-}
-
-  discovery ::
-    amt_validate() reports "Discovery attribute of the local family is
-    required"
-
-None of these messages match the grep in expect_reject(). Each case
-would report "rejected for the wrong reason" and fail on a correct
-kernel. The kernel's unspecified and multicast checks would never run.
-
-The IPv6 iproute2 changes are not in this tree, so I could not confirm
-whether they keep the filtering.
-
-The commit message says the test checks:
-
-  "an unspecified, loopback, multicast or IPv4-mapped IPv6 local or
-  discovery address."
-
-It names only three cases that iproute2 "cannot express". Could the
-commit message or the script say which iproute2 behaviour these cases
-need? Another option is to skip them when the error comes from iproute2
-or from the missing-attribute path.
+ block/bdev.c         |  43 ++------------
+ fs/drop_caches.c     |  31 +++--------
+ fs/gfs2/ops_fstype.c |  26 ++-------
+ fs/jffs2/build.c     |  12 ++--
+ fs/quota/dquot.c     |  42 ++------------
+ fs/super.c           |   4 +-
+ include/linux/fs.h   | 130 +++++++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 162 insertions(+), 126 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130064249.1874523-1-omar%40blockcast.net
+2.34.1
+
