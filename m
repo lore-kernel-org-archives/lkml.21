@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130223;
-	b=Rtg0jbUpnU22rHZxSUXqwxljhNx3AsC51R2ea7StKiX+BUIAXlSxFyi/cYNien/c4O6P
-	 u+uSI4pTjIO5xGlE3FajRojSLLpaHNbHZKfvs+C+Po0q5+0W3yuEQaUxc1f9TEgfgfWL+
-	 6AEk1U+CRy11BRxMyCBLOaZJxY8b59kmZfhxD0ybaMUzBtH+74tv5moN7bJccGOzH//O9
-	 SM5wDmuSNGh7Boqm78psr2aJPygNf73j1V3mgeES6yMHyc4yXFORRgKOPIA+50x00PIpU
-	 COslGZyJaepvGLYzZ/V5p1xAeMaTA8PzrEclvgjU3lQ7atwpv9pQI3oXmNTApnetNEA==
+	t=1796130233;
+	b=C1EimzP/hTC5fhvQ52EMSR1IxQ2gTn8yIPF8cis+xE9sGpoXDBeU2PG8AKfOrgapKYOa
+	 khuo6OPQDG7ZtBzf0WqOZIAJCZSdXhVzll2j+QnTOxBSK/SnP1nW8A9xH7e+6zedqEnFW
+	 dATkGrrbko1RjM+0Ic+HrUtu6DAHhrATAPcF4puRchebilIgR6hbf/wzO97Vcyhby1RFh
+	 /2IeSDuHmPkxxlJZYmhc7446oWxumyEwdJDDPSQjmHdMM73nnOI4634ChC21tbkz1jfr+
+	 XcBruw6dNygVuMRVMu6dtLhLYX/9sowavOZhlsXIOUi0pAm1KbEcQCsyPR3/e5aSieg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130223;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cfNnLlo805At/BPzhbSKGZRNBQwo2rglZlbzhNEJ1QQ=;
-	b=nIZID+J/+Y3HToy1kziV0faJeW3PfwpvEg1Zjp/41O1CfabWxZ0nvxtHZ3pbU02JVa9g
-	 Ctw6RH6MoVVE+CTsjR27m5rSm9qLH5nDC0aSs7a95QB97N+1a+SiqDcnSpoF1TuOt9/K1
-	 ncv7Afde+g9KaPLVH1QF9E/2uY71zNsvxp1/uPYXf5lz5G2SCNS9PFlSom+X6ak7e0tIx
-	 t/ripr1zdkStyrTOAYfh4pE4x41TRxgeE+7Q8Iog3D4AmFR+RTc7Vp8mQj08OztoQu3h+
-	 ZRrZl6AL6yrp/oKaux5VSeuOBTnp2nZJ/TWchcTJ+/A9PkrdQsI3vrBIwWemyVN8vhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130233;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=fT5AOmGaIj0A55xt5JaXyFoX6aqAINtrFMEh4rqXiEA=;
+	b=sIUTT1AdphVLjBRDcTzeIlM4yNBoczbdFLYtDtUpVKEVHouzetTwAP4S73fQzACMp91a
+	 uvK4olddz/f7MVLJk5nGRbb9je8TEehuOJ/O42V7+OtGPxMeLK1O/wk6QvvSsNU3HknEJ
+	 Zgdxl+ad0WgDOB62LZtz3pCYlAMFzxCcZiDPStiEfidubPXB1xltue8wc+UwrgFFHReD6
+	 D8E3k1XVDi+WV6xMG4fJxcc30uEujnEp37lx5Dn+qBj00MvuJNVnhYjxTLxBiHKemne9a
+	 Tt/sMI8tiZPkQFAL6l3zlRRdlJct9SamAPVT+PBWJiQH2Orl7uNcpw+5KLj27Chb5PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdOUrGmY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Wx6uQ/H/";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 532B2606A329;
-	Tue,  1 Dec 2026 13:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EA5606A325;
+	Tue,  1 Dec 2026 13:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EA5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdOUrGmY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37C151F0089A;
-	Tue,  1 Dec 2026 13:03:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130222;
-	bh=cfNnLlo805At/BPzhbSKGZRNBQwo2rglZlbzhNEJ1QQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bdOUrGmYknjn5KIICt2Gn2XwqdL+SSjG/X5JLSpW4vRt0xVbj3Z8vxabkvP+Lvu05
-	 TbjdfqF0X/D7slSm8eDNLNjNyiYtclTw9EC03EIdhrwrewdx83lOezt895ZtubXbnG
-	 aGYY/NlTwpzpJdKIYf3ZFMMZ4XFRtywgvR2vNVTLbhDbu6EMbCBCNHK8MtSdYZFnBW
-	 RE3o4UYZeR6Elc7StMtltXnRuBFRjkcPxkX77AMTY0qCjjRH5768EEay1KCr8XmYa3
-	 u5Bs21+86L9RVaZHUfSh57NBTtGt7rnn4flu4n4FGm2Q40vu5b8OV5uJsTsYo222J0
-	 2lD7e+nCMP1xw==
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	tzungbi@kernel.org
-Subject: [PATCH v16 4/4] reset: Leverage revocable for accessing struct reset_controller_dev
-Date: Tue,  1 Dec 2026 21:03:03 +0800
-Message-ID: <20261201130303.14530-5-tzungbi@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201130303.14530-1-tzungbi@kernel.org>
-References: <20261201130303.14530-1-tzungbi@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wx6uQ/H/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796130232; x=1827666232;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=fT5AOmGaIj0A55xt5JaXyFoX6aqAINtrFMEh4rqXiEA=;
+  b=Wx6uQ/H/8RqxBYNAbh40Nde1+Zolx+TmgcnYStJfhBk4CS+DyIif47t/
+   ZHmxFEuVeVJ29BhoEHZwmtdkHmPuAMFRPSplPEsLFOO68pmHwGnUX+f7x
+   3poynKy23fpW5MfE0mqtUCGQZvvKp1rClRrSSJFyW5wwA+lOmOFUSb1t7
+   FwL3Fx2IdfYYPk80Syrs9epmHuyEQUCp427Mbnbn3xtqL4/+EAo8ZGiUf
+   T2wJPNwYH6qYIynugHX9p11dgl/5VtD9EnGr8eYxzcOmFDGksqTHcnYUI
+   rMFzZ3c1dN6GpP+eqq5+gC5gGZWfWvEHPop62B2hNx+nrBYSvEybaJ5Zz
+   g==;
+X-CSE-ConnectionGUID: a6sejrY9TUeVijIPip6Ycw==
+X-CSE-MsgGUID: wx3KFe3yRIqT+455yvwixQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4857748"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4857748"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:03:52 -0800
+X-CSE-ConnectionGUID: D7fuseHFQPGJexvZNyjd8A==
+X-CSE-MsgGUID: eZWFqrE6SCGTI3dhCDwRmA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13466173"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:03:48 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 15:03:44 +0200 (EET)
+To: Punnay Sharma <punnaysharma805@gmail.com>, 
+    Arnav Kapoor <kapoorarnav43@gmail.com>, Rong Zhang <i@rong.moe>, 
+    Mark Pearson <mpearson-lenovo@squebb.ca>
+cc: Hans de Goede <hansg@kernel.org>, Ike Panhc <ikepanhc@gmail.com>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+    Stuart Hayhurst <stuart.a.hayhurst@gmail.com>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: Do not warn if KBLC reports
+ no backlight
+In-Reply-To: <20261107140700.16036-1-punnaysharma805@gmail.com>
+Message-ID: <43b41d16-499f-b3bb-82f3-ea82f7ea99db@linux.intel.com>
+References: <20261107140700.16036-1-punnaysharma805@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,351 +83,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Commit 78ebbff6d1a0 ("reset: handle removing supplier before consumers")
-protected the `rcdev` pointer in `struct reset_control` with SRCU so
-that the reset core can handle suppliers unbinding while consumers still
-hold reset control handles.
+On Sat, 7 Nov 2026, Punnay Sharma wrote:
 
-Because `struct reset_control` handles can outlive `rcdev`, each of the
-N handles had to embed its own `srcu_struct` and call synchronize_srcu()
-on release, and reset_controller_unregister() had to call
-synchronize_srcu() N times in a loop.
+> On probe, the driver asks KBLC for the keyboard backlight type and
+> warns about any result other than 0x5 or 0x7.
+> 
+> The LOQ 15IRX10 with an RGB keyboard returns 0x1. Its KBLC sets bit 0
+> in every result, and sets bit 2 for the type query only if the EC field
+> GZ35 is 0. On this model GZ35 is not 0, and a separate USB controller
+> (048d:c693) drives the keyboard lights. So 0x1 means that KBLC controls
+> no keyboard backlight, but the driver logs on every boot:
+> 
+>   ideapad_acpi VPC2004:00: Unknown keyboard type: 1
+> 
+> Add KBD_BL_NONE_TYPE for 0x1 and do not warn about it.
 
-Leverage dynamic revocable to allocate a single reference-counted
-`struct revocable` for `rcdev` shared across all N `struct reset_control`
-handles (1-to-N).  This reduces N `srcu_struct` instances per controller
-to 1, drops synchronize_srcu() from reset_control_put_internal(), and
-replaces the N synchronize_srcu() calls on unregistration with a single
-revocable_revoke().
+Hi all,
 
-Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
----
-Test:
-$ ./tools/testing/kunit/kunit.py run \
-        --kconfig_add CONFIG_RESET_CONTROLLER=y \
-        --kconfig_add CONFIG_RESET_KUNIT_TEST=y \
-        reset_test
+Given what Punnay says above about BIT(0) and what Arnav's device reports 
+[1], does the BIT(0) have anything to do with the backlight type? If not, 
+why are we using that bit while reporting an error about unknown backlight 
+type?
 
-$ ./tools/testing/kunit/kunit.py run \
-        --kconfig_add CONFIG_RESET_CONTROLLER=y \
-        --kconfig_add CONFIG_RESET_KUNIT_TEST=y \
-        --kconfig_add CONFIG_PROVE_LOCKING=y \
-        --kconfig_add CONFIG_DEBUG_KERNEL=y \
-        --kconfig_add CONFIG_KASAN=y \
-        --arch=x86_64 \
-        --raw_output=all \
-        reset_test
----
-v16:
-- Rebase onto next-20261130.
-  - Fix conflicts mainly with bd357ffa1145 ("reset: core: Serialize concurrent
-    deassert/reset of shared resets").
-- Drop __reset_control_free() as it was a 1-line function.
-- Reorder in reset_controller_unregister().
-  - Move rstc to the local list (with kref_get()) before revocable_revoke().
-  - reset_controller_remove() can only be called once (either in
-    reset_controller_unregister() or reset_control_put_internal()).
-  - Drop the list_empty() guard in reset_controller_remove().
+[1] https://lore.kernel.org/all/20261126073107.765676-1-kapoorarnav43@gmail.com/
 
-v15: https://lore.kernel.org/all/20261102161710.24076-5-tzungbi@kernel.org
-- Rename:
-  - "rev" -> "revocable" in struct reset_controller_dev.
-  - "rev" -> "rcdev_revocable" in struct reset_control.
+--
+ i.
 
-v14: https://lore.kernel.org/all/20261011121246.162759-6-tzungbi@kernel.org
-- New to the series.
----
- drivers/reset/core.c             | 119 ++++++++++---------------------
- include/linux/reset-controller.h |   3 +
- 2 files changed, 39 insertions(+), 83 deletions(-)
+> Tested on a Lenovo LOQ 15IRX10 (BIOS R3CN44WW).
+> 
+> Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
+> ---
+> KBD_BL_NONE_TYPE is placed last to avoid a conflict with Rong Zhang's
+> pending keyboard backlight series.
+> 
+> The same warning appears on other models, e.g. LOQ 15AHP10 [1] and
+> Legion 5 Pro 16ACH6H [2].
+> 
+> [1] https://lore.kernel.org/all/3f03931e7eafcb1781ca3cf922e588ab57caadcf@lavx.hu/
+> [2] https://github.com/johnfanv2/LenovoLegionLinux/issues/336
+> 
+>  drivers/platform/x86/lenovo/ideapad-laptop.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+> index fcb5ed7035f5..eb4158bed264 100644
+> --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
+> +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+> @@ -148,6 +148,7 @@ enum {
+>  #define KBD_BL_QUERY_TYPE		0x1
+>  #define KBD_BL_TRISTATE_TYPE		0x5
+>  #define KBD_BL_TRISTATE_AUTO_TYPE	0x7
+> +#define KBD_BL_NONE_TYPE		0x1	/* No backlight through KBLC */
+>  
+>  #define KBD_BL_COMMAND_GET		0x2
+>  #define KBD_BL_COMMAND_SET		0x3
+> @@ -2246,7 +2247,7 @@ static int ideapad_check_features(struct ideapad_private *priv)
+>  			} else if (val == KBD_BL_TRISTATE_AUTO_TYPE) {
+>  				priv->features.kbd_bl = true;
+>  				priv->kbd_bl.type = KBD_BL_TRISTATE_AUTO;
+> -			} else {
+> +			} else if (val != KBD_BL_NONE_TYPE) {
+>  				dev_warn(&priv->platform_device->dev,
+>  					 "Unknown keyboard type: %lu",
+>  					 val);
+> 
+> base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
+> 
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 0bff49d9b558..afc17a3c698a 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -24,8 +24,8 @@
- #include <linux/property.h>
- #include <linux/reset.h>
- #include <linux/reset-controller.h>
-+#include <linux/revocable.h>
- #include <linux/slab.h>
--#include <linux/srcu.h>
- 
- static DEFINE_MUTEX(reset_list_mutex);
- static LIST_HEAD(reset_controller_list);
-@@ -37,9 +37,7 @@ static DEFINE_IDA(reset_gpio_ida);
- 
- /**
-  * struct reset_control - a reset control
-- * @rcdev: a pointer to the reset controller device
-- *         this reset control belongs to
-- * @srcu: protects the rcdev pointer from removal during consumer access
-+ * @rcdev_revocable: revocable handle for accessing the reset controller device
-  * @list: list entry for the rcdev's reset controller list
-  * @id: ID of the reset controller in the reset
-  *      controller device
-@@ -53,11 +51,10 @@ static DEFINE_IDA(reset_gpio_ida);
-  *                   will be either 0 or 1.
-  * @shared_lock: serializes the shared refcount update and the hardware op for
-  *               controllers whose ops may sleep (rcdev->can_sleep); taken only
-- *               inside the SRCU read-side critical section
-+ *               with revocable access
-  */
- struct reset_control {
--	struct reset_controller_dev __rcu *rcdev;
--	struct srcu_struct srcu;
-+	struct revocable *rcdev_revocable;
- 	struct list_head list;
- 	unsigned int id;
- 	struct kref refcnt;
-@@ -144,6 +141,10 @@ int reset_controller_register(struct reset_controller_dev *rcdev)
- 			return -EINVAL;
- 	}
- 
-+	rcdev->revocable = revocable_alloc(rcdev);
-+	if (!rcdev->revocable)
-+		return -ENOMEM;
-+
- 	if (rcdev->of_xlate)
- 		rcdev->fwnode_reset_n_cells = rcdev->of_reset_n_cells;
- 
-@@ -164,7 +165,6 @@ int reset_controller_register(struct reset_controller_dev *rcdev)
- EXPORT_SYMBOL_GPL(reset_controller_register);
- 
- static void __reset_control_release(struct kref *kref);
--static void __reset_control_free(struct reset_control *rstc);
- 
- /*
-  * Removes rstc from its list and drops the references on rcdev's owner module
-@@ -197,27 +197,29 @@ void reset_controller_unregister(struct reset_controller_dev *rcdev)
- 		 * Numb but don't free the remaining reset control handles that are
- 		 * still held by consumers.
- 		 *
--		 * Hold a temporary reference on rstc before clearing rstc->rcdev:
--		 * once rstc->rcdev is NULL, a concurrent reset_control_put_internal()
--		 * will not acquire rcdev->lock and could otherwise free rstc.
-+		 * Hold a temporary reference on rstc before revocable_revoke():
-+		 * once revocable_revoke() clears the resource pointer, a concurrent
-+		 * reset_control_put_internal() will not acquire rcdev->lock and
-+		 * could otherwise free rstc.
- 		 */
- 		list_for_each_entry_safe(rstc, pos, &rcdev->reset_control_head, list) {
- 			kref_get(&rstc->refcnt);
--			rcu_assign_pointer(rstc->rcdev, NULL);
- 			list_move(&rstc->list, &reset_control_head);
- 		}
- 	}
- 
- 	/*
--	 * Run synchronize_srcu() outside rcdev->lock to avoid a circular
-+	 * Run revocable_revoke() outside rcdev->lock to avoid a circular
- 	 * locking dependency with paths that acquire rcdev->lock inside
--	 * the rstc->srcu read-side critical section.
-+	 * the revocable access critical section.
- 	 */
-+	revocable_revoke(rcdev->revocable);
-+	revocable_put(rcdev->revocable);
-+
- 	list_for_each_entry_safe(rstc, pos, &reset_control_head, list) {
--		synchronize_srcu(&rstc->srcu);
- 		reset_controller_remove(rcdev, rstc);
- 		if (kref_put(&rstc->refcnt, __reset_control_release))
--			__reset_control_free(rstc);
-+			kfree(rstc);
- 	}
- 
- 	mutex_destroy(&rcdev->lock);
-@@ -438,11 +440,7 @@ int reset_control_reset(struct reset_control *rstc)
- 	if (reset_control_is_array(rstc))
- 		return reset_control_array_reset(rstc_to_array(rstc));
- 
--	guard(srcu)(&rstc->srcu);
--
--	rcdev = srcu_dereference(rstc->rcdev, &rstc->srcu);
--	if (!rcdev)
--		return -ENODEV;
-+	revocable_try_access_or_return(rstc->rcdev_revocable, rcdev);
- 
- 	/*
- 	 * For a shared reset only the first caller runs the hardware op while
-@@ -590,11 +588,7 @@ int reset_control_assert(struct reset_control *rstc)
- 	if (reset_control_is_array(rstc))
- 		return reset_control_array_assert(rstc_to_array(rstc));
- 
--	guard(srcu)(&rstc->srcu);
--
--	rcdev = srcu_dereference(rstc->rcdev, &rstc->srcu);
--	if (!rcdev)
--		return -ENODEV;
-+	revocable_try_access_or_return(rstc->rcdev_revocable, rcdev);
- 
- 	/*
- 	 * For a shared reset the last caller runs the hardware op while the
-@@ -695,11 +689,7 @@ int reset_control_deassert(struct reset_control *rstc)
- 	if (reset_control_is_array(rstc))
- 		return reset_control_array_deassert(rstc_to_array(rstc));
- 
--	guard(srcu)(&rstc->srcu);
--
--	rcdev = srcu_dereference(rstc->rcdev, &rstc->srcu);
--	if (!rcdev)
--		return -ENODEV;
-+	revocable_try_access_or_return(rstc->rcdev_revocable, rcdev);
- 
- 	/*
- 	 * For a shared reset only the first caller runs the hardware op while
-@@ -762,11 +752,7 @@ int reset_control_status(struct reset_control *rstc)
- 	if (WARN_ON(IS_ERR(rstc)) || reset_control_is_array(rstc))
- 		return -EINVAL;
- 
--	guard(srcu)(&rstc->srcu);
--
--	rcdev = srcu_dereference(rstc->rcdev, &rstc->srcu);
--	if (!rcdev)
--		return -ENODEV;
-+	revocable_try_access_or_return(rstc->rcdev_revocable, rcdev);
- 
- 	if (rcdev->ops->status)
- 		return rcdev->ops->status(rcdev, rstc->id);
-@@ -812,11 +798,7 @@ int reset_control_acquire(struct reset_control *rstc)
- 	if (rstc->acquired)
- 		return 0;
- 
--	guard(srcu)(&rstc->srcu);
--
--	rcdev = srcu_dereference(rstc->rcdev, &rstc->srcu);
--	if (!rcdev)
--		return -ENODEV;
-+	revocable_try_access_or_return(rstc->rcdev_revocable, rcdev);
- 
- 	scoped_guard(mutex, &rcdev->lock) {
- 		list_for_each_entry(rc, &rcdev->reset_control_head, list) {
-@@ -912,7 +894,6 @@ __reset_control_get_internal(struct reset_controller_dev *rcdev,
- 	bool shared = flags & RESET_CONTROL_FLAGS_BIT_SHARED;
- 	bool acquired = flags & RESET_CONTROL_FLAGS_BIT_ACQUIRED;
- 	struct reset_control *rstc;
--	int ret;
- 
- 	lockdep_assert_held(&rcdev->lock);
- 
-@@ -943,19 +924,13 @@ __reset_control_get_internal(struct reset_controller_dev *rcdev,
- 	if (!rstc)
- 		return ERR_PTR(-ENOMEM);
- 
--	ret = init_srcu_struct(&rstc->srcu);
--	if (ret) {
--		kfree(rstc);
--		return ERR_PTR(ret);
--	}
--
- 	if (!try_module_get(rcdev->owner)) {
--		cleanup_srcu_struct(&rstc->srcu);
- 		kfree(rstc);
- 		return ERR_PTR(-ENODEV);
- 	}
- 
--	rcu_assign_pointer(rstc->rcdev, rcdev);
-+	revocable_get(rcdev->revocable);
-+	rstc->rcdev_revocable = rcdev->revocable;
- 	list_add(&rstc->list, &rcdev->reset_control_head);
- 	rstc->id = index;
- 	kref_init(&rstc->refcnt);
-@@ -967,34 +942,12 @@ __reset_control_get_internal(struct reset_controller_dev *rcdev,
- 	return rstc;
- }
- 
--/*
-- * Detaches rstc from rcdev (if still attached) when refcnt reaches 0.
-- * If rstc is still attached, the caller must hold rcdev->lock.
-- */
- static void __reset_control_release(struct kref *kref)
- {
- 	struct reset_control *rstc = container_of(kref, struct reset_control,
- 						  refcnt);
--	struct reset_controller_dev *rcdev;
--
--	rcdev = rcu_replace_pointer(rstc->rcdev, NULL, true);
--	if (rcdev) {
--		lockdep_assert_held(&rcdev->lock);
--		reset_controller_remove(rcdev, rstc);
--	}
--
- 	mutex_destroy(&rstc->shared_lock);
--}
--
--/*
-- * Must be called outside the rstc->srcu read-side critical section after
-- * kref_put(..., __reset_control_release) returns true.
-- */
--static void __reset_control_free(struct reset_control *rstc)
--{
--	synchronize_srcu(&rstc->srcu);
--	cleanup_srcu_struct(&rstc->srcu);
--	kfree(rstc);
-+	revocable_put(rstc->rcdev_revocable);
- }
- 
- static void reset_control_put_internal(struct reset_control *rstc)
-@@ -1005,19 +958,19 @@ static void reset_control_put_internal(struct reset_control *rstc)
- 	if (IS_ERR_OR_NULL(rstc))
- 		return;
- 
--	scoped_guard(srcu, &rstc->srcu) {
--		rcdev = srcu_dereference(rstc->rcdev, &rstc->srcu);
--		if (rcdev) {
--			guard(mutex)(&rcdev->lock);
--			ret = kref_put(&rstc->refcnt, __reset_control_release);
--		} else {
--			/* Already detached from rcdev. */
--			ret = kref_put(&rstc->refcnt, __reset_control_release);
--		}
-+	revocable_try_access_with(rstc->rcdev_revocable, rcdev);
-+	if (rcdev) {
-+		guard(mutex)(&rcdev->lock);
-+		ret = kref_put(&rstc->refcnt, __reset_control_release);
-+		if (ret)
-+			reset_controller_remove(rcdev, rstc);
-+	} else {
-+		/* Already detached from rcdev. */
-+		ret = kref_put(&rstc->refcnt, __reset_control_release);
- 	}
- 
- 	if (ret)
--		__reset_control_free(rstc);
-+		kfree(rstc);
- }
- 
- static void reset_gpio_aux_device_release(struct device *dev)
-diff --git a/include/linux/reset-controller.h b/include/linux/reset-controller.h
-index 587fb57c2c52..4fe6c8a49e05 100644
---- a/include/linux/reset-controller.h
-+++ b/include/linux/reset-controller.h
-@@ -28,6 +28,7 @@ struct reset_control_ops {
- struct module;
- struct device_node;
- struct of_phandle_args;
-+struct revocable;
- 
- /**
-  * struct reset_controller_dev - reset controller entity that might
-@@ -51,6 +52,7 @@ struct of_phandle_args;
-  *             serialize the shared reset, assert and deassert paths under a
-  *             mutex
-  * @lock: protects the reset control list from concurrent access
-+ * @revocable: revocable provider handle for itself
-  */
- struct reset_controller_dev {
- 	const struct reset_control_ops *ops;
-@@ -69,6 +71,7 @@ struct reset_controller_dev {
- 	unsigned int nr_resets;
- 	bool can_sleep;
- 	struct mutex lock;
-+	struct revocable *revocable;
- };
- 
- #if IS_ENABLED(CONFIG_RESET_CONTROLLER)
 -- 
-2.53.0
+ i.
 
