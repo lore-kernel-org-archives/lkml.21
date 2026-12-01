@@ -1,113 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090004;
-	b=yWUjihycdp8t6VJOs021eC04pAwwep/vH0NUpRJjhg5hE2XkaCGaDkTAzSSyfRWjcljU
-	 GtVsyG1/BfjwjRtNPQw016qMslVNCOOpRfitqIyRbQrWA8dzYtFe7rCdFgDayn0MvuKVB
-	 EE0KJGFmmAksZfUmdtZr5lDt21paHWCDzji04p+DgQMTa7FdV/cMWkFwrQ0zu2/1WNLYc
-	 9JED91pPHPDBlQGrXJ9uY1c19lpGfIE3++4q7VoaY0B0ImTPxZsWdAai+9qYvR/ODfGfR
-	 E+QRdZ2VJUVjJ3yTvREc1znCH4we0YMLlC7SFhnbW1Ua81WfNhWyyHkt7JYfG0Mj3Eg==
+	t=1796090029;
+	b=EbioFLVqsnECCP0z5gzhI1FXQw9t+rMwca3hFVqRfH5ZoaxS4JsYAsNNR5CZxplXAHMI
+	 A1fN75GtTEDsONrjaWEtNuNp+88ghxoV38gs9VP/9n2Pd3KOnGz6yq6K6gU5VkqWdIhUp
+	 wvEfiJj/LEA6kRzbW0aZZhcah3vJhbTWh4iWtvQd/6M38tnjh3KBhc/Pmueb6RnfqTj4C
+	 qUcf62iylhyercQwA6dsHqsdMTPuywWQO279erf7HF2KMtCUMp75o0y0k6OYeMsII8I2A
+	 +I2MsnEpkjEyO4PHl3s7zdL4b33KiX1jphw4YfWXQJK7AaQ7WY7PyrxyuktIFLLr5Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L7KFkI/Cym/BdU3EimDd8+lK3ylydlMF7qRM1ibLOy8=;
-	b=GMCSaLHllVO315/VqYMALwdEZaAG+r6w2SecCq19Xsb3EA7J1s/wcS333bZM5Ua7nZ27
-	 D7bfWyEbpkYvEgki00lR/c+lYOIbq7WG2n7Xzpc3tPSa1cXkWaEjpRkdJalQEb6+nOeb7
-	 2j4ikFAftBov5U0chPB9Cstoc71DdZkS3Aizix1kCOVLZN2Qkn1T+HmqraIHfNQB9lP3E
-	 1Z1bP8jNiR1ofR1NAzpBi8Zdthk7tUNT3ehJMa6f7obifD5e8cwWOG42AZ2yQvpbQSogL
-	 51xiWEpexjfgXfQLct5O9PhLGGeuns9k6e5Bgl1g8JHWiyWSX6i1QbvurM4obsyb0qA==
+	bh=4vWf09/4CL7GBplk3tVX2ZZ56BDOnx7T79MLnGfJ/jk=;
+	b=PyaiBAxxxXrylnyIt6/sM3XjDz7Te9m+qi7O9JmsaM2K1i6eLfZ/iMwnDRJoDlxQeILt
+	 5VnprYQBwJcgaitOmhv8oSZZ2IcbwXoBS3b8Ph+x2ayrq9CxPsMAeFO0Tgqi1gPPyFkg7
+	 xksH3/t1bFhDPnpH3vhySilDVfs8zCwMLyoNyVn9LsaXfPiWT7O0A1Co7P0oXll7+ciUU
+	 uZ8i3Mem9dnaA8s8fPdOP65g362HNTII45FwxDlysSWH4hXJwteeqBbCRDPdZUlHJrH6p
+	 UxmRpA0fdpfjDaCodlbRO+0WRpIkVBUM2TKt7FV0GX6gGZaGbCXyBvbcfzAKs1bbchg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hBNU8fkE;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XzwJ07hP;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED006606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:53:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED006606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07F7606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:53:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07F7606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hBNU8fkE
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso80085425e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:53:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XzwJ07hP
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so95086425e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:53:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090002; x=1796694802; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796090027; x=1796694827; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L7KFkI/Cym/BdU3EimDd8+lK3ylydlMF7qRM1ibLOy8=;
-        b=hBNU8fkECtFT98fM29HRLlEzMbOwhpUVNi2Zip2ale+u5w9EXtgM0yE4KZzgeq4AO6
-         9R4x0133yWUIy4HamwuXhylp/Pp3KMUC0MinNGyNU2T/JqqodGooIgW6xWk70wX8qjOm
-         0xoqVB3BHpBhJpZ7uTQX9572ZoeAYlRgK+D/j3K1HIpVX8TosTITbe0r4TUzMssAc7+d
-         XKZL6Z1UYEKannAb6nOV6xrJFamoN4dOXEcU0vjAWqcb9qG4sjTmGpLj64AeTansb9m6
-         6mK7R8TXqfsCcw92UP3u21tmUpbkQ9zh9tJWRzC//icjA4qaAyKHh4TbemWaDkooZjgH
-         5VrA==
+        bh=4vWf09/4CL7GBplk3tVX2ZZ56BDOnx7T79MLnGfJ/jk=;
+        b=XzwJ07hPH7k1Rha0cdqoetvamsZl9GAfPMB/Kw3ixZAdBHWpcDJKVH24YYSjN+YeQK
+         0WYek11zk5mewy366EDl23wU6kBkFu8XROi5Ovl8xXqQdyBmj0P/Oz+EYpauCiRJHuII
+         uAs3h7xy1R+hoSUto1tfwxQkr68lIs/+wSG/NdJnogdLKICOPHudLQ8kf7wNdxxYqZTb
+         Zg8804x9OerCIMwFDFNzmPl8jggDEPQj376In0hNXmPD450zjeZkoIJMWhyIxGQbD8Tc
+         gaQRvsrMHIc5QSqH2VP/AD1PUtFg0vFnvKsyULa6ZnlBpkMugf4+VC849seDJvCzzXo9
+         xQmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090002; x=1796694802;
+        d=1e100.net; s=20260707; t=1796090027; x=1796694827;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L7KFkI/Cym/BdU3EimDd8+lK3ylydlMF7qRM1ibLOy8=;
-        b=b5OMB6Rj4YTaJa+HscFRbmli9bku6lVAhG8V5fLUB8gqX2bErk/MslAvS0ba94bVug
-         bAV6Z9qZQHWDQ3K8oYUQ4ZhvAD3/0vmP5R99SmI1rjQw33l9qvOO8P0LrR5cJHssO8ZA
-         eGInvO7tCdMgUacq9glHO6Hu1rgPUgBOAw5LbGlGSRQrzkrwys1xpoVJ47qmm22ieyRh
-         StdU5y2TXzDVRKs3aXPHk8PTLwNP1wp+IP+SXj1pw8gwoaMemn82EZTp0G8l8Ngz4Cix
-         9MkIwNyrdu7qn1BuSrK0lkE6DSREJ0CVGVnwzdqXb3pv4W+hqMLcg5Ta+ZI2gX0hTJ2K
-         h3vQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3zKbAa2iFCWrwo9wiPz40aM8ybyE0JjsXYaCx/EBMTORYk8btu6Eb1qYp4Cyy0vZTI7irWGfyqTdhXGw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8eEi9NwYA9An1iPnQwuaNrrbMsyf5QQeRUDEXqaX0H3i0y0oIa
-	vuUDRpmZVQqdaORXD9XeRImQtYB7gaTVr+gXBetQ4U1L6uMPDjV7UmJN
-X-Gm-Gg: AZFdTZfrl1K8wrtyJiTe+P4J13/9/6tjYmdBkM2XpybDU1+8EmOJ1lb/ysB86Q+Y9Qe
-	Rde8dM9CbiOgj9HX8gzw9Z/eBzeiCwjxtetNnNv2IGZSEtm7CFNypEcxB6iGyC3WE198BdkH39b
-	x2mnBkNxGPI+iEm3V3l7GX+KZmXPrNHazqjG3lEMbKIsUHS8UxI7uyQM32D2NOSQtn2QCXumck4
-	OLq0GVvPIFCbkTSCEZpT16hBlR60sQwmD1k1mcTtycYfJ7QSz4SxPZ+vpp+DIrPeAj5vazP6l1w
-	ies0sUrxy2WMrFtmMjOhR/t2VVEvUOoBBncn1i91JnVak3ZC1qPF0fWKh19qXx6GXyrVmewiGr8
-	u4uXFPjpBZ2SVbGPeIXKs9qz0EeaKMqaWYmfm6+LmCDw6aU8W1C+V/P9Zq1ve5AN0WC0otKT0xs
-	7kXpZpl0q5vewQ2aiger7lARAjzNjp4Zz4tKF3qFhLHMfbKzJUOrJrQjER3JW0xMAXDHDBw7tnb
-	jKQSVX1wWh8e7YqBR+3a9CfBuUri7a6+ak1yCFmEfzdPJcrFG+o+HkUiVlZ8GrXk9xozt55BghB
-	dY1Nfus/Kmpoe8ipxb7vupPBFWmJYOdPmyTgL3s=
-X-Received: by 2002:a05:600c:6748:b0:4bb:6a2d:b42d with SMTP id 5b1f17b1804b1-4bb88824e64mr687641845e9.31.1796090002229;
-        Mon, 30 Nov 2026 17:53:22 -0800 (PST)
+        bh=4vWf09/4CL7GBplk3tVX2ZZ56BDOnx7T79MLnGfJ/jk=;
+        b=eoOVHm9TFNDqNSXnsuktQLDPwOaY6WiRcPcWW15TDTfRFVha2ybymN6TQKypmbE6QZ
+         FmAQPEai1uEbFTzc7Iow1kC5Vc0t+UwjZeukriIzn4p1sFfbLYnlY9R4jX5LwWu4Bgm1
+         KNanfMTRz04FvIUp2xR5WQXyD5UeQF8DfBtJnfJrqAt+6hj6q/lJZHS0jdAvYjJWAO8Q
+         banFdbfNgaEkKYotS7C5iEzR1+QfMHd8Kmhz4RSl43u4/g5ulxbGZeCZxYYIvrqB4jGT
+         TTYxjnU/MUKBEOpKzPsu7iwioTuSvCfjHU4L7nnzDL93v4Ecan4wrzhGpHsy3Hvm+rl0
+         ah4g==
+X-Forwarded-Encrypted: i=1; AL+hErEebgbZx62NPLO/Iu1WaOGHyXuzeR4WdGHj2hVW2hcKOkyr/F5Wqox6v+ls4osNKrsrukC893Xm3ybSFe0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TX7fUWhhDf6T5y3hXgiinpfMMlffLtRMe61hlyvxIkz6vLJow
+	cxWr7F0AeraKIe8oJLiXgAbt7Mr6mW6MGF67Gs1/5p4mzKuzQ3hv3upq
+X-Gm-Gg: AZFdTZeVXoAgxiyDhUCviwwfnDQPfSwSkiy1SbrKyyfXeoDHbudRQ/+AomTtCi3dRTY
+	Fi0Tx8hH200lxBIXMyyhzT6JJjUMOkYQHbL3IRzxrEX546lXOpZ26wNk0pmgEdy7FsQMF9piHSV
+	wPyTuFZA0SIlLMn53Su7+vcnGfLFEh4z3xlX6Uz2XQ6Z/XLr/TWDRY3ehH+RQ84D6uVjFicY4VX
+	9bePr3/3TvEb5GrUO6kcsA76XyNtwMSk+hF3pHCBidTvAlHYLzawiu7S66pj4w4vzShnBwWOknU
+	sRiPdwhYWnpodF1u9yGGCq2+3WZcqgr5/W1UOwQXD7wsKSCQ1FpCT3Rk84gsAqqBNiG+XgkE89I
+	LBXOGkmOzvJ5XJFmBjqQBF9uakQaXJ5gpIIOgrbiCoGPJoeFq2OwJ+u3AkeDVTG7+D90CVj91ZJ
+	h8CKGLS/biiZ4iwsxxSyqm+2EhTOjCGoRrPhLDJTvzEty5tZB02xiscPcm5HY8BSeeJPS+hG1nw
+	B1yKy0tcBG4Lt/OtULrLpmsNreTPQDV+ag+kiGcmbPmtudJribHyYKtx9g6kuKRo17hKjSPewBP
+	ZDsXIJ0NSUqZmDDLfSxKkpChv7LpUt1OG1XxcQ==
+X-Received: by 2002:a05:600c:3e1a:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bb8881921cmr694373655e9.25.1796090027055;
+        Mon, 30 Nov 2026 17:53:47 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:21 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:46 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	Alexander Potapenko <glider@google.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Andy Lutomirski <luto@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	kvmarm@lists.linux.dev,
-	linux-mm@kvack.org,
-	kasan-dev@googlegroups.com,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 21/43] arm64: Test PAGE_SIZE instead of CONFIG_ARM64_*K_PAGES
-Date: Tue,  1 Dec 2026 01:51:53 +0000
-Message-ID: <20261201015240.1017259-22-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 37/43] vdso: Lay out the data pages in VDSO_PAGE_SIZE units
+Date: Tue,  1 Dec 2026 01:52:09 +0000
+Message-ID: <20261201015240.1017259-38-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -122,439 +102,210 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+From: Eric Curtin <eric.curtin@docker.com>
 
-With boot-time page size selection the page size is no longer known at
-compile time, so macros and code that are conditional on the
-CONFIG_ARM64_4K_PAGES, CONFIG_ARM64_16K_PAGES and CONFIG_ARM64_64K_PAGES
-options cannot keep making that decision in the preprocessor.
+The vDSO is built with CONFIG_PAGE_SHIFT, so the data page layout it
+uses can differ from the runtime PAGE_SIZE when the page size is chosen
+at boot. The kernel side must lay out and map the data pages exactly as
+the vDSO code expects.
 
-Convert the simple cases to compare PAGE_SIZE with SZ_4K/SZ_16K/SZ_64K,
-mostly with the ternary operator. This still folds to a compile-time
-constant when the page size is fixed at build time, but also works once
-PAGE_SIZE is a runtime value. The affected definitions are
-VTCR_EL2_TGRAN and VTCR_EL2_TGRAN_SL0_BASE, KVM_PGTABLE_MIN_BLOCK_LEVEL,
-IOREMAP_MAX_ORDER, TASK_SIZE_32, SECTION_SIZE_BITS, the
-ID_AA64MMFR0_EL1_TGRAN_* helpers, ARM64_MEMSTART_SHIFT,
-ARM64_MEMSTART_ALIGN and SHADOW_ALIGN. The remaining
-IS_ENABLED(CONFIG_ARM64_*K_PAGES) tests in fixmap.c, kasan_init.c,
-mmu.c and irq-gic-v3-its.c become PAGE_SIZE comparisons as well.
+Add VDSO_PAGE_SHIFT and VDSO_PAGE_SIZE, defined from CONFIG_PAGE_SHIFT,
+and use them for the vDSO data layout: the VDSO_ARCH_DATA_* sizes, the
+vdso_u_* symbol offsets, vdso_initdata, the vvar mapping length, and the
+timens page offsets in gettimeofday.c. Indexes of the vDSO data pages
+are converted to PAGE_SIZE page offsets with the new VDSO_PGOFF() macro
+when addressing vdso_data_pages, and vvar_fault() shifts the faulting
+page offset back to a vDSO data page index. The static assertions on
+the size of struct vdso_time_data and struct vdso_rng_data use
+PAGE_SIZE_MIN.
 
-The ARM64_HAS_VA52 capability now uses a new has_va52() match function
-which selects the ID register field to check (VARange for 64K, TGRAN16
-or TGRAN4 for LPA2) from PAGE_SIZE, so the unused cases are removed by
-the compiler for a compile-time page size. has_lpa2() is now always
-built and returns false for 64K pages. As a result the single
-"52-bit Virtual Addressing" description replaces the separate LVA and
-LPA2 descriptions.
+For a compile-time page size VDSO_PAGE_SIZE equals PAGE_SIZE and the
+layout does not change.
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit 1be465f97e3039e3ecd46594b3441b70b0ae9bfb)
+(cherry picked from commit a870d11aaf0fbcb9e4c7d19f8169832cc676b685)
 ---
- arch/arm64/include/asm/kvm_arm.h     | 23 ++++--------
- arch/arm64/include/asm/kvm_pgtable.h |  6 +---
- arch/arm64/include/asm/memory.h      |  7 ++--
- arch/arm64/include/asm/processor.h   | 10 +++---
- arch/arm64/include/asm/sparsemem.h   | 11 ++----
- arch/arm64/include/asm/sysreg.h      | 54 ++++++++++++++++++----------
- arch/arm64/kernel/cpufeature.c       | 43 +++++++++++++---------
- arch/arm64/mm/fixmap.c               |  2 +-
- arch/arm64/mm/init.c                 | 20 +++++------
- arch/arm64/mm/kasan_init.c           |  8 ++---
- arch/arm64/mm/mmu.c                  |  2 +-
- drivers/irqchip/irq-gic-v3-its.c     |  2 +-
- 12 files changed, 95 insertions(+), 93 deletions(-)
+ include/vdso/datapage.h | 10 +++++-----
+ include/vdso/page.h     |  4 ++++
+ lib/vdso/datastore.c    | 34 +++++++++++++++++++---------------
+ lib/vdso/gettimeofday.c |  4 ++--
+ 4 files changed, 30 insertions(+), 22 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
-index 3e1c9e31028e..497d7202f978 100644
---- a/arch/arm64/include/asm/kvm_arm.h
-+++ b/arch/arm64/include/asm/kvm_arm.h
-@@ -85,22 +85,13 @@
-  * Entry_Level = 4 - Number_of_levels.
-  *
-  */
--#ifdef CONFIG_ARM64_64K_PAGES
-+#define VTCR_EL2_TGRAN							\
-+	(PAGE_SIZE == SZ_64K ?						\
-+		VTCR_EL2_TG0_64K :					\
-+		(PAGE_SIZE == SZ_16K ? VTCR_EL2_TG0_16K : VTCR_EL2_TG0_4K))
+diff --git a/include/vdso/datapage.h b/include/vdso/datapage.h
+index 09897f76ae07..d999f10032b6 100644
+--- a/include/vdso/datapage.h
++++ b/include/vdso/datapage.h
+@@ -164,8 +164,8 @@ extern struct vdso_time_data *vdso_k_time_data;
+ extern struct vdso_rng_data *vdso_k_rng_data;
+ extern struct vdso_arch_data *vdso_k_arch_data;
  
--#define VTCR_EL2_TGRAN			64K
--#define VTCR_EL2_TGRAN_SL0_BASE		3UL
--
--#elif defined(CONFIG_ARM64_16K_PAGES)
--
--#define VTCR_EL2_TGRAN			16K
--#define VTCR_EL2_TGRAN_SL0_BASE		3UL
--
--#else	/* 4K */
--
--#define VTCR_EL2_TGRAN			4K
--#define VTCR_EL2_TGRAN_SL0_BASE		2UL
--
--#endif
-+#define VTCR_EL2_TGRAN_SL0_BASE						\
-+	(PAGE_SIZE == SZ_64K ? 3UL : (PAGE_SIZE == SZ_16K ? 3UL : 2UL))
+-#define VDSO_ARCH_DATA_SIZE ALIGN(sizeof(struct vdso_arch_data), PAGE_SIZE)
+-#define VDSO_ARCH_DATA_PAGES (VDSO_ARCH_DATA_SIZE >> PAGE_SHIFT)
++#define VDSO_ARCH_DATA_SIZE ALIGN(sizeof(struct vdso_arch_data), VDSO_PAGE_SIZE)
++#define VDSO_ARCH_DATA_PAGES (VDSO_ARCH_DATA_SIZE >> VDSO_PAGE_SHIFT)
  
- #define VTCR_EL2_LVLS_TO_SL0(levels)	\
- 	FIELD_PREP(VTCR_EL2_SL0, (VTCR_EL2_TGRAN_SL0_BASE - (4 - (levels))))
-@@ -112,7 +103,7 @@
- #define VTCR_EL2_FLAGS	(SYS_FIELD_PREP_ENUM(VTCR_EL2, SH0, INNER)	    | \
- 			 SYS_FIELD_PREP_ENUM(VTCR_EL2, ORGN0, WBWA)	    | \
- 			 SYS_FIELD_PREP_ENUM(VTCR_EL2, IRGN0, WBWA)	    | \
--			 SYS_FIELD_PREP_ENUM(VTCR_EL2, TG0, VTCR_EL2_TGRAN) | \
-+			 FIELD_PREP(VTCR_EL2_TG0_MASK, VTCR_EL2_TGRAN)	    | \
- 			 VTCR_EL2_RES1)
+ enum vdso_pages {
+ 	VDSO_TIME_PAGE_OFFSET,
+@@ -179,19 +179,19 @@ enum vdso_pages {
+ #else /* !__ASSEMBLER__ */
  
- #define VTCR_EL2_IPA(vtcr)		(64 - FIELD_GET(VTCR_EL2_T0SZ, (vtcr)))
-diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
-index 6d6ed8596847..24ff90459a8c 100644
---- a/arch/arm64/include/asm/kvm_pgtable.h
-+++ b/arch/arm64/include/asm/kvm_pgtable.h
-@@ -28,11 +28,7 @@ struct kvm_s2_mmu;
-  *  - 16K (level 2):	32MB
-  *  - 64K (level 2):	512MB
-  */
--#ifdef CONFIG_ARM64_4K_PAGES
--#define KVM_PGTABLE_MIN_BLOCK_LEVEL	1
--#else
--#define KVM_PGTABLE_MIN_BLOCK_LEVEL	2
--#endif
-+#define KVM_PGTABLE_MIN_BLOCK_LEVEL	(PAGE_SIZE == SZ_4K ? 1 : 2)
- 
- #define kvm_lpa2_is_enabled()		system_supports_lpa2()
- 
-diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/memory.h
-index a2b7a33966ff..a6df911206ff 100644
---- a/arch/arm64/include/asm/memory.h
-+++ b/arch/arm64/include/asm/memory.h
-@@ -194,11 +194,8 @@
- #define MT_S2_FWB_DEVICE_nGnRE	1
- #define MT_S2_FWB_AS_S1		7
- 
--#ifdef CONFIG_ARM64_4K_PAGES
--#define IOREMAP_MAX_ORDER	(PUD_SHIFT)
--#else
--#define IOREMAP_MAX_ORDER	(PMD_SHIFT)
--#endif
-+#define IOREMAP_MAX_ORDER						\
-+	(PAGE_SIZE == SZ_4K ? PUD_SHIFT : PMD_SHIFT)
- 
- /*
-  *  Open-coded (swapper_pg_dir - reserved_pg_dir) as this cannot be calculated
-diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/processor.h
-index 481f1999f7c1..9ca6fd0f409b 100644
---- a/arch/arm64/include/asm/processor.h
-+++ b/arch/arm64/include/asm/processor.h
-@@ -57,15 +57,15 @@
- #define TASK_SIZE_MAX		(UL(1) << VA_BITS)
- 
- #ifdef CONFIG_COMPAT
--#if defined(CONFIG_ARM64_64K_PAGES) && defined(CONFIG_KUSER_HELPERS)
-+#if defined(CONFIG_KUSER_HELPERS)
- /*
-- * With CONFIG_ARM64_64K_PAGES enabled, the last page is occupied
-- * by the compat vectors page.
-+ * With 64K pages in use, the last page is occupied by the compat vectors page.
-  */
--#define TASK_SIZE_32		UL(0x100000000)
-+#define TASK_SIZE_32							\
-+	(PAGE_SIZE == SZ_64K ? UL(0x100000000) : (UL(0x100000000) - PAGE_SIZE))
+ #ifdef CONFIG_VDSO_GETRANDOM
+-#define __vdso_u_rng_data	PROVIDE(vdso_u_rng_data = vdso_u_data + 2 * PAGE_SIZE);
++#define __vdso_u_rng_data	PROVIDE(vdso_u_rng_data = vdso_u_data + 2 * VDSO_PAGE_SIZE);
  #else
- #define TASK_SIZE_32		(UL(0x100000000) - PAGE_SIZE)
--#endif /* CONFIG_ARM64_64K_PAGES */
-+#endif /* CONFIG_KUSER_HELPERS */
- #define TASK_SIZE		(test_thread_flag(TIF_32BIT) ? \
- 				TASK_SIZE_32 : TASK_SIZE_64)
- #define TASK_SIZE_OF(tsk)	(test_tsk_thread_flag(tsk, TIF_32BIT) ? \
-diff --git a/arch/arm64/include/asm/sparsemem.h b/arch/arm64/include/asm/sparsemem.h
-index 84783efdc9d1..4148f2440831 100644
---- a/arch/arm64/include/asm/sparsemem.h
-+++ b/arch/arm64/include/asm/sparsemem.h
-@@ -14,19 +14,12 @@
-  * Section size must be at least 512MB for 64K base
-  * page size config. Otherwise it will be less than
-  * MAX_PAGE_ORDER and the build process will fail.
-- */
--#ifdef CONFIG_ARM64_64K_PAGES
--#define SECTION_SIZE_BITS 29
--
--#else
--
--/*
-+ *
-  * Section size must be at least 128MB for 4K base
-  * page size config. Otherwise PMD based huge page
-  * entries could not be created for vmemmap mappings.
-  * 16K follows 4K for simplicity.
-  */
--#define SECTION_SIZE_BITS 27
--#endif /* CONFIG_ARM64_64K_PAGES */
-+#define SECTION_SIZE_BITS	(PAGE_SIZE == SZ_64K ? 29 : 27)
- 
- #endif
-diff --git a/arch/arm64/include/asm/sysreg.h b/arch/arm64/include/asm/sysreg.h
-index 7cba1216efd2..c301e943ecb1 100644
---- a/arch/arm64/include/asm/sysreg.h
-+++ b/arch/arm64/include/asm/sysreg.h
-@@ -10,11 +10,13 @@
- #define __ASM_SYSREG_H
- 
- #include <linux/bits.h>
-+#include <linux/sizes.h>
- #include <linux/stringify.h>
- #include <linux/kasan-tags.h>
- #include <linux/kconfig.h>
- 
- #include <asm/gpr-num.h>
-+#include <asm/page-def.h>
- 
- #if ARM64_S390_COMMON == 1
- 
-@@ -887,24 +889,40 @@
- #define ID_AA64MMFR0_EL1_PARANGE_MAX	ID_AA64MMFR0_EL1_PARANGE_48
+ #define __vdso_u_rng_data
  #endif
  
--#if defined(CONFIG_ARM64_4K_PAGES)
--#define ID_AA64MMFR0_EL1_TGRAN_SHIFT		ID_AA64MMFR0_EL1_TGRAN4_SHIFT
--#define ID_AA64MMFR0_EL1_TGRAN_LPA2		ID_AA64MMFR0_EL1_TGRAN4_52_BIT
--#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MIN	ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MIN
--#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MAX	ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MAX
--#define ID_AA64MMFR0_EL1_TGRAN_2_SHIFT		ID_AA64MMFR0_EL1_TGRAN4_2_SHIFT
--#elif defined(CONFIG_ARM64_16K_PAGES)
--#define ID_AA64MMFR0_EL1_TGRAN_SHIFT		ID_AA64MMFR0_EL1_TGRAN16_SHIFT
--#define ID_AA64MMFR0_EL1_TGRAN_LPA2		ID_AA64MMFR0_EL1_TGRAN16_52_BIT
--#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MIN	ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MIN
--#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MAX	ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MAX
--#define ID_AA64MMFR0_EL1_TGRAN_2_SHIFT		ID_AA64MMFR0_EL1_TGRAN16_2_SHIFT
--#elif defined(CONFIG_ARM64_64K_PAGES)
--#define ID_AA64MMFR0_EL1_TGRAN_SHIFT		ID_AA64MMFR0_EL1_TGRAN64_SHIFT
--#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MIN	ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MIN
--#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MAX	ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MAX
--#define ID_AA64MMFR0_EL1_TGRAN_2_SHIFT		ID_AA64MMFR0_EL1_TGRAN64_2_SHIFT
--#endif
-+#define ID_AA64MMFR0_EL1_TGRAN_SHIFT					\
-+	(PAGE_SIZE == SZ_4K ?						\
-+		ID_AA64MMFR0_EL1_TGRAN4_SHIFT :				\
-+		(PAGE_SIZE == SZ_16K ?					\
-+			ID_AA64MMFR0_EL1_TGRAN16_SHIFT :		\
-+			ID_AA64MMFR0_EL1_TGRAN64_SHIFT))
-+
-+#define ID_AA64MMFR0_EL1_TGRAN_LPA2					\
-+	(PAGE_SIZE == SZ_4K ?						\
-+		ID_AA64MMFR0_EL1_TGRAN4_52_BIT :			\
-+		(PAGE_SIZE == SZ_16K ?					\
-+			ID_AA64MMFR0_EL1_TGRAN16_52_BIT :		\
-+			-1))
-+
-+#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MIN				\
-+	(PAGE_SIZE == SZ_4K ?						\
-+		ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MIN :			\
-+		(PAGE_SIZE == SZ_16K ?					\
-+			ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MIN :	\
-+			ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MIN))
-+
-+#define ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MAX				\
-+	(PAGE_SIZE == SZ_4K ?						\
-+		ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MAX :			\
-+		(PAGE_SIZE == SZ_16K ?					\
-+			ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MAX :	\
-+			ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MAX))
-+
-+#define ID_AA64MMFR0_EL1_TGRAN_2_SHIFT					\
-+	(PAGE_SIZE == SZ_4K ?						\
-+		ID_AA64MMFR0_EL1_TGRAN4_2_SHIFT :			\
-+		(PAGE_SIZE == SZ_16K ?					\
-+			ID_AA64MMFR0_EL1_TGRAN16_2_SHIFT :		\
-+			ID_AA64MMFR0_EL1_TGRAN64_2_SHIFT))
+ #ifdef CONFIG_ARCH_HAS_VDSO_ARCH_DATA
+-#define __vdso_u_arch_data	PROVIDE(vdso_u_arch_data = vdso_u_data + 3 * PAGE_SIZE);
++#define __vdso_u_arch_data	PROVIDE(vdso_u_arch_data = vdso_u_data + 3 * VDSO_PAGE_SIZE);
+ #else
+ #define __vdso_u_arch_data
+ #endif
  
- #define CPACR_EL1_FPEN_EL1EN	(BIT(20)) /* enable EL1 access */
- #define CPACR_EL1_FPEN_EL0EN	(BIT(21)) /* enable EL0 access, if EL1EN set */
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index 866385b490eb..0090ec390cf8 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -1780,11 +1780,13 @@ static bool has_nv1(const struct arm64_cpu_capabilities *entry, int scope)
- 		  is_midr_in_range_list(nv1_ni_list)));
+ #define VDSO_VVAR_SYMS						\
+-	PROVIDE(vdso_u_data = . - __VDSO_PAGES * PAGE_SIZE);	\
++	PROVIDE(vdso_u_data = . - __VDSO_PAGES * VDSO_PAGE_SIZE);\
+ 	PROVIDE(vdso_u_time_data = vdso_u_data);		\
+ 	__vdso_u_rng_data					\
+ 	__vdso_u_arch_data					\
+diff --git a/include/vdso/page.h b/include/vdso/page.h
+index bc47186c07fc..b79e1c8c8363 100644
+--- a/include/vdso/page.h
++++ b/include/vdso/page.h
+@@ -14,6 +14,10 @@
+ 
+ #define PAGE_SIZE	(_AC(1,UL) << CONFIG_PAGE_SHIFT)
+ 
++/* Granule of the vDSO data layout; constant even with boot-time PAGE_SIZE. */
++#define VDSO_PAGE_SHIFT	CONFIG_PAGE_SHIFT
++#define VDSO_PAGE_SIZE	(_AC(1,UL) << VDSO_PAGE_SHIFT)
++
+ #if !defined(CONFIG_64BIT)
+ /*
+  * Applies only to 32-bit architectures.
+diff --git a/lib/vdso/datastore.c b/lib/vdso/datastore.c
+index 1426bf4e0c12..74ad8d71f6c8 100644
+--- a/lib/vdso/datastore.c
++++ b/lib/vdso/datastore.c
+@@ -8,32 +8,35 @@
+ #include <linux/vdso_datastore.h>
+ #include <vdso/datapage.h>
+ 
+-static u8 vdso_initdata[VDSO_NR_PAGES * PAGE_SIZE] __aligned(PAGE_SIZE) __initdata = {};
++/* Convert a vDSO data page index to a PAGE_SIZE page offset. */
++#define VDSO_PGOFF(i)	((unsigned long)(i) << (VDSO_PAGE_SHIFT - PAGE_SHIFT))
++
++static u8 vdso_initdata[VDSO_NR_PAGES * VDSO_PAGE_SIZE] __aligned(VDSO_PAGE_SIZE) __initdata = {};
+ 
+ #ifdef CONFIG_GENERIC_GETTIMEOFDAY
+ struct vdso_time_data *vdso_k_time_data __ro_after_init =
+-	(void *)&vdso_initdata[VDSO_TIME_PAGE_OFFSET * PAGE_SIZE];
++	(void *)&vdso_initdata[VDSO_TIME_PAGE_OFFSET * VDSO_PAGE_SIZE];
+ 
+-static_assert(sizeof(struct vdso_time_data) <= PAGE_SIZE);
++static_assert(sizeof(struct vdso_time_data) <= PAGE_SIZE_MIN);
+ #endif /* CONFIG_GENERIC_GETTIMEOFDAY */
+ 
+ #ifdef CONFIG_VDSO_GETRANDOM
+ struct vdso_rng_data *vdso_k_rng_data __ro_after_init =
+-	(void *)&vdso_initdata[VDSO_RNG_PAGE_OFFSET * PAGE_SIZE];
++	(void *)&vdso_initdata[VDSO_RNG_PAGE_OFFSET * VDSO_PAGE_SIZE];
+ 
+-static_assert(sizeof(struct vdso_rng_data) <= PAGE_SIZE);
++static_assert(sizeof(struct vdso_rng_data) <= PAGE_SIZE_MIN);
+ #endif /* CONFIG_VDSO_GETRANDOM */
+ 
+ #ifdef CONFIG_ARCH_HAS_VDSO_ARCH_DATA
+ struct vdso_arch_data *vdso_k_arch_data __ro_after_init =
+-	(void *)&vdso_initdata[VDSO_ARCH_PAGES_START * PAGE_SIZE];
++	(void *)&vdso_initdata[VDSO_ARCH_PAGES_START * VDSO_PAGE_SIZE];
+ #endif /* CONFIG_ARCH_HAS_VDSO_ARCH_DATA */
+ 
+ static struct page *vdso_data_pages __ro_after_init;
+ 
+ void __init vdso_setup_data_pages(void)
+ {
+-	unsigned int order = get_order(VDSO_NR_PAGES * PAGE_SIZE);
++	unsigned int order = get_order(VDSO_NR_PAGES * VDSO_PAGE_SIZE);
+ 
+ 	/*
+ 	 * Allocate the data pages dynamically. SPARC does not support mapping
+@@ -51,16 +54,16 @@ void __init vdso_setup_data_pages(void)
+ 	split_page(vdso_data_pages, order);
+ 
+ 	/* Move the data already written by other subsystems to the new pages */
+-	memcpy(page_address(vdso_data_pages), vdso_initdata, VDSO_NR_PAGES * PAGE_SIZE);
++	memcpy(page_address(vdso_data_pages), vdso_initdata, VDSO_NR_PAGES * VDSO_PAGE_SIZE);
+ 
+ 	if (IS_ENABLED(CONFIG_GENERIC_GETTIMEOFDAY))
+-		vdso_k_time_data = page_address(vdso_data_pages + VDSO_TIME_PAGE_OFFSET);
++		vdso_k_time_data = page_address(vdso_data_pages + VDSO_PGOFF(VDSO_TIME_PAGE_OFFSET));
+ 
+ 	if (IS_ENABLED(CONFIG_VDSO_GETRANDOM))
+-		vdso_k_rng_data = page_address(vdso_data_pages + VDSO_RNG_PAGE_OFFSET);
++		vdso_k_rng_data = page_address(vdso_data_pages + VDSO_PGOFF(VDSO_RNG_PAGE_OFFSET));
+ 
+ 	if (IS_ENABLED(CONFIG_ARCH_HAS_VDSO_ARCH_DATA))
+-		vdso_k_arch_data = page_address(vdso_data_pages + VDSO_ARCH_PAGES_START);
++		vdso_k_arch_data = page_address(vdso_data_pages + VDSO_PGOFF(VDSO_ARCH_PAGES_START));
  }
  
--#if defined(ID_AA64MMFR0_EL1_TGRAN_LPA2)
- static bool has_lpa2_at_stage1(u64 mmfr0)
- {
- 	unsigned int tgran;
+ static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
+@@ -74,7 +77,8 @@ static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
+ 	page = vdso_data_pages + vmf->pgoff;
+ 	timens_page = find_timens_vvar_page(vma);
  
-+	if (PAGE_SIZE == SZ_64K)
-+		return false;
-+
- 	tgran = cpuid_feature_extract_unsigned_field(mmfr0,
- 					ID_AA64MMFR0_EL1_TGRAN_SHIFT);
- 	return tgran == ID_AA64MMFR0_EL1_TGRAN_LPA2;
-@@ -1794,6 +1796,9 @@ static bool has_lpa2_at_stage2(u64 mmfr0)
- {
- 	unsigned int tgran;
+-	switch (vmf->pgoff) {
++	/* Only the first page of each vDSO data page holds data. */
++	switch (vmf->pgoff >> (VDSO_PAGE_SHIFT - PAGE_SHIFT)) {
+ 	case VDSO_TIME_PAGE_OFFSET:
+ 		if (!IS_ENABLED(CONFIG_GENERIC_GETTIMEOFDAY) || !timens_page)
+ 			break;
+@@ -85,7 +89,7 @@ static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
+ 		unsigned long addr;
+ 		vm_fault_t err;
  
-+	if (PAGE_SIZE == SZ_64K)
-+		return false;
-+
- 	tgran = cpuid_feature_extract_unsigned_field(mmfr0,
- 					ID_AA64MMFR0_EL1_TGRAN_2_SHIFT);
- 	return tgran == ID_AA64MMFR0_EL1_TGRAN_2_SUPPORTED_LPA2;
-@@ -1806,10 +1811,26 @@ static bool has_lpa2(const struct arm64_cpu_capabilities *entry, int scope)
- 	mmfr0 = read_sanitised_ftr_reg(SYS_ID_AA64MMFR0_EL1);
- 	return has_lpa2_at_stage1(mmfr0) && has_lpa2_at_stage2(mmfr0);
- }
--#else
--static bool has_lpa2(const struct arm64_cpu_capabilities *entry, int scope)
-+
-+#ifdef CONFIG_ARM64_VA_BITS_52
-+static bool has_va52(const struct arm64_cpu_capabilities *entry, int scope)
- {
--	return false;
-+	const struct arm64_cpu_capabilities entry_64k = {
-+		ARM64_CPUID_FIELDS(ID_AA64MMFR2_EL1, VARange, 52)
-+	};
-+	const struct arm64_cpu_capabilities entry_16k = {
-+		ARM64_CPUID_FIELDS(ID_AA64MMFR0_EL1, TGRAN16, 52_BIT)
-+	};
-+	const struct arm64_cpu_capabilities entry_4k = {
-+		ARM64_CPUID_FIELDS(ID_AA64MMFR0_EL1, TGRAN4, 52_BIT)
-+	};
-+
-+	if (PAGE_SIZE == SZ_64K)
-+		return has_cpuid_feature(&entry_64k, scope);
-+	else if (PAGE_SIZE == SZ_16K)
-+		return has_cpuid_feature(&entry_16k, scope);
-+	else
-+		return has_cpuid_feature(&entry_4k, scope);
- }
- #endif
- 
-@@ -2978,20 +2999,10 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
- 	},
- #ifdef CONFIG_ARM64_VA_BITS_52
- 	{
-+		.desc = "52-bit Virtual Addressing",
- 		.capability = ARM64_HAS_VA52,
- 		.type = ARM64_CPUCAP_BOOT_CPU_FEATURE,
--		.matches = has_cpuid_feature,
--#ifdef CONFIG_ARM64_64K_PAGES
--		.desc = "52-bit Virtual Addressing (LVA)",
--		ARM64_CPUID_FIELDS(ID_AA64MMFR2_EL1, VARange, 52)
--#else
--		.desc = "52-bit Virtual Addressing (LPA2)",
--#ifdef CONFIG_ARM64_4K_PAGES
--		ARM64_CPUID_FIELDS(ID_AA64MMFR0_EL1, TGRAN4, 52_BIT)
--#else
--		ARM64_CPUID_FIELDS(ID_AA64MMFR0_EL1, TGRAN16, 52_BIT)
--#endif
--#endif
-+		.matches = has_va52,
- 	},
- #endif
- 	{
-diff --git a/arch/arm64/mm/fixmap.c b/arch/arm64/mm/fixmap.c
-index c8a0d008cf2a..bd48a21a98f9 100644
---- a/arch/arm64/mm/fixmap.c
-+++ b/arch/arm64/mm/fixmap.c
-@@ -84,7 +84,7 @@ static void __init early_fixmap_init_pud(p4d_t *p4dp, unsigned long addr,
- 		 * share the top level pgd entry, which should only happen on
- 		 * 16k/4 levels configurations.
+-		addr = vmf->address + VDSO_TIMENS_PAGE_OFFSET * PAGE_SIZE;
++		addr = vmf->address + VDSO_TIMENS_PAGE_OFFSET * VDSO_PAGE_SIZE;
+ 		err = vmf_insert_page(vma, addr, page);
+ 		if (unlikely(err & VM_FAULT_ERROR))
+ 			return err;
+@@ -101,7 +105,7 @@ static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
  		 */
--		BUG_ON(!IS_ENABLED(CONFIG_ARM64_16K_PAGES));
-+		BUG_ON(PAGE_SIZE != SZ_16K);
- 	}
+ 		if (!IS_ENABLED(CONFIG_TIME_NS) || !timens_page)
+ 			break;
+-		page = vdso_data_pages + VDSO_TIME_PAGE_OFFSET;
++		page = vdso_data_pages + VDSO_PGOFF(VDSO_TIME_PAGE_OFFSET);
+ 		break;
+ 	case VDSO_RNG_PAGE_OFFSET:
+ 	case VDSO_ARCH_PAGES_START ... VDSO_ARCH_PAGES_END:
+@@ -122,7 +126,7 @@ const struct vm_special_mapping vdso_vvar_mapping = {
  
- 	if (p4d_none(p4d))
-diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
-index 4e7682dfe366..70393e4d2d82 100644
---- a/arch/arm64/mm/init.c
-+++ b/arch/arm64/mm/init.c
-@@ -77,13 +77,10 @@ phys_addr_t __ro_after_init arm64_dma_phys_limit;
-  * (64k granule), or a multiple that can be mapped using contiguous bits
-  * in the page tables: 32 * PMD_SIZE (16k granule)
-  */
--#if defined(CONFIG_ARM64_4K_PAGES)
--#define ARM64_MEMSTART_SHIFT		PUD_SHIFT
--#elif defined(CONFIG_ARM64_16K_PAGES)
--#define ARM64_MEMSTART_SHIFT		CONT_PMD_SHIFT
--#else
--#define ARM64_MEMSTART_SHIFT		PMD_SHIFT
--#endif
-+#define ARM64_MEMSTART_SHIFT						\
-+	(PAGE_SIZE == SZ_4K ?						\
-+		PUD_SHIFT :						\
-+		(PAGE_SIZE == SZ_16K ? CONT_PMD_SHIFT : PMD_SHIFT))
- 
- /*
-  * sparsemem vmemmap imposes an additional requirement on the alignment of
-@@ -91,11 +88,10 @@ phys_addr_t __ro_after_init arm64_dma_phys_limit;
-  * has a direct correspondence, and needs to appear sufficiently aligned
-  * in the virtual address space.
-  */
--#if ARM64_MEMSTART_SHIFT < SECTION_SIZE_BITS
--#define ARM64_MEMSTART_ALIGN	(1UL << SECTION_SIZE_BITS)
--#else
--#define ARM64_MEMSTART_ALIGN	(1UL << ARM64_MEMSTART_SHIFT)
--#endif
-+#define ARM64_MEMSTART_ALIGN						\
-+	(ARM64_MEMSTART_SHIFT < SECTION_SIZE_BITS ?			\
-+		(1UL << SECTION_SIZE_BITS) :				\
-+		(1UL << ARM64_MEMSTART_SHIFT))
- 
- static void __init arch_reserve_crashkernel(void)
+ struct vm_area_struct *vdso_install_vvar_mapping(struct mm_struct *mm, unsigned long addr)
  {
-diff --git a/arch/arm64/mm/kasan_init.c b/arch/arm64/mm/kasan_init.c
-index 45fbdce684c8..638882f90ad5 100644
---- a/arch/arm64/mm/kasan_init.c
-+++ b/arch/arm64/mm/kasan_init.c
-@@ -178,10 +178,10 @@ static void __init kasan_pgd_populate(unsigned long addr, unsigned long end,
- 	} while (pgdp++, addr = next, addr != end);
+-	return _install_special_mapping(mm, addr, VDSO_NR_PAGES * PAGE_SIZE,
++	return _install_special_mapping(mm, addr, VDSO_NR_PAGES * VDSO_PAGE_SIZE,
+ 					VM_READ | VM_MAYREAD | VM_DONTDUMP |
+ 					VM_MIXEDMAP | VM_SEALED_SYSMAP,
+ 					&vdso_vvar_mapping);
+diff --git a/lib/vdso/gettimeofday.c b/lib/vdso/gettimeofday.c
+index a324b2f2ec6c..e3ea7df41fe4 100644
+--- a/lib/vdso/gettimeofday.c
++++ b/lib/vdso/gettimeofday.c
+@@ -136,13 +136,13 @@ bool vdso_get_timestamp(const struct vdso_time_data *vd, const struct vdso_clock
+ static __always_inline
+ const struct vdso_time_data *vdso_timens_data(const struct vdso_time_data *vd)
+ {
+-	return (void *)vd + PAGE_SIZE;
++	return (void *)vd + VDSO_PAGE_SIZE;
  }
  
--#if defined(CONFIG_ARM64_64K_PAGES) || CONFIG_PGTABLE_LEVELS > 4
-+#if CONFIG_PGTABLE_LEVELS > 4
- #define SHADOW_ALIGN	P4D_SIZE
- #else
--#define SHADOW_ALIGN	PUD_SIZE
-+#define SHADOW_ALIGN	(PAGE_SIZE == SZ_64K ? P4D_SIZE : PUD_SIZE)
- #endif
+ static __always_inline
+ const struct vdso_clock *vdso_timens_clock(const struct vdso_clock *vc)
+ {
+-	return (void *)vc + PAGE_SIZE;
++	return (void *)vc + VDSO_PAGE_SIZE;
+ }
  
- /*
-@@ -243,8 +243,8 @@ static int __init root_level_idx(u64 addr)
- 	 * not implemented. This means we need to index the table as usual,
- 	 * instead of masking off bits based on vabits_actual.
- 	 */
--	u64 vabits = IS_ENABLED(CONFIG_ARM64_64K_PAGES) ? VA_BITS
--							: vabits_actual;
-+	u64 vabits = PAGE_SIZE == SZ_64K ? VA_BITS
-+					 : vabits_actual;
- 	int shift = (ARM64_HW_PGTABLE_LEVELS(vabits) - 1) * PTDESC_TABLE_SHIFT;
- 
- 	return (addr & ~_PAGE_OFFSET(vabits)) >> (shift + PAGE_SHIFT);
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index 1567f76607d9..8cb8234cc24a 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -1846,7 +1846,7 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
- 	/* [start, end] should be within one section */
- 	WARN_ON_ONCE(end - start > PAGES_PER_SECTION * sizeof(struct page));
- 
--	if (!IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
-+	if (PAGE_SIZE != SZ_4K ||
- 	    (end - start < PAGES_PER_SECTION * sizeof(struct page)))
- 		return vmemmap_populate_basepages(start, end, node, altmap);
- 	else
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index c952c069f937..928cba93d8b2 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -2410,7 +2410,7 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 	baser_phys = virt_to_phys(base);
- 
- 	/* Check if the physical address of the memory is above 48bits */
--	if (IS_ENABLED(CONFIG_ARM64_64K_PAGES) && (baser_phys >> 48)) {
-+	if (PAGE_SIZE == SZ_64K && (baser_phys >> 48)) {
- 
- 		/* 52bit PA is supported only when PageSize=64K */
- 		if (psz != SZ_64K) {
+ static __always_inline
