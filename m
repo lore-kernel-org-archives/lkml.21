@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144937;
-	b=etDRyQ8+t1NuAAwsXupVK+D+HucRyWOeFl1CPfI4zGf4K5YLu2dQ5luL08Dj1cm4pqdx
-	 /LkjOHPmPLVTAq5HXoLvag/EYpvKXMFvZf/nUBYnkCwPu/lFqDCBMZDJOFZ5dWBRqeAI3
-	 DLQmqaF/4jvZvnHWkJ4xf4vlV7Ego8lwknKscGiJM8BwWokYPObWoe9cvkhOEkd9VwgX+
-	 JJWzUGhIZtxBN4Tmm/KP0EX6iG3qBiUUDS4+XpNsG+dw1VOAha+yKn1867TfLP52B4NOa
-	 a0lY6j+YJQucuoE2rm4JvR1xyhDrcdSgVtxg81/A7AeIWYHA6dnH4Uj3TtdWhwORhbg==
+	t=1796144932;
+	b=fMCM+BKcItO3cz71wWjWmFziNKPrWUNiFaovwFwXG5zaZnWxQqJXUyBPozPAhz+5khrn
+	 g0M659dBf14UzSAkOOv/tt8voJxaZpSX1hiL/dZzUHASTNO9mhDUwXtW4nCjGmpiYj7T+
+	 lr6uqpoOWNhOvBQ2AB8CCHOJTcKSzekLWc0wQNhwpEer/xFYPGvwvv8ncTvqTOwChvUiC
+	 kB6hJ6OVnSs8U0iqPMXmlAnt4o7u9yW1rXmXoKkswCKS8DXQBnCy6dOXrLIhpxQ2ZRGT/
+	 OW5TjU0AUKHny62yM8qF74hZqBbJ1U0qQkTpH/C7DH2zPwF+43vA3JuNrNvIcc3WlLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144937;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=cNQhPDzPapsEnKq6rFnOagU5cJC7hMWfAIdG8vpxijk=;
-	b=F4s8i1KNaXsZCdgneTELM+tNeIhf4sLFHaltlAeojzwuVvbXpUOTYwEQdKGnk7KRf65a
-	 nV80Tv/dNlstYZ+GQLmA7AphmepeVitfodkXfjRLIC5QULnelQi4qWYt7DSaqqQcnAe78
-	 sS0L8wGa7YR122CJ9EfvMjAcf4cG9EY9um3DIygIoIfIQwyBMxhvJDRRA2cgvKWK7O5m4
-	 4hrZ1W/j42qt8ig1EFJVRHzJluqZZATdCBfO5C1lqYp0mp6q07LW2gdSoTq7oVrRuxXNk
-	 lKPfUnwO23mU2KQmkZPKOB+QCOwZ3pASHMBpw1nlfq4gf8X5w24aB1aXiG75c/Jbv+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=OVi1Y8oGwuMRmslxoa5rBZoeT4nHiPho8v5/pIEoZyc=;
+	b=yKpLVN57Sh7qMCplP+++SRbXc44wPjU6UAWdM6XWZlbirABy0tq/QrTbsF8wxYqRDSuw
+	 6Ee2EGDgjfhMlRm23yaf6WPqQufarGzOUWTGWHniZ+pgnC+XJUUBK7wk5MouI9TDmC/7W
+	 X1xbvVY/WTyzSx0bNYxiWQaoKRkl5UAzeuOAigL7Ln0GY8qqxHCm4aPlZx+4x46n7Ve7c
+	 7u1EoZl4PmUrsdUo3nCYojjABRu6zd7If7/0GS3y5R25XBoRi/BS+EdubcgazWO1ijRH4
+	 8oFX+FqWJfw3InYg3k0HrfcoyItTxfkTkXgIRndVobt79i5Mpvtk61+Z76kECFZNKUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FNVqnFTm;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FAC1606A681;
-	Tue,  1 Dec 2026 17:08:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FAC1606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AUjBMJqF;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA3B606A689
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:08:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA3B606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FNVqnFTm
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EA8921A9A;
-	Tue,  1 Dec 2026 09:08:53 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 52F403F7D8;
-	Tue,  1 Dec 2026 09:08:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144936; bh=zW+LVKPdjPec+zHWxvx5zqVGc3fw6w3hIxNw8wx0onk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=FNVqnFTmYaSFcV46u963RRZnPJ3oeDfGiLZ/HOwDshAHpgkXA2rbOkQ9qnRZUSV67
-	 IdHFNvlRnOxIYEMUDuF+Ciojx+70y9N3esit96ufRhxz9uBnonYfZZmkHXTKxHwBcB
-	 paVxWr/INton1rJJIjhC8nHTEf/iuZyJQISnp0Ec=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:16 +0000
-Subject: [PATCH v4 14/20] x86/mm: Carve out the generic compile-time folded
- pgtable case in effective_prot()
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AUjBMJqF
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2ee2d612733so90327285ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:08:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796144931; x=1796749731; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OVi1Y8oGwuMRmslxoa5rBZoeT4nHiPho8v5/pIEoZyc=;
+        b=AUjBMJqFWPnF9snOZiu14ayTSaJIzxg7QdH2LoUybH8MDrfiGFdT+I9uEf5p70Jl9k
+         I8D8mcAig+wajHd0hiTqVW3PNtVaD+kt3DRbcXiJtK/KVr54bjEKAw6gb4D4vPo2f76G
+         JKkdchtPqYbbLrWvtgdDD6QS3u4x4J4ii+GMaCfRSbMGm6pjwFmaoLQaDuW3QpOaBl8t
+         vSaFjR+biaYDZY3IPW7BbHfrGXtOwGjl1ic1qbnggPEC1z/4j0H+wAcjonVFDwZ9Q312
+         19Y7kknZRK+7VB7yUxABHP5U2aOPwhM2+17KFOGuUE4iQvw+rJ4kSmZbPTbp2mVAdQcX
+         AG3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144931; x=1796749731;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OVi1Y8oGwuMRmslxoa5rBZoeT4nHiPho8v5/pIEoZyc=;
+        b=Azgr//0bm3NddR8JF7aXUdMzxj2v6y01o/k48nGFbMpePmfgzNWyY8NXZmrc33TaR/
+         ZfuzGD/lwaR5wtDNezukFUDB4+WfC7HyIduOyLgZZMtvjXqBH20n8ntN4lsj7SfGCPZw
+         9holWGd7h1xqGadWOjZkth6DpXp80FLOpmF4HBWtIrIMkM1TJPVFz9GgD/t5bn3Cg8Bg
+         bXgdcV2gOVfKxxjYyxBq2oIxazbJY4b4oCcvybzXCSuVBCcaH/sJF2hpoNs0llL4wGLK
+         rl6rVG/Zyis76frpTKAVkZYNy1Qx2GKWigFHULR2sx96ep+v91cNnamg8ny89aEEAmH+
+         FsIw==
+X-Forwarded-Encrypted: i=1; AL+hErFT3lIXk+2SC3KnsLjaIpPpIrOpuBIPtpzQOD4PXN35DdPok7lKh3PTX4uZQ3BDNOfqrsQR01CN+dVXoes=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98kLD8f3uaSgNfn/0mgRYhlxtDxPwpNx8Qozq3UWlmvgPZy82q
+	suY5N9QR/fePFQZ20bhOSPuNndP9KWO8t2JN/p2htUoDWLs+SfisVr8xdY8TnXkspnlPfvBbb9a
+	3TKwJ77Kz
+X-Received: from plbmb6.prod.google.com ([2002:a17:903:986:b0:2e9:84f0:65ba])
+ (user=jrhilke job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e80a:b0:2ea:1079:e518
+ with SMTP id d9443c01a7336-2f03ee64ac4mr287183215ad.0.1796144931303; Tue, 01
+ Dec 2026 09:08:51 -0800 (PST)
+Date: Tue,  1 Dec 2026 17:08:48 +0000
+In-Reply-To: <20261201170849.296378-1-jrhilke@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,198 +78,122 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-14-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>, 
- Yeoreum Yun <yeoreum.yun@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4994; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=zW+LVKPdjPec+zHWxvx5zqVGc3fw6w3hIxNw8wx0onk=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7Anfxq4uYz3hQ06FSDV+umy86ECL86dH73v
- UM1sB8YgLOJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wAAKCRBt1cPRWsUx
- MwxFC/9rKFWPaCxArcknS69d2nZ+ABSLg+E0OOLevE3lhrdA7g82T96qZCa64yyHFDKyaWRRLGq
- xm4Rptyljg5Ynu2CBLGDyxVNxmRw0LgiriCV7JmJgB5Ztxcv79iZNW1rI8zQDvnQE6bEmBBmLP8
- f95iY1t9p0L1wUK5Xvi+S+F1ZDSpZg157ZA6KGRCBSr5G+BWX8w+apQvf1FrlaWJpM8QTS6AWmi
- 19K30zQSHyLiAHdmJ1nHnkT97iimgQWZsd1v8d2FHWoPi/v+7/Ch5AAb6Fey77FwL+a7KxZ5p+n
- HEg/UjON8DfXbiMSpJG3x4fbDMCjPwqXZA9nR60bXT4lElgcOVpECpOmAy9PkT0bGFYdw/v93HH
- kMqj2pfHH5gv3mAxdeiWNM0Fr7P07WK55bhehWDeNxq8ZK9IDAPSYPjlPmly8gpr7nhQhH3Mwuq
- bT4GRoKVuiUnZAY50j8OxW9HQ1UZHlNzJVIXkYzKEpF0J23CG3FHOKU9IChKB5LT+RWLE=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
+Mime-Version: 1.0
+References: <20261201170849.296378-1-jrhilke@google.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201170849.296378-2-jrhilke@google.com>
+Subject: [PATCH v10 1/2] vfio: selftests: Require -f in setup.sh to unbind a
+ bound device
+From: Josh Hilke <jrhilke@google.com>
+To: Alex Williamson <alex@shazbot.org>
+Cc: Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Sean Christopherson <seanjc@google.com>, 
+	Vipin Sharma <vipinsh@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-The behaviour of pXdp_get() will change with generic compile-time folded
-page tables. To prepare for that, rework effective_prot() to ignore any
-folded page table entries, as it will unconditionally get called by
-ptdump core with pXd_val(pXdp_get()), and the value for folded entries
-really should be ignored.
+Make setup.sh refuse to set up a device that is currently bound to a
+driver other than vfio-pci unless -f is passed. Devices that are unbound
+or already bound to vfio-pci do not require -f.
 
-For this, introduce mm_first_pgtable_level() to identify the first real
-page-table level, move mm_pXd_folded() into !__ASSEMBLER__ and
-update effective_prot with higher_prot only when the current entry is not
-folded nor the first level.
+Validate all device arguments before modifying any device so a refused
+device does not leave partial state behind.
 
-There should be no functional change.
+Also add -h to print usage and exit 0, and document -f in
+Documentation/driver-api/vfio-selftests.rst.
 
-Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
-Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+Suggested-by: David Matlack <dmatlack@google.com>
+Signed-off-by: Josh Hilke <jrhilke@google.com>
 ---
- arch/x86/mm/dump_pagetables.c |  6 +++--
- include/linux/pgtable.h       | 61 ++++++++++++++++++++++++++++++++-----------
- 2 files changed, 50 insertions(+), 17 deletions(-)
+ Documentation/driver-api/vfio-selftests.rst   |  9 ++--
+ tools/testing/selftests/vfio/scripts/setup.sh | 41 +++++++++++++++++--
+ 2 files changed, 43 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/mm/dump_pagetables.c b/arch/x86/mm/dump_pagetables.c
-index a18a61e732c3d..2acbe41eb58f2 100644
---- a/arch/x86/mm/dump_pagetables.c
-+++ b/arch/x86/mm/dump_pagetables.c
-@@ -38,6 +38,7 @@ struct pg_state {
- 	bool check_wx;
- 	unsigned long wx_pages;
- 	struct seq_file *seq;
-+	struct mm_struct *mm;
- };
+diff --git a/Documentation/driver-api/vfio-selftests.rst b/Documentation/driver-api/vfio-selftests.rst
+index 9d39a22519d6..cfe7a3a06602 100644
+--- a/Documentation/driver-api/vfio-selftests.rst
++++ b/Documentation/driver-api/vfio-selftests.rst
+@@ -48,12 +48,13 @@ Setting up Devices
  
- struct addr_marker {
-@@ -254,7 +255,7 @@ static void effective_prot(struct ptdump_state *pt_st, enum pgtable_level level,
- 	pgprotval_t prot = val & PTE_FLAGS_MASK;
- 	pgprotval_t effective;
+ .. code-block:: sh
  
--	if (level > PGTABLE_LEVEL_PGD) {
-+	if (level > mm_first_pgtable_level(st->mm)) {
- 		pgprotval_t higher_prot = st->prot_levels[level - 1];
+-    tools/testing/selftests/vfio/scripts/setup.sh 0000:01:00.0
++    tools/testing/selftests/vfio/scripts/setup.sh [-f] 0000:01:00.0
  
- 		effective = (higher_prot & prot & (_PAGE_USER | _PAGE_RW)) |
-@@ -452,7 +453,8 @@ bool ptdump_walk_pgd_level_core(struct seq_file *m,
- 		.level = -1,
- 		.to_dmesg	= dmesg,
- 		.check_wx	= checkwx,
--		.seq		= m
-+		.seq		= m,
-+		.mm		= mm,
- 	};
+ The script handles unbinding the device from its current driver and binding it
+-to ``vfio-pci``. Metadata about this device is stored in
+-``/tmp/vfio-selftests-devices`` so that the device can be cleaned up later
+-(bound back to its original driver).
++to ``vfio-pci``. If a device is currently bound to a driver other than
++``vfio-pci``, ``setup.sh`` refuses to unbind it unless ``-f`` is passed.
++Metadata about this device is stored in ``/tmp/vfio-selftests-devices`` so that
++the device can be cleaned up later (bound back to its original driver).
  
- 	ptdump_walk_pgd(&st.ptdump, mm, pgd);
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index abe14728d280f..c64a7e8505b69 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -393,6 +393,22 @@ static inline void lazy_mmu_mode_pause(void) {}
- static inline void lazy_mmu_mode_resume(void) {}
- #endif
+ Execution
+ ---------
+diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
+index 49a499e51cbe..7eacd301f0c7 100755
+--- a/tools/testing/selftests/vfio/scripts/setup.sh
++++ b/tools/testing/selftests/vfio/scripts/setup.sh
+@@ -3,20 +3,55 @@ set -e
  
-+/*
-+ * On some architectures it depends on the mm if the p4d/pud or pmd
-+ * layer of the page table hierarchy is folded or not.
-+ */
-+#ifndef mm_p4d_folded
-+#define mm_p4d_folded(mm)	__is_defined(__PAGETABLE_P4D_FOLDED)
-+#endif
+ source $(dirname -- "${BASH_SOURCE[0]}")/lib.sh
+ 
++function usage() {
++	cat >&2 <<EOF
++Usage: $0 [-f] [-h] segment:bus:device.function ...
 +
-+#ifndef mm_pud_folded
-+#define mm_pud_folded(mm)	__is_defined(__PAGETABLE_PUD_FOLDED)
-+#endif
-+
-+#ifndef mm_pmd_folded
-+#define mm_pmd_folded(mm)	__is_defined(__PAGETABLE_PMD_FOLDED)
-+#endif
-+
- #ifndef pte_batch_hint
- /**
-  * pte_batch_hint - Number of pages that can be added to batch without scanning.
-@@ -2337,6 +2353,36 @@ static inline const char *pgtable_level_to_str(enum pgtable_level level)
- 	}
- }
- 
-+#ifdef CONFIG_MMU
-+/**
-+ * mm_first_pgtable_level - return the first non-folded page-table level
-+ * @mm: The mm structure.
-+ *
-+ * With runtime- or compile-time folded page tables, page-table walkers
-+ * effectively skip the folded top-level page tables, treating them as
-+ * always-present entries pointing to the next lower-level page table.
-+ *
-+ * Return the first page-table level in @mm that is not folded.
-+ *
-+ * Return: the first non-folded page-table level.
-+ */
-+static inline enum pgtable_level mm_first_pgtable_level(struct mm_struct *mm)
-+{
-+	/*
-+	 * "PMD folded" actually means "PMD is folded into PUD", and
-+	 * pud_present() etc. are hard-coded to look like present page table
-+	 * levels, whereby pmd_present() etc. contain real logic.
-+	 */
-+	if (mm_pmd_folded(mm))
-+		return PGTABLE_LEVEL_PMD;
-+	if (mm_pud_folded(mm))
-+		return PGTABLE_LEVEL_PUD;
-+	if (mm_p4d_folded(mm))
-+		return PGTABLE_LEVEL_P4D;
-+	return PGTABLE_LEVEL_PGD;
++Options:
++  -f  Unbind devices that are currently bound to a driver other than vfio-pci.
++  -h  Print this help message.
++EOF
 +}
-+#endif /* CONFIG_MMU */
 +
- void ptval_bytes_to_hex_str(char *buf, size_t buf_size, const void *entry, size_t entry_size);
+ function main() {
++	local device_bdfs=()
+ 	local device_bdf
+ 	local device_dir
++	local force=""
+ 	local numvfs
+ 	local driver
++	local opt
  
- #define ptval_to_str(buf, val)								\
-@@ -2373,21 +2419,6 @@ void ptval_bytes_to_hex_str(char *buf, size_t buf_size, const void *entry, size_
- #ifndef has_transparent_pud_hugepage
- #define has_transparent_pud_hugepage() IS_BUILTIN(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD)
- #endif
--/*
-- * On some architectures it depends on the mm if the p4d/pud or pmd
-- * layer of the page table hierarchy is folded or not.
-- */
--#ifndef mm_p4d_folded
--#define mm_p4d_folded(mm)	__is_defined(__PAGETABLE_P4D_FOLDED)
--#endif
--
--#ifndef mm_pud_folded
--#define mm_pud_folded(mm)	__is_defined(__PAGETABLE_PUD_FOLDED)
--#endif
--
--#ifndef mm_pmd_folded
--#define mm_pmd_folded(mm)	__is_defined(__PAGETABLE_PMD_FOLDED)
--#endif
+-	if [ $# = 0 ]; then
+-		echo "usage: $0 segment:bus:device.function ..." >&2
++	while getopts "fh" opt; do
++		case "${opt}" in
++		f) force="true" ;;
++		h) usage; exit 0 ;;
++		*) usage; exit 1 ;;
++		esac
++	done
++	shift $((OPTIND - 1))
++
++	device_bdfs=("$@")
++	if [ ${#device_bdfs[@]} -eq 0 ]; then
++		usage
+ 		exit 1
+ 	fi
  
- #ifndef p4d_offset_lockless
- #define p4d_offset_lockless(pgdp, pgd, address) p4d_offset(&(pgd), address)
+-	for device_bdf in "$@"; do
++	for device_bdf in "${device_bdfs[@]}"; do
+ 		test -d /sys/bus/pci/devices/${device_bdf}
+ 
++		if [ "${force}" ]; then
++			continue
++		fi
++
++		driver=$(get_driver ${device_bdf})
++		if [ "${driver}" ] && [ "${driver}" != "vfio-pci" ]; then
++			echo "${device_bdf} is bound to ${driver}, pass -f to unbind it." >&2
++			exit 1
++		fi
++	done
++
++	for device_bdf in "${device_bdfs[@]}"; do
+ 		device_dir=${DEVICES_DIR}/${device_bdf}
+ 		if [ -d "${device_dir}" ]; then
+ 			echo "${device_bdf} has already been set up, exiting."
 
 -- 
-2.43.0
+2.56.1.839.g22a8290db9-goog
 
