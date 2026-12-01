@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796169172;
-	b=lICAZ3h5A0XvSqPXh105I4WwuYwjgXk/qZEeGvYOvJXI12RlA45qCNG44BM/a/M3H5rz
-	 3PWuqMBqoqyk1sRhrLM74Zdv65lQbx73S19yxVTvBblOTu3AQVll3eRkk8w1hgb/+hWs2
-	 c4bm6+nn6N2oXrDx8hMWd4GCzyOA3SnGkuspL4kBMnYqs2KveJ+ur/QQ7pCrEtZEf3BLi
-	 uO6iwJfw2Ydzj47uGa/y7/QhMTBmtfHA4L9Fy6viWUxlVv55D7PisE4D1x4jMi3qFRK5q
-	 yYJpShSwWPZ7t0/ytcBuThoFr01nstggOAzxTZfSHG46rLA1KSqJ7azJ60k1UcTUWbw==
+	t=1796169173;
+	b=I2Up3XdtYykKh6Lera7iX1nXmnDbzyOuspNeTPMlpXKRFCAjo8GDcWA3YsNsAE/UBIYy
+	 PsI/KvT6/qf8VcgqC6H+YYhEqWwVsw5Ns85U6JjM/LnlisEpryq8G4gGM0T6Vd+EME1Qr
+	 1QIHx4dBZlFeCWUnExn60BDKqakyykv0Dwfh14RN11mOsXueKQnp1ELq7e7RXMIGRs8tD
+	 dpKOhRsZtt6j8cSSOkoj9kMuPv0DGL2eZXohS9xGYhzkAb0T32uKQOcXN7kALK70IBP6o
+	 +48KyqUBDRbjrfoWVEktbJ1PfxkgwY0MMiunN3JLKp48YgA/vKV57nRxrnr3FBPkXhg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169173;
 	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
@@ -28,56 +28,56 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
 	 X-MDID-O:X-PPE-TRUSTED;
-	bh=tL+Dy1B/2dbLae50tR6A6qqnqhvZyzn/txWtaRMxXTE=;
-	b=PND9dprGZWfMx9mW08Jlt2KkmFCJ5zPVC/ACX+FJrYGUHs9b/57sqyrPDHLOaIp5KRhJ
-	 eWXGCvIp6d0FNG6CQaOxiykNdpT7oABjEOS2bufvkgPRBF3u05y16paFUCxpGl1mU1e6t
-	 wgZlXvsBLi9WQ3vTju3Cnea440YUSslUiVJV6DnScQnspWuEIiasaf6yAzx9PDrHjxEMP
-	 k9BaPZolaM2xI0y+JsuCcR9jtFyL1O3rZplRbq4GVD/5aMhhjRgoHJHwPK2N6evTGYpMR
-	 W1QQ67smwxWgiA+bAe0tHf5i7qMITO5iJUJGnce15IweAfKBJG81y67aIEXTGJGR7ig==
+	bh=/3WwtHqylT8IIhoYSW54XHWZft2ihz0C4ITCY9fHaT8=;
+	b=Ctsa1Z8oCpoK3AQmrVJ9fTUChXkBKE3VhuukJOFG9ew8huBljoooZof/hY/IQ5Zc2wSi
+	 SmqzeFGpQKM5lb8WkgphHgxMbmeC50WnGs64+WOmPZw2u9JjbjptcC0Eia4nbF/cVxoOJ
+	 Umto7LSA4Gxax+FIJh3qw4wvSVwIsfvRyV6dG8jP4Bt3XR1VqH2sWybksa7Zy+L1MSfyS
+	 9ya7P6eh+W1HswSUePZE7xUNcZNu4mu0EGXDeTGGc63NP+kL4mfLq/QvJ1S4ExjJ/iTWa
+	 Vd4tMZxcNSGzbSEOnFU4LG1+Vv0Q3kS91X49L7wENe2eDsr2h9kR5bUEKqC34kUgadw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sitime.com;
 	spf=pass smtp.mailfrom=sitime.com;
-	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=V4fjhmDC;
-	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=l7bZMk5r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
-Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.48])
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=T1Mnh226;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=0LbcjKQs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.52
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D637606A323;
-	Tue,  1 Dec 2026 23:52:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D637606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4281A606A330;
+	Tue,  1 Dec 2026 23:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4281A606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=V4fjhmDC;
-	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=l7bZMk5r
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=T1Mnh226;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=0LbcjKQs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
  h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
- s=mail; bh=tL+Dy1B/2dbLae50tR6A6qqnqhvZyzn/txWtaRMxXTE=;
- b=V4fjhmDCvfRLv4v1CMoZEnQr42la/yJkWcUJtJ3GNVZBrgKZAEqZsfQB+1UBo0Fw70ZyWbtjcXievaQgJZw2bCKVHEVmeHWHRrM7ddLht8DwS/0Mg4kjSei5CHYpgKmQpd97wc0A/gKsxkW1NIDf77hYJwYhAqBMyqxzIS1UD03ZILNeVLwKtu85/HVnLvc3soaVvUrSxpF+zrxkE1MrY9DuBVLMDy8xtjDBH7JCphlYA9TZpXeuRkL4uUrmclbjDkrf8jVzbjmHwH1+6CxmHdX6+AZ4bBsw79+I70Wox5YMbOBE+W1Osw/30FRTA0EIi5UbDAODFBGAVUMrHxL6hw==
+ s=mail; bh=/3WwtHqylT8IIhoYSW54XHWZft2ihz0C4ITCY9fHaT8=;
+ b=T1Mnh226FlKbIoGNZ8r2DeZ3EOYr2iKmTAyg5ElPCTNKtitlDiVobTKWC6bqITv/BAH5OAkyYkxG+SmEYMoT52engXQnOFQRHzoTL2XlkavYTC97lXvnCSupBCpsLsCThh3f6xyXurWf8oM8hdeBfqeuIK3xmkwSPKLwyqLP3s4PB6TrKJixRTl2dbKa3X0uykphTHtvGNs0HkBgbIoeMnGdvP4v/xgxFj2L4JiMDceKuKpKOJbOjXgx0pG4t+WFEMiJWfp7rEkfNyWy5srLQSK5uc87lbl0x18sXuBYAaCq/4SLO4WciJpnwYPUuilr3lJud4MbiQ9Ym7iAefh4TQ==
 X-Virus-Scanned: Proofpoint Essentials engine
 Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11023134.outbound.protection.outlook.com [40.93.201.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 8BB25280079;
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id E3B35280070;
 	Tue,  1 Dec 2026 23:52:49 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ESU2czDbL0yFHhOHy4aufAuTsIxuMtLfrGPIisVzvaa/jrRDtO1zIjG5X6eEYWOlzPClQv10U0vncFkssaNKRV9SmcD1DGg9a5czTqNuRek24EwHNqgdjowF3jrMMkRyXzI0lo8hieQJgbeWQHz5K34o4EunEixOQ2+NhS8PcHtIORfuA4WripjqSzcQdNeSQGMDXdhfwTjyLXfNu/WdxopZDMN/jypb72R2Fqb8kHjWLp+xsmismoxDh8tdT5MEoK1B9iujVIaiAWLUxpysY78YptIaQ06AC4Iksgcm9n6Yd+Dxn/wLLbVEqNE1CUQGK1YeAgklpckC/QvbEgDO1w==
+ b=og/sjtRYije02lxhimzT4gFApgFMuDmyakzOm2zW8RIl7HAuzxUI7eyLtcrYP7en1RhpRVzymJmosXhJePXOkBZyFSJHEg8pO+DzJ0wtl9A4njKg2D77+pT/S+7d4ccUC66eTT2X/P/FSRdGEIsBhp4miJsXDNkqH52xHJmWejRSoUWT3jgxrTEk+fE4XE7Bx4EiVGLtC7ef1wp7syyUHYKk7T5c5s+Qk/rX9n/WSlh3GAnfhYcPMCYLBJYZTB5scYwrWuCM5uvW+FluiybRLLceAp1I7w7uTwK0kiUCKC8PZ90mDHf8VjEuGlyoniD9x0Vdqha93ZF9ru2x278fhw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tL+Dy1B/2dbLae50tR6A6qqnqhvZyzn/txWtaRMxXTE=;
- b=ZjlhrloAvHd+38eip0lsY5rvhMmp8gBqKSQsLy39WXuwH90rQIfX3xs4FatfT14UHcjkFZZGd40+IcWNjsb1Zz5+sz+jkdFki7mcgGCdIU7de+KDMKPYWvZntu3wTkqQ8OB4N0vQUpI72SfffSM9NJ6ju5rHa+xDbcD1geGcBfF28mrUMblvsexiOoSia/4ToZY4ZRlEGNPNWByndhTzgIwRJXlKTkexT6RplwfIZdkzQdESXsG2Yt3zaWtRcVumqkSSB0jt+p8zfaV2sHBLBrqbkbc1ntjwqPoSz8L3ZpWUiUOQTcwZQOQUvCYbfRT6Nh6s6I1QWAn3FZ5gQiDmBQ==
+ bh=/3WwtHqylT8IIhoYSW54XHWZft2ihz0C4ITCY9fHaT8=;
+ b=OTpV813LevfedY0fthBRRStEfdCVz2JSAgMP45UlKzGfUFaK6NUzByi0T4W3+2V8P6b6J+F8DB3+DvEyOo9YmbRkEpnFcw+4nYJH1U6qC5/Pltf40AGlx6fQptQN+/w2ApPgWc8powd8cnUuU4LH1VanfDK1N1Wvzc8yHavosy5SVr9Wg1wxB2/6jSZ4kTNZIaYPE72lz0KTOjCsC2DZU8vwJPJQo9LrQh6FWq3/fBIacFOmUomePfAtfbxttUqMtontkuYErnRT2oVa3HVTfU0TACtqfxP2Jb6t8+fYUyOPzJlO+GELpnVcBNMAZ2JtlkIGjIC8lPS9J1jLpqHx9w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
  dkim=pass header.d=sitime.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tL+Dy1B/2dbLae50tR6A6qqnqhvZyzn/txWtaRMxXTE=;
- b=l7bZMk5rzeyOZ8IMlz1xUfI9gldtc8ilMqmmDaG5av12UeR8iByX7AkGQNrZ9yRjWJLpjfUp3X0fDjF8ho1q8RfwTcUNVltBBhJ0YzI0iA5BbRiRh6XZbZQAc7Wst40ZcWw6zq84HtyFyIhDmRvV8GvSBAGPdEftllQkyw2V5vkkadeic76Lz1Z0WMXsE7C13+0RX4lzHhLmb4LuQw7D4coSvt6NcdEK9/DLpw3e3zTbs0XGI4V2GohcVbfnXHRVuD6YS5siGKEsc0U1LhdHP2oaYiR+GwCUoVOt6W4a8DYGSSkYeIOfcOECRIDNRx6i3fdZI+CKbSbb1GEnWO90wg==
+ bh=/3WwtHqylT8IIhoYSW54XHWZft2ihz0C4ITCY9fHaT8=;
+ b=0LbcjKQs6DtsbpHqRL39IuIxfPIhw6ZenaLLLO77LwSwlD2FbXz0xUiaCEk3/uUgY0WmFspnPuxM9Fn1aoLpt3LsjmOjGgyESFBOmFDQDtBkIO26V5WRiaf2XocymV7SWDimxfgknpxzBiVnc0ZH7IUkrqf9QGXa+4hP/Z+UZ+HxmdZbQtk66QBgtUE0ZnTyqVg4jilhHAkGVbnxbfaLHoae7WMz8snvACfmXgSBTo38DdCl2NI0zcFaJq/O77VMYqHY5k9gGHM4WAlT9cAdnsL27rck2AQ/9do6VezThgjqmAyfzweuuaZTmALOoCG6vKmZt3OJDi/qBYkqxTw8FA==
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  (2603:10b6:408:3bf::16) by SJ2PR20MB6330.namprd20.prod.outlook.com
  (2603:10b6:a03:502::11) with Microsoft SMTP Server (version=TLS1_2,
@@ -101,13 +101,13 @@ CC: "ivecera@redhat.com" <ivecera@redhat.com>, "vadim.fedorenko@linux.dev"
 	<netdev@vger.kernel.org>, "devicetree@vger.kernel.org"
 	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: [PATCH net-next v17 11/13] dpll: sit9531x: add support to adjust
- output phase
-Thread-Topic: [PATCH net-next v17 11/13] dpll: sit9531x: add support to adjust
- output phase
-Thread-Index: AQHdge75HQW/AVadLEGzJ18q86f4Fg==
+Subject: [PATCH net-next v17 12/13] dpll: sit9531x: add support to get phase
+ offset on the connected input
+Thread-Topic: [PATCH net-next v17 12/13] dpll: sit9531x: add support to get
+ phase offset on the connected input
+Thread-Index: AQHdge75pMYnOqsKFk6HZAUnwzU7LA==
 Date: Tue, 1 Dec 2026 23:52:08 +0000
-Message-ID: <20261201235202.97645-12-arouhi@sitime.com>
+Message-ID: <20261201235202.97645-13-arouhi@sitime.com>
 References: <20261201235202.97645-1-arouhi@sitime.com>
 In-Reply-To: <20261201235202.97645-1-arouhi@sitime.com>
 Accept-Language: en-US
@@ -118,47 +118,47 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=sitime.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|SJ2PR20MB6330:EE_
-x-ms-office365-filtering-correlation-id: 6f949d89-8d00-4fbc-ae12-08df5006334c
+x-ms-office365-filtering-correlation-id: d2215dad-9aa5-45bf-71fa-08df500633aa
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|10067099003|260925021311599003|56012099006|5023799004|260925021911599003|260925022911599003|261022075727099003|261026121527099003|261021123027099003|261022113327099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|22082099003|18002099003|6133799003|3023799007;
+ BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|10067099003|56012099006|5023799004|261022075727099003|261026121527099003|261022115727099003|261021123027099003|261021135927099003|261022113327099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|22082099003|18002099003|6133799003|3023799007;
 x-microsoft-antispam-message-info:
- EYV1PlZKP9TD2KrWK5iJo785P5LMg5Y8cfun/RHyCXWEQLQlYhCGzo3apKiLm23PIZgKWYSRmmVgXiRx1X6adVfb0ocIzkDrdp+fvKY63ws2Y3SdbZ+Ehjys1e4jUcvtvbCU9JQZ5Lh66XUbqU/AjcYl7ePrXlxkXoNTmrCg9ZFUAdKPoWEP+AnhEmTyj/UtfVLyqLKJEVkpR0PoKs80FUsUHMW7WXhEA8qzK7r/xuMvMXOzI19t05YDFvbomNRe0+Nq2QZpyZw+lMnu6Kr9o4NpfTtMqp48L4dCVQDRUutrc7YY46OsUjZoxp0oec3+THRU8yUd9uUCweZSlXKosZjwbmC51kdmD/nQRiKKLqTY5nltH019nr1YFeGPLtm83Ifa7ZG1TmtUtlSP1h/E1ku5QArFO/CyjlymGzWTFri64WyFCKeJVy99AHLFxxvAQSbnmnnxxIraYb/w0KectAM4tg/1Nr1v6PNhzofXq/wSiUpPHZwKLTFB4Dj1e0AkJt4aSWhUEhX4QUT0AzuiTDvHIFWlw16bVJihlxjK/2KPi4D4mvcKdQttO5BtszItCb0HGLuMsG37PFpEuxbLQDM7pI7DPQSqRBEETe7orI3Y0DIvwwmVP817xItNqIyZgyW2drgLVDSFijExydHlde7DlM+1nBFJ0JVBDRQA9XwwsHXjm0OMajmwQdltkZQn2Rt84ScwgGg8tpRtyuRlMsH9/Sj5Y1/UfilIyGrAxvo=
+ MIFd16GblUGx8/kighNgx17x8ZgQpQRxtItLJz2RuezvI2pJlMgGI4hcNuKf2bqHFtHMSK2BhPqXT/2EW6SZePzEhGOlCAVFmOlUBNIO65JwK4xsRAAX0FPKTsa3zQKS7T13vsu19qP+0cOfvwmtONOp39IrScprW9TkuMRSVJwQnpYbDvh3NfmyUvr99XgCCaQERsmad2HSPuXRf6G/Mj5/NgHa5w/QNTaO1dKIKIeH4B1RvHMdyKO64kvzGcxn5qzsayo4D5dBn6Wbj2xUU72pP+MvL6ZlpwBmg2DCjXCx6020+GvK5do0s5tUV0uUligb9PGOWqQLvqZqNqXh2I40t1Dt7cihrOOFJUxSb+r6XsFbag0nvTXi8ALsLRyk3Mz/VRFHxVlTSY87io6oY/sq51C73BKAoDtZKHxhT3oGxzCjpWYe3JI9M3vuK1rg5S3rTSPrrN1QK7gXs2J2f2qISsmVhOleQMFwda69RApNcjOcc6POeE764O5xzHvyzgAez4aWqkupPoz2Pe6p10eRUt1eun+bebDdXHtBHwJdJ9/0cey2RSy3EiG43KMhV9hsaPRg2S6Y0mNIOsNcx31hzwA+uA814igI3JApO+RcWRt3USRwQYG7tOUSHYoR/Sma/uXSWVw3uEYw12B6+rli5ja2ZOu5FhlLkVyzLGnb+D8BL2NJjvNovBsgWlWg4KsLsBKPrK7wJ68bRS7r4DbH5EXocroXXeyttAjKaCI=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(10067099003)(260925021311599003)(56012099006)(5023799004)(260925021911599003)(260925022911599003)(261022075727099003)(261026121527099003)(261021123027099003)(261022113327099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(10067099003)(56012099006)(5023799004)(261022075727099003)(261026121527099003)(261022115727099003)(261021123027099003)(261021135927099003)(261022113327099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?CIGr0fMw4tU0UJQjBpy2YF6R21MhTnoAysk/2+ZLt6PYTjJBK2PeIbKaFg?=
- =?iso-8859-1?Q?0JPXt8xasNHuUwA87AiOjvJ8CVwRD8Tf+CwNcmO61FOTePyJkXJNKgkZYH?=
- =?iso-8859-1?Q?Nxn6mLqjCELTz7JyEAehKnQpmQroZ8VjVFmJ25AVSQryrV/MYkihoW6Y0U?=
- =?iso-8859-1?Q?Umhn0qC0KZu9iauqpSV/A0ebhTBZQsZrPJ+Sh3fz81Ek3opW3jPpmWNmkG?=
- =?iso-8859-1?Q?VglE4z28P3fjwQA+AARVxpd4a2GkoAps6JKVZ21PT2N9Lsswuv1B0XGKXP?=
- =?iso-8859-1?Q?4EKYAnNQcARP4igRyi08tBOYrHVYWke8QPqVvuv8A6c/ufB5STm3OVKLjo?=
- =?iso-8859-1?Q?eUFFvMqkkhjbssbVUypdowrvB2jOOnTwauKGlQgAPF4yRzgQ48F+yK2lGG?=
- =?iso-8859-1?Q?iWl6U9yo3w3V2eXCeTnrvJ2OBZE6289eOr2xfJ/avhjTvt70gP633QmCP4?=
- =?iso-8859-1?Q?vyx6mhLY5gW41Nsv7QODXJoK/F9wDbkaINbmCNBQQl6BGnAABxKq6u27fZ?=
- =?iso-8859-1?Q?9X11v3OrLC9iFHL4iRN2BxA7tyNkrUJeU6xzsoaWVLSfwJOaLOuvZ+b/h6?=
- =?iso-8859-1?Q?SJBylWZsUZotd4qVGMy6C2ppPXcHJUa/SpKl1irgWszjUt9Gr/nIpsdDsU?=
- =?iso-8859-1?Q?z9eC4qmkc2frjWsPvOt1w5Zak1amLN7B4DgLUreUxq5SBhVtjWL5rEdA5x?=
- =?iso-8859-1?Q?svdVYG7KbCt5aWbSs+/irJyHMBoAcfYFkpD4poRD1mLuUqMBOd/K3WOuhV?=
- =?iso-8859-1?Q?9YboRkhBFyPH3ncMqqiI1Dc6dHi9Zj9WmAn/OX7SmbXeINgRUCvYmxR6XA?=
- =?iso-8859-1?Q?UJtyiFzmiqxA/aZ1NGWj63kUY1qJsjyAfWRTesZ/bHv05hOHxUSh19a8L0?=
- =?iso-8859-1?Q?ITTlXiaVfldnMVmZab0UVhYGYVpcx+VYsXLwpOvj5iRosYEWu41V4g+tdM?=
- =?iso-8859-1?Q?HUSmmmcdKQdon8EjUhIQyrWqpNNMFsqK05L4Z97UA9ao6oYoaiKz7NBT6D?=
- =?iso-8859-1?Q?s8b5poPM5c4CHPx6ZpKyrOtd/m8wBkh8x7QLAYMjXLQSzMI+AlsgcBkPeI?=
- =?iso-8859-1?Q?EurZAfnUWXM19Ppo4/In7pKyIufb1JYP0xIFbUSrKHFgX8Vvbvx1Jvz5js?=
- =?iso-8859-1?Q?5SluI7+v51a8Er2zu1phk970PutM4EeB5o+MrFwvD8pkydSLZhGFQ5n5Kj?=
- =?iso-8859-1?Q?CKPK5B/jwZfQf+QNV28sikwWtS3v7PFXyyupjEWwwrQD1v+Fi0sRsu3oec?=
- =?iso-8859-1?Q?Z9qJiXisWzjqkdcZNs18A69goDjwviWn0XemQcOtzuU7HyiUeIhpSEtjkF?=
- =?iso-8859-1?Q?SOyHZd+QXYwKdH/4eTm3C37qHxP5SHXznQg0Sx4JqI/0c8QiVPo6VZRnZs?=
- =?iso-8859-1?Q?qQCvIRj22XjUJPT4Re9r3eeo8biYsv522/trIxZ/cnVmWJYM9Gj63JHWg7?=
- =?iso-8859-1?Q?AXzvv/KQVmOwRPofg/UOIT/VmU/PX58J7vC8edoXqAaaT7cmqPYxNLBADw?=
- =?iso-8859-1?Q?bVbzKqpN1yy3SPF1xwOZmhrC7nxTVuceSe5+EqAtt0J3Gn37Nu6Xz24S8X?=
- =?iso-8859-1?Q?9v7KHuGnIiaPHB4gjG+kUNrxj57rm4l7Bzbm1tyhwzrrN8pa+NWiBJESCm?=
- =?iso-8859-1?Q?v9S8SdTwJqgeUwzupH/b5wwgkGSdKvn5NrhAFXr9GmNN1wtPIcm/sOnF2B?=
- =?iso-8859-1?Q?ARrlXxVZoje6Ny4qW9t4yGLk1V4M8KWxOSyOHHguEt6+b2STLr3S5n+pHR?=
- =?iso-8859-1?Q?uFsJR5ZRqgMa2Z5K7MOe9JfnP8+RFdhljGeeZBE5DKaA4Y?=
+ =?iso-8859-1?Q?AMeEydfIKLOdEZ83C6aL9q70Fu9ynx20nTSMr2hEwEGcIKyLj8H2c+aFn7?=
+ =?iso-8859-1?Q?srn2fJHq6FeRCApqQaXLpQ7qAA6BPQ6T5uDUtQO01ahBi+/4WTREng0Fss?=
+ =?iso-8859-1?Q?6eCLWKxAJT2B0q67tl1YEXW/lcreobeSErrEyZc0AJ1pwXB28RcQP6PtNV?=
+ =?iso-8859-1?Q?WzC5AuZHSBw58fSkOGAEvnVlt3ILQL4BU8ZCUrGIN8AjwFPTh14plmEwht?=
+ =?iso-8859-1?Q?2/vC9ERlBLYNTsCf1fYNgnBLb4hCby7R4zg7/g/QortkdSbTTg09/JZBzV?=
+ =?iso-8859-1?Q?GFO060bPxpygGP8ks+67IqoOwh0PnldtwGD0WqfRlhsNU8otUHu+CaQsrM?=
+ =?iso-8859-1?Q?oDbjbHG7GHqFvHvI95MygMxo7YHAjLmFfrO/Gd2z3L78FaNwSH1IAbZXOi?=
+ =?iso-8859-1?Q?rZYVRUNbP4cEjzlbHxcbpwIW2uYU7N+N64q1iuFj7wUS9S437mvxLbidrq?=
+ =?iso-8859-1?Q?8MWItEgPfmnegzaZ1I1gZStsNSZasbpUlC9DVPneZ3N0j6ZnF83UckZcc6?=
+ =?iso-8859-1?Q?/+CyrqDjCXcFng8zBalGgajS68tWdsB77ni+REYNGfW6fa6u+qefezJzF2?=
+ =?iso-8859-1?Q?F6HHxp9G+tfYp4Vww2dKmqSdjKTDCFQskkZDNTPFBPdL19xyYsnaQIBmjW?=
+ =?iso-8859-1?Q?vFyo9ekGugHkf0UIUxOK/5z+Ytiei0t7zb+sg8WZ9hrKSSbSJ93puymylv?=
+ =?iso-8859-1?Q?LwKG0Jg69KNEBXSwBjTCdd8BDnXTuy2C69f8K+7Ma1aBJacN3aSYrQWx8f?=
+ =?iso-8859-1?Q?DlVxla4wcC9I89FmC6br99Xxa6w+TgPkUmar0/e+QGxk+WZUtfd0WpM0GI?=
+ =?iso-8859-1?Q?Xa9L0F7rZ2r0yUxJSeH6mAUBkmXEjgT5NAKDMOrdT29DseEw5x9iMBlixP?=
+ =?iso-8859-1?Q?yP2TAqr3k44fKmvubPbUQlFCnP2w8/YTp48FEVRwu0o/Tpxy3TY/uP5KAM?=
+ =?iso-8859-1?Q?BMZLh0P6BsX8FUQQTVbXB4Y0yEn0SZVn2dtTrosiad9N+Ch5CMYxrBjOYA?=
+ =?iso-8859-1?Q?khg/BoRjhIkvKJEBT6bHywrho02NiulweL3brUE89kziCjfmlyk3fEUSgJ?=
+ =?iso-8859-1?Q?AbnVkYPocrwOlhMLoaEYkGKzUyDtzTvBc1YlkcCIU+PtVy9HWgkQXbFUOB?=
+ =?iso-8859-1?Q?9xxIE5fjyVfpBe4jSX76+KVWccRWnIvO7qhWhA0D3gaq2fLpfGnsPCsewM?=
+ =?iso-8859-1?Q?iFw0WmhWx/myVCZsQLzAzFYzQ0EitZ7o5yT6RE7kxbNVSZQRF2bgz2Onkr?=
+ =?iso-8859-1?Q?cNidGIPmF77aDsgJYYtM7xCH8bujBvdvKv7Za5/MMcUOI3zpMkkImHeOFh?=
+ =?iso-8859-1?Q?HYmWveJANtd200hkTQLOqFR/koy0L+xDbaq2NhLVnV2xi0zIBh572pwR29?=
+ =?iso-8859-1?Q?6StGavup/ZmG50lnw6fZYp2iV+N/uWll4M7UHRH/dSCr36NieIVrnIAGAS?=
+ =?iso-8859-1?Q?IsNtG+K0cn2hjHgmg1E8iaDdP34qo5o/N5I3o9ozNgisbPAlPJ89VHKzR8?=
+ =?iso-8859-1?Q?r/JzMy3wXFD4LuBlHldkX3micfxdcS+ra21rl8n8gPhqIpG5/KHVLP1xS3?=
+ =?iso-8859-1?Q?4piykinsWygT2HrBW1/jxkwMCQO+Dd9E2hj5GNWbom38PiRyg7GpFwAcaE?=
+ =?iso-8859-1?Q?4e5YF/JuN2rF+ow7RFod9UcKl0EIFVGeMkZfN4Av2m9DgAv+esZP2fr7fO?=
+ =?iso-8859-1?Q?y+LKyGCZ67q5ayWQmhDHCdux59pph3jzaqSD5zN9puVroXr9s2ccci47XV?=
+ =?iso-8859-1?Q?WjEVTb9ISRw999oOT4ZtD/QBIFAqgFJPxHWAKDpa7OWLP9?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -171,80 +171,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	fwtZZo0fXARbkXvXuvaB4Hyo7nmHcZdP9oTPmPbZwwR7rHM+PtVAbsNzBW6yPtw9AmddtSMbdzxQoN1083f0v4CEQfad8RyRIdNY1svFR8Wy58rOjd1L9qxYd2RchAeaCwZByNNnb1p8vvxJz2C/5QVbfTJ1opcbFgvwwiPVWVL3XtiEw/UvZym3wzxVrg8cZJvM4yb2eJPlGd6WwX/+fE18ADrziqGZSG8v9vAeU0zCxyIPXKHlhxX38CM2WNMWnfXJYjXp0JT9Zac1rnAQZRISyX47tJbrD/UC5qrigV8L+6BePDJ67FWUcxA/bsq5wcbgMZzpKy+z4La8sopnTg==
+	ebCE0Y5jMsgsIqjIq0JHT4VoZAMybTmqPBj4QIKVGhwtcU83qi2F4JB9nu0L4fW+0k5it6Gb1bKmxX+19H/mD4ttwKbovD/72SuHL+wERNaU5PBIKaTP57mkLESRR45icYdMNK5M1b1MqLU7vJ/yv2iiB5x5oEXEAXMle8NmxzSrkak8hzdsXkgr9fdTaiPH+SJMqP8rROeeyoNm3lMY9vPfPUWykqfm9KU+8Ou4QUa20BTjeB1ljMuiPLUr5W8wJtWQ1+FyFADXLhbBjigRh2qYo9NxiWAKsgeN/DiSwBxiGRVNT34noSjtlasQ8Gfrd29BvNopmwrwr0vKu8dUlg==
 X-OriginatorOrg: sitime.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f949d89-8d00-4fbc-ae12-08df5006334c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:52:08.1908
+X-MS-Exchange-CrossTenant-Network-Message-Id: d2215dad-9aa5-45bf-71fa-08df500633aa
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:52:08.6881
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: fPnDvilBgcLlr5AS23Uilgc3Sji22MHC7qkRUdxC05NXQKkezZP4fqWzUB60rn3V1DFnW8Gw7q1ZfDRVio1Jlw==
+X-MS-Exchange-CrossTenant-userprincipalname: 4awrEQWWYMj7+qpVcq86Siuurl8kkBdM9TCMWODA/YnIQa20qwUFdTB/F8bsjqM9Iu8hoavhfgBG8IPnM3upEA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR20MB6330
-X-MDID: 1796169170-i_i9d8Sz_Tdy
+X-MDID: 1796169170-PEwJ_Y1vSoNY
 X-PPE-STACK: {"stack":"us1"}
 X-MDID-O:
- us1;ut7;1796169170;i_i9d8Sz_Tdy;<arouhi@sitime.com>;ba04557de9d2da8490f5f1e6de07b967
+ us1;ut7;1796169170;PEwJ_Y1vSoNY;<arouhi@sitime.com>;ba04557de9d2da8490f5f1e6de07b967
 X-PPE-TRUSTED: V=1;DIR=OUT;
 
 From: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
 =0A=
-Shift an output in time against the other outputs of its PLL. A delay is=0A=
-a coarse count of VCO cycles plus a 3-bit fine field in 30 ps steps, so=0A=
-the grid depends on the PLL's rate; the driver programs the nearest=0A=
-point and the getter reports what the registers hold.=0A=
+Report the phase difference between a PLL's reference and the PLL, read=0A=
+from the on-chip time-to-digital converter through the debug window as=0A=
+the documented procedure does. A read latches a sample and returns the=0A=
+previous one, so each sample is read three times. The sign bit is set=0A=
+when the reference edge comes first: a negative offset.=0A=
 =0A=
-The range advertised to the core, +/-1 ms at 1 ps granularity, bounds a=0A=
-request, not the delay the registers hold. An advance is held as the=0A=
-complementary positive delay within the output period, and a stored=0A=
-delay is reported in the form nearer to zero. A delay alone takes a=0A=
-small-change update and is applied by the PLL's phase flush, or by a PLL=0A=
-restart where the configuration has the flush off; both restart the=0A=
-divider phase of the PLL's outputs. A rate change encodes the delay=0A=
-again for the new period, in the divider's programming window.=0A=
+The offset is sampled when the core builds a pin message, including the=0A=
+poll's change notifications, not on every tick: a sample is several=0A=
+dozen transfers per PLL. A sample that cannot be taken, on a bus error=0A=
+or with the output loops open, is an absent attribute.=0A=
 =0A=
-The poll and removal apply a delay waiting for its re-time or update and=0A=
-finish a flush left partly done. A waiting delay, or Fref * DIVN outside=0A=
-the PLL's VCO band, has no value and the core leaves the attribute out;=0A=
-a delay whose flush is pending is reported.=0A=
+Only the input the part feeds the PLL has an offset. Any other pin, a=0A=
+PLL without a reference, a PLL that drives no enabled output or whose=0A=
+Fref * DIVN is outside its VCO band returns -ENODATA and the core leaves=0A=
+the attribute out. The XO pin has none: it is the frequency base of=0A=
+every PLL.=0A=
 =0A=
-Suggested-by: Ivan Vecera <ivecera@redhat.com>=0A=
+The debug taps moved for a sample are put back after it; a restore that=0A=
+fails is retried by the poll, at removal and on the probe failure path,=0A=
+which now runs the same retries as removal.=0A=
+=0A=
 Signed-off-by: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
 Co-developed-by: Ali Rouhi <arouhi@sitime.com>=0A=
 Signed-off-by: Ali Rouhi <arouhi@sitime.com>=0A=
 ---=0A=
- drivers/dpll/sit9531x/core.c | 862 ++++++++++++++++++++++++++++++++---=0A=
- drivers/dpll/sit9531x/core.h |  35 ++=0A=
- drivers/dpll/sit9531x/dpll.c | 130 +++++-=0A=
- drivers/dpll/sit9531x/prop.c |  16 +=0A=
- drivers/dpll/sit9531x/regs.h |  29 ++=0A=
- 5 files changed, 1009 insertions(+), 63 deletions(-)=0A=
+ drivers/dpll/sit9531x/core.c | 353 +++++++++++++++++++++++++++++------=0A=
+ drivers/dpll/sit9531x/core.h |  12 ++=0A=
+ drivers/dpll/sit9531x/dpll.c | 110 +++++++++++=0A=
+ drivers/dpll/sit9531x/regs.h |  19 ++=0A=
+ 4 files changed, 436 insertions(+), 58 deletions(-)=0A=
 =0A=
 diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c=0A=
-index 3316e3761e16..96d317c9bf37 100644=0A=
+index 96d317c9bf37..1f4ed3365ffe 100644=0A=
 --- a/drivers/dpll/sit9531x/core.c=0A=
 +++ b/drivers/dpll/sit9531x/core.c=0A=
-@@ -246,6 +246,23 @@ static int sit9531x_write_pll_close(struct sit9531x_de=
-v *sitdev, u8 pll_idx,=0A=
- 						 offset), val);=0A=
+@@ -263,6 +263,28 @@ static int sit9531x_update_pll_close(struct sit9531x_d=
+ev *sitdev, u8 pll_idx,=0A=
+ 	return rc;=0A=
  }=0A=
  =0A=
-+static int sit9531x_update_pll_close(struct sit9531x_dev *sitdev, u8 pll_i=
-dx,=0A=
-+				     u8 offset, u8 mask, u8 val)=0A=
++/*=0A=
++ * Restore the debug taps a phase-offset read changed. The PLL page's debu=
+g=0A=
++ * window must already be open.=0A=
++ */=0A=
++static int sit9531x_tap_restore(struct sit9531x_dev *sitdev, u8 pll_idx)=
+=0A=
 +{=0A=
-+	u8 attempt;=0A=
++	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
 +	int rc;=0A=
 +=0A=
-+	for (attempt =3D 0; attempt < SIT9531X_CLOSE_TRIES; attempt++) {=0A=
-+		if (attempt)=0A=
-+			usleep_range(1000, 2000);=0A=
-+		rc =3D sit9531x_update_pll_u8(sitdev, pll_idx, offset, mask, val);=0A=
-+		if (!rc)=0A=
-+			break;=0A=
-+	}=0A=
++	rc =3D sit9531x_write_pll_close(sitdev, pll_idx,=0A=
++				      SIT9531X_PLL_REG_DBG_READ_CODE,=0A=
++				      chan->tap_read_code);=0A=
++	if (!rc)=0A=
++		rc =3D sit9531x_write_pll_close(sitdev, pll_idx,=0A=
++					      SIT9531X_PLL_REG_DBG_WRITE_CODE,=0A=
++					      chan->tap_write_code);=0A=
++	if (!rc)=0A=
++		chan->tap_pending =3D false;=0A=
 +=0A=
 +	return rc;=0A=
 +}=0A=
@@ -252,1467 +258,661 @@ dx,=0A=
  static void sit9531x_input_get_regs(const struct sit9531x_dev *sitdev,=0A=
  				    u8 index,=0A=
  				    unsigned int *force_reg,=0A=
-@@ -1683,6 +1700,72 @@ static int sit9531x_pll_small_update(struct sit9531x=
-_dev *sitdev, u8 pll_idx)=0A=
- 				     SIT9531X_SMALL_UPDATE_CMD);=0A=
+@@ -860,12 +882,16 @@ static int sit9531x_prio_prg_commit(struct sit9531x_d=
+ev *sitdev)=0A=
+ 	return 0;=0A=
  }=0A=
  =0A=
-+static int sit9531x_pll_small_update_close(struct sit9531x_dev *sitdev,=0A=
-+					   u8 pll_idx)=0A=
-+{=0A=
-+	return sit9531x_write_pll_close(sitdev, pll_idx,=0A=
-+					SIT9531X_PLL_REG_SMALL_UPDATE,=0A=
-+					SIT9531X_SMALL_UPDATE_CMD);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Undo a phase flush: restore the trigger select and the flush enable of =
-@plls=0A=
-+ * from @armed.=0A=
-+ */=0A=
-+static int sit9531x_phase_flush_undo(struct sit9531x_dev *sitdev,=0A=
-+				     bool ctrl_back, u8 ctrl, u8 plls, u8 armed)=0A=
-+{=0A=
-+	const u8 en =3D SIT9531X_PLL_PHFL_ON_DEMAND_EN;=0A=
-+	int rc =3D 0, ret;=0A=
-+	u8 i;=0A=
-+=0A=
-+	if (ctrl_back) {=0A=
-+		rc =3D sit9531x_write_close(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1,=0A=
-+					  ctrl);=0A=
-+		sitdev->flush_ctrl_pending =3D !!rc;=0A=
-+		sitdev->flush_ctrl =3D ctrl;=0A=
-+		/* Re-arm after the select is back; the trigger may stay set */=0A=
-+		if (rc) {=0A=
-+			sitdev->flush_arm_pending |=3D plls;=0A=
-+			sitdev->flush_armed &=3D ~plls;=0A=
-+			sitdev->flush_armed |=3D armed & plls;=0A=
-+			return rc;=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		if (!(plls & BIT(i)))=0A=
-+			continue;=0A=
-+		ret =3D sit9531x_update_pll_close(sitdev, i,=0A=
-+						SIT9531X_PLL_REG_PHFL_CTRL, en,=0A=
-+						(armed & BIT(i)) ? en : 0);=0A=
-+		if (!ret)=0A=
-+			ret =3D sit9531x_pll_small_update_close(sitdev, i);=0A=
-+		if (ret) {=0A=
-+			sitdev->flush_arm_pending |=3D BIT(i);=0A=
-+			sitdev->flush_armed &=3D ~BIT(i);=0A=
-+			sitdev->flush_armed |=3D armed & BIT(i);=0A=
-+			if (!rc)=0A=
-+				rc =3D ret;=0A=
-+		} else {=0A=
-+			sitdev->flush_arm_pending &=3D ~BIT(i);=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_phase_flush_undo_retry(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	if (!sitdev->flush_ctrl_pending && !sitdev->flush_arm_pending)=0A=
-+		return 0;=0A=
-+=0A=
-+	return sit9531x_phase_flush_undo(sitdev, sitdev->flush_ctrl_pending,=0A=
-+					 sitdev->flush_ctrl,=0A=
-+					 sitdev->flush_arm_pending,=0A=
-+					 sitdev->flush_armed);=0A=
-+}=0A=
-+=0A=
- /*=0A=
-  * Realign the PLL's output dividers with the on-demand phase flush (PHFL)=
-, or=0A=
-  * restart the PLL when its profile has PHFL off (PLL page 0x47 bit 7 clea=
-r), as=0A=
-@@ -1691,24 +1774,36 @@ static int sit9531x_pll_small_update(struct sit9531=
-x_dev *sitdev, u8 pll_idx)=0A=
-  */=0A=
- static int sit9531x_output_phase_flush(struct sit9531x_dev *sitdev, u8 pll=
-_idx)=0A=
- {=0A=
--	u8 ctrl, orig, phfl, armed_mask =3D 0, parked =3D 0, i;=0A=
-+	u8 ctrl, orig =3D 0, phfl, armed_mask =3D 0, parked =3D 0, touched, i;=0A=
-+	bool ctrl_back =3D false, armed_here =3D false, fired =3D false;=0A=
- 	int rc, ret;=0A=
- =0A=
-+	/*=0A=
-+	 * Retry a pending undo first so the reads below see the profile's=0A=
-+	 * settings.=0A=
-+	 */=0A=
-+	rc =3D sit9531x_phase_flush_undo_retry(sitdev);=0A=
-+	if (rc)=0A=
-+		goto out;=0A=
-+=0A=
- 	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_CONFIG47,=
+-/*=0A=
+- * Four registers carry a nibble per lane: loss of signal and the fine and=
 =0A=
- 				  &phfl);=0A=
- 	if (rc)=0A=
--		return rc;=0A=
--	if (!(phfl & SIT9531X_PLL_CONFIG47_PHFL_EN))=0A=
--		return sit9531x_write_pll_u8(sitdev, pll_idx,=0A=
--					     SIT9531X_PLL_REG_DIRECTIVES,=0A=
--					     SIT9531X_PLL_DIRECTIVE_RESTART);=0A=
-+		goto out;=0A=
-+	if (!(phfl & SIT9531X_PLL_CONFIG47_PHFL_EN)) {=0A=
-+		rc =3D sit9531x_write_pll_u8(sitdev, pll_idx,=0A=
-+					   SIT9531X_PLL_REG_DIRECTIVES,=0A=
-+					   SIT9531X_PLL_DIRECTIVE_RESTART);=0A=
-+		fired =3D !rc;=0A=
-+		goto out;=0A=
-+	}=0A=
- =0A=
- 	/* Only the target PLL keeps on-demand flush enabled for the pulse. */=0A=
- 	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
- 		rc =3D sit9531x_read_pll_u8(sitdev, i, SIT9531X_PLL_REG_PHFL_CTRL,=0A=
- 					  &phfl);=0A=
- 		if (rc)=0A=
--			return rc;=0A=
-+			goto out;=0A=
- 		if (phfl & SIT9531X_PLL_PHFL_ON_DEMAND_EN)=0A=
- 			armed_mask |=3D BIT(i);=0A=
- 	}=0A=
-@@ -1721,18 +1816,19 @@ static int sit9531x_output_phase_flush(struct sit95=
-31x_dev *sitdev, u8 pll_idx)=0A=
- 					    SIT9531X_PLL_REG_PHFL_CTRL,=0A=
- 					    SIT9531X_PLL_PHFL_ON_DEMAND_EN, 0);=0A=
- 		if (rc)=0A=
--			goto unpark;=0A=
-+			goto undo;=0A=
- 		rc =3D sit9531x_pll_small_update(sitdev, i);=0A=
- 		if (rc)=0A=
--			goto unpark;=0A=
-+			goto undo;=0A=
- 	}=0A=
- =0A=
-+	armed_here =3D true;=0A=
- 	rc =3D sit9531x_update_pll_u8(sitdev, pll_idx,=0A=
- 				    SIT9531X_PLL_REG_PHFL_CTRL,=0A=
- 				    SIT9531X_PLL_PHFL_ON_DEMAND_EN,=0A=
- 				    SIT9531X_PLL_PHFL_ON_DEMAND_EN);=0A=
- 	if (rc)=0A=
--		goto disarm;=0A=
-+		goto undo;=0A=
- =0A=
- 	/*=0A=
- 	 * Write the update register whole; a read-modify-write skips the write=
-=0A=
-@@ -1740,21 +1836,19 @@ static int sit9531x_output_phase_flush(struct sit95=
-31x_dev *sitdev, u8 pll_idx)=0A=
- 	 */=0A=
- 	rc =3D sit9531x_pll_small_update(sitdev, pll_idx);=0A=
- 	if (rc)=0A=
--		goto disarm;=0A=
-+		goto undo;=0A=
- =0A=
--	/*=0A=
--	 * Select the in-register phase trigger; the register also holds the OEb=
-=0A=
--	 * bits.=0A=
--	 */=0A=
-+	/* Select the in-register phase trigger, preserving the OEb bits. */=0A=
- 	rc =3D sit9531x_read_u8(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1, &ctrl);=0A=
- 	if (rc)=0A=
--		goto disarm;=0A=
-+		goto undo;=0A=
- =0A=
- 	orig =3D ctrl & ~SIT9531X_DIVO_PHASE_TRIG;=0A=
- 	ctrl =3D orig | SIT9531X_DIVO_PHASE_SEL_REG;=0A=
-+	ctrl_back =3D true;=0A=
- 	rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1, ctrl);=0A=
- 	if (rc)=0A=
--		goto restore;=0A=
-+		goto undo;=0A=
- =0A=
- 	/*=0A=
- 	 * No delay between set and clear; one I2C transfer is longer than the=0A=
-@@ -1763,47 +1857,26 @@ static int sit9531x_output_phase_flush(struct sit95=
-31x_dev *sitdev, u8 pll_idx)=0A=
- 	rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1,=0A=
- 			       ctrl | SIT9531X_DIVO_PHASE_TRIG);=0A=
- 	if (rc)=0A=
--		goto restore;=0A=
-+		goto undo;=0A=
- =0A=
- 	/*=0A=
- 	 * Clear the trigger with the register trigger still selected, as=0A=
--	 * Dely_program_output.py does; the select goes back after it.=0A=
-+	 * Dely_program_output.py does; the select goes back in the undo.=0A=
- 	 */=0A=
- 	rc =3D sit9531x_write_close(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1, ctrl);=
-=0A=
--=0A=
--restore:=0A=
--	ret =3D sit9531x_write_u8(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1, orig);=0A=
-+	fired =3D !rc;=0A=
-+=0A=
-+undo:=0A=
-+	touched =3D parked;=0A=
-+	if (armed_here && !(armed_mask & BIT(pll_idx)))=0A=
-+		touched |=3D BIT(pll_idx);=0A=
-+	ret =3D sit9531x_phase_flush_undo(sitdev, ctrl_back, orig, touched,=0A=
-+					armed_mask);=0A=
- 	if (ret && !rc)=0A=
- 		rc =3D ret;=0A=
- =0A=
--disarm:=0A=
--	/*=0A=
--	 * Restore the profile's flush enable; an armed flush re-flushes every=0A=
--	 * output divider of this PLL on the next trigger.=0A=
--	 */=0A=
--	if (!(armed_mask & BIT(pll_idx))) {=0A=
--		ret =3D sit9531x_update_pll_u8(sitdev, pll_idx,=0A=
--					     SIT9531X_PLL_REG_PHFL_CTRL,=0A=
--					     SIT9531X_PLL_PHFL_ON_DEMAND_EN, 0);=0A=
--		if (!ret)=0A=
--			ret =3D sit9531x_pll_small_update(sitdev, pll_idx);=0A=
--		if (ret && !rc)=0A=
--			rc =3D ret;=0A=
--	}=0A=
--=0A=
--unpark:=0A=
--	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
--		if (!(parked & BIT(i)))=0A=
--			continue;=0A=
--		ret =3D sit9531x_update_pll_u8(sitdev, i,=0A=
--					     SIT9531X_PLL_REG_PHFL_CTRL,=0A=
--					     SIT9531X_PLL_PHFL_ON_DEMAND_EN,=0A=
--					     SIT9531X_PLL_PHFL_ON_DEMAND_EN);=0A=
--		if (!ret)=0A=
--			ret =3D sit9531x_pll_small_update(sitdev, i);=0A=
--		if (ret && !rc)=0A=
--			rc =3D ret;=0A=
--	}=0A=
-+out:=0A=
-+	sitdev->chan[pll_idx].flush_pending =3D !fired;=0A=
- =0A=
- 	return rc;=0A=
- }=0A=
-@@ -1877,7 +1950,7 @@ static int sit9531x_output_divo_write(struct sit9531x=
-_dev *sitdev, u8 out_idx,=0A=
- 	int rc, j, rb_rc;=0A=
- 	u8 written =3D 0;=0A=
- =0A=
--	*back =3D false;=0A=
-+	*back =3D true;=0A=
- =0A=
- 	slot =3D info->clkout_map[out_idx];=0A=
- =0A=
-@@ -1904,6 +1977,7 @@ static int sit9531x_output_divo_write(struct sit9531x=
-_dev *sitdev, u8 out_idx,=0A=
- 	msb_old =3D old_bytes[4];=0A=
- 	divo_bytes[4] |=3D msb_old & 0xFC;=0A=
- =0A=
-+	*back =3D false;=0A=
- 	for (j =3D 0; j < 5; j++) {=0A=
- 		rc =3D sit9531x_write_u8(sitdev,=0A=
- 				       SIT9531X_REG(page, base_reg - j),=0A=
-@@ -1962,12 +2036,361 @@ static int sit9531x_output_divo_read(struct sit953=
-1x_dev *sitdev, u8 out_idx,=0A=
- 	return *divo ? 0 : -ENODATA;=0A=
- }=0A=
- =0A=
-+/*=0A=
-+ * Phase adjust is a 34-bit coarse delay in VCO cycles plus a 3-bit fine d=
-elay=0A=
-+ * in 30 ps steps, in bytes PROG6..PROG2. PRG_RST_DELAY is unsigned, so an=
-=0A=
-+ * advance is written as T_out - |phase|.=0A=
-+ */=0A=
-+=0A=
-+/* Register of byte @i (PROG6 first) of an output's PRG_RST_DELAY block. *=
-/=0A=
-+static unsigned int sit9531x_output_prg_reg(struct sit9531x_dev *sitdev,=
-=0A=
-+					    u8 out_idx, u8 i)=0A=
-+{=0A=
-+	u8 slot =3D sitdev->info->clkout_map[out_idx];=0A=
-+	u8 page =3D (slot > SIT9531X_PAGE_OUTSYS0_SLOT_MAX) ?=0A=
-+		  SIT9531X_PAGE_OUTSYS1 : SIT9531X_PAGE_OUTSYS0;=0A=
-+	u8 base =3D SIT9531X_OUT_PRG_DELAY_BASE +=0A=
-+		  SIT9531X_OUT_PRG_SLOT_STRIDE * (slot % 6);=0A=
-+=0A=
-+	return SIT9531X_REG(page, base + i);=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_output_phase_bytes_read(struct sit9531x_dev *sitdev,=
-=0A=
-+					    u8 out_idx, u8 *bytes)=0A=
-+{=0A=
-+	unsigned int reg;=0A=
-+	int rc;=0A=
-+	u8 i;=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_OUT_PRG_BYTES; i++) {=0A=
-+		reg =3D sit9531x_output_prg_reg(sitdev, out_idx, i);=0A=
-+		rc =3D sit9531x_read_u8(sitdev, reg, &bytes[i]);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+	}=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * The register value includes the divider's settling cycles; a value belo=
-w them=0A=
-+ * means no delay.=0A=
-+ */=0A=
-+static void sit9531x_output_phase_bytes_decode(const u8 *bytes, u64 *coars=
-e,=0A=
-+					       u8 *fine)=0A=
-+{=0A=
-+	u64 prg_coarse;=0A=
-+=0A=
-+	*fine =3D (bytes[0] & SIT9531X_OUT_PRG_FINE_MASK) >>=0A=
-+		SIT9531X_OUT_PRG_FINE_SHIFT;=0A=
-+	prg_coarse =3D (u64)(bytes[0] & SIT9531X_OUT_PRG_COARSE_HI_MASK) << 32;=
-=0A=
-+	prg_coarse |=3D (u64)bytes[1] << 24;=0A=
-+	prg_coarse |=3D (u64)bytes[2] << 16;=0A=
-+	prg_coarse |=3D (u64)bytes[3] << 8;=0A=
-+	prg_coarse |=3D bytes[4];=0A=
-+	*coarse =3D (prg_coarse > SIT9531X_OUT_PRG_DIVO_CYCLES) ?=0A=
-+		  prg_coarse - SIT9531X_OUT_PRG_DIVO_CYCLES : 0;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * @coarse excludes the divider's two settling cycles; the register value=
-=0A=
-+ * includes them.=0A=
-+ */=0A=
-+static void sit9531x_output_phase_bytes_build(const u8 *old_bytes, u64 coa=
-rse,=0A=
-+					      u8 fine, u8 *new_bytes)=0A=
-+{=0A=
-+	u64 prg_coarse =3D coarse + SIT9531X_OUT_PRG_DIVO_CYCLES;=0A=
-+=0A=
-+	/* PROG6 RMW: preserve OPSTG_VCASC_BUMP in [7:5] */=0A=
-+	new_bytes[0] =3D old_bytes[0] & SIT9531X_OUT_PRG_OPSTG_MASK;=0A=
-+	new_bytes[0] |=3D (fine << SIT9531X_OUT_PRG_FINE_SHIFT) &=0A=
-+			SIT9531X_OUT_PRG_FINE_MASK;=0A=
-+	new_bytes[0] |=3D (u8)((prg_coarse >> 32) &=0A=
-+			     SIT9531X_OUT_PRG_COARSE_HI_MASK);=0A=
-+	new_bytes[1] =3D (u8)((prg_coarse >> 24) & 0xFF);=0A=
-+	new_bytes[2] =3D (u8)((prg_coarse >> 16) & 0xFF);=0A=
-+	new_bytes[3] =3D (u8)((prg_coarse >> 8) & 0xFF);=0A=
-+	new_bytes[4] =3D (u8)(prg_coarse & 0xFF);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Caller must hold the debug window open; @back reports whether every byt=
-e=0A=
-+ * holds its old value.=0A=
-+ */=0A=
-+static int sit9531x_output_phase_bytes_write(struct sit9531x_dev *sitdev,=
-=0A=
-+					     u8 out_idx, const u8 *new_bytes,=0A=
-+					     const u8 *old_bytes, bool *back)=0A=
-+{=0A=
-+	int rc, ret, rb_rc =3D 0;=0A=
-+	unsigned int reg;=0A=
-+	u8 i;=0A=
-+=0A=
-+	*back =3D false;=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_OUT_PRG_BYTES; i++) {=0A=
-+		reg =3D sit9531x_output_prg_reg(sitdev, out_idx, i);=0A=
-+		rc =3D sit9531x_write_u8(sitdev, reg, new_bytes[i]);=0A=
-+		if (rc)=0A=
-+			goto rollback;=0A=
-+	}=0A=
-+=0A=
-+	return 0;=0A=
-+=0A=
-+rollback:=0A=
-+	for (i =3D 0; i < SIT9531X_OUT_PRG_BYTES; i++) {=0A=
-+		reg =3D sit9531x_output_prg_reg(sitdev, out_idx, i);=0A=
-+		ret =3D sit9531x_write_u8(sitdev, reg, old_bytes[i]);=0A=
-+		if (ret && !rb_rc)=0A=
-+			rb_rc =3D ret;=0A=
-+	}=0A=
-+	*back =3D !rb_rc;=0A=
-+	if (rb_rc) {=0A=
-+		dev_err(sitdev->dev,=0A=
-+			"out%u: phase-adjust rollback failed (%d), the delay registers are part=
- old and part new\n",=0A=
-+			out_idx, rb_rc);=0A=
-+		if (!rc)=0A=
-+			rc =3D rb_rc;=0A=
-+	}=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Return the error of @cycles VCO cycles plus the nearest fine steps (in =
-@fine)=0A=
-+ * against @abs_ps.=0A=
-+ */=0A=
-+static u64 sit9531x_output_phase_quant_err(u64 abs_ps, u64 fvco, u64 cycle=
-s,=0A=
-+					   u8 *fine)=0A=
-+{=0A=
-+	u64 cycles_ps, steps =3D 0;=0A=
-+=0A=
-+	cycles_ps =3D mul_u64_u64_div_u64(cycles, 1000000000000ULL, fvco);=0A=
-+	if (abs_ps > cycles_ps)=0A=
-+		steps =3D div64_u64(abs_ps - cycles_ps +=0A=
-+				  SIT9531X_OUT_PRG_FINE_STEP_PS / 2,=0A=
-+				  SIT9531X_OUT_PRG_FINE_STEP_PS);=0A=
-+	*fine =3D min_t(u64, steps, SIT9531X_OUT_PRG_FINE_MAX);=0A=
-+=0A=
-+	return abs_diff(abs_ps, cycles_ps +=0A=
-+			(u64)*fine * SIT9531X_OUT_PRG_FINE_STEP_PS);=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Fold @phase_ps into one output period and split it into VCO cycles and =
-fine=0A=
-+ * steps; @phase_adj gets the realized delay as the readback reports it. P=
-ure=0A=
-+ * arithmetic, so call it before entering the programming state.=0A=
-+ */=0A=
-+static int sit9531x_output_phase_encode(u64 fvco, u64 divo, s32 phase_ps,=
-=0A=
-+					u64 *coarse_out, u8 *fine_out,=0A=
-+					s32 *phase_adj)=0A=
-+{=0A=
-+	u64 abs_ps, cycles, frac_ps, coarse =3D 0, coarse_ps, t_out_ps;=0A=
-+	s64 phase_norm_ps =3D 0;=0A=
-+	u8 fine =3D 0;=0A=
-+=0A=
-+	t_out_ps =3D mul_u64_u64_div_u64(divo, 1000000000000ULL, fvco);=0A=
-+	if (!t_out_ps)=0A=
-+		return -EINVAL;=0A=
-+=0A=
-+	if (!phase_ps) {=0A=
-+		*coarse_out =3D 0;=0A=
-+		*fine_out =3D 0;=0A=
-+		*phase_adj =3D 0;=0A=
-+		return 0;=0A=
-+	}=0A=
-+=0A=
-+	/*=0A=
-+	 * The period is DIVO VCO cycles but often fractional in ps (7812.5 ps=0A=
-+	 * at 128 MHz from 5.12 GHz), so fold whole cycles modulo DIVO and carry=
-=0A=
-+	 * the sub-cycle part. The DPLL core limits the request to +/-1 ms.=0A=
-+	 */=0A=
-+	abs_ps =3D abs(phase_ps);=0A=
-+	cycles =3D mul_u64_u64_div_u64(abs_ps, fvco, 1000000000000ULL);=0A=
-+	frac_ps =3D abs_ps - mul_u64_u64_div_u64(cycles, 1000000000000ULL, fvco);=
-=0A=
-+	div64_u64_rem(cycles, divo, &cycles);=0A=
-+	abs_ps =3D mul_u64_u64_div_u64(cycles, 1000000000000ULL, fvco) + frac_ps;=
-=0A=
-+	/*=0A=
-+	 * Truncation can leave a request within 1 ps of a whole period, which=0A=
-+	 * is the same edge as no delay.=0A=
-+	 */=0A=
-+	if (abs_ps >=3D t_out_ps)=0A=
-+		abs_ps =3D 0;=0A=
-+	phase_norm_ps =3D phase_ps < 0 ? -(s64)abs_ps : (s64)abs_ps;=0A=
-+	abs_ps =3D (phase_ps < 0 && abs_ps) ? t_out_ps - abs_ps : abs_ps;=0A=
-+=0A=
-+	if (abs_ps) {=0A=
-+		u64 floor_cycles, err, alt_err, realized;=0A=
-+		u8 alt_fine;=0A=
-+=0A=
-+		/* mul_u64_u64_div_u64(): abs_ps * fvco would overflow. */=0A=
-+		floor_cycles =3D mul_u64_u64_div_u64(abs_ps, fvco,=0A=
-+						   1000000000000ULL);=0A=
-+=0A=
-+		/*=0A=
-+		 * The fine field spans 210 ps, more than one VCO cycle in every=0A=
-+		 * band, so take the nearest of floor, floor + 1, and floor - 1=0A=
-+		 * with a larger fine code; the floor on a tie.=0A=
-+		 */=0A=
-+		coarse =3D floor_cycles;=0A=
-+		err =3D sit9531x_output_phase_quant_err(abs_ps, fvco, coarse,=0A=
-+						      &fine);=0A=
-+		alt_err =3D sit9531x_output_phase_quant_err(abs_ps, fvco,=0A=
-+							  floor_cycles + 1,=0A=
-+							  &alt_fine);=0A=
-+		if (alt_err < err) {=0A=
-+			coarse =3D floor_cycles + 1;=0A=
-+			fine =3D alt_fine;=0A=
-+			err =3D alt_err;=0A=
-+		}=0A=
-+		if (floor_cycles) {=0A=
-+			u64 fewer =3D floor_cycles - 1;=0A=
-+=0A=
-+			alt_err =3D sit9531x_output_phase_quant_err(abs_ps, fvco,=0A=
-+								  fewer,=0A=
-+								  &alt_fine);=0A=
-+			if (alt_err < err) {=0A=
-+				coarse =3D fewer;=0A=
-+				fine =3D alt_fine;=0A=
-+			}=0A=
-+		}=0A=
-+=0A=
-+		/*=0A=
-+		 * Program a delay that quantizes to a whole period or more as=0A=
-+		 * none, and round one past the advertised range toward the=0A=
-+		 * request's side.=0A=
-+		 */=0A=
-+		coarse_ps =3D mul_u64_u64_div_u64(coarse, 1000000000000ULL, fvco);=0A=
-+		realized =3D coarse_ps +=0A=
-+			   (u64)fine * SIT9531X_OUT_PRG_FINE_STEP_PS;=0A=
-+		if (realized >=3D t_out_ps) {=0A=
-+			coarse =3D 0;=0A=
-+			fine =3D 0;=0A=
-+		} else if (phase_norm_ps < 0 ?=0A=
-+			   t_out_ps - realized > SIT9531X_OUT_PHASE_ADJ_MAX_PS :=0A=
-+			   realized > SIT9531X_OUT_PHASE_ADJ_MAX_PS) {=0A=
-+			u64 rem;=0A=
-+=0A=
-+			coarse =3D floor_cycles;=0A=
-+			coarse_ps =3D mul_u64_u64_div_u64(coarse,=0A=
-+							1000000000000ULL, fvco);=0A=
-+			rem =3D abs_ps - coarse_ps;=0A=
-+			if (phase_norm_ps < 0)=0A=
-+				rem +=3D SIT9531X_OUT_PRG_FINE_STEP_PS - 1;=0A=
-+			fine =3D div_u64(rem, SIT9531X_OUT_PRG_FINE_STEP_PS);=0A=
-+		}=0A=
-+=0A=
-+		if (coarse + SIT9531X_OUT_PRG_DIVO_CYCLES >=3D=0A=
-+		    (1ULL << SIT9531X_OUT_PRG_COARSE_BITS))=0A=
-+			return -ERANGE;=0A=
-+	}=0A=
-+=0A=
-+	coarse_ps =3D mul_u64_u64_div_u64(coarse, 1000000000000ULL, fvco);=0A=
-+	abs_ps =3D coarse_ps + (u64)fine * SIT9531X_OUT_PRG_FINE_STEP_PS;=0A=
-+	/*=0A=
-+	 * Report the form nearer to zero, as the readback does; it is within=0A=
-+	 * the range, so it fits the s32 the ABI carries.=0A=
-+	 */=0A=
-+	if (abs_ps > t_out_ps - abs_ps)=0A=
-+		*phase_adj =3D -(s32)(t_out_ps - abs_ps);=0A=
-+	else=0A=
-+		*phase_adj =3D (s32)abs_ps;=0A=
-+=0A=
-+	*coarse_out =3D coarse;=0A=
-+	*fine_out =3D fine;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
+- * coarse frequency-drift flags. Caller must hold sitdev->multiop_lock, or=
+ run=0A=
+- * before registration.=0A=
 +/**=0A=
-+ * sit9531x_output_phase_read - read an output's programmed delay back=0A=
++ * sit9531x_input_mon_fetch - read the clock monitor status of every lane=
+=0A=
 + * @sitdev: device pointer=0A=
-+ * @out_idx: logical output index=0A=
-+ * @phase_ps: result in picoseconds=0A=
-+ * @beyond: set when @phase_ps is outside the advertised range=0A=
 + *=0A=
-+ * An advance is stored as the period minus the advance; the stored delay =
-reads=0A=
-+ * back in the form nearer to zero, as an advance when it is more than hal=
-f the=0A=
-+ * period. Caller must hold sitdev->multiop_lock.=0A=
++ * One nibble per lane: loss of signal, fine and coarse frequency drift.=
+=0A=
++ * Caller must hold sitdev->multiop_lock, or run before registration.=0A=
 + *=0A=
-+ * Return: 0 on success, -ENODATA for an output no PLL drives or whose Fvc=
-o=0A=
-+ * is unknown, <0 on other errors=0A=
-+ */=0A=
-+int sit9531x_output_phase_read(struct sit9531x_dev *sitdev, u8 out_idx,=0A=
-+			       s64 *phase_ps, bool *beyond)=0A=
-+{=0A=
-+	const struct sit9531x_chip_info *info =3D sitdev->info;=0A=
-+	u8 bytes[SIT9531X_OUT_PRG_BYTES], fine;=0A=
-+	u64 coarse =3D 0, fvco, ps, divo;=0A=
-+	int rc;=0A=
-+=0A=
-+	lockdep_assert_held(&sitdev->multiop_lock);=0A=
-+=0A=
-+	if (out_idx >=3D info->num_outputs)=0A=
-+		return -EINVAL;=0A=
-+=0A=
-+	*beyond =3D false;=0A=
-+=0A=
-+	if (!sitdev->out[out_idx].routed)=0A=
-+		return -ENODATA;=0A=
-+=0A=
-+	rc =3D sit9531x_get_fvco(sitdev, sitdev->out[out_idx].pll_idx, &fvco);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_output_phase_bytes_read(sitdev, out_idx, bytes);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	sit9531x_output_phase_bytes_decode(bytes, &coarse, &fine);=0A=
-+=0A=
-+	/*=0A=
-+	 * Take the period from the divider; the cached rate is unset at probe=0A=
-+	 * and whole hertz at best.=0A=
-+	 */=0A=
-+	rc =3D sit9531x_output_divo_read(sitdev, out_idx, &divo);=0A=
-+	if (rc && rc !=3D -ENODATA)=0A=
-+		return rc;=0A=
-+=0A=
-+	/*=0A=
-+	 * Fold the cycle count, not the picoseconds; the fine steps can carry=0A=
-+	 * the sum a fraction of a cycle past the period.=0A=
-+	 */=0A=
-+	if (!rc)=0A=
-+		div64_u64_rem(coarse, divo, &coarse);=0A=
-+=0A=
-+	ps =3D mul_u64_u64_div_u64(coarse, 1000000000000ULL, fvco);=0A=
-+	ps +=3D (u64)fine * SIT9531X_OUT_PRG_FINE_STEP_PS;=0A=
-+=0A=
-+	if (!rc) {=0A=
-+		u64 t_out_ps =3D mul_u64_u64_div_u64(divo, 1000000000000ULL,=0A=
-+						   fvco);=0A=
-+=0A=
-+		if (ps >=3D t_out_ps)=0A=
-+			ps -=3D t_out_ps;=0A=
-+		if (ps > t_out_ps - ps &&=0A=
-+		    t_out_ps - ps <=3D SIT9531X_OUT_PHASE_ADJ_MAX_PS) {=0A=
-+			*phase_ps =3D -(s64)(t_out_ps - ps);=0A=
-+			return 0;=0A=
-+		}=0A=
-+	}=0A=
-+	*beyond =3D ps > SIT9531X_OUT_PHASE_ADJ_MAX_PS;=0A=
-+	*phase_ps =3D ps;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
- int sit9531x_output_freq_set(struct sit9531x_dev *sitdev, u8 out_idx,=0A=
- 			     u8 pll_idx, u64 frequency)=0A=
++ * Return: 0 on success, <0 on error=0A=
+  */=0A=
+-static int sit9531x_input_mon_fetch(struct sit9531x_dev *sitdev)=0A=
++int sit9531x_input_mon_fetch(struct sit9531x_dev *sitdev)=0A=
  {=0A=
--	u64 fvco, divo;=0A=
-+	u8 old_bytes[SIT9531X_OUT_PRG_BYTES], new_bytes[SIT9531X_OUT_PRG_BYTES];=
-=0A=
-+	bool divo_back =3D false, divo_in, back, landed, encoded =3D false;=0A=
-+	bool retime =3D false, bytes_in =3D false, bytes_back =3D false;=0A=
-+	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
-+	struct sit9531x_out *out =3D &sitdev->out[out_idx];=0A=
-+	u64 fvco, divo, coarse, old_divo =3D 0;=0A=
-+	s32 phase_adj =3D 0, held =3D 0;=0A=
-+	bool beyond;=0A=
- 	int rc, ret;=0A=
--	bool back;=0A=
-+	u8 fine;=0A=
- =0A=
- 	lockdep_assert_held(&sitdev->multiop_lock);=0A=
- =0A=
-@@ -1976,28 +2399,120 @@ int sit9531x_output_freq_set(struct sit9531x_dev *=
-sitdev, u8 out_idx,=0A=
- 	if (rc)=0A=
- 		return rc;=0A=
- =0A=
-+	/* The rate resolved, so a record of no delay value is out of date */=0A=
-+	if ((out->phase_stale || out->phase_none) && !out->retime_pending) {=0A=
-+		s64 phase_ps;=0A=
-+=0A=
-+		rc =3D sit9531x_output_phase_read(sitdev, out_idx, &phase_ps,=0A=
-+						&beyond);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+		out->phase_adj =3D phase_ps;=0A=
-+		out->phase_armed =3D !beyond && phase_ps;=0A=
-+		out->phase_stale =3D false;=0A=
-+		out->phase_none =3D false;=0A=
-+	}=0A=
-+=0A=
-+	/*=0A=
-+	 * The reset delay counts VCO cycles: encode the pending delay, or=0A=
-+	 * out->phase_adj in its form nearer to zero (an advance for a delay=0A=
-+	 * above half the old period), again for the new period. Write it in the=
-=0A=
-+	 * divider's programming window; a second flush restarts the dividers.=0A=
-+	 */=0A=
-+	rc =3D sit9531x_output_phase_bytes_read(sitdev, out_idx, old_bytes);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	sit9531x_output_phase_bytes_decode(old_bytes, &coarse, &fine);=0A=
-+	beyond =3D !out->retime_pending && !out->phase_armed && out->phase_adj;=
-=0A=
-+	if (out->retime_pending || out->phase_armed ||=0A=
-+	    ((coarse || fine) && !beyond)) {=0A=
-+		held =3D out->retime_pending ? out->retime_ps : out->phase_adj;=0A=
-+=0A=
-+		rc =3D sit9531x_output_phase_encode(fvco, divo, held, &coarse,=0A=
-+						  &fine, &phase_adj);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+		encoded =3D true;=0A=
-+		sit9531x_output_phase_bytes_build(old_bytes, coarse, fine,=0A=
-+						  new_bytes);=0A=
-+		retime =3D memcmp(old_bytes, new_bytes, sizeof(new_bytes)) !=3D 0;=0A=
-+	}=0A=
-+=0A=
-+	if (retime) {=0A=
-+		rc =3D sit9531x_output_divo_read(sitdev, out_idx, &old_divo);=0A=
-+		if (rc && rc !=3D -ENODATA)=0A=
-+			return rc;=0A=
-+	}=0A=
-+=0A=
- 	rc =3D sit9531x_prg_enter(sitdev);=0A=
- 	if (rc)=0A=
- 		return rc;=0A=
- =0A=
- 	rc =3D sit9531x_output_divo_write(sitdev, out_idx, divo, &back);=0A=
--	/* NVM update and loop lock */=0A=
--	ret =3D sit9531x_prg_commit(sitdev);=0A=
-+	landed =3D !back;=0A=
-+	divo_in =3D !rc;=0A=
-+	if (!rc && retime) {=0A=
-+		rc =3D sit9531x_output_phase_bytes_write(sitdev, out_idx,=0A=
-+						       new_bytes, old_bytes,=0A=
-+						       &bytes_back);=0A=
-+		if (rc) {=0A=
-+			divo_back =3D bytes_back &&=0A=
-+				!sit9531x_output_divo_write(sitdev, out_idx,=0A=
-+							    old_divo, &back);=0A=
-+			landed =3D !divo_back;=0A=
-+		} else {=0A=
-+			bytes_in =3D true;=0A=
-+		}=0A=
-+	}=0A=
-+	/* Leave PRG_CMD; the bank update only for a divider that changed */=0A=
-+	ret =3D landed ? sit9531x_prg_commit(sitdev) :=0A=
-+		       sit9531x_prg_relock(sitdev);=0A=
- 	if (ret && !rc)=0A=
- 		rc =3D ret;=0A=
--	if (rc)=0A=
-+	if (rc) {=0A=
-+		if (bytes_in || (encoded && !retime && divo_in)) {=0A=
-+			out->phase_adj =3D phase_adj;=0A=
-+			out->phase_armed =3D phase_adj !=3D 0;=0A=
-+			out->phase_stale =3D false;=0A=
-+			out->retime_pending =3D false;=0A=
-+		} else if (retime && landed) {=0A=
-+			out->retime_ps =3D held;=0A=
-+			out->retime_pending =3D true;=0A=
-+			out->phase_stale =3D true;=0A=
-+		} else if (encoded && landed) {=0A=
-+			out->phase_stale =3D true;=0A=
-+		} else if (beyond && landed) {=0A=
-+			out->phase_stale =3D true;=0A=
-+		}=0A=
-+		if (landed)=0A=
-+			chan->flush_pending =3D true;=0A=
- 		return rc;=0A=
-+	}=0A=
- =0A=
--	/* Flush the output phase so the new DIVO starts aligned */=0A=
- 	rc =3D sit9531x_output_phase_flush(sitdev, pll_idx);=0A=
--	if (rc) {=0A=
-+	if (chan->flush_pending)=0A=
- 		dev_warn(sitdev->dev,=0A=
--			 "out%u: rate changed but the divider phase was not realigned (%d)\n",=
-=0A=
-+			 "out%u: rate changed but the divider phase was not realigned (%d), the=
- poll retries it\n",=0A=
- 			 out_idx, rc);=0A=
--		rc =3D 0;=0A=
-+	else if (rc)=0A=
-+		dev_warn(sitdev->dev,=0A=
-+			 "out%u: rate changed, the flush left something to put back (%d)\n",=0A=
-+			 out_idx, rc);=0A=
-+	if (encoded) {=0A=
-+		out->phase_adj =3D phase_adj;=0A=
-+		out->phase_armed =3D phase_adj !=3D 0;=0A=
-+		out->phase_stale =3D false;=0A=
- 	}=0A=
- =0A=
--	sitdev->out[out_idx].freq =3D div64_u64(fvco, divo);=0A=
-+	/*=0A=
-+	 * A delay beyond the range was not re-timed and now decodes against the=
-=0A=
-+	 * new divider.=0A=
-+	 */=0A=
-+	if (beyond)=0A=
-+		out->phase_stale =3D true;=0A=
-+=0A=
-+	out->freq =3D div64_u64(fvco, divo);=0A=
-+	out->retime_pending =3D false;=0A=
- =0A=
- 	return 0;=0A=
- }=0A=
-@@ -2041,6 +2556,137 @@ int sit9531x_output_freq_get(struct sit9531x_dev *s=
-itdev, u8 out_idx,=0A=
+ 	static const unsigned int regs[] =3D {=0A=
+ 		SIT9531X_CLKMON_P_STATUS_01, SIT9531X_CLKMON_P_STATUS_23,=0A=
+@@ -2734,6 +2760,176 @@ static int sit9531x_clear_notifications(struct sit9=
+531x_dev *sitdev,=0A=
  	return 0;=0A=
  }=0A=
  =0A=
-+int sit9531x_output_phase_adjust_set(struct sit9531x_dev *sitdev,=0A=
-+				     u8 out_idx, s32 phase_ps)=0A=
++/**=0A=
++ * sit9531x_phase_offset_read - read phase difference via TDC=0A=
++ * @sitdev: device pointer=0A=
++ * @pll_idx: PLL index (0-3)=0A=
++ * @phase_offset: phase difference in 1/DPLL_PHASE_OFFSET_DIVIDER ps=0A=
++ *=0A=
++ * The TDC code is a 35-bit magnitude with a separate sign bit;=0A=
++ * phase_diff =3D tdc_code / fvco. The result is negative when the referen=
+ce=0A=
++ * edge is the earlier one. Caller must hold sitdev->multiop_lock.=0A=
++ *=0A=
++ * Return: 0 on success, -ENODATA if Fvco is unknown, <0 on other errors=
+=0A=
++ */=0A=
++int sit9531x_phase_offset_read(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			       s64 *phase_offset)=0A=
 +{=0A=
-+	u8 old_bytes[SIT9531X_OUT_PRG_BYTES], new_bytes[SIT9531X_OUT_PRG_BYTES];=
-=0A=
-+	const struct sit9531x_chip_info *info =3D sitdev->info;=0A=
-+	u64 fvco, divo, coarse, old_coarse;=0A=
-+	bool bytes_back, bytes_in, same;=0A=
-+	u8 pll_idx, fine, old_fine;=0A=
++	u8 v, old_write_code, old_read_code;=0A=
 +	struct sit9531x_chan *chan;=0A=
-+	struct sit9531x_out *out;=0A=
-+	s32 phase_adj;=0A=
-+	int rc;=0A=
++	bool have_old =3D false;=0A=
++	int rc, ret, i;=0A=
++	s64 tdc_signed;=0A=
++	u64 fvco, mag;=0A=
++	u64 tdc_raw;=0A=
++	bool sign;=0A=
 +=0A=
 +	lockdep_assert_held(&sitdev->multiop_lock);=0A=
 +=0A=
-+	if (out_idx >=3D info->num_outputs)=0A=
-+		return -EINVAL;=0A=
-+=0A=
-+	/* An unrouted output has only a placeholder in pll_idx. */=0A=
-+	if (!sitdev->out[out_idx].routed)=0A=
-+		return -ENODEV;=0A=
-+=0A=
-+	out =3D &sitdev->out[out_idx];=0A=
-+	pll_idx =3D out->pll_idx;=0A=
 +	if (pll_idx >=3D SIT9531X_NUM_PLLS)=0A=
 +		return -EINVAL;=0A=
 +	chan =3D &sitdev->chan[pll_idx];=0A=
 +=0A=
++	/*=0A=
++	 * Read Fvco first; without it there is no reason to open the debug=0A=
++	 * window.=0A=
++	 */=0A=
 +	rc =3D sit9531x_get_fvco(sitdev, pll_idx, &fvco);=0A=
-+	if (rc)=0A=
-+		return rc =3D=3D -ENODATA ? -ENODEV : rc;=0A=
-+=0A=
-+	/* Take the period from the divider; the cached rate is whole hertz. */=
-=0A=
-+	rc =3D sit9531x_output_divo_read(sitdev, out_idx, &divo);=0A=
-+	if (rc)=0A=
-+		return rc =3D=3D -ENODATA ? -ENODEV : rc;=0A=
-+=0A=
-+	rc =3D sit9531x_output_phase_encode(fvco, divo, phase_ps, &coarse, &fine,=
-=0A=
-+					  &phase_adj);=0A=
-+	if (rc)=0A=
++	if (rc) {=0A=
++		if (rc =3D=3D -ENODATA)=0A=
++			dev_dbg(sitdev->dev,=0A=
++				"PLL%c: Fvco unknown, skip TDC\n",=0A=
++				'A' + pll_idx);=0A=
 +		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_output_phase_bytes_read(sitdev, out_idx, old_bytes);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+	sit9531x_output_phase_bytes_build(old_bytes, coarse, fine, new_bytes);=0A=
-+=0A=
-+	/*=0A=
-+	 * Skip the write if the quantized delay is unchanged; a rewrite=0A=
-+	 * restarts the divider phase of every output on the PLL. Every coarse=0A=
-+	 * value up to the settling cycles decodes as no delay.=0A=
-+	 */=0A=
-+	sit9531x_output_phase_bytes_decode(old_bytes, &old_coarse, &old_fine);=0A=
-+	same =3D old_coarse =3D=3D coarse && old_fine =3D=3D fine && !out->phase_=
-stale;=0A=
-+	if (same && !chan->flush_pending) {=0A=
-+		rc =3D 0;=0A=
-+		goto cache;=0A=
 +	}=0A=
 +=0A=
-+	if (!same) {=0A=
-+		/*=0A=
-+		 * Order of Dely_program_output.py: the bytes on page 3 or 4=0A=
-+		 * under the Page 3 debug key, the small-change update on page 3=0A=
-+		 * for either page, then the flush with no wait. Only a divider=0A=
-+		 * rewrite needs the programming state.=0A=
-+		 */=0A=
-+		rc =3D sit9531x_outsys_debug_open(sitdev);=0A=
++	rc =3D sit9531x_write_pll_u8(sitdev, pll_idx,=0A=
++				   SIT9531X_PLL_REG_DEBUG,=0A=
++				   SIT9531X_PLL_DEBUG_UNLOCK);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++=0A=
++	/* Restore pending taps before saving the selection */=0A=
++	if (chan->tap_pending) {=0A=
++		rc =3D sit9531x_tap_restore(sitdev, pll_idx);=0A=
 +		if (rc)=0A=
-+			return rc;=0A=
-+=0A=
-+		rc =3D sit9531x_output_phase_bytes_write(sitdev, out_idx,=0A=
-+						       new_bytes, old_bytes,=0A=
-+						       &bytes_back);=0A=
-+		bytes_in =3D !rc;=0A=
-+		if (!rc)=0A=
-+			rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_PRG_DIR_GEN,=0A=
-+					       SIT9531X_SMALL_UPDATE_CMD);=0A=
-+		sit9531x_outsys_debug_close(sitdev);=0A=
-+		if (rc) {=0A=
-+			if (bytes_in) {=0A=
-+				out->phase_stale =3D true;=0A=
-+				out->retime_ps =3D phase_ps;=0A=
-+				out->retime_pending =3D true;=0A=
-+			} else if (!bytes_back) {=0A=
-+				out->phase_stale =3D true;=0A=
-+				chan->flush_pending =3D true;=0A=
-+			}=0A=
-+			return rc;=0A=
-+		}=0A=
++			goto relock;=0A=
 +	}=0A=
 +=0A=
-+	/*=0A=
-+	 * A flush pulse into open loops can be lost when they re-lock, and a=0A=
-+	 * bank update after it changes the dividers again.=0A=
-+	 */=0A=
-+	if (sitdev->bank_pending || sitdev->loops_open) {=0A=
-+		rc =3D sit9531x_prg_retry(sitdev);=0A=
-+		if (rc) {=0A=
-+			chan->flush_pending =3D true;=0A=
-+			goto cache;=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	/*=0A=
-+	 * Restart the divider phase so the delay applies against a known edge.=
-=0A=
-+	 */=0A=
-+	rc =3D sit9531x_output_phase_flush(sitdev, pll_idx);=0A=
-+=0A=
-+cache:=0A=
-+	/* Cache what the registers hold */=0A=
-+	out->phase_adj =3D phase_adj;=0A=
-+	out->phase_stale =3D false;=0A=
-+	out->phase_none =3D false;=0A=
-+	out->retime_pending =3D false;=0A=
-+=0A=
-+	/*=0A=
-+	 * A delay that quantized to zero needs no re-time: the quantum is the=0A=
-+	 * VCO cycle, not the output period.=0A=
-+	 */=0A=
-+	out->phase_armed =3D phase_adj !=3D 0;=0A=
-+=0A=
-+	if (chan->flush_pending)=0A=
-+		return rc;=0A=
++	/* Save the tap selection; the debug key does not cover the mux. */=0A=
++	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++				  SIT9531X_PLL_REG_DBG_WRITE_CODE,=0A=
++				  &old_write_code);=0A=
++	if (!rc)=0A=
++		rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++					  SIT9531X_PLL_REG_DBG_READ_CODE,=0A=
++					  &old_read_code);=0A=
 +	if (rc)=0A=
-+		dev_warn(sitdev->dev,=0A=
-+			 "out%u: delay applied, the flush left something to put back (%d)\n",=
-=0A=
-+			 out_idx, rc);=0A=
++		goto relock;=0A=
 +=0A=
-+	return 0;=0A=
++	have_old =3D true;=0A=
++=0A=
++	/*=0A=
++	 * Enable the debug clock for taps below 200 kHz, then select the TDC=0A=
++	 * tap. The modifier register also holds fields of other taps.=0A=
++	 */=0A=
++	rc =3D sit9531x_update_pll_u8(sitdev, pll_idx,=0A=
++				    SIT9531X_PLL_REG_DBG_WRITE_CODE,=0A=
++				    SIT9531X_DBG_LOW_FREQ_CLK_BIT,=0A=
++				    SIT9531X_DBG_LOW_FREQ_CLK_BIT);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++	rc =3D sit9531x_write_pll_u8(sitdev, pll_idx,=0A=
++				   SIT9531X_PLL_REG_DBG_READ_CODE,=0A=
++				   SIT9531X_DBG_READ_CODE_TDC);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++=0A=
++	/*=0A=
++	 * A status data read latches a sample and returns the previous one;=0A=
++	 * read three times as the documented procedure does. The procedure=0A=
++	 * leaves the status address unwritten.=0A=
++	 */=0A=
++	for (i =3D 0; i < SIT9531X_DBG_STATUS_READS; i++) {=0A=
++		rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++					  SIT9531X_PLL_REG_DBG_STATUS_DATA,=0A=
++					  &v);=0A=
++		if (rc)=0A=
++			goto relock;=0A=
++	}=0A=
++=0A=
++	tdc_raw =3D 0;=0A=
++=0A=
++	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++				  SIT9531X_PLL_REG_DBG_DATA_4, &v);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++	sign =3D !!(v & BIT(SIT9531X_TDC_SIGN_BIT));=0A=
++	tdc_raw =3D (u64)(v & SIT9531X_TDC_MAG_HI_MASK) << 32;=0A=
++=0A=
++	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++				  SIT9531X_PLL_REG_DBG_DATA_3, &v);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++	tdc_raw |=3D (u64)v << 24;=0A=
++=0A=
++	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++				  SIT9531X_PLL_REG_DBG_DATA_2, &v);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++	tdc_raw |=3D (u64)v << 16;=0A=
++=0A=
++	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++				  SIT9531X_PLL_REG_DBG_DATA_1, &v);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++	tdc_raw |=3D (u64)v << 8;=0A=
++=0A=
++	rc =3D sit9531x_read_pll_u8(sitdev, pll_idx,=0A=
++				  SIT9531X_PLL_REG_DBG_DATA_0, &v);=0A=
++	if (rc)=0A=
++		goto relock;=0A=
++	tdc_raw |=3D v;=0A=
++=0A=
++	/*=0A=
++	 * The sign bit is set when the reference edge comes first; the=0A=
++	 * subsystem reports a pin that is earlier than the DPLL as negative.=0A=
++	 */=0A=
++	tdc_signed =3D sign ? -(s64)tdc_raw : (s64)tdc_raw;=0A=
++=0A=
++	/*=0A=
++	 * phase_diff (ps) =3D tdc_code * 1e12 / fvco. Scale by the subsystem's=
+=0A=
++	 * divider before dividing to keep the fractional digits; one code is=0A=
++	 * 203.45 ps at 4.9152 GHz.=0A=
++	 */=0A=
++	mag =3D mul_u64_u64_div_u64(tdc_signed < 0 ? -tdc_signed : tdc_signed,=0A=
++				  1000000000000ULL * DPLL_PHASE_OFFSET_DIVIDER,=0A=
++				  fvco);=0A=
++	*phase_offset =3D tdc_signed < 0 ? -(s64)mag : (s64)mag;=0A=
++=0A=
++	rc =3D 0;=0A=
++=0A=
++relock:=0A=
++	if (have_old) {=0A=
++		chan->tap_read_code =3D old_read_code;=0A=
++		chan->tap_write_code =3D old_write_code;=0A=
++		ret =3D sit9531x_tap_restore(sitdev, pll_idx);=0A=
++		if (ret)=0A=
++			chan->tap_pending =3D true;=0A=
++		if (ret && !rc)=0A=
++			rc =3D ret;=0A=
++	}=0A=
++=0A=
++	ret =3D sit9531x_write_pll_close(sitdev, pll_idx,=0A=
++				       SIT9531X_PLL_REG_DEBUG,=0A=
++				       SIT9531X_PLL_DEBUG_LOCK);=0A=
++	chan->key_pending =3D !!ret;=0A=
++	if (ret && !rc)=0A=
++		rc =3D ret;=0A=
++=0A=
++	return rc;=0A=
 +}=0A=
 +=0A=
- /* The latches INTRB reports, each with its sticky bits */=0A=
- static const struct {=0A=
- 	unsigned int reg;=0A=
-@@ -2597,6 +3243,9 @@ static int sit9531x_dev_state_fetch(struct sit9531x_d=
-ev *sitdev)=0A=
- 	}=0A=
+ /* Read the lane's receiver state from the Page 0x02 force and state bits =
+*/=0A=
+ static int sit9531x_ref_state_fetch(struct sit9531x_dev *sitdev, u8 index)=
+=0A=
+ {=0A=
+@@ -2877,13 +3073,21 @@ static int sit9531x_chan_select_fetch(struct sit953=
+1x_dev *sitdev, u8 pll_idx)=0A=
+ 	return 0;=0A=
+ }=0A=
  =0A=
- 	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
-+		bool beyond;=0A=
-+		s64 phase_ps;=0A=
-+=0A=
- 		mutex_lock(&sitdev->multiop_lock);=0A=
- 		rc =3D sit9531x_out_state_fetch(sitdev, i);=0A=
- 		mutex_unlock(&sitdev->multiop_lock);=0A=
-@@ -2605,6 +3254,24 @@ static int sit9531x_dev_state_fetch(struct sit9531x_=
-dev *sitdev)=0A=
- 				"Failed to fetch output %u state: %d\n", i, rc);=0A=
- 			return rc;=0A=
- 		}=0A=
-+=0A=
-+		/*=0A=
-+		 * The profile can set a delay; read it so a request of 0 ps can=0A=
-+		 * clear it.=0A=
-+		 */=0A=
-+		mutex_lock(&sitdev->multiop_lock);=0A=
-+		rc =3D sit9531x_output_phase_read(sitdev, i, &phase_ps, &beyond);=0A=
-+		mutex_unlock(&sitdev->multiop_lock);=0A=
-+		sitdev->out[i].phase_none =3D rc =3D=3D -ENODATA;=0A=
-+		if (!rc) {=0A=
-+			sitdev->out[i].phase_adj =3D phase_ps;=0A=
-+			sitdev->out[i].phase_armed =3D !beyond && phase_ps;=0A=
-+		} else if (rc !=3D -ENODATA) {=0A=
-+			dev_err(sitdev->dev,=0A=
-+				"Failed to read output %u delay: %d\n",=0A=
-+				i, rc);=0A=
-+			return rc;=0A=
-+		}=0A=
- 	}=0A=
- =0A=
- 	mutex_lock(&sitdev->multiop_lock);=0A=
-@@ -2743,6 +3410,25 @@ static void sit9531x_ho_release_retry(struct sit9531=
-x_dev *sitdev, u8 pll_idx)=0A=
+-/*=0A=
+- * Read the reference the device feeds a PLL from the debug status bus; th=
+e=0A=
+- * active selection does not change on a fallback. The caller rules out fr=
+ee-run=0A=
+- * first and must hold sitdev->multiop_lock.=0A=
++/**=0A=
++ * sit9531x_chan_routed_ref_read - read the reference the device feeds a P=
+LL=0A=
++ * @sitdev: device pointer=0A=
++ * @pll_idx: PLL index (0-3)=0A=
++ * @ref: logical input index, SIT9531X_MAX_INPUTS for the XO,=0A=
++ *   SIT9531X_INTSYNC_PIN_ID, or SIT9531X_REF_INVALID=0A=
++ *=0A=
++ * The device falls back between listed sources without changing the activ=
+e=0A=
++ * selection, so read the source from the debug status bus. The caller rul=
+es=0A=
++ * out free-run first and must hold multiop_lock.=0A=
++ *=0A=
++ * Return: 0 on success, <0 on error=0A=
+  */=0A=
+-static int sit9531x_chan_routed_ref_read(struct sit9531x_dev *sitdev,=0A=
+-					 u8 pll_idx, u8 *ref)=0A=
++int sit9531x_chan_routed_ref_read(struct sit9531x_dev *sitdev, u8 pll_idx,=
+=0A=
++				  u8 *ref)=0A=
+ {=0A=
+ 	int rc, lock_rc;=0A=
+ 	u8 v, i;=0A=
+@@ -3448,14 +3652,22 @@ static void sit9531x_table_back_retry(struct sit953=
+1x_dev *sitdev, u8 pll_idx)=0A=
  		 'A' + pll_idx);=0A=
  }=0A=
  =0A=
+-/* Lock the PLL debug key again. Caller must hold sitdev->multiop_lock. */=
+=0A=
 +/*=0A=
-+ * Apply a delay that waits for its re-time after a rate change or for its=
-=0A=
-+ * small-change update. Caller must hold sitdev->multiop_lock.=0A=
++ * Restore the debug taps and lock the PLL debug key again. Caller must ho=
+ld=0A=
++ * sitdev->multiop_lock.=0A=
 + */=0A=
-+static void sit9531x_retime_retry(struct sit9531x_dev *sitdev, u8 out_idx)=
-=0A=
-+{=0A=
-+	struct sit9531x_out *out =3D &sitdev->out[out_idx];=0A=
+ static void sit9531x_debug_back_retry(struct sit9531x_dev *sitdev, u8 pll_=
+idx)=0A=
+ {=0A=
+ 	struct sit9531x_chan *chan =3D &sitdev->chan[pll_idx];=0A=
+ =0A=
+-	if (!chan->key_pending)=0A=
++	if (!chan->tap_pending && !chan->key_pending)=0A=
+ 		return;=0A=
+ =0A=
++	if (chan->tap_pending &&=0A=
++	    !sit9531x_write_pll_u8(sitdev, pll_idx, SIT9531X_PLL_REG_DEBUG,=0A=
++				   SIT9531X_PLL_DEBUG_UNLOCK))=0A=
++		sit9531x_tap_restore(sitdev, pll_idx);=0A=
 +=0A=
-+	if (!out->retime_pending)=0A=
-+		return;=0A=
-+=0A=
-+	if (!sit9531x_output_phase_adjust_set(sitdev, out_idx, out->retime_ps))=
-=0A=
-+		dev_info(sitdev->dev, "out%u: pending delay applied\n",=0A=
-+			 out_idx);=0A=
-+	/* The delay getter reports a value again */=0A=
-+	if (!out->retime_pending)=0A=
-+		out->ntf_pending =3D true;=0A=
-+}=0A=
-+=0A=
- /*=0A=
-  * Write back the priority table after a failed write. Caller must hold=0A=
-  * sitdev->multiop_lock.=0A=
-@@ -2874,6 +3560,18 @@ static void sit9531x_reselect(struct sit9531x_dev *s=
-itdev, u8 pll_idx)=0A=
- 			 'A' + pll_idx);=0A=
+ 	chan->key_pending =3D !!sit9531x_write_pll_close(sitdev, pll_idx,=0A=
+ 						     SIT9531X_PLL_REG_DEBUG,=0A=
+ 						     SIT9531X_PLL_DEBUG_LOCK);=0A=
+@@ -3859,55 +4071,30 @@ static void sit9531x_pin_nodes_check(struct sit9531=
+x_dev *sitdev)=0A=
+ 	fwnode_handle_put(pins);=0A=
  }=0A=
  =0A=
-+/* Run a pending output-divider flush. Caller must hold sitdev->multiop_lo=
-ck. */=0A=
-+static void sit9531x_flush_retry(struct sit9531x_dev *sitdev, u8 pll_idx)=
-=0A=
-+{=0A=
-+	if (!sitdev->chan[pll_idx].flush_pending)=0A=
-+		return;=0A=
-+=0A=
-+	sit9531x_output_phase_flush(sitdev, pll_idx);=0A=
-+	if (!sitdev->chan[pll_idx].flush_pending)=0A=
-+		dev_info(sitdev->dev, "PLL%c: output dividers realigned\n",=0A=
-+			 'A' + pll_idx);=0A=
-+}=0A=
-+=0A=
- /*=0A=
-  * Retry pending writes, then read each PLL's state; return true if any st=
-ate=0A=
-  * read succeeds.=0A=
-@@ -2893,12 +3591,21 @@ sit9531x_dev_chan_states_update(struct sit9531x_dev=
- *sitdev)=0A=
- 	} else if (sitdev->outsys_key_pending) {=0A=
- 		sit9531x_outsys_debug_close(sitdev);=0A=
- 	}=0A=
-+	sit9531x_phase_flush_undo_retry(sitdev);=0A=
-+	for (i =3D 0; i < sitdev->info->num_outputs; i++)=0A=
-+		sit9531x_retime_retry(sitdev, i);=0A=
+-static int sit9531x_dev_start(struct sit9531x_dev *sitdev)=0A=
++/* Retry the pending debug tap restore and debug window close */=0A=
++static void sit9531x_tap_pending_retry(struct sit9531x_dev *sitdev)=0A=
+ {=0A=
+-	struct sit9531x_dpll *sitdpll;=0A=
+-	int rc;=0A=
+-=0A=
+-	rc =3D sit9531x_dev_state_fetch(sitdev);=0A=
+-	if (rc)=0A=
+-		return rc;=0A=
++	u8 i;=0A=
  =0A=
- 	sit9531x_input_off_retry(sitdev);=0A=
- 	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
- 		sit9531x_table_back_retry(sitdev, i);=0A=
- 		sit9531x_ho_release_retry(sitdev, i);=0A=
- 		sit9531x_debug_back_retry(sitdev, i);=0A=
-+		/*=0A=
-+		 * A flush pulse sent into open loops may be lost when they=0A=
-+		 * re-lock; a bank update after it changes the dividers again.=0A=
-+		 */=0A=
-+		if (!sitdev->loops_open && !sitdev->bank_pending)=0A=
-+			sit9531x_flush_retry(sitdev, i);=0A=
- 		rc =3D sit9531x_chan_state_fetch(sitdev, i);=0A=
- 		if (rc) {=0A=
- 			sitdev->chan[i].stale =3D true;=0A=
-@@ -3239,6 +3946,10 @@ static void sit9531x_dev_stop(struct sit9531x_dev *s=
-itdev)=0A=
- 				 i);=0A=
- 	mutex_unlock(&sitdev->multiop_lock);=0A=
- =0A=
-+	/*=0A=
-+	 * Lock the loops first: a re-time ends in a flush, and a flush pulse=0A=
-+	 * into open loops can be lost. The undo runs after every flush.=0A=
-+	 */=0A=
  	mutex_lock(&sitdev->multiop_lock);=0A=
- 	if (sitdev->bank_pending || sitdev->loops_open) {=0A=
- 		sit9531x_prg_retry(sitdev);=0A=
-@@ -3248,8 +3959,35 @@ static void sit9531x_dev_stop(struct sit9531x_dev *s=
-itdev)=0A=
- 		if (sitdev->loops_open)=0A=
- 			dev_warn(sitdev->dev,=0A=
- 				 "output loops left unlocked at removal\n");=0A=
--	} else if (sitdev->outsys_key_pending) {=0A=
-+	}=0A=
-+	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
-+		sit9531x_retime_retry(sitdev, i);=0A=
-+		if (sitdev->out[i].retime_pending)=0A=
-+			dev_warn(sitdev->dev,=0A=
-+				 "out%u: pending delay not applied at removal\n",=0A=
-+				 i);=0A=
-+	}=0A=
-+	/* Last: a re-time opens the debug key again */=0A=
-+	if (sitdev->outsys_key_pending)=0A=
- 		sit9531x_outsys_debug_close(sitdev);=0A=
+-	sit9531x_eeprom_state_report(sitdev);=0A=
+-	sit9531x_pll_states_report(sitdev);=0A=
+-	mutex_unlock(&sitdev->multiop_lock);=0A=
+-=0A=
+-	sit9531x_pin_nodes_check(sitdev);=0A=
+-=0A=
+-	list_for_each_entry(sitdpll, &sitdev->dplls, list) {=0A=
+-		rc =3D sit9531x_dpll_register(sitdpll);=0A=
+-		if (rc) {=0A=
+-			rc =3D dev_err_probe(sitdev->dev, rc,=0A=
+-					   "Failed to register DPLL%u\n",=0A=
+-					   sitdpll->id);=0A=
+-			goto err_unregister;=0A=
+-		}=0A=
 +	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		if (!sitdev->loops_open && !sitdev->bank_pending)=0A=
-+			sit9531x_flush_retry(sitdev, i);=0A=
-+		if (sitdev->chan[i].flush_pending)=0A=
++		sit9531x_debug_back_retry(sitdev, i);=0A=
++		if (sitdev->chan[i].tap_pending || sitdev->chan[i].key_pending)=0A=
 +			dev_warn(sitdev->dev,=0A=
-+				 "PLL%c: output dividers left unaligned\n",=0A=
++				 "PLL%c left with its debug taps moved or window open\n",=0A=
 +				 'A' + i);=0A=
-+	}=0A=
-+	sit9531x_phase_flush_undo_retry(sitdev);=0A=
-+	if (sitdev->flush_ctrl_pending)=0A=
-+		dev_warn(sitdev->dev,=0A=
-+			 "phase flush trigger source select not put back\n");=0A=
-+	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-+		if (!(sitdev->flush_arm_pending & BIT(i)))=0A=
-+			continue;=0A=
-+		dev_warn(sitdev->dev, "PLL%c: on-demand phase flush left %s\n",=0A=
-+			 'A' + i,=0A=
-+			 (sitdev->flush_armed & BIT(i)) ? "parked" : "armed");=0A=
+ 	}=0A=
+-=0A=
+-	kthread_queue_delayed_work(sitdev->kworker, &sitdev->work, 0);=0A=
+-=0A=
+-	return 0;=0A=
+-=0A=
+-err_unregister:=0A=
+-	list_for_each_entry_continue_reverse(sitdpll, &sitdev->dplls, list)=0A=
+-		sit9531x_dpll_unregister(sitdpll);=0A=
+-=0A=
+-	return rc;=0A=
++	mutex_unlock(&sitdev->multiop_lock);=0A=
+ }=0A=
+ =0A=
+-static void sit9531x_dev_stop(struct sit9531x_dev *sitdev)=0A=
++/*=0A=
++ * Retry every pending write once more and report what is still pending. C=
+all=0A=
++ * with the DPLLs unregistered.=0A=
++ */=0A=
++static void sit9531x_dev_pending_retry(struct sit9531x_dev *sitdev)=0A=
+ {=0A=
+-	struct sit9531x_dpll *sitdpll;=0A=
+ 	u8 i;=0A=
+ =0A=
+-	kthread_cancel_delayed_work_sync(&sitdev->work);=0A=
+-=0A=
+-	list_for_each_entry(sitdpll, &sitdev->dplls, list) {=0A=
+-		if (sitdpll->dpll_dev)=0A=
+-			sit9531x_dpll_unregister(sitdpll);=0A=
+-	}=0A=
+-=0A=
+ 	/*=0A=
+ 	 * Write back tables first: forced holdover stays set while a table=0A=
+ 	 * write-back is pending.=0A=
+@@ -3929,11 +4116,6 @@ static void sit9531x_dev_stop(struct sit9531x_dev *s=
+itdev)=0A=
+ 		    !sitdev->chan[i].table_pending)=0A=
+ 			dev_warn(sitdev->dev,=0A=
+ 				 "PLL%c left in forced holdover\n", 'A' + i);=0A=
+-		sit9531x_debug_back_retry(sitdev, i);=0A=
+-		if (sitdev->chan[i].key_pending)=0A=
+-			dev_warn(sitdev->dev,=0A=
+-				 "PLL%c left with its debug window open\n",=0A=
+-				 'A' + i);=0A=
+ 	}=0A=
+ =0A=
+ 	/* After the table write-back: the tables give the receiver claims */=0A=
+@@ -3990,6 +4172,61 @@ static void sit9531x_dev_stop(struct sit9531x_dev *s=
+itdev)=0A=
+ 			 (sitdev->flush_armed & BIT(i)) ? "parked" : "armed");=0A=
  	}=0A=
  	mutex_unlock(&sitdev->multiop_lock);=0A=
++=0A=
++	sit9531x_tap_pending_retry(sitdev);=0A=
++}=0A=
++=0A=
++static int sit9531x_dev_start(struct sit9531x_dev *sitdev)=0A=
++{=0A=
++	struct sit9531x_dpll *sitdpll;=0A=
++	int rc;=0A=
++=0A=
++	rc =3D sit9531x_dev_state_fetch(sitdev);=0A=
++	if (rc)=0A=
++		return rc;=0A=
++=0A=
++	mutex_lock(&sitdev->multiop_lock);=0A=
++	sit9531x_eeprom_state_report(sitdev);=0A=
++	sit9531x_pll_states_report(sitdev);=0A=
++	mutex_unlock(&sitdev->multiop_lock);=0A=
++=0A=
++	sit9531x_pin_nodes_check(sitdev);=0A=
++=0A=
++	list_for_each_entry(sitdpll, &sitdev->dplls, list) {=0A=
++		rc =3D sit9531x_dpll_register(sitdpll);=0A=
++		if (rc) {=0A=
++			rc =3D dev_err_probe(sitdev->dev, rc,=0A=
++					   "Failed to register DPLL%u\n",=0A=
++					   sitdpll->id);=0A=
++			goto err_unregister;=0A=
++		}=0A=
++	}=0A=
++=0A=
++	kthread_queue_delayed_work(sitdev->kworker, &sitdev->work, 0);=0A=
++=0A=
++	return 0;=0A=
++=0A=
++err_unregister:=0A=
++	list_for_each_entry_continue_reverse(sitdpll, &sitdev->dplls, list)=0A=
++		sit9531x_dpll_unregister(sitdpll);=0A=
++=0A=
++	sit9531x_dev_pending_retry(sitdev);=0A=
++=0A=
++	return rc;=0A=
++}=0A=
++=0A=
++static void sit9531x_dev_stop(struct sit9531x_dev *sitdev)=0A=
++{=0A=
++	struct sit9531x_dpll *sitdpll;=0A=
++=0A=
++	kthread_cancel_delayed_work_sync(&sitdev->work);=0A=
++=0A=
++	list_for_each_entry(sitdpll, &sitdev->dplls, list) {=0A=
++		if (sitdpll->dpll_dev)=0A=
++			sit9531x_dpll_unregister(sitdpll);=0A=
++	}=0A=
++=0A=
++	sit9531x_dev_pending_retry(sitdev);=0A=
  }=0A=
+ =0A=
+ static struct sit9531x_dpll_pin *=0A=
 diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h=0A=
-index 3c2a312f392c..562c63ee117d 100644=0A=
+index 562c63ee117d..933789c1aa1c 100644=0A=
 --- a/drivers/dpll/sit9531x/core.h=0A=
 +++ b/drivers/dpll/sit9531x/core.h=0A=
-@@ -27,6 +27,8 @@=0A=
- #define SIT9531X_MAX_INPUTS		8=0A=
- #define SIT9531X_NUM_INPUT_PAIRS	(SIT9531X_MAX_INPUTS / 2)=0A=
- #define SIT9531X_MAX_OUTPUTS		12=0A=
-+/* Output phase-adjust range advertised to the core, +/-1 ms in ps */=0A=
-+#define SIT9531X_OUT_PHASE_ADJ_MAX_PS	1000000000=0A=
- /*=0A=
-  * Output rates of the datasheet, Table 6: continuous up to 800 MHz, above=
- it=0A=
-  * 61.44 MHz times 15, 20, 24, 30, 32, 40 or 48.=0A=
-@@ -128,6 +130,17 @@ struct sit9531x_ref {=0A=
-  * @routed: mapped to @pll_idx by the loaded configuration; an output=0A=
-  *   unrouted at probe has no pin=0A=
-  * @pll_idx: PLL driving this output (0-3)=0A=
-+ * @phase_stale: programmed delay may differ from @phase_adj=0A=
-+ * @phase_none: the last delay read found no valid Fvco on the PLL, so the=
-=0A=
-+ *   output has no delay value and the getter leaves the attribute out; a=
-=0A=
-+ *   delay or rate request that finds an Fvco clears it=0A=
-+ * @phase_armed: non-zero in-range delay programmed; a rate change re-time=
-s it=0A=
-+ * @phase_adj: realized delay in whole VCO cycles plus 30 ps steps, in the=
-=0A=
-+ *   form nearer to zero; an out-of-range profile delay is held as the=0A=
-+ *   positive decode=0A=
-+ * @retime_pending: delay not yet applied, after a rate change or with its=
-=0A=
-+ *   small-change update still to be issued; the poll applies @retime_ps=
-=0A=
-+ * @retime_ps: delay to apply while @retime_pending=0A=
-  */=0A=
- struct sit9531x_out {=0A=
- 	u64		freq;=0A=
-@@ -140,6 +153,12 @@ struct sit9531x_out {=0A=
- 	u8		hiz_state;=0A=
- 	bool		routed;=0A=
- 	u8		pll_idx;=0A=
-+	s64		phase_adj;=0A=
-+	bool		phase_armed;=0A=
-+	bool		phase_stale;=0A=
-+	bool		phase_none;=0A=
-+	bool		retime_pending;=0A=
-+	s32		retime_ps;=0A=
- };=0A=
- =0A=
- /*=0A=
-@@ -181,6 +200,8 @@ struct sit9531x_out {=0A=
-  * @stall_shift: doublings of the stall count, one per re-select it arms, =
-up=0A=
-  *   to SIT9531X_RESELECT_STALL_SHIFT_MAX; cleared when a poll sees the PL=
-L=0A=
-  *   track, when @live_top changes, at probe and on resume=0A=
-+ * @flush_pending: output divider realignment flush not yet triggered afte=
-r=0A=
-+ *   a rate or delay commit=0A=
-  * @table_pending: priority table partly written or not latched; the PLL=
-=0A=
+@@ -206,6 +206,9 @@ struct sit9531x_out {=0A=
   *   stays in forced holdover=0A=
   * @table_back: table reported and to be rewritten while @table_pending=0A=
-@@ -219,6 +240,7 @@ struct sit9531x_chan {=0A=
- 	bool		tracked;=0A=
- 	u16		stall_polls;=0A=
- 	u8		stall_shift;=0A=
-+	bool		flush_pending;=0A=
+  * @key_pending: debug key of the PLL page not locked again=0A=
++ * @tap_pending: debug taps not restored after a phase-offset read=0A=
++ * @tap_write_code: tap selection to restore while @tap_pending=0A=
++ * @tap_read_code: readback selection to restore while @tap_pending=0A=
+  * @prio_srcs: cached priority table, a source code per slot=0A=
+  * @prio_last: first slot of each source plus one, 0 if absent=0A=
+  * @prio_mask: bit per canonical source in the priority table read back=0A=
+@@ -244,6 +247,9 @@ struct sit9531x_chan {=0A=
  	bool		table_pending;=0A=
  	u8		table_back[SIT9531X_PRIO_MAX_SLOTS];=0A=
  	bool		key_pending;=0A=
-@@ -262,6 +284,10 @@ struct sit9531x_chan {=0A=
-  * @loops_open: output loops not yet re-locked=0A=
-  * @bank_pending: output divider bank update still to be issued=0A=
-  * @outsys_key_pending: output-system debug key not closed=0A=
-+ * @flush_ctrl_pending: @flush_ctrl still to be written back=0A=
-+ * @flush_ctrl: trigger register value to restore=0A=
-+ * @flush_arm_pending: bit per PLL whose flush enable is still to be resto=
-red=0A=
-+ * @flush_armed: of those, the PLLs the profile arms=0A=
-  */=0A=
- struct sit9531x_dev {=0A=
- 	struct device			*dev;=0A=
-@@ -296,6 +322,10 @@ struct sit9531x_dev {=0A=
- 	bool			loops_open;=0A=
- 	bool			bank_pending;=0A=
- 	bool			outsys_key_pending;=0A=
-+	bool			flush_ctrl_pending;=0A=
-+	u8			flush_ctrl;=0A=
-+	u8			flush_arm_pending;=0A=
-+	u8			flush_armed;=0A=
- };=0A=
++	bool		tap_pending;=0A=
++	u8		tap_write_code;=0A=
++	u8		tap_read_code;=0A=
+ 	u8		prio_srcs[SIT9531X_PRIO_MAX_SLOTS];=0A=
+ 	u8		prio_last[SIT9531X_PRIO_NUM_SRC];=0A=
+ 	u16		prio_mask;=0A=
+@@ -368,6 +374,12 @@ int sit9531x_output_phase_read(struct sit9531x_dev *si=
+tdev, u8 out_idx,=0A=
+ int sit9531x_output_phase_adjust_set(struct sit9531x_dev *sitdev,=0A=
+ 				     u8 out_idx, s32 phase_ps);=0A=
  =0A=
- int sit9531x_read_u8(struct sit9531x_dev *sitdev, unsigned int reg,=0A=
-@@ -333,6 +363,11 @@ int sit9531x_output_freq_set(struct sit9531x_dev *sitd=
-ev, u8 out_idx,=0A=
- int sit9531x_output_freq_get(struct sit9531x_dev *sitdev, u8 out_idx,=0A=
- 			     u64 *frequency);=0A=
- =0A=
-+int sit9531x_output_phase_read(struct sit9531x_dev *sitdev, u8 out_idx,=0A=
-+			       s64 *phase_ps, bool *beyond);=0A=
-+int sit9531x_output_phase_adjust_set(struct sit9531x_dev *sitdev,=0A=
-+				     u8 out_idx, s32 phase_ps);=0A=
++int sit9531x_chan_routed_ref_read(struct sit9531x_dev *sitdev, u8 pll_idx,=
+=0A=
++				  u8 *ref);=0A=
++int sit9531x_input_mon_fetch(struct sit9531x_dev *sitdev);=0A=
++int sit9531x_phase_offset_read(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
++			       s64 *phase_offset);=0A=
 +=0A=
  static inline u8 sit9531x_pll_page(u8 pll_idx)=0A=
  {=0A=
  	return SIT9531X_PAGE_PLLA + pll_idx;=0A=
 diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c=0A=
-index b0403c0bc132..502b25f22be4 100644=0A=
+index 502b25f22be4..3fe65e2d5aec 100644=0A=
 --- a/drivers/dpll/sit9531x/dpll.c=0A=
 +++ b/drivers/dpll/sit9531x/dpll.c=0A=
-@@ -647,6 +647,7 @@ sit9531x_dpll_output_pin_frequency_set(const struct dpl=
-l_pin *pin,=0A=
- 	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
- 	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
- 	bool moved =3D false;=0A=
-+	s64 phase_was;=0A=
- 	u8 actual_pll;=0A=
- 	u64 was, hz;=0A=
- 	int rc;=0A=
-@@ -663,9 +664,12 @@ sit9531x_dpll_output_pin_frequency_set(const struct dp=
-ll_pin *pin,=0A=
- 		return -EINVAL;=0A=
- 	}=0A=
- 	was =3D sitdev->out[dpin->id].freq;=0A=
-+	phase_was =3D sitdev->out[dpin->id].phase_adj;=0A=
- 	rc =3D sit9531x_output_freq_set(sitdev, dpin->id, actual_pll,=0A=
- 				      frequency);=0A=
- 	if (rc) {=0A=
-+		moved =3D sitdev->out[dpin->id].phase_stale ||=0A=
-+			sitdev->out[dpin->id].phase_adj !=3D phase_was;=0A=
- 		if (sit9531x_output_freq_get(sitdev, dpin->id, &hz))=0A=
- 			moved =3D true;=0A=
- 		else=0A=
-@@ -790,12 +794,119 @@ sit9531x_dpll_output_pin_state_on_dpll_set(const str=
-uct dpll_pin *pin,=0A=
- 	return rc;=0A=
+@@ -514,6 +514,112 @@ sit9531x_dpll_input_pin_prio_set(const struct dpll_pi=
+n *pin, void *pin_priv,=0A=
+ 	return 0;=0A=
  }=0A=
  =0A=
 +/*=0A=
-+ * Report the delay as programmed after quantization, including one whose =
-flush=0A=
-+ * is pending. An output whose PLL has no valid Fvco has no delay value.=
-=0A=
++ * Report the loop's residual phase error, sampled with the loop closed. T=
+he TDC=0A=
++ * compares against a signal the PLL drives, so a PLL driving no output re=
+turns=0A=
++ * -ENODATA.=0A=
 + */=0A=
 +static int=0A=
-+sit9531x_dpll_output_pin_phase_adjust_get(const struct dpll_pin *pin,=0A=
-+					  void *pin_priv,=0A=
-+					  const struct dpll_device *dpll,=0A=
-+					  void *dpll_priv, s32 *phase_adjust,=0A=
-+					  struct netlink_ext_ack *extack)=0A=
++sit9531x_dpll_input_pin_phase_offset_get(const struct dpll_pin *pin,=0A=
++					 void *pin_priv,=0A=
++					 const struct dpll_device *dpll,=0A=
++					 void *dpll_priv, s64 *phase_offset,=0A=
++					 struct netlink_ext_ack *extack)=0A=
 +{=0A=
 +	struct sit9531x_dpll_pin *dpin =3D pin_priv;=0A=
 +	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
 +	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
-+	s64 phase_adj;=0A=
-+	bool none;=0A=
++	bool drives =3D false;=0A=
++	u8 routed, i;=0A=
++	s64 offset;=0A=
 +	int rc;=0A=
 +=0A=
 +	mutex_lock(&sitdev->multiop_lock);=0A=
-+	/*=0A=
-+	 * A pending re-time has no delay to report: its bytes are for the old=0A=
-+	 * rate or wait for their small-change update. With no value the core=0A=
-+	 * passes every request on, the old delay included.=0A=
-+	 */=0A=
-+	if (sitdev->out[dpin->id].retime_pending) {=0A=
-+		mutex_unlock(&sitdev->multiop_lock);=0A=
-+		return -ENODATA;=0A=
-+	}=0A=
-+	if (sitdev->out[dpin->id].phase_stale) {=0A=
-+		bool beyond;=0A=
-+		s64 phase_ps;=0A=
 +=0A=
-+		rc =3D sit9531x_output_phase_read(sitdev, dpin->id, &phase_ps,=0A=
-+						&beyond);=0A=
-+		/* -ENODATA: no delay value; another error fails the pin dump */=0A=
-+		if (rc && rc !=3D -ENODATA) {=0A=
-+			mutex_unlock(&sitdev->multiop_lock);=0A=
-+			dev_warn_ratelimited(sitdev->dev,=0A=
-+					     "out%u: delay not read back: %d\n",=0A=
-+					     dpin->id, rc);=0A=
-+			return -ENODATA;=0A=
++	/*=0A=
++	 * Check the cache first: the core calls this for every pin of every=0A=
++	 * DPLL in a dump. Output loops left open by a failed programming=0A=
++	 * sequence give no closed-loop sample.=0A=
++	 */=0A=
++	rc =3D -ENODATA;=0A=
++	if (sitdev->loops_open ||=0A=
++	    !sit9531x_dpll_selection_active(sitdev, sitdpll, dpin->id))=0A=
++		goto out;=0A=
++=0A=
++	/*=0A=
++	 * The device can change the routed reference, so read it before and=0A=
++	 * after the sample. A PLL with no routed, enabled output has no=0A=
++	 * measurement.=0A=
++	 */=0A=
++	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
++		if (!sitdev->out[i].routed ||=0A=
++		    sitdev->out[i].pll_idx !=3D sitdpll->id)=0A=
++			continue;=0A=
++		if (sitdev->out[i].state_stale) {=0A=
++			rc =3D sit9531x_output_state_refresh(sitdev, i);=0A=
++			if (rc)=0A=
++				goto out;=0A=
 +		}=0A=
-+		sitdev->out[dpin->id].phase_none =3D rc =3D=3D -ENODATA;=0A=
-+		if (!rc) {=0A=
-+			sitdev->out[dpin->id].phase_adj =3D phase_ps;=0A=
-+			sitdev->out[dpin->id].phase_armed =3D !beyond && phase_ps;=0A=
-+		}=0A=
-+		sitdev->out[dpin->id].phase_stale =3D false;=0A=
++		if (sitdev->out[i].enabled)=0A=
++			drives =3D true;=0A=
 +	}=0A=
-+	none =3D sit9531x_out_state_get(sitdev, dpin->id)->phase_none;=0A=
-+	phase_adj =3D sit9531x_out_state_get(sitdev, dpin->id)->phase_adj;=0A=
++	rc =3D -ENODATA;=0A=
++	if (!drives)=0A=
++		goto out;=0A=
++=0A=
++	/*=0A=
++	 * Read the monitors live: on loss of signal the device falls back=0A=
++	 * without a request.=0A=
++	 */=0A=
++	rc =3D sit9531x_input_mon_fetch(sitdev);=0A=
++	if (rc)=0A=
++		goto out;=0A=
++	if (!sit9531x_dpll_selection_active(sitdev, sitdpll, dpin->id)) {=0A=
++		rc =3D -ENODATA;=0A=
++		goto out;=0A=
++	}=0A=
++=0A=
++	rc =3D sit9531x_chan_routed_ref_read(sitdev, sitdpll->id, &routed);=0A=
++	if (!rc && routed =3D=3D dpin->id) {=0A=
++		rc =3D sit9531x_phase_offset_read(sitdev, sitdpll->id, &offset);=0A=
++		if (!rc)=0A=
++			rc =3D sit9531x_chan_routed_ref_read(sitdev, sitdpll->id,=0A=
++							   &routed);=0A=
++		if (!rc && routed !=3D dpin->id)=0A=
++			rc =3D -ENODATA;=0A=
++	} else if (!rc) {=0A=
++		rc =3D -ENODATA;=0A=
++	}=0A=
++	/*=0A=
++	 * A reference lost during the sample can leave the routed reference=0A=
++	 * unchanged while the PLL is in holdover; read the monitors again.=0A=
++	 */=0A=
++	if (!rc) {=0A=
++		rc =3D sit9531x_input_mon_fetch(sitdev);=0A=
++		if (!rc && dpin->id < sitdev->info->num_inputs &&=0A=
++		    sit9531x_ref_state_get(sitdev, dpin->id)->los)=0A=
++			rc =3D -ENODATA;=0A=
++	}=0A=
++out:=0A=
 +	mutex_unlock(&sitdev->multiop_lock);=0A=
 +=0A=
 +	/*=0A=
-+	 * A delay found on the part is reported as found, also beyond the=0A=
-+	 * advertised range, which bounds a request; one beyond the s32=0A=
-+	 * attribute is left out.=0A=
++	 * A sample that could not be taken is an absent attribute; any other=0A=
++	 * error from here fails the whole pin dump in the core.=0A=
 +	 */=0A=
-+	if (none || phase_adj > S32_MAX)=0A=
++	if (rc && rc !=3D -ENODATA) {=0A=
++		dev_warn_ratelimited(sitdev->dev,=0A=
++				     "PLL%c: phase offset not sampled: %d\n",=0A=
++				     'A' + sitdpll->id, rc);=0A=
 +		return -ENODATA;=0A=
-+	*phase_adjust =3D phase_adj;=0A=
++	}=0A=
++	if (rc)=0A=
++		return rc;=0A=
 +=0A=
++	*phase_offset =3D offset;=0A=
 +	return 0;=0A=
 +}=0A=
 +=0A=
-+/* Program the per-output PRG_RST_DELAY registers */=0A=
-+static int=0A=
-+sit9531x_dpll_output_pin_phase_adjust_set(const struct dpll_pin *pin,=0A=
-+					  void *pin_priv,=0A=
-+					  const struct dpll_device *dpll,=0A=
-+					  void *dpll_priv, s32 phase_adjust,=0A=
-+					  struct netlink_ext_ack *extack)=0A=
-+{=0A=
-+	struct sit9531x_dpll_pin *dpin =3D pin_priv;=0A=
-+	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
-+	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
-+	const struct sit9531x_out *out;=0A=
-+	bool moved;=0A=
-+	s64 was;=0A=
-+	int rc;=0A=
-+=0A=
-+	out =3D sit9531x_out_state_get(sitdev, dpin->id);=0A=
-+=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+	was =3D out->phase_adj;=0A=
-+	rc =3D sit9531x_output_phase_adjust_set(sitdev, dpin->id, phase_adjust);=
+ static const struct dpll_pin_ops sit9531x_dpll_input_pin_ops =3D {=0A=
+ 	.direction_get		=3D sit9531x_dpll_input_pin_direction_get,=0A=
+ 	.frequency_get		=3D sit9531x_dpll_input_pin_frequency_get,=0A=
+@@ -522,6 +628,7 @@ static const struct dpll_pin_ops sit9531x_dpll_input_pi=
+n_ops =3D {=0A=
+ 	.operstate_on_dpll_get	=3D sit9531x_dpll_input_pin_operstate_on_dpll_get,=
 =0A=
-+	moved =3D out->phase_adj !=3D was || out->phase_stale;=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
-+=0A=
-+	if (rc) {=0A=
-+		struct dpll_pin *dpll_pin;=0A=
-+=0A=
-+		NL_SET_ERR_MSG(extack, "Phase adjust failed");=0A=
-+		/* The core notifies only a request that succeeded */=0A=
-+		dpll_pin =3D READ_ONCE(dpin->dpll_pin);=0A=
-+		if (moved && dpll_pin && __dpll_pin_change_ntf(dpll_pin)) {=0A=
-+			mutex_lock(&sitdev->multiop_lock);=0A=
-+			sitdev->out[dpin->id].ntf_pending =3D true;=0A=
-+			mutex_unlock(&sitdev->multiop_lock);=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
- static const struct dpll_pin_ops sit9531x_dpll_output_pin_ops =3D {=0A=
- 	.direction_get		=3D sit9531x_dpll_output_pin_direction_get,=0A=
- 	.frequency_get		=3D sit9531x_dpll_output_pin_frequency_get,=0A=
- 	.frequency_set		=3D sit9531x_dpll_output_pin_frequency_set,=0A=
- 	.state_on_dpll_get	=3D sit9531x_dpll_output_pin_state_on_dpll_get,=0A=
- 	.state_on_dpll_set	=3D sit9531x_dpll_output_pin_state_on_dpll_set,=0A=
-+	.phase_adjust_get	=3D sit9531x_dpll_output_pin_phase_adjust_get,=0A=
-+	.phase_adjust_set	=3D sit9531x_dpll_output_pin_phase_adjust_set,=0A=
+ 	.prio_get		=3D sit9531x_dpll_input_pin_prio_get,=0A=
+ 	.prio_set		=3D sit9531x_dpll_input_pin_prio_set,=0A=
++	.phase_offset_get	=3D sit9531x_dpll_input_pin_phase_offset_get,=0A=
  };=0A=
  =0A=
- const struct dpll_pin_ops *=0A=
-@@ -884,7 +995,7 @@ void sit9531x_dpll_pin_baseline(struct sit9531x_dpll_pi=
-n *pin)=0A=
+ /*=0A=
+@@ -535,6 +642,7 @@ static const struct dpll_pin_ops sit9531x_dpll_input_pi=
+n_norate_ops =3D {=0A=
+ 	.operstate_on_dpll_get	=3D sit9531x_dpll_input_pin_operstate_on_dpll_get,=
+=0A=
+ 	.prio_get		=3D sit9531x_dpll_input_pin_prio_get,=0A=
+ 	.prio_set		=3D sit9531x_dpll_input_pin_prio_set,=0A=
++	.phase_offset_get	=3D sit9531x_dpll_input_pin_phase_offset_get,=0A=
+ };=0A=
  =0A=
  /*=0A=
-  * Re-read an output with a pending change notification; return true once =
-the=0A=
-- * read succeeds. Caller must hold sitdev->multiop_lock.=0A=
-+ * read succeeds or finds no delay. Caller must hold sitdev->multiop_lock.=
+@@ -558,6 +666,7 @@ static const struct dpll_pin_ops sit9531x_dpll_input_pi=
+n_manual_ops =3D {=0A=
+ 	.state_on_dpll_get	=3D sit9531x_dpll_input_pin_state_on_dpll_get,=0A=
+ 	.state_on_dpll_set	=3D sit9531x_dpll_manual_pin_state_on_dpll_set,=0A=
+ 	.operstate_on_dpll_get	=3D sit9531x_dpll_input_pin_operstate_on_dpll_get,=
 =0A=
-  */=0A=
- static bool=0A=
- sit9531x_dpll_output_ntf_pending(struct sit9531x_dev *sitdev,=0A=
-@@ -901,6 +1012,23 @@ sit9531x_dpll_output_ntf_pending(struct sit9531x_dev =
-*sitdev,=0A=
- 		return false;=0A=
- 	if (out->state_stale && sit9531x_output_state_refresh(sitdev, pin->id))=
++	.phase_offset_get	=3D sit9531x_dpll_input_pin_phase_offset_get,=0A=
+ };=0A=
+ =0A=
+ static const struct dpll_pin_ops sit9531x_dpll_input_pin_norate_manual_ops=
+ =3D {=0A=
+@@ -565,6 +674,7 @@ static const struct dpll_pin_ops sit9531x_dpll_input_pi=
+n_norate_manual_ops =3D {=0A=
+ 	.state_on_dpll_get	=3D sit9531x_dpll_input_pin_state_on_dpll_get,=0A=
+ 	.state_on_dpll_set	=3D sit9531x_dpll_manual_pin_state_on_dpll_set,=0A=
+ 	.operstate_on_dpll_get	=3D sit9531x_dpll_input_pin_operstate_on_dpll_get,=
 =0A=
- 		return false;=0A=
-+	if (out->phase_stale && !out->retime_pending) {=0A=
-+		bool beyond;=0A=
-+		s64 phase_ps;=0A=
-+		int rc;=0A=
-+=0A=
-+		/* -ENODATA: the getter leaves the delay out of the message */=0A=
-+		rc =3D sit9531x_output_phase_read(sitdev, pin->id, &phase_ps,=0A=
-+						&beyond);=0A=
-+		if (rc && rc !=3D -ENODATA)=0A=
-+			return false;=0A=
-+		out->phase_none =3D rc =3D=3D -ENODATA;=0A=
-+		if (!rc) {=0A=
-+			out->phase_adj =3D phase_ps;=0A=
-+			out->phase_armed =3D !beyond && phase_ps;=0A=
-+		}=0A=
-+		out->phase_stale =3D false;=0A=
-+	}=0A=
++	.phase_offset_get	=3D sit9531x_dpll_input_pin_phase_offset_get,=0A=
+ };=0A=
  =0A=
- 	out->ntf_pending =3D false;=0A=
- =0A=
-diff --git a/drivers/dpll/sit9531x/prop.c b/drivers/dpll/sit9531x/prop.c=0A=
-index 15294d07b703..4f4d52dd284d 100644=0A=
---- a/drivers/dpll/sit9531x/prop.c=0A=
-+++ b/drivers/dpll/sit9531x/prop.c=0A=
-@@ -188,6 +188,22 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,=0A=
- 		props->dpll_props.capabilities =3D=0A=
- 			DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE;=0A=
- 		curr_freq =3D 0;=0A=
-+=0A=
-+		/*=0A=
-+		 * The part takes a delay anywhere within the output period;=0A=
-+		 * +/-1 ms is a round figure within the s32 ps attribute.=0A=
-+		 */=0A=
-+		props->dpll_props.phase_range.min =3D=0A=
-+			-SIT9531X_OUT_PHASE_ADJ_MAX_PS;=0A=
-+		props->dpll_props.phase_range.max =3D=0A=
-+			SIT9531X_OUT_PHASE_ADJ_MAX_PS;=0A=
-+		/*=0A=
-+		 * The delay grid is whole VCO cycles of the output's PLL plus=0A=
-+		 * 30 ps steps, so it depends on the PLL; a request in 1 ps=0A=
-+		 * units is programmed as the nearest grid point within the=0A=
-+		 * range, which is reported.=0A=
-+		 */=0A=
-+		props->dpll_props.phase_gran =3D 1;=0A=
- 	}=0A=
- =0A=
- 	sit9531x_prop_pin_package_label_set(sitdev, props, dir, index);=0A=
+ /*=0A=
 diff --git a/drivers/dpll/sit9531x/regs.h b/drivers/dpll/sit9531x/regs.h=0A=
-index 04723097d2b2..bd034abdf875 100644=0A=
+index bd034abdf875..5d104b39bc4f 100644=0A=
 --- a/drivers/dpll/sit9531x/regs.h=0A=
 +++ b/drivers/dpll/sit9531x/regs.h=0A=
-@@ -151,6 +151,35 @@=0A=
- #define SIT9531X_DEBUG_UNLOCK_VAL		0xC3=0A=
- #define SIT9531X_DEBUG_LOCK_VAL			0x00=0A=
+@@ -222,6 +222,25 @@=0A=
+ #define SIT9531X_PLL_REG_DIVN_NUM		0x32  /* 4 bytes (0x32-0x35) */=0A=
+ #define SIT9531X_PLL_REG_DIVN_DEN		0x38  /* 4 bytes (0x38-0x3B) */=0A=
  =0A=
 +/*=0A=
-+ * Per-output phase delay: 34-bit coarse in VCO cycles plus a 3-bit fine=
-=0A=
-+ * field in 30 ps steps, in a five-byte block PROG6..PROG2:=0A=
-+ *=0A=
-+ *   base + 0     PROG6  [7:5] OPSTG_VCASC_BUMP (preserve)=0A=
-+ *                       [4:2] PRG_RST_FINE_DELAY[2:0]=0A=
-+ *                       [1:0] PRG_RST_DELAY[33:32]=0A=
-+ *   base + 1..4  PROG5..PROG2  PRG_RST_DELAY[31:0], MSB first=0A=
-+ *=0A=
-+ * Block base is 0x15 + 16 * (slot % 6), slot from clkout_map[]; slots 0-5=
-=0A=
-+ * on page 3, 6-11 on page 4.=0A=
++ * Signal pathway debug readback: Dig_Sys_ReadCode selects the tap,=0A=
++ * Dig_Sys_WriteCode its modifiers; a read of the debug status data regist=
+er=0A=
++ * latches a sample into Dig_Sys_read7..read0.=0A=
 + */=0A=
-+#define SIT9531X_OUT_PRG_DELAY_BASE		0x15=0A=
-+#define SIT9531X_OUT_PRG_SLOT_STRIDE		0x10=0A=
-+#define SIT9531X_OUT_PRG_BYTES			5=0A=
-+#define SIT9531X_OUT_PRG_OPSTG_MASK		0xE0=0A=
-+#define SIT9531X_OUT_PRG_FINE_SHIFT		2=0A=
-+#define SIT9531X_OUT_PRG_FINE_MASK		0x1C	/* bits [4:2] */=0A=
-+#define SIT9531X_OUT_PRG_COARSE_HI_MASK		0x03	/* bits [1:0] */=0A=
-+/*=0A=
-+ * The divider takes two VCO cycles to act on a programmed delay; the enco=
-ded=0A=
-+ * value includes them, as in the reference flow.=0A=
-+ */=0A=
-+#define SIT9531X_OUT_PRG_DIVO_CYCLES	2=0A=
++#define SIT9531X_PLL_REG_DBG_READ_CODE	0xB3=0A=
++#define SIT9531X_PLL_REG_DBG_WRITE_CODE	0xB4=0A=
++#define SIT9531X_DBG_LOW_FREQ_CLK_BIT	BIT(7)=0A=
++#define SIT9531X_PLL_REG_DBG_DATA_0		0xB5  /* [7:0] */=0A=
++#define SIT9531X_PLL_REG_DBG_DATA_1		0xB6  /* [15:8] */=0A=
++#define SIT9531X_PLL_REG_DBG_DATA_2		0xB7  /* [23:16] */=0A=
++#define SIT9531X_PLL_REG_DBG_DATA_3		0xB8  /* [31:24] */=0A=
++#define SIT9531X_PLL_REG_DBG_DATA_4		0xB9  /* [34:32] + sign */=0A=
 +=0A=
-+#define SIT9531X_OUT_PRG_FINE_STEP_PS		30=0A=
-+#define SIT9531X_OUT_PRG_FINE_MAX		7	/* 3-bit field */=0A=
-+#define SIT9531X_OUT_PRG_COARSE_BITS		34=0A=
++/* Read code of the TDC phase tap, and the sign bit of its sample */=0A=
++#define SIT9531X_DBG_READ_CODE_TDC		69=0A=
++#define SIT9531X_TDC_SIGN_BIT		3=0A=
++#define SIT9531X_TDC_MAG_HI_MASK	GENMASK(2, 0)=0A=
 +=0A=
- /*=0A=
-  * Register-triggered phase flush: DIVO_PHASE_SEL_REG selects the register=
+ /* DIVN is carried as fixed point, in steps of 1e-12 of a whole divider */=
 =0A=
-  * trigger; pulsing DIVO_PHASE_TRIG high then low flushes. Preserve the OE=
-b=0A=
+ #define SIT9531X_DIVN_SCALE		1000000000000ULL=0A=
+ =0A=
 -- =0A=
 2.39.2 (Apple Git-143)=0A=
 =0A=
