@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122865;
-	b=D/B0ul4Z80SBmbjtTyyt0acXTt25Oh7Po5eTgfq/JQk0HeklSu+EW3YaUQtUwyYml5BZ
-	 HKX8O20wMUQZx30lTJ0MR22DEPb4kLmCWsK07Bn0wGvd33SFm0PDUq7BkCBeI34gi4D5h
-	 vUUwirlcUM+wJOmTqfLusUy+D7aUOUUbDR8m1XsE18vWfzBYVf4W7ZdzDJn1MQmrjeVoO
-	 snTiAugQbAecVAGIaqar3VZh0ogCdWh/x41VQoNZBYqgUf4qTR8ikyCgC1WZgR6hMbi/U
-	 E9GM+wus6JoA6QoF+RD5Ah8kqnP1d/PIC1rEsl2fCXVyiEMeNABEeHUGw/LG9aRcA9Q==
+	t=1796122879;
+	b=hJGbUntPvqE2mtLxnp9ubGXe5C7Rri/OwmxxvgoyZTLRkkFwcJqWNmIWbfl5XjpkYIK2
+	 8eEO+kkxk1229yhr1igJ4LTNOa6wOdmI8hyjRuhxKuNVEeIN5zMZFdcheR7AqGY/12Qz8
+	 Z0csbyDAWbNlFmaaH4VhUiKtVRKZ2gkjBCsu14m+dPhnNyD8gIhg3PACw0K4epxd7mJx8
+	 qRVKlAG+KEPtNh4wg3aEv37q+n40glZp9Is9v71WuMXbzxmhyXtGBVL281tJl3/h0xNQq
+	 eUBr+txZnFfx/Oqt+vf64JobL/wFQ9tnVcxpL1VMh/ora6i1FDlrm0uKBShiB0IJj8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122879;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fsVklzjLZ22znfj5YIAQhmlmrGiygnMWe14j6EI4Eq8=;
-	b=Mbp27GlNYIE59FbHyK9Qrbe967xW2MtErHbIzr3TEWvPzVyHCQXhb6NRtD7+C6WaZYVo
-	 Rphq816x2yR2E+4uhHJIWujEifxHRV/zYZGIefTYtTD9gsOlc1STtWhJLWzVl0hLvSq8c
-	 b4jefk6j3rLqyTK4LGR8O4nOFDcGXZrjVtn/zdDfXni5Rzef377lWYE85t6g/jWDX7P1u
-	 q5ptl4phESVu79bEqn56RhL8EDDXcKoF3xAjUA6spvelRVXL1uK1JWiC1HD3y6O2AbujZ
-	 u0p7LY/v+CANdWcrM32ej5tmU8hBpXw3f7yHfLP7xfI0dseSRieqcQTM24jAjS3cUYQ==
+	bh=sM1FHwKHRlxktqTLSGFiTkJph0C4dtvl3X5p7U/9O5w=;
+	b=Z7adzAHOVO7+KSLq1Nnl64QtyvnUevx1UIA3b/qbLGsygDeyW2l5OXNDzeTKz4O1YqdS
+	 zYaOQ9cC1ePVxy4I2TR2oIg1M6px/sT9jaS6woze7IvfpUyXk71AYz7nF4R2dCvmDMKKL
+	 4eqllOO9z2XwhtzVawxF26GgHV+g6WnJsM6+90eZVfVQCYon1Z26QcFVOxKfZczA05qfs
+	 Vf3gbqhlMBu3bbEhaWeUckcaIfniZ3hPB3gBZ/Lfq6TPjhKDtYTisV9uF2lZrgYiFF0Zv
+	 uNM5pAPd+9ZaBXIDHnrBi68GZ+B3rMFJnbShKhuC8538dBj7o9kTdX4lvkbBBCxE6TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Niky7cr4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZoZ9KAZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 865EF606A31A;
-	Tue,  1 Dec 2026 11:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19A1606A31A;
+	Tue,  1 Dec 2026 11:01:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Niky7cr4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16581F000C1;
-	Tue,  1 Dec 2026 11:01:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZoZ9KAZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4296A1F000C1;
+	Tue,  1 Dec 2026 11:01:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122865;
-	bh=fsVklzjLZ22znfj5YIAQhmlmrGiygnMWe14j6EI4Eq8=;
+	s=k20260515; t=1796122879;
+	bh=sM1FHwKHRlxktqTLSGFiTkJph0C4dtvl3X5p7U/9O5w=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Niky7cr4ocJiB5rnhBOfl4Pks0pvqeFBHMzL7tF/ebsl/MmQRFo8xMCPKTl5uDVg/
-	 sU1c1QFIkCmDH14X6vEtRWK8pY4RWmK3K1WYCYTNZQMVdypoXZJwCQntqXYW9SHYDt
-	 as13fZ9flztAOjKc6ZFbk92FI8tAFiA9mNpmYuYYuF/WIgQQV7AigFZcvivWp2GCgZ
-	 KrPGIxvoRmQJfDkP8hOuqjqu5y2x2xwnwFCBrpnG4xk0oO8czVx6yqgqLi/2TC5Ykv
-	 A7vQoRo9ot3Ff1HZzmNrxmG9inQo/j6pluMHBhFNIUV/2RYomf5AmePW3KI9KMlYUX
-	 oic4I5ETdcWSQ==
-Date: Tue, 1 Dec 2026 11:00:59 +0000
+	b=aZoZ9KAZ6N2m6hBPblYMzkgo8Xap7SN3i/mdLn2psRx3vb4b/CLOILqA5gX7HRpy7
+	 Eq42ngFFweABKlBvALn5x/0tZdKide3gh1AHur233rWVH5qNtYxU0U3rQ88gbITUw9
+	 ckEnu1N/Q+yFWYq3Ee4wVJaYLbOT8u8odCpU4oHbc4+gV9S0LpA/AwEGaHkQiA/dXm
+	 ZVM8o/7Snqhgb785BIrjG3w2589ewshuYwPLqFqfi4z0O6/vKNvKjG2zvAajLkh0l0
+	 BKsNS/kMsRXsN4e49PijZYy3+SScbav6mhYtl5ZGJ14LxyxfadEOfuUKG3vrdUaaZx
+	 Jw983WV0mYT5A==
+Date: Tue, 1 Dec 2026 11:01:14 +0000
 From: Simon Horman <horms@kernel.org>
 To: Florian Fainelli <f.fainelli@gmail.com>
 Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -56,11 +56,11 @@ Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
 	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	open list <linux-kernel@vger.kernel.org>,
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: Re: [PATCH net v4 05/10] net: au1000: serialize TX completion with
- packet submission
-Message-ID: <20261201110059.GS804035@horms.kernel.org>
+Subject: Re: [PATCH net v4 06/10] net: au1000: restore receive filtering
+ before enabling RX
+Message-ID: <20261201110114.GT804035@horms.kernel.org>
 References: <20261121004809.1690280-1-f.fainelli@gmail.com>
- <20261121004809.1690280-6-f.fainelli@gmail.com>
+ <20261121004809.1690280-7-f.fainelli@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,25 +72,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121004809.1690280-6-f.fainelli@gmail.com>
+In-Reply-To: <20261121004809.1690280-7-f.fainelli@gmail.com>
 
-On Fri, Nov 20, 2026 at 04:48:04PM -0800, Florian Fainelli wrote:
-> TX completion runs in hard IRQ context while ndo_start_xmit updates the
-> same descriptors and ring state without locking. An interrupt between
-> netif_stop_queue() and setting tx_full can miss the wakeup and leave the
-> queue stopped until the watchdog runs. Use the existing IRQ-safe device
-> lock in both paths to serialize reclamation and queue state changes.
-> Keep the packet copy and padding outside this lock so uncached DMA
-> buffer writes do not extend the IRQ-disabled critical section.
+On Fri, Nov 20, 2026 at 04:48:05PM -0800, Florian Fainelli wrote:
+> MAC initialization overwrites the receive mode, dropping promiscuous and
+> multicast settings after a watchdog reset without notifying the network
+> stack. Restore the requested filtering before the control write that
+> enables RX, avoiding a window with the wrong filter.
 > 
-> When submission reclaims a completed descriptor at tx_head, advance
-> tx_tail and clear TX_T_DONE before dropping the lock so the interrupt
-> handler cannot reclaim it twice. The TX queue lock reserves the idle
-> descriptor while its buffer is filled; completion stops at a descriptor
-> without TX_T_DONE and never accesses its payload. Reacquire the device
-> lock to publish the length, DMA ownership and tx_head together. Consume
-> the copied skb after releasing the lock with dev_consume_skb_any(),
-> which also handles netpoll entry with hardware interrupts disabled.
+> Factor receive-mode programming into a helper shared by initialization
+> and the receive-mode callback. Hold the address-list lock before the
+> device lock through initialization so the filter snapshot stays current.
+> Protect callback control-register updates with the device lock as well.
 > 
 > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 > Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
