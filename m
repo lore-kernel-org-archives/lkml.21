@@ -1,70 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088792;
-	b=5YapoR38Jqi2CoMvOLjMyxgMP0HobUVp8MAIkYzNfDIZDxuFS2awF3yyw42IrqMQSxPZ
-	 7ey1yqa8u5zkUk/QO8kNr8qTR0aTQ9ykR7IEr0nIE9T8sQBCOSJHWWrrxbefbWtRB5QBn
-	 lK1FuZtfs4myVKtw4qh1vKnfqcKs4fnqrwZ+v6/X6jmgKgmPJM0LOELlc83Q9qbAtqu/3
-	 CHp2FaoUp8u4ykV6W8C+RKHP6KSz/FPcxOG1SkQUBSTuElnKHsK4QGlgnNccytQsUZIyH
-	 21MMhifZbVuBcl6TB4wlxp8Cxri5KQFh/Anx+VRkzhdFbK009OKAZqwY1NDuNO45yqg==
+	t=1796088833;
+	b=YbZ1EMzuhfpk7fPeuvURb5V8KmfNhKpxpfJXnfPaGwvGzgf1tPxrK/s/RKgURAxqroEQ
+	 ftIwWiWkwGjnOYzjZCMHUsPx8NJFubk6MEYBAPqkcUkGTUhrmzfY90BcTqGcqTlCa0Cb2
+	 NsM26RO/lZAjJgcj9U9JuWabLXzoEV3MNVXB3J4m+Rlg7lmUZyy5ruHvHjRthwIUliI/Z
+	 7Yyp0QoyVtaHjUvAb7U5CbrXheBnMeoXiBI0N0Z6rtXrQ0Y9IuT9vtW38Xe+yvrut6S3v
+	 QO2HHPBFnhQCbNXzA3QywaUCu/rzNujgsLgxGAPi3bq47YgaxirThT5DVX+T3KofbVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088792;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=selMz9fCR/YQRdUrOeP/kyLZL2390oF6P2xayzKOF3s=;
-	b=xKn5EgNvRLY6BRRhLzIWqvloj0p/vEMd+63kcQ4RHEmyPtI9xPXMVfJvGUmYgW/1cj6g
-	 IBkdB54jhmrgysRz35RiHSra3XgC+Uc8TMBPbl8CN2rOM1+GkV7Y816OoHN0IASY+E836
-	 YZO24ezU/7SE/NsHFKb8R1MilJl/GHjy/Kin2AhPp3NSiy6nTzvDsLGwRfZyhFX2Rb9oA
-	 7z+aLh3HUuD2DVD0ZWBA90ygIkfed9420G101r5ROUEK2ME8MzsXkQ8+RD97zFApNyHZ1
-	 rshJrndDdxOzkE9t/vPXdbSKsoWemDl1vGUiwrw6pBWctesLZUbbIstO8+5/g1CpaAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088833;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=qIxPRNQGqHVUQIRtnd1hHqo7PCyz9tbdymg8MtXs07k=;
+	b=3h79HHYLjfoQCTiZkdpx28Qb+wfxPMXD5gRJ4b4iQ9I4aLW4J6zBLnRALg0tc4qI2Vue
+	 HyqxGsOrJa7FoKnQAjB5WM/gPTs99p6xD6rUwvgvT1+n4DjWJ4+0G+LuAK0cFSEjoYkw0
+	 BvSiJPes0lkBTmBY6tsdPwg/DX35YP3sbQGVxKUL9YBsuPRocY235UEBhh5395nLRf/tS
+	 LEQoBaf1MtOhqeuYokXMT0A6UkLZfJvxUnUEkZ291M+2oIVMkVsGk2bwIpaBmUkJAkm2E
+	 Qb7uzhkg59llGqkD7wdKweeIpxkb8iJIZd+wgGdjmRhmuqZCIRC1aFr1/s+ERxRMBXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aBBk846G;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908D3606A32C;
-	Tue,  1 Dec 2026 01:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 908D3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 24be4f70ed2711f19a56ed5b684f684d-20261201
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:3b000e0a-fd28-4be7-ba10-1ee5ce32550d,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:cf3cc409624118f16d9699f903177acc,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 24be4f70ed2711f19a56ed5b684f684d-20261201
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1701738841; Tue, 01 Dec 2026 09:33:00 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v4 5/6] ntfs: serialize the mmap write fault initialized size update
-Date: Tue,  1 Dec 2026 09:32:49 +0800
-Message-Id: <20261201013250.503820-6-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201013250.503820-1-zenghongling@kylinos.cn>
-References: <20261201013250.503820-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAE9606A689
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAE9606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aBBk846G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796088830; x=1827624830;
+  h=date:from:to:cc:subject:message-id;
+  bh=qIxPRNQGqHVUQIRtnd1hHqo7PCyz9tbdymg8MtXs07k=;
+  b=aBBk846GiYi8eNG06UxrxeIbh7ASAehfKnDjba/qg3FoZMz340VxJpMH
+   oziU7Xf28TT4X1nHrYEQD/bzkPepeQ29IrJc6cQlgZLlBGXp+pVJIgTNy
+   +FU+w7li4yMQbuM8s06hjL98RDWgoCkiOnPN1HOs9ExxcEK4MZ3uRluaj
+   L9rjzuyzpg9eLwHTv5b6re1wUciRMxxqArqpAT+pGTT+e7mzbcUDYPRPs
+   BD5LFfZGNEg0ZzcaJNQdS7lfwjIlnpBq16Fcntb08CtCoUoKxCX1Ekpu/
+   untX1gPgm7Thm6o0SEURhBC50blHEbnXVwIV/zzNZSDL4P95CCdAdCiKw
+   g==;
+X-CSE-ConnectionGUID: aerkmFXUTiGXZIcL6lTSQA==
+X-CSE-MsgGUID: zUuTNvYoSW6qFF2YlLIPsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4905978"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4905978"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 17:33:49 -0800
+X-CSE-ConnectionGUID: 9hWL3nraRjq8RAaHn1G+Xg==
+X-CSE-MsgGUID: NV96d9tXTpiEm4NR8ckE8Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="12946431"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by orviesa004.jf.intel.com with ESMTP; 30 Nov 2026 17:33:46 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYCkZ-000000001XO-44SR;
+	Tue, 01 Dec 2026 01:33:43 +0000
+Date: Tue, 01 Dec 2026 02:32:53 +0100
+From: kernel test robot <lkp@intel.com>
+To: Keith Busch <kbusch@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jens Axboe <axboe@kernel.dk>,
+ "Martin K. Petersen" <martin.petersen@oracle.com>,
+ Christoph Hellwig <hch@lst.de>
+Subject: arch/arc/include/asm/checksum.h:27:26: sparse: warning:
+ restricted __wsum degrades to integer
+Message-ID: <20261201022523.l8wOXSwY-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,71 +82,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The mmap write fault path checks whether the faulting range extends
-past ni->initialized_size with an unlocked read and then calls
-ntfs_attr_set_initialized_size(), which rewrites the field and the
-MFT record with its argument unconditionally. The call is made
-without the MFT record lock that every other caller of the function
-holds, and a buffered write or a second fault extending the
-initialized size between the read and the rewrite can make the
-rewrite shrink the field again, which exposes initialized data as
-uninitialized.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   19cc08c1a6a650f8e54c0461ff198be6448f425d
+commit: 203247c5cb972af5d46bdb7d41ef40078048810b blk-integrity: support arbitrary buffer alignment
+date:   9 months ago
+config: arc-randconfig-r2302-20261130 (https://download.01.org/0day-ci/archive/20261201/20261201022523.l8wOXSwY-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 13.5.0
+sparse: v0.6.5-rc1-94-g0d159c10
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201022523.l8wOXSwY-lkp@intel.com/reproduce)
 
-Hold the MFT record lock across the check and the update and read
-initialized_size under size_lock inside the critical section, so the
-decision is made on the value that is current for the record and the
-field can no longer regress through the fault path.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 203247c5cb97 ("blk-integrity: support arbitrary buffer alignment")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201022523.l8wOXSwY-lkp@intel.com/
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
----
- fs/ntfs/attrib.c |  1 +
- fs/ntfs/iomap.c  | 15 +++++++++++----
- 2 files changed, 12 insertions(+), 4 deletions(-)
+sparse warnings: (new ones prefixed by >>)
+   block/t10-pi.c: note: in included file (through include/net/checksum.h):
+>> arch/arc/include/asm/checksum.h:27:26: sparse: warning: restricted __wsum degrades to integer
+   arch/arc/include/asm/checksum.h:27:36: sparse: warning: restricted __wsum degrades to integer
+>> arch/arc/include/asm/checksum.h:29:11: sparse: warning: bad assignment (-=) to restricted __wsum
+   arch/arc/include/asm/checksum.h:30:16: sparse: warning: restricted __wsum degrades to integer
+>> arch/arc/include/asm/checksum.h:30:18: sparse: warning: incorrect type in return expression (different base types)
+   arch/arc/include/asm/checksum.h:30:18: sparse:    expected restricted __sum16
+   arch/arc/include/asm/checksum.h:30:18: sparse:    got unsigned int
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 081ce3e829f2..56df3049a386 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2431,6 +2431,7 @@ int ntfs_attr_set(struct ntfs_inode *ni, s64 ofs, s64 cnt, const u8 val)
- 	return ret;
- }
- 
-+/* The caller must hold the base inode's mft record lock. */
- int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- {
- 	struct ntfs_attr_search_ctx *ctx;
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index a9c04fb964ba..f191bd5c444e 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -669,10 +669,17 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			return err;
- 	}
- 
--	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
--	    iomap->offset + iomap->length > ni->initialized_size) {
--		err = ntfs_attr_set_initialized_size(ni,
--				iomap->offset + iomap->length);
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
-+		loff_t initialized_size;
-+
-+		mutex_lock(&mrec_ni->mrec_lock);
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+		if (iomap->offset + iomap->length > initialized_size)
-+			err = ntfs_attr_set_initialized_size(ni,
-+					iomap->offset + iomap->length);
-+		mutex_unlock(&mrec_ni->mrec_lock);
- 	}
- 
- 	return err;
+vim +27 arch/arc/include/asm/checksum.h
+
+ca15c8ecd588dd Vineet Gupta 2013-01-18  18  
+ca15c8ecd588dd Vineet Gupta 2013-01-18  19  /*
+ca15c8ecd588dd Vineet Gupta 2013-01-18  20   *	Fold a partial checksum
+ca15c8ecd588dd Vineet Gupta 2013-01-18  21   *
+ca15c8ecd588dd Vineet Gupta 2013-01-18  22   *  The 2 swords comprising the 32bit sum are added, any carry to 16th bit
+ca15c8ecd588dd Vineet Gupta 2013-01-18  23   *  added back and final sword result inverted.
+ca15c8ecd588dd Vineet Gupta 2013-01-18  24   */
+ca15c8ecd588dd Vineet Gupta 2013-01-18  25  static inline __sum16 csum_fold(__wsum s)
+ca15c8ecd588dd Vineet Gupta 2013-01-18  26  {
+d4067395519b40 Jinchao Wang 2021-06-26 @27  	unsigned int r = s << 16 | s >> 16;	/* ror */
+ca15c8ecd588dd Vineet Gupta 2013-01-18  28  	s = ~s;
+ca15c8ecd588dd Vineet Gupta 2013-01-18 @29  	s -= r;
+ca15c8ecd588dd Vineet Gupta 2013-01-18 @30  	return s >> 16;
+ca15c8ecd588dd Vineet Gupta 2013-01-18  31  }
+ca15c8ecd588dd Vineet Gupta 2013-01-18  32  
+
+:::::: The code at line 27 was first introduced by commit
+:::::: d4067395519b40d4ee9b7c26347233e4ae59f900 arc: Prefer unsigned int to bare use of unsigned
+
+:::::: TO: Jinchao Wang <wjc@cdjrlc.com>
+:::::: CC: Vineet Gupta <vgupta@synopsys.com>
+
 -- 
-2.25.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
