@@ -1,72 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145676;
-	b=dm2zUP7cgCAPxsKpH0HgwU1bjLuv0yvza7eWypFZkU8D2k8/PLqGsp6hltR6GzUAwSpO
-	 rkNdsWDd3hixlO/2yKcx5Ze7RnfHtZK/J3soWaeaU4vhWd3ICC+2xr+fpezn/vG+GDVeV
-	 CuwOsCBMjVVl7YDpj1Y0prDohUtOFyX3m6nqkN9YHhTchRZvv+Alu6zN6b1hLyFdu7C30
-	 Gdrh6rrzLHPfHFkEKhRqfIPIc7G3Zkdkkn81J4y7Phwi2rF0zyB0kSuHcRyKPqe1hF+sS
-	 yFwvU6fL3p+uHgSWlEZ7eLMlVXi4T8tjg3W6KkELeupf27jR6dvQs5uN4ENLRzeRG+Q==
+	t=1796145704;
+	b=wrG5FhYVJE9gm7sap88kcqXr2G1sqZciSJeivuDU2xgD6XsBN0Kl5oZoZSYRmd+8CEHQ
+	 5xRlNm7saF9NgOf9yYI2vtg/AQ8Sc+kCUf2Ttrytlct+XZBZoLz6ubGaocrDwXqZ3wTrC
+	 /BVj9XQjOmyN5zz5QtNzrO3QS06P6dOUtIVtFBMcSswIxX2spBmYcNoGH+XO2EMV/2hzG
+	 Lp9kS6CZjTYUtURLqYUrVSB8GaxmbHZVoBywYDvsRsBAs47mCINvlID3I6++AzGMi2rF4
+	 RU0ojP9QCqkTiFzJJhFrCtH+/XgVyNzV8sfhNOoL4TWEMqexURNNS2ypaIcPxJqcaPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145676;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=hXhiaJtsdLv30kC56f50ZlkSfKs1xttWpaHsKyJJjS4=;
-	b=m6whxe2eboiRRVwfFh0qmjhYcdJN9CWrtusy8PmvxX57Xdyn4rvCKKlhMIw9L+mfta1l
-	 Pd6EyE6uEuJxAxMvMnS8iDELoqV5QzCF5hmMhJYoysQ2wlRFx+zXpnjiiI5UlNFMNpaA8
-	 AMH7LSB7kqWaOjQXiFKtoTtfmr6JWyGD7GVJamSuJAZ0Wjf6ebch0CadnWHheRqY1sDz8
-	 n7/fqmXFIZEOciz2QKSmCo3xUZJVMKxptTvltCwyHNUtFNRn85o7f3o9ob37k61fgzbve
-	 l9hNWYXsge3maAnGNRclEwkposgMGMaWz3SyIrH6saeD1AIJyYBYWwbsfV+aO0TGgxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145704;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=o51z6zTlwJ++JbX5evmcwWMxYM6gljfCYaUetRVsZMQ=;
+	b=qEDKwc2bXOSzyLrezYs+BjsM7lQf97XSzcNACmKyvAiXR7eVxQuJl3mB831VFdPz8s9I
+	 87En4U5yVnwrMTGjyWq4HtCyw4uOkKVokHN+AVyIrj45aV2QGBkxMizEqOpia3O/HO/YA
+	 z7R4q0nJsnh7pFr8MO2o4kTd005PjgmPV9Ea9M3fFUBzqxuzU2i6nTVWO521pBJdvRYxl
+	 eGfWnUs/TtdLkuTry4WLVP4p2wLWKdFbpl/blxvnOdLZ3efDYi85StnL76tudB/c713vg
+	 RCb7+5Y7HTgGIhsuk5BH/DOmJoQ+WSGpVO59b3RHb1vW4xVYSwPkvWEuu/adEwAT4Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kYa8KAfK;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=eastwillow.dev;
+	spf=pass smtp.mailfrom=eastwillow.dev;
+	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=U+jT16f1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cpvpYnWL;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFC1606A32F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AFC1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16176606A32A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:21:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16176606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kYa8KAfK
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id YPjgxWjNCRiNxYRXSxUtlq; Tue, 01 Dec 2026 17:21:10 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YRXQx9WPPVgiyYRXQxwDjk; Tue, 01 Dec 2026 17:21:08 +0000
-X-Authority-Analysis: v=2.4 cv=RPOzH5i+ c=1 sm=1 tr=0 ts=6b0f0205
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=pGLkceISAAAA:8 a=pbvKIv4MuJJYBU7cV3sA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=hXhiaJtsdLv30kC56f50ZlkSfKs1xttWpaHsKyJJjS4=; b=kYa8KAfK288t
-	1htyEQlQuVdmqzNd8eKAg9d1NeUvqUlJItbxxrWV/qU03wvdXQvmQ1LnpXFlZwRcKoQfId262oBmm
-	LRnO7gGMiZED6zFdecNhVQPRaf1FmFPMr7AALeC70zVTELi5TY5DNMGHo8tRY2EvxW59t5coYcuKW
-	YldG5wc6x2qJwJ9iJJ/ZvVCQ9tYOR545dzwSpsz7HlxPkq7lIOB0RQspSxPC6TeTiDQNG8HAkIE6h
-	J3bURucRdVgWQS5vAI22BTswuSdebE/+MdbJ6eETeO9/mvC/85uPKG6ixKTla9k4FiprGdRjPIw+M
-	D30TC0s03Tb4GbErBZnOew==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44534)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYRXP-00000000Rgj-3Usd;
-	Tue, 01 Dec 2026 22:51:07 +0530
-Message-ID: <a3fb77f9-e4f2-4703-b886-20a7cc01fe08@roeck-us.net>
-Date: Tue, 1 Dec 2026 09:21:06 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=U+jT16f1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cpvpYnWL
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.stl.internal (Postfix) with ESMTP id 4CD531303411
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:21:43 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 01 Dec 2026 12:21:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1796145701; x=1796149301; bh=o51z6zTlwJ
+	++JbX5evmcwWMxYM6gljfCYaUetRVsZMQ=; b=U+jT16f10XBx+VXRM8a63D5V5k
+	uYpCDquHeXoQUAaleYqcEFG4K2TNRL4wzLkXwY6crOw6MH0lrbUjiiA5dYmvQLL/
+	77XXU64cOspvacmwQ26fM8lCtLW4QdCWAR38SbEKKg1BjBI4N+RH8cqCzaat2SKI
+	vdmj6P+Cm8iY7PpDaszw6PH40MmRFY14Y1WycINcQ4m3VKUE4244Bh5vrEvR/CkX
+	ML3K3VQjMnHNC48mMQm7jJXa14A+sVuR1gMtskCRjMIglQZ0kAdxVk8io6FgwfMc
+	iL5KCjwaz2PeOedn0/RURrvJ9Mc0SyIXcwmbsn19wk5w/N6X2RhnPTFQ1nYg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796145701; x=1796149301; bh=o51z6zTlwJ++JbX5evmcwWMxYM6gljfCYaU
+	etRVsZMQ=; b=cpvpYnWLyY8E2p95ajQASZXLMi4qUQkDJRvUOkoQXXaWAwD8qnF
+	QE/8nbwBQOXV6NMvjnn4nQ31vyRpEPLW31KmR0KHvq7zZ7eWKmNbAV5Tod+00pHH
+	G17ATinEQbtMq036yCOx/VHKiPzeJwN14ppoiSmMESYY3pmDnCKF8r3zZ8yR4rjU
+	TPMDSXRlDuu12NEBqLQn5YUvzh2S9/aUArQ9LvcN66cO1pC1YjnxYTEqszBsZEeB
+	jI+c8IWTgsxP8YlJmSNbISZ0diZu0o6th4O9tZ0WdYgUgD2ZNT/hVKgUvR5Sl/Ur
+	ZIClJDXu21bXpFQGWXZ+yCTHIiOa0RdIC8Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=eastwillow.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796145701; d=eastwillow.dev;
+	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:VJu1R+M4ut0tDQh/SxaRQxghkdP+A7uKH9zSIllvK8cax9H
+	u77fl4RvdCyjLUZHIG66l67gW5vI9hOArmOCiwZ1O9NF9shGBch6L8Q/B7MGk0NN
+	Nl1Dh5XY4qKmVeYNlnS4wJC8O5Cw14h6EdwiTj8wE9oAf9wpru7OEdweOjQDRnO8
+	FVLc0FK8Lc5GxantkgTCwV/UUfcGvDLwcg8oHnCOecoczHtaie0GFSrl1yW8mZhd
+	7ZSnqYNX7IyOVpwyUSm2B1xxhpCR0Cz/jfEDRVPbnGBcujooP1VTuuG2s8AkBLN0
+	r4QKzfc1Jm9bxXDl0go9o+CPiiDqGbnZc0HJVmQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:NzjOG1SBph2WqIOD7hoKu8V6SYTQilAW14Kuh6NvdFg=:lDwVrjAFSiHhLEJHUbmqcAqNB57Y25YGMRGGO/QttTc=;
+X-ME-Sender: <xms:JAIPayXcBaVZm8yZ0E_jRJ_IUG2KZOnzkjrGl4NJKtY1eLQW48-ikw>
+    <xme:JAIPa7RFDp13HaHs37CdYRw2fO-fZMUj3NnK_p7ZOqV40QB7vgreZakYImo-X1d_E
+    vYDTJZIdiYBiIMweoFlDxphwlPVhg1j9rDN-W0lD9kvnPYWGG7CMvQT>
+X-ME-Received: <xmr:JAIPa6RIkYU4pBPYc5iZL18ga2Y2aC01db0O5KxExfVN2tsAx0spC65qcaCwixYQ-5XAFzhKAmZ8nI-R5QfWeYRuiWi-bxUpJbQZid4>
+X-ME-Proxy-Cause: dmFkZTGrrgczi7Da6PR/Nvch2X0kngM5yObBd+vvOqOdc/ZNJW295FrUr2myPnXZsutdz7
+    DE+aW9ubcCszQz3BRGbwAkW/WbyuyxAYmYyahJDE3oVH/BVESq8d08YErvsAdoLXRTpCjN
+    Gv5JZPqcF4h0Nx8+rCnzkeFjgUuLC+hQQItTeTzsrR4T5nOr9QBrHe2fcdmgC1aIMIfu5Q
+    9/o6i+aca0cT7hPkXRM6wORTFsimc9wxIHTxvcgD8yF8O+biNdiNZSqnEMKKBQzQNkDND4
+    uY4IsXz/qt1cokNuPjEiWV8L8dw1pdGOvTBT6cKRl4cfZ8TvvTtwx3PlSWDakanwg1WeW8
+    0pfeI7Bxf1DWkVgObJ/TC3RTKgRckekO06m5PEyLoLA/Xj5OolSvlCvc2+/DEIvsO/M/a6
+    kpkjF/pPTSidJ0moyaxkX3omdnOAgfwRvIv53EfhhJvOyXKmkmgKZB9KsU69blPTmYsnEc
+    6yoe9CCjGkJ+I8gRku0DwJqlhcBBcdPOmSXTuj6QbUSttlLKvQd9cy+D42FApz0YCesMaF
+    eAVay5dnozXTVd+YUCXHgskotCr0yCu9E+fJexpyIN07mNOnQqUcwA22DigEHRJbfj4WM1
+    RWEl5HMBEvoWqzNM1i8hytBi38piLnxFQolHaAFKzjZ1YcJiI0AdvEK9TeFQ
+X-ME-Proxy: <xmx:JAIPazc5FTN8WYUIrp-0RuiE4EQWJrTWOR6YOONY70sqGkcnbZkFdA>
+    <xmx:JAIPawcUnAlCLz3VYie9G2sCfIZWbjBcxmtz6juVyPS2aD4-tJFzgg>
+    <xmx:JAIPa3YYZwrgbkiuUG-MCZs_wgd4u7ekFevvRrn_kVy34hynfVVOXg>
+    <xmx:JAIPa072EQ69WMm4m76P8R8qyU9_sfP5Exydn1_lKe_aKq_qNjU0Qg>
+    <xmx:JQIPa-eBozQWAyf-YDSKhsbkJKh6RznwfXdhOxihzuAb5H_Ly61hgnKY>
+Feedback-ID: i2ab64a9a:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 12:21:35 -0500 (EST)
+From: Yu-Ti Kuo <yuti@eastwillow.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Yu-Ti Kuo <yuti@eastwillow.dev>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Chuang Zhu <git@chuang.cz>,
+	=?UTF-8?q?Stefan=20Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: adc: ina2xx: Fix capture thread delay math
+Date: Wed,  2 Dec 2026 01:20:36 +0800
+Message-ID: <20261201172037.107305-1-yuti@eastwillow.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,547 +131,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/3] hwmon: add Raspberry Pi PMIC driver
-To: Stefan Wahren <wahrenst@gmx.net>,
- Sander Speetjens <sander.speetjens@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Ray Jui <rjui@broadcom.com>,
- Scott Branden <sbranden@broadcom.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
-References: <20261126-hwmon-da9091-v5-0-0c3570ba9133@gmail.com>
- <20261126-hwmon-da9091-v5-3-0c3570ba9133@gmail.com>
- <5f4e1e81-27cd-4b43-b7b7-d6de1bba9bda@gmx.net>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <5f4e1e81-27cd-4b43-b7b7-d6de1bba9bda@gmx.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYRXP-00000000Rgj-3Usd
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44534
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 7
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHFUpyaEhUzKeYkkNJCoy2pceeGpBda4+Wnf/ezVeUGT08TsqAznajhXrxTpvpvKQv3dCODFubUcW3ru00ORE3g1pvjGFymslgwls3QQsEx8im2tSXKY
- yEk7Fo3w6PdhWXtTXK48ELSVeHRLhV3/+EODNsYX45Vu3qJ9L8QinYOisJKxGcXsAgG+DC7flO3GOv5GyLJE6VNOEjBOlMc0FRxbklSkdWzkuAmYKS/ZxIqq
 
-On 12/1/26 05:02, Stefan Wahren wrote:
-> Hi Sander,
-> 
-> Am 26.11.26 um 14:03 schrieb Sander Speetjens:
->> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
->> The PMIC exposes voltages, currents and temperatures exclusively
->> through the VideoCore firmware mailbox interface (property
->> 0x0003009f).
->>
->> Requires a sufficiently recent Raspberry Pi firmware that
->> implements the structured PMIC ADC property.
->>
->> The driver:
->> - is instantiated at runtime by the raspberrypi-firmware driver
->>    (same pattern as the Pi 5 RTC driver)
->> - reads all channels in a single batch mailbox call
->> - uses a short refresh-on-read cache
->> - exposes the sensors via the standard hwmon sysfs interface
->>
->> Acked-by: Guenter Roeck <linux@roeck-us.net>
->> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
->> ---
->>   Documentation/hwmon/index.rst                  |   1 +
->>   Documentation/hwmon/raspberrypi-pmic-hwmon.rst |  49 ++++
->>   drivers/hwmon/Kconfig                          |  11 +
->>   drivers/hwmon/Makefile                         |   1 +
->>   drivers/hwmon/raspberrypi-pmic-hwmon.c         | 296 +++++++++++++++++++++++++
->>   5 files changed, 358 insertions(+)
->>
->> diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
->> index c9018fb4b009..41b7da5a19ea 100644
->> --- a/Documentation/hwmon/index.rst
->> +++ b/Documentation/hwmon/index.rst
->> @@ -245,6 +245,7 @@ Hardware Monitoring Kernel Drivers
->>      q54sj108a2
->>      qnap-mcu-hwmon
->>      raspberrypi-hwmon
->> +   raspberrypi-pmic-hwmon
->>      sbrmi
->>      sbtsi_temp
->>      sch5627
->> diff --git a/Documentation/hwmon/raspberrypi-pmic-hwmon.rst b/Documentation/hwmon/raspberrypi-pmic-hwmon.rst
->> new file mode 100644
->> index 000000000000..000d85359515
->> --- /dev/null
->> +++ b/Documentation/hwmon/raspberrypi-pmic-hwmon.rst
->> @@ -0,0 +1,49 @@
->> +.. SPDX-License-Identifier: GPL-2.0
->> +
->> +Kernel driver raspberrypi-pmic-hwmon
->> +=======================================
->> +
->> +Supported boards:
->> +
->> +  * Raspberry Pi 5 Model B
->> +  * Raspberry Pi Compute Module 5
->> +  * Raspberry Pi 500
->> +  * Raspberry Pi 500+
->> +
->> +Author: Sander Speetjens <sander.speetjens@gmail.com>
->> +
->> +Description
->> +-----------
->> +
->> +The Raspberry Pi 5 uses a PMIC that monitors supply voltages,
->> +currents and internal temperatures. These sensors are accessed
->> +via the VideoCore firmware mailbox (property 0x0003009f).
->> +
->> +This driver registers with the firmware device at runtime and exposes
->> +the ADC readings through the standard hwmon sysfs interface. All
->> +channels are read in a single mailbox transaction and cached for a
->> +short interval so concurrent or repeated sysfs reads do not generate
->> +excessive firmware traffic.
->> +
->> +Sysfs entries
->> +-------------
->> +
->> +======================= ======================================================
->> +curr[1-12]_input    Current in milliamps
->> +curr[1-12]_label    Current rail name
->> +in[0-13]_input        Voltage in millivolts
->> +in[0-13]_label        Voltage rail name
->> +temp[1-9]_input        Temperature in millidegrees Celsius
->> +temp[1-9]_label        Temperature sensor name
->> +======================= ======================================================
->> +
->> +Current and voltage labels follow the firmware naming (e.g. 3V3_SYS,
->> +VDD_CORE, EXT5V, BATT). Temperature labels are TEMP1–TEMP8 and TEMP_BG
->> +(bandgap reference).
->> +
->> +Notes
->> +-----
->> +
->> +The driver depends on Raspberry Pi firmware that implements the
->> +structured PMIC ADC property (0x0003009f). Older firmware will cause
->> +probe to fail when the property is unavailable.
->> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
->> index bd408fc6f876..58b7dff5e636 100644
->> --- a/drivers/hwmon/Kconfig
->> +++ b/drivers/hwmon/Kconfig
->> @@ -2076,6 +2076,17 @@ config SENSORS_RASPBERRYPI_HWMON
->>         This driver can also be built as a module. If so, the module
->>         will be called raspberrypi-hwmon.
->> +config SENSORS_RASPBERRYPI_PMIC
->> +    tristate "Raspberry Pi PMIC monitor"
->> +    depends on RASPBERRYPI_FIRMWARE || (COMPILE_TEST && !RASPBERRYPI_FIRMWARE)
->> +    help
->> +      If you say yes here you get support for the PMIC
->> +      voltage, current and temperature sensors on the Raspberry Pi 5,
->> +      accessed via the firmware mailbox interface.
->> +
->> +      This driver can also be built as a module. If so, the module
->> +      will be called raspberrypi-pmic-hwmon.
->> +
->>   config SENSORS_SL28CPLD
->>       tristate "Kontron sl28cpld hardware monitoring driver"
->>       depends on MFD_SL28CPLD || COMPILE_TEST
->> diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
->> index dfb6fa4d4492..5dbc6b864f76 100644
->> --- a/drivers/hwmon/Makefile
->> +++ b/drivers/hwmon/Makefile
->> @@ -214,6 +214,7 @@ obj-$(CONFIG_SENSORS_PT5161L)    += pt5161l.o
->>   obj-$(CONFIG_SENSORS_PWM_FAN)    += pwm-fan.o
->>   obj-$(CONFIG_SENSORS_QNAP_MCU_HWMON)    += qnap-mcu-hwmon.o
->>   obj-$(CONFIG_SENSORS_RASPBERRYPI_HWMON)    += raspberrypi-hwmon.o
->> +obj-$(CONFIG_SENSORS_RASPBERRYPI_PMIC) += raspberrypi-pmic-hwmon.o
->>   obj-$(CONFIG_SENSORS_SBTSI)    += sbtsi_temp.o
->>   obj-$(CONFIG_SENSORS_SCH56XX_COMMON)+= sch56xx-common.o
->>   obj-$(CONFIG_SENSORS_SCH5627)    += sch5627.o
->> diff --git a/drivers/hwmon/raspberrypi-pmic-hwmon.c b/drivers/hwmon/raspberrypi-pmic-hwmon.c
->> new file mode 100644
->> index 000000000000..ce1f6bf0d70e
->> --- /dev/null
->> +++ b/drivers/hwmon/raspberrypi-pmic-hwmon.c
->> @@ -0,0 +1,296 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/*
->> + * Raspberry Pi 5 PMIC hwmon driver
->> + *
->> + * Reads voltages, currents and temperatures through the VideoCore
->> + * firmware mailbox property
->> + */
->> +
->> +#include <linux/device.h>
->> +#include <linux/err.h>
->> +#include <linux/hwmon.h>
->> +#include <linux/jiffies.h>
->> +#include <linux/module.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/slab.h>
->> +#include <soc/bcm2835/raspberrypi-firmware.h>
->> +
->> +#define RPI_PMIC_NUM_CHANNELS    35    /* 0..34 */
->> +#define RPI_PMIC_CACHE_MS    500
->> +
->> +struct rpi_pmic_data {
->> +    struct rpi_firmware *fw;
->> +    u32 values[RPI_PMIC_NUM_CHANNELS];
->> +    u64 last_update;
->> +};
->> +
->> +struct rpi_pmic_adc_msg {
->> +    __le32 index;
->> +    __le32 length;
->> +    __le32 values[RPI_PMIC_NUM_CHANNELS];
->> +} __packed;
->> +
->> +static const char * const rpi_pmic_labels[RPI_PMIC_NUM_CHANNELS] = {
->> +    /* Currents 0-7 */
->> +    [0]  = "3V7_WL_SW",
->> +    [1]  = "3V3_SYS",
->> +    [2]  = "1V8_SYS",
->> +    [3]  = "DDR_VDD2",
->> +    [4]  = "DDR_VDDQ",
->> +    [5]  = "1V1_SYS",
->> +    [6]  = "0V8_SW",
->> +    [7]  = "VDD_CORE",
->> +    /* Voltages 8-15 */
->> +    [8]  = "3V7_WL_SW",
->> +    [9]  = "3V3_SYS",
->> +    [10] = "1V8_SYS",
->> +    [11] = "DDR_VDD2",
->> +    [12] = "DDR_VDDQ",
->> +    [13] = "1V1_SYS",
->> +    [14] = "0V8_SW",
->> +    [15] = "VDD_CORE",
->> +    /* More currents / voltages */
->> +    [16] = "0V8_AON",
->> +    [17] = "3V3_DAC",
->> +    [18] = "3V3_ADC",
->> +    [19] = "0V8_AON",
->> +    [20] = "3V3_DAC",
->> +    [21] = "3V3_ADC",
->> +    [22] = "HDMI",
->> +    [23] = "HDMI",
->> +    [24] = "EXT5V",
->> +    [25] = "BATT",
->> +    /* Temperatures 26-34 (µ°C) */
->> +    [26] = "TEMP1",
->> +    [27] = "TEMP2",
->> +    [28] = "TEMP3",
->> +    [29] = "TEMP4",
->> +    [30] = "TEMP5",
->> +    [31] = "TEMP6",
->> +    [32] = "TEMP7",
->> +    [33] = "TEMP8",
->> +    [34] = "TEMP_BG",
->> +};
->> +
->> +/* Firmware ADC indices for each hwmon channel */
->> +static const u8 rpi_pmic_curr_idx[] = {
->> +    0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 22
->> +};
->> +
->> +static const u8 rpi_pmic_in_idx[] = {
->> +    8, 9, 10, 11, 12, 13, 14, 15, 19, 20, 21, 23, 24, 25
->> +};
->> +
->> +static const u8 rpi_pmic_temp_idx[] = {
->> +    26, 27, 28, 29, 30, 31, 32, 33, 34
->> +};
->> +
->> +static int rpi_pmic_update(struct rpi_pmic_data *data)
->> +{
->> +    struct rpi_pmic_adc_msg msg = {
->> +        .index  = cpu_to_le32(0),
->> +        .length = cpu_to_le32(RPI_PMIC_NUM_CHANNELS),
->> +    };
->> +    int ret;
->> +    unsigned int i;
->> +
->> +    ret = rpi_firmware_property(data->fw, RPI_FIRMWARE_GET_PMIC_ADC,
->> +                    &msg, sizeof(msg));
->> +    if (ret)
->> +        return ret;
->> +
->> +    /* Sanity-check the response */
->> +    if (le32_to_cpu(msg.length) != RPI_PMIC_NUM_CHANNELS)
->> +        return -EIO;
-> Maybe we should log this mismatch once?
->> +
->> +    for (i = 0; i < RPI_PMIC_NUM_CHANNELS; i++)
->> +        data->values[i] = le32_to_cpu(msg.values[i]);
->> +
->> +    data->last_update = get_jiffies_64();
->> +    return 0;
->> +}
->> +
->> +static int rpi_pmic_read(struct device *dev, enum hwmon_sensor_types type,
->> +             u32 attr, int channel, long *val)
->> +{
->> +    struct rpi_pmic_data *data = dev_get_drvdata(dev);
->> +    int ret = 0;
->> +
->> +    if (time_after64(get_jiffies_64(),
->> +             data->last_update + msecs_to_jiffies(RPI_PMIC_CACHE_MS))) {
->> +        ret = rpi_pmic_update(data);
->> +        if (ret)
->> +            goto out;
-> In case we don't want to log this case, we can eliminate ret and the goto.
+In ina2xx_capture_thread(), 1000 * sampling_us can evaluate to a
+negative 32-bit signed int in two cases.
 
-Any error would likely be persistent. The function call is triggered from
-userspace. Thus in turn would result in log spam. No log spam, please.
+First, on INA219 with allow_async_readout disabled and both
+integration times set to 84 us, SAMPLING_PERIOD() returns 168 us,
+so subtracting 200 yields -32.
 
->> +    }
->> +
->> +    switch (type) {
->> +    case hwmon_in:
->> +        *val = data->values[rpi_pmic_in_idx[channel]] / 1000;    /* µV → mV */
->> +        break;
->> +    case hwmon_curr:
->> +        *val = data->values[rpi_pmic_curr_idx[channel]] / 1000;    /* µA → mA */
->> +        break;
->> +    case hwmon_temp:
->> +        *val = data->values[rpi_pmic_temp_idx[channel]] / 1000;    /* µ°C → m°C */
->> +        break;
->> +    default:
->> +        ret = -EOPNOTSUPP;
+Second, on INA226/INA236 with both channels at 1100 us and 1024x
+averaging, SAMPLING_PERIOD() is (1100 + 1100) * 1024 = 2,252,800 us
+(> 2,147,483 us), so 1000 * sampling_us overflows 32-bit signed int.
 
-Missing break;
+A negative int sign-extends to u64 in timespec64_add_ns(). That spins
+in __iter_div_u64_rem() and advances next far into the future, so
+usleep_range() blocks the capture thread and hangs kthread_stop() when
+disabling the buffer.
 
+Halve sampling_us when it is 200 us or less (168 -> 84 us) instead of
+subtracting 200 or skipping the sleep loop. That keeps existing > 200 us
+configurations unchanged while ensuring usleep_range() runs on every
+cycle, avoiding a non-yielding busy loop on non-sleeping adapters such
+as i2c-gpio (notably on CONFIG_PREEMPT_NONE -stable kernels). Multiply
+as (u64)sampling_us * NSEC_PER_USEC to prevent 32-bit overflow.
 
->> +    }
->> +
->> +out:
->> +    return ret;
+Fixes: 8ea2a6386951 ("iio: adc: ina2xx: Use a monotonic clock for delay calculation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
+---
+Tested on Orange Pi 5 Plus (RK3588), 0 dmesg warnings:
+- TI INA219AID at 0x40 (84+84 us):
+  - i2c-gpio (~100 kHz, allow_async_readout=0): 567 voluntary context
+    switches/s via usleep_range(), stop 1.31 ms (vs 0/s without sleep)
+  - i2c-rk3x (400 kHz): ~2040 scans/s (sync), ~2975 scans/s (async),
+    stop 0.50 ms
+- Emulated INA226 via i2c-stub (1100+1100 us, 1024x = 2,252,800 us):
+  - Before: kthread spun, blocked in usleep_range(); kthread_stop() hung
+  - After: continuous capture + 3x stop cycles returned in 1.86-3.29 s
 
-That really hurts. Code like that should be forbidden.
+ drivers/iio/adc/ina2xx-adc.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
->> +}
->> +
->> +static int rpi_pmic_read_string(struct device *dev,
->> +                enum hwmon_sensor_types type, u32 attr,
->> +                int channel, const char **str)
->> +{
->> +    size_t idx;
->> +
->> +    switch (type) {
->> +    case hwmon_in:
->> +        idx = rpi_pmic_in_idx[channel];
->> +        break;
->> +    case hwmon_curr:
->> +        idx = rpi_pmic_curr_idx[channel];
->> +        break;
->> +    case hwmon_temp:
->> +        idx = rpi_pmic_temp_idx[channel];
->> +        break;
->> +    default:
->> +        return -EOPNOTSUPP;
->> +    }
->> +
->> +    *str = rpi_pmic_labels[idx];
->> +    return 0;
->> +}
->> +
->> +static umode_t rpi_pmic_is_visible(const void *data,
->> +                   enum hwmon_sensor_types type,
->> +                   u32 attr, int channel)
->> +{
->> +    switch (type) {
->> +    case hwmon_in:
->> +        if (channel < ARRAY_SIZE(rpi_pmic_in_idx) &&
->> +            (attr == hwmon_in_input || attr == hwmon_in_label))
->> +            return 0444;
->> +        break;
->> +    case hwmon_curr:
->> +        if (channel < ARRAY_SIZE(rpi_pmic_curr_idx) &&
->> +            (attr == hwmon_curr_input || attr == hwmon_curr_label))
->> +            return 0444;
->> +        break;
->> +    case hwmon_temp:
->> +        if (channel < ARRAY_SIZE(rpi_pmic_temp_idx) &&
->> +            (attr == hwmon_temp_input || attr == hwmon_temp_label))
->> +            return 0444;
->> +        break;
->> +    default:
->> +        break;
->> +    }
->> +    return 0;
->> +}
->> +
->> +static const struct hwmon_ops rpi_pmic_ops = {
->> +    .is_visible    = rpi_pmic_is_visible,
->> +    .read        = rpi_pmic_read,
->> +    .read_string    = rpi_pmic_read_string,
->> +};
->> +
->> +static const struct hwmon_channel_info * const rpi_pmic_info[] = {
->> +    HWMON_CHANNEL_INFO(in,
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /*  8 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /*  9 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 10 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 11 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 12 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 13 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 14 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 15 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 19 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 20 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 21 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 23 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL,    /* 24 */
->> +               HWMON_I_INPUT | HWMON_I_LABEL    /* 25 */
->> +    ),
->> +    HWMON_CHANNEL_INFO(curr,
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  0 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  1 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  2 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  3 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  4 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  5 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  6 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /*  7 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /* 16 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /* 17 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL,    /* 18 */
->> +               HWMON_C_INPUT | HWMON_C_LABEL    /* 22 */
->> +    ),
->> +    HWMON_CHANNEL_INFO(temp,
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 26 TEMP1 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 27 TEMP2 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 28 TEMP3 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 29 TEMP4 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 30 TEMP5 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 31 TEMP6 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 32 TEMP7 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL,    /* 33 TEMP8 */
->> +               HWMON_T_INPUT | HWMON_T_LABEL    /* 34 TEMP_BG */
->> +    ),
->> +    NULL
->> +};
->> +
->> +static const struct hwmon_chip_info rpi_pmic_chip_info = {
->> +    .ops    = &rpi_pmic_ops,
->> +    .info    = rpi_pmic_info,
->> +};
->> +
->> +static int rpi_pmic_probe(struct platform_device *pdev)
->> +{
->> +    struct device *dev = &pdev->dev;
->> +    struct rpi_pmic_data *data;
->> +    struct rpi_firmware *fw;
->> +    struct device *hwmon_dev;
->> +    int ret;
->> +
->> +    fw = devm_rpi_firmware_get(dev, dev->parent->of_node);
->> +    if (!fw)
->> +        return -EPROBE_DEFER;
->> +
->> +    data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
->> +    if (!data)
->> +        return -ENOMEM;
->> +
->> +    data->fw = fw;
->> +
->> +    ret = rpi_pmic_update(data);
->> +    if (ret)
->> +        return -ENODEV;
-> I think it would be helpful to log this case.
+diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
+index c412f5ed46a1..8ecfa2ab4ad7 100644
+--- a/drivers/iio/adc/ina2xx-adc.c
++++ b/drivers/iio/adc/ina2xx-adc.c
+@@ -806,8 +806,12 @@ static int ina2xx_capture_thread(void *data)
+ 	 * Poll a bit faster than the chip internal Fs, in case
+ 	 * we wish to sync with the conversion ready flag.
+ 	 */
+-	if (!chip->allow_async_readout)
+-		sampling_us -= 200;
++	if (!chip->allow_async_readout) {
++		if (sampling_us > 200)
++			sampling_us -= 200;
++		else
++			sampling_us /= 2;
++	}
+ 
+ 	ktime_get_ts64(&next);
+ 
+@@ -840,7 +844,8 @@ static int ina2xx_capture_thread(void *data)
+ 		 * multiple times, i.e. samples are dropped.
+ 		 */
+ 		do {
+-			timespec64_add_ns(&next, 1000 * sampling_us);
++			timespec64_add_ns(&next,
++					  (u64)sampling_us * NSEC_PER_USEC);
+ 			delta = timespec64_sub(next, now);
+ 			delay_us = div_s64(timespec64_to_ns(&delta), 1000);
+ 		} while (delay_us <= 0);
 
-Only if you can guarantee that the probe function is never called
-on systems not supporting the functionality. Logging noise due to
-unsupported devices/systems/chips is not acceptable.
-
-The function returns an error if the rpi_firmware_property() call
-fails, which does suggest that the driver may probe even if the
-functionality is not supported. That in turn suggests that an error
-message here would not be acceptable.
-
-Guenter
-
->> +
->> +    hwmon_dev =
->> +        devm_hwmon_device_register_with_info(dev,
->> +                             "rpi_pmic", data, &rpi_pmic_chip_info, NULL);
->> +
->> +    return PTR_ERR_OR_ZERO(hwmon_dev);
->> +}
->> +
->> +static const struct platform_device_id rpi_pmic_id[] = {
->> +    { "raspberrypi-pmic-hwmon", },
->> +    { }
->> +};
->> +MODULE_DEVICE_TABLE(platform, rpi_pmic_id);
->> +
->> +static struct platform_driver rpi_pmic_driver = {
->> +    .probe = rpi_pmic_probe,
->> +    .driver = {
->> +        .name = "raspberrypi-pmic-hwmon",
->> +    },
->> +    .id_table = rpi_pmic_id,
->> +};
->> +module_platform_driver(rpi_pmic_driver);
->> +
->> +MODULE_AUTHOR("Sander Speetjens <sander.speetjens@gmail.com>");
->> +MODULE_DESCRIPTION("Raspberry Pi 5 PMIC hwmon driver");
->> +MODULE_LICENSE("GPL");
->>
-> 
+base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
+-- 
+2.53.0
 
