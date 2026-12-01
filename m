@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134772;
-	b=aWRgs0eVlg5Cf35T87DaW8z6tWBPVepWZB4tZ6D8uKkPIX0gPgmkLFt47IMNQse0We5c
-	 rU+cGXwQhbjqObRCuyrxYY8KXazZPoSMNh6T1YYMrJ0YlK5rzLbDfSimRwXP+lo2gNgF8
-	 TA01I4GGCXz+MFrDarVRTx1yoBgTiwDVuz1lkqHUeLuG9iwC4ax5v9xZ3EWTiH9MStt0O
-	 0T9WST7Sg7gGlGRAIj5Fg/5nFboLkxF88jSSizh7a2K7iPJxmui8plkZtA9V6oCSqs4s4
-	 /Qgr70gn5nDlEXsVNa0CQr9Hd7cz8sjAmGOm7WepO827yzmfmDRdmrNbyU914y2Gs8g==
+	t=1796134789;
+	b=abXBQNe7xsLP9vCNfmns2XvfigZ3tb6U4dohqtF57OU9N74j+vP8T1D3Ys/hkjX4OjU1
+	 y3/pRMtwdjI10S7lrC0nvUHBajNADxrbffJQMm/YnyoQ4YTFO2GDNUynE5tq2MU5DD+Yf
+	 wbuUa9JLff2bV3p3JqClG9/EGAqP4UU38b4DEMJ73ZlJZD4DFaBuCsvggzxQjHhjtfihV
+	 +H+zVH+vH/ztMwMOyCmfZm+t30AguPei0M26pui/aZeOVO6Zi1SM3BK8SSRFa8eoKeQEg
+	 tqSvaWagRIhQ7zOSgMC6LbJ5Lv8MsbtICyzsqug6LU3oo0ndigP8BQq4SlvI9EpFXpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134789;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=or2Zi54xW9aYwItCvkbxLcOE6cdIiBgVCumTQWS3XgU=;
-	b=a8wWGLVdaRZtwPfO4Rva6QndUaWwXkQepQt8/kFXFHhtrJtLUMrlRtxzbnJ6a/Wk0N9r
-	 SZ6x32e33hC+cILq3JTdSjhnPlS9KdC7S7Lw9+PaK3YXdmxK22uM4cU8erSbFNVw1eF6w
-	 lQ9apT9FRW7dEiO/kv5JhRxxPF0bVYkc5np/jXt+L8haPflLbWAfg0AfEWMgPmkqjf/AJ
-	 H+/G3WAHDu97g7gyaoYi69BpbElMv2efdDFsGuA+nsP7cqsKdy4uviqmL9hvbd1w8Oh0c
-	 3syZnR76ILWQIJPEg00PDysa3+tqzsLuwuVC6BBw43rCc1mptYuKo7U4FUxfXl/XJYg==
+	bh=5AudID1HafbZv4NkTtlgfxSWerrM64pheBJC5TpIyyw=;
+	b=sdrdEWY0kx2exXFtTtEF73JJaiq2o+4IbH+QwohkjIHltFXgmPuMxR/j/krNOKDB4GM0
+	 dPjeVtK7VUBI5BvNeL4cDw+MSKZ/p5yqDOJmIFs0AVVfMy1kDOpjcMtLVIes7hq17bBMX
+	 4Jbxd5bw4KpmkdAfX41YxQF3JNW7db0m07YtLSsxWqbPvtO/rLoKVuRm1HN1jqGXrpW58
+	 vfoN/dm7h2hks2cZAQyKseYY6Evc/Xt9huOhPVlzU06gLJtcRnw3Bb083UCD2RUMWVCsR
+	 SqYXpkgdKq6cRlDS0XCHAMITUqugynn3kvXaiZZ6sD/YKHrOijmzMEyUrCw67WYVT+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiifHmG9;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JjTb9alK;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917D1606A33E;
-	Tue,  1 Dec 2026 14:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917D1606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7C5606A322;
+	Tue,  1 Dec 2026 14:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F7C5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiifHmG9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JjTb9alK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796134772; x=1827670772;
+  t=1796134789; x=1827670789;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=or2Zi54xW9aYwItCvkbxLcOE6cdIiBgVCumTQWS3XgU=;
-  b=GiifHmG9NV2lXSQXCZL/gMR9ZWRgTzVToVB0XC6X2yJBpPJ22GIFBp+O
-   fOtjXjTxULcwgRdzT4tJIgbROLvjkRMm1l4Hzcw1eFstY80v6cEUVpo37
-   SZ3p29AIU7C5aK1J9UQvd/kQTpILItUzXuMrqIplqz8w713jfuLa/ZGDH
-   p1kAJ8WvPWKRYKxb72vY3YbYviB2kdckVtuZWcpzkgJcEk1iQ1PZ2uR6s
-   vxG8zEUbDle5cjNnBErhlGO9bmOTVDVBdD+f8KB+gyTKcwwe0jN3MZAG5
-   3Fcl8ELeKwty1X0RxD86YUFrY5As28fifTUAxlugBKEvAEqqa2HKU6e4i
-   A==;
-X-CSE-ConnectionGUID: GURxF3yBQC6zE1shEnb4zA==
-X-CSE-MsgGUID: RtES/tkbQMCVa4JWr3Dvlw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019335"
+  bh=5AudID1HafbZv4NkTtlgfxSWerrM64pheBJC5TpIyyw=;
+  b=JjTb9alKumx1xSoHJyqw+SU4P/WkKFps+6FIZPYSYYPlFVgM0+DzrMuk
+   lbpoWs+w+w2k6nZmkI5ZJ/+iMzroAKssvEshuCSuWzpSq9vFZxYGIQzU/
+   4tEMeA6lH73Y6pY+B2utiMQWlqbD6jTMRQ/W5elnMrlpW7IKTn2Z8EQWI
+   wPqPaNzWmZGku54cVCTpTh3rsn40JOcTGhdiegcnuK0TjEKXjNT5ihKsT
+   GhTfoEu4kxcBkABvOAVPrcV75a40ImyJxmyNmEIhh0MwheNgZqg31TR6n
+   W1nrYZ72avyVRqgN9/vecX0oCqatMtP9oLbsH9qEXPNji/QkegceMSd6n
+   Q==;
+X-CSE-ConnectionGUID: vAHDewb1S/ikR7z8Vn7Amw==
+X-CSE-MsgGUID: C8o+SzUVRoWWQIf7mnRpxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4924935"
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5019335"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:19:27 -0800
-X-CSE-ConnectionGUID: 6nllzXUPTkWl7s72wjqtbg==
-X-CSE-MsgGUID: oZNxkylrRCyyOxr+LIZFsg==
+   d="scan'208";a="4924935"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:19:48 -0800
+X-CSE-ConnectionGUID: 3xp+c1LJRtKXKMtLmkUblw==
+X-CSE-MsgGUID: yht/ybGHSH2JSxdX0fMbCA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13380777"
+   d="scan'208";a="13819022"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa005.fm.intel.com with ESMTP; 01 Dec 2026 06:19:24 -0800
+  by fmviesa010.fm.intel.com with ESMTP; 01 Dec 2026 06:19:47 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Shivank Garg <shivankg@amd.com>,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: Daniel Byrne <daniel1.byrne@intel.com>,
+	Shivank Garg <shivankg@amd.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	David Hildenbrand <david@kernel.org>,
 	Zi Yan <ziy@nvidia.com>,
 	Matthew Brost <matthew.brost@intel.com>,
@@ -113,14 +114,13 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	dmaengine@vger.kernel.org,
 	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Frank Li <Frank.Li@kernel.org>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Daniel Byrne <daniel1.byrne@intel.com>
-Subject: [RFC PATCH 09/10] dmaengine: add DMA_PREP_CACHE_CONTROL
-Date: Tue,  1 Dec 2026 06:12:58 -0800
-Message-ID: <20261201141259.2124188-10-daniel1.byrne@intel.com>
+	Dave Jiang <dave.jiang@intel.com>
+Subject: Re: [PATCH RFC v6 4/5] drivers/migrate_offload: add DMA batch copy driver (dcbm)
+Date: Tue,  1 Dec 2026 06:13:31 -0800
+Message-ID: <20261201141331.2124291-1-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201141259.2124188-1-daniel1.byrne@intel.com>
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
+In-Reply-To: <20261128225943.66318-1-ravis.opensrc@gmail.com>
+References: <20260630-shivank-batch-migrate-offload-v6-0-da95d7e8b8a2@amd.com> <20260630-shivank-batch-migrate-offload-v6-4-da95d7e8b8a2@amd.com> <20261128225943.66318-1-ravis.opensrc@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,46 +132,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Let clients request the provider's cache-control hint per descriptor.
-On DSA, IDXD_OP_FLAG_CC steers the copied data toward the LLC on
-write. This helps a consumer that reads the data immediately and
-hurts one that does not. Since the right setting is workload
-dependent, we expose it as a prep flag instead of hard-coding it in
-the driver.
+On Sat, 28 Nov 2026 22:59:43 +0000, Ravi Jonnalagadda wrote:
+> Question: would you include this check in v7 to handle unordered
+> providers (Intel DSA) until device_prep_dma_memcpy_sg() lands, while
+> keeping a single interrupt per channel list on ordered providers?
 
-The flag is advisory, and no provider acts on it yet. The idxd side,
-which maps it to IDXD_OP_FLAG_CC on MEMMOVE descriptors, needs idxd
-changes that are not posted yet.
+Hi Ravi, Shivank,
 
-Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
----
-No provider acts on the flag in this series.
+I run dcbm on DSA as well, on top of v6, and hit the same three things.
+Two of them are dmaengine matters that I have series for, so here are
+some pointers before v7.
 
- include/linux/dmaengine.h | 4 ++++
- 1 file changed, 4 insertions(+)
+On the check: DMA_COMPLETION_NO_ORDER is going away in my polled-status
+series, together with DMA_OUT_OF_ORDER:
 
-diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
-index 5df4bfc000a6..0b9235bd493a 100644
---- a/include/linux/dmaengine.h
-+++ b/include/linux/dmaengine.h
-@@ -201,6 +201,9 @@ struct dma_vec {
-  *  transaction is marked with DMA_PREP_REPEAT will cause the new transaction
-  *  to never be processed and stay in the issued queue forever. The flag is
-  *  ignored if the previous transaction is not a repeated transaction.
-+ * @DMA_PREP_CACHE_CONTROL: tell the driver to direct destination writes into
-+ *  cache (cache-allocating) rather than bypassing it. The flag is advisory
-+ *  and drivers that cannot honour it will ignore it.
-  */
- enum dma_ctrl_flags {
- 	DMA_PREP_INTERRUPT = (1 << 0),
-@@ -213,6 +216,7 @@ enum dma_ctrl_flags {
- 	DMA_PREP_CMD = (1 << 7),
- 	DMA_PREP_REPEAT = (1 << 8),
- 	DMA_PREP_LOAD_EOT = (1 << 9),
-+	DMA_PREP_CACHE_CONTROL = (1 << 10),
- };
- 
- /**
--- 
-2.43.0
+https://lore.kernel.org/dmaengine/20261019150632.4026424-1-daniel1.byrne@intel.com/
 
+With that series idxd answers the status of every cookie from the
+descriptor's own completion record. A client can wait for each
+descriptor of a batch, with an interrupt or by polling. A descriptor
+without DMA_PREP_INTERRUPT is retired by the query that sees it end, so
+the work queue no longer fills up. v2 of it is in preparation. It gives
+a provider a flag that says its status is per descriptor, and a client
+like dcbm can test that where it would test DMA_COMPLETION_NO_ORDER
+today.
+
+In my copy of dcbm every descriptor has its own completion on every
+provider, counted down on a pending counter as in your diff. That needs
+no test at all, at the price of an interrupt per descriptor on an
+ordered provider.
+
+> Question: since dcbm needs to handle provider removal with either
+> channel model, would you and Vinod prefer a DMAengine core callback
+> that notifies channel holders before channel unregister / work-queue
+> disable, or client-side bus notifiers in dcbm as above?
+
+I hold the channels too, and I have a third variant for this. It is not
+posted yet. The core marks a channel that its provider removes under
+clients as detached. The channel takes no new work, what is outstanding
+on it ends with an error, and its memory stays until the last client
+releases it. The client tests dma_chan_detached() where it uses the
+channel and lets go of it then. That needs no callback into the client
+under the provider's locks, and the client does not have to know the
+provider's bus.
+
+It goes on top of the two helpers of this series, which is on the list:
+
+https://lore.kernel.org/r/20261130195203.1901143-1-daniel1.byrne@intel.com
+
+Today idxd warns and then frees the channel under a client that still
+holds it when the queue is unbound, which is the warning you saw.
+
+> Question: when failed channels cannot be replaced after a timeout,
+> which should dcbm do?
+
+On DSA I ended up never terminating from dcbm. terminate_all acts on the
+whole channel, so on a held, shared channel it ends the other batches
+too. A device whose completions are overdue takes no new work until
+everything out on it has landed, and the CPU copies meanwhile. A halted
+DSA device completes what it held with an error, so that ends with the
+device's own recovery.
+
+> And should MR_NUMA_MISPLACED stay out of offload until failures are
+> detected sooner
+
+I leave NUMA hinting faults out by default, for the reason you give.
+
+For device_prep_dma_memcpy_sg() I have an idxd implementation on DSA
+batch descriptors. It is not posted either, in case it helps the
+comparison.
+
+I think it would be best to merge my dcbm changes with a v7 and with
+yours instead of posting yet another variant. So that you can see my
+changes now, I am sending the dcbm part as an RFC on top of v6. It 
+applies on v7.4-rc2 and does not need my dmaengine series. The patches
+that do need my dmaengine series, the detached channels and the 
+idxd memcpy_sg among it, will follow with those series. 
+
+Shivank, you can take from the RFC what fits v7, and 
+let me know if you need any changes.
+
+Thanks,
+Daniel
