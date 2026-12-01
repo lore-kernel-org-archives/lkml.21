@@ -1,132 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142161;
-	b=AjeOTIENOw2LbYYtjchQNYP4RnbXzyk9Wxzb9PwvrydkShdEGtAfZn+TpjYxY419gtWn
-	 bRlVEChas1fntjCF0poG1OLEo/uE51DksVMmAK19YwP8ZsyLyzCAG5juQRyHAsuaDJ6iR
-	 KK2Kj/8ohpNO1gTqdX2Kxpb1l6BCMNO5u6Oy/ne5BY0v3iBtyH4yjIOXPPtM8rNoB/QOv
-	 nvbF+eggjmalSltZNJWFZETN1H9+qRl9XgC6Iz277RiAZHoICoWvIno+5+HwhInuom1M9
-	 K2jhw0LsaEwCyFAg6dV9g8yWEY3LCO0bI0ORc6IOUxzBc9a4eOL2zDqM6sSXQY0+m2g==
+	t=1796142186;
+	b=LMnDUowuxhoNU7ktgNRBdj+UTZmm8armPhXXwAEzFQxXaXyAUnTJRgapcfvENS0pVHP8
+	 Hqx1V/rbNgqnmL+sKtqSGWXVcG1PKHQ6IgUaGmfSWayVVhOMwWjked92gjIV/Z8Y/nqyi
+	 jyK0WjJyfpiysVUpzaecMBR/TXDv8Jq0H9vI+N/USOhm8fxy7YuXTx61g7K935P9wN0xG
+	 A/Ra/4IkI2/UE2FLMT36fZno+ARjq5AWuowOCZiE1jJtE2/abyWDG/Q7VziFzQSRaUQpT
+	 dqvNHWtg9LOMVdDlRaAtgN0saiwcHa9V+77SjYgR2NrRPPmu0Ch2PBbwfZaAp7TODpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-	b=3+Ol85HgXw8P39brANKx8TRceidjoYhvmVI2bUQ2cNmNxi3NFtIiUOmEeaeQFdJZrc+9
-	 Sd9BNpDPkGtaMYkZFHusN7MO13uoxABu9M6hOH+DstxFHyBx+9ZOOgSGNVCMmx7O56R6a
-	 qr6l0LMal5tOqssDYqpkzvFLV2YgE7/iwFBs352b6otf7uBddUguGeMwvpVV35XTfLYFP
-	 BWQ3HPF14jQ5Vds6GB3xnVQYEmlrSi+gtVdS5gBTxEjIT2DwGsW0nKnoH+yXiZ/sPOSKu
-	 y/L+2wgy8dzcb3wZ3+8sM1mDna+EReydwQmiPnZTME61ZymkXOtdNkdETwyMBRHR0fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142186;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=niOb7Gu+ZuG3u19npSovUHw9NtCGxM3bJDA8d9uC4v0=;
+	b=XQz32GH6Dr9oNCxmiaeSO5BzgdVgLSqvZaqlXUbEbZyZDFbpqXbxf5aD2tQVGh4nqtPG
+	 82T7M+sP9rvpmFOWngSeLAPEhgc9EjvtzQGfzx3dKtMOGgjiGdO2/lBZAvPf9rmmF3P96
+	 qBGDfIa9B+ScksncJENuvwR7kt165RYm68PgozH4y3JyniFPx44Qj8XGlO5P4hUIzEdHC
+	 lamUClEt5rMerECrldUJVnWQxlHNs2If9P90cf8nU/j9akB/DR162MxhYjE+STqfo/eKx
+	 mLLJTlc4bX6lFN7sC7EPbZyCPCDtGM7DijSJT7PC2m8lG0IHDHWrBeifwxdjPMVYrFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BPvyJ6Tg;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9A+c5D6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77D8606A684
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C77D8606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C996606A329;
+	Tue,  1 Dec 2026 16:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BPvyJ6Tg
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55d03bfd477so133395431cf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:22:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796142160; x=1796746960; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-        b=BPvyJ6TgS0isuxdgR8xQSSW3wZgCDA+5Khoe6am8U6M/GEfVHJpNWOBEum3t3gMdLK
-         sLQJUeRfbR362UIez0eMNZ0OuPepLyQmsGRbG7MmTa8cL6qoIBk5I7T09tr4ywP376Su
-         Bwn/Y+AyZh1DEmEKQtm6+Z1xIBeYEHdhs2BURNfwKmzjkynrBK8Dc0qMV2mVfrp1K2hK
-         KtCt2DENipg5VdBlib30boxSswYCH7jJYwtXTbv7MZkX8Rf+nQZEtHhy2lx8nXi0xGKL
-         GbvS5AUGs3if7jEv01z/IkirQQuXXrFZf1XFpWjJKdrsHAy/eldRz7gIktZE/QB168UI
-         Pa2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142160; x=1796746960;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
-        b=leZQmDGgTseimS1QnyjOKu8PUg23+ll2uWmh6rMIRFjqb6VnXn3gxvMDYKuU4aM8KT
-         uT3jg5B7xsMxqAkfpSZKQsCtGz8nlqT5CXtZhLqCB9/UieK2cJ5vSn93Cw3vig2LigrP
-         bIvXo7HvSUWUemKxiJiVlq3RdAJzZFnjJcPRlsHhw+FgGOXIcg4QHKzH6Tw1/aE0X2yr
-         HOpNbDUNTdgDxpjcIw7lxvsemb3ipPsTC3vD8n3jVT04c8JC2/LfC8ZEzC9U1uj8HSbf
-         8Zn/zPq1wVtKOh3zL6CtC2VwcdPX7Qz4i9PE4In835sXDqsZ8LeA8QhRJ+kpIuEu0fGG
-         /gvw==
-X-Forwarded-Encrypted: i=1; AL+hErF9e5qUJjoK8wJCfqoNhijqDxDE3ojwWTKkKBI8fnNAhr27W1/8MkhN2KJRa/6H8HYzsCd9R5W9R3KvDaI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/q3qZK+fd0aqLXRUSmvGh1WGQLRVhxext3QZN3a0B9YLjW6I0X
-	gOsJIj7uveTrPHNtLkYUdsz/3HqNRSeZuNL2ykna0ORFO/Kt69zyeGxQzhef8HmB6Ms=
-X-Gm-Gg: AZFdTZeoN+N0C0USL1lFW+4bfsRP9/FiUnXfCuBoQAQMHTE4i1XmYfSICSaCQzWBtgz
-	QrnmNVw4EjJ+V+FPwLYBY6EqTewyTvPrElhofXZqm1bUgKxfWPyeInfB5w7sdmRU4NZEVoCXqnn
-	YB/GgR2bC65zBhO63FId5sFkHsGlMMtgSaCHjAgW7ER/6ExQOYEopURhvpAIOgHZrR+ulqRcGJl
-	VdorgKruUi2vQMHp8U/bLf6wQPw6Ws+Ic5Fjbsr3WyvhEmmRJt+Tudd9mnGSUlbPB4barVZh7JA
-	3/qs+2WWgVLA1GakZs1DK9IIGujfiM+r/A4E55szpq7krRtL/9jyur5k51XDN8TF/FEHhskF50G
-	A0XrilKP1aj/dBfrIcUnSwtl26ceG/eEi1XX4VWaSYccLtgtmzddw3karHFgwlm/1NYw+ITdysU
-	IUW6hjrKT0eqLr30x2m2eh37WeOI0BfINbWxHTSkWY1CZHmIa7a1CX7DeOZ8WuykzfSXAhpTY2o
-	NmmQw9grJ9oz/McK0uXI2nkitSM0f7X43rWZHKMG2oZpMk+3a3JT/FikD/cDeJHfEelgRh+ubC2
-	tzyrzYa4+C23VnSclXc/gtvLgQ==
-X-Received: by 2002:ac8:5a46:0:b0:533:2ef6:d98a with SMTP id d75a77b69052e-55d76a518c8mr735735561cf.29.1796142159801;
-        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884c35dsm309236071cf.16.2026.12.01.08.22.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYQco-000000019hR-2jDf;
-	Tue, 01 Dec 2026 12:22:38 -0400
-Date: Tue, 1 Dec 2026 12:22:38 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Cc: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dongwon Kim <dongwon.kim@intel.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
-	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	linux-nvme@lists.infradead.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
-	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
-	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
-	Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <20261201162238.GJ1856591@ziepe.ca>
-References: <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
- <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
- <20261127125753.GS246011@ziepe.ca>
- <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
- <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
- <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9A+c5D6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04EF81F000C1;
+	Tue,  1 Dec 2026 16:23:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796142185;
+	bh=niOb7Gu+ZuG3u19npSovUHw9NtCGxM3bJDA8d9uC4v0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=C9A+c5D6Rt69zxu3S8YMUO9s3Kcq7KC1wIqTkURjnh5Z6aBv8ahhMZMWWg52cm7Q5
+	 dtxQHDeNF6kyd/038PYRKcHthwxDBQgKpTXWjtzm/SF+wdWRvMC/PY2kpToerltuRK
+	 zd35S5Uc/jQJ4C1tpMJQ6rvT9LuB8IPJUv4ARATu8sB2J/v2GvSdnZ+eytHAh3c5nJ
+	 CfueXrN63DRgNr7hX5qL0QaNLNez8zSO4GPSWhL2zshBk/DkqVnULRt157pXSSfngc
+	 ioi95pf8uVJ2czNs6nZjApCe65kfM8Vnfrkb1Cvxd4Zq0Bbx3gTVDHNNOtTALhhqMG
+	 5XsThUGIohwbQ==
+Message-ID: <b8bba70e-f60a-4cba-8fac-61b1e39417ca@kernel.org>
+Date: Tue, 1 Dec 2026 17:23:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,26 +51,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] selftests/mm: skip the mkdirty ptrace write tests
+ without FOLL_FORCE
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130173950.41003-1-ndokutovich@gmail.com>
+ <20261130173950.41003-3-ndokutovich@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130173950.41003-3-ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 02:24:49PM +0100, Christian König wrote:
+On 11/30/26 18:39, Nikolai Dokutovich wrote:
+> mkdirty writes through /proc/self/mem into read-only PTEs and expects the
+> kernel to force the write.  Under the default CONFIG_PROC_MEM_FORCE_PTRACE
+> policy that is only allowed when the writing task is tracing the target
+> task, which is not the case here, so the setup write fails and the test
+> reports a failure instead of skipping:
+> 
+>     not ok 1 write() failed
+> 
+> Check the permission at the entry of the two ptrace write tests and skip
+> them when it is denied.  A kernel built with
+> CONFIG_PROC_MEM_ALWAYS_FORCE or booted with proc_mem.force_override=always
+> still runs them for real, so a genuine failure is still reported.
+> 
+> Commit a3907a3169d0 ("selftests/mm: specify requirement for
+> PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
+> mm/config, which applies once that fragment is merged into the kernel
+> configuration; this skip additionally keeps an installed binary from
+> failing on a kernel that was not built that way.
+> 
+> The remaining subtests do not depend on the forced write and keep running.
+> 
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  tools/testing/selftests/mm/mkdirty.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/mm/mkdirty.c b/tools/testing/selftests/mm/mkdirty.c
+> index 68dd447a5454..333d450d4ff3 100644
+> --- a/tools/testing/selftests/mm/mkdirty.c
+> +++ b/tools/testing/selftests/mm/mkdirty.c
+> @@ -91,6 +91,11 @@ static void test_ptrace_write(void)
+>  
+>  	ksft_print_msg("[INFO] PTRACE write access\n");
+>  
+> +	if (!proc_mem_force_write_allowed()) {
+> +		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
 
-> First of all a physical address is only what the CPU can see, but
-> there are a lot of use cases where you need to access resources the
-> CPU can't reach. For example hidden device memory or even system
-> memory where the CPU intentionally has no address for because of
-> digital rights management reasons etc... Taking a look at all the
-> use cases I have seen I would say that DMA-buf actually contains
-> more non CPU accessible resources than CPU accessible ones.
+"FOLL_FORCE write not available\n"
 
-I think these cases are the private interconnect like "XGMI,
-GDS/GWS/OA, I2C, I2S" you mentioned.
+Same below.
 
-It is really clear any solution needs something for DMA API users that
-must be phys_addr_t based, and something to negotiate the universe of
-botique interconnects that cannot use the DMA API.
+-- 
+Cheers,
 
-Jason
+David
