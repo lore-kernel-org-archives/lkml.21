@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143993;
-	b=ciigH/BZE0LS8Qfmt+sebQxGGPiyw1/jTueF8JCmz5NlT40pO9d4vg7MMpFGnetKdCe3
-	 2qdTGYXzkzcT2oR6MocA6h1Eed0uh4h3DkXBS7nMw+g2tv8OlmutbmAXgjc+/1E7wqCzx
-	 qgKTQCExM0o1gZGFQHDPebE15DzPWPLX5K7+vmxJNgNtmAi3yrDteg2qpLfMBVSOWrNnn
-	 yg2QQN/0vfeCmvgJwE3YFRxQijr5je+kvD+0h2eVciuZk7QhK2ff7gJxLaPED5IIjderb
-	 PjTNJdheWXBQZq/37wb1EjVjIogzmfqUboBFppRHs0hYmdRx9UX3tLHTp5YAf8MD1sw==
+	t=1796143995;
+	b=faD2fJa3IaicziuA7DmVx9yionWqUmTYS1GzaiD4fm2rlJhndnYtcXGFaAe0bitm566D
+	 pSZdNTldCaYS1EbHIgRBMk68MKSxM4deY6K59zGoh3pk9rhtUGtq5zf+5sndXQuP4BZV/
+	 NNIZnzHOjfr4adXv1HLyH0t+L8Zj/+aQE/dhLIgkPEHUZA3l3RlOK18JEj7oPyLhzDi9w
+	 Pdmejznx3S+2tIwepeUhBjyATkpZhVIJEiqjAUMGc9gZwAmC5g1UMPvKhJmavXQ2PUAHp
+	 iKmqaal38Px2yMfvC6oQhuz2jxeLul/VN9r/4hEH8KRm7f1CrIaaaZjr5s0gTdMxGuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143993;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4zVik1EXdUffhBk/8s90OMcpewb7DR902TiUDGMXNHc=;
-	b=24qIidQlCYqpytO5TbfAP5rmVFWHJU7BK6Ui04oe9ZgXF4Ti5qUGbi8KsKWdKU80ZdSi
-	 g6r+GdR7M6IC/6iYd0r40N1HikD/ypikgckr0unUiy/BgOsI4VF0KLPG4w8NIw5hDiWty
-	 0D84CvxZ0KvWIxd6q4AgZ3Iy3qTojUePuSkmcWrsMoCKjtKf1AHk51JlnRKFK0wW1gJ4G
-	 3lffILXC8ZRMFU5j+iuCqT0eOS/ySoydQhZuC6v/l3xme8gcnqkkp9HaHtu+vfvIRuITB
-	 mt/sJKsEbRm73uKhFvtOPy/1S9xKzt0NJdWlaWpVmjJLsiKLA+SANKyfFE554YFWAxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143995;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8tjlMQ617/F3nwJVujRyRsetgiuT0FvtiliKbmtGt1Y=;
+	b=4H5loossubVqA0Q9jbtOBXMkSGXtV6CsfM4YOvgNYChCCBkFekccYLNY4+L2uZI7f1Zs
+	 cP20JSf2yQ+KtWwVx5/lxLcDdv7gJD1A+bvol3CldHz3ynlY7kJ8FYEJnaHp9hFH58Jaj
+	 B0P7U9XuQ+qhvu4rVt9p659vOyKud3IZL/Zf8KXN5sTcfNPvr8A48FFmAAf37kJEPqWCn
+	 pt8X1cNGF0ZsnammK66yMDfnZa2QquRViC9/Nqwbpz4FkmaSxm97A8o2jgWsgSC26ia7G
+	 T7KrBbccNzRIW6lrEbahWoPZKdrZSUlxoGDraY66W5ynSeSxresixjMrof5pKbQ1lYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avdviBv7;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoOeAS14;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DF5606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71DF5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4807E606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avdviBv7
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so6792454a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:53:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796143992; x=1796748792; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4zVik1EXdUffhBk/8s90OMcpewb7DR902TiUDGMXNHc=;
-        b=avdviBv7A1OGjokHX1GSkSoWinnbj0E0b7RuQewzNvI28v9AilcgvHiH69de9IKv1l
-         UHdH9WGK6pX5CK4zH53615aMQyyijhoN5QP8KGTfxCV11K4Oui/JKhY+dFV3ykZohgpK
-         aXyWM+SFBqz8ZaGW99J5STW/vQLgonAVsInrd+YE6ZHtUmmRNsgHZB8QRUvdJ8t3u9s/
-         A4ZaIiEDDhZrSZ0Dbi/2kmqp/Xp+bDANkBlFXF0Ne0HwGWkjBmtSVMjvX8OzqWh2dJnN
-         4xRjX2fUGJFdE3UC/jqbxuUnmTNo78hBFAIkMgZz7RqfjDFr/gnJgzGK6gbhz3lMgtTx
-         UNNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143992; x=1796748792;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4zVik1EXdUffhBk/8s90OMcpewb7DR902TiUDGMXNHc=;
-        b=CX+1Gj3Np6rWyBdNEoJ8EqzQAgobgQnrx6NNWhY24w9wS6lbuBjYuklyW9YP5JrtA4
-         56KxhpDrMY8Ea1zr5Y0QS1yo8zA1ucl9R+MhBwWwqqB3U9yj8+Ezt09BEGwBmjyi6uKE
-         Xp0SLkSZ3g1vRF+AFZ8rfUh/eQXpIeUhmqm+CcVH9RDiteNihfyZx08jIOi1cLrPs3ov
-         +kjXjvVFlxJaqitloaYj2tZ7S+Dqmzb0Jpe6TeksIPDKlnDM9t3X0Ni7p5Z6doyohNjo
-         VIKXBRkd+HopF5g3U52zC8RCNwVu1+uwUeSiEwQ6js3SGW9u/1IPqguJM7ygIyG5nrOL
-         HVaw==
-X-Forwarded-Encrypted: i=1; AL+hErGtNDg8MtUTWkXqty/1FXMP7440s8cvwrh/SB6IrwbcT/hpwoHeyRgVuym0R2ejzNZIf3VYFqrT65P/wqc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8u3/4Z4tIYW2sLnsBWAJMBND/UJKsYoZqPy1Eem+t4Eub2IXr3
-	X4XJlMvEI4h3P97wRKuPbyEr2TKFMK52KMakAadm0bajWfyNz5KGpe2e
-X-Gm-Gg: AZFdTZf41tpxCF/cfJNSWptaogGAUGQ1CfJarMI7tDWyArUST/tJRvrmIODq+CsEdfY
-	Ojp8lceFVgF/psEaCfr3+OMbrULqaumthUkC54SbXR4Du6BZZXwqYva6OXditB1BbJnUBiAzRLC
-	mOxp3DiRGVcowZ4Q9FSG5Vy/9zeuHJc6wHcwsYIoM4ZNyNh0lZfGbSphmvtTKIWh8LEv6BBHUbr
-	zE93d+xDHrJS/WBs9pcmolVP2wcHsqXGT0kPOlh4uoEDIjNlFB4+FySIms+RUblVub5P5Uj9cYt
-	9Jd2M1BhZ7fGaaPOZ+UU2si5nPT6oEvzcriBGWn0KmPOcbOpbANitPM/j/zl8ByeJaozW6Zd7p2
-	qYD7T1EGiDnRMP+sWZzrEyg5RhYBlPz/wegcL7Xw3w3r8K/kkDhVO8DbsL+dpyCMc2XSOc0r7g1
-	lbGxP8qrcBLmNcr+R9O6AbAt3EByiaiIMn6Y2FuXLAmaVULgZzRAD8BvSmYwHeocEAl9Eo8kjQC
-	3n36RAnLO4GEU8dZzF0xBMwuU+JJMF9/J6uBo8xwQTj7qugFWiJ7RXzSxEsowj5tPtJV9jEHNX/
-	Hpf2ROYOJOqWmFGl+rholGJb7h/S7Zyv+Hzqtf62ZwmpZjxJzwsU
-X-Received: by 2002:a17:90a:e70c:b0:3ac:aa8d:19ee with SMTP id 98e67ed59e1d1-3b41cafd533mr37694142a91.38.1796143992427;
-        Tue, 01 Dec 2026 08:53:12 -0800 (PST)
-Received: from ubuntu ([110.9.142.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm59558436a91.13.2026.12.01.08.53.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:53:11 -0800 (PST)
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Harry Yoo <harry@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Hao Li <hao.li@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	Michal Hocko <mhocko@suse.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Subject: [PATCH 0/3] mm/slub: two small cleanups and a small fix
-Date: Wed,  2 Dec 2026 01:52:48 +0900
-Message-ID: <20261201165256.1286791-1-ekffu200098@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoOeAS14
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF3661F00927
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:53:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796143994;
+	bh=8tjlMQ617/F3nwJVujRyRsetgiuT0FvtiliKbmtGt1Y=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CoOeAS144Nfz0iCRYEbf76LBeKW/iHZILzPzKa0CkjAXVGbfg8QFVEbZuSEP4ZIIG
+	 //cIZF3OvX0/QHRnZVimykMWY4swn5swcEBUhbrn534xTSfYKLygIaOFNJsvL6cxRf
+	 8bLQ9hovCb7s0NUGAWS4uJO9+/P82/3g8Ci2owM4wOd+3RLOoNtCP8yQ5dxKegg0rv
+	 Pt56JGIy4PwNnBzRXGPBCzpg6/8RGARHVAE2Qk1b8JQt3Q0hgyn0JHRkNZS6IqJ9/C
+	 h3utiP2T9fKPVyvrTx7jbEShTxXNLsXH4dhH1Flo2knjsV/eIR/8q9NndrVQrjgLAi
+	 0J4Mc8f81oWGg==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c4395d31228so2088382966b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:53:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEYo8A9W8H/m7Qx8XY9XjBDu7hSjNz6VSE4viLu6p8FGfwfLfMHVeagwRZ3JHpwUCL1zXR6fc9q6qpsuaE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98QzHCbPIDtP+N/AK9a63u1Xc0tr/bgwrQmmXwBD95myI14K65
+	5+e1F6UsG0ZnGXfDdTHYznKAlwIsM+V8Ja9P+KNzhNL2b4Z6lS8BtxPA/J06rpBQC/UsySf0Ut6
+	t45LreEUBdciBkSdt4XFIgE9FaJ6luu4=
+X-Received: by 2002:a17:907:4d0:b0:c51:f6:216a with SMTP id
+ a640c23a62f3a-c513aaa8eebmr2449017966b.37.1796143993750; Tue, 01 Dec 2026
+ 08:53:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,33 +59,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+In-Reply-To: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 08:53:02 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOgAGu+HYEmZWyC9v6_-=4QMxc3rmevEBZPGHuT9encTA@mail.gmail.com>
+X-Gm-Features: Aa3M54pxy70Ls18GrJkRO9apGA5qh8UiwDu9CkvZ0WcxAGg8mDaobIlGZwfHau8
+Message-ID: <CAO9r8zOgAGu+HYEmZWyC9v6_-=4QMxc3rmevEBZPGHuT9encTA@mail.gmail.com>
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+To: Chris Wiseman <chriswiseman@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
+	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Tue, Dec 1, 2026 at 7:02=E2=80=AFAM Chris Wiseman <chriswiseman@google.c=
+om> wrote:
+>
+> zsmalloc registers a shrinker to run automatic pool compaction under
+> memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
+> ignores sc->nr_to_scan and compacts every size class, taking
+> write_lock(&pool->lock) and per-class locks (dropping them only when a
+> destination zspage fills or pool->lock is contended).  During active
+> memory pressure, swap-out allocates concurrently from the same size
+> classes, so physical pages freed by mid-swap compaction are immediately
+> reallocated.  Incoming swap-out refills free slots on its own, while
+> shrinker compaction contends with page faults and swap-out.
+>
+> In the RFC discussion, Xueyuan Chen reported compaction stalls up to
+> 269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64
+> QEMU shows that removing the shrinker eliminates mid-swap compaction
+> churn without increasing active pool memory usage for either zram or
+> zswap, and cuts zswap page-fault latency under active swap-out:
+>
+> ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
+>
+>                                        Before      After
+>   Pages compacted mid-swap              2,218          0
+>   zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
+>   zram mem_used_total (post-compact) 111.2 MB   110.9 MB
+>
+> ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
+>
+>                                        Before      After
+>   Active swap-out pool size           95.9 MB    95.1 MB
+>   Active swap-out p50 fault          3,262 us   2,414 us (-26%)
+>   After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
+>
+> For zram, userspace can still trigger compaction explicitly via
+> /sys/block/zram<id>/compact (zs_compact()), and mm_stat's
+> pages_compacted now reflects manual compaction only.  For zswap, the
+> shrinker only reduced pool size after new swap-outs stopped; as
+> discussed on the RFC thread, reclaim-time compaction hurts active fault
+> latency without reducing active pool size, and any proactive compaction
+> interface for zswap can be evaluated separately.
+>
+> Remove the zsmalloc shrinker callbacks, registration, and header
+> include.  Because zs_register_shrinker() was the only remaining reader
+> of pool->name (zs_pool_stat_create() passes the name parameter directly
+> to debugfs), also remove pool->name and its kstrdup()/kfree()
+> allocation.
+>
+> On arm64 defconfig (4K pages, Clang), this shrinks struct zs_pool from
+> 2128 bytes (34 cachelines) to 2112 bytes (33 cachelines) via pahole and
+> reduces mm/zsmalloc.o object size (scripts/bloat-o-meter):
+>
+>   arm64 defconfig (Clang):   30684 -> 30127 bytes (-557 bytes, -1.82%)
+>   x86_64 minimal (GCC):      12584 -> 12169 bytes (-415 bytes, -3.30%)
+>
+> Link: https://lore.kernel.org/cover.1786003779.git.xueyuan.chen@vivo.com
+> Suggested-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+> Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> Signed-off-by: Chris Wiseman <chriswiseman@google.com>
 
-While reading the slab code, I found two small cleanups and a small fix.
-
-Patch 1 removes the always-true check in calculate_sizes().
-
-Patch 2 uses kmem_cache_alloc() in bootstrap() instead of
-kmem_cache_zalloc().
-
-Patch 3 copies only the requested size in kvrealloc() instead of
-ksize(p) bytes.
-
-These are *really* not urgent, so it is totally okay to respond after
-the firefighting is over.
-
-Sang-Heon Jeon (3):
-  mm/slub: remove always-true check in calculate_sizes()
-  mm/slub: use kmem_cache_alloc() in bootstrap()
-  mm/slub: copy only the requested size in kvrealloc()
-
- mm/slub.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-
-base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
--- 
-2.53.0
-
+Acked-by: Yosry Ahmed <yosry@kernel.org>
