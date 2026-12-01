@@ -1,107 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132649;
-	b=xExLhaLleq+sUO1aO93dALj77hj3JXQcE4f3duUyhvWN7HRyng5oXDfUkYO6O3M8+WYJ
-	 9GmAfngxx/afpJ2/M9Mhmv1S9T8StzogVY58hXg/kSFoy/V6lKgI+77AwVPlkz28g1PNZ
-	 GBSdepmZey5VCGdKfMt/Gyv1eg6PnG0EDPLvZYOFo0WDwjuwREPTiWAx6uBlKWhsk60rQ
-	 myEipQtCDeXsYWX0Bhcl5U4qp35CJDCIzSVZ1y8Ru5GsmE3AKaPI/ZuR90TQ6FeKZRy2R
-	 qqc9kJEaXKFDbc/J/su7lD/qJKwRI29ZWWuup29XWeNUhdGzoHu/PKcYexCEPB82CLw==
+	t=1796132680;
+	b=xD2rPE7hkjH8Ukc0vI1LcVrEZQgCLyvloH6eyBQy6QvF4JEXdhz7K4gRxKRfLLzV2p5K
+	 Y9bbm0SDGYNEpKiQzmV60aYukgL/hsq75YQAIPF6PvGreSjyor9+2v57MBK3yqm9kkgtl
+	 vw2zwJTFNvewDvOwFRjbcUxXlWgi9tuq0DneLWvPfgUUJGGChxBOQhB3nudhCAyq7rbU3
+	 x5ARcV5yPxCFgP90MTWeNBEhdrtNsxGHFiHtUO2ehOsMJF5KmoHVqyS0qk4ygRQwr3tZy
+	 lBBInxP8vVcCEkURsKQoClfw+W+AK2krXhOGbKwerU0YVArXIyNGo2mvXzBXqEWhfMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132649;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=6GsR+ki/GBSAjlnsFnJGCFw4Xuua+c9pwggeyRgaXBM=;
-	b=AO15o6egD0ekVeT9MyC2pnjsIcV4RPeifQleIJToka/QZhO1rFuC9hSC4GTntEpaPsnI
-	 EtyONDtOJZfQ/+t8BXwi1Xgwb4Vhh8lYl/5e/Dh+xjY+key37MjO79nCWzApUX1lFm0gL
-	 n4GzE4KTdDXPwO4rt5lRpOwMUi8T1DXjQIn/jcA4MgXNzJMQryFX7uP3UYhMiWKaSWot4
-	 SyRnA8b0yc+/tLNNeYsiiaTwNkP6wrFfRmRiV5wMOVhyh6TEwZ+b4dUo312ZXcAL5YL1q
-	 eMl7lTcOBKnTIFXe35hmyM5Na0Daiaty04vfEHhOB7YnF5v4DP7sn/xKdNL5m4lJ8uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132680;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Nmu8n20yj/qqwca01MOQSMIYeMYLuGBXqLokeXj7ZUM=;
+	b=lbBcJwjZhsVNr9+dHZPtB/zXoiB6rqGW8IcL3/DGNlsVDBcuPbbb8Qvh2/IaN7ksVVaQ
+	 /Dy9pVY9uitq0GwKVUJ8Fjen2wmA2URJscxJsX9o9XHTeg2JVy7WJWBTgUnOxo4WvqsVS
+	 o+OdBgC+6KxK8u1SONJTzXFV9CVVUcLS7uyXI5OrZIoIkJCzfAuVkfmaOEnEg/+d8zWu9
+	 wsu+ed276VkRfXQpydDREMrGCK15NXIcQzYTzsceGI6POi+gDz78RkZ0AXCDXFUOFbBUP
+	 WIDr1TOmjNErHcT2g7ADpu9VIefLvSIS6abKq72xtWc9x+wTUxIu+KPDwn/7Am1i5QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KzhCRYGR;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="I//wWFAi";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3D1606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B3D1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF47606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BF47606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KzhCRYGR
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D4eHd1876088;
-	Tue, 1 Dec 2026 13:43:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=6GsR+k
-	i/GBSAjlnsFnJGCFw4Xuua+c9pwggeyRgaXBM=; b=KzhCRYGRNS/KqFLf0VvUOr
-	hOXJlz44rAXpZW2m+w+qwqf243bGyNjdXJtilLoBA1S/M73fP7GtvbKZuS4LULpA
-	xgpsbnsiJo2uv+BtQMaxzqfqCKjvuKk3m0Zp9v6plEOHJC7fZ2DTUhm/IaCN2Kx9
-	bKxu9tAVlkjd+Y0tsazu6+HRwWJlWzKqpIyjoBQW4NZsRrNsShp1NkG7wIyWfBHJ
-	56iDP2/lOco5jfRljxZYRA7E8O6zz6wqLOQSCPke68DXFUa2N/0cNLhecCqNL881
-	JJpQ9oq1CN3omhXiqJahYuImuOAyMQhp0ZW4M6rug9VqL6/1LxqKGSFtQjmFO3QA
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku497v-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 13:43:41 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D4JRL879884;
-	Tue, 1 Dec 2026 13:43:40 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvhetj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 13:43:40 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1DhYIk47841652
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 13:43:35 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A791120095;
-	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4280220086;
-	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
-Received: from localhost (unknown [9.43.118.134])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
-Date: Tue, 1 Dec 2026 18:55:33 +0530
-From: "Nysal Jan K.A." <nysal@linux.ibm.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        linuxppc-dev@lists.ozlabs.org
-Cc: David Laight <david.laight.linux@gmail.com>,
-        Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>,
-        Yeoreum Yun <yeoreum.yun@arm.com>, SJ Park <sj@kernel.org>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>,
-        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev
-Subject: Re: [PATCH 2/3] powerpc: Implement 128-bit cmpxchg fallback
-Message-ID: <aw7Gz8tLvyDbUK2j@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
- <20261125174035.1412724-3-nysal@linux.ibm.com>
- <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I//wWFAi
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb606491faso61298735e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:44:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796132678; x=1796737478; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nmu8n20yj/qqwca01MOQSMIYeMYLuGBXqLokeXj7ZUM=;
+        b=I//wWFAi967ig+jkxUHW3LoHpPWWX1MUr3rfdaqPEAdIEHFrjwW79M7IcPuQpDGXtK
+         ehVAUC8TGINNuckseNXm7Bzs663L3FgrW/qWc+udOisZGkUTbtu8TB4Bt3rFa6TJwd6E
+         BhxBeTtUfStHlmXN5gH0CuWkVRR1kF0hzYVOjZRY+ApIGwD6B7vcoehTbwhGHGe+mxaC
+         9rtn8e+vYiCR0Fs3ALdRUyy3yAv/UwW20YD+lpedwfkADpMVYWBygX/aNUMhU9qaEGsx
+         subNs5MmRo3M05pH1hl9JkIAfFyzx7DA/QqPTued5ulJMCWxht6VCpfVlUB19LisIhg5
+         58pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796132678; x=1796737478;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Nmu8n20yj/qqwca01MOQSMIYeMYLuGBXqLokeXj7ZUM=;
+        b=VzvigK3yZG4One3FKC4bK6D7qNMFv9L13cyXLC2spWAGVg2Ux9UdvvVwYmFQQLI7UJ
+         3OxJShVn45MngnISgFOneOFlQcv5TBilfoF+YX8/ZkqMAEJ8L4lC9ASzWGP2HU1lhieI
+         g/qvSmZ+3jFS1HTQWK/MemQWHGEc9u2GloAT9AHexkN9eAwuqET2D/Iw5GdrosgY4NYH
+         YO+fAc7UgYfJOzwZpIz7bj537sXWbZa64saio6KdxxTjNDeQxeoICQ/HjilmNkWskRkT
+         CoygwnD6Kmn7b72CrNJPSZwUJeKyLUdPBbcqUqnJTDXewFHeu8cm0cmbz6b02cuLmXCE
+         5fzg==
+X-Forwarded-Encrypted: i=1; AL+hErEUjOlp8XnXqXU2IlG+5cfcjFo58I5bgbVG3C5BXqRlXIG0Jd2JUoJDC8o/T4Ii/fXM/hwsTfZOgn0+Pis=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GhIgES6mhtOl1OzsuQ/DMPC3Z2z5I/8/JUG9Y30GJ8J6yMbav
+	tF6DzAyZni0p1MpqGmx64+RJ8i+0V3/k08+9g9XqlZzWBK3FdkyM+lJO
+X-Gm-Gg: AZFdTZdnNraYCO+WO9pSrIA5XqlQ/XLfrZILAI8PbhJU/ptRVj7NuE2+s9jHoQQ1DYX
+	/QVuJ5YXO4tIc/iJ0RcaWLvrDnOpNZS9U0rStfRGVcqwi3MiCKXKTiQyLvftZZd8RSm3OcrLmEE
+	lUuUhF10h0eMSVKzog8Qh0m5NNQ5t/1TYB9DOKxXedIX4Fe35rCl1NRiTku4VIcDyfumBhRXnAs
+	DK2iAcbxfMtDciKj6uF7erW/jRsenwwZlq8OYbOtXUQ8xnHzPLX9GcL/s53rtv84OChc2N5p6EV
+	Mdi2b8LtJHko7Ygy3wSTfMsbHPKGoeOc/nYoWvnoINqOPtvqiOyQo3EnDmeEZxP/WG+bLhlh89q
+	GR1gL+BSuLLu/GINAMl2CXM90P+nKkBGgWxUWibZlYDtZufVuQIWhtVFnAqCV7zvky+1MzimJvk
+	0HpeYsqP6srVrp3wdRgYw7Wwn9fWs0ZOO+FKlrwiUBx5kLtpU0GiTBf7pJTtw6tsLh1UgIRoU8R
+	H6jjMJnMGafHl0vXyLhGq5eBqokJUeTVmZex4DrFBCBUHSatJsbx+TyCYTbIDn2M/5rfX9v1oB3
+	jiCF0rI/yK98ZN6gPw22gMEm/ic4+tzxQXaS3AfmASZFs7F0hxdRwNkEQHr1m/OoEQ6iQdASQqm
+	zu1QliWDrQLn1at08PA==
+X-Received: by 2002:a05:600c:1d86:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bb8892099amr783666275e9.30.1796132677455;
+        Tue, 01 Dec 2026 05:44:37 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm70195987f8f.4.2026.12.01.05.44.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:44:36 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Ahmed Naseef <naseefkm@gmail.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH net-next v6 0/6] net: phy: mediatek: calibration for AN7581/3
+Date: Tue,  1 Dec 2026 14:42:01 +0100
+Message-ID: <20261201134415.137116-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,96 +112,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0ecf0d cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=PByWAWtelPJXN9hsVrQA:9
- a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX1U+NDxSfaE9F
- DaMiFtnJUvvT9gKnl/gBhJbFnjsD+WrJcF4TLynA/xOqoN+aJtQDdHKJXpNnYXw46qykHJvb699
- f6tqJsRULSSvfgroB3cjmRLmnyJiLdYs8Uy+JoOviz2WQOnA7F/aYkL+EPYCDS+Kp4NeSDQqUw4
- EuIwt3wkLhpe9YdjJRtOTV74FJ0ibZ2Zu7XSul0mGpPfrxqqKcH0GA9OrD89zhlHAyHW8rsZVcA
- t7hmkLxgidHrzIdnbpvw/YaYXNDBhnAsvFMH+Ab9Va2gL5/S5TIXOmsXRRY6bneTA9aqMDh7ygS
- ucwV7/XnJiPVRHezYpqBBN/cxysA/IM99MlzIljLOkUwMLgsz3WKjNvJB1ZZsaRSFTdIC03bnfo
- F9Ej2gi9aR7N/0iINecwam1TSLzMcfW4opJx5XdWqLiy2Md1tVAQc9fWOOlXOYjJWMMQ6ydmN0i
- YdZZ4ogaBrTiXAI0Jtw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX5M2FMSEW/0zX
- MCsxxFUsvNHqpbIBSkI55P7Vt9BjqNbMN5Ga0SxTIrLXNA39UGCp7wNTddyHcrLZP+ye7b62St7
- K1Ys8BUvxbp5Y0z6ZY8FrVYzI/shqHA=
-X-Proofpoint-ORIG-GUID: cdQqh_rotwCkmOJosdYRwtE-LzYjaczN
-X-Proofpoint-GUID: zJO-1iH5J2dE5BaM2J0Gry_iOOkI4vYB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010054
 
-On Mon, Nov 30, 2026 at 07:55:06PM +0100, Christophe Leroy (CS GROUP) wrote:
-> 
-> 
-> Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
-> > +	union __u128_halves tmp, r, o = { .full = (old) },	\
-> > +				    n = { .full = (new) };	\
-> > +								\
-> > +	__asm__ __volatile__ (					\
-> > +	entry_mb						\
-> > +"1:     lqarx   14,0,%[ptr]\n"					\
-> > +"       xor     %[tl],15,%[ol]\n"				\
-> > +"       xor     %[th],14,%[oh]\n"				\
-> > +"       or.     %[th],%[th],%[tl]\n"				\
-> > +"       bne-    2f\n"						\
-> > +"       mr      17,%[nl]\n"					\
-> > +"       mr      16,%[nh]\n"					\
-> > +"       stqcx.  16,0,%[ptr]\n"					\
-> > +"       bne-    1b\n"						\
-> > +	exit_mb							\
-> > +"2:     mr      %[rh],14\n"					\
-> > +"       mr      %[rl],15\n"					\
-> > +	: [rl] "=&r" (r.low), [rh] "=&r" (r.high),		\
-> > +	  [tl] "=&r" (tmp.low), [th] "=&r" (tmp.high),		\
-> > +	  "+m" (*p)						\
-> > +	: [ptr] "r" (p),					\
-> > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
-> > +	  [nl] "r" (n.low), [nh] "r" (n.high)			\
-> > +	: "r14", "r15", "r16", "r17", "cc", "memory");		\
-> 
-> Would probably be better to declare some local variable as asm("r14") and
-> asm("r15") instead of using clobber, something like:
-> 
->   register u64 pair_hi asm("r14");
->   register u64 pair_lo asm("r15");
-> 
+This small series adds calibration support for Airoha AN7581 and
+AN7583 integrated PHYs.
 
-Makes sense, can add them in the output operands instead of clobber.
+The calibration logic is quite big so I decided to split
+the driver from the mediatek one to keep things organized.
 
-> Also, why using non-volatile registers, forcing GCC to save them and restore
-> them ? Why not use r10/r11 instead which are volatile ?
-> 
+Minor change were needed and just additional symbol to use what
+is common between mediatek and airoha PHYs.
 
-I'll make the switch.
+I followed the naming pattern of mtk by calling the new source
+airoha-ge-soc and related config.
 
-> And do we really need r16/r17 at all ? Can't we reuse the same pair as lqarx
-> ?
-> 
+The calibration use lots of static table and software calibration
+at runtime instead of using efuse to calibrate.
 
-Did you mean reuse tl/th or r14/r15 for stqcx.? tl/th might not be consecutive
-even/odd pairs and r14/r15 contains the value from lqarx that we have to return.
+There is one pecularity where some register and calibration needs
+to be done on port0 first and then with the related port.
 
---Nysal
-> > +								\
-> > +	return r.full;						\
-> > +}
-> > +#endif
-> >   __CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
-> >   __CMPXCHG128(_local, ,)
-> 
+This is O.K. as port0 presence is mandatory for the functionality
+of the integrated switch and it's assumed to be always present
+on the MDIO bus.
+
+MAINTAINERS is updated to reflect the changed code.
+
+(this was tested from a long time and also verified by Airoha for
+correct order of calibration)
+
+Changes v6:
+- Fix deadlock with phy_package
+- Lock the bus when using the MMD package OPs
+- Better clear and handle cross PHY register
+- Fix non negative offset in calib table
+- Add imply for Airoha SoC DSA driver
+- Fix wrong documentation description for function
+
+Changes v5:
+- Add review tag
+- Add additional helper for phy package
+- Use __phy_package helper instead of phydev_p0
+- Better use lock and unlock for phy package
+- Configure base address for the phy package
+
+Changes v4:
+- Fix typo in Kconfig
+- Prevent out-of-bounds for zcal_ctrl
+- Protect concurrent rext_sw_calib_done
+- Validate port 0 presence for calibration
+- Correctly set shared local variable
+- Use phy_package_init_once for shared tables
+- Better handle early exit restore
+- Better handle phy_select_page
+
+Changes v3:
+- Address comments from sashiko bot
+- Apply review and suggested changes from Airoha
+- Rebase on top of net-next
+
+Changes v2:
+- Split header register patch from cal_cycle part
+- Fix missing EXPORT_SYMBOL_GPL
+
+Christian Marangi (6):
+  net: phy: mediatek: move MTK GE SoC registers define to dedicated
+    header
+  net: phy: add additional helper for PHY package
+  net: phy: mediatek: split Airoha code to dedicated source
+  net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+  net: phy: mediatek: add calibration logic for AN7581
+  net: phy: mediatek: add calibration logic for AN7583
+
+ MAINTAINERS                              |    9 +
+ drivers/net/dsa/Kconfig                  |    1 +
+ drivers/net/phy/mediatek/Kconfig         |   23 +-
+ drivers/net/phy/mediatek/Makefile        |    1 +
+ drivers/net/phy/mediatek/airoha-ge-soc.c | 2014 ++++++++++++++++++++++
+ drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+ drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+ drivers/net/phy/mediatek/mtk-phy-lib.c   |   72 +
+ drivers/net/phy/mediatek/mtk.h           |   13 +
+ drivers/net/phy/phy_package.c            |   59 +
+ drivers/net/phy/phylib.h                 |   78 +
+ 11 files changed, 2638 insertions(+), 529 deletions(-)
+ create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+ create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+
+-- 
+2.55.0
+
