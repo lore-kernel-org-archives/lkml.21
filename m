@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148620;
-	b=qYfWyLcu1xxwQzcrBC5GXeBC0osqQfUu04naWievLOyu8Sz57B97BU5kcw5zaaohD/Zq
-	 fJcT9M744OU9SqNZyMOYk92MnsshjTAPQEZhZ4yWr5a50BmZx/EdxED7GOYx82cWLJQl9
-	 JcTNyV9/vfG0I+hH8unjFtxMxO9TH8deQ9w+rHtZ84E4sm23syZuUm9M5Cp1g/on1fkxv
-	 72ooXWl1AkCJkF4VRKWDir7OzQTZeZKsDhQfMmVdAxonPKoHv505GKXpxc7dS6+TEn9rV
-	 YEw5L0mZjZJ6bLLYdWZWbVnH2fpDdz88AzUy7XAoWCtSyWaKmlKbnRAGfahCbemxrTw==
+	t=1796148628;
+	b=ck6oQN6v4egcGNCpECwlovoSS09j7JZLW4QC5SeU9B3op7rgMBmkX/atNSECzaK06MeP
+	 HFuf07gkM1MCVui+0bef9flijTpzAv9OY5HuzEck/zRTvUV7vuyudQftIjkPT6x2f8AnH
+	 ap7Ljd8j+dJpYjhy7Ql9s2M4dNyKJEUC5Pnbh2IBXV2BG2zGLJQkfQ44Y7bscb17HXjxT
+	 U+q/ayeIF7QjxGObKNXYXxV2yL855Hee5/AXjDg50owFl5VAiL5jqAAPRatSLxcNwXdSd
+	 2f7jV5twFI2SLGt/X7Yq0cMUgWS8Y4x08W7jAu4IqYc8L7XbeBmDe+xuxci6K/wQk7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148620;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yHqpoFfGb59bVyFdLdP7Tup1/fkYpyl1bqfKQya23xY=;
-	b=0TMHrbHzMglwrE2X/odb4O0oI300GMk9aWl3jbgk6fgGfYUdt7ptekMx/u53S3EFFikx
-	 cf/c+EkEHN10rMlQ/ie+c5qYjAR4hei5HnBR2S46kRkKPjQ0+ZRrcPge9TQ1Pvss5f2A5
-	 PhvNKPEUWCNOTFSZI5CRwhittqSra0ufSg3+rPIlyFf2alRA7awVF3JbEz/u/S13sHtJ0
-	 ZQyjxKSKVzYb2KJMkFZyxXPx4GN3/X+QWs/PwvcF2vtXmJwtQqlMZ5fEFFKtNFHzDzg8V
-	 61kQlDcc6uh7D2qoujVE+YU34tz6BMbZjNZ9Zq+SXShGCFRVeF2+fYhQkh0Yit3PeWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148628;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hhqn8vcyoEBC+B44PLo+TEsxi377uKm0Ga3wzOExzZQ=;
+	b=KUO3WsY3XVulJHw8UggR3HcZ//P8/jd6TuiPToEtQzrU5pf0KxuW1HJgoLzIXH7xhogL
+	 l6VkYy+19txXs2xtD23f6xV/zb/tuuRjcF2RJzRa60n3fvm5RZM76ibfLASp+Tz7TWkUE
+	 POa6aoYqqNGAPhVkIT5+F8Td4hlaTRZ1wrybhbSorIQe9TITjLEXHbqFm1+sJg1aYbUEe
+	 cA2Z4GXs3N53i4zRFwNIKHsQlOTLGmxVzaTwjkBgQRMlV6FkBLUx776pYfYppxk4Ay3aK
+	 gGLK7Ll9RvvUBXd1yCb6faU+r8zAgbTFC1V9HF8ll12gxEP/vEZyn3boKkZyEJYvfHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aw0jQ7PY;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5h3vdZd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22911606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22911606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B34606A31A;
+	Tue,  1 Dec 2026 18:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aw0jQ7PY
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so109024735e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:10:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796148618; x=1796753418; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yHqpoFfGb59bVyFdLdP7Tup1/fkYpyl1bqfKQya23xY=;
-        b=aw0jQ7PY89nyEvOi36n9tzmH4Pxlrx2l3gMD0QB6IHKIT7LJo8b6GEGmnfRrY8o8Sb
-         gsqeSy817fKMDufp94os5lXkq/iqXoNEVMdMVY0SuLGewiD8ysn3vG+X8WErBlJqJuAr
-         nIp3NVWEtIDevXSGHfbKDcd7BTFJClp9FOHm+Q1nUNdRZCuiwL5a9ggAuORHXiDzEENR
-         RgNy3XKVgVwQj7qs1xN2UWBvd/Vwe1bDNj0gyIINKvRUADZtlL9Ia3WZ62LOCx8KIN+o
-         p3D64M3sT/1hWScciNaYxsH/881J4SoZMRMCK20LW3kDoQ1b2flRcXuLW2vD2ws+VGqi
-         UJCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796148618; x=1796753418;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yHqpoFfGb59bVyFdLdP7Tup1/fkYpyl1bqfKQya23xY=;
-        b=XYCBphrRcoxBq7nQcwOYIEWyQpOlkXbOy+0TsTyGjH54pQEtAmMt9QzGz3ISjiZbfv
-         mO7LARFcy8nY7rWC7vq8ndVHj+LB8kRAhj223DiXID0Olq9FvJnfQyZXNU1FEipDQRs6
-         6IVroiwp3757DfFHC07OHCODrGYhpBwBBqTFpQpnQRbte0w968VgzUKst0GBoeIGxayI
-         +eDPdjNa5zp16aWbZTHCf80niARUKX8+cLRTjxs9pvFXthsXuoVowXE628ubaNkaoxgr
-         FDQyz1rj2Jlq/XOuQ2DaNs7BdcPaLkiRH23onZVWeo/l1YPRm1ItEIH/91zJ568yOJwY
-         GhZA==
-X-Forwarded-Encrypted: i=1; AL+hErEu/gmyV+eSK556+xYLT3MP+mBvhADnRpoHX62aNuJ2zEUFj8W9xzy23Q4FokqvrUUWbYhe0wWN4PPCyvA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+D888JkNOMI83iozfGCRAQD4MNQV9soklpvJuFfjvjBv4FfuUY
-	+j+qRCaguMpTQXBh8s+uN36wLQwwLIKK/qJPvuickiv2FoR/UBA0LIuL
-X-Gm-Gg: AZFdTZfMuNGI/RsLcHxExwxbEZDkr4JBcWDG2qrQzpirAb1yu3mfbGT8oM99TLyYwD9
-	JbNkOhki+DeL8ebeQAIQ7mXFvQKW7ut7zx/guuwUB+46efM5qO+fsQV7DswfNyxc6gL5HeJc6UO
-	cSP+reZVc+pkad6AK10nCgofaaoqhORiAnTIBqQxfZH9CbxGOM2DLPEtFFrsFn5SIMxYPGnAR41
-	C8TiQRCQxMpLj6WfKrY8d9mvdy4Lxk0dDxJlJlO88mgf+6Ue3JkrLzt2Xte+HBcFMbryadW6iN0
-	hfgpIjVUbDlNpeJnO9q2x8R6sLLcZhiy/WPYNjNKZmfPxhEPzzLlOKnxK0xMpdkdigXY1hHyPb2
-	7k/LAdfrv4Zy9tvjMnKE+4gR+Hm1oUMVlV80/IHPBFsu02EBigrmheBHy6YPi9w9w1pE/4tFwfN
-	0FvHsvFo+RBdFVLylU841MlPk+gwWNO3iFIVCNPchz1iRnkPmCXr+O1nTqc8qlb+AhDraxHW43g
-	4txcEkOW4nsBSEruhOflMElJTgGwHuOP4D9X/ZCjik77M9RgDA0q/6xwLfL1d1tThwP01mR8a6Q
-	ef2KRxwEkv14FYZxS9SHYXk+a6j7mXIULMC4
-X-Received: by 2002:a05:600c:37c9:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bb888251b4mr656266715e9.32.1796148618327;
-        Tue, 01 Dec 2026 10:10:18 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm947552765e9.1.2026.12.01.10.10.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:10:17 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH rtw-next v16 2/3] wifi: rtw88: support channel switch in AP mode
-Date: Tue,  1 Dec 2026 19:10:16 +0100
-Message-ID: <20261201181016.2425910-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <179614397914.541347.2058941307456321622@linux.dev>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5h3vdZd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0E31F00897;
+	Tue,  1 Dec 2026 18:10:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796148627;
+	bh=hhqn8vcyoEBC+B44PLo+TEsxi377uKm0Ga3wzOExzZQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=m5h3vdZdIO/eMXgN5cBTWpSIdwCZuuqy+2CKR+6qv/QWHSe0czsiP/Ml2vMWwqVHR
+	 Yu+JMatHa3n1nqEFEuqpFFMOid5dMpxdMccJwZoB2mj7+915LedhN9+r3RpnSdUZOu
+	 z+uhYTFyDu6bWDFuf8QTrN2zmm7H0l5m8XgggSPmVgr96UZGKXOFZbhX1G0mPYI0wt
+	 nqgdnd2ZDL6DXUeWT2VfJ6uSUABwa3Gs2RD7nm1rxOly7A6Fpt4EJTQ+pfRmEySPYT
+	 hLPs67nyTzbplfPWEjTH2ErLYjWQZkcXeO4o8qm6itp2UorM421LEqGrBhEWHwBK1k
+	 F1W5DsdWK30nw==
+Subject: Re: [PATCH net-next v2 1/4] selftests: drv-net: kperf: support
+ request-response tests
+From: netdev-bot+sashiko@kernel.org
+To: sdf.kernel@gmail.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ edumazet@kernel.org, shuah@kernel.org, sdf@fomichev.me, bjorn@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Tue, 01 Dec 2026 18:10:26 +0000
+Message-ID: <179614862670.3146.3546075545079468776@kernel.org>
+In-Reply-To: <20261130174609.314114-2-sdf.kernel@gmail.com>
+References: <20261130174609.314114-2-sdf.kernel@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,23 +64,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Luka,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> As far as I can see, a count of 0 or 1 still skips IQK.
+Low priority / nit picks for your consideration:
 
-v17 will run the switch calibration on a channel change while an AP is
-up, not only during a countdown.
+- [Low] The docstring of KperfResult in
+  tools/testing/selftests/drivers/net/lib/py/kperf.py reads "They should…
 
-> I think RTL8812AU still misses its channel specific setup.
+--
 
-I have no RTL8812AU to test with, and RTL8821A, RTL8814A and the
-2.4 GHz only chips get no calibration after a switch either. v17 will
-set WIPHY_FLAG_HAS_CHANNEL_SWITCH only on the chips that calibrate
-after a switch: RTL8822B, RTL8821C and RTL8822C. The others keep the
-current behaviour.
+selftests: drv-net: kperf: support request-response tests
 
-Ping-Ke, is that fine with you?
+This commit extends KperfResult with the transaction rate of
+request-response tests. With --time-stats 2 it also records the latency
+percentiles and maximum, as seen by the source. parse() keeps the first
+value kperf reports for each of these metrics.
 
-Mehmet
+> Request-response tests should run one connection; of more,
+> the first value kperf reports for each metric is kept.
+
+This isn't a bug, but "of more" in the commit message doesn't read
+correctly. Was "if more are run" intended?
+
+> diff --git a/tools/testing/selftests/drivers/net/lib/py/kperf.py b/tools/testing/selftests/drivers/net/lib/py/kperf.py
+> index 8ee8c5ba2ff7b..3092d3c56b7f7 100644
+> --- a/tools/testing/selftests/drivers/net/lib/py/kperf.py
+> +++ b/tools/testing/selftests/drivers/net/lib/py/kperf.py
+
+[ ... ]
+
+> @@ -13,14 +15,29 @@ from lib.py import cmd, ksft_pr, rand_port, wait_port_listen
+>  
+>  _SECTION_RE = re.compile(r"==\s+(Source|Target)\b")
+>  _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
+> +_RPS_RE = re.compile(r"\b([0-9]+(?:\.[0-9]+)?) RPS\b")
+> +_LAT_RE = re.compile(
+> +    r"\b(p25|p50|p90|p99|p999|p9999|max):([0-9]+(?:\.[0-9]+)?)us\b")
+>  
+>  
+>  @dataclass
+>  class KperfResult:
+> -    """Aggregate throughput (Gbps) of both endpoints."""
+> +    """Aggregate throughput (Gbps) of both endpoints. Request-response tests
+> +    also tell the rate (per second) of the source, which sends the requests,
+> +    and with --time-stats 2 its latencies (usec). They should run one
+> +    connection: of more, the first value kperf reports for each is kept.
+
+[Severity: Low]
+This isn't a bug, but the docstring has the same "of more" wording. This
+sentence is the only place in the code that documents the multi-connection
+behavior.
+
+In parse(), rr.setdefault() keeps only the first connection's rate and
+latency values, while throughput is summed across all connections.
+
+Would something like this be clearer?
+
+    If more connections are run, only the first value kperf reports for
+    each metric is kept.
+
+> +    """
+>  
+>      source_throughput: float
+>      target_throughput: float
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130174609.314114-1-sdf.kernel%40gmail.com
