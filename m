@@ -1,106 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100225;
-	b=25G69zDLgRExEEYnhEKcx+9meBIcMVX3so2jyVJkY3WnxC+UKsy20DbRWWcXwsp8BTq3
-	 5ypkQRVHs8TxsCvslgszDgsGeYjrBzhQ96WGwQaRHcN4Hw2m2toRhEDvIxmwavRpuD7/N
-	 /Oc+CW9GKDaV7ApBBbKFVtFPStZ5Ppbfu+j6bm1cLP49BJB8MrWd9eNsV9gwleeBbuqej
-	 ovFXPWFXa7Cas4Leb/WYapr2qTAQWL37CrctxjPvZ0UOCP/cbS6fDJuTujBddlghvtWhC
-	 v6tIH5cAQDzzgJEjm6Oz2zXSjwpvu239U1EpJncie6GOBuR/5q0WeA3oPIxDgTZbILg==
+	t=1796100256;
+	b=XJzpLdqfJnQhHwhJVSRegNxo8JvLcwPzLSmnXZKCeS0bDnNeyDdYRnA8lUKuNNajnF6+
+	 uo7Yn+bzvAC39c1syuMsWCLcmfYEo30axYwEOf8OAy+Hu7DUkrDxUKrF/RYXZl99mIGLm
+	 B+mOxsZfyYhxoi+WJjB3hrF5ovnPz8JwMi66oy3+8d8ljiUfRJxGnNVZK2hxFxhjSCFfh
+	 CkHqD/SZXIReq9xrM4I0kJsUZsjQORg4qXI4EzFsSz9n7/p6Rpjt7JID3OL8gwHzfCrsr
+	 VPUQzD3jkIciUdDdmgOl9TUCgDCWy0PRhevWcwK8FKbgXL8jYdyGukcz1qhzYOdL86w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100225;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nYJgaWxfUif8x2/gl861aeOMLa3r6gq9Xoj99O3mmyY=;
-	b=5rBTr/xhkdTXzc3xfiW1jeCqVcQQeW07YhEJShdFfcmm/g7USkNZ0CXABbTXgEnWSB3Q
-	 KsdZFdmLex9wyGLdh4zOsDmEYmmh3Wo/x8bZzl0I99ch0oDaWlUA0AKJbCUtga07EpQ4h
-	 oyaW1qZtxHMyMaf4PKdOEwqvThl21RQ9Y+lsXrQrEoG3kv/VoKTzB4QjicGfYB/DRsW4u
-	 +SdVNXN5w5NQT0uAmk8dklTPWhvGo9MInH00e0OdW8Qh+PXKz48z0fBqwJSBPfXdRAf6x
-	 20FAfB/36sFqPO4JhD/i65QUmNOWeRtuUDgTWfURjzKCppCC4RWF0LiCnXDEe7l3N/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100256;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EEY7GR97ijVjh66InHu6zGl/bD534D6M4kr3K4owlXc=;
+	b=zu/hKWl+uBOhwT7tjndS2FnMHyBF49IBNlKpOe00BmFOXL4Zrr7FHJQ/TxtA5q4mIFRQ
+	 q0TcCePGSaLtUVnK0ssSNUS+slGGO9HrY191Vs8AGUOUZxP6t5vwgSX+AlcyjChAMuk17
+	 uh0NZlET5GIWsOoCMf3J9tFvUmh9DIabZ3EBpg/BMv396fvNW6B6GDjnICl024qfEeZhv
+	 eMR7lFO5Lec6XVxVA0uzjDovCqFAwbsylyvR+zQSXEMBkzYsOruYuTNbsuXFHIFdDhSPX
+	 kRaxxdd2vZzWghXVAfcM2t7MF1o6OPv5tCX/KD7Jf2YBusXNetsYeqCjl5v1tZUj/Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPo27khX;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A746606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A746606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=a5xrHR63;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 703DF606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:44:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703DF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPo27khX
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b563e5cbc3so1641117c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:43:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100223; x=1796705023; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nYJgaWxfUif8x2/gl861aeOMLa3r6gq9Xoj99O3mmyY=;
-        b=yPo27khXaCxPnVbnWcFvvukYCE2Za9OM9AI4LxeKhCXs/SWrxfTermRm71XwlHTJAw
-         fOQjj5/3LwDQIzAAjNEhG4VCWUzLfL25ZqlWID9e7vacplEiJDZV6hko2IuHyk/kmvSq
-         Sxbt6PuftU3gbFrLTl3+ywRwY9kEgGbR1mqg/ukagNMDQV8xSGRrorOxvyP8mvUxoDXM
-         Q+OvwQqdjSOUYA16Mh07Sqj6bvonrjXsh/eRRrrZ5DUFE1Nep7kqmEx3TDgyu2vYBzKQ
-         kgS3rd5ENpwbuQZsvx0rAThyo8HlBKBQ45xXJeyd1KvYKEQnS6wNVPMrl8iRSs0aI/Ji
-         jsfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100223; x=1796705023;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nYJgaWxfUif8x2/gl861aeOMLa3r6gq9Xoj99O3mmyY=;
-        b=iDqICj/gr3KuFeK+qCdgVGWj3D7wKV2mr+on4k2eRP1Ds7LjBUfbEgw7uUP/dUuEvQ
-         9c1z0Ky5vC+mCrFM8nYn/CTORHyTfrBUUbMCtLxd7/8KBADJ9dsIyP9cvCDEPBmfupDE
-         jlLpN831JIZfYJ+EwcbVci4YtJMc5mhoxt8Wyvf0jVtn9+Wdxz6+ERF3bJA+mzoUSi4b
-         zPz9aenut9jlISKBUx3GyDPirt5LTD8FKyuJcF0grj7CZD9+h01iL8+EaSBab4F8OPdL
-         73dVxUahGPOr+nFyaHXrynlim+lfaUg0EoGxoVpoiJ/J1SJZ/qc+EwEFBNjAlpAsdO8r
-         QRtA==
-X-Forwarded-Encrypted: i=1; AL+hErGwyHhXdzBSgvNFnFCi0YT0yCBK6WV9/vSfARefISe8nSrhDr2Qh8+KTHSWBzodkDcH/s4FaLdXaliH3wo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+76GQnv1CqntcVE0Tj+vsH+wtU5Ztuvy6DPRNCrQjxK3tT4YWp
-	0B4tl6/2tczsJol4XD6ZnulKMWaxDSHwoDk+0wuOuhnfpB0652CiQzae
-X-Gm-Gg: AZFdTZflt9DrCnbm8qg6ZTe4PdtJTvsHhiqkfAdCOw0MJILTmg4YTypuuYVno28ZLbV
-	kTzN2aGa7Zr+tHc64UWI6KeIuaZCncdpbH+z1BuJFJk5s5ygcSCLPGFrK3Fsk1w2ZSzpZo3Jpsi
-	BU486FXL9ETEDtA6pi7VkERsN/Qld/RCF2nNqRs3M64tKNKunHfyaXIFduGTnULVl1RK/mq3f2o
-	bETezh7tx1hCZv9xxDmrb8q8jtelXqRNw+xKd9/keuSHGmEUph2kbBA/fROw+/CfkXisknCVjWX
-	5Fiu9Y0/cY1t6I2mJYzOO//BKNNrTt8jP05eUHZYHej6xg9Y8pS2nQLNp1njxS8nIbbqshNsTBV
-	8VvjbEWNcJRzu469W5qZjzC/bM6kTtvE5erJTLz4el2l2YngQnAb0FBB3UJWjmKfVtfvjt8yK1u
-	pyrdN5Cdry++Vaj3xS+mUV5xpweO35UJzPze/fUdqVnsXKhQSi/ugR8FsZXM4uBgN2nUKCYv5+9
-	d0W8Lkouaf9ikP4vLxeKdE+XGFW7lXYGmOVvYt74Ccgx91LjE2XtUvhVL6Gwtt2JjMBZpe21s4X
-	IqNZRU6z5AaRC4I4ezTjibyklTN6UV++8r1hY7CMXZx+PvLXR6ckfI96YB44qjrDe1JA1ZYap4J
-	mhkypChui/haZc+1R5ima9EtU+XaSkUOG
-X-Received: by 2002:a05:7023:a41:b0:1a7:77ae:11f6 with SMTP id a92af1059eb24-1b55691518fmr32707267c88.17.1796100222972;
-        Mon, 30 Nov 2026 20:43:42 -0800 (PST)
-Received: from jmaxwell-thinkpadp1gen4i.redhat.corp (14-203-60-241.tpgi.com.au. [14.203.60.241])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm82311299c88.8.2026.11.30.20.43.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:43:42 -0800 (PST)
-From: Jon Maxwell <jmaxwell37@gmail.com>
-To: haiyangz@microsoft.com
-Cc: wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	dipayanroy@linux.microsoft.com,
-	ernis@linux.microsoft.com,
-	longli@microsoft.com,
-	gargaditya@linux.microsoft.com,
-	hamzamahfooz@linux.microsoft.com,
-	linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	jmaxwell37@gmail.com
-Subject: [PATCH net-next] net: mana: Clamp the recorded RX queue in mana_select_queue()
-Date: Tue,  1 Dec 2026 15:43:30 +1100
-Message-ID: <20261201044330.3046262-1-jmaxwell37@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=a5xrHR63
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9B70F1595;
+	Mon, 30 Nov 2026 20:44:12 -0800 (PST)
+Received: from [10.164.148.53] (MacBook-Pro-3.blr.arm.com [10.164.148.53])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EDDD63F86F;
+	Mon, 30 Nov 2026 20:44:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796100255; bh=DCCBi73ar7cz/+7OvmrHjpJj7bskLpWlQvTKT80REb8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=a5xrHR6336XwDsUa4sJyT0RZ/RmK4awjBEcj+jhZaYYi1bVt6KZ74DwigWHLXPaBt
+	 7+TFkrW25/esyD+sl+4KXvTNN1fz/CKxf9vT0iiDkylgGm8qyMw7UBETJfSn2ci4n9
+	 ta6yw6wgVi7FkIPaqdqIKnV3G6EPXT6GmSAzOdxA=
+Message-ID: <946b0aef-643a-4751-90d2-15763b84258a@arm.com>
+Date: Tue, 1 Dec 2026 10:14:09 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,95 +53,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+To: Chengfeng Lin <lin2530632123@gmail.com>
+Cc: Pedro Falcato <pfalcato@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+ linux-kernel@vger.kernel.org
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-mana_select_queue() falls back to the RX queue recorded in the skb when
-the socket-cached TX queue is unusable:
 
-	txq = sk_tx_queue_get(skb->sk);
 
-	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
-		if (skb_rx_queue_recorded(skb))
-			txq = skb_get_rx_queue(skb);
-		else
-			txq = mana_get_tx_queue(ndev, skb, txq);
-	}
+On 30/11/26 2:51 pm, Chengfeng Lin wrote:
+> Hi Dev, Pedro and all,
+> 
+> On bare-metal x86 (i7-12700KF), I tested mprotect() with the libMicro
+> benchmark used by MMTests. Before timing, it writes to a private
+> /dev/zero mapping to populate its pages. It then changes permissions
+> between PROT_NONE and PROT_READ | PROT_WRITE in 128 KiB requests.
+> In a direct-parent / cac1db8c3aad / direct-parent comparison, requests
+> took 8.1-8.3% longer on the commit than on either parent run. I saw this
+> both with and without reading each page before removing access.
+> 
+> To isolate one cost, I kept batching enabled on v7.3 and skipped just the
+> two pte_advance_pfn() calls in prot_commit_flush_ptes() when idx is zero.
+> At offset zero the subrange starts at the first PTE, so neither the old
+> nor the new PTE needs its page frame number adjusted. Nonzero offsets,
+> protection commits and TLB flush decisions are unchanged.
 
-	return txq;
+I really don't understand what your objective here is, you have sent two
+reports in the past as well:
 
-The bounds check only decides whether the socket-cached value has to be
-recomputed; it does not validate the value that is returned.  The
-recorded RX queue belongs to whichever device the skb was received on,
-so when a packet is forwarded from an interface with more queues than
-the MANA port has, an out of range index is returned and
-netdev_core_pick_tx() complains:
+https://lore.kernel.org/all/662955ba.f499.19e3b2cf478.Coremail.23020251154299@stu.xmu.edu.cn/
 
-  enPX selects TX queue 43, but real number of TX queues is 32
-  enPX selects TX queue 42, but real number of TX queues is 32
-  enPX selects TX queue 33, but real number of TX queues is 32
+https://lore.kernel.org/all/7c9eeb21.1c04f.19efaacbb2f.Coremail.chengfenglin@stu.xmu.edu.cn/
 
-netdev_cap_txqueue() then forces every one of those packets onto TX
-queue 0, so besides the log spam all affected flows collapse onto a
-single queue.
+If there is something we are genuinely missing and is a *real* problem,
+please explain in brief. It is really difficult to read walls upon walls of
+text, even more so with all the LLM stuff we are getting, and that I am
+busy with off-list work so haven't had the time to look at the list
+as much as I would want to.
 
-This is easy to hit on Azure when container traffic is forwarded out of
-a MANA VF: veth sizes its queues with num_possible_cpus(), while mana
-sizes them with num_online_cpus().  On a guest with more possible than
-online CPUs the veth devices end up with more queues than the VF, and
-the index chosen on the veth survives into the VF transmit path.
 
-Wrap the recorded queue into range, the same thing the generic path does
-in skb_tx_hash() and that mlx5e_txq_to_ch_ix() does for mlx5e.  A single
-subtraction is not enough: the recorded index can be an arbitrary
-multiple of real_num_tx_queues, so use a modulo and keep it off the fast
-path with an unlikely() check.  Read real_num_tx_queues once while at
-it, so that all three tests agree on one value even if the queue count
-is changed concurrently.  The other two sources are already bounded: the
-socket-cached index is range checked above, and mana_get_tx_queue()
-returns an indirection table entry, which is always below
-apc->num_queues.
-
-Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
-Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
----
- drivers/net/ethernet/microsoft/mana/mana_en.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a..eafba38488e8 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -684,18 +684,26 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
- static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
- 			     struct net_device *sb_dev)
- {
-+	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
- 	int txq;
- 
--	if (ndev->real_num_tx_queues == 1)
-+	if (num_txq == 1)
- 		return 0;
- 
- 	txq = sk_tx_queue_get(skb->sk);
- 
--	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
--		if (skb_rx_queue_recorded(skb))
-+	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
-+		if (skb_rx_queue_recorded(skb)) {
-+			/* The queue was recorded by another device, which may
-+			 * have many more queues than this port, so wrap it
-+			 * into range like skb_tx_hash() does.
-+			 */
- 			txq = skb_get_rx_queue(skb);
--		else
-+			if (unlikely(txq >= num_txq))
-+				txq %= num_txq;
-+		} else {
- 			txq = mana_get_tx_queue(ndev, skb, txq);
-+		}
- 	}
- 
- 	return txq;
--- 
-2.55.0
+> 
+> Means of nine uninstrumented runs per arm:
+> 
+>                                    stock before   guard only   stock return
+>   libMicro with read-touch,
+>     us per 128 KiB request            2.462113     2.377241     2.456938
+>   Separate 16-PTE fixture,
+>     ns per NONE + RW round trip      2669.41      2591.66      2676.70
+> 
+> The first row averages libMicro's default usecs/call medians from all
+> nine runs per arm. libMicro filters batches within each run. With -w,
+> the pages are written before timing. With -t, reading each page before
+> removing access is part of the timed work. The result is time per
+> 128 KiB benchmark request, not syscall-only latency.
+> 
+> Request time fell by 3.45% / 3.24% (about 80-85 ns) versus the before/return
+> baselines. In separate observations, all 8,192 batch queries returned one
+> page and all 16,384 PTE advances had offset zero.
+> 
+> The second row uses another private 128 KiB anonymous mapping, with
+> 64 KiB multi-size THPs, pinned to CPU 4 and with no page access between
+> the two calls. I separately verified 16-PTE batches in both directions.
+> Time per complete round trip fell by 2.91% / 3.18%. These reductions are
+> for the two tested workloads on v7.3.
+> 
+> For the native workload I used gormanm/libMicro at
+> 976d502afaa2d9b919564d7fa8a08fec286dfc89. The single worker was allowed
+> to run on CPUs 0-19:
+> 
+>   taskset -c 0-19 ./mprotect -E -C 0 -D 30000 -B 10000 -L -S -W \
+>       -N mprot_tw128k -l 128k -w -t -f /dev/zero
+> 
+> The v7.3 comparison used this diff:
+> 
+> --- a/mm/mprotect.c
+> +++ b/mm/mprotect.c
+> @@ -127,8 +127,10 @@ static __always_inline void
+> prot_commit_flush_ptes(struct vm_area_struct *vma,
+>          */
+>         addr += idx * PAGE_SIZE;
+>         ptep += idx;
+> -       oldpte = pte_advance_pfn(oldpte, idx);
+> -       ptent = pte_advance_pfn(ptent, idx);
+> +       if (idx) {
+> +               oldpte = pte_advance_pfn(oldpte, idx);
+> +               ptent = pte_advance_pfn(ptent, idx);
+> +       }
+> 
+>         if (set_write)
+>                 ptent = pte_mkwrite(ptent, vma);
+> 
+> I checked mainline v7.4-rc5 (fe6ff8d5d675): both advances are still
+> unconditional. I haven't measured that revision. I'd appreciate your
+> thoughts on whether this small change looks useful.
+> 
+> Thanks,
+> Chengfeng
 
