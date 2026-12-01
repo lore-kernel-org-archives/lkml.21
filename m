@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127238;
-	b=nnfGcY6nZuR7ysurLGdnNhzqa6b+f4r/y9OXMZ++eu3MsiZBHoDownABfmBLcZ3firtP
-	 goKzupLOhcsGqJ9x3yyhxoUWGtuSOzD+esjtNYbUHBlheG+7pStYtJywmrEBMOAfPqzpi
-	 U4iD/ZlFelxDWUf+dLIKcYVaaRSd39nVBfhRuH6NM7RwM5f93LzpCoEcYdUauDnuGpILp
-	 g/DlxIvP8Vcg5ZGg/bgDDlw9O9Vxl+TtsOyxVB5gxjIuNZdnAljlFj9+9k4D04t7A/Qqf
-	 n9o+b1ddwMtG6T146N6/YGSysOSBqofIGArhmeQc9xeaskT//QdT8SVglIWsVLUbXSA==
+	t=1796127248;
+	b=xaftdWNlanysT7QMPv74BkgJZueTNaVURcyn6TkgBfHuRMkFTjbc6EGMNb2wOt5OMue3
+	 BENsF8HB+wtdHRKgifL9g6X5+//lyIjuaoltcCZs6EtleO7xRTIbCS3IFFAWh9MXtkDUw
+	 56N2mQUBwZSvlpsIIcRpIHnZqIzIMJQMc4lT9yWiTMtxVpMgDCP7rvkt/7zIYNao+iuXa
+	 8Tur+w9KoEXH7hDsGUvpBeCugDTPu5a3hBrh3pEEnccprW8/qT36aFDUGdHMsoI5L+/ty
+	 M+jBlClg9fF6ecpgjbamSl/s+QgwVdMHcT/AkKf8+2OyWYQmfkd9qte5yo9qTkNd6rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127238;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=61UpztRgpoe/BGZz3x+2WtMBhKApkMaNQdAx4keqekw=;
-	b=zFTD1K1p2mlm6l8ezmlqZ8vsYjzVv+ai6pIJm8hqLdTWu/d/sQFdb4M/B+WjB5lL9hQD
-	 aOlZze3Ko69vemPu8jMo8qJcXsZgBsQdNbBZ2Il4aj9zhJmMkt7D4YD8c7fu/O2kR48lu
-	 hvhMKFc4uHKt8GXz14B2jS/i3ep+aiva43kUby+pmmoSzh+WZi17xIzWd0zLFN291Mkht
-	 TKWDGM6EpV/0fBV3yrqvY+0MqXrS3+4/xugoFC2MUriqnR5+DvYAc7ePV0kabsZY/ipXP
-	 hfg1vGuGh1ylJ+TApTg+ErA56iF8ANsr7j/uSLI+Ogo5aU8qz5EG5gn/aJ/aXeUwROA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127248;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=Kpm83RNC1JzNZZ047ifD1yshLtm75eRZKpbH4APALK4=;
+	b=0r6pIrUKrG9FzTeLzOcrfRxyco4neM4LVLOPSeDA4/yEW1/fsWzUoYskrn6TnBqGy0c2
+	 l/+zJTjYci/Fy++Wn82avupOwkLJoEjq54xDlgz9dhw7Tlb22VtIgyNAdbcOKlwG/lGiU
+	 /c9F/YEmRpGIMUcDcFJDf0jr/cytvIFjMilMiinh8OAbaWJHxr++a0Y/GKY7jEvJmWYqm
+	 Jb0dW9QZcdcXSIHqZxGYcb0z6Af0EDcBykTySjqAZnSyoROKVXMwGPPsZ+ub/kD+dZf0G
+	 CYOJkY+vQfAGN49phRdIdj89987M5hmCP2ji+d2I0JzV87bEKwdxeFGuHgIp5sYwvTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=p0rZ0X1F;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mch8yA9i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD80B606A31A;
-	Tue,  1 Dec 2026 12:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD80B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24757606A31A;
+	Tue,  1 Dec 2026 12:14:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=p0rZ0X1F
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=61UpztRgpoe/BGZz3x+2WtMBhKApkMaNQdAx4keqekw=; b=p0rZ0X1FTatp8Bz20xIw7+Wk4b
-	v4jmVo5dRewPcLPmKbLT+ceWZW6nGVaD3ggklsOqo7+O8LWBvZvbZ/6f5Eh1Srd4ejllXKrFolrb9
-	tWdO8h8J5CCb+gF2J4xMxw23BYDe/m5vz0cQw7QoII7nkpXvWnVpboMDQ2HRbepgVvKJmlQrlEtd6
-	Pa/g123pj3UApaiavA5fLNnZAWqdrk0GdazAjddht6c/iPdLQ+w/Q2BICdpYDfTuJqyQfBuSEYSIh
-	Mpw8bBWL9v/ujdcTPzKUn4HAHWgvjWZPnsdUw17LmXrm9ISB5eflH1f15AQ+UJWHBd8RWPlgjl8sm
-	SPwH4A4w==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Linus Walleij <linusw@kernel.org>, Ye Zhang <ye.zhang@rock-chips.com>,
- linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>
-Subject:
- Re: [PATCH] pinctrl: rockchip: Check the error of the pmu syscon lookup
-Date: Tue, 01 Dec 2026 13:13:46 +0100
-Message-ID: <wdRXf87OSnWP0lH-2JSgAw@sntech.de>
-In-Reply-To: <20261201113351.342509-1-a.s.protopopov@gmail.com>
-References: <20261201113351.342509-1-a.s.protopopov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mch8yA9i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26DA61F0089A;
+	Tue,  1 Dec 2026 12:14:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796127247;
+	bh=Kpm83RNC1JzNZZ047ifD1yshLtm75eRZKpbH4APALK4=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=Mch8yA9iZC99Y9Y3HXJF+zrf6+Cip4Gerxoc/HU04S4geb5iEgZHOJ4fmKY/vnmcV
+	 u9Wzd6ZSQlh6vchQ+sofg++pZ6fgLKONSM+Ke9W5BkbFa97N0ceuFRFT6x0tjnZ9CP
+	 sJB3cYuhg7izdmGljn1RPIUaq+BnjoRBZ+PxC1z1q8JD/15ESOFQcJnkZ38SAFoHaY
+	 DtFHa0ZEPVEqt5hRuRKfmBd7Dv4ldYDqasiVsRMsS2PnlmDJylQD+nlYkDiOR/Ixf6
+	 VF/02PRB6vP12W/jTCMog86QkLoq1jpQcKbzqoOIFCnTZmYeFMnhAaDDbZDO7pPDZr
+	 OWQBGQUGYq3NQ==
+Date: Tue, 1 Dec 2026 13:14:05 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: "Jesper B. Christensen" <jaytersen@gmail.com>
+cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
+    bentiss@kernel.org
+Subject: Re: [PATCH] HID: asus: support the Zenbook A14 (UX3407RA) keyboard
+ backlight
+In-Reply-To: <20261031215710.11126-1-jaytersen@gmail.com>
+Message-ID: <1q9898n3-7r07-1251-q8s6-p5r41ss01444@xreary.bet>
+References: <20261031215710.11126-1-jaytersen@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,38 +58,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 
-Am Dienstag, 1. Dezember 2026, 12:33:49 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Anton Protopopov:
-> The syscon_regmap_lookup_by_phandle_optional() function returns NULL
-> only when the property is missing (-ENODEV). On other errors it
-> returns an error pointer. Before commit dbd2317d7b9f ("pinctrl:
-> rockchip: Add rk3506 pinctrl support") the probe returned the error
-> of the "rockchip,pmu" lookup. Now it stores the error pointer in
-> info->regmap_pmu. The pin configuration code then uses an error
-> pointer as a regmap, which leads to an oops.
->=20
-> The lookup may fail with a correct device tree too: it returns
-> -EPROBE_DEFER when the hwspinlock of the syscon or the driver which
-> registers its regmap is not probed yet. Return the error from the
-> probe, so that it is retried.
->=20
-> Fixes: dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
-> Suggested-by: Bjorn Helgaas <bhelgaas@google.com>
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+On Sat, 31 Oct 2026, Jesper B. Christensen wrote:
 
-Looked up the behaviour of syscon_regmap_lookup_by_phandle_optional(),
-so for the change itself:
+> The ASUS Zenbook A14 (UX3407RA), a Qualcomm Snapdragon X2 Elite
+> (Hamoa)-based laptop, carries its main keyboard on an I2C-HID device
+> with the ID 0B05:0220. Its Fn/media hotkeys are emitted as vendor-page
+> (HID_UP_ASUSVENDOR) usages on report 0x5A.
+> 
+> In addition to the the standard I2C keyboard quirks and the keyboard
+> backlight quirk, a few new have been added:
+> 
+>   QUIRK_KBD_REPORT_SIZE: The UX3407RA seems to only accept 64 byte
+>    reports
+>   QUIRK_KBD_OOBE: Refactor existing Out-Of-Box mitigation into a
+>    quirk.
+> 
+> The keyboard backlight is software controlled. Since WMI is not
+> available on Snapdragon based platforms this change registers a
+> separate led device that sends hid reports to the Embedded Controller
+> (EC).
+> 
+> Signed-off-by: Jesper B. Christensen <jaytersen@gmail.com>
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Can you please rebase the patch on top of the hardening that was put in 
+the meantime into asus_kbd_set_report(), and resend?
 
+Thanks, and sorry for the delay,
 
-(had a bit of fun, remembering that the 2nd syscon handling was removed
-by commit 9884c330dd80 ("pinctrl: rockchip: Fix RK3506 pinctrl support") )
-
-Thanks
-Heiko
-
+-- 
+Jiri Kosina
+SUSE Labs
 
