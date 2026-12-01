@@ -1,110 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.139
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.137
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796095481;
-	b=TyHV8M/BQDWUVHAkV0mEdjijiwQgzY992i0undQLbDR+lcA1fW7aO1UKIyMenbhdeRnG
-	 bYJ6E4sUdGOyHlAhs3nORsHfcQEPMfVeJpbGFXAv6ZRB6uAXldCnukFgJ6HI+QchOkjkO
-	 VPQqGJUKG4vrb6iyDdQ/3ruBG82xQONMF2fQG1nC4HmXo23KknNiYPudP2RE3X950GGWS
-	 nSt9mMJWpTPrzZZ3dmUE+IxL4VKJFlqhEGSylByKy32KLs18+WRkFPQkxNLv98RJbwFzp
-	 dd0OBAICcHO4ZNqDfFjlQZBbReIfnXxWZurZzkER86oHcx+Z+cvx/R75pkZXPkWXWSw==
+	t=1796095505;
+	b=PUFW7K3Q1hwVlKemTsHsdJIYbgYyPLdB28AHSDQ6ngy6mLx6UJsBRQvzyPdQ2UJhzGKu
+	 vu+/XvKN8scmnX2TVs8Fv/fA9ReLOx6K32fEEx2PO/vCoQU7aFZOPRhuKZVvpdLcti/uG
+	 sPfa31XybYdhwYIDhgRMA4Jzi4s0PC06IEXZS0PRnhOv2Y6cqv19S97xanasoFQ4ZT2QE
+	 9Jeh8vMKt8UXZHFFgP910e+uXQUvdmDjZ25Ya9bs3fa5JWsU+ChWmQEw2IrQk5540SgYd
+	 yCNnfXXoWSbISqxXcE0hWzOTtvmnW2VEKGEvVitUQBC5mP9xEh70iOYIQmBFQdMNtow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095481;
-	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NmS+i4ciRf8duHYU2yGs37rlco+N7RJ0iUbBMV+WWXk=;
-	b=d8RmgYBp7A5z2c6srQZaCPdQTIbvc3mnr0kwqppSpWlHKYVgU4ilUfebefJ9S7RRDdJL
-	 Oo+krZjsJTgcliNPyFZ75z7P/5sCm5dnHxvQ3kYsit5X7D2VfWKnw2h9ETNzIKBC5Qh3t
-	 stAJdCBdJtNeyFztnyIM7kXNBs9iiJXi4aS7vi6HWBW+yAFyQ0ndBbaoUJawX3U+PZegV
-	 eanZPTgykZPW86RiEz84lPaq2ewXZrlPDOmZ0TJTPDaVcZ7+IWi36eGp+G0qsda4DPjNd
-	 khkdLCTjYWwzoIKM7u2Mn3Tj2Ys03Qoxf8/E6ak141dE0P50x4Qc/COj1ZAyenWYLZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095505;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l1pmnSnqVUAW/HQD2mWM5wzVbeLLJXPc2ok9FTOwKDY=;
+	b=mOjTexjGbV1BZf848KllS9VBMCGclhQJVWpz3l5zED/LdWiu4xBJUW0T610HmKfUFz8G
+	 tkXtaN6kdrF6soRGsrw+fKVuATHX1RKlqn7xFvYWxxjaIEeffg+LsrVX+qADaZ0NzQTRZ
+	 /lm1Olkco+RgqiI6fvgbbeIoe+kE8lz82y2t/dvsl++8pEvFetZQQguVKNglSsroYOIBT
+	 cVN+B7v67e1MwXhI2M1uB1qrJ7KzPRxUDo1U8YC8cMl+94GFU/FPbEh7kKDlsDWoMYOCP
+	 LX/gNnnIXE85WHgjN5TNXf9AfccIrPCQCnLFup80GgKr3lngfNoOwzo5dzicZI2G9ng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.139
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023139.outbound.protection.outlook.com [52.101.127.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMj9bcPP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.137
+Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D02606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:24:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09D02606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CV1MXBI3udS/4Br0hswooSv0SERZ+JqhOya8XhCRf7FT/EeyxPt7dlGaTjMTrdd/ZBQn9k9UPu2Kry3+2iUbvM9bmSJdV24KrEXXO6DHCaZ+VcIXILQHBQTSxJFuy0ayeD8n+kRV0kE2UYLzdYoHv+cBzyy9hTV5rTcqOWll/Bxnjq1KVQlbJB35e6a8gEfyP1X2+bzp6cD/vnB4Jpw3gD1+NqcoI/si32aVI/kVhdAgXx4wa1cGd8tPo3q4RbAYb4+so//kuWWFZOgDBIjBkszWw/lmN93rNShMpmOcLoAJOhxrydvJl5zAID/Cu2j1Euxh7hJMLW/EeDLPsLoH8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NmS+i4ciRf8duHYU2yGs37rlco+N7RJ0iUbBMV+WWXk=;
- b=xMx1FJTFv8TfYIj3esqIlNX93L48Y3qf7oLp8R4J58dBpfVsADllR3Zi2QhixOUwBCB52E7aP0vcwqBr+I9Ojvy5TLVn4WVY7bYOvECZ8DTpv5hipvF+8yE4GDAWLGhkov2n/BECtDcSewl87MnX3flzNKORAX/39WfLxj7looyP7J1a4iq7flN9kAd9V2mF+0FwuvCog1tKWdYfevBDVyULYqwxOAT2SC4X6a0NsomeX6uTOLEMPF7lgdgpvkMKyH5LS4gv3orU7x2ubND13UPCw6UgenWzlZLDYlUb6mdWpahQ0VWfY3r8ERFGS0sc1A6Ywfg0MbmhgSEow3A7xQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from SI1PR02CA0009.apcprd02.prod.outlook.com (2603:1096:4:1f7::10)
- by SI6PR06MB7148.apcprd06.prod.outlook.com (2603:1096:4:250::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 03:24:37 +0000
-Received: from SG1PEPF000082E2.apcprd02.prod.outlook.com
- (2603:1096:4:1f7:cafe::41) by SI1PR02CA0009.outlook.office365.com
- (2603:1096:4:1f7::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
- Dec 2026 03:24:37 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG1PEPF000082E2.mail.protection.outlook.com (10.167.240.11) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 03:24:36 +0000
-Received: from localhost.localdomain (unknown [172.16.66.33])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 22F7840920E1;
-	Tue,  1 Dec 2026 11:24:36 +0800 (CST)
-From: Luo Liu <Luo.Liu@cixtech.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Russell King <linux@armlinux.org.uk>,
-	dri-devel@lists.freedesktop.org
-Cc: Ayan Halder <Ayan.Halder@arm.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	Wuyi.Shen@cixtech.com
-Subject: [PATCH v6 2/3] drm/komeda: Use the bridge connector
-Date: Tue,  1 Dec 2026 11:24:34 +0800
-Message-Id: <20261201032435.969586-3-Luo.Liu@cixtech.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201032435.969586-1-Luo.Liu@cixtech.com>
-References: <20261201032435.969586-1-Luo.Liu@cixtech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2F4606A683
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:25:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B2F4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMj9bcPP
+Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4ad5d6045d4so44256825e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:25:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796095501; cv=none;
+        d=google.com; s=arc-20260327;
+        b=id3263uNew7J7OW0dMUR+KaT+2zWs9HTZ9ElWZQcX4kckFlhkHw2p5RL5j5lG/kiAz
+         yPi7NjHshj8UuTyfcKFW9Wj99PgepsZaX1ADcKUw+n10vYIsMHBbgCAMcq2V8AiHy5Tu
+         pHlDryaE2PYw/KKiHErlihow80nqaMxYvZeKs9ozMSL3EGMfEblcWzOUrHS2IVUaJno4
+         vFCDENPWPHAk5AiTE4w+hMJ8aAum+4heUl/FjbqFsGn1mk9y8AbDJ1O/ie/ML5psSOsV
+         UeP9wjGvWevApDrzwn7X6GNBIqNEG/Ftf3eG1YRGcG+hK/3ScU25whcLGUhmKyGagIcb
+         dIXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=l1pmnSnqVUAW/HQD2mWM5wzVbeLLJXPc2ok9FTOwKDY=;
+        fh=I0WqfhtMDTDX9XMrGij7X2U/2wTktDi63/E/7OGBW30=;
+        b=SE2grJsoM+tf09fVdrzxGpXq2eqU/3q6FnTUgvkWidhCkM5WolxOKF+BNp3XGupi17
+         KWy3e2asc+QWu/YnU5PveA1ceP7p+hX/ifzHqmoh+8qKwEjdOmk5DfHHBEDiWCE+Jb4j
+         KwZ7kCl2PWFfFspf2ie1faduzLpfhmn/jZEXevAgCN3hA1RaO0Mck2cDiAsRyrEvFZ7w
+         OTc6ngFIiIZ8exraIiLov6uowy82cS+gH74wn0Hs9wze4JdiBGpHtyxODGP9MvagONvA
+         iI2xBueZVNeMnFwX3L6KnIK0U2WY184Z0iF+O9lx/hzV9DDV2yn/W2oLF/hIJjNsOtDi
+         lSVw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796095501; x=1796700301; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=l1pmnSnqVUAW/HQD2mWM5wzVbeLLJXPc2ok9FTOwKDY=;
+        b=NMj9bcPPPoSUWxRFWeCZ+ncHmVURvRHi/SOLsMVc5VywmtKznmehKM7Wk6PZro107J
+         uj2f406IYNI+RFwJNDyZsOlNf36G5l6ciZoTSDjEOVa0rkqchtizt6i9kZWIlJ8zPPUv
+         aICVClDwsoHPB+4f4yuThvt/TNtIU7m/WYz3NaIKzo2CWLXGzF/D59HWG0Ul91gC7Nvk
+         G1toiHTH3N/JulSYQfdDtgE3J+ZWjfd5Eu0SUtvmjRU/yebqxRah3ROETzLqtdZ2OeKy
+         JUQ/P9NRa9kM93mwegn3H3fgK5R5peDUV7i7UA/8SRHhdT+QDiSt8vbLC0snu2e9u86T
+         IMVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796095501; x=1796700301;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l1pmnSnqVUAW/HQD2mWM5wzVbeLLJXPc2ok9FTOwKDY=;
+        b=xsKgurtTP+vdFTrr9XHJ4DNh4SfRcwixNNt2U+7ugnoo3epXS5a60Z0w+Swdxa14S9
+         0WKDtjHVAi8F0GLQb9oU6aw5P2pBrpGBJMO93iULiGYjck+Cb6QJlS/Mf4X4Y56h9n9N
+         ZfSrtsKvs+zWu27U/jeoLfSkutCXJ74V+GSubg5mCcF44fGLKiIUBPVYfd6lufZ9tb1u
+         Elrsm29AI6d+rijfPWK1PvnrPU3O0gt3jFRJkslxcFcJhfR4cWMXoB49TIfR6uNSVAQe
+         kkDm6vLGNEWNfOgsDOxyVU6+3TWtWNnZ62C661XCmZirKU0cMkGsD/kGfCDrBkqdGyuN
+         ZJxg==
+X-Forwarded-Encrypted: i=1; AL+hErHoeVYAmoU92ZuZzb+8E+CM1yUFTj9c/js+IP3uH/7NsbCwPwo7cQ4y2lqy1fUsc0mWmJoHIPvT9nriJsw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tUQ+EOTxXocRmRPJJz85O/5a+dzF6xAL88db71aCaAWy7jhGS
+	R/aavSbmc11XLMGsp8AjKanvTxSuuoC1YVFmEZ9Ge4rzykr6HyHigLxeenBTKkS2GKveor67c1c
+	jPU+7I5/KEu3Vjrmnhzs1hXs7ug6Wozbda8e297mHAw==
+X-Gm-Gg: AZFdTZcwD4D3xKvSbP3R1LhekVoL0YhyS58Kfe2UvT+7rtxjgpjj4C3fxol/dZNV4HG
+	r07pcDSZnWUIFo89XXsh3Bv8z9S8vlvQyrD/VX6vw8lEIGvKywCG4pkiJbkWGif+RSgPHC/QhP7
+	5sjyyM/KF2eBUDnp7kbiN4xIecoaCW/nCuK1dvl+PW0S6UTN5Wy+63N3HY6iITG59TYOBnxCKuS
+	tPZgGTf84VUscpZxr6Upc3tecRJ+hhIZC4dEV+V6re2h3miWfMplWMdtAd0JO27YOBDNr4TdwXB
+	ti8nZZXhFt6lN4YbN/sAlsemWGkWuFoiMaIZwxkLcjEJSo5Ih1tfa92afn7pctuLAYtrDOyOFbf
+	iMkvwwLME6stPs6EtpNKHxkkmKmQqBq2rhPQFCuhU0/Wjzmsu+Mg9ibvnuqNTuP57QqG2seS3Je
+	LfWJQ9PSQwniiZsfWreh6/oIShIlcNGFQQ0my0CTQ25zkUsYRFJFkSDBaB
+X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id
+ 5b1f17b1804b1-4bb88938d38mr726887525e9.30.1796095501308; Mon, 30 Nov 2026
+ 19:25:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,114 +105,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG1PEPF000082E2:EE_|SI6PR06MB7148:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 4f8e7a6d-e690-4512-f717-08df4f5aa096
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|7416014|23010399003|82310400026|42112799006|10067099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261021123027099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|261009223327099003|261009221227099003|261009220027099003|261009221727099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	OPTDyYaUga9VmBoGUVKiK9nycFxEX74AsU/ITD0wEJ0ByErbKfGp2Zzt1+4L3kNXQrVQXYyii2aUF5TlgISKm+61V9T3RQXKjjGDBRIyB+uy6cyay+YfY0CzeCzdJ6JHkTMz0ZbU4Qp2jAarKWSn3ZEhhNC3Rfc6Gj2aj6GigcqN5uw2ymFsbZK+l7D/UGbZDT9osi8b7gfdmGFM6lQhfnBqLZ5eCMPt9PgZJjsWygrCgagGPUS81xZJY6cPXPzWQN3uXDabiqu15DjaeQcyA+Q/K3WWDOTpmoNrQfxoBy3jU29MzpaQZ2KmHHcgx72CsxeT4tN0HANqnojacDx12IoVqrYqE0tqv313/3ptsHdbE9j63wc+ntWadjNS8hjiiqPm6AcFCGsKa3yspoht/5HPMaENqKLZCQv4kMC1zpyIYT3w/mD9ysYUO25Cd7j9ipxHeFEaN/841B8V2G8JJYNHZU28HUXYgC5QKe9pRsJC1VfK7wp4vB2sQzA5jd49CuqfKe1ldUrFPVs7y6Aochuv9iiTpthdZepXENRRR7fV+/fVjKHyE8MNVsKdDGQkii4egE4Jokjt3GdRNJZrUUgQIC6/i5FSIDqss8VOn1/Ijj3v3uUT4KsODNBdloYT7YUQp3BoSC3Rs0zymMHNtI90I0be3mgPyWCX4J8D+cCIWyTVfxOxksY1rjlDuh61WcCfx/jYkEG+fa325jzcFg==
-X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(7416014)(23010399003)(82310400026)(42112799006)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261009223327099003)(261009221227099003)(261009220027099003)(261009221727099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	NPN8G2X4dCrpw3A3qwv/LgQ4eLYyGmcbLf9hWrmrIMP9VU0uCHYqbZCaWKfa5t/tVzGviTx8PqOJPKIFZsvJNu/0g6zuh1Yz1sSf2vUrDBVWaXXv8RPFgNATEKyTDWO3xj0U1bQjYxsQh8F53zZ/7SZBuJ06C/Wq9gVF+a4NAaYD2iMQlN2Vv3EEdQy9RDqEq6GA6oc0+J9t7JvP9YqeAp0kJpz0z504KDchbwkyaD6HT/troXA+ZJRHYKvy2i4jLJHDcBmVUttJ5vTzlBVKRZ4jn+npJ3ONLaR3hb0sTPQbVJK3sDe1aa5dUPpdRuDR/OiKlkqQ4M1q47h7tVdUCa2T5WdmOgGpl5cqPuHgZECx07dE3IEIBihcrR4X89qW5PT6p/luxFI3TbCWIK6DQXbkht1R9Ruaubhd7Vc1BdfG6ExvcdidnETu3pccOWjN
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 03:24:36.7935
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4f8e7a6d-e690-4512-f717-08df4f5aa096
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SG1PEPF000082E2.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI6PR06MB7148
+References: <20261009024925.3169077-1-memxor@gmail.com> <20261009024925.3169077-2-memxor@gmail.com>
+ <df69ab5d-bc97-4651-8668-a2b3e4bb272a@app.fastmail.com> <DN437OYZ5FGP.20VLV7ZEXQ5YY@gmail.com>
+ <5f46d1c1-fdce-4f3b-9d56-675a822b2d65@app.fastmail.com> <DN4X9KVYMONH.VHKD1QED1BUQ@gmail.com>
+ <03275761-8de2-41be-92fd-8e3012a87eeb@app.fastmail.com> <DN5K8Y9824AE.3GPOE0WP9ELFN@gmail.com>
+ <DN6GS9V7A3HS.1COD0JUQQDHQ@gmail.com> <DN6GXEDDDMGG.16VXQP61BMM2P@gmail.com>
+ <1ba7d551-32e1-4020-b898-502cd9ab8fb7@app.fastmail.com> <CAP01T74XuUQ7+SNJYAQGxhekcXDxXjPguMzj3tn3dTCrRS=0mQ@mail.gmail.com>
+ <bb61ebdf-624c-43c9-bca6-04872a66efe9@app.fastmail.com>
+In-Reply-To: <bb61ebdf-624c-43c9-bca6-04872a66efe9@app.fastmail.com>
+From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Date: Tue, 1 Dec 2026 04:24:24 +0100
+X-Gm-Features: Aa3M54r-VdZO2G9KP-chV8MngxR11YdJJu9to66XeuQdRY3F6HLe7DeRswYiU5E
+Message-ID: <CAP01T77idbYUqkefxu8ftz=NKUTZiiVFM_orBuk-5j8o05zh7w@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v1 1/3] x86/mm: Resolve BPF exception fixups for
+ user address faults under SMAP
+To: Andy Lutomirski <luto@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	Puranjay Mohan <puranjay@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, 
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, kkd@meta.com, kernel-team@meta.com, 
+	"the arch/x86 maintainers" <x86@kernel.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Bridges following the new DRM bridge model no longer create a connector
-themselves: the display driver has to attach them with
-DRM_BRIDGE_ATTACH_NO_CONNECTOR and create one connector for the whole
-chain with drm_bridge_connector_init().
+On Tue, 1 Dec 2026 at 03:38, Andy Lutomirski <luto@kernel.org> wrote:
+>
+>
+>
+> On Mon, Nov 30, 2026, at 6:06 PM, Kumar Kartikeya Dwivedi wrote:
+> > On Tue, 1 Dec 2026 at 02:49, Andy Lutomirski <luto@kernel.org> wrote:
+> >>
+> >>
+> >>
+> >> If you believe that the BPF verifier can statically verify that a BPF =
+program doing a PROBE_MEM access is referencing a valid (or maybe only mild=
+ly stale) kernel address, then I encourage you and Kumar to drop all of the=
+ x86 patches you keep sending, remove all the code that BPF emits to avoid =
+tripping over SMAP, and be completely confident that the kernel will never =
+OOPS or otherwise malfunction as a result.
+> >>
+> >> If you don't believe that, for example if you think a program might do=
+ x =3D a->b->c where the *a cannot be proven to still be alive and intact a=
+t the time that a->b is read, then I don't think that __iomem will save you=
+, and maybe you should not believe anything in the previous paragraph, and =
+maybe you should rethink this.
+> >
+> > Hi Andy,
+> >
+> > I think that part is clear to me, __iomem based rejections are useful
+> > but not sufficient to prevent the problem you mentioned. I should have
+> > been clearer in my earlier reply.
+> >
+> > That said, some of the options you outlined would be too expensive
+> > (like walking a table at each access) and would just make tracing
+> > programs prohibitively slow due to potential overhead. If you look at
+> > the cover letter, some programs consist largely of probe reads, and
+> > are often used in performance critical paths for observability and
+> > statistics collection.
+> >
+> > Taking a step back, we agree that ioremap() pages are also a problem
+> > for every user of copy_from_kernel_nofault(). My impression is that
+> > exploring a region based approach, so we can isolate ioremap() regions
+> > in a range and using a range check to cheaply work around those
+> > addresses would be the best fit. I haven't spent time exploring this
+> > option, but I'm happy to follow up separately.
+> >
+>
+> As I understand the situation, there's a class of eBPF programs that cont=
+ain memory accesses that cannot be statically verified to be correct, and e=
+BPF is does not actually trust the programs enough to run them despite the =
+lack of verification.  And presumably the SMAP check (or the range check th=
+at avoids it) actually gets hit in practice, so eBPF can't get away with ju=
+st ignoring the issue, because it will OOPS on occasion.
+>
+> I'll assume for the sake of this discussion that it is actually reasonabl=
+e for eBPF to have a primitive that means, approximately, "read this addres=
+s and produce either a garbage result or zero in case the pointer is bogus"=
+.  (And that it's okay that a malicious attacker might control the result, =
+etc.)
+>
+> Given this, eBPF needs an implementation of the primitive.  Apparently th=
+e pointers really are wild enough that they hit user-half addresses with so=
+me frequency and they've even hit the vsyscall page.  So I'll assume that t=
+hey are genuinely completely wild.
+>
+> And you want good performance.
+>
+> And there is no plan that I'm aware of to improve the verifier and the to=
+ols available to eBPF programs to get actual static verification.
+>
+> So I think this is a catch-22.  x86 could make an arch change (the ignore=
+-bpf-smap-violations thing) that will make most, but not all, wild pointer =
+reads "safe" in the sense that they will return zero instead of oopsing.  B=
+ut it will do nothing to help the smaller fraction that hit side-effect-ful=
+ memory out of bounds.  And it will encourage everyone to forget about the =
+issue even while it's known buggy.
+>
 
-Convert komeda to that model, so it keeps working with bridges that
-have moved to the new one.
+I mean, things are already broken today re: MMIO for anything that
+uses copy_from_kernel_nofault(). I think a few mails ago Alexei
+already demonstrated how that takes arbitrary addresses through
+tracing features regardless of BPF.
 
-Select DRM_BRIDGE_CONNECTOR for drm_bridge_connector_init() and
-DRM_DISPLAY_HELPER, as the bridge connector is only visible when the
-display helper is enabled.
+>
+> > At the same time, getting rid of the user space address check which is
+> > feasible when SMAP is enabled, and closing the case where __iomem
+> > tagged pointers are rejected from the verifier, both seem useful
+> > additions to me. They do not fix everything we discussed but are
+> > orthogonal improvements to the status quo, reducing overhead and
+> > preventing potential mistakes.
+>
+> I think the __iomem change makes sense.  Those programs are presumably ju=
+st wrong.
+>
+> But I'm not seeing why the SMAP change is actually a good idea, since it =
+just papers over the issue by suppressing most of the OOPSes.
 
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
-Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
----
- drivers/gpu/drm/arm/display/Kconfig            |  2 ++
- .../gpu/drm/arm/display/komeda/komeda_crtc.c   | 18 +++++++++++++++---
- 2 files changed, 17 insertions(+), 3 deletions(-)
+I think we are slightly conflating things again.
 
-diff --git a/drivers/gpu/drm/arm/display/Kconfig b/drivers/gpu/drm/arm/display/Kconfig
-index 415c10a6374b..d88fdd3808be 100644
---- a/drivers/gpu/drm/arm/display/Kconfig
-+++ b/drivers/gpu/drm/arm/display/Kconfig
-@@ -6,6 +6,8 @@ config DRM_KOMEDA
- 	select DRM_CLIENT_SELECTION
- 	select DRM_KMS_HELPER
- 	select DRM_GEM_DMA_HELPER
-+	select DRM_DISPLAY_HELPER
-+	select DRM_BRIDGE_CONNECTOR
- 	select VIDEOMODE_HELPERS
- 	help
- 	  Choose this option if you want to compile the ARM Komeda display
-diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
-index 21445385b245..9e7f4d9934d6 100644
---- a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
-+++ b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
-@@ -15,6 +15,7 @@
- #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
- #include <drm/drm_bridge.h>
-+#include <drm/drm_bridge_connector.h>
- #include <drm/drm_panel.h>
- 
- #include "komeda_dev.h"
-@@ -617,6 +618,7 @@ static int komeda_attach_bridge(struct device *dev,
- 				struct drm_encoder *encoder)
- {
- 	struct drm_device *drm = encoder->dev;
-+	struct drm_connector *connector;
- 	struct drm_bridge *bridge;
- 	int err;
- 
-@@ -626,12 +628,22 @@ static int komeda_attach_bridge(struct device *dev,
- 		return dev_err_probe(dev, PTR_ERR(bridge), "remote bridge not found for pipe: %s\n",
- 				     of_node_full_name(pipe->of_node));
- 
--	err = drm_bridge_attach(encoder, bridge, NULL, 0);
--	if (err)
-+	err = drm_bridge_attach(encoder, bridge, NULL,
-+				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-+	if (err) {
- 		drm_err(drm, "bridge_attach() failed for pipe: %s\n",
- 			of_node_full_name(pipe->of_node));
-+		return err;
-+	}
- 
--	return err;
-+	connector = drm_bridge_connector_init(drm, encoder);
-+	if (IS_ERR(connector)) {
-+		drm_err(drm, "bridge connector init failed for pipe: %s\n",
-+			of_node_full_name(pipe->of_node));
-+		return PTR_ERR(connector);
-+	}
-+
-+	return 0;
- }
- 
- static const struct drm_encoder_funcs komeda_encoder_funcs = {
--- 
-2.25.1
+We already shift the cost to kernel address faults using exception
+fixups for copy_from_kernel_nofault() and BPF. Doing it for the SMAP
+case would be no different in that regard (in terms of the approach
+taken).
 
+So we already suppress faults where possible to reduce instrumentation
+overhead, even outside BPF. The whole change in this set is just to
+cover an extra set so that minus MMIO, we can emit plain loads in the
+program.
+
+Regardless of what we do with SMAP instrumentation (whether to use
+exception fixups or keep the inline checks), the ioremap() case
+remains open, so I am not sure I buy that all of this is tied
+together, and one change papers over the other. The ioremap() hole is
+unrelated to BPF, and has to be dealt with separately.
+
+Also, PKS will not work (since it's unavailable everywhere), CR3
+switches are expensive, and walking a table is also a no go for all
+this (it will be no go for copy_from_kernel_nofault() as well). I
+think the only reasonable solution is placing ioremap() mappings in
+some known range and emitting a range check to exclude those
+addresses.
+
+>
+> In any case, if eBPF needs a dynamic check for address safety, then it ne=
+eds a dynamic check or address safety.  x86 has PKS, which can do this (on =
+some CPUs), coherently with the page tables.  And it can be done as ordinar=
+y code.  Using a temporary mm will be slow.  I don't really see another opt=
+ion.
+>
+
+Yes, but we can shift the cost depending on which case is common and
+which is uncommon. It doesn't mean we have to unnecessarily be
+pessimistic.
+
+If we realized the cheapest version of ioremap() check, it would pile
+onto the instrumentation we already have. So applying the SMAP change
+would still make things cheaper for all users, even if (some) range
+checks have to be kept.
+
+> >
+> > Even if we have to keep instrumentation for the ioremap() range (since
+> > we don't have potential ways to cheaply activate hardware protection
+> > on such accesses), that will still be much cheaper (perhaps a single
+> > branch) than emitting a longer sequence for each load instruction, as
+> > we do today.
+> >
+>
+> Can you explain what the sequence is?  I'm not really seeing why SMAP is =
+expensive but MMIO checks would be cheap.
+
+It's described in the commit log.
+
+https://lore.kernel.org/bpf/477e2c8982a2c1f2d8cfc14dba10255cc6e49363.179608=
+6624.git.memxor@gmail.com
+
+I think the MMIO checks would be similar in terms of overhead, they'd
+probably have to be there, but without the SMAP change the amount of
+instrumentation will likely double.
