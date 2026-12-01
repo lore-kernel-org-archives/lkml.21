@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142349;
-	b=PJKjshMBOdbirL5/maUeugE/vVfcR60Lf0Re+0MU10YJkIsEI2ZwqaMHlA0NKCjvU3ke
-	 +kqP431jhTCVjyYSWWq/CYm9kF1mqoRYc60CoUNaBI2i1N9o3/6QmtFcnj6BzV630K+qg
-	 1atQ/BZeukZQHfogTw3MxbAYFLf9AHtJ/WzXVtQXRB1u1qcXsT/LHz+0o/MH7sK6FS/sL
-	 D+A7rmzSdBme6BzWn44tCOXnekprrwCw0oDKaYcZHwkbDPEeJTGfY/YwmsOHkS+q7hOJt
-	 efdZlkU7jI6Oe92TlkUW41rUieme6WfH2/phjgXNP3dx6zjK8tBY757zRmfXdoBLCnA==
+	t=1796142366;
+	b=Bw/rwuOMCn7HA5O1P3pkBD2A2O//U73REyYSLJOA4VT8N00t1QY27hcpjD9Q2AKGkTLp
+	 ejT9IVOyrcQ048V0bZaUrCvzBzd6E7TXt97hh/aI8IMqWLDYPnJA/QHjybH30YJv/OuSN
+	 nDNxv7vLlYMnmLZJkxl8dTg6oTKcK1ZIEYGcwlSEHKktVZKfvhQCgKo2hdWo0iLr4xaIi
+	 Gz4/zg/ldW9BIkyUBG4HRdhGQOC9RVS8och/641hHHfluEukfTRpXgEWuUjyZiPN5mKP2
+	 0MO0Sb3eUu7EuBFSDNYqDJoYPjLt3p1x8IHvZpDH5Iv4GCaHbUo0d/77TgZjudQxOkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142349;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e4ce4TnxR+pFuPFnuMscz6K838DJv/q6XqR1Upn754w=;
-	b=L8tUBPJOAnPPVWwhjkqqLJfLJseKnacqIFhcd6fLU7kR+3ISMDSUfQHIIsRS9FCQNI+T
-	 34il3RgPnpxjQvx/xLuAK/mF3skIGEviyzki2i8avWdh+R1l9weYZw5f7tFLRJt1aj3ju
-	 e89rOyjnLyJnenYRkGfcY/oI+iq4vb/IddZH6Ga5psJOyMlbov+cqXK1stWpJoggBtqWk
-	 F+TWlkiOpVdvE77abMdEGxMjlvA+F4cXF1+yByMPjYZWZgylKzN6KjWrtEedGvlnZAGF/
-	 Gig1gqzNZDthDJT4pcyH7WY2kIbpRA2q3vuuhxmltLuzeGnChyLPM82wq4v4UeXU7pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=S71G/E94CeqiGEE3hDk6NKe+7pLT1nr3vXF78yfhQHY=;
+	b=4U7SdJkrlop8Ml7MODbnVRZVYhpf2dqTmx4MqxQz9bErdmU4pVaydFDGZ6NUQbip86Zu
+	 IW7ApvfQp/rHXC5xs1UGwZKbhPx8y+WE3G8fp3vCpTL/5y6PpEA5cTDwF/vUtVikIFBE8
+	 edWFyAZU36KzKhNcrrnf5C+5Hqsm9X8qXhMziEQwpeEynPOgVIat2WwUb5VSDWlrtE1yO
+	 dIEyeuYO8iaF9cemT2aqCvi7P8vv8YUTnSHISlZPdt/cAjtjuJj7SANJ2GsTfh1+eFTdb
+	 gK+4mK/KT5+OYggIHly7s4W13rYQeE2nwk6hn/Mp1JKKS4svHz+TrOATi6fslgxnISQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGA6o0S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zkBos/NX";
+	arc=none smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3700B606A332;
-	Tue,  1 Dec 2026 16:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC844606A685
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC844606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGA6o0S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D6B1F0089C;
-	Tue,  1 Dec 2026 16:25:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142348;
-	bh=e4ce4TnxR+pFuPFnuMscz6K838DJv/q6XqR1Upn754w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=bJGA6o0Sge8uGWdftcPdQEJccHFQ1UtUyGiAj2z+nNG9ayUDdN/JA1Dfu3982T/1T
-	 jtB+wlGkeN9vgqXKhxpgGDOU7Sr6fWLvl8r5FYFq1XJjaIrxJSIhBcQ4AWeGs8zsmm
-	 OGIt+DsS0mkveLAT7Z/yagzuFs/PaQSSpSgXXrROzi00nMpEaSD+iiPBRHe0wcsGx8
-	 zKacYXKBjFhn7YHeN5mNx1bvVucmqhGABoadILd2AaYNJIDojLbBfcFkRwN+ZUIwBt
-	 46NA6qJp+HxI6JJBA32wwI7mlckx9gWPMNiLcamMff56mws7fFBfyVW6m4jkwHNpki
-	 ocsc2kWP38F5Q==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 01 Dec 2026 17:25:06 +0100
-Subject: [PATCH v2 2/2] mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkBos/NX
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67db6d4054eso13362852d50.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:26:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796142364; x=1796747164; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S71G/E94CeqiGEE3hDk6NKe+7pLT1nr3vXF78yfhQHY=;
+        b=zkBos/NXbXGZYyr53lR6nMDqfqiU0e+4PLdfM5cdYmFVH43nvzv+JAeChInl/uEaHX
+         zZVLXoajLd65NmQJZfe4TFDVChn1not2flMq11YzzmhfnFxh1WCrwtB9Zhyn+YJ6CIR4
+         Qg12xg3B7qfL3/ATgwzhSKyP1691Iqo+1dlIuuXIL+1eggp3gSSj/ac3YxJHDmhLl8KD
+         9oKcGcPCk4S9MYYEFqrvZlhmbJanV4RLg8wmX3RRUFctLhtohBcqmC/Qs8ZooqudEOGL
+         FW4dl68V+OdCPRmoidEwXcm/bhAlsnRM+OVhf4g9YpQ4VQ6xxeqf/zx8vWXoFmtaoRDR
+         5vCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796142364; x=1796747164;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S71G/E94CeqiGEE3hDk6NKe+7pLT1nr3vXF78yfhQHY=;
+        b=gxQRD3S7ige518ahHZMMc+QDxY6kmbhrmCKd8jJHFr8mQ6gH9N0992sILal0zDX5Cl
+         1HtKFG6LgWwZku9nz7KeoN5APzL3Y9jTcQaLWaqeNpk9/OPodoBnJ4J00WXPYTzwhROY
+         m67AckMT6gWW6bRTz+mXbsqRla6PFMxIXYfzo5P6RMASJX1885eiaAt7GzzVkARuVSLC
+         lXgPnAZRlysg57zfOeUhbBZYESI2Eoq+qy2/a6AtkEsVEVKXkRD1fv9GSZBzN3WkC96x
+         gUtvfgi/ra/kGhhLVf/d5Nbo3R57WlTjlQkjh1YkqpLHGisYHiciU8IvWngxurT73Zfu
+         ZKtw==
+X-Forwarded-Encrypted: i=1; AL+hErGjfK5eYIZiD0qPEgUsMSgr7efiYHtaax2T2fdktG0NyEe+HUL4Kto9satZsFjLwd+EuMflcQqfLvs0UqU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/J9nexxPAaaGsH2tUVSg6nlMPSCqyuJOmyMmotqHNoZZVINZfB
+	bjpCqueHe8J1l5YZ3ywzL/tvbNEZdsVESc5fIe4NdFpg68RmVEVMQjtA
+X-Gm-Gg: AZFdTZep4teAYfRkWYE4L0uPfPtBjLEHmA2c6mb6bXdJTopSKeJX9v1un9jNw7xfd0/
+	Ko/KGP0Pt4JERE8VDWgWTGoCwT3vrzArlg/fXVZt7kZyN1Kdgv8mfJFHl4TpXDswjQ09N5SVlY/
+	2LKy9mWpLDi7QjHqe4iHe7v2bZUwf8gwk05Eb8ihC0FqHKdLFgiE8IXoE64oedw/xwvDGb4rkso
+	NDbP06hMNeh5DPJs4j0j4h3UrwiYSdK4Il7D58NQo1etUKme0NS73boBThhoLNrSelVoHagR82W
+	qKqJXfTXLjgOowiz2H6jNOzMz55tGeqDmVCItOi6fzpRvAvjRjby3yo/UUjJ28no2I/XbTNc9qb
+	PACQ1MdrWDxN6vrRxDLZ6uVjR8HfdN81v0me4rZ79KPOKLz0tdf03iFZn1V8kiBdtlJQBwrP5SD
+	ibYkAcNLuCqMDOlIPOo3l6YvXrgYxcXwmHcuVMfLWl4TaJTlII0b12bl6rsbji67Q9ZsbbjiTv5
+	y5lwpXLnxGml9nDnq6C9op9uzZrhB86uoYJJG2Cw8leQ23tIAz8mTtN2yHqYHR3VvcIMSIzDff2
+	WvE/24Z8PFMd85ckOT2dJAKjsJ0HeM7BuzcN1CzgydqlWHvhiDz4Ckti8nXRbAMr0OrjC26RtT8
+	K3AFM
+X-Received: by 2002:a05:690e:1446:b0:67c:8a0:db52 with SMTP id 956f58d0204a3-67ea360cef2mr1922531d50.67.1796142363760;
+        Tue, 01 Dec 2026 08:26:03 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b50besm323914286d6.9.2026.12.01.08.26.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:26:03 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Xu Xin <xu.xin@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH v4 0/3] selftests/mm: skip tests when FOLL_FORCE writes are denied
+Date: Tue,  1 Dec 2026 19:25:57 +0300
+Message-ID: <20261201162600.42818-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,523 +104,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-file_folio_flush-v2-2-994d587aec8e@kernel.org>
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
-In-Reply-To: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
-To: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- "Borislav Petkov (AMD)" <bp@alien8.de>, 
- =?utf-8?q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, 
- Zhang Peng <zippermonkey@icloud.com>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
- Mel Gorman <mgorman@suse.de>, Sasha Levin <sasha.levin@oracle.com>, 
- Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>, 
- Hugh Dickins <hughd@google.com>, Axel Rasmussen <axelrasmussen@google.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17266; i=david@kernel.org;
- h=from:subject:message-id; bh=dN7d/MiZxOXiZHNfFdiX75RiQLdWoZB4GHNOJ4JLZhk=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLL5vryevbajdOu7iENBpv3zbDJ3xzD3Fq7lWsDIvmPC6
- 5/THlwM7yhlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiWzkZGZZ/eX47Mb4gckmL
- 7PmugwKbQhbozltY3PDEySP1j4NgnDMjw7TkrqzZC511DvRsa3I2mODlte7diaVZPxg2Gch8vGh
- eyQ8A
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-try_to_unmap() with TTU_BATCH_FLUSH zaps the PTEs, transfers the PTE
-dirty bit to the folio and defers the TLB flush. Until the TLB is
-flushed, other CPUs might still access the folio through stale TLB
-entries.
+A write through /proc/self/mem into a mapping that is not writable is
+performed by the kernel as a forced write.  Since commit
+41e8149c8892 ("proc: add config & param to block forcing mem writes")
+such a write is refused unless the writing task is tracing the target
+task, the kernel was built with CONFIG_PROC_MEM_ALWAYS_FORCE, or it was
+booted with proc_mem.force_override=always.  Commit
+599bbba5a36f ("proc: make PROC_MEM_FORCE_PTRACE the Kconfig default") made
+the refusal the default.
 
-However, reclaim unlocks folios it keeps and removes folios it frees
-from the page-cache / swap-cache before performing the deferred TLB
-flush.
+Commit a3907a3169d0 ("selftests/mm: specify requirement for
+PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config.
+That fragment is merged into the kernel configuration only when it is
+requested, so a test binary run against a distribution kernel is not
+covered, and mkdirty and the ksm PROT_NONE test then report failures
+instead of skipping:
 
-Stale writable TLB entries are currently handled by flushing them right
-after try_to_unmap() if the folio is dirty, so writes through stale TLB
-entries cannot get lost, but they are also not batched.
+    not ok 1 write() failed
+    not ok 5 ptrace write failed
 
-Stale read-only TLB entries, on the other hand, are problematic:
+The first patch adds a probe to vm_util that reports whether such a write
+is permitted.  The permission belongs to the kernel and the calling task,
+not to the mapping, so the probe takes no protection argument: it maps one
+read-only page and writes a byte through /proc/self/mem.  A refused forced
+write copies zero bytes and mem_rw() reports that as -EIO, but any other
+zero-byte remote access reports the same, so -EIO can indicate a refusal
+without proving one.  Only the two decisive results are cached; anything
+else is inconclusive, returns allowed and is not cached, so the test below
+still runs and can fail.
 
- (1) A page fault can map a new page-cache folio, or swap in a new folio
-     once reclaim removed the old one from the swap-cache (e.g., a clean
-     swap-cache folio, or a dirty folio mapped by clean PTEs after
-     synchronous swap-out to zram or zswap). Modifications of the new
-     folio (e.g., through write() or page table mappings) are then not
-     visible to CPUs that still read the old folio.
+This is deliberately not a check of errno on the tests' own write: that
+was raised in the April discussion of the mm/config fix, and checking the
+result of the operation under test cannot tell a policy refusal from a
+failure of the operation itself.  The probe isolates the question, and
+the test then either runs unchanged or is skipped at its entry.
 
- (2) A CoW fault in a MAP_PRIVATE mapping can copy a page-cache folio
-     that reclaim kept. Writes go to the new anon folio, while other CPUs
-     still read the old folio.
+Tested with this series on x86_64 against a kernel built from this base
+whose .config has
+CONFIG_PROC_MEM_FORCE_PTRACE=y, CONFIG_CHECKPOINT_RESTORE=n,
+CONFIG_USERFAULTFD=n, CONFIG_KSM=y:
 
- (3) Invalidation (e.g., invalidate_inode_pages2()) can remove a folio
-     that reclaim kept from the page-cache without flushing the TLB, as
-     the folio is no longer mapped. A page fault can then map a new
-     folio while other CPUs still read the old folio.
+  default boot
+    mkdirty              pass:3 skip:3 (2 probe skips, 1 no uffd)
+    ksm_functional_tests pass:8 skip:2 (test_prot_none, 1 no uffd)
 
-This can be reproduced easily by swapping out an anon memory range with
-MADV_PAGEOUT, reading it back in, and swapping it out again
-(MADV_PAGEOUT) while one thread keeps reading the range and another
-thread writes to pages as soon as reclaim removed the folios from the
-swap-cache. The first thread will occasionally read the old content.
+  boot with proc_mem.force_override=always
+    mkdirty              pass:5 skip:1 (no uffd)
+    ksm_functional_tests pass:9 skip:1 (no uffd)
 
-Fix it by reclaiming folios in batches of up to 64 folios:
+When the probe causes a skip, the test reports "FOLL_FORCE write got EIO
+(CONFIG_PROC_MEM_ALWAYS_FORCE)", and no other test changes its result.  The
+name is a hint rather than a diagnosis: a kernel booted with
+proc_mem.force_override=never denies the write even when
+CONFIG_PROC_MEM_ALWAYS_FORCE is set.
 
- (a) Lock each folio, check whether we want to reclaim it, and unmap it.
-     Keep the folio locked if any deferred TLB flush is pending after
-     unmapping it, otherwise unlock it right away.
+Changes in v4:
+ - Extend the skip message to point at CONFIG_PROC_MEM_ALWAYS_FORCE, as Xu
+   Xin suggested.
 
- (b) Flush the TLB once, and unlock all folios that are still locked.
+Changes in v3:
+ - Reduce the probe to bool proc_mem_force_write_allowed(void), taking no
+   protection argument and caching the answer internally, as David
+   Hildenbrand asked.
+ - Call it at the entry of each affected test instead of caching the result
+   in mkdirty's main().
 
- (c) Lock the folios again, one at a time, to try reclaiming them.
-     Activate folios that are still or again mapped, or that are under
-     writeback by now (marking them for immediate reclaim, like we do
-     in (a)), and skip folios that are poisoned by now, or that somebody
-     else holds locked.
 
-As others might map or unmap folios while they are unlocked, we might
-now activate or reclaim some folios that we would previously have kept
-or activated, which is fine.
+Nikolai Dokutovich (3):
+  selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
+  selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
+  selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
 
-Keeping folios locked until the TLB flush makes sure that nobody can
-remove them from the page-cache / swap-cache, copy them or start
-writeback. Page faults will either wait on the folio lock, or find the
-old folio and map it again, which is fine.
-
-Unlocking folios before trying to reclaim them makes sure that we never
-hold more than one folio lock while performing I/O or waiting on the
-filesystem.
-
-The idea of unlocking folios and locking them again using a trylock
-before trying to reclaim them was inspired by [1] from Zhang Peng.
-
-As nobody can start writeback before the TLB flush, we no longer have to
-flush stale writable TLB entries right after try_to_unmap(), so remove
-the try_to_unmap_flush_dirty() call and batch these flushes as well.
-This effectively enables batching TLB flushes of stale writable TLB
-entries, which is what [1] tried to achieve.
-
-We must not wait for a folio lock, a folio flag or I/O while keeping
-other folios locked, as that could deadlock. So flush the TLB and unlock
-the batch early before waiting for writeback (legacy memcg), and before
-allocating swap space would perform synchronous discard I/O
-(folio_alloc_swap() now returns -EBUSY if allocation failed but retrying
-with synchronous discard might help).
-
-Allocating swap space can otherwise only sleep when allocating memory
-for the swap table, which cannot enter direct reclaim or compaction,
-as reclaim runs with PF_MEMALLOC.
-
-We'll limit batching to 64 folios for now; the limit mostly matters for,
-e.g., MADV_PAGEOUT and DAMON that can pass more, or when reclaim splits
-large folios.
-
-Note that khugepaged and batched (async) folio migration already keep up
-to HPAGE_PMD_NR (e.g., 512 with 4 KiB pages) small folios locked after
-unmapping them with a deferred TLB flush. Both also call MMU notifiers
-while keeping other folios locked, just like we do now.
-
-Keep code churn to a minimum. Some follow-up cleanups and optimizations
-make sense, in particular:
-
- (1) Cleanly separate the stages of shrink_folio_list() (see the TODO).
-
- (2) Avoid unlocking and locking folios again that do not require a TLB
-     flush. But only if it's worth it and doesn't make the code too
-     ugly.
-
- (3) Remove the remaining try_to_unmap_flush() calls before freeing
-     folios; we only free folios that we flushed already or that we
-     never unmapped.
-
- (4) Remove the now-unused try_to_unmap_flush_dirty() infrastructure.
-
-Fixes: 72b252aed506 ("mm: send one IPI per CPU to TLB flush all entries after unmapping pages")
-Link: https://lore.kernel.org/linux-mm/20261031-batch-tlb-flush-v6-0-190539839eec@tencent.com/ [1]
-Cc: stable@vger.kernel.org
-Acked-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/internal.h |   5 ++
- mm/rmap.c     |   5 ++
- mm/shmem.c    |   2 +-
- mm/swap.h     |   5 +-
- mm/swapfile.c |   7 ++-
- mm/vmscan.c   | 175 ++++++++++++++++++++++++++++++++++++++++++++++++++++++----
- 6 files changed, 185 insertions(+), 14 deletions(-)
-
-diff --git a/mm/internal.h b/mm/internal.h
-index 96cb55d7816b1..06c895a4078f1 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1246,6 +1246,7 @@ extern struct workqueue_struct *mm_percpu_wq;
- #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
- void try_to_unmap_flush(void);
- void try_to_unmap_flush_dirty(void);
-+bool try_to_unmap_flush_pending(void);
- void flush_tlb_batched_pending(struct mm_struct *mm);
- #else
- static inline void try_to_unmap_flush(void)
-@@ -1254,6 +1255,10 @@ static inline void try_to_unmap_flush(void)
- static inline void try_to_unmap_flush_dirty(void)
- {
- }
-+static inline bool try_to_unmap_flush_pending(void)
-+{
-+	return false;
-+}
- static inline void flush_tlb_batched_pending(struct mm_struct *mm)
- {
- }
-diff --git a/mm/rmap.c b/mm/rmap.c
-index 7459722d22d9f..f7f08649f27e3 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -731,6 +731,11 @@ void try_to_unmap_flush_dirty(void)
- 		try_to_unmap_flush();
- }
- 
-+bool try_to_unmap_flush_pending(void)
-+{
-+	return current->tlb_ubc.flush_required;
-+}
-+
- static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
- 		unsigned long start, unsigned long end)
- {
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843c..fe749cfd529a8 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -1954,7 +1954,7 @@ int shmem_writeout(struct swap_io_ctx *ctx, struct folio *folio,
- 		folio_mark_uptodate(folio);
- 	}
- 
--	ret = folio_alloc_swap(folio);
-+	ret = folio_alloc_swap(folio, /* may_sync_discard= */ true);
- 	if (!ret) {
- 		bool first_swapped = shmem_recalc_inode(inode, 0, nr_pages);
- 		int error;
-diff --git a/mm/swap.h b/mm/swap.h
-index d5bf21f517dce..b77c8a071a0a8 100644
---- a/mm/swap.h
-+++ b/mm/swap.h
-@@ -243,7 +243,7 @@ extern int swap_retry_table_alloc(swp_entry_t entry, gfp_t gfp);
-  *
-  * folio_put_swap(): does the opposite thing of folio_dup_swap().
-  */
--int folio_alloc_swap(struct folio *folio);
-+int folio_alloc_swap(struct folio *folio, bool may_sync_discard);
- int folio_dup_swap(struct folio *folio, struct page *page);
- void folio_put_swap(struct folio *folio, struct page *page);
- 
-@@ -363,7 +363,8 @@ static inline struct swap_info_struct *__swap_entry_to_info(swp_entry_t entry)
- 	return NULL;
- }
- 
--static inline int folio_alloc_swap(struct folio *folio)
-+static inline int folio_alloc_swap(struct folio *folio,
-+		bool may_sync_discard)
- {
- 	return -EINVAL;
- }
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index c2af13eb15b33..03b9484b88fc9 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -1737,16 +1737,19 @@ static int swap_dup_entries_cluster(struct swap_info_struct *si,
- /**
-  * folio_alloc_swap - allocate swap space for a folio
-  * @folio: folio we want to move to swap
-+ * @may_sync_discard: whether we may wait for synchronous discard I/O
-  *
-  * Allocate swap space for the folio and add the folio to the
-  * swap cache.
-  *
-  * Context: Caller needs to hold the folio lock.
-  * Return: %0 on success, %-E2BIG if splitting the folio might allow swapout,
-+ * %-EBUSY if allocation failed but retrying with @may_sync_discard might
-+ * succeed,
-  * %-ENOSPC if no global swap space is available, or %-ENOMEM if splitting
-  * would not help.
-  */
--int folio_alloc_swap(struct folio *folio)
-+int folio_alloc_swap(struct folio *folio, bool may_sync_discard)
- {
- 	unsigned int order = folio_order(folio);
- 	unsigned int size = 1 << order;
-@@ -1779,6 +1782,8 @@ int folio_alloc_swap(struct folio *folio)
- 	local_unlock(&percpu_swap_cluster.lock);
- 
- 	if (!order && unlikely(!folio_test_swapcache(folio))) {
-+		if (!may_sync_discard)
-+			return -EBUSY;
- 		if (swap_sync_discard())
- 			goto again;
- 	}
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 053f8e437bdd8..fb3a801ecbfbf 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -1155,6 +1155,105 @@ static bool may_enter_fs(struct folio *folio, gfp_t gfp_mask)
- 	return false;
- }
- 
-+/*
-+ * Maximum number of staged folios that shrink_folio_list() collects before
-+ * it flushes the TLB.
-+ */
-+#define MAX_STAGED_FOLIOS	64
-+
-+struct staged_folios {
-+	/* Locked folios, waiting for the TLB flush. */
-+	struct list_head unflushed;
-+	/* Unlocked folios, after the TLB flush (if required). */
-+	struct list_head flushed;
-+	/* Number of folios in the current batch. */
-+	unsigned int nr_folios;
-+	/* Whether we are reclaiming the folios of the current batch. */
-+	bool reclaiming;
-+};
-+
-+static bool staged_folios_empty(struct staged_folios *staged)
-+{
-+	return list_empty(&staged->unflushed) &&
-+	       list_empty(&staged->flushed);
-+}
-+
-+static void staged_folios_add(struct staged_folios *staged,
-+		struct folio *folio, bool unmapped)
-+{
-+	if (unmapped && try_to_unmap_flush_pending()) {
-+		/* Keep the folio locked until we flushed the TLB. */
-+		list_add_tail(&folio->lru, &staged->unflushed);
-+	} else {
-+		folio_unlock(folio);
-+		list_add_tail(&folio->lru, &staged->flushed);
-+	}
-+	staged->nr_folios++;
-+}
-+
-+static void staged_folios_flush(struct staged_folios *staged)
-+{
-+	struct folio *folio;
-+
-+	try_to_unmap_flush();
-+	list_for_each_entry(folio, &staged->unflushed, lru)
-+		folio_unlock(folio);
-+	list_splice_tail_init(&staged->unflushed, &staged->flushed);
-+}
-+
-+static struct folio *staged_folios_next(struct staged_folios *staged,
-+		struct list_head *folio_list)
-+{
-+	struct folio *folio;
-+
-+	if (staged_folios_empty(staged))
-+		return NULL;
-+	/*
-+	 * (a) Collect more folios until we have enough or there are no more.
-+	 * Once we started reclaiming the folios of a batch, finish that first,
-+	 * even if reclaim (e.g., splitting a folio) added folios to folio_list.
-+	 */
-+	if (!staged->reclaiming && staged->nr_folios < MAX_STAGED_FOLIOS &&
-+	    !list_empty(folio_list))
-+		return NULL;
-+
-+	/*
-+	 * (b) Flush the TLB and unlock the folios that waited for the flush.
-+	 * Nothing to do if we already did that for this batch.
-+	 */
-+	staged_folios_flush(staged);
-+	staged->reclaiming = true;
-+
-+	/* (c) Hand out the next folio to reclaim. */
-+	folio = list_first_entry(&staged->flushed, struct folio, lru);
-+	list_del(&folio->lru);
-+	/* We handed out all folios: start collecting again (a). */
-+	if (list_empty(&staged->flushed)) {
-+		staged->nr_folios = 0;
-+		staged->reclaiming = false;
-+	}
-+	return folio;
-+}
-+
-+static int staged_folios_alloc_swap(struct staged_folios *staged,
-+		struct folio *folio)
-+{
-+	bool may_sync_discard = list_empty(&staged->unflushed);
-+	int ret;
-+
-+	ret = folio_alloc_swap(folio, may_sync_discard);
-+	if (ret != -EBUSY)
-+		return ret;
-+
-+	/*
-+	 * Don't wait for synchronous discard I/O while keeping other folios
-+	 * locked: there is potential for deadlocks and long delays.
-+	 */
-+	staged_folios_flush(staged);
-+	may_sync_discard = true;
-+	return folio_alloc_swap(folio, may_sync_discard);
-+}
-+
- /*
-  * shrink_folio_list() returns the number of reclaimed pages
-  */
-@@ -1166,6 +1265,10 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 	struct folio_batch free_folios;
- 	LIST_HEAD(ret_folios);
- 	LIST_HEAD(demote_folios);
-+	struct staged_folios staged = {
-+		.unflushed = LIST_HEAD_INIT(staged.unflushed),
-+		.flushed = LIST_HEAD_INIT(staged.flushed),
-+	};
- 	unsigned int nr_reclaimed = 0, nr_demoted = 0;
- 	unsigned int pgactivate = 0;
- 	bool do_demote_pass;
-@@ -1177,15 +1280,43 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 	do_demote_pass = can_demote(pgdat->node_id, sc, memcg);
- 
- retry:
--	while (!list_empty(folio_list)) {
-+	/*
-+	 * We reclaim folios in batches, in three phases:
-+	 *
-+	 * (a) Collect: we take folios from folio_list to pre-process them
-+	 *     (lock, check, unmap). Then, they move to the staged(unflushed)
-+	 *     list. If no TLB flush is pending for a folio, it moves to the
-+	 *     staged(flushed) list directly.
-+	 *
-+	 * (b) Flush: once we collected a batch of staged folios, or there are
-+	 *     no more folios to pre-process, we perform a single TLB flush and
-+	 *     move the staged(unflushed) folios to the staged(flushed) list
-+	 *     after unlocking them.
-+	 *
-+	 * (c) Reclaim: we take folios from the staged(flushed) list to actually
-+	 *     reclaim them, or to activate them if they are still mapped. Once
-+	 *     we took all folios of the batch, we start collecting again (a).
-+	 *
-+	 * Once all lists are empty, we are done.
-+	 *
-+	 * TODO: the stages of this algorithm should be cleanly separated.
-+	 */
-+	while (!list_empty(folio_list) || !staged_folios_empty(&staged)) {
- 		struct address_space *mapping;
- 		struct folio *folio;
- 		enum folio_references references = FOLIOREF_RECLAIM;
- 		bool dirty, writeback;
-+		bool unmapped = false;
- 		unsigned int nr_pages;
- 
- 		cond_resched();
- 
-+		folio = staged_folios_next(&staged, folio_list);
-+		if (folio) {
-+			nr_pages = folio_nr_pages(folio);
-+			goto reclaim_staged;
-+		}
-+
- 		folio = lru_to_folio(folio_list);
- 		list_del(&folio->lru);
- 
-@@ -1324,6 +1455,11 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 			/* Case 3 above */
- 			} else {
- 				folio_unlock(folio);
-+				/*
-+				 * Don't wait for writeback while keeping
-+				 * staged folios locked.
-+				 */
-+				staged_folios_flush(&staged);
- 				folio_wait_writeback(folio);
- 				/* then go back and try same folio again */
- 				list_add_tail(&folio->lru, folio_list);
-@@ -1382,7 +1518,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 				    split_folio_to_list(folio, folio_list))
- 					goto activate_locked;
- 			}
--			ret = folio_alloc_swap(folio);
-+			ret = staged_folios_alloc_swap(&staged, folio);
- 			if (ret) {
- 				int __maybe_unused order = folio_order(folio);
- 
-@@ -1401,7 +1537,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 				}
- #endif
- 				count_mthp_stat(order, MTHP_STAT_SWPOUT_FALLBACK);
--				if (folio_alloc_swap(folio))
-+				if (staged_folios_alloc_swap(&staged, folio))
- 					goto activate_locked_split;
- 			}
- 			/*
-@@ -1455,21 +1591,40 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 				flags |= TTU_SYNC;
- 
- 			try_to_unmap(folio, flags);
--			/*
--			 * Flush deferred writable TLB entries before we could
--			 * drop the folio lock and others could start writeback.
--			 */
--			if (folio_test_dirty(folio))
--				try_to_unmap_flush_dirty();
-+			unmapped = true;
- 			if (folio_mapped(folio)) {
- 				stat->nr_unmap_fail += nr_pages;
- 				if (!was_swapbacked &&
- 				    folio_test_swapbacked(folio))
- 					stat->nr_lazyfree_fail += nr_pages;
--				goto activate_locked;
- 			}
- 		}
- 
-+		staged_folios_add(&staged, folio, unmapped);
-+		continue;
-+
-+reclaim_staged:
-+		if (!folio_trylock(folio))
-+			goto keep;
-+
-+		/*
-+		 * We failed to unmap the folio, or it was mapped again while it
-+		 * was unlocked.
-+		 */
-+		if (folio_mapped(folio))
-+			goto activate_locked;
-+		/*
-+		 * While the folio was unlocked, writeback might have started, or
-+		 * it might have been poisoned.
-+		 */
-+		if (folio_test_writeback(folio)) {
-+			folio_set_reclaim(folio);
-+			stat->nr_writeback += nr_pages;
-+			goto activate_locked;
-+		}
-+		if (folio_contain_hwpoisoned_page(folio))
-+			goto keep_locked;
-+
- 		/*
- 		 * Folio is unmapped now so it cannot be newly pinned anymore.
- 		 * No point in trying to reclaim folio if it is pinned.
+ .../selftests/mm/ksm_functional_tests.c       |  5 ++
+ tools/testing/selftests/mm/mkdirty.c          | 10 ++++
+ tools/testing/selftests/mm/vm_util.c          | 47 +++++++++++++++++++
+ tools/testing/selftests/mm/vm_util.h          | 17 +++++++
+ 4 files changed, 79 insertions(+)
 
 -- 
-2.56.1
+2.43.0
 
