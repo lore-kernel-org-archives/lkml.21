@@ -1,112 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145440;
-	b=cEwDSTJxbEU3ZqmL/9RMjz86Sjs2vvSZwe646XWcr/sP6nvN25hxz+vr76XxWrrLfVIn
-	 YQMZhIOz61e0D44SVhPYYvwtLzvoNpUxGpk0NT+27AcXYqjNUJmYJvzCCn1Y/KuWJOHu5
-	 TLzWjQXdquckZ2mXHDWIZIIparcPaQecNF9U/W9z3P6GRow0hYrsM1MSNid+QdrilERZr
-	 tXDv22KviqCp0A/87A30gC+RLmbjdPBXI/kbCl/8aRJwCASsLqEIxDbg//M5G0juOEeZA
-	 3H+9vWp9+HfS7Zo1Mft49daZn2/NS2UXz4cRZARtDlbmE3b009ZgNJYywxYrSeQiKBA==
+	t=1796145477;
+	b=GEHzj0gRr21ja5IzgVCB3px12NVJublVe4Hfq0g+N2pC//G+OzdOuIazpmyt5QMn53gI
+	 rkoJgiTbJqOXuWBhJnUWEPCgRHMdPlQfRB/kXjcIALN2JjyBK3x2iBatawyKibWGJFp4T
+	 XMmwAp2jkQyw97gFRUvfwVgqu+L7QnV+rWydGfFeoEEftn/KYJVwAXBydkHqpcRmmIUrO
+	 IZ1faKeskmbxSKfkjdoiW1NVZBh8CLevLKFr8Pg+Sb1rye5E1hf7pyLbxM8y447i2qIMc
+	 yWJZ5w3ZUxCyVD2V+ZkZ3R1QFDEok5uC40m/sDqHaOimkqGndcqqje8A6QR90n5cbSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145440;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0rZcfyL50H4v5DdgcweW1W9F6VtGmcyODe8jmI0U3KA=;
-	b=zlP3dowZuhz87kkLOp9iPmCaAYyzzKwA/3tA+wTW+3V2L+Lx+7YGVB5gYe5n2NbqTePM
-	 +Aac3SVU6tYWRpyvxdQDug1I+UVVvdxFC8D7Okrb52ZQY6J7DPik+yqjscIytyo5LPkFW
-	 7RD5hSr9gIbGW2FDoksSR2fWC08y5KiHzlYa/JvFsV8CTq89jK3q158F6OFcdUItenQ+s
-	 2/Ucx3f3AsnRRNGWaf17V+/MwPg7IJTHOWE4qUEZdnBOtG/BH/yAGqbQAtWX9KKGP7y9D
-	 Ng/vuoZAobjogE3UO4JlSZf9CrLLJcyQmsoP6TuZStVH4M5WxUs1RShxfy8Z2d4wgHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145477;
+	h=DMARC-Filter:Date:To:From:Cc:Subject:Message-ID:In-Reply-To:
+	 References:Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Zw/axa8mNdks/C+OUPo52lQDSMw0w0NNJV8uvfb2HCw=;
+	b=Mc4qAHe/O6T6Me+TPjQkuXbYP8cEp++caDh2pwf1bcV5MvWQo6UDy9IHD4MsiktmTc8R
+	 R9DBfswosB+XWE+I8PnvF+nuHs/6DnG2LF3pIHzNb1lV/d8xdHGRT/+MPmOj/WsYKV8V7
+	 a5pnSvwMDZpcZJYJNcj6u9FlePu3uPhqbcTPJImfWQKZmEB4x5b8oga3hltA1dgM8YJMD
+	 PcrHuE874EyJAi6iMxwJHtZ0ya0/VtiFSYziYHfQ8/if0WkkIQYcfpfIeEXPB1hM4TFUu
+	 Q7BJkJyhqGMvUTg/E91d/AheLJPE8eCOirfLhzK+VvnwpQkutnBMZ+TFd+hgytaB2Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RTC4wW6W;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CbEDq+sH;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=loafecho.com;
+	spf=pass smtp.mailfrom=loafecho.com;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58F5606A336
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58F5606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RTC4wW6W;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CbEDq+sH
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F7Zak283951
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 17:17:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0rZcfyL50H4v5DdgcweW1W9F6VtGmcyODe8jmI0U3KA=; b=RTC4wW6WeaEXkRe2
-	kecxInsHLT1QKLScswoawofzA/GDcXw3gf7b6m3Y5Kv3GQ10c2NOV+9HMtJoZtLi
-	Xvcy8WnZohdTdEOWvBXNxHdXj2qh8sXr406WWq8QXyvedA7Ji3tXF0+BThKxbjbJ
-	18jVDTsrcKOnMrMoWjKm8nsmstZ66sznFT/Twg/T4naOrdVdAZ5wKjoqoPfiPogk
-	xv3jLWrSjIaXGC4HwZuMm333GpmmyLfyf2ONJ+UfMyPHul/z6XWj95UlWhfk0IBi
-	ItRBb6GovGLbolS58/DemzVgr2esPV/4wCWDFsGNmNzo8BWI47OQDPTzk/AY24yX
-	z+adKA==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng2bt1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 17:17:18 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b587ffea77so3570410c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:17:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796145438; x=1796750238; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0rZcfyL50H4v5DdgcweW1W9F6VtGmcyODe8jmI0U3KA=;
-        b=CbEDq+sHFfXKttFAK1Z1i7NoITO3bvdFf1sv07b7AJZ81dutKfXgTsB5JJK8YDbHsp
-         xu/DSfz8oGNMiFf76MVBba1V500VwR6DLsvFHPP8z68kFmOaNr35DdBWfs3Sf0XhWEPz
-         GhQ5p3bn+ufqGRN8dnPXzRxuJb5Sn6j1pH5YFT0/mkJkShJngiSPtKJA1xM+CAj6ywXk
-         /TMCg25c9vcM9EZW6NfAmlcIWEB5SF2xA8N7ZSCWxsaA4fXBfa5vMOAtKZpuofHmLpuR
-         Btvqg7Jkfp1uppmKtED9kZjtTvioZSULpO1FG5qxH64hVpNuxZCpbvlY/YgaOp+gabI/
-         7XPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145438; x=1796750238;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0rZcfyL50H4v5DdgcweW1W9F6VtGmcyODe8jmI0U3KA=;
-        b=cyxYkUKhADpKjrrz1yyxnzRB5ilIHEsSittgHpFyOpqODozDB9yqgmpCse2yVPcBN2
-         aRS2pRaKFbBmOZQUMYodJMZ3A5eYu2zRG5zmzB1J3fq7dOhW6mOdsPtK5wSS565dKAM/
-         cYZU/myB2CoSUoySIdXh/vS1TicBb2Iwr075a5MVnGd/gtWm9v0/77zcxSPVh/KZ8VgR
-         M9Q84dHecqdflFoTXn7WLhqA0NRPurbOCzUEonADm/tmU6qKAe88VBETt2+1/gdzoojY
-         GV1AQZ/8z6iFJeGykdPjdoPxzgFa95h0zV3Jg72eRWm5bc/16hekY5UQ9Yt9r4dt4DpT
-         6kFw==
-X-Forwarded-Encrypted: i=1; AL+hErHLmNPlBW+FZAiZUqcYyxO+xYU0dCEYeR9XmXQheE89WTuG2wy+grnLGOzudqg2Z26bFp1ELag5wLQEZEU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nh5qiafa5RmtJ8slV7htq2f4bJSJ6MJK/GgWfWIlnMmj8VqQU
-	UFrPi/f3Z0Cs/YwdPCj5oKrdHFRvbUdY3j2LB3YuBdWoZHKZulexs9mozzB3+89GSWtLTwrdimp
-	2mEpcio54zGIrlco/YHqNfewsdeEvi1jIVxkT7eFQrPmamzKeHE4NnBjpZMW0gaHTjjM=
-X-Gm-Gg: AZFdTZfXTihGGy4xI2NBrwlwl+AwhMz6DA8f+7cNvfC06StTCT+e5+M2EynkEkwwpcG
-	eGD5q3shrYetVSIXICsDhRWRE/bOQgJZgS+T22NkSsmG291L1PYKFdL40fk3BsxWDiRAu5bfqJk
-	bJdlG3WU1fg+mBDyRZM0zCI+2RuVKJ2/dK0iHn+52bB6BUjd3iO0LGcFl2DfybfQ0mFfZLj3YBB
-	TnuBv2G0MRw+LnAO7tabqSL8N3A0A+qN553LjSnwHnFSZzTZa7+jqNY12ujk+RuFIwl5CXEqz/+
-	/soXB6jpHAuXXxuUtsDaR7W+c9QSzk2tRxmiHgxsUGPQYy+6JK2qanrvU6VmchmeROMWYbm39Sz
-	llR/AKpOUG1mmeM2YGN9gLyZTq5FiB39pkCQ+wD3HCfIuJVbMPZ3+mhyF3/SBAXQIjr9rcIIN9Z
-	ddGY+yPsDh
-X-Received: by 2002:a05:701b:4502:10b0:1b5:747f:95e5 with SMTP id a92af1059eb24-1b5747f9673mr25894641c88.7.1796145438169;
-        Tue, 01 Dec 2026 09:17:18 -0800 (PST)
-X-Received: by 2002:a05:701b:4502:10b0:1b5:747f:95e5 with SMTP id a92af1059eb24-1b5747f9673mr25894618c88.7.1796145437628;
-        Tue, 01 Dec 2026 09:17:17 -0800 (PST)
-Received: from [192.168.0.112] ([124.123.195.248])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm135578820c88.14.2026.12.01.09.17.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 09:17:17 -0800 (PST)
-Message-ID: <74513207-f095-456b-80be-60be62f6477c@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 22:47:10 +0530
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB2A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB2A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=loafecho.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loafecho.com
+Date: Tue, 01 Dec 2026 17:17:49 +0000
+To: Marco Ziliani <rylos78@gmail.com>
+From: Tony Garcia <tony@loafecho.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, Chris Simpson <chris@nilk.net>, Simon Kruse <simon0x+git@proton.me>, "D. Manresa" <dmanresa@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/4] media: i2c: ov5693: Fix mode changes, flips and autosuspend
+Message-ID: <listreply-76b57ee473a13c274b13@loafecho.com>
+In-Reply-To: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
+References: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
+Feedback-ID: 118140192:user:proton
+X-Pm-Message-ID: eb75619feca5b7e38adea92d1ad5dd7a761071a0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,84 +49,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v15 2/2] clk: qcom: Add LPASS VA CSR heartbeat pulse clock
-To: sarath.ganapathiraju@oss.qualcomm.com, andersson@kernel.org,
-        abelvesa@kernel.org, sboyd@kernel.org, bmasney+clk@redhat.com,
-        jbrunet+clk@baylibre.com, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, srinivas.kandagatla@oss.qualcomm.com
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261130-master-v15-0-274a1526c9d8@oss.qualcomm.com>
- <20261130-master-v15-2-274a1526c9d8@oss.qualcomm.com>
-Content-Language: en-US
-From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-In-Reply-To: <20261130-master-v15-2-274a1526c9d8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: f-4ogdOyJVbCUrH6X8bbl8GNQ1dm08Re
-X-Proofpoint-GUID: f-4ogdOyJVbCUrH6X8bbl8GNQ1dm08Re
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2OCBTYWx0ZWRfXzjh86x3rONhI
- wrnHR40koDHwiVWMGPvoNA76g2E7+tkW4SSySZdOti2UDJcEeXMj8oimxnAmj4+fRMwVypfPPIW
- Z0P2G4tqn5vw6cRCL927DqoHOnNLh8CmyLr0rY4d5yZYxcmrOAnigURJr9gLAFyqAnQMO8PX5WX
- bx/Yd2RgOLAY2jSkoO5rVOuAfpi5Dqa74ruo4hkQkiX5hRcoUEg+vMPLtyP+KksqWG3Rv28FnDP
- y8AxMeLxNmqVXK/2q+pcDTVfG3CzqmtEm8kLFMih1GBerJfblmXPIS4lqJ1Qg8aZKrOI5XVMHFm
- +v+DtpzUQcWaclbwnZZHJUJn05lHi54sdrW3aKpGn0OOMkUbNm3mNeFepaEU88CHINlEWzcyJFr
- OH0oF+0O7M9NA0Kd1ixFy7HPGhEjVYNQqjfL5NpgQItCup1C8FVWL6hUgdj6aktoK2mLD+dtYwh
- 8hoG3aLhn4HIZqTsQlg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2OCBTYWx0ZWRfX0rq6kDJgyLmh
- 1Iie2xd8bijbuU1grTw12RSWaPjmW1rWoIPTLO0oIPP1L0s9wm1RTWIe+e+LhcSMewgx+WWHduF
- 972wTA4QObCs1qArqnIcLMFKtI23uwU=
-X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0f011e cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=qcU+i4YklDz4WcptnmC1vg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=3hkW7dRwJiOPY5t7F6UA:9 a=QEXdDO2ut3YA:10
- a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010068
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Hi Marco,
 
-On 11/30/2026 9:04 PM, Sarath Ganapathiraju via B4 Relay wrote:
-> From: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
->
-> The HeartBeat Pulse, also known as RateGen Pulse, synchronizes the
-> start of DMAs and Codec Interfaces for the audio usecases and can
-> serve as a periodic wakeup source for the DSP.
->
-> Add the LPASS VA CSR driver that models the rate generator as a clock
-> provider so consumers can enable and disable it through the common
-> clock framework.
->
-> Attach the DT vote clocks to runtime PM and program the rate generator
-> counter and delay registers from runtime resume after the votes are
-> enabled. This restores the state if the LPASS register context is lost
-> across runtime suspend.
->
-> Rely on the clock core provider runtime PM handling around clock
-> prepare and unprepare to keep the votes active for regmap gate
-> accesses. Use the same runtime suspend and resume callbacks for
-> system sleep so the vote clocks are enabled before restoring the
-> rate generator after suspend. Track the heartbeat gate state in the
-> clock callbacks and restore LPASS_RATE_GEN_CTRL on resume when the
-> clock was enabled before the LPASS register context was lost.
->
-> Signed-off-by: Sarath Ganapathiraju <sarath.ganapathiraju@oss.qualcomm.com>
-> ---
+Tested v3 on a Surface Pro 7 (Ice Lake). Its front OV5693 sits behind an
+IPU4P, which I run with ruslanbay's IPU4P-on-IPU6 RFC series on
+linux-surface 7.3.0-rc7. The four patches were applied to the 7.3
+ov5693.c. One hunk of patch 2 needed a context-only fix, because
+set_fmt() has no client_info argument on 7.3; the added
+ov5693_mode_update() is unchanged and the diff is still 106+/25-. Raw
+capture from the ISYS video node with v4l2-ctl, frames saved and checked
+buffer by buffer, no libcamera. Each of the tests below was also run on
+the unpatched 7.3 driver as a control.
 
+Patch 2, format changes on a powered sensor: with the sensor held
+powered (power/control=3Don), 8 changes from 2592x1944 to a centred
+1920x1080 crop and 8 back. OUTPUT_SIZE_X/Y (0x3808/0x380a) read over I2C
+during each stream matched 16 of 16 times and all 16 streams delivered
+frames. Unpatched: 0x3808 stayed at 2592 after each of 3 changes to the
+crop and none of those streams produced a frame.
 
-Tested on Hawi/Maili platforms for WCD headset Playback Usecase.
+Patch 2, during the autosuspend delay: with autosuspend_delay_ms set to
+3000, I set the other format on the sensor pad right after a stream
+stopped and read 0x3808/0x380a about 50 ms later, with no stream
+running. 6 of 6 showed the new size, the sensor active before and after.
+Unpatched, same test: 0 of 6, the registers kept the old size.
 
-Reviewed-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Tested-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Patch 2, -EBUSY: 1 s into a 90-frame stream, VIDIOC_SUBDEV_S_FMT
+(1296x972) and VIDIOC_SUBDEV_S_SELECTION (the 1920x1080 crop) on the
+active state both failed with EBUSY, 3 of 3 runs. The active format and
+crop were unchanged and the streams carried on normally. Unpatched, both
+calls returned 0 and the stream broke up (CSI-2 FIFO overflow and frame
+sync errors).
 
-Thanks,
-Prasad
+Patch 3, flips: 2592x1944 at all four hflip/vflip settings. The sensor
+reported SBGGR10 and the 2x2 sub-plane test found the green pair on the
+BGGR/RGGB diagonal in all four. Unpatched it moved to the GBRG/GRBG
+diagonal at both single-flip settings. Image profiles against
+hflip=3D0/vflip=3D0 confirmed the three flipped settings really mirrored
+the image. One caveat: the room was dark, so I raised exposure and gain
+for this, and I couldn't check the blue/red order this time as I did on
+v1.
 
+Patch 4, autosuspend at stream stop: after a 60-frame stream the sensor
+was suspended at the 1.1 s sample in one run and the 1.3 s sample in two
+(100 ms sampling, default 1 s delay). Unpatched it was already suspended
+at the first sample, 3 of 3.
+
+Patch 1 has no test of its own, but everything above ran with it
+applied. The first buffer of a stream was often partly empty, with and
+without the series, so that's not from these patches.
+
+One more thing I ran into, which is not caused by this series:
+VIDIOC_SUBDEV_S_FMT with which=3DTRY oopses with a divide error in
+ov5693_set_fmt(), e.g. "v4l2-ctl -d /dev/v4l-subdevN --try-subdev-fmt
+pad=3D0,width=3D1296,height=3D972". I hit it with this series and also with
+the 7.3 driver I normally run, which doesn't have patch 2. I didn't run
+it on the pure stock build, but the code there is the same. The driver
+has no init_state, so I think the TRY crop is 0x0, width gets clamped
+to 0 and DIV_ROUND_CLOSEST(crop->width, width) divides by it. It
+matters a bit more with patch 2 though: set_fmt() now holds the lock
+through guard(mutex) when the oops hits, so afterwards stream stop and
+get_selection hang and the module can't be unloaded until a reboot.
+With my usual driver the camera kept working after the oops. Since
+you're in this function anyway, an init_state that sets the default crop
+and format might fit in v4. Happy to test it.
+
+The tests were scripted and run on my Surface Pro 7 by an AI coding
+assistant (Claude) at my direction, and it drafted this summary.
+
+For the series, on the Surface Pro 7 (IPU4P):
+
+Tested-by: Tony Garcia <tony@loafecho.com>
 
