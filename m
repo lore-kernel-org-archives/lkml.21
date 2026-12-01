@@ -1,90 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127766;
-	b=m8BQdxu1p1c+ZGldukZMMkTK9QnMUw/OFiXrpT8yHunoIVUk2UpZI7LT5jrkY695bk1l
-	 kq0M0avwzo2GfMCr1AdoFl0k8mkOEmR+MTFFV4ZiS510yh+9A98ai5d1XGxCjarPi1qkC
-	 /jH44PpiX5vpUOcoXU+pwcUF7vN1pYeJmWG4JQH4vL7rqSpiF4vtxtrP+uYF6QHNhddkb
-	 7H2yba+beJvSf3V6+ESrgwRQhfp45dlIhcpO+FpcOC8gBJFOuG+hKEQsTStcTpr8re9ty
-	 s7g7xl4yVUvxvqO3zi/eYvsHQJTX1eiREtrWTYvWc0WqUoFBKMwC4xVnML733wSMcFw==
+	t=1796127771;
+	b=GMSuKXoECj23+bYjWXidin2Fh88lx9ZmVHTghvVXIlNUfWxHSA58nnud3TVXXpafnasg
+	 tG5lJqMrfiu83haE3o+j3tgfJfQOir5mFenB4/fUdS80KvISKOJ9Pwd4egUh7T8FvZOyw
+	 dOQ01e1MPfe1i0gxHG00Dp3lNNav9MqSGFlQC6lmJg+vrpFcQJvLW+VbdGYLgBKimGnCT
+	 vnjLX9fEivvyQg+XMqt8kWOq21ngRWUmxs8gJL/EwuZQ8suLd8VBF3hb5ZMybeWHENGt1
+	 BfiCjSyx3GPuX/aFOykJFBBVJ/xyPIQbDHlbdELYQ920r94nwyALO9qGlET02WEkfZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127766;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QztZm4mlN0ouxgvbqSSOnp39UdxDKrdTdGbCZmEv2/Q=;
-	b=X99SZwWTYPHCF6BZQYdfMvBhPwhN7cuysjsqC3kd6pVqvLJwZIG5/wFT9bzM3Gpj8mOP
-	 XjhY+FcqivdEFGNjGppF9CXEqRD+2xAXeG/D7AiFH8WJoE2WCYpOUU6MKGliO9a7Z2dUd
-	 FGqmOSfKB/7gSlY0mHG9CrCvj43qetWxh5Ru8Zoz3R4xFBVseL6lt4RIuDCej3GhgG+d4
-	 VeJw5DphzpaoVmenVmiUNw1qmJmRw/91dudLIpkcYZyerEv8zhH7jan1458wVnZ+XhYQp
-	 YQGPvjZ0mAVTnqMuD7YtYb82RTA7NfSvB97DtgDY/6hJCNc74DpJGXLIwkjJZ5y0k1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127771;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
+	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=+QxcHEXbg861xsyL4DqcJniM/UCnhSmbPRvXYoIZVhU=;
+	b=u7QLBebU+Sa6u6ckZYhOcZ/TGV9ZLpEG9tqP4L8KlsxpTOpvsZen8okqlvdEEAKM/xJ3
+	 qaPQDgcSLDPlAkQRlsqiQW/Q6+TX+t2WWfkMQWERmlyBKDEmo1CZVlrWDxrj7WkZisN2s
+	 XUTsPuke0itqKu6QAD8dUXFcr0iHBna5pVdOuY5Ziv8AdP6RDruXmvsZl+wEsx6Hyykry
+	 LJ4EL/XanBhYKdpjcvPcyDNrSM8agAUk1MvQb8WuqXhEjNIs0YXyrEOGjeduSeL5SwMOx
+	 pLNSPLbrkVzwH79bCrTMUcg9gz0khDFH215OjAeEqZNmiKRxuAdwnn7aK466XvTgilg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cKn90T3B;
-	arc=none smtp.remote-ip=95.215.58.121
-Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8FF606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:22:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE8FF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cKn90T3B
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4leMXSPuUAPtOYEiyxlqxwznQbTWmlATGeGrly814MQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127763; v=1; x=1796732563;
- b=cKn90T3Bd6szdcq6RbDp45oZ06SgAES+XN3azToNwQwgfAvyjpKUIHialuVAf5QMR7nrKT6r
- Gf1rbLZK9cv+rvg2Vb20nUj5ZfLmWP25ams3x6Xl/oihhmQ89r6RZHQLMJ/r1ActnLDDOBsufzV
- JcVOlE0STNW25lc44UvK1TpM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4aa737073f3684b3;
-	Tue, 01 Dec 2026 12:22:42 +0000
-X-Mizu-Trace-ID: 4aa737073f3684b3
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Zijian Zhang <zijianzhang@bytedance.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 03/10] bpf, sockmap: Fix empty sk_msg queued by ingress redirect
-Date: Tue,  1 Dec 2026 20:18:51 +0800
-Message-ID: <20261201122055.269577-4-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
-References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4961606A31A;
+	Tue,  1 Dec 2026 12:22:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4961606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from xuhx$hust.edu.cn ( [10.12.171.161] ) by ajax-webmail-app1
+ (Coremail) ; Tue, 1 Dec 2026 20:22:46 +0800 (GMT+08:00)
+Date: Tue, 1 Dec 2026 20:22:46 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
+To: perex@perex.cz, tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: ASoC: intel: atom: SST: log the byte-stream message  header before
+ handing it to the dispatch queue (UAF)
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
+ 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
+In-Reply-To: <2026102727-data-sequel-ce41@gregkh>
+References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
+ <2026102727-data-sequel-ce41@gregkh>
+X-CM-CTRLMSGS: =?B?svtdlTiH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,42 +56,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <71ce0826.4b7e.1a2318eb8f6.Coremail.xuhx@hust.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:IAEQrMBGj9AWvA5rNO40AA--.13825W
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAQIIB2sOUnRQ0AAAsP
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-An SK_MSG program can pop the whole message with bpf_msg_pop_data() and
-then redirect it with BPF_F_INGRESS. tcp_bpf_send_verdict() does not
-check for that and calls bpf_tcp_ingress() with nothing to send. Its
-do-while loop still walks the empty ring, charges zero bytes and queues
-a zero sized sk_msg on the peer's ingress_msg.
-
-__sk_msg_recvmsg() hits the zero length element first, returns -EFAULT
-and never dequeues it, so every later message on that socket sits
-behind it and recvmsg() keeps failing. Only tearing down the psock gets
-rid of it.
-
-Return early from bpf_tcp_ingress() when the message is empty. SK_PASS
-and egress redirect already send nothing in that case.
-
-Fixes: 5d609ba26247 ("bpf, sockmap: Several fixes to bpf_msg_pop_data")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- net/ipv4/tcp_bpf.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index e59103e77aa5f..7191b95c7b1c7 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -39,6 +39,9 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 	struct sk_msg *tmp;
- 	int i, ret = 0;
- 
-+	if (!msg->sg.size)
-+		return 0;
-+
- 	tmp = kzalloc_obj(*tmp, __GFP_NOWARN | GFP_KERNEL);
- 	if (unlikely(!tmp))
- 		return -ENOMEM;
--- 
-2.43.0
-
+c3N0X3NlbmRfYnl0ZV9zdHJlYW1fbXJmbGQoKSAoc291bmQvc29jL2ludGVsL2F0b20vc3N0L3Nz
+dF9zdHJlYW0uYykKaGFuZHMgaXRzIHN0cnVjdCBpcGNfcG9zdCB0byB0aGUgZGlzcGF0Y2ggcXVl
+dWUgd2l0aApzc3RfYWRkX3RvX2Rpc3BhdGNoX2xpc3RfYW5kX3Bvc3QoKSBhbmQgdGhlbiBrZWVw
+cyBkZXJlZmVyZW5jaW5nIGl0cwpsb2NhbCBtc2cgcG9pbnRlciBpbiBhIGRldl9kYmcoKSAtLSBi
+dXQgb3duZXJzaGlwIHdhcyB0cmFuc2ZlcnJlZCBhdApoYW5kLW9mZjogc3N0X3Bvc3RfbWVzc2Fn
+ZV9tcmZsZCgpIHVuY29uZGl0aW9uYWxseSBrZnJlZSgpcyB0aGUgbWVzc2FnZQppdCBkZXF1ZXVl
+cyAoc3N0X2lwYy5jOjE3NC0xNzUpLCBhbmQgaXQgZG9lcyBzbyBzeW5jaHJvbm91c2x5IG9uIHRo
+ZQpoYW5kLW9mZiBjYWxsIHdoZW4gdGhlIElQQ1ggcmVnaXN0ZXIgaXMgZnJlZS4gIFdpdGggZHlu
+YW1pYyBkZWJ1ZwplbmFibGVkIGZvciB0aGlzIGNhbGxzaXRlIChvciBhbnkgYnVpbGQgd2hlcmUg
+ZGV2X2RiZyBldmFsdWF0ZXMgaXRzCmFyZ3VtZW50cyksIGV2ZXJ5IGJ5dGUtY29udHJvbC9taXhl
+ciBwYXJhbWV0ZXIgd3JpdGUgdG8gdGhlIFNTVCBEU1AgaXMKYSB1c2UtYWZ0ZXItZnJlZSByZWFk
+IG9mIHRoZSBmcmVlZCBoZWFkZXIuICBXaGVuIHRoZSBJUENYIHJlZ2lzdGVyIGlzCmJ1c3kgdGhl
+IG1lc3NhZ2Ugc3RheXMgcXVldWVkIGFuZCBpcyBmcmVlZCBieSB0aGUgZG9uZS1pbnRlcnJ1cHQK
+d29ya3F1ZXVlIChzc3RfcHJvY2Vzc19wZW5kaW5nX21zZywgc3N0LmM6MTkzKSBvciBhIGNvbmN1
+cnJlbnQgc2VuZGVyLApzbyB0aGUgcmVhZCByYWNlcyB0aGF0IGZyZWUgaW5zdGVhZC4KClRoZSBz
+aWJsaW5nIGNvbnN0cnVjdG9yIHNzdF9wcmVwYXJlX2FuZF9wb3N0X21zZygpIChzc3RfcHZ0LmMp
+IGxvZ3MgdGhlCnNhbWUgaGVhZGVyICpiZWZvcmUqIHBvc3RpbmcgLS0gdGhpcyBjYWxsc2l0ZSBp
+cyB0aGUgb2RkIG9uZSBvdXQuCgpWZXJpZmllZCBzdGF0aWNhbGx5IGFnYWluc3QgbWFpbmxpbmUg
+Ny4zICh0aGUgYXVkaXRlZCBmaWxlIGlzCmJ5dGUtaWRlbnRpY2FsIHRvIHRoZSB0ZXN0ZWQgdHJl
+ZSwgYWxzbyBleGlzdHMgaW4gNy40IHJjNSk6IHRoZSBvd25lcnNoaXAgdHJhbnNmZXIsIHRoZQpr
+ZnJlZS1hZnRlci11bmxvY2sgYXQgc3N0X2lwYy5jOjE3My0xNzUgaW4gYm90aCB0aGUgZnJlZS1i
+dXN5IGFuZApmcmVlLWlkbGUgcGF0aHMsIGFuZCB0aGUgcG9zdC1oYW5kLW9mZiBkZXZfZGJnIGF0
+IHNzdF9zdHJlYW0uYzoyMDQtMjA1LgpObyBkeW5hbWljIHJlcHJvZHVjZXIgaXMgYXR0YWNoZWQ6
+IHJlYWNoaW5nIHRoaXMgY29kZSByZXF1aXJlcyBMUEUKYXVkaW8gKE1lcnJpZmllbGQvQmF5dHJh
+aWwvQ2hlcnJ5dHJhaWwpIGhhcmR3YXJlIHdpdGggdGhlIFNTVCBmaXJtd2FyZQpydW5uaW5nLCB3
+aGljaCBRRU1VIGNhbm5vdCBlbXVsYXRlOyBldmVyeSBtaXhlci9ieXRlLWNvbnRyb2wgLnB1dCBv
+Zgp0aGUgU1NUIGRyaXZlciBmdW5uZWxzIHRocm91Z2ggc3N0X2ZpbGxfYW5kX3NlbmRfY21kKCkg
+LT4Kc3N0X3NlbmRfYnl0ZV9zdHJlYW0oKSAtPiB0aGlzIGZ1bmN0aW9uLCBzbyB0aGUgcmVhZCB0
+cmlnZ2VycyBvbgpyb3V0aW5lIHZvbHVtZS9tdXRlL3BhcmFtZXRlciBjaGFuZ2VzIG9uY2UgdGhl
+IGRlYnVnIGNhbGxzaXRlIGlzCmVuYWJsZWQgKGVjaG8gJ2ZpbGUgc3N0X3N0cmVhbS5jIGxpbmUg
+MjA0ICtwJyA+Ci9zeXMva2VybmVsL2RlYnVnL2R5bmFtaWNfZGVidWcvY29udHJvbCkuICBJbXBh
+Y3QgaXMgYW4KaW5mb3JtYXRpb24tZGlzY2xvc3VyZS1mbGF2b3JlZCBVQUYgcmVhZCAoNCBieXRl
+cyBvZiBhIGZyZWVkIHNsYWIKb2JqZWN0IHByaW50ZWQgdG8gdGhlIGxvZzsgS0FTQU4vS0ZFTkNF
+IHJlcG9ydCBpdCBhcwpzbGFiLXVzZS1hZnRlci1mcmVlKSwgbm90IGEgd3JpdGUgcHJpbWl0aXZl
+LgoKVGhlIGRldGFpbGVkIGRlc2NyaXB0aW9uOgoKKiBUZXN0IGVudmlyb25tZW50IC8gYWZmZWN0
+ZWQgdmVyc2lvbiAoc3RpbGwgZXhpc3QgaW4gNy40IHJjNSkKCiAgQW5hbHlzaXMgYWdhaW5zdCBM
+aW51eCA3LjMuMCAodmFuaWxsYSBtYWlubGluZSB0cmVlOyB0aGUgYXVkaXRlZAogIGZpbGUgc291
+bmQvc29jL2ludGVsL2F0b20vc3N0L3NzdF9zdHJlYW0uYyBpcyBieXRlLWlkZW50aWNhbCBiZXR3
+ZWVuCiAgdGhlIGFuYWx5c2lzIHRyZWUgYW5kIDcuMykuICBUaGUgcGF0dGVybiBwcmVkYXRlcyA3
+LjM7IGxpbmUgbnVtYmVycwogIGJlbG93IGFyZSBmcm9tIDcuMy4gIER5bmFtaWMgcmVwcm9kdWN0
+aW9uIHJlcXVpcmVzIE1lcnJpZmllbGQvCiAgQmF5dHJhaWwvQ2hlcnJ5dHJhaWwgU1NUIGhhcmR3
+YXJlLCB3aGljaCB0aGUgcmVwb3J0aW5nIGVudmlyb25tZW50CiAgY2Fubm90IHByb3ZpZGU7IHRo
+ZSBkZWZlY3QgYW5kIGZpeCBhcmUgcHVyZWx5IHNvdXJjZS1sZXZlbC4KCiogTWVjaGFuaXNtCgog
+IC0gc3N0X2FkZF90b19kaXNwYXRjaF9saXN0X2FuZF9wb3N0KCkgKHNzdF9wdnQuYzozNjItMzcx
+KSBhcHBlbmRzCiAgICBtc2cgdG8gc3N0LT5pcGNfZGlzcGF0Y2hfbGlzdCB1bmRlciBpcGNfc3Bp
+bl9sb2NrLCByZWxlYXNlcyBpdCBhbmQKICAgIGNhbGxzIHNzdC0+b3BzLT5wb3N0X21lc3NhZ2Uo
+c3N0LCBOVUxMLCBmYWxzZSk7CiAgLSBzc3RfcG9zdF9tZXNzYWdlX21yZmxkKCkgKHNzdF9pcGMu
+YzoxMTYtMTc3KTogd2hlbiB0aGUgSVBDWCBidXN5CiAgICBiaXQgaXMgY2xlYXIgaXQgZGVxdWV1
+ZXMgdGhlIG1lc3NhZ2UgKGxpc3RfZGVsIGF0IDoxNTgpLCBwb3N0cyBpdCwKICAgIHJlbGVhc2Vz
+IGlwY19zcGluX2xvY2sgKDoxNzMpIGFuZCBrZnJlZSgpcyBtc2ctPm1haWxib3hfZGF0YSBhbmQK
+ICAgIG1zZyAoOjE3NC0xNzUpIGJlZm9yZSByZXR1cm5pbmcgLS0gc28gYWZ0ZXIKICAgIHNzdF9h
+ZGRfdG9fZGlzcGF0Y2hfbGlzdF9hbmRfcG9zdCgpIHJldHVybnMsIHRoZSBjYWxsZXIncyBtc2cK
+ICAgIHBvaW50ZXIgaXMgYWxyZWFkeSBkYW5nbGluZzsKICAtIHdoZW4gdGhlIGJ1c3kgYml0IGlz
+IHNldCB0aGUgbWVzc2FnZSBzdGF5cyBxdWV1ZWQgKDoxNDktMTUzKSBhbmQKICAgIGlzIGZyZWVk
+IGxhdGVyIGJ5IHNzdF9wcm9jZXNzX3BlbmRpbmdfbXNnKCkgKHF1ZXVlZCBieSB0aGUKICAgIGRv
+bmUtaW50ZXJydXB0IGF0IHNzdC5jOjczKSBvciBieSBhbnkgY29uY3VycmVudCBzZW5kZXIsIHJh
+Y2luZwogICAgdGhlIGNhbGxlcidzIHJlYWQ7CiAgLSBzc3Rfc2VuZF9ieXRlX3N0cmVhbV9tcmZs
+ZCgpIChzc3Rfc3RyZWFtLmM6MjAzLTIwNSkgbm9uZXRoZWxlc3MKICAgIGV2YWx1YXRlcyBtc2ct
+Pm1yZmxkX2hlYWRlci5wLmhlYWRlcl9sb3dfcGF5bG9hZCBhZnRlciB0aGUKICAgIGhhbmQtb2Zm
+LgoKKiBUcmlnZ2VyIG1vZGVsCgogIEFueSBTU1QgbWl4ZXIvYnl0ZS1jb250cm9sIHdyaXRlICh2
+b2x1bWUsIG11dGUsIERTUCBwYXJhbWV0ZXJzIC0tCiAgYWxsIGZ1bm5lbCB0aHJvdWdoIHNzdF9m
+aWxsX2FuZF9zZW5kX2NtZCgpIGF0CiAgc291bmQvc29jL2ludGVsL2F0b20vc3N0LWF0b20tY29u
+dHJvbHMuYykgd2l0aCB0aGUgZHluYW1pYy1kZWJ1ZwogIGNhbGxzaXRlIGVuYWJsZWQsIG9yIGEg
+a2VybmVsIGJ1aWx0IHdpdGggREVCVUcuICBObyBzcGVjaWFsCiAgcHJpdmlsZWdlcyBiZXlvbmQg
+YWNjZXNzIHRvIHRoZSBzb3VuZCBjYXJkIGRldmljZSBub2Rlcy4gIEtBU0FOCiAgY2xhc3NpZmll
+cyBpdCBhcyBzbGFiLXVzZS1hZnRlci1mcmVlIChyZWFkKS4KCiogRml4IChmdWxsIHBhdGNoIGJl
+bG93KQoKICBMb2cgdGhlIGhlYWRlciBiZWZvcmUgdGhlIGhhbmQtb2ZmIChtYXRjaGluZyB3aGF0
+CiAgc3N0X3ByZXBhcmVfYW5kX3Bvc3RfbXNnKCkgYWxyZWFkeSBkb2VzIGF0IHNzdF9wdnQuYzoy
+MTgtMjE5KSBhbmQKICBuZXZlciB0b3VjaCBtc2cgYWZ0ZXIgc3N0X2FkZF90b19kaXNwYXRjaF9s
+aXN0X2FuZF9wb3N0KCkuICBUaGUKICBwYXRjaCBpcyB3cml0dGVuIGFnYWluc3QgNy40IHJjNS4K
+CiogUGF0Y2gKCi0tLSBhL3NvdW5kL3NvYy9pbnRlbC9hdG9tL3NzdC9zc3Rfc3RyZWFtLmMKKysr
+IGIvc291bmQvc29jL2ludGVsL2F0b20vc3N0L3NzdF9zdHJlYW0uYwpAQCAtMjAwLDkgKzIwMCwx
+MiBAQAogCQl9CiAJfQogCi0Jc3N0X2FkZF90b19kaXNwYXRjaF9saXN0X2FuZF9wb3N0KHNzdF9k
+cnZfY3R4LCBtc2cpOwoKCiAJZGV2X2RiZyhzc3RfZHJ2X2N0eC0+ZGV2LCAibXNnLT5tcmZsZF9o
+ZWFkZXIucC5oZWFkZXJfbG93X3BheWxvYWQ6JWQiLAogCQkJbXNnLT5tcmZsZF9oZWFkZXIucC5o
+ZWFkZXJfbG93X3BheWxvYWQpOworCXNzdF9hZGRfdG9fZGlzcGF0Y2hfbGlzdF9hbmRfcG9zdChz
+c3RfZHJ2X2N0eCwgbXNnKTsKIAogCWlmIChieXRlc19ibG9jaykgewogCQlyZXQgPSBzc3Rfd2Fp
+dF90aW1lb3V0KHNzdF9kcnZfY3R4LCBibG9jayk7CgoKCiAgUGxlYXNlIGtlZXAgbWUgaW4gQ2M7
+IEkgYW0gbm90IHN1YnNjcmliZWQgdG8gdGhlIGxpc3RzLgoKUmVnYXJkcywKSGFueGlhbmcgWHUK
+eHVoeEBodXN0LmVkdS5jbgo=
