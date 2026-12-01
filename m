@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118370;
-	b=i5US8ho/dcSpj0tufeS0Ej2u6POVHJ1ZjPKyPhCalWgelwHN8FExvkqDGMH8VJFUBDS/
-	 oZRdIxorRJkIwCuKGxe8gVbwGWbkoiTGylrLxM7rrTQJXI8SVDr5KPe2i2XFZzqde4uAu
-	 bJrOAsoH/XWn1mnfYLdkEZgsP6nbTjJRbp9jd1gBzQVCd6V7ar3skwqSM/v6g8MLAw9YE
-	 qKy6ndOaa4XfdwjD9Zi2+ZzBhq0N7TKR7Fa8UNij8yKOXaxFiMWjussnjJzm4/ir01SZr
-	 i21YA+3KG8yhm1nbBGcGWDmq1BUnfHW3xwTI+yveAnaYv/CH3PRceR82QlzPaThRxtA==
+	t=1796118376;
+	b=dyO4VgOOG0UgLnu0rGAtWZ6P/435rTKSN8jd6pdpnnagKQWDAU1vO/zlFNoZhPb/vXCM
+	 tIWw/nTUvMMESS26BbqiRWh32kuIyoImfS2Wqtf0bUA8zOG6cAMkv2jKv/jdehk7l0GCn
+	 20uGBYhQCvv04qne7d5Eo/Vr5fYd8CNUCu9f4V0GsepnOcjnVbD4IMlkVa2rtFKvMh0YD
+	 4kbQFTWphX57vGneTp84ty7M/hjNz1A0r+GtuQT6KMPHhcjOkYzMDTSoG2HTb7T7S8W0+
+	 YivFjSGF2jWm3YGDVH+szo4KVmKRRiLK14i3n3YklSB2a41AekoArzDXYDusfLsIuSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118370;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=N4N3X/bz2fbMOGRtaO3LeMJ9hZ3vYTJKofhsX6470t0=;
-	b=MaDYheTayKdNBKluC9vEeJOMECwl9p+6JHOCuivEZqN35/gY/rqtBAm3ytGH4g8USRlJ
-	 BckxcMZcVE3piNnmi3xUMy6r616AweWatihabXuS3IFC8PPaiGCWVRgq8U+WQqAkoJhBJ
-	 QPja9Is1xAryyO2ykMaFJFgOimwWqlQ74PBiODiKXs/aAIWt9nKN0tdMOyDW47+I+jQ8n
-	 /oZD6WlFPNO5MHoMdnrDWZadcxENnq2+OIjXbm1BJ7vgVQR3HC9+WO/5d5N/Eu5R70Gmm
-	 BsVE6a9QiAEUt9gnnE1KwIUs5BixSONOZkYZIVVWUK1tIM3EMqFYY3LsP++L2F74YPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118376;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=19LMjn8Zgh8YD6gw5NtODr8zZxyfr6f6qPbfU3612mg=;
+	b=CPP3KfqNPWGiq8+d0r/vTf1KCUXVzen6tKW8Jw87ogmG6iaxvS8GWiyvoIkU2PAruNyU
+	 spjQm+vTRzE5eUTEqtB+4pvrH1x3UE9Hkk5PAHJnOk45RFfmDvSSsAlNam5U5yxSAHOOA
+	 4OT7yieJeaNSOUN5HbhIO7U2EBSzwIArdzaWulgqvkr1eAQVF2McTFVbdpEqcR/4hYInZ
+	 UU1ow5p2pP/nFw/JCos96OW9sxWWonsNxhip4IVe2ZVls5w9IzFRatI6ysFirgkxtopSw
+	 rQpbUl1ijRZj533u4bPxMul4/FLFWjkHKhn3g/Iwb9wpDhEUiNMs4IoPU7hzbOKflRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=avPvorDK;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1zzNJsZ;
+	arc=none smtp.remote-ip=95.215.58.108
+Received: from mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C24B606A33C;
-	Tue,  1 Dec 2026 09:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C24B606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349D6606A6BA
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 349D6606A6BA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=avPvorDK
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B19ixpfF4146949, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1796118299;
-	bh=N4N3X/bz2fbMOGRtaO3LeMJ9hZ3vYTJKofhsX6470t0=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=avPvorDKdTYMQ9DOrNZwAOiQsgGg+DjyO3qh5Z4GwgDNVuW2nvsVuCcWhd8DP9oEp
-	 fVQfwVqcoY4QlgwJUQEZt72rTsX5C7dUKeE1BBqZ1JVzPizYEsTJHHg/Jb02CBihgH
-	 IXH34kkZtGb8X0/hY8mSm0buwgn6BB8re6cjaVUsGqCv19Co98mlu5dAjmB9hkSDI4
-	 QbVzxx+1XeOnucGhq/9j+uWxH0Tb6ujq7CvlggG6L9JGRsXgziCeGhD72KoQAfeiu1
-	 5JczYiX/0iFdJyEPSv+qvYb9ass4yNUDEPEw/4ja1Kpts1Nmpw/1nICp8Wo/AgiYyW
-	 U15o1FMhIb8FQ==
-Received: from RS-EX-MBS1.realsil.com.cn ([172.29.17.101])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B19ixpfF4146949
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 17:44:59 +0800
-Received: from RS-EX-MBS1.realsil.com.cn (172.29.17.101) by
- RS-EX-MBS1.realsil.com.cn (172.29.17.101) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 17:44:58 +0800
-Received: from 172.29.37.154 (172.29.37.152) by RS-EX-MBS1.realsil.com.cn
- (172.29.17.101) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 1 Dec 2026 17:44:58 +0800
-From: javen <javen_xu@realsil.com.cn>
-To: <andrew@lunn.ch>, <hkallweit1@gmail.com>, <linux@armlinux.org.uk>,
-	<davem@davemloft.net>, <edumazet@google.com>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <nb@tipi-net.de>, <maxime.chevallier@bootlin.com>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<daniel@makrotopia.org>, <vladimir.oltean@nxp.com>, Javen
-	<javen_xu@realsil.com.cn>
-Subject: [PATCH net-next v5 1/4] net: ethtool: tsconfig: allow selecting a provider
-Date: Tue, 1 Dec 2026 17:44:51 +0800
-Message-ID: <20261201094454.1150-2-javen_xu@realsil.com.cn>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261201094454.1150-1-javen_xu@realsil.com.cn>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1zzNJsZ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=eiTOdLpZ+u1sA5TxtcTuxu17HITtnZ6WVpyBl6tCtQQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118373; v=1; x=1796723173;
+ b=a1zzNJsZFMaNMor49OAzWol0hUAc1cuPztNOClgnslH+lwE+kFDfbgEDsLFudI3Npeco1u1Q
+ E6ydFrNLE+azKONNeXWIlJr93KVobzP/w6s4utcLGgC++4l92AWDixRylG2nRKUXHpHiyDrVCjx
+ KjQNqNMskTTQ6yOMRrMtE6mg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7079dd1b20096a9f;
+	Tue, 01 Dec 2026 09:46:13 +0000
+X-Mizu-Trace-ID: 7079dd1b20096a9f
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Date: Tue, 01 Dec 2026 17:45:51 +0800
+Subject: [PATCH 1/2] i2c: add subsys_i2c_driver() macro
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,68 +59,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
+References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
+In-Reply-To: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
+To: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Support Opensource <support.opensource@diasemi.com>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-i2c@vger.kernel.org, mfd@lists.linux.dev, 
+ patches@opensource.cirrus.com, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.14.3
 
-From: Javen <javen_xu@realsil.com.cn>
+From: Peng Fan <peng.fan@nxp.com>
 
-A hwtstamp provider can obly ne selected with ETHTOOL_MSG_TSCONFIG_SET
-when the device already has an active time stamping source: a MAC
-implementing ndo_hwtstamp_set(), a PHY flagged as default_timestamp, or
-a previously selected dev->hwprov.
+Add subsys_i2c_driver() and subsys_i2c_driver_probe() macros so that
+I2C drivers registered at the subsys_initcall() level can avoid the
+open-coded init/exit boilerplate.
 
-This patch makes it possible to select a PHY time stamper on a MAC
-without time stamping support. New phy drivers are expected to reply on
-dev->hwprov rather than default_timestamp.
+subsys_i2c_driver() replaces subsys_initcall() plus module_exit() for
+drivers that need an unregister path. subsys_i2c_driver_probe() replaces
+subsys_initcall() for drivers without an exit callback.
 
-Signed-off-by: Javen <javen_xu@realsil.com.cn>
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
-Changes in v5:
- - new file.
----
- net/ethtool/tsconfig.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ include/linux/i2c.h | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
-index 2db0e7ba8b9f..9c983666a1b0 100644
---- a/net/ethtool/tsconfig.c
-+++ b/net/ethtool/tsconfig.c
-@@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
- 	struct hwtstamp_provider *hwprov = NULL;
- 	struct net_device *dev = req_base->dev;
- 	struct nlattr **tb = info->attrs;
-+	bool has_hwts;
- 	int ret;
+diff --git a/include/linux/i2c.h b/include/linux/i2c.h
+index 6a847fc88d25..f26bb2e0ba0d 100644
+--- a/include/linux/i2c.h
++++ b/include/linux/i2c.h
+@@ -915,6 +915,29 @@ void i2c_del_driver(struct i2c_driver *driver);
+ #define i2c_add_driver(driver) \
+ 	i2c_register_driver(THIS_MODULE, driver)
  
- 	if (!netif_device_present(dev))
- 		return -ENODEV;
- 
--	if (!dev->netdev_ops->ndo_hwtstamp_set &&
--	    !phy_is_default_hwtstamp(dev->phydev) &&
--	    !netdev_ops_lock_dereference(dev->hwprov, dev))
-+	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
-+		   phy_is_default_hwtstamp(dev->phydev) ||
-+		   netdev_ops_lock_dereference(dev->hwprov, dev);
-+	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
- 		return -EOPNOTSUPP;
- 
- 	if (tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER]) {
-@@ -411,9 +413,12 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
- 		/* Disable current time stamping if we try to enable
- 		 * another one
- 		 */
--		ret = dev_set_hwtstamp_phylib(dev, &zero_config, info->extack);
--		if (ret < 0)
--			goto err_free_hwprov;
-+		if (has_hwts) {
-+			ret = dev_set_hwtstamp_phylib(dev, &zero_config,
-+						      info->extack);
-+			if (ret < 0)
-+				goto err_free_hwprov;
-+		}
- 
- 		/* Change the selected hwtstamp source */
- 		__hwprov = rcu_replace_pointer(dev->hwprov, hwprov,
++/*
++ * subsys_i2c_driver() - Helper macro for i2c drivers that don't do anything
++ * special in module init/exit but need to register earlier, at
++ * subsys_initcall level, when built in.  This eliminates a lot of
++ * boilerplate.  Each driver may only use this macro once, and calling it
++ * replaces subsys_initcall() and module_exit().
++ */
++#define subsys_i2c_driver(__i2c_driver) \
++	subsys_driver(__i2c_driver, i2c_add_driver, i2c_del_driver)
++
++/*
++ * subsys_i2c_driver_probe() - Helper macro for drivers that don't do
++ * anything special in driver register and have no exit, but need to register
++ * earlier, at subsys_initcall level. This eliminates some boilerplate.  Each
++ * driver may only use this macro once, and using it replaces subsys_initcall.
++ */
++#define subsys_i2c_driver_probe(__i2c_driver)	\
++static int __init __i2c_driver##_init(void)	\
++{ \
++	return i2c_add_driver(&__i2c_driver);	\
++} \
++subsys_initcall(__i2c_driver##_init)
++
+ static inline bool i2c_client_has_driver(struct i2c_client *client)
+ {
+ 	return !IS_ERR_OR_NULL(client) && client->dev.driver;
+
 -- 
-2.43.0
+2.56.0
 
