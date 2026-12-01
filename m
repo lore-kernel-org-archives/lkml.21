@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157043;
-	b=oHodxhYABpTTfMAPBaYSZZmMUzWcsCpWSB/Im+SJLgatq9FofRmzxum+pWZS9yTMQc2v
-	 4BLZziTmP3EYjlj0XDt8V0oCPqm5brxrVsmWanfP31NFBmsTItVRB70e1IFwhwP/H8FdH
-	 X3LNdiqicaJZqxlDh0RnBMJjVOJsyV9lLdVylH3FenbMe+mtJ8rD5clHw36ed2jJRgdtk
-	 5fCDCtll7Ee/fCZFc/mFYjzT2cswGb7rUaKFDtxv6qqh1Vid6oHs6DTTETfbXAjIyvHcD
-	 ozn0ak63ND+/Pp5UI4P2PuTvOsupxq2NA/RdMnmqtqYdZo6LEfnyNV4o0Ztevm2U6tA==
+	t=1796157067;
+	b=bV2MpmmdxOScZzgjSEIiAEYPtUWaV/sk9deEQRKv/afsJxe0dZ+99KZetvuiGzZvXna/
+	 96INJRi+C0jyiR41i9sqnqy6bKAvLsh62ImEhT0F73RqL5FpOBLSrLHw9LvHkfhtrURBK
+	 Vprw83DTLV4YCed04z+TJ3p/HoWYCh5wc/gzk8O8CDNim3aBnzjDk4ljFXtELlYmgSor1
+	 t9jJz3YcQlo1rVyRtEcYpkOylvlCB6E0S68l8pSAgf89wcqtFbgaXXFCvULRvvKT2rSf6
+	 GAalNbfXAAYHg5/CGYyynQG4Un+3JrUbcKgiud3w8btBaIGX/vrQRMvRf5fb2Z5ha2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157043;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ABa35+Jwz5+Iems7oO20yNN6ha6HVYXdK+F05Zcwbxk=;
-	b=pDNYJ7AVxuWLjfL0bBiwFX9R3ONo5cJ3hMws51p8po+CkyNa4xki6ZG25cRXsmWAXLqF
-	 TD/VI+lvGO65KHrI8rmPmnjTB1m4vhIC3NjJA0dlasRb36noRZNwKZObsPK3SuaI/CS0b
-	 1u6tWY5l5Y14dPRS1N2lgDNq03+wTjDA6g8y4A4+/f36KX1ORsE9qK4PRlVX/yQsPUOBJ
-	 ivfaMMyQINf8jO8ppgcKAPei2tA4nRl03flkO+sS0o6x05odCFFBZV4P7X0nT8SAiqa8e
-	 89h3RXr4oYYlthNhSqNS6aLn8vOtG6FKgNXfhp13lzYjWB+SyMTVs9MQieDuqNrsBAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157067;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=60mspwL0xluomcwGcBRdO1MT8PK3+QtT6g0vBtTGEGE=;
+	b=bubwDZI5VMTt9MpZuAy8zM3F++ferIV+9CR3SGP8t1WxeFWoVZyfprCxwlb1dbWAhAGL
+	 ZCSIcHr2j13XKs4FasqnCUJjsBax3hvwA7XO1mVdVcj2z06bmPfvFXLAL8j3aUrqgSetV
+	 p6487kEDgcdFJ0z0HJubFVzs/Tb/rmZLHgOCQM5VBGWuQN2EyLeifHr2dOQBXpuTJCIG8
+	 AM3PbdGr/KPI52A2E2QjQf188zvYg8AB4keJbjucXjAnZbiTycJIhAaCQlfmJ8bjYT4nz
+	 atG3AFQJAOh4gNuCVIskpJveWuF4kZp5vX/xn3hSsbi9fKoJwgMRSj6+7pEd+34KIMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ny1CFJK8;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3AF30606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:30:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xHshdCha;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9007F606A31A;
+	Tue,  1 Dec 2026 20:31:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9007F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ny1CFJK8
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7CCFF152B;
-	Tue,  1 Dec 2026 12:30:39 -0800 (PST)
-Received: from [10.57.72.26] (unknown [10.57.72.26])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 740403F86F;
-	Tue,  1 Dec 2026 12:30:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796157042; bh=XQRv3unmwRdg+nVES7TYVz1RunV2rwLdo9RfSvbQq2Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ny1CFJK80f+CkfPLbRjVfBDUOAdVMNBJYnCUvjgRpQpjFUord+d3WZARQ6kLCLTL+
-	 ICFoXHMZJzzLqqcgbPkz2G/2cQPpPNZs9Zwvj3UovRnjW4/8wvW6c6Meeh1Oz4OZk6
-	 RiLMB87s4VJVfTv6JFyR/OaoqtUdu9fBwokOw63E=
-Message-ID: <2ca7331a-68b0-4751-a014-f430782e34ca@arm.com>
-Date: Tue, 1 Dec 2026 20:30:38 +0000
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xHshdCha
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id DF30041041;
+	Tue,  1 Dec 2026 20:30:57 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id C62D820027;
+	Tue,  1 Dec 2026 20:30:55 +0000 (UTC)
+Date: Tue, 1 Dec 2026 15:30:54 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, kernel-team@android.com,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 00/21] tracing/remotes: Add printk, dump_on_panic and
+ boot parameters
+Message-ID: <20261201153054.0d4089ff@gandalf.local.home>
+In-Reply-To: <aw2VWByW1hJel7MC@google.com>
+References: <20261124152845.2233401-1-vdonnefort@google.com>
+	<20261125160106.01c468e2@gandalf.local.home>
+	<awiSEPZdfQog3o-k@google.com>
+	<aw2VWByW1hJel7MC@google.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,86 +64,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] iommu/dma: Add helper for coherent devs without
- swiotlb
-To: Joe Damato <joe@dama.to>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261106175745.3362057-1-joe@dama.to>
- <20261106175745.3362057-2-joe@dama.to>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261106175745.3362057-2-joe@dama.to>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 556gr1rai16dq8ma94i43iwgf54o6tc1
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: C62D820027
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+2FoqJqBE+071MQxhdCc3OUcbHiHIP5VQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=60mspwL0xluomcwGcBRdO1MT8PK3+QtT6g0vBtTGEGE=; b=xHshdChaBL+Nj6P64yBjnNDdx4Nc9ZI7ptINAouPVp6TAUWZyHhFaZtJIpQ8b6R58gxNa0vG4K51BNvJfZDIkkcFb45XtBIq7wEWyXP9qRutOJjR06+B/vadNQJOb73Uuhyhrip24+3k+BZaYEZq1YRzzExMqDYjsWR7nK0ic1I=
+X-HE-Tag: 1796157055-289809
+X-HE-Meta: U2FsdGVkX1+55J6PF+6eMH32FW91NsUDKBGCD0AA0XUAt6psfH/zKOnteYktuRxpOcal1ls/fr4M3w7zV0JFYlQxWkAYH2vSoeNCjhdSfWnbb3g9xWR0mqs7FO2qIhF7d/8teAX9UAQLSdzEWQXwP6oZ0Dq+yAKw3cSyrt2ArOWkTyyOlmkQbPRUiHdE4xc/WIGE+UBasJGtUVvbsAsZneD4Yk+pgpU8ac4SkD+J8G+aLHEIScibt4eU4rOxFpQY3qU92q/F4wVI9YRxoZafWGvEv3KItlUX/JfJWlFvfL9HdVJBCtKha1txbfEE2s96l0B2Mc5/hRTz4rV6+vIwp0Smf72s12t8tfNM48L4klzEB0R0V8dIbA==
 
-On 2026-11-06 5:57 pm, Joe Damato wrote:
-> Factor out some repeated logic which checks if a device is coherent and
-> if there is a swiotlb.
+On Mon, 30 Nov 2026 15:25:12 +0000
+Vincent Donnefort <vdonnefort@google.com> wrote:
+
+> I have sent the fixes separately [1]
 > 
-> Replace repeated instances of this logic with a call to the helper
-> instead.
+> [1] lore.kernel.org/all/20261130152335.2304881-1-vdonnefort@google.com/
 
-dev_use_swiotlb() itself already contains a frankly confusing number of
-levels of indirection. I guess I can buy the argument for patch #2, but
-please just make it the trivial 2-liner that doesn't obfuscate the
-conditions (and thus correlates even more clearly to those same
-conditions in the map path) i.e.:
+Thanks, but after looking at the entire series, I changed my mind ;-)
 
-@@ -1280,7 +1280,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
-  {
-  	phys_addr_t phys;
-  
--	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
-+	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
-+	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
-  		__iommu_dma_unmap(dev, dma_handle, size);
-  		return;
-  	}
+The series looks fine to me. I think this should be your first test of
+putting together a pull request.
+
+I have a few patches in my ring-buffer queue that I'm going to start
+running my tests on, and when they finish, I'll push it to the
+ring-buffer/for-next branch. Then you can base this series off of that for
+your own pull request.
 
 Thanks,
-Robin.
 
-> 
-> Signed-off-by: Joe Damato <joe@dama.to>
-> ---
->   drivers/iommu/dma-iommu.c | 10 ++++++++--
->   1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-> index 78742aeba932..a25ee287a5ac 100644
-> --- a/drivers/iommu/dma-iommu.c
-> +++ b/drivers/iommu/dma-iommu.c
-> @@ -628,6 +628,12 @@ static bool dev_use_sg_swiotlb(struct device *dev, struct scatterlist *sg,
->   	return false;
->   }
->   
-> +static bool dev_is_coherent_no_swiotlb(struct device *dev, size_t size,
-> +				       enum dma_data_direction dir)
-> +{
-> +	return dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir);
-> +}
-> +
->   /**
->    * iommu_dma_init_options - Initialize dma-iommu options
->    * @options: The options to be initialized
-> @@ -1103,7 +1109,7 @@ void iommu_dma_sync_single_for_cpu(struct device *dev, dma_addr_t dma_handle,
->   {
->   	phys_addr_t phys;
->   
-> -	if (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))
-> +	if (dev_is_coherent_no_swiotlb(dev, size, dir))
->   		return;
->   
->   	phys = iommu_iova_to_phys(iommu_get_dma_domain(dev), dma_handle);
-> @@ -1120,7 +1126,7 @@ void iommu_dma_sync_single_for_device(struct device *dev, dma_addr_t dma_handle,
->   {
->   	phys_addr_t phys;
->   
-> -	if (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))
-> +	if (dev_is_coherent_no_swiotlb(dev, size, dir))
->   		return;
->   
->   	phys = iommu_iova_to_phys(iommu_get_dma_domain(dev), dma_handle);
-
+-- Steve
