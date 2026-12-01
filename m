@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122538;
-	b=OOi2CxAXHaZXkfGZNoLlXl7v4wX7tbDp5luOZU607hyXmgm0+rpYdRgnTe2AZGhA0rv+
-	 teOXVlqJaKpn+S1C5Est6gCigMc/Op7buvQyBgKnlQqhVJwlDn3wh5NWQGA7qquvWx4CK
-	 /dRMbmD88TAj5unvYCBa2i5W/Qu4iJswNs5pq23gexPSi6RFBg1wuQl0neae/esghM7xZ
-	 YCG2UmKUvMbKPRdIRHG17La9X4nuEGwD7T6X147i8+BiNF3u4z13zMKx3b1UQyagdcubo
-	 kzzZhkYHvZyxs4RDU3O6zM80v1mDWYq8z7tvLnvu6Xj1y/YT1U7nAayB+J/0C4pSkbg==
+	t=1796122535;
+	b=DyRz8oMRfaZjHfG1mCihSjvHrJhyfJmjXD8IM4gGJUj4k7ub1zqUWq///sZqAs2xxReV
+	 AB3Aojvif6OA30+nNgNhIKECveBOT7h70d1GAwzalFYH+liBOPjYg8XuWfv1ChoZZGxmf
+	 aSCL8pHTqJ1Bhz/HONZMlIsF80FG5rat5T6w/wrYiGI5p/ubIEhcTPK7IH0WmE603efY0
+	 GIb96WK6TKBKbagWWVPtGyGhCWeAMA57IfnvGbp7x/C2r8n+Y17YfZkLfmPkMepMvmDge
+	 vUYg1NjLD3/H/25Kq7Kl36uUoOLjc2UQ1rIWRTeLQRsjxiXDXcflYDRfY6zufQNJZjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122535;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=FmDsnmbnFrIC7notCCQoZIgdYIOQ6VlXib7+K9zMaDM=;
-	b=g89UXT3kT9UbmRZrW8z/q50tchABZOi+Jziu4dq5pC7dr2L08xNypUFrBg8T08kRPYA2
-	 oRvws4nKag5KqkdsvDfPSDRCDoGc2b54KW1nNTjaNfx7/RMOFLkiu/v3vSHkWgu9j7+KP
-	 QRXnwG6TpT25J37Ttn+XYK4QUG200nJAB4bKJeTnY1giXaS4yLQZRToQnnAD+RSf+Oocp
-	 lFkLC0hWWvcP1TD1kUabJvr0sqOvW1cigrgGlawG0KC19BZ80v/BbXr7WShl/LiGiqRl1
-	 DLw2WP9Y2XGB8LQ/NNVUhn7AXhFjGjWFFyTMl9HTctAso6ES3ZVYVzork41u/PhflXg==
+	bh=endcR5H+rs3vlwpaZPB8084aORzUIZzHqcqHDQsy3d8=;
+	b=dT7b31YbQEDkqisuugdJdQOP+ufpls35qBPRvAhCT2AGmumjSwhvkvKWtUptDOLZTNzR
+	 yXfu6a5/fMa2QK73NwJ59G9eU7UvfNDnUSzFWW/N3rRi3WE8eJQdY5O0HDe9DzatMX0zX
+	 OwzA0Zo8TV+g1FrqvIKn8py80s4HwrcFLt7nGezuiCXcyXD+MMk/mznu+0e8u3uVWEICD
+	 AoV7Gh1BLYcT/CQ2UUX2DgBzYIpsiCYtYgeSlzVdIobTi9FG/T9Lhwm7DD5a7Bh7TeF8/
+	 6GhIHjikFGtDK7Nbd7yzb92EokVAz0v2Bh+E4eYTr9EfHeq06TsOZjcd3zwBJkVmn6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNDOP9n8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OYr/7OxW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C8C606A320;
-	Tue,  1 Dec 2026 10:55:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNDOP9n8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612831F00893;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52CC7606A325;
 	Tue,  1 Dec 2026 10:55:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYr/7OxW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1891F000C1;
+	Tue,  1 Dec 2026 10:55:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122538;
-	bh=FmDsnmbnFrIC7notCCQoZIgdYIOQ6VlXib7+K9zMaDM=;
+	s=k20260515; t=1796122534;
+	bh=endcR5H+rs3vlwpaZPB8084aORzUIZzHqcqHDQsy3d8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JNDOP9n8DXQc9NSilsC5589521Cpr2dPVYnVrYBup+okTZq+/Cx8B8JBI6mly1YFf
-	 2gq0diXsnVxBZtHeYRC82u/FXuY4ZnQmCINIEK+/unJdl2mFp7GIXmKy08jO6ER0tU
-	 +Z/mUnM54wvMlbvyF/KGzZnoR/qNjHXEnDfZWbgcs74lzP06GGWzIPPLyiwt935VWL
-	 PuplElhkXLN9KNrI0m5HRc5nmjDnGEsvyIoHYOiZw47/3SojKqaWJB9a23XGDJHeN/
-	 KbJUq900N737cedQXzY47SZnXQ/PMMFMr2IY50Nh9k7XC4dDYeDfd210ezy+MqQXj6
-	 +ZkdnSiFI5dRA==
+	b=OYr/7OxW3/RaS9T8828DmpCS5jc6PuyjZK+gnMnoDYtS1w4vsEUhKpbetDPhY1qCO
+	 yTtZw3IzhcHuw+QcQcPtvKb7DcEuFuEXSZ9VliEsfzjtQk8+cRod6d5jMHY5YHFVpH
+	 y/UgntireI639IJSyZazVATZrPunhZjzRZbexUnD4cfJ+xXNKN+eV2ecrwuqb4YG3X
+	 20FHqPTYifJt07V8nrqN3lr0pWmXJ6iv4oy9ukLpo34UKHY/Miq36uuo5RBDupjtBc
+	 WJ8o8T9wIqctFk20ANOVWvG3gCO07O5n5JfRNHTJq7rv1/7fQ5c51+lp+jYnde/651
+	 2R+YSWkKf1oOw==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:42 +0000
-Subject: [PATCH RESEND v2 3/8] mmc: sdhci-of-k1: Drop duplicated voltage
- settings
+Date: Tue, 01 Dec 2026 10:54:41 +0000
+Subject: [PATCH RESEND v2 2/8] mmc: sdhci-of-k1: Handle clock probe
+ deferral
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-3-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-2-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
@@ -69,48 +69,52 @@ Cc: Long Wan <long.wan@linux.spacemit.com>,
  linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
  Yixun Lan <dlan@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=984; i=dlan@kernel.org;
- h=from:subject:message-id; bh=3puq5OFtO5HI5QZQ4nL+3Hx/CZvdFgwkQP7kD6RHS3E=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeHTUqbGWU7+NW6qP7ngFvJIe5wM5FazgOO4
- QI3kZdLpmuJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nhxsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=964; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=zBaW7xqGAwC05N1GBJ/yDlDVd6hMVu4PAnZF0n0Oz/4=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeDYHT9S1BLEVSlrH/+0USE/CQnHEAZwklSV
+ g1jFFvVesmJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6ngxsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+3+NQ//YZeBlEQlOe+yQp5Ue03nche4JC8iDLMQXCdJnTYsHLq3YUVBHZDXR
- xOJrzeMJxjMcqXqRKDe9g5oEWr0VsC2KL4418kiI8BRLBq4HMOcrHcAzdB328lk7VEc+/lxSxVF
- ygt2p3zZvisS8H0kKAd/OV4Rg1iEZyUx0swp7nD4flBobd+sSq4yrhfoWHoiDQ5fHZKWg/1NWsq
- kCd845Jk+pT9QDzOlWQ99+0OWfFxFOSNtvxs2yhhEjUayd4K8nQ7Or89ZCNJtW9QJIJOhEVA3Kt
- usxddmXvoBOggioJuDRciFGXDaRnwQgFTdnEmzpEYCCPbooNgx/GaX4oIiJVLdt/kYyng5zYaC/
- soVSQpxg7Hw1E+CW3lWJe8IMJRJyNKZR8lwqTnXb/G73KEI64iNN5PRPe0fLZ+mx7jRIs2f/omx
- wA0NwHeHMk/+16FCWVnjKzHkMyFuzJPZdbNELx4wKlHjOT/pEo+IZ2Fcao5TW3V2wPST9XJefYB
- EGR6XVG9biF1NhFGBpL/FV7mEILa06Lgp75G13MN97zmtj9QExTHgDcokMJ1LI+UOmB58i23iRa
- Xw33yf4hrT0k2eiAizR77pD6h2t+pVmb/i5L15et/X2LlcLwwf+X12KDySG7GPa+epnfWMYeaXY
- 56rSDiXuXHb3wmDniCgJLJN6UVGY4Y=
+ QACgkQMarqR1lNu+2neA//c5AlO/WM8G/aOumRktqoeSnDnrKkoPw7rEuzBJ8FkCm4cG2GUAVLv
+ iTjeuxV9yMJTf2drTCharlOBXVnvVYrxkFA9sYEtXaf/yqZJv6vp4FLyrBVJlISUjoWk6XIBF2U
+ 6om3a6uN4QZpQHYGYqAtcT4Edmj9kEiIjHp0hKXufII0tIHFDa/MG8RKg04/PvxllCVwPOlhJzv
+ vIU+OznCGfHh0d9LGr+zMu41U0qut+i0sKNn/w4HLRF88vCmptwtoHWb82w1s/l7pjZNmQndATV
+ +6Y46RlUb0dak4T4NaNQ0PZTkA3kyKhUho7sovrWMe4W/yfXzi00+VCiqeq8tgW0LJgTkMTNOfc
+ 7k4FFqb9o+i7UdM9T5aqCObzdbiDTgj9DZLlj4pVPfA+H0aGqeTlaV3o9W/5rP+fr1CHA83+MU2
+ h3dhPpYymmylu5LfcqpeXti3ZRNosJRK+e7dLQ7QyUrx72n5pM5+w8pgQFRQjw43eRoTvs/BOYx
+ 1n61Xq49gSdQyZEwEQZ91wo1iXxMbG+RB3PU3T5XM/LO2pjYpBMLGG80uQ3q7Y2st3yEdkFqkIh
+ hcoEDGRSvfOo/pELMGUOkPfA5QtejxZmCJawqyhbGLXzhUNwI9hsm3ind15MM4VtuXZfCrpC7Va
+ 0dDZCu1etRvn965+bIdhzh7aQ7gwe8=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-No need to set 1.8V Signal for non-SDIO hosts, it will duplicate
-what sdhci_start_signal_voltage_switch() already handled there.
+Propagate the error code when clock subsystem isn't ready, so
+it will fallback to proper probe deferral mechanism.
 
 Fixes: e5502d15b0f3 ("mmc: sdhci-of-k1: add support for SpacemiT K1 SoC")
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/mmc/host/sdhci-of-k1.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 68b9958f8683..f86f3636f5a9 100644
+index 9596d79fa97f..68b9958f8683 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -195,9 +195,6 @@ static void spacemit_sdhci_set_uhs_signaling(struct sdhci_host *host, unsigned i
- 		spacemit_sdhci_setbits(host, SDHC_MMC_HS400, SPACEMIT_SDHC_MMC_CTRL_REG);
+@@ -445,11 +445,11 @@ static inline int spacemit_sdhci_get_clocks(struct device *dev,
  
- 	sdhci_set_uhs_signaling(host, timing);
--
--	if (!(host->mmc->caps2 & MMC_CAP2_NO_SDIO))
--		spacemit_sdhci_setbits(host, SDHCI_CTRL_VDD_180, SDHCI_HOST_CONTROL2);
- }
+ 	sdhst->clk_core = devm_clk_get_enabled(dev, "core");
+ 	if (IS_ERR(sdhst->clk_core))
+-		return -EINVAL;
++		return PTR_ERR(sdhst->clk_core);
  
- static void spacemit_sdhci_set_clock(struct sdhci_host *host, unsigned int clock)
+ 	sdhst->clk_io = devm_clk_get_enabled(dev, "io");
+ 	if (IS_ERR(sdhst->clk_io))
+-		return -EINVAL;
++		return PTR_ERR(sdhst->clk_io);
+ 
+ 	pltfm_host->clk = sdhst->clk_io;
+ 
 
 -- 
 2.56.0
