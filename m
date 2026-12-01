@@ -1,47 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154556;
-	b=Z6yQKF+ibq+FNlFbF4B0joaj0YhzT8hMTaYiUdRnh4VLjL8Cko8dXwhL4PYgP3Xh43Ac
-	 Kd5ocCdUdRuT7Jv0EwNeu1tA6HrjI7GdsBJLHSQbcfDA5n5b/DoRTfnzu//J6qaT4lKGf
-	 WqBl/Gku1uxLoWwivhw89bjID/oxfOmdZWB7sfPRRjNtHjN3S9SaLud/9g5fJOL1eYxZU
-	 dteAVqgODOTSBMq/05g+xR/Bv5RxnreFgZB9l/xW0xslSbPoxaCpBtrjanOpglDiZR4bK
-	 26WrU5ivAf9or+ne74TmzVhhd8FfFUJlC2PVT2oH8gqfbwLnAeB+AhhUGp+EMkHrwwg==
+	t=1796154604;
+	b=yYhkQ0LsRu+QsKvscnsutYoOUTR8MxK+s3KZInT/ZeHiRX2M4x82iU2lkSylV8aLGINP
+	 jOVFLh9xK0gdVs7qK68YENVCQ1I7q1yKMXPIUW351WTdVzZ09VdtoPnhh7m48Gn8EeFg6
+	 OWTKPt9xyUAPoXyYFfkVxplSiOB9400UCtYgGNwc+gftAPPQnje3MmCKHV9va3tWz9efg
+	 jszoy6YAfuNP9idZTDpnC1qyR+PR8cAN2aY9bujZNj09a+63z7mKthPzIRsyP4E4Q43zz
+	 6abNDCjLAvZOkUvcrJNh7KEuSCd8bVvs7qdYaGVdhgyUk9TcPojlr6IPYvDp6eUSwdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154556;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Oa1EEP0yZnVJJqP9NrFjF0l233Nb2YoMCFcenuXOTwY=;
-	b=xDGP2ss9iSfaibERMrYioVCDraqC3h/lGej/3+jDY+ozjEckVEkcIX1FE7NgLhGazIaw
-	 tVWsvc/6Lzb7A/ZTtyywgVeyKg4X63W9+dxxSiHtDH93A5YF1VguDBYxskmKgNHmBThZm
-	 f1/CrZwuGJ14aKJ3k7yDcwRfq3lVdbY61Ml4lfOfNQvtUzxfpeDfEA6rfSiEd0oarYwQR
-	 rqcfTNQ5kQdTVP6vt9qFMipqkYJ1cMr96KyyoZW4r+Re4u787nO8JXRatNrGh6LWbjTBQ
-	 KKzCt1/9rMXk16hop1HATcYg+H4VrGV8m89m+eqJmm+SO62Bw06K5PCYNCMs0XhSEGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154604;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=ONnGrQePVqFtqNEnqeO7GAdlnNP8gwF+gHAh2KEpI4Q=;
+	b=xiBpDuPgS5hyP3d/5xdjFrEpQk7Aa+/Ws5SEeYYlyWHiauBbdu9RlWnML4X7ch7wIUI4
+	 Rr2PeH2IBDB6ft4oIKFrsieB6Aoi+F2aMGtnZq4FHyNN8HSXzzE18FcuUjZQpCfpBavja
+	 gFXmcX5WxLIWEZO6s6eD2Jjwew3etd+HsOTIt1LGmgsm7mye4WNC4hVbYqndj8tb00EQU
+	 6CMiK1HwVYHVz6l94xpddBkfvXwpNINYPa3ut7IfIhyAgKQE6YEko0RpqzGr4nsfUf0LS
+	 Ic4DfOEg5V/dKSCsKl0VXiHMl6H/SOsN5bDDPTnRFDsQiLadpTYQbXKUsL0qLw9pUKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAjXnXQF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=wESxg5r4;
+	arc=none smtp.remote-ip=45.157.188.14
+Received: from smtp-bc0e.mail.infomaniak.ch (smtp-bc0e.mail.infomaniak.ch [45.157.188.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72492606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B5F606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7B5F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAjXnXQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7751F000C1;
-	Tue,  1 Dec 2026 19:49:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154556;
-	bh=Oa1EEP0yZnVJJqP9NrFjF0l233Nb2YoMCFcenuXOTwY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LAjXnXQF3kq1C0uBU6DvkzT3HcIV7luUgg2Vizo23qJ9Wm6+v2UPhTgqJDi6SlcJN
-	 ng45tfRSahRdakVn9zzuhEimMpjsVYWMbWM4d4qJ/E+KYMqnubJFBJF6fB6YHSK/Bh
-	 vqUgh5a4vAVPG4h4NK+whR49a4elX51mpMMMIILmwrWJ+X7VugpIE4QLTKATTnebHl
-	 rE7hMbfjw/Q1A9FRDRo+bdrqrxGmcgaSaGUq/gLiSfYIfMRjPykTzWstx3TZh38bAm
-	 E39o0N26WJ1xbWlOBkgB+kExw+RhI+MDgqK+Cb0q1mfB4sCe+ZOeQOH9zEMvSET/V5
-	 X5rlDI+FuNHbQ==
-Message-ID: <ac2bb3d8-1786-4c49-9b46-845dd09738d9@kernel.org>
-Date: Tue, 1 Dec 2026 20:49:11 +0100
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=wESxg5r4
+Received: from smtp-4-0001 (unknown [IPv6:2001:1600:7:10::a6c])
+	by smtp-3-3000 (Postfix) with ESMTPS id 4jfBLW4fNKzQ9J;
+	Tue,  1 Dec 2026 20:49:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796154595;
+	bh=ONnGrQePVqFtqNEnqeO7GAdlnNP8gwF+gHAh2KEpI4Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=wESxg5r4eEnws8OAk6evlKBwn8pLHqGLxY0BsxyPLy0iILngoe36RqPPI0epKJuam
+	 uYpLa/v5aOBWhMR/LodWHESOASbs091hG+tVVdKxgOF85Lw4PmXYl0EIwgS205WZC5
+	 s0ymZz4pp1jHp2G1dADjc4CSUeQtz5R2vwrO1Gms=
+Received: from unknown by smtp-4-0001 (Postfix) with ESMTPA id 4jfBLT1KhSzxJG;
+	Tue,  1 Dec 2026 20:49:53 +0100 (CET)
+Date: Tue, 1 Dec 2026 20:49:52 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: shaos <shawnq1@163.com>
+Cc: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] landlock: restrict opening namespace file descriptors
+Message-ID: <20261201.iev0mael5Ead@digikod.net>
+References: <179566442733.1993761.8053687674090289362@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,261 +68,359 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 1/1] sched: Replace nr_pinned offset hack with a
- dedicated per-CPU counter
-To: Qiurong Fang <fangqiurong@kylinos.cn>, peterz@infradead.org,
- mingo@redhat.com
-Cc: juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- nsc@kernel.org, pmladek@suse.com, linux-kernel@vger.kernel.org
-References: <20260825041320.2486529-1-fangqiurong@kylinos.cn>
- <20260825041320.2486529-2-fangqiurong@kylinos.cn>
-From: Vincent Mailhol <mailhol@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=mailhol@kernel.org; keydata=
- xjMEZluomRYJKwYBBAHaRw8BAQdAf+/PnQvy9LCWNSJLbhc+AOUsR2cNVonvxhDk/KcW7FvN
- JFZpbmNlbnQgTWFpbGhvbCA8bWFpbGhvbEBrZXJuZWwub3JnPsKZBBMWCgBBAhsDBQsJCAcC
- AiICBhUKCQgLAgQWAgMBAh4HAheAFiEE7Y9wBXTmfyDldOjiq1/riG27mcIFAmrTM8wFCR1O
- HxcACgkQq1/riG27mcJ2KAEAhG19xBSkjiA9dtatvq2WJnGaes4SUmY+LSn7dh1Lf7YBAIwB
- lsMMmigMTk3Qgwymg1nT+Z8z1Owc/TGtRlo4ZcwMzjgEZx4y8xIKKwYBBAGXVQEFAQEHQJrb
- YZzu0JG5w8gxE6EtQe6LmxKMqP6EyR33sA+BR9pLAwEIB8J+BBgWCgAmAhsMFiEE7Y9wBXTm
- fyDldOjiq1/riG27mcIFAmrTNKcFCRUFdT0ACgkQq1/riG27mcLEVwD/VmnQtTf6yhowaIFj
- AjUtwiyQz9ja4NRu9GOvz/pb2L8A/3QcADR0dcxADGsmOiBpN2M9KI7nqdNIq3VPM/3/5fcB
-In-Reply-To: <20260825041320.2486529-2-fangqiurong@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179566442733.1993761.8053687674090289362@163.com>
+X-Infomaniak-Routing: alpha
 
-Hi Qiurong,
+Hi,
 
-This clean-up makes sense to me. Not sure why it didn't catch
-attention. I think it should be resent, this time dropping the RFC
-tag.
+Thanks for the report and the patch.  This is not a bypass of
+LANDLOCK_PERMISSION_NAMESPACE_USE but it highlights a potential
+misleading doc. The goal of this permission is to reduce the kernel
+attack surface exposed by creating a namespace or reassociating with
+one.  Creation is covered even when it only returns a handle.
 
-I added a few nitpicks, but it looks mostly ready to me.
+For example, creating a user namespace and a network namespace it owns
+can make privileged networking code reachable.  An important point is
+that opening an existing namespace to identify or compare it is
+intentionally allowed (when the other access checks pass).  I've
+prepared a documentation patch to clarify the overly broad "every kernel
+path" wording:
+https://patch.msgid.link/20261201193814.760891-1-mic@digikod.net
 
-On 25/08/2026 at 06:13, Qiurong Fang wrote:
-> From: fangqiurong <fangqiurong@kylinos.cn>
+Moving a network interface neither creates a namespace nor reassociates
+the caller with one.  The network stack checks CAP_NET_ADMIN on both
+sides; the FD identify the destination but grants no authority over it,
+and Landlock can deny the exercise of CAP_NET_ADMIN with
+LANDLOCK_PERMISSION_CAPABILITY_USE.
+
+Moreover, blocking nsfs opens would change an intentional behavior
+without mediating the move itself.
+
+Regards,
+ Mickaël
+
+
+On Thu, Nov 26, 2026 at 03:40:27AM +0000, shaos wrote:
+> Hello,
 > 
-> The inlined migrate_{en,dis}able() in include/linux/sched.h cannot see
-> struct rq, so they bump rq->nr_pinned through a generated offset
-> constant, dragging along kernel/sched/rq-offsets.c, its own Kbuild rule,
-> a global #include <generated/rq-offsets.h> from sched.h and an
-> arch_raw_cpu_ptr()/PERCPU_PTR() workaround that casts away the field
-> type.
+> Landlock checks NAMESPACE_USE when a task creates a namespace or
+> installs one with setns(), but does not check acquisition of a file
+> descriptor for an existing namespace. A sandboxed task can use
+> SIOCGSKNS on a retained socket to obtain a descriptor for a network
+> namespace denied by its Landlock rules, then pass that descriptor to
+> RTM_SETLINK to move an interface into that namespace.
 > 
-> Replace it with a plain per-CPU counter, rq_nr_pinned: __this_cpu_inc()/
-> __this_cpu_dec() in the inline writers (already preempt-disabled there)
-> and per_cpu_ptr() + READ_ONCE() in rq_has_pinned_tasks(). Codegen and
-> runtime behaviour are unchanged and modules keep the exported wrappers;
-
-Maybe this assertion that code generation is unchanged could be
-slightly nuanced? Now that you are doing direct increments and
-decrements, you don't need to compute the runqueue address anymore.
-And the codegen would also be modified with CONFIG_DEBUG_PREEMPT,
-which adds a __this_cpu_preempt_check() verification.
-
-> the missing-syscalls check is re-anchored to the regular asm-offsets
-> file.
+> The reproducer uses a task with CAP_NET_ADMIN in its own user namespace
+> and a retained socket reference to the target namespace. It demonstrates
+> a Landlock namespace-use policy bypass; it does not demonstrate
+> privilege escalation beyond that capability.
 > 
-> Signed-off-by: fangqiurong <fangqiurong@kylinos.cn>
+> This change checks nsfs file opens from Landlock's file_open hook. It
+> covers proc namespace links and namespace ioctls that create an nsfs
+> file. It keeps the current namespace implicitly accessible, consistent
+> with the documented behavior, and records fd acquisition distinctly in
+> audit and trace events.
+> 
+> HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+> Git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+> Source version: Linux 7.4.0-rc4
+> Compiler:       gcc 11.4.0, GNU ld 2.38
+> Test runtime:   QEMU 6.2.0, x86-64 TCG
+> 
+> The PoC, complete configuration, console logs, and initramfs helpers
+> are in this unlisted Gist:
+> 
+> https://gist.github.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc
+> 
+> Console output:
+> https://gist.githubusercontent.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc/raw/d2278bbd001f2c62b611fc0a5325cc4c8f7451b0/console-output.txt
+> Kernel config:
+> https://gist.githubusercontent.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc/raw/d2278bbd001f2c62b611fc0a5325cc4c8f7451b0/kernel-config.txt
+> PoC source:
+> https://gist.githubusercontent.com/shaos26/b2c0b1e1951692b79d2bc2f9421abfbc/raw/d2278bbd001f2c62b611fc0a5325cc4c8f7451b0/poc.c
+> 
+> The reproduction script builds the specified kernel, builds the PoC and
+> initramfs, and runs the baseline, deny, allow, and invalid-fd cases:
+> 
+>     git clone https://gist.github.com/b2c0b1e1951692b79d2bc2f9421abfbc.git repro
+>     git -C repro checkout d2278bbd001f2c62b611fc0a5325cc4c8f7451b0
+>     chmod +x repro/*.sh
+>     ./repro/reproduce.sh
+> 
+> Two vulnerable boots allowed SIOCGSKNS and RTM_SETLINK despite the deny
+> rule: the move request was acknowledged and the interface appeared in
+> the denied namespace. With this patch, opening the current namespace
+> still succeeds, setns() and unshare() remain denied, SIOCGSKNS returns
+> EPERM, and the interface remains in its original namespace. Baseline,
+> explicit allow-rule, and invalid-fd controls pass.
+> 
+> Fixes: 15dd86021b57 ("landlock: Enforce namespace use restrictions")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: shaos <shawnq1@163.com>
+> 
 > ---
->  Kbuild                    | 13 +------------
->  include/linux/sched.h     | 30 +++---------------------------
->  kernel/sched/core.c       |  3 ++-
->  kernel/sched/rq-offsets.c | 12 ------------
->  kernel/sched/sched.h      |  1 -
->  5 files changed, 6 insertions(+), 53 deletions(-)
->  delete mode 100644 kernel/sched/rq-offsets.c
+>  Documentation/userspace-api/landlock.rst |  3 +++
+>  include/trace/events/landlock.h          | 12 ++++++----
+>  security/landlock/audit.c                |  4 ++++
+>  security/landlock/fs.c                   | 11 +++++++++
+>  security/landlock/log.c                  |  2 ++
+>  security/landlock/log.h                  |  1 +
+>  security/landlock/ns.c                   | 30 ++++++++++++++++--------
+>  security/landlock/ns.h                   |  4 ++++
+>  security/landlock/trace.c                |  1 +
+>  9 files changed, 54 insertions(+), 14 deletions(-)
 > 
-> diff --git a/Kbuild b/Kbuild
-> index a6a0192dea08..984765c9425f 100644
-> --- a/Kbuild
-> +++ b/Kbuild
-> @@ -34,17 +34,6 @@ arch/$(SRCARCH)/kernel/asm-offsets.s: $(timeconst-file) $(bounds-file)
->  $(offsets-file): arch/$(SRCARCH)/kernel/asm-offsets.s FORCE
->  	$(call filechk,offsets,__ASM_OFFSETS_H__)
+> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> index 7cc5fde482623..b1e78eef17bac 100644
+> --- a/Documentation/userspace-api/landlock.rst
+> +++ b/Documentation/userspace-api/landlock.rst
+> @@ -598,6 +598,9 @@ that references it.  The covered syscall paths are:
+>    descriptor referring to a newly-created mount namespace.
+>  * :manpage:`fsmount(2)` (default): the caller obtains a file descriptor
+>    referring to a newly-created anonymous mount namespace.
+> +* Opening an nsfs file descriptor, including through :manpage:`open(2)` on
+> +  ``/proc/<pid>/ns/`` or :manpage:`ioctl(2)` operations such as ``SIOCGSKNS``
+> +  and ``NS_GET_USERNS``.
 >  
-> -# Generate rq-offsets.h
-> -
-> -rq-offsets-file := include/generated/rq-offsets.h
-> -
-> -targets += kernel/sched/rq-offsets.s
-> -
-> -kernel/sched/rq-offsets.s: $(offsets-file)
-> -
-> -$(rq-offsets-file): kernel/sched/rq-offsets.s FORCE
-> -	$(call filechk,offsets,__RQ_OFFSETS_H__)
-> -
->  # Check for missing system calls
+>  Anonymous mount namespaces (created by ``open_tree(OPEN_TREE_CLONE)`` and the
+>  default :manpage:`fsmount(2)`) are intentionally covered by the bit even though
+> diff --git a/include/trace/events/landlock.h b/include/trace/events/landlock.h
+> index 09e90e4a9cd7b..ae385ffb3a360 100644
+> --- a/include/trace/events/landlock.h
+> +++ b/include/trace/events/landlock.h
+> @@ -40,6 +40,7 @@ TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_FS_ACCESS);
+>  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NET_ACCESS);
+>  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NAMESPACE_CREATE);
+>  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NAMESPACE_ENTER);
+> +TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_NAMESPACE_ACQUIRE);
+>  TRACE_DEFINE_ENUM(LANDLOCK_REQUEST_CAPABILITY);
 >  
->  missing-syscalls-file := .tmp_missing-syscalls$(missing_syscalls_instance)
-> @@ -54,7 +43,7 @@ targets += $(missing-syscalls-file)
->  quiet_cmd_syscalls = CALL    $< $(addprefix for ,$(missing_syscalls_instance))
->        cmd_syscalls = DEPFILE=$(depfile) $(CONFIG_SHELL) $< $(CC) $(c_flags) $(missing_syscalls_flags); touch $@
+>  #ifdef CREATE_TRACE_POINTS
+> @@ -993,8 +994,8 @@ TRACE_EVENT(landlock_deny_access_net,
+>   * @namespace_id: Namespace ID, not directly visible from user space when
+>   *                creation was denied.
+>   *
+> - * Emitted when a Landlock domain denies namespace creation or entry.  The
+> - * namespace_op field distinguishes these operations.
+> + * Emitted when a Landlock domain denies namespace creation, entry, or fd
+> + * acquisition. The namespace_op field distinguishes these operations.
+>   */
+>  TRACE_EVENT(landlock_deny_permission_namespace,
 >  
-> -$(missing-syscalls-file): scripts/checksyscalls.sh $(rq-offsets-file) FORCE
-> +$(missing-syscalls-file): scripts/checksyscalls.sh $(offsets-file) FORCE
->  	$(call if_changed_dep,syscalls)
+> @@ -1028,14 +1029,17 @@ TRACE_EVENT(landlock_deny_permission_namespace,
+>  	TP_printk("domain=%llx same_exec=%d logged=%d blockers=%s namespace_op=%s namespace_type=0x%x namespace_id=%llu",
+>  		  __entry->domain_id, __entry->same_exec, __entry->logged,
+>  		  (__entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_CREATE ||
+> -		   __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ENTER) ?
+> +		   __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ENTER ||
+> +		   __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ACQUIRE) ?
+>  			  __print_flags(__entry->blockers_access, "|",
+>  					_LANDLOCK_PERMISSION_BLOCKER_NAMES) :
+>  			  "unknown",
+>  		  __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_CREATE ?
+>  			  "create" :
+>  		  __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ENTER ?
+> -			  "enter" : "unknown",
+> +			  "enter" :
+> +		  __entry->blockers_type == LANDLOCK_REQUEST_NAMESPACE_ACQUIRE ?
+> +			  "acquire" : "unknown",
+>  		  __entry->namespace_type, __entry->namespace_id)
+>  );
 >  
->  PHONY += missing-syscalls
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index 373bcc0598d1..413e6a29d1b1 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
-> @@ -51,9 +51,6 @@
->  #include <linux/unwind_deferred_types.h>
->  #include <asm/kmap_size.h>
->  #include <linux/time64.h>
-> -#ifndef COMPILE_OFFSETS
-> -#include <generated/rq-offsets.h>
-> -#endif
+> diff --git a/security/landlock/audit.c b/security/landlock/audit.c
+> index 6d9e54f5deedf..ddd653b686d72 100644
+> --- a/security/landlock/audit.c
+> +++ b/security/landlock/audit.c
+> @@ -82,6 +82,7 @@ get_blocker(const enum landlock_request_type type,
 >  
->  /* task_struct member predeclarations (sorted alphabetically): */
->  struct audit_context;
-> @@ -2407,27 +2404,10 @@ struct sched_cache_stat { };
->  #endif
+>  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
+>  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
+> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
+>  	case LANDLOCK_REQUEST_CAPABILITY:
+>  		if (WARN_ON_ONCE(access_bit >= ARRAY_SIZE(permission_strings)))
+>  			return "unknown";
+> @@ -118,6 +119,7 @@ blocker_prefix(const enum landlock_request_type type)
 >  
->  #ifndef MODULE
-> -#ifndef COMPILE_OFFSETS
+>  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
+>  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
+> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
+>  		return _LANDLOCK_PERMISSION_NAMESPACE_NAME ".";
 >  
->  extern void ___migrate_enable(void);
+>  	case LANDLOCK_REQUEST_CAPABILITY:
+> @@ -218,6 +220,8 @@ void landlock_audit_denial(const struct landlock_request *const request,
+>  		audit_log_format(ab, " namespace_op=create");
+>  	else if (request->type == LANDLOCK_REQUEST_NAMESPACE_ENTER)
+>  		audit_log_format(ab, " namespace_op=enter");
+> +	else if (request->type == LANDLOCK_REQUEST_NAMESPACE_ACQUIRE)
+> +		audit_log_format(ab, " namespace_op=acquire");
+>  	audit_log_lsm_data(ab, &request->audit);
+>  	audit_log_end(ab);
 >  
-> -struct rq;
-> -DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
-> -
-> -/*
-> - * The "struct rq" is not available here, so we can't access the
-> - * "runqueues" with this_cpu_ptr(), as the compilation will fail in
-> - * this_cpu_ptr() -> raw_cpu_ptr() -> __verify_pcpu_ptr():
-> - *   typeof((ptr) + 0)
-> - *
-> - * So use arch_raw_cpu_ptr()/PERCPU_PTR() directly here.
-> - */
-> -#ifdef CONFIG_SMP
-> -#define this_rq_raw() arch_raw_cpu_ptr(&runqueues)
-> -#else
-> -#define this_rq_raw() PERCPU_PTR(&runqueues)
-> -#endif
-> -#define this_rq_pinned() (*(unsigned int *)((void *)this_rq_raw() + RQ_nr_pinned))
-> +DECLARE_PER_CPU(unsigned int, rq_nr_pinned);
+> diff --git a/security/landlock/fs.c b/security/landlock/fs.c
+> index 2ab67bcad1983..97b30fbffa48e 100644
+> --- a/security/landlock/fs.c
+> +++ b/security/landlock/fs.c
+> @@ -31,6 +31,8 @@
+>  #include <linux/net.h>
+>  #include <linux/path.h>
+>  #include <linux/pid.h>
+> +#include <linux/proc_fs.h>
+> +#include <linux/proc_ns.h>
+>  #include <linux/rcupdate.h>
+>  #include <linux/sched/signal.h>
+>  #include <linux/spinlock.h>
+> @@ -49,6 +51,7 @@
+>  #include "fs.h"
+>  #include "limits.h"
+>  #include "log.h"
+> +#include "ns.h"
+>  #include "object.h"
+>  #include "ruleset.h"
+>  #include "setup.h"
+> @@ -1861,6 +1864,14 @@ static int hook_file_open(struct file *const file)
+>  	const struct landlock_cred_security *const subject =
+>  		landlock_get_applicable_subject(file->f_cred, any_fs, NULL);
+>  	struct landlock_request request = {};
+> +	int err;
+> +
+> +	if (proc_ns_file(file)) {
+> +		err = landlock_check_namespace_fd(file->f_cred,
+> +						  get_proc_ns(file_inode(file)));
+> +		if (err)
+> +			return err;
+> +	}
 >  
->  static inline void __migrate_enable(void)
+>  	if (!subject)
+>  		return 0;
+> diff --git a/security/landlock/log.c b/security/landlock/log.c
+> index c132b343f0ee0..fbcfa962cca32 100644
+> --- a/security/landlock/log.c
+> +++ b/security/landlock/log.c
+> @@ -390,6 +390,7 @@ static bool is_valid_request(const struct landlock_request *const request)
+>  	switch (request->type) {
+>  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
+>  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
+> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
+>  		if (WARN_ON_ONCE(request->permission !=
+>  				 LANDLOCK_PERMISSION_NAMESPACE_USE) ||
+>  		    WARN_ON_ONCE(request->audit.type != LSM_AUDIT_DATA_NS))
+> @@ -488,6 +489,7 @@ is_denial_quieted(const struct landlock_request *const request,
+>  			  LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET);
+>  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
+>  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
+> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
+>  		return !!(youngest_denied->quiet_permission.ns_types &
+>  			  landlock_ns_type_to_bit(request->audit.u.ns.ns_type));
+>  	case LANDLOCK_REQUEST_CAPABILITY:
+> diff --git a/security/landlock/log.h b/security/landlock/log.h
+> index 5ca87870c7b78..dee55270a7b89 100644
+> --- a/security/landlock/log.h
+> +++ b/security/landlock/log.h
+> @@ -29,6 +29,7 @@ enum landlock_request_type {
+>  	LANDLOCK_REQUEST_SCOPE_SIGNAL,
+>  	LANDLOCK_REQUEST_NAMESPACE_CREATE,
+>  	LANDLOCK_REQUEST_NAMESPACE_ENTER,
+> +	LANDLOCK_REQUEST_NAMESPACE_ACQUIRE,
+>  	LANDLOCK_REQUEST_CAPABILITY,
+>  };
+>  
+> diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+> index 3d443599b16f4..1ef41ac4f977b 100644
+> --- a/security/landlock/ns.c
+> +++ b/security/landlock/ns.c
+> @@ -89,25 +89,28 @@ static const struct access_masks ns_permission = {
+>  /**
+>   * check_ns_type - Check namespace use permission
+>   *
+> - * @ns: The namespace being allocated or installed.
+> + * @ns: The namespace being created, installed, or opened.
+> + * @cred: Credentials whose Landlock domain is checked.
+>   * @request_type: Namespace operation reported on denial.
+>   *
+> - * Shared check for namespace_init (creation via clone(2), unshare(2),
+> - * open_tree(2), or fsmount(2)) and namespace_install (use via setns(2)): denies
+> - * when the namespace type is not in the domain's allowed set.  At allocation
+> - * time @ns->ns_id is already set even though the namespace is not reachable
+> - * from user space yet.
+> + * Shared check for namespace creation, installation, and nsfs file opening.
+> + * Namespaces in which the current task is already a member remain accessible.
+> + * At allocation time @ns->ns_id is already set even though the namespace is
+> + * not reachable from user space yet.
+>   *
+>   * Return: 0 if allowed, -EPERM if denied.
+>   */
+>  static int check_ns_type(struct ns_common *const ns,
+> +			 const struct cred *const cred,
+>  			 const enum landlock_request_type request_type)
 >  {
-> @@ -2461,7 +2441,7 @@ static inline void __migrate_enable(void)
->  	 */
->  	barrier();
->  	p->migration_disabled = 0;
-> -	this_rq_pinned()--;
-> +	__this_cpu_dec(rq_nr_pinned);
->  }
+>  	const struct landlock_cred_security *subject;
+>  	size_t denied_layer;
 >  
->  static inline void __migrate_disable(void)
-> @@ -2480,13 +2460,9 @@ static inline void __migrate_disable(void)
->  	}
+> -	subject = landlock_get_applicable_subject(current_cred(), ns_permission,
+> -						  NULL);
+> +	if (is_current_namespace(ns))
+> +		return 0;
+> +
+> +	subject = landlock_get_applicable_subject(cred, ns_permission, NULL);
+>  	if (!subject)
+>  		return 0;
 >  
->  	guard(preempt)();
-> -	this_rq_pinned()++;
-> +	__this_cpu_inc(rq_nr_pinned);
->  	p->migration_disabled = 1;
->  }
-> -#else /* !COMPILE_OFFSETS */
-> -static inline void __migrate_disable(void) { }
-> -static inline void __migrate_enable(void) { }
-> -#endif /* !COMPILE_OFFSETS */
+> @@ -132,13 +135,20 @@ static int check_ns_type(struct ns_common *const ns,
 >  
->  /*
->   * So that it is possible to not export the runqueues variable, define and
-                                               ^^^^^^^^^
-That comment needs to be updated: the variable is now named
-rq_nr_pinned.
-
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 145eea2d99a1..ddfa2ee52299 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -130,6 +130,7 @@ EXPORT_TRACEPOINT_SYMBOL_GPL(sched_dl_server_stop_tp);
->  
->  DEFINE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
->  DEFINE_PER_CPU(struct rnd_state, sched_rnd_state);
-> +DEFINE_PER_CPU(unsigned int, rq_nr_pinned);
->  
->  #ifdef CONFIG_SCHED_PROXY_EXEC
->  DEFINE_STATIC_KEY_TRUE(__sched_proxy_exec);
-> @@ -2502,7 +2503,7 @@ EXPORT_SYMBOL_GPL(migrate_enable);
->  
->  static inline bool rq_has_pinned_tasks(struct rq *rq)
+>  static int hook_namespace_init(struct ns_common *const ns)
 >  {
-> -	return rq->nr_pinned;
-> +	return READ_ONCE(*per_cpu_ptr(&rq_nr_pinned, cpu_of(rq)));
+> -	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
+> +	return check_ns_type(ns, current_cred(),
+> +			     LANDLOCK_REQUEST_NAMESPACE_CREATE);
 >  }
 >  
->  /*
-> diff --git a/kernel/sched/rq-offsets.c b/kernel/sched/rq-offsets.c
-> deleted file mode 100644
-> index a23747bbe25b..000000000000
-> --- a/kernel/sched/rq-offsets.c
-> +++ /dev/null
-
-After removing rq-offsets.c, don't forget to also clean-up
-makefiles.rst and hardcoded_dependencies.py:
-
-diff --git a/Documentation/kbuild/makefiles.rst b/Documentation/kbuild/makefiles.rst
-index 535d30eef59a..d1a869293251 100644
---- a/Documentation/kbuild/makefiles.rst
-+++ b/Documentation/kbuild/makefiles.rst
-@@ -1316,8 +1316,7 @@ The rules are defined in the top-level ``Kbuild`` and
- subdirectories.
- 
- The same mechanism generates ``include/generated/bounds.h`` from
--``kernel/bounds.c`` and ``include/generated/rq-offsets.h`` from
--``kernel/sched/rq-offsets.c``.
-+``kernel/bounds.c``.
- 
- List directories to visit when descending
- -----------------------------------------
-diff --git a/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py b/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py
-index 2eb04d30f4e6..4d9f6a9ba3e3 100644
---- a/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py
-+++ b/scripts/sbom/sbom/cmd_graph/hardcoded_dependencies.py
-@@ -9,8 +9,6 @@ from sbom.environment import Environment
- 
- HARDCODED_DEPENDENCIES: dict[str, list[str]] = {
-     # defined in linux/Kbuild
--    "include/generated/rq-offsets.h": ["kernel/sched/rq-offsets.s"],
--    "kernel/sched/rq-offsets.s": ["include/generated/asm-offsets.h"],
-     "include/generated/bounds.h": ["kernel/bounds.s"],
-     "include/generated/asm-offsets.h": ["arch/{arch}/kernel/asm-offsets.s"],
- }
-
-
-
-> @@ -1,12 +0,0 @@
-> -// SPDX-License-Identifier: GPL-2.0
-> -#define COMPILE_OFFSETS
-> -#include <linux/kbuild.h>
-> -#include <linux/types.h>
-> -#include "sched.h"
-> -
-> -int main(void)
-> -{
-> -	DEFINE(RQ_nr_pinned, offsetof(struct rq, nr_pinned));
-> -
-> -	return 0;
-> -}
-> diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-> index 7701a5a60972..b77689172793 100644
-> --- a/kernel/sched/sched.h
-> +++ b/kernel/sched/sched.h
-> @@ -1358,7 +1358,6 @@ struct rq {
->  	struct cpuidle_state	*idle_state;
->  #endif
+>  static int hook_namespace_install(const struct nsset *const nsset,
+>  				  struct ns_common *const ns)
+>  {
+> -	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
+> +	return check_ns_type(ns, current_cred(),
+> +			     LANDLOCK_REQUEST_NAMESPACE_ENTER);
+> +}
+> +
+> +int landlock_check_namespace_fd(const struct cred *cred, struct ns_common *ns)
+> +{
+> +	return check_ns_type(ns, cred, LANDLOCK_REQUEST_NAMESPACE_ACQUIRE);
+>  }
 >  
-> -	unsigned int		nr_pinned;
->  	unsigned int		push_busy;
->  	struct cpu_stop_work	push_work;
-
-
-Yours sincerely,
-Vincent Mailhol
+>  static struct security_hook_list landlock_hooks[] __ro_after_init = {
+> diff --git a/security/landlock/ns.h b/security/landlock/ns.h
+> index 46d3bd17479d2..cdf6dc2f7326e 100644
+> --- a/security/landlock/ns.h
+> +++ b/security/landlock/ns.h
+> @@ -10,8 +10,12 @@
+>  
+>  #include <linux/types.h>
+>  
+> +struct cred;
+> +struct ns_common;
+> +
+>  u64 landlock_ns_type_to_bit(u32 ns_type);
+>  u64 landlock_ns_types_to_bits(u64 ns_types);
+> +int landlock_check_namespace_fd(const struct cred *cred, struct ns_common *ns);
+>  
+>  __init void landlock_add_ns_hooks(void);
+>  
+> diff --git a/security/landlock/trace.c b/security/landlock/trace.c
+> index a47fb10dec459..9d71b31e9c27a 100644
+> --- a/security/landlock/trace.c
+> +++ b/security/landlock/trace.c
+> @@ -83,6 +83,7 @@ void landlock_trace_denial(
+>  	switch (request->type) {
+>  	case LANDLOCK_REQUEST_NAMESPACE_CREATE:
+>  	case LANDLOCK_REQUEST_NAMESPACE_ENTER:
+> +	case LANDLOCK_REQUEST_NAMESPACE_ACQUIRE:
+>  		if (trace_landlock_deny_permission_namespace_enabled()) {
+>  			const struct landlock_blockers blockers = {
+>  				.access = missing,
+> -- 
+> 2.34.1
+> 
+> 
