@@ -1,123 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116699;
-	b=S8e4YUkYC3Rfhn/NDkdZsQOJjgg8KHFpHnt42m4AjLqs9/hNS5sdsuAH5rZHGulYgZNu
-	 9i3htMuAzpriF5iPV37uYDUcCwbmKGc1XHdsaZnBFpzg82+S/8und2TXunYR19VXPugq9
-	 7zQf/+u9E9vPqbXdEtt3CuUuC8TWphQ2aMyKUdkKTikOwdXb19UeR63yasLaDtIethiGO
-	 0CE1/975Dt/nXey+t8WSEuLZCq9e1e0CXkg1GxXjWlEwp2kLjEhrKz7W5fl82KwbJcOy1
-	 H5odih+w6J0TKrsUyssztQENOKaVWZh+ysufwOwXhAP+RbHexo3H/wXDNSqJpQXKqmw==
+	t=1796116702;
+	b=LKBaLlnRaxoPOe9TZRh2SR8fDKqVHZe+KRHE16ldjcJD464nBPHlrLf1XsBrcF+X4fWB
+	 7Cpp7gOheZr4+fANVzT9lPTdgnwbGSPW1ZYfhBVJpX/px2ttPM4iIqTYQC0OT/bhp+ktI
+	 oH82eU7mOofLdn+IQM+36WkoqUGc2Poq1sOSbFN6ZmAlyoTgtFPSv6kFIRbaehaRdfcNX
+	 egpkdafPaDKriqQDckr9LiN9fEZTmnfyAmAtnHhZbNkstSGb0zJPXoisZ2GkpJW+JmOBk
+	 0IWDKU89Jwj/3MgK85C38El0ywz+y5AFjuiHpLJD5WgbEh76qJB9tXtyhWdtx7X67UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116699;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hCdkHLdsV+cmaaj2SB4WW9Tguf8UR1cuW+zaO1bSye8=;
-	b=VFXXj9k2l0gOTET2cLlo2X2oD4MM/yGi/j2bt5afNNXYfLauL8Twf+iciUrdzcQyAsMg
-	 CWSXvyuEI5QD6V+6Bo6fjNBZM8a9F6jlhscG4spWOAmHqsNhJ+8iBCmdmw389qrpC8AJ/
-	 tvi1/TT8rQSMdxbUJECAbj/0THIfw/alOpKzxjYGjq6EnXLZayIPeobFsycNAFeisKT+S
-	 fzYa2AJtUYrvqm4WapGmFm8n8CDbqCQilUiDAZSD7o0lq29fJaUfCfcHYTsgFKaC5Lfpf
-	 44qkeUYvNnPNXbOGbTj6kSb0denCtSvkkyLomdFowQb54DFDNXQHvnBocOTaYNvrHxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116702;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=J7CmHz+cMVUvq2SdCzrCjOkXKh00iF8mZwrNBAsL+o4=;
+	b=rOFMMUonaxRDu91WhAu/2elLvkUDPv4BWbjw+DA9bOr6ErhgxSrXyny3F79aV/v6dWXc
+	 9ds6qSKYap7t/pKqpNLhtQN+2N4Fmb2HjJSx4k0J0WKpqWUhwfdnLXAnHBgPZIPw46I27
+	 G2iCfUmKMUx4Z779ZQ/UmAQ6v08LvNpX+O+6dXv3RDvEndPJeuYHVjS1ykkCwNoLZrqDy
+	 26JX3RKmeRjaIMK36niTUH/gOIec4pA4rx394ItWaIDPBV8v3NMyXOY4i41TVrEFNWekZ
+	 oUqJ94J3syeHR/HEN18Bt2FxBjqO2DE7PHCEd6pMO41ohwkEic4lvjPcGRTNLInReqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QdYSj45A;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Zn210D0T;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=realsil.com.cn;
+	spf=pass smtp.mailfrom=realsil.com.cn;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=UJc6CT2S;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688DE606A68D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:18:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 688DE606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AEF606A6B6;
+	Tue,  1 Dec 2026 09:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57AEF606A6B6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QdYSj45A;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Zn210D0T
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B18HLTF1044322
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 09:18:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=hCdkHLdsV+c
-	maaj2SB4WW9Tguf8UR1cuW+zaO1bSye8=; b=QdYSj45A5IOvKX29zP0Rc0VWuH+
-	qTjJDduZwq9Cc52/GcC0yW7Ij6JPO4uexnBpRyI0mRCeSH6jOZM+ndJ25JrtvO3H
-	UFaWW4C3ID9brF8NH9Tc1f9hysDVqb1Ssqx4BkILTM0/4yUoC5IyE4hTrc6EguCH
-	nVOvO/rDchHkb3qVPxk+2s/iWmEadYZXOTQqSm7yOKb3HNudfkFIYPS+vxYapbQf
-	T1ChMunXR1WUXIlmpC1l+mlnD8DSkfqEKrj+3QcWnt4OnFUOeiL2BAGg0REpVqUo
-	PJssLYKhVUKbRzVKRoesJgwNak5dey508MU7cxgI4pTfwhER5dMLv/FcH7Q==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke31wwy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:18:17 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-89fb6a45c48so8941469b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:18:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796116696; x=1796721496; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hCdkHLdsV+cmaaj2SB4WW9Tguf8UR1cuW+zaO1bSye8=;
-        b=Zn210D0TkEWjYH39zeeYws27TpoKHwsitblksGKt3595DeE6V5gh3DTdl5dD5ooYlA
-         o2lVYgfQGxIBIFImyU9w6ICULlSGIP3FAKeBX0bRWshyvCmRKqpe+xigilU2+NaKZYHo
-         QMEgJovh915ajtynETaDd4Xig5TfgfDZBcz62yk6U1menalIurwMY0REr70TQEqVk3po
-         3k/KV6frttuXY+BBOmDheS6I0zeV9x/o2g8BKrC8GU4A8HkGzzsIX7SexjSp0w3uz/JB
-         H3cqHkX5cwlUWKRg5tqdpgh26xZ3MomgFKNekh99ikH72eM5NvEUPlm5AwWXPMjqSMBB
-         YzDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116696; x=1796721496;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hCdkHLdsV+cmaaj2SB4WW9Tguf8UR1cuW+zaO1bSye8=;
-        b=IsYjVDEghSlk/rm4Yt79FuEN7uWyBWxbnUYGCN8YbzgI+VVDn1MPQx0nXr6XkK3RPT
-         iS7CiO5iAqn2aGaays6KVprdBKA9K2jR+oS8QzQD4GUfz7dhH4TyGbremTtuk5y5EKhB
-         H4SU8EbDyfSHjBLap8NrYXjLakoxB8c6hn0OY4iSbQz/Ssqk2QO75NMuNVNWkpTGdr5N
-         9RxrIbYO9W98npWYfngg6LMOBSxwPs/R94UbL41pfuT9wq1dtjC68cUK9+P3DWHvMj8f
-         6XJu8mSy38PF2MRLXRmTlKp4FadbC9zw+F+gWlsHCkgyUbkMfuD39Lbq0QTtYqquSQCC
-         Qsvw==
-X-Forwarded-Encrypted: i=1; AL+hErFdG0XKOMJMd9BIW8m6EWeSl8DmxXERuZRxYtjklKtoIXxsISFpdUxaEzIDwLtHdqY+nnRzwziLHDqwrIY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BrxCt4dTJoyNcNnndEcundbGsWrFlDCNaXV/e8x/QQKZL7VnM
-	OKPYAp+VQZe/UzvXKDkQVlJbQFsHgOOvxyFVzjD8sCbmMCd2CcWoNNBsizCoa6bsOmop7HRlWi5
-	cFcEZFFpo3+eT9PbEwP9ycCSriDu6QRRCs7uHR28GpItoA2PpH9aCD7Zix5EathLugkQ=
-X-Gm-Gg: AZFdTZekvda+NQ0bjHVuvvzMRXpyvRpi3o5/RIQTVCkbltXNretBAFPj+9GwiHHM7jk
-	sgwynKEYKJD6VkBxtnARj7K18JAHaxh6SthUlvJE54md0oKuep6NjPXaqhmg/BFCU9eCsHUa5zK
-	RHzquMRLiVR47hCSxh+Rl7QqRa8mUlS3FjHtemm2wyk6NixqL5wm0ZdYn8WV7qL9qHvC0d6qu/2
-	L/ZVFoI+e0nusDfMGOIR+fGTzTf1b64qV8SJD4S8ynNCQI+hgh6GtsIYslBAbfLVsgN8chXsTK4
-	dcKrowp3cGbDaL7PCDHS2zv9F60+MVh+ckoCFrxOzjI/3f0fu9gD/ISwJdypquFGtzN8MgW3wvM
-	b/82A7xEvYufD6gsJVZmrsUndQ+m+vbp4MCitqMvDpxw0B+dL9Jxk5ds4V3iI40fECr0hRBvbRb
-	MqQDqEVv/fJSBiqj/+GY2UhFIT3J0XtWPH
-X-Received: by 2002:a05:6a00:610f:b0:886:a737:e0fe with SMTP id d2e1a72fcca58-8cd9fe59529mr20706837b3a.23.1796116696128;
-        Tue, 01 Dec 2026 01:18:16 -0800 (PST)
-X-Received: by 2002:a05:6a00:610f:b0:886:a737:e0fe with SMTP id d2e1a72fcca58-8cd9fe59529mr20706817b3a.23.1796116695644;
-        Tue, 01 Dec 2026 01:18:15 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c05fsm19583190b3a.17.2026.12.01.01.18.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:18:15 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-        Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>,
-        devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC 2/3] arm64: dts: qcom: nord-rrd: Enable ADSP1/2 remoteproc
-Date: Tue,  1 Dec 2026 17:17:26 +0800
-Message-ID: <20261201091727.415871-3-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201091727.415871-1-shengchao.guo@oss.qualcomm.com>
-References: <20261201091727.415871-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=UJc6CT2S
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B19H5aJ44134876, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
+	s=dkim; t=1796116625;
+	bh=J7CmHz+cMVUvq2SdCzrCjOkXKh00iF8mZwrNBAsL+o4=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=UJc6CT2SIrsFzhMKm8U/ChyxIeAWt5WC71i5Jkh2FwrGvLdN5vJT8Rh+jwKH3qWGt
+	 RyHNW9W5KTHq+SaGiUwh6hFSLx60+rhcbD3neBvN/RRbFEG6ftqDv/Ad4YSV+g1Wed
+	 YXV96WxuQrvRBz8NfcrMkKtHADfITPKAwYIv5X+1flzpH3hbIUl1RkEBOWmalGyD61
+	 0yIVP3UppbCDR9HJFoRi34zi+nAySDoqn9VgCZ8oVC9on6fnejdA/F4eF3Lc9slbN3
+	 inJlMBQxI3T4Oq0h2yrUorUx2ehNEzdNy6zbmR5VzfZmSuwnpSZFJ6GtUPbDvq/sZr
+	 4z7SXQ1KI0Xqw==
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B19H5aJ44134876
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 1 Dec 2026 17:17:05 +0800
+Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
+ RS-EX-MBS3.realsil.com.cn (172.29.17.103) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 17:17:05 +0800
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
+ RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Tue,
+ 1 Dec 2026 17:17:05 +0800
+From: Javen <javen_xu@realsil.com.cn>
+To: Nicolai Buchwitz <nb@tipi-net.de>
+CC: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
+	<linux@armlinux.org.uk>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@google.com" <edumazet@google.com>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"daniel@makrotopia.org" <daniel@makrotopia.org>
+Subject: RE: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Thread-Topic: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Thread-Index: AQHdfLusREI69QMHwUie9alKwtUlK7c+iZ7RgAFTcXCAAAKPgIAGGtwwgADrjgCAAM1H4P//rysAgACKXlA=
+Date: Tue, 1 Dec 2026 09:17:05 +0000
+Message-ID: <43f871d3b77848ca8b82c98b183f8919@realsil.com.cn>
+References: <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <awathfkR13ZQH6g9@lxl00025.wbi.nxp.com>
+ <15f473435a41440da45c6d070edc1128@realsil.com.cn>
+ <07ddc9e6-2604-47d4-9e68-eedfaa4ee142@lunn.ch>
+ <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
+ <907fa080-bc18-4c1f-8b52-b06b892cdaa5@lunn.ch>
+ <a25da8faf3a644f7b73f283d1498f858@realsil.com.cn>
+ <d6e37f9025e047d73b684c184673c122@tipi-net.de>
+In-Reply-To: <d6e37f9025e047d73b684c184673c122@tipi-net.de>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,66 +100,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: hydIPsJRED3n8qPQSnWCG1jZ3l3bNjZm
-X-Proofpoint-GUID: hydIPsJRED3n8qPQSnWCG1jZ3l3bNjZm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfX+N8RY5V1nw72
- RDo2jOP+Bygv2QSuQRCPT2oyMtEBfEKHVOuwc07yNn+jYZDO7j6aEMzOh99FYwjzpFRFx+kO068
- amM7fXc8DMzoU0j+qFAjQzGhNX57RZNG377Lew+Plp3ELa+sBTmx6GyYPN44dZJ5FyNH4QTULQl
- P7OPa2JmYZ5J0s1twpWb+sBMexy6Xz0ZJI456I/tENdYHT3uPNlvf0QpmcXCTzC3CvuHIDGyN/8
- v8sgQtASyOj40vdQxcAXylvJYI05f4u+M91TEWdLW8pL2x1ciauIsr956yjw3MawmCfc/3+XewB
- grZ+PwZ8TmKJ7HERVM+qeRTvdCWYwgqeaUfNGpvv/7r1TCy2Bqcqa2zYh617r5WENePC0+xGaTz
- orphxaQlLu6A225Mkhjd6MnoRQuHlg7ansuvKvKpZ0Tgi1lUaoWiR5leTSHKkuJnrFss2EiFo98
- hZa+Jt+c+bvFFZOT29g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfX4Jw1VpyVuJiy
- BBYWEHkC9+JZ7Ex2w3yktWJ56eth2iPN6mNoz26ayejBAX2ngJleDJqX5RbOkOEdNDwbeus31js
- EJ7PFlyw4CPnABauYuzvXra6ykXQf7Q=
-X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0e90d9 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=zgm1Kg8FUmBngLn9JoIA:9 a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 priorityscore=1501
- bulkscore=0 adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010036
 
-Enable ADSP1 and ADSP2 remoteproc on the Nord RRD board.
+Hi Nicolai,
+>
+>Hi Javen
+>
+>On 1.12.2026 06:50, Javen wrote:
+>
+>> [...]
+>
+>> There are two places in ethnl_set_tsconfig() that block it:
+>> 1. The entry check returns -EOPNOTSUPP before the provider attribute
+>> is even parsed, since there is no ndo_hwtstamp_set(), no default PHY
+>> and no hwprov yet.
+>> 2. Before switching the provider, the current source is disabled with
+>> a zero config through dev_set_hwtstamp_phylib(). With no hwprov and no
+>> default PHY it goes to the MAC path and returns -EOPNOTSUPP, as there
+>> is nothing to disable.
+>>
+>> With the change below, the request is only let through when a provider
+>> is given.
+>>
+>> net/ethtool/tsconfig.c | 17 +++++++++++------
+>>  1 file changed, 11 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c index
+>> 2db0e7ba8b9f..9c983666a1b0 100644
+>> --- a/net/ethtool/tsconfig.c
+>> +++ b/net/ethtool/tsconfig.c
+>> @@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct
+>> ethnl_req_info *req_base,
+>>       struct hwtstamp_provider *hwprov =3D NULL;
+>>       struct net_device *dev =3D req_base->dev;
+>>       struct nlattr **tb =3D info->attrs;
+>> +     bool has_hwts;
+>>       int ret;
+>>
+>>       if (!netif_device_present(dev))
+>>               return -ENODEV;
+>>
+>> -     if (!dev->netdev_ops->ndo_hwtstamp_set &&
+>> -         !phy_is_default_hwtstamp(dev->phydev) &&
+>> -         !netdev_ops_lock_dereference(dev->hwprov, dev))
+>> +     has_hwts =3D dev->netdev_ops->ndo_hwtstamp_set ||
+>> +                phy_is_default_hwtstamp(dev->phydev) ||
+>> +                netdev_ops_lock_dereference(dev->hwprov, dev);
+>> +     if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
+>>               return -EOPNOTSUPP;
+>
+>Looks right. My gate (036778a4fad1) only covered the default PHY, and
+>tsconfig_set_hwprov_from_desc() already refuses a NETDEV source without
+>ndo_hwtstamp_set, so this can only select a PHY.
+>
+>>
+>>       if (tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER]) { @@ -411,9
+>> +413,12 @@ static int ethnl_set_tsconfig(struct ethnl_req_info
+>> *req_base,
+>>               /* Disable current time stamping if we try to enable
+>>                * another one
+>>                */
+>> -             ret =3D dev_set_hwtstamp_phylib(dev, &zero_config, info->e=
+xtack);
+>> -             if (ret < 0)
+>> -                     goto err_free_hwprov;
+>> +             if (has_hwts) {
+>> +                     ret =3D dev_set_hwtstamp_phylib(dev, &zero_config,
+>> +                                                   info->extack);
+>> +                     if (ret < 0)
+>> +                             goto err_free_hwprov;
+>> +             }
+>>
+>>               /* Change the selected hwtstamp source */
+>>               __hwprov =3D rcu_replace_pointer(dev->hwprov, hwprov,
+>>
+>> Is this the right way to fix it? If so, I will add it as the first
+>> patch of v5.
+>
+>IMHO yes.
+>
+>Note that rtl8169_close() disconnects the PHY, and phy_detach() clears
+>dev->hwprov. So user space has to select the PHY again after every
+>down/up.
+>
 
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/nord-rrd.dts | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Thanks for review.
 
-diff --git a/arch/arm64/boot/dts/qcom/nord-rrd.dts b/arch/arm64/boot/dts/qcom/nord-rrd.dts
-index 827d3ba3a238..06bb9e7c2c57 100644
---- a/arch/arm64/boot/dts/qcom/nord-rrd.dts
-+++ b/arch/arm64/boot/dts/qcom/nord-rrd.dts
-@@ -564,6 +564,20 @@ &remoteproc_adsp {
- 	status = "okay";
- };
- 
-+&remoteproc_adsp1 {
-+	firmware-name = "qcom/nord/adsp1.mbn",
-+			"qcom/nord/adsp1_dtb.mbn";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_adsp2 {
-+	firmware-name = "qcom/nord/adsp2.mbn",
-+			"qcom/nord/adsp2_dtb.mbn";
-+
-+	status = "okay";
-+};
-+
- &remoteproc_cdsp0 {
- 	firmware-name = "qcom/nord/cdsp.mbn",
- 			"qcom/nord/cdsp_dtb.mbn";
--- 
-2.43.0
+I will add this patch as the first patch of v5.
+And thanks for the reminder. I plan to resolve this issue in ptp4l.
 
+Thanks,
+Javen
