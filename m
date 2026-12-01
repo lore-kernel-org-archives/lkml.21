@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160993;
-	b=uKj+G7UEM9mqtxogmCq04/0WwC9KvlMu47/RP9lwngvOZ3NlMSpFum1gp9K7/7mS39KP
-	 U2TYzspsZdpc1DrJPEbbAPAq51/18IinCXTGAAROr25zeEWQS/5gHOFQ74rnbKer6yA3V
-	 /01BGPhwRiFzrkIYzrHK8xdmmXfVyPwCcjr5gpCZ2MnWKNrru/aiunIrHSp/K44P7Gv9T
-	 Cw1Gtr77nYHBYhCiWBwLPRs+yAlnYreee3mMZfzHpGgyC5XMknHJ+TyrqC159tewoTsrq
-	 rdQ1zRKPI6SJoUXAU50xjdQav7hgdbFD9bHFTJfaiCeinRKB+QWKjXdWxyz9Oe01/lA==
+	t=1796161018;
+	b=YDA0hF6biQ/qZ6MnPBqSheHoqrfw39Hf95JoQQqjx29OUXr859Bmi6q+fewsn5R+oUdf
+	 bnaW/4jVPQEZVbYcNGxUCibKfIxDgl150Ob2LxLiaPvkExuTorbzVsWxZKR5YmMpFp7/N
+	 gywQToeC/cg00+O8AaLe87S1ExH/cRBANfvCC4nCjQrxUqebn/X7CcQoT+jQ9Z2HjfsQZ
+	 LCjYFqO4b62u2MUrkpjD/+aBPOr244c8G3m/pAPq1Q3yPZPtwBO6wpopSYcATg/0khKBM
+	 RL5J5LgxCoSQ8PvEtIvHIqMVeD+bwhhd/G/PUOkW809nFiQnbJLFPZWWzyQP9cWEfHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160993;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=phLpiRDpp6txpTeDv9s3TpiZ6SIRxLqZj4JqGQg0d1k=;
-	b=rliy1bsX1u8bqcCzmgKJ1MEw4d+2WBqUfQsacxe8l3sKoP3w91wAj+L9NPZGQ5SvF0sm
-	 LJs15wxtsJHHAQuO9QXwxJFwOMMzye3q+MbjD8BvuuuvBtC/Yl8NtOHlcVZw+F22s7XcZ
-	 GXf+ugb8ZWg2gmgB2/ibHIdiQrUbt0zTmPBX8/E/saJbfYGeV3MaY2/APEtjFhKq+oCtb
-	 9IN+mNkOn6aokRyYwXTc17b9ABkTUs8N81KMQnJq4na0SjnhPfMg2mFGGC9yeoutacAyL
-	 51LbBvXR26Cxo/B496aPkXy30wpanvjaDXIcBA5a061ZBatte1UdasHmDBJoVQX0Haw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161018;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=SG+oC9fiVcO4z3vRojJv8dg7iEYwRBUoKWE3Lvu1lN8=;
+	b=JAp6uO1RvGSQxdkQL6ma63Gsp7BWQfiNN9Fo7qb6ewsUvIB2gp2FlQTMOInt/a0xF8jf
+	 yE0ZocAVl/30CJaOBvJk6O8RyO7kQRDJyW1zCRw0F86CyQcP+HoWnNGu1Hejo2kpteR3/
+	 NRzfwSPSdMKwMfyb6/+sbFaqkLgKPahpwss2//KcVgVNshcc4uuFDDGA1L+j0hdjs6/IF
+	 Uv3xIeSJqP1BGjZjf3x0V/BnlYrfrNvoafZZ5SuIlu+gvyYWwh+bCCqESwK50r/FhHIGg
+	 u1KHylVKRPSw9liVBGABGMQge38An1pqgU5ZG2qbBrOumDwCe7xFCvqAD31l2IGKJHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mknqkPpO;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=d32AJovz;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFAD606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:36:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FFAD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B18606A327;
+	Tue,  1 Dec 2026 21:36:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12B18606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mknqkPpO
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a32576da88so7133830f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:36:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160992; x=1796765792; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=phLpiRDpp6txpTeDv9s3TpiZ6SIRxLqZj4JqGQg0d1k=;
-        b=mknqkPpOLKvzlUPTuB0I3e8rgd8jzuf692jrGMmL3h/if4IUn9YpE8EYgBHTptHMB4
-         S4bJ6PNEjiQSQRrNtivdSFTxM9zWUnVBeQX2xgm4i4gAgmoKQb2+6BKqZ3c/jytCbfVl
-         jyPuSl/aer5dZLJwbyRVNjW+meJaeQgM1fVme9BtK8p47xf4QL84BDLpHVuJlPM7VTCc
-         s9ErTmv+POdn0Z8iCe8RkBopdFxBw10IlesDv3foJ49WGRI0TCgMjQEOgmf3r4zCZ7hp
-         B0BnzUetLTxkntY8kRnS0rjqLanfwGUoEjgI9AVmkn3doRd3gq0VmZEK+fhEfrgMsGzn
-         hEHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160992; x=1796765792;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=phLpiRDpp6txpTeDv9s3TpiZ6SIRxLqZj4JqGQg0d1k=;
-        b=CnnbJbQd/wK7Yiuj5ZjhzOk8k7qh6vFSpFTXUCwTKBJTfrxmt6kQOqR3YnVoit6LA6
-         ZjGLW3hWDi6gVKp6o+vHJ0Kbz2Lz0pAydGNTCytmT22oxU4wpvoZGDZ+1AD7+t/L4yMF
-         bgX6Pt87XHcd4tjJaRx8vJISCSXjP1RMbdZcfCBchuvahFTcmOkVQ9fPIX6J9DjrEiyn
-         8WDJV1rzEqkuxwN/bEur0M63z42SQCGYOXIfa0daOEbjKnPMnjck3RuA18M8lMe/YOSF
-         ZHom1+6WdPDY9WK2RnBt5hjPN1QxHqcTASMVKVMTUjTqVRunXrn1WgdWitK291upFJ94
-         +56A==
-X-Forwarded-Encrypted: i=1; AL+hErEJAk1W7UozDiunZXsExKaDzNBx3O/pkBX4DPXpHa0QDtGhNd7X1r2OaZlkMp8gdehYRz1srxcr0BVoVQ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+i2oynIiCWULvlpy/03t8iSHQCZMWDU5NYMRpgwS5lT16gex8
-	wQM6WpGIFrlMj1UMf+KJZyx93mPx769ZcXJuEE1T/v7FtnLS+o9avyvG
-X-Gm-Gg: AZFdTZfPVUmgDoBg60IaURVqxCi36OWnQVmpFO5YjAUucIVbwaUW3uZcU+hOEZoTkCL
-	hDDOPJNQQCnOhiccTHiRuAVkHZJPcjjfBrWLVZLnms65uxidQ/3IdM2XSikhIRJPkCJyVXydo9F
-	X3ZAJk1ETBMLdfKdkOjx4l3WNzraG7ozXqAZqcoJKtN+xNeoavLSAXbM7ZKnfZYohrhZAxB4lMY
-	fjd6SoaTytDOHs/ghFYB19KL0qmTc3GSLEB5Oi5LR6+Rpi+MY4FQ+C1ENWJdnCuCgmHBeuHgbxX
-	CbF0yiy8dKqsnukciUFDfDICLjQBDXIn2QiRMXxBjrDwGFgJm3+3EaAekmUqugUee0pN3WFMwM4
-	309r/C7hHmCNCi8a3qmw7PboO9aYqCmrkoIB89aD5/yfUFEYin3RmRRYVeXIFVzk2Q8CxEboSxN
-	kECHEYJPvGqT26LC+m0WQkVsXYsVIebsg/oz/IyUVM44WDmKStG1ufHnppivIG/pfamftVXPr2v
-	MDzaI93GZ25dpftVZEyyZVKb0W7hK+xpdKoJZEnKrgfa8l9f4TFJytBI+AIfcEHqbdbeI1zoC3W
-	5AQELwYi9Gxqt7CyoJ3FJTSSbuP0gUVulQWjdbbd9B1btuY7dh8aynYleGZMfOptRqb/qg98WT+
-	lu4V/+TRUUF+FqNgF9e4=
-X-Received: by 2002:a05:6000:2085:b0:49c:192f:cf20 with SMTP id ffacd0b85a97d-4abacfea524mr74549707f8f.6.1796160991751;
-        Tue, 01 Dec 2026 13:36:31 -0800 (PST)
-Received: from ?IPV6:2a02:2f00:10d:8e00:f464:a44a:1989:c4a1? ([2a02:2f00:10d:8e00:f464:a44a:1989:c4a1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d55sm72398481f8f.5.2026.12.01.13.36.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 13:36:31 -0800 (PST)
-Message-ID: <148781f6-ebff-42a8-9f3c-61e08fb0f609@gmail.com>
-Date: Tue, 1 Dec 2026 23:36:28 +0200
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=d32AJovz
+Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 6E520A8FC1;
+	Tue,  1 Dec 2026 21:36:56 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id E76BD20012;
+	Tue,  1 Dec 2026 21:36:53 +0000 (UTC)
+Date: Tue, 1 Dec 2026 16:36:52 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
+Subject: Re: [PATCH v3] ftrace: Finish removing subops after a hash update
+ failure
+Message-ID: <20261201163652.61db0e63@gandalf.local.home>
+In-Reply-To: <20261201042523.444837-2-bestswngs@gmail.com>
+References: <20261201042523.444837-2-bestswngs@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,38 +62,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] ASoC: wm8962: implement GPIO .get callback
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, elena.popa@nxp.com,
- cosmin.stoica@nxp.com, patches@opensource.cirrus.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261127170039.663-1-laurentiumihalcea111@gmail.com>
- <20261127170039.663-2-laurentiumihalcea111@gmail.com>
- <aw1bjp6Dx90N8Zk7@opensource.cirrus.com>
-Content-Language: en-US
-From: Laurentiu Mihalcea <laurentiumihalcea111@gmail.com>
-In-Reply-To: <aw1bjp6Dx90N8Zk7@opensource.cirrus.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: yuoznond8uyxhcteizatur5odtzacu33
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: E76BD20012
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1931D7Lx80rGoRl/acaN7/27zf7rYRmJoY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SG+oC9fiVcO4z3vRojJv8dg7iEYwRBUoKWE3Lvu1lN8=; b=d32AJovzZqq6HYGUEwSUe0Dz3iw4cCcJssSz9Ssyu2LuEzqkXRNcaslW2h2QTJa8opQohC+Pv7zy34KIoOsRibpLHPIXP3kykaBBZOqOh2ecZSMcwm+rbLsQLVA9LZn5n/gkcTgapPmUSUzyZ7wxdsSfgEfzZbGmyry/4pRRVFU=
+X-HE-Tag: 1796161013-789303
+X-HE-Meta: U2FsdGVkX1/Say7usL0PbCKkn26VwvaPdXEPtq9MgMWEOUMzTlyg0bjVKf6LaiVIye7R5OPO6bnA2uwD8MwLRfyfNEzkKpHem3DdHKfIdKEYys7FMaG0QV+LE/Tw4u3z9aNtJA6s2f89IRrwTJObDgJQVp2j468V+U4sKowJgv9YVmnRjWAuWnAz2N0AXize1imgzs/lnSBqGZ2S8WKsd3K7xgomdoc53t7FDBf3fLJqtfsWhW6B/DwMYkhkswRCH0I3/QUsqIszsGtT3lkpquWRrZbzRXTgSvwQLL4ggHf9mg8sxtrRjlY9MHNd4gTnPhY22lVHB7i56XF+7NwbSjfaBbz6sZpb
 
-Hey Charles,
+On Mon, 30 Nov 2026 20:25:24 -0800
+Weiming Shi <bestswngs@gmail.com> wrote:
 
-On 11/30/2026 1:18 PM, Charles Keepax wrote:
-> On Fri, Nov 27, 2026 at 07:00:37PM +0200, Laurentiu Mihalcea wrote:
->> +	/*
->> +	 * only GPIO5/GPIO6 can be used as inputs! Note the difference between the GPIO
->> +	 * index and the register offset.
->> +	 */
->> +	if (offset != 4 && offset != 5) {
->> +		dev_err(component->dev, "Only GPIO5/GPIO6 can be used as inputs!\n");
->> +		return -EINVAL;
->> +	}
-> I feel like it would be better to add a direction_input callback
-> and fail there for the other GPIOs. Better to not allow setting
-> the GPIO to an input than to error out whilst reading it.
+> When other graph operations remain, ftrace_shutdown_subops() removes a
+> subop from the manager list before rebuilding the manager hashes. This
+> non-final hash update only fails on an allocation failure (-ENOMEM) in
+> rebuild_hashes() or ftrace_update_ops(). If rebuild_hashes() fails, the
+> subop remains off the list with FTRACE_OPS_FL_ENABLED and
+> FTRACE_OPS_FL_SUBOP still set. If ftrace_update_ops() fails, it adds
+> the subop back to the list without clearing those flags.
+> 
+> unregister_ftrace_graph() has already removed the operation from
+> fgraph_array[] in both cases. In the fprobe path, ftrace_free_filter()
+> then warns and returns because FTRACE_OPS_FL_ENABLED is still set, while
+> __fprobe_graph_unregister() clears fprobe_graph_registered. A later
+> registration follows the stale FTRACE_OPS_FL_SUBOP state into an empty
+> manager list. rebuild_hashes() leaves its output pointers uninitialized
+> for an empty list, so ops_equal() dereferences one of them and crashes.
 
+I'm assuming the above is directly from AI output. AI sucks at making
+readable change logs. Can you please reword this to be readable by humans?
+Feel free to write it somewhere in your native language and have AI
+translate that. I'm sure that would be much easier to read than the above
+text.
 
-Yeah, I think this makes sense. To be addressed in V2. Thanks!
+> 
+> The reproducer hits this by enabling function_graph with a filter on
+> tcp_v4_connect and a return fprobe on udp_sendmsg, then using failslab
+> fault injection to force -ENOMEM in ftrace_shutdown_subops() while
+> disabling the fprobe. Updating the remaining tracer filter to
+> udp_sendmsg, trying to re-enable the fprobe (failing with -EBUSY),
+> disabling function_graph, and enabling the fprobe again crashes in
+> ops_equal().
 
+The above should show the actual commands used. Not a run-on sentence of a
+description. Again, that's very hard to read.
+> 
+> Finish non-final subop removal on both -ENOMEM paths by clearing the
+> ENABLED and SUBOP flags and managed pointer, and initialize the
+> rebuild_hashes() outputs to EMPTY_HASH so an empty list is safe. Since
+> the old manager hashes may still include functions needed only by the
+> removed subop, keep direct graph calls disabled on an update failure so
+> each remaining subop filter is checked; restore direct calls after a
+> successful reduction to one graph operation or on a new first
+> registration.
+> 
+> Completing removal also lets callers free the subop filter even after a
+> hash update failure, while graph callbacks that entered before removal
+> may still use the operation or its filter with preemption disabled. Split
+> unregister_ftrace_graph() into removal and synchronize_rcu() wait
+> helpers, and clear saved_func only after that grace period. Keep the
+> public API synchronous, and in fprobe remove the graph operation
+> synchronously while deferring the wait and filter free to a worker that
+> is flushed before reuse.
+
+The above also needs to be reworked to something that humans can read and
+not directly from an AI (unless its a translation of something you wrote).
+
+Thanks,
+
+-- Steve
+
+> 
+> Oops: general protection fault, probably for non-canonical address
+> 0xdffffc0000000802: 0000 [#1] SMP KASAN NOPTI KASAN: probably
+> user-memory-access in range [0x0000000000004010-0x0000000000004017] RIP:
+> 0010:ops_equal (kernel/trace/trace.h:1011 kernel/trace/ftrace.c:3416)
+> Call Trace: ftrace_update_ops (kernel/trace/ftrace.c:3464)
+>  ftrace_hash_move_and_update_subops.isra.0 (kernel/trace/ftrace.c:3795)
+>  ftrace_hash_move_and_update_ops (kernel/trace/ftrace.c:5096)
+>  ftrace_set_hash (kernel/trace/ftrace.c:6007)
+>  ftrace_set_filter_ips (kernel/trace/ftrace.c:6021
+> kernel/trace/ftrace.c:6770) register_fprobe_ips
+> (kernel/trace/fprobe.c:290 kernel/trace/fprobe.c:1020) register_fprobe
+> (kernel/trace/fprobe.c:979) __register_trace_fprobe.part.0
+> (kernel/trace/trace_fprobe.c:838) enable_trace_fprobe
+> (kernel/trace/trace_fprobe.c:823 kernel/trace/trace_fprobe.c:1483)
+> fprobe_register (kernel/trace/trace_fprobe.c:1553)
+> __ftrace_event_enable_disable (kernel/trace/trace_events.c:913)
+> event_enable_write (kernel/trace/trace_events.c:943
+> kernel/trace/trace_events.c:1995) vfs_write (fs/read_write.c:665)
+> ksys_write (fs/read_write.c:719) do_syscall_64
+> (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+> entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121) Kernel
+> panic - not syncing: Fatal exception
+> 
+> Fixes: 0ae6b8ce200d ("ftrace: Fix accounting of subop hashes")
+> Reported-by: <co+bba0c6b49150bef3@bugs.sh>
+> Assisted-by: LLM
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
