@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160299;
-	b=W+KaKbeZRewWJqZeAr+Js4+x32LPKs/pThaNaHpLnuSBc9zm0M3PSIExf7Gg/W1TsrZJ
-	 nBwLi4pswcRBRKjRYXelDkmqq3n6R8YS6YIhBgrrrVIy7kIub1/MR9kheebhDGnWjuuXb
-	 5vdis24V3K3R2MLp329l4VnBZVKclQviMRphW35/L3A3rGpmftx6zR2dGgMDilSL421aP
-	 eiPtN4VColDPQh41hq2ZVtpHR7Z2WekHa0K7yxVtU4+ZVO38hx51fH6q5a5krn/9GqRTA
-	 sdW3dNBtdiuwtt2cXxH7DVo17pHvr4yD/mDREntcBjEE1gIh1+wdYpiUgm/xaynhqsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NRyifO5iSotKaq/o36WJTSBl7ODoWawNsSti8c6gFE8=;
-	b=ozjLCO5kOAK8VzqtGr0lNr3EILcmPZKUOAXjJcgDwlXcvSMwcmmIqqzkeyJF/FHUtztw
-	 bhzkI5wkf4qaxG55xUfnWKuDkwi4LGDiaIxzNcXl8t/Vyz3wA9rps3BgtUC6g/5fiaqEC
-	 Hdt8rEWmSQGVtg26wv/+FEaeJqxbCDrl7WHJEqse3tlFY+Rs3LrzIjmPI1L7ofJIMrEqL
-	 aqju1MbLuahmRl4Sb0zLMu3GV4XBFYQFzsvQHwnCl6yIvWH2h4oCC0vmARIcNCan677CG
-	 L50ia3HtXrib7XOwpip/HnD7MTE9YllSAkKPSpjVG/ds/cYLMfs/OQ8uShrJZNWSMtw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Os+fOKeT;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.132
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796160324;
+	b=4+g4jDqKbjvgPW24UGlGu8pOx++7fKk+eFCx41xBe5UkQMfNfcjOKV+DUwWzX+0tL08w
+	 p0/0OPJd4u8aD59KO6HdODDITfJUljBjOu8nozbN5vAaeG62EeZ0vykQEsEH7GS3MedYr
+	 NI53PnAJXrec/qbSGi1tVgWWiInutahtukbJgEGhQsugeK0ek5wHv/6UPT7sY+RCP4nPB
+	 F62e6tqIZsLaWyRvNy6qfBAe7n9/xXt+rcg4yZg5LfzjzLIU5YwBKk0zBEm8Zy/gbK4O3
+	 T7XEEmCBc9bN0i7Q8/NoRHay9RaLVstV5BKUDSK4P3n+idm3Y+WWu/YYqOacU9CO9bg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160324;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OH2ny9I/FIEq6c6Ezf9arSJAeg/aul2x+CnEurwB7FE=;
+	b=0V29rs+WIAo9JziMseZUQXpmKwqPZjVFgAW+J0lvwD6Edo0fb/XikePPtiqSj2dYJCPm
+	 NtWn6zIZLyGjwWzgW1VUZBG1L7CrcullAj7luEJQNoRyPdI4ZbPEzGAnd6mPH6iThqfJX
+	 GuzAtOjHam8K2sOXUaYqOG4yTFjxPKF7/YRFoBBowHmsmqxbZIiFKMsrihMvIcDIjF1XA
+	 sNJtHPAYKJQNH9YPjXuM9qYJPQDRljmzEVo7RQO3sW7NsboJ9B8vXuYrvW04FEMTrJ4Ls
+	 jiwTufHK9Gmc0Q2NZdCQs5fF/xwn4YVHKchqtHEYMVELg1rbt05TpoVN72T31IlnOow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oYhzbQvt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.132
+Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022132.outbound.protection.outlook.com [52.101.101.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BA4606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BA4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49BE606A31A;
+	Tue,  1 Dec 2026 21:25:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D49BE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Os+fOKeT
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-862df509ccbso6179595a34.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:24:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160298; x=1796765098; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NRyifO5iSotKaq/o36WJTSBl7ODoWawNsSti8c6gFE8=;
-        b=Os+fOKeTBM8ddADNAqb60znnYgJ+24kghWz3JbtkmgAEcxBvlUEvYvx+sCilKoYep3
-         +91LQZ6113vcHPL66iCksydLkKQyH5lBiSDYY8nNRu2/WcLopfJqs92BQS1c9vBc4NwV
-         IH5J4P0uiKJKVwoD9d0lotzAhMWT94PQbV//k929bi+vaFjt+qXzdXI6PWEBK9tv8Kq1
-         A+IXIoTCZZMyQWkBpLQ+1FNmVfdYaBoV2lstiEdZ3zhVgOCDuvryYFS/NJbKgHhigLdE
-         uEi+RS7oXOFf4qtX4ituYhhve+K8N+R68Y4fFKsHWRTBC6WjHP1TCyBVguTtnUoDorlO
-         mOrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160298; x=1796765098;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NRyifO5iSotKaq/o36WJTSBl7ODoWawNsSti8c6gFE8=;
-        b=cJsc2sud7fFs+8QV4aP7uf1xJmLsEqH1EJ4CsBVUfwOyRWUTJ3DeLf1g1vTZdlK6u4
-         C3/wBGwXMjFzFeRhZxJ9L9avRf72YJr/hVD56odUOuQyWfo4pnAKZ4cNVgy/V1Gb87ZM
-         WnzLHM2je5AUIacS0gmZY3KOYPiWnrAKQvYfH4AWRaA+x0+M95o4rlyl0Tr7QAiRmAhH
-         eZS1gbrnuvER5y4SAlBuf4eMJvFTDJaQVufjHyUs5JVyYKuifFKyDIki16UoUM1f7o9g
-         stpd0yKoUCSELQTV1HN2Q0QmwlqCwnsODrKOrLRnCh4wqnSfSyYAX+nFiJ9e5ZgtA13a
-         R2uw==
-X-Forwarded-Encrypted: i=1; AL+hErEpRcCmxg2x88gSQC3chEu7qg00lDEX+AAGIQ6tf2rzr4/4vJ0brt7kQYZhUMbu9jPMuDfSqpGLWgIn4QA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+k0uUN1L9F2s+X7Uo2H6XSTDtq/EpU6Ebf/du/o9VnsoFAwYq
-	WZwE2BGYyd8m4OM+Y90D+Kc7SgmRJjaNEkRhFby+xwJLCQLSO8YTGXVRkslIzA==
-X-Gm-Gg: AZFdTZfo1mT96RrTYZLCedJsmrFukONemfA9t1VuzUep+YKIq2s68v2l3+iC03kftcp
-	1u0VVr74yeqs81bfNq31qADkTnHYfqcISnrMWtwsXGsUqRHcO7UEyLstJbMjglU8PtdyMez+1sC
-	tU1ym1E+uI50kxvSWtG/lY23V+ZlHTCeHhfoVjsmQbJYIiJet/czDgxrBdnYMipOj5a29R24dJg
-	oZUDQ58DAewLIIuRi7jvVqt/0qaKawHz8VNDpFIVfdsSsQTi9HbLwOTZB/zSI8hSKIJu2aWIXh5
-	cguFkmNNjcB8qx68oB1g1jEinYrnE4l2WJOEcoqkfespsdy3xMS1kh5yw/EGxY16EMddc6vr9DH
-	hXm/b0sw4XAgepvrqFa7Cr+fHwz2Kh4HFpAMAalMMRd0yN3zdly7puXpNkBFDwDMgrtO5VuN9n9
-	cA42AlM22Vl9LvUhx8A2O0oH+oq/wSHpODqCN7lvCnQLuy1drt+6dwNH7HxjehrNbtbAbgn5EWU
-	23jK4CZOGIXojgZPhDQHOSnAKcY/vIrr+aoCgiykErW97jVrbqZ4V2rCHHqfXHBNF4mJj6E1Z5D
-	U23MbSkBSC8CNyZ562SOul6K3PE=
-X-Received: by 2002:a05:6830:438e:b0:862:cfd7:747 with SMTP id 46e09a7af769-863152cdcf1mr43081687a34.2.1796160297713;
-        Tue, 01 Dec 2026 13:24:57 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:4e::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6da9sm27517918a34.15.2026.12.01.13.24.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 13:24:57 -0800 (PST)
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-To: netdev@vger.kernel.org
-Cc: saeedm@nvidia.com,
-	leon@kernel.org,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	cjubran@nvidia.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mohsin.bashr@gmail.com,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v4] net: mlx5: Allow police as the last action of a TC rule
-Date: Tue,  1 Dec 2026 13:24:55 -0800
-Message-ID: <20261201212455.2836814-1-mohsin.bashr@gmail.com>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oYhzbQvt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TYWCuowW93SMCEgHq1n3lrrB+maAmvD/s1gNRJ/gYsXOoI0qfSXb7CveI+lkiOyC53Tqi7mgB+UsClYXTGVTxcLZUkGatq0hh2ZsvpLiaWvaTsIgruhgTMZERfI7OdrC9CbFE94KagWnjiNa9+8ibUgkcCkQj3iPEIMvSWV6FriyiZB34Z9jMkaNy5uob/9jZUwcD6a+Vs9TQi/ghfbGVb/a8GbRkGaajw7n79uXdwoX0zomyogWbhB/xsO1MbdpD8/HXkWtD2ggDgOAVV7tdbUrtze/A7R6WWPNXgmsMdRcM9u9vwsQqM1KZHuTyBwT2ee8oOGwNP7n4UQWAz2aZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OH2ny9I/FIEq6c6Ezf9arSJAeg/aul2x+CnEurwB7FE=;
+ b=Fkh8hx0eNrgKseHyy3FGrk9nM2tgeeGBML1G739lXMWceivPycEOOsHlsEIGNKBL3BNKBLq1QaezGg8jTmrr3K2xMji41qKqmYNMAN5AaCBDygfylnDqxJ1/ZPT2xgcypkZ8zg+XlEKCa8eJI8KGSA81pFr/ZpMwDAPP3EjvbluTbZTf6KoETDpVUTpPWdnzMlvsp/jo1LyEWvh/LFJBfhmp9938obGyY9IIQMVSt991196qoP1V3cnoxgWXBzS/AFf/6oGeAJnXb0lBkeRzjML25qljpMvvWJrss5oKkbSsfHkzvmM6OA0wflhWGcwI19n6nDV9azDBDyCCrrjstA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OH2ny9I/FIEq6c6Ezf9arSJAeg/aul2x+CnEurwB7FE=;
+ b=oYhzbQvtThN2PLuH1WbW9l4u7tpWKW4BXooctnoGlUr7tu8SLWAbpf0hMU4BIeA0+KS6XLsHnlePXbsMYP+9b5FNB7IxL+YwTTl80KPxUMpGUK6AP8/3vcC7KJHPR6IE7BTVGp2k1Be17DlKCDAO9Brvzx3wD5T8mOv5ej2YtR0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO9P265MB7758.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:3b9::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 21:25:20 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 21:25:19 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 21:25:18 +0000
+Message-Id: <DN9POZ0N51IL.1ZSILRZ11NKMV@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Andrea della Porta" <andrea.porta@suse.com>,
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ <linux-pwm@vger.kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+ <conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
+ <florian.fainelli@broadcom.com>, <rjui@broadcom.com>,
+ <sbranden@broadcom.com>, <bcm-kernel-feedback-list@broadcom.com>,
+ <linux-rpi-kernel@lists.infradead.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Cc: <naush@raspberrypi.com>, <svarbanov@suse.de>, <gary@garyguo.net>,
+ <linux@roeck-us.net>, <linux-hwmon@vger.kernel.org>,
+ <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v14 2/3] pwm: rp1: Add RP1 PWM controller driver
+X-Mailer: aerc 0.22.0
+References: <20261125162453.23573-1-andrea.porta@suse.com>
+ <20261125162453.23573-3-andrea.porta@suse.com>
+In-Reply-To: <20261125162453.23573-3-andrea.porta@suse.com>
+X-ClientProxiedBy: LO4P123CA0417.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:18b::8) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,233 +105,372 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO9P265MB7758:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8d3b70bc-a889-4685-2c6e-08df4ff199bb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|1800799024|23010399003|5023799004|4143699003|261009223027099003|18002099003|22082099003|3023799007|921020|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261022105027099003|261021121427099003|261102123227099003|261022075727099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	EoctKPjfLqxv2sNOiA0vLL2Ibe7RCHIl+jOvLSzNVys5EYaZMZsDXKvFFBT78E0yxWqlWA4TvK+JFv56vje5Udwxvvy7yXF0SBUfq32qhjGiDO3Y7lYaMrNys4mjdg49dBjQfSGtld5deNQ7dayyBhHx0HLEQDgfWFiOnOWKRcZPeFTRnwJaoOaaXV7RfXxlqR/z5SFobC74GdjVAyj3rufYDp/kyGurKoZ2h7w+7BIbvTsAok8dCifIVt3ogh3cRQM1ODxHDcpPFGYGN6p++J47HdwVSevBfruhmg9uOgIutF7Zi/0gDQ+/LZgd2bqVeK16xmN/RBbouTwRTQFfnBi9DDplhQ2kPgy7kARNEksAX6k/stvYyQ1my9Cf+i97PRz745w4H4NkPFSIFXeQpyZhJ2sV6ao88dIzrSomohIxU/pFhkyzo4OphU2I/4SKQl34PR49qjzebwhBDCoZDkLGee7D3OtCCV55J1rEkbXWJ+uJhkXmo1fdRXt7srpanxIbTVsKYZsk64XogVx5ocFL+2YfrXN8KkbHnv69rrgy2wgzMNH3i2yrT8wrrhSUa6L+mRqQT0hAxnnbNsit5AJsF8g+yWh4clrbKmMBr5l0Z8k99pY02nS5Ygd9lJI9MUYNREQMPU641DCCYuSS7KFmRdHRQ/+1U6vBL6mOJVc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(23010399003)(5023799004)(4143699003)(261009223027099003)(18002099003)(22082099003)(3023799007)(921020)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022105027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261021123027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N1lwcXJadjFJbndCRlJCMVZGWVg3VTYyZm5PQWN1dlphenAyMnFka2RqV0Vp?=
+ =?utf-8?B?cDl6Nzh1SytUM2xFYWlFYjhZMnY3SDE5NVVidTR1NURMSlljV0thcTdSbGpV?=
+ =?utf-8?B?VDEwQ1QrVjIzN2RCeWt4eVFaTzIvdVFXZ1JnMithbndKaXVHOUw4TjhjWWxr?=
+ =?utf-8?B?WkVYaWVBMkZMSXpTQThtMlhjSGtQeHpDUi9aRU8xbFpnNzVBTzR6RGoySEpM?=
+ =?utf-8?B?c1NUUHRVU3JFQ1JTU2FZVXBNaWlybnBXYXlTN203aG9JV1F2R01IWGo1bWE0?=
+ =?utf-8?B?S0Y4ZWxLck1kOTk3YlJxUlppUFlNUHR3Mzc0a0pKQk01QXhsaE9ORUF2WWR4?=
+ =?utf-8?B?Z2c5eDhabFNmRkJKdmd0c3NFWGNBVjN6bGdEK3kwdVNoOEV6NkRUcG9hM3dY?=
+ =?utf-8?B?VXJjRmVVRnAvZVNGdFB3d0o5dmNabVB0a3pCS1dGVkQveFZ4ZTk5QkJ3RE9o?=
+ =?utf-8?B?QmYyT2Q5Z3c3Q2pDS1lXZjdvQlIvU3NFZlMxUWd0RDAvVFI4aDlaNGd3TzZa?=
+ =?utf-8?B?ZnVVeWtOVDM1c0k2Y2ptQXpoTHppbHRVSVRSS2hoWlRWQXNNZVM2NnJya1I3?=
+ =?utf-8?B?NmIwbTRISzh4UmtmWVlYQjFhZVJ2RUxMMkFMUkNRblV0MW50ZjhKbkFDamwz?=
+ =?utf-8?B?RS9tQkhlR2tDQm1maDNIdzBmN043RnlTcGVvZmJrb2UzR0hNVDNtL0c3alVX?=
+ =?utf-8?B?dHR0VHZRa21RbVh3OUhidStUcm9yTVRTTWNvMnh6clVXOEdnWThxY2k5M1pa?=
+ =?utf-8?B?RVRiSmNWM0dxelpCNXQwTHFab2dMTGZBbVNoVHZIMVE2SktaaVViOUdSWm1n?=
+ =?utf-8?B?Nzd6MXNzdlgwc2pENlFYeVMyaERQTmc5dmxQZUdwem84ckwzTi9kRzN5VVpJ?=
+ =?utf-8?B?R3RIUFA4R1lVRng2VmxYZ0xSeDNBMkkrbUR4bzNUZ29yekxwYXJWTjk5MERI?=
+ =?utf-8?B?K1pmWDJnTGp4Vnd2ZGl2ajBETFY2TkQzVjkzcFl5VFV1bHg1c0htTTkyY2hQ?=
+ =?utf-8?B?ZHk2NHVCOWVGN2pON1Z5cGIvTzM2SkF4STFiNjV5M2k1Z3BSTjMyVW5PQlgv?=
+ =?utf-8?B?QWVUQ3F2OFVsMHNxWW01YXZkNHJnV3lHejVMWDZXZk0vYVhLa29RWjNPN2Q4?=
+ =?utf-8?B?a3U5Ui9DTDdYVzIxeXFXK0NNbk1FcGRzalBOYmJIWDFOazdKL3lkM0FIUU1R?=
+ =?utf-8?B?a1JQNW5yNE81QVZxR3BwN0IxVi9NT0h1c0h3QStpdVJSRFNYdWlmVVp0OGZV?=
+ =?utf-8?B?SlRzYjBJamhJdXRDcUc1TCs4UndYV0QwUERTRFJGcXlud29BRTZ4Nm9EK1Vm?=
+ =?utf-8?B?M1JCaG11djBMSG1QM1pZMFlCWllVVU9jVVBzRUZUNDQ0b0IzdStwS2N4YkdH?=
+ =?utf-8?B?ZTBKbWhDMG9kMDVmWVZqZ25GUENjVUFuWTBkU0pqb3M3OEVudHRrOUVFNEh6?=
+ =?utf-8?B?NGdhQnBQZzNaaDlocUFmWjg4MWFXSmpydFNoN0NCRUNHbXdCUjNreldjeExT?=
+ =?utf-8?B?K01qdW9id0pTYkVZUUNJeDc0cW5CaXJEellzZWhoUFZIUktzcm9CL0o4ZTNG?=
+ =?utf-8?B?YjRuTTFiRlg5bzFCMGk2TEtMTXF2ZE1mS2NaSm96aXFjR2E1czJBdmEvYkdx?=
+ =?utf-8?B?WjhhdEc5b1BRUGhkcXBrZlhtK3p0SDRxMzUzd0tNWkxRM2phRXJTZHgvWWhX?=
+ =?utf-8?B?aVBEbHR2MG1iM3hmZWloMm5PYmEyLzlRclVpYUZYWE9MY3FOcFFkRXhRaUhm?=
+ =?utf-8?B?ZDFvR1lLQUE2TXoza2t2RzBDMVJub1BEb0VweW43R2hwWWZjRGZ0Q3lhVHlt?=
+ =?utf-8?B?TFZJODR1YXpGM3dnVEtScTNPT2ZFTTVBdk1Xa3ZLR0ljTVRTalIzc0piK25j?=
+ =?utf-8?B?VTZVQVJocHkvaHlIekgyblpON0lKNU9IcnJiVkxmUXc1Mnc4ajFxT01ES3ZJ?=
+ =?utf-8?B?dFY3bHBsNUhEVnNTZ2tDS2huOWtGWHNaaFd0S1NhQ2RrL2dQdG5aRjYyWkdZ?=
+ =?utf-8?B?SEdCNlZrSUNEN3NFVE5raXRmME81NmFQbXhEYzdwTWlvdGw3L3dyenBxNmhm?=
+ =?utf-8?B?L2lsY1ZZSzBBcjkxemY4TFVnMkUzdXM3U1ZpQWI3a2dmNi92Sy8wQlByMi9z?=
+ =?utf-8?B?NVpoNGNGYlZsTFhOWjFjQ25NQkV5cVhPSGE2RzhNemtiTnZJN0Y5QlA3Tlc2?=
+ =?utf-8?B?Q3QwMWtlR2F6c0lQUkpZd1J0anNmK1l6Y1M0eHQ4d1podVo5UzRaWU0vVllu?=
+ =?utf-8?B?djgwTllnWXFzUkhrVWkrZVV1RnByWExrbUJNdE1TckdxOGZkcmlTNW10UTMy?=
+ =?utf-8?Q?0d2l+EqwEwjtKK+FeQ?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d3b70bc-a889-4685-2c6e-08df4ff199bb
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 21:25:19.6748
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qF5lURTC+2tozAnQ9Ms8p8iKATUcrPXHXTsE/nKaKXE4w0vH3UP4G/6rOtOVC9w+lKvGB/9VTRlQRqfGBzP3TQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO9P265MB7758
 
-From: Mohsin Bashir <hmohsin@meta.com>
+On Wed Nov 25, 2026 at 4:24 PM GMT, Andrea della Porta wrote:
+> From: Naushir Patuck <naush@raspberrypi.com>
+>
+> The Raspberry Pi RP1 southbridge features an embedded PWM
+> controller with 4 output channels, alongside an RPM interface
+> to read the fan speed on the Raspberry Pi 5.
+>
+> Add the supporting driver.
+>
+> Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
+> Co-developed-by: Stanimir Varbanov <svarbanov@suse.de>
+> Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
+> Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
+>  MAINTAINERS           |   7 +
+>  drivers/pwm/Kconfig   |   7 +
+>  drivers/pwm/Makefile  |   1 +
+>  drivers/pwm/pwm-rp1.c | 428 ++++++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 443 insertions(+)
+>  create mode 100644 drivers/pwm/pwm-rp1.c
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 93abbb315065..5c7b280a2bdb 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23376,6 +23376,13 @@ F:	drivers/clk/clk-rp1.c
+>  F:	drivers/misc/rp1/
+>  F:	drivers/pinctrl/pinctrl-rp1.c
+> =20
+> +RASPBERRY PI RP1 PWM DRIVER
+> +M:	Andrea della Porta <andrea.porta@suse.com>
+> +L:	linux-pwm@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/pwm/raspberrypi,rp1-pwm.yaml
+> +F:	drivers/pwm/pwm-rp1.c
+> +
+>  RC-CORE / LIRC FRAMEWORK
+>  M:	Sean Young <sean@mess.org>
+>  L:	linux-media@vger.kernel.org
+> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> index 729776086879..523789e82355 100644
+> --- a/drivers/pwm/Kconfig
+> +++ b/drivers/pwm/Kconfig
+> @@ -637,6 +637,13 @@ config PWM_ROCKCHIP
+>  	  Generic PWM framework driver for the PWM controller found on
+>  	  Rockchip SoCs.
+> =20
+> +config PWM_RASPBERRYPI_RP1
+> +	tristate "RP1 PWM support"
+> +	depends on MISC_RP1 || COMPILE_TEST
+> +	depends on HAS_IOMEM
+> +	help
+> +	  PWM framework driver for Raspberry Pi RP1 controller.
+> +
+>  config PWM_SAMSUNG
+>  	tristate "Samsung PWM support"
+>  	depends on PLAT_SAMSUNG || ARCH_S5PV210 || ARCH_EXYNOS || COMPILE_TEST
+> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+> index 5630a521a7cf..c07fd24f69f3 100644
+> --- a/drivers/pwm/Makefile
+> +++ b/drivers/pwm/Makefile
+> @@ -57,6 +57,7 @@ obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+=3D pwm-rzg2l-gpt.=
+o
+>  obj-$(CONFIG_PWM_RENESAS_RZ_MTU3)	+=3D pwm-rz-mtu3.o
+>  obj-$(CONFIG_PWM_RENESAS_TPU)	+=3D pwm-renesas-tpu.o
+>  obj-$(CONFIG_PWM_ROCKCHIP)	+=3D pwm-rockchip.o
+> +obj-$(CONFIG_PWM_RASPBERRYPI_RP1)	+=3D pwm-rp1.o
+>  obj-$(CONFIG_PWM_SAMSUNG)	+=3D pwm-samsung.o
+>  obj-$(CONFIG_PWM_SIFIVE)	+=3D pwm-sifive.o
+>  obj-$(CONFIG_PWM_SL28CPLD)	+=3D pwm-sl28cpld.o
+> diff --git a/drivers/pwm/pwm-rp1.c b/drivers/pwm/pwm-rp1.c
+> new file mode 100644
+> index 000000000000..30ab06b4cb75
+> --- /dev/null
+> +++ b/drivers/pwm/pwm-rp1.c
+> @@ -0,0 +1,428 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * pwm-rp1.c
+> + *
+> + * Raspberry Pi RP1 PWM.
+> + *
+> + * Copyright =C2=A9 2026 Raspberry Pi Ltd.
+> + *
+> + * Author: Naushir Patuck (naush@raspberrypi.com)
+> + *
+> + * Based on the pwm-bcm2835 driver by:
+> + * Bart Tanghe <bart.tanghe@thomasmore.be>
+> + *
+> + * Datasheet: https://pip-assets.raspberrypi.com/categories/892-raspberr=
+y-pi-5/documents/RP-008370-DS-1-rp1-peripherals.pdf?disposition=3Dinline
+> + *
+> + * Limitations:
+> + * - Channels can be enabled/disabled through a global update flag, whil=
+e the
+> + *   period and duty per-channel registers are independently updatable, =
+and
+> + *   they are latched on the end of (specific channel) period strobe.
+> + *   This means that period and duty changes might result in glitches if=
+ the
+> + *   period/duty is changed exactly during an end of period strobe.
+> + * - Since the duty/period registers are freely updatable (do not depend=
+ on
+> + *   the global update flag), setting one of them close to the period en=
+d and
+> + *   the other right afterwards results in a mixed output for that cycle=
+ because
+> + *   the write ops are not atomic.
+> + * - The global update flag prevents mis-sampling of multi-bit bus signa=
+ls in
+> + *   the PWM clock domain. This ensures that all PWM channel settings up=
+date
+> + *   on the same PWM clock cycle. Channels start in sync only if they sh=
+are the
+> + *   same period.
+> + * - If both duty and period are set to 0, the output is a constant low =
+signal
+> + *   if polarity is normal or a constant high signal if polarity is inve=
+rsed.
+> + * - When disabled the output is driven to 0 if polarity is normal, or t=
+o 1
+> + *   if polarity is inversed.
+> + * - Disabling the PWM stops the output immediately, without waiting for=
+ current
+> + *   period to complete first.
+> + * - Channels are phase-capable, but on RPi5, the firmware can use a cha=
+nnel
+> + *   phase register to report the RPM of the fan connected to that PWM
+> + *   channel. As a result, phase control will be ignored for now.
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/err.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pwm.h>
+> +#include <linux/units.h>
+> +#include <linux/spinlock.h>
+> +
+> +#define RP1_PWM_GLB_CTRL			0x000
+> +#define RP1_PWM_GLB_CTRL_CHANNEL_ENABLE(chan)	BIT(chan)
+> +#define RP1_PWM_GLB_CTRL_SET_UPDATE		BIT(31)
+> +
+> +#define RP1_PWM_CHAN_CTRL(chan)			(0x014 + ((chan) * 0x10))
+> +#define RP1_PWM_CHAN_CTRL_POLARITY		BIT(3)
+> +#define RP1_PWM_CHAN_CTRL_FIFO_POP_MASK		BIT(8)
+> +#define RP1_PWM_CHAN_CTRL_MODE			GENMASK(2, 0)
+> +enum rp1_pwm_ctrl_mode {
+> +	RP1_PWM_CHAN_CTRL_MODE_ZERO,
+> +	RP1_PWM_CHAN_CTRL_MODE_TE_MS,
+> +	RP1_PWM_CHAN_CTRL_MODE_PC_MS,
+> +	RP1_PWM_CHAN_CTRL_MODE_PD_ENC,
+> +	RP1_PWM_CHAN_CTRL_MODE_MSB_SER,
+> +	RP1_PWM_CHAN_CTRL_MODE_PPM,
+> +	RP1_PWM_CHAN_CTRL_MODE_LE_MS,
+> +	RP1_PWM_CHAN_CTRL_MODE_LSB_SER,
+> +};
+> +
+> +#define RP1_PWM_CHAN_CTRL_DEFAULT		(RP1_PWM_CHAN_CTRL_FIFO_POP_MASK +  \
+> +						FIELD_PREP(RP1_PWM_CHAN_CTRL_MODE, \
+> +						RP1_PWM_CHAN_CTRL_MODE_TE_MS))
+> +
+> +#define RP1_PWM_RANGE(chan)			(0x018 + ((chan) * 0x10))
+> +#define RP1_PWM_PHASE(chan)			(0x01C + ((chan) * 0x10))
+> +#define RP1_PWM_DUTY(chan)			(0x020 + ((chan) * 0x10))
+> +
+> +#define RP1_PWM_NUM_PWMS			4
+> +
+> +struct rp1_pwm {
+> +	void __iomem *base;
+> +	struct clk *clk;
+> +	unsigned long clk_rate;
+> +	bool clk_enabled;
+> +	spinlock_t lock; /* sync for RP1_PWM_GLB_CTRL RMW access */
+> +};
+> +
+> +struct rp1_pwm_waveform {
+> +	u32 period_ticks;
+> +	u32 duty_ticks;
+> +	bool enabled;
+> +	bool inverted_polarity;
+> +};
+> +
+> +static void rp1_pwm_apply_config(struct pwm_chip *chip)
+> +{
+> +	struct rp1_pwm *rp1 =3D pwmchip_get_drvdata(chip);
+> +	u32 value;
+> +
+> +	/* update the changed registers on the next strobe to avoid glitches */
+> +	value =3D readl(rp1->base + RP1_PWM_GLB_CTRL);
+> +	value |=3D RP1_PWM_GLB_CTRL_SET_UPDATE;
+> +	writel(value, rp1->base + RP1_PWM_GLB_CTRL);
+> +}
+> +
+> +static int rp1_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm=
+)
+> +{
+> +	struct rp1_pwm *rp1 =3D pwmchip_get_drvdata(chip);
+> +	u32 value, polarity;
+> +
+> +	/* init channel to reset defaults, preserving the polarity bit */
+> +	value =3D readl(rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
+> +	polarity =3D FIELD_GET(RP1_PWM_CHAN_CTRL_POLARITY, value);
+> +	value =3D u32_replace_bits(RP1_PWM_CHAN_CTRL_DEFAULT, polarity, RP1_PWM=
+_CHAN_CTRL_POLARITY);
+> +	writel(value, rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
+> +
+> +	return 0;
+> +}
+> +
+> +static int rp1_pwm_round_waveform_tohw(struct pwm_chip *chip,
+> +				       struct pwm_device *pwm,
+> +				       const struct pwm_waveform *wf,
+> +				       void *_wfhw)
+> +{
+> +	struct rp1_pwm *rp1 =3D pwmchip_get_drvdata(chip);
+> +	u64 period_ticks, duty_ticks, offset_ticks;
+> +	struct rp1_pwm_waveform *wfhw =3D _wfhw;
+> +	u64 clk_rate =3D rp1->clk_rate;
+> +	int ret =3D 0;
+> +
+> +	if (!wf->period_length_ns) {
+> +		*wfhw =3D (typeof(*wfhw)){
+> +			.enabled =3D false,
+> +			.inverted_polarity =3D false,
 
-In switchdev mode, mlx5 does not offload a rule where police is the last
-action, although TC needs no other action for such a rule. The upcoming
-selftest series relies on these rules. With nothing after police, the
-police result alone decides where the packet goes, so each result must
-be offloaded as TC executes it. The driver does not do that today. An ok
-result is handled as pipe and runs the actions after police, a pipe
-result always returns to the post action table, and a jump is counted
-from police while TC counts it from the start of the action list. A rate
-police is also rejected by verify_attr_actions(), as its forward to the
-post meter table is added only after the check.
+Hi Andrea,
 
-Make the offloaded rule behave as it does in TC. An ok result ends
-processing in TC. A pipe result does the same when police is the last
-action. Send both to the end of the TC chains as the driver already does
-for gact ok. For jump, offload only the case where police is the first
-action, no pedit or police is skipped, and no action follows itself. The
-driver counts a jump in flow action entries and merges only consecutive
-entries of the same action, so a pedit with both set and add keys counts
-more than once, and an action repeated in a row counts once. A skipped
-police takes over the jump. Reject the rest. Existing rules where police
-is followed by other actions also change. An ok result now accepts the
-packet instead of running those actions. Finally set the forward to the
-post meter table while parsing police. This is already done for police
-with mtu and lets a police-only rule pass verify_attr_actions().
+I found an issue here: when testing adding a fan (with a local DT patch) to
+enable cooling device, I found that when I set cooling state to 0, the PWM =
+is
+disabled and the fan becomes running at full speed instead.
 
-Tested on a ConnectX-7 in switchdev mode with the commands below. The
-hardware drop counter showed that the rules are offloaded and limit the
-traffic to the configured rate, that the second police only sees the
-packets conforming to the first, and that the jump lands on its target.
+I believe this is the intended behaviour of the PWM waveform API, so the co=
+de
+above isn't wrong. However the comment at the top says:
 
-  tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
-    ip_proto udp dst_port 5201 \
-    action police rate 100mbit burst 1m conform-exceed drop/ok
+> When disabled the output is driven to 0 if polarity is normal, or to 1   =
+                                                                           =
+                     =20
+> if polarity is inversed.
 
-  tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
-    ip_proto udp dst_port 5201 \
-    action police rate 200mbit burst 1m conform-exceed drop/pipe \
-    action police rate 100mbit burst 1m conform-exceed drop/pipe
+Which isn't true.
 
-  tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
-    ip_proto udp dst_port 5201 \
-    action police rate 100mbit burst 1m conform-exceed drop / jump 2 \
-    action drop action ok
+I think this should either:
 
-Cc: Carolina Jubran <cjubran@nvidia.com>
-Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
----
-Changelog:
-v4:
-  - Reject only a skipped pedit or police, instead of allowing only
-    skipped actions that are all drop or all ok, as suggested by Mark:
-    https://lore.kernel.org/netdev/c5ad051b-5ae8-47d7-ab90-c3853a379335@nvidia.com
-v3: https://lore.kernel.org/netdev/20261124220251.776944-1-mohsin.bashr@gmail.com
-v2: https://lore.kernel.org/netdev/20261119040010.1405900-1-mohsin.bashr@gmail.com
-v1: https://lore.kernel.org/netdev/20261117031337.4126403-1-mohsin.bashr@gmail.com
----
- .../mellanox/mlx5/core/en/tc/act/police.c     | 59 ++++++++++++++++++-
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 26 +++++---
- 2 files changed, 75 insertions(+), 10 deletions(-)
+* Skip updating the PWM polarity if the switching from enabled to disabled
+  state.
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
-index 1bd1c94fb977..1e6babff8b2b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
-@@ -37,6 +37,52 @@ static int police_act_validate(const struct flow_action_entry *act,
- 	return 0;
- }
- 
-+static bool
-+police_act_can_offload_jump(struct mlx5e_tc_act_parse_state *parse_state,
-+			    const struct flow_action_entry *act,
-+			    int act_index, u32 target)
-+{
-+	const struct flow_action *flow_action = parse_state->flow_action;
-+	struct netlink_ext_ack *extack = parse_state->extack;
-+	const struct flow_action_entry *prev, *entry;
-+	u32 i;
-+
-+	if (act_index) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Jump is only supported when police is the first action");
-+		return false;
-+	}
-+
-+	if (!target || target >= flow_action->num_entries) {
-+		NL_SET_ERR_MSG_MOD(extack, "Jump target must be a later action");
-+		return false;
-+	}
-+
-+	prev = act;
-+	for (i = 1; i <= target; i++) {
-+		entry = &flow_action->entries[i];
-+
-+		if (i < target &&
-+		    (entry->id == FLOW_ACTION_MANGLE ||
-+		     entry->id == FLOW_ACTION_ADD ||
-+		     entry->id == FLOW_ACTION_POLICE)) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Jump over a pedit or police action is not supported");
-+			return false;
-+		}
-+
-+		if (entry->id == prev->id && entry->hw_index == prev->hw_index) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Jump over the same action twice in a row is not supported");
-+			return false;
-+		}
-+
-+		prev = entry;
-+	}
-+
-+	return true;
-+}
-+
- static bool
- tc_act_can_offload_police(struct mlx5e_tc_act_parse_state *parse_state,
- 			  const struct flow_action_entry *act,
-@@ -49,6 +95,16 @@ tc_act_can_offload_police(struct mlx5e_tc_act_parse_state *parse_state,
- 	if (err)
- 		return false;
- 
-+	if (act->police.exceed.act_id == FLOW_ACTION_JUMP &&
-+	    !police_act_can_offload_jump(parse_state, act, act_index,
-+					 act->police.exceed.extval))
-+		return false;
-+
-+	if (act->police.notexceed.act_id == FLOW_ACTION_JUMP &&
-+	    !police_act_can_offload_jump(parse_state, act, act_index,
-+					 act->police.notexceed.extval))
-+		return false;
-+
- 	return !!mlx5e_get_flow_meters(parse_state->flow->priv->mdev);
- }
- 
-@@ -94,13 +150,14 @@ tc_act_parse_police(struct mlx5e_tc_act_parse_state *parse_state,
- 		      MLX5_FLOW_STEERING_CAP_MATCH_RANGES))
- 			return -EOPNOTSUPP;
- 
--		attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
- 		attr->flags |= MLX5_ATTR_FLAG_MTU;
- 	} else {
- 		attr->action |= MLX5_FLOW_CONTEXT_ACTION_EXECUTE_ASO;
- 		attr->exe_aso_type = MLX5_EXE_ASO_FLOW_METER;
- 	}
- 
-+	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+
- 	return 0;
- }
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 615af3acdb9e..ddf488e7cb68 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -3877,7 +3877,7 @@ static int
- alloc_branch_attr(struct mlx5e_tc_flow *flow,
- 		  struct mlx5e_tc_act_branch_ctrl *cond,
- 		  struct mlx5_flow_attr **cond_attr,
--		  u32 *jump_count,
-+		  u32 *jump_count, bool last,
- 		  struct netlink_ext_ack *extack)
- {
- 	struct mlx5_flow_attr *attr;
-@@ -3894,11 +3894,17 @@ alloc_branch_attr(struct mlx5e_tc_flow *flow,
- 	case FLOW_ACTION_DROP:
- 		attr->action |= MLX5_FLOW_CONTEXT_ACTION_DROP;
- 		break;
--	case FLOW_ACTION_ACCEPT:
- 	case FLOW_ACTION_PIPE:
--		err = set_branch_dest_ft(flow->priv, attr);
--		if (err)
--			goto out_err;
-+		if (!last) {
-+			err = set_branch_dest_ft(flow->priv, attr);
-+			if (err)
-+				goto out_err;
-+			break;
-+		}
-+		fallthrough;
-+	case FLOW_ACTION_ACCEPT:
-+		attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+		attr->flags |= MLX5_ATTR_FLAG_ACCEPT;
- 		break;
- 	case FLOW_ACTION_JUMP:
- 		if (*jump_count) {
-@@ -3970,7 +3976,7 @@ dec_jump_count(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- static int
- parse_branch_ctrl(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- 		  struct mlx5e_tc_flow *flow, struct mlx5_flow_attr *attr,
--		  struct mlx5e_tc_jump_state *jump_state,
-+		  struct mlx5e_tc_jump_state *jump_state, bool last,
- 		  struct netlink_ext_ack *extack)
- {
- 	struct mlx5e_tc_act_branch_ctrl cond_true, cond_false;
-@@ -3983,7 +3989,7 @@ parse_branch_ctrl(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- 	tc_act->get_branch_ctrl(act, &cond_true, &cond_false);
- 
- 	err = alloc_branch_attr(flow, &cond_true,
--				&attr->branch_true, &jump_count, extack);
-+				&attr->branch_true, &jump_count, last, extack);
- 	if (err)
- 		goto out_err;
- 
-@@ -3991,7 +3997,7 @@ parse_branch_ctrl(struct flow_action_entry *act, struct mlx5e_tc_act *tc_act,
- 		jump_state->jumping_attr = attr->branch_true;
- 
- 	err = alloc_branch_attr(flow, &cond_false,
--				&attr->branch_false, &jump_count, extack);
-+				&attr->branch_false, &jump_count, last, extack);
- 	if (err)
- 		goto err_branch_false;
- 
-@@ -4055,7 +4061,9 @@ parse_tc_actions(struct mlx5e_tc_act_parse_state *parse_state,
- 
- 		dec_jump_count(act, tc_act, attr, priv, &jump_state);
- 
--		err = parse_branch_ctrl(act, tc_act, flow, attr, &jump_state, extack);
-+		err = parse_branch_ctrl(act, tc_act, flow, attr, &jump_state,
-+					flow_action_is_last_entry(flow_action, act),
-+					extack);
- 		if (err)
- 			goto out_free_post_acts;
- 
--- 
-2.53.1-Meta
+Or
+
+* Remove the comment about disabling behaviour, and somehow make
+  pwm_enable_reg_enable available via device tree?
+
+Best,
+Gary
+
+> +		};
+> +		return 0;
+> +	}
+> +
+> +	period_ticks =3D mul_u64_u64_div_u64(wf->period_length_ns, clk_rate, NS=
+EC_PER_SEC);
+> +
+> +	/*
+> +	 * The period is limited to U32_MAX, and it will be decremented by one =
+later
+> +	 * to allow 100% duty cycle.
+> +	 */
+> +	if (period_ticks > U32_MAX) {
+> +		period_ticks =3D U32_MAX;
+> +	} else if (period_ticks < 2) {
+> +		period_ticks =3D 2;
+> +		ret =3D 1;
+> +	}
+> +
+> +	duty_ticks =3D mul_u64_u64_div_u64(wf->duty_length_ns, clk_rate, NSEC_P=
+ER_SEC);
+> +	duty_ticks =3D min(duty_ticks, period_ticks);
+> +	offset_ticks =3D mul_u64_u64_div_u64(wf->duty_offset_ns, clk_rate, NSEC=
+_PER_SEC);
+> +	if (offset_ticks >=3D period_ticks)
+> +		offset_ticks =3D period_ticks - 1;
+> +	if (duty_ticks && offset_ticks &&
+> +	    duty_ticks + offset_ticks >=3D period_ticks) {
+> +		wfhw->duty_ticks =3D period_ticks - duty_ticks;
+> +		wfhw->inverted_polarity =3D true;
+> +	} else {
+> +		wfhw->duty_ticks =3D duty_ticks;
+> +		wfhw->inverted_polarity =3D false;
+> +	}
+> +	/* Account for the extra tick at the end of the period */
+> +	wfhw->period_ticks =3D period_ticks - 1;
+> +
+> +	wfhw->enabled =3D true;
+> +
+> +	return ret;
+> +}
+> +
 
