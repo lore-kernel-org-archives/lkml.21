@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148053;
-	b=n+q7b61WduHahuMemwsiASSnvfliM0fcywFwLFMmkuHroRZkumtIP65RHMIOLBRsjWmx
-	 dFknECoTeqobI2r8+F/PUm5Tg3zKPvlnu8vFgR66nQF+cwJECV1S2mAX8/byhvnTTQLbP
-	 K4VfRviWUxqX5KPK7etMEswDRLb9HkMgd17QdgXhwkCkEUPHlGOZQ02t8ghI5OE/u5yC9
-	 MjU3+IvlK3vJIEoiZJlZxbedOhpQXUyOfMS05JRF+NnYPGw+M+OEzToKhxKvDiz9BOut1
-	 ay2lQbTZr9VYGevfyRUNHOtOhqcZDdzls+BF4xCBCS73eQbpyEMbK1a+Qc/eu+ifYDA==
+	t=1796148064;
+	b=I5cP+DrgdAMexiFa4uFnlkPFZTwW4w+67fplw+WBWepi0bS8HovuPIqGQE5Q0cZqgRO7
+	 9VTDIABjfrkpDDTD8C8gYKQsi6PwSKkOgF0s4aUf1rf73YsWyqwkyCuBunzJ19AisIm6H
+	 EFrghhC5PgplvfcfO8cyaScZRyt75xDs3OOYvlWdvm3PEtV1rTunrQlDD3U7Uzk0jDnzY
+	 aMdeZEp0JaMz2UVZ/8kR5AYSnDxl7NH+GyW8S8MOc9f+LlKKy9XA9qyVi+EIw1VFyTcKH
+	 y6vVwks70osavIoyUupOEb9xvaD8u/qqoErLR2VAbdrRX3qNCiNx8UCGUWFVDXxgjQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148053;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
-	bh=e6xsNVN4GQIsOqaCbdUdHEf4/51aTsXxqs6HxVJl82U=;
-	b=ZO5hMvu5K87gR9f3paGeAAzd8LkW0OobhYWMwB7+HysNg7RzyNtK5JvjCkoIrdMFf72e
-	 4D299AtXqA1UF/6Vxxa0ZFbBjfWGsxt1C4OtHDNWZbHbUqO5WHzohrAf8Xs2W03iJiA6G
-	 kYCTCaqcahPo2k6ShXDWcYMJAlIzoA2z15FC3sPfDCfJp8X1dzl/js1LG1X67d7f6brO+
-	 GlKPSjOYhWeHgIhTzTWK+Fvok/30cDbHn3+2yS1IJFqcL26We1jZ0Z3PNqqrJbXR7x1WI
-	 vx9fb53WN6NbfpqIaRrbQ3S84es0TahfUvMX8M3DZrJPmPc7P/ZX6/nR1d+0S0lMpWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148064;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qJ3TVBFMC56zi0pRXKXug+J5kia5ZsV+yssiR5BBfgs=;
+	b=uHA+zTzOTlYqU3q28OsM0kuajYoOue5ihocL4Ot90WT1iQiX/ymfNQbn4aP+VXtlne9Y
+	 hM1wjxAr5w76DoaNMZQLsNSHwDC1lDIkowTVjDHHArBio/8xlQrKAHgrYGtpdxhHC7w+d
+	 +rsWNzffwj1o8YbR6fltLBbETMURKH4bG+ha5/jipBid6LKjHrcN8asC38OeqviJGnRBh
+	 3RZXHRZQmLo2tHLivSpOGGZfcWGQzdG63oIvaBbfcZWODXZLeBYVT53D/oBhQGFp+776p
+	 M1NfdyHWkLmsGPf5w+8DnfrDoDxrQRPKnvpAxvLe3ECXCfpBm7Wn47U5apgFu9pkH0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ghiti.fr;
-	spf=pass smtp.mailfrom=ghiti.fr;
-	arc=none smtp.remote-ip=217.70.183.195
-Received: from relay3-d.mail.gandi.net (relay3-d.mail.gandi.net [217.70.183.195])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VrNJ1QKm;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1DB606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:00:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ghiti.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghiti.fr
-Received: by mail.gandi.net (Postfix) with ESMTPSA id A2C1C21FE0;
-	Tue,  1 Dec 2026 18:00:47 +0000 (UTC)
-From: Alexandre Ghiti <alex@ghiti.fr>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>
-Cc: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Alexandre Ghiti <alex@ghiti.fr>
-Subject: [PATCH v5 3/3] mm: zswap: preserve the workingset shadow across writeback
-Date: Tue,  1 Dec 2026 18:57:23 +0100
-Message-ID: <20261201175729.790028-4-alex@ghiti.fr>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201175729.790028-1-alex@ghiti.fr>
-References: <20261201175729.790028-1-alex@ghiti.fr>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14ABF606A31A;
+	Tue,  1 Dec 2026 18:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14ABF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VrNJ1QKm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=qJ3TVBFMC56zi0pRXKXug+J5kia5ZsV+yssiR5BBfgs=; b=VrNJ1QKme2JRy+g4MU9M8qypDz
+	dpbyStjK8nlNlk5PgLvnI3G2GJ6nYNzDRLWH6ErDdeXfE5eAMIyBqJq4GHS1w7O0EjfHJhslYpDLa
+	mDpOqmbZsdolqp3Pxmpf2lmEyIFWX2zqgNeF7tUGovsR1djcBn/ZBXIPMMiSDr8MJ7l6t/SOU9Q9u
+	5OFMm8A0lbFvgsNwY/1/wrGUssxYwoTfZLkf1UW8cpbSYmJAZn5FsCdNzcZZ76V0DrS1AzlRe66kB
+	43VGgwqayRn9vhriOkk8k3ANrFJl/JKjLNdArakNLN3XhCqZioed36D1kCHxZCazASotpzEyX7SZc
+	pj5mQ1Qw==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYSA2-000000090fO-1TQ6;
+	Tue, 01 Dec 2026 18:01:02 +0000
+Message-ID: <cb82fa61-f6a6-43e4-ac0a-f4cfee36aa5a@infradead.org>
+Date: Tue, 1 Dec 2026 10:01:01 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,422 +58,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-GND-Sasl: alex@ghiti.fr
-X-GND-Score: -100
-X-GND-Cause: dmFkZTFq0QCTm0XbCP7Wm0RhE0WG5lRQl+XR2Yvs0G4m7bz7RXufRfpx5pNvculpEWfNi+mo/mZP3I+e096lH2hoHFugjGL7H1zK4cXDct6+r1cf4uMIdSXy57elL+T5XVLvdmyARGKaUjW3KY3XApfbNUgR3M4hZXSLxXWYC8iRMqX4/vlBbqART8pj0Cm5ymJ8ta0lsmObr5gWc800j9MNYMwNWxs8UFrGiQ9UzP6H/UoUC69lWM0rCJvo75OB7sWaVfnkDzmskWTPhxAMzZGNq6nyfaavfC487OR1pRF0XH0+/2CVqIyjeOzYxIA+S/5I59gL35/TSB15ZlNDfYomkaZoh6Fj21pijrz9r0bm/uSEUdtXxeaUS7bEPXVvdE2Z8eGCLyzqPS6eoFrhSYGWxWPm01YI+zyclbeOvJqP/mQEFNVRNsfxOIPFxtnNw6bvuLlbqqnbnOnUgz9pfRt3Jlhe+gu5Bs86P97GeKE7wY1EmsP6PoV0cftca0wStut0Tlg++lYQ7yvTChzhDOZ1/B2VlDwJp2kRed6/WjM1IHy9Z0rlqGLODTcrlQzKyjLnlVSLj+35dDYlj7TV2oVHdIW9KjevoBu5YlN+364MnB8qwoHmEKkOp40iPYoGnopLogCQdIbUjZ1gu+SUxBhiHqDNwRUA/AV7Vp639smyOP3Xsw
-X-GND-State: clean
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] docs: submitting-patches: fix literal block markup
+To: Akiyoshi Kurita <weibu@redadmin.org>, Jonathan Corbet <corbet@lwn.net>
+Cc: Akira Yokosawa <akiyks@gmail.com>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201091552.1462625-1-weibu@redadmin.org>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261201091552.1462625-1-weibu@redadmin.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-When zswap writes an entry back, allocating the buffer folio in the swap
-cache overwrites the swap slot's workingset shadow. It is lost and later
-re-minted inaccurately, which corrupts anon refault/workingset accounting
-for the written-back data.
 
-Preserve it within zswap itself: at writeback, park the shadow in the
-zswap tree in place of the freed entry, so it outlives the writeback
-buffer folio. The buffer then meets one of three fates, and the parked
-shadow is handled at whichever happens first:
 
- - swap-in: do_swap_page()/shmem_swapin_folio() find the buffer in the swap
-   cache, take the shadow and account the refault of the now-resident
-   folio, then drop it.
- - removal: the writeback completion frees the buffer, or reclaim does
-   if the completion put it back on the LRU. __remove_mapping() skips
-   minting a fresh shadow for it (minting would double-count the eviction)
-   and __swap_cache_do_del_folio() restores the parked shadow into the
-   slot, so a later disk swap-in still refaults against the original
-   eviction.
- - slot free (e.g. process exit): the shadow is not needed and is cleared.
+On 12/1/26 1:15 AM, Akiyoshi Kurita wrote:
+> Use double colons to introduce the two literal blocks in
+> the From Line section.
+> 
+> This makes the code examples explicit reStructuredText
+> literal blocks, as suggested by Akira Yokosawa.
+> 
+> Signed-off-by: Akiyoshi Kurita <weibu@redadmin.org>
 
-The last two both go through __swap_cache_do_del_folio(), the single point
-every swap-cache removal passes through, which is why the shadow is read
-and cleared there.
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Tested-by: Randy Dunlap <rdunlap@infradead.org>
+Thanks.
 
-Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
-Co-developed-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
----
- include/linux/zswap.h |  17 +++++
- mm/memory.c           |   2 +
- mm/shmem.c            |   2 +
- mm/swap_state.c       |  16 +++-
- mm/vmscan.c           |   4 +-
- mm/zswap.c            | 168 ++++++++++++++++++++++++++++++++++++++++--
- 6 files changed, 200 insertions(+), 9 deletions(-)
+> ---
+>  Documentation/process/submitting-patches.rst | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/process/submitting-patches.rst b/Documentation/process/submitting-patches.rst
+> index fbd549fc6a5d..23b63882b6bf 100644
+> --- a/Documentation/process/submitting-patches.rst
+> +++ b/Documentation/process/submitting-patches.rst
+> @@ -725,7 +725,7 @@ From Line
+>  ^^^^^^^^^
+>  
+>  The ``from`` line must be the very first line in the message body,
+> -and has the form:
+> +and has the form::
+>  
+>          From: Patch Author <author@example.com>
+>  
+> @@ -736,7 +736,7 @@ the patch author in the changelog.
+>  
+>  The author may indicate their affiliation or the sponsor of the work
+>  by adding the name of an organization to the ``from`` and ``SoB`` lines,
+> -e.g.:
+> +e.g.::
+>  
+>  	From: Patch Author (Company) <author@example.com>
+>  
 
-diff --git a/include/linux/zswap.h b/include/linux/zswap.h
-index 94746fb71bb6..b877eae6edf5 100644
---- a/include/linux/zswap.h
-+++ b/include/linux/zswap.h
-@@ -36,6 +36,9 @@ void zswap_folio_swapin(struct folio *folio);
- bool zswap_is_enabled(void);
- bool zswap_never_enabled(void);
- bool zswap_is_present(swp_entry_t entry, unsigned int nr);
-+bool zswap_is_writeback_folio(struct folio *folio);
-+void *zswap_get_and_clear_writeback_shadow(struct folio *folio);
-+void zswap_swapin_writeback_folio(struct folio *folio);
- #else
- 
- struct zswap_lruvec_state {};
-@@ -79,6 +82,20 @@ static inline bool zswap_is_present(swp_entry_t entry, unsigned int nr)
- 	return false;
- }
- 
-+static inline bool zswap_is_writeback_folio(struct folio *folio)
-+{
-+	return false;
-+}
-+
-+static inline void *zswap_get_and_clear_writeback_shadow(struct folio *folio)
-+{
-+	return NULL;
-+}
-+
-+static inline void zswap_swapin_writeback_folio(struct folio *folio)
-+{
-+}
-+
- #endif
- 
- #endif /* _LINUX_ZSWAP_H */
-diff --git a/mm/memory.c b/mm/memory.c
-index d477a4f986bc..6fe6ab2ad315 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5104,6 +5104,8 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 		goto out_page;
- 	}
- 
-+	zswap_swapin_writeback_folio(folio);
-+
- 	/*
- 	 * KSM sometimes has to copy on read faults, for example, if
- 	 * folio->index of non-ksm folios would be nonlinear inside the
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 4686875a3add..fdce6c4fe8f8 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2632,6 +2632,8 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
- 	 */
- 	arch_swap_restore(folio_swap(swap, folio), folio);
- 
-+	zswap_swapin_writeback_folio(folio);
-+
- 	if (shmem_should_replace_folio(folio, gfp)) {
- 		error = shmem_replace_folio(&folio, gfp, info, index, vma);
- 		if (error)
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 897e3b503487..83dbc55e7db6 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -24,6 +24,7 @@
- #include <linux/shmem_fs.h>
- #include <linux/sysctl.h>
- #include <linux/swap_ops.h>
-+#include <linux/zswap.h>
- #include "internal.h"
- #include "swap_table.h"
- #include "swap.h"
-@@ -278,12 +279,21 @@ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
- 	unsigned int ci_start, ci_off, ci_end;
- 	bool folio_swapped = false, need_free = false;
- 	unsigned long nr_pages = folio_nr_pages(folio);
-+	void *shadow_parked;
- 
- 	VM_WARN_ON_ONCE(__swap_entry_to_cluster(entry) != ci);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(folio_test_writeback(folio), folio);
- 
-+	/*
-+	 * A zswap writeback buffer parked the slot's original shadow in the
-+	 * zswap tree: restore it into the slot for later swap-in.
-+	 */
-+	shadow_parked = zswap_get_and_clear_writeback_shadow(folio);
-+	if (shadow_parked)
-+		shadow = shadow_parked;
-+
- 	si = __swap_entry_to_info(entry);
- 	ci_start = swp_cluster_offset(entry);
- 	ci_end = ci_start + nr_pages;
-@@ -583,6 +593,10 @@ void swap_writeback_dropbehind_folio(struct folio *folio)
- 
- 	folio_lock(folio);
- 
-+	/* A swapin took the folio over and added it to the LRU itself. */
-+	if (!folio_test_dropbehind(folio))
-+		goto out;
-+
- 	/* The folio was allocated off the LRU and nothing re-adds it here. */
- 	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(folio), folio);
- 
-@@ -614,7 +628,7 @@ void swap_writeback_dropbehind_folio(struct folio *folio)
- 	}
- 
- 	mem_cgroup_put(memcg);
--
-+out:
- 	folio_unlock(folio);
- 	folio_put(folio);
- }
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index fe1fe1439c7c..b128f1255866 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -48,6 +48,7 @@
- #include <linux/prefetch.h>
- #include <linux/printk.h>
- #include <linux/dax.h>
-+#include <linux/zswap.h>
- #include <linux/psi.h>
- #include <linux/pagewalk.h>
- #include <linux/shmem_fs.h>
-@@ -692,7 +693,8 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 	if (folio_test_swapcache(folio)) {
- 		swp_entry_t swap = folio->swap;
- 
--		if (reclaimed && !mapping_exiting(mapping))
-+		if (reclaimed && !mapping_exiting(mapping) &&
-+		    !zswap_is_writeback_folio(folio))
- 			shadow = workingset_eviction(folio, target_memcg);
- 		__swap_cache_del_folio(ci, folio, swap, shadow, true);
- 		swap_cluster_unlock_irq(ci);
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 4f0a0afe534d..4096abafaf2a 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1062,6 +1062,122 @@ struct zswap_shrink_ctl {
- 	bool *encountered_page_in_swapcache;
- };
- 
-+#define ZSWAP_WRITEBACK_NO_SHADOW xa_mk_value(0)
-+
-+/**
-+ * zswap_is_writeback_folio - is @folio a zswap writeback buffer?
-+ * @folio: the folio being examined (typically a swap cache folio under reclaim)
-+ *
-+ * A folio is a zswap writeback buffer when every one of its swap offsets holds
-+ * a parked writeback shadow (a real shadow or the ZSWAP_WRITEBACK_NO_SHADOW
-+ * sentinel) in the zswap tree rather than a live zswap entry.
-+ *
-+ * Context: @folio must be locked, which keeps the answer stable (see
-+ * zswap_get_and_clear_writeback_shadow()).
-+ *
-+ * Return: true if @folio is a writeback buffer, in which case the reclaim path
-+ * must not mint a fresh workingset shadow for it.
-+ */
-+bool zswap_is_writeback_folio(struct folio *folio)
-+{
-+	unsigned long nr_pages = folio_nr_pages(folio);
-+	pgoff_t offset = swp_offset(folio->swap);
-+	/*
-+	 * A folio is naturally aligned in swap space and smaller than a zswap
-+	 * tree, so all its offsets live in the same tree.
-+	 */
-+	XA_STATE(xas, swap_zswap_tree(folio->swap), offset);
-+	unsigned long nr_parked = 0;
-+	void *entry;
-+
-+	if (zswap_never_enabled())
-+		return false;
-+
-+	rcu_read_lock();
-+	xas_for_each(&xas, entry, offset + nr_pages - 1) {
-+		if (xas_retry(&xas, entry))
-+			continue;
-+		if (!xa_is_value(entry))
-+			break;
-+		nr_parked++;
-+	}
-+	rcu_read_unlock();
-+
-+	return nr_parked == nr_pages;
-+}
-+
-+/**
-+ * zswap_get_and_clear_writeback_shadow - get and clear @folio's parked shadows
-+ * @folio: the writeback buffer folio (or the swapin folio that consumed it)
-+ *
-+ * Remove any parked writeback shadows for @folio's swap offset(s) from the
-+ * zswap tree.
-+ *
-+ * Context: @folio must be locked. Shadows are only parked and cleared under
-+ * the lock of the swap cache folio occupying their slots, which is what makes
-+ * the lockless lookup and the separate erase safe.
-+ *
-+ * Return: the preserved workingset shadow, or NULL if the slot(s) had no shadow
-+ * (sentinel only) or nothing parked. The caller either restores the returned
-+ * shadow into the swap slot (buffer dropped) or feeds it to the refault code
-+ * (buffer consumed by a swapin); clearing here ensures the two paths never
-+ * double-count.
-+ */
-+void *zswap_get_and_clear_writeback_shadow(struct folio *folio)
-+{
-+	swp_entry_t swp = folio->swap;
-+	unsigned long nr_pages = folio_nr_pages(folio);
-+	pgoff_t offset = swp_offset(swp);
-+	void *shadow = NULL;
-+	unsigned long i;
-+
-+	if (zswap_never_enabled())
-+		return NULL;
-+
-+	for (i = 0; i < nr_pages; i++) {
-+		swp_entry_t e = swp_entry(swp_type(swp), offset + i);
-+		struct xarray *tree = swap_zswap_tree(e);
-+		void *parked = xa_load(tree, offset + i);
-+
-+		if (!xa_is_value(parked))
-+			continue;
-+		xa_erase(tree, offset + i);
-+		if (parked != ZSWAP_WRITEBACK_NO_SHADOW)
-+			shadow = parked;
-+	}
-+
-+	return shadow;
-+}
-+
-+/**
-+ * zswap_swapin_writeback_folio - handle a zswap writeback buffer found
-+ * by a swap-in
-+ * @folio: the swap cache folio the swap-in found
-+ *
-+ * zswap writeback keeps its buffer off the LRU and marked dropbehind, so that
-+ * its writeback completion can free it, and parks the slot's workingset
-+ * shadow. A swap-in that finds the buffer still marked takes it over instead:
-+ * it evaluates the refault as for a new folio and adds the folio to the LRU
-+ * itself, in the fault, as any other swap-in does; the completion then leaves
-+ * it alone. A buffer the completion already put back on the LRU, outside the
-+ * fault, goes through workingset_refault_lru_managed() instead. Nothing is
-+ * done for any other folio.
-+ *
-+ * Context: @folio must be locked.
-+ */
-+void zswap_swapin_writeback_folio(struct folio *folio)
-+{
-+	void *shadow = zswap_get_and_clear_writeback_shadow(folio);
-+
-+	if (folio_test_clear_dropbehind(folio)) {
-+		if (shadow)
-+			workingset_refault(folio, shadow);
-+		folio_add_lru(folio);
-+	} else if (shadow) {
-+		workingset_refault_lru_managed(folio, shadow);
-+	}
-+}
-+
- /*
-  * Attempts to free an entry by adding a folio to the swap cache,
-  * decompressing the entry data into the folio, and issuing a
-@@ -1081,11 +1197,13 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 				 struct zswap_entry *entry,
- 				 swp_entry_t swpentry)
- {
-+	struct swap_cluster_info *ci;
- 	struct xarray *tree;
- 	pgoff_t offset = swp_offset(swpentry);
- 	struct folio *folio;
- 	struct mempolicy *mpol;
- 	struct swap_info_struct *si;
-+	void *shadow;
- 	int ret = 0;
- 
- 	/* try to allocate swap cache folio */
-@@ -1095,7 +1213,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 
- 	mpol = get_task_policy(current);
- 	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
--					 NO_INTERLEAVE_INDEX, NULL);
-+					 NO_INTERLEAVE_INDEX, &shadow);
- 	put_swap_device(si);
- 
- 	/*
-@@ -1130,7 +1248,12 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 		goto err;
- 	}
- 
--	xa_erase(tree, offset);
-+	/*
-+	 * A slot with no shadow already reads back as ZSWAP_WRITEBACK_NO_SHADOW:
-+	 * the swap table marks a swapped out slot with xa_mk_value(0) and holds
-+	 * the shadow, when there is one, in that same value.
-+	 */
-+	xa_store(tree, offset, shadow, GFP_KERNEL);
- 
- 	count_vm_event(ZSWPWB);
- 	if (entry->objcg)
-@@ -1162,7 +1285,15 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 	return 0;
- 
- err:
--	swap_cache_del_folio(folio);
-+	/*
-+	 * The allocation above overwrote the slot's shadow and nothing has
-+	 * been parked for it yet, so restore it as the folio leaves the swap
-+	 * cache, or the eviction it records is lost.
-+	 */
-+	ci = swap_cluster_lock(__swap_entry_to_info(swpentry), offset);
-+	__swap_cache_del_folio(ci, folio, swpentry, shadow, false);
-+	swap_cluster_unlock(ci);
-+	folio_ref_sub(folio, folio_nr_pages(folio));
- 	folio_unlock(folio);
- 	folio_put(folio);
- 	return ret;
-@@ -1624,6 +1755,17 @@ bool zswap_store(struct folio *folio)
- 	VM_WARN_ON_ONCE(!folio_test_locked(folio));
- 	VM_WARN_ON_ONCE(!folio_test_swapcache(folio));
- 
-+	/*
-+	 * A writeback buffer whose IO failed is redirtied and left in the
-+	 * swap cache, so reclaim writes it out again. Writeback already
-+	 * decided this data belongs on disk, so send it there instead of
-+	 * compressing it back into zswap. This also leaves the shadow
-+	 * parked for the buffer in place, so it is still restored into
-+	 * the slot once the folio leaves the swap cache.
-+	 */
-+	if (zswap_is_writeback_folio(folio))
-+		return false;
-+
- 	if (!zswap_enabled)
- 		goto check_old;
- 
-@@ -1791,19 +1933,31 @@ int zswap_load(struct folio *folio)
- void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries)
- {
- 	struct zswap_entry *entry;
--	struct xarray *tree;
- 	unsigned long i;
- 
- 	if (zswap_never_enabled())
- 		return;
- 
- 	for (i = 0; i < nr_entries; i++) {
--		tree = zswap_tree(type, offset + i);
-+		XA_STATE(xas, zswap_tree(type, offset + i), offset + i);
- 
--		if (xa_empty(tree))
-+		if (xa_empty(xas.xa))
- 			continue;
- 
--		entry = xa_erase(tree, offset + i);
-+		/*
-+		 * A parked writeback shadow is not an entry: it belongs to the
-+		 * buffer still in the swap cache, which restores it when it
-+		 * leaves (see __swap_cache_do_del_folio()). This happens when a
-+		 * redirtied zero-filled buffer is written out again.
-+		 */
-+		xas_lock(&xas);
-+		entry = xas_load(&xas);
-+		if (xa_is_value(entry))
-+			entry = NULL;
-+		else if (entry)
-+			xas_store(&xas, NULL);
-+		xas_unlock(&xas);
-+
- 		if (entry)
- 			zswap_entry_free(entry);
- 	}
 -- 
-2.53.1-Meta
-
+~Randy
