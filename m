@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117109;
-	b=zkkkZ8wg6i2WwKEY0I7UNKS56NTfIjK6LsM0Z4O1CN6PaxKYWy0fJdP1h4DEgeHDwLgH
-	 +zFwvHr+G25BATq023XGr2EfRifoPns83UECSPj6tiYJ1exlD/iYQITbs19tfPhKjmbkN
-	 /R+7adx/Mz8wrrBCM3wmrfQ9usCJceRZftZWK3gjkQ2ehrMoozS6+iKoxihESoziEHSUO
-	 TdsRtl6I+TVadBLuDCAlDaFkpZrtJoa5FYXl+95WyhU+hXUwlbfxIdQZCXXCC+56c68dx
-	 FSCSGDCJEEv3N+E65QeVgg1HsyGG/LZWhmuQhw8EwxYs3YJ+6FfSVeymPD9VJmfmw0A==
+	t=1796117161;
+	b=KNZpW8FqGmfgEud6sMX1P0scwyPIoubbPQrDeflHjB1irq83Ylk6YNSb5fYIzk+OGBLx
+	 MeGwCd7LvgDDkK4FRB3s0mXVDjeW2IBl5z6GvxckUKQ5ZFuyv1iLThM9rcYCiZmWuLjta
+	 PUR0zdAIUYDV/iqDHcMYrBHRFrulLRslQKR6No07pIayqLS1OP8nYLPG44gS43Cv/hXcy
+	 V5e18l84sXIrD7t8S/VGG8sGiICS8rBwrxviNMWfxKgHvoQOrzHrjjDjpqUefyWkMHcxI
+	 JZpAwJNqM8qLjLxWIi7iUIySawrhvg8OX5k/zsfeQg6P3zMi6nnB37DI4TgBXy8o7pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117109;
-	h=DMARC-Filter:DKIM-Signature:To:Received:Cc:From:Subject:References:
-	 Content-Type:In-Reply-To:Date:Message-Id:User-Agent:X-Original-From:
-	 X-Lms-Return-Path:Content-Transfer-Encoding:Mime-Version;
-	bh=Jy5ex3zi47ymjcdNf1gs/PbG7sYdkjdospEkPJVbeeM=;
-	b=LGcPkYks9VD0TpnN4/VUSbblvEdNjKm20bK/hpKLxhJj1XTXzpOn7XlAPxeBVeOwDeJi
-	 tD/Eo7XIG8ee1w3aZPKyIjOdjDsSKBEZNgJ/Tmzjt4qnLxAZMvVIoF3o6aT+p538sUz04
-	 7ddeF1bOlWZeYNrvpOL1R38/0AKmnSvXAaHgDEPf8IP/Lz8b2F0+CafXnnAX+MfP/EYwU
-	 YNLlzVOoQUB4sIlQWnMgXHzQ5sOSJOFvF3X9mBO9MRiS02H7lfpWBPSHSiaMaLbgiyCF3
-	 zN2/UHVqM/Vu1w4ba2ceobG449n5N4x2gGrUvgr6yBSeakcQ7tLeIkQd4FEYk+I90oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117161;
+	h=DMARC-Filter:Received:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=Fi1YxxT386PsNQ/YDK+Ig9PS1rDR2myNVykpN8XCgl4=;
+	b=QnYH+OcVatHHotq97w+/MRlC7AKQiQT6YaIU3VuvFeR394lEcfZDWYAIthBgno0Nab79
+	 hREuaac1Sl+XkUwOAwAXvJwwM33iCm6/xIxzAMIXxrfgHLvHCe61uY5+8WOjAn955IqJx
+	 y0Oza/vyP9IVFYo77Xwaiqa+2uqzw1tJ+3pQLEXJQfqzcWmEG+94D/1Kxk6B00p4XcALy
+	 u93R7Td46JefcE11Yn6V6LHlcNO01D2nE006/C/Z2LXVb91fOWx6cokdSBzQX1HHk9e4F
+	 2Hf9IhP7rAbib1xEP6AZezt0kIaDEZBX5EfNtDoxpHXtsy6c/z9TfVDi6dG/38QIaIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=IWnQarPu;
-	arc=none smtp.remote-ip=209.127.231.35
-Received: from va-2-35.ptr.blmpb.com (va-2-35.ptr.blmpb.com [209.127.231.35])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9E9606A680
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9E9606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=IWnQarPu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796117102; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Jy5ex3zi47ymjcdNf1gs/PbG7sYdkjdospEkPJVbeeM=;
- b=IWnQarPuPKMn+tV9TFQP3ItFtEo0U0grczK0p0ZPptNHgoosrLGxjsbfedqXF8H1yE5Kz0
- 0uhZfK/AP4eOIzaIA6razCiR0z2xmd4mlPt0P8BAFr148WXIkAJwS6tae0FF5K/wdlkp74
- pg8IvmFrqrzzXrw4AhkYq0qaf7+wG8nmvfR12H9J+HegFf05eGYpK+uEfiVw7egn3UAjNl
- lRjmI5Ia0vr+FeAvDgSNznWvJJ0qkeuEa8Vvke6kn8wYXeGdsowEYo7J6dCM6uXQD8p3S4
- Q8PZiW63WEMTH8aOWobDwaHL0HNAeWjHEkleBgkA1Hm6lWcLMsZblw9ffGrhag==
-To: "Jason Xing" <kerneljasonxing@gmail.com>
-Received: from [127.0.0.1] ([183.193.56.176]) by smtp.feishu.cn with ESMTPS; Tue, 01 Dec 2026 17:24:59 +0800
-Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@google.com>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, 
-	"Leon Romanovsky" <leon@kernel.org>, 
-	"Junxian Huang" <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>
-From: "Xin Tian" <tianx@yunsilicon.com>
-Subject: Re: [PATCH v2 04/11] net/xsc: query HCA capabilities and reset function
-References: <20261126145711.70868-1-tianx@yunsilicon.com> <20261126145721.70868-5-tianx@yunsilicon.com> <CAL+tcoAZrQsDOtDwb7LT6jBi8-ZeMM+5Fr8qhw5+j9QE4cwN3w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <CAL+tcoAZrQsDOtDwb7LT6jBi8-ZeMM+5Fr8qhw5+j9QE4cwN3w@mail.gmail.com>
-Date: Tue, 1 Dec 2026 17:24:58 +0800
-Message-Id: <132cbf05-a194-4e2e-bc36-6dc27d70a6c2@yunsilicon.com>
-User-Agent: Mozilla Thunderbird
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-X-Lms-Return-Path: <lba+26b0e926c+a16ba9+vger.kernel.org+tianx@yunsilicon.com>
-Content-Transfer-Encoding: quoted-printable
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1848606A33F;
+	Tue,  1 Dec 2026 09:25:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1848606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdwVP5cDfzVcBZ;
+	Tue,  1 Dec 2026 17:25:49 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jdwVM26XzzVhfS;
+	Tue,  1 Dec 2026 17:25:47 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp1.hygon.cn (Postfix) with ESMTPS id 0F945DC01;
+	Tue,  1 Dec 2026 17:25:42 +0800 (CST)
+Received: from hsj-2U-Workstation (172.19.24.226) by cncheex04.Hygon.cn
+ (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Tue, 1 Dec
+ 2026 17:25:42 +0800
+Date: Tue, 1 Dec 2026 17:25:40 +0800
+From: Huang Shijie <huangsj@hygon.cn>
+To: Christoph Hellwig <hch@infradead.org>
+CC: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
+	<agruenba@redhat.com>, <axboe@kernel.dk>, <gnoack@google.com>,
+	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
+	<legion@kernel.org>, <aleksa@amutable.com>, <libaokun@linux.alibaba.com>,
+	<ebiggers@kernel.org>, <djwong@kernel.org>, <sandeen@redhat.com>,
+	<zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>, <yingzhiwei@hygon.cn>,
+	<wujianyong@hygon.cn>, <shijie8@gmail.com>, <wangfengyu@hygon.cn>,
+	<linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-block@vger.kernel.org>, <gfs2@lists.linux.dev>
+Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
+Message-ID: <aw6SlPikZMznuJ6O@hsj-2U-Workstation>
+References: <20261201064639.811114-1-huangsj@hygon.cn>
+ <20261201064639.811114-3-huangsj@hygon.cn>
+ <aw6GYtXXhsLm3Eox@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,114 +66,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <aw6GYtXXhsLm3Eox@infradead.org>
+X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
+ (172.23.18.114)
 
-On 11/29/2026 3:48 PM, Jason Xing wrote:
-> On Thu, Nov 26, 2026 at 10:57=E2=80=AFPM Xin Tian <tianx@yunsilicon.com> =
-wrote:
->> resources
-> Please say more than one word :)
->
-> I just saw you CC'd the kernel mailing list. Please trim it in the
-> next revision.
- =C2=A0 I'll reword the subject into a complete sentence and drop the
- =C2=A0 linux-kernel CC. The split subject you saw was a send-side folding =
-bug
- =C2=A0 in our SMTP script (not git send-email); already fixed on that side=
-.
->> Query the firmware HCA capabilities needed by the ethernet driver and
->> reset the function resources during probe.
->>
->> Signed-off-by: Xin Tian <tianx@yunsilicon.com>
->> ---
->>   .../ethernet/yunsilicon/xsc/common/xsc_core.h | 18 +++++
->>   .../net/ethernet/yunsilicon/xsc/pci/main.c    | 70 +++++++++++++++++++
->>   2 files changed, 88 insertions(+)
->>
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/dri=
-vers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
->> index a6f0149ed..1ffbc2daa 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
->> @@ -24,6 +24,18 @@
->>   #define XSC_PAGE_SHIFT_4K              12
->>   #define XSC_PAGE_SIZE_4K               (_AC(1, UL) << XSC_PAGE_SHIFT_4=
-K)
->>
->> +struct xsc_caps {
->> +       u32             max_cqes;
->> +       u32             send_ds_num;
->> +       u32             recv_ds_num;
->> +       u8              log_max_qp_depth;
->> +       u16             msix_base;
->> +       u16             msix_num;
->> +       u32             nic_caps;
->> +};
->> +
->> +#define XSC_CAP_MAC_PORT_MASK                  GENMASK(15, 8)
->> +
->>   struct xsc_cmd;
->>
->>   struct xsc_core_device {
->> @@ -33,6 +45,12 @@ struct xsc_core_device {
->>          void __iomem            *bar;
->>          int                     bar_num;
->>
->> +       u8                      mac_port;
->> +       u8                      pcie_no;
->> +       u8                      pf_id;
->> +       u16                     glb_func_id;
->> +
->> +       struct xsc_caps         caps;
->>          struct xsc_cmd          *cmd;
->>   };
->>
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/pci/main.c
->> index 9b08580f5..42c5a1bae 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
->> @@ -29,6 +29,63 @@ static int xsc_set_dma_caps(struct pci_dev *pdev)
->>          return err;
->>   }
->>
->> +static int xsc_cmd_query_hca_cap(struct xsc_core_device *xdev,
->> +                                struct xsc_caps *caps)
->> +{
->> +       struct xsc_cmd_query_hca_cap_mbox_out *out;
->> +       struct xsc_cmd_query_hca_cap_mbox_in in;
->> +       int err;
->> +
->> +       out =3D kzalloc_obj(*out, GFP_KERNEL);
->> +       if (!out)
->> +               return -ENOMEM;
->> +
->> +       memset(&in, 0, sizeof(in));
->> +       in.hdr.opcode =3D cpu_to_be16(XSC_CMD_OP_QUERY_HCA_CAP);
->> +       in.cpu_num =3D cpu_to_be16(num_online_cpus());
->> +
->> +       err =3D xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
->> +       if (err)
->> +               goto err_free;
->> +
->> +       xdev->glb_func_id =3D be32_to_cpu(out->hca_cap.glb_func_id);
->> +
->> +       caps->max_cqes =3D 1 << out->hca_cap.log_max_cq_sz;
->> +       caps->send_ds_num =3D out->hca_cap.send_seg_num;
->> +       caps->recv_ds_num =3D out->hca_cap.recv_seg_num;
->> +
->> +       caps->nic_caps =3D (caps->nic_caps & ~XSC_CAP_MAC_PORT_MASK) |
-> xdev/caps is allocated via kzalloc, so caps is already zeroed.
->
->> +                        FIELD_PREP(XSC_CAP_MAC_PORT_MASK,
->> +                                   out->hca_cap.mac_port & 0xff);
-> mac_port is an u8 field. 0xff should be dead code here?
->
-> Then 'xdev->mac_port =3D out->hca_cap.mac_port;' is fine.
->
-> Thanks,
-> Jason
-Right, I will just assign mac_port directly and drop the dead mask/field.
+在 Tue, Dec 01, 2026 at 12:33:38AM -0800，Christoph Hellwig 写道：
+> On Tue, Dec 01, 2026 at 02:46:31PM +0800, Huang Shijie wrote:
+> > Walking sb->s_inodes requires taking s_inode_list_lock, grabbing a
+> > reference on the next inode, dropping the lock and then working on the
+> > inode.  That sequence is open coded in several places, each with its own
+> > subtleties around the inode state checks and the reference count.
+> > 
+> > Add a caller-owned cursor wrapped in a cleanup class, so that the
+> > iterator goes out of scope as soon as the loop ends:
+> > 
+> > 	for_each_inode(inode, sb) {
+> > 		/* inode is referenced and unlocked here */
+> > 	}
+> 
+> I know you've gotten contrary feedback, but all this CLASS and macro
+It seems I did the work in the wrong direction..
 
-Thanks,
-Xin
+> magic is a complete nightmare.  Compared to a simple interface like
+> writeback_iter() this adds tons of gluecode that makes the code really
+The v4 code is like the writeback_iter():
+   v4: https://lore.kernel.org/all/20261125091157.1822521-1-huangsj@hygon.cn/
+
+Could you please comment on the V4 code?
+
+Thanks
+Huang Shijie
+
+
+> hard to understand, even more so when in backtraces after a crash.
+> 
+> All for the tiny "benefit" of allowing a break or goto out of the loop,
+> which isn't even needed in the usual patterns.
+> 
+> 
+
