@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148539;
-	b=4D5nggC/g1IrV5TZjonNNTwRXgRx39DlmhNgq0avP47ZiqXVNCsB1GhuD+cuZR2ROUsh
-	 HFJQDDqOD8IQY37urCWjFMyTN7IRmcozxFgo600oXnpVQRvKG5uok+VrNW4WGtvC40KZW
-	 iFo5nk6/DXZAZsitHUCk0NaDIonz6hpgQNIym+4AmshGgLaN7c1QQkaEtlelQy3O2vkQp
-	 3+cBzaM0UVEYCDVnhI7bA3oF+LKhqAtxXpJYXKxQz3ReidzDCrpINsW/V62BOKY9sX5qN
-	 5f66ctZK9OOIaeDRNkZ8DfuLcGEK13StIOFky5erqZeexqMgaKrz9WLRi26FYimHHWQ==
+	t=1796148541;
+	b=pjKejvO/ssTeOL+4XfNaqoA5xUeiZfqDJQLINwCemgH6DiMz/tHXo/5emQwbW7Vc6uZy
+	 PtDqou8aDfCv7NK0YZwIR5kCB5SrcdSpdCan/yKiRqlu+TOcUoZKKF78mxYrZvq4f7RgK
+	 4gsEPL/17ZFm4p7HSsiMp2nWpTn6tqLRvDEM+4zPCGYe4IDMUw/gfViU3qBPdTD0Hbot5
+	 HPFyPMu1++Sgqga4lGMaM29M5cgyLyZJNJbhwDP7XW5PsIvSBSScXIHbpPY1U+EJ6FCaD
+	 teS1fqm/HLo4xXQCqnBfrczjQXnxbGWQPzMdFVGIDEQyFs8f8g2H/5kGFAFXIgjZMRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hZyyzj8k0Xsy58Py4Ifs6y2RyQjng3brEiHVcCF8e7g=;
-	b=wWqlvCn5bJXGW9rcI1eQD9/VoMcOfl9wTcwV71eLv/OjGpymCD9UP+gTTQKNqMX0N/92
-	 FQB41LsYpEnBwvYXVoB+l31r5VJ/HAwou1dwLUYH2gqYAB2SwVSa0owASzTubZqYL3+gK
-	 euV+2RGxJIBPxknXLY9Fv2nXQL52aAyZAnbUnHpI2IQu1ZqzwF/aMcUD+7U9lb0IBm/CX
-	 STtZGG4myqv1r28GhPoqOiobH2rZhZjJCPR3EjqGTL05UbpPpGMdyWxZol+QFhR8sq58V
-	 CZZz+bad5t6gG/1WzjWp/QwUwXNYQSY+k7CKzeeDylOr7fh7zweTlt/38XX91bnkBQQ==
+	bh=GGIMk+21la5czzcWYdwY9tKXSxPm2C+Ye19938o0MLA=;
+	b=EfNpCdayaiuW37t/ip+Ehdy2XCuDoqbX2JRhRJNhx3R7p8LpQPJk95Gya+HASUWNc2+m
+	 mf0vLT4LNfuRla41sS0Tc0fTqMpTFSRifkp/RwVwd4rEf2wIH/s40dJADJASmaYKIJQsz
+	 RN6HVLwsUB4KqFSro9wSsLFwKRuMmrQOZXKSCWiD2XrT7QV+0JCsbrYMuPMGczqKho7NU
+	 r1MKTy0IxXLE2l9FRKoFFKgvYzbl+FQnRqpKqPlRUaZhtfH3l8py9wi+xUTOiZcdEk3V+
+	 s6jmhqsuKSzri6vzVfm+m4y18pCzqGzVnIpCmmUegWkHY2hG26FQkYja5ySDfPDUQqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk6OOVF+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec6mll1W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F4E606A31A;
-	Tue,  1 Dec 2026 18:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3329B606A332;
+	Tue,  1 Dec 2026 18:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk6OOVF+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3D91F00893;
-	Tue,  1 Dec 2026 18:08:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec6mll1W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0DB21F0089C;
+	Tue,  1 Dec 2026 18:08:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148538;
-	bh=hZyyzj8k0Xsy58Py4Ifs6y2RyQjng3brEiHVcCF8e7g=;
+	s=k20260515; t=1796148540;
+	bh=GGIMk+21la5czzcWYdwY9tKXSxPm2C+Ye19938o0MLA=;
 	h=From:To:Cc:Subject:Date;
-	b=Yk6OOVF+18m7Plz8VHnM42BIcglEW30t0b7U5VG/BTISjUM05LCg2Fshy6u33NWcJ
-	 BSEaSMv66oA/8tzSjxhvpr1QmcgODahFdIN24TIsfBXyy7bBDUFKsvWL5Izs7YDnI4
-	 Uc6a+RBwZhukXdkOUu2oAXzQ97Le4nPwJvkHA4sJ+1dukO/SwSDIrlnn4KHjV2SgF/
-	 bg09AK16cmbL8zvH864phPeln6N6DrrZgY/SAxoS3U9NEYk446GFqHDAwrsSHGpmGL
-	 2gSdBXjQvQY5aXoiB1hhnDhpLdbW9UeuypIcqu9h5jxZB/s69bg2cTrb0+5WsCbpNn
-	 Y4P163GkuA53g==
+	b=Ec6mll1WmqfcvBjGh/bvwUCId6D0AH6zRFKqliKntlOmh7ORaP4Jf0OZqgauv0zhz
+	 tw8FUd5By8rDgocW/H3NJI6P/5U5jBLSLSvXMNGGu1c1eQjzgQB1SXQLVzlMaxceNq
+	 LX6sSON7exITWtdQvYZDojPBwz43xNjLJVu2g3Wgz5dqTrgazLGgdKMYrSAaT4IWFt
+	 pbtFZN+BAKVHiqF2U+aXGGsEprh/JOBefZea/hdHmlL7d6vf3M33diDUdVZb+f0Ymy
+	 OHfGXA5aap4wYpmLJdIdM/gJ5EZtUsi4uRV9mZ4tXBGkE5+YneAOVVMSEu1tQWObpJ
+	 HLKUr19bVAPnA==
 From: Sasha Levin <sashal@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] perf build: Do not print PERF_VERSION with make -s
-Date: Tue,  1 Dec 2026 13:08:49 -0500
-Message-ID: <20261201180855.740952-1-sashal@kernel.org>
+	Yiyang Chen <cyyzero16@gmail.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nathan Chancellor <nathan@kernel.org>,
+	llvm@lists.linux.dev
+Subject: [PATCH] selftests/acct: Make the busy loop sink volatile
+Date: Tue,  1 Dec 2026 13:08:50 -0500
+Message-ID: <20261201180855.740952-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -68,33 +64,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PERF-VERSION-GEN prints the version whenever it changes, which is after
-every commit when building from git:
+burn_cpu_for_ns() stores the result of its busy loop in busy_sink, which
+nothing reads. clang 23 warns about that:
 
-  $ make -s -C tools/perf
-    PERF_VERSION = 7.4.rc5.g253f86660c1f
+  taskstats_fill_stats_tgid.c:31:22: warning: variable 'busy_sink' set but not used [-Wunused-but-set-global]
 
-Leave the line out when make runs with -s, which
-tools/scripts/Makefile.include exports as quiet=silent_.
+Make busy_sink volatile, so that the store has to happen.
 
+Fixes: 20e4b31f8e83 ("selftests/acct: add taskstats TGID retention test")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/util/PERF-VERSION-GEN | 2 +-
+ tools/testing/selftests/acct/taskstats_fill_stats_tgid.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/PERF-VERSION-GEN b/tools/perf/util/PERF-VERSION-GEN
-index d7dc7c28508c0..3ed30e85ba94f 100755
---- a/tools/perf/util/PERF-VERSION-GEN
-+++ b/tools/perf/util/PERF-VERSION-GEN
-@@ -45,7 +45,7 @@ else
- 	VC=unset
- fi
- test "$VN" = "$VC" || {
--	echo >&2 "  PERF_VERSION = $VN"
-+	test "$quiet" = silent_ || echo >&2 "  PERF_VERSION = $VN"
- 	echo "#define PERF_VERSION \"$VN\"" >$GVF
- }
+diff --git a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
+index 9a4c1554dee36..cd43b18c9a948 100644
+--- a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
++++ b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
+@@ -28,7 +28,7 @@ struct worker_ctx {
+ 	bool release;
+ };
  
+-static unsigned long busy_sink;
++static volatile unsigned long busy_sink;
+ 
+ static uint64_t timespec_diff_ns(const struct timespec *start,
+ 				 const struct timespec *end)
 -- 
 2.53.0
 
