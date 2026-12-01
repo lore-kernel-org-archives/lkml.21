@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158142;
-	b=HCvGDKNC9SgV5ad46vVePov+yvxlvFY6e/lsoLKMRy0dwMo7Flfy4JMdNWA2LLMBwsHF
-	 KLxMdHtzw5Dgx8Fflq1yIe7+3+vTSTI1W9HT6aax7kzWVjsq7aVrvVwxaqYedDd0sAyJC
-	 btS7QX42Tuqrv6rsgpxVsamXFTU4wVwxQtQ1f6vxa8jK31TzdlZa/aVBfVIWZTJteYwJr
-	 moWMRp1/DMpSbRSrSa9ghj3vtwCJBeIsUDshzaDyq6gpxM0zTG6uYqgheK1jGc7AM2Tj6
-	 3DZpONmn4aRZG9XCDAMIhqg3APHBOCojtWatigVQl83iEdRpTw+EspE6+3MX0sxILsA==
+	t=1796158160;
+	b=Zch8FFqcAh2Uc6e41zIUnflR4eEo68CplhFjIIvIiuEFt9y6oyY0+JMFu/5q96C3CHhY
+	 54wfRitH4u6AYo4NZOgSitPbujVxHnIuI3DVPmNkLVrExA/LP76Mj+yaHPpAEiTfV9GF0
+	 lV8Sl85eaQiN5E0IEz2QMFNscn9tIB3yQsrwvaIEBtAUzBD2oqnRS9818W37b3mO5FIxA
+	 guhfvL3P3hdRJW3OHCmUy3UjXObxL90Uky7S+pcudOIEVt0xgvtYbiwc0V8t1YjQPK8F4
+	 pxi0cDHCS3IzTKby1YhBCHm/atTgojwBbNaokezZO0uDK/fHeh03oi8Uh1BEYLdXsoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158142;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=4FwfaDwyEy6O3PtDUc2Lng6diztyUhEiUC66htFrTAY=;
-	b=fH2Yzx7IlI0Z+oWWYytg97R0vNtuw/xBlv0xASsmARmtdl88tP5eLYbZWPlZzOF1ZFBQ
-	 /bs6huv4lL5ow0cdbpJGZ2VU/CW0OI9AqxvOddMXyfNIjfh/xAhnKXeH9R7OFTg8HaBzh
-	 3n6KRzLsenxScg1yOkYX/rxrYEv/JPtfi3BmD5eB2NITpD+zo8CZhEIUPYEdHkq4lxWBZ
-	 oZDBEcV2gqb3h+PO+S6KssqLBj/TA+vWCqt+/i/FEts48kOpvRFzAKTdLNHmXoRY8PTXo
-	 2o6zKMMK/BG5G95Ul0wjd47l7vQMFA8XN9p00eHxqjc6KX5/yW9GW5QECvA2ts3v6Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158160;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CwPp5fonT0pWLcKTBhCI0JAfrBVi7hi/gTSy+ftK5X8=;
+	b=VnPZ1ZPusbkcCJ3qwecc5sS1D5vIoXLPhOzVUwCekNbQ+9k8mfYkDYxry9QiYH1nKFRA
+	 WfbWIchxHmttSxEpI6ApAtoOsJWsOu7clYBbxlR40obXcRe4Z/WJIIUBMOOkrripw3WwP
+	 6Vs9i95R/ZGHrQPYNlXkphwr19qiLbKq6PGBDvd9bUe6Ezc3RcqFk8Fq0xA7cXMgJwlJY
+	 BBX7HHRBvjUYeBJokfDzyJG0Tq52J19zVNkCSnkmpPwg8VIj23btbhBncN+efC917tkZL
+	 C1tNz6E2D+4z2LmeGpVtXqxcjl81F5UtZmiao4a0cDpwR81xATqkaXvkhsfl/LU/CdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CwB3gN1s;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ubp+OdzW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D82606A31A;
-	Tue,  1 Dec 2026 20:49:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D82606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5289A606A31A;
+	Tue,  1 Dec 2026 20:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CwB3gN1s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4F
-	wfaDwyEy6O3PtDUc2Lng6diztyUhEiUC66htFrTAY=; b=CwB3gN1sjdV8ApMIQ4
-	RxO4JEU5Ghs/QWedOoxCHzmg7Rx80HQ4D1VdybEiDAqgCafn0BtUPsqpATDtf67Q
-	EFdAXvdbWyG7JzUMF+7FgcmopWXu7FKtTW1Qqdm5DR8vUi4bxaZm8iQaErhG2AK9
-	DaDnJ+HjyEtKrhOlRPU2eVLKw=
-Received: from ubuntu (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H3uUMg9rNw9vLw--.216S2;
-	Wed, 02 Dec 2026 04:48:28 +0800 (CST)
-From: Shaopei Zhu <shaopei_1012@163.com>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	exfat@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ubp+OdzW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42221F00897;
+	Tue,  1 Dec 2026 20:49:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796158160;
+	bh=CwPp5fonT0pWLcKTBhCI0JAfrBVi7hi/gTSy+ftK5X8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ubp+OdzWcmMDgzocfOL++nmgihrlBe1Kenqu3TBZuUIKPw0W2KrSDEgv77rzpR6H6
+	 ftQtEv33i9wC4bcLOXlZyqF65RCP79XACGyJ5hO6QWzmtl9IDvS/SiRRsGumsoub/p
+	 NCwiRyLI2MSJBOjmfG9NFJibJSF/BL+zJIkBrDy52Qv4qUdUYcTwaeaUpZzRNgZZUH
+	 7BmY2975Dd6CjFTz3fGsnacd3ilwF2RRRuoP71K+rFW8RHzzrbEXXz5cuYEKpLG7NO
+	 pBe86XvwB4wHBbMfsk5oInaiYrq1MWhGli8+bn9KY9StfucU49adqYycZxbP7AADWv
+	 6rGGiM5g+6FPA==
+Date: Tue, 1 Dec 2026 14:49:17 -0600
+From: Rob Herring <robh@kernel.org>
+To: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Matthew Wilcox <willy@infradead.org>
-Subject: Re: [PATCH v12] exfat: add EXFAT_IOC_COMBINE to append a file's clusters to another
-Date: Wed,  2 Dec 2026 04:48:13 +0800
-Message-ID: <20261201204813.1008839-1-shaopei_1012@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <6D1D35CB-7F92-4C56-A691-3D2F67B2597F@amacapital.net>
-References: <20261127183351.952174-1-shaopei_1012@163.com> <6D1D35CB-7F92-4C56-A691-3D2F67B2597F@amacapital.net>
+	Vyacheslav Yurkov <uvv.mail@gmail.com>
+Subject: Re: [PATCH v3 1/2] dt-bindings: bus: Add Altera AXI Timeout Bridge
+Message-ID: <20261201204917.GA3857649-robh@kernel.org>
+References: <20261120-feature-timeout-ip-v3-0-affcc644af5e@bruker.com>
+ <20261120-feature-timeout-ip-v3-1-affcc644af5e@bruker.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,22 +59,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H3uUMg9rNw9vLw--.216S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUO6pBDUUUU
-X-CM-SenderInfo: pvkd01phlbiiirs6il2tof0z/xtbC6RxS4GsPMpw3GwAA3h
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-feature-timeout-ip-v3-1-affcc644af5e@bruker.com>
 
-On Sun, Nov 29, 2026, Andy Lutomirski <luto@amacapital.net> wrote:
-> This is weird behavior from an otherwise fairly reasonable API. How
-> about rejecting a request that would require inserting zeros into the
-> middle of the resulting file instead of automatically inserting zeros?
+On Fri, Nov 20, 2026 at 09:24:03AM +0000, Vyacheslav Yurkov wrote:
+> The Altera AXI Timeout Bridge is an FPGA IP core placed between an AXI
+> host, such as the HPS-to-FPGA bridge, and peripherals implemented in
+> the FPGA fabric. It forwards transactions unchanged and monitors each
+> one for completion. If a peripheral does not respond in time, the
+> bridge terminates the transaction with an error response so that the
+> host does not hang, raises an interrupt, and reports the address of
+> the timed-out transaction in its control and status registers.
+> 
+> Signed-off-by: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+> ---
+>  .../bindings/bus/altr,axi-timeout-bridge-1.0.yaml  | 86 ++++++++++++++++++++++
+>  1 file changed, 86 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml
+> new file mode 100644
+> index 000000000000..2cf1ab537595
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml
+> @@ -0,0 +1,86 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/bus/altr,axi-timeout-bridge-1.0.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Altera AXI Timeout Bridge
+> +
+> +maintainers:
+> +  - Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+> +
+> +description: |
+> +  The Altera AXI Timeout Bridge is an FPGA soft IP placed between an AXI
+> +  host, such as the HPS-to-FPGA bridge, and the downstream peripherals
+> +  implemented in the FPGA fabric. It forwards transactions unchanged and
+> +  monitors each one for completion.
+> +
+> +  If a downstream peripheral does not respond within a configured number
+> +  of clock cycles, the bridge terminates the outstanding transaction with
+> +  an error response so that the host does not hang,
+> +  and raises an interrupt.
+> +
+> +properties:
+> +  compatible:
+> +    const: altr,axi-timeout-bridge-1.0
 
-Hi Andy,
+Where does 1.0 come from?
 
-Thanks, that makes sense.  v14 refuses a destination that does not end
-at a cluster boundary with -EINVAL and leaves the padding to user
-space.  That also removes the code that undid the padding.
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  ranges:
+> +    maxItems: 1
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+> +patternProperties:
+> +  "^[a-zA-Z][a-zA-Z0-9,+._-]*@[0-9a-f]+$":
 
-Shaopei
+Just "@[0-9a-f]+$". A bus only needs to define the unit-address form.
 
+> +    type: object
+> +    description: |
+> +      Device connected to the timeout bridge.
+> +
+> +    required:
+> +      - compatible
+> +      - reg
+> +
+> +    additionalProperties: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - ranges
+> +  - "#address-cells"
+> +  - "#size-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    bus@10000 {
+> +        compatible = "altr,axi-timeout-bridge-1.0";
+> +        #address-cells = <1>;
+> +        #size-cells = <1>;
+> +        reg = <0x10000 0x10>;
+> +        interrupts = <0 12 IRQ_TYPE_LEVEL_HIGH>;
+> +        ranges = <0x0 0x10010 0x1000>;
+> +
+> +        gpio@100 {
+> +            compatible = "altr,pio-1.0";
+> +            reg = <0x100 0x10>;
+> +            interrupts = <GIC_SPI 13 IRQ_TYPE_EDGE_RISING>;
+> +            interrupt-controller;
+> +            #interrupt-cells = <2>;
+> +            gpio-controller;
+> +            #gpio-cells = <2>;
+> +        };
+> +    };
+> 
+> -- 
+> 2.34.1
+> 
