@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145393;
-	b=5P7aqHwoDlvbNZ9YH+hbi54nFEI+x6Z3lAoJDz6tojV4WTX5zLn3GoXwuXqWbc3UF3h2
-	 XJnc7x5qHIk8GRtFE/6d7vNBjdemE2MsSmvxj0OkkfRdffw4Um2q5NtIexAylXi7AVn7w
-	 B1893Z2Rc1vV1NAaMcpSxV1mga+ea06oaTOG7rz1nGuyVwYb2NsHseuxYBab01gMtUJUv
-	 YXdL+SawHIdZPDWMTA51aqWTskZHjQ+LYt1JrK2TH/9E2Pc4ncMX3hMIDkaCo6j+WHw6w
-	 1LSZKyOHvGRMLe2k8svmY074H4Y8Z9NNM3bgBs4r7dJQv1653DofVLNCH1Ll1BCAUZA==
+	t=1796145395;
+	b=LmNOBA/tYdT4jiQBW/PuaUi2NcOjdlvORODc/jz4cStNQGp+pIU4t5HAG/kwg8KZbVk9
+	 AkXHPayrUDpgQQDaXCp0vAtqxSleqwol673fkmaJLJ+j2hrHzRcUojK+klqlrrT4DgjLD
+	 TGOQDCMn3F8Q4yDM5AUVE5KOBfSDKHm6tAFDjEGF9f/wTbpINZXUDb0d1f9DEN1Xv1Wvr
+	 1A1jgYdLdBn0/bDKyGclV5erF1CrGd+0T+h4FfZlqEbffmZjvhVTZd/VXN75u9/MPr8Ga
+	 Un13x7ooEj5tmy7ysH7UdD9wf61ENw9f5/IhikZorjJuIIcf6cEYwLdsMnz4zHyYJpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145393;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9qDnFKBLllB4vVs0b90a9cp7wk9WHMB+4+uHz7Om1mM=;
-	b=d1h4WyFUtHq+ElEdOv8yew3YJck3Slw4kZKKr6Kz2Co5W44q+gCkaKKNoLCvjSBjkqah
-	 OTrlaiSKSrWSn5LR1F/IbEdWq1xMKXulvOVnQPL/ibYR2DEzKeQIGC95gF13QS7Exs7pd
-	 wd5b7lkNjaZ6jzOvYK6R0Xdc6eE+suIbtMWWuRgKGrawvdeyDfrZdcgIPtfIbHUxIZIh+
-	 a9AmEhX9kXuk7rvNcZKfQSExBsyJN9JqjlcmbGsHcGpVuJ8eGUhRyqrLaBjfMnNlNg2Z9
-	 CgSi+FBTbZIct7q12NcmAhhUF0A6oMYKEJ32QMEc5F3tC82UYrt6LRlj1EV7a+mSJ6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145395;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=eSeICIpg2BL8dRciZJev7wQhaHNo8MKicVB0P6zMCVY=;
+	b=YJTaoEiz+vMwIOD352G2vzm4VmZnFT6jkEXPk2XnX5rhtHUjmf0OANF4AVZRCyuV9JcD
+	 xRF+IBG2WWndFHPjy1yG2RhHlZ4mAwlou0YyMOvJ5LrIWf+CtB0yOY/INoICdkCiA2oGy
+	 2CDLvBRSUMbboCJqb/wSWawcrKpp21Cr6eDtvbPycEq9NK+6EpA0pfmAugZySOnDt7ewQ
+	 GQs6+/WLMzvQZDF0xp3oEkrO4iYexcSz5x0FuNpI6W/Fc68Pl1IYGvj5bqGmCQT81vdp8
+	 q2CCKcRqCIuRD6WUJiC+hSDK53EvZt4UQbVBb3jhiS1mwD7iQd01WeXqERRjLzhh5gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b="JXQvLuT/";
-	arc=none smtp.remote-ip=209.85.217.52
-Received: from mail-vs1-f52.google.com (mail-vs1-f52.google.com [209.85.217.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="j/Kd5XJP";
+	arc=none smtp.remote-ip=95.215.58.48
+Received: from mta1.migadu.com (out-48.mta1.migadu.com [95.215.58.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CE4606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CE4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB484606A338
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB484606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=JXQvLuT/
-Received: by mail-vs1-f52.google.com with SMTP id ada2fe7eead31-7d2dbe5c4b0so4645865137.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:16:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796145392; x=1796750192; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9qDnFKBLllB4vVs0b90a9cp7wk9WHMB+4+uHz7Om1mM=;
-        b=JXQvLuT/5EFqWxbIsn3/pSZzXgfq2jp8Ueo8gd4yx00OyJswW+oLI1Gq+UmiIY1YZo
-         g0k5HifO7Im72DobA3TbuQ6DYFylaQUvqZdM4Us/GFUXNbo/h0IlsAbBHJqVs70N2NUD
-         ry3zM2QTPwIcMdksVi/jH7gyMMKCjawuf9MWoYqIQZniuk6h2DNTOEGQMyf+HKCOgM6k
-         T6m2etegTHxXFP7Zi6I8PvfEh+Lg4X5Lmm71YfFd3II3HXfxbX5YizG5vllny3AtTmMY
-         Cie+7UNUh4BM9D5afOVJ5Ywyyo6uWrXOunWF5IZMPufLVKQCQiqZZWSdAvHHiGRHfoIl
-         Hyrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145392; x=1796750192;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9qDnFKBLllB4vVs0b90a9cp7wk9WHMB+4+uHz7Om1mM=;
-        b=le6TrClz2/Nq855O7gsHDRxNJCZs6VkKchFqGgQeTlgqrjvtw8ooUi3+dx5rarY96k
-         zn+wWKV7GOqQyII2fPADxSG2HopaxSX+I/IyUv3q3mvU6ptQOTFcZk5XLO9zHvIMOVpz
-         v8wyf6q7KLYtI7VnnQdmXz1OZ5k4IRb5X0rhjZfXci234X4SEpW8QTpjotyAjFlaDGJj
-         lDJ9BBHH0cF/bwwDFcFQEDdTBmsY5gQM/BbHl6mig+tOYrT2XfHDg2AvrljdRE4gRkcD
-         xeWLkELVSWXDparodkuispJs9M8sHuOQwDL8ZwYYeONAwCT7nj1SDfP4RI1D2Nugca6e
-         0yhA==
-X-Forwarded-Encrypted: i=1; AL+hErG5eGf+xkmz7KOirNQx4tLLVn7/5SGTDFV6dZj0LWIl6uzVWgS7RK3sJwkLR7dqR/Wqw3fob2jvez+s/6c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89/PglHlZo76Nez2KOJ/B1F1Izb41T1mEiclwucq24Inc0rsqQ
-	hQgs3DjAwLwWA+HdnbbfaQxtSGlfvMPdzHUyO1FHIGPuvhBXuYs1DUNUyH3IIp0hWGU=
-X-Gm-Gg: AZFdTZelN0fz1gsSyIWAdkXVwlqIJk4HbkTLH2JAtQo5UtPvIQ4DklW5urOjn10J/s1
-	mgLCTesejmyFLW8QD1ncEoPwD77MVx6uIJ+QTCNeYRfMfr0VWcHsNEPIgfw+OlDTwgFTN9PSh2y
-	d3e4EMbNt4z/eXt6mdqo0QiFitkM52ilxc0ns80EoqgYMwfnz3N36OS5Gz8OCernUWN3w8BSbhP
-	/KybLUFVQ355ySmeoWiRKAEqZn311OwnoQjy2ZfzLtuWw2oIMEygWMahR3zkxLPGtU9Tan7sea1
-	qxEyqcc2NCdOlW+Hjfx4PmMa/wF4x8nwyet8A+0nDVk4EaO78E1Zzku7VB6h8Di5VMKcxAWs4T8
-	nTU8WIvG/emW8IHUcP8/BwajqAKbWkgpECpj9IIkwz2B6RtV9Gy7HErqPLdvGEFsuP5FeQs8KJx
-	llEtGauPr8Kx9foaqky8LgJ2moVZWqzu2arboueI6+Ihetiom1ZjwlBj76igyAQ6E3EOS4MQfkZ
-	WvLF0mYKk5pxpFKiBib3VA/VLzD/WhenX/gDzElSEtft4MDOFlwzTVXT0nLN84jQr/UewWasK6S
-	R2v8
-X-Received: by 2002:a05:6102:160b:b0:7cc:9d82:61e2 with SMTP id ada2fe7eead31-7d739696e23mr23665358137.13.1796145391747;
-        Tue, 01 Dec 2026 09:16:31 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f2186sm333180266d6.29.2026.12.01.09.16.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:16:31 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYRSw-00000001GOG-2lJr;
-	Tue, 01 Dec 2026 13:16:30 -0400
-Date: Tue, 1 Dec 2026 13:16:30 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Jaeyeong Lee <lee@jaeyeong.cc>, Artemy Kovalyov <artemyko@mellanox.com>,
-	Yishai Hadas <yishaih@mellanox.com>, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] RDMA/mlx5: Preserve DEVX objects after failed output
- copy
-Message-ID: <20261201171630.GK1856591@ziepe.ca>
-References: <20261111105346.3220427-1-lee@jaeyeong.cc>
- <20261115135123.GD42525@unreal>
- <20261122103715.51731-1-lee@jaeyeong.cc>
- <179574905000.68536.2524255610860968331@jaeyeong.cc>
- <20261201153000.GG31440@unreal>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j/Kd5XJP
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+DI+JNkd4/VZKMQrOb89NaEw0OBjyKfbKLkPzFFhco0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796145392; v=1; x=1796750192;
+ b=j/Kd5XJPIFUs7HkS/UEynatVrnuqLOx+5dTP1aX9+105HaMj4O7BOlgk3jfVXlBHS5m3b036
+ wo0HkbAhyaR8qYByasHKluH51qm81UZuYRyek13Vre8pB9g66COSNElSXsSwpoohtCZisthk/oi
+ qQDS3lHNyW3YOsPft0naOl0M=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 219b377793ebaf82;
+	Tue, 01 Dec 2026 17:16:32 +0000
+X-Mizu-Trace-ID: 219b377793ebaf82
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH v3 0/3] udmabuf: speed up mmap() of huge page backed
+ buffers
+Date: Tue, 01 Dec 2026 12:16:19 -0500
+Message-Id: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,35 +61,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201153000.GG31440@unreal>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOMAD2sC/33OQQ6DIBAF0KsY1qWBwSrtqvdoukAYKkmrBoTYG
+ O9eNGnipl3+yfw3M5OA3mEgl2ImHpMLru9yEIeC6FZ1D6TO5EyAQcU5cGpRjTSal2qipW3MC4P
+ tXmqgAk4SajCsrpHk+uDRummjb/ecWxfG3r+3S4mv0y8Kv9HEKaNGN0pKeS6ZhuvTdXE6GkxkR
+ RPsIfEHggzlF0srGbdaVHtoWZYPmdYQpwkBAAA=
+To: Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>
+Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ "T.J. Mercier" <tjmercier@google.com>, Philip Yang <Philip.Yang@amd.com>, 
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>, 
+ Natalie Vock <nat@pixelcluster.dev>
+X-Mailer: b4 0.13.0
 
-On Tue, Dec 01, 2026 at 05:30:00PM +0200, Leon Romanovsky wrote:
-> On Fri, Nov 27, 2026 at 03:10:55AM +0000, Jaeyeong Lee wrote:
-> > A DEVX create command can succeed before indirect mkey registration or
-> > copying the command output to userspace fails. The current unwind path
-> > destroys the hardware object directly, ignores a destroy failure, and
-> > frees struct devx_obj.
-> > 
-> > If the object cannot be destroyed,
-> 
-> How can this happen? This is exactly why your reproducer is invalid, it
-> does not account for how real hardware behaves.
+QEMU and crosvm export virtio-gpu blob resources from guest memory as
+udmabufs, which the host renderer and display mmap(). The guest memory is
+often backed by 2 MiB huge pages, yet udmabuf maps it 4 KiB at a time:
+mapping and touching a 4 GiB buffer inserts a million PTEs and takes over
+200 ms.
 
-It definately can happen, I gave an example intending him to paste it
-over..
+Patch 1 has mmap() of a dma-buf align large mappings to PMD boundaries,
+which any exporter mapping contiguous memory with PMDs needs, such as the
+proposed VFIO dma-buf mmap() [1]. Patch 2 maps the huge page backed
+ranges of a udmabuf with PMDs, which cuts the time to map and touch it
+by 93% for hugetlb and shmem THP backed buffers and adds under 1 ms
+per GiB for 4 KiB backed ones. It depends on Lorenzo's series in mm/core
+[2]. Patch 3 adds selftests.
 
-You can create a PD with devx, stall the kernel thread through various
-well known means and then make the copy fail.
+[1] https://lore.kernel.org/r/20260527102319.100128-1-mattev@meta.com
+[2] https://lore.kernel.org/r/20261117-huge-pfnmap-fault-races-v2-0-276007e73bcb@kernel.org
 
-During the stall you guess the PDN and create a MR within it.
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V2 -> V3:
+- 1/3: Add Reviewed-by (T.J. Mercier).
+- 2/3: Pre-fault only the PMD-sized range of the fault in all cases and
+  drop the THP check before it (T.J. Mercier).
+- 2/3: Say in the commit message that it depends on Lorenzo's series and
+  that 4 KiB backed buffers now take a fault per PMD-sized range, with
+  numbers for them under PR_SET_THP_DISABLE (T.J. Mercier).
+- 2/3: Comment that the THP sysfs settings don't apply to the mapping
+  (T.J. Mercier).
+- 3/3: Size the buffer from hpage_pmd_size and Hugepagesize, use 8 huge
+  pages, and test a buffer at a one page offset and a fault next to a
+  PMD after THP was disabled (T.J. Mercier).
 
-Now FW will not destroy the object due to its refcounting.
+V1 -> V2:
+- 1/3: Add Reviewed-by (Christian König).
+- 2/3: Pre-fault only the faulting PMD range when the VMA can't have
+  PMDs, so that disabling THP after a PMD was mapped no longer has
+  vmf_insert_pfn() walk into that PMD (Sashiko review).
+- 3/3: Give each huge page its own data pattern, skip the alignment
+  check for 32-bit tasks and read the inherited mapping in the forked
+  child (Sashiko review).
 
-There are probably many examples beyond this.
+v2: https://lore.kernel.org/r/20261123-feat-udmabuf-huge-pfnmap-v2-0-3254f801fc36@linux.dev
+v1: https://lore.kernel.org/r/20261122-feat-udmabuf-huge-pfnmap-v1-0-dcba888940c2@linux.dev
 
-The patch looks OK to me and the code now matches how this was
-expected to be used, with finalize preceeding a manual copy to user.
+---
+Qiliang Yuan (3):
+      dma-buf: align large mappings to PMD boundaries
+      udmabuf: map huge page backed ranges with PMDs
+      selftests/udmabuf: test mapping a huge page backed udmabuf
 
-Jason
+ drivers/dma-buf/dma-buf.c                         |   1 +
+ drivers/dma-buf/udmabuf.c                         |  73 ++++++++-
+ tools/testing/selftests/drivers/dma-buf/udmabuf.c | 171 +++++++++++++++++++++-
+ 3 files changed, 239 insertions(+), 6 deletions(-)
+---
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+change-id: 20261121-feat-udmabuf-huge-pfnmap-3258272d077e
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
