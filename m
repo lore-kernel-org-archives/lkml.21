@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121856;
-	b=Lh+ZtCUxNaosNM87jbiqyscvFwfhLJ51JUdiEmhNWGYLBNShkVIv8fWAXsF1mn0Fc4Qv
-	 VP5db5WsFsowI++i0jaltCqEJ2o++Hp5jkKCD5TcROPYt+x6xYc2hWqzUfgI5LHJYKl3y
-	 yIWE7HruiAwcwW14PpRS963q6XnQ0eY9dPOXyxbGUTusd8J0jWGDWTXuLCdrfgWCaZuvl
-	 qWsK779UJfhRDMEI/5q3N9p9wGLMhkQNPRhQgtFYIfw3gt5QI3VFzvZq+ovp10BTX9JPA
-	 hHm9+SLERfaskKQrbZUnF8xOScFMHkh+hY8pRq5ev/kKpXFZLID5NLOODg2yqtgs0Og==
+	t=1796121864;
+	b=cY+ifhxQItqTEDIIce5wMxH3SKBeZMFa727fDRFtLrC+3C9SmxhNqbjvvTH6AFU4iIfr
+	 YeuJJmW3v60oLWWPNs2AJ0HJGcqdiYyMqOXGfriL76ISP7I1ssyVLs2TbfKQn4qh0LO2L
+	 xu/iMVZmUOU7L3/pDnZV9w0NsCzNAMpsVf4cVcWF0JTpKaPeJ8p3A/fY6FYthiWDts3HC
+	 ZTejoyiybQ6tF1PLQGI8TNH8X5HyGGxnvKqRt+8JI7TKcktebcbLh31s8NbsRCMkUOkPs
+	 UutLNzvshxspxzL0EyGqWxPyaGVVsxlsIY7KBsoHJbWHDMOWoGMYxm9fCCG96m8DVSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121856;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=ISSyWDBqxD7y1Rye9281/QJiW43xPmLJuk4+JmeKCBI=;
-	b=VM0lE8wJxUgy/h39dmMbPzaN+2aXaVMATSF7pnZx9TZziX9oq7+aYxhai8ukvRXS0Cj1
-	 nDkT7/INtuJDXqamemy+IbHoMgkwwLVNxZWcF80MimdNldlIObFkrYlk2mmmBQV7Rb7kU
-	 7dOMqNCqOsTmBgk4bq0FfG8LM5gcuGHrOmnqOb1V7L2uDwUe1Rzx383o1KNLvZ9cnz2Gl
-	 a+DRC0Pfp8WVp3+WdJZXpd5d5c9VBHFO/4Z7Zdjfyl477XfiNO+h1MQVzfCP4NS/EBvfH
-	 g0AEi5CIRgcQIDarFzmwGwZ5kEpCVBj9Np+vCSZbMA3iD8mirTc1bvncoN2PPGlgE+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121864;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CNk826n2ROi/U1mhN2rDWC3mcteCHVPxeG2oEKEi4Y0=;
+	b=r9eH2Yy40Y9GvW7YYDGrOeRUTal6eZ/E5YyAaYTQuM0J15tz1qqvk+EQkmh90c233qzt
+	 WWfAfdCYkVz/0MdLjmsxUV2mMYucQiRV9rw2zS5ZuBMZeUMecX8QTXA03XzwsKr72fPLE
+	 GDhkKPjZkohn4PAmAiVo60aV5bEe/T8Y54HRe9cPPiRzjbLuK61Hd7c/jforOWJQjcZ4d
+	 u8z516L4k6uNks6j6+hK4xNO5VyRUXHQpCKWtLauF/Ju6beRuDqPtmU2wSL8cjO/2+aSu
+	 UIsFdt9hJdPpd1X2AThJekpFe1BI3PevpHc2/195fgfEPPcpyTBQROKVKjzbFIBkrVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=YrGEGh5X;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mRNXJ7vS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37469606A327;
-	Tue,  1 Dec 2026 10:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37469606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6AF606A320;
+	Tue,  1 Dec 2026 10:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=YrGEGh5X
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 05472A157F;
-	Tue, 01 Dec 2026 11:44:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796121853; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ISSyWDBqxD7y1Rye9281/QJiW43xPmLJuk4+JmeKCBI=;
-	b=YrGEGh5XnkjmI3ZAo1Y/O9SyA+OJ2umPC9KWkWIASOCFmFP2E+JY0T1auuVURjoFhgBBNf
-	J0AwTFebyqGS0AaW20Q6XY3Sr8F0ir2tGKTAuV99KAoqcDhYoV4TDuGJAo00SjNLIU9om8
-	Pj41uXMa+HKsU4+5eIw7M9o/cm/CCXC1RZedeRmHVRL7dnXLkE/4HGYyqQrT0nkSgKeMU7
-	uxUc4e7swG6WU8JwAPlXpc8KeqZ14zAz+HwY7fCRwCfZpn+Pvel+uv7UIBjfhw9kr3OC3y
-	ls4M32/8JgejaPLGCS6X3eV3BoZskx606qwWWrgZI0ny/CkkBxP8vNmF+WyOFw==
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mRNXJ7vS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350F51F000C1;
+	Tue,  1 Dec 2026 10:44:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796121863;
+	bh=CNk826n2ROi/U1mhN2rDWC3mcteCHVPxeG2oEKEi4Y0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mRNXJ7vSM63B/l9m6dqhOHas7WB4csp7m5YeNJ/EZr1Bf9sl/LOjgqy278apV5eAE
+	 dQFY9KiMce5W46vPTf03f4AzjVi9xw4HT14lMYIzJ/f8d0ui/oSsxNCkWkayTxJZbK
+	 wxNQscdTBG+Gy7A5Z7ZPtKk83vudC+KAEVcftqoI=
+Date: Tue, 1 Dec 2026 11:44:20 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Amit Sunil Dhamne <amitsd@google.com>
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	linux-kernel@vger.kernel.org,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	stable <stable@kernel.org>, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 12/19] usb: typec: tcpci: don't act on unread alerts
+Message-ID: <2026120115-crusader-enactment-5a37@gregkh>
+References: <20261027-llm-usb-v1-0-b9751ddb9c7c@linuxfoundation.org>
+ <20261027-llm-usb-v1-12-b9751ddb9c7c@linuxfoundation.org>
+ <d1557c0a-e82a-4eb6-bc91-d8106e1961f2@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,51 +59,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 11:44:11 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: javen <javen_xu@realsil.com.cn>, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Subject: Re: [PATCH net-next v5 1/4] net: ethtool: tsconfig: allow selecting a
- provider
-In-Reply-To: <368fde0f-d512-46ea-b077-f613911c624b@bootlin.com>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-2-javen_xu@realsil.com.cn>
- <368fde0f-d512-46ea-b077-f613911c624b@bootlin.com>
-Message-ID: <40b1f3822695d721af893ad19ab5dbbc@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d1557c0a-e82a-4eb6-bc91-d8106e1961f2@google.com>
 
-Hi Maxime
-
-On 1.12.2026 11:34, Maxime Chevallier wrote:
-
-> [...]
-
->> -	if (!dev->netdev_ops->ndo_hwtstamp_set &&
->> -	    !phy_is_default_hwtstamp(dev->phydev) &&
->> -	    !netdev_ops_lock_dereference(dev->hwprov, dev))
->> +	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
->> +		   phy_is_default_hwtstamp(dev->phydev) ||
+On Mon, Nov 02, 2026 at 02:23:57PM -0800, Amit Sunil Dhamne wrote:
+> Hi,
 > 
-> Isn't "phy_has_hwtstsamp() enough here ? We just need to check if 
-> there's some
-> timestamper available, the PHY's "default_timestamp" field shouldn't
-> matter, no ?
+> On 10/27/26 7:57 AM, Greg Kroah-Hartman wrote:
+> > From: Josef Bacik <josef@toxicpanda.com>
+> > 
+> > tcpci_irq() ignores the result of nearly all its register reads.
+> > 
+> > If the first read of TCPC_ALERT fails, "status" is an unwritten variable,
+> > and its bits decide which events are reported to the port manager: among
+> > them a hard reset, which drops VBUS. If the read at the end of the function
+> > fails, "status" keeps the alerts which have just been handled: they are
+> > handled again, for as long as the read fails.
+> > 
+> > In the receive branch the byte count, the header and the payload are not
+> > checked: a count made of stack content trips the WARN_ON(), and a message
+> > made of stack content is handed to tcpm_pd_receive(). A failed read of the
+> > frame type returns a negative errno as irqreturn_t, with RX_STATUS still
+> > set.
+> > 
+> > The handler must not simply return in these cases. Nine in-tree boards
+> > connect ALERT# to an edge triggered interrupt: as long as an alert is
+> > pending the line stays low, and there is no further edge. That is what the
+> > read at the end is for.
+> > 
+> > So read the alert register through a helper which tries three times and
+> > reports "no alert" if that fails: after a failed first read the function
+> > falls through to the read at the end. Drop a message which cannot be read,
+> > but clear RX_STATUS, to release the line. Don't take an unread power status
+> > mask for a reset of the TCPC. Return IRQ_HANDLED if any round has found an
+> > alert, not only the first one.
+> > 
+> 
+> nit: This commit is quite verbose. It would be better if it were more
+> succinct and to the point. For example, the last paragraph narrates the code
+> rather than stating the intent.
 
-has_hwts also decides below whether the current source gets disabled
-first. With phy_has_hwtstamp() that disable would go to the MAC path
-and fail, as r8169 has no ndo_hwtstamp_set?
+Yeah, LLMs love to be chatty, I'll go clean this up to be more concise,
+thanks for the review.
 
-It means "something is active", so maybe hwts_active would be a better 
-name.
-
-> [...]
-
-Thanks,
-Nicolai
+greg k-h
