@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155821;
-	b=y/n2d4Pf+At9OawFzcCK9q/GZxQ2yFRzrkttbqxqdKHzYLwLLugaIcwhjrJmrgcPLSEy
-	 HYOfENnrOCn8rsbNdYdNeRASgaHNMcdAr2j7BZbkxgG91Bprke22BgPYKwMm1vGDt7jkp
-	 d4SHZsf00iK2ueFliYkfWybvxsC4ds1SWrU+q5So8UyHmv6mHysXixu9q74p7OkuJ1z+6
-	 p1v+c5HYnLjzq8gEcP+h4qFN90MsxCnAO44GI0EN/n/o/zwm96GwxGop4XDaVNUUmxe7V
-	 BihC+P8Gdi2JLdxTVx9SjDz24YaGMlhjdhngPeJX8+XoQIXRvX2OReFG/tI0TlXCO2Q==
+	t=1796155823;
+	b=2QPIX9eBCS6Xh9NzsaLqNhNujHIHqb2Ks1WELBjIX86249N7AgBxYhj+cBgxRNivSHlq
+	 L4OTBK2NbidoloJ3gCwtcGaK1kZZSL7ZzI90+V4oofJ+aFcq1I79c00R0zIPDzFqRdkXg
+	 I91YrDMRJH276MCDXsohPUXtUOh+9xjVtbGw6UJ1JLjcQidMGt3Tm9FkXO8aS25wkC8VN
+	 Qb69rYLpnTofeMJO19gHjMEhFvqF342drm47nEmvp65sw1CPoEZrdTbUVzO0Tger4VJW0
+	 koEsCUeYzAWk+fdiU0X6qb26JNdOq/jW15PGVa2AOzgbPUCutYF0Buij9lg/cLDePCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155823;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=YQ8N9lrkCBm6g5O+8A22MhXclICDJr3w2WLdfhFanRo=;
-	b=rzPZEK6PsQ6mYKUinDWSfIHszmlkkaiqOBgLSSCeR3MOFNRmEPXHotTJYgdnsOQSw3AR
-	 CYBjVUMYd9msBsDGu2pcbTPDIpJ1pHX0GeS8JCYevrWmBpU4tJKlQW/qTnjnqjsHzCTKl
-	 8E2H2Qqg6m9GNKDzBndRdISD45pGHzZgh8Bps3aYM4L/qE5pvMtkNxVPRBF1LubjD8JtC
-	 bgKHSyj9iLT6BQaf3e7Yg+j8/SAImDSHFWIQ6SAHO3DrfUZqIHWIDyZbg1YLNTzXbE8dx
-	 uNiK3KcixDfsQTgxnL+k7FYJuLFipUbTqizAXqkDogKrXuTMMaf9MULg/LSCT7lPp1g==
+	bh=zrT6DbEJvz4ECExg43FNwTLdWyOBlYWHwiOjUGlCrug=;
+	b=Wka/I5rJH5SSSzyAkxbBV8uPO6OYVQOoS7B7uhAOnn+eo0K3EOEpx4TZDkgU72gIDUMn
+	 sjCddgTNhcU6fRa5lLA5WhdeTFuXNN6bQj0L4EQmkmBtSTNwfVNpBgc7MBx95Zt9KMrRK
+	 Hz81rg98BEhjhBZvSTFHcdizFbH8VT1H8tq9o4YDQFP9EsveJRaI+Ou/zOteeBLVUYDLX
+	 VlV7siGPT/pkhziOMz1fXL2wYv+XE8cyojX3of7xsOHcb7QX1qxar0VvC85BC/x8o9+Wb
+	 y+y0X7925s1IBwfzPJ0pXgdFlKT0uA+KJe1M+B0QDH+eRMF9mZrlxXRqIxCTcj1QfrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A760bJ0E;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJkUG0ke;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC97606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC97606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7179606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7179606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A760bJ0E
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5235be7be9so17265966b.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:10:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJkUG0ke
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c50e26763a4so1120135766b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:10:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796155819; x=1796760619; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796155821; x=1796760621; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YQ8N9lrkCBm6g5O+8A22MhXclICDJr3w2WLdfhFanRo=;
-        b=A760bJ0EnmcGz2k6aiMQ7vdL8TQuUiK1R050/fn5apyNlfWwT8LzAyJCKYh16zY/bs
-         aZ/yNEkDWRW/G1JtRx3AHpo8JK4/wIMKzXyHumEzbVJn5sKiiwJ2fu/wZ7QixGG4UjOk
-         PJBegTedxtU0OyNhWWHoNs8NxG41wkDLlhQkkzgVz7b/4B9LzxSWRuSwH3K80q3zkuuf
-         kPPtNXqPYmwxy9DqLIdEmSwAfO2t53SxjbNZuexOwO246iqWI7RGzLrPkXMPx9pU3sFo
-         ENI1O/GCB0r8mlVr9h/pNXewFJSbYhn5oKniteQecqw1HPLXdkGEIS8ynAFpdy+JEUQw
-         H34Q==
+        bh=zrT6DbEJvz4ECExg43FNwTLdWyOBlYWHwiOjUGlCrug=;
+        b=fJkUG0keON3y6pVcj+MCKNmMy9tkosGtXqZ+vaScx1ax4oCFt4kbqrAlQgjhY6W7qp
+         il3kKRwBQwtxRV/QHSynIArAr2x0Rx9clcwCJX8uCpRE4PHFx4h7VKdD9X2uTuNa/i+/
+         wJPG+rxEZMkptvExM33Bv2pG+kJTYukobg+CJo8AabgJWunraLgalnTkE0XgAEISXQlc
+         zbI/QSAKD0yy1L2eVxGZQDesE8sPiG4hJWg9/1ktTz3lpB0IrIAZzkk/4vZLaaIuoIu2
+         8s/wBFddz/It4ntEUVfKyY7kmK2bVeVo/0kRi7UGCqtcZG8taWOO54VvpgCyqd0rpzTf
+         bTKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155819; x=1796760619;
+        d=1e100.net; s=20260707; t=1796155821; x=1796760621;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YQ8N9lrkCBm6g5O+8A22MhXclICDJr3w2WLdfhFanRo=;
-        b=fR63nUVZSvzQEQUbfI3ftmVoQ05dDmAiGZtTRQJAu00J7E+stu6HzU2pf9FcOQnn9d
-         FvShXiolKy6i/aIuMKoy/KJ1mHLxjVe32AGb3EthbLeH44ANFJu5uRTEAcabS8o8ygcT
-         cRc2CXdK8riUkTH5QLtfGNPu8u+TfStaOG8jx5kFadE7VfQc8meTLkYOL9+qBB2jzSpj
-         AiU2krULvBkby2Qj8h9cphkrcEVMVw5GQlGRinXtK+H/WdSwkTDsWPaw41mR5gnSXiGD
-         +11T+ymnFm+6r4Sr3ozddkCOz+Jxxj56W8LxlEqIVX+7Nd0G2mvgJhMURTy9tLn9iNMs
-         NZiQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0A9ezJjtwExHH2Yjs+6bh1p27spw2X+NIkJOGTuUe8sNlZkAMrCKQjkkDY/T64gn+a35BHcNkuGBrAaE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DDqlz94dInl01onnq0UP/9vjRPC9nblln+sfSv54n9yd4Fn61
-	0aKZxy5a/7AJ3zRfmdVsWG/czWB91iNyRlYWO/YHiumLp4U9oG/uu0nZ
-X-Gm-Gg: AZFdTZeaDewIE3JnvlUPj2qO9sPTcv5QqjZbeyyAFkoA+8WDjZw0DEBbzzm3CpVChza
-	oKj7d1SdIOubQbZYyGgFD7iubqCE6bdB0Nq0u/du2YX3wraJO3GMJxqrKAvyOPzqD4PNjuOBLdC
-	Qy0tY/6w6P7YQy9PcYETTwEd3r/s8IxqtRV68nApS+49brQId8WxuNMZNi62Z6CCa6oMtT67nIY
-	XMj/aBvacaJ8l/F/5QNVWVS6t+h4aEB0BEoqGHPUZruq3evd8cgqwELJ1HYMY8XJq3GFyKDgzZw
-	IYQhzxy0UdJCxxhRsTVQaWN5tyq1tVmOeyF0HnoKtl1KxMg/ViPnTIjW3lGxiuxY8ciPTxxC3DR
-	jdHt45QAnGrG40jv6NDeHhVmkFfWua6I8B2lDkPADLl5gT5H8hnewTqp0AAqmcFeFpMqhWEilvf
-	Llq1pzvvC+mJstiW0k1koN5kdTXcv9AZqoVDW3wN+PEkQm4zLPLt4xVZnA7+m+S3yorTAFMdfvG
-	3x6+gcuFzjMI6eYAtUeE04uGQ+HgBLGkaUgC6YlaU9+Am9opo9CLwWc4ECKtEoQ8nsbvLr9JDZs
-	NiHmk2mhas2uW41Ror+I1vklhho36O7XZMvzFToqYN+p1YjHjh99lGPoLFS/g6Pv6w==
-X-Received: by 2002:a17:906:6412:b0:c51:24eb:e5ed with SMTP id a640c23a62f3a-c513aabb094mr2216652666b.42.1796155818722;
-        Tue, 01 Dec 2026 12:10:18 -0800 (PST)
+        bh=zrT6DbEJvz4ECExg43FNwTLdWyOBlYWHwiOjUGlCrug=;
+        b=FIYaOv9zbeZI4b12mszepDoiOwXR3XtPCYkJBBCMS1lZY3FAbzo7s/kZdNi7KMkhDg
+         Q9sCgY2ldT6yk8IH5V+s1rPTVBVupgFl7s8ZUHvowmJHZX1QcrXdvopuXIYN75B0pTTM
+         Kp7ijKCuDrbQUy8bvLYZwBYuwFQVfoZ3YhK6eNS9KjpCK035ix7xA/6WlhABT0Ikkqv/
+         e+Rv0TGMJijW+/pEHQwb6NzwjzDH046CPnTXfG3dNBAlpulbgHMyZTaEVbGXGJ1pek+T
+         9aVWZc/wP9+JhxFawns1zcw6lZ9PYC+p8d746Ef5PrXnWSl0ls5bQsQpAuvVUG8572OW
+         1dzQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCoCDkElnuEaYaJDxk5WcrcfIxcn2IRuQQLR92Pc+NL/Tsq9GrigBuzEttlaNDswOyo4zEdXRDQSwCrp4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+G9R7MXNl72fLpuqo9tQvfHhyQ8EOYCGEtKc+7sZi87yESK7ul
+	MqqkNePl5bIJxL9DtNBO/UGeNzHYGVG+HCHZnEB+BIEgFWxo2VJbxr3u
+X-Gm-Gg: AZFdTZfBnq0cNXK5mSw02TOl4bpjesdunFmbFl6KyPA28TARtvLdagt2+17a7BtzpwF
+	QwiPZxyf7F3dW1zm+kwK+/46kzLl+3NDlrrVTE33vmvpOx99tnPYshe2ICHZ/LOnuqZwUpjR1n8
+	gBScBAkFx93B0D9Kwa15nAuva4LBEMTEoaUUVuR5bE90pJEI+RaMr5vHGTh/4mAn4swon5hq6xz
+	1T6qVVpNjMUrzb8Sxx/rKO6/MQpBDtcl8pmaBkIvuj/DTEW9cYAg/liRne8fkox3agRUd3gc/C5
+	9TQqXQ9XvUVSEEtzf9v5ulPlQVVS/TTvymGgWp+J/NcurGU9pYcKUVKxud0v6hp5SAcCwyI9To6
+	BjW3I47mNRnrzMBuAPs7SnGcnCyNxtYxroDSkC1rHDjYP72YZUZbfOJVkJWPRhpo6iP55DMEXsI
+	9/Xg/QFqY/m9mhaDryJAbO6L/jNyP698sWeHzWmAsc26onmjP+5uI+XvqdWDkHEbjNEUkGw+4t8
+	ELe9ms6OFJg4I38TyAhbM5dlXohCCWPnJE8osin3BhwD7rl2A0md+qi/dqyoEfBdGmgCTJzMY3S
+	BLnblxrjgpwjSHP/MVx32vmREyb+d9vsk/Gr/hbXsRljmscRKa5lLk57REUnQbIn
+X-Received: by 2002:a17:906:c10f:b0:c51:b21d:72f4 with SMTP id a640c23a62f3a-c51b21d76b4mr1872097266b.36.1796155821335;
+        Tue, 01 Dec 2026 12:10:21 -0800 (PST)
 Received: from [192.168.1.100] ([163.245.50.13])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fd431524sm299863466b.32.2026.12.01.12.10.16
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fd431524sm299863466b.32.2026.12.01.12.10.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:10:18 -0800 (PST)
+        Tue, 01 Dec 2026 12:10:21 -0800 (PST)
 From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Tue, 01 Dec 2026 23:10:04 +0300
-Subject: [PATCH v4 1/6] dt-bindings: arm: mediatek: Add MT6895 and Xiaomi
- Poco X4 GT
+Date: Tue, 01 Dec 2026 23:10:05 +0300
+Subject: [PATCH v4 2/6] dt-bindings: serial: mediatek,uart: Add compatible
+ for MT6895
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-initial-mt6895-v4-1-a7079f1d94db@gmail.com>
+Message-Id: <20261201-initial-mt6895-v4-2-a7079f1d94db@gmail.com>
 References: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
 In-Reply-To: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -111,34 +111,32 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  linux-serial@vger.kernel.org, phone-devel@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.15.2
 
-Add the compatible for the MediaTek MT6895 (Dimensity 8000/8100) SoC,
-along with the Xiaomi xaga board based on it, which is sold as Xiaomi
-Poco X4 GT, Redmi Note 11T Pro/Pro+ and Redmi K50i.
+Add a compatible string for the UART of the MediaTek MT6895 (Dimensity
+8000/8100) SoC. It works with the existing driver through the
+mediatek,mt6577-uart fallback.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Documentation/devicetree/bindings/arm/mediatek.yaml
-index 26f096587631..13e5c31cecba 100644
---- a/Documentation/devicetree/bindings/arm/mediatek.yaml
-+++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
-@@ -72,6 +72,10 @@ properties:
-               - archermind,mt6797-x20-dev
-               - mediatek,mt6797-evb
-           - const: mediatek,mt6797
-+      - items:
-+          - enum:
-+              - xiaomi,xaga
-+          - const: mediatek,mt6895
-       - items:
-           - enum:
-               - bananapi,bpi-r64
+diff --git a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+index 5bd8a8853ae0..a3969cfdea7e 100644
+--- a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
++++ b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+@@ -35,6 +35,7 @@ properties:
+               - mediatek,mt6795-uart
+               - mediatek,mt6797-uart
+               - mediatek,mt6893-uart
++              - mediatek,mt6895-uart
+               - mediatek,mt7622-uart
+               - mediatek,mt7623-uart
+               - mediatek,mt7629-uart
 
 -- 
 2.56.0
