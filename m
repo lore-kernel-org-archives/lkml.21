@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107884;
-	b=d+Ob/snhE38ITeLglVoMTrPcdzttdGKJh10Jarle3QdNxuFA+VfLMnD2muaa50xIoqwq
-	 z9ietJmMyn+YyRNXs300Utvp7/klIsndUEUxSehSghWrIKgv6y6jr+muKEGPdfV0HRKV8
-	 6bkZhkPSrEnd/uAamI8735ltqLsVhKtEATbBWUAzusnFL7d7NH4xe9e158Xm1c+Cpzt/4
-	 rEjKTrLjXRonvDhMPZ1+the5mT60cj2E5kjW9nVZ+ZLFoRliK330uK7C+ig21JP56PPMI
-	 A064DHCUe/gx/ihMemHu522HEKThxk8h6woxB9yr4nX0DCqd4g1LU1m9V0yUhc3r8oQ==
+	t=1796107899;
+	b=mQ+c+y+b5Tea4SnAWhfn/4GKYldLDnYr3UecD4+qfFDg9P41ugEjScL/PWuDTbYcO4ro
+	 AgFDbrfAvuN3AGfIcSLC7jXpB40P+pWoprVyJb5pJJh8ifs9XurPaX7/Pi8CA0lepFHOK
+	 V8+RuEEYgVIzFLXRxLwQt9njxohMnqYps3tTQ6EXYvvR6INLdElrmfrWwe4UjskRqlAZX
+	 RCShldBj6QTvoxo2ph56HNvd4KkVLoWo+q7uJhvagvN1ftjEnnKDrBIn0KRcrMnYAJRZm
+	 ieV9k83WhqbtQbOKeXFTwg21Oa46GHvoS5ByJDE5az3uaoO6xouoyXbamUHXjJgf7HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107884;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=y0rswW4puC0aN6YhBwmu0UZrO/+mSdRNZsM98/D5Amg=;
-	b=SyJDVX/qcRVCXe8+nOj80pZ0vIN5P18jVxBzqaPJlpNy9qhS02D5QUxA2r+SaqWkM6tk
-	 wfomnzDcdDMtVyThHFMg4RRxTnt+wwYLZ/A/Rz6XBfjCqTN3hcAOsTxeCjXMOxdgKv8rh
-	 daYxwn/oznLG7+p7YYMp4dFEOTZ9NlBSQaqtUYjdshWqYt+ahcU44cEW0ZJ5nUJo5R+vK
-	 wVjbpCEVwwS5ba9iBq5CFDCEHf/+FMRdZEiswkzdFYzikEpRS9s9fS5iRcvN6Q9bvnJGf
-	 iigEd5N3yhrptHPF+p5MnVutm3lqqR4u24LBTnGnchzvOFIXx0efjuUTjY6cu3VeIlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107899;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ruqjHDuZl3dd2KWchiGGm3t+xJn1rYDH5OT0/ri2Cjs=;
+	b=nttUnYabSVY+TswnqQOGQWlXVolb1PvPRj4Q1Gv7FrhfTcySe4bENd2cEq2287Hj9RFf
+	 BYPQzfqnFNel7Ut7FblvvL6+OYs4GZhR5s2OMkzlUSzsdYMiadcth9e6UlDKLDz8KuRrJ
+	 V5oFVY0/JJV9IA5QJ9HUnKA70NdzZ3DaPAqNNDi6GBYbPwcYZ1FhaiDfgtH7Isdp60lgU
+	 v59vNn3GeBi6hc14Z+UfNKALQxL5wyfMKqZQEJLNPdJQ2UX095/FUCvhf5Z/3izle1YwT
+	 0tOZLS+LSpA0PIkOD5MNEbtLRsJB3kakN64J7Lxm3+GOMDveU9H/MqjkK53Ed1EvcrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=u5TDxTO5;
-	arc=none smtp.remote-ip=95.215.58.218
-Received: from mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6RAQbuQ;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90C1606A68D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B90C1606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E75606A338;
+	Tue,  1 Dec 2026 06:51:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E75606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=u5TDxTO5
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=G7iezcUc1hswrGeTgRbmWbAbRlruGgqxbDID04FkNNY=;
- c=simple/simple; d=chenxiaosong.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796107878; v=1; x=1796712678;
- b=u5TDxTO5IbnEte1x6u4/YmmD1/Cfw6GamqlGNDFC6tw7qhgm7uCrVMjSGJ+/rclBXyISLFFk
- Be6C5VB0CL4f5qWN/NfQrSqHc5aPBLcMOHABBs8ApasdomXooNtucT+ZzWwiDPlw/iZ5qzJgvVP
- EiCFCsFLYCE5TqYTLq1SmHgbpJWfm+2+FeSteMJolydF0Xu6QaUXAXYvMnZwEokBQ5QwkoI34G3
- g3+pbI/Gs1jSaH8ADWOBENsslbJJrr3TlM8PCBmnhQYuSfwa6Tq5f7ZmYo/yJxTs0JeAPeqDRRG
- SzWFiAwxQpHjStHYpGnToP/SAOdcOUMxJC4bELo5k9gyA==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5df1f15520aef736;
-	Tue, 01 Dec 2026 06:51:18 +0000
-X-Mizu-Trace-ID: 5df1f15520aef736
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <bffa1788-7a67-4f1c-9cb3-43c1ef9838fe@chenxiaosong.com>
-Date: Tue, 1 Dec 2026 14:51:07 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T6RAQbuQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796107895; x=1827643895;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=ruqjHDuZl3dd2KWchiGGm3t+xJn1rYDH5OT0/ri2Cjs=;
+  b=T6RAQbuQwLBU6Sr4tdltl06RYBDB8zRTl1SukNSasE1lIxSa+1VxEuax
+   5fb+i2FEZ4Srx55Pq/BUbvtcqwHg74D8GZE+9FHR/BijomJZu24rk74PM
+   7fkOkECDBJaJrSfLdoqlohCgiBbS7IdVjCfD4CbdQg+3Gx29RVAr9VZ25
+   v7eYJ2tPcQnDXGYG+yjWb918knTYgB3hHKFBtWY5neXZ3Gl/NhH41afMa
+   YoiHI/XSfCwGlVr8p8RtAhFEP3ePMr0n1Vidw0v2NEdxDHXgIKs6fFALY
+   n92VIPpunQOv5478YScpF9qZW8d0F3XApzs0P9MDyDJaUPlJvJeqZAmhT
+   A==;
+X-CSE-ConnectionGUID: 7G+srTroTwWUzvkpGTW/xA==
+X-CSE-MsgGUID: 7ZqE0SnKTFak1MjbmqYFQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5013823"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5013823"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:51:31 -0800
+X-CSE-ConnectionGUID: KQVtGSGqQ6qtw4DiR4BBJg==
+X-CSE-MsgGUID: qEG/SyqcRcWvqb2kK+dYXQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13147930"
+Received: from gaojianf-dev.sh.intel.com ([10.112.106.68])
+  by orviesa006.jf.intel.com with ESMTP; 30 Nov 2026 22:51:30 -0800
+From: JianFeng Gao <jianfeng.gao@intel.com>
+To: Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>
+Cc: Qiuxu Zhuo <qzhuo@nvidia.com>,
+	linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jie Wang <jie.wang@intel.com>
+Subject: [PATCH v2] EDAC/igen6: Add Intel Wildcat Lake-R SoC support
+Date: Tue,  1 Dec 2026 14:46:26 +0800
+Message-Id: <20261201064626.3688572-1-jianfeng.gao@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,98 +80,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] ksmbd: allow request dispatch on an unbound workqueue
-To: Huiwen He <huiwen.he@linux.dev>, linkinjeon@kernel.org
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org,
- senozhatsky@chromium.org, tom@talpey.com, tj@kernel.org,
- jiangshanlai@gmail.com, stefan.chulski@broadcom.com
-References: <20261201032749.2224354-1-huiwen.he@linux.dev>
-Content-Language: en-US
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-In-Reply-To: <20261201032749.2224354-1-huiwen.he@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+From: Jie Wang <jie.wang@intel.com>
 
-On 12/1/26 11:27, Huiwen He wrote:
-> From: Huiwen He <hehuiwen@kylinos.cn>
-> 
-> ksmbd currently dispatches incoming requests to a per-CPU workqueue.
-> Pipelined writes on a single connection can leave the receive thread
-> and workers competing for the same CPU. An unbound workqueue lets
-> workers use other CPUs, but the cost of cross-CPU handoffs can outweigh
-> the gain from parallelism.
-> 
-> Patch 1 fixes a race that can let ksmbd accept a new startup request
-> before reset finishes restoring the server defaults.
-> 
-> Patch 2 handles startup failures in the current control work item, so
-> recovery does not depend on allocating another one.
-> 
-> Patch 3 exports the helpers needed to set CPU scope before sysfs
-> registration.
-> 
-> Patch 4 lets ksmbd.mountd select the workqueue for all incoming SMB
-> requests at server startup. With the companion ksmbd-tools patch,
-> administrators can set "server request workqueue = unbound" in
-> ksmbd.conf. The default is "percpu".
-> 
-> Single-channel fio throughput in MiB/s on tmpfs (schedutil, 128 CPUs,
-> 16 jobs, iodepth 32, mixed 50/50 read/write). Both unbound scopes are
-> non-strict (shard = cache_shard); delta compares unbound (cpu) with
-> per-CPU.
-> 
->    Size     I/O     per-CPU     unbound     unbound       delta
->                                 (shard)      (cpu)
->    ------------------------------------------------------------
->    4 KiB    READ        294         182         243      -17.3%
->    4 KiB    WRITE       251         178         177      -29.5%
->    4 KiB    MIXED       263         146         199      -24.3%
-> 
->    64 KiB   READ       2583        1791        2171      -15.9%
->    64 KiB   WRITE      1640        1882        2013      +22.8%
->    64 KiB   MIXED      2194        1503        1834      -16.4%
-> 
->    256 KiB  READ       3119        3012        3127       +0.2%
->    256 KiB  WRITE      2183        3155        3233      +48.1%
->    256 KiB  MIXED      2906        3213        3239      +11.4%
-> 
->    1 MiB    READ       3398        3259        3413       +0.5%
->    1 MiB    WRITE      2047        3032        3091      +51.0%
->    1 MiB    MIXED      2859        3367        3416      +19.5%
-> 
-> The October RFC explored using an unbound workqueue for selected
-> WRITE requests [1].
-> 
-> As a follow-up, I am looking into an adaptive mode that weighs the
-> benefits of parallelism against the costs of spreading work across
-> CPUs. The goal is to outperform both fixed modes on most workloads and
-> become the default.
-> 
-> [1] https://lore.kernel.org/r/20261022092514.2590010-1-huiwen.he@linux.dev
-> 
-> Huiwen He (4):
->    ksmbd: keep server in RESETTING until defaults are restored
->    ksmbd: reset the server directly on startup failure
->    workqueue: export attribute and sysfs setup helpers
->    ksmbd: add request workqueue mode startup option
-> 
->   fs/smb/server/ksmbd_netlink.h |  8 ++++-
->   fs/smb/server/ksmbd_work.c    | 64 +++++++++++++++++++++++++++++++++--
->   fs/smb/server/ksmbd_work.h    |  3 +-
->   fs/smb/server/server.c        | 27 +++++++++------
->   fs/smb/server/server.h        |  4 ++-
->   fs/smb/server/transport_ipc.c |  5 +++
->   kernel/workqueue.c            |  4 +++
->   7 files changed, 100 insertions(+), 15 deletions(-)
-> 
-> 
-> base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+Wildcat Lake-R is a refresh of the Wildcat Lake SoC and shares the same
+memory subsystem architecture. Add the Wildcat Lake-R compute die ID and
+reuse Wildcat Lake's configuration data for EDAC support.
 
+Signed-off-by: Jie Wang <jie.wang@intel.com>
+Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
+---
+v1->v2:
+- Improve the commit message to explain the relationship between
+  Wildcat Lake-R and Wildcat Lake and why the configuration is reused.
+- No code changes.
+
+ drivers/edac/igen6_edac.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/edac/igen6_edac.c b/drivers/edac/igen6_edac.c
+index 776c5db2f598..b7fb87230afa 100644
+--- a/drivers/edac/igen6_edac.c
++++ b/drivers/edac/igen6_edac.c
+@@ -356,6 +356,7 @@ static struct work_struct ecclog_work;
+ 
+ /* Wildcat Lake */
+ #define DID_WCL_SKU1	0xfd00
++#define DID_WCL_SKU2	0xfd05
+ 
+ /* Nova Lake-H/HX */
+ #define DID_NVL_H_SKU1	0xd701
+@@ -1003,6 +1004,7 @@ static struct pci_device_id igen6_pci_tbl[] = {
+ 	{ PCI_VDEVICE(INTEL, DID_ARL_UH_SKU2), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
+ 	{ PCI_VDEVICE(INTEL, DID_ARL_UH_SKU3), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
+ 	{ PCI_VDEVICE(INTEL, DID_WCL_SKU1), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
++	{ PCI_VDEVICE(INTEL, DID_WCL_SKU2), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
+ 	{ PCI_VDEVICE(INTEL, DID_PTL_H_SKU1), .driver_data = (kernel_ulong_t)&ptl_h_cfg },
+ 	{ PCI_VDEVICE(INTEL, DID_PTL_H_SKU2), .driver_data = (kernel_ulong_t)&ptl_h_cfg },
+ 	{ PCI_VDEVICE(INTEL, DID_PTL_H_SKU3), .driver_data = (kernel_ulong_t)&ptl_h_cfg },
 -- 
-ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Chinese Homepage: https://chenxiaosong.com
-English Homepage: https://chenxiaosong.com/en
+2.34.1
 
