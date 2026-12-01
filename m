@@ -1,75 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146428;
-	b=pMmJEn2d67zoKD5eykjJuGlp8Jg/eeJf3HvMdkusgDnQ7GsIS5w8yLVTbBTJbu4/uABn
-	 wNIM+rhaPu+wdGjQ086salKTFBCguL3HYlIpHC9DvuAYPLC8iQ0uEYAHSCL++UjINBzWb
-	 A+vhny4/sBJiXcVDNPwfLIzbB6aIi0gJbvo3ITklNYsAUafcvcFZOTLBqu3TwOcdBCXsu
-	 oD+NG8aEqIVmjohCdlA9qQDeoTrJshaxPUYbgg/fnq92tC7npu0Y0yHgTT5QITIDx7i2m
-	 VPwXg+UJZJfHBIsN8Ele8WcspBNdMd1NdOwN6K6HzL0lGsYDBo80KUNA4rCroe4JtHw==
+	t=1796146448;
+	b=42J370D3WJ1AvOrZ7Uqs5v69qfE6NZ3gPxrf+EET4wSCy48tALr7T2YUBj3oGJaT2kTy
+	 uwat4qMUv0PSqgMddxEBCaFgIsAsrw+taa6L5InBU05G5uVc5rngDgglF5eCwqXByDEyA
+	 6HnwFN81tBq15sku/pgSH6kTwut/qARimWaH3PqBJ26njwNM6KiFr8FO9KUbBA4JPYYub
+	 mNCdpk+6RSx7ibJeCfJq8o6HtGhdRS0J75skVvYQUqDLV42OUutkW+rESXqmhOPFWzjrH
+	 +uqwbpU9SE/ctTC9THH5XQrcmmojEZqKbX9mO/7EFZgE/eCHsyZTpBTDjpiPQ1rGxVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=mwEAj4vimadmP7PqVR7e1/KGkFch7VkqjABSknI45J8=;
-	b=fCYKewa12guATpvCSV4HqK+7/Ev9oBR3YSBZiZHpvFPwjaLFS/uL/5KC1m4AJQ77AAUx
-	 pPwa3u5+lkPo3hz8ges42P0E0lMqG7ypnsCK+4lQm4sjo3wKtPochrSkcyCfBz9KStC6r
-	 fO54WV3ZUHWPSkE4sTEkx4MrjWRZbucxo+H1hcGdduQwxhCpIHmsByCBaTSnQYrbBnHK6
-	 V5JvuS52MqOnE1m2O74Qp9mTnulBqqm2JDdSgKyBkBFwinNHjtX9hF++Am1/DdR13Lgrx
-	 Pg5la8hgn81xnPR6aS525Jg1/nICtR3E0r2m+zZtV66CHpBFIr1lrrC2FPr+BLRKKOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146448;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
+	b=yqMTugCy4ix6KRm+iQUuTdTHGYfcg9yK/3XCX/9znpxvyUEpHQ3YzT4D/tXBGoF3Pf9v
+	 7onGjys5cliP+qrOZYRzIZTUnYuMrDfV34QfLg90dMSomQz5M0no9e/kGHQpU4uWVTIlv
+	 SzhG/QTOonhgXcBz4iYBp/WEINRhwGQNO1iVK06jZsdst3q9qLJ5hizM1xfwQstK+Fyky
+	 pQ7xn8Ou23Bze7p58MCE4GtZAWq3saZ9+5xebMd8MjZDKEghByv4kbnakVKd/jmiYRqHl
+	 ErdxQvhhq2sZ6uQmUR/2FX+Fbl1pi1a+cEyTigzl1F7H7jv2AThSLbmYo7Zs4KtZJaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkgyNftT;
-	arc=none smtp.remote-ip=209.85.221.200
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDBE606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:33:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDBE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ECB606A31A;
+	Tue,  1 Dec 2026 17:34:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkgyNftT
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5ece3cd5a00so7546158e0c.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:33:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796146426; x=1796751226; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mwEAj4vimadmP7PqVR7e1/KGkFch7VkqjABSknI45J8=;
-        b=DkgyNftTBGcaOFR4TXNn1T6vAKNzzi4/U+8uSMvwaziIXalP/vnrp5BP5BX5jVdF9y
-         2yS5Ij/J4eLwO4i7aJnnLJEIufCCK4hWqXWtI92A8CzJ38Hmv1MItWoGIrZNNQSmKOOu
-         KztMXVdKBnP00Ja7U2MukngKg4vcUhQDW+mxiavsFd8lhy2YuIdxNfgaiSPiFCoSn1eZ
-         svN8RlI5/yXllgKJfnc205ArHT08KzUINZjYosS+u1OubXUInFJDsp33NkHuskRGOd5y
-         W+n+9M5taKNwa8NoTbxvHmDd1b6fzUJmmfogWuVhRUnoWBSjf0ajTf7anf47aBBDuq27
-         Nshg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146426; x=1796751226;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mwEAj4vimadmP7PqVR7e1/KGkFch7VkqjABSknI45J8=;
-        b=DsCgJrdpST/hHwlad8NjoX3c7iVD9zk5QcBXISVF/ErOKYTOjjD4BfOO06eE+fPXNU
-         rlm/9/jCVXPY/lwKUIPswIELxmV3Or1/UNtJEP1EpXjKGzQjSlQ2v+KjzUbxosoDvda1
-         A7YmxzY9mtQ302Wv+hftz54yYGthjeUbpRtA6p5Z4sK07A4capnqRuJ6CXdw0if9dXI8
-         XLxWaA56vayzoBbTubJ/P7+oLt3b4NIKatspwbNmxpHQJAs5p3M5lIROCLf9sY8Z61l+
-         cypr26m6uA0OQSsXBevvhNLJCFCd68tGrIQKxA1z7+4pYTnMRyDr42WgC3LfJjnYx/Rc
-         RmFw==
-X-Forwarded-Encrypted: i=1; AL+hErFxqDGGlu0a3WBrnXLsS+VAv+ujozyyJNQuIB2ON5LolD356Ic3sfZ51s79CrTfof/Ij/RrSuW1s4rTpOg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+t2StkNmiFiPO1fz2BFtyb5bxLrg1qU50qph8wf3fz//mdI0Ij
-	cAoo4dgtD8s+FYuKTtnT8jYPNJW0AQUXw/SntIxljp5IltV5I1DZPqYo4wvLQB6CcFCyRKrnD1t
-	DCwRwGwRw9Hse138RiA==
-X-Received: from qvcd14.prod.google.com ([2002:a05:6214:630e:b0:91f:3a14:b0ce])
- (user=sidnayyar job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6122:4690:b0:5ea:bda1:7689 with SMTP id 71dfb90a1353d-5ee8af0b00fmr26630553e0c.4.1796146426047;
- Tue, 01 Dec 2026 09:33:46 -0800 (PST)
-Date: Tue, 01 Dec 2026 17:33:39 +0000
-In-Reply-To: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10FA1F00897;
+	Tue,  1 Dec 2026 17:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796146447;
+	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=hl7HVzo7VqNZ4RcUv7gDTqXQYwo4V2SAeIQzg0gO9fheGpBnQqleuvJ2Uy1OK+ZUa
+	 moaJoUHA2a2h8VFZRn3ay9984z63+sH0/G+62tX72z3JOtzlhV5E4hcqKQ0w8951m8
+	 MQo1zD/4DPJJpGdk3ypENxtsU798Z9PFNVE7uaUe7RBinntv6QF+LHQ2j6kDiVspBs
+	 e+enu3FssfMMSOXoM4smQAAYFAXX353AAuzGzxmGJkbxmKG7wm7OIaDVFBAiLNfvAv
+	 FTWzE7GMySaXY+wQhRGKXtpgHIC/LQgppNEIjFSpkrvMWMzCu9Ife4OVEy6TDcaWBW
+	 kDMKLrT+cQmuA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,166 +48,115 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261201-lskel-struct-ops-v3-3-057f3d23ac0c@google.com>
-Subject: [PATCH bpf-next v3 3/4] bpftool: Generate attach and detach for
- struct_ops in light skeletons
-From: Siddharth Nayyar <sidnayyar@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Quentin Monnet <qmo@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Anton Protopopov <a.s.protopopov@gmail.com>, 
-	Giuliano Procida <gprocida@google.com>, Neill Kapron <nkapron@google.com>, 
-	"=?utf-8?q?Thi=C3=A9baud_Weksteen?=" <tweek@google.com>, Maxime Ripard <mripard@kernel.org>, 
-	Siddharth Nayyar <sidnayyar@google.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] bus: mhi: host: Only expose controller sysfs
+ attributes on the controller device
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: Slark Xiao <slark_xiao@163.com>, mani@kernel.org, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+References: <20261111115659.11943-1-slark_xiao@163.com>
+ <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
+ <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
+ <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 23:04:01 +0530
+Message-Id: <179614644105.121678.8972170254912502442.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3810;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=RvI9Blk4Ym9EOdh+RzZC5J9nWddG5yTx3NxASOUidL4=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDwULWaEZ9281CnGX6giSY+FhxUC8Ixy0jBBsT
+ Q3w/Ufh3XqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw8FCwAKCRBVnxHm/pHO
+ 9dmFB/sHfDAbISqyAWteVkC/tEAX1Muh69FZXG60u650Kqb2HYQovBg93aDZXSCLKgbZicEFjr/
+ FSaLYkF+j7yVgpDZoMcBcN5l81T5iY+xpfOoOC4DFdry/qAz8803frFUWuIO57VRJl6+tbeqtII
+ N6196JbncyCz3EWVoJCZcq3hq0taB6vG04EX8w4gdFQg6xZsWC95qr5c9W6nLTJltOIQbXUZZ93
+ G/xgWvrLlZTrvONeYXZwOiSqvcAI+vPeT905P4XygjHO4mdbmIaLZiocE2x6c0+hnfr5blbbVVM
+ 9JVm0wxjTBVifW52ElTrOcq+Qse/dwjzYWkORV4Ge61/dsIp
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-Update codegen_attach_detach() to iterate over BPF_MAP_TYPE_STRUCT_OPS
-maps with BPF_F_LINK set. Generate dedicated per-map attach functions
-calling skel_link_create(), chain them in skel__attach(), and close and
-zero the corresponding link FDs in skel__detach().
+On 2026-11-20 09:45 -0700, Jeff Hugo wrote:
+> On 11/18/2026 12:05 AM, Slark Xiao wrote:
+> > 
+> > At 2026-11-14 02:42:46, "Jeff Hugo" <jeff.hugo@oss.qualcomm.com> wrote:
+> >> On 11/11/2026 4:56 AM, Slark Xiao wrote:
+> >>> The serial_number, oem_pk_hash and soc_reset attributes are registered
+> >>> through mhi_bus_type.dev_groups, so the driver core creates them for
+> >>> every device on the MHI bus.  MHI client devices (the per-channel
+> >>> devices such as mhi0_DUN or mhi0_MBIM) are also MHI bus devices, so
+> >>> each of them ends up with its own copies of these files even though
+> >>> they all operate on the same mhi_controller:
+> >>>
+> >>>     $ ls /sys/bus/mhi/devices/mhi0_DUN/
+> >>>     driver  oem_pk_hash  power  serial_number  soc_reset  subsystem  uevent
+> >>>
+> >>> This is wrong for several reasons:
+> >>>
+> >>>     - The attributes describe the controller, not the channel.  Their
+> >>>       callbacks all dereference mhi_dev->mhi_cntrl and read BHI registers
+> >>>       or issue a controller-wide SoC reset, so writing soc_reset through
+> >>>       mhi0_DUN resets the whole device while looking like a per-channel
+> >>>       operation.
+> >>>     - oem_pk_hash reports failures with dev_err(dev, ...), so a single
+> >>>       failing controller produces one log line per registered channel
+> >>>       device instead of one.
+> >>>     - Userspace has no way to tell which copy is authoritative.
+> >>>
+> >>> Move the attributes off the bus and attach them to the controller
+> >>> device only.  mhi_register_controller() now installs the group via
+> >>> mhi_dev->dev.groups before device_add(), while the channel devices
+> >>> created by mhi_create_devices() are left untouched.  No functional
+> >>> change for the controller device; the files stay at the paths listed
+> >>> in Documentation/ABI/stable/sysfs-bus-mhi.
+> >>>
+> >>> Note that trigger_edl was already handled this way, through an explicit
+> >>> sysfs_create_file() on the controller kobject, which is why it never
+> >>> appeared on the channel devices.
+> >> I agree with the rationale, but this does appear to change uAPI. Are you
+> >> sure no one is using these on the channel devices?
+> >>
+> >> -Jeff
+> > Hi Jeff,
+> > For oem_pk_hash and serial_number, all interface returns same value.
+> > I think there is no need to keep these interfaces under the channel
+> > devices.
+> > 
+> > For soc_reset, it write the register directly and it works for the entire
+> > device rather than a single channel.
+> > 
+> > So I think there is no problem to remove them.
+> 
+> These are uAPI. The golden rule of the kernel is that we do not break 
+> userspace. It does not matter that their existence is a "bug", if there 
+> is userspace using them, then we must keep them.
+> 
 
-Also skip gen_st_ops_shadow() when generating light skeletons so
-skel->struct_ops is not emitted between skel->maps and skel->progs,
-preserving the ctx layout expected by bpf_gen__finish().
+That's certainly true.
 
-Finally, reject struct_ops maps without BPF_F_LINK in light skeletons.
-Because the loader program runs BPF_MAP_UPDATE_ELEM during skel__load(),
-non-link struct_ops maps would register prematurely before
-skel__attach() and leak in the kernel if a later load step fails.
+> I could agree with you assessment that having these items on the channel 
+> device is a mistake (and I do), but that does not change the rule.
+> 
+> So far you have not provided any data to say that userspace is in fact 
+> not using these, and therefore removing them would have no impact.
+> 
+> Without that analysis, I am sorry to say I am uncomfortable proceeding 
+> with this change.  Mani is free to ignore my concerns and apply this 
+> patch at his own risk.
+> 
 
-Signed-off-by: Siddharth Nayyar <sidnayyar@google.com>
----
- tools/bpf/bpftool/gen.c | 72 ++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 68 insertions(+), 4 deletions(-)
+No. I didn't suggest dropping the sysfs attributes from the channel devices
+altogether. Since these channel attributes are ABIs, they need to be documented
+in 'obsolete' directory in the ABI documentation first with a proposed removal
+version and then the existing entries in 'stable' needs to be tweaked to be
+controller specific. And then we can remove the channel specific attributes
+only after the proposed kernel version.
 
-diff --git a/tools/bpf/bpftool/gen.c b/tools/bpf/bpftool/gen.c
-index ee680f7c2116..da5f7c9d99ab 100644
---- a/tools/bpf/bpftool/gen.c
-+++ b/tools/bpf/bpftool/gen.c
-@@ -569,6 +569,8 @@ static void codegen_asserts(struct bpf_object *obj, const char *obj_name)
- static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
- {
- 	struct bpf_program *prog;
-+	struct bpf_map *map;
-+	char ident[256];
- 
- 	bpf_object__for_each_program(prog, obj) {
- 		const char *tp_name;
-@@ -608,6 +610,30 @@ static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
- 			", bpf_program__name(prog));
- 	}
- 
-+	bpf_object__for_each_map(map, obj) {
-+		if (!get_map_ident(map, ident, sizeof(ident)))
-+			continue;
-+		if (bpf_map__type(map) != BPF_MAP_TYPE_STRUCT_OPS)
-+			continue;
-+		if (!(bpf_map__map_flags(map) & BPF_F_LINK))
-+			continue;
-+
-+		codegen("\
-+			\n\
-+			\n\
-+			static inline int					    \n\
-+			%1$s__%2$s__attach(struct %1$s *skel)			    \n\
-+			{							    \n\
-+				int map_fd = skel->maps.%2$s.map_fd;		    \n\
-+				int fd = skel_link_create(map_fd, 0, BPF_STRUCT_OPS);\n\
-+										    \n\
-+				if (fd > 0)					    \n\
-+					skel->links.%2$s_fd = fd;		    \n\
-+				return fd;					    \n\
-+			}							    \n\
-+			", obj_name, ident);
-+	}
-+
- 	codegen("\
- 		\n\
- 									    \n\
-@@ -625,6 +651,20 @@ static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
- 			", obj_name, bpf_program__name(prog));
- 	}
- 
-+	bpf_object__for_each_map(map, obj) {
-+		if (!get_map_ident(map, ident, sizeof(ident)))
-+			continue;
-+		if (bpf_map__type(map) != BPF_MAP_TYPE_STRUCT_OPS)
-+			continue;
-+		if (!(bpf_map__map_flags(map) & BPF_F_LINK))
-+			continue;
-+
-+		codegen("\
-+			\n\
-+				ret = ret < 0 ? ret : %1$s__%2$s__attach(skel);   \n\
-+			", obj_name, ident);
-+	}
-+
- 	codegen("\
- 		\n\
- 			return ret < 0 ? ret : 0;			    \n\
-@@ -642,6 +682,21 @@ static void codegen_attach_detach(struct bpf_object *obj, const char *obj_name)
- 			", bpf_program__name(prog));
- 	}
- 
-+	bpf_object__for_each_map(map, obj) {
-+		if (!get_map_ident(map, ident, sizeof(ident)))
-+			continue;
-+		if (bpf_map__type(map) != BPF_MAP_TYPE_STRUCT_OPS)
-+			continue;
-+		if (!(bpf_map__map_flags(map) & BPF_F_LINK))
-+			continue;
-+
-+		codegen("\
-+			\n\
-+				skel_closenz(skel->links.%1$s_fd);	    \n\
-+				skel->links.%1$s_fd = 0;		    \n\
-+			", ident);
-+	}
-+
- 	codegen("\
- 		\n\
- 		}							    \n\
-@@ -1323,8 +1378,15 @@ static int do_skeleton(int argc, char **argv)
- 			continue;
- 		}
- 
--		if (bpf_map__type(map) == BPF_MAP_TYPE_STRUCT_OPS)
-+		if (bpf_map__type(map) == BPF_MAP_TYPE_STRUCT_OPS) {
-+			if (use_loader && !(bpf_map__map_flags(map) & BPF_F_LINK)) {
-+				p_err("struct_ops map '%s' requires BPF_F_LINK for light skeleton",
-+				      bpf_map__name(map));
-+				err = -ENOTSUP;
-+				goto out;
-+			}
- 			attach_map_cnt++;
-+		}
- 
- 		map_cnt++;
- 	}
-@@ -1385,9 +1447,11 @@ static int do_skeleton(int argc, char **argv)
- 	}
- 
- 	btf = bpf_object__btf(obj);
--	err = gen_st_ops_shadow(obj_name, btf, obj);
--	if (err)
--		goto out;
-+	if (!use_loader) {
-+		err = gen_st_ops_shadow(obj_name, btf, obj);
-+		if (err)
-+			goto out;
-+	}
- 
- 	if (prog_cnt) {
- 		printf("\tstruct {\n");
+But now I'm really thinking if it is worth doing or not.
 
--- 
-2.56.1.839.g22a8290db9-goog
+- Mani
+
 
