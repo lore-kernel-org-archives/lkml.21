@@ -1,113 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139145;
-	b=hV1nV88BmXvVByTe4fBrdrSqjsK8IjmfdxiZmVCUWjLOPRCckgSVl9wvVPiZtBezHH1S
-	 hcNkBtvsPb+ZgUFVfHk7YUEe6mRQPWQ0j12TZEpMLQn2dMZ/IpUM06E0OxCtirayN0zx3
-	 OSulxQ+yP9CJHgJr69a9pZKbJKJKGuGaM42C2p6WP8XQCdQXXXa6+tgkH8sNLvzBNMF3N
-	 eOvZfwzN8Sm3GlJX3ys0VRTyokbvKTZ1Pj7g2DKUn5NIrNsPNJp4FfdFVZiCi40Ki/UXS
-	 r/aHI34QUvAobPHQMFXteMkkET9bEeMXvzHv7KeFV9HyilcaJSCZfEZrBy/OJvqGVew==
+	t=1796139154;
+	b=ZTlWrRpPQIlzKnXm/MrXmSqyWDp+sgYhbaRxxioYElRQHnsLZuF3gia1ta1bkDsCJquO
+	 cA/wzX0cBizjoFn0YdJKF7gD8m1DOihZ964WLwi0R7gnJ6N1NbmzrKGE0DOtfDpNOMBIC
+	 QApxqYn61Etr7PLPq316AGgzkbJBRHV9WSLRGH2C/sQiBuhFe7Sa3Yjg2U7kIpS/79FsH
+	 rrtTFTT0uxzjxy1kOEzo7ni7adTPn+pIV71TwKs8eZGKv8L+lg823JITkPuhzt0F29ZXN
+	 i606prz690hlpT0HWresV33OBgoBAqw3UuYo3roLzjS4IZMoq2BIGKuqMw+7yeKk9Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139145;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=c+yTjCrABu3ceuDKClulmWfO/vOGovLBFAEZ70ZyZFs=;
-	b=TdQOYFHsEeRUIaDe59OfmdTSDIxKKrE27LQdTmOlz0xJO95kOzyTegcRfoYTVm9bUwRy
-	 mO4rmtQ8E52+XaEWSJb461fSZlX5VwQPj7hbH8do+uzgztfvET+tzXzrOr6+1DSesuaX1
-	 bXDrEINYrLT9Ja+UXfb1O6oHT6U73BpKprtXnJhPeMzkP/SLxRHugEOlLNYPF1PBpVLuJ
-	 jGt61j+oKWPulO9eTfThshROvu9L+h7r3DhI3TONTLT0poLhH3sP4ZywfPiYIpqL9IBDr
-	 uh9vLF3rXHrPv4ur5R629i9N/NWMoTcMidMMdx9lY2lA9wo19XTDfvRcSAqvnUFirsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139154;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=JyF5IKTYpJOlmc/0+zJVK4KnYE9X/HjrWsE6zgnvUXo=;
+	b=hOAS2kCJ+QEY3jkX4ncl0jyHa4HNVBzVxRYXHPWFsMaiqT8P1webeY+zPG/RkPCWf/+U
+	 8kVmO4t0dW1VEyBNN5uRmrVyeOJQDDNOTsf3ut5NjhBU1dn/bK+XMvhs8OLu/k1evAp1F
+	 ZjeeolBukqNpSgWkA7HQkVvRvLX2RiviyiCglPGd7oItXaGTKzlSbMP1Im+V6uE7mGEhO
+	 9gfZZd7LcIzc+UzeOjGgMMgZdj+11Sm3JsFXObMiRQbaVFIaDzxckVUSdOER1Nss46B8l
+	 XvdbKEBhNQP8Glc0iwdHDoqmEXTngpCdJakC/KMCBaUe68XUgvuJej+unWDtXYY9Aig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l31PINjX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gBE0CEOi;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=qGu9YDhk;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54737606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54737606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179F5606A327;
+	Tue,  1 Dec 2026 15:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 179F5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l31PINjX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gBE0CEOi
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6wdR1451535
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 15:32:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	c+yTjCrABu3ceuDKClulmWfO/vOGovLBFAEZ70ZyZFs=; b=l31PINjXrvo+lxQB
-	0ouMtVgbZwWMpBSvUPYNyD4w09lNGT4rz/KgRfucXWY7M6CsMTA8W6ZVo/AV1HhV
-	HTZ5y0p59VwlPtx78EiHe7TPukmZ5US+x8DZogroV9nQ6EEM9LkkBP1tBoVWYCj+
-	6aWFqb66t/iMkv4N0cKfwYIt4Jm77h0LrmH+22DfqH4T6jXm6rtq/RMJGHEllg2o
-	qVIn7pjGxMPxx2wDcWsJ9pXI2q2YpBMWVxkY51H+/ZVwIbK16akJlQ0QAZf0HDC1
-	GEjYqOEH7u2C9jdA7VEI0qagwB/pABQbTVarX/Vi07xmoiB9wGEDfCrmajCvSOBD
-	S5nfNg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts2q2c-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:32:24 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386ad819860so7561155eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:32:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796139144; x=1796743944; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c+yTjCrABu3ceuDKClulmWfO/vOGovLBFAEZ70ZyZFs=;
-        b=gBE0CEOiGDuCCPiKxByK7GGxuAe/EmUkh0pI89p1eY9GaJ1dIFLpeQX5uljacAMaGV
-         88Qu3MlcAduGpe2oUMxdwf9drHUR8/5ravwWok56zMzY0BGhQytJcuT4e6iGi4g4NYzf
-         K6kR11R3GnFMMXlJGRbajkh9gqYVaDsXP9h2ID8m5MRj+mcgURXNc0xaI85eUNdocbeV
-         UjQP4+LCqnvqJ7W52Q5iq38sQN98EZpOQ3lthqNRfxZIqqw2d+fO8tYGVbRQsjzVZIL2
-         hrqjVVjn6mWcJ7J+pZ2NPyG01Der/6ocHwjQeHJo9n6b21m0FlHD3XEdzjQuHeI+aNQX
-         JxSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139144; x=1796743944;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c+yTjCrABu3ceuDKClulmWfO/vOGovLBFAEZ70ZyZFs=;
-        b=ZuPi6JPl+BU9Zuk4DLAkWFyT63M2Y+xWhBfyisVAtAxqtZcj0rZPxyBnt7QlSoYsbh
-         T7rT+URZEi7w3hxZUK3i6DxV/zR7DcmEEA5Sac3lGP7G3YKYZMWNxCvlewYy1Otjpe1P
-         ThuLrDVz7O83JruYHTuRLUcaUZ393L9ECMifXp44zPTFV4KFAaRIBQBM+uOXW1kkfDn0
-         ohvmEKiUnSH90WLfwWBRKMkK5FiUtbA6dMNydAb6iR2I9YqSJMb6GjmLHKsw/8P4Pd64
-         241Gu4KgUaTIjwQOpsn6qhQryQwYv3MGqCvwBkLL5cJhz43WYqE5OjyDR9WT9/uCh0FO
-         HceQ==
-X-Forwarded-Encrypted: i=1; AL+hErFi6y4OzpFyZhElpFKyXgr2t7UNu8u/+hWgLjum7qjoDWTzNSe1K3fLDpHT3UoyFnE1PgexfbmzTpg0OS4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z949pJvfgSuqaO6MV2V2bjYLJvB3t0DdkxLDey4ZvMg2308cUpU
-	Ma24vf1GO/2iwpzOQBAlTxjZ3+FAVsOm9YqyukZzTjvlZP8d9PMZESqfVBAduuTut9PQ+oA2Cyo
-	NFZXFw2zF9rpiQf8i7MoyWetfIE2EUEvtptGxRUDxEMApvU3tgqMG4MX2cAqcbGlflmY=
-X-Gm-Gg: AZFdTZc7aKCT8+2KC9HTOdTxdBtp56sPF1wId7bjtIg7LBL81BRh0XwqkWNeXMNXggx
-	bk5hRJkLYfI7cl7RolqP7yTRF6CZeGghyq+orypeyVaigW8AQFVs3EIBzETKzBzAkeOuL1RV4Xu
-	XSt8pOQC3X1uWca7WloK0yDZnxdDs2LyTykZ3AP1mQf+WQvWSU42V/U7QyrDnhLLcvUhFlg2m/B
-	s+EUxSNhDy6nMvqk72b3UyXUwXgthtAG7FJn+su4A5j1tRi28wOg/IXrJqIgoDxhDQ9yZ/VYFfY
-	qjdvqyhQgqg2pbx6R1Gs6qBlQf07/0sSbEB3z5EgkQ4DILJMY7oEdWcQgbwNl+ta+2z+xLrlYsJ
-	pR4QEZl8nRbTZEmin3rnMrw7nmWM/qrU0fz1XzQWXrk3DAdmNlylGwW7jyM8y/72AEKGlqaFjHP
-	ewoJOa
-X-Received: by 2002:a05:693c:414f:10b0:386:cf0c:8482 with SMTP id 5a478bee46e88-386cf0c8763mr24999034eec.24.1796139143776;
-        Tue, 01 Dec 2026 07:32:23 -0800 (PST)
-X-Received: by 2002:a05:693c:414f:10b0:386:cf0c:8482 with SMTP id 5a478bee46e88-386cf0c8763mr24999007eec.24.1796139143166;
-        Tue, 01 Dec 2026 07:32:23 -0800 (PST)
-Received: from hu-bibekkum-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm188496439eec.3.2026.12.01.07.32.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:32:22 -0800 (PST)
-From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 21:01:34 +0530
-Subject: [PATCH v5 04/21] arm64: dts: qcom: lemans: Add GEM_NOC
- interconnect for adreno SMMU
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=qGu9YDhk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=JyF5IKTYpJOlmc/0+zJVK4KnYE9X/HjrWsE6zgnvUXo=; b=qGu9YDhkZCkfgWvV3N9VW/zLl6
+	BoauxNZnhyu1en//FBU/ZsoBeZZacaJsA37f1p9nMppmjRj2dY58temzVgRsWUF129rqDy9a9TwEY
+	las0dZd7oUwLL0ApO/u4T5yVjwAMV04RxKvEe2PJIVBbZvSdJMbEGW5m0H+Sb0F0x36M3vhrb6NHJ
+	hs/hoxxbzfqECoeRM25nu+g19Ss+HE7kU4uKr0xXGpQHdj5PQ+Z3It+UoxK9XptExFF70Lrqdht0t
+	zjQ5zM0lI3t8UhNhJR40Vla05//CSVnn74uWR8czC/DySCzYxXZWjH1B7aaZafudODOngkpQcKfce
+	eq2OKKjA==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <fourdollars@debian.org>)
+	id 1xYPqH-000q8r-1r;
+	Tue, 01 Dec 2026 15:32:30 +0000
+From: Shih-Yuan Lee <fourdollars@debian.org>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: Shih-Yuan Lee <fourdollars@debian.org>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1 0/2] ALSA: hda/cs420x: MacBook8,1 speakers and headset mic
+Date: Tue,  1 Dec 2026 23:32:11 +0800
+Message-Id: <20261201153214.25157-1-fourdollars@debian.org>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,89 +68,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-smmu_interconnect_addition-v5-4-4d22c4b85e30@oss.qualcomm.com>
-References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-In-Reply-To: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139108; l=1147;
- i=bibek.patro@oss.qualcomm.com; s=20260617; h=from:subject:message-id;
- bh=+VSfsHUa4M+hcSSIPwiIITvqJV3UFKf+ur2cPyenzrQ=;
- b=m7cPA+B7NnIizkphO5MF/S65NvCk/xXxAMaD78FUSDEPcOjF67h0iaXfdPRZs/vuOUDrad9z3
- TWfFw/ivsOGAeJXKoltVc8tvmra0eDzxoMKLXAUX+TlLnfctNMihBBt
-X-Developer-Key: i=bibek.patro@oss.qualcomm.com; a=ed25519;
- pk=DkrbE5dhskZJmBAKR5LygWRsAydEOSN+T0/YxNYxDLM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfXxODEgASeGqKB
- m5vOUJxxFtu+5fwRCOZNl1RWrMM7fRLo6dD5yL5mKQh1YzAmURbgdIMVgcXcABhd6U8/z64uOG7
- Zve7s2/y3PQqTDmNobPyxRlsyrn5WdANh4JTDrastvI7rjphrnL3Qbcxp0Zu7WYwOiXDKVSGt6c
- 9scNZRoBgPNXZPe7w6LP7cx1MJeoHg8kY8kclHqaYsrZb/NmzKpe5wy6JFoo4szCRvsL9DL8YvF
- abL319EzY5Soqbib06opSm8PFv3SwlJ3ryCj1BonUaQP2Ugjgc/99PkIDUKl7FFkeZzWJp0qfrt
- FGXJNGnK13aa6sSOMIFp8Bz33oGDre7wyPL60ffstrvWs3AnUHi+btw/qm/jEaqH7L96vwWsEgV
- AT8mWRE7ojF011BhBsFRXOgC5W6dWHXitNIhH6Be+IBLLkE+IIJkGVHCyEfcRQl81LocBMYKoMW
- HvJxqDtOFyAT3DnDLaQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfXxtJXnUU8N2SB
- YLXEaYur3UBbdD/ifFE1WjkQQoK9PifMRyVKVXSStnZ068sUIdyvt1HxS5ZUjPuZZzBNUvY67bx
- D/3XaW93RnBJakVPGpJ8/pRBchkiupo=
-X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0ee888 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=l7aLko46fz8fKmaV_eoA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: jQdrLBQyRcsEVCk0u23fx3yxlYzu4rxt
-X-Proofpoint-GUID: jQdrLBQyRcsEVCk0u23fx3yxlYzu4rxt
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010061
+Content-Transfer-Encoding: 8bit
+X-Debian-User: fourdollars
 
-On Lemans platforms, the Adreno SMMU requires a bandwidth vote on
-the GEM_NOC path (MASTER_GPU_TCU -> SLAVE_EBI1) before its registers
-are accessible. Without this vote, the SMMU may become unreachable,
-leading to intermittent probe failures and runtime issues.
+This series adds audio support for the 12-inch MacBook (MacBook8,1,
+codec SSID 106b:6400, Cirrus Logic CS4208), which currently has no
+working internal speakers or headset microphone on mainline.
 
-Add the required interconnect to ensure reliable register access.
+Patch 1 adds a CS4208_MB81 fixup for the four MAX98357B TDM speaker
+amplifiers (digital pin 0x1d / converter 0x0a, enabled via GPIO0), with
+a { FL, FR, NA, NA } channel map and GPIO0 automute on headphone
+plug/unplug.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/lemans-embedded.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+Patch 2 adds 4-pole TRRS headset mic support.  Pin 0x18 has no
+mechanical jack sense, so CTIA/OMTP/3-pole polarity is detected with the
+CS4208 HS3/HS4 impedance detector and routed via NID 0x24 CIR 0x1a.
 
-diff --git a/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi b/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
-index 0be39bb9de1e..18505d60eae5 100644
---- a/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
-+++ b/arch/arm64/boot/dts/qcom/lemans-embedded.dtsi
-@@ -239,6 +239,8 @@ &adreno_smmu {
- 		      "gpu_cc_cx_gmu_clk",
- 		      "gpu_cc_hub_cx_int_clk",
- 		      "gpu_cc_hub_aon_clk";
-+	interconnects = <&gem_noc MASTER_GPU_TCU QCOM_ICC_TAG_ALWAYS
-+			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
- };
- 
- &camss {
+Userspace needs a matching alsa-ucm-conf profile (SplitPCM to expose the
+4-channel TDM PCM as a stereo sink); I will send that once this is
+settled.  Background and reverse-engineering credits are in
+https://bugzilla.kernel.org/show_bug.cgi?id=110561 (Leif Liddy,
+Thomas Shirley, Zach Robinson and others).
+
+Questions for review:
+
+ - Patch 1 locks the "IEC958 Default PCM Playback Switch" read-only in
+   HDA_FIXUP_ACT_BUILD to stop analog playback from being mirrored onto
+   the 4-channel TDM converter.  Would you prefer a flag in
+   hda_gen_spec (e.g. no_share_spdif) that skips
+   snd_hda_create_spdif_share_sw() instead?
+ - Patch 2 calls snd_hda_gen_fix_pin_power() for pin 0x18, because
+   dyn_adc_switch does not propagate stream_enabled to the newly
+   selected input pin when switching an already open capture stream.
+   Should this be fixed in generic.c rather than worked around here?
+
+Known limitations: speaker protection (pin 0x22 IV-sense) is not
+implemented, so keep volume moderate.  Only MacBook8,1 was tested;
+MacBook9,1/10,1 share the hardware family but are not added.
+
+Testing, on a real MacBook8,1 (Ubuntu 7.0.0-44-generic, built as an
+out-of-tree module of this cs420x.c since no mainline kernel with this
+base is installed there):
+
+ - Cold boot matches the quirk; speaker playback (4ch/44.1kHz/S16_LE
+   via UCM SplitPCM), headphone plug/unplug with GPIO0 automute,
+   internal mic, and TRRS headset mic hotplug all work.
+ - Runtime PM D3 -> D0 resume and S3 suspend/resume keep working.  On
+   this machine the codec does not wake the HDA link from D3 on jack
+   plug/unplug, hence cs_init() re-runs debounced detection on resume.
+ - Caveat for S3: on this MacBook8,1 suspend/resume is only reliable
+   with three platform workarounds that are unrelated to this series:
+   the ACPI LID0 wakeup source is disabled (otherwise the machine
+   wakes again about 2 seconds after suspending with the lid open),
+   the WiFi/Bluetooth kernel modules are unloaded before suspending,
+   and my separate spi-pxa2xx patchset (currently under review) is
+   applied.  Without those, suspend/resume fails or wakes up
+   immediately regardless of this driver.
+ - Analog headphone playback (hw:PCH,0, 48/96 kHz S32_LE) leaves
+   converter 0x0a idle (stream=0).
+ - checkpatch.pl --strict is clean, W=1 and sparse report nothing, and
+   each patch builds on its own on top of v7.4-rc5-era master.
+ - The locking and runtime-PM interaction of the headset detection
+   (hs_mutex vs. runtime PM, unplug vs. resume, unsol vs. resume) was
+   also modelled in SPIN and checked exhaustively.
+
+Tool disclosure: I used an AI coding assistant for review feedback and
+iteration on the code and for drafting parts of the changelogs, and the
+SPIN model above was written with its help.  I reviewed and tested
+everything myself and take responsibility for the submission.
+
+Shih-Yuan Lee (2):
+  ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+  ALSA: hda/cs420x: Support headset mic type detection on MacBook8,1
+
+ Documentation/sound/hd-audio/models.rst |   2 +
+ sound/hda/codecs/cirrus/cs420x.c        | 751 +++++++++++++++++++++++-
+ 2 files changed, 747 insertions(+), 6 deletions(-)
 
 -- 
-2.34.1
+2.39.5
 
