@@ -1,133 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168014;
-	b=OoNGOFMhefLCjtkelSuDcghIfunCBGvLtSeP54fu2QBU0sBItzKR0XS+0vn8z+3c7WZT
-	 gjRrFqBSSM4C2IxktU2GzYniExv2VJJhKNNl7o05lLUJwyMNxwZewHO14KEmP5cofIY6C
-	 wYNH2A90Rsdwmpzx6VvRsnqAHrwCgAH+T69qGPlCKN31w3XI+6kMSVp3sWP3N0lAJf0iK
-	 g/wDfpltv/7ePdUDfQde7mwvGsoorgucBg0ung6YZ4+A8Q50VErYQuTlrV5PHubXbv7+p
-	 PqhufvY/IiH8CSLtbp0QpRPHJO9a5cr9vQWKoDqCkOZXXHBUtq6Ue/NTr9A9sddcD/Q==
+	t=1796168054;
+	b=iis9Q+i6aGQpVq1aIqNr2jywTTfKlcg9E9TXurH+YWt+e5BA1Ef4m6z9TWzBHhR2AbhL
+	 B495T3RosN+8DvoGtNskoLR7eJIrxbfzErJko6Lu7a5i6cIVLb5a+fldNfsmRdYa0WNMc
+	 TkIRFKcdbMIP8LUtRWQntWAR2tVMqoXdvqehA8q7PPlNjDdApzMUn7YaU9zPYcrX1kZrN
+	 hdojev2JrZaQSUzx6yU2SDnDyYLfHcnvnv6ZtW2ahMARroITkkM9lKE68SjR1JzcC7Qg8
+	 0RUdjgG5XUG9T9V3zvvOnkbYQR+i1eLTmWm37WNGN3L6+QTVNiJnA5ciVZ4+tcao9Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168014;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=uFWl76jmFO+/gYANqnugn1zJ64wHbI8lwN8pZ/deCnE=;
-	b=SD3f49OWqB0xLvaiM7wYzg4diO9k8+pZmz9uvWwTYF6IOwMzeDM3DCG3Dsau1vnhNBhI
-	 0FqIwiLuGQxKi2nR9Vq9AbHu5lkYD6RR9+lAoqHxtL3JwAIxeh/DA0McBpXFD7UXpX2tU
-	 ZMXoxT8G8pBEWIKRP/U0DyO2Uk1MNM344dmPHODXaoiVfhoFcg+FoJb7CNhV3xhAnd5v3
-	 k5g7KXzR8iV12uXYUwPQv7009WH65B5/tGQG3R/4EKesNSQHSut5ah7MJw8sCmJdVNcy2
-	 /Snr2pYVgQoU7xtdM4eBqsymwgWYFcOLmNHBcecOo1p++HCH+alWgg+p86wlBPgiEXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168054;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=KhLVuayPqElJkLzd6EhQ5nnpXMUjYmO0jMkHrCUCwp8=;
+	b=GeDChEySCbRjATmoqQTezqHYUKL1PEbp6+nsx7plpyZUDycPxJ2ze4ofqP8U0xEqiaHE
+	 J1zjK5WRGbi5PcLtGZnicXqhJNxzucyECDl+WlHqSiGSRvJZhaT1qislMEBb8vy1gbua9
+	 8EdCjQ625RmEWQNl0n16W05PHQfKRzM4RcfWtPa34RycBItGVzSA5xqSPHITA96+dQPO/
+	 ODwtGXQVAcuPFemwsExSi1aHVFHphs+rk/5CSdpzuPl+tCMfzJUzTlyq0aeC7gz+PbJp2
+	 JIrRNrqRqubEPkcgPs3a22Z9LAZZ2pyRP7BEOgk0IQ6eFCJqPY1NNcGoWrvLZs7UcKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HjOPL1Mw;
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jvNbW3dt;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A809B606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A809B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F63606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F63606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HjOPL1Mw
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso14939859d50.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:33:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796168013; x=1796772813; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uFWl76jmFO+/gYANqnugn1zJ64wHbI8lwN8pZ/deCnE=;
-        b=HjOPL1Mw6HSn80w9K+jl/ebXmWLlhG+qwA/Hfcqh8M23iyZv1cIvclL1ciH8uE/Jzf
-         mnnoejDjasFpUO3DuBB3OU2VEQRoAZ4/R7N9WslHKYpuQ+UgS6uKf+CWVkXUTm65CvLs
-         22z6l5kmOBhN8Z+nKx33knLH55bESbePDr2gfLwNsGpR9bs6kvW8MpzQ0wYsDqeNyN/R
-         BKfCdbeRI2ugnbtY02MY4hpOrAHTgRhfcZL7/TtLibz5n7rEcD4hVkdx9FIDkUey4VRS
-         d6slyZtgIzpaSq5ZTDx7/9sZHwdBf7rtKsRiMOQbn+o5E8LxljbA/lFOcB+g7gVyoYH/
-         HW9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796168013; x=1796772813;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=uFWl76jmFO+/gYANqnugn1zJ64wHbI8lwN8pZ/deCnE=;
-        b=s+KQomlaWTLdnfGIGmWwZ7v+9dcEqifJNTSDAxYEPDado9P834TiqAHpQlFQbVOxlD
-         0bJdzgbT3vCU3zmAHaF0CdEwtUacoDEvBHW9ahzLUzIwr4lidHGKvgiYzloq15HENrqQ
-         vZHr8XDApFyLJEUVqJSD9F1ww1s0AVvtIt5bGhoeJg5nW1drTVful05ILnJHDsjkjkMW
-         kSwUdFNHUHNfqCirXdwRlepy/17EbJINg0SgRl9JSkaeD4GwC/mlYZmXWvrnvFlogopD
-         i/v06HyBtAAC3gkLskm+QedQZgj3BGzYqicydWu86WR80tIYmga/l66cCaD+9QPVi5/B
-         yxGA==
-X-Forwarded-Encrypted: i=1; AL+hErG/4IeKhblkHSVmgq74F9+wOi+4eCVmJLzfkewHX/iw7/zntK6Ny+IgSHPbSibD/2l31EyOgFd70f1K1Po=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NdIlrMhFy55rmoPdLQJig4sniAn5Cr6emYZ7ul5ukVk6T+oxF
-	uXUEf6lG+7aDF8ic3lEs53xAzPMdOT8W+hhcXs3YXMWGt4SBuvYFpijdY0kq5rbTz28=
-X-Gm-Gg: AZFdTZfCsemqAD/69fgsGkbjX6zfRHEMlVQS24RYyyLAwOrt8iZ6hYkHHNd/C+n/ZAi
-	B5KOVU5CC525H3ujkeKA3aJTgnz57MNKOeHhaHt3RKze95p7Tf/r/sb54cHjlXhsQ2nDwaJnoRD
-	VdUdnT8ef8WrhQ7m7EnJJ9T6r5LNOEyuEbhzKb6mBL4fIWIZyDOyDiEn+CDuD0Gk0h1TRj22CBC
-	Frkc3+H82g730u7RPWi7LKO6eHTpyOYZYY465tCChfp7U9GVpxVyt/lwD8uwUH1qice9PsOSfXl
-	NpLDEeLVsLhOwzMXcNLkMjbtY0zM9n8XWMeMq0HJhtQFWTXIShTigiwVO2rYf4Gro9uWIvOPuVe
-	zg+ImaUmcWPGc+0Uxkr+7f8A+yJ3+yBsBLJvytiH6CaHjDV7X90XPUINZHPnCiCnZgwINvTcmBG
-	OWcAkZKEB6QtzZqmp4zVM0S08i/vp1N2lIeDiJ1rd5lcYTTylwUPgf6X21n2zgFmb4bKF7sivrY
-	+ixaGA0zd6v4CZTiHzG/VHcwUs9/GCz8aD47s50maacC+rTB8geiqgH9KgNzeamFbDTSX/XyXca
-	PUjCgs2qhVa/PP0YMKA3ikmg3NSHUs9QA2gGGjdEGI1yx7/7sTVkHxFZenASuAfOdOBB+TPWjCy
-	SH8ipz5ZKUsRM2THYNKHXlnXapST+zWEVi7IiQHzBPWoQwYTPc4AG9Gz833stb4CeTcgYeQ==
-X-Received: by 2002:a05:690e:450d:20b0:67d:b995:a5af with SMTP id 956f58d0204a3-67df44829aamr9682486d50.116.1796168012747;
-        Tue, 01 Dec 2026 15:33:32 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:f726:86c4:c7ef:c27])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df30e4407sm17809246d50.0.2026.12.01.15.33.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 15:33:32 -0800 (PST)
-Message-ID: <2869f63754ce8c44e7af164a868525f24e087fb6.camel@dubeyko.com>
-Subject: Re: [PATCH v2] hfs: validate B-tree record cursor before arithmetic
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Shawn Shao <shawnq1@163.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
-	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 15:33:30 -0800
-In-Reply-To: <179613469562.187341.11056225505429771913.1796134695.5-1-shawnq1@163.com>
-References: <20261130065609.2165939-1-shawnq1@163.com>
-		<fcb208044e60bbeb29eb8a6f7eeb137fd83227b.camel@dubeyko.com>
-	 <179613469562.187341.11056225505429771913.1796134695.5-1-shawnq1@163.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jvNbW3dt
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id YRFBxxCQ0yb4YYXMTx2ALj; Tue, 01 Dec 2026 23:34:14 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YXMTxn22KuJrPYXMTxLv9s; Tue, 01 Dec 2026 23:34:13 +0000
+X-Authority-Analysis: v=2.4 cv=WLZ/XmsR c=1 sm=1 tr=0 ts=6b0f5975
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VVlED5B4AAAA:8
+ a=pGLkceISAAAA:8 a=_jlGtV7tAAAA:8 a=qVoiNCW14dbGUCm32G0A:9 a=CjuIK1q_8ugA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=KhLVuayPqElJkLzd6EhQ5nnpXMUjYmO0jMkHrCUCwp8=; b=jvNbW3dtEm6QON/3w0w4RXJs4f
+	TGkkOEcLzWkcm9U+trMaFHLwPkdsJc9aPc9YuOj5elcd0a3PvK5/VtpnmVRxjKEjJgnhGbeRYz38l
+	jjwcDYkyoxwpjX/YbGpZYUij0nZPbcZ4zR7CGMrHDbfxvKVfY4yLq2bEF1DO0uTFmr67atau/IBV/
+	PwDB4oGKD5IaTJH+5F8fNpsiTA+da1bnumwZafgHJfhqI88ACEkSMDT8i56pGFbjVErlecTlPbFq6
+	FJtfwPRpr9gdE//5lnP+w+o7S9ZmPZ5OFJ3Zq0gVex6N2pz+V6r7FqgZW54cQKZ9+jGSZ+NGwl8rz
+	XWtjXKYw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41194 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYXMS-000000032ks-3NC7;
+	Wed, 02 Dec 2026 05:04:12 +0530
+Date: Tue, 1 Dec 2026 15:34:11 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Sander Speetjens <sander.speetjens@gmail.com>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Stefan Wahren <wahrenst@gmx.net>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
+Subject: Re: [PATCH v7 3/3] hwmon: add Raspberry Pi PMIC driver
+Message-ID: <509a19ea-9e78-4c5e-85ef-cbbaeb3b44aa@roeck-us.net>
+References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
+ <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,163 +89,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYXMS-000000032ks-3NC7
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:41194
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 29
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfHfvysEGjTYPZf2GbrZW6yyz+wRYuQ1fZ1ZFjH7lsEIeJpGVLC+QXraITgtjSJuhUzbjB5Uv7qt8qx5l2Q6k/jyn8fGZSm9eldAaTQjSi/fQ7W25RUJX
+ Y5XHV+6XYEhUpaW1SMxgtXcERpinDncRoUNea5JrbwUJoGroY8QgOAk5Cxt241rhF5tKaITo7MI+o2AIKxoMkbPSjzw4m/X2PZUZHEFk3UY94B+KlOAvZCAs
 
-On Tue, 2026-12-01 at 14:18 +0000, Shawn Shao wrote:
-> Hello Slava,
->=20
-> You are right that the v1 check was too late: the loop condition had
-> already subtracted the record cursor before validating it. This
-> version
+On Tue, Dec 01, 2026 at 08:40:53PM +0100, Sander Speetjens wrote:
+> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
+> The PMIC exposes voltages, currents and temperatures exclusively
+> through the VideoCore firmware mailbox interface (property
+> 0x0003009f).
+> 
+> Requires a sufficiently recent Raspberry Pi firmware that
+> implements the structured PMIC ADC property.
+> 
+> The driver:
+> - is instantiated at runtime by the raspberrypi-firmware driver
+>   (same pattern as the Pi 5 RTC driver)
+> - reads all channels in a single batch mailbox call
+> - uses a short refresh-on-read cache
+> - exposes the sensors via the standard hwmon sysfs interface
+> 
+> Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
 
-I cannot accept the patch with such commit message. Please, send it as
-formal patch.
-
-> checks the record count and cursor before the arithmetic in both
-> traversal
-> directions. It preserves the -1 cursor used when forward traversal
-> starts
-> before the first record and avoids an unsigned comparison when moving
-> backward from that cursor.
->=20
-> The cycle image now returns 48 bytes for `.` and `..` on the first
-> `getdents64()` call, then returns `-EIO` on the second call. The
-> control
-> image, which changes only the empty leaf's `next` link to zero,
-> returns the
-> dot entries and then `-ENOENT` promptly.
->=20
-> Tested on Linux 7.4-rc4, commit
-> 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046, tree
-> 194227446ae61b4971eea1b7bed06856fe3cc477, with gcc 11.4.0 and QEMU
-> 6.2.0.
-> The x86-64 bzImage build completed. The initramfs, kernel
-> configuration,
-> updated patch, and console logs are collected here:
-> https://gist.github.com/shaos26/06dc92e4840aef9766cd82b8c644fe16
->=20
-> Changes in v2:
-> - Check the record cursor before arithmetic in both traversal
-> directions.
-> - Preserve the initial -1 cursor for forward traversal and handle it
-> without
-> =C2=A0 unsigned arithmetic in the backward path.
-> - Widen the negative count before negating it.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Thanks,
-> Shawn Shao
->=20
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
-> diff --git a/fs/hfs/bfind.c b/fs/hfs/bfind.c
-> index d56e47bdc517d..92dab12dff40a 100644
-> --- a/fs/hfs/bfind.c
-> +++ b/fs/hfs/bfind.c
-> @@ -185,16 +185,34 @@ int hfs_brec_goto(struct hfs_find_data *fd, int
-> cnt)
-> =C2=A0	struct hfs_btree *tree;
-> =C2=A0	struct hfs_bnode *bnode;
-> =C2=A0	int idx, res =3D 0;
-> +	u32 move;
-> =C2=A0	u16 off, len, keylen;
-> =C2=A0
-> =C2=A0	bnode =3D fd->bnode;
-> =C2=A0	tree =3D bnode->tree;
-> =C2=A0
-> =C2=A0	if (cnt < 0) {
-> -		cnt =3D -cnt;
-> -		while (cnt > fd->record) {
-> -			cnt -=3D fd->record + 1;
-> -			fd->record =3D bnode->num_recs - 1;
-> +		move =3D -(s64)cnt;
-
-The move variable is u32 data type. What this -(s64)cnt means?
-
-> +		for (;;) {
-
-I don't like the infinite loop. Please, return back the loop limited by
-max value.
-
-> +			if (unlikely(!bnode->num_recs)) {
-> +				if (fd->record !=3D -1 && fd->record
-> !=3D 0) {
-> +					res =3D -EIO;
-> +					goto out;
-> +				}
-> +				res =3D bnode->prev ? -EIO : -ENOENT;
-> +				goto out;
-> +			}
-> +			if (unlikely(fd->record < -1 ||
-> +				=C2=A0=C2=A0=C2=A0=C2=A0 fd->record >=3D bnode->num_recs))
-> {
-> +				res =3D -EIO;
-> +				goto out;
-> +			}
-> +			if (fd->record >=3D 0 && move <=3D (u32)fd-
-> >record) {
-> +				fd->record -=3D move;
-> +				break;
-> +			}
-> +			if (fd->record >=3D 0)
-> +				move -=3D fd->record + 1;
-
-The logic is complicated and not clear. Why do we check the same
-variables multiple times and pretty for the same values?
-
-> =C2=A0			idx =3D bnode->prev;
-> =C2=A0			if (!idx) {
-> =C2=A0				res =3D -ENOENT;
-> @@ -207,11 +225,30 @@ int hfs_brec_goto(struct hfs_find_data *fd, int
-> cnt)
-> =C2=A0				bnode =3D NULL;
-> =C2=A0				goto out;
-> =C2=A0			}
-> +			fd->record =3D bnode->num_recs - 1;
-> =C2=A0		}
-> -		fd->record -=3D cnt;
-> =C2=A0	} else {
-> -		while (cnt >=3D bnode->num_recs - fd->record) {
-> -			cnt -=3D bnode->num_recs - fd->record;
-> +		move =3D cnt;
-> +		for (;;) {
-> +			if (unlikely(!bnode->num_recs)) {
-> +				if (fd->record !=3D -1 && fd->record
-> !=3D 0) {
-> +					res =3D -EIO;
-> +					goto out;
-> +				}
-> +				res =3D bnode->next ? -EIO : -ENOENT;
-> +				goto out;
-> +			}
-> +			if (unlikely(fd->record < -1 ||
-> +				=C2=A0=C2=A0=C2=A0=C2=A0 fd->record >=3D bnode->num_recs
-> ||
-> +				=C2=A0=C2=A0=C2=A0=C2=A0 (fd->record =3D=3D -1 && !move))) {
-> +				res =3D -EIO;
-> +				goto out;
-> +			}
-> +			if (move < bnode->num_recs - fd->record) {
-> +				fd->record +=3D move;
-> +				break;
-> +			}
-> +			move -=3D bnode->num_recs - fd->record;
-
-You repeat the same code twice. Please, rework it by introducing some
-function.
+Acked-by: Guenter Roeck <linux@roeck-us.net>
 
 Thanks,
-Slava.
-
->=20
-> =C2=A0			fd->record =3D 0;
-> =C2=A0			idx =3D bnode->next;
-> =C2=A0			if (!idx) {
-> @@ -226,7 +263,6 @@ int hfs_brec_goto(struct hfs_find_data *fd, int
-> cnt)
-> =C2=A0				goto out;
-> =C2=A0			}
-> =C2=A0		}
-> -		fd->record +=3D cnt;
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	len =3D hfs_brec_lenoff(bnode, fd->record, &off);
+Guenter
