@@ -1,227 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141372;
-	b=0qCI8/lrYUkTTuxQ4wrmcBiHDKGP3KoLVWoid/eS8Im6FiCl7twblG1cw1dnlg77g8Ba
-	 hx1EJOgli+Xps89Beovuj8xPcDPqD5mcKafYIbv0MiOnf95S3eW/aOFI79EKn5bfSD2xb
-	 gevfKbwFgFNfJn7X36GBmlqw0wfo4D+Ru/8k+SmRHEvilfi9CyWyOUlUYHUCYKjFC3jdk
-	 O1ehuweZ6wYQUw8ZQ1/rPJFVeSh6XC+A8/patI7fs5B9XDsaX9++HeTyWqky3iv3RQZ6V
-	 BjF/yRz1NNKsuKbUteAw6h1OiWHTFH5eXvJBb9cCVq3i97TEXGGk/I4O8F5BcLA4ORw==
+	t=1796141374;
+	b=5jAhSr+BKsfSvDY1H7sKqRYtrDBnUD41vRRR6sbAJ5he18OxN0SlKuK7lxKtUC35bwgk
+	 lGGKktiblKGg1IZsITlgeAmFzArriMG1uz/VCQZSKIWr1ikua/BFFBhPBQTjhGOxKR4fP
+	 KXcujzQAJw6388x6wGykyLjIFa9aUvh4bd8liDK4WzXrB1TcSlC4mePTmtzAm2I1h6yjJ
+	 10ABOuiGF2kKWgOcfWVJp7MUAUWKBs13l4qGk/Oynx11gfTmaQBaHEE1JKz9gQWIR8Pdq
+	 zT+FFeT8SNqDvNNCPc09A7qmmVzdwhafRyHQ3OEPqggVLmfUt/lEpUjXW0kQHU4HurQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141372;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
-	b=ifXtIBQYp7TeoeVcAEvQlAyNeTK1UGBo8GnGmv9zCgdxuKoycaA3J5VGqZqNR0xwkeQl
-	 PEH+CIoVn7JtwFLbpo6BEqdwslMhV1sAVwvzpUEpJ5A58gBp3vp4uvMSDyjt1PB+4Mr2F
-	 WUqY/bYrN7z/MFrS1cT6SZDFcza2U/mYVvlahSZRLx0KCok62K/NvR5nGzhG/9f/6ZrEU
-	 um+ZDscXU1yB+AitWOV8bY3DfoVFzb0qT6QHeXiyxXyBXByZ2Ccx5k3N5lAOwFDPbveoP
-	 jomQUvdKRBCSl94Z5KhZDSXtxM9kn2F97t0BRHOIzC8CfCBoNo/k8CGjNs0fuVgVt9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141374;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=j5tBYJldCP4vSFjaz/yLSnDcdCp1HKxfJoI+8sFFXXs=;
+	b=aqWv/osu/mSl5DbzGCNv0c4Ih8lNrt80lqCnS34rIjwuu4a0roJal0WZjWJ9kn/5GBer
+	 y7mGUp7a2DjpMP2Thom9P9J3ELqGOS/wpDvbEwrjtzNqqEId42jzkCxwlMLuFLQIvjyXe
+	 X5k1WhI7/NKJazMZxnhHI44jo0KGUasoMviqi8oGsAQCxAA+t/w0rOlJcu7dLi9GMx2Pz
+	 /I+yjjlT6XFP31E72ZHIykYfa6eR79Op2Suq4ui7GXtQsDpLFM9WoNQQtTDZq6Y1UwUFf
+	 lCKToqeNczRn/WyyGC9ppL3SOZxvEVnF4tzZ1jE9V0HpYGpEO3I6BGhAZcwu9mZmvXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.cmu.edu;
-	spf=pass smtp.mailfrom=andrew.cmu.edu;
-	dkim=pass header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b="HdzInz/M";
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YezsUL96;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E37606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E37606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.cmu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrew.cmu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D606D606A322;
+	Tue,  1 Dec 2026 16:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=HdzInz/M
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f2f2edb19so985006485a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:09:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cs.cmu.edu; s=google-2021; t=1796141369; x=1796746169; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
-        b=HdzInz/M8T6drG1Y3AxHPVeue+JSWJeKUg9xuUCU4KBWt0smboarftEfPXaB/PYbyT
-         6+hkWVIKj+B2ioUttITnMN5Xh+WePmLvRqYSyN0vMRHlfucpps7thxJNqPDDNZGgD3ys
-         m7R2J63RlErey4xkS8tjoW8TpWPmIE5XHR+Pc7wnSBE43HxllgFDYe0TMUtw4uptq6Zm
-         +DaBcBhPTcRKhntoC0F8qyCgjbGkBHg4CJwr2napRSHWVNMutkGffOXK2BvpskY+DxSS
-         TwwJ6H0IKEegbrTDLqmbDfAUKHtCt/6k4oFF8eq5lC1feYXfm8tO7MxATiOc+1eYpO9s
-         Ao8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141369; x=1796746169;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
-        b=x6MilSgARoClHFYyWnDeJgqj+qbfgxZPfiIfgfu7O4KQJhHag07r8M6b1QIu1u/7GH
-         xvE01lsCssMh8GKaCGPfWRi6fO66MwsHVNxEUMa/mNNXMakw91fTghf6cwPY6be5XRwQ
-         hsfNr3+FBkzOuV1XCG9s9DAr6A1lpQKzFKy7b6qrhgeCyYsl9TO/60x74sJpyy5ylM1z
-         PyPyBgZ8OGUTEoqvz//kTXFgUaAnNqSoXPiYRHsJzo/4Jy/UzMJLK9N5fqV9/9bsHrOd
-         nTq6MihQoOFueJNRHs59BIN90LlLpy/y7td50cLhzFyiiD8zhK+x/ZRy4anWh+CD2JBU
-         djVw==
-X-Forwarded-Encrypted: i=1; AL+hErExlxPkNjCEnIKMWYk8Ws9CWdDT1LVCMbJIg8DzuraGxzhb0GfuOpxDT1BJaTRkxR2DVgwh5oA1hCvlxtU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tgyy3DpcXv92VZyuCC1uPuVk8CWt/++03s7ENJqA47+nC9UIC
-	1nOJ9O332FlVTkEMLXwDKBBGj+K/wNpiRpcs+O5jUjsUdY0SoYh5GshapgtkrzDaaw==
-X-Gm-Gg: AZFdTZdtyGOFUG4BlzNmi1w9NvTvUZpCkwoRSxa0KIDUsH4w2p51pUOGL33r1zB8NC8
-	VD9/+U4jVXZErj8WjKJo2R0ZCr1pjxlcg3d0FYqrzd4o4bICxsqu1Rze/kUEFwvsT8jKv87GI9z
-	Nr10Up11dOZ7Zs2n00qzrIyFbqgFGfttZZHecU8Q4GmBP7NVCHJKN/FBGR6Mhj1l7KarTogVe14
-	dqGihZA9p952Ws4XS83ugrmwfX2ahYuP2hAH6uwuAD6dFUTLd60fgW6mP6BR2RAz6hLNm+Q7bFd
-	8MpRmTCIpjk3lZcKiOkGblvwENbkmhlqn2uuiDAXqdEPF1ZVNmHQeFfvp1LONeimmvXp9mfw4HD
-	9YMoRgF0lNEIhy7Mv58QBZZ2ZPj1+1ZhKK/PZdcAXoClT889GJAbLs8zMwk5Cgi8EEznlkavwe9
-	a+FsklRNOAoVqElQDSWyK4ap8qMSYEjnGOvLNCPtCfyY9r6Wzzd8+j14EJQq57tdr7k1HznbPir
-	LBG6uqhA6xhGnR1JCW5MSx8wOjZ1QSDqKFnrEI3z2a3+0WgqwaKUZ8jloMPk/GkhCtNJ6/xbLj/
-	+J4XF5WwlygQuq06tAtyRbXllmfwgP4HzLH2xYX8pkfH44Tx
-X-Received: by 2002:a05:620a:46a3:b0:93e:84e5:3c66 with SMTP id af79cd13be357-949bab0e65fmr7451719985a.40.1796141368393;
-        Tue, 01 Dec 2026 08:09:28 -0800 (PST)
-Received: from cs.cmu.edu (tempest.elijah.cs.cmu.edu. [128.2.210.10])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb41c105sm2887919985a.39.2026.12.01.08.09.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:09:27 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:09:17 -0500
-From: Jan Harkes <jaharkes@cs.cmu.edu>
-To: Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Dominique Martinet <asmadeus@codewreck.org>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>,
-	David Sterba <dsterba@suse.com>,
-	David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Luis de Bethencourt <luisbg@kernel.org>,
-	Salah Triki <salah.triki@gmail.com>, Chris Mason <mason@kernel.org>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, Jan Kara <jack@suse.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Mike Marshall <hubcap@omnibond.com>,
-	Martin Brandenburg <martin@omnibond.com>,
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Zhihao Cheng <chengzhihao1@huawei.com>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Naohiro Aota <naohiro.aota@wdc.com>,
-	Johannes Thumshirn <jth@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261201160025.lhxmopbtoo25pjil@cs.cmu.edu>
-Mail-Followup-To: Konstantin Adzer <info@massivetech.ru>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Dominique Martinet <asmadeus@codewreck.org>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>,
-	David Sterba <dsterba@suse.com>,
-	David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Luis de Bethencourt <luisbg@kernel.org>,
-	Salah Triki <salah.triki@gmail.com>, Chris Mason <mason@kernel.org>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, Jan Kara <jack@suse.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Mike Marshall <hubcap@omnibond.com>,
-	Martin Brandenburg <martin@omnibond.com>,
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Zhihao Cheng <chengzhihao1@huawei.com>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Naohiro Aota <naohiro.aota@wdc.com>,
-	Johannes Thumshirn <jth@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796132090.git.info@massivetech.ru>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YezsUL96
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0711F00933;
+	Tue,  1 Dec 2026 16:09:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796141374;
+	bh=j5tBYJldCP4vSFjaz/yLSnDcdCp1HKxfJoI+8sFFXXs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=YezsUL96Xlf+eFUZ+JgkSGslNMZWrRIPTrttE5ggnxuyb3RKkxeuuPddvraVSAQA4
+	 R8vmKft6ih2Imi9VCk8LlKZm9lNMgc6CvDl2cTiybk18sAZOhtQbkd1f3N6MILx6Uh
+	 d6pjomSmQEhNZNxzIYq1YrNxsXk2lMWg+Pz3+KOQOqK2ipnSEAr72n8wMsatet6vlr
+	 fV8mMjw1cOpQuMGt+JrqMjRUvogYD85W/X/UIboM4OD3itobSNAZbpeKZYsZdWxpzx
+	 esIkghGqg8swXfnbQfwoZVXYJ2hB51y+wK1UTnoogB1AZHck4861pdQdoFu++RLG6w
+	 ZMULvy0mm39Zw==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+In-Reply-To: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
+References: <20261201-shikra-machine-v4-0-5c7261806dae@oss.qualcomm.com>
+Subject: Re: [PATCH v4 0/5] ASoC: qcom: Shikra machine driver and DT
+ binding support
+Message-Id: <179613546262.59486.546368047611910711.b4-ty@b4>
+Date: Tue, 01 Dec 2026 14:31:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -231,28 +67,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2099; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=jd2QSGkDHzCDdq56KZpGR5KK7N7RXPaHVcK/DRUU/xw=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5Plo6N06TX7FVqEKGY4JM7Lcn59bx/vqla7p+6jwTs
+ 9gy9elSHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIWS1Ghn19MzefcmV5urBb
+ UowjsvmZ0zuBjT/NuHnf/dl3Xfn1VV1GhrmffzfL/5e0SI/i9JjlfDDOPMiWz3OF3l+fXXWac3x
+ LmAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, Dec 01, 2026 at 04:34:50PM +0300, Konstantin Adzer wrote:
-> iget_locked(), iget5_locked(), iget5_locked_rcu() and inode_insert5()
-> return NULL for a failed allocation and also for an inode under
-> creation, which find_inode() and find_inode_fast() report as -ESTALE.
-> Callers read NULL as -ENOMEM. As reported in [1], open_by_handle_at() on
-> ext4 then fails with ENOMEM, and nfsd returns a jukebox/DELAY error, for
-> the handle of a deleted inode whose number is being reused. Following
-> the discussion in [2], this series makes the helpers return ERR_PTR().
+On Tue, 01 Dec 2026 03:00:33 +0530, Mohammad Rafi Shaik wrote:
+> ASoC: qcom: Shikra machine driver and DT binding support
 > 
-> Patches 1 and 2 make fuse_iget() and hfs_iget() return ERR_PTR(), so
-> that patch 3 can convert the four helpers and all their callers at once.
+> This series adds Qualcomm Shikra sound-card variant support in DT
+> bindings and in the sc8280xp machine driver.
+> 
+> Shikra EVK variants use different audio components and processing
+> architectures:
+> - CQM/CQS use an I2S-based path with WSA885x amplifiers and
+>   PM4125 + Rouleur codec components.
+> - CQS uses modem-DSP based audio processing.
+> - IQS uses a third-party MAX98091 codec with modem-DSP support.
+> 
+> [...]
 
-(I had to remove a bunch of addresses from the CC list because Google
-was not allowing me to send my response to 'too many recipients'. sorry
-to anyone who got excluded)
+Applied to
 
-I don't like this change because this is an API used by external file
-system modules and they are expecting a NULL instead of an ERR_PTR.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Jan
+Thanks!
+
+[1/5] ASoC: dt-bindings: qcom,sm8250: add Shikra sound card compatibles
+      https://git.kernel.org/broonie/sound/c/1bed11068213
+[2/5] ASoC: qcom: sc8280xp: add backend handling for Shikra sound cards
+      https://git.kernel.org/broonie/sound/c/6d2524f0d360
+[3/5] ASoC: qcom: sc8280xp: Add shikra-cqm-evk compatible support
+      https://git.kernel.org/broonie/sound/c/37b79af6e915
+[4/5] ASoC: qcom: sc8280xp: Add shikra-cqs-evk compatible support
+      https://git.kernel.org/broonie/sound/c/16d980fa3d84
+[5/5] ASoC: qcom: sc8280xp: Add shikra-iqs-evk compatible support
+      https://git.kernel.org/broonie/sound/c/899f8d4437cf
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
