@@ -1,88 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117018;
-	b=kk0l6N2o6r+nXlRf5X6lbhaYbnfgBlZRho5NsaBicQtfUJdOjzO6M8p58HlePHXDJo4w
-	 mfIr9bXrboh4YE9/EYoetW7aQdpTEH0HsBvEM61nUK24AXHFMuZjpLsCyfu6tC5PYO6er
-	 bMjnpFzOUOMjAv/dltZtzfFCF4JMvaqojUlmr3vFcJ1hSYMf8K6CHiiKj0Ut+Yv1/wcTG
-	 t/BCQ0DpZLWxMcVRWu++yVqgeFrytystqY7GBojkJU8ht/8emLJpSIl70PSf+nOBJPdRs
-	 GKdlBY/Fbo/RBQ2vX4GwJsRf2p7GS36RV2wP6QQWfpnWCK5neYkFiXit1pUb9uWtxPw==
+	t=1796117037;
+	b=V1LIMUThhPygruwNazqUtY6fSAMaLq1P+2YAeH89d7DggwePNivqdFOfkWHnWugtVL5C
+	 m+L8XttroosbWG7TcmEJB5hKt79BXCBEVOxCXcLRP6V8YMMaHDYO0BbiS1GgkOPRtV89S
+	 WaGgifwm4ysVaXh94AFaAal8BjVk6yrNpkzcehZG2F8otrfjopHqpqKeT72lc4snJvvAy
+	 DKv0vF0yFk1LOQVwMhUIu69OI1ICxIM//crDo2e0W/LieRumZ8XGvLQY0vayIiKOOpHMc
+	 K53KMpRq0rhgf5CZR+0y5nB3MEzdZb47Bkn/F87yjh18V6VG37RNlNUg9gxo2WFQtFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117018;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=j6V/kKwICcy/e0qrOz6vHyembUtlyaZ35TVHOcq5DaA=;
-	b=u6i3H8qYOa5ydrpkgZ45N6apwQEc4lRlV+25s2KrBD6221wC7Qk8pPMZftUXmkHEn2EX
-	 Lt4EwpuHA6aFK1cgs3vv0kxr2ojBbt0pBtmLyovJvnKPyjiwqwKZfc9duscAqdw4zYEUz
-	 fytlj89xR9j5RPg5Si3I7IVOBnpod+ENZ3jB2cXVy/SAzpHgB5iGeM8jJVUKGiaqh8LJo
-	 KYVpLTVsmoCNqcU9IrZmo2fzwngzJqiCyhmJUID60CXhnxiH6IS6L+QUR8MVztE1Kbu/g
-	 fTYQxeJxm4tS/v8yAf9Q2cz9set90XV8EWhTUrNJKJ3q0aFmc4uG+CozbEeh2/rG+5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117037;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4jVJFN1IOa/Twh5v5uQrHkb+1hct7M6pgE1ODM6w5X0=;
+	b=oFxZVIvHnJIPxv7lUB39Ql1E3Lfgoh8FRBzK029t9Tfhb7aO4iqOHSYc+90lfsdf8UuQ
+	 CqrMmJbrq3L5vxzi22WWiE+9DsGk4S8WsS3kyDsM8ZOkRpagQqr52hVbkGYGEHl3nQ9Qa
+	 NaUEbUsSU5YOXt/Rj+iHkD480mmapcKHBq3qAB8MfJwbJmHyFkx3Gf2tN/Uqe3Iyh2KZt
+	 0MO7VF60vn8+g0A91GTBSExbQj9kawGZr7plRvhRiI5KsvFPNUVCrmBMiISuq//1HRDcl
+	 KHuEiMMCIB5ETWLADQ9LzmKCfsq9LqF9CgKJgzkZjTukYzwveWqI6/ypze1g/OLLluw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=V2DhBOAw;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gbh+GB/N";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311A6606A31A;
-	Tue,  1 Dec 2026 09:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 311A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC64606A31A;
+	Tue,  1 Dec 2026 09:23:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=V2DhBOAw
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B19NAhJ44136935, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796116990; bh=j6V/kKwICcy/e0qrOz6vHyembUtlyaZ35TVHOcq5DaA=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=V2DhBOAwXGZVtgnC0WduYrWxVWe63ehZsQPwauph721+VROtzRigoNVwQ0LErDLfs
-	 U8t6pqP1LbkEp3fvDvKX/jk0zyUU7THSxB3zwUMOaceEAS+uB4BufI891xcC+mTtJ0
-	 MVcJqsNyWf+gQM6aH0j2riWIhpe7VR0erjsRiBC2g+fyXweWLlyQUvskItuKSAgicf
-	 bouRR3VWfkVCHUbb1sgOgfvyTRTgL/JmUICnqp+8RaYjqTrrzm30skJOpHM/6VaINB
-	 YQpMFN8B5EmN8aZ6GeISzofe2OXdxjTg6GYK+uC4z2cmHjZXKpkKYfoFOFnW0OAQvf
-	 dF6t/EsAbznXg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B19NAhJ44136935
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 17:23:10 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 17:23:10 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 17:23:10 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Tue, 1 Dec 2026 17:23:10 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: =?utf-8?B?R2VvcmcgTcO8bGxlcg==?= <georgmueller@gmx.net>,
-	"mehmet.fide@gmail.com" <mehmet.fide@gmail.com>, "Jes.Sorensen@gmail.com"
-	<Jes.Sorensen@gmail.com>
-CC: "rtl8821cerfe2@gmail.com" <rtl8821cerfe2@gmail.com>, "hi@shreyan.sh"
-	<hi@shreyan.sh>, "mehmet.fide@screeningeagle.com"
-	<mehmet.fide@screeningeagle.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [RFC PATCH v4 3/5] wifi: rtl8xxxu: update max report mac id on
- station add / remove for 8188e chips
-Thread-Topic: [RFC PATCH v4 3/5] wifi: rtl8xxxu: update max report mac id on
- station add / remove for 8188e chips
-Thread-Index: AQHdfZUNoVk1T9DeNEiC6eP7brhMt7dH7pcA
-Date: Tue, 1 Dec 2026 09:23:09 +0000
-Message-ID: <1a3d251f7532436d852271707583e155@realtek.com>
-References: <20261126054350.2893087-1-mehmet.fide@gmail.com>
- <20261126105742.1086282-4-georgmueller@gmx.net>
-In-Reply-To: <20261126105742.1086282-4-georgmueller@gmx.net>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbh+GB/N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E81A1F00897;
+	Tue,  1 Dec 2026 09:23:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796117037;
+	bh=4jVJFN1IOa/Twh5v5uQrHkb+1hct7M6pgE1ODM6w5X0=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=gbh+GB/NmlyUCsPziVZ/S/MLVfhe1UVuLl4+8MUpW9cOrSOW6v8vcJ6W3PWB955Eg
+	 xXtSu9Kt8wUg5SAgWnjKjazVSHvnyM3XonTrvB+1+rz2LrXNyTui88xcQltZmgOlqU
+	 mxy6SjbEUj4yIzHcQ+/OeiT7uQyyivtAbcWstQDn12FgXUZDcIYCuepuY4waIdAFWD
+	 Qz4m1FyiJxOC8Raxnaw1MeQPzju5nMC2Wy8d9NNP8P6cuiBRihzdOArQieOmyZRrz9
+	 0Gv+ZfmzwMKmmc84U5X3w4gC8W73Kfa+8wsfDqeG9v3C0syy0og0E67hFg5I6Pivv0
+	 mfZuh4piSVTQg==
+Message-ID: <007d482a-b02a-42d1-8408-0f1cb4cd4628@kernel.org>
+Date: Tue, 1 Dec 2026 17:23:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,59 +51,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ stable@vger.kernel.org
+Subject: Re: [f2fs-dev] [PATCH] f2fs: don't run out of free sections in the
+ dry run of resize_fs
+To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
+References: <20261116193542.111825-1-daeho43@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261116193542.111825-1-daeho43@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-R2VvcmcgTcO8bGxlciA8Z2VvcmdtdWVsbGVyQGdteC5uZXQ+IHdyb3RlOg0KPiBkaWZmIC0tZ2l0
-IGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydGw4eHh4dS9jb3JlLmMNCj4gYi9kcml2
-ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0bDh4eHh1L2NvcmUuYw0KPiBpbmRleCBlMzI2NmVk
-OWMzMDIuLjQyMDdlNjhjY2RlMCAxMDA2NDQNCj4gLS0tIGEvZHJpdmVycy9uZXQvd2lyZWxlc3Mv
-cmVhbHRlay9ydGw4eHh4dS9jb3JlLmMNCj4gKysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVh
-bHRlay9ydGw4eHh4dS9jb3JlLmMNCj4gQEAgLTM4ODYsNiArMzg4NiwxNSBAQCB2b2lkIHJ0bDh4
-eHh1X2luaXRfYnVyc3Qoc3RydWN0IHJ0bDh4eHh1X3ByaXYgKnByaXYpDQo+ICAgICAgICAgcnRs
-OHh4eHVfd3JpdGU4KHByaXYsIFJFR19SU1ZfQ1RSTCwgdmFsOCk7DQo+ICB9DQo+IA0KPiArc3Rh
-dGljIHU4IHJ0bDh4eHh1X21heF9hY3F1aXJlZF9tYWNpZChzdHJ1Y3QgcnRsOHh4eHVfcHJpdiAq
-cHJpdikNCj4gK3sNCj4gKyAgICAgICB1OCBtYWNpZDsNCj4gKw0KPiArICAgICAgIG1hY2lkID0g
-ZmluZF9sYXN0X2JpdChwcml2LT5tYWNfaWRfbWFwLCBSVEw4WFhYVV9NQVhfTUFDX0lEX05VTSk7
-DQo+ICsNCj4gKyAgICAgICByZXR1cm4gbWFjaWQ7DQo+ICt9DQo+ICsNCj4gIHN0YXRpYyB1OCBy
-dGw4eHh4dV9hY3F1aXJlX21hY2lkKHN0cnVjdCBydGw4eHh4dV9wcml2ICpwcml2KQ0KPiAgew0K
-PiAgICAgICAgIHU4IG1hY2lkOw0KPiBAQCAtNzU2Niw2ICs3NTc1LDcgQEAgc3RhdGljIGludCBy
-dGw4eHh4dV9zdGFfYWRkKHN0cnVjdCBpZWVlODAyMTFfaHcgKmh3LA0KPiAgICAgICAgIHN0cnVj
-dCBydGw4eHh4dV9zdGFfaW5mbyAqc3RhX2luZm8gPSAoc3RydWN0IHJ0bDh4eHh1X3N0YV9pbmZv
-ICopc3RhLT5kcnZfcHJpdjsNCj4gICAgICAgICBzdHJ1Y3QgcnRsOHh4eHVfdmlmICpydGx2aWYg
-PSAoc3RydWN0IHJ0bDh4eHh1X3ZpZiAqKXZpZi0+ZHJ2X3ByaXY7DQo+ICAgICAgICAgc3RydWN0
-IHJ0bDh4eHh1X3ByaXYgKnByaXYgPSBody0+cHJpdjsNCj4gKyAgICAgICB1OCBtYXhfbWFjX2lk
-Ow0KPiANCj4gICAgICAgICBtdXRleF9sb2NrKCZwcml2LT5zdGFfbXV0ZXgpOw0KPiAgICAgICAg
-IGV3bWFfcnNzaV9pbml0KCZzdGFfaW5mby0+YXZnX3Jzc2kpOw0KPiBAQCAtNzU3Nyw2ICs3NTg3
-LDE4IEBAIHN0YXRpYyBpbnQgcnRsOHh4eHVfc3RhX2FkZChzdHJ1Y3QgaWVlZTgwMjExX2h3ICpo
-dywNCj4gICAgICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIC1FTk9TUEM7DQo+ICAgICAgICAg
-ICAgICAgICB9DQo+IA0KPiArICAgICAgICAgICAgICAgaWYgKHByaXYtPnJ0bF9jaGlwID09IFJU
-TDgxODhFICYmDQo+ICsgICAgICAgICAgICAgICAgICAgc3RhX2luZm8tPm1hY2lkID49IFJUTDgx
-ODhFX01BWF9NQUNfSURfTlVNKSB7DQo+ICsgICAgICAgICAgICAgICAgICAgICAgIHJ0bDh4eHh1
-X3JlbGVhc2VfbWFjaWQocHJpdiwgc3RhX2luZm8tPm1hY2lkKTsNCj4gKyAgICAgICAgICAgICAg
-ICAgICAgICAgbXV0ZXhfdW5sb2NrKCZwcml2LT5zdGFfbXV0ZXgpOw0KPiArICAgICAgICAgICAg
-ICAgICAgICAgICByZXR1cm4gLUVOT1NQQzsNCj4gKyAgICAgICAgICAgICAgIH0NCg0KRHJpdmVy
-IGRlY2xhcmVzIHRoaXMgYWxyZWFkeS4gQ2FuJ3QgaXQgZW5zdXJlIG1hY19pZCByYW5nZT8NCg0K
-aHctPndpcGh5LT5tYXhfYXBfYXNzb2Nfc3RhID0gcHJpdi0+Zm9wcy0+bWF4X21hY2lkX251bSAt
-IDE7DQoNCg0KPiArDQo+ICsgICAgICAgICAgICAgICBpZiAocHJpdi0+cnRsX2NoaXAgPT0gUlRM
-ODE4OEUpIHsNCj4gKyAgICAgICAgICAgICAgICAgICAgICAgbWF4X21hY19pZCA9IHJ0bDh4eHh1
-X21heF9hY3F1aXJlZF9tYWNpZChwcml2KTsNCj4gKyAgICAgICAgICAgICAgICAgICAgICAgcnRs
-OHh4eHVfd3JpdGU4KHByaXYsIFJFR19UWF9SRVBPUlRfQ1RSTCArIDEsIG1heF9tYWNfaWQgKyAx
-KTsNCj4gKyAgICAgICAgICAgICAgIH0NCg0KQ2FuIHdlIG1lcmdlIHR3byBSVEw4MTg4RSBicmFu
-Y2hlcyBpbnRvIG9uZT8NCg0KPiArDQo+ICAgICAgICAgICAgICAgICBydGw4eHh4dV9yZWZyZXNo
-X3JhdGVfbWFzayhwcml2LCAwLCBzdGEsIHRydWUpOw0KPiAgICAgICAgICAgICAgICAgcHJpdi0+
-Zm9wcy0+cmVwb3J0X2Nvbm5lY3QocHJpdiwgc3RhX2luZm8tPm1hY2lkLCBIMkNfTUFDSURfUk9M
-RV9TVEEsIHRydWUpOw0KPiAgICAgICAgIH0gZWxzZSB7DQo+IEBAIC03NjAyLDEwICs3NjI0LDE2
-IEBAIHN0YXRpYyBpbnQgcnRsOHh4eHVfc3RhX3JlbW92ZShzdHJ1Y3QgaWVlZTgwMjExX2h3ICpo
-dywNCj4gIHsNCj4gICAgICAgICBzdHJ1Y3QgcnRsOHh4eHVfc3RhX2luZm8gKnN0YV9pbmZvID0g
-KHN0cnVjdCBydGw4eHh4dV9zdGFfaW5mbyAqKXN0YS0+ZHJ2X3ByaXY7DQo+ICAgICAgICAgc3Ry
-dWN0IHJ0bDh4eHh1X3ByaXYgKnByaXYgPSBody0+cHJpdjsNCj4gKyAgICAgICB1OCBtYXhfbWFj
-X2lkOw0KPiANCj4gICAgICAgICBtdXRleF9sb2NrKCZwcml2LT5zdGFfbXV0ZXgpOw0KPiAtICAg
-ICAgIGlmICh2aWYtPnR5cGUgPT0gTkw4MDIxMV9JRlRZUEVfQVApDQo+ICsgICAgICAgaWYgKHZp
-Zi0+dHlwZSA9PSBOTDgwMjExX0lGVFlQRV9BUCkgew0KPiAgICAgICAgICAgICAgICAgcnRsOHh4
-eHVfcmVsZWFzZV9tYWNpZChwcml2LCBzdGFfaW5mby0+bWFjaWQpOw0KPiArICAgICAgICAgICAg
-ICAgaWYgKHByaXYtPnJ0bF9jaGlwID09IFJUTDgxODhFKSB7DQo+ICsgICAgICAgICAgICAgICAg
-ICAgICAgIG1heF9tYWNfaWQgPSBydGw4eHh4dV9tYXhfYWNxdWlyZWRfbWFjaWQocHJpdik7DQo+
-ICsgICAgICAgICAgICAgICAgICAgICAgIHJ0bDh4eHh1X3dyaXRlOChwcml2LCBSRUdfVFhfUkVQ
-T1JUX0NUUkwgKyAxLCBtYXhfbWFjX2lkICsgMSk7DQo+ICsgICAgICAgICAgICAgICB9DQoNCk1h
-eWJlIG1vdmUgaW50byBhIGZ1bmN0aW9uIHJ0bDh4eHh1X3VwZGF0ZV9tYXhfcmFfcmVwcm90KCku
-DQoNCj4gKyAgICAgICB9DQo+ICAgICAgICAgbXV0ZXhfdW5sb2NrKCZwcml2LT5zdGFfbXV0ZXgp
-Ow0KPiANCj4gICAgICAgICByZXR1cm4gMDsNCj4gLS0NCj4gMi41Ni4xDQoNCg==
+On 11/17/26 03:35, Daeho Jeong wrote:
+> From: Daeho Jeong <daehojeong@google.com>
+> 
+> f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
+> run before freeze_super(). Checkpoint is blocked there to protect
+> MAIN_SECS, so the space freed in the meantime can't be reused, while GC
+> and other writers keep using free sections in the remaining area. On a
+> busy filesystem, free sections can run out and we hit the below.
+> 
+>  kernel BUG at fs/f2fs/segment.c:3020!
+>  Call trace:
+>   new_curseg+0x9dc/0xa50
+>   f2fs_allocate_data_block+0xa2c/0xcb8
+>   do_write_block+0xd4/0x2b4
+>   f2fs_outplace_write_data+0x78/0xcc
+>   f2fs_do_write_data_page+0x564/0x69c
+>   do_garbage_collect+0x1668/0x21ec
+>   f2fs_gc_range+0x274/0x41c
+>   free_segment_range+0x290/0x33c
+>   f2fs_resize_fs+0x200/0x530
+> 
+> Without CONFIG_F2FS_CHECK_FS, checkpoint is stopped by
+> STOP_CP_REASON_NO_SEGMENT instead, and writes fail with -EIO.
+> 
+> Stop the dry run before free sections run out. To migrate as much as
+> possible before freeze_super(), write a checkpoint before the dry run,
+> and repeat them as long as the valid blocks in the range decrease. The
+> rest, if any, is migrated after freeze_super() as before, where no one
+> else allocates blocks.
+> 
+> Shrinking a 4GB filesystem down to 4MB of free space with two writers
+> running hit the BUG in 3 of 4 runs on a 4KB page kernel, and in none of
+> 4 runs with this patch.
+> 
+> Fixes: b4b10061ef98 ("f2fs: refactor resize_fs to avoid meta updates in progress")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Daeho Jeong <daehojeong@google.com>
+> ---
+> This applies on top of "f2fs: reserve space to be shrunk during resize_fs"
+> (v3), which changes the same function.
+> https://lore.kernel.org/linux-f2fs-devel/20261114011807.3811774-1-daeho43@gmail.com/
+> 
+>  fs/f2fs/gc.c | 51 ++++++++++++++++++++++++++++++++++++++++++++++-----
+>  1 file changed, 46 insertions(+), 5 deletions(-)
+> 
+> diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
+> index 7609c23ec27b..2d2cc3417c36 100644
+> --- a/fs/f2fs/gc.c
+> +++ b/fs/f2fs/gc.c
+> @@ -2241,6 +2241,14 @@ int f2fs_gc_range(struct f2fs_sb_info *sbi,
+>  		if (is_cursec(sbi, GET_SEC_FROM_SEG(sbi, segno)))
+>  			goto next;
+>  
+> +		/*
+> +		 * Checkpoint is blocked in the dry run of resize, so the space
+> +		 * freed in the meantime can't be reused. Stop before free
+> +		 * sections run out, and let the caller migrate the rest later.
+> +		 */
+> +		if (dry_run && !lock && has_not_enough_free_secs(sbi, 0, 0))
+> +			break;
+> +
+>  		do_garbage_collect(sbi, segno, &gc_list, FG_GC, true, false);
+>  		put_gc_inode(&gc_list);
+>  
+> @@ -2411,15 +2419,30 @@ static void update_fs_metadata(struct f2fs_sb_info *sbi, int secs)
+>  	}
+>  }
+>  
+> +/* Count the valid blocks in the last @secs sections. */
+> +static block_t f2fs_valid_blocks_in_tail(struct f2fs_sb_info *sbi,
+> +					 unsigned int secs)
+> +{
+> +	unsigned int secno;
+> +	block_t valid = 0;
+> +
+> +	for (secno = MAIN_SECS(sbi) - secs; secno < MAIN_SECS(sbi); secno++)
+> +		valid += get_valid_blocks(sbi, GET_SEG_FROM_SEC(sbi, secno),
+> +					  true);
+> +	return valid;
+> +}
+> +
+>  int f2fs_resize_fs(struct file *filp, __u64 block_count)
+>  {
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(file_inode(filp));
+>  	__u64 old_block_count, shrunk_blocks;
+>  	struct cp_control cpc = { CP_RESIZE, 0, 0, 0 };
+> +	struct cp_control sync_cpc = { __get_cp_reason(sbi), 0, 0, 0 };
+>  	struct f2fs_lock_context lc;
+>  	struct f2fs_lock_context glc;
+>  	struct f2fs_lock_context clc;
+>  	unsigned int secs, old_tail;
+> +	block_t valid, prev_valid;
+>  	bool reserved = false;
+>  	int err = 0;
+>  	__u32 rem;
+> @@ -2468,9 +2491,6 @@ int f2fs_resize_fs(struct file *filp, __u64 block_count)
+>  		goto out_drop_write;
+>  	}
+>  
+> -	/* stop CP to protect MAIN_SEC in free_segment_range */
+> -	f2fs_lock_op(sbi, &lc);
+> -
+>  	spin_lock(&sbi->stat_lock);
+>  	if (shrunk_blocks + valid_user_blocks(sbi) >
+>  			__get_available_block_count(sbi, false)) {
+> @@ -2488,10 +2508,31 @@ int f2fs_resize_fs(struct file *filp, __u64 block_count)
+>  	if (err)
+>  		goto out_unlock;
+>  
+> -	err = free_segment_range(sbi, secs, true);
+> +	/*
+> +	 * Migrate the blocks in the range to be shrunk before freeze_super().
+> +	 * Checkpoint is blocked in the dry run, so the dry run stops before
+> +	 * free sections run out. A checkpoint makes the space freed so far
+> +	 * reusable: write one first, and repeat as long as the range gets
+> +	 * emptier. The rest is migrated after freeze_super().
+> +	 */
+> +	valid = f2fs_valid_blocks_in_tail(sbi, secs);
+> +	do {
+> +		prev_valid = valid;
+> +
+> +		stat_inc_cp_call_count(sbi, TOTAL_CALL);
+> +		err = f2fs_write_checkpoint(sbi, &sync_cpc);
+> +		if (err)
+> +			break;
+> +
+> +		/* stop CP to protect MAIN_SEC in free_segment_range */
+> +		f2fs_lock_op(sbi, &lc);
+> +		err = free_segment_range(sbi, secs, true);
+> +		f2fs_unlock_op(sbi, &lc);
+> +
+> +		valid = f2fs_valid_blocks_in_tail(sbi, secs);
+> +	} while (!err && valid && valid < prev_valid);
+
+Do we need to add a timeout like we did in f2fs_disable_checkpoint() to avoid
+long time loop during resize_fs? since it may block other checkpoint by gc_lock.
+
+Thanks,
+
+>  
+>  out_unlock:
+> -	f2fs_unlock_op(sbi, &lc);
+>  	f2fs_up_write_trace(&sbi->gc_lock, &glc);
+>  out_drop_write:
+>  	mnt_drop_write_file(filp);
+
