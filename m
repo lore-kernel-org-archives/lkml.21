@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796100858;
-	b=kcV6gKgvukRfvT6Urb+lHevDLAA+AeRM5heL/m/RAoBEvv5YMo7R85N0BCxb+2HKpK/q
-	 oR8WSVh5LmfYkBICbo5GE0mPbqLdVUO6Cx3sOIa+mfNmGhOVTiFUaX17pdVezQl4oH49P
-	 dxfYzEehcZWdpoDjkvTuwuX6eFt1SRbGOaO5pTLv/JdATNAMJRyJe2YYiNhAasSmYF+g3
-	 ba1Jo4c5L1EduMSUliIiyZbhA7tZpKMlQdOqp80gq40bSCKPwdKQ3Pus6xUm3Xi3xwXh+
-	 MjXuNB+JsJu/aZ24p4kgm4il0vYC3ZtBC1cTLXz9SOBCGSkb8KVud6K5UcGTRz8HNRg==
+	b=bzCOQ48/9utf0juoCBUC9QVVLj0G+mD6O3ix/Km70bhWySnsdHHZOzClC9zCic8lj9JG
+	 +PBk6ssQcKmlvYn/nRbsgoM8HwEWXaNO32+onGmSlVZr4zWFPGvrpZQA4F9kMwzNTS821
+	 sJysgcinLTNw9WySJDuq73ddZtla8kSN4c02bYKbkD44Ss6Q8ibEshYhqka21MOnSKdFh
+	 gmEgpMEjMlF+TFZbDxXwXPJi6nlZK+FgQM5bK9GYItqzItrcutS63GdFYQUebhlf0eysa
+	 I+YLC9qmbMP+1cBVVkH79ZUlU5z6zcGvzFMLPicsXvI8BwjvyUAd/hrr2783dWRLuEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796100858;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Mbb9k9+kRjJPrgRGWFanFCjVIOAr9BE8wo5KT9Bz2mM=;
-	b=sbMoi+IJFKzckGIY/2NFsZoGPs1PXI+iD3VM0UGAX9U9P9LFFy3AkhAId+WTXgV4aXna
-	 m81UKAk1WllFht8rjl0G0wZlWKsAHgOr+SdIPPyuZ0wgesNfid8ntE5nJTpmajC87Jn5y
-	 tlTvT1IC05d8pmkrVFlto+SJ0a7y5LDKONejpt5SZaSfCKo6xlowfH1cJ/eCtFVP/JC0c
-	 4qccdAmkWhKkccqP817Tecv3YS8RZrIBhrPt6HVQ3Y0NmNoNi/V2TFc/Rp/TRQF+Oxbz/
-	 8bBY+wh9sCbWv6bOnvRI7PS+orYioDdNGnWlVQ9fAApkCLiAr2FGw34J7XpgMbOO4ng==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=15zV5pV20FIeSEpAoLQGNzSCQnSg9TVEpwSmYofuEF4=;
+	b=k2rdgzchCQP7MrTL06Cuqkwqz2RNna/sjjqC8AtqkrRh4f28jwQ1gpEA2qiDlQOz9nX3
+	 YlzW7jraHbgXS5ykEKnmAHZnxd47fc3wxtnuZPi27j3nRyROMZ53oHx2YMANGUY3yCla9
+	 lZNqXJYxiYIR7dUS1by/ououa3hryGRMWdZq09/KJRBL8SKXXFtKgkyJVCL94QxsNEg+Y
+	 G1X888B1lQQVlsQMA1ena4Gd6jZGeRwmprJNWgwwoJLfiWglF3E+pAGL+ty9Fn7O3sghI
+	 2Jzc+v1c2AI76P486TvlzpMIrEBoxzv+fffRLIwfUvhhiy5X0MP0V382JDvBE3MQk7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHlIORPB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVh8p6kK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83EC1606A333;
-	Tue,  1 Dec 2026 04:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC12D606A31A;
+	Tue,  1 Dec 2026 04:54:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHlIORPB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVh8p6kK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796100858;
-	b=CG1gA3CFsF+7P8N/TMseDSTJwMsAzhiMl3rb4fdz8gNKVb4R+nXTdwZmfRuNCcXEtF63
-	 2DmRmOH6wqZDIb05vTewZ0N3PooNoOn28KxoJas2p7693d3+cHlW/4FULJPN6JZmxGuDj
-	 VyHtf+mR8SGtx+fRxC5n8T+AbYYn7WmIL/YXopLzQLDT8/GECqMVCq4Xc/spwmEPQUaXT
-	 +/28uDege3mYaOg/h7Bo0wynrPrJqZ8ZFoJV5CBs2t4OjseVNzO1uYKhNxQnJckV6FBQs
-	 WszHMABekRX7UKiXEhPwLAUIqypSUy0FvUYyHypdJwc1JeRXoh38n7JIviwW9tca4+g==
+	t=1796100857;
+	b=SR9376ZDUvFxfUfQKn+LGmc6zvq+2N88kWmcgPHLhLMDGiaXiaGyO9kNdbGVm0KE55+f
+	 bvbC0cs6Jbx1mTaNiRyDg5JEih4dK5G8OktN7v3m9LgsYILTsii09sG2c/QAkZ99/8ukR
+	 SpTe2CUGBooU4Y6KHBAh1+UN5VjyPqbHiomd+Mb4rq+cLiYrADKojmP7HoOtY3Om5O0Wh
+	 VCqZv4zBlkeQiuhodVNTzVPsV/sDnsfnCoUNiHDaY8Q2xqR5isUAR+03XVI46HqypQvqr
+	 RY6geZjvIiP2d/BkSbeLKA2qL2iGkUFOkcAZsIZ2eSk+3x8sp6Ne7jfNUUwMioMA/JA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796100858;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Mbb9k9+kRjJPrgRGWFanFCjVIOAr9BE8wo5KT9Bz2mM=;
-	b=AFp4XKoKVPQLmrCSeWmZB72HfuLcdspcaIfOe+VP1x4dEDq4XL9q4YKdTHu7yHBw83kL
-	 3JBZmsmQQX++fBGmfFuvncRs0r4GiCzRNU0vHs9iFwtaJE3HPbWc3MHE4WOeMctzj9Hfm
-	 vr2v4qAEkF5nxuD+PWgVGlJZKtjE9A84PMd82I9TE/EBjV2YNW8UdjKzOk2mYjE559HBw
-	 00/SFPlDKYVNCtNiFVPYuIrnT9EFdFFim6blDGKfC8EcXo9s3nsiEmCR7E+2FIymQsW/v
-	 AZ/GEz5Qp9zMsa0TVi0ZVGFMx73VwqNhrcHqCAJ9Ro7REv3oanRagtu0eHxs03bvKbw==
+	c=relaxed/relaxed; t=1796100857;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=15zV5pV20FIeSEpAoLQGNzSCQnSg9TVEpwSmYofuEF4=;
+	b=P6OwgAwTS5irk+rp7TpC0ipeE3JjGqnrk+tcWYUZhy+AD76xO8PKtRR7Fpj7FVPnDT/Y
+	 Y8W/m4TsB3CVFpoWpzHHunyPIVq6lIu0+Bhqaqx1/nANNHG+XJCsYxkSQVhKdIsEBqoIm
+	 dunZJKzgR5ZR/ggTvbXsTL1f+whwzPEZ78y31BX9DHzJp66+Mh9265/fHupcVezqfDsuf
+	 VzXJEryvbNFQbfrG2rZk0h0EjP1V1kQGKmVjah5f3yURZkQU0Po6ZV8lUssGOJmnLslkX
+	 8ylFkdOrY42wnx0dOLxQgbC+DaVRDztkUiP0glAUFaXvGozVNoX9R/8UoaQefoUVaew==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0256A1F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id 025941F00897;
 	Tue,  1 Dec 2026 04:54:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796100858;
-	bh=Mbb9k9+kRjJPrgRGWFanFCjVIOAr9BE8wo5KT9Bz2mM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=NHlIORPBy7inyft7qeuUXazf3CYyolFv3Hjx8u/lnOAAfUgxnmnNT8mF/uFkfyoKs
-	 /oxYaDtHouy0XKXFKByQhAFMkeMZkrEzamTVvZYVLdDOKvEk/Eq/3+2e+P2b8tEhk9
-	 To4c8z6aj9olyBlSUZmxQCCyUa2GM/JpQbv6N0MA0GojnhSSiFFOS5WX8r7OMq6gPo
-	 GhY1yeOJD9v8PafkpIjOWjlDnLLCX6W41GnSYDGFRW8Cb/KYjopGhM7Wc8bXf3vbKu
-	 YnyqQ1twJg43e0i20feBKDRteYkmFWxmt6wWeMIrrqe/bloN5LgBI13NOvaT2I0/Ke
-	 CMDPUSrYinB4w==
+	s=k20260515; t=1796100857;
+	bh=15zV5pV20FIeSEpAoLQGNzSCQnSg9TVEpwSmYofuEF4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VVh8p6kKK6q8f6gQ7y9AKvg0OqxUbhZ8FqxvFZZ+9OsEa2yJxVOpvC1g9V9YaYEuy
+	 nQ1EnNgN7X8vw6rTgJ7YvbDA2N6GG9vyHwIZ274t4S63pMMJFKIA4XFlBsyw1HoOZq
+	 rZpvxYN0Dsxe7KLoUWc+VIYUc1Y0nJVKXteevcfqLz/GYa+ro0LZ3Dkr/E9LfTzgMc
+	 nahmdJqibR7EF5pyc/ufe7szFJOKM3pycwnZiPYyw07MWOdgoQVlH6R6SMcC4uVHLP
+	 wLHN+iPg0/9+J3XThEkiS/EWzCRCI8asrS4miNdXnqD6thbVTGIQNLuL4ajgaeY6wW
+	 HZJLGVnLXMgBw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53FF64EBBF;
+	by lkml.kernel.org (Postfix) with ESMTP id 7DD554EBB2;
 	Tue,  1 Dec 2026 04:54:16 +0000 (UTC)
 From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
-Subject: [PATCH v2 0/2] serial: add Ambarella CV75 8250_dw quirks
-Date: Tue, 01 Dec 2026 12:54:07 +0800
-Message-Id: <20261201-cv75-uart-v2-0-12a661f9555e@ambarella.com>
+Date: Tue, 01 Dec 2026 12:54:08 +0800
+Subject: [PATCH v2 1/2] dt-bindings: serial: snps-dw-apb-uart: add
+ ambarella,cv75-uart
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAO9SDmsC/02NQQ6CMBAAv0L2bE1bEKgn/2E4LHWRGqCmhUZD+
- ncpxsTjJJOZFTw5Qx7O2QqOgvHGThvIQwa6x+lOzNw2BsllKTivmA7ViS3oZlYUWHKp2lLnAjb
- /6agzr711bb7sl/ZBek6BZPTGz9a991kQyft11V83CMZZXmuuauoQlbrg2KKjYcCjtiM0McYPY
- 87enLgAAAA=
-X-Change-ID: 20261007-cv75-uart-44a6029b6c31
+Message-Id: <20261201-cv75-uart-v2-1-12a661f9555e@ambarella.com>
+References: <20261201-cv75-uart-v2-0-12a661f9555e@ambarella.com>
+In-Reply-To: <20261201-cv75-uart-v2-0-12a661f9555e@ambarella.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org
 Cc: Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org, 
@@ -97,57 +94,54 @@ Cc: Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796100855; l=1249;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796100855; l=1232;
  i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
- bh=I3rhEncyXhVRKiw0xXJyNDYH/6cqzUiTQLOf8wOL7NU=;
- b=yhHXxJENvkOPg0Ll+A38U2j6WmaceGJXrSsemWbWjSS9rSP5oGjv7IQwQ3UyxhHYIbhfjqqcy
- Aztvs3cW5w6BVKai+x9I9rsVOzdQGMToI5S/jnPgubq5kkmcGCue217
+ bh=Zdaz91n7J1CN9hzSnE0Mo4eH1NE4CuIcfgNzrYEE67g=;
+ b=qh1BrTayCx5tfpu0/PjF3QBEQkyzt0+cBhgossClDK5KNi7OArXHqVsAT7jf/I+ASog554LUh
+ hwW2ovBFQ55D9u+7Mk8sUB1mv8Pt3YWq1YKBIelpasp6FPw2QJHAkvj
 X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
  pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
 X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
  auth_id=903
 X-Original-From: Long Zhao <longzhao@ambarella.com>
 Reply-To: longzhao@ambarella.com
+Content-Transfer-Encoding: 7bit
 
-Split from the combined CV75 bring-up series. The 8250_dw driver does
-not depend on ARCH_AMBARELLA.
+From: Long Zhao <longzhao@ambarella.com>
 
-The Ambarella vendor prefix is already in linux-next. The CV75 DT is
-also upstream and uses ambarella,cv75-uart; this series documents that
-compatible and adds the matching 8250_dw quirks so dtbs_check stays
-clean.
+Add the Ambarella CV75 compatible string to the Synopsys DW APB UART
+binding. The block is Ambarella IP with a DW-like register map, so it
+is described as a DW APB UART variant.
 
-Link: https://patch.msgid.link/20261009-cv75-uart-v1-0-38c098efaa99@ambarella.com
-
-Changes in v2:
-- Resend after the ambarella vendor prefix landed in linux-next. No
-  code change. (Rob)
-
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jiri Slaby <jirislaby@kernel.org>
-To: linux-serial@vger.kernel.org
-Cc: Long Zhao <zl020895@163.com>
-Cc: linux-kernel@vger.kernel.org
-
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Long Zhao <longzhao@ambarella.com>
----
-Long Zhao (2):
-      dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75-uart
-      serial: 8250_dw: add Ambarella CV75 quirks
 
- .../bindings/serial/snps-dw-apb-uart.yaml          |  1 +
- drivers/tty/serial/8250/8250_dw.c                  | 32 ++++++++++++++++++++++
- 2 files changed, 33 insertions(+)
 ---
-base-commit: 34cf6dafc47441dfb6b356a095b89c3585a93714
-change-id: 20261007-cv75-uart-44a6029b6c31
+Cc: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org
+---
+ Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Best regards,
---  
-Long Zhao <longzhao@ambarella.com>
+diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+index 49f51b002879..cec5c679f1a9 100644
+--- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
++++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+@@ -51,6 +51,7 @@ properties:
+           - const: renesas,rzn1-uart
+       - items:
+           - enum:
++              - ambarella,cv75-uart
+               - anlogic,dr1v90-uart
+               - brcm,bcm11351-dw-apb-uart
+               - brcm,bcm21664-dw-apb-uart
+
+-- 
+2.34.1
 
 
