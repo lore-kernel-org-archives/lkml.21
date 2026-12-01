@@ -1,93 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143595;
-	b=Nt8qciM7D0NcN61sbDm+uV55wX9rnP49We+aoCncJz8sW0W5VWhYsq35DNiUPq2kS6oW
-	 WaT+cuUChS2qMlj0f86GQ+yfJpwqy3TUaJc+iNWFBjQo0mbGYSPvWYcx34Epmr5h+PiCh
-	 XSSjzyKPPFN8OW/xch+kM07oO+QylEIOMKFbSMmfg341b1uqt4wcAm6LRir0LdxktLUns
-	 jJbtJmp7LQ7qaZoIOahaNHIyjf3rJNacpwVZkDqJpObGUmajNlTS1Ptt8zukIY1ykOE69
-	 EBQD1wxv/zF42hPKtuCBvn7AYb4VNp9chSylvkZw4mFgeCYgmsGqi0y6fZZOaj1wkLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143595;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4pavwt86xqAYd72//FCZZP1KeoGd6FWNKtgMIpfXmpI=;
-	b=EMukSJWUw0SLfu1UmtbMc2fFyeSyj19t2lika2nYgVIvYYp+W/kNMU/nUnInqZlt/Wgr
-	 029Pov8Imx0q0/wrvf8owyq3GTpTcHI1ekkfa187VjeMvYzKXedsLfcwEC+B+yVO5je1x
-	 84LAYadbEWkLCaGJiQl116VmVD/xzGIKVpIsR5+vYV+eGf1skfoW6BV6JY6kA9Ej4MDYL
-	 +XFD1z+C00Gv1ofKIaa5JxC0nAzN9z9G3dVr4JioCkDDQm1e2oBFDV9VewtgTdnp0hO9S
-	 pF/h+fI662h2Wr3hRp4ZOFS4G6cfQE3f3KMjHGcVSutcHjRDGWEhjKELmLA9++MFqXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kv1DkqnK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3839606A32F;
-	Tue,  1 Dec 2026 16:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3839606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796143611;
+	b=QVaJGgCKDP9QsN13j+QaqghYfznvn7OPmHhghU8MItQ/bSHSdCZLjWAQenQw8mAa1Mo1
+	 CU/j0xU8A/TCjMVP0PepK8p+WEBWbyqEJ9Nn2UCMCNyrVzoHwsQ3omf1fUndEDbOlf2dF
+	 GZ1WkkwtvfTP8YHTiPXCLX33ATv6xBf8l4YMpI7jfNn+Ctiq312EALZ69uxBxfyOU7L9N
+	 pWPOVcHRyf1qnBGRijR050nievtUMwLa9pteXHfGcVhw9xOgYo+ezxWmX4JFfLSbwMtC7
+	 tA0g91uUSqy2dwavjIfxM8BzXXGvceNrukZJvMlhEoHtsEF9a3Z8RjWcdwsCy0j3Hag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143611;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+MrhW6o9UagtvVcCw2DvXsc+Q6Y/B5NrqzIJzSNNwNE=;
+	b=ZXdokymzu0Aw8zjjjWU3/ApPDH4icnsZ4LAOh3QOMkTNBd4B6Ocnn+aeciJoS0tIkt8f
+	 Z4ib1OMTUlN6WJC74lw8SbdXv89JupgnJu+hht7BuicEKgCDA1SFdhxTnY9/WhXKNCP//
+	 CAOP2f5MyjbV8MLma28cVByKpuqhTR2VT+dy3p54el/dzqx0nGbi6jmgGcuqwVadWOPep
+	 Dos7jFx15UbXvwe7iUscree8ocJCyCkfzDj3NHzSg01ew/ql/rgmvGz+9eeyFmO4G7bN8
+	 Cy9oGEYLvyEBy0fWRYlf9MmspNKLg/MWDF+Ji2h4YnnGFTwq7YtDMRh+HUwLfpcL5JA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DFG/2SiQ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13D0606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13D0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kv1DkqnK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 183F91575;
-	Tue,  1 Dec 2026 08:46:31 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 829A63F86F;
-	Tue,  1 Dec 2026 08:46:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796143593; bh=HBwOXgsyPVz/eYMt8zzMU1pslJ0XKapSYgWC/a9W8WY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=kv1DkqnKp/k+A+J7RRK3zAR4o1fuHXMfqM9psuE130G0sJ0sCA/iNAdeoxiP7mDyN
-	 TSQYzroHHctRt0r01QrTE6TEgSVpa1n5WDbCkjpHYinYNJJ3neOdiKRCDAfLQyoVtK
-	 pHtmVrdhBg5pvYbO0f0gSDMcg98lpwXKsTVn+vr8=
-Date: Tue, 1 Dec 2026 16:46:24 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org
-Subject: Re: [PATCH v3 18/20] mm/pgtable: disallow calling
- (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
-Message-ID: <aw754IB94ksFBfLE@e129823.arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-18-456081a8ed0e@arm.com>
- <5dc1169e-3d0f-4178-9934-7d6e4fbf6e2d@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFG/2SiQ
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c00c727a21so1002204e87.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:46:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796143609; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Fxo+QQtKcqyplwq1SPxQx2Ok6yFdWBgCNMl9BuW86isZynId+QvEOftqalYkNsSm/6
+         3rEvtvhXxa7bq6sxinrU07gQGmHCPRYNCQqmyoVvuWpLN0DkQMLG4hQcxYhWOFnhPKxc
+         cvrbJdh9PI68pPSnCXKhtYYZnqW5RBTShZZde3g3XpvtcsYnf1egOOKcbiLgwou6Elmg
+         7AkCqpe7ZOJ09x2j/fZ59XP5V3KgFabp5Gg6IT3ATK9NOdThjn+L1I8MUuyBOMl/xDT+
+         HcAmGJMiZ06QxwiRZqvOuUtVUavqL7j253ZbLPBO6waTK1f1if8Wgm3LPSVJnL6cMg+w
+         UTwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+MrhW6o9UagtvVcCw2DvXsc+Q6Y/B5NrqzIJzSNNwNE=;
+        fh=ydAmfWj5dwz55e1kdcWLh6r8IudUBLDt5dmkRLSqbvw=;
+        b=ZrW5SeKVUMljRRHL1mRmUNKgGgYTxwEkkhGQute+V/126hc2EIoRqOltfJF/EHSRqC
+         axR8Ra7u8KTmA3oYFaOemVHKzFCWP1E3wGd09LeYMna6Dylj7sLDc+5z3o+XHQZTJMHO
+         Q8SiJjzchV9Eh85pPl0xDQGEdWzfem1uTnDU4EfeGC38WhzsGtKbrioQwxhrduz3FH8d
+         FBPljvTviZnIvdyzX3cFa/EHZzn9JC7sAO09OwjahEFzuBvSpHsN5naXUKox9RyjA3Ba
+         J90XDam6rsjeRW9P0kFXWF9jZ9lpupAket8I/weAKD9RtWaRPC/+npXNK+iCMJ1bmlDR
+         YBUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796143609; x=1796748409; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+MrhW6o9UagtvVcCw2DvXsc+Q6Y/B5NrqzIJzSNNwNE=;
+        b=DFG/2SiQ4gxjICqtQHbtt5RgV6XkdX9NdD3s3tvpX88l9GGSxlObgtlwQvQH5APCl0
+         Uhfq6MY0aqFrYm5hi616FQcOvstvOJOjRbBHZRVg87EiPXm8U5m5Ko+IDyYcm+YUxIWm
+         VgN9jSxZ8R3g86i5jdeUeNjQ6se2/5kIXF8scGQW/dUSJhVPtcm3rJNU1do7aTJ0ieff
+         FWfVt37pUW3MmWeKkA6XSlWYPKDaCo3OXx3anFMg3o4J+M+YmKTwMos6IULZpPuoWBEk
+         exo6fe0miGNULhqoRiInyaADI2NhUKodIiLEjhoHX2m7MJ15YHuvlfIJFzeOnQHCDaHj
+         WeaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796143609; x=1796748409;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+MrhW6o9UagtvVcCw2DvXsc+Q6Y/B5NrqzIJzSNNwNE=;
+        b=yMpQH38rtP6qIqFrJ/w7RKMmjMA2H7dzKEdxXcOB+Zv+hclIF5Ntx7mXVBagRFHcdH
+         pcf14O1mXxDO2QAmi8KRxUYgsS8351O278haUoM/FjeKcLdjtwsMOx8Qrhj7ctu8XSo9
+         pX4a+ZtankbblgzcoO0oK93yoZKhyX+FGCv46sbUnkA7ETaB8N43M8Q6II0ahIF9Pywg
+         DtnGDGnzN714cExYu1L4Q+ehW50dD7ucMoMFedcifw1tUYGz2l6nFa++oE2tdvNF2lcV
+         HACJxrJcMnEdTGROu2zd6/tDz5fhRYZA3yuBlQTb9K+JqYa5zueZVWOuS4wfPCsRcZas
+         tnpA==
+X-Forwarded-Encrypted: i=1; AL+hErH80PpnefimhQHNesvD0H8uoRF9rtpxhn+oJ2iF+OEFYK0q9fgI8JvzK7Ai48mVJDuQeO7LtzkmAF++G2U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2wEYeh9xqyrxnWnaA+YOvW2n+3RjqIoZ/SsEwV+GbHiNApJhv
+	wkGmNLg7t0WryWCB3+JupcT6VsaMEu1gNZ3MvkdzPIxYrKQ4+4FUYWs7XpBvw3Q0bU4X9FbvNVm
+	MO2xCI1ji8KaZr+wqCjiuksRoZ3QbDiw=
+X-Gm-Gg: AZFdTZdS2mWMasOexRGblQ6jdCGkkOdNd6QDnc1Gggqph+uvDWXFpHZWgGg99pYbc8x
+	DWZ6T47JktDW+P8IUAF3XqHyLJpc3G3Iqi0Yt6nym0zCvvPP16XEQIffeAANMEaAhRhZ6TnJgGt
+	tvCLiMuLe49jPNazYdDziW7J6qEhaFw74wKikbzuZ8OdEgVN3VpULW2VyH2NZfdCZD91F2e/xwX
+	crs1IT1+5t3uBSdhddCwnIJXCfisBPpmkN7CnPgQxxJYQeGCVC82U66lrqlRhq1Bgar4NYVOnqM
+	w9nKcrtSTM5VMUfjor0gvJtufg+FBa37uMNhnTuMX5vrnTe2/O/rFGlfxB7tNhrdwyRzudOrH1j
+	7HXyFTWYUnrxHE2A+3uc9f5J/Gcfsh74ANUN1iffs1kQ+meOn0+GYpEh++6I+xEVp2DVB+dumBJ
+	gyQgJVIROogmCiUDmXnAIf73V+tSCxjq+i5L7BsgGAN3c2r52z0GvGNn6xv4/PnRihYKGBYOlaw
+	+bNUVYR7xurqEJ6JChQRzYTPn/h46RToCbBDhXFgAWbEtwJkajRbmISNSaXyPkecsAHC4Xk
+X-Received: by 2002:a05:6512:2381:b0:5c0:b5c:4084 with SMTP id
+ 2adb3069b0e04-5c1bc69bf21mr13477490e87.1.1796143609151; Tue, 01 Dec 2026
+ 08:46:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,52 +106,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5dc1169e-3d0f-4178-9934-7d6e4fbf6e2d@kernel.org>
+References: <20261119-fix-rust-build-error-modversions-v2-1-1c2271cbcab5@gmail.com>
+In-Reply-To: <20261119-fix-rust-build-error-modversions-v2-1-1c2271cbcab5@gmail.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 1 Dec 2026 17:46:37 +0100
+X-Gm-Features: Aa3M54pcNWRbmz8FBiULx-gALZ8K5fLNt-1awAB3CpY2xrjGjYuUcNOOX-wLKEk
+Message-ID: <CANiq72n8uwO5ST7Rw3ihFnpw5F5-=D_Akm=YERQHbmw2A1syJQ@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: kbuild: generate a symbol version for rust_build_error
+To: peder.bergan@gmail.com
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Matthew Maurer <mmaurer@google.com>, 
+	Masahiro Yamada <masahiroy@kernel.org>, Gwan-gyeong Mun <gwan-gyeong.mun@intel.com>, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kbuild@vger.kernel.org, linux-modules@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 01:17:35PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 18:18, Yeoreum Yun wrote:
-> > From: "David Hildenbrand (Arm)" <david@kernel.org>
-> > 
-> > These helpers silently fallback to the folded helpers. With e.g., pdgp_get()
-> > returning dummy values, pgd_page_vaddr(pgdp_get(pgdp)) will now behave
-> > differently than pgd_page_vaddr(*pgdp).
-> > 
-> > Disallow calling (pgd|p4d|pud)_page() entirely, and catch when passing a
-> > dummy value to pgd_page_vaddr() and (p4d|pud)_pgtable.
-> > This will catch most abuse of dummy pXdp value at compile time --
-> > so far there were none, and it better stay that way.
-> > 
-> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> > Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> > ---
-> >  include/asm-generic/pgtable-nop4d.h | 8 ++++++--
-> >  include/asm-generic/pgtable-nopmd.h | 8 ++++++--
-> >  include/asm-generic/pgtable-nopud.h | 8 ++++++--
-> >  3 files changed, 18 insertions(+), 6 deletions(-)
-> > 
-> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> > index 2d86325235da5..d2dccf7542da5 100644
-> > --- a/include/asm-generic/pgtable-nop4d.h
-> > +++ b/include/asm-generic/pgtable-nop4d.h
-> > @@ -70,8 +70,12 @@ static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-> >  #define p4d_val(x)				(pgd_val((x).pgd))
-> >  #define __p4d(x)				((p4d_t) { __pgd(x) })
-> >  
-> > -#define pgd_page(pgd)				(p4d_page((p4d_t){ pgd }))
-> > -#define pgd_page_vaddr(pgd)			((unsigned long)(p4d_pgtable((p4d_t){ pgd })))
-> > +#define pgd_page(pgd)				({ BUILD_BUG(); (struct page *)NULL; })
-> > +#define pgd_page_vaddr(pgd)						\
-> > +({ 									\
-> 
-> I think we have spaces before tabs here.
+On Thu, Nov 19, 2026 at 11:19=E2=80=AFAM Peder Bergan via B4 Relay
+<devnull+peder.bergan.gmail.com@kernel.org> wrote:
+>
+> From: Peder Bergan <peder.bergan@gmail.com>
+>
+> CONFIG_RUST_BUILD_ASSERT_ALLOW exports rust_build_error to modules.
+> When CONFIG_MODVERSIONS is also enabled, modpost warns that the export
+> has no symbol version and records a zero CRC because the build_error.o
+> rule skips gendwarfksyms.
+>
+> Let the existing Rust library rule run gendwarfksyms for build_error.o
+> so modpost gets a version calculated from the Rust definition.
+>
+> Fixes: ac61506bf2d1 ("rust: Use gendwarfksyms + extended modversions for =
+CONFIG_MODVERSIONS")
+> Reported-by: Gwan-gyeong Mun <gwan-gyeong.mun@intel.com>
+> Closes: https://github.com/Rust-for-Linux/linux/issues/1201
+> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 
-Good catch. I'll drop it.
+Applied to `rust-next` -- thanks everyone!
 
-Thanks!
+    [ For reference, the warning looks like:
 
--- 
-Sincerely,
-Yeoreum Yun
+        WARNING: modpost: vmlinux: EXPORT symbol 'rust_build_error'
+version generation failed, symbol will not be versioned.
+        Is 'rust_build_error' prototyped in <asm/asm-prototypes.h>?
+
+          - Miguel ]
+
+Cheers,
+Miguel
