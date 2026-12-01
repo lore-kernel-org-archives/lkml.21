@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141703;
-	b=Gd7NywUUJeElnwhmG3BWx/rEonGnjZTUCjbA/By5p3lbM97tSqLKSazdjKzuoQJM0yGn
-	 VK1fj6dg01h+JHdw9Valyl+R3RNNvjZYnXUHft6HAUpc4NhyhKEoDQLGqlgNFQJrJCWif
-	 yJg5ckOKznu7sI8v7AozVsPTL2kNNp68Z/PkuD3MNZafges8Z5DrV1TfG3pqWLSjDYMGP
-	 FC5aiJmifKxl6SdswPiZma1D/p+zjZ3JqerCnjcPBqdD3//DA8tlWC6Ha/aDKPXHTYuT+
-	 edVQ+hKCecf4nJgmedKUMWPLd808lpcOH+XzAUAC1O83ok0ztpnDJknRNHKZ3TYEekA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141703;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=17fVotGuhxZxo2f76QjyF3wpYy+U1bO7gfr3KPBz1KU=;
-	b=kacc8F7w0cIwFmhOh6q8CYGa0aOtuouwX5vgllrY3Jud+hki36ejhgrHmg2gJnuKCKRR
-	 SIyhFdYugUZJYEaKoZAO56TW6n6BTReqhrcRUOtSVK7VV6gkkDgBNBwKw/Je0FigTMvLj
-	 hW9koXR2PC8TVHnchJASmir24FahG1yLdQHAInG/oG2GhxtiHVCuHJPQF4eGTRPDqzYwS
-	 TNopiOVdhcn589HsMnSTu1caZJYoGgpd0oCzDbY4NPYDZ8mxJpeI0X4t3XgHjBV2zl1JQ
-	 rUp1q9Xj7qTbn293MRnBtOa9ciZegu15tW8rGeIYv1XLkI33xJJLraLk+jkbsRrsh4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OXcPB7Kz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141779;
+	b=0oKKPluHTX+lAhAqb9aWH0JrnkYCn1RnbxGtagDVglF8CwaNQv+oj8+eQrFEhsJD5Oms
+	 DieD7Cv3YVdQmiD4pBOxKShHWokR+PWsOdKrTUXrDabvlc9+Np2L0AFUWGMJpMcb13Gh9
+	 lGv7gK41FAoDt88rajEWWv7EGvseQt4inalQlkYadQAJ+rr16i89hhPeezX86b1NJxmGn
+	 ZGgU5IJeC8cPPsReaos0kZ1+8Gla17kLtFpFoMBYcSIRmxx5mo6xqhU9G9E670yNHomDv
+	 pyE9J8X1meIAV2BG/tfRqHDpJiwLTyJrrk4Jj00fwOiNMxlXhGblhUnMHA8qMU8h8EQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141779;
+	h=DMARC-Filter:DKIM-Signature:X-Mailer:To:Cc:From:Date:Mime-Version:
+	 X-Lms-Return-Path:X-Original-From:References:In-Reply-To:Subject:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:Received;
+	bh=+HpboHqytKUTSt3pYWxhI3FprhVGt1DQazUjPZIiVco=;
+	b=hF+SGYhk/njBIGzbobttXmTcN9gc+OZo032+4tQHj6LHXJD3B8pd+z6+MjT0kaFdN3LI
+	 YrA0v6BlV7C7Hu+HrFhDqKC/sKDkkraqOf8uAhLhUQ6RfarQgFccgozVOqMVqXGHkSqoY
+	 ycBPTRaWDeduoHZlRy2HPS5G7Kpr2imYtRWHY/eXCmYCz/k/GVACfg48tQOZup1OFHiEX
+	 qopSkx5ozop4k9AACfNlACisWGfJUhlbH+ZV6YJaD1OFfAQgCNhzAE3ex9QySsLQTuztN
+	 p80ULqtUuC0aDSsAYFiFR0XjnJh2cDzAdM50G1feXDplQw3BMPup06toIBhGFE2qK1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=lKudF77j;
+	arc=none smtp.remote-ip=209.127.231.42
+Received: from va-2-42.ptr.blmpb.com (va-2-42.ptr.blmpb.com [209.127.231.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50128606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50128606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652FA606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 652FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OXcPB7Kz
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-54492d8a988so2997211cf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:15:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796141702; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FCZoQ/O/ow6Caaz2YxXXtpp25fLDXBxmFdHdsh1EeovyXwoQLRLELcV1Od/QnoQgDv
-         fiJWknI0PJyH4CUilnsKZS1W9DCadb4KMGIoviXjmK3IWgrakXsBdepTwQ1Ky5P9Jgjw
-         t3ZhJskT2S63Lp8dg43k1bjA0gC27SZYSp45/FpRBWk/QWDjNBhslCxWLD2ajIyeHVVZ
-         +FLzZdwwGHKX5L2w4NqOITZchHQpd6lenO7Vtfxj6TsuRAdlgWzXyeAKEjzTTUHwOB9R
-         4nL0CiWgWMng9nP4BbNC6ORLOM3r8Qg0TGuDDjm5F6CWsjdAk+u3+h9CKfsZhKZqTfi4
-         Ktug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=17fVotGuhxZxo2f76QjyF3wpYy+U1bO7gfr3KPBz1KU=;
-        fh=P/UmLf+l4VNkL9p1udYxPCbiiz0VhRhd8+7F+Ay1i6I=;
-        b=oZM9qACBAvIH5ntgdQq4nxyW/SLqO3PHXqzN3jen6/y65i9h/ZH4JVFujYVF4h/rzc
-         XMlIS4XvA0IXxHg6ogh4i0sULD1qxmxIShtgoPd8mikOF5OB4iHWK5BzUdbn/XgRVa/P
-         UEyaZKedY/zV5VGnmSzcF4Sp16j2UU8c1w1xoowMIpgAYPjv30QWa5zGZjFzejnWdPFP
-         qXn/9rpoDl3MM0eenyELV8HSYluSFzCcpa63oRTbXm6/W3n0MqcqX+LaRVd+m0yeZGn9
-         gBXtzepPQS/gOkeJMSjkEKd/Aiem0hbhOqoA3mvDBOXbL42YspRR6/iLQKhdYL0Xyyxc
-         6MQA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796141702; x=1796746502; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=17fVotGuhxZxo2f76QjyF3wpYy+U1bO7gfr3KPBz1KU=;
-        b=OXcPB7KzGYN7LWZzcZMrbHl2mHo/+6X7HtsdcBRCr3l6L5CQFjkjkkGL3OCcbPeAE/
-         S5e4BR7fd9A7Wp29zUUNgirwTIM5HyrbuOeIt7n3EmyFlyVostK8iV2gJ9duPJ8UFuOx
-         vUhuD5fhWn2ZRCmbVjD3yO/u00EWuoPSfZTryVekGzKVsZWYlmtw4/BI6y39IpAOM+Mc
-         +amqYIFqBeGTfL8xrVjl2T0s3UQb3mEwv9Mq5ZCYjZEitLUViW/XyDEcnxmWgfOfJIMa
-         dDxcbcy0R4h0KrdXPiLqpqWrhc1lHaQ+m+JPN5ENgHkxWCaJo+heC93I9QjA+n3wq2q0
-         bYEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141702; x=1796746502;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=17fVotGuhxZxo2f76QjyF3wpYy+U1bO7gfr3KPBz1KU=;
-        b=oLInjnRrI+rfz0FNVXGBM7kS7IZ/AlLzs0niFM1MS77VkBoivO0rVEnOyxgexJDpf7
-         4VHp0Z4Uc5GZpLRtEHwAySbKIgelcY9Wzi2MoEitHhwhj49gIu5845pQbnlmVk/6BCPJ
-         8A5FHn4/XMlzPSD8zM5mRYaFDM9a9DkjKaiKhqZKW3SHgtDHzjllShXFn/KPMdT3YZXU
-         oDgVdSZ1xXyVmAZtNuRTqumN4a3qak/AcFxvmIcSzdISKB3ivrittssAaW8x7JpA+cVP
-         hrIo/DtDj6bOI/iEbYw2J8viwZ9CK+0Cv7S8waBss1JPriQgojDGwtrAAjL/cnCFlK6L
-         JTyw==
-X-Forwarded-Encrypted: i=1; AL+hErHf7BprkM/uFUFUNYnWaOV8OtPh4K3u+iZ7g/GvswLHRJqnhB9JERn3KJfqDnrqTuCfvxQ6S71y5bnB9KA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+J74aOf3epByP0CBVmVa6hb1AqDs5vp+Qcuns1uRqilbhifkpP
-	BHZCvuuXpDA1tppAs3ZqBX4uMmrmyAzBO4afpTnBs4hNxqdMRzlDWEuRytEHHOHvjyaCwoKNySi
-	C1gJdrGGipCE1LyfPyvrE54IJ48XWw2+WfCljKpeg
-X-Gm-Gg: AZFdTZdJG0/NzuSR+j60HmT+e0DeXxE8+uPn2enJPuxPbb9YipnSfbRuC6D6Q9hI+y9
-	BzaLRU0wVztKa9HE+4NNE4pyGmdMPALJGN79Go94BAsVjO6UXIl0qFfpsgd+eeScx8pR/N10x3x
-	jGTpgooQV2V8yQmBOv6Px9XmVIxs1iIfKd0VtfjT0fdTEsw8w6qOLaOZ2SPuoj1buZjGiNPeG/8
-	LTBExmw2ZdnJx/g6AwY8NMKI015EXg7mUXCuMTCXJm1iCl5fmOYy/2K6o+ZPBPNyVl148FJyGKK
-	8TkAyNJUR1PnsMgUX80v4gxY7O/Nm791rE3WR+PY5aRfdBIupMzrp5C7zVqW83Rjowq4idwGB52
-	eifbCv6lvmUpG5FEsn2pom1DVvoiweTQQofI=
-X-Received: by 2002:a05:622a:1e86:b0:536:3ee4:81cd with SMTP id
- d75a77b69052e-55d88127bafmr183412961cf.4.1796141701412; Tue, 01 Dec 2026
- 08:15:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=lKudF77j
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796141773;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=+HpboHqytKUTSt3pYWxhI3FprhVGt1DQazUjPZIiVco=;
+ b=lKudF77jFOhxgqPbSb+4qqd+TjFPtt/dXP8M9M+Zk4Py2QU+Qxb0CosP5fZNOoHroDd9tC
+ JsmHvytW1J+cRRq6gHviQrmrH1J/sxztaBOmjGpRHji4vOt0/Cw4uYhpwTNcq/nZWEoYGl
+ E3KaW9gH2J24wyxBfh1HrwdiVCbeA9x+nEl3VaVhLJOC+39/s6nLtTuJUcDmqkcnDX/cSE
+ D3qCiu2kC6NeLfNC2yUq5o6Bnq2HyL/JSt8tbUfA/dzlA/VHHFVVSTCwkRcAgTvE/HHhrT
+ uDAy2vUuHIjaBfdTPAI1Ia36tSvJwOM+x2bUftESmOugJ4w0r52MSfGmFpdgRw==
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+To: "David Laight" <david.laight.linux@gmail.com>
+Cc: "Wentao Liang" <vulab@iscas.ac.cn>, 
+	"Kent Overstreet" <kent.overstreet@linux.dev>, 
+	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+From: "Coly Li" <colyli@fygo.io>
+Date: Wed, 2 Dec 2026 00:15:59 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,61 +59,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20260929232621.3745312-1-avagin@google.com> <CANaxB-we88mTkgX90LEvFdBsLD+XbHChODJJKmjPp_M2_KJtSg@mail.gmail.com>
-In-Reply-To: <CANaxB-we88mTkgX90LEvFdBsLD+XbHChODJJKmjPp_M2_KJtSg@mail.gmail.com>
-From: Andrei Vagin <avagin@google.com>
-Date: Tue, 1 Dec 2026 08:14:49 -0800
-X-Gm-Features: Aa3M54qSZyLGuYHJftarrz3gtLemfPXTqSmYkEmaCJB_UcB3MaspeHiwUAg_G1o
-Message-ID: <CAEWA0a4iuoSa4=qWJpRsFAKP_YWf+Hp4ake8Bpnp0yje0GTzCQ@mail.gmail.com>
-Subject: Re: [PATCH 0/2] x86/fpu: Allow restoring signal frames with larger xstate_size
-To: "Chang S. Bae" <chang.seok.bae@intel.com>
-Cc: Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org, criu@lists.linux.dev, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, "H. Peter Anvin" <hpa@zytor.com>, Andrei Vagin <avagin@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b0ef2cd+7d0381+vger.kernel.org+colyli@fygo.io>
+X-Original-From: Coly Li <colyli@fygo.io>
+References: <20261103094627.1289665-1-vulab@iscas.ac.cn> <aw1tfczkIurBvyEr@studio.local> <20261130182515.5a196fe3@pumpkin> <aw5FNwRfcGa0PI1u@studio.local> <20261201082602.1fcb676d@pumpkin>
+In-Reply-To: <20261201082602.1fcb676d@pumpkin>
+Subject: Re: [PATCH 4/4] bcache: Release the cache kobject when cache_alloc() fails
+Message-Id: <BF79A557-2A9A-4E17-B931-351F90B0A5BB@fygo.io>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+Received: from smtpclient.apple ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 01 Dec 2026 16:16:12 +0000
 
-On Wed, Oct 21, 2026 at 10:50=E2=80=AFAM Andrei Vagin <avagin@gmail.com> wr=
-ote:
->
-> On Tue, Sep 29, 2026 at 4:26=E2=80=AFPM Andrei Vagin <avagin@google.com> =
-wrote:
-> >
-> > When a process is checkpointed on one machine and restored on another
-> > (e.g., via CRIU during container/process migration), any signal frame o=
-n
-> > its stack carries the xstate layout of the source CPU.
-> >
-> > Commit fd14edd82077 ("x86/fpu: Pre-fault only required size of xstate
-> > buffer") enabled restoring signal frames created on CPUs with a smaller
-> > xstate_size than the destination host's default. However,
-> > check_xstate_in_sigframe() still enforces that a signal frame's
-> > xstate_size must not exceed the current task's fpstate->user_size.
-> >
-> > This restriction prevents migrating a process from a CPU with more
-> > enabled xstate features to a CPU with fewer features, even when the
-> > process has not actively used any of the unsupported features. Because
-> > the actual set of active features is recorded in the XSAVE header
-> > (XSTATE_BV) and validated during restoration, a larger xstate_size is
-> > safe to restore as long as all active features are present in the
-> > intersection of frame and task features and the buffer is large enough
-> > for them.
-> >
-> > Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-> > Cc: Borislav Petkov <bp@alien8.de>
-> > Cc: "Chang S. Bae" <chang.seok.bae@intel.com>
->
-> Chang,
->
-> Could you please review this series? I remember we discussed adding two
-> arch_prctl commands to get/set which FPU features are actually enabled
-> for the current process. I have these patches ready and will send them
-> soon.
+> 2026=E5=B9=B412=E6=9C=881=E6=97=A5 16:26=EF=BC=8CDavid Laight <david.laig=
+ht.linux@gmail.com> =E5=86=99=E9=81=93=EF=BC=9A
+>=20
+> On Tue, 1 Dec 2026 12:23:48 +0800
+> "Coly Li" <colyli@fygo.io> wrote:
+>=20
+>> On Mon, Nov 30, 2026 at 06:25:15PM +0800, David Laight wrote:
+>>> On Mon, 30 Nov 2026 23:08:20 +0800
+>>> "Coly Li" <colyli@fygo.io> wrote:
+>>>=20
+>>>>> kfree(ca->prio_buckets);
+>>>>> vfree(ca->buckets);   =20
+>>>>=20
+>>>> For the above 2 lines, also kfree() and vfree() checks NULL inside,
+>>>> normally I would suggest to check the following checks,
+>>>> if (ca->prio_buckets)
+>>>> kfree(ca->prio_buckets);
+>>>> if (ca->buckets)
+>>>> vfree(ca->buckets);
+>>>> Then the extra function jumps to kfree() and vfree() can be avoided. =
+=20
+>>>=20
+>>> I'd only do that if the common path has NULL pointers. =20
+>>=20
+>> This is not a common path, it is on failure handling or cache stop
+>> code path. So it should be executed once for days or months, even for
+>> frequent failures, it is once for several seconds. The code path is
+>> definitely cold, and branch prediction contributes little here.
+>>=20
+>>> Otherwise you are optimising for something that doesn't happen and
+>>> stand a moderate chance of a mispredicted branch (and likely() may not
+>>> help) - that might actually cost 40 clocks. =20
+>>=20
+>> Yes, I see the cost of mispredict. But I doubt it may happen here.
+>> This is a very cold code path, for this specific condition, considering
+>> kfree() and vfree() will be prefetched while the if-check, so extra cost
+>> of the extra if-check can be almostly ignorable (0~3 cpu cycles).
+>>=20
+>>> With luck (and a following wind) the test inside kfree() will be
+>>> predicted for 'not NULL' - so you only get the penalty in a (usually)
+>>> error path that passes NULL (you might get a mispredict on the next
+>>> non-NULL call, but that is really part of the penalty for the NULL). =
+=20
+>>=20
+>> In such cold code path, if ca->prio_buckets is NULL, the cost of branch
+>> mispredict is just short jmp and prefetch kfree().
+>> if (ca->prio_buckets)
+>> kfree(ca->prio_buckets);
+>> Without the above if-check, directly call kfree() for a NULL pointer
+>> ca->prio_buckets, will do a long jump into kfree() then a long jump back
+>> with a false if-check for the NULL pointer inside kfree(). This is more
+>> expensive IMHO. I guess x2 or x3 more.
+>>=20
+>> In common cases, your opinion works well. But this is very cold code pat=
+h,
+>> the pipeline of speculated execution is quite short for branch predictio=
+n.
+>> False condition in if-check doesn't have so much penalty as hot code pat=
+h
+>> does.
+>=20
+> Right, so code size wins and you don't have the extra conditional.
 
+Yeah, I agree this point.
+So I don=E2=80=99t strongly suggest to check the pointer before calling kfr=
+ee()/vfree().
 
-Friendly ping on this.
+Thanks of the suggestion.
 
-Thanks,
-Andrei
+Coly Li
