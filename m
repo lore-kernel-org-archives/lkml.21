@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796091470;
-	b=ctfJyVR1DVyu+JBPuCHOnvtdesbS4JUXXGYphL46ewgm+Np1uQ4gbB5610StzjCsyly0
-	 uEa91VTSEZFTv5JE2bQLRRKCs8x/PaYv0Y2OJYMnp+ZIQx/xPMRF85HUIJAdBlPebxj4M
-	 YrwqgKGYJxw7WpV0gI/sgpBEe0d9z8s29mOfj9r2iN7lHdRVWGjH6fCGLm1kKdrj+vu0I
-	 gCbjiQcD5rzgCQ8v9j8YE6s0FT9Qj2xTRfBEJ/pt25lYvI6H39UCbQA5SuPYsA3/ABASE
-	 zYcq5vIxMOGvNJJ4ErqNhrPHdXDUstkwwg1v40RSDR2Z5wH9ejzQD29jccKdBfeJ8Wg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796091470;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=b49R8CH7lLBV7R9MMfKnLMsuBHIvD5qMY6JYhHBrQeA=;
-	b=sxsdy9SOALWyjf+Y90Ult8epTwmhiEHifRX8WtHC6MO4AUSTld/rBJm3Rn+wbTiy4lBy
-	 4y7ed6NtK0B+Imp6siBEmE72PObee+B0/aFvUFMDOcP2AXv9vwUQLC8JJkVelqeGl7Axo
-	 XetZYgzyVVFhSOXL2jBAzM1sTmXcSlhZSS+btVDI6N25M+IYCuqMpEwTkCmNSXLdMtEkO
-	 uPij1ZosV0BJCp0UqE5dmideLghlQ3wWCnYnAahmhoMDF6Stupsi3WsYYbbTf3OrzwYta
-	 RhKs/6Q61jN0CcIpWudV4pNs5U3GS92709VPNSAPYh1r3R+naxTC+uT3RONfCo/H7MQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eJCqnRrZ;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796091491;
+	b=GYL6pOuPOmZqifhoJ5XB1c0K0x3JGThBK9tGL1M2OkANNp2xl0gQ2zIRzK2CDTitK+P/
+	 3luiLsFL3ir2+d9drB+Gtoxgs2y4oBe2wakY3d0hik5JsPO0yxRMFW2q0gw//WQD0TxZm
+	 JsLKsMPDADFtmSUZeGPgNaGMXvJKKt1JIulyHS75F+DnNDmZ9QZtPVTK8uTYhGe1CJj35
+	 7XJ3QdKV0V85LEP2j6mm1GP2Y38wUuMow6KdTFN35EP9rBZjq6+f3Mnqh5PEBSIOyd2u8
+	 eMCWqWFoQiWshrRY5UkEcM7V7+7I9UKu9WE34vcbP+D/qT6OcaynfhVb6lfPEPoYdKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091491;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=k+WmD/+Ntm9DRszG5QGngGNQFhKsKkkrAkJMTX+TbM0=;
+	b=uc7k6e4tCg/XMGw37gVBYWgpqstEehmP6brwgroqkt6iELq3NrgwX7gNKkt3pDBxb+4M
+	 cZTBENMItMfda2csRnvr8ZsrjP8K880wcDfuxIZc4Gy9zV72DAErUR+IrTLfdMkSxUOMJ
+	 BR3gq440Xlnyxs38jkoUYhu6QyP1njY9c1704T/LIwZSfZfKYo1xPlNBCMs6d5izlDPTo
+	 DrOzpDnrXjqgU8G3JThRHkUWOq+S0ShrZ9Jr8bXrj3IOaL8NN/KIgJ7Ez9VK1ZKNMqVu8
+	 5V+LQGj8oWcvBgQ4j2ey/FmQlNjeqM6fXYiWrey9TpnDLkZI1Mg55XhnZoLi8WWp9HQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwY7qksD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81286606A31A;
+	Tue,  1 Dec 2026 02:18:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwY7qksD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796091491;
+	b=ILZDCkoBW5ZMIwksDw87mvCOWcigi9DyRlwYjCLZ1fHwgehABSOY/3xofkHyNjldmVRn
+	 hrbOXopdx6mYKn/1ay6sbWskhiQOz63wfhCUgC6VW0qUFAV9d4NI0tMyLcnOfXMXp30ai
+	 6d8iU2DX6VQcKrLL335L3eDrnmJ8v/PwHiOlKD5LC5aZ5Kl1Wbb4+iCoKXhfUPV288Pn6
+	 9kP6O5DELpI4keOAnpVrk0s0ycUbwTDrCXm4zDC/OBpitgKBCzHAIkdrNTdtNC9A24Tj+
+	 rtftEzeXJ3Y+JPCJDsolnu7K3dLPD3CE4E8AYlVlHAfljzlhDK7TJIf0xVh0JElgZHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796091491;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=k+WmD/+Ntm9DRszG5QGngGNQFhKsKkkrAkJMTX+TbM0=;
+	b=N3nfRyij+NglQnqkSLDFU16mhmu3VjmVhIOuvaYn42ZHRQA9D0sF2yTlViOmVpncFSgi
+	 Ka+Obq0QfGZds/Hj6R9akkvUMSiqyxfzuVRPeihJS1yojc2hvEhxrafBdl8AS41u3tVwm
+	 t4K/2pro2KNEIPYLmu3dP234RVD0xseaOMsJOFSKphbD68oMzP9jreNvDgXyfgSjc0bXS
+	 334DoPk3ljgr6tdDU3xtaFCgSeEEdEZeoUe2exFz01rAwBZlkvjRsbnV9gkDfijoGgsLn
+	 QmmROe4rfYD0S3rQhc0XmoAKZXMXDib9wRrxLklEGMJ5ljZXxkY+D+tuO62W65LNmBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B8B8606A31A;
-	Tue,  1 Dec 2026 02:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B8B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eJCqnRrZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796091461;
-	bh=y1T26ym0V3Mtpr9VqMD5sKjR+c5ZObcZEZxDIDDNMME=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=eJCqnRrZ+RXD7gI8mmMahFQ3/Yb2wrmc8nbP+jzpLOVi5AhuONrJpB30YgTwnQw/h
-	 con0iCwOK+Zkcges5+8QjDK8tby5Pzyj96XFwDx/thUjuwWB40ZXkSFjbandVWeasY
-	 T7PcWb3i5gsDh5cv+veVkAUZ/OaY5n+7OD/G42TD98xafAZfJOcg/qa5GzUj1YUuI4
-	 seQt3gzf4aXE+UyDnEoJ5KsnhWRBoB728SvJKXzGjl0AcNjJMPF9xtQ6EeMr/z9oHz
-	 xV30vNsQ7tiVvFyIXcKE6UclIcqfswQMvXYho4gcoz/LCkrFk/+40ghMh+wUa6GDXZ
-	 cqL3gDxAM3lMQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 265DC17E03D4;
-	Tue, 01 Dec 2026 03:17:41 +0100 (CET)
-Message-ID: <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
-Date: Tue, 1 Dec 2026 04:17:40 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id EECCA1F0089B;
+	Tue,  1 Dec 2026 02:18:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796091491;
+	bh=k+WmD/+Ntm9DRszG5QGngGNQFhKsKkkrAkJMTX+TbM0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fwY7qksD04RfKstiQNLAf+V1HRKHA7gc25ryjK5Ia0kxx33uVuGiGaBI6BfP9HPjW
+	 Tw6ugKraPTyTI71Bhl/Yt1h8DVnjIIyFIA+iuxNIww6LF38JEQ1dUMb/9Q1Gd2TXvC
+	 OKrR4S9khaHA5ZbZxiEYJ7Ay53bE1rmLpj+IoktPqtCPk5NsgcEge6eK06KbJHKDfX
+	 wOr4zoRfr071Ghp2e+jhTPdR6rIZONyz97cdsuKW6d0MSQy2gMJGjgMfQ6oGtEwuhf
+	 C7kmY/vaDyZM5Zu/oabLY5np2F7G+BsbXUTi73slwZihkZI7UnlfQuvO/CVQkJpSSL
+	 kTwJG41nC8yEg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F8E24EB54;
+	Tue,  1 Dec 2026 02:18:00 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Tue, 01 Dec 2026 03:17:49 +0100
+Subject: [PATCH] libceph: don't assume the primary leads the acting set for
+ replica reads
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,274 +83,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
- with PHY enable/disable
-To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
- andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
- rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
- jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, royalnet026@gmail.com, me@timsurber.de
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261112101155.47777-1-rmxpzlb@gmail.com>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261112101155.47777-1-rmxpzlb@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-b4-libceph-replica-read-v1-1-6c4436b238ca@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBCF4VeRWTtgQr31VaSLZJzoiNiQ2CJI3
+ t20rg7f4vwnRA7CEZ7FCYG/EuW9ZaiyAJrNNjHKmA260o3SlUL7wFUssZ8xsF+FTF4zYt07alV
+ H1tQN5LcP7OT4l4fX7fixC9P+y0FKF6lbn7N7AAAA
+X-Change-ID: 20261201-b4-libceph-replica-read-59fc718cba56
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796091478; l=5111;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=Hc64a2Cgrob1Mi3R2ovQ22XepHzAj0tiZSulU+UOmZg=;
+ b=q3VFVkntw64Dyb80pQNMCAfB/n7PRM4HxhLBjPH3i6uZbwWm/Hnm6ZOYKEhgH+hDqB38w6BMg
+ 8B2D962Ak/fDxdJOV9+5FIJ5RtxkJtxpe/AchfefUiXcDsoP8RU0/BF
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
 
-Hi Frank,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-On 11/12/26 12:11 PM, Frank Zhang wrote:
-> The following panic was observed during system reboot, it can also be
-> triggered by the following sequences:
-> 
-> - Disable the HDMI drm display, open and close the HDMI PCM device.
-> - Enable the HDMI drm display and start audio stream on the HDMI PCM
->   device, then switch the HDMI drm display to disable, stop and close
->   audio stream.
+A primary_temp ("ceph osd primary-temp") names the primary of a PG
+without moving it to the front of the acting set: get_temp_osds()
+takes it as is, like OSDMap::_get_temp_osds() does.  calc_target()
+however assumes that acting.osds[0] is the primary when it picks a
+replica for a balanced or localized read:
 
-[...]
+- it warns, every time the target is recalculated, when that is not
+  the case;
+- it derives used_replica from the index, so a read sent to
+  acting.osds[0], which then is a replica, is not marked as one, and
+  the EAGAIN that replica may return trips the WARN_ON in
+  handle_reply();
+- pick_closest_replica() breaks ties in favour of acting.osds[0]
+  instead of the primary, against its own comment.
 
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> @@ -76,6 +76,8 @@ struct dw_hdmi_qp {
->  	struct {
->  		const struct dw_hdmi_qp_phy_ops *ops;
->  		void *data;
-> +		struct mutex lock;
-> +		bool enabled;
->  	} phy;
+Set used_replica by comparing the chosen OSD with the primary, and
+start the locality search from the primary.
 
-I agree the audio callbacks need to be serialized against the atomic
-enable/disable paths, but I don't think we need a new mutex, nor a new flag.
-struct dw_hdmi_qp already provides hdmi->mutex (currently guards curr_conn), and
-could be extended to also guard tmds_char_rate.
+Tested with read_from_replica=balance against a 3-OSD cluster with a
+primary_temp on 8 PGs of the data pool, each naming the second OSD of
+the acting set, writing a file and reading it back after dropping the
+page cache:
 
-The thing is that tmds_char_rate should act as an indicator for the PHY being up
-in HDMI mode, which is the only case where audio matters (in DVI mode the DRM
-audio helpers bail out early anyway).
+  +-------------------------------+-----------+-----------+
+  |                               | before    | after     |
+  +-------------------------------+-----------+-----------+
+  | WARN_ON in calc_target()      |        52 |         0 |
+  | data read back matches        |       yes |       yes |
+  | misdirected ops in OSD logs   |         0 |         0 |
+  +-------------------------------+-----------+-----------+
 
-Hence, I'd suggest something like this (untested):
+Without a primary_temp the target does not change.  An IO500 run with
+read_from_replica=balance on the same cluster (16 processes over 4
+mounts, one run each) is within the spread seen between repeated runs:
 
-- in dw_hdmi_qp_bridge_atomic_enable()
+  +-------------------------+-----------+-----------+
+  |                         | before    | after     |
+  +-------------------------+-----------+-----------+
+  | ior-easy-read (GiB/s)   |     5.955 |     6.253 |
+  | ior-hard-read (GiB/s)   |     3.900 |     3.876 |
+  | mdtest-hard-read (kIOPS)|    19.180 |    19.228 |
+  | mdtest-easy-stat (kIOPS)|    31.809 |    31.311 |
+  | score                   |     5.197 |     5.272 |
+  +-------------------------+-----------+-----------+
 
-    hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-    [...]
-    drm_connector_get(connector);
+Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+A primary_temp leaves the primary where it is in the acting set, and
+balanced and localized reads then warn on every target calculation
+and do not mark a read sent to acting.osds[0] as a replica read.
+---
+ net/ceph/osd_client.c | 33 ++++++++++++++++++++++-----------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
-    scoped_guard(mutex, &hdmi->mutex) {
-        hdmi->curr_conn = connector;
-        hdmi->tmds_char_rate = op_mode ? 0 : conn_state->hdmi.tmds_char_rate;
-    }
-    [...]
-    drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 22a793a4bdc8..edb5c50045de 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -1549,27 +1549,38 @@ static int pick_random_replica(const struct ceph_osds *acting)
+ /*
+  * Picks the closest replica based on client's location given by
+  * crush_location option.  Prefers the primary if the locality is
+- * the same.
++ * the same.  The primary need not be acting->osds[0]: a primary_temp
++ * names it without reordering the acting set.
+  */
+ static int pick_closest_replica(struct ceph_osd_client *osdc,
+ 				const struct ceph_osds *acting)
+ {
+ 	struct ceph_options *opt = osdc->client->options;
+-	int best_i, best_locality;
+-	int i = 0, locality;
++	int best_i = 0, best_locality;
++	int i, locality;
+ 
+-	do {
++	for (i = 0; i < acting->size; i++) {
++		if (acting->osds[i] == acting->primary) {
++			best_i = i;
++			break;
++		}
++	}
++	best_locality = ceph_get_crush_locality(osdc->osdmap,
++						acting->osds[best_i],
++						&opt->crush_locs);
++
++	for (i = 0; i < acting->size; i++) {
++		if (i == best_i)
++			continue;
+ 		locality = ceph_get_crush_locality(osdc->osdmap,
+ 						   acting->osds[i],
+ 						   &opt->crush_locs);
+-		if (i == 0 ||
+-		    (locality >= 0 && best_locality < 0) ||
+-		    (locality >= 0 && best_locality >= 0 &&
+-		     locality < best_locality)) {
++		if (locality >= 0 &&
++		    (best_locality < 0 || locality < best_locality)) {
+ 			best_i = i;
+ 			best_locality = locality;
+ 		}
+-	} while (++i < acting->size);
++	}
+ 
+ 	dout("%s picked osd%d with locality %d, primary osd%d\n", __func__,
+ 	     acting->osds[best_i], best_locality, acting->primary);
+@@ -1692,14 +1703,14 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		    acting.size > 1) {
+ 			int pos;
+ 
+-			WARN_ON(!is_read || acting.osds[0] != acting.primary);
++			WARN_ON(!is_read);
+ 			if (t->flags & CEPH_OSD_FLAG_BALANCE_READS) {
+ 				pos = pick_random_replica(&acting);
+ 			} else {
+ 				pos = pick_closest_replica(osdc, &acting);
+ 			}
+ 			t->osd = acting.osds[pos];
+-			t->used_replica = pos > 0;
++			t->used_replica = t->osd != acting.primary;
+ 		} else {
+ 			t->osd = acting.primary;
+ 			t->used_replica = false;
 
-- in dw_hdmi_qp_bridge_atomic_disable()
+---
+base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
+change-id: 20261201-b4-libceph-replica-read-59fc718cba56
 
-    scoped_guard(mutex, &hdmi->mutex) {
-            if (hdmi->curr_conn) {
-                    drm_connector_put(hdmi->curr_conn);
-                    hdmi->curr_conn = NULL;
-            }
-            hdmi->tmds_char_rate = 0;
-    }
-    [...]
-    hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
 
-- in audio/infoframe callbacks simply check tmds_char_rate with hdmi->mutex held
-  around the register accesses. 
 
->  	unsigned long ref_clk_rate;
-> @@ -262,6 +264,10 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
->  
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return -EOPNOTSUPP;
-
-This is a functional change, as opening the PCM device now fails while the
-display is disabled.  Commit 247695b19afc ("drm/bridge: dw-hdmi-qp: Return
--EOPNOTSUPP in HDMI audio functions") should already handle this, so please 
-rebase.
-
-> +
->  	if (hdmi->tmds_char_rate)
->  		dw_hdmi_qp_mod(hdmi, 0, AVP_DATAPATH_PACKET_AUDIO_SWDISABLE, GLOBAL_SWDISABLE);
->  
-> @@ -275,13 +281,23 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
->  	bool ref2stream = false;
-> +	int ret = 0;
-> +
-> +	mutex_lock(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled) {
-> +		ret = -EOPNOTSUPP;
-> +		goto err_res;
-> +	}
->  
-> -	if (!hdmi->tmds_char_rate)
-> -		return -ENODEV;
-> +	if (!hdmi->tmds_char_rate) {
-> +		ret = -ENODEV;
-> +		goto err_res;
-> +	}
->  
->  	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
->  		dev_err(hdmi->dev, "unsupported clock settings\n");
-> -		return -EINVAL;
-> +		ret = -EINVAL;
-> +		goto err_res;
->  	}
->  
->  	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
-> @@ -290,9 +306,13 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
->  	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
->  	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
->  	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
-> -	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-> +	mutex_unlock(&hdmi->phy.lock);
->  
-> -	return 0;
-> +	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-> +
-> +err_res:
-> +	mutex_unlock(&hdmi->phy.lock);
-> +	return ret;
->  }
->  
->  static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
-> @@ -321,6 +341,10 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
->  
->  	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
->  
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return;
-> +
->  	if (hdmi->tmds_char_rate)
->  		dw_hdmi_qp_audio_disable_regs(hdmi);
->  }
-> @@ -551,6 +575,7 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
->  	if (WARN_ON(!conn_state))
->  		return;
->  
-> +	mutex_lock(&hdmi->phy.lock);
-
-This is not quite right as it keeps the lock held across
-drm_connector_hdmi_enable_scrambling() - which involves SCDC I2C transfers - and
-PHY init.  Similarly, atomic_disable() holds it across
-drm_connector_hdmi_disable_scrambling(), which may call
-cancel_delayed_work_sync().  Only the state update needs to happen under the
-lock.
-
->  	if (connector->display_info.is_hdmi) {
->  		op_mode = 0;
->  		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-> @@ -572,10 +597,25 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
->  	scoped_guard(mutex, &hdmi->mutex)
->  		hdmi->curr_conn = connector;
->  
-> -	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +	ret = hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-> +	if (unlikely(ret)) {
-
-This is unrelated to the audio issue, and also incomplete, as scrambling and the
-SCDC monitoring work are left enabled on the failure path.
-
-> +		dev_err(hdmi->dev, "failed to initialize PHY: %d\n", ret);
-> +		scoped_guard(mutex, &hdmi->mutex) {
-> +			drm_connector_put(hdmi->curr_conn);
-> +			hdmi->curr_conn = NULL;
-> +		}
-> +
-> +		hdmi->phy.enabled = false;
-> +		hdmi->tmds_char_rate = 0;
-> +
-> +		mutex_unlock(&hdmi->phy.lock);
-> +		return;
-> +	}
-> +	hdmi->phy.enabled = true;
->  
->  	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
->  	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
-> +	mutex_unlock(&hdmi->phy.lock);
->  
->  	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
->  }
-> @@ -593,12 +633,14 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
->  		}
->  	}
->  
-> +	guard(mutex)(&hdmi->phy.lock);
->  	hdmi->tmds_char_rate = 0;
->  
->  	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
->  	drm_connector_hdmi_disable_scrambling(connector);
->  
->  	hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
-> +	hdmi->phy.enabled = false;
->  }
->  
->  static enum drm_connector_status
-> @@ -689,10 +731,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
->  	return 0;
->  }
->  
-> -static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-> +static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
->  {
-> -	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-> -
->  	dw_hdmi_qp_mod(hdmi, 0,
->  		       PKTSCHED_ACR_TX_EN |
->  		       PKTSCHED_AUDS_TX_EN |
-> @@ -702,6 +742,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
->  	return 0;
->  }
->  
-> +static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-> +{
-> +	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-> +
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return 0;
-> +
-> +	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
-> +}
-> +
->  static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
->  				 size_t start, size_t len, unsigned int reg)
->  {
-> @@ -796,7 +847,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
->  {
->  	struct dw_hdmi_qp *hdmi = bridge->driver_private;
->  
-> -	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
-> +	guard(mutex)(&hdmi->phy.lock);
-> +	if (!hdmi->phy.enabled)
-> +		return -EOPNOTSUPP;
-> +
-> +	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
->  
->  	/*
->  	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
-> @@ -1129,6 +1184,8 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
->  
->  	hdmi->phy.ops = plat_data->phy_ops;
->  	hdmi->phy.data = plat_data->phy_data;
-> +	hdmi->phy.enabled = false;
-
-The explicit false assignment is redundant, as the struct is zero-allocated.
-
-> +	mutex_init(&hdmi->phy.lock);
-
-Please use devm_mutex_init() and check its return value, if we really need a new
-mutex here.
-
-Cristian
