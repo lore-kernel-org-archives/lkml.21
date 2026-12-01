@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148440;
-	b=gW3bN7BKpRKHh3kV60OempfjKI016ZzAgXEIwzLy8NnzQ9zS6a23S/erJCuj51Ry4sxz
-	 m2xHw0WGS4UCmT9qvxOKyAyrlthsDJ2aVXFBHGTk2xP36pj7ool3cKoY845NWv146Z1nj
-	 PH+VSdbgnQ7au8aqH9o5YzJC505H8/qtPF3c8/6Uqe43n2/U+VLDz6m/vq/FZM1U1UNA/
-	 2aqXj4vyapFgA6D7VPkHz7rdJfzVdaOk8S6EA7aVhsKJXpNejAoD8MGzAh34WFzfzc8zR
-	 zOWGkAaXqhM1+NuoT/vrHXzZ/ioE6IJfj3N97ImII2OQWWfLKcESSa3BS+AyUaCf1OA==
+	t=1796148452;
+	b=pBbTUrrUnwC70EFc3ylcDYfZ/wBa+/kgBBfjzJJR/IADmhaDvTO0MV3P4h90pr/jFh9a
+	 dUNEGwDwxRU4p3/crR/HX16aD9Oda5qFAVFXl0YmJWXjoUp6DyqsofHtfkgr5ztAclO7W
+	 lnMmrWBcGsMf/R7Eu+i2/70ZmYZOuFWe3sd1/ZvQ99EEOdcPowMkAIXYPw55rE4EeBTjq
+	 QM9QfIJyawgnlXSTJVEjPCr5t9YdRILG/y38h5lAiuhk2l/3NRnnYNjJdSPaD1BFQwo1W
+	 CslDwFPCYrdDBwe7D/zx6MNnsPEc0enLgQikl9vszJjOrii7t/cRGZ8uRX1YlwABQdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148440;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
-	b=XIh3D5os4N/NOkS05v8MBKdZie5XUPY4sqi70KN+lTwhs4gSTL0Oi31k6L5Ri9zb1QMi
-	 IEWrpBbotwhQuq6l8E0ZoD1Ey4v/2It3xUgdgh+24UY7MmLl+/SF91BYabSRVJhULoLfv
-	 lizJWUdx+IQqbSN1h4cxnNGSPTN8byzpLSulbpZB3C0zWMZu5yFIKBK7hB9bAQzL007uQ
-	 BOwoCEE930EMWtVYa/rfQp3CFPDD0ymnQA7dU0OQkRB9P+puSE7xfdGz8SP9ivaUOf5aB
-	 rYBBrqCMnoqhcBYvRGQQ6YRn7CW8p62rgT8Ce/5xdJ7vNuQpnIcyeRDXXj1RZyvvaIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148452;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=E8oQSFEu042aIlx/4HGusOtABWcV1eCbQGk5ShzDzgw=;
+	b=SOabg5Std8MLtEndS4AIPp62G3m/OrFFKUcRZ1CUS+bY+dSZ+FHTQA9vnWJDSXhQoKpp
+	 6+wd6BuA4FMgvAtiXF5CkihJZcnEcxKgePaPcGh1jB1Ybc/9idVjKRGXX+alewTfz9BC/
+	 ROY1ofrVhjUumMGeX3LjLHWPZRMHU56zQU9YsYcKiNkGklslnth6XWPIny4q5no+lQ3V8
+	 oEE5AMJ+WVvOh30TesQ3ZjYrga8ePO0nB+Mb58/5yKJS1WcSsP9wi3TU4MEOtTAgJThtn
+	 v9LjUSV/ivZlNYXzlxBxUgtVIP4Of3xpj/rM7/InbO2V8gfuFG55lwb2J2OpnVOG7RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Lza7LTgQ;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777F0606A320;
-	Tue,  1 Dec 2026 18:07:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB294606A31A;
+	Tue,  1 Dec 2026 18:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB294606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257551F000C1;
-	Tue,  1 Dec 2026 18:07:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148440;
-	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CDs9zlz07s7mMzAR8n7lAiituyM5pl8YVxWgXE+A813hM+/ujL5qDZS/BM0+kyH5v
-	 jiu+97731+7UjsFarxBijxrZJVj82FpnAP7bq6Ox1s8MZVV3iWIXLFsupFtM/EbhxF
-	 887/PVmocwWWctbpnCikMteGbPNTF5Cvy1VMaz+bQI7zxSOV234t8KZ/aQv9vucv1Y
-	 ogZv+H9O2frg2BdNfM8xwlzd02uvR0gW0NTgVtH5jcIgK/cg/PX4wsFjMoTeRMgpTt
-	 6vqqCQKE9MRjyTYJFMi4+ehm+2mSTO4LOFNw2N+zge0QglPpDf9aZCDoakEX3FFVDs
-	 cxju440+XMZGg==
-Subject:
- Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
-From: netdev-bot+sashiko@kernel.org
-To: jszhang@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Date: Tue, 01 Dec 2026 18:07:18 +0000
-Message-ID: <179614843869.3146.7643212432340611203@kernel.org>
-In-Reply-To: <20261130165639.12839-2-jszhang@kernel.org>
-References: <20261130165639.12839-2-jszhang@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Lza7LTgQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=E8oQSFEu042aIlx/4HGusOtABWcV1eCbQGk5ShzDzgw=; t=1796148450; x=2111508450; 
+	b=Lza7LTgQ93xhJQ00kH553fPQIPVSiMbNGILQGQdvRXfFZKQx0hwOpSIJMLXsI4FPNfTPqwZ5tps
+	eMw3D4RzHuQ9EP7br4M3ZxImM4yqr7U0b9bl1+8M7EPWyl1Wwv/XGQ1HC9xjUltmUXZFMSPGaJTmA
+	i/T6OduMLgOzMJ8eHPVVwoKY2mN5teRKFkP7fLXMDm12BZoSCQt2w03lSfTy+mK/vWQfMAtyHdpTv
+	9jgM7pYtqrvWBMs24ZRwRzrcSoSJ+3R/PkT1L0ewdWP3wc/55xijBgpKwJUZQk3WCakfbVcS19dEE
+	cGijlQ8w1qnZ8wBwl6cD01DlMiu3XBZ4PyPg==;
+Received: from [177.172.123.95] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xYSGE-00000000mcR-2UKC;
+	Tue, 01 Dec 2026 19:07:26 +0100
+Message-ID: <3ab72bfa-0126-49d7-8691-06b5f891bef5@igalia.com>
+Date: Tue, 1 Dec 2026 15:07:33 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,190 +59,257 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 04/10] futex: Create set_robust_list2() syscall
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, linux-kselftest@vger.kernel.org,
+ Ryan Houdek <Sonicadvance1@gmail.com>, Waiman Long <longman@redhat.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ linux-api@vger.kernel.org, kernel-dev@igalia.com,
+ Davidlohr Bueso <dave@stgolabs.net>, Darren Hart <dvhart@infradead.org>,
+ Arnd Bergmann <arnd@arndb.de>
+References: <20261115-tonyk-robust_futex-v8-0-a4fe47333a28@igalia.com>
+ <20261115-tonyk-robust_futex-v8-4-a4fe47333a28@igalia.com>
+ <8733shrds3.ffs@fw13>
+Content-Language: en-US
+From: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+In-Reply-To: <8733shrds3.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Hi Thomas,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Em 30/11/2026 22:27, Thomas Gleixner escreveu:
+> On Sun, Nov 15 2026 at 14:31, André Almeida wrote:
+> 
+>> +enum robust_list2_cmd {
+>> +	FUTEX_ROBUST_LIST_CMD_CREATE_64,
+>> +	FUTEX_ROBUST_LIST_CMD_CREATE_32,
+> 
+> This is a complete misnomer. It does not create a robust list. It
+> installs a robust list pointer which is handed in from user space.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Agreed, to install (or to set) looks like a better name. I've based the 
+naming (and much of the design bellow) on this email from you: 
+https://lore.kernel.org/all/87zfdto0bv.ffs@tglx/
 
-- [Medium] The binding does not say how the RGMII/RMII transmit clock
-  follows link speed.
-- [Low] The example in
-  Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml cannot be…
-- [Low] The 'syna,syscon' property does more than its description says.
-- [Low] The binding defines 'resets'/'reset-names' (lines 56-60), and the
-  example wires a dedicated SoC reset line (RST_SOC_GETH1), but neither…
+> 
+>> +	FUTEX_ROBUST_LIST_CMD_MODIFY_64,
+>> +	FUTEX_ROBUST_LIST_CMD_MODIFY_32,
+>> +	FUTEX_ROBUST_LIST_CMD_LIST_LIMIT,
+>> +	FUTEX_ROBUST_LIST_CMD_USER_MAX,
+> 
+> 
+>> +int futex_robust_list_create(uintptr_t head, enum robust_list2_cmd cmd)
+>> +{
+>> +	uintptr_t *rl = current->futex.robust_lists, entry = FUTEX_ROBUST_LIST_ENTRY_INUSE;
+>> +	unsigned int index;
+>> +
+>> +	if (!rl) {
+>> +		rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
+>> +		if (!rl)
+>> +			return -ENOMEM;
+>> +
+>> +		scoped_guard(mutex, &current->futex.exit_mutex) {
+>> +			/* check if another thread set the list before us */
+> 
 
---
+[...]
 
-dt-bindings: net: Add Synaptics SL2610 DWMAC
+>> +		/*
+>> +		 * If the list type is the same as the kernel bitness, always
+>> +		 * calls exit_robust_list(). exit_robust_list32() is only for
+>> +		 * 32-bit lists in a 64-bit kernel.
+>> +		 */
+> 
+> You really have a tendency to comment the obvious...
 
-This adds a DT binding for the Synaptics SL2610 integration of DWMAC 5.20.
-On this SoC the PHY interface mode and the shared MDC/MDIO routing are
-controlled through system-controller registers. The patch also adds the
-compatible to the common snps,dwmac.yaml schema and adds a MAINTAINERS
-entry.
+Right, I will be briefer in the comments for the v9.
 
-> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
-> new file mode 100644
-> index 0000000000000..eaa8b86dd358e
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+[...]
 
-[ ... ]
+> 
+>> +		if (futex_in_32bit_syscall())
+>> +			return -EOPNOTSUPP;
+>> +		align = sizeof(u64);
+>> +	}
+>> +
+>> +	switch (cmd) {
+>> +	case FUTEX_ROBUST_LIST_CMD_CREATE_64:
+>> +	case FUTEX_ROBUST_LIST_CMD_CREATE_32:
+>> +		if (index)
+>> +			return -EINVAL;
+> 
+> This check is pretty pointless because 0 is also a valid index, no?
 
-> +  clocks:
-> +    items:
-> +      - description: MAC clock
-> +      - description: Peripheral register interface clock
-> +      - description: PTP reference clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: stmmaceth
-> +      - const: pclk
-> +      - const: ptp_ref
+The idea is that, when issuing a create command, userspace can't choose 
+the index. The idea is to refuse any index to avoid confusion.
 
-[Severity: Medium]
-How is the RGMII/RMII transmit clock expected to follow the link speed on
-this SoC?
+[...]
 
-The binding lists only stmmaceth, pclk and ptp_ref. The example maps
-stmmaceth to CLK_GETHRGMII1.
+> 
+>> +		return futex_robust_list_modify(entry, cmd, index);
+>> +	case FUTEX_ROBUST_LIST_CMD_LIST_LIMIT:
+>> +		return FUTEX_ROBUST_LISTS_PER_USER;
+> 
+> This does not make sense at all because that's a compile time constant
+> so it should be read from a sysctl and not be multiplexed into this
+> syscall just because, no?
+> 
 
-In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
-syna_dwmac_probe() sets only these two hooks:
+Yes, sounds good to me.
 
-	plat->init = syna_dwmac_init;
-	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
+>> +	}
+>> +
+>> +	return -EINVAL;
+>> +}
+> 
+> This whole thing can be simplified so it becomes comprehensible.
+> 
+> SYSCALL_DEFINE4(set_robust_list2, struct robust_list_head * __user, head, unsigned int,
+> 		cmd, unsigned int, index, unsigned int, flags)
+> {
+> 	if (flags || cmd >= FUTEX_ROBUST_LIST_CMD_USER_MAX)
+> 		return -EINVAL;
+> 
+> 	size_t align = sizeof(u32);
+> 
+> 	switch (cmd) {
+>          case FUTEX_ROBUST_LIST_CMD_INSTALL_64:
+>          case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
+> 		if (futex_in_32bit_syscall())
+> 			return -EOPNOTSUPP;
+> 		align = sizeof(u64);
+> 	}
+> 
+>          if (unlikely(!access_ok(uaddr, align)))
+>                  return -EFAULT;
+> 
+> 	uintptr_t entry = (__force uintptr_t)head;
+> 
+> 	if (entry % align)
+> 		return -EINVAL;
+> 
+>   	switch (cmd) {
+> 	case FUTEX_ROBUST_LIST_CMD_INSTALL_32:
+>                	entry |= FUTEX_ROBUST_LIST_ENTRY_32BIT;
+>                  fallthrough;
+> 	case FUTEX_ROBUST_LIST_CMD_INSTALL_64:
+> 		return futex_robust_list_create(entry);
+> 
+> 	case FUTEX_ROBUST_LIST_CMD_MODIFY_32:
+>                	entry |= FUTEX_ROBUST_LIST_ENTRY_32BIT;
+>                  fallthrough;
+> 	case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
+> 		return futex_robust_list_modify(entry, index);
+> 	}
+> 
+> 	return -EINVAL;
+> }
+> 
+> No?
+> 
+> But I really have to ask how the distinction between INSTALL and MODIFY
+> is actually valuable.
+> 
+> This whole thing can be made _ONE_ operation, which removes boatloads of
+> pointless code and solves the install NULL and then modify issue I
+> pointed out above:
+> 
+> static int __robust_list_install(uintptr_t *rl, , unsigned int idx, uintptr_t entry)
+> {
+> 	rl[idx] = entry & FUTEX_ROBUST_LIST_ENTRY_MASK ? : NULL;
+> 	return idx - FUTEX_ROBUST_LIST2_IDX;
+> }
+> 
+> int robust_list_install(uintptr_t entry, unsigned int idx)
+> {
+> 	uintptr_t *rl = robust_get_lists();
+> 
+> 	if (!rl)
+> 		return -ENOMEM;
+> 
+> 	// Update an distinct entry?
+>          if (idx != FUTEX_ROBUST_LIST2_NEW_ENTRY) {
+>          	if (idx >= FUTEX_ROBUST_LIST2_MAX_USER_IDX)
+> 	        	return -EINVAL;
+> 
+>                  return __robust_list_install(rl, idx, entry);
+> 	}
+>          	
+> 	/* Search for an empty slot */
+> 	for (idx = FUTEX_ROBUST_LIST2_IDX; idx < FUTEX_ROBUST_LIST2_MAX_IDX; idx++) {
+>          	if (!rl[idx])
+> 			return __robust_list_install(rl, idx, entry);
+>          }
+>          return -ENOSPC;
+> }
+> 
+> Note that this does not care whether there is a bitness mismatch in case
+> of updating a particular index. Why?
+> 
+>     The kernel is not responsible for user space to get its act together
+>     and there is zero impact for the kernel if user space screws that up.
+> 
+> No?
 
-The glue sets no plat->set_clk_tx_rate and no clk_tx_i. Because of that,
-stmmac_mac_link_up() never adjusts a TX clock:
+That sounds good to me too. The main concern here is to be able to both 
+the libc and the application to use the same interface without poking 
+each other. If there's a way to userspace to ask for a brand new entry 
+(like you suggested above with FUTEX_ROBUST_LIST2_NEW_ENTRY) that's 
+great and works for me.
 
-	if (priv->plat->set_clk_tx_rate) {
+> 
+> That said, the whole ordering approach of this patch set is backwards
+> and unreviewable.
+> 
+> What you want to do is:
+> 
+> 1) Preperatory patches
+> 
+>     Patch 02/03 plus patches which change the exit_robust_list()
+>     signature and add missing sanity checks to the existing syscalls.
+> 
+> 2) Introduce robust_get_lists() which either returns the existing
+>     robust lists pointer or allocates the robust list array
+> 
+>     uintptr_t *robust_get_lists(void)
+>     {
+>     	uintptr_t *rl = current->futex.robust_lists;
+>     
+>     	if (!rl) {
+>     		rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
+> 		current->futex.robust_lists = rl;
+>     	}
+> 	return rl;
+>     }
+> 
+> 3) Provide the exit() walker for this new thing and invoke it which
+>     will be a NOOP because the list is empty.
+> 
+> 4) Use #2/#3 for the existing syscalls and remove the then unused leftovers
+> 
+>    SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+>    {
+>    	uintptr_t *rl = robust_get_lists();
+> 
+> 	if (!rl)
+>          	return -ENOMEM;
+>          rl[FUTEX_ROBUST_LIST_NATIVE_IDX] = head;
+>          return 0;
+>    }
+>    ...
+> 
+> 5/6) Add the new syscalls
+> 
+> 7/8) Wire up the syscalls
+> 
 
-Some integrations, such as Rockchip, i.MX or T-HEAD, need software to
-switch the TX clock between 125, 25 and 2.5 MHz. If SL2610 does too, would
-RGMII links at 10/100 Mbps fail to pass traffic? Adding the clock later
-would also change the binding ABI.
+Thanks again for the valuable feedback and the proposed design, I will 
+work on that for the v9.
 
-If the hardware derives the TX clock from the MAC speed signals on its
-own, could the binding say so?
+> Thanks,
+> 
+>          tglx
 
-A separate point: stmmac uses the stmmaceth clock rate as the CSR clock
-when it computes the MDC divider. CLK_GETHRGMII1 may be the RGMII
-interface clock and not the CSR clock. In that case, could the MDC divider
-for the shared MDIO bus be computed from the wrong rate?
-
-[ ... ]
-
-> +  syna,syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: Phandle to the SL2610 system controller.
-> +          - description: Offset of the Ethernet interface control register.
-> +            enum: [0xa18, 0xa3c]
-> +    description:
-> +      Phandle and register offset used to configure the Ethernet PHY
-> +      interface mode.
-
-[Severity: Low]
-Does this description cover everything the property is used for?
-
-The commit message says "the routing of the shared MDC/MDIO signals are
-controlled through system-controller registers". This description only
-mentions the PHY interface mode.
-
-In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
-syna_dwmac_init() also uses the same offset (0xa18 or 0xa3c) as a MAC
-instance ID. It then sets the MDIO master-select bit in a separate,
-hardcoded syscon register, SYNA_TW_PORT_CTRL (0xa04). It does this only
-for the MAC whose mdio child is present and available:
-
-	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-				  SYNA_MDIO_MASTER_SEL, mdio_sel);
-
-This works at runtime, because the driver programs the mux before
-stmmac_dvr_probe() registers the MDIO bus.
-
-Could the binding document that the offset also selects the MDIO master?
-It could also say that the controller with the enabled mdio child takes
-over the shared pins through the syscon. This could go here or in the
-top-level description of the shared bus.
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - clocks
-> +  - clock-names
-> +  - syna,syscon
-> +  - phy-mode
-> +
-> +dependencies:
-> +  resets: [reset-names]
-> +  reset-names: [resets]
-
-[Severity: Low]
-Should resets and reset-names be required here?
-
-The example wires a dedicated SoC reset line (RST_SOC_GETH1) for the MAC.
-The dependencies block only makes the two properties appear together, so a
-node with no reset still passes validation.
-
-stmmac gets the stmmaceth reset as optional in
-devm_stmmac_probe_config_dt():
-
-	plat->stmmac_rst = devm_reset_control_get_optional(&pdev->dev,
-							   STMMAC_RESOURCE_NAME);
-
-The SL2610 glue driver does no reset handling of its own.
-
-Suppose such a DT is used and firmware left the GETH block in reset, for
-example on a second MAC the bootloader never touched. Would stmmac then
-access the DWMAC registers while the block is held in reset, and fail to
-probe or fault on the bus?
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/syna,sl2610.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +    #include <dt-bindings/reset/syna,sl2610-reset.h>
-> +
-> +    ethernet@f7a06000 {
-> +        compatible = "syna,sl2610-dwmac", "snps,dwmac-5.20";
-> +        reg = <0xf7a06000 0x2000>;
-> +        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names = "macirq";
-> +        clocks = <&clk CLK_GETHRGMII1>, <&clk CLK_GETHRGMII1SYS>,
-> +                 <&clk CLK_GE1_PTP_REF>;
-> +        clock-names = "stmmaceth", "pclk", "ptp_ref";
-> +        resets = <&rst RST_SOC_GETH1>;
-
-[Severity: Low]
-Do these clock and reset headers exist yet?
-
-Neither include/dt-bindings/clock/syna,sl2610.h nor
-include/dt-bindings/reset/syna,sl2610-reset.h exists at this commit, and
-no later patch in the series adds them. CLK_GETHRGMII1, CLK_GETHRGMII1SYS,
-CLK_GE1_PTP_REF and RST_SOC_GETH1 are not defined anywhere in the tree.
-
-dt_binding_check runs each example through cpp. Won't it stop with a "No
-such file or directory" error on this binding?
-
-If this depends on a pending SL2610 clock/reset binding series, could the
-commit message say so? Another option is to use plain numbers in the
-example in place of the macros.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130165639.12839-1-jszhang%40kernel.org
