@@ -1,84 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121739;
-	b=VqVQ3LulwznzYH8be9ZWYus6U2ithvkFXmpOFCX7j401MTabroT2j6cDZPznI8s6oN5l
-	 3hAQ6fZHy+f9z7VVVtlIzWOFVIgqsewZO+zl9hD+6TgTd+eYgXoqH1v10vqbwe5UhCSi3
-	 FTdtKeLKxfU1YyIu24AuCcy7QYsVejonJ3dVgogodCetNCXZG//cgNUAksTji/EOhYzpf
-	 EF5Gbs9kRR8M+Ba9Cdet7p9l/kTuex0WiUnDIwIvbfM88iEQR8+lxyV5LZOlOJ7qdbyq6
-	 vq3pXg+00E/8peuAST9qO/5dfyLRl34orId+gI2yrmJc9zJlD35Wr3v3xtHp0F8Qk0Q==
+	t=1796121784;
+	b=TV0F643I8sjSLN9sN82rPnKlm3hnr2hlRCpuCRBc9m8ZajYUfl1khFwixs/vJ+J/xqnQ
+	 Prmg1QouCvpqgl0/aQFNMaMgEGgKhWDEz27wS+sULL48K4+GvfJAD7Wkf9JwSS6Bkrpe9
+	 yx3dOPH9MSZ3R+zq6vtxijOXpeCLnSyBLN8PAZIFp9aJ+KHmvlXP3R7kd6k0xhzC5jKXo
+	 pOvo06OfEXg/YYRWEbnyCk1cTibBQMjk/f0LH9quZtYCblyolKJ7L1QxXI5xZ1AsGS9Sx
+	 wRULK1XzntVELvR5wWNatv/ppovlJe5xaKPGlbTjq2qrWY8Nn+yfmDdu8bouf2gABMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121739;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=;
-	b=ZloRQAkhyPDEenU+Gvh7G/hbS8LAXPlVuDh/t2TtKcOor6U9vIaxwZWEveI6ALWxaq/L
-	 VdZoknO9xwW6+tvNf4QinMnhInfHnYxxAe0O7p4Nu0vHULL7tlLpiP87WxqRRCSlDqESC
-	 rciy0mqoEOHu6lQO725lCaj0NOqPPWuW+mLCMkGeisLYS6E/rrrckGtdLGLRGhsV6sTpH
-	 rhS99rTMtPKzbODrLk2geVFnfb7Xeg8RQswSOzGoFY1UO1vUvoUogdEn6PdYbcXaXYzJt
-	 bR6yZBZIG27i8FUH3T0myC/7s7rla/Mf+5Scc2KKOirjLYv0XvMROQItSqxdoGZWv6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121784;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PormgqfD+ZVoqYhCeRQVm5HR4y7J78021FVTb5JKMgQ=;
+	b=aXOqeiDUu21R0AK2rq28BfJY0WXwm2K8iYTi9OTJ8HoEzYhKWzXk5wqjVPUBrdqFpEqn
+	 bEsgQexCDl6CDD/8HtxfRT73pdIYPfx1UZwz80JSZPN0y0ioFs102i/ddgAe1JYmvMeo/
+	 yxk1u+ho3JJNar4zQ/amTCzkstSe40QxYmIcf9xP698yyd4bIJq0Q4LSe/i93PxcMFDC1
+	 T08NoB29o3lkeJDTJR0xC6mbX1NoRRY99fDOs9Df85FsjCBBraFUt9jmiyAwJn6yC/Hmc
+	 sqOekcfpBKkMoSGJYSDQIw3T54A5cuL5q3L1uuupU6ZAcUUxOvmyXvK61RrocPIAoCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9g3GAjB;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mPkTd9E1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46583606A31A;
-	Tue,  1 Dec 2026 10:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46583606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49F2606A31A;
+	Tue,  1 Dec 2026 10:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9g3GAjB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796121739; x=1827657739;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=;
-  b=b9g3GAjBRlwylQ3UYsWuEHoNsvwAF5rLv18vyFDfNsdiCWIEbW43M+e5
-   s8lsN8cf23WkO3iLrTBiKfiFAg5euwOTLoVk9UHGvK20b5zvW3cgqDZU9
-   f/kIFazBKp2ABpjfzDQMwcUuhLghZp8x9H3dDvdxda9F1aEN/HYDbank5
-   6NC42PoH35blEaAQL34aEqmSFwRRHBYxuNnqBwCfuA44HVHw8kAFybdHZ
-   ejK1ordUtVvg0USRpZBWWCwPWa9H0XLCxb/QlS+kCyxazIARbUGIiu49j
-   cTMyksjC97/vswD/exjRFeHySYRsMfvejp7KxNJdQGTRmjf17rqyzoNIR
-   w==;
-X-CSE-ConnectionGUID: BnTB5wSvRqCzmbY2GtDLMw==
-X-CSE-MsgGUID: WDBU5xRPQbS61Erj9qS5UQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4876712"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4876712"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:42:18 -0800
-X-CSE-ConnectionGUID: xphT8zp9So6P4TLoh0FvtQ==
-X-CSE-MsgGUID: bU1KtF4eTi+N/qq1uDka+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13498452"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa006.fm.intel.com with ESMTP; 01 Dec 2026 02:42:16 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id EC9DF98; Tue, 01 Dec 2026 11:42:14 +0100 (CET)
-Date: Tue, 1 Dec 2026 11:42:14 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Shubham Paralikar <shubham.paralikar@mediatek.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sean Wang <sean.wang@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
-	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Arnab.Layek@mediatek.com, Fred-WY.Chen@mediatek.com
-Subject: Re: [PATCH v4 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-Message-ID: <20261201104214.GX953667@black.igk.intel.com>
-References: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
- <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mPkTd9E1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FF2E1F00897;
+	Tue,  1 Dec 2026 10:43:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796121784;
+	bh=PormgqfD+ZVoqYhCeRQVm5HR4y7J78021FVTb5JKMgQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mPkTd9E1Ee9UFvjokm8Jhz6L6wxWvogmyTwQnwfKhSZay7vZcSGdDwKda7v2JacxE
+	 TkFVonagIwXqAcD6A4BPRUi1m2gCLD6DTEq5a2tMbBvtP/bQWFwNEZdWtMuImU3MNs
+	 hN6eM+FTk9mAE2h54UWk6s3cPUPdbjbvX08EAfzE=
+Date: Tue, 1 Dec 2026 11:43:00 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org, Alan Stern <stern@rowland.harvard.edu>,
+	linux-kernel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
+	stable <stable@kernel.org>
+Subject: Re: [PATCH 14/19] usb: typec: mux: it5205: fix oops on accessory
+ modes
+Message-ID: <2026120141-eclipse-musty-9d40@gregkh>
+References: <20261027-llm-usb-v1-0-b9751ddb9c7c@linuxfoundation.org>
+ <20261027-llm-usb-v1-14-b9751ddb9c7c@linuxfoundation.org>
+ <au3qDw094t54vE_a@black.igk.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,58 +57,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
+In-Reply-To: <au3qDw094t54vE_a@black.igk.intel.com>
 
-Hi,
+On Fri, Nov 06, 2026 at 03:54:07PM +0100, Heikki Krogerus wrote:
+> On Tue, Oct 27, 2026 at 03:57:54PM +0100, Greg Kroah-Hartman wrote:
+> > From: Josef Bacik <josef@toxicpanda.com>
+> > 
+> > typec_set_mode() passes a state without an alternate mode, and the USB
+> > and accessory modes (TYPEC_MODE_USB2 ... TYPEC_MODE_DEBUG) start at
+> > TYPEC_STATE_MODAL like the states of the alternate modes. TCPM and UCSI
+> > set TYPEC_MODE_AUDIO or TYPEC_MODE_DEBUG when such an accessory is
+> > attached. it5205_mux_set() then reads state->alt->svid: plugging in an
+> > analog audio adapter is a NULL pointer dereference.
+> 
+> Please just explain here that the code is accessing state->alt->svid
+> without first checking does state->alt exist.
+> 
+> Then make a note that state->alt is NULL if for example TCPM sets the
+> mux to an accessory mode TYPEC_MODE_AUDIO or TYPEC_MODE_DEBUG.
 
-On Mon, Nov 30, 2026 at 10:52:11PM +0100, Linus Walleij wrote:
-> Hi Shubham,
-> 
-> thanks for your patch!
-> 
-> On Fri, Nov 20, 2026 at 5:59 PM Shubham Paralikar
-> <shubham.paralikar@mediatek.com> wrote:
-> 
-> > MT8901 and MT8971 boot with ACPI firmware and both describe their
-> > GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
-> > MediaTek Paris pinctrl drivers only probe from devicetree, so neither
-> > SoC gets pin control, GPIOs or EINT interrupts.
-> >
-> > This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
-> > pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
-> > pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
-> > data to the helper, which reads the "ChipId" from the controller's
-> > vendor _DSD and returns -ENODEV when the device belongs to the other
-> > SoC, so the matching driver binds.
-> >
-> > It also extends the shared Paris, common-v2 and EINT code for ACPI and
-> > for these SoCs: resources mapped by index, ACPI _AEI event interrupts,
-> > fixed-stride pin register layouts (MT8971), skip-listed EINTs (MT8971
-> > PROCHOT), wake-event EINTs, EINT-only virtual GPIOs and bus-hold bias.
-> >
-> > v4 reworks the driver structure following AngeloGioacchino's review of
-> > v3 and fixes the problems reported by the Sashiko AI review of v3. The
-> > full changelog is in the patch.
-> >
-> > Known issue: MT8971 suspend behaviour of EINT215 (PROCHOT, owned by
-> > firmware) is still under investigation.
-> >
-> > Build tested on arm64 with both drivers as modules and built-in, with
-> > W=1 for drivers/pinctrl/mediatek/.
-> >
-> > Shubham Paralikar (1):
-> >   pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-> 
-> Interesting. It would be great if the ACPI experts (Andy, Mika) could
-> have a quick look at it at least.
+Much better wording, thanks, I'll go make that change.
 
-I looked at the pinctrl-mtk-acpi.c parts and one thing that stands out is
-the custom _DSD parsing. MediaTek really should be using the device
-property UUID but if that's not possible (e.g the systems are shipped out
-there already to customers) then you should add them to
-drivers/acpi/property.c::prp_guids[] table (as a separate patch) and then
-use the regular device property functions to parse it. Then you may
-possibly get rid of the pinctrl-mtk-acpi.c completely.
+> > The numbers must not reach the switch either: TYPEC_MODE_AUDIO has the
+> > value of TYPEC_DP_STATE_D. Without an alternate mode connect the
+> > SuperSpeed lanes for TYPEC_MODE_USB3 and disconnect them for the rest.
+> 
+> I think what that is trying to say is that this driver needs to handle
+> the mode value separately with the "normal" USB Type-C modes and the
+> alternate modes, because those values overlap, right?
+> 
+> > Fixes: 41fe9ea1696c ("usb: typec: mux: Add ITE IT5205 Alternate Mode Passive MUX driver")
+> > Cc: stable <stable@kernel.org>
+> > Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> > Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+> > Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> > ---
+> >  drivers/usb/typec/mux/it5205.c | 14 ++++++++++----
+> >  1 file changed, 10 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/drivers/usb/typec/mux/it5205.c b/drivers/usb/typec/mux/it5205.c
+> > index 2ab2ba6a3cbd..00d5bd55e423 100644
+> > --- a/drivers/usb/typec/mux/it5205.c
+> > +++ b/drivers/usb/typec/mux/it5205.c
+> > @@ -92,13 +92,19 @@ static int it5205_switch_set(struct typec_switch_dev *sw, enum typec_orientation
+> >  static int it5205_mux_set(struct typec_mux_dev *mux, struct typec_mux_state *state)
+> >  {
+> >  	struct it5205 *it = typec_mux_get_drvdata(mux);
+> > +	unsigned long mode = state->mode;
+> >  	u8 val;
+> >  
+> > -	if (state->mode >= TYPEC_STATE_MODAL &&
+> > -	    state->alt->svid != USB_TYPEC_DP_SID)
+> > -		return -EINVAL;
+> > +	if (mode >= TYPEC_STATE_MODAL) {
+> > +		/* USB and accessory modes: not the DP pin assignments */
+> > +		if (!state->alt)
+> > +			mode = mode == TYPEC_MODE_USB3 ? TYPEC_STATE_USB :
+> > +							 TYPEC_STATE_SAFE;
+> 
+> So now if the mux is set to an accessory mode, this function returns
+> successfully, even thought the connector is not actually in that
+> accessory mode?
+> 
+> Return -EINVAL in that case?
+
+Better idea, will go do that, makes the code simpler as well, thanks.
+
+greg k-h
