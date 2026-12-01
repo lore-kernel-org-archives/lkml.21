@@ -1,88 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097380;
-	b=slu6LTAbTtHDikaMCPbvwVGzgi5ikqp/zu4aE+Bxoqew7zo59Nhy7RB5S9rGtKUP+o2O
-	 EOAVWX90RJYisKXDeQO6QZEACMTP5diDE9OZde4Erz21QqHUH3Yez8O2SI+OKXfNlfvFk
-	 lRmg0kVcthK4nzm8GRI28hWXiOy/g8LaH90U5o4e6I0ps0y719/DUCNybWYOlw0JVuQ2x
-	 bFgpALlbRpZgJVgrkQxRG+WsuQmgwf7SF03zs42yEWfDpwqMtbhjUSvsery6KWIwe3kbp
-	 pixP8wi7Fc9DFrhGC3r5KUQVMvnksrDRp5aUT9oRFZEcJFD5UCDw862fbNTTJHQ/KFA==
+	t=1796097394;
+	b=pIJu9tYBMDSqYOMJbSbvhDSvXlcrOLXgSEYC6I7MEJLP9AUz5nzJWuiSeKSTvDzRDRnD
+	 0tkaBTGfnhyAuqSefVyHIZDVZIm8sH57lI2FK1sE/fPNMQ9osRTl9sp20LwUQfsh/xB82
+	 XiuOmSFffSVVszKF+u670jQbfY50eyLmjkJP2p/XrIkCdfPNJ1qUAOFuJozgL6UlhVajP
+	 LAPn03QHXLD2DP5Zbi/Y19JPsrMSba4DqbZkoFxKtp06IIHG+9LOwbCTMzAamcpNK712a
+	 64H15aDJMrEuzTZF/bwIAlW++bs76v8CoG33/OBEziz/qn7t7BD3dpNzMvJ7uEJ5coQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097380;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Rj4iL4m6WaEX0TfsgFHCGG/m7Q33mPmfnAsog3dby7g=;
-	b=Rp5fxuxSTH+nuquzAvYndM9plv1LxooKHXXBn/Wkx/Wm27bsMHYLEOJ41I7oGYi6QvEJ
-	 2RfgL3lyTD3SpfFNp5WOQk8I74wZUKB7I/yjUn4zPbmAlsJX1V+f2gc/j8vozFDa6JSSa
-	 u/kXDCLtXrimES3LWYlt6nLQX9LlgH2vXRn8f1NohXAFacEX1K2xZde1ZfFYYeL1U9fy0
-	 C1nofhyHVit+XbJDyJvN7+fEsDtRqb+WfppAEVIQUh6OtQtYR7jrv9nk5kMU74l/cbny5
-	 bOtBd3d+Ai7EzoxG6EhR1oQyEiPmvfz6QGK8d70N78TIi88hobnlsQECwKG8wpBsbyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097394;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=mSlz1HqyNR2cEULjCpHCA7fAga87X17sGf8xbuGAz6M=;
+	b=3Wn9A/QWNFyHJ6m2QyE0WaO01oVbot+xJQHWOOiuWTub5TBzI1ayAmWAjNuQCF+xe2cd
+	 Bhng33BG10fD5aMJpqhFOgAGUYEcynXsp2Pv9ENa9R2PX7KhrPCaKMoPcptoWWUO3M14M
+	 J7aoqWjF93VAor8fU/mfiod44FAmdmWU0hr52lZeyn6YrYpTrJ6UA3YvpogStzfRjP5BM
+	 HLrPw0i0ZJkV9N9HKT/PB/D1nT7n3DYB3bptqpe8/hG4GX2JEP/L5qV/hyp3OM216ktBT
+	 4+1vXl8U8PH+HIi8K6OIaVozCJvsEZBQptDjVSHtHJWicu4UFoFGZwaWs2cpbBkdbVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vWGNONUw;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3fKG16T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D67B606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D67B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E12606A31A;
+	Tue,  1 Dec 2026 03:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vWGNONUw
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38699cf08dfso15524963eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:56:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796097379; x=1796702179; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rj4iL4m6WaEX0TfsgFHCGG/m7Q33mPmfnAsog3dby7g=;
-        b=vWGNONUw1k40Hjn1v3/vBvtC12unjCbFOXKbtuJFtFiE/v7r9NaTBBYAW7FAuE8kdB
-         lBYtoNRdQh5D3irImtpO5RMyyc+Uq1FTA2Ji3dvdjB1606kqH97RBhrUUNHsGPgyM1ru
-         aGDrqMlMDLjHNA9tOp7wYQ1R9eKA7oqT7BdebyrOy/rQ6EUiMVRpGXuh1zBNuawiWHis
-         mTAF7qCjf4lmN60COET7A5OQ9Ug50MWC7GaNfjX0e1waJHRexzRyL1uZICkrp/mQe8FB
-         mG4gIPtsYOiWmZzoLAwVRBUTVqxIPq3ukCTVvSTV11Hn02SADx5EtSO1ZNngg8n2zQm+
-         +wXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796097379; x=1796702179;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rj4iL4m6WaEX0TfsgFHCGG/m7Q33mPmfnAsog3dby7g=;
-        b=yDB8LiznKCOH1kaF+cAZPmTQ+VK/0SE/b9wKmanfZfAc9Ev0ADDzFmy+arxP0Jasri
-         ixbO1B4aae+FspWMe5ICOSCoLz9Bl4k9RIJOt8ImsJSbLji1sRqDiwBm//sz0eeX9+rV
-         gnZBz0/g4+PV0Xl66YUZ5urRLgOTBn4cc05qF9hsI9gf9WuQ+9TXr97ann41xLqSU2sJ
-         3XDa4AeL10vryyEco+XKCVdN6/vHYR1U67NUT8leF52GJ86wYPErKIiiwM1NO3cPaub2
-         sGhuPguXplWv/fQt6kBz2RfktwEajRQyVzHT5HEgVfURdvHJquPDIsbApJ4LzS5RrgVm
-         iZ/w==
-X-Forwarded-Encrypted: i=1; AL+hErEuis8qglO+RAvSBYANRqzHrDKZ4dODW1l0xQZJAsCfz9YBCIEdRLZlcHc2MBkr+OLZU0hXtk4HHJQE4Zc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ATPcvbSPHSdpQ1r1mY9xnIPkRp3aIITVhRZRQj4mnXe6S2XR0
-	XK6WsSMYOZ9cjoIygfghr2DPQmzTxCfI3ts8TGo6P1R4jeK6SFV3ge/0CXM6ag==
-X-Gm-Gg: AZFdTZfFvhkwuRO0gpc+qAxm06bfv0LTXKJgOBazXbuxI/KX2qPoT0AqUL6IQwGozSo
-	5BKnvKk1wyLEfKypKdefmbwn3oxLcfkIBckbdhPbNLkOJI8igJ+MUHNjocogqj7N/cpACMBsa1C
-	W6Ay7znCby4HaCpf/YCsSr+OLMMl7vW66jhg4TsTXKVb/0ng05IIui2ECk7z4F41Frl0j987RcB
-	+glwSC2sCQjoQDwQZ5hT0R5ln30IWYdBYiRbSLr3daJ9+nIJgADBdSBsWM8hG9aSbtRDw/0VQj4
-	X5FfBVQdQcmua7JVRPu9UjF6z53jnOKpY9VuujDDfYAL8kKN87DA6Z2OyBOqNHLsNveNWYU1N46
-	ZpqYdDpWfP9shlAMZU1XeMvmbomJP/D0Z91Vg8yr2a0jFM98lfh5GvEojCCVqVwrCW3M2BDk4N3
-	epjtmOyswyOgTv3WAShKrPpCA6ua4xauExvTWFpydodm/DuHOnYiQPqrIJjtFNlqGBHF7b1jxqf
-	ufN6uWfW2bDcqEE5bZ8ls4dW38ExS98RI50xVJjWlkYlAb0JO8T8zTBmca23LZiO2tLtdZTuZmk
-	2BTa9408uVTUFvcO0eqDguLiHvX/WvI8c1XUjhaWyjHu1FsaH63GmUtidgqtssEey+ow43uE
-X-Received: by 2002:a05:693c:8210:b0:386:b0f2:fb1a with SMTP id 5a478bee46e88-386b0f2fbbamr27919594eec.18.1796097379422;
-        Mon, 30 Nov 2026 19:56:19 -0800 (PST)
-Received: from [10.0.2.15] (KD106167137155.ppp-bb.dion.ne.jp. [106.167.137.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm46500319eec.2.2026.11.30.19.56.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:56:19 -0800 (PST)
-Message-ID: <24c590d4-96cc-4c8d-ae2d-d6435690d807@gmail.com>
-Date: Tue, 1 Dec 2026 12:56:16 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3fKG16T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC2A1F00893;
+	Tue,  1 Dec 2026 03:56:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796097393;
+	bh=mSlz1HqyNR2cEULjCpHCA7fAga87X17sGf8xbuGAz6M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=g3fKG16TgCmFBgjvU0bAkXxwvaeq81ldgMMODv26jLCxQ0qI/gcjiV9gVbLNamsa1
+	 e5cT/4Im6V3C15oHhOuf22rngBroswFpgthcV5EZmjR/L0MJ83PiBjH1Hlpj7g+n31
+	 2U5HnUUJ5eU1WKL4Ma5ifny/yL9Gaci1soanhlDVVZM5jOzMye6bCvTB6c3cWbQSMB
+	 rsbUi9kvjeDeAh+PfS4XSeksG1C2spMpVyXqOUIVGcOu0lhV1kkQepY21aQ1AXBZxb
+	 JhP4xNbhwEc96JMqRyKzOraL6a86J6VvlKZ/xAxhiB/Xdi0irvZmm5cFiKGWyPI/X1
+	 dECfgC87b+6TA==
+Message-ID: <1c10ee0b0af0c0656ca8d6b972d7e077238ac688.camel@kernel.org>
+Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+From: Allison Henderson <achender@kernel.org>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: jgg@ziepe.ca, leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+  kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org,  linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com,  linux-kernel@vger.kernel.org, hdanton@sina.com, 
+ syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
+ stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 20:56:32 -0700
+In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+References: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
+	 <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,74 +66,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] docs/ja_JP: translate submitting-patches.rst (patch
- body)
-To: Akiyoshi Kurita <weibu@redadmin.org>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261128050834.865751-1-weibu@redadmin.org>
-Content-Language: en-US
-From: Akira Yokosawa <akiyks@gmail.com>
-In-Reply-To: <20261128050834.865751-1-weibu@redadmin.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Hi,
+On Sun, 2026-11-29 at 17:42 +0800, Aibing Chen wrote:
+> rds_ib_laddr_check_cm() destroys the RDMA CM id it created while
+> rds_trans_get_preferred() holds rds_trans_sem for reading.  The bind
+> path then takes rds_trans_sem and afterwards handler_mutex in
+> rdma_destroy_id(), while the CM callback path takes handler_mutex in
+> cma_ib_req_handler() and afterwards rds_trans_sem through
+> rds_conn_create().  lockdep reports the resulting cycle.
+>=20
+> Queue the destruction on rds_wq instead, so that rds_trans_sem is
+> released before handler_mutex is taken.  The work item is allocated
+> before the CM id is created and owns the id until rdma_destroy_id()
+> has run; if the allocation fails, the address check fails with
+> -ENOMEM rather than falling back to the synchronous destroy, which
+> would bring the deadlock back under memory pressure.
+>=20
+> Deferring the destruction leaves each probe cm_id alive on rds_wq
+> until the worker runs.  rds_wq is an ordered single-worker queue
+> shared with the rest of RDS, and each pending item holds a
+> rdma_id_private, a cma_dev reference and an ephemeral RDMA_PS_TCP
+> port, so an unprivileged bind() loop could pin memory, exhaust ports
+> needed by other RDMA users (NVMe-oF, iSER, NFS/RDMA) and delay IB
+> device removal.  Bound the number of pending probe destroys with an
+> atomic counter: rds_ib_laddr_check_cm() returns -EAGAIN once
+> RDS_IB_MAX_PROBE_PENDING (64) destroys are queued, and the counter is
+> released on every error path and in the worker.
+>=20
+> rds_ib_exit() flushes rds_wq after rds_trans_unregister() so that no
+> queued destroy runs after the module text is gone.
+>=20
+> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dccdb5058c3df2d94811c
+> Suggested-by: Hillf Danton <hdanton@sina.com>
+> Suggested-by: Jason Gunthorpe <jgg@ziepe.ca>
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 
-On Sat, 28 Nov 2026 14:08:34 +0900, Akiyoshi Kurita wrote:
-> Translate the sections describing the From line, explanation
-> body, backtraces in commit messages, and commentary into Japanese.
-> 
-> Preserve the original patch examples and reStructuredText markup.
-> 
-> Signed-off-by: Akiyoshi Kurita <weibu@redadmin.org>
+Hi Aibing,
 
-Reviewed-by: Akira Yokosawa <akiyks@gmail.com>
+I'm presuming this patch must have gone out by mistake since it looks like
+it still has build errors, and doesnt cover the findings from the last revi=
+ew:
+ttps://lore.kernel.org/r/d83709308a038467b3a4849d814978b84328d2bc.camel@ker=
+nel.org
 
-See inline comments below for suggestion of changes in the original.
+No worries, just send v5 when it's ready.
+
+Thanks!
+pw-bot: cr
 
 > ---
->  .../ja_JP/process/submitting-patches.rst      | 112 ++++++++++++++++++
->  1 file changed, 112 insertions(+)
-> 
-> diff --git a/Documentation/translations/ja_JP/process/submitting-patches.rst b/Documentation/translations/ja_JP/process/submitting-patches.rst
-> index 49beeee915a1..c98ef4b5b527 100644
-> --- a/Documentation/translations/ja_JP/process/submitting-patches.rst
-> +++ b/Documentation/translations/ja_JP/process/submitting-patches.rst
-> @@ -780,3 +780,115 @@ Linux カーネルに貢献していることを確認できれば、黙示的
->      Subject: [PATCH v2 01/27] x86: fix eflags tracking
->      Subject: [PATCH v2] sub/sys: Condensed patch summary
->      Subject: [PATCH v2 M/N] sub/sys: Condensed patch summary
+> v4:
+> - bound the number of pending probe destroys with an atomic counter
+>   (cap 64, -EAGAIN above it); the deferred destroy leaves each probe
+>   cm_id, its cma_dev reference and an ephemeral RDMA_PS_TCP port alive
+>   on the ordered rds_wq until the worker runs, and nothing previously
+>   limited the backlog (Allison Henderson).
+>=20
+> v3:
+> - allocate the work item before rdma_create_id() and fail with -ENOMEM
+>   instead of falling back to the synchronous destroy, which would bring
+>   the deadlock back under memory pressure.
+> - free the work item when rdma_create_id() fails and drop the now
+>   redundant fallback in the out path.
+>=20
+> v2:
+> - move the workqueue from RDMA core into RDS, as suggested in review.
+> - flush rds_wq in rds_ib_exit() so a queued destroy cannot run after
+>   the module text is freed.
+> - add the Fixes tag, drop the Tested-by tags.
+> ---
+>  net/rds/ib.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+>  1 file changed, 63 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/net/rds/ib.c b/net/rds/ib.c
+> index 4ea9838d0..b83220de9 100644
+> --- a/net/rds/ib.c
+> +++ b/net/rds/ib.c
+> @@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, uns=
+igned int len,
+>  }
+>  #endif
+> =20
+> +struct rds_ib_destroy_work {
+> +	struct work_struct work;
+> +	struct rdma_cm_id *cm_id;
+> +};
 > +
-> +From 行
-> +^^^^^^^
+> +static void rds_ib_destroy_id_work(struct work_struct *work)
+> +{
+> +	struct rds_ib_destroy_work *w =3D
+> +		container_of(work, struct rds_ib_destroy_work, work);
 > +
-> +``from`` 行はメール本文の必ず最初の行に配置し、
-> +次の形式で記述します::
-
-In the original doc, there is only one ":".
-
+> +	rdma_destroy_id(w->cm_id);
+> +	kfree(w);
 > +
-> +    From: Patch Author <author@example.com>
+> +	/* Matched by the decrement in this function. */
+> +	atomic_dec(&rds_ib_probe_pending);
+> +}
 > +
-> +``from`` 行は、恒久的な変更履歴において、誰をパッチの作者として
-> +記録するかを指定します。``from`` 行がない場合は、メールヘッダーの
-> +``From:`` 行を使用して、変更履歴に記録するパッチの作者を決定します。
+> +/*
+> + * Bound the number of probe cm_ids pending destruction on rds_wq: each
+> + * holds a rdma_id_private, a cma_dev reference and an ephemeral
+> + * RDMA_PS_TCP port until the worker runs.
+> + */
+> +#define RDS_IB_MAX_PROBE_PENDING	64
+> +static atomic_t rds_ib_probe_pending =3D ATOMIC_INIT(0);
 > +
-> +作者は、``from`` 行と ``SoB`` 行に組織名を追加することで、
-> +自身の所属組織や作業のスポンサーを示すことができます。例えば::
-
-Ditto.
-
-And I guess your uses of "::" are the right calls.
-
-Please consider updating the original doc (as an independent patch).
-
-Thanks, Akira
-
+>  /*
+>   * Early RDS/IB was built to only bind to an address if there is an IPoI=
+B
+>   * device with that address set.
+> @@ -411,14 +436,42 @@ static int rds_ib_laddr_check_cm(struct net *net, c=
+onst struct in6_addr *addr,
+>  #endif
+>  	struct sockaddr_in sin;
+>  	struct sockaddr *sa;
+> +	struct rds_ib_destroy_work *w;
+>  	bool isv4;
+> =20
+> +	/*
+> +	 * Bound the probe backlog: each queued destroy pins the cm_id, a
+> +	 * cma_dev reference and an ephemeral RDMA_PS_TCP port until the
+> +	 * worker runs.
+> +	 */
+> +	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING=
+) {
+> +		atomic_dec(&rds_ib_probe_pending);
+> +		return -EAGAIN;
+> +	}
 > +
-> +    From: Patch Author (Company) <author@example.com>
+>  	isv4 =3D ipv6_addr_v4mapped(addr);
 > +
-[...]
+> +	w =3D kzalloc_obj(*w, GFP_KERNEL);
+> +	if (!w) {
+> +		atomic_dec(&rds_ib_probe_pending);
+> +		return -ENOMEM;
+> +	}
+> +
+>  	/* Create a CMA ID restricted to IB devices and try to bind it. */
+>  	cm_id =3D rdma_create_id(&init_net, rds_rdma_cm_event_handler,
+>  			       NULL, RDMA_PS_TCP, IB_QPT_RC);
+> -	if (IS_ERR(cm_id))
+> +	if (IS_ERR(cm_id)) {
+> +		kfree(w);
+> +		atomic_dec(&rds_ib_probe_pending);
+>  		return PTR_ERR(cm_id);
+> +	}
+> +
+> +	/*
+> +	 * The id is destroyed from rds_wq: rds_trans_get_preferred() calls thi=
+s
+> +	 * function with rds_trans_sem held for reading, and rdma_destroy_id()
+> +	 * takes handler_mutex, which the CM callback path acquires before
+> +	 * taking rds_trans_sem.
+> +	 */
+>  	ret =3D rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
+>  	if (ret)
+>  		goto out;
+> @@ -484,7 +537,9 @@ static int rds_ib_laddr_check_cm(struct net *net, con=
+st struct in6_addr *addr,
+>  		 cm_id->device ? cm_id->device->node_type : -1);
+> =20
+>  out:
+> -	rdma_destroy_id(cm_id);
+> +	INIT_WORK(&w->work, rds_ib_destroy_id_work);
+> +	w->cm_id =3D cm_id;
+> +	queue_work(rds_wq, &w->work);
+> =20
+>  	return ret;
+>  }
+> @@ -542,6 +597,12 @@ void rds_ib_exit(void)
+>  	rds_ib_sysctl_exit();
+>  	rds_ib_recv_exit();
+>  	rds_trans_unregister(&rds_ib_transport);
+> +
+> +	/*
+> +	 * rds_ib_laddr_check_cm() may have queued rdma_destroy_id() on rds_wq;
+> +	 * wait for it before the module text goes away.
+> +	 */
+> +	flush_workqueue(rds_wq);
+>  	rds_ib_mr_exit();
+>  }
+> =20
+
