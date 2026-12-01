@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132681;
-	b=FESFhraL+fxTA7aT+ykqtrhFDOvH/7ZSRsj1dhhsr9JXYR/I4hCa+b1ULvhb77Hb45hU
-	 kmn48SuqUl1ur3JK5CtVrZNmQ2TfLTLtyuXeLMjBtTzsyajxUrNPKKFizfaTtPxJe0xW0
-	 otlawxE4FKAhJJy/Y+NGiS6kVhQrL2QKFVlDvimYplk2nw23B/oY6GKtbLUgNs06ozoSR
-	 d4SAs1z5qIUkbC1Kogmk++foAbR2i0WWWL4kEkwl4pU78uSpAn1TGDBaa6mBePutclCmc
-	 UgZEV4ZWKVzYQVA8m9MuONTwRNjRqtJobEsiywkRrydWUQOc/OOPLS6RjD4uCvYXWIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KW6WAd+ANQsElm8m8NhJiqG+vnAzqDTWhpz/EBHT6nM=;
-	b=tEcO4MM9KovvCuME0YvP9AWN+ZMLAuafSgx+y4p8fsIZI32wSsXQG5HH25U92wnCnN5S
-	 Iz/Hem9ScbyHtYaKwHfVTwLNJIgH3mK5c9wJmhtoiASqxyuVAdmVWUwVAInZDWJme6FIY
-	 5reYo96Np4yvy01kTyILotc6i3rzJzulwnL+nXYObgCJtp0VM9ynhN1wZXyOU21uUbJY/
-	 1+rwfnXdISMtAI588Z7qA5GEFr4paU/1T0rkWB3sI7NQVYuDOYY7WhO7zSLuhFcGjvBlq
-	 WJR745agElH2XclmD/xULwzvEXHxFd4KL3/sC+Xgzv8iD00dGWpu/yNI8b1Qa7sOMLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRFyLFB1;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.126
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796132682;
+	b=kn60gPw6HRWJ7C7cSeUwO8zHNUfi959+TZeCQw90iLWbRXxAG87+PUrlmI8JBBDyl97Y
+	 4uTiujPtzd0waSCC9wqPlOvUa5mmBB7rgqk1HGBETfR7tZMRQj8RcbEJi6C0ft/gxdCDy
+	 iRn3ME1RYjlSzOH7Z7eSKVfHAsQ8T0Wyd+g/Whx1O+nFLpD6+HFjzNYjRGU7MivmsAdg7
+	 azAGs2fmVLo87MBtdP5HtSvJih4ZPIL9h0AWZ0r8Kw6N2gNq9F2Jea6H76R1VWX77j1Fx
+	 QqgZEEpQz+2UxIao0DbnSqhchWmXfl84VsQanQYNZr9kn4MKD0jnWWMHmJkUKGtPtsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132682;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4a2ri2hudZnKeQJe/lqy5/G/mX/1srsTlugu30GF8Vg=;
+	b=gU9EOgZSeh6ekRmOMlmbgHik1PHuz1zgSkWXEzrUQVtZRN5W0kN4MLgwPwQtzikR4VMS
+	 X/BSW6SVjAZg6n++hx1WBTZM2gqhfQNX2wiUFZEgRsVEdPZ/EPGaQk3YQ5Jn4z2VBwqIu
+	 KwRIDw6eXz117lupANlp4bJau1/lfUSq2GvBarE8V3LxnftzSjvVUxaImywYCz/bq0Gbp
+	 nHF5YvMkHUvVk5K06g/XXKm50KLwIieElWboh9erd82ugiQhbR7g9sRSFTvKrYH5aB7rn
+	 L/kuQZ77fBmc1Rn8R+ut9ey/3ai1r8rEOmDRHtpeJsau3u6nxyzCgUZbdOZ3T2LxRSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=TuJntxwh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.126
+Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021126.outbound.protection.outlook.com [52.101.95.126])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC44606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:44:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EC44606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC0BF606A32E;
+	Tue,  1 Dec 2026 13:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC0BF606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRFyLFB1
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso84515575e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:44:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796132679; x=1796737479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KW6WAd+ANQsElm8m8NhJiqG+vnAzqDTWhpz/EBHT6nM=;
-        b=BRFyLFB1uv3rhoYF9kAlfYVdvfuutz2PhGWnKuy1pxj+I96TlTZZfZVNRUo7tJuZvs
-         EOri7V+PneQZercyn5KVaYFjCvuVxFH5U4c19j5GCcpsklGNps+2UAaLmfCRw6pnm/vK
-         7sz8uD8+wlxHrM2NJDqbeYZbvw8XA1Zr1O/Isu6VHop/INJHhkrQtEy21JqPVQJujo0m
-         sflAdPBm1qJQBN7v3CtLU8SUJkq1TJrs/kcZjv9Vkuldb+bJuKTr5OTaCIEyeKfeM8m+
-         HlJ+MPujMauIgAkKLZUki47Sr5Azp4juxnFIA//toYqG05aXPHFYgcjChf1oHVid80rG
-         T8Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132679; x=1796737479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=KW6WAd+ANQsElm8m8NhJiqG+vnAzqDTWhpz/EBHT6nM=;
-        b=HGIBSWc1ieJ0EgAzD8hC0nRnU0sF9w1DKd3Sb6j50q2HjoHpMcoEXhattDmF2j5H4V
-         TGSjBQ0AsJUVP8wzMjkW+u49ZZdy/IwijMHQ7A0lyyb0lQH6pBLeEuj6OwayPOnrp36S
-         BgtJSKthKZyIOTRfhwWJqHzvKjODrnk9a7XEsiCtaGnGRTxVwVzrIu2U2soGDcTmjATf
-         fWUOwzL6SR27cnEF/nuvX1H/BT1GY67GDyHY/Ds3AYUv8ulVGcGgjEjgZn+22FATOsgX
-         mUTBmCzlYhXmJJErmcMIDzFPDyLQfrdg631RKH5JnZeVXJHpwSsm6obOpZry4nfNYq0Z
-         PORw==
-X-Forwarded-Encrypted: i=1; AL+hErHoGyB+Zq8DWzbCOZIXm1tKuQJqWpEJHhNgwTlZdPXdNiXyxQyPmPyN16sQLDwzgxhnDtvezxTmBW60XVQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Hs6fJmWp0DzFd/xRJ7X+jXIkONl7w3xkxg7FVnrcINwMtudmR
-	a/DZhAqZxUgK0tosP0CkpjSzH4PctWNFmPXQssRzo9WWfwvsPcdRPjm7
-X-Gm-Gg: AZFdTZf8xoTxFfjraW7RcWxfqEzeRkqQrqJS4WrjXCcfX7Yk4U6q9eWX0h3m+lqwCEj
-	G6//1o+kjfH5tQLov8tSHE6EoulxzJz6EQEzdHaC/mBREw/zJaka0Eq6c3dTIyCIfMXOAfCqL9A
-	j6hMdPp5+nj7TPgHVcNO7WHg51pR5NmgD9crpJKfpfTQUOXNAfUjTV/uvzGoRyrM8EPU21evoxV
-	zECu5xPfXgY1ZDIFyCEGlZ124EXJPdrBIGETLzhjosNcBZSkjy1Xn4f70+yBt7rGCWuznx/DXs6
-	XCJRQ5XWliW8DFjNPVUiTT/NXYVGJHdXAd2d27GcJf8VU6ykQwe37sNDSeJ0fc6Ogmq8mJ5jcqI
-	iI3dySJYWrghANuGhGk0Yt1rcH0eXfxSUoirzKafGNXWjr0na3l3b4MfwSS/FuUoNWGLQTezj7K
-	/4k8ABBRbn7f3gYNyKgnkrXekk5VJNhOrSj5VwtgakpKLYRcYZp9ZIn5F1ZAciCEU/oPkmuA4hi
-	ZAxoHjo8cFXVTfT8i19ChEaAQh55dNVp7VILlKhDhE2uOfBDGy3v5tGmaxtOl4HOH4sMvMqLQ1/
-	4SCQp4kq+S6IPHaj3treoYwLju+ZgKDLBZd+CnJLUFCUqgRyqNazAyRnwkB+ojBFj3hPMTz39vS
-	Keu5RWA/z1DEMdMIp0w==
-X-Received: by 2002:a05:600d:6510:10b0:4a1:811c:8078 with SMTP id 5b1f17b1804b1-4bb8881de57mr524383845e9.26.1796132679116;
-        Tue, 01 Dec 2026 05:44:39 -0800 (PST)
-Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm70195987f8f.4.2026.12.01.05.44.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:44:38 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v6 1/6] net: phy: mediatek: move MTK GE SoC registers define to dedicated header
-Date: Tue,  1 Dec 2026 14:42:02 +0100
-Message-ID: <20261201134415.137116-2-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261201134415.137116-1-ansuelsmth@gmail.com>
-References: <20261201134415.137116-1-ansuelsmth@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=TuJntxwh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XcBVRGQQxEhHGMfVwdWWPFurjePtf9AizObmCJA2xRB47iJiF9mOd2MO8WbTvh5Te3OmYYmhwN43xyOQuclm95KiSV7EQ/JCYow/t8SUQwvXtlFN8SByOl2DTN6ULkJejgc6k69mt0KJdf5+8XhP5q1SJXJtRdEua/muvmyG1y8oe6BaNo8wE1ZBLDyo2TFY52JCG4+vVrdFIinYz794fAD9QukUzc7fmNO9aWfyuqmxvaeQAcYokO5VtV5vy0Jnw/io6+sDRjqFCLKb8IlA1T4HvceOA/vjKrWZGXyhws+JSNmdu+GTj2K0JegYU6JnUJ02VcDPGbgHtRKpSkhOSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4a2ri2hudZnKeQJe/lqy5/G/mX/1srsTlugu30GF8Vg=;
+ b=fPD2mJIBXC4ftI7RBAByInWlqpp/R0+6LNVyEhl8BKQkHipKZpoZtPZ9oZCJ0gj+Dd89WEPS8nPUuk9rMyNcR+dzqa9KHUG0mSyE1DNvMzmA9HqgCRr498S+O91/e0JglCxACr2IQsxF0m5Inaec4BwYNUJYsr5nuRg1rTKIQmarBhFgEubUm+hOFEFitEc/0TDmThaD5N8HibkkLRv9xJPb4hU88TqGErSnQQ+qVROZavFyP030kDPV7GZkEmtnddv92hfUW/8QcXzH3CcPj3G6mr2XMWUOXPy5dkbP0ldsk9FLLfHBHLm6aeXiSXbrhsoo3wcFrPle6J4kVxGXtQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4a2ri2hudZnKeQJe/lqy5/G/mX/1srsTlugu30GF8Vg=;
+ b=TuJntxwhMuKSSXFCOa3ckwUxtlF8Cc6DvCjn+OaOgAZHHsgDLYEkpVs5ra5YRLg4tBFRzT2POBOWPej8stOptVrqWYJsOKJPod0TNip5eWQjWHab556BIPvBCI0E24cye5YpSP0iw/mgTkz/p/soFq3FYwZfwn5Q7O/7TfS7wz8=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CWLP265MB5425.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1c6::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 13:44:36 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 13:44:36 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 13:44:35 +0000
+Message-Id: <DN9FW81IZFC2.1018M56RVFGOL@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: <phasta@kernel.org>, "Gary Guo" <gary@kernel.org>, "Benno Lossin"
+ <lossin@kernel.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
+ <boqun@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Andreas Hindborg" <a.hindborg@kernel.org>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
+ "Danilo Krummrich" <dakr@kernel.org>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>
+Cc: <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Gary
+ Guo" <gary@garyguo.net>
+Subject: Re: [PATCH] rust: pin-init: document self-referential feature
+X-Mailer: aerc 0.22.0
+References: <20261124-dev-pin-init-doc-v1-1-dd0a3eda9018@garyguo.net>
+ <771a56496a50fc1e8bed77b45b3aa77feedca77d.camel@mailbox.org>
+In-Reply-To: <771a56496a50fc1e8bed77b45b3aa77feedca77d.camel@mailbox.org>
+X-ClientProxiedBy: LO2P123CA0107.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:139::22) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,768 +105,305 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB5425:EE_
+X-MS-Office365-Filtering-Correlation-Id: 661eba16-6ebf-4fe4-342b-08df4fb13d09
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|7416014|376014|921020|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261022075727099003|18002099003|22082099003|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	wpmg2hzAhtA4qnai/EKt0sxYrbCl0TGFBrLJZcWCLip2iDRgKNXHNoHEY13NOMV3LzE0fMPEiTw1fo0C3gZxs3aqgSKweuh0AIArfvZ/YP1bkn6Gd9sheHp+hDxgxT1VZhizLKHp72PRpC+Bmycpxoiy4zq8OnRXDrdhxrDv8EeHq4WwhdSI37+Kz93S0Hualn/TrLFUlLa5stlnWQJVdWuR1d3SB3OMgshNINZlplxSz/mLjV6FW7Pv8jHgPD261xRkUBD81ZpiG8pbGHSVZVdrUajBAIYpA1hclDYdlYbkOwv1hyYb+mdXsVtHTEoz3uMm2IOZtjPAsBnKJSEudCSATd0myw4RDmGz9yGs2BRhPGEZ5fFFp3M7u8t+ZQrYNGqOIyuqouB912t4KfRfS0XHkxwqXeVmMgorTGodV/SBL3j9E/KSvy3dRFf01/5njdWH2WDeKpyvPYkLjbecOtIRJ2APOt5vpiW0YQ5EAi51wAG2l/G5r/Ai8MEbyrMl1c+fvZe9/AFkdZSMXxbctQgQqHCfi8/mFvFrrqkA3ga0gzSmpoL8wVROpj6GcGc2dNfuRDUzhN31S48YIuUfkEOrPbgMaTS3fPuUsEiAjCzJxMqGqpEFqnj70hvKV1GZ3wzL94y7v2h0TroxUo6IOLJiXERF4KXghIxHWL0kUy2Pg0YaY3WNt6whzt+gXUaX2CXDB19PsF7ajFFut5ptJQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(7416014)(376014)(921020)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261022075727099003)(18002099003)(22082099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?azFvYUNNTnBoVGlGWCtNdEovOGlZL1ZkZE0zVkduSkVXT2M1eUNBbW1qeFJv?=
+ =?utf-8?B?M3JnT3J5d2Yyb1BCYVFCRlZKUmpndTRnNXRLcG1hQW9mY3BJczZQam1wQUFT?=
+ =?utf-8?B?aWFLZTZoWjBJTVFOdDduWmk3V0Y3YitVTk8xVGE0YWRVN3NPSmpiZnNQajFp?=
+ =?utf-8?B?S3FVRENWZzlSV0l4OVVYV0RxRlBBdnlrbE5uSjZwOTVpNzFlVDFpR1djbEZK?=
+ =?utf-8?B?bXRocCtrQUhTVUpMM1cwR1g4dnBTT2t0ajVxcEl2bWtCSjhWSDArOEJvc1hy?=
+ =?utf-8?B?eUdYbElmUXdaeXlQVktMQU1tZm9GRVg3TVE3VTJCclNBQ3ZGYkR5UWEwM2tP?=
+ =?utf-8?B?UXpMSVFUcjR2TmJ3bkJBeXZ4NGtlM3MxUmw2VVViYXFPajZkV284bk1ySTdV?=
+ =?utf-8?B?WmpRd1BDd01iVlRHbStxLzIwVTM2dXdncG05eGlpNU5uMkt1MmpZalc0WStM?=
+ =?utf-8?B?aHo2anhRcXF6Z3kzSVFMM25qQlg0a2ozd01vZTBkVEtTZDZ2aXFsU0syME1Y?=
+ =?utf-8?B?TzFhYmROQjAwdXhXWGVaaDBuQm16WFgxd3Brd1dONklPdlhuRi9seHJpc3Q2?=
+ =?utf-8?B?Qk1MaGw2OFIzWVJDK2Vwd2RjUEMyeFlCYkt5YzB0RnBRWU4yWVlXZlI5VWxP?=
+ =?utf-8?B?ck9HRFRnWElqZE1mQjhGVnIzSkRKUS9jSy8vd0V4MXFvbVp4TGRWRnFVOUh1?=
+ =?utf-8?B?VEk3SHMzY2pPSDBGQ3NWQVBjb1RpZWs0VElQR2poMjNQOTRML000SE4xK2NN?=
+ =?utf-8?B?MEpsY251SUpxNTJaT2N5NG5QVGZzeXFPd2U2dVZFeEY2MU5mZnlzN2d4cWJR?=
+ =?utf-8?B?cDNlSndZQXRBOEZUZ1ZCWjlqOUxMcnUrOU13bEY5emlKMHZpanBRQkdrVG04?=
+ =?utf-8?B?TFpKQ2tiYUE2akZ6eDVTT1ROZk5ZaVFlZWQ1RHhTL1B1QjJrcUtqeTUxblNk?=
+ =?utf-8?B?Qmg2NDFQa0htcjF1VXZtQzJURlB2SjRLWlEycmhJbFZkN2gwQnMvNldrdHpR?=
+ =?utf-8?B?eUJlcHZzdE1HVkx6dWFPOTVsWFBLUzkyMjFGQmI3bEc0RDJTaHJ3N3oxMG9x?=
+ =?utf-8?B?L0J4UkJReklDZi90RExxSnN5SFU0ZnFHOFJUZlg3anZQc3dMckNuWENiTlp3?=
+ =?utf-8?B?STZCcm5VejBjdEtOWkV0UE5NUEc4OXpyNXBDV2xKZlozSHZPdTdwWHNiM2M2?=
+ =?utf-8?B?RzB2T1VzL3BDSmJOcVhUdTlGcmZxOC9meE5NeHlNK3J5N3NhRTFTTisyL2NH?=
+ =?utf-8?B?T29PTllkRk5FRDg1cFhScHg4endOY3IvQW4ySUNSNHRsRituOHk5ZWRpU1N6?=
+ =?utf-8?B?ZnBENW5BVkZKclFjM2NHUjNmQld3Slp4VUdvb1lybU1ZYk1BeWdYMnRrclpU?=
+ =?utf-8?B?Qi91bitXeDgxdVJObzRVQ0tKOFNQWEw1cm1lR05iemNyVXRSSHJxQ1Rqbm9L?=
+ =?utf-8?B?L1F4THFtanZROGVoKzhER0R2a0tUcUsySVJQNlYxMXFYcDl1KzhjRkpsbnp2?=
+ =?utf-8?B?YzdtZ3hFbFcwbGpIS284NHVDUmlnbjVXcU9TTHpoVzRlcVhzL2JzemIyc0Vs?=
+ =?utf-8?B?UGlSK216ZjhUYlppdE52S2pZRm1MY1JJOXhYbzQwM0tQRDhTTzZ0TkU2cHFw?=
+ =?utf-8?B?QmdBMkpnOEJ3YjFWYkkrbUtUNXV2U29WaUJwSDhaVlhXMzg3UkZTc0llMXFv?=
+ =?utf-8?B?dXdRK3hJbk5Za3BMN1lrdmVCUlhnQjhrVUl4cy9VTm85R21qRnYzdHFwY0p4?=
+ =?utf-8?B?emk3WWZzZVVSUzVyTnp5T0t1OFN1WGNwNWdJL2RURnVDV0tKaXhKNHFINXNq?=
+ =?utf-8?B?T2tmb2lJcXBuOUUwL2QzSitsZEM0V21UMno3MUx4djVnMmUvUllvZVV4OFlr?=
+ =?utf-8?B?WURkUEtiNzJDbGZ4NmJ3OUkvWGpBc3dsSkZvaDdoc2JoczJ3NHBvRFZ4dDlG?=
+ =?utf-8?B?TjVrTW1lcGFGcGRLWjQ3L21RRnk4eWVacnh2VFFZaXBEZHlUMkVZM05zeER3?=
+ =?utf-8?B?dmRLeG1VbTlnY0JtbHowdkNOYS9CbnBXL2czaWxFZ0tpeEtINndiVUs5L0VP?=
+ =?utf-8?B?cFVmdnhpemdWODQyZG5VYVNWMERwai9GRFU0anowU21RdTVmelJWdUJySysz?=
+ =?utf-8?B?VUhjRXlUdUx2WkZQT2RjK0oyZ3dRV1BPY2VWQ2xoWGJSb1ozcFdBc2FrN25L?=
+ =?utf-8?B?bmlSQzV5Rlhxd1ladklGRTF5WUd0b1g3NGpyK2dqOStuSW5zSDBQK2taOXlE?=
+ =?utf-8?B?c0xCZjhocmdveXNUaEhIaFcybmx1VE50YmZsSFdKNjJWOVlQcStSWUNiTHpC?=
+ =?utf-8?B?M2ZEbWhhb0tzcjN6VmZ5dGF0aGNXR0tlZ0lsbVVsZ2oxc3YzKzVlUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 661eba16-6ebf-4fe4-342b-08df4fb13d09
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:44:36.4337
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cXj4MatYltxcgk5pQF5TGqGN0dzo/xM5/zsLqtbxCIL8kE8EBeKov6Rd4lf0zxyrgcoTSI5ALveVHtvTKi2CEA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB5425
 
-In preparation for support of special Software Calibration for Airoha
-PHY, move the MTK GE SoC registers define to a dedicated header.
+On Thu Nov 26, 2026 at 9:56 AM GMT, Philipp Stanner wrote:
+> On Tue, 2026-11-24 at 22:16 +0000, Gary Guo wrote:
+>> From: Gary Guo <gary@garyguo.net>
+>>=20
+>> Add a section to the documentation of `#[pin_data]` macro about
+>> the safe self-referential creation feature.
+>
+> Thx for writing this, that's very useful. I read through it. Just some
+> comments below:
+>
+>> +/// Here the field `part` captures the field lifetime `'msg` and thereb=
+y borrows the field `msg`.
+>> +/// A field may only borrow from fields declared after it: fields are d=
+ropped in declaration
+>> +/// order, so the borrowing field is then always dropped before the fie=
+ld it borrows. Structs
+>> +/// with borrowed fields or captured lifetimes do not implement `Unpin`=
+.
+>
+> Unpin is something the user would have to implement for his struct,
+> isn't it? So are you saying here that the macros do not generate Unpin?
+> Why's that mentioned, do you expect anyone to need / expect to have
+> Unpin?
 
-This is to keep cleaner code and permit sharing these define in multiple
-source code.
+If you use `pin_data`, an `Unpin` implementation is controlled by `pin_data=
+`. I
+reckon this is also under-documented, but most users won't need to know any=
+way
+(unless they manually implement `Unpin` and hit a duplicate implementation
+errror). Typically, if all fields are `Unpin`, then the struct will be `Unp=
+in`
+despite use of `#[pin_data]`.
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
----
- MAINTAINERS                           |   1 +
- drivers/net/phy/mediatek/mtk-ge-soc.c | 349 +------------------------
- drivers/net/phy/mediatek/mtk-ge-soc.h | 357 ++++++++++++++++++++++++++
- 3 files changed, 359 insertions(+), 348 deletions(-)
- create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+For self-referential struct, `pin_data` generates a never-satisfied
+implementation and thus effectively never implement `Unpin` but also block =
+user
+from implementing it. This is true even if all fields are `Unpin`.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..2dea008b887f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17053,6 +17053,7 @@ L:	netdev@vger.kernel.org
- S:	Maintained
- F:	drivers/net/phy/mediatek/mtk-2p5ge.c
- F:	drivers/net/phy/mediatek/mtk-ge-soc.c
-+F:	drivers/net/phy/mediatek/mtk-ge-soc.h
- F:	drivers/net/phy/mediatek/mtk-phy-lib.c
- F:	drivers/net/phy/mediatek/mtk-ge.c
- F:	drivers/net/phy/mediatek/mtk.h
-diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
-index 9ba2a812c52e..072edc5c4ddb 100644
---- a/drivers/net/phy/mediatek/mtk-ge-soc.c
-+++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
-@@ -11,331 +11,10 @@
- 
- #include "../phylib.h"
- #include "mtk.h"
-+#include "mtk-ge-soc.h"
- 
- #define MTK_PHY_MAX_LEDS			2
- 
--#define MTK_GPHY_ID_MT7981			0x03a29461
--#define MTK_GPHY_ID_MT7988			0x03a29481
--#define MTK_GPHY_ID_EN7528			0x03a29491
--#define MTK_GPHY_ID_AN7581			0x03a294c1
--#define MTK_GPHY_ID_AN7583			0xc0ff0420
--
--#define MTK_EXT_PAGE_ACCESS			0x1f
--#define MTK_PHY_PAGE_STANDARD			0x0000
--#define MTK_PHY_PAGE_EXTENDED_3			0x0003
--
--#define MTK_PHY_LPI_REG_14			0x14
--#define MTK_PHY_LPI_WAKE_TIMER_1000_MASK	GENMASK(8, 0)
--
--#define MTK_PHY_LPI_REG_1c			0x1c
--#define MTK_PHY_SMI_DET_ON_THRESH_MASK		GENMASK(13, 8)
--
--#define MTK_PHY_PAGE_EXTENDED_2A30		0x2a30
--
--/* Registers on Token Ring debug nodes */
--/* ch_addr = 0x0, node_addr = 0x7, data_addr = 0x15 */
--/* NormMseLoThresh */
--#define NORMAL_MSE_LO_THRESH_MASK		GENMASK(15, 8)
--
--/* ch_addr = 0x0, node_addr = 0xf, data_addr = 0x3c */
--/* RemAckCntLimitCtrl */
--#define REMOTE_ACK_COUNT_LIMIT_CTRL_MASK	GENMASK(2, 1)
--
--/* ch_addr = 0x1, node_addr = 0xd, data_addr = 0x20 */
--/* VcoSlicerThreshBitsHigh */
--#define VCO_SLICER_THRESH_HIGH_MASK		GENMASK(23, 0)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x0 */
--/* DfeTailEnableVgaThresh1000 */
--#define DFE_TAIL_EANBLE_VGA_TRHESH_1000		GENMASK(5, 1)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x1 */
--/* MrvlTrFix100Kp */
--#define MRVL_TR_FIX_100KP_MASK			GENMASK(22, 20)
--/* MrvlTrFix100Kf */
--#define MRVL_TR_FIX_100KF_MASK			GENMASK(19, 17)
--/* MrvlTrFix1000Kp */
--#define MRVL_TR_FIX_1000KP_MASK			GENMASK(16, 14)
--/* MrvlTrFix1000Kf */
--#define MRVL_TR_FIX_1000KF_MASK			GENMASK(13, 11)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x12 */
--/* VgaDecRate */
--#define VGA_DECIMATION_RATE_MASK		GENMASK(8, 5)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x17 */
--/* SlvDSPreadyTime */
--#define SLAVE_DSP_READY_TIME_MASK		GENMASK(22, 15)
--/* MasDSPreadyTime */
--#define MASTER_DSP_READY_TIME_MASK		GENMASK(14, 7)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x18 */
--/* EnabRandUpdTrig */
--#define ENABLE_RANDOM_UPDOWN_COUNTER_TRIGGER	BIT(8)
--
--/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x20 */
--/* ResetSyncOffset */
--#define RESET_SYNC_OFFSET_MASK			GENMASK(11, 8)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x0 */
--/* FfeUpdGainForceVal */
--#define FFE_UPDATE_GAIN_FORCE_VAL_MASK		GENMASK(9, 7)
--/* FfeUpdGainForce */
--#define FFE_UPDATE_GAIN_FORCE			BIT(6)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x3 */
--/* TrFreeze */
--#define TR_FREEZE_MASK				GENMASK(11, 0)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x6 */
--/* SS: Steady-state, KP: Proportional Gain */
--/* SSTrKp100 */
--#define SS_TR_KP100_MASK			GENMASK(21, 19)
--/* SSTrKf100 */
--#define SS_TR_KF100_MASK			GENMASK(18, 16)
--/* SSTrKp1000Mas */
--#define SS_TR_KP1000_MASTER_MASK		GENMASK(15, 13)
--/* SSTrKf1000Mas */
--#define SS_TR_KF1000_MASTER_MASK		GENMASK(12, 10)
--/* SSTrKp1000Slv */
--#define SS_TR_KP1000_SLAVE_MASK			GENMASK(9, 7)
--/* SSTrKf1000Slv */
--#define SS_TR_KF1000_SLAVE_MASK			GENMASK(6, 4)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x8 */
--/* clear this bit if wanna select from AFE */
--/* Regsigdet_sel_1000 */
--#define EEE1000_SELECT_SIGNAL_DETECTION_FROM_DFE	BIT(4)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xd */
--/* RegEEE_st2TrKf1000 */
--#define EEE1000_STAGE2_TR_KF_MASK		GENMASK(13, 11)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xf */
--/* RegEEE_slv_waketr_timer_tar */
--#define SLAVE_WAKETR_TIMER_MASK			GENMASK(20, 11)
--/* RegEEE_slv_remtx_timer_tar */
--#define SLAVE_REMTX_TIMER_MASK			GENMASK(10, 1)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x10 */
--/* RegEEE_slv_wake_int_timer_tar */
--#define SLAVE_WAKEINT_TIMER_MASK		GENMASK(10, 1)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x14 */
--/* RegEEE_trfreeze_timer2 */
--#define TR_FREEZE_TIMER2_MASK			GENMASK(9, 0)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x1c */
--/* RegEEE100Stg1_tar */
--#define EEE100_LPSYNC_STAGE1_UPDATE_TIMER_MASK	GENMASK(8, 0)
--
--/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x25 */
--/* REGEEE_wake_slv_tr_wait_dfesigdet_en */
--#define WAKE_SLAVE_TR_WAIT_DFE_DETECTION_EN	BIT(11)
--
--#define ANALOG_INTERNAL_OPERATION_MAX_US	20
--#define TXRESERVE_MIN				0
--#define TXRESERVE_MAX				7
--
--#define MTK_PHY_ANARG_RG			0x10
--#define   MTK_PHY_TCLKOFFSET_MASK		GENMASK(12, 8)
--
--/* Registers on MDIO_MMD_VEND1 */
--#define MTK_PHY_TXVLD_DA_RG			0x12
--#define   MTK_PHY_DA_TX_I2MPB_A_GBE_MASK	GENMASK(15, 10)
--#define   MTK_PHY_DA_TX_I2MPB_A_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_A2		0x16
--#define   MTK_PHY_DA_TX_I2MPB_A_HBT_MASK	GENMASK(15, 10)
--#define   MTK_PHY_DA_TX_I2MPB_A_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_B1		0x17
--#define   MTK_PHY_DA_TX_I2MPB_B_GBE_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_B_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_B2		0x18
--#define   MTK_PHY_DA_TX_I2MPB_B_HBT_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_B_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_C1		0x19
--#define   MTK_PHY_DA_TX_I2MPB_C_GBE_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_C_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_C2		0x20
--#define   MTK_PHY_DA_TX_I2MPB_C_HBT_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_C_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_D1		0x21
--#define   MTK_PHY_DA_TX_I2MPB_D_GBE_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_D_TBT_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_TX_I2MPB_TEST_MODE_D2		0x22
--#define   MTK_PHY_DA_TX_I2MPB_D_HBT_MASK	GENMASK(13, 8)
--#define   MTK_PHY_DA_TX_I2MPB_D_TST_MASK	GENMASK(5, 0)
--
--#define MTK_PHY_RXADC_CTRL_RG7			0xc6
--#define   MTK_PHY_DA_AD_BUF_BIAS_LP_MASK	GENMASK(9, 8)
--
--#define MTK_PHY_RXADC_CTRL_RG9			0xc8
--#define   MTK_PHY_DA_RX_PSBN_TBT_MASK		GENMASK(14, 12)
--#define   MTK_PHY_DA_RX_PSBN_HBT_MASK		GENMASK(10, 8)
--#define   MTK_PHY_DA_RX_PSBN_GBE_MASK		GENMASK(6, 4)
--#define   MTK_PHY_DA_RX_PSBN_LP_MASK		GENMASK(2, 0)
--
--#define MTK_PHY_LDO_OUTPUT_V			0xd7
--
--#define MTK_PHY_RG_ANA_CAL_RG0			0xdb
--#define   MTK_PHY_RG_CAL_CKINV			BIT(12)
--#define   MTK_PHY_RG_ANA_CALEN			BIT(8)
--#define   MTK_PHY_RG_ZCALEN_A			BIT(0)
--
--#define MTK_PHY_RG_ANA_CAL_RG1			0xdc
--#define   MTK_PHY_RG_ZCALEN_B			BIT(12)
--#define   MTK_PHY_RG_ZCALEN_C			BIT(8)
--#define   MTK_PHY_RG_ZCALEN_D			BIT(4)
--#define   MTK_PHY_RG_TXVOS_CALEN		BIT(0)
--
--#define MTK_PHY_RG_ANA_CAL_RG5			0xe0
--#define   MTK_PHY_RG_REXT_TRIM_MASK		GENMASK(13, 8)
--
--#define MTK_PHY_RG_TX_FILTER			0xfe
--
--#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG120	0x120
--#define   MTK_PHY_LPI_SIG_EN_LO_THRESH1000_MASK	GENMASK(12, 8)
--#define   MTK_PHY_LPI_SIG_EN_HI_THRESH1000_MASK	GENMASK(4, 0)
--
--#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG122	0x122
--#define   MTK_PHY_LPI_NORM_MSE_HI_THRESH1000_MASK	GENMASK(7, 0)
--
--#define MTK_PHY_RG_TESTMUX_ADC_CTRL		0x144
--#define   MTK_PHY_RG_TXEN_DIG_MASK		GENMASK(5, 5)
--
--#define MTK_PHY_RG_CR_TX_AMP_OFFSET_A_B		0x172
--#define   MTK_PHY_CR_TX_AMP_OFFSET_A_MASK	GENMASK(13, 8)
--#define   MTK_PHY_CR_TX_AMP_OFFSET_B_MASK	GENMASK(6, 0)
--
--#define MTK_PHY_RG_CR_TX_AMP_OFFSET_C_D		0x173
--#define   MTK_PHY_CR_TX_AMP_OFFSET_C_MASK	GENMASK(13, 8)
--#define   MTK_PHY_CR_TX_AMP_OFFSET_D_MASK	GENMASK(6, 0)
--
--#define MTK_PHY_RG_AD_CAL_COMP			0x17a
--#define   MTK_PHY_AD_CAL_COMP_OUT_MASK		GENMASK(8, 8)
--
--#define MTK_PHY_RG_AD_CAL_CLK			0x17b
--#define   MTK_PHY_DA_CAL_CLK			BIT(0)
--
--#define MTK_PHY_RG_AD_CALIN			0x17c
--#define   MTK_PHY_DA_CALIN_FLAG			BIT(0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_A		0x17d
--#define   MTK_PHY_DASN_DAC_IN0_A_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_B		0x17e
--#define   MTK_PHY_DASN_DAC_IN0_B_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_C		0x17f
--#define   MTK_PHY_DASN_DAC_IN0_C_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN0_D		0x180
--#define   MTK_PHY_DASN_DAC_IN0_D_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_A		0x181
--#define   MTK_PHY_DASN_DAC_IN1_A_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_B		0x182
--#define   MTK_PHY_DASN_DAC_IN1_B_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_C		0x183
--#define   MTK_PHY_DASN_DAC_IN1_C_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DASN_DAC_IN1_D		0x184
--#define   MTK_PHY_DASN_DAC_IN1_D_MASK		GENMASK(9, 0)
--
--#define MTK_PHY_RG_DEV1E_REG19b			0x19b
--#define   MTK_PHY_BYPASS_DSP_LPI_READY		BIT(8)
--
--#define MTK_PHY_RG_LP_IIR2_K1_L			0x22a
--#define MTK_PHY_RG_LP_IIR2_K1_U			0x22b
--#define MTK_PHY_RG_LP_IIR2_K2_L			0x22c
--#define MTK_PHY_RG_LP_IIR2_K2_U			0x22d
--#define MTK_PHY_RG_LP_IIR2_K3_L			0x22e
--#define MTK_PHY_RG_LP_IIR2_K3_U			0x22f
--#define MTK_PHY_RG_LP_IIR2_K4_L			0x230
--#define MTK_PHY_RG_LP_IIR2_K4_U			0x231
--#define MTK_PHY_RG_LP_IIR2_K5_L			0x232
--#define MTK_PHY_RG_LP_IIR2_K5_U			0x233
--
--#define MTK_PHY_RG_DEV1E_REG234			0x234
--#define   MTK_PHY_TR_OPEN_LOOP_EN_MASK		GENMASK(0, 0)
--#define   MTK_PHY_LPF_X_AVERAGE_MASK		GENMASK(7, 4)
--#define   MTK_PHY_TR_LP_IIR_EEE_EN		BIT(12)
--
--#define MTK_PHY_RG_LPF_CNT_VAL			0x235
--
--#define MTK_PHY_RG_DEV1E_REG238			0x238
--#define   MTK_PHY_LPI_SLV_SEND_TX_TIMER_MASK	GENMASK(8, 0)
--#define   MTK_PHY_LPI_SLV_SEND_TX_EN		BIT(12)
--
--#define MTK_PHY_RG_DEV1E_REG239			0x239
--#define   MTK_PHY_LPI_SEND_LOC_TIMER_MASK	GENMASK(8, 0)
--#define   MTK_PHY_LPI_TXPCS_LOC_RCV		BIT(12)
--
--#define MTK_PHY_RG_DEV1E_REG27C			0x27c
--#define   MTK_PHY_VGASTATE_FFE_THR_ST1_MASK	GENMASK(12, 8)
--#define MTK_PHY_RG_DEV1E_REG27D			0x27d
--#define   MTK_PHY_VGASTATE_FFE_THR_ST2_MASK	GENMASK(4, 0)
--
--#define MTK_PHY_RG_DEV1E_REG2C7			0x2c7
--#define   MTK_PHY_MAX_GAIN_MASK			GENMASK(4, 0)
--#define   MTK_PHY_MIN_GAIN_MASK			GENMASK(12, 8)
--
--#define MTK_PHY_RG_DEV1E_REG2D1			0x2d1
--#define   MTK_PHY_VCO_SLICER_THRESH_BITS_HIGH_EEE_MASK	GENMASK(7, 0)
--#define   MTK_PHY_LPI_SKIP_SD_SLV_TR		BIT(8)
--#define   MTK_PHY_LPI_TR_READY			BIT(9)
--#define   MTK_PHY_LPI_VCO_EEE_STG0_EN		BIT(10)
--
--#define MTK_PHY_RG_DEV1E_REG323			0x323
--#define   MTK_PHY_EEE_WAKE_MAS_INT_DC		BIT(0)
--#define   MTK_PHY_EEE_WAKE_SLV_INT_DC		BIT(4)
--
--#define MTK_PHY_RG_DEV1E_REG324			0x324
--#define   MTK_PHY_SMI_DETCNT_MAX_MASK		GENMASK(5, 0)
--#define   MTK_PHY_SMI_DET_MAX_EN		BIT(8)
--
--#define MTK_PHY_RG_DEV1E_REG326			0x326
--#define   MTK_PHY_LPI_MODE_SD_ON		BIT(0)
--#define   MTK_PHY_RESET_RANDUPD_CNT		BIT(1)
--#define   MTK_PHY_TREC_UPDATE_ENAB_CLR		BIT(2)
--#define   MTK_PHY_LPI_QUIT_WAIT_DFE_SIG_DET_OFF	BIT(4)
--#define   MTK_PHY_TR_READY_SKIP_AFE_WAKEUP	BIT(5)
--
--#define MTK_PHY_LDO_PUMP_EN_PAIRAB		0x502
--#define MTK_PHY_LDO_PUMP_EN_PAIRCD		0x503
--
--#define MTK_PHY_DA_TX_R50_PAIR_A		0x53d
--#define MTK_PHY_DA_TX_R50_PAIR_B		0x53e
--#define MTK_PHY_DA_TX_R50_PAIR_C		0x53f
--#define MTK_PHY_DA_TX_R50_PAIR_D		0x540
--
--/* Registers on MDIO_MMD_VEND2 */
--#define MTK_PHY_LED1_DEFAULT_POLARITIES		BIT(1)
--
--/* LED basic control register, part of the same LED block as the LED0/LED1
-- * control registers above. The air_en8811h driver describes the same
-- * register as AIR_PHY_LED_BCR.
-- */
--#define MTK_PHY_LED_BCR				0x21
--#define   MTK_PHY_LED_BCR_CLK_EN		BIT(3)
--#define   MTK_PHY_LED_BCR_EXT_CTRL		BIT(15)
--
--#define MTK_PHY_RG_BG_RASEL			0x115
--#define   MTK_PHY_RG_BG_RASEL_MASK		GENMASK(2, 0)
--
--/* 'boottrap' register reflecting the configuration of the 4 PHY LEDs */
--#define RG_GPIO_MISC_TPBANK0			0x6f0
--#define   RG_GPIO_MISC_TPBANK0_BOOTMODE		GENMASK(11, 8)
--
- /* These macro privides efuse parsing for internal phy. */
- #define EFS_DA_TX_I2MPB_A(x)			(((x) >> 0) & GENMASK(5, 0))
- #define EFS_DA_TX_I2MPB_B(x)			(((x) >> 6) & GENMASK(5, 0))
-@@ -355,32 +34,6 @@
- #define EFS_RG_BG_RASEL(x)			(((x) >> 4) & GENMASK(2, 0))
- #define EFS_RG_REXT_TRIM(x)			(((x) >> 7) & GENMASK(5, 0))
- 
--enum {
--	NO_PAIR,
--	PAIR_A,
--	PAIR_B,
--	PAIR_C,
--	PAIR_D,
--};
--
--enum calibration_mode {
--	EFUSE_K,
--	SW_K
--};
--
--enum CAL_ITEM {
--	REXT,
--	TX_OFFSET,
--	TX_AMP,
--	TX_R50,
--	TX_VCM
--};
--
--enum CAL_MODE {
--	EFUSE_M,
--	SW_M
--};
--
- struct mtk_socphy_shared {
- 	u32			boottrap;
- 	struct mtk_socphy_priv	priv[4];
-diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.h b/drivers/net/phy/mediatek/mtk-ge-soc.h
-new file mode 100644
-index 000000000000..008efd148a2c
---- /dev/null
-+++ b/drivers/net/phy/mediatek/mtk-ge-soc.h
-@@ -0,0 +1,357 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+#ifndef _MTK_GE_SOC_H_
-+#define _MTK_GE_SOC_H_
-+
-+#include <linux/bitfield.h>
-+
-+#define MTK_GPHY_ID_MT7981			0x03a29461
-+#define MTK_GPHY_ID_MT7988			0x03a29481
-+#define MTK_GPHY_ID_EN7528			0x03a29491
-+#define MTK_GPHY_ID_AN7581			0x03a294c1
-+#define MTK_GPHY_ID_AN7583			0xc0ff0420
-+
-+#define MTK_EXT_PAGE_ACCESS			0x1f
-+#define MTK_PHY_PAGE_STANDARD			0x0000
-+#define MTK_PHY_PAGE_EXTENDED_3			0x0003
-+
-+#define MTK_PHY_LPI_REG_14			0x14
-+#define MTK_PHY_LPI_WAKE_TIMER_1000_MASK	GENMASK(8, 0)
-+
-+#define MTK_PHY_LPI_REG_1c			0x1c
-+#define MTK_PHY_SMI_DET_ON_THRESH_MASK		GENMASK(13, 8)
-+
-+#define MTK_PHY_PAGE_EXTENDED_2A30		0x2a30
-+
-+/* Registers on Token Ring debug nodes */
-+/* ch_addr = 0x0, node_addr = 0x7, data_addr = 0x15 */
-+/* NormMseLoThresh */
-+#define NORMAL_MSE_LO_THRESH_MASK		GENMASK(15, 8)
-+
-+/* ch_addr = 0x0, node_addr = 0xf, data_addr = 0x3c */
-+/* RemAckCntLimitCtrl */
-+#define REMOTE_ACK_COUNT_LIMIT_CTRL_MASK	GENMASK(2, 1)
-+
-+/* ch_addr = 0x1, node_addr = 0xd, data_addr = 0x20 */
-+/* VcoSlicerThreshBitsHigh */
-+#define VCO_SLICER_THRESH_HIGH_MASK		GENMASK(23, 0)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x0 */
-+/* DfeTailEnableVgaThresh1000 */
-+#define DFE_TAIL_EANBLE_VGA_TRHESH_1000		GENMASK(5, 1)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x1 */
-+/* MrvlTrFix100Kp */
-+#define MRVL_TR_FIX_100KP_MASK			GENMASK(22, 20)
-+/* MrvlTrFix100Kf */
-+#define MRVL_TR_FIX_100KF_MASK			GENMASK(19, 17)
-+/* MrvlTrFix1000Kp */
-+#define MRVL_TR_FIX_1000KP_MASK			GENMASK(16, 14)
-+/* MrvlTrFix1000Kf */
-+#define MRVL_TR_FIX_1000KF_MASK			GENMASK(13, 11)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x12 */
-+/* VgaDecRate */
-+#define VGA_DECIMATION_RATE_MASK		GENMASK(8, 5)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x17 */
-+/* SlvDSPreadyTime */
-+#define SLAVE_DSP_READY_TIME_MASK		GENMASK(22, 15)
-+/* MasDSPreadyTime */
-+#define MASTER_DSP_READY_TIME_MASK		GENMASK(14, 7)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x18 */
-+/* EnabRandUpdTrig */
-+#define ENABLE_RANDOM_UPDOWN_COUNTER_TRIGGER	BIT(8)
-+
-+/* ch_addr = 0x1, node_addr = 0xf, data_addr = 0x20 */
-+/* ResetSyncOffset */
-+#define RESET_SYNC_OFFSET_MASK			GENMASK(11, 8)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x0 */
-+/* FfeUpdGainForceVal */
-+#define FFE_UPDATE_GAIN_FORCE_VAL_MASK		GENMASK(9, 7)
-+/* FfeUpdGainForce */
-+#define FFE_UPDATE_GAIN_FORCE			BIT(6)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x3 */
-+/* TrFreeze */
-+#define TR_FREEZE_MASK				GENMASK(11, 0)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x6 */
-+/* SS: Steady-state, KP: Proportional Gain */
-+/* SSTrKp100 */
-+#define SS_TR_KP100_MASK			GENMASK(21, 19)
-+/* SSTrKf100 */
-+#define SS_TR_KF100_MASK			GENMASK(18, 16)
-+/* SSTrKp1000Mas */
-+#define SS_TR_KP1000_MASTER_MASK		GENMASK(15, 13)
-+/* SSTrKf1000Mas */
-+#define SS_TR_KF1000_MASTER_MASK		GENMASK(12, 10)
-+/* SSTrKp1000Slv */
-+#define SS_TR_KP1000_SLAVE_MASK			GENMASK(9, 7)
-+/* SSTrKf1000Slv */
-+#define SS_TR_KF1000_SLAVE_MASK			GENMASK(6, 4)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x8 */
-+/* clear this bit if wanna select from AFE */
-+/* Regsigdet_sel_1000 */
-+#define EEE1000_SELECT_SIGNAL_DETECTION_FROM_DFE	BIT(4)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xd */
-+/* RegEEE_st2TrKf1000 */
-+#define EEE1000_STAGE2_TR_KF_MASK		GENMASK(13, 11)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0xf */
-+/* RegEEE_slv_waketr_timer_tar */
-+#define SLAVE_WAKETR_TIMER_MASK			GENMASK(20, 11)
-+/* RegEEE_slv_remtx_timer_tar */
-+#define SLAVE_REMTX_TIMER_MASK			GENMASK(10, 1)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x10 */
-+/* RegEEE_slv_wake_int_timer_tar */
-+#define SLAVE_WAKEINT_TIMER_MASK		GENMASK(10, 1)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x14 */
-+/* RegEEE_trfreeze_timer2 */
-+#define TR_FREEZE_TIMER2_MASK			GENMASK(9, 0)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x1c */
-+/* RegEEE100Stg1_tar */
-+#define EEE100_LPSYNC_STAGE1_UPDATE_TIMER_MASK	GENMASK(8, 0)
-+
-+/* ch_addr = 0x2, node_addr = 0xd, data_addr = 0x25 */
-+/* REGEEE_wake_slv_tr_wait_dfesigdet_en */
-+#define WAKE_SLAVE_TR_WAIT_DFE_DETECTION_EN	BIT(11)
-+
-+#define ANALOG_INTERNAL_OPERATION_MAX_US	20
-+#define TXRESERVE_MIN				0
-+#define TXRESERVE_MAX				7
-+
-+#define MTK_PHY_ANARG_RG			0x10
-+#define   MTK_PHY_TCLKOFFSET_MASK		GENMASK(12, 8)
-+
-+/* Registers on MDIO_MMD_VEND1 */
-+#define MTK_PHY_TXVLD_DA_RG			0x12
-+#define   MTK_PHY_DA_TX_I2MPB_A_GBE_MASK	GENMASK(15, 10)
-+#define   MTK_PHY_DA_TX_I2MPB_A_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_A2		0x16
-+#define   MTK_PHY_DA_TX_I2MPB_A_HBT_MASK	GENMASK(15, 10)
-+#define   MTK_PHY_DA_TX_I2MPB_A_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_B1		0x17
-+#define   MTK_PHY_DA_TX_I2MPB_B_GBE_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_B_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_B2		0x18
-+#define   MTK_PHY_DA_TX_I2MPB_B_HBT_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_B_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_C1		0x19
-+#define   MTK_PHY_DA_TX_I2MPB_C_GBE_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_C_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_C2		0x20
-+#define   MTK_PHY_DA_TX_I2MPB_C_HBT_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_C_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_D1		0x21
-+#define   MTK_PHY_DA_TX_I2MPB_D_GBE_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_D_TBT_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_TX_I2MPB_TEST_MODE_D2		0x22
-+#define   MTK_PHY_DA_TX_I2MPB_D_HBT_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_DA_TX_I2MPB_D_TST_MASK	GENMASK(5, 0)
-+
-+#define MTK_PHY_RXADC_CTRL_RG7			0xc6
-+#define   MTK_PHY_DA_AD_BUF_BIAS_LP_MASK	GENMASK(9, 8)
-+
-+#define MTK_PHY_RXADC_CTRL_RG9			0xc8
-+#define   MTK_PHY_DA_RX_PSBN_TBT_MASK		GENMASK(14, 12)
-+#define   MTK_PHY_DA_RX_PSBN_HBT_MASK		GENMASK(10, 8)
-+#define   MTK_PHY_DA_RX_PSBN_GBE_MASK		GENMASK(6, 4)
-+#define   MTK_PHY_DA_RX_PSBN_LP_MASK		GENMASK(2, 0)
-+
-+#define MTK_PHY_LDO_OUTPUT_V			0xd7
-+
-+#define MTK_PHY_RG_ANA_CAL_RG0			0xdb
-+#define   MTK_PHY_RG_CAL_CKINV			BIT(12)
-+#define   MTK_PHY_RG_ANA_CALEN			BIT(8)
-+#define   MTK_PHY_RG_ZCALEN_A			BIT(0)
-+
-+#define MTK_PHY_RG_ANA_CAL_RG1			0xdc
-+#define   MTK_PHY_RG_ZCALEN_B			BIT(12)
-+#define   MTK_PHY_RG_ZCALEN_C			BIT(8)
-+#define   MTK_PHY_RG_ZCALEN_D			BIT(4)
-+#define   MTK_PHY_RG_TXVOS_CALEN		BIT(0)
-+
-+#define MTK_PHY_RG_ANA_CAL_RG5			0xe0
-+#define   MTK_PHY_RG_REXT_TRIM_MASK		GENMASK(13, 8)
-+
-+#define MTK_PHY_RG_TX_FILTER			0xfe
-+
-+#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG120	0x120
-+#define   MTK_PHY_LPI_SIG_EN_LO_THRESH1000_MASK	GENMASK(12, 8)
-+#define   MTK_PHY_LPI_SIG_EN_HI_THRESH1000_MASK	GENMASK(4, 0)
-+
-+#define MTK_PHY_RG_LPI_PCS_DSP_CTRL_REG122	0x122
-+#define   MTK_PHY_LPI_NORM_MSE_HI_THRESH1000_MASK	GENMASK(7, 0)
-+
-+#define MTK_PHY_RG_TESTMUX_ADC_CTRL		0x144
-+#define   MTK_PHY_RG_TXEN_DIG_MASK		GENMASK(5, 5)
-+
-+#define MTK_PHY_RG_CR_TX_AMP_OFFSET_A_B		0x172
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_A_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_B_MASK	GENMASK(6, 0)
-+
-+#define MTK_PHY_RG_CR_TX_AMP_OFFSET_C_D		0x173
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_C_MASK	GENMASK(13, 8)
-+#define   MTK_PHY_CR_TX_AMP_OFFSET_D_MASK	GENMASK(6, 0)
-+
-+#define MTK_PHY_RG_AD_CAL_COMP			0x17a
-+#define   MTK_PHY_AD_CAL_COMP_OUT_MASK		GENMASK(8, 8)
-+
-+#define MTK_PHY_RG_AD_CAL_CLK			0x17b
-+#define   MTK_PHY_DA_CAL_CLK			BIT(0)
-+
-+#define MTK_PHY_RG_AD_CALIN			0x17c
-+#define   MTK_PHY_DA_CALIN_FLAG			BIT(0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_A		0x17d
-+#define   MTK_PHY_DASN_DAC_IN0_A_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_B		0x17e
-+#define   MTK_PHY_DASN_DAC_IN0_B_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_C		0x17f
-+#define   MTK_PHY_DASN_DAC_IN0_C_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN0_D		0x180
-+#define   MTK_PHY_DASN_DAC_IN0_D_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_A		0x181
-+#define   MTK_PHY_DASN_DAC_IN1_A_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_B		0x182
-+#define   MTK_PHY_DASN_DAC_IN1_B_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_C		0x183
-+#define   MTK_PHY_DASN_DAC_IN1_C_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DASN_DAC_IN1_D		0x184
-+#define   MTK_PHY_DASN_DAC_IN1_D_MASK		GENMASK(9, 0)
-+
-+#define MTK_PHY_RG_DEV1E_REG19b			0x19b
-+#define   MTK_PHY_BYPASS_DSP_LPI_READY		BIT(8)
-+
-+#define MTK_PHY_RG_LP_IIR2_K1_L			0x22a
-+#define MTK_PHY_RG_LP_IIR2_K1_U			0x22b
-+#define MTK_PHY_RG_LP_IIR2_K2_L			0x22c
-+#define MTK_PHY_RG_LP_IIR2_K2_U			0x22d
-+#define MTK_PHY_RG_LP_IIR2_K3_L			0x22e
-+#define MTK_PHY_RG_LP_IIR2_K3_U			0x22f
-+#define MTK_PHY_RG_LP_IIR2_K4_L			0x230
-+#define MTK_PHY_RG_LP_IIR2_K4_U			0x231
-+#define MTK_PHY_RG_LP_IIR2_K5_L			0x232
-+#define MTK_PHY_RG_LP_IIR2_K5_U			0x233
-+
-+#define MTK_PHY_RG_DEV1E_REG234			0x234
-+#define   MTK_PHY_TR_OPEN_LOOP_EN_MASK		GENMASK(0, 0)
-+#define   MTK_PHY_LPF_X_AVERAGE_MASK		GENMASK(7, 4)
-+#define   MTK_PHY_TR_LP_IIR_EEE_EN		BIT(12)
-+
-+#define MTK_PHY_RG_LPF_CNT_VAL			0x235
-+
-+#define MTK_PHY_RG_DEV1E_REG238			0x238
-+#define   MTK_PHY_LPI_SLV_SEND_TX_TIMER_MASK	GENMASK(8, 0)
-+#define   MTK_PHY_LPI_SLV_SEND_TX_EN		BIT(12)
-+
-+#define MTK_PHY_RG_DEV1E_REG239			0x239
-+#define   MTK_PHY_LPI_SEND_LOC_TIMER_MASK	GENMASK(8, 0)
-+#define   MTK_PHY_LPI_TXPCS_LOC_RCV		BIT(12)
-+
-+#define MTK_PHY_RG_DEV1E_REG27C			0x27c
-+#define   MTK_PHY_VGASTATE_FFE_THR_ST1_MASK	GENMASK(12, 8)
-+#define MTK_PHY_RG_DEV1E_REG27D			0x27d
-+#define   MTK_PHY_VGASTATE_FFE_THR_ST2_MASK	GENMASK(4, 0)
-+
-+#define MTK_PHY_RG_DEV1E_REG2C7			0x2c7
-+#define   MTK_PHY_MAX_GAIN_MASK			GENMASK(4, 0)
-+#define   MTK_PHY_MIN_GAIN_MASK			GENMASK(12, 8)
-+
-+#define MTK_PHY_RG_DEV1E_REG2D1			0x2d1
-+#define   MTK_PHY_VCO_SLICER_THRESH_BITS_HIGH_EEE_MASK	GENMASK(7, 0)
-+#define   MTK_PHY_LPI_SKIP_SD_SLV_TR		BIT(8)
-+#define   MTK_PHY_LPI_TR_READY			BIT(9)
-+#define   MTK_PHY_LPI_VCO_EEE_STG0_EN		BIT(10)
-+
-+#define MTK_PHY_RG_DEV1E_REG323			0x323
-+#define   MTK_PHY_EEE_WAKE_MAS_INT_DC		BIT(0)
-+#define   MTK_PHY_EEE_WAKE_SLV_INT_DC		BIT(4)
-+
-+#define MTK_PHY_RG_DEV1E_REG324			0x324
-+#define   MTK_PHY_SMI_DETCNT_MAX_MASK		GENMASK(5, 0)
-+#define   MTK_PHY_SMI_DET_MAX_EN		BIT(8)
-+
-+#define MTK_PHY_RG_DEV1E_REG326			0x326
-+#define   MTK_PHY_LPI_MODE_SD_ON		BIT(0)
-+#define   MTK_PHY_RESET_RANDUPD_CNT		BIT(1)
-+#define   MTK_PHY_TREC_UPDATE_ENAB_CLR		BIT(2)
-+#define   MTK_PHY_LPI_QUIT_WAIT_DFE_SIG_DET_OFF	BIT(4)
-+#define   MTK_PHY_TR_READY_SKIP_AFE_WAKEUP	BIT(5)
-+
-+#define MTK_PHY_LDO_PUMP_EN_PAIRAB		0x502
-+#define MTK_PHY_LDO_PUMP_EN_PAIRCD		0x503
-+
-+#define MTK_PHY_DA_TX_R50_PAIR_A		0x53d
-+#define MTK_PHY_DA_TX_R50_PAIR_B		0x53e
-+#define MTK_PHY_DA_TX_R50_PAIR_C		0x53f
-+#define MTK_PHY_DA_TX_R50_PAIR_D		0x540
-+
-+/* Registers on MDIO_MMD_VEND2 */
-+#define MTK_PHY_LED1_DEFAULT_POLARITIES		BIT(1)
-+
-+/* LED basic control register, part of the same LED block as the LED0/LED1
-+ * control registers above. The air_en8811h driver describes the same
-+ * register as AIR_PHY_LED_BCR.
-+ */
-+#define MTK_PHY_LED_BCR				0x21
-+#define   MTK_PHY_LED_BCR_CLK_EN		BIT(3)
-+#define   MTK_PHY_LED_BCR_EXT_CTRL		BIT(15)
-+
-+#define MTK_PHY_RG_BG_RASEL			0x115
-+#define   MTK_PHY_RG_BG_RASEL_MASK		GENMASK(2, 0)
-+
-+/* 'boottrap' register reflecting the configuration of the 4 PHY LEDs */
-+#define RG_GPIO_MISC_TPBANK0			0x6f0
-+#define   RG_GPIO_MISC_TPBANK0_BOOTMODE		GENMASK(11, 8)
-+
-+enum CAL_ITEM {
-+	REXT,
-+	TX_OFFSET,
-+	TX_AMP,
-+	TX_R50,
-+	TX_VCM,
-+	RX_OFFSET,
-+};
-+
-+enum {
-+	NO_PAIR,
-+	PAIR_A,
-+	PAIR_B,
-+	PAIR_C,
-+	PAIR_D,
-+};
-+
-+enum calibration_mode {
-+	EFUSE_K,
-+	SW_K
-+};
-+
-+enum CAL_MODE {
-+	EFUSE_M,
-+	SW_M
-+};
-+
-+#endif /* _MTK_GE_SOC_H_ */
--- 
-2.55.0
+E.g.
 
+    struct Foo {
+        y: &'x u32,
+        x: u32,
+    }
+
+all fields are `Unpin` but `Foo: !Unpin`.
+
+I'd probably not expand it out because most users won't need to care.
+
+>
+>> +/// ## Mutable Borrows
+>> +///
+>> +/// A field is only shared-borrowed by default. To also allow `&mut` bo=
+rrows, mark the borrowed
+>
+> I think the English-bros say "To also allow *for* =E2=80=A6"
+>
+>> +/// field with `#[borrowed(mut)]`:
+>> +///
+>> +/// ```
+>> +/// # use pin_init::*;
+>> +/// #[pin_data]
+>> +/// struct MutSelfRef {
+>> +///=C2=A0=C2=A0=C2=A0=C2=A0 part: &'mut_msg mut str,
+>> +///=C2=A0=C2=A0=C2=A0=C2=A0 #[borrowed(mut)]
+>> +///=C2=A0=C2=A0=C2=A0=C2=A0 mut_msg: String,
+>> +/// }
+>> +///
+>> +/// stack_pin_init!(let foo =3D pin_init!(MutSelfRef {
+>> +///=C2=A0=C2=A0=C2=A0=C2=A0 mut_msg: "hello world".to_owned(),
+>> +///=C2=A0=C2=A0=C2=A0=C2=A0 part: &mut mut_msg[..5],
+>> +/// }));
+>> +/// foo.as_mut().with_project(|proj| proj.part.make_ascii_uppercase());
+>> +/// assert_eq!(*foo.part(), "HELLO");
+>
+> Is #[borrowed(mut)] basically a better alternative to UnsafeCell?
+
+For some use cases perhaps, although `#[borrowed(mut)]` would make the fiel=
+d
+disappear from all `&self` and `Pin<&mut Self>` so you can only access it v=
+ia
+the mutable reference that is created during initialization. If it fits you=
+r use
+cases then it's a good replacement, but no generally true.
+
+>
+>> +/// ## Existential Lifetimes
+>> +///
+>> +/// A field lifetime ties a borrow to a specific field. Sometimes a fie=
+ld should instead borrow
+>> +/// from something outside the struct that merely outlives one of the s=
+truct's lifetime
+>> +/// parameters.
+>>=20
+>
+> "the struct's lifetime parameters" =3D=3D "the struct's members' lifetime
+> parameters" ?
+
+The current wording is correct. Struct have generic parameters, and it can
+either be lifetime parameter, type parameter or const parameter. Members do=
+n't
+have parameters.
+
+>
+>
+> It doesn't get fully clear to me why you mention "sometimes should
+> instead borrow from sth outside the struct". You seem to be referring
+> to "normal" structs that borrow something with a normal lifetime. So it
+> reads as if you fear that users might use self-referencial structs when
+> really their struct should just borrow something from the outside.. why
+> do you mention that, when would the user borrow something that the
+> struct already has which shouldn't be in there?
+
+No this feature is somewhat independent of self-referential borrow. You can=
+ have
+a struct that just borrow from outside the struct only, but use the `exists=
+`
+feature:
+
+    struct Foo<'a> where exists<'inv>: 'a {
+        foo: Mutex<&'inv ()>,
+    }
+
+This is similar to
+
+    struct Foo<'a> {
+        foo: Mutex<&'a ()>,
+    }
+
+However the existential lifetime causes the struct to be covariant over `'a=
+` and
+not invariant. This becomes part of self-referential series because they're=
+ both
+erased lifetimes and the implementation are remarkably similar (and shares
+almost all the code).
+
+>
+>
+>> +/// ## Projections and Accessors
+>> +///
+>> +/// Since field lifetimes are not parameters of the struct, borrows of =
+the struct cannot carry
+>
+> s/parameters/members ?
+>
+>> +/// them. This macro therefore generates several methods for accessing =
+the fields:
+>> +///
+>> +/// - `project(self: Pin<&mut Self>)` =E2=80=94 the pin projection: `#[=
+pin]` fields are projected as
+>> +///=C2=A0=C2=A0 `Pin<&mut T>`, all other fields as `&mut T`. Fields tha=
+t capture a field lifetime covariantly
+>> +///=C2=A0=C2=A0 are only projected as (possibly pinned) shared referenc=
+es; fields with invariant field
+>> +///=C2=A0=C2=A0 lifetime capture are omitted entirely.
+>
+> Means all self-referential fields are invisible? I would maybe mention
+> that project() should be the preferred accessor for users.
+
+Depend on what you mean by preferred? If `project()` works then yes it is t=
+he
+best. But many cases you do need to use `with_project()`/`with_project_ref(=
+)` or
+the accessor methods so there's no single recommendation possible.
+
+>
+>> +/// - `with_project(self: Pin<&mut Self>, f)` =E2=80=94 calls `f` with =
+a projection in which every
+>> +///=C2=A0=C2=A0 visible field has its actual field lifetime, so even in=
+variant captures are visible.
+>> +/// - `with_project_ref(self: Pin<&Self>, f)` =E2=80=94 the shared vers=
+ion of `with_project`.
+>
+> Thus, the user only wants these two if he needs to access self-
+> referential fields?
+
+If you never access self-referential fields then you just need `project()` =
+(or
+directly access the field), which is why these methods didn't exist before =
+the
+pin-init self-ref series.
+
+>
+>
+>> +///
+>> +/// For all projections, shared borrow fields are only accessible with =
+shared references, and
+>> +/// mutably borrowed fields are omitted (they are only accessible throu=
+gh the fields that borrow
+>> +/// them).
+>> +///
+>> +/// Every field (except those borrowed mutably) that captures field lif=
+etimes also gets an accessor
+>> +/// method,
+>>=20
+>
+> Are you refering to my_struct.member(), or to
+> my_struct.with_member(|member| {=E2=80=A6 ) ?
+
+It's literally the next sentence?
+
+>
+>>  because they cannot be directly accessed. `fn field(&self)` is generate=
+d if all of its
+>> +/// captures are covariant, otherwise `fn with_field(&self, f)` is gene=
+rated where `f` is called
+>> +/// with the field at its captured lifetimes.
+>> +///
+>> +/// ```
+>> +/// # use pin_init::*;
+>> +/// # #[pin_data]
+>> +/// # struct SelfRef {
+>> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 part: &'msg str,
+>> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 msg: String,
+>> +/// # }
+>> +/// # stack_pin_init!(let foo =3D pin_init!(SelfRef {
+>> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 msg: "hello world".to_owned(),
+>> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 part: &msg[..5],
+>> +/// # }));
+>> +/// foo.as_mut().with_project(|proj| {
+>> +///=C2=A0=C2=A0=C2=A0=C2=A0 *proj.part =3D &proj.msg[6..];
+>> +/// });
+>> +/// assert_eq!(*foo.part(), "world");
+>> +/// foo.as_ref().with_project_ref(|proj| {
+>> +///=C2=A0=C2=A0=C2=A0=C2=A0 assert_eq!(*proj.part, "world");
+>> +/// });
+>
+> So if you need one field only you would do:
+>
+> foo.as_ref().with_part(|part| {
+>   pr_info("{}", part);
+> });
+
+Ah I didn't include an example of invariant capture in the example above.
+I should spell it out (and perhaps add comment in the doc code block too).
+
+Best,
+Gary
