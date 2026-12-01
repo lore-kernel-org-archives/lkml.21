@@ -1,72 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141972;
-	b=cilb+Hk6MJxxK5UKzhvSvrHq6gibzfDmGFQPVZvFhox18zb6dnVl++1RQ7ESwJokOSO5
-	 PDLRFc0pmkH7Z77F/w7kpy7oyX1q4SxSf/fg+gr3QJZEpruao8V1gEvV18M/b7KxrdM7a
-	 CixcO4jX2F2GURCW2MnK9aCVZvT8xDKMclyXVcKcme1Xe/Gj1cRjG6fkoVL5s0HXXL+Jx
-	 3kRA1BxCspmH79CAOnKHMeZ6LhfyW4wf3k+Q+jP1tT3eXjc79cb117OvI4NQQuWi6ahj1
-	 5+S1kY1ylt0XBdGhwMbwdG25njT1JjEIYx7cTM99Bz+5hJVPs4N9HmvOAnDMb0R7nEg==
+	t=1796141975;
+	b=HHyAocCNsrgmKBRZceYk2nXdx1UrFH3djZA7zeWwJ97hOhpwqqx5aiZ741wijFrsnvzE
+	 Jf7GIgLqDXh1mHmx+Cta5NA6L8+Q8bhp5R2S4kpHIj+gGX5UKA1fioZBvruD4s7tvEi1k
+	 HVsSBlYtlnK+pl/ED+jt487lPl3OL1M2yBozsXV9HFxxFaoMo28S8N8+HoJggHHpbJ7GO
+	 hUPkHRFzSRtcNZB+ZHY7Py9U8Aqv4RDiEXQL90/ctZ4Fo71IbPaKp1TaicDGyyHWnPjcR
+	 bT4IAK88FNQrw21a7j2QUIxjy/k1UHYkBH72zmee0jyvMBXFexTHNTenr4jl7YglOdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141972;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=2/4w5RFXj6s1/3nB7dDx7K2ML7ZIKmxHG1W+iy+5YqM=;
-	b=H69J0v81MENbL7utSclxYTHgEoTdsfjtvRHsBfexkQSZDytP+R+GfrIrc1UyUrq2H1uj
-	 VKCgVVoVWPckopBItQoMkAvbCG/Q9ZlPjnfKsXQOEyoIgqvvC8hl6T0hSEudD25ozdbAZ
-	 Pugy6pSX3W43J6+pnV5FILNOe0cmtIi2JugNcIqYgl+cC4d430JLGlZNEhP3C0OQk5YJJ
-	 PZbpQbEzLCfkakqMDFOfOsVFKt1JWhDzS8mjAIWETsY182DODq1AoW0e0gfks9k/PfYvL
-	 Z+SJgkUSWOSSlg2UVnzIPa4FThpumqMRDJ7RYPjce1jhlQf9lr7acvy07+T61TwTzug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zfbF8XOHVEEmNbEx+zQxz2+snpXlu+NP67M3R/C4gDU=;
+	b=z6sbaQUN3k8g6VtOvOZrX2OcZWOIq5PunuqJuOa3hX26yPDQTuIQV2cPOJaZ+W1hlrZo
+	 I4A/ZxTGSA23qDq4xBgyFaWUyd0kHCVWeV2eh+fxvVUdeXLlqi8tHYBeQZnQjjCQSbX0W
+	 gXsfqx8IGhj1u3Qxc40ZUMEnvubbnrrnpoEtZEEzF7xAlTzKew4FbIdLxmPiEF8jjcCY9
+	 fky7NpcC5eOpCAPmpt0AWRySLn/qLcHFWF06WsJsmGHdrHTyZH/oCnN78CZ5tWoQbUP4e
+	 oI+XrDgxz8VM5+jOgAkH1174awvCLu/VeyxME7kKlPRQnRlV67icDqUDU52AgqCk4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QYOTPPnk;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mB3be0lM;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4AB60A381C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4AB60A381C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEC260A3838
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEC260A3838
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QYOTPPnk
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id YBc0x23zPAR1iYQZoxg9rg; Tue, 01 Dec 2026 16:19:32 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YQZixhnNNxqjjYQZixTb17; Tue, 01 Dec 2026 16:19:26 +0000
-X-Authority-Analysis: v=2.4 cv=bZxrUPPB c=1 sm=1 tr=0 ts=6b0ef393
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=1XWaLZrsAAAA:8
- a=pGLkceISAAAA:8 a=q-C86G4ibEM_X9Gb6o8A:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=2/4w5RFXj6s1/3nB7dDx7K2ML7ZIKmxHG1W+iy+5YqM=; b=QYOTPPnklny0
-	9LydO7nRaXbf1ljcXrdJoO+sboT0fgDNJyIMul+U6/JSC8r9CN9U4f/ihN07tAxiZHUhbHVjOpLvj
-	NKPnu2Idy3fpAEkN09jPrncqpO0rKSknWU+UHl/yuIfEi/9mweQP8Bj/YyicLgRsvFnwVkqWnT3JU
-	Oq9tPfXGowuFWHHWtsN8TIfBdE5oQ7p3jC83W11wK4rp3xWnmB9Z8ivQwihwPDkpk0GC5qWMVMmEz
-	CjrhA8PURN0GcKCUoHooEDwc7v4otkR6aKLv0t0T3i+k7WEGC9Ca/EMteV7NulCY93YMeDnCXiAPy
-	dJJydV68V+N/XAS+4liYyw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47156)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYQZi-000000000iN-0HK5;
-	Tue, 01 Dec 2026 21:49:26 +0530
-Message-ID: <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
-Date: Tue, 1 Dec 2026 08:19:24 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mB3be0lM
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386ab9ab619so17973679eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796141974; x=1796746774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zfbF8XOHVEEmNbEx+zQxz2+snpXlu+NP67M3R/C4gDU=;
+        b=mB3be0lMU0XMDcHjpLSiwSU82+uqesHfxkwDZfqQ7/vDD4XRwOtqhDYBxdAxnJ1qoN
+         aGxqwG7VYSpPxCndyxVqOjxlqQaC5CckZQ0Ln3pgm6IRjEtpMJXjJ8Pzn4i8ZcXMx+DH
+         HKlp7uPqqDr30TWukh/lm0z4jFb44ejqw5uD8s6QQ/0LAU29CuR+pC6zF2+unZWfdCPh
+         UKVzjjbkoZd+TmZ1zfendvngQYV9bn/vDKxmvmmXYhmJJ6hErQKUsd7ZknDyNMHwDKNN
+         iH1rUQYIJAo9bZ5TWz7hiFyhuakoWrlk8F9F6qEX3zhdx5aIm6tbzGBFYFpBYQtP8ugK
+         UTJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141974; x=1796746774;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zfbF8XOHVEEmNbEx+zQxz2+snpXlu+NP67M3R/C4gDU=;
+        b=xR63sZSitScoKIB7jEELv65EJhFIenljd1vhfwmWQlTGp5JDp3I2WR4+xpy3g5F1H3
+         wLRviTpTD5H/SFe0sq9ySp3f/6oR95qZJLd4q4ihw0Y5bU+rOH7MmqV0+x5YHpt+X6cy
+         IIcKeWTc4g7/SO3z0giRfIJF+H5v4E2AAi7VuUhBpeAQZQZlJTSA0ZZ5yGCYT+DW9BgO
+         VhsABPJlapxxj8ZecZL5vDaENjJ5Dx4BTbhQQLTi1Ef8XaryI5y5kPLFZ4uZ9F9yCwsz
+         frE+rUjKF6YZYWEWJj4Si9VAyenvnO3z/39+qXbLSp0sgtaPQ3p6rCblQyuZHpjguDTA
+         lCrA==
+X-Forwarded-Encrypted: i=1; AL+hErHIvF6gRk6BZYGBRqZOlvmeF8RD4twcnJrSO/sSZXlH21CcGEBrqjt+FD/rp0Gwt6Kk9tCXXT1CHNqn3cE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eQYvt7PZuuWK4htxAxyFdd8dR7aM4tPJkFLZKouStQiDZnptk
+	TaQs8YPNwggN1Wa6/o4Trp7IwQzcFo9AKCRGobAIndr//p5+xXsHMkKK
+X-Gm-Gg: AZFdTZeQSlYcoi1S63fPGx5LxlZe7TnrMW+VtjknFyr2i16U7jxm45/s1zIirwMrqvT
+	yq5U0LaEqgHFWC84T2jaP0HcJ8n548AinvfnFu3Tj0PhhZ3EMa1XUrrse+HxqfNP9gdwHvZetBb
+	021k8phmtSjCB5yv1QYTIaXYPArqSPTfZx3AC9E0Y6ydUj/Glm7YUR76bBj7Lkt3jIXS5OJZn08
+	eCzAwRVt0/gZ5IRu7Htb1eerB6Ks3B7aw1KJ6n/rimGoy5l23A5qzImEqeni20+vVGB7PGhVzom
+	EkkUVdISzvg+jSHbZ5DRUOVi1Vub5M/JUhUqRlhd1hSp62jC6QgnYdsaz9e9EY0/nDSenq1OXv2
+	wnLK/NJt3hvFRXhkim6benW9Wn+pji1ceXLfZHbwXQf+fE8JeclP7LJG8EHmNeSABahGI1W3Di3
+	JTongbaMGnsHPWbjq0oLoKI0UGiCD41rZU4XtsSVpb0PHXvIFSeoP2WiuZFIgqXZ+NvOEZ9TPaz
+	3PH+aOBo3WJT/xg9WeiEvBLRqRwYMOFn6G8UtSU8sWa/BQRKmNHiCevsRvJLniyipaW5OojHaTy
+	r24+CSusXgMx2/gNJRD6vxu4Xc/llkqEwJ3oHEkaC/iTh2S76Vqp/ei8+LOx21maagwQfmBtd6p
+	0VBATFH0=
+X-Received: by 2002:a05:7301:700d:b0:383:600a:4577 with SMTP id 5a478bee46e88-385702565damr39622618eec.23.1796141973282;
+        Tue, 01 Dec 2026 08:19:33 -0800 (PST)
+Received: from kernel.. ([212.87.193.62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.19.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:19:32 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: paulmck@kernel.org,
+	rcu@vger.kernel.org
+Cc: dwmw2@infradead.org,
+	jiangshanlai@gmail.com,
+	josh@joshtriplett.org,
+	work@onurozkan.dev,
+	rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com,
+	dave@stgolabs.net,
+	jfern@kernel.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	boqun@kernel.org,
+	urezki@gmail.com,
+	qiang.zhang@linux.dev,
+	puranjay@kernel.org,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Kunwu Chan <kunwu.chan@gmail.com>
+Subject: [PATCH 08/17] rcutorture: Emit the version with the statistics prefix
+Date: Wed,  2 Dec 2026 00:18:06 +0800
+Message-ID: <20261201161815.1637481-9-kunwu.chan@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,115 +115,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
- watchdog_ops
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
- Ian Rogers <irogers@google.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
- llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
- Lee Jones <lee@kernel.org>
-References: <20261130225410.98349-1-irogers@google.com>
- <20261130225410.98349-3-irogers@google.com>
- <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYQZi-000000000iN-0HK5
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47156
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLKZebIWcxbhTVJCrC9C2YmzHL76JFkZE9a9Q2wYnSe946t9JZiCGR1muR7JVLUsL8s/vM3UtaCkPW5u8ztxxb7iFBBFZRKXBsifX09yqjAuUMYhe78n
- M+qSBDJsn/z/fhpJsZsz16+JjUBfYyneX2jklPgZbaJWQ3Ov9VmOCPDw5aCR/0XTaQO8tTZwQbdJ1Xa+MaB3tvF5r+2zHNzEa4V665MvkCVBuxrnzmXWBoTT
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 00:03, Matti Vaittinen wrote:
-> On 01/12/2026 00:54, Ian Rogers wrote:
->> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
->> watchdog driver module from being unloaded while /dev/watchdog is open,
->> and watchdog_release() calls module_put(wdd->ops->owner). Because
->> try_module_get(NULL) succeeds without incrementing any module reference
->> count, omitting .owner = THIS_MODULE allows the module to be unloaded
->> while the watchdog character device is open.
->>
->> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
->> require_explicit_initialization attribute.
->>
->> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
->> Signed-off-by: Ian Rogers <irogers@google.com>
-> 
-> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-> 
-> Thanks a lot!
-> 
-> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
-> 
+The console progress parser matches the suite prefix and ver on the
+same line. Emit both with one printk so that a split continuation
+cannot separate them.
 
-Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
-or by moving ownership out of watchdog_ops (no idea though if/how
-that might work, and it sounds complicated).
+Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+---
+ kernel/rcu/rcutorture.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-It might be simpler to just add a check into the watchdog core
-and ensure that the owner is set when a watchdog is registered.
-
-Thanks,
-Guenter
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index 67fc770abc10..397220ed7064 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -3342,16 +3342,15 @@ rcu_torture_stats_print(void)
+ 			break;
+ 	} // Same for "j", for the readers in NMI.
+ 
+-	pr_alert("%s%s ", torture_type, TORTURE_FLAG);
+ 	rtcp = rcu_access_pointer(rcu_torture_current);
+-	pr_cont("rtc: %p %s: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
+-		rtcp,
+-		rtcp && !rcu_stall_is_suppressed_at_boot() ? "ver" : "VER",
+-		rcu_torture_current_version,
+-		list_empty(&rcu_torture_freelist),
+-		atomic_read(&n_rcu_torture_alloc),
+-		atomic_read(&n_rcu_torture_alloc_fail),
+-		atomic_read(&n_rcu_torture_free));
++	pr_alert("%s%s rtc: %p %s: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
++		 torture_type, TORTURE_FLAG, rtcp,
++		 rtcp && !rcu_stall_is_suppressed_at_boot() ? "ver" : "VER",
++		 rcu_torture_current_version,
++		 list_empty(&rcu_torture_freelist),
++		 atomic_read(&n_rcu_torture_alloc),
++		 atomic_read(&n_rcu_torture_alloc_fail),
++		 atomic_read(&n_rcu_torture_free));
+ 	pr_cont("rtmbe: %d rtmbkf: %d/%d rtbe: %ld rtbke: %ld ",
+ 		atomic_read(&n_rcu_torture_mberror),
+ 		atomic_read(&n_rcu_torture_mbchk_fail), atomic_read(&n_rcu_torture_mbchk_tries),
+-- 
+2.43.0
 
