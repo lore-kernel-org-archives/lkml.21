@@ -1,73 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144493;
-	b=ioLBaJqLFUPVJq1tBlHrRwLLngcfYvTta8EHspVPCMrKvCPF3XlxzVb5YA659AxGPDt7
-	 2hLf1XFoJOGii6S6+eKgnF5UbMQEXXuVE/V/J7OTlOz4Y3Pe3OdR+nJ7aS9YFliGsGaqj
-	 yG3+/1h8WSIVPEJl90B1A5gyWAo2uct4kXa67KT9Y1QAIjIIYhszbO6e5UuW0LNrY1A9k
-	 aPb0UZBmqQ1ZxfVnRpvheEqNm7TRGz1CE58qvrfoY/fBsh4QXIcYRvbaxq5vU/+fPHL4C
-	 NgZBr0ZbdRZabwfHx2jibA2DZluZMu8/29787rAENSDSCqQxeuydncI4fKk99TUa6vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144493;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=U4diKzkI9MNMNngCh9ALR8QP7IagfTijCTI/Natpfyg=;
-	b=3h7gDeqa89nRt55igXAWoNMVOxafdZPmWQyQ21jsu3C4EUKWNDO+eAs9zhHBsyCjcZqT
-	 n2/Zp9KZBF/mn1vEagprQyph94z0fWz41ms3zEKxDpF1kvqENDlHBgFl/Bm/eJY6FC4mj
-	 DANEJyACf7iG1q2zEjZIEjpARLOXbfUGWIe14qqYJy/45CyvJuepC5pdOoWLHULUZ2HoO
-	 xeoUT8uG+xBe+v2RjL95IPEXMzqCQtqK+Jc1+KyfTXplaoQj0ijmJ8uf9z/MVaIyWWCpd
-	 gSeDL4/G+mefgrHJJR5+yGKTx+np86o4WZNU8/PUmAnP0Bb3DcXJv/4CZWXzk6/omSQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUpszDb8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796144589;
+	b=2X7wYdysmDkDUwjaYjlntGzy/WTNrhQ0rdXEq6ICnny6p0OdeOblb0WcG1b56IQjW/mM
+	 avRuR5EsftuBQb+5juuPTEX8AUjEGskJOVJI4TcWjE7coxbpXXXe2N1tHdGfm1ujFYso1
+	 o3kLj49WrPXtoMmdT1J7Iq684pjw38kd3aOIujJ+6mUEPH/YbNYSRS731ZBv5ByPTqc9t
+	 sluABowa1lHdarmLKgrlBAtO37SjjwWBVTvAHFxKsmwVc2gTwMIThgerthL1qru5CRoBO
+	 Ss5afaJdipxiavxv/uNZGQMMn7E+GW4ogv/F7XAHD1+Y1BE6IBxyVigXeLF3QFf8ccA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+	b=wf4/Vso6Klc9yepqTX4wTVwxPvec8139pC8AOG4XzCl7pLVYQBml1aDmoRh/qd4mY/pT
+	 HxHOKayOa0Z/jep1SnneXJV+yUd4g1nvZPdNUHLreBM+p+JP9/oWAVp36t6z+3zEpmVK8
+	 qC2Lh2iVshgreg9KWXLqc4e8HfpL5rD36Zg5fXUE5OzHcSnNU9uls9mX5R9m8EI1LAdZR
+	 U82I70FdaM847tmwx4WGuSGJQQ8OuGM+E4t5HadciqSidabGkgTcgM3cashBJrCx/i6n3
+	 fA5IfD3G8qv1d2vWNr9eLkvE87z2S5yUCRo8oEcuYvPPVU77pBiPz1TLDTq7VE5xSVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtuloFyk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C123606A31A;
-	Tue,  1 Dec 2026 17:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7165A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:03:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7165A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUpszDb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4413A1F00926;
-	Tue,  1 Dec 2026 17:01:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796144492;
-	bh=U4diKzkI9MNMNngCh9ALR8QP7IagfTijCTI/Natpfyg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oUpszDb8jlhM+GMoHk1Xyge50rPzn8+Aa3g8oErWpOXpzb7KXMS0oI3rUd/o3U19p
-	 Z8c+SAs0HlMRPXXIsSfdb/J07guk6XkGa4k4BZL8kUIH3NVTNjdRisKKxFEHae/9EP
-	 aq3JVG3cHLsi4pOpth4Ww1K6gG7U/ffvs0BMf8sd2VjxXvDZwEGh/VsU5If0jX7flw
-	 +TYQuqnr4MvkMbrKWt6/p/kbKWCzE9PlzE00BQDZ1SkhzXtuuQPGtTMMJLXUo37sCY
-	 FhEbBSXtA3cukIxA3/9mMoctUnnGOgAtFqoh5gWEsqbRUeOMaoR1WAH0FDkVFfUQGl
-	 PsFonCXHHpHRg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Peder Bergan <peder.bergan@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rust: alloc: check the length precondition in Vec::from_raw_parts
-Date: Tue,  1 Dec 2026 18:01:26 +0100
-Message-ID: <20261201170126.1291507-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116-vec-raw-parts-precondition-v1-1-8f633f66b4c1@gmail.com>
-References: <20261116-vec-raw-parts-precondition-v1-1-8f633f66b4c1@gmail.com>
-X-Patch-Reply: applied
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mtuloFyk
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae10409ceaso12087711fa.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:03:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796144588; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kEkOdTBl1mUMgFFiIpIfzrqQEysZmX6xK38PsK2LaH0fFHfPwGOYo5jY2FEUuUGCEV
+         i20ayD+SyKjt36wbz0n7XSKCzA5Xqqd+pk1o0Wrh8tDqeoq3+OJTBTk3uE3P9QinJIsi
+         h8ac09PyTtMrnRaspwOB6t3hBu/n3BG12dmdhuzskueR05C7HbM34pPXEK7iIq5eyFf9
+         u+tpF6Bj+W+4bRgn+Ku75uoG5wsnHoJXvApFpUKAlqMT5OrS9ANSZM3EC3d1JnG4w3Xh
+         mPMqCiuc3XJ8N188mE3UGoLBMIErTgyXx61yoHe9KDgh3fUQ+EIL5Nv/WnpNRBjFc5PL
+         DsXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+        fh=46Sm/nMNnuAktypTJBlBpyi9FF6nStwPp9Nem6igJwc=;
+        b=ckGN8udo45ktTdDgRrgQ+kzYHenBxcr6pznW0IW6Txj4y4J7omoXk07t8t6REGdv08
+         tXVVL3Efo262N7gJMWJDdApzB/qFqbOgjRJ0hL8tSu4kIa5NgtfNtq426nHQNHqq+rkI
+         5gBs3wQxHtVHZJlFl869h89ms4pmrTglno0BYZZL83GD21zmkH4dsYzbeIGHz3vxya9r
+         yPZehuxt2jWmM8B74/fCk++rqKgJhn24DR9N7dT5i82EwQx4X2W/O6ujY8j7BxS/N8kc
+         n529jPtGw+BhgHNi3i2AgsnkfPXdFN3zvkOuBYqRse2cTjHXPEIXZjQylDZDN4QOjjHl
+         DY/Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796144588; x=1796749388; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+        b=mtuloFykxwUbNQYjzijZIxMhHb74RUc4kUQkyUSkNteFeqJPanDnPW1O8ixopYfeRD
+         sbOhOxh8JCj3/TuF60VcMVItob2ro1M7nCKms+4EYkc4VnQkh1QQr0enSfGs8GNp+i0b
+         5B+ZNbcFrCyyNgCBK5fvwRhY35WcTA/ODoSZx0gchqwv2OFPyEvRn7sxslLqp3f2t4Y5
+         U4F6MiuipaVLJVXkIrWzwzj+tRMLHYBRWFAM0QUfdQiLymi+YCrcRKTy7QQtZQ/0We9B
+         RmDgSNrmBKGISuUPnad2DNkf1TiKFM+pJg6W2rptrB+CZlcUU9KGY3EPZZBW1MHNps6o
+         ZY1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144588; x=1796749388;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0VlXEBmHZ1NuHCH3uMVduwI49etGL0OZfr4Zfw1zuI8=;
+        b=QCj9CHU1cHy3kbnUH9b+to2snl0z48YZ966XWM5mFtCqXIXu8aHwXlGwisQ8Tx/Xy6
+         nuqGHIqk0Q7azEyQpCtjZ/S2zNFju3bZxojCISeOF/C8OuqGXFHN1zgkd538aH+oAJAD
+         sF5SM+6Dn2Bh0mn0Hp1SFWP1A33VjgMA/GTfNJMBKfg3NW4AkS/Ff+YijIT+xZf0seEk
+         7FaJBwSBvLPi+dF3Lt3nOzT3HFFTOisJwlS59L92OsPllUGCKqy6U34HlR0lKIjMhNYd
+         XcjXnyWHN1OWGRQ4wLQKy+x1wH5/c/DaFVmpNjEz9kFQ+v3UnqX1dGxkv4pQ8h2siJSJ
+         TdjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEuzt80MDY6j5rBV4XiNfuY1X1LPiyUEc9Pb2gta2NqZg173F0a1GcczQJYq2FlzbRKoi2BTRprGtV1vlk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LUTps8g0+Nus65TKOJA7+bcL0OHdN/SIsfaQX+gudZbge2NPV
+	I+FMhV4jbmNTmf5azFN02tG43tqOy+owmkL8EDjYfBgFBfWLy01tFgoSuj1tuFPaNg276rY0e7e
+	gPdD7Z1lkO4C5mYDjj315XJkpYEnEDQE=
+X-Gm-Gg: AZFdTZeWio1Asmf/L5Iqt2LtsXxh/J+9Y/+hS7KhH7FtnVrQbmq8UsfS/i0YkE+ietq
+	S5rSeIER0688smqn5bRrdEhjZYEYk5BRmPalnWLcoCTTWYAbtCEbieNlCdoDMp4IJJTTi0U0er2
+	msoBsfsbQMAKvIz2hCpsyf3cSVFAo++Oe6NVz9df40JnUzMaNSn1vtVd03UOodVhtHCf30V9TPg
+	06IVEHNbWmwvA5P3ndqVKqvINokxLzHAoNDNAY9hLEcly0KnEbuAM/vJUOfVJie8KuZbbj5PAmz
+	NT3vYczogZLjBonBtTwPINwh0dAetDxdBmTTBD/5qEIHXEWdCbk2zI7rFxfcvBqLSBMgqhObS90
+	Pst+jUwPpjigYQmBDhfI824kzNbXjA+UYexZC4MhfUrR3RrMyw015hp5eLMCRXW243ZRvuhTfeu
+	U1gkyz9orXdajA0fQkuJovG6tKxQNajCy5ohwuAxX27uHPtAE5hQ60RVZQcZl1c+JorI0nJkx9x
+	wkrh1FR5/g4TeCT2bMhm+3ik5Gf1tVyHgK5z08+XPhIbcu/cWwtBgUuXqkTUtG+c04jfWVV
+X-Received: by 2002:a05:6512:12c7:b0:5bf:a48b:7827 with SMTP id
+ 2adb3069b0e04-5c1bc6bf385mr13252526e87.2.1796144586132; Tue, 01 Dec 2026
+ 09:03:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,22 +106,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261117233901.2212899-1-cmllamas@google.com>
+In-Reply-To: <20261117233901.2212899-1-cmllamas@google.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 1 Dec 2026 18:02:55 +0100
+X-Gm-Features: Aa3M54pIDFZTMhGhDJGSORq3GGh2-ROb1KlOT02MNs_A9iUjxCeS5rGZdcS41Dk
+Message-ID: <CANiq72muAdzV7tQsm852saQjuCOCR=GfAwjwLXnjg9qoaNMPOg@mail.gmail.com>
+Subject: Re: [PATCH] MAINTAINERS: add rust-for-linux list to binder
+To: Carlos Llamas <cmllamas@google.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, kernel-team@android.com, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 16 Nov 2026 13:53:32 +0100, Peder Bergan wrote:
-> [PATCH] rust: alloc: check the length precondition in Vec::from_raw_parts
+On Wed, Nov 18, 2026 at 12:39=E2=80=AFAM Carlos Llamas <cmllamas@google.com=
+> wrote:
+>
+> Now that the legacy C binder driver has been dropped in commit
+> fd2bc059ed46 ("binder: rm -f binder.c"), drivers/android/ consists
+> of only the rust binder so add rust-for-linux@vger.kernel.org to the
+> ANDROID DRIVERS entry.
+>
+> Signed-off-by: Carlos Llamas <cmllamas@google.com>
 
-Applied, thanks!
+Applied to `rust-next` -- thanks everyone!
 
-  Branch: alloc-next
-  Tree:   git@github.com:Rust-for-Linux/linux.git
-
-[1/1] rust: alloc: check the length precondition in Vec::from_raw_parts
-      commit: dff36b77ad00
-
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patch is queued up for the upcoming merge window for the next major kernel
-release.
+Cheers,
+Miguel
