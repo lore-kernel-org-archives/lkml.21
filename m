@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087778;
-	b=UsaqqjlYQMGh3A+jE6qaoES7WGfai91naMRxpYy0DE/lM6p3/cK22b5jYynZrgAjHND7
-	 FUT+3Zo2NWSER46y7os6vSh+cOyL9YBK9EVpPB8Pf02u11kwf8iXjS0Uq7SZ7MXHvnhWs
-	 f/gbp8SES2iTtByoNQR3t4c7YHlnzoHvj1+hUUhw/pR2MCbnRzdrHZoNuiMdSqkh98rWX
-	 YibYYVlSUaINb0WKAaqAZxBrWOLdzfd3cmwE8ShGQ7PPVRXnzhzGoVW6nVSRkV6zkjjYZ
-	 7kNEp/UDthxdKw2rz8YmNCtia0IeW2UyjGTUeGcVjWltX1lHs87buGQrc3g+EfOPnrw==
+	t=1796087772;
+	b=f1HHFZ/Knz1rf+53oA4M9qEZVLFO27mmoXtccZx0+UWMi4vfk7FUGKFmRy6qCnCStNdN
+	 C35kXeF+OoQDaG72n1XgaSdc5gHvzgXK1GgPaUqkZhn0eHcmJGMbmkl3sy4UpiFMzXSfc
+	 DvAU85sspK2fPR6z1U3HpcdBxJRb92LDyzIbAzdKukupyXtBXVm+kRElwZASGrECh3II+
+	 JTC80RPjwS6sWoW2BxTDgKgPX1jCVF5MFO0LIC5T54MoEoYZyWAskeSgV2p+cQ9H681+K
+	 +vrrNwwYQN8BY8uMt6/ISVVJnsfTgKuDmYDsdiNP8mqAne/dVX/1oI1cXowf9KEF2TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087772;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
 	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
@@ -15,93 +15,91 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Outbound-Client-TLS:X-Outbound-SMTP-Client:
 	 X-Outbound-Node;
-	bh=tbezx+SOQqrs87Zbb1NotajRhlRfpR4Jbl4UABWAsdY=;
-	b=R9+SSKdTmYL2X9hHVr+YwfcxVaF901696NaLlZGPCNtwjSFd+axU4U09qul9sAWvTPCg
-	 TrhxQYvP2wizF7m/pZNNXSR5fCdEnBdM4jnzrCYULjiGdfa1Qpi4ubFgmy+tB34+SM3YC
-	 z7X6HWHM3fO1VyPH3FYGT+zHnO7GtfKCtSmp5kzVCDP88ij7as7kYibRCmauys/zb6rox
-	 LWFWnqOj+J1uNAAzyRIX4Ar+nJ8fnrRQ3pSAyptnxHa5LL4unCBJDe+jRotQrHZW+ksV1
-	 AWfkGqJB48Q348MDI/ua6sA93lPCbcpCiQsTjoYHWuvMC4F0zHrkMKsJPdAESkSuQwg==
+	bh=2qGqdr/wE+p4xyKE610bZhinbRDKX0Wom0WFoAtntEQ=;
+	b=nuoNDvq1+4b5UROPYMogpxkcn7dREPH2DATXPDZBcS+IElT3kuwxvz0bbWZKuK4RF7AG
+	 dMOarg4lgFa21KzZINN3z9AMfRTy88T7GXtxU/FBOgW+mzTL+QkAOarlr1rIqJ5nFd/Dn
+	 cSV7bM6NNXzoz/2gOUGeiAz7WwP/jrGQfdr6IrjoATX3de2Tfq3S+vd+f2DiEzLVJq8w1
+	 u8XAIOOMgz6nLkN+Lf+WXGGvSDCOkHIIrPIg2YnhqcuOTBL7orqgWdU871NLQVswdtMKj
+	 ORLtmrY/UG+jHaBW7QY+e/IOndryWlWlKTzlaDgub3ffH8u03XTbsZ3UgQB48nPRKqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cisco.com;
 	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=GzZ14U3l;
-	arc=none smtp.remote-ip=173.37.86.78
-Received: from rcdn-iport-7.cisco.com (rcdn-iport-7.cisco.com [173.37.86.78])
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=cdsjgruj;
+	arc=none smtp.remote-ip=173.37.86.73
+Received: from rcdn-iport-2.cisco.com (rcdn-iport-2.cisco.com [173.37.86.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C7360A5BC4;
-	Tue,  1 Dec 2026 01:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C7360A5BC4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCAD606A6B1;
+	Tue,  1 Dec 2026 01:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DCAD606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=GzZ14U3l
+	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=cdsjgruj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=7613; q=dns/txt;
-  s=iport01; t=1796087778; x=1797297378;
+  d=cisco.com; i=@cisco.com; l=3049; q=dns/txt;
+  s=iport01; t=1796087772; x=1797297372;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=tbezx+SOQqrs87Zbb1NotajRhlRfpR4Jbl4UABWAsdY=;
-  b=GzZ14U3lH6IcDbnpRlrHu+lBb4bidIZ9u2Y9QSOwJTmxZnp1LhCsnD15
-   G29EIx+LjxfR9ILSuNw8OnMucG/IKDMFkm9w9HNuvmxGZzr4j9VaZfDkI
-   HsA7R8eznayvDd9BUyzvzz5UHr3mmFsUXkS6BOGkEhOL/tCHwfTYb+o7q
-   sQmwGBiLTqBo7wKggSCMeRQXITdGgPWMAAqgzN0hEdnxq1s/gdkbo37V+
-   VYGpQvb38f1gbkLX1l8qH3D3KdTHRw6CgI6rt8DR/AQbtgh+hARc8CyOv
-   2ubJ530kkJr4+nsdjiZi2OVez2MlInJG9uaIHN3XCj7Kkn/NDk++q+az+
+  bh=2qGqdr/wE+p4xyKE610bZhinbRDKX0Wom0WFoAtntEQ=;
+  b=cdsjgrujvTMo50mFbLMpiyZjfbXFOXLKTH6pbydZTCIi+HOtqD3J0/EI
+   WvbQdpSJupn3IOL7EZNitmJbH4YA6rujJYPlJkpLL8rPT+gCaiCVgrbVe
+   CPb8xDWn3FSeXEW89dIDZ7PvVubyZwHlS+5tCSzqVtw/4Aa6CBWadloi6
+   6eBNfTyxTlj0Y9tABwDwuLf1QYYueGT3HsP0+QmItu83kh6mlxR59OsXW
+   EVv4znd6LTncDz/iWpKbcOHaJibm9VcSX8k3BQUHfWMzGUE3rsVhhftUW
+   kZHZBAKtMiHSO0vQruNXbYAqo3lyUeQoKxRD9HaK6nHNHiB79pbTYyxok
    w==;
-X-CSE-ConnectionGUID: X0clZK42T92MsDwxl9Pqrw==
-X-CSE-MsgGUID: EnIIr12ARrKGMGEcoHZkfg==
-X-IPAS-Result: =?us-ascii?q?A0BXAACJHQ5r/5D/Ja1aHQEBAQEJARIBBQUBgX4GAQsBg?=
- =?us-ascii?q?laBVUNJhFePU4IhniyBfg8BAQEPUQQBAYUFAo4jAiY2Bw4BAgQDAgMBAQEBA?=
- =?us-ascii?q?QEBAQEBAQEKAQEFAQEBAgEHBYEOE4ZckBMCAQMjBFIQJQImAgJGEBmDAoJ1A?=
- =?us-ascii?q?7ocen8zgQGEftlLgWgBCxQBgQouAYVzgm4BgXGECYR+JxuBSUSBFYNqiB+Ca?=
- =?us-ascii?q?gSDHBKZJgk/gQIcA1ksAVUTDQoLBwVjgQUDNRIqFW4yHYEjOxcvWBsGBYEcg?=
- =?us-ascii?q?QcEE4ESgQNbgSsmXQEhgQaBdgKCUYIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaL?=
- =?us-ascii?q?AqBGjU8CSY/FQxnCAMaBUACHwgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoB?=
- =?us-ascii?q?hUhC24YDUgRLDcVGQQ9AW4HlDSDFwcBPD4JC0KBCTEXFRwZNJYpAUmMJ4E2a?=
- =?us-ascii?q?6ERhCuBaKAQATKXapMJmQipRoFvAzKBWTMaCBsVgyJTGQ+OLhbSOyYyPQIHA?=
- =?us-ascii?q?gcOAwuRai2BTwEB?=
-IronPort-Data: A9a23:aqxuSKpjZMlqABgEz/IpMcIn4qleBmInZRIvgKrLsJaIsI4StFCzt
- garIBmGafmPYGT9LtBxaYS3o0tQsJSBmIBiGQNvpH80ESwW9+PIVI+TRqvS04x+DSFioGZPt
- Zh2hgzodZhsJpPkjk7zdOWn9T8sj/zgqoPUUIbsIjp2SRJvVBAvgBdin/9RqoNziLBVOSvV0
- T/Ji5OZYgDNNwJcaDpOtfva80s35pwehRtB1rAATaET1LPhvyF94KI3fcmZM3b+S49IKe+2L
- 86r5K255G7Q4yA2AdqjlLvhGmVSKlIFFVHT4pb+c/HKbilq/kTe4I5iXBYvQRs/ZwGyojxE4
- I4lWapc5useFvakdOw1C3G0GszlVEFM0OevzXOX6aR/w6BaGpfh660GMa04AWEX0tYvCmV81
- qBCFGFXSwuvmPKykYqiUPY506zPLOGzVG8ekmtrwTecCbMtRorOBv2Vo9RZxzw3wMtJGJ4yZ
- eJANmEpN0uGOUASfA5LVPrSn8/w7pX7WyZRtFOOpak3y2PS1wd2lrPqNbI5f/TXGJ0KwR/J+
- TquE2LRLxc7FcbGkxO/6FGDo8DiliTbaoEcG+jtnhJtqBjJroAJMzUaXEW2pNG1g1CzXtZYJ
- VBS/CcyxYAp+EKDQN74Xha4rWDCuxN0c9hXE+t85giW1qPe7gCVLmcBRz9FLtchsaceQDUh1
- 1KL2d3oBzVrs7qKUnGc3raSsT62fyMSKAcqYCYLSxYepdrquoUolRXJZtdlDKOxyNbyHFnYz
- zmMrSU6r7QUgsMCza+87RbBji7EjpHSUiY26x/RU2bj6Rl2DKaoa5Gt4ErW8d5DIZyfQ13Hu
- 2IL8+Ce5f8NJZKAjiqARKMKBr7Bz/aCKjjHqV1iBZ8s83Kq4XHLVYNN6jhWJ0pzNMsAPzjzb
- yf7ogNM7Z97P3awa6JzJYWrBKwCxK7sD9n6FfbZctZDfLB1aQmBuipuDWaI1mrglkkEi6wzO
- Z6HN82rCB4yA7xp5CS5Sv1b0rIxwC06g2TJSvjTyxWhzKrbZ3OPT7oBGEWBY/p/766epgjRt
- dFFOKOizxRZTf27YTLa9YAPIEsWBWY0CIqwqMFNcOOHZA18FwkJDfLNzb4/U5Jqkr4TlerS+
- Hy5HEhCxzLCaWbvMw6GbDVnLbjoR5s69S19Ni03NlHu0H8mCWqy0Joim1IMVeFP3IReITRcF
- pHpp+3o7ixzdwn6
-IronPort-HdrOrdr: A9a23:IsKDMqr2ISsgUrc2xoiWo5IaV5oNeYIsimQD101hICG9vPbo8/
- xG+8576faUslgssR4b9OxoVJPrfZqYz+8W3WBzB9iftXfd2FdARbsKheDfKn/bak7DH4VmuZ
- uIHZIObeEYdWIK6vrS0U2fD8sqxsWB/eSDgOfTyGoocCRRApsQiTuQzm2gYzVLrM4sP+tBKK
- ah
-X-Talos-CUID: =?us-ascii?q?9a23=3A6FbF+GndP1nakVGwFc37xOziyLzXOU2Fx3PiABP?=
- =?us-ascii?q?iNTczbaa5Vk+UqZt9idU7zg=3D=3D?=
-X-Talos-MUID: 9a23:w0As3AWOtMayduXq/BLqpRB4bZ1B2b6NJ2UivJ4Bm/uHOyMlbg==
+X-CSE-ConnectionGUID: nbgwmiV5QPa7JA7jAm4v0A==
+X-CSE-MsgGUID: mhXdr+xURLuiYMEEnp8WQw==
+X-IPAS-Result: =?us-ascii?q?A0BFAgC6Hg5r/5D/Ja1aglmCV4FVQ0mEV49ToE0UgWoPA?=
+ =?us-ascii?q?QEBD1EEAQGFBQKOIwImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBB?=
+ =?us-ascii?q?wWBDhOGXJATAgEDIwRSECUCJgICRhAZgwKCdQO6HHp/M4EBhH7ZS4FoAQsUA?=
+ =?us-ascii?q?YEKLoV0gm4BgXGECYR+JxuBSUSBFYNqhAaEGYJqBIMcEpAviHcJP4ECHANZL?=
+ =?us-ascii?q?AFVEw0KCwcFY4EFAzUSKhVuMh2BIzsXL1gbBgWBHIEHBBOBEoEDW4ErJl0BI?=
+ =?us-ascii?q?YEGgXYCglGCAAIBRkEOB0VTCSVDEkckIggSCQETGiwKgRo1PAkmPxUMZwgDG?=
+ =?us-ascii?q?gVAAh8IAg0McjkQMBwkLwUXJjwbB4EMJx0bFw4CKAYVIQtuGA1IESw3FRkEP?=
+ =?us-ascii?q?QFuB5Q0glhGgQ4BmToBSY1da6ERhCuBaKAQATKXapMJmQipRoFoPIFZMxoIG?=
+ =?us-ascii?q?xWDIlMZD44uFtI7JjI9AQEHAgcOAwuBaJF+AQE?=
+IronPort-Data: A9a23:THITj6n9hoB74svqRTtO2mHo5gy+JkRdPkR7XQ2eYbSJt1+Wr1Gzt
+ xJKD2iAa/+CMzfwfopzYY6yoUNSv8XcnIVqTwRk+S02FVtH+JHPbTi7wugcHM8zwunrFh8PA
+ xA2M4GYRCwMZiaC4Errav6x9yQUOZigHtLUEPTDNj16WThqQSIgjQMLs+Mii+aEu/Dha++2k
+ Y20+ZK31GONgWYubDtNsPrb8nuDgdyr0N8mlg1mDRx0lAe2e0k9VPo3Oay3Jn3kdYhYdsbSb
+ /rD1ryw4lTC9B4rDN6/+p6jGqHdauePVeQmoiM+t5mK2nCulARrukoIHKZ0hXNsttm8t4sZJ
+ OOhGnCHYVxB0qXkwIzxWvTDes10FfUuFLTveRBTvSEPpqHLWyOE/hlgMK05FYsS9flyAF8Tz
+ MQRdxIkMRKqgr6omJvuH4GAhux7RCXqFJkUtnclyXTSCuwrBMicBa7L/tRfmjw3g6iiH96HO
+ JFfMmUpNkmdJUQTZj/7C7pm9AusrmL2bzxDqFGVjaE2+GPUigd21dABNfKIIYPTFZoPxx3wS
+ mTu+mTJDgtZJOGl7SeEw1eBq+nXzRzCR9dHfFG/3rsw6LGJ/UQfAQMbUHO3qOe0j0q5Vc4ZL
+ UEIkgI1oaYa+kuuT9L9UgP+pXPslhwbW9wWHeQh9AiHx6zYywmcD2kACDVGbbQOscY9RDEok
+ FGIndrtBjtwq76UYXOb6rqQ6zi1PEA9KGYNYzIfCwgM+d34u4Y1phPJUttnVqWyi7XdFTj2w
+ j2OhCk5iLgal8QMx+O98Eyvqzu3urDKQxQz6wGRWXiqhit0aJOgbp6l9XDY4OxGIYLfSUOO1
+ FAEktedxOMDF5eAkGqKWuplNLGu/fOeGD7Rm1hiG98m7TvF032+d4l44zxkIkptdMEedlfBe
+ 0/OsAN555JJOnauK6htbOqZAsIm16X/VtLoSvzZcPJKf553MgSHlAl2bESd2WHFikUgkagjf
+ 5ycdK6EB24UIbpowSDwROoH17IvgCckygv7QZH90gTi0reEYnORYakKPUHIbe0j6q6A5gLP/
+ L53M8qM1gUaU/bzZifL/JUPBU4FIGJ9Bp3srcFTMOmZLWJOHmw9B/LP6a0udpYjnKlPkOrMu
+ HanVSdlJEHXn3bLL0COL3tkcr6qBck5pnMgNitqNlGts5Q+XbuSAG4kX8NfVdEaGCZLl5aYk
+ 9Ftlx28P8ly
+IronPort-HdrOrdr: A9a23:BvseGqujIJMO2sS8FIAL4Akp7skDUNV00zEX/kB9WHVpmwKj5q
+ STdZMgtCMc6Qx+ZJhOo7290cW7K080sKQFg7X5Xo3MYOCZgguVxehZhOOI/9SjIVycygc378
+ tdmsZFebjN5CBB/KHHyTj9Nco8y9+a963tr+Lfw3BxCTxOUchbnmFE4sLxKDwPeOGAbqBJba
+ ah2g==
+X-Talos-CUID: 9a23:pfKmE2/fReBzqWlgaQGVv0geFd8gc0OA9U/ZfG2RVmRATeGLEXbFrQ==
+X-Talos-MUID: 9a23:SuX46Ak4zPt51yZfxsTmdnpnNPdk+ee+NXopjJQ3nuSpMzQgBA6C2WE=
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.27,243,1787011200"; 
-   d="scan'208";a="550771970"
+   d="scan'208";a="537187213"
 Received: from rcdn-l-core-07.cisco.com ([173.37.255.144])
-  by rcdn-iport-7.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 01 Dec 2026 01:16:17 +0000
+  by rcdn-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 01 Dec 2026 01:16:10 +0000
 Received: from [127.0.0.1] (unknown [10.25.129.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by rcdn-l-core-07.cisco.com (Postfix) with ESMTPS id A1515180004B1;
-	Tue,  1 Dec 2026 01:16:15 +0000 (GMT)
+	by rcdn-l-core-07.cisco.com (Postfix) with ESMTPS id CDAA818000228;
+	Tue,  1 Dec 2026 01:16:08 +0000 (GMT)
 From: Satish Kharat <satishkh@cisco.com>
-Date: Mon, 30 Nov 2026 17:15:35 -0800
-Subject: [PATCH RFC net-next 11/12] selftests/xsk: exercise XDP detach with
- bound socket
+Date: Mon, 30 Nov 2026 17:15:30 -0800
+Subject: [PATCH RFC net-next 06/12] net: enic: reserve XDP head and
+ tailroom in RX pages
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,7 +111,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-enic-xdp-rfc-p1-20261130-v1-11-3be5458c9118@cisco.com>
+Message-Id: <20261130-enic-xdp-rfc-p1-20261130-v1-6-3be5458c9118@cisco.com>
 References: <20261130-enic-xdp-rfc-p1-20261130-v1-0-3be5458c9118@cisco.com>
 In-Reply-To: <20261130-enic-xdp-rfc-p1-20261130-v1-0-3be5458c9118@cisco.com>
 To: netdev@vger.kernel.org
@@ -135,183 +133,92 @@ X-Outbound-Client-TLS: ANONYMOUS;unknown [10.25.129.52];TLSv1.3;TLS_AES_256_GCM_
 X-Outbound-SMTP-Client: 10.25.129.52, [10.25.129.52]
 X-Outbound-Node: rcdn-l-core-07.cisco.com
 
-Check the detach return status and test traffic after XDP detach and
-reattach while an XSK remains bound. Clean socket and UMEM owners on
-second-step barrier failure.
-
-Port the registration and documentation to the current net-next selftest
-layout.
+Reserve XDP_PACKET_HEADROOM and skb_shared_info tailroom when an RQ is
+marked for native XDP. Derive descriptor DMA from the adjusted offset.
+The flag is set by the later attach patch; ordinary RX keeps its
+existing buffer geometry.
 
 Signed-off-by: Satish Kharat <satishkh@cisco.com>
 ---
- tools/testing/selftests/net/lib/xsk/test_xsk.c   | 51 +++++++++++++++++++++++-
- tools/testing/selftests/net/lib/xsk/test_xsk.h   |  2 +
- tools/testing/selftests/net/lib/xsk/xsk.c        |  4 +-
- tools/testing/selftests/net/lib/xsk/xsk.h        |  2 +-
- tools/testing/selftests/net/lib/xsk/xskxceiver.c | 23 ++++++-----
- 5 files changed, 67 insertions(+), 15 deletions(-)
+ drivers/net/ethernet/cisco/enic/enic.h     |  1 +
+ drivers/net/ethernet/cisco/enic/enic_rq.c  | 11 ++++++++---
+ drivers/net/ethernet/cisco/enic/enic_xdp.h | 13 +++++++++++++
+ 3 files changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-index ca161511f1e5..edcaca946ac5 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-@@ -1728,7 +1728,11 @@ static int xsk_reattach_xdp(struct ifobject *ifobj, struct bpf_program *xdp_prog
- {
- 	int err;
+diff --git a/drivers/net/ethernet/cisco/enic/enic.h b/drivers/net/ethernet/cisco/enic/enic.h
+index 02fc3880a22b..eff80481c4ac 100644
+--- a/drivers/net/ethernet/cisco/enic/enic.h
++++ b/drivers/net/ethernet/cisco/enic/enic.h
+@@ -244,6 +244,7 @@ struct enic_rq {
+ 	struct vnic_rq vrq;
+ 	struct enic_rq_stats stats;
+ 	struct page_pool *pool;
++	bool xdp_enabled;
+ } ____cacheline_aligned;
  
--	xsk_detach_xdp_program(ifobj->ifindex, mode_to_xdp_flags(ifobj->mode));
-+	err = xsk_detach_xdp_program(ifobj->ifindex,
-+				     mode_to_xdp_flags(ifobj->mode));
-+	if (err)
-+		return err;
+ enum enic_vf_type {
+diff --git a/drivers/net/ethernet/cisco/enic/enic_rq.c b/drivers/net/ethernet/cisco/enic/enic_rq.c
+index ccbf5c9a21d0..82ef15296a10 100644
+--- a/drivers/net/ethernet/cisco/enic/enic_rq.c
++++ b/drivers/net/ethernet/cisco/enic/enic_rq.c
+@@ -7,6 +7,7 @@
+ #include "enic.h"
+ #include "enic_res.h"
+ #include "enic_rq.h"
++#include "enic_xdp.h"
+ #include "vnic_rq.h"
+ #include "cq_enet_desc.h"
+ 
+@@ -273,13 +274,17 @@ int enic_rq_alloc_buf(struct vnic_rq *rq)
+ 	struct net_device *netdev = enic->netdev;
+ 	struct enic_rq *erq = &enic->rq[rq->index];
+ 	struct enic_rq_stats *rqstats = &erq->stats;
++	unsigned int headroom = erq->xdp_enabled ? ENIC_XDP_HEADROOM : 0;
+ 	unsigned int offset = 0;
+ 	unsigned int len = netdev->mtu + VLAN_ETH_HLEN;
+ 	unsigned int os_buf_index = 0;
+ 	dma_addr_t dma_addr;
+ 	struct vnic_rq_buf *buf = rq->to_use;
+ 	struct page *page;
+-	unsigned int truesize = len;
++	unsigned int truesize = len + headroom;
 +
- 	err = xsk_attach_xdp_program(xdp_prog, ifobj->ifindex, mode_to_xdp_flags(mode));
- 	if (err) {
- 		ksft_print_msg("Error attaching XDP program\n");
-@@ -1841,7 +1845,12 @@ static int __testapp_validate_traffic(struct test_spec *test, struct ifobject *i
- 			test->use_barrier = false;
- 			pthread_join(t0, NULL);
- 			clean_sockets(test, ifobj1);
--			clean_umem(test, ifobj1, NULL);
-+			if (test->current_step > 1) {
-+				clean_sockets(test, ifobj2);
-+				clean_umem(test, ifobj1, ifobj2);
-+			} else {
-+				clean_umem(test, ifobj1, NULL);
-+			}
- 			return TEST_FAILURE;
- 		}
++	if (erq->xdp_enabled)
++		truesize += ENIC_XDP_TAILROOM;
+ 
+ 	if (buf->os_buf) {
+ 		enic_queue_rq_desc(rq, buf->os_buf, os_buf_index, buf->dma_addr,
+@@ -293,9 +298,9 @@ int enic_rq_alloc_buf(struct vnic_rq *rq)
+ 		rqstats->pp_alloc_fail++;
+ 		return -ENOMEM;
  	}
-@@ -1975,6 +1984,44 @@ int testapp_xdp_prog_cleanup(struct test_spec *test)
- 	return testapp_validate_traffic(test);
- }
+-	buf->offset = offset;
++	buf->offset = offset + headroom;
+ 	buf->truesize = truesize;
+-	dma_addr = page_pool_get_dma_addr(page) + offset;
++	dma_addr = page_pool_get_dma_addr(page) + buf->offset;
+ 	enic_queue_rq_desc(rq, (void *)page, os_buf_index, dma_addr, len);
  
-+int testapp_xdp_prog_detach_xsk_bound(struct test_spec *test)
-+{
-+	struct ifobject *ifobj_rx = test->ifobj_rx;
-+	int err;
+ 	return 0;
+diff --git a/drivers/net/ethernet/cisco/enic/enic_xdp.h b/drivers/net/ethernet/cisco/enic/enic_xdp.h
+new file mode 100644
+index 000000000000..87ae61c4974d
+--- /dev/null
++++ b/drivers/net/ethernet/cisco/enic/enic_xdp.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Copyright 2026 Cisco Systems, Inc.  All rights reserved. */
 +
-+	test->total_steps = 2;
-+	err = testapp_validate_traffic(test);
-+	if (err) {
-+		if (err == TEST_FAILURE)
-+			test->fail = true;
-+		return err;
-+	}
++#ifndef _ENIC_XDP_H_
++#define _ENIC_XDP_H_
 +
-+	err = xsk_detach_xdp_program(ifobj_rx->ifindex,
-+				     mode_to_xdp_flags(ifobj_rx->mode));
-+	if (err) {
-+		ksft_print_msg("Error detaching XDP program while XSK is bound: %s\n",
-+			       strerror(-err));
-+		test->fail = true;
-+		clean_sockets(test, test->ifobj_rx);
-+		clean_sockets(test, test->ifobj_tx);
-+		clean_umem(test, test->ifobj_rx, test->ifobj_tx);
-+		return TEST_FAILURE;
-+	}
++#include <linux/skbuff.h>
++#include <net/xdp.h>
 +
-+	ifobj_rx->xdp_prog = NULL;
-+	err = testapp_validate_traffic(test);
-+	if (err == TEST_FAILURE)
-+		test->fail = true;
-+	if (err && test->current_step < test->total_steps) {
-+		clean_sockets(test, test->ifobj_rx);
-+		clean_sockets(test, test->ifobj_tx);
-+		clean_umem(test, test->ifobj_rx, test->ifobj_tx);
-+	}
++#define ENIC_XDP_HEADROOM	XDP_PACKET_HEADROOM
++#define ENIC_XDP_TAILROOM	SKB_DATA_ALIGN(sizeof(struct skb_shared_info))
 +
-+	return err;
-+}
-+
- int testapp_headroom(struct test_spec *test)
- {
- 	test->ifobj_rx->xsk->umem->frame_headroom = UMEM_HEADROOM_TEST_SIZE;
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.h b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-index 2506b0dcc6bf..12b9fc7e2933 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.h
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-@@ -266,6 +266,7 @@ int testapp_unaligned_inv_desc_mb(struct test_spec *test);
- int testapp_xdp_drop(struct test_spec *test);
- int testapp_xdp_metadata(struct test_spec *test);
- int testapp_xdp_metadata_mb(struct test_spec *test);
-+int testapp_xdp_prog_detach_xsk_bound(struct test_spec *test);
- int testapp_xdp_prog_cleanup(struct test_spec *test);
- int testapp_xdp_shared_umem(struct test_spec *test);
- 
-@@ -297,6 +298,7 @@ static const struct test_spec tests[] = {
- 	{.name = "TOO_MANY_FRAGS", .test_func = testapp_too_many_frags},
- 	{.name = "XDP_ADJUST_TAIL_SHRINK", .test_func = testapp_adjust_tail_shrink},
- 	{.name = "TX_QUEUE_CONSUMER", .test_func = testapp_tx_queue_consumer},
-+	{.name = "XDP_PROG_DETACH_XSK_BOUND", .test_func = testapp_xdp_prog_detach_xsk_bound},
- 	/* Flaky tests */
- 	{.name = "XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF", .test_func = testapp_adjust_tail_shrink_mb},
- 	{.name = "XDP_ADJUST_TAIL_GROW", .test_func = testapp_adjust_tail_grow},
-diff --git a/tools/testing/selftests/net/lib/xsk/xsk.c b/tools/testing/selftests/net/lib/xsk/xsk.c
-index 4e9d14f883ac..f16a233dd83d 100644
---- a/tools/testing/selftests/net/lib/xsk/xsk.c
-+++ b/tools/testing/selftests/net/lib/xsk/xsk.c
-@@ -429,9 +429,9 @@ int xsk_attach_xdp_program(struct bpf_program *prog, int ifindex, u32 xdp_flags)
- 	return bpf_xdp_attach(ifindex, prog_fd, xdp_flags, NULL);
- }
- 
--void xsk_detach_xdp_program(int ifindex, u32 xdp_flags)
-+int xsk_detach_xdp_program(int ifindex, u32 xdp_flags)
- {
--	bpf_xdp_detach(ifindex, xdp_flags, NULL);
-+	return bpf_xdp_detach(ifindex, xdp_flags, NULL);
- }
- 
- void xsk_clear_xskmap(struct bpf_map *map)
-diff --git a/tools/testing/selftests/net/lib/xsk/xsk.h b/tools/testing/selftests/net/lib/xsk/xsk.h
-index 3f1fea999763..6d3f40becbdb 100644
---- a/tools/testing/selftests/net/lib/xsk/xsk.h
-+++ b/tools/testing/selftests/net/lib/xsk/xsk.h
-@@ -205,7 +205,7 @@ struct xsk_umem_config {
- };
- 
- int xsk_attach_xdp_program(struct bpf_program *prog, int ifindex, u32 xdp_flags);
--void xsk_detach_xdp_program(int ifindex, u32 xdp_flags);
-+int xsk_detach_xdp_program(int ifindex, u32 xdp_flags);
- int xsk_update_xskmap(struct bpf_map *map, struct xsk_socket *xsk, u32 index);
- void xsk_clear_xskmap(struct bpf_map *map);
- bool xsk_is_in_mode(u32 ifindex, int mode);
-diff --git a/tools/testing/selftests/net/lib/xsk/xskxceiver.c b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-index 0a63651434a5..af096119d6b2 100644
---- a/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-+++ b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-@@ -41,18 +41,21 @@
-  *            Reduce the size of the RX ring to a fraction of the fill ring size.
-  *       iv.  fill queue empty
-  *            Do not populate the fill queue and then try to receive pkts.
-- *    f. bpf_link resource persistence
-- *       Configure sockets at indexes 0 and 1, run a traffic on queue ids 0,
-- *       then remove xsk sockets from queue 0 on both veth interfaces and
-- *       finally run a traffic on queues ids 1
-- *    g. unaligned mode
-- *    h. tests for invalid and corner case Tx descriptors so that the correct ones
-+ *    f. XDP program resource persistence
-+ *       Configure two sockets per interface, run traffic on the first socket,
-+ *       replace the XSKMAP entry with the second socket without reattaching the
-+ *       program, then verify traffic again.
-+ *    g. XDP program detach while an XSK is bound
-+ *       Run traffic, detach and reattach the XDP program without closing the
-+ *       socket, then verify traffic again.
-+ *    h. unaligned mode
-+ *    i. tests for invalid and corner case Tx descriptors so that the correct ones
-  *       are discarded and let through, respectively.
-- *    i. 2K frame size tests
-- *    j. If multi-buffer is supported, send 9k packets divided into 3 frames
-- *    k. If multi-buffer and huge pages are supported, send 9k packets in a single frame
-+ *    j. 2K frame size tests
-+ *    k. If multi-buffer is supported, send 9k packets divided into 3 frames
-+ *    l. If multi-buffer and huge pages are supported, send 9k packets in a single frame
-  *       using unaligned mode
-- *    l. If multi-buffer is supported, try various nasty combinations of descriptors to
-+ *    m. If multi-buffer is supported, try various nasty combinations of descriptors to
-  *       check if they pass the validation or not
-  *
-  * Flow:
++#endif /* _ENIC_XDP_H_ */
 
 -- 
 2.43.0
