@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152316;
-	b=cOMCgAvN5S/26h3TMUiGYsaI88cHoG1bSwh3HZ8Si/Lg3Rphz3kdYUAvKQP1AljIBvpg
-	 Cfz6/N/H6yVrhRMe6j95iwCg3uIDfrutHDIbJImg7bM6wLjxWjFOJmA8d/kk9sP3k1HAC
-	 ZNY2M0gRX14A38CqWDKP2J2tRMMpe1WIBXIj5jr0u57qVm+Uu18oNsAaMNzPU9nZYw5Y+
-	 IWSa7B+l9bFXQQotBs8hUBj2Z8v2Z//nmuSKPKBUcUy6vUw8aarHBp6JIr1BmE+8KL50J
-	 RRkXo6DZ02RmKg+uNwKBKqS3SlQAQhFLWPc4PvZzDR/U0eck0jYMECL7vo/lQdZsqhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152316;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UnuxYc3jEO8uADIUzFC4kSonxDaF4uJNVQEK6ECVFxc=;
-	b=4512ilFKSpbJRXXzK32nfQpWaIfN983jZo6tp7ufF4FddX27rB61B+pRxZrT1u3O7Jlp
-	 xvcqVDB6qeb1YBCrRdcqd+VlTsUNueKmLa2DJLHncH42Bm0mhk4qiz/kiNIw+B/62GYzA
-	 Y2uct3yE99bU+Ju9WXdHVGG+OeVjUFMp4fK5gJyduhVhMuRQ+AQIVESchj3XnrZiIjmzI
-	 TdyEJOHfT2u+zL8dEjIucFHIhim0Q/O168Q+5Fd6Q2j+o6QtQXCq9jh5lt12SoNhzAUEU
-	 LDGLtC9dsKwDGT540NS3yrfTdC5ldt/pQZ4AXW6TAA0OGZ+kVOSKDKaHcpPHK9F4tig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkrzmXaO;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796152330;
+	b=BMDHr2aGtUxWuq3zFDDeQZXSrVJ5eqwKoJ+vj4VvNNA9EfYNR6N77IfS2ncLd/MLcaes
+	 nkjtDvX1cShsAvxOYt7o6pSXoKMjWccFGitwDOX5WHSLdaXViqddV7u8OayFKqRdxTmnW
+	 wx0qFOopnmYcieV7QQMqLpQXDfe4dBHHZgCSG9s/RCoDvYlz9SqseBk+AiASF7n2cEBiy
+	 zr1ONrJ0C4KfMjr++H/6/zc+txqi2p+EYKHDZzCVX2Y3pb9ZgELnJWDR26oP68sVwXSjy
+	 tHXZyiTVthUMPmqrU1KrGpUwR3z/ri0ujUiHuh75kwIlzlZH8VYiRSXNgiaQunfwVzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152330;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=;
+	b=FyVScKAQ24Rao+7QHWF9JagjYwb3n1qFSIoDesuS73nh2xIihlR4HP0DFJosM7m2Q7c+
+	 weZancmFBN9gz1Wn3zQkJhImueE1q1jHRFswismN4SRsJ26pAXkrx20AR9kjBUVpGCuZd
+	 KazltJLus8drFY5Xb+o/7BvXoaw5K6rtPXJ8uxdur+VQDiBf6O0q5fhWBlf3bQrQasSSy
+	 vScEcwBaScbT9KF3jU0MKpnTxOhclpSy5knWKW53hoAzUleK8Q0n7Fdt8QGyHCjWVSHFw
+	 gwBxyATxZ/+rx0+PzkKUqyNrSTzgqbLtQE7H6NY7lWQL/gbRHhZOyr1uunqF2qb7sxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjzCFh5u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74C3606A31A;
-	Tue,  1 Dec 2026 19:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A5E606A31A;
+	Tue,  1 Dec 2026 19:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkrzmXaO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5336F1F008A0;
-	Tue,  1 Dec 2026 19:11:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjzCFh5u
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796152329;
+	b=pqZlSaudkgGlnz2IvQ4ELpEbuGM6MSSY6WOymTt1+MD8S4OWt2ZFSSMPUFI8/s7715Rk
+	 j9MYecPrbzOwX410NSi8+mh43gq8cJiKC7JQcIdKBiWu+1W3n/ouMQ6okFezSl4MG6WIN
+	 C9/VebqujciDIEKfs+R/RHkTcWu9CAlne/lRu0UeIo5QMTQxRP9kLtaemNR+RNLUrGdOs
+	 uZiWNfqNVI8E1dKl4GY8AiiPSWunovxMNn7u1+gke5kqpHA5Eu6KmovbkBCSnfS7/mpZY
+	 WdtN02xPh7v4T3enzGggdWlCYywompJgv9nRsgUSAZzLxW+hAdHSnuYVWbkr9Rk5NrA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796152329;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=;
+	b=X6S3EIKcCB7Tl7oz7rasDrdMlrLq3nWEP+foxc+Z8suE0QmwobpWVmvafXriSk/cOJOJ
+	 RdI5ODRHa+7k4xnOMSCf9LIEdDlfhP/2ZBAIX8l1u1BhGHbIGGBqfPDv7f4uT7UekU39K
+	 VE44VzIKuWGa2hD8D6oTqFRlu8PR/MSEIeoZvcoIqUfbWDqxHLyUabY2iAEf4jz4PnuAx
+	 LNeTqIEP12LdUmOeotr0lGwDU4wEQK8AXMUy+pkD4nR+l2Kb8GPbzpGAXQJ9dleoEchTB
+	 j9EPqyWQzZg6/eSrqBC1p1jrVphsYfl8jEkJZw/XfA+6McVzK8Z93iNvTdxzRDyhMcQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 900211F000C1;
+	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152316;
-	bh=UnuxYc3jEO8uADIUzFC4kSonxDaF4uJNVQEK6ECVFxc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DkrzmXaOKvZFeslZVftj0lz1YoS0in7um3P8ljzFJDacgNjoOxA4TCrZSKwVQUl4V
-	 MRp6lTiAUYPBbfWRHhEjGXmoVl1iJGSeYtQiZmqy2r1GVaGnm5cYCrS8IIK8b552Ca
-	 ds3Nf+TS10W9zKXUHiY9FzpHxgrSJ9SBSlD+eQCR/IX9dHN0qEwJC1uEb/GvQkQeTE
-	 x5kikpFVhnBVhxIVDlyyw5lm5OZ1h9QDt+gc4Go7RBvDxPoZtvgT3Y0joUdYKQkZbM
-	 rHvPia4AyfY+/Noht3PYWntMNN65CtxRf+vKZnAXfDPyaja9/FkydrGadUBRGWdMwk
-	 hiNT6s82Iwc6g==
-Message-ID: <sashiko-outbox-244012@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 18/36] sched/deadline: Make a rebuild count a task
- in the root domain it runs in
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <aff9227eb6cd2d2f2ff0a4833905e36452808bfb.1796146461.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <aff9227eb6cd2d2f2ff0a4833905e36452808bfb.1796146461.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:11:55 +0000
+	s=k20260515; t=1796152329;
+	bh=SbFRPVz4KIde8EpViT+xCf8pMj0zM9wA90cVn7uocm0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RjzCFh5upSaH69IuC4/44qpEJAlJfu3YYOdLA/MtyyGSHlkrmXYn7s4txOwIc8avl
+	 RK18+S/ehIVyehIRNZg9Qv8xoU9h53gmSSLj/te/SdUoQNTNIimXKvDQLP/n6fKFDo
+	 6ai0VIMc72dSSMQzHgih+whZkkxbRu8bC0yHUoDZGUXr3iOC8uhPw0wsnwT9nNXZW+
+	 A+DjMahh0G10fn8TffbmlTzcWmviBmeaHIx8x9wljYNR37O/ukiYdCt9ensgl0x071
+	 3rLXXPqwfalde2UsM0Rt3EoBNCO9ErQHfWvJ2efY/u3qljRDeXkRxuhKKqjHsENcaI
+	 RbEj/4OijICjw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1D9D24EF68;
+	Tue,  1 Dec 2026 19:12:05 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 23:11:58 +0400
+Subject: [PATCH 2/4] ASoC: codecs: mt6358: Fix Avdd supply leak across card
+ bind/unbind
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,93 +82,106 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-asoc-bind-v1-2-2f9fb8031225@mbzuai.ac.ae>
+References: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae>
+To: Lars-Peter Clausen <lars@metafoo.de>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152323; l=2556;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=JMVfdpD5W46zQWdBa/YCFbViIWlpGEYqW9HDF/lU71U=;
+ b=pocO4MHJ7NiI/PwKRqxWyc0PTMJwmThkMOZLKI2N3ZKcOq7rk4Y/+hfC6I2m9XbMuI04/xn18
+ c8/pTjlwAuQC4md2yZLXl8DyPlzWXVWlj6xqzbxndIyYF/w7xQbFKxo
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched/deadline: missing dl_bw_gen check in
-  __dl_task_bw_move_cpu()
---
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-commit 7839622ca2175dc96fddcd96c7f89dcd473e1cdd
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+mt6358_codec_probe() gets the Avdd supply with devm_regulator_get() on
+the platform device and enables it, but the component has no remove
+callback and the supply is never disabled. The component probe runs on
+every card bind, while the devres of the platform device is released
+only when the codec driver is unbound. Each card bind therefore adds
+another regulator consumer and another enable, and the supply stays
+enabled after the card is gone. When the codec driver is unbound,
+_regulator_put() hits WARN_ON(regulator->enable_count) for each of
+them.
 
-sched/deadline: Make a rebuild count a task in the root domain it runs in
+Get the regulator once in the platform probe, so that it is released
+after the component is unregistered, and disable it in a new component
+remove callback.
 
-This commit introduces dl_task_rebuild_cpu() to select the root domain
-where a deadline task's bandwidth is counted during a rebuild, leaves out
-live tasks that have no active CPU, and switches
-dl_get_task_effective_cpus() to HK_TYPE_DOMAIN_BOOT.
+Fixes: 6a8d4198ca80 ("ASoC: mediatek: mt6358: add codec driver")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+ sound/soc/codecs/mt6358.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index f618fee64f5bc..4b3c73c2a0d34 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
+diff --git a/sound/soc/codecs/mt6358.c b/sound/soc/codecs/mt6358.c
+index 42b131dc5107..69f6040473c4 100644
+--- a/sound/soc/codecs/mt6358.c
++++ b/sound/soc/codecs/mt6358.c
+@@ -2338,12 +2338,6 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
+ 
+ 	mt6358_codec_init_reg(priv);
+ 
+-	priv->avdd_reg = devm_regulator_get(priv->dev, "Avdd");
+-	if (IS_ERR(priv->avdd_reg)) {
+-		dev_err(priv->dev, "%s() have no Avdd supply", __func__);
+-		return PTR_ERR(priv->avdd_reg);
+-	}
+-
+ 	ret = regulator_enable(priv->avdd_reg);
+ 	if (ret)
+ 		return  ret;
+@@ -2351,8 +2345,16 @@ static int mt6358_codec_probe(struct snd_soc_component *cmpnt)
+ 	return 0;
+ }
+ 
++static void mt6358_codec_remove(struct snd_soc_component *cmpnt)
++{
++	struct mt6358_priv *priv = snd_soc_component_get_drvdata(cmpnt);
++
++	regulator_disable(priv->avdd_reg);
++}
++
+ static const struct snd_soc_component_driver mt6358_soc_component_driver = {
+ 	.probe = mt6358_codec_probe,
++	.remove = mt6358_codec_remove,
+ 	.controls = mt6358_snd_controls,
+ 	.num_controls = ARRAY_SIZE(mt6358_snd_controls),
+ 	.dapm_widgets = mt6358_dapm_widgets,
+@@ -2393,6 +2395,11 @@ static int mt6358_platform_driver_probe(struct platform_device *pdev)
+ 	if (IS_ERR(priv->regmap))
+ 		return PTR_ERR(priv->regmap);
+ 
++	priv->avdd_reg = devm_regulator_get(priv->dev, "Avdd");
++	if (IS_ERR(priv->avdd_reg))
++		return dev_err_probe(priv->dev, PTR_ERR(priv->avdd_reg),
++				     "failed to get Avdd supply\n");
++
+ 	mt6358_parse_dt(priv);
+ 
+ 	dev_info(priv->dev, "%s(), dev name %s\n",
 
-[ ... ]
+-- 
+Git-157)
 
-> @@ -3992,12 +4059,20 @@ void dl_add_task_root_domain(struct task_struct *=
-p)
->  		return;
->  	}
-> =20
-> -	msk =3D this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
-> -	dl_get_task_effective_cpus(p, msk);
-> -	cpu =3D cpumask_first_and(cpu_active_mask, msk);
-> -	BUG_ON(cpu >=3D nr_cpu_ids);
-> -
-> +	cpu =3D dl_task_rebuild_cpu(p);
->  	raw_spin_lock(&dl_departed_lock);
-> +	if (cpu >=3D nr_cpu_ids && list_empty(&p->dl.dl_departed_node)) {
-> +		/*
-> +		 * No active CPU can count the bandwidth of this task. Leave it
-> +		 * out of this rebuild. dl_bw_gen then keeps its release from
-> +		 * removing anything. A later rebuild, or
-> +		 * dl_task_offline_migration(), counts it again. Do not leave
-> +		 * out a departed task: the code below counts it on the CPU
-> +		 * recorded, if that CPU is active.
-> +		 */
-> +		goto unlock;
-> +	}
 
-[Severity: Medium]
-When a rebuild leaves a sleeping task out because its allowed isolated CPUs
-went offline, p->dl.dl_bw_gen stays behind dl_bw_gen while
-p->dl.dl_bw_cpu still points to an offline CPU whose runqueue is attached
-to def_root_domain.
-
-If the sleeping task is then moved via cpuset_attach to a cpuset with
-active CPUs in def_root_domain (such as an active isolcpus=3D"domain" CPU or
-an isolated cpuset partition), can __dl_task_bw_move_cpu() and
-set_cpus_allowed_dl() skip accounting its bandwidth in def_root_domain?
-
-Neither function checks that p->dl.dl_bw_gen =3D=3D dl_bw_gen before treati=
-ng
-p->dl.dl_bw_cpu's root domain as already counting the task:
-
-kernel/sched/deadline.c:__dl_task_bw_move_cpu() {
-	...
-	cpu =3D dl_task_root_domain_cpu(p);
-	if (cpumask_intersects_and(cpu_rq(cpu)->rd->span, new_mask,
-				   cpu_active_mask))
-		return -1;
-	...
-}
-
-kernel/sched/deadline.c:set_cpus_allowed_dl() {
-	...
-		if (p->dl.dl_bw && !dl_entity_is_special(&p->dl) &&
-		    cpu_active(ctx->dl_bw_cpu) &&
-		    cpumask_test_cpu(ctx->dl_bw_cpu, ctx->new_mask) &&
-		    cpu_rq(src_cpu)->rd !=3D cpu_rq(ctx->dl_bw_cpu)->rd) {
-	...
-}
-
-Because def_root_domain.span contains both the stale offline dl_bw_cpu and
-the active destination CPUs in def_root_domain, __dl_task_bw_move_cpu()
-returns -1 (and set_cpus_allowed_dl() sees matching root domains), so
-cpuset_can_attach() skips admission control and the task's bandwidth
-remains uncounted in def_root_domain.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796146461.gi=
-t.mathieu.desnoyers@efficios.com?part=3D18
