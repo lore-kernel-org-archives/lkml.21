@@ -1,56 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152001;
-	b=5B0GnEF0r2CWSH+IkidSqHIUmdzCk7Dm0/hUxFxWR6HaJpUnQ9j36N/w7Ex7YNUWBFDt
-	 1Ti8fgsvEnJaMkG8I99k6qbFtIMUXkGMAy2mSNO31/dyNIaHH+kay3+g/0JXhfcSaX60k
-	 7F91UwtTpQDDwNcMff99e6MjIzyLW7dE5rjLGob9/1lD7o3+jGOF5LMpqlaKoOY0MiBTW
-	 I7zYijfY1ZNLiZPd7sWfb34/NPhwpExGLNXXhOpW3ZKeQbhvpqcMNqsoUZX/H7pyAoq/x
-	 Ul11ImWg7RXmjTTCxXyTk3lJVgt+fxCduLQn9cJ/jLZ7CDwKx18wV+uOhtqIiUPmUrA==
+	t=1796152244;
+	b=1s34HxQRNguQwzecvxvLr5dfpTWDuh0vlBjJE84/PakQb3sJSo6T7c5HuzwpIodeJ8eI
+	 0Oc+PRF/BY8FslNxTUd49X2dU1OpNlZvNM4bY15hFbrqFJhFtdzscgUTj9AQkb8Oe2/ed
+	 gQs8uFWdQIv31B21R1rtayaycb+toaZ3CUY+JlagNyRgWpA+wafheMoDyuh+AgmjfULal
+	 7WaZz/amd2SwWJybCXvGLtx9JyjzHEtkZAxytFJcJ8BDGKnJB7hsrORQ6MYZnFdH6v/52
+	 gO7/uQUxDJWoclmQvqvrJ8g7JmqBb8HjSGowaFsupCG5HEPTBN2v2v56AJpO47me7iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152001;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:MIME-Version:Content-Type:Content-Disposition;
-	bh=HNtKGXgO2nmcTqkunqnEi8qK3BeVCLSytljgCWHAUjA=;
-	b=SvXHOh4SYdwcFQ92uNQ7lEH6QDgjBtVSS6I6MFL2sRmn1uqwIRdv5hmm4OfPegAPR78j
-	 0cWYkwaQ/wlf+EAiaHdwJ1amVNbJz+AyeFpU7pjFSXQGZpNx5ey8OY4hZFA2XPaLwH9OD
-	 XLttn67LJxCjALxuCoQxZOnPKeSPvpSgne/ju6iin1/4bGhr8hlvQZvZgKr7cd4NN6BjE
-	 j41JZsZdqa96Qy6BeEmkNlb05xPMHTi6NeogucY3HQqJnpkczsoMrb7B00DBW4mBlldmX
-	 tvP8L317TDBLFQ8vOEmgCH6HIdjU9fIb85F2/8uRxdKCdlJMNBhf4nAk37wNzMPguMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152244;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
+	b=owZ9g527561tl5adc7u0z2A5Kr6+DJJz4a8K+NopItO7zDF2fbMXS0yRrDbVSr+lUOPH
+	 HYvDSVOwjembz4vBDXhOi1dbeuy/puaP+PVBYMBknPoaDyZZP9X8s4ipy2ln2Icn6e39F
+	 iVs3gCM46W6fLCKdxOVJgqg2qTzgxasJ+cq3YJGde6swho1JIRrbqQJTuS97VA0vk0N5n
+	 CCUv40t796nsbRV/dEYpltMSWv3PL8hHoM7pbjVHf251V6is6qU53oOF710MDLMnFGdKb
+	 GzZLcuFJkduRguSWaZr/y/XV3TEyCxnmyq9g+9x0vsIW9umDb0iWsRqd54acJ0oxHRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+dQ6EgZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBB8606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:06:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E25606A31A;
+	Tue,  1 Dec 2026 19:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+dQ6EgZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A4D1F00893;
-	Tue,  1 Dec 2026 19:06:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B121F000C1;
+	Tue,  1 Dec 2026 19:10:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152001;
-	bh=HNtKGXgO2nmcTqkunqnEi8qK3BeVCLSytljgCWHAUjA=;
-	h=Date:From:To:Cc:Subject:Reply-To;
-	b=e+dQ6EgZ2dIJtmaywmN6s4mPPrXdl77j3IHa13/Hdn2AeL3cZuHaBxf7+toTe21X+
-	 Ya/ZJZ4UWoOGlkXQPNDl/5/nXRKsaCs/zrHlbIjzOqsFLdSLnhxosNQ79zkH+XN2cp
-	 JuY+nw6nyvtHDjvWNzDWsbahSBg+T+LpXazbXxj1csqyTfyU5RA6CmSBqnEROCD+9u
-	 HTl7pDhtqMiowQE8mkN6KzOO3n+ydPs9JSXkCWA216tRKKAMFxFumIuxgX0e1BmlnZ
-	 1a90Txb7rjqdQRKnYQbaqBFVdCw0/gXJ9qy6hkkPwdCnT/Hk6SGSIPltXiiGNx7JIM
-	 0DtfL+NovBagw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id AD240CE0D08; Tue,  1 Dec 2026 11:06:40 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:06:40 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: [PATCH v3] x86/nmi: Enable panic() when NMI handler runs too long
-Message-ID: <12a8439a-c11c-4f18-82b0-f154914c8151@paulmck-laptop>
-Reply-To: paulmck@kernel.org
+	s=k20260515; t=1796152244;
+	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=MzC+J75EtTQWvx+3CGBoQf56MAJ+sGbKmI5mZm3dDco0eFbaaGBT9z2c1HQOSEznG
+	 OoyEMF5q7RTIxe/XMqn1n/bRG0DeH6uxjlaAgJQcYr2V4oE8ogA36Nasj3vyK9HEpE
+	 zfbiLyg7yB6IoGiQCRR4Gc3/EKn8Lssr4jXadLfUdv6SIKwquhNk9IBSXL96LDOE2b
+	 J8ft403PLMNKsAn8iHEB+BYnCWcaF+bTcANm3B3ntFwFkgOwMMFC5/r3P/fG+Gkjfm
+	 51heuH2XoGU2pBR5hdgnj22cNqGe/ONlcaBthwnrIbsVBobhC2fRlBsfvEr44n572O
+	 ufiBTMoMlcVeg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Todd Bert Freed <toddfreed@meta.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, Boris Pismenny <borisp@nvidia.com>, Cosmin
+ Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>, Donald
+ Hunter <donald.hunter@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Leon
+ Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, Paolo Abeni
+ <pabeni@redhat.com>, Pedro Tammela <pctammela@mojatatu.com>, Saeed
+ Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>, Tariq
+ Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, Willem de Bruijn
+ <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ bpf@vger.kernel.org, =?utf-8?Q?Asbj=C3=B8rn?= Sloth =?utf-8?Q?T=C3=B8nnes?=
+ =?utf-8?Q?en?= <ast@fiberby.net>, Qingfang
+ Deng <qingfang.deng@linux.dev>, Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgense?=
+ =?utf-8?Q?n?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
+ Jonas =?utf-8?Q?K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>, Hangbin Liu
+ <hangbin.liu@linux.dev>
+Subject: Re: [PATCH net-next v3 04/12] psp: add support for socket-less psp
+ associations
+In-Reply-To: <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <20261124221758.3230929-5-toddfreed@meta.com>
+ <87cxrriqcl.fsf@all.your.base.are.belong.to.us>
+ <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
+Date: Tue, 01 Dec 2026 20:10:40 +0100
+Message-ID: <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,124 +81,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Firmware, device-driver, and configuration issues can result in
-long-running NMI handlers, for example, nmi_cpu_backtrace_handler()
-running for more than two seconds, and with no console issues.  In this
-case, this is not the fault of nmi_cpu_backtrace_handler(), but it is
-the first symptom of the underlying problem.  These NMI handlers result
-in various other problems, including CSD-lock warnings, clocksource
-watchdog false positives, scheduler frequency invariance wobbliness,
-systemd excessive-CPU complaints, and even the occasional RCU CPU
-stall warning.  Eventually, the automation will take the system out of
-service, but with quite a bit of noise obscuring the underlying issue,
-and thus confusing both automation and human beings.
+Todd Bert Freed <toddfreed@meta.com> writes:
 
-Therefore, provide a toolong_nmi_panic __setup() parameter that makes
-nmi_check_duration() invoke nmi_panic() if the just-completed NMI handler
-ran for more than the specified number of milliseconds.  This parameter
-defaults to zero, which disables the nmi_panic().  As in, by default
-you get the same behavior that you get today.
+>> > The kernel doesn't enforce key rotation for socket-less Rx the way it
+>> > does for socket associations. A tc filter which matches a SPI of one
+>> > generation will also match that SPI if subsequently re-used in another
+>> > generation. It is up to userspace to deal with this eventuality by
+>> > removing such rules in time. Userspace may subscribe to rotation
+>> > notifications for this purpose.
+>>
+>> Could you talk about the rationale here? rx-spi-alloc returns the key
+>> rotations, why not make the generation part of the flower match?
+>
+> Thanks for taking a look. The reason for doing it this way, is to enable
+> hardware offload. The device can check the psp spi, psp version
+> (packet fields), and psp device (it won't be seeing the packet otherwise).
+>
+> The rotations counter is stored on the psp device object (psd->stats).
+> The device would not be able to perform a check against that.
 
-[ paulmck: Apply kernel test robot feedback, add documentation. ]
+Thanks, that makes sense...
 
-Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: "H. Peter Anvin" <hpa@zytor.com>
-Cc: <x86@kernel.org>
+I was thinking of the generation as part of the rule's lifetime. Could
+flower remember the generation returned by rx-spi-alloc and still
+program just the SPI match on the PSP device?
 
----
- Documentation/admin-guide/kernel-parameters.txt |    6 ++++++
- arch/x86/kernel/nmi.c                           |   21 +++++++++++++++++++--
- 2 files changed, 25 insertions(+), 2 deletions(-)
+The rule would stay valid through the first rotation. On the second
+rotation, could the PSP core and the driver make sure the old rule is
+inactive in hardware before the device can hand out that SPI again? That
+would keep the generation check out of the packet path and avoid the
+window where userspace is reacting to a rotation but the stale rule can
+already match a new owner's packets.
 
-Changes since v2:
+Is there a hardware or ordering constraint that makes that difficult?
 
-o	Forward-port to v7.4-rc1
-
-Changes since v1:
-
-o       Add documentation of new toolong_nmi_panic kernel boot parameter.
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd94..13e9b3856ce2b 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -7631,6 +7631,12 @@ Kernel parameters
- 			Format: {ipi}
- 			ipi: switch to IPI-based TLB flushing
- 
-+	toolong_nmi_panic= [X86]
-+			Cause a panic upon return from an NMI handler
-+			that took longer than the specified number
-+			of milliseconds.  The default value of zero
-+			suppresses these panics.
-+
- 	topology=	[S390,EARLY]
- 			Format: {off | on}
- 			Specify if the kernel should make use of the cpu
-diff --git a/arch/x86/kernel/nmi.c b/arch/x86/kernel/nmi.c
-index 3c9f60d6ca5a7..aae7254774680 100644
---- a/arch/x86/kernel/nmi.c
-+++ b/arch/x86/kernel/nmi.c
-@@ -85,6 +85,7 @@ static DEFINE_PER_CPU(struct nmi_stats, nmi_stats);
- static int ignore_nmis __read_mostly;
- 
- int unknown_nmi_panic;
-+static unsigned long toolong_nmi_panic;
- int panic_on_unrecovered_nmi;
- int panic_on_io_nmi;
- 
-@@ -101,6 +102,20 @@ static int __init setup_unknown_nmi_panic(char *str)
- }
- __setup("unknown_nmi_panic", setup_unknown_nmi_panic);
- 
-+static int __init setup_toolong_nmi_panic(char *str)
-+{
-+	int ret;
-+
-+	ret = kstrtoul(str, 0, &toolong_nmi_panic);
-+	if (ret) {
-+		pr_alert("%s: %s on '%s', disabling to zero.\n",
-+			 __func__, ret == -ERANGE ? "Overflow" : "Parse error", str);
-+		toolong_nmi_panic = 0;
-+	}
-+	return 1;
-+}
-+__setup("toolong_nmi_panic=", setup_toolong_nmi_panic);
-+
- static u64 nmi_longest_ns = 1 * NSEC_PER_MSEC;
- 
- static int __init nmi_warning_debugfs(void)
-@@ -111,7 +126,7 @@ static int __init nmi_warning_debugfs(void)
- }
- fs_initcall(nmi_warning_debugfs);
- 
--static void nmi_check_duration(struct nmiaction *action, u64 duration)
-+static void nmi_check_duration(struct nmiaction *action, u64 duration, struct pt_regs *regs)
- {
- 	int remainder_ns, decimal_msecs;
- 
-@@ -126,6 +141,8 @@ static void nmi_check_duration(struct nmiaction *action, u64 duration)
- 
- 	pr_info_ratelimited("INFO: NMI handler (%ps) took too long to run: %lld.%03d msecs\n",
- 			    action->handler, duration, decimal_msecs);
-+	if (toolong_nmi_panic && duration >= toolong_nmi_panic)
-+		nmi_panic(regs, "Panic per toolong_nmi_panic");
- }
- 
- static int nmi_handle(unsigned int type, struct pt_regs *regs)
-@@ -165,7 +182,7 @@ static int nmi_handle(unsigned int type, struct pt_regs *regs)
- 		delta = sched_clock() - delta;
- 		trace_nmi_handler(a->handler, (int)delta, thishandled);
- 
--		nmi_check_duration(a, delta);
-+		nmi_check_duration(a, delta, regs);
- 	}
- 
- 	rcu_read_unlock();
+Bj=C3=B6rn
