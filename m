@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157439;
-	b=Sq+fJu9b8CMn+INyT5WFRKmbWHUtrTzM9fXlBBKrKIeexq67tq/Ii4Oh/F/B3W6uEw4k
-	 fucqXpVdD2vRodcVjAQ51Omn9LfeoGoWhE4TvMjpJDOeyCy1JBxG4668Fu8v9wCXVCcB4
-	 gL3SfIARr5+Mb4ICjZwyi4jmjjEpWR/hAOWHPjTscMiA8FfS/Rwb0kqjebyH382d86J9V
-	 QaL6ac6hC6Txu10nvMWYpX8XgLfvqNIw34FACKlJCVBqk+CH+JSLq+MER+6t7GY+B6LtR
-	 cQGWZFnzUMrS8Fpx9Xqk07tfd7DA9ECG4xrHqZleGMKrdZtmPL5Zwl8apfX7zAANz9g==
+	t=1796157485;
+	b=Uh2ruf+xxF6X9JIB76897OvZpiktSoJJFudUhUTVYvtMEXN376CIpe2CIsqpywjkgI/z
+	 8N7iaQvEF0ACgfxO6hjb8ui5mv4wp64/Re5gKJjEmOGPwtmX1Tu7kOcJwLAIVwttM5+cX
+	 ZCT631sJ6eKDCwYMWv+TFjevnpa3EkMYiR5di2IN/DS+tvQlw09M6PJ9BzOgJKL/bx7Jg
+	 YbNM6utvrVDCTGJ1tMyDcSsoENRW0yQ9CJv2GeOS278M0AWxowq3AwhhvhjeQWnwgB5rs
+	 a2btoe4YVyXEv8hm4h3R2pQkyq9OiVtd4PeTuFhavyTNMUPBjHqhWJEH7n7by6EQS0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157439;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JiGh/KBJLRdW5QT8YJEIlOqK2DTxiAAia9zaaJAZy0Y=;
-	b=4rZuFb38/xhsUKFtqpGdqt4IQZUp/Euf7ch7oststB5dv6C7wFuTrUINNPCRe4nf7t4e
-	 ZJuNc7cx3mBKKGeXuToQoGMwOtso2bM4T0L6Nv3+eK1lD5NvEKWOHg1JiNrx2Ro9n42jG
-	 46PFZrb1o+5U/OZx7jHXGLv9V4BlnzwOBYFgONkiVl8EEHMm/zrYZ6guqoRQ951mxAsRz
-	 5+HX4cUd1PpD1f+56Cpc62UX42I+r9ZCaQSvjSNf5u/Azw9/ijFGN1ydbiWU0XvLlKDo8
-	 fAYrJTinT/XVeZZvjX6J8HX5aZ4teBqtetoMrLOrUJDZ7RLwLxQGso6zPW3Imi5+hKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157485;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=njOI+aWXBpBepa4KookxEgMi2OVIrQUtjQiOB15OxVg=;
+	b=EuvHJT/whiSpP3yBYEXNXLLaTQUvPEziJAS8y1y6YniN7GyDiWhRWvVU8El/i9jIgvE6
+	 Y1TxWFWr9v/xM+/66x/xVP/V+bfWpVhAUycHGqah1r+Wo8GG/ZpYDyHEXQKGCpJ6PSyBt
+	 BGUdvDq53IUpOdG92UC6Eo5qmZghpzEbA9ueyQtHdoMwOdubg2MYfW4fz+GoZ6Z66WsQs
+	 VtjwWSunJygGD/yOcRDP2YuBqLa3fxpQzRVob3QwepM0v6NQrgDQUy8ulylBPH1CaERdY
+	 jQJWl8npHNmrgwJBQ6MA1VQMHKosZTJNZmEpyNMlR82u3Kh8FAjkQtmAoHjKnuhHy3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HducbSr/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u/PseLg8";
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE68606A31A;
-	Tue,  1 Dec 2026 20:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C27F606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:38:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C27F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HducbSr/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623C41F00893;
-	Tue,  1 Dec 2026 20:37:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157438;
-	bh=JiGh/KBJLRdW5QT8YJEIlOqK2DTxiAAia9zaaJAZy0Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HducbSr/cPVOlGIeiDfusOdDITu61+7MJa+AVX1hkF9mnz33PlPRBdAZNdENRSF1u
-	 HIN+a7gEit/qRsUDcdMbFAjc31Om5ROUT4+x9atWaZiYMerkP9JDWXD1F1ZA2hdrw/
-	 Ao/ueydYGH2VIKQjYgc3ZdMcKx5m9eS267TnLef+wNMTkCtcojVe59oltGXIKCTEs3
-	 bp7sEl6AzjY6pYYoOROINKpRw0Ucq8CUbC6fSNqphn2C1yBtc3cCqQnW2y1/yVJPDa
-	 C4Fz/CGaw4W96M0WNEhwCBew7WmQQLmLsMvByOuBEWs+9aUVUynQPmbGW41bKM+ghA
-	 TWMrWVYmXSv2w==
-Message-ID: <3e4f54eb-02b9-4e2e-8c95-5108ea4164c9@kernel.org>
-Date: Tue, 1 Dec 2026 21:37:12 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u/PseLg8
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so7329625b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:38:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796157484; x=1796762284; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=njOI+aWXBpBepa4KookxEgMi2OVIrQUtjQiOB15OxVg=;
+        b=u/PseLg8MMpN8BeyAsKTStr0wpAAwNwgq0y760J9C2rK65hMWghOPDHjeSy1RR/TeC
+         9LA+tsYGKD8+8AG/kKthQb5hENOQIi5ZubAduQQR1OkY7lOatSCJEejixvf15LXFR4yg
+         pFvVuNO34OaK4TOUkv4jyoxl65+oH5kta1O7W/XVslIZosGmMgvJF4EdgGpv94iBvAJE
+         BjPtr8xxnyPw4v+oDEdVwyPiOlRfEexpEB06MOMiR+7x2bTcnL+8OneJYmzq/fgt5q0G
+         8nb+b4EJC74GzhuGPmkS0SC7YyxIJWi4OyGsjN7A3x1HLSNKx+EvAbnAPhoQ1+ib5znA
+         nVCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796157484; x=1796762284;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=njOI+aWXBpBepa4KookxEgMi2OVIrQUtjQiOB15OxVg=;
+        b=KHlRJ8I+W2dOX7G3jVr5BhZ3pHA4IWBeGnhf7jB57cb+5bMQdiak3VggKFCgcMHuNy
+         d7a29+38tKobNZPfbSQsaLDsNq/9ZOhfgPUzrcNCoQzLFzzNJ1JF37VdLgFY9CJk92GW
+         7c+HVCiQ81aVK4jHSVKyKsi7zwx4hfEagkD1iajQDO3hsLmGKQW7IGZKGmFkTFyUF9th
+         nHJmZrc+czVKnTV6Gw0ETj9uK0wdrX+ki22ZWb2UwET63j8uh51djSyfMN+bS3EZK2Dk
+         z/Xmdy0s1Mhe3K0F72FDDpm7+bI+Du1o1qzOpKrOfqEkEgaraFYoVXkXuQ0SJIC16z9d
+         Nnow==
+X-Forwarded-Encrypted: i=1; AL+hErF4NejzAI0z9g3vmngdIniWwPwxyUJC6DhyNhyci7qfv3LPVrS4D+VJFGLfxg7MNn9VMYtzcx+Qm8S+ymw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZGaeKSo8jZ0W4olf/nF+5+lmNFZNCPmoC/Q8a67p2bGpX8W6L
+	w03VGfZ3wcbnUamPz0tRU/QhtLYOlxGn+eCjqhdyxoUIjRY4owffz+Fs
+X-Gm-Gg: AZFdTZfMl7mlAeKsBZvtFVPNbdYz03Bbu+3VpUyjQ+82EP5UNVhQx1JOoKSj1yodcXc
+	UVtyunamAF4xz7l8Qfi7C1xWxu/ci+qgIRvwSD6e2WVGbeHHtUNjjaSV0gZN5z3ZyObFiZde3Js
+	gySsxKhzOvdW4XMCfY9P2/XuPZfSrQMbfGUpfMDiArggfnmIaWTCoxJhNi+O8oHjpOPNyH9WOMe
+	B+av7/H8QGaqBDt5kpv4qRZmjXn1WOxtw4GUJ1i9fOcFke6EaVpO8k9mq4QzEYGAmYa8iQ/ao3+
+	kNkehVu2DYQr9QgtG8HGlST/6+y9Xea46ZfgTZhcfh+xfBx7/Yszv5lKxkOATfQEbw2FKKMFFAZ
+	vef8FX7WkiCJXHC3cOGuPfOWAqP0hzE3Z4lnYn3KCK46T+HQL/FlDkgd5lu6+BkNb/ptEo+Tfj8
+	qq8O5jzuqKgUj7W+KSHNkAhqxpCJUfPzJ3uukunfTDhHdxtyBxlnd3rlYRYBL5oNo8YRMEaS0rE
+	Z2dLQC2sW0AABWAS3CQJbrgLX8BRtnzgQZsPy0bfLR17TlYVTqvAekzm0GpNMeoxsljFJjQxKwD
+	07tngo3QD8XFhntWB3VrhS2InXnQ2w==
+X-Received: by 2002:a05:6a00:b90:b0:8b6:ca80:1ade with SMTP id d2e1a72fcca58-8c7dea69446mr27836269b3a.48.1796157483401;
+        Tue, 01 Dec 2026 12:38:03 -0800 (PST)
+Received: from omarchy ([206.162.60.125])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c908a56acfsm19583169b3a.23.2026.12.01.12.38.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 12:38:03 -0800 (PST)
+From: Kaylin Aurora <kaylinaurora93@gmail.com>
+To: abel.vesa@oss.qualcomm.com
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: iris: Unload the firmware before hibernation
+Date: Tue,  1 Dec 2026 11:37:54 -0900
+Message-ID: <20261201203754.865719-1-kaylinaurora93@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261026-b4-media-iris-unload-firmware-hibernation-v1-1-c1af57ac16b1@oss.qualcomm.com>
+References: <20261026-b4-media-iris-unload-firmware-hibernation-v1-1-c1af57ac16b1@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,102 +103,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
- HugeTLB folios
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>,
- muchun.song@linux.dev, osalvador@suse.de, azpijr@gmail.com,
- lance.yang@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
-References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
- <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
- <aw6PjVj1Z78xpqnF@tiehlicka>
- <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
- <aw6jtnFk2fZi99-H@tiehlicka>
- <3eb941b6-6cca-435b-9ff9-ad5aa044588c@kernel.org>
- <20261201122831.7ea6961660bd88cef8994fc6@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261201122831.7ea6961660bd88cef8994fc6@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 21:28, Andrew Morton wrote:
-> On Tue, 1 Dec 2026 11:50:01 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-> 
->> On 12/1/26 11:38, Michal Hocko wrote:
->>>
->>> OK, so there is an explicit request behind that. So probably good to
->>> have that mentioned in the changelog so that we have that for future
->>> reference.
->>
->> I remember a discussion at LPC about that, where people also raised the demand
->> for PMD allocations from hugetlb areas [2], which apparently in combination
->> makes that easier to hit for some workloads.
->>
->> Yes, we should highlight that in the commit message.
-> 
-> I did this to the changelog:
-> 
-> --- a/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
-> +++ b/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
-> @@ -12,6 +12,10 @@ through HPG_cma.  Allow them to be pinned even in ZONE_MOVABLE, since
->  memory blocks overlapping boot-time CMA areas cannot be offlined. 
->  Ordinary movable allocations that borrow CMA memory remain unpinnable.
->  
-> +One use case is VMs backed by hugetlb_cma whose users want VFIO device
-> +passthrough. VFIO needs long-term pins of guest memory; currently those
-> +pins can fail or unnecessarily migrate the HugeTLB folios out of CMA.
-> +
+On Mon, Oct 26, 2026 at 03:39PM +0200, Abel Vesa wrote:
+> Make sure the image does not hold an initialized core. Unload the
+> firmware before the image is created, and before the kernel that loads
+> the image jumps into it, so that the next session loads it again.
 
-Ack, thanks!
+Hi Abel,
 
--- 
-Cheers,
+I tested this on an ASUS Zenbook 14 UX3480QA (X1P42100), on v7.3.6
+rather than your base; it applies there with a 4 line offset. The
+firmware was loaded (a decode had run) before each sleep, and each
+check decodes a short H.264 clip with h264_v4l2m2m and compares the
+frames against a software decode.
 
-David
+Without the patch, every resume after a hibernation fails with
+"failed to resume" until qcom_iris is reloaded. With it:
+
+  - hibernation and restore: decode afterwards is bit-exact, no errors
+  - hibernation with the decoder open: refused with "cannot hibernate
+    while the device is open" (-EBUSY), and the decoder works afterwards
+  - deep suspend: no change, decode afterwards is bit-exact
+
+One problem though. With the patch, hibernation aborted after the
+device freeze phase hangs the machine hard: black screen, keyboard
+backlight off, only a forced power off recovers. Reproduced twice:
+
+  # echo devices > /sys/power/pm_test
+  # systemctl hibernate
+
+The same sequence with the unpatched driver (firmware also loaded)
+comes back after the 5 second wait as expected. Nothing reaches the
+log after "PM: hibernation: hibernation entry", and this machine has no
+pstore backend, so I don't know where it stops.
+
+As far as I can tell, pm_test=devices only adds the 5 second wait to
+the path a real failure takes: when a device fails .freeze after
+iris_pm_freeze() has run, create_image() is skipped as well, and
+devices go back through .restore without the late and noirq phases.
+So I would expect a failed hibernation to hang the same way, though
+perhaps less often given the shorter window.
+
+I'm happy to test a v2 or a debug patch on this machine.
+
+Testing done with the help of Claude Opus 5.5.
+
+Kaylin Aurora
