@@ -1,77 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115601;
-	b=r1wFQPv4ixotnK3KFSg8Ox1oqWfjYl9s10zGyclcGhLx6l7fwJJcSI8EA0//UxZaOJf7
-	 KmdTl8K0yrHd4+rF6qCpaIP/EhRs97s61k5GTLuz0AxbSkvXfX4ejkSNtV+JtPNtEVG4g
-	 HzQ+677WYKpCTcUkVxdv2VlGg8DxXyVLKFTCn0kHN7a0P3WtP0AWDNmduJP9PntcbpVOV
-	 shfAqf30HrKjoaZ+2q0zbdKWYL/HTgH6we8ZQ+/F/ucjMnHo6yuumhyuG3zesFs5IaI4A
-	 UnrceQyEiDCemN89SprpRqqIAgDmjp0fn9JCd7i6Gus80/apNYPCtzylF0eCfgF3NqQ==
+	t=1796115635;
+	b=tteqvhUmbYi02SyB+Ygb37buX6P3XEVAxRjmTDlE3i5lCqwIGX9iGYXCrfrsKtWtyF2V
+	 ZFwUU8dgvCIhBCnp+k2//oVSeQ7bx9KDiYSOM6Hxqac8HEzXzoRJELLw9Z3e4VEbllKUA
+	 fU+H/5WyZDTwFJ57eQk1DqbmZvKsnGpjlffHsg5o0E8dcuyQVZPMZ+TTFkEsLrQq8bnVl
+	 8MUcGODEWfhDqN9Xz2XuPpvryXmsBuz6bm9VXDlUSO/lbfYTR3ARZypwbsnlDFccxX1PT
+	 XHiNmzMXNiiv7RSUz66JWD5sobzkHbKJ6/qXD4AuQBJ0XBJku4xqh58il2DWP4sizKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115601;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=2M8Mah/duElVEOcWX4Tcs/86kVaA74PB6l/46hCYTeg=;
-	b=oYo3w/1u/BZi37iMMPR9VRxrxy5hat6VS1vPEgfQv2kQ79nXQFBaiTYNRIc5eZf4D6Ks
-	 odqBxSpruromYblpSLLahaJxDfjDv4WUiHn/HZ4xpnQ+FdH7qdPucroM79GJzcDicI/WH
-	 4l//tE141H4iJufvhGlgiYPMqtam+rYmfXHeA5dHH4uyFo1a/xZLcFscStq6lEbFU2WG3
-	 I9bygpK9hwzJrkkFAkC2jB9rilYZelhw/nfr8ynpq7OnojwX8J/qAXAwc4J2iqOfoWIO1
-	 24wedR5N81RuNZinLmXQcaQaM7LvoGZ/Kk4ZTHx9N8kJne7Kzt9EE3B7HpyocxEH9sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115635;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Kpf1k9LFw9GSTBLFXc/X6neMJQzoFkucyYUTmW+b7BM=;
+	b=YSOD++DJP0nCyvhha9nIN4Dom1TSj93OoWlWckuP4t+i4lxhJIDoZeop6E/3VmkVmDkU
+	 oawFlTNZi5qSNz0eWCg1Abq4wWobJfBm5+ncwsTyKxR/LEY/ygHc0FHwFodu6iQB30UxK
+	 jsKS2l4Vzyfvxw87wwkj4p35JesL6LM9g+jYvh/woPshzk2GTbXRNffo2Z5S55dsOJwh1
+	 Rt2715NZCOvtKXZh9S0lWIZt8w4i39NW66IX8kIOdvJDVjAXGpxs3UOkPbirJYlpzVohD
+	 m73v9k2pnLdMcaxc0TBN5e1r6NRL1KsTj+Lx/5FlsO8TtsZoPRDNPsKpWnr2O/vqLMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=black-desk.cn;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GScrXPMO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D97AA606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=black-desk.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c14f3dab0cso6666423e87.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:00:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796115599; x=1796720399;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2M8Mah/duElVEOcWX4Tcs/86kVaA74PB6l/46hCYTeg=;
-        b=ms/iIcHwE0tfXDrJHGzCAA5aBNTZMSDrc5ciPx8OpM9W2uu0tGBNY2OOFOn4SI+iKB
-         exUx0keqdxt6XLjy5z50ZDFtc9El/4agcBHvNBpZav+K4lQRgax6oZVFOKEokcW8Qjdl
-         +8RCajEh6DXwQKcwlhVxjE+w8uzzVuNbKu/DQPx7/LdVCumknEklIZOzLjagydu0SAvj
-         YuvGadLl3YEu8JzsnIJiOa0eOMCd3gSxConOU5ywkEpGnQRYtNiQsUXfTao5F7K+fHVY
-         h+cYWrHvKQfEFbPws3jS5HRJiglFxfXHturW20o4luOUeLLGu5i7Crb6Qf7c/D22wDDu
-         SeaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHAwQO0mGaKEhD9+JFfEFqTtOEhsoQFBnofQTSIwhnfGSejmCV1sxieXYmSe7N3QKxk5pIW3ykx3fWGrcw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oiGEqf0h9JEpFD0MBFt5WoHAkxOHJWAV2ve27H5hzcPK4rytk
-	ctBp08kjWYwbCLODrXu6lkpnf+vD+zKdHuuFORnsH5OX8a9bH82C4k88VGnH9hHrcEc=
-X-Gm-Gg: AZFdTZdpegZHUZCb9hjJ529IGppBAVz22RfWZw/dguruX7LaadPDjMlkRT+WO2BMDG8
-	Lz66fL89kckUBaj3ycQsWQFNRRtWclhooR23P3rs1RRaIOAEFKLXun8FaEerpSAJvuzToIb2z8c
-	V+Dk1CSYArHHkqV3gF+svpMNj0yRCJ1e8xSxsKwd+kdV34fdonZz5k/hivdLDFyY5kWqy2uw8Ov
-	AveHoSAcHvkNCuYqKZfvdw8Oqw9meIN9RXhQe2g6kY5DFVcNBzLm9axxKQ9IjA/htZeMbrkXOWo
-	noluZokblpl3frZ0eylZtxqK125bgNlPvkL+zjxz5nDq/ZA/DUhlN7Pf3k862PtRi1a5E63zrtm
-	4w+ebuH5QUO1oxDaV9TI3BxElGLqq7hkKKDojW5muPXu6s9Wi6cwtgNUbwStWsUOKx9I/wNxiFD
-	AGCQv6PvvIkvUP9nYA3DQQIYUYoD71XuOwM5XKqC07Cahhswc/e1OatQwN3bitFoYLG37FZ4Yzp
-	d4usOztJqwh2UHFIZC3C/uAR92u23+oY1MWRsDP6w/P7PEejOd/RSJGQVoDf9e8VJpc8iVHuNCN
-	BX2NTkUuCtrqDnx5LLoH1BolqqyKiEeXA/WdK52Uy7qnHEbZ0hIFjaGv5Mq4COr0PlG3OEYljzR
-	wViB8GBMA876SJyyq58RpTZkpb1128t3QKm86XEpZ/w==
-X-Received: by 2002:a05:6512:1325:b0:5be:516f:1b4b with SMTP id 2adb3069b0e04-5c1bc8652a4mr10780108e87.28.1796115598767;
-        Tue, 01 Dec 2026 00:59:58 -0800 (PST)
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com. [209.85.208.170])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd052d6bsm8831041e87.65.2026.12.01.00.59.57
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 00:59:58 -0800 (PST)
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ab3b29a298so95900601fa.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:59:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGLCEHbIfDkf4Un3eKwrRIbgeprZcsRcf8Fq1LZ3sdNWYpBVPRceZjZRAJBgIR7eTw3BgYzL7AhZ01rOXE=@vger.kernel.org
-X-Received: by 2002:a05:6512:39cf:b0:5c0:1796:686 with SMTP id
- 2adb3069b0e04-5c1bc716f16mr12214402e87.4.1796115597712; Tue, 01 Dec 2026
- 00:59:57 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64963606A332;
+	Tue,  1 Dec 2026 09:00:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GScrXPMO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 596621F000C1;
+	Tue,  1 Dec 2026 09:00:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796115634;
+	bh=Kpf1k9LFw9GSTBLFXc/X6neMJQzoFkucyYUTmW+b7BM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GScrXPMO/Th0D1+a1NV6Y/rhffxli4TlLf0hvV+2ydoRdKSU2EmV6/oNSH9sRFaFK
+	 ylTCuYFre1QWCKnomov3dgUi4MR78bQuw6nn8BopomxvtkUA3reoacFBF3SD9iubOh
+	 I3eM77YdX1kgqtSWfuf1wKK4jZp0E8Soxrsop7TCsU7c2fA7Js9MjoZDO21Tt1GpVI
+	 62O8+mPZUBuVZY7EvNGCR5s0NJ/RsdEFRqZcd13wRhTu2yGQKbVbK3DiEm6eoP1NAF
+	 6aJE+onEcUYHqCwBwFU0xgtULU319ELiI+JEHMavb5QDb/mBdYw2ABWxQbrkwG0STP
+	 yfzMbPf6KFNkA==
+Message-ID: <f1050411-2e0a-4ba4-8364-e1c0099027df@kernel.org>
+Date: Tue, 1 Dec 2026 10:00:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,64 +51,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126045222.20770-1-dennylin0707@gmail.com>
-In-Reply-To: <20261126045222.20770-1-dennylin0707@gmail.com>
-From: Chen Linxuan <me@black-desk.cn>
-Date: Tue, 1 Dec 2026 16:59:45 +0800
-X-Gmail-Original-Message-ID: <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
-X-Gm-Features: Aa3M54p8dT4jgCghKKUmMkiBfS8u04tMz7KCSZg5-748QmnKhYd-ttX5MKjJBUQ
-Message-ID: <CAC1kPDNf6CYcwJkQKtP2Rd3xy2MwCz9G-z6ay_GEXAOLK1iO8w@mail.gmail.com>
-Subject: Re: [PATCH] proc: also check the opener's capability for
- oom_score_adj and oom_adj
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: akpm@linux-foundation.org, brauner@kernel.org, adobriyan@gmail.com, 
-	jannh@google.com, oleg@redhat.com, jack@suse.cz, sforshee@kernel.org, 
-	me@black-desk.cn, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] media: zoran: add KUnit tests for capture format
+ negotiation
+To: Minseo Park <hiyoukou@gmail.com>, clabbe@baylibre.com,
+ mchehab@kernel.org, hverkuil@kernel.org, linux-media@vger.kernel.org
+Cc: mjpeg-users@lists.sourceforge.net, linux-kernel@vger.kernel.org
+References: <20261125070548.28989-1-hiyoukou@gmail.com>
+ <20261125070548.28989-5-hiyoukou@gmail.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261125070548.28989-5-hiyoukou@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 04:52:22AM +0000, Hungyu Lin wrote:
-> __set_oom_adj() checks CAP_SYS_RESOURCE against the task that calls
-> write(). A task without the capability can open its own
-> /proc/<pid>/oom_score_adj or /proc/<pid>/oom_adj and have a privileged
-> process write to that file descriptor, for example a set-user-ID
-> program that inherits it as standard output. The write then lowers the
-> value below oom_score_adj_min, down to OOM_SCORE_ADJ_MIN, which the
-> opener is not allowed to do.
->
-> Require the capability from the opener of the file as well as from the
-> writer: check file_ns_capable() in addition to capable().
+Hi Minseo,
 
-LGTM. A few additional comments below.
+On 25/11/2026 08:05, Minseo Park wrote:
+> Check that zoran_v4l_set_format() leaves zr->buffer_size and
+> zr->v4l_settings describing the last accepted format when a format is
+> rejected, and that an accepted format leaves the two consistent with
+> each other.
+> 
+> zr_vb2_queue_setup() sizes the capture buffers from zr->buffer_size
+> while zr36057_set_memgrab() and zr_set_buf() program the chip from
+> zr->v4l_settings, so a disagreement between them makes the chip DMA a
+> frame that does not fit the buffers it was given.
+> 
+> The tests are included into zoran_driver.c because the function under
+> test is static.
 
-On Thu, Nov 26, 2026 at 11:50:54AM +0100, Oleg Nesterov wrote:
-> do we really need to keep the old capable(CAP_SYS_RESOURCE) check?
->
-> If a privileged opener of /proc/<pid>/oom_score_adj passes fd to
-> to unprivileged writer, we probably don't care?
+I'm taking patches 1-3, but will drop this one. It is overkill to add a
+KUnit test for such an old driver.
 
-I agree with keeping the writer-side check: a permission check should not be
-relaxed without a detailed justification. Checking both the opener and the
-writer is an existing pattern in the kernel (uid_map/gid_map), and it is also
-what Documentation/security/credentials.rst, "Open File Credentials", asks
-for. So I'd suggest keeping it for now; if there is a use case for removing
-it, that can be discussed in a separate patch.
+Regards,
 
-> program that inherits it as standard output.
+	Hans
 
-For later readers who wonder how this can happen in practice, sudo's
--S -p is a ready-made example (the prompt is written to stderr, before
-authentication).
+> 
+> Signed-off-by: Minseo Park <hiyoukou@gmail.com>
+> ---
+>  drivers/media/pci/zoran/Kconfig             |  14 +++
+>  drivers/media/pci/zoran/zoran_driver.c      |   4 +
+>  drivers/media/pci/zoran/zoran_driver_test.c | 123 ++++++++++++++++++++
+>  3 files changed, 141 insertions(+)
+>  create mode 100644 drivers/media/pci/zoran/zoran_driver_test.c
+> 
+> diff --git a/drivers/media/pci/zoran/Kconfig b/drivers/media/pci/zoran/Kconfig
+> index 3fb3e27e04a8..fd3d3c2e5ff5 100644
+> --- a/drivers/media/pci/zoran/Kconfig
+> +++ b/drivers/media/pci/zoran/Kconfig
+> @@ -24,6 +24,20 @@ config VIDEO_ZORAN
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called zr36067.
+>  
+> +config VIDEO_ZORAN_KUNIT_TEST
+> +	bool "KUnit tests for the Zoran driver" if !KUNIT_ALL_TESTS
+> +	depends on VIDEO_ZORAN && KUNIT
+> +	default KUNIT_ALL_TESTS
+> +	help
+> +	  Enable the KUnit tests for the Zoran capture format negotiation.
+> +	  They check that a format which fails validation leaves the buffer
+> +	  size and the capture geometry describing the previously accepted
+> +	  format.
+> +
+> +	  For more information on KUnit see Documentation/dev-tools/kunit.
+> +
+> +	  If you are unsure, say N.
+> +
+>  config VIDEO_ZORAN_DC30
+>  	bool "Pinnacle/Miro DC30(+) support"
+>  	depends on VIDEO_ZORAN
+> diff --git a/drivers/media/pci/zoran/zoran_driver.c b/drivers/media/pci/zoran/zoran_driver.c
+> index ec8ed5601f50..894653a97fb0 100644
+> --- a/drivers/media/pci/zoran/zoran_driver.c
+> +++ b/drivers/media/pci/zoran/zoran_driver.c
+> @@ -976,3 +976,7 @@ void zoran_queue_exit(struct zoran *zr)
+>  {
+>  	vb2_queue_release(zr->video_dev->queue);
+>  }
+> +
+> +#if IS_ENABLED(CONFIG_VIDEO_ZORAN_KUNIT_TEST)
+> +#include "zoran_driver_test.c"
+> +#endif
+> diff --git a/drivers/media/pci/zoran/zoran_driver_test.c b/drivers/media/pci/zoran/zoran_driver_test.c
+> new file mode 100644
+> index 000000000000..424b2fd065c8
+> --- /dev/null
+> +++ b/drivers/media/pci/zoran/zoran_driver_test.c
+> @@ -0,0 +1,123 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/*
+> + * KUnit tests for the Zoran capture format negotiation.
+> + *
+> + * This file is included at the end of zoran_driver.c so that the tests can
+> + * reach zoran_v4l_set_format(), which is static.
+> + */
+> +
+> +#include <kunit/test.h>
+> +
+> +/* zoran_card.c: PAL square pixel timings, the largest supported geometry. */
+> +static const struct tvnorm zoran_test_pal = { 944, 768, 83, 880, 625, 576, 16 };
+> +
+> +static const struct zoran_format *zoran_test_format(u32 fourcc)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < NUM_FORMATS; i++)
+> +		if (zoran_formats[i].fourcc == fourcc)
+> +			return &zoran_formats[i];
+> +
+> +	return NULL;
+> +}
+> +
+> +static struct zoran *zoran_test_alloc(struct kunit *test)
+> +{
+> +	struct zoran *zr;
+> +
+> +	zr = kunit_kzalloc(test, sizeof(*zr), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, zr);
+> +
+> +	/*
+> +	 * zoran_v4l_set_format() only reads zr->timing and only reports
+> +	 * through pci_dbg(), so a zeroed struct pci_dev is enough.
+> +	 */
+> +	zr->pci_dev = kunit_kzalloc(test, sizeof(*zr->pci_dev), GFP_KERNEL);
+> +	KUNIT_ASSERT_NOT_NULL(test, zr->pci_dev);
+> +	zr->timing = &zoran_test_pal;
+> +
+> +	return zr;
+> +}
+> +
+> +/*
+> + * A format that fails validation must leave the device state describing the
+> + * last format that was accepted.  zr_vb2_queue_setup() sizes the capture
+> + * buffers from zr->buffer_size while zr36057_set_memgrab() and zr_set_buf()
+> + * program the chip from zr->v4l_settings, so the two must never disagree.
+> + */
+> +static void zoran_set_format_rejected_keeps_state(struct kunit *test)
+> +{
+> +	const struct zoran_format *bgr32, *rgb555, *bgr24;
+> +	struct zoran *zr = zoran_test_alloc(test);
+> +
+> +	bgr32 = zoran_test_format(V4L2_PIX_FMT_BGR32);
+> +	rgb555 = zoran_test_format(V4L2_PIX_FMT_RGB555);
+> +	bgr24 = zoran_test_format(V4L2_PIX_FMT_BGR24);
+> +	KUNIT_ASSERT_NOT_NULL(test, bgr32);
+> +	KUNIT_ASSERT_NOT_NULL(test, rgb555);
+> +	KUNIT_ASSERT_NOT_NULL(test, bgr24);
+> +
+> +	/* 4 bytes per pixel, so the line alignment check cannot trigger. */
+> +	KUNIT_ASSERT_EQ(test, 0, zoran_v4l_set_format(zr, 768, 576, bgr32));
+> +	KUNIT_EXPECT_EQ(test, 768u * 576 * 4, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, 768, zr->v4l_settings.width);
+> +	KUNIT_EXPECT_EQ(test, 576, zr->v4l_settings.height);
+> +	KUNIT_EXPECT_EQ(test, 768 * 4, zr->v4l_settings.bytesperline);
+> +
+> +	/* 2 bytes per pixel and an odd width: rejected by the alignment check. */
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 33, 24, rgb555));
+> +	KUNIT_EXPECT_EQ(test, 768u * 576 * 4, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, 768, zr->v4l_settings.width);
+> +	KUNIT_EXPECT_EQ(test, 576, zr->v4l_settings.height);
+> +	KUNIT_EXPECT_EQ(test, 768 * 4, zr->v4l_settings.bytesperline);
+> +
+> +	/* 3 bytes per pixel and a width that is not a multiple of four. */
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 33, 24, bgr24));
+> +	KUNIT_EXPECT_EQ(test, 768u * 576 * 4, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, 768 * 4, zr->v4l_settings.bytesperline);
+> +}
+> +
+> +/* An accepted format must describe the same frame through both fields. */
+> +static void zoran_set_format_accepted_is_consistent(struct kunit *test)
+> +{
+> +	const struct zoran_format *fmt = zoran_test_format(V4L2_PIX_FMT_YUYV);
+> +	struct zoran *zr = zoran_test_alloc(test);
+> +
+> +	KUNIT_ASSERT_NOT_NULL(test, fmt);
+> +
+> +	KUNIT_ASSERT_EQ(test, 0, zoran_v4l_set_format(zr, 704, 576, fmt));
+> +	KUNIT_EXPECT_EQ(test, (unsigned int)(zr->v4l_settings.bytesperline *
+> +					     zr->v4l_settings.height),
+> +			zr->buffer_size);
+> +}
+> +
+> +/* Geometry outside the active area is rejected before anything is stored. */
+> +static void zoran_set_format_out_of_range(struct kunit *test)
+> +{
+> +	const struct zoran_format *fmt = zoran_test_format(V4L2_PIX_FMT_BGR32);
+> +	struct zoran *zr = zoran_test_alloc(test);
+> +
+> +	KUNIT_ASSERT_NOT_NULL(test, fmt);
+> +
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 769, 576, fmt));
+> +	KUNIT_EXPECT_EQ(test, 0u, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 768, 577, fmt));
+> +	KUNIT_EXPECT_EQ(test, 0u, zr->buffer_size);
+> +	KUNIT_EXPECT_EQ(test, -EINVAL, zoran_v4l_set_format(zr, 31, 24, fmt));
+> +	KUNIT_EXPECT_EQ(test, 0u, zr->buffer_size);
+> +}
+> +
+> +static struct kunit_case zoran_test_cases[] = {
+> +	KUNIT_CASE(zoran_set_format_rejected_keeps_state),
+> +	KUNIT_CASE(zoran_set_format_accepted_is_consistent),
+> +	KUNIT_CASE(zoran_set_format_out_of_range),
+> +	{}
+> +};
+> +
+> +static struct kunit_suite zoran_test_suite = {
+> +	.name = "zoran",
+> +	.test_cases = zoran_test_cases,
+> +};
+> +
+> +kunit_test_suite(zoran_test_suite);
 
-And there are also a few existing instances of the same pattern:
-
-- /proc/<pid>/timerslack_ns: the reach is even wider than
-  oom_score_adj; any process can be the target. The fix is the same: add
-  file_ns_capable(file, __task_cred(p)->user_ns, CAP_SYS_NICE).
-
-- /proc/<pid>/make-it-fail (proc_fault_inject_write,
-  fs/proc/base.c:1409): the same writer-only capable(CAP_SYS_RESOURCE);
-  there should be no security impact, but it could be fixed along the
-  way for consistency.
-
---
-Chen Linxuan
