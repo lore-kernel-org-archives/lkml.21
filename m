@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119367;
-	b=TH4KxR0UjX6/iccMBYfIGC41pub/Uxv4yUiQpGwODj1O4CFhgjcIELNCGodB49l2+hh2
-	 rc7eObtkxNT4WiDkdYSsszG7ril0GjuiChRB+hAFWtPGAB0qNFc3Y8hOryOZXFRpysHIW
-	 Nc2e0534fSo7f2vV8bu7htRQauayA48Z/7/ysQ9HONknBWjJZA805EEigDSHc1x7qQvaI
-	 c+dQ9Sf7qLQbusIdBPmquVlnbsyFtdWL+fDOhk9T4lq4UfDvdqYsPrb0QfInYr/4zZTLP
-	 rHLnm+xp69gSdXFTU7GlLMjsugE4HjnuKl+yTt4NX286ew9YxscCJQffqZ8qWMpNavw==
+	t=1796119372;
+	b=oXQR/29vod7jzgjESCHiQcf019krwQ/oSQSGDhh0J8NXOHVXmn1NiAyJOG4ObZn4/Pgm
+	 kcWTw1KPSWBisP0r8NsEBYBGn1H7Sgop7VSA10HQnkJZ1yFzMqvi+MM9mIepbYtSSLyxe
+	 3o+dx2iW6wYwsf2AMbYBm7lRrP/0nZAHO8xmJA7/2e7jht6hLs9OKtrLqG+NZU3SpT/j+
+	 8CTE90RcOUHUkIuANhToyYlaTu7rBiVUJd7J2Sm1OajKpfvTpuCSoJ8ZSVi7NDTjST35d
+	 Inu1BpSIS7fT8TSvhYfBY/1zQyWHmCx563HI9TcHBPU65KRAbIVR6BaEA6YxjUm1XGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119367;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=AmFt/ay/4V1+fDxJYJ7dKgxau4NXw/uQAEtMOjZvy2Y=;
-	b=Q3WFQ3C2IE7vNjwo/j6x8f5gvG+hJnvpGoRDfVXUXuVhHlbt0yWlNDEViSWDpDrEkxWE
-	 1HrbuOVYFKtELWjvEHDMmksyjHutSuOBKNQhYpu07oOOaEkN8g2tLRa5e7EOMgnR9hFVP
-	 La8/jvxjDZ8HnFY60WuXWLimd2FxWG/jOc0It0Gu6O59hYTnO1cxusDdgeKkqHkBLShoV
-	 1/D8xCkM6gOg7xZyAYY5d9CG4WXkS2rRylCbkAxFx8G5MXlBwGgxafPcWJF/+y/e2sQdw
-	 2wJTEHo+pTmYxQp7OTUYWI2xKEc7NIFsfgbXgCsLpgXFwFlnzfmclAnmH4/aZ+vJ/wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119372;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
+	b=YX1GRItdDU6Ol60gRtg4NmK4fXn00seqh5020WIy9Wssm9HdYfBQyYsBqdvgjECPITz0
+	 MGHIzhrF4pzYc23y9I5LbuYcuaXwRJlU3gs4j6wZmHl0DFOFIIr7Jo0o1XzuKa70aWgjm
+	 wd5tnEHWIUKrEPOuW0uQB9tNsT7HjOqyQAHvE8PkiEvNdWpDTx0ncJ71v21Y1gn2+qcCF
+	 bE75/xkeAI3EdsLdGEd8lLIp4jBM6CJwEGWDOIuFZT/RWAIwJK/0zH0/UaErk+5D2x7/L
+	 B2tbn8l8FhVEDeGAJiSY4OcurVJKwh+H6ukrjTM1UqAIdZ0gXBtOo1gxbM4FAgoDW5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SrUHz+6n;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEWmImdC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0545D606A320;
-	Tue,  1 Dec 2026 10:02:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0545D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07B8606A320;
+	Tue,  1 Dec 2026 10:02:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SrUHz+6n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796119367; x=1827655367;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=AmFt/ay/4V1+fDxJYJ7dKgxau4NXw/uQAEtMOjZvy2Y=;
-  b=SrUHz+6nbqdOtrulwd3/WQTEeiTkfFX3agGHOgS7cvYCdFfQkbVPi0BT
-   uVPrvt8BzqvE8Pk2e427/Sm4gdxIlrlIHq2od7UPFtAkPVsYpnCndhrvR
-   Fwb0rfrbu+IP20Pm0FepBRitLccwSGMhSREg5y9YXqIUaSVrBnimdzsMp
-   hfThjuIZkE4p5PYis7kQ3bR0p3fafIqVmWOIq/l0LbsQEI+irKIZ3fb5I
-   Ku+mTJe5xAYjqLHH8E7x1Xnj58b2FmyViS3ZBsuTLsFi98XmIwHT994yN
-   60Ypt3hvnitMi2NBS4l5LLEuJhgcgXDbiN4tIMjTd1sC0+n5btfYdV98+
-   Q==;
-X-CSE-ConnectionGUID: H8qch8TxRreUht6V6i+Z3w==
-X-CSE-MsgGUID: ea93B2wWRraoUtQM8v3ZBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4841845"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4841845"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:02:46 -0800
-X-CSE-ConnectionGUID: m7Uevx1tRG6MBAa4Sco/JQ==
-X-CSE-MsgGUID: IXTBokS7S8mjcvzHG8CSeQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13363048"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:02:42 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 12:02:38 +0200 (EET)
-To: Vishnu Sankar <vishnuocv@gmail.com>
-cc: Hans de Goede <hansg@kernel.org>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    Huang Wei <huangwei@kylinos.cn>, platform-driver-x86@vger.kernel.org, 
-    ibm-acpi-devel@lists.sourceforge.net, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] platform/x86: thinkpad_acpi: Fix fan speed reporting
- on X9 Gen 1
-In-Reply-To: <20261201002430.75063-1-vishnuocv@gmail.com>
-Message-ID: <cfdefe1a-011e-2528-e00e-5aaf89a7d9a9@linux.intel.com>
-References: <20261201002430.75063-1-vishnuocv@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEWmImdC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E331F00925;
+	Tue,  1 Dec 2026 10:02:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119372;
+	bh=EGObLZ071Dv+pkoOupeNNWZV1F6qTPqJipNCvplPLVQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=JEWmImdCV55l0luirnvKMs1X1pduVViPmAHCN0ug0eSnjF/XJvUkVFcl3stjfh/fQ
+	 lsyeU4eT+jGk1sePDZmGPGqXqiViWOylC9UFSNNse9RJxyL45Phak2ozP70Xrifo5P
+	 NAG+8RLpQpdpLtfLVvLvPiq2dYwrYcO9w3KktfpS66UlY5DjzpPSga5rmZd9V2EcmK
+	 +A7Sr7Y8dQEqk1Xf5a4q+loVyn5UKeWdEo+KA0miViS7ETQW9QK5b+AGtRWvK+l5XZ
+	 +54R+HjznU4PJlvWO5yZLnmZn4h9OQ4JMN1rRPlKHn+S8uMQVlRISne6HlMTg/THZh
+	 pZy80XS6BHfVg==
+Message-ID: <0721e004-da07-4553-9a15-ba6cffed34eb@kernel.org>
+Date: Tue, 1 Dec 2026 11:02:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,230 +51,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/11] mm/mempolicy: reject migrate_pages source IDs
+ beyond nr_node_ids
+To: "Gregory Price (Meta)" <gourry@gourry.net>, Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
+ <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yury Norov <yury.norov@gmail.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-4-ynorov@nvidia.com>
+ <179606785774.412063.4544398580306436192.b4-reply@b4>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <179606785774.412063.4544398580306436192.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 1 Dec 2026, Vishnu Sankar wrote:
+On 11/30/26 20:44, Gregory Price (Meta) wrote:
+> On 2026-11-27 18:01 -0500, Yury Norov wrote:
+>> The runtime nodemask conversion limits source iteration and weight
+>> calculations in do_migrate_pages() to the runtime node range. Reject
+>> userspace source masks containing node IDs at or above nr_node_ids
+>> instead of silently ignoring those bits during migration selection.
+>>
+> 
+> So previously a migrate_pages() call with:
+>    nr_node_ids = 2
+>    possible_nodes = {0,1}
+>    source_nodes = {0,65}
+>    dest_nodes = {1}
+> 
+> Would have successfully migrated memory from node0 to node1, and
+> this change now returns -EINVAL.
+> 
+>> Check the full MAX_NUMNODES-wide mask after copying old_nodes and return
+>> -EINVAL if any source bit lies outside the runtime range. Keep the
+>> existing destination permission checks and the do_migrate_pages() API.
+> 
+> Can we just strip those nodes from 'old' instead?  That would keep
+> userspace behavior the same.
 
-> On the ThinkPad X9-14 Gen 1 and X9-15 Gen 1, the EC reports fan1 RPM
-> in registers 0x84/0x85 and fan2 RPM in 0x82/0x83, and does not use
-> bit 0 of 0x31 as a fan select. As a result fan2 reports fan1's speed,
-> and every fan read overwrites an EC-owned bit.
-> 
-> The EC also does not latch either register pair, so a read can combine
-> the LSB of a new value with the MSB of an old one.
-> 
-> Add two quirks: TPACPI_FAN_2REG reads fan2 from 0x82/0x83 and never
-> touches 0x31, and TPACPI_FAN_UNLATCH re-reads an RPM register pair
-> until the MSB is stable. Enable both for the X9 Gen 1 models. The
-> unlatched read intentionally reads the MSB first; the LSB-first order
-> is only needed on ECs that latch the MSB when the LSB is read.
-> 
-> A single fan level write controls both fans on these models, so second
-> fan control is disabled when TPACPI_FAN_2REG is set.
-> 
-> Tested on X9-14 Gen 1 (BIOS N4DET42W, EC N4DHT39W).
-> 
-> Reviewed-by: Huang Wei <huangwei@kylinos.cn>
-> Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> Reviewed-by: Rong Zhang <i@rong.moe>
-> Signed-off-by: Vishnu Sankar <vishnuocv@gmail.com>
-> ---
-> 
-> Notes:
->     v2:
->     - Add a comment explaining the unlatched read order (Huang Wei)
->     - Collect Reviewed-by tags
-> 
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 82 ++++++++++++++++++---
->  1 file changed, 71 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index 4f81855ad721..e2869f68d81e 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -7964,6 +7964,8 @@ enum {					/* Fan control constants */
->  	fan_select_offset = 0x31,	/* EC register 0x31 (Firmware 7M)
->  					   bit 0 selects which fan is active */
->  
-> +	fan2_rpm_offset = 0x82,		/* EC register 0x82: LSB, 0x83 MSB (fan2 RPM) */
-> +
->  	fan_status_offset_ns = 0x93,	/* Special status/control offset for non-standard EC Fan1 */
->  	fan2_status_offset_ns = 0x96,	/* Special status/control offset for non-standard EC Fan2 */
->  	fan_rpm_status_ns = 0x95,	/* Special offset for Fan1 RPM status for non-standard EC */
-> @@ -8012,6 +8014,8 @@ static int fan_watchdog_maxinterval;
->  static bool fan_with_ns_addr;
->  static bool ecfw_with_fan_dec_rpm;
->  static bool fan_speed_in_tpr;
-> +static bool fan2_with_own_rpm_reg;
-> +static bool fan_rpm_unlatched;
->  
->  static struct mutex fan_mutex;
->  
-> @@ -8073,6 +8077,9 @@ static void fan_quirk1_handle(u8 *fan_status)
->  /* Select main fan on X60/X61, NOOP on others */
->  static bool fan_select_fan1(void)
->  {
-> +	if (fan2_with_own_rpm_reg)
-> +		return true;
-> +
->  	if (tp_features.second_fan) {
->  		u8 val;
->  
-> @@ -8093,6 +8100,9 @@ static bool fan_select_fan2(void)
->  	if (!tp_features.second_fan)
->  		return false;
->  
-> +	if (fan2_with_own_rpm_reg)
-> +		return true;
-> +
->  	if (ec_read(fan_select_offset, &val) < 0)
->  		return false;
->  	val |= 0x01U;
-> @@ -8202,21 +8212,51 @@ static int fan_get_status_safe(u8 *status)
->  	return 0;
->  }
->  
-> +/* Read a 16-bit RPM register pair (LSB at offset, MSB at offset + 1) */
-> +static bool fan_read_rpm(u8 offset, unsigned int *rpm)
-> +{
-> +	u8 hi, lo, hi2;
-> +	int retries = 3;
-> +
-> +	if (fan_rpm_unlatched) {
-> +		/*
-> +		 * Not latched, so the LSB-first order is not needed:
-> +		 * read MSB, LSB, MSB and retry until the MSB is stable
-> +		 */
-> +		do {
-> +			if (!acpi_ec_read(offset + 1, &hi) ||
-> +			    !acpi_ec_read(offset, &lo) ||
-> +			    !acpi_ec_read(offset + 1, &hi2))
-> +				return false;
-> +		} while (hi != hi2 && --retries);
-> +
-> +		if (hi != hi2)
-> +			return false;
-> +	} else {
-> +		if (!acpi_ec_read(offset, &lo) || !acpi_ec_read(offset + 1, &hi))
-> +			return false;
-> +	}
-> +
-> +	*rpm = (hi << 8) | lo;
-> +	return true;
-> +}
-> +
->  static int fan_get_speed(unsigned int *speed)
->  {
-> -	u8 hi, lo;
-> +	unsigned int rpm;
-> +	u8 lo;
->  
->  	switch (fan_status_access_mode) {
->  	case TPACPI_FAN_RD_TPEC:
->  		/* all except 570, 600e/x, 770e, 770x */
->  		if (unlikely(!fan_select_fan1()))
->  			return -EIO;
-> -		if (unlikely(!acpi_ec_read(fan_rpm_offset, &lo) ||
-> -			     !acpi_ec_read(fan_rpm_offset + 1, &hi)))
-> +
-> +		if (unlikely(!fan_read_rpm(fan_rpm_offset, &rpm)))
->  			return -EIO;
->  
->  		if (likely(speed)) {
-> -			*speed = (hi << 8) | lo;
-> +			*speed = rpm;
-
-Hi,
-
-What I'd like to see is a two patch series. First change refactors the 
-existing code and then only in the second one add the new stuff to better 
-differentiate these two from each other.
+I'd prefer that as well.
 
 -- 
- i.
+Cheers,
 
->  			if (fan_speed_in_tpr && *speed != 0)
->  				*speed = FAN_CLOCK_TPM / *speed;
->  		}
-> @@ -8238,7 +8278,8 @@ static int fan_get_speed(unsigned int *speed)
->  
->  static int fan2_get_speed(unsigned int *speed)
->  {
-> -	u8 hi, lo, status;
-> +	unsigned int rpm;
-> +	u8 lo, status;
->  	bool rc;
->  
->  	switch (fan_status_access_mode) {
-> @@ -8246,14 +8287,16 @@ static int fan2_get_speed(unsigned int *speed)
->  		/* all except 570, 600e/x, 770e, 770x */
->  		if (unlikely(!fan_select_fan2()))
->  			return -EIO;
-> -		rc = !acpi_ec_read(fan_rpm_offset, &lo) ||
-> -			     !acpi_ec_read(fan_rpm_offset + 1, &hi);
-> +
-> +		rc = !fan_read_rpm(fan2_with_own_rpm_reg ? fan2_rpm_offset : fan_rpm_offset,
-> +				   &rpm);
-> +
->  		fan_select_fan1(); /* play it safe */
->  		if (rc)
->  			return -EIO;
->  
->  		if (likely(speed)) {
-> -			*speed = (hi << 8) | lo;
-> +			*speed = rpm;
->  			if (fan_speed_in_tpr && *speed != 0)
->  				*speed = FAN_CLOCK_TPM / *speed;
->  		}
-> @@ -8873,6 +8916,8 @@ static const struct attribute_group fan_driver_attr_group = {
->  #define TPACPI_FAN_DECRPM	0x0020		/* For ECFW's with RPM in register as decimal */
->  #define TPACPI_FAN_TPR		0x0040		/* Fan speed is in Ticks Per Revolution */
->  #define TPACPI_FAN_NOACPI	0x0080		/* Don't use ACPI methods even if detected */
-> +#define TPACPI_FAN_2REG		0x0100		/* Fan2 RPM in EC regs 0x82/0x83, no fan select */
-> +#define TPACPI_FAN_UNLATCH	0x0200		/* RPM registers are not latched */
->  
->  static const struct tpacpi_quirk fan_quirk_table[] __initconst = {
->  	TPACPI_QEC_IBM('1', 'Y', TPACPI_FAN_Q1),
-> @@ -8908,6 +8953,8 @@ static const struct tpacpi_quirk fan_quirk_table[] __initconst = {
->  	TPACPI_Q_LNV3('R', '0', '0', TPACPI_FAN_NOACPI),/* E560 */
->  	TPACPI_Q_LNV3('R', '1', '2', TPACPI_FAN_NOACPI),/* T495 */
->  	TPACPI_Q_LNV3('R', '1', '3', TPACPI_FAN_NOACPI),/* T495s */
-> +	TPACPI_Q_LNV3('N', '4', 'D', TPACPI_FAN_2REG | TPACPI_FAN_UNLATCH),	/* X9-14 Gen 1 */
-> +	TPACPI_Q_LNV3('N', '4', 'C', TPACPI_FAN_2REG | TPACPI_FAN_UNLATCH),	/* X9-15 Gen 1 */
->  };
->  
->  static int __init fan_init(struct ibm_init_struct *iibm)
-> @@ -8959,6 +9006,12 @@ static int __init fan_init(struct ibm_init_struct *iibm)
->  		tp_features.fan_ctrl_status_undef = 1;
->  	}
->  
-> +	if (quirks & TPACPI_FAN_2REG)
-> +		fan2_with_own_rpm_reg = true;
-> +
-> +	if (quirks & TPACPI_FAN_UNLATCH)
-> +		fan_rpm_unlatched = true;
-> +
->  	if (quirks & TPACPI_FAN_NOACPI) {
->  		/* E560, T495, T495s */
->  		pr_info("Ignoring buggy ACPI fan access method\n");
-> @@ -8993,9 +9046,16 @@ static int __init fan_init(struct ibm_init_struct *iibm)
->  			if (res >= 0 && speed != FAN_NOT_PRESENT) {
->  				/* It responded - so let's assume it's there */
->  				tp_features.second_fan = 1;
-> -				/* fan control not currently available for ns ECFW */
-> -				tp_features.second_fan_ctl = !fan_with_ns_addr;
-> -				pr_info("secondary fan control detected & enabled\n");
-> +				/*
-> +				 * fan control not currently available for ns ECFW,
-> +				 * and not needed with 2REG: one write drives both fans
-> +				 */
-> +				tp_features.second_fan_ctl = !fan_with_ns_addr &&
-> +							     !fan2_with_own_rpm_reg;
-> +				if (tp_features.second_fan_ctl)
-> +					pr_info("secondary fan control detected & enabled\n");
-> +				else
-> +					pr_info("secondary fan detected\n");
->  			} else {
->  				/* Fan not auto-detected */
->  				tp_features.second_fan = 0;
-> 
+David
