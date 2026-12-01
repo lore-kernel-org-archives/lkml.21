@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136606;
-	b=rh1S8D8wzS8X7SbIVAi5/0s3Q6b+jtzGWn8EHcaFa4gsCIeJWa/uvXupg/VqgLCjJCLX
-	 uDKu0o0qHVk4jMUT9yzzzNsDQXJ7iE0Vn6r3fwxVdogNMHU6no1LnO1Wlstp2K0i+pkgF
-	 G7XbqI0gNZybEA4c+WaZUJdsIyKZju88DHPlDE/9eW+Ops3WAfxJPuv5XkgJlvztAIFG3
-	 FswY2cDKVWRGD8Iw7/Pxzav9ELZ3Lu2OdE0bkPtZ4JV2DqdE2JP89+mxaZxjj42mOX8yu
-	 x0ctuOkSIwYuTtRrI5pPyZucTwSxq5EB2CucaUE5w+6lOJzZQGoq8VfUXpQqTGJaeOg==
+	t=1796136607;
+	b=Ng5BXi3EEcJ9IkJJ2hIDKXiUCGSUvZZL3jJV0l0Esp1frqNUiKROZN7mYcHCPtsbEMwb
+	 Pr0/bdYs1zRnj4bd3XuE0O3hfIOuzuQQd/ppGzdvVYqPKdV19ua16EcXCJ28Wwc5LyVTO
+	 pSR4nZ8fDPfxkHZ/KzkWTA2UTUY/6EwBwCsr7jTy8uOVxtKeuWbeMCR7HR/D0w6c3ee2/
+	 hzsT2aUECYkG50LAtFZ6/SFo5c2l8h4EdMiZ63ES0rFvKC593duRsSc1zc2O910FvFPrP
+	 dKtDjU3Z/yLRdfa/oJ6pPNm5bERKjRTrQNVKHIwsNkiUU7LYjNbbLL0Bz+XNjd9Wk0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136607;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GGMxXFC2QIbTho2ddHdw4AjXvd1iTLTPhUSLEfv5XFc=;
-	b=m0WgnkOcAnp6x9+OIUUBo0fcCDrj/wuQQ3KLK5hJl1MguIb1E0JyrBATBkttdBb7cDjT
-	 2Tom2RVe7pRNG8hB35ta6NMqlC717Th5OmtyYN2jwU9OndL9fRJOXJXIjmBaPrvlSbiaC
-	 xf+uId5ltvqggH7cdIZISyt9nIqz7ND2qhCdIeszw5CeDf+nqwfawZ9RagFE+rCWhq8qN
-	 NtNZ3RCGFwCwkmPYdQo3uIWaYnb3Q0qe3m+HJMkFsBsagbC+7ulokx3pmqs8YvPgjDBMQ
-	 ACfIutbmyiNwmmHC/DgiR5GmQ40jwUgX/IO8Vv+dF492mAspxYjXm5kGMS1RzPxAkVw==
+	bh=6f0cNShyzn1ZLMvyng56fxFzctqWgfbfU7fnYIQfIYw=;
+	b=OPpuvdk+/WRw4S/Qhn/sg1SDtL1uzZ1B5AFM1UDNsERlQJRTAHV9Anphava+YzCCndb0
+	 s6KaqS0Z4m19oF7eLUy9cUQVZ6T7e6qPJ2KNgNFvH6kNxrfAPjGSNUevuFd3TkxApzA59
+	 x/RMUKQ/oKzTnxGdkWZDFRbt6ai2dx0D+xA4YgjJPrXYktadmgh60LAPhyOXp3ikpCtkt
+	 tXMdTKBw+tq/K8FVLrNjfGRMw8y+FGgQsdf478c6GRRCLZbVyzu0eSi4AFUaBrgoVlYYt
+	 dfmGXT6v6VHJLtmzB210C149oSFxvw8ksvoQGvpa7WelJbu3Lt9LfrMJ4eryzRTkwQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PmBVXkse;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7rvgGa0;
+	arc=none smtp.remote-ip=209.85.208.71
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7902B606A33B
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7902B606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806A3606A32F
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:50:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 806A3606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PmBVXkse
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c50713860c0so978692366b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:50:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7rvgGa0
+Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6bb082d3146so4826072a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:50:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796136605; x=1796741405; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796136606; x=1796741406; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=GGMxXFC2QIbTho2ddHdw4AjXvd1iTLTPhUSLEfv5XFc=;
-        b=PmBVXkseGwDBGcdKtDAdEVuMrbSzoV+xrktuw1v78gEYJaibWmP/CjzfMRlO7nn+YC
-         y+xDhEaQA4r7RroyM10x4L/Cgwr4bJE+6SEFXr51sjX5LW2I72zLxrRKMn6z2fBir8tN
-         ZoVDqKQENq9Kp0uSwlngMBWqm2q9dFRdkrxtzLEne8yAfr+WKoKnq96a/KgT56kM0OC1
-         qHm3PpcarT9jBR+04y7HclQCO2imnTi1vgnBu5PDX0/AQqmFuAy8W5dHmN5mrmVWdgp1
-         eVknlKVY12sSBxTpwAdHYf6Yn7ToHP1dVb3W8j0Qd/NsBIA/+ElvJvJrHuttSYHkEINq
-         Cf1g==
+        bh=6f0cNShyzn1ZLMvyng56fxFzctqWgfbfU7fnYIQfIYw=;
+        b=g7rvgGa0fmZAQ9pqjG240Qj8K8IPmpGDU9jKpzKJ78KjzqWS/tZyy5iOXvLWQWIvpT
+         5818SqGmPFaSZ+Hxr/Oew4HDglMziPn+WRmtc7WF2I8/bB0kiwS7Qspcawa90GR5mVOc
+         2o0XBHQCJIgEbQoUkf/g3EBXedHOfBPPyQ0QapdCk/VaQnolXfnrwnCM5AMsKkLi0tNJ
+         /dDOhmM0W75mJAxPlVsXs1VozKLljRudF0PP9Pb2kUErb2iW1vYwc2lzzA3qIOxSL7GY
+         27cfdeRXovaK7tbTBdJou1W86DDKo8Ut3Ri6nPiLYpc3o2m6TYgU+YoR0E0BZ+uccqH9
+         lg+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136605; x=1796741405;
+        d=1e100.net; s=20260707; t=1796136606; x=1796741406;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GGMxXFC2QIbTho2ddHdw4AjXvd1iTLTPhUSLEfv5XFc=;
-        b=rv0rTblQK38Sntk7XXLCwjDXbIdPUNoqQJhZHgAFDkdKnXv3yPAuZzZnLCyo79ECzu
-         N43M4JNGh2bgE8XRbJsYYGXIWSAabhbMtQNa2AhKbrAU1MP5OT9gWJl0UG/GcyiZfZ4H
-         ehgSXa8jWZbxESMDoqbX2ryuVlaFbihnUBFxG+JEpgPOL5USLxeGCmJnUSpq66FmklCi
-         mBkx3IUKLvFNObqHgh/sR9pym4h21D9NyJul2SFc6CqIAcjEbWqXDXUnn8FWq0vt78Ai
-         zDzNpZbGWmQhr41kXpMuqu+W8dHYAPfb/JoYIf2UZGXL5Cd4BouOGALxj+QvcuHZuC0I
-         QnDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEjurIA6hnc4h0SSwpByqzH/xnSTKhBtOIARVtDPIZLCtVxq2/5/4X447TNLOQqSjF4MiDVLvVoS6nU/O0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93xYLNtcOrha/NWUFJV0EVlcYBhyFZXXE0gGTVfU9YAfJNKX/A
-	JBVrlpIKqUwPKbZvR+ca4+4MEunaA1Y0umKaXRas8Hu6Ah2KG1wcE02OskabpjjU7YpNx3u+NO3
-	b5A==
-X-Received: from ejcl14.prod.google.com ([2002:a17:906:78e:b0:c4d:4f51:fd3c])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:5ac5:b0:c46:b9b0:8e8f
- with SMTP id a640c23a62f3a-c513ab1303fmr2205733366b.41.1796136604689; Tue, 01
- Dec 2026 06:50:04 -0800 (PST)
-Date: Tue, 01 Dec 2026 15:49:18 +0100
+        bh=6f0cNShyzn1ZLMvyng56fxFzctqWgfbfU7fnYIQfIYw=;
+        b=KwVZlyleaaOdViyqG4uOAClwgc6PGAQ/bnRL3iaqnQrP83brMDQzjRTv+z5RWl1D7O
+         nNHUyZ0EZrNkoiZbXEjHt72JI7LSdTEhya0NF/0676iJTucb4whJO/8WR9SQ8FuMAXmB
+         Ox8RErXYqJf3qNxa4Va1WSS1jLujv3V7pd39PIQVjouP4XcOO/Zo9Y+Pd7fjCyR1QrWk
+         SjNpDYOgxfFmi98SgB3wTOX0NbccxHxa59yTH2FcawbT8615c7Vi04Wgh/O2AEv2C0tT
+         peA5zP1Q8yPK7sp7SjkB39BREEaz4NYOe/6DyIdMfmjNDwjgOngyWeCdSzsteg46saxK
+         iVRA==
+X-Forwarded-Encrypted: i=1; AL+hErET/2MgKKUfzzqSg79Xq4M5QQ5zon8jI/rS2npE45XE3J0FhJ5QGU44vl56y/PP0r0G0J0uYwdIzbAubZ8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/MppuI8YeGUOJyAKLX9FyIewD77arZfdm4OqbGBogBgl0LQPgf
+	2Cm5BOt0N76HqfV8cwCCivlKXBJIbUj3o5MokVToLTA9txW55yXmRT7FjPBPVmt3tUSI7kqFI1e
+	V3w==
+X-Received: from edev2-n1.prod.google.com ([2002:a05:6402:a2c2:10b0:6bb:ea25:c0b])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:51cd:b0:6ba:447c:5b72
+ with SMTP id 4fb4d7f45d1cf-6ba447c66f8mr28669264a12.38.1796136605528; Tue, 01
+ Dec 2026 06:50:05 -0800 (PST)
+Date: Tue, 01 Dec 2026 15:49:19 +0100
 In-Reply-To: <20261201-mte-page-api-v1-0-5e38d19462ea@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201-mte-page-api-v1-0-5e38d19462ea@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261201-mte-page-api-v1-2-5e38d19462ea@google.com>
-Subject: [PATCH 2/4] arm64: Introduce <asm/mte-tagging.h>
+Message-ID: <20261201-mte-page-api-v1-3-5e38d19462ea@google.com>
+Subject: [PATCH 3/4] arm64: Introduce mte_tag_page[s]()
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
@@ -94,120 +94,109 @@ Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Since mte.h is included by multiple low-level headers such as pgtable.h
-or uaccess.h, it is hard to extend it without falling into circular
-dependency traps. This is specifically relevant since upcoming patches
-will need to call linux/mm.h macros, which would break the build as-is.
+The MTE ISA provides two fundamental categories of bulk operations:
 
-One way to get around this issue would be to add new code in *.c files,
-like commit da9f24dc4336 ("arm64: mte: Add mte_clear_folio_tags()") had
-to do but that isn't ideal for simple helpers which the compiler should
-ideally be able to inline.
+  1. setting allocation tags (DC GVA, STGM, ST2G) and
+  2. setting allocation tags while zeroing data (DC GZVA, STZGM, STZ2G)
 
-A cleaner alternative is to split up mte.h into more fundamental headers
-and untangle the different clients. For example, pgtable.h only needs
-mte.h for swap logic while uaccess.h uses it for TCO-guarded sections.
+such that it is natural to have 2 core C primitives, one for each.
 
-Therefore, introduce a dedicated header for tagging functions, mostly
-intended to be included from *.c files and such that it itself can
-include headers such as linux/mm.h without triggering circular includes.
+Introduce the former, with support for arbitrary tags and multi-page
+ranges, implemented through the reworked mte_clear_page_tags() asm
+routine, with a C wrapper for argument prepping.
 
-For now, include it from all callers of mte_[zero_]clear_page_tags() and
-limit the header to including mte.h. Future commits will build on that.
+Provide a single-page variant, mte_tag_page(), for convenience.
+
+Define a temporary compatibility wrapper for mte_clear_page_tags().
+Note that the new name is now more consistent with PG_mte_tagged and
+related helpers set_page_mte_tagged() or folio_set_hugetlb_mte_tagged().
 
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- arch/arm64/include/asm/mte-tagging.h | 13 +++++++++++++
- arch/arm64/kernel/cpufeature.c       |  1 +
- arch/arm64/kernel/mte.c              |  1 +
- arch/arm64/kvm/guest.c               |  1 +
- arch/arm64/kvm/mmu.c                 |  1 +
- arch/arm64/mm/fault.c                |  1 +
- 6 files changed, 18 insertions(+)
+ arch/arm64/include/asm/mte-tagging.h | 26 ++++++++++++++++++++++++++
+ arch/arm64/include/asm/mte.h         |  1 -
+ arch/arm64/lib/mte.S                 | 15 ++++++++-------
+ 3 files changed, 34 insertions(+), 8 deletions(-)
 
 diff --git a/arch/arm64/include/asm/mte-tagging.h b/arch/arm64/include/asm/=
 mte-tagging.h
-new file mode 100644
-index 000000000000..5da9c6433fb8
---- /dev/null
+index 5da9c6433fb8..f66e606969c8 100644
+--- a/arch/arm64/include/asm/mte-tagging.h
 +++ b/arch/arm64/include/asm/mte-tagging.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * MTE tagging helpers.
-+ *
-+ * Header dedicated to tagging functions, pulled out of <asm/mte.h> to sim=
-plify
-+ * the header dependency graph and intended to mostly be included from .c =
-files.
-+ */
-+#ifndef __ASM_MTE_TAGGING_H
-+#define __ASM_MTE_TAGGING_H
+@@ -10,4 +10,30 @@
+=20
+ #include <asm/mte.h>
+=20
++#ifdef CONFIG_ARM64_MTE
 +
-+#include <asm/mte.h>
++void __mte_tag_page(void *p, u64 t);
++static __always_inline void mte_tag_pages(void *addr, unsigned long npages=
+,
++					  u8 tag)
++{
++	u64 tags =3D 0x1111111111111111ULL * tag;
 +
-+#endif /* __ASM_MTE_TAGGING_H */
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.=
-c
-index 8265803357c1..e817d49037a6 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -88,6 +88,7 @@
- #include <asm/mmu.h>
- #include <asm/mmu_context.h>
- #include <asm/mpam.h>
-+#include <asm/mte-tagging.h>
- #include <asm/mte.h>
- #include <asm/hypervisor.h>
- #include <asm/processor.h>
-diff --git a/arch/arm64/kernel/mte.c b/arch/arm64/kernel/mte.c
-index 850bcee21e77..0aadaabbe31e 100644
---- a/arch/arm64/kernel/mte.c
-+++ b/arch/arm64/kernel/mte.c
-@@ -21,6 +21,7 @@
++	do {
++		__mte_tag_page(addr, tags);
++		addr +=3D PAGE_SIZE;
++	} while (--npages);
++}
++
++#else /* CONFIG_ARM64_MTE */
++
++static inline void mte_tag_pages(void *addr, unsigned long n, u8 tag) { }
++
++#endif /* CONFIG_ARM64_MTE */
++
++#define mte_clear_page_tags(p)		mte_tag_page(p, 0)
++static __always_inline void mte_tag_page(void *addr, u8 tag)
++{
++	mte_tag_pages(addr, 1, tag);
++}
++
+ #endif /* __ASM_MTE_TAGGING_H */
+diff --git a/arch/arm64/include/asm/mte.h b/arch/arm64/include/asm/mte.h
+index ff3d78329be0..3d98d5b8768f 100644
+--- a/arch/arm64/include/asm/mte.h
++++ b/arch/arm64/include/asm/mte.h
+@@ -18,7 +18,6 @@
 =20
- #include <asm/barrier.h>
- #include <asm/cpufeature.h>
-+#include <asm/mte-tagging.h>
- #include <asm/mte.h>
- #include <asm/ptrace.h>
- #include <asm/sysreg.h>
-diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-index b7d36c2abfdf..fc6d067b97ef 100644
---- a/arch/arm64/kvm/guest.c
-+++ b/arch/arm64/kvm/guest.c
-@@ -25,6 +25,7 @@
- #include <asm/kvm.h>
- #include <asm/kvm_emulate.h>
- #include <asm/kvm_nested.h>
-+#include <asm/mte-tagging.h>
- #include <asm/sigcontext.h>
+ #include <asm/pgtable-types.h>
 =20
- #include "trace.h"
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index a0d4981ebb99..0ae2e19d0bc6 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -22,6 +22,7 @@
- #include <asm/kvm_pkvm.h>
- #include <asm/kvm_asm.h>
- #include <asm/kvm_emulate.h>
-+#include <asm/mte-tagging.h>
- #include <asm/virt.h>
+-void mte_clear_page_tags(void *addr);
+ unsigned long mte_copy_tags_from_user(void *to, const void __user *from,
+ 				      unsigned long n);
+ unsigned long mte_copy_tags_to_user(void __user *to, void *from,
+diff --git a/arch/arm64/lib/mte.S b/arch/arm64/lib/mte.S
+index 5018ac03b6bf..2bd59b877ab6 100644
+--- a/arch/arm64/lib/mte.S
++++ b/arch/arm64/lib/mte.S
+@@ -24,17 +24,18 @@
+ 	.endm
 =20
- #include "trace.h"
-diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
-index cf855aa1c30f..e093e8473b5e 100644
---- a/arch/arm64/mm/fault.c
-+++ b/arch/arm64/mm/fault.c
-@@ -39,6 +39,7 @@
- #include <asm/debug-monitors.h>
- #include <asm/esr.h>
- #include <asm/kprobes.h>
-+#include <asm/mte-tagging.h>
- #include <asm/mte.h>
- #include <asm/processor.h>
- #include <asm/sysreg.h>
+ /*
+- * Clear the tags in a page
+- *   x0 - address of the page to be cleared
++ * Tag a page.
++ *	x0 - page address
++ *	x1 - tags (pre-populated for every granule in a GMID_EL1.BS block)
+  */
+-SYM_FUNC_START(mte_clear_page_tags)
+-	multitag_transfer_size x1, x2
+-1:	stgm	xzr, [x0]
+-	add	x0, x0, x1
++SYM_FUNC_START(__mte_tag_page)
++	multitag_transfer_size x2, x3
++1:	stgm	x1, [x0]
++	add	x0, x0, x2
+ 	tst	x0, #(PAGE_SIZE - 1)
+ 	b.ne	1b
+ 	ret
+-SYM_FUNC_END(mte_clear_page_tags)
++SYM_FUNC_END(__mte_tag_page)
+=20
+ /*
+  * Zero the page and tags at the same time
 
 --=20
 2.56.1.839.g22a8290db9-goog
