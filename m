@@ -1,74 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116668;
-	b=AnlpZ57U6cZdXX4FBqTi9NmQJ+Yp+ivOrFqHbEmPj4hRFeC/r5jrPMkTbLbJBOqnByIl
-	 SaMKYLv2hALmaW0GB1FZQik79ifrYFUj7ZXUPs1CKf7Katg1eU80RnMtGNkuWHV+9o8LV
-	 M8cozPPlLIHJOB25CIdNR+RO/w3aWYH3E1FXAXpA68G+JIDcx5irUzXC+Fh3+Ydp8/cvV
-	 yaFCvfJ4CRSx4nsZ9PGFFMIweVBXgNcvgeqXNqot8/mqtRZI6G7YenFaC2U7dDfepf62h
-	 VYOEcFboQZjaXk6yGIJBtw//8hHmsOvAUdlifeDKMRMXS+49Ugm7MfdPZ4gE4zi6jxg==
+	t=1796116674;
+	b=EBs3FpPk6JCEIgKedoZKLBtQNk/oanXUPeKFzk2Nqf1yEST+ygiZULa7puWVTYzZ55IU
+	 IA8hoiiVVsFl8cveQOTduW3dF2Gs86cZEJjE2xjDI8igWXdyFe4cjxiPdkkUEU19ReHHR
+	 +/sGsPJa5RXGXCHV3YH+I4gbcV4t9DzqhRWuYppfWMDS4tha9Z8ifxZwwgxbRsw7YsO7N
+	 0e2WGvNhZsh6m8vb1chTgkc20fB0R3/dOJ2PZgXnrAzgcYzAHjvwRWsCh4yHwcFTgrSn3
+	 8M4oz5UQQSOaiBhse3iGfrcLDStPVUxFDM56LhOd7PqpsrlrsczMr+2fTrOB87+gjTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116668;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hx61BzasXnL/H+12UUyj83jFtJ0OcvJYIhpc+jg3DFk=;
-	b=q3LN2zBcH+XakNBuiunBJ1+Fc2AcDARcYD/BSafOqQRmJuH3IVt0U3PXcW/YIaGsqMUG
-	 Qk9kICawa9bEieabUNMfcGCCrYt8EC2SgFIfVCIWiFAXf9DrPNdwOQT55E9CZltWV3V/c
-	 0xT+zDQIbzd4XS4LGAcwogN9B/9L9Atii+sO4utZymhhEk6y4r49TNAbPzXfi4E1p6Eas
-	 HnXvdLUq+kiXhI4Ep7yscVgNhumnwPRxhxrHp5c4N8+mqCzMqcjcZ0RSNZwffscymnSCO
-	 fciQPy0KRAdSf0XhlTI8o4RX7CwoRlzO7RDBFfXZ50M6/izBA5Ia5nrLUAcg56j1k+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116674;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6yaL8hZgs49vuNa9CLwS/bDbkeVERHqH2jphti+Ra+A=;
+	b=AFrmce+tTydjSzsz3cYQ6haUoujiy1urpsXkBl4FG96C/o1/qlx4cLSFti8CrWP2BQXA
+	 /MFn/M/SAXHzH9Jzme/CmNeuWJbx7tME5kstkKPiJUz0Z14W/DAiCS/bECTY4b1U2CnIw
+	 NmTNYSaRiRmqywl5c7SL3MGvGlEwFZaRehnkr0Is9L/V15DxeSq/zHtcgrq77gGHjl9nT
+	 6v3q+esBXJMA1UWS3YH4tdILNZEDvrQ8HQoRZGbAknxo7C1JIaG4LwYtOhqW/wLPBFpS2
+	 oNi/cqc2hMFP/mWL5unj4NPMvJe5d01Lyoippz+KYEHAwRj8Nfkv0XlRT4ttWlH+oCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXeGfmCj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKz3Quls;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84671606A69E;
-	Tue,  1 Dec 2026 09:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98781606A32A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXeGfmCj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C0C1F00924;
-	Tue,  1 Dec 2026 09:17:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKz3Quls
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C221F00927;
+	Tue,  1 Dec 2026 09:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116668;
-	bh=hx61BzasXnL/H+12UUyj83jFtJ0OcvJYIhpc+jg3DFk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HXeGfmCj2Xlu+kMbS5gsguG6UuxvtLUu5v9qtwm2VAbJpULB8+BzU/NF/KUmqAN0f
-	 2YxxW2sWUfnTcSmKQnd1n2tqtYWH+2wlsnblN7FIk5+VGowbnCTJs4rA/LRRuw1eKi
-	 qkSx1tZP6eK+5MXDSAImmA8OkhhYAmI7KdGTMDbeDFG/cjvJ9XL/SHhDO5LALoyrYm
-	 1n9cmDE8W8IiPYZ0acDbcgH7ogpVAN5j28aOJK0eG4brQD1FZcJGAGFriAMAeuX2Ng
-	 Xex/5UcoZpKDYyiQYkAKodv8KFerjMpxGJX17WM+E0aYrBQAkI4mV/E/pj+QDjgjQI
-	 4lTGcLlHsgtjw==
-From: Philipp Stanner <phasta@kernel.org>
-To: Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
-	Shahyan Soltani <shahyan.soltani@amd.com>,
-	Ruslan Vagner <rusya92266@gmail.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Gustavo Padovan <gustavo.padovan@collabora.com>,
-	Chris Wilson <chris@chris-wilson.co.uk>
-Cc: linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	amd-gfx@lists.freedesktop.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/3] drm/sched: Prevent overwrite of non-existing timestamp
-Date: Tue,  1 Dec 2026 10:17:12 +0100
-Message-ID: <20261201091712.716354-4-phasta@kernel.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201091712.716354-2-phasta@kernel.org>
-References: <20261201091712.716354-2-phasta@kernel.org>
+	s=k20260515; t=1796116674;
+	bh=6yaL8hZgs49vuNa9CLwS/bDbkeVERHqH2jphti+Ra+A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LKz3QulsMOXfuFrMBJKvMKkEEsu/aSXmdVtHnHgbQH7sFFaRm+mKW2RpB2Hx0kr5s
+	 gm7KryjpI/5gHAGZ7rrEA1pfB4Xcjl8mtXgg+gWBNJZj8nQx7QT65V4ymzYctNHpH8
+	 bffeWyRs8CwVW1DS0Z3A21QVXwm/E62HyAxTBDDVHFWuFmOfwoADhf/r7+wvA9FuKM
+	 AP0Ur/Zr1U4mJiMaOLteUwkNlnzGnJzgxgdHTVJfnQzsyjTc25M1DT3/4gBv5Wy7W9
+	 AjKoGSOdCLFX+5W6uCgYlJ1ygQK6HG53yseatC2RdZasPGBjLP/lapzMTTNrXs1rMz
+	 kAiKHM8PQWPSg==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xYJzj-00000003urf-23wl;
+	Tue, 01 Dec 2026 10:17:51 +0100
+Date: Tue, 1 Dec 2026 10:17:51 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Tomasz Unger <tomasz.unger@yahoo.pl>
+Cc: Ayush Singh <ayushdevel1325@gmail.com>, Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Ayush Singh <ayush@beagleboard.org>, greybus-dev@lists.linaro.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] greybus: gb-beagleplay: Select CRC32
+Message-ID: <aw6QvxU-aqGb45QZ@hovoldconsulting.com>
+References: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331.ref@yahoo.pl>
+ <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331@yahoo.pl>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,59 +63,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331@yahoo.pl>
 
-dma_fence timestamps could so far be written and read without any memory
-ordering, a bug that presumably got overlooked because x86 is strongly
-ordered. On more weakly ordered architectures, however, bugs could arise
-at any moment since this is UB.
+On Mon, Nov 30, 2026 at 12:28:58AM +0100, Tomasz Unger wrote:
+> The firmware upload support calls crc32() in cc1352_prepare(), but
+> GREYBUS_BEAGLEPLAY does not select CRC32. When nothing else selects it,
+> the kernel fails to link:
+> 
+>   ld: drivers/greybus/gb-beagleplay.o: in function `cc1352_prepare':
+>   gb-beagleplay.c:(.text.unlikely+0x34b): undefined reference to `crc32_le'
+> 
+> This was reproduced with an x86 allnoconfig with BLOCK disabled and
+> GPIOLIB, SERIAL_DEV_BUS and the driver enabled. In most configurations
+> CRC32 is selected elsewhere (OF_FLATTREE on arm64, EFI_PARTITION with
+> BLOCK), which hides the problem.
+> 
+> Select CRC32, as the driver already does for CRC_CCITT.
+> 
+> Fixes: 0cf7befa3ea2 ("greybus: gb-beagleplay: Add firmware upload API")
+> Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
 
-The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
-to be read as true before the union containing the timestamp actually
-has the timestamp set.
-
-drm_sched currently (sort of illegally) overwrites a fence's timestamp.
-To do that somewhat safely, you have to wait for the timestamp to be
-present, otherwise you overwrite another member of the union whose
-memory the timestamp shares.
-
-Ensure correct ordering in the scheduler's timestamp evaluation through
-test_bit_acquire().
-
-Cc: stable@vger.kernel.org
-Fixes: f7fe64ad0f22 ("drm/sched: Split free_job into own work item")
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
----
- drivers/gpu/drm/scheduler/sched_main.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 99252674e266..1a40a3549d7a 100644
---- a/drivers/gpu/drm/scheduler/sched_main.c
-+++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -928,8 +928,19 @@ drm_sched_get_finished_job(struct drm_gpu_scheduler *sched)
- 		next = list_first_entry_or_null(&sched->pending_list,
- 						typeof(*next), list);
- 		if (next) {
--			/* make the scheduled timestamp more accurate */
--			if (test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT,
-+			/* Make the scheduled timestamp more accurate.
-+			 *
-+			 * TODO:
-+			 * Stop overwriting a fence's timestamp.
-+			 *
-+			 * test_bit_acquire() ensures ordering so that only
-+			 * timestamps that are actually present already get
-+			 * overwritten (timestamp is a union).
-+			 *
-+			 * The counter-part of the barrier is located in
-+			 * dma_fence_signal_timestamp_locked().
-+			 */
-+			if (test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT,
- 				     &next->s_fence->scheduled.flags))
- 				next->s_fence->scheduled.timestamp =
- 					dma_fence_timestamp(&job->s_fence->finished);
--- 
-2.56.0
-
+Acked-by: Johan Hovold <johan@kernel.org>
