@@ -1,56 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128600;
-	b=Q4Yvwn3HZw1XoEDPk8/LBulE+/xmM7CTU2so5eWXAeFwQ5r2T7pg8DFM+qYhNgHULqC/
-	 lYEt7+ijSdZ/88/dYCDVQ9OmttIJ7mrAtsAU3Uj5dHqCHlGOCx8gSKtjMcTrCEOhrsvBl
-	 ye/UdrjXZF3h9QGKl1TsAeajTZOckn1MZTFAQhN0neeIGnpJmLlaU6qhM/rf1htlPG5PO
-	 8VZ/ji6iRmRFmLr68UM6hpefhLEH4/4HMYcBYXNkhG8r1gI80KzN3yYFNnmMgoMJPopPZ
-	 3e1dmN/kjo0ZNNv/fdppncNAXYp3Uf/zzTAh+L5mez8yhijJL2ZjjLAxe8q66v4N68A==
+	t=1796128638;
+	b=E42FHGs1O274AZ9O6qfAQ0KEFNAUQaCjBrrj8GzxtPyIA1yOQ/rKg8OD5rM+LE0ulggj
+	 BIxbUD1h30RupoITvdBKFLUmub+QklVUOMdOkg9cmO1bQTkSAxrFRMPyTkiBoEheuZNre
+	 hdf/Jy5vV/2SUDqTuNR6nS7NsNBWkLWoTozv6H+D2B1KCnf/4axQ1BLfZ2LzHIA2qKi6y
+	 dOTqbGC5Aniocz4A/AOLO0gN8Kw1TlWpNXt0tRkz4SzjYjptjEwfr+qAjdOllWhwp8eSI
+	 04hniPZJ73rrpZR8Vst4d2VV38NHcvmNJC0TeKC7DjP/5kIIzjlAe0PdkbvveqB7buA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128600;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
-	b=rcWo4fBDaVZVkkRbzgg4BljCZhyaZTTTs2lzzIWK3RqvrDzfPLaLxEeK/2S9o9eV+bSK
-	 rKcDBUvTDbaW5K1Uz3UAm+xDZe5h+ts1FGMgdQVpaAHWM98wVlLEcqrhjrLu6DoMKNP1w
-	 dKD/+elT8kX6tk+/SmKJIIzW9xzci5+exD8VvIaDwCnffPC5hGZomjSmsYNuqeOPoh3Fc
-	 wpA2enqti06G3hOvy+CFUjLVYN9zTf10KW7AyZpGSITdRBJrXCHd57bLSH4zR+cQFG7qh
-	 OAPztUncV91Bu6CljbM/eCkaFHna4yLXqdKd2WA4JCWA95reObHBX3+w8E03dqIeJqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128638;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=8K6e4yeiWPC/rsx4FHpXs1Vy+d0Z7Il2IhT3JAnhBLo=;
+	b=Bu7we5VHoQYkiuYgD8CQAiKF/xPA5CTcHmhFG5QRCj7OMz/g6h1Fjrq9BUuj8t68du6J
+	 wyXWBXlvtWyZGtqv5qvmluWmAUOVjXFfgFSSIgodfc6asJ1kKOFAWInVXCK1pmaa8CrRy
+	 C9l1abVt2knbri8bMGs388RuWZx+GaM2T7ekv3Bj4nUTY742BMfyvIc3EhLOLTflOEe/t
+	 Ut7sznt0eM5G3JhYwTmaLyQCr3Rtjcgp4JcAr4LJ0MWDGlkIsTh8WUb54R37eLd4dZ5nO
+	 qEU2OpdRkB2pk1QwTgZBkm/GGAxhvrWxTajWEHBZkBCD4D4K7i66qB0c89ZlClvgGvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=easystack.cn;
+	spf=pass smtp.mailfrom=easystack.cn;
+	dkim=pass header.d=easystack.cn header.i=@easystack.cn header.a=rsa-sha256 header.s=default header.b=E8cxMIBQ;
+	arc=none smtp.remote-ip=47.88.81.176
+Received: from mail-m81176.netease.com (mail-m81176.netease.com [47.88.81.176])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB440606A31A;
-	Tue,  1 Dec 2026 12:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB440606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C85E606A320;
+	Tue,  1 Dec 2026 12:37:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C85E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=easystack.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=easystack.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn
-Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 122C3534030F;
-	Tue, 01 Dec 2026 13:36:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796128597;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
-	b=athIkcmnjOZn8tgCwmqFEqjftHOxD8Pl4f7CfAQSo7UuVVXULYQJRubRpZTECno7zETYNl
-	uirkd2yok1FDBoX1cZfX5F7u5ToEUb4PLtgIOXe8mB0rsIhUCZsreHwsW4pllOaJko+yii
-	wAGrdTqXD3TluWOPiVr4pSLjXRs3kzE=
-Message-ID: <27873012-04b4-49e5-b8c7-48389d0d6b29@ixit.cz>
-Date: Tue, 1 Dec 2026 13:36:36 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=easystack.cn header.i=@easystack.cn header.a=rsa-sha256 header.s=default header.b=E8cxMIBQ
+Received: from [192.168.1.100] (unknown [218.94.118.90])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 2655f0087;
+	Tue, 1 Dec 2026 20:37:03 +0800 (GMT+08:00)
+Message-ID: <e60a5589-53d3-4d15-88e1-2ba75125b06b@easystack.cn>
+Date: Tue, 1 Dec 2026 20:37:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,93 +49,127 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/9] dt-bindings: display: panel: s6e3ha8: Adjust to
- reflect the DDIC and panel used
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Dzmitry Sankouski <dsankouski@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Marco Mattiolo <marco.mattiolo@hotmail.it>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20261125-crosshatch-panel-v4-0-120adc58e737@ixit.cz>
- <20261125-crosshatch-panel-v4-1-120adc58e737@ixit.cz>
- <20261201-annoying-mega-gorilla-cddeec@quoll>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261201-annoying-mega-gorilla-cddeec@quoll>
+Subject: Re: [PATCH 1/1] bcache: fix use-after-free when waiting for
+ dirty-init threads
+To: Coly Li <colyli@fygo.io>
+Cc: kent.overstreet@linux.dev, linux-bcache@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261105131954.1195428-1-fan.chen@easystack.cn>
+ <A7BF631D-A5E8-47D0-B265-73C220200424@fygo.io>
+ <3126316d-0f5b-406f-acc1-3f28f2fbf49d@easystack.cn>
+ <A8A08E76-D26C-4916-8BF4-373F07F3754F@fygo.io>
+From: chenfan <fan.chen@easystack.cn>
+In-Reply-To: <A8A08E76-D26C-4916-8BF4-373F07F3754F@fygo.io>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2319bcb500229kunm23fff81a26d5be
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFJQjdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQx8fVk9MSE1DHkgeGE9PQ1YVFA
+	kWGhdVGRETFhoSFyQUDg9ZV1kYEgtZQVlJSkNVQk9VSkpDVUJLWVdZFhoPEhUdFFlBWU9LSFVKS0
+	lPT09IVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=E8cxMIBQ3M5Fkfbf62Z6RRvzACUaL5c6lFkckU3AIzGjjhqTV9eYlDjrkkuE2RT7Y94qwcDuwISDCvz1vqOmSKr+WGqQouJJaPTJbCmllTpjZ5lLzqGCAYMbdAsgnuLuRJFcUmEmHDKW7wZPXBrgjrEdcLjkT+uuQrnPBnbJ67I=; s=default; c=relaxed/relaxed; d=easystack.cn; v=1;
+	bh=8K6e4yeiWPC/rsx4FHpXs1Vy+d0Z7Il2IhT3JAnhBLo=;
+	h=date:mime-version:subject:message-id:from;
 
-On 01/12/2026 07:05, Krzysztof Kozlowski wrote:
-[...]
->>   properties:
->>     compatible:
->> -    const: samsung,s6e3ha8
->> +    oneOf:
->> +      - const: samsung,s6e3ha8-amb577px01
-> 
-> Just make it an enum already, to avoid changing the same lines twice.
+Hi Coly,
 
-Thanks for the review(s), sent (hopefully) final revision incl. change to enum 
-early :)
+Sorry for the unclear explanation.
+I actually want to remove is the `dirty_init_thrd_info` in struct 
+`bch_dirty_init_state`.
+because for bch_dirty_init_thread, we just care about the struct 
+"bch_dirty_init_state"
+as params,  so just give the `state`directly to bch_dirty_init_thread is 
+enough.
+I've sent a V2 patch that should explain it well.
 
-David
+Thanks
 
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> Best regards,
-> Krzysztof
-
+在 2026/12/1 18:00, Coly Li 写道:
+>> 2026年12月1日 17:22，chenfan <fan.chen@easystack.cn> 写道：
+>>
+>> Hi Coly,
+>>
+>> please see inline.
+>>
+>> 在 2026/11/26 19:35, Coly Li 写道:
+>>> Hi Chen Fan,
+>>>
+>>> Nice catch!
+>>>
+>>>> 2026年11月5日 21:19，Chen Fan <fan.chen@easystack.cn> 写道：
+>>>>
+>>>> We use multiple threads to count dirty sectors in parallel (read-only).
+>>>> bch_sectors_dirty_init() waits for the last dirty-init thread to set
+>>>> state.started to 0.
+>>>>
+>>>> However, after the last thread sets state.started to 0 but before it calls
+>>>> wake_up(&state->wait), bch_sectors_dirty_init() may observe started == 0,
+>>>> return from wait_event() directly, and free local variable state.
+>>>> The subsequent wake_up(&state->wait) then accesses freed memory, because
+>>>> bch_sectors_dirty_init() has already exited.
+>>>>
+>>>> Fix this by using a completion to wait for all dirty-init threads, so that
+>>>> no dirty-init thread can still access state after the wait completes.
+>>>>
+>>>> This issue was triggered in our environment with the following stack:
+>>>> ------------[ cut here ]------------
+>>>> [30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+>>>> [30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tainted: G  6.6.0-98.0.0.90.aarch64 #1
+>>>> [30433.718972] Call trace:
+>>>> [30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+>>>> [30433.729401]  __wake_up_common_lock+0xbc/0x118
+>>>> [30433.735050]  __wake_up+0x20/0x38
+>>>> [30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+>>>> [30433.746169]  kthread+0xf0/0x108
+>>>> [30433.750583]  ret_from_fork+0x10/0x20
+>>>> [30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+>>>>       ---[ end trace ]---
+>>>>
+>>>> Signed-off-by: Chen Fan <fan.chen@easystack.cn>
+>>>> ---
+>>>> drivers/md/bcache/writeback.c | 31 ++++++++++++-------------------
+>>>> drivers/md/bcache/writeback.h |  4 +---
+>>>> 2 files changed, 13 insertions(+), 22 deletions(-)
+>>>>
+>>>> diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+>>>> index 4b237074f453..e74457a8c952 100644
+>>>> --- a/drivers/md/bcache/writeback.c
+>>>> +++ b/drivers/md/bcache/writeback.c
+>>> [snipped]
+>>>
+>>>> diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
+>>>> index 31df716951f6..e6c74be20fc6 100644
+>>>> --- a/drivers/md/bcache/writeback.h
+>>>> +++ b/drivers/md/bcache/writeback.h
+>>>> @@ -31,7 +31,6 @@
+>>>> struct bch_dirty_init_state;
+>>>> struct dirty_init_thrd_info {
+>>>> struct bch_dirty_init_state *state;
+>>>> - struct task_struct *thread;
+>>>> };
+>>>>
+>>> After this change, struct dirty_init_thrd_info has only one member state,
+>>> I feel you can totally remove struct dirty_init_thrd_info, and move state
+>>> directly into struct bch_dirty_init_stat.
+>>>
+>>>
+>>>> struct bch_dirty_init_state {
+>>>> @@ -40,9 +39,8 @@ struct bch_dirty_init_state {
+>>>> int total_threads;
+>>>> int key_idx;
+>>>> spinlock_t idx_lock;
+>>>> - atomic_t started;
+>>>> atomic_t enough;
+>>>> - wait_queue_head_t wait;
+>>>> + struct completion done;
+>>>> struct dirty_init_thrd_info infos[BCH_DIRTY_INIT_THRD_MAX];
+>>> You may think of changing the above line into
+>>> struct bch_dirty_init_state state[BCH_DIRTY_INIT_THRD_MAX];
+>> I notice that in bch_dirty_init_thread, where the wrapper only care `state`, so I think we can remove it too.
+> Can you describe the idea with more explicit details?
+>
+> Thanks.
+>
+> Coly Li
